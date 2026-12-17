@@ -30,6 +30,9 @@ export const DEF = {
   goal: 30, xp: true, confetti: true, combo: true, celeb: true, quests: true, freeze: true, streakGoalOnly: false, praise: true,
   // hands-free
   hfFront: 3, hfBack: 3, hfEn: true, hfRepeat: 1, hfLoop: false,
+  // texts: sentence drills, quick reads, analysis
+  labScope: 'cur', labCur: 0, labL: [], labN: 20, labInput: 'choose', labEn: 'after', labHint: true, labRule: 'wrong', labTagFirst: false, labRetry: true, labSay: false, labCount: true,
+  labQN: 10, labQFeed: 'each', labStrike: true, labHalf: false, labGloss: 'after', labAskEn: 'ask', labTimer: false, labFont: 1, labSrc: 'lesson', labLevel: 'x1',
   // data
   backupDays: 7,
 };

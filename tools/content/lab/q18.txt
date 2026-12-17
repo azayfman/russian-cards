@@ -1,0 +1,134 @@
+[detail] Анна хотела купить зимнюю куртку, но в магазине были только шубы и дублёнки. Продавец сказал, что куртки будут в понедельник.
+= Anna wanted to buy a winter jacket, but the store had only fur coats and sheepskin coats. The salesman said the jackets would be in on Monday.
+? Why did Anna leave without a jacket?
++ The store had no jackets in stock that day.
+~ The store was selling other kinds of winter clothing.
+- The jackets in the store were too expensive for her.
+x The store does not sell jackets at all.
+! Only fur and sheepskin coats were there, and jackets come on Monday: the store sells them but had none. That it had other winter clothing is true, yet it does not say why she left with nothing. Price is never mentioned.
+
+[infer] — У вас есть эта сумка другого цвета? — К сожалению, нет. Была ещё чёрная, но её купили вчера.
+= "Do you have this bag in another colour?" "Unfortunately not. There was a black one too, but it was bought yesterday."
+? What do we learn about the black bag?
++ It is gone because someone bought the last one.
+~ The store used to have it.
+- It will be in the store again soon.
+x The store never had this bag in black.
+! «Была ещё чёрная, но её купили» gives both facts: it existed and it was sold. "Used to have it" is true but drops the reason. Nothing is said about new stock.
+
+[num] Шарф стоит пятьсот рублей, а перчатки — на двести рублей больше. У Марины только шестьсот рублей.
+= The scarf costs five hundred rubles, and the gloves two hundred rubles more. Marina has only six hundred rubles.
+? What can Marina afford?
++ Only the scarf, with a hundred rubles to spare.
+~ The scarf.
+- Either one of the two, but not both.
+x The gloves, but not the scarf.
+! The gloves cost 500 + 200 = 700, more than her 600. So it is the scarf alone, and 100 is left. "The scarf" is true but says less; "either one" fails because the gloves are out of reach.
+
+[main] Раньше мой брат покупал одежду только на рынке: там всё стоит меньше. Теперь он работает в банке, носит костюм и галстук и делает покупки в дорогих магазинах.
+= My brother used to buy clothes only at the market: everything costs less there. Now he works in a bank, wears a suit and tie and shops in expensive stores.
+? What is this text mainly about?
++ How a new job changed what the brother wears and where he shops.
+~ The brother now shops in expensive stores.
+- The brother no longer likes the cheap clothes from the market.
+x The brother still buys his clothes at the market.
+! The text sets «раньше» against «теперь» and links the change to the bank job. The expensive stores are one true detail of that change. His likes and dislikes are never stated.
+
+[cause] Мы не купили дублёнку. Она была красивая и тёплая, и цена была неплохая, но у них не было моего размера.
+= We didn't buy the sheepskin coat. It was beautiful and warm, and the price was not bad, but they did not have my size.
+? Why didn't they buy the sheepskin coat?
++ The store did not have it in the right size.
+~ There was a problem that had nothing to do with its look or its warmth.
+- It was a good coat, but it cost too much.
+x It was not warm enough.
+! Everything before «но» is praise, including the price; the reason comes after it: no size. The second choice is true but never names the problem.
+
+[tone] — Смотри, какая шуба! Всего девятьсот тысяч! — «Всего»? Честно говоря, моя машина стоит меньше.
+= "Look, what a fur coat! Only nine hundred thousand!" "'Only'? Frankly, my car costs less."
+? How does the second speaker react to the price?
++ With irony: to him the price is absurdly high.
+~ He thinks the coat is expensive.
+- He is angry that she wants to buy the coat.
+x He agrees that it is a bargain.
+! He repeats «всего» as a question and compares the coat to his car: that is irony, not anger, and nothing shows she means to buy it. "Expensive" is true but misses how he says it.
+
+[seq] Сначала Олег спросил продавца, сколько стоит куртка. Потом он долго думал и наконец попросил показать другую, дешевле. Её он и купил.
+= First Oleg asked the salesman how much the jacket cost. Then he thought for a long time and finally asked to see another, cheaper one. That is the one he bought.
+? What did Oleg do just before buying?
++ He asked to be shown a cheaper jacket.
+~ He spoke with the salesman.
+- He asked the price of the jacket he then bought.
+x He thought for a long time and left.
+! The order is: price of the first jacket, long thought, request for a cheaper one, purchase. He asked the price of the first jacket, not of the one he bought.
+
+[ref] У Нины две сестры. Старшая живёт в Москве, а младшая ещё учится в школе. Младшая любит моду, и Нина часто покупает ей журналы.
+= Nina has two sisters. The older one lives in Moscow, and the younger one is still at school. The younger one loves fashion, and Nina often buys her magazines.
+? Who gets the magazines?
++ The younger sister, the one still at school.
+~ One of Nina's sisters.
+- The older sister, who lives in Moscow.
+x Nina buys them for herself.
+! «Ей» points back to «младшая», the subject of the same sentence. "One of her sisters" is true and useless.
+
+[vocab] Эта куртка мне как раз: не большая и не маленькая. Беру!
+= This jacket is just right for me: not big and not small. I'll take it!
+? What does «как раз» tell us here?
++ The jacket fits exactly.
+~ The speaker is pleased with the jacket.
+- The jacket costs exactly the right amount.
+x The jacket is a little too big.
+! The words after the colon explain it: neither big nor small, so it is about size. Being pleased follows from that but is not what the phrase means. Price is not mentioned.
+
+[purpose] Внимание! Только в субботу и воскресенье в нашем магазине большая зимняя распродажа: шубы, дублёнки и куртки стоят на тридцать процентов меньше.
+= Attention! Saturday and Sunday only, a big winter sale in our store: fur coats, sheepskin coats and jackets cost thirty percent less.
+? What is this announcement for?
++ To draw customers in at the weekend with a short discount on winter coats.
+~ To tell people that winter coats cost less.
+- To announce that winter clothing is now cheaper for good.
+x To tell customers the store is closed at the weekend.
+! «Только в субботу и воскресенье» limits the offer to two days, which is the whole point of the notice. The second choice is true but leaves out the time limit; the third contradicts it.
+
+[infer] Марина носит эту дублёнку уже восемь лет. Подруги говорят, что это не модно, а она отвечает: «Зато тепло».
+= Marina has been wearing this sheepskin coat for eight years. Her friends say it is not fashionable, and she answers: "But it is warm."
+? What does Marina's answer show?
++ Warmth matters more to her than fashion.
+~ She likes her coat.
+- She thinks her friends understand nothing about fashion.
+x She plans to buy a new, fashionable coat.
+! «Зато» accepts the criticism and sets something better against it: not fashionable, but warm. She does not dispute their taste.
+
+[detail] Мужской отдел находится на третьем этаже, рядом с отделом обуви. Детские вещи продают на первом, а женская одежда — на втором и на третьем.
+= The men's department is on the third floor, next to the shoe department. Children's things are sold on the first, and women's clothing on the second and the third.
+? Where is women's clothing sold?
++ On the second and third floors.
+~ On the same floor as the men's department.
+- On the second floor only.
+x On the first floor, next to the children's things.
+! «На втором и на третьем» names two floors. The third floor is shared with the men's department, so the second choice is true but gives only half of the answer.
+
+[detail] Виктор читал книгу всю неделю, но не прочитал. Анна прочитала её за два дня.
+= Viktor was reading the book all week but did not finish it. Anna read it in two days.
+? Which statement matches the text?
++ Anna finished the book and Viktor did not.
+~ Anna spent less time on the book than Viktor.
+- Viktor needed a week to finish the book.
+x Neither of them finished the book.
+! «Читал» is the process; «не прочитал» says there was no result. «Прочитала за два дня» is a finished result. The third choice turns Viktor's week of reading into a finished book.
+
+[infer] — Можно Сергея? — Его нет, он будет после обеда. — А Марина? — Её сегодня не будет.
+= "May I speak to Sergei?" "He is not here, he will be in after lunch." "And Marina?" "She will not be in today."
+? What does the caller find out?
++ Sergei will be in later today, but Marina will not come at all.
+~ Neither of them is there right now.
+- Both of them will be back after lunch.
+x Sergei and Marina no longer work there.
+! «Его нет» is about now; «будет после обеда» promises his return. «Её сегодня не будет» rules Marina out for the whole day. The second choice is true but misses the difference between them.
+
+[cause] Мы хотели пообедать в кафе в торговом центре, но там не было свободного места. Поэтому мы купили бутерброды и пообедали в парке.
+= We wanted to have lunch in the café in the shopping centre, but there was no free seat there. So we bought sandwiches and had lunch in the park.
+? Why did they eat in the park?
++ The café had no free seats.
+~ They could not have lunch where they had planned.
+- The café in the shopping centre was closed.
+x They had wanted to eat in the park from the start.
+! «Не было свободного места» is the cause and «поэтому» marks the result. The café was open, only full.

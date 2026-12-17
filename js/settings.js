@@ -5,6 +5,7 @@ import { tog, seg, step, range, sel, act, currentTheme, sheet, sheetHead } from 
 import { ACCENTS, available } from './themes.js';
 import { SOUND_PACKS, AMBIENCES, ruVoices } from './audio.js';
 import { numKinds } from './drills.js';
+import { labRows } from './lab.js';
 import { LESSONS, lessonLabel, lessonName, isCustom, audioCount, AUDIO } from './data.js';
 
 export const SPEC = {
@@ -67,6 +68,7 @@ export const SECTIONS = () => [
     info('How the class test works', 'No hints and no feedback until the end, then a graded paper with every answer. Sections are mixed in equal parts.', 'clip'),
     tog('testRuEn', 'Russian → English', 'Read the Russian, write the meaning'), tog('testEnRu', 'English → Russian', 'Write the Russian yourself'), tog('testListen', 'Listening', 'Hear the Russian, write the meaning'), tog('testMC', 'Multiple choice'), tog('testTF', 'True or false'),
     tog('testStrict', 'Russian spelling must be exact', 'No typo forgiveness when you write Russian'), seg('testN', 'Questions', '', [[10, '10'], [20, '20'], [30, '30'], [50, '50'], [100, '100']]), st('testLimit', 'Time limit', '0 means no limit')]],
+  ['Texts', 'text', () => [info('Sentences, quick reads and analysis', 'The Texts tab drills whole sentences and reading. It keeps its own progress, apart from the cards.', 'text'), ...labRows()]],
   ['Sound', 'music', () => [
     tog('sfx', 'Sound', 'Everything below'), rg('vol', 'Effects volume'), sel('soundPack', 'Sound pack', 'Each painting has its own; pick one to keep it everywhere', [['theme', 'Follow the painting'], ...SOUND_PACKS]), act('testSounds', 'Play the sounds', 'Runs through taps, answers and fanfares', { icon: 'play' }),
     tog('sfxUi', 'Buttons, switches and tabs'), tog('sfxAnswer', 'Answers and card turns'), tog('sfxKeys', 'Typing clicks'), tog('sfxCeleb', 'Fanfares', 'Combos, goals, promotions'), tog('reverb', 'Room echo'),
@@ -99,6 +101,7 @@ const SUMMARY = [
   () => (S.kbd ? 'Built-in Russian keyboard' : 'Device keyboard') + ' · typos ' + (S.typo === 'off' ? 'not forgiven' : 'forgiven'),
   () => S.mcN + ' choices · ' + S.drillN + ' questions a round',
   () => [S.testRuEn && 'RU → EN', S.testEnRu && 'EN → RU', S.testListen && 'listening', S.testMC && 'choice', S.testTF && 'true/false'].filter(Boolean).join(', ') + ' · ' + S.testN + ' questions',
+  () => (S.labInput === 'type' ? 'Typing' : S.labInput === 'mix' ? 'Choosing and typing' : 'Choosing') + ' · ' + S.labN + ' sentences a round',
   () => S.sfx ? 'On · ' + Math.round(S.vol * 100) + '%' + (S.ambience ? ' · soundscape on' : '') : 'Off',
   () => (S.native ? audioCount() + ' native recordings' : 'Device voice only') + (S.autoSpeak ? ' · speaks automatically' : ''),
   () => S.goal + ' cards a day' + (S.quests ? ' · daily orders' : ''),

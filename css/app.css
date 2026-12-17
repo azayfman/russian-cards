@@ -172,14 +172,14 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.4}
 
 /* ---------- tab bar */
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 12px calc(var(--sb) + 8px);pointer-events:none}
-.tabbar{pointer-events:auto;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);position:relative;background:var(--bar);border:1px solid var(--line);border-radius:26px;padding:6px;
+.tabbar{pointer-events:auto;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);position:relative;background:var(--bar);border:1px solid var(--line);border-radius:26px;padding:6px;
  -webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 12px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
 .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;font:600 11px var(--fb);letter-spacing:.02em;color:var(--mute);border-radius:20px;position:relative;z-index:1;transition:color .2s,transform var(--tap) var(--ease)}
 .tabbar button .ic{transition:transform .32s var(--spring)}
 .tabbar button.on{color:var(--acc)}
 .tabbar button.on .ic{transform:translateY(-2px) scale(1.14)}
 .tabbar button:active{transform:scale(.9)}
-.tabglow{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:20px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--acc) 34%,transparent),color-mix(in srgb,var(--acc) 10%,transparent) 70%);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);transform:translateX(calc(var(--ti,0)*100%));transition:transform .42s var(--spring);pointer-events:none}
+.tabglow{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/6);border-radius:20px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--acc) 34%,transparent),color-mix(in srgb,var(--acc) 10%,transparent) 70%);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);transform:translateX(calc(var(--ti,0)*100%));transition:transform .42s var(--spring);pointer-events:none}
 .no-tablabels .tabbar button span{display:none}.no-tablabels .tabbar button{padding:12px 2px}
 .in-session #tabs{transform:translateY(140%)}
 #tabs{transition:transform .35s var(--ease)}
@@ -487,6 +487,7 @@ body.swv .fc.flip{touch-action:none}
 .sgrid div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:12px 6px}
 .sgrid b{display:block;font:700 22px var(--fd)}.sgrid small{font-size:12.5px;color:var(--mute)}
 .missed{text-align:left;margin-top:8px}
+.sum .sec{font:700 12.5px var(--fb);margin:24px 4px 10px}.sum .missed p{margin-top:0}
 /* tiles for spelling / sentence building / stress */
 .bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
 .tl{min-width:44px;min-height:48px;padding:9px 13px;border-radius:13px;background:var(--panel2);border:1.5px solid var(--line2);font:700 20px var(--fr);box-shadow:0 3px 0 rgba(0,0,0,.35),var(--shadow2);transition:transform var(--tap) var(--ease),opacity .15s,background .12s}

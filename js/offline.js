@@ -10,7 +10,7 @@ export function registerSW(toast) {
   navigator.serviceWorker.register('sw.js').then(reg => { const check = () => reg.update().catch(() => { }); setInterval(check, 3600e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); }); }).catch(() => { });
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || pending) return; pending = true; toast && toast('Update ready', 'It will load the next time you open the app', 'download'); });
   // reload into the new version when the app comes back to the foreground and nothing is in progress
-  document.addEventListener('visibilitychange', () => { if (pending && !document.hidden && ['ses', 'sheet', 'modal'].every(id => document.getElementById(id).hidden)) location.reload(); });
+  document.addEventListener('visibilitychange', () => { if (pending && !document.hidden && ['ses', 'lab', 'sheet', 'modal'].every(id => document.getElementById(id).hidden)) location.reload(); });
   const start = () => { if (navigator.onLine && !(navigator.connection && navigator.connection.saveData)) downloadAll().catch(() => { }); };
   if (navigator.serviceWorker.controller) setTimeout(start, 6000); else navigator.serviceWorker.ready.then(() => setTimeout(start, 8000));
   window.addEventListener('online', () => setTimeout(start, 3000));

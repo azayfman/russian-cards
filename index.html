@@ -28,6 +28,7 @@
 <link rel="preload" href="fonts/alegreya-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/alegreya-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/lab.css">
 <script>
 // Paint the saved theme's base colour before anything loads, so there is no flash.
 try{var s=JSON.parse(localStorage.getItem("rc3")||"{}").set||{};document.documentElement.dataset.theme=s.theme||"stanczyk";var c=localStorage.getItem("rc3bg");if(c)document.documentElement.style.setProperty("--bg",c)}catch(e){}
@@ -41,6 +42,7 @@ try{var s=JSON.parse(localStorage.getItem("rc3")||"{}").set||{};document.documen
 <div id="app">
  <main id="v-home" class="view"><div class="boot"><div class="bootmark ru">Русский</div><div class="bootbar"><i></i></div></div></main>
  <main id="v-course" class="view" hidden></main>
+ <main id="v-lab" class="view" hidden></main>
  <main id="v-cards" class="view" hidden></main>
  <main id="v-stats" class="view" hidden></main>
  <main id="v-set" class="view" hidden></main>
@@ -49,6 +51,7 @@ try{var s=JSON.parse(localStorage.getItem("rc3")||"{}").set||{};document.documen
 <nav id="tabs" aria-label="Sections"><div class="tabbar">
  <button data-act="tab" data-v="home" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Study</span></button>
  <button data-act="tab" data-v="course"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Course</span></button>
+ <button data-act="tab" data-v="lab"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>Texts</span></button>
  <button data-act="tab" data-v="cards"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v12H4zM8 8V4h12v12h-4"/></svg><span>Cards</span></button>
  <button data-act="tab" data-v="stats"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-7M2 20h20"/></svg><span>Progress</span></button>
  <button data-act="tab" data-v="set"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg><span>Settings</span></button>
@@ -66,6 +69,19 @@ try{var s=JSON.parse(localStorage.getItem("rc3")||"{}").set||{};document.documen
  <div id="combo" hidden></div>
  <div class="sbody" id="sbody"></div>
  <div class="sfoot" id="sfoot"></div>
+</div>
+
+<div id="lab" hidden>
+ <div class="sh">
+  <button class="ibtn ghost" data-act="labQuit" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="sbar"><i id="lprog"></i></div>
+  <span class="scount" id="lcount"></span>
+  <button class="ibtn stbtn" data-act="labStress" id="lStress" aria-label="Toggle stress marks"><span>сл<b>о</b>во</span></button>
+  <button class="ibtn ghost" data-act="labMenu" aria-label="Options"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+ </div>
+ <div class="sbody" id="lbody"></div>
+ <div class="sfoot" id="lfoot"></div>
+ <div id="lgl" hidden></div>
 </div>
 
 <div id="sheet" hidden><div class="sp" role="dialog" aria-modal="true" id="sp"><div class="grab" aria-hidden="true"></div><div id="spc"></div></div></div>

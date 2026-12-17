@@ -1,0 +1,73 @@
+@ Подарок для мамы | рассказ | A present for Mum
+В субботу у мамы день рождения, и мы с братом решили купить ей подарок. У нас было три тысячи рублей. Брат сказал: «Давай купим перчатки: старые перчатки мама носит уже пять лет».
+В торговом центре мы сначала пошли в отдел, где продают кожаные вещи. Перчатки там были очень красивые, но стоили четыре тысячи. Продавец показал нам другие, дешевле, но у них не было маминого размера.
+Мы уже хотели идти домой, но я увидела красивый синий шарф. Он стоил меньше, чем перчатки, — тысячу восемьсот. Брат сказал, что шарф у мамы уже есть. «Есть, — ответила я, — но серый и старый, а синий — её любимый цвет».
+Мы купили шарф, а на остальные деньги — торт. Перчатки мы купим маме зимой, когда будет распродажа.
+= On Saturday it is Mum's birthday, and my brother and I decided to buy her a present. We had three thousand rubles. My brother said: "Let's buy gloves: Mum has been wearing her old gloves for five years already."
+= In the shopping centre we first went to the department where leather things are sold. The gloves there were very beautiful, but they cost four thousand. The salesman showed us other, cheaper ones, but they did not come in Mum's size.
+= We were about to go home when I saw a beautiful blue scarf. It cost less than the gloves: one thousand eight hundred. My brother said that Mum already has a scarf. "She does," I answered, "but it is grey and old, and blue is her favourite colour."
+= We bought the scarf, and with the rest of the money, a cake. We will buy Mum the gloves in winter, when there is a sale.
+* решить — to decide; сначала — first, at first; остальной — the rest of, remaining; мамин — Mum's; увидеть — to catch sight of
+? [detail] Why didn't they buy gloves in the leather department?
++ The pair they liked cost more than they had, and the cheaper pair did not come in their mother's size. // Paragraph two gives two separate obstacles, one for each pair of gloves.
+~ The gloves they liked were too expensive. // True, but it is half the story: a cheaper pair was offered and failed for another reason.
+- The department had no gloves in their mother's size. // Only the cheaper pair lacked her size. Nothing says the expensive pair did not fit.
+x Their mother already had new gloves. // She has worn the same old pair for five years.
+^ стоили четыре тысячи | не было маминого размера
+? [infer] What became of the brother's objection to the scarf?
++ It was answered: the scarf Mum owns is old and is not in the colour she loves. // The narrator agrees she has one («Есть…») and then gives two reasons why a new one still makes sense.
+~ He pointed out that their mother already has a scarf. // He did, but the choice stops before the reply that settled the matter.
+- He did not want to spend the money on a scarf. // His point was that she has one already. Money is not his argument.
+x He wanted to buy a cake instead. // The cake was bought with what was left, after the scarf.
+^ серый и старый
+? [num] How much money was left for the cake?
++ 1,200 rubles. // They had 3,000 and the scarf cost 1,800.
+~ Less than the scarf had cost. // True, 1,200 is less than 1,800, but the text lets you work out the exact sum.
+- 2,000 rubles. // That would mean a scarf for 1,000. «Тысячу восемьсот» is 1,800.
+x Nothing: the scarf took all they had. // They bought a cake «на остальные деньги», so money was left.
+^ У нас было три тысячи | тысячу восемьсот
+? [seq] When do they mean to buy the gloves?
++ In winter, when the sales are on. // The last sentence gives both the season and the occasion.
+~ Later, not for this birthday. // True, but the text is more exact than "later".
+- On Saturday, for the birthday. // Saturday is the birthday; the gloves are put off.
+x Never: they have given the idea up. // «Мы купим» is a plain promise.
+^ Перчатки мы купим маме зимой
+? [main] Which sentence sums the story up best?
++ When the planned present proved out of reach, they found another that suited their mother and put the first one off. // It covers the plan, the obstacle, the new choice and the ending.
+~ A brother and sister bought their mother a scarf and a cake for her birthday. // All true, but it leaves out the change of plan, which is what the story is about.
+- They chose a scarf because gloves cost too much before the winter sales. // Price stopped one pair and size the other; and the scarf was chosen for its colour, not only as a cheaper item.
+x They could not agree on a present and bought only a cake. // They agreed on the scarf and bought both.
+
+@ Зимняя распродажа в «Модном доме» | объявление | Winter sale at "Fashion House"
+Уважаемые покупатели! С понедельника по пятницу в торговом центре «Модный дом» большая зимняя распродажа.
+В женском отделе на втором этаже шубы и дублёнки стоят на двадцать процентов меньше. В мужском отделе на третьем этаже скидка на куртки — тридцать процентов, на костюмы — десять. В детском отделе скидки нет, но каждый покупатель получит подарок — детские перчатки.
+Внимание: в субботу и воскресенье цены будут обычные. Банковские карты мы не принимаем, только наличные деньги.
+Мы работаем с десяти часов утра до девяти вечера без перерыва.
+= Dear customers! From Monday to Friday there is a big winter sale at the "Fashion House" shopping centre.
+= In the women's department on the second floor, fur coats and sheepskin coats cost twenty percent less. In the men's department on the third floor the discount on jackets is thirty percent, on suits ten. In the children's department there is no discount, but every customer will receive a gift: children's gloves.
+= Note: on Saturday and Sunday prices will be the usual ones. We do not accept bank cards, only cash.
+= We are open from ten in the morning to nine in the evening with no break.
+* уважаемый — respected, dear (in a formal greeting); процент — percent; получить — to receive; принимать — to accept; наличные — cash; внимание — attention; обычный — usual, ordinary
+? [detail] Where is the biggest discount?
++ On men's jackets. // Thirty percent, the highest figure in the notice.
+~ In the men's department. // The right floor, but suits in that department get only ten percent.
+- On fur coats and sheepskin coats. // Those get twenty percent.
+x In the children's department. // «В детском отделе скидки нет.»
+^ скидка на куртки — тридцать процентов
+? [infer] A customer comes on Saturday with nothing but a bank card. What happens?
++ She finds the usual prices and cannot pay at all. // Two separate rules hit her: the sale ended on Friday, and cards are not accepted.
+~ She does not get the sale prices. // True, but it is the smaller of her two problems.
+- She can still get the discount if she pays in cash. // Cash solves the payment, not the date: on Saturday prices are normal.
+x She pays less than she would have on Friday. // The opposite: Friday was the last day of lower prices.
+^ в субботу и воскресенье цены будут обычные | Банковские карты мы не принимаем
+? [purpose] Why does the notice mention Saturday and Sunday?
++ To warn that the lower prices end before the weekend. // «Внимание» introduces a limit on the offer.
+~ To say what prices will be at the weekend. // True, but it misses that this is a warning attached to the sale.
+- To say that the store is closed at the weekend. // Prices «будут обычные»: the store is open.
+x To announce an extra weekend discount. // The weekend has no discount at all.
+? [detail] What does a customer in the children's department get?
++ A gift of children's gloves, but no reduction in price. // Both halves are in the same sentence.
+~ A gift. // True, and incomplete: the notice says what the gift is and what is not offered.
+- Children's gloves at a reduced price. // The gloves are free; nothing there is reduced.
+x Twenty percent off. // That is the women's department.
+^ В детском отделе скидки нет

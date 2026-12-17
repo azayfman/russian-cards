@@ -1,0 +1,422 @@
+// The Texts section: sentence drills, quick reads and reading analysis. Its progress is kept apart from the cards.
+import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, dkey, fmtSec, fmtN, pct } from './util.js';
+import { S, META, save, setS, logDay } from './store.js';
+import { REV, THEM0, lessonName } from './data.js';
+import { sfx, hap, speak, stopSpeak, actx } from './audio.js';
+import { addXP, celebQ, streak, grantFreeze } from './game.js';
+import { sheet, sheetUpdate, closeSheets, sheetOpen, modal, closeModal, toast, flash, confetti, pulse, sparkAt, tog, seg, sheetHead } from './ui.js';
+import { showCeleb, PRAISE } from './session.js';
+
+export const labHooks = { refresh() { }, tab() { return ''; } };
+export const QTYPES = ['Main idea', 'Detail', 'Inference', 'Cause and effect', 'Purpose', 'Tone and attitude', 'Meaning in context', 'Order and time', 'Who or what is meant', 'Numbers and amounts'];
+const ROLES = [['Best answer', 'ok'], ['True, but not the best answer', 'mid'], ['Tempting, but the text does not say it', 'no'], ['Ruled out by the text', 'no']];
+export const LEVELS = [['x1', '1', 'Notes, signs and short messages'], ['x1p', '1+', 'Announcements, letters, simple news'], ['x2', '2', 'News reports and factual articles'], ['x2p', '2+', 'Longer reports with background and opinion'], ['x3', '3', 'Commentary, argument, implied meaning']];
+const lname = n => n >= THEM0 ? 'Thematic unit ' + (n - 100) : 'Lesson ' + n;
+const lvName = k => 'Level ' + (LEVELS.find(l => l[0] === k) || ['', k])[1];
+const TIN = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
+
+// ---------------------------------------------------------------- progress (its own storage key)
+const KEY = 'rc3l';
+const fresh = () => ({ v: 1, seen: {}, miss: {}, tag: {}, typ: {}, pass: {}, day: {} });
+const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+const nums = (a, n) => Array.isArray(a) && a.length >= n && a.every(x => typeof x === 'number' && isFinite(x));
+function sane(j) {
+  const o = fresh(); if (!obj(j)) return o;
+  for (const k of ['seen', 'miss']) if (obj(j[k])) for (const f in j[k]) if (typeof j[k][f] === 'string' && /^[sqp]x?\d+p?$/.test(f) && /^[\w-]*$/.test(j[k][f]) && j[k][f].length % 4 === 0) o[k][f] = j[k][f];
+  if (obj(j.tag)) for (const k in j.tag) if (nums(j.tag[k], 2)) o.tag[k] = j.tag[k].slice(0, 2);
+  if (obj(j.typ)) for (const k in j.typ) if (nums(j.typ[k], 4) && QTYPES[k]) o.typ[k] = j.typ[k].slice(0, 4);
+  if (obj(j.pass)) for (const k in j.pass) if (nums(j.pass[k], 3)) o.pass[k] = j.pass[k].slice(0, 4);
+  if (obj(j.day)) for (const k in j.day) if (/^\d{4}-\d\d-\d\d$/.test(k) && nums(j.day[k], 7)) o.day[k] = j.day[k].slice(0, 7);
+  return o;
+}
+export let LB = fresh();
+try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.v === 1) LB = sane(j); } catch (e) { }
+let saveT = 0, SETS = {};
+function flushLab() { clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(LB)); } catch (e) { window.dispatchEvent(new CustomEvent('rc-storage-full')); } }
+const persist = () => { clearTimeout(saveT); saveT = setTimeout(flushLab, 400); };
+window.addEventListener('pagehide', flushLab); document.addEventListener('visibilitychange', () => { if (document.hidden) flushLab(); });
+const ids = s => { const o = []; for (let i = 0; i + 4 <= (s || '').length; i += 4) o.push(s.slice(i, i + 4)); return o; };
+const seenOf = f => SETS['s' + f] ??= new Set(ids(LB.seen[f]));
+const missOf = f => SETS['m' + f] ??= new Set(ids(LB.miss[f]));
+function markSeen(f, id) { const s = seenOf(f); if (s.has(id)) return; s.add(id); LB.seen[f] = (LB.seen[f] || '') + id; }
+function setMiss(f, id, on) { const s = missOf(f); if (on === s.has(id)) return; on ? s.add(id) : s.delete(id); LB.miss[f] = [...s].join(''); }
+const today = () => LB.day[dkey()] ??= [0, 0, 0, 0, 0, 0, 0];      // sentences, right, quick reads, best, passage questions, best, seconds
+export const labExport = () => JSON.parse(JSON.stringify(LB));
+export function labImport(j, replace) {
+  const o = sane(j); if (replace) LB = o; else {
+    for (const k of ['seen', 'miss']) for (const f in o[k]) LB[k][f] = [...new Set(ids(LB[k][f]).concat(ids(o[k][f])))].join('');
+    for (const f in LB.miss) { const s = new Set(ids(LB.seen[f])); LB.miss[f] = ids(LB.miss[f]).filter(x => s.has(x)).join(''); }
+    for (const k in o.tag) { const a = LB.tag[k]; if (!a || a[0] + a[1] < o.tag[k][0] + o.tag[k][1]) LB.tag[k] = o.tag[k]; }
+    for (const k in o.typ) { const a = LB.typ[k], n = x => x[0] + x[1] + x[2] + x[3]; if (!a || n(a) < n(o.typ[k])) LB.typ[k] = o.typ[k]; }
+    for (const k in o.pass) if (!LB.pass[k] || LB.pass[k][2] < o.pass[k][2]) LB.pass[k] = o.pass[k];
+    for (const k in o.day) if (!LB.day[k] || LB.day[k][0] + LB.day[k][2] + LB.day[k][4] < o.day[k][0] + o.day[k][2] + o.day[k][4]) LB.day[k] = o.day[k];
+  }
+  SETS = {}; flushLab();
+}
+export function labReset() { LB = fresh(); SETS = {}; flushLab(); }
+
+// ---------------------------------------------------------------- content
+let IX = null; const FILES = {};
+export async function labIndex() { if (!IX) { const j = await fetch('data/lab/index.json').then(r => r.ok ? r.json() : null).catch(() => null); IX = j && obj(j.s) ? j : { s: {}, q: {}, p: {} }; IX.ok = !!j; } return IX; }
+async function file(name) { if (!FILES[name]) { const j = await fetch(`data/lab/${name}.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!j) return null; FILES[name] = j; } return FILES[name]; }
+export const labCur = () => S.labCur || S.cur;
+const lessonKeys = kind => Object.keys(IX[kind]).filter(k => /^\d+$/.test(k)).map(Number).sort((a, b) => a - b);
+function scopeLessons(kind = 's') {
+  const all = lessonKeys(kind), cur = labCur(), rv = REV(cur);
+  if (S.labScope === 'pick') { const p = all.filter(n => S.labL.includes(n)); if (p.length) return p; }
+  if (S.labScope === 'upto') { const p = all.filter(n => n <= cur); if (p.length) return p; }
+  if (rv) { const p = all.filter(n => rv.includes(n)); if (p.length) return p; }
+  if (all.includes(cur)) return [cur];
+  const lower = all.filter(n => n < cur); return lower.length ? [lower[lower.length - 1]] : all.slice(0, 1);
+}
+function scopeText() {
+  const cur = labCur(), ls = scopeLessons('s');
+  if (S.labScope === 'pick' && S.labL.length) return [ls.length === 1 ? lname(ls[0]) : ls.length + ' lessons picked', 'Only the lessons you chose'];
+  if (S.labScope === 'upto') return ['Lessons 1–' + (cur >= THEM0 ? '38 and the thematic units' : cur), 'Everything up to ' + lname(cur).toLowerCase() + ', mixed'];
+  const one = ls.length === 1 ? ls[0] : null;
+  return [one ? lname(one) + ' · ' + lessonName(one) : lname(cur), one && one !== cur ? 'The nearest lesson with sentences' : S.labCur ? 'Chosen for this section' : 'Follows your current lesson'];
+}
+const sTotal = n => (IX.s[n] || []).reduce((a, t) => a + t[2], 0);
+const doneIn = (f, total) => Math.min(total, seenOf(f).size);
+const missCount = kind => Object.keys(LB.miss).filter(f => f[0] === kind).reduce((a, f) => a + missOf(f).size, 0);
+
+// ---------------------------------------------------------------- the Texts screen
+const ring = (p, label) => { const C = 2 * Math.PI * 42; return `<div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - clamp(p, 0, 1))}"/></svg><b><span>${Math.round(p * 100)}%<small>${label}</small></span></b></div>`; };
+export function renderLab() {
+  const el = $('#v-lab');
+  if (!IX) { el.innerHTML = `<div class="top"><h1 class="ru">Тексты<small>Loading…</small></h1></div>`; labIndex().then(() => { if (labHooks.tab() === 'lab') renderLab(); }); return; }
+  const top = `<div class="top"><h1 class="ru">Тексты<small>Sentences, quick reads and analysis</small></h1><button class="ibtn" data-act="labStats" aria-label="Progress in this section">${ic('chart')}</button><button class="ibtn" data-act="labSet" aria-label="Options for this section">${ic('sliders')}</button></div>`;
+  if (!Object.keys(IX.s).length && !Object.keys(IX.q).length && !Object.keys(IX.p).length) { el.innerHTML = top + `<div class="empty"><h2>${IX.ok ? 'Nothing here yet' : 'Couldn’t load this section'}</h2><p>${IX.ok ? 'The sentences have not been added.' : 'Check the connection, then open this tab again.'}</p></div>`; if (!IX.ok) IX = null; return; }
+  const sl = scopeLessons('s'), ql = scopeLessons('q'), pl = scopeLessons('p'), st = scopeText();
+  const sT = sl.reduce((a, n) => a + sTotal(n), 0), sD = sl.reduce((a, n) => a + doneIn('s' + n, sTotal(n)), 0);
+  const qT = ql.reduce((a, n) => a + (IX.q[n] || 0), 0), qD = ql.reduce((a, n) => a + doneIn('q' + n, IX.q[n] || 0), 0);
+  const pT = pl.reduce((a, n) => a + (IX.p[n] || []).length, 0), pD = pl.reduce((a, n) => a + doneIn('p' + n, (IX.p[n] || []).length), 0);
+  const xs = LEVELS.map(l => (IX.p[l[0]] || []).length), xT = xs.reduce((a, b) => a + b, 0), xD = LEVELS.reduce((a, l, i) => a + doneIn('p' + l[0], xs[i]), 0);
+  const d = LB.day[dkey()], sm = missCount('s'), qm = missCount('q');
+  const weak = weakTags(sl).slice(0, 3);
+  el.innerHTML = top + `<button class="panel deckrow" data-act="labScope"><div><b>${esc(st[0])}</b><small>${esc(st[1])}</small></div>${ic('sliders')}</button>
+  <section class="hero" style="margin-top:12px"><div class="hgrid"><div><h2>Sentence drills</h2><p class="sub">Fill in the ending or the verb form. ${sT ? `${fmtN(sT - sD)} of ${fmtN(sT)} still new` : 'No sentences for this lesson yet'}</p></div>${ring(sT ? sD / sT : 0, 'done')}</div>
+   <div class="cta"><button class="btn w" data-act="labGo" data-m="fill"${sT ? '' : ' disabled'}>${ic('play', 'fill')}Start</button><button class="btn g" data-act="labTopics"${sT ? '' : ' disabled'}>Grammar points</button></div></section>
+  ${sm ? `<button class="panel deckrow" data-act="labGo" data-m="fill" data-redo="1" style="margin-top:10px"><div><b>${sm} missed sentence${sm > 1 ? 's' : ''}</b><small>Go over the ones you got wrong</small></div>${ic('repeat')}</button>` : ''}
+  <h2 class="sec"><span>Reading</span></h2>
+  <div class="modes"><button class="mode" data-act="labGo" data-m="quick"${qT ? '' : ' disabled'}><i>${ic('zap')}</i><b>Quick read</b><small>${qT ? `A short text, one hard question · ${qT - qD} of ${qT} new` : 'None for this lesson yet'}</small></button>
+   <button class="mode" data-act="labPass"${pT + xT ? '' : ' disabled'}><i>${ic('book')}</i><b>Analysis</b><small>${pT + xT ? `Passages with exam-style questions · ${pT + xT - pD - xD} unread` : 'No passages yet'}</small></button></div>
+  ${qm ? `<button class="panel deckrow" data-act="labGo" data-m="quick" data-redo="1" style="margin-top:10px"><div><b>${qm} quick read${qm > 1 ? 's' : ''} to retry</b><small>The ones where you did not pick the best answer</small></div>${ic('repeat')}</button>` : ''}
+  ${d ? `<h2 class="sec"><span>Today in this section</span></h2><div class="sgrid" style="margin:0"><div><b>${d[0]}</b><small>sentences${d[0] ? ' · ' + pct(d[1], d[0]) + '%' : ''}</small></div><div><b>${d[2] + d[4]}</b><small>questions${d[2] + d[4] ? ' · ' + pct(d[3] + d[5], d[2] + d[4]) + '% best' : ''}</small></div><div><b>${Math.round(d[6] / 60)}</b><small>minutes</small></div></div>` : ''}
+  ${weak.length ? `<h2 class="sec"><span>Weak spots</span><button data-act="labTopics">All points</button></h2><div class="grp">${weak.map(t => tagRow(t)).join('')}</div>` : ''}
+  <h2 class="sec"><span>Know the questions</span></h2><div class="grp"><button class="row" data-act="labGuide"><i class="lead">${ic('compass')}</i><span>How to read for the best answer<small>What the four choices are doing, and how to tell them apart</small></span>${ic('next')}</button><button class="row" data-act="labStats"><i class="lead">${ic('chart')}</i><span>Your reading profile<small>${profileLine()}</small></span>${ic('next')}</button></div>`;
+}
+function tagStats(ls) {      // every grammar point of these lessons with what has been done
+  const out = []; for (const n of ls) for (const t of IX.s[n] || []) { const r = LB.tag[t[0]] || [0, 0]; out.push({ n, key: t[0], title: t[1], total: t[2], right: r[0], wrong: r[1] }); } return out;
+}
+const weakTags = ls => { const seen = new Set(); return tagStats(ls).filter(t => t.right + t.wrong >= 4 && t.wrong / (t.right + t.wrong) > .2 && !seen.has(t.key) && seen.add(t.key)).sort((a, b) => b.wrong / (b.right + b.wrong) - a.wrong / (a.right + a.wrong)); };
+const tagRow = t => { const n = t.right + t.wrong; return `<button class="row" data-act="labGo" data-m="fill" data-tag="${esc(t.key)}" data-n="${t.n}"><span>${esc(t.title)}<small>${lname(t.n)} · ${t.total} sentences${n ? ' · ' + pct(t.right, n) + '% right of ' + n : ''}</small></span>${n ? `<b>${pct(t.right, n)}%</b>` : ic('next')}</button>`; };
+function profileLine() {
+  const t = [0, 0, 0, 0]; for (const k in LB.typ) LB.typ[k].forEach((v, i) => t[i] += v); const n = t[0] + t[1] + t[2] + t[3];
+  return n ? `${pct(t[0], n)}% best answers over ${n} questions` : 'Appears after your first reading questions';
+}
+
+// ---------------------------------------------------------------- sheets
+function scopeSheet(upd) {
+  const all = lessonKeys('s'), cur = labCur();
+  const html = `${sheetHead('What to work on', 'Done')}<div class="grp">${seg('labScope', 'Lessons', '', [['cur', 'One lesson'], ['upto', 'Up to it'], ['pick', 'My pick']])}
+  <div class="row"><span>Lesson<small>${S.labCur ? 'Chosen for this section only' : 'Following the current lesson of your course'}</small></span><select class="inp" data-k="labCur" data-num="1" aria-label="Lesson"><option value="0"${S.labCur ? '' : ' selected'}>Follow my course (${S.cur >= THEM0 ? 'T' + (S.cur - 100) : S.cur})</option>${all.map(n => `<option value="${n}"${S.labCur === n ? ' selected' : ''}>${n >= THEM0 ? 'T' + (n - 100) : n} · ${esc(lessonName(n))}</option>`).join('')}</select></div></div>
+  ${S.labScope === 'pick' ? `<div class="mod"><span>Lessons in the mix</span><button data-act="labPickAll">${all.every(n => S.labL.includes(n)) ? 'Clear' : 'Select all'}</button></div><div class="grp">${all.map(n => `<button class="row${S.labL.includes(n) ? ' on' : ''}" data-act="labPickL" data-n="${n}"><span>${lname(n)} · ${esc(lessonName(n))}<small>${doneIn('s' + n, sTotal(n))} of ${sTotal(n)} sentences done</small></span><i class="sw"></i></button>`).join('')}</div>` : `<p class="note">${S.labScope === 'upto' ? 'Sentences, quick reads and lesson passages are drawn from every lesson up to ' + lname(cur).toLowerCase() + '.' : 'A review lesson brings in the lessons it reviews.'}</p>`}`;
+  upd ? sheetUpdate(html) : sheet(html, () => labHooks.refresh());
+}
+function topicsSheet() {
+  const ls = scopeLessons('s'), ts = tagStats(ls); let html = `${sheetHead('Grammar points', '')}<p class="note" style="margin:-6px 4px 12px">Tap a point to drill only that. New sentences come first; nothing repeats until you have seen them all.</p>`;
+  for (const n of ls) { const mine = ts.filter(t => t.n === n); if (!mine.length) continue; html += `<div class="mod"><span>${lname(n)} · ${esc(lessonName(n))}</span><button data-act="labGo" data-m="fill" data-n="${n}">All ${sTotal(n)}</button></div><div class="grp">${mine.map(tagRow).join('')}</div>`; }
+  sheet(html);
+}
+function passSheet(upd) {
+  const exam = S.labSrc === 'exam', files = exam ? [S.labLevel] : scopeLessons('p').map(String); let rows = '', n = 0, un = 0;
+  for (const k of files) for (const p of IX.p[k] || []) { const f = 'p' + k, r = LB.pass[f + ':' + p[0]]; n++; if (!r) un++; rows += `<button class="crow" data-act="labRead" data-f="${f}" data-id="${esc(p[0])}"><i class="dot ${r ? (r[0] === r[1] ? 'mature' : 'young') : ''}"></i><span><b class="ru">${esc(p[1])}</b><small>${esc(p[3])} · ${p[5]} words · ${p[4]} questions${exam ? '' : ' · ' + lname(+k).toLowerCase()}${r ? ' · ' + r[0] + ' of ' + r[1] + ' best' : ''}</small></span><span class="tg">${ic('next')}</span></button>`; }
+  const lv = LEVELS.find(l => l[0] === S.labLevel) || LEVELS[0];
+  const html = `${sheetHead('Analysis', '')}<p class="note" style="margin:-6px 4px 12px">Read the passage, answer every question, then see why each choice is best, weaker, tempting or wrong.</p>
+  <div class="grp">${seg('labSrc', 'Passages', '', [['lesson', 'My lessons'], ['exam', 'Exam ladder']])}${exam ? seg('labLevel', 'Level', esc(lv[2]), LEVELS.map(l => [l[0], l[1] + ((IX.p[l[0]] || []).length ? '' : ' ·')])) : ''}</div>
+  ${n ? `<div class="cta" style="margin:12px 0"><button class="btn p" data-act="labRead" data-next="1"${un ? '' : ' disabled'}>${ic('play', 'fill')}${un ? 'Next unread passage' : 'All read'}</button></div><div class="grp">${rows}</div>` : `<div class="empty"><h2>No passages here yet</h2><p>${exam ? 'This level has not been written yet.' : 'Try the exam ladder, or widen the lessons.'}</p></div>`}`;
+  upd ? sheetUpdate(html) : sheet(html, () => labHooks.refresh());
+}
+export const labRows = () => [
+  seg('labInput', 'Sentence drills: answer by', 'Mixed switches between choosing and typing', [['choose', 'Choosing'], ['type', 'Typing'], ['mix', 'Mixed']]),
+  seg('labN', 'Sentences per round', '', [[10, '10'], [20, '20'], [30, '30'], [50, '50']]),
+  seg('labEn', 'English for each sentence', '', [['always', 'Always'], ['after', 'After I answer'], ['never', 'Never']]),
+  tog('labHint', 'Dictionary form under the gap', 'Off leaves you to work out which word is missing'),
+  seg('labRule', 'Explain the rule', '', [['wrong', 'When I miss'], ['always', 'Every time'], ['never', 'Never']]),
+  tog('labTagFirst', 'Name the grammar point first', 'Shows what is being tested before you answer. Easier'),
+  tog('labRetry', 'Bring back missed sentences', 'Later in the same round'),
+  tog('labSay', 'Read each sentence aloud', 'After you answer'),
+  seg('labQN', 'Quick reads per round', '', [[5, '5'], [10, '10'], [15, '15'], [20, '20']]),
+  seg('labQFeed', 'Quick reads: show the answer', '', [['each', 'After each one'], ['end', 'At the end']]),
+  tog('labStrike', 'Cross out choices', 'A small × beside each choice, to rule it out as you think'),
+  tog('labHalf', 'Half a point for the second-best answer', 'Exams give nothing for it'),
+  seg('labGloss', 'Tap a word in a passage to translate it', '', [['never', 'Never'], ['after', 'After answering'], ['always', 'Any time']]),
+  seg('labAskEn', 'English version after a passage', '', [['ask', 'Ask me'], ['always', 'Always'], ['never', 'Never']]),
+  tog('labTimer', 'Time each passage'),
+  seg('labFont', 'Passage text size', '', [[0, 'S'], [1, 'M'], [2, 'L'], [3, 'XL']]),
+  tog('labCount', 'Count toward streak, goal and XP', 'Off keeps this section entirely apart from the cards'),
+];
+const setSheet = () => sheet(`${sheetHead('Texts options', 'Done')}<div class="grp">${labRows().join('')}</div>`, () => { if (LS && !LS.fin) LS.redraw && LS.redraw(); else labHooks.refresh(); }, { push: sheetOpen() });
+function statsSheet() {
+  const t = [0, 0, 0, 0]; for (const k in LB.typ) LB.typ[k].forEach((v, i) => t[i] += v); const n = t[0] + t[1] + t[2] + t[3];
+  let sr = 0, sw = 0; for (const k in LB.tag) { sr += LB.tag[k][0]; sw += LB.tag[k][1]; }
+  const days = []; for (let i = 13; i >= 0; i--) { const dt = new Date(Date.now() - i * 864e5), k = dkey(dt.getTime()), d = LB.day[k]; days.push([dt.getDate(), d ? d[0] + d[2] + d[4] : 0]); } const mx = Math.max(1, ...days.map(d => d[1]));
+  const types = Object.keys(LB.typ).map(k => ({ k: +k, a: LB.typ[k], n: LB.typ[k].reduce((x, y) => x + y, 0) })).filter(x => x.n).sort((a, b) => a.a[0] / a.n - b.a[0] / b.n);
+  let coach = 'Answer some reading questions and this will show which kind of wrong answer catches you most.';
+  if (n >= 8) { const miss = n - t[0]; coach = !miss ? 'Every pick so far was the best answer.' : t[1] >= t[2] && t[1] >= t[3] ? 'Most of your misses are answers that are true but not the best. Before you choose, ask which option covers the whole question, not just one correct detail.' : t[2] >= t[3] ? 'Most of your misses are tempting answers that go a step further than the text. Check every word of the choice against the passage: one unsupported detail makes it wrong.' : 'Most of your misses are answers the text rules out. Slow down on the passage itself: reread the sentence the question points to before looking at the choices.'; }
+  const ix = IX || { s: {} }, tags = []; for (const ln in ix.s) for (const tg of ix.s[ln]) { const r = LB.tag[tg[0]]; if (r && r[0] + r[1] && !tags.some(x => x.key === tg[0])) tags.push({ key: tg[0], title: tg[1], n: +ln, total: tg[2], right: r[0], wrong: r[1] }); }
+  tags.sort((a, b) => a.right / (a.right + a.wrong) - b.right / (b.right + b.wrong));
+  sheet(`${sheetHead('Progress in Texts', '')}<div class="sgrid" style="margin-top:0"><div><b>${fmtN(sr + sw)}</b><small>sentences${sr + sw ? ' · ' + pct(sr, sr + sw) + '%' : ''}</small></div><div><b>${fmtN(n)}</b><small>reading questions</small></div><div><b>${Object.keys(LB.pass).length}</b><small>passages read</small></div></div>
+  <div class="mod">Last 14 days</div><div class="panel"><div class="lbars">${days.map(d => `<div><i style="height:${Math.max(3, d[1] / mx * 100)}%"${d[1] ? '' : ' class="z"'}></i><small>${d[0]}</small></div>`).join('')}</div></div>
+  <div class="mod">Which answers you pick</div><div class="panel">${n ? `<div class="lsplit"><i class="ok" style="flex:${t[0]}"></i><i class="mid" style="flex:${t[1]}"></i><i class="no" style="flex:${t[2]}"></i><i class="x" style="flex:${t[3]}"></i></div><div class="legend"><span><i style="background:var(--good)"></i>${t[0]} best</span><span><i style="background:var(--warn)"></i>${t[1]} true but weaker</span><span><i style="background:var(--bad)"></i>${t[2]} tempting</span><span><i style="background:var(--faint)"></i>${t[3]} ruled out</span></div>` : ''}<p class="note" style="margin:${n ? 12 : 0}px 0 0">${coach}</p></div>
+  ${types.length ? `<div class="mod">By kind of question, weakest first</div><div class="grp">${types.map(x => `<div class="row"><span>${QTYPES[x.k]}<small>${x.n} question${x.n > 1 ? 's' : ''} · ${x.a[1]} weaker · ${x.a[2]} tempting · ${x.a[3]} ruled out</small></span><b>${pct(x.a[0], x.n)}%</b></div>`).join('')}</div>` : ''}
+  ${tags.length ? `<div class="mod">Grammar points, weakest first</div><div class="grp">${tags.slice(0, 40).map(tagRow).join('')}</div>` : ''}
+  <div class="mod"></div><div class="grp"><button class="row danger" data-act="labWipe"><span>Reset progress in Texts<small>Sentences seen, scores and this profile. Your cards are not touched</small></span>${ic('trash')}</button></div>`, null, { push: sheetOpen() });
+}
+const GUIDE = `<div class="panel lguide"><p>Every reading question here has four choices built the same way. Knowing the pattern is half the skill.</p>
+<h3><i class="ok"></i>The best answer</h3><p>It answers exactly what was asked and covers the whole of it. Everything in it can be pointed to in the text.</p>
+<h3><i class="mid"></i>True, but weaker</h3><p>Nothing in it is false. It is narrower, vaguer, or about a side detail. This is the one that costs the most points, because it feels right. Ask: does another choice say this and more?</p>
+<h3><i class="no"></i>Tempting</h3><p>Most of it matches the text, then one piece goes further: a stronger word (all, never, must), a cause the text does not give, a detail borrowed from another sentence. One unsupported piece makes the whole choice wrong.</p>
+<h3><i class="x"></i>Ruled out</h3><p>The text says otherwise. If you understood the passage you can cross it out at once, which leaves three.</p>
+<h3>A way to work</h3><p>1. Read the question before the passage, so you know what to look for.<br>2. Read the whole passage once without stopping at unknown words.<br>3. Find the sentence that holds the answer and reread only that.<br>4. Cross out the choice the text rules out.<br>5. Test each remaining choice word by word against the text. Drop the one that adds something.<br>6. Between the last two, take the one that answers more of the question.</p>
+<h3>Words that change everything</h3><p><b class="ru">не, ни, без, кроме</b> turn a statement around. <b class="ru">только, лишь, даже, уже, ещё</b> narrow or widen it. <b class="ru">но, однако, хотя, зато</b> announce that the important part comes next. <b class="ru">потому что, поэтому, из-за, благодаря</b> mark cause and result: check which side is which.</p>
+<h3>After you answer</h3><p>Open the English version and compare it with what you thought the passage said. A wrong answer usually comes from one misread sentence, and finding that sentence teaches more than the score does.</p></div>`;
+
+// ---------------------------------------------------------------- the session screen
+let LS = null;
+const lbody = $('#lbody'), lfoot = $('#lfoot');
+const nm = v => { let t = plain(v).trim().toLowerCase().replace(/\s+/g, ' '); if (S.yoEqual) t = t.replace(/ё/g, 'е'); return t; };
+const mixH = t => String(t).split(/\{([^}]*)\}/).map((p, i) => i % 2 ? `<span class="ru">${ruH(p)}</span>` : esc(p)).join('');
+const isDash = a => plain(a).trim() === '—';
+function gapH(it, fill, cls) { const [a, b] = it[2].split('{}'); return ruH(a) + `<span class="gap${fill == null ? '' : ' f'}${cls ? ' ' + cls : ''}">${fill == null ? '' : isDash(fill) ? '∅' : ruH(fill)}</span>` + ruH(b || ''); }
+const fullText = it => { const [a, b] = it[2].split('{}'); return (a + (isDash(it[3]) ? '' : it[3]) + (b || '')).replace(/\s+([.,!?;:])/g, '$1').replace(/\s+/g, ' ').trim(); };
+const wordsH = s => esc(s).replace(/[А-Яа-яЁё́]+/g, w => `<span class="w">${w.replace(/([а-яёА-ЯЁ])́/g, '<span class="st">$1</span>').replace(/́/g, '')}</span>`);
+const kbd = () => `<div class="kbd">${['йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбюё'].map(r => `<div>${[...r].map(k => `<button data-act="labKb" data-k="${k}">${k}</button>`).join('')}</div>`).join('')}<div><button data-act="labKb" data-k="-">-</button><button class="wide" data-act="labKb" data-k=" ">пробел</button><button class="wide" data-act="labKb" data-k="bs" aria-label="Delete">${ic('back')}</button></div></div>`;
+function openSes(mode, extra) {
+  stopSpeak(); LS = Object.assign({ mode, pos: 0, cleared: 0, total: 0, right: 0, wrong: 0, score: 0, combo: 0, best: 0, xp: 0, t0: Date.now(), last: Date.now(), missed: new Map(), wrongIds: new Set(), byTag: {}, ans: [], fin: false }, extra);
+  const e = $('#lab'); e.style.height = e.style.top = e.style.bottom = ''; e.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#lStress').classList.toggle('on', !!S.stress); actx(); sfx('start');
+}
+function closeSes() {
+  const s = LS; if (!s) return; clearTimeout(s.timer); clearInterval(s.clock); stopSpeak(); hideGloss(); if (s.firstToday) { const n = streak(); n && celebQ.unshift({ streak: n, freeze: grantFreeze(n) }); }
+  LS = null; const e = $('#lab'); e.hidden = true; e.style.height = e.style.top = e.style.bottom = ''; document.body.classList.remove('in-session'); document.body.style.overflow = ''; lbody.innerHTML = ''; lfoot.innerHTML = ''; flushLab(); labHooks.refresh(); if (celebQ.length) setTimeout(showCeleb, 300);
+}
+function head() { const s = LS; if (!s) return; $('#lprog').style.width = clamp(s.cleared / Math.max(1, s.total) * 100, 0, 100) + '%'; if (!(s.mode === 'deep' && S.labTimer && !s.fin)) $('#lcount').textContent = s.cleared + '/' + s.total; }
+// Count one answer: the round's score, time, and (unless switched off) the day's goal, streak and XP.
+function tally(ok, xp) {
+  const s = LS, now = Date.now(); if (ok) { s.right++; s.combo++; s.best = Math.max(s.best, s.combo); } else { s.wrong++; s.combo = 0; }
+  const secs = Math.min(90, Math.round((now - s.last) / 1000)); s.last = now; today()[6] += secs;
+  if (S.labCount) { const L = logDay(); if (L.n === 0) s.firstToday = true; L.n++; if (ok) L.c++; L.t += Math.min(60, secs); META.tot.n = (META.tot.n || 0) + 1; s.xp += addXP(xp); save(); }
+}
+function react(ok, el) { sfx(ok ? 'good' : 'wrong', LS ? LS.combo : 0); hap(ok ? 'light' : 'bad'); pulse(ok ? .6 : -.9); flash(ok ? 'good' : 'bad'); if (ok && el) sparkAt(el, 12); }
+// New items first, spread across the grammar points; once everything has been seen, missed ones and then the oldest.
+function draw(pool, n, keyOf) {
+  const neu = pool.filter(x => !seenOf(x.f).has(x.it[0])), groups = {}; for (const x of shuffle(neu)) (groups[keyOf ? keyOf(x) : ''] ??= []).push(x);
+  const order = shuffle(Object.keys(groups)), out = []; while (out.length < n && order.some(k => groups[k].length)) for (const k of order) { if (out.length >= n) break; const x = groups[k].pop(); x && out.push(x); }
+  if (out.length < n) {
+    const pos = {}, old = pool.filter(x => seenOf(x.f).has(x.it[0])); for (const x of old) { const str = LB.seen[x.f] || ''; x._o = (missOf(x.f).has(x.it[0]) ? -1e6 : 0) + (pos[x.f] ??= Object.fromEntries(ids(str).map((id, i) => [id, i])))[x.it[0]]; }
+    out.push(...old.sort((a, b) => a._o - b._o).slice(0, n - out.length)); if (old.length && !neu.length) LS_NOTE = 'You have seen every one of these. Starting again with the ones you missed and the oldest.';
+  }
+  return shuffle(out);
+}
+let LS_NOTE = '';
+
+// ----- sentence drills
+async function startFill(o = {}) {
+  await labIndex(); const ls = o.n ? [o.n] : scopeLessons('s'), data = (await Promise.all(ls.map(n => file('s' + n)))).filter(Boolean); let pool = [];
+  for (const d of data) for (const it of d.items) { const tag = d.tags[it[1]]; if (o.tag && tag[0] !== o.tag) continue; pool.push({ f: 's' + d.n, n: d.n, it, tag }); }
+  if (o.redo) { pool = []; for (const f of Object.keys(LB.miss).filter(f => f[0] === 's')) { const d = await file(f); if (d) for (const it of d.items) if (missOf(f).has(it[0])) pool.push({ f, n: d.n, it, tag: d.tags[it[1]] }); } }
+  if (!pool.length) { toast(o.redo ? 'Nothing to go over' : 'No sentences here yet', o.redo ? '' : 'Pick another lesson', 'info'); sfx('err'); return; }
+  LS_NOTE = ''; const q = o.redo ? shuffle(pool).slice(0, S.labN) : draw(pool, S.labN, x => x.tag[0]);
+  closeSheets(); openSes('fill', { q, total: q.length, opts: o, redraw: () => { if (LS.cur && !LS.cur.done) showFill(true); } }); if (LS_NOTE) setTimeout(() => toast('Second lap', LS_NOTE, 'repeat'), 700); showFill();
+}
+function showFill(same) {
+  const s = LS; clearTimeout(s.timer); s.go = null; head(); if (s.pos >= s.q.length) return finish();
+  const x = s.q[s.pos], it = x.it, old = same && s.cur, choose = old ? old.choose : it[5].length > 0 && (isDash(it[3]) || it[5].some(isDash) || S.labInput === 'choose' || (S.labInput === 'mix' && rnd(2) === 0));
+  const q = s.cur = { x, done: false, choose, opts: old ? old.opts : choose ? shuffle([it[3], ...it[5]]) : null }, short = choose && q.opts.every(o => plain(o).length <= 13);
+  lbody.innerHTML = `<div class="qcard lcard"><div class="qlabel">${S.labTagFirst ? esc(x.tag[1]) : lname(x.n) + (x.again ? ' · once more' : '')}</div><div class="lsent ru" id="lsent">${gapH(it)}</div>${it[4] && S.labHint ? `<div class="lhint ru">(${ruH(it[4])})</div>` : ''}<div class="len" id="len"${S.labEn === 'always' ? '' : ' hidden'}>${esc(it[6])}</div></div>` +
+    (choose ? `<div class="opts${short ? ' two' : ''}">${q.opts.map((o, i) => `<button class="opt ru" data-act="labPick" data-i="${i}"><kbd>${i + 1}</kbd><span>${isDash(o) ? '— <small>no word</small>' : ruH(o)}</span></button>`).join('')}</div>`
+      : `<input class="tin ru" id="ltin" lang="ru" ${TIN} enterkeyhint="done" placeholder="${it[4] ? 'the right form' : 'the missing word'}"${S.kbd ? ' readonly inputmode="none"' : ''}>${S.kbd ? kbd() : ''}`) + '<div id="lfb"></div>';
+  lfoot.innerHTML = choose ? '' : `<div class="frow"><button class="btn s" data-act="labSkip">Don’t know</button><button class="btn p" data-act="labCheck">Check</button></div>`;
+  lbody.scrollTop = 0; if (!choose && !S.kbd) try { $('#ltin').focus({ preventScroll: true }); } catch (e) { }
+}
+function fillDone(val, giveUp) {
+  const s = LS, q = s.cur; if (!q || q.done) return; const x = q.x, it = x.it;
+  if (!giveUp && !q.choose && !String(val).trim()) { try { $('#ltin').focus(); } catch (e) { } return; }
+  q.done = true; q.val = val; const ok = q.ok = !giveUp && [it[3], ...(it[7] || [])].some(a => nm(a) === nm(val)), id = x.it[0], rule = S.labRule === 'always' || (S.labRule === 'wrong' && !ok);
+  markSeen(x.f, id); (LB.tag[x.tag[0]] ??= [0, 0])[ok ? 0 : 1]++; (s.byTag[x.tag[0] + '|' + x.n] ??= [x.tag[1], 0, 0])[ok ? 1 : 2]++;
+  if (!ok) { setMiss(x.f, id, true); s.wrongIds.add(x.f + id); s.missed.set(x.f + id, x); } else if (!s.wrongIds.has(x.f + id)) setMiss(x.f, id, false);
+  const d = today(); d[0]++; if (ok) d[1]++; tally(ok, ok ? (q.choose ? 5 : 8) : 1); persist();
+  $('#lsent').innerHTML = gapH(it, it[3], ok ? 'ok' : 'no'); if (S.labEn !== 'never') $('#len').hidden = false;
+  if (q.choose) $$('.opt', lbody).forEach((b, k) => { b.classList.add(nm(q.opts[k]) === nm(it[3]) ? 'ok' : q.opts[k] === val ? 'no' : 'dim'); b.disabled = true; });
+  else { const inp = $('#ltin'); inp.readOnly = true; inp.classList.add(ok ? 'ok' : 'no'); try { inp.blur(); } catch (e) { } const k = $('.kbd', lbody); k && k.remove(); }
+  $('#lfb').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}" id="lres"><b${ok ? ' class="ru"' : ''}>${ok ? ruH(PRAISE[rnd(PRAISE.length)]) : giveUp ? 'Here it is' : 'Not quite'}</b>${ok ? '' : `<span class="ans ru">${isDash(it[3]) ? 'no word goes here' : ruH(it[3])}</span>`}${!ok && !giveUp && !q.choose ? `<small>You wrote: ${esc(String(val).trim())}</small>` : ''}</div>${rule ? `<div class="lrule"><b>${esc(x.tag[1])}</b>${mixH(x.tag[2])}</div>` : ''}<button class="chip lsay" data-act="say" data-say="${esc(fullText(it))}" data-tts="1">${ic('speaker')}Hear the sentence</button>`;
+  react(ok, $('.lcard', lbody)); if (S.labSay) speak(fullText(it), { force: true, tts: true });
+  const go = () => { if (LS !== s || s.cur !== q) return; s.go = null; x.tries = (x.tries || 0) + 1; if (!q.ok && S.labRetry && x.tries < 2) s.q.splice(Math.min(s.q.length, s.pos + 4 + rnd(3)), 0, Object.assign({}, x, { again: true })); else s.cleared++; s.pos++; showFill(); };
+  if (ok && S.autoAdv && !rule && !S.labSay) { s.timer = setTimeout(go, Math.max(700, S.advMs)); lfoot.innerHTML = ''; }
+  else { s.go = go; lfoot.innerHTML = `<div class="frow">${!ok && !giveUp && !q.choose ? '<button class="btn s" data-act="labOver">I was right</button>' : ''}<button class="btn p" data-act="labCont">Continue</button></div>`; requestAnimationFrame(() => { const r = $('#lfb'); r && r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }); }
+}
+function fillOverride() {
+  const s = LS, q = s && s.cur; if (!q || !q.done || q.ok || s.mode !== 'fill') return; q.ok = true; const x = q.x, id = x.it[0], T = LB.tag[x.tag[0]], b = s.byTag[x.tag[0] + '|' + x.n], d = today();
+  T[1]--; T[0]++; b[2]--; b[1]++; d[1]++; s.wrong--; s.right++; s.missed.delete(x.f + id); s.wrongIds.delete(x.f + id); setMiss(x.f, id, false); if (S.labCount) { logDay().c++; save(); } persist();
+  $('#lres').className = 'res ok'; $('#lres').innerHTML = '<b>Counted as correct</b>'; const o = $('[data-act=labOver]', lfoot); o && o.remove(); sfx('good'); hap('ok');
+}
+
+// ----- quick reads
+async function startQuick(o = {}) {
+  await labIndex(); let pool = []; const fs = o.redo ? Object.keys(LB.miss).filter(f => f[0] === 'q') : scopeLessons('q').map(n => 'q' + n);
+  for (const f of fs) { const d = await file(f); if (d) for (const it of d.items) if (!o.redo || missOf(f).has(it[0])) pool.push({ f, n: d.n, it }); }
+  if (!pool.length) { toast(o.redo ? 'Nothing to retry' : 'No quick reads here yet', o.redo ? '' : 'Pick another lesson', 'info'); sfx('err'); return; }
+  LS_NOTE = ''; const q = o.redo ? shuffle(pool).slice(0, S.labQN) : draw(pool, S.labQN, x => x.it[1]);
+  closeSheets(); openSes('quick', { q, total: q.length, opts: o, redraw: () => { if (LS.cur && !LS.cur.done) showQuick(true); } }); if (LS_NOTE) setTimeout(() => toast('Second lap', LS_NOTE, 'repeat'), 700); showQuick();
+}
+const choicesH = (texts, qi, sel, struck) => `<div class="opts rdo">${texts.map((t, i) => `<div class="optw${struck && struck.has(i) ? ' struck' : ''}"><button class="opt${sel === i ? ' sel' : ''}" data-act="labPick" data-i="${i}"${qi != null ? ` data-q="${qi}"` : ''}><kbd>${'ABCD'[i]}</kbd><span>${esc(t)}</span></button>${S.labStrike ? `<button class="xbtn" data-act="labStrike" data-i="${i}"${qi != null ? ` data-q="${qi}"` : ''} aria-label="Cross out choice ${'ABCD'[i]}">${ic('x')}</button>` : ''}</div>`).join('')}</div>`;
+// The four choices once answered: what each one was, and why.
+const reviewH = (choices, order, pick) => `<div class="opts rdo done">${order.map((r, i) => `<div class="optw"><div class="opt ${r === 0 ? 'ok' : pick === i ? ROLES[r][1] : 'dim'}${pick === i ? ' you' : ''}"><kbd>${'ABCD'[i]}</kbd><span>${esc(Array.isArray(choices[r]) ? choices[r][0] : choices[r])}<small class="rl r${r}">${ROLES[r][0]}${pick === i ? ' · your choice' : ''}</small>${Array.isArray(choices[r]) && choices[r][1] ? `<small class="why">${esc(choices[r][1])}</small>` : ''}</span></div></div>`).join('')}</div>`;
+function showQuick(same) {
+  const s = LS; clearTimeout(s.timer); s.go = null; head(); if (s.pos >= s.q.length) return finish();
+  const x = s.q[s.pos], it = x.it, old = same && s.cur, q = s.cur = old || { x, done: false, order: shuffle([0, 1, 2, 3]), struck: new Set() };
+  lbody.innerHTML = `<div class="qcard rcard"><div class="qlabel">Quick read · ${lname(x.n)}</div><div class="rtxt ru">${ruH(it[2])}</div><div class="cbtns"><button data-act="say" data-say="${esc(it[2])}" data-tts="1" aria-label="Listen">${ic('speaker')}</button></div></div><div class="rq">${esc(it[4])}</div><div id="lch">${choicesH(q.order.map(r => it[5][r]), null, null, q.struck)}</div><div id="lfb"></div>`;
+  lfoot.innerHTML = ''; lbody.scrollTop = 0;
+}
+function recRead(type, role, kind) { (LB.typ[type] ??= [0, 0, 0, 0])[role]++; const d = today(); d[kind === 'q' ? 2 : 4]++; if (!role) d[kind === 'q' ? 3 : 5]++; LS.score += role === 0 ? 1 : role === 1 && S.labHalf ? .5 : 0; tally(role === 0, role === 0 ? 12 : role === 1 ? 5 : 1); }
+function quickPick(i) {
+  const s = LS, q = s.cur; if (!q || q.done) return; q.done = true; const x = q.x, it = x.it, role = q.role = q.order[i];
+  markSeen(x.f, it[0]); setMiss(x.f, it[0], role !== 0); recRead(it[1], role, 'q'); persist(); s.ans.push({ x, role, order: q.order, pick: i }); if (role) s.missed.set(x.f + it[0], x);
+  const go = () => { if (LS !== s || s.cur !== q) return; s.go = null; s.cleared++; s.pos++; showQuick(); };
+  if (S.labQFeed === 'end') { sfx('tap'); hap(); $$('.opt', lbody).forEach((b, k) => { b.disabled = true; if (k === i) b.classList.add('sel'); }); s.timer = setTimeout(go, 260); return; }
+  $('#lch').innerHTML = reviewH(it[5], q.order, i);
+  $('#lfb').innerHTML = `<div class="lrule"><b>${QTYPES[it[1]]}</b>${esc(it[6])}</div><div class="len lenq" id="len" hidden>${esc(it[3])}</div><button class="chip lsay" data-act="labEn">${ic('text')}English</button>`;
+  react(role === 0, $('.rcard', lbody)); if (role === 1) toastOnce('weaker', 'So close', 'That answer is true. Another one answers the question more fully.');
+  s.go = go; lfoot.innerHTML = `<div class="frow"><button class="btn p" data-act="labCont">Continue</button></div>`; requestAnimationFrame(() => { const r = $('#lfb'); r && r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+}
+function toastOnce(k, a, b) { if (META.seenTips['lab' + k]) return; META.seenTips['lab' + k] = 1; save(); setTimeout(() => toast(a, b, 'bulb'), 500); }
+
+// ----- analysis: a passage and its questions
+async function startDeep(f, id) {
+  await labIndex(); const d = await file(f), P = d && d.items.find(p => p.id === id); if (!P) { toast('Couldn’t open that passage', 'Check the connection and try again', 'info'); sfx('err'); return; }
+  closeSheets(); openSes('deep', { f, P, total: P.q.length, pick: P.q.map(() => null), ord: P.q.map(() => shuffle([0, 1, 2, 3])), struck: P.q.map(() => new Set()), en: false, looked: 0, redraw: () => { if (!LS.fin) { const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; } } });
+  if (S.labTimer) LS.clock = setInterval(() => { if (LS && !LS.fin) $('#lcount').textContent = fmtSec((Date.now() - LS.t0) / 1000); }, 1000);
+  showPass(); toastOnce('deep', 'Answer all the questions, then submit', 'You can change an answer until you submit. Nothing is marked before that.');
+}
+const passTag = s => s.f[1] === 'x' ? lvName(s.f.slice(1)) : lname(+s.f.slice(1));
+function qBlock(Q, qi) {
+  const s = LS;
+  if (!s.fin) return `<div class="pq" id="pq${qi}"><div class="pqh"><b>${qi + 1}</b><span>${esc(Q[1])}</span></div>${choicesH(s.ord[qi].map(r => Q[2][r][0]), qi, s.pick[qi], s.struck[qi])}</div>`;
+  const r = s.roles[qi];
+  return `<div class="pq done" id="pq${qi}"><div class="pqh"><b class="${ROLES[r][1]}">${qi + 1}</b><span>${esc(Q[1])}</span></div><div class="pqm"><span class="pchip">${QTYPES[Q[0]]}</span>${Q[3].length ? `<button class="chip" data-act="labEv" data-q="${qi}">${ic('eye')}Show it in the text</button>` : ''}</div>${reviewH(Q[2], s.ord[qi], s.pick[qi])}</div>`;
+}
+function showPass() {
+  const s = LS, P = s.P, canGloss = S.labGloss === 'always' || (s.fin && S.labGloss !== 'never'), best = s.fin ? s.roles.filter(r => r === 0).length : 0, n = P.q.length; hideGloss();
+  const cnt = s.fin ? [0, 1, 2, 3].map(r => s.roles.filter(x => x === r).length) : null;
+  lbody.innerHTML = `<div class="pass f${S.labFont}"><div class="phead"><div><span class="pchip">${esc(P.g)}</span><span class="pchip">${passTag(s)}</span></div><h2 class="ru">${wordsH(P.t)}</h2>${s.fin && s.en ? `<div class="pte">${esc(P.te)}</div>` : ''}</div>
+  ${s.fin ? `<div class="panel pscore"><b>${best} of ${n}</b><div><span>best answers${s.secs ? ' · ' + fmtSec(s.secs) : ''}</span><div class="lsplit"><i class="ok" style="flex:${cnt[0]}"></i><i class="mid" style="flex:${cnt[1]}"></i><i class="no" style="flex:${cnt[2]}"></i><i class="x" style="flex:${cnt[3]}"></i></div><small>${[cnt[1] && cnt[1] + ' true but weaker', cnt[2] && cnt[2] + ' tempting', cnt[3] && cnt[3] + ' ruled out'].filter(Boolean).join(' · ') || 'Every choice was the best one'}</small></div></div>` : ''}
+  <div class="ptext ru${canGloss ? ' gl' : ''}" id="ptext">${P.ru.map((p, pi) => `<p>${p.map((t, si) => `<span class="sn" data-s="${pi}.${si}">${wordsH(t)}</span>`).join(' ')}</p>${s.fin && s.en ? `<p class="pen">${esc(P.en[pi])}</p>` : ''}`).join('')}</div>
+  ${canGloss ? `<p class="note pnote">Tap any word to see what it means.</p>` : ''}<div class="pqs"><h2 class="sec"><span>${s.fin ? 'Your answers' : 'Questions'}</span></h2>${P.q.map(qBlock).join('')}</div></div>`;
+  passFoot();
+}
+function passFoot() {
+  const s = LS, left = s.pick.filter(p => p == null).length; s.cleared = s.total - left; head();
+  lfoot.innerHTML = s.fin ? `<div class="frow"><button class="btn s" data-act="labEnTog">${s.en ? 'Hide English' : 'English'}</button><button class="btn s" data-act="labQuit">Done</button><button class="btn p" data-act="labNextPass">Next</button></div>`
+    : `<div class="frow"><button class="ibtn" data-act="labTop" aria-label="Back to the top of the text">${ic('up')}</button><button class="btn p" data-act="labSubmit" id="lsub"${left ? ' disabled' : ''}>${left ? (left === s.total ? 'Answer the ' + s.total + ' questions' : left + ' more to answer') : 'Submit answers'}</button></div>`;
+}
+function submitPass() {
+  const s = LS, P = s && s.P; if (!s || s.fin || s.pick.some(p => p == null)) return; s.fin = true; clearInterval(s.clock); s.secs = (Date.now() - s.t0) / 1000; s.last = Date.now();
+  s.roles = P.q.map((Q, qi) => s.ord[qi][s.pick[qi]]); const best = s.roles.filter(r => r === 0).length;
+  markSeen(s.f, P.id); setMiss(s.f, P.id, best < P.q.length); P.q.forEach((Q, qi) => recRead(Q[0], s.roles[qi], 'p')); LB.pass[s.f + ':' + P.id] = [best, P.q.length, Date.now(), Math.round(s.secs)]; today()[6] += Math.min(1500, Math.round(s.secs)); persist();
+  sfx('done'); hap('ok'); pulse(best / P.q.length > .5 ? 1 : -.4); if (best === P.q.length) confetti(120); $('#lcount').textContent = best + '/' + P.q.length;
+  if (S.labAskEn === 'ask') modal(`<div class="insig">${ic('book')}</div><h2>${best} of ${P.q.length} best answers</h2><p>Read the passage in English now? Comparing it with what you understood shows exactly where a wrong answer came from.</p><button class="btn p full" data-act="labEnYes">Review it in English</button><button class="btn s full" style="margin-top:10px" data-act="labEnNo">Not now, show my answers</button>`);
+  else { s.en = S.labAskEn === 'always'; showPass(); lbody.scrollTop = 0; }
+}
+function nextPass() {
+  const s = LS; if (!s) return; const k = s.f.slice(1), list = IX.p[k] || [], un = list.filter(p => !LB.pass[s.f + ':' + p[0]]), f = s.f;
+  let nx = un[0]; if (!nx && !/^x/.test(k)) for (const n of scopeLessons('p')) { const u = (IX.p[n] || []).find(p => !LB.pass['p' + n + ':' + p[0]]); if (u) { closeSes(); return startDeep('p' + n, u[0]); } }
+  if (!nx) { closeSes(); toast('No unread passages left here', 'Choose another level or lesson', 'check'); return labHooks.pass(); }
+  closeSes(); startDeep(f, nx[0]);
+}
+let glT = 0;
+function hideGloss() { const g = $('#lgl'); if (g) g.hidden = true; }
+lbody.addEventListener('scroll', hideGloss, { passive: true });
+lbody.addEventListener('click', e => {
+  const w = e.target.closest('.w'), s = LS; hideGloss(); if (!w || !s || s.mode !== 'deep' || !w.closest('.gl')) return;
+  const k = plain(w.textContent).toLowerCase().replace(/ё/g, 'е'), raw = s.P.gl[k]; $$('.w.on', lbody).forEach(x => x.classList.remove('on')); if (!raw) return;
+  const m = /^([а-яё -]+): (.*)$/i.exec(raw), g = $('#lgl'), r = w.getBoundingClientRect(); g.innerHTML = `<b class="ru">${esc(m ? m[1] : plain(w.textContent).toLowerCase())}</b>${esc(m ? m[2] : raw)}`; g.hidden = false; w.classList.add('on');
+  const gw = Math.min(innerWidth - 24, 300); g.style.maxWidth = gw + 'px'; const b = g.getBoundingClientRect(); g.style.left = clamp(r.left + r.width / 2 - b.width / 2, 12, innerWidth - b.width - 12) + 'px'; g.style.top = (r.top - b.height - 8 < 60 ? r.bottom + 8 : r.top - b.height - 8) + 'px';
+  if (!s.fin) s.looked++; sfx('tap'); hap(); clearTimeout(glT); glT = setTimeout(() => { hideGloss(); w.classList.remove('on'); }, 6000);
+});
+
+// ----- the end of a round
+function finish() {
+  const s = LS; if (!s || s.fin) return; s.fin = true; clearTimeout(s.timer); stopSpeak(); const tot = s.right + s.wrong, dur = (Date.now() - s.t0) / 1000, fill = s.mode === 'fill';
+  const acc = tot ? Math.round((fill ? s.right : s.score) / tot * 100) : 0, C = 2 * Math.PI * 62; $('#lprog').style.width = '100%'; flushLab();
+  let detail = '';
+  if (fill) {
+    const tags = Object.values(s.byTag).sort((a, b) => a[1] / (a[1] + a[2]) - b[1] / (b[1] + b[2]));
+    detail = `${tags.length > 1 ? `<div class="missed"><h2 class="sec"><span>By grammar point</span></h2><div class="grp">${tags.map(t => `<div class="row"><span>${esc(t[0])}</span><b>${t[1]} / ${t[1] + t[2]}</b></div>`).join('')}</div></div>` : ''}${s.missed.size ? `<div class="missed"><h2 class="sec"><span>To go over again</span></h2><div class="grp">${[...s.missed.values()].map(x => `<div class="phr open"><div class="ru">${gapH(x.it, x.it[3], 'ok')}</div><button class="spk" data-act="say" data-say="${esc(fullText(x.it))}" data-tts="1" aria-label="Listen">${ic('speaker')}</button><div class="en">${esc(x.it[6])} · ${esc(x.tag[1])}</div></div>`).join('')}</div></div>` : ''}`;
+  } else {
+    const c = [0, 1, 2, 3].map(r => s.ans.filter(a => a.role === r).length);
+    detail = `<div class="missed"><div class="panel"><div class="lsplit"><i class="ok" style="flex:${c[0]}"></i><i class="mid" style="flex:${c[1]}"></i><i class="no" style="flex:${c[2]}"></i><i class="x" style="flex:${c[3]}"></i></div><div class="legend"><span><i style="background:var(--good)"></i>${c[0]} best</span><span><i style="background:var(--warn)"></i>${c[1]} true but weaker</span><span><i style="background:var(--bad)"></i>${c[2]} tempting</span><span><i style="background:var(--faint)"></i>${c[3]} ruled out</span></div></div>
+    <h2 class="sec"><span>Every question</span></h2>${s.ans.map((a, i) => { const it = a.x.it; return `<details class="lrev"${a.role && S.labQFeed === 'end' ? ' open' : ''}><summary><i class="${ROLES[a.role][1]}">${ic(a.role ? 'x' : 'check')}</i><span>${esc(it[4])}</span>${ic('down')}</summary><div class="rtxt ru sm">${ruH(it[2])}</div><div class="len lenq">${esc(it[3])}</div>${reviewH(it[5], a.order, a.pick)}<div class="lrule"><b>${QTYPES[it[1]]}</b>${esc(it[6])}</div></details>`; }).join('')}</div>`;
+  }
+  lbody.innerHTML = `<div class="sum">${tot ? `<div class="sumring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="lring"/></svg><b>${acc}%</b></div>` : ''}<h2>${!tot ? 'Round ended' : acc === 100 ? 'Flawless' : acc >= 85 ? 'Great work' : acc >= 60 ? 'Good effort' : 'Keep at it'}</h2><p>${tot} ${fill ? 'sentence' : 'question'}${tot === 1 ? '' : 's'} · ${fmtSec(dur)}</p>
+  <div class="sgrid"><div><b>${fill ? s.right : s.ans.filter(a => !a.role).length}</b><small>${fill ? 'right' : 'best answers'}</small></div><div><b>${s.best}</b><small>best run</small></div><div><b>+${s.xp}</b><small>XP earned</small></div></div>${detail}</div>`;
+  lbody.scrollTop = 0; requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#lring'); if (r) r.style.strokeDashoffset = C * (1 - acc / 100); }));
+  lfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${s.missed.size && fill ? `<button class="btn s" data-act="labRedo">Redo ${s.missed.size} missed</button>` : ''}<button class="btn s" data-act="labQuit">Done</button><button class="btn p" data-act="labMore">${fill ? 'More sentences' : 'More'}</button></div>`;
+  if (tot) { sfx('done'); hap('ok'); pulse(1); if (acc >= 80 && tot >= 5) confetti(acc === 100 ? 160 : 90); }
+}
+function menu() {
+  const s = LS; if (!s) return; const keys = { fill: [0, 2, 3, 4, 5, 6, 7], quick: [9, 10, 11], deep: [12, 13, 14, 15, 10] }[s.mode], rows = labRows();
+  sheet(`${sheetHead('Options', 'Done')}<div class="grp">${keys.map(i => rows[i]).join('')}${tog('stress', 'Stress marks', 'Mark the stressed vowel')}${tog('sfx', 'Sound effects')}${tog('haptics', 'Haptic taps')}</div><div class="mod"></div><div class="frow"><button class="btn s danger" data-act="labEnd">End this round</button></div>`, () => { if (LS && !LS.fin && LS.redraw) LS.redraw(); });
+}
+
+// ---------------------------------------------------------------- taps
+export const LAB_ACT = {
+  labScope() { scopeSheet(); }, labTopics() { labIndex().then(topicsSheet); }, labPass() { labIndex().then(() => passSheet()); }, labStats() { labIndex().then(statsSheet); }, labSet() { setSheet(); },
+  labGuide() { sheet(`${sheetHead('Reading for the best answer', '')}${GUIDE}`, null, { push: sheetOpen() }); },
+  labPickL(el) { const n = +el.dataset.n, set = new Set(S.labL); set.has(n) ? set.delete(n) : set.add(n); setS('labL', [...set]); sfx(set.has(n) ? 'on' : 'off'); hap(); scopeSheet(true); },
+  labPickAll() { const all = lessonKeys('s'); setS('labL', all.every(n => S.labL.includes(n)) ? [] : all); sfx('seg'); hap(); scopeSheet(true); },
+  labGo(el) { const d = el.dataset, o = { redo: !!d.redo, tag: d.tag || null, n: d.n ? +d.n : 0 }; d.m === 'quick' ? startQuick(o) : startFill(o); },
+  labRead(el) { const d = el.dataset; if (d.next) { const fs = S.labSrc === 'exam' ? [S.labLevel] : scopeLessons('p').map(String); for (const k of fs) { const u = (IX.p[k] || []).find(p => !LB.pass['p' + k + ':' + p[0]]); if (u) return startDeep('p' + k, u[0]); } return; } startDeep(d.f, d.id); },
+  labWipe(el) { if (!el.dataset.armed) { el.dataset.armed = 1; el.querySelector('small').textContent = 'Tap again to erase it'; sfx('err'); hap('bad'); setTimeout(() => { delete el.dataset.armed; }, 3500); return; } labReset(); closeSheets(); toast('Texts progress reset', '', 'check'); labHooks.refresh(); },
+  labQuit() {
+    const s = LS; if (!s) return;
+    if (s.mode === 'deep' && !s.fin && s.pick.some(p => p != null) && !s.quitArmed) { s.quitArmed = true; toast('Leave this passage?', 'Tap × again. Your answers will not be kept', 'info'); sfx('err'); setTimeout(() => { if (LS === s) s.quitArmed = false; }, 3500); return; }
+    sfx('close'); if (!s.fin && s.mode !== 'deep' && s.right + s.wrong > 0) finish(); else closeSes();
+  },
+  labEnd() { closeSheets(); if (LS) LS.quitArmed = true; LAB_ACT.labQuit(); }, labMenu() { menu(); },
+  labStress() { setS('stress', !S.stress); document.body.classList.toggle('stress-on', !!S.stress); $('#lStress').classList.toggle('on', !!S.stress); $('#qStress').classList.toggle('on', !!S.stress); sfx(S.stress ? 'on' : 'off'); hap(); },
+  labPick(el) {
+    const s = LS; if (!s || s.fin) return; const i = +el.dataset.i;
+    if (s.mode === 'fill') return fillDone(s.cur.opts[i], false); if (s.mode === 'quick') return quickPick(i);
+    const qi = +el.dataset.q; if (s.pick[qi] === i) return; s.pick[qi] = i; s.struck[qi].delete(i); sfx('seg'); hap(); $$('#pq' + qi + ' .opt').forEach((b, k) => b.classList.toggle('sel', k === i)); $$('#pq' + qi + ' .optw')[i].classList.remove('struck'); passFoot();
+    if (s.pick.every(p => p != null)) { const b = $('#lsub'); b && b.classList.add('ready'); }
+  },
+  labStrike(el) { const s = LS; if (!s || s.fin || (s.cur && s.cur.done)) return; const i = +el.dataset.i, set = s.mode === 'deep' ? s.struck[+el.dataset.q] : s.cur.struck; if (s.mode === 'deep' && s.pick[+el.dataset.q] === i) return; set.has(i) ? set.delete(i) : set.add(i); el.closest('.optw').classList.toggle('struck', set.has(i)); sfx(set.has(i) ? 'untile' : 'tile'); hap(); },
+  labCheck() { const i = $('#ltin'); i && fillDone(i.value, false); }, labSkip() { fillDone('', true); }, labOver() { fillOverride(); },
+  labCont() { const s = LS; if (s && s.go) { const g = s.go; s.go = null; sfx('tap'); g(); } },
+  labKb(el) { const inp = $('#ltin'), k = el.dataset.k; if (!inp || (LS.cur && LS.cur.done)) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else { inp.value += k; sfx('key'); } hap(); },
+  labEn() { const e = $('#len'); if (e) { e.hidden = !e.hidden; sfx('flip'); } },
+  labTop() { lbody.scrollTo({ top: 0, behavior: 'smooth' }); sfx('tap'); },
+  labSubmit() { submitPass(); },
+  labEnYes() { closeModal(); if (!LS) return; LS.en = true; sfx('open'); showPass(); lbody.scrollTop = 0; }, labEnNo() { closeModal(); if (!LS) return; LS.en = false; sfx('tap'); showPass(); lbody.scrollTop = 0; },
+  labEnTog() { const s = LS; if (!s || !s.fin) return; s.en = !s.en; sfx('flip'); const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; },
+  labEv(el) { const s = LS; if (!s) return; const Q = s.P.q[+el.dataset.q]; $$('.sn.ev', lbody).forEach(x => x.classList.remove('ev')); let first = null; for (const [p, i] of Q[3]) { const n = $(`.sn[data-s="${p}.${i}"]`, lbody); if (n) { n.classList.add('ev'); first ??= n; } } if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' }); sfx('flip'); hap(); },
+  labNextPass() { nextPass(); },
+  labMore() { const s = LS; if (!s) return; const o = Object.assign({}, s.opts, { redo: false }), m = s.mode; closeSes(); m === 'quick' ? startQuick(o) : startFill(o); },
+  labRedo() { const s = LS; if (!s) return; const xs = shuffle([...s.missed.values()]); closeSes(); openSes('fill', { q: xs.map(x => Object.assign({}, x, { again: false, tries: 0 })), total: xs.length, opts: { redo: true }, redraw: () => { if (LS.cur && !LS.cur.done) showFill(true); } }); showFill(); },
+};
+labHooks.pass = () => LAB_ACT.labPass();
+// settings changed from inside a sheet of this section
+export function labOnSet(k) {
+  if (k === 'labScope' || k === 'labCur') { if ($('#spc [data-k=labCur]')) scopeSheet(true); }
+  if ((k === 'labSrc' || k === 'labLevel') && $('#spc [data-k=labSrc]')) passSheet(true);
+}
+export const labBusy = () => !!LS;
+document.addEventListener('keydown', e => {
+  const s = LS; if (!s || sheetOpen() || !$('#modal').hidden) return; const k = e.key, inField = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+  if (k === 'Escape') return LAB_ACT.labQuit();
+  if (k === 'Enter') { if (s.go) { e.preventDefault(); return LAB_ACT.labCont(); } if (inField && e.target.id === 'ltin') { e.preventDefault(); return LAB_ACT.labCheck(); } }
+  if (inField || !S.keys || e.metaKey || e.ctrlKey || e.altKey || s.fin || s.mode === 'deep' || !s.cur || s.cur.done) return;
+  const i = '1234'.includes(k) ? +k - 1 : 'abcd'.indexOf(k.toLowerCase()), b = $$('.opt', lbody)[i]; if (i >= 0 && b) LAB_ACT.labPick(b);
+});
+if (window.visualViewport) { const vv = visualViewport, f = () => { const e = $('#lab'); if (!LS) { e.style.height = e.style.top = e.style.bottom = ''; return; } e.style.height = vv.height + 'px'; e.style.top = vv.offsetTop + 'px'; e.style.bottom = 'auto'; }; vv.addEventListener('resize', f); vv.addEventListener('scroll', f); }
