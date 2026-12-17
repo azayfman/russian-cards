@@ -105,3 +105,75 @@ x To say that all the classes are free.
 - He came to like boxing more than flying.
 x He failed his exams.
 ! The colon gives the cause, and it is specific: the eye. «Всегда хотел» shows that his wish never changed.
+
+[num] В забеге участвовали двадцать человек. Олег прибежал восьмым.
+= Twenty people took part in the race. Oleg came in eighth.
+? How many runners finished behind Oleg?
++ Twelve.
+~ More than half of them.
+- Eight.
+x Seven.
+! Twenty less the eight who finished up to and including Oleg leaves twelve. Seven finished ahead of him.
+
+[infer] Команда выиграла, но тренер после матча ушёл, не сказав ни слова. Игроки поняли, что завтра тренировка начнётся на час раньше.
+= The team won, but after the match the coach left without saying a word. The players understood that tomorrow's training would start an hour earlier.
+? What did the coach's silence mean?
++ He was dissatisfied with how they played, win or no win.
+~ He was not in a good mood.
+- He was too happy to speak.
+x The team had lost.
+! «Но» sets his silence against the victory, and the players read it as extra work to come.
+
+[cause] Чемпионка не вышла на старт не из-за травмы: накануне она поссорилась с тренером.
+= The champion did not come to the start, and not because of an injury: the day before she had quarrelled with her coach.
+? Why did the champion not race?
++ Because of a quarrel with her coach.
+~ For a personal reason.
+- Because of an injury.
+x Because the race was cancelled.
+! «Не из-за травмы» removes the expected reason; the colon gives the real one.
+
+[detail] Бассейн открыт для всех с шести до восьми утра и с семи до десяти вечера. Днём там тренируется сборная.
+= The pool is open to everyone from six to eight in the morning and from seven to ten in the evening. During the day the national team trains there.
+? When can an ordinary swimmer not use the pool?
++ During the day, between eight in the morning and seven in the evening.
+~ When the national team is training.
+- From six to eight in the morning.
+x Never: it is always open to everyone.
+! The public hours are early morning and evening; the hours between belong to the team.
+
+[tone] — Я бегаю каждое утро. — Правда? Я ни разу тебя не видел. — Я бегаю на работу. Опаздываю.
+= "I run every morning." "Really? I have never once seen you." "I run to work. I am late."
+? What is the joke?
++ His "running" is not sport at all: he simply runs because he is late.
+~ He is not really an athlete.
+- He trains in secret.
+x He never goes to work.
+! «Бегаю» first sounds like exercise; the last line shows it is a dash for the office.
+
+[num] Первый тайм закончился со счётом 0:2. Во втором наша команда забила три мяча, а соперник — ни одного.
+= The first half ended with the score at 0:2. In the second our team scored three goals, and the opponents none.
+? What was the final score?
++ 3:2 to our team.
+~ A narrow win for our team.
+- 3:0 to our team.
+x 0:2 to the opponents.
+! Our nought plus three is three; the opponents' two plus none is two.
+
+[vocab] Матч закончился вничью: 1:1.
+= The match ended in a draw: 1:1.
+? What does «вничью» mean?
++ Neither side won.
+~ The score was level.
+- Our side won.
+x The match was abandoned.
+! «Вничью» is a draw, and the equal score after the colon shows it.
+
+[main] Многие начинают заниматься спортом первого января и бросают в феврале. Тренеры говорят: лучше двадцать минут каждый день, чем два часа раз в месяц.
+= Many people take up sport on the first of January and give it up in February. Coaches say: better twenty minutes every day than two hours once a month.
+? What is the coaches' advice?
++ Regular short exercise beats rare long sessions.
+~ Exercise should be regular.
+- Train for two hours at a time.
+x Start on the first of January.
+! «Лучше… чем…» compares the two and chooses the daily twenty minutes.

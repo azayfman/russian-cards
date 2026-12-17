@@ -105,3 +105,75 @@ x A letter from her grandchildren.
 - Because a restaurant would have cost too much.
 x Because the grandmother refused to come.
 ! The reason follows the colon. Money is not mentioned, and the grandmother's difficulty is in travelling, not in willingness.
+
+[infer] Тёща всем говорит, что зять у неё золотой. Правда, ему самому она этого ни разу не сказала.
+= His mother-in-law tells everyone that her son-in-law is pure gold. True, she has never once said so to him.
+? What do we learn about the mother-in-law?
++ She praises her son-in-law to others but never to his face.
+~ She thinks well of her son-in-law.
+- She dislikes her son-in-law.
+x She tells him every day how good he is.
+! «Правда» introduces the catch: the praise is real, but he is the one person who does not hear it.
+
+[num] У бабушки пятеро детей, и у каждого из них по двое своих. В этом году у неё родился первый правнук.
+= Grandmother has five children, and each of them has two of their own. This year her first great-grandchild was born.
+? How many grandchildren does Grandmother have?
++ Ten.
+~ Twice as many as children.
+- Five.
+x One.
+! Five children with two each make ten grandchildren. One is the great-grandchild.
+
+[cause] Отец у нас строгий, но не потому, что не любит нас. Он говорит, что его самого воспитывали так же.
+= Our father is strict, but not because he does not love us. He says that he himself was brought up the same way.
+? How does the father explain his strictness?
++ It is how he was raised himself.
+~ It comes from his own childhood.
+- He does not love his children.
+x He is not strict at all.
+! «Не потому, что не любит нас» removes one explanation; his own words supply the other.
+
+[detail] На юбилей дедушке подарили часы, удочку и собаку. Больше всего он обрадовался собаке, хотя просил удочку.
+= For his anniversary Grandfather was given a watch, a fishing rod and a dog. He was most pleased with the dog, although he had asked for the rod.
+? Which present pleased Grandfather most?
++ The dog, which he had not asked for.
+~ One of the three presents, and not the one he expected.
+- The fishing rod.
+x The watch.
+! «Больше всего он обрадовался собаке, хотя просил удочку».
+
+[tone] — Ты опять забыл про годовщину свадьбы? — Нет, я помню. Она была вчера.
+= "Have you forgotten our wedding anniversary again?" "No, I remember. It was yesterday."
+? What does the husband's answer amount to?
++ An admission, half as a joke: he remembers it, a day too late.
+~ He did forget it on the day.
+- A proof that he did not forget.
+x A denial that they are married.
+! «Я помню» sounds like a defence, but «она была вчера» gives him away.
+
+[seq] Сначала юбиляра поздравляли дети, потом внуки, а последним слово взял его старый друг. Его речь была самой короткой и самой лучшей.
+= First the children congratulated the hero of the day, then the grandchildren, and last of all his old friend took the floor. His speech was the shortest and the best.
+? Whose speech was the best?
++ The old friend's, who spoke last.
+~ The last speaker's.
+- The children's.
+x The grandfather's own.
+! «Последним слово взял его старый друг. Его речь…»: the second «его» continues from the friend.
+
+[vocab] Мой младший брат очень упрямый: если он что-то решил, спорить с ним бесполезно.
+= My younger brother is very stubborn: if he has decided something, it is useless to argue with him.
+? What does «упрямый» mean?
++ Stubborn: he will not change his mind.
+~ Hard to argue with.
+- Clever.
+x Easily persuaded.
+! The colon explains the word: once he has decided, argument is useless.
+
+[main] Говорят, что характер не меняется. Но моя бабушка в семьдесят лет научилась водить машину, а в семьдесят пять — извиняться. Второе, по её словам, было труднее.
+= They say that character does not change. But my grandmother learned to drive at seventy and to apologise at seventy-five. The second, in her words, was harder.
+? What is the point of the story?
++ People can change even late in life, though changing one's character is the harder kind of learning.
+~ Character can change after all.
+- Character never changes.
+x Learning to drive is harder than anything.
+! «Но» answers the saying with an example, and the last sentence ranks the two achievements.

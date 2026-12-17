@@ -105,3 +105,75 @@ x To complain about noisy neighbours.
 - They went to the store with the guests.
 x They are away, and the grandmother went for bread.
 ! «Они» after the colon is the parents, and «скоро придут» says the absence is short. The grandmother stayed to meet the guests.
+
+[infer] Хозяйка в третий раз предложила гостю чай. Гость в третий раз посмотрел на часы.
+= The hostess offered the guest tea for the third time. The guest looked at his watch for the third time.
+? What is going on?
++ The guest wants to leave, and the hostess keeps trying to make him stay.
+~ The guest is in a hurry.
+- The guest is very thirsty.
+x The hostess wants the guest to go.
+! Each offer of tea is answered by a look at the watch: one pulls towards staying, the other towards the door.
+
+[num] Мы купили торт на двенадцать кусков. Гостей было восемь, и каждый съел по одному. Утром в холодильнике не было ни куска.
+= We bought a cake of twelve pieces. There were eight guests, and each ate one. In the morning there was not a piece in the refrigerator.
+? What must have happened to the rest of the cake?
++ The four remaining pieces were eaten by the hosts after the guests had gone.
+~ Someone finished it during the night.
+- The guests ate all twelve pieces.
+x The cake was never cut.
+! Twelve less eight leaves four, and by morning they were gone; the guests had one piece each.
+
+[cause] Мы пришли в гости без цветов не потому, что забыли. Все магазины были уже закрыты.
+= We came visiting without flowers, and not because we forgot. All the shops were already closed.
+? Why did they bring no flowers?
++ The shops had closed.
+~ They could not buy any.
+- They forgot.
+x The hosts do not like flowers.
+! «Не потому, что забыли» removes forgetfulness; the next sentence gives the reason.
+
+[detail] Приходите к семи. Дом пятнадцать, третий подъезд, пятый этаж. Лифт не работает, зато вид из окна прекрасный.
+= Come at seven. Building fifteen, third entrance, fifth floor. The lift is not working, but the view from the window is splendid.
+? What should the guests be prepared for?
++ Climbing to the fifth floor on foot.
+~ A lift that is out of order.
+- A long wait for the lift.
+x A ground-floor apartment.
+! «Пятый этаж» and «лифт не работает» together mean stairs; the view is offered as consolation.
+
+[tone] — Спасибо, всё было очень вкусно! Особенно хлеб. — Хлеб я купила в магазине.
+= "Thank you, everything was delicious! Especially the bread." "I bought the bread in a shop."
+? Why is the exchange awkward?
++ The guest singled out for praise the one thing the hostess had not made.
+~ The compliment missed its mark.
+- The hostess baked the bread herself.
+x The guest disliked the bread.
+! «Особенно хлеб» was meant kindly; her reply shows that everything she actually cooked came second.
+
+[seq] Гости пришли в шесть, сели за стол в семь, а в девять начали петь. Соседи постучали в стену в одиннадцать.
+= The guests arrived at six, sat down to table at seven, and at nine began to sing. The neighbours knocked on the wall at eleven.
+? How long had the singing gone on when the neighbours knocked?
++ Two hours.
+~ Quite a while.
+- Five hours.
+x Four hours.
+! From nine to eleven is two hours. Five hours counts from the guests' arrival.
+
+[vocab] — Проходите, раздевайтесь, чувствуйте себя как дома, — сказала хозяйка.
+= "Come in, take your coats off, make yourselves at home," said the hostess.
+? What does «чувствуйте себя как дома» mean?
++ Be at ease here, as you would be in your own home.
+~ You are welcome.
+- Go back to your own home.
+x Tell me how you feel.
+! It is the set phrase of a host welcoming guests; the invitations before it point the same way.
+
+[main] В гости у нас приходят «на минутку» и остаются до полуночи. Хозяева говорят: «Да что вы, ещё рано» — и при этом очень хотят спать. Все всё понимают, и никто не уходит.
+= People here drop in "for a minute" and stay until midnight. The hosts say: "Oh come, it is still early," and are all the while longing for bed. Everyone understands everything, and nobody leaves.
+? What is the point of this description?
++ Politeness makes guests and hosts say the opposite of what they mean, and both sides know it.
+~ Visits last longer than planned.
+- Hosts sincerely want their guests to stay until midnight.
+x Guests always leave after one minute.
+! «На минутку» against midnight, «ещё рано» against «хотят спать», and then «все всё понимают».

@@ -105,3 +105,75 @@ x The city was left in ruins.
 - That he has a broad face and no hair.
 x What his face looks like.
 ! «Только со спины» limits what was seen. The shoulders are broad, not the face; the face was never seen.
+
+[detail] У Маши светлые волосы и карие глаза, как у мамы. А рост у неё папин: она выше всех в классе.
+= Masha has fair hair and brown eyes, like her mother. But her height is her father's: she is taller than anyone in the class.
+? What does Masha have from her father?
++ Her height.
+~ Something in her build.
+- Her fair hair and brown eyes.
+x Nothing: she takes after her mother in everything.
+! «Как у мамы» covers the hair and eyes; «рост у неё папин» gives the father his share.
+
+[infer] — Опишите человека, которого вы видели. — Обычный. Не высокий и не низкий, не толстый и не худой. — То есть вы его не запомнили.
+= "Describe the person you saw." "Ordinary. Neither tall nor short, neither fat nor thin." "In other words, you did not remember him."
+? What does the last speaker conclude?
++ The witness's description contains nothing that could identify anyone.
+~ The description is of little use.
+- The man was of average height and build, which is helpful.
+x The witness is lying.
+! Every part of the description is a negation. «То есть» draws the conclusion: nothing was actually remembered.
+
+[num] Брату тридцать два года. Он на шесть лет старше меня, а наша сестра на два года моложе меня.
+= My brother is thirty-two. He is six years older than I am, and our sister is two years younger than I am.
+? How old is the sister?
++ Twenty-four.
+~ Younger than both of the others.
+- Twenty-six.
+x Thirty.
+! The speaker is thirty-two less six, twenty-six; the sister is two years younger, twenty-four.
+
+[cause] Дедушка носит очки не для чтения. Читает он прекрасно, а вот далеко видит плохо.
+= Grandfather wears glasses, and not for reading. He reads perfectly well, but he sees badly at a distance.
+? What does Grandfather need his glasses for?
++ For seeing things far away.
+~ For a weakness in his sight.
+- For reading.
+x He does not need glasses at all.
+! «Не для чтения» removes the usual reason; «далеко видит плохо» gives the real one.
+
+[tone] — Как я выгляжу? — Как человек, который не спал три ночи. — Спасибо. Я не спал только две.
+= "How do I look?" "Like a man who has not slept for three nights." "Thank you. I have not slept for only two."
+? What is the tone of the exchange?
++ Dry humour: an unflattering answer is met with a joke.
+~ Light-hearted.
+- Offended and angry.
+x Complimentary.
+! «Спасибо» thanks him for nothing, and the correction, two nights and not three, accepts the insult with a smile.
+
+[seq] В детстве у Игоря были светлые волосы. К двадцати годам они стали тёмными, а к сорока их почти не осталось.
+= As a child Igor had fair hair. By twenty it had turned dark, and by forty there was almost none left.
+? What is Igor's hair like at forty?
++ Almost gone.
+~ Not what it was.
+- Dark.
+x Fair.
+! «К сорока их почти не осталось». Fair was his childhood, dark his twenties.
+
+[detail] У Анны и её сестры разные глаза: у Анны голубые, как у отца, а у сестры карие, как у матери.
+= Anna and her sister have different eyes: Anna's are blue, like their father's, and her sister's are brown, like their mother's.
+? Who in the family has brown eyes?
++ The sister and the mother.
+~ Two of the four.
+- Anna and the father.
+x Everyone.
+! «У сестры карие, как у матери». Blue belongs to Anna and the father.
+
+[main] Говорят, что первое впечатление о человеке складывается за семь секунд. Мы смотрим на одежду, лицо, улыбку и уже «знаем», какой он. Потом, правда, часто оказывается, что мы ошиблись.
+= It is said that a first impression of a person forms in seven seconds. We look at the clothes, the face, the smile, and already "know" what he is like. Later, it is true, it often turns out that we were wrong.
+? What is the main point?
++ First impressions form in moments and are often mistaken.
+~ We judge people quickly by their appearance.
+- A first impression is always right.
+x It takes years to form an impression of someone.
+! The quotation marks round «знаем» already cast doubt, and the last sentence says so outright.
