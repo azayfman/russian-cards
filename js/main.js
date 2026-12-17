@@ -11,7 +11,7 @@ import { ROOT, sheet, sheetUpdate, closeSheet, sheetOpen, dropSheetHandler, moda
 import { TAB, setTab, VIEWS, refreshView, renderHome, renderCourse, lessonHub, openDeck, deckUpd, customSheet, themeSheet, artSheet, wodState } from './views.js';
 import { BR, renderCards, brRows, brList, openCard, addCardSheet, newCustom, editCustom, deleteCustom, parseLines, bulkSheet, deckChoice, FLAGS } from './browse.js';
 import { renderStats } from './stats.js';
-import { renderSettings, settingsSearch, SPEC, creditsSheet } from './settings.js';
+import { renderSettings, settingsSearch, SPEC, creditsSheet, sectionSheet, refreshSection, SECTIONS } from './settings.js';
 import { grammarSheet, grammarIndex, refSheet } from './grammar.js';
 import { THEMES, available, setAvail, themeById } from './themes.js';
 import { initFx, enableTilt } from './fx.js';
@@ -19,6 +19,11 @@ import { offlineStatus, downloadAll, registerSW } from './offline.js';
 
 VIEWS.cards = renderCards; VIEWS.stats = renderStats; VIEWS.set = renderSettings;
 hooks.refresh = refreshView; hooks.openCard = openCard; hooks.openDeck = openDeck;
+hooks.restart = () => { const s = SES; if (!s) return; const m = s.mode, o = s.opts; closeSession(); startMode(m, null, o); };
+// The few settings that matter to the mode in progress, offered in the session's own menu.
+const MODE_KEYS = { numbers: ['numKind', 'numMax', 'drillN'], cases: ['caseMode', 'caseSet', 'drillN'], match: ['matchPairs'], blitz: ['blitzSec'], learn: ['mcN', 'mcSame'], listen: ['listenBy', 'mcN'], write: ['typeDir', 'kbd'], test: ['testN'], stress: ['drillN'], spell: ['drillN', 'kbd'], gender: ['drillN'], pairs: ['drillN'], cloze: ['drillN'], build: ['drillN'], speak: ['drillN'], alphabet: ['drillN'], script: ['mcN', 'drillN'], auto: ['hfFront', 'hfBack', 'hfRepeat', 'hfEn', 'hfLoop'], review: ['typeInReview', 'revealFirst', 'fourBtn'], cards: ['typeInReview', 'revealFirst', 'fourBtn'] };
+hooks.modeOptions = mode => { const keys = MODE_KEYS[mode]; if (!keys) return ''; const all = SECTIONS().flatMap(g => g[2]().filter(Boolean)); return keys.map(k => all.find(r => r.includes(`data-k="${k}"`)) || '').join(''); };
+const RESTART_KEYS = new Set(['numKind', 'numMax', 'drillN', 'caseMode', 'caseSet', 'matchPairs', 'blitzSec', 'mcN', 'mcSame', 'listenBy', 'typeDir', 'kbd', 'testN', 'typeInReview', 'revealFirst', 'fourBtn']);
 const TABS = ['home', 'course', 'cards', 'stats', 'set'];
 function showTab(v) {
   setTab(v); for (const k of TABS) $('#v-' + k).hidden = k !== v; $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('.tabbar').style.setProperty('--ti', TABS.indexOf(v));
@@ -96,6 +101,7 @@ const ACT = {
   lDeck(el) { const ls = lessonSel(+el.dataset.n), set = new Set(S.lessons), all = ls.every(x => set.has(x)); ls.forEach(x => all ? set.delete(x) : set.add(x)); S.lessons = [...set]; save(); el.classList.toggle('on', !all); sfx(all ? 'off' : 'on'); hap(); },
   lCur(el) { const n = +el.dataset.n; if (S.cur === n) return; setS('cur', n); el.classList.add('on'); sfx('on'); hap(); toast('Current lesson set', 'Lesson ' + lessonLabel(n), 'check'); },
   custom() { customSheet(); },
+  homeTab(el) { setS('homeTab', el.dataset.v); sfx('seg'); hap(); const y = scrollY; renderHome(); window.scrollTo(0, y); },
   examCram(el) { const n = +el.dataset.n, cs = weakFirst(deckCards({ lessons: lessonSel(n), types: { v: true, c: false, f: false } })).slice(0, 30); if (!cs.length) return; dropSheetHandler(); closeSheet(true); startSession('cards', cs, { lesson: n }); },
   examClear(el) { delete S.exams[el.dataset.n]; save(); sfx('off'); if (sheetOpen()) lessonHub(+el.dataset.n); else refreshView(); },
   cstudy(el) { const k = el.dataset.q; let cs; if (k === 'cram') cs = shuffle(deckCards({ lessons: [S.cur], types: { v: true, c: false, f: false } })); else if (k === 'preview') cs = reviewQueue().nw.concat(deckCards().filter(c => stat(c.id) === 'new')).filter((c, i, a) => a.indexOf(c) === i).slice(0, 30); else cs = customQueue(k); if (!cs.length) { toast('Nothing to study there', '', 'info'); sfx('err'); return; } dropSheetHandler(); closeSheet(true); startSession(k === 'ahead' ? 'review' : 'cards', cs.slice(0, 100)); },
@@ -103,7 +109,7 @@ const ACT = {
   quit() { quitSession(); sfx('close'); }, flip() { flipCard(); }, typeCheck() { typeCheck(); }, introGo() { introNext(false); }, introKnow() { introNext(true); }, grade(el) { gradeCard(+el.dataset.g); }, undo() { undo(); },
   star() { const s = SES, c = s && s.q[s.pos]; if (!c || !CARDS[c.id]) return; const on = !ST.cards[c.id]?.st; patchCard(c.id, { st: on ? 1 : null }); $$('.star', sbody).forEach(b => b.classList.toggle('on', on)); sfx(on ? 'star' : 'tap'); hap(); },
   qStress() { setS('stress', !S.stress); applySettings(); updStressBtn(); sfx(S.stress ? 'on' : 'off'); hap(); toast(S.stress ? 'Stress marks on' : 'Stress marks off', S.stress ? 'The stressed vowel is marked' : ''); },
-  sesMenu() { sesMenu(); }, restart() { const m = SES.mode, o = SES.opts; dropSheetHandler(); closeSheet(true); closeSession(); startMode(m, null, o); }, endNow() { dropSheetHandler(); closeSheet(true); quitSession(); },
+  sesMenu() { sesMenu(); }, restart() { dropSheetHandler(); closeSheet(true); hooks.restart(); }, endNow() { dropSheetHandler(); closeSheet(true); quitSession(); },
   again() { const s = SES, m = s.mode, o = s.opts; if (m === 'match' && !s.fin) return MODES.match.show(); const les = o && o.lesson; closeSession(); if (m === 'test' && les != null) { const cs = deckCards({ lessons: lessonSel(les), types: { v: true, c: false, f: false } }); return startSession('test', cs, o); } startMode(m, null, o); },
   redo() { const cs = [...SES.missed.values()].filter(c => CARDS[c.id]), m = ['review', 'test', 'blitz', 'match', 'auto'].includes(SES.mode) || MODES[SES.mode].noCards ? 'cards' : SES.mode; closeSession(); if (cs.length) startMode(m, shuffle(cs)); },
   pick(el) { pick(+el.dataset.i); }, cont() { const s = SES; if (s && s.go) { const g = s.go; s.go = null; sfx('tap'); g(); } }, check() { checkWrite(false); }, skip() { checkWrite(true); }, hint() { hint(); },
@@ -139,8 +145,8 @@ const ACT = {
     else { const v = el.dataset.num ? +el.dataset.v : el.dataset.v; setS(k, v); $$('button', el.parentNode).forEach(b => b.classList.toggle('on', b === el)); sfx('seg'); }
     hap(); onSet(k);
   },
-  step(el) { const k = el.dataset.k, sp = SPEC[k] || [1, 300, 1], v = clamp(S[k] + (+el.dataset.d) * sp[2], sp[0], sp[1]); if (v === S[k]) { hap('bad'); sfx('err'); return; } setS(k, v); $$('#o-' + k).forEach(o => o.textContent = v + (sp[3] ? (sp[3] === '%' ? '%' : ' ' + sp[3]) : '')); sfx('step'); hap(); },
-  jump(el) { const t = $('#sg' + el.dataset.i); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 118, behavior: noMotion() ? 'auto' : 'smooth' }); sfx('nav'); },
+  step(el) { const k = el.dataset.k, sp = SPEC[k] || [1, 300, 1], v = clamp(S[k] + (+el.dataset.d) * sp[2], sp[0], sp[1]); if (v === S[k]) { hap('bad'); sfx('err'); return; } setS(k, v); if (SES && !SES.fin && RESTART_KEYS.has(k)) SES.restartOnClose = true; $$('#o-' + k).forEach(o => o.textContent = v + (sp[3] ? (sp[3] === '%' ? '%' : ' ' + sp[3]) : '')); sfx('step'); hap(); },
+  setSec(el) { sectionSheet(+el.dataset.i); offlineRow(); },
   testVoice() { speak('Здра́вствуйте! Как дела́?', { force: true, tts: true }); if (noRuVoice()) toast('No Russian voice found', 'Add one in Settings → Accessibility → Spoken Content → Voices', 'info'); },
   testSounds() { const seq = ['tap', 'on', 'off', 'flip', 'good', 'easy', 'hard', 'again', 'wrong', 'pop', 'combo', 'ach', 'done']; seq.forEach((n, i) => setTimeout(() => sfx(n, i), i * 520)); },
   audioCredits() { creditsSheet(); },
@@ -152,8 +158,8 @@ const ACT = {
   impGo(el) { const f = $('#impf').files[0], r = !!el.dataset.r; if (f) f.text().then(t => importData(t, r)); else importData($('#impt').value, r); },
   resetDeck(el) { confirmTap(el, () => { resetCards(deckCards().map(c => c.id)); toast('Deck progress reset'); refreshView(); }); },
   resetAll(el) { confirmTap(el, async () => { ST.cards = {}; resetMeta(); await clearLog(); save('both'); toast('All progress reset'); refreshView(); }); },
-  resetSet(el) { confirmTap(el, () => { resetSettings(['lessons', 'types', 'cur', 'seen', 'lastBackup']); applyTheme(true); applySettings(); refreshView(); toast('Settings restored'); }); },
-  async offline(el) { const sm = el.querySelector('small'); if (el.dataset.busy) return; el.dataset.busy = 1; try { const r = await downloadAll((d, t) => { if (sm) sm.textContent = `Saving ${d} of ${t}…`; }); toast(r.failed ? 'Some files could not be saved' : 'Everything is saved', r.failed ? r.failed + ' will be retried next time you are online' : 'The app is complete without a connection', r.failed ? 'info' : 'check'); if (!r.failed) sfx('done'); } catch (e) { toast('Could not save for offline use', 'Check the connection and try again', 'info'); } delete el.dataset.busy; if (TAB === 'set') { renderSettings(); offlineRow(); } },
+  resetSet(el) { confirmTap(el, () => { resetSettings(['lessons', 'types', 'cur', 'seen', 'lastBackup', 'exams']); applyTheme(true); applySettings(); refreshView(); refreshSection(); toast('Settings restored'); }); },
+  async offline(el) { const sm = el.querySelector('small'); if (el.dataset.busy) return; el.dataset.busy = 1; try { const r = await downloadAll((d, t) => { if (sm) sm.textContent = `Saving ${d} of ${t}…`; }); toast(r.failed ? 'Some files could not be saved' : 'Everything is saved', r.failed ? r.failed + ' will be retried next time you are online' : 'The app is complete without a connection', r.failed ? 'info' : 'check'); if (!r.failed) sfx('done'); } catch (e) { toast('Could not save for offline use', 'Check the connection and try again', 'info'); } delete el.dataset.busy; if (refreshSection() || TAB === 'set') offlineRow(); },
   reminder() { sheet(`${sheetHead('Daily reminder')}<p class="note" style="margin:-6px 4px 12px">Web apps on iPhone cannot schedule their own notifications without a server, so this adds a repeating event with an alert to your Calendar instead. Delete the event there to stop it.</p><div class="grp"><div class="row"><span>Remind me at</span><input class="inp" type="time" id="remt" value="${esc(S.remindAt || '19:00')}" style="max-width:140px"></div></div><button class="btn p full" style="margin-top:14px" data-act="reminderGo">Add to Calendar</button>`, null, { push: sheetOpen() }); },
   reminderGo() { const t = $('#remt').value || '19:00'; setS('remindAt', t); closeSheet(); doExport(reminderFile(), 'russian-reminder.ics', 'Daily reminder'); },
   reboot() { location.reload(); },
@@ -161,10 +167,11 @@ const ACT = {
   wgo() { const know = $('#wknow').classList.contains('on'); S.cur = +$('#wcur').value || S.cur; S.lessons = [S.cur]; S.types.c = $('#wverb').classList.contains('on'); S.ambience = $('#wamb').classList.contains('on'); if (know) markKnown(earlier(), true); S.seen = 1; save('both'); closeSheet(); sfx('done'); confetti(70); ambience(); },
 };
 function onSet(k) {
+  if (SES && !SES.fin && RESTART_KEYS.has(k)) SES.restartOnClose = true;
   if (k === 'theme' || k === 'accent' || k === 'highContrast') applyTheme(true); applySettings();
   if (k === 'stress' || k === 'stressTint') updStressBtn(); if (k === 'haptics') hap('ok'); if (k === 'confetti' && S.confetti) confetti(60);
   if (k === 'fxTilt') setTilt(S.fxTilt); if (k === 'ambience' || k === 'sfx') ambience();
-  if (['algo', 'srs', 'fx', 'accent', 'cardStyle', 'ambience', 'sfx', 'tts', 'native'].includes(k) && TAB === 'set' && !sheetOpen()) { const y = scrollY; renderSettings(); offlineRow(); window.scrollTo(0, y); }
+  if (['algo', 'srs', 'fx', 'accent', 'cardStyle', 'theme', 'themeRotate'].includes(k)) { if (refreshSection()) offlineRow(); else if (TAB === 'set' && !sheetOpen()) settingsSearch($('#setq') ? $('#setq').value : ''); }
   if (sheetOpen() && $('#spc [data-act=dq]')) deckUpd();
   if (SES && !SES.fin && ['dir', 'textSize', 'notes', 'stress', 'showTimer'].includes(k) && (SES.mode === 'review' || SES.mode === 'cards') && k === 'dir') { SES.q.forEach(c => delete c._d); showCur(); }
 }
@@ -205,6 +212,7 @@ document.addEventListener('keydown', e => {
   else if (k >= '1' && k <= '6' && s.cur && s.cur.opts && +k <= s.cur.opts.length) pick(+k - 1);
 });
 if (window.visualViewport) { const vv = visualViewport, f = () => { const e = $('#ses'); if (!SES) { e.style.height = e.style.top = ''; e.style.bottom = ''; return; } e.style.height = vv.height + 'px'; e.style.top = vv.offsetTop + 'px'; e.style.bottom = 'auto'; }; vv.addEventListener('resize', f); vv.addEventListener('scroll', f); }
+window.addEventListener('rc-sheet-back', () => { if (refreshSection()) offlineRow(); });
 window.addEventListener('rc-storage-full', () => toast('Storage is full', 'Export a backup, then clear old data', 'info'));
 
 // ----- boot

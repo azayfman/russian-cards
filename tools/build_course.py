@@ -110,6 +110,7 @@ def stress_fill(ru):
     return re.sub(r'[а-яёА-ЯЁ́]+', fix, ru)
 
 def finish(ru):
+    ru = re.sub(r'^[-–]\s+', '', ru)                 # dialogue dashes
     for a, b in RU_SUB: ru = ru.replace(a, b)
     return stress_fill(ru)
 

@@ -9,7 +9,7 @@ import { toast, sheet, closeSheet, modal, closeModal, flash, noMotion, confetti,
 
 export let SES = null;
 export const MODES = {};
-export const hooks = { refresh() { }, openCard() { }, openDeck() { }, exampleFor() { return null; } };
+export const hooks = { refresh() { }, openCard() { }, openDeck() { }, restart() { }, modeOptions() { return ''; }, exampleFor() { return null; } };
 export const sbody = $('#sbody'), sfoot = $('#sfoot');
 export const MODE_INFO = [
   ['cards', 'Flashcards', 'Flip through the deck at your pace', 'cards'], ['learn', 'Learn', 'Multiple choice, instant feedback', 'list'], ['write', 'Write', 'Type answers, conjugate verbs', 'pencil'], ['listen', 'Listen', 'Hear it, then choose or type', 'ear'],
@@ -442,11 +442,12 @@ export function quitSession() { const s = SES; if (!s) return; if (!s.fin && (s.
 export function updStressBtn() { $('#qStress').classList.toggle('on', !!S.stress); }
 export function sesMenu() {
   const s = SES, c = s && !s.fin && s.q[s.pos];
+  const mo = s && !s.fin ? hooks.modeOptions(s.mode) : '';
   sheet(`${sheetHead('Session options', 'Done')}
-  ${c && CARDS[c.id] ? `<div class="grp"><button class="row" data-act="card" data-id="${esc(c.id)}"><i class="lead">${ic('cards')}</i><span>This card<small>Star, flag, suspend, add a note, see its schedule</small></span>${ic('next')}</button></div><div class="mod"></div>` : ''}
+  ${mo ? `<div class="grp">${mo}</div><p class="note" style="margin:8px 4px 0">Changing these restarts the round.</p><div class="mod"></div>` : ''}${c && CARDS[c.id] ? `<div class="grp"><button class="row" data-act="card" data-id="${esc(c.id)}"><i class="lead">${ic('cards')}</i><span>This card<small>Star, flag, suspend, add a note, see its schedule</small></span>${ic('next')}</button></div><div class="mod"></div>` : ''}
   <div class="grp">${tog('stress', 'Stress marks', 'Mark the stressed vowel')}${tog('autoSpeak', 'Speak Russian automatically')}${tog('notes', 'Grammar notes')}${tog('sfx', 'Sound effects')}${tog('haptics', 'Haptic taps')}${tog('showTimer', 'Timer on each card')}
   ${seg('dir', 'Show first', '', [['ru', 'Russian'], ['en', 'English'], ['mix', 'Mixed']])}${seg('textSize', 'Card text size', '', [[0, 'S'], [1, 'M'], [2, 'L'], [3, 'XL']])}</div>
-  <div class="mod"></div><div class="frow"><button class="btn s" data-act="restart">Restart</button><button class="btn s danger" data-act="endNow">End session</button></div>`);
+  <div class="mod"></div><div class="frow"><button class="btn s" data-act="restart">Restart</button><button class="btn s danger" data-act="endNow">End session</button></div>`, () => { if (SES && SES.restartOnClose && !SES.fin) hooks.restart(); });
 }
 
 // ----- celebrations

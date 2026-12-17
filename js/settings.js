@@ -89,17 +89,38 @@ export const SECTIONS = () => [
     act('resetDeck', 'Reset progress for the current deck', '', { danger: 1, confirm: 1 }), act('resetAll', 'Reset all progress', '', { danger: 1, confirm: 1 }), act('resetSet', 'Restore default settings', '', { danger: 1, confirm: 1 })]],
 ];
 let SQ = '';
-export function renderSettings() {
+const filt = (rows, q) => q ? rows.filter(r => r.replace(/<[^>]+>/g, ' ').toLowerCase().includes(q)) : rows;
+// One line under each section's name on the Settings screen.
+const SUMMARY = [
+  () => currentTheme().name + ' · ' + available().length + ' paintings',
+  () => S.fx ? 'Living painting on · strength ' + Math.round(S.fxIntensity * 100) + '%' : 'Still image',
+  () => 'Lesson ' + lessonLabel(S.cur) + ' · ' + (S.sessionSize || 'all') + ' cards a session',
+  () => !S.srs ? 'Off' : (S.algo === 'fsrs' ? 'FSRS · ' + Math.round(S.retention * 100) + '% recall' : 'SM-2') + ' · ' + S.newPerDay + ' new a day',
+  () => (S.kbd ? 'Built-in Russian keyboard' : 'Device keyboard') + ' · typos ' + (S.typo === 'off' ? 'not forgiven' : 'forgiven'),
+  () => S.mcN + ' choices · ' + S.drillN + ' questions a round',
+  () => [S.testRuEn && 'RU → EN', S.testEnRu && 'EN → RU', S.testListen && 'listening', S.testMC && 'choice', S.testTF && 'true/false'].filter(Boolean).join(', ') + ' · ' + S.testN + ' questions',
+  () => S.sfx ? 'On · ' + Math.round(S.vol * 100) + '%' + (S.ambience ? ' · soundscape on' : '') : 'Off',
+  () => (S.native ? audioCount() + ' native recordings' : 'Device voice only') + (S.autoSpeak ? ' · speaks automatically' : ''),
+  () => S.goal + ' cards a day' + (S.quests ? ' · daily orders' : ''),
+  () => S.hfFront + ' s, then ' + S.hfBack + ' s' + (S.hfLoop ? ' · looping' : ''),
+  () => S.lastBackup ? 'Last backup ' + new Date(S.lastBackup).toLocaleDateString() : 'No backup yet',
+];
+const ABOUT = () => `<div class="panel"><p style="font-size:15px;line-height:1.55"><b>Review</b> is the main loop: it shows what is due today plus a few new cards, and spaces each card further apart every time you remember it. The practice modes and trainers drill the same words in other ways.<br><br><b>On a card:</b> tap to flip; swipe right for Good, left for Again, up for Easy, down for Hard.<br><br><b>Course:</b> each lesson has its word list, the words you came across, its verbs, grammar notes and a class test. Set a test date there and a countdown appears on the Study screen.<br><br><b>Offline:</b> once it has been opened from the Home Screen icon with a connection, the app works with none.</p>
+  <p class="note">Vocabulary follows the word lists of the DLI Russian Basic Course, lessons 1–38 and the thematic units. Verb and noun tables come from OpenRussian.org (CC BY-SA 4.0). Recordings are by volunteers of Lingua Libre and Wikimedia Commons (CC BY-SA, CC BY and CC0). The paintings are in the public domain. Fonts: Alegreya, Alegreya Sans, Inter, Rubik and Caveat (SIL Open Font License). Version ${esc(window.__VER || 'dev')}.</p></div>`;
+function body() {
   const secs = SECTIONS(), q = SQ.trim().toLowerCase();
-  const body = secs.map((g, i) => { let rows = g[2]().filter(Boolean); if (q) rows = rows.filter(r => r.replace(/<[^>]+>/g, ' ').toLowerCase().includes(q)); return rows.length ? `<h2 class="sec" id="sg${i}"><span>${g[0]}</span></h2><div class="grp">${rows.join('')}</div>` : ''; }).join('');
-  $('#v-set').innerHTML = `<div class="top"><h1 class="ru">Settings<small>Everything is saved as you change it</small></h1></div>
-  <div class="search" style="margin-bottom:8px">${ic('search')}<input class="inp" id="setq" type="search" placeholder="Search settings" value="${esc(SQ)}" autocomplete="off" autocorrect="off" spellcheck="false"></div>
-  <div class="setnav"><div class="scroll">${secs.map((g, i) => `<button class="chip" data-act="jump" data-i="${i}">${ic(g[1])}${g[0]}</button>`).join('')}<button class="chip" data-act="jump" data-i="${secs.length}">${ic('info')}About</button></div></div>
-  <div id="setbody">${body || '<div class="empty"><h2>No setting matches</h2><p>Try another word.</p></div>'}</div>
-  <h2 class="sec" id="sg${secs.length}"><span>About</span></h2><div class="panel"><p style="font-size:15px;line-height:1.55"><b>Review</b> is the main loop: it shows what is due today plus a few new cards, and spaces each card further apart every time you remember it. The practice modes and trainers drill the same words in other ways.<br><br><b>On a card:</b> tap to flip; swipe right for Good, left for Again, up for Easy, down for Hard.<br><br><b>Course:</b> each lesson has its word list, the words you came across, its verbs, grammar notes and a class test.<br><br><b>Offline:</b> once it has been opened from the Home Screen icon with a connection, the app works with none.</p>
-  <p class="note">Vocabulary follows the word lists of the DLI Russian Basic Course, lessons 1–38 and the thematic units. Verb and noun tables come from OpenRussian.org (CC BY-SA 4.0). Recordings are by volunteers of Lingua Libre and Wikimedia Commons (CC BY-SA and CC0). The paintings are in the public domain. Fonts: Alegreya, Alegreya Sans, Inter, Rubik and Caveat (SIL Open Font License). Version ${esc(window.__VER || 'dev')}.</p></div>`;
+  if (q) return secs.map(g => { const rows = filt(g[2]().filter(Boolean), q); return rows.length ? `<h2 class="sec"><span>${g[0]}</span></h2><div class="grp">${rows.join('')}</div>` : ''; }).join('') || '<div class="empty"><h2>No setting matches</h2><p>Try another word.</p></div>';
+  return `<div class="grp">${secs.map((g, i) => `<button class="row" data-act="setSec" data-i="${i}"><i class="lead">${ic(g[1])}</i><span>${g[0]}<small>${esc(SUMMARY[i] ? SUMMARY[i]() : '')}</small></span>${ic('next')}</button>`).join('')}</div><h2 class="sec"><span>About</span></h2>${ABOUT()}`;
 }
-export function settingsSearch(v) { SQ = v; const secs = SECTIONS(), q = v.trim().toLowerCase(); $('#setbody').innerHTML = secs.map((g, i) => { let rows = g[2]().filter(Boolean); if (q) rows = rows.filter(r => r.replace(/<[^>]+>/g, ' ').toLowerCase().includes(q)); return rows.length ? `<h2 class="sec" id="sg${i}"><span>${g[0]}</span></h2><div class="grp">${rows.join('')}</div>` : ''; }).join('') || '<div class="empty"><h2>No setting matches</h2><p>Try another word.</p></div>'; }
+export function renderSettings() {
+  $('#v-set').innerHTML = `<div class="top"><h1 class="ru">Settings<small>Everything is saved as you change it</small></h1></div>
+  <div class="search" style="margin-bottom:14px">${ic('search')}<input class="inp" id="setq" type="search" placeholder="Search every setting" value="${esc(SQ)}" autocomplete="off" autocorrect="off" spellcheck="false"></div><div id="setbody">${body()}</div>`;
+}
+export function settingsSearch(v) { SQ = v; const b = $('#setbody'); if (b) b.innerHTML = body(); }
+const secHtml = i => SECTIONS()[i][2]().filter(Boolean).join('');
+export function sectionSheet(i) { const g = SECTIONS()[i]; if (!g) return; sheet(`${sheetHead(g[0], 'Done')}<div class="grp" id="secbody" data-i="${i}">${secHtml(i)}</div>`, () => { if ($('#setbody') && !SQ) $('#setbody').innerHTML = body(); }); }
+// Rebuild the open section in place (some switches add or remove rows).
+export function refreshSection() { const b = $('#secbody'); if (!b) return false; const sp = $('#sp'), y = sp.scrollTop; b.innerHTML = secHtml(+b.dataset.i); sp.scrollTop = y; return true; }
 export function creditsSheet() {
   const cs = (AUDIO.credits || []).slice().sort((a, b) => b.n - a.n);
   sheet(`${sheetHead('Recordings')}<p class="note" style="margin:-6px 4px 12px">${audioCount()} Russian words in this app were recorded by volunteers and shared on Wikimedia Commons, most through the Lingua Libre project. Each recording is used under the licence its speaker chose.</p><div class="grp">${cs.map(c => `<div class="row"><span>${esc(c.by || 'Unknown speaker')}<small>${esc(c.lic || '')} · ${c.n} recording${c.n > 1 ? 's' : ''}</small></span></div>`).join('') || '<div class="row"><span>No recordings are bundled yet.</span></div>'}</div><p class="note">Source: commons.wikimedia.org. Files were trimmed, levelled and converted to MP3.</p>`, null, { push: true });

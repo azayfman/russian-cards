@@ -22,7 +22,7 @@ export function sheetUpdate(html) { const sp = $('#sp'), y = sp.scrollTop; $('#s
 export function closeSheet(silent) {
   const el = $('#sheet'); if (el.hidden) return;
   const f = sheetClose; sheetClose = null;
-  if (sheetStack.length) { const p = sheetStack.pop(); $('#spc').innerHTML = p.html; sheetClose = p.close; $('#sp').scrollTop = p.y; f && f(); sfx('close'); return; }
+  if (sheetStack.length) { const p = sheetStack.pop(); $('#spc').innerHTML = p.html; sheetClose = p.close; $('#sp').scrollTop = p.y; f && f(); sfx('close'); window.dispatchEvent(new Event('rc-sheet-back')); return; }
   if (!silent) sfx('close');
   if (noMotion()) { el.hidden = true; $('#spc').innerHTML = ''; f && f(); return; }
   el.classList.add('out'); setTimeout(() => { el.hidden = true; el.classList.remove('out'); $('#spc').innerHTML = ''; }, 190); f && f();

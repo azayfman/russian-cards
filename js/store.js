@@ -8,7 +8,7 @@ export const DEF = {
   lessons: [18], types: { v: true, c: false, f: false }, status: 'all', cur: 18, revAll: true, extras: false, subs: true, dedupe: true,
   // look
   theme: 'stanczyk', themeRotate: 'off', cardStyle: 'theme', glass: 1, textSize: 1, ruFont: 'serif', uiDensity: 'cozy', stress: true, stressTint: false, notes: true, tag: true,
-  flipAnim: 'flip', stackFx: true, reduceMotion: false, homeWod: true, homeProg: true, homeQuests: true, homeModes: true, homeTrainers: true, tabLabels: true, scrim: .5, accent: 'theme', highContrast: false,
+  flipAnim: 'flip', stackFx: true, reduceMotion: false, homeWod: true, homeProg: true, homeQuests: true, homeModes: true, homeTrainers: true, homeTab: 'modes', tabLabels: true, scrim: .5, accent: 'theme', highContrast: false,
   // motion and effects
   fx: true, fxQuality: 'auto', fxFps: 60, fxIntensity: 1, fxParallax: true, fxTilt: false, fxDrift: true, fxParticles: true, fxDensity: 1, fxWarp: true, fxLight: true, fxFog: true, fxGrain: true, fxVignette: true,
   fxTouch: true, fxReact: true, fxCardTilt: true, fxButtons: true, fxTransitions: true, fxShake: true, fxSessionBg: true, fxTrail: true,
