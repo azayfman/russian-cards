@@ -379,3 +379,90 @@
 38 | Он {признал} свою вину. | He admitted his guilt. | признавать
 38 | Его {арестовали} вчера вечером. | He was arrested last night. | арестовывать
 38 | Идёт {расследование}. | An investigation is under way. | расследование
+101 | В этом городе открыли новый {приют} для бездомных. | A new shelter for the homeless has opened in this city. | приют
+101 | {Нищета} остаётся серьёзной проблемой. | Poverty remains a serious problem. | нищета
+101 | Государство {предоставляет} льготы малоимущим семьям. | The state provides benefits to low-income families. | предоставлять
+101 | Они решили {усыновить} ребёнка из детского до'ма. | They decided to adopt a child from an orphanage. | усыновлять
+101 | В стране падает {рождаемость}. | The birth rate in the country is falling. | рождаемость
+101 | У каждого человека есть {право} на образование. | Every person has the right to an education. | право
+101 | {Общество} должно помогать уязвимым людям. | Society must help vulnerable people. | общество
+101 | Он {столкнулся} с серьёзным препятствием. | He ran into a serious obstacle. | сталкиваться
+101 | У входа в здание нет {пандуса}. | There is no ramp at the entrance to the building. | пандус
+101 | Её {воспитала} бабушка. | She was raised by her grandmother. | воспитывать
+102 | Их {брак} был счастливым. | Their marriage was a happy one. | брак
+102 | Они {влюбились} друг в друга ещё в школе. | They fell in love with each other back in school. | влюбляться
+102 | {Молодожёны} уехали в свадебное путешествие. | The newlyweds left on their honeymoon. | молодожёны
+102 | Она {заботится} о своих родителях. | She takes care of her parents. | заботиться
+102 | У них хорошие {отношения}. | They have a good relationship. | отношения
+102 | Он не хочет жениться и остаётся {холостяком}. | He does not want to marry and remains a bachelor. | холостяк
+102 | Трудно {совмещать} работу и семью. | It is hard to combine work and family. | совмещать
+102 | Он никогда не {обманывал} свою жену. | He never deceived his wife. | обманывать
+103 | Россия {граничит} с Кита'ем. | Russia borders China. | граничить
+103 | В Сиби'ри {добывают} нефть и газ. | Oil and gas are extracted in Siberia. | добывать
+103 | Зимой озеро {замерзает}. | In winter the lake freezes. | замерзать
+103 | Россию {омывают} три океана. | Russia is washed by three oceans. | омывать
+103 | В стране одиннадцать часовы'х {поясов}. | The country has eleven time zones. | пояс
+103 | {Расстояние} между городами — тысяча киломе'тров. | The distance between the cities is a thousand kilometres. | расстояние
+103 | Байкал — самое глубокое {пресное} озеро в мире. | Baikal is the deepest freshwater lake in the world. | пресный
+103 | Страна богата полезными {ископаемыми}. | The country is rich in mineral resources.
+103 | Бе'рингов {пролив} разделяет Россию и Америку. | The Bering Strait separates Russia and America. | пролив
+103 | Здесь нашли большое {месторождение} золота. | A large gold deposit was found here. | месторождение
+104 | Заводы {загрязняют} воздух и воду. | Factories pollute the air and water. | загрязнять
+104 | Нужно {беречь} природу. | We must protect nature. | беречь
+104 | Многие животные {исчезают} из-за вырубки лесов. | Many animals are disappearing because of deforestation. | исчезать
+104 | Этот {мусор} можно переработать. | This garbage can be recycled. | мусор
+104 | Деревья дают нам {кислород}. | Trees give us oxygen. | кислород
+104 | Весной снег {тает}. | In spring the snow melts. | таять
+104 | В этом {заповеднике} живут редкие птицы. | Rare birds live in this nature reserve. | заповедник
+104 | Глобальное {потепление} — серьёзная проблема. | Global warming is a serious problem.
+104 | Здесь трудно {дышать}. | It is hard to breathe here. | дышать
+104 | Эти грибы {ядовитые}. | These mushrooms are poisonous. | ядовитый
+105 | Граждане {голосуют} за нового президента. | Citizens are voting for a new president. | голосовать
+105 | Министр ушёл в {отставку}. | The minister resigned. | отставка
+105 | {Посол} встретился с президентом. | The ambassador met with the president. | посол
+105 | Страна получила {независимость} в девяносто первом году'. | The country gained independence in ninety-one. | независимость
+105 | Рабочие объявили {забастовку}. | The workers declared a strike. | забастовка
+105 | Две страны' заключили {союз}. | The two countries formed an alliance. | союз
+105 | Парламент {рассматривает} новый закон. | Parliament is considering a new law. | рассматривать
+105 | Они часто {спорят} о политике. | They often argue about politics. | спорить
+105 | Это {частная} собственность. | This is private property. | частный
+105 | Нельзя {вмешиваться} в дела' другой страны'. | One must not interfere in another country's affairs. | вмешиваться
+106 | Учёные сделали важное {открытие}. | Scientists made an important discovery. | открытие
+106 | Врач {измерил} давление. | The doctor took the blood pressure. | измерять
+106 | Больнице нужно новое {оборудование}. | The hospital needs new equipment. | оборудование
+106 | Курение {отрицательно} влияет на здоровье. | Smoking affects health adversely. | отрицательно
+106 | Здоровый {образ} жизни очень важен. | A healthy lifestyle is very important.
+106 | Она хорошо {справляется} с этой работой. | She copes well with this job. | справляться
+106 | {Исследование} продолжалось пять лет. | The study lasted five years. | исследование
+106 | Люди давно мечтают об освоении {Луны'}. | People have long dreamed of exploring the Moon. | луна
+106 | Ему сделали сложную {операцию}. | He had a complicated operation. | операция
+107 | Хакеры {взломали} сайт банка. | Hackers broke into the bank's website. | взламывать
+107 | Весной начинается новый {призыв}. | A new draft begins in the spring. | призыв
+107 | {Новобранцы} учат устав. | The recruits are learning the regulations. | новобранец
+107 | Он получил {отсрочку} от армии. | He received a deferment from the army. | отсрочка
+107 | Его пытались {завербовать}. | They tried to recruit him. | вербовать
+107 | Это государственная {тайна}. | This is a state secret.
+107 | Солдат должен {подчиняться} командиру. | A soldier must obey his commander. | подчиняться
+107 | {Шпион} передавал секретные документы. | The spy was passing on secret documents. | шпион
+107 | За ним вели {наблюдение}. | He was kept under surveillance. | наблюдение
+107 | Он совершил {подвиг}. | He performed a heroic deed. | подвиг
+108 | В музее открылась новая {выставка}. | A new exhibition has opened at the museum. | выставка
+108 | Этот {художник} пишет пейзажи. | This artist paints landscapes. | художник
+108 | {Зрители} долго аплодировали. | The audience applauded for a long time. | зритель
+108 | Фильм {сняли} в Петербурге. | The film was shot in St Petersburg. | снимать
+108 | Эта картина — настоящий {шедевр}. | This painting is a true masterpiece. | шедевр
+108 | Театр уехал на {гастроли}. | The theatre company has gone on tour. | гастроли
+108 | В этом {храме} много старых икон. | There are many old icons in this church. | храм
+108 | Мне очень понравился {спектакль}. | I liked the play very much. | спектакль
+108 | {Режиссёр} работал над фильмом три года. | The director worked on the film for three years. | режиссёр
+108 | Она любит современное {искусство}. | She loves modern art. | искусство
+109 | Банк повысил {ставку} по кредитам. | The bank raised its lending rate. | ставка
+109 | Они взяли {ипотеку} на двадцать лет. | They took out a twenty-year mortgage. | ипотека
+109 | Компания получила большую {прибыль}. | The company made a large profit. | прибыль
+109 | Он {вложил} деньги в недвижимость. | He invested money in real estate. | вкладывать
+109 | В этом году' хороший {урожай} пшеницы. | The wheat harvest is good this year. | урожай
+109 | Здесь можно платить только {наличными}. | You can pay only in cash here. | наличные
+109 | Она {копит} деньги на машину. | She is saving money for a car. | копить
+109 | Завод {производит} автомобили. | The plant manufactures cars. | производить
+109 | Это была очень {выгодная} сделка. | It was a very profitable deal. | выгодный
+109 | Россия {поставляет} зерно во многие стра'ны. | Russia supplies grain to many countries. | поставлять

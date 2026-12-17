@@ -146,7 +146,9 @@ export const numKinds = NUM_KINDS;
 let SENT = null, SIDX = null;
 export async function prepSentences() {
   if (SENT) return SENT; const raw = await loadSentences(); SENT = []; SIDX = {};
-  for (const n in raw) for (const r of raw[n]) { const m = /\{([^}]+)\}/.exec(r[0]); const s = { n: +n, ru: r[0].replace(/[{}]/g, ''), en: r[1], target: m ? m[1] : null, lem: r[2] || (m ? norm(m[1]) : null), tpl: r[0] }; SENT.push(s); if (s.lem) (SIDX[norm(s.lem)] ??= []).push(s); }
+  const posOf = {}; for (const c of Object.values(CARDS)) if (c.t === 'v' && c.pos) posOf[norm(headAcc(c.ru))] ??= c.pos;
+  const shape = (t, lem) => { t = plain(t).toLowerCase(); const l = norm(lem || ''); if (D.verbs[l] || (!posOf[l] && /(ть|ться|ти|чь)$/.test(l))) return /(ть|ться|ти|тись|чь|чься)$/.test(t) ? 'inf' : /(л|ла|ло|ли|лся|лась|лось|лись)$/.test(t) ? 'vpast' : 'vfin'; const p = posOf[l]; return p === 'a' ? 'adj' : p === 'n' ? 'noun' : 'other'; };
+  for (const n in raw) for (const r of raw[n]) { const m = /\{([^}]+)\}/.exec(r[0]); const s = { n: +n, ru: r[0].replace(/[{}]/g, ''), en: r[1], target: m ? m[1] : null, lem: r[2] || (m ? norm(m[1]) : null), tpl: r[0] }; if (s.target) s.shape = shape(s.target, s.lem); SENT.push(s); if (s.lem) (SIDX[norm(s.lem)] ??= []).push(s); }
   hooks.exampleFor = c => { if (c.t !== 'v' || !SIDX) return null; const a = SIDX[norm(plain(headAcc(c.ru)) || c.key)]; if (!a) return null; const s = a[(c.id.length + (c.n || 0)) % a.length]; return [s.ru, s.en]; };
   return SENT;
 }
@@ -156,7 +158,9 @@ MODES.cloze = {
   start() { const s = SES; s.q = sentCards().filter(c => c.s.target); s.total = s.q.length; },
   show(c) {
     const s = SES, t = c.s.target, blank = c.s.tpl.replace(/\{[^}]+\}/, '⟨____⟩');
-    const pool = shuffle(SENT.filter(x => x.target && norm(x.target) !== norm(t) && Math.abs(x.n - c.n) <= 3)).map(x => x.target); const opts = [...new Set(pool.map(x => plain(x).toLowerCase()))].slice(0, 3);
+    // wrong choices: the same kind of word (an infinitive against infinitives, a noun against nouns) from nearby lessons first
+    const cand = SENT.filter(x => x.target && norm(x.target) !== norm(t)), same = x => x.shape === c.s.shape, gap = x => Math.abs(x.n - c.n), opts = [];
+    for (const tier of [cand.filter(x => same(x) && gap(x) <= 3), cand.filter(x => same(x) && gap(x) <= 12), cand.filter(same), cand.filter(x => gap(x) <= 3), cand]) { for (const x of shuffle(tier)) { const o = plain(x.target).toLowerCase(); if (!opts.includes(o)) opts.push(o); if (opts.length >= 3) break; } if (opts.length >= 3) break; }
     const q = s.cur = { base: c, kind: 'cloze', ans: t, ruAns: true, say: c.s.ru, label: 'Fill the gap', done: false };
     q.promptHtml = `<div class="q-main ru sm">${ruH(blank).replace('⟨____⟩', '<span style="display:inline-block;min-width:74px;border-bottom:3px solid var(--card-mute)">&nbsp;</span>')}</div><div class="q-sub">${esc(c.en)}</div>`;
     const lower = t[0] === t[0].toLowerCase(); q.opts = shuffle([t, ...opts.map(o => { const f = SENT.find(x => x.target && plain(x.target).toLowerCase() === o).target; return lower ? f[0].toLowerCase() + f.slice(1) : f[0].toUpperCase() + f.slice(1); })]);
