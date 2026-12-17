@@ -37,6 +37,7 @@ x Never: they have given the idea up. // «Мы купим» is a plain promise.
 ~ A brother and sister bought their mother a scarf and a cake for her birthday. // All true, but it leaves out the change of plan, which is what the story is about.
 - They chose a scarf because gloves cost too much before the winter sales. // Price stopped one pair and size the other; and the scarf was chosen for its colour, not only as a cheaper item.
 x They could not agree on a present and bought only a cake. // They agreed on the scarf and bought both.
+^ Мы купили шарф, а на остальные деньги — торт | Перчатки мы купим маме зимой, когда будет распродажа
 
 @ Зимняя распродажа в «Модном доме» | объявление | Winter sale at "Fashion House"
 Уважаемые покупатели! С понедельника по пятницу в торговом центре «Модный дом» большая зимняя распродажа.
@@ -65,6 +66,7 @@ x She pays less than she would have on Friday. // The opposite: Friday was the l
 ~ To say what prices will be at the weekend. // True, but it misses that this is a warning attached to the sale.
 - To say that the store is closed at the weekend. // Prices «будут обычные»: the store is open.
 x To announce an extra weekend discount. // The weekend has no discount at all.
+^ Внимание: в субботу и воскресенье цены будут обычные
 ? [detail] What does a customer in the children's department get?
 + A gift of children's gloves, but no reduction in price. // Both halves are in the same sentence.
 ~ A gift. // True, and incomplete: the notice says what the gift is and what is not offered.

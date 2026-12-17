@@ -66,11 +66,13 @@ x Only the cadets. // The guests are taken there by bus.
 ~ Not everything on the programme. // True, but the text lets you say exactly what he misses.
 - Nothing: he will not be let in without his parents. // Parents are required only for the range.
 x Go to the range, since he has a passport. // Under sixteen, a passport is not enough.
+^ на полигон можно только с паспортом, а школьникам до шестнадцати лет — только с родителями
 ? [purpose] What is the open day for?
 + To show pupils and their parents what studying at the institute is like. // Pupils and parents are invited and shown classrooms, barracks, shooting.
 ~ To let visitors see the institute. // True, but it leaves out who is invited and why.
 - To enrol new cadets on the spot. // Nothing is said about enrolling anyone that day.
 x To celebrate the cadets' graduation. // The cadets are the hosts, not the ones celebrated.
+^ Мы ждём школьников и их родителей | курсанты покажут гостям казарму, классы, библиотеку и спортзал
 ? [num] How long does the open day last?
 + Six hours, from ten to four. // The doors open at ten and the day ends at four.
 ~ Most of the day. // True, but both times are given.

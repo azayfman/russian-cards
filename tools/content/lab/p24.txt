@@ -74,6 +74,7 @@ x Everyone is at work. // The country is asleep.
 ~ The best-loved holiday in Russia. // True, but that is only the opening statement.
 - Why New Year matters more than other holidays. // No reasons and no other holidays are given.
 x How to cook the New Year dishes. // The dishes are listed, not explained.
+^ Перед праздником в каждом доме ставят ёлку | За стол садятся часов в десять вечера | После полуночи многие выходят на улицу
 ? [infer] What does «спать ложатся под утро» suggest about the night?
 + The celebrating goes on almost until morning. // «Под утро» means towards morning.
 ~ People go to bed late. // True, but far later than "late" suggests.

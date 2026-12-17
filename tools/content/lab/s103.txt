@@ -172,7 +172,7 @@
 Месторождение, {расположенное|расположить|расположивший, расположенный, расположенного} на дне моря, очень богатое. = The field located on the seabed is very rich.
 Моря, {омывающие|омывать|омываемые, омывающих, омывающим} Россию, замерзают зимой. = The seas that wash Russia freeze in winter.
 Мы летели над островами, {покрытыми|покрыть|покрытые, покрытых, покрывшими} снегом. = We flew over islands covered in snow.
-Страна {разделена|разделить|разделён, разделено, разделены} на восемьдесят регионов. = The country is divided into eighty regions.
+Область {разделена|разделить|разделён, разделено, разделены} на двадцать районов. = The region is divided into twenty districts.
 Озеро {покрыто|покрыть|покрыт, покрыта, покрыты} льдом пять месяцев в году. = The lake is covered with ice five months of the year.
 Россия {расположена|расположить|расположен, расположено, расположены} в Европе и в Азии. = Russia is situated in Europe and in Asia.
 Запасы нефти {найдены|найти|найден, найдена, найдено} на дне океана. = Oil reserves have been found on the ocean floor.

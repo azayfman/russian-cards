@@ -536,6 +536,7 @@ def build_passages(n, files):
                     hit = [[pi, si] for pi, si, s in flat if key(bare(e)) in s]
                     if not hit: bad(where, f'question {qi + 1}: the quote is not in the passage: {e[:40]}')
                     ev += [x for x in hit if x not in ev]
+                if not ev: bad(where, f'question {qi + 1}: no sentence of the passage is quoted as evidence')
                 qout.append([q['t'], q['q'], q['c'], ev]); stats['pq'] += 1
             g = {}; toks = re.findall(WORD, bare(h[0] + ' ' + text))
             for a, b in gl.items():      # the author's glosses reach every form of the word they name
