@@ -17,7 +17,7 @@ import { THEMES, available, setAvail, themeById } from './themes.js';
 import { initFx, enableTilt } from './fx.js';
 import { offlineStatus, downloadAll, registerSW } from './offline.js';
 import { LAB_ACT, renderLab, labHooks, labOnSet, labBusy, labExport, labImport, labReset } from './lab.js';
-import { ICON_ACT, iconApply, iconExport, iconImport, iconClear } from './appicon.js';
+import { ICON_ACT, iconApply, iconExport, iconImport, iconClear, iconRestore } from './appicon.js';
 
 VIEWS.cards = renderCards; VIEWS.stats = renderStats; VIEWS.set = renderSettings; VIEWS.lab = renderLab;
 labHooks.refresh = refreshView; labHooks.tab = () => TAB;
@@ -258,7 +258,7 @@ async function boot() {
   initFx($('#bg'));
   try { const a = await fetch('data/assets.json').then(r => r.ok ? r.json() : null).catch(() => null); if (a && a.themes) setAvail(a.themes); if (a && a.ver) window.__VER = a.ver; } catch (e) { }
   if (navigator.serviceWorker && navigator.serviceWorker.controller) fetch('__ver').then(r => r.ok ? r.text() : '').then(v => { if (/^\d{4}\.\d/.test(v)) window.__VER = v; }).catch(() => { });
-  pickTheme(); applyTheme(true); applySettings(); iconApply();
+  pickTheme(); applyTheme(true); applySettings(); iconApply(); iconRestore();
   if (await restoreIfEmpty()) { location.reload(); return; }
   try { await loadData(); } catch (e) { $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
   if (!LESSONS().includes(S.cur)) S.cur = 18; S.lessons = S.lessons.filter(n => byL[n] || isCustom(n));

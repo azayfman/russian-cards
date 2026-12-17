@@ -598,6 +598,9 @@ svg.chart .ar{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
 .icv canvas{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none}
 .iczoom{display:flex;align-items:center;gap:12px;max-width:340px;margin:0 auto 10px}
 .iczoom input{flex:1}
+.icmove{display:flex;justify-content:center;gap:12px;margin:0 auto 12px}
+.icbar{position:sticky;bottom:-2px;z-index:3;padding:12px 0 4px;background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 88%,var(--panel2)) 80%,transparent)}
+@media (max-height:720px){.icv{width:min(100%,300px)}}
 .icsteps{margin:14px 0 0;padding:14px 15px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:14.5px;line-height:1.45}
 .icsteps b{display:block;font:700 15.5px var(--fb);margin-bottom:6px}
 .icsteps p{margin:0 0 8px;color:var(--mute)}

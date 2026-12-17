@@ -4,6 +4,7 @@
 import { $, esc, ic } from './util.js';
 import { sheet, sheetHead, sheetUpdate, toast } from './ui.js';
 import { sfx, hap } from './audio.js';
+import { idbGet, idbSet, idbDel } from './store.js';
 
 const KEY = 'rc3icon';          // the icon as a PNG data URL
 const OUT = 256;                // the icon is saved at 256 × 256; the Home Screen shows it at 180 × 180
@@ -21,11 +22,20 @@ function pngSize(d) {
 }
 function valid(s) {
   if (typeof s !== 'string' || s.length > MAXLEN || !OK.test(s)) return false;
-  const z = pngSize(s); return !!z && z[0] >= 16 && z[1] >= 16 && z[0] <= 1024 && z[1] <= 1024;
+  const z = pngSize(s); if (!z || z[0] < 16 || z[1] < 16 || z[0] > 1024 || z[1] > 1024) return false;
+  try { const t = atob(s.slice(-16)); return t.slice(-8, -4) === 'IEND'; } catch (e) { return false; }      // a file cut short has no end mark
 }
 export function iconGet() { try { const s = localStorage.getItem(KEY); return valid(s) ? s : null; } catch (e) { return null; } }
 export const iconUrl = () => iconGet() || 'apple-touch-icon.png';
-function store(d) { try { if (d) localStorage.setItem(KEY, d); else localStorage.removeItem(KEY); return true; } catch (e) { return false; } }
+function store(d) {
+  try { if (d) localStorage.setItem(KEY, d); else localStorage.removeItem(KEY); } catch (e) { return false; }
+  try { d ? idbSet('icon', d) : idbDel('icon'); } catch (e) { }      // the second copy, kept where an iPhone is slower to clear
+  return true;
+}
+// The small storage was wiped but the second copy survived: put the photo back.
+export async function iconRestore() {
+  try { if (localStorage.getItem(KEY)) return false; const d = await idbGet('icon'); if (!valid(d)) return false; localStorage.setItem(KEY, d); iconApply(); changed(); return true; } catch (e) { return false; }
+}
 // Point the page's icon links at the photo, or back at the icon the app ships with.
 export function iconApply() {
   const d = iconGet();
@@ -41,7 +51,8 @@ const loadImage = src => new Promise((res, rej) => { const im = new Image(); im.
 export async function iconImport(s, onlyIfNone) {
   if (!valid(s) || (onlyIfNone && iconGet())) return false;
   try {
-    const im = await loadImage(s), c = mk(OUT), g = c.getContext('2d'), m = Math.min(im.naturalWidth, im.naturalHeight); if (!(m > 0)) return false;
+    const im = await loadImage(s); if (im.decode) await im.decode();
+    const c = mk(OUT), g = c.getContext('2d'), m = Math.min(im.naturalWidth, im.naturalHeight); if (!(m > 0)) return false;
     g.fillStyle = '#000'; g.fillRect(0, 0, OUT, OUT); g.drawImage(im, (im.naturalWidth - m) / 2, (im.naturalHeight - m) / 2, m, m, 0, 0, OUT, OUT);
     const d = c.toDataURL('image/png'); if (!valid(d) || !store(d)) return false; iconApply(); changed(); return true;
   } catch (e) { return false; }
@@ -57,11 +68,11 @@ const address = () => (location.host + location.pathname).replace(/index\.html$/
 function steps() {
   const mine = !!iconGet();
   if (isIOS() && standalone()) return `<div class="icsteps"><b>This icon is already on the Home Screen</b><p>An iPhone fixes the picture of an icon at the moment the icon is added, so this one keeps the picture it has, and the picture above is only what this copy of the app has saved. To get your photo onto the Home Screen:</p>
-    <ol><li>Export a backup here first: Settings, Offline and data. Each icon keeps its own progress.</li><li>Open <span class="icaddr">${esc(address())}</span> in Safari.</li><li>There, choose the photo: Settings, Painting and look, App icon.</li><li>Tap Safari’s Share button, then Add to Home Screen.</li><li>Open the new icon and import the backup. Then delete the old icon.</li></ol>
+    <ol><li>Export a backup here first: Settings, Offline and data. Each icon keeps its own progress.</li><li>Open <span class="icaddr">${esc(address())}</span> in Safari.</li><li>There, choose the photo: Settings, Painting and look, App icon.</li><li>Open Safari’s Share menu (look under ⋯ if you do not see it) and choose Add to Home Screen.</li><li>Open the new icon and import the backup. Then delete the old icon.</li></ol>
     <button class="btn s full" data-act="iconCopy">Copy the address</button></div>`;
   if (isIOS()) return `<div class="icsteps"><b>${mine ? 'Now add it to the Home Screen' : 'How it gets onto the Home Screen'}</b>
-    <ol>${mine ? '' : '<li>Choose a photo, then move and zoom it inside the square.</li>'}<li>Tap Safari’s Share button, then Add to Home Screen. The icon takes the photo at that moment.</li><li>An icon of this app that is already there keeps its old picture and its own progress. Export a backup from it (Settings, Offline and data), import it in the new icon, then delete the old one.</li></ol></div>`;
-  return `<div class="icsteps"><b>Where the photo shows</b><p>The picture in the browser tab changes at once. On an iPhone or iPad, open the app in Safari, choose the photo there, then tap Share and Add to Home Screen: the icon takes the photo at that moment.</p></div>`;
+    <ol>${mine ? '' : '<li>Choose a photo, then move and zoom it inside the square.</li>'}<li>Open Safari’s Share menu (look under ⋯ if you do not see it) and choose Add to Home Screen. The icon takes the photo at that moment.</li><li>An icon of this app that is already there keeps its old picture and its own progress. Export a backup from it (Settings, Offline and data), import it in the new icon, then delete the old one.</li></ol></div>`;
+  return `<div class="icsteps"><b>Where the photo shows</b><p>The browser tab takes the picture; some browsers show it only after the page is loaded again. On an iPhone or iPad, open the app in Safari, choose the photo there, then open the Share menu and choose Add to Home Screen: the icon takes the photo at that moment.</p></div>`;
 }
 const FILE = '<input type="file" id="icfile" class="icfile" accept="image/*" tabindex="-1" aria-hidden="true">';      // kept in the page, only out of sight: an iPhone opens the photo picker for a label more reliably that way
 function overview() {
@@ -72,13 +83,17 @@ function overview() {
     <p class="note">Any picture from your photo library or your files. You then move and zoom it until the square shows what you want.</p>${steps()}`;
 }
 function editor() {
-  return `${sheetHead('Move and zoom')}<div class="icv" id="icv" tabindex="0" role="group" aria-label="Your photo inside the icon’s square. Drag to move it. Pinch, or use the slider below, to zoom."></div>
+  return `${sheetHead('Move and zoom')}<div class="icv" id="icv" tabindex="0" role="group" aria-label="Your photo inside the icon’s square. Drag it, or use the arrow keys or the arrow buttons below, to move it. Pinch, press plus and minus, or use the slider, to zoom."></div>
     <div class="iczoom"><button class="ibtn" data-act="iconZoom" data-d="-1" aria-label="Zoom out">${ic('minus')}</button><input type="range" id="iczoom" min="1" max="${E.zm.toFixed(2)}" step="0.01" value="1" aria-label="Zoom"${E.zm <= 1.001 ? ' disabled' : ''}><button class="ibtn" data-act="iconZoom" data-d="1" aria-label="Zoom in">${ic('plus')}</button><button class="ibtn" data-act="iconTurn" aria-label="Turn the photo a quarter to the right">${ic('repeat')}</button></div>
-    <p class="note" style="text-align:center;margin:0 0 14px">Drag the photo to move it. Pinch or use the slider to zoom. The round arrows turn it. What the square shows becomes the icon.</p>
-    <div class="frow"><label class="btn s" for="icfile" role="button" tabindex="0" style="flex:1">Another photo</label><button class="btn p" data-act="iconSave" style="flex:1.4">Use as the icon</button></div>${FILE}`;
+    <div class="icmove" role="group" aria-label="Move the photo"><button class="ibtn" data-act="iconMove" data-x="-1" data-y="0" aria-label="Move the photo left">${ic('prev')}</button><button class="ibtn" data-act="iconMove" data-x="0" data-y="-1" aria-label="Move the photo up">${ic('up')}</button><button class="ibtn" data-act="iconMove" data-x="0" data-y="1" aria-label="Move the photo down">${ic('down')}</button><button class="ibtn" data-act="iconMove" data-x="1" data-y="0" aria-label="Move the photo right">${ic('next')}</button></div>
+    <p class="note" style="text-align:center;margin:0 0 14px">Drag the photo or tap the arrows to move it. Pinch or use the slider to zoom. The round arrows turn it. What the square shows becomes the icon.</p>
+    <div class="frow icbar"><label class="btn s" for="icfile" role="button" tabindex="0" style="flex:1">Another photo</label><button class="btn p" data-act="iconSave" style="flex:1.4">Use as the icon</button></div>${FILE}`;
 }
 const top = () => { const sp = $('#sp'); if (sp) sp.scrollTop = 0; };
-function open() { E = null; sheet(overview(), () => { E = null; }, { push: true }); }
+const focus = q => { const el = $(q); if (el) try { el.focus({ preventScroll: true }); } catch (e) { } };
+const free = c => { if (c) try { c.width = c.height = 0; } catch (e) { } };
+function drop() { if (E) free(E.c); E = null; }
+function open() { drop(); sheet(overview(), drop, { push: true }); }
 
 // ----- fitting the photo
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -101,7 +116,8 @@ function bind() {
     E.P.set(e.pointerId, [e.clientX, e.clientY]); e.preventDefault(); if (e.pointerType === 'mouse') try { v.focus({ preventScroll: true }); } catch (_) { }
   });
   v.addEventListener('pointermove', e => {
-    if (!E || !E.P.has(e.pointerId)) return; const a = E.P.get(e.pointerId), b = [e.clientX, e.clientY];
+    if (!E || !E.P.has(e.pointerId)) return; if (e.pointerType === 'mouse' && !(e.buttons & 1)) { E.P.delete(e.pointerId); return; }      // the release went to a menu
+    const a = E.P.get(e.pointerId), b = [e.clientX, e.clientY];
     if (E.P.size === 1) pan(b[0] - a[0], b[1] - a[1]);
     else {
       const o = [...E.P].find(x => x[0] !== e.pointerId)[1], d0 = Math.hypot(a[0] - o[0], a[1] - o[1]), d1 = Math.hypot(b[0] - o[0], b[1] - o[1]), r = v.getBoundingClientRect();
@@ -114,7 +130,7 @@ function bind() {
   v.addEventListener('wheel', e => { if (!E) return; e.preventDefault(); const m = mid(e); zoomTo(E.z * Math.exp(-e.deltaY / 400), m[0], m[1]); place(); }, { passive: false });
   v.addEventListener('keydown', e => {
     if (!E) return; const step = E.V / 12, k = e.key; let hit = true;
-    if (k === 'ArrowLeft') pan(step, 0); else if (k === 'ArrowRight') pan(-step, 0); else if (k === 'ArrowUp') pan(0, step); else if (k === 'ArrowDown') pan(0, -step);
+    if (k === 'ArrowLeft') pan(-step, 0); else if (k === 'ArrowRight') pan(step, 0); else if (k === 'ArrowUp') pan(0, -step); else if (k === 'ArrowDown') pan(0, step);
     else if (k === '+' || k === '=') zoomTo(E.z * 1.15); else if (k === '-' || k === '_') zoomTo(E.z / 1.15); else hit = false;
     if (hit) { e.preventDefault(); e.stopPropagation(); place(); }
   });
@@ -131,9 +147,9 @@ async function pick(file) {
     const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
     g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h);      // the Home Screen shows no transparency: it paints black behind it
     if (!$('#icfile') || mine !== PICK) return;      // the sheet was closed, or another photo was chosen, while this one was opening
-    E = { c, w, h, z: 1, cx: w / 2, cy: h / 2, zm: clamp(Math.min(w, h) / 48, 1, ZMAX), V: 300, P: new Map() };
-    sheetUpdate(editor()); top(); bind(); sfx('open');
-  } catch (e) { toast('That file could not be opened as a picture', 'Try a JPEG, PNG or HEIC photo', 'info'); sfx('err'); }
+    drop(); E = { c, w, h, z: 1, cx: w / 2, cy: h / 2, zm: clamp(Math.min(w, h) / 48, 1, ZMAX), V: 300, P: new Map() };
+    sheetUpdate(editor()); top(); bind(); focus('#icv'); sfx('open');
+  } catch (e) { toast('That file could not be opened as a picture', 'Try a JPEG or PNG photo', 'info'); sfx('err'); }
   finally { URL.revokeObjectURL(url); }
 }
 function cut() {      // the square as it is seen, brought down to the icon's size in halving steps so that it stays sharp
@@ -149,19 +165,20 @@ window.addEventListener('resize', () => { const v = $('#icv'); if (E && v && v.c
 export const ICON_ACT = {
   appIcon() { open(); },
   iconZoom(el) { if (!E) return; zoomTo(E.z * (+el.dataset.d > 0 ? 1.2 : 1 / 1.2)); place(); const r = $('#iczoom'); if (r) r.value = E.z; },
+  iconMove(el) { if (!E) return; const st = E.V / 12; pan(+el.dataset.x * st, +el.dataset.y * st); place(); },
   iconTurn() {      // a quarter turn to the right: the point in the middle of the square stays in the middle
     const v = $('#icv'); if (!E || !v) return; const c = document.createElement('canvas'); c.width = E.h; c.height = E.w; const g = c.getContext('2d');
     g.translate(E.h, 0); g.rotate(Math.PI / 2); g.drawImage(E.c, 0, 0); const cx = E.h - E.cy, cy = E.cx;
-    E.c.remove(); E.c = c; E.w = c.width; E.h = c.height; E.cx = cx; E.cy = cy; v.append(c); place(); sfx('tap');
+    const old = E.c; old.remove(); E.c = c; E.w = c.width; E.h = c.height; E.cx = cx; E.cy = cy; v.append(c); free(old); place(); sfx('tap');
   },
   iconSave() {
     if (!E) return; let d = null; try { d = cut(); } catch (e) { }
     if (!valid(d)) { toast('The icon could not be made from this photo', 'Try another one', 'info'); sfx('err'); return; }
     if (!store(d)) { toast('There is no room to save the icon', 'This device’s storage for the app is full', 'info'); sfx('err'); return; }
-    E = null; iconApply(); changed(); sheetUpdate(overview()); top(); sfx('done'); hap('ok');
-    toast('Icon saved', isIOS() && !standalone() ? 'Now tap Share, then Add to Home Screen' : isIOS() ? 'See the steps below for the Home Screen' : 'The tab shows it now', 'check');
+    drop(); iconApply(); changed(); sheetUpdate(overview()); top(); focus('label[for=icfile]'); sfx('done'); hap('ok');
+    toast('Icon saved', isIOS() && !standalone() ? 'Now open Share and choose Add to Home Screen' : isIOS() ? 'See the steps below for the Home Screen' : 'It is kept on this device', 'check');
   },
-  iconReset() { iconClear(); E = null; sheetUpdate(overview()); top(); sfx('off'); toast('Back to the original icon', '', 'check'); },
+  iconReset() { iconClear(); drop(); sheetUpdate(overview()); top(); focus('label[for=icfile]'); sfx('off'); toast('Back to the original icon', '', 'check'); },
   iconCopy() {
     const a = 'https://' + address(), say = () => toast('Address copied', 'Paste it into Safari', 'check');
     try { navigator.clipboard.writeText(a).then(say, () => toast(a, 'Type this address into Safari', 'info')); } catch (e) { toast(a, 'Type this address into Safari', 'info'); }
