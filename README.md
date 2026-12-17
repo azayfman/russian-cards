@@ -2,7 +2,11 @@
 
 A personal study app for the DLI Russian Basic Course. It runs entirely in the browser, installs to the iPhone Home Screen, and works with no connection once it has been opened.
 
-**To install on an iPhone:** open the site in Safari, tap Share, then *Add to Home Screen*.
+**Open the app: https://azayfman.github.io/russian-cards/**
+
+This page is the repository, where the code is kept. The app itself is at the address above.
+
+**To install on an iPhone:** open that address in Safari (not this repository page), open the Share menu, then choose *Add to Home Screen* and leave *Open as Web App* switched on. Adding this repository page instead only puts a link to GitHub on the Home Screen.
 
 ## What is in it
 
