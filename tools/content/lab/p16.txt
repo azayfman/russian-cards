@@ -41,15 +41,15 @@ x They watch a film. // No film is mentioned.
 
 @ Военный институт открывает двери | объявление | The military institute opens its doors
 Тридцатого сентября в нашем институте — день открытых дверей. Мы ждём школьников и их родителей.
-Двери института открываются в десять часов. В одиннадцать начинается встреча с командиром института и преподавателями. После встречи курсанты покажут гостям казарму, классы, библиотеку и спортзал.
+Двери института открываются в десять часов. В одиннадцать начинается встреча с начальником института и преподавателями. После встречи курсанты покажут гостям казарму, классы, библиотеку и спортзал.
 В час — обед в столовой института (бесплатно). После обеда гости поедут на полигон на автобусах. Там можно будет посмотреть, как курсанты стреляют, и даже посидеть в настоящем вертолёте.
 День открытых дверей заканчивается в четыре часа. Внимание: на полигон можно только с паспортом, а школьникам до шестнадцати лет — только с родителями.
 = On the thirtieth of September our institute holds an open day. We are expecting school pupils and their parents.
-= The doors of the institute open at ten o'clock. At eleven a meeting with the commander of the institute and the teachers begins. After the meeting the cadets will show the guests the barracks, the classrooms, the library and the gym.
+= The doors of the institute open at ten o'clock. At eleven a meeting with the head of the institute and the teachers begins. After the meeting the cadets will show the guests the barracks, the classrooms, the library and the gym.
 = At one there is dinner in the institute mess hall (free of charge). After dinner the guests will go to the training ground by bus. There they will be able to watch the cadets shoot and even sit in a real helicopter.
 = The open day ends at four o'clock. Note: the training ground may be visited only with a passport, and by pupils under sixteen only with their parents.
 * день открытых дверей — open day; гость — guest; паспорт — passport; ждать — to expect; даже — even; школьник — school pupil
-? [seq] What comes straight after the meeting with the commander?
+? [seq] What comes straight after the meeting with the head of the institute?
 + A tour of the institute led by the cadets. // «После встречи курсанты покажут гостям казарму, классы, библиотеку и спортзал.»
 ~ The guests look around. // True, but the text says who shows them and what.
 - Dinner in the mess hall. // Dinner is at one, after the tour.

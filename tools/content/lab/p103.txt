@@ -28,7 +28,7 @@ x Because the deepest part is exactly in the middle. // If it were, the proposal
 ^ в этом случае большая часть месторождения оказывается на её стороне
 ? [vocab] What does «каждая сторона владеет половиной ключа» mean here?
 + Each has something the other needs in order to profit from the gas. // Ladonia can extract; Meria has the port.
-~ The two sides are equal in strength. // Roughly, but the image is about needing each other.
+~ Neither side can manage alone. // True, and the text says what each one lacks.
 - The field is divided exactly in half. // The division of the field is what they dispute.
 x Each side has a key to the other's port. // The key is a figure of speech.
 ^ Добывать газ со дна пролива технически может только ладонская компания, а ближайший порт, способный принять этот газ, находится в Мерии

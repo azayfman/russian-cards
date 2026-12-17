@@ -108,7 +108,7 @@ x Nobody in the family eats vegetables. // They have a fresh supply.
 ^ Овощи не покупай: мама вчера привезла из деревни
 ? [infer] What is the most important item, to judge by the note?
 + The cake: it is mentioned twice, and nothing else is insisted on so firmly. // «И не забудь торт!» and «торт должен быть».
-~ The cake. // True, and the last line shows how much weight it carries.
+~ Something for the end of the supper. // True, but the note names it, and insists on it twice.
 - The fish. // The fish can be replaced by chicken.
 x The wine. // The wine is not to be bought at all.
 ^ И не забудь торт | торт должен быть

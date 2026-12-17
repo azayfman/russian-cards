@@ -74,7 +74,7 @@ x The residents have been evacuated.
 = The fight against terrorism is not only special operations. Far more often attacks are prevented in advance: someone noticed a strange letter, someone reported a suspicious car. The newspapers do not usually write about such cases.
 ? What is the main point?
 + Most attacks are stopped quietly beforehand by ordinary watchfulness, and so go unreported.
-~ Preventing attacks matters more than special operations.
+~ Fighting terrorism involves more than special operations.
 - Special operations are the main way of fighting terrorism.
 x Newspapers exaggerate the terrorist threat.
 ! «Не только… Гораздо чаще…» shifts the weight to prevention, and the last sentence explains why we hear little of it.

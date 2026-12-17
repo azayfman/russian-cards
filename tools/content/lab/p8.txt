@@ -21,8 +21,8 @@ x Trousers and suits. // Those cost the usual price.
 x Nothing: the shop is closed. // It is closed on Monday, not Tuesday.
 ^ Во вторник цены старые
 ? [seq] On which days does the sale run?
-+ On Saturday and Sunday. // First line of the offer.
-~ At the weekend. // True, and the advert names the days.
++ On Saturday and Sunday only. // First line of the offer; by Tuesday the prices are the old ones.
+~ For two days. // True, and the advert names them.
 - From Saturday to Tuesday. // On Monday the shop is closed, and on Tuesday prices are back to normal.
 x On Monday. // The shop is closed then.
 ^ В субботу и в воскресенье все рубашки стоят десять долларов

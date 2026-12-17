@@ -65,7 +65,7 @@ x He needed a month to prepare for each attempt. // The month is how long each a
 ^ бросал шесть раз
 ? [infer] Why did the doctor say «бросать курить вам не надо»?
 + To change the way the patient described himself, not to permit smoking. // He goes on: «вы просто больше не курите».
-~ To surprise him and make him listen. // True as an effect, but the purpose was the new description.
+~ Not in order to let him go on smoking. // True, but it leaves out what the doctor was aiming at.
 - Because the tests showed smoking had not harmed him. // The doctor still wants him not to smoke.
 x Because giving up is too dangerous after twenty years. // Nothing of the kind is said.
 ^ А вы просто больше не курите

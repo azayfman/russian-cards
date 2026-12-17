@@ -35,7 +35,7 @@ x The shooting had been planned to end before dinner.
 ! The colon introduces two linked causes, rain and darkness. The darkness came with the rain after dinner, not with the evening.
 
 [ref] Сержант Орлов учит рядового Белова стрелять из пулемёта. Он служит только третий месяц, но уже стреляет лучше, чем многие.
-= Sergeant Orlov is teaching Private Belov to fire a machine gun. He has been serving for only three months, but he already shoots better than many.
+= Sergeant Orlov is teaching Private Belov to fire a machine gun. He is only in his third month of service, but he already shoots better than many.
 ? Who shoots better than many others?
 + Private Belov, the newcomer who is being taught.
 ~ One of the two men named.
@@ -188,7 +188,7 @@ x Soldiers do whatever they feel like.
 ! «Не только стрелять» opens the list, and «это и есть главное» ranks it above shooting.
 
 [infer] На полигоне сегодня тихо: танки стоят в парке, и солдаты моют их с самого утра. Завтра приезжает генерал.
-= It is quiet on the range today: the tanks are standing in the park, and the soldiers have been washing them since early morning. The general arrives tomorrow.
+= It is quiet on the range today: the tanks are standing in the vehicle park, and the soldiers have been washing them since early morning. The general arrives tomorrow.
 ? Why are the soldiers washing the tanks?
 + They are getting ready for the general's visit.
 ~ An inspection is expected.

@@ -36,7 +36,7 @@ x Resting at home.
 
 [infer] — Во сколько ты обедаешь? — В час. А ты? — Я не обедаю. Я весь день пью кофе.
 = "At what time do you have lunch?" "At one. And you?" "I do not have lunch. I drink coffee all day."
-? What do we learn about the second person?
+? What do we learn about the person who asked first?
 + He skips lunch and lives on coffee through the day.
 ~ He has no lunch hour.
 - He has lunch at one.

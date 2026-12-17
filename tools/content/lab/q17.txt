@@ -88,7 +88,7 @@ x How to cook a Russian dinner.
 x Because the price has gone up by twenty rubles.
 ! With 500 the change is 80; with 520 it is exactly 100. Five hundred is more than enough.
 
-[detail] Перевести статью Ира закончила в четверг, а рассказ начала переводить в пятницу и ещё не закончила.
+[detail] Переводить статью Ира закончила в четверг, а рассказ начала переводить в пятницу и ещё не закончила.
 = Ira finished translating the article on Thursday; the story she began translating on Friday and has not finished yet.
 ? Where do Ira's two translations stand?
 + The article is done; the story is still in progress.

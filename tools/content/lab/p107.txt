@@ -28,7 +28,7 @@ x Because the director had asked for Friday. // The director did not write the l
 ^ конец недели, начальник недоступен, сотрудник спешит домой
 ? [vocab] Why is «распоряжение» in quotation marks?
 + Because the instruction was a fake: it did not come from the director. // She "disobeyed" an order that was never his.
-~ Because it was not a real order. // True, and the marks add a note of irony about her "disobedience".
+~ Because the word is not meant literally. // True, and the text shows why: the director never wrote it.
 - Because the word is being quoted from a law. // It is quoted from nothing; the marks express doubt.
 x Because the director later withdrew it. // He never gave it.
 ^ и нарушила тем самым прямое «распоряжение»

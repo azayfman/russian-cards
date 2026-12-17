@@ -2,7 +2,7 @@
 = "Is this a map?" "No, this is not a map. This is a screen. The map is over there."
 ? Where is the map?
 + Over there, away from the speakers.
-~ Somewhere in the room.
+~ Not where the speakers are pointing.
 - Right here: it is the thing they are looking at.
 x There is no map.
 ! «Это не карта» rejects the thing in front of them; «карта там» places the map further away.
@@ -20,7 +20,7 @@ x Both cadets.
 = This is a classroom. Here are a table, a chair and a board. The window is here, and the map is over there.
 ? Which thing is not "here"?
 + The map.
-~ One of the things on the wall.
+~ Something that is further away.
 - The window.
 x The board.
 ! «А карта там» sets the map apart from everything listed as «тут».

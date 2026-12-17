@@ -117,12 +117,12 @@ x The hostess wants the guest to go.
 
 [num] Мы купили торт на двенадцать кусков. Гостей было восемь, и каждый съел по одному. Утром в холодильнике не было ни куска.
 = We bought a cake of twelve pieces. There were eight guests, and each ate one. In the morning there was not a piece in the refrigerator.
-? What must have happened to the rest of the cake?
-+ The four remaining pieces were eaten by the hosts after the guests had gone.
-~ Someone finished it during the night.
-- The guests ate all twelve pieces.
-x The cake was never cut.
-! Twelve less eight leaves four, and by morning they were gone; the guests had one piece each.
+? How many pieces were left when the guests had each had theirs?
++ Four.
+~ A few.
+- Eight.
+x None.
+! Twelve less the eight that the guests ate leaves four. By morning those four had gone as well, which is the joke: someone in the house finished them.
 
 [cause] Мы пришли в гости без цветов не потому, что забыли. Все магазины были уже закрыты.
 = We came visiting without flowers, and not because we forgot. All the shops were already closed.
