@@ -194,7 +194,11 @@ def tag(e):
     if re.fullmatch(r'[\d\s,.–-]+(?:st|nd|rd|th)?', en) or re.fullmatch(r'\d+(?:st|nd|rd|th)', en): e['pos'] = '#'
     if ' ' in h or not re.fullmatch(r'[а-яёА-ЯЁ́-]+', h):
         e.setdefault('pos', 'p'); return
-    r = or_pick('nouns', h)
+    # A word the dictionary lists both as an adjective and as a noun (зелёный, русский, больной) is the adjective,
+    # unless the entry itself says it names a person or thing.
+    adj_too = re.search(r'(ый|ий|ой)$', orlib.key(h)) and or_pick('adjectives', h)
+    nounish = '(adj. noun)' in ru or re.search(r'^(a|an|the) |person|\((?:fe)?male\)|day off', en.lower())
+    r = None if adj_too and not nounish else or_pick('nouns', h)
     if r and not en.lower().startswith('to '):
         k = orlib.key(h); e.setdefault('pos', 'n'); e['lem'] = k
         sg = [one(r['sg_' + c]) for c in CASES]; pl = [one(r['pl_' + c]) for c in CASES]

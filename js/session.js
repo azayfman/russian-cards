@@ -311,7 +311,7 @@ export function showType(q, head) {
 export function checkWrite(giveUp) {
   const s = SES, q = s.cur; if (!q || q.done) return; if (q.check) return q.check(giveUp); if (q.kind === 'table') return checkTable(giveUp); const inp = $('#tin'); if (!inp) return; const val = inp.value;
   if (!giveUp && !val.trim()) { try { inp.focus(); } catch (e) { } return; }
-  const test = s.mode === 'test'; let r = giveUp ? { ok: false } : checkTyped(val, q.ans, q.ruAns, q.kind === 'form' || (test && S.testStrict && q.ruAns)); q.done = true;
+  const test = s.mode === 'test'; let r = giveUp ? { ok: false } : checkTyped(val, q.ans, q.ruAns, q.kind === 'form' || q.kind === 'case' || (test && S.testStrict && q.ruAns)); q.done = true;      // an ending is the whole point of a form drill: no typo allowance
   if (!r.ok && !giveUp && q.ruAns && q.kind === 'v' && q.show === 'en') r = synCheck(val, q.card, test && S.testStrict) || r;
   if (test) { s.ans[s.pos] = { q, ok: r.ok, you: giveUp ? '' : val }; return afterAnswer(q, r.ok, { silent: true, typed: true }); }
   inp.classList.add(r.ok ? (r.almost ? 'al' : 'ok') : 'no'); inp.readOnly = true; const corr = q.ruAns ? ruH(q.ans) : esc(q.ans);

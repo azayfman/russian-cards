@@ -61,7 +61,7 @@ export const SECTIONS = () => [
   ['Quizzes and trainers', 'puzzle', () => [
     seg('mcN', 'Choices per question', '', [[3, '3'], [4, '4'], [5, '5'], [6, '6']]), tog('mcSame', 'Wrong choices from the same lesson'), seg('listenBy', 'Listen mode answer', '', [['choose', 'Choose'], ['type', 'Type']]), seg('matchPairs', 'Match pairs per board', '', [[4, '4'], [6, '6'], [8, '8'], [10, '10']]),
     seg('blitzSec', 'Blitz length', '', [[30, '30 s'], [60, '60 s'], [90, '90 s'], [120, '2 min']]), seg('drillN', 'Questions per trainer round', '', [[10, '10'], [15, '15'], [25, '25'], [40, '40']]),
-    seg('caseMode', 'Case trainer answer', '', [['choose', 'Choose'], ['type', 'Type']]), seg('caseSet', 'Cases to drill', 'Up to my lesson follows the order your course teaches them', [['auto', 'Up to my lesson'], ['all', 'All of them']]),
+    seg('caseMode', 'Form trainers: answer by', 'Cases, agreement and past tense', [['choose', 'Choosing'], ['type', 'Typing']]), seg('caseSet', 'Cases to drill', 'For cases and agreement. Up to my lesson follows the order your course teaches them', [['auto', 'Up to my lesson'], ['all', 'All of them']]),
     sel('numKind', 'Number trainer', '', numKinds), sel('numMax', 'Largest number', '', [[20, '20'], [100, '100'], [1000, '1,000'], [10000, '10,000'], [1000000, '1,000,000']])]],
   ['Class test', 'clip', () => [
     info('How the class test works', 'No hints and no feedback until the end, then a graded paper with every answer. Sections are mixed in equal parts.', 'clip'),

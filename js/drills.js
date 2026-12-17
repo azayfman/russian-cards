@@ -8,7 +8,8 @@ import { toast, sparkAt, pulse } from './ui.js';
 
 export const DRILLS = [
   ['stress', 'Stress', 'Tap the stressed vowel', 'music'], ['spell', 'Spell', 'Build the word', 'puzzle'], ['gender', 'Gender', 'Он, она́, оно́', 'swap'],
-  ['cases', 'Cases', 'Decline the noun', 'layers'], ['verbs', 'Conjugate', 'Fill the verb table', 'list'], ['pairs', 'Aspect', 'Find the partner', 'repeat'],
+  ['cases', 'Cases', 'Decline the noun', 'layers'], ['agree', 'Agreement', 'Match adjective to noun', 'copy'], ['verbs', 'Conjugate', 'Fill the verb table', 'list'],
+  ['past', 'Past tense', 'Он, она́, оно́, они́', 'clock'], ['pairs', 'Aspect', 'Find the partner', 'repeat'],
   ['numbers', 'Numbers', 'Hear it, write it', 'hash'], ['cloze', 'Sentences', 'Fill the gap', 'text'], ['build', 'Word order', 'Rebuild the sentence', 'sort'], ['dictation', 'Dictation', 'Hear a sentence, build it', 'ear'],
   ['speak', 'Speak', 'Record and compare', 'mic'], ['alphabet', 'Alphabet', 'Letters and sounds', 'keyboard'], ['script', 'Handwriting', 'Read cursive', 'pencil'],
 ];
@@ -76,7 +77,7 @@ const CASES = [['Nominative', 'кто? что?'], ['Genitive', 'кого́? че
 const CASE_FROM = { sg: [0, 16, 22, 7, 23, 5], pl: [3, 27, 26, 27, 29, 30] };      // the lesson that introduces each case form
 export const caseAllowed = () => { const out = []; for (const num of ['sg', 'pl']) CASE_FROM[num].forEach((ls, ci) => { if ((S.caseSet === 'all' || S.cur >= ls) && !(num === 'sg' && ci === 0)) out.push([num, ci]); }); return out.length ? out : [['sg', 5]]; };
 MODES.cases = {
-  drill: true, need: 'Needs nouns with declension tables', filter: c => c.t === 'v' && c.pos === 'n' && c.lem && DICT && DICT.n[c.lem] && !(DICT.n[c.lem][2] & 1),
+  drill: true, noSrs: true, need: 'Needs nouns with declension tables', filter: c => c.t === 'v' && c.pos === 'n' && c.lem && DICT && DICT.n[c.lem] && !(DICT.n[c.lem][2] & 1),
   start() { const s = SES; if (S.drillN > 0) { s.q = s.q.slice(0, S.drillN); s.total = s.q.length; } s.allowed = caseAllowed(); },
   show(c) {
     const s = SES, d = DICT.n[c.lem], [, , flags, sg, pl] = d; let opts = s.allowed.filter(([num, ci]) => (num === 'sg' ? sg[ci] && !(flags & 4) : pl[ci] && !(flags & 2)));
@@ -89,9 +90,52 @@ MODES.cases = {
   }
 };
 
+// ----- adjective and noun agreement
+const GI = { m: 0, f: 1, n: 2 }, HOW = [['како́й?', 'како́го?', 'како́му?', 'како́й? како́го?', 'каки́м?', 'о како́м?'], ['кака́я?', 'како́й?', 'како́й?', 'каку́ю?', 'како́й?', 'о како́й?'], ['како́е?', 'како́го?', 'како́му?', 'како́е?', 'каки́м?', 'о како́м?'], ['каки́е?', 'каки́х?', 'каки́м?', 'каки́е? каки́х?', 'каки́ми?', 'о каки́х?']];
+// The adjective form that goes with a noun: row 0-2 by gender or 3 for plural, then the case. An animate masculine or plural noun takes the genitive form in the accusative.
+const adjForm = (decl, row, ci, animate) => ci === 3 && row !== 1 ? (row === 2 ? decl[2][0] : decl[row][animate ? 1 : 0]) : decl[row][ci];
+MODES.agree = {
+  drill: true, noSrs: true, need: 'Needs adjectives with declension tables', filter: c => c.t === 'v' && c.pos === 'a' && c.lem && DICT && DICT.a[c.lem] && DICT.a[c.lem][2] && DICT.a[c.lem][2][0][0],
+  start() {
+    const s = SES; if (S.drillN > 0) { s.q = s.q.slice(0, S.drillN); s.total = s.q.length; }
+    const ok = c => c.t === 'v' && c.pos === 'n' && c.lem && DICT.n[c.lem] && !DICT.a[c.lem] && GI[DICT.n[c.lem][0]] != null && !(DICT.n[c.lem][2] & 1) && !/(ого|его)$/.test(plain(DICT.n[c.lem][3][1] || '')) && !/(ая|яя)$/.test(plain(DICT.n[c.lem][3][0] || '')) && !/^(один|два|три|четыре|сорок|сто|.*(ять|емь|дцать|десят|сот))$/.test(plain(DICT.n[c.lem][3][0] || '').toLowerCase()) && !/\s/.test(plain(DICT.n[c.lem][3][0] || DICT.n[c.lem][4][0] || ' '));
+    s.nouns = s.pool.filter(ok); if (s.nouns.length < 8) s.nouns = deckCards({ lessons: LESSONS().filter(n => n <= Math.max(S.cur, 5)), types: { v: true, c: false, f: false } }).filter(ok);
+    s.allowed = [['sg', 0], ['pl', 0], ...caseAllowed()];
+  },
+  show(c) {
+    const s = SES, decl = DICT.a[c.lem][2]; let n, d, num, ci, noun;
+    const near = s.nouns.filter(x => x.n === c.n);
+    for (let i = 0; i < 40 && !noun; i++) { n = pickOne(near.length >= 3 && Math.random() < .7 ? near : s.nouns); d = DICT.n[n.lem]; [num, ci] = pickOne(s.allowed); if (num === 'sg' && (d[2] & 4)) num = 'pl'; if (num === 'pl' && (d[2] & 2)) num = 'sg'; noun = (num === 'sg' ? d[3] : d[4])[ci]; if (noun && num === 'sg' && ci === 5 && /[ую]$/.test(plain(noun))) noun = null; }      // «в лесу» is a locative: not what «о» takes
+    if (!noun) { n = s.nouns[0]; d = DICT.n[n.lem]; num = d[3][0] ? 'sg' : 'pl'; ci = 0; noun = (num === 'sg' ? d[3] : d[4])[0]; }
+    const row = num === 'pl' ? 3 : GI[d[0]], ans = adjForm(decl, row, ci, !!d[1]), prep = ci === 5 ? (/^[аиоуэ]/i.test(plain(ans)) ? 'об ' : 'о ') : '';      // the prepositional never stands alone
+    const q = s.cur = { base: c, kind: 'case', ans, ruAns: true, say: prep + ans + ' ' + noun, label: `${CASES[ci][0]} ${num === 'sg' ? 'singular' : 'plural'}`, stat: 'agree', done: false };
+    q.promptHtml = `<div class="q-main ru sm">${prep}<span style="display:inline-block;min-width:64px;border-bottom:3px solid var(--card-mute)">&nbsp;</span> ${ruH(noun)}</div><div class="q-sub"><b class="ru" style="color:var(--card-ink)">${ruH(decl[0][0])}</b> · ${esc(c.en)}<br>${esc(n.en)} · <span class="ru" style="font-weight:700;color:var(--card-ink)">${ruH(HOW[row][ci])}</span></div>`;
+    q.after = () => { const m = $('.q-main', sbody); if (m) m.innerHTML = ruH(prep + ans + ' ' + noun); };
+    if (S.caseMode === 'type') { q.show = 'case'; q.hints = 0; showType(q, qCard(q)); return; }
+    const same = [0, 1, 2, 3].map(r => adjForm(decl, r, ci, !!d[1])), rest = shuffle(decl.flat().filter(Boolean));      // the other genders in this case first, then other cases
+    q.opts = shuffle([...new Set([ans, ...same.filter(Boolean), ...rest])].slice(0, 4)); q.onPick = (i, ok) => { $$('.opt', sbody).forEach((b, k) => b.classList.add(q.opts[k] === q.ans ? 'ok' : k === i ? 'no' : 'dim')); q.after(); afterAnswer(q, ok, { stat: 'agree', xp: 7 }); };
+    sbody.innerHTML = qCard(q) + optsHtml(q); sfoot.innerHTML = '';
+  }
+};
+
+// ----- past tense
+const PAST_WHO = [['он', 0], ['она́', 1], ['оно́', 2], ['они́', 3], ['мы', 3], ['вы', 3], ['я (он)', 0], ['я (она́)', 1], ['ты (он)', 0], ['ты (она́)', 1]];
+MODES.past = {
+  drill: true, noSrs: true, need: 'Needs verbs with past-tense forms', filter: c => c.t === 'c' && c.vb.pa && c.vb.pa.filter(Boolean).length >= 3,
+  start() { const s = SES; if (S.drillN > 0) { s.q = s.q.slice(0, S.drillN); s.total = s.q.length; } },
+  show(c) {
+    const s = SES, vb = c.vb, who = pickOne(PAST_WHO.filter(w => vb.pa[w[1]])), ans = vb.pa[who[1]], subj = who[0].replace(/\s*\(.*\)/, '');
+    const q = s.cur = { base: c, kind: 'case', ans, ruAns: true, say: plain(subj) + ' ' + ans, label: 'Past tense', stat: 'past', done: false };
+    q.promptHtml = `<div class="q-main ru">${ruH(who[0])} …</div><div class="q-sub"><b class="ru" style="color:var(--card-ink)">${ruH(vb.i)}</b> · ${esc(c.en)} · ${vb.a === 'pf' ? 'perfective' : 'imperfective'}</div>`;
+    if (S.caseMode === 'type') { q.show = 'case'; q.hints = 0; showType(q, qCard(q)); return; }
+    q.opts = shuffle([...new Set(vb.pa.filter(Boolean))]); q.onPick = (i, ok) => { $$('.opt', sbody).forEach((b, k) => b.classList.add(q.opts[k] === q.ans ? 'ok' : k === i ? 'no' : 'dim')); const m = $('.q-main', sbody); if (m) m.innerHTML = ruH(subj + ' ' + ans); afterAnswer(q, ok, { stat: 'past', xp: 7 }); };
+    sbody.innerHTML = qCard(q) + optsHtml(q); sfoot.innerHTML = '';
+  }
+};
+
 // ----- aspect pairs
 MODES.pairs = {
-  drill: true, need: 'Needs verbs with an aspect partner', filter: c => c.t === 'c' && c.vb.p && D.verbs[c.vb.p],
+  drill: true, noSrs: true, need: 'Needs verbs with an aspect partner', filter: c => c.t === 'c' && c.vb.p && D.verbs[c.vb.p],
   start() { const s = SES; if (S.drillN > 0) { s.q = s.q.slice(0, S.drillN); s.total = s.q.length; } },
   show(c) {
     const s = SES, pf = c.vb.a !== 'pf', q = s.cur = { base: c, card: c, kind: 'pair', show: 'ru', label: `Its ${pf ? 'perfective' : 'imperfective'} partner?`, promptHtml: `<div class="q-main ru">${ruH(c.vb.i)}</div><div class="q-sub">${esc(c.en)} · ${pf ? 'imperfective' : 'perfective'}</div>`, ans: D.verbs[c.vb.p].i, ruAns: true, say: c.vb.i, done: false };
@@ -244,4 +288,4 @@ MODES.script = {
 };
 // Trainers that need extra data loaded before they can start.
 export const lessonSentences = async ls => { const all = await prepSentences(), set = new Set(ls); return all.filter(s => set.has(s.n)); };
-export async function prepDrill(mode) { if (mode === 'cases') await loadDict(); if (mode === 'cloze' || mode === 'build' || mode === 'dictation') await prepSentences(); }
+export async function prepDrill(mode) { if (mode === 'cases' || mode === 'agree') await loadDict(); if (mode === 'cloze' || mode === 'build' || mode === 'dictation') await prepSentences(); }
