@@ -12,7 +12,7 @@ export const QTYPES = ['Main idea', 'Detail', 'Inference', 'Cause and effect', '
 const ROLES = [['Best answer', 'ok'], ['True, but not the best answer', 'mid'], ['Tempting, but the text does not say it', 'no'], ['Ruled out by the text', 'no']];
 export const LEVELS = [['x1', '1', 'Notes, signs and short messages'], ['x1p', '1+', 'Announcements, letters, simple news'], ['x2', '2', 'News reports and factual articles'], ['x2p', '2+', 'Longer reports with background and opinion'], ['x3', '3', 'Commentary, argument, implied meaning']];
 // Settings arrive from storage and from imported backups, so every one is checked before it is used.
-const SET_OPT = { labScope: ['cur', 'upto', 'pick'], labInput: ['choose', 'type', 'mix'], labN: [20, 10, 30, 50], labEn: ['after', 'always', 'never'], labRule: ['wrong', 'always', 'never'], labQN: [10, 5, 15, 20], labQFeed: ['each', 'end'],
+const SET_OPT = { labScope: ['cur', 'upto', 'pick'], labInput: ['choose', 'type', 'mix'], labN: [20, 10, 30, 50], labEn: ['always', 'after', 'never'], labRule: ['wrong', 'always', 'never'], labQN: [10, 5, 15, 20], labQFeed: ['each', 'end'],
   labGloss: ['after', 'never', 'always'], labAskEn: ['ask', 'always', 'never'], labFont: [1, 0, 2, 3], labSrc: ['lesson', 'exam'], labLevel: LEVELS.map(l => l[0]) };      // the first of each is the default
 const SET_BOOL = { labHint: true, labTagFirst: false, labRetry: true, labSay: false, labStrike: true, labHalf: false, labTimer: false, labCount: true };
 function fixSet() {
@@ -170,7 +170,7 @@ function passSheet(upd) {
 export const labRows = () => [
   seg('labInput', 'Sentence drills: answer by', 'Mixed switches between the two. A gap with no dictionary form under it always gives choices', [['choose', 'Choosing'], ['type', 'Typing'], ['mix', 'Mixed']]),
   seg('labN', 'Sentences per round', '', [[10, '10'], [20, '20'], [30, '30'], [50, '50']]),
-  seg('labEn', 'English for each sentence', '', [['always', 'Always'], ['after', 'After I answer'], ['never', 'Never']]),
+  seg('labEn', 'English for each sentence', 'Hiding it is harder: now and then only the meaning settles which form is right', [['always', 'Always'], ['after', 'After I answer'], ['never', 'Never']]),
   tog('labHint', 'Dictionary form under the gap', 'Off leaves you to work out which word is missing'),
   seg('labRule', 'Explain the rule', '', [['wrong', 'When I miss'], ['always', 'Every time'], ['never', 'Never']]),
   tog('labTagFirst', 'Name the grammar point first', 'Shows what is being tested before you answer. Easier'),
