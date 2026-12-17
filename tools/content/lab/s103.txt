@@ -1,0 +1,182 @@
+# gov103 | Граничить с чем, делить на что, богат чем | {Граничить с} + instrumental. {Делить на} + accusative. {Омываться}, {богат}, {покрыт} + instrumental. {Тянуться на} + accusative, {от} + genitive {до} + genitive. {Запасы}, {добыча}, {площадь} + genitive. {К северу от} + genitive.
+Россия граничит с {Китаем|Китай}. = Russia borders on China.
+На западе страна граничит с {Финляндией|Финляндия}. = In the west the country borders on Finland.
+Урал делит страну на {Европу|Европа} и Азию. = The Urals divide the country into Europe and Asia.
+Страну делят на восемь федеральных {округов|округ}. = The country is divided into eight federal districts.
+Россия омывается {водами|вода} трёх океанов. = Russia is washed by the waters of three oceans.
+Сибирь богата {нефтью|нефть}. = Siberia is rich in oil.
+Якутия богата {алмазами|алмаз}. = Yakutia is rich in diamonds.
+Урал богат железной {рудой|руда}. = The Urals are rich in iron ore.
+Зимой озеро покрыто {льдом|лёд}. = In winter the lake is covered with ice.
+Горы тянутся на две тысячи {километров|километр}. = The mountains stretch for two thousand kilometres.
+Страна протянулась от Балтийского {моря|море} до Тихого океана. = The country stretches from the Baltic Sea to the Pacific Ocean.
+Тайга тянется от Урала до Тихого {океана|океан}. = The taiga stretches from the Urals to the Pacific Ocean.
+Запасы {газа|газ} в Сибири огромны. = The gas reserves in Siberia are enormous.
+Добыча {угля|уголь} растёт. = Coal mining is growing.
+Площадь {страны|страна} — семнадцать миллионов квадратных километров. = The country's area is seventeen million square kilometres.
+К северу от {города|город} начинается тундра. = North of the town the tundra begins.
+К югу от {Москвы|Москва} климат теплее. = South of Moscow the climate is warmer.
+Месторождение находится на дне {моря|море}. = The field lies on the seabed.
+В недрах {Сибири|Сибирь|Сибирь, Сибирью, Сибиря} много полезных ископаемых. = Siberia's subsoil holds many mineral resources.
+Город стоит на {побережье|побережье|побережья, побережью, побережьем} Чёрного моря. = The town stands on the Black Sea coast.
+Протяжённость {границы|граница} — шестьдесят тысяч километров. = The length of the border is sixty thousand kilometres.
+Остров отделён от материка {проливом|пролив}. = The island is separated from the mainland by a strait.
+Страна расположена в умеренном климатическом {поясе|пояс}. = The country lies in the temperate climate zone.
+Расстояние от Москвы до {Владивостока|Владивосток} — девять тысяч километров. = The distance from Moscow to Vladivostok is nine thousand kilometres.
+Байкал — источник пресной {воды|вода}. = Baikal is a source of fresh water.
+Экономика зависит от цен на {сырьё|сырьё|сырья, сырью, сырьём}. = The economy depends on raw material prices.
+Две державы спорят из-за {островов|остров}. = Two powers are in dispute over the islands.
+Страны поделили между {собой|себя|себя, себе, себой} дно моря. = The countries divided the seabed between them.
+
+# comp103 | Longer, deeper, higher | The comparative of most adjectives ends in {-ее}: {длиннее}, {холоднее}, {теплее}. Some change the stem and take {-е}: {глубже}, {выше}, {шире}, {богаче}, {дальше}, {ближе}, {короче}, {суше}, {жарче}, {чище}, {дороже}. {Большой} → {больше}, {маленький} → {меньше}.
+Лена {длиннее|длинный|длинее, длинная, длиннейшая} Волги. = The Lena is longer than the Volga.
+Байкал {глубже|глубокий|глубее, глубокее, глубочее} Ладожского озера. = Baikal is deeper than Lake Ladoga.
+Эльбрус {выше|высокий|высокее, высшее, высочее} Монблана. = Elbrus is higher than Mont Blanc.
+Россия {больше|большой|большее, большая, большей} Канады. = Russia is bigger than Canada.
+Европа {меньше|маленький|маленькее, малее, меньшая} Азии. = Europe is smaller than Asia.
+В Якутске зимой {холоднее|холодный|холодный, холоже, холодней всего}, чем в Москве. = In winter it is colder in Yakutsk than in Moscow.
+В Сочи {теплее|тёплый|тёплее, теплей, тёплый}, чем в Мурманске. = It is warmer in Sochi than in Murmansk.
+Волга {шире|широкий|широкее, ширее, широче} Москвы-реки. = The Volga is wider than the Moskva River.
+Сибирь {богаче|богатый|богатее, богатый, богатше} нефтью, чем Европа. = Siberia is richer in oil than Europe.
+Владивосток {дальше|далёкий|далёкее, далее, дальшее} от Москвы, чем Иркутск. = Vladivostok is farther from Moscow than Irkutsk.
+Калининград {ближе|близкий|близкее, ближее, близже} к Берлину, чем к Москве. = Kaliningrad is closer to Berlin than to Moscow.
+В декабре дни {короче|короткий|короткее, коротче, корочее}, чем в июне. = In December the days are shorter than in June.
+Климат пустыни {суше|сухой|сухее, сушее, сухой}, чем климат тайги. = The climate of the desert is drier than that of the taiga.
+Летом на юге {жарче|жаркий|жаркее, жарчее, жарее}, чем на севере. = In summer it is hotter in the south than in the north.
+Вода в Байкале {чище|чистый|чистее, чищее, чистше}, чем в Волге. = The water in Baikal is cleaner than in the Volga.
+Золото {дороже|дорогой|дорогее, дорожее, дорогше} железа. = Gold is dearer than iron.
+Уголь {дешевле|дешёвый|дешёвее, дешевее, дешёвше} нефти. = Coal is cheaper than oil.
+Урал {старше|старый|старее, старшее, старче} Кавказа. = The Urals are older than the Caucasus.
+Алмаз {твёрже|твёрдый|твёрдее, твердее, твёрдже} железа. = Diamond is harder than iron.
+Добывать нефть на дне моря {труднее|трудный|труднейше, трудный, трудже}, чем на суше. = Extracting oil from the seabed is harder than on land.
+Тихий океан {глубже|глубокий|глубокее, глубее, глубчее} Атлантического. = The Pacific Ocean is deeper than the Atlantic.
+Ладожское озеро {крупнее|крупный|крупный, крупше, крупнейшее} Онежского. = Lake Ladoga is larger than Lake Onega.
+
+# comp.gen | Than: the genitive | After a comparative the thing compared stands in the genitive, with no {чем}: {Лена длиннее Волги}.
+Обь длиннее {Волги|Волга}. = The Ob is longer than the Volga.
+Кавказ выше {Урала|Урал}. = The Caucasus is higher than the Urals.
+Азия больше {Европы|Европа}. = Asia is bigger than Europe.
+Сахалин больше {Крыма|Крым}. = Sakhalin is bigger than Crimea.
+Россия больше {Китая|Китай}. = Russia is bigger than China.
+Байкал глубже любого другого {озера|озеро}. = Baikal is deeper than any other lake.
+Нефть дороже {газа|газ}. = Oil is dearer than gas.
+Золото тяжелее {железа|железо}. = Gold is heavier than iron.
+Суша меньше {океана|океан}. = The land is smaller than the ocean.
+Материк больше {острова|остров}. = A continent is bigger than an island.
+Пролив у'же {моря|море}. = A strait is narrower than a sea.
+Сибирь холоднее {Европы|Европа}. = Siberia is colder than Europe.
+Эльбрус выше всех {гор|гора} Европы. = Elbrus is higher than all the mountains of Europe.
+Алмаз дороже {золота|золото}. = Diamond is dearer than gold.
+
+# odin.iz | Один из, одна из, одно из | «One of the…» agrees in gender with the noun that follows in the genitive plural: {одна из стран}, {один из островов}, {одно из озёр}. | один, одна, одно
+Россия — {одна} из крупнейших держав мира. = Russia is one of the largest powers in the world.
+Байкал — {одно} из древнейших озёр земного шара. = Baikal is one of the oldest lakes on the globe.
+Сахалин — {один} из самых больших островов страны. = Sakhalin is one of the country's largest islands.
+Волга — {одна} из самых длинных рек Европы. = The Volga is one of the longest rivers in Europe.
+Берингов пролив — {один} из самых холодных проливов мира. = The Bering Strait is one of the coldest straits in the world.
+Это {одно} из крупнейших месторождений газа. = This is one of the largest gas fields.
+Сахара — {одна} из самых жарких пустынь. = The Sahara is one of the hottest deserts.
+Это {один} из самых больших ледников Кавказа. = This is one of the biggest glaciers in the Caucasus.
+Чёрное море — {одно} из самых тёплых морей страны. = The Black Sea is one of the country's warmest seas.
+Нефть — {один} из главных видов сырья. = Oil is one of the main kinds of raw material.
+Эльбрус — {одна} из самых высоких гор Европы. = Elbrus is one of the highest mountains in Europe.
+Золото — {одно} из богатств Сибири. = Gold is one of the riches of Siberia.
+
+# asp103 | Divided once, or kept dividing | Perfective for one finished act: {разделил}, {добыл}, {замёрз}, {протянулся}. Imperfective for a process, a habit or a permanent fact.
+После войны державы {разделили|делить / разделить} остров на две части. = After the war the powers divided the island into two parts.
+Братья всегда {делили|делить / разделить} всё поровну. = The brothers always shared everything equally.
+В прошлом году компания {добыла|добывать / добыть} миллион тонн угля. = Last year the company mined a million tonnes of coal.
+Здесь сто лет {добывали|добывать / добыть} золото. = Gold was mined here for a hundred years.
+Ночью река {замёрзла|замерзать / замёрзнуть}. = In the night the river froze over.
+Раньше пролив {замерзал|замерзать / замёрзнуть} каждую зиму. = The strait used to freeze every winter.
+Очередь {протянулась|тянуться / протянуться} на всю улицу. = The queue stretched the whole length of the street.
+Лес {тянулся|тянуться / протянуться} до самого побережья. = The forest stretched right to the coast.
+Мы {замёрзли|замерзать / замёрзнуть} и пошли домой. = We got frozen and went home.
+Дети {поделили|делить / поделить} конфеты. = The children shared out the sweets.
+Учёным удалось {добыть|добывать / добыть} новые данные о дне океана. = The scientists managed to obtain new data about the ocean floor.
+Не {делите|делить / разделить} мир на своих и чужих. = Do not divide the world into your own people and strangers.
+К утру вода в водоёме {замёрзла|замерзать / замёрзнуть} полностью. = By morning the water in the reservoir had frozen completely.
+Геологи долго {добывали|добывать / добыть} образцы руды. = The geologists spent a long time collecting ore samples.
+
+# conj103 | Граничит, делю, добуду, замёрзнет, тянется | {Граничить}: {граничит}, {граничат}. {Делить}: {делю}, {делишь}, {делят}. {Добыть}: {добуду}, {добудет}. {Замёрзнуть}: {замёрзну}, {замёрзнет}. {Тянуться}: {тянется}, {тянутся}.
+На юге Россия {граничит|граничить} с Казахстаном. = In the south Russia borders on Kazakhstan.
+Эти две державы {граничат|граничить} друг с другом. = These two powers border on each other.
+Я {делю|делить} комнату с братом. = I share a room with my brother.
+Урал {делит|делить} материк на две части света. = The Urals divide the continent into two parts of the world.
+Мы {делим|делить} расходы поровну. = We split the costs equally.
+Они {делят|делить} прибыль между собой. = They divide the profit among themselves.
+Мы {разделим|разделить} территорию на три района. = We will divide the territory into three districts.
+Здесь {добывают|добывать} нефть и газ. = Oil and gas are extracted here.
+Компания {добывает|добывать} алмазы в Якутии. = The company mines diamonds in Yakutia.
+Мы {добудем|добыть} эти сведения. = We will get hold of this information.
+Геологи {добудут|добыть} новые образцы. = The geologists will obtain new samples.
+Этот порт никогда не {замерзает|замерзать}. = This port never freezes.
+Северные реки {замерзают|замерзать} в октябре. = The northern rivers freeze in October.
+Ночью озеро {замёрзнет|замёрзнуть}. = The lake will freeze during the night.
+Без тёплой одежды ты {замёрзнешь|замёрзнуть}. = Without warm clothes you will freeze.
+Тихий океан {омывает|омывать} восточное побережье страны. = The Pacific Ocean washes the country's eastern coast.
+Три океана {омывают|омывать} Россию. = Three oceans wash Russia's shores.
+Тайга {тянется|тянуться} на тысячи километров. = The taiga stretches for thousands of kilometres.
+Горы {тянутся|тянуться} с севера на юг. = The mountains run from north to south.
+Граница {протянется|протянуться} по дну пролива. = The border will run along the bottom of the strait.
+Я {замерзаю|замерзать}! Закрой окно. = I'm freezing! Shut the window.
+Мы {поделим|поделить} работу на двоих. = We will split the work between the two of us.
+
+# num103 | Numbers in geography | Numbers take the case of their place in the sentence: {в одиннадцати часовых поясах}, {с двумя океанами}, {около ста километров}, {более двадцати процентов}.
+Россия расположена в {одиннадцати|одиннадцать} часовых поясах. = Russia lies in eleven time zones.
+Страна омывается {двенадцатью|двенадцать} морями. = The country is washed by twelve seas.
+Россия расположена в {двух|два} частях света. = Russia lies in two parts of the world.
+Страна имеет выход к {трём|три} океанам. = The country has access to three oceans.
+В Байкале более {двадцати|двадцать} процентов пресной воды планеты. = Baikal holds more than twenty percent of the planet's fresh water.
+Остров находится в {десяти|десять} километрах от материка. = The island lies ten kilometres from the mainland.
+Ширина пролива — около {ста|сто} километров. = The strait is about a hundred kilometres wide.
+Месторождение лежит между {двумя|два} островами. = The field lies between two islands.
+Нефть добывают в {пяти|пять} районах области. = Oil is extracted in five districts of the region.
+Зимой температура опускается до минус {сорока|сорок} градусов. = In winter the temperature drops to minus forty degrees.
+Глубина озера — более {полутора|полтора|полтора, полторы, полуторами} километров. = The lake is more than a kilometre and a half deep.
+Река замерзает на {шесть|шесть} месяцев в году. = The river is frozen for six months of the year.
+Спор идёт о {четырёх|четыре} островах. = The dispute concerns four islands.
+Золото добывают на {трёх|три} месторождениях. = Gold is mined at three deposits.
+Город находится в {семи|семь} часовых поясах от столицы. = The town is seven time zones from the capital.
+Ледник тянется на {тридцать|тридцать} километров. = The glacier stretches for thirty kilometres.
+
+# gp103 | Many seas, many rivers: genitive plural | After {много}, {несколько}, {сколько} and numbers from five up: {морей}, {рек}, {озёр}, {гор}, {островов}, {месторождений}, {пустынь}.
+Россию омывают воды двенадцати {морей|море}. = The waters of twelve seas wash Russia.
+В стране более двух миллионов {рек|река}. = The country has more than two million rivers.
+В Карелии тысячи {озёр|озеро}. = There are thousands of lakes in Karelia.
+На Кавказе много высоких {гор|гора}. = There are many high mountains in the Caucasus.
+Спор идёт из-за нескольких {островов|остров}. = The dispute is over several islands.
+В океане много {проливов|пролив}. = There are many straits in the ocean.
+На земном шаре шесть {материков|материк}. = There are six continents on the globe.
+В Сибири сотни {месторождений|месторождение} нефти и газа. = Siberia has hundreds of oil and gas fields.
+На Кавказе более двух тысяч {ледников|ледник}. = There are more than two thousand glaciers in the Caucasus.
+В Азии несколько больших {пустынь|пустыня}. = There are several great deserts in Asia.
+В стране одиннадцать часовых {поясов|пояс}. = The country has eleven time zones.
+В споре участвуют пять {держав|держава}. = Five powers are involved in the dispute.
+У страны много {запасов|запас} сырья. = The country has many reserves of raw materials.
+Здесь нашли несколько {залежей|залежь} железной руды. = Several deposits of iron ore were found here.
+В Якутии добывают миллионы {алмазов|алмаз}. = Millions of diamonds are mined in Yakutia.
+В области сотни пресных {водоёмов|водоём}. = The region has hundreds of freshwater bodies.
+Между городами пять тысяч {километров|километр}. = There are five thousand kilometres between the cities.
+На карте нет этих {побережий|побережье}. = These coasts are not on the map.
+У страны нет больших {запасов|запас} угля. = The country has no large reserves of coal.
+
+# part103 | Participles on the map | A participle agrees with its noun: {страны, граничащие с Россией}; {нефть, добываемая в Сибири}. The short form is the predicate: {страна расположена}, {озеро покрыто льдом}.
+Страны, {граничащие|граничить|граничащих, граничащим, граничившая} с Россией, покупают у неё газ. = The countries bordering on Russia buy gas from it.
+Нефть, {добываемая|добывать|добывающая, добываемый, добываемую} в Сибири, идёт в Европу. = Oil extracted in Siberia goes to Europe.
+Газ, {добытый|добыть|добывший, добытая, добытого} на Севере, везут по трубам. = Gas extracted in the North is carried by pipeline.
+Река, {замерзающая|замерзать|замерзающий, замерзающую, замёрзшие} в октябре, открывается только в мае. = The river, which freezes in October, opens only in May.
+Мурманск — порт, не {замерзающий|замерзать|замерзающая, замерзающего, замёрзшие} зимой. = Murmansk is a port that does not freeze in winter.
+Остров, {разделённый|разделить|разделивший, разделённая, разделённого} на две части, принадлежит двум странам. = The island, divided into two parts, belongs to two countries.
+Горы, {тянущиеся|тянуться|тянущихся, тянущимся, тянувшаяся} с севера на юг, делят материк. = The mountains running from north to south divide the continent.
+Месторождение, {расположенное|расположить|расположивший, расположенный, расположенного} на дне моря, очень богатое. = The field located on the seabed is very rich.
+Моря, {омывающие|омывать|омываемые, омывающих, омывающим} Россию, замерзают зимой. = The seas that wash Russia freeze in winter.
+Мы летели над островами, {покрытыми|покрыть|покрытые, покрытых, покрывшими} снегом. = We flew over islands covered in snow.
+Страна {разделена|разделить|разделён, разделено, разделены} на восемьдесят регионов. = The country is divided into eighty regions.
+Озеро {покрыто|покрыть|покрыт, покрыта, покрыты} льдом пять месяцев в году. = The lake is covered with ice five months of the year.
+Россия {расположена|расположить|расположен, расположено, расположены} в Европе и в Азии. = Russia is situated in Europe and in Asia.
+Запасы нефти {найдены|найти|найден, найдена, найдено} на дне океана. = Oil reserves have been found on the ocean floor.
+Острова {отделены|отделить|отделён, отделена, отделено} от материка проливом. = The islands are separated from the mainland by a strait.
+Город {построен|построить|построена, построено, построены} на побережье. = The town is built on the coast.
+Граница {закрыта|закрыть|закрыт, закрыто, закрыты} с прошлого года. = The border has been closed since last year.
+Пролив {назван|назвать|названа, названо, названы} в честь мореплавателя. = The strait is named after a navigator.
