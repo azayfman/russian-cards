@@ -1,0 +1,107 @@
+[infer] Террористы потребовали самолёт и миллион долларов. Власти ответили, что готовы обсуждать только освобождение женщин и детей.
+= The terrorists demanded a plane and a million dollars. The authorities replied that they were prepared to discuss only the release of the women and children.
+? What is the authorities' position?
++ They are setting the demands aside and trying first to get some hostages out.
+~ They are willing to negotiate.
+- They have agreed to provide the plane.
+x They have refused all contact.
+! «Только освобождение женщин и детей» narrows the talks to one subject and passes over the plane and the money in silence.
+
+[detail] При взрыве в торговом центре пострадали семь человек. Погибших нет. Ответственность за взрыв пока никто на себя не взял.
+= Seven people were hurt in the explosion at the shopping centre. No one was killed. So far no one has claimed responsibility for the explosion.
+? What is known about who was behind the explosion?
++ Nothing yet: nobody has claimed it.
+~ It is still unclear.
+- A group has claimed responsibility.
+x Seven people have been arrested.
+! «Пока никто на себя не взял» says no claim has been made so far. Seven is the number of injured.
+
+[cause] Нападение удалось предотвратить не благодаря камерам, а благодаря продавщице: она заметила, что кто-то оставил сумку у входа, и позвонила в полицию.
+= The attack was prevented not thanks to the cameras but thanks to a saleswoman: she noticed that someone had left a bag by the entrance, and called the police.
+? What prevented the attack?
++ A saleswoman's alertness: she spotted the bag and raised the alarm.
+~ Someone's quick reaction.
+- The security cameras.
+x A police patrol that happened to pass.
+! «Не благодаря камерам, а благодаря продавщице» corrects the natural guess. The police came because she called.
+
+[num] В здании было сорок заложников. Утром отпустили десять женщин, днём — ещё пять человек, которым была нужна помощь врача.
+= There were forty hostages in the building. In the morning ten women were released, and in the afternoon another five people who needed a doctor's help.
+? How many hostages are still inside?
++ Twenty-five.
+~ More than half of them.
+- Thirty.
+x Fifteen.
+! Forty minus ten minus five is twenty-five. Thirty forgets the afternoon release; fifteen is the number released.
+
+[vocab] Кто-то позвонил в школу и сообщил о бомбе. Детей вывели на улицу, здание проверили. Тревога оказалась ложной.
+= Someone telephoned the school and reported a bomb. The children were taken outside, and the building was checked. The alarm proved false.
+? What does «тревога оказалась ложной» tell us?
++ No bomb was found: the warning was untrue.
+~ The children were in no danger after all.
+- The bomb was found and made safe.
+x The alarm system was broken.
+! «Ложный» is false. The building was checked, and the warning turned out to have nothing behind it.
+
+[seq] Сначала полиция окружила здание, потом начались переговоры. Штурм начали только после того, как внутри раздался выстрел.
+= First the police surrounded the building, then talks began. The assault was launched only after a shot rang out inside.
+? What set off the assault?
++ A shot fired inside the building.
+~ Something that happened during the talks.
+- The failure of the talks.
+x The arrival of the police.
+! «Только после того, как внутри раздался выстрел» names the trigger. The text does not say the talks had failed.
+
+[tone] — Вы боитесь летать после всего этого? — Боюсь. Но ещё больше я боюсь, что из-за страха перестану жить так, как хочу. Поэтому завтра лечу.
+= "Are you afraid to fly after all this?" "I am. But I am even more afraid that out of fear I shall stop living the way I want. So I am flying tomorrow."
+? How would you describe the speaker's attitude?
++ Resolute: the fear is admitted and deliberately overruled.
+~ Brave.
+- Carefree: the speaker feels no fear.
+x Resigned: the speaker has given up flying.
+! «Боюсь» is said plainly, and «поэтому завтра лечу» is the decision taken in spite of it.
+
+[infer] Представитель полиции сказал, что «ситуация под контролем». Однако жителей соседних домов попросили не подходить к окнам.
+= A police spokesman said that "the situation is under control". However, residents of the neighbouring houses were asked not to go near their windows.
+? What does the second sentence suggest?
++ The danger is not over, whatever the reassuring formula says.
+~ The police are being careful.
+- The incident has been fully resolved.
+x The residents have been evacuated.
+! «Однако» sets the precaution against the statement. People told to keep away from windows are still at risk, and they are still at home.
+
+[main] Борьба с терроризмом — это не только спецоперации. Гораздо чаще нападения предотвращают заранее: кто-то заметил странное письмо, кто-то сообщил о подозрительной машине. О таких случаях газеты обычно не пишут.
+= The fight against terrorism is not only special operations. Far more often attacks are prevented in advance: someone noticed a strange letter, someone reported a suspicious car. The newspapers do not usually write about such cases.
+? What is the main point?
++ Most attacks are stopped quietly beforehand by ordinary watchfulness, and so go unreported.
+~ Preventing attacks matters more than special operations.
+- Special operations are the main way of fighting terrorism.
+x Newspapers exaggerate the terrorist threat.
+! «Не только… Гораздо чаще…» shifts the weight to prevention, and the last sentence explains why we hear little of it.
+
+[purpose] Объявление в метро: «Уважаемые пассажиры! Если вы увидели вещи, оставленные без присмотра, не трогайте их и сообщите машинисту или сотруднику полиции».
+= An announcement in the metro: "Dear passengers! If you see things left unattended, do not touch them, and inform the driver or a police officer."
+? What does the announcement ask passengers to do?
++ Leave an unattended object alone and report it.
+~ Be watchful.
+- Hand unattended things in at the lost property office.
+x Leave the train at once.
+! Two instructions: «не трогайте» and «сообщите». Handing an object in would mean touching it.
+
+[ref] Боевики отпустили журналиста, но оставили у себя его оператора. Вечером он рассказал по телевидению, что с ними обращались хорошо.
+= The militants released the journalist but kept his cameraman. That evening he said on television that they had been treated well.
+? Who spoke on television?
++ The journalist, the only one of the two who was free.
+~ One of the two men who had been held.
+- The cameraman.
+x A spokesman for the militants.
+! Only the released man could appear on television that evening; the cameraman was still being held.
+
+[cause] Рейс задержали на три часа. Позже выяснилось, что один из пассажиров пошутил о бомбе в своём чемодане. Шутка стоила ему штрафа, а остальным — пересадки.
+= The flight was delayed by three hours. It later emerged that one of the passengers had joked about a bomb in his suitcase. The joke cost him a fine and the others their connection.
+? Why was the flight delayed?
++ A passenger's joke about a bomb had to be taken seriously.
+~ Because of one passenger's behaviour.
+- A bomb was found in a suitcase.
+x The weather was bad.
+! «Пошутил о бомбе» is the cause; there was no bomb. The fine and the missed connections are the consequences.

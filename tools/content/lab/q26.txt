@@ -1,0 +1,107 @@
+[infer] Раньше Олег каждые выходные ловил рыбу. Теперь у него двое маленьких детей, и удочки лежат в гараже. «Ничего, — говорит он, — рыба подождёт».
+= Oleg used to go fishing every weekend. Now he has two small children, and the rods lie in the garage. "Never mind," he says, "the fish will wait."
+? What does Oleg mean by his last words?
++ He has put his hobby aside for now and expects to come back to it.
+~ He has no time for fishing at present.
+- He has lost interest in fishing.
+x He takes his children fishing every weekend.
+! «Подождёт» means the fish will still be there later: he is postponing, not giving up. The rods in the garage show he is not fishing now.
+
+[num] Марина собирает марки уже двадцать лет. В её коллекции три тысячи марок, и ровно половину из них ей подарил дедушка. Остальные она купила сама или обменяла.
+= Marina has been collecting stamps for twenty years. There are three thousand stamps in her collection, and exactly half of them were given to her by her grandfather. The rest she bought herself or got by swapping.
+? How many stamps did Marina get by her own efforts?
++ One thousand five hundred.
+~ More than a thousand.
+- Three thousand.
+x Twenty.
+! Half of three thousand came from Grandfather, so the other half, 1,500, is hers. Three thousand is the whole collection; twenty is the number of years.
+
+[cause] Брат перестал играть в шахматы дома не потому, что проигрывал, а потому, что ему надоело играть с компьютером. Теперь он ходит в клуб, где играют только с людьми.
+= My brother stopped playing chess at home not because he was losing but because he was tired of playing against the computer. Now he goes to a club where people play only against people.
+? Why did the brother stop playing at home?
++ He was bored with a computer for an opponent.
+~ He wanted a different kind of game.
+- He kept losing.
+x He gave up chess altogether.
+! «Не потому, что проигрывал, а потому, что…» rejects losing as the reason. He still plays, now at a club.
+
+[tone] — Ты опять весь вечер в телефоне! — Это не телефон, это книга. — Да? И как называется книга, в которой каждые две минуты приходят сообщения?
+= "You've been on your phone all evening again!" "It's not a phone, it's a book." "Oh yes? And what is the name of the book in which messages arrive every two minutes?"
+? What is the tone of the last question?
++ Sarcastic: the speaker does not believe a word of the excuse.
+~ Doubtful.
+- Curious: the speaker wants to read the book too.
+x Apologetic.
+! «Да?» followed by a question that cannot be answered is mockery, not a request for a title. Doubt is there, but the form is sarcasm.
+
+[detail] В субботу молодёжный центр приглашает на бесплатный урок танцев. Нужна удобная обувь; партнёр не нужен. Тем, кому понравится, предложат курс из десяти занятий, но уже за деньги.
+= On Saturday the youth centre invites everyone to a free dance lesson. Comfortable shoes are needed; a partner is not. Those who like it will be offered a course of ten classes, but that one has to be paid for.
+? What exactly is free?
++ Only Saturday's trial lesson.
+~ A dance lesson at the youth centre.
+- The course of ten classes.
+x Dance shoes for everyone who comes.
+! «Но уже за деньги» sets the course apart from the free first lesson. Shoes must be brought, not received.
+
+[infer] Дедушка говорит, что в его время у детей было гораздо меньше игрушек, зато гораздо больше свободного времени. «Мы сами придумывали, чем заняться, — говорит он. — А вас всё время кто-то развлекает».
+= Grandfather says that in his day children had far fewer toys but far more free time. "We thought up for ourselves what to do," he says. "But someone is entertaining you all the time."
+? What is Grandfather's real criticism?
++ Today's children are kept amused by others and never learn to occupy themselves.
+~ Childhood today is not what it was.
+- Today's children have too few toys.
+x Today's children have too much free time.
+! The contrast is «сами придумывали» against «вас… кто-то развлекает». Fewer toys and more free time describe his own childhood.
+
+[ref] Аня увлекается фотографией, а её сестра Вика — музыкой. На день рождения родители подарили Ане то, о чём она давно мечтала, и она сразу поехала снимать закат.
+= Anya is keen on photography, and her sister Vika on music. For her birthday her parents gave Anya what she had long dreamed of, and she went straight off to shoot the sunset.
+? What was the present, most probably?
++ Something for taking photographs, such as a camera or a lens.
+~ Something connected with her hobby.
+- A musical instrument.
+x A trip to the sea.
+! The present went to Anya, the photographer, and she at once «поехала снимать». Music is Vika's interest.
+
+[seq] Сначала мы хотели пойти в кино, но билетов не было. Тогда решили погулять в парке, но пошёл дождь. В итоге весь вечер играли дома в настольные игры — и, честно говоря, это был лучший вечер за месяц.
+= At first we wanted to go to the cinema, but there were no tickets. Then we decided to walk in the park, but it began to rain. In the end we played board games at home all evening, and, to be honest, it was the best evening in a month.
+? How did the evening turn out?
++ The third plan, an evening in with board games, proved the best of all.
+~ They ended up staying at home.
+- They walked in the park in spite of the rain.
+x They saw a film after all.
+! «В итоге» gives the outcome, and «лучший вечер за месяц» the judgement. The cinema and the park both fell through.
+
+[purpose] Объявление в клубе: «Шахматный турнир переносится на 15 мая. Те, кто уже записался, записываться снова не должны. Новые участники могут записаться до 10 мая».
+= A notice at the club: "The chess tournament is being moved to 15 May. Those who have already signed up need not sign up again. New participants can sign up until 10 May."
+? Why does the notice mention those who have already signed up?
++ To tell them that their registration remains valid.
+~ To keep them informed about the change.
+- To ask them to register a second time.
+x To tell them the tournament is cancelled.
+! «Записываться снова не должны» removes a worry the new date might cause. The tournament is moved, not cancelled.
+
+[vocab] Я купил гитару, заплатил за десять уроков и через месяц понял, что у меня нет слуха. Деньги потрачены зря, зато теперь я знаю, что музыка — это не моё.
+= I bought a guitar, paid for ten lessons and a month later realised that I have no ear for music. The money was spent for nothing, but at least I now know that music is not for me.
+? What does «зря» mean here?
++ In vain: the spending brought no result.
+~ On something that turned out not to suit him.
+- By mistake: he was charged too much.
+x Wisely.
+! «Зря» says the money achieved nothing. «Зато» then offers a small consolation, which shows that the first clause is a loss.
+
+[main] Опрос показал, что молодёжь проводит в интернете в среднем пять часов в день. Интересно, однако, другое: большинство опрошенных хотели бы проводить там меньше времени, но не знают, чем его занять.
+= A survey showed that young people spend on average five hours a day on the internet. Something else, however, is interesting: most of those questioned would like to spend less time there but do not know what to fill it with.
+? What does the text present as the notable finding?
++ Most young people would like to be online less but see nothing to replace it.
+~ Young people are not content with the time they spend online.
+- Young people spend five hours a day online.
+x Young people want to spend more time online.
+! «Интересно, однако, другое» pushes the five hours into the background and points to what follows. The second half, «не знают, чем его занять», is part of the finding.
+
+[infer] Мама разрешила Пете завести собаку при одном условии: гулять с ней он будет сам, в любую погоду. Сегодня утром шёл сильный дождь. Гуляла с собакой мама.
+= Mum allowed Petya to get a dog on one condition: he would walk it himself, in any weather. This morning it was raining hard. It was Mum who walked the dog.
+? What can be concluded?
++ Petya did not keep his side of the agreement.
+~ The arrangement is not working as planned.
+- Mum has found that she enjoys walking the dog.
+x Petya was never allowed to have a dog.
+! The condition was «сам, в любую погоду»; in the rain it was Mum who went out. Nothing suggests she wanted to.

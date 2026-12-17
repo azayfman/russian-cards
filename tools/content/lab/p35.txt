@@ -1,0 +1,87 @@
+@ Претензия в авиакомпанию | деловое письмо | A claim to the airline
+Уважаемые господа!
+12 июня я летел вашим рейсом 318 из Москвы в Иркутск с пересадкой в Новосибирске. В Москве я сдал в багаж один чемодан. В Иркутск чемодан не прибыл.
+В аэропорту я заполнил заявление о пропаже багажа; его номер указан ниже. Мне обещали доставить чемодан в отель в течение двух суток. Сегодня шестой день. На мои звонки отвечают, что багаж «ищут».
+В чемодане находились одежда и документы для конференции, ради которой я прилетел. Самое необходимое мне пришлось купить. Чеки на сумму девять тысяч рублей прилагаю.
+Прошу, во-первых, сообщить, где находится мой багаж, и, во-вторых, возместить мои расходы. Если ответа не будет в течение десяти дней, я буду вынужден обратиться в суд.
+С уважением, Павел Громов
+= Dear Sirs,
+= On 12 June I flew on your flight 318 from Moscow to Irkutsk with a transfer in Novosibirsk. In Moscow I checked in one suitcase. The suitcase did not arrive in Irkutsk.
+= At the airport I filled in a lost-luggage report; its number is given below. I was promised that the suitcase would be delivered to my hotel within two days. Today is the sixth day. When I call, I am told that the luggage is "being looked for".
+= The suitcase contained clothes and documents for the conference for which I had flown in. I had to buy the bare necessities. I enclose receipts for a total of nine thousand roubles.
+= I ask you, first, to inform me where my luggage is and, secondly, to reimburse my expenses. If there is no answer within ten days, I shall be obliged to go to court.
+= Yours faithfully, Pavel Gromov
+* претензия — claim, complaint; пересадка — transfer; прибыть — to arrive; заполнить — to fill in; заявление — report, statement; пропажа — loss; указан — given, indicated; в течение — within; конференция — conference; ради — for the sake of; необходимое — necessities; чек — receipt; сумма — sum; прилагать — to enclose; возместить — to reimburse; расходы — expenses; вынужден — obliged; обратиться в суд — to go to court
+? [purpose] What two things does the passenger want from the airline?
++ To be told where his suitcase is, and to be repaid what he spent because of its loss. // «Во-первых… во-вторых…»
+~ Information and money. // True, but the letter says which information and what money.
+- A refund of his ticket and a new suitcase. // Neither is asked for.
+x An apology and nothing more. // He asks for facts and for reimbursement.
+^ во-первых, сообщить, где находится мой багаж, и, во-вторых, возместить мои расходы
+? [infer] Why does he put «ищут» in quotation marks?
++ He doubts that anyone is really looking: it is all he has been told for days. // Two days were promised; it is the sixth.
+~ He is quoting what he is told on the phone. // True, but the marks also show what he thinks of the answer.
+- The airline has found the suitcase. // It has not been found.
+x The word is a technical term of the airline's. // It is an ordinary word, quoted with distrust.
+^ Сегодня шестой день | На мои звонки отвечают, что багаж «ищут»
+? [cause] Why did he have to spend nine thousand roubles?
++ His clothes were in the lost suitcase, and he had come for a conference. // «Самое необходимое мне пришлось купить».
+~ Because of the lost luggage. // True, but the text says what he needed.
+- He had to buy a new ticket home. // No new ticket is mentioned.
+x He paid the hotel for delivering the suitcase. // The suitcase was never delivered.
+^ В чемодане находились одежда и документы для конференции | Самое необходимое мне пришлось купить
+? [tone] What is the tone of the last paragraph?
++ Formal and firm: clear demands, a deadline and a stated consequence. // Ten days, then court.
+~ Serious. // True, but the structure of demand, term and consequence is what makes it firm.
+- Rude and insulting. // The wording stays polite throughout.
+x Pleading. // He sets conditions; he does not beg.
+^ Если ответа не будет в течение десяти дней, я буду вынужден обратиться в суд
+? [num] By how many days has the airline missed its own promise?
++ By four days so far. // Delivery was promised within two days; today is the sixth.
+~ By several days. // True, but the figures give the number.
+- By six days. // Six is the number of days since the flight.
+x By ten days. // Ten days is the deadline he sets for an answer.
+^ Мне обещали доставить чемодан в отель в течение двух суток
+
+@ Как мы опоздали на самолёт | путевые заметки | How we missed our plane
+Самый лучший день нашего отпуска начался с того, что мы опоздали на самолёт.
+Виноват был я: перепутал время и привёз семью в аэропорт, когда посадка уже закончилась. Следующий рейс был только вечером. Жена молчала так, что лучше бы кричала.
+Чтобы не сидеть восемь часов в зале ожидания, мы сели в первый автобус, даже не посмотрев, куда он идёт. Он привёз нас в маленький городок у моря, которого не было ни в одном нашем плане. Там не оказалось ни музеев, ни достопримечательностей — только рынок, старый порт и кафе, где хозяин сам жарил рыбу и не говорил ни на одном известном нам языке.
+Мы просидели у него три часа. Дети кормили кошек, жена впервые за неделю смеялась. На вечерний рейс мы успели за десять минут до конца посадки.
+Города, ради которых мы ехали, я уже плохо помню. Этот помню весь.
+= The best day of our holiday began with our missing the plane.
+= It was my fault: I mixed up the time and brought the family to the airport when boarding had already finished. The next flight was not until the evening. My wife was silent in a way that made me wish she would shout.
+= So as not to sit in the departure lounge for eight hours, we got on the first bus without even looking where it was going. It took us to a small seaside town that was in none of our plans. There turned out to be neither museums nor sights there: only a market, an old harbour and a café where the owner fried the fish himself and spoke no language known to us.
+= We sat at his place for three hours. The children fed the cats, and my wife laughed for the first time in a week. We made the evening flight ten minutes before boarding closed.
+= The cities we had travelled for I already remember badly. This one I remember whole.
+* виноват — at fault; перепутать — to mix up; посадка — boarding; молчать — to be silent; зал ожидания — departure lounge; городок — small town; достопримечательность — sight; рынок — market; порт — harbour; хозяин — owner; жарить — to fry; известный — known; просидеть — to sit (for a time); кормить — to feed; ради — for the sake of
+? [main] What is the point of the story?
++ An unplanned day forced on them by a mistake became the best memory of the trip. // First and last sentences frame it.
+~ Missing a plane turned out well. // True, but the story is about what the unplanned day gave them.
+- Travellers should always check their departure time. // The mistake is the starting point, not the moral.
+x The planned cities were a disappointment. // He says only that he remembers them badly.
+^ Самый лучший день нашего отпуска начался с того, что мы опоздали на самолёт | Этот помню весь
+? [vocab] What does «молчала так, что лучше бы кричала» convey?
++ Her silence was harder to bear than shouting would have been. // «Лучше бы» expresses his wish for the lesser evil.
+~ She was very angry. // True, but the phrase says how the anger showed.
+- She shouted at him in front of the children. // She was silent.
+x She did not mind the delay. // The silence was a heavy one.
+^ Жена молчала так, что лучше бы кричала
+? [infer] What does «впервые за неделю смеялась» suggest about the holiday before that day?
++ The carefully planned week had been tense or tiring for her. // The laugh is marked as the first in a week.
+~ She had not been enjoying herself much. // True, but the contrast with the plans is the hint.
+- She had been ill all week. // No illness is mentioned.
+x She had laughed every day until then. // «Впервые за неделю».
+^ жена впервые за неделю смеялась
+? [detail] How did they choose where to go?
++ They did not: they boarded the first bus without checking its destination. // «Даже не посмотрев, куда он идёт».
+~ By chance. // True, but the text says how the chance came about.
+- They picked the town from their guidebook. // It was in none of their plans.
+x The café owner invited them. // They met him only after arriving.
+^ мы сели в первый автобус, даже не посмотрев, куда он идёт
+? [infer] What made the town memorable, by the narrator's account?
++ Simple unplanned things: a market, a harbour, fried fish, cats, laughter. // It had no museums or sights at all.
+~ Its atmosphere. // True, but the text lists what the atmosphere was made of.
+- Its famous museums. // «Ни музеев, ни достопримечательностей».
+x A long talk with the café owner. // They shared no language.
+^ Там не оказалось ни музеев, ни достопримечательностей — только рынок, старый порт и кафе

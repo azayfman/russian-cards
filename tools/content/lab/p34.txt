@@ -1,0 +1,79 @@
+@ Три отзыва на один чайник | отзывы покупателей | Three reviews of one kettle
+Отзыв первый, пять звёзд. Отличный чайник! Заказал вчера, получил сегодня. Красивый, как на фотографии. Всем советую! Пользователь Максим
+Отзыв второй, одна звезда. Не покупайте. Доставили быстро, но через три недели он перестал выключаться сам. Написала в магазин — не отвечают уже десятый день. Пользователь Ирина
+Отзыв третий, три звезды. Пользуюсь полгода. Воду греет быстро, выглядит хорошо. Но крышка открывается плохо, а кнопка у меня тоже сломалась, на четвёртом месяце. Магазин заменил чайник без вопросов, правда, ждать пришлось месяц. За эту цену — нормально, но не больше. Пользователь Сергей
+= First review, five stars. An excellent kettle! Ordered yesterday, received today. Good-looking, just as in the photograph. I recommend it to everyone! User Maksim
+= Second review, one star. Do not buy it. It was delivered quickly, but after three weeks it stopped switching itself off. I wrote to the shop: no answer for ten days now. User Irina
+= Third review, three stars. I have been using it for half a year. It heats water fast and looks good. But the lid opens badly, and my button broke too, in the fourth month. The shop replaced the kettle with no questions asked, though I had to wait a month. For this price it is all right, but no more. User Sergei
+* отзыв — review; звезда — star; чайник — kettle; заказать — to order; советовать — to recommend; пользователь — user; доставить — to deliver; выключаться — to switch off; греть — to heat; выглядеть — to look; крышка — lid; кнопка — button; сломаться — to break; заменить — to replace; цена — price
+? [infer] Which review tells a buyer most about the kettle, and why?
++ The third: it covers half a year of use, with strengths, faults and how the shop behaved. // «Пользуюсь полгода», and both sides are weighed.
+~ The third, because it is the most detailed. // True, but its value lies in the length of use and its balance.
+- The first, because it gives the highest mark. // It was written on the day the kettle arrived.
+x The second, because it is the angriest. // Anger is not information, though its facts matter.
+^ Пользуюсь полгода
+? [infer] What weakness do two of the reviews agree on?
++ The switch fails after some weeks or months of use. // Irina's stopped switching off; Sergei's button broke «тоже».
+~ The kettle is not reliable. // True, but both name the same part.
+- Delivery is slow. // Two reviewers say it came quickly.
+x The kettle looks ugly. // Two reviewers praise its looks.
+^ через три недели он перестал выключаться сам | кнопка у меня тоже сломалась
+? [infer] Why should Maksim's five stars be treated with caution?
++ He had owned the kettle for less than a day when he wrote. // «Заказал вчера, получил сегодня».
+~ He had little experience of it. // True, but the text shows exactly how little.
+- He works for the shop. // Nothing suggests this.
+x He says the kettle broke. // He reports no fault.
+^ Заказал вчера, получил сегодня
+? [infer] What do the reviews together suggest about the shop's service?
++ It does replace faulty goods, but slowly, so Irina may yet get an answer. // Sergei waited a month for a replacement; Irina has waited ten days for a reply.
+~ It is slow. // True, but Sergei's case shows that it does act in the end.
+- It never answers customers. // Sergei's kettle was replaced «без вопросов».
+x It is fast and helpful. // A month's wait and ten days of silence say otherwise.
+^ Магазин заменил чайник без вопросов, правда, ждать пришлось месяц
+? [tone] How would you sum up Sergei's verdict?
++ Measured: acceptable for the money, and no better than that. // «За эту цену — нормально, но не больше».
+~ Lukewarm. // True, but he ties his judgement to the price.
+- Enthusiastic. // Three stars and a list of faults.
+x Furious. // He calls it all right for the price.
+^ За эту цену — нормально, но не больше
+
+@ Письма на бумаге | очерк | Letters on paper
+Валентине Петровне семьдесят восемь лет, и раз в месяц она пишет внучке настоящее письмо — на бумаге, в конверте с маркой.
+Внучка, студентка Даша, живёт в другом городе. Они созваниваются по видеосвязи почти каждый день, так что новостей в письмах нет. «Новости я рассказываю по телефону, — объясняет Валентина Петровна. — А в письме пишу то, что по телефону сказать неловко. Как я познакомилась с её дедом. Чего я боялась в двадцать лет. Что я думаю о её молодом человеке».
+Даша сначала отвечала сообщениями. Потом купила конверты. «Сообщение я читаю в автобусе и забываю, — говорит она. — А письмо жду, открываю дома и читаю два раза. У меня их уже тридцать. Когда-нибудь это будет самое дорогое, что у меня есть».
+Почтальон говорит, что на всём участке это единственный дом, куда она приносит не только счета.
+= Valentina Petrovna is seventy-eight, and once a month she writes her granddaughter a real letter: on paper, in an envelope with a stamp.
+= Her granddaughter, the student Dasha, lives in another city. They talk by video call almost every day, so there is no news in the letters. "News I tell on the phone," Valentina Petrovna explains. "In a letter I write what it is awkward to say on the phone. How I met her grandfather. What I was afraid of at twenty. What I think of her young man."
+= At first Dasha answered with messages. Then she bought envelopes. "A message I read on the bus and forget," she says. "A letter I wait for, open at home and read twice. I already have thirty of them. Some day this will be the most precious thing I have."
+= The postwoman says that on her whole round this is the only house to which she brings anything other than bills.
+* настоящий — real; бумага — paper; конверт — envelope; марка — stamp; созваниваться — to phone each other; видеосвязь — video call; неловко — awkward; познакомиться — to meet, get acquainted; молодой человек — boyfriend, young man; сообщение — message; когда-нибудь — some day; дорогой — precious, dear; почтальон — postman, postwoman; участок — round, district; счёт — bill
+? [main] Why does Valentina Petrovna write letters although she talks to Dasha daily?
++ Letters carry what is too personal or too awkward to say in a call. // «В письме пишу то, что по телефону сказать неловко».
+~ Letters say something different from phone calls. // True, but she says what.
+- She does not know how to use video calls. // They talk by video almost every day.
+x The letters are how she sends her news. // «Новостей в письмах нет».
+^ А в письме пишу то, что по телефону сказать неловко
+? [infer] What changed in the way Dasha replies, and what does it show?
++ She moved from messages to paper letters, having come to value them as her grandmother does. // «Сначала отвечала сообщениями. Потом купила конверты».
+~ She began to write letters back. // True, but the question also asks what it shows.
+- She stopped replying. // She bought envelopes in order to reply.
+x She asked her grandmother to send messages instead. // The change went the other way.
+^ Даша сначала отвечала сообщениями | Потом купила конверты
+? [infer] About how long have the letters been coming?
++ About two and a half years. // One a month, and Dasha has thirty.
+~ A couple of years or more. // True, but the figures allow a closer answer.
+- Thirty years. // Thirty is the number of letters.
+x One month. // One a month is the rhythm.
+^ раз в месяц она пишет внучке настоящее письмо | У меня их уже тридцать
+? [purpose] What is the point of the postwoman's remark?
++ To show how rare a personal letter has become. // The only house that gets «не только счета».
+~ To add an outside view. // True, but the view carries a point about how unusual this is.
+- To complain that she has too much to carry. // She is not complaining.
+x To show that the family does not pay its bills. // Bills are simply what everyone else receives.
+^ это единственный дом, куда она приносит не только счета
+? [detail] How does Dasha treat a letter, as against a message?
++ She waits for it, opens it at home and reads it twice. // Her own description.
+~ With more attention. // True, but she says how.
+- She reads it on the bus and forgets it. // That is what she does with messages.
+x She puts it away unread. // She reads it twice.
+^ А письмо жду, открываю дома и читаю два раза

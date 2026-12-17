@@ -1,0 +1,87 @@
+@ Письмо из части | письмо | A letter from the unit
+Здравствуй, мама!
+У меня всё хорошо, не волнуйся. Кормят нормально, я даже поправился на два килограмма. Сержант у нас строгий, но справедливый.
+На прошлой неделе были учения. Мы шли с полным снаряжением двадцать километров и ночевали в лесу. Было не так холодно, как я думал. Ноги уже почти не болят.
+Пришли, пожалуйста, тёплые носки, пар пять, и крем для рук. И напиши, как бабушка: ты в прошлом письме о ней ничего не сказала, а я заметил.
+Витя из нашего подъезда служит в соседней роте. Видимся редко, но когда видимся, говорим только о доме.
+До приказа сто двенадцать дней. Я считаю.
+Твой Саша
+= Hello, Mum!
+= Everything is fine with me, do not worry. The food is all right; I have even put on two kilograms. Our sergeant is strict but fair.
+= Last week there was an exercise. We marched twenty kilometres with full kit and spent the night in the forest. It was not as cold as I had thought. My feet have almost stopped hurting.
+= Please send warm socks, five pairs or so, and hand cream. And write how Grandma is: in your last letter you said nothing about her, and I noticed.
+= Vitya from our entrance is serving in the next company. We seldom see each other, but when we do, we talk only about home.
+= A hundred and twelve days until the discharge order. I am counting.
+= Your Sasha
+* волноваться — to worry; поправиться — to put on weight; строгий — strict; справедливый — fair; учения — exercise; снаряжение — kit, equipment; ночевать — to spend the night; носки — socks; пара — pair; крем — cream; заметить — to notice; подъезд — entrance (of an apartment block); рота — company; видеться — to see each other; приказ — order; считать — to count
+? [infer] What do the details reveal that Sasha does not say outright?
++ Service is harder than his cheerful opening admits. // Sore feet, a night in the forest, a request for warm socks and hand cream.
+~ He needs some things from home. // True, but the requests also tell us about his conditions.
+- He is thriving and enjoys every day. // He is counting the days until discharge.
+x He is seriously ill. // Nothing points to illness.
+^ Ноги уже почти не болят | Пришли, пожалуйста, тёплые носки
+? [infer] Why does he ask about his grandmother?
++ His mother's silence about her has made him suspect that something is being kept from him. // «Ничего не сказала, а я заметил».
+~ He is worried about her. // True, but the text shows what set off the worry.
+- His mother wrote that she was ill. // His mother wrote nothing about her; that is the point.
+x He wants his grandmother to send the socks. // The request goes to his mother.
+^ ты в прошлом письме о ней ничего не сказала, а я заметил
+? [tone] What does «Я считаю» add at the end?
++ It lets his homesickness show, after a letter meant to reassure. // He knows the exact number of days.
+~ He is looking forward to coming home. // True, but the short sentence gives away how strongly.
+- He is boasting about being good at arithmetic. // The counting is of days until he leaves.
+x He doubts the number is right. // He states it exactly.
+^ До приказа сто двенадцать дней
+? [detail] What did the exercise involve?
++ A twenty-kilometre march with full kit and a night in the forest. // Both in one sentence.
+~ A long march. // True, but the text gives the distance and the night outdoors.
+- Twenty days in the forest. // Twenty is the number of kilometres.
+x A river crossing under fire. // Nothing of the kind is mentioned.
+^ Мы шли с полным снаряжением двадцать километров и ночевали в лесу
+? [infer] What does the remark about Vitya show?
++ Both of them miss home: it is the only thing they talk about. // «Говорим только о доме».
+~ He has a friend from home nearby. // True, but what they talk about is the telling part.
+- They have quarrelled and rarely meet. // They meet rarely because they are in different companies.
+x Vitya is his sergeant. // Vitya serves in the next company.
+^ когда видимся, говорим только о доме
+
+@ Учения «Северный ветер» | военные новости | Exercise Northern Wind
+На севере страны завершились учения «Северный ветер». В них участвовали около восьми тысяч военнослужащих, двести единиц техники и тридцать самолётов.
+По сценарию «противник» высадился на побережье и захватил порт. За трое суток войска должны были остановить его продвижение, а затем вернуть порт. Первую задачу выполнили на сутки раньше срока. Со второй возникли трудности: из-за шторма корабли не смогли подойти к берегу, и высадку десанта пришлось заменить ударом с суши.
+Министр обороны оценил учения как успешные, отметив, однако, что связь между флотом и сухопутными войсками «требует внимания». Независимые эксперты выражаются резче: по их мнению, именно плохая связь, а не шторм, была главной причиной задержки.
+Следующие учения пройдут осенью.
+= In the north of the country the exercise Northern Wind has ended. About eight thousand servicemen, two hundred pieces of equipment and thirty aircraft took part in it.
+= According to the scenario, the "enemy" landed on the coast and seized a port. Within three days the troops were to halt his advance and then retake the port. The first task was completed a day ahead of schedule. With the second, difficulties arose: because of a storm the ships could not approach the shore, and the amphibious landing had to be replaced by a strike from the land.
+= The defence minister judged the exercise a success, noting, however, that communications between the navy and the ground forces "require attention". Independent experts put it more sharply: in their opinion it was precisely poor communications, and not the storm, that was the main cause of the delay.
+= The next exercise will take place in the autumn.
+* завершиться — to end; военнослужащий — serviceman; единица техники — piece of equipment; сценарий — scenario; высадиться — to land; захватить — to seize; продвижение — advance; срок — deadline; шторм — storm; высадка десанта — amphibious landing; заменить — to replace; удар — strike; суша — land; министр обороны — defence minister; связь — communications; сухопутные войска — ground forces; требовать внимания — to require attention; выражаться — to express oneself; резче — more sharply; задержка — delay
+? [main] What picture of the exercise does the report give?
++ An official success, with a weakness in coordination that the minister hints at and experts state openly. // Success, «однако», then the experts' sharper view.
+~ A successful exercise with some difficulties. // True, but it leaves out the disagreement over their cause.
+- A failure that the ministry is hiding. // The minister himself mentions the communications problem.
+x A complete success with no problems. // The second task ran into difficulties.
+^ Министр обороны оценил учения как успешные, отметив, однако | Независимые эксперты выражаются резче
+? [cause] What do the experts blame for the delay?
++ Poor communications between navy and ground forces, more than the weather. // «Именно плохая связь, а не шторм».
+~ A problem inside the forces. // True, but they name it.
+- The storm. // That is the explanation they reject.
+x The strength of the "enemy". // The "enemy" is not blamed by anyone.
+^ именно плохая связь, а не шторм, была главной причиной задержки
+? [infer] How should the minister's words «требует внимания» be read?
++ As a restrained official admission that there is a real problem. // He attaches it to praise with «однако».
+~ As a mild criticism. // True, but in an official's mouth it concedes more than it says.
+- As praise for the signals troops. // «Однако» marks it as a reservation.
+x As a denial of any problem. // He raises the matter himself.
+^ связь между флотом и сухопутными войсками «требует внимания»
+? [seq] How did the two tasks go?
++ The advance was halted a day early; retaking the port took a change of plan. // First ahead of schedule; second with difficulties and a land strike instead of a landing.
+~ One went better than the other. // True, but the text says which and how.
+- Both were finished a day early. // Only the first was.
+x Neither was completed. // The first was completed early; the second is called delayed, not failed.
+^ Первую задачу выполнили на сутки раньше срока | Со второй возникли трудности
+? [detail] Why did the ships not land troops?
++ A storm kept them from approaching the shore. // «Из-за шторма корабли не смогли подойти к берегу».
+~ The weather prevented it. // True, but the report says how.
+- The "enemy" sank them. // No ships were lost.
+x There were no ships in the exercise. // Ships took part and could not approach.
+^ из-за шторма корабли не смогли подойти к берегу

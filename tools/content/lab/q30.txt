@@ -1,0 +1,107 @@
+[infer] Врач выписал Ивану лекарство на десять дней. На четвёртый день температура упала, и Иван перестал его принимать. Через неделю он снова лежал с температурой.
+= The doctor prescribed Ivan a medicine for ten days. On the fourth day his temperature fell, and Ivan stopped taking it. A week later he was in bed with a fever again.
+? What does the story imply?
++ Breaking off the treatment early let the illness come back.
+~ Ivan fell ill a second time.
+- The medicine did not work.
+x The doctor prescribed too short a course.
+! Ten days were prescribed and he took four. The medicine had worked, which is exactly why he stopped too soon.
+
+[num] Лекарство нужно принимать три раза в день по две таблетки. В упаковке тридцать таблеток.
+= The medicine is to be taken three times a day, two tablets at a time. There are thirty tablets in the pack.
+? For how many days will one pack last?
++ Five.
+~ Less than a week.
+- Ten.
+x Fifteen.
+! Three times two is six tablets a day; thirty divided by six is five. Ten divides by the three doses, fifteen by the two tablets.
+
+[cause] Бабушка жалуется не на сердце, а на то, что врач слушал её две минуты и всё время смотрел в компьютер.
+= Grandmother is complaining not about her heart but about the fact that the doctor listened to her for two minutes and kept looking at his computer the whole time.
+? What is Grandmother unhappy about?
++ The doctor gave her hardly any attention.
+~ Her visit to the doctor.
+- Her heart is troubling her.
+x The doctor prescribed the wrong medicine.
+! «Не на сердце, а на то, что…» moves the complaint from her health to the doctor's manner.
+
+[detail] Больничный лист дали на пять дней. Если температура не упадёт, нужно прийти к врачу ещё раз; если упадёт — можно выходить на работу без визита.
+= The sick note was given for five days. If the temperature does not come down, another visit to the doctor is needed; if it does, one may go back to work without a visit.
+? In which case must the patient see the doctor again?
++ Only if the fever has not gone by the end of the five days.
+~ If he is still unwell.
+- In any case, before returning to work.
+x Only if he wants a longer sick note.
+! The second visit is tied to «если температура не упадёт»; otherwise he returns to work «без визита».
+
+[tone] — Доктор, я буду жить? — Будете. Но курить бросите сегодня. — А если не брошу? — Тогда задайте мне первый вопрос ещё раз через год.
+= "Doctor, will I live?" "You will. But you are giving up smoking today." "And if I don't?" "Then ask me your first question again in a year."
+? What is the doctor's tone in his last reply?
++ Grim humour used as a warning: in a year the answer may be different.
+~ Serious.
+- Reassuring: he invites the patient for a routine check next year.
+x Indifferent.
+! «Первый вопрос» is «я буду жить?». Telling him to ask it again in a year hints that the answer will no longer be yes.
+
+[seq] Утром у меня заболело горло, к обеду поднялась температура, а вечером начался кашель. Врача я вызвал только на третий день.
+= In the morning my throat began to hurt, by lunchtime my temperature had gone up, and in the evening a cough started. I called the doctor only on the third day.
+? What was the first symptom?
++ A sore throat.
+~ Something he noticed in the morning.
+- A fever.
+x A cough.
+! «Утром… к обеду… вечером» gives the order: throat, temperature, cough.
+
+[vocab] После операции дедушка быстро пошёл на поправку: через неделю он уже гулял во дворе.
+= After the operation Grandfather quickly began to mend: a week later he was already walking in the yard.
+? What does «пошёл на поправку» mean?
++ He began to recover.
+~ He felt a little better.
+- He went out for a walk.
+x His condition got worse.
+! «Поправка» is recovery; the walk a week later is the proof given after the colon, not the meaning of the phrase.
+
+[infer] Аня двадцать лет работает медсестрой. Сама она к врачам не ходит: «Я слишком хорошо знаю, как это бывает».
+= Anya has worked as a nurse for twenty years. She herself does not go to doctors: "I know too well how it goes."
+? What does Anya's remark suggest?
++ Seeing medicine from the inside has made her unwilling to be a patient.
+~ She avoids doctors.
+- She is never ill.
+x She thinks all doctors are incompetent.
+! «Слишком хорошо знаю» is said with irony: her knowledge, not her health, keeps her away. She does not say doctors are bad.
+
+[main] Врачи советуют одно и то же: больше двигаться, меньше есть сладкого, спать восемь часов. Все это знают. Трудность не в том, чтобы узнать, а в том, чтобы делать.
+= Doctors advise the same thing: move more, eat fewer sweets, sleep eight hours. Everyone knows it. The difficulty lies not in finding out but in doing.
+? What is the main point?
++ People already know how to live healthily; the hard part is acting on it.
+~ A healthy way of life is hard to keep up.
+- Doctors cannot agree about what is healthy.
+x Most people do not know what doctors advise.
+! «Все это знают» removes ignorance as the problem, and the last sentence names the real one.
+
+[infer] Мать привела к врачу сына с кашлем. Врач осмотрел мальчика и сказал, что он здоров, а кашляет потому, что дома курят. «Лечить нужно не его», — добавил врач.
+= A mother brought her son to the doctor with a cough. The doctor examined the boy and said that he was healthy and was coughing because people smoke at home. "It is not he who needs treating," the doctor added.
+? What does the doctor mean?
++ The adults at home must give up smoking; the boy needs no medicine.
+~ The cause of the cough lies at home.
+- The boy needs a stronger medicine.
+x The mother has the same illness as her son.
+! «Лечить нужно не его» points at those who smoke. The boy is healthy, so no medicine is called for.
+
+[detail] Объявление в поликлинике: «Анализ крови сдают утром, до еды. Воду пить можно. Результат будет готов на следующий день после 14:00».
+= A notice at the clinic: "Blood tests are done in the morning, before eating. Water may be drunk. The result will be ready the following day after 14:00."
+? Someone gives blood on Monday morning. When can he collect the result?
++ On Tuesday, from two in the afternoon.
+~ On the following day.
+- On Monday after two.
+x On Tuesday morning.
+! «На следующий день после 14:00» means the next day and not before two. Monday afternoon and Tuesday morning are both too early.
+
+[cause] Грипп в этом году пришёл раньше обычного. Школы закрыли не потому, что болело много детей, а потому, что заболела половина учителей.
+= The flu came earlier than usual this year. The schools were closed not because many children were ill but because half the teachers had fallen ill.
+? Why were the schools closed?
++ There were not enough healthy teachers to run them.
+~ Because of the flu.
+- Because too many children were ill.
+x Because the flu came late this year.
+! «Не потому, что болело много детей, а потому, что…» rejects the expected reason and gives the real one.

@@ -1,0 +1,83 @@
+@ Рисовать в сорок лет | личная история | Drawing at forty
+Меня зовут Игорь, мне сорок два года, и полгода назад я начал рисовать. Раньше мне казалось, что учиться рисовать нужно в детстве, а взрослому человеку уже поздно.
+Всё изменил случай. Дочке нужен был альбом для школы, и в магазине я зачем-то купил второй — себе. Первые рисунки были ужасные. Жена смеялась, но добрее, чем я ожидал.
+Теперь я рисую каждый вечер по полчаса. Телевизор мы стали смотреть гораздо меньше, и, как ни странно, я стал лучше спать. Рисую я по-прежнему плохо. Но мне уже не важно, что получается на бумаге. Мне хочется, чтобы эти полчаса были моими.
+Вчера дочка попросила: «Папа, нарисуй мне лошадь». Получилась собака. Мы повесили её на холодильник.
+= My name is Igor, I am forty-two, and half a year ago I began to draw. I used to think that one has to learn to draw in childhood and that for a grown man it is already too late.
+= Chance changed everything. My daughter needed a sketchbook for school, and in the shop for some reason I bought a second one, for myself. The first drawings were dreadful. My wife laughed, but more kindly than I had expected.
+= Now I draw for half an hour every evening. We have started watching far less television, and, strangely enough, I sleep better. I still draw badly. But it no longer matters to me what comes out on the paper. I want that half hour to be mine.
+= Yesterday my daughter asked: "Daddy, draw me a horse." It came out as a dog. We hung it on the refrigerator.
+* полгода — half a year; казаться — to seem; взрослый — grown-up; случай — chance; альбом — sketchbook; зачем-то — for some reason; рисунок — drawing; ужасный — dreadful; ожидать — to expect; как ни странно — strangely enough; по-прежнему — as before, still; получаться — to come out; бумага — paper; лошадь — horse; повесить — to hang; холодильник — refrigerator
+? [main] Why does Igor go on drawing?
++ For the sake of a half hour that belongs to him, whatever the result on paper. // «Не важно, что получается на бумаге. Мне хочется, чтобы эти полчаса были моими».
+~ Because he enjoys it. // True, but he says exactly what he values in it.
+- Because he has become good at it. // «Рисую я по-прежнему плохо».
+x Because his daughter needs drawings for school. // She needed a sketchbook; his drawing is for himself.
+^ Мне хочется, чтобы эти полчаса были моими
+? [cause] How did he come to start?
++ By accident: buying a sketchbook for his daughter, he took one for himself. // «Всё изменил случай».
+~ Because of a visit to a shop. // True, but the text says what happened there.
+- His wife gave him a sketchbook. // He bought it himself; his wife laughed at the results.
+x He had taken lessons as a child. // He thought childhood was the time to learn, and he had missed it.
+^ в магазине я зачем-то купил второй — себе
+? [tone] How did his wife react to the first drawings?
++ With laughter that was gentler than he had feared. // «Смеялась, но добрее, чем я ожидал».
+~ She found them funny. // True, but the comparison is the point.
+- She mocked him and told him to stop. // Her laughter was kind.
+x She admired them. // The drawings were «ужасные».
+^ Жена смеялась, но добрее, чем я ожидал
+? [detail] What unexpected effects does he mention?
++ The family watches less television, and he sleeps better. // Both are in one sentence.
+~ His evenings have changed. // True, but he names the changes.
+- He sleeps worse because he draws late. // «Стал лучше спать».
+x He has given up television entirely. // «Гораздо меньше» is not none at all.
+^ Телевизор мы стали смотреть гораздо меньше, и, как ни странно, я стал лучше спать
+? [infer] What does the last paragraph show?
++ His skill is still poor, and the family takes it with affection. // The horse came out as a dog and was hung up all the same.
+~ He has not learned to draw horses. // True, but the refrigerator shows how the family feels.
+- His daughter is disappointed in him. // The drawing is put on display.
+x He has become a good artist. // A horse came out as a dog.
+^ Получилась собака | Мы повесили её на холодильник
+
+@ Сын и компьютер | вопрос и ответы | A son and his computer
+Вопрос. Сыну пятнадцать лет. Летом он целый день сидит за компьютером. Что делать? Ольга
+Ответ первый. Заберите компьютер, и всё. Нас в детстве никто не спрашивал. Виктор
+Ответ второй. Запреты не помогут. Сначала узнайте, что именно он там делает. Мой сын, как оказалось, учился программировать. Нина
+Ответ третий. Подростку нужны свои деньги. Пусть найдёт работу на месяц: и занят будет, и компьютер себе купит получше. Павел
+Ольга: Спасибо всем. Виктор, простите, но так я уже пробовала — мы месяц не разговаривали. Спросила сына, как советовала Нина. Оказалось, он делает видео о нашем городе, и у него уже двести подписчиков. Теперь прошу его научить меня.
+= Question. My son is fifteen. In summer he sits at the computer all day long. What should I do? Olga
+= First answer. Take the computer away, and that is that. Nobody asked us when we were children. Viktor
+= Second answer. Bans will not help. First find out what exactly he is doing there. My son, as it turned out, was learning to program. Nina
+= Third answer. A teenager needs money of his own. Let him find a job for a month: he will be occupied, and he will buy himself a better computer too. Pavel
+= Olga: Thank you all. Viktor, forgive me, but I have already tried that: we did not speak for a month. I asked my son, as Nina advised. It turned out that he makes videos about our town, and he already has two hundred followers. Now I am asking him to teach me.
+* забрать — to take away; запрет — ban; именно — exactly; оказаться — to turn out; программировать — to program; подросток — teenager; пусть — let; занят — occupied, busy; получше — a bit better; пробовать — to try; советовать — to advise; видео — video; подписчик — follower; научить — to teach
+? [infer] Whose advice did Olga act on, and what came of it?
++ Nina's: she asked first and discovered that her son was creating something. // «Спросила сына, как советовала Нина. Оказалось, он делает видео».
+~ Nina's. // True, but the question also asks for the result.
+- Pavel's: her son found a job for a month. // Olga does not mention work at all.
+x Viktor's: she took the computer away and it helped. // She had tried that before, with a bad result.
+^ Спросила сына, как советовала Нина
+? [infer] What does Olga's reply to Viktor imply?
++ His method had already been tried and had cost her a month of silence with her son. // «Так я уже пробовала — мы месяц не разговаривали».
+~ She does not accept his advice. // True, but she says why.
+- She will try his method next. // She has tried it and rejects it.
+x She is offended by his tone. // «Простите» is polite; her point is practical.
+^ так я уже пробовала — мы месяц не разговаривали
+? [detail] What was the son doing at the computer?
++ Making videos about their town for an audience of his own. // «Делает видео о нашем городе, и у него уже двести подписчиков».
+~ Something creative. // True, but the text says what.
+- Learning to program. // That was Nina's son.
+x Playing games all day. // No games are mentioned.
+^ он делает видео о нашем городе
+? [main] How do the three answers differ?
++ One forbids, one says to find out first, one would redirect the boy to paid work. // Take the computer away; ask what he does; let him get a job.
+~ Each gives different advice. // True, but the question is how they differ.
+- All three recommend taking the computer away. // Only Viktor does.
+x All three say to leave the boy alone. // None says that.
+^ Заберите компьютер, и всё | Сначала узнайте, что именно он там делает | Пусть найдёт работу на месяц
+? [tone] What does Olga's last sentence show?
++ Her worry has turned into interest: she now wants to learn from her son. // «Теперь прошу его научить меня».
+~ She is no longer worried. // True, but she has gone further than calm.
+- She means to check and control his videos. // She asks to be taught, not to supervise.
+x She is still angry with him. // Nothing in her reply is angry.
+^ Теперь прошу его научить меня

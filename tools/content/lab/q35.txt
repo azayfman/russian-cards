@@ -1,0 +1,107 @@
+[num] Рейс должен был вылететь в 14:20, но его задержали на полтора часа. Регистрация заканчивается за сорок минут до вылета.
+= The flight was due to leave at 14:20, but it has been delayed by an hour and a half. Check-in closes forty minutes before departure.
+? Until what time can passengers now check in?
++ Until 15:10.
+~ Later than originally planned.
+- Until 13:40.
+x Until 15:50.
+! The new departure is 15:50; forty minutes earlier is 15:10. 13:40 belongs to the old timetable; 15:50 is the departure itself.
+
+[infer] В меню написано: «Обслуживание в счёт не включено». Официант был вежлив и всё приносил быстро. Мы оставили на столе десять процентов.
+= The menu says: "Service is not included in the bill." The waiter was polite and brought everything quickly. We left ten percent on the table.
+? Why did they leave money on the table?
++ As a tip: service was not charged, and the waiter had earned it.
+~ To thank the waiter.
+- Because the bill was ten percent too low.
+x Because they had no smaller change.
+! The menu's note and the praise for the waiter together explain the ten percent. It is not part of the bill.
+
+[cause] Мы выбрали поезд, хотя он идёт на шесть часов дольше самолёта. Дочка боится летать, а в купе она спит всю ночь.
+= We chose the train, although it takes six hours longer than the plane. Our daughter is afraid of flying, and in a compartment she sleeps all night.
+? Why did the family go by train?
++ Their daughter is afraid of flying and travels well by train.
+~ For their daughter's sake.
+- The train is faster.
+x The plane tickets were sold out.
+! «Хотя» admits that the train is slower; the second sentence gives the reason that outweighs it.
+
+[detail] Завтрак включён в стоимость номера и подаётся с 7 до 10 утра. Ужин можно заказать в ресторане отеля за отдельную плату.
+= Breakfast is included in the price of the room and is served from 7 to 10 in the morning. Supper can be ordered in the hotel restaurant for a separate charge.
+? Which meals does the room price cover?
++ Breakfast only.
+~ One meal a day.
+- Breakfast and supper.
+x No meals at all.
+! Breakfast is «включён»; supper is «за отдельную плату».
+
+[tone] Туроператор обещал «отель в двух шагах от моря». Шаги, видимо, были очень большие: до пляжа мы шли двадцать пять минут.
+= The tour operator promised "a hotel two steps from the sea". The steps must have been very large ones: it took us twenty-five minutes to walk to the beach.
+? What is the writer's tone?
++ Ironic: the promise is mocked by taking it literally.
+~ Disappointed.
+- Impressed by how near the sea was.
+x Matter-of-fact: a note of the walking time.
+! «Шаги, видимо, были очень большие» pretends to defend the promise in order to expose it.
+
+[seq] Сначала мы сдали багаж, потом прошли паспортный контроль и только в зале ожидания заметили, что рейс отменён.
+= First we checked in our luggage, then went through passport control, and only in the departure lounge did we notice that the flight was cancelled.
+? At what point did they learn the flight was cancelled?
++ After check-in and passport control, in the departure lounge.
+~ When it was too late to change anything easily.
+- At the check-in desk.
+x Before leaving home.
+! «Только в зале ожидания» places the discovery after both earlier steps.
+
+[vocab] Мы хотели перекусить перед экскурсией, но кафе было закрыто, и пришлось терпеть до обеда.
+= We wanted to have a bite before the excursion, but the café was closed, and we had to hold out until lunch.
+? What does «перекусить» mean here?
++ To have a quick snack.
+~ To eat something.
+- To have a full lunch.
+x To book a table.
+! «Перекусить» is a small, quick meal; it is set against «обед», the proper meal they had to wait for.
+
+[infer] Бабушка первый раз попробовала суши, вежливо всё съела и спросила: «Интересно. А когда принесут еду?»
+= Grandmother tried sushi for the first time, politely ate it all and asked: "Interesting. And when will they bring the food?"
+? What does her question reveal?
++ For her this was not a real meal, only something to try.
+~ She was still hungry.
+- She had not been given her portion.
+x She wants to order more sushi.
+! She ate everything, so she was served. «А когда принесут еду?» treats the sushi as something other than food.
+
+[main] Путешественники бывают двух типов. Одни планируют каждый час и видят всё, что есть в путеводителе. Другие не планируют ничего и видят то, чего в путеводителе нет. Довольны обычно и те и другие — пока не едут вместе.
+= Travellers come in two types. Some plan every hour and see everything that is in the guidebook. Others plan nothing and see what is not in the guidebook. Both are usually content, until they travel together.
+? What is the main point?
++ Both ways of travelling work on their own; the trouble starts when they are combined.
+~ People travel in different ways.
+- Planning every hour is the only way to see a place.
+x Travellers who plan nothing see nothing.
+! Each type is given its own reward, and the last clause supplies the twist.
+
+[purpose] Уважаемые пассажиры! Посадка на рейс 245 до Сочи будет проходить через выход № 7 вместо выхода № 3. Просим пройти к новому выходу.
+= Dear passengers! Boarding for flight 245 to Sochi will take place through gate 7 instead of gate 3. Please proceed to the new gate.
+? What is the announcement for?
++ To send passengers of one flight to a different gate.
+~ To give information about flight 245.
+- To announce that flight 245 is cancelled.
+x To announce a new flight to Sochi.
+! «Через выход № 7 вместо выхода № 3» is a change of gate. The flight itself is unchanged.
+
+[ref] Официант принёс суп и рыбу. Она была холодная, и мы попросили её подогреть.
+= The waiter brought the soup and the fish. It was cold, and we asked for it to be warmed up.
+? What was cold?
++ The fish.
+~ One of the two dishes.
+- The soup.
+x Both dishes.
+! «Она… холодная» is feminine and can refer only to «рыба»; «суп» is masculine.
+
+[infer] На таможне у туриста нашли три килограмма сыра. «Это подарки, — объяснил он. — У меня очень большая семья». Таможенник улыбнулся, но сыр забрал.
+= At customs three kilograms of cheese were found on a tourist. "They are presents," he explained. "I have a very large family." The customs officer smiled, but took the cheese.
+? How did the customs officer react?
++ He was amused by the excuse and applied the rule all the same.
+~ He did not accept the explanation.
+- He let the tourist through with the cheese.
+x He fined the tourist heavily.
+! «Улыбнулся, но сыр забрал»: the smile is for the excuse, the «но» for the rule. No fine is mentioned.

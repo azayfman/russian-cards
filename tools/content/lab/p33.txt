@@ -1,0 +1,85 @@
+@ Сумка на остановке | городские новости | A bag at the bus stop
+Вчера днём центр города на два часа остался без транспорта. Причиной стала спортивная сумка, которую кто-то оставил на остановке у вокзала.
+Сумку заметила пенсионерка, ожидавшая автобус. Она не стала её трогать и позвонила в полицию. Через десять минут площадь закрыли, а пассажиров вокзала вывели через запасной выход.
+Специалисты установили, что в сумке были только спортивная форма и кроссовки. Хозяин нашёлся сам: студент забыл её, потому что опаздывал на поезд.
+В социальных сетях многие возмущаются: из-за чужой забывчивости тысячи людей опоздали на работу. В полиции отвечают спокойно. «Нам лучше сто раз приехать зря, чем один раз не приехать, — сказал представитель управления. — Женщина всё сделала правильно. Штрафовать студента мы не будем, но поезд он, кажется, всё-таки пропустил».
+= Yesterday afternoon the city centre was left without transport for two hours. The cause was a sports bag that someone had left at the stop by the railway station.
+= The bag was noticed by a pensioner who was waiting for a bus. She did not touch it and telephoned the police. Ten minutes later the square was closed, and the passengers in the station were led out through the emergency exit.
+= Specialists established that the bag contained only sports kit and trainers. The owner turned up of his own accord: a student had forgotten it because he was late for a train.
+= On social media many are indignant: because of someone's forgetfulness thousands of people were late for work. The police answer calmly. "Better for us to come a hundred times for nothing than to fail to come once," said a spokesman for the department. "The woman did everything right. We are not going to fine the student, but he seems to have missed his train all the same."
+* остановка — stop; вокзал — railway station; пенсионерка — (female) pensioner; ожидавшая — who was waiting; трогать — to touch; площадь — square; запасной выход — emergency exit; специалист — specialist; установить — to establish; спортивная форма — sports kit; кроссовки — trainers; хозяин — owner; найтись — to turn up; возмущаться — to be indignant; забывчивость — forgetfulness; зря — for nothing; представитель — spokesman; управление — department; штрафовать — to fine; пропустить — to miss
+? [main] What is the report about?
++ A false alarm that stopped the city centre, and the police's defence of the response. // The harmless bag, the public anger, and «лучше сто раз приехать зря».
+~ An unattended bag that turned out to be harmless. // True, but the report gives equal space to the argument about the reaction.
+- A bomb found at the railway station. // The bag held sports kit.
+x A student fined for causing panic. // The police say they will not fine him.
+^ в сумке были только спортивная форма и кроссовки | Нам лучше сто раз приехать зря, чем один раз не приехать
+? [infer] How do the police regard the pensioner's call?
++ As exactly what people should do, even though nothing dangerous was found. // «Женщина всё сделала правильно».
+~ With approval. // True, but the point is that they approve in spite of the false alarm.
+- As an overreaction that wasted their time. // That is the view of some people online, not of the police.
+x As a prank. // She is praised.
+^ Женщина всё сделала правильно
+? [tone] What is the tone of the spokesman's last remark about the train?
++ Mild humour: missing the train is punishment enough. // «Штрафовать… не будем, но поезд он, кажется, всё-таки пропустил».
+~ Lenient. // True, but the leniency is expressed as a joke.
+- Angry: the student will be prosecuted. // No fine is to be imposed.
+x Sorry for the student and apologetic. // The police apologise for nothing.
+^ но поезд он, кажется, всё-таки пропустил
+? [cause] Why are people angry on social media?
++ One person's forgetfulness made thousands late for work. // «Из-за чужой забывчивости тысячи людей опоздали на работу».
+~ Because of the disruption. // True, but they name whom they blame.
+- Because the police arrived too late. // The square was closed within ten minutes.
+x Because the pensioner touched the bag. // She did not touch it.
+^ из-за чужой забывчивости тысячи людей опоздали на работу
+? [seq] What happened within ten minutes of the call?
++ The square was closed and the station's passengers were led out by the emergency exit. // «Через десять минут…»
+~ The police took safety measures. // True, but the text says which.
+- The bag was opened and found harmless. // That was established later by specialists.
+x The owner came back for his bag. // He turned up afterwards.
+^ Через десять минут площадь закрыли, а пассажиров вокзала вывели через запасной выход
+
+@ Человек, который слушает | интервью | The man who listens
+Майор полиции Олег Рябов двенадцать лет ведёт переговоры с людьми, которые захватили заложников или угрожают убить себя. Мы спросили его, чему он научился.
+— Самое трудное — молчать. Всем кажется, что переговорщик должен говорить красиво. На самом деле я говорю мало. Человеку, который взял в руки оружие, давно никто не давал закончить фразу.
+— Вы когда-нибудь обманываете?
+— Нет. Не потому, что это плохо, а потому, что это не работает. Если я пообещал воду, вода должна быть через пять минут. Если я не могу чего-то обещать, я так и говорю. Доверие — единственное, что у меня есть.
+— А время?
+— Время на моей стороне. Через шесть часов любой человек устаёт, хочет есть и спать. Злость проходит. Поэтому, когда начальство требует «закончить быстрее», я прошу только одного — ещё час.
+= Police Major Oleg Ryabov has for twelve years conducted negotiations with people who have taken hostages or are threatening to kill themselves. We asked him what he has learned.
+= "The hardest thing is to keep silent. Everyone thinks a negotiator must speak beautifully. In fact I say little. A person who has picked up a weapon has not been allowed to finish a sentence by anyone for a long time."
+= "Do you ever deceive them?"
+= "No. Not because it is wrong, but because it does not work. If I have promised water, the water must be there in five minutes. If I cannot promise something, I say exactly that. Trust is the only thing I have."
+= "And time?"
+= "Time is on my side. After six hours anyone gets tired, wants to eat and sleep. The anger passes. So when my superiors demand that I 'finish faster', I ask for only one thing: another hour."
+* майор — major; вести переговоры — to conduct negotiations; захватить — to take, seize; заложник — hostage; угрожать — to threaten; переговорщик — negotiator; на самом деле — in fact; оружие — weapon; фраза — sentence; обманывать — to deceive; доверие — trust; единственный — the only; сторона — side; уставать — to get tired; злость — anger; начальство — superiors, bosses
+? [main] What is Ryabov's method, in essence?
++ To listen, keep his word and let time wear the anger down. // Silence, no deception, «время на моей стороне».
+~ To be patient and honest. // True, but it leaves out the listening he puts first.
+- To persuade by speaking beautifully. // That is the popular idea he rejects.
+x To end every incident as fast as possible. // He asks his superiors for more time.
+^ Самое трудное — молчать | Доверие — единственное, что у меня есть | Время на моей стороне
+? [cause] Why does he not lie to the people he negotiates with?
++ A broken promise would destroy the trust his whole work rests on. // «Не потому, что это плохо, а потому, что это не работает».
+~ Because lying does not work. // True, but he explains why: trust is all he has.
+- Because he considers lying immoral. // He sets the moral reason aside explicitly.
+x Because his superiors forbid it. // His superiors appear only as people who want speed.
+^ Не потому, что это плохо, а потому, что это не работает
+? [infer] What does he mean by «давно никто не давал закончить фразу»?
++ Such a person has gone unheard for a long time, so being listened to matters more than any argument. // It explains why he speaks little.
+~ Such people are often interrupted. // True, but the remark explains his silence.
+- Armed people speak too slowly. // The point is that others did not let them speak.
+x He himself interrupts them to save time. // He does the opposite.
+^ На самом деле я говорю мало
+? [infer] Why does he ask for «ещё час» when told to hurry?
++ Each extra hour tires the person and cools the anger, which makes a peaceful end likelier. // «Через шесть часов любой человек устаёт… Злость проходит».
+~ Because he needs more time. // True, but the text says what the time does.
+- Because he himself is tired. // It is the other person's tiredness he counts on.
+x Because the superiors work in one-hour shifts. // Nothing of the kind is said.
+^ Через шесть часов любой человек устаёт, хочет есть и спать
+? [detail] What example does he give of keeping a promise?
++ If he has promised water, it must arrive within five minutes. // His own example.
+~ He delivers what he promises quickly. // True, but the example is specific.
+- He promises to let the person go free. // He says he does not promise what he cannot give.
+x He promises a plane within six hours. // Six hours is when people tire.
+^ Если я пообещал воду, вода должна быть через пять минут

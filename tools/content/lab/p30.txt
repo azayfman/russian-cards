@@ -1,0 +1,83 @@
+@ Памятка перед операцией | памятка | Instructions before an operation
+Ваша операция назначена на среду, 9:00.
+Во вторник поужинайте не позже 19:00, ужин должен быть лёгким. После полуночи нельзя ни есть, ни пить, даже воду. Если вы постоянно принимаете лекарства от давления, примите их утром как обычно и запейте одним глотком воды — это единственное исключение.
+В среду приезжайте к 7:30. Возьмите с собой паспорт и результаты анализов. Украшения и часы оставьте дома.
+После операции вы проведёте в больнице одну ночь. Домой вас должен забрать взрослый родственник или друг: садиться за руль нельзя целые сутки.
+Если накануне у вас поднялась температура или начался кашель, позвоните нам: операцию, возможно, придётся перенести.
+= Your operation is scheduled for Wednesday at 9:00.
+= On Tuesday have supper no later than 19:00; the supper should be light. After midnight you may neither eat nor drink, not even water. If you regularly take blood-pressure medicine, take it in the morning as usual with one sip of water: this is the only exception.
+= On Wednesday arrive by 7:30. Bring your passport and your test results with you. Leave jewellery and watches at home.
+= After the operation you will spend one night in hospital. An adult relative or friend must collect you: you may not drive for a full twenty-four hours.
+= If on the day before you develop a temperature or a cough, call us: the operation may have to be postponed.
+* назначена — scheduled; поужинать — to have supper; лёгкий — light; полночь — midnight; постоянно — regularly; давление — blood pressure; запить — to wash down; глоток — sip; исключение — exception; украшение — jewellery; забрать — to collect; взрослый — adult; садиться за руль — to get behind the wheel; сутки — twenty-four hours; накануне — the day before; возможно — possibly; перенести — to postpone
+? [infer] A patient takes blood-pressure tablets every day. What may he swallow on Wednesday morning?
++ His usual tablets with a single sip of water, and nothing else. // «Это единственное исключение».
+~ His usual tablets. // True, but the leaflet also limits the water.
+- His tablets with a glass of water and a light breakfast. // After midnight there is no food and no water beyond the one sip.
+x Nothing at all, not even the tablets. // The tablets are the stated exception.
+^ примите их утром как обычно и запейте одним глотком воды — это единственное исключение
+? [infer] On which day can the patient expect to go home?
++ On Thursday. // The operation is on Wednesday, followed by one night in hospital.
+~ The day after the operation. // True, but the day can be named.
+- On Wednesday evening. // One night in hospital is required.
+x On Friday. // Only one night is mentioned.
+^ Ваша операция назначена на среду | После операции вы проведёте в больнице одну ночь
+? [cause] Why must someone else take the patient home?
++ The patient is forbidden to drive for twenty-four hours. // Given after the colon.
+~ For safety. // True, but the leaflet gives the specific rule.
+- The hospital has no car park. // Parking is not mentioned.
+x The patient will be unable to walk. // Only driving is forbidden.
+^ садиться за руль нельзя целые сутки
+? [seq] How long before the operation should the patient arrive?
++ An hour and a half. // Arrival by 7:30, operation at 9:00.
+~ Well in advance. // True, but the times are given.
+- Half an hour. // That would be 8:30.
+x The evening before. // The patient comes on Wednesday morning.
+^ В среду приезжайте к 7:30
+? [infer] What should a patient do who starts coughing on Tuesday?
++ Phone the hospital, since the operation may be put off. // «Позвоните нам: операцию, возможно, придётся перенести».
+~ Let the hospital know. // True, but the leaflet says why.
+- Come as planned and tell the surgeon on Wednesday. // The call must be made the day before.
+x Take cough medicine after midnight. // Nothing may be taken after midnight except blood-pressure tablets.
+^ Если накануне у вас поднялась температура или начался кашель, позвоните нам
+
+@ Другое слово | личная история | Another word
+Я курил двадцать лет и бросал шесть раз. Каждый раз меня хватало на месяц.
+В прошлом году врач измерил мне давление, посмотрел анализы и сказал: «Бросать курить вам не надо». Я удивился. «Бросают те, кто хочет вернуться, — объяснил он. — А вы просто больше не курите. С сегодняшнего дня вы некурящий человек, которому иногда хочется сигарету. Это пройдёт».
+Не знаю, почему это помогло. Может быть, потому, что он не пугал меня болезнями: о них я знал и сам. Он просто дал мне другое слово.
+Прошёл год. Сигарету мне по-прежнему иногда хочется, обычно после кофе. Но некурящим людям тоже иногда чего-то хочется. Они просто этого не делают.
+= I smoked for twenty years and gave up six times. Each time I lasted a month.
+= Last year a doctor took my blood pressure, looked at my tests and said: "You do not need to give up smoking." I was surprised. "Those who give up are people who want to go back," he explained. "You simply do not smoke any more. From today you are a non-smoker who sometimes feels like a cigarette. It will pass."
+= I do not know why this helped. Perhaps because he did not frighten me with illnesses: I knew about those myself. He simply gave me another word.
+= A year has passed. I still sometimes feel like a cigarette, usually after coffee. But non-smokers too sometimes feel like something. They simply do not do it.
+* бросать — to give up; хватать — to be enough, to last; измерить — to measure; анализ — test; удивиться — to be surprised; объяснить — to explain; некурящий — non-smoker; сигарета — cigarette; пройти — to pass; пугать — to frighten; по-прежнему — still, as before
+? [main] What, in the narrator's view, finally worked?
++ Being told to see himself as a non-smoker instead of a smoker who is abstaining. // «Он просто дал мне другое слово».
+~ His doctor's advice. // True, but the story says what was special about it.
+- Being frightened by the list of illnesses. // The doctor did not do that.
+x A new medicine. // No medicine is mentioned.
+^ Он просто дал мне другое слово
+? [vocab] What does «меня хватало на месяц» mean?
++ He held out for a month each time and then started again. // Six attempts, each lasting a month.
+~ He did not last long. // True, but the phrase gives the length.
+- He smoked one packet a month. // The phrase is about his endurance, not about quantity.
+x He needed a month to prepare for each attempt. // The month is how long each attempt lasted.
+^ бросал шесть раз
+? [infer] Why did the doctor say «бросать курить вам не надо»?
++ To change the way the patient described himself, not to permit smoking. // He goes on: «вы просто больше не курите».
+~ To surprise him and make him listen. // True as an effect, but the purpose was the new description.
+- Because the tests showed smoking had not harmed him. // The doctor still wants him not to smoke.
+x Because giving up is too dangerous after twenty years. // Nothing of the kind is said.
+^ А вы просто больше не курите
+? [infer] What is the point of the last two sentences?
++ Wanting a cigarette no longer threatens him: a wish need not be acted on. // «Они просто этого не делают».
+~ He still has cravings. // True, but the point is that they have lost their power.
+- He expects to start smoking again soon. // He places himself among those who «этого не делают».
+x Non-smokers secretly smoke too. // They want things and do not do them.
+^ Но некурящим людям тоже иногда чего-то хочется
+? [detail] What did the doctor not do, which the narrator thinks mattered?
++ He did not try to scare him with diseases. // «Он не пугал меня болезнями: о них я знал и сам».
+~ He did not lecture him. // True, but the text names what he left out.
+- He did not examine him. // He took his blood pressure and looked at the tests.
+x He did not speak to him at all. // The doctor's words are the centre of the story.
+^ он не пугал меня болезнями

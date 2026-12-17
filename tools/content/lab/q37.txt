@@ -1,0 +1,107 @@
+[num] Поезд должен был прийти без четверти восемь, но опоздал на полчаса.
+= The train was due to arrive at a quarter to eight but was half an hour late.
+? When did the train arrive?
++ At a quarter past eight.
+~ After eight o'clock.
+- At a quarter to eight.
+x At a quarter to nine.
+! «Без четверти восемь» is 7:45; half an hour later is 8:15. A quarter to nine would be a full hour's delay.
+
+[num] Спасатели работали трое суток без отдыха. Из-под снега достали пятерых туристов; ещё двоих продолжают искать.
+= The rescuers worked for three days and nights without rest. Five tourists were brought out from under the snow; two more are still being searched for.
+? How many tourists were caught by the avalanche?
++ Seven.
+~ More than five.
+- Five.
+x Three.
+! Five were brought out and «ещё двоих» are being sought: seven in all. Three is the number of days.
+
+[detail] По предварительным данным, ураган повредил около двухсот домов. Без электричества остаются шесть населённых пунктов. Погибших нет.
+= According to preliminary figures, the hurricane damaged about two hundred houses. Six settlements remain without electricity. No one was killed.
+? What is still without electricity?
++ Six settlements.
+~ Part of the affected area.
+- About two hundred houses.
+x The whole region.
+! Two hundred is the number of damaged houses; the power cut is counted in settlements, six of them.
+
+[cause] Паводок в этом году был сильнее обычного не из-за дождей: их почти не было. Просто зимой выпало много снега, а весна пришла резко.
+= The spring flood this year was heavier than usual not because of rain: there was hardly any. It was simply that much snow fell in winter, and spring came abruptly.
+? What made the flood heavier than usual?
++ A great deal of winter snow melting all at once.
+~ The way spring arrived.
+- Heavy spring rains.
+x A broken dam.
+! Rain is ruled out twice over. «Много снега» and «весна пришла резко» together give the cause.
+
+[infer] Синоптики предупреждали о метели ещё накануне. Тем не менее утром на трассе стояли сотни машин: водители решили, что успеют проскочить.
+= The forecasters had warned of the blizzard the day before. Nevertheless, in the morning hundreds of cars were standing on the highway: the drivers had decided they would manage to slip through.
+? Why were hundreds of cars stuck?
++ The drivers knew of the warning and gambled on getting through before the blizzard.
+~ The drivers did not act on the warning.
+- Nobody had warned the drivers.
+x The highway had been closed the day before.
+! «Тем не менее» sets their decision against the warning, and «решили, что успеют проскочить» names the gamble.
+
+[seq] Толчок произошёл в половине третьего ночи. Через двадцать минут спасатели уже были в городе, а к утру поставили палатки для тех, кто остался без крова.
+= The tremor occurred at half past two in the night. Twenty minutes later the rescuers were already in the town, and by morning they had put up tents for those left homeless.
+? When did the rescuers reach the town?
++ At ten to three in the night.
+~ Soon after the tremor.
+- At half past two.
+x In the morning.
+! «Половина третьего» is 2:30; twenty minutes later is 2:50. The morning is when the tents were ready.
+
+[tone] Мэр сказал, что последствия ливня «будут ликвидированы в ближайшие часы». Это было в понедельник. Сегодня четверг, и я всё ещё хожу на работу в резиновых сапогах.
+= The mayor said that the consequences of the downpour "will be cleared up within the next few hours". That was on Monday. Today is Thursday, and I am still going to work in rubber boots.
+? What is the writer's tone?
++ Sarcastic: the mayor's "hours" have become days.
+~ Annoyed.
+- Grateful for the quick clean-up.
+x Worried about the next downpour.
+! The plain facts, Monday then Thursday and the boots, are laid beside the quotation and left to speak.
+
+[vocab] Сотни людей остались без крова, и их разместили в школах и спортивных залах.
+= Hundreds of people were left without shelter, and they were housed in schools and sports halls.
+? What does «остались без крова» mean?
++ They lost their homes.
+~ They had nowhere to spend the night.
+- They lost their relatives.
+x They were left without food.
+! «Кров» is a roof over one's head. That is why the next clause finds them somewhere to stay.
+
+[main] После каждого наводнения говорят одно и то же: дома нельзя было строить так близко к реке. Потом вода уходит, и на том же месте строят новые.
+= After every flood the same thing is said: the houses should not have been built so close to the river. Then the water goes down, and new ones are built on the same spot.
+? What is the main point?
++ The lesson is admitted every time and ignored every time.
+~ People keep building too close to the river.
+- Houses near rivers are now forbidden.
+x Floods no longer do any damage.
+! «Одно и то же» and «на том же месте» show a cycle: the words repeat, and so does the mistake.
+
+[infer] Нас было четверо в машине, когда сошла лавина. Откопали нас через шесть часов. С тех пор мы каждый год собираемся в этот день — все четверо.
+= There were four of us in the car when the avalanche came down. They dug us out six hours later. Since then we have met every year on that day: all four of us.
+? What do the last words tell us?
++ Every one of the four survived.
+~ The four have stayed in touch.
+- Only some of the four survived.
+x The four meet once a month.
+! «Все четверо» repeats the number from the first sentence: nobody was lost. The meetings are yearly.
+
+[detail] Внимание! В связи со штормовым предупреждением занятия в школах 15 ноября отменяются. Детские сады работают в обычном режиме. Просим без необходимости не выходить на улицу.
+= Attention! In connection with the storm warning, school classes on 15 November are cancelled. Kindergartens are working as usual. Please do not go outside unless necessary.
+? What does the notice say about kindergartens?
++ They are open as on any other day.
+~ They are not affected by the cancellation.
+- They are closed, like the schools.
+x They open two hours later.
+! «В обычном режиме» means business as usual. Only school classes are cancelled.
+
+[cause] Электроснабжение восстановили только на третьи сутки. Ремонтники объясняют: линию можно было починить и за день, но к ней нельзя было подъехать из-за упавших деревьев.
+= The power supply was restored only on the third day. The repair crews explain: the line could have been mended in a day, but it could not be reached because of fallen trees.
+? Why did the repair take so long?
++ Fallen trees kept the crews from reaching the line.
+~ The crews could not get to work at once.
+- The line was too badly damaged to mend in a day.
+x The crews had no equipment.
+! «Можно было починить и за день, но…» says the repair itself was short; the access was the obstacle.

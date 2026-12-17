@@ -1,0 +1,107 @@
+[cause] Лес загорелся не из-за жары, как сначала думали, а из-за костра, который оставили туристы. Жара только помогла огню: за час сгорело несколько гектаров.
+= The forest caught fire not because of the heat, as was first thought, but because of a campfire left by tourists. The heat only helped the fire: several hectares burned in an hour.
+? What started the fire?
++ A campfire that tourists had left burning.
+~ Human carelessness.
+- The hot weather.
+x Lightning.
+! «Не из-за жары… а из-за костра» corrects the first guess. The heat «только помогла»: it spread the fire but did not start it.
+
+[num] В январе было двадцать пять градусов мороза, а в феврале на десять градусов теплее. Зато в феврале выпало столько снега, сколько не было за всю зиму.
+= In January there were twenty-five degrees of frost, and in February it was ten degrees warmer. On the other hand, in February as much snow fell as there had not been all winter.
+? What was the temperature in February?
++ About fifteen degrees below zero.
+~ Still below freezing.
+- Thirty-five degrees below zero.
+x Ten degrees above zero.
+! Ten degrees warmer than minus twenty-five is minus fifteen. Minus thirty-five subtracts where it should add; «на десять градусов теплее» is a difference, not the temperature.
+
+[tone] Прогноз обещал солнце, и мы не взяли зонты. Домой мы вернулись мокрые. Папа сказал, что синоптики ошибаются всего один раз, но каждый день.
+= The forecast promised sun, and we did not take umbrellas. We came home soaked. Dad said that forecasters are wrong only once, but every day.
+? What does the father's remark express?
++ A joke at the forecasters' expense: they are wrong all the time.
+~ Annoyance at the wrong forecast.
+- Praise: they make only one mistake.
+x Surprise that it rained.
+! «Всего один раз» sounds like praise until «но каждый день» turns it over. He is annoyed, but he says it as a joke.
+
+[detail] Благодаря дождям пожар потушили за два дня. Никто не погиб, но три дома сгорели, и их жители пока живут у родственников в соседнем селе.
+= Thanks to the rains the fire was put out in two days. No one died, but three houses burned down, and their occupants are living for the time being with relatives in the neighbouring village.
+? Where are the people whose houses burned?
++ Staying with relatives in the next village, for now.
+~ Away from their own homes.
+- In a school in the town.
+x In hospital.
+! «Пока живут у родственников в соседнем селе». No school is mentioned, and no one was hurt.
+
+[seq] Гроза началась внезапно. Сначала стало темно, как вечером, потом подул сильный ветер, и только после этого пошёл дождь. Молнию мы увидели уже из окна.
+= The thunderstorm began suddenly. First it grew dark as in the evening, then a strong wind got up, and only after that did the rain start. We saw the lightning from the window, once we were indoors.
+? In what order did things happen?
++ Darkness, then wind, then rain; the lightning came when they were already inside.
+~ It grew dark before the rain began.
+- Rain, then wind, then darkness.
+x The lightning came first and the darkness last.
+! «Сначала… потом… и только после этого» fixes the order, and «уже из окна» places the lightning last.
+
+[main] Большинство стихийных бедствий нельзя остановить. Но к ним можно подготовиться: знать, куда идти, что взять с собой и кому звонить. Те, кто готов, страдают гораздо меньше.
+= Most natural disasters cannot be stopped. But one can prepare for them: know where to go, what to take along and whom to call. Those who are ready suffer far less.
+? What is the main idea?
++ Disasters cannot be prevented, but preparation greatly reduces the harm.
+~ People should prepare for disasters.
+- Most disasters can be stopped if people are ready.
+x Nothing can be done about natural disasters.
+! The first sentence denies prevention; «но» introduces what can be done; the last sentence gives the reason to do it.
+
+[vocab] После наводнения в посёлке не хватало чистой воды. Воду привозили на машинах, и каждой семье давали по десять литров в день. Этого хватало только на еду и питьё.
+= After the flood the settlement was short of clean water. Water was brought in by truck, and each family was given ten litres a day. That was enough only for cooking and drinking.
+? What does «не хватало чистой воды» mean?
++ There was some clean water, but less than was needed.
+~ Clean water was a problem.
+- There was no clean water at all.
+x There was more clean water than needed.
+! «Не хватало» means «was not enough». Ten litres a day did arrive, so «none at all» is too strong.
+
+[infer] Бабушка смотрит на небо и говорит: «Птицы летают низко — будет дождь». Дедушка смотрит в телефон и говорит: «Дождя не будет». Через час бабушка спокойно снимает бельё с верёвки, а дедушка бежит за зонтом.
+= Grandmother looks at the sky and says: "The birds are flying low; it will rain." Grandfather looks at his phone and says: "There will be no rain." An hour later Grandmother is calmly taking the washing off the line, and Grandfather is running for an umbrella.
+? What happened an hour later?
++ It rained, as Grandmother's old sign had said and the phone had denied.
+~ Grandmother turned out to be right.
+- The phone's forecast proved correct.
+x Neither of them was right: it snowed.
+! Washing taken in and a run for an umbrella mean rain. Her calm against his running shows who had expected it.
+
+[ref] Землетрясение произошло ночью. Оно было несильным, но в старой школе появились трещины, и её закрыли. Детей пока возят в соседний город.
+= The earthquake happened in the night. It was not strong, but cracks appeared in the old school, and it was closed. For the time being the children are being taken to the neighbouring town.
+? What was closed?
++ The old school, because cracks had appeared in it.
+~ A building damaged by the earthquake.
+- The road to the neighbouring town.
+x The whole town.
+! «Её» is feminine and points back to «школе». The road is in use: the children travel along it.
+
+[purpose] Внимание! Из-за сильной жары в лесах области запрещено разводить костры. Штраф — пять тысяч рублей. Если вы увидели дым, звоните по номеру 112.
+= Attention! Because of the intense heat it is forbidden to light campfires in the region's forests. The fine is five thousand roubles. If you see smoke, call 112.
+? What is the notice for?
++ To prevent forest fires, by banning campfires and asking people to report smoke.
+~ To warn about the danger of fire.
+- To announce that the forests are closed to visitors.
+x To raise money through fines.
+! The ban concerns campfires, not entry to the forest. The fine backs the ban, and the phone number adds a second request.
+
+[tone] Лето в этом году было такое, что о нём лучше не вспоминать: в июне холод, в июле дождь, а в августе, когда наконец пришла жара, у меня закончился отпуск.
+= This year's summer was such that it is better not to recall it: cold in June, rain in July, and in August, when the heat finally came, my holiday ended.
+? What is the speaker's tone?
++ A wry complaint: everything came at the wrong time.
+~ Dissatisfied.
+- Delighted with the August heat.
+x A neutral weather report.
+! «Лучше не вспоминать» sets the tone, and the punchline about August turns the complaint into a rueful joke.
+
+[infer] Засуха продолжается третий месяц. Фермеры говорят, что урожай пшеницы будет в два раза меньше обычного, и цены на хлеб, скорее всего, вырастут уже осенью.
+= The drought has gone on for a third month. Farmers say the wheat harvest will be half the usual size, and bread prices will most probably rise as early as the autumn.
+? What is expected to happen?
++ Bread will probably get dearer in the autumn, because far less wheat will be harvested.
+~ The drought will make itself felt in food prices.
+- Bread prices have already doubled.
+x The wheat harvest will be twice the usual size.
+! «В два раза меньше» is half, not double, and it refers to the harvest. The price rise is a forecast: «скорее всего, вырастут».

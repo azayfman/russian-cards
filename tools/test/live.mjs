@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const URL0 = process.argv[2] || 'https://xmonotonous.github.io/russian-cards/';
+const URL0 = process.argv[2] || 'https://azayfman.github.io/russian-cards/';
 const here = dirname(fileURLToPath(import.meta.url)), prof = join(here, 'edgeprof-' + Date.now());
 const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
 if (!exe) { console.log('no Chromium browser found'); process.exit(2); }
