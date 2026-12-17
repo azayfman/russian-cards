@@ -1,0 +1,35 @@
+// Open the live site in a headless Edge with an empty profile, wait for the service worker, then go offline and reload.
+//   node tools/test/live.mjs [url]
+// Needs Edge or Chrome installed. Uses a throw-away profile folder beside this file and removes it afterwards.
+import { spawn } from 'node:child_process';
+import { existsSync, mkdirSync, rmSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const URL0 = process.argv[2] || 'https://xmonotonous.github.io/russian-cards/';
+const here = dirname(fileURLToPath(import.meta.url)), prof = join(here, 'edgeprof-' + Date.now());
+const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
+if (!exe) { console.log('no Chromium browser found'); process.exit(2); }
+mkdirSync(prof, { recursive: true });
+const port = 9300 + Math.floor(Math.random() * 400);
+const child = spawn(exe, ['--headless=new', '--remote-debugging-port=' + port, '--user-data-dir=' + prof, '--no-first-run', '--no-default-browser-check', '--mute-audio', '--window-size=430,932', 'about:blank'], { stdio: 'ignore' });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let ws, id = 0; const pending = new Map();
+async function connect() {
+  for (let i = 0; i < 40; i++) { try { const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); const page = list.find(t => t.type === 'page'); if (page) { ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; }); ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } }; return; } } catch (e) { } await sleep(250); }
+  throw new Error('could not reach the browser');
+}
+const send = (method, params = {}) => new Promise(res => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
+const evalJs = async (expr) => { const r = await send('Runtime.evaluate', { expression: `(async () => { ${expr} })()`, awaitPromise: true, returnByValue: true }); if (r.result && r.result.exceptionDetails) return 'EXC ' + JSON.stringify(r.result.exceptionDetails.exception && r.result.exceptionDetails.exception.description || r.result.exceptionDetails.text); return r.result && r.result.result ? r.result.result.value : r; };
+try {
+  await connect(); await send('Page.enable'); await send('Network.enable'); await send('Runtime.enable');
+  await send('Page.navigate', { url: URL0 }); await sleep(5000);
+  console.log('online:', JSON.stringify(await evalJs(`for (let i = 0; i < 40 && document.querySelector('#v-home .boot'); i++) await new Promise(r => setTimeout(r, 500)); return { booted: !document.querySelector('#v-home .boot'), starts: document.querySelectorAll('#v-home [data-act=start]').length, welcome: !document.querySelector('#modal').hidden, title: document.title };`)));
+  console.log('service worker:', JSON.stringify(await evalJs(`if (!('serviceWorker' in navigator)) return 'unsupported'; const reg = await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 40000))]); if (!reg) return 'not ready after 40 s'; for (let i = 0; i < 40 && !navigator.serviceWorker.controller; i++) await new Promise(r => setTimeout(r, 500)); const keys = await caches.keys(); const sizes = {}; for (const k of keys) sizes[k] = (await (await caches.open(k)).keys()).length; return { scope: reg.scope, state: reg.active && reg.active.state, controller: !!navigator.serviceWorker.controller, caches: sizes };`)));
+  await sleep(3000);
+  await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
+  await send('Page.reload', { ignoreCache: false }); await sleep(5000);
+  console.log('offline reload:', JSON.stringify(await evalJs(`for (let i = 0; i < 30 && document.querySelector('#v-home .boot'); i++) await new Promise(r => setTimeout(r, 500)); const img = await fetch('themes/stanczyk/thumb.webp').then(r => r.status).catch(e => 'ERR'); const ver = await fetch('__ver').then(r => r.text()).catch(e => 'ERR'); return { booted: !document.querySelector('#v-home .boot'), starts: document.querySelectorAll('#v-home [data-act=start]').length, onLine: navigator.onLine, thumb: img, ver, appVer: window.__VER, home: document.querySelector('#v-home').innerText.slice(0, 60).replace(/\\n/g, ' | ') };`)));
+} catch (e) { console.log('FAILED', e.message); }
+finally { try { ws && ws.close(); } catch (e) { } try { child.kill(); } catch (e) { } await sleep(800); try { rmSync(prof, { recursive: true, force: true }); } catch (e) { } }
+process.exit(0);
