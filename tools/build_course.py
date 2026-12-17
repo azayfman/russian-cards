@@ -109,6 +109,12 @@ def stress_fill(ru):
         fills.append((tok, res)); return res
     return re.sub(r'[а-яёА-ЯЁ́]+', fix, ru)
 
+# English that the table layout mangled: one "don't (doesn't) have" cell served six pronouns
+EN_FIX = {
+ (18, key('У меня́ нет (+ Gen.)')): "I don't have", (18, key('У нас нет (+ Gen.)')): "we don't have",
+ (18, key('У него́ нет (+ Gen.)')): "he doesn't have", (18, key('У неё нет (+ Gen.)')): "she doesn't have",
+ (18, key('У них нет (+ Gen.)')): "they don't have", (18, key('У тебя́ (вас) нет (+ Gen.)')): "you don't have",
+}
 def finish(ru):
     ru = re.sub(r'^[-–]\s+', '', ru)                 # dialogue dashes
     for a, b in RU_SUB: ru = ru.replace(a, b)
@@ -144,7 +150,9 @@ for n in sorted(raw, key=int):
     for e in extra:                      # a word listed twice in the same 'come across' table
         if key(e['ru']) in seen: continue
         seen.add(key(e['ru'])); ex2.append(e)
-    for e in core + ex2: e['ru'] = finish(e['ru'])
+    for e in core + ex2:
+        e['ru'] = finish(e['ru'])
+        e['en'] = EN_FIX.get((int(n), key(e['ru'])), re.sub(r'\s+…(?=[?,.!]|$)', '…', re.sub(r'…\s+\?', '…?', e['en'])))
     VOC[int(n)] = {'v': core, 'x': ex2}
 
 # ---------------------------------------------------------------- parts of speech + dictionary data

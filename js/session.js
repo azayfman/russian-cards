@@ -21,7 +21,7 @@ const SRS_MODES = new Set(['review']);
 
 // ----- engine
 export function startSession(mode, cards, opts = {}) {
-  stopSpeak(); let q;
+  stopSpeak(); SYN = null; let q;
   if (cards) q = cards.slice();
   else if (mode === 'review') q = buildReview();
   else {
@@ -153,7 +153,7 @@ function fcFoot() {
 }
 export function typeCheck() {
   const s = SES, c = s && s.q[s.pos], inp = $('#tin'); if (!c || s.flipped || !inp) return; const ruAns = s.ruSide === 'back', want = ruAns ? c.ru : c.en, val = inp.value.trim();
-  const r = val ? checkTyped(val, want, ruAns, false) : { ok: false }; s.typedRes = { ok: r.ok, almost: r.almost, val, ru: ruAns, want: primary(want, ruAns) }; try { inp.blur(); } catch (e) { }
+  let r = val ? checkTyped(val, want, ruAns, false) : { ok: false }; if (!r.ok && val && ruAns) r = synCheck(val, c, false) || r; s.typedRes = { ok: r.ok, almost: r.almost, val, ru: ruAns, want: primary(want, ruAns) }; try { inp.blur(); } catch (e) { }
   flipCard(); fcFoot(); if (r.ok) { META.tot.typed = (META.tot.typed || 0) + 1; }
 }
 export function flipCard() {
@@ -220,9 +220,9 @@ MODES.auto = {
 // ----- questions
 const clsOf = c => c.t !== 'v' || c.pos === 'v' ? 'verb' : c.pos === '#' ? 'num' : c.pos === 'p' ? 'phrase' : c.pos === 'a' ? 'adj' : 'word';
 export function distract(card, n, f) {
-  const key = x => f === 'en' ? x.en : plain(ruOf(x)), pool = SES.pool.filter(x => x.t !== 'f' && x.id !== card.id), cl = clsOf(card), seen = new Set([key(card)]), out = [];
+  const key = x => f === 'en' ? x.en : plain(ruOf(x)), en0 = (card.en || '').trim().toLowerCase(), ru0 = plain(ruOf(card)), pool = SES.pool.filter(x => x.t !== 'f' && x.id !== card.id && (x.en || '').trim().toLowerCase() !== en0 && plain(ruOf(x)) !== ru0), cl = clsOf(card), seen = new Set([key(card)]), out = [];
   const tiers = [shuffle(pool.filter(x => clsOf(x) === cl && (!S.mcSame || x.n === card.n))), shuffle(pool.filter(x => clsOf(x) === cl)), shuffle(pool), shuffle((byL[card.n] || []).concat(byL[S.cur] || [], byL[1] || []))];
-  for (const t of tiers) for (const x of t) { const k = key(x); if (x.id === card.id || seen.has(k)) continue; seen.add(k); out.push(x); if (out.length >= n) return out; } return out;
+  for (const t of tiers) for (const x of t) { const k = key(x); if (x.id === card.id || seen.has(k) || (x.en || '').trim().toLowerCase() === en0 || plain(ruOf(x)) === ru0) continue; seen.add(k); out.push(x); if (out.length >= n) return out; } return out;
 }
 const formOf = (c, i) => { const vb = c.vb; if (i == null) { const a = vb.np.map((f, k) => f ? k : -1).filter(k => k >= 0); i = a[rnd(a.length)]; } return { t: 'f', id: c.id, inf: c.inf, vb, i, f: vb.np[i], en: c.en, n: c.n }; };
 export function makeQ(card, want, dirOverride) {
@@ -280,6 +280,10 @@ export function checkTyped(val, ans, isRu, strict) {
   if (!strict && (S.typo === 'all' || (S.typo === 'en' && !isRu))) for (const a of A) { const lim = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0, d = lim ? lev(v, a) : 9; if (d > 0 && d <= lim) return { ok: true, almost: true }; }
   return { ok: false };
 }
+// Other words the course gives for exactly the same English (как долго / сколько времени, надо / нужно): typing one of them is right.
+let SYN = null;
+export const synOf = c => { if (!c || !c.en) return []; if (!SYN) { SYN = new Map(); for (const x of Object.values(CARDS)) if (x.t === 'v') { const k = x.en.trim().toLowerCase(); SYN.has(k) ? SYN.get(k).push(x) : SYN.set(k, [x]); } } const me = plain(ruOf(c)); return (SYN.get(c.en.trim().toLowerCase()) || []).filter(x => x.id !== c.id && plain(ruOf(x)) !== me); };
+const synCheck = (val, c, strict) => { for (const x of synOf(c)) { const t = checkTyped(val, ruOf(x), true, strict); if (t.ok) return { ok: true, almost: t.almost, syn: x }; } return null; };
 export const primary = (ans, isRu) => plain(ans).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').split(isRu ? /\s+\/\s+|;|\s+–\s+/ : /\s*[;\/,]\s*/)[0].replace(/\s+/g, ' ').trim();
 // Mark which letters of what was typed differ from the answer (longest common subsequence).
 export function diffHtml(you, ans) {
@@ -302,10 +306,11 @@ export function showType(q, head) {
 export function checkWrite(giveUp) {
   const s = SES, q = s.cur; if (!q || q.done) return; if (q.check) return q.check(giveUp); if (q.kind === 'table') return checkTable(giveUp); const inp = $('#tin'); if (!inp) return; const val = inp.value;
   if (!giveUp && !val.trim()) { try { inp.focus(); } catch (e) { } return; }
-  const test = s.mode === 'test', r = giveUp ? { ok: false } : checkTyped(val, q.ans, q.ruAns, q.kind === 'form' || (test && S.testStrict && q.ruAns)); q.done = true;
+  const test = s.mode === 'test'; let r = giveUp ? { ok: false } : checkTyped(val, q.ans, q.ruAns, q.kind === 'form' || (test && S.testStrict && q.ruAns)); q.done = true;
+  if (!r.ok && !giveUp && q.ruAns && q.kind === 'v' && q.show === 'en') r = synCheck(val, q.card, test && S.testStrict) || r;
   if (test) { s.ans[s.pos] = { q, ok: r.ok, you: giveUp ? '' : val }; return afterAnswer(q, r.ok, { silent: true, typed: true }); }
   inp.classList.add(r.ok ? (r.almost ? 'al' : 'ok') : 'no'); inp.readOnly = true; const corr = q.ruAns ? ruH(q.ans) : esc(q.ans);
-  $('#res').innerHTML = r.ok ? (r.almost ? `<div class="res al"><b>Almost. Check the spelling</b><span class="ans${q.ruAns ? ' ru' : ''}">${corr}</span></div>` : `<div class="res ok"><b class="ru">${ruH(PRAISE[rnd(PRAISE.length)])}</b>${normA(val, q.ruAns) !== normA(q.ans, q.ruAns) || q.ruAns ? `<span class="ans${q.ruAns ? ' ru' : ''}">${corr}</span>` : ''}</div>`)
+  $('#res').innerHTML = r.ok ? (r.almost ? `<div class="res al"><b>Almost. Check the spelling</b><span class="ans${q.ruAns ? ' ru' : ''}">${r.syn ? ruH(ruOf(r.syn)) : corr}</span></div>` : `<div class="res ok"><b class="ru">${ruH(PRAISE[rnd(PRAISE.length)])}</b>${normA(val, q.ruAns) !== normA(q.ans, q.ruAns) || q.ruAns ? `<span class="ans${q.ruAns ? ' ru' : ''}">${corr}</span>` : ''}${r.syn ? '<small>Your word means the same. The card has this one.</small>' : ''}</div>`)
     : `<div class="res no"><b>${giveUp ? 'Here it is' : 'Not quite'}</b><span class="ans${q.ruAns ? ' ru' : ''}">${corr}</span>${giveUp ? '' : `<small>You wrote: ${q.ruAns ? diffHtml(val.trim(), primary(q.ans, true)) : esc(val)}</small>`}</div>`;
   if (s.mode === 'listen' && $('#lrev')) $('#lrev').innerHTML = `<div class="q-sub">${esc(q.base.en)}</div>`;
   afterAnswer(q, r.ok, { typed: true, hard: q.hints > 0 || r.almost, xp: 12, override: !giveUp, stay: r.almost, stat: q.stat });
