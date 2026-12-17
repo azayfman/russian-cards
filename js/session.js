@@ -47,7 +47,7 @@ export function startSession(mode, cards, opts = {}) {
   { const e = $('#ses'); e.style.height = e.style.top = e.style.bottom = ''; }
   $('#ses').hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#combo').hidden = true; updStressBtn(); actx();
   sfx('start'); if (S.timebox > 0) SES.boxEnd = Date.now() + S.timebox * 60000;
-  const tip = { review: ['Swipe to grade', 'Right if you knew it, left if you did not; up is Easy, down is Hard'], match: ['Tap a Russian tile, then its meaning', 'Each mismatch adds a second'], stress: ['Tap the stressed vowel', 'Listen afterwards to hear it'] }[mode];
+  const tip = { review: ['Tap the card to turn it, swipe it to answer', 'Right if you knew it, left if you did not. Back returns to the card before'], match: ['Tap a Russian tile, then its meaning', 'Each mismatch adds a second'], stress: ['Tap the stressed vowel', 'Listen afterwards to hear it'] }[mode];
   if (tip && !META.seenTips[mode]) { META.seenTips[mode] = 1; setTimeout(() => toast(tip[0], tip[1], 'bulb'), 900); }
   MODES[mode].start && MODES[mode].start();
   if (!SES.q.length && !MODES[mode].endless) { const need = MODES[mode].need || 'Nothing to practise here yet'; closeSession(); toast(need, 'Try other lessons in your deck', 'info'); sfx('err'); return false; }
@@ -113,7 +113,7 @@ export function undoCore() {
   META.log[h.day] = h.log; META.xp = h.xp; META.tot = h.tot; META.best = h.best; if (h.quests) META.quests[h.day] = h.quests;
   Object.assign(s, h.ses); s.q = h.q; s.missed = new Map(h.missed.map(id => [id, CARDS[id]]).filter(x => x[1])); save('both'); return true;
 }
-export function undo() { if (!SES || SES.fin) return; if (undoCore()) { sfx('swipe'); hap(); $('#combo').hidden = true; showCur(); } else { toast('Nothing to undo'); sfx('err'); } }
+export function undo() { if (!SES || SES.fin || SES.busy) return; if (undoCore()) { sfx('swipe'); hap(); $('#combo').hidden = true; showCur(); const el = $('#fc'); if (el && !noMotion()) { el.classList.remove('in'); el.classList.add('backin'); } } else { toast('This is the first card', 'There is nothing before it to go back to', 'info'); sfx('err'); } }
 
 // ----- flashcards
 const vlinks = c => { const out = []; for (const w of plain(c.ru).replace(/\([^)]*\)/g, ' ').split(/[\s\/,;]+/)) if (D.verbs[w] && !out.includes(w)) out.push(w); return out.length ? `<div class="vl">${out.slice(0, 2).map(w => `<button class="vlink ru" data-act="card" data-id="c:${esc(w)}">${ruH(D.verbs[w].i)} · all forms</button>`).join('')}</div>` : ''; };
@@ -128,7 +128,9 @@ export function faces(c) {
     const chips = c.g ? `<div class="chips2"><span>${genderName(c.g)}</span></div>` : '';
     const ex = S.showExample ? hooks.exampleFor(c) : null, exH = ex ? `<div class="cex ru">${ruH(ex[0])}<small>${esc(ex[1])}</small></div>` : (c.ex ? `<div class="cex ru">${ruH(c.ex)}${c.exEn ? `<small>${esc(c.exEn)}</small>` : ''}</div>` : '');
     const vl = vlinks(c);
-    return curDir(c) === 'ru' ? [tag + btns(c.ru) + R, tag + btns(c.ru) + E + `<div class="sub ru">${ruH(c.ru)}</div>` + chips + exH + vl + note, 'front'] : [tag + btns() + E, tag + btns(c.ru) + R + `<div class="sub">${esc(c.en)}</div>` + chips + exH + vl + note, 'back'];
+    // Plain cards carry one language a side. With «More on the back» the answer side also repeats the word and adds gender, an example and verb links.
+    const X = S.cardExtras, T = X ? tag : '', more = X ? chips + exH + vl : '';
+    return curDir(c) === 'ru' ? [T + btns(c.ru) + R, T + btns(c.ru) + E + (X ? `<div class="sub ru">${ruH(c.ru)}</div>` : '') + more + note, 'front'] : [T + btns() + E, T + btns(c.ru) + R + (X ? `<div class="sub">${esc(c.en)}</div>` : '') + more + note, 'back'];
   }
   const vb = c.vb;
   if (c.t === 'c') {
@@ -145,16 +147,19 @@ export function faces(c) {
 function cardHtml(c, stamps) {
   const [f, b] = faces(c), s = SES, tb = c.t === 'c' ? ' tb' : '';
   const sc = S.showState && s.mode === 'review' ? { new: 'new', learning: 'learning', young: 'review', mature: 'review', susp: '' }[stat(c.id)] : '';
-  return `<div class="stackw"><div class="fcw">${S.stackFx && s.q.length - s.pos > 1 ? '<div class="under u2"></div><div class="under"></div>' : ''}<div class="fc in fx-${S.flipAnim}" id="fc" tabindex="0" role="button" aria-label="Flashcard. Tap to flip.">${stamps ? `<span class="stamp y">${S.fourBtn ? 'Good' : 'Got it'}</span><span class="stamp n">Again</span><span class="stamp e">Easy</span><span class="stamp h">Hard</span>` : ''}<div class="inner"><div class="face front">${f}<span class="hint">${sc ? sc + (S.tapFlip ? ' · ' : '') : ''}${S.tapFlip ? 'tap to flip' : ''}</span></div><div class="face back${tb}">${b}</div></div></div></div></div>`;
+  return `<div class="stackw"><div class="fcw">${S.stackFx && s.q.length - s.pos > 1 ? '<div class="under u2"></div><div class="under"></div>' : ''}<div class="fc in fx-${S.flipAnim}" id="fc" tabindex="0" role="button" aria-label="Flashcard. Tap to flip.">${stamps ? `<span class="stamp y">${S.fourBtn ? 'Good' : 'Got it'}</span><span class="stamp n">${S.fourBtn ? 'Again' : 'Not yet'}</span><span class="stamp e">Easy</span><span class="stamp h">Hard</span>` : ''}<div class="inner"><div class="face front">${f}${S.cardExtras || c.t !== 'v' ? `<span class="hint">${sc ? sc + (S.tapFlip ? ' · ' : '') : ''}${S.tapFlip ? 'tap to flip' : ''}</span>` : ''}</div><div class="face back${tb}">${b}</div></div></div></div></div>`;
 }
 function fcFoot() {
-  const s = SES, c = s.q[s.pos], u = S.undo ? `<button class="ibtn" data-act="undo" aria-label="Undo last answer"${s.hist.length ? '' : ' disabled style="opacity:.35"'}>${ic('undo')}</button>` : '';
+  const s = SES, c = s.q[s.pos], can = s.hist.length > 0;
+  const u = !S.undo ? '' : S.fourBtn ? `<button class="ibtn" data-act="undo" aria-label="Back to the previous card"${can ? '' : ' disabled style="opacity:.35"'}>${ic('undo')}</button>`
+    : `<button class="btn s fcback" data-act="undo" aria-label="Back to the previous card"${can ? '' : ' disabled'}>${ic('undo')}<span>Back</span></button>`;
+  const tips = (META.seenTips.fcHint | 0) < 40 && (S.tapFlip || S.swipe) ? `<div class="fchint">${[S.tapFlip ? 'tap the card to turn it' : '', S.swipe ? 'swipe right if you knew it, left if not' : ''].filter(Boolean).join(' · ')}</div>` : '';
   if (S.typeInReview && !s.flipped && c.t === 'v') { const ruAns = s.ruSide === 'back'; sfoot.innerHTML = `<div class="frow">${u}<input class="tin${ruAns ? ' ru' : ''}" id="tin" ${tinAttr} enterkeyhint="done" lang="${ruAns ? 'ru' : 'en'}" placeholder="${ruAns ? 'по-русски' : 'in English'}" style="margin:0;flex:1;min-width:0;font-size:18px;padding:12px"><button class="btn p" data-act="typeCheck" style="flex:none">Check</button></div>`; return; }
-  if (S.revealFirst && !s.flipped) { sfoot.innerHTML = `<div class="frow">${u}<button class="btn p" data-act="flip">Show answer</button></div>`; return; }
+  if (S.revealFirst && !s.flipped) { sfoot.innerHTML = `${tips}<div class="frow">${u}<button class="btn p" data-act="flip">Show answer</button></div>`; return; }
   const prev = ST.cards[c.id], lb = g => S.showIvl && S.srs && s.mode === 'review' ? `<small>${ivlLabel(prev, g)}</small>` : '';
-  const B = S.fourBtn ? [[1, 'a', 'Again'], [2, 'h', 'Hard'], [3, 'g', 'Good'], [4, 'e', 'Easy']] : [[1, 'a', 'Again'], [3, 'g', 'Got it']];
+  const B = S.fourBtn ? [[1, 'a', 'Again'], [2, 'h', 'Hard'], [3, 'g', 'Good'], [4, 'e', 'Easy']] : [[1, 'a', 'Not yet'], [3, 'g', 'Got it']];
   const tr = s.typedRes, trH = tr ? `<div class="res ${tr.ok ? (tr.almost ? 'al' : 'ok') : 'no'}" style="margin:0 0 8px;padding:9px 12px"><b style="font-size:15px">${tr.ok ? (tr.almost ? 'Almost: check the spelling' : 'You typed it right') : tr.val ? 'You typed: ' + (tr.ru ? diffHtml(tr.val, tr.want) : esc(tr.val)) : 'No answer typed'}</b></div>` : '';
-  sfoot.innerHTML = `${trH}<div class="frow">${u}<div class="grades ${S.fourBtn ? 'g4' : 'g2'}" style="flex:1">${B.map(b => `<button class="gb ${b[1]}" data-act="grade" data-g="${b[0]}"${tr && ((tr.ok && b[0] === 3) || (!tr.ok && b[0] === 1)) ? ' style="outline:3px solid var(--ink);outline-offset:2px"' : ''}>${b[2]}${lb(b[0])}</button>`).join('')}</div></div>`;
+  sfoot.innerHTML = `${tips}${trH}<div class="frow">${u}<div class="grades ${S.fourBtn ? 'g4' : 'g2'}" style="flex:1">${B.map(b => `<button class="gb ${b[1]}" data-act="grade" data-g="${b[0]}"${tr && ((tr.ok && b[0] === 3) || (!tr.ok && b[0] === 1)) ? ' style="outline:3px solid var(--ink);outline-offset:2px"' : ''}>${b[2]}${lb(b[0])}</button>`).join('')}</div></div>`;
 }
 export function typeCheck() {
   const s = SES, c = s && s.q[s.pos], inp = $('#tin'); if (!c || s.flipped || !inp) return; const ruAns = s.ruSide === 'back', want = ruAns ? c.ru : c.en, val = inp.value.trim();
@@ -167,7 +172,7 @@ export function flipCard() {
 }
 export function gradeCard(g) {
   if (SES && SES.introShown) return introNext(false);
-  const s = SES, c = s.q[s.pos], el = $('#fc'); if (!c || s.busy || s.mode === 'auto' || (s.mode !== 'review' && s.mode !== 'cards')) return; s.busy = true; const wasLeech = !!ST.cards[c.id]?.le;
+  const s = SES, c = s.q[s.pos], el = $('#fc'); if (!c || s.busy || s.mode === 'auto' || (s.mode !== 'review' && s.mode !== 'cards')) return; s.busy = true; const wasLeech = !!ST.cards[c.id]?.le; META.seenTips.fcHint = (META.seenTips.fcHint | 0) + 1;
   record(c, g, { srs: s.opts.noSrs ? false : s.mode === 'review' ? true : 'practice', form: c.t !== 'v' }); sfx(g === 1 ? 'again' : g === 2 ? 'hard' : g === 4 ? 'easy' : 'good', s.combo); hap(g === 1 ? 'bad' : 'light'); react(g > 1, g === 4);
   const st = ST.cards[c.id]; s.tries[c.id] = (s.tries[c.id] || 0) + 1; let rq = false, far = false;
   if (st && st.le && !wasLeech) toast('This card keeps slipping', st.su ? 'It has been suspended. Find it under Cards → Suspended' : 'Add a note or an example to make it stick', 'flag');

@@ -1,6 +1,6 @@
 // Start-up and every tap handler.
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, DAYMS, dstart, plain } from './util.js';
-import { ST, S, META, DEF, save, flush, setS, logDay, resetSettings, resetMeta, restoreIfEmpty, readLog, clearLog, importLog, saneCard } from './store.js';
+import { ST, S, META, DEF, save, flush, setS, logDay, resetSettings, resetMeta, restoreIfEmpty, readLog, clearLog, importLog, saneCard, plainCards } from './store.js';
 import { D, CARDS, byL, loadData, deckCards, LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom } from './data.js';
 import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue, weakFirst, lessonQueue } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, ambience, noRuVoice } from './audio.js';
@@ -57,7 +57,7 @@ async function importData(txt, replace) {
   const m = obj(j.meta) ? j.meta : {};
   if (replace && obj(j.set)) {
     const set = {}; for (const k in j.set) { const v = j.set[k], d = DEF[k]; if (k in DEF && d != null && (typeof v !== typeof d || Array.isArray(v) !== Array.isArray(d))) continue; set[k] = v; }   // a setting of the wrong kind is left at its default
-    for (const k in S) delete S[k]; Object.assign(S, JSON.parse(JSON.stringify(DEF)), set); S.types = Object.assign({}, DEF.types, obj(set.types) ? set.types : null);
+    for (const k in S) delete S[k]; Object.assign(S, JSON.parse(JSON.stringify(DEF)), set); S.types = Object.assign({}, DEF.types, obj(set.types) ? set.types : null); if (!(set.fcV >= 2)) plainCards(S);
     if (!Array.isArray(S.lessons)) S.lessons = DEF.lessons.slice(); S.lessons = S.lessons.filter(x => typeof x === 'number');
     if (!THEMES.some(t => t.id === S.theme)) S.theme = DEF.theme;
   }
@@ -233,7 +233,7 @@ document.addEventListener('keydown', e => {
   if (!s || sheetOpen() || !$('#modal').hidden) return;
   if (k === 'Enter') { if (s.go) { e.preventDefault(); return ACT.cont(); } if (inField && e.target.classList.contains('cji')) { e.preventDefault(); const a = $$('.cji', sbody), i = a.indexOf(e.target); if (i < a.length - 1) a[i + 1].focus(); else checkWrite(false); return; } if (inField && e.target.id === 'tin') { e.preventDefault(); return (s.mode === 'review' || s.mode === 'cards') ? typeCheck() : checkWrite(false); } }
   if (inField || !S.keys || e.metaKey || e.ctrlKey || e.altKey) return; if (s.fin) return; const m = s.mode;
-  if (m === 'review' || m === 'cards') { if (k === ' ' || k === 'Enter') { e.preventDefault(); flipCard(); } else if (k >= '1' && k <= '4') gradeCard(S.fourBtn ? +k : (k === '1' ? 1 : 3)); else if (k === 'ArrowRight') gradeCard(3); else if (k === 'ArrowLeft') gradeCard(1); else if (k === 'ArrowUp') { e.preventDefault(); gradeCard(4); } else if (k === 'ArrowDown') { e.preventDefault(); gradeCard(2); } else if (k === 'u' || k === 'U' || k === 'г') undo(); else if (k === 's' || k === 'S') ACT.star(); else if (k === 'p' || k === 'P') speak(sayOf(s.q[s.pos]), { force: true }); }
+  if (m === 'review' || m === 'cards') { if (k === ' ' || k === 'Enter') { e.preventDefault(); flipCard(); } else if (k >= '1' && k <= '4') gradeCard(S.fourBtn ? +k : (k === '1' ? 1 : 3)); else if (k === 'ArrowRight') gradeCard(3); else if (k === 'ArrowLeft') gradeCard(1); else if (k === 'ArrowUp') { e.preventDefault(); gradeCard(4); } else if (k === 'ArrowDown') { e.preventDefault(); gradeCard(2); } else if (k === 'u' || k === 'U' || k === 'г' || k === 'Backspace') { e.preventDefault(); undo(); } else if (k === 's' || k === 'S') ACT.star(); else if (k === 'p' || k === 'P') speak(sayOf(s.q[s.pos]), { force: true }); }
   else if (m === 'blitz') { if (k === 'ArrowLeft') blitzAns(false); if (k === 'ArrowRight') blitzAns(true); }
   else if (m === 'auto' && k === ' ') { e.preventDefault(); ACT.hfPlay(); }
   else if (s.cur && s.cur.tf) { if (k === 'ArrowLeft') testTF(false); if (k === 'ArrowRight') testTF(true); }

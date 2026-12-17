@@ -13,8 +13,8 @@ export const DEF = {
   fx: true, fxQuality: 'auto', fxFps: 60, fxIntensity: 1, fxParallax: true, fxTilt: false, fxDrift: true, fxParticles: true, fxDensity: 1, fxWarp: true, fxLight: true, fxFog: true, fxGrain: true, fxVignette: true,
   fxTouch: true, fxReact: true, fxCardTilt: true, fxButtons: true, fxTransitions: true, fxShake: true, fxSessionBg: true, fxTrail: true,
   // studying
-  dir: 'ru', sessionSize: 20, order: 'shuffle', requeue: true, autoAdv: true, advMs: 900, swipe: true, swipeVert: true, tapFlip: true, revealFirst: true, fourBtn: true, showIvl: true, undo: true, keys: true,
-  typeInReview: false, introNew: true, exams: {}, showTimer: false, answerLimit: 0, timebox: 0, autoFlip: 0, bury: true, showState: true, confirmQuit: false, showExample: true, autoExample: false,
+  dir: 'ru', sessionSize: 20, order: 'shuffle', requeue: true, autoAdv: true, advMs: 900, swipe: true, swipeVert: true, tapFlip: true, revealFirst: false, fourBtn: false, showIvl: true, undo: true, keys: true,
+  typeInReview: false, introNew: false, cardExtras: false, fcV: 2, exams: {}, showTimer: false, answerLimit: 0, timebox: 0, autoFlip: 0, bury: true, showState: true, confirmQuit: false, showExample: true, autoExample: false,
   // scheduling
   srs: true, algo: 'fsrs', retention: .9, newPerDay: 20, revPerDay: 200, steps: '1 10', relearnSteps: '10', gradIvl: 1, easyIvl: 4, startEase: 250, easyBonus: 130, hardMult: 120, ivlMod: 100, maxIvl: 365,
   lapseMult: 0, leechN: 8, leechAct: 'tag', practiceSrs: true, newOrder: 'book', mixNew: 'mixed', matureIvl: 21, fuzz: true, revOrder: 'due',
@@ -55,13 +55,17 @@ function adoptV2() {
   if (Array.isArray(o.custom)) ST.custom = o.custom.filter(u => u && typeof u.id === 'string' && typeof u.ru === 'string' && typeof u.en === 'string').map(u => ({ id: u.id, ru: u.ru, en: u.en }));
   return true;
 }
+// Flashcards as of version 2: Russian on one side, English on the other, tap to turn, swipe to answer, Back to redo.
+// Settings saved before that (or brought in with an old backup) are moved to it once; every one can be changed back.
+export function plainCards(set) { Object.assign(set, { dir: 'ru', tapFlip: true, swipe: true, undo: true, introNew: false, fourBtn: false, revealFirst: false, cardExtras: false, fcV: 2 }); return set; }
 (function load() {
   const j = readLS(LS), c = readLS(LSC);
   if (j && j.v === 3) { Object.assign(ST, j); }
   if (c && typeof c === 'object') ST.cards = c;
   else if (!j) fromV2 = adoptV2();
   for (const id in ST.cards) if (!saneCard(ST.cards[id])) delete ST.cards[id];
-  ST.set = Object.assign(clone(DEF), ST.set);
+  const oldCards = !!(ST.set && typeof ST.set === 'object' && Object.keys(ST.set).length && !(ST.set.fcV >= 2));
+  ST.set = Object.assign(clone(DEF), ST.set); if (oldCards) plainCards(ST.set);
   ST.set.types = Object.assign({}, DEF.types, ST.set.types);
   ST.meta = Object.assign(META0(), ST.meta);
   ST.custom = ST.custom || []; ST.del = ST.del || []; ST.decks = ST.decks || [];
