@@ -1,0 +1,287 @@
+# cmp | The comparative | Most adjectives and adverbs make it with {-ее}: {красивее}, {быстрее}, {интереснее}. A few change the stem: {больше}, {меньше}, {лучше}, {хуже}, {дороже}, {дешевле}, {старше}, {моложе}, {выше}, {ниже}, {легче}, {проще}, {чаще}, {реже}.
+Эта книга {интереснее|интересный}, чем та. = This book is more interesting than that one.
+Поезд идёт {быстрее|быстрый}, чем автобус. = The train goes faster than the bus.
+Моя сестра {красивее|красивый}, чем я. = My sister is more beautiful than I am.
+Этот вопрос {труднее|трудный}, чем первый. = This question is harder than the first.
+Билет на самолёт {дороже|дорогой}, чем на поезд. = A plane ticket is more expensive than a train ticket.
+На рынке овощи {дешевле|дешёвый}, чем в магазине. = Vegetables are cheaper at the market than in the store.
+Мой брат {старше|старый}, чем я. = My brother is older than I am.
+Его жена {моложе|молодой}, чем он. = His wife is younger than he is.
+Этот дом {выше|высокий}, чем наш. = This building is taller than ours.
+Зимой солнце {ниже|низкий}, чем летом. = In winter the sun is lower than in summer.
+Этот путь {длиннее|длинный}, но красивее. = This way is longer but more beautiful.
+Зимой дни {короче|короткий}, чем летом. = In winter the days are shorter than in summer.
+Эта сумка {легче|лёгкий}, чем та. = This bag is lighter than that one.
+Сказать {проще|простой}, чем сделать. = It is easier to say than to do.
+Он стал {богаче|богатый}, но не счастливее. = He became richer, but no happier.
+Наш сосед {беднее|бедный}, чем мы думали. = Our neighbour is poorer than we thought.
+Мой брат {сильнее|сильный}, чем я. = My brother is stronger than I am.
+После болезни он стал {слабее|слабый}. = After his illness he became weaker.
+На юге {теплее|тёплый}, чем на севере. = It is warmer in the south than in the north.
+В горах {холоднее|холодный}, чем в городе. = It is colder in the mountains than in town.
+Говорите, пожалуйста, {громче|громкий}. = Speak louder, please.
+Говорите {тише|тихий}: ребёнок спит. = Speak more quietly: the child is asleep.
+Теперь мы встречаемся {чаще|частый}, чем раньше. = Now we meet more often than before.
+Он звонит всё {реже|редкий}. = He calls less and less often.
+Приходи {раньше|ранний}, в шесть часов. = Come earlier, at six o'clock.
+Давай встретимся {позже|поздний}, вечером. = Let's meet later, in the evening.
+Эта прогулка была {веселее|весёлый}, чем вчерашняя. = This walk was more fun than yesterday's.
+Мне нужна комната {больше|большой}, чем эта. = I need a room bigger than this one.
+У меня денег {меньше|маленький}, чем у тебя. = I have less money than you.
+Сегодня я чувствую себя {лучше|хороший}. = Today I feel better.
+Погода стала ещё {хуже|плохой}. = The weather has become even worse.
+Эта монета гораздо {старее|старый}, чем та. = This coin is much older than that one.
+Жить в деревне {спокойнее|спокойный|спокойный, спокойно, спокойная}, чем в городе. = Life in the country is calmer than in town.
+Он {умнее|умный}, чем кажется. = He is cleverer than he seems.
+Этот фильм {скучнее|скучный}, чем книга. = This film is duller than the book.
+Его новая работа {важнее|важный}, чем старая. = His new job is more important than the old one.
+
+# cmp.gen | Older than me: comparative + genitive | Instead of {чем} + nominative you can use the genitive alone: {он старше меня}, {она выше брата}.
+Мой брат старше {меня|я}. = My brother is older than me.
+Она моложе {мужа|муж}. = She is younger than her husband.
+Сын уже выше {отца|отец}. = The son is already taller than his father.
+Москва больше {Казани|Казань|Казань, Казанью, Казанях}. = Moscow is bigger than Kazan.
+Ты умнее {брата|брат}. = You are cleverer than your brother.
+Эта девочка младше {сестры|сестра}. = This girl is younger than her sister.
+Он сильнее {тебя|ты}. = He is stronger than you.
+Здоровье дороже {золота|золото}. = Health is dearer than gold.
+Собака быстрее {человека|человек}. = A dog is faster than a man.
+Наша команда лучше {вас|вы}. = Our team is better than you.
+Они богаче {нас|мы}. = They are richer than us.
+Друг лучше {брата|брат}, говорят иногда. = A friend is better than a brother, people sometimes say.
+Самолёт быстрее {поезда|поезд}. = A plane is faster than a train.
+Волга длиннее {Невы|Нева|Нева, Неву, Неве}. = The Volga is longer than the Neva.
+Я старше {его|он} на три года. = I am three years older than him.
+Она выше {её|она} на голову. = She is a head taller than her.
+Дочь красивее {матери|мать}. = The daughter is more beautiful than her mother.
+Эта прогулка длиннее {похода|поход}. = This walk is longer than the trek.
+Они моложе {нас|мы} на десять лет. = They are ten years younger than us.
+Нет ничего важнее {семьи|семья}. = There is nothing more important than family.
+
+# dat.pl | Dative plural: -ам, -ям | In the plural every noun takes {-ам} or {-ям} in the dative: {друзьям}, {детям}, {родителям}, {студентам}.
+Я часто звоню {друзьям|друг}. = I often call my friends.
+Она читает книги {детям|ребёнок}. = She reads books to the children.
+Мы помогаем {родителям|родители}. = We help our parents.
+Преподаватель объясняет правило {студентам|студент}. = The teacher is explaining the rule to the students.
+Хозяйка рада {гостям|гость}. = The hostess is glad to have guests.
+Не мешайте {соседям|сосед}! = Don't disturb the neighbours!
+Врач помогает {людям|человек}. = A doctor helps people.
+Он написал письмо {братьям|брат}. = He wrote a letter to his brothers.
+Мама купила подарки {сёстрам|сестра}. = Mum bought presents for the sisters.
+Дети подарили цветы {учителям|учитель}. = The children gave flowers to the teachers.
+Родители не разрешают {подросткам|подросток} гулять ночью. = Parents don't let teenagers go out at night.
+Командир дал задание {солдатам|солдат}. = The commander gave the soldiers a task.
+Мы показали город {туристам|турист}. = We showed the tourists the town.
+Бабушка рассказывает сказки {внукам|внук}. = Grandmother tells the grandchildren fairy tales.
+Он всегда помогает {товарищам|товарищ}. = He always helps his comrades.
+{Курсантам|курсант} нужно много заниматься. = The cadets need to study a lot.
+{Студентам|студент} нравится этот преподаватель. = The students like this teacher.
+{Детям|ребёнок} хочется гулять. = The children feel like going out.
+{Родителям|родители} понравился наш подарок. = Our parents liked our present.
+{Гостям|гость} было весело. = The guests had a good time.
+Мы идём в гости к {друзьям|друг}. = We are going to visit friends.
+Летом мы ездим к {родителям|родители}. = In summer we go to our parents'.
+Туристы ходят по {улицам|улица} города. = The tourists are walking around the streets of the town.
+Мы долго гуляли по {паркам|парк} Москвы. = We walked for a long time around the parks of Moscow.
+
+# po.pl | По вечерам, по субботам | A repeated time is {по} + dative plural: {по вечерам} in the evenings, {по субботам} on Saturdays.
+По {вечерам|вечер} мы гуляем в парке. = In the evenings we walk in the park.
+По {утрам|утро} я бегаю. = In the mornings I go running.
+По {субботам|суббота} мы ходим на рынок. = On Saturdays we go to the market.
+По {воскресеньям|воскресенье} он ездит на охоту. = On Sundays he goes hunting.
+По {понедельникам|понедельник} музей закрыт. = On Mondays the museum is closed.
+По {ночам|ночь} здесь очень тихо. = At night it is very quiet here.
+По {пятницам|пятница} мы ходим в кино. = On Fridays we go to the cinema.
+По {средам|среда} у нас физподготовка. = On Wednesdays we have PT.
+По {вторникам|вторник} она ходит в бассейн. = On Tuesdays she goes to the pool.
+По {четвергам|четверг} у него тренировка. = On Thursdays he has training.
+По {праздникам|праздник} вся семья собирается вместе. = On holidays the whole family gets together.
+По {выходным|выходной|выходной, выходные, выходных} мы ходим в поход. = At weekends we go hiking.
+По {дням|день} он спит, а по ночам работает. = By day he sleeps, and by night he works.
+По {вечерам|вечер} молодёжь собирается на площади. = In the evenings the young people gather in the square.
+
+# dat.pl.adj | Dative plural: adjectives in -ым, -им | Adjectives and possessives take {-ым / -им} in the dative plural: {новым друзьям}, {своим родителям}, {маленьким детям}.
+Я написал письмо {новым друзьям|новые друзья}. = I wrote a letter to my new friends.
+Он звонит {своим родителям|свои родители} каждый день. = He calls his parents every day.
+Она читает сказки {маленьким детям|маленькие дети}. = She reads fairy tales to little children.
+Мы помогаем {старым людям|старые люди}. = We help old people.
+Преподаватель дал задание {всем студентам|все студенты}. = The teacher gave all the students a task.
+Мы рады {нашим гостям|наши гости}. = We are glad to have our guests.
+Он показал фотографии {своим друзьям|свои друзья}. = He showed the photographs to his friends.
+Музей нравится {иностранным туристам|иностранные туристы}. = Foreign tourists like the museum.
+Командир сказал это {молодым солдатам|молодые солдаты}. = The commander said this to the young soldiers.
+Мы подарили книги {этим детям|эти дети}. = We gave these children books.
+Она помогает {бедным семьям|бедные семьи}. = She helps poor families.
+Я желаю счастья {моим сёстрам|мои сёстры}. = I wish my sisters happiness.
+Он не разрешает {своим детям|свои дети} смотреть телевизор ночью. = He doesn't let his children watch television at night.
+Мы показали дорогу {этим людям|эти люди}. = We showed these people the way.
+
+# nuzhen | Нужен, нужна, нужно, нужны | The short form agrees with the thing that is needed: {мне нужен словарь}, {нужна машина}, {нужно время}, {нужны деньги}. | нужен, нужна, нужно, нужны
+Мне {нужен} новый словарь. = I need a new dictionary.
+Ему {нужна} машина. = He needs a car.
+Нам {нужно} время. = We need time.
+Им {нужны} деньги. = They need money.
+Тебе {нужен} отдых. = You need a rest.
+Ей {нужна} помощь. = She needs help.
+Вам {нужно} такси? = Do you need a taxi?
+Мне {нужны} новые ботинки. = I need new boots.
+Брату {нужен} совет. = My brother needs advice.
+Нам {нужна} большая квартира. = We need a big apartment.
+Для похода {нужны} тёплые вещи. = Warm things are needed for the trek.
+Мне {нужно} молоко для каши. = I need milk for the porridge.
+Городу {нужен} новый стадион. = The town needs a new stadium.
+Детям {нужна} собака, говорит дочь. = "The children need a dog," says our daughter.
+Тебе {нужны} очки. = You need glasses.
+Туристам {нужен} переводчик. = The tourists need an interpreter.
+Мне {нужна} эта монета для коллекции. = I need this coin for my collection.
+Ему {нужно} лекарство. = He needs medicine.
+Нам {нужны} билеты на поезд. = We need train tickets.
+Сестре {нужен} новый телефон. = My sister needs a new phone.
+
+# nuzhen.dat | Who needs it: dative | The person who needs or feels like something stands in the dative: {брату нужна машина}, {мне хочется спать}, {детям хочется гулять}.
+{Брату|брат} нужна машина. = My brother needs a car.
+{Мне|я} хочется спать. = I feel like sleeping.
+{Сестре|сестра} нужен отдых. = My sister needs a rest.
+{Ему|он} хочется чаю. = He feels like some tea.
+{Ей|она} хотелось пойти на прогулку. = She felt like going for a walk.
+{Нам|мы} нужны новые книги. = We need new books.
+{Тебе|ты} нужно больше общаться. = You need to socialize more.
+{Вам|вы} хочется в поход? = Do you feel like going on a trek?
+{Им|они} нужен хороший фотограф. = They need a good photographer.
+{Отцу|отец} нужна твоя помощь. = Father needs your help.
+{Маме|мама} хочется тишины. = Mum longs for some quiet.
+{Подростку|подросток} нужны друзья. = A teenager needs friends.
+
+# svoj | Свой: one's own | {Свой} points back to the subject of its own clause, whoever that is: {я люблю свою работу}, {он любит свою жену}. It changes like {мой}.
+Он любит {свою|свой} жену. = He loves his wife.
+Я взял {свой|свой} фотоаппарат. = I took my camera.
+Она потратила {свои|свой} деньги на книги. = She spent her money on books.
+Мы любим {свой|свой} город. = We love our town.
+Возьми {свою|свой} сумку. = Take your bag.
+Он рассказал о {своей|свой} коллекции монет. = He told us about his coin collection.
+Они продали {свою|свой} машину. = They sold their car.
+Я позвонил {своему|свой} брату. = I called my brother.
+Она гордится {своим|свой} сыном. = She is proud of her son.
+Вы знаете {свои|свой} ошибки? = Do you know your mistakes?
+Он живёт в {своём|свой} доме. = He lives in his own house.
+Каждый думает о {своей|свой} семье. = Everyone thinks about his own family.
+Дети показали {свои|свой} фотографии. = The children showed their photographs.
+Ты взял {своё|свой} пальто? = Have you taken your coat?
+Я провожу выходные со {своей|свой} семьёй. = I spend weekends with my family.
+Он узнал {свою|свой} старую учительницу. = He recognised his old teacher.
+Мы собрали {свои|свой} вещи и пошли в поход. = We packed our things and set off on a trek.
+Она увлекается {своей|свой} работой. = She is absorbed in her work.
+Расскажите о {своём|свой} увлечении. = Tell us about your hobby.
+Он помогает {своим|свой} родителям. = He helps his parents.
+
+# svoj.ego | Свой or его | {Свой} is the subject's own. {Его}, {её}, {их} belong to someone else: {он взял свою книгу} (his own), {он взял его книгу} (another man's). | свой, свою, его, её
+У Антона есть брат. Антон взял {его} машину, потому что своя сломалась. = Anton has a brother. Anton took his car, because his own had broken down.
+Антон любит {свою} жену и никогда с ней не спорит. = Anton loves his wife and never argues with her.
+У Марины есть подруга. Марина надела {её} платье, потому что своё было грязное. = Marina has a friend. Marina put on her dress, because her own was dirty.
+Марина надела {свою} новую шапку, которую купила вчера. = Marina put on her new hat, the one she bought yesterday.
+Олег потерял {свой} телефон и взял телефон брата. = Oleg lost his phone and took his brother's.
+Это Игорь. Я знаю {его} сестру. = This is Igor. I know his sister.
+Это Нина. Мы видели {её} мужа. = This is Nina. We saw her husband.
+Каждый солдат чистит {свою} винтовку сам. = Every soldier cleans his own rifle himself.
+
+# conj26 | Беру, возьму, ловлю, трачу | {Брать}: {беру}, {берёшь}. {Взять}: {возьму}, {возьмёшь}. {Ловить}: {ловлю}, {ловишь}. {Тратить}: {трачу}, {тратишь}. {Проводить}: {провожу}, {проводишь}. {Провести}: {проведу}. {Собрать}: {соберу}. {Решить}: {решу}.
+Я всегда {беру|брать} с собой фотоаппарат. = I always take a camera with me.
+Что ты {берёшь|брать} в поход? = What are you taking on the trek?
+Он {берёт|брать} уроки музыки. = He takes music lessons.
+Мы {берём|брать} с собой собаку. = We are taking the dog with us.
+Они {берут|брать} книги в библиотеке. = They borrow books from the library.
+Я {возьму|взять} зонтик: будет дождь. = I will take an umbrella: it is going to rain.
+Ты {возьмёшь|взять} меня на охоту? = Will you take me hunting?
+Она {возьмёт|взять} отпуск в июле. = She will take leave in July.
+Мы {возьмём|взять} такси. = We will take a taxi.
+Они {возьмут|взять} детей с собой. = They will take the children along.
+Я {ловлю|ловить} рыбу каждое воскресенье. = I fish every Sunday.
+Ты {ловишь|ловить} рыбу? = Do you fish?
+Кот {ловит|ловить} птиц. = The cat catches birds.
+Сегодня я {поймаю|поймать} большую рыбу! = Today I will catch a big fish!
+Я {трачу|тратить} много денег на книги. = I spend a lot of money on books.
+На что ты {тратишь|тратить} свободное время? = What do you spend your free time on?
+Она {тратит|тратить} всю зарплату на одежду. = She spends her whole salary on clothes.
+Я {потрачу|потратить} эти деньги на путешествие. = I will spend this money on a trip.
+Я {провожу|проводить} выходные на озере. = I spend my weekends at the lake.
+Как ты {проводишь|проводить} свободное время? = How do you spend your free time?
+Они {проводят|проводить} лето в деревне. = They spend the summer in the country.
+Мы {проведём|провести} отпуск в горах. = We will spend our vacation in the mountains.
+Я {соберу|собрать} вещи вечером. = I will pack my things in the evening.
+Он {собирает|собирать} старые монеты. = He collects old coins.
+Мы {собираемся|собираться} в поход. = We are getting ready for a trek.
+Я {решу|решить} это завтра. = I will decide that tomorrow.
+Ты {решишь|решить} эту проблему? = Will you solve this problem?
+Я {увлекаюсь|увлекаться} фотографией. = I am keen on photography.
+Чем ты {увлекаешься|увлекаться}? = What are you keen on?
+Мой сын {увлекается|увлекаться} охотой. = My son is keen on hunting.
+Мы часто {общаемся|общаться} по телефону. = We often talk on the phone.
+Он {коллекционирует|коллекционировать} монеты. = He collects coins.
+Я {фотографирую|фотографировать} птиц. = I photograph birds.
+Родители не {разрешают|разрешать} мне ходить на охоту. = My parents don't let me go hunting.
+Музыка мне не {мешает|мешать}. = The music doesn't bother me.
+Он {продолжает|продолжать} собирать монеты. = He goes on collecting coins.
+
+# asp26 | Took once, or used to take | Perfective for one finished event: {взял}, {поймал}, {решил}, {потратил}, {узнал}, {появился}. Imperfective for a habit or a process: {всегда брал}, {долго ловил}, {часто тратил}.
+Вчера он {взял|брать / взять} мою книгу и не вернул. = Yesterday he took my book and has not returned it.
+В детстве он всегда {брал|брать / взять} мои игрушки. = As a child he always took my toys.
+Наконец отец {поймал|ловить / поймать} большую рыбу. = At last Father caught a big fish.
+Мы {ловили|ловить / поймать} рыбу всё утро. = We fished all morning.
+Она долго думала и наконец {решила|решать / решить} пойти в поход. = She thought for a long time and finally decided to go on the trek.
+Студент два часа {решал|решать / решить} эту задачу. = The student spent two hours on this problem.
+За один день она {потратила|тратить / потратить} всю зарплату. = In one day she spent her whole salary.
+Раньше он {тратил|тратить / потратить} все деньги на монеты. = He used to spend all his money on coins.
+Мы {собрали|собирать / собрать} вещи за полчаса. = We packed our things in half an hour.
+В детстве брат {собирал|собирать / собрать} марки. = As a child my brother collected stamps.
+Вчера я {узнал~узнала|узнавать / узнать} интересную новость. = Yesterday I learned some interesting news.
+Он каждый день {узнавал|узнавать / узнать} что-то новое. = Every day he learned something new.
+Вдруг на дороге {появилась|появляться / появиться} машина. = Suddenly a car appeared on the road.
+По вечерам здесь часто {появлялись|появляться / появиться} туристы. = Tourists often turned up here in the evenings.
+Отпуск мы {провели|проводить / провести} в горах. = We spent our vacation in the mountains.
+Раньше они {проводили|проводить / провести} каждое лето на море. = They used to spend every summer at the sea.
+Отец {разрешил|разрешать / разрешить} сыну взять машину. = The father let his son take the car.
+Мать никогда не {разрешала|разрешать / разрешить} детям гулять ночью. = Their mother never let the children go out at night.
+После перерыва он {продолжил|продолжать / продолжить} рассказ. = After the break he went on with his story.
+Дождь {продолжался|продолжаться / продолжиться} весь день. = The rain went on all day.
+Фильм нам очень {понравился|нравиться / понравиться}. = We liked the film very much.
+В школе ему {нравилась|нравиться / понравиться} история. = At school he liked history.
+В двадцать лет он {увлёкся|увлекаться / увлечься} фотографией. = At twenty he took up photography.
+В молодости она {увлекалась|увлекаться / увлечься} танцами. = In her youth she was keen on dancing.
+Турист {сфотографировал|фотографировать / сфотографировать} церковь и пошёл дальше. = The tourist took a photograph of the church and walked on.
+Музыка {помешала|мешать / помешать} мне закончить работу. = The music kept me from finishing my work.
+
+# vmesto | Вместо + genitive | {Вместо} «instead of» takes the genitive: {вместо чая}, {вместо брата}.
+Вместо {чая|чай} он пьёт сок. = Instead of tea he drinks juice.
+На охоту вместо {отца|отец} поехал дядя. = Instead of Father, my uncle went hunting.
+Вместо {прогулки|прогулка} мы пошли в кино. = Instead of a walk we went to the cinema.
+Вместо {отдыха|отдых} он работал все выходные. = Instead of resting he worked all weekend.
+Она взяла куртку вместо {пальто|пальто|пальта, пальту, пальтом}. = She took a jacket instead of a coat.
+Вместо {урока|урок} у нас была экскурсия. = Instead of a lesson we had an excursion.
+Он купил рыбу вместо {мяса|мясо}. = He bought fish instead of meat.
+Вместо {меня|я} пошёл брат. = My brother went instead of me.
+Вместо {поезда|поезд} мы поехали на автобусе. = Instead of the train we took a bus.
+Вместо {сестры|сестра} пришла её подруга. = Instead of my sister, her friend came.
+
+# uvlek | Увлекаться + instrumental | What you are keen on stands in the instrumental: {увлекаться музыкой}, {спортом}, {охотой}.
+Мой брат увлекается {музыкой|музыка}. = My brother is keen on music.
+Она увлекается {спортом|спорт}. = She is keen on sport.
+Отец увлекается {охотой|охота}. = Father is keen on hunting.
+Моя жена увлекается {фотографией|фотография}. = My wife is keen on photography.
+Сын увлекается {футболом|футбол}. = My son is keen on football.
+Молодёжь увлекается {интернетом|интернет}. = Young people are absorbed in the internet.
+Он увлекается {историей|история}. = He is keen on history.
+Она увлеклась {театром|театр}. = She became keen on the theatre.
+Дедушка увлекается {рыбалкой|рыбалка}. = Grandfather is keen on fishing.
+Наша дочь увлекается {танцем|танец}. = Our daughter is keen on dance.
+
+# meshat | Мешать, разрешать + dative | The person disturbed or allowed stands in the dative: {не мешай брату}, {разрешил сыну}.
+Не мешай {брату|брат}: он занимается. = Don't disturb your brother: he is studying.
+Музыка мешает {мне|я} спать. = The music keeps me from sleeping.
+Отец разрешил {сыну|сын} пойти в поход. = The father allowed his son to go on the trek.
+Не мешайте {водителю|водитель}. = Don't distract the driver.
+Мать не разрешает {дочери|дочь} гулять поздно. = The mother doesn't let her daughter stay out late.
+Шум мешает {нам|мы} работать. = The noise keeps us from working.
+Врач разрешил {больному|больной|больной, больного, больным} вставать. = The doctor allowed the patient to get up.
+Простите, я {вам|вы} не мешаю? = Excuse me, am I disturbing you?
+Командир разрешил {солдату|солдат} позвонить домой. = The commander allowed the soldier to call home.
+Дети мешают {бабушке|бабушка} отдыхать. = The children are keeping Grandmother from resting.
