@@ -6,4 +6,6 @@ To install on an iPhone: open the site in Safari, tap Share, then Add to Home Sc
 
 Progress is stored on the device. Use Settings → Data → Export a backup to keep a copy.
 
-Fonts: Rubik and Inter (SIL Open Font License). Stress for verb forms: OpenRussian.org (CC BY-SA 4.0).
+The default look is built on Jan Matejko's painting Stańczyk (1862, National Museum in Warsaw), which is in the public domain.
+
+Fonts: Alegreya, Alegreya Sans, Rubik and Inter (SIL Open Font License). Stress for verb forms: OpenRussian.org (CC BY-SA 4.0).
