@@ -113,7 +113,11 @@ export function undoCore() {
   META.log[h.day] = h.log; META.xp = h.xp; META.tot = h.tot; META.best = h.best; if (h.quests) META.quests[h.day] = h.quests;
   Object.assign(s, h.ses); s.q = h.q; s.missed = new Map(h.missed.map(id => [id, CARDS[id]]).filter(x => x[1])); save('both'); return true;
 }
-export function undo() { if (!SES || SES.fin || SES.busy) return; if (undoCore()) { sfx('swipe'); hap(); $('#combo').hidden = true; showCur(); const el = $('#fc'); if (el && !noMotion()) { el.classList.remove('in'); el.classList.add('backin'); } } else { toast('This is the first card', 'There is nothing before it to go back to', 'info'); sfx('err'); } }
+export function undo() {
+  const s = SES; if (!s || s.busy) return;
+  if (s.fin) { if (!(s.mode === 'review' || s.mode === 'cards') || !s.hist.length) return; s.fin = false; }      // back from the summary to the last card
+  if (undoCore()) { sfx('swipe'); hap(); $('#combo').hidden = true; showCur(); const el = $('#fc'); if (el && !noMotion()) { el.classList.remove('in'); el.classList.add('backin'); } } else { toast('This is the first card', 'There is nothing before it to go back to', 'info'); sfx('err'); }
+}
 
 // ----- flashcards
 const vlinks = c => { const out = []; for (const w of plain(c.ru).replace(/\([^)]*\)/g, ' ').split(/[\s\/,;]+/)) if (D.verbs[w] && !out.includes(w)) out.push(w); return out.length ? `<div class="vl">${out.slice(0, 2).map(w => `<button class="vlink ru" data-act="card" data-id="c:${esc(w)}">${ruH(D.verbs[w].i)} · all forms</button>`).join('')}</div>` : ''; };
@@ -455,7 +459,8 @@ export function finish() {
   sbody.scrollTop = 0; requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#sring'); if (r) r.style.strokeDashoffset = C * (1 - acc / 100); }));
   const again = s.mode === 'review' ? (more ? `<button class="btn p" data-act="again">Keep going</button>` : '') : `<button class="btn p" data-act="again">Again</button>`;
   const redoN = [...s.missed.values()].filter(c => CARDS[c.id]).length;
-  sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${redoN ? `<button class="btn s" data-act="redo">Redo ${redoN} missed</button>` : ''}<button class="btn s" data-act="quit">Done</button>${again}</div>`;
+  const back = S.undo && (s.mode === 'review' || s.mode === 'cards') && s.hist.length ? `<button class="btn s fcback" data-act="undo" aria-label="Back to the last card">${ic('undo')}<span>Back</span></button>` : '';
+  sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${back}${redoN ? `<button class="btn s" data-act="redo">Redo ${redoN} missed</button>` : ''}<button class="btn s" data-act="quit">Done</button>${again}</div>`;
   if (tot) { sfx('done'); hap('ok'); pulse(1); if (acc >= 80 && tot >= 5) confetti(acc === 100 ? 160 : 90); } if (celebQ.length) setTimeout(showCeleb, 900);
 }
 export function closeSession() {
