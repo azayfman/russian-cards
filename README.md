@@ -10,6 +10,7 @@ A personal study app for the DLI Russian Basic Course. It runs entirely in the b
 - **Spaced repetition.** FSRS scheduling with a target recall rate (SM-2 is available too), learning steps, daily limits, undo, leech handling, a review log and custom study sessions.
 - **Eight study modes.** Flashcards, multiple choice, typing, listening, matching, a timed true/false blitz, hands-free playback, and a class test that mimics a vocabulary quiz (Russian → English, English → Russian with exact spelling, listening) and grades the paper at the end.
 - **Fifteen trainers.** Stress, spelling with letter tiles, noun gender, case forms, adjective agreement, conjugation, past tense, aspect pairs, numbers, prices and clock times, sentence gaps, word order, sentence dictation, speaking (record and compare), the alphabet, and reading handwriting.
+- **Texts.** A section of its own for grammar in context and for reading. *Sentence drills*: about 9,150 full sentences, written by hand for every lesson and unit, each with one gap to fill by choosing or typing (case endings, aspect, conjugation, participles, numbers, clock time). *Quick reads*: about 370 short texts with one four-choice question each. *Analysis*: 90 passages with exam-style questions, 35 of them on a ladder from level 1 to level 3 that does not depend on the course. Every choice is labelled afterwards as best, true but weaker, tempting or ruled out, with the reason and the sentence that proves it, and the passage can be reread in English beside the Russian. Nothing repeats until everything in the chosen range has been seen.
 - **A course map.** Every lesson has its word list, verbs, grammar notes and example phrases written for this app, its own study session and its own test with a countdown to test day.
 - **Forty painting themes.** Each painting is drawn with depth parallax, slow drift, weather, light and particles, and has its own colours, synthesised sound pack and soundscape. Everything can be switched off piece by piece.
 - **Progress.** Streak with freezes, daily quests, ranks from рядовой to маршал, achievements, activity heat map, forecast, recall statistics.
@@ -18,7 +19,7 @@ Progress is stored on the device only. Use *Settings → Offline and data → Ex
 
 ## Sources and licences
 
-- Vocabulary follows the word lists of the DLI Russian Basic Course textbooks. Example sentences and grammar notes were written for this app.
+- Vocabulary follows the word lists of the DLI Russian Basic Course textbooks. Example sentences, grammar notes, drill sentences, reading passages and their questions were written for this app; the people, towns and events in the passages are invented.
 - Verb, noun and adjective tables, and many stress marks: [OpenRussian.org](https://en.openrussian.org) (CC BY-SA 4.0).
 - Recordings of words: volunteers of [Lingua Libre](https://lingualibre.org) and Wikimedia Commons, each under the licence its speaker chose (CC BY-SA, CC BY or CC0). `audio/SOURCES.txt` lists every file, its speaker and its licence.
 - Paintings: public-domain works by John Martin, Jan Matejko, Ivan Aivazovsky, Ivan Shishkin, Arkhip Kuindzhi, Viktor Vasnetsov, Mikhail Vrubel, Isaac Levitan, Ilya Repin, Vasily Surikov, Vasily Vereshchagin, Karl Bryullov, Boris Kustodiev, Nicholas Roerich, Wassily Kandinsky, Vasily Polenov, Ivan Kramskoi and Andrei Rublev, from Wikimedia Commons and museum scans. Several themes are reworkings of *Stańczyk* and *Pandemonium*.
@@ -37,6 +38,8 @@ The other scripts in `tools/` rebuild the data from its sources and are only nee
 | `extract3.py` | Reads the vocabulary tables out of the textbook PDFs |
 | `build_course.py` | Cleans them, checks stress against the dictionary, adds verb and noun tables → `data/course.json`, `data/dict.json` |
 | `build_content.py` | Adds stress marks to `tools/content/*.txt` → `data/sentences.json`, `data/grammar.json` |
+| `build_lab.py` | Builds the Texts section from `tools/content/lab/*.txt` → `data/lab/`. Checks every gap answer against the declension and conjugation tables, makes the wrong choices, adds stress marks, and reports unknown words, repeated sentences and evidence quotes that are not in their passage. The file formats are described at the top of the script |
+| `lab_vocab.py`, `lab_dups.py` | Helpers for writing that content: a lesson's vocabulary, and the repeated sentences the builder reports |
 | `fetch_audio.py`, `polite_get.py` | Finds, downloads and encodes the recordings → `audio/`, `data/audio.json` |
 | `build_themes.py` | Turns a painting into a theme: image, depth map, thumbnail |
 | `build_splash.py` | Draws the iPhone launch images in `splash/` |

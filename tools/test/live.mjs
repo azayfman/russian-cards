@@ -30,6 +30,15 @@ try {
   await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
   await send('Page.reload', { ignoreCache: false }); await sleep(5000);
   console.log('offline reload:', JSON.stringify(await evalJs(`for (let i = 0; i < 30 && document.querySelector('#v-home .boot'); i++) await new Promise(r => setTimeout(r, 500)); const img = await fetch('themes/stanczyk/thumb.webp').then(r => r.status).catch(e => 'ERR'); const ver = await fetch('__ver').then(r => r.text()).catch(e => 'ERR'); return { booted: !document.querySelector('#v-home .boot'), starts: document.querySelectorAll('#v-home [data-act=start]').length, onLine: navigator.onLine, thumb: img, ver, appVer: window.__VER, home: document.querySelector('#v-home').innerText.slice(0, 60).replace(/\\n/g, ' | ') };`)));
+  // still offline: the Texts section must draw a sentence round, a quick read and an exam passage from the cache alone
+  console.log('offline texts:', JSON.stringify(await evalJs(`const w = ms => new Promise(r => setTimeout(r, ms)); const out = {};
+    document.querySelector('button[data-act="tab"][data-v="lab"]').click(); await w(1500);
+    out.tab = document.querySelector('#v-lab').innerText.slice(0, 40).replace(/\\n/g, ' | ');
+    const go = async (sel) => { const b = document.querySelector(sel); if (!b) return 'no button'; b.click(); await w(2500); const t = document.querySelector('#lbody').innerText.slice(0, 50).replace(/\\n/g, ' | '); const n = document.querySelectorAll('#lbody [data-act="labPick"], #lbody input').length; document.querySelector('#lab [data-act="labQuit"]')?.click(); await w(500); document.querySelector('[data-act="labEnd"]')?.click(); await w(700); [...document.querySelectorAll('#lfoot button')].find(x => /Done/.test(x.innerText))?.click(); await w(700); return n + ' controls: ' + t; };
+    out.sentences = await go('#v-lab [data-act="labGo"][data-m="fill"]:not([data-redo])');
+    out.quick = await go('#v-lab [data-act="labGo"][data-m="quick"]:not([data-redo])');
+    const levels = {}; for (const lv of ['x1', 'x1p', 'x2', 'x2p', 'x3']) levels[lv] = await fetch('data/lab/p' + lv + '.json').then(r => r.json()).then(j => (j.items || j.p || Object.values(j).find(Array.isArray) || []).length).catch(e => 'ERR');
+    out.ladder = levels; return out;`)));
 } catch (e) { console.log('FAILED', e.message); }
 finally {
   // ask the browser to quit (that ends all of its processes), then make sure
