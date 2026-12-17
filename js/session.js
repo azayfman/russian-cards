@@ -122,19 +122,43 @@ export function undo() {
 // ----- flashcards
 const vlinks = c => { const out = []; for (const w of plain(c.ru).replace(/\([^)]*\)/g, ' ').split(/[\s\/,;]+/)) if (D.verbs[w] && !out.includes(w)) out.push(w); return out.length ? `<div class="vl">${out.slice(0, 2).map(w => `<button class="vlink ru" data-act="card" data-id="c:${esc(w)}">${ruH(D.verbs[w].i)} · all forms</button>`).join('')}</div>` : ''; };
 const longCls = (s, a = 22, b = 44) => { const n = plain(s).length; return n > b ? ' vlong' : n > a ? ' long' : ''; };
+// The word lists attach English grammar labels to the Russian entry: «звезда (pl. звёзды)», «до + Gen.», «Dat. + нужен + Nom.».
+// A plain card keeps its Russian side Russian: labels with Latin letters move to the answer side. Russian in brackets stays.
+export function plainRu(ru) {
+  const src = String(ru ?? ''); if (!/[A-Za-z]/.test(src)) return src;
+  const t = src.replace(/\s*(\([^)]*[A-Za-z][^)]*\)|\[[^\]]*[A-Za-z][^\]]*\])/g, ' ').replace(NOTE, m => /[A-Za-z]/.test(m) ? ' ' : m)
+    .replace(/\s+/g, ' ').replace(/\s+([,;.!?])/g, '$1').replace(/(\/\s*)+\//g, '/').replace(/^[\s+,;\/]+|[\s+,;\/]+$/g, '').trim();
+  return t && !/[A-Za-z]/.test(t) ? t : src;
+}
+// Two entries can differ only by their label: «с + Gen.» is 'from', «с (+ Instr.)» is 'with'. Without the label both fronts would read «с».
+// Where that happens and the meanings share no word, the label is what tells the cards apart, so those cards keep it.
+const EN_SKIP = new Set(['to', 'the', 'an', 'of', 'or', 'be', 'as', 'smth', 'smb']);
+const enWords = en => new Set(String(en ?? '').toLowerCase().replace(/[^a-z]+/g, ' ').split(' ').filter(w => w.length > 1 && !EN_SKIP.has(w)));
+let TWIN = null, TWIN_N = -1;
+function twins() {
+  const ids = Object.keys(CARDS); if (TWIN && TWIN_N === ids.length) return TWIN;
+  const g = {}; for (const id of ids) { const c = CARDS[id]; if (c.t === 'v') (g[plainRu(c.ru).replace(/\u0301/g, '')] ??= []).push(c); }
+  TWIN = new Set(); TWIN_N = ids.length;
+  for (const k in g) {
+    const a = g[k]; if (a.length < 2) continue; const w = a.map(c => enWords(c.en));
+    a.forEach((c, i) => { if (a.some((d, j) => j !== i && d.ru !== c.ru && ![...w[i]].some(x => [...w[j]].some(y => x === y || (x.length > 3 && y.startsWith(x)) || (y.length > 3 && x.startsWith(y)))))) TWIN.add(c.id); });
+  }
+  return TWIN;
+}
 export function faces(c) {
   const st = ST.cards[c.id] || {}, kind = c.k === 2 ? 'come across' : c.t === 'v' ? posName(c.pos) : 'verb';
   const tag = S.tag ? `<span class="tag">${lessonShort(c.n)} · ${kind}</span>` : '';
   const btns = say => `<div class="cbtns"><button class="star${st.st ? ' on' : ''}" data-act="star" aria-label="Star this card">${ic('star')}</button>${say ? `<button data-act="say" data-say="${esc(say)}" aria-label="Listen">${ic('speaker')}</button>` : ''}</div>`;
   const note = st.no ? `<div class="cnote">${esc(st.no)}</div>` : '';
   if (c.t === 'v') {
-    const R = `<div class="big ru${longCls(c.ru)}">${ruH(c.ru)}</div>`, E = `<div class="en${c.en.length > 46 ? ' long' : ''}">${esc(c.en)}</div>`;
+    const X = S.cardExtras, word = X || twins().has(c.id) ? c.ru : plainRu(c.ru), labels = !X && word !== c.ru;      // labels: the entry carried English grammar labels, now shown with the answer
+    const R = `<div class="big ru${longCls(word)}">${ruH(word)}</div>`, RF = `<div class="big ru${longCls(c.ru)}">${ruH(c.ru)}</div>`, E = `<div class="en${c.en.length > 46 ? ' long' : ''}">${esc(c.en)}</div>`;
     const chips = c.g ? `<div class="chips2"><span>${genderName(c.g)}</span></div>` : '';
     const ex = S.showExample ? hooks.exampleFor(c) : null, exH = ex ? `<div class="cex ru">${ruH(ex[0])}<small>${esc(ex[1])}</small></div>` : (c.ex ? `<div class="cex ru">${ruH(c.ex)}${c.exEn ? `<small>${esc(c.exEn)}</small>` : ''}</div>` : '');
     const vl = vlinks(c);
     // Plain cards carry one language a side. With «More on the back» the answer side also repeats the word and adds gender, an example and verb links.
-    const X = S.cardExtras, T = X ? tag : '', more = X ? chips + exH + vl : '';
-    return curDir(c) === 'ru' ? [T + btns(c.ru) + R, T + btns(c.ru) + E + (X ? `<div class="sub ru">${ruH(c.ru)}</div>` : '') + more + note, 'front'] : [T + btns() + E, T + btns(c.ru) + R + (X ? `<div class="sub">${esc(c.en)}</div>` : '') + more + note, 'back'];
+    const T = X ? tag : '', more = X ? chips + exH + vl : '';
+    return curDir(c) === 'ru' ? [T + btns(c.ru) + R, T + btns(c.ru) + E + (X || (labels && S.notes) ? `<div class="sub ru">${ruH(c.ru)}</div>` : '') + more + note, 'front'] : [T + btns() + E, T + btns(c.ru) + RF + (X ? `<div class="sub">${esc(c.en)}</div>` : '') + more + note, 'back'];
   }
   const vb = c.vb;
   if (c.t === 'c') {

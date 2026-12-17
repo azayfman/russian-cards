@@ -39,7 +39,7 @@ export const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 export const NOTE = /\+?\s*\b(?:Acc|Gen|Dat|Prep|Instr?|Inst|Nom|infinitive|Inf|comparative|adj|adv|pl|sing|imperf|impf|perf|only|case)\b\.?\s*\+?/gi;
 // Russian text as HTML: the stressed vowel is wrapped so CSS can mark it; grammar notes are dimmed.
 export function ruH(s) {
-  const h = esc(String(s ?? ''))
+  const h = esc(String(s ?? '')).replace(/([а-яёА-ЯЁ\u0301]) +([,;])/g, '$1$2')      // the word lists have a stray space before a comma here and there
     .replace(/\(([^)]*)\)/g, '<span class="gn">($1)</span>')
     .replace(/\[([^\]]*)\]/g, '<span class="gn">[$1]</span>')
     .replace(NOTE, m => /[A-Za-z]/.test(m) ? '<span class="gn">' + m + '</span>' : m);

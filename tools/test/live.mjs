@@ -39,6 +39,18 @@ try {
     out.quick = await go('#v-lab [data-act="labGo"][data-m="quick"]:not([data-redo])');
     const levels = {}; for (const lv of ['x1', 'x1p', 'x2', 'x2p', 'x3']) levels[lv] = await fetch('data/lab/p' + lv + '.json').then(r => r.json()).then(j => (j.items || j.p || Object.values(j).find(Array.isArray) || []).length).catch(e => 'ERR');
     out.ladder = levels; return out;`)));
+  // still offline: a flashcard shows Russian only, turns over on a tap, and Back returns to it after an answer
+  console.log('offline flashcards:', JSON.stringify(await evalJs(`const w = ms => new Promise(r => setTimeout(r, ms)); const out = {};
+    document.querySelector('button[data-act="tab"][data-v="home"]').click(); await w(800);
+    document.querySelector('#v-home [data-act=start][data-m=review]').click(); await w(2500);
+    const fc = document.querySelector('#fc'); if (!fc) return { card: false, body: document.querySelector('#sbody').innerText.slice(0, 60) };
+    const txt = e => [...e.childNodes].map(n => n.textContent).join(' ').replace(/\\s+/g, ' ').trim();
+    out.front = txt(fc.querySelector('.face.front')); out.frontHasEnglish = /[A-Za-z]{2,}/.test(out.front); out.back = txt(fc.querySelector('.face.back')).slice(0, 40);
+    fc.click(); await w(700); out.turned = fc.classList.contains('flip');
+    out.buttons = [...document.querySelectorAll('#sfoot button')].map(b => b.innerText.replace(/\\n/g, ' ').trim()).join(' / ');
+    document.querySelector('#sfoot [data-act=grade][data-g="3"]').click(); await w(900);
+    const next = txt(document.querySelector('#fc .face.front')); document.querySelector('#sfoot [data-act=undo]').click(); await w(900);
+    out.backReturns = txt(document.querySelector('#fc .face.front')) === out.front && next !== out.front; return out;`)));
 } catch (e) { console.log('FAILED', e.message); }
 finally {
   // ask the browser to quit (that ends all of its processes), then make sure
