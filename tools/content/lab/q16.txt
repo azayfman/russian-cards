@@ -1,0 +1,107 @@
+[seq] Подъём в части в шесть часов. Сначала физподготовка, потом солдаты умываются и убирают казарму. Завтрак начинается в семь тридцать.
+= Reveille at the unit is at six o'clock. First comes PT, then the soldiers wash and tidy the barracks. Breakfast begins at seven thirty.
+? What do the soldiers do between PT and breakfast?
++ They wash and tidy the barracks.
+~ They get themselves ready for breakfast.
+- They have formation and then wash.
+x They do their morning exercises.
+! «Потом» places washing and tidying after PT, and breakfast is last. Formation is not in this text at all.
+
+[infer] Магазин в части открывается после обеда и закрывается в шесть, а занятия у курсантов заканчиваются в шесть тридцать.
+= The shop at the unit opens after dinner and closes at six, and the cadets' classes end at six thirty.
+? What follows for the cadets?
++ On a day of classes they cannot reach the shop before it closes.
+~ The shop's hours are inconvenient for them.
+- The shop does not serve cadets.
+x They have half an hour to shop after class.
+! The shop shuts thirty minutes before classes end. The half hour runs the wrong way. Nothing says cadets are not served.
+
+[num] В роте четыре взвода, а в каждом взводе три отделения по десять человек.
+= There are four platoons in the company, and in each platoon three squads of ten men.
+? How many soldiers are there in the company's squads?
++ 120.
+~ More than a hundred.
+- 30.
+x 12.
+! Four platoons times three squads times ten men is 120. Thirty is one platoon; twelve is the number of squads, not of men.
+
+[cause] Стрельбу сегодня закончили рано: после обеда начался сильный дождь, и на полигоне стало темно.
+= The shooting was ended early today: after dinner heavy rain began and it grew dark on the range.
+? Why did the shooting end early?
++ Heavy rain set in and the range grew dark.
+~ The weather turned bad.
+- It grew dark because evening had come.
+x The shooting had been planned to end before dinner.
+! The colon introduces two linked causes, rain and darkness. The darkness came with the rain after dinner, not with the evening.
+
+[ref] Сержант Орлов учит рядового Белова стрелять из пулемёта. Он служит только третий месяц, но уже стреляет лучше, чем многие.
+= Sergeant Orlov is teaching Private Belov to fire a machine gun. He has been serving for only three months, but he already shoots better than many.
+? Who shoots better than many others?
++ Private Belov, the newcomer who is being taught.
+~ One of the two men named.
+- Sergeant Orlov, the instructor.
+x Neither: both are beginners.
+! «Служит только третий месяц» cannot describe a sergeant who instructs others, so «он» is the private. Meaning, not grammar, settles it.
+
+[seq] До службы Игорь работал на заводе. После службы он учился в институте, а сейчас учит детей в школе.
+= Before his service Igor worked at a factory. After his service he studied at an institute, and now he teaches children at a school.
+? What did Igor do straight after his military service?
++ He studied at an institute.
+~ He went on with his education.
+- He became a schoolteacher.
+x He worked at a factory.
+! «До службы» is the factory, «после службы» the institute, «сейчас» the school. Teaching came later; the factory came before.
+
+[tone] — Товарищ старшина, можно спросить? — Спрашивайте. Только быстро: построение через минуту.
+= "Comrade First Sergeant, may I ask something?" "Go ahead. Only be quick: formation is in a minute."
+? How does the first sergeant respond?
++ He allows the question but makes it plain there is almost no time.
+~ He allows the question.
+- He refuses because formation is about to begin.
+x He is glad to have a long talk.
+! «Спрашивайте» is permission; «только быстро» limits it. He does not refuse.
+
+[main] Мой дедушка был моряк, отец — лётчик, а старший брат служит в пехоте. Я учусь в военном институте и буду переводчиком. В нашей семье служат все.
+= My grandfather was a sailor, my father a pilot, and my older brother serves in the infantry. I study at a military institute and will be a translator. In our family everyone serves.
+? What is the point of this text?
++ Service is a family tradition, though each man chose a different branch.
+~ The speaker's family includes a sailor, a pilot and an infantryman.
+- The speaker wants to be a pilot like his father.
+x The speaker is the first in his family to serve.
+! The last sentence states the point; the list before it is its evidence. He will be a translator, not a pilot.
+
+[vocab] Наш полк стоит на севере, у моря, уже двадцать лет.
+= Our regiment has been stationed in the north, by the sea, for twenty years.
+? What does «стоит» mean in this sentence?
++ Is stationed.
+~ Is located.
+- Is standing in formation.
+x Costs.
+! Of a military unit, «стоять» means to be based somewhere. "Is located" is true of any building or town; "stationed" is the exact sense here. Twenty years rules out a formation.
+
+[infer] Занятие началось без рядового Смирнова: он был у врача. Командир взвода сказал, что знает об этом.
+= The class began without Private Smirnov: he was at the doctor's. The platoon commander said that he knew about it.
+? What can be concluded?
++ Smirnov's absence was known to the commander and accepted.
+~ Smirnov missed the beginning of the class.
+- Smirnov will be punished for being late.
+x Smirnov was in class from the start.
+! «Знает об этом» means the absence was no surprise. Punishment is nowhere suggested.
+
+[purpose] Внимание! В пятницу с девяти до двух на полигоне стрельба. Дорога через лес будет закрыта. В город можно ехать только через мост.
+= Attention! On Friday from nine to two there is shooting on the range. The road through the forest will be closed. The only way to town is over the bridge.
+? What is this notice for?
++ To warn that the forest road is closed during Friday's shooting and to name the other route.
+~ To announce shooting practice on Friday.
+- To forbid all trips to town on Friday.
+x To say that the bridge will be closed.
+! The shooting is the reason; the closed road and the bridge route are what readers need to act on. Trips to town remain possible.
+
+[detail] Старшина открывает склад в восемь, но оружие выдаёт только с девяти, после построения.
+= The first sergeant opens the storeroom at eight, but issues weapons only from nine, after formation.
+? When can a soldier get his weapon?
++ From nine o'clock, once formation is over.
+~ Not as soon as the storeroom opens.
+- From eight, when the storeroom opens.
+x Only before formation.
+! «Открывает в восемь» and «выдаёт только с девяти» are two different times; the «но» between them is the trap.

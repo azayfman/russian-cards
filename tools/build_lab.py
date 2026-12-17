@@ -129,12 +129,15 @@ FIXED = {'или': 'и́ли', 'если': 'е́сли', 'очень': 'о́че
 unknown, ambiguous = [], []
 # Where one spelling has two stresses, the word before it usually tells which form it is.
 GEN_BEFORE = set('''нет два две три четыре оба обе полтора полторы у из до после около без для от с со много мало сколько немного несколько больше меньше стакан стакана бутылка бутылку бутылки чашка чашку чашки пачка пачку пачки кусок куска
-    цвет цвета центр центра было будет кроме вместо напротив мимо вокруг против среди ни'''.split())
+    ложка ложки ложку стакана килограмм килограмма литр литра половина половину половины пол цвет цвета центр центра было будет кроме вместо напротив мимо вокруг против среди ни'''.split())
 PL_BEFORE = set('эти все мои твои наши ваши свои такие какие многие некоторые другие разные'.split())
-PREFER = {'минут': 'мину́т', 'потом': 'пото́м', 'домой': 'домо́й', 'пока': 'пока́', 'мою': 'мою́', 'моей': 'мое́й', 'большой': 'большо́й', 'большая': 'больша́я', 'большие': 'больши́е', 'большое': 'большо́е', 'большую': 'большу́ю', 'большим': 'больши́м', 'больших': 'больши́х',
+PREFER = {'начал': 'на́чал', 'продуктов': 'проду́ктов', 'добры': 'добры́', 'парке': 'па́рке', 'утра': 'утра́', 'вечера': 'ве́чера', 'минут': 'мину́т', 'потом': 'пото́м', 'домой': 'домо́й', 'пока': 'пока́', 'мою': 'мою́', 'моей': 'мое́й', 'большой': 'большо́й', 'большая': 'больша́я', 'большие': 'больши́е', 'большое': 'большо́е', 'большую': 'большу́ю', 'большим': 'больши́м', 'больших': 'больши́х',
           'большого': 'большо́го', 'большом': 'большо́м', 'дорогой': 'дорого́й', 'дорогая': 'дорога́я', 'дорогие': 'дороги́е', 'дорогое': 'дорого́е', 'дорогую': 'дорогу́ю', 'дорого': 'до́рого', 'мало': 'ма́ло', 'часов': 'часо́в', 'часы': 'часы́', 'пошли': 'пошли́', 'нашли': 'нашли́', 'пили': 'пи́ли',
           'знаком': 'знако́м', 'вести': 'вести́', 'жил': 'жил', 'города': None, 'видите': 'ви́дите', 'ходите': 'хо́дите', 'любите': 'лю́бите', 'пишите': 'пиши́те', 'смотрите': 'смо́трите', 'купите': 'ку́пите', 'скажите': 'скажи́те', 'покажите': 'покажи́те', 'уже': 'уже́', 'тоже': 'то́же'}
-def by_context(tok, cand, prev, nxt):
+SOFT = {'начало': 'на́чало', 'метров': 'ме́тров', 'лесе': 'ле́се', 'начала': 'начала́', 'масла': 'ма́сла', 'сахара': 'са́хара', 'яйца': 'я́йца', 'полка': 'по́лка', 'дорога': 'доро́га', 'видно': 'ви́дно', 'километров': 'киломе́тров', 'страны': 'страны́', 'лета': 'ле́та', 'воды': 'воды́', 'города': 'го́рода', 'письма': 'письма́', 'окна': 'окна́', 'слова': 'сло́ва', 'места': 'ме́ста', 'дела': 'де́ла', 'моря': 'мо́ря', 'поля': 'по́ля',
+        'цены': 'цены́', 'реки': 'реки́', 'горы': 'го́ры', 'руки': 'руки́', 'ноги': 'ноги́', 'семьи': 'семьи́', 'сестры': 'сестры́', 'жены': 'жены́', 'войны': 'войны́', 'зимы': 'зимы́', 'весны': 'весны́', 'стены': 'стены́', 'земли': 'земли́', 'игры': 'игры́', 'травы': 'травы́', 'головы': 'головы́',
+        'учителя': 'учи́теля', 'доктора': 'до́ктора', 'поезда': 'по́езда', 'вечера': 'ве́чера', 'берега': 'бе́рега', 'леса': 'ле́са', 'острова': 'о́строва', 'номера': 'но́мера', 'адреса': 'а́дреса', 'дома': 'до́ма', 'цвета': 'цве́та', 'года': 'го́да', 'мира': 'ми́ра'}
+def by_context(tok, cand, prev, nxt, ctx=''):
     k = key(tok); p = key(prev or '')
     if k in ('стоит', 'стоят'):
         money = re.search(r'сколько|рубл|копе|дорого|дёшево|недорого|доллар|\d|больше|меньше|тысяч|сто|сот', (prev or '') + ' ' + (nxt or ''), re.I)
@@ -143,20 +146,28 @@ def by_context(tok, cand, prev, nxt):
     if k == 'часа': return 'часа́' if p in ('два', 'три', 'четыре', 'полтора') or re.search(r'[234]$', prev or '') else 'ча́са'
     if k == 'дома': return 'дома́' if p in PL_BEFORE or (prev or '').endswith(('ые', 'ие')) else 'до́ма'
     if PREFER.get(k): return PREFER[k]
+    loc = [x for x in cand if x.endswith(('у́', 'ю́'))]      # в саду́, на берегу́
+    if loc and len(cand) == 2: return loc[0] if p in ('в', 'во', 'на') else next(x for x in cand if x not in loc)
+    imp = [x for x in cand if x.endswith(('и́те', 'и́', 'и́тесь', 'и́сь'))]      # но́сите (you wear) or носи́те (wear!)
+    if imp and len(cand) == 2 and k.endswith(('ите', 'и', 'итесь', 'ись')) and any(key(x) in form2lem and LEM['verbs'].get(l) for x in cand for l in form2lem.get(key(x), ())):
+        ind = next(x for x in cand if x not in imp)
+        if k.endswith(('ите', 'итесь')): return ind if re.search(r'(^|\s)вы(\s|$)', ctx) else imp[0] if '!' in nxt or re.search('пожалуйста|будьте|давайте', ctx + ' ' + nxt) else None
     sg, pl = set(), set()
     for lk in form2lem.get(k, ()):
         for r in LEM['nouns'].get(lk, []):
             sg |= {x for x in variants(r.get('sg_gen')) if key(x) == k}; pl |= {x for s in ('pl_nom', 'pl_acc') for x in variants(r.get(s)) if key(x) == k}
     genlike = p in GEN_BEFORE or re.search(r'(ого|его|ой|ей)$', p or '') and len(p) > 3
     if sg and genlike and len(sg - pl) == 1: return next(iter(sg - pl))
-    if pl and (p in PL_BEFORE or re.search(r'(ые|ие)$', p or '')) and len(pl - sg) == 1: return next(iter(pl - sg))
+    if pl and len(pl - sg) == 1 and (p in PL_BEFORE or p in ('на', 'в', 'за', 'про', 'через') or re.search(r'(ые|ие)$', p or '') or re.match(r'\S*(ут|ют|ат|ят|ли|лись|ются|утся|атся|ятся)(\s|$)', nxt or '')): return next(iter(pl - sg))
     exact = {x for x in cand if bare(x) == tok.lower()}      # сестры is not сёстры
-    return next(iter(exact)) if len(exact) == 1 else None
+    if len(exact) == 1: return next(iter(exact))
+    return SOFT.get(k)      # the commoner reading, when nothing around the word decides
 def stress(text, where='', before=''):
     text = acc(text)
     def fix(m):
         tok = m.group(0)
         if nvow(tok) < 2 or A in tok or 'ё' in tok.lower(): return tok
+        if text[max(0, m.start() - 1):m.start()] == '-' and (m.start() < 2 or not text[m.start() - 2].isalpha()): return tok      # an ending quoted on its own: -ывать, -ую
         if len(tok) <= 4 and (text[max(0, m.start() - 1):m.start()] == '-' or text[m.end():m.end() + 1] == '-') and key(tok) in ('то', 'нибудь', 'либо', 'кое', 'таки', 'по'): return tok
         k = key(tok); fx = FIXED.get(tok.lower())
         if fx: return fx[0].upper() + fx[1:] if tok[0].isupper() else fx
@@ -167,7 +178,7 @@ def stress(text, where='', before=''):
             return tok
         if len(cand) > 1:
             pw = re.findall('[а-яёА-ЯЁ' + A + r'\d]+', before + ' ' + text[:m.start()]); nw = re.findall('[а-яёА-ЯЁ' + A + r'\d]+', text[m.end():])
-            v = by_context(tok, cand, bare(pw[-1]).lower() if pw else '', bare(' '.join(nw[:3])).lower())
+            v = by_context(tok, cand, bare(pw[-1]).lower() if pw else '', bare(' '.join(nw[:3])).lower() + (' !' if '!' in text[m.end():] else ''), bare(' '.join(pw[-6:])).lower())
             if not v or key(v) != k: ambiguous.append((tok, sorted(cand), where)); return tok
             cand = {v}
         v = next(iter(cand)); res = ''; j = 0
@@ -183,6 +194,7 @@ NAMES = set('''анна иван мария сергей ольга виктор
     джон мэри том анна-мария майкл джеймс сара эмма роберт дэвид линда билл смит джонсон браун миллер
     москва петербург санкт-петербург россия америка киев минск казань сочи новосибирск владивосток екатеринбург иркутск байкал волга нева сибирь урал кавказ крым арбат кремль эрмитаж калифорния монтерей вашингтон нью-йорк техас флорида лондон париж берлин рим токио пекин китай
     германия франция англия италия испания япония канада мексика украина беларусь казахстан грузия армения турция египет индия европа азия африка аляска мурманск омск томск самара воронеж ростов волгоград красноярск хабаровск якутск калининград севастополь ялта одесса рига таллин вильнюс
+    ира петя вася гриша лёва толя валя люба рита алла инна жанна диана эля тамара зина клава фёдор степан семён захар глеб лев марк ян
     пушкин толстой чехов достоевский гоголь чайковский гагарин ленин сталин путин горбачёв ельцин менделеев ломоносов'''.split())
 def is_name(tok):
     if not tok[:1].isupper(): return False
@@ -219,6 +231,9 @@ for lk in list(MAN) + ['наш', 'ваш', 'один', 'быть']:      # the f
         for s, v in f.items():
             if s != '_asp':
                 for x in v: FORMS.setdefault(key(x), set()).add(x); form2lem.setdefault(key(x), set()).add(lk)
+for x in "по'рте ле'се".split(): FORMS.setdefault(key(acc(x)), set()).add(acc(x))
+for x in "напи'сано сде'лано ска'зано закры'то откры'то за'нято гото'во ну'жно".split(): FORMS.setdefault(key(acc(x)), set()).add(acc(x))
+for x in "пяти' шести' семи' восьми' девяти' десяти' двадцати' тридцати' сорока' ста пятью' шестью' семью' восемью' девятью' десятью' двух трёх четырёх двум трём четырём двумя' тремя' четырьмя' обо'их обе'их полу'тора полу'торы".split(): FORMS.setdefault(key(acc(x)), set()).add(acc(x))
 COURSE_KEYS = sorted(k for k in acc_set if len(k) >= 6)
 def course_like(k):      # a course word the dictionary lacks (физподготовка), in any of its endings
     return any(k[:len(c) - 2] == c[:len(c) - 2] and abs(len(k) - len(c)) <= 3 for c in COURSE_KEYS if c[:4] == k[:4])
@@ -345,6 +360,7 @@ def pair(word, lemmas, n, seed):
                 x = form_at(ee[0][1], swap)
                 if x and key(x) != key(word) and key(x) not in [key(o) for o in out]: out.append(x)
     return (out, stressed)
+mono = lambda t: re.sub('[а-яёА-ЯЁ' + A + ']+', lambda m: m.group(0).replace(A, '') if nvow(m.group(0)) < 2 else m.group(0), t)      # a one-syllable word needs no stress mark
 def cap_like(x, like): return x[0].upper() + x[1:] if like[:1].isupper() and x else x
 
 # ---------------------------------------------------------------- sources
@@ -415,7 +431,7 @@ def build_sentences(n, files):
             a_out = ans if A in acc(ans) or "'" in ans else (st_ans or ans)
             pre, post = ru[:m.start()], ru[m.end():]
             a_out = stress(cap_like(a_out, ans) if st_ans and a_out == st_ans else a_out, where, pre)
-            wrong = [stress(cap_like(w, ans), where) for w in wrong]
+            wrong = [mono(stress(cap_like(w, ans), where)) for w in wrong]; a_out = mono(a_out)
             if re.search(r"(^|[\s,«(-])(я|ты)[\s,]", ' ' + bare(ru).lower()) and len(answers) == 1 and verified and len(words) == 1:
                 ee = [f for l in hl for t, f in entries(l) if t == 'v']
                 if any(s in ('past_m', 'past_f') for f in ee for s in slots_of(f, ans)): REPORT and print('  gender?', where, filled)
@@ -501,7 +517,7 @@ def build_passages(n, files):
                     if not hit: bad(where, f'question {qi + 1}: the quote is not in the passage: {e[:40]}')
                     ev += [x for x in hit if x not in ev]
                 qout.append([q['t'], q['q'], q['c'], ev]); stats['pq'] += 1
-            g = {}; toks = re.findall(WORD, bare(text))
+            g = {}; toks = re.findall(WORD, bare(h[0] + ' ' + text))
             for a, b in gl.items():      # the author's glosses reach every form of the word they name
                 ak = key(bare(a)); label = lambda k: (bare(a) + ': ' if k != ak else '') + b
                 if ' ' in a:

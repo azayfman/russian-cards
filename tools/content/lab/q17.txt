@@ -1,0 +1,107 @@
+[infer] Официант сказал: «Рыбу сегодня не заказывайте, возьмите лучше мясо».
+= The waiter said: "Don't order the fish today; you had better take the meat."
+? What does the waiter's advice imply?
++ In his view the fish is not good today and the meat is the safer choice.
+~ He recommends the meat.
+- The restaurant has run out of fish.
+x The meat is not worth ordering today.
+! He tells them not to order the fish, so it is on the menu; he simply warns against it. «Лучше» sets the meat above it. "He recommends the meat" is true but misses the warning.
+
+[cause] Марина начала готовить ужин в пять часов, но приготовила его только в восемь: в шесть позвонила подруга, и они говорили полтора часа.
+= Marina began cooking supper at five o'clock but had it ready only at eight: at six a friend called, and they talked for an hour and a half.
+? Why was supper ready so late?
++ A friend's phone call took an hour and a half out of the cooking.
+~ Marina was interrupted while she cooked.
+- Marina only began cooking at eight.
+x The friend came over and they cooked together.
+! «Начала готовить в пять» is the start, «приготовила в восемь» is the result; the colon gives the cause. «Позвонила» is a phone call, not a visit.
+
+[num] Мы заказали две пиццы и три стакана сока. Пицца стоит четыреста рублей, а сок — сто. Антон заплатил половину.
+= We ordered two pizzas and three glasses of juice. A pizza costs four hundred rubles and a juice one hundred. Anton paid half.
+? How much did Anton pay?
++ 550 rubles.
+~ Half of the bill.
+- 500 rubles.
+x 1,100 rubles.
+! Two pizzas are 800, three juices 300, so the bill is 1,100 and half of it is 550. "Half of the bill" is true but the figures are all there.
+
+[seq] Сначала закуска, потом первое — горячий суп, на второе рыба или мясо, и только потом десерт и чай.
+= First the appetizer, then the first course, a hot soup; for the main course fish or meat, and only then dessert and tea.
+? When does the soup come?
++ After the appetizer and before the fish or meat.
+~ Before dessert.
+- At the very beginning of the meal.
+x Together with the tea.
+! The order is закуска, первое (суп), второе, десерт. The soup is called «первое» but the appetizer comes ahead of it.
+
+[cause] Я не купил сыр: в продуктовом магазине он стоил слишком дорого, а на рынок я пойти не успел.
+= I didn't buy the cheese: in the grocery store it cost too much, and I had no time to get to the market.
+? Why does the speaker have no cheese?
++ The store's price was too high and he had no time to go to the market.
+~ He did not want to pay what the store was asking.
+- The market had already sold out of cheese.
+x He left the cheese behind in the store.
+! Two reasons follow the colon, one for each place. The second choice gives only the first of them.
+
+[tone] — Суп холодный, мясо солёное, а счёт — три тысячи! Отличный ресторан, спасибо за совет!
+= "The soup is cold, the meat is salty, and the bill is three thousand! An excellent restaurant, thanks for the advice!"
+? What is the speaker's attitude?
++ Sarcastic: he blames the person who recommended the place.
+~ He is unhappy with the restaurant.
+- He is thankful for the tip in spite of a few faults.
+x He thinks the meal was worth the money.
+! After three complaints, «отличный ресторан» and «спасибо за совет» can only be irony aimed at whoever gave the advice.
+
+[vocab] Бабушка положила в суп слишком много соли, и есть его было нельзя.
+= Grandmother put too much salt in the soup, and it could not be eaten.
+? What does «нельзя» mean here?
++ The soup was impossible to eat.
+~ The soup did not taste good.
+- Grandmother would not let anyone eat the soup.
+x The soup needed more salt.
+! «Нельзя» can mean "forbidden" or "impossible". The cause given, too much salt, makes it "impossible". "Did not taste good" is true but weaker than what is said.
+
+[ref] Мама дала Лене список и деньги и сказала: «Купи всё, что здесь написано, а если в магазине не будет масла, возьми его на рынке».
+= Mum gave Lena a list and money and said: "Buy everything that is written here, and if there is no butter in the store, get it at the market."
+? What is Lena to get at the market?
++ The butter, if the store has none.
+~ Something from the shopping list.
+- Everything on the list.
+x The money.
+! «Его» points back to «масла» in the same sentence. The market is only the fallback for that one item; everything else comes from the store.
+
+[main] В России обедают обычно в час или в два. Обед — это не бутерброд и чай, а суп, второе и часто десерт. Ужинают дома, всей семьёй, около семи.
+= In Russia people usually have dinner at one or two o'clock. Dinner is not a sandwich and tea but soup, a main course and often dessert. Supper is eaten at home, with the whole family, at about seven.
+? What is this text about?
++ When and how Russians usually have their main meals.
+~ What a Russian dinner consists of.
+- Why Russians eat more at midday than in the evening.
+x How to cook a Russian dinner.
+! It gives times and habits for both dinner and supper. The make-up of dinner is one sentence of three. No reasons are given, so "why" goes beyond the text.
+
+[infer] — Сколько с меня? — Четыреста двадцать. — Вот пятьсот. — А двадцать рублей у вас есть?
+= "How much do I owe?" "Four hundred and twenty." "Here is five hundred." "Do you have twenty rubles?"
+? Why does the cashier ask for twenty rubles?
++ To hand back an even hundred instead of eighty in change.
+~ To make giving change easier.
+- Because five hundred rubles is not enough.
+x Because the price has gone up by twenty rubles.
+! With 500 the change is 80; with 520 it is exactly 100. Five hundred is more than enough.
+
+[detail] Перевести статью Ира закончила в четверг, а рассказ начала переводить в пятницу и ещё не закончила.
+= Ira finished translating the article on Thursday; the story she began translating on Friday and has not finished yet.
+? Where do Ira's two translations stand?
++ The article is done; the story is still in progress.
+~ She has finished one of the two.
+- Both were finished by Friday.
+x She has not begun the story yet.
+! «Закончила» goes with the article. For the story: «начала» and «ещё не закончила».
+
+[purpose] Мама пишет: «Саша, я буду поздно. Суп на плите, только разогрей. Хлеба нет — купи, деньги на столе. И не ешь мороженое до ужина!»
+= Mum writes: "Sasha, I will be late. The soup is on the stove, just heat it up. There is no bread, so buy some; the money is on the table. And don't eat ice cream before supper!"
+? What is the note mainly for?
++ To tell Sasha how to manage supper alone: heat the soup and buy bread.
+~ To tell Sasha that his mother will be late.
+- To ask Sasha to cook soup for supper.
+x To let Sasha have ice cream instead of supper.
+! Her being late is the reason for the note; the instructions are its purpose. The soup is already made: «только разогрей».

@@ -79,7 +79,6 @@
 Извините, у меня нет {ручки|ручка}. = Sorry, I don't have a pen.
 В деревне нет {больницы|больница}. = There is no hospital in the village.
 На этом платье нет {цены|цена}. = There is no price on this dress.
-У курсанта нет {свободного времени|свободное время}. = A cadet has no free time.
 У неё нет {дублёнки|дублёнка}. = She doesn't have a sheepskin coat.
 В этом отделе нет {обуви|обувь}. = There are no shoes in this department.
 У моего друга нет {собаки|собака}. = My friend doesn't have a dog.
@@ -87,19 +86,15 @@
 В отделе сейчас нет {продавца|продавец}. = There is no salesman in the department right now.
 Здесь нет {остановки|остановка}. = There is no stop here.
 У ребёнка нет {шапки|шапка}. = The child has no hat.
-В общежитии нет {горячей воды|горячая вода}. = There is no hot water in the dormitory.
-У меня нет {кредитной карточки|кредитная карточка}. = I don't have a credit card.
 У меня нет {денег|деньги}. = I have no money.
 У него нет {сына|сын}, только дочь. = He has no son, only a daughter.
 Сегодня в отделе нет {перерыва|перерыв}. = There is no break in the department today.
 В этом районе нет {школы|школа}. = There is no school in this district.
-У этой девушки нет {зимней одежды|зимняя одежда}. = This girl has no winter clothes.
 В кармане нет {ключа|ключ}. = The key is not in the pocket.
 В нашей столовой сегодня нет {рыбы|рыба}. = There is no fish in our mess hall today.
 На этой неделе нет {распродажи|распродажа}. = There is no sale this week.
 У нашего соседа нет {гаража|гараж}. = Our neighbour has no garage.
 В этом слове нет {ошибки|ошибка}. = There is no mistake in this word.
-У неё нет {тёплого шарфа|тёплый шарф}. = She doesn't have a warm scarf.
 В рекламе нет {адреса|адрес}. = There is no address in the advertisement.
 У нас дома нет {сахара|сахар}. = We have no sugar at home.
 
@@ -122,10 +117,8 @@
 Вчера в магазине не было {молока|молоко}. = There was no milk in the store yesterday.
 Завтра не будет {урока|урок}. = There will be no lesson tomorrow.
 В субботу не будет {экзамена|экзамен}. = There will be no exam on Saturday.
-У неё не было {зимней куртки|зимняя куртка}. = She didn't have a winter jacket.
 В понедельник у нас не будет {физподготовки|физподготовка|физподготовка, физподготовку, физподготовке}. = We won't have PT on Monday.
 Вчера на уроке не было {преподавателя|преподаватель}. = The teacher wasn't at the lesson yesterday.
-Завтра у меня не будет {свободного времени|свободное время}. = I won't have any free time tomorrow.
 Раньше в этом городе не было {аэропорта|аэропорт}. = There used to be no airport in this town.
 У бабушки никогда не было {шубы|шуба}. = Grandmother never had a fur coat.
 На прошлой неделе в отделе не было {скидки|скидка}. = There was no discount in the department last week.
@@ -172,18 +165,6 @@
 У {студентки|студентка} нет словаря. = The student has no dictionary.
 У {продавщицы|продавщица} нет времени на разговоры. = The saleswoman has no time for conversations.
 У {водителя|водитель} есть карта города. = The driver has a map of the city.
-У {моего брата|мой брат} есть кожаная куртка. = My brother has a leather jacket.
-У {моей сестры|моя сестра} четыре сумки. = My sister has four bags.
-У {нашего преподавателя|наш преподаватель} есть машина. = Our teacher has a car.
-У {старшего брата|старший брат} есть дублёнка. = My older brother has a sheepskin coat.
-У {младшей сестры|младшая сестра} нет тёплой шапки. = My younger sister has no warm hat.
-У {этого студента|этот студент} хороший словарь. = This student has a good dictionary.
-У {этой женщины|эта женщина} дорогая шуба. = This woman has an expensive fur coat.
-У {нового курсанта|новый курсант} много вопросов. = The new cadet has many questions.
-У {твоего отца|твой отец} есть гараж? = Does your father have a garage?
-У {нашей бабушки|наша бабушка} большой сад. = Our grandmother has a big garden.
-У {вашего сына|ваш сын} хороший русский язык. = Your son has good Russian.
-У {моей подруги|моя подруга} завтра день рождения. = It is my friend's birthday tomorrow.
 
 # upron | У меня, у него, у них | After {у} the pronoun is genitive: {у меня}, {у тебя}, {у него}, {у неё}, {у нас}, {у вас}, {у них}. Он, она and они take н- after a preposition.
 Это мой брат. У {него|он} есть машина. = This is my brother. He has a car.
@@ -324,3 +305,24 @@
 Наша рота стреляет лучше, чем первая {рота|рота}. = Our company shoots better than the first company.
 Мой словарь лучше, чем твой {учебник|учебник}. = My dictionary is better than your textbook.
 Я отдыхаю меньше, чем мой {друг|друг}. = I rest less than my friend.
+
+# gen.adj | Ahead: adjective + noun in the genitive | Masculine and neuter adjectives take {-ого / -его}, feminine ones {-ой / -ей}: {нет свободного времени}, {у моей сестры}, {много домашней работы}. Lesson 21 teaches this in full.
+У курсанта нет {свободного времени|свободное время}. = A cadet has no free time.
+В общежитии нет {горячей воды|горячая вода}. = There is no hot water in the dormitory.
+У меня нет {кредитной карточки|кредитная карточка}. = I don't have a credit card.
+У этой девушки нет {зимней одежды|зимняя одежда}. = This girl has no winter clothes.
+У неё нет {тёплого шарфа|тёплый шарф}. = She doesn't have a warm scarf.
+У неё не было {зимней куртки|зимняя куртка}. = She didn't have a winter jacket.
+Завтра у меня не будет {свободного времени|свободное время}. = I won't have any free time tomorrow.
+У {моего брата|мой брат} есть кожаная куртка. = My brother has a leather jacket.
+У {моей сестры|моя сестра} четыре сумки. = My sister has four bags.
+У {нашего преподавателя|наш преподаватель} есть машина. = Our teacher has a car.
+У {старшего брата|старший брат} есть дублёнка. = My older brother has a sheepskin coat.
+У {младшей сестры|младшая сестра} нет тёплой шапки. = My younger sister has no warm hat.
+У {этого студента|этот студент} хороший словарь. = This student has a good dictionary.
+У {этой женщины|эта женщина} дорогая шуба. = This woman has an expensive fur coat.
+У {нового курсанта|новый курсант} много вопросов. = The new cadet has many questions.
+У {твоего отца|твой отец} есть гараж? = Does your father have a garage?
+У {нашей бабушки|наша бабушка} большой сад. = Our grandmother has a big garden.
+У {вашего сына|ваш сын} хороший русский язык. = Your son has good Russian.
+У {моей подруги|моя подруга} завтра день рождения. = It is my friend's birthday tomorrow.
