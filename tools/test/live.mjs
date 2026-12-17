@@ -1,7 +1,7 @@
 // Open the live site in a headless Edge with an empty profile, wait for the service worker, then go offline and reload.
 //   node tools/test/live.mjs [url]
 // Needs Edge or Chrome installed. Uses a throw-away profile folder beside this file and removes it afterwards.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,5 +31,14 @@ try {
   await send('Page.reload', { ignoreCache: false }); await sleep(5000);
   console.log('offline reload:', JSON.stringify(await evalJs(`for (let i = 0; i < 30 && document.querySelector('#v-home .boot'); i++) await new Promise(r => setTimeout(r, 500)); const img = await fetch('themes/stanczyk/thumb.webp').then(r => r.status).catch(e => 'ERR'); const ver = await fetch('__ver').then(r => r.text()).catch(e => 'ERR'); return { booted: !document.querySelector('#v-home .boot'), starts: document.querySelectorAll('#v-home [data-act=start]').length, onLine: navigator.onLine, thumb: img, ver, appVer: window.__VER, home: document.querySelector('#v-home').innerText.slice(0, 60).replace(/\\n/g, ' | ') };`)));
 } catch (e) { console.log('FAILED', e.message); }
-finally { try { ws && ws.close(); } catch (e) { } try { child.kill(); } catch (e) { } await sleep(800); try { rmSync(prof, { recursive: true, force: true }); } catch (e) { } }
+finally {
+  // ask the browser to quit (that ends all of its processes), then make sure
+  const gone = new Promise(r => child.once('exit', r));
+  try { await Promise.race([send('Browser.close'), sleep(3000)]); } catch (e) { }
+  try { ws && ws.close(); } catch (e) { }
+  await Promise.race([gone, sleep(5000)]);
+  try { if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' }); else child.kill(); } catch (e) { }
+  // the browser lets go of its profile a moment after it exits
+  for (let i = 0; i < 10; i++) { try { rmSync(prof, { recursive: true, force: true, maxRetries: 3, retryDelay: 300 }); } catch (e) { } if (!existsSync(prof)) break; await sleep(500); }
+}
 process.exit(0);
