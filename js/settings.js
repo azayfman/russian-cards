@@ -6,6 +6,7 @@ import { ACCENTS, available } from './themes.js';
 import { SOUND_PACKS, AMBIENCES, ruVoices } from './audio.js';
 import { numKinds } from './drills.js';
 import { labRows } from './lab.js';
+import { iconRow } from './appicon.js';
 import { LESSONS, lessonLabel, lessonName, isCustom, audioCount, AUDIO } from './data.js';
 
 export const SPEC = {
@@ -21,6 +22,7 @@ export const SECTIONS = () => [
   ['Painting and look', 'palette', () => { const t = currentTheme(); return [
     `<button class="row" data-act="themes"><i class="lead" style="background:url(themes/${t.id}/thumb.webp) center/cover;width:54px;height:40px;border-radius:9px"></i><span>${esc(t.name)}<small>${esc(t.artist)} · ${available().length} paintings to choose from</small></span>${ic('next')}</button>`,
     act('gaze', 'Just look at it', 'Hide everything and watch the painting move', { icon: 'eye' }), act('art', 'About this painting', 'See the whole canvas and read its story', { icon: 'image' }),
+    iconRow(),
     seg('themeRotate', 'Change the painting', 'A different painting from the gallery', [['off', 'Never'], ['daily', 'Every day'], ['open', 'Each launch']]),
     sel('cardStyle', 'Card material', 'What flashcards are made of', [['theme', 'Chosen by the painting'], ['parchment', 'Parchment'], ['glass', 'Frosted glass'], ['ink', 'Ink black'], ['plain', 'Plain white']]),
     `<div class="row col"><span>Accent colour<small>Buttons, highlights and progress</small></span><div class="sws" style="justify-content:flex-start"><button class="${S.accent === 'theme' ? 'on' : ''}" style="background:conic-gradient(#e2b25a,#d24a3a,#4a9be0,#3fb27a,#e2b25a)" data-act="set" data-k="accent" data-v="theme" data-t="swatch" aria-label="From the painting"></button>${Object.keys(ACCENTS).map(a => `<button class="${S.accent === a ? 'on' : ''}" style="background:${ACCENTS[a]}" data-act="set" data-k="accent" data-v="${a}" data-t="swatch" aria-label="${a}"></button>`).join('')}</div></div>`,

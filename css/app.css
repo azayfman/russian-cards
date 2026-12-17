@@ -587,3 +587,23 @@ svg.chart .ar{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
 .fcback{flex:none;gap:6px;padding:0 14px;min-height:52px}.fcback svg{width:18px;height:18px}.fcback:disabled{opacity:.35}
 .fchint{text-align:center;font:500 12.5px var(--fb);color:var(--mute);margin:0 0 9px;letter-spacing:.01em}
 .fc.backin{animation:fcback .26s cubic-bezier(.2,.9,.3,1) both}@keyframes fcback{from{transform:translateX(-46%) rotate(-7deg);opacity:0}to{transform:none;opacity:1}}
+/* app icon: the preview and the move-and-zoom square */
+.iclead{width:40px;height:40px;border-radius:23%;object-fit:cover;flex:none;background:#000;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.icnow{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0 16px}
+.icbig{width:108px;height:108px;border-radius:23%;object-fit:cover;background:#000;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.icname{font:500 13.5px var(--fb);color:var(--ink);opacity:.9}
+.icv{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto 14px;border-radius:23%;overflow:hidden;background:#000;touch-action:none;cursor:grab;outline:none;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.45);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.icv:active{cursor:grabbing}
+.icv:focus-visible{box-shadow:0 0 0 3px var(--acc),0 14px 34px rgba(0,0,0,.45)}
+.icv canvas{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none}
+.iczoom{display:flex;align-items:center;gap:12px;max-width:340px;margin:0 auto 10px}
+.iczoom input{flex:1}
+.icsteps{margin:14px 0 0;padding:14px 15px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.icsteps b{display:block;font:700 15.5px var(--fb);margin-bottom:6px}
+.icsteps p{margin:0 0 8px;color:var(--mute)}
+.icsteps ol{margin:0 0 4px;padding-left:20px;color:var(--mute)}
+.icsteps li{margin:0 0 6px}
+.icsteps .btn{margin-top:8px}
+.icaddr{color:var(--ink);font-weight:700;word-break:break-all;-webkit-user-select:all;user-select:all}
+label.btn{cursor:pointer}
+.icfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}

@@ -34,7 +34,7 @@ export function closeSheets() { sheetStack = []; sheetClose = null; closeSheet(t
 // drag the sheet down to dismiss it
 (function dragSheet() {
   const sp = $('#sp'); let y0 = 0, dy = 0, drag = false, pid = null, t0 = 0;
-  sp.addEventListener('pointerdown', e => { if (sp.scrollTop > 0 && !e.target.closest('.grab')) return; if (e.target.closest('input,textarea,select,.artview,.scroll')) return; y0 = e.clientY; dy = 0; drag = false; pid = e.pointerId; t0 = Date.now(); });
+  sp.addEventListener('pointerdown', e => { if (sp.scrollTop > 0 && !e.target.closest('.grab')) return; if (e.target.closest('input,textarea,select,.artview,.scroll,.icv')) return; y0 = e.clientY; dy = 0; drag = false; pid = e.pointerId; t0 = Date.now(); });
   sp.addEventListener('pointermove', e => { if (pid !== e.pointerId) return; dy = e.clientY - y0; if (!drag && dy > 12 && sp.scrollTop <= 0) { drag = true; sp.style.transition = 'none'; } if (drag) sp.style.transform = `translateY(${Math.max(0, dy)}px)`; });
   const end = e => { if (pid !== e.pointerId) return; pid = null; if (!drag) return; drag = false; sp.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)'; const v = dy / Math.max(1, Date.now() - t0);
     if (dy > 130 || (v > .7 && dy > 40)) { sp.style.transform = 'translateY(100%)'; setTimeout(() => { sp.style.transition = ''; sp.style.transform = ''; sheetStack = []; closeSheet(true); }, 170); sfx('close'); } else { sp.style.transform = ''; setTimeout(() => sp.style.transition = '', 260); } };

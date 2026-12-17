@@ -17,6 +17,7 @@ import { THEMES, available, setAvail, themeById } from './themes.js';
 import { initFx, enableTilt } from './fx.js';
 import { offlineStatus, downloadAll, registerSW } from './offline.js';
 import { LAB_ACT, renderLab, labHooks, labOnSet, labBusy, labExport, labImport, labReset } from './lab.js';
+import { ICON_ACT, iconApply, iconExport, iconImport, iconClear } from './appicon.js';
 
 VIEWS.cards = renderCards; VIEWS.stats = renderStats; VIEWS.set = renderSettings; VIEWS.lab = renderLab;
 labHooks.refresh = refreshView; labHooks.tab = () => TAB;
@@ -77,6 +78,7 @@ async function importData(txt, replace) {
   for (const u of Array.isArray(j.custom) ? j.custom : []) if (obj(u) && typeof u.id === 'string' && typeof u.ru === 'string' && typeof u.en === 'string' && !have.has(u.id) && !del.has(u.id)) { ST.custom.push(u); if (D && !CARDS[u.id]) addCustom(u); }
   if (Array.isArray(j.revlog)) await importLog(j.revlog);
   if (obj(j.lab)) labImport(j.lab, replace); else if (replace) labReset();
+  if (typeof j.icon === 'string') await iconImport(j.icon, !replace); else if (replace && j.icon === null) iconClear();      // the app icon travels with a backup; merging keeps an icon this device already has
   save('both'); flush(); applyTheme(true); applySettings(); closeSheet(); refreshView(); toast('Backup imported', n + ' card records', 'check'); sfx('done');
 }
 function reminderFile() {
@@ -178,7 +180,7 @@ const ACT = {
   testSounds() { const seq = ['tap', 'on', 'off', 'flip', 'good', 'easy', 'hard', 'again', 'wrong', 'pop', 'combo', 'ach', 'done']; seq.forEach((n, i) => setTimeout(() => sfx(n, i), i * 520)); },
   audioCredits() { creditsSheet(); },
   markBefore(el) { confirmTap(el, () => { const ids = earlier(); markKnown(ids, true); toast(ids.length + ' words marked as known', 'Lessons before ' + lessonLabel(S.cur), 'check'); sfx('done'); }); },
-  async export() { let rows = []; try { rows = await readLog(); } catch (e) { } doExport(JSON.stringify({ ...ST, revlog: rows, lab: labExport(), exported: new Date().toISOString() }), 'russian-cards-backup-' + dkey() + '.json', 'Backup'); },
+  async export() { let rows = []; try { rows = await readLog(); } catch (e) { } doExport(JSON.stringify({ ...ST, revlog: rows, lab: labExport(), icon: iconExport(), exported: new Date().toISOString() }), 'russian-cards-backup-' + dkey() + '.json', 'Backup'); },
   exportDeck() { doExport(deckCards().map(c => plain(c.ru) + '\t' + c.en).join('\n'), 'russian-deck.txt', 'Deck as text'); },
   copyEx(el) { const t = $('#exta'), bk = !!el.dataset.bk; try { navigator.clipboard.writeText(t.value).then(() => { if (bk) setS('lastBackup', Date.now()); toast('Copied', bk ? 'Paste it somewhere outside this phone' : '', 'check'); }, () => { t.select(); toast('Select all and copy', '', 'info'); }); } catch (e) { t.select(); } },
   import() { sheet(`${sheetHead('Import a backup')}<input type="file" id="impf" accept=".json,application/json,text/plain" class="inp" style="padding:10px"><div class="mod">Or paste the backup text</div><textarea class="inp" id="impt" style="min-height:140px"></textarea><div class="frow" style="margin-top:10px"><button class="btn s" data-act="impGo" data-r="1">Replace all</button><button class="btn p" data-act="impGo">Merge</button></div><p class="note">Merge keeps whichever record is newer for each card.</p>`); },
@@ -193,7 +195,7 @@ const ACT = {
   wtog(el) { el.classList.toggle('on'); sfx(el.classList.contains('on') ? 'on' : 'off'); hap(); },
   wgo() { const know = $('#wknow').classList.contains('on'); S.cur = +$('#wcur').value || S.cur; S.lessons = [S.cur]; S.types.c = $('#wverb').classList.contains('on'); S.ambience = $('#wamb').classList.contains('on'); if (know) markKnown(earlier(), true); S.seen = 1; save('both'); closeSheet(); sfx('done'); confetti(70); ambience(); },
 };
-Object.assign(ACT, LAB_ACT);
+Object.assign(ACT, LAB_ACT, ICON_ACT);
 function onSet(k) {
   if (k.startsWith('lab')) labOnSet(k);
   if (SES && !SES.fin && RESTART_KEYS.has(k)) SES.restartOnClose = true;
@@ -255,7 +257,7 @@ async function boot() {
   initFx($('#bg'));
   try { const a = await fetch('data/assets.json').then(r => r.ok ? r.json() : null).catch(() => null); if (a && a.themes) setAvail(a.themes); if (a && a.ver) window.__VER = a.ver; } catch (e) { }
   if (navigator.serviceWorker && navigator.serviceWorker.controller) fetch('__ver').then(r => r.ok ? r.text() : '').then(v => { if (/^\d{4}\.\d/.test(v)) window.__VER = v; }).catch(() => { });
-  pickTheme(); applyTheme(true); applySettings();
+  pickTheme(); applyTheme(true); applySettings(); iconApply();
   if (await restoreIfEmpty()) { location.reload(); return; }
   try { await loadData(); } catch (e) { $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
   if (!LESSONS().includes(S.cur)) S.cur = 18; S.lessons = S.lessons.filter(n => byL[n] || isCustom(n));

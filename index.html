@@ -32,6 +32,8 @@
 <script>
 // Paint the saved theme's base colour before anything loads, so there is no flash.
 try{var s=JSON.parse(localStorage.getItem("rc3")||"{}").set||{};document.documentElement.dataset.theme=s.theme||"stanczyk";var c=localStorage.getItem("rc3bg");if(c)document.documentElement.style.setProperty("--bg",c)}catch(e){}
+// A photo chosen as the app icon (Settings, App icon) goes into the icon links at once: the Home Screen reads them when the app is added.
+try{var p=localStorage.getItem("rc3icon");if(p&&p.length<700000&&/^data:image\/png;base64,[A-Za-z0-9+\/]+=*$/.test(p)){var L=document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]');for(var i=0;i<L.length;i++){L[i].setAttribute("data-orig",L[i].getAttribute("href"));L[i].setAttribute("href",p)}}}catch(e){}
 </script>
 </head>
 <body>
