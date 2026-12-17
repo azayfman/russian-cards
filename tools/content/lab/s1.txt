@@ -1,0 +1,109 @@
+# i.a | И or а | {И} joins things that go together: {это стол и стул}. {А} sets one thing against another: {стол тут, а стул там}. | и, а, да
+Это стол {и} стул. = This is a table and a chair.
+Стол тут, {а} стул там. = The table is here, and the chair is there.
+Это карта {и} доска. = This is a map and a board.
+Карта тут, {а} доска там. = The map is here, and the board is there.
+Это солдат {и} матрос. = This is a soldier and a seaman.
+Он солдат, {а} она курсантка. = He is a soldier, and she is a cadet.
+Тут окно {и} экран. = Here are a window and a screen.
+Окно тут, {а} экран там. = The window is here, and the screen is there.
+Он дома, {а} она в классе. = He is at home, and she is in the classroom.
+Это класс {и} комната. = This is a classroom and a room.
+Это не стол, {а} стул. = This is not a table but a chair.
+Это не карта, {а} экран. = This is not a map but a screen.
+Курсант тут, {а} курсантка там. = The cadet is here, and the woman cadet is there.
+Это дом {и} окно. = This is a house and a window.
+Это не солдат, {а} матрос. = This is not a soldier but a seaman.
+Там доска {и} карта. = Over there are a board and a map.
+Он тут, {а} она там. = He is here, and she is there.
+Это урок? — Да. {А} это? = Is this a lesson? — Yes. And this?
+Это солдат, {а} это курсант. = This is a soldier, and this is a cadet.
+Тут стул {и} стол. = Here are a chair and a table.
+
+# on | Он or она | {Он} for a man, and for a noun ending in a consonant: {стол}, {стул}, {класс}. {Она} for a woman, and for a noun in {-а}: {карта}, {доска}, {комната}. {Оно} for {окно}. | он, она, оно
+Где стол? — {Он} тут. = Where is the table? — It is here.
+Где карта? — {Она} там. = Where is the map? — It is over there.
+Где окно? — {Оно} тут. = Where is the window? — It is here.
+Где стул? — {Он} там. = Where is the chair? — It is over there.
+Где доска? — {Она} тут. = Where is the board? — It is here.
+Где курсант? — {Он} дома. = Where is the cadet? — He is at home.
+Где курсантка? — {Она} в классе. = Where is the woman cadet? — She is in the classroom.
+Где экран? — {Он} там. = Where is the screen? — It is over there.
+Где комната? — {Она} тут. = Where is the room? — It is here.
+Где солдат? — {Он} там. = Where is the soldier? — He is over there.
+Где матрос? — {Он} дома. = Where is the seaman? — He is at home.
+Где дом? — {Он} там. = Where is the house? — It is over there.
+Где класс? — {Он} тут. = Where is the classroom? — It is here.
+Это Антон. {Он} солдат. = This is Anton. He is a soldier.
+Это Анна. {Она} курсантка. = This is Anna. She is a cadet.
+Это Иван. {Он} матрос. = This is Ivan. He is a seaman.
+Это Мария. {Она} дома. = This is Maria. She is at home.
+Это карта. {Она} тут. = This is a map. It is here.
+Это окно. {Оно} там. = This is a window. It is over there.
+Это стул. {Он} тут. = This is a chair. It is here.
+
+# tut.tam | Тут or там | {Тут} is «here», {там} is «over there». | тут, там, дома
+Экран тут, а карта {там}. = The screen is here, and the map is over there.
+Карта там, а доска {тут}. = The map is over there, and the board is here.
+Курсантка тут, а солдат {там}. = The woman cadet is here, and the soldier is over there.
+Окно не тут, а {там}. = The window is not here but over there.
+Экран не там, а {тут}. = The screen is not over there but here.
+Курсант тут, а матрос {там}. = The cadet is here, and the seaman is over there.
+Солдат там, а курсант {тут}. = The soldier is over there, and the cadet is here.
+Дом не тут, а {там}. = The house is not here but over there.
+Комната не там, а {тут}. = The room is not over there but here.
+Я тут, а он {там}. = I am here, and he is over there.
+
+# kto.eto | Кто это? Это… | {Кто} «who» asks about a person. {Это} «this is» introduces the answer and never changes. | кто, это, там
+{Кто} это? — Это солдат. = Who is this? — This is a soldier.
+Кто это? — {Это} курсант. = Who is this? — This is a cadet.
+{Кто} это? — Это матрос. = Who is this? — This is a seaman.
+Кто там? — {Это} Антон. = Who is there? — It is Anton.
+{Кто} он? — Он курсант. = Who is he? — He is a cadet.
+{Это} стол, а это стул. = This is a table, and this is a chair.
+{Кто} она? — Она курсантка. = Who is she? — She is a cadet.
+{Это} класс? — Да. = Is this a classroom? — Yes.
+{Кто} тут? — Тут солдат. = Who is here? — A soldier.
+{Это} карта или экран? = Is this a map or a screen?
+{Кто} дома? — Анна. = Who is at home? — Anna.
+{Это} окно. = This is a window.
+
+# dom | Дом or дома | {Дом} is «a house». {Дома} is «at home». | дом, дома, дому
+Это {дом}. = This is a house.
+Он {дома}. = He is at home.
+Она сейчас {дома}. = She is at home now.
+Там {дом}, а тут класс. = Over there is a house, and here is a classroom.
+Кто {дома}? = Who is at home?
+Курсант не в классе: он {дома}. = The cadet is not in class: he is at home.
+Это не класс, это {дом}. = This is not a classroom, it is a house.
+Анна {дома}, а Антон в классе. = Anna is at home, and Anton is in class.
+Где {дом}? — Там. = Where is the house? — Over there.
+Солдат {дома}? — Да, он дома. = Is the soldier at home? — Yes, he is at home.
+Это {дом}, а это окно. = This is a house, and this is a window.
+Матрос {дома}? — Нет. = Is the seaman at home? — No.
+
+# da.net | Да or нет | {Да} «yes» agrees. {Нет} «no» denies, and the right answer follows. | да, нет, а
+Это стол? — {Да}, это стол. = Is this a table? — Yes, it is a table.
+Это стол? — {Нет}, это стул. = Is this a table? — No, it is a chair.
+Это карта? — {Да}, карта. = Is this a map? — Yes, a map.
+Это карта? — {Нет}, это экран. = Is this a map? — No, it is a screen.
+Он солдат? — {Да}, солдат. = Is he a soldier? — Yes, a soldier.
+Он солдат? — {Нет}, он матрос. = Is he a soldier? — No, he is a seaman.
+Она дома? — {Да}, она дома. = Is she at home? — Yes, she is at home.
+Она дома? — {Нет}, она в классе. = Is she at home? — No, she is in class.
+Это окно? — {Да}, окно. = Is this a window? — Yes, a window.
+Это комната? — {Нет}, это класс. = Is this a room? — No, it is a classroom.
+Это урок? — {Да}, это урок. = Is this a lesson? — Yes, it is a lesson.
+Это доска? — {Нет}, это карта. = Is this a board? — No, it is a map.
+
+# kursant | Курсант or курсантка | A man is {курсант}, a woman is {курсантка}. | курсант, курсантка, курсанты
+Антон — {курсант}. = Anton is a cadet.
+Анна — {курсантка}. = Anna is a cadet.
+Иван — {курсант}, а Мария — курсантка. = Ivan is a cadet, and Maria is a cadet too.
+Олег — курсант, а Нина — {курсантка}. = Oleg is a cadet, and Nina is a cadet too.
+Он {курсант}. = He is a cadet.
+Она {курсантка}. = She is a cadet.
+Кто Анна? — Она {курсантка}. = Who is Anna? — She is a cadet.
+Кто Антон? — Он {курсант}. = Who is Anton? — He is a cadet.
+Сергей и Олег — {курсанты}. = Sergei and Oleg are cadets.
+Ольга — {курсантка}, она в классе. = Olga is a cadet; she is in the classroom.

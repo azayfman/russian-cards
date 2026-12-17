@@ -1,0 +1,147 @@
+# adj | The adjective agrees with its noun | Masculine {-ый / -ий / -ой}, feminine {-ая / -яя}, neuter {-ое / -ее}, plural {-ые / -ие}: {новый дом}, {новая квартира}, {новое окно}, {новые дома}.
+Это {новый|новый} дом. = This is a new house.
+Это {новая|новый} квартира. = This is a new apartment.
+Это {новое|новый} окно. = This is a new window.
+В центре стоят {новые|новый} магазины. = There are new stores in the centre.
+У нас {большой|большой} двор. = We have a big yard.
+У них {большая|большой} квартира. = They have a big apartment.
+Это {большое|большой} здание. = This is a big building.
+Это {большие|большой} города. = These are big cities.
+Это {маленький|маленький} магазин. = This is a small store.
+Это {маленькая|маленький} комната. = This is a small room.
+Это {маленькое|маленький} окно. = This is a small window.
+Это {маленькие|маленький} дети. = These are small children.
+Вот {красивый|красивый} диван. = Here is a beautiful sofa.
+Какая {красивая|красивый} девочка! = What a pretty little girl!
+Это {красивое|красивый} имя. = That is a beautiful name.
+Какие {красивые|красивый} улицы! = What beautiful streets!
+Это {старый|старый} стол. = This is an old table.
+Это {старая|старый} машина. = This is an old car.
+Это {старое|старый} письмо. = This is an old letter.
+Это {старые|старый} книги. = These are old books.
+Вот {хороший|хороший} словарь. = Here is a good dictionary.
+Сегодня {хорошая|хороший} погода. = The weather is good today.
+Это {хорошее|хороший} слово. = That is a good word.
+У меня {хорошие|хороший} друзья. = I have good friends.
+Это {плохой|плохой} карандаш. = This is a bad pencil.
+Сегодня {плохая|плохой} погода. = The weather is bad today.
+Это {синий|синий} стул. = This is a blue chair.
+Это {синяя|синий} ручка. = This is a blue pen.
+Это {синее|синий} море. = This is a blue sea.
+Это {синие|синий} тетради. = These are blue notebooks.
+Вот {белый|белый} стол. = Here is a white table.
+Вот {белая|белый} стена. = Here is a white wall.
+Вот {красное|красный} кольцо. = Here is a red ring.
+Вот {чёрные|чёрный} часы. = Here is a black watch.
+Он {молодой|молодой} человек. = He is a young man.
+Она {молодая|молодой} женщина. = She is a young woman.
+Это {русский|русский} журнал. = This is a Russian magazine.
+Это {русская|русский} газета. = This is a Russian newspaper.
+Это {американская|американский} машина. = This is an American car.
+Это {английское|английский} слово. = This is an English word.
+Сегодня {солнечный|солнечный} день. = Today is a sunny day.
+Сегодня {ясное|ясный} небо. = The sky is clear today.
+
+# kakoj | Какой, какая, какое, какие | «What kind of? Which?» agrees with the noun it asks about: {какой дом}, {какая квартира}, {какое окно}, {какие дома}. | какой, какая, какое, какие
+{Какой} это дом? — Новый. = What kind of house is this? — A new one.
+{Какая} это квартира? — Большая. = What kind of apartment is this? — A big one.
+{Какое} это окно? — Маленькое. = What kind of window is this? — A small one.
+{Какие} это книги? — Русские. = What kind of books are these? — Russian ones.
+{Какая} сегодня погода? = What is the weather like today?
+{Какой} сегодня день? = What day is it today?
+{Какое} это слово? — Английское. = What kind of word is this? — An English one.
+{Какие} у вас дети? — Маленькие. = What are your children like? — Small.
+{Какой} у вас диван? — Новый. = What kind of sofa do you have? — A new one.
+{Какая} у вас машина? — Красная. = What kind of car do you have? — A red one.
+{Какое} у вас кольцо? — Красивое. = What kind of ring do you have? — A beautiful one.
+{Какие} у вас часы? — Чёрные. = What kind of watch do you have? — A black one.
+
+# ord | First, second, third | Ordinal numbers are adjectives: {первый урок}, {первая квартира}, {первое окно}. {Третий} has soft endings: {третья}, {третье}.
+Это {первый|первый} урок. = This is the first lesson.
+Это {первая|первый} квартира. = This is the first apartment.
+Это {первое|первый} окно. = This is the first window.
+Наш дом — {второй|второй}. = Our house is the second one.
+Наша квартира — {вторая|второй}. = Our apartment is the second one.
+Это {второе|второй} слово. = This is the second word.
+Сегодня {третий|третий} урок. = Today is the third lesson.
+Это {третья|третий|третий, третье, третьи} страница. = This is the third page.
+Это {третье|третий|третий, третья, третьи} письмо. = This is the third letter.
+Это {четвёртый|четвёртый} этаж. = This is the fourth floor.
+Это {пятая|пятый} квартира. = This is the fifth apartment.
+Это {шестое|шестой} окно. = This is the sixth window.
+Сегодня {седьмой|седьмой} день. = Today is the seventh day.
+Это {восьмая|восьмой} школа. = This is School No. 8.
+Это {девятое|девятый} слово. = This is the ninth word.
+Это {десятый|десятый} дом. = This is the tenth house.
+Мои {первые|первый} слова были «мама» и «папа». = My first words were "mama" and "papa".
+Это его {вторая|второй} машина. = This is his second car.
+
+# prep | Where: в and на + -е | For place, the noun after {в} «in» or {на} «on, at» takes {-е}: {в магазине}, {в квартире}, {на столе}, {на улице}.
+Книга на {столе|стол}. = The book is on the table.
+Мы в {магазине|магазин}. = We are in the store.
+Дети во {дворе|двор}. = The children are in the yard.
+Мама в {квартире|квартира}. = Mum is in the apartment.
+Словарь на {полке|полка}. = The dictionary is on the shelf.
+Кот на {диване|диван}. = The cat is on the sofa.
+Они на {улице|улица}. = They are outside.
+Отец на {работе|работа}. = Father is at work.
+Студенты в {классе|класс}. = The students are in the classroom.
+Карта на {стене|стена}. = The map is on the wall.
+Мы живём в {доме|дом} номер пять. = We live in house number five.
+Ручка в {сумке|сумка}. = The pen is in the bag.
+Брат в {школе|школа}. = My brother is at school.
+Машина в {гараже|гараж}. = The car is in the garage.
+Письмо в {книге|книга}. = The letter is in the book.
+Ключ на {стуле|стул}. = The key is on the chair.
+Солдаты в {казарме|казарма}. = The soldiers are in the barracks.
+Я на {уроке|урок}. = I am in class.
+Доктор в {больнице|больница}. = The doctor is at the hospital.
+Девочка в {комнате|комната}. = The little girl is in the room.
+Мальчик на {улице|улица}. = The boy is outside.
+Офицер в {штабе|штаб}. = The officer is at headquarters.
+Деньги в {машине|машина}. = The money is in the car.
+Очки на {газете|газета}. = The glasses are on the newspaper.
+
+# vna | В or на | {В} is «in, inside». {На} is «on» a surface, and «at» an open place or an event: {на улице}, {на работе}, {на уроке}. | в, на, о
+Газета лежит {на} диване. = The newspaper is lying on the sofa.
+Продавец работает {в} магазине. = The salesman works in the store.
+Дети {на} улице. = The children are outside.
+Мой папа сейчас {на} работе. = My dad is at work now.
+Диван стоит {в} квартире. = The sofa is in the apartment.
+Большая карта висит {на} стене в классе. = A big map hangs on the wall in the classroom.
+Студенты {на} уроке. = The students are in class.
+Деньги {в} сумке. = The money is in the bag.
+Девочка сидит {на} диване. = The little girl is sitting on the sofa.
+Отец {в} гараже. = Father is in the garage.
+Книги стоят {на} полке. = The books are on the shelf.
+Командир {в} казарме. = The commander is in the barracks.
+Письмо {в} столе. = The letter is in the desk.
+Часы {на} стене. = The clock is on the wall.
+Учительница {в} школе. = The teacher is at school.
+Медсестра работает {в} больнице. = The nurse works at the hospital.
+
+# weather | The weather | Weather needs no verb in the present: {сегодня дождь}, {на улице снег}. The adjective agrees: {сильный ветер}, {хорошая погода}.
+В сентябре здесь {хорошая|хороший} погода. = In September the weather here is good.
+Сегодня {сильный|сильный} ветер. = There is a strong wind today.
+На улице {белый|белый} снег. = There is white snow outside.
+Сегодня {солнечная|солнечный} погода. = It is sunny weather today.
+Сегодня {ясный|ясный} день. = It is a clear day today.
+Утром был {большой|большой} туман. = In the morning there was thick fog.
+Сегодня {плохая|плохой} погода: дождь и ветер. = The weather is bad today: rain and wind.
+Вчера был {сильный|сильный} дождь. = Yesterday there was heavy rain.
+Какая завтра будет {погода|погода}? = What will the weather be like tomorrow?
+На улице {дождь|дождь}. = It is raining outside.
+Сегодня {снег|снег} и ветер. = Today there is snow and wind.
+Утром был {туман|туман}. = There was fog in the morning.
+
+# moj5 | Мой, моя, моё, мои with new nouns | The possessive follows the noun's gender and number: {мой двор}, {моя квартира}, {моё окно}, {мои полки}. | мой, моя, моё, мои
+Это {моя} квартира. = This is my apartment.
+Это {мой} диван. = This is my sofa.
+Вот {моё} новое окно. = Here is my new window.
+Вот {мои} новые полки. = Here are my new shelves.
+Вот {мой} двор. = Here is my yard.
+Вот {моя} полка. = Here is my shelf.
+Где {моё} письмо? = Where is my letter?
+Где {мои} ключи? = Where are my keys?
+{Мой} магазин — на этой улице. = My store is on this street.
+{Моя} машина — в гараже. = My car is in the garage.

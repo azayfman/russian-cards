@@ -1,0 +1,163 @@
+# pl | Nominative plural | After a hard consonant or for {-а}: {-ы} ({студенты}, {школы}). After г, к, х, ж, ч, ш, щ, and for {-й}, {-ь}, {-я}: {-и} ({книги}, {водители}). Neuter {-о} → {-а}, {-е} → {-я} ({окна}, {поля}). A few masculines take stressed {-а / -я} ({дома}, {учителя}).
+Это {студенты|студент|студенти, студента, студент}. = These are students.
+Это {школы|школа|школи, школа, школу}. = These are schools.
+Это {книги|книга|книгы, книга, книгу}. = These are books.
+Это {окна|окно|окны, окно, окне}. = These are windows.
+Здесь две {улицы|улица|улици, улица, улицу}. = There are two streets here.
+Это {офицеры|офицер|офицери, офицера, офицер}. = These are officers.
+В городе есть {библиотеки|библиотека|библиотекы, библиотека, библиотеку}. = There are libraries in the town.
+Там {больницы|больница|больници, больница, больницу}. = There are hospitals over there.
+Это {театры|театр|театри, театра, театр}. = These are theatres.
+Это {клубы|клуб|клуби, клуба, клуб}. = These are clubs.
+Это {дороги|дорога|дорогы, дорога, дорогу}. = These are roads.
+Это новые {здания|здание|зданий, здание, зданиы}. = These are new buildings.
+Справа {поля|поле|полы, поле, поли}. = On the right are fields.
+Слева {горы|гора|гори, гора, гору}. = On the left are mountains.
+Это наши {учителя|учитель|учители, учитель, учителы}. = These are our teachers.
+Это новые {дома|дом|домы, дом, доми}. = These are new houses.
+Это {преподаватели|преподаватель|преподавателя, преподаватель, преподавателы}. = These are instructors.
+Это {водители|водитель|водителя, водитель, водителы}. = These are drivers.
+Это {карты|карта|карти, карта, карту}. = These are maps.
+Это {столы|стол|столи, стола, стол}. = These are tables.
+Это {журналы|журнал|журнали, журнала, журнал}. = These are magazines.
+Это {газеты|газета|газети, газета, газету}. = These are newspapers.
+Это {ручки|ручка|ручкы, ручка, ручку}. = These are pens.
+Это {карандаши|карандаш|карандашы, карандаша, карандаш}. = These are pencils.
+Это {ключи|ключ|ключы, ключа, ключ}. = These are keys.
+Это {учебники|учебник|учебникы, учебника, учебник}. = These are textbooks.
+Это {солдаты|солдат|солдати, солдата, солдат}. = These are soldiers.
+Это {комнаты|комната|комнати, комната, комнату}. = These are rooms.
+Это {студентки|студентка|студенткы, студентка, студентку}. = These are women students.
+Это {кинотеатры|кинотеатр|кинотеатри, кинотеатра, кинотеатр}. = These are cinemas.
+Это {генералы|генерал|генерали, генерала, генерал}. = These are generals.
+Это {казармы|казарма|казарми, казарма, казарму}. = These are barracks.
+Это {инженеры|инженер|инженери, инженера, инженер}. = These are engineers.
+Это {лётчики|лётчик|лётчикы, лётчика, лётчик}. = These are pilots.
+Это {институты|институт|институти, института, институт}. = These are institutes.
+Это {стены|стена|стени, стена, стену}. = These are walls.
+Это {учительницы|учительница|учительници, учительница, учительницу}. = These are women teachers.
+Это {номера|номер|номеры, номер, номери}. = These are numbers.
+Это {уроки|урок|урокы, урока, урок}. = These are lessons.
+Это {курсанты|курсант|курсанти, курсанта, курсант}. = These are cadets.
+
+# ego | Его, её, их | «His», «her» and «their» never change, whatever they stand before: {его дом}, {его книга}, {его книги}; {её дом}; {их дом}. | его, её, их
+Это Антон. Это {его} книга. = This is Anton. This is his book.
+Это Анна. Это {её} дом. = This is Anna. This is her house.
+Это Антон и Анна. Это {их} школа. = These are Anton and Anna. This is their school.
+Это офицер. Это {его} штаб. = This is an officer. This is his headquarters.
+Это учительница. Это {её} класс. = This is a teacher. This is her classroom.
+Это студенты. Это {их} библиотека. = These are students. This is their library.
+Это мой брат. Это {его} учебники. = This is my brother. These are his textbooks.
+Это моя сестра. Это {её} ручки. = This is my sister. These are her pens.
+Это наши учителя. Это {их} журналы. = These are our teachers. These are their magazines.
+Это водитель. Где {его} машина? = This is a driver. Where is his car?
+Это медсестра. Где {её} больница? = This is a nurse. Where is her hospital?
+Это солдаты. Где {их} казарма? = These are soldiers. Where is their barracks?
+Это преподаватель. Это {его} стол. = This is an instructor. This is his desk.
+Это преподавательница. Это {её} стул. = This is a woman instructor. This is her chair.
+Это курсанты. Это {их} комнаты. = These are cadets. These are their rooms.
+Это генерал. Это {его} адрес. = This is a general. This is his address.
+Это студентка. Это {её} ключи. = This is a woman student. These are her keys.
+Это лётчики. Это {их} клуб. = These are pilots. This is their club.
+Это капитан. Какой {его} номер? = This is a captain. What is his number?
+Это мама. Это {её} окно. = This is Mum. This is her window.
+Это инженеры. Это {их} здание. = These are engineers. This is their building.
+Это мой друг. Это {его} газеты. = This is my friend. These are his newspapers.
+
+# chej | Чей, чья, чьё, чьи | «Whose?» agrees with the noun: {чей дом}, {чья книга}, {чьё окно}, {чьи книги}. | чей, чья, чьё, чьи
+{Чей} это дом? = Whose house is this?
+{Чья} это книга? = Whose book is this?
+{Чьё} это окно? = Whose window is this?
+{Чьи} это ключи? = Whose keys are these?
+{Чей} это карандаш? = Whose pencil is this?
+{Чья} это ручка? = Whose pen is this?
+{Чьё} это здание? = Whose building is this?
+{Чьи} это учебники? = Whose textbooks are these?
+{Чей} это номер? = Whose number is this?
+{Чья} это школа? = Whose school is this?
+{Чьё} это поле? = Whose field is this?
+{Чьи} это газеты? = Whose newspapers are these?
+{Чей} это стол? = Whose table is this?
+{Чья} это комната? = Whose room is this?
+{Чьи} это журналы? = Whose magazines are these?
+{Чей} это адрес? = Whose address is this?
+{Чья} это карта? = Whose map is this?
+{Чьи} это студенты? = Whose students are these?
+
+# moi | Мои, твои, наши, ваши | With a plural noun the possessive is plural too: {мои книги}, {твои ключи}, {наши учителя}, {ваши студенты}.
+Это {мои|мой} книги. = These are my books.
+Это {мой|мой} номер. = This is my number.
+Это {моя|мой} улица. = This is my street.
+Это {твои|твой} ключи? = Are these your keys?
+Это {твой|твой} адрес? = Is this your address?
+Это {твоя|твой} школа? = Is this your school?
+Это {наши|наш} преподаватели. = These are our instructors.
+Это {наш|наш} театр. = This is our theatre.
+Это {наша|наш} школа. = This is our school.
+Это {ваши|ваш} студенты? = Are these your students?
+Это {ваш|ваш} адрес? = Is this your address?
+Это {ваша|ваш} улица? = Is this your street?
+Где {мои|мой} журналы? = Where are my magazines?
+Где {твои|твой} учебники? = Where are your textbooks?
+Где {наши|наш} офицеры? = Where are our officers?
+Где {ваши|ваш} карты? = Where are your maps?
+Это {наше|наш} здание. = This is our building.
+Это {ваше|ваш} поле? = Is this your field?
+
+# odin | Один, одна, одно; два, две | {Один} with masculine, {одна} with feminine, {одно} with neuter. {Два} with masculine and neuter, {две} with feminine.
+Здесь {один|один|одна, одно, одни} театр. = There is one theatre here.
+Здесь {одна|один|один, одно, одни} школа. = There is one school here.
+Здесь {одно|один|один, одна, одни} здание. = There is one building here.
+У меня {один|один|одна, одно, одни} карандаш. = I have one pencil.
+У меня {одна|один|один, одно, одни} ручка. = I have one pen.
+В комнате {одно|один|один, одна, одни} окно. = There is one window in the room.
+Там {один|один|одна, одно, одни} офицер. = There is one officer over there.
+Там {одна|один|один, одно, одни} улица. = There is one street over there.
+В городе {один|один|одна, одно, одни} госпиталь. = There is one military hospital in the town.
+В городе {одна|один|один, одно, одни} библиотека. = There is one library in the town.
+Здесь {два|2|две, двух, двое} театра. = There are two theatres here.
+Здесь {две|2|два, двух, двое} школы. = There are two schools here.
+В комнате {два|2|две, двух, двое} окна. = There are two windows in the room.
+У меня {две|2|два, двух, двое} книги. = I have two books.
+Там {два|2|две, двух, двое} клуба. = There are two clubs over there.
+Там {две|2|два, двух, двое} больницы. = There are two hospitals over there.
+
+# on3 | Он, она, оно, они | A noun is replaced by {он} (masculine), {она} (feminine), {оно} (neuter) or {они} (plural). | он, она, оно, они
+Где театр? — {Он} справа. = Where is the theatre? — It is on the right.
+Где школа? — {Она} рядом. = Where is the school? — It is nearby.
+Где здание? — {Оно} там. = Where is the building? — It is over there.
+Где офицеры? — {Они} в штабе. = Where are the officers? — They are at headquarters.
+Где клуб? — {Он} слева. = Where is the club? — It is on the left.
+Где библиотека? — {Она} прямо. = Where is the library? — It is straight ahead.
+Где поле? — {Оно} справа. = Where is the field? — It is on the right.
+Где учителя? — {Они} в школе. = Where are the teachers? — They are at the school.
+Где госпиталь? — {Он} рядом. = Where is the military hospital? — It is nearby.
+Где больница? — {Она} слева. = Where is the hospital? — It is on the left.
+Где кино? — {Оно} здесь. = Where is the cinema? — It is here.
+Где горы? — {Они} там. = Where are the mountains? — They are over there.
+Где штаб? — {Он} прямо. = Where is headquarters? — It is straight ahead.
+Где почта? — {Она} справа. = Where is the post office? — It is on the right.
+Где дорога? — {Она} слева. = Where is the road? — It is on the left.
+Где водитель? — {Он} здесь. = Where is the driver? — He is here.
+Где преподавательница? — {Она} в школе. = Where is the instructor? — She is at the school.
+Где ключи? — {Они} здесь. = Where are the keys? — They are here.
+Где кинотеатр? — {Он} рядом. = Where is the cinema? — It is nearby.
+Где улица? — {Она} прямо. = Where is the street? — It is straight ahead.
+
+# where3 | Слева, справа, здесь, там | {Слева} on the left, {справа} on the right, {здесь} here, {там} there, {прямо} straight ahead, {рядом} nearby. | слева, справа, здесь, там
+Школа не справа, а {слева}. = The school is not on the right but on the left.
+Театр не слева, а {справа}. = The theatre is not on the left but on the right.
+Штаб не здесь, а {там}. = Headquarters is not here but over there.
+Библиотека не там, а {здесь}. = The library is not there but here.
+Больница слева, а почта {справа}. = The hospital is on the left, and the post office on the right.
+Клуб справа, а кинотеатр {слева}. = The club is on the right, and the cinema on the left.
+Я здесь, а вы {там}. = I am here, and you are there.
+Офицеры там, а солдаты {здесь}. = The officers are there, and the soldiers are here.
+
+# uch | Учитель or учительница | Words for people have a masculine and a feminine form: {учитель}, {учительница}; {преподаватель}, {преподавательница}.
+Анна Ивановна — {учительница|учитель|учитель, учителя, учителю}. = Anna Ivanovna is a teacher.
+Иван Петрович — {учитель|учитель|учительница, учителя, учительницы}. = Ivan Petrovich is a teacher.
+Моя мама — {преподавательница|преподаватель|преподаватель, преподаватели, преподавателя}. = My mother is an instructor.
+Мой отец — {преподаватель|преподаватель|преподавательница, преподаватели, преподавательницы}. = My father is an instructor.
+Мария — {студентка|студент|студент, студенты, студента}. = Maria is a student.
+Сергей — {студент|студент|студентка, студенты, студентки}. = Sergei is a student.

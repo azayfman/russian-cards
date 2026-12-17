@@ -1,0 +1,185 @@
+# gender | Он, она, оно | A noun that ends in a consonant is masculine ({он}); in {-а} or {-я}, feminine ({она}); in {-о} or {-е}, neuter ({оно}). | он, она, оно
+Где журнал? — {Он} там. = Where is the magazine? — It is over there.
+Где газета? — {Она} тут. = Where is the newspaper? — It is here.
+Где окно? — {Оно} там. = Where is the window? — It is over there.
+Где карандаш? — {Он} тут. = Where is the pencil? — It is here.
+Где ручка? — {Она} там. = Where is the pen? — It is over there.
+Где ключ? — {Он} дома. = Where is the key? — It is at home.
+Где книга? — {Она} тут. = Where is the book? — It is here.
+Где учебник? — {Он} там. = Where is the textbook? — It is over there.
+Где бумага? — {Она} тут. = Where is the paper? — It is here.
+Где институт? — {Он} там. = Where is the institute? — It is over there.
+Где казарма? — {Она} там. = Where is the barracks? — It is over there.
+Где папка? — {Она} тут. = Where is the folder? — It is here.
+Где стена? — {Она} там. = Where is the wall? — It is over there.
+Где генерал? — {Он} дома. = Where is the general? — He is at home.
+Где медсестра? — {Она} тут. = Where is the nurse? — She is here.
+Где доктор? — {Он} там. = Where is the doctor? — He is over there.
+Где студентка? — {Она} дома. = Where is the student? — She is at home.
+Где капрал? — {Он} там. = Where is the corporal? — He is over there.
+Где механик? — {Он} в казарме. = Where is the mechanic? — He is in the barracks.
+Где майор? — {Он} дома. = Where is the major? — He is at home.
+Где курсантка? — {Она} тут. = Where is the woman cadet? — She is here.
+Где полковник? — {Он} там. = Where is the colonel? — He is over there.
+Где мама? — {Она} дома. = Where is Mum? — She is at home.
+Где сержант? — {Он} тут. = Where is the sergeant? — He is here.
+Где инженер? — {Он} дома. = Where is the engineer? — He is at home.
+Где лётчик? — {Он} там. = Where is the pilot? — He is over there.
+Где капитан? — {Он} тут. = Where is the captain? — He is here.
+Где студент? — {Он} дома. = Where is the student? — He is at home.
+
+# moj | Мой, моя, моё | «My» agrees with the thing owned: {мой журнал}, {моя книга}, {моё окно}. | мой, моя, моё
+Это {мой} журнал. = This is my magazine.
+Это {моя} книга. = This is my book.
+Это {моё} окно. = This is my window.
+Это {мой} карандаш. = This is my pencil.
+Это {моя} ручка. = This is my pen.
+Это {мой} ключ. = This is my key.
+Это {моя} газета. = This is my newspaper.
+Это {мой} учебник. = This is my textbook.
+Это {моя} папка. = This is my folder.
+Это {мой} дом. = This is my house.
+Это {моя} комната. = This is my room.
+Это {мой} стол. = This is my table.
+Это {моя} карта. = This is my map.
+Это {мой} стул. = This is my chair.
+Это {моя} бумага. = This is my paper.
+Это {мой} командир. = This is my commander.
+Это {мой} доктор. = This is my doctor.
+Это {моя} казарма. = This is my barracks.
+Это {мой} институт. = This is my institute.
+Это {мой} класс. = This is my classroom.
+
+# tvoj | Твой, твоя, твоё | «Your» to one person you know well: {твой журнал}, {твоя книга}, {твоё окно}. | твой, твоя, твоё
+Это {твой} журнал? = Is this your magazine?
+Это {твоя} книга? = Is this your book?
+Это {твоё} окно? = Is this your window?
+Это {твой} карандаш? = Is this your pencil?
+Это {твоя} ручка? = Is this your pen?
+Это {твой} ключ? = Is this your key?
+Это {твоя} газета? = Is this your newspaper?
+Это {твой} учебник? = Is this your textbook?
+Где {твоя} папка? = Where is your folder?
+Где {твой} дом? = Where is your house?
+Где {твоя} комната? = Where is your room?
+Где {твой} стул? = Where is your chair?
+Где {твой} командир? = Where is your commander?
+Где {твоя} карта? = Where is your map?
+
+# nash | Наш, наша, наше | «Our»: {наш дом}, {наша казарма}, {наше окно}. | наш, наша, наше
+Это {наш} институт. = This is our institute.
+Это {наша} казарма. = This is our barracks.
+Это {наше} окно. = This is our window.
+Это {наш} класс. = This is our classroom.
+Это {наша} комната. = This is our room.
+Это {наш} командир. = This is our commander.
+Это {наша} медсестра. = This is our nurse.
+Это {наш} доктор. = This is our doctor.
+Это {наша} карта. = This is our map.
+Это {наш} дом. = This is our house.
+Это {наша} доска. = This is our board.
+Это {наш} экран. = This is our screen.
+Это {наш} генерал. = This is our general.
+Это {наша} газета. = This is our newspaper.
+
+# vash | Ваш, ваша, ваше | «Your» to a stranger, a superior or several people: {ваш журнал}, {ваша книга}, {ваше звание}. | ваш, ваша, ваше
+Это {ваш} журнал? = Is this your magazine?
+Это {ваша} книга? = Is this your book?
+Какое {ваше} звание? = What is your rank?
+Это {ваш} ключ? = Is this your key?
+Как {ваша} фамилия? = What is your last name?
+Это {ваш} учебник? = Is this your textbook?
+Это {ваша} ручка? = Is this your pen?
+Где {ваш} командир? = Where is your commander?
+Где {ваша} казарма? = Where is your barracks?
+Это {ваше} окно? = Is this your window?
+Это {ваш} карандаш? = Is this your pencil?
+Это {ваша} папка? = Is this your folder?
+Где {ваш} институт? = Where is your institute?
+Где {ваша} комната? = Where is your room?
+
+# ne.net | Не or нет | {Нет} is «no» as a whole answer. {Не} is «not», placed right before the word it denies. | не, нет, да
+Это журнал? — {Нет}, это газета. = Is this a magazine? — No, it is a newspaper.
+Это {не} журнал, это газета. = This is not a magazine, it is a newspaper.
+Вы доктор? — {Нет}, я инженер. = Are you a doctor? — No, I am an engineer.
+Я {не} доктор, я инженер. = I am not a doctor, I am an engineer.
+Это твой ключ? — {Нет}, не мой. = Is this your key? — No, not mine.
+Это {не} мой ключ. = This is not my key.
+Он лётчик? — {Нет}, он механик. = Is he a pilot? — No, he is a mechanic.
+Он {не} лётчик, он механик. = He is not a pilot, he is a mechanic.
+Она дома? — {Нет}, она в институте. = Is she at home? — No, she is at the institute.
+Она {не} дома. = She is not at home.
+Это карандаш? — {Нет}, это ручка. = Is this a pencil? — No, it is a pen.
+Это {не} карандаш, а ручка. = This is not a pencil but a pen.
+Вы капитан? — {Нет}, я майор. = Are you a captain? — No, I am a major.
+Я {не} капитан, я майор. = I am not a captain, I am a major.
+Это ваша книга? — {Нет}, это ваша. = Is this your book? — No, it is yours.
+Это {не} наша казарма. = This is not our barracks.
+Мы {не} студенты, мы курсанты. = We are not students, we are cadets.
+Они студенты? — {Нет}, они курсанты. = Are they students? — No, they are cadets.
+Это {не} учебник, это журнал. = This is not a textbook, it is a magazine.
+Ты сержант? — {Нет}, я рядовой. = Are you a sergeant? — No, I am a private.
+
+# ty.vy | Ты or вы | {Ты} to one person you know well: family, a friend, a child. {Вы} to a stranger, a superior, or more than one person. | ты, вы, мы
+Мама, {ты} дома? = Mum, are you at home?
+Господин генерал, {вы} тут? = General, are you here?
+Антон, {ты} студент? = Anton, are you a student?
+Доктор, {вы} дома? = Doctor, are you at home?
+Товарищ полковник, {вы} наш командир? = Comrade Colonel, are you our commander?
+Сын, где {ты}? = Son, where are you?
+Анна и Иван, где {вы}? = Anna and Ivan, where are you?
+Папа, {ты} инженер? = Dad, are you an engineer?
+Курсанты, {вы} тут? = Cadets, are you here?
+Здравствуйте! Кто {вы}? = Hello! Who are you?
+Брат, {ты} там? = Brother, are you there?
+Товарищ майор, {вы} лётчик? = Comrade Major, are you a pilot?
+Саша, {ты} солдат или матрос? = Sasha, are you a soldier or a seaman?
+Господа, {вы} инженеры? = Gentlemen, are you engineers?
+
+# pair | Студент or студентка | A woman student is {студентка}, a woman cadet {курсантка}, a woman nurse {медсестра}; the male nurse is {медбрат}.
+Анна — {студентка|студент|студент, студенты, студенту}. = Anna is a student.
+Иван — {студент|студент|студентка, студентки, студентку}. = Ivan is a student.
+Мария — {курсантка|курсант|курсант, курсанты, курсанту}. = Maria is a cadet.
+Сергей — {курсант|курсант|курсантка, курсантки, курсантку}. = Sergei is a cadet.
+Ольга — {медсестра|медбрат|медбрат, медбрата, медбрату}. = Olga is a nurse.
+Олег — {медбрат|медбрат|медсестра, медсестры, медсестру}. = Oleg is a nurse.
+Моя сестра — {студентка|студент|студент, студенты, студенту}. = My sister is a student.
+Мой брат — {курсант|курсант|курсантка, курсантки, курсантку}. = My brother is a cadet.
+
+# ili | Или, и, а | {Или} «or» offers a choice; {и} «and» adds; {а} «and, but» contrasts. | или, и, а
+Это журнал {или} газета? = Is this a magazine or a newspaper?
+Это журнал {и} газета. = This is a magazine and a newspaper.
+Это журнал, {а} это газета. = This is a magazine, and this is a newspaper.
+Вы капитан {или} майор? = Are you a captain or a major?
+Он лётчик, {а} она инженер. = He is a pilot, and she is an engineer.
+Тут карандаш {и} ручка. = Here are a pencil and a pen.
+Это твой ключ {или} мой? = Is this your key or mine?
+Я студент, {а} ты курсант. = I am a student, and you are a cadet.
+Это доктор {и} медсестра. = This is a doctor and a nurse.
+Она дома {или} в институте? = Is she at home or at the institute?
+Мой учебник тут, {а} твой там. = My textbook is here, and yours is there.
+Тут мой брат {и} моя сестра. = Here are my brother and my sister.
+
+# kto.chto | Кто or что | {Кто} asks about a person, {что} about a thing. | кто, что, где
+{Кто} это? — Это доктор. = Who is this? — This is a doctor.
+{Что} это? — Это журнал. = What is this? — This is a magazine.
+{Кто} это? — Это наш командир. = Who is this? — This is our commander.
+{Что} это? — Это ключ. = What is this? — This is a key.
+{Кто} он? — Он лётчик. = Who is he? — He is a pilot.
+{Что} там? — Там казарма. = What is over there? — A barracks.
+{Кто} она? — Она медсестра. = Who is she? — She is a nurse.
+{Что} тут? — Тут бумага. = What is here? — Paper.
+{Кто} вы? — Я инженер. = Who are you? — I am an engineer.
+{Что} это? — Это папка. = What is this? — This is a folder.
+{Кто} там? — Там генерал. = Who is there? — The general.
+{Кто} они? — Они студенты. = Who are they? — They are students.
+
+# my.oni | Мы, вы, они | {Мы} we, {вы} you, {они} they. | мы, вы, они
+Это я и мой брат. {Мы} студенты. = This is me and my brother. We are students.
+Это Антон и Анна. {Они} курсанты. = These are Anton and Anna. They are cadets.
+Кто {вы}? — Мы инженеры. = Who are you? — We are engineers.
+Я и ты — друзья. {Мы} дома. = You and I are friends. We are at home.
+Это доктор и медсестра. {Они} тут. = These are a doctor and a nurse. They are here.
+Это капитан и майор. {Они} лётчики. = These are a captain and a major. They are pilots.
+Курсанты, где {вы}? — Мы в казарме. = Cadets, where are you? — We are in the barracks.
+Где вы? — {Мы} в институте. = Where are you? — We are at the institute.

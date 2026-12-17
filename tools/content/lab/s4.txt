@@ -1,0 +1,125 @@
+# pl.irr | Plurals to learn by heart | {брат} → {братья}, {друг} → {друзья}, {сын} → {сыновья}, {муж} → {мужья}, {сестра} → {сёстры}, {жена} → {жёны}, {дочь} → {дочери}, {мать} → {матери}, {человек} → {люди}, {ребёнок} → {дети}.
+Это мои {братья|брат|браты, брата, брату}. = These are my brothers.
+Это мои {друзья|друг|други, друга, другу}. = These are my friends.
+Это наши {сыновья|сын|сыны, сына, сыну}. = These are our sons.
+Это их {мужья|муж|мужи, мужа, мужу}. = These are their husbands.
+Это мои {сёстры|сестра|сестры, сестра, сестру}. = These are my sisters.
+Это их {жёны|жена|жены, жена, жену}. = These are their wives.
+Это наши {дочери|дочь|дочи, дочь, дочки}. = These are our daughters.
+Здесь {люди|человек|человеки, человека, человек}. = There are people here.
+Это наши {дети|ребёнок|ребёнки, ребёнка, ребёнок}. = These are our children.
+Это наши {матери|мать|мати, мать, матерь}. = These are our mothers.
+Вот мои {письма|письмо|письмы, письмо, письме}. = Here are my letters.
+Вот ваши {слова|слово|словы, слово, слове}. = Here are your words.
+Это русские {имена|имя|имя, имени, имены}. = These are Russian first names.
+Вот наши {гаражи|гараж|гаража, гараж, гараже}. = Here are our garages.
+Это {словари|словарь|словаря, словарь, словаре}. = These are dictionaries.
+Это {кольца|кольцо|кольцы, кольцо, кольце}. = These are rings.
+Это наши {отцы|отец|отецы, отца, отец}. = These are our fathers.
+Это новые {самолёты|самолёт|самолёта, самолёт, самолёте}. = These are new planes.
+Это мои {подруги|подруга|подругы, подруга, подругу}. = These are my girl friends.
+Это {машины|машина|машини, машина, машину}. = These are cars.
+Это {граждане|гражданин|гражданины, гражданина, гражданин} России. = These are citizens of Russia.
+Это русские {буквы|буква|букви, буква, букву}. = These are Russian letters.
+Вот наши {парни|парень|пареньи, парня, парень}. = Here are our lads.
+Это мои {товарищи|товарищ|товарищы, товарища, товарищ}. = These are my comrades.
+
+# pl.only | Деньги, очки, часы, родители | Some nouns have no singular. Words that go with them are plural: {мои деньги}, {новые очки}, {наши родители}. | мой, моя, моё, мои
+Где {мои} деньги? = Where is my money?
+Это {мои} очки. = These are my glasses.
+Вот {мои} часы. = Here is my watch.
+Это {мои} родители. = These are my parents.
+Это {мой} отец, а это мои родители. = This is my father, and these are my parents.
+Это {моя} мать. = This is my mother.
+Это {моё} кольцо. = This is my ring.
+{Мои} часы здесь, а твои там. = My watch is here, and yours is there.
+{Мои} очки на столе. = My glasses are on the table.
+{Мои} родители дома. = My parents are at home.
+
+# family | Мой, моя, мои with the family | {мой} with masculine, {моя} with feminine, {моё} with neuter, {мои} with plural. The same for {твой}, {наш}, {ваш}. | мой, моя, моё, мои
+Это {мой} брат. = This is my brother.
+Это {моя} сестра. = This is my sister.
+Вот {мои} братья, Антон и Сергей. = Here are my brothers, Anton and Sergei.
+Это {мой} муж. = This is my husband.
+Это {моя} жена. = This is my wife.
+Это {мои} дети. = These are my children.
+Это {мой} сын. = This is my son.
+Это {моя} дочь. = This is my daughter.
+Познакомьтесь: это {мои} друзья. = Let me introduce you: these are my friends.
+Это {мой} друг. = This is my friend.
+Это {моя} подруга. = This is my girl friend.
+Это {моё} имя. = This is my first name.
+Это {моя} семья. = This is my family.
+Это {мой} папа. = This is my dad.
+Это {моя} мама. = This is my mum.
+Это {моё} письмо. = This is my letter.
+
+# nash | Наш, наша, наше, наши | {наш} with masculine, {наша} with feminine, {наше} with neuter, {наши} with plural. | наш, наша, наше, наши
+Это {наш} отец. = This is our father.
+Это {наша} мать. = This is our mother.
+Это {наши} родители. = These are our parents.
+Это {наш} сын. = This is our son.
+Это {наша} дочь. = This is our daughter.
+Вот {наши} дети: сын и дочь. = Here are our children: a son and a daughter.
+Это {наша} семья. = This is our family.
+Это {наш} гараж. = This is our garage.
+Это {наша} машина. = This is our car.
+Это {наше} письмо. = This is our letter.
+Это {наши} друзья. = These are our friends.
+Это {наш} самолёт. = This is our plane.
+
+# tvoj | Твой, твоя, твоё, твои; ваш, ваша, ваше, ваши | The same four forms: {твой брат}, {твоя сестра}, {твоё имя}, {твои друзья}; {ваш муж}, {ваша жена}, {ваше письмо}, {ваши дети}.
+Это {твой|твой} брат? = Is this your brother?
+Это {твоя|твой} сестра? = Is this your sister?
+Это {твоё|твой} кольцо? = Is this your ring?
+Это {твои|твой} родители? = Are these your parents?
+Это {ваш|ваш} муж? = Is this your husband?
+Это {ваша|ваш} жена? = Is this your wife?
+Как {ваше|ваш} имя-отчество? = What are your name and patronymic?
+Это {ваши|ваш} дети? = Are these your children?
+Где {твой|твой} словарь? = Where is your dictionary?
+Где {твоя|твой} машина? = Where is your car?
+Где {твои|твой} очки? = Where are your glasses?
+Где {ваш|ваш} сын? = Where is your son?
+Где {ваша|ваш} дочь? = Where is your daughter?
+Где {ваши|ваш} деньги? = Where is your money?
+Как {твоё|твой} имя? = What is your first name?
+{Твои|твой} часы на столе. = Your watch is on the table.
+
+# tozhe | Тоже | {Тоже} means «too, also» when the same thing is true of someone else. It stands before the word it repeats. | тоже, или, но
+Я студент. Мой брат {тоже} студент. = I am a student. My brother is a student too.
+Моя мама врач. Моя сестра {тоже} врач. = My mum is a doctor. My sister is a doctor too.
+У меня есть машина. У брата {тоже} есть машина. = I have a car. My brother has a car too.
+Это мой друг, и это {тоже} мой друг. = This is my friend, and this is my friend too.
+Мой отец офицер. Я {тоже} офицер. = My father is an officer. I am an officer too.
+Его жена учительница. Его дочь {тоже} учительница. = His wife is a teacher. His daughter is a teacher too.
+Очень приятно. — Мне {тоже}. = Nice to meet you. — You too.
+Мои родители дома. Дети {тоже} дома. = My parents are at home. The children are at home too.
+Ваше имя Анна? Моё имя {тоже} Анна! = Your name is Anna? My name is Anna too!
+Он гражданин России. Она {тоже} гражданка России. = He is a citizen of Russia. She is a citizen of Russia too.
+
+# gospodin | Господин or госпожа, гражданин or гражданка | Words for people come in pairs: {господин} and {госпожа}, {гражданин} and {гражданка}, {друг} and {подруга}, {муж} and {жена}, {сын} and {дочь}.
+Это {господин|господин|госпожа, господа, гражданка} Смирнов. = This is Mr Smirnov.
+Это {госпожа|господин|господин, господа, гражданин} Смирнова. = This is Mrs Smirnova.
+Дамы и {господа|господин|господин, госпожа, гражданин}! = Ladies and gentlemen!
+Он {гражданин|гражданин|гражданка, граждане, госпожа} России. = He is a citizen of Russia.
+Она {гражданка|гражданин|гражданин, граждане, господин} США. = She is a citizen of the USA.
+Антон — мой {друг|друг|подруга, друзья, жена}. = Anton is my friend.
+Анна — моя {подруга|друг|друг, друзья, муж}. = Anna is my friend.
+Это Иван, мой {муж|муж|жена, мужья, дочь}. = This is Ivan, my husband.
+Это Мария, моя {жена|жена|муж, жёны, сын}. = This is Maria, my wife.
+Это Саша, наш {сын|сын|дочь, сыновья, жена}. = This is Sasha, our son.
+Это Оля, наша {дочь|дочь|сын, дочери, муж}. = This is Olya, our daughter.
+Это молодой {человек|человек|люди, девушка, человека}. = This is a young man.
+
+# eto4 | Кто это? Что это? | {Кто} asks about people (and animals), {что} about things. | кто, что, чей
+{Кто} это? — Это мой брат. = Who is this? — This is my brother.
+{Что} это? — Это словарь. = What is this? — This is a dictionary.
+{Кто} это? — Это наши дети. = Who are these? — These are our children.
+{Что} это? — Это письмо. = What is this? — This is a letter.
+{Кто} он? — Он мой друг. = Who is he? — He is my friend.
+{Что} там? — Там гараж. = What is over there? — A garage.
+{Кто} она? — Она моя жена. = Who is she? — She is my wife.
+{Что} это? — Это часы. = What is this? — This is a watch.
+{Кто} там? — Там мои родители. = Who is there? — My parents are.
+{Что} здесь? — Здесь деньги. = What is here? — There is money here.

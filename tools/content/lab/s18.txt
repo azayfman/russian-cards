@@ -44,7 +44,7 @@
 У меня {две|2} сестры и один брат. = I have two sisters and one brother.
 В этой сумке {два|2} кармана. = This bag has two pockets.
 Она купила {две|2} куртки: мужскую и детскую. = She bought two jackets: a man's and a child's.
-В комнате {два|2} окна. = There are two windows in the room.
+В этом доме {два|2} окна. = This house has two windows.
 Мы были в магазине {два|2} часа. = We were in the store for two hours.
 До перерыва ещё {две|2} минуты. = There are still two minutes until the break.
 У них {две|2} машины. = They have two cars.

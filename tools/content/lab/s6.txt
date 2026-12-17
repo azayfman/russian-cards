@@ -1,0 +1,175 @@
+# byl | Был, была, было, были | The past of {быть} agrees with the subject: {он был}, {она была}, {оно было}, {они были}.
+Вчера Антон {был|быть} в аптеке. = Yesterday Anton was at the pharmacy.
+Вчера Анна {была|быть} на работе. = Yesterday Anna was at work.
+Вчера {было|быть} солнечно. = It was sunny yesterday.
+Вчера мы {были|быть} в деревне. = Yesterday we were in the village.
+Дедушка {был|быть} инженер. = Grandfather was an engineer.
+Бабушка {была|быть} учительница. = Grandmother was a teacher.
+Утро {было|быть} холодное. = The morning was cold.
+Родители {были|быть} дома. = My parents were at home.
+Где {был|быть} твой брат позавчера? = Where was your brother the day before yesterday?
+Где {была|быть} твоя сестра вчера вечером? = Where was your sister yesterday evening?
+Где вы {были|быть} утром? = Where were you in the morning?
+Письмо {было|быть} на столе. = The letter was on the table.
+Мой дядя {был|быть} лётчик. = My uncle was a pilot.
+Моя тётя {была|быть} врач. = My aunt was a doctor.
+Окно {было|быть} открыто. = The window was open.
+Все {были|быть} на заводе. = Everyone was at the factory.
+Ночь {была|быть} тёплая. = The night was warm.
+День {был|быть} хороший. = The day was a good one.
+Ключи {были|быть} в машине. = The keys were in the car.
+Вчера вечером я {был~была|быть} дома. = Yesterday evening I was at home.
+Кто {был|быть} в поликлинике утром? = Who was at the clinic in the morning?
+Это {было|быть} давно. = That was long ago.
+Погода {была|быть} плохая. = The weather was bad.
+Мои друзья {были|быть} в городе. = My friends were in town.
+
+# zhit | Живу, живёшь, живут | {Жить}: {живу}, {живёшь}, {живёт}, {живём}, {живёте}, {живут}. Past: {жил}, {жила}, {жили}.
+Я {живу|жить} в городе. = I live in a town.
+Где ты {живёшь|жить}? = Where do you live?
+Он {живёт|жить} в деревне. = He lives in a village.
+Мы {живём|жить} недалеко. = We live not far away.
+Вы {живёте|жить} здесь? = Do you live here?
+Они {живут|жить} в Москве. = They live in Moscow.
+Моя бабушка {живёт|жить} далеко. = My grandmother lives far away.
+Мои родители {живут|жить} в деревне. = My parents live in a village.
+Раньше дедушка {жил|жить} в городе. = Grandfather used to live in town.
+Раньше тётя {жила|жить} в Казани. = My aunt used to live in Kazan.
+Раньше мы {жили|жить} около завода. = We used to live near the factory.
+Кто {живёт|жить} в этом доме? = Who lives in this house?
+Мой дядя {живёт|жить} близко. = My uncle lives close by.
+Я {живу|жить} там, где аптека. = I live where the pharmacy is.
+Ты {живёшь|жить} один? = Do you live alone?
+Мы с братом {живём|жить} вместе. = My brother and I live together.
+
+# rabotat | Работаю, работаешь, работают | {Работать}: {работаю}, {работаешь}, {работает}, {работаем}, {работаете}, {работают}. Past: {работал}, {работала}, {работали}.
+Я {работаю|работать} на заводе. = I work at a factory.
+Где ты {работаешь|работать}? = Where do you work?
+Мой отец {работает|работать} в поликлинике. = My father works at a clinic.
+Мы {работаем|работать} утром. = We work in the morning.
+Вы {работаете|работать} ночью? = Do you work at night?
+Они {работают|работать} в аптеке. = They work at a pharmacy.
+Моя мама {работает|работать} в школе. = My mother works at a school.
+Мои родители {работают|работать} в городе. = My parents work in town.
+Раньше дядя {работал|работать} на заводе. = My uncle used to work at a factory.
+Раньше тётя {работала|работать} в аптеке. = My aunt used to work at a pharmacy.
+Вчера мы {работали|работать} весь день. = Yesterday we worked all day.
+Кто {работает|работать} в этой поликлинике? = Who works at this clinic?
+Завод {работает|работать} днём и ночью. = The factory works day and night.
+Телефон не {работает|работать}. = The phone is not working.
+Сегодня я не {работаю|работать}. = I am not working today.
+Ты {работаешь|работать} завтра? = Are you working tomorrow?
+
+# etot | Этот, эта, это, эти | «This» agrees with its noun: {этот дом}, {эта аптека}, {это окно}, {эти дома}. | этот, эта, это, эти
+{Этот} завод очень большой. = This factory is very big.
+{Эта} аптека работает ночью. = This pharmacy is open at night.
+{Это} окно не открывается. = This window does not open.
+{Эти} дома новые. = These houses are new.
+{Этот} город очень красивый. = This town is very beautiful.
+{Эта} деревня далеко. = This village is far away.
+{Это} письмо от бабушки. = This letter is from Grandmother.
+{Эти} люди работают на заводе. = These people work at the factory.
+{Этот} день был трудный. = This day was a hard one.
+{Эта} ночь была холодная. = This night was cold.
+{Это} утро было солнечное. = This morning was sunny.
+{Эти} студенты живут в городе. = These students live in town.
+{Этот} человек — мой дядя. = This man is my uncle.
+{Эта} женщина — моя тётя. = This woman is my aunt.
+{Это} здание — поликлиника. = This building is a clinic.
+{Эти} дети — мои братья. = These children are my brothers.
+
+# tot | Тот, та, то, те | «That» for something further away: {тот дом}, {та аптека}, {то окно}, {те дома}. | тот, та, то, те
+Этот дом новый, а {тот} старый. = This house is new, and that one is old.
+Эта улица большая, а {та} маленькая. = This street is big, and that one is small.
+Это окно открыто, а {то} закрыто. = This window is open, and that one is shut.
+Эти студенты здесь, а {те} там. = These students are here, and those are there.
+{Тот} завод работает ночью. = That factory works at night.
+{Та} деревня очень далеко. = That village is very far away.
+{То} здание — аптека. = That building is a pharmacy.
+{Те} люди — наши соседи. = Those people are our neighbours.
+Не этот автобус, а {тот}. = Not this bus, that one.
+Не эта книга, а {та}. = Not this book, that one.
+Не это письмо, а {то}. = Not this letter, that one.
+Не эти ключи, а {те}. = Not these keys, those.
+
+# eto.etot | Это or этот | {Это} «this is, these are» never changes: {это дом}, {это аптека}, {это дома}. {Этот}, {эта}, {это}, {эти} «this…, these…» agree with the noun they stand before. | это, этот, эта, эти
+{Это} мой дедушка. = This is my grandfather.
+{Этот} дом — мой. = This house is mine.
+{Это} наша поликлиника. = This is our clinic.
+{Эта} поликлиника — новая. = This clinic is new.
+{Это} мои дедушка и бабушка. = These are my grandfather and grandmother.
+{Эти} люди — мои родители. = These people are my parents.
+{Это} завод, где работает мой отец. = This is the factory where my father works.
+{Этот} завод работает и ночью. = This factory works at night as well.
+{Это} аптека? — Да. = Is this a pharmacy? — Yes.
+{Эта} аптека работает утром? = Is this pharmacy open in the morning?
+{Это} ваши ключи? = Are these your keys?
+{Эти} ключи не мои. = These keys are not mine.
+
+# when | Утром, днём, вечером, ночью | «In the morning» and the like are single words: {утром}, {днём}, {вечером}, {ночью}. | утром, днём, вечером, ночью
+Я встаю рано {утром}, в шесть часов. = I get up early in the morning, at six o'clock.
+{Ночью} все спят. = At night everyone is asleep.
+{Днём}, в час, мы обедаем. = During the day, at one, we have lunch.
+{Вечером}, после работы, я дома. = In the evening, after work, I am at home.
+Завтракаем мы {утром}. = We have breakfast in the morning.
+{Ночью} на улице темно. = At night it is dark outside.
+Ужинаем мы {вечером}. = We have supper in the evening.
+{Днём} дети в школе. = During the day the children are at school.
+Этот завод работает и днём, и {ночью}, когда все спят. = This factory works both by day and at night, when everyone is asleep.
+Солнце встаёт {утром}. = The sun rises in the morning.
+{Вечером} мы смотрим телевизор и идём спать. = In the evening we watch television and go to bed.
+{Днём} солнечно и тепло. = During the day it is sunny and warm.
+
+# days | Позавчера, вчера, сегодня, завтра, послезавтра | Five days in a row: {позавчера}, {вчера}, {сегодня}, {завтра}, {послезавтра}. | позавчера, вчера, сегодня, завтра, послезавтра
+Сегодня вторник. {Вчера} был понедельник. = Today is Tuesday. Yesterday was Monday.
+Сегодня вторник. {Завтра} будет среда. = Today is Tuesday. Tomorrow will be Wednesday.
+Сегодня вторник. {Позавчера} было воскресенье. = Today is Tuesday. The day before yesterday was Sunday.
+Сегодня вторник. {Послезавтра} будет четверг. = Today is Tuesday. The day after tomorrow will be Thursday.
+{Вчера} я был дома, а сегодня работаю. = Yesterday I was at home, and today I am working.
+Сегодня я работаю, а {завтра} буду отдыхать. = Today I am working, and tomorrow I will rest.
+{Сегодня} холодно, а вчера было тепло. = Today it is cold, and yesterday it was warm.
+Сегодня пятница. {Позавчера} была среда. = Today is Friday. The day before yesterday was Wednesday.
+Сегодня пятница. {Послезавтра} будет воскресенье. = Today is Friday. The day after tomorrow will be Sunday.
+{Вчера} бабушка была в поликлинике. = Yesterday Grandmother was at the clinic.
+{Завтра} мы будем в деревне. = Tomorrow we will be in the village.
+Сегодня суббота. {Вчера} была пятница. = Today is Saturday. Yesterday was Friday.
+
+# prep6 | Where: в городе, на заводе | For place, the noun after {в} or {на} takes {-е}: {в городе}, {в деревне}, {в аптеке}, {на заводе}, {на работе}.
+Мы живём в {городе|город}. = We live in a town.
+Бабушка живёт в {деревне|деревня}. = Grandmother lives in a village.
+Тётя работает в {аптеке|аптека}. = My aunt works at a pharmacy.
+Отец работает на {заводе|завод}. = Father works at a factory.
+Мама сейчас на {работе|работа}. = Mum is at work now.
+Дядя был в {поликлинике|поликлиника}. = My uncle was at the clinic.
+Вчера мы были в {Москве|Москва}. = Yesterday we were in Moscow.
+Дедушка живёт в этом {доме|дом}. = Grandfather lives in this house.
+Мой брат работает в {школе|школа}. = My brother works at a school.
+Они живут на этой {улице|улица}. = They live on this street.
+Вечером я был в {магазине|магазин}. = In the evening I was at the store.
+Она работает в {больнице|больница}. = She works at a hospital.
+Утром он был в {библиотеке|библиотека}. = In the morning he was at the library.
+Мы живём в новой {квартире|квартира}. = We live in a new apartment.
+Ночью он был на {работе|работа}. = At night he was at work.
+Позавчера они были в {театре|театр}. = The day before yesterday they were at the theatre.
+
+# blizko | Близко, далеко, недалеко | {Близко} near, {далеко} far, {недалеко} not far. | близко, далеко, недалеко
+Аптека {близко}: вот она, рядом. = The pharmacy is near: there it is, right beside us.
+Деревня {далеко}: сто километров. = The village is far: a hundred kilometres.
+Завод {недалеко}, можно идти пешком. = The factory is not far; you can walk.
+Поликлиника очень {близко}, две минуты. = The clinic is very near, two minutes.
+Москва {далеко}, надо лететь. = Moscow is far; you have to fly.
+Бабушка живёт {недалеко}, на этой улице. = Grandmother lives not far away, on this street.
+Мой дом {близко}, вон он. = My house is near, there it is.
+Это очень {далеко}: пять часов на поезде. = That is very far: five hours by train.
+Школа {недалеко}: десять минут пешком. = The school is not far: ten minutes on foot.
+Как {далеко} этот город? — Двести километров. = How far is this town? — Two hundred kilometres.
+
+# kazhetsya | Кажется, конечно, наверное | {Кажется} it seems; {конечно} of course; {наверное} probably. | кажется, конечно, наверное
+Ты знаешь, где аптека? — {Конечно}, знаю: я там работаю! = Do you know where the pharmacy is? — Of course I do: I work there!
+Где дедушка? — Не знаю точно. {Наверное}, дома. = Where is Grandfather? — I don't know for sure. Probably at home.
+Это твой дядя? — {Кажется}, да, но я плохо вижу. = Is that your uncle? — It seems so, but I can't see well.
+Вы живёте в этом городе? — {Конечно}! Я здесь родился. = Do you live in this town? — Of course! I was born here.
+Она сейчас на работе? — {Наверное}. Обычно днём она работает. = Is she at work now? — Probably. She usually works during the day.
+{Кажется}, завтра будет дождь: небо тёмное. = It looks as if it will rain tomorrow: the sky is dark.
+Ты будешь дома вечером? — {Конечно}, как всегда. = Will you be at home in the evening? — Of course, as always.
+Он, {наверное}, живёт далеко: он всегда опаздывает. = He probably lives far away: he is always late.
