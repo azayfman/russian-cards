@@ -43,6 +43,7 @@ function readLS(k) { try { return JSON.parse(localStorage.getItem(k) || 'null');
   const j = readLS(LS), c = readLS(LSC);
   if (j && j.v === 3) { Object.assign(ST, j); }
   if (c && typeof c === 'object') ST.cards = c;
+  for (const id in ST.cards) if (!saneCard(ST.cards[id])) delete ST.cards[id];
   ST.set = Object.assign(clone(DEF), ST.set);
   ST.set.types = Object.assign({}, DEF.types, ST.set.types);
   ST.meta = Object.assign(META0(), ST.meta);
@@ -108,6 +109,12 @@ export async function readLog(days) {
 }
 export function popLog(id) { const k = dkey(); const b = logBuf[k]; if (b && b.length && b[b.length - 1][1] === id) { b.pop(); return; } const l = logLoaded[k]; if (l && l.length && l[l.length - 1][1] === id) { l.pop(); idbSet('log:' + k, l); } }
 export async function clearLog() { for (const k of await idbKeys('log:')) await idbDel(k); logLoaded = {}; for (const k in logBuf) delete logBuf[k]; }
+// A card record as the app expects it: numbers where numbers belong, known flags only. Null for anything that is not a record.
+export function saneCard(r) {
+  if (!r || typeof r !== 'object' || Array.isArray(r) || typeof r.s !== 'number' || !isFinite(r.s)) return null;
+  for (const k of ['d', 'i', 'e', 'r', 'l', 'p', 't', 'm', 'S', 'D', 'lg']) if (k in r && (typeof r[k] !== 'number' || !isFinite(r[k]))) delete r[k];
+  if (r.fl != null && ![1, 2, 3, 4].includes(r.fl)) delete r.fl; if (r.no != null && typeof r.no !== 'string') delete r.no; return r;
+}
 export async function importLog(rows) { const by = {}; for (const r of rows || []) if (Array.isArray(r) && typeof r[0] === 'number') (by[dkey(r[0])] ??= []).push(r); for (const k in by) { const cur = (await idbGet('log:' + k)) || []; const seen = new Set(cur.map(r => r[0] + '|' + r[1])); const all = cur.concat(by[k].filter(r => !seen.has(r[0] + '|' + r[1]))).sort((a, b) => a[0] - b[0]); logLoaded[k] = all; await idbSet('log:' + k, all); } }
 
 export function resetSettings(keep) { const k = {}; for (const x of keep || []) k[x] = S[x]; for (const x in S) delete S[x]; Object.assign(S, clone(DEF), k); save(); }

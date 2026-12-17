@@ -8,6 +8,9 @@ ec7b3cc.mp3	автобус	File:LL-Q7737 (rus)-Tatiana Kerbush-автобус.wa
 a44ee12.mp3	автомат	File:LL-Q7737 (rus)-Tatiana Kerbush-автомат.wav	Tatiana Kerbush	CC BY-SA 4.0
 0760bd3.mp3	автомобиль	File:LL-Q7737 (rus)-Tatiana Kerbush-автомобиль.wav	Tatiana Kerbush	CC BY-SA 4.0
 e939dbf.mp3	больше	File:Ru-больше.ogg	Shtooka Project	CC BY 2.0 fr
+8b98351.mp3	важный	File:LL-Q7737 (rus)-Tatiana Kerbush-важный.wav	Tatiana Kerbush	CC BY-SA 4.0
+1b25745.mp3	весна	File:LL-Q7737 (rus)-XANA000-весна.wav	XANA000	CC0
+d14f883.mp3	весной	File:Ru-весной.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 7e30ac6.mp3	восемьсот	File:LL-Q7737 (rus)-XANA000-восемьсот.wav	XANA000	CC0
 d4f57db.mp3	да	File:Ru-да.ogg	Shtooka Project	CC BY 2.0 fr
 af6eb83.mp3	Давай	File:Ru-давай.ogg	1640max	CC BY-SA 4.0
@@ -17,8 +20,10 @@ af6eb83.mp3	Давай	File:Ru-давай.ogg	1640max	CC BY-SA 4.0
 8e35c31.mp3	дом	File:LL-Q7737 (rus)-Tatiana Kerbush-дом.wav	Tatiana Kerbush	CC BY-SA 4.0
 e72723b.mp3	дома	File:Ru-дома.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 0b3dfe2.mp3	доска	File:Ru-доска.ogg	Shtooka Project	CC BY 2.0 fr
+503fe82.mp3	ехать	File:Ru-е́хать.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 7120e5a.mp3	женский	File:Ru-женский.ogg	Shtooka Project	CC BY 2.0 fr
 a59e2c2.mp3	и	File:LL-Q7737 (rus)-Tatiana Kerbush-и.wav	Tatiana Kerbush	CC BY-SA 4.0
+1b78296.mp3	идти	File:LL-Q7737 (rus)-Vikodist-идти.wav	Vikodist	CC0
 4538cca.mp3	карман	File:Ru-карман.ogg	Shtooka Project	CC BY 2.0 fr
 4164bc5.mp3	карта	File:Ru-карта.ogg	Shtooka Project	CC BY 2.0 fr
 285fcfc.mp3	класс	File:Ru-класс.ogg	Gulnara Streit	CC BY 2.0 fr
@@ -27,6 +32,7 @@ e32bb68.mp3	когда-нибудь	File:Ru-когда-нибудь.ogg	1640max	
 1ee8496.mp3	кто	File:LL-Q7737 (rus)-Vikodist-кто.wav	Vikodist	CC0
 fface32.mp3	курсант	File:Ru-курсант.ogg	1640max	CC BY-SA 4.0
 cdda8f8.mp3	куртка	File:LL-Q7737 (rus)-Tatiana Kerbush-куртка.wav	Tatiana Kerbush	CC BY-SA 4.0
+fda087b.mp3	лететь	File:Ru-лететь.ogg	Shtooka Project	CC BY 2.0 fr
 ae0b55e.mp3	лучше	File:Ru-лучше.ogg	Shtooka Project	CC BY 2.0 fr
 2b54f8e.mp3	матрос	File:Ru-матрос.ogg	1640max	CC BY-SA 4.0
 27d21be.mp3	меньше	File:Ru-меньше.ogg	Shtooka Project	CC BY 2.0 fr
@@ -43,6 +49,7 @@ d9a576d.mp3	отвечать	File:Ru-отвечать.ogg	Shtooka Project	CC BY 
 d02ffbc.mp3	отдохнуть	File:Ru-отдохнуть.ogg	Shtooka Project	CC BY 2.0 fr
 a42c81c.mp3	отдыхать	File:Ru-отдыхать.ogg	Shtooka Project	CC BY 2.0 fr
 0a276c7.mp3	перчатки	File:Ru-перчатки.ogg	Shtooka Project	CC BY 2.0 fr
+1de4d3c.mp3	плыть	File:Ru-плыть.ogg	Shtooka Project	CC BY 2.0 fr
 f619fde.mp3	показать	File:Ru-показать.ogg	Shtooka Project	CC BY 2.0 fr
 f8d0e9d.mp3	показывать	File:Ru-показывать.ogg	Shtooka Project	CC BY 2.0 fr
 8a7fdd0.mp3	покупка	File:Ru-покупка.ogg	1640max	CC BY-SA 4.0
@@ -52,6 +59,19 @@ fee12c7.mp3	понять	File:Ru-понять.ogg	Shtooka Project	CC BY 2.0 fr
 03ce5d5.mp3	продавать	File:Ru-продавать.ogg	Shtooka Project	CC BY 2.0 fr
 6ea8ca9.mp3	продать	File:Ru-продать.ogg	Shtooka Project	CC BY 2.0 fr
 5707fab.mp3	просить	File:Ru-просить.ogg	Shtooka Project	CC BY 2.0 fr
+274ee2c.mp3	пятьсот	File:LL-Q7737 (rus)-XANA000-пятьсот.wav	XANA000	CC0
+b40bbca.mp3	с	File:Ru-с.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+ece6bd2.mp3	семьсот	File:LL-Q7737 (rus)-XANA000-семьсот.wav	XANA000	CC0
 f60f4e0.mp3	сколько	File:Ru-сколько.ogg	Shtooka Project	CC BY 2.0 fr
 c9ea038.mp3	слышать	File:LL-Q7737 (rus)-Vikodist-слышать.wav	Vikodist	CC0
 f18cf5c.mp3	спрашивать	File:Ru-спрашивать.ogg	Shtooka Project	CC BY 2.0 fr
+deff505.mp3	спросить	File:Ru-спросить.ogg	Shtooka Project	CC BY 2.0 fr
+4097b20.mp3	стоять	File:LL-Q7737 (rus)-Vikodist-стоять.wav	Vikodist	CC0
+0da4acc.mp3	сумка	File:Ru-сумка.ogg	Shtooka Project	CC BY 2.0 fr
+d944cde.mp3	У	File:LL-Q7737 (rus)-Cinemantique-у.wav	Cinemantique	CC BY-SA 4.0
+acbd5eb.mp3	услышать	File:Ru-услышать.ogg	Shtooka Project	CC BY 2.0 fr
+7c4d6cb.mp3	хуже	File:Ru-хуже.ogg	Shtooka Project	CC BY 2.0 fr
+831a6d9.mp3	цена	File:Ru-цена.ogg	Shtooka Project	CC BY 2.0 fr
+09fe7e5.mp3	шарф	File:Ru-шарф.ogg	Shtooka Project	CC BY 2.0 fr
+9b2fe5c.mp3	шестьсот	File:LL-Q7737 (rus)-XANA000-шестьсот.wav	XANA000	CC0
+6428229.mp3	шуба	File:Ru-шуба.ogg	Shtooka Project	CC BY 2.0 fr

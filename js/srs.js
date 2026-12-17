@@ -3,7 +3,7 @@
 //   SM-2 is the classic ease-factor scheduler.
 // Card record: s state (0 new, 1 learning, 2 review, 3 relearning), d due time, i interval in days, e ease %, S stability,
 // D difficulty, r reviews, l lapses, p learning step, t last review, st star, su suspended, fl flag, no note, le leech.
-import { clamp, rnd, shuffle, DAYMS, dstart, dkey, daysBetween, fmtDays } from './util.js';
+import { clamp, rnd, shuffle, DAYMS, dstart, dkey, dayAdd, daysBetween, fmtDays } from './util.js';
 import { ST, S, save, logDay } from './store.js';
 import { D, CARDS, byL, deckCards, LESSONS, customDecks } from './data.js';
 
@@ -35,12 +35,16 @@ const cap = x => clamp(Math.round(x), 1, S.maxIvl);
 export function nextState(prev, g, now = Date.now()) {
   const c = Object.assign(blank(), prev); const wasReview = c.s === 2;
   c.r++; const mod = S.ivlMod / 100;
-  const grad = iv => { c.s = 2; c.p = 0; c.i = cap(iv); c.d = dstart(now) + c.i * DAYMS; };
+  const grad = iv => { c.s = 2; c.p = 0; c.i = cap(iv); c.d = dayAdd(now, c.i); };
   if (!S.srs) {                                   // plain known / not-known deck
     c.t = now; if (g >= 3) grad(Math.max(c.i || 0, S.matureIvl)); else { if (g === 1 && wasReview) c.l++; c.s = 1; c.i = 0; c.d = now; } return c;
   }
   const fsrs = S.algo === 'fsrs';
-  if (fsrs) fsrsMemory(c, g, now);
+  if (fsrs) {
+    // A card that reached review without FSRS (SM-2, the plain deck, an older backup) has no memory state yet: its interval stands in for one.
+    if (!c.S && wasReview && c.i > 0) { c.S = c.i; c.D = c.D || 5; }
+    fsrsMemory(c, g, now);
+  }
   const fIvl = () => fsrsInterval(c.S, clamp(S.retention, .7, .99)) * mod;
   if (wasReview) {
     const late = Math.max(0, daysBetween(c.d, now));
@@ -48,7 +52,7 @@ export function nextState(prev, g, now = Date.now()) {
       c.l++; c.e = Math.max(130, c.e - 20);
       c.i = fsrs ? cap(Math.min(c.i, fIvl())) : cap(c.i * S.lapseMult / 100);
       const rs = stepsOf('relearnSteps');
-      if (rs.length) { c.s = 3; c.p = 0; c.d = now + rs[0] * 6e4; } else c.d = dstart(now) + c.i * DAYMS;
+      if (rs.length) { c.s = 3; c.p = 0; c.d = now + rs[0] * 6e4; } else c.d = dayAdd(now, c.i);
       if (c.l >= S.leechN) { c.le = 1; if (S.leechAct === 'suspend') c.su = 1; }
     } else if (fsrs) {
       // keep Hard ≤ Good ≤ Easy and never shrink a remembered card below one day
@@ -74,7 +78,7 @@ export function nextState(prev, g, now = Date.now()) {
 export function ivlLabel(prev, g) { const now = Date.now(), c = nextState(prev, g, now); if (c.s === 2) return fmtDays(c.i); const m = Math.round((c.d - now) / 6e4); return m < 1 ? '<1m' : m < 60 ? m + 'm' : Math.round(m / 60) + 'h'; }
 export function applySrs(id, g, now = Date.now()) {
   const prev = ST.cards[id], c = nextState(prev, g, now);
-  if (S.srs && S.fuzz && c.s === 2 && c.i > 3 && prev && prev.s === 2) { c.i = clamp(Math.round(c.i * (.95 + Math.random() * .1)), 1, S.maxIvl); c.d = dstart(now) + c.i * DAYMS; }
+  if (S.srs && S.fuzz && c.s === 2 && c.i > 3 && prev && prev.s === 2) { c.i = clamp(Math.round(c.i * (.95 + Math.random() * .1)), 1, S.maxIvl); c.d = dayAdd(now, c.i); }
   if (prev) for (const k of ['st', 'su', 'no', 'le', 'fl']) if (prev[k] && c[k] == null) c[k] = prev[k];
   c.m = now; c.lg = g; ST.cards[id] = c; save('cards'); return c;
 }
@@ -83,12 +87,12 @@ export function markKnown(ids, stagger) {
   const now = Date.now();
   for (const id of ids) {
     const iv = stagger ? S.matureIvl + rnd(40) : S.matureIvl, o = ST.cards[id] || {};
-    ST.cards[id] = Object.assign({ e: S.startEase, r: 0, l: 0 }, o, { s: 2, p: 0, i: iv, S: Math.max(o.S || 0, iv), D: o.D || 5, d: dstart(now) + (stagger ? 3 + rnd(iv) : iv) * DAYMS, t: now, m: now });
+    ST.cards[id] = Object.assign({ e: S.startEase, r: 0, l: 0 }, o, { s: 2, p: 0, i: iv, S: Math.max(o.S || 0, iv), D: o.D || 5, d: dayAdd(now, stagger ? 3 + rnd(iv) : iv), t: now, m: now });
   }
   save('cards');
 }
 export function resetCards(ids) { for (const id of ids) { const o = ST.cards[id]; if (!o) continue; const k = Object.assign(blank(), { m: Date.now() }); for (const f of ['st', 'no', 'fl']) if (o[f]) k[f] = o[f]; ST.cards[id] = k; } save('cards'); }
-export function reschedule(id, days) { const now = Date.now(), o = ST.cards[id] || blank(); ST.cards[id] = Object.assign(o, { s: 2, p: 0, i: Math.max(1, o.i || days), d: dstart(now) + days * DAYMS, m: now, S: o.S || days, D: o.D || 5 }); save('cards'); }
+export function reschedule(id, days) { const now = Date.now(), o = ST.cards[id] || blank(); ST.cards[id] = Object.assign(o, { s: 2, p: 0, i: Math.max(1, o.i || days), d: dayAdd(now, days), m: now, S: o.S || days, D: o.D || 5 }); save('cards'); }
 
 // ----- status
 export function stat(id) { const c = ST.cards[id]; if (!c || !c.s) return 'new'; if (c.su) return 'susp'; if (c.s === 2) return c.i >= S.matureIvl ? 'mature' : 'young'; return 'learning'; }
@@ -109,11 +113,13 @@ export const hardness = c => { const s = ST.cards[c.id]; return s && s.s ? s.l *
 // ----- the daily queue
 const studyable = c => !ST.cards[c.id]?.su;
 export function reviewQueue() {
-  const now = Date.now(), sel = new Set(S.lessons), L = logDay();
-  const all = S.revAll && S.srs && S.lessons.length ? LESSONS().concat(customDecks().map(d => d.id).filter(id => byL[id])) : S.lessons;
-  const base = deckCards({ lessons: all, types: S.types, extras: S.extras }, { filter: studyable });
-  const inSel = new Set(deckCards({ lessons: S.lessons, types: S.types, extras: S.extras }).map(c => c.id));
-  // cards studied before from lessons outside the deck's card types still come back when due
+  const now = Date.now(), L = logDay();
+  const sel = deckCards({ lessons: S.lessons, types: S.types, extras: S.extras }, { filter: studyable }), inSel = new Set(sel.map(c => c.id));
+  let base = sel;
+  if (S.revAll && S.srs && S.lessons.length) {     // cards started earlier in lessons outside the deck still come back when due
+    const rest = []; for (const id in ST.cards) { const s = ST.cards[id], c = CARDS[id]; if (!c || !s.s || s.su || inSel.has(id) || !S.types[c.t] || (c.k === 2 && !S.extras) || (c.k === 1 && !S.subs)) continue; rest.push(c); }
+    base = sel.concat(rest);
+  }
   const learn = [], rev = [], nw = [], newVerb = new Set();
   for (const c of base) {
     const s = ST.cards[c.id];
@@ -157,8 +163,8 @@ export function orderCards(a) {
 export function customQueue(kind, arg) {
   const now = Date.now(), t0 = dstart(now), pool = deckCards({ lessons: LESSONS().concat(customDecks().map(d => d.id)), types: { v: true, c: true, f: true }, extras: true }, { filter: studyable });
   const st = c => ST.cards[c.id];
-  if (kind === 'forgot') return pool.filter(c => { const s = st(c); return s && s.t >= t0 - (arg || 1) * DAYMS + DAYMS && (s.s === 3 || s.s === 1 && s.l > 0 || s.lg === 1); });
-  if (kind === 'ahead') return pool.filter(c => { const s = st(c); return s && s.s === 2 && dstart(s.d) > t0 && dstart(s.d) <= t0 + (arg || 2) * DAYMS; }).sort((a, b) => st(a).d - st(b).d);
+  if (kind === 'forgot') return pool.filter(c => { const s = st(c); return s && s.t >= dayAdd(t0, 1 - (arg || 1)) && (s.s === 3 || s.s === 1 && s.l > 0 || s.lg === 1); });
+  if (kind === 'ahead') return pool.filter(c => { const s = st(c); return s && s.s === 2 && dstart(s.d) > t0 && dstart(s.d) <= dayAdd(t0, arg || 2); }).sort((a, b) => st(a).d - st(b).d);
   if (kind === 'starred') return pool.filter(c => st(c)?.st);
   if (kind === 'leech') return pool.filter(c => { const s = st(c); return s && (s.le || s.l >= 3); }).sort((a, b) => st(b).l - st(a).l);
   if (kind === 'weak') return pool.filter(c => st(c)?.s === 2).sort((a, b) => (recallNow(a.id) ?? 2) - (recallNow(b.id) ?? 2)).slice(0, arg || 30);

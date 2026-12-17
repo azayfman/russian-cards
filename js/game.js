@@ -1,5 +1,5 @@
 // Motivation: XP and ranks, the streak (with freezes), achievements and daily quests.
-import { DAYMS, dstart, dkey, dk, rnd } from './util.js';
+import { DAYMS, dstart, dkey, dk, dayAdd, rnd } from './util.js';
 import { S, META, save, logDay, ST } from './store.js';
 import { LESSONS, byL } from './data.js';
 import { stat } from './srs.js';
@@ -31,18 +31,18 @@ const counts = k => active(k) || !!META.frozen[k];
 export function useFreezes() {
   if (!S.freeze) return 0; let used = 0; const t0 = dstart();
   // find the last active day before today
-  let d = t0 - DAYMS, gap = [];
-  for (let i = 0; i < 4; i++, d -= DAYMS) { const k = dk(d); if (counts(k)) break; gap.push(k); if (i === 3) gap = null; }
+  let d = dayAdd(t0, -1), gap = [];
+  for (let i = 0; i < 4; i++, d = dayAdd(d, -1)) { const k = dk(d); if (counts(k)) break; gap.push(k); if (i === 3) gap = null; }
   if (gap && gap.length && gap.length <= (META.freezes || 0) && Object.keys(META.log).some(k => active(k) && k < gap[gap.length - 1])) { for (const k of gap) { META.frozen[k] = 1; META.freezes--; used++; } save(); }
   return used;
 }
 export function streak() {
-  let d = dstart(), n = 0; if (!counts(dk(d))) d -= DAYMS;
-  while (counts(dk(d))) { if (active(dk(d))) n++; d -= DAYMS; }
+  let d = dstart(), n = 0; if (!counts(dk(d))) d = dayAdd(d, -1);
+  while (counts(dk(d))) { if (active(dk(d))) n++; d = dayAdd(d, -1); }
   if (n > (META.best.streak || 0)) META.best.streak = n; return n;
 }
 export const studiedToday = () => active(dkey());
-export function grantFreeze(st) { if (!S.freeze) return false; if (st > 0 && st % 7 === 0 && (META.freezes || 0) < 2 && META.lastFreezeAt !== st) { META.freezes = (META.freezes || 0) + 1; META.lastFreezeAt = st; save(); return true; } return false; }
+export function grantFreeze(st) { if (!S.freeze) return false; if (st > 0 && st % 7 === 0 && (META.freezes || 0) < 2 && META.lastFreezeDay !== dkey()) { META.freezes = (META.freezes || 0) + 1; META.lastFreezeDay = dkey(); save(); return true; } return false; }
 
 // ----- achievements
 export const ACH = [
@@ -92,7 +92,7 @@ export function todayQuests() {
     const r = seedRand(k + 'q'), pool = QP.slice(), ids = [];
     while (ids.length < 3 && pool.length) { const i = Math.floor(r() * pool.length), [id, , opts] = pool.splice(i, 1)[0]; ids.push([id, opts[Math.floor(r() * opts.length)]]); }
     q = META.quests[k] = { ids, prog: {}, done: {} };
-    for (const old of Object.keys(META.quests)) if (old < dk(dstart() - 14 * DAYMS)) delete META.quests[old];
+    for (const old of Object.keys(META.quests)) if (old < dk(dayAdd(dstart(), -14))) delete META.quests[old];
   }
   return q.ids.map(([id, goal]) => { const d = QP.find(x => x[0] === id); return { id, goal, label: d[1](goal), icon: d[3], prog: Math.min(goal, q.prog[id] || 0), done: !!q.done[id] }; });
 }

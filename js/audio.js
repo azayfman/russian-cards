@@ -184,6 +184,7 @@ export function speak(text, o = {}) {
   }
   return tts(t, lang, o);
 }
+let curUtt = null;      // Safari drops the end event of an utterance nothing refers to
 function tts(t, lang, o) {
   if (!hasSynth) return Promise.resolve();
   return new Promise(res => {
@@ -191,12 +192,15 @@ function tts(t, lang, o) {
       const s = speechSynthesis; if (s.speaking || s.pending) s.cancel(); if (!VOICES.length) loadVoices();
       const u = new SpeechSynthesisUtterance(t); u.lang = lang; const isRu = lang.startsWith('ru');
       const v = isRu ? ruVoice() : VOICES.find(v => /^en[-_]US/i.test(v.lang) && v.default) || VOICES.find(v => /^en[-_]US/i.test(v.lang)) || VOICES.find(v => /^en/i.test(v.lang));
-      if (v) u.voice = v; u.rate = clamp((o.rate || 1) * S.rate, .4, 1.6); u.onstart = () => o.onstart && o.onstart(); u.onend = u.onerror = () => res(); s.speak(u); setTimeout(res, 12000);
+      if (v) u.voice = v; u.rate = clamp((o.rate || 1) * S.rate, .4, 1.6); u.onstart = () => o.onstart && o.onstart(); u.onend = u.onerror = () => { if (curUtt === u) curUtt = null; res(); }; curUtt = u; s.speak(u); setTimeout(res, 12000);
     } catch (e) { res(); }
   });
 }
 export function stopSpeak(keepTok) { if (!keepTok) speakTok++; try { speechSynthesis.cancel(); } catch (e) { } try { curSrc && curSrc.stop(); } catch (e) { } curSrc = null; try { curEl && curEl.pause(); } catch (e) { } curEl = null; }
-export async function playBlob(blob) { const el = new Audio(URL.createObjectURL(blob)); curEl = el; return new Promise(res => { el.onended = el.onerror = () => { URL.revokeObjectURL(el.src); res(); }; el.play().catch(() => res()); }); }
+export async function playBlob(blob) {
+  // through the audio graph first: it is already unlocked, so this plays even when no tap is in progress
+  try { const a = actx(); if (a) { const buf = await a.decodeAudioData(await blob.arrayBuffer()); return await new Promise(res => { const s = a.createBufferSource(); s.buffer = buf; s.connect(speechBus || a.destination); curSrc = s; s.onended = res; s.start(); setTimeout(res, (buf.duration + .5) * 1000); }); } } catch (e) { }
+  const el = new Audio(URL.createObjectURL(blob)); curEl = el; return new Promise(res => { el.onended = el.onerror = () => { URL.revokeObjectURL(el.src); res(); }; el.play().catch(() => res()); }); }
 
 // ----- haptics. Safari has no vibration API, but toggling a native switch control gives a system tick.
 export function hap(k = 'light') {

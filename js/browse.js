@@ -77,7 +77,7 @@ export async function openCard(id, keepScroll) {
     <div class="mod">My note</div><textarea class="inp" id="cnote" data-id="${esc(id)}" placeholder="A mnemonic, an example, anything that helps. It shows on the back of the card.">${esc(s.no || '')}</textarea>`;
   };
   const push = !$('#sheet').hidden && !keepScroll && !$('#cnote');
-  if (keepScroll) sheetUpdate(html()); else sheet(html(), () => { if (!SES) hooks.refresh(); }, { push });
+  if (keepScroll) sheetUpdate(html()); else sheet(html(), () => { if (!SES) hooks.refresh(); }, { push, keep: !push && !$('#sheet').hidden });      // one card replacing another keeps the way back
   if (keepScroll) $('#sp').scrollTop = y;
   if (!DICT && c.lem) { await loadDict(); const n = $('#cnote'); if (n && n.dataset.id === id) { const yy = $('#sp').scrollTop; sheetUpdate(html()); $('#sp').scrollTop = yy; } }
 }
@@ -95,7 +95,11 @@ export function addCardSheet(edit) {
   <p class="note">Files exported from Anki or Quizlet work: one card per line, Russian and English separated by a tab, comma, semicolon or “=”. To mark stress, type an apostrophe after the stressed vowel, like молоко'. Your cards live in “My cards” unless you pick another deck.</p>`}`, () => hooks.refresh());
 }
 const stressed = ru => ru.trim().replace(/([аеёиоуыэюяАЕЁИОУЫЭЮЯ])['’`]/g, '$1' + ACU);
-export function deckChoice() { const v = $('#acd') ? $('#acd').value : String(CUSTOM0); if (v === 'new') { const name = (prompt('Name of the new deck') || '').trim(); if (!name) return null; const id = Math.max(CUSTOM0, ...ST.decks.map(d => d.id)) + 1; ST.decks.push({ id, name }); save(); return id; } return +v; }
+export function deckChoice() {
+  const sel = $('#acd'), v = sel ? sel.value : String(CUSTOM0); if (v !== 'new') return +v;
+  const name = (prompt('Name of the new deck') || '').trim(); if (!name) return null; const id = Math.max(CUSTOM0, ...ST.decks.map(d => d.id)) + 1; ST.decks.push({ id, name }); save();
+  const o = document.createElement('option'); o.value = String(id); o.textContent = name; sel.insertBefore(o, sel.lastElementChild); sel.value = String(id); return id;      // the next card goes to the same deck without asking again
+}
 export function newCustom(ru, en, deck, ex, exEn) {
   ru = stressed(ru); en = en.trim(); if (!ru || !en) return null;
   const u = { id: 'u:' + uid(), ru, en, deck: deck || CUSTOM0 }; if (ex && ex.trim()) { u.ex = stressed(ex); if (exEn) u.exEn = exEn.trim(); }
@@ -103,7 +107,7 @@ export function newCustom(ru, en, deck, ex, exEn) {
 }
 export function editCustom(id, ru, en, deck, ex, exEn) {
   const u = ST.custom.find(x => x.id === id); if (!u) return false; ru = stressed(ru); en = en.trim(); if (!ru || !en) return false;
-  removeCustom(id); Object.assign(u, { ru, en, deck: deck || u.deck || CUSTOM0, ex: ex && ex.trim() ? stressed(ex) : undefined, exEn: exEn && exEn.trim() ? exEn.trim() : undefined }); addCustom(u); save(); return true;
+  removeCustom(id); Object.assign(u, { ru, en, deck: deck || u.deck || CUSTOM0, ex: ex && ex.trim() ? stressed(ex) : undefined, exEn: exEn && exEn.trim() ? exEn.trim() : undefined }); addCustom(u); if (!S.lessons.includes(u.deck)) S.lessons.push(u.deck); save(); return true;
 }
 export function deleteCustom(id) { ST.custom = ST.custom.filter(u => u.id !== id); ST.del.push(id); removeCustom(id); delete ST.cards[id]; save('both'); }
 export function parseLines(text) {

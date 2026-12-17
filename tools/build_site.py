@@ -49,16 +49,21 @@ async function ranged(req, res) {
 }
 self.addEventListener('fetch', e => {
   const r = e.request, url = new URL(r.url); if (r.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.endsWith('/__ver')) return e.respondWith(new Response(VER, { headers: { 'Content-Type': 'text/plain' } }));      // which build is running
   e.respondWith((async () => {
-    const core = await caches.open(CORE);
+    const core = await caches.open(CORE), asset = isAsset(url.pathname);
+    // Two things come from the network whenever there is one: the list of paintings and recordings, and a painting or
+    // recording the app asks for again because its file changed. Everything else is answered from the saved copy.
+    const fresh = /\/data\/assets\.json$/.test(url.pathname) || (asset && (r.cache === 'no-cache' || r.cache === 'reload'));
     let hit = await core.match(r, { ignoreSearch: true }) || (r.mode === 'navigate' ? await core.match('./') || await core.match('index.html') : undefined);
-    if (!hit && isAsset(url.pathname)) hit = await (await caches.open(ASSETS)).match(url.pathname, { ignoreSearch: true });
-    if (hit) return ranged(r, hit);
+    if (!hit && asset) hit = await (await caches.open(ASSETS)).match(url.pathname, { ignoreSearch: true });
+    if (hit && !fresh) return ranged(r, hit);
     try {
-      const res = await fetch(r.headers.get('range') ? new Request(r.url) : r);
-      if (res && res.status === 200) { const copy = res.clone(); (isAsset(url.pathname) ? caches.open(ASSETS) : Promise.resolve(core)).then(c => c.put(url.pathname, copy)).catch(() => { }); }
-      return ranged(r, res);
-    } catch (err) { return new Response('Offline', { status: 503, statusText: 'Offline' }); }
+      const net = fetch(r.headers.get('range') ? new Request(r.url) : r); net.catch(() => { });
+      const res = hit ? await Promise.race([net, new Promise(ok => setTimeout(ok, 3000))]) : await net;      // a saved copy waits three seconds at most
+      if (res && res.status === 200) { const copy = res.clone(); (asset ? caches.open(ASSETS) : Promise.resolve(core)).then(c => c.put(url.pathname, copy)).catch(() => { }); return ranged(r, res); }
+      return ranged(r, hit || res);
+    } catch (err) { return hit ? ranged(r, hit) : new Response('Offline', { status: 503, statusText: 'Offline' }); }
   })());
 });
 '''

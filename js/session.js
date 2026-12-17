@@ -1,5 +1,5 @@
 // The study session: one engine, many modes. Each mode supplies show(card) and optional start().
-import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmtSec, wait, sayClean, DAYMS, dstart } from './util.js';
+import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmtSec, wait, sayClean, DAYMS, dstart, dayAdd, NOTE } from './util.js';
 import { ST, S, META, save, flush, logDay, logReview, popLog, setS } from './store.js';
 import { D, CARDS, byL, deckCards, LESSONS, PRON, PSAY, ruOf, sayOf, tense, lessonShort, lessonName, isCustom, verbHome, posName, genderName, hasVocab } from './data.js';
 import { applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown } from './srs.js';
@@ -27,19 +27,24 @@ export function startSession(mode, cards, opts = {}) {
   else {
     q = orderCards(deckCards(null, { filter: c => !ST.cards[c.id]?.su }).filter(c => S.status === 'all' || matchSel(c)));
     if (mode === 'listen' || mode === 'match' || mode === 'blitz') { const seen = new Set(); q = q.map(c => c.t === 'f' && mode !== 'match' ? CARDS['c:' + c.inf] : c).filter(c => !seen.has(c.id) && seen.add(c.id)); }
-    if (S.sessionSize > 0 && ['cards', 'learn', 'write', 'listen', 'auto'].includes(mode)) q = q.slice(0, S.sessionSize);
+    if (S.sessionSize > 0 && ['cards', 'learn', 'write', 'listen', 'auto'].includes(mode)) {
+      if (S.order === 'book' && q.length > S.sessionSize) { const cur = META.cursor ??= {}, off = (cur[mode] || 0) % q.length; q = q.slice(off).concat(q.slice(0, off)); cur[mode] = (off + S.sessionSize) % q.length; }      // pick up where the last session stopped
+      q = q.slice(0, S.sessionSize);
+    }
+    if (MODES[mode].drill && S.order === 'book') q = shuffle(q);
   }
   if (MODES[mode].filter) q = q.filter(MODES[mode].filter);
   if (!q.length && !MODES[mode].noCards) {
     toast(mode === 'review' ? 'Nothing due right now' : 'No cards for this mode', mode === 'review' ? 'Try a practice mode or add lessons' : MODES[mode].need || 'Choose lessons and card types first', 'info'); sfx('err');
     if (mode !== 'review' && !cards) hooks.openDeck(); return false;
   }
-  SES = { mode, q, pos: 0, total: q.length, cleared: 0, right: 0, wrong: 0, xp: 0, combo: 0, best: 0, t0: Date.now(), last: Date.now(), missed: new Map(), hist: [], tries: {}, tok: 0, opts, shown: Date.now(),
+  SES = { mode, q, pos: 0, total: q.length, cleared: 0, right: 0, wrong: 0, xp: 0, combo: 0, best: 0, t0: Date.now(), last: Date.now(), missed: new Map(), hist: [], tries: {}, tok: 0, opts, src: cards ? cards.slice() : null, shown: Date.now(),
     pool: deckCards({ lessons: S.lessons.length ? S.lessons : LESSONS(), types: S.types }) };
   // wrong choices should come from the words being studied: a lesson opened on its own brings its own pool
   if (cards && cards.length >= 6 && cards.some(c => CARDS[c.id])) { const ls = [...new Set(cards.map(c => c.n).filter(n => byL[n]))].slice(0, 12); SES.pool = [...new Set(cards.filter(c => CARDS[c.id]).concat(ls.flatMap(n => byL[n])))]; }
   if (SES.pool.length < 8) SES.pool = deckCards({ lessons: LESSONS(), types: { v: true, c: true, f: false } });
   META.tot.modes = Object.assign({}, META.tot.modes, { [mode === 'review' ? 'cards' : mode]: 1 });
+  { const e = $('#ses'); e.style.height = e.style.top = e.style.bottom = ''; }
   $('#ses').hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#combo').hidden = true; updStressBtn(); actx();
   sfx('start'); if (S.timebox > 0) SES.boxEnd = Date.now() + S.timebox * 60000;
   const tip = { review: ['Swipe to grade', 'Right if you knew it, left if you did not; up is Easy, down is Hard'], match: ['Tap a Russian tile, then its meaning', 'Each mismatch adds a second'], stress: ['Tap the stressed vowel', 'Listen afterwards to hear it'] }[mode];
@@ -56,7 +61,7 @@ export function updHead() {
 }
 export function showCur() {
   const s = SES; if (!s) return; clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.clock); s.go = null; s.busy = false; updHead();
-  if (s.boxEnd && Date.now() > s.boxEnd && !s.fin) { toast('Time box finished', S.timebox + ' minutes are up', 'clock'); return finish(); }
+  if (s.boxEnd && Date.now() > s.boxEnd && !s.fin) { if (s.mode === 'test') toast('Time is up', 'Unanswered questions count as wrong', 'clock'); else toast('Time box finished', S.timebox + ' minutes are up', 'clock'); return finish(); }
   if (s.pos >= s.q.length && !MODES[s.mode].endless) return finish();
   s.shown = Date.now(); MODES[s.mode].show(s.q[s.pos]);
   if (S.showTimer && !MODES[s.mode].ownTimer) startClock();
@@ -83,7 +88,7 @@ export function record(card, g, o = {}) {
   else if (real && o.srs === 'practice' && S.practiceSrs) { const st = ST.cards[card.id]; if (!st || !st.s || st.s !== 2 || dstart(st.d) <= dstart(now) || g === 1) { applySrs(card.id, g, now); applied = true; } }
   const first = L.n === 0; L.n++; if (g > 1) L.c++; if (applied) { if (wasNew) L.nw++; else if (prev.s === 2) L.rv++; }
   L.t += Math.min(60, Math.round((now - s.last) / 1000)); s.last = now;
-  if (real) logReview([now, card.id, g, prev ? prev.s || 0 : 0, applied && ST.cards[card.id].s === 2 ? ST.cards[card.id].i : 0, ms, s.mode]);
+  if (real) logReview([now, card.id, g, prev ? prev.s || 0 : 0, applied && ST.cards[card.id].s === 2 ? ST.cards[card.id].i : 0, ms, s.mode, prev ? prev.i || 0 : 0]);
   META.tot.n = (META.tot.n || 0) + 1; const h = new Date().getHours(); if (h >= 22 || h < 4) META.tot.night = 1; if (h >= 4 && h < 7) META.tot.early = 1;
   const ok = g > 1; const fin = [];
   if (ok) { s.right++; s.combo++; s.best = Math.max(s.best, s.combo); if (s.combo > (META.best.combo || 0)) META.best.combo = s.combo; if (o.typed) { META.tot.typed = (META.tot.typed || 0) + 1; fin.push(...questEvent('typed')); } if (o.form) { META.tot.forms = (META.tot.forms || 0) + 1; fin.push(...questEvent('forms')); } if (o.stat) META.tot[o.stat] = (META.tot[o.stat] || 0) + 1; fin.push(...questEvent('row', s.combo, true)); if (s.mode === 'listen') fin.push(...questEvent('listen')); }
@@ -158,7 +163,7 @@ export function typeCheck() {
 }
 export function flipCard() {
   const s = SES, el = $('#fc'); if (s && s.introShown) return introNext(false); if (!el || s.busy) return; s.flipped = !s.flipped; el.classList.toggle('flip', s.flipped); sfx('flip'); hap(); const c = s.q[s.pos]; clearTimeout(s.limT);
-  if (S.autoSpeak && s.mode !== 'auto' && s.flipped && s.ruSide === 'back') speak(sayOf(c)); if (S.revealFirst && s.mode !== 'auto') fcFoot();
+  if (S.autoSpeak && s.mode !== 'auto' && s.flipped && s.ruSide === 'back') speak(sayOf(c)); if ((S.revealFirst || S.typeInReview) && s.mode !== 'auto') fcFoot();
 }
 export function gradeCard(g) {
   if (SES && SES.introShown) return introNext(false);
@@ -168,7 +173,7 @@ export function gradeCard(g) {
   if (st && st.le && !wasLeech) toast('This card keeps slipping', st.su ? 'It has been suspended. Find it under Cards → Suspended' : 'Add a note or an example to make it stick', 'flag');
   if (s.tries[c.id] < 5) { if (s.mode === 'review' && S.srs) { rq = !!st && (st.s === 1 || st.s === 3); far = g > 1; } else rq = g === 1 && S.requeue; }
   if (el) { const sm = el.querySelector(g === 1 ? '.stamp.n' : g === 2 ? '.stamp.h' : g === 4 ? '.stamp.e' : '.stamp.y'); sm && sm.classList.add('hit'); el.style.transition = ''; el.classList.remove('in'); el.classList.add(g === 1 ? 'outL' : g === 2 ? 'outD' : g === 4 ? 'outU' : 'outR'); }
-  setTimeout(() => { if (SES === s) advance(c, rq, far); }, noMotion() ? 0 : 200);
+  s.timer = setTimeout(() => { if (SES === s) advance(c, rq, far); }, noMotion() ? 0 : 200);
 }
 function bindDrag(el) {
   if (!S.swipe || !el) return; let x0 = 0, y0 = 0, dx = 0, dy = 0, drag = 0, t0 = 0, pid = null; const st = k => el.querySelector('.stamp.' + k), SY = st('y'), SN = st('n'), SE = st('e'), SH = st('h');
@@ -262,7 +267,7 @@ MODES.learn = { show(c) { const s = SES, q = s.cur = makeQ(c, 'mc'); q.opts = mc
 
 // ----- typing
 export function normA(s, isRu, keepPar) {
-  s = plain(s); if (S.ignoreCase) s = s.toLowerCase(); s = keepPar ? s.replace(/[()\[\]]/g, ' ') : s.replace(/\([^)]*\)|\[[^\]]*\]/g, ' '); s = s.replace(/\+\s*(acc|gen|dat|prep|instr?|inst|nom|inf|infinitive)\.?/gi, ' ').replace(/\b(acc|gen|dat|prep|instr?|nom)\.\s*\+/gi, ' ');
+  s = plain(s); if (S.ignoreCase) s = s.toLowerCase(); s = keepPar ? s.replace(/[()\[\]]/g, ' ') : s.replace(/\([^)]*\)|\[[^\]]*\]/g, ' '); s = s.replace(NOTE, ' ');
   if (S.ignorePunct) s = s.replace(/[.,!?…:;«»"“”'’—–]/g, ' ').replace(/\s-\s/g, ' '); if (isRu && S.yoEqual) s = s.replace(/ё/g, 'е').replace(/Ё/g, 'Е');
   s = s.replace(/\s+/g, ' ').trim(); if (!isRu) s = s.replace(/^(to|a|an|the) /i, ''); return s;
 }
@@ -359,13 +364,21 @@ export function matchTap(i) {
   const a = m.sel, ta = m.tiles[a], tb = m.tiles[i]; m.sel = null; el[a].classList.remove('sel');
   if (ta.k === tb.k && a !== i) {
     ta.done = tb.done = true; el[a].classList.add('ok'); el[i].classList.add('ok'); m.left--; s.cleared++; s.right++; s.combo++; s.best = Math.max(s.best, s.combo); sfx('pop'); hap(); sparkAt(el[i], 8); pulse(.4);
-    const L = logDay(); L.n++; L.c++; META.tot.n = (META.tot.n || 0) + 1; s.xp += addXP(4); questEvent('answers'); save(); updHead();
+    tally(true); s.xp += addXP(4); save(); updHead();
     if (!m.left) {
       clearInterval(s.iv); const t = (Date.now() - m.t0) / 1000 + m.pen, key = 'm' + m.n, best = META.best[key], rec = best == null || t < best; if (rec) META.best[key] = +t.toFixed(1); if (t < 30 && m.n >= 6) META.tot.matchFast = 1; s.boards++;
       const fin = questEvent('match'); save(); announce(checkAch(false)); if (fin.length) toast('Quest complete', fin.join(' · '), 'target');
       setTimeout(() => { if (SES !== s) return; sfx('done'); if (rec) confetti(110); sbody.innerHTML = `<div class="sum"><h2>${rec ? 'New best time' : 'Board cleared'}</h2><div class="score">${fmtSec(t)}</div><p style="margin-top:8px">${m.miss ? m.miss + ' mismatch' + (m.miss > 1 ? 'es' : '') + ' (+1 s each)' : 'No mismatches'} · best ${fmtSec(META.best[key])}</p></div>`; sfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="quit">Done</button><button class="btn p" data-act="again">Next board</button></div>`; }, 450);
     }
   } else { m.miss++; m.pen += 1; s.wrong++; s.combo = 0; s.missed.set(ta.c.id, ta.c); m.lock = true; el[a].classList.add('no'); el[i].classList.add('no'); sfx('wrong'); hap('bad'); pulse(-.5); setTimeout(() => { el[a] && el[a].classList.remove('no'); el[i] && el[i].classList.remove('no'); m.lock = false; }, 380); }
+}
+
+// Match and Blitz count their own answers; the day's first answer, the daily goal and the quests are owed all the same.
+function tally(ok) {
+  const s = SES, L = logDay(), first = L.n === 0; L.n++; if (ok) L.c++; META.tot.n = (META.tot.n || 0) + 1; if (first) s.firstToday = true;
+  const fin = questEvent('answers');
+  if (L.n === S.goal) { if (S.celeb && !celebQ.some(x => x.goal)) celebQ.push({ goal: S.goal }); setTimeout(() => { toast('Daily goal reached', S.goal + ' cards today', 'check'); sfx('goal'); confetti(120); }, 450); }
+  if (fin.length) setTimeout(() => { toast('Quest complete', fin.join(' · '), 'target'); sfx('quest'); hap('ok'); }, 700);
 }
 
 // ----- blitz
@@ -381,8 +394,8 @@ MODES.blitz = {
   }
 };
 export function blitzAns(yes) {
-  const s = SES, b = s.b; if (!b || b.lock || s.fin) return; b.lock = true; const ok = yes === b.truth, L = logDay(); L.n++; META.tot.n = (META.tot.n || 0) + 1; questEvent('answers');
-  if (ok) { L.c++; b.row++; b.score += 1 + (b.row % 5 === 0 ? 2 : 0); s.right++; s.combo++; s.best = Math.max(s.best, s.combo); sfx('good', b.row); hap(); pulse(.4); if (b.row % 5 === 0) { sfx('combo'); toast('+2 bonus', b.row + ' in a row', 'bolt'); } s.xp += addXP(3); save(); MODES.blitz.show(); }
+  const s = SES, b = s.b; if (!b || b.lock || s.fin) return; b.lock = true; const ok = yes === b.truth; tally(ok);
+  if (ok) { b.row++; b.score += 1 + (b.row % 5 === 0 ? 2 : 0); s.right++; s.combo++; s.best = Math.max(s.best, s.combo); sfx('good', b.row); hap(); pulse(.4); if (b.row % 5 === 0) { sfx('combo'); toast('+2 bonus', b.row + ' in a row', 'bolt'); } s.xp += addXP(3); save(); MODES.blitz.show(); }
   else { b.row = 0; s.wrong++; s.combo = 0; s.missed.set(b.c.id, b.c); sfx('wrong'); hap('bad'); pulse(-.7); const qc = $('.qcard', sbody); if (qc && S.fxShake) qc.style.animation = 'shake .35s'; $('#bfix').innerHTML = `<div class="res no" style="margin-top:12px"><span class="ans">${esc(b.c.en)}</span></div>`; save(); setTimeout(() => { if (SES === s && !s.fin) MODES.blitz.show(); }, 850); }
   const e = $('#bscore'); if (e) e.textContent = b.score;
 }
@@ -417,7 +430,7 @@ const gradeOf = acc => acc >= 90 ? 'A' : acc >= 80 ? 'B' : acc >= 70 ? 'C' : acc
 export function missedHtml() { const s = SES; if (!s.missed.size) return ''; return `<div class="missed"><h2 class="sec"><span>To go over again</span></h2><div class="grp">${[...s.missed.values()].slice(0, 40).map(c => `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot ${CARDS[c.id] ? stat(c.id) : ''}"></i><span><b class="ru">${ruH(c.t === 'f' ? PRON[c.i] + ' ' + c.f : ruOf(c))}</b><small>${esc(c.en)}</small></span></button>`).join('')}</div></div>`; }
 export function finish() {
   const s = SES; if (!s || s.fin) return; s.fin = true; clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); $('#combo').hidden = true;
-  const tot = s.right + s.wrong, acc = tot ? Math.round(s.right / tot * 100) : 100, dur = (Date.now() - s.t0) / 1000; if (tot >= 10 && !s.wrong) META.tot.perfect = 1;
+  const tot = s.right + s.wrong, unans = s.mode === 'test' ? Math.max(0, s.total - tot) : 0, acc = tot ? Math.round(s.right / (tot + unans) * 100) : 100, dur = (Date.now() - s.t0) / 1000; if (tot >= 10 && !s.wrong && !unans) META.tot.perfect = 1;
   const fin = []; if (tot >= 10 && acc >= 90) fin.push(...questEvent('accuracy')); if (MODES[s.mode].drill && tot >= 5) fin.push(...questEvent('drill'));
   const st = streak(); if (s.firstToday && st) { s.firstToday = false; celebQ.unshift({ streak: st, freeze: grantFreeze(st) }); }
   const rq = S.srs ? reviewQueue() : null, more = rq ? rq.learn.length + rq.rev.length + rq.nw.length : 0; if (s.mode === 'review' && rq && !rq.learn.length && !rq.rev.length) fin.push(...questEvent('review'));
@@ -432,7 +445,7 @@ export function finish() {
     const secN = { ruen: 'Russian → English', enru: 'English → Russian', listen: 'Listening', mc: 'Multiple choice', tf: 'True or false' };
     detail = `<div class="missed"><h2 class="sec"><span>By section</span></h2><div class="grp">${Object.keys(secs).map(k => `<div class="row"><span>${secN[k]}</span><b>${secs[k][0]} / ${secs[k][1]}</b></div>`).join('')}</div><h2 class="sec"><span>Your paper</span></h2><div class="grp">${s.ans.map(a => a ? `<button class="crow" data-act="card" data-id="${esc(a.q.base.id)}" style="grid-template-columns:22px minmax(0,1fr)"><span style="color:var(--${a.ok ? 'good' : 'bad'})">${ic(a.ok ? 'check' : 'x')}</span><span><b class="ru">${a.q.kind === 'form' ? PRON[a.q.fc.i] + ' … ' + ruH(a.q.fc.vb.i) : a.q.show === 'en' ? esc(a.q.base.en) : ruH(a.q.say)}</b><small>${a.q.ruAns ? ruH(a.q.ans) : esc(a.q.ans)}${a.ok || !a.you ? (a.ok ? '' : ' · no answer') : ' · you: ' + esc(a.you)}</small></span></button>` : '').join('')}</div></div>`;
   } else detail = missedHtml();
-  sbody.innerHTML = `<div class="sum">${tot ? `<div class="sumring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="sring"/></svg><b>${s.mode === 'test' ? gradeOf(acc) : acc + '%'}</b></div>` : ''}<h2>${title}</h2><p>${s.mode === 'auto' ? s.cleared + ' cards played' : tot + ' answers'} · ${fmtSec(dur)}${s.mode === 'test' ? ' · ' + acc + '%' + testNote : ''}</p>
+  sbody.innerHTML = `<div class="sum">${tot ? `<div class="sumring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="sring"/></svg><b>${s.mode === 'test' ? gradeOf(acc) : acc + '%'}</b></div>` : ''}<h2>${title}</h2><p>${s.mode === 'auto' ? s.cleared + ' card' + (s.cleared === 1 ? '' : 's') + ' played' : tot + ' answer' + (tot === 1 ? '' : 's')} · ${fmtSec(dur)}${s.mode === 'test' ? ' · ' + acc + '%' + testNote + (unans ? ' · ' + unans + ' not answered' : '') : ''}</p>
   <div class="sgrid"><div><b>+${s.xp}</b><small>XP earned</small></div><div><b>${s.best}</b><small>Best run</small></div><div><b>${st}</b><small>Day streak</small></div></div>${s.learned || s.mastered ? `<p>${[s.learned && s.learned + ' new card' + (s.learned > 1 ? 's' : '') + ' started', s.mastered && s.mastered + ' mastered'].filter(Boolean).join(' · ')}</p>` : ''}${S.srs && more && s.mode === 'review' ? `<p>${more} more card${more > 1 ? 's' : ''} ready when you are.</p>` : ''}${detail}</div>`;
   sbody.scrollTop = 0; requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#sring'); if (r) r.style.strokeDashoffset = C * (1 - acc / 100); }));
   const again = s.mode === 'review' ? (more ? `<button class="btn p" data-act="again">Keep going</button>` : '') : `<button class="btn p" data-act="again">Again</button>`;
@@ -443,7 +456,7 @@ export function finish() {
 export function closeSession() {
   const s = SES; if (!s) return; if (s.firstToday) { const n = streak(); n && celebQ.unshift({ streak: n, freeze: grantFreeze(n) }); }
   clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); try { s.wake && s.wake.release(); } catch (e) { } s.onClose && s.onClose();
-  SES = null; $('#ses').hidden = true; document.body.classList.remove('in-session'); document.body.style.overflow = ''; $('#ses').style.height = ''; sbody.innerHTML = ''; sfoot.innerHTML = ''; flush(); hooks.refresh(); if (celebQ.length) setTimeout(showCeleb, 300);
+  SES = null; $('#ses').hidden = true; document.body.classList.remove('in-session'); document.body.style.overflow = ''; { const e = $('#ses'); e.style.height = e.style.top = e.style.bottom = ''; } sbody.innerHTML = ''; sfoot.innerHTML = ''; flush(); hooks.refresh(); if (celebQ.length) setTimeout(showCeleb, 300);
 }
 export function quitSession() { const s = SES; if (!s) return; if (!s.fin && (s.right + s.wrong > 0) && !MODES[s.mode].endless) finish(); else closeSession(); }
 export function updStressBtn() { $('#qStress').classList.toggle('on', !!S.stress); }
@@ -463,7 +476,7 @@ export function showCeleb() {
   if (c.streak) {
     let hadGoal = false; for (let i = celebQ.length - 1; i >= 0; i--) if (celebQ[i].goal) { celebQ.splice(i, 1); hadGoal = true; }
     const t0 = dstart(), dow = (new Date(t0 + 1e3).getDay() + 6) % 7, L = 'MTWTFSS'; let w = '';
-    for (let i = 0; i < 7; i++) { const d = t0 + (i - dow) * DAYMS, k = dkey(d + 1e3), on = ((META.log[k] || {}).n || 0) > 0; w += `<i class="${on ? 'on' : META.frozen[k] ? 'fz' : ''}${i === dow ? ' td' : ''}">${L[i]}</i>`; }
+    for (let i = 0; i < 7; i++) { const d = dayAdd(t0, i - dow), k = dkey(d + 1e3), on = ((META.log[k] || {}).n || 0) > 0; w += `<i class="${on ? 'on' : META.frozen[k] ? 'fz' : ''}${i === dow ? ' td' : ''}">${L[i]}</i>`; }
     modal(`<div class="insig">${ic('flame', 'fill')}</div><h2>${c.streak}-day streak</h2><p>${c.streak > 1 ? 'You showed up again. That is how it sticks.' : 'Day one is done. Come back tomorrow to keep it going.'}${hadGoal ? ' Daily goal reached, too.' : ''}${c.freeze ? ' You earned a streak freeze.' : ''}</p><div class="wk">${w}</div><button class="btn p full" data-act="closeModal">Continue</button>`); sfx('streak'); hap('ok'); confetti(80, .4); return;
   }
   if (c.goal) { modal(`<div class="insig">${ic('check')}</div><h2>Daily goal reached</h2><p>${c.goal} cards today. Anything more is a bonus.</p><button class="btn p full" data-act="closeModal">Continue</button>`); sfx('goal'); hap('ok'); confetti(90, .4); return; }

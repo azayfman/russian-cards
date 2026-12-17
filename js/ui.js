@@ -10,9 +10,9 @@ export const ROOT = document.documentElement;
 export const noMotion = () => S.reduceMotion || matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // ----- sheets (bottom drawers)
-let sheetClose = null, sheetStack = [];
+let sheetClose = null, sheetStack = [], sheetT = 0;
 export function sheet(html, onClose, opts = {}) {
-  const el = $('#sheet'), wasOpen = !el.hidden;
+  const el = $('#sheet'), wasOpen = !el.hidden && !el.classList.contains('out'); clearTimeout(sheetT);      // a drawer that is still sliding shut must not take the new one with it
   if (wasOpen && opts.push) sheetStack.push({ html: $('#spc').innerHTML, close: sheetClose, y: $('#sp').scrollTop });
   else if (!opts.keep) sheetStack = [];
   $('#spc').innerHTML = html; el.hidden = false; el.classList.remove('out'); $('#sp').scrollTop = 0; $('#sp').style.transform = ''; sheetClose = onClose || null;
@@ -25,7 +25,7 @@ export function closeSheet(silent) {
   if (sheetStack.length) { const p = sheetStack.pop(); $('#spc').innerHTML = p.html; sheetClose = p.close; $('#sp').scrollTop = p.y; f && f(); sfx('close'); window.dispatchEvent(new Event('rc-sheet-back')); return; }
   if (!silent) sfx('close');
   if (noMotion()) { el.hidden = true; $('#spc').innerHTML = ''; f && f(); return; }
-  el.classList.add('out'); setTimeout(() => { el.hidden = true; el.classList.remove('out'); $('#spc').innerHTML = ''; }, 190); f && f();
+  el.classList.add('out'); clearTimeout(sheetT); sheetT = setTimeout(() => { el.hidden = true; el.classList.remove('out'); $('#spc').innerHTML = ''; }, 190); f && f();
 }
 export const sheetOpen = () => !$('#sheet').hidden;
 export const dropSheetHandler = () => { sheetClose = null; };
@@ -90,7 +90,7 @@ export function applySettings() {
   for (const c of [...b]) if (/^(card-|glass|font-)/.test(c)) b.remove(c);
   b.add('card-' + cs, 'glass' + S.glass); if (S.ruFont !== 'serif') b.add('font-' + S.ruFont);
   b.toggle('stress-on', !!S.stress); b.toggle('stress-tint', !!S.stressTint); b.toggle('no-notes', !S.notes); b.toggle('no-tts', !S.tts); b.toggle('rm', !!S.reduceMotion); b.toggle('fx-btn', !!S.fxButtons && !S.reduceMotion);
-  b.toggle('no-trans', !S.fxTransitions); b.toggle('no-shake', !S.fxShake); b.toggle('no-tablabels', !S.tabLabels); b.toggle('hc', !!S.highContrast); b.toggle('dense', S.uiDensity === 'compact'); b.toggle('focus', !S.fxSessionBg);
+  b.toggle('swv', !!(S.swipe && S.swipeVert && S.fourBtn)); b.toggle('no-trans', !S.fxTransitions); b.toggle('no-shake', !S.fxShake); b.toggle('no-tablabels', !S.tabLabels); b.toggle('hc', !!S.highContrast); b.toggle('dense', S.uiDensity === 'compact'); b.toggle('focus', !S.fxSessionBg);
   ROOT.style.setProperty('--fs', [.85, 1, 1.18, 1.36][S.textSize] || 1); ROOT.style.setProperty('--scrim', S.scrim);
   applySession(); applyParams(); fxResize(); fxKick(); ambience();
 }

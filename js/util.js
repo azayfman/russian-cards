@@ -8,7 +8,8 @@ export const rnd = n => Math.floor(Math.random() * n);
 export const pick = a => a[rnd(a.length)];
 export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const clone = o => o == null ? o : JSON.parse(JSON.stringify(o));
-export const uid = () => Date.now().toString(36) + rnd(46656).toString(36);
+let uidN = 0;      // a counter keeps ids apart when many cards are made in the same millisecond
+export const uid = () => Date.now().toString(36) + (uidN++ % 46656).toString(36).padStart(3, '0') + rnd(1296).toString(36).padStart(2, '0');
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 export const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
 
@@ -17,6 +18,8 @@ export const DAYMS = 864e5, CUT = 4 * 36e5, ACU = '́';
 export const dkey = (ts = Date.now()) => { const d = new Date(ts - CUT); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 export const dstart = (ts = Date.now()) => { const d = new Date(ts - CUT); d.setHours(0, 0, 0, 0); return d.getTime() + CUT; };
 export const dk = d => dkey(d + 1e3);
+// The start of the study day n calendar days away from the one holding ts. Calendar arithmetic, so a clock change never skips or repeats a day.
+export const dayAdd = (ts, n) => { const d = new Date(ts - CUT); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.getTime() + CUT; };
 export const daysBetween = (a, b) => Math.round((dstart(b) - dstart(a)) / DAYMS);
 
 // ----- text
@@ -32,18 +35,19 @@ export const fmtMin = s => { const m = Math.round(s / 60); return m < 60 ? m + '
 export const plural = (n, one, many) => n + ' ' + (n === 1 ? one : (many || one + 's'));
 export const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 
+// Grammar labels the word lists attach to Russian entries ("+ Acc.", "Dat. +", "imperf. only"). They are not part of the word.
+export const NOTE = /\+?\s*\b(?:Acc|Gen|Dat|Prep|Instr?|Inst|Nom|infinitive|Inf|comparative|adj|adv|pl|sing|imperf|impf|perf|only|case)\b\.?\s*\+?/gi;
 // Russian text as HTML: the stressed vowel is wrapped so CSS can mark it; grammar notes are dimmed.
 export function ruH(s) {
   const h = esc(String(s ?? ''))
     .replace(/\(([^)]*)\)/g, '<span class="gn">($1)</span>')
     .replace(/\[([^\]]*)\]/g, '<span class="gn">[$1]</span>')
-    .replace(/(\+ ?(?:Acc|Gen|Dat|Prep|Instr?|Inst|Nom|Inf|inf|infinitive|Comparative Adj)\.?)/g, '<span class="gn">$1</span>')
-    .replace(/((?:Acc|Gen|Dat|Prep|Instr?|Nom)\. ?\+)/g, '<span class="gn">$1</span>');
+    .replace(NOTE, m => /[A-Za-z]/.test(m) ? '<span class="gn">' + m + '</span>' : m);
   return '<span class="ruw">' + h.replace(/([а-яёА-ЯЁ])́/g, '<span class="st">$1</span>').replace(/́/g, '') + '</span>';
 }
 // Text to hand to a voice: no stress marks, no notes in brackets, no case labels.
-export const sayClean = t => plain(t).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/\+\s*(Acc|Gen|Dat|Prep|Instr?|Inst|Nom|Inf|inf|infinitive)\.?/g, ' ')
-  .replace(/\b(Acc|Gen|Dat|Prep|Instr?|Nom)\.\s*\+?/g, ' ').replace(/…|\.\.\./g, ' ').replace(/\s*[\/–]\s*/g, ', ').replace(/\s+-\s+/g, ', ').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '').trim();
+export const sayClean = t => plain(t).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(NOTE, ' ')
+  .replace(/…|\.\.\./g, ' ').replace(/\s*[\/–]\s*/g, ', ').replace(/\s+-\s+/g, ', ').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '').trim();
 // The first clean word of a card's Russian side (used to find its recording and dictionary entry).
 export const headword = ru => plain(ru).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/\+\s*[A-Za-z.]+/g, ' ').split(/\s*(?:\/|,|;|–| - )\s*/)[0].replace(/[A-Za-z.]+/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,!?…:;«»"-]+|[\s.,!?…:;«»"-]+$/g, '');
 

@@ -1,6 +1,6 @@
 // Start-up and every tap handler.
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, DAYMS, dstart, plain } from './util.js';
-import { ST, S, META, DEF, save, flush, setS, logDay, resetSettings, resetMeta, restoreIfEmpty, readLog, clearLog, importLog } from './store.js';
+import { ST, S, META, DEF, save, flush, setS, logDay, resetSettings, resetMeta, restoreIfEmpty, readLog, clearLog, importLog, saneCard } from './store.js';
 import { D, CARDS, byL, loadData, deckCards, LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom } from './data.js';
 import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue, weakFirst, lessonQueue } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, ambience, noRuVoice } from './audio.js';
@@ -19,7 +19,9 @@ import { offlineStatus, downloadAll, registerSW } from './offline.js';
 
 VIEWS.cards = renderCards; VIEWS.stats = renderStats; VIEWS.set = renderSettings;
 hooks.refresh = refreshView; hooks.openCard = openCard; hooks.openDeck = openDeck;
-hooks.restart = () => { const s = SES; if (!s) return; const m = s.mode, o = s.opts; closeSession(); startMode(m, null, o); };
+// Run the same session again: the same cards (rebuilt when the session knows how), freshly shuffled for the quiz modes.
+function rerun(s) { const m = s.mode, o = s.opts || {}, src = o.src ? o.src() : s.src; closeSession(); return startMode(m, src ? (m === 'cards' || m === 'review' || m === 'test' ? src : shuffle(src)) : null, o); }
+hooks.restart = () => { const s = SES; if (s) rerun(s); };
 // The few settings that matter to the mode in progress, offered in the session's own menu.
 const MODE_KEYS = { numbers: ['numKind', 'numMax', 'drillN'], cases: ['caseMode', 'caseSet', 'drillN'], match: ['matchPairs'], blitz: ['blitzSec'], learn: ['mcN', 'mcSame'], listen: ['listenBy', 'mcN'], write: ['typeDir', 'kbd'], test: ['testN'], stress: ['drillN'], spell: ['drillN', 'kbd'], gender: ['drillN'], pairs: ['drillN'], cloze: ['drillN'], build: ['drillN'], dictation: ['drillN', 'rate'], speak: ['drillN'], alphabet: ['drillN'], script: ['mcN', 'drillN'], auto: ['hfFront', 'hfBack', 'hfRepeat', 'hfEn', 'hfLoop'], review: ['typeInReview', 'revealFirst', 'fourBtn'], cards: ['typeInReview', 'revealFirst', 'fourBtn'] };
 hooks.modeOptions = mode => { const keys = MODE_KEYS[mode]; if (!keys) return ''; const all = SECTIONS().flatMap(g => g[2]().filter(Boolean)); return keys.map(k => all.find(r => r.includes(`data-k="${k}"`)) || '').join(''); };
@@ -35,8 +37,9 @@ async function offlineRow() { const a = $('#offl'), b = $('#offl2'); if (!a) ret
 async function doExport(text, filename, title) {
   const bk = /backup/.test(filename);
   try { const f = new File([text], filename, { type: bk ? 'application/json' : 'text/plain' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title }); if (bk) setS('lastBackup', Date.now()); if (TAB === 'set') renderSettings(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/octet-stream' })); a.download = filename; document.body.append(a); a.click(); a.remove(); if (bk) setS('lastBackup', Date.now()); toast('Saved', filename, 'check'); if (TAB === 'set') renderSettings(); return; } catch (e) { }
-  sheet(`${sheetHead(title)}<p class="note" style="margin:0 0 10px">Copy this text and keep it somewhere safe.</p><textarea class="inp" id="exta" style="min-height:220px;font-size:16px;line-height:1.2" readonly>${esc(text)}</textarea><button class="btn p full" style="margin-top:10px" data-act="copyEx">Copy to clipboard</button>`);
+  const standalone = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (!standalone) try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/octet-stream' })); a.download = filename; document.body.append(a); a.click(); a.remove(); if (bk) setS('lastBackup', Date.now()); toast('Saved', filename, 'check'); if (TAB === 'set') renderSettings(); return; } catch (e) { }
+  sheet(`${sheetHead(title)}<p class="note" style="margin:0 0 10px">Copy this text and keep it somewhere safe, such as a note or an email to yourself.</p><textarea class="inp" id="exta" style="min-height:220px;font-size:16px;line-height:1.2" readonly>${esc(text)}</textarea><button class="btn p full" style="margin-top:10px" data-act="copyEx"${bk ? ' data-bk="1"' : ''}>Copy to clipboard</button>`);
 }
 async function importData(txt, replace) {
   let j; try { j = JSON.parse(txt); } catch (e) { toast('That is not a valid backup', '', 'info'); sfx('err'); return; }
@@ -47,7 +50,7 @@ async function importData(txt, replace) {
     resetMeta(); if (obj(j.meta)) Object.assign(META, JSON.parse(JSON.stringify(j.meta))); await clearLog();
   }
   let n = 0;
-  for (const id in j.cards) { const r = j.cards[id], l = ST.cards[id]; if (!obj(r) || typeof r.s !== 'number') continue; if (!l || (r.m || 0) > (l.m || 0)) { ST.cards[id] = r; n++; } }
+  for (const id in j.cards) { const r = saneCard(j.cards[id]), l = ST.cards[id]; if (!r) continue; if (!l || (r.m || 0) > (l.m || 0)) { ST.cards[id] = r; n++; } }
   const m = obj(j.meta) ? j.meta : {};
   if (replace && obj(j.set)) {
     const set = {}; for (const k in j.set) { const v = j.set[k], d = DEF[k]; if (k in DEF && d != null && (typeof v !== typeof d || Array.isArray(v) !== Array.isArray(d))) continue; set[k] = v; }   // a setting of the wrong kind is left at its default
@@ -63,7 +66,10 @@ async function importData(txt, replace) {
   for (const k in obj(m.best) ? m.best : {}) { const a = META.best[k], b = m.best[k]; META.best[k] = a == null ? b : /^m\d/.test(k) ? Math.min(a, b) : Math.max(a, b); }
   for (const k in obj(m.tot) ? m.tot : {}) { const a = META.tot[k], b = m.tot[k]; if (typeof b === 'number') META.tot[k] = Math.max(a || 0, b); else if (b && typeof b === 'object') META.tot[k] = Object.assign({}, b, a); else if (b && !a) META.tot[k] = b; }
   Object.assign(META.frozen, obj(m.frozen) ? m.frozen : {}); Object.assign(META.lessonTests, obj(m.lessonTests) ? m.lessonTests : {}); META.freezes = Math.max(META.freezes || 0, +m.freezes || 0);
-  const have = new Set(ST.custom.map(u => u.id)), del = new Set([...(ST.del || []), ...(j.del || [])]); ST.del = [...del];
+  for (const k in META.best) if (typeof META.best[k] !== 'number') delete META.best[k];
+  for (const k in META.lessonTests) { const T = META.lessonTests[k]; if (!obj(T) || typeof T.best !== 'number') delete META.lessonTests[k]; else for (const f in T) if (typeof T[f] !== 'number') delete T[f]; }
+  for (const k in META.log) { const L = META.log[k]; for (const f of ['n', 'c', 'xp', 't', 'nw', 'rv']) if (typeof L[f] !== 'number') L[f] = 0; }
+  const have = new Set(ST.custom.map(u => u.id)), del = new Set([...(ST.del || []), ...(Array.isArray(j.del) ? j.del.filter(x => typeof x === 'string') : [])]); ST.del = [...del];
   for (const d of Array.isArray(j.decks) ? j.decks : []) if (obj(d) && typeof d.id === 'number' && typeof d.name === 'string' && !ST.decks.some(x => x.id === d.id)) ST.decks.push(d);
   for (const u of Array.isArray(j.custom) ? j.custom : []) if (obj(u) && typeof u.id === 'string' && typeof u.ru === 'string' && typeof u.en === 'string' && !have.has(u.id) && !del.has(u.id)) { ST.custom.push(u); if (D && !CARDS[u.id]) addCustom(u); }
   if (Array.isArray(j.revlog)) await importLog(j.revlog);
@@ -108,7 +114,7 @@ const ACT = {
   say(el) { const b = el.closest('.lbig') || (el.classList.contains('lbig') ? el : null); b && b.classList.add('playing'); speak(el.dataset.say, { force: true, rate: +el.dataset.rate || 1, tts: !!el.dataset.tts }).then(() => b && b.classList.remove('playing')); hap(); },
   // course
   lessonHub(el) { lessonHub(+el.dataset.n); }, grammar(el) { grammarSheet(+el.dataset.n).then(ok => { if (ok === false) toast('No grammar notes for this lesson yet', '', 'info'); }); }, grammarIndex() { grammarIndex(); }, gref(el) { refSheet(el.dataset.id); },
-  lStudy(el) { const n = +el.dataset.n, ls = lessonSel(n), q = lessonQueue(ls); closeSheets(); if (q.length) startSession('review', q, { lesson: n }); else { toast('Nothing due in this lesson', 'Here are its cards to look through', 'info'); startSession('cards', deckCards({ lessons: ls, types: { v: true, c: false, f: false } }), { lesson: n }); } },
+  lStudy(el) { const n = +el.dataset.n, ls = lessonSel(n), q = lessonQueue(ls); closeSheets(); if (q.length) startSession('review', q, { lesson: n, src: () => lessonQueue(ls) }); else { toast('Nothing due in this lesson', 'Here are its cards to look through', 'info'); startSession('cards', deckCards({ lessons: ls, types: { v: true, c: false, f: false } }), { lesson: n }); } },
   lSent(el) { closeSheets(); startMode(el.dataset.m, null, { lesson: +el.dataset.n }); },
   phrases(el) { phraseSheet(+el.dataset.n); },
   phShow(el) { const on = !el.classList.contains('on'); el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); $$('#sheet .phr').forEach(r => r.classList.toggle('open', on)); sfx('tap'); },
@@ -121,13 +127,13 @@ const ACT = {
   homeTab(el) { setS('homeTab', el.dataset.v); sfx('seg'); hap(); const y = scrollY; renderHome(); window.scrollTo(0, y); },
   examCram(el) { const n = +el.dataset.n, cs = weakFirst(deckCards({ lessons: lessonSel(n), types: { v: true, c: false, f: false } })).slice(0, 30); if (!cs.length) return; closeSheets(); startSession('cards', cs, { lesson: n }); },
   examClear(el) { delete S.exams[el.dataset.n]; save(); sfx('off'); if (sheetOpen()) lessonHub(+el.dataset.n); else refreshView(); },
-  cstudy(el) { const k = el.dataset.q; let cs; if (k === 'cram') cs = shuffle(deckCards({ lessons: [S.cur], types: { v: true, c: false, f: false } })); else if (k === 'preview') cs = reviewQueue().nw.concat(deckCards().filter(c => stat(c.id) === 'new')).filter((c, i, a) => a.indexOf(c) === i).slice(0, 30); else cs = customQueue(k); if (!cs.length) { toast('Nothing to study there', '', 'info'); sfx('err'); return; } closeSheets(); startSession(k === 'ahead' ? 'review' : 'cards', cs.slice(0, 100), k === 'preview' ? { noSrs: true } : {}); },
+  cstudy(el) { const k = el.dataset.q; let cs; if (k === 'cram') cs = shuffle(deckCards({ lessons: [S.cur], types: { v: true, c: false, f: false } })); else if (k === 'preview') cs = reviewQueue().nw.concat(deckCards().filter(c => stat(c.id) === 'new')).filter((c, i, a) => a.indexOf(c) === i).slice(0, 30); else cs = customQueue(k); if (!cs.length) { toast('Nothing to study there', '', 'info'); sfx('err'); return; } closeSheets(); startSession(k === 'ahead' ? 'review' : 'cards', cs.slice(0, 100), k === 'preview' ? { noSrs: true } : k === 'ahead' ? { src: () => customQueue('ahead').slice(0, 100) } : {}); },
   // session
   quit() { quitSession(); sfx('close'); }, flip() { flipCard(); }, typeCheck() { typeCheck(); }, introGo() { introNext(false); }, introKnow() { introNext(true); }, grade(el) { gradeCard(+el.dataset.g); }, undo() { undo(); },
   star() { const s = SES, c = s && s.q[s.pos]; if (!c || !CARDS[c.id]) return; const on = !ST.cards[c.id]?.st; patchCard(c.id, { st: on ? 1 : null }); $$('.star', sbody).forEach(b => b.classList.toggle('on', on)); sfx(on ? 'star' : 'tap'); hap(); },
   qStress() { setS('stress', !S.stress); applySettings(); updStressBtn(); sfx(S.stress ? 'on' : 'off'); hap(); toast(S.stress ? 'Stress marks on' : 'Stress marks off', S.stress ? 'The stressed vowel is marked' : ''); },
   sesMenu() { sesMenu(); }, restart() { closeSheets(); hooks.restart(); }, endNow() { closeSheets(); quitSession(); },
-  again() { const s = SES, m = s.mode, o = s.opts; if (m === 'match' && !s.fin) return MODES.match.show(); const les = o && o.lesson; closeSession(); if (m === 'test' && les != null) { const cs = deckCards({ lessons: lessonSel(les), types: { v: true, c: false, f: false } }); return startSession('test', cs, o); } startMode(m, null, o); },
+  again() { const s = SES; if (!s) return; if (s.mode === 'match' && !s.fin) return MODES.match.show(); rerun(s); },
   redo() { const cs = [...SES.missed.values()].filter(c => CARDS[c.id]), m = ['review', 'test', 'blitz', 'match', 'auto'].includes(SES.mode) || MODES[SES.mode].noCards ? 'cards' : SES.mode; closeSession(); if (cs.length) startMode(m, shuffle(cs)); },
   pick(el) { pick(+el.dataset.i); }, cont() { const s = SES; if (s && s.go) { const g = s.go; s.go = null; sfx('tap'); g(); } }, check() { checkWrite(false); }, skip() { checkWrite(true); }, hint() { hint(); },
   override() { const s = SES, q = s && s.cur; if (!q || !q.done || !q.base) return; if (!undoCore()) return; s.tries[q.base.id] = Math.max(0, (s.tries[q.base.id] || 1) - 1); const r = $('#res'); if (r) r.innerHTML = '<div class="res ok"><b>Counted as correct</b></div>'; const i = $('#tin'); if (i) i.className = 'tin ok' + (q.ruAns ? ' ru' : ''); afterAnswer(q, true, { typed: true, xp: 12, stay: true }); },
@@ -143,9 +149,9 @@ const ACT = {
   cdue(el) { reschedule(el.dataset.id, +el.dataset.d); toast(+el.dataset.d ? 'Moved a week out' : 'Due today', '', 'clock'); sfx('seg'); openCard(el.dataset.id, true); },
   cedit(el) { addCardSheet(el.dataset.id); }, cdel(el) { confirmTap(el, () => { deleteCustom(el.dataset.id); closeSheet(); toast('Card deleted'); }); },
   brMore() { BR.limit += 100; brRows(); }, brSort(el) { BR.sort = el.dataset.v; BR.limit = 60; $$('[data-act=brSort]').forEach(b => b.classList.toggle('on', b === el)); sfx('seg'); hap(); brRows(); }, addCard() { addCardSheet(); }, brBulk() { bulkSheet(); },
-  addOne() { const d = deckChoice(); if (d == null) return; const u = newCustom($('#acr').value, $('#ace').value, d, $('#acx').value, $('#acxe').value); if (!u) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } save(); $('#acr').value = $('#ace').value = $('#acx').value = $('#acxe').value = ''; toast('Card added', 'It is in “' + lessonName(d) + '”', 'check'); sfx('pop'); announce(checkAch(false)); try { $('#acr').focus(); } catch (e) { } },
-  saveEdit(el) { const d = deckChoice(); if (d == null) return; if (!editCustom(el.dataset.id, $('#acr').value, $('#ace').value, d, $('#acx').value, $('#acxe').value)) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } closeSheet(); toast('Card saved', '', 'check'); sfx('good'); },
-  addBulk() { const d = deckChoice(); if (d == null) return; let n = 0; for (const [a, b] of parseLines($('#acb').value)) if (newCustom(a, b, d)) n++; if (!n) { toast('No lines to add', 'Use: русский = english', 'info'); sfx('err'); return; } save(); closeSheet(); toast(n + ' card' + (n > 1 ? 's' : '') + ' added', 'They are in “' + lessonName(d) + '”', 'check'); sfx('done'); announce(checkAch(false)); },
+  addOne() { if (!$('#acr').value.trim() || !$('#ace').value.trim()) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } const d = deckChoice(); if (d == null) return; const u = newCustom($('#acr').value, $('#ace').value, d, $('#acx').value, $('#acxe').value); if (!u) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } save(); $('#acr').value = $('#ace').value = $('#acx').value = $('#acxe').value = ''; toast('Card added', 'It is in “' + lessonName(d) + '”', 'check'); sfx('pop'); announce(checkAch(false)); try { $('#acr').focus(); } catch (e) { } },
+  saveEdit(el) { if (!$('#acr').value.trim() || !$('#ace').value.trim()) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } const d = deckChoice(); if (d == null) return; if (!editCustom(el.dataset.id, $('#acr').value, $('#ace').value, d, $('#acx').value, $('#acxe').value)) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } closeSheet(); toast('Card saved', '', 'check'); sfx('good'); },
+  addBulk() { if (!parseLines($('#acb').value).length) { toast('No lines to add', 'Use: русский = english', 'info'); sfx('err'); return; } const d = deckChoice(); if (d == null) return; let n = 0; for (const [a, b] of parseLines($('#acb').value)) if (newCustom(a, b, d)) n++; if (!n) { toast('No lines to add', 'Use: русский = english', 'info'); sfx('err'); return; } save(); closeSheet(); toast(n + ' card' + (n > 1 ? 's' : '') + ' added', 'They are in “' + lessonName(d) + '”', 'check'); sfx('done'); announce(checkAch(false)); },
   addFile() { const f = $('#acf').files[0]; if (!f) { toast('Choose a file first', '', 'info'); return; } const d = deckChoice(); if (d == null) return; f.text().then(t => { let n = 0; for (const [a, b] of parseLines(t)) if (newCustom(a, b, d)) n++; if (!n) { toast('No cards found in that file', 'One card per line: Russian, tab, English', 'info'); sfx('err'); return; } save(); closeSheet(); toast(n + ' cards imported', 'They are in “' + lessonName(d) + '”', 'check'); sfx('done'); announce(checkAch(false)); }); },
   bulk(el) {
     const b = el.dataset.b, cs = brList(), ids = cs.map(c => c.id), run = () => {
@@ -170,7 +176,7 @@ const ACT = {
   markBefore(el) { confirmTap(el, () => { const ids = earlier(); markKnown(ids, true); toast(ids.length + ' words marked as known', 'Lessons before ' + lessonLabel(S.cur), 'check'); sfx('done'); }); },
   async export() { let rows = []; try { rows = await readLog(); } catch (e) { } doExport(JSON.stringify({ ...ST, revlog: rows, exported: new Date().toISOString() }), 'russian-cards-backup-' + dkey() + '.json', 'Backup'); },
   exportDeck() { doExport(deckCards().map(c => plain(c.ru) + '\t' + c.en).join('\n'), 'russian-deck.txt', 'Deck as text'); },
-  copyEx() { const t = $('#exta'); try { navigator.clipboard.writeText(t.value).then(() => toast('Copied', '', 'check'), () => { t.select(); toast('Select all and copy', '', 'info'); }); } catch (e) { t.select(); } },
+  copyEx(el) { const t = $('#exta'), bk = !!el.dataset.bk; try { navigator.clipboard.writeText(t.value).then(() => { if (bk) setS('lastBackup', Date.now()); toast('Copied', bk ? 'Paste it somewhere outside this phone' : '', 'check'); }, () => { t.select(); toast('Select all and copy', '', 'info'); }); } catch (e) { t.select(); } },
   import() { sheet(`${sheetHead('Import a backup')}<input type="file" id="impf" accept=".json,application/json,text/plain" class="inp" style="padding:10px"><div class="mod">Or paste the backup text</div><textarea class="inp" id="impt" style="min-height:140px"></textarea><div class="frow" style="margin-top:10px"><button class="btn s" data-act="impGo" data-r="1">Replace all</button><button class="btn p" data-act="impGo">Merge</button></div><p class="note">Merge keeps whichever record is newer for each card.</p>`); },
   impGo(el) { const f = $('#impf').files[0], r = !!el.dataset.r; if (f) f.text().then(t => importData(t, r)); else importData($('#impt').value, r); },
   resetDeck(el) { confirmTap(el, () => { resetCards(deckCards().map(c => c.id)); toast('Deck progress reset'); refreshView(); }); },
@@ -242,6 +248,7 @@ function pickTheme() {
 async function boot() {
   initFx($('#bg'));
   try { const a = await fetch('data/assets.json').then(r => r.ok ? r.json() : null).catch(() => null); if (a && a.themes) setAvail(a.themes); if (a && a.ver) window.__VER = a.ver; } catch (e) { }
+  fetch('__ver').then(r => r.ok ? r.text() : '').then(v => { if (/^\d{4}\.\d/.test(v)) window.__VER = v; }).catch(() => { });
   pickTheme(); applyTheme(true); applySettings();
   if (await restoreIfEmpty()) { location.reload(); return; }
   try { await loadData(); } catch (e) { $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
@@ -249,7 +256,7 @@ async function boot() {
   const used = useFreezes(); if (used) celebQ.push({ froze: used, st: streak() });
   showTab('home'); prepSentences().catch(() => { });
   if (!S.seen && !Object.keys(ST.cards).length) welcome(); else { if (!S.seen) setS('seen', 1); if (celebQ.length) setTimeout(showCeleb, 600); }
-  if (S.fxTilt) enableTilt(true).then(ok => { if (!ok) document.addEventListener('pointerdown', () => enableTilt(true), { once: true }); });
+  if (S.fxTilt) enableTilt(true).then(ok => { if (ok) return; let tries = 0; const again = () => { if (!S.fxTilt || ++tries > 3) return document.removeEventListener('click', again); enableTilt(true).then(ok2 => { if (ok2) document.removeEventListener('click', again); }); }; document.addEventListener('click', again); });
   if (S.backupDays > 0 && Object.keys(ST.cards).length > 30 && Date.now() - (S.lastBackup || META.created || Date.now()) > S.backupDays * DAYMS && S.backupNag !== dkey()) { setS('backupNag', dkey()); setTimeout(() => toast('Time for a backup', 'Settings → Offline and data → Export a backup', 'shield'), 2500); }
   registerSW(toast);
   // A home-screen app is rarely restarted: it comes back from the background, often on a new day. Bring the screen up to date then.

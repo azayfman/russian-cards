@@ -2,7 +2,7 @@
 import { $, $$, esc, ic, ruH, rnd, shuffle, plain, norm, pick as pickOne, VOWELS, vowelCount, ACU, clamp, wait, sayClean } from './util.js';
 import { S, META, save } from './store.js';
 import { D, CARDS, DICT, loadDict, loadSentences, deckCards, LESSONS, ruOf, PRON, REV } from './data.js';
-import { sfx, hap, speak, stopSpeak, playBlob } from './audio.js';
+import { sfx, hap, speak, stopSpeak, playBlob, applySession } from './audio.js';
 import { SES, MODES, sbody, sfoot, record, afterAnswer, advance, qCard, optsHtml, showType, makeQ, mcOptions, react, sealFx, normA, hooks, updHead, PRAISE, tinAttr, checkTyped, diffHtml } from './session.js';
 import { toast, sparkAt, pulse } from './ui.js';
 
@@ -106,8 +106,9 @@ function under1000(n, fem) { const out = []; if (n >= 100) { out.push(HUN[Math.f
 const form = (n, one, few, many) => { const a = n % 100, b = n % 10; return a >= 11 && a <= 14 ? many : b === 1 ? one : b >= 2 && b <= 4 ? few : many; };
 export function ruNumber(n, fem) {
   if (n === 0) return U[0]; const out = [];
-  if (n >= 1e6) { const m = Math.floor(n / 1e6); out.push(...under1000(m), form(m, 'миллио́н', 'миллио́на', 'миллио́нов')); n %= 1e6; }
-  if (n >= 1000) { const t = Math.floor(n / 1000); out.push(...under1000(t, true), form(t, 'ты́сяча', 'ты́сячи', 'ты́сяч')); n %= 1000; }
+  // one thousand and one million are said without the numeral: тысяча двести
+  if (n >= 1e6) { const m = Math.floor(n / 1e6); out.push(...(m === 1 ? [] : under1000(m)), form(m, 'миллио́н', 'миллио́на', 'миллио́нов')); n %= 1e6; }
+  if (n >= 1000) { const t = Math.floor(n / 1000); out.push(...(t === 1 ? [] : under1000(t, true)), form(t, 'ты́сяча', 'ты́сячи', 'ты́сяч')); n %= 1000; }
   out.push(...under1000(n, fem)); return out.join(' ');
 }
 const NUM_KINDS = [['hear', 'Hear → digits'], ['read', 'Words → digits'], ['write', 'Digits → words'], ['price', 'Prices'], ['time', 'Clock times']];
@@ -128,7 +129,8 @@ MODES.numbers = {
       : kind === 'read' ? `<div class="qcard"><div class="qlabel">${q.label}</div><div class="q-main ru sm">${ruH(n.words)}</div></div>` : `<div class="qcard"><div class="qlabel">${q.label}</div><div class="q-main">${esc(String(n.n))}</div></div>`;
     q.check = giveUp => {
       const inp = $('#tin'), val = inp.value.trim(); if (!giveUp && !val) return; let ok = false;
-      if (!giveUp) ok = kind === 'write' ? normA(val, true).replace(/ё/g, 'е') === normA(n.ans, true).replace(/ё/g, 'е') : kind === 'time' ? val.replace(/[.\s]/g, ':').replace(/^0(\d:)/, '$1') === n.ans : val.replace(/[\s,.]/g, '') === n.ans;
+      const numN = v => normA(v, true).toLowerCase().replace(/ё/g, 'е').replace(/(^|\s)одна\s+(?=тысяча)/, '$1').replace(/(^|\s)один\s+(?=миллион)/, '$1');      // «одна тысяча» is right too
+      if (!giveUp) ok = kind === 'write' ? numN(val) === numN(n.ans) : kind === 'time' ? val.replace(/[.\s]/g, ':').replace(/^0(\d:)/, '$1') === n.ans : val.replace(/[\s,.]/g, '') === n.ans;
       q.done = true; inp.classList.add(ok ? 'ok' : 'no'); inp.readOnly = true;
       $('#res').innerHTML = ok ? `<div class="res ok"><b class="ru">${ruH(pickOne(PRAISE))}</b><span class="ans ru" style="font-size:18px">${ruH(n.words)}</span></div>` : `<div class="res no"><b>${giveUp ? 'Here it is' : 'Not quite'}</b><span class="ans${kind === 'write' ? ' ru' : ''}">${kind === 'write' ? ruH(n.ans) : esc(n.ans)}</span><small class="ru" style="font-size:16px">${kind === 'write' ? (giveUp ? '' : 'You wrote: ' + diffHtml(val, plain(n.ans))) : ruH(n.words)}</small></div>`;
       drillRec(c, ok, { stat: 'numbers', typed: true, xp: 7 }); fb(ok); nextBtn(s, c, ok, Math.max(S.advMs, 900));
@@ -202,11 +204,12 @@ export async function recToggle() {
   const s = SES, q = s && s.cur; if (!q || !q.speak) return; const b = $('#recbtn');
   if (REC) { try { REC.rec.stop(); } catch (e) { } return; }
   try {
-    stopSpeak(); const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), rec = new MediaRecorder(stream), chunks = []; REC = { rec, stream };
+    stopSpeak(); try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) { }      // iOS records only in a session that allows it
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), rec = new MediaRecorder(stream), chunks = []; REC = { rec, stream };
     rec.ondataavailable = e => e.data.size && chunks.push(e.data);
-    rec.onstop = async () => { stream.getTracks().forEach(t => t.stop()); REC = null; b && b.classList.remove('on'); if (SES !== s || s.cur !== q) return; q.blob = new Blob(chunks, { type: rec.mimeType || 'audio/mp4' }); const p = $('#recplay'); if (p) { p.disabled = false; p.style.opacity = 1; } META.tot.spoken = (META.tot.spoken || 0) + 1; save(); $('#rechint').textContent = 'Now compare: the model first, then you.'; await speak(q.say, { force: true }); if (SES === s && s.cur === q) await playBlob(q.blob); };
+    rec.onstop = async () => { stream.getTracks().forEach(t => t.stop()); REC = null; applySession(); b && b.classList.remove('on'); if (SES !== s || s.cur !== q) return; q.blob = new Blob(chunks, { type: rec.mimeType || 'audio/mp4' }); const p = $('#recplay'); if (p) { p.disabled = false; p.style.opacity = 1; } META.tot.spoken = (META.tot.spoken || 0) + 1; save(); $('#rechint').textContent = 'Now compare: the model first, then you.'; await speak(q.say, { force: true }); if (SES === s && s.cur === q) await playBlob(q.blob); };
     rec.start(); b.classList.add('on'); sfx('tap'); hap(); $('#rechint').textContent = 'Recording… tap again to stop.'; setTimeout(() => { if (REC && REC.rec === rec) try { rec.stop(); } catch (e) { } }, 8000);
-  } catch (e) { toast('The microphone is not available', 'Allow microphone access for this app in Settings', 'info'); sfx('err'); }
+  } catch (e) { applySession(); toast('The microphone is not available', 'Allow microphone access for this app in Settings', 'info'); sfx('err'); }
 }
 export function recPlay() { const q = SES && SES.cur; if (q && q.blob) playBlob(q.blob); }
 export function speakGrade(g) { const s = SES, q = s.cur; if (!q || q.done || !q.speak) return; q.done = true; stopRec(); const ok = g > 1; drillRec(q.base, ok, { xp: 6 }); sfx(ok ? 'good' : 'hard', s.combo); hap(); react(ok); advance(q.base, !ok && S.requeue && (s.tries[q.base.id] = (s.tries[q.base.id] || 0) + 1) < 2); }

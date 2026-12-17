@@ -32,5 +32,37 @@ S.algo = 'sm2'; let m = srs.nextState(null, 3, now); m = srs.nextState(m, 3, now
 const m2 = srs.nextState(m, 3, m.d + 1000); ok(m2.i > m.i, 'sm2 grows'); const m3 = srs.nextState(m2, 1, m2.d + 1000); ok(m3.s === 3 && m3.e < m2.e, 'sm2 lapse'); S.algo = 'fsrs';
 // ----- plain mode
 S.srs = false; const p = srs.nextState(null, 3, now); ok(p.s === 2, 'without scheduling a right answer marks the card known'); S.srs = true;
+// ----- days are counted on the calendar, so a clock change neither skips nor repeats one
+{
+  const { dayAdd, dkey, dk, daysBetween, uid, sayClean, NOTE } = await import('../../js/util.js');
+  // walk a year back from a fixed evening; every step must land on the previous calendar day (holds in any time zone, with or without clock changes)
+  let d = dstart(new Date(2026, 11, 16, 20).getTime()), prev = dk(d), bad = 0;
+  for (let i = 0; i < 370; i++) { d = dayAdd(d, -1); const k = dk(d), want = new Date(prev + 'T12:00:00'); want.setDate(want.getDate() - 1); const w = want.getFullYear() + '-' + String(want.getMonth() + 1).padStart(2, '0') + '-' + String(want.getDate()).padStart(2, '0'); if (k !== w) bad++; prev = k; }
+  ok(bad === 0, 'walking back a year day by day never skips or repeats a date: ' + bad + ' slips');
+  const t0 = new Date(2026, 9, 28, 20).getTime(); for (const n of [1, 3, 5, 10, 40, 200]) ok(daysBetween(t0, dayAdd(t0, n)) === n && dstart(dayAdd(t0, n)) === dayAdd(t0, n), 'a card due in ' + n + ' days falls due on that day');
+  // a review interval lands on the right study day across the autumn and spring changes
+  S.algo = 'sm2'; let r = srs.nextState({ s: 2, d: t0, i: 5, e: 250, r: 3, l: 0, p: 0, t: t0 - 5 * DAYMS }, 3, t0); ok(daysBetween(t0, r.d) === r.i, 'due date matches the interval: ' + r.i + ' vs ' + daysBetween(t0, r.d)); S.algo = 'fsrs';
+  // ids made in a burst are all different
+  const many = new Set(Array.from({ length: 5000 }, uid)); ok(many.size === 5000, 'ids made in one burst are unique: ' + many.size);
+  // grammar labels are not spoken
+  ok(sayClean('ста́вить / поста́вить зада́чу (пе́ред + Instr.) + infinitive') === 'ставить, поставить задачу', 'labels are left out of speech: ' + sayClean('ста́вить / поста́вить зада́чу (пе́ред + Instr.) + infinitive'));
+  ok(sayClean('Dat. + ну́жен + Nom.') === 'нужен' && sayClean('гора́здо + comparative adj. / adv.') === 'гораздо' && sayClean('страда́ть (+ Instr.) imperf. only') === 'страдать', 'case labels around a word are dropped');
+  // no entry carries a Latin letter posing as a Cyrillic one, or the reverse, in its grammar labels
+  let mixed = 0; for (const x of all) if (x.t === 'v' && (/(^|[\s(])c(?=[\s)]|$)/.test(x.ru) || /Асс|Gеn|Dаt/.test(x.ru))) mixed++; ok(mixed === 0, 'lookalike letters in entries: ' + mixed);
+}
+// ----- a card that reached review without FSRS keeps its interval when FSRS takes over
+{
+  const t = Date.UTC(2026, 11, 16, 20), old = { s: 2, d: t, i: 120, e: 250, r: 9, l: 0, p: 0, t: t - 120 * DAYMS };
+  S.algo = 'fsrs'; const g = srs.nextState(old, 3, t), h = srs.nextState(old, 2, t), e = srs.nextState(old, 4, t);
+  ok(g.i >= 120, 'good on a 120-day card without memory state keeps it long: ' + g.i); ok(h.i >= 60 && h.i <= g.i && g.i <= e.i, `hard<=good<=easy without memory state ${h.i},${g.i},${e.i}`);
+}
+// ----- a word repeated word for word in a later lesson is still offered when only that lesson is in the deck
+{
+  const { ST } = await import('../../js/store.js');
+  const keep = { lessons: S.lessons, cards: ST.cards, revAll: S.revAll, npd: S.newPerDay, types: S.types, order: S.newOrder }; S.revAll = true; S.newPerDay = 9999; S.types = { v: true, c: false, f: false }; S.newOrder = 'book'; ST.cards = {};
+  let short = 0; for (const n of LESSONS()) { S.lessons = [n]; const want = deckCards({ lessons: [n], types: S.types }).length, got = srs.reviewQueue().newAll; if (got !== want) short++; }
+  ok(short === 0, 'every lesson offers all of its own new words when studied alone: ' + short + ' lessons short');
+  S.lessons = keep.lessons; ST.cards = keep.cards; S.revAll = keep.revAll; S.newPerDay = keep.npd; S.types = keep.types; S.newOrder = keep.order;
+}
 console.log(fail ? fail + ' FAILED' : 'all scheduling and data checks passed', '| FSRS Good-only intervals:', seq.join(', '));
 process.exit(fail ? 1 : 0);

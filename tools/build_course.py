@@ -118,6 +118,9 @@ EN_FIX = {
 def finish(ru):
     ru = re.sub(r'^[-–]\s+', '', ru)                 # dialogue dashes
     for a, b in RU_SUB: ru = ru.replace(a, b)
+    ru = ru.replace('Асс', 'Acc')                                        # the label typed with Cyrillic letters
+    ru = re.sub(r'(?<![A-Za-z])c(?![A-Za-z.])', 'с', ru)                 # the preposition «с» typed as a Latin c
+    ru = re.sub(r'\b(Acc|Dat|Gen|Instr|Prep|Nom)(?=[;,])', r'\1.', ru)   # 'Acc;' -> 'Acc.;'
     return stress_fill(ru)
 
 # ---------------------------------------------------------------- assemble vocabulary
