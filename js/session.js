@@ -161,7 +161,7 @@ export function flipCard() {
 export function gradeCard(g) {
   if (SES && SES.introShown) return introNext(false);
   const s = SES, c = s.q[s.pos], el = $('#fc'); if (!c || s.busy || s.mode === 'auto' || (s.mode !== 'review' && s.mode !== 'cards')) return; s.busy = true; const wasLeech = !!ST.cards[c.id]?.le;
-  record(c, g, { srs: s.mode === 'review' ? true : 'practice', form: c.t !== 'v' }); sfx(g === 1 ? 'again' : g === 2 ? 'hard' : g === 4 ? 'easy' : 'good', s.combo); hap(g === 1 ? 'bad' : 'light'); react(g > 1, g === 4);
+  record(c, g, { srs: s.opts.noSrs ? false : s.mode === 'review' ? true : 'practice', form: c.t !== 'v' }); sfx(g === 1 ? 'again' : g === 2 ? 'hard' : g === 4 ? 'easy' : 'good', s.combo); hap(g === 1 ? 'bad' : 'light'); react(g > 1, g === 4);
   const st = ST.cards[c.id]; s.tries[c.id] = (s.tries[c.id] || 0) + 1; let rq = false, far = false;
   if (st && st.le && !wasLeech) toast('This card keeps slipping', st.su ? 'It has been suspended. Find it under Cards → Suspended' : 'Add a note or an example to make it stick', 'flag');
   if (s.tries[c.id] < 5) { if (s.mode === 'review' && S.srs) { rq = !!st && (st.s === 1 || st.s === 3); far = g > 1; } else rq = g === 1 && S.requeue; }

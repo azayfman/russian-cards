@@ -67,6 +67,10 @@ try{var s=JSON.parse(localStorage.getItem("rc3")||"{}").set||{};document.documen
 <label id="hapl" aria-hidden="true"><input type="checkbox" switch id="hapi" tabindex="-1"></label>
 
 <script type="module" src="js/main.js"></script>
+<script>
+// If the app has not started after a while (a failed download, a very old browser), say so instead of spinning forever.
+setTimeout(function(){var b=document.querySelector("#v-home .boot");if(!b)return;b.innerHTML='<div class="bootmark ru">Русский</div><p style="color:var(--mute);max-width:260px;margin:0 auto">The app could not start. Check the connection and try again.</p><button class="btn p" style="margin:6px auto 0;flex:none" onclick="location.reload()">Reload</button>'},12000);
+</script>
 <noscript><p style="padding:40px;color:#fff">This app needs JavaScript.</p></noscript>
 </body>
 </html>
