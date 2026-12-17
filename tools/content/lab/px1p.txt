@@ -1,0 +1,327 @@
+@ Письмо из Казани | личное письмо | A letter from Kazan
+Дорогая бабушка!
+Вот уже месяц я живу в Казани. Город мне нравится, но я ещё не привык. Общежитие старое, зато до университета всего пять минут пешком. В комнате нас трое: я, Тимур из Уфы и Артём, который почти не разговаривает. С Тимуром мы уже подружились.
+Учиться трудно, особенно математика. Преподаватель говорит быстро, и я не всегда успеваю записывать. Тимур даёт мне свои тетради, а я помогаю ему с английским.
+Готовлю сам. Твой суп пока не получается, но яичницу я уже не сжигаю. На ноябрьские праздники постараюсь приехать, если сдам зачёт.
+Обнимаю, твой Костя
+= Dear Grandma!
+= I have been living in Kazan for a month now. I like the city, but I have not got used to it yet. The dormitory is old, but then it is only five minutes' walk to the university. There are three of us in the room: me, Timur from Ufa, and Artyom, who hardly speaks. Timur and I have already made friends.
+= Studying is hard, mathematics especially. The lecturer speaks fast, and I do not always manage to take notes. Timur gives me his notebooks, and I help him with English.
+= I cook for myself. Your soup is not coming out right yet, but I no longer burn the fried eggs. I will try to come for the November holidays, if I pass my test.
+= Hugs, your Kostya
+* привыкнуть — to get used to; общежитие — dormitory; зато — but then, on the other hand; пешком — on foot; подружиться — to make friends; особенно — especially; преподаватель — lecturer; успевать — to manage in time; записывать — to take notes; тетрадь — notebook; готовить — to cook; получаться — to come out, turn out; яичница — fried eggs; сжигать — to burn; постараться — to try; сдать зачёт — to pass a test; обнимать — to hug
+? [infer] What is the relationship between Kostya and Timur?
++ They help each other, each with what he is better at. // Timur lends his notes; Kostya helps with English.
+~ They have become friends. // True, but the letter shows what the friendship consists of.
+- Timur teaches Kostya, who gives nothing back. // Kostya helps him with English.
+x They share a room but hardly speak. // That describes Artyom.
+^ Тимур даёт мне свои тетради, а я помогаю ему с английским
+? [cause] Why does Kostya find mathematics hard?
++ The lecturer talks faster than he can write. // «Говорит быстро, и я не всегда успеваю записывать».
+~ He cannot keep up in class. // True, but the letter says what he cannot keep up with.
+- He has no notebooks. // He borrows Timur's notebooks because his own notes are incomplete.
+x The lectures are in English. // English is the subject he is good at.
+^ Преподаватель говорит быстро, и я не всегда успеваю записывать
+? [infer] Will Kostya come home in November?
++ Only if he passes his test; he is not promising. // «Постараюсь приехать, если сдам зачёт».
+~ He hopes to. // True, but he names the condition.
+- Yes, he has already decided. // «Постараюсь» and «если» leave it open.
+x No, he has to stay and cook. // Cooking has nothing to do with the trip.
+^ На ноябрьские праздники постараюсь приехать, если сдам зачёт
+? [tone] How does Kostya describe his cooking?
++ With gentle humour: modest progress, far from Grandma's standard. // The soup fails, but the eggs no longer burn.
+~ As something he is still learning. // True, but it misses the joke he makes of it.
+- As a success: he now cooks Grandma's soup. // «Твой суп пока не получается».
+x As a disaster he has given up on. // He cooks for himself and is improving.
+^ Твой суп пока не получается, но яичницу я уже не сжигаю
+? [detail] What does Kostya say in favour of the dormitory?
++ It is very close to the university. // «Зато» introduces the advantage after «старое».
+~ It has one good side. // True, but the letter says which.
+- It is new and comfortable. // It is old.
+x He has a room to himself. // Three share the room.
+^ Общежитие старое, зато до университета всего пять минут пешком
+
+@ Автобус № 12 пойдёт по-новому | городские новости | Bus No. 12 takes a new route
+С понедельника автобус № 12 меняет маршрут. Из-за ремонта моста через реку он больше не будет ходить по улице Речной. Вместо этого автобус поедет по проспекту Победы и сделает две новые остановки: «Рынок» и «Больница».
+Ремонт моста продлится до конца лета. Осенью, как обещают в городской администрации, двенадцатый вернётся на старый маршрут.
+Жители Речной улицы недовольны: до ближайшей остановки им теперь идти пятнадцать минут. Зато довольны пенсионеры, которые ездят в больницу, — раньше им приходилось делать пересадку.
+Расписание не меняется: автобус ходит каждые двадцать минут с шести утра до одиннадцати вечера.
+= From Monday bus No. 12 is changing its route. Because of repairs to the bridge over the river it will no longer run along Rechnaya Street. Instead the bus will go along Prospekt Pobedy and make two new stops: "Market" and "Hospital".
+= The bridge repairs will last until the end of the summer. In the autumn, as the city administration promises, the number twelve will return to its old route.
+= The residents of Rechnaya Street are displeased: it is now a fifteen-minute walk for them to the nearest stop. On the other hand, pensioners who travel to the hospital are pleased: before, they had to change.
+= The timetable is not changing: the bus runs every twenty minutes from six in the morning until eleven at night.
+* маршрут — route; ремонт — repair; мост — bridge; вместо — instead of; остановка — stop; рынок — market; больница — hospital; продлиться — to last; обещать — to promise; администрация — administration; недовольный — displeased; ближайший — nearest; зато — on the other hand; пенсионер — pensioner; приходиться — to have to; пересадка — change (of transport); расписание — timetable; победа — victory
+? [main] What is the report mainly about?
++ A temporary change to one bus route and who gains and loses by it. // Route, duration and two reactions make up the whole text.
+~ A change to the route of bus No. 12. // True, but it leaves out that the change is temporary and affects people differently.
+- The closure of bus No. 12 for the summer. // The bus keeps running, on another street.
+x The building of a new hospital. // The hospital is only a new stop.
+^ С понедельника автобус № 12 меняет маршрут | Осенью, как обещают в городской администрации, двенадцатый вернётся на старый маршрут
+? [infer] How certain is the return to the old route in the autumn?
++ It is a promise by officials, not an established fact. // «Как обещают в городской администрации» marks whose word it is.
+~ It is expected. // True, but the text shows on whose word.
+- It is certain: the date has been fixed. // No date is given, only «осенью» and a promise.
+x It is ruled out. // The administration says the bus will return.
+^ Осенью, как обещают в городской администрации, двенадцатый вернётся на старый маршрут
+? [cause] Why are the pensioners pleased?
++ They can now reach the hospital without changing buses. // «Раньше им приходилось делать пересадку».
+~ The new route suits them better. // True, but the text says in what way.
+- The bus now runs more often. // The timetable is unchanged.
+x The bus is now free for them. // Fares are not mentioned.
+^ раньше им приходилось делать пересадку
+? [detail] What has changed for the residents of Rechnaya Street?
++ Their nearest stop is now a quarter of an hour's walk away. // «До ближайшей остановки им теперь идти пятнадцать минут».
+~ The bus is now less convenient for them. // True, but the text measures the inconvenience.
+- They now wait fifteen minutes longer for the bus. // Fifteen minutes is the walk; the interval is still twenty minutes.
+x They have no bus service at all until autumn. // They can still walk to a stop.
+^ до ближайшей остановки им теперь идти пятнадцать минут
+? [detail] What is said about the timetable?
++ Nothing in it changes: every twenty minutes, from six until eleven at night. // «Расписание не меняется».
+~ The bus still runs all day. // True, but less exact.
+- The bus will now run every fifteen minutes. // Fifteen minutes is the walk to the stop.
+x The last bus now leaves at six in the evening. // Six is the morning start.
+^ Расписание не меняется: автобус ходит каждые двадцать минут с шести утра до одиннадцати вечера
+
+@ Погода на выходные | прогноз погоды | The weekend weather
+В субботу в области будет тепло и солнечно, днём до плюс двадцати двух градусов. Это последний тёплый день недели.
+В ночь на воскресенье с запада придёт холодный фронт. В воскресенье утром начнётся дождь, который к вечеру усилится. Температура упадёт до плюс десяти, ветер северный, сильный.
+Синоптики советуют перенести поездки за город на субботу. Тем, кто всё-таки поедет в воскресенье, нужно быть осторожными на дорогах: после сухой недели первый дождь делает асфальт особенно скользким.
+В понедельник дождь закончится, но тепло вернётся не раньше среды.
+= On Saturday it will be warm and sunny in the region, up to plus twenty-two degrees in the daytime. It is the last warm day of the week.
+= In the night before Sunday a cold front will come in from the west. On Sunday morning rain will begin, getting heavier towards evening. The temperature will fall to plus ten, with a strong northerly wind.
+= The forecasters advise moving trips out of town to Saturday. Those who travel on Sunday all the same need to be careful on the roads: after a dry week the first rain makes the asphalt especially slippery.
+= On Monday the rain will stop, but the warmth will not return before Wednesday.
+* область — region; солнечно — sunny; градус — degree; фронт — front; усилиться — to grow stronger; температура — temperature; упасть — to fall; северный — northern; синоптик — forecaster; перенести — to move, reschedule; осторожный — careful; сухой — dry; асфальт — asphalt; скользкий — slippery
+? [infer] Which day is best for a picnic?
++ Saturday, the only warm and dry day ahead. // Saturday is «последний тёплый день недели», and the forecasters advise it.
+~ A day before the cold front arrives. // True, but there is only one such day in the forecast.
+- Monday, when the rain stops. // The rain ends, but the warmth is not back before Wednesday.
+x Sunday morning, before the rain gets heavy. // The rain begins in the morning and it is already cold.
+^ Это последний тёплый день недели | Синоптики советуют перенести поездки за город на субботу
+? [cause] Why will the roads be especially dangerous on Sunday?
++ The first rain after a dry spell makes the surface slippery. // The forecast gives exactly this reason after the colon.
+~ Because of the rain. // True, but the text explains why this rain is worse than usual.
+- Because of the strong north wind. // The wind is mentioned, but the warning concerns the asphalt.
+x Because there will be ice. // Plus ten degrees is far from freezing.
+^ после сухой недели первый дождь делает асфальт особенно скользким
+? [seq] How will Sunday's rain develop?
++ It starts in the morning and gets heavier by evening. // «Утром начнётся… к вечеру усилится».
+~ It will rain all day. // True, but the forecast also describes the change.
+- It starts heavy in the morning and eases by evening. // The order is reversed.
+x It starts on Saturday night and ends on Sunday morning. // The front arrives at night; the rain begins in the morning.
+^ В воскресенье утром начнётся дождь, который к вечеру усилится
+? [infer] What will Tuesday probably be like?
++ Dry but still cool. // The rain ends on Monday; warmth returns «не раньше среды».
+~ Without rain. // True, but the forecast also lets us judge the temperature.
+- Warm and sunny again. // Not before Wednesday.
+x Rainy and windy. // The rain is over on Monday.
+^ В понедельник дождь закончится, но тепло вернётся не раньше среды
+? [num] By how much will the daytime temperature drop between Saturday and Sunday?
++ By twelve degrees. // From plus twenty-two to plus ten.
+~ By more than ten degrees. // True, but the exact figure can be worked out.
+- By ten degrees. // Ten is Sunday's temperature, not the difference.
+x By twenty-two degrees. // That is Saturday's temperature.
+^ днём до плюс двадцати двух градусов | Температура упадёт до плюс десяти
+
+@ Сорок лет в одной школе | заметка | Forty years in one school
+В этом году учительнице географии Нине Сергеевне Беловой исполнилось семьдесят лет. Сорок из них она работает в школе № 5.
+Нина Сергеевна родилась в деревне и первой в семье получила высшее образование. В молодости она мечтала стать геологом, но заболела мать, и пришлось остаться в родном городе. «Я не жалею, — говорит она. — Я не увидела мир сама, зато мои ученики работают на трёх континентах».
+Каждое лето она до сих пор водит старшеклассников в походы. На вопрос, когда она уйдёт на пенсию, Нина Сергеевна отвечает: «Когда устану. Пока не устала».
+= This year the geography teacher Nina Sergeyevna Belova turned seventy. For forty of those years she has worked at School No. 5.
+= Nina Sergeyevna was born in a village and was the first in her family to receive a higher education. In her youth she dreamed of becoming a geologist, but her mother fell ill, and she had to stay in her home town. "I have no regrets," she says. "I did not see the world myself, but then my pupils work on three continents."
+= Every summer she still takes the senior pupils on hikes. Asked when she will retire, Nina Sergeyevna answers: "When I get tired. I am not tired yet."
+* география — geography; исполниться — to turn (an age); высшее образование — higher education; молодость — youth; мечтать — to dream; геолог — geologist; заболеть — to fall ill; прийтись — to have to; родной — native, home; жалеть — to regret; зато — but then; ученик — pupil; континент — continent; до сих пор — still, to this day; старшеклассник — senior pupil; поход — hike; пенсия — pension, retirement; устать — to get tired
+? [cause] Why did Nina Sergeyevna not become a geologist?
++ Her mother's illness kept her in her home town. // «Заболела мать, и пришлось остаться».
+~ Family circumstances prevented it. // True, but the note says which.
+- She could not get a higher education. // She was the first in her family to get one.
+x She decided she preferred teaching. // «Пришлось» shows it was not a free choice.
+^ заболела мать, и пришлось остаться в родном городе
+? [infer] What does she mean by «мои ученики работают на трёх континентах»?
++ Her pupils have reached the wide world she herself never saw, and that consoles her. // «Зато» sets their travels against her own unseen world.
+~ Her former pupils work in many countries. // True, but it misses why she says it.
+- She has taught on three continents. // She has spent forty years in one school.
+x Her pupils have all become geologists. // Their professions are not named.
+^ Я не увидела мир сама, зато мои ученики работают на трёх континентах
+? [tone] What does her answer about retirement show?
++ Quiet confidence: she will decide herself, and that time has not come. // «Когда устану. Пока не устала».
+~ She is not planning to retire soon. // True, but the short reply also shows her character.
+- She is offended by the question. // The reply is calm and slightly humorous.
+x She is exhausted and about to leave. // «Пока не устала».
+^ Когда устану
+? [num] At about what age did she start work at School No. 5?
++ At about thirty. // Seventy years old, forty of them at the school.
+~ As a fairly young woman. // True, but the figures give the age.
+- At about forty. // Forty is the number of years she has worked there.
+x At seventy. // That is her age now.
+^ исполнилось семьдесят лет | Сорок из них она работает в школе № 5
+? [detail] What does she still do every summer?
++ Leads senior pupils on hikes. // «До сих пор водит старшеклассников в походы».
+~ Spends time with her pupils. // True, but less exact.
+- Travels to other continents. // She says she never saw the world herself.
+x Visits her native village. // The village is only where she was born.
+^ Каждое лето она до сих пор водит старшеклассников в походы
+
+@ Правила бассейна «Волна» | правила | Rules of the Volna swimming pool
+Бассейн работает ежедневно с 7:00 до 22:00. Последний сеанс начинается в 21:00.
+Для посещения нужна медицинская справка. Справка действует шесть месяцев. Детям до семи лет справка не нужна, но они плавают только вместе со взрослым.
+Перед сеансом обязательно принять душ. В воду можно входить только в шапочке. Шапочку и полотенце можно взять напрокат, купальный костюм — нельзя.
+Один сеанс длится сорок пять минут. Если вы опоздали, время сеанса не продлевается. Опоздавших больше чем на пятнадцать минут в воду не пускают, деньги при этом не возвращаются.
+= The pool is open daily from 7:00 to 22:00. The last session begins at 21:00.
+= A medical certificate is needed to use the pool. The certificate is valid for six months. Children under seven do not need a certificate, but they swim only together with an adult.
+= Before the session a shower is compulsory. You may enter the water only in a cap. A cap and a towel can be hired; a swimming costume cannot.
+= One session lasts forty-five minutes. If you are late, the session is not extended. Those who are more than fifteen minutes late are not allowed into the water, and the money is not refunded.
+* бассейн — swimming pool; ежедневно — daily; сеанс — session; посещение — visit, attendance; справка — certificate; действовать — to be valid; плавать — to swim; взрослый — adult; обязательно — compulsory; душ — shower; шапочка — (swimming) cap; полотенце — towel; напрокат — for hire; купальный костюм — swimming costume; длиться — to last; опоздать — to be late; продлевается — is extended; пускать — to let in; возвращаться — to be returned
+? [infer] A swimmer arrives ten minutes after his session has begun. What happens?
++ He may swim, but only for the thirty-five minutes that remain. // He is under the fifteen-minute limit, and «время сеанса не продлевается».
+~ He is let in. // True, but the rules also say what he loses.
+- He is turned away and loses his money. // That applies only to those more than fifteen minutes late.
+x He swims the full forty-five minutes, finishing ten minutes later. // Sessions are not extended.
+^ Если вы опоздали, время сеанса не продлевается | Опоздавших больше чем на пятнадцать минут в воду не пускают
+? [detail] What must a visitor bring from home, because the pool cannot supply it?
++ A swimming costume. // «Купальный костюм — нельзя» (взять напрокат).
+~ Something to swim in. // True, but the rules name the item.
+- A cap and a towel. // Those can be hired.
+x Nothing: everything can be hired. // The costume cannot.
+^ Шапочку и полотенце можно взять напрокат, купальный костюм — нельзя
+? [detail] What rule applies to a five-year-old?
++ No certificate is needed, but an adult must be in the water with the child. // Both halves are in one sentence.
+~ The child may swim under certain conditions. // True, but the rules state them.
+- The child needs a certificate valid for six months. // Children under seven are exempt.
+x The child is not admitted. // Admission is allowed with an adult.
+^ Детям до семи лет справка не нужна, но они плавают только вместе со взрослым
+? [num] At what time does the pool's last session end?
++ At 21:45. // It begins at 21:00 and lasts forty-five minutes.
+~ Shortly before the pool closes. // True, but the time can be calculated.
+- At 22:00. // That is when the pool closes; the session is over a quarter of an hour earlier.
+x At 21:00. // That is when the last session begins.
+^ Последний сеанс начинается в 21:00 | Один сеанс длится сорок пять минут
+? [infer] Someone got a certificate in January. Until when can he use it?
++ Until July; after that he needs a new one. // «Справка действует шесть месяцев».
+~ For half a year. // True, but the question asks for the month.
+- Until the end of the year. // The certificate lasts six months, not twelve.
+x For as long as he keeps coming. // Its validity is limited.
+^ Справка действует шесть месяцев
+
+@ Отзыв о гостинице «Маяк» | отзыв | A review of the Mayak hotel
+Были в «Маяке» в июле, пять ночей. Скажу сразу: гостиница не для всех.
+Начну с хорошего. До моря две минуты, вид из окна — как на открытке. Завтраки простые, но свежие, а хозяйка, Тамара, каждое утро спрашивала, что нам приготовить завтра.
+Теперь о плохом. Номера маленькие, кондиционера нет, и в жару спать трудно. Интернет работает только в холле. Музыка из соседнего кафе играет до полуночи.
+Если вам нужен комфорт, ищите другое место. А если вы приехали ради моря и не сидите в номере — вам сюда. Мы, наверное, вернёмся, но уже в сентябре, когда не так жарко.
+= We were at the Mayak in July, for five nights. I will say straight away: the hotel is not for everyone.
+= I will begin with the good. It is two minutes to the sea, and the view from the window is like a postcard. The breakfasts are simple but fresh, and the owner, Tamara, asked us every morning what to cook for us the next day.
+= Now for the bad. The rooms are small, there is no air conditioning, and in the heat it is hard to sleep. The internet works only in the lobby. Music from the café next door plays until midnight.
+= If you need comfort, look for another place. But if you have come for the sea and do not sit in your room, this is the place for you. We will probably come back, but in September this time, when it is not so hot.
+* гостиница — hotel; сразу — straight away; вид — view; открытка — postcard; простой — simple; свежий — fresh; хозяйка — owner, hostess; номер — hotel room; кондиционер — air conditioner; жара — heat; холл — lobby; соседний — neighbouring; полночь — midnight; комфорт — comfort; ради — for the sake of; наверное — probably; маяк — lighthouse
+? [tone] What is the reviewer's overall attitude to the hotel?
++ Balanced: real faults, but worth it for the right kind of guest. // «Не для всех»; good and bad are both listed, and the family may return.
+~ Mixed. // True, but the review also says who should and should not come.
+- Negative: the reviewer warns everyone off. // The reviewer plans to return.
+x Enthusiastic without reservation. // A whole paragraph lists the faults.
+^ Скажу сразу: гостиница не для всех | Мы, наверное, вернёмся
+? [infer] Why would the family come back in September and not in July?
++ Without air conditioning the rooms are too hot in high summer. // «Кондиционера нет, и в жару спать трудно»; September is «не так жарко».
+~ The weather is more comfortable then. // True, but the review ties it to a fault of the hotel.
+- The hotel is cheaper in September. // Prices are never mentioned.
+x The café next door is closed in September. // Nothing is said about that.
+^ кондиционера нет, и в жару спать трудно | когда не так жарко
+? [infer] For which guest is the hotel a poor choice?
++ Someone who has to work online from his room in the evenings. // The internet works only in the lobby, and music plays until midnight.
+~ Someone who wants comfort. // True, but this guest shows exactly which comforts are missing.
+- Someone who wants to swim every morning. // The sea is two minutes away.
+x Someone who likes a fresh breakfast. // The breakfasts are praised.
+^ Интернет работает только в холле | Музыка из соседнего кафе играет до полуночи
+? [detail] What does the reviewer say about the owner?
++ She took a personal interest, asking each day what to cook next. // «Каждое утро спрашивала, что нам приготовить завтра».
+~ She was attentive. // True, but the review gives the example.
+- She refused to change the simple breakfasts. // She asked the guests what they wanted.
+x She runs the café next door. // The café is a separate, noisy neighbour.
+^ каждое утро спрашивала, что нам приготовить завтра
+? [vocab] What does «вам сюда» mean here?
++ This is the right place for you. // It answers «ищите другое место» in the sentence before.
+~ You can come here. // True in a sense, but the phrase is a recommendation, not a permission.
+- You must go somewhere else. // That is said to those who need comfort.
+x Come in, the door is here. // No door is involved; the phrase is figurative.
+^ А если вы приехали ради моря и не сидите в номере — вам сюда
+
+@ В городе открылся новый парк | городские новости | A new park opens in the town
+В субботу на месте бывшего завода открылся парк «Заводской». На открытие пришло больше трёх тысяч человек.
+Завод закрыли двенадцать лет назад, и всё это время территория стояла пустой. Сначала здесь хотели построить торговый центр, но жители района собрали подписи против. Тогда мэрия объявила конкурс, и победил проект парка.
+От завода оставили кирпичную трубу и один цех: в нём теперь кафе и каток, который будет работать круглый год. Деревья пока маленькие, тени от них почти нет.
+«Лет через десять здесь будет настоящий лес, — сказал архитектор. — Парк строят не для себя, а для детей».
+= On Saturday the Zavodskoy park opened on the site of a former factory. More than three thousand people came to the opening.
+= The factory was closed twelve years ago, and all that time the grounds stood empty. At first there was a plan to build a shopping centre here, but the residents of the district collected signatures against it. Then the mayor's office announced a competition, and the park project won.
+= Of the factory, the brick chimney and one workshop have been kept: it now houses a café and a skating rink that will be open all year round. The trees are small as yet, and they give almost no shade.
+= "In ten years or so there will be a real forest here," said the architect. "A park is built not for oneself but for the children."
+* бывший — former; завод — factory; открытие — opening; территория — grounds; пустой — empty; торговый центр — shopping centre; подпись — signature; мэрия — mayor's office; конкурс — competition; победить — to win; проект — project; кирпичный — brick; труба — chimney; цех — workshop; каток — skating rink; круглый год — all year round; тень — shade; настоящий — real; архитектор — architect
+? [cause] Why is there a park on the site and not a shopping centre?
++ Residents petitioned against the shopping centre, and a competition then chose the park. // Two steps: «собрали подписи против», then «победил проект парка».
+~ Because the residents objected. // True, but it leaves out the competition that actually chose the park.
+- Because the mayor's office never wanted a shopping centre. // The text does not say whose idea the centre was; it says residents stopped it.
+x Because the factory owners gave the land for a park. // The owners are not mentioned.
+^ жители района собрали подписи против | Тогда мэрия объявила конкурс, и победил проект парка
+? [infer] What does the architect mean by «парк строят не для себя, а для детей»?
++ The park's real value will come only when the trees have grown. // He has just said a real forest is ten years away.
+~ Parks are for future generations. // True, but here it answers the remark about small trees.
+- The park has playgrounds instead of things for adults. // Playgrounds are not mentioned; there is a café and a rink.
+x Children built the park. // «Для детей» means for them, not by them.
+^ Лет через десять здесь будет настоящий лес
+? [detail] What remains of the factory?
++ The brick chimney and one workshop, now given a new use. // «Оставили кирпичную трубу и один цех».
+~ Some of the old buildings. // True, but the report names them.
+- Nothing: everything was pulled down. // Two things were kept.
+x The whole factory, turned into a shopping centre. // The shopping centre was never built.
+^ От завода оставили кирпичную трубу и один цех
+? [detail] What is unusual about the skating rink?
++ It is indoors and operates in every season. // It is in the workshop and works «круглый год».
+~ It is in a former factory building. // True, but the report also stresses that it never closes for the summer.
+- It opens only in winter. // «Круглый год».
+x It is the largest in the country. // No such claim is made.
+^ каток, который будет работать круглый год
+? [num] How long did the site stand empty?
++ Twelve years. // «Закрыли двенадцать лет назад, и всё это время территория стояла пустой».
+~ More than a decade. // True, but the figure is given.
+- Ten years. // Ten years is the architect's forecast for the trees.
+x Three years. // Three thousand is the number of visitors.
+^ Завод закрыли двенадцать лет назад, и всё это время территория стояла пустой
+
+@ Случай в поезде | рассказ | An incident on the train
+Это случилось зимой в ночном поезде. В купе нас было двое: я и пожилой мужчина с большим старым чемоданом. Он всё время смотрел на чемодан и почти не разговаривал.
+Ночью я проснулся от шума. Сосед сидел на полу, чемодан был открыт. Я подумал самое плохое и уже хотел позвать проводника. Но тут из чемодана показалась маленькая серая голова.
+— Тише, — сказал сосед. — Это Муся. С животными в этот вагон нельзя, а оставить её одну я не мог: мне восемьдесят, ей пятнадцать. Мы друг без друга не умеем.
+Я ничего не сказал проводнику. А утром отдал Мусе свою колбасу.
+= It happened in winter on a night train. There were two of us in the compartment: me and an elderly man with a big old suitcase. He kept looking at the suitcase and hardly spoke.
+= In the night I was woken by a noise. My neighbour was sitting on the floor, and the suitcase was open. I thought the worst and was about to call the conductor. But at that moment a small grey head appeared out of the suitcase.
+= "Quiet," said my neighbour. "This is Musya. Animals are not allowed in this carriage, and I could not leave her alone: I am eighty, she is fifteen. We do not know how to be without each other."
+= I said nothing to the conductor. And in the morning I gave Musya my sausage.
+* случиться — to happen; купе — compartment; пожилой — elderly; чемодан — suitcase; проснуться — to wake up; шум — noise; пол — floor; позвать — to call; проводник — conductor; показаться — to appear; тише — quiet!; животное — animal; вагон — carriage; оставить — to leave; уметь — to know how; колбаса — sausage
+? [infer] What was in the suitcase?
++ The old man's cat, carried in secret. // A small grey head, a pet's name, fifteen years old, and animals are forbidden in the carriage.
+~ A pet. // True, but the details let us say more: it was hidden because of the rule.
+- Something stolen. // That is what the narrator feared before the head appeared.
+x Sausage for the journey. // The sausage belonged to the narrator.
+^ из чемодана показалась маленькая серая голова | С животными в этот вагон нельзя
+? [cause] Why did the old man keep looking at the suitcase earlier?
++ He was anxious about the animal hidden inside. // The secret explains his silence and his watching.
+~ He was worried about the suitcase. // True, but the story later shows what the worry was.
+- He was afraid the narrator would steal it. // Nothing suggests he distrusted the narrator.
+x The suitcase was new and expensive. // It was big and old.
+^ Он всё время смотрел на чемодан и почти не разговаривал
+? [tone] What do the narrator's actions at the end show?
++ His suspicion has turned to sympathy: he keeps the secret and shares his food. // He says nothing to the conductor and gives up his sausage.
+~ He decided not to report the old man. // True, but the sausage shows more than tolerance.
+- He remains suspicious but does not want trouble. // Giving the cat his own food is a friendly act.
+x He reports the old man in the morning. // «Я ничего не сказал проводнику».
+^ Я ничего не сказал проводнику | А утром отдал Мусе свою колбасу
+? [infer] What does «мы друг без друга не умеем» tell us?
++ The two are old companions who depend on each other. // He is eighty, she is fifteen: for a cat that too is old age.
+~ He is very attached to his pet. // True, but he speaks of a bond that goes both ways.
+- He does not know how to look after a cat. // «Не умеем» here means cannot manage apart.
+x The cat is ill and needs a vet. // No illness is mentioned.
+^ мне восемьдесят, ей пятнадцать
+? [seq] What did the narrator nearly do before he understood?
++ Call the conductor, suspecting something bad. // «Подумал самое плохое и уже хотел позвать проводника».
+~ Raise the alarm. // True, but the story says how.
+- Open the suitcase himself. // It was already open.
+x Leave the compartment. // He stayed and watched.
+^ Я подумал самое плохое и уже хотел позвать проводника

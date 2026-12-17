@@ -30,3 +30,333 @@ x Her mother will be asleep. // The mother's sleep is not mentioned.
 - At work, back after three. // She went to the clinic, and «около трёх» is about three, not after.
 x At Uncle Kolya's, back on Saturday. // Saturday is when the uncle arrives.
 ^ Я ушла в поликлинику, буду дома около трёх
+
+@ Объявление в подъезде | объявление | A notice in the entrance hall
+Уважаемые жильцы!
+В четверг, 14 марта, с 9:00 до 17:00 в нашем доме не будет горячей воды. Холодную воду отключат только на один час, с 13:00 до 14:00. Причина — ремонт труб в подвале.
+Просим заранее набрать воду для питья. Лифт в этот день работает как обычно. Если работы закончатся раньше, воду включат сразу.
+Управляющая компания
+= Dear residents!
+= On Thursday 14 March, from 9:00 to 17:00, there will be no hot water in our building. The cold water will be turned off for one hour only, from 13:00 to 14:00. The reason is the repair of pipes in the basement.
+= Please draw drinking water in advance. The lift is working as usual that day. If the work finishes earlier, the water will be turned on at once.
+= The management company
+* жилец — resident, tenant; отключить — to turn off, cut off; причина — reason; ремонт — repair; труба — pipe; подвал — basement; заранее — in advance; набрать воду — to fill up with water; питьё — drinking; лифт — lift, elevator; как обычно — as usual; включить — to turn on; управляющая компания — building management company; уважаемый — dear, respected
+? [detail] During which hours will the building have no water at all?
++ From one to two in the afternoon. // Only in that hour are both hot and cold off: «холодную воду отключат только на один час».
+~ For a short time in the middle of the day. // True, but the notice gives the exact hour.
+- From nine in the morning to five in the evening. // Those are the hours without hot water; cold water runs for most of them.
+x All of Thursday and Friday. // Friday is never mentioned.
+^ Холодную воду отключат только на один час, с 13:00 до 14:00
+? [purpose] Why are residents asked to «набрать воду»?
++ To have water to drink during the hour when the taps are dry. // The water is «для питья», and only one hour has no cold water.
+~ To be ready for the repair work. // True, but it does not say what the water is for.
+- To be able to wash while the hot water is off. // The stored water is for drinking; cold water still runs most of the day.
+x Because the water will be dirty after the repair. // Nothing is said about dirty water.
+^ Просим заранее набрать воду для питья
+? [infer] What can be concluded about 17:00?
++ It is the latest the water should be back; it may return sooner. // «Если работы закончатся раньше, воду включат сразу».
+~ The repair is planned to be over by then. // True, but the last sentence adds that the time is not fixed.
+- The water will stay off until exactly 17:00 whatever happens. // The notice promises to turn it on at once if work ends early.
+x The lift will start working again at 17:00. // The lift is not affected at all.
+^ Если работы закончатся раньше, воду включат сразу
+? [cause] What is being repaired?
++ Pipes in the basement. // «Ремонт труб в подвале» is named as the reason.
+~ Part of the building's water system. // True, but less exact than the notice.
+- The lift. // The lift is mentioned only to say that it works.
+x The roof. // The roof is not mentioned.
+^ Причина — ремонт труб в подвале
+? [detail] What does the notice say about the lift?
++ The works do not affect it. // «Работает как обычно»: as usual.
+~ Residents can use it on Thursday. // True, but «как обычно» says more: nothing changes.
+- It will be off for one hour, like the cold water. // The one-hour break concerns cold water only.
+x It is being repaired together with the pipes. // Only pipes are being repaired.
+^ Лифт в этот день работает как обычно
+
+@ Пропал кот | объявление | Lost cat
+Пропал кот!
+15 мая во дворе дома 8 на улице Садовой пропал серый кот по кличке Дым. Ему три года. На шее у него красный ошейник, на левом ухе нет кончика. Кот домашний, людей не боится, но на чужие руки не идёт.
+Если вы его видели, позвоните, пожалуйста, в любое время. Нашедшему — вознаграждение. Очень ждём: дочка плачет каждый вечер.
+Семья Орловых, телефон 555-01-42
+= Lost cat!
+= On 15 May a grey cat called Dym went missing in the yard of building 8 on Sadovaya Street. He is three years old. He has a red collar round his neck, and the tip of his left ear is missing. He is a house cat and is not afraid of people, but he will not let strangers pick him up.
+= If you have seen him, please call at any time. There is a reward for the finder. We are waiting anxiously: our daughter cries every evening.
+= The Orlov family, telephone 555-01-42
+* пропасть — to go missing; двор — yard; серый — grey; кличка — (pet's) name; шея — neck; ошейник — collar; ухо — ear; кончик — tip; домашний — domestic, house (pet); бояться — to be afraid of; чужой — someone else's, a stranger's; нашедшему — to the finder; вознаграждение — reward; плакать — to cry; дым — smoke
+? [infer] How is Dym likely to behave with a stranger who finds him?
++ He will not flee in fear, but he will not let himself be picked up. // «Людей не боится, но на чужие руки не идёт».
+~ He will be calm around people. // True, but the notice adds the limit after «но».
+- He will come willingly into a stranger's arms. // «На чужие руки не идёт» says the opposite.
+x He will attack: he is a wild cat. // He is «домашний».
+^ людей не боится, но на чужие руки не идёт
+? [detail] When may people call the family?
++ At any hour. // «В любое время».
+~ As soon as they have seen the cat. // True, but the notice also removes any limit on the hour.
+- In the evening, when the family is at home. // The evening is when the daughter cries; it is not a time for calls.
+x Only on 15 May. // That is the day the cat went missing.
+^ позвоните, пожалуйста, в любое время
+? [purpose] Why does the notice mention the daughter?
++ To move readers to help by showing how much the cat is missed. // It follows «очень ждём» and explains it.
+~ To show that this is a family pet. // True, but «домашний» already said so; the tears are there to touch the reader.
+- To explain that the daughter was the one who lost the cat. // Nothing says who lost him.
+x To say that the daughter will pay the reward. // The reward is offered by the family.
+^ дочка плачет каждый вечер
+? [detail] Which two marks set this cat apart from other grey cats?
++ A red collar and a left ear without its tip. // Both are given in one sentence.
+~ A collar and a damaged ear. // True, but the colour and the side are stated.
+- A red collar and a missing right ear. // It is the left ear, and only the tip is gone.
+x A grey collar and a red ear. // The colours are confused: the cat is grey, the collar red.
+^ На шее у него красный ошейник, на левом ухе нет кончика
+? [detail] What is promised to whoever finds the cat?
++ A reward, with no amount named. // «Нашедшему — вознаграждение».
+~ The family's gratitude. // Likely true, but the notice promises something more concrete.
+- A grey kitten. // No kitten is mentioned.
+x Nothing: the family only asks for a call. // A reward is promised.
+^ Нашедшему — вознаграждение
+
+@ Аптека в праздники | объявление | The pharmacy over the holidays
+Уважаемые покупатели!
+31 декабря аптека работает с 8:00 до 16:00. 1 и 2 января — выходные дни. С 3 января мы работаем как обычно: с 8:00 до 21:00, без перерыва на обед.
+Лекарства по рецепту в праздничные дни можно получить в дежурной аптеке на проспекте Мира, дом 15. Она открыта круглые сутки.
+С Новым годом! Будьте здоровы!
+= Dear customers!
+= On 31 December the pharmacy is open from 8:00 to 16:00. 1 and 2 January are days off. From 3 January we are open as usual: from 8:00 to 21:00, with no lunch break.
+= On the holidays prescription medicines can be obtained at the duty pharmacy at 15 Prospekt Mira. It is open around the clock.
+= Happy New Year! Stay healthy!
+* покупатель — customer; аптека — pharmacy; выходной день — day off; перерыв — break; рецепт — prescription; праздничный — holiday (adj.); дежурный — on duty; проспект — avenue; круглые сутки — around the clock; будьте здоровы — stay healthy
+? [infer] Someone needs a prescription medicine on the evening of 31 December. What should they do?
++ Go to the duty pharmacy on Prospekt Mira. // This pharmacy shuts at 16:00 that day; the duty one is open «круглые сутки».
+~ Go to another pharmacy. // True, but the notice names exactly which one.
+- Come to this pharmacy before 21:00. // 21:00 is the usual closing time; on 31 December it closes at 16:00.
+x Wait until 1 January, when this pharmacy opens. // 1 and 2 January are days off.
+^ 31 декабря аптека работает с 8:00 до 16:00 | Она открыта круглые сутки
+? [detail] When does the pharmacy return to its normal hours?
++ On 3 January. // «С 3 января мы работаем как обычно».
+~ After the holidays. // True, but the date is given.
+- On 2 January. // The 2nd is still a day off.
+x On 31 December. // That day has shortened hours.
+^ С 3 января мы работаем как обычно
+? [detail] What is said about the normal working day?
++ It runs from eight to nine in the evening with no break. // «С 8:00 до 21:00, без перерыва на обед».
+~ The pharmacy is open thirteen hours a day. // True by arithmetic, but it leaves out that there is no lunch break.
+- It runs from eight to four with a lunch break. // Eight to four is 31 December only, and no break is mentioned for that day either.
+x It is open around the clock. // That is the duty pharmacy.
+^ с 8:00 до 21:00, без перерыва на обед
+? [purpose] Why is the pharmacy on Prospekt Mira mentioned?
++ So that people know where to get medicine while this one is closed. // It is named for «праздничные дни», when this pharmacy does not work.
+~ Because it is open around the clock. // True, but that fact is given to serve the reader's need on the holidays.
+- Because this pharmacy is moving there after the holidays. // From 3 January this pharmacy works as usual at its own place.
+x Because prescriptions are not accepted at this pharmacy. // Nothing says so.
+^ Лекарства по рецепту в праздничные дни можно получить в дежурной аптеке
+? [num] How many full days will this pharmacy be shut?
++ Two. // 1 and 2 January; on 31 December it is open until four.
+~ A couple of days at the start of January. // True, but the notice lets you count exactly.
+- Three. // That counts 31 December, which is a shortened working day.
+x None. // The first two days of January are days off.
+^ 1 и 2 января — выходные дни
+
+@ Сообщения подруге | переписка | Messages to a friend
+Катя, привет! Планы меняются. Я не успеваю к шести: начальник попросил закончить отчёт сегодня.
+Давай встретимся не у кинотеатра, а прямо в зале. Билеты у меня в телефоне, я перешлю тебе твой. Фильм начинается в 18:40, сначала десять минут идёт реклама, так что я успею.
+Купи, пожалуйста, мне воду без газа. Попкорн не бери — я на диете. Деньги отдам при встрече.
+= Katya, hi! Plans are changing. I can't make it by six: my boss has asked me to finish the report today.
+= Let's meet not outside the cinema but right in the auditorium. The tickets are on my phone; I'll forward you yours. The film starts at 18:40, and first there are ten minutes of advertisements, so I'll make it.
+= Please buy me some still water. Don't get popcorn: I'm on a diet. I'll pay you back when we meet.
+* планы меняются — plans are changing; успевать — to make it, be in time; начальник — boss; отчёт — report; кинотеатр — cinema; зал — auditorium, hall; переслать — to forward; реклама — advertisements; газ — gas, fizz; попкорн — popcorn; диета — diet; отдать — to give back; при встрече — when we meet
+? [infer] When does the writer expect to reach her seat?
++ After 18:40 but before the film itself begins. // The ten minutes of adverts are why she says «я успею».
+~ A little late. // True, but she explains why being late will not matter.
+- By six, as first planned. // «Я не успеваю к шести».
+x After the film is over. // She says she will make it.
+^ сначала десять минут идёт реклама, так что я успею
+? [detail] What has changed about the meeting place?
++ They will meet inside the auditorium instead of outside the cinema. // «Не у кинотеатра, а прямо в зале».
+~ They will meet at the cinema, but in a different spot. // True, but the message says exactly where.
+- They will meet at the writer's office. // The office is where she is delayed, not where they meet.
+x They will meet at a café after the film. // No café is mentioned.
+^ Давай встретимся не у кинотеатра, а прямо в зале
+? [cause] Why is the writer running late?
++ Her boss wants the report finished today. // Stated after the colon.
+~ Something came up at work. // True, but the message says what.
+- She has to buy the tickets first. // The tickets are already on her phone.
+x She is on a diet. // The diet explains the popcorn, not the delay.
+^ начальник попросил закончить отчёт сегодня
+? [detail] What exactly should Katya buy?
++ Still water for the writer, and no popcorn. // «Воду без газа» and «попкорн не бери».
+~ A drink for the writer. // True, but the kind of drink and the ban on popcorn are both stated.
+- Sparkling water and popcorn. // «Без газа» means still, and popcorn is ruled out.
+x The cinema tickets. // The writer already has them.
+^ Купи, пожалуйста, мне воду без газа | Попкорн не бери
+? [infer] How will Katya get into the auditorium without the writer?
++ With the ticket that the writer forwards to her phone. // «Я перешлю тебе твой».
+~ With an electronic ticket. // True, but the message says where it comes from.
+- She will buy a new ticket at the box office. // The tickets are already bought.
+x She will wait at the entrance until the writer arrives. // They are to meet inside.
+^ Билеты у меня в телефоне, я перешлю тебе твой
+
+@ Сдаётся квартира | объявление | Apartment to let
+Сдаётся двухкомнатная квартира на третьем этаже пятиэтажного дома. Лифта нет. До метро десять минут пешком.
+В квартире есть холодильник, стиральная машина и новая плита. Мебель только на кухне и в одной комнате. Окна выходят во двор, поэтому тихо.
+Цена — 40 тысяч рублей в месяц плюс счёт за электричество. Вода и отопление входят в цену. Сдаём на длительный срок, семье без животных. Студентов просим не беспокоить.
+Звонить после 19:00, спросить Ирину.
+= A two-room apartment is to let on the third floor of a five-storey building. There is no lift. The metro is ten minutes' walk away.
+= The apartment has a refrigerator, a washing machine and a new stove. There is furniture only in the kitchen and in one room. The windows look onto the yard, so it is quiet.
+= The price is 40 thousand roubles a month plus the electricity bill. Water and heating are included in the price. We are letting for a long term, to a family without pets. Students need not apply.
+= Call after 19:00 and ask for Irina.
+* сдаваться — to be let; двухкомнатный — two-room; этаж — floor, storey; пятиэтажный — five-storey; лифт — lift; пешком — on foot; холодильник — refrigerator; стиральная машина — washing machine; плита — stove; мебель — furniture; выходить во двор — to look onto the yard; счёт — bill; электричество — electricity; отопление — heating; входить в цену — to be included in the price; длительный срок — long term; животное — animal, pet; беспокоить — to bother
+? [num] What will a tenant pay each month?
++ Forty thousand roubles and, on top of that, the electricity used. // «Плюс счёт за электричество»; water and heating are already inside the forty.
+~ At least forty thousand roubles. // True, but the advert says exactly what is added.
+- Forty thousand roubles plus water, heating and electricity. // Water and heating «входят в цену».
+x Forty thousand roubles for everything. // Electricity is charged separately.
+^ Цена — 40 тысяч рублей в месяц плюс счёт за электричество | Вода и отопление входят в цену
+? [infer] Who is the most suitable tenant?
++ A couple with a child who plan to stay for several years. // A family, long term, no pets.
+~ A family. // True, but the advert adds two more conditions: long term and no animals.
+- A family with a small dog who need a place for a year or more. // «Без животных» rules them out.
+x Two students for the academic year. // «Студентов просим не беспокоить».
+^ Сдаём на длительный срок, семье без животных
+? [detail] How is the apartment furnished?
++ Partly: the kitchen and one of the two rooms. // «Только на кухне и в одной комнате».
+~ There is some furniture. // True, but the advert says where.
+- Fully, with new furniture throughout. // Only the stove is called new, and one room is empty.
+x Not at all. // The kitchen and one room are furnished.
+^ Мебель только на кухне и в одной комнате
+? [cause] Why is the apartment quiet?
++ Its windows face the yard, not the street. // «Поэтому» links the two.
+~ Because of where its windows look. // True, but vaguer than the advert.
+- Because it is on the top floor. // It is on the third floor of five.
+x Because it is far from the metro. // The metro is ten minutes away, and that is not given as the reason.
+^ Окна выходят во двор, поэтому тихо
+? [infer] For whom would this apartment be inconvenient?
++ For someone who cannot manage stairs. // Third floor and «лифта нет».
+~ For a person with heavy bags. // Plausible, but the real obstacle is for someone who cannot climb at all.
+- For someone who has no car. // The metro is a ten-minute walk.
+x For someone who has no washing machine. // One is provided.
+^ Лифта нет
+
+@ Обед в кафе «Берёзка» | реклама | Lunch at the Beryozka café
+Бизнес-ланч в кафе «Берёзка»!
+Каждый будний день с 12:00 до 16:00: салат, суп, горячее блюдо и напиток всего за 350 рублей. Без супа — 280 рублей.
+По пятницам рыбный день: на горячее только рыба. Десерт в цену не входит, но в день рождения мы дарим его бесплатно — покажите паспорт.
+По субботам и воскресеньям бизнес-ланча нет, работает обычное меню. Столик лучше заказать заранее: в обед у нас много гостей.
+= Business lunch at the Beryozka café!
+= Every weekday from 12:00 to 16:00: salad, soup, a hot dish and a drink for only 350 roubles. Without soup, 280 roubles.
+= Friday is fish day: the only hot dish is fish. Dessert is not included in the price, but on your birthday we give it free: show your passport.
+= On Saturdays and Sundays there is no business lunch; the ordinary menu applies. It is best to book a table in advance: we have many guests at lunchtime.
+* будний день — weekday; салат — salad; горячее блюдо — hot dish, main course; напиток — drink; всего — only; рыбный — fish (adj.); десерт — dessert; входить в цену — to be included in the price; дарить — to give as a present; бесплатно — free of charge; обычный — ordinary; столик — table (in a café); заказать — to book; заранее — in advance; берёзка — little birch
+? [infer] A guest comes on a Friday at one o'clock and does not eat fish. What can he get as a business lunch?
++ Salad, soup and a drink, but no hot dish that suits him. // On Fridays «на горячее только рыба».
+~ A business lunch without the main course he would like. // True, but less exact about what remains.
+- The usual lunch with a meat dish. // On Fridays the only hot dish is fish.
+x Nothing: there is no business lunch on Fridays. // It is the weekend that has none.
+^ По пятницам рыбный день: на горячее только рыба
+? [num] How much does the lunch cost without soup, with a dessert, on an ordinary day?
++ 280 roubles plus the price of the dessert. // «Без супа — 280»; «десерт в цену не входит».
+~ More than 280 roubles. // True, but it does not say why.
+- 280 roubles. // The dessert is paid for separately.
+x 350 roubles. // That is the price with soup, and still without dessert.
+^ Без супа — 280 рублей | Десерт в цену не входит
+? [detail] What must a guest do to get a free dessert?
++ Come on his birthday and prove it with a passport. // «В день рождения мы дарим его бесплатно — покажите паспорт».
+~ Come on his birthday. // True, but the café also asks for proof.
+- Order the full lunch with soup. // The free dessert depends on the birthday, not on the soup.
+x Book a table in advance. // Booking is advised for another reason.
+^ в день рождения мы дарим его бесплатно — покажите паспорт
+? [cause] Why does the café advise booking?
++ It is crowded at lunchtime. // «В обед у нас много гостей».
+~ So as to be sure of a table. // True, but the advert gives the reason behind it.
+- Because the lunch is served only by reservation. // Booking is «лучше», not required.
+x Because the café is closed at weekends. // At weekends the ordinary menu applies.
+^ в обед у нас много гостей
+? [detail] What happens at the café on a Sunday?
++ It is open, but only with the ordinary menu. // «Бизнес-ланча нет, работает обычное меню».
+~ There is no business lunch. // True, but the advert adds what there is instead.
+- It is closed. // The ordinary menu «работает».
+x It serves only fish. // That is Friday.
+^ По субботам и воскресеньям бизнес-ланча нет, работает обычное меню
+
+@ Экскурсия для шестых классов | объявление | An excursion for the sixth forms
+Внимание, шестые классы!
+В субботу, 12 октября, состоится экскурсия в Музей космонавтики. Автобус отходит от школы в 8:30 и ждать никого не будет. Вернёмся примерно к трём часам дня.
+Стоимость — 600 рублей: это автобус и билет в музей. Обед не входит, возьмите с собой бутерброды и воду. Деньги и письменное согласие родителей нужно сдать классному руководителю до среды.
+Без согласия родителей на экскурсию не берём, даже если деньги сданы. Одевайтесь тепло: часть экскурсии проходит на улице.
+= Attention, sixth forms!
+= On Saturday 12 October there will be an excursion to the Museum of Cosmonautics. The bus leaves from the school at 8:30 and will not wait for anyone. We will be back at about three in the afternoon.
+= The cost is 600 roubles: that is the bus and the museum ticket. Lunch is not included; bring sandwiches and water. Money and written parental consent must be handed to the form teacher by Wednesday.
+= Without parental consent we do not take anyone on the excursion, even if the money has been paid. Dress warmly: part of the excursion takes place outdoors.
+* внимание — attention; состояться — to take place; экскурсия — excursion; космонавтика — cosmonautics, space travel; отходить — to depart; примерно — approximately; стоимость — cost; бутерброд — sandwich; письменный — written; согласие — consent; сдать — to hand in; классный руководитель — form teacher; одеваться — to dress; проходить — to take place
+? [infer] A pupil hands in 600 roubles on Tuesday but brings no note from home. What happens?
++ He stays behind: money alone is not enough. // «Без согласия родителей на экскурсию не берём, даже если деньги сданы».
+~ He has a problem. // True, but the notice states the outcome plainly.
+- He goes, because he paid before the deadline. // Payment does not replace the parents' consent.
+x He goes, but has to pay for lunch. // Lunch is not sold on the trip at all, and he is not going.
+^ Без согласия родителей на экскурсию не берём, даже если деньги сданы
+? [detail] What does the 600 roubles cover?
++ Transport and admission, but no food. // «Это автобус и билет в музей. Обед не входит».
+~ The bus and the museum. // True, but the notice also says what is left out.
+- The bus, the ticket and lunch. // «Обед не входит».
+x Only the museum ticket. // The bus is included.
+^ это автобус и билет в музей | Обед не входит
+? [infer] What happens to a pupil who reaches the school at 8:35?
++ The bus will already have left without him. // It leaves at 8:30 and «ждать никого не будет».
+~ He will be late. // True, but the notice says what lateness costs.
+- The bus will wait a few minutes for him. // The notice rules waiting out.
+x He can join the group at three o'clock. // Three o'clock is when the group returns.
+^ Автобус отходит от школы в 8:30 и ждать никого не будет
+? [cause] Why should the pupils dress warmly?
++ Part of the visit is in the open air. // Given after the colon.
+~ Because it is October. // A fair guess, but the notice gives its own reason.
+- Because the bus is not heated. // The bus is not described.
+x Because the museum is closed and the tour is all outside. // Only «часть» is outdoors.
+^ часть экскурсии проходит на улице
+? [seq] By when, and to whom, must everything be handed in?
++ To the form teacher, by Wednesday. // «Классному руководителю до среды».
+~ To a teacher, before the trip. // True, but the day and the person are named.
+- To the bus driver, on Saturday morning. // Nothing is handed in on the day.
+x To the museum, by 12 October. // The school collects the money, not the museum.
+^ нужно сдать классному руководителю до среды
+
+@ Письмо коллегам | электронное письмо | An e-mail to colleagues
+Тема: собрание отдела переносится
+Коллеги, добрый день!
+Собрание отдела, которое было назначено на вторник, переносится на четверг, 11:00. Причина простая: во вторник директор будет в командировке, а без него обсуждать бюджет нет смысла.
+Место то же — переговорная на втором этаже. Прошу всех прочитать отчёт за квартал до собрания: читать его вслух мы не будем. Кто не может прийти, напишите мне сегодня до конца дня.
+Спасибо,
+Ольга Петровна
+= Subject: the department meeting is being moved
+= Colleagues, good afternoon!
+= The department meeting that was set for Tuesday is being moved to Thursday at 11:00. The reason is simple: on Tuesday the director will be away on a business trip, and without him there is no point in discussing the budget.
+= The place is the same: the meeting room on the second floor. I ask everyone to read the quarterly report before the meeting: we are not going to read it aloud. Anyone who cannot come, write to me today before the end of the day.
+= Thank you,
+= Olga Petrovna
+* тема — subject; собрание — meeting; отдел — department; переноситься — to be moved, postponed; назначено — scheduled; командировка — business trip; обсуждать — to discuss; бюджет — budget; смысл — sense, point; переговорная — meeting room; отчёт — report; квартал — quarter (of a year); вслух — aloud; коллега — colleague
+? [cause] Why has the meeting been moved?
++ The budget cannot usefully be discussed without the director, who is away on Tuesday. // Both halves of the reason are in one sentence.
+~ The director cannot attend on Tuesday. // True, but the letter also says why his presence matters.
+- The meeting room is taken on Tuesday. // The room is «то же»: it has not changed.
+x Nobody has read the report yet. // The report is to be read before the meeting, but that is not why it moved.
+^ во вторник директор будет в командировке, а без него обсуждать бюджет нет смысла
+? [infer] What will the meeting on Thursday be about?
++ The budget, in the light of the quarterly report. // The budget is why the director is needed, and the report must be read beforehand.
+~ Money matters. // True, but the letter is more exact.
+- The director's business trip. // The trip only explains the new date.
+x Moving the department to the second floor. // The second floor is where the meeting room is.
+^ без него обсуждать бюджет нет смысла | Прошу всех прочитать отчёт за квартал до собрания
+? [purpose] Why does Olga Petrovna add «читать его вслух мы не будем»?
++ To make clear that everyone must come already knowing the report. // It explains the request to read it beforehand.
+~ To save time at the meeting. // Probably true, but her point is what the staff must do before it.
+- To say that the report is confidential. // Nothing suggests secrecy.
+x To say that the report is not important. // She asks everyone to read it.
+^ читать его вслух мы не будем
+? [detail] What should someone do who cannot attend on Thursday?
++ Tell Olga Petrovna in writing before today is over. // «Напишите мне сегодня до конца дня».
+~ Let her know. // True, but the letter says how and by when.
+- Tell the director when he returns. // The reply goes to the writer, today.
+x Come on Tuesday instead. // Tuesday's meeting is cancelled.
+^ Кто не может прийти, напишите мне сегодня до конца дня
+? [detail] What stays the same?
++ The room. // «Место то же».
+~ Where people have to go. // True, but vaguer.
+- The day. // The day is exactly what has changed.
+x The subject of the report. // Nothing is said about the report changing or not.
+^ Место то же — переговорная на втором этаже
