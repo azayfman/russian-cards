@@ -1,0 +1,245 @@
+# letat | Летать or лететь | {Лететь} is flying in one direction, now or on one trip. {Летать} is flying as a habit, there and back, or with no direction.
+Сейчас мы {летим|летать / лететь} в Москву. = Right now we are flying to Moscow.
+Мой отец часто {летает|летать / лететь} в командировки. = My father often flies on business.
+Смотри, самолёт {летит|летать / лететь} на север! = Look, the plane is flying north!
+Птицы {летают|летать / лететь} над озером. = Birds are flying about over the lake.
+Каждое лето мы {летаем|летать / лететь} на море. = Every summer we fly to the sea.
+Куда ты {летишь|летать / лететь}? — В Сочи, на неделю. = Where are you flying to? — To Sochi, for a week.
+Этот лётчик {летает|летать / лететь} уже двадцать лет. = This pilot has been flying for twenty years.
+Я {лечу|летать / лететь} домой сегодня вечером. = I am flying home this evening.
+Вертолёты {летают|летать / лететь} здесь каждый день. = Helicopters fly here every day.
+Самолёт из Казани {летит|летать / лететь} уже два часа. = The plane from Kazan has been in the air for two hours.
+Вы часто {летаете|летать / лететь}? — Раз в месяц. = Do you fly often? — Once a month.
+Куда {летят|летать / лететь} эти птицы? — На юг. = Where are these birds flying? — South.
+Зимой она {летала|летать / лететь} в Америку и обратно. = In winter she flew to America and back.
+Когда мы {летели|летать / лететь} в Сочи, я спал. = While we were flying to Sochi, I slept.
+Я не люблю {летать|летать / лететь}: я люблю поезда. = I don't like flying: I like trains.
+В детстве он мечтал {летать|летать / лететь}. = As a child he dreamed of flying.
+Мы {летим|летать / лететь} над океаном. = We are flying over the ocean.
+Раньше отец {летал|летать / лететь} в Москву каждый месяц. = Father used to fly to Moscow every month.
+Вчера в это время он {летел|летать / лететь} в Петербург. = At this time yesterday he was flying to Petersburg.
+Ты {летаешь|летать / лететь} на работу или ездишь на поезде? = Do you fly to work or go by train?
+
+# plavat | Плавать or плыть | {Плыть} is swimming or sailing in one direction, now. {Плавать} is swimming as a habit, to and fro, or the skill itself.
+Каждое утро я {плаваю|плавать / плыть} в бассейне. = Every morning I swim in the pool.
+Смотри, лодка {плывёт|плавать / плыть} к берегу. = Look, the boat is heading for the shore.
+Ты хорошо {плаваешь|плавать / плыть}? = Do you swim well?
+Теплоход {плывёт|плавать / плыть} в Астрахань. = The ship is sailing to Astrakhan.
+Летом дети {плавают|плавать / плыть} в озере. = In summer the children swim in the lake.
+Куда вы {плывёте|плавать / плыть}? — На остров. = Where are you sailing to? — To the island.
+Мой брат {плавает|плавать / плыть} лучше, чем я. = My brother swims better than I do.
+Мы {плывём|плавать / плыть} на лодке на другой берег. = We are crossing to the other bank by boat.
+Рыба {плавает|плавать / плыть} в воде. = Fish swim in water.
+Я {плыву|плавать / плыть} к тебе, подожди! = I am swimming over to you, wait!
+В выходные мы {плаваем|плавать / плыть} в море. = At weekends we swim in the sea.
+Корабли {плывут|плавать / плыть} на север. = The ships are sailing north.
+Он не умеет {плавать|плавать / плыть}. = He can't swim.
+Вчера мы {плавали|плавать / плыть} в океане весь день. = Yesterday we swam in the ocean all day.
+Когда мы {плыли|плавать / плыть} на остров, начался дождь. = While we were sailing to the island, it began to rain.
+Этот моряк {плавал|плавать / плыть} на корабле десять лет. = This sailor served on a ship for ten years.
+Вы {плаваете|плавать / плыть} зимой? — Да, в бассейне. = Do you swim in winter? — Yes, in a pool.
+Посмотри, кто там {плывёт|плавать / плыть}? Это Антон? = Look, who is swimming over there? Is it Anton?
+
+# conj13 | Пью, ем, лечу, плыву, играю | {Пить}: {пью}, {пьёшь}, {пьют}. {Есть} «to eat»: {ем}, {ешь}, {ест}, {едим}, {едите}, {едят}. {Лететь}: {лечу}, {летишь}. {Плыть}: {плыву}, {плывёшь}.
+Утром я {пью|пить} чай. = In the morning I drink tea.
+Что ты {пьёшь|пить}? = What are you drinking?
+Он {пьёт|пить} только воду. = He drinks only water.
+Мы {пьём|пить} сок на завтрак. = We drink juice at breakfast.
+Вы {пьёте|пить} чай с сахаром? = Do you take sugar in your tea?
+Дети {пьют|пить} молоко. = The children are drinking milk.
+Я {ем|есть} кашу каждое утро. = I eat porridge every morning.
+Почему ты не {ешь|есть} мясо? = Why don't you eat meat?
+Она {ест|есть} только рыбу. = She eats only fish.
+Мы {едим|есть} в столовой. = We eat in the mess hall.
+Вы {едите|есть} хлеб? = Do you eat bread?
+Они {едят|есть} бутерброды на пляже. = They are eating sandwiches on the beach.
+Я {лечу|лететь} в Москву завтра. = I am flying to Moscow tomorrow.
+Ты {летишь|лететь} один? = Are you flying alone?
+Самолёт {летит|лететь} очень низко. = The plane is flying very low.
+Мы {летим|лететь} на юг. = We are flying south.
+Я {летаю|летать} на работу раз в месяц. = I fly to work once a month.
+Они {летают|летать} на остров на вертолёте. = They fly to the island by helicopter.
+Я {плыву|плыть} к берегу. = I am swimming to the shore.
+Ты {плывёшь|плыть} очень быстро! = You are swimming very fast!
+Лодка {плывёт|плыть} по озеру. = The boat is moving across the lake.
+Мы {плывём|плыть} на теплоходе. = We are travelling by ship.
+Я {плаваю|плавать} каждый день. = I swim every day.
+Они {плавают|плавать} в бассейне по субботам. = They swim in the pool on Saturdays.
+Я {играю|играть} в футбол. = I play football.
+Ты {играешь|играть} на гитаре? = Do you play the guitar?
+Он {играет|играть} в шахматы. = He plays chess.
+Мы {играем|играть} в волейбол на пляже. = We play volleyball on the beach.
+Вы {играете|играть} в теннис? = Do you play tennis?
+Дети {играют|играть} во дворе. = The children are playing in the yard.
+В выходные я {отдыхаю|отдыхать}. = At weekends I rest.
+Где ты {отдыхаешь|отдыхать} летом? = Where do you go on holiday in summer?
+Летом мы {отдыхаем|отдыхать} на озере. = In summer we holiday at the lake.
+Они {отдыхают|отдыхать} на море. = They are on holiday at the sea.
+Вчера он {пил|пить} только чай. = Yesterday he drank only tea.
+Она {ела|есть} рыбу и овощи. = She ate fish and vegetables.
+Мы {ели|есть} на пляже. = We ate on the beach.
+Она {пила|пить} холодный сок. = She was drinking cold juice.
+
+# adj.prep | In a big city, in cold water | In the prepositional the adjective takes {-ом / -ем} with masculine and neuter nouns and {-ой / -ей} with feminine ones: {в большом городе}, {в холодной воде}, {на синем море}.
+Мой брат живёт в {большом городе|большой город} на юге. = My brother lives in a big city in the south.
+Дети плавают в {холодной воде|холодная вода}. = The children are swimming in cold water.
+Мы отдыхали на {тёплом море|тёплое море}. = We had a holiday by a warm sea.
+Я плаваю в {новом бассейне|новый бассейн}. = I swim in the new pool.
+Мы были на {красивом озере|красивое озеро}. = We were at a beautiful lake.
+Они плывут в {старой лодке|старая лодка}. = They are sailing in an old boat.
+На {последнем уроке|последний урок} мы читали рассказ. = In the last lesson we read a story.
+Он работает на {большом теплоходе|большой теплоход}. = He works on a big ship.
+Мы сидели на {маленьком пляже|маленький пляж}. = We were sitting on a small beach.
+Она живёт в {красивой деревне|красивая деревня}. = She lives in a beautiful village.
+В {этом озере|это озеро} много рыбы. = There are a lot of fish in this lake.
+В {этой реке|эта река} нельзя плавать. = You must not swim in this river.
+Мы обедали в {маленьком кафе|маленькое кафе|маленькое кафе, маленькому кафе, маленьким кафе}. = We had lunch in a small café.
+Он едет на {новом велосипеде|новый велосипед}. = He is riding a new bicycle.
+Мы говорили о {последней игре|последняя игра}. = We talked about the last game.
+В {жарком климате|жаркий климат} трудно работать. = It is hard to work in a hot climate.
+Я был на {интересном концерте|интересный концерт}. = I was at an interesting concert.
+Они живут на {маленьком острове|маленький остров}. = They live on a small island.
+В {нашем городе|наш город} есть большой бассейн. = There is a big pool in our town.
+В {моей комнате|моя комната} тепло. = It is warm in my room.
+Мы плавали в {Тихом океане|Тихий океан}. = We swam in the Pacific Ocean.
+Она работает в {хорошем месте|хорошее место}. = She works in a good place.
+На {этом пляже|этот пляж} всегда много людей. = There are always a lot of people on this beach.
+Он был в {чёрном костюме|чёрный костюм}. = He was in a black suit.
+Мы отдыхали в {хорошей гостинице|хорошая гостиница}. = We stayed at a good hotel.
+В {горячем чае|горячий чай} слишком много сахара. = There is too much sugar in the hot tea.
+Мы были на {последнем этаже|последний этаж}. = We were on the top floor.
+Я читал об этом в {интересной книге|интересная книга}. = I read about it in an interesting book.
+Дети играют на {большом поле|большое поле}. = The children are playing in a big field.
+Он плавал на {большом корабле|большой корабль}. = He sailed on a big ship.
+В {свободном номере|свободный номер} нет телевизора. = There is no television in the free room.
+Мы сидим в {тёплой комнате|тёплая комната} и пьём чай. = We are sitting in a warm room drinking tea.
+В {чистом озере|чистое озеро} приятно плавать. = It is pleasant to swim in a clean lake.
+На {нашей улице|наша улица} нет магазина. = There is no store on our street.
+Он живёт в {соседнем доме|соседний дом}. = He lives in the house next door.
+Я учусь в {военном институте|военный институт}. = I study at a military institute.
+
+# chas | Час, часа, часов | After 1: {час}. After 2, 3, 4: {часа}. After 5–20: {часов}. | час, часа, часов
+Сейчас два {часа}. = It is two o'clock now.
+Сейчас пять {часов}. = It is five o'clock now.
+Сейчас один {час}. = It is one o'clock now.
+Мы плавали три {часа}. = We swam for three hours.
+Самолёт летит десять {часов}. = The plane flies for ten hours.
+Я жду уже четыре {часа}. = I have been waiting for four hours already.
+Игра идёт два {часа}. = The game lasts two hours.
+Сейчас двенадцать {часов}. = It is twelve o'clock now.
+В сутках двадцать четыре {часа}. = There are twenty-four hours in a day.
+Он спал только шесть {часов}. = He slept only six hours.
+Мы были на пляже двадцать один {час}? Нет, конечно: один час! = Were we on the beach twenty-one hours? Of course not: one hour!
+Урок идёт один {час}. = The lesson lasts one hour.
+До Москвы восемь {часов} на поезде. = It is eight hours to Moscow by train.
+Сейчас одиннадцать {часов} вечера. = It is eleven o'clock in the evening now.
+
+# day.part | Утра, дня, вечера, ночи | With clock time: {утра} for the morning, {дня} for the afternoon, {вечера} for the evening, {ночи} for the night. | утра, дня, вечера, ночи
+Я встаю в шесть часов {утра}. = I get up at six in the morning.
+Мы обедаем в час {дня}. = We have lunch at one in the afternoon.
+Фильм начинается в восемь часов {вечера}. = The film begins at eight in the evening.
+Он пришёл домой в два часа {ночи}. = He came home at two in the morning.
+Самолёт летит в три часа {дня}. = The plane leaves at three in the afternoon.
+Занятия начинаются в восемь часов {утра}. = Classes begin at eight in the morning.
+Мы ужинаем в семь часов {вечера}. = We have supper at seven in the evening.
+В три часа {ночи} все спят. = At three in the night everyone is asleep.
+Магазин открывается в девять часов {утра}. = The store opens at nine in the morning.
+Игра была в четыре часа {дня}. = The game was at four in the afternoon.
+В десять часов {вечера} дети уже спят. = At ten in the evening the children are already asleep.
+Поезд будет в час {ночи}. = The train will come at one in the night.
+
+# igrat | Играть в or играть на | A game or a sport: {играть в} + accusative ({в футбол}, {в шахматы}). A musical instrument: {играть на} + prepositional ({на гитаре}). | в, на, с
+Мой брат играет {в} футбол. = My brother plays football.
+Сестра играет {на} гитаре. = My sister plays the guitar.
+Мы играем {в} шахматы каждый вечер. = We play chess every evening.
+Она хорошо играет {на} пианино. = She plays the piano well.
+Дети играют {в} видеоигры. = The children are playing video games.
+Он играет {на} скрипке. = He plays the violin.
+Курсанты играют {в} волейбол на пляже. = The cadets are playing volleyball on the beach.
+Ты играешь {в} теннис? = Do you play tennis?
+Я не умею играть {на} рояле. = I can't play the grand piano.
+В выходные мы играем {в} баскетбол. = At weekends we play basketball.
+Дедушка играет {на} гармошке. = Grandfather plays the accordion.
+Они играют {в} хоккей зимой. = They play hockey in winter.
+Мой друг играет на {гитаре|гитара}. = My friend plays the guitar.
+Она играет на {скрипке|скрипка}. = She plays the violin.
+Мы играем в эту {игру|игра} каждый вечер. = We play this game every evening.
+Он играет на {трубе|труба} в оркестре. = He plays the trumpet in an orchestra.
+
+# ves13 | Весь, вся, всё, все | «All, the whole» agrees with its noun: {весь класс}, {вся семья}, {всё море}, {все студенты}. | весь, вся, всё, все
+{Весь} класс был на пляже. = The whole class was on the beach.
+{Вся} семья отдыхает на озере. = The whole family is on holiday at the lake.
+{Всё} озеро было в тумане. = The whole lake was in fog.
+{Все} студенты любят выходные. = All students love weekends.
+{Весь} день шёл дождь. = It rained all day.
+{Вся} вода в озере холодная. = All the water in the lake is cold.
+{Всё} мясо уже на столе. = All the meat is already on the table.
+{Все} билеты уже проданы. = All the tickets are already sold.
+{Весь} хлеб съели. = All the bread has been eaten.
+{Вся} наша рота играет в футбол. = Our whole company plays football.
+{Всё} время он думает об отдыхе. = He thinks about his holiday all the time.
+{Все} места в бассейне заняты. = All the places in the pool are taken.
+{Весь} пляж был свободен. = The whole beach was empty.
+{Вся} рыба в этой реке очень вкусная. = All the fish in this river are very tasty.
+
+# acc13 | Eat it, drink it: accusative | What you eat or drink is the direct object: feminine {-у}; the rest stay as in the dictionary. {пью воду}, {ем кашу}, {ем хлеб}.
+Я пью {воду|вода}. = I am drinking water.
+Он ест {кашу|каша}. = He is eating porridge.
+Мы едим {рыбу|рыба}. = We are eating fish.
+Она пьёт {сок|сок}. = She is drinking juice.
+Дети едят {хлеб|хлеб}. = The children are eating bread.
+Ты ешь {мясо|мясо}? = Do you eat meat?
+Они пьют {чай|чай}. = They are drinking tea.
+Я ем {овсянку|овсянка} каждое утро. = I eat oatmeal every morning.
+Мы купили {лодку|лодка}. = We bought a boat.
+Он купил {билет|билет} на теплоход. = He bought a ticket for the ship.
+Я люблю {игру|игра} в шахматы. = I love the game of chess.
+Она пьёт холодную {воду|вода}. = She is drinking cold water.
+Мы видим {море|море}. = We can see the sea.
+Я вижу {лодку|лодка} на озере. = I can see a boat on the lake.
+Он не ест {рыбу|рыба}. = He does not eat fish.
+Дайте, пожалуйста, {воду|вода}. = Give me the water, please.
+
+# teplo | Тепло or тёплый | {Тепло}, {холодно}, {жарко} say what it is like: {сегодня тепло}. {Тёплый}, {холодный}, {жаркий} describe a thing and agree with it: {тёплая вода}.
+Сегодня очень {тепло|тёплый|тёплый, тёплая, тёплое}. = It is very warm today.
+В озере {тёплая|тёплый|тепло, тёплый, тёплое} вода. = The water in the lake is warm.
+На улице {холодно|холодный|холодный, холодная, холодное}. = It is cold outside.
+Я пью {холодный|холодный|холодно, холодная, холодное} сок. = I am drinking cold juice.
+Летом здесь {жарко|жаркий|жаркий, жаркая, жаркое}. = It is hot here in summer.
+Сегодня {жаркий|жаркий|жарко, жаркая, жаркое} день. = Today is a hot day.
+В бассейне {тепло|тёплый|тёплый, тёплая, тёплые}. = It is warm in the pool.
+У нас {тёплое|тёплый|тепло, тёплый, тёплая} море. = We have a warm sea.
+В комнате {холодно|холодный|холодный, холодная, холодные}. = It is cold in the room.
+Это {холодное|холодный|холодно, холодный, холодная} озеро. = This is a cold lake.
+На юге летом очень {жарко|жаркий|жаркий, жаркая, жаркие}. = In the south it is very hot in summer.
+Была {жаркая|жаркий|жарко, жаркий, жаркое} ночь. = It was a hot night.
+Зимой в воде {холодно|холодный|холодный, холодная, холодное}. = In winter it is cold in the water.
+Какой {тёплый|тёплый|тепло, тёплая, тёплое} вечер! = What a warm evening!
+
+# bilet | A ticket to: билет в, билет на | A ticket to a place takes {в} + accusative ({в театр}, {в Москву}); to an event or a vehicle, {на} + accusative ({на концерт}, {на поезд}).
+У меня есть билет в {театр|театр}. = I have a ticket to the theatre.
+Мы купили билеты на {концерт|концерт}. = We bought tickets for the concert.
+Сколько стоит билет на {поезд|поезд}? = How much is a train ticket?
+Он купил билет на {самолёт|самолёт}. = He bought a plane ticket.
+У вас есть билеты в {Москву|Москва}? = Do you have tickets to Moscow?
+Я хочу купить билет на {игру|игра}. = I want to buy a ticket for the game.
+Вот ваш билет на {теплоход|теплоход}. = Here is your ticket for the ship.
+У нас билеты на {последний|последний|последняя, последнее, последние} поезд. = We have tickets for the last train.
+Она купила билет в {бассейн|бассейн}. = She bought a ticket to the pool.
+Дайте, пожалуйста, два билета на {автобус|автобус}. = Two bus tickets, please.
+
+# place13 | On the beach, at the lake | For place, {в} and {на} take the prepositional: {на пляже}, {на озере}, {в бассейне}, {на лодке}.
+Мы отдыхаем на {пляже|пляж}. = We are relaxing on the beach.
+Они были на {озере|озеро} всё воскресенье. = They were at the lake all Sunday.
+Летом мы живём на {море|море}. = In summer we live by the sea.
+Дети плавают в {бассейне|бассейн}. = The children are swimming in the pool.
+Рыба живёт в {океане|океан}. = Fish live in the ocean.
+Рыбаки плывут на {лодке|лодка} к острову. = The fishermen are heading for the island by boat.
+Туристы отдыхают на {теплоходе|теплоход}. = The tourists are relaxing on the ship.
+Он едет на {велосипеде|велосипед}. = He is riding a bicycle.
+В {воде|вода} холодно. = It is cold in the water.
+Мы сидим на {месте|место}. = We are sitting in our seats.
+На {острове|остров} нет магазина. = There is no store on the island.
+В {чае|чай} нет сахара. = There is no sugar in the tea.
+Я думаю об {отдыхе|отдых}. = I am thinking about my holiday.
+Мы говорили об {игре|игра}. = We talked about the game.

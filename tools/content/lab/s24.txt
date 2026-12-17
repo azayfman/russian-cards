@@ -64,7 +64,7 @@
 Автобус остановился {перед} школой. = The bus stopped in front of the school.
 Солнце уже {за} горой. = The sun is already behind the mountain.
 Диван стоит {между} шкафом и окном. = The sofa stands between the wardrobe and the window.
-Птицы летают {над} озером. = Birds are flying over the lake.
+Вертолёт летит {над} лесом. = A helicopter is flying over the forest.
 Кошка сидит {под} машиной. = The cat is sitting under the car.
 Мы встретились {перед} входом в музей. = We met in front of the entrance to the museum.
 Гараж находится {за} домом, со стороны двора. = The garage is behind the house, on the yard side.

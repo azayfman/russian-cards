@@ -319,7 +319,7 @@
 Солдаты едут на {грузовике|грузовик}. = The soldiers are riding in a truck.
 Курсанты едут на полигон на {грузовике|грузовик}. = The cadets are riding to the training ground in a truck.
 Мой отец тоже служил в этом {полку|полк|полк, полка, полке'}. = My father also served in this regiment.
-Корабль стоит в {порту|порт|порт, порта, порте}. = The ship is in port.
+Наш корабль уже неделю стоит в {порту|порт|порт, порта, порте}. = Our ship has been in port for a week.
 Учения были в {лесу|лес|лес, леса, лесе}. = The exercises were in the forest.
 Мы говорили о {службе|служба}. = We talked about the service.
 Он рассказал об этом {полке'|полк|полк, полка, полку}. = He told us about this regiment.

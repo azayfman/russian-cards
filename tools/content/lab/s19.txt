@@ -469,7 +469,7 @@
 
 # motion.pres | Еду, лечу, плыву, иду | {Ехать}: {еду}, {едешь}, {едут}. {Лететь}: {лечу}, {летишь}, {летят}. {Плыть}: {плыву}, {плывёшь}, {плывут}. {Идти}: {иду}, {идёшь}, {идут}.
 Я {еду|ехать} в отпуск на машине. = I am driving to my vacation.
-Ты {едешь|ехать} на вокзал? = Are you going to the station?
+Ты {едешь|ехать} в отпуск на поезде? = Are you going on vacation by train?
 Она {едет|ехать} в командировку на поезде. = She is going on a business trip by train.
 Мы {едем|ехать} на юг. = We are heading south.
 Вы {едете|ехать} в Москву или из Москвы? = Are you going to Moscow or from Moscow?

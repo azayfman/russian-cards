@@ -1,0 +1,230 @@
+# idti | Иду, идёшь, идут | {Идти}: {иду}, {идёшь}, {идёт}, {идём}, {идёте}, {идут}.
+Я {иду|идти} в школу. = I am going to school.
+Куда ты {идёшь|идти} так рано? = Where are you going so early?
+Он {идёт|идти} на работу. = He is going to work.
+Мы {идём|идти} домой. = We are going home.
+Вы {идёте|идти} в библиотеку? = Are you going to the library?
+Они {идут|идти} на экзамен. = They are going to the exam.
+Я {иду|идти} на встречу. = I am going to a meeting.
+Ты {идёшь|идти} на урок? = Are you going to class?
+Преподаватель {идёт|идти} в класс. = The teacher is going to the classroom.
+Мы {идём|идти} в кино. = We are going to the cinema.
+Почему вы {идёте|идти} так медленно? = Why are you walking so slowly?
+Студенты {идут|идти} в институт. = The students are going to the institute.
+Кто {идёт|идти}? = Who goes there?
+Дождь {идёт|идти} весь день. = It has been raining all day.
+
+# kuda.gde | Going there, or being there | Where you are going: {в} or {на} + accusative ({в школу}, {на работу}). Where you are: {в} or {на} + prepositional ({в школе}, {на работе}).
+Утром я иду в {школу|школа} пешком. = In the morning I walk to school.
+Я сейчас в {школе|школа}. = I am at school now.
+В восемь часов отец идёт на {работу|работа}. = At eight o'clock Father goes to work.
+Он сейчас на {работе|работа}. = He is at work now.
+Мы идём в {библиотеку|библиотека}. = We are going to the library.
+Мы читаем в {библиотеке|библиотека}. = We are reading in the library.
+Они идут в {магазин|магазин}. = They are going to the store.
+Они сейчас в {магазине|магазин}. = They are in the store now.
+Студенты идут на {экзамен|экзамен}. = The students are going to the exam.
+Студенты сейчас на {экзамене|экзамен}. = The students are at the exam now.
+Мама идёт в {аптеку|аптека}. = Mum is going to the pharmacy.
+Мама работает в {аптеке|аптека}. = Mum works in a pharmacy.
+Сейчас я иду на важную {встречу|встреча}. = I am on my way to an important meeting.
+Командир сейчас на {встрече|встреча}. = The commander is in a meeting now.
+Дети идут в {класс|класс}. = The children are going to the classroom.
+Ученики уже сидят в {классе|класс}. = The pupils are already sitting in the classroom.
+Мы идём на {почту|почта}. = We are going to the post office.
+Она работает на {почте|почта}. = She works at the post office.
+Он идёт в {институт|институт}. = He is going to the institute.
+Мой старший брат учится в {институте|институт}. = My older brother studies at an institute.
+Солдаты идут в {казарму|казарма}. = The soldiers are going to the barracks.
+Все курсанты живут в {казарме|казарма}. = All the cadets live in the barracks.
+Туристы идут в {театр|театр}. = The tourists are going to the theatre.
+Вчера мы были в {театре|театр}. = Yesterday we were at the theatre.
+Врач идёт в {больницу|больница}. = The doctor is going to the hospital.
+Врач работает в {больнице|больница}. = The doctor works at the hospital.
+Мы идём на {улицу|улица}. = We are going outside.
+Летом дети весь день играют на {улице|улица}. = In summer the children play outside all day.
+Я иду в {комнату|комната}. = I am going into the room.
+Она сейчас в {комнате|комната}. = She is in the room now.
+Они идут в {кино|кино|кине, кина, кину}. = They are going to the cinema.
+Офицеры идут в {штаб|штаб}. = The officers are going to headquarters.
+Офицеры сейчас в {штабе|штаб}. = The officers are at headquarters now.
+Она идёт на {урок|урок}. = She is going to the lesson.
+Все курсанты на {уроке|урок}. = All the cadets are in class.
+
+# doma | Дома or домой | {Дома} is «at home». {Домой} is «(to) home», with a verb of motion. | дома, домой, дом
+Вечером я всегда {дома}. = In the evening I am always at home.
+После урока мы идём {домой}. = After the lesson we go home.
+Сегодня он работает {дома}. = Today he is working at home.
+Пора идти {домой}. = It is time to go home.
+Мама {дома}? = Is Mum at home?
+Я хочу {домой}. = I want to go home.
+Мы делаем домашнюю работу {дома}. = We do our homework at home.
+Когда ты идёшь {домой}? = When are you going home?
+{Дома} мы говорим по-английски. = At home we speak English.
+Он написал письмо {домой}. = He wrote a letter home.
+В субботу мы были {дома}. = On Saturday we were at home.
+Уже поздно, иди {домой}. = It is late already, go home.
+
+# zdes | Здесь or сюда, там or туда | {Здесь}, {там} say where something is. {Сюда}, {туда} say where it is going. | здесь, сюда, там, туда
+Я живу {здесь}. = I live here.
+Антон, иди {сюда}, пожалуйста! = Anton, come here, please!
+Он работает {там}. = He works there.
+Мы идём {туда}. = We are going there.
+{Здесь} нельзя разговаривать громко. = You may not talk loudly here.
+Посмотрите {сюда}. = Look this way.
+Кто {там}? = Who is there?
+Почему ты идёшь {туда}? = Why are you going there?
+{Здесь} можно задать вопрос? = May one ask a question here?
+Идите {сюда}, пожалуйста. = Come here, please.
+{Там} трудный экзамен. = There is a difficult exam there.
+Не ходи {туда}: там экзамен. = Don't go there: there is an exam on.
+Мы {здесь} в первый раз. = We are here for the first time.
+Мой брат тоже идёт {туда}. = My brother is going there too.
+
+# gde.kuda | Где or куда | {Где} asks about place, {куда} about direction. | где, куда, как
+{Где} вы живёте? = Where do you live?
+{Куда} вы идёте? = Where are you going?
+{Где} находится институт? = Where is the institute?
+{Куда} идёт этот автобус? = Where does this bus go?
+{Где} ты был вчера? = Where were you yesterday?
+{Куда} ты идёшь после урока? = Where are you going after the lesson?
+{Где} работает твой отец? = Where does your father work?
+{Куда} они идут так быстро? = Where are they going so fast?
+{Где} можно курить? = Where may one smoke?
+{Куда} идут эти студенты? = Where are these students going?
+Я не знаю, {где} он работает. = I don't know where he works.
+Я не знаю, {куда} он идёт. = I don't know where he is going.
+{Где} будет экзамен? = Where will the exam be?
+{Куда} мы идём сегодня вечером? = Where are we going this evening?
+
+# adv | Быстро or быстрый | An adverb in {-о} describes how something is done: {он быстро читает}. An adjective describes a noun and agrees with it: {быстрый ответ}.
+Он {быстро|быстрый|быстрый, быстрая, быстрое} читает по-русски. = He reads Russian quickly.
+Это {быстрый|быстрый|быстро, быстрая, быстрое} ответ. = That is a quick answer.
+Она {хорошо|хороший|хороший, хорошая, хорошее} говорит по-испански. = She speaks Spanish well.
+У нас {хороший|хороший|хорошо, хорошая, хорошее} преподаватель. = We have a good teacher.
+Этот экзамен очень {трудный|трудный|трудно, трудная, трудное}. = This exam is very difficult.
+Мне {трудно|трудный|трудный, трудная, трудное} говорить по-русски. = It is hard for me to speak Russian.
+Это {лёгкий|лёгкий|легко, лёгкая, лёгкое} вопрос. = That is an easy question.
+Он {легко|лёгкий|лёгкий, лёгкая, лёгкое} отвечает на вопросы. = He answers questions easily.
+Говорите, пожалуйста, {медленно|медленный|медленный, медленная, медленное}. = Speak slowly, please.
+Это очень {интересный|интересный|интересно, интересная, интересное} разговор. = This is a very interesting conversation.
+Он рассказывает очень {интересно|интересный|интересный, интересная, интересное}. = He tells it very interestingly.
+Я {плохо|плохой|плохой, плохая, плохое} понимаю по-французски. = I understand French poorly.
+Это {плохой|плохой|плохо, плохая, плохое} ответ. = That is a bad answer.
+У нас была {интересная|интересный|интересно, интересный, интересное} встреча. = We had an interesting meeting.
+Она {быстро|быстрый|быстрый, быстрая, быстрые} пишет. = She writes fast.
+Это {трудная|трудный|трудно, трудный, трудное} домашняя работа. = This is hard homework.
+Он {медленно|медленный|медленный, медленная, медленное} идёт домой. = He is walking home slowly.
+Вопрос был {лёгкий|лёгкий|легко, лёгкая, лёгкое}, а ответ трудный. = The question was easy, but the answer was hard.
+Вы {хорошо|хороший|хороший, хорошая, хорошие} слушаете? = Are you listening well?
+Мы изучаем {трудный|трудный|трудно, трудная, трудное} язык. = We are studying a difficult language.
+
+# mozhno | Можно or нельзя | {Можно}: it is allowed or possible. {Нельзя}: it is forbidden or impossible. | можно, нельзя, надо
+Здесь {нельзя} курить: это больница. = You may not smoke here: this is a hospital.
+{Можно} задать вопрос? — Да, пожалуйста. = May I ask a question? — Yes, please.
+На экзамене {нельзя} разговаривать. = You may not talk during the exam.
+{Можно} войти? — Да, входи'те. = May I come in? — Yes, come in.
+В библиотеке {нельзя} говорить громко. = You may not speak loudly in the library.
+На уроке {можно} спрашивать, если ты не понимаешь. = In class you may ask if you don't understand.
+Здесь {нельзя} ходить: это опасно. = You must not walk here: it is dangerous.
+{Можно} посмотреть вашу книгу? — Конечно. = May I look at your book? — Of course.
+На уроке русского языка {нельзя} говорить по-английски. = In the Russian lesson you may not speak English.
+Сейчас перерыв, {можно} отдыхать. = It is break time now; you may rest.
+В классе {нельзя} есть. = You may not eat in the classroom.
+{Можно} я отвечу на этот вопрос? = May I answer this question?
+Детям {нельзя} курить. = Children must not smoke.
+Здесь {можно} говорить по-русски: все понимают. = You can speak Russian here: everyone understands.
+Туда {нельзя}: там идёт экзамен. = You can't go in there: an exam is in progress.
+{Можно} мне идти домой? = May I go home?
+
+# nat | A Russian man, a Russian woman, Russians | Nationality words have a masculine, a feminine and a plural form: {американец}, {американка}, {американцы}; {русский}, {русская}, {русские}.
+Джон — {американец|американец|американка, американцы, американский}. = John is an American.
+Мэри — {американка|американец|американец, американцы, американская}. = Mary is an American.
+Джон и Мэри — {американцы|американец|американец, американка, американские}. = John and Mary are Americans.
+Иван — {русский|русский|русская, русские, по-русски}. = Ivan is Russian.
+Анна — {русская|русский|русский, русские, по-русски}. = Anna is Russian.
+Иван и Анна — {русские|русский|русский, русская, по-русски}. = Ivan and Anna are Russians.
+Ганс — {немец|немец|немка, немцы, немецкий}. = Hans is a German.
+Грета — {немка|немец|немец, немцы, немецкая}. = Greta is a German.
+Наши соседи — {немцы|немец|немец, немка, немецкие}. = Our neighbours are Germans.
+Пьер — {француз|француз|француженка, французы, французский}. = Pierre is a Frenchman.
+Мари — {француженка|француз|француз, французы, французская}. = Marie is a Frenchwoman.
+Эти студенты — {французы|француз|француз, француженка, французские}. = These students are French.
+Хосе — {испанец|испанец|испанка, испанцы, испанский}. = José is a Spaniard.
+Кармен — {испанка|испанец|испанец, испанцы, испанская}. = Carmen is a Spaniard.
+Его родители — {испанцы|испанец|испанец, испанка, испанские}. = His parents are Spaniards.
+Мистер Смит — {англичанин|англичанин|англичанка, англичане, английский}. = Mr Smith is an Englishman.
+Его жена — {англичанка|англичанин|англичанин, англичане, английская}. = His wife is an Englishwoman.
+Эти туристы — {англичане|англичанин|англичанин, англичанка, английские}. = These tourists are English.
+Мой друг — {россиянин|россиянин|россиянка, россияне, российский}. = My friend is a Russian citizen.
+Моя подруга — {россиянка|россиянин|россиянин, россияне, российская}. = My friend is a Russian citizen.
+Мы все — {россияне|россиянин|россиянин, россиянка, российские}. = We are all citizens of Russia.
+
+# conj9 | Отвечаю, слушаю, спрашиваю, курю | {Отвечать}, {слушать}, {спрашивать} go like {читать}: {-ю}, {-ешь}, {-ют}. {Курить}: {курю}, {куришь}, {курят}.
+Я {отвечаю|отвечать} на вопрос. = I am answering the question.
+Ты {отвечаешь|отвечать} очень быстро. = You answer very quickly.
+Студент {отвечает|отвечать} по-русски. = The student answers in Russian.
+Мы {отвечаем|отвечать} на вопросы преподавателя. = We answer the teacher's questions.
+Почему вы не {отвечаете|отвечать}? = Why don't you answer?
+Они {отвечают|отвечать} хорошо. = They answer well.
+Я {слушаю|слушать} радио. = I am listening to the radio.
+Ты {слушаешь|слушать} меня? = Are you listening to me?
+Она {слушает|слушать} музыку. = She is listening to music.
+Мы {слушаем|слушать} разговор. = We are listening to the conversation.
+Вы {слушаете|слушать} новости? = Do you listen to the news?
+Курсанты {слушают|слушать} преподавателя. = The cadets are listening to the teacher.
+Я {спрашиваю|спрашивать}, а вы отвечаете. = I ask, and you answer.
+Почему ты {спрашиваешь|спрашивать}? = Why do you ask?
+Он {спрашивает|спрашивать}, где экзамен. = He is asking where the exam is.
+Мы {спрашиваем|спрашивать}, куда идти. = We are asking where to go.
+Студенты {спрашивают|спрашивать} много. = The students ask a lot of questions.
+Я не {курю|курить}. = I don't smoke.
+Ты {куришь|курить}? = Do you smoke?
+Он {курит|курить} очень много. = He smokes a great deal.
+Мы не {курим|курить} дома. = We don't smoke at home.
+Вы {курите|курить}? = Do you smoke?
+Они {курят|курить} на улице. = They smoke outside.
+
+# pochemu | Почему, потому что, поэтому | {Почему} asks «why?». {Потому что} gives the reason. {Поэтому} gives the result. | почему, потому что, поэтому
+{Почему} ты идёшь домой? = Why are you going home?
+Я иду домой, {потому что} уже поздно. = I am going home because it is already late.
+Уже поздно, {поэтому} я иду домой. = It is already late, so I am going home.
+{Почему} студенты не слушают? = Why aren't the students listening?
+Я не отвечаю, {потому что} не понимаю вопрос. = I am not answering because I don't understand the question.
+Я не понимаю вопрос, {поэтому} не отвечаю. = I don't understand the question, so I am not answering.
+{Почему} он говорит так медленно? = Why does he speak so slowly?
+Он говорит медленно, {потому что} он иностранец. = He speaks slowly because he is a foreigner.
+Экзамен трудный, {поэтому} мы много читаем. = The exam is difficult, so we are reading a lot.
+{Почему} здесь нельзя курить? = Why is smoking not allowed here?
+Здесь нельзя курить, {потому что} это школа. = Smoking is not allowed here because it is a school.
+Он американец, {поэтому} хорошо говорит по-английски. = He is an American, so he speaks English well.
+Мы изучаем русский язык, {потому что} это интересно. = We are studying Russian because it is interesting.
+Вопрос был лёгкий, {поэтому} я ответил быстро. = The question was easy, so I answered quickly.
+
+# skolko | Много, мало, немного | {Много} a lot, {мало} too little, {немного} a little, a bit. | много, мало, немного
+Он {много} читает: три книги в неделю. = He reads a lot: three books a week.
+Я {немного} говорю по-русски: только простые слова. = I speak a little Russian: only simple words.
+Ты {мало} спишь: только пять часов! = You sleep too little: only five hours!
+Она {много} работает и очень устаёт. = She works a lot and gets very tired.
+Мы {немного} понимаем по-немецки, но не всё. = We understand a little German, but not everything.
+Он {мало} говорит, но много слушает. = He says little but listens a lot.
+Студенты {много} спрашивают: им всё интересно. = The students ask a lot: everything interests them.
+Я {немного} устал, но могу работать. = I am a little tired, but I can work.
+Это трудно, потому что мы {мало} читаем по-русски. = It is hard because we read too little in Russian.
+Он курит {много}: пачку в день. = He smokes a lot: a pack a day.
+
+# acc9 | Answer the question, listen to the music | {Отвечать на} + accusative ({на вопрос}); {слушать} + accusative ({слушать музыку}).
+Студент отвечает на {вопрос|вопрос}. = The student is answering the question.
+Я слушаю {музыку|музыка}. = I am listening to music.
+Мы отвечаем на {письмо|письмо}. = We are answering the letter.
+Она слушает {радио|радио|радиу, радием, радии}. = She is listening to the radio.
+Курсанты слушают {лекцию|лекция}. = The cadets are listening to a lecture.
+Он отвечает на {записку|записка}. = He is answering the note.
+Мы слушаем {песню|песня}. = We are listening to a song.
+Я делаю домашнюю {работу|работа}. = I am doing my homework.
+Он читает {газету|газета}. = He is reading a newspaper.
+Мы слушаем {новости|новость|новость, новостей, новостях}. = We are listening to the news.
+Она пишет {статью|статья}. = She is writing an article.
+Я не понимаю {вопрос|вопрос}. = I don't understand the question.
+Мы видим {школу|школа}. = We can see the school.
+Он изучает {физику|физика}. = He is studying physics.
