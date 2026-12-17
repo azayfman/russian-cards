@@ -1,0 +1,148 @@
+// Screens: Study (home), Course, and the sheets that hang off them (deck, lesson, themes, custom study).
+import { $, $$, esc, ic, ruH, clamp, dkey, fmtN, fmtSec, plural, pct, plain } from './util.js';
+import { ST, S, META, save, setS, logDay } from './store.js';
+import { D, CARDS, byL, byLx, deckCards, LESSONS, lessonName, lessonRu, lessonLabel, lessonShort, REV, customDecks, isCustom, THEM0, CUSTOM0, lessonCards, hasVocab, loadGrammar, verbHome } from './data.js';
+import { reviewQueue, counts, stat, STATUS, customQueue } from './srs.js';
+import { streak, rankOf, RANKS, insignia, todayQuests } from './game.js';
+import { MODE_INFO, SES } from './session.js';
+import { DRILLS } from './drills.js';
+import { sheet, sheetUpdate, closeSheet, toast, tog, seg, act, sheetHead, applyTheme, applySettings, currentTheme } from './ui.js';
+import { THEMES, THEME_GROUPS, available, themeById } from './themes.js';
+import { sfx, hap } from './audio.js';
+
+export let TAB = 'home';
+export const setTab = v => { TAB = v; };
+const seg3 = (o, t) => `<div class="seg3"><i class="m" style="width:${o.mature / t * 100}%"></i><i class="y" style="width:${o.young / t * 100}%"></i><i class="l" style="width:${o.learning / t * 100}%"></i></div>`;
+export function rangeText(L) {
+  const th = L.filter(n => n >= THEM0 && !isCustom(n)).sort((a, b) => a - b); L = L.filter(n => n > 0 && n < THEM0).sort((a, b) => a - b); const r = [];
+  if (L.length) { let s = L[0], p = L[0]; for (const n of L.slice(1).concat([null])) { if (n === p + 1) { p = n; continue; } r.push(s === p ? '' + s : s + '–' + p); s = p = n; } }
+  let out = r.length ? (L.length === 1 ? 'Lesson ' : 'Lessons ') + r.join(', ') : ''; if (th.length) out += (out ? ' · ' : '') + 'Thematic ' + th.map(n => n - 100).join(', '); return out;
+}
+const typeText = () => [S.types.v && 'Vocabulary', S.types.c && 'Verb tables', S.types.f && 'Verb forms'].filter(Boolean).join(' · ') || 'No card types';
+let WOD = { id: null, open: false };
+export const wodState = () => WOD;
+
+// ---------------------------------------------------------------- Study
+export function renderHome() {
+  const el = $('#v-home'), L = logDay(), st = streak(), rk = rankOf(META.xp), R = RANKS[rk], nx = RANKS[rk + 1], q = reviewQueue(), due = q.learn.length + q.rev.length, nw = q.nw.length, tot = due + nw, deck = deckCards(), C = 2 * Math.PI * 42, h = new Date().getHours();
+  const hello = h >= 4 && h < 12 ? 'До́брое у́тро!' : h >= 12 && h < 17 ? 'До́брый день!' : h >= 17 && h < 23 ? 'До́брый ве́чер!' : 'До́брой но́чи!';
+  let hd, sub, cta;
+  if (!S.lessons.length || !(S.types.v || S.types.c || S.types.f)) { hd = 'Pick your lessons'; sub = 'Choose what goes in your deck to begin.'; cta = `<button class="btn w" data-act="deck">Choose lessons</button>`; }
+  else if (tot) { hd = tot + ' card' + (tot > 1 ? 's' : '') + ' ready'; sub = S.srs ? `${due} to review · ${nw} new` : `${tot} still to learn in this deck`; cta = `<button class="btn w" data-act="start" data-m="review">${ic('play', 'fill')}${S.srs ? 'Start review' : 'Study now'}</button>`; }
+  else { hd = 'All caught up'; sub = S.srs ? (q.newAll ? 'Reviews are done. More new cards unlock tomorrow.' : 'Nothing is due right now.') : 'You know every card in this deck.'; cta = (S.srs && q.newAll ? `<button class="btn w" data-act="moreNew">Learn 10 more</button>` : '') + `<button class="btn ${S.srs && q.newAll ? 'g' : 'w'}" data-act="start" data-m="cards">Practice anyway</button>`; }
+  const vs = (byL[S.lessons.includes(S.cur) ? S.cur : S.lessons[0]] || byL[S.cur] || []); let wod = null;
+  if (vs.length) { const k = dkey(); let x = 0; for (const ch of k) x = (x * 31 + ch.charCodeAt(0)) >>> 0; wod = vs[x % vs.length]; if (WOD.id !== wod.id) WOD = { id: wod.id, open: false }; }
+  const rows = S.lessons.slice().sort((a, b) => a - b).slice(0, 8).map(n => { const cs = lessonCards(n); if (!cs.length) return ''; const o = counts(cs); return `<div class="lprow"><b>${lessonLabel(n)}</b><div>${esc(lessonName(n))}${seg3(o, cs.length)}</div><small>${o.mature + o.young}/${cs.length}</small></div>`; }).join('');
+  const quests = S.quests ? todayQuests() : [];
+  const th = currentTheme();
+  el.innerHTML = `<div class="top"><h1 class="ru">Русский<small class="ru">${ruH(hello)}</small></h1><button class="ibtn" data-act="themes" aria-label="Themes">${ic('palette')}</button><button class="pill fire${L.n ? '' : ' off'}" data-act="tab" data-v="stats" aria-label="${st}-day streak">${ic('flame', 'fill')}${st}</button></div>
+  <section class="hero"><div class="hgrid"><div><h2>${hd}</h2><p class="sub">${sub}</p></div><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="hring" cx="50" cy="50" r="42" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b><span>${L.n}<small>of ${S.goal} today</small></span></b></div></div><div class="cta">${cta}</div></section>
+  ${S.xp ? `<button class="panel xp" data-act="tab" data-v="stats" style="margin-top:12px"><span class="chev">${insignia(rk)}</span><div style="flex:1;min-width:0"><div class="rk ru">${ruH(R[0])}<small>${R[1]} · ${fmtN(META.xp)} XP${nx ? ' · ' + fmtN(nx[2] - META.xp) + ' to ' + nx[1].toLowerCase() : ''}</small></div><div class="bar" style="margin-top:7px"><i style="width:${nx ? clamp((META.xp - R[2]) / (nx[2] - R[2]) * 100, 2, 100) : 100}%"></i></div></div></button>` : ''}
+  ${quests.length && S.homeQuests ? `<h2 class="sec"><span>Today’s orders</span><span style="flex:none;text-transform:none;letter-spacing:0;font-weight:600">${quests.filter(x => x.done).length} of 3</span></h2><div class="panel">${quests.map(x => `<div class="quest${x.done ? ' done' : ''}"><i>${ic(x.done ? 'check' : x.icon)}</i><div><b>${esc(x.label)}</b><div class="bar"><i style="width:${x.prog / x.goal * 100}%"></i></div></div><em>${x.done ? '+30 XP' : x.prog + '/' + x.goal}</em></div>`).join('')}</div>` : ''}
+  <h2 class="sec"><span>Your deck</span><button data-act="deck">Change</button></h2>
+  <button class="panel deckrow" data-act="deck"><div><b>${S.lessons.length ? (rangeText(S.lessons) || '') + (S.lessons.some(isCustom) ? (rangeText(S.lessons) ? ' + ' : '') + 'My cards' : '') : 'No lessons chosen'}</b><small>${typeText()} · ${deck.length} cards${S.extras ? ' · with “come across” words' : ''}${S.status !== 'all' ? ' · ' + STATUS.find(x => x[0] === S.status)[1].toLowerCase() + ' only' : ''}</small></div>${ic('sliders')}</button>
+  ${S.homeModes ? `<h2 class="sec"><span>Practice</span><button data-act="custom">Custom study</button></h2><div class="modes">${MODE_INFO.map(m => { let d = m[2]; if (m[0] === 'match' && META.best['m' + S.matchPairs] != null) d = 'Best ' + fmtSec(META.best['m' + S.matchPairs]); if (m[0] === 'blitz' && META.best['b' + S.blitzSec]) d = 'High score ' + META.best['b' + S.blitzSec]; return `<button class="mode" data-act="start" data-m="${m[0]}"><i>${ic(m[3])}</i><b>${m[1]}</b><small>${d}</small></button>`; }).join('')}</div>` : ''}
+  ${S.homeTrainers ? `<h2 class="sec"><span>Trainers</span></h2><div class="modes three">${DRILLS.map(m => `<button class="mode" data-act="start" data-m="${m[0]}"><i>${ic(m[3])}</i><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div>` : ''}
+  ${wod && S.homeWod ? `<h2 class="sec"><span>Word of the day</span></h2><button class="panel wod" data-act="wod"><div><div class="w ru">${ruH(wod.ru)}</div><div class="m">${WOD.open ? esc(wod.en) : 'Tap to see what it means'}</div></div><span class="ibtn ghost">${ic('speaker')}</span></button>` : ''}
+  ${rows && S.homeProg ? `<h2 class="sec"><span>Lesson progress</span><button data-act="tab" data-v="course">Course</button></h2><div class="panel lp">${rows}</div>` : ''}
+  <button class="chip" data-act="gaze" style="display:flex;margin:22px auto 0;opacity:.9">${ic('eye')}${esc(th.name)} · ${esc(th.artist)}${th.year ? ', ' + th.year : ''}</button>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#hring'); if (r) r.style.strokeDashoffset = C * (1 - clamp(L.n / S.goal, 0, 1)); }));
+}
+
+// ---------------------------------------------------------------- Course
+function orb(n, o, t) { const C = 2 * Math.PI * 23, m = t ? o.mature / t : 0, y = t ? (o.mature + o.young + o.learning) / t : 0; return `<span class="orb"><svg viewBox="0 0 54 54"><circle class="bg" cx="27" cy="27" r="23"/><circle class="fg2" cx="27" cy="27" r="23" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - y)}"/><circle class="fg" cx="27" cy="27" r="23" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - m)}"/></svg><b>${lessonLabel(n)}</b></span>`; }
+export function renderCourse() {
+  const el = $('#v-course'); let html = `<div class="top"><h1 class="ru">Course<small>Lesson ${lessonLabel(S.cur)} is your current lesson</small></h1><button class="ibtn" data-act="grammarIndex" aria-label="Grammar reference">${ic('book')}</button></div>`;
+  for (const [name, ls] of D.mods) {
+    const real = ls.filter(n => hasVocab(n)); let all = [], done = 0; for (const n of real) { const cs = byL[n]; all = all.concat(cs); } const o = counts(all);
+    html += `<div class="modhead"><h2>${name}</h2><small>${all.length ? pct(o.mature + o.young, all.length) + '% learned · ' + all.length + ' words' : ''}</small></div><div class="path">`;
+    for (const n of ls) {
+      const rv = REV(n);
+      if (rv) { html += `<button class="lnode rev" data-act="lessonHub" data-n="${n}"><span class="orb"><b>${ic('repeat')}</b></span><div><h3>Lesson ${n} · Review of ${rv[0]}–${rv[rv.length - 1]}</h3><p>Cram lessons ${rv.join(', ')} together and take a combined test</p></div>${ic('next')}</button>`; continue; }
+      const cs = byL[n] || [], c = counts(cs), T = META.lessonTests[n], vn = (D.vl[n] || []).length, xn = (byLx[n] || []).length;
+      html += `<button class="lnode${n === S.cur ? ' now' : ''}" data-act="lessonHub" data-n="${n}">${orb(n, c, cs.length)}<div><h3>${esc(lessonName(n))}${n === S.cur ? '<span class="badge">now</span>' : ''}</h3><p class="ru">${ruH(lessonRu(n))}</p><p>${cs.length} words${vn ? ' · ' + vn + ' verbs' : ''}${T ? ' · test ' + T.best + '%' : ''}</p></div>${T && T.best >= 90 ? `<span class="crown">${ic('crown')}</span>` : ic('next')}</button>`;
+    }
+    html += '</div>';
+  }
+  const own = customDecks().filter(d => (byL[d.id] || []).length);
+  if (own.length) html += `<div class="modhead"><h2>Your own decks</h2></div><div class="path">${own.map(d => { const cs = byL[d.id], c = counts(cs); return `<button class="lnode" data-act="lessonHub" data-n="${d.id}">${orb(d.id, c, cs.length)}<div><h3>${esc(d.name)}</h3><p>${cs.length} cards</p></div>${ic('next')}</button>`; }).join('')}</div>`;
+  el.innerHTML = html;
+  if (!renderCourse.scrolled) { renderCourse.scrolled = true; requestAnimationFrame(() => { const n = $('.lnode.now', el); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + scrollY - innerHeight * .3 }); }); }
+}
+export function lessonHub(n) {
+  const rv = REV(n), ls = rv || [n], cs = deckCards({ lessons: ls, types: { v: true }, extras: false }), o = counts(cs), xs = ls.flatMap(k => byLx[k] || []), verbs = ls.flatMap(k => D.vl[k] || []), T = META.lessonTests[n], inDeck = ls.every(k => S.lessons.includes(k));
+  const list = (arr, lim = 400) => arr.slice(0, lim).map(c => `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot ${stat(c.id)}"></i><span><b class="ru">${ruH(c.ru)}</b><small>${esc(c.en)}</small></span><span class="tg">${ST.cards[c.id]?.st ? ic('star') : ''}</span></button>`).join('');
+  loadGrammar().then(G => { const g = G.lessons && G.lessons[n]; const b = $('#lh-gram'); if (b && g) { b.hidden = false; b.querySelector('small').textContent = g.title || 'Notes and examples for this lesson'; } });
+  sheet(`${sheetHead(isCustom(n) ? esc(lessonName(n)) : rv ? 'Lesson ' + n + ' · Review' : (n >= THEM0 ? 'Thematic unit ' + (n - 100) : 'Lesson ' + n), '')}
+  <div class="lhero"><h2>${rv ? 'Review of ' + rv[0] + '–' + rv[rv.length - 1] : esc(lessonName(n))}</h2>${lessonRu(n) && !rv ? `<div class="rut ru">${ruH(lessonRu(n))}</div>` : ''}
+   <div style="margin-top:12px">${seg3(o, Math.max(1, cs.length))}</div><div class="legend"><span><i style="background:var(--good)"></i>${o.mature} mastered</span><span><i style="background:var(--young)"></i>${o.young} young</span><span><i style="background:var(--learn)"></i>${o.learning} learning</span><span>${o.new} new</span>${T ? `<span>test best ${T.best}%</span>` : ''}</div>
+   <div class="cta" style="margin-top:14px"><button class="btn p" data-act="lStudy" data-n="${n}">${ic('play', 'fill')}Study</button><button class="btn s" data-act="lTest" data-n="${n}">${ic('clip')}Class test</button></div></div>
+  <div class="steps"><div class="grp">
+   <button class="row" data-act="lMode" data-n="${n}" data-m="cards"><i class="lead">${ic('cards')}</i><span>Flashcards<small>Go through ${cs.length} words in book order</small></span>${ic('next')}</button>
+   <button class="row" data-act="lMode" data-n="${n}" data-m="learn"><i class="lead">${ic('list')}</i><span>Learn<small>Multiple choice on this lesson only</small></span>${ic('next')}</button>
+   <button class="row" data-act="lMode" data-n="${n}" data-m="write"><i class="lead">${ic('pencil')}</i><span>Write<small>Type the Russian, spelling counts</small></span>${ic('next')}</button>
+   <button class="row" data-act="lMode" data-n="${n}" data-m="listen"><i class="lead">${ic('ear')}</i><span>Listen<small>Hear each word and recognise it</small></span>${ic('next')}</button>
+   <button class="row" data-act="lMode" data-n="${n}" data-m="match"><i class="lead">${ic('grid')}</i><span>Match<small>Pair them against the clock</small></span>${ic('next')}</button>
+   ${verbs.length ? `<button class="row" data-act="lMode" data-n="${n}" data-m="verbs"><i class="lead">${ic('swap')}</i><span>Conjugate<small>${verbs.length} verbs of this lesson</small></span>${ic('next')}</button>` : ''}
+   <button class="row" id="lh-gram" hidden data-act="grammar" data-n="${n}"><i class="lead">${ic('book')}</i><span>Grammar<small></small></span>${ic('next')}</button>
+  </div></div>
+  ${isCustom(n) ? '' : `<div class="mod">This lesson and your deck</div><div class="grp"><button class="row${inDeck ? ' on' : ''}" data-act="lDeck" data-n="${n}"><span>In my deck<small>Its new words join your daily reviews</small></span><i class="sw"></i></button>${rv ? '' : `<button class="row${S.cur === n ? ' on' : ''}" data-act="lCur" data-n="${n}"><span>This is my current lesson</span><i class="sw"></i></button>`}</div>`}
+  <div class="mod"><span>Vocabulary · ${cs.length}</span></div><div class="grp">${list(cs)}</div>
+  ${xs.length ? `<div class="mod"><span>Words you came across · ${xs.length}</span></div><div class="grp">${tog('extras', 'Include these when I study', 'Off keeps your deck to the official list')}${list(xs)}</div>` : ''}
+  ${verbs.length ? `<div class="mod"><span>Verbs · ${verbs.length}</span></div><div class="grp">${verbs.map(v => { const c = CARDS['c:' + v]; return c ? `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot ${stat(c.id)}"></i><span><b class="ru">${ruH(c.vb.i)}</b><small>${esc(c.vb.en)} · ${c.vb.a === 'pf' ? 'perfective' : 'imperfective'}</small></span><span class="tg"></span></button>` : ''; }).join('')}</div>` : ''}`);
+}
+
+// ---------------------------------------------------------------- deck sheet
+function deckHtml() {
+  const n = deckCards().length;
+  const row = k => {
+    const rv = REV(k), on = rv ? rv.every(x => S.lessons.includes(x)) : S.lessons.includes(k);
+    if (rv) return `<button class="row${on ? ' on' : ''}" data-act="lesson" data-n="${k}" aria-pressed="${on}"><i class="lead">${ic('repeat')}</i><span>Review of ${rv[0]}–${rv[rv.length - 1]}<small>Turns on lessons ${rv.join(', ')}</small></span><i class="sw"></i></button>`;
+    const cs = byL[k] || [], o = counts(cs), vn = (D.vl[k] || []).length;
+    return `<button class="row${on ? ' on' : ''}" data-act="lesson" data-n="${k}" aria-pressed="${on}"><i class="lead" style="${k === S.cur ? 'outline:2px solid var(--warn);outline-offset:2px' : ''}"><b style="font:700 14px var(--fb);color:inherit">${lessonLabel(k)}</b></i><span>${esc(lessonName(k))}<small>${cs.length} words${vn ? ' · ' + vn + ' verbs' : ''} · ${cs.length ? Math.round((o.mature + o.young) / cs.length * 100) : 0}% learned</small></span><i class="sw"></i></button>`;
+  };
+  const own = customDecks().filter(d => (byL[d.id] || []).length);
+  return `${sheetHead('Your deck', 'Done')}<p class="note" style="margin:-6px 4px 10px">${n} cards chosen</p>
+  <div class="quick"><button class="chip" data-act="dq" data-q="now">Current (${lessonLabel(S.cur)})</button><button class="chip" data-act="dq" data-q="upto">1–${lessonLabel(S.cur)}</button><button class="chip" data-act="dq" data-q="all">Everything</button><button class="chip" data-act="dq" data-q="none">None</button></div>
+  ${own.length ? `<div class="mod">Your own</div><div class="grp">${own.map(d => row(d.id)).join('')}</div>` : ''}
+  ${D.mods.map(([nm, ls], mi) => { const real = ls.filter(k => !REV(k) && hasVocab(k)), all = real.every(k => S.lessons.includes(k)); return `<div class="mod"><span>${nm}</span><button data-act="dmod" data-i="${mi}">${all ? 'Clear' : 'Select all'}</button></div><div class="grp">${ls.filter(k => REV(k) || hasVocab(k)).map(row).join('')}</div>`; }).join('')}
+  <div class="mod">Card types</div><div class="grp">${[['v', 'Vocabulary', 'The official word list of each lesson'], ['c', 'Verb tables', 'One card per verb with every form'], ['f', 'Verb forms', 'One card per form, like «мы …» + verb']].map(t => `<button class="row${S.types[t[0]] ? ' on' : ''}" data-act="dtype" data-k="${t[0]}"><span>${t[1]}<small>${t[2]}</small></span><i class="sw"></i></button>`).join('')}</div>
+  <div class="mod">What counts as vocabulary</div><div class="grp">${tog('extras', 'Words you came across', 'The second list in each lesson (“In Lesson N you have come across…”). Off studies only the strict vocabulary')}${tog('subs', 'Sub-entries', 'Phrases indented under a headword, like «де́лать поку́пки»')}${tog('dedupe', 'Skip exact repeats', 'A word listed again in a later lesson with the same meaning appears once')}</div>
+  <div class="mod">Review</div><div class="grp">${tog('revAll', 'Keep reviewing other lessons', 'Cards you already know from lessons outside this deck still come up when they are due. New cards only come from this deck')}</div>
+  <div class="mod">Only include</div><div class="quick">${STATUS.map(s => `<button class="chip${S.status === s[0] ? ' on' : ''}" data-act="dstat" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>
+  <p class="note">The lesson with the gold ring is your current lesson. Change it from the Course screen as your class moves on.</p>`;
+}
+export function openDeck() { sheet(deckHtml(), () => { save(); refreshView(); }); }
+export function deckUpd() { sheetUpdate(deckHtml()); }
+
+// ---------------------------------------------------------------- custom study
+export function customSheet() {
+  const n = k => customQueue(k).length, f = (a, d, o) => `<button class="row" data-act="cstudy" data-q="${a}"${o ? ` data-arg="${o}"` : ''}>`;
+  sheet(`${sheetHead('Custom study')}<p class="note" style="margin:-6px 4px 12px">Extra sessions outside the daily queue. Answers here do not push due cards further away unless you get them wrong.</p>
+  <div class="grp">
+   <button class="row" data-act="cstudy" data-q="forgot"><i class="lead">${ic('undo')}</i><span>Forgotten today<small>${n('forgot')} cards you missed</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="today"><i class="lead">${ic('repeat')}</i><span>Everything from today<small>${n('today')} cards, once more</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="ahead"><i class="lead">${ic('calendar')}</i><span>Review ahead<small>${n('ahead')} cards due in the next two days</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="weak"><i class="lead">${ic('target')}</i><span>Weakest memories<small>The 30 cards you are most likely to have forgotten</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="leech"><i class="lead">${ic('flag')}</i><span>Trouble cards<small>${n('leech')} cards with three or more lapses</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="starred"><i class="lead">${ic('star')}</i><span>Starred<small>${n('starred')} cards</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="cram"><i class="lead">${ic('zap')}</i><span>Cram the current lesson<small>Every word of lesson ${lessonLabel(S.cur)}, schedule ignored</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="preview"><i class="lead">${ic('eye')}</i><span>Preview new cards<small>Look through the next new words without scheduling them</small></span>${ic('next')}</button>
+  </div>`);
+}
+
+// ---------------------------------------------------------------- themes
+export function themeSheet() {
+  const av = new Set(available().map(t => t.id));
+  sheet(`${sheetHead('Painting themes', 'Done')}<p class="note" style="margin:-6px 4px 12px">${av.size} paintings. Each has its own colours, motion, weather and sounds. Tap one to hang it.</p>
+  <div class="grp" style="margin-bottom:14px"><button class="row" data-act="gaze"><i class="lead">${ic('eye')}</i><span>Just look at it<small>Hide everything and watch the painting move</small></span>${ic('next')}</button><button class="row" data-act="art"><i class="lead">${ic('image')}</i><span>About this painting<small id="thcap">${esc(currentTheme().name)} · ${esc(currentTheme().artist)}</small></span>${ic('next')}</button>${seg('themeRotate', 'Change the painting', '', [['off', 'Never'], ['daily', 'Every day'], ['open', 'Each launch']])}</div>
+  ${THEME_GROUPS.map(g => { const ts = THEMES.filter(t => t.group === g && av.has(t.id)); return ts.length ? `<div class="mod">${g}</div><div class="tgal">${ts.map(t => `<button class="tcard${S.theme === t.id ? ' on' : ''}" data-act="theme" data-id="${t.id}" style="background-image:url(themes/${t.id}/thumb.webp);background-position:${t.focus * 100}% 50%"><i class="tick">${ic('check')}</i><span>${esc(t.name)}<small>${esc(t.artist)}${t.year ? ' · ' + t.year : ''}</small></span></button>`).join('')}</div>` : ''; }).join('')}`, () => refreshView());
+}
+export function artSheet() {
+  const t = currentTheme();
+  sheet(`${sheetHead('The painting')}<div class="artview" id="artview"><img src="themes/${t.id}/bg.webp" alt="${esc(t.name)} by ${esc(t.artist)}"></div><div class="artcap"><b>${esc(t.name)}</b>${esc(t.artist)}${t.year ? ', ' + t.year : ''}${t.where ? '. ' + esc(t.where) + '.' : ''}<br><br>${esc(t.note || '')}<small>Swipe the picture to look around. The original painting is in the public domain.</small></div>`, null, { push: true });
+  const go = () => { const v = $('#artview'); if (v) v.scrollLeft = (v.scrollWidth - v.clientWidth) * t.focus; }; requestAnimationFrame(go); const im = $('#artview img'); im && im.addEventListener('load', go);
+}
+
+export const VIEWS = { home: renderHome, course: renderCourse };
+export function refreshView() { if (!D || SES) return; const f = VIEWS[TAB]; f && f(); }

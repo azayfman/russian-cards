@@ -1,0 +1,107 @@
+// Interface plumbing: sheets, dialogs, toasts, the theme, and the small controls that settings are built from.
+import { $, $$, esc, ic, clamp } from './util.js';
+import { S, setS, save } from './store.js';
+import { sfx, hap, setThemePack, setThemeAmb, ambience, applySession } from './audio.js';
+import { themeById, palette, available } from './themes.js';
+import { setTheme as fxTheme, applyParams, fxResize, fxKick, tapRipple, burst, confetti, pulse, enableTilt, onFx } from './fx.js';
+import { thunder } from './audio.js';
+
+export const ROOT = document.documentElement;
+export const noMotion = () => S.reduceMotion || matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ----- sheets (bottom drawers)
+let sheetClose = null, sheetStack = [];
+export function sheet(html, onClose, opts = {}) {
+  const el = $('#sheet'), wasOpen = !el.hidden;
+  if (wasOpen && opts.push) sheetStack.push({ html: $('#spc').innerHTML, close: sheetClose, y: $('#sp').scrollTop });
+  else if (!opts.keep) sheetStack = [];
+  $('#spc').innerHTML = html; el.hidden = false; el.classList.remove('out'); $('#sp').scrollTop = 0; $('#sp').style.transform = ''; sheetClose = onClose || null;
+  if (!wasOpen) sfx('open');
+}
+export function sheetUpdate(html) { const sp = $('#sp'), y = sp.scrollTop; $('#spc').innerHTML = html; sp.scrollTop = y; }
+export function closeSheet(silent) {
+  const el = $('#sheet'); if (el.hidden) return;
+  const f = sheetClose; sheetClose = null;
+  if (sheetStack.length) { const p = sheetStack.pop(); $('#spc').innerHTML = p.html; sheetClose = p.close; $('#sp').scrollTop = p.y; f && f(); sfx('close'); return; }
+  if (!silent) sfx('close');
+  if (noMotion()) { el.hidden = true; $('#spc').innerHTML = ''; f && f(); return; }
+  el.classList.add('out'); setTimeout(() => { el.hidden = true; el.classList.remove('out'); $('#spc').innerHTML = ''; }, 190); f && f();
+}
+export const sheetOpen = () => !$('#sheet').hidden;
+export const dropSheetHandler = () => { sheetClose = null; };
+// drag the sheet down to dismiss it
+(function dragSheet() {
+  const sp = $('#sp'); let y0 = 0, dy = 0, drag = false, pid = null, t0 = 0;
+  sp.addEventListener('pointerdown', e => { if (sp.scrollTop > 0 && !e.target.closest('.grab')) return; if (e.target.closest('input,textarea,select,.artview,.scroll')) return; y0 = e.clientY; dy = 0; drag = false; pid = e.pointerId; t0 = Date.now(); });
+  sp.addEventListener('pointermove', e => { if (pid !== e.pointerId) return; dy = e.clientY - y0; if (!drag && dy > 12 && sp.scrollTop <= 0) { drag = true; sp.style.transition = 'none'; } if (drag) sp.style.transform = `translateY(${Math.max(0, dy)}px)`; });
+  const end = e => { if (pid !== e.pointerId) return; pid = null; if (!drag) return; drag = false; sp.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)'; const v = dy / Math.max(1, Date.now() - t0);
+    if (dy > 130 || (v > .7 && dy > 40)) { sp.style.transform = 'translateY(100%)'; setTimeout(() => { sp.style.transition = ''; sp.style.transform = ''; sheetStack = []; closeSheet(true); }, 170); sfx('close'); } else { sp.style.transform = ''; setTimeout(() => sp.style.transition = '', 260); } };
+  sp.addEventListener('pointerup', end); sp.addEventListener('pointercancel', end);
+})();
+
+// ----- modal + toasts
+export function modal(html) { $('#mbox').innerHTML = html; $('#modal').hidden = false; }
+export function closeModal() { $('#modal').hidden = true; }
+const TQ = []; let tBusy = false;
+export function toast(msg, sub, icon) { if (TQ.some(x => x[0] === msg)) return; TQ.push([msg, sub, icon]); if (TQ.length > 3) TQ.splice(0, TQ.length - 3); if (!tBusy) nextToast(); }
+function nextToast() {
+  const a = TQ.shift(); if (!a) { tBusy = false; return; } tBusy = true;
+  const t = document.createElement('div'), life = TQ.length ? 1300 : 2400; t.className = 'toast'; t.style.setProperty('--life', life + 'ms');
+  t.innerHTML = (a[2] ? `<i>${ic(a[2])}</i>` : '') + `<span>${esc(a[0])}${a[1] ? `<small>${esc(a[1])}</small>` : ''}</span>`; $('#toasts').append(t); setTimeout(() => { t.remove(); nextToast(); }, life + 300);
+}
+export function flash(kind) { if (noMotion() || !S.fxReact) return; const f = $('#flash'); f.className = ''; void f.offsetWidth; f.className = kind; }
+// A two-tap confirmation on a row: the first tap arms it, the second runs it.
+export function confirmTap(el, fn) {
+  if (el.dataset.armed) { delete el.dataset.armed; fn(); return; }
+  el.dataset.armed = 1; const sm = el.querySelector('small') || el.querySelector('span') || el, old = sm.innerHTML; sm.innerHTML = 'Tap again to confirm'; hap('bad'); sfx('err');
+  setTimeout(() => { if (el.dataset.armed) { delete el.dataset.armed; sm.innerHTML = old; } }, 3500);
+}
+
+// ----- feedback for every press: ripple, sparkle, sound, haptic
+export function ripple(el, e) {
+  if (!S.fxButtons || noMotion()) return; const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height), s = document.createElement('span');
+  s.className = 'rip'; s.style.width = s.style.height = d + 'px'; s.style.left = ((e ? e.clientX : r.left + r.width / 2) - r.left - d / 2) + 'px'; s.style.top = ((e ? e.clientY : r.top + r.height / 2) - r.top - d / 2) + 'px';
+  el.append(s); setTimeout(() => s.remove(), 600);
+}
+export function sparkAt(el, n = 10, cols) { const r = el.getBoundingClientRect(); burst((r.left + r.width / 2) / innerWidth, (r.top + r.height / 2) / innerHeight, n, cols); }
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.btn,.gb,.mode,.opt,.mt,.ibtn,.chip,.tl,.lnode,.tcard');
+  if (b && !b.disabled && getComputedStyle(b).position !== 'static') ripple(b, e);
+  if (!e.target.closest('button,input,select,textarea,a,.fc,.sp,[data-act]')) { tapRipple(e.clientX / innerWidth, e.clientY / innerHeight); if (S.fxTrail) burst(e.clientX / innerWidth, e.clientY / innerHeight, 5, null, { speed: .1, life: .7, size: [3, 7], g: .05 }); }
+}, { passive: true });
+document.addEventListener('touchstart', () => { }, { passive: true });        // lets :active work on iOS
+
+// ----- theme + global classes
+let curTheme = null;
+export const currentTheme = () => curTheme || themeById(S.theme);
+export function applyTheme(force) {
+  let t = themeById(S.theme); const av = available(); if (!av.includes(t)) t = av[0] || t;
+  curTheme = t; const p = palette(t);
+  for (const k in p) ROOT.style.setProperty(k, p[k]);
+  ROOT.dataset.theme = t.id; ROOT.dataset.tone = t.tone; ROOT.style.setProperty('--scrim', S.scrim);
+  try { localStorage.setItem('rc3bg', t.bg); } catch (e) { }
+  $$('meta[name=theme-color]').forEach(m => m.content = t.bg);
+  setThemePack(t.sound); setThemeAmb(t.amb); fxTheme(t, force); ambience();
+}
+export function applySettings() {
+  const b = document.body.classList, cs = S.cardStyle === 'theme' ? (currentTheme().card || 'parchment') : S.cardStyle;
+  for (const c of [...b]) if (/^(card-|glass|font-)/.test(c)) b.remove(c);
+  b.add('card-' + cs, 'glass' + S.glass); if (S.ruFont !== 'serif') b.add('font-' + S.ruFont);
+  b.toggle('stress-on', !!S.stress); b.toggle('stress-tint', !!S.stressTint); b.toggle('no-notes', !S.notes); b.toggle('no-tts', !S.tts); b.toggle('rm', !!S.reduceMotion); b.toggle('fx-btn', !!S.fxButtons && !S.reduceMotion);
+  b.toggle('no-trans', !S.fxTransitions); b.toggle('no-shake', !S.fxShake); b.toggle('no-tablabels', !S.tabLabels); b.toggle('hc', !!S.highContrast); b.toggle('dense', S.uiDensity === 'compact'); b.toggle('focus', !S.fxSessionBg);
+  ROOT.style.setProperty('--fs', [.85, 1, 1.18, 1.36][S.textSize] || 1); ROOT.style.setProperty('--scrim', S.scrim);
+  applySession(); applyParams(); fxResize(); fxKick(); ambience();
+}
+onFx('bolt', () => thunder(1));
+export async function setTilt(on) { const ok = await enableTilt(on); if (on && !ok) { setS('fxTilt', false); toast('Tilt is not available', 'The device did not allow motion access', 'info'); } return ok; }
+
+// ----- controls
+export const tog = (k, l, d, o = {}) => `<button class="row${S[k] ? ' on' : ''}" data-act="set" data-k="${k}" data-t="tog" role="switch" aria-checked="${!!S[k]}"${o.dis ? ' disabled style="opacity:.45"' : ''}><span>${l}${d ? `<small>${d}</small>` : ''}</span><i class="sw"></i></button>`;
+export const seg = (k, l, d, opts) => `<div class="row col"><span>${l}${d ? `<small>${d}</small>` : ''}</span><div class="seg">${opts.map(o => `<button class="${S[k] === o[0] ? 'on' : ''}" data-act="set" data-k="${k}" data-v="${o[0]}" data-t="seg"${typeof o[0] === 'number' ? ' data-num="1"' : ''}>${o[1]}</button>`).join('')}</div></div>`;
+export const stepTxt = (k, sp) => { const u = sp[3]; return S[k] + (u ? (u === '%' ? '%' : ' ' + u) : ''); };
+export const step = (k, l, d, sp) => `<div class="row"><span>${l}${d ? `<small>${d}</small>` : ''}</span><div class="step"><button data-act="step" data-k="${k}" data-d="-1" aria-label="Less">−</button><output id="o-${k}">${stepTxt(k, sp)}</output><button data-act="step" data-k="${k}" data-d="1" aria-label="More">+</button></div></div>`;
+export const range = (k, l, sp) => `<div class="row col"><span>${l}<small id="o-${k}">${sp[3](S[k])}</small></span><input type="range" id="r-${k}" data-k="${k}" min="${sp[0]}" max="${sp[1]}" step="${sp[2]}" value="${S[k]}" aria-label="${l}"></div>`;
+export const sel = (k, l, d, opts) => `<div class="row"><span>${l}${d ? `<small>${d}</small>` : ''}</span><select class="inp" id="s-${k}" data-k="${k}" data-num="${typeof opts[0][0] === 'number' ? 1 : ''}" aria-label="${l}">${opts.map(o => `<option value="${esc(o[0])}"${S[k] === o[0] ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select></div>`;
+export const act = (a, l, d, o = {}) => `<button class="row${o.danger ? ' danger' : ''}" data-act="${a}"${o.confirm ? ' data-confirm="1"' : ''}${o.attr || ''}>${o.icon ? `<i class="lead">${ic(o.icon)}</i>` : ''}<span>${l}${d ? `<small>${d}</small>` : ''}</span>${ic('next')}</button>`;
+export const sheetHead = (title, done) => `<div class="sph"><h2>${title}</h2>${done ? `<button class="btn p sm" data-act="closeSheet">${done}</button>` : `<button class="ibtn" data-act="closeSheet" aria-label="Close">${ic('x')}</button>`}</div>`;
+export { confetti, pulse, burst };

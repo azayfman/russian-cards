@@ -1,0 +1,209 @@
+// Sound: synthesised interface sounds (one pack per family of themes), ambient soundscapes,
+// native-speaker recordings with the device voice as fallback, and haptic taps.
+import { S } from './store.js';
+import { clamp, rnd, sayClean, $ } from './util.js';
+import { audioFor } from './data.js';
+
+let AC = null, out = null, sfxBus = null, ambBus = null, revBus = null, speechBus = null, noiseBuf = null, brownBuf = null;
+export function actx() {
+  try {
+    if (!AC) {
+      AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+      const comp = AC.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .18;
+      out = AC.createGain(); out.gain.value = 1; comp.connect(out).connect(AC.destination);
+      sfxBus = AC.createGain(); sfxBus.connect(comp); ambBus = AC.createGain(); ambBus.gain.value = 0; ambBus.connect(comp); speechBus = AC.createGain(); speechBus.connect(comp);
+      // a small hall, generated: decaying noise
+      const len = Math.floor(AC.sampleRate * 1.9), ir = AC.createBuffer(2, len, AC.sampleRate);
+      for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6) * (i < 400 ? i / 400 : 1); }
+      const conv = AC.createConvolver(); conv.buffer = ir; revBus = AC.createGain(); revBus.gain.value = .5; revBus.connect(conv).connect(sfxBus);
+      const n = AC.sampleRate * 2; noiseBuf = AC.createBuffer(1, n, AC.sampleRate); brownBuf = AC.createBuffer(1, n, AC.sampleRate);
+      const a = noiseBuf.getChannelData(0), b = brownBuf.getChannelData(0); let last = 0;
+      for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; a[i] = w; last = (last + .02 * w) / 1.02; b[i] = last * 3.5; }
+      applySession();
+    }
+    if (AC.state !== 'running') AC.resume().catch(() => { });
+    return AC;
+  } catch (e) { return null; }
+}
+export function applySession() { try { if (navigator.audioSession) navigator.audioSession.type = S.playSilent ? 'playback' : 'ambient'; } catch (e) { } }
+export const audioReady = () => !!AC && AC.state === 'running';
+
+// ----- primitives. t is seconds from now.
+const V = () => S.vol * .9;
+function env(g, t, dur, vol, att = .006) { g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(Math.max(.0002, vol), t + att); g.gain.exponentialRampToValueAtTime(.0001, t + Math.max(att + .01, dur)); }
+function dest(rev) { const g = AC.createGain(); g.connect(sfxBus); if (rev && S.reverb) { const s = AC.createGain(); s.gain.value = rev; g.connect(s).connect(revBus); } return g; }
+function tone(f, at, dur, o = {}) {
+  if (!(f > 18) || f > 17000) return;
+  const t = AC.currentTime + at, os = AC.createOscillator(), g = dest(o.rev); os.type = o.type || 'sine'; os.frequency.setValueAtTime(f, t);
+  if (o.slide) os.frequency.exponentialRampToValueAtTime(Math.max(20, o.slide), t + (o.slideT || dur)); if (o.det) os.detune.value = o.det;
+  env(g, t, dur, V() * (o.vol ?? 1) * .22, o.att); os.connect(g); os.start(t); os.stop(t + dur + .05);
+}
+function noise(at, dur, o = {}) {
+  const t = AC.currentTime + at, s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = dest(o.rev); s.buffer = o.brown ? brownBuf : noiseBuf; s.loop = true;
+  f.type = o.type || 'bandpass'; f.frequency.setValueAtTime(o.f || 2000, t); if (o.sweep) f.frequency.exponentialRampToValueAtTime(o.sweep, t + dur); f.Q.value = o.q ?? .8;
+  env(g, t, dur, V() * (o.vol ?? 1) * .3, o.att ?? .004); s.connect(f).connect(g); s.start(t, Math.random() * 1.5); s.stop(t + dur + .05);
+}
+const bell = (f, at, vol, dur, rev = .5, parts = [[1, 1], [2.76, .42], [5.4, .2], [8.93, .08]]) => parts.forEach(([m, v], i) => tone(f * m, at, dur / (1 + i * .9), { vol: vol * v, rev }));
+const pluck = (f, at, vol, dur, rev = .25) => { tone(f, at, dur, { type: 'triangle', vol, rev }); tone(f * 2, at, dur * .45, { vol: vol * .3, rev }); tone(f * 3.01, at, dur * .2, { vol: vol * .12 }); };
+const drum = (f, at, vol, dur = .28) => { tone(f * 1.9, at, dur, { vol, slide: f * .55, slideT: dur * .7 }); noise(at, .04, { vol: vol * .5, f: 900, type: 'lowpass' }); };
+const semi = (f, n) => f * Math.pow(2, n / 12);
+
+// ----- packs: four voices and a scale each; every interface event is played with those voices
+const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24], MINOR = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24];
+const PACKS = {
+  court: { name: 'Court (bells and lute)', root: 523.25, scale: PENTA, note: (f, t, v, d) => bell(f * 2, t, v * .5, d * 1.3), low: (f, t, v, d) => pluck(f / 2, t, v, d), tap: (t, v, k = 1) => tone(520 * k, t, .035, { type: 'triangle', vol: v * .34 }), tex: (t, v, d, f = 2600) => noise(t, d, { vol: v * .9, f, q: .7 }) },
+  ember: { name: 'Ember (drums and fire)', root: 392, scale: MINOR, note: (f, t, v, d) => { tone(f, t, d * .8, { vol: v * .9, rev: .3 }); tone(f * 4, t, d * .18, { vol: v * .2 }); }, low: (f, t, v, d) => drum(f / 4, t, v * 1.3, d * .7), tap: (t, v, k = 1) => noise(t, .03, { vol: v * .5, f: 1700 * k, q: 1.6 }), tex: (t, v, d) => noise(t, d * 1.6, { vol: v, f: 500, sweep: 1600, type: 'lowpass' }) },
+  storm: { name: 'Storm (thunder and rain)', root: 440, scale: MINOR, note: (f, t, v, d) => { tone(f, t, d, { type: 'triangle', vol: v * .8, rev: .7 }); tone(f * 1.005, t, d, { type: 'triangle', vol: v * .5, rev: .7 }); }, low: (f, t, v, d) => { noise(t, d * 2.2, { vol: v * 1.2, f: 110, type: 'lowpass', brown: 1, rev: .5 }); tone(55, t, d * 1.5, { vol: v * .9, slide: 38 }); }, tap: (t, v, k = 1) => tone(900 * k, t, .05, { vol: v * .4, slide: 1500 * k }), tex: (t, v, d) => noise(t, d * 2, { vol: v * .7, f: 700, sweep: 2200, q: .5 }) },
+  celestial: { name: 'Celestial (glass and air)', root: 587.33, scale: PENTA, note: (f, t, v, d) => { tone(f, t, d * 1.8, { vol: v * .7, att: .03, rev: .9 }); tone(f * 2, t + .02, d * 1.4, { vol: v * .28, att: .04, rev: .9 }); }, low: (f, t, v, d) => tone(f / 2, t, d * 1.6, { vol: v * .8, att: .02, slide: f / 2.4, rev: .6 }), tap: (t, v, k = 1) => tone(1760 * k, t, .06, { vol: v * .26, rev: .4 }), tex: (t, v, d) => noise(t, d * 1.5, { vol: v * .45, f: 5200, type: 'highpass' }) },
+  crypt: { name: 'Crypt (dark bells)', root: 311.13, scale: MINOR, note: (f, t, v, d) => bell(f, t, v * .6, d * 1.6, .8, [[1, 1], [2.4, .5], [3.9, .25], [6.2, .1]]), low: (f, t, v, d) => tone(f / 4, t, d * 1.4, { vol: v * 1.2, slide: f / 6, rev: .4 }), tap: (t, v, k = 1) => noise(t, .035, { vol: v * .55, f: 600 * k, type: 'lowpass' }), tex: (t, v, d) => noise(t, d * 2, { vol: v * .6, f: 300, sweep: 900, type: 'lowpass', brown: 1 }) },
+  winter: { name: 'Winter (crystal and sleigh bells)', root: 659.25, scale: PENTA, note: (f, t, v, d) => { tone(f * 2, t, d * .7, { vol: v * .6, rev: .6 }); tone(f * 6.01, t, d * .25, { vol: v * .14, rev: .5 }); }, low: (f, t, v, d) => noise(t, d * .5, { vol: v * .9, f: 260, type: 'lowpass', brown: 1 }), tap: (t, v, k = 1) => tone(2400 * k, t, .03, { vol: v * .2 }), tex: (t, v, d) => { for (let i = 0; i < 4; i++) tone(3200 + rnd(1800), t + i * .035, .09, { vol: v * .1, rev: .5 }); } },
+  sea: { name: 'Sea (water and wood)', root: 440, scale: PENTA, note: (f, t, v, d) => tone(f * 1.2, t, d * .8, { vol: v, slide: f, slideT: .05, rev: .5 }), low: (f, t, v, d) => noise(t, d * 2.4, { vol: v, f: 420, sweep: 160, type: 'lowpass', att: .12 }), tap: (t, v, k = 1) => tone(500 * k, t, .07, { vol: v * .4, slide: 1100 * k }), tex: (t, v, d) => noise(t, d * 2.5, { vol: v * .7, f: 900, sweep: 2600, q: .4, att: .08 }) },
+  forest: { name: 'Forest (wood and kalimba)', root: 493.88, scale: PENTA, note: (f, t, v, d) => { tone(f, t, d * .6, { type: 'triangle', vol: v * .9, rev: .3 }); tone(f * 5.4, t, .05, { vol: v * .14 }); }, low: (f, t, v, d) => drum(f / 3, t, v, d * .5), tap: (t, v, k = 1) => { tone(1100 * k, t, .02, { type: 'triangle', vol: v * .3 }); noise(t, .015, { vol: v * .3, f: 3000 }); }, tex: (t, v, d) => noise(t, d, { vol: v * .8, f: 3800, q: .6 }) },
+  bronze: { name: 'Bronze (gongs)', root: 349.23, scale: MINOR, note: (f, t, v, d) => bell(f, t, v * .55, d * 2, .8, [[1, 1], [1.5, .5], [2.63, .35], [4.1, .2], [5.9, .1]]), low: (f, t, v, d) => { drum(f / 4, t, v * 1.3, d); bell(f / 2, t, v * .3, d * 2, .7); }, tap: (t, v, k = 1) => tone(1900 * k, t, .05, { vol: v * .22, rev: .3 }), tex: (t, v, d) => noise(t, d * 2.5, { vol: v * .5, f: 6000, type: 'highpass', rev: .4 }) },
+  steppe: { name: 'Steppe (strings and frame drum)', root: 392, scale: MINOR, note: (f, t, v, d) => { tone(f, t, d * .7, { type: 'sawtooth', vol: v * .32, rev: .25 }); tone(f, t, d * .9, { type: 'triangle', vol: v * .7, rev: .25 }); }, low: (f, t, v, d) => drum(f / 3.5, t, v * 1.2, d * .6), tap: (t, v, k = 1) => tone(700 * k, t, .03, { type: 'triangle', vol: v * .34 }), tex: (t, v, d) => noise(t, d * 2, { vol: v * .6, f: 800, sweep: 1800, q: .5 }) },
+  crystal: { name: 'Crystal (glass bells)', root: 698.46, scale: MINOR, note: (f, t, v, d) => { bell(f * 2, t, v * .4, d * 1.5, .8, [[1, 1], [2.01, .5], [3.02, .2]]); tone(f * 2.01, t, d, { vol: v * .2, rev: .8 }); }, low: (f, t, v, d) => tone(f / 2, t, d * 1.2, { vol: v * .7, slide: f / 2.6, rev: .5 }), tap: (t, v, k = 1) => tone(2100 * k, t, .045, { vol: v * .22, rev: .5 }), tex: (t, v, d) => noise(t, d * 1.6, { vol: v * .35, f: 7000, type: 'highpass' }) },
+  icon: { name: 'Icon (church bells)', root: 261.63, scale: PENTA, note: (f, t, v, d) => bell(f * 2, t, v * .6, d * 2.4, .9, [[1, 1], [2, .6], [2.4, .35], [3, .25], [4.2, .12]]), low: (f, t, v, d) => bell(f / 2, t, v * .8, d * 3, .9, [[1, 1], [2, .5], [2.4, .3]]), tap: (t, v, k = 1) => tone(1568 * k, t, .08, { vol: v * .2, rev: .5 }), tex: (t, v, d) => noise(t, d * 2, { vol: v * .4, f: 2000, q: .4, rev: .5 }) },
+  glass: { name: 'Studio (xylophone)', root: 523.25, scale: PENTA, note: (f, t, v, d) => { tone(f * 2, t, d * .5, { vol: v, rev: .25 }); tone(f * 8, t, .04, { vol: v * .16 }); }, low: (f, t, v, d) => tone(f / 2, t, d * .6, { type: 'triangle', vol: v, slide: f / 3 }), tap: (t, v, k = 1) => tone(880 * k, t, .04, { vol: v * .34, slide: 1300 * k }), tex: (t, v, d) => noise(t, d, { vol: v * .6, f: 4200, q: .9 }) },
+  classic: { name: 'Classic (clean tones)', root: 523.25, scale: PENTA, note: (f, t, v, d) => { tone(f, t, d * .5, { vol: v }); tone(f * 1.5, t + .08, d * .8, { vol: v * .8 }); }, low: (f, t, v, d) => tone(f / 2, t, d * .7, { type: 'triangle', vol: v, slide: f / 2.8 }), tap: (t, v, k = 1) => tone(620 * k, t, .04, { type: 'triangle', vol: v * .3 }), tex: (t, v, d) => tone(500, t, d * .5, { type: 'triangle', vol: v * .3, slide: 760 }) },
+  arcade: { name: 'Arcade (8-bit)', root: 523.25, scale: PENTA, note: (f, t, v, d) => tone(f, t, d * .35, { type: 'square', vol: v * .34 }), low: (f, t, v, d) => tone(f / 2, t, d * .5, { type: 'square', vol: v * .34, slide: f / 4 }), tap: (t, v, k = 1) => tone(880 * k, t, .025, { type: 'square', vol: v * .18 }), tex: (t, v, d) => tone(300, t, d * .6, { type: 'sawtooth', vol: v * .2, slide: 1200 }) },
+  typewriter: { name: 'Typewriter (mechanical)', root: 1046.5, scale: PENTA, note: (f, t, v, d) => bell(f * 2, t, v * .45, d, .3), low: (f, t, v, d) => { noise(t, .06, { vol: v * 1.1, f: 300, type: 'lowpass' }); tone(120, t, .09, { vol: v, slide: 70 }); }, tap: (t, v, k = 1) => { noise(t, .018, { vol: v * .9, f: 2800 * k, q: 2 }); tone(180, t, .03, { vol: v * .4 }); }, tex: (t, v, d) => { for (let i = 0; i < 5; i++) noise(t + i * .03, .015, { vol: v * .5, f: 2400 + i * 300, q: 2 }); } },
+};
+export const SOUND_PACKS = Object.keys(PACKS).map(k => [k, PACKS[k].name]);
+let themePack = 'court';
+export const setThemePack = k => { themePack = PACKS[k] ? k : 'court'; };
+const pack = () => PACKS[S.soundPack === 'theme' ? themePack : S.soundPack] || PACKS.court;
+const UI = new Set(['tap', 'tab', 'on', 'off', 'seg', 'step', 'slide', 'open', 'close', 'nav', 'theme', 'star', 'err', 'tile', 'untile']);
+const CELEB = new Set(['combo', 'done', 'rank', 'ach', 'goal', 'streak', 'quest']);
+const KEYS = new Set(['key', 'del']);
+// Every interface sound. c is a small counter (combo length) that raises the pitch as a run builds.
+const EV = {
+  tap: p => p.tap(0, 1), tab: p => { p.tap(0, .9, 1.25); p.tex(0, .25, .05); }, nav: p => p.tap(0, .8, .8),
+  on: p => { p.tap(0, .9); p.note(semi(p.root, 7), .015, .34, .16); }, off: p => { p.tap(0, .9, .8); p.note(semi(p.root, 0), .015, .26, .12); },
+  seg: p => p.tap(0, 1, 1.12), step: p => p.tap(0, .9, 1.3), slide: p => p.tap(0, .5, 1.6),
+  open: p => { p.tex(0, .5, .09); p.note(semi(p.root, 4), .03, .2, .18); }, close: p => p.tex(0, .4, .07),
+  theme: p => { p.tex(0, .9, .28); [0, 4, 7].forEach((s, i) => p.note(semi(p.root, s), .05 + i * .07, .4, .5)); },
+  flip: p => p.tex(0, .8, .1), swipe: p => p.tex(0, .5, .07),
+  good: (p, c = 0) => { const s = p.scale[Math.min(c, p.scale.length - 1)]; p.note(semi(p.root, s), 0, .8, .32); p.note(semi(p.root, s + 7), .075, .5, .36); },
+  easy: p => [4, 7, 12].forEach((s, i) => p.note(semi(p.root, s), i * .065, .7, .34)),
+  hard: p => p.low(semi(p.root, -5), 0, .8, .3), again: p => { p.low(semi(p.root, -9), 0, 1, .34); p.low(semi(p.root, -12), .09, .7, .3); },
+  wrong: p => { p.low(semi(p.root, -8), 0, 1, .26); p.low(semi(p.root, -13), .1, 1, .4); },
+  pop: p => { p.tap(0, .9, 1.4); p.note(semi(p.root, 12), .01, .5, .22); }, tick: p => p.tap(0, .7, 1.5), key: p => p.tap(0, .55, 1.45), del: p => p.tap(0, .5, .7),
+  tile: p => { p.tap(0, .8, 1.2); p.note(semi(p.root, 5), .005, .3, .12); }, untile: p => p.tap(0, .6, .85),
+  star: p => [7, 12].forEach((s, i) => p.note(semi(p.root, s), i * .06, .5, .3)), err: p => { p.low(semi(p.root, -14), 0, .7, .18); p.tap(0, .6, .6); },
+  start: p => { p.tex(0, .8, .22); [0, 7].forEach((s, i) => p.note(semi(p.root, s), .04 + i * .09, .55, .4)); },
+  combo: p => [7, 9, 12, 16, 12, 16].forEach((s, i) => p.note(semi(p.root, s), i * .055, .5, .22)),
+  quest: p => [0, 4, 7, 12].forEach((s, i) => p.note(semi(p.root, s), i * .08, .6, .36)),
+  goal: p => { [0, 4, 7, 12, 16].forEach((s, i) => p.note(semi(p.root, s), i * .09, .7, .5)); p.low(semi(p.root, -12), 0, .8, .6); },
+  streak: p => [0, 7, 12, 19].forEach((s, i) => p.note(semi(p.root, s), i * .1, .7, .5)),
+  ach: p => [12, 16, 19, 24].forEach((s, i) => p.note(semi(p.root, s), i * .09, .6, .5)),
+  done: p => { [0, 4, 7, 12].forEach((s, i) => p.note(semi(p.root, s), i * .11, .8, .7)); p.note(semi(p.root, 19), .5, .5, 1); p.low(semi(p.root, -12), .02, .8, .7); },
+  rank: p => { [-5, 0, 4, 7, 12, 16].forEach((s, i) => p.note(semi(p.root, s), i * .095, .8, .6)); p.low(semi(p.root, -12), 0, 1, .8); p.low(semi(p.root, -12), .57, 1, .9); p.note(semi(p.root, 24), .62, .6, 1.4); },
+};
+export function sfx(n, ...a) {
+  if (!S.sfx) return; if (UI.has(n) && !S.sfxUi) return; if (CELEB.has(n) && !S.sfxCeleb) return; if (KEYS.has(n) && !S.sfxKeys) return;
+  if (!UI.has(n) && !CELEB.has(n) && !KEYS.has(n) && !S.sfxAnswer) return;
+  if (!actx()) return; try { EV[n] && EV[n](pack(), ...a); } catch (e) { }
+}
+export function thunder(vol = 1) { if (!S.sfx || !S.ambience || !actx()) return; try { const d = .15 + Math.random() * .5; noise(d, 2.6 + Math.random() * 1.5, { vol: vol * S.ambVol * 2.2, f: 180, sweep: 60, type: 'lowpass', brown: 1, rev: .7, att: .05 }); noise(d, .25, { vol: vol * S.ambVol * .9, f: 1400, sweep: 300, q: .5 }); } catch (e) { } }
+
+// ----- ambience
+const AMB = { kind: null, nodes: [], timers: [], want: null };
+function loopNoise(buf, type, f, q, gain) { const s = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = buf; s.loop = true; fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.value = gain; s.connect(fl).connect(g).connect(ambBus); s.start(0, Math.random()); AMB.nodes.push(s, fl, g); return { s, fl, g }; }
+function lfo(param, rate, depth) { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = rate; g.gain.value = depth; o.connect(g).connect(param); o.start(); AMB.nodes.push(o, g); }
+const every = (min, max, fn) => { const tick = () => { if (!AMB.kind) return; try { if (!document.hidden) fn(); } catch (e) { } AMB.timers.push(setTimeout(tick, (min + Math.random() * (max - min)) * 1000)); }; AMB.timers.push(setTimeout(tick, Math.random() * max * 600)); };
+function ambTone(f, at, dur, vol, o = {}) { const t = AC.currentTime + at, os = AC.createOscillator(), g = AC.createGain(); os.type = o.type || 'sine'; os.frequency.setValueAtTime(f, t); if (o.slide) os.frequency.exponentialRampToValueAtTime(o.slide, t + dur); env(g, t, dur, vol, o.att || .01); os.connect(g).connect(ambBus); os.start(t); os.stop(t + dur + .05); }
+function ambClick(vol, f) { const t = AC.currentTime, s = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = noiseBuf; fl.type = 'bandpass'; fl.frequency.value = f; fl.Q.value = 1.4; env(g, t, .03 + Math.random() * .04, vol, .001); s.connect(fl).connect(g).connect(ambBus); s.start(t, Math.random()); s.stop(t + .12); }
+const wind = (g = .5, f = 500) => { const n = loopNoise(noiseBuf, 'bandpass', f, .6, g * .16); lfo(n.fl.frequency, .07, f * .5); lfo(n.g.gain, .11, g * .07); };
+const AMBS = {
+  candle: () => { loopNoise(brownBuf, 'lowpass', 300, .5, .1); every(.12, .9, () => ambClick(.05 + Math.random() * .09, 1500 + Math.random() * 2500)); },
+  fire: () => { const n = loopNoise(brownBuf, 'lowpass', 520, .4, .26); lfo(n.g.gain, .23, .07); loopNoise(noiseBuf, 'bandpass', 2400, .5, .018); every(.05, .5, () => ambClick(.06 + Math.random() * .16, 1200 + Math.random() * 3200)); },
+  wind: () => { wind(.6, 420); wind(.35, 900); },
+  storm: () => { wind(.7, 380); loopNoise(noiseBuf, 'highpass', 3400, .3, .05); every(9, 26, () => thunder(.8)); },
+  sea: () => { const n = loopNoise(noiseBuf, 'lowpass', 700, .3, .1); lfo(n.g.gain, .12, .085); lfo(n.fl.frequency, .12, 380); const h = loopNoise(noiseBuf, 'highpass', 4200, .3, .016); lfo(h.g.gain, .12, .013); },
+  night: () => { wind(.2, 350); every(.5, 2.8, () => { const f = 4300 + Math.random() * 900, n = 3 + rnd(5); for (let i = 0; i < n; i++) ambTone(f, i * .075, .05, .03 + Math.random() * .02); }); },
+  birds: () => { wind(.16, 600); every(1.2, 6, () => { const f = 2300 + Math.random() * 2600, n = 1 + rnd(4); for (let i = 0; i < n; i++) ambTone(f * (1 + Math.random() * .2), i * (.09 + Math.random() * .08), .08 + Math.random() * .08, .035 + Math.random() * .03, { slide: f * (.7 + Math.random() * .8) }); }); },
+  hall: () => { loopNoise(brownBuf, 'lowpass', 240, .4, .12); const m = loopNoise(noiseBuf, 'bandpass', 520, 2.2, .012); lfo(m.g.gain, .4, .009); lfo(m.fl.frequency, .19, 160); every(.3, 1.6, () => ambClick(.035 + Math.random() * .05, 1800 + Math.random() * 2000)); },
+  choir: () => { [146.83, 220, 293.66, 369.99].forEach((f, i) => { const o = AC.createOscillator(), fl = AC.createBiquadFilter(), g = AC.createGain(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = (i - 1.5) * 5; fl.type = 'bandpass'; fl.frequency.value = 760; fl.Q.value = 1.6; g.gain.value = .02; o.connect(fl).connect(g).connect(ambBus); o.start(); AMB.nodes.push(o, fl, g); lfo(g.gain, .05 + i * .017, .012); lfo(fl.frequency, .031 + i * .01, 240); }); },
+  drone: () => { [55, 82.41, 110.4].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = i === 2 ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.value = .07 - i * .018; o.connect(g).connect(ambBus); o.start(); AMB.nodes.push(o, g); lfo(g.gain, .04 + i * .02, .03); }); loopNoise(brownBuf, 'lowpass', 180, .4, .08); },
+  winter: () => { wind(.55, 520); wind(.3, 1300); every(7, 22, () => { const n = 4 + rnd(6); for (let i = 0; i < n; i++) ambTone(3000 + Math.random() * 2400, i * (.11 + Math.random() * .03), .16, .014 + Math.random() * .012); }); },
+};
+export const AMBIENCES = [['theme', 'Follow the theme'], ['candle', 'Candlelit room'], ['fire', 'Fire'], ['wind', 'Wind'], ['storm', 'Storm'], ['sea', 'Sea'], ['night', 'Night crickets'], ['birds', 'Birdsong'], ['hall', 'Great hall'], ['choir', 'Choir'], ['drone', 'Dark drone'], ['winter', 'Winter wind and sleigh bells']];
+let themeAmb = 'wind';
+export const setThemeAmb = k => { themeAmb = k; };
+export function ambience() {
+  const want = S.sfx && S.ambience && !document.hidden ? (S.ambKind && S.ambKind !== 'theme' ? S.ambKind : themeAmb) : null;
+  if (want === AMB.kind && (!AC || !want || Math.abs(ambBus.gain.value - S.ambVol) < .001)) return;
+  if (want && !AMBS[want]) { stopAmb(); return; }
+  if (!want) { stopAmb(); return; }
+  if (!actx() || AC.state !== 'running') { AMB.want = want; return; }
+  if (want !== AMB.kind) { stopAmb(true); AMB.kind = want; try { AMBS[want](); } catch (e) { } }
+  ambBus.gain.cancelScheduledValues(AC.currentTime); ambBus.gain.setTargetAtTime(S.ambVol, AC.currentTime, .6);
+}
+function stopAmb(fast) {
+  AMB.kind = null; AMB.timers.forEach(clearTimeout); AMB.timers = []; const ns = AMB.nodes; AMB.nodes = [];
+  if (AC && ambBus) { ambBus.gain.cancelScheduledValues(AC.currentTime); ambBus.gain.setTargetAtTime(0, AC.currentTime, fast ? .05 : .3); }
+  setTimeout(() => ns.forEach(n => { try { n.stop && n.stop(); } catch (e) { } try { n.disconnect(); } catch (e) { } }), fast ? 180 : 900);
+}
+document.addEventListener('visibilitychange', () => { ambience(); if (document.hidden) stopSpeak(); });
+// The first touch unlocks audio on iOS; start anything that was waiting for it.
+function unlock() { const a = actx(); if (a && a.state !== 'running') a.resume().then(() => ambience()).catch(() => { }); else ambience(); }
+['pointerdown', 'keydown', 'touchend'].forEach(ev => window.addEventListener(ev, unlock, { passive: true, capture: true }));
+
+// ----- speech
+let VOICES = []; const loadVoices = () => { try { VOICES = speechSynthesis.getVoices() || []; } catch (e) { } };
+export const hasSynth = 'speechSynthesis' in window;
+try { loadVoices(); speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { }
+export const ruVoices = () => { if (!VOICES.length) loadVoices(); return VOICES.filter(v => /^ru/i.test(v.lang)); };
+const ruVoice = () => VOICES.find(v => v.name === S.voice) || ruVoices().find(v => /enhanced|premium|milena|siri/i.test(v.name)) || ruVoices()[0];
+export const noRuVoice = () => !hasSynth || (VOICES.length > 0 && !ruVoices().length);
+const bufCache = new Map(); let curSrc = null, curEl = null, speakTok = 0;
+async function getBuf(url) {
+  if (bufCache.has(url)) return bufCache.get(url);
+  const p = fetch(url).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((res, rej) => AC.decodeAudioData(b, res, rej)));
+  bufCache.set(url, p); if (bufCache.size > 120) bufCache.delete(bufCache.keys().next().value);
+  try { return await p; } catch (e) { bufCache.delete(url); throw e; }
+}
+export const hasNative = text => !!audioFor(text);
+// Speak Russian (or English) text. Resolves when the audio ends. o: {force, lang, rate, tts (skip recordings), onstart}
+export function speak(text, o = {}) {
+  if (!S.tts && !o.force) return Promise.resolve(); const t = sayClean(text); if (!t) return Promise.resolve();
+  const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru'), tok = ++speakTok; stopSpeak(true);
+  const url = isRu && S.native && !o.tts ? audioFor(t) : null;
+  if (url && actx()) {
+    const rate = o.rate || 1;
+    return (async () => {
+      try {
+        if (rate !== 1) {           // slowed playback keeps its pitch through an <audio> element
+          await new Promise((res, rej) => { const el = new Audio(url); curEl = el; el.playbackRate = rate; try { el.preservesPitch = true; el.webkitPreservesPitch = true; } catch (e) { } el.onended = res; el.onerror = rej; o.onstart && o.onstart(); el.play().catch(rej); setTimeout(res, 9000); });
+          return;
+        }
+        const buf = await getBuf(url); if (tok !== speakTok) return;
+        await new Promise(res => { const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = buf; g.gain.value = 1.15; s.connect(g).connect(speechBus); curSrc = s; s.onended = res; o.onstart && o.onstart(); s.start(); setTimeout(res, (buf.duration + .5) * 1000); });
+      } catch (e) { if (tok === speakTok) await tts(t, lang, o); }
+    })();
+  }
+  return tts(t, lang, o);
+}
+function tts(t, lang, o) {
+  if (!hasSynth) return Promise.resolve();
+  return new Promise(res => {
+    try {
+      const s = speechSynthesis; if (s.speaking || s.pending) s.cancel(); if (!VOICES.length) loadVoices();
+      const u = new SpeechSynthesisUtterance(t); u.lang = lang; const isRu = lang.startsWith('ru');
+      const v = isRu ? ruVoice() : VOICES.find(v => /^en[-_]US/i.test(v.lang) && v.default) || VOICES.find(v => /^en[-_]US/i.test(v.lang)) || VOICES.find(v => /^en/i.test(v.lang));
+      if (v) u.voice = v; u.rate = clamp((o.rate || 1) * S.rate, .4, 1.6); u.onstart = () => o.onstart && o.onstart(); u.onend = u.onerror = () => res(); s.speak(u); setTimeout(res, 12000);
+    } catch (e) { res(); }
+  });
+}
+export function stopSpeak(keepTok) { if (!keepTok) speakTok++; try { speechSynthesis.cancel(); } catch (e) { } try { curSrc && curSrc.stop(); } catch (e) { } curSrc = null; try { curEl && curEl.pause(); } catch (e) { } curEl = null; }
+export async function playBlob(blob) { const el = new Audio(URL.createObjectURL(blob)); curEl = el; return new Promise(res => { el.onended = el.onerror = () => { URL.revokeObjectURL(el.src); res(); }; el.play().catch(() => res()); }); }
+
+// ----- haptics. Safari has no vibration API, but toggling a native switch control gives a system tick.
+export function hap(k = 'light') {
+  if (!S.haptics) return;
+  try {
+    if (navigator.vibrate) { if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return; navigator.vibrate(k === 'light' ? 8 : k === 'ok' ? [10, 40, 14] : k === 'bad' ? [28, 40, 28] : k === 'heavy' ? 24 : 14); return; }
+    const l = $('#hapl'); if (!l) return; const n = k === 'light' ? 1 : k === 'ok' ? 2 : k === 'bad' ? 3 : 1;
+    for (let i = 0; i < n; i++) setTimeout(() => l.click(), i * 85);
+  } catch (e) { }
+}
