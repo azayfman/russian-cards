@@ -63,12 +63,14 @@ export function plainCards(set) { Object.assign(set, { dir: 'ru', tapFlip: true,
   if (j && j.v === 3) { Object.assign(ST, j); }
   if (c && typeof c === 'object') ST.cards = c;
   else if (!j) fromV2 = adoptV2();
+  const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  if (!isObj(ST.cards)) ST.cards = {}; if (!isObj(ST.set)) ST.set = {}; if (!isObj(ST.meta)) ST.meta = {};      // damaged storage must not stop the app from starting
   for (const id in ST.cards) if (!saneCard(ST.cards[id])) delete ST.cards[id];
   const oldCards = !!(ST.set && typeof ST.set === 'object' && Object.keys(ST.set).length && !(ST.set.fcV >= 2));
   ST.set = Object.assign(clone(DEF), ST.set); if (oldCards) plainCards(ST.set);
   ST.set.types = Object.assign({}, DEF.types, ST.set.types);
-  ST.meta = Object.assign(META0(), ST.meta);
-  ST.custom = ST.custom || []; ST.del = ST.del || []; ST.decks = ST.decks || [];
+  ST.meta = Object.assign(META0(), ST.meta); { const m0 = META0(); for (const k in m0) if (isObj(m0[k]) && !isObj(ST.meta[k])) ST.meta[k] = m0[k]; }
+  for (const k of ['custom', 'del', 'decks']) if (!Array.isArray(ST[k])) ST[k] = [];
 })();
 export const S = ST.set, META = ST.meta;
 
