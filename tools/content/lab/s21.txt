@@ -1,0 +1,360 @@
+# gen.adj.m | Genitive of adjectives: -ого, -его | With a masculine or neuter noun the adjective takes {-ого} (after a soft stem or ж, ч, ш, щ without stress: {-его}): {нет нового словаря}, {у старшего брата}, {около синего моря}.
+У меня нет {нового словаря|новый словарь}. = I don't have a new dictionary.
+У {высокого мужчины|высокий мужчина} седая борода. = The tall man has a grey beard.
+Мы живём около {большого парка|большой парк}. = We live near a big park.
+После {трудного экзамена|трудный экзамен} все устали. = After the difficult exam everyone was tired.
+Он приехал из {маленького города|маленький город}. = He came from a small town.
+Это подарок для {младшего брата|младший брат}. = This is a present for my younger brother.
+Зимой нельзя ходить без {тёплого пальто|тёплое пальто|тёплое пальто, тёплому пальто, тёплом пальто}. = In winter you can't go about without a warm coat.
+У {известного учёного|известный учёный|известный учёный, известному учёному, известном учёном} много книг. = The well-known scientist has many books.
+Вокруг {старого дома|старый дом} большой сад. = Around the old house there is a big garden.
+Это фотография {молодого офицера|молодой офицер}. = This is a photograph of a young officer.
+У него нет {свободного времени|свободное время}. = He has no free time.
+Дом стоит у {синего моря|синее море}. = The house stands by the blue sea.
+Это машина {нашего соседа|наш сосед}. = This is our neighbour's car.
+Позади {высокого здания|высокое здание} есть парковка. = Behind the tall building there is a car park.
+До {последнего урока|последний урок} ещё час. = It is still an hour until the last lesson.
+Цена {хорошего костюма|хороший костюм} — десять тысяч. = The price of a good suit is ten thousand.
+Она жена {русского лётчика|русский лётчик}. = She is the wife of a Russian pilot.
+Впереди {первого взвода|первый взвод} идёт командир. = The commander walks ahead of the first platoon.
+У {этого человека|этот человек} рыжие волосы. = This man has red hair.
+Около {нового магазина|новый магазин} всегда много людей. = There are always a lot of people near the new store.
+После {долгого дня|долгий день} приятно отдохнуть. = After a long day it is pleasant to rest.
+Он сын {известного врача|известный врач}. = He is the son of a well-known doctor.
+У {моего отца|мой отец} карие глаза. = My father has brown eyes.
+Это дом {твоего друга|твой друг}? = Is this your friend's house?
+
+# gen.adj.f | Genitive of adjectives: -ой, -ей | With a feminine noun the adjective takes {-ой} ({-ей} after a soft stem or ж, ч, ш, щ without stress): {нет новой машины}, {у старшей сестры}, {без горячей воды}.
+У нас нет {новой машины|новая машина}. = We don't have a new car.
+У {старшей сестры|старшая сестра} длинные волосы. = My older sister has long hair.
+После {долгой зимы|долгая зима} все ждут тепла. = After a long winter everyone waits for warmth.
+Он из {большой семьи|большая семья}. = He comes from a large family.
+Это подарок для {красивой девушки|красивая девушка}. = This is a present for a beautiful girl.
+Деревня стоит около {высокой горы|высокая гора}. = The village stands near a high mountain.
+В доме нет {горячей воды|горячая вода}. = There is no hot water in the house.
+У {молодой женщины|молодая женщина} русые волосы. = The young woman has dark blond hair.
+Вокруг {маленькой церкви|маленькая церковь} растут деревья. = Trees grow around the little church.
+Это адрес {новой школы|новая школа}. = This is the address of the new school.
+После {тяжёлой работы|тяжёлая работа} надо отдыхать. = After hard work you need to rest.
+Позади {старой казармы|старая казарма} есть спортзал. = Behind the old barracks there is a gym.
+Мы стояли у {широкой реки|широкая река}. = We stood by the wide river.
+У {младшей дочери|младшая дочь} веснушки. = The younger daughter has freckles.
+Это центр {русской столицы|русская столица}. = This is the centre of the Russian capital.
+Он пришёл без {тёплой шапки|тёплая шапка}. = He came without a warm hat.
+До {следующей недели|следующая неделя} у нас нет занятий. = We have no classes until next week.
+Цена {кожаной куртки|кожаная куртка} слишком высокая. = The price of the leather jacket is too high.
+Из {соседней комнаты|соседняя комната} слышна музыка. = Music can be heard from the next room.
+У {моей бабушки|моя бабушка} седые волосы. = My grandmother has grey hair.
+Это муж {нашей учительницы|наша учительница}. = This is our teacher's husband.
+Около {этой остановки|эта остановка} есть аптека. = There is a pharmacy near this stop.
+После {мировой войны|мировая война} город построили снова. = After the world war the city was built again.
+У {этой девочки|эта девочка} голубые глаза. = This little girl has blue eyes.
+
+# rost | Высокого роста | Height and build are given in the genitive, with no preposition: {он высокого роста}, {женщина среднего роста}.
+Мой брат {высокого роста|высокий рост}. = My brother is tall.
+Это была женщина {среднего роста|средний рост}. = She was a woman of medium height.
+Преступник — мужчина {низкого роста|низкий рост}. = The criminal is a man of short stature.
+Наш командир {высокого роста|высокий рост} и крепкого телосложения. = Our commander is tall and solidly built.
+Какого он {роста|рост}? = How tall is he?
+Она {невысокого роста|невысокий рост}, но очень сильная. = She is not tall, but very strong.
+Мы ищем человека {среднего роста|средний рост} с усами. = We are looking for a man of medium height with a moustache.
+Девушка {маленького роста|маленький рост} стояла у входа. = A short girl was standing at the entrance.
+Оба брата {одного роста|один рост}. = Both brothers are the same height.
+Мужчина {среднего возраста|средний возраст} вышел из машины. = A middle-aged man got out of the car.
+
+# kot.nom | Который, которая, которое, которые | {Который} takes its gender and number from the noun it refers to: {человек, который…}, {девушка, которая…}, {письмо, которое…}, {люди, которые…}. | который, которая, которое, которые
+Это человек, {который} работает в нашем отделе. = This is the man who works in our department.
+Это девушка, {которая} живёт в соседнем доме. = This is the girl who lives in the house next door.
+Вот письмо, {которое} пришло вчера. = Here is the letter that came yesterday.
+Это студенты, {которые} изучают русский язык. = These are the students who study Russian.
+Мужчина, {который} стоит у окна, — мой отец. = The man who is standing by the window is my father.
+Женщина, {которая} сидит рядом, — известный врач. = The woman who is sitting next to us is a well-known doctor.
+Здание, {которое} стоит на углу, — это банк. = The building that stands on the corner is a bank.
+Дети, {которые} бегают во дворе, — мои соседи. = The children who are running about in the yard are my neighbours.
+Мой брат, {который} служит на флоте, приедет в мае. = My brother, who serves in the navy, will come in May.
+Моя сестра, {которая} похожа на маму, живёт в Казани. = My sister, who looks like Mum, lives in Kazan.
+Это окно, {которое} не закрывается. = This is the window that doesn't close.
+Люди, {которые} помнят войну, уже очень старые. = The people who remember the war are very old now.
+Учёный, {который} построил этот самолёт, жил здесь. = The scientist who built this plane lived here.
+Девочка, {которая} выглядит как мальчик, — моя дочь. = The girl who looks like a boy is my daughter.
+Озеро, {которое} находится около деревни, очень красивое. = The lake that lies near the village is very beautiful.
+Офицеры, {которые} служили на севере, знают этот город. = The officers who served in the north know this town.
+Парень, {который} бежит впереди, — мой сын. = The fellow running in front is my son.
+Собака, {которая} лежит у двери, очень старая. = The dog that is lying by the door is very old.
+Пальто, {которое} висит в шкафу, слишком длинное. = The coat that is hanging in the wardrobe is too long.
+Солдаты, {которые} стоят на посту, из нашей роты. = The soldiers standing guard are from our company.
+
+# kot.case | Который in the case its own clause needs | Gender and number come from the noun before it; the case comes from its job in its own clause: {девушка, которую я видел}; {друг, у которого есть машина}; {дом, в котором я живу}.
+Это девушка, {которую|который} я видел вчера. = This is the girl whom I saw yesterday.
+Это книга, {которую|который} я читаю. = This is the book that I am reading.
+Вот дом, в {котором|который} я живу. = Here is the house in which I live.
+Это друг, у {которого|который} есть машина. = This is the friend who has a car.
+Это город, в {котором|который} я родился. = This is the town in which I was born.
+Это улица, на {которой|который} стоит наша школа. = This is the street on which our school stands.
+Женщина, {которую|который} мы встретили, — моя учительница. = The woman we met is my teacher.
+Мужчина, {которого|который} вы видели, — известный учёный. = The man you saw is a well-known scientist.
+Это фильм, о {котором|который} все говорят. = This is the film everyone is talking about.
+Это подруга, у {которой|который} я была в субботу. = This is the friend at whose place I was on Saturday.
+Вот школа, в {которой|который} учится мой сын. = Here is the school where my son studies.
+Это человек, {которого|который} я хорошо помню. = This is a person whom I remember well.
+Письмо, {которое|который} ты написал, лежит на столе. = The letter you wrote is on the table.
+Это сосед, у {которого|который} рыжая борода. = This is the neighbour who has a red beard.
+Это война, о {которой|который} рассказывал дедушка. = This is the war Grandfather used to talk about.
+Куртка, {которую|который} я купил, слишком узкая. = The jacket I bought is too narrow.
+Вот парк, около {которого|который} мы живём. = Here is the park near which we live.
+Это учёный, {которого|который} знает весь мир. = This is a scientist whom the whole world knows.
+Девушка, на {которую|который} он похож, — его сестра. = The girl he looks like is his sister.
+Это здание, {которое|который} построили в прошлом году. = This is the building that was built last year.
+Это офицер, у {которого|который} я служил. = This is the officer under whom I served.
+Это песня, {которую|который} я не могу забыть. = This is the song I can't forget.
+Это деревня, из {которой|который} приехал мой дедушка. = This is the village my grandfather came from.
+Вот мост, {который|который} строили пять лет. = Here is the bridge that took five years to build.
+
+# age.who | Мне двадцать лет | The person whose age is given stands in the dative: {мне}, {тебе}, {ему}, {ей}, {нам}, {вам}, {им}.
+{Мне|я} двадцать лет. = I am twenty.
+{Ему|он} три года. = He is three.
+{Ей|она} сорок лет. = She is forty.
+Сколько {вам|вы} лет? = How old are you?
+Сколько {тебе|ты} лет? = How old are you?
+Это мой сын. {Ему|он} пять лет. = This is my son. He is five.
+Это моя бабушка. {Ей|она} восемьдесят два года. = This is my grandmother. She is eighty-two.
+Мы братья. {Нам|мы} по двадцать лет. = We are brothers. We are both twenty.
+Это мои дети. {Им|они} шесть и восемь лет. = These are my children. They are six and eight.
+Когда {мне|я} было десять лет, мы жили в деревне. = When I was ten, we lived in a village.
+Сколько {ему|он} лет? Он выглядит очень молодо. = How old is he? He looks very young.
+В мае {ей|она} будет двадцать один год. = In May she will be twenty-one.
+Сколько лет {им|они}? — Двадцать и двадцать три. = How old are they? — Twenty and twenty-three.
+Скоро {тебе|ты} будет тридцать! = Soon you will be thirty!
+
+# age.let | Год, года, лет | After 1 (21, 31…): {год}. After 2, 3, 4 (22, 33…): {года}. After 5–20 and tens: {лет}. | год, года, лет
+Моему другу двадцать один {год}. = My friend is twenty-one.
+Их сыну три {года}. = Their son is three.
+Его жене сорок {лет}. = His wife is forty.
+Моему брату двадцать четыре {года}. = My brother is twenty-four.
+Бабушке восемьдесят один {год}. = Grandmother is eighty-one.
+Нашему городу восемьсот {лет}. = Our town is eight hundred years old.
+Девочке два {года}. = The little girl is two.
+Мне было тогда пятнадцать {лет}. = I was fifteen then.
+Сестре тридцать один {год}. = My sister is thirty-one.
+Сыну двенадцать {лет}. = My son is twelve.
+Этому зданию сто два {года}. = This building is a hundred and two years old.
+Отцу пятьдесят {лет}. = Father is fifty.
+Собаке четыре {года}. = The dog is four.
+Дедушке девяносто {лет}. = Grandfather is ninety.
+
+# dates | Пятое мая, пятого мая | The date itself is a neuter ordinal (число is understood): {сегодня пятое мая}. «On» a date is the genitive: {пятого мая}. The month is always genitive.
+Сегодня {пятое|пятый|пятый, пятая, пятого} мая. = Today is the fifth of May.
+Мы приехали {пятого|пятый|пятое, пятый, пятая} мая. = We arrived on the fifth of May.
+Какое сегодня число? — {Десятое|десятый|десятый, десятая, десятого} июня. = What is the date today? — The tenth of June.
+Экзамен будет {десятого|десятый|десятое, десятый, десятая} июня. = The exam will be on the tenth of June.
+Завтра {первое|первый|первый, первая, первого} сентября. = Tomorrow is the first of September.
+Занятия начинаются {первого|первый|первое, первый, первая} сентября. = Classes begin on the first of September.
+Вчера было {двадцатое|двадцатый|двадцатый, двадцатая, двадцатого} марта. = Yesterday was the twentieth of March.
+Он родился {двадцатого|двадцатый|двадцатое, двадцатый, двадцатая} марта. = He was born on the twentieth of March.
+Сегодня {третье|третий|третий, третья, третьего} апреля. = Today is the third of April.
+Отпуск начинается {третьего|третий|третье, третий, третья} апреля. = The vacation begins on the third of April.
+Война закончилась {девятого|девятый|девятое, девятый, девятая} мая. = The war ended on the ninth of May.
+Сегодня {тридцатое|тридцатый|тридцатый, тридцатая, тридцатого} ноября. = Today is the thirtieth of November.
+Сегодня первое {января|январь}. = Today is the first of January.
+Мой день рождения — седьмого {февраля|февраль}. = My birthday is on the seventh of February.
+Мы встретили друг друга восьмого {марта|март}. = We met each other on the eighth of March.
+Он приедет двенадцатого {апреля|апрель}. = He will arrive on the twelfth of April.
+Экзамены закончатся тридцатого {июня|июнь}. = The exams will end on the thirtieth of June.
+Отпуск начнётся первого {июля|июль}. = The vacation will begin on the first of July.
+Они были здесь десятого {августа|август}. = They were here on the tenth of August.
+Школа открывается первого {сентября|сентябрь}. = School opens on the first of September.
+Сегодня четырнадцатое {октября|октябрь}. = Today is the fourteenth of October.
+Командир приехал четвёртого {ноября|ноябрь}. = The commander arrived on the fourth of November.
+Каникулы начинаются двадцать пятого {декабря|декабрь}. = The break begins on the twenty-fifth of December.
+Мост построили шестого {мая|май}. = The bridge was built on the sixth of May.
+
+# drug | Друг друга | Only the second word changes, and a preposition goes between the two: {знают друг друга}, {думают друг о друге}, {были друг у друга}.
+Мы хорошо знаем друг {друга|друг}. = We know each other well.
+Они любят друг {друга|друг}. = They love each other.
+Братья очень похожи друг на {друга|друг}. = The brothers look very much like each other.
+Они часто думают друг о {друге|друг}. = They often think about each other.
+Мы давно не видели друг {друга|друг}. = We haven't seen each other for a long time.
+Соседи не понимают друг {друга|друг}. = The neighbours don't understand each other.
+Вчера мы были друг у {друга|друг} в гостях. = Yesterday we visited each other.
+Курсанты спрашивают друг {друга|друг} новые слова. = The cadets test each other on the new words.
+Они ничего не знают друг о {друге|друг}. = They know nothing about each other.
+Мы встретили друг {друга|друг} в Москве. = We met each other in Moscow.
+Сёстры никогда не забывают друг о {друге|друг}. = The sisters never forget about each other.
+Друзья долго смотрели друг на {друга|друг}. = The friends looked at each other for a long time.
+
+# pohozh | Похож, похожа, похожи | The short form agrees with the subject: {он похож}, {она похожа}, {оно похоже}, {они похожи}. | похож, похожа, похоже, похожи
+Сын {похож} на отца. = The son looks like his father.
+Дочь {похожа} на мать. = The daughter looks like her mother.
+Братья очень {похожи}. = The brothers are very much alike.
+Это здание {похоже} на театр. = This building looks like a theatre.
+Ты {похож} на своего дедушку, Антон. = You look like your grandfather, Anton.
+Марина {похожа} на известную артистку. = Marina looks like a well-known actress.
+Эти слова очень {похожи}. = These words are very similar.
+Это озеро {похоже} на море. = This lake looks like a sea.
+Мой брат не {похож} на меня. = My brother doesn't look like me.
+Вы {похожи} на вашу сестру. = You look like your sister.
+Наша собака {похожа} на волка. = Our dog looks like a wolf.
+Его лицо {похоже} на лицо отца. = His face resembles his father's.
+
+# pohozh.na | Похож на + accusative | The person someone resembles stands in the accusative after {на}: {похож на отца}, {похожа на бабушку}.
+Она похожа на {мать|мать}. = She looks like her mother.
+Мальчик похож на {отца|отец}. = The boy looks like his father.
+Он очень похож на {брата|брат}. = He looks very much like his brother.
+Внучка похожа на {бабушку|бабушка}. = The granddaughter looks like her grandmother.
+Я не похожа на {сестру|сестра}. = I don't look like my sister.
+Мой сын похож на {дедушку|дедушка}. = My son looks like his grandfather.
+Она похожа на {учительницу|учительница}. = She looks like a teacher.
+Этот мужчина похож на {преступника|преступник}. = This man looks like a criminal.
+Девочка похожа на {маму|мама}, а не на папу. = The girl looks like her mum, not her dad.
+Ты похож на {друга|друг} моего отца. = You look like a friend of my father's.
+Этот город похож на {деревню|деревня}. = This town looks like a village.
+Он похож на {учёного|учёный}. = He looks like a scientist.
+
+# when.asp | Aspect in «когда» and «пока» clauses | Two imperfectives: the actions went on at the same time ({когда он читал, она спала}). Two perfectives: one followed the other ({когда он прочитал книгу, он лёг спать}). After {пока} «while», imperfective.
+Когда Антон {читал|читать / прочитать} газету, Анна спала. = While Anton was reading the newspaper, Anna was asleep.
+Когда Антон {прочитал|читать / прочитать} газету, он пошёл на работу. = When Anton had read the newspaper, he went to work.
+Пока мама {готовила|готовить / приготовить} обед, дети играли во дворе. = While Mum was cooking dinner, the children played in the yard.
+Когда мама {приготовила|готовить / приготовить} обед, все сели за стол. = When Mum had made dinner, everyone sat down at the table.
+Когда мы {ужинали|ужинать / поужинать}, позвонил отец. = When we were having supper, Father called.
+Когда мы {поужинали|ужинать / поужинать}, мы пошли гулять. = When we had had supper, we went for a walk.
+Пока он {писал|писать / написать} письмо, она смотрела телевизор. = While he was writing the letter, she watched television.
+Когда он {написал|писать / написать} письмо, он пошёл на почту. = When he had written the letter, he went to the post office.
+Когда она {вспоминала|вспоминать / вспомнить} детство, она всегда улыбалась. = Whenever she recalled her childhood, she smiled.
+Когда она {вспомнила|вспоминать / вспомнить} его имя, было уже поздно. = When she remembered his name, it was already too late.
+Пока рабочие {строили|строить / построить} мост, мы ездили через лес. = While the workers were building the bridge, we drove through the forest.
+Когда рабочие {построили|строить / построить} мост, дорога стала короче. = When the workers had built the bridge, the road became shorter.
+Когда дети {завтракали|завтракать / позавтракать}, мама читала газету. = While the children were having breakfast, Mum read the newspaper.
+Когда дети {позавтракали|завтракать / позавтракать}, они пошли в школу. = When the children had had breakfast, they went to school.
+Пока курсанты {убирали|убирать / убрать} казарму, сержант стоял у двери. = While the cadets were cleaning the barracks, the sergeant stood at the door.
+Когда курсанты {убрали|убирать / убрать} казарму, они пошли на завтрак. = When the cadets had cleaned the barracks, they went to breakfast.
+Когда брат {учился|учиться / научиться} в институте, он жил в общежитии. = When my brother studied at the institute, he lived in a dormitory.
+Когда сын {научился|учиться / научиться} читать, ему было пять лет. = When my son learned to read, he was five.
+Пока мы {отдыхали|отдыхать / отдохнуть} на море, соседи смотрели за нашей собакой. = While we were on holiday at the sea, the neighbours looked after our dog.
+Когда мы {отдохнули|отдыхать / отдохнуть}, мы пошли дальше. = When we had rested, we walked on.
+
+# asp21 | Remember, forget, meet, build: one time or many | Perfective for one finished event: {вспомнил}, {забыл}, {встретил}, {построил}. Imperfective for something repeated, habitual or in progress: {часто вспоминал}, {всегда забывал}, {встречал каждый день}, {долго строил}.
+Вчера Олег {встретил|встречать / встретить} старого друга. = Yesterday Oleg met an old friend.
+Каждое утро она {встречала|встречать / встретить} соседа у лифта. = Every morning she met her neighbour at the elevator.
+Он вдруг {вспомнил|вспоминать / вспомнить}, что забыл ключи дома. = He suddenly remembered that he had left his keys at home.
+Дедушка часто {вспоминал|вспоминать / вспомнить} войну. = Grandfather often recalled the war.
+Она опять {забыла|забывать / забыть} зонтик в автобусе. = She has left her umbrella on the bus again.
+В школе он всегда {забывал|забывать / забыть} тетради дома. = At school he always left his notebooks at home.
+Этот мост {построили|строить / построить} за два года. = This bridge was built in two years.
+Эту церковь {строили|строить / построить} сорок лет. = This church took forty years to build.
+Мальчик увидел собаку и {побежал|бежать / побежать} домой. = The boy saw the dog and ran off home.
+Мы наконец {вспомнили|вспоминать / вспомнить} его фамилию. = We finally remembered his surname.
+Бабушка часто {забывала|забывать / забыть}, где лежат очки. = Grandmother often forgot where her glasses were.
+В аэропорту нас {встретил|встречать / встретить} водитель. = A driver met us at the airport.
+Раньше отец всегда {встречал|встречать / встретить} нас на вокзале. = Father always used to meet us at the station.
+Сосед {построил|строить / построить} дом и продал его. = The neighbour built a house and sold it.
+Они долго {строили|строить / построить} новую школу. = They spent a long time building the new school.
+Я никогда не {забуду|забывать / забыть} этот день. = I will never forget this day.
+Не {забудь|забывать / забыть} паспорт! = Don't forget your passport!
+Не {забывайте|забывать / забыть} нас, пишите! = Don't forget us, write!
+Ты {вспомнишь|вспоминать / вспомнить} меня, когда увидишь эту фотографию. = You will remember me when you see this photograph.
+Завтра я {встречу|встречать / встретить} сестру на вокзале. = Tomorrow I will meet my sister at the station.
+
+# conj21 | Бегу, выгляжу, забуду, встречу | {Бежать}: {бегу}, {бежишь}, {бегут}. {Выглядеть}: {выгляжу}, {выглядишь}. {Забыть}: {забуду}. {Встретить}: {встречу}, {встретишь}. {Помнить}: {помню}. {Строить}: {строю}.
+Я {бегу|бежать} на автобус. = I am running for the bus.
+Куда ты {бежишь|бежать}? = Where are you running to?
+Мальчик {бежит|бежать} в школу. = The boy is running to school.
+Мы {бежим|бежать} на урок. = We are running to class.
+Почему вы {бежите|бежать}? = Why are you running?
+Солдаты {бегут|бежать} на построение. = The soldiers are running to formation.
+Я {бегаю|бегать} каждое утро. = I go running every morning.
+Ты {бегаешь|бегать} в парке или на стадионе? = Do you run in the park or at the stadium?
+Дети {бегают|бегать} во дворе. = The children are running about in the yard.
+Я {выгляжу|выглядеть} сегодня плохо? = Do I look bad today?
+Ты прекрасно {выглядишь|выглядеть}! = You look wonderful!
+Он {выглядит|выглядеть} очень молодо. = He looks very young.
+Вы отлично {выглядите|выглядеть}. = You look excellent.
+Они {выглядят|выглядеть} как братья. = They look like brothers.
+Я хорошо {помню|помнить} этот день. = I remember that day well.
+Ты {помнишь|помнить} его лицо? = Do you remember his face?
+Мы {помним|помнить} эту войну. = We remember this war.
+Они не {помнят|помнить}, как он выглядел. = They don't remember what he looked like.
+Я часто {вспоминаю|вспоминать} школу. = I often recall my school days.
+Он {вспоминает|вспоминать} детство. = He recalls his childhood.
+Я всегда {забываю|забывать} его имя. = I always forget his name.
+Почему ты всё {забываешь|забывать}? = Why do you forget everything?
+Я не {забуду|забыть} вас. = I will not forget you.
+Ты {забудешь|забыть} этот адрес, запиши его. = You will forget this address; write it down.
+Они {забудут|забыть} об этом через неделю. = They will forget about it in a week.
+Я {встречу|встретить} вас в аэропорту. = I will meet you at the airport.
+Ты {встретишь|встретить} меня после работы? = Will you meet me after work?
+Он {встретит|встретить} гостей на вокзале. = He will meet the guests at the station.
+Мы {встречаем|встречать} новый год дома. = We see the New Year in at home.
+Я {вспомню|вспомнить} его фамилию, подождите. = I will remember his surname, wait.
+Сейчас они {строят|строить} новый мост. = They are building a new bridge now.
+Я {строю|строить} дом в деревне. = I am building a house in the village.
+Через год здесь {построят|построить} школу. = In a year a school will be built here.
+Мы {построим|построить} дом у озера. = We will build a house by the lake.
+
+# begat | Бегать or бежать | {Бежать} is running in one direction, right now. {Бегать} is running as a habit, back and forth, or with no direction.
+Каждое утро я {бегаю|бегать / бежать} в парке. = Every morning I run in the park.
+Смотри, куда {бежит|бегать / бежать} этот мальчик? = Look, where is that boy running to?
+Он сейчас {бежит|бегать / бежать} на автобус. = He is running for the bus right now.
+Дети весь день {бегают|бегать / бежать} во дворе. = The children run about in the yard all day.
+Ты часто {бегаешь|бегать / бежать}? — Три раза в неделю. = Do you run often? — Three times a week.
+Солдаты {бегут|бегать / бежать} к казарме. = The soldiers are running towards the barracks.
+Моя сестра {бегает|бегать / бежать} каждый вечер. = My sister goes running every evening.
+Куда вы {бежите|бегать / бежать}? Урок уже закончился. = Where are you running to? The lesson is already over.
+Собака {бегает|бегать / бежать} вокруг дома. = The dog is running around the house.
+Я опаздываю и {бегу|бегать / бежать} на вокзал. = I am late and am running to the station.
+Зимой мы {бегаем|бегать / бежать} в спортзале. = In winter we run in the gym.
+Вон {бегут|бегать / бежать} наши курсанты: они опаздывают на построение. = There go our cadets, running: they are late for formation.
+Вчера он {бегал|бегать / бежать} в парке целый час. = Yesterday he ran in the park for a whole hour.
+Когда я его встретил, он {бежал|бегать / бежать} на работу. = When I met him, he was running to work.
+
+# adj.desc | Describing a person | The adjective agrees with what it describes: {длинный нос}, {длинная борода}, {длинное лицо}, {длинные волосы}.
+У неё {длинные|длинный} волосы. = She has long hair.
+У него {короткая|короткий} борода. = He has a short beard.
+У этого спортсмена {широкие|широкий} плечи. = This athlete has broad shoulders.
+У девушки {узкое|узкий} лицо. = The girl has a narrow face.
+У дедушки {седая|седой} голова. = Grandfather has a grey head.
+У моего брата {рыжие|рыжий} усы. = My brother has a ginger moustache.
+У мальчика {карие|карий} глаза. = The boy has brown eyes.
+У сестры {русые|русый} волосы. = My sister has dark blond hair.
+Наш сосед — {полный|полный} мужчина. = Our neighbour is a heavyset man.
+Его жена — {стройная|стройный} женщина. = His wife is a slender woman.
+У него очень {сильные|сильный} руки. = He has very strong hands.
+У ребёнка {слабое|слабый} сердце. = The child has a weak heart.
+Это {известный|известный} учёный. = This is a well-known scientist.
+Какая {привлекательная|привлекательный} девушка! = What an attractive girl!
+У неё {симпатичное|симпатичный} лицо. = She has a nice face.
+Этот солдат очень {худой|худой}. = This soldier is very thin.
+У бабушки {маленькие|маленький} руки. = Grandmother has small hands.
+У него {длинный|длинный} нос. = He has a long nose.
+Его лицо было {худое|худой} и усталое. = His face was thin and tired.
+У неё {короткие|короткий} волосы. = She has short hair.
+Это наша {средняя|средний} дочь. = This is our middle daughter.
+
+# body | Глаза, уши, плечи: irregular plurals | {глаз} → {глаза}, {ухо} → {уши}, {плечо} → {плечи}, {рука} → {руки}, {нога} → {ноги}, {лицо} → {лица}.
+У неё большие голубые {глаза|глаз|глазы, глаз, глазов}. = She has big blue eyes.
+У зайца длинные {уши|ухо|ухи, уха, ухо}. = A hare has long ears.
+У него широкие {плечи|плечо|плеча, плечо, плечу}. = He has broad shoulders.
+У ребёнка маленькие {руки|рука|рука, руку, руке}. = The child has small hands.
+У неё длинные {ноги|нога|нога, ногу, ноге}. = She has long legs.
+Я помню их {лица|лицо|лицо, лицы, лице}. = I remember their faces.
+У мальчика чёрные {волосы|волос|волоса, волосу, волос}. = The boy has black hair.
+У этого мужчины большие {усы|ус|ус, уса, усу}. = This man has a big moustache.
+Закройте {глаза|глаз|глазы, глаз, глазу}. = Close your eyes.
+У меня болят {уши|ухо|ухи, уха, ухо}. = My ears hurt.
+
+# vokrug | Вокруг, впереди, позади + genitive | These three prepositions take the genitive: {вокруг дома}, {впереди колонны}, {позади казармы}.
+Вокруг {дома|дом} растут деревья. = Trees grow around the house.
+Мы шли вокруг {озера|озеро}. = We walked around the lake.
+Дети бегают вокруг {стола|стол}. = The children are running around the table.
+Впереди {автобуса|автобус} ехала машина полиции. = A police car was driving ahead of the bus.
+Позади {школы|школа} есть стадион. = Behind the school there is a stadium.
+Командир идёт впереди {роты|рота}. = The commander walks ahead of the company.
+Позади {гостиницы|гостиница} начинается лес. = The forest begins behind the hotel.
+Вокруг {города|город} построили новую дорогу. = A new road was built around the town.
+Впереди {поезда|поезд} был мост. = Ahead of the train there was a bridge.
+Он построил забор вокруг {сада|сад}. = He built a fence around the garden.
+Позади {церкви|церковь} находится старый парк. = Behind the church there is an old park.
+Впереди {машины|машина} бежала собака. = A dog was running ahead of the car.
+Туристы стояли вокруг {памятника|памятник}. = The tourists stood around the monument.
+Позади {казармы|казарма} курсанты играют в футбол. = Behind the barracks the cadets are playing football.
+Вокруг {головы|голова} у неё был шарф. = She had a scarf round her head.
+Впереди {колонны|колонна} шёл старшина. = The first sergeant walked at the head of the column.

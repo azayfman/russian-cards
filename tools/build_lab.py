@@ -131,10 +131,10 @@ unknown, ambiguous = [], []
 GEN_BEFORE = set('''нет два две три четыре оба обе полтора полторы у из до после около без для от с со много мало сколько немного несколько больше меньше стакан стакана бутылка бутылку бутылки чашка чашку чашки пачка пачку пачки кусок куска
     ложка ложки ложку стакана килограмм килограмма литр литра половина половину половины пол цвет цвета центр центра было будет кроме вместо напротив мимо вокруг против среди ни'''.split())
 PL_BEFORE = set('эти все мои твои наши ваши свои такие какие многие некоторые другие разные'.split())
-PREFER = {'начал': 'на́чал', 'продуктов': 'проду́ктов', 'добры': 'добры́', 'парке': 'па́рке', 'утра': 'утра́', 'вечера': 'ве́чера', 'минут': 'мину́т', 'потом': 'пото́м', 'домой': 'домо́й', 'пока': 'пока́', 'мою': 'мою́', 'моей': 'мое́й', 'большой': 'большо́й', 'большая': 'больша́я', 'большие': 'больши́е', 'большое': 'большо́е', 'большую': 'большу́ю', 'большим': 'больши́м', 'больших': 'больши́х',
+PREFER = {'сорока': 'сорока́', 'начал': 'на́чал', 'продуктов': 'проду́ктов', 'добры': 'добры́', 'парке': 'па́рке', 'утра': 'утра́', 'вечера': 'ве́чера', 'минут': 'мину́т', 'потом': 'пото́м', 'домой': 'домо́й', 'пока': 'пока́', 'мою': 'мою́', 'моей': 'мое́й', 'большой': 'большо́й', 'большая': 'больша́я', 'большие': 'больши́е', 'большое': 'большо́е', 'большую': 'большу́ю', 'большим': 'больши́м', 'больших': 'больши́х',
           'большого': 'большо́го', 'большом': 'большо́м', 'дорогой': 'дорого́й', 'дорогая': 'дорога́я', 'дорогие': 'дороги́е', 'дорогое': 'дорого́е', 'дорогую': 'дорогу́ю', 'дорого': 'до́рого', 'мало': 'ма́ло', 'часов': 'часо́в', 'часы': 'часы́', 'пошли': 'пошли́', 'нашли': 'нашли́', 'пили': 'пи́ли',
           'знаком': 'знако́м', 'вести': 'вести́', 'жил': 'жил', 'города': None, 'видите': 'ви́дите', 'ходите': 'хо́дите', 'любите': 'лю́бите', 'пишите': 'пиши́те', 'смотрите': 'смо́трите', 'купите': 'ку́пите', 'скажите': 'скажи́те', 'покажите': 'покажи́те', 'уже': 'уже́', 'тоже': 'то́же'}
-SOFT = {'начало': 'на́чало', 'метров': 'ме́тров', 'лесе': 'ле́се', 'начала': 'начала́', 'масла': 'ма́сла', 'сахара': 'са́хара', 'яйца': 'я́йца', 'полка': 'по́лка', 'дорога': 'доро́га', 'видно': 'ви́дно', 'километров': 'киломе́тров', 'страны': 'страны́', 'лета': 'ле́та', 'воды': 'воды́', 'города': 'го́рода', 'письма': 'письма́', 'окна': 'окна́', 'слова': 'сло́ва', 'места': 'ме́ста', 'дела': 'де́ла', 'моря': 'мо́ря', 'поля': 'по́ля',
+SOFT = {'кольца': 'ко́льца', 'самом': 'са́мом', 'звонок': 'звоно́к', 'парком': 'па́рком', 'другом': 'дру́гом', 'снега': 'сне́га', 'судьи': 'судьи́', 'бороды': 'бороды́', 'глаза': 'глаза́', 'лица': 'ли́ца', 'волос': 'во́лос', 'синее': 'си́нее', 'роста': 'ро́ста', 'начало': 'на́чало', 'метров': 'ме́тров', 'лесе': 'ле́се', 'начала': 'начала́', 'масла': 'ма́сла', 'сахара': 'са́хара', 'яйца': 'я́йца', 'полка': 'по́лка', 'дорога': 'доро́га', 'видно': 'ви́дно', 'километров': 'киломе́тров', 'страны': 'страны́', 'лета': 'ле́та', 'воды': 'воды́', 'города': 'го́рода', 'письма': 'письма́', 'окна': 'окна́', 'слова': 'сло́ва', 'места': 'ме́ста', 'дела': 'де́ла', 'моря': 'мо́ря', 'поля': 'по́ля',
         'цены': 'цены́', 'реки': 'реки́', 'горы': 'го́ры', 'руки': 'руки́', 'ноги': 'ноги́', 'семьи': 'семьи́', 'сестры': 'сестры́', 'жены': 'жены́', 'войны': 'войны́', 'зимы': 'зимы́', 'весны': 'весны́', 'стены': 'стены́', 'земли': 'земли́', 'игры': 'игры́', 'травы': 'травы́', 'головы': 'головы́',
         'учителя': 'учи́теля', 'доктора': 'до́ктора', 'поезда': 'по́езда', 'вечера': 'ве́чера', 'берега': 'бе́рега', 'леса': 'ле́са', 'острова': 'о́строва', 'номера': 'но́мера', 'адреса': 'а́дреса', 'дома': 'до́ма', 'цвета': 'цве́та', 'года': 'го́да', 'мира': 'ми́ра'}
 def by_context(tok, cand, prev, nxt, ctx=''):
@@ -151,7 +151,7 @@ def by_context(tok, cand, prev, nxt, ctx=''):
     imp = [x for x in cand if x.endswith(('и́те', 'и́', 'и́тесь', 'и́сь'))]      # но́сите (you wear) or носи́те (wear!)
     if imp and len(cand) == 2 and k.endswith(('ите', 'и', 'итесь', 'ись')) and any(key(x) in form2lem and LEM['verbs'].get(l) for x in cand for l in form2lem.get(key(x), ())):
         ind = next(x for x in cand if x not in imp)
-        if k.endswith(('ите', 'итесь')): return ind if re.search(r'(^|\s)вы(\s|$)', ctx) else imp[0] if '!' in nxt or re.search('пожалуйста|будьте|давайте', ctx + ' ' + nxt) else None
+        if k.endswith(('ите', 'итесь')): return ind if re.search(r'(^|\s)вы(\s|$)', ctx) else imp[0] if '!' in nxt or not ctx.strip() or re.search('пожалуйста|будьте|давайте', ctx + ' ' + nxt) else None      # a sentence that opens with the verb is a command
     sg, pl = set(), set()
     for lk in form2lem.get(k, ()):
         for r in LEM['nouns'].get(lk, []):
@@ -162,7 +162,7 @@ def by_context(tok, cand, prev, nxt, ctx=''):
     exact = {x for x in cand if bare(x) == tok.lower()}      # сестры is not сёстры
     if len(exact) == 1: return next(iter(exact))
     return SOFT.get(k)      # the commoner reading, when nothing around the word decides
-def stress(text, where='', before=''):
+def stress(text, where='', before='', quiet=False, after=''):
     text = acc(text)
     def fix(m):
         tok = m.group(0)
@@ -174,11 +174,14 @@ def stress(text, where='', before=''):
         cand = own.get(k) or {x for x in FORMS.get(k, ()) if A in x or 'ё' in x}
         cand = {x for x in cand if len(bare(x)) == len(tok)}
         if not cand:
-            if k not in FORMS and not is_name(tok) and not course_like(k): unknown.append((tok, where))
+            if k not in FORMS and not is_name(tok) and not course_like(k) and not quiet: unknown.append((tok, where))
             return tok
+        if len(cand) > 1 and is_name(tok): return tok
+        if len(cand) > 1 and is_name(tok): return tok
+        if len(cand) > 1 and is_name(tok): return tok
         if len(cand) > 1:
-            pw = re.findall('[а-яёА-ЯЁ' + A + r'\d]+', before + ' ' + text[:m.start()]); nw = re.findall('[а-яёА-ЯЁ' + A + r'\d]+', text[m.end():])
-            v = by_context(tok, cand, bare(pw[-1]).lower() if pw else '', bare(' '.join(nw[:3])).lower() + (' !' if '!' in text[m.end():] else ''), bare(' '.join(pw[-6:])).lower())
+            pw = re.findall('[а-яёА-ЯЁ' + A + r'\d]+', before + ' ' + text[:m.start()]); nw = re.findall('[а-яёА-ЯЁ' + A + r'\d]+', text[m.end():] + ' ' + after)
+            v = by_context(tok, cand, bare(pw[-1]).lower() if pw else '', bare(' '.join(nw[:3])).lower() + (' !' if '!' in text[m.end():] + after else ''), bare(' '.join(pw[-6:])).lower())
             if not v or key(v) != k: ambiguous.append((tok, sorted(cand), where)); return tok
             cand = {v}
         v = next(iter(cand)); res = ''; j = 0
@@ -190,7 +193,7 @@ def stress(text, where='', before=''):
     return re.sub('[а-яёА-ЯЁ' + A + ']+', fix, text)
 NAMES = set('''анна иван мария сергей ольга виктор нина павел антон лена саша маша катя наташа дима игорь олег андрей таня борис вера юра миша света алексей елена николай ирина татьяна владимир михаил пётр петр максим денис марина лариса галина
     аня ваня коля оля юля костя лёша леша наталья екатерина дмитрий юрий александр александра евгений евгения светлана людмила надежда любовь роман кирилл артём артем егор илья никита даша дарья полина софья соня зоя лиза вика виктория ксения алина тимур руслан марат
-    иванов иванова петров петрова смирнов смирнова соколов соколова кузнецов кузнецова попов попова волков волкова морозов морозова новиков новикова орлов орлова павлов павлова фёдоров федоров фёдорова федорова лебедев лебедева козлов козлова
+    белов белова орлов орлова иванов иванова петров петрова смирнов смирнова соколов соколова кузнецов кузнецова попов попова волков волкова морозов морозова новиков новикова орлов орлова павлов павлова фёдоров федоров фёдорова федорова лебедев лебедева козлов козлова
     джон мэри том анна-мария майкл джеймс сара эмма роберт дэвид линда билл смит джонсон браун миллер
     москва петербург санкт-петербург россия америка киев минск казань сочи новосибирск владивосток екатеринбург иркутск байкал волга нева сибирь урал кавказ крым арбат кремль эрмитаж калифорния монтерей вашингтон нью-йорк техас флорида лондон париж берлин рим токио пекин китай
     германия франция англия италия испания япония канада мексика украина беларусь казахстан грузия армения турция египет индия европа азия африка аляска мурманск омск томск самара воронеж ростов волгоград красноярск хабаровск якутск калининград севастополь ялта одесса рига таллин вильнюс
@@ -199,7 +202,7 @@ NAMES = set('''анна иван мария сергей ольга виктор
 def is_name(tok):
     if not tok[:1].isupper(): return False
     k = key(tok)
-    return any(k == n or (len(n) >= 4 and k[:max(3, len(n) - 2)] == n[:max(3, len(n) - 2)] and abs(len(k) - len(n)) <= 3) for n in NAMES)
+    return any(k == n or (len(n) >= 4 and k[:max(3, len(n) - 2)] == n[:max(3, len(n) - 2)] and abs(len(k) - len(n)) <= 3) or (len(n) == 3 and k[:2] == n[:2] and len(k) <= 4) for n in NAMES)
 
 # ---------------------------------------------------------------- what each lesson has taught (for the vocabulary check)
 form2lem = {}
@@ -231,7 +234,7 @@ for lk in list(MAN) + ['наш', 'ваш', 'один', 'быть']:      # the f
         for s, v in f.items():
             if s != '_asp':
                 for x in v: FORMS.setdefault(key(x), set()).add(x); form2lem.setdefault(key(x), set()).add(lk)
-for x in "по'рте ле'се".split(): FORMS.setdefault(key(acc(x)), set()).add(acc(x))
+for x in "по'рте ле'се двои'х трои'х двои'м двои'ми".split(): FORMS.setdefault(key(acc(x)), set()).add(acc(x))
 for x in "напи'сано сде'лано ска'зано закры'то откры'то за'нято гото'во ну'жно".split(): FORMS.setdefault(key(acc(x)), set()).add(acc(x))
 for x in "пяти' шести' семи' восьми' девяти' десяти' двадцати' тридцати' сорока' ста пятью' шестью' семью' восемью' девятью' десятью' двух трёх четырёх двум трём четырём двумя' тремя' четырьмя' обо'их обе'их полу'тора полу'торы".split(): FORMS.setdefault(key(acc(x)), set()).add(acc(x))
 COURSE_KEYS = sorted(k for k in acc_set if len(k) >= 6)
@@ -284,6 +287,7 @@ def group(slot):      # forms that make sensible wrong answers for one another
     if slot.startswith('imperative'): return ['imperative_sg', 'imperative_pl', 'inf', 'presfut_sg2', 'presfut_pl2']
     if slot == 'inf': return ['presfut_sg1', 'presfut_sg3', 'presfut_pl3', 'past_m', 'past_pl']
     if slot.startswith('short') or slot == 'comparative': return ['short_m', 'short_f', 'short_n', 'short_pl', 'decl_m_nom', 'decl_f_nom', 'decl_n_nom', 'decl_pl_nom']
+    if slot.startswith('decl') and slot.endswith('_nom'): return ['decl_m_nom', 'decl_f_nom', 'decl_n_nom', 'decl_pl_nom']      # naming something: the other genders are the natural mistakes
     if slot.startswith('decl'): g = slot.split('_')[1]; return [f'decl_{g}_{c}' for c in CASES]
     num = slot.split('_')[0]; return [f'{num}_{c}' for c in CASES] if num in ('sg', 'pl') else CASES
 def one_word(word, lemma, n, seed):
@@ -431,11 +435,11 @@ def build_sentences(n, files):
             a_out = ans if A in acc(ans) or "'" in ans else (st_ans or ans)
             pre, post = ru[:m.start()], ru[m.end():]
             a_out = stress(cap_like(a_out, ans) if st_ans and a_out == st_ans else a_out, where, pre)
-            wrong = [mono(stress(cap_like(w, ans), where)) for w in wrong]; a_out = mono(a_out)
+            wrong = [mono(stress(cap_like(w, ans), where, quiet=True)) for w in wrong]      # a wrong choice may be a form that does not exist; a_out = mono(a_out)
             if re.search(r"(^|[\s,«(-])(я|ты)[\s,]", ' ' + bare(ru).lower()) and len(answers) == 1 and verified and len(words) == 1:
                 ee = [f for l in hl for t, f in entries(l) if t == 'v']
                 if any(s in ('past_m', 'past_f') for f in ee for s in slots_of(f, ans)): REPORT and print('  gender?', where, filled)
-            row = [ident(filled, used), cur, stress(pre, where) + '{}' + stress(post, where, pre + ' ' + ans), a_out, stress(hint, where) if hint else '', wrong, en]
+            row = [ident(filled, used), cur, stress(pre, where, '', False, ans + post) + '{}' + stress(post, where, pre + ' ' + ans), a_out, stress(hint, where) if hint else '', wrong, en]
             if len(answers) > 1: row.append([stress(a, where) for a in answers[1:]])
             items.append(row); stats['s'] += 1
     return {'n': n, 'tags': tags, 'items': items}

@@ -1,0 +1,107 @@
+[ref] Бабушка подарила внуку часы, которые ей оставил дедушка. Он носит их каждый день.
+= Grandmother gave her grandson the watch that Grandfather had left her. He wears it every day.
+? Who wears the watch every day?
++ The grandson.
+~ A man in the family.
+- The grandfather.
+x The grandmother.
+! The grandfather «оставил» the watch, so he is no longer the one wearing it; the grandson is the one who received it. «Он» cannot be the grandmother.
+
+[infer] Олег женат уже пять лет, а его младший брат до сих пор холостяк. Мама каждый праздник спрашивает его: «Ну когда же?»
+= Oleg has been married for five years, and his younger brother is still a bachelor. Every holiday Mum asks him: "Well, when?"
+? What is the mother asking about?
++ When her younger son will finally get married.
+~ When there will be a wedding in the family.
+- When Oleg will have children.
+x When Oleg will get divorced.
+! «Его» follows «младший брат… холостяк», and «до сих пор» shows that this is what she is waiting for. Oleg is already married; children are not mentioned.
+
+[num] На свадьбу пригласили шестьдесят гостей. Родственников жениха было двадцать, родственников невесты — на пять больше, а остальные — друзья.
+= Sixty guests were invited to the wedding. The groom had twenty relatives there, the bride five more than that, and the rest were friends.
+? How many friends were invited?
++ Fifteen.
+~ Fewer than the relatives of either family.
+- Thirty-five.
+x Forty-five.
+! The bride's side is 20 + 5 = 25, so relatives are 45 and friends 60 − 45 = 15. Forty-five is the relatives; thirty-five forgets the groom's side.
+
+[cause] Марина рассердилась на мужа не потому, что он забыл купить торт, а потому, что он сказал: «Ничего, это просто день рождения».
+= Marina got angry with her husband not because he forgot to buy the cake but because he said: "Never mind, it's only a birthday."
+? Why was Marina angry?
++ Because he brushed her birthday aside as unimportant.
+~ Because of something her husband said.
+- Because he forgot to buy the cake.
+x Because he bought the wrong cake.
+! «Не потому, что… а потому, что…» rejects the first reason and gives the second. The forgotten cake is the cause the sentence rules out.
+
+[tone] — Дядя Коля опять будет петь? — Конечно. Какая же свадьба без дяди Коли! Гости, правда, каждый раз уходят немного раньше.
+= "Is Uncle Kolya going to sing again?" "Of course. What is a wedding without Uncle Kolya! The guests, it's true, leave a little earlier each time."
+? What is implied about Uncle Kolya's singing?
++ It is a family tradition that nobody actually enjoys.
+~ He sings at every wedding.
+- The family is trying to stop him from singing.
+x The guests stay late to hear him.
+! «Какая же свадьба без…» accepts him as tradition; the last sentence, with «правда», quietly admits the effect on the guests. Nobody is stopping him.
+
+[detail] Своей племяннице тётя Вера подарила куклу, а племяннику — мяч. Но через час девочка играла в футбол, а мальчик сидел с куклой.
+= Aunt Vera gave her niece a doll and her nephew a ball. But an hour later the girl was playing football and the boy was sitting with the doll.
+? What became of the presents?
++ The children swapped: the girl took the ball and the boy the doll.
+~ The children did not play with their own presents.
+- The aunt gave the ball to the girl by mistake.
+x Each child played with the toy he or she was given.
+! The first sentence says who got what; «но через час» shows the exchange. The aunt made no mistake: the children did the swapping.
+
+[seq] Они познакомились в мае, в сентябре поженились, а через год у них родилась дочь.
+= They met in May, got married in September, and a year later their daughter was born.
+? When was the daughter born?
++ In the September of the following year.
+~ The year after the wedding.
+- In May, a year after they met.
+x Before the wedding.
+! «Через год» counts from the event just named, the September wedding.
+
+[vocab] Сестра давно замужем, а я всё ещё не женат.
+= My sister has long been married, and I am still not married.
+? What do we learn about the speaker?
++ He is a man, and unmarried.
+~ The speaker is not married.
+- She is an unmarried woman.
+x He got married long ago.
+! «Женат» is said only of a man; a woman is «замужем». So the form of the word gives the speaker's sex as well.
+
+[main] У нас в семье день рождения — главный праздник. В этот день нельзя работать, нельзя сердиться, и все должны позвонить, даже те, кто живёт на другом конце страны.
+= In our family a birthday is the main holiday. On that day you may not work, you may not be cross, and everyone must call, even those who live at the other end of the country.
+? What is the main idea?
++ In this family a birthday is a serious occasion with rules that everyone keeps.
+~ Birthdays matter a great deal in this family.
+- Everyone in the family has to travel home for each birthday.
+x The family pays little attention to birthdays.
+! The first sentence states the idea and the rest lists the rules. Calling is required; travelling home is not.
+
+[infer] — Что подарить папе? Галстук у него есть, часы тоже. — Подари ему билет на футбол: он давно говорит, что хочет пойти на стадион.
+= "What shall I give Dad? He has a tie, and a watch too." "Give him a football ticket: he has been saying for a long time that he wants to go to the stadium."
+? Why is the ticket suggested?
++ It is something he wants and does not already have.
+~ He likes football.
+- He has neither a tie nor a watch.
+x He has never liked ties.
+! The first speaker rules out what he already owns; the second names a wish he has voiced for a long time.
+
+[purpose] Дорогая Анна Петровна! Поздравляем Вас с днём рождения! Желаем здоровья, счастья и чтобы внуки звонили каждый день. Ваши соседи Ивановы.
+= Dear Anna Petrovna! Happy birthday! We wish you health, happiness, and that your grandchildren may call every day. Your neighbours the Ivanovs.
+? What is this text?
++ A birthday greeting from her neighbours, with their wishes for her.
+~ A greeting card.
+- An invitation to a birthday party.
+x A letter from her grandchildren.
+! «Поздравляем» and «желаем» make it a greeting; the signature says who sends it. No one is invited anywhere.
+
+[cause] Свадьбу отмечали не в ресторане, а дома: невеста сказала, что бабушке девяносто лет и ей трудно ездить.
+= The wedding was celebrated not in a restaurant but at home: the bride said that her grandmother is ninety and finds it hard to travel.
+? Why was the wedding held at home?
++ So that the ninety-year-old grandmother could be there.
+~ For the sake of an elderly relative.
+- Because a restaurant would have cost too much.
+x Because the grandmother refused to come.
+! The reason follows the colon. Money is not mentioned, and the grandmother's difficulty is in travelling, not in willingness.

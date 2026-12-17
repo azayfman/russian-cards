@@ -1,0 +1,91 @@
+@ Разговор с тренером | интервью | A talk with a coach
+— Анна Сергеевна, вы двадцать лет тренируете детей. С чего начинается спорт?
+— С интереса. Если ребёнку скучно, он не будет заниматься, даже если родители очень хотят. Я всегда говорю родителям: не спрашивайте сына, выиграл ли он. Спросите, было ли ему интересно.
+— Но спорт — это победы.
+— Спорт — это прежде всего работа. Победы приходят к тем, кто умеет проигрывать. Мой лучший ученик первые два года проигрывал всем. Сейчас он в сборной страны.
+— Сколько раз в неделю должен тренироваться ребёнок?
+— Маленький — два-три раза, и не больше часа. Многие родители думают: чем больше, тем лучше. На самом деле в десять лет ребёнок должен ещё успевать играть во дворе и читать книги.
+— Чем вы гордитесь?
+— Не чемпионами. Я горжусь тем, что мои бывшие ученики до сих пор занимаются спортом, хотя им уже за сорок.
+= "Anna Sergeyevna, you have been coaching children for twenty years. Where does sport begin?"
+= "With interest. If a child is bored, he will not keep at it, even if his parents want it very much. I always say to parents: don't ask your son whether he won. Ask whether he found it interesting."
+= "But sport means victories."
+= "Sport is above all work. Victories come to those who know how to lose. My best pupil lost to everyone for his first two years. Now he is on the national team."
+= "How many times a week should a child train?"
+= "A small one, two or three times, and no more than an hour. Many parents think: the more, the better. In fact, at ten a child should still have time to play in the yard and to read books."
+= "What are you proud of?"
+= "Not of champions. I am proud that my former pupils still do sport, though they are over forty by now."
+* прежде всего — above all; успевать — to have time (to); чем больше, тем лучше — the more, the better; за сорок — over forty; ученик — pupil
+? [main] What is the coach's central message?
++ For children, interest and patient work matter more than winning. // She begins with interest, calls sport work, and plays down victories and champions throughout.
+~ Children should enjoy sport. // True, but it leaves out what she says about work and about losing.
+- Children should not compete at all. // She speaks of victories coming in time; she does not reject competition.
+x Winning is the purpose of sport for children. // That is the interviewer's suggestion, which she corrects.
+^ С интереса | Спорт — это прежде всего работа
+? [purpose] Why does she mention her best pupil?
++ To show that those who can bear losing at the start may succeed later. // He is her proof for «победы приходят к тем, кто умеет проигрывать».
+~ To give an example of a pupil who succeeded. // True, but the point of the example is his two years of defeats.
+- To show that talent can be seen from the first day. // He lost to everyone for two years.
+x To show that a child who loses should change sports. // He stayed and reached the national team.
+^ Мой лучший ученик первые два года проигрывал всем
+? [detail] What does she advise parents to ask their child?
++ Whether it was interesting, not whether he won. // Both halves are in her first answer.
+~ How the training went. // True in spirit, but she names the exact question.
+- Whether the coach was strict. // Strictness is not mentioned.
+x How many points he scored. // That is the kind of question she warns against.
+^ Спросите, было ли ему интересно
+? [infer] What does she think of the training load for a ten-year-old?
++ It should leave time for play and reading; more is not better. // She quotes the parents' rule and answers it with «на самом деле».
+~ It should be limited. // True, but she says why and how.
+- It should be as heavy as possible, to make champions. // That is the view she argues against.
+x Children of ten should not train at all. // She recommends two or three times a week.
+^ в десять лет ребёнок должен ещё успевать играть во дворе и читать книги
+? [detail] What is she proud of?
++ That her former pupils still do sport in their forties. // «Я горжусь тем, что…» says so directly.
+~ That her pupils came to love sport for good. // True, but the text gives the fact that shows it.
+- The champions she has trained. // «Не чемпионами» rules this out in two words.
+x Her own victories as an athlete. // Her own career is not mentioned.
+^ мои бывшие ученики до сих пор занимаются спортом
+
+@ Итоги школьного турнира | заметка | Results of the school tournament
+В субботу в нашей школе закончился турнир по настольному теннису. Играли шесть классов, каждый с каждым.
+Первое место занял десятый «А»: он выиграл все пять матчей. Второе место — у девятого «Б», который проиграл только чемпиону. Третье место заняли восьмиклассники: три победы и два поражения.
+Самым интересным был матч между десятым «А» и девятым «Б». Девятиклассники выигрывали два — ноль, но потом устали и проиграли два — три.
+Лучшим игроком турнира стала Лена Орлова из девятого «Б». Она выиграла все свои игры, даже у капитана чемпионов.
+Учитель физкультуры сказал, что следующий турнир будет весной и что играть смогут не только ученики, но и учителя.
+= On Saturday the table tennis tournament at our school came to an end. Six classes played, each against each.
+= First place went to class 10A: it won all five of its matches. Second place went to 9B, which lost only to the champion. Third place was taken by the eighth-graders: three wins and two defeats.
+= The most interesting match was the one between 10A and 9B. The ninth-graders were leading two–nil, but then they tired and lost two–three.
+= The best player of the tournament was Lena Orlova of 9B. She won all her games, even against the champions' captain.
+= The PE teacher said that the next tournament will be in spring and that not only pupils but teachers too will be able to play.
+* поражение — defeat; физкультура — physical education; восьмиклассник — eighth-grader; девятиклассник — ninth-grader; ноль — nil, zero; ученик — pupil
+? [num] How many matches did 9B win?
++ Four. // Each class played five matches, and 9B lost only to the champion.
+~ All but one. // True, but the text lets you give the number.
+- Five. // Five wins is the champion's record.
+x Three. // Three wins is the eighth-graders' record.
+^ Играли шесть классов, каждый с каждым | проиграл только чемпиону
+? [infer] What is unusual about the best player?
++ She is from the runner-up class, yet she beat even the champions' captain. // «Из девятого „Б“» and «даже у капитана чемпионов».
+~ She did not lose a single game. // True, but the surprise is where she comes from and whom she beat.
+- She is the captain of the winning class. // She beat that captain; she plays for 9B.
+x She is one of the teachers. // Teachers will play only in the next tournament.
+^ Она выиграла все свои игры, даже у капитана чемпионов
+? [seq] How did the key match go?
++ The ninth-graders led two–nil, then tired and lost two–three. // The third paragraph gives the turn in these words.
+~ The ninth-graders were ahead at first. // True, but it stops before the ending.
+- The tenth-graders led from start to finish. // They were two–nil down.
+x It ended in a draw. // 10A won three–two.
+^ Девятиклассники выигрывали два — ноль, но потом устали и проиграли
+? [detail] What will be new about the next tournament?
++ It will be held in spring, and teachers will be allowed to play. // Both points are in the last sentence.
+~ More people will be able to take part. // True, but the text says who.
+- It will be for teachers only. // «Не только ученики, но и учителя»: both.
+x It will be a football tournament. // The sport is not said to change.
+^ играть смогут не только ученики, но и учителя
+? [num] How many matches did each class play?
++ Five: one against each of the other five classes. // Six classes, «каждый с каждым».
+~ Several. // True, but the number can be worked out.
+- Six. // There are six classes, and no class plays itself.
+x Three. // Three is the eighth-graders' number of wins.
+^ Играли шесть классов, каждый с каждым

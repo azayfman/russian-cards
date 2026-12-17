@@ -1,0 +1,107 @@
+[num] «Динамо» выиграло три матча, два проиграло и один сыграло вничью. За победу дают три очка, за ничью — одно.
+= Dynamo won three matches, lost two and drew one. A win brings three points, a draw one.
+? How many points does the team have?
++ Ten.
+~ More than nine.
+- Nine.
+x Six.
+! Three wins give nine points and the draw one more. Nine leaves out the draw.
+
+[infer] Тренер сказал: «Несмотря на победу, я недоволен. Так играть в финале нельзя».
+= The coach said: "In spite of the victory, I am not pleased. We cannot play like that in the final."
+? What does the coach think?
++ The team won, but played too poorly to win a final that way.
+~ He is not satisfied with the game.
+- The team lost because it played badly.
+x He is pleased with both the result and the play.
+! «Несмотря на победу» confirms the win; the second sentence looks ahead to the final. The team did not lose.
+
+[detail] Оля занимается плаванием четыре раза в неделю, а её брат Дима — только раз в неделю, зато каждый день бегает.
+= Olya swims four times a week, and her brother Dima only once a week, but then he runs every day.
+? Who trains more often in all?
++ Dima: he runs every day and swims once a week as well.
+~ Dima, because of his running.
+- Olya, because she swims four times a week.
+x They train equally often.
+! «Только раз в неделю» is about swimming alone; «зато каждый день бегает» changes the total. Olya leads only in the pool.
+
+[cause] Матч начался на час позже: автобус сборной стоял в пробке.
+= The match began an hour late: the national team's bus was stuck in traffic.
+? Why did the match start late?
++ The national team's bus was held up in a traffic jam.
+~ One of the teams arrived late.
+- The stadium was not ready in time.
+x The fans were late.
+! The colon gives the cause. The second choice is true but does not say why the team was late.
+
+[vocab] Он умеет кататься на коньках, но сегодня не может: лёд ещё слишком тонкий.
+= He knows how to skate, but today he can't: the ice is still too thin.
+? What do «умеет» and «не может» tell us together?
++ He has the skill, but today's conditions do not allow it.
+~ He will not be skating today.
+- He has not yet learned to skate.
+x He does not feel like skating.
+! «Уметь» is knowing how; «мочь» is being able to on this occasion. The thin ice, not his skill or his wishes, is what stops him.
+
+[seq] В двенадцать лет Игорь занялся боксом, в восемнадцать стал чемпионом города, а в двадцать пять — тренером в своей первой школе.
+= At twelve Igor took up boxing, at eighteen he became city champion, and at twenty-five a coach at his first school.
+? What did Igor do thirteen years after taking up boxing?
++ He became a coach at the school where he had started.
+~ He began working as a coach.
+- He became city champion.
+x He gave up sport.
+! Twelve plus thirteen is twenty-five. The championship came six years after he began.
+
+[tone] — Мы проиграли пять — ноль. — Ну что ж, зато теперь мы знаем, как играть не надо.
+= "We lost five–nil." "Well then, at least now we know how not to play."
+? How does the second speaker take the defeat?
++ With rueful humour, finding a lesson in a heavy loss.
+~ He tries to see something useful in it.
+- He is angry with the team.
+x He thinks they played well.
+! «Ну что ж, зато…» accepts the bad news and turns it into a joke at their own expense. There is no anger, and no claim that they played well.
+
+[ref] Лена и Катя играли в финале. Она выиграла первую партию, но потом устала, и чемпионкой стала Катя.
+= Lena and Katya played in the final. She won the first game but then tired, and Katya became champion.
+? Who won the first game?
++ Lena, who then tired and lost the match.
+~ One of the two finalists.
+- Katya, who went on to become champion.
+x Neither of them.
+! The sentence sets «она» against «Катя»: she won the first game, yet Katya became champion. So «она» is the other one, Lena.
+
+[main] Раньше Виктор Иванович был известным спортсменом. Теперь ему семьдесят, но он до сих пор раз в неделю играет в хоккей и говорит, что спорт — единственное лекарство, которое ему нужно.
+= Viktor Ivanovich used to be a well-known athlete. Now he is seventy, but he still plays hockey once a week and says that sport is the only medicine he needs.
+? What is the main point?
++ At seventy a former athlete still plays and credits sport for his health.
+~ Viktor Ivanovich still plays hockey.
+- Viktor Ivanovich is still a professional athlete.
+x He gave up sport on his doctor's advice.
+! «Раньше… теперь… до сих пор» carries the point: age has not stopped him, and he explains why. «Был» puts his career in the past.
+
+[infer] На соревнования поедут только те, кто занял первое или второе место. Наша команда заняла третье.
+= Only those who took first or second place will go to the competition. Our team took third.
+? What follows?
++ Our team will not go to the competition.
+~ Our team did not finish in the first two.
+- Our team will go as a reserve.
+x Our team has qualified.
+! «Только те, кто…» shuts out third place. A reserve place is not mentioned anywhere.
+
+[purpose] Спортивный клуб «Сила» приглашает детей от шести до двенадцати лет. Занятия по плаванию, боксу и лёгкой атлетике — три раза в неделю. Первое занятие бесплатно.
+= The sports club "Sila" invites children from six to twelve. Classes in swimming, boxing and track and field three times a week. The first class is free.
+? What is this text for?
++ To draw children into the club, with a free first class as an inducement.
+~ To announce the club's classes for children.
+- To announce a competition for children.
+x To say that all the classes are free.
+! «Приглашает» is the purpose; the free first class is the hook. Only the first class is free.
+
+[cause] Сергей всегда хотел стать лётчиком, но стал тренером: в школе он занимался боксом и получил травму глаза.
+= Sergei always wanted to become a pilot but became a coach: at school he boxed and suffered an eye injury.
+? Why did Sergei not become a pilot?
++ An eye injury from boxing closed that path to him.
+~ His health did not allow it.
+- He came to like boxing more than flying.
+x He failed his exams.
+! The colon gives the cause, and it is specific: the eye. «Всегда хотел» shows that his wish never changed.

@@ -1,0 +1,107 @@
+[detail] Ключ лежит не под ковриком, как раньше, а за цветком, который стоит слева от двери.
+= The key is not under the doormat, as before, but behind the plant that stands to the left of the door.
+? Where is the key now?
++ Behind the plant to the left of the door.
+~ Somewhere near the door.
+- Under the doormat.
+x Inside the apartment.
+! «Не… а…» replaces the old place with the new one. The doormat is where it used to be.
+
+[seq] Сначала на стол ставят закуски, потом горячее, а пирог и чай — когда гости уже не могут есть.
+= First the appetizers are put on the table, then the hot dish, and the pie and tea when the guests can no longer eat.
+? When is the pie served?
++ Last, after the hot dish, when everyone is already full.
+~ At the end of the meal.
+- Together with the hot dish.
+x Before the appetizers.
+! Three stages in order; the pie belongs to the third, and the joke is that by then no one has room.
+
+[infer] — Вы уже уходите? Ещё только десять часов! — Спасибо, всё было прекрасно, но нам завтра рано вставать.
+= "Are you leaving already? It's only ten o'clock!" "Thank you, everything was wonderful, but we have to get up early tomorrow."
+? What is happening?
++ The guests are leaving early and politely give their reason.
+~ The guests have to get up early.
+- The guests did not enjoy the evening.
+x The hosts want the guests to go.
+! The host protests («уже?», «ещё только»); the guests praise the evening and explain. Nothing suggests they were unhappy.
+
+[num] Мы пригласили двенадцать человек. Пришли все, кроме двоих, зато Олег пришёл с братом, которого мы не приглашали.
+= We invited twelve people. Everyone came except two, but Oleg came with his brother, whom we had not invited.
+? How many guests came?
++ Eleven.
+~ Fewer than were invited.
+- Ten.
+x Thirteen.
+! Twelve minus two is ten, plus the uninvited brother makes eleven. Ten leaves the brother out.
+
+[cause] Мы опоздали в гости на час: сначала долго искали подарок, а потом вошли не в тот дом.
+= We were an hour late for the visit: first we spent a long time looking for a present, and then we went into the wrong building.
+? Why were they late?
++ Two delays: a long hunt for a present, then going into the wrong building.
+~ They had trouble on the way.
+- They had forgotten the address.
+x They set out an hour late on purpose.
+! Both causes follow the colon, joined by «сначала… а потом». Entering the wrong building is not the same as forgetting the address.
+
+[tone] Хозяйка сказала: «Кушайте, кушайте, а то я обижусь!» — и положила мне третий кусок пирога.
+= The hostess said: "Eat, eat, or I'll be offended!" and gave me a third piece of pie.
+? What is the hostess's manner?
++ Warm, insistent hospitality.
+~ She wants her guest to eat more.
+- She is offended that he is not eating.
+x She is annoyed that he eats so much.
+! «А то я обижусь» is a friendly threat, and the third piece shows he is already eating plenty. She is not really offended.
+
+[ref] Нина познакомила Олю со своим братом. Через год она вышла за него замуж.
+= Nina introduced Olya to her brother. A year later she married him.
+? Who married whom?
++ Olya married Nina's brother.
+~ One of the two women got married a year later.
+- Nina married him.
+x Olya married Nina's husband.
+! «Он» is Nina's brother, so «она» cannot be Nina. Sense, not grammar, picks Olya.
+
+[vocab] Расскажи всё по порядку: кто пришёл первым, кто потом?
+= Tell me everything in order: who came first, who after that?
+? What does «по порядку» ask for?
++ The events one after another, in the order they happened.
+~ A detailed account.
+- A neat, tidy account.
+x A short account.
+! The questions after the colon explain it: first, then next. «Порядок» can also mean tidiness, but not in this phrase.
+
+[main] В России в гости не ходят с пустыми руками. Цветы хозяйке, конфеты детям или торт к чаю — небольшой подарок нужен всегда.
+= In Russia people do not go visiting empty-handed. Flowers for the hostess, sweets for the children or a cake for tea: a small present is always needed.
+? What is the main point?
++ A guest in Russia is expected to bring a small gift.
+~ Russians bring flowers, sweets or cake when they visit.
+- Guests must bring expensive presents.
+x Russians do not like to have visitors.
+! The first and last sentences state the rule; the middle gives examples. «Небольшой» rules out expensive.
+
+[infer] Над диваном висело три фотографии, а теперь две. Между ними — светлое место на стене.
+= Three photographs used to hang above the sofa, and now there are two. Between them is a pale patch on the wall.
+? What has happened?
++ The middle photograph has been taken down.
+~ One photograph is missing.
+- A new photograph has been hung between the other two.
+x A third photograph has been added.
+! Three became two, and the pale patch «между ними» shows which one went: the one in the middle.
+
+[purpose] Дорогие соседи! В субботу мы отмечаем новоселье и приглашаем гостей. Музыка будет до одиннадцати. Если будет слишком громко — приходите, место за столом есть для всех!
+= Dear neighbours! On Saturday we are having a housewarming and have invited guests. There will be music until eleven. If it gets too loud, come over: there is room at the table for everyone!
+? What is this note for?
++ To warn the neighbours about a noisy party and soften it with an invitation.
+~ To tell the neighbours about Saturday's party.
+- To invite the neighbours as the main guests of the party.
+x To complain about noisy neighbours.
+! The guests are already invited; the neighbours are told about the music and the hour it stops. The invitation comes only «если будет слишком громко».
+
+[detail] Гостей встретила бабушка. Она сказала, что родители скоро придут: они вышли в магазин за хлебом.
+= The guests were met by the grandmother. She said that the parents would be back soon: they had gone out to the store for bread.
+? Where are the parents?
++ They have stepped out to buy bread and will be back soon.
+~ They are not at home.
+- They went to the store with the guests.
+x They are away, and the grandmother went for bread.
+! «Они» after the colon is the parents, and «скоро придут» says the absence is short. The grandmother stayed to meet the guests.

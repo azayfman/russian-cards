@@ -1,0 +1,355 @@
+# ins.m | Instrumental: -ом, -ем | Masculine and neuter nouns take {-ом} ({-ем} after a soft stem, or after ж, ч, ш, щ, ц without stress): {спортом}, {тренером}, {учителем}. It follows {заниматься}, {интересоваться}, {стать}, and {с} «with».
+Мой брат занимается {спортом|спорт} каждый день. = My brother does sport every day.
+Он хочет стать {тренером|тренер}. = He wants to become a coach.
+Я иду на стадион с {другом|друг}. = I am going to the stadium with a friend.
+Мы занимаемся {футболом|футбол} три раза в неделю. = We play football three times a week.
+Сын интересуется {боксом|бокс}. = My son is interested in boxing.
+Она занимается {плаванием|плавание} с детства. = She has been swimming since childhood.
+Утром я занимаюсь {бегом|бег}. = In the morning I go running.
+Он стал {врачом|врач}, как его отец. = He became a doctor, like his father.
+Мой племянник хочет стать {офицером|офицер}. = My nephew wants to become an officer.
+В детстве я хотел быть {лётчиком|лётчик}. = As a child I wanted to be a pilot.
+Она стала {учителем|учитель} русского языка. = She became a teacher of Russian.
+В прошлом году он стал {чемпионом|чемпион} страны. = Last year he became national champion.
+Напишите это {карандашом|карандаш}. = Write this in pencil.
+Я говорил об этом с {преподавателем|преподаватель}. = I talked about this with the teacher.
+Дети играют с {мячом|мяч}. = The children are playing with a ball.
+Я пью чай с {сахаром|сахар}. = I drink tea with sugar.
+Он пьёт кофе с {молоком|молоко}. = He drinks coffee with milk.
+На завтрак я ем хлеб с {сыром|сыр}. = For breakfast I eat bread and cheese.
+Мы поедем на соревнования с {тренером|тренер}. = We will go to the competition with the coach.
+Солдат говорил с {командиром|командир}. = The soldier was talking with the commander.
+Она интересуется {театром|театр}. = She is interested in the theatre.
+Мой дедушка был {моряком|моряк}. = My grandfather was a sailor.
+Я живу в одной комнате с {братом|брат}. = I share a room with my brother.
+Она пришла на матч с {отцом|отец}. = She came to the match with her father.
+Он занимается {теннисом|теннис} уже десять лет. = He has been playing tennis for ten years.
+Мой сосед увлекается {хоккеем|хоккей}. = My neighbour is keen on hockey.
+Кем ты хочешь стать? — {Инженером|инженер}. = What do you want to become? — An engineer.
+Я доволен {результатом|результат}. = I am pleased with the result.
+Отец гордится {сыном|сын}. = The father is proud of his son.
+Она стала {героем|герой} соревнований. = She became the hero of the competition.
+
+# ins.f | Instrumental: -ой, -ей, -ью | Feminine nouns take {-ой} ({-ей} after a soft stem, or after ж, ч, ш, щ, ц without stress); nouns in -ь take {-ью}: {сестрой}, {командой}, {историей}, {дочерью}.
+Напишите это {ручкой|ручка}, а не карандашом. = Write this in pen, not in pencil.
+Я хожу в спортзал с {сестрой|сестра}. = I go to the gym with my sister.
+Она живёт с {мамой|мама}. = She lives with her mum.
+Мы играли с {командой|команда} из Казани. = We played a team from Kazan.
+Он пришёл на стадион с {женой|жена}. = He came to the stadium with his wife.
+Летом внуки живут с {бабушкой|бабушка}. = In summer the grandchildren live with their grandmother.
+Она гуляет в парке с {дочерью|дочь}. = She is walking in the park with her daughter.
+Он говорит о спорте с {любовью|любовь}. = He speaks of sport with love.
+Моя сестра занимается {музыкой|музыка}. = My sister studies music.
+Она занимается {гимнастикой|гимнастика} с пяти лет. = She has been doing gymnastics since she was five.
+Мой друг интересуется {историей|история}. = My friend is interested in history.
+Он интересуется {Россией|Россия}. = He is interested in Russia.
+Студент занимается {физикой|физика}. = The student is studying physics.
+Она стала {медсестрой|медсестра}. = She became a nurse.
+Его дочь хочет стать {учительницей|учительница}. = His daughter wants to become a teacher.
+Матч закончился {победой|победа} нашей команды. = The match ended in victory for our team.
+Мы занимаемся лёгкой {атлетикой|атлетика}. = We do track and field.
+Он гуляет с {собакой|собака} два раза в день. = He walks the dog twice a day.
+Она поехала на соревнования с {подругой|подруга}. = She went to the competition with a friend.
+Все болельщики были довольны {игрой|игра}. = All the fans were pleased with the game.
+Он отдыхает на море с {семьёй|семья}. = He is on holiday at the sea with his family.
+Я занимаюсь этой {работой|работа} уже год. = I have been doing this work for a year.
+Она пришла с хорошей {новостью|новость}. = She came with good news.
+Он живёт с {тётей|тётя} и дядей. = He lives with his aunt and uncle.
+Мать гордится {дочерью|дочь}. = The mother is proud of her daughter.
+Мы ели кашу с {ветчиной|ветчина}. = We ate porridge with ham.
+Осенью он интересовался только {учёбой|учёба}. = In the autumn he was interested only in his studies.
+Она занимается {борьбой|борьба}. = She does wrestling.
+
+# ins.pron | Со мной, с тобой, с ним | Instrumental pronouns: {мной}, {тобой}, {им}, {ей}, {нами}, {вами}, {ими}. After {с}: {со мной}, {с ним}, {с ней}, {с ними}.
+Пойдём на стадион со {мной|я}! = Come to the stadium with me!
+Я хочу играть с {тобой|ты} в одной команде. = I want to play on the same team as you.
+Это наш тренер. Мы занимаемся с {ним|он} каждый день. = This is our coach. We train with him every day.
+Это моя сестра. Я хожу в бассейн с {ней|она}. = This is my sister. I go to the pool with her.
+Хочешь играть с {нами|мы}? = Do you want to play with us?
+Можно поговорить с {вами|вы}? = May I have a word with you?
+Это мои друзья. Я катаюсь на лыжах с {ними|они}. = These are my friends. I go skiing with them.
+Тренер гордится {тобой|ты}. = The coach is proud of you.
+Родители гордятся {мной|я}. = My parents are proud of me.
+Отец гордится {нами|мы}. = Father is proud of us.
+Сын стал чемпионом, и мы гордимся {им|он}. = Our son became a champion, and we are proud of him.
+Дочь выиграла соревнования, и мать гордится {ей|она}. = The daughter won the competition, and her mother is proud of her.
+Кто идёт на матч с {тобой|ты}? = Who is going to the match with you?
+Брат всегда тренируется со {мной|я}. = My brother always trains with me.
+Тренер хочет поговорить с {вами|вы} после игры. = The coach wants to speak with you after the game.
+Команда из Казани сильная, но мы будем играть с {ней|она}. = The Kazan team is strong, but we will play them.
+Наши соседи — спортсмены. Я бегаю с {ними|они} по утрам. = Our neighbours are athletes. I run with them in the mornings.
+Что с {тобой|ты}? Ты устал? = What is the matter with you? Are you tired?
+Капитан сказал: «Идите за {мной|я}!» = The captain said: "Follow me!"
+Мой друг занимается боксом. Я тренируюсь с {ним|он}. = My friend boxes. I train with him.
+
+# ins.adj | Instrumental: adjective and noun | Adjectives take {-ым / -им} with masculine and neuter nouns and {-ой / -ей} with feminine ones: {с младшим братом}, {лёгкой атлетикой}.
+Я хожу на стадион с {младшим братом|младший брат}. = I go to the stadium with my younger brother.
+Она живёт со {старшей сестрой|старшая сестра}. = She lives with her older sister.
+Весь наш взвод занимается {лёгкой атлетикой|лёгкая атлетика}. = Our whole platoon does track and field.
+Он хочет стать {хорошим тренером|хороший тренер}. = He wants to become a good coach.
+Она интересуется {русской историей|русская история}. = She is interested in Russian history.
+Я познакомился с {новым соседом|новый сосед}. = I got to know the new neighbour.
+Мы гордимся {нашей командой|наша команда}. = We are proud of our team.
+Он занимается {настольным теннисом|настольный теннис}. = He plays table tennis.
+Я ездил на рыбалку с {моим отцом|мой отец}. = I went fishing with my father.
+Она вышла замуж и стала {счастливой женой|счастливая жена}. = She got married and became a happy wife.
+Он стал {известным спортсменом|известный спортсмен}. = He became a well-known athlete.
+Мой брат хочет стать {военным лётчиком|военный лётчик}. = My brother wants to become a military pilot.
+Я говорил с {вашим тренером|ваш тренер}. = I spoke with your coach.
+Она пришла с {маленькой дочерью|маленькая дочь}. = She came with her little daughter.
+Мы играли с {сильной командой|сильная команда}. = We played a strong team.
+Он занимается {зимним спортом|зимний спорт}. = He does winter sports.
+Я пью чай с {горячим молоком|горячее молоко}. = I drink tea with hot milk.
+Она стала {первой чемпионкой|первая чемпионка} школы. = She became the school's first girl champion.
+Мы познакомились с {этим человеком|этот человек} на соревнованиях. = We met this man at a competition.
+Сын интересуется {военной историей|военная история}. = My son is interested in military history.
+Я доволен {последней игрой|последняя игра}. = I am pleased with the last game.
+Он гордится {своим сыном|свой сын}. = He is proud of his son.
+Она занимается {современным танцем|современный танец}. = She does modern dance.
+Мы живём рядом с {большим стадионом|большой стадион}. = We live next to a big stadium.
+Я был на матче с {двоюродным братом|двоюродный брат}. = I was at the match with my cousin.
+Он пишет {красной ручкой|красная ручка}. = He writes with a red pen.
+
+# s.or.not | With с, or without | A tool or means takes the instrumental alone: {писать ручкой}. So do {заниматься}, {интересоваться}, {стать}. «Together with» needs {с}: {с другом}, {чай с сахаром}. | с, —
+Я пишу {—} ручкой. = I write with a pen.
+Я иду в кино {с} другом. = I am going to the cinema with a friend.
+Он пьёт чай {с} сахаром. = He drinks tea with sugar.
+Он ест суп {—} ложкой. = He eats soup with a spoon.
+Мы играли {с} командой из Москвы. = We played a team from Moscow.
+Она занимается {—} спортом. = She does sport.
+Он интересуется {—} историей. = He is interested in history.
+Я говорил {с} тренером. = I spoke with the coach.
+Мой брат стал {—} врачом. = My brother became a doctor.
+Она гуляет {с} собакой. = She is walking the dog.
+Нарисуйте это {—} карандашом. = Draw this in pencil.
+Я люблю кашу {с} маслом. = I like porridge with butter.
+Он живёт {с} родителями. = He lives with his parents.
+Мы гордимся {—} нашей командой. = We are proud of our team.
+Командир доволен {—} нашей работой. = The commander is pleased with our work.
+Дети играют {с} мячом во дворе. = The children are playing with a ball in the yard.
+Она хочет стать {—} чемпионкой. = She wants to become a champion.
+Я познакомился {с} его сестрой. = I got to know his sister.
+Он открыл дверь {—} ключом. = He opened the door with a key.
+Мы были на стадионе {с} отцом. = We were at the stadium with Father.
+
+# dolzhen | Должен, должна, должны | «Must, have to» agrees with the subject: {он должен}, {она должна}, {оно должно}, {они должны}. Polite {вы} always takes {должны}. | должен, должна, должно, должны
+Спортсмен {должен} много тренироваться. = An athlete must train a lot.
+Команда {должна} выиграть этот матч. = The team must win this match.
+Мы {должны} быть на стадионе в пять. = We have to be at the stadium at five.
+Тренер {должен} знать своих спортсменов. = A coach must know his athletes.
+Анна, ты {должна} отдохнуть. = Anna, you must rest.
+Вы {должны} прийти на тренировку завтра, Иван Петрович. = You must come to training tomorrow, Ivan Petrovich.
+Соревнование {должно} начаться в десять. = The competition is due to start at ten.
+Болельщики {должны} сидеть на своих местах. = The fans must sit in their own seats.
+Мой сын {должен} больше заниматься спортом. = My son ought to do more sport.
+Моя дочь {должна} быть дома в девять. = My daughter has to be home at nine.
+Это {должно} быть интересно. = That should be interesting.
+Курсанты {должны} бегать каждое утро. = The cadets have to run every morning.
+Я врач, и я {должна} помогать людям, — сказала она. = "I am a doctor, and I must help people," she said.
+Антон, ты {должен} позвонить тренеру. = Anton, you must call the coach.
+Сборная {должна} занять первое место. = The national team must take first place.
+Все {должны} знать правила игры. = Everyone must know the rules of the game.
+
+# moch.umet | Мочь or уметь | {Уметь}: to have learned how. {Мочь}: to be able or free to do it now. {Я умею плавать}, but {сегодня я не могу: вода холодная}.
+Мой сын уже {умеет|мочь / уметь} плавать: он научился летом. = My son can already swim: he learned in the summer.
+Сегодня я не {могу|мочь / уметь} играть: у меня болит нога. = Today I can't play: my leg hurts.
+Ты {умеешь|мочь / уметь} кататься на коньках? — Да, с детства. = Can you skate? — Yes, since childhood.
+Вы {можете|мочь / уметь} прийти на матч в субботу? = Can you come to the match on Saturday?
+Она не {умеет|мочь / уметь} кататься на лыжах: в её городе не бывает снега. = She can't ski: there is never snow in her town.
+Мы не {можем|мочь / уметь} тренироваться: стадион закрыт. = We can't train: the stadium is closed.
+Я не {умею|мочь / уметь} играть в шахматы. Научи меня! = I don't know how to play chess. Teach me!
+Он не {может|мочь / уметь} бежать: он очень устал. = He can't run: he is very tired.
+Дети {умеют|мочь / уметь} кататься на велосипеде с пяти лет. = The children have known how to ride a bicycle since they were five.
+Они не {могут|мочь / уметь} выиграть без своего капитана. = They can't win without their captain.
+Ты {можешь|мочь / уметь} дать мне свои лыжи на выходные? = Can you lend me your skis for the weekend?
+Моя бабушка {умеет|мочь / уметь} водить машину, но уже не водит. = My grandmother knows how to drive, but no longer does.
+Тренер сегодня болен и не {может|мочь / уметь} прийти. = The coach is ill today and can't come.
+Вы {умеете|мочь / уметь} играть в настольный теннис? = Do you know how to play table tennis?
+Я {могу|мочь / уметь} помочь тебе завтра после тренировки. = I can help you tomorrow after training.
+Этот мальчик {умеет|мочь / уметь} читать, хотя ему только четыре года. = This boy can read, though he is only four.
+
+# moch.conj | Могу, можешь, могут | {Мочь}: {могу}, {можешь}, {может}, {можем}, {можете}, {могут}. Past: {мог}, {могла}, {могли}. {Смочь} is its perfective: {смогу}, {сможешь}.
+Я не {могу|мочь} прийти на тренировку. = I can't come to training.
+Ты {можешь|мочь} бегать быстрее? = Can you run faster?
+Он {может|мочь} стать чемпионом. = He can become a champion.
+Мы {можем|мочь} выиграть этот матч. = We can win this match.
+Вы {можете|мочь} кататься здесь каждый день. = You may ride here every day.
+Они {могут|мочь} играть без тренера. = They can play without a coach.
+Вчера брат не {мог|мочь} играть: он болел. = Yesterday my brother couldn't play: he was ill.
+Сестра не {могла|мочь} прийти на матч. = My sister couldn't come to the match.
+Мы не {могли|мочь} найти стадион. = We couldn't find the stadium.
+Завтра я {смогу|смочь} пойти с тобой в бассейн. = Tomorrow I will be able to go to the pool with you.
+Ты {сможешь|смочь} выиграть, если будешь много тренироваться. = You will be able to win if you train a lot.
+Он {сможет|смочь} играть через неделю. = He will be able to play in a week.
+Мы {сможем|смочь} занять первое место. = We will be able to take first place.
+Они не {смогут|смочь} приехать на соревнования. = They won't be able to come to the competition.
+Наша команда не {смогла|смочь} выиграть вчера. = Our team could not win yesterday.
+Он долго болел и не {смог|смочь} участвовать в турнире. = He was ill for a long time and could not take part in the tournament.
+
+# conj23 | Занимаюсь, интересуюсь, стану, займу | {Заниматься}: {занимаюсь}. {Интересоваться}: {интересуюсь}, {интересуешься}. {Становиться}: {становлюсь}, {становишься}. {Стать}: {стану}, {станешь}. {Занять}: {займу}, {займёшь}.
+Я {занимаюсь|заниматься} боксом. = I do boxing.
+Чем ты {занимаешься|заниматься}? = What do you do?
+Он {занимается|заниматься} спортом каждый день. = He does sport every day.
+Мы {занимаемся|заниматься} в спортзале. = We work out in the gym.
+Вы {занимаетесь|заниматься} плаванием? = Do you swim?
+Они {занимаются|заниматься} лёгкой атлетикой. = They do track and field.
+Я {интересуюсь|интересоваться} историей спорта. = I am interested in the history of sport.
+Ты {интересуешься|интересоваться} футболом? = Are you interested in football?
+Она {интересуется|интересоваться} только хоккеем. = She is interested only in hockey.
+Чем вы {интересуетесь|интересоваться}? = What are you interested in?
+Мои дети {интересуются|интересоваться} музыкой. = My children are interested in music.
+Зимой я {катаюсь|кататься} на лыжах. = In winter I ski.
+Ты {катаешься|кататься} на коньках? = Do you skate?
+Дети {катаются|кататься} на велосипедах в парке. = The children are riding bicycles in the park.
+Мы {катаемся|кататься} на роликах по вечерам. = We roller-skate in the evenings.
+Я {тренируюсь|тренироваться} три раза в неделю. = I train three times a week.
+Где ты {тренируешься|тренироваться}? = Where do you train?
+Сборная {тренируется|тренироваться} на этом стадионе. = The national team trains at this stadium.
+Спортсмены {тренируются|тренироваться} утром и вечером. = The athletes train morning and evening.
+С каждым днём я {становлюсь|становиться} сильнее. = With every day I am getting stronger.
+Зимой дни {становятся|становиться} короче. = In winter the days grow shorter.
+Он {становится|становиться} хорошим игроком. = He is becoming a good player.
+Я {стану|стать} тренером, когда закончу институт. = I will become a coach when I finish the institute.
+Кем ты {станешь|стать}? = What will you become?
+Она {станет|стать} чемпионкой, я знаю. = She will become a champion, I know it.
+Мы {станем|стать} лучшей командой в городе. = We will become the best team in town.
+Они {станут|стать} офицерами через год. = They will become officers in a year.
+Я {выиграю|выиграть} этот турнир! = I will win this tournament!
+Наша команда {выиграет|выиграть} завтра. = Our team will win tomorrow.
+Если они {проиграют|проиграть}, они не поедут на чемпионат. = If they lose, they will not go to the championship.
+Мы {займём|занять} первое место. = We will take first place.
+Он {займёт|занять} второе место. = He will take second place.
+Я часто {бываю|бывать} на стадионе. = I am often at the stadium.
+Вы {бываете|бывать} на соревнованиях? = Do you go to competitions?
+Капитан {командует|командовать} командой. = The captain commands the team.
+Я {умею|уметь} играть в шахматы. = I know how to play chess.
+
+# asp23 | Won once, or used to win | Perfective for one result: {выиграл}, {проиграл}, {стал}, {занял}. Imperfective for a habit or a process: {часто выигрывал}, {всегда проигрывал}, {становился}.
+Вчера наша команда {выиграла|выигрывать / выиграть} у сборной Казани. = Yesterday our team beat the Kazan side.
+Раньше эта команда всегда {выигрывала|выигрывать / выиграть}. = This team always used to win.
+В прошлом году мы {проиграли|проигрывать / проиграть} в финале. = Last year we lost in the final.
+В детстве Олег часто {проигрывал|проигрывать / проиграть} брату в шахматы. = As a child Oleg often lost to his brother at chess.
+В двадцать лет он {стал|становиться / стать} чемпионом мира. = At twenty he became world champion.
+С каждым годом он {становился|становиться / стать} сильнее. = With every year he grew stronger.
+На соревнованиях сестра {заняла|занимать / занять} второе место. = At the competition my sister took second place.
+Наша школа всегда {занимала|занимать / занять} первые места. = Our school always took the first places.
+Летом мы {побывали|бывать / побывать} на большом турнире в Москве. = In summer we went to a big tournament in Moscow.
+Раньше он часто {бывал|бывать / побывать} на стадионе. = He often used to be at the stadium.
+Сержант {скомандовал|командовать / скомандовать}: «Бегом!» = The sergeant gave the command: "At the double!"
+Три года ротой {командовал|командовать / скомандовать} капитан Орлов. = For three years Captain Orlov commanded the company.
+В сорок лет он вдруг {заинтересовался|интересоваться / заинтересоваться} шахматами. = At forty he suddenly took an interest in chess.
+В школе она всегда {интересовалась|интересоваться / заинтересоваться} спортом. = At school she was always interested in sport.
+После школы он {занялся|заниматься / заняться} боксом. = After school he took up boxing.
+В институте она {занималась|заниматься / заняться} плаванием. = At the institute she did swimming.
+Мы наконец {выиграли|выигрывать / выиграть} турнир! = We finally won the tournament!
+Он долго болел и не {смог|мочь / смочь} поехать на соревнования. = He was ill for a long time and was not able to go to the competition.
+В школе он не {мог|мочь / смочь} бегать так быстро. = At school he couldn't run so fast.
+Она {стала|становиться / стать} тренером в прошлом году. = She became a coach last year.
+Эта игра {заинтересовала|интересовать / заинтересовать} всех болельщиков. = This game caught the interest of all the fans.
+Его всегда {интересовал|интересовать / заинтересовать} только футбол. = Only football ever interested him.
+
+# raz | Раз, раза | After 1: {раз}. After 2, 3, 4: {раза}. After 5 and more, and after {много}, {сколько}: {раз}. | раз, раза, разы
+Сестра ходит в бассейн три {раза} в неделю. = My sister goes to the pool three times a week.
+Он бегает один {раз} в день. = He runs once a day.
+Мы играем в футбол два {раза} в месяц. = We play football twice a month.
+Она была на этом стадионе пять {раз}. = She has been to this stadium five times.
+Сколько {раз} в неделю ты занимаешься спортом? = How many times a week do you do sport?
+Наша команда выиграла четыре {раза}. = Our team won four times.
+Я говорил тебе это много {раз}! = I have told you this many times!
+Он был чемпионом двадцать {раз}. = He was champion twenty times.
+Мы встречаемся с тренером двадцать два {раза} в год. = We meet the coach twenty-two times a year.
+Они проиграли только один {раз}. = They lost only once.
+Повторите это слово десять {раз}. = Repeat this word ten times.
+Я был в Москве три {раза}. = I have been to Moscow three times.
+
+# raz.v | Раз в неделю | «Once a week» is {раз в} + accusative: {раз в день}, {раз в неделю}, {раз в месяц}, {раз в год}.
+Я хожу в бассейн раз в {неделю|неделя}. = I go to the pool once a week.
+Мы играем в шахматы раз в {месяц|месяц}. = We play chess once a month.
+Чемпионат бывает раз в {год|год}. = The championship takes place once a year.
+Он бегает два раза в {день|день}. = He runs twice a day.
+Врач смотрит спортсменов раз в {неделю|неделя}, по пятницам. = The doctor examines the athletes once a week, on Fridays.
+Автобус на стадион идёт раз в {час|час}. = The bus to the stadium runs once an hour.
+Она звонит тренеру три раза в {неделю|неделя}. = She calls the coach three times a week.
+Раз в {зиму|зима} мы ездим в горы кататься на лыжах. = Once a winter we go to the mountains to ski.
+Команда тренируется пять раз в {неделю|неделя}. = The team trains five times a week.
+Раз в {минуту|минута} тренер смотрел на часы. = Once a minute the coach looked at his watch.
+
+# u.kogo | Выиграть у, проиграть кому | You win {у} + genitive and lose to + dative: {выиграли у команды}, {проиграли команде}.
+Мы выиграли у {команды|команда} из Казани. = We beat the team from Kazan.
+Наши проиграли {сборной|сборная} России. = Our side lost to the Russian national team.
+Я выиграл у {брата|брат} в шахматы. = I beat my brother at chess.
+Он проиграл {другу|друг} в теннис. = He lost to a friend at tennis.
+Она выиграла у {чемпионки|чемпионка} мира. = She beat the world champion.
+Мой сын проиграл {соседу|сосед} в настольный теннис. = My son lost to the neighbour at table tennis.
+Вчера наш клуб выиграл у {соперника|соперник} три — один. = Yesterday our club beat its opponent three–one.
+Мы никогда не проигрывали этой {команде|команда}. = We have never lost to this team.
+Дедушка выиграл у {внука|внук} в шахматы. = Grandfather beat his grandson at chess.
+Сестра проиграла {подруге|подруга} в финале. = My sister lost to her friend in the final.
+Трудно выиграть у {тренера|тренер}. = It is hard to beat the coach.
+Я всегда проигрываю {отцу|отец}. = I always lose to my father.
+
+# nesmotrya | Несмотря на + accusative | {Несмотря на} «in spite of» takes the accusative: {несмотря на дождь}, {несмотря на погоду}.
+Мы играли, несмотря на {дождь|дождь}. = We played in spite of the rain.
+Матч состоялся, несмотря на плохую {погоду|погода}. = The match took place in spite of the bad weather.
+Несмотря на {победу|победа}, тренер был недоволен. = In spite of the victory, the coach was displeased.
+Несмотря на {возраст|возраст}, он бегает каждый день. = In spite of his age, he runs every day.
+Она выиграла, несмотря на {болезнь|болезнь}. = She won in spite of illness.
+Несмотря на {усталость|усталость}, команда играла хорошо. = In spite of tiredness, the team played well.
+Несмотря на {холод|холод}, болельщики пришли на стадион. = In spite of the cold, the fans came to the stadium.
+Он вышел на поле, несмотря на {травму|травма}. = He came onto the field in spite of his injury.
+Несмотря на {зиму|зима}, мы тренируемся на улице. = In spite of the winter, we train outdoors.
+Несмотря на {ошибку|ошибка} судьи, мы выиграли. = In spite of the referee's mistake, we won.
+
+# bez.dlya | Без and для + genitive | {Без} «without» and {для} «for» take the genitive: {без тренера}, {для команды}, {для здоровья}.
+Команда играла без {тренера|тренер}. = The team played without its coach.
+Этот подарок для нашей {команды|команда}. = This present is for our team.
+Без {победы|победа} мы не поедем на чемпионат. = Without a win we will not go to the championship.
+Бег полезен для {здоровья|здоровье}. = Running is good for your health.
+Нельзя играть в футбол без {мяча|мяч}. = You can't play football without a ball.
+Это место для {судьи|судья}. = This seat is for the referee.
+Без {спорта|спорт} жизнь скучная. = Life without sport is dull.
+Эти лыжи для {сына|сын}. = These skis are for my son.
+Он купил билеты для {семьи|семья}. = He bought tickets for the family.
+Без {капитана|капитан} команда играет хуже. = Without its captain the team plays worse.
+Это комната для {отдыха|отдых}. = This room is for rest.
+Мы не можем начать без {врача|врач}. = We can't begin without a doctor.
+Для {меня|я} спорт — это жизнь. = For me sport is life.
+Без {тебя|ты} мы проиграем. = Without you we will lose.
+Он не может жить без {футбола|футбол}. = He can't live without football.
+Это тренировка для {вратаря|вратарь}. = This is training for the goalkeeper.
+
+# samyj | Самый, самая, самое, самые | «The most» agrees with the noun, like the adjective after it: {самый сильный игрок}, {самая быстрая команда}, {самое важное соревнование}, {самые известные спортсмены}. | самый, самая, самое, самые
+Он {самый} сильный игрок в команде. = He is the strongest player on the team.
+Это {самая} быстрая спортсменка в мире. = She is the fastest athlete in the world.
+Это {самое} важное соревнование года. = This is the most important competition of the year.
+Здесь тренируются {самые} известные спортсмены страны. = The best-known athletes in the country train here.
+Футбол — {самый} популярный вид спорта. = Football is the most popular sport.
+Это была {самая} трудная игра. = That was the hardest game.
+Наш стадион — {самое} большое здание в городе. = Our stadium is the biggest building in town.
+Они {самые} молодые чемпионы в истории. = They are the youngest champions in history.
+Кто {самый} лучший тренер? = Who is the very best coach?
+Это {самая} красивая победа. = This is the most beautiful victory.
+Здоровье — {самое} главное. = Health is the main thing.
+В финал выходят {самые} сильные команды. = The strongest teams reach the final.
+
+# byl.dolzhen | Должен был, должна была | In the past and future {быть} comes after {должен} and agrees too: {он должен был}, {она должна была}, {они должны были}; {должен будет}.
+Вчера он должен {был|быть} играть, но заболел. = Yesterday he was supposed to play but fell ill.
+Команда должна {была|быть} выиграть этот матч. = The team should have won this match.
+Мы должны {были|быть} приехать в пять. = We were supposed to arrive at five.
+Соревнование должно {было|быть} начаться утром. = The competition was supposed to start in the morning.
+Анна должна {была|быть} позвонить тренеру вчера. = Anna was supposed to call the coach yesterday.
+Спортсмены должны {были|быть} тренироваться всё лето. = The athletes had to train all summer.
+Мой брат должен {был|быть} стать врачом, а стал тренером. = My brother was meant to become a doctor, but became a coach.
+Завтра он должен {будет|быть|будут, был, было} играть в финале. = Tomorrow he will have to play in the final.
+Через год они должны {будут|быть|будет, были, было} служить в армии. = In a year they will have to serve in the army.
+Сестра должна {была|быть} занять первое место, но заняла второе. = My sister was expected to take first place but took second.
+
+# kat.na | Кататься на | You ride {на} something in the prepositional: {на велосипеде}, {на лодке}, {на сноуборде}.
+Летом мы катаемся на {велосипеде|велосипед}. = In summer we ride a bicycle.
+Он катается на {сноуборде|сноуборд|сноуборд, сноуборда, сноубордом}. = He snowboards.
+Дети катаются на {лодке|лодка} по озеру. = The children are boating on the lake.
+Она любит кататься на {машине|машина} по городу. = She likes driving around town.
+Мой сын катается на {мотоцикле|мотоцикл}. = My son rides a motorcycle.
+Зимой дети катаются на {горке|горка}. = In winter the children go sledging on the hill.
+Мы катались на {теплоходе|теплоход} по Волге. = We went for a trip on a ship down the Volga.
+Девочка катается на {лошади|лошадь}. = The little girl is riding a horse.

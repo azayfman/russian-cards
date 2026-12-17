@@ -1,0 +1,81 @@
+@ Свадьба в деревне | рассказ | A village wedding
+В субботу мой двоюродный брат Костя женился. Его невеста Вера — учительница из той же деревни. Они знают друг друга с детства, но пожениться решили только в прошлом году, когда Костя приехал из армии.
+Свадьбу отмечали у бабушки: у неё самый большой дом и самый большой сад. Пришла вся деревня — человек сто. Столы стояли прямо под деревьями.
+Сначала всё шло не так. Жених забыл кольца дома и должен был бежать за ними. Потом начался дождь, и гости помогали нести столы в дом. Дядя Миша сказал, что дождь на свадьбе — это к счастью, и все засмеялись.
+Потом пели, танцевали и желали молодым счастья. Бабушка подарила им своё старое зеркало. «Мне его подарила моя бабушка, — сказала она. — Мы с дедом прожили вместе пятьдесят лет. Желаю и вам столько же».
+= On Saturday my cousin Kostya got married. His bride Vera is a teacher from the same village. They have known each other since childhood, but they decided to marry only last year, when Kostya came home from the army.
+= The wedding was celebrated at Grandmother's: she has the biggest house and the biggest garden. The whole village came, about a hundred people. The tables stood right under the trees.
+= At first everything went wrong. The groom left the rings at home and had to run for them. Then it began to rain, and the guests helped carry the tables into the house. Uncle Misha said that rain at a wedding means good luck, and everyone laughed.
+= Then people sang, danced and wished the young couple happiness. Grandmother gave them her old mirror. "My own grandmother gave it to me," she said. "Your grandfather and I lived together for fifty years. I wish you as many."
+* решить — to decide; нести — to carry; молодые — the newlyweds; прожить — to live (through); столько же — as many; к счастью — means good luck
+? [cause] Why was the wedding held at the grandmother's?
++ She has the biggest house and the biggest garden. // The reason follows the colon in the second paragraph.
+~ There was enough room there for everyone. // True, but the text says why there was room.
+- As the oldest in the family, she insisted on it. // Her wishes are not mentioned.
+x The young couple live in her house. // Nothing says where they live.
+^ у неё самый большой дом и самый большой сад
+? [seq] What went wrong first?
++ The groom had left the rings at home. // «Сначала… Жених забыл кольца… Потом начался дождь.»
+~ Something happened before the rain. // True, but the text says what.
+- It began to rain. // The rain came second: «потом».
+x The guests arrived late. // No one is said to be late.
+^ Жених забыл кольца дома
+? [tone] How did the guests take the rain?
++ With good humour, once Uncle Misha called it a lucky sign. // They carried the tables in and laughed at his words.
+~ They did not let it spoil the day. // True, but the text shows what turned the mood.
+- They were upset, and many went home. // No one leaves; the party goes on indoors.
+x They did not notice it. // They had to carry the tables into the house.
+^ дождь на свадьбе — это к счастью, и все засмеялись
+? [infer] What does the grandmother's gift mean?
++ A wish for a marriage as long as her own, handed down with a family heirloom. // The mirror came from her own grandmother, and she ties it to her fifty years of marriage.
+~ It carries on a family tradition. // True, but her words say what she is wishing them.
+- She is glad to be rid of an old thing. // She treasures it enough to tell its story.
+x She doubts that the marriage will last. // «Желаю и вам столько же» is the opposite.
+^ Мы с дедом прожили вместе пятьдесят лет | Желаю и вам столько же
+? [infer] How long have Kostya and Vera known each other?
++ All their lives, though they decided to marry only after his army service. // «С детства» and «только в прошлом году» are two different facts.
+~ For a long time. // True, but the text is more exact.
+- Since last year, when Kostya came back from the army. // Last year is when they decided to marry.
+x Since the wedding day. // They grew up in the same village.
+^ Они знают друг друга с детства
+
+@ Наша большая семья | рассказ | Our big family
+Меня зовут Таня. У моей мамы есть брат, дядя Саша, и сестра, тётя Оля. Дядя Саша женат, его жену зовут Ира. У них двое детей: Петя и Маша. Они мои двоюродные брат и сестра.
+Тётя Оля не замужем, но у неё есть жених Андрей. Свадьба будет летом. Тётя Оля моложе мамы на десять лет, и я часто говорю ей «ты», как подруге.
+Бабушка и дедушка — мамины родители — живут в деревне. Каждое лето все внуки приезжают к ним. Бабушка говорит, что Петя очень похож на дедушку: такой же высокий и такой же сердитый, когда голодный.
+У папы братьев и сестёр нет. Он говорит, что поэтому так любит большие праздники в маминой семье.
+= My name is Tanya. My mother has a brother, Uncle Sasha, and a sister, Aunt Olya. Uncle Sasha is married; his wife's name is Ira. They have two children, Petya and Masha. They are my cousins.
+= Aunt Olya is not married, but she has a fiancé, Andrei. The wedding will be in the summer. Aunt Olya is ten years younger than Mum, and I often call her "ty", as I would a friend.
+= Grandmother and Grandfather, Mum's parents, live in a village. Every summer all the grandchildren come to stay with them. Grandmother says that Petya is very like Grandfather: just as tall and just as cross when he is hungry.
+= Dad has no brothers or sisters. He says that is why he so loves the big holidays in Mum's family.
+* моложе — younger; мамин — Mum's; голодный — hungry; двое — two (of people)
+? [infer] Who is Ira to Tanya?
++ Her aunt by marriage: the wife of her mother's brother. // Ira is Uncle Sasha's wife, and Sasha is the mother's brother.
+~ A relative on her mother's side. // True, but the text lets you say exactly which.
+- Her mother's sister. // The mother's sister is Olya.
+x Her cousin. // The cousins are Petya and Masha, Ira's children.
+^ Дядя Саша женат, его жену зовут Ира
+? [num] How many grandchildren come to the village each summer?
++ Three: Tanya, Petya and Masha. // «Все внуки»: the daughter's child and the son's two; Olya has none yet.
+~ All of them. // True, but you can count them.
+- Two: Petya and Masha. // Tanya is a grandchild too.
+x Four. // Only three grandchildren are named.
+^ Каждое лето все внуки приезжают к ним
+? [cause] Why does Tanya say «ты» to Aunt Olya?
++ The aunt is ten years younger than Tanya's mother, so she feels more like a friend. // The two facts are joined by «и»: the age gap, then «как подруге».
+~ They are on friendly terms. // True, but the text gives the reason for it.
+- Because Aunt Olya is not married. // Her being single is mentioned, but not as the reason.
+x Because Olya is really her cousin. // Olya is her mother's sister.
+^ Тётя Оля моложе мамы на десять лет
+? [cause] Why does the father love the big family holidays?
++ He grew up with no brothers or sisters of his own. // «Поэтому» links the two sentences of the last paragraph.
+~ His own family is small. // True, but the text says in what way.
+- He does not get on with his own relatives. // Nothing of the kind is said.
+x He comes from a large family himself. // The opposite.
+^ У папы братьев и сестёр нет
+? [detail] In what is Petya like his grandfather?
++ In his height, and in his temper when he is hungry. // «Такой же высокий и такой же сердитый, когда голодный».
+~ In looks and in character. // True, but the grandmother names two exact things.
+- In his love of village life. // That is not mentioned.
+x In nothing: they are quite different. // The grandmother says he is very like him.
+^ такой же высокий и такой же сердитый, когда голодный
