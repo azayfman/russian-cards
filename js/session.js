@@ -2,10 +2,10 @@
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmtSec, wait, sayClean, DAYMS, dstart } from './util.js';
 import { ST, S, META, save, flush, logDay, logReview, popLog, setS } from './store.js';
 import { D, CARDS, byL, deckCards, LESSONS, PRON, PSAY, ruOf, sayOf, tense, lessonShort, lessonName, isCustom, verbHome, posName, genderName, hasVocab } from './data.js';
-import { applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard } from './srs.js';
+import { applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice, hasNative } from './audio.js';
 import { addXP, celebQ, streak, checkAch, questEvent, RANKS, insignia, grantFreeze, rankOf } from './game.js';
-import { toast, sheet, closeSheet, modal, closeModal, flash, noMotion, confetti, pulse, burst, sparkAt, tog, seg, sheetHead, dropSheetHandler } from './ui.js';
+import { toast, sheet, closeSheet, modal, closeModal, flash, noMotion, confetti, pulse, burst, sparkAt, tog, seg, sheetHead, dropSheetHandler, lightning } from './ui.js';
 
 export let SES = null;
 export const MODES = {};
@@ -40,6 +40,8 @@ export function startSession(mode, cards, opts = {}) {
   META.tot.modes = Object.assign({}, META.tot.modes, { [mode === 'review' ? 'cards' : mode]: 1 });
   $('#ses').hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#combo').hidden = true; updStressBtn(); actx();
   sfx('start'); if (S.timebox > 0) SES.boxEnd = Date.now() + S.timebox * 60000;
+  const tip = { review: ['Swipe to grade', 'Right if you knew it, left if you did not; up is Easy, down is Hard'], match: ['Tap a Russian tile, then its meaning', 'Each mismatch adds a second'], stress: ['Tap the stressed vowel', 'Listen afterwards to hear it'] }[mode];
+  if (tip && !META.seenTips[mode]) { META.seenTips[mode] = 1; setTimeout(() => toast(tip[0], tip[1], 'bulb'), 900); }
   MODES[mode].start && MODES[mode].start();
   if (!SES.q.length && !MODES[mode].endless) { const need = MODES[mode].need || 'Nothing to practise here yet'; closeSession(); toast(need, 'Try other lessons in your deck', 'info'); sfx('err'); return false; }
   showCur(); return true;
@@ -62,7 +64,7 @@ export function advance(card, rq, far) { const s = SES; if (rq) s.q.splice(Math.
 function xpFloat(n) { if (!S.xp) return; const e = document.createElement('div'); e.className = 'xpf'; e.textContent = '+' + n + ' XP'; $('#ses').append(e); setTimeout(() => e.remove(), 900); }
 function comboUI(ok) {
   const el = $('#combo'), s = SES; if (!S.combo || !ok || s.combo < 3) { el.hidden = true; return; } el.hidden = false; el.textContent = s.combo + ' in a row';
-  if (s.combo % 5 === 0) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); sfx('combo'); hap('ok'); if (s.combo % 10 === 0) confetti(40, .2); }
+  if (s.combo % 5 === 0) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); sfx('combo'); hap('ok'); lightning(); if (s.combo % 10 === 0) confetti(40, .2); }
 }
 // React to an answer on screen: the painting brightens or dims, sparks fly from the card.
 export function react(ok, strong) {
@@ -98,7 +100,7 @@ export function announce(got) {
   if (!got || !got.length) return;
   setTimeout(() => { if (got.length > 2) toast(got.length + ' achievements unlocked', got.map(a => a[1]).join(' · '), 'trophy'); else got.forEach((a, i) => setTimeout(() => toast(a[1], 'Achievement unlocked · ' + a[2], 'trophy'), i * 700)); sfx('ach'); hap('ok'); confetti(50); }, 500);
 }
-function undoCore() {
+export function undoCore() {
   const s = SES, h = s && s.hist.pop(); if (!h) return false; const now = Date.now();
   if (CARDS[h.id]) { if (h.prev) ST.cards[h.id] = Object.assign(h.prev, { m: now }); else delete ST.cards[h.id]; popLog(h.id); }
   META.log[h.day] = h.log; META.xp = h.xp; META.tot = h.tot; META.best = h.best; if (h.quests) META.quests[h.day] = h.quests;
@@ -140,19 +142,28 @@ function cardHtml(c, stamps) {
 }
 function fcFoot() {
   const s = SES, c = s.q[s.pos], u = S.undo ? `<button class="ibtn" data-act="undo" aria-label="Undo last answer"${s.hist.length ? '' : ' disabled style="opacity:.35"'}>${ic('undo')}</button>` : '';
+  if (S.typeInReview && !s.flipped && c.t === 'v') { const ruAns = s.ruSide === 'back'; sfoot.innerHTML = `<div class="frow">${u}<input class="tin${ruAns ? ' ru' : ''}" id="tin" ${tinAttr} enterkeyhint="done" lang="${ruAns ? 'ru' : 'en'}" placeholder="${ruAns ? 'по-русски' : 'in English'}" style="margin:0;flex:1;min-width:0;font-size:18px;padding:12px"><button class="btn p" data-act="typeCheck" style="flex:none">Check</button></div>`; return; }
   if (S.revealFirst && !s.flipped) { sfoot.innerHTML = `<div class="frow">${u}<button class="btn p" data-act="flip">Show answer</button></div>`; return; }
   const prev = ST.cards[c.id], lb = g => S.showIvl && S.srs && s.mode === 'review' ? `<small>${ivlLabel(prev, g)}</small>` : '';
   const B = S.fourBtn ? [[1, 'a', 'Again'], [2, 'h', 'Hard'], [3, 'g', 'Good'], [4, 'e', 'Easy']] : [[1, 'a', 'Again'], [3, 'g', 'Got it']];
-  sfoot.innerHTML = `<div class="frow">${u}<div class="grades ${S.fourBtn ? 'g4' : 'g2'}" style="flex:1">${B.map(b => `<button class="gb ${b[1]}" data-act="grade" data-g="${b[0]}">${b[2]}${lb(b[0])}</button>`).join('')}</div></div>`;
+  const tr = s.typedRes, trH = tr ? `<div class="res ${tr.ok ? (tr.almost ? 'al' : 'ok') : 'no'}" style="margin:0 0 8px;padding:9px 12px"><b style="font-size:15px">${tr.ok ? (tr.almost ? 'Almost: check the spelling' : 'You typed it right') : tr.val ? 'You typed: ' + (tr.ru ? diffHtml(tr.val, tr.want) : esc(tr.val)) : 'No answer typed'}</b></div>` : '';
+  sfoot.innerHTML = `${trH}<div class="frow">${u}<div class="grades ${S.fourBtn ? 'g4' : 'g2'}" style="flex:1">${B.map(b => `<button class="gb ${b[1]}" data-act="grade" data-g="${b[0]}"${tr && ((tr.ok && b[0] === 3) || (!tr.ok && b[0] === 1)) ? ' style="outline:3px solid var(--ink);outline-offset:2px"' : ''}>${b[2]}${lb(b[0])}</button>`).join('')}</div></div>`;
+}
+export function typeCheck() {
+  const s = SES, c = s && s.q[s.pos], inp = $('#tin'); if (!c || s.flipped || !inp) return; const ruAns = s.ruSide === 'back', want = ruAns ? c.ru : c.en, val = inp.value.trim();
+  const r = val ? checkTyped(val, want, ruAns, false) : { ok: false }; s.typedRes = { ok: r.ok, almost: r.almost, val, ru: ruAns, want: primary(want, ruAns) }; try { inp.blur(); } catch (e) { }
+  flipCard(); fcFoot(); if (r.ok) { META.tot.typed = (META.tot.typed || 0) + 1; }
 }
 export function flipCard() {
-  const s = SES, el = $('#fc'); if (!el || s.busy) return; s.flipped = !s.flipped; el.classList.toggle('flip', s.flipped); sfx('flip'); hap(); const c = s.q[s.pos]; clearTimeout(s.limT);
+  const s = SES, el = $('#fc'); if (s && s.introShown) return introNext(false); if (!el || s.busy) return; s.flipped = !s.flipped; el.classList.toggle('flip', s.flipped); sfx('flip'); hap(); const c = s.q[s.pos]; clearTimeout(s.limT);
   if (S.autoSpeak && s.mode !== 'auto' && s.flipped && s.ruSide === 'back') speak(sayOf(c)); if (S.revealFirst && s.mode !== 'auto') fcFoot();
 }
 export function gradeCard(g) {
-  const s = SES, c = s.q[s.pos], el = $('#fc'); if (!c || s.busy || s.mode === 'auto' || (s.mode !== 'review' && s.mode !== 'cards')) return; s.busy = true;
+  if (SES && SES.introShown) return introNext(false);
+  const s = SES, c = s.q[s.pos], el = $('#fc'); if (!c || s.busy || s.mode === 'auto' || (s.mode !== 'review' && s.mode !== 'cards')) return; s.busy = true; const wasLeech = !!ST.cards[c.id]?.le;
   record(c, g, { srs: s.mode === 'review' ? true : 'practice', form: c.t !== 'v' }); sfx(g === 1 ? 'again' : g === 2 ? 'hard' : g === 4 ? 'easy' : 'good', s.combo); hap(g === 1 ? 'bad' : 'light'); react(g > 1, g === 4);
   const st = ST.cards[c.id]; s.tries[c.id] = (s.tries[c.id] || 0) + 1; let rq = false, far = false;
+  if (st && st.le && !wasLeech) toast('This card keeps slipping', st.su ? 'It has been suspended. Find it under Cards → Suspended' : 'Add a note or an example to make it stick', 'flag');
   if (s.tries[c.id] < 5) { if (s.mode === 'review' && S.srs) { rq = !!st && (st.s === 1 || st.s === 3); far = g > 1; } else rq = g === 1 && S.requeue; }
   if (el) { const sm = el.querySelector(g === 1 ? '.stamp.n' : g === 2 ? '.stamp.h' : g === 4 ? '.stamp.e' : '.stamp.y'); sm && sm.classList.add('hit'); el.style.transition = ''; el.classList.remove('in'); el.classList.add(g === 1 ? 'outL' : g === 2 ? 'outD' : g === 4 ? 'outU' : 'outR'); }
   setTimeout(() => { if (SES === s) advance(c, rq, far); }, noMotion() ? 0 : 200);
@@ -173,9 +184,20 @@ function bindDrag(el) {
   };
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
 }
+function introCard(c) {
+  const s = SES, ex = hooks.exampleFor(c), kind = c.t === 'v' ? posName(c.pos) : 'verb';
+  sbody.innerHTML = `<div class="stackw"><div class="qcard" style="width:100%;max-width:440px;padding:34px 20px 28px"><div class="qlabel">New ${c.k === 2 ? 'word you came across' : kind} · ${lessonShort(c.n)}</div><div class="q-main ru${longCls(ruOf(c), 20, 40) ? ' sm' : ''}">${ruH(ruOf(c))}</div><div class="q-sub" style="font-size:20px;color:var(--card-ink);margin-top:14px">${esc(c.en)}</div>${c.g ? `<div class="chips2"><span>${genderName(c.g)}</span></div>` : ''}${c.t === 'c' ? `<span class="asp">${c.vb.a === 'pf' ? 'perfective' : 'imperfective'}</span>` : ''}${ex ? `<div class="cex ru">${ruH(ex[0])}<small>${esc(ex[1])}</small></div>` : ''}<div class="cbtns"><button data-act="say" data-say="${esc(sayOf(c))}" data-force="1" aria-label="Listen">${ic('speaker')}</button></div></div></div>`;
+  sfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="introKnow">I know this</button><button class="btn p" data-act="introGo">Got it</button></div>`; speak(sayOf(c));
+}
+export function introNext(known) {
+  const s = SES, c = s && s.q[s.pos]; if (!c || !s.introShown) return; s.introShown = false; (s.intro ??= new Set()).add(c.id); sfx(known ? 'easy' : 'tap'); hap();
+  if (known) { markKnown([c.id]); s.cleared++; s.pos++; toast('Marked as known', 'It will come back as a review in a few weeks', 'check'); } else { s.q.splice(Math.min(s.q.length, s.pos + 3 + rnd(2)), 0, c); s.pos++; }
+  showCur();
+}
 MODES.review = MODES.cards = {
   show(c) {
-    const s = SES; s.flipped = false; s.ruSide = faces(c)[2]; sbody.innerHTML = cardHtml(c, true); fcFoot(); bindDrag($('#fc')); if (S.autoSpeak && s.ruSide === 'front') speak(sayOf(c));
+    const s = SES; if (S.introNew && s.mode === 'review' && S.srs && c.t !== 'f' && stat(c.id) === 'new' && !(s.intro && s.intro.has(c.id))) { s.introShown = true; return introCard(c); }
+    s.introShown = false; s.flipped = false; s.typedRes = null; s.ruSide = faces(c)[2]; sbody.innerHTML = cardHtml(c, true); fcFoot(); if (S.typeInReview && c.t === 'v' && !S.kbd) try { $('#tin') && $('#tin').focus({ preventScroll: true }); } catch (e) { } bindDrag($('#fc')); if (S.autoSpeak && s.ruSide === 'front') speak(sayOf(c));
     const lim = S.answerLimit > 0 ? S.answerLimit : S.autoFlip > 0 ? S.autoFlip : 0; if (lim) s.limT = setTimeout(() => { if (SES === s && !s.flipped && !s.busy) flipCard(); }, lim * 1000);
   }
 };
@@ -407,7 +429,8 @@ export function finish() {
   <div class="sgrid"><div><b>+${s.xp}</b><small>XP earned</small></div><div><b>${s.best}</b><small>Best run</small></div><div><b>${st}</b><small>Day streak</small></div></div>${s.learned || s.mastered ? `<p>${[s.learned && s.learned + ' new card' + (s.learned > 1 ? 's' : '') + ' started', s.mastered && s.mastered + ' mastered'].filter(Boolean).join(' · ')}</p>` : ''}${S.srs && more && s.mode === 'review' ? `<p>${more} more card${more > 1 ? 's' : ''} ready when you are.</p>` : ''}${detail}</div>`;
   sbody.scrollTop = 0; requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#sring'); if (r) r.style.strokeDashoffset = C * (1 - acc / 100); }));
   const again = s.mode === 'review' ? (more ? `<button class="btn p" data-act="again">Keep going</button>` : '') : `<button class="btn p" data-act="again">Again</button>`;
-  sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${s.missed.size ? `<button class="btn s" data-act="redo">Redo ${s.missed.size} missed</button>` : ''}<button class="btn s" data-act="quit">Done</button>${again}</div>`;
+  const redoN = [...s.missed.values()].filter(c => CARDS[c.id]).length;
+  sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${redoN ? `<button class="btn s" data-act="redo">Redo ${redoN} missed</button>` : ''}<button class="btn s" data-act="quit">Done</button>${again}</div>`;
   if (tot) { sfx('done'); hap('ok'); pulse(1); if (acc >= 80 && tot >= 5) confetti(acc === 100 ? 160 : 90); } if (celebQ.length) setTimeout(showCeleb, 900);
 }
 export function closeSession() {

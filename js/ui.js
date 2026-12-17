@@ -3,7 +3,7 @@ import { $, $$, esc, ic, clamp } from './util.js';
 import { S, setS, save } from './store.js';
 import { sfx, hap, setThemePack, setThemeAmb, ambience, applySession } from './audio.js';
 import { themeById, palette, available } from './themes.js';
-import { setTheme as fxTheme, applyParams, fxResize, fxKick, tapRipple, burst, confetti, pulse, enableTilt, onFx } from './fx.js';
+import { setTheme as fxTheme, applyParams, fxResize, fxKick, tapRipple, burst, confetti, pulse, enableTilt, onFx, lightning as fxBolt } from './fx.js';
 import { thunder } from './audio.js';
 
 export const ROOT = document.documentElement;
@@ -104,4 +104,6 @@ export const range = (k, l, sp) => `<div class="row col"><span>${l}<small id="o-
 export const sel = (k, l, d, opts) => `<div class="row"><span>${l}${d ? `<small>${d}</small>` : ''}</span><select class="inp" id="s-${k}" data-k="${k}" data-num="${typeof opts[0][0] === 'number' ? 1 : ''}" aria-label="${l}">${opts.map(o => `<option value="${esc(o[0])}"${S[k] === o[0] ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select></div>`;
 export const act = (a, l, d, o = {}) => `<button class="row${o.danger ? ' danger' : ''}" data-act="${a}"${o.confirm ? ' data-confirm="1"' : ''}${o.attr || ''}>${o.icon ? `<i class="lead">${ic(o.icon)}</i>` : ''}<span>${l}${d ? `<small>${d}</small>` : ''}</span>${ic('next')}</button>`;
 export const sheetHead = (title, done) => `<div class="sph"><h2>${title}</h2>${done ? `<button class="btn p sm" data-act="closeSheet">${done}</button>` : `<button class="ibtn" data-act="closeSheet" aria-label="Close">${ic('x')}</button>`}</div>`;
+// A flash of lightning, only for paintings that have storms in them.
+export function lightning() { if (S.fxLight && S.fxReact && currentTheme().fx && currentTheme().fx.bolt) fxBolt(); }
 export { confetti, pulse, burst };

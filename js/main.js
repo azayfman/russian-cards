@@ -2,10 +2,10 @@
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, DAYMS, dstart, plain } from './util.js';
 import { ST, S, META, DEF, save, flush, setS, logDay, resetSettings, resetMeta, restoreIfEmpty, readLog, clearLog, importLog } from './store.js';
 import { D, CARDS, byL, loadData, deckCards, LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom } from './data.js';
-import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue } from './srs.js';
+import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue, weakFirst } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, ambience, noRuVoice } from './audio.js';
 import { useFreezes, streak, celebQ, checkAch } from './game.js';
-import { SES, MODES, hooks, startSession, closeSession, quitSession, finish, flipCard, gradeCard, undo, pick, checkWrite, hint, kbPress, matchTap, blitzAns, testTF, sesMenu, showCeleb, showCur, updStressBtn, afterAnswer, announce, sbody } from './session.js';
+import { SES, MODES, hooks, startSession, closeSession, quitSession, finish, flipCard, gradeCard, undo, pick, checkWrite, hint, kbPress, matchTap, blitzAns, testTF, sesMenu, showCeleb, showCur, updStressBtn, afterAnswer, announce, sbody, typeCheck, introNext, undoCore } from './session.js';
 import { DRILLS, prepDrill, prepSentences, stressTap, tileTap, tileBack, genderPick, buildTap, buildBack, recToggle, recPlay, speakGrade } from './drills.js';
 import { ROOT, sheet, sheetUpdate, closeSheet, sheetOpen, dropSheetHandler, modal, closeModal, toast, confirmTap, applyTheme, applySettings, currentTheme, setTilt, noMotion, sheetHead, confetti, tog, seg } from './ui.js';
 import { TAB, setTab, VIEWS, refreshView, renderHome, renderCourse, lessonHub, openDeck, deckUpd, customSheet, themeSheet, artSheet, wodState } from './views.js';
@@ -96,16 +96,18 @@ const ACT = {
   lDeck(el) { const ls = lessonSel(+el.dataset.n), set = new Set(S.lessons), all = ls.every(x => set.has(x)); ls.forEach(x => all ? set.delete(x) : set.add(x)); S.lessons = [...set]; save(); el.classList.toggle('on', !all); sfx(all ? 'off' : 'on'); hap(); },
   lCur(el) { const n = +el.dataset.n; if (S.cur === n) return; setS('cur', n); el.classList.add('on'); sfx('on'); hap(); toast('Current lesson set', 'Lesson ' + lessonLabel(n), 'check'); },
   custom() { customSheet(); },
+  examCram(el) { const n = +el.dataset.n, cs = weakFirst(deckCards({ lessons: lessonSel(n), types: { v: true, c: false, f: false } })).slice(0, 30); if (!cs.length) return; dropSheetHandler(); closeSheet(true); startSession('cards', cs, { lesson: n }); },
+  examClear(el) { delete S.exams[el.dataset.n]; save(); sfx('off'); if (sheetOpen()) lessonHub(+el.dataset.n); else refreshView(); },
   cstudy(el) { const k = el.dataset.q; let cs; if (k === 'cram') cs = shuffle(deckCards({ lessons: [S.cur], types: { v: true, c: false, f: false } })); else if (k === 'preview') cs = reviewQueue().nw.concat(deckCards().filter(c => stat(c.id) === 'new')).filter((c, i, a) => a.indexOf(c) === i).slice(0, 30); else cs = customQueue(k); if (!cs.length) { toast('Nothing to study there', '', 'info'); sfx('err'); return; } dropSheetHandler(); closeSheet(true); startSession(k === 'ahead' ? 'review' : 'cards', cs.slice(0, 100)); },
   // session
-  quit() { quitSession(); sfx('close'); }, flip() { flipCard(); }, grade(el) { gradeCard(+el.dataset.g); }, undo() { undo(); },
+  quit() { quitSession(); sfx('close'); }, flip() { flipCard(); }, typeCheck() { typeCheck(); }, introGo() { introNext(false); }, introKnow() { introNext(true); }, grade(el) { gradeCard(+el.dataset.g); }, undo() { undo(); },
   star() { const s = SES, c = s && s.q[s.pos]; if (!c || !CARDS[c.id]) return; const on = !ST.cards[c.id]?.st; patchCard(c.id, { st: on ? 1 : null }); $$('.star', sbody).forEach(b => b.classList.toggle('on', on)); sfx(on ? 'star' : 'tap'); hap(); },
   qStress() { setS('stress', !S.stress); applySettings(); updStressBtn(); sfx(S.stress ? 'on' : 'off'); hap(); toast(S.stress ? 'Stress marks on' : 'Stress marks off', S.stress ? 'The stressed vowel is marked' : ''); },
   sesMenu() { sesMenu(); }, restart() { const m = SES.mode, o = SES.opts; dropSheetHandler(); closeSheet(true); closeSession(); startMode(m, null, o); }, endNow() { dropSheetHandler(); closeSheet(true); quitSession(); },
   again() { const s = SES, m = s.mode, o = s.opts; if (m === 'match' && !s.fin) return MODES.match.show(); const les = o && o.lesson; closeSession(); if (m === 'test' && les != null) { const cs = deckCards({ lessons: lessonSel(les), types: { v: true, c: false, f: false } }); return startSession('test', cs, o); } startMode(m, null, o); },
   redo() { const cs = [...SES.missed.values()].filter(c => CARDS[c.id]), m = ['review', 'test', 'blitz', 'match', 'auto'].includes(SES.mode) || MODES[SES.mode].noCards ? 'cards' : SES.mode; closeSession(); if (cs.length) startMode(m, shuffle(cs)); },
   pick(el) { pick(+el.dataset.i); }, cont() { const s = SES; if (s && s.go) { const g = s.go; s.go = null; sfx('tap'); g(); } }, check() { checkWrite(false); }, skip() { checkWrite(true); }, hint() { hint(); },
-  override() { const s = SES, q = s.cur; if (!q || !q.done) return; s.hist.pop() && 0; s.right++; s.wrong = Math.max(0, s.wrong - 1); s.missed.delete(q.base.id); const L = logDay(); L.c++; if (CARDS[q.base.id] && ST.cards[q.base.id]?.lg === 1) patchCard(q.base.id, { lg: 3 }); $('#res').innerHTML = '<div class="res ok"><b>Counted as correct</b></div>'; const i = $('#tin'); if (i) i.className = 'tin ok'; sfx('good'); const g = s.go; s.go = null; save(); setTimeout(() => { if (SES === s && s.cur === q) { s.q = s.q.filter((c, k) => k <= s.pos || c !== q.base); s.cleared++; s.pos++; showCur(); } }, 500); },
+  override() { const s = SES, q = s && s.cur; if (!q || !q.done || !q.base) return; if (!undoCore()) return; s.tries[q.base.id] = Math.max(0, (s.tries[q.base.id] || 1) - 1); const r = $('#res'); if (r) r.innerHTML = '<div class="res ok"><b>Counted as correct</b></div>'; const i = $('#tin'); if (i) i.className = 'tin ok' + (q.ruAns ? ' ru' : ''); afterAnswer(q, true, { typed: true, xp: 12, stay: true }); },
   kb(el) { kbPress(el.dataset.k); }, mt(el) { matchTap(+el.dataset.i); }, tf(el) { blitzAns(el.dataset.v === '1'); }, ttf(el) { testTF(el.dataset.v === '1'); },
   hfPlay() { const s = SES; s.playing = !s.playing; s.tok++; stopSpeak(); showCur(); }, hfPrev() { const s = SES; s.tok++; stopSpeak(); s.pos = Math.max(0, s.pos - 1); s.cleared = Math.max(0, s.cleared - 1); showCur(); }, hfNext() { const s = SES; s.tok++; stopSpeak(); s.pos++; s.cleared++; showCur(); },
   sy(el) { stressTap(+el.dataset.i); }, tl(el) { tileTap(+el.dataset.i); }, untl(el) { tileBack(+el.dataset.k); }, btl(el) { buildTap(+el.dataset.i); }, unbtl(el) { buildBack(+el.dataset.k); }, gpick(el) { genderPick(el.dataset.g); },
@@ -183,6 +185,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'brL') { BR.lesson = t.value; BR.limit = 60; brRows(); } else if (t.id === 'brT') { BR.type = t.value; BR.limit = 60; brRows(); } else if (t.id === 'brS') { BR.status = t.value; BR.limit = 60; brRows(); }
+  else if (t.id === 'examdate') { const n = t.dataset.n; if (t.value) S.exams[n] = t.value; else delete S.exams[n]; save(); sfx('on'); toast(t.value ? 'Test date saved' : 'Test date cleared', t.value ? 'A countdown will show on the Study screen' : '', 'calendar'); }
   else if (t.tagName === 'SELECT' && t.dataset.k) { setS(t.dataset.k, t.dataset.num ? +t.value : t.value); sfx('seg'); onSet(t.dataset.k); if (t.dataset.k === 'voice') ACT.testVoice(); if (t.dataset.k === 'soundPack') sfx('done'); }
   else if (t.tagName === 'INPUT' && t.type !== 'range' && t.dataset.k && (t.dataset.k === 'steps' || t.dataset.k === 'relearnSteps')) { const v = t.value.split(/[\s,]+/).map(Number).filter(x => x > 0 && x < 10000).join(' '); setS(t.dataset.k, v || DEF[t.dataset.k]); t.value = S[t.dataset.k]; }
   else if (t.type === 'range' && t.dataset.k === 'rate') ACT.testVoice(); else if (t.type === 'range' && t.dataset.k === 'vol') sfx('good');
@@ -192,7 +195,7 @@ document.addEventListener('keydown', e => {
   const s = SES, k = e.key, inField = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
   if (k === 'Escape') { if (!$('#modal').hidden) return ACT.closeModal(); if (sheetOpen()) return closeSheet(); if (s) return quitSession(); return; }
   if (!s || sheetOpen() || !$('#modal').hidden) return;
-  if (k === 'Enter') { if (s.go) { e.preventDefault(); return ACT.cont(); } if (inField && e.target.classList.contains('cji')) { e.preventDefault(); const a = $$('.cji', sbody), i = a.indexOf(e.target); if (i < a.length - 1) a[i + 1].focus(); else checkWrite(false); return; } if (inField && e.target.id === 'tin') { e.preventDefault(); return checkWrite(false); } }
+  if (k === 'Enter') { if (s.go) { e.preventDefault(); return ACT.cont(); } if (inField && e.target.classList.contains('cji')) { e.preventDefault(); const a = $$('.cji', sbody), i = a.indexOf(e.target); if (i < a.length - 1) a[i + 1].focus(); else checkWrite(false); return; } if (inField && e.target.id === 'tin') { e.preventDefault(); return (s.mode === 'review' || s.mode === 'cards') ? typeCheck() : checkWrite(false); } }
   if (inField || !S.keys || e.metaKey || e.ctrlKey || e.altKey) return; if (s.fin) return; const m = s.mode;
   if (m === 'review' || m === 'cards') { if (k === ' ' || k === 'Enter') { e.preventDefault(); flipCard(); } else if (k >= '1' && k <= '4') gradeCard(S.fourBtn ? +k : (k === '1' ? 1 : 3)); else if (k === 'ArrowRight') gradeCard(3); else if (k === 'ArrowLeft') gradeCard(1); else if (k === 'ArrowUp') { e.preventDefault(); gradeCard(4); } else if (k === 'ArrowDown') { e.preventDefault(); gradeCard(2); } else if (k === 'u' || k === 'U' || k === 'г') undo(); else if (k === 's' || k === 'S') ACT.star(); else if (k === 'p' || k === 'P') speak(sayOf(s.q[s.pos]), { force: true }); }
   else if (m === 'blitz') { if (k === 'ArrowLeft') blitzAns(false); if (k === 'ArrowRight') blitzAns(true); }

@@ -14,7 +14,7 @@ export const DEF = {
   fxTouch: true, fxReact: true, fxCardTilt: true, fxButtons: true, fxTransitions: true, fxShake: true, fxSessionBg: true, fxTrail: true,
   // studying
   dir: 'ru', sessionSize: 20, order: 'shuffle', requeue: true, autoAdv: true, advMs: 900, swipe: true, swipeVert: true, tapFlip: true, revealFirst: true, fourBtn: true, showIvl: true, undo: true, keys: true,
-  typeInReview: false, showTimer: false, answerLimit: 0, timebox: 0, autoFlip: 0, bury: true, showState: true, confirmQuit: false, showExample: true, autoExample: false,
+  typeInReview: false, introNew: true, exams: {}, showTimer: false, answerLimit: 0, timebox: 0, autoFlip: 0, bury: true, showState: true, confirmQuit: false, showExample: true, autoExample: false,
   // scheduling
   srs: true, algo: 'fsrs', retention: .9, newPerDay: 20, revPerDay: 200, steps: '1 10', relearnSteps: '10', gradIvl: 1, easyIvl: 4, startEase: 250, easyBonus: 130, hardMult: 120, ivlMod: 100, maxIvl: 365,
   lapseMult: 0, leechN: 8, leechAct: 'tag', practiceSrs: true, newOrder: 'book', mixNew: 'mixed', matureIvl: 21, fuzz: true, revOrder: 'due',

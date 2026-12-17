@@ -75,7 +75,7 @@ export function initFx(canvas) {
     if (!gl) throw new Error('no webgl');
     st.gl = gl; st.prog = program(gl, VS, FS); st.pprog = program(gl, PVS, PFS);
     st.u = uni(gl, st.prog, ['uImg', 'uDepth', 'uC', 'uSc', 'uPar', 'uTap', 'uRes', 'uT', 'uHaze', 'uGlow', 'uFlick', 'uFlash', 'uFlashX', 'uFog', 'uGrain', 'uVig', 'uMono', 'uPulse', 'uTapAge', 'uInt', 'uWarm', 'uFogCol', 'uRays', 'uWater', 'uGrade']);
-    st.pu = uni(gl, st.pprog, ['uD']);
+    st.pu = uni(gl, st.pprog, ['uD']); st.aP = gl.getAttribLocation(st.prog, 'p'); st.pa = Object.fromEntries(['aP', 'aS', 'aR', 'aK', 'aC'].map(n => [n, gl.getAttribLocation(st.pprog, n)]));
     st.vbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, st.vbuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     st.buf = gl.createBuffer(); st.parr = new Float32Array(MAXP * STRIDE);
     gl.bindBuffer(gl.ARRAY_BUFFER, st.buf); gl.bufferData(gl.ARRAY_BUFFER, st.parr.byteLength, gl.DYNAMIC_DRAW);
@@ -85,7 +85,9 @@ export function initFx(canvas) {
   } catch (e) { st.ok = false; st.gl = null; }
   resize(); window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', () => { st.visible = !document.hidden; kick(); });
-  window.addEventListener('pointermove', e => { if (!S.fxParallax || e.pointerType === 'mouse' && !e.buttons && false) return; st.parT[0] = (e.clientX / innerWidth - .5) * -1; st.parT[1] = (e.clientY / innerHeight - .5) * -1; }, { passive: true });
+  window.addEventListener('pointermove', e => { if (!S.fxParallax) return; st.parT[0] = (e.clientX / innerWidth - .5) * -1; st.parT[1] = (e.clientY / innerHeight - .5) * -1; }, { passive: true });
+  const rest = e => { if (e.pointerType !== 'mouse') st.parT[0] = st.parT[1] = 0; };          // let go: the view settles back
+  window.addEventListener('pointerup', rest, { passive: true }); window.addEventListener('pointercancel', rest, { passive: true });
   window.addEventListener('scroll', () => { st.scrollY = window.scrollY; }, { passive: true });
   return st.ok;
 }
@@ -199,7 +201,7 @@ function frame(now) {
   st.flash = fl; st.flashX = fx; st.pulse *= Math.pow(.02, dt);
   if (Math.abs(st.pulse) < .003) st.pulse = 0;
   gl.disable(gl.BLEND); gl.useProgram(st.prog); const u = st.u;
-  gl.bindBuffer(gl.ARRAY_BUFFER, st.vbuf); const loc = gl.getAttribLocation(st.prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, st.vbuf); const loc = st.aP; gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, st.tex); gl.uniform1i(u.uImg, 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, st.dtex); gl.uniform1i(u.uDepth, 1);
   gl.uniform2f(u.uC, cx, cy); gl.uniform2f(u.uSc, scx, scy); gl.uniform2f(u.uPar, st.par[0], st.par[1]); gl.uniform2f(u.uRes, st.cv.width, st.cv.height);
   gl.uniform2f(u.uTap, st.tap[0], st.tap[1]); gl.uniform1f(u.uTapAge, st.t - st.tapT); gl.uniform1f(u.uT, st.t % 4000); gl.uniform1f(u.uInt, I);
@@ -230,7 +232,7 @@ function frame(now) {
   }
   const nAdd = order.findIndex(p => !p.K.add), addCount = nAdd < 0 ? n : nAdd;
   gl.useProgram(st.pprog); gl.bindBuffer(gl.ARRAY_BUFFER, st.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, arr.subarray(0, n * STRIDE));
-  const A = (name, size, off) => { const l = gl.getAttribLocation(st.pprog, name); if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, STRIDE * 4, off * 4); };
+  const A = (name, size, off) => { const l = st.pa[name]; if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, gl.FLOAT, false, STRIDE * 4, off * 4); };
   A('aP', 2, 0); A('aS', 1, 2); A('aR', 1, 3); A('aK', 1, 4); A('aC', 4, 5);
   gl.uniform1f(st.pu.uD, st.dpr); gl.enable(gl.BLEND);
   if (addCount > 0) { gl.blendFunc(gl.ONE, gl.ONE); gl.drawArrays(gl.POINTS, 0, addCount); }

@@ -107,7 +107,7 @@ export function editCustom(id, ru, en, deck, ex, exEn) {
 }
 export function deleteCustom(id) { ST.custom = ST.custom.filter(u => u.id !== id); ST.del.push(id); removeCustom(id); delete ST.cards[id]; save('both'); }
 export function parseLines(text) {
-  const out = []; for (let line of text.split(/\r?\n/)) { line = line.trim(); if (!line || line.startsWith('#')) continue; let m = line.split('\t'); if (m.length < 2) m = line.split(/\s+[=–—]\s+|\s+-\s+|;|,(?=\S)|,\s/); if (m.length < 2) continue; let a = m[0].replace(/^"|"$/g, '').trim(), b = m.slice(1).join('; ').replace(/^"|"$/g, '').trim(); if (!/[а-яё]/i.test(a) && /[а-яё]/i.test(b)) [a, b] = [b, a]; if (a && b) out.push([a, b]); }
+  const out = []; for (let line of text.split(/\r?\n/)) { line = line.trim(); if (!line || line.startsWith('#')) continue; let m = line.split('\t'); for (const sep of [/\s+=\s+|=/, /\s+[–—]\s+|\s+-\s+/, /\s*;\s*/, /\s*,\s*/]) { if (m.length >= 2) break; const i = line.search(sep); if (i > 0) { const mm = sep.exec(line); m = [line.slice(0, i), line.slice(i + mm[0].length)]; } } if (m.length < 2) continue; let a = m[0].replace(/^"|"$/g, '').trim(), b = m.slice(1).join('; ').replace(/^"|"$/g, '').trim(); if (!/[а-яё]/i.test(a) && /[а-яё]/i.test(b)) [a, b] = [b, a]; if (a && b) out.push([a, b]); }
   return out;
 }
 export function bulkSheet() {

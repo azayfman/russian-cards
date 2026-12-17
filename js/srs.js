@@ -101,6 +101,9 @@ export function matchStatus(id, f) {
 }
 export function counts(cards) { const o = { new: 0, learning: 0, young: 0, mature: 0, susp: 0 }; for (const c of cards) o[stat(c.id)]++; return o; }
 export const recallNow = id => { const c = ST.cards[id]; if (!c || c.s !== 2 || !c.S) return null; return retrievability(daysBetween(c.t || Date.now(), Date.now()), c.S); };
+// How ready a set of cards is for a test, 0..1: known cards count by their current recall, cards in learning for a little.
+export function readiness(cards) { if (!cards.length) return 0; let t = 0; for (const c of cards) { const s = ST.cards[c.id]; if (!s || !s.s || s.su) continue; if (s.s === 2) t += recallNow(c.id) ?? .9; else t += .35; } return t / cards.length; }
+export const weakFirst = cards => cards.slice().sort((a, b) => { const k = c => { const s = ST.cards[c.id]; return !s || !s.s ? -1 : s.s !== 2 ? 0 : (recallNow(c.id) ?? .9); }; return k(a) - k(b); });
 export const hardness = c => { const s = ST.cards[c.id]; return s && s.s ? s.l * 10 + (s.D ? s.D : (300 - s.e) / 20) + (s.s !== 2 ? 6 : 0) : 1; };
 
 // ----- the daily queue
