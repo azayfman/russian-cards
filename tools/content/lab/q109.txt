@@ -1,0 +1,71 @@
+[num] Вкладчик положил в банк сто тысяч рублей под десять процентов годовых. Цены за этот год выросли на двенадцать процентов.
+= A depositor put a hundred thousand roubles in the bank at ten percent a year. Prices rose by twelve percent over that year.
+? What happened to the buying power of his money?
++ It fell slightly: the interest did not keep up with prices.
+~ It did not grow.
+- It grew by ten percent.
+x It grew by twenty-two percent.
+! He has ten percent more roubles, but goods cost twelve percent more, so the money buys a little less than before.
+
+[infer] Банк предлагает кредит «под ноль процентов». Ниже мелким шрифтом: страховка обязательна и стоит пятнадцать процентов от суммы кредита.
+= The bank offers a loan "at zero percent". Below, in small print: insurance is compulsory and costs fifteen percent of the loan amount.
+? What does the small print reveal?
++ The loan is not free: the cost has been moved into compulsory insurance.
+~ There is an extra charge.
+- The loan costs the borrower nothing.
+x The insurance is optional.
+! «Обязательна» makes the insurance part of the price. Zero percent interest plus fifteen percent insurance is a paid loan.
+
+[cause] Цены на хлеб выросли, хотя урожай пшеницы был рекордным. Дело в том, что большую часть зерна оказалось выгоднее продать за рубеж.
+= Bread prices rose, although the wheat harvest was a record one. The point is that it proved more profitable to sell most of the grain abroad.
+? Why did bread become dearer in spite of a record harvest?
++ Most of the grain was exported, where it fetched a better price.
+~ Less grain stayed in the country than the harvest suggests.
+- The harvest was poor.
+x Bakeries closed down.
+! «Хотя» concedes the harvest; «дело в том, что» gives the reason: the grain went abroad.
+
+[tone] Консультант обещал, что вложения «удвоятся за год». Удвоились, правда, только его комиссионные.
+= The consultant promised that the investments "would double in a year". What doubled, admittedly, was only his commission.
+? What is the tone of the second sentence?
++ Bitterly ironic: the only one who profited was the consultant.
+~ Disappointed.
+- Pleased: the investments doubled.
+x Neutral: a note about fees.
+! The promise is echoed word for word, «удвоятся… удвоились», and then attached to the wrong money.
+
+[vocab] Семья купила квартиру в ипотеку на двадцать лет.
+= The family bought an apartment on a twenty-year mortgage.
+? What does «в ипотеку» tell us?
++ The bank lent them the money, and they will repay it over twenty years.
+~ They did not pay the whole price at once.
+- They are renting the apartment for twenty years.
+x They paid the full price in cash.
+! «Ипотека» is a loan secured on the property. They are owners who repay a bank, not tenants.
+
+[main] Средняя зарплата растёт, а люди говорят, что жить стало труднее. Противоречия нет: зарплата выросла на пять процентов, а цены — на девять.
+= The average wage is rising, yet people say that life has become harder. There is no contradiction: wages rose by five percent, and prices by nine.
+? What is the main point?
++ Wages can rise and life still get harder if prices rise faster.
+~ Rising wages do not tell the whole story.
+- People complain without reason.
+x Wages have fallen by four percent.
+! «Противоречия нет» announces the explanation, and the two figures supply it. Wages rose; they simply rose less than prices.
+
+[cause] Акции компании упали на десять процентов сразу после того, как она сообщила о прибыли. Прибыль была, но меньше, чем ожидали инвесторы.
+= The company's shares fell by ten percent immediately after it reported a profit. There was a profit, but a smaller one than investors had expected.
+? Why did the shares fall?
++ The profit fell short of what investors had been expecting.
+~ Investors were disappointed.
+- The company reported a loss.
+x The company announced no results.
+! «Прибыль была, но меньше, чем ожидали»: the market reacted to the gap between hope and result, not to a loss.
+
+[infer] Сосед пять лет копил на машину. Когда он накопил нужную сумму, машина стоила уже в полтора раза дороже.
+= Our neighbour saved for a car for five years. When he had saved up the necessary sum, the car already cost one and a half times as much.
+? What does the story show?
++ Prices rose faster than he could save, so the goal moved away from him.
+~ His savings were no longer enough.
+- He bought the car as planned.
+x The car had become cheaper.
+! «Нужную сумму» was the old price; by then the new price was half as much again.

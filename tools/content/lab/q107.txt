@@ -1,0 +1,71 @@
+[infer] Пароль от базы данных ведомства был «12345». Хакерам, по словам следователя, «даже не пришлось стараться».
+= The password to the department's database was "12345". The hackers, in the investigator's words, "did not even have to try".
+? What does the investigator's remark imply?
++ The department's own carelessness made the break-in easy.
+~ The database was badly protected.
+- The hackers were exceptionally skilled.
+x The hackers failed to get in.
+! With a password like that, no skill was needed: «даже не пришлось стараться» blames the defence, not the attackers.
+
+[cause] Сына не взяли в армию не из-за здоровья: врачи признали его годным. Он получил отсрочку как студент.
+= Their son was not taken into the army, and not because of his health: the doctors found him fit. He was given a deferment as a student.
+? Why is the son not serving?
++ He has a deferment because he is a student.
+~ He has a lawful reason.
+- The doctors found him unfit.
+x He is evading service.
+! «Не из-за здоровья: врачи признали его годным» removes the medical reason; the deferment is lawful.
+
+[num] Срочная служба длится двенадцать месяцев. Брат ушёл в армию в ноябре прошлого года; сейчас июль.
+= Compulsory service lasts twelve months. My brother went into the army in November last year; it is now July.
+? How much longer does the brother have to serve?
++ About four months.
+~ Less than half the term.
+- About eight months.
+x Twelve months.
+! From November to July is eight months served; twelve minus eight leaves four.
+
+[tone] В инструкции сказано: «Пароль должен содержать не менее двенадцати знаков. Менять каждый месяц. Не записывать». Половина офиса хранит его на бумажке под клавиатурой.
+= The instructions say: "The password must contain no fewer than twelve characters. Change every month. Do not write down." Half the office keeps it on a slip of paper under the keyboard.
+? What is the point of the last sentence?
++ Rules too strict to follow end by defeating their own purpose.
+~ The staff do not follow the instructions.
+- The staff are well trained in security.
+x The instructions do not go far enough.
+! The slip of paper under the keyboard is the direct result of «не записывать»: the stricter the rule, the worse the practice.
+
+[vocab] Офицера обвиняют в разглашении государственной тайны.
+= The officer is accused of disclosing a state secret.
+? What is the officer accused of?
++ Revealing secret state information to people who should not have it.
+~ Mishandling secret information.
+- Stealing state property.
+x Refusing to carry out an order.
+! «Разглашение» is making something known; «государственная тайна» is a state secret.
+
+[main] Самое слабое место любой системы защиты — человек. Шифр можно сделать надёжным, но достаточно одного сотрудника, который откроет письмо от «начальника» и нажмёт на ссылку.
+= The weakest point of any security system is the human being. A cipher can be made reliable, but one employee who opens a letter from "the boss" and clicks on a link is enough.
+? What is the main point?
++ Technical protection fails when a single person is tricked.
+~ People are the weak point of security.
+- Ciphers can never be made reliable.
+x Employees should not read their mail.
+! The first sentence states the thesis; the second concedes that ciphers can be strong and shows how one click undoes them.
+
+[detail] Призывники проходят медицинскую комиссию в военкомате. Тех, кто признан годным, отправляют в части; остальные получают отсрочку или освобождение.
+= Draftees go before a medical board at the conscription office. Those found fit are sent to units; the rest receive a deferment or an exemption.
+? What happens to draftees who are not found fit?
++ They are deferred or exempted from service.
+~ They are not sent to units.
+- They are sent to units for lighter duties.
+x They are fined.
+! «Остальные получают отсрочку или освобождение»: two possible outcomes, neither of which is service.
+
+[infer] Агент двадцать лет прожил под чужим именем. Когда его раскрыли, соседи сказали журналистам: «Тихий человек. Всегда здоровался».
+= The agent lived for twenty years under an assumed name. When he was exposed, the neighbours told journalists: "A quiet man. He always said hello."
+? What do the neighbours' words show?
++ His cover was complete: he seemed entirely ordinary.
+~ They had noticed nothing unusual.
+- They had long suspected him.
+x They had never met him.
+! «Тихий» and «всегда здоровался» are the marks of a man nobody would notice, which is what twenty years of cover required.

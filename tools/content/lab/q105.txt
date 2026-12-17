@@ -1,0 +1,71 @@
+[infer] В понедельник министр заявил, что не собирается уходить в отставку. В среду президент «принял его отставку».
+= On Monday the minister stated that he had no intention of resigning. On Wednesday the president "accepted his resignation".
+? What most probably happened?
++ The minister was removed, and the official wording presented it as his own decision.
+~ The minister left his post two days after denying he would.
+- The minister changed his mind and chose to leave.
+x The minister kept his post.
+! The quotation marks round «принял его отставку» signal a formula. Two days after a firm denial, a free choice is unlikely.
+
+[num] В парламенте триста депутатов. Чтобы принять закон, нужно больше половины всех голосов. За закон проголосовали сто пятьдесят человек.
+= There are three hundred deputies in parliament. To pass a law, more than half of all the votes are needed. A hundred and fifty people voted for the law.
+? Was the law passed?
++ No: a hundred and fifty is exactly half, and more than half is required.
+~ No: there were not enough votes.
+- Yes: half of the deputies supported it.
+x Yes: a hundred and fifty is a majority of those present.
+! «Больше половины всех голосов» of three hundred means at least 151. The rule counts all deputies, not those present.
+
+[cause] Посла отозвали не из-за самого инцидента, а из-за того, что соседняя страна отказалась принести извинения.
+= The ambassador was recalled not because of the incident itself but because the neighbouring country refused to apologise.
+? What led to the ambassador's recall?
++ The other country's refusal to apologise for the incident.
+~ The other country's reaction.
+- The incident itself.
+x A request by the ambassador.
+! «Не из-за самого инцидента, а из-за того, что…» separates the event from the response to it.
+
+[tone] Обе стороны назвали переговоры «конструктивными». На дипломатическом языке это обычно значит, что договориться не удалось, но дверью никто не хлопнул.
+= Both sides called the talks "constructive". In the language of diplomacy this usually means that no agreement was reached, but nobody slammed the door.
+? What is the writer's tone?
++ Wry: the polite formula is decoded as a failure to agree.
+~ Sceptical.
+- Enthusiastic about the progress made.
+x Angry at the diplomats.
+! «На дипломатическом языке это обычно значит» translates the word into its real, smaller meaning.
+
+[vocab] Страны договорились о взаимном сокращении вооружений.
+= The countries agreed on a mutual reduction of armaments.
+? What does «взаимном» add?
++ Both countries will reduce their armaments, each in step with the other.
+~ The reduction concerns more than one country.
+- Only one country will reduce its armaments.
+x The reduction is temporary.
+! «Взаимный» is mutual: the obligation falls on both sides.
+
+[main] Забастовка длилась три недели и закончилась компромиссом: зарплату подняли не на двадцать процентов, как требовал профсоюз, и не на пять, как предлагала компания, а на двенадцать. Победителями себя назвали обе стороны.
+= The strike lasted three weeks and ended in a compromise: pay was raised not by twenty percent, as the union demanded, nor by five, as the company offered, but by twelve. Both sides called themselves the winners.
+? How did the strike end?
++ With a rise between the two positions, which each side presented as its own victory.
+~ With a compromise on pay.
+- With the union getting everything it demanded.
+x With no rise at all.
+! Twelve lies between five and twenty, and the last sentence adds how both sides described the result.
+
+[detail] Договор вступит в силу после того, как его одобрят парламенты обеих стран. Парламент первой сделал это вчера; во второй голосование назначено на осень.
+= The treaty will come into force after it has been approved by the parliaments of both countries. The parliament of the first did so yesterday; in the second the vote is set for the autumn.
+? What is the treaty's present status?
++ Not yet in force: it still awaits the second parliament's vote.
+~ Half-way to coming into force.
+- In force since yesterday.
+x Rejected by the second parliament.
+! Both parliaments must approve. One has; the other votes in the autumn.
+
+[infer] На выборы пришло тридцать процентов избирателей. Победитель получил шестьдесят процентов голосов и сказал, что его поддерживает большинство народа.
+= Thirty percent of the voters came to the elections. The winner received sixty percent of the votes and said that he is supported by the majority of the people.
+? How well founded is the winner's claim?
++ Poorly: sixty percent of thirty is less than a fifth of all voters.
+~ It is an exaggeration.
+- Well: he received sixty percent.
+x It cannot be judged from the figures.
+! Sixty percent of a thirty-percent turnout is eighteen percent of the electorate. He won the vote, not the majority of the people.

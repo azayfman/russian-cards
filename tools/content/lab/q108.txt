@@ -1,0 +1,71 @@
+[infer] На выставку пришло сто тысяч человек. Судя по фотографиям в сети, большинство из них стояли к картинам спиной.
+= A hundred thousand people came to the exhibition. Judging by the photographs online, most of them stood with their backs to the pictures.
+? What does the second sentence suggest?
++ Many came to photograph themselves in front of the paintings, not to look at them.
+~ The visitors paid little attention to the paintings.
+- The paintings were hung on the wrong walls.
+x Hardly anyone visited the exhibition.
+! Backs to the pictures in photographs means posing in front of them. The attendance itself was huge.
+
+[cause] Спектакль сняли с репертуара не из-за плохих отзывов: критики его хвалили. Просто билеты продавались слишком плохо.
+= The production was taken off not because of bad reviews: the critics praised it. The tickets simply sold too poorly.
+? Why was the production taken off?
++ Too few people bought tickets.
+~ For commercial reasons.
+- The critics gave it bad reviews.
+x The leading actor fell ill.
+! «Не из-за плохих отзывов: критики его хвалили» rules out the reviews; «просто» gives the box-office reason.
+
+[tone] Режиссёр объяснил, что в его постановке «Трёх сестёр» сестёр пять, потому что «так честнее». Чехов, к счастью, возразить не может.
+= The director explained that in his production of "Three Sisters" there are five sisters, because "it is more honest that way". Chekhov, fortunately, cannot object.
+? What is the critic's attitude to the production?
++ Mocking: the director takes liberties the author would never have allowed.
+~ Disapproving.
+- Admiring of the director's honesty.
+x Indifferent.
+! «К счастью, возразить не может» pretends to be relieved on the director's behalf; the irony lies in whose luck it is.
+
+[vocab] Труппа уезжает на гастроли по Сибири и вернётся только в конце месяца.
+= The company is leaving on a tour of Siberia and will be back only at the end of the month.
+? What is the company going to do?
++ Give performances in a series of Siberian towns.
+~ Travel around Siberia.
+- Take a month's holiday.
+x Move to Siberia for good.
+! «Гастроли» are performances given away from the home theatre. «Вернётся» shows the trip is temporary.
+
+[num] Фильм снимали четыре года. Сами съёмки заняли полгода, всё остальное время ушло на поиск денег.
+= The film was four years in the making. The shooting itself took half a year; all the rest of the time went on looking for money.
+? How long was spent looking for money?
++ Three and a half years.
+~ Most of the four years.
+- Half a year.
+x Four years.
+! Four years less half a year of shooting leaves three and a half. Half a year is the shooting.
+
+[main] Говорят, что молодёжь перестала читать. На самом деле она читает больше, чем когда-либо, только не книги, а экран. Вопрос не в том, читают ли, а в том, что именно и как долго без перерыва.
+= It is said that young people have stopped reading. In fact they read more than ever, only not books but a screen. The question is not whether they read, but what exactly and for how long without a break.
+? What is the main point?
++ The real change is in what is read and for how long at a stretch, not in whether people read.
+~ Young people still read.
+- Young people have stopped reading.
+x Reading from a screen is better than reading books.
+! «На самом деле» rejects the common claim, and the last sentence restates the question in its proper form.
+
+[detail] Вход в музей в первое воскресенье месяца бесплатный. Экскурсия с гидом оплачивается отдельно в любой день.
+= Admission to the museum is free on the first Sunday of the month. A guided tour is paid for separately on any day.
+? What does a visitor pay on the first Sunday of the month?
++ Nothing for admission, but the usual price if he wants a guided tour.
+~ Less than on other days.
+- Nothing at all, tour included.
+x The full price for admission.
+! Free admission covers the entrance only: the tour is paid «в любой день».
+
+[infer] Художник при жизни продал одну картину — родному брату. Сегодня его именем назван музей, и очередь туда стоит с утра.
+= In his lifetime the artist sold one painting: to his own brother. Today a museum bears his name, and the queue for it forms from the morning.
+? What does the contrast show?
++ Recognition came to him only after his death.
+~ His fame today is far greater than it was.
+- He was famous and wealthy in his lifetime.
+x His brother founded the museum.
+! One sale, and that to a brother, against a museum with a queue: fame arrived too late for him to see it.

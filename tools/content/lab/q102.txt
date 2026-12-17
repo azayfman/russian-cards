@@ -1,0 +1,71 @@
+[num] Они поженились, когда ему было двадцать пять, а ей на три года меньше. В этом году у них серебряная свадьба: двадцать пять лет вместе.
+= They married when he was twenty-five and she was three years younger. This year is their silver wedding: twenty-five years together.
+? How old is the wife now?
++ Forty-seven.
+~ Younger than her husband.
+- Fifty.
+x Twenty-two.
+! She was twenty-two at the wedding; twenty-five years later she is forty-seven. Fifty is her husband's age.
+
+[infer] На вопрос, в чём секрет сорока лет брака, дед ответил: «Мы никогда не хотели развестись в один и тот же день».
+= Asked what the secret of forty years of marriage was, Grandfather answered: "We never wanted to get divorced on the same day."
+? What does Grandfather's answer imply?
++ Each of them had bad days, but never both at once, so one always held on.
+~ Their marriage had its difficult moments.
+- They never once thought of divorce.
+x They are planning to divorce.
+! «В один и тот же день» admits the wish existed on each side; the secret is that it never coincided.
+
+[cause] Они не регистрируют брак не потому, что не уверены друг в друге. Просто оба считают, что штамп в паспорте ничего не меняет.
+= They are not registering their marriage, and not because they are unsure of each other. Both simply believe that a stamp in the passport changes nothing.
+? Why do they not register their marriage?
++ They both think the formality would add nothing.
+~ They see no need for it.
+- They doubt each other's feelings.
+x The registration fee is too high.
+! «Не потому, что не уверены» removes doubt as the reason; «просто» gives their actual view.
+
+[tone] Свекровь попробовала мой борщ и сказала: «Интересно. Мой сын такого никогда не ел». Я до сих пор не знаю, был ли это комплимент.
+= My mother-in-law tried my borshch and said: "Interesting. My son has never eaten anything like it." To this day I do not know whether that was a compliment.
+? How does the narrator take the remark?
++ With wry uncertainty: it can be read as praise or as criticism.
+~ She is not sure what was meant.
+- As a clear compliment.
+x As an open insult.
+! «Такого никогда не ел» can mean new and good, or strange and wrong. Her last sentence shows she sees both readings.
+
+[vocab] После рождения дочери Ольга ушла в декрет на полтора года, а потом совмещала работу и учёбу.
+= After her daughter was born Olga went on maternity leave for a year and a half, and afterwards combined work and study.
+? What does «ушла в декрет» mean?
++ She stopped working for a time to look after her baby, with her job kept for her.
+~ She stayed at home with the child.
+- She left her job for good.
+x She went back to university.
+! «Декрет» is leave given for the birth and care of a child. «На полтора года» shows it was temporary.
+
+[main] Молодые пары всё чаще заключают брачный договор. Старшее поколение видит в этом недоверие. Сами молодожёны объясняют иначе: договориться о деньгах заранее — значит не ссориться из-за них потом.
+= Young couples more and more often conclude a marriage contract. The older generation sees distrust in it. The newlyweds themselves explain it otherwise: to agree about money in advance means not to quarrel over it later.
+? How do young couples themselves see the marriage contract?
++ As a way of preventing future quarrels about money.
+~ As something useful and not a sign of distrust.
+- As proof that they do not trust each other.
+x As a requirement of the law.
+! «Объясняют иначе» sets their view against the older generation's, and the colon gives it.
+
+[detail] Заявление подают оба будущих супруга лично. Государственная пошлина — триста пятьдесят рублей. Брак регистрируют не раньше чем через месяц после подачи заявления.
+= The application is submitted by both future spouses in person. The state fee is three hundred and fifty roubles. The marriage is registered no sooner than a month after the application is submitted.
+? A couple applies on 1 June. When can the marriage be registered at the earliest?
++ On 1 July.
+~ In about a month.
+- On 1 June, the same day.
+x After three hundred and fifty days.
+! «Не раньше чем через месяц» sets a minimum of one month. Three hundred and fifty is the fee in roubles.
+
+[infer] Он посвятил ей книгу, но на свадьбу опоздал на два часа. Она сказала, что из этих двух поступков запомнит оба.
+= He dedicated a book to her, but was two hours late for the wedding. She said that of these two acts she would remember both.
+? What does she mean?
++ The fine gesture will not wipe out the lateness; she will keep both in mind.
+~ She will not forget that he was late.
+- She has forgiven the lateness because of the book.
+x She has decided to call off the wedding.
+! «Запомнит оба» refuses the trade: one does not cancel the other. Nothing is said about cancelling.

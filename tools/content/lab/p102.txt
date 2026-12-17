@@ -1,0 +1,42 @@
+@ Кто моет посуду | социология | Who washes the dishes
+Социологи опросили две тысячи семейных пар моложе тридцати пяти лет и задали мужу и жене один и тот же вопрос: «Кто в вашей семье делает больше домашней работы?»
+Шестьдесят процентов мужей ответили: «Поровну». Среди жён так ответили только тридцать процентов; большинство сказали: «Я».
+Исследователи не считают, что кто-то из супругов говорит неправду. Они попросили пары неделю записывать, кто что делал. Оказалось, что мужья действительно делают немало — но ту работу, которая бросается в глаза: ремонт, покупки, машина. Жёны чаще делают ту, которую замечают, только когда она не сделана: посуда, стирка, расписание детей.
+«Каждый честно считает своё, — говорит автор исследования. — Проблема не в лени, а в том, что часть работы невидима».
+Любопытно, что в парах, которые неделю вели записи, число ссор из-за домашних дел за следующий месяц сократилось на треть. Самих дел при этом меньше не стало.
+= Sociologists surveyed two thousand married couples under thirty-five and put one and the same question to husband and wife: "Who in your family does more of the housework?"
+= Sixty percent of the husbands answered: "Equal shares." Among the wives only thirty percent answered that way; the majority said: "I do."
+= The researchers do not think that either spouse is telling an untruth. They asked the couples to record for a week who did what. It turned out that the husbands really do a good deal, but it is the work that catches the eye: repairs, shopping, the car. The wives more often do the work that is noticed only when it has not been done: dishes, laundry, the children's timetable.
+= "Each honestly counts his own," says the author of the study. "The problem is not laziness but the fact that part of the work is invisible."
+= Curiously, in the couples that kept records for a week the number of quarrels over housework fell by a third during the following month. The amount of housework itself did not become any smaller.
+* социолог — sociologist; опросить — to survey; пара — couple; домашняя работа — housework; поровну — in equal shares; исследователь — researcher; супруг — spouse; записывать — to record; немало — a good deal; бросаться в глаза — to catch the eye; ремонт — repairs; замечать — to notice; стирка — laundry; расписание — timetable; честно — honestly; лень — laziness; невидимый — invisible; любопытно — curiously; вести записи — to keep records; ссора — quarrel; сократиться — to fall, shrink; треть — a third
+? [main] How do the researchers explain the different answers of husbands and wives?
++ Each counts the work they notice, and much of the wives' work is seen only when it is left undone. // «Каждый честно считает своё… часть работы невидима».
+~ Husbands and wives see the division of work differently. // True, but the study explains why.
+- Husbands lie about how much they do. // The researchers reject this explicitly.
+x Wives do all the housework. // Husbands «действительно делают немало».
+^ Проблема не в лени, а в том, что часть работы невидима
+? [infer] Why did quarrels fall in the couples that kept records?
++ Writing it down made each partner's work visible to the other. // The quarrels fell although «самих дел… меньше не стало».
+~ Keeping records changed how they saw things. // True, but the text shows what became visible.
+- The husbands took over half the work. // The amount and division of work are not said to have changed.
+x They had less housework that month. // The text says the work did not shrink.
+^ Самих дел при этом меньше не стало
+? [detail] Which kind of work do husbands tend to do, according to the records?
++ Tasks that are noticed at once: repairs, shopping, the car. // «Ту работу, которая бросается в глаза».
+~ Occasional, visible jobs. // True, but the text lists them.
+- The dishes and the laundry. // Those are named as the wives' work.
+x None at all. // They do «немало».
+^ ту работу, которая бросается в глаза: ремонт, покупки, машина
+? [num] What share of the wives said the housework was divided equally?
++ Thirty percent. // «Среди жён так ответили только тридцать процентов».
+~ A minority. // True, but the figure is given.
+- Sixty percent. // That is the husbands' figure.
+x Seventy percent. // That is roughly the share of wives who did not say so.
+^ Среди жён так ответили только тридцать процентов
+? [tone] What is the study author's attitude to the couples?
++ Fair to both sides: no one is accused, and the cause is sought in how work is seen. // «Каждый честно считает своё».
+~ Understanding. // True, but the fairness to both sides is the point.
+- Critical of lazy husbands. // «Проблема не в лени».
+x Critical of wives who complain. // No one is blamed.
+^ Каждый честно считает своё

@@ -1,0 +1,42 @@
+@ Полтора километра | репортаж | A kilometre and a half
+Журналист Илья Сомов провёл день в инвалидной коляске, чтобы проверить, насколько город доступен для колясочников. Маршрут был простым: от дома до поликлиники, полтора километра.
+Пандус у подъезда оказался таким крутым, что подняться по нему без помощи прохожего было невозможно. Автобус с низким полом пришёл третьим по счёту, через сорок минут. В поликлинике пандус был хороший, но за ним шла дверь, которая открывается на себя: одной рукой держать её, а другой ехать у журналиста не получилось.
+«Формально всё есть, — говорит Сомов. — Каждый пандус кто-то построил и кто-то принял. Но никто из этих людей, видимо, не пробовал им пользоваться».
+В мэрии ответили, что все объекты соответствуют нормам. Общественная организация колясочников предлагает простое решение: включать в комиссию, которая принимает здание, хотя бы одного человека на коляске.
+Обратно журналист поехал на такси. Дорога, которая у пешехода занимает двадцать минут, отняла у него три часа.
+= The journalist Ilya Somov spent a day in a wheelchair in order to check how accessible the city is for wheelchair users. The route was a simple one: from home to the clinic, a kilometre and a half.
+= The ramp at the entrance to his building turned out to be so steep that it was impossible to get up it without a passer-by's help. A low-floor bus was the third to come, forty minutes later. At the clinic the ramp was a good one, but beyond it came a door that opens towards you: the journalist could not manage to hold it with one hand and wheel himself with the other.
+= "Formally everything is there," says Somov. "Every ramp was built by someone and approved by someone. But none of those people, evidently, tried using it."
+= The mayor's office replied that all the facilities comply with the standards. A wheelchair users' association proposes a simple solution: to include at least one person in a wheelchair in the commission that approves a building.
+= The journalist went back by taxi. A journey that takes a pedestrian twenty minutes cost him three hours.
+* инвалидная коляска — wheelchair; доступен — accessible; колясочник — wheelchair user; маршрут — route; пандус — ramp; крутой — steep; прохожий — passer-by; по счёту — in order, in number; на себя — towards oneself; формально — formally; принять — to approve, accept; видимо — evidently; мэрия — mayor's office; объект — facility; соответствовать нормам — to comply with the standards; общественная организация — association, NGO; комиссия — commission; пешеход — pedestrian; отнять — to take (time)
+? [main] What did the experiment show?
++ Facilities that meet the standards on paper can still be unusable in practice. // «Формально всё есть»; the ramp too steep, the door that cannot be opened.
+~ The city is hard for wheelchair users to get around. // True, but the report's point is the gap between compliance and use.
+- The city has no ramps or low-floor buses. // It has both; that is the irony.
+x The city is fully accessible. // A twenty-minute journey took three hours.
+^ Формально всё есть | Но никто из этих людей, видимо, не пробовал им пользоваться
+? [infer] What was wrong at the clinic?
++ A good ramp led to a door that a person in a wheelchair cannot open alone. // The door opens towards you; one hand cannot hold it while the other wheels.
+~ The entrance was not thought through. // True, but the text says exactly where it fails.
+- The ramp was too steep. // That was the ramp at his own building; the clinic's ramp was good.
+x The clinic was closed. // He reached the door.
+^ В поликлинике пандус был хороший, но за ним шла дверь, которая открывается на себя
+? [infer] How does the reply from the mayor's office relate to Somov's finding?
++ It confirms it without meaning to: the standards are met, and that is exactly the problem he describes. // «Все объекты соответствуют нормам» against «формально всё есть».
+~ It does not answer his criticism. // True, but it also illustrates the formal approach he criticises.
+- It disproves it. // Compliance with standards is not in dispute.
+x It promises to rebuild the ramps. // No promise is made.
+^ В мэрии ответили, что все объекты соответствуют нормам
+? [purpose] What is the aim of the association's proposal?
++ To have buildings tested by someone who will actually use the access before they are approved. // A person in a wheelchair on the approving commission.
+~ To improve the approval of buildings. // True, but the proposal is specific about how.
+- To give wheelchair users jobs in the mayor's office. // The point is the test, not employment.
+x To close buildings that have steep ramps. // Nothing about closing is proposed.
+^ включать в комиссию, которая принимает здание, хотя бы одного человека на коляске
+? [num] How much longer did the journey take him than it takes a pedestrian?
++ Two hours and forty minutes longer. // Three hours against twenty minutes.
+~ Many times longer. // True, but the figures give the difference.
+- Forty minutes longer. // Forty minutes was the wait for a suitable bus.
+x Twenty minutes longer. // Twenty minutes is the pedestrian's whole journey.
+^ Дорога, которая у пешехода занимает двадцать минут, отняла у него три часа

@@ -1,0 +1,71 @@
+[num] Площадь озера — тридцать тысяч квадратных километров, а глубина доходит до полутора километров. В нём находится пятая часть всей пресной воды планеты.
+= The lake's area is thirty thousand square kilometres, and its depth reaches a kilometre and a half. It holds a fifth of all the planet's fresh water.
+? What share of the world's fresh water is in the lake?
++ Twenty percent.
+~ A large part.
+- Five percent.
+x Thirty percent.
+! «Пятая часть» is one fifth, twenty percent. Five confuses «пятая» with the percentage; thirty comes from the area.
+
+[infer] Остров мал, и живут на нём только птицы. Но тот, кому принадлежит остров, получает право на море вокруг него, а на дне этого моря нашли газ.
+= The island is small, and only birds live on it. But whoever owns the island gains the right to the sea around it, and gas has been found on the bed of that sea.
+? Why does the island matter?
++ Owning it brings rights to the gas under the surrounding sea.
+~ It has value beyond its size.
+- Its birds are rare and valuable.
+x It has a large population.
+! «Но» turns from the worthless island to what comes with it: the sea, and the gas beneath it.
+
+[cause] Северный порт не замерзает, хотя находится за Полярным кругом. Причина — тёплое течение, которое приходит сюда из Атлантики.
+= The northern port does not freeze, although it lies beyond the Arctic Circle. The reason is a warm current that comes here from the Atlantic.
+? Why does the port stay free of ice?
++ A warm current from the Atlantic reaches it.
+~ The sea there is warmer than expected.
+- It lies south of the Arctic Circle.
+x Icebreakers keep it open.
+! «Причина — тёплое течение». It is beyond the Arctic Circle, so its position cannot be the explanation.
+
+[num] Страна граничит с пятью государствами на суше и ещё с двумя — только по морю.
+= The country borders on five states by land and on another two by sea only.
+? How many neighbouring states does the country have in all?
++ Seven.
+~ More than five.
+- Five.
+x Two.
+! «Ещё с двумя» adds two to the five. Five counts only the land borders.
+
+[tone] На картах обеих стран эти горы закрашены своим цветом. Картографы, видимо, единственные, кто уже решил этот спор, — причём дважды.
+= On the maps of both countries these mountains are coloured in each one's own colour. The map-makers, it seems, are the only people who have already settled this dispute, and twice over at that.
+? What is the tone of the second sentence?
++ Ironic: each side has "settled" the dispute in its own favour, so nothing is settled.
+~ Sceptical.
+- Approving: the map-makers have found a solution.
+x Neutral: a fact about maps.
+! «Причём дважды» is the joke: two opposite solutions amount to none.
+
+[vocab] Река делит город на две части: на правом берегу старый центр, на левом — заводы.
+= The river divides the city into two parts: on the right bank the old centre, on the left the factories.
+? What does «делит» say about the river and the city?
++ The river runs through the city and separates its two halves.
+~ The city lies on both banks.
+- The river flows around the city.
+x The city shares the river with a neighbouring city.
+! «Делит… на две части» is to divide in two; the colon then names the halves.
+
+[main] Принято думать, что страна, богатая недрами, обязательно богата. История показывает другое: там, где экономика живёт одной добычей сырья, остальные отрасли развиваются медленнее. Нефть можно продать один раз, а знания — много раз.
+= It is commonly thought that a country rich in mineral resources is bound to be rich. History shows otherwise: where the economy lives on the extraction of raw materials alone, the other sectors develop more slowly. Oil can be sold once; knowledge can be sold many times.
+? What is the main point?
++ Natural resources do not guarantee prosperity and can hold back the rest of the economy.
+~ Resource wealth is not everything.
+- A country with rich resources is always rich.
+x Countries should stop extracting oil.
+! «Принято думать… История показывает другое» overturns the common view. No call to stop extraction is made.
+
+[seq] Сначала геологи нашли на шельфе нефть. Через год на остров, о котором двадцать лет никто не вспоминал, заявили права сразу три государства.
+= First geologists found oil on the shelf. A year later three states at once laid claim to an island that no one had remembered for twenty years.
+? What prompted the three states to claim the island?
++ The discovery of oil on the shelf a year earlier.
+~ A change in the island's value.
+- Twenty years of dispute over it.
+x The arrival of settlers.
+! «Сначала… Через год…» ties the claims to the discovery; for twenty years before that nobody cared.
