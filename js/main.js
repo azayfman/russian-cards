@@ -252,5 +252,17 @@ async function boot() {
   if (S.fxTilt) enableTilt(true).then(ok => { if (!ok) document.addEventListener('pointerdown', () => enableTilt(true), { once: true }); });
   if (S.backupDays > 0 && Object.keys(ST.cards).length > 30 && Date.now() - (S.lastBackup || META.created || Date.now()) > S.backupDays * DAYMS && S.backupNag !== dkey()) { setS('backupNag', dkey()); setTimeout(() => toast('Time for a backup', 'Settings → Offline and data → Export a backup', 'shield'), 2500); }
   registerSW(toast);
+  // A home-screen app is rarely restarted: it comes back from the background, often on a new day. Bring the screen up to date then.
+  let day = dkey(), away = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { away = Date.now(); return; }
+    const busy = !$('#ses').hidden || sheetOpen() || !$('#modal').hidden || document.body.classList.contains('gaze');
+    if (dkey() !== day) {
+      day = dkey(); const used = useFreezes(); if (used) celebQ.push({ froze: used, st: streak() });
+      if (S.themeRotate === 'daily' && !busy) { const was = S.theme; pickTheme(); if (S.theme !== was) { applyTheme(); applySettings(); } }
+      if (!busy && celebQ.length) setTimeout(showCeleb, 600);
+    }
+    if (!busy && Date.now() - away > 30e3) refreshView();
+  });
 }
 boot();
