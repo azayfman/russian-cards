@@ -1,0 +1,231 @@
+# carry | Несёт, ведёт or везёт | {Нести}: to carry in your hands, on foot. {Вести}: to lead or take a person, on foot. {Везти}: to carry in a vehicle. | несёт, ведёт, везёт
+Солдат {несёт} автомат на плече. = The soldier is carrying an assault rifle on his shoulder.
+Грузовик {везёт} продовольствие на склад. = The truck is taking provisions to the depot.
+Мать {ведёт} ребёнка в школу за руку. = The mother is taking her child to school by the hand.
+Медсестра {несёт} медикаменты в руках. = The nurse is carrying medical supplies in her hands.
+Сержант {ведёт} взвод на полигон. = The sergeant is leading the platoon to the training ground.
+Поезд {везёт} технику на юг. = The train is carrying equipment south.
+Разведчик {несёт} раненого товарища на спине. = The scout is carrying a wounded comrade on his back.
+Автобус {везёт} солдат в часть. = The bus is taking the soldiers to their unit.
+Командир {ведёт} пленного в штаб. = The commander is taking the prisoner to headquarters.
+Корабль {везёт} боеприпасы. = The ship is carrying ammunition.
+Курсант {несёт} приказ командиру. = The cadet is carrying the order to the commander.
+Вертолёт {везёт} раненых в госпиталь. = The helicopter is taking the wounded to hospital.
+Проводник {ведёт} группу через лес. = The guide is leading the group through the forest.
+Солдат {несёт} снаряд к орудию. = The soldier is carrying a shell to the gun.
+Бронетранспортёр {везёт} пехоту к позиции. = The armoured carrier is taking infantry to the position.
+Офицер {ведёт} разведчиков в тыл противника. = The officer is leading the scouts behind enemy lines.
+
+# carry.pl | Несут, ведут or везут | The same three verbs for several: {несут} in their hands, {ведут} on foot, {везут} by vehicle. | несут, ведут, везут
+Солдаты {несут} боеприпасы на позицию. = The soldiers are carrying ammunition to the position.
+Грузовики {везут} снаряды на склад. = The trucks are taking shells to the depot.
+Сержанты {ведут} солдат на построение. = The sergeants are leading the soldiers to formation.
+Санитары {несут} раненого на носилках. = The orderlies are carrying a wounded man on a stretcher.
+Поезда {везут} войска к границе. = The trains are carrying troops to the border.
+Разведчики {ведут} пленных через лес. = The scouts are leading the prisoners through the forest.
+Матросы {несут} ящики на корабль. = The seamen are carrying crates onto the ship.
+Вертолёты {везут} медикаменты в горы. = The helicopters are taking medical supplies into the mountains.
+Офицеры {ведут} свои роты в наступление. = The officers are leading their companies into the attack.
+Курсанты {несут} флаг полка. = The cadets are carrying the regiment's flag.
+
+# nosit | Нести or носить, вести or водить, везти or возить | One way, now: {нести}, {вести}, {везти}. As a habit, there and back, or in general: {носить}, {водить}, {возить}.
+Смотри, солдат {несёт|носить / нести} раненого. = Look, a soldier is carrying a wounded man.
+Почтальон каждый день {носит|носить / нести} письма в штаб. = Every day the postman carries letters to headquarters.
+Сейчас сержант {ведёт|водить / вести} взвод в столовую. = Right now the sergeant is taking the platoon to the mess hall.
+Сержант каждый день {водит|водить / вести} взвод на полигон. = Every day the sergeant takes the platoon to the training ground.
+Этот грузовик сейчас {везёт|возить / везти} боеприпасы на позицию. = This truck is taking ammunition to the position right now.
+Этот водитель {возит|возить / везти} продовольствие уже год. = This driver has been hauling provisions for a year.
+Куда ты {несёшь|носить / нести} эти ящики? = Where are you carrying those crates?
+Он всегда {носит|носить / нести} с собой карту. = He always carries a map with him.
+Куда вы {ведёте|водить / вести} пленных? = Where are you taking the prisoners?
+Мать {водит|водить / вести} сына в школу каждое утро. = The mother takes her son to school every morning.
+Что {везут|возить / везти} эти поезда? = What are these trains carrying?
+Автобусы {возят|возить / везти} солдат в город по воскресеньям. = Buses take the soldiers into town on Sundays.
+Вчера я видел, как он {нёс|носить / нести} раненого товарища. = Yesterday I saw him carrying a wounded comrade.
+В школе он {носил|носить / нести} очки. = At school he wore glasses.
+Когда я его встретил, он {вёл|водить / вести} пленного в штаб. = When I met him, he was taking a prisoner to headquarters.
+Раньше отец {водил|водить / вести} нас в театр каждый месяц. = Father used to take us to the theatre every month.
+Когда началась гроза, грузовик {вёз|возить / везти} снаряды на склад. = When the storm began, the truck was taking shells to the depot.
+Всю войну этот поезд {возил|возить / везти} раненых. = All through the war this train carried the wounded.
+Я {несу|носить / нести} приказ в штаб, не мешайте. = I am taking an order to headquarters; don't get in my way.
+Солдаты {носят|носить / нести} форму. = Soldiers wear uniform.
+Мы {везём|возить / везти} медикаменты в госпиталь, пропустите нас! = We are taking medical supplies to the hospital; let us through!
+Этот корабль {возит|возить / везти} технику через океан. = This ship carries equipment across the ocean.
+
+# carry.past | Нёс, вёл, вёз | The past is irregular: {нёс}, {несла}, {несли}; {вёл}, {вела}, {вели}; {вёз}, {везла}, {везли}.
+Солдат {нёс|нести} тяжёлый ящик. = The soldier was carrying a heavy crate.
+Медсестра {несла|нести} медикаменты. = The nurse was carrying medical supplies.
+Разведчики {несли|нести} раненого командира. = The scouts were carrying their wounded commander.
+Сержант {вёл|вести} пленного в штаб. = The sergeant was taking the prisoner to headquarters.
+Учительница {вела|вести} детей в музей. = The teacher was taking the children to the museum.
+Офицеры {вели|вести} солдат в бой. = The officers were leading the soldiers into battle.
+Грузовик {вёз|везти} снаряды. = The truck was carrying shells.
+Машина {везла|везти} раненых. = The vehicle was carrying the wounded.
+Поезда {везли|везти} войска на фронт. = The trains were carrying troops to the front.
+Он {нёс|нести} флаг впереди колонны. = He carried the flag at the head of the column.
+Она {вела|вести} машину всю ночь. = She drove the car all night.
+Они {везли|везти} продовольствие три дня. = They were hauling provisions for three days.
+Рота {вела|вести} бой до утра. = The company fought until morning.
+Полк {нёс|нести} большие потери. = The regiment was suffering heavy losses.
+Артиллерия {вела|вести} огонь по позициям противника. = The artillery was firing on the enemy's positions.
+Пленные {вели|вести} себя спокойно. = The prisoners behaved calmly.
+
+# carry.conj | Несу, веду, везу | {Нести}: {несу}, {несёшь}, {несут}. {Вести}: {веду}, {ведёшь}, {ведут}. {Везти}: {везу}, {везёшь}, {везут}. {Носить}: {ношу}. {Водить}, {возить}: {вожу}.
+Я {несу|нести} приказ командиру. = I am carrying an order to the commander.
+Ты {несёшь|нести} слишком много. = You are carrying too much.
+Мы {несём|нести} раненого в госпиталь. = We are carrying the wounded man to hospital.
+Вы {несёте|нести} ответственность за этот склад. = You bear responsibility for this depot.
+Я {веду|вести} группу на позицию. = I am leading the group to the position.
+Куда ты нас {ведёшь|вести}? = Where are you taking us?
+Мы {ведём|вести} бой уже три часа. = We have been fighting for three hours.
+Вы {ведёте|вести} себя как дети! = You are behaving like children!
+Я {везу|везти} медикаменты. = I am bringing medical supplies.
+Ты {везёшь|везти} продовольствие на склад? = Are you taking provisions to the depot?
+Мы {везём|везти} технику на полигон. = We are taking equipment to the training ground.
+Что вы {везёте|везти}? = What are you carrying?
+Я {ношу|носить} форму уже пять лет. = I have worn uniform for five years.
+Каждый день я {вожу|возить} солдат на полигон. = Every day I drive the soldiers to the training ground.
+Я {вожу|водить} детей в школу. = I take the children to school.
+Они {воюют|воевать} уже два года. = They have been at war for two years.
+Я не {воюю|воевать} с женщинами и детьми. = I do not fight women and children.
+Наши войска {ведут|вести} наступление. = Our troops are on the offensive.
+
+# idiom | Вести бой, нести потери | Set phrases: {вести бой}, {вести огонь}, {вести себя}, {вести наступление}; {нести потери}, {нести ответственность}; {носить форму}. | ведёт, несёт, носит, везёт
+Рота {ведёт} бой в окружении. = The company is fighting in encirclement.
+Противник {несёт} большие потери. = The enemy is suffering heavy losses.
+Он плохо {ведёт} себя на занятиях. = He behaves badly in class.
+Мой брат {носит} форму морской пехоты. = My brother wears the uniform of the marines.
+Артиллерия {ведёт} огонь по врагу. = The artillery is firing on the enemy.
+Командир {несёт} ответственность за своих солдат. = A commander bears responsibility for his soldiers.
+Наша армия {ведёт} наступление на юге. = Our army is on the offensive in the south.
+Она {носит} звание капитана. = She holds the rank of captain.
+Разведка {ведёт} наблюдение за противником. = Reconnaissance is keeping the enemy under observation.
+Полк {несёт} службу на границе. = The regiment serves on the border.
+Он всегда {носит} с собой оружие. = He always carries a weapon.
+Пехота {ведёт} оборону города. = The infantry is defending the town.
+
+# samyj | Тот самый, в самом центре | Besides «the most», {самый} means «the very»: {тот самый солдат} the very same soldier; {в самом центре} right in the centre; {до самого утра} right until morning. It changes like an adjective.
+Штаб находится в {самом|самый} центре города. = Headquarters is right in the centre of town.
+Бой шёл до {самого|самый} утра. = The battle went on right until morning.
+Это тот {самый|самый} разведчик, о котором я говорил. = This is the very scout I was talking about.
+Позиция расположена у {самой|самый} границы. = The position is located right on the border.
+Приказ пришёл в {самый|самый} последний момент. = The order came at the very last moment.
+Это та {самая|самый} рота, которая заняла город. = This is the very company that took the town.
+Снаряд упал у {самого|самый} склада. = The shell fell right by the depot.
+Мы дошли до {самой|самый} реки. = We went right down to the river.
+Это те {самые|самый} сведения, которые нам нужны. = This is the very information we need.
+Он стоял на {самом|самый} краю окопа. = He was standing on the very edge of the trench.
+С {самого|самый} начала было ясно, что бой будет тяжёлый. = From the very beginning it was clear that the battle would be hard.
+Это {самый|самый} мощный танк в армии. = This is the most powerful tank in the army.
+Это {самая|самый} важная задача. = This is the most important task.
+Он попал в {самую|самый} цель. = He hit the target dead centre.
+Противник перешёл в наступление в {самом|самый} начале дня. = The enemy went on the offensive at the very start of the day.
+Это {самое|самый} опасное место на фронте. = This is the most dangerous place on the front.
+
+# zhe | Тот же, та же, те же | {Же} after {тот} means «the same»: {тот же полк}, {та же рота}, {то же место}, {те же люди}; {там же} in the same place, {тогда же} at the same time. {Тот} changes for case.
+Мы служили в {том|тот} же полку. = We served in the same regiment.
+Это {тот|тот} же солдат, которого мы видели вчера. = This is the same soldier we saw yesterday.
+Они заняли {ту|тот} же позицию. = They took up the same position.
+Это {та|тот} же рота. = This is the same company.
+Мы получили {тот|тот} же приказ. = We received the same order.
+Завтра мы будем на {том|тот} же месте. = Tomorrow we will be in the same place.
+Это {те|тот} же люди. = These are the same people.
+В {тот|тот} же день противник сдался. = On the same day the enemy surrendered.
+Он попал в {ту|тот} же цель второй раз. = He hit the same target a second time.
+Они живут в {том|тот} же доме, что и мы. = They live in the same building as we do.
+У нас {те|тот} же задачи, что и у вас. = We have the same tasks as you.
+Мы шли по {той|тот} же дороге. = We went by the same road.
+Это {то|тот} же самое оружие. = It is the very same weapon.
+Он из {того|тот} же взвода, что и я. = He is from the same platoon as I am.
+
+# asp32 | Blew up, fell, lost | Perfective for one finished event: {взорвал}, {выполнил}, {упал}, {погиб}, {попал}, {приказал}, {сбил}, {сдался}, {потерял}, {уничтожил}. Imperfective for a process or something repeated.
+Разведчики {взорвали|взрывать / взорвать} склад боеприпасов. = The scouts blew up the ammunition depot.
+Рота {выполнила|выполнять / выполнить} задачу за два часа. = The company carried out the task in two hours.
+Он всегда точно {выполнял|выполнять / выполнить} приказы. = He always carried out orders exactly.
+Снаряд {упал|падать / упасть} рядом с позицией. = The shell fell near the position.
+Всю ночь на город {падали|падать / упасть} снаряды. = Shells fell on the town all night.
+В этом бою {погиб|погибать / погибнуть} командир роты. = The company commander was killed in this battle.
+На войне каждый день {погибали|погибать / погибнуть} люди. = People died every day in the war.
+Пуля {попала|попадать / попасть} в цель. = The bullet hit the target.
+Он редко {попадал|попадать / попасть} в цель. = He seldom hit the target.
+Командир {приказал|приказывать / приказать} открыть огонь. = The commander ordered them to open fire.
+Зенитка {сбила|сбивать / сбить} самолёт противника. = The anti-aircraft gun shot down an enemy plane.
+За войну он {сбил|сбивать / сбить} десять самолётов. = During the war he shot down ten planes.
+Утром противник {сдался|сдаваться / сдаться}. = In the morning the enemy surrendered.
+Они никогда не {сдавались|сдаваться / сдаться}. = They never surrendered.
+В бою полк {потерял|терять / потерять} сто человек. = In the battle the regiment lost a hundred men.
+Армия {теряла|терять / потерять} технику каждый день. = The army was losing equipment every day.
+Артиллерия {уничтожила|уничтожать / уничтожить} склад. = The artillery destroyed the depot.
+Наши войска {заняли|занимать / занять} город. = Our troops took the town.
+Солдат {попал|попадать / попасть} в плен. = The soldier was taken prisoner.
+Мы никогда не {сдадимся|сдаваться / сдаться}! = We will never surrender!
+Не {теряйте|терять / потерять} времени! = Don't waste time!
+{Выполните|выполнять / выполнить} приказ, лейтенант! = Carry out the order, Lieutenant!
+Не {сдавайтесь|сдаваться / сдаться}, помощь идёт! = Don't give up, help is coming!
+Противник {перешёл|переходить / перейти} в наступление на рассвете. = The enemy went on the offensive at dawn.
+Он {упал|падать / упасть} и больше не встал. = He fell and did not get up again.
+Взвод {занял|занимать / занять} оборону у моста. = The platoon took up a defensive position at the bridge.
+
+# conj32 | Выполню, упаду, потеряю | Perfective futures: {выполню}, {упаду}, {попаду}, {прикажу}, {собью}, {потеряю}, {уничтожу}, {взорву}, {займу}. {Погибнуть}: {погибнет}. {Сдаться}: {сдамся}, {сдастся}.
+Я {выполню|выполнить} приказ. = I will carry out the order.
+Ты {выполнишь|выполнить} эту задачу? = Will you carry out this task?
+Рота {выполнит|выполнить} задачу к утру. = The company will complete the task by morning.
+Осторожно, ты {упадёшь|упасть}! = Careful, you will fall!
+Снаряд {упадёт|упасть} за рекой. = The shell will fall beyond the river.
+Я {попаду|попасть} в цель с первого раза. = I will hit the target the first time.
+Если мы не уйдём, мы {попадём|попасть} в окружение. = If we do not leave, we will be surrounded.
+Командир {прикажет|приказать} отступать. = The commander will order a retreat.
+Мы {собьём|сбить} этот самолёт. = We will shoot that plane down.
+Ты {потеряешь|потерять} время. = You will waste time.
+Мы {уничтожим|уничтожить} склад противника. = We will destroy the enemy's depot.
+Разведчики {взорвут|взорвать} мост ночью. = The scouts will blow up the bridge at night.
+Наш полк {займёт|занять} позицию у реки. = Our regiment will take up a position by the river.
+Без помощи они {погибнут|погибнуть}. = Without help they will perish.
+Они не {сдадутся|сдаться}. = They will not surrender.
+Он скорее погибнет, чем {сдастся|сдаться}. = He would sooner die than surrender.
+Я {приказываю|приказывать} открыть огонь! = I order you to open fire!
+Противник {теряет|терять} силы. = The enemy is losing strength.
+Наши войска {занимают|занимать} оборону. = Our troops are taking up a defensive position.
+Артиллерия {уничтожает|уничтожать} технику противника. = The artillery is destroying the enemy's equipment.
+
+# mil.case | Огонь по врагу, попасть в цель | {Открыть огонь по} + dative. {Попасть в} + accusative. {Воевать с} + instrumental, {против} + genitive. {Приказать} + dative. Place: {в плену}, {в тылу}, {в бою}.
+Артиллерия открыла огонь по {врагу|враг}. = The artillery opened fire on the enemy.
+Зенитки ведут огонь по {самолёту|самолёт}. = The anti-aircraft guns are firing at the plane.
+Вторая пуля тоже попала в {цель|цель}. = The second bullet hit the target too.
+Снаряд попал в {склад|склад}. = The shell hit the depot.
+Раненый лётчик попал в {плен|плен}. = The wounded pilot was taken prisoner.
+Он два года был в {плену|плен|плене, плена, плен}. = He was in captivity for two years.
+Разведчики работают в {тылу|тыл|тыле, тыла, тыл} противника. = The scouts operate behind enemy lines.
+Командир погиб в {бою|бой|бое, боя, бой}. = The commander was killed in battle.
+Они воевали с {врагом|враг} четыре года. = They fought the enemy for four years.
+Он воевал против {противника|противник} на юге. = He fought against the enemy in the south.
+Генерал приказал {полку|полк} занять оборону. = The general ordered the regiment to take up a defensive position.
+Командир приказал {солдатам|солдат} открыть огонь. = The commander ordered the soldiers to open fire.
+Он поставил задачу перед {ротой|рота}. = He set the company its task.
+Полк перешёл в {наступление|наступление}. = The regiment went on the offensive.
+Они взяли в плен {офицера|офицер}. = They captured an officer.
+Мы получили сведения от {разведки|разведка}. = We received information from reconnaissance.
+Войска отошли в {тыл|тыл}. = The troops withdrew to the rear.
+Огонь вели по {позиции|позиция} противника. = Fire was directed at the enemy's position.
+Рота вышла из {окружения|окружение}. = The company broke out of encirclement.
+После {отступления|отступление} полк занял новую позицию. = After the retreat the regiment took up a new position.
+У нас нет {продовольствия|продовольствие}. = We have no provisions.
+Не хватает {медикаментов|медикаменты}. = There is a shortage of medical supplies.
+Он служит в морской {пехоте|пехота}. = He serves in the marines.
+Самолёт упал за {рекой|река}. = The plane came down beyond the river.
+
+# gp.mil | Genitive plural of military words | {войска} → {войск}, {бой} → {боёв}, {сведения} → {сведений}, {потеря} → {потерь}, {сила} → {сил}, {снаряд} → {снарядов}, {пуля} → {пуль}.
+В городе много {войск|войска|войсков, войска, войскам}. = There are many troops in the town.
+После тяжёлых {боёв|бой} полк отошёл в тыл. = After heavy fighting the regiment withdrew to the rear.
+У нас нет {сведений|сведения|сведения, сведениям, сведениях} о противнике. = We have no information about the enemy.
+Полк вышел из боя без {потерь|потеря}. = The regiment came out of the battle without losses.
+У противника больше {сил|сила}, чем у нас. = The enemy has more forces than we do.
+На складе тысяча {снарядов|снаряд}. = There are a thousand shells in the depot.
+У него осталось пять {пуль|пуля}. = He has five bullets left.
+В районе несколько {складов|склад}. = There are several depots in the district.
+Мы получили несколько {приказов|приказ}. = We received several orders.
+В бою погибло много {солдат|солдат|солдатов, солдаты, солдатам}. = Many soldiers were killed in the battle.
+У нас десять {раненых|раненый|раненые, раненым, раненый}. = We have ten wounded.
+Взяли в плен двадцать {офицеров|офицер}. = Twenty officers were captured.
+Сколько {самолётов|самолёт} сбили зенитки? = How many planes did the anti-aircraft guns shoot down?
+У разведчиков нет {боеприпасов|боеприпасы|боеприпасы, боеприпасам, боеприпасах}. = The scouts have no ammunition.
