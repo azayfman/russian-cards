@@ -5,7 +5,7 @@
 // D difficulty, r reviews, l lapses, p learning step, t last review, st star, su suspended, fl flag, no note, le leech.
 import { clamp, rnd, shuffle, DAYMS, dstart, dkey, dayAdd, daysBetween, fmtDays } from './util.js';
 import { ST, S, save, logDay } from './store.js';
-import { D, CARDS, byL, deckCards, LESSONS, customDecks } from './data.js';
+import { D, CARDS, byL, byKey, deckCards, LESSONS, customDecks } from './data.js';
 
 // ----- FSRS-5
 export const FSRS_W = [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898, 0.51655, 0.6621];
@@ -112,6 +112,8 @@ export const hardness = c => { const s = ST.cards[c.id]; return s && s.s ? s.l *
 
 // ----- the daily queue
 const studyable = c => !ST.cards[c.id]?.su;
+// The same entry, word for word, already started in another lesson: it is not a new word any more.
+const startedTwin = c => S.dedupe && c.t === 'v' && (byKey[c.key] || []).some(x => x.id !== c.id && x.en === c.en && ST.cards[x.id]?.s);
 export function reviewQueue() {
   const now = Date.now(), L = logDay();
   const sel = deckCards({ lessons: S.lessons, types: S.types, extras: S.extras }, { filter: studyable }), inSel = new Set(sel.map(c => c.id));
@@ -124,7 +126,7 @@ export function reviewQueue() {
   for (const c of base) {
     const s = ST.cards[c.id];
     if (!s || !s.s) {
-      if (!inSel.has(c.id)) continue;
+      if (!inSel.has(c.id) || startedTwin(c)) continue;
       if (S.bury && c.t === 'f') { if (newVerb.has(c.inf)) continue; newVerb.add(c.inf); }   // one new form per verb a day
       nw.push(c);
     } else if (!S.srs) { if (s.s !== 2 && inSel.has(c.id)) learn.push(c); }
@@ -142,7 +144,7 @@ export function lessonQueue(ls) {
   const now = Date.now(), learn = [], rev = [], nw = [];
   for (const c of deckCards({ lessons: ls, types: S.types, extras: S.extras }, { filter: studyable })) {
     const s = ST.cards[c.id];
-    if (!s || !s.s) nw.push(c); else if (s.s === 2) { if (dstart(s.d) <= dstart(now)) rev.push(c); } else learn.push(c);
+    if (!s || !s.s) { if (!startedTwin(c)) nw.push(c); } else if (s.s === 2) { if (dstart(s.d) <= dstart(now)) rev.push(c); } else learn.push(c);
   }
   rev.sort((a, b) => ST.cards[a.id].d - ST.cards[b.id].d);
   return [...learn, ...rev, ...nw.slice(0, Math.max(5, S.newPerDay))];

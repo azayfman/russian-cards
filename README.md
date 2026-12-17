@@ -41,3 +41,4 @@ The other scripts in `tools/` rebuild the data from its sources and are only nee
 | `build_themes.py` | Turns a painting into a theme: image, depth map, thumbnail |
 | `build_splash.py` | Draws the iPhone launch images in `splash/` |
 | `tools/test/srs.test.mjs` | Checks the scheduler and the data (`node tools/test/srs.test.mjs`) |
+| `tools/test/syntax.mjs` | Parses every script as a module, which `node --check` alone does not do (`node tools/test/syntax.mjs`) |

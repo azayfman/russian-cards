@@ -38,7 +38,7 @@ export function startSession(mode, cards, opts = {}) {
     toast(mode === 'review' ? 'Nothing due right now' : 'No cards for this mode', mode === 'review' ? 'Try a practice mode or add lessons' : MODES[mode].need || 'Choose lessons and card types first', 'info'); sfx('err');
     if (mode !== 'review' && !cards) hooks.openDeck(); return false;
   }
-  SES = { mode, q, pos: 0, total: q.length, cleared: 0, right: 0, wrong: 0, xp: 0, combo: 0, best: 0, t0: Date.now(), last: Date.now(), missed: new Map(), hist: [], tries: {}, tok: 0, opts, src: cards ? cards.slice() : null, shown: Date.now(),
+  SES = { mode, q, pos: 0, total: q.length, cleared: 0, right: 0, wrong: 0, xp: 0, combo: 0, best: 0, t0: Date.now(), last: Date.now(), missed: new Map(), hist: [], tries: {}, tok: 0, opts, src: cards ? cards.slice() : null, q0: q.slice(), shown: Date.now(),
     pool: deckCards({ lessons: S.lessons.length ? S.lessons : LESSONS(), types: S.types }) };
   // wrong choices should come from the words being studied: a lesson opened on its own brings its own pool
   if (cards && cards.length >= 6 && cards.some(c => CARDS[c.id])) { const ls = [...new Set(cards.map(c => c.n).filter(n => byL[n]))].slice(0, 12); SES.pool = [...new Set(cards.filter(c => CARDS[c.id]).concat(ls.flatMap(n => byL[n])))]; }

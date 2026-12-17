@@ -62,6 +62,9 @@ S.srs = false; const p = srs.nextState(null, 3, now); ok(p.s === 2, 'without sch
   const keep = { lessons: S.lessons, cards: ST.cards, revAll: S.revAll, npd: S.newPerDay, types: S.types, order: S.newOrder }; S.revAll = true; S.newPerDay = 9999; S.types = { v: true, c: false, f: false }; S.newOrder = 'book'; ST.cards = {};
   let short = 0; for (const n of LESSONS()) { S.lessons = [n]; const want = deckCards({ lessons: [n], types: S.types }).length, got = srs.reviewQueue().newAll; if (got !== want) short++; }
   ok(short === 0, 'every lesson offers all of its own new words when studied alone: ' + short + ' lessons short');
+  // ...but once its twin in an earlier lesson has been started, the repeat is not a new word
+  { const { byKey } = await import('../../js/data.js'); let pair = null; for (const k in byKey) { const v = byKey[k].filter(x => x.t === 'v' && x.k !== 2); const tw = v.find(x => v.some(y => y !== x && y.en === x.en && y.n < x.n)); if (tw) { pair = [v.find(y => y !== tw && y.en === tw.en && y.n < tw.n), tw]; break; } }
+    ok(!!pair, 'the course has an entry repeated word for word in a later lesson'); if (pair) { S.lessons = [pair[1].n]; const before = srs.reviewQueue().newAll; ST.cards[pair[0].id] = { s: 2, d: Date.now() + 9e8, i: 10, e: 250, r: 2, l: 0, p: 0, t: Date.now() }; const after = srs.reviewQueue(); ok(after.newAll === before - 1, 'a repeat of a started word is not offered as new: ' + before + ' -> ' + after.newAll); ST.cards = {}; } }
   S.lessons = keep.lessons; ST.cards = keep.cards; S.revAll = keep.revAll; S.newPerDay = keep.npd; S.types = keep.types; S.newOrder = keep.order;
 }
 console.log(fail ? fail + ' FAILED' : 'all scheduling and data checks passed', '| FSRS Good-only intervals:', seq.join(', '));

@@ -20,7 +20,8 @@ import { offlineStatus, downloadAll, registerSW } from './offline.js';
 VIEWS.cards = renderCards; VIEWS.stats = renderStats; VIEWS.set = renderSettings;
 hooks.refresh = refreshView; hooks.openCard = openCard; hooks.openDeck = openDeck;
 // Run the same session again: the same cards (rebuilt when the session knows how), freshly shuffled for the quiz modes.
-function rerun(s) { const m = s.mode, o = s.opts || {}, src = o.src ? o.src() : s.src; closeSession(); return startMode(m, src ? (m === 'cards' || m === 'review' || m === 'test' ? src : shuffle(src)) : null, o); }
+// Restarting half-way keeps the same cards; Again after the end draws afresh.
+function rerun(s) { const m = s.mode, o = s.opts || {}, src = o.src ? o.src() : s.src || (!s.fin && m !== 'review' && !MODES[m].noCards ? s.q0 : null); closeSession(); return startMode(m, src ? (['cards', 'review', 'test', 'auto'].includes(m) ? src : shuffle(src)) : null, o); }
 hooks.restart = () => { const s = SES; if (s) rerun(s); };
 // The few settings that matter to the mode in progress, offered in the session's own menu.
 const MODE_KEYS = { numbers: ['numKind', 'numMax', 'drillN'], cases: ['caseMode', 'caseSet', 'drillN'], match: ['matchPairs'], blitz: ['blitzSec'], learn: ['mcN', 'mcSame'], listen: ['listenBy', 'mcN'], write: ['typeDir', 'kbd'], test: ['testN'], stress: ['drillN'], spell: ['drillN', 'kbd'], gender: ['drillN'], pairs: ['drillN'], cloze: ['drillN'], build: ['drillN'], dictation: ['drillN', 'rate'], speak: ['drillN'], alphabet: ['drillN'], script: ['mcN', 'drillN'], auto: ['hfFront', 'hfBack', 'hfRepeat', 'hfEn', 'hfLoop'], review: ['typeInReview', 'revealFirst', 'fourBtn'], cards: ['typeInReview', 'revealFirst', 'fourBtn'] };
@@ -248,7 +249,7 @@ function pickTheme() {
 async function boot() {
   initFx($('#bg'));
   try { const a = await fetch('data/assets.json').then(r => r.ok ? r.json() : null).catch(() => null); if (a && a.themes) setAvail(a.themes); if (a && a.ver) window.__VER = a.ver; } catch (e) { }
-  fetch('__ver').then(r => r.ok ? r.text() : '').then(v => { if (/^\d{4}\.\d/.test(v)) window.__VER = v; }).catch(() => { });
+  if (navigator.serviceWorker && navigator.serviceWorker.controller) fetch('__ver').then(r => r.ok ? r.text() : '').then(v => { if (/^\d{4}\.\d/.test(v)) window.__VER = v; }).catch(() => { });
   pickTheme(); applyTheme(true); applySettings();
   if (await restoreIfEmpty()) { location.reload(); return; }
   try { await loadData(); } catch (e) { $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
