@@ -79,11 +79,13 @@ export function initFx(canvas) {
     st.vbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, st.vbuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     st.buf = gl.createBuffer(); st.parr = new Float32Array(MAXP * STRIDE);
     gl.bindBuffer(gl.ARRAY_BUFFER, st.buf); gl.bufferData(gl.ARRAY_BUFFER, st.parr.byteLength, gl.DYNAMIC_DRAW);
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); st.ok = false; cancelAnimationFrame(st.raf); st.raf = 0; });
-    canvas.addEventListener('webglcontextrestored', () => { st.gl = null; initFx(canvas); if (st.theme) setTheme(st.theme, true); });
+    if (!st.ctxWired) { st.ctxWired = true;
+      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); st.ok = false; cancelAnimationFrame(st.raf); st.raf = 0; });
+      canvas.addEventListener('webglcontextrestored', () => { st.gl = null; st.tex = st.dtex = null; initFx(canvas); if (st.theme) setTheme(st.theme, true); }); }
     st.ok = true;
   } catch (e) { st.ok = false; st.gl = null; }
-  resize(); window.addEventListener('resize', resize);
+  resize(); if (st.wired) return st.ok; st.wired = true;          // listeners are attached once, even if the GL context is rebuilt
+  window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', () => { st.visible = !document.hidden; kick(); });
   window.addEventListener('pointermove', e => { if (!S.fxParallax) return; st.parT[0] = (e.clientX / innerWidth - .5) * -1; st.parT[1] = (e.clientY / innerHeight - .5) * -1; }, { passive: true });
   const rest = e => { if (e.pointerType !== 'mouse') st.parT[0] = st.parT[1] = 0; };          // let go: the view settles back

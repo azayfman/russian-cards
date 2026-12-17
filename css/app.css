@@ -270,7 +270,7 @@ button.tile:active{transform:scale(.95)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin-top:10px}
 .legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
-.filters select.inp{max-width:none;font-size:14.5px;padding:9px 24px 9px 10px}
+.filters select.inp{max-width:none;font-size:16px;padding:9px 22px 9px 9px}
 
 /* ---------- sheets, modals, toasts */
 #sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .22s ease-out both;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}

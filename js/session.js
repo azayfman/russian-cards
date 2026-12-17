@@ -36,6 +36,8 @@ export function startSession(mode, cards, opts = {}) {
   }
   SES = { mode, q, pos: 0, total: q.length, cleared: 0, right: 0, wrong: 0, xp: 0, combo: 0, best: 0, t0: Date.now(), last: Date.now(), missed: new Map(), hist: [], tries: {}, tok: 0, opts, shown: Date.now(),
     pool: deckCards({ lessons: S.lessons.length ? S.lessons : LESSONS(), types: S.types }) };
+  // wrong choices should come from the words being studied: a lesson opened on its own brings its own pool
+  if (cards && cards.length >= 6 && cards.some(c => CARDS[c.id])) { const ls = [...new Set(cards.map(c => c.n).filter(n => byL[n]))].slice(0, 12); SES.pool = [...new Set(cards.filter(c => CARDS[c.id]).concat(ls.flatMap(n => byL[n])))]; }
   if (SES.pool.length < 8) SES.pool = deckCards({ lessons: LESSONS(), types: { v: true, c: true, f: false } });
   META.tot.modes = Object.assign({}, META.tot.modes, { [mode === 'review' ? 'cards' : mode]: 1 });
   $('#ses').hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#combo').hidden = true; updStressBtn(); actx();

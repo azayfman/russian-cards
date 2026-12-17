@@ -7,7 +7,7 @@ const dev = () => /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) &
 export function registerSW(toast) {
   if (!('serviceWorker' in navigator) || dev()) return;
   const had = !!navigator.serviceWorker.controller; let pending = false;
-  navigator.serviceWorker.register('sw.js').then(reg => { setInterval(() => reg.update().catch(() => { }), 3600e3); }).catch(() => { });
+  navigator.serviceWorker.register('sw.js').then(reg => { const check = () => reg.update().catch(() => { }); setInterval(check, 3600e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); }); }).catch(() => { });
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had || pending) return; pending = true; toast && toast('Update ready', 'It will load the next time you open the app', 'download'); });
   // reload into the new version when the app comes back to the foreground and nothing is in progress
   document.addEventListener('visibilitychange', () => { if (pending && !document.hidden && document.getElementById('ses').hidden) location.reload(); });

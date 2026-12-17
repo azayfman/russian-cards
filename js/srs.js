@@ -17,7 +17,7 @@ const initS = g => Math.max(W[g - 1], 0.1);
 const initD = g => clamp(W[4] - Math.exp(W[5] * (g - 1)) + 1, 1, 10);
 const nextD = (d, g) => clamp(W[7] * initD(4) + (1 - W[7]) * (d + -W[6] * (g - 3) * (10 - d) / 9), 1, 10);
 const recallS = (d, s, r, g) => s * (1 + Math.exp(W[8]) * (11 - d) * Math.pow(s, -W[9]) * (Math.exp((1 - r) * W[10]) - 1) * (g === 2 ? W[15] : 1) * (g === 4 ? W[16] : 1));
-const forgetS = (d, s, r) => Math.min(W[11] * Math.pow(d, -W[12]) * (Math.pow(s + 1, W[13]) - 1) * Math.exp((1 - r) * W[14]), s);
+const forgetS = (d, s, r) => Math.min(W[11] * Math.pow(d, -W[12]) * (Math.pow(s + 1, W[13]) - 1) * Math.exp((1 - r) * W[14]), s / Math.exp(W[17] * W[18]));
 const shortS = (s, g) => s * Math.exp(W[17] * (g - 3 + W[18]));
 function fsrsMemory(c, g, now) {
   if (!c.S) { c.S = initS(g); c.D = initD(g); return; }
