@@ -186,7 +186,7 @@
 В {пути|путь|путе, путю, путь} мы были шесть часов. = We were on the road for six hours.
 До конца {пути|путь|путя, путю, путь} осталось сто километров. = A hundred kilometres remain to the end of the journey.
 
-# case35 | Считаться чем, советовать кому, ждать кого | {Считаться} + instrumental. {Советовать} + dative. {Ждать} + accusative of a person or a definite thing, genitive of something abstract or indefinite.
+# case35 | Считаться чем, советовать кому, ждать кого | {Считаться} + instrumental. {Советовать} + dative. {Ждать} + accusative of a person: {ждать брата}, {ждать сестру}.
 Этот ресторан считается лучшим {рестораном|ресторан} в городе. = This restaurant is considered the best restaurant in town.
 Байкал считается самым глубоким {озером|озеро} в мире. = Baikal is considered the deepest lake in the world.
 Баранина считается главным {блюдом|блюдо} местной кухни. = Lamb is considered the main dish of the local cuisine.
@@ -196,11 +196,11 @@
 Врач советует {отцу|отец} есть меньше жирного. = The doctor advises Father to eat less fatty food.
 Я советую {тебе|ты} попробовать местную кухню. = I advise you to try the local cuisine.
 Мы ждём {брата|брат} в аэропорту. = We are waiting for my brother at the airport.
-Пассажиры ждут {посадки|посадка}. = The passengers are waiting for boarding.
-Я жду {автобус|автобус} номер пять. = I am waiting for the number five bus.
+Гид ждёт {туристов|турист} у автобуса. = The guide is waiting for the tourists by the bus.
+Таможенник ждёт следующего {пассажира|пассажир}. = The customs officer is waiting for the next passenger.
 Она ждёт {сестру|сестра} у входа в отель. = She is waiting for her sister at the hotel entrance.
-Мы ждём {ответа|ответ} от туроператора. = We are waiting for an answer from the tour operator.
-Официант ждёт {чаевых|чаевые|чаевые, чаевым, чаевыми}. = The waiter is waiting for a tip.
+Дети ждут {отца|отец} из командировки. = The children are waiting for their father to come back from his business trip.
+Официант оставил счёт на столе и ждёт {гостей|гость} у выхода. = The waiter has left the bill on the table and is waiting for the guests at the exit.
 Мы остановились в {отеле|отель} у моря. = We stayed at a hotel by the sea.
 Они отдыхают на {курорте|курорт}. = They are on holiday at a resort.
 На {борту|борт|борте, борта, борт} самолёта сто пассажиров. = There are a hundred passengers on board the plane.

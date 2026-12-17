@@ -384,7 +384,7 @@
 До {лета|лето} ещё два месяца. = It is still two months until summer.
 Все любят {весну|весна}. = Everybody loves spring.
 С {весны|весна} до осени мы живём в деревне. = From spring to autumn we live in the village.
-Я не люблю {зиму|зима}: слишком холодно. = I don't like winter: it is too cold.
+Бабушка любит {зиму|зима}: зимой вся семья дома. = Grandmother loves winter: in winter the whole family is at home.
 После {осени|осень} всегда зима. = After autumn there is always winter.
 
 # nado | Мне надо, тебе нужно | The person who needs to do something stands in the dative: {мне}, {тебе}, {вам}, {нам} + {надо} or {нужно} + infinitive.

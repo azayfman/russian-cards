@@ -212,7 +212,7 @@
 Со {временем|время} город восстановили. = In time the town was rebuilt.
 Высота {пламени|пламя} достигала десяти метров. = The flames reached a height of ten metres.
 Ураган назвали женским {именем|имя}. = The hurricane was given a woman's name.
-Я не знаю его {имени|имя}. = I don't know his name.
+У этой улицы пока нет {имени|имя}. = This street has no name yet.
 Сколько {времени|время} шёл ливень? = How long did the downpour last?
 К тому {времени|время} пожар уже потушили. = By that time the fire had already been put out.
 Театр {имени|имя} Чехова закрыт из-за непогоды. = The Chekhov Theatre is closed because of the bad weather.

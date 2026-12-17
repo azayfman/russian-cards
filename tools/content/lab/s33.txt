@@ -143,7 +143,7 @@
 Город сильно пострадал от {взрыва|взрыв}. = The town suffered badly from the explosion.
 Я не боюсь {ответственности|ответственность}. = I am not afraid of responsibility.
 Кроме {оружия|оружие}, они нашли документы. = Besides weapons, they found documents.
-Они требуют {денег|деньги}. = They demand money.
+Он добился {победы|победа} на переговорах. = He won a victory at the talks.
 Это зависит от {условия|условие} договора. = That depends on the terms of the contract.
 Защита от {нападения|нападение} — главная задача. = Defence against attack is the main task.
 Среди {погибших|погибший|погибшие, погибшим, погибший} нет детей. = There are no children among the dead.

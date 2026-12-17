@@ -225,6 +225,6 @@
 Он читает {газету|газета}. = He is reading a newspaper.
 Мы слушаем {новости|новость|новость, новостей, новостях}. = We are listening to the news.
 Она пишет {статью|статья}. = She is writing an article.
-Я не понимаю {вопрос|вопрос}. = I don't understand the question.
+Я хорошо понимаю {вопрос|вопрос}, но отвечаю медленно. = I understand the question well, but I answer slowly.
 Мы видим {школу|школа}. = We can see the school.
 Он изучает {физику|физика}. = He is studying physics.
