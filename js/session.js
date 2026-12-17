@@ -160,17 +160,18 @@ export function faces(c) {
     const T = X ? tag : '', more = X ? chips + exH + vl : '';
     return curDir(c) === 'ru' ? [T + btns(c.ru) + R, T + btns(c.ru) + E + (X || (labels && S.notes) ? `<div class="sub ru">${ruH(c.ru)}</div>` : '') + more + note, 'front'] : [T + btns() + E, T + btns(c.ru) + RF + (X ? `<div class="sub">${esc(c.en)}</div>` : '') + more + note, 'back'];
   }
-  const vb = c.vb;
+  const vb = c.vb, X = S.cardExtras, T = X ? tag : '';
   if (c.t === 'c') {
     const rows = vb.np.map((f, i) => `<tr><td>${PRON[i]}</td><td class="ru">${f ? ruH(f) : '—'}</td></tr>`).join('');
     const past = vb.pa.some(Boolean) ? `<div class="past ru"><span class="cjl">Past</span>${[0, 1, 2, 3].filter(i => vb.pa[i]).map(i => ruH(vb.pa[i])).join(' · ')}</div>` : '';
     const imp = vb.im && vb.im[0] ? `<div class="past ru"><span class="cjl">Command</span>${ruH(vb.im[0])} · ${ruH(vb.im[1])}</div>` : '';
     const pair = vb.p && D.verbs[vb.p] ? `<div class="past ru"><span class="cjl">${vb.a === 'pf' ? 'Imperfective' : 'Perfective'} partner</span>${ruH(D.verbs[vb.p].i)}</div>` : '';
-    return [tag + btns(vb.i) + `<div class="big ru">${ruH(vb.i)}</div><div class="sub">${esc(vb.en)}</div><span class="asp">${vb.a === 'pf' ? 'perfective' : 'imperfective'}</span>`,
-    tag + btns(vb.np.filter(Boolean).join(', ')) + `<div class="ru" style="font-size:22px;font-weight:700">${ruH(vb.i)}</div><div class="cjh">${vb.n ? esc(vb.n) : tense(c) === 'future' ? 'Future (perfective)' : 'Present'}</div><table class="cj">${rows}</table>${past}${imp}${pair}${note}`, 'front'];
+    const asp = vb.a === 'pf' ? 'perfective' : 'imperfective';
+    return [T + btns(vb.i) + `<div class="big ru">${ruH(vb.i)}</div>` + (X ? `<div class="sub">${esc(vb.en)}</div><span class="asp">${asp}</span>` : ''),
+    T + btns(vb.np.filter(Boolean).join(', ')) + `<div class="ru" style="font-size:22px;font-weight:700">${ruH(vb.i)}</div>${X ? '' : `<div class="sub" style="margin-top:4px">${esc(vb.en)} · ${asp}</div>`}<div class="cjh">${vb.n ? esc(vb.n) : tense(c) === 'future' ? 'Future (perfective)' : 'Present'}</div><table class="cj">${rows}</table>${past}${imp}${pair}${note}`, 'front'];
   }
-  return [tag + btns() + `<div class="big ru">${PRON[c.i]} …</div><div class="sub"><b class="ru" style="color:var(--card-ink)">${ruH(vb.i)}</b> · ${tense(c)}<br>${esc(c.en)}</div>`,
-  tag + btns(PSAY[c.i] + ' ' + c.f) + `<div class="big ru">${PRON[c.i]} ${ruH(c.f)}</div><div class="sub ru">${ruH(vb.i)} · ${tense(c)}</div>` + note, 'back'];
+  return [T + btns() + `<div class="big ru">${PRON[c.i]} …</div><div class="sub"><b class="ru" style="color:var(--card-ink)">${ruH(vb.i)}</b> · ${tense(c)}${X ? '<br>' + esc(c.en) : ''}</div>`,
+  T + btns(PSAY[c.i] + ' ' + c.f) + `<div class="big ru">${PRON[c.i]} ${ruH(c.f)}</div><div class="sub ru">${ruH(vb.i)} · ${tense(c)}</div>${X ? '' : `<div class="sub">${esc(c.en)}</div>`}` + note, 'back'];
 }
 function cardHtml(c, stamps) {
   const [f, b] = faces(c), s = SES, tb = c.t === 'c' ? ' tb' : '';
