@@ -1,0 +1,53 @@
+[cause] Фильм начинается в семь часов. Мы идём в кино в шесть, потому что сначала хотим купить билеты.
+= The film starts at seven o'clock. We are going to the cinema at six, because first we want to buy tickets.
+? Why are they going an hour early?
++ They still have to buy tickets.
+~ They want to be in good time.
+- The film starts at six.
+x They want to eat first.
+! «Потому что сначала хотим купить билеты». The film is at seven.
+
+[tone] В субботу Иван играет в футбол, а в воскресенье отдыхает дома. Его жена говорит, что в воскресенье он отдыхает от субботы.
+= On Saturday Ivan plays football, and on Sunday he rests at home. His wife says that on Sunday he is resting from Saturday.
+? What is the wife's remark?
++ A joke: his day of sport tires him so much that he needs a day to recover.
+~ A comment on his weekend.
+- A complaint that he never rests.
+x Praise for his football.
+! «Отдыхает от субботы» treats the day of leisure as hard work that calls for rest.
+
+[detail] Мой брат часто летает в Москву. Но сегодня он не летит: он едет на поезде.
+= My brother often flies to Moscow. But today he is not flying: he is going by train.
+? How is the brother travelling today?
++ By train, unlike his usual trips.
+~ Not in his usual way.
+- By plane, as always.
+x He is not travelling today.
+! «Часто летает» is the habit; «сегодня… не летит: он едет на поезде» is today's exception.
+
+[detail] Дети плавают в бассейне, а бабушка пьёт чай в кафе и смотрит на них в окно.
+= The children are swimming in the pool, and Grandmother is drinking tea in the café and watching them through the window.
+? What is Grandmother doing?
++ Having tea in the café while keeping an eye on the children.
+~ Sitting in the café.
+- Swimming with the children.
+x Resting at home.
+! Two verbs for her: «пьёт чай» and «смотрит на них». The children are the swimmers.
+
+[infer] — Во сколько ты обедаешь? — В час. А ты? — Я не обедаю. Я весь день пью кофе.
+= "At what time do you have lunch?" "At one. And you?" "I do not have lunch. I drink coffee all day."
+? What do we learn about the second person?
++ He skips lunch and lives on coffee through the day.
+~ He has no lunch hour.
+- He has lunch at one.
+x He does not drink coffee.
+! «Я не обедаю» answers the question, and the next sentence says what he has instead.
+
+[infer] У нас два билета в театр на пять часов. Сейчас половина пятого, а Маша ещё дома.
+= We have two tickets to the theatre for five o'clock. It is now half past four, and Masha is still at home.
+? What is the speaker worried about?
++ That they will be late: only half an hour is left and Masha has not set out.
+~ That time is short.
+- That they have no tickets.
+x That the performance is at half past four.
+! «Половина пятого» is 4:30, half an hour before five, and «ещё дома» is the problem.

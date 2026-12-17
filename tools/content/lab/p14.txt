@@ -1,0 +1,40 @@
+@ Рабочий день переводчика | рассказ | A translator's working day
+Я переводчик и работаю дома. Это не значит, что я работаю мало.
+Я встаю в шесть, потому что утром в доме тихо. До завтрака я обычно перевожу две страницы. В восемь встаёт семья, и я готовлю завтрак: жена уходит на работу рано.
+С девяти до часу я снова перевожу. Потом обедаю и час гуляю. После обеда я уже не перевожу, а читаю то, что перевёл утром, и исправляю ошибки. Их всегда больше, чем я думал.
+Вчера я закончил большую книгу. Я переводил её с сентября по март. Сегодня я встал в шесть, как всегда, сел за стол — и вспомнил, что переводить нечего. До восьми я просто смотрел в окно. Это было очень странное утро.
+= I am a translator and work at home. That does not mean that I work little.
+= I get up at six, because in the morning the house is quiet. Before breakfast I usually translate two pages. At eight the family gets up, and I make breakfast: my wife leaves for work early.
+= From nine to one I translate again. Then I have lunch and walk for an hour. After lunch I no longer translate, but read what I translated in the morning and correct the mistakes. There are always more of them than I thought.
+= Yesterday I finished a big book. I had been translating it from September to March. Today I got up at six, as always, sat down at the desk, and remembered that there was nothing to translate. Until eight I simply looked out of the window. It was a very strange morning.
+* переводчик — translator; значить — to mean; тихо — quiet; страница — page; уходить — to leave; исправлять — to correct; ошибка — mistake; закончить — to finish; вспомнить — to remember; нечего — there is nothing (to); странный — strange
+? [infer] Why was this morning "very strange"?
++ His routine brought him to the desk at six, and for the first time in months there was nothing to do. // The book was finished the day before.
+~ He had no work. // True, but the strangeness lies in habit meeting an empty desk.
+- He overslept. // He got up at six, as always.
+x His family got up at six too. // They get up at eight.
+^ сел за стол — и вспомнил, что переводить нечего
+? [cause] Why does he get up at six?
++ The house is quiet then, and he can work before the family wakes. // «Потому что утром в доме тихо».
+~ To work in the morning. // True, but the text says why the morning.
+- His wife leaves for work at six. // The family gets up at eight.
+x He has to travel to an office. // He works at home.
+^ Я встаю в шесть, потому что утром в доме тихо
+? [detail] What does he do in the afternoon?
++ Rereads the morning's translation and corrects its mistakes. // «Читаю то, что перевёл утром, и исправляю ошибки».
+~ He checks his work. // True, and the text says what the checking consists of.
+- Translates more pages. // «После обеда я уже не перевожу».
+x Walks all afternoon. // The walk lasts an hour.
+^ После обеда я уже не перевожу, а читаю то, что перевёл утром, и исправляю ошибки
+? [num] For about how long did he work on the big book?
++ About seven months. // From September to March.
+~ More than half a year. // True, but the months can be counted.
+- Three months. // March is the third month, not the length of the work.
+x One day. // He finished it yesterday; he did not do it in a day.
+^ Я переводил её с сентября по март
+? [tone] What is the tone of «их всегда больше, чем я думал»?
++ Rueful self-knowledge: every day he finds more mistakes than he expected. // «Всегда» makes it a rule about himself.
+~ Honest. // True, and lightly self-mocking too.
+- Proud of how few mistakes he makes. // He finds more, not fewer.
+x Angry at his editor. // No editor is mentioned.
+^ Их всегда больше, чем я думал

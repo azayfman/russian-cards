@@ -1,0 +1,34 @@
+@ Мой друг Саша | рассказ | My friend Sasha
+Мой друг Саша — врач. Он работает в больнице и всегда занят. Но в субботу мы обычно гуляем вместе.
+Саша очень добрый, но не любит разговаривать о работе. Когда я спрашиваю: «Как дела в больнице?» — он отвечает: «Как всегда» — и рассказывает о своей собаке.
+Собаку он любит очень. Она старая и ходит медленно, поэтому мы гуляем недалеко. Саша говорит, что это она гуляет, а мы только ходим рядом.
+Я думаю, что Саша хороший врач. Он умеет слушать. Даже когда я рассказываю о бухгалтерии.
+= My friend Sasha is a doctor. He works in a hospital and is always busy. But on Saturday we usually go for a walk together.
+= Sasha is very kind, but he does not like talking about work. When I ask: "How are things at the hospital?" he answers: "As always", and tells me about his dog.
+= He loves the dog very much. It is old and walks slowly, so we do not walk far. Sasha says that it is the dog that takes the walk, and we merely walk alongside.
+= I think that Sasha is a good doctor. He knows how to listen. Even when I talk about bookkeeping.
+* занят — busy; обычно — usually; собака — dog; рядом — alongside; уметь — to know how; бухгалтерия — bookkeeping
+? [infer] What does Sasha do when asked about the hospital?
++ He gives a short answer and changes the subject to his dog. // «Как всегда» — и рассказывает о своей собаке.
+~ He avoids the subject. // True, but the text shows how.
+- He tells long stories about his patients. // He does not like talking about work.
+x He gets angry. // He is «очень добрый» and simply changes the subject.
+^ он отвечает: «Как всегда» — и рассказывает о своей собаке
+? [cause] Why do they not walk far?
++ Sasha's dog is old and slow. // «Она старая и ходит медленно, поэтому…»
+~ Because of the dog. // True, but the text says what about the dog.
+- Sasha is always busy. // He is busy at work, but on Saturday they walk.
+x The narrator does not like walking. // Nothing suggests it.
+^ Она старая и ходит медленно, поэтому мы гуляем недалеко
+? [infer] Why does the narrator think Sasha is a good doctor?
++ Because he listens well, even to dull things. // «Он умеет слушать. Даже когда я рассказываю о бухгалтерии».
+~ Because he knows how to listen. // True, and the last sentence adds the gentle joke that proves it.
+- Because he talks a lot about medicine. // He avoids talking about work.
+x Because he works on Saturdays. // On Saturdays he goes for a walk.
+^ Он умеет слушать
+? [tone] What is the tone of Sasha's remark about who is taking the walk?
++ Affectionate humour about the old dog setting the pace. // «Это она гуляет, а мы только ходим рядом».
+~ Joking. // True, and the joke shows his fondness for the dog.
+- Complaining about the dog. // He loves it very much.
+x Serious instruction. // It is a joke.
+^ Саша говорит, что это она гуляет, а мы только ходим рядом

@@ -1,0 +1,53 @@
+[cause] Анна любит рассказывать, а Нина любит слушать. Поэтому они хорошие подруги.
+= Anna loves to tell stories, and Nina loves to listen. That is why they are good friends.
+? Why are Anna and Nina good friends?
++ They suit each other: one talks and the other listens.
+~ They get on well together.
+- They both love to talk.
+x They work together.
+! «Поэтому» makes the friendship follow from the first sentence. Only Anna is the talker.
+
+[detail] — Вы оба студенты? — Нет. Я студент, а он уже работает.
+= "Are you both students?" "No. I am a student, and he already works."
+? What do we learn about the two men?
++ Only the speaker is a student; the other has a job.
+~ They are not both students.
+- Both are students.
+x Neither is a student.
+! «Нет» denies «оба»; the next sentence divides them.
+
+[infer] Мой друг всегда думает о работе, даже когда гуляет. Его жена говорит: «Ты гуляешь в парке, а твоя голова в офисе».
+= My friend always thinks about work, even when he is out for a walk. His wife says: "You are walking in the park, and your head is at the office."
+? What does the wife mean?
++ Even on a walk his thoughts stay at work.
+~ He thinks about work too much.
+- He walks in the park instead of working.
+x He has left something at the office.
+! «Твоя голова в офисе» is a figure of speech for his thoughts; the first sentence says the same thing plainly.
+
+[infer] Виктор ходит в спортзал часто, а Павел редко. Но о спорте всегда рассказывает Павел, а Виктор — никогда.
+= Viktor goes to the gym often, and Pavel rarely. But it is always Pavel who talks about sport, and Viktor never.
+? What is odd about the two friends?
++ The one who trains least talks about sport most.
+~ They behave differently.
+- Viktor talks about sport all the time.
+x Neither of them goes to the gym.
+! «Но» sets talking against doing: Pavel rarely goes and always talks; Viktor often goes and never talks.
+
+[infer] У меня есть близкий друг. Мы разговариваем редко: он живёт далеко. Но я знаю, что он думает обо мне.
+= I have a close friend. We talk rarely: he lives far away. But I know that he thinks of me.
+? What does the speaker say about this friendship?
++ Distance has reduced their talks but not their closeness.
+~ They are still friends.
+- They have stopped being friends.
+x They talk every day.
+! «Редко» is explained by the distance, and «но» adds that the bond remains.
+
+[detail] Олег — бухгалтер, а его друг Иван — врач. Они часто гуляют вместе и разговаривают о работе.
+= Oleg is an accountant, and his friend Ivan is a doctor. They often go for walks together and talk about work.
+? What do the two friends do together?
++ Go for walks and talk about their work.
+~ Spend time together.
+- Work in the same office.
+x Play sport.
+! «Гуляют вместе и разговаривают о работе». Their jobs are different, so they do not work together.

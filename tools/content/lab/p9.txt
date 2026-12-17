@@ -1,0 +1,38 @@
+@ Письмо другу | письмо | A letter to a friend
+Здравствуй, Майк!
+Я сейчас в Москве. Я изучаю русский язык в институте. В нашей группе американцы, англичане и один француз. На уроке мы говорим только по-русски.
+Наш преподаватель спрашивает очень быстро, а мы отвечаем очень медленно. Он говорит, что это нормально.
+Я живу в русской семье. Они не говорят по-английски, и это хорошо: дома я тоже слушаю и говорю по-русски. Сначала я понимал мало, а сейчас уже понимаю почти всё.
+А как ты? Что ты сейчас делаешь?
+Твой Сэм
+= Hello, Mike!
+= I am in Moscow now. I am studying Russian at an institute. In our group there are Americans, English people and one Frenchman. In class we speak only Russian.
+= Our teacher asks very fast, and we answer very slowly. He says that this is normal.
+= I live with a Russian family. They do not speak English, and that is good: at home too I listen and speak in Russian. At first I understood little, but now I understand almost everything.
+= And how are you? What are you doing now?
+= Your Sam
+* группа — group; француз — Frenchman; нормально — normal; сначала — at first; почти — almost
+? [infer] Why does Sam call it good that his host family speaks no English?
++ It makes him use Russian at home as well as in class. // «И это хорошо: дома я тоже слушаю и говорю по-русски».
+~ It helps his Russian. // True, but the text says how.
+- He does not like speaking English. // Nothing suggests that.
+x The family is teaching him English. // They speak no English.
+^ Они не говорят по-английски, и это хорошо
+? [detail] How has Sam's understanding changed?
++ From little at first to almost everything now. // «Сначала… мало, а сейчас… почти всё».
+~ It has improved. // True, but the text gives both ends.
+- He still understands little. // That was at first.
+x He understood everything from the start. // He began by understanding little.
+^ Сначала я понимал мало, а сейчас уже понимаю почти всё
+? [infer] What does the teacher think of the students' slow answers?
++ He is not worried: it is normal at this stage. // «Он говорит, что это нормально».
+~ He accepts them. // True, and his word for it is «нормально».
+- He is angry about them. // He calls them normal.
+x He does not ask questions. // He asks very fast.
+^ Он говорит, что это нормально
+? [detail] Who is in Sam's group?
++ Americans, English people and a single Frenchman. // Third sentence.
+~ Students from several countries. // True, but they are named.
+- Only Americans. // There are English people and a Frenchman too.
+x Russians. // The Russians are his host family and his teacher.
+^ В нашей группе американцы, англичане и один француз

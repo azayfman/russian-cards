@@ -1,0 +1,34 @@
+@ Распродажа в магазине «Мода» | реклама | A sale at the Moda shop
+Магазин «Мода». Распродажа!
+В субботу и в воскресенье все рубашки стоят десять долларов. Галстуки — пять долларов. Брюки и костюмы стоят как обычно.
+В понедельник магазин не работает. Во вторник цены старые.
+Мы принимаем доллары и банковские карты. Добро пожаловать!
+= The Moda shop. A sale!
+= On Saturday and Sunday all shirts cost ten dollars. Ties are five dollars. Trousers and suits cost the same as usual.
+= On Monday the shop is closed. On Tuesday the prices are the old ones.
+= We accept dollars and bank cards. Welcome!
+* распродажа — sale; как обычно — as usual; цена — price; принимать — to accept; банковская карта — bank card; мода — fashion
+? [detail] What is cheaper during the sale?
++ Shirts and ties only. // Trousers and suits «стоят как обычно».
+~ Some of the clothes. // True, but the advert says which.
+- Everything in the shop. // Trousers and suits are not reduced.
+x Trousers and suits. // Those cost the usual price.
+^ все рубашки стоят десять долларов | Брюки и костюмы стоят как обычно
+? [infer] A customer comes on Tuesday. What will a shirt cost him?
++ The usual price: the sale is over. // «Во вторник цены старые».
+~ More than at the weekend. // True, but the advert says exactly: the old price.
+- Ten dollars. // That is the weekend price.
+x Nothing: the shop is closed. // It is closed on Monday, not Tuesday.
+^ Во вторник цены старые
+? [seq] On which days does the sale run?
++ On Saturday and Sunday. // First line of the offer.
+~ At the weekend. // True, and the advert names the days.
+- From Saturday to Tuesday. // On Monday the shop is closed, and on Tuesday prices are back to normal.
+x On Monday. // The shop is closed then.
+^ В субботу и в воскресенье все рубашки стоят десять долларов
+? [detail] How can a customer pay?
++ In dollars or by bank card. // «Мы принимаем доллары и банковские карты».
+~ In more than one way. // True, but the advert names the two.
+- Only in cash. // Cards are accepted too.
+x Only by card. // Dollars are accepted too.
+^ Мы принимаем доллары и банковские карты

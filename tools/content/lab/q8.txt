@@ -1,0 +1,53 @@
+[num] Рубашка стоит двенадцать долларов, а галстук — восемь. У Ивана двадцать долларов.
+= The shirt costs twelve dollars, and the tie eight. Ivan has twenty dollars.
+? Can Ivan buy both things?
++ Yes: together they cost exactly twenty dollars.
+~ Yes, he has enough.
+- No: he needs two dollars more.
+x No: he can afford only the tie.
+! Twelve plus eight is twenty, which is what he has, with nothing left over.
+
+[cause] — У вас есть коричневые ботинки? — Нет, только чёрные. — Спасибо, чёрные у меня уже есть.
+= "Do you have brown boots?" "No, only black ones." "Thank you, I already have black ones."
+? Why does the customer not buy anything?
++ He wants brown boots, and the shop has only black, which he owns already.
+~ The shop does not have what he wants.
+- The boots are too expensive.
+x The shop has no boots at all.
+! The shop has black ones only; his last line explains why those are no use to him. Price is never mentioned.
+
+[detail] Магазин работает во вторник, в среду и в четверг. В понедельник и в воскресенье он закрыт.
+= The shop is open on Tuesday, Wednesday and Thursday. On Monday and on Sunday it is closed.
+? On which days is the shop said to be closed?
++ On Monday and on Sunday.
+~ On two days of the week.
+- On Tuesday and on Thursday.
+x On Wednesday.
+! «В понедельник и в воскресенье он закрыт». Tuesday, Wednesday and Thursday are working days.
+
+[cause] Анна покупает голубое платье. Красное платье тоже красивое, но очень дорогое.
+= Anna is buying the light-blue dress. The red dress is beautiful too, but very expensive.
+? Why is Anna not buying the red dress?
++ It costs too much.
+~ She has chosen another one.
+- It is not beautiful.
+x The shop does not have it.
+! «Тоже красивое, но очень дорогое»: she likes it, and the price decides.
+
+[infer] — Сколько стоят эти брюки? — Пятнадцать долларов. — А те? — Те стоят десять, но они очень большие.
+= "How much are these trousers?" "Fifteen dollars." "And those?" "Those cost ten, but they are very big."
+? What is the drawback of the cheaper trousers?
++ They are too big.
+~ They do not fit.
+- They cost fifteen dollars.
+x They are an ugly colour.
+! «Те стоят десять, но они очень большие»: cheaper, but the size is wrong. Fifteen is the price of the first pair.
+
+[ref] Это мой свитер, а это твоя куртка. Она новая и модная.
+= This is my sweater, and this is your jacket. It is new and fashionable.
+? What is new and fashionable?
++ The jacket.
+~ One of the two pieces of clothing.
+- The sweater.
+x Both.
+! «Она новая» is feminine, like «куртка»; «свитер» is masculine.

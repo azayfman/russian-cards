@@ -1,0 +1,35 @@
+[detail] Дом номер восемь — библиотека. Дом номер девять — кинотеатр. Больница — дом номер десять.
+= Building number eight is the library. Building number nine is the cinema. The hospital is building number ten.
+? What is at number nine?
++ The cinema.
+~ A public building.
+- The library.
+x The hospital.
+! Each number has its building: eight the library, nine the cinema, ten the hospital.
+
+[ref] — Это ваши книги? — Нет, не мои. Это их книги. Мои книги дома.
+= "Are these your books?" "No, not mine. They are their books. My books are at home."
+? Whose books are these?
++ They belong to other people, "them".
+~ Not the speaker's.
+- The speaker's.
+x Nobody's.
+! «Не мои» and then «их книги»: the speaker's own books are at home.
+
+[num] Здесь два госпиталя и одна больница. Библиотека тоже одна.
+= There are two military hospitals and one civilian hospital here. There is also one library.
+? How many buildings are mentioned in all?
++ Four.
+~ More than three.
+- Three.
+x Two.
+! Two plus one plus one. Three forgets that there are two military hospitals.
+
+[infer] — Где офицер? — Он здесь. — А его водитель? — Водитель там, где машина. А машина — дома.
+= "Where is the officer?" "He is here." "And his driver?" "The driver is where the car is. And the car is at home."
+? Where is the driver?
++ At home, with the car.
+~ Not here.
+- Here, with the officer.
+x Nobody knows.
+! The driver is where the car is, and the car is at home.

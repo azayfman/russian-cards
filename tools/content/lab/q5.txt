@@ -1,0 +1,35 @@
+[detail] Наша квартира большая и светлая. В квартире три комнаты. Моя комната маленькая, но красивая.
+= Our apartment is big and light. There are three rooms in the apartment. My room is small but beautiful.
+? What is said about the speaker's own room?
++ It is small, but the speaker finds it beautiful.
+~ It is one of three rooms.
+- It is big and light.
+x It is ugly.
+! «Большая и светлая» describes the apartment; the room is «маленькая, но красивая».
+
+[infer] — Какая сегодня погода? — Дождь и ветер. — А в Москве? — В Москве снег.
+= "What is the weather like today?" "Rain and wind." "And in Moscow?" "In Moscow there is snow."
+? Where are the speakers?
++ Somewhere other than Moscow, where it is raining.
+~ In a rainy place.
+- In Moscow.
+x In a place where it is snowing.
+! «А в Москве?» sets Moscow apart from where they are; the snow is there, the rain here.
+
+[ref] В комнате диван и стол. Он новый, а диван старый.
+= In the room there are a sofa and a table. It is new, and the sofa is old.
+? What is new?
++ The table.
+~ One piece of furniture.
+- The sofa.
+x The room.
+! «Он новый, а диван старый»: the sofa is named as the old one, so «он» is the table.
+
+[num] Наша квартира на восьмом этаже. Квартира брата — на два этажа ниже.
+= Our apartment is on the eighth floor. My brother's apartment is two floors lower.
+? On which floor does the brother live?
++ The sixth.
+~ Below the speaker.
+- The tenth.
+x The eighth.
+! Eight minus two is six. Ten adds where it should subtract.

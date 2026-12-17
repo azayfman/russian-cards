@@ -1,0 +1,34 @@
+@ Мой выходной | рассказ | My day off
+В воскресенье я не работаю. Утром я плаваю в бассейне: он открывается в восемь, и в это время там никого нет.
+В десять я дома. Жена и дети ещё спят. Я пью кофе и читаю, и это мой самый любимый час.
+Днём мы все вместе едем в парк на велосипедах. Сын хочет играть в футбол, дочь хочет в кино, а жена хочет отдыхать. Поэтому сначала мы играем в футбол, потом идём в кино, а жена отдыхает в кафе и ждёт нас.
+Вечером я всегда думаю: в понедельник на работе я наконец отдохну.
+= On Sunday I do not work. In the morning I swim in the pool: it opens at eight, and at that time there is no one there.
+= At ten I am at home. My wife and children are still asleep. I drink coffee and read, and this is my very favourite hour.
+= In the afternoon we all go to the park together on bicycles. My son wants to play football, my daughter wants to go to the cinema, and my wife wants to rest. So first we play football, then we go to the cinema, and my wife rests in a café and waits for us.
+= In the evening I always think: on Monday at work I shall finally get some rest.
+* бассейн — swimming pool; открываться — to open; никого — no one; спать — to sleep; любимый — favourite; велосипед — bicycle; сначала — first; ждать — to wait; наконец — finally; отдохнуть — to rest
+? [tone] What is the tone of the last sentence?
++ Humorous: his "day off" is so busy that work looks like a rest. // «В понедельник на работе я наконец отдохну».
+~ Tired. // True, but he says it as a joke.
+- Serious: he prefers work to his family. // The whole account is affectionate.
+x Angry at having to work on Monday. // He looks forward to Monday, jokingly.
+^ в понедельник на работе я наконец отдохну
+? [cause] Why does he go to the pool at eight?
++ It has just opened and is empty. // «В это время там никого нет».
+~ He likes swimming early. // True, but the text says what is good about that hour.
+- He has to be at work by ten. // He does not work on Sunday.
+x His children swim at that time. // They are still asleep at ten.
+^ он открывается в восемь, и в это время там никого нет
+? [infer] How does the family settle three different wishes in the park?
++ Everyone gets a turn: football, then the cinema, while the wife rests in a café. // The sentence beginning «Поэтому».
+~ They do several things one after another. // True, but the text shows that each wish is met.
+- They do only what the son wants. // The cinema and the café follow.
+x They go home. // They do all three things.
+^ сначала мы играем в футбол, потом идём в кино, а жена отдыхает в кафе и ждёт нас
+? [detail] Which part of the day does he like best?
++ The quiet hour at home with coffee and a book while the others sleep. // «Это мой самый любимый час».
+~ The morning. // True, but he singles out one hour of it.
+- The swim. // He enjoys it, but calls another hour his favourite.
+x The cinema. // The cinema is his daughter's wish.
+^ Я пью кофе и читаю, и это мой самый любимый час
