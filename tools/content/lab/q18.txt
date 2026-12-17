@@ -132,3 +132,93 @@ x Sergei and Marina no longer work there.
 - The café in the shopping centre was closed.
 x They had wanted to eat in the park from the start.
 ! «Не было свободного места» is the cause and «поэтому» marks the result. The café was open, only full.
+
+[num] В магазине три этажа. На первом продают обувь, на втором — одежду, а на третьем — кафе. Мы купили ботинки и пошли пить кофе.
+= The shop has three floors. On the first they sell footwear, on the second clothes, and on the third there is a café. We bought boots and went for coffee.
+? How many floors did they go up after buying the boots?
++ Two.
+~ More than one.
+- Three.
+x One.
+! Boots are sold on the first floor and the café is on the third: from the first to the third is two floors up.
+
+[infer] — Сколько стоит это пальто? — Двадцать тысяч. — А со скидкой? — Это уже со скидкой.
+= "How much is this coat?" "Twenty thousand." "And with a discount?" "That is already with the discount."
+? What does the customer learn from the last reply?
++ The price will go no lower: twenty thousand is the reduced price.
+~ There is a discount on the coat.
+- The coat can be had for less than twenty thousand.
+x The coat is not for sale.
+! «Это уже со скидкой»: «уже» means the discount has been counted in.
+
+[cause] У Олега нет новой куртки не потому, что нет денег. У него нет времени ходить по магазинам.
+= Oleg has no new jacket, and not because he has no money. He has no time to go round the shops.
+? Why has Oleg not bought a new jacket?
++ He has no time for shopping.
+~ He has not got round to it.
+- He has no money.
+x He does not need a jacket.
+! «Не потому, что нет денег» removes money; the second sentence names what he lacks.
+
+[detail] Магазин работает с десяти до девяти без обеда. В воскресенье он закрывается на два часа раньше.
+= The shop is open from ten to nine with no lunch break. On Sunday it closes two hours earlier.
+? When does the shop close on Sunday?
++ At seven in the evening.
+~ Earlier than on other days.
+- At nine in the evening.
+x At eight in the morning.
+! Nine less two hours is seven. Nine is the closing time on the other days.
+
+[infer] Нина два часа выбирала платье, потом ещё час — туфли. Сумку она купила за пять минут.
+= Nina spent two hours choosing a dress, then another hour on shoes. The bag she bought in five minutes.
+? What does the last sentence tell us?
++ The bag took her almost no time, unlike the dress and the shoes.
+~ She chose the bag quickly.
+- She spent three hours choosing the bag.
+x She did not buy a bag.
+! «За пять минут» stands against two hours and one hour; three hours is the dress and the shoes together.
+
+[tone] — Тебе нравится мой новый костюм? — Главное, что он нравится тебе.
+= "Do you like my new suit?" "The main thing is that you like it."
+? What does the answer really mean?
++ The speaker does not like the suit and avoids saying so.
+~ The speaker gives no direct answer.
+- The speaker likes the suit very much.
+x The speaker has not seen the suit.
+! A plain «да» would have been easy. Turning the question back to the owner is a polite no.
+
+[ref] У Виктора два брата. У старшего три магазина, а у младшего нет ни одного: он врач.
+= Viktor has two brothers. The elder has three shops, and the younger has not a single one: he is a doctor.
+? Who is the doctor?
++ Viktor's younger brother.
+~ One of Viktor's brothers.
+- Viktor's elder brother.
+x Viktor himself.
+! «Он врач» follows the colon after «у младшего нет ни одного» and explains it.
+
+[vocab] Эти туфли мне малы, а те велики. Давайте посмотрим другие.
+= These shoes are too small for me, and those are too big. Let us look at some others.
+? What is wrong with the two pairs?
++ One pair is too small and the other too big.
+~ Neither pair fits.
+- Both pairs are too expensive.
+x Both pairs are too small.
+! «Малы» is too small and «велики» too big; price is not mentioned.
+
+[main] В интернете одежда стоит дешевле, но её нельзя примерить. В магазине примерить можно, но там дороже. Поэтому многие сначала идут в магазин, а покупают потом в интернете.
+= Clothes cost less on the internet, but they cannot be tried on. In a shop they can be tried on, but it is dearer there. So many people go to the shop first and then buy on the internet.
+? What do many shoppers do, according to the text?
++ Try clothes on in a shop and then buy them more cheaply online.
+~ Use both the shop and the internet.
+- Buy only in shops.
+x Buy online without ever trying anything on.
+! «Поэтому» joins the two halves: the shop for trying on, the internet for the price.
+
+[infer] Муж сказал, что идёт в магазин на пять минут, только за хлебом. Вернулся он через два часа с новой удочкой. Хлеба он не купил.
+= My husband said that he was going to the shop for five minutes, just for bread. He came back two hours later with a new fishing rod. He did not buy any bread.
+? What happened?
++ He was distracted by something he wanted more and forgot what he had gone for.
+~ He did not do what he had said.
+- The shop had no bread.
+x He was gone five minutes.
+! Five minutes became two hours and bread became a fishing rod; nothing says the bread had run out.

@@ -105,3 +105,93 @@ x To say that the bridge will be closed.
 - From eight, when the storeroom opens.
 x Only before formation.
 ! «Открывает в восемь» and «выдаёт только с девяти» are two different times; the «но» between them is the trap.
+
+[infer] Рядовой Петров написал домой: «Кормят хорошо, сплю много, сержант добрый». Мама прочитала и сказала: «Значит, ему там трудно».
+= Private Petrov wrote home: "The food is good, I sleep a lot, the sergeant is kind." His mother read it and said: "That means it is hard for him there."
+? Why does the mother conclude that her son is having a hard time?
++ She knows he writes that everything is fine precisely when it is not.
+~ She does not take the letter at its word.
+- The letter says that the food is bad.
+x The sergeant wrote to her.
+! Every line of the letter is good news, and «значит» draws the opposite conclusion: she reads the reassurance itself as the sign.
+
+[num] Служба начинается в шесть утра и заканчивается в десять вечера. Днём у солдат два часа свободного времени.
+= Duty begins at six in the morning and ends at ten in the evening. During the day the soldiers have two hours of free time.
+? How many hours a day are the soldiers on duty?
++ Fourteen.
+~ Most of the day.
+- Sixteen.
+x Ten.
+! From six to ten in the evening is sixteen hours; two free hours leave fourteen.
+
+[cause] Лейтенант Соколов не поехал в отпуск не потому, что не хотел. Просто в роте не было другого офицера.
+= Lieutenant Sokolov did not go on leave, and not because he did not want to. There was simply no other officer in the company.
+? Why did the lieutenant stay?
++ There was no officer to take his place.
+~ He was needed in the company.
+- He did not want a holiday.
+x He was ill.
+! «Не потому, что не хотел» rules out his own wish; «просто» gives the reason.
+
+[num] В казарме живут сорок солдат. У каждого есть кровать и тумбочка, а шкаф — один на четверых.
+= Forty soldiers live in the barracks. Each has a bed and a bedside locker, and there is one wardrobe for every four.
+? How many wardrobes are there in the barracks?
++ Ten.
+~ Fewer than there are beds.
+- Forty.
+x Four.
+! «Один на четверых» is one for four men; forty divided by four is ten.
+
+[seq] Утром мы бегали три километра, потом завтракали, а после завтрака учились стрелять. Обед был только в два.
+= In the morning we ran three kilometres, then had breakfast, and after breakfast learned to shoot. Lunch was not until two.
+? What did they do straight after breakfast?
++ Shooting practice.
+~ Training.
+- A three-kilometre run.
+x Lunch.
+! «После завтрака учились стрелять». The run came before breakfast.
+
+[tone] — Рядовой Иванов, почему вы опоздали? — Автобус ушёл, товарищ капитан. — Автобус ушёл вовремя. Это вы пришли поздно.
+= "Private Ivanov, why are you late?" "The bus left, Comrade Captain." "The bus left on time. It is you who came late."
+? What is the captain doing in his reply?
++ Turning the excuse round: the fault is the soldier's, not the bus's.
+~ Rejecting the excuse.
+- Agreeing that the bus was to blame.
+x Asking where the bus went.
+! He repeats «автобус ушёл» and adds «вовремя», then names the real cause with «это вы».
+
+[ref] Капитан дал сержанту карту и сказал, что тот должен вернуть её вечером.
+= The captain gave the sergeant a map and said that he must return it in the evening.
+? Who must return the map?
++ The sergeant.
+~ The man who received it.
+- The captain.
+x Both of them.
+! «Тот» points to the person mentioned second, the sergeant; the captain is the one who lent it.
+
+[vocab] Мой брат служит по контракту уже пять лет и уходить не собирается.
+= My brother has been serving on contract for five years now and does not intend to leave.
+? What does «уходить не собирается» mean?
++ He has no plans to leave the service.
+~ He is staying for now.
+- He is not allowed to leave.
+x He is leaving soon.
+! «Собираться» with an infinitive is to intend; the negative says he has no such intention. Nothing says he is forbidden.
+
+[main] В армии учат не только стрелять. Здесь учатся вставать вовремя, отвечать за товарища и делать то, что не хочется. Многие говорят, что это и есть главное.
+= In the army they teach more than shooting. Here one learns to get up on time, to answer for a comrade and to do what one does not feel like doing. Many say that this is the main thing.
+? What is the main idea?
++ What the army chiefly teaches is discipline and responsibility, more than weapons.
+~ The army teaches many things besides shooting.
+- The army teaches only how to shoot.
+x Soldiers do whatever they feel like.
+! «Не только стрелять» opens the list, and «это и есть главное» ranks it above shooting.
+
+[infer] На полигоне сегодня тихо: танки стоят в парке, и солдаты моют их с самого утра. Завтра приезжает генерал.
+= It is quiet on the range today: the tanks are standing in the park, and the soldiers have been washing them since early morning. The general arrives tomorrow.
+? Why are the soldiers washing the tanks?
++ They are getting ready for the general's visit.
+~ An inspection is expected.
+- The tanks are broken.
+x There is firing on the range today.
+! The last sentence is placed there to explain the first: no firing, a day of washing, a general tomorrow.

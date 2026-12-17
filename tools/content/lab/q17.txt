@@ -105,3 +105,93 @@ x She has not begun the story yet.
 - To ask Sasha to cook soup for supper.
 x To let Sasha have ice cream instead of supper.
 ! Her being late is the reason for the note; the instructions are its purpose. The soup is already made: «только разогрей».
+
+[num] Килограмм яблок стоит сто рублей. Анна купила полтора килограмма и дала продавцу двести рублей.
+= A kilogram of apples costs a hundred roubles. Anna bought a kilogram and a half and gave the seller two hundred roubles.
+? How much change should Anna get?
++ Fifty roubles.
+~ Less than a hundred roubles.
+- A hundred roubles.
+x Nothing.
+! A kilogram and a half costs a hundred and fifty; two hundred less that is fifty.
+
+[infer] — Вам чай или кофе? — Мне всё равно. — Тогда чай: кофе у нас закончился.
+= "Tea or coffee for you?" "It's all the same to me." "Then tea: we have run out of coffee."
+? What do we learn from the waiter's last words?
++ There never was a real choice: only tea was available.
+~ The guest will get tea.
+- The guest asked for coffee.
+x There is neither tea nor coffee.
+! «Кофе у нас закончился» shows that the question was a formality.
+
+[cause] Бабушка не ест в ресторанах не потому, что там дорого. Она говорит, что дома вкуснее.
+= Grandmother does not eat in restaurants, and not because it is expensive there. She says that it tastes better at home.
+? Why does Grandmother avoid restaurants?
++ She thinks home cooking tastes better.
+~ She prefers eating at home.
+- Restaurants cost too much.
+x She cannot walk far.
+! «Не потому, что там дорого» removes the money reason; her own reason follows.
+
+[detail] В магазине «Продукты» свежий хлеб привозят в семь утра и в четыре часа дня. К вечеру его уже нет.
+= At the Produkty shop fresh bread is delivered at seven in the morning and at four in the afternoon. By evening there is none left.
+? Someone finishes work at three. When should he go for fresh bread?
++ Soon after four, when the second delivery arrives.
+~ In the afternoon, not in the evening.
+- At seven in the evening.
+x At any time: there is always bread.
+! The afternoon delivery is at four, and «к вечеру его уже нет».
+
+[seq] Сначала нужно помыть овощи, потом порезать их и только после этого добавить соль и масло.
+= First the vegetables have to be washed, then cut up, and only after that are salt and oil added.
+? What is done last?
++ Salt and oil are added.
+~ The salad is dressed.
+- The vegetables are washed.
+x The vegetables are cut up.
+! «Только после этого добавить соль и масло» comes after both washing and cutting.
+
+[tone] — Как тебе мой торт? — Очень… интересный. А что в нём? — Соль вместо сахара, кажется.
+= "How do you like my cake?" "Very… interesting. What is in it?" "Salt instead of sugar, it seems."
+? What does «очень… интересный» really mean here?
++ A polite way of saying that the cake tastes wrong.
+~ The guest does not want to say what he thinks.
+- The cake is delicious.
+x The guest has not tried the cake.
+! The pause and the careful word avoid «вкусный», and the baker's answer confirms what went wrong.
+
+[ref] Мама купила курицу и сыр. Его она положила в холодильник, а её начала готовить сразу.
+= Mum bought a chicken and some cheese. The latter she put in the refrigerator, and the former she began to cook straight away.
+? What did Mum begin to cook straight away?
++ The chicken.
+~ One of the two things she bought.
+- The cheese.
+x Nothing: everything went into the refrigerator.
+! «Его» is masculine, like «сыр», and went into the refrigerator; «её» is feminine, like «курица».
+
+[detail] Не покупай молоко: у нас ещё есть. Купи лучше немного сыра и хлеб.
+= Don't buy milk: we still have some. Better buy a little cheese and bread.
+? What should be bought?
++ Some cheese and bread, but no milk.
+~ A couple of things for the house.
+- Milk and cheese.
+x Only milk.
+! «Не покупай молоко» forbids the milk; «купи лучше» names what is wanted instead.
+
+[main] Раньше продукты покупали каждый день: утром хлеб, вечером молоко. Теперь многие ездят в большой магазин раз в неделю и покупают всё сразу. Времени уходит меньше, а денег — больше.
+= People used to buy food every day: bread in the morning, milk in the evening. Now many go to a big shop once a week and buy everything at once. It takes less time, but more money.
+? What is the point of the comparison?
++ Weekly shopping saves time but costs more than daily shopping did.
+~ People shop differently now.
+- Weekly shopping saves both time and money.
+x People have stopped buying bread and milk.
+! The last sentence weighs the two: «времени… меньше, а денег — больше».
+
+[infer] Сын пришёл из магазина без хлеба, зато с мороженым. «Хлеба не было», — сказал он. Булочная находится в нашем доме.
+= Our son came back from the shop without bread but with ice cream. "There was no bread," he said. The bakery is in our building.
+? What does the last sentence suggest?
++ His excuse is hard to believe: bread was to be had right downstairs.
+~ He could easily have bought bread.
+- The bakery really had run out of bread.
+x The bakery sells ice cream.
+! A bakery in the same building makes «хлеба не было» unlikely, and the ice cream shows where the money went.

@@ -132,3 +132,93 @@ x She wants to stay there longer.
 - At the river, two hours to the north.
 x Back where they started.
 ! North to the river comes first; then «на восток»; the bridge is the end point. The river is only the turning place.
+
+[num] Поезд идёт до моря полтора дня. Мы уезжаем в понедельник утром.
+= The train takes a day and a half to reach the sea. We leave on Monday morning.
+? When will they arrive?
++ On Tuesday evening.
+~ On Tuesday.
+- On Monday evening.
+x On Wednesday morning.
+! A day from Monday morning is Tuesday morning; half a day more is Tuesday evening.
+
+[tone] — Как отпуск? — Отлично. Три дня шёл дождь, потом я заболел, а в конце у нас украли чемодан.
+= "How was the holiday?" "Excellent. It rained for three days, then I fell ill, and at the end our suitcase was stolen."
+? What does «отлично» mean in this reply?
++ The opposite: it is said with irony about a holiday that went badly.
+~ It is not meant literally.
+- The holiday really was excellent.
+x The speaker did not go on holiday.
+! Everything listed after «отлично» is a misfortune, so the word can only be ironic.
+
+[cause] Мы поехали на озеро не на машине, а на велосипедах: дорога через лес слишком узкая.
+= We went to the lake not by car but on bicycles: the road through the forest is too narrow.
+? Why did they not go by car?
++ The forest road is too narrow for a car.
+~ The road is not suitable.
+- They have no car.
+x The lake is very close.
+! The colon introduces the reason. They chose bicycles over the car, so a car existed.
+
+[detail] Автобус от вокзала до гостиницы идёт сорок минут, а пешком через парк можно дойти за пятнадцать.
+= The bus from the station to the hotel takes forty minutes, while on foot through the park one can get there in fifteen.
+? Which is the quicker way from the station to the hotel?
++ Walking through the park.
+~ The way that avoids the bus.
+- Taking the bus.
+x They take the same time.
+! Fifteen minutes on foot against forty by bus.
+
+[seq] Из Москвы мы полетели в Сочи, оттуда поехали на поезде в горы, а домой вернулись на автобусе.
+= From Moscow we flew to Sochi, from there we went by train to the mountains, and we came home by bus.
+? How did they travel to the mountains?
++ By train, from Sochi.
+~ Over land.
+- By plane.
+x By bus.
+! The plane took them to Sochi, the train «оттуда… в горы», and the bus brought them home.
+
+[infer] На фотографии из отпуска папа стоит у моря в костюме и с телефоном. Мама говорит, что он и там работал.
+= In the holiday photograph Dad is standing by the sea in a suit, with a telephone. Mum says that he worked there too.
+? What does the photograph show about Dad's holiday?
++ He did not really rest: he went on working even at the seaside.
+~ He looked out of place on the beach.
+- He spent the whole holiday swimming.
+x He did not go on holiday at all.
+! A suit and a phone on the beach, and Mum's «и там работал», where «и» means «even there».
+
+[ref] Письмо от бабушки лежит на столе, а открытка от друга висит на стене. Мама прочитала его утром.
+= The letter from Grandmother is lying on the table, and the postcard from a friend is hanging on the wall. Mum read it in the morning.
+? What did Mum read in the morning?
++ The letter from Grandmother.
+~ One of the two things that came by post.
+- The postcard from a friend.
+x The newspaper.
+! «Его» is neuter, like «письмо»; «открытка» is feminine and would be «её».
+
+[vocab] Мы были в горах недолго, всего полтора дня, но успели увидеть очень много.
+= We were in the mountains for a short time, only a day and a half, but managed to see a great deal.
+? What does «успели увидеть очень много» tell us?
++ In spite of the short time they got to see a lot.
+~ They saw many things.
+- They did not have time to see anything.
+x They stayed for a long time.
+! «Успеть» is to manage in the time available; «но» sets it against «недолго».
+
+[main] Одни в отпуске хотят лежать у моря и ничего не делать. Другие за две недели хотят увидеть пять городов. Отдыхают и те и другие — просто по-разному.
+= Some people on holiday want to lie by the sea and do nothing. Others want to see five cities in two weeks. Both kinds are resting, only in different ways.
+? What is the main idea?
++ People rest in different ways, and each way is a real rest.
+~ People spend their holidays differently.
+- Lying by the sea is the only real rest.
+x Seeing five cities in two weeks is not a holiday.
+! «Отдыхают и те и другие» grants both; «просто по-разному» names the difference without ranking them.
+
+[detail] Уважаемые гости! Завтрак с семи до десяти в ресторане на первом этаже. Ключ от номера, пожалуйста, оставляйте у администратора, когда уходите.
+= Dear guests! Breakfast is from seven to ten in the restaurant on the ground floor. Please leave your room key with the receptionist when you go out.
+? What are guests asked to do when they go out?
++ Leave the room key at reception.
+~ Not to take the key with them.
+- Have breakfast before seven.
+x Leave the key in the restaurant.
+! «Оставляйте у администратора, когда уходите». The restaurant is where breakfast is served.
