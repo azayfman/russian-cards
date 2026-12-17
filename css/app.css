@@ -592,7 +592,7 @@ svg.chart .ar{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
 .icnow{display:flex;flex-direction:column;align-items:center;gap:8px;margin:2px 0 16px}
 .icbig{width:108px;height:108px;border-radius:23%;object-fit:cover;background:#000;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .icname{font:500 13.5px var(--fb);color:var(--ink);opacity:.9}
-.icv{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto 14px;border-radius:23%;overflow:hidden;background:#000;touch-action:none;cursor:grab;outline:none;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.45);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.icv{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto 14px;border-radius:23%;overflow:hidden;isolation:isolate;transform:translateZ(0);background:#000;touch-action:none;cursor:grab;outline:none;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.45);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .icv:active{cursor:grabbing}
 .icv:focus-visible{box-shadow:0 0 0 3px var(--acc),0 14px 34px rgba(0,0,0,.45)}
 .icv canvas{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;pointer-events:none}

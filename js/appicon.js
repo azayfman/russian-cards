@@ -77,6 +77,7 @@ function editor() {
     <p class="note" style="text-align:center;margin:0 0 14px">Drag the photo to move it. Pinch or use the slider to zoom. The round arrows turn it. What the square shows becomes the icon.</p>
     <div class="frow"><label class="btn s" for="icfile" role="button" tabindex="0" style="flex:1">Another photo</label><button class="btn p" data-act="iconSave" style="flex:1.4">Use as the icon</button></div>${FILE}`;
 }
+const top = () => { const sp = $('#sp'); if (sp) sp.scrollTop = 0; };
 function open() { E = null; sheet(overview(), () => { E = null; }, { push: true }); }
 
 // ----- fitting the photo
@@ -86,7 +87,7 @@ function place() {
   const k = scale(), half = E.V / k / 2;
   E.cx = clamp(E.cx, half, Math.max(half, E.w - half)); E.cy = clamp(E.cy, half, Math.max(half, E.h - half));
   E.c.style.width = E.w * k + 'px'; E.c.style.height = E.h * k + 'px'; E.c.style.transform = `translate(${E.V / 2 - E.cx * k}px,${E.V / 2 - E.cy * k}px)`;
-  const r = $('#iczoom'); if (r && document.activeElement !== r) r.value = E.z;
+  const r = $('#iczoom'); if (r && Math.abs(+r.value - E.z) > .004) r.value = E.z;
 }
 function pan(dx, dy) { const k = scale(); E.cx -= dx / k; E.cy -= dy / k; }
 function zoomTo(z, mx = 0, my = 0) {      // mx, my: the point that stays put, measured from the middle of the square
@@ -95,7 +96,10 @@ function zoomTo(z, mx = 0, my = 0) {      // mx, my: the point that stays put, m
 function bind() {
   const v = $('#icv'); if (!v || !E) return; v.append(E.c); E.V = v.clientWidth || 300; E.P = new Map(); place();
   const mid = e => { const r = v.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; };
-  v.addEventListener('pointerdown', e => { if (!E) return; try { v.setPointerCapture(e.pointerId); } catch (_) { } E.P.set(e.pointerId, [e.clientX, e.clientY]); e.preventDefault(); });
+  v.addEventListener('pointerdown', e => {
+    if (!E || (e.pointerType === 'mouse' && e.button !== 0)) return; try { v.setPointerCapture(e.pointerId); } catch (_) { }
+    E.P.set(e.pointerId, [e.clientX, e.clientY]); e.preventDefault(); if (e.pointerType === 'mouse') try { v.focus({ preventScroll: true }); } catch (_) { }
+  });
   v.addEventListener('pointermove', e => {
     if (!E || !E.P.has(e.pointerId)) return; const a = E.P.get(e.pointerId), b = [e.clientX, e.clientY];
     if (E.P.size === 1) pan(b[0] - a[0], b[1] - a[1]);
@@ -116,8 +120,9 @@ function bind() {
   });
   const r = $('#iczoom'); r && r.addEventListener('input', () => { if (!E) return; zoomTo(+r.value); place(); });
 }
+let PICK = 0;
 async function pick(file) {
-  if (!file) return;
+  if (!file) return; const mine = ++PICK;
   if (file.size > 80 * 1048576) { toast('That file is too large', 'Choose a picture under 80 MB', 'info'); sfx('err'); return; }
   const url = URL.createObjectURL(file);
   try {
@@ -125,9 +130,9 @@ async function pick(file) {
     const f = Math.min(1, WORK / Math.max(w0, h0)), w = Math.max(1, Math.round(w0 * f)), h = Math.max(1, Math.round(h0 * f));
     const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
     g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h);      // the Home Screen shows no transparency: it paints black behind it
-    if (!$('#icfile')) return;      // the sheet was closed while the photo was opening
+    if (!$('#icfile') || mine !== PICK) return;      // the sheet was closed, or another photo was chosen, while this one was opening
     E = { c, w, h, z: 1, cx: w / 2, cy: h / 2, zm: clamp(Math.min(w, h) / 48, 1, ZMAX), V: 300, P: new Map() };
-    sheetUpdate(editor()); bind(); sfx('open');
+    sheetUpdate(editor()); top(); bind(); sfx('open');
   } catch (e) { toast('That file could not be opened as a picture', 'Try a JPEG, PNG or HEIC photo', 'info'); sfx('err'); }
   finally { URL.revokeObjectURL(url); }
 }
@@ -153,10 +158,10 @@ export const ICON_ACT = {
     if (!E) return; let d = null; try { d = cut(); } catch (e) { }
     if (!valid(d)) { toast('The icon could not be made from this photo', 'Try another one', 'info'); sfx('err'); return; }
     if (!store(d)) { toast('There is no room to save the icon', 'This device’s storage for the app is full', 'info'); sfx('err'); return; }
-    E = null; iconApply(); changed(); sheetUpdate(overview()); sfx('done'); hap('ok');
+    E = null; iconApply(); changed(); sheetUpdate(overview()); top(); sfx('done'); hap('ok');
     toast('Icon saved', isIOS() && !standalone() ? 'Now tap Share, then Add to Home Screen' : isIOS() ? 'See the steps below for the Home Screen' : 'The tab shows it now', 'check');
   },
-  iconReset() { iconClear(); E = null; sheetUpdate(overview()); sfx('off'); toast('Back to the original icon', '', 'check'); },
+  iconReset() { iconClear(); E = null; sheetUpdate(overview()); top(); sfx('off'); toast('Back to the original icon', '', 'check'); },
   iconCopy() {
     const a = 'https://' + address(), say = () => toast('Address copied', 'Paste it into Safari', 'check');
     try { navigator.clipboard.writeText(a).then(say, () => toast(a, 'Type this address into Safari', 'info')); } catch (e) { toast(a, 'Type this address into Safari', 'info'); }
