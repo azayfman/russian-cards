@@ -147,6 +147,9 @@
 Это {шестнадцатая|шестнадцатый} школа. = This is School No. 16.
 Читайте {четырнадцатое|четырнадцатый} предложение. = Read the fourteenth sentence.
 Это мой {девятнадцатый|девятнадцатый} день в институте. = This is my nineteenth day at the institute.
+Сегодня {четырнадцатое|четырнадцатый} упражнение. = Today it is the fourteenth exercise.
+Это {пятнадцатая|пятнадцатый} страница. = This is the fifteenth page.
+Мы читаем {шестнадцатый|шестнадцатый} рассказ. = We are reading the sixteenth story.
 
 # starsh | Старший, младший | {Старший брат}, {старшая сестра}; {младший брат}, {младшая сестра}.
 Это мой {старший|старший} брат. = This is my older brother.
@@ -159,6 +162,9 @@
 Их {младшая|младший} дочь — врач. = Their younger daughter is a doctor.
 Он {старший|старший} лейтенант. = He is a senior lieutenant.
 Она купила подарок для брата: он {младший|младший} в семье. = She bought a present for her brother: he is the youngest in the family.
+Моя {младшая|младший} сестра хочет купить платье. = My younger sister wants to buy a dress.
+{Старший|старший} брат купил костюм. = The elder brother bought a suit.
+У неё есть {младший|младший} брат. = She has a younger brother.
 
 # conj8 | Покупаю, продаю | {Покупать}: {покупаю}, {покупаешь}, {покупают}. {Продавать} loses {-ва-}: {продаю}, {продаёшь}, {продаёт}, {продаём}, {продаёте}, {продают}.
 Я {покупаю|покупать} одежду в этом магазине. = I buy clothes in this store.
@@ -177,6 +183,9 @@
 Ты {хочешь|хотеть} купить эту шапку? = Do you want to buy this hat?
 Она {хочет|хотеть} купить синее платье. = She wants to buy a blue dress.
 Мы {хотим|хотеть} купить подарок. = We want to buy a present.
+Мы {покупаем|покупать} обувь в этом отделе. = We buy footwear in this department.
+Что вы {продаёте|продавать} в этом отделе? = What do you sell in this department?
+Они {продают|продавать} одежду и обувь. = They sell clothing and footwear.
 
 # pl.only | Брюки, туфли, сапоги: always plural | These words are plural, so adjectives and verbs with them are plural too: {новые брюки}, {брюки были}.
 Мои брюки {новые|новый}. = My trousers are new.
@@ -191,6 +200,9 @@
 У неё {чёрные|чёрный} туфли. = She has black shoes.
 Ваши ботинки {коричневые|коричневый}? = Are your boots brown?
 Какие {красивые|красивый} сапоги! = What beautiful boots!
+Эти туфли очень {дорогие|дорогой}. = These shoes are very expensive.
+Где мои {новые|новый} сапоги? = Where are my new boots?
+Мои новые кроссовки {синие|синий}. = My new sneakers are blue.
 
 # est8 | У вас есть…? | «To have» is {у} + genitive pronoun + {есть}, and the thing you have stays in the nominative: {у меня есть серый костюм}.
 У {вас|вы} есть серый костюм? = Do you have a grey suit?

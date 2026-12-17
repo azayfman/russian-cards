@@ -27,6 +27,11 @@
 Главный показатель — объём {прибыли|прибыль}. = The main indicator is the amount of profit.
 Он положил деньги на {вклад|вклад} в банке. = He put the money on deposit at the bank.
 Страна продаёт пшеницу за {рубеж|рубеж}. = The country sells wheat abroad.
+Сын копит на {велосипед|велосипед}. = Our son is saving for a bicycle.
+Спрос на {пшеницу|пшеница} растёт. = Demand for wheat is growing.
+Завод вырос за счёт {кредитов|кредит}. = The factory grew by means of loans.
+Банк вложил миллион в сельское {хозяйство|хозяйство}. = The bank invested a million in farming.
+Цены на {зерно|зерно} упали. = Grain prices have fallen.
 
 # inst109 | Verbs that take the instrumental | {Владеть}, {управлять}, {торговать}, {заниматься}, {руководить}, {рисковать}, {пользоваться}, {обладать} are followed by the instrumental.
 Он владеет {акциями|акция} трёх компаний. = He owns shares in three companies.
@@ -45,6 +50,12 @@
 Банк интересуется {доходами|доход} клиента. = The bank takes an interest in the customer's income.
 Фермер доволен {урожаем|урожай} пшеницы. = The farmer is pleased with the wheat harvest.
 Он стал {предпринимателем|предприниматель} в двадцать лет. = He became an entrepreneur at twenty.
+Эта область торгует {зерном|зерно} с соседями. = This region trades in grain with its neighbours.
+Она руководит {банком|банк}. = She runs a bank.
+Предприниматель рискует {прибылью|прибыль}. = The entrepreneur is risking his profit.
+Он управляет {заводом|завод} уже десять лет. = He has managed the factory for ten years.
+Их семья занимается сельским {хозяйством|хозяйство}. = Their family is in farming.
+Фирма торгует {недвижимостью|недвижимость}. = The firm deals in real estate.
 
 # num109 | Процент, процента, процентов; раз, раза | After {один} (and 21, 31…): nominative singular, {один процент}. After 2–4 (22–24…) and {полтора}: genitive singular, {два процента}, {в два раза}. After 5–20 and tens: genitive plural, {пять процентов}, {в пять раз}.
 Цены выросли на пять {процентов|процент}. = Prices rose by five percent.
@@ -67,6 +78,12 @@
 Страна произвела сто {миллионов|миллион} тонн зерна. = The country produced a hundred million tonnes of grain.
 За год банк получил два {миллиарда|миллиард} рублей прибыли. = In a year the bank made two billion roubles in profit.
 Зарплата выросла в полтора {раза|раз}. = Wages rose by half as much again.
+Ставка выросла на один {процент|процент}. = The rate rose by one per cent.
+Прибыль упала на три {процента|процент}. = Profit fell by three per cent.
+Урожай вырос на двадцать {процентов|процент}. = The harvest grew by twenty per cent.
+Цены на хлеб выросли в два {раза|раз}. = Bread prices have doubled.
+Объём продаж вырос в шесть {раз|раз}. = The volume of sales has grown sixfold.
+Банк даёт кредит под двадцать один {процент|процент}. = The bank lends at twenty-one per cent.
 
 # asp109 | Invested once, or kept investing | Perfective for one act or a result reached: {вложил}, {накопил}, {поставил}, {произвёл}, {взял}, {заплатил}, {вырос}. Imperfective for a process or a habit.
 Он {вложил|вкладывать / вложить} все деньги в одну компанию. = He put all his money into one company.
@@ -91,6 +108,11 @@
 Не {берите|брать / взять} кредит, если не можете его вернуть. = Do not take out a loan if you cannot repay it.
 {Вложите|вкладывать / вложить} деньги в недвижимость. = Put your money into real estate.
 Банку удалось {повысить|повышать / повысить} прибыль. = The bank managed to raise its profit.
+За пять лет семья {накопила|копить / накопить} на квартиру. = In five years the family saved up for an apartment.
+Они долго {копили|копить / накопить} деньги на дом. = They saved money for a house for a long time.
+В прошлом году завод всего {произвёл|производить / произвести} тысячу машин. = Last year the factory produced a thousand cars in all.
+Раньше эта фирма {поставляла|поставлять / поставить} зерно в десять стран. = This firm used to supply grain to ten countries.
+Вчера стороны наконец {заключили|заключать / заключить} сделку. = Yesterday the parties finally concluded the deal.
 
 # conj109 | Вложу, коплю, произвожу, плачу | {Вложить}: {вложу}, {вложит}. {Копить}: {коплю}, {копишь}, {копят}. {Производить}: {произвожу}, {производит}. {Произвести}: {произведу}, {произведёт}. {Платить}: {плачу}, {платит}. {Расти}: {растёт}; past {рос}, {росла}.
 Я {вложу|вложить} деньги в акции. = I will put the money into shares.
@@ -119,6 +141,11 @@
 Компания {поставляет|поставлять} пшеницу в десять стран. = The company supplies wheat to ten countries.
 Я {трачу|тратить} меньше, чем зарабатываю. = I spend less than I earn.
 Сколько ты {зарабатываешь|зарабатывать}? = How much do you earn?
+Мы {накопим|накопить} на дом за три года. = We will save up for a house in three years.
+Сколько зерна страна {произведёт|произвести} в этом году? = How much grain will the country produce this year?
+Ты {копишь|копить} деньги? = Are you saving money?
+Фирма {поставит|поставить} товар в срок. = The firm will deliver the goods on time.
+Они {вкладывают|вкладывать} прибыль в новое оборудование. = They put their profit into new equipment.
 
 # part109 | Produced, invested, concluded | The long participle agrees with its noun: {товары, произведённые в России}; {деньги, вложенные в акции}. The short form is the predicate: {сделка заключена}, {урожай собран}.
 Товары, {произведённые|произвести|произведшие, произведённых, произведённым} в России, продают в сорока странах. = Goods made in Russia are sold in forty countries.
@@ -139,6 +166,11 @@
 Акции {проданы|продать|продан, продана, продано} с прибылью. = The shares were sold at a profit.
 Ставка {снижена|снизить|снижен, снижено, снижены} до семи процентов. = The rate has been lowered to seven percent.
 Цены {повышены|повысить|повышен, повышена, повышено} на десять процентов. = Prices have been raised by ten percent.
+Зерно, {поставленное|поставить|поставленный, поставленного, поставившее} в прошлом месяце, уже продано. = The grain delivered last month has already been sold.
+Сделка, {заключённая|заключить|заключённый, заключённую, заключившая} вчера, принесёт прибыль. = The deal concluded yesterday will bring a profit.
+Мы говорим о деньгах, {накопленных|накопить|накопленные, накопленным, накопившие} за десять лет. = We are talking about the money saved up over ten years.
+Предприниматель, {вложивший|вложить|вложившего, вложившему, вложенный} деньги в землю, не ошибся. = The entrepreneur who put his money into land was not mistaken.
+Пшеница, {произведённая|произвести|произведённый, произведённую, произведшая} в этом году, идёт на экспорт. = The wheat produced this year goes for export.
 
 # adj109 | Выгодный, сельский, наличный | The adjective takes the gender, number and case of its noun.
 Это очень {выгодное|выгодный} предложение. = This is a very advantageous offer.
@@ -153,6 +185,12 @@
 Вклад с {низкой|низкий} ставкой невыгоден. = A deposit with a low rate is not worth having.
 В {средней|средний} семье двое детей. = The average family has two children.
 Это была самая {выгодная|выгодный} сделка года. = It was the best deal of the year.
+У предпринимателя не было {наличных|наличный} денег. = The entrepreneur had no cash.
+Это была очень {выгодная|выгодный} сделка. = It was a very profitable deal.
+Они живут в {сельской|сельский} местности. = They live in the country.
+Фирма ищет {выгодных|выгодный} партнёров. = The firm is looking for profitable partners.
+Развитие {сельского|сельский} хозяйства важно для страны. = The development of farming is important for the country.
+Магазин принимает только {наличные|наличный} деньги. = The shop takes only cash.
 
 # gp109 | Many shares, many deals: genitive plural | After {много}, {несколько}, {сколько}, {большинство} and numbers from five up: {акций}, {вкладов}, {долей}, {кредитов}, {сделок}, {ставок}.
 У него много {акций|акция}. = He has many shares.
@@ -171,3 +209,8 @@
 Большинство {компаний|компания} получило прибыль. = The majority of companies made a profit.
 В магазине много дешёвых {товаров|товар}. = The shop has many cheap goods.
 Сколько {налогов|налог} платит предприниматель? = How much tax does an entrepreneur pay?
+Он заключил десять {сделок|сделка} за месяц. = He concluded ten deals in a month.
+У банка миллионы {клиентов|клиент}. = The bank has millions of clients.
+В городе работает сто {предпринимателей|предприниматель}. = A hundred entrepreneurs work in the town.
+У семьи нет {сбережений|сбережения}. = The family has no savings.
+Сколько {кредитов|кредит} у вашей фирмы? = How many loans does your firm have?

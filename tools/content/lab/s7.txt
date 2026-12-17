@@ -187,6 +187,8 @@
 У меня {плохой|плохой|плохо, плохая, плохое} словарь. = I have a bad dictionary.
 Они {плохо|плохой|плохой, плохая, плохое} пишут по-русски. = They write Russian poorly.
 Это {хорошие|хороший|хорошо, хороший, хорошая} рассказы. = These are good stories.
+Она {плохо|плохой|плохой, плохая, плохое} понимает по-немецки. = She understands German badly.
+Это {хороший|хороший|хорошо, хорошая, хорошее} рассказ. = This is a good story.
 
 # kogo | Кого or что | {Кого} asks about a person, {что} about a thing; both are accusative. {Кто} is the subject. | кого, что, кто
 {Что} вы читаете? — Рассказ. = What are you reading? — A story.
@@ -201,6 +203,8 @@
 {Кого} вы понимаете хорошо? — Нашего преподавателя. = Whom do you understand well? — Our teacher.
 {Кто} знает ответ? — Я знаю. = Who knows the answer? — I do.
 {Что} вы изучаете? — Русский язык. = What are you studying? — Russian.
+{Кого} вы видите? — Анну. = Whom do you see? — Anna.
+{Что} он пишет? — Упражнение. = What is he writing? — An exercise.
 
 # adj.lang | Иностранный, испанский, немецкий | An adjective agrees with its noun: {иностранный язык}, {иностранная газета}, {иностранное слово}, {иностранные студенты}.
 Это {иностранный|иностранный} язык. = This is a foreign language.

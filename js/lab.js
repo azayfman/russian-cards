@@ -262,7 +262,7 @@ async function startFill0(o = {}) { fixSet(); LOADERR = false;
 function showFill(same) {
   const s = LS, typed = same && $('#ltin') ? $('#ltin').value : ''; clearTimeout(s.timer); s.go = null; head(); if (s.pos >= s.q.length) return finish();
   const x = s.q[s.pos], it = x.it, old = same && s.cur, choose = old ? old.choose : it[5].length > 0 && (!it[4] || isDash(it[3]) || it[5].some(isDash) || S.labInput === 'choose' || (S.labInput === 'mix' && rnd(2) === 0));
-  const q = s.cur = { x, done: false, choose, opts: old ? old.opts : choose ? shuffle([it[3], ...it[5]]) : null }, short = choose && q.opts.every(o => plain(o).length <= 13);
+  const q = s.cur = { x, done: false, choose, at: old ? old.at : Date.now(), opts: old ? old.opts : choose ? shuffle([it[3], ...it[5]]) : null }, short = choose && q.opts.every(o => plain(o).length <= 13);
   lbody.innerHTML = `<div class="qcard lcard"><div class="qlabel">${S.labTagFirst ? esc(x.tag[1]) : lname(x.n) + (x.again ? ' · once more' : '')}</div><div class="lsent ru" id="lsent">${gapH(it)}</div>${it[4] && S.labHint ? `<div class="lhint ru">(${ruH(it[4])})</div>` : ''}<div class="len" id="len"${S.labEn === 'always' ? '' : ' hidden'}>${esc(it[6])}</div></div>` +
     (choose ? `<div class="opts${short ? ' two' : ''}">${q.opts.map((o, i) => `<button class="opt ru" data-act="labPick" data-i="${i}"><kbd>${i + 1}</kbd><span>${isDash(o) ? '— <small>no word</small>' : ruH(o)}</span></button>`).join('')}</div>`
       : `<input class="tin ru" id="ltin" lang="ru" ${TIN} enterkeyhint="done" placeholder="${it[4] ? 'the right form' : 'the missing word'}"${S.kbd ? ' readonly inputmode="none"' : ''}>${S.kbd ? kbd() : ''}`) + '<div id="lfb" role="status" aria-live="polite"></div>';
@@ -426,7 +426,8 @@ export const LAB_ACT = {
     if (s.pick.every(p => p != null)) { const b = $('#lsub'); b && b.classList.add('ready'); }
   },
   labStrike(el) { const s = LS; if (!s || s.fin || (s.cur && s.cur.done)) return; const i = +el.dataset.i, set = s.mode === 'deep' ? s.struck[+el.dataset.q] : s.cur.struck; if (s.mode === 'deep' && s.pick[+el.dataset.q] === i) return; set.has(i) ? set.delete(i) : set.add(i); el.closest('.optw').classList.toggle('struck', set.has(i)); el.setAttribute('aria-pressed', set.has(i)); sfx(set.has(i) ? 'untile' : 'tile'); hap(); },
-  labCheck() { const i = $('#ltin'); i && fillDone(i.value, false); }, labSkip() { fillDone('', true); }, labOver() { fillOverride(); },
+  labCheck() { const i = $('#ltin'); i && fillDone(i.value, false); }, labSkip() { if (LS && LS.cur && Date.now() - (LS.cur.at || 0) < 400) return; fillDone('', true); },      // a second tap meant for Continue must not give up the next sentence
+  labOver() { fillOverride(); },
   labCont() { const s = LS; if (s && s.go) { const g = s.go; s.go = null; sfx('tap'); g(); } },
   labKb(el) { const inp = $('#ltin'), k = el.dataset.k; if (!inp || (LS.cur && LS.cur.done)) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else { inp.value += k; sfx('key'); } hap(); },
   labEn() { const e = $('#len'); if (e) { e.hidden = !e.hidden; sfx('flip'); } },

@@ -29,6 +29,18 @@
 Люди обоих {полов|пол} имеют равные права. = People of both sexes have equal rights.
 Он так и остался {холостяком|холостяк}. = He remained a bachelor after all.
 Через год она стала его {супругой|супруга}. = A year later she became his wife.
+Сестра влюбилась в {соседа|сосед}. = My sister fell in love with the neighbour.
+Она вступила в {клуб|клуб} молодых матерей. = She joined a club for young mothers.
+Моя подруга вышла замуж за {иностранца|иностранец}. = My friend married a foreigner.
+Он заботится о {жене|жена} и детях. = He looks after his wife and children.
+Дети должны заботиться о {родителях|родитель}. = Children must look after their parents.
+Двоюродный брат женился на {студентке|студентка}. = My cousin married a student.
+Поэт посвятил эту книгу {супруге|супруга}. = The poet dedicated this book to his wife.
+Она посвятила жизнь {детям|дети}. = She devoted her life to her children.
+Он женат на {учительнице|учительница}. = He is married to a teacher.
+Она никогда не выйдет замуж за {холостяка|холостяк}, который не хочет детей. = She will never marry a bachelor who does not want children.
+Жених влюбился в {невесту|невеста} ещё в школе. = The groom fell in love with the bride back at school.
+Мой друг женат на {француженке|француженка}. = My friend is married to a Frenchwoman.
 
 # zhen | Женился, вышла замуж, поженились | A man: {женился на} + prepositional; his state: {женат на}. A woman: {вышла замуж за} + accusative; her state: {замужем за} + instrumental. The two together: {поженились}. | женился, вышла замуж, поженились, женат, замужем
 В прошлом году брат {женился} на своей коллеге. = Last year my brother married a colleague of his.
@@ -47,6 +59,12 @@
 Виктор холост: он никогда не был {женат}. = Viktor is single: he has never been married.
 Вера ещё ни разу не была {замужем}. = Vera has never yet been married.
 Она {замужем} за моим братом. = She is married to my brother.
+Они {поженились} в июне и сразу уехали на море. = They got married in June and went straight to the sea.
+Мой брат уже десять лет {женат} на Ольге. = My brother has been married to Olga for ten years.
+Её сестра уже пять лет {замужем} за инженером. = Her sister has been married to an engineer for five years.
+Через год Иван {женился} на девушке из соседнего дома. = A year later Ivan married a girl from the house next door.
+Анна {вышла замуж} за Ивана, когда ей было двадцать лет. = Anna married Ivan when she was twenty.
+Бабушка и дедушка {поженились} сразу после войны. = Grandmother and Grandfather got married right after the war.
 
 # asp102 | Fell in love once, or kept falling | Perfective for one event: {влюбился}, {вступил}, {позаботился}, {заключил}, {обманул}, {посвятил}, {познакомился}, {развёлся}. Imperfective for a habit or a long process.
 Он {влюбился|влюбляться / влюбиться} в неё с первого взгляда. = He fell in love with her at first sight.
@@ -73,6 +91,14 @@
 Он решил {посвятить|посвящать / посвятить} жизнь науке. = He decided to devote his life to science.
 Они решили {заключить|заключать / заключить} брак в июне. = They decided to register their marriage in June.
 Каждую весну в городе {заключали|заключать / заключить} сотни браков. = Every spring hundreds of marriages were registered in the town.
+На первом курсе она сразу {влюбилась|влюбляться / влюбиться} в преподавателя. = In her first year she at once fell in love with a teacher.
+Он всю жизнь {заботился|заботиться / позаботиться} о больной матери. = All his life he looked after his sick mother.
+Перед отъездом сосед {позаботился|заботиться / позаботиться} о цветах: попросил нас поливать их. = Before leaving, the neighbour saw to the flowers: he asked us to water them.
+Вчера они наконец {заключили|заключать / заключить} брак. = Yesterday they finally registered their marriage.
+Он много раз {обманывал|обманывать / обмануть} жену, и она ушла. = He deceived his wife many times, and she left.
+Один раз он {обманул|обманывать / обмануть} меня, и больше я ему не верю. = He deceived me once, and I no longer trust him.
+Каждый год поэт {посвящал|посвящать / посвятить} жене новое стихотворение. = Every year the poet dedicated a new poem to his wife.
+Она долго {совмещала|совмещать / совместить} работу и учёбу. = For a long time she combined work and study.
 
 # conj102 | Влюблюсь, забочусь, посвящу, женюсь | {Влюбиться}: {влюблюсь}, {влюбишься}. {Вступить}: {вступлю}, {вступишь}. {Заботиться}: {забочусь}, {заботишься}. {Обмануть}: {обману}, {обманешь}. {Посвятить}: {посвящу}, {посвятишь}. {Жениться}: {женюсь}, {женится}. {Развестись}: {разведусь}, {разведётся}.
 Я никогда не {влюблюсь|влюбиться}, — сказал холостяк. = "I will never fall in love," said the bachelor.
@@ -103,6 +129,16 @@
 Мы {разведёмся|развестись}, если так будет дальше. = We will divorce if things go on like this.
 Они {разводятся|разводиться}. = They are getting divorced.
 Мы {поженимся|пожениться} летом. = We will get married in the summer.
+Мы {позаботимся|позаботиться} о ваших детях. = We will take care of your children.
+Я {посвящу|посвятить} этот вечер семье. = I will devote this evening to my family.
+Он не {обманет|обмануть} тебя. = He will not deceive you.
+Они {заключат|заключить} брак в мае. = They will register their marriage in May.
+Она {заботится|заботиться} о младшем брате. = She looks after her younger brother.
+Когда вы {вступите|вступить} в брак? = When will you get married?
+Я {женюсь|жениться} только по любви. = I will marry only for love.
+Как она {совмещает|совмещать} работу и троих детей? = How does she combine work and three children?
+Мы никогда не {обманем|обмануть} друг друга. = We will never deceive each other.
+Она {выйдет|выйти} замуж за Игоря осенью. = She will marry Igor in the autumn.
 
 # drug | Друг друга | «Each other»: the first {друг} never changes; the second takes the case the verb or preposition asks for, and a preposition stands between the two: {друг друга}, {друг другу}, {друг с другом}, {друг о друге}.
 Супруги любят друг {друга|друг}. = The husband and wife love each other.
@@ -122,6 +158,14 @@
 Они живут далеко друг от {друга|друг}. = They live far from each other.
 Они пишут друг {другу|друг} каждый день. = They write to each other every day.
 Сёстры часто ходят друг к {другу|друг} в гости. = The sisters often visit each other.
+Молодожёны смотрят друг на {друга|друг} и улыбаются. = The newlyweds look at each other and smile.
+Супруги должны доверять друг {другу|друг}. = Spouses must trust each other.
+Они давно знакомы друг с {другом|друг}. = They have long known each other.
+Братья часто думают друг о {друге|друг}. = The brothers often think of each other.
+Они пишут друг {другу|друг} каждую неделю. = They write to each other every week.
+Мы всегда помогаем друг {другу|друг}. = We always help each other.
+Соседи не разговаривают друг с {другом|друг} уже год. = The neighbours have not spoken to each other for a year.
+Они сидят друг против {друга|друг} и молчат. = They sit opposite each other and say nothing.
 
 # svoj102 | Свой, or его, её, их | {Свой} points back to the subject of its own clause: {Иван любит свою жену}. {Его}, {её}, {их} point to someone else; they also serve when the word belongs to the subject itself: {его жена работает}.
 Иван очень любит {свою|-|его, её, свой} жену Анну. = Ivan loves his wife Anna very much.
@@ -140,6 +184,13 @@
 Каждый должен заботиться о {своём|-|его, их, своего} здоровье. = Everyone should look after his own health.
 Бабушка любит {своих|-|её, их, свои} внуков больше всего на свете. = Grandmother loves her grandchildren more than anything in the world.
 Это Вера, а это {её|-|своя, свою, свой} супруг. = This is Vera, and this is her husband.
+Иван женат. {Его|-|Свой, Своя, Свою} жена работает в школе. = Ivan is married. His wife works at a school.
+У Анны есть брат. {Её|-|Свой, Своя, Своего} брат недавно женился. = Anna has a brother. Her brother recently got married.
+Молодожёны продали машину. Теперь {их|-|своя, свои, свою} машина принадлежит соседу. = The newlyweds sold their car. Now their car belongs to a neighbour.
+Супруги редко видят {своих|-|его, её, свои} внуков. = The couple seldom see their grandchildren.
+Холостяк любит {свою|-|её, их, свой} свободу. = The bachelor loves his freedom.
+Мать посвятила жизнь {своим|-|его, её, свои} детям. = The mother devoted her life to her children.
+Я забочусь о {своих|-|его, их, свои} родителях. = I look after my parents.
 
 # gp102 | Many marriages: genitive plural | After {много}, {несколько}, {сколько}, {нет} and numbers from five up: {браков}, {супругов}, {забот}, {отношений}, {свадеб}.
 В этом году в городе заключили тысячу {браков|брак}. = A thousand marriages were registered in the town this year.
@@ -152,3 +203,11 @@
 Сколько {разводов|развод} было в прошлом году? = How many divorces were there last year?
 У слова «брак» несколько {смыслов|смысл}. = The word "brak" has several meanings.
 Пять {свадеб|свадьба} за один месяц! = Five weddings in a single month!
+На свадьбе было сто {гостей|гость}. = There were a hundred guests at the wedding.
+У них нет {детей|дети}. = They have no children.
+В загсе сегодня десять {пар|пара}. = There are ten couples at the registry office today.
+У молодожёнов много {забот|забота}. = The newlyweds have many cares.
+Сколько {холостяков|холостяк} в вашем отделе? = How many bachelors are there in your department?
+В этом районе мало молодых {семей|семья}. = There are few young families in this district.
+За год суд рассмотрел несколько тысяч {разводов|развод}. = In a year the court heard several thousand divorces.
+У этих {отношений|отношение} нет будущего. = This relationship has no future.

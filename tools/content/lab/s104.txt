@@ -45,6 +45,11 @@
 {Благодаря} очистке воды рыба вернулась в реку. = Thanks to the purification of the water, fish have returned to the river.
 {Из-за} пыли ничего не видно. = Nothing can be seen for the dust.
 {Благодаря} помощи жителей берег очистили за один день. = Thanks to the residents' help the shore was cleaned in a single day.
+{Из-за} выхлопных газов в центре трудно дышать. = Because of exhaust fumes it is hard to breathe in the centre.
+{Благодаря} новым фильтрам завод больше не загрязняет воздух. = Thanks to new filters the plant no longer pollutes the air.
+{Из-за} браконьеров в лесу почти не осталось оленей. = Because of poachers there are almost no deer left in the forest.
+{Благодаря} дождям пожар в заповеднике потух. = Thanks to the rains the fire in the reserve went out.
+{Из-за} ядовитых отходов рыба ушла из реки. = Because of toxic waste the fish left the river.
 
 # asp104 | Polluted once, or kept polluting | Perfective for one act with a result: {загрязнил}, {выбросил}, {вымер}, {вырубил}, {исчез}, {отравил}, {очистил}, {сжёг}, {растаял}. Imperfective for a process or a habit.
 Завод {загрязнил|загрязнять / загрязнить} реку, и рыба погибла. = The factory polluted the river and the fish died.
@@ -70,6 +75,10 @@
 Не {выбрасывайте|выбрасывать / выбросить} батарейки в мусор. = Don't throw batteries in the rubbish.
 Нам удалось {сберечь|беречь / сберечь} этот лес от вырубки. = We managed to save this forest from felling.
 {Очистите|очищать / очистить} берег от мусора до вечера. = Clear the shore of rubbish by evening.
+За десять лет компания {вырубила|вырубать / вырубить} весь лес вокруг деревни. = In ten years the company cut down all the forest round the village.
+Раньше жители каждую весну {сжигали|сжигать / сжечь} старую траву. = People used to burn the old grass every spring.
+К маю снег наконец {растаял|таять / растаять}. = By May the snow had finally melted.
+Этот вид птиц {исчез|исчезать / исчезнуть} сто лет назад. = This species of bird disappeared a hundred years ago.
 
 # conj104 | Берегу, дышу, сожгу, исчезнет | {Беречь}: {берегу}, {бережёшь}, {берегут}. {Дышать}: {дышу}, {дышишь}, {дышат}. {Сжечь}: {сожгу}, {сожжёшь}, {сожгут}. {Таять}: {тает}, {тают}. {Исчезнуть}: {исчезнет}. {Вымереть}: {вымрут}. {Очистить}: {очищу}, {очистит}. {Покрыть}: {покрою}, {покроет}.
 Я {берегу|беречь} воду. = I save water.
@@ -102,6 +111,9 @@
 Потепление {вынудит|вынудить} людей уехать с побережья. = The warming will force people to leave the coast.
 Завод {перерабатывает|перерабатывать} бытовые отходы. = The plant recycles household waste.
 Вы {подвергаете|подвергать} себя опасности. = You are putting yourself in danger.
+Мы {дышим|дышать} чистым воздухом только в горах. = We breathe clean air only in the mountains.
+Весной лёд на реке {тает|таять}. = In spring the ice on the river melts.
+Завод {очистит|очистить} воду до конца года. = The plant will purify the water by the end of the year.
 
 # past104 | Исчез, вымер, сжёг, берёг | Some verbs lose {-л} in the masculine past: {исчезнуть} → {исчез}, {исчезла}; {вымереть} → {вымер}, {вымерла}; {сжечь} → {сжёг}, {сожгла}; {беречь} → {берёг}, {берегла}; {подвергнуть} → {подверг}, {подвергла}.
 Лес у деревни {исчез|исчезнуть|исчезнул, исчезла, исчезли}. = The forest by the village has disappeared.
@@ -120,6 +132,9 @@
 Старый ледник {растаял|растаять|растаяла, растаяло, растаяли} полностью. = The old glacier has melted completely.
 Озеро {замёрзло|замёрзнуть|замёрз, замёрзла, замёрзли} в ноябре. = The lake froze in November.
 Тигр {исчез|исчезнуть|исчезнул, исчезла, исчезло} в лесу. = The tiger vanished into the forest.
+Этот вид рыб {вымер|вымереть|вымерл, вымерла, вымерли} много лет назад. = This species of fish died out many years ago.
+Старик {сжёг|сжечь|сжёгл, сожгла, сожгли} сухие листья в саду. = The old man burned the dry leaves in the garden.
+Она всегда {берегла|беречь|берёг, берегли, берегло} природу. = She always took care of nature.
 
 # pass104 | Passive with -ся | An imperfective verb with {-ся} can mean «is being done»: the thing acted on becomes the subject, and the doer, if named, stands in the instrumental: {вода очищается}, {природа охраняется законом}.
 Вода {очищается|очищать|очищает, очищаются, очищают} на специальной станции. = The water is purified at a special plant.
@@ -136,6 +151,9 @@
 Реки {загрязняются|загрязнять|загрязняют, загрязняется, загрязняли} заводами. = The rivers are being polluted by factories.
 Заповедники {создаются|создавать|создают, создаётся, создавали} государством. = Nature reserves are created by the state.
 Леса {уничтожаются|уничтожать|уничтожают, уничтожается, уничтожали} пожарами. = The forests are being destroyed by fires.
+Мусор {сжигается|сжигать|сжигает, сжигаются, сжигают} на специальном заводе. = The rubbish is burned at a special plant.
+Старые газеты {перерабатываются|перерабатывать|перерабатывает, перерабатывается, перерабатывают} в новую бумагу. = Old newspapers are recycled into new paper.
+Лес {вырубается|вырубать|вырубает, вырубаются, вырубают} очень быстро. = The forest is being cut down very fast.
 
 # part104 | Polluted, vanishing, recycled | A participle agrees with its noun like an adjective: {загрязнённым воздухом}, {вымирающих животных}. The short form is the predicate: {река загрязнена}, {лес вырублен}.
 Мы дышим {загрязнённым|загрязнить|загрязнённый, загрязнённого, загрязнившим} воздухом. = We breathe polluted air.
@@ -158,6 +176,9 @@
 Берега {очищены|очистить|очищен, очищена, очищено} от мусора. = The banks have been cleared of rubbish.
 Промысел {запрещён|запретить|запрещена, запрещено, запрещены} во всём заповеднике. = Hunting and fishing are forbidden throughout the reserve.
 Эти животные {спасены|спасти|спасён, спасена, спасено}. = These animals have been saved.
+Рыба, {отравленная|отравить|отравленный, отравленную, отравившая} отходами, опасна для людей. = Fish poisoned by waste is dangerous for people.
+Мы видели лес, {вырубленный|вырубить|вырубленного, вырубленному, вырубивший} браконьерами. = We saw a forest cut down by poachers.
+Птицы возвращаются на {очищенное|очистить|очищенный, очищенного, очистившее} озеро. = The birds are returning to the cleaned lake.
 
 # adj104 | Ядовитый, естественный, бытовой | The adjective takes the gender, number and case of its noun.
 Это {искусственное|искусственный} озеро. = This is an artificial lake.
@@ -174,6 +195,9 @@
 {Глобальное|глобальный} потепление — главная тема встречи. = Global warming is the main subject of the meeting.
 В {естественных|естественный} условиях эти животные живут двадцать лет. = In natural conditions these animals live for twenty years.
 Нефть заменят {естественными|естественный} источниками энергии. = Oil will be replaced by natural sources of energy.
+Заводы выбрасывают в воздух {вредные|вредный} вещества. = Factories discharge harmful substances into the air.
+В заповеднике сохранилась {естественная|естественный} растительность. = Natural vegetation has survived in the reserve.
+Эта рыба погибла от {ядовитых|ядовитый} отходов. = These fish died of toxic waste.
 
 # gp104 | Many reserves, much waste: genitive plural | After {много}, {несколько}, {сколько}, {сотни}, {тонны} and numbers from five up: {веществ}, {отходов}, {заповедников}, {болот}, {видов}.
 В воздухе много вредных {веществ|вещество}. = There are many harmful substances in the air.
@@ -190,3 +214,6 @@
 Пожар уничтожил тысячи {деревьев|дерево}. = The fire destroyed thousands of trees.
 В заповеднике живут пятьсот {тигров|тигр}. = Five hundred tigers live in the reserve.
 После кислотных {дождей|дождь} листья желтеют. = After acid rain the leaves turn yellow.
+В области двенадцать {заповедников|заповедник}. = There are twelve nature reserves in the region.
+Полиция задержала несколько {браконьеров|браконьер}. = The police detained several poachers.
+На севере много {болот|болото}. = There are many swamps in the north.

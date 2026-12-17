@@ -29,6 +29,12 @@
 Жители с {тревогой|тревога} ждут перемен. = The residents await the changes with anxiety.
 После государственного {переворота|переворот} посол покинул страну. = After the coup the ambassador left the country.
 Страна гордится своим культурным {наследием|наследие}. = The country is proud of its cultural heritage.
+Большинство проголосовало за {независимость|независимость}. = The majority voted for independence.
+Суд действовал в соответствии с {законом|закон}. = The court acted in accordance with the law.
+Посол долго спорил с {журналистами|журналист}. = The ambassador argued with the journalists for a long time.
+Эта перемена связана с {распадом|распад} союза. = This change is connected with the break-up of the union.
+Министр не хочет вмешиваться в {забастовку|забастовка}. = The minister does not want to intervene in the strike.
+Народ голосует за {перемены|перемена}. = The people are voting for change.
 
 # za.protiv | За or против | {За} + accusative: for. {Против} + genitive: against. | за, против
 Депутаты проголосовали {за} новый закон. = The deputies voted for the new law.
@@ -43,6 +49,11 @@
 Народ выступил {против} государственного переворота. = The people came out against the coup.
 Я голосую {за} эту партию. = I am voting for this party.
 Страны союза выступили {против} гонки вооружений. = The countries of the alliance came out against the arms race.
+Мы голосуем {против} гонки вооружений. = We are voting against the arms race.
+Большинство выступило {за} отставку министра. = The majority came out for the minister's resignation.
+Профсоюз выступил {против} частной собственности на землю. = The trade union came out against private ownership of land.
+Они проголосовали {за} новую конституцию. = They voted for the new constitution.
+Студенты вышли на улицу {против} государственного переворота. = The students came out into the street against the coup.
 
 # asp105 | Voted once, or kept voting | Perfective for one decision or one result: {вмешался}, {проголосовал}, {рассмотрел}, {расширил}, {укрепил}, {усилил}, {ушёл в отставку}. Imperfective for a process, a habit or an attempt.
 Посол {вмешался|вмешиваться / вмешаться} в спор двух министров. = The ambassador stepped into the dispute between the two ministers.
@@ -69,6 +80,13 @@
 Не {вмешивайтесь|вмешиваться / вмешаться} в чужие дела. = Do not interfere in other people's affairs.
 {Рассмотрите|рассматривать / рассмотреть} наше предложение до пятницы. = Consider our proposal by Friday.
 Парламенту не удалось {осуществить|осуществлять / осуществить} эту реформу. = Parliament did not manage to carry out this reform.
+Вчера парламент наконец {рассмотрел|рассматривать / рассмотреть} этот закон. = Yesterday parliament finally considered this law.
+Комиссия три месяца {рассматривала|рассматривать / рассмотреть} жалобы граждан. = For three months the commission considered citizens' complaints.
+За год страна {укрепила|укреплять / укрепить} свои границы. = In a year the country strengthened its borders.
+После скандала министр сразу {ушёл|уходить / уйти} в отставку. = After the scandal the minister resigned at once.
+Забастовка быстро {охватила|охватывать / охватить} весь город. = The strike quickly spread over the whole city.
+Каждый год союз {расширял|расширять / расширить} свои границы. = Every year the union extended its borders.
+В тот день народ {похоронил|хоронить / похоронить} своего президента. = That day the people buried their president.
 
 # conj105 | Голосую, вмешаюсь, рассмотрю, свяжу | {Голосовать}: {голосую}, {голосуешь}. {Вмешаться}: {вмешаюсь}, {вмешается}. {Рассмотреть}: {рассмотрю}, {рассмотрит}. {Связать}: {свяжу}, {свяжет}. {Спорить}: {спорю}, {спорят}. {Укрепить}: {укреплю}, {укрепит}. {Охватить}: {охвачу}, {охватит}.
 Я {голосую|голосовать} на каждых выборах. = I vote in every election.
@@ -99,6 +117,13 @@
 Его {похоронят|похоронить} в родном городе. = He will be buried in his home town.
 Мы {двигаемся~движемся|двигаться|двигаюсь, двигаетесь, двигаются} к независимости. = We are moving towards independence.
 Депутаты {отметят|отметить} годовщину независимости. = The deputies will mark the anniversary of independence.
+Мы {проголосуем|проголосовать} завтра утром. = We will vote tomorrow morning.
+Они {рассмотрят|рассмотреть} ваше предложение. = They will consider your proposal.
+Новая дорога {свяжет|связать} два города. = The new road will link two towns.
+Армия не {вмешается|вмешаться} в выборы. = The army will not interfere in the elections.
+Армия {укрепит|укрепить} границу. = The army will strengthen the border.
+О чём вы {спорите|спорить}? = What are you arguing about?
+Я {спорю|спорить} с братом о политике каждый вечер. = I argue with my brother about politics every evening.
 
 # chto.chtoby | Что or чтобы | {Что} reports a fact: {посол заявил, что переговоры начнутся}. {Чтобы} reports a wish or a demand, and the verb after it stands in the past: {президент потребовал, чтобы министр ушёл}. | что, чтобы
 Посол заявил, {что} переговоры начнутся завтра. = The ambassador stated that the talks will begin tomorrow.
@@ -115,6 +140,11 @@
 Профсоюз просит, {чтобы} правительство выполнило договор. = The trade union asks the government to honour the agreement.
 Министр считает, {что} гонка вооружений опасна. = The minister believes that the arms race is dangerous.
 Соседи не хотят, {чтобы} у границы были чужие войска. = The neighbours do not want foreign troops at the border.
+Министр сказал, {что} забастовка скоро закончится. = The minister said that the strike would soon end.
+Народ хочет, {чтобы} правительство ушло в отставку. = The people want the government to resign.
+Посол сообщил, {что} переговоры продолжаются. = The ambassador reported that the talks are continuing.
+Депутаты требуют, {чтобы} министр объяснил своё решение. = The deputies demand that the minister explain his decision.
+Все знают, {что} союз распадается. = Everyone knows that the union is breaking up.
 
 # part105 | Signed, adopted, examined | The short passive participle is the predicate and agrees with its subject: {закон принят}, {решение принято}, {границы укреплены}. The long form agrees with its noun: {договор, подписанный вчера}.
 Закон {принят|принять|принята, принято, приняты} большинством голосов. = The law was passed by a majority of votes.
@@ -137,6 +167,12 @@
 Журналисты говорили с рабочими, {участвующими|участвовать|участвующие, участвующих, участвующим} в забастовке. = The journalists talked with the workers taking part in the strike.
 Это решение {связано|связать|связан, связана, связаны} с выборами. = This decision is connected with the elections.
 Посольство {закрыто|закрыть|закрыт, закрыта, закрыты} до конца недели. = The embassy is closed until the end of the week.
+Граница {укреплена|укрепить|укреплён, укреплено, укреплены}. = The border has been strengthened.
+Посольство {закрыто|закрыть|закрыт, закрыта, закрыты} до понедельника. = The embassy is closed until Monday.
+Все предложения {рассмотрены|рассмотреть|рассмотрен, рассмотрена, рассмотрено}. = All the proposals have been considered.
+Союз {расширен|расширить|расширена, расширено, расширены}: в него вступили две страны. = The union has been enlarged: two countries have joined it.
+Президент {похоронен|похоронить|похоронена, похоронено, похоронены} в столице. = The president is buried in the capital.
+Страна {охвачена|охватить|охвачен, охвачено, охвачены} забастовками. = The country is gripped by strikes.
 
 # adj105 | Взаимный, независимый, частный | The adjective takes the gender, number and case of its noun.
 Страны договорились о {взаимной|взаимный} помощи. = The countries agreed on mutual assistance.
@@ -153,6 +189,11 @@
 Страны решают {внутренние|внутренний} проблемы сами. = Countries solve their internal problems themselves.
 Они живут в {частном|частный} доме за городом. = They live in a private house outside town.
 Между странами нет {взаимного|взаимный} доверия. = There is no mutual trust between the countries.
+Это {частная|частный} собственность. = This is private property.
+Журналист работает в {независимой|независимый} газете. = The journalist works for an independent newspaper.
+Стороны говорили о {взаимном|взаимный} доверии. = The sides spoke of mutual trust.
+Он учится в {частной|частный} школе. = He goes to a private school.
+Страны подписали договор о {взаимных|взаимный} гарантиях. = The countries signed a treaty of mutual guarantees.
 
 # gp105 | Many members, many treaties: genitive plural | After {много}, {несколько}, {сколько}, {большинство} and numbers from five up: {членов}, {послов}, {посольств}, {союзов}, {перемен}, {забастовок}, {государств}.
 В союзе тридцать {членов|член}. = The alliance has thirty members.
@@ -169,3 +210,8 @@
 У министра много {обязанностей|обязанность}. = The minister has many duties.
 В союз входят десять {стран|страна}. = Ten countries belong to the alliance.
 В парламенте несколько {партий|партия}. = There are several parties in parliament.
+В парламенте пятьсот {депутатов|депутат}. = There are five hundred deputies in parliament.
+В столице много {посольств|посольство}. = There are many embassies in the capital.
+За год в стране было десять {забастовок|забастовка}. = In a year there were ten strikes in the country.
+За эти годы в стране произошло много {перемен|перемена}. = Over these years many changes have taken place in the country.
+На границе построили пять {лагерей|лагерь} для беженцев. = Five camps for refugees were built on the border.

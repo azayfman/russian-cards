@@ -25,6 +25,13 @@
 После {отбора|отбор} осталось десять новобранцев. = After the selection ten recruits remained.
 Он служит в {разведке|разведка} десять лет. = He has served in intelligence for ten years.
 Срок срочной {службы|служба} — один год. = The term of compulsory service is one year.
+Полиция наблюдает за {домом|дом} шпиона. = The police are watching the spy's house.
+Агент следит за {машиной|машина} посла. = The agent is following the ambassador's car.
+Шпион проник в {лабораторию|лаборатория}. = The spy got into the laboratory.
+Разведчик внедрился в {банду|банда}. = The intelligence officer infiltrated the gang.
+Этот призывник не годен к {службе|служба} на флоте. = This draftee is not fit for service in the navy.
+Ночью кто-то проник в {кабинет|кабинет} генерала. = In the night someone got into the general's office.
+За {границей|граница} наблюдают днём и ночью. = The border is watched day and night.
 
 # dat107 | Verbs that take the dative | {Подчиняться}, {приказывать}, {служить}, {доверять}, {изменять}, {угрожать}, {докладывать}, {помогать}, {мешать} are followed by the dative.
 Солдат подчиняется {командиру|командир}. = A soldier obeys his commander.
@@ -40,6 +47,13 @@
 Ведомство подчиняется {президенту|президент}. = The department answers to the president.
 Срочник написал письмо {матери|мать}. = The conscript wrote a letter to his mother.
 Он остался верен своим {убеждениям|убеждение}. = He remained true to his convictions.
+Новобранец должен подчиняться {сержанту|сержант}. = A recruit must obey the sergeant.
+Офицер доложил {генералу|генерал} о перехвате. = The officer reported the interception to the general.
+Шпион изменил {родине|родина}. = The spy betrayed his homeland.
+Он тридцать лет служил {стране|страна}. = He served the country for thirty years.
+Командир доверяет своим {солдатам|солдат}. = The commander trusts his soldiers.
+Генерал приказал всем {офицерам|офицер} проверить шифр. = The general ordered all the officers to check the code.
+Этот шифр угрожает {безопасности|безопасность} страны. = This code threatens the country's security.
 
 # asp107 | Hacked once, or kept hacking | Perfective for one act with a result: {завербовал}, {взломал}, {внедрился}, {отразил}, {подслушал}, {проник}, {разгласил}. Imperfective for a process, a habit or an attempt.
 Разведка {завербовала|вербовать / завербовать} инженера завода. = Intelligence recruited an engineer from the factory.
@@ -64,6 +78,13 @@
 Брат {отслужил|служить / отслужить} год и вернулся домой. = My brother served his year and came home.
 Дед долго {служил|служить / отслужить} на флоте: с двадцати до тридцати лет. = Grandfather served in the navy for a long time: from the age of twenty to thirty.
 Хакерам не удалось {взломать|взламывать / взломать} шифр. = The hackers did not manage to break the cipher.
+За одну ночь хакер {взломал|взламывать / взломать} сервер банка. = In a single night the hacker broke into the bank's server.
+Он много лет {взламывал|взламывать / взломать} чужие пароли. = For many years he cracked other people's passwords.
+Каждую ночь сосед {подслушивал|подслушивать / подслушать} наши разговоры. = Every night the neighbour eavesdropped on our conversations.
+Вчера он случайно {подслушал|подслушивать / подслушать} разговор двух офицеров. = Yesterday he happened to overhear a conversation between two officers.
+Ночью разведчики {проникли|проникать / проникнуть} на завод и сделали фотографии. = In the night the scouts got into the factory and took photographs.
+Солдат сразу {подчинился|подчиняться / подчиниться} приказу. = The soldier obeyed the order at once.
+Журналист {разгласил|разглашать / разгласить} государственную тайну и был арестован. = The journalist disclosed a state secret and was arrested.
 
 # conj107 | Вербую, взломаю, отражу, проникну, подчинюсь | {Вербовать}: {вербую}, {вербует}. {Взломать}: {взломаю}, {взломает}. {Отразить}: {отражу}, {отразит}. {Проникнуть}: {проникну}, {проникнет}; past {проник}, {проникла}. {Подчиниться}: {подчинюсь}, {подчинится}. {Следить}: {слежу}, {следит}.
 Разведка {вербует|вербовать} молодых специалистов. = Intelligence recruits young specialists.
@@ -90,6 +111,13 @@
 Срочники {служат|служить} один год. = Conscripts serve for one year.
 Я {слежу|следить} за новостями. = I follow the news.
 Разведка {следит|следить} за каждым его шагом. = Intelligence follows his every step.
+Хакер {взломает|взломать} этот шифр за час. = A hacker will crack this code in an hour.
+Мы {проникнем|проникнуть} в здание ночью. = We will get into the building at night.
+Я никогда не {разглашу|разгласить} эту тайну. = I will never disclose this secret.
+Солдаты {подчиняются|подчиняться} только командиру. = The soldiers obey only the commander.
+Армия {отразит|отразить} любую атаку. = The army will repel any attack.
+Кто {подслушивает|подслушивать} наши разговоры? = Who is listening in on our conversations?
+Ты {подчинишься|подчиниться} этому приказу? = Will you obey this order?
 
 # short107 | Годен, должен, обязан, готов | Short adjectives are predicates and agree with the subject in gender and number: {он годен}, {она годна}, {они годны}; {должен}, {должна}, {должны}; {обязан}, {обязана}, {обязаны}.
 Призывник {годен|годный|годна, годно, годны} к службе. = The draftee is fit for service.
@@ -108,6 +136,12 @@
 Вы {правы|правый|прав, права', право}: это был ложный сигнал. = You are right: it was a false signal.
 Офицер {виноват|виноватый|виновата, виновато, виноваты} в разглашении тайны. = The officer is guilty of disclosing the secret.
 Этот солдат {предан|преданный|предана, предано, преданы} родине. = This soldier is devoted to his country.
+Каждый гражданин {обязан|обязанный|обязана, обязано, обязаны} защищать родину. = Every citizen is obliged to defend the homeland.
+Новобранцы {готовы|готовый|готов, готова, готово} к присяге. = The recruits are ready for the oath.
+Она {должна|должный|должен, должно, должны} встать на учёт в военкомате. = She must register at the conscription office.
+Призывники {обязаны|обязанный|обязан, обязана, обязано} пройти медицинскую комиссию. = Draftees are obliged to go before the medical board.
+Корабль {готов|готовый|готова, готово, готовы} к выходу в море. = The ship is ready to put to sea.
+Эти призывники {годны|годный|годен, годна, годно} к службе в авиации. = These draftees are fit for service in aviation.
 
 # part107 | Hacked, intercepted, recruited | The short passive participle is the predicate and agrees with its subject: {шифр взломан}, {атака отражена}. The long form agrees with its noun: {агент, внедрённый в ведомство}.
 Шпион {задержан|задержать|задержана, задержано, задержаны} на границе. = The spy has been detained at the border.
@@ -128,6 +162,13 @@
 Офицер говорил о солдатах, {совершивших|совершить|совершившие, совершившим, совершёнными} подвиг. = The officer spoke of the soldiers who had performed the feat.
 Новобранец {признан|признать|признана, признано, признаны} годным к службе. = The recruit has been found fit for service.
 Отсрочка {получена|получить|получен, получено, получены}. = The deferment has been obtained.
+Письмо {перехвачено|перехватить|перехвачен, перехвачена, перехвачены}. = The letter has been intercepted.
+Агент {завербован|завербовать|завербована, завербовано, завербованы} иностранной разведкой. = The agent has been recruited by foreign intelligence.
+Государственная тайна {разглашена|разгласить|разглашён, разглашено, разглашены} журналистом. = A state secret has been disclosed by a journalist.
+Первая атака {отражена|отразить|отражён, отражено, отражены} без потерь. = The first attack has been repelled without losses.
+Серверы {взломаны|взломать|взломан, взломана, взломано} этой ночью. = The servers were hacked last night.
+Призывник {признан|признать|признана, признано, признаны} годным к службе. = The draftee has been found fit for service.
+Разговоры {подслушаны|подслушать|подслушан, подслушана, подслушано} и записаны. = The conversations have been overheard and recorded.
 
 # adj107 | Ложный, цифровой, преданный | The adjective takes the gender, number and case of its noun.
 Это был {ложный|ложный} сигнал. = It was a false alarm.
@@ -142,6 +183,12 @@
 Доступ к {секретным|секретный} документам есть только у офицеров. = Only officers have access to secret documents.
 За {ложные|ложный} сведения его отправили под суд. = He was put on trial for false information.
 На {цифровых|цифровой} картах видна' каждая дорога. = Every road can be seen on the digital maps.
+Он был {преданным|преданный} другом. = He was a devoted friend.
+Разведка работает с {цифровыми|цифровой} картами. = Intelligence works with digital maps.
+Шпион дал полиции {ложный|ложный} адрес. = The spy gave the police a false address.
+Срочники живут по {строгому|строгий} уставу. = Conscripts live by strict regulations.
+Солдат получил медаль за {настоящий|настоящий} подвиг. = The soldier received a medal for a real feat.
+У страны есть {цифровые|цифровой} карты всех границ. = The country has digital maps of all its borders.
 
 # gp107 | Many recruits, many duties: genitive plural | After {много}, {несколько}, {сколько}, {тысячи} and numbers from five up: {призывников}, {новобранцев}, {шпионов}, {обязанностей}, {убеждений}, {преимуществ}.
 Весной в армию ушли тысячи {призывников|призывник}. = In spring thousands of draftees went into the army.
@@ -159,3 +206,10 @@
 Специалисты взломали пять {шифров|шифр}. = The specialists broke five ciphers.
 В городе шесть {военкоматов|военкомат}. = There are six conscription offices in the town.
 Он носит форму без {погон|погоны|погоны, погонам, погонов}. = He wears a uniform without shoulder boards.
+У солдата много {обязанностей|обязанность}. = A soldier has many duties.
+Полиция задержала пять {шпионов|шпион}. = The police detained five spies.
+В этом году военкомат дал двести {отсрочек|отсрочка}. = This year the conscription office granted two hundred deferments.
+У этой профессии много {преимуществ|преимущество}. = This profession has many advantages.
+В части служит триста {срочников|срочник|срочники, срочникам, срочниками}. = Three hundred conscripts serve in the unit.
+Суд рассмотрел дела нескольких {уклонистов|уклонист}. = The court heard the cases of several draft dodgers.
+В истории страны много {подвигов|подвиг}. = There are many feats in the country's history.

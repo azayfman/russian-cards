@@ -21,6 +21,10 @@
 Он написал отзыв о компании, {доставляющей|доставлять|доставляющая, доставляющую, доставленной} посылки. = He wrote a review of the company that delivers parcels.
 В сети много людей, {ищущих|искать|ищущие, ищущим, ищущий} работу. = There are many people on the net looking for work.
 Подписчики, {читающие|читать|читающих, читаемые, прочитанные} ленту новостей каждый день, быстро узнают всё. = Subscribers who read the news feed every day learn everything quickly.
+Девушка, {отправляющая|отправлять|отправляющую, отправляемая, отправленная} посылку, стоит у окна. = The girl sending a parcel is standing by the window.
+Я знаю человека, {создающего|создавать|создающий, создаваемого, созданного} это приложение. = I know the man who is creating this app.
+Пользователи, {скачивающие|скачивать|скачивающих, скачиваемые, скачанные} музыку бесплатно, нарушают закон. = Users who download music for free are breaking the law.
+Компания, {предлагающая|предлагать|предлагающую, предлагаемая, предложенная} бесплатную доставку, получает больше заказов. = A company offering free delivery gets more orders.
 
 # pa.past | Past active participle: -вший, -ший | It means «who did» and replaces {который} + past. Take the past stem and add {-вший}: {читал} → {читавший}, {написал} → {написавший}. After a consonant: {-ший}: {принёс} → {принёсший}. Note {пришедший}.
 Человек, {написавший|написать|написавшего, написанный, написавшая} это письмо, не указал адрес. = The person who wrote this letter gave no address.
@@ -41,6 +45,10 @@
 Мы нашли пользователя, {загрузившего|загрузить|загрузивший, загрузившему, загруженного} этот файл. = We found the user who uploaded this file.
 Спасибо всем, {приславшим|прислать|приславшие, приславших, присланным} отзывы. = Thanks to all who sent in reviews.
 Это подарок от друга, {уехавшего|уехать|уехавший, уехавшая, уехавшему} в Америку. = This is a present from a friend who has gone to America.
+Почтальон, {доставивший|доставить|доставившего, доставленный, доставляющий} посылку, уже ушёл. = The mail carrier who delivered the parcel has already left.
+Мы нашли человека, {создавшего|создать|создавший, созданного, создающий} этот сайт. = We found the man who created this site.
+Девушка, {скачавшая|скачать|скачавшую, скачанная, скачивающая} это приложение, написала хороший отзыв. = The girl who downloaded this app wrote a good review.
+Студенты, {подключившие|подключить|подключивших, подключённые, подключающие} новый интернет, довольны. = The students who connected the new internet are pleased.
 
 # pp.pres | Present passive participle: -емый, -имый | It means «which is being done». Take the {мы}-form and add adjective endings: {любим} → {любимый}, {используем} → {используемый}. Verbs in {-авать} keep {-ва-}: {создаваемый}.
 Это мой {любимый|любить|любящий, любивший, любим} сайт. = This is my favourite site.
@@ -55,6 +63,9 @@
 Новости, {читаемые|читать|читающие, читавшие, читаемый} миллионами людей, появляются в ленте каждый час. = News read by millions of people appears in the feed every hour.
 Количество {отправляемых|отправлять|отправляющих, отправивших, отправляемые} посылок растёт. = The number of parcels being sent is growing.
 Это {незабываемое|забывать|незабывающее, незабывшее, незабываемый} путешествие. = This is an unforgettable trip.
+Программа, {используемая|использовать|использующая, использовавшая, используемую} в нашем офисе, очень старая. = The program used in our office is very old.
+Сообщения, {отправляемые|отправлять|отправляющие, отправившие, отправляемых} ночью, приходят утром. = Messages sent at night arrive in the morning.
+Музыка, {скачиваемая|скачивать|скачивающая, скачавшая, скачиваемую} с этого сайта, бесплатная. = The music downloaded from this site is free.
 
 # pp.past | Past passive participle: -нный, -тый | It means «which has been done» and is made from perfective verbs: {написать} → {написанный}, {отправить} → {отправленный}, {получить} → {полученный}, {открыть} → {открытый}.
 Письмо, {написанное|написать|написавшее, пишущее, написанный} вчера, лежит на столе. = The letter written yesterday is lying on the table.
@@ -81,6 +92,10 @@
 {Обновлённое|обновить|обновившее, обновляющее, обновлённый} приложение работает быстрее. = The updated app works faster.
 {Предложенная|предложить|предложившая, предлагающая, предложенный} цена нас не устраивает. = The price offered does not suit us.
 Мы изучили {изменённый|изменить|изменивший, изменяющий, изменённая} закон о связи. = We studied the amended communications law.
+Посылка, {отправленная|отправить|отправившая, отправляющая, отправленный} в понедельник, ещё не пришла. = The parcel sent on Monday has not come yet.
+Я читаю сообщение, {полученное|получить|получившее, получающее, полученный} утром. = I am reading a message received in the morning.
+Сайт, {созданный|создать|создавший, создающий, созданная} студентами, посещают тысячи людей. = The site created by students is visited by thousands of people.
+Товар, {заказанный|заказать|заказавший, заказывающий, заказанная} вчера, уже доставили. = The goods ordered yesterday have already been delivered.
 
 # sam | Сам, сама, само, сами | «Himself, herself, itself, themselves» agrees with the person or thing: {он сам}, {она сама}, {оно само}, {они сами}. | сам, сама, само, сами
 Я {сам} отправлю это письмо, — сказал отец. = "I will send this letter myself," said Father.
@@ -97,6 +112,10 @@
 Они {сами} доставили товар. = They delivered the goods themselves.
 Сын {сам} подключил компьютер к сети. = Our son connected the computer to the network himself.
 Вы {сами} это написали? = Did you write this yourselves?
+Мама {сама} научилась скачивать приложения. = Mum learned to download apps by herself.
+Дети {сами} выбрали подарок для мамы. = The children chose a present for Mum themselves.
+Это устройство обновляется {само}. = This device updates itself.
+Директор {сам} ответил на моё письмо. = The director himself answered my letter.
 
 # asp34 | Sent once, or used to send | Perfective for one finished action: {выбрал}, {отправил}, {скачал}, {создал}, {сохранил}, {изменил}, {предложил}. Imperfective for a habit or a process.
 Вчера я {отправил~отправила|отправлять / отправить} посылку брату. = Yesterday I sent my brother a parcel.
@@ -125,6 +144,10 @@
 {Выберите|выбирать / выбрать} язык. = Choose a language.
 Не {изменяйте|изменять / изменить} пароль каждый день. = Don't change the password every day.
 Он {загрузил|загружать / загрузить} фотографии в социальную сеть. = He uploaded the photographs to the social network.
+Вчера он за пять минут {скачал|скачивать / скачать|скачивал, скачали, скачать} новый фильм. = Yesterday he downloaded a new film in five minutes.
+Раньше я каждый день {скачивал~скачивала|скачивать / скачать} музыку. = I used to download music every day.
+На прошлой неделе компания наконец {обновила|обновлять / обновить} приложение. = Last week the company finally updated the app.
+Почтальон каждое утро {доставлял|доставлять / доставить} нам газеты. = Every morning the mail carrier delivered newspapers to us.
 
 # conj34 | Выберу, отправлю, создам, пользуюсь | {Выбрать}: {выберу}, {выберешь}. {Отправить}: {отправлю}, {отправишь}. {Создать} goes like {дать}: {создам}, {создашь}, {создаст}. {Пользоваться}: {пользуюсь}, {пользуешься}. {Использовать}: {использую}.
 Я {выберу|выбрать} подарок сам. = I will choose the present myself.
@@ -157,6 +180,9 @@
 Я {подключу|подключить} телефон к сети. = I will connect the phone to the network.
 Этот закон {позволяет|позволять} отправлять товары за рубеж. = This law allows goods to be sent abroad.
 Мы {обновим|обновить} программу ночью. = We will update the program at night.
+Мы {создадим|создать} новый сайт. = We will create a new site.
+Ты {скачаешь|скачать|скачаю, скачает, скачаете} это приложение? = Will you download this app?
+Они {пользуются|пользоваться} этим поисковиком. = They use this search engine.
 
 # case34 | Пользоваться чем, доступ к чему | {Пользоваться} + instrumental. {Доступ к} + dative, {подключить к} + dative. {Подписка на} + accusative. {Отличаться от} and {в отличие от} + genitive. {Позволять} + dative.
 Я пользуюсь {интернетом|интернет} каждый день. = I use the internet every day.
@@ -185,3 +211,7 @@
 Мы предложили {клиенту|клиент} бесплатную доставку. = We offered the customer free delivery.
 Благодаря {сети|сеть} мы общаемся каждый день. = Thanks to the network we are in touch every day.
 В {ленте|лента} новостей слишком много рекламы. = There is too much advertising in the news feed.
+У меня нет доступа к {почте|почта}. = I have no access to my mail.
+Мы подключили компьютер к {сети|сеть}. = We connected the computer to the network.
+В отличие от {сестры|сестра}, я редко пишу отзывы. = Unlike my sister, I seldom write reviews.
+Новое приложение отличается от {старого|старый} только цветом. = The new app differs from the old one only in colour.

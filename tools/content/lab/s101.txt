@@ -29,6 +29,18 @@
 Доход семьи ниже прожиточного {минимума|минимум}. = The family's income is below the subsistence minimum.
 Семья покинула {страну|страна} навсегда. = The family left the country for good.
 Уровень {смертности|смертность} выше, чем уровень рождаемости. = The death rate is higher than the birth rate.
+Опекун обладает {правом|право} подписывать документы ребёнка. = The guardian has the right to sign the child's documents.
+Эта организация обладает большим {опытом|опыт} работы с сиротами. = This organization has great experience of working with orphans.
+Молодые семьи часто сталкиваются с {нищетой|нищета}. = Young families often come up against poverty.
+Слепые люди сталкиваются с {трудностями|трудность} на каждой улице. = Blind people come up against difficulties in every street.
+Суд привлёк опекуна к {ответственности|ответственность}. = The court held the guardian responsible.
+Среди {воспитанников|воспитанник} интерната много талантливых детей. = Among the pupils of the boarding school there are many talented children.
+Среди {малоимущих|малоимущий} много пенсионеров. = Among the poor there are many pensioners.
+Конфликт возник на почве {бедности|бедность}. = The conflict arose on the grounds of poverty.
+Семья получила помощь со стороны {общества|общество}. = The family received help from society.
+Колясочники сталкиваются с {препятствиями|препятствие} даже в новых домах. = Wheelchair users meet obstacles even in new buildings.
+Не все обладают {мужеством|мужество} усыновить больного ребёнка. = Not everyone has the courage to adopt a sick child.
+Школа привлекла родителей к {ремонту|ремонт} классов. = The school brought the parents into repairing the classrooms.
 
 # asp101 | Arose once, or kept arising | Perfective for one event with a result: {возник}, {воспитал}, {покинул}, {предоставил}, {привлёк}, {усыновил}, {столкнулся}. Imperfective for a process or a habit.
 После закрытия завода в городе сразу {возникли|возникать / возникнуть} новые проблемы. = After the factory closed, new problems arose in the town at once.
@@ -51,6 +63,16 @@
 Президент {удостоил|удостаивать / удостоить} врача государственной награды. = The president honoured the doctor with a state award.
 Каждый год эта семья {усыновляла|усыновлять / усыновить} одного ребёнка. = Every year this family adopted one child.
 Суд {лишил|лишать / лишить} мать родительских прав. = The court stripped the mother of her parental rights.
+Вчера на собрании неожиданно {возник|возникать / возникнуть} спор о льготах. = At yesterday's meeting an argument about benefits suddenly arose.
+Бабушка одна {воспитала|воспитывать / воспитать} троих внуков, и все они стали врачами. = Grandmother raised three grandchildren alone, and they all became doctors.
+Каждое лето он на месяц {покидал|покидать / покинуть} город и жил в деревне. = Every summer he left the city for a month and lived in the country.
+В прошлом году город наконец {предоставил|предоставлять / предоставить} семье квартиру. = Last year the city finally provided the family with an apartment.
+Раньше государство каждый год {предоставляло|предоставлять / предоставить} такие льготы. = The state used to grant such benefits every year.
+Эта программа сразу {привлекла|привлекать / привлечь} внимание общества. = This programme at once attracted society's attention.
+В мае супруги наконец {усыновили|усыновлять / усыновить} двух братьев из приюта. = In May the couple finally adopted two brothers from the orphanage.
+По дороге в школу мальчик каждый день {сталкивался|сталкиваться / столкнуться} с одной и той же проблемой: на остановке не было пандуса. = On the way to school the boy met the same problem every day: there was no ramp at the stop.
+За один год район {покинули|покидать / покинуть} триста семей. = In one year three hundred families left the district.
+Мигрантов без документов обычно {выдворяли|выдворять / выдворить} из страны в течение месяца. = Migrants without papers were usually expelled from the country within a month.
 
 # conj101 | Возникает, покину, привлеку, столкнусь | {Возникнуть}: {возникнет}, {возникнут}. {Покинуть}: {покину}, {покинешь}. {Привлечь}: {привлеку}, {привлечёшь}, {привлекут}. {Столкнуться}: {столкнусь}, {столкнёшься}. {Обладать}: {обладаю}.
 У меня {возникает|возникать} вопрос. = A question occurs to me.
@@ -75,6 +97,16 @@
 Они {столкнутся|столкнуться} с теми же препятствиями. = They will run into the same obstacles.
 Его {выдворят|выдворить} из страны. = He will be expelled from the country.
 Мы {сталкиваемся|сталкиваться} с этим каждый день. = We come up against this every day.
+Если {возникнут|возникнуть} вопросы, позвоните опекуну. = If questions arise, call the guardian.
+Завтра мы {покинем|покинуть} этот город навсегда. = Tomorrow we will leave this town for ever.
+Ты никогда не {покинешь|покинуть} свою семью? = Will you never leave your family?
+Этот закон {привлечёт|привлечь} внимание журналистов. = This law will attract journalists' attention.
+Я {привлеку|привлечь} к этой работе своих друзей. = I will bring my friends into this work.
+Вы ещё {столкнётесь|столкнуться} с этой проблемой. = You will come up against this problem yet.
+Государство {предоставит|предоставить} сиротам жильё. = The state will provide orphans with housing.
+Мы {воспитаем|воспитать} этого ребёнка как родного. = We will raise this child as our own.
+Опека {предоставляет|предоставлять} приёмным семьям психолога. = The guardianship service provides foster families with a psychologist.
+Такие семьи часто {сталкиваются|сталкиваться} с бедностью. = Such families often come up against poverty.
 
 # part101 | Participles in society news | A participle agrees with its noun in gender, number and case, like any adjective: {детям, оставшимся без родителей}; {о людях, живущих в нищете}.
 Семья, {живущая|жить|живущий, живущую, жившие} за чертой бедности, получает льготы. = A family living below the poverty line receives benefits.
@@ -97,6 +129,12 @@
 Отец {лишён|лишить|лишена, лишено, лишены} родительских прав. = The father has been stripped of his parental rights.
 Семья {признана|признать|признан, признано, признаны} малоимущей. = The family has been recognised as low-income.
 В приюте живут дети, {покинутые|покинуть|покинувшие, покинутых, покинутым} родителями. = Children abandoned by their parents live in the shelter.
+Ребёнок, {усыновлённый|усыновить|усыновлённого, усыновлённому, усыновившая} в три года, не помнит приюта. = A child adopted at three does not remember the orphanage.
+Мы говорили с женщиной, {воспитавшей|воспитать|воспитавшая, воспитавшую, воспитанной} пятерых детей. = We talked with a woman who has raised five children.
+Льготы, {предоставленные|предоставить|предоставленных, предоставленным, предоставившие} государством, помогают малоимущим. = The benefits granted by the state help the poor.
+Людям, {покинувшим|покинуть|покинувшие, покинувших, покинутым} родину, трудно найти работу. = People who have left their homeland find it hard to get work.
+В доме, {построенном|построить|построенный, построенного, построившем} для колясочников, широкие двери. = In the building built for wheelchair users the doors are wide.
+Проблемы, {возникающие|возникать|возникающих, возникающим, возникшая} в приёмных семьях, решает опека. = Problems that arise in foster families are dealt with by the guardianship service.
 
 # kot101 | Который in the right case | {Который} takes its gender and number from the noun it stands for, and its case from its job in its own clause.
 Дети, {которых|который} воспитывает бабушка, учатся хорошо. = The children whom their grandmother is raising do well at school.
@@ -117,6 +155,14 @@
 Судьба, о {которой|который} он мечтал, оказалась другой. = The destiny he had dreamed of turned out differently.
 Препятствия, {которые|который} встречает колясочник, — это лестницы и узкие двери. = The obstacles a wheelchair user meets are stairs and narrow doors.
 Семьи, {которым|который} не хватает денег, получают льготы. = Families that are short of money receive benefits.
+Приют, в {котором|который} выросла Анна, закрыли. = The orphanage in which Anna grew up has been closed.
+Опекун, с {которым|который} мы говорили, воспитывает двух мальчиков. = The guardian we spoke with is raising two boys.
+Льготы, о {которых|который} вы спрашиваете, получают только малоимущие. = The benefits you are asking about go only to the poor.
+Девочка, {которую|который} удочерила эта семья, уже ходит в школу. = The girl this family adopted already goes to school.
+Закон, {который|который} приняли в прошлом году, защищает права сирот. = The law that was passed last year protects orphans' rights.
+Люди, {которым|который} предоставили жильё, благодарят город. = The people who were given housing thank the city.
+Семья, у {которой|который} нет средств к существованию, может получить помощь. = A family that has no means of subsistence can get help.
+Роддом, из {которого|который} вчера выписали мою сестру, совсем новый. = The maternity hospital my sister was discharged from yesterday is quite new.
 
 # adj101 | Малоимущий, уязвимый, приёмный | The adjective takes the gender, number and case of its noun.
 Это {неблагополучная|неблагополучный} семья. = This is a troubled family.
@@ -135,6 +181,12 @@
 Их доходы ниже {прожиточного|прожиточный} минимума. = Their income is below the subsistence minimum.
 Они переехали на {постоянное|постоянный} место жительства в Канаду. = They moved to Canada for permanent residence.
 В {сиротских|сиротский} учреждениях живут тысячи детей. = Thousands of children live in orphanages.
+Государство помогает {обездоленным|обездоленный} детям. = The state helps underprivileged children.
+Он вырос в {благополучной|благополучный} семье. = He grew up in a well-off family.
+Это решение важно для {уязвимых|уязвимый} слоёв населения. = This decision matters for vulnerable sections of the population.
+У них {приёмная|приёмный} дочь и двое своих сыновей. = They have a foster daughter and two sons of their own.
+Собака помогает {слепому|слепой} человеку переходить улицу. = The dog helps a blind man cross the street.
+В этом районе живёт много {малоимущих|малоимущий} семей. = Many poor families live in this district.
 
 # gp101 | Many rights, many obstacles: genitive plural | After {много}, {несколько}, {сколько}, {нет} and numbers from five up: {льгот}, {препятствий}, {прав}, {судеб}, {слоёв}, {семей}.
 У этой семьи нет никаких {льгот|льгота}. = This family has no benefits at all.
@@ -152,3 +204,11 @@
 В области пять {интернатов|интернат}. = There are five boarding schools in the region.
 У мальчика двое {опекунов|опекун}: дядя и тётя. = The boy has two guardians: his uncle and aunt.
 В городе мало {пандусов|пандус}. = The town has few ramps.
+В городе пять {приютов|приют}. = There are five shelters in the town.
+У этого закона много {противников|противник}. = This law has many opponents.
+Сколько {опекунов|опекун} было на собрании? = How many guardians were at the meeting?
+В интернате живёт сорок {воспитанников|воспитанник}. = Forty pupils live in the boarding school.
+У колясочников в этом городе нет {пандусов|пандус}. = Wheelchair users in this town have no ramps.
+Несколько {обществ|общество} помогают глухим детям. = Several societies help deaf children.
+В стране стало меньше {беспризорников|беспризорник}. = There are fewer homeless children in the country now.
+У сирот мало {прав|право}, но много проблем. = Orphans have few rights but many problems.
