@@ -39,10 +39,24 @@ export const ST = { v: 3, set: {}, cards: {}, meta: {}, custom: [], del: [], dec
 const META0 = () => ({ xp: 0, ach: {}, log: {}, best: {}, tot: {}, quests: {}, freezes: 0, frozen: {}, seenTips: {}, lessonTests: {}, created: Date.now() });
 
 function readLS(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+// The first version of this app kept its data under another key, with the same card ids. If that is all this device has,
+// its progress is carried over once; the old copy is left where it is.
+let fromV2 = false;
+function adoptV2() {
+  const o = readLS('rfc2'); if (!o || o.v !== 2 || !o.cards || typeof o.cards !== 'object' || !Object.keys(o.cards).length) return false;
+  ST.cards = o.cards; const m = o.meta;
+  if (m && typeof m === 'object') {
+    ST.meta = {}; if (typeof m.xp === 'number' && m.xp >= 0) ST.meta.xp = m.xp;
+    if (m.log && typeof m.log === 'object' && !Array.isArray(m.log)) { ST.meta.log = {}; for (const k in m.log) { const L = m.log[k]; if (/^\d{4}-\d\d-\d\d$/.test(k) && L && typeof L === 'object') ST.meta.log[k] = { n: +L.n || 0, c: +L.c || 0, xp: +L.xp || 0, t: +L.t || 0, nw: +L.nw || 0, rv: +L.rv || 0 }; } }
+  }
+  if (Array.isArray(o.custom)) ST.custom = o.custom.filter(u => u && typeof u.id === 'string' && typeof u.ru === 'string' && typeof u.en === 'string').map(u => ({ id: u.id, ru: u.ru, en: u.en }));
+  return true;
+}
 (function load() {
   const j = readLS(LS), c = readLS(LSC);
   if (j && j.v === 3) { Object.assign(ST, j); }
   if (c && typeof c === 'object') ST.cards = c;
+  else if (!j) fromV2 = adoptV2();
   for (const id in ST.cards) if (!saneCard(ST.cards[id])) delete ST.cards[id];
   ST.set = Object.assign(clone(DEF), ST.set);
   ST.set.types = Object.assign({}, DEF.types, ST.set.types);
@@ -121,6 +135,7 @@ export function resetSettings(keep) { const k = {}; for (const x of keep || []) 
 export function resetMeta() { const m = META0(); for (const k in META) delete META[k]; Object.assign(META, m); save(); }
 export const logDay = (k = dkey()) => META.log[k] ??= { n: 0, c: 0, xp: 0, t: 0, nw: 0, rv: 0 };
 
+if (fromV2) setTimeout(() => { try { save('both'); flush(); } catch (e) { } }, 0);
 window.addEventListener('pagehide', flush);
 document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { }
