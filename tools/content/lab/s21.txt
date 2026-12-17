@@ -215,7 +215,7 @@
 Когда Антон {прочитал|читать / прочитать} газету, он пошёл на работу. = When Anton had read the newspaper, he went to work.
 Пока мама {готовила|готовить / приготовить} обед, дети играли во дворе. = While Mum was cooking dinner, the children played in the yard.
 Когда мама {приготовила|готовить / приготовить} обед, все сели за стол. = When Mum had made dinner, everyone sat down at the table.
-Когда мы {ужинали|ужинать / поужинать}, позвонил отец. = When we were having supper, Father called.
+Когда мы ещё {ужинали|ужинать / поужинать}, позвонил отец. = When we were still having supper, Father called.
 Когда мы {поужинали|ужинать / поужинать}, мы пошли гулять. = When we had had supper, we went for a walk.
 Пока он {писал|писать / написать} письмо, она смотрела телевизор. = While he was writing the letter, she watched television.
 Когда он {написал|писать / написать} письмо, он пошёл на почту. = When he had written the letter, he went to the post office.
@@ -228,7 +228,7 @@
 Пока курсанты {убирали|убирать / убрать} казарму, сержант стоял у двери. = While the cadets were cleaning the barracks, the sergeant stood at the door.
 Когда курсанты {убрали|убирать / убрать} казарму, они пошли на завтрак. = When the cadets had cleaned the barracks, they went to breakfast.
 Когда брат {учился|учиться / научиться} в институте, он жил в общежитии. = When my brother studied at the institute, he lived in a dormitory.
-Когда сын {научился|учиться / научиться} читать, ему было пять лет. = When my son learned to read, he was five.
+Сын {научился|учиться / научиться} читать за одно лето. = My son learned to read in one summer.
 Пока мы {отдыхали|отдыхать / отдохнуть} на море, соседи смотрели за нашей собакой. = While we were on holiday at the sea, the neighbours looked after our dog.
 Когда мы {отдохнули|отдыхать / отдохнуть}, мы пошли дальше. = When we had rested, we walked on.
 
@@ -244,15 +244,15 @@
 Мальчик увидел собаку и {побежал|бежать / побежать} домой. = The boy saw the dog and ran off home.
 Мы наконец {вспомнили|вспоминать / вспомнить} его фамилию. = We finally remembered his surname.
 Бабушка часто {забывала|забывать / забыть}, где лежат очки. = Grandmother often forgot where her glasses were.
-В аэропорту нас {встретил|встречать / встретить} водитель. = A driver met us at the airport.
+В аэропорту нас {встретил|встречать / встретить} водитель и сразу отвёз в гостиницу. = A driver met us at the airport and took us straight to the hotel.
 Раньше отец всегда {встречал|встречать / встретить} нас на вокзале. = Father always used to meet us at the station.
 Сосед {построил|строить / построить} дом и продал его. = The neighbour built a house and sold it.
 Они долго {строили|строить / построить} новую школу. = They spent a long time building the new school.
 Я никогда не {забуду|забывать / забыть} этот день. = I will never forget this day.
-Не {забудь|забывать / забыть} паспорт! = Don't forget your passport!
-Не {забывайте|забывать / забыть} нас, пишите! = Don't forget us, write!
+Не {забудь|забывать / забыть|забыть, забудешь, забыл} паспорт! = Don't forget your passport!
+Не {забывайте|забывать / забыть|забывать, забываете, забывали} нас, пишите! = Don't forget us, write!
 Ты {вспомнишь|вспоминать / вспомнить} меня, когда увидишь эту фотографию. = You will remember me when you see this photograph.
-Завтра я {встречу|встречать / встретить} сестру на вокзале. = Tomorrow I will meet my sister at the station.
+Завтра я {встречу|встречать / встретить|встретила, встретить, встретишь} сестру на вокзале. = Tomorrow I will meet my sister at the station.
 
 # conj21 | Бегу, выгляжу, забуду, встречу | {Бежать}: {бегу}, {бежишь}, {бегут}. {Выглядеть}: {выгляжу}, {выглядишь}. {Забыть}: {забуду}. {Встретить}: {встречу}, {встретишь}. {Помнить}: {помню}. {Строить}: {строю}.
 Я {бегу|бежать} на автобус. = I am running for the bus.
@@ -283,7 +283,7 @@
 Я {встречу|встретить} вас в аэропорту. = I will meet you at the airport.
 Ты {встретишь|встретить} меня после работы? = Will you meet me after work?
 Он {встретит|встретить} гостей на вокзале. = He will meet the guests at the station.
-Мы {встречаем|встречать} новый год дома. = We see the New Year in at home.
+Мы {встречаем|встречать} Новый год дома. = We see the New Year in at home.
 Я {вспомню|вспомнить} его фамилию, подождите. = I will remember his surname, wait.
 Сейчас они {строят|строить} новый мост. = They are building a new bridge now.
 Я {строю|строить} дом в деревне. = I am building a house in the village.
@@ -338,7 +338,7 @@
 Я помню их {лица|лицо|лицо, лицы, лице}. = I remember their faces.
 У мальчика чёрные {волосы|волос|волоса, волосу, волос}. = The boy has black hair.
 У этого мужчины большие {усы|ус|ус, уса, усу}. = This man has a big moustache.
-Закройте {глаза|глаз|глазы, глаз, глазу}. = Close your eyes.
+Закройте {глаза|глаз|глазы, глазу, глазом}. = Close your eyes.
 У меня болят {уши|ухо|ухи, уха, ухо}. = My ears hurt.
 
 # vokrug | Вокруг, впереди, позади + genitive | These three prepositions take the genitive: {вокруг дома}, {впереди колонны}, {позади казармы}.

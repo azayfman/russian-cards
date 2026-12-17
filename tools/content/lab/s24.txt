@@ -59,35 +59,35 @@
 Рядом с {казармой|казарма} находится столовая. = The mess hall is next to the barracks.
 
 # place.which | Над, под, перед, за or между | {Над} above, {под} under, {перед} in front of or before, {за} behind or beyond, {между} between. | над, под, перед, за, между
-Люстра висит {над} столом. = The chandelier hangs above the table.
-Тапочки стоят {под} кроватью. = The slippers are under the bed.
-Автобус остановился {перед} школой. = The bus stopped in front of the school.
-Солнце уже {за} горой. = The sun is already behind the mountain.
-Диван стоит {между} шкафом и окном. = The sofa stands between the wardrobe and the window.
-Вертолёт летит {над} лесом. = A helicopter is flying over the forest.
-Кошка сидит {под} машиной. = The cat is sitting under the car.
-Мы встретились {перед} входом в музей. = We met in front of the entrance to the museum.
-Гараж находится {за} домом, со стороны двора. = The garage is behind the house, on the yard side.
-Граница проходит {между} Россией и Китаем. = The border runs between Russia and China.
-Флаг висит {над} входом в штаб. = A flag hangs over the entrance to headquarters.
-Лодка стоит {под} мостом. = The boat is under the bridge.
-Помойте руки {перед} едой. = Wash your hands before eating.
-Дети играют {за} школой, на стадионе. = The children are playing behind the school, at the stadium.
-Я сижу {между} братом и сестрой. = I am sitting between my brother and sister.
-Самолёт пролетел {над} нашим домом. = A plane flew over our house.
-Письмо лежало {под} книгой, поэтому я его не видел. = The letter was lying under a book, so I didn't see it.
-Командир стоит {перед} взводом. = The commander is standing in front of the platoon.
-Деревня находится {за} рекой, на другом берегу. = The village is beyond the river, on the other bank.
-Перерыв {между} уроками — десять минут. = The break between lessons is ten minutes.
-Зеркало висит {над} раковиной. = The mirror hangs above the sink.
+Люстра висит {над|above} столом. = The chandelier hangs above the table.
+Тапочки стоят {под|under} кроватью. = The slippers are under the bed.
+Автобус остановился {перед|in front of} школой. = The bus stopped in front of the school.
+Солнце уже {за|behind} горой. = The sun is already behind the mountain.
+Диван стоит {между|between} шкафом и окном. = The sofa stands between the wardrobe and the window.
+Вертолёт летит {над|above} лесом. = A helicopter is flying over the forest.
+Кошка сидит {под|under} машиной. = The cat is sitting under the car.
+Мы встретились {перед|in front of} входом в музей. = We met in front of the entrance to the museum.
+Гараж находится {за|behind} домом, со стороны двора. = The garage is behind the house, on the yard side.
+Граница проходит {между|between} Россией и Китаем. = The border runs between Russia and China.
+Флаг висит {над|above} входом в штаб. = A flag hangs over the entrance to headquarters.
+Лодка стоит {под|under} мостом. = The boat is under the bridge.
+Помойте руки {перед|before} едой. = Wash your hands before eating.
+Дети играют {за|behind} школой, на стадионе. = The children are playing behind the school, at the stadium.
+Я сижу {между|between} братом и сестрой. = I am sitting between my brother and sister.
+Самолёт пролетел {над|above} нашим домом. = A plane flew over our house.
+Письмо лежало {под|under} книгой, поэтому я его не видел. = The letter was lying under a book, so I didn't see it.
+Командир стоит {перед|in front of} взводом. = The commander is standing in front of the platoon.
+Деревня находится {за|beyond} рекой, на другом берегу. = The village is beyond the river, on the other bank.
+Перерыв {между|between} уроками — десять минут. = The break between lessons is ten minutes.
+Зеркало висит {над|above} раковиной. = The mirror hangs above the sink.
 Собака спит {под} столом и ждёт колбасу. = The dog sleeps under the table and waits for sausage.
 
 # kuda.gde | Under the table: there, or to there | Where something is: {за} and {под} + instrumental ({лежит под столом}). Where it is being moved to: {за} and {под} + accusative ({положи под стол}).
 Положи сумку под {стол|стол}. = Put the bag under the table.
 Тапочки стоят под {кроватью|кровать}, как всегда. = The slippers are under the bed, as always.
-Мяч упал под {кровать|кровать}. = The ball rolled under the bed.
+Мяч упал под {кровать|кровать}. = The ball fell under the bed.
 Машина стоит за {домом|дом}, её не видно. = The car is behind the house; you can't see it.
-Он поставил машину за {дом|дом}. = He parked the car behind the house.
+Мяч улетел за {дом|дом}. = The ball flew off behind the house.
 Кот сидит под {диваном|диван} и не выходит. = The cat is sitting under the sofa and won't come out.
 Кот убежал под {диван|диван}. = The cat ran away under the sofa.
 Солнце зашло за {гору|гора}. = The sun went down behind the mountain.
@@ -96,7 +96,7 @@
 Дети уже сидят за {столом|стол}. = The children are already sitting at the table.
 Положи письмо под {книгу|книга}. = Put the letter under the book.
 Письмо лежит под {книгой|книга}. = The letter is under the book.
-Он поставил чемодан за {дверь|дверь}. = He put the suitcase behind the door.
+Кошка убежала за {дверь|дверь}. = The cat ran off behind the door.
 Чемодан стоит за {дверью|дверь}. = The suitcase is standing behind the door.
 Мы поехали за {реку|река}, в соседнюю деревню. = We drove across the river to the next village.
 Наша дача находится за {рекой|река}. = Our dacha is across the river.
@@ -105,11 +105,11 @@
 
 # put | Положить, поставить, повесить | Flat things you {положить} (they will lie). Upright things you {поставить} (they will stand). Things on a wall or a hook you {повесить} (they will hang). | положить, поставить, повесить
 Вазу надо {поставить} на стол. = The vase should be put on the table.
-Книгу надо {положить} на полку. = The book should be put on the shelf.
+Письмо надо {положить} на стол. = The letter should be put on the table.
 Пальто надо {повесить} в шкаф. = The coat should be hung in the wardrobe.
 Куда {положить} ключи? = Where shall I put the keys?
 Картину можно {повесить} над диваном. = The picture can be hung above the sofa.
-Бутылку надо {поставить} в холодильник. = The bottle should be put in the fridge.
+Кресло надо {поставить} в угол. = The armchair should be put in the corner.
 Письмо можно {положить} в сумку. = The letter can be put in the bag.
 Часы надо {повесить} на стену. = The clock should be hung on the wall.
 Стул можно {поставить} у окна. = The chair can be put by the window.
@@ -117,20 +117,20 @@
 Куртку можно {повесить} у двери. = The jacket can be hung by the door.
 Машину надо {поставить} в гараж. = The car should be put in the garage.
 Вилки и ножи надо {положить} на стол. = The forks and knives should be put on the table.
-Куда {поставить} цветы? = Where shall I put the flowers?
+Куда {поставить} этот стул? = Where shall I put this chair?
 Лампу надо {повесить} над столом. = The lamp should be hung above the table.
 Газету можно {положить} на диван. = The newspaper can be put on the sofa.
 Чашки надо {поставить} на полку. = The cups should be put on the shelf.
 Карту можно {повесить} в классе. = The map can be hung in the classroom.
 
-# put.acc | Put it where: accusative | After {положить}, {поставить}, {повесить} the place is a destination, so {в} and {на} take the accusative: {на стол}, {в шкаф}, {на стену}.
+# put.acc | Put it where: accusative | After {положить}, {поставить}, {повесить} the place is usually a destination, and then {в} and {на} take the accusative: {на стол}, {в шкаф}, {на стену}.
 Положи книгу на {стол|стол}. = Put the book on the table.
 Поставь вазу на {окно|окно}. = Put the vase on the window sill.
 Повесь куртку в {шкаф|шкаф}. = Hang the jacket in the wardrobe.
 Положи деньги в {карман|карман}. = Put the money in your pocket.
 Она положила ключи в {сумку|сумка}. = She put the keys in her bag.
-Он поставил книги на {полку|полка}. = He put the books on the shelf.
-Мы повесили картину на {стену|стена}. = We hung the picture on the wall.
+Он поставил книги на {полку|полка|полка, полкой, полкам}. = He put the books on the shelf.
+Мы повесили картину на {стену|стена|стена, стеной, стенам}. = We hung the picture on the wall.
 Поставьте, пожалуйста, чашки на {стол|стол}. = Please put the cups on the table.
 Мама положила пирог на {тарелку|тарелка}. = Mum put the pie on a plate.
 Положите вилку и нож на {салфетку|салфетка}. = Put the fork and knife on the napkin.
@@ -139,37 +139,37 @@
 Я положил письмо в {книгу|книга}. = I put the letter in the book.
 Гости положили подарки на {диван|диван}. = The guests put the presents on the sofa.
 Она поставила торт на {середину|середина} стола. = She put the cake in the middle of the table.
-Повесьте, пожалуйста, одежду в {прихожую|прихожая}. = Please hang your clothes in the hallway.
+Отнесите, пожалуйста, чемоданы в {прихожую|прихожая}. = Please take the suitcases to the hallway.
 
 # came.m | Пришёл, ушёл, вошёл, вышел | {Прийти} to arrive, {уйти} to leave, {войти} to go in, {выйти} to go out. Past masculine: {пришёл}, {ушёл}, {вошёл}, {вышел}. | пришёл, ушёл, вошёл, вышел
-Гость {пришёл} ровно в семь часов. = The guest arrived at exactly seven o'clock.
-Отец {ушёл} на работу в шесть и будет только вечером. = Father left for work at six and will be back only in the evening.
-Командир {вошёл} в класс, и все встали. = The commander came into the classroom, and everyone stood up.
-Он {вышел} из дома и закрыл дверь. = He went out of the house and closed the door.
-Врач уже {ушёл}: приходи'те завтра. = The doctor has already left: come tomorrow.
-Сын {пришёл} из школы и сел обедать. = My son came home from school and sat down to dinner.
-Он {вошёл} в комнату и включил свет. = He came into the room and turned on the light.
-Сосед {вышел} из лифта на пятом этаже. = The neighbour got out of the elevator on the fifth floor.
+Гость {пришёл|arrived} ровно в семь часов. = The guest arrived at exactly seven o'clock.
+Отец {ушёл|left} на работу в шесть и будет только вечером. = Father left for work at six and will be back only in the evening.
+Командир {вошёл|went in} в класс, и все встали. = The commander came into the classroom, and everyone stood up.
+Он {вышел|went out} из дома и закрыл дверь. = He went out of the house and closed the door.
+Врач уже {ушёл|left}: приходи'те завтра. = The doctor has already left: come tomorrow.
+Сын {пришёл|arrived} из школы и сел обедать. = My son came home from school and sat down to dinner.
+Он {вошёл|went in} в комнату и включил свет. = He came into the room and turned on the light.
+Сосед {вышел|went out} из лифта на пятом этаже. = The neighbour got out of the elevator on the fifth floor.
 
 # came.f | Пришла, ушла, вошла, вышла | Past feminine of the same four verbs: {пришла}, {ушла}, {вошла}, {вышла}. | пришла, ушла, вошла, вышла
-Гостья {пришла} с цветами и тортом. = The guest came with flowers and a cake.
-Мама {ушла} в магазин и скоро вернётся. = Mum has gone to the store and will be back soon.
-Учительница {вошла} в класс и сказала: «Здравствуйте!» = The teacher came into the classroom and said: "Hello!"
-Она {вышла} из комнаты и больше не вернулась. = She went out of the room and did not come back.
-Сестра {пришла} к нам в гости в субботу. = My sister came to visit us on Saturday.
-Бабушка {вошла} в кухню и начала готовить. = Grandmother came into the kitchen and began to cook.
-Невеста {вышла} из машины, и все увидели её платье. = The bride got out of the car, and everyone saw her dress.
-Дочь {ушла} на вечеринку и будет поздно. = Our daughter has gone to a party and will be late.
+Гостья {пришла|arrived} с цветами и тортом. = The guest came with flowers and a cake.
+Мама {ушла|left} в магазин и скоро вернётся. = Mum has gone to the store and will be back soon.
+Учительница {вошла|went in} в класс и сказала: «Здравствуйте!» = The teacher came into the classroom and said: "Hello!"
+Она {вышла|went out} из комнаты и больше не вернулась. = She went out of the room and did not come back.
+Сестра {пришла|arrived} к нам в гости в субботу. = My sister came to visit us on Saturday.
+Бабушка {вошла|went in} в кухню и начала готовить. = Grandmother came into the kitchen and began to cook.
+Невеста {вышла|went out} из машины, и все увидели её платье. = The bride got out of the car, and everyone saw her dress.
+Дочь {ушла|left} на вечеринку и будет поздно. = Our daughter has gone to a party and will be late.
 
 # came.pl | Пришли, ушли, вошли, вышли | Past plural of the same four verbs: {пришли}, {ушли}, {вошли}, {вышли}. | пришли, ушли, вошли, вышли
-Гости {пришли} вовремя, и мы сразу сели за стол. = The guests came on time, and we sat down at the table at once.
-Гости {ушли} поздно, после двенадцати. = The guests left late, after twelve.
-Мы {вошли} в зал, когда фильм уже начался. = We came into the hall when the film had already begun.
-Курсанты {вышли} из казармы и пошли на построение. = The cadets came out of the barracks and went to formation.
-Дети {пришли} из школы голодные. = The children came home from school hungry.
-Все уже {ушли} домой, в классе никого нет. = Everyone has already gone home; there is no one in the classroom.
-Мы {вышли} из театра в десять часов. = We came out of the theatre at ten o'clock.
-Они {вошли} в дом и сняли обувь. = They came into the house and took off their shoes.
+Гости {пришли|arrived} вовремя, и мы сразу сели за стол. = The guests came on time, and we sat down at the table at once.
+Гости {ушли|left} поздно, после двенадцати. = The guests left late, after twelve.
+Мы {вошли|went in} в зал, когда фильм уже начался. = We came into the hall when the film had already begun.
+Курсанты {вышли|went out} из казармы и пошли на построение. = The cadets came out of the barracks and went to formation.
+Дети {пришли|arrived} из школы голодные. = The children came home from school hungry.
+Все уже {ушли|left} домой, в классе никого нет. = Everyone has already gone home; there is no one in the classroom.
+Мы {вышли|went out} из театра в десять часов. = We came out of the theatre at ten o'clock.
+Они {вошли|went in} в дом и сняли обувь. = They came into the house and took off their shoes.
 
 # came.conj | Приду, уйду, войду, выйду | Future: {приду}, {придёшь}, {придут}; {уйду}; {войду}; {выйду}. Present: {прихожу}, {приходишь}; {ухожу}; {вхожу}; {выхожу}.
 Я {приду|прийти} к вам в субботу. = I will come to see you on Saturday.
@@ -216,7 +216,7 @@
 Мы {ушли|уходить / уйти}, потому что было уже поздно. = We left because it was already late.
 Ты {придёшь|приходить / прийти} завтра на праздник? = Will you come to the party tomorrow?
 Не {уходи|уходить / уйти}, посиди ещё немного. = Don't go, stay a little longer.
-{Войдите|входить / войти}, пожалуйста, и садитесь. = Come in, please, and sit down.
+{Войдите|входить / войти|Войти, Войдёте, Вошли}, пожалуйста, и садитесь. = Come in, please, and sit down.
 Не {входите|входить / войти}: там идёт экзамен. = Don't go in: an exam is in progress.
 {Приходите|приходить / прийти} к нам в гости в воскресенье! = Come and visit us on Sunday!
 Врач сказал: «{Выйдите|выходить / выйти} из комнаты на минуту». = The doctor said: "Step out of the room for a minute."
@@ -269,7 +269,7 @@
 Он поздравил мать с {праздником|праздник} по телефону. = He wished his mother a happy holiday over the phone.
 Желаю вам хорошего {настроения|настроение}. = I wish you good spirits.
 Я рад познакомиться с вашей {семьёй|семья}. = I am glad to meet your family.
-Мы встретимся с {гостями|гость|гость, гостем, гостей} у входа. = We will meet the guests at the entrance.
+Мы встретимся с {гостями|гость|гость, гостей, гостям} у входа. = We will meet the guests at the entrance.
 
 # recip | Встретить or встретиться | Without {-ся} the verb takes an object: {я встретил брата}. With {-ся} it is mutual, usually with {с} + instrumental: {мы встретились}, {я встретился с братом}.
 Мы {встретились|встретить / встретиться} в кафе в шесть часов. = We met in a café at six o'clock.
@@ -289,7 +289,7 @@
 Мы {познакомимся|познакомить / познакомиться} с новым командиром завтра. = We will meet the new commander tomorrow.
 Я {познакомлю|познакомить / познакомиться} вас с моими родителями. = I will introduce you to my parents.
 
-# names | Russian last names | Names in -ов, -ев, -ин go like nouns, except: masculine instrumental {-ым} ({с Ивановым}); feminine {-ой} in every case but the accusative {-у} ({у Ивановой}, {вижу Иванову}).
+# names | Russian last names | Names in -ов, -ев, -ин go like nouns, except: masculine instrumental {-ым} ({с Ивановым}); feminine {-ой} in the genitive, dative, instrumental and prepositional, {-у} in the accusative ({у Ивановой}, {вижу Иванову}).
 Я говорил с {Ивановым|Иванов|Ивановом, Иванова, Иванову}. = I spoke with Ivanov.
 У {Петрова|Петров|Петров, Петрову, Петровым} есть машина. = Petrov has a car.
 Мы были в гостях у Анны {Смирновой|Смирнова|Смирнова, Смирнову, Смирнове}. = We were visiting Anna Smirnova.
@@ -348,7 +348,7 @@
 Дети вернулись {из гостей} очень поздно. = The children came back from their visit very late.
 В субботу мы были {в гостях} у Ивановых. = On Saturday we were at the Ivanovs'.
 Я люблю ходить {в гости}. = I like visiting people.
-Она пришла {из гостей} с подарками. = She came home from the visit with presents.
+Она вернулась {из гостей} с подарками. = She came back from the visit with presents.
 В воскресенье к нам придут {в гости} друзья. = On Sunday friends are coming to visit us.
 
 # tool | Eat with a spoon: instrumental | The thing you do it with is instrumental, with no preposition: {есть ложкой}, {резать ножом}.

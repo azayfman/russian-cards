@@ -181,7 +181,7 @@
 Город остался без {электроснабжения|электроснабжение}. = The town was left without power.
 Трасса закрыта из-за {гололёда|гололёд}. = The highway is closed because of ice.
 Рейсы отменили из-за {метели|метель}. = Flights were cancelled because of the blizzard.
-Дома разрушены в результате {оползня|оползень}. = The houses were destroyed by a landslide.
+Дома' разрушены в результате {оползня|оползень}. = The houses were destroyed by a landslide.
 В результате {ливня|ливень} вода в реке поднялась. = As a result of the downpour the river rose.
 По предварительным {данным|данные|данные, данных, данными}, пострадали десять человек. = According to preliminary figures, ten people were hurt.
 По {сообщению|сообщение} МЧС, пропавших без вести нет. = According to the emergencies ministry, no one is missing.

@@ -34,7 +34,7 @@ x On Wednesday.
 x The shop does not have it.
 ! «Тоже красивое, но очень дорогое»: she likes it, and the price decides.
 
-[infer] — Сколько стоят эти брюки? — Пятнадцать долларов. — А те? — Те стоят десять, но они очень большие.
+[infer] — Сколько стоят эти брюки? — Пятнадцать долларов. — А те? — Те сто'ят десять, но они очень большие.
 = "How much are these trousers?" "Fifteen dollars." "And those?" "Those cost ten, but they are very big."
 ? What is the drawback of the cheaper trousers?
 + They are too big.

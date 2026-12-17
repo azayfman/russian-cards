@@ -1,7 +1,7 @@
 # asp.past | Did it, or was doing it | The imperfective shows a process, a habit or something repeated: {делал весь вечер}, {всегда готовила}. The perfective shows one finished action with a result: {сделал}, {приготовила}, {встал}.
 Вчера Антон {делал|делать / сделать} домашнюю работу весь вечер. = Yesterday Anton was doing homework all evening.
 Антон уже {сделал|делать / сделать} домашнюю работу и теперь отдыхает. = Anton has already done his homework and is resting now.
-Мама {готовила|готовить / приготовить} обед, а мы смотрели телевизор. = Mum was cooking dinner, and we were watching television.
+Пока мама {готовила|готовить / приготовить} обед, мы смотрели телевизор. = While Mum was cooking dinner, we were watching television.
 Мама {приготовила|готовить / приготовить} обед. Садитесь за стол! = Mum has made dinner. Sit down at the table!
 Раньше он всегда {завтракал|завтракать / позавтракать} дома. = He always used to have breakfast at home.
 Сегодня он быстро {позавтракал|завтракать / позавтракать} и пошёл на работу. = Today he had a quick breakfast and went to work.
@@ -11,11 +11,11 @@
 Мы {поужинали|ужинать / поужинать}, и я сразу пошёл спать. = We had supper, and I went straight to bed.
 Летом дедушка всегда {вставал|вставать / встать} в пять часов. = In summer Grandfather always got up at five o'clock.
 Сегодня он {встал|вставать / встать} в десять: сегодня выходной. = Today he got up at ten: it is a day off.
-Что ты {делал|делать / сделать} вчера вечером? — Читал. = What were you doing yesterday evening? — Reading.
+Что ты {делал~делала|делать / сделать} вчера вечером? — Читал. = What were you doing yesterday evening? — Reading.
 Сестра весь день {готовила|готовить / приготовить} блины. = My sister spent the whole day making pancakes.
 Бабушка уже {приготовила|готовить / приготовить} завтрак. = Grandmother has already made breakfast.
 Он часто {обедал|обедать / пообедать} в этом кафе. = He often had lunch in this café.
-Мы уже {пообедали|обедать / пообедать}, спасибо. = We have already had lunch, thank you.
+Мы уже {пообедали|обедать / пообедать|пообедал, пообедать, пообедаем}, спасибо. = We have already had lunch, thank you.
 В детстве мы {ужинали|ужинать / поужинать} в семь часов. = When we were children we had supper at seven o'clock.
 Дети {поужинали|ужинать / поужинать} и сразу сели смотреть фильм. = The children had supper and at once sat down to watch a film.
 Каждое утро она {вставала|вставать / встать} и делала зарядку. = Every morning she got up and did her exercises.
@@ -23,9 +23,9 @@
 Вчера мы {делали|делать / сделать} упражнения два часа. = Yesterday we did exercises for two hours.
 Наконец мы {сделали|делать / сделать} все упражнения. = At last we have done all the exercises.
 Студенты долго {завтракали|завтракать / позавтракать} и опоздали на урок. = The students took a long time over breakfast and were late for class.
-Ты уже {позавтракал~позавтракала|завтракать / позавтракать}, Саша? = Have you had breakfast yet, Sasha?
+Ты уже {позавтракал~позавтракала|завтракать / позавтракать|позавтракали, позавтракать, позавтракаешь}, Саша? = Have you had breakfast yet, Sasha?
 Отец {готовил|готовить / приготовить} ужин каждую пятницу. = Father cooked supper every Friday.
-Сегодня ужин {приготовил|готовить / приготовить} отец. = Today Father made supper.
+Сегодня ужин {приготовил|готовить / приготовить|приготовила, приготовили, приготовить} отец. = Today Father made supper.
 Обычно они {вставали|вставать / встать} рано, но сегодня встали поздно. = They usually got up early, but today they got up late.
 Обычно дети вставали в семь, но сегодня {встали|вставать / встать} в девять. = The children usually got up at seven, but today they got up at nine.
 
@@ -144,7 +144,7 @@
 В {июле|июль} мы едем на море. = In July we are going to the sea.
 В {августе|август} очень жарко. = It is very hot in August.
 В {октябре|октябрь} я был в Москве. = In October I was in Moscow.
-В {ноябре|ноябрь} рано темно. = In November it gets dark early.
+В {ноябре|ноябрь} рано темнеет. = In November it gets dark early.
 В {декабре|декабрь} у меня день рождения. = My birthday is in December.
 В этом {году|год|год, года, годе} мы изучаем русский язык. = This year we are studying Russian.
 В прошлом {году|год|год, года, годе} я жил в Техасе. = Last year I lived in Texas.
@@ -225,7 +225,7 @@
 Я сплю днём, {потому что} работаю ночью. = I sleep during the day because I work at night.
 Сегодня выходной, {поэтому} мы встали поздно. = Today is a day off, so we got up late.
 Позвони мне, {если} будешь в столице. = Call me if you are in the capital.
-Она не завтракает, {хотя} врач говорит, что это плохо. = She skips breakfast, although the doctor says that is bad.
+Она не завтракает, {хотя} врач говорит, что завтракать надо. = She skips breakfast, although the doctor says one should eat it.
 Дети не слышат нас, {потому что} громко играет музыка. = The children can't hear us because the music is playing loudly.
 Он не ужинал, {поэтому} сейчас хочет есть. = He had no supper, so now he is hungry.
 {Если} не будет физподготовки, мы пойдём в спортзал сами. = If there is no PT, we will go to the gym by ourselves.
@@ -273,17 +273,17 @@
 {Раньше} я жил в деревне, а сейчас живу в столице. = I used to live in a village, and now I live in the capital.
 Раньше он не завтракал, а {теперь} завтракает каждый день. = He used to skip breakfast, but now he has breakfast every day.
 Сначала мы пообедаем, а {потом} пойдём в кино. = First we will have lunch, and then we will go to the cinema.
-Он встал и {сразу} пошёл в спортзал. = He got up and went straight to the gym.
+Он встал и {сразу|-|раньше, теперь, давно} пошёл в спортзал. = He got up and went straight to the gym.
 {Раньше} здесь была школа, а сейчас здесь гостиница. = There used to be a school here, and now there is a hotel.
 Я изучал испанский язык, а {теперь} изучаю русский. = I studied Spanish, and now I am studying Russian.
 Сделай домашнюю работу, а {потом} смотри телевизор. = Do your homework, and then watch television.
-Она услышала новость и {сразу} позвонила маме. = She heard the news and called her mother at once.
+Она услышала новость и {сразу|-|раньше, теперь, давно} позвонила маме. = She heard the news and called her mother at once.
 {Раньше} мы обедали дома, а сейчас обедаем в столовой. = We used to have lunch at home, and now we have it in the mess hall.
 Был студент, а {теперь} — преподаватель. = He was a student, and now he is a teacher.
 Сначала физподготовка, {потом} завтрак. = First PT, then breakfast.
 Я не понял вопрос {сразу}, но потом понял. = I did not understand the question at once, but then I did.
 {Раньше} зима была холодная, а сейчас тёплая. = Winters used to be cold, and now they are mild.
-Мы поужинали и {сразу} пошли спать. = We had supper and went straight to bed.
+Мы поужинали и {сразу|-|раньше, теперь, давно} пошли спать. = We had supper and went straight to bed.
 
 # ves | Весь день, всю неделю | «All, the whole» agrees with its noun; a length of time is accusative: {весь день}, {всю неделю}, {всё утро}, {все выходные}.
 Я работал {весь день|весь день}. = I worked all day.

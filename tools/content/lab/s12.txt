@@ -7,7 +7,7 @@
 Он часто {ездит|ездить / ехать} в Москву. = He often goes to Moscow.
 Мы {едем|ездить / ехать} в торговый центр. Хочешь с нами? = We are going to the shopping centre. Want to come with us?
 Вы часто {ездите|ездить / ехать} на метро? = Do you often take the subway?
-Они {едут|ездить / ехать} в аэропорт на такси. = They are going to the airport by taxi.
+Сейчас они {едут|ездить / ехать} в аэропорт на такси. = They are going to the airport by taxi.
 Мои родители {ездят|ездить / ехать} на рынок каждую субботу. = My parents go to the market every Saturday.
 Ты {ездишь|ездить / ехать} на работу или ходишь пешком? = Do you drive to work or go on foot?
 Вы {едете|ездить / ехать} в центр? Мне тоже туда надо. = Are you going to the centre? I need to go there too.
@@ -101,18 +101,18 @@
 Поезд стоит на {мосту|мост|мосте, моста, мост}. = The train is standing on the bridge.
 
 # neg | Никто, ничего, никогда, нигде, никуда | Negative words always go together with {не} before the verb: {никто не знает}, {ничего не вижу}, {никогда не был}, {нигде не работает}, {никуда не идёт}. | никто, ничего, никогда, нигде, никуда
-Я {никогда} не был в Москве. = I have never been to Moscow.
+Я {никогда|-|никто, никуда, ничего} не был в Москве. = I have never been to Moscow.
 {Никто} не знает, где находится остановка. = No one knows where the stop is.
 Он {ничего} не понимает по-русски. = He understands nothing in Russian.
 Мой брат сейчас {нигде} не работает. = My brother is not working anywhere at the moment.
 В субботу я {никуда} не иду. = On Saturday I am not going anywhere.
-Я {ничего} не хочу. = I don't want anything.
-Она {никогда} не ездит на метро. = She never takes the subway.
+Я {ничего|-|никто, нигде, ничто} не хочу. = I don't want anything.
+Она {никогда|-|никто, ничего, ничто} не ездит на метро. = She never takes the subway.
 {Никто} не хочет идти пешком. = No one wants to walk.
-Мы {нигде} не можем найти парковку. = We can't find parking anywhere.
+Мы {нигде|-|никто, ничего, никуда} не можем найти парковку. = We can't find parking anywhere.
 В воскресенье мы {никуда} не едем. = On Sunday we are not going anywhere.
 Я {ничего} не вижу: здесь темно. = I can't see anything: it is dark here.
-Он {никогда} не говорит о работе. = He never talks about work.
+Он {никогда|-|никто, никуда, ничто} не говорит о работе. = He never talks about work.
 В этом районе {никто} не живёт. = No one lives in this district.
 Эту книгу {нигде} нельзя купить. = This book can't be bought anywhere.
 Вечером они {никуда} не ходят. = In the evening they don't go anywhere.
@@ -122,7 +122,7 @@
 Такого моста нет {нигде}. = There is no such bridge anywhere.
 Летом он {никуда} не ездил. = In summer he did not go anywhere.
 Она {ничего} не купила на рынке. = She bought nothing at the market.
-Мой дедушка {никогда} не летал на самолёте. = My grandfather has never flown in a plane.
+Мой дедушка {никогда|-|никто, ничего, ничто} не летал на самолёте. = My grandfather has never flown in a plane.
 В аэропорту нас {никто} не встретил. = No one met us at the airport.
 Я {нигде} не видел такой красивой церкви. = Nowhere have I seen such a beautiful church.
 Не ходи {никуда}, жди меня здесь. = Don't go anywhere, wait for me here.
@@ -153,7 +153,7 @@
 Я хочу поехать в {Москву|Москва}. = I want to go to Moscow.
 Вы едете в {центр|центр}? = Are you going to the centre?
 Мы идём в {магазин|магазин} за хлебом. = We are going to the store for bread.
-Он едет на {работу|работа} на трамвае. = He goes to work by tram.
+Он едет на {работу|работа} на трамвае. = He is going to work by tram.
 Трамвай идёт в {порт|порт}. = The tram goes to the port.
 
 # gde | Where: в and на + prepositional | Being somewhere takes {в} or {на} + prepositional: {в районе}, {в церкви}, {на рынке}, {на остановке}, {в торговом центре}.
@@ -206,21 +206,21 @@
 Он {рад}, что нашёл парковку. = He is glad that he found a parking place.
 Она {рада}, что едет домой. = She is glad to be going home.
 
-# nalevo | Налево or слева | {Налево}, {направо} answer «where to?»: {идите налево}. {Слева}, {справа} answer «where?»: {магазин слева}. | налево, слева, направо, справа
-Идите прямо, а потом {налево}. = Go straight on, and then left.
-Вокзал находится {слева}, а рынок справа. = The station is on the left and the market on the right.
-На углу поверните {направо}. = Turn right at the corner.
-Вокзал слева, а рынок {справа}. = The station is on the left and the market on the right.
-Посмотрите {налево}: это наш театр. = Look to the left: that is our theatre.
-{Слева} от церкви находится парк. = To the left of the church there is a park.
-Нам надо идти {направо}, к реке. = We need to go right, towards the river.
-{Справа} от моста стоит старая церковь. = To the right of the bridge stands an old church.
-Машина едет {налево}. = The car is turning left.
-Остановка {слева}, около магазина. = The stop is on the left, near the store.
-Автобус поехал {направо}. = The bus went off to the right.
-Парковка находится {справа} от торгового центра. = The car park is to the right of the shopping centre.
-Не туда! Нам {налево}. = Not that way! We go left.
-Аптека {справа}, на углу. = The pharmacy is on the right, on the corner.
+# nalevo | Налево or слева | {Налево}, {направо} answer «where to?»: {идите налево}. {Слева}, {справа} answer «where?»: {магазин слева}. The arrow under the gap shows the side. | налево, слева, направо, справа
+Идите прямо, а потом {налево|←}. = Go straight on, and then left.
+Вокзал находится {слева|←}, а рынок справа. = The station is on the left and the market on the right.
+На углу поверните {направо|→}. = Turn right at the corner.
+Вокзал слева, а рынок {справа|→}. = The station is on the left and the market on the right.
+Посмотрите {налево|←}: это наш театр. = Look to the left: that is our theatre.
+{Слева|←} от церкви находится парк. = To the left of the church there is a park.
+Нам надо идти {направо|→}, к реке. = We need to go right, towards the river.
+{Справа|→} от моста стоит старая церковь. = To the right of the bridge stands an old church.
+Машина едет {налево|←}. = The car is turning left.
+Остановка {слева|←}, около магазина. = The stop is on the left, near the store.
+Автобус поехал {направо|→}. = The bus went off to the right.
+Парковка находится {справа|→} от торгового центра. = The car park is to the right of the shopping centre.
+Не туда! Нам {налево|←}. = Not that way! We go left.
+Аптека {справа|→}, на углу. = The pharmacy is on the right, on the corner.
 
 # vna | В or на | Most buildings and enclosed places take {в}: {в аэропорту}, {в лесу}, {в районе}. Open places, events and some set nouns take {на}: {на вокзале}, {на рынке}, {на остановке}, {на мосту}, {на берегу}, {на улице}. | в, на, у
 Мы встретились {на} вокзале. = We met at the station.

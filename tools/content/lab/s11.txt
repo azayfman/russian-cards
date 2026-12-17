@@ -7,8 +7,8 @@
 Мой брат {ходит|ходить / идти} в бассейн каждую субботу. = My brother goes to the pool every Saturday.
 Мы {идём|ходить / идти} на площадь. Хотите с нами? = We are walking to the square. Want to come with us?
 Вы часто {ходите|ходить / идти} в театр? = Do you often go to the theatre?
-Они {идут|ходить / идти} домой после урока. = They are walking home after the lesson.
-Дети {ходят|ходить / идти} в школу пешком. = The children walk to school.
+Смотри, они уже {идут|ходить / идти} домой после урока. = They are walking home after the lesson.
+Дети каждый день {ходят|ходить / идти} в школу пешком. = The children walk to school every day.
 Ты {ходишь|ходить / идти} в спортзал? — Да, три раза в неделю. = Do you go to the gym? — Yes, three times a week.
 Вы {идёте|ходить / идти} на урок? Он уже начался. = Are you going to class? It has already begun.
 Вчера мы {ходили|ходить / идти} в гости. = Yesterday we went visiting.
@@ -17,7 +17,7 @@
 По субботам они {ходят|ходить / идти} на рынок. = On Saturdays they go to the market.
 Иногда я {хожу|ходить / идти} на работу пешком. = Sometimes I walk to work.
 Она редко {ходит|ходить / идти} в рестораны. = She seldom goes to restaurants.
-Мы {идём|ходить / идти} по площади и разговариваем. = We are walking across the square and talking.
+Сейчас мы {идём|ходить / идти} через площадь и разговариваем. = Right now we are walking across the square and talking.
 Ребёнок уже {ходит|ходить / идти}! = The child is walking already!
 В субботу она {ходила|ходить / идти} к врачу. = On Saturday she went to the doctor's.
 Когда мы {шли|ходить / идти} домой, было уже поздно. = When we were walking home, it was already late.
@@ -89,8 +89,8 @@
 Я думаю {о} школе. = I am thinking about school.
 Что ты знаешь {об} институте? = What do you know about the institute?
 Что ты знаешь {о} гостинице? = What do you know about the hotel?
-Она пишет {об} Америке. = She is writing about America.
-Она пишет {о} России. = She is writing about Russia.
+Она пишет {об|-|о, обо} Америке. = She is writing about America.
+Она пишет {о|-|об, обо} России. = She is writing about Russia.
 Они говорят {об} отце. = They are talking about their father.
 Они говорят {о} маме. = They are talking about Mum.
 Расскажи {об} этом городе. = Tell me about this town.
@@ -103,7 +103,7 @@
 У меня две сестры. {Обе} работают в гостинице. = I have two sisters. Both work at a hotel.
 Мы {оба} изучаем русский язык, — сказал Антон брату. = "We are both studying Russian," Anton said to his brother.
 Они {обе} учительницы. = They are both teachers.
-Вы {оба} правы. = You are both right.
+Антон и Сергей, вы {оба} правы. = Anton and Sergei, you are both right.
 Мои подруги {обе} любят гулять. = My friends both like walking.
 Эти дома {оба} новые. = These houses are both new.
 Эти улицы {обе} идут к площади. = These streets both lead to the square.
@@ -145,20 +145,20 @@
 Мне не {нравятся} такие разговоры. = I don't like such conversations.
 
 # freq | Всегда, часто, иногда, редко, никогда | From always to never: {всегда}, {часто}, {иногда}, {редко}, {никогда не}. | всегда, часто, иногда, редко, никогда
-Я {редко} хожу в кино: раз в год. = I seldom go to the cinema: once a year.
+Я {редко|-|часто, всегда, никогда} хожу в кино: раз в год. = I seldom go to the cinema: once a year.
 Он гуляет {часто}: почти каждый день. = He goes for walks often: almost every day.
 Она {всегда} говорит правду. Каждый раз. = She always tells the truth. Every time.
 Я {никогда} не курю. = I never smoke.
-{Иногда}, раз или два в месяц, мы ходим в театр. = Sometimes, once or twice a month, we go to the theatre.
+{Иногда|-|Всегда, Никогда, Каждый день}, раз или два в месяц, мы ходим в театр. = Sometimes, once or twice a month, we go to the theatre.
 Мой врач {всегда} на работе в восемь часов: он не опаздывает. = My doctor is always at work at eight: he is never late.
 Мы {редко} видим друг друга: он живёт далеко. = We seldom see each other: he lives far away.
 Они {часто} разговаривают по телефону: три раза в день. = They often talk on the phone: three times a day.
 Я {никогда} не был в этой гостинице. = I have never been in this hotel.
 {Иногда} я хожу пешком, а иногда езжу на автобусе. = Sometimes I walk, and sometimes I take the bus.
-Бабушка {всегда} рада гостям. = Grandmother is always glad to have guests.
+Бабушка {всегда|-|никогда, редко, иногда} рада гостям — и утром, и вечером, каждый день. = Grandmother is always glad to have guests: morning and evening, every day.
 Он {никогда} не рассказывает о работе. = He never talks about his work.
-Мы {часто} гуляем на площади: мы живём рядом. = We often walk in the square: we live close by.
-Он {редко} бывает дома: много работает. = He is seldom at home: he works a lot.
+Мы {часто|-|никогда, редко} гуляем на площади: мы живём рядом. = We often walk in the square: we live close by.
+Он {редко|-|всегда, часто, никогда} бывает дома: много работает. = He is seldom at home: he works a lot.
 
 # u.est | У меня есть, у него есть | «To have» is {у} + genitive pronoun + {есть}: {у меня}, {у тебя}, {у него}, {у неё}, {у нас}, {у вас}, {у них}.
 У {меня|я} есть брат. = I have a brother.

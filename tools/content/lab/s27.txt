@@ -14,7 +14,7 @@
 На небе нет {облаков|облако}. = There are no clouds in the sky.
 В посёлке двести {домов|дом}. = There are two hundred houses in the settlement.
 В классе десять {студентов|студент}. = There are ten students in the class.
-В этом лесу много {зверей|зверь}. = There are many wild animals in this forest.
+В этом лесу много {волков|волк}. = There are many wolves in this forest.
 Он получил несколько {ответов|ответ}. = He received several answers.
 До моря сто {километров|километр}. = It is a hundred kilometres to the sea.
 В городе нет {театров|театр}. = There are no theatres in the town.
@@ -104,7 +104,7 @@
 Несколько {домов|дом} сгорело. = Several houses burned down.
 У нас осталось мало {времени|время}. = We have little time left.
 В городе несколько {жертв|жертва}. = There are several casualties in the town.
-Сколько {человек|человек|людей, люди, человека} получило травмы? = How many people were injured?
+Сколько {человек|человек|люди, человека, человеком} получило травмы? = How many people were injured?
 В воздухе много {дыма|дым}. = There is a lot of smoke in the air.
 Большинство {деревьев|дерево} здесь очень старые. = Most of the trees here are very old.
 После наводнения было много {проблем|проблема}. = After the flood there were many problems.
@@ -198,7 +198,7 @@
 Самолёт не полетел {из-за} грозы. = The plane did not take off because of the thunderstorm.
 {Благодаря} другу я нашёл работу. = Thanks to a friend I found a job.
 {Из-за} пожара сгорело двенадцать домов. = Because of the fire twelve houses burned down.
-{Благодаря} дождю пожар перестал. = Thanks to the rain the fire stopped.
+{Благодаря} дождю пожар прекратился. = Thanks to the rain the fire stopped.
 
 # izza.case | Из-за + genitive, благодаря + dative | {Из-за} takes the genitive: {из-за дождя}. {Благодаря} takes the dative: {благодаря помощи}.
 Из-за {дождя|дождь} мы остались дома. = Because of the rain we stayed at home.
@@ -273,16 +273,16 @@
 Дождь то шёл, то {переставал|переставать / перестать}. = The rain kept starting and stopping.
 За лето сын очень {вырос|расти / вырасти}. = Over the summer our son grew a great deal.
 В этом саду раньше {росли|расти / вырасти} яблони. = Apple trees used to grow in this garden.
-Он {пообещал|обещать / пообещать} прийти и пришёл. = He promised to come, and he came.
+Он {пообещал|обещать / пообещать|пообещала, пообещали, пообещать} прийти и пришёл. = He promised to come, and he came.
 Она много раз {обещала|обещать / пообещать}, но не приходила. = She promised many times but never came.
 Преподаватель {объяснил|объяснять / объяснить} правило, и все поняли. = The teacher explained the rule, and everyone understood.
 Он долго {объяснял|объяснять / объяснить}, но я ничего не понял. = He explained for a long time, but I understood nothing.
 Весь день спасатели {искали|искать / найти} людей. = The rescuers searched for people all day.
 Вечером спасатели {нашли|искать / найти} всех. = In the evening the rescuers found everyone.
 Вчера он {получил|получать / получить} травму. = Yesterday he was injured.
-Как только мороз {перестал|переставать / перестать}, мы пошли гулять. = As soon as the frost let up, we went for a walk.
-Здесь {выросло|расти / вырасти} большое дерево. = A big tree has grown up here.
-Он {вырос|расти / вырасти} в маленьком посёлке. = He grew up in a small settlement.
+Как только дождь {перестал|переставать / перестать}, мы пошли гулять. = As soon as the rain stopped, we went for a walk.
+За десять лет здесь {выросло|расти / вырасти} большое дерево. = In ten years a big tree has grown up here.
+Он {вырос|расти / вырасти|выросла, выросли, вырасти} в маленьком посёлке. = He grew up in a small settlement.
 
 # link | Чтобы, так как, пока не | {Чтобы} + infinitive: in order to. {Так как}: since, because. {Пока не}: until. | чтобы, так как, пока не
 Мы пошли в лес, {чтобы} собрать травы. = We went to the forest to gather herbs.

@@ -70,7 +70,7 @@ x Worried about the next downpour.
 x They were left without food.
 ! «Кров» is a roof over one's head. That is why the next clause finds them somewhere to stay.
 
-[main] После каждого наводнения говорят одно и то же: дома нельзя было строить так близко к реке. Потом вода уходит, и на том же месте строят новые.
+[main] После каждого наводнения говорят одно и то же: дома' нельзя было строить так близко к реке. Потом вода уходит, и на том же месте строят новые.
 = After every flood the same thing is said: the houses should not have been built so close to the river. Then the water goes down, and new ones are built on the same spot.
 ? What is the main point?
 + The lesson is admitted every time and ignored every time.

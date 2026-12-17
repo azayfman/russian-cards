@@ -68,7 +68,7 @@
 Нина {изучала|изучать} французский язык. = Nina studied French.
 Раньше этот магазин {продавал|продавать} только обувь. = This store used to sell only footwear.
 Она {покупала|покупать} одежду в этом отделе. = She used to buy clothes in this department.
-Они {покупали|покупать} продукты в субботу. = They bought groceries on Saturdays.
+Они {покупали|покупать} продукты по субботам. = They bought groceries on Saturdays.
 Пальто {было|быть} очень дорогое. = The overcoat was very expensive.
 Юбка {была|быть} слишком большая. = The skirt was too big.
 Костюм {был|быть} серый. = The suit was grey.
@@ -112,7 +112,7 @@
 Покажите {другой размер|другой размер}, пожалуйста. = Show me another size, please.
 Он хочет {голубое пальто|голубое пальто|голубой пальто, голубую пальто, голубые пальто}. = He wants a light blue overcoat.
 
-# color | What colour: agreement | A colour is an adjective and follows the noun: {красный галстук}, {красная юбка}, {красное платье}, {красные туфли}.
+# color | What colour: agreement | A colour is an adjective and agrees with the noun: {красный галстук}, {красная юбка}, {красное платье}, {красные туфли}.
 Какого цвета галстук? — {Синий|синий}. = What colour is the tie? — Blue.
 Какого цвета юбка? — {Красная|красный}. = What colour is the skirt? — Red.
 Какого цвета платье? — {Белое|белый}. = What colour is the dress? — White.

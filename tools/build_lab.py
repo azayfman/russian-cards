@@ -8,9 +8,13 @@ A letter after the number only splits a long file: s18.txt, s18b.txt.
   s<lesson>.txt   sentence drills, one gap per sentence
       # tag | Title | Rule shown after an answer | optional closed set of choices: в, на, из
       Russian with {answer|hint|wrong, wrong, wrong} = English
-    The hint is the dictionary form shown under the gap; leave it out or write - for none. answer~other accepts a
-    second form. Wrong choices may be left out: they then come from the word's own table, from the partner verb when
-    the hint is "impf / pf", or from the section's closed set.
+    The hint is the dictionary form shown under the gap; leave it out or write - for none. Where the choices differ
+    only in meaning (над / под, пришёл / ушёл, налево / направо) the hint carries the meaning instead: an English
+    word or an arrow. answer~other accepts a second form. Wrong choices may be left out: they then come from the
+    word's own table, from the partner verb when the hint is "impf / pf", or from the section's closed set (only
+    when the answer is one of the set). A generated choice that would also be correct Russian in the sentence is
+    dropped: the plural spelt like the genitive singular (читаю книги), the genitive after a negated or partitive
+    verb, the other number of a command when nobody is addressed.
 
   q<lesson>.txt   quick reads, blocks separated by a blank line
       [type] Russian text
@@ -36,6 +40,8 @@ A letter after the number only splits a long file: s18.txt, s18b.txt.
 
 Question types: main detail infer cause purpose tone vocab seq ref num.
 An apostrophe after a vowel sets the stress by hand where the dictionary cannot decide.
+Set LAB_HOMO=<file> to list every stress mark that was chosen between two readings (стои́т / сто́ит, воды́ / во́ды),
+with its sentence, and <file>.pruned for the choices that were dropped.
 """
 import sys, os, io, re, json, hashlib, base64, glob
 sys.stdout.reconfigure(encoding='utf-8')
@@ -86,6 +92,7 @@ LEM['adjectives'].setdefault('один', []).append(ODIN)
 for r in LEM['verbs'].get('быть', []):      # the table gives «есть» six times; the forms a learner needs are the future ones
     for s, x in zip(VSLOT[:6], "бу'ду бу'дешь бу'дет бу'дем бу'дете бу'дут".split()): r[s] = x
 
+RARE_LEMMAS = {'больший', 'меньший', 'полк'}      # «большая» is большой, «полки» are shelves unless the hint says полк
 def entries(lemma, _deep=True):
     """Every table row for a dictionary form: [(kind, {slot: [forms]})]."""
     k = key(acc(lemma)); out = []
@@ -96,16 +103,37 @@ def entries(lemma, _deep=True):
         f = {s: variants(r[s]) for s in VSLOT if r.get(s)}; f['inf'] = [acc(r['accented'] or r['bare']).lower()]; f['_asp'] = r.get('aspect', ''); out.append(('v', f))
     out = [(t, f) for t, f in out if any(v for s, v in f.items() if s != '_asp')]
     if not out and _deep:      # the hint may be written as it reads in a phrase («моя сестра»): go back to the dictionary form
-        for l in sorted(form2lem.get(k, ())): out += entries(l, False)
+        for l in sorted(form2lem.get(k, ()), key=lambda l: (l in RARE_LEMMAS, l)):
+            out += entries(l, False)
+            if out and l not in RARE_LEMMAS and any(x in RARE_LEMMAS for x in form2lem.get(k, ())): break
     return out
-def slots_of(f, word): k = key(word); return [s for s, v in f.items() if s != '_asp' and any(key(x) == k for x in v)]
+def slots_of(f, word):
+    k = key(word); w = bare(word).lower()
+    exact = [s for s, v in f.items() if s != '_asp' and any(bare(x).lower() == w for x in v)]      # «все» is not «всё»
+    return exact or [s for s, v in f.items() if s != '_asp' and any(key(x) == k for x in v)]
 def form_at(f, s, like=None):
     v = f.get(s) or []
     if like: v = [x for x in v if key(x) == key(like)] or v
     return v[0] if v else None
 
 # ---------------------------------------------------------------- stress marks (the same order of trust as build_content.py)
-own = {}
+own = {}; HOMO = []
+# names, participles and other forms the tables do not hold, with the stress set by hand
+EXTRA_STRESS = {key(acc(w)): acc(w) for w in '''а'нна а'нны а'нне а'нну а'нной анто'н анто'на анто'ну анто'ном оле'г оле'га оле'гу оле'гом ива'н ива'на ива'ну ива'ном ни'на ни'ны ни'не ни'ну са'ша са'ши са'ше са'шу серге'й серге'я серге'ю
+мари'я мари'и мари'ю о'ля о'ли о'ле о'лю и'горь и'горя и'горю о'льга о'льги о'льге о'льгу петро'вна петро'вны петро'вне петро'вну ива'новна ива'новны ива'новне ива'новну серге'евна
+петро'вич петро'вича ива'нович ива'новича ильи'ч ми'ша ми'ши ми'ше ми'шу пе'тя пе'ти пе'те пе'тю па'вел ивано'в ивано'ва ивано'ву ивано'вой ивано'вых ири'на ири'ны ка'тя ка'ти ка'те ка'тю ди'ма ди'мы ди'ме
+ма'ша ма'ши ма'ше ма'шу да'ша да'ши ко'ля ко'лю тиму'р ва'ся а'ня а'ни и'ра и'ры андре'й андре'я ви'ктор ви'ктора ви'ктору илья' мэ'ри лу'нин пу'шкин пу'шкина пу'шкину че'хов че'хова соколо'в соколо'ва
+бело'в бело'ва моро'зова кузнецо'ва петро'в петро'ва петро'ву петро'вой смирно'в смирно'ва смирно'вой сиби'рь сиби'ри кита'й кита'я кита'ем кита'е
+нибу'дь ли'бо та'ки посреди' мла'дше ста'рше не'скольких неслуча'йно
+восемна'дцати шестна'дцати семна'дцати пятна'дцати пяти'десяти шести'десяти
+внима'тельнее споко'йнее точне'е
+подозрева'емого подозрева'емых подозрева'емый подозрева'емому заде'ржан заде'ржана заде'ржаны заде'ржанного постро'ен постро'ена постро'ено постро'ены постро'енном напи'сан напи'сана напи'сано напи'саны
+поста'влен поста'влена поста'влены сде'лан сде'лана сде'лано сде'ланы сде'ланные про'дан про'даны заброни'рован заброни'рована поте'рян поте'ряна поте'ряны пропа'вших сда'ны назна'чен назна'чена назна'чено
+на'йден на'йдена на'йдены ку'плен ку'плена ку'плены включено' включены' полу'чен полу'чена полу'чены полу'ченные зака'зан зака'зана зака'заны прове'рен прове'рены объя'влен объя'влена объя'влено
+вы'несен предъя'влено вы'ключен скопи'рованы вы'брано вы'бран определены' укра'шен укра'шена укра'шены разру'шен разру'шена разру'шены закры'т откры'та откры'ты
+получи'в верну'вшись уви'дев чита'я соверша'я возвраща'ясь отвеча'я укра'в вы'йдя соверши'в прочита'в отве'тив призна'в узна'в задержа'в покупа'я верну'в жела'я дозвони'вшись
+звони'вший вы'бравший оста'вивший прорабо'тавшая поддержа'вший разделя'ющий
+физподгото'вки физподгото'вка физподгото'вку коля'сочников часовы'х вселе'нной соуча'стника перегово'рах опла'чивается записа'лся'''.split()}
 def learn(text):
     for tok in re.findall('[а-яёА-ЯЁ' + A + ']+', text or ''):
         if (A in tok or 'ё' in tok.lower()) and nvow(tok) >= 2: own.setdefault(key(tok), set()).add(tok.lower())
@@ -131,38 +159,107 @@ FIXED = {'или': 'и́ли', 'если': 'е́сли', 'очень': 'о́че
          'будет': 'бу́дет', 'будут': 'бу́дут', 'буду': 'бу́ду', 'будем': 'бу́дем', 'будешь': 'бу́дешь', 'будете': 'бу́дете', 'нужно': 'ну́жно', 'надо': 'на́до', 'можно': 'мо́жно', 'нельзя': 'нельзя́', 'больше': 'бо́льше', 'меньше': 'ме́ньше', 'лучше': 'лу́чше', 'хуже': 'ху́же', 'дома': None, 'стоит': None}
 unknown, ambiguous = [], []
 # Where one spelling has two stresses, the word before it usually tells which form it is.
-GEN_BEFORE = set('''нет два две три четыре оба обе полтора полторы у из до после около без для от с со много мало сколько немного несколько больше меньше стакан стакана бутылка бутылку бутылки чашка чашку чашки пачка пачку пачки кусок куска
+GEN_BEFORE = set('''из-за из-под впереди вдоль возле посреди ради внутри позади нет два две три четыре оба обе полтора полторы у из до после около без для от с со много мало сколько немного несколько больше меньше стакан стакана бутылка бутылку бутылки чашка чашку чашки пачка пачку пачки кусок куска
     ложка ложки ложку стакана килограмм килограмма литр литра половина половину половины пол цвет цвета центр центра было будет кроме вместо напротив мимо вокруг против среди ни'''.split())
 PL_BEFORE = set('эти все мои твои наши ваши свои такие какие многие некоторые другие разные'.split())
 PREFER = {'килограммов': 'килогра́ммов', 'пустите': 'пусти́те', 'посмотрите': 'посмотри́те', 'подать': 'пода́ть', 'планирует': 'плани́рует', 'крупы': 'кру́пы', 'выносили': 'выноси́ли', 'спора': 'спо́ра', 'спешит': 'спеши́т', 'мазок': 'мазо́к', 'подняли': 'по́дняли', 'пары': 'па́ры', 'парах': 'па́рах', 'планируют': 'плани́руют', 'чеки': 'че́ки', 'временного': 'вре́менного', 'раздался': 'разда́лся', 'пугал': 'пуга́л', 'ворот': 'воро́т', 'вычитаем': 'вычита́ем', 'селе': 'селе́', 'литров': 'ли́тров', 'свойство': 'сво́йство', 'комплекс': 'ко́мплекс', 'работодатель': 'работода́тель', 'транспорт': 'тра́нспорт', 'хлопок': 'хлопо́к', 'главы': 'главы́', 'мука': 'мука́', 'заводской': 'заводско́й', 'тени': 'те́ни', 'купе': 'купе́', 'душа': 'душа́', 'добро': 'добро́', 'снятая': 'сня́тая', 'снятого': 'сня́того', 'снятом': 'сня́том', 'снято': 'сня́то', 'сняты': 'сня́ты', 'восхитить': 'восхити́ть', 'метод': 'ме́тод', 'принята': 'принята́', 'тигров': 'ти́гров', 'сторож': 'сто́рож', 'транспорта': 'тра́нспорта', 'змея': 'змея́', 'округ': 'о́круг', 'меньшая': 'ме́ньшая', 'назван': 'на́зван', 'названа': 'названа́', 'названо': 'на́звано', 'названы': 'на́званы', 'транспорте': 'тра́нспорте', 'задал': 'за́дал', 'задали': 'за́дали', 'судей': 'суде́й', 'пропали': 'пропа́ли', 'удалось': 'удало́сь', 'взорвалось': 'взорвало́сь', 'вывозить': 'вывози́ть', 'любим': 'лю́бим', 'сорока': 'сорока́', 'начал': 'на́чал', 'продуктов': 'проду́ктов', 'добры': 'добры́', 'парке': 'па́рке', 'утра': 'утра́', 'вечера': 'ве́чера', 'минут': 'мину́т', 'потом': 'пото́м', 'домой': 'домо́й', 'пока': 'пока́', 'мою': 'мою́', 'моей': 'мое́й', 'большой': 'большо́й', 'большая': 'больша́я', 'большие': 'больши́е', 'большое': 'большо́е', 'большую': 'большу́ю', 'большим': 'больши́м', 'больших': 'больши́х',
           'большого': 'большо́го', 'большом': 'большо́м', 'дорогой': 'дорого́й', 'дорогая': 'дорога́я', 'дорогие': 'дороги́е', 'дорогое': 'дорого́е', 'дорогую': 'дорогу́ю', 'дорого': 'до́рого', 'мало': 'ма́ло', 'часов': 'часо́в', 'часы': 'часы́', 'пошли': 'пошли́', 'нашли': 'нашли́', 'пили': 'пи́ли',
-          'знаком': 'знако́м', 'вести': 'вести́', 'жил': 'жил', 'города': None, 'видите': 'ви́дите', 'ходите': 'хо́дите', 'любите': 'лю́бите', 'пишите': 'пиши́те', 'смотрите': 'смо́трите', 'купите': 'ку́пите', 'скажите': 'скажи́те', 'покажите': 'покажи́те', 'уже': 'уже́', 'тоже': 'то́же'}
+          'знаком': 'знако́м', 'вести': 'вести́', 'жил': 'жил', 'города': None, 'видите': 'ви́дите', 'ходите': 'хо́дите', 'любите': 'лю́бите', 'пишите': 'пиши́те', 'смотрите': 'смо́трите', 'купите': 'ку́пите', 'скажите': 'скажи́те', 'покажите': 'покажи́те', 'уже': 'уже́', 'тоже': 'то́же', 'плачу': 'плачу́', 'муку': 'муку́', 'полки': 'по́лки', 'полками': 'по́лками', 'полках': 'по́лках', 'полкам': 'по́лкам', 'стоите': 'стои́те'}
 SOFT = {'полотна': 'полотна́', 'луга': 'лу́га', 'глубины': 'глубины́', 'права': 'права́', 'мастера': 'ма́стера', 'признаются': 'признаю́тся', 'среды': 'среды́', 'долей': 'доле́й', 'века': 'ве́ка', 'руды': 'руды́', 'директора': 'дире́ктора', 'вина': 'вина́', 'борта': 'бо́рта', 'узнают': 'узнаю́т', 'высоты': 'высоты́', 'самой': 'са́мой', 'самого': 'са́мого', 'сведениям': 'све́дениям', 'сведениях': 'све́дениях', 'сердца': 'се́рдца', 'планировать': 'плани́ровать', 'плиты': 'плиты́', 'парка': 'па́рка', 'дороги': 'доро́ги', 'врезаться': 'вре́заться', 'села': 'се́ла', 'село': 'село́', 'полке': 'по́лке', 'угле': 'угле́', 'кольца': 'ко́льца', 'самом': 'са́мом', 'звонок': 'звоно́к', 'парком': 'па́рком', 'другом': 'дру́гом', 'снега': 'сне́га', 'судьи': 'судьи́', 'бороды': 'бороды́', 'глаза': 'глаза́', 'лица': 'ли́ца', 'волос': 'во́лос', 'синее': 'си́нее', 'роста': 'ро́ста', 'начало': 'на́чало', 'метров': 'ме́тров', 'лесе': 'ле́се', 'начала': 'начала́', 'масла': 'ма́сла', 'сахара': 'са́хара', 'яйца': 'я́йца', 'полка': 'по́лка', 'дорога': 'доро́га', 'видно': 'ви́дно', 'километров': 'киломе́тров', 'страны': 'страны́', 'лета': 'ле́та', 'воды': 'воды́', 'города': 'го́рода', 'письма': 'письма́', 'окна': 'окна́', 'слова': 'сло́ва', 'места': 'ме́ста', 'дела': 'де́ла', 'моря': 'мо́ря', 'поля': 'по́ля',
-        'цены': 'цены́', 'реки': 'реки́', 'горы': 'го́ры', 'руки': 'руки́', 'ноги': 'ноги́', 'семьи': 'семьи́', 'сестры': 'сестры́', 'жены': 'жены́', 'войны': 'войны́', 'зимы': 'зимы́', 'весны': 'весны́', 'стены': 'стены́', 'земли': 'земли́', 'игры': 'игры́', 'травы': 'травы́', 'головы': 'головы́',
-        'учителя': 'учи́теля', 'доктора': 'до́ктора', 'поезда': 'по́езда', 'вечера': 'ве́чера', 'берега': 'бе́рега', 'леса': 'ле́са', 'острова': 'о́строва', 'номера': 'но́мера', 'адреса': 'а́дреса', 'дома': 'до́ма', 'цвета': 'цве́та', 'года': 'го́да', 'мира': 'ми́ра'}
+        'цены': 'це́ны', 'реки': 'реки́', 'горы': 'го́ры', 'руки': 'ру́ки', 'ноги': 'но́ги', 'семьи': 'семьи́', 'сестры': 'сестры́', 'жены': 'жены́', 'войны': 'войны́', 'зимы': 'зимы́', 'весны': 'весны́', 'стены': 'сте́ны', 'земли': 'земли́', 'игры': 'игры́', 'травы': 'тра́вы', 'головы': 'головы́',
+        'учителя': 'учи́теля', 'доктора': 'до́ктора', 'поезда': 'по́езда', 'вечера': 'ве́чера', 'берега': 'бе́рега', 'леса': 'ле́са', 'острова': 'о́строва', 'номера': 'но́мера', 'адреса': 'а́дреса', 'дома': 'до́ма', 'цвета': 'цве́та', 'года': 'го́да', 'мира': 'ми́ра', 'письма': 'пи́сьма', 'дела': 'дела́', 'глаза': 'глаза́', 'места': 'места́', 'слова': 'слова́', 'окна': 'о́кна', 'страны': 'стра́ны', 'воды': 'воды́'}
+LOC2 = set('''порту аэропорту берегу саду лесу мосту шкафу полу углу снегу льду носу рту лбу бою краю раю плену тылу строю ряду кругу пруду балу крыму дону быту долгу дыму поту
+    соку ходу цвету шагу боку борту свету посту роду тазу пиру плоту стогу часу глазу лугу мху детсаду аду бреду виду меду мёду'''.split())
+def loc2(tok, prev):      # в порту́, на берегу́, в большом саду́: the second prepositional of these nouns is stressed on the ending
+    p = key(prev or '')
+    if key(tok) in LOC2 and (p in ('в', 'во', 'на') or (len(p) > 3 and p.endswith(('ом', 'ем')))): return bare(tok) + A
+    return None
+INFS = None
+BOLSH = {'большая': 'больша́я', 'большое': 'большо́е', 'большие': 'больши́е', 'большую': 'большу́ю', 'большой': 'большо́й', 'большим': 'больши́м', 'большими': 'больши́ми', 'больших': 'больши́х', 'большому': 'большо́му'}
+MONEY = re.compile(r'(?<![а-яё])(сколько|столько|рубл[а-яё]*|копе[а-яё]*|доллар[а-яё]*|евро|тысяч[а-яё]*|миллион[а-яё]*|дорого|дороже|дёшево|дешево|дешевле|недорого|денег|деньги|бесплатно|процент[а-яё]*|цен[аеуыой][а-яё]*)(?![а-яё])')
+TIMEW = set("""понедельник вторник среду четверг пятницу субботу воскресенье января февраля марта апреля мая июня июля августа сентября октября ноября декабря год года году годы неделю неделе недели
+    месяц месяца месяце утром вечером днём ночью зимой весной летом осенью утра вечера дня ночи час часа часов минут минуты времени раз раза сутки суток""".split())
+LEAD = set("""но а и да же ведь вот ну зато однако причём потом тогда теперь сейчас здесь там тут где когда если бы что пока хотя как уже ещё даже только слева справа рядом сегодня завтра вчера обычно
+    иногда всегда это поэтому тоже также или либо""".split())
+IMPLEAD = set('не ну а и но да лучше обязательно только никогда всегда сначала теперь просто пожалуйста тогда потом ещё больше'.split())
+SUBORD = set('когда если что пока где куда как почему чтобы хотя потому который которые которую'.split())
+MASS = set('воды вина муки зерна масла сахара снега ветчины руды нефти'.split())
+SAM = {'самого': ("са'мого", "самого'"), 'самой': ("са'мой", "само'й"), 'самому': ("са'мому", "самому'"), 'самом': ("са'мом", "само'м")}
+EDGE = set('с со до у от из возле около к ко в во на по под над перед после за'.split())
+def _lems(w): return set(form2lem.get(key(w), ())) | {key(w)}
+def is_adj(w): return bool(w) and any(LEM['adjectives'].get(l) for l in _lems(w))
+def is_verb(w): return bool(w) and any(LEM['verbs'].get(l) for l in _lems(w))
+def is_noun(w): return bool(w) and any(LEM['nouns'].get(l) for l in _lems(w))
+def head_noun(w):      # false for a form that is only dative: «дал брату книги» has two objects, «чемпионом страны» has one
+    ok = False
+    for l in _lems(w):
+        for r in LEM['nouns'].get(l, []):
+            for sl in NSLOT:
+                if any(key(x) == key(w) for x in variants(r.get(sl))) and sl.split('_')[1] != 'dat': ok = True
+    return ok
+def plural_next(w): return bool(w) and ((is_verb(w) and re.search(r'(ут|ют|ат|ят|ли|лись|ются|утся|атся|ятся)$', w)) or re.search(r'(ены|аны|яты|иты|ыты)$', w) or (w.endswith(('ые', 'ие')) and is_adj(w)))
 def by_context(tok, cand, prev, nxt, ctx=''):
-    k = key(tok); p = key(prev or '')
-    if k in ('стоит', 'стоят'):
-        money = re.search(r'сколько|рубл|копе|дорого|дёшево|недорого|доллар|\d|больше|меньше|тысяч|сто|сот', (prev or '') + ' ' + (nxt or ''), re.I)
-        return {'стоит': 'сто́ит' if money else 'стои́т', 'стоят': 'сто́ят' if money else 'стоя́т'}[k]
-    if k == 'году': return 'году́' if p in ('в', 'на') or (prev or '').endswith(('ом', 'ем')) else 'го́ду'
-    if k == 'часа': return 'часа́' if p in ('два', 'три', 'четыре', 'полтора') or re.search(r'[234]$', prev or '') else 'ча́са'
-    if k == 'дома': return 'дома́' if p in PL_BEFORE or (prev or '').endswith(('ые', 'ие')) else 'до́ма'
+    """Choose between two readings of one spelling from the words around it. None: nothing here decides."""
+    global INFS
+    k = key(tok); p = key(prev or ''); comma = ctx.endswith(' ,'); ctx = ctx[:-2] if comma else ctx
+    words = ctx.split(); nw = [w for w in (nxt or '').split() if w != '!']; n1 = nw[0] if nw else ''
+    if INFS is None: INFS = set(LEM['verbs'])
+    if k in ('стоит', 'стоят'):      # сто́ит: it costs, it is worth doing; стои́т: it stands
+        n2 = nw[1:] if n1 in ('ли', 'не') else nw      # стоит ли идти, стоит не отменять
+        worth = bool(n2) and n2[0] in INFS and n2[0] not in ('пять', 'шесть', 'девять', 'десять')
+        money = MONEY.search(ctx + ' ' + ' '.join(nw)) or re.match(r'\d', n1) or n1 in ('меньше', 'больше', 'намного', 'столько', 'гораздо', 'вдвое', 'почти')
+        return acc({'стоит': "сто'ит" if money or worth else "стои'т", 'стоят': "сто'ят" if money or worth else "стоя'т"}[k])
+    if k in BOLSH: return bare(tok).lower()[:1] + 'о' + A + bare(tok).lower()[2:] if re.match(r'(часть|части|частью|половин)', nxt or '') else BOLSH[k]
+    if k == 'среду': return acc("среду'" if re.search('окружающ|природн|городск|языков', ctx) else "сре'ду")
+    v = loc2(tok, prev)
+    if v: return v
+    real_imp = {x for l in form2lem.get(k, ()) for r in LEM['verbs'].get(l, []) for x in variants(r.get('imperative_pl'))}      # стои́те is no command: it only looks like one
+    imp = [x for x in cand if x.endswith((acc("и'те"), acc("и'тесь"))) and x in real_imp]      # ку́пите (you will buy) or купи́те (buy!)
+    others = [x for x in cand if x not in imp]
+    if imp and others and k.endswith(('ите', 'итесь')):
+        ind = next((x for x in others if not x.startswith('вы' + A)), others[0])
+        if p in SUBORD or re.search(r'(^|\s)вы(\s|$)', ctx) or re.match(r'(ли\s+)?вы(\s|$)', nxt or ''): return ind
+        if '!' in (nxt or '') or all(w in IMPLEAD for w in words) or comma or p == 'пожалуйста' or 'пожалуйста' in nw[:3] or re.search('будьте|давайте', ctx): return imp[0]
+    if k == 'году': return acc("году'" if p in ('в', 'на') or (prev or '').endswith(('ом', 'ем')) or any(w in ('в', 'во', 'на') for w in words[-3:]) else "го'ду")
+    if k == 'часа': return acc("часа'" if p in ('два', 'три', 'четыре', 'полтора', 'половиной') or re.search(r'[234]$', prev or '') or re.match(r'(в\s+)?(два|три|четыре|полтора)(\s|$)', ' '.join(nw)) else "ча'са")
+    if k == 'дома': return acc("дома'" if p in PL_BEFORE or ((prev or '').endswith(('ые', 'ие')) and is_adj(p)) else "до'ма")
+    if k == 'полку': return acc("по'лку" if p in ('на', 'эту', 'ту') or re.search('книг|верхн|нижн|шкаф|стен', ctx) else "полку'")      # the shelf or the regiment
+    if k == 'полке': return acc("по'лке" if p == 'на' or re.search('книг|шкаф', ctx) else "полке'")
+    if k == 'полка': return acc("полка'" if (p and not comma and is_noun(p) and not is_verb(p)) or re.search(r'(ого|его)$', p) else "по'лка")
+    if k == 'дорогой': return acc("доро'гой" if p in ('за', 'перед', 'над', 'под', 'с', 'между', 'этой', 'той', 'одной', 'какой', 'всей', 'длинной', 'короткой') else "дорого'й")
+    if k == 'другом': return acc("друго'м" if p in ('в', 'во', 'о', 'об', 'на', 'при') else "дру'гом")
+    if k == 'еду':
+        going = p == 'ехать' or n1 in ('едешь', 'едет') or re.search(r'(^|\s)я(\s|$)', ctx) or n1 in ('в', 'во', 'на', 'к', 'ко', 'из', 'домой', 'туда', 'сюда', 'с', 'со', 'по', 'через')
+        return acc("еду'" if p in ('за', 'на', 'про', 'эту', 'всю', 'свою', 'нашу', 'вашу', 'его', 'её', 'их') or not going else "е'ду")
+    if k == 'начала': return acc("нача'ла" if p in ('с', 'самого', 'до', 'от', 'после', 'без', 'для', 'этого', 'того') else "начала'")
+    if k == 'начало': return acc("на'чало" if n1 in INFS else "нача'ло")
+    if k in SAM: return acc(SAM[k][0] if p in EDGE or is_adj(n1) else SAM[k][1])
     if PREFER.get(k): return PREFER[k]
-    loc = [x for x in cand if x.endswith(('у́', 'ю́'))]      # в саду́, на берегу́
+    loc = [x for x in cand if x.endswith(('у' + A, 'ю' + A))]      # в саду́, на берегу́
     if loc and len(cand) == 2: return loc[0] if p in ('в', 'во', 'на') else next(x for x in cand if x not in loc)
-    imp = [x for x in cand if x.endswith(('и́те', 'и́', 'и́тесь', 'и́сь'))]      # но́сите (you wear) or носи́те (wear!)
-    if imp and len(cand) == 2 and k.endswith(('ите', 'и', 'итесь', 'ись')) and any(key(x) in form2lem and LEM['verbs'].get(l) for x in cand for l in form2lem.get(key(x), ())):
-        ind = next(x for x in cand if x not in imp)
-        if k.endswith(('ите', 'итесь')): return ind if re.search(r'(^|\s)вы(\s|$)', ctx) else imp[0] if '!' in nxt or not ctx.strip() or re.search('пожалуйста|будьте|давайте', ctx + ' ' + nxt) else None      # a sentence that opens with the verb is a command
-    sg, pl = set(), set()
+    sg, pl = set(), set(); anim = True
     for lk in form2lem.get(k, ()):
         for r in LEM['nouns'].get(lk, []):
             sg |= {x for x in variants(r.get('sg_gen')) if key(x) == k}; pl |= {x for s in ('pl_nom', 'pl_acc') for x in variants(r.get(s)) if key(x) == k}
-    genlike = p in GEN_BEFORE or re.search(r'(ого|его|ой|ей)$', p or '') and len(p) > 3
-    if sg and genlike and len(sg - pl) == 1: return next(iter(sg - pl))
-    if pl and len(pl - sg) == 1 and (p in PL_BEFORE or p in ('на', 'в', 'за', 'про', 'через') or re.search(r'(ые|ие)$', p or '') or re.match(r'\S*(ут|ют|ат|ят|ли|лись|ются|утся|атся|ятся)(\s|$)', nxt or '')): return next(iter(pl - sg))
-    exact = {x for x in cand if bare(x) == tok.lower()}      # сестры is not сёстры
+            if any(key(x) == k for x in variants(r.get('pl_acc'))): anim = False
+    same = lambda x: bare(x) == bare(tok).lower()      # сестры is not сёстры
+    S1 = next(iter(sg - pl)) if len(sg - pl) == 1 and same(next(iter(sg - pl))) else None
+    P1 = next(iter(pl - sg)) if len(pl - sg) == 1 and same(next(iter(pl - sg))) else None
+    genlike = p in GEN_BEFORE or (re.search(r'(ого|его|ой|ей)$', p or '') and len(p) > 3)
+    if S1 and genlike: return S1
+    if P1 and (p in PL_BEFORE or (p.endswith(('ые', 'ие')) and is_adj(p))): return P1
+    if S1 and P1 and not is_adj(k):      # the genitive singular or the plural: воды́ / во́ды, руки́ / ру́ки, окна́ / о́кна
+        if not words and not nw and not comma: return SOFT.get(k) or S1      # a form on its own, in a list of forms
+        if p and not comma and is_noun(p) and head_noun(p) and not is_verb(p) and p not in TIMEW and p not in LEAD and 'у' not in words[-3:-1]: return S1      # уровень воды́, центр го́рода
+        if plural_next(n1): return P1      # цены выросли, дома разрушены
+        if p and is_verb(p) and not is_noun(p): return S1 if k in MASS or anim else P1      # мыть ру́ки, выпить воды́, видеть учи́теля
+        if p in ('на', 'в', 'во', 'за', 'про', 'через'): return P1
+        if comma or all(w in LEAD for w in words):      # the word opens its clause
+            if k in MASS: return S1
+            return S1 if re.search(r'(^|\s)(нет|мало|много|хватает|хватит|надо|нужно)(\s|$)|не было|не будет', ' '.join(nw)) else P1
+        return SOFT.get(k) or (S1 if k in MASS else P1)
+    elif P1 and not S1 and (p in ('на', 'в', 'за', 'про', 'через') or plural_next(n1)): return P1
+    exact = {x for x in cand if same(x)}
     if len(exact) == 1: return next(iter(exact))
     return SOFT.get(k)      # the commoner reading, when nothing around the word decides
 def stress(text, where='', before='', quiet=False, after=''):
@@ -174,24 +271,28 @@ def stress(text, where='', before='', quiet=False, after=''):
         if len(tok) <= 4 and (text[max(0, m.start() - 1):m.start()] == '-' or text[m.end():m.end() + 1] == '-') and key(tok) in ('то', 'нибудь', 'либо', 'кое', 'таки', 'по'): return tok
         k = key(tok); fx = FIXED.get(tok.lower())
         if fx: return fx[0].upper() + fx[1:] if tok[0].isupper() else fx
+        raw = (before + ' ' + text[:m.start()]); sent = re.split(r'[.!?…]\s', raw)[-1]
+        pw = re.findall('[а-яёА-ЯЁ' + A + r'\d]+', sent); nw = re.findall('[а-яёА-ЯЁ' + A + r'\d]+', re.split(r'[.!?…]', text[m.end():] + ' ' + after)[0])
+        v = loc2(tok, bare(pw[-1]).lower() if pw else '')
+        if v: HOMO.append((k, v, where, bare(sent[-40:] + tok + text[m.end():m.end() + 30]))); return tok[0] + v[1:]
         cand = own.get(k) or {x for x in FORMS.get(k, ()) if A in x or 'ё' in x}
+        if k.endswith(('ите', 'итесь')) or k in ('полка', 'полки', 'полку', 'полке', 'полками', 'полках'): cand = set(cand) | {x for x in FORMS.get(k, ()) if A in x or 'ё' in x}
         cand = {x for x in cand if len(bare(x)) == len(tok)}
+        if not cand and k in EXTRA_STRESS and len(EXTRA_STRESS[k].replace(A, '')) == len(tok):
+            v = EXTRA_STRESS[k]; return ''.join((c.upper() if tok[i - v[:i].count(A)].isupper() else c) if c != A else A for i, c in enumerate(v))
         if not cand:
             pre = text[:m.start()].rstrip(' «"(—–-\u00a0')
             proper = tok[0].isupper() and pre != '' and pre[-1] not in '.!?:\n'      # a capital in mid-sentence: somebody's name or a place
             if k not in FORMS and not is_name(tok) and not proper and not comparative_like(k) and not course_like(k) and not participle_like(k) and not (k.startswith('не') and k[2:] in FORMS) and not quiet: unknown.append((tok, where))
             return tok
-        if len(cand) > 1 and is_name(tok): return tok
-        if len(cand) > 1 and is_name(tok): return tok
-        if len(cand) > 1 and is_name(tok): return tok
-        if len(cand) > 1 and is_name(tok): return tok
-        if len(cand) > 1 and is_name(tok): return tok
-        if len(cand) > 1 and is_name(tok): return tok
-        if len(cand) > 1 and is_name(tok): return tok
+        one = {x for x in cand if x.count(A) <= 1}; cand = one or cand
+        if len(cand) > 1 and is_name(tok) and (pw or not is_verb(tok)): return tok      # a name in mid-sentence stays unmarked; «Заходите» opening a sentence is a verb
         if len(cand) > 1:
-            pw = re.findall('[а-яёА-ЯЁ' + A + r'\d]+', before + ' ' + text[:m.start()]); nw = re.findall('[а-яёА-ЯЁ' + A + r'\d]+', text[m.end():] + ' ' + after)
-            v = by_context(tok, cand, bare(pw[-1]).lower() if pw else '', bare(' '.join(nw[:3])).lower() + (' !' if '!' in text[m.end():] + after else ''), bare(' '.join(pw[-6:])).lower())
+            tail = re.split(r'[.?…]', text[m.end():] + ' ' + after)[0]
+            pv = bare(pw[-1]).lower() if pw else ''; hy = re.search(r'(из-за|из-под)\s*$', bare(sent).lower()); pv = hy.group(1) if hy else pv
+            v = by_context(tok, cand, pv, bare(' '.join(nw[:3])).lower() + (' !' if '!' in tail else ''), bare(' '.join(pw[-6:])).lower() + (' ,' if raw.rstrip().endswith((',', '—', '–', ':')) else ''))
             if not v or key(v) != k: ambiguous.append((tok, sorted(cand), where)); return tok
+            HOMO.append((k, v, where, bare(sent[-40:] + tok + text[m.end():m.end() + 30])))
             cand = {v}
         v = next(iter(cand)); res = ''; j = 0
         for ch in v:
@@ -314,7 +415,7 @@ def one_word(word, lemma, n, seed):
         s0 = ss[0]; rank = {}; grp = group(s0)
         for s in grp + [s for s in f if s != '_asp']:
             for x in f.get(s, [])[:1]:
-                if key(x) == key(word) or (t == 'p' and s == 'prep' and s0 != 'prep'): continue      # нём, ней, них never stand without a preposition
+                if not x.strip() or key(x) == key(word) or (t == 'p' and s == 'prep' and s0 != 'prep'): continue      # нём, ней, них never stand without a preposition
                 rank[x] = min(rank.get(x, 9), 0 if s in grp and known(s, n) else 1 if s in grp else 2)
         acc_form = [x for s in ss for x in f[s] if key(x) == key(word)]
         res = [x for g in (0, 1, 2) for x in hsort(seed, [x for x in rank if rank[x] == g])]
@@ -331,7 +432,7 @@ def phrase(words, lemmas, n, seed):
             ss = slots_of(f, w)
             if ss: info[i] = (t, f, ss); head = i if t in ('n', 'p') and head is None else head; break
     if head is None or any(x is None for x in info): return None
-    out = []; stressed = None
+    out = []; stressed = None; my_case = None; by_case = {}
     for hs in info[head][2]:
         num, case = (hs.split('_') + [''])[:2] if info[head][0] == 'n' else ('', hs)
         def build(c):
@@ -342,6 +443,7 @@ def phrase(words, lemmas, n, seed):
                 else:
                     mine = [s for s in ss if s.startswith('decl') and s.endswith('_' + case)]
                     if not mine: return None
+                    mine.sort(key=lambda s: (s.split('_')[1] == 'pl') != (num == 'pl'))
                     g = mine[0].split('_')[1]; v = f.get(f'decl_{g}_{c}') or []
                     if c == 'acc' and len(v) > 1:      # an animate object takes the genitive form, anything else the nominative
                         tgt = form_at(info[head][1], f'{num}_acc'); gen = form_at(info[head][1], f'{num}_gen'); gf = form_at(f, f'decl_{g}_gen')
@@ -352,12 +454,12 @@ def phrase(words, lemmas, n, seed):
             return ' '.join(ph)
         me = build(case)
         if not me or key(me) != key(' '.join(words)): continue
-        stressed = me
+        stressed = me; by_case = {c: build(c) for c in CASES}; my_case = case
         for c in sorted(CASES, key=lambda c: (not known(f'{num or "sg"}_{c}', n), hashlib.sha1((seed + c).encode()).hexdigest())):
             x = build(c)
             if x and key(x) != key(me) and key(x) not in [key(o) for o in out]: out.append(x)
         break
-    return (out, stressed) if stressed else None
+    return (out, stressed, my_case, by_case) if stressed else None
 def pair(word, lemmas, n, seed):
     """impf / pf (or идти / ходить): the partner's matching form first, then forms that break agreement."""
     es = [(l, [e for e in entries(l) if e[0] == 'v']) for l in lemmas]; mine = None
@@ -399,6 +501,48 @@ def note_oov(n, text, where):
     if isinstance(n, int):
         for l in outside(text, n): oov.setdefault(n, {}).setdefault(l, []).append(where)
 
+DETS = {'этот', 'тот', 'мой', 'твой', 'свой', 'наш', 'ваш', 'весь', 'один', 'какой', 'такой', 'чей', 'каждый', 'любой', 'другой', 'самый'}
+NUMW = set('''два две три четыре пять шесть семь восемь девять десять одиннадцать двенадцать тринадцать четырнадцать пятнадцать шестнадцать семнадцать восемнадцать девятнадцать двадцать тридцать сорок
+    пятьдесят шестьдесят семьдесят восемьдесят девяносто сто двести триста четыреста пятьсот шестьсот семьсот восемьсот девятьсот тысяча тысячи тысяч миллион миллиона миллионов полтора полторы
+    оба обе много мало немного несколько сколько столько пара двое трое четверо пятеро'''.split())
+PREPS = set('в во на с со к ко у о об обо из за по от до для без под над при про через между перед около возле после вместо кроме среди против мимо вокруг вдоль напротив внутри благодаря согласно ради'.split())
+GENV = re.compile(r'(?<![а-яё])(хват|бою|боя|бои|жду|ждё|жда|избега|достиг|жела|лиш|каса|треб)')
+PARTV = re.compile(r'(?<![а-яё])(хоч|хот[ия]|куп[ия]|купл|выпь|выпи|съе|принес|принёс|дай|дал|нали|полож|попрос|прос[ия]|прош|добав|возьм|взя[лт]|закаж|заказа|нужн|надо)[а-яё]*')
+PART2 = set('чай сахар сыр сок суп мёд мед рис лук чеснок перец снег шоколад виноград табак коньяк квас кефир творог песок кипяток народ шум бензин лимонад горох изюм жир мел воск клей дым лёд лед яд туман'.split())
+ADDR = re.compile(r'(^|[^а-яё])(ты|тебя|тебе|тобой|тво[йяёию]|твоего|твоей|твоим|твоих|вы|вас|вам|вами|ваш[аеиу]?|вашего|вашей|вашим|ваших)([^а-яё]|$)')
+PLVOC = re.compile(r'^(дети|ребята|друзья|девочки|мальчики|товарищи|студенты|господа|коллеги|девушки|солдаты|курсанты|гости)\s*[,!]')
+pruned = []
+def number_cue(pre):      # «эту {книгу}», «новые {слова}», «две {сестры}»: the word before the gap fixes the number
+    ws = re.findall('[а-яё]+', bare(pre).lower())
+    if not ws: return False
+    p = key(ws[-1])
+    return p in NUMW or any(l in DETS or LEM['adjectives'].get(l) for l in set(form2lem.get(p, ())) | {p})
+def prune_twins(wrong, info, pre, post, where):
+    """Drop a generated wrong choice that is also correct Russian in this sentence."""
+    drop = set(); low = bare(pre).lower(); clause = re.split(r'[,.;:!?—–]', low)[-1]
+    neg = re.search(r'(^|\s)не\s+(?!был|была|было|были|будет|будут|только|осталось|оказалось|бывает|существует|хватает|хватило|хватит|стало|нужно|надо)[а-яё]+', clause)
+    ws = re.findall('[а-яё]+(?:-[а-яё]+)?', low); governed = bool(ws) and (ws[-1] in PREPS or ws[-1] in ('из-за', 'из-под') or (len(ws) > 1 and ws[-2] in PREPS))      # the case comes from a preposition
+    if info[0] == 'w':
+        _, t, f, s0, lemma, ans = info
+        if t == 'n' and re.match(r'(sg|pl)_', s0):
+            num, case = s0.split('_'); other = ('pl' if num == 'sg' else 'sg') + '_' + case
+            if case == 'nom' and ws and any(key(x) == key(ans) for x in f.get(num + '_acc', [])): case = 'acc'      # not the first word of the sentence, so most likely an object
+            if not number_cue(pre): drop |= {key(x) for x in f.get(other, [])}      # читаю книги: the genitive singular is spelt like the plural
+            if case in ('acc', 'gen') and neg and not governed and (case == 'acc' or not GENV.search(clause)): drop |= {key(x) for x in f.get(num + '_' + ('gen' if case == 'acc' else 'acc'), [])}      # не читаю газету / газеты
+            if case == 'acc' and not governed and PARTV.search(low): drop |= {key(x) for x in f.get(num + '_gen', [])} | ({key(x) for x in f.get('sg_dat', [])} if key(lemma) in PART2 else set())      # хочу мяса, выпей чаю
+            if s0 == 'sg_gen' and key(lemma) in PART2: drop |= {key(x) for x in f.get('sg_dat', [])}      # чашка чаю
+        if t == 'v' and s0.startswith('imperative'):
+            whole = (low + ' ' + bare(post).lower())
+            if not ADDR.search(whole) and not PLVOC.search(low.strip()): drop |= {key(x) for x in f.get('imperative_pl' if s0 == 'imperative_sg' else 'imperative_sg', [])}      # Читай or Читайте: nothing says who is addressed
+    else:
+        _, case, by_case = info
+        if case == 'nom' and ws and by_case.get('acc') and key(by_case['acc']) == key(by_case.get('nom') or ''): case = 'acc'
+        twin = 'gen' if case == 'acc' else 'acc' if case == 'gen' else None
+        if twin and by_case.get(twin) and not governed and ((neg and (case == 'acc' or not GENV.search(clause))) or (case == 'acc' and PARTV.search(low))): drop.add(key(by_case[twin]))      # купили свежей рыбы, не ем солёной ветчины
+    out = [w for w in wrong if key(w) not in drop]
+    if len(out) != len(wrong): pruned.append((where, [w for w in wrong if key(w) in drop]))
+    return out
+RECHECK = {'среду', 'стоит', 'стоят', 'стоите', 'полка', 'полки', 'полку', 'полке', 'полками', 'полках', 'полкам'} | set(BOLSH)
 def build_sentences(n, files):
     tags = []; items = []; used = set(); cur = None; closed = None
     for path in files:
@@ -425,7 +569,7 @@ def build_sentences(n, files):
             filled = ru[:m.start()] + ans + ru[m.end():]; fk = key(bare(filled))
             if fk in seen_sent: bad(where, 'the same sentence as ' + seen_sent[fk]); continue
             seen_sent[fk] = where; note_oov(n, filled, where)
-            seed = fk; words = ans.split(); st_ans = None; wrong = None; verified = False
+            seed = fk; words = ans.split(); st_ans = None; wrong = None; verified = False; twin_info = None
             hl = [h.strip() for h in re.split(r'\s+/\s+', hint)] if hint else []
             if len(hl) >= 2 and len(words) == 1:
                 r = pair(ans, hl, n, seed)
@@ -435,22 +579,32 @@ def build_sentences(n, files):
                 if len(words) == 1:
                     r = one_word(ans, lem[0], n, seed)
                     if r:
-                        wrong = r[0]; verified = True; sf = {x for x in r[1]}
+                        wrong = r[0]; verified = True; sf = {x for x in r[1]}; twin_info = ('w', r[2], r[3], r[4], lem[0], ans)
                         if len(sf) == 1: st_ans = next(iter(sf))
                 else:
                     r = phrase(words, lem, n, seed)
-                    if r: wrong, st_ans = r; verified = True
+                    if r: wrong, st_ans = r[0], r[1]; verified = True; twin_info = ('p', r[2], r[3])
             if hint and not verified and re.search('[а-яё]', hint): stats['unverified'] += 1; REPORT and print('  unverified', where, ans, '<-', hint)
+            if given is None and wrong and twin_info: wrong = prune_twins(wrong, twin_info, ru[:m.start()], ru[m.end():], where)
             if given is not None: wrong = given; stats['given'] += 1
-            elif closed:      # a long closed set gives each sentence its own three, the same three on every build
+            elif closed and key(bare(ans)) in {key(bare(x)) for x in closed}:      # a long closed set gives each sentence its own three, the same three on every build
                 wrong = [x for x in closed if key(x) != key(ans)]; wrong = hsort(seed, wrong) if len(wrong) > 3 else wrong; stats['given'] += 1
+            elif closed and not wrong: bad(where, 'the answer is not in the closed set of its section and has no choices of its own')
             elif wrong: stats['auto'] += 1
             aks = {key(bare(a)) for a in answers}
             wrong = [w for i, w in enumerate(wrong or []) if key(bare(w)) not in aks and key(bare(w)) not in [key(bare(x)) for x in (wrong or [])[:i]]][:3]
             if not wrong: stats['typed_only'] += 1; REPORT and print('  no choices', where, ans, hint)
+            if len(words) == 1 and key(ans).endswith(('ите', 'итесь')) and len({x for x in FORMS.get(key(ans), ()) if A in x}) > 1: st_ans = None      # купи́те or ку́пите: the sentence decides, not the table
             a_out = ans if A in acc(ans) or "'" in ans else (st_ans or ans)
             pre, post = ru[:m.start()], ru[m.end():]
-            a_out = stress(cap_like(a_out, ans) if st_ans and a_out == st_ans else a_out, where, pre)
+            if len(words) == 1 and A not in acc(ans) and "'" not in ans:
+                lw = re.findall('[а-яёА-ЯЁ' + A + ']+', re.split(r'[.!?…]\s', pre)[-1]); lv = loc2(ans, bare(lw[-1]).lower() if lw else '')
+                if lv: a_out = cap_like(lv, ans)
+            a_out = cap_like(a_out, ans) if st_ans and a_out == st_ans else a_out
+            a_out = re.sub('[а-яёА-ЯЁ' + A + ']+', lambda mm: bare(mm.group(0)) if key(mm.group(0)) in RECHECK else mm.group(0), a_out)      # the table cannot choose these: the sentence does
+            a_out = mono(stress(a_out, where, pre, False, post))
+            if len(words) == 1 and len({x for x in (own.get(key(ans)) or FORMS.get(key(ans), ())) if A in x or 'ё' in x}) > 1: HOMO.append((key(ans), a_out.lower(), where + ' ANSWER', bare(filled)))
+            if any(not w.strip() for w in wrong): bad(where, 'an empty answer choice')
             wrong = [mono(stress(cap_like(w, ans), where, quiet=True)) for w in wrong]      # a wrong choice may be a form that does not exist; a_out = mono(a_out)
             if re.search(r"(^|[\s,«(-])(я|ты)[\s,]", ' ' + bare(ru).lower()) and len(answers) == 1 and verified and len(words) == 1:
                 ee = [f for l in hl for t, f in entries(l) if t == 'v']
@@ -603,6 +757,16 @@ for _f in sorted(_glob.glob(os.path.join(OUT, '*.json'))):
     _n = len(re.findall(r"[а-яё]'[а-яё ,.!?»]", io.open(_f, encoding='utf-8').read(), re.I))
     if _n: problems.append(f'{os.path.basename(_f)}: {_n} stress apostrophe(s) left in the text, in a place the builder does not mark stress (an explanation or an answer choice)')
 for p in problems: print('  PROBLEM', p)
+if os.environ.get('LAB_HOMO'):
+    g = {}
+    for k, v, w, c in HOMO: g.setdefault((k, v.lower()), []).append((w, c))
+    with io.open(os.environ['LAB_HOMO'], 'w', encoding='utf-8', newline='\n') as fh:
+        for (k, v), rows in sorted(g.items(), key=lambda x: (x[0][0], x[0][1])):
+            fh.write(f'## {v}  x{len(rows)}\n')
+            for w, c in rows: fh.write(f'   {w} | {" ".join(c.split())}\n')
+    print('stress decisions between two readings:', len(HOMO), '| choices dropped because they were also correct:', len(pruned))
+    with io.open(os.environ['LAB_HOMO'] + '.pruned', 'w', encoding='utf-8', newline='\n') as fh:
+        for w, d in pruned: fh.write(f'{w} | {", ".join(d)}\n')
 if REPORT:
     seen = set()
     for t, w in unknown:

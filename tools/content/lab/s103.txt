@@ -75,7 +75,7 @@
 Волга — {одна} из самых длинных рек Европы. = The Volga is one of the longest rivers in Europe.
 Берингов пролив — {один} из самых холодных проливов мира. = The Bering Strait is one of the coldest straits in the world.
 Это {одно} из крупнейших месторождений газа. = This is one of the largest gas fields.
-Сахара — {одна} из самых жарких пустынь. = The Sahara is one of the hottest deserts.
+Саха'ра — {одна} из самых жарких пустынь. = The Sahara is one of the hottest deserts.
 Это {один} из самых больших ледников Кавказа. = This is one of the biggest glaciers in the Caucasus.
 Чёрное море — {одно} из самых тёплых морей страны. = The Black Sea is one of the country's warmest seas.
 Нефть — {один} из главных видов сырья. = Oil is one of the main kinds of raw material.
@@ -141,7 +141,7 @@
 Ледник тянется на {тридцать|тридцать} километров. = The glacier stretches for thirty kilometres.
 
 # gp103 | Many seas, many rivers: genitive plural | After {много}, {несколько}, {сколько} and numbers from five up: {морей}, {рек}, {озёр}, {гор}, {островов}, {месторождений}, {пустынь}.
-Россию омывают воды двенадцати {морей|море}. = The waters of twelve seas wash Russia.
+Россию омывают во'ды двенадцати {морей|море}. = The waters of twelve seas wash Russia.
 В стране более двух миллионов {рек|река}. = The country has more than two million rivers.
 В Карелии тысячи {озёр|озеро}. = There are thousands of lakes in Karelia.
 На Кавказе много высоких {гор|гора}. = There are many high mountains in the Caucasus.

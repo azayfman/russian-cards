@@ -281,7 +281,7 @@
 Давайте на уроке {говорить|говорить / сказать} только по-русски. = Let's speak only Russian in class.
 Давай не будем {заказывать|заказывать / заказать} десерт. = Let's not order dessert.
 
-# cmp | Better, worse, more, less | {лучше}, {хуже}, {больше}, {меньше} never change. After {чем} comes the nominative: {эта куртка лучше, чем та}. {Намного} makes the difference bigger.
+# cmp | Better, worse, more, less | {лучше}, {хуже}, {больше}, {меньше} never change. After {чем} the second thing stands in the same case as the first: {эта куртка лучше, чем та}. {Намного} makes the difference bigger.
 Эта куртка {лучше|хороший}, чем та. = This jacket is better than that one.
 Эта сумка {хуже|плохой}, чем моя старая. = This bag is worse than my old one.
 Наш магазин {больше|большой}, чем ваш. = Our store is bigger than yours.

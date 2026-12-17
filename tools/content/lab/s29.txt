@@ -21,7 +21,7 @@
 Дом окружён {деревьями|дерево}. = The house is surrounded by trees.
 Он работает с {документами|документ}. = He works with documents.
 Перед {окнами|окно} растут цветы. = Flowers grow in front of the windows.
-За {дверями|дверь} кто-то разговаривает. = Someone is talking behind the doors.
+За {дверями~дверьми|дверь} кто-то разговаривает. = Someone is talking behind the doors.
 Она пришла с {цветами|цветок}. = She came with flowers.
 Кресла стоят рядом с {диванами|диван}. = The armchairs stand beside the sofas.
 Мы пользуемся коммунальными {услугами|услуга}. = We use the utilities.
@@ -84,7 +84,7 @@
 # near | Возле, напротив, против, среди + genitive | These prepositions take the genitive: {возле дома}, {напротив окна}, {против стены}, {среди друзей}.
 Остановка находится возле {дома|дом}. = The stop is right by the building.
 Диван стоит напротив {окна|окно}. = The sofa stands opposite the window.
-Кровать стоит против {стены|стена}. = The bed stands against the wall.
+Кровать стоит против {стены|стена}. = The bed stands opposite the wall.
 Среди {друзей|друг} я чувствую себя как дома. = Among friends I feel at home.
 Возле {двери|дверь} висит зеркало. = A mirror hangs by the door.
 Напротив {гостиницы|гостиница} построили новый дом. = A new building was put up opposite the hotel.
@@ -103,7 +103,7 @@
 Наш участок расположен возле {реки|река}. = Our plot is located by the river.
 Напротив {кабинета|кабинет} находится спальня. = The bedroom is opposite the study.
 
-# raspol | Расположен, расположена, расположено, расположены | «Is located» agrees with what is located: {дом расположен}, {квартира расположена}, {общежитие расположено}, {дома расположены}. | расположен, расположена, расположено, расположены
+# raspol | Расположен, расположена, расположено, расположены | «Is located» agrees with what is located: {дом расположен}, {квартира расположена}, {общежитие расположено}, {дома' расположены}. | расположен, расположена, расположено, расположены
 Наш дом {расположен} в пригороде. = Our house is located in the suburbs.
 Квартира {расположена} на пятом этаже. = The apartment is located on the fifth floor.
 Общежитие {расположено} на окраине. = The dormitory is located on the outskirts.
@@ -143,9 +143,9 @@
 В {зеркале|зеркало} он увидел себя. = He saw himself in the mirror.
 
 # asp29 | Rented once, or was renting | Perfective for one finished event: {снял}, {сдал}, {принял}, {запретил}, {поверил}, {устроил}. Imperfective for a habit or a process: {снимал}, {сдавал}, {принимал}.
-В прошлом году мы {сняли|снимать / снять} квартиру в центре. = Last year we rented an apartment in the centre.
+Вчера мы наконец {сняли|снимать / снять} квартиру в центре. = Yesterday we finally rented an apartment in the centre.
 Пять лет мы {снимали|снимать / снять} квартиру на окраине. = For five years we rented an apartment on the outskirts.
-Она {сдала|сдавать / сдать} комнату студентке. = She let the room to a student.
+Она {сдала|сдавать / сдать} комнату студентке и сразу получила деньги. = She let the room to a student and got the money at once.
 Раньше они {сдавали|сдавать / сдать} дом туристам каждое лето. = They used to let the house to tourists every summer.
 Он {принял|принимать / принять} душ и пошёл спать. = He took a shower and went to bed.
 По субботам они {принимали|принимать / принять} гостей. = On Saturdays they entertained guests.
@@ -153,7 +153,7 @@
 Родители всегда {запрещали|запрещать / запретить} нам шуметь вечером. = Our parents always forbade us to make noise in the evening.
 Я не сразу {поверил~поверила|верить / поверить}, что это наша квартира. = I did not believe at once that this was our apartment.
 Она всегда {верила|верить / поверить} людям. = She always trusted people.
-В субботу они {устроили|устраивать / устроить} новоселье. = On Saturday they held a housewarming.
+В субботу они {устроили|устраивать / устроить|устроил, устроила, устроить} новоселье. = On Saturday they held a housewarming.
 Каждый год они {устраивали|устраивать / устроить} большой праздник. = Every year they held a big celebration.
 Наконец студент {сдал|сдавать / сдать} экзамен. = At last the student passed the exam.
 Он три раза {сдавал|сдавать / сдать} этот экзамен. = He took this exam three times.
@@ -161,9 +161,9 @@
 Брат {устроился|устраиваться / устроиться} на работу в банк. = My brother got a job at a bank.
 Мы {подписали|подписывать / подписать} договор вчера. = We signed the contract yesterday.
 Они {арендовали|арендовать / арендовать|арендуют, арендовать, арендует} дом на всё лето. = They rented a house for the whole summer.
-{Снимите|снимать / снять} обувь, пожалуйста. = Take off your shoes, please.
+{Снимите|снимать / снять|Снять, Снимете, Сняли} обувь, пожалуйста. = Take off your shoes, please.
 Не {снимайте|снимать / снять} куртку: здесь холодно. = Don't take off your jacket: it is cold in here.
-{Примите|принимать / принять} это лекарство после еды. = Take this medicine after food.
+{Примите|принимать / принять|Принять, Примете, Приняли} это лекарство после еды. = Take this medicine after food.
 Не {верь|верить / поверить} этому объявлению! = Don't believe this advertisement!
 
 # conj29 | Сниму, сдам, приму, верю | {Снять}: {сниму}, {снимешь}. {Сдать} goes like {дать}: {сдам}, {сдашь}, {сдаст}, {сдадим}, {сдадите}, {сдадут}. {Принять}: {приму}, {примешь}. {Верить}: {верю}, {веришь}.
@@ -174,7 +174,7 @@
 Они {снимут|снять} квартиру вместе. = They will rent an apartment together.
 Я {снимаю|снимать} комнату в общежитии. = I rent a room in a dormitory.
 Вы {снимаете|снимать} эту квартиру? = Are you renting this apartment?
-Я {сдам|сдать} экзамен в июне. = I will take the exam in June.
+Я {сдам|сдать} экзамен в июне. = I will pass the exam in June.
 Ты {сдашь|сдать} комнату студенту? = Will you let the room to a student?
 Она {сдаст|сдать} квартиру на год. = She will let the apartment for a year.
 Мы {сдадим|сдать} дом туристам. = We will let the house to tourists.
@@ -230,7 +230,7 @@
 Я верю {брату|брат}. = I believe my brother.
 Мы не верим {хозяину|хозяин} этого дома. = We do not trust the owner of this house.
 Не верь этому {объявлению|объявление}. = Don't believe this advertisement.
-Мы верим {друзьям|друг}. = We trust our friends.
+Мы верим своим {друзьям|друг}. = We trust our friends.
 Он верит {врачу|врач}. = He trusts the doctor.
 Я не верю {рекламе|реклама}. = I don't believe advertising.
 Дети верят {родителям|родители}. = Children trust their parents.

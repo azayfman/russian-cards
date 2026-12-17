@@ -72,7 +72,7 @@
 Родители гордятся {мной|я}. = My parents are proud of me.
 Отец гордится {нами|мы}. = Father is proud of us.
 Сын стал чемпионом, и мы гордимся {им|он}. = Our son became a champion, and we are proud of him.
-Дочь выиграла соревнования, и мать гордится {ей|она}. = The daughter won the competition, and her mother is proud of her.
+Дочь выиграла соревнования, и мать гордится {ей~ею|она}. = The daughter won the competition, and her mother is proud of her.
 Кто идёт на матч с {тобой|ты}? = Who is going to the match with you?
 Брат всегда тренируется со {мной|я}. = My brother always trains with me.
 Тренер хочет поговорить с {вами|вы} после игры. = The coach wants to speak with you after the game.
@@ -155,7 +155,7 @@
 Сегодня я не {могу|мочь / уметь} играть: у меня болит нога. = Today I can't play: my leg hurts.
 Ты {умеешь|мочь / уметь} кататься на коньках? — Да, с детства. = Can you skate? — Yes, since childhood.
 Вы {можете|мочь / уметь} прийти на матч в субботу? = Can you come to the match on Saturday?
-Она не {умеет|мочь / уметь} кататься на лыжах: в её городе не бывает снега. = She can't ski: there is never snow in her town.
+Она не {умеет|мочь / уметь} кататься на лыжах: она никогда не училась. = She doesn't know how to ski: she never learned.
 Мы не {можем|мочь / уметь} тренироваться: стадион закрыт. = We can't train: the stadium is closed.
 Я не {умею|мочь / уметь} играть в шахматы. Научи меня! = I don't know how to play chess. Teach me!
 Он не {может|мочь / уметь} бежать: он очень устал. = He can't run: he is very tired.
@@ -164,7 +164,7 @@
 Ты {можешь|мочь / уметь} дать мне свои лыжи на выходные? = Can you lend me your skis for the weekend?
 Моя бабушка {умеет|мочь / уметь} водить машину, но уже не водит. = My grandmother knows how to drive, but no longer does.
 Тренер сегодня болен и не {может|мочь / уметь} прийти. = The coach is ill today and can't come.
-Вы {умеете|мочь / уметь} играть в настольный теннис? = Do you know how to play table tennis?
+Вы {умеете|мочь / уметь} играть в настольный теннис? — Да, я учился в школе. = Do you know how to play table tennis? — Yes, I learned at school.
 Я {могу|мочь / уметь} помочь тебе завтра после тренировки. = I can help you tomorrow after training.
 Этот мальчик {умеет|мочь / уметь} читать, хотя ему только четыре года. = This boy can read, though he is only four.
 
@@ -239,13 +239,13 @@
 Три года ротой {командовал|командовать / скомандовать} капитан Орлов. = For three years Captain Orlov commanded the company.
 В сорок лет он вдруг {заинтересовался|интересоваться / заинтересоваться} шахматами. = At forty he suddenly took an interest in chess.
 В школе она всегда {интересовалась|интересоваться / заинтересоваться} спортом. = At school she was always interested in sport.
-После школы он {занялся|заниматься / заняться} боксом. = After school he took up boxing.
-В институте она {занималась|заниматься / заняться} плаванием. = At the institute she did swimming.
+После школы он {занялся|заниматься / заняться} боксом и уже через год стал чемпионом. = After school he took up boxing and within a year was a champion.
+В институте она пять лет {занималась|заниматься / заняться} плаванием. = At the institute she did swimming for five years.
 Мы наконец {выиграли|выигрывать / выиграть} турнир! = We finally won the tournament!
-Он долго болел и не {смог|мочь / смочь} поехать на соревнования. = He was ill for a long time and was not able to go to the competition.
+Он долго болел и не {смог|мочь / смочь|смогла, смогли, сможет} поехать на соревнования. = He was ill for a long time and was not able to go to the competition.
 В школе он не {мог|мочь / смочь} бегать так быстро. = At school he couldn't run so fast.
 Она {стала|становиться / стать} тренером в прошлом году. = She became a coach last year.
-Эта игра {заинтересовала|интересовать / заинтересовать} всех болельщиков. = This game caught the interest of all the fans.
+Эта игра {заинтересовала|интересовать / заинтересовать|заинтересовал, заинтересовали, заинтересует} всех болельщиков. = This game caught the interest of all the fans.
 Его всегда {интересовал|интересовать / заинтересовать} только футбол. = Only football ever interested him.
 
 # raz | Раз, раза | After 1: {раз}. After 2, 3, 4: {раза}. After 5 and more, and after {много}, {сколько}: {раз}. | раз, раза, разы

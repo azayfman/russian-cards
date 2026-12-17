@@ -172,7 +172,7 @@
 
 # case38 | Обвинять в чём, приговорить к чему, лишить чего | {Обвинять}, {подозревать} + {в} + prepositional. {Приговорить к} + dative. {Лишить} + genitive. {Обратиться в} + accusative, {к} + dative. {Предъявить обвинение}, {вынести приговор} + dative.
 Его обвиняют в {краже|кража}. = He is accused of theft.
-Директора обвинили в {убийстве|убийство}. = The director was accused of murder.
+Дире'ктора обвинили в {убийстве|убийство}. = The director was accused of murder.
 Её подозревают в {ограблении|ограбление} банка. = She is suspected of robbing a bank.
 Он признался в {преступлении|преступление}. = He confessed to the crime.
 Суд приговорил его к пяти {годам|год|годы, годов, годах} лишения свободы. = The court sentenced him to five years' imprisonment.

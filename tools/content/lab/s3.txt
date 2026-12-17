@@ -1,4 +1,4 @@
-# pl | Nominative plural | After a hard consonant or for {-а}: {-ы} ({студенты}, {школы}). After г, к, х, ж, ч, ш, щ, and for {-й}, {-ь}, {-я}: {-и} ({книги}, {водители}). Neuter {-о} → {-а}, {-е} → {-я} ({окна}, {поля}). A few masculines take stressed {-а / -я} ({дома}, {учителя}).
+# pl | Nominative plural | After a hard consonant or for {-а}: {-ы} ({студенты}, {школы}). After г, к, х, ж, ч, ш, щ, and for {-й}, {-ь}, {-я}: {-и} ({книги}, {водители}). Neuter {-о} → {-а}, {-е} → {-я} ({окна}, {поля'}). A few masculines take stressed {-а / -я} ({дома'}, {учителя'}).
 Это наши {студенты|студент|студенти, студента, студент}. = These are our students.
 Это наши {школы|школа|школи, школа, школу}. = These are our schools.
 Это наши {книги|книга|книгы, книга, книгу}. = These are our books.

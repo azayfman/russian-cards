@@ -66,22 +66,22 @@
 Уже поздно, иди {домой}. = It is late already, go home.
 
 # zdes | Здесь or сюда, там or туда | {Здесь}, {там} say where something is. {Сюда}, {туда} say where it is going. | здесь, сюда, там, туда
-Я живу {здесь}. = I live here.
-Антон, иди {сюда}, пожалуйста! = Anton, come here, please!
-Он работает {там}. = He works there.
-Мы идём {туда}. = We are going there.
-{Здесь} нельзя разговаривать громко. = You may not talk loudly here.
-Посмотрите {сюда}. = Look this way.
-Кто {там}? = Who is there?
-Почему ты идёшь {туда}? = Why are you going there?
-{Здесь} можно задать вопрос? = May one ask a question here?
-Идите {сюда}, пожалуйста. = Come here, please.
-{Там} трудный экзамен. = There is a difficult exam there.
-Не ходи {туда}: там экзамен. = Don't go there: there is an exam on.
-Мы {здесь} в первый раз. = We are here for the first time.
-Мой брат тоже идёт {туда}. = My brother is going there too.
+Я живу {здесь|-|сюда, туда}. = I live here.
+Антон, иди {сюда|-|здесь, там}, пожалуйста! = Anton, come here, please!
+Он работает {там|-|туда, сюда}. = He works there.
+Мы идём {туда|-|там, здесь}. = We are going there.
+{Здесь|-|Сюда, Туда} нельзя разговаривать громко. = You may not talk loudly here.
+Посмотрите {сюда|-|здесь, там}. = Look this way.
+Кто {там|-|туда, сюда}? = Who is there?
+Почему ты идёшь {туда|-|там, здесь}? = Why are you going there?
+{Здесь|-|Сюда, Туда} можно задать вопрос? = May one ask a question here?
+Идите {сюда|-|здесь, там}, пожалуйста. = Come here, please.
+{Там|-|Туда, Сюда} трудный экзамен. = There is a difficult exam there.
+Не ходи {туда|-|там, здесь}: там экзамен. = Don't go there: there is an exam on.
+Мы {здесь|-|сюда, туда} в первый раз. = We are here for the first time.
+Мой брат тоже идёт {туда|-|там, здесь}. = My brother is going there too.
 
-# gde.kuda | Где or куда | {Где} asks about place, {куда} about direction. | где, куда, как
+# gde.kuda | Где or куда | {Где} asks about place, {куда} about direction. | где, куда, кто
 {Где} вы живёте? = Where do you live?
 {Куда} вы идёте? = Where are you going?
 {Где} находится институт? = Where is the institute?
@@ -125,12 +125,12 @@
 На экзамене {нельзя} разговаривать. = You may not talk during the exam.
 {Можно} войти? — Да, входи'те. = May I come in? — Yes, come in.
 В библиотеке {нельзя} говорить громко. = You may not speak loudly in the library.
-На уроке {можно} спрашивать, если ты не понимаешь. = In class you may ask if you don't understand.
+Извините, {можно} спросить? — Да, конечно. = Excuse me, may I ask something? — Yes, of course.
 Здесь {нельзя} ходить: это опасно. = You must not walk here: it is dangerous.
 {Можно} посмотреть вашу книгу? — Конечно. = May I look at your book? — Of course.
 На уроке русского языка {нельзя} говорить по-английски. = In the Russian lesson you may not speak English.
 Сейчас перерыв, {можно} отдыхать. = It is break time now; you may rest.
-В классе {нельзя} есть. = You may not eat in the classroom.
+В классе {нельзя} есть, а в столовой можно. = You may not eat in the classroom, but in the canteen you may.
 {Можно} я отвечу на этот вопрос? = May I answer this question?
 Детям {нельзя} курить. = Children must not smoke.
 Здесь {можно} говорить по-русски: все понимают. = You can speak Russian here: everyone understands.

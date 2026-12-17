@@ -2,7 +2,7 @@
 Сейчас мы {летим|летать / лететь} в Москву. = Right now we are flying to Moscow.
 Мой отец часто {летает|летать / лететь} в командировки. = My father often flies on business.
 Смотри, самолёт {летит|летать / лететь} на север! = Look, the plane is flying north!
-Птицы {летают|летать / лететь} над озером. = Birds are flying about over the lake.
+Птицы целый день {летают|летать / лететь} над озером. = Birds fly about over the lake all day.
 Каждое лето мы {летаем|летать / лететь} на море. = Every summer we fly to the sea.
 Куда ты {летишь|летать / лететь}? — В Сочи, на неделю. = Where are you flying to? — To Sochi, for a week.
 Этот лётчик {летает|летать / лететь} уже двадцать лет. = This pilot has been flying for twenty years.
@@ -38,7 +38,7 @@
 Когда мы {плыли|плавать / плыть} на остров, начался дождь. = While we were sailing to the island, it began to rain.
 Этот моряк {плавал|плавать / плыть} на корабле десять лет. = This sailor served on a ship for ten years.
 Вы {плаваете|плавать / плыть} зимой? — Да, в бассейне. = Do you swim in winter? — Yes, in a pool.
-Посмотри, кто там {плывёт|плавать / плыть}? Это Антон? = Look, who is swimming over there? Is it Anton?
+Посмотри, кто {плывёт|плавать / плыть} к нашей лодке? Это Антон? = Look, who is swimming towards our boat? Is it Anton?
 
 # conj13 | Пью, ем, лечу, плыву, играю | {Пить}: {пью}, {пьёшь}, {пьют}. {Есть} «to eat»: {ем}, {ешь}, {ест}, {едим}, {едите}, {едят}. {Лететь}: {лечу}, {летишь}. {Плыть}: {плыву}, {плывёшь}.
 Утром я {пью|пить} чай. = In the morning I drink tea.
@@ -137,16 +137,16 @@
 # day.part | Утра, дня, вечера, ночи | With clock time: {утра} for the morning, {дня} for the afternoon, {вечера} for the evening, {ночи} for the night. | утра, дня, вечера, ночи
 Я встаю в шесть часов {утра}. = I get up at six in the morning.
 Мы обедаем в час {дня}. = We have lunch at one in the afternoon.
-Фильм начинается в восемь часов {вечера}. = The film begins at eight in the evening.
-Он пришёл домой в два часа {ночи}. = He came home at two in the morning.
-Самолёт летит в три часа {дня}. = The plane leaves at three in the afternoon.
+Вечерний фильм начинается в восемь часов {вечера}. = The evening film begins at eight in the evening.
+Он пришёл домой очень поздно, в два часа {ночи}. = He came home very late, at two in the morning.
+После обеда, в три часа {дня}, мы летим домой. = After lunch, at three in the afternoon, we fly home.
 Занятия начинаются в восемь часов {утра}. = Classes begin at eight in the morning.
 Мы ужинаем в семь часов {вечера}. = We have supper at seven in the evening.
 В три часа {ночи} все спят. = At three in the night everyone is asleep.
 Магазин открывается в девять часов {утра}. = The store opens at nine in the morning.
 Игра была в четыре часа {дня}. = The game was at four in the afternoon.
 В десять часов {вечера} дети уже спят. = At ten in the evening the children are already asleep.
-Поезд будет в час {ночи}. = The train will come at one in the night.
+Поезд будет очень поздно, в час {ночи}. = The train will come very late, at one in the night.
 
 # igrat | Играть в or играть на | A game or a sport: {играть в} + accusative ({в футбол}, {в шахматы}). A musical instrument: {играть на} + prepositional ({на гитаре}). | в, на, с
 Мой брат играет {в} футбол. = My brother plays football.
@@ -198,7 +198,7 @@
 Мы видим {море|море}. = We can see the sea.
 Я вижу {лодку|лодка} на озере. = I can see a boat on the lake.
 Он не ест {рыбу|рыба}. = He does not eat fish.
-Дайте, пожалуйста, {воду|вода}. = Give me the water, please.
+Дайте, пожалуйста, {воду~воды|вода}. = Give me the water, please.
 
 # teplo | Тепло or тёплый | {Тепло}, {холодно}, {жарко} say what it is like: {сегодня тепло}. {Тёплый}, {холодный}, {жаркий} describe a thing and agree with it: {тёплая вода}.
 Сегодня очень {тепло|тёплый|тёплый, тёплая, тёплое}. = It is very warm today.
@@ -238,7 +238,7 @@
 Туристы отдыхают на {теплоходе|теплоход}. = The tourists are relaxing on the ship.
 Он едет на {велосипеде|велосипед}. = He is riding a bicycle.
 В {воде|вода} холодно. = It is cold in the water.
-Мы сидим на {месте|место}. = We are sitting in our seats.
+Мы сидим на своих {местах|место}. = We are sitting in our seats.
 На {острове|остров} нет магазина. = There is no store on the island.
 В {чае|чай} нет сахара. = There is no sugar in the tea.
 Я думаю об {отдыхе|отдых}. = I am thinking about my holiday.

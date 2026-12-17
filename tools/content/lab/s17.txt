@@ -52,7 +52,7 @@
 Я хочу {взять|брать / взять} ещё один кусок пирога. = I want to take one more piece of pie.
 В этом году я хочу много {читать|читать / прочитать} по-русски. = This year I want to read a lot in Russian.
 Вам нужно каждый день {переводить|переводить / перевести} одну страницу. = You need to translate one page every day.
-Можно {заплатить|платить / заплатить} банковской картой? = May I pay by bank card?
+Можно {заплатить|платить / заплатить|заплатит, заплатил, заплачу} банковской картой? = May I pay by bank card?
 Я хочу {показать|показывать / показать} вам наш город. = I want to show you our town.
 
 # imp.do | Please do it: perfective command | A request to do one thing, once, is perfective: {скажите}, {купи}, {заплати}, {переведи}, {расскажи}.
@@ -64,16 +64,16 @@
 {Закажи|заказывать / заказать} пиццу на ужин. = Order a pizza for supper.
 {Покажите|показывать / показать}, пожалуйста, этот торт. = Show me this cake, please.
 {Сделай|делать / сделать} чай, пожалуйста. = Make some tea, please.
-{Приготовь|готовить / приготовить} ужин сегодня ты. = You make supper today.
+{Приготовь|готовить / приготовить|Приготовить, Приготовишь, Приготовил} ужин сегодня ты. = You make supper today.
 {Напиши|писать / написать} список продуктов. = Write a shopping list.
-{Прочитайте|читать / прочитать} это предложение ещё раз. = Read this sentence once more.
+{Прочитайте|читать / прочитать|Прочитать, Прочитаете, Прочитали} это предложение ещё раз. = Read this sentence once more.
 {Позвони|звонить / позвонить} мне вечером. = Call me this evening.
 {Открой|открывать / открыть} окно: здесь жарко. = Open the window: it is hot in here.
 {Закройте|закрывать / закрыть} дверь, пожалуйста. = Close the door, please.
-{Посмотри|смотреть / посмотреть}, сколько стоит этот сыр. = Look how much this cheese costs.
+{Посмотри|смотреть / посмотреть|Посмотреть, Посмотришь, Посмотрел}, сколько стоит этот сыр. = Look how much this cheese costs.
 {Спроси|спрашивать / спросить} официанта, есть ли у них рыба. = Ask the waiter whether they have fish.
 {Ответьте|отвечать / ответить} на вопрос, пожалуйста. = Answer the question, please.
-{Возьми|брать / взять} ещё кусок пирога. = Take another piece of pie.
+{Возьми|брать / взять|Взять, Возьмёшь, Взял} ещё кусок пирога. = Take another piece of pie.
 {Выпей|пить / выпить} стакан воды. = Drink a glass of water.
 {Съешь|есть / съесть} бутерброд перед уроком. = Eat a sandwich before class.
 {Уберите|убирать / убрать} со стола, пожалуйста. = Clear the table, please.
@@ -179,7 +179,7 @@
 Спасибо за {ужин|ужин}! = Thank you for supper!
 Благодарю вас за {подарок|подарок}. = Thank you for the present.
 
-# conj.pf | Perfective future: скажу, куплю, заплачу | A perfective verb has no present. With present endings it means the future: {скажу}, {закажешь}, {переведёт}, {заплатим}, {купите}, {расскажут}.
+# conj.pf | Perfective future: скажу, куплю, заплачу | A perfective verb has no present. With present endings it means the future: {скажу}, {закажешь}, {переведёт}, {заплатим}, {ку'пите}, {расскажут}.
 Я {скажу|сказать} вам завтра. = I will tell you tomorrow.
 Что ты {скажешь|сказать} маме? = What will you tell Mum?
 Он {скажет|сказать}, сколько с нас. = He will say how much we owe.
@@ -275,7 +275,7 @@
 Мороженое стоило тогда двадцать две {копейки|копейка|копейка, копеек, копейку}. = Ice cream cost twenty-two kopecks then.
 Бутылка воды стоит шестьдесят {рублей|рубль|рубль, рубля, рубли}. = A bottle of water costs sixty rubles.
 
-# adj.gender | The adjective follows the noun | Masculine {-ый / -ий / -ой}, feminine {-ая / -яя}, neuter {-ое / -ее}, plural {-ые / -ие}: {свежий хлеб}, {свежая рыба}, {свежее молоко}, {свежие овощи}.
+# adj.gender | The adjective agrees with the noun | Masculine {-ый / -ий / -ой}, feminine {-ая / -яя}, neuter {-ое / -ее}, plural {-ые / -ие}: {свежий хлеб}, {свежая рыба}, {свежее молоко}, {свежие овощи}.
 Это очень {вкусная|вкусный|вкусный, вкусное, вкусные} рыба. = This is very tasty fish.
 Какой {вкусный|вкусный|вкусная, вкусное, вкусные} пирог! = What a tasty pie!
 У вас есть {свежее|свежий|свежий, свежая, свежие} молоко? = Do you have fresh milk?

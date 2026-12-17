@@ -3,13 +3,13 @@
 Грузовик {везёт} продовольствие на склад. = The truck is taking provisions to the depot.
 Мать {ведёт} ребёнка в школу за руку. = The mother is taking her child to school by the hand.
 Медсестра {несёт} медикаменты в руках. = The nurse is carrying medical supplies in her hands.
-Сержант {ведёт} взвод на полигон. = The sergeant is leading the platoon to the training ground.
+Сержант пешком {ведёт} взвод на полигон. = The sergeant is leading the platoon to the training ground.
 Поезд {везёт} технику на юг. = The train is carrying equipment south.
 Разведчик {несёт} раненого товарища на спине. = The scout is carrying a wounded comrade on his back.
 Автобус {везёт} солдат в часть. = The bus is taking the soldiers to their unit.
-Командир {ведёт} пленного в штаб. = The commander is taking the prisoner to headquarters.
+Командир пешком {ведёт} пленного в штаб. = The commander is taking the prisoner to headquarters on foot.
 Корабль {везёт} боеприпасы. = The ship is carrying ammunition.
-Курсант {несёт} приказ командиру. = The cadet is carrying the order to the commander.
+Курсант в руке {несёт} приказ командиру. = The cadet is carrying the order to the commander in his hand.
 Вертолёт {везёт} раненых в госпиталь. = The helicopter is taking the wounded to hospital.
 Проводник {ведёт} группу через лес. = The guide is leading the group through the forest.
 Солдат {несёт} снаряд к орудию. = The soldier is carrying a shell to the gun.
@@ -17,13 +17,13 @@
 Офицер {ведёт} разведчиков в тыл противника. = The officer is leading the scouts behind enemy lines.
 
 # carry.pl | Несут, ведут or везут | The same three verbs for several: {несут} in their hands, {ведут} on foot, {везут} by vehicle. | несут, ведут, везут
-Солдаты {несут} боеприпасы на позицию. = The soldiers are carrying ammunition to the position.
+Солдаты на плечах {несут} боеприпасы на позицию. = The soldiers are carrying ammunition to the position on their shoulders.
 Грузовики {везут} снаряды на склад. = The trucks are taking shells to the depot.
 Сержанты {ведут} солдат на построение. = The sergeants are leading the soldiers to formation.
 Санитары {несут} раненого на носилках. = The orderlies are carrying a wounded man on a stretcher.
 Поезда {везут} войска к границе. = The trains are carrying troops to the border.
-Разведчики {ведут} пленных через лес. = The scouts are leading the prisoners through the forest.
-Матросы {несут} ящики на корабль. = The seamen are carrying crates onto the ship.
+Разведчики пешком {ведут} пленных через лес. = The scouts are leading the prisoners through the forest on foot.
+Матросы на руках {несут} ящики на корабль. = The seamen are carrying crates onto the ship by hand.
 Вертолёты {везут} медикаменты в горы. = The helicopters are taking medical supplies into the mountains.
 Офицеры {ведут} свои роты в наступление. = The officers are leading their companies into the attack.
 Курсанты {несут} флаг полка. = The cadets are carrying the regiment's flag.
@@ -50,7 +50,7 @@
 Я {несу|носить / нести} приказ в штаб, не мешайте. = I am taking an order to headquarters; don't get in my way.
 Солдаты {носят|носить / нести} форму. = Soldiers wear uniform.
 Мы {везём|возить / везти} медикаменты в госпиталь, пропустите нас! = We are taking medical supplies to the hospital; let us through!
-Этот корабль {возит|возить / везти} технику через океан. = This ship carries equipment across the ocean.
+Этот корабль каждый месяц {возит|возить / везти} технику через океан. = Every month this ship carries equipment across the ocean.
 
 # carry.past | Нёс, вёл, вёз | The past is irregular: {нёс}, {несла}, {несли}; {вёл}, {вела}, {вели}; {вёз}, {везла}, {везли}.
 Солдат {нёс|нести} тяжёлый ящик. = The soldier was carrying a heavy crate.
@@ -158,9 +158,9 @@
 Артиллерия {уничтожила|уничтожать / уничтожить} склад. = The artillery destroyed the depot.
 Наши войска {заняли|занимать / занять} город. = Our troops took the town.
 Солдат {попал|попадать / попасть} в плен. = The soldier was taken prisoner.
-Мы никогда не {сдадимся|сдаваться / сдаться}! = We will never surrender!
+Мы никогда не {сдадимся|сдаваться / сдаться|сдамся, сдадутся, сдаться}! = We will never surrender!
 Не {теряйте|терять / потерять} времени! = Don't waste time!
-{Выполните|выполнять / выполнить} приказ, лейтенант! = Carry out the order, Lieutenant!
+{Выполните~Выполняйте|выполнять / выполнить} приказ, лейтенант! = Carry out the order, Lieutenant!
 Не {сдавайтесь|сдаваться / сдаться}, помощь идёт! = Don't give up, help is coming!
 Противник {перешёл|переходить / перейти} в наступление на рассвете. = The enemy went on the offensive at dawn.
 Он {упал|падать / упасть} и больше не встал. = He fell and did not get up again.
@@ -200,7 +200,7 @@
 Они воевали с {врагом|враг} четыре года. = They fought the enemy for four years.
 Он воевал против {противника|противник} на юге. = He fought against the enemy in the south.
 Генерал приказал {полку|полк} занять оборону. = The general ordered the regiment to take up a defensive position.
-Командир приказал {солдатам|солдат} открыть огонь. = The commander ordered the soldiers to open fire.
+Командир приказал всем {солдатам|солдат} открыть огонь. = The commander ordered all the soldiers to open fire.
 Он поставил задачу перед {ротой|рота}. = He set the company its task.
 Полк перешёл в {наступление|наступление}. = The regiment went on the offensive.
 Они взяли в плен {офицера|офицер}. = They captured an officer.
