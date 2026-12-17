@@ -1,7 +1,7 @@
 // Start-up and every tap handler.
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, DAYMS, dstart, plain } from './util.js';
 import { ST, S, META, DEF, save, flush, setS, logDay, resetSettings, resetMeta, restoreIfEmpty, readLog, clearLog, importLog } from './store.js';
-import { D, CARDS, byL, loadData, deckCards, LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom } from './data.js';
+import { D, CARDS, byL, loadData, deckCards, LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom } from './data.js';
 import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue, weakFirst, lessonQueue } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, ambience, noRuVoice } from './audio.js';
 import { useFreezes, streak, celebQ, checkAch } from './game.js';
@@ -40,20 +40,33 @@ async function doExport(text, filename, title) {
 }
 async function importData(txt, replace) {
   let j; try { j = JSON.parse(txt); } catch (e) { toast('That is not a valid backup', '', 'info'); sfx('err'); return; }
-  if (!j || !j.cards || (j.v !== 3 && j.v !== 2)) { toast('That is not a backup from this app', '', 'info'); sfx('err'); return; }
-  if (replace) ST.cards = {}; let n = 0;
-  for (const id in j.cards) { const r = j.cards[id], l = ST.cards[id]; if (!l || (r.m || 0) > (l.m || 0)) { ST.cards[id] = r; n++; } }
-  const m = j.meta || {};
-  if (replace && j.set) { for (const k in S) delete S[k]; Object.assign(S, JSON.parse(JSON.stringify(DEF)), j.set); S.types = Object.assign({}, DEF.types, j.set.types); }
-  META.xp = Math.max(replace ? 0 : META.xp || 0, m.xp || 0); for (const k in m.ach || {}) META.ach[k] = Math.min(META.ach[k] || 9e15, m.ach[k]);
-  for (const k in m.log || {}) { const a = META.log[k], b = m.log[k]; if (!a || (b.n || 0) > (a.n || 0)) META.log[k] = b; }
-  for (const k in m.best || {}) { const a = META.best[k], b = m.best[k]; META.best[k] = a == null ? b : /^m\d/.test(k) ? Math.min(a, b) : Math.max(a, b); }
-  for (const k in m.tot || {}) { const a = META.tot[k], b = m.tot[k]; if (typeof b === 'number') META.tot[k] = Math.max(a || 0, b); else if (b && typeof b === 'object') META.tot[k] = Object.assign({}, b, a); else if (b && !a) META.tot[k] = b; }
-  Object.assign(META.frozen, m.frozen || {}); Object.assign(META.lessonTests, m.lessonTests || {}); META.freezes = Math.max(META.freezes || 0, m.freezes || 0);
+  const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  if (!obj(j) || !obj(j.cards) || (j.v !== 3 && j.v !== 2)) { toast('That is not a backup from this app', '', 'info'); sfx('err'); return; }
+  if (replace) {                                    // "Replace all" means exactly that: this device ends up holding the backup and nothing else
+    ST.cards = {}; for (const u of ST.custom) removeCustom(u.id); ST.custom.length = 0; ST.decks.length = 0; ST.del = [];
+    resetMeta(); if (obj(j.meta)) Object.assign(META, JSON.parse(JSON.stringify(j.meta))); await clearLog();
+  }
+  let n = 0;
+  for (const id in j.cards) { const r = j.cards[id], l = ST.cards[id]; if (!obj(r) || typeof r.s !== 'number') continue; if (!l || (r.m || 0) > (l.m || 0)) { ST.cards[id] = r; n++; } }
+  const m = obj(j.meta) ? j.meta : {};
+  if (replace && obj(j.set)) {
+    const set = {}; for (const k in j.set) { const v = j.set[k], d = DEF[k]; if (k in DEF && d != null && (typeof v !== typeof d || Array.isArray(v) !== Array.isArray(d))) continue; set[k] = v; }   // a setting of the wrong kind is left at its default
+    for (const k in S) delete S[k]; Object.assign(S, JSON.parse(JSON.stringify(DEF)), set); S.types = Object.assign({}, DEF.types, obj(set.types) ? set.types : null);
+    if (!Array.isArray(S.lessons)) S.lessons = DEF.lessons.slice(); S.lessons = S.lessons.filter(x => typeof x === 'number');
+    if (!THEMES.some(t => t.id === S.theme)) S.theme = DEF.theme;
+  }
+  for (const k of ['ach', 'log', 'best', 'tot', 'quests', 'frozen', 'seenTips', 'lessonTests']) if (!obj(META[k])) META[k] = {};      // a damaged backup must not leave these broken
+  if (typeof META.xp !== 'number' || !(META.xp >= 0)) META.xp = 0; if (typeof META.freezes !== 'number') META.freezes = 0;
+  for (const k in META.log) if (!obj(META.log[k])) delete META.log[k];
+  META.xp = Math.max(META.xp, +m.xp || 0); for (const k in obj(m.ach) ? m.ach : {}) if (typeof m.ach[k] === 'number') META.ach[k] = Math.min(META.ach[k] || 9e15, m.ach[k]);
+  for (const k in obj(m.log) ? m.log : {}) { const a = META.log[k], b = m.log[k]; if (obj(b) && (!a || (b.n || 0) > (a.n || 0))) META.log[k] = b; }
+  for (const k in obj(m.best) ? m.best : {}) { const a = META.best[k], b = m.best[k]; META.best[k] = a == null ? b : /^m\d/.test(k) ? Math.min(a, b) : Math.max(a, b); }
+  for (const k in obj(m.tot) ? m.tot : {}) { const a = META.tot[k], b = m.tot[k]; if (typeof b === 'number') META.tot[k] = Math.max(a || 0, b); else if (b && typeof b === 'object') META.tot[k] = Object.assign({}, b, a); else if (b && !a) META.tot[k] = b; }
+  Object.assign(META.frozen, obj(m.frozen) ? m.frozen : {}); Object.assign(META.lessonTests, obj(m.lessonTests) ? m.lessonTests : {}); META.freezes = Math.max(META.freezes || 0, +m.freezes || 0);
   const have = new Set(ST.custom.map(u => u.id)), del = new Set([...(ST.del || []), ...(j.del || [])]); ST.del = [...del];
-  for (const d of j.decks || []) if (!ST.decks.some(x => x.id === d.id)) ST.decks.push(d);
-  for (const u of j.custom || []) if (!have.has(u.id) && !del.has(u.id)) { ST.custom.push(u); if (D && !CARDS[u.id]) addCustom(u); }
-  if (j.revlog) await importLog(j.revlog);
+  for (const d of Array.isArray(j.decks) ? j.decks : []) if (obj(d) && typeof d.id === 'number' && typeof d.name === 'string' && !ST.decks.some(x => x.id === d.id)) ST.decks.push(d);
+  for (const u of Array.isArray(j.custom) ? j.custom : []) if (obj(u) && typeof u.id === 'string' && typeof u.ru === 'string' && typeof u.en === 'string' && !have.has(u.id) && !del.has(u.id)) { ST.custom.push(u); if (D && !CARDS[u.id]) addCustom(u); }
+  if (Array.isArray(j.revlog)) await importLog(j.revlog);
   save('both'); flush(); applyTheme(true); applySettings(); closeSheet(); refreshView(); toast('Backup imported', n + ' card records', 'check'); sfx('done');
 }
 function reminderFile() {

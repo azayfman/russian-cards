@@ -108,7 +108,7 @@ export async function readLog(days) {
 }
 export function popLog(id) { const k = dkey(); const b = logBuf[k]; if (b && b.length && b[b.length - 1][1] === id) { b.pop(); return; } const l = logLoaded[k]; if (l && l.length && l[l.length - 1][1] === id) { l.pop(); idbSet('log:' + k, l); } }
 export async function clearLog() { for (const k of await idbKeys('log:')) await idbDel(k); logLoaded = {}; for (const k in logBuf) delete logBuf[k]; }
-export async function importLog(rows) { const by = {}; for (const r of rows || []) (by[dkey(r[0])] ??= []).push(r); for (const k in by) { const cur = (await idbGet('log:' + k)) || []; const seen = new Set(cur.map(r => r[0] + '|' + r[1])); const all = cur.concat(by[k].filter(r => !seen.has(r[0] + '|' + r[1]))).sort((a, b) => a[0] - b[0]); logLoaded[k] = all; await idbSet('log:' + k, all); } }
+export async function importLog(rows) { const by = {}; for (const r of rows || []) if (Array.isArray(r) && typeof r[0] === 'number') (by[dkey(r[0])] ??= []).push(r); for (const k in by) { const cur = (await idbGet('log:' + k)) || []; const seen = new Set(cur.map(r => r[0] + '|' + r[1])); const all = cur.concat(by[k].filter(r => !seen.has(r[0] + '|' + r[1]))).sort((a, b) => a[0] - b[0]); logLoaded[k] = all; await idbSet('log:' + k, all); } }
 
 export function resetSettings(keep) { const k = {}; for (const x of keep || []) k[x] = S[x]; for (const x in S) delete S[x]; Object.assign(S, clone(DEF), k); save(); }
 export function resetMeta() { const m = META0(); for (const k in META) delete META[k]; Object.assign(META, m); save(); }
