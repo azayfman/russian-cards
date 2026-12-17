@@ -63,6 +63,20 @@
 Это мама. Это {её} окно. = This is Mum. This is her window.
 Это инженеры. Это {их} здание. = These are engineers. This is their building.
 Это мой друг. Это {его} газеты. = This is my friend. These are his newspapers.
+Это Анна. Это {её} учебник. = This is Anna. This is her textbook.
+Это офицеры. Это {их} штаб. = These are the officers. This is their headquarters.
+Это учитель. Это {его} школа. = This is the teacher. This is his school.
+Это студентки. Это {их} комната. = These are the students. This is their room.
+Это Нина. Это {её} ручка. = This is Nina. This is her pen.
+Это водитель. Это {его} номер. = This is the driver. This is his number.
+Это преподавательница. Это {её} класс. = This is the instructor. This is her classroom.
+Это курсанты. Это {их} казарма. = These are the cadets. This is their barracks.
+Это Иван. Это {его} карандаш. = This is Ivan. This is his pencil.
+Это учительница. Это {её} журнал. = This is the teacher. This is her magazine.
+Это преподаватель. Это {его} книга. = This is the instructor. This is his book.
+Это Мария. Это {её} карта. = This is Maria. This is her map.
+Это солдаты. Это {их} командир. = These are the soldiers. This is their commander.
+Это офицеры. Это {их} клуб. = These are the officers. This is their club.
 
 # chej | Чей, чья, чьё, чьи | «Whose?» agrees with the noun: {чей дом}, {чья книга}, {чьё окно}, {чьи книги}. | чей, чья, чьё, чьи
 {Чей} это дом? = Whose house is this?
@@ -83,6 +97,13 @@
 {Чей} это адрес? = Whose address is this?
 {Чья} это карта? = Whose map is this?
 {Чьи} это студенты? = Whose students are these?
+{Чьи} это книги? = Whose books are these?
+{Чей} это учебник? = Whose textbook is this?
+{Чья} это папка? = Whose folder is this?
+{Чей} это ключ? = Whose key is this?
+{Чья} это газета? = Whose newspaper is this?
+{Чьи} это карты? = Whose maps are these?
+{Чей} это госпиталь? = Whose military hospital is this?
 
 # moi | Мои, твои, наши, ваши | With a plural noun the possessive is plural too: {мои книги}, {твои ключи}, {наши учителя}, {ваши студенты}.
 Это {мои|мой} книги. = These are my books.
@@ -103,6 +124,14 @@
 Где {ваши|ваш} карты? = Where are your maps?
 Это {наше|наш} здание. = This is our building.
 Это {ваше|ваш} поле? = Is this your field?
+Это {ваши|ваш} журналы? = Are these your magazines?
+Вот {мои|мой} карандаши. = Here are my pencils.
+Вот {наши|наш} карты. = Here are our maps.
+Где {мои|мой} ручки? = Where are my pens?
+Это {твои|твой} газеты? = Are these your newspapers?
+Вот {ваши|ваш} ключи. = Here are your keys.
+Это {мои|мой} газеты. = These are my newspapers.
+Где {наши|наш} учебники? = Where are our textbooks?
 
 # odin | Один, одна, одно; два, две | {Один} with masculine, {одна} with feminine, {одно} with neuter. {Два} with masculine and neuter, {две} with feminine.
 Здесь {один|один|одна, одно, одни} театр. = There is one theatre here.
@@ -121,6 +150,14 @@
 У меня {две|2|два, двух, двое} книги. = I have two books.
 Там {два|2|две, двух, двое} клуба. = There are two clubs over there.
 Там {две|2|два, двух, двое} больницы. = There are two hospitals over there.
+Там {одно|один|один, одна, одни} здание. = There is one building there.
+Здесь {один|один|одна, одно, одни} госпиталь. = There is one military hospital here.
+Здесь {две|два|два, одна, одно} библиотеки. = There are two libraries here.
+Здесь {одна|один|один, одно, одни} почта. = There is one post office here.
+Там {один|один|одна, одно, одни} кинотеатр. = There is one cinema there.
+Здесь {одно|один|один, одна, одни} поле. = There is one field here.
+Справа {две|два|два, одна, одно} улицы. = On the right there are two streets.
+Слева {два|два|две, одна, одно} театра. = On the left there are two theatres.
 
 # on3 | Он, она, оно, они | A noun is replaced by {он} (masculine), {она} (feminine), {оно} (neuter) or {они} (plural). | он, она, оно, они
 Где театр? — {Он} справа. = Where is the theatre? — It is on the right.
@@ -143,6 +180,22 @@
 Где ключи? — {Они} здесь. = Where are the keys? — They are here.
 Где кинотеатр? — {Он} рядом. = Where is the cinema? — It is nearby.
 Где улица? — {Она} прямо. = Where is the street? — It is straight ahead.
+Где почта? — {Она} слева. = Where is the post office? — It is on the left.
+Где офицеры? — {Они} здесь. = Where are the officers? — They are here.
+Где ваш штаб? — {Он} прямо. = Where is your headquarters? — It is straight ahead.
+Где библиотека? — {Она} рядом. = Where is the library? — It is near by.
+Где здание? — {Оно} слева. = Where is the building? — It is on the left.
+Где студентки? — {Они} там. = Where are the students? — They are over there.
+Где больница? — {Она} прямо. = Where is the hospital? — It is straight ahead.
+Где клуб? — {Он} справа. = Where is the club? — It is on the right.
+Где водители? — {Они} здесь. = Where are the drivers? — They are here.
+Это улица. {Она} здесь. = This is the street. It is here.
+Это офицер. {Он} рядом. = This is the officer. He is near by.
+Это преподаватели. {Они} там. = These are the instructors. They are over there.
+Где кино? — {Оно} справа. = Where is the cinema? — It is on the right.
+Где госпиталь? — {Он} слева. = Where is the military hospital? — It is on the left.
+Где учительницы? — {Они} здесь. = Where are the teachers? — They are here.
+Где театры? — {Они} там. = Where are the theatres? — They are over there.
 
 # where3 | Слева, справа, здесь, там | {Слева} on the left, {справа} on the right, {здесь} here, {там} there, {прямо} straight ahead, {рядом} nearby. | слева, справа, здесь, там
 Школа не справа, а {слева|-|справа}. = The school is not on the right but on the left.

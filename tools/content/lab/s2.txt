@@ -27,6 +27,21 @@
 Где лётчик? — {Он} там. = Where is the pilot? — He is over there.
 Где капитан? — {Он} тут. = Where is the captain? — He is here.
 Где студент? — {Он} дома. = Where is the student? — He is at home.
+Где учебник? — {Он} дома. = Where is the textbook? — It is at home.
+Где бумага? — {Она} там. = Where is the paper? — It is over there.
+Это казарма. {Она} там. = This is the barracks. It is over there.
+Это мой ключ. {Он} тут. = This is my key. It is here.
+Где ваша ручка? — {Она} дома. = Where is your pen? — It is at home.
+Где экран? — {Он} тут, а доска там. = Where is the screen? — It is here, and the board is over there.
+Это наше окно. {Оно} тут. = This is our window. It is here.
+Это институт. {Он} там. = This is the institute. It is over there.
+Где ваша карта? — {Она} дома. = Where is your map? — It is at home.
+Это доктор. {Он} дома. = This is the doctor. He is at home.
+Это медсестра. {Она} тут. = This is the nurse. She is here.
+Это студентка. {Она} там. = This is a student. She is over there.
+Это генерал. {Он} там. = This is the general. He is over there.
+Где газета? — {Она} дома. = Where is the newspaper? — It is at home.
+Где карандаш? — {Он} там. = Where is the pencil? — It is over there.
 
 # moj | Мой, моя, моё | «My» agrees with the thing owned: {мой журнал}, {моя книга}, {моё окно}. | мой, моя, моё
 Это {мой} журнал. = This is my magazine.
@@ -49,6 +64,11 @@
 Это {моя} казарма. = This is my barracks.
 Это {мой} институт. = This is my institute.
 Это {мой} класс. = This is my classroom.
+Где {мой} ключ? = Where is my key?
+Где {моя} бумага? = Where is my paper?
+Вот {мой} карандаш. = Here is my pencil.
+Вот {моя} газета. = Here is my newspaper.
+А где {моё} окно? = And where is my window?
 
 # tvoj | Твой, твоя, твоё | «Your» to one person you know well: {твой журнал}, {твоя книга}, {твоё окно}. | твой, твоя, твоё
 Это {твой} журнал? = Is this your magazine?
@@ -65,6 +85,11 @@
 Где {твой} стул? = Where is your chair?
 Где {твой} командир? = Where is your commander?
 Где {твоя} карта? = Where is your map?
+Это {твоя} папка? = Is this your folder?
+Где {твой} учебник? = Where is your textbook?
+Это {твой} стул? = Is this your chair?
+А это {твой} журнал? = And is this your magazine?
+А это {твоя} газета? = And is this your newspaper?
 
 # nash | Наш, наша, наше | «Our»: {наш дом}, {наша казарма}, {наше окно}. | наш, наша, наше
 Это {наш} институт. = This is our institute.
@@ -81,6 +106,10 @@
 Это {наш} экран. = This is our screen.
 Это {наш} генерал. = This is our general.
 Это {наша} газета. = This is our newspaper.
+Вот {наше} окно. = Here is our window.
+Вот {наша} комната. = Here is our room.
+Вот {наш} институт. = Here is our institute.
+Вот {наша} доска. = Here is our board.
 
 # vash | Ваш, ваша, ваше | «Your» to a stranger, a superior or several people: {ваш журнал}, {ваша книга}, {ваше звание}. | ваш, ваша, ваше
 Это {ваш} журнал? = Is this your magazine?
@@ -97,6 +126,11 @@
 Это {ваша} папка? = Is this your folder?
 Где {ваш} институт? = Where is your institute?
 Где {ваша} комната? = Where is your room?
+Где {ваш} учебник? = Where is your textbook?
+Это {ваш} командир? = Is this your commander?
+Вот {ваш} ключ. = Here is your key.
+Вот {ваша} книга. = Here is your book.
+А где {ваше} окно? = And where is your window?
 
 # ne.net | Не or нет | {Нет} is «no» as a whole answer. {Не} is «not», placed right before the word it denies. | не, нет, да
 Это журнал? — {Нет}, это газета. = Is this a magazine? — No, it is a newspaper.
@@ -173,6 +207,9 @@
 {Что} это? — Это папка. = What is this? — This is a folder.
 {Кто} там? — Там генерал. = Who is there? — The general.
 {Кто} они? — Они студенты. = Who are they? — They are students.
+{Что} это? — Это учебник. = What is this? — It is a textbook.
+{Кто} там? — Там лётчик. = Who is over there? — A pilot is over there.
+{Где} ваш учебник? — Он дома. = Where is your textbook? — It is at home.
 
 # my.oni | Мы, вы, они | {Мы} we, {вы} you, {они} they. | мы, вы, они
 Это я и мой брат. {Мы} студенты. = This is me and my brother. We are students.

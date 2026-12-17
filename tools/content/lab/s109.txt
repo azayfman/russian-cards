@@ -29,7 +29,7 @@
 Страна продаёт пшеницу за {рубеж|рубеж}. = The country sells wheat abroad.
 Сын копит на {велосипед|велосипед}. = Our son is saving for a bicycle.
 Спрос на {пшеницу|пшеница} растёт. = Demand for wheat is growing.
-Завод вырос за счёт {кредитов|кредит}. = The factory grew by means of loans.
+Завод вырос за счёт {кредитов~кредита|кредит}. = The factory grew by means of loans.
 Банк вложил миллион в сельское {хозяйство|хозяйство}. = The bank invested a million in farming.
 Цены на {зерно|зерно} упали. = Grain prices have fallen.
 

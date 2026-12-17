@@ -28,10 +28,10 @@
 Критики восхищаются {игрой|игра} молодого актёра. = The critics admire the young actor's playing.
 Моя сестра увлекается {живописью|живопись}. = My sister is keen on painting.
 Он интересуется {иконами|икона}. = He is interested in icons.
-Бабушка молится за {внуков|внук}. = Grandmother prays for her grandchildren.
-Людям нужна вера в {будущее|будущее}. = People need faith in the future.
+Бабушка молится за {внуков~внука|внук}. = Grandmother prays for her grandchildren.
+Людям нужна вера в {будущее|будущее|будущего, будущему, будущим}. = People need faith in the future.
 Режиссёр восхищается {талантом|талант} молодой актрисы. = The director admires the young actress's talent.
-Туристы интересуются {храмами|храм} старого города. = Tourists are interested in the churches of the old town.
+Туристы интересуются {храмами~храмом|храм} старого города. = Tourists are interested in the churches of the old town.
 
 # names108 | Surnames decline | A surname takes the case of its place in the sentence. {-ов}, {-ин}: {картина Репина}, {написана Репиным}, {памятник Пушкину}. {-ский}, {-ой} go like adjectives: {роман Толстого}, {о Достоевском}.
 Это картина {Репина|Репин|Репину, Репиным, Репине}. = This is a painting by Repin.

@@ -41,6 +41,31 @@
 Это {английское|английский} слово. = This is an English word.
 Сегодня {солнечный|солнечный} день. = Today is a sunny day.
 Сегодня {ясное|ясный} небо. = The sky is clear today.
+Это {большая|большой} квартира. = This is a big apartment.
+Вот {новый|новый} магазин. = Here is a new store.
+Это {красивое|красивый} здание. = This is a beautiful building.
+Это {маленькая|маленький} девочка. = This is a little girl.
+Вот {хорошая|хороший} машина. = Here is a good car.
+Это {белый|белый} диван. = This is a white sofa.
+Это {чёрная|чёрный} ручка. = This is a black pen.
+Это {синяя|синий} папка. = This is a blue folder.
+Это {красные|красный} карандаши. = These are red pencils.
+Это {американский|американский} самолёт. = This is an American plane.
+Вот {молодые|молодой} офицеры. = Here are the young officers.
+Это {плохая|плохой} дорога. = This is a bad road.
+Это {российская|российский} школа. = This is a Russian school.
+Вот {большое|большой} поле. = Here is a big field.
+Это {новые|новый} словари. = These are new dictionaries.
+Это {старая|старый} больница. = This is an old hospital.
+Это {маленький|маленький} двор. = This is a small yard.
+Вот {красивая|красивый} девочка. = Here is a pretty girl.
+Это {хороший|хороший} мальчик. = This is a good boy.
+Это {чёрный|чёрный} диван. = This is a black sofa.
+Вот {белая|белый} бумага. = Here is white paper.
+Это {синие|синий} ручки. = These are blue pens.
+Это {молодой|молодой} доктор. = This is a young doctor.
+Вот {старое|старый} здание. = Here is an old building.
+Вот {красивые|красивый} дома. = Here are beautiful houses.
 
 # kakoj | Какой, какая, какое, какие | «What kind of? Which?» agrees with the noun it asks about: {какой дом}, {какая квартира}, {какое окно}, {какие дома}. | какой, какая, какое, какие
 {Какой} это дом? — Новый. = What kind of house is this? — A new one.
@@ -55,6 +80,14 @@
 {Какая} у вас машина? — Красная. = What kind of car do you have? — A red one.
 {Какое} у вас кольцо? — Красивое. = What kind of ring do you have? — A beautiful one.
 {Какие} у вас часы? — Чёрные. = What kind of watch do you have? — A black one.
+{Какой} это магазин? — Новый. = What kind of store is this? — A new one.
+{Какое} это здание? — Старое. = What kind of building is this? — An old one.
+{Какая} сегодня погода? — Хорошая. = What is the weather like today? — Good.
+{Какой} это двор? — Маленький. = What kind of yard is this? — A small one.
+{Какое} это окно? — Большое. = What kind of window is this? — A big one.
+{Какие} это карандаши? — Красные. = What kind of pencils are these? — Red ones.
+{Какая} это машина? — Американская. = What kind of car is this? — An American one.
+{Какой} это диван? — Белый. = What kind of sofa is this? — A white one.
 
 # ord | First, second, third | Ordinal numbers are adjectives: {первый урок}, {первая квартира}, {первое окно}. {Третий} has soft endings: {третья}, {третье}.
 Это {первый|первый} урок. = This is the first lesson.
@@ -75,6 +108,20 @@
 Это {десятый|десятый} дом. = This is the tenth house.
 Мои {первые|первый} слова были «мама» и «папа». = My first words were "mama" and "papa".
 Это его {вторая|второй} машина. = This is his second car.
+Это {вторая|второй} квартира. = This is the second apartment.
+Это {третий|третий} дом. = This is the third house.
+Это {четвёртое|четвёртый} окно. = This is the fourth window.
+Сейчас {пятый|пятый} урок. = It is the fifth lesson now.
+Это {шестая|шестой} комната. = This is the sixth room.
+Это {седьмой|седьмой} класс. = This is the seventh classroom.
+Это {десятая|десятый} буква. = This is the tenth letter.
+Это {первая|первый} улица. = This is the first street.
+Это {второе|второй} письмо. = This is the second letter.
+Это {третья|третий} машина. = This is the third car.
+Это {шестой|шестой} дом. = This is the sixth house.
+Это {седьмое|седьмой} окно. = This is the seventh window.
+Это {восьмой|восьмой} урок. = This is the eighth lesson.
+Это {десятый|десятый} урок. = This is the tenth lesson.
 
 # prep | Where: в and на + -е | For place, the noun after {в} «in» or {на} «on, at» takes {-е}: {в магазине}, {в квартире}, {на столе}, {на улице}.
 Книга на {столе|стол}. = The book is on the table.
@@ -101,6 +148,18 @@
 Офицер в {штабе|штаб}. = The officer is at headquarters.
 Деньги в {машине|машина}. = The money is in the car.
 Очки на {газете|газета}. = The glasses are on the newspaper.
+Диван в {комнате|комната}. = The sofa is in the room.
+Книги на {полке|полка}. = The books are on the shelf.
+Папа в {магазине|магазин}. = Dad is at the store.
+Письмо на {диване|диван}. = The letter is on the sofa.
+Студенты в {институте|институт}. = The students are at the institute.
+Словарь в {классе|класс}. = The dictionary is in the classroom.
+Курсанты в {казарме|казарма}. = The cadets are in the barracks.
+Учитель в {школе|школа}. = The teacher is at school.
+Солдаты в {клубе|клуб}. = The soldiers are at the club.
+Генерал в {штабе|штаб}. = The general is at headquarters.
+Газета на {столе|стол}. = The newspaper is on the table.
+Ключ на {полке|полка}. = The key is on the shelf.
 
 # vna | В or на | {В} is «in, inside». {На} is «on» a surface, and «at» an open place or an event: {на улице}, {на работе}, {на уроке}. | в, на, о
 Газета лежит {на} диване. = The newspaper is lying on the sofa.
@@ -145,3 +204,11 @@
 Где {мои} ключи? = Where are my keys?
 {Мой} магазин — на этой улице. = My store is on this street.
 {Моя} машина — в гараже. = My car is in the garage.
+Это {моя} полка. = This is my shelf.
+Это {мой} магазин. = This is my store.
+Это {мои} новые книги. = These are my new books.
+Вот {моя} новая квартира. = Here is my new apartment.
+Это {моё} новое письмо. = This is my new letter.
+Вот {мои} старые часы. = Here is my old watch.
+Это {мой} старый друг. = This is my old friend.
+Это {моя} маленькая дочь. = This is my little daughter.

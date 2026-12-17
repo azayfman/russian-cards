@@ -30,8 +30,8 @@
 Стресс сказывается на {сне|сон}. = Stress affects sleep.
 Молодой хирург хорошо справляется с {работой|работа}. = The young surgeon copes well with the work.
 Институт работает над новым {оборудованием|оборудование}. = The institute is working on new equipment.
-Этот аппарат применяют для {операций|операция} на сердце. = This device is used for heart operations.
-Она занимается {исследованиями|исследование} крови. = She does research on blood.
+Этот аппарат применяют для {операций~операции|операция} на сердце. = This device is used for heart operations.
+Она занимается {исследованиями~исследованием|исследование} крови. = She does research on blood.
 Эти аппараты предназначаются для сельских {больниц|больница}. = These devices are intended for country hospitals.
 Плохая еда сказывается на {крови|кровь}. = Poor food affects the blood.
 Организм сам справляется с {болезнью|болезнь}. = The body copes with the illness by itself.

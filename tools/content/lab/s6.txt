@@ -23,6 +23,19 @@
 Это {было|быть} давно. = That was long ago.
 Погода {была|быть} плохая. = The weather was bad.
 Мои друзья {были|быть} в городе. = My friends were in town.
+Вчера бабушка {была|быть} в поликлинике. = Yesterday Grandmother was at the clinic.
+Утром дедушка {был|быть} в аптеке. = In the morning Grandfather was at the pharmacy.
+Позавчера тётя {была|быть} на работе. = The day before yesterday my aunt was at work.
+Вечером дядя {был|быть} дома. = In the evening my uncle was at home.
+Вчера дети {были|быть} в школе. = Yesterday the children were at school.
+Это {было|быть} вчера. = That was yesterday.
+Ночью машина {была|быть} в гараже. = At night the car was in the garage.
+Вчера родители {были|быть} в городе. = Yesterday my parents were in town.
+Днём брат {был|быть} на заводе. = In the daytime my brother was at the factory.
+Вчера погода {была|быть} хорошая. = Yesterday the weather was good.
+Утром мы {были|быть} в аптеке. = In the morning we were at the pharmacy.
+Вчера сестра {была|быть} в деревне. = Yesterday my sister was in the village.
+Днём отец {был|быть} на работе. = In the daytime Father was at work.
 
 # zhit | Живу, живёшь, живут | {Жить}: {живу}, {живёшь}, {живёт}, {живём}, {живёте}, {живут}. Past: {жил}, {жила}, {жили}.
 Я {живу|жить} в городе. = I live in a town.
@@ -41,6 +54,14 @@
 Я {живу|жить} там, где аптека. = I live where the pharmacy is.
 Ты {живёшь|жить} один? = Do you live alone?
 Мы с братом {живём|жить} вместе. = My brother and I live together.
+Мы тоже {живём|жить} в деревне. = We live in a village too.
+Мои родители {живут|жить} в городе. = My parents live in town.
+Ты {живёшь|жить} далеко? = Do you live far away?
+Я {живу|жить} недалеко. = I live not far away.
+Дядя и тётя {живут|жить} здесь. = My uncle and aunt live here.
+Кто {живёт|жить} там? = Who lives there?
+Тётя {живёт|жить} в городе. = My aunt lives in town.
+Они {живут|жить} далеко. = They live far away.
 
 # rabotat | Работаю, работаешь, работают | {Работать}: {работаю}, {работаешь}, {работает}, {работаем}, {работаете}, {работают}. Past: {работал}, {работала}, {работали}.
 Я {работаю|работать} на заводе. = I work at a factory.
@@ -59,6 +80,15 @@
 Телефон не {работает|работать}. = The phone is not working.
 Сегодня я не {работаю|работать}. = I am not working today.
 Ты {работаешь|работать} завтра? = Are you working tomorrow?
+Дедушка {работает|работать} в аптеке. = Grandfather works at a pharmacy.
+Мы {работаем|работать} на заводе. = We work at a factory.
+Тётя и дядя {работают|работать} в поликлинике. = My aunt and uncle work at a clinic.
+Я {работаю|работать} в городе. = I work in town.
+Вы {работаете|работать} завтра? = Are you working tomorrow?
+Мама {работает|работать} в школе. = Mum works at a school.
+Кто {работает|работать} ночью? = Who works at night?
+Бабушка не {работает|работать}. = Grandmother does not work.
+Мои родители {работают|работать} в поликлинике. = My parents work at a clinic.
 
 # etot | Этот, эта, это, эти | «This» agrees with its noun: {этот дом}, {эта аптека}, {это окно}, {эти дома}. | этот, эта, это, эти
 {Этот} завод очень большой. = This factory is very big.
@@ -77,6 +107,13 @@
 {Эта} женщина — моя тётя. = This woman is my aunt.
 {Это} здание — поликлиника. = This building is a clinic.
 {Эти} дети — мои братья. = These children are my brothers.
+{Эта} аптека новая. = This pharmacy is new.
+{Этот} город большой. = This town is big.
+{Это} здание старое. = This building is old.
+{Эта} деревня маленькая. = This village is small.
+{Этот} день был хороший. = This day was good.
+{Это} утро было ясное. = This morning was clear.
+{Эта} поликлиника далеко. = This clinic is far away.
 
 # tot | Тот, та, то, те | «That» for something further away: {тот дом}, {та аптека}, {то окно}, {те дома}. | тот, та, то, те
 Этот дом новый, а {тот} старый. = This house is new, and that one is old.
@@ -91,6 +128,12 @@
 Не эта книга, а {та}. = Not this book, that one.
 Не это письмо, а {то}. = Not this letter, that one.
 Не эти ключи, а {те}. = Not these keys, those.
+Эта аптека близко, а {та} далеко. = This pharmacy is close, and that one is far.
+Это здание новое, а {то} старое. = This building is new, and that one is old.
+Эти дома большие, а {те} маленькие. = These houses are big, and those are small.
+Этот завод работает, а {тот} нет. = This factory is working, and that one is not.
+Эта улица красивая, а {та} нет. = This street is beautiful, and that one is not.
+Эти люди живут в городе, а {те} в деревне. = These people live in town, and those in the village.
 
 # eto.etot | Это or этот | {Это} «this is, these are» never changes: {это дом}, {это аптека}, {это дома}. {Этот}, {эта}, {это}, {эти} «this…, these…» agree with the noun they stand before. | это, этот, эта, эти
 {Это} мой дедушка. = This is my grandfather.
@@ -151,6 +194,10 @@
 Мы живём в новой {квартире|квартира}. = We live in a new apartment.
 Ночью он был на {работе|работа}. = At night he was at work.
 Позавчера они были в {театре|театр}. = The day before yesterday they were at the theatre.
+Бабушка работает в {поликлинике|поликлиника}. = Grandmother works at a clinic.
+Дядя был на {работе|работа}. = My uncle was at work.
+Мы были в {аптеке|аптека}. = We were at the pharmacy.
+Они живут в {деревне|деревня}. = They live in the village.
 
 # blizko | Близко, далеко, недалеко | {Близко} near, {далеко} far, {недалеко} not far. | близко, далеко, недалеко
 Аптека {близко|-|далеко}: вот она, рядом. = The pharmacy is near: there it is, right beside us.

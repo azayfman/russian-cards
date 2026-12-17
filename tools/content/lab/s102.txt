@@ -35,7 +35,7 @@
 Он заботится о {жене|жена} и детях. = He looks after his wife and children.
 Дети должны заботиться о {родителях|родитель}. = Children must look after their parents.
 Двоюродный брат женился на {студентке|студентка}. = My cousin married a student.
-Поэт посвятил эту книгу {супруге|супруга}. = The poet dedicated this book to his wife.
+Поэт посвятил эту книгу {супруге|супруга|супруга, супруги, супругой}. = The poet dedicated this book to his wife.
 Она посвятила жизнь {детям|дети}. = She devoted her life to her children.
 Он женат на {учительнице|учительница}. = He is married to a teacher.
 Она никогда не выйдет замуж за {холостяка|холостяк}, который не хочет детей. = She will never marry a bachelor who does not want children.
@@ -187,10 +187,10 @@
 Иван женат. {Его|-|Свой, Своя, Свою} жена работает в школе. = Ivan is married. His wife works at a school.
 У Анны есть брат. {Её|-|Свой, Своя, Своего} брат недавно женился. = Anna has a brother. Her brother recently got married.
 Молодожёны продали машину. Теперь {их|-|своя, свои, свою} машина принадлежит соседу. = The newlyweds sold their car. Now their car belongs to a neighbour.
-Супруги редко видят {своих|-|его, её, свои} внуков. = The couple seldom see their grandchildren.
-Холостяк любит {свою|-|её, их, свой} свободу. = The bachelor loves his freedom.
-Мать посвятила жизнь {своим|-|его, её, свои} детям. = The mother devoted her life to her children.
-Я забочусь о {своих|-|его, их, свои} родителях. = I look after my parents.
+Супруги редко видят {своих|-|свои, своим, своими} внуков. = The couple seldom see their grandchildren.
+Холостяк любит {свою|-|своя, своей, свой} свободу. = The bachelor loves his freedom.
+Мать посвятила жизнь {своим|-|свои, своих, своими} детям. = The mother devoted her life to her children.
+Я забочусь о {своих|-|свои, своим, своими} родителях. = I look after my parents.
 
 # gp102 | Many marriages: genitive plural | After {много}, {несколько}, {сколько}, {нет} and numbers from five up: {браков}, {супругов}, {забот}, {отношений}, {свадеб}.
 В этом году в городе заключили тысячу {браков|брак}. = A thousand marriages were registered in the town this year.

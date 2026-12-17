@@ -212,6 +212,6 @@
 Благодаря {сети|сеть} мы общаемся каждый день. = Thanks to the network we are in touch every day.
 В {ленте|лента} новостей слишком много рекламы. = There is too much advertising in the news feed.
 У меня нет доступа к {почте|почта}. = I have no access to my mail.
-Мы подключили компьютер к {сети|сеть}. = We connected the computer to the network.
+Мы подключили компьютер к {сети|сеть|сеть, сетью, сетей}. = We connected the computer to the network.
 В отличие от {сестры|сестра}, я редко пишу отзывы. = Unlike my sister, I seldom write reviews.
 Новое приложение отличается от {старого|старый} только цветом. = The new app differs from the old one only in colour.

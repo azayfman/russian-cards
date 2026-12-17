@@ -187,7 +187,7 @@
 Что вы {продаёте|продавать} в этом отделе? = What do you sell in this department?
 Они {продают|продавать} одежду и обувь. = They sell clothing and footwear.
 
-# pl.only | Брюки, туфли, сапоги: always plural | These words are plural, so adjectives and verbs with them are plural too: {новые брюки}, {брюки были}.
+# pl.only | Брюки, туфли, сапоги: in the plural | Things worn in pairs are named in the plural ({брюки} has no singular at all), so adjectives and verbs with them are plural too: {новые брюки}, {брюки были}.
 Мои брюки {новые|новый}. = My trousers are new.
 Эти туфли {дорогие|дорогой}. = These shoes are expensive.
 Твои сапоги {красивые|красивый}. = Your boots are beautiful.

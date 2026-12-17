@@ -151,9 +151,9 @@
 Реки {загрязняются|загрязнять|загрязняют, загрязняется, загрязняли} заводами. = The rivers are being polluted by factories.
 Заповедники {создаются|создавать|создают, создаётся, создавали} государством. = Nature reserves are created by the state.
 Леса {уничтожаются|уничтожать|уничтожают, уничтожается, уничтожали} пожарами. = The forests are being destroyed by fires.
-Мусор {сжигается|сжигать|сжигает, сжигаются, сжигают} на специальном заводе. = The rubbish is burned at a special plant.
-Старые газеты {перерабатываются|перерабатывать|перерабатывает, перерабатывается, перерабатывают} в новую бумагу. = Old newspapers are recycled into new paper.
-Лес {вырубается|вырубать|вырубает, вырубаются, вырубают} очень быстро. = The forest is being cut down very fast.
+Мусор {сжигается|сжигать|сжигает, сжигаются, сжигаемся} на специальном заводе. = The rubbish is burned at a special plant.
+Старые газеты {перерабатываются|перерабатывать|перерабатывает, перерабатывается, перерабатываемся} в новую бумагу. = Old newspapers are recycled into new paper.
+Лес {вырубается|вырубать|вырубает, вырубаются, вырубаемся} очень быстро. = The forest is being cut down very fast.
 
 # part104 | Polluted, vanishing, recycled | A participle agrees with its noun like an adjective: {загрязнённым воздухом}, {вымирающих животных}. The short form is the predicate: {река загрязнена}, {лес вырублен}.
 Мы дышим {загрязнённым|загрязнить|загрязнённый, загрязнённого, загрязнившим} воздухом. = We breathe polluted air.

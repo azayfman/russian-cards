@@ -31,10 +31,10 @@
 Страна гордится своим культурным {наследием|наследие}. = The country is proud of its cultural heritage.
 Большинство проголосовало за {независимость|независимость}. = The majority voted for independence.
 Суд действовал в соответствии с {законом|закон}. = The court acted in accordance with the law.
-Посол долго спорил с {журналистами|журналист}. = The ambassador argued with the journalists for a long time.
+Посол долго спорил с {журналистами~журналистом|журналист}. = The ambassador argued with the journalists for a long time.
 Эта перемена связана с {распадом|распад} союза. = This change is connected with the break-up of the union.
 Министр не хочет вмешиваться в {забастовку|забастовка}. = The minister does not want to intervene in the strike.
-Народ голосует за {перемены|перемена}. = The people are voting for change.
+Народ голосует за {перемены~перемену|перемена}. = The people are voting for change.
 
 # za.protiv | За or против | {За} + accusative: for. {Против} + genitive: against. | за, против
 Депутаты проголосовали {за} новый закон. = The deputies voted for the new law.
@@ -86,7 +86,7 @@
 После скандала министр сразу {ушёл|уходить / уйти} в отставку. = After the scandal the minister resigned at once.
 Забастовка быстро {охватила|охватывать / охватить} весь город. = The strike quickly spread over the whole city.
 Каждый год союз {расширял|расширять / расширить} свои границы. = Every year the union extended its borders.
-В тот день народ {похоронил|хоронить / похоронить} своего президента. = That day the people buried their president.
+Народ {похоронил|хоронить / похоронить} своего президента и через месяц выбрал нового. = The people buried their president and a month later chose a new one.
 
 # conj105 | Голосую, вмешаюсь, рассмотрю, свяжу | {Голосовать}: {голосую}, {голосуешь}. {Вмешаться}: {вмешаюсь}, {вмешается}. {Рассмотреть}: {рассмотрю}, {рассмотрит}. {Связать}: {свяжу}, {свяжет}. {Спорить}: {спорю}, {спорят}. {Укрепить}: {укреплю}, {укрепит}. {Охватить}: {охвачу}, {охватит}.
 Я {голосую|голосовать} на каждых выборах. = I vote in every election.
