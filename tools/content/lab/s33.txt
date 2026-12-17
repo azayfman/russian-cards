@@ -2,19 +2,19 @@
 Солдат {принёс} командиру карту. = The soldier brought the commander a map.
 Сержант {привёл} заложников в безопасное место. = The sergeant brought the hostages to a safe place.
 Грузовик {привёз} продовольствие. = The truck brought provisions.
-Курсант {принёс} приказ из штаба. = The cadet brought an order from headquarters.
+Курсант взял пакет в руки и {принёс} его командиру. = The cadet took the packet in his hands and brought it to the commander.
 Офицер {привёл} пленного на допрос. = The officer brought the prisoner in for questioning.
 Вертолёт {привёз} пострадавших в больницу. = The helicopter brought the injured to hospital.
 Официант {принёс} счёт. = The waiter brought the bill.
 Отец {привёл} сына в школу. = The father brought his son to school.
 Поезд {привёз} участников учений. = The train brought the participants in the exercises.
-Сотрудник полиции {принёс} документы. = The police officer brought the documents.
+Сотрудник полиции {принёс} документы из соседнего кабинета. = The police officer brought the documents from the next office.
 Проводник {привёл} группу к границе. = The guide brought the group to the border.
 Корабль {привёз} медикаменты. = The ship brought medical supplies.
-Разведчик {принёс} важные сведения. = The scout brought important information.
-Он {привёл} с собой переводчика. = He brought an interpreter with him.
+Разведчик вернулся пешком через лес и {принёс} важные сведения. = The scout came back on foot through the forest and brought important information.
+Он пришёл пешком и {привёл} с собой переводчика. = He came on foot and brought an interpreter with him.
 Брат {привёз} мне подарок из Москвы. = My brother brought me a present from Moscow.
-Представитель властей {привёз} требования боевиков. = The government representative brought the militants' demands.
+Представитель властей приехал на машине и {привёз} требования боевиков. = The government representative arrived by car and brought the militants' demands.
 
 # bring.f | Принесла, привела or привезла | The same three verbs for a woman or a feminine noun. | принесла, привела, привезла
 Медсестра {принесла} лекарство. = The nurse brought the medicine.
@@ -23,7 +23,7 @@
 Официантка {принесла} воду. = The waitress brought water.
 Учительница {привела} класс в музей. = The teacher brought the class to the museum.
 Скорая помощь {привезла} пострадавшего. = The ambulance brought the injured man.
-Она {принесла} с собой фотографии. = She brought photographs with her.
+Она пришла в гости и {принесла} с собой фотографии. = She came to visit and brought photographs with her.
 Сестра {привезла} из отпуска сувениры. = My sister brought souvenirs back from her vacation.
 
 # bring.asp | Brought once, or used to bring | Perfective {принести}, {привести}, {привезти}, {унести}, {увезти} for one delivery. Imperfective {приносить}, {приводить}, {привозить}, {уносить}, {увозить} for a habit or a repeated action.
@@ -69,18 +69,18 @@
 Грузовики {привезли|привезти} боеприпасы. = The trucks brought ammunition.
 
 # chtoby.inf | Чтобы + infinitive: in order to | When the same person does both things, {чтобы} is followed by an infinitive: {я пришёл, чтобы помочь}.
-Я пришёл, чтобы {помочь|помочь}. = I came in order to help.
-Они приехали, чтобы {участвовать|участвовать} в учениях. = They came to take part in the exercises.
-Полиция прибыла, чтобы {спасти|спасти} заложников. = The police arrived to rescue the hostages.
-Он позвонил, чтобы {узнать|узнать} новости. = He called to find out the news.
-Мы собрались, чтобы {оценить|оценить} ситуацию. = We gathered to assess the situation.
-Власти делают всё, чтобы {предотвратить|предотвратить} нападение. = The authorities are doing everything to prevent an attack.
-Она учится, чтобы {стать|стать} врачом. = She is studying to become a doctor.
-Нужно много работать, чтобы {защитить|защитить} границу. = Much work is needed to protect the border.
-Боевики захватили здание, чтобы {потребовать|потребовать} деньги. = The militants seized the building in order to demand money.
-Я встал рано, чтобы {успеть|успеть} на поезд. = I got up early to be in time for the train.
-Он пошёл в армию, чтобы {защищать|защищать} свою страну. = He joined the army to defend his country.
-Представители встретились, чтобы {начать|начать} переговоры. = The representatives met to begin talks.
+Я пришёл, чтобы {помочь|-|помог, помогу, помогаю}. = I came in order to help.
+Они приехали, чтобы {участвовать|-|участвовали, участвуют, участвуем} в учениях. = They came to take part in the exercises.
+Полиция прибыла, чтобы {спасти|-|спасла, спасёт, спасает} заложников. = The police arrived to rescue the hostages.
+Он позвонил, чтобы {узнать|-|узнал, узнает, узнаёт} новости. = He called to find out the news.
+Мы собрались, чтобы {оценить|-|оценили, оценим, оцениваем} ситуацию. = We gathered to assess the situation.
+Власти делают всё, чтобы {предотвратить|-|предотвратили, предотвратят, предотвращают} нападение. = The authorities are doing everything to prevent an attack.
+Она учится, чтобы {стать|-|стала, станет, становится} врачом. = She is studying to become a doctor.
+Нужно много работать, чтобы {защитить|-|защитили, защитим, защищаем} границу. = Much work is needed to protect the border.
+Боевики захватили здание, чтобы {потребовать|-|потребовали, потребуют, требуют} деньги. = The militants seized the building in order to demand money.
+Я встал рано, чтобы {успеть|-|успел, успею, успеваю} на поезд. = I got up early to be in time for the train.
+Он пошёл в армию, чтобы {защищать|-|защищал, защищает, защитит} свою страну. = He joined the army to defend his country.
+Представители встретились, чтобы {начать|-|начали, начнут, начинают} переговоры. = The representatives met to begin talks.
 
 # chtoby.past | Чтобы + past: wanting someone else to act | When one person wants another to do something, {чтобы} is followed by the past tense, whatever the time: {я хочу, чтобы ты пришёл}.
 Я хочу, чтобы ты {пришёл|прийти} завтра, Антон. = I want you to come tomorrow, Anton.
@@ -98,7 +98,7 @@
 Скажи ему, чтобы он {подождал|подождать}. = Tell him to wait.
 Нужно, чтобы все {участвовали|участвовать} в учениях. = Everyone must take part in the exercises.
 Важно, чтобы никто не {пострадал|пострадать}. = It is important that no one should be hurt.
-Я хочу, чтобы было {тихо|тихий|тихий, тихая, тише}. = I want it to be quiet.
+Я хочу, чтобы было {тихо|тихий|тихий, тихая, тихие}. = I want it to be quiet.
 
 # to.nibud | -то or -нибудь | {-то}: someone or something definite that the speaker cannot name: {кто-то звонил}. {-нибудь}: anyone or anything at all, not yet real; in questions, requests and the future: {позвоните кому-нибудь}. | то, нибудь
 Кто-{то} звонил тебе утром, но не сказал своё имя. = Someone called you this morning but did not give his name.
@@ -144,7 +144,7 @@
 Я не боюсь {ответственности|ответственность}. = I am not afraid of responsibility.
 Кроме {оружия|оружие}, они нашли документы. = Besides weapons, they found documents.
 Он добился {победы|победа} на переговорах. = He won a victory at the talks.
-Это зависит от {условия|условие} договора. = That depends on the terms of the contract.
+Это зависит от {условий|условие} договора. = That depends on the terms of the contract.
 Защита от {нападения|нападение} — главная задача. = Defence against attack is the main task.
 Среди {погибших|погибший|погибшие, погибшим, погибший} нет детей. = There are no children among the dead.
 Он боится {собаки|собака} соседа. = He is afraid of the neighbour's dog.
@@ -154,7 +154,7 @@
 
 # asp33 | Seized, saved, happened | Perfective for one event: {захватил}, {защитил}, {напал}, {отказался}, {предотвратил}, {произошёл}, {спас}, {пострадал}, {потребовал}, {убил}, {удалось}. Imperfective for something repeated or in progress.
 Боевики {захватили|захватывать / захватить} здание школы. = The militants seized the school building.
-Солдаты {защитили|защищать / защитить} город. = The soldiers defended the town successfully.
+В этом бою солдаты {защитили|защищать / защитить} город, и противник отступил. = In this battle the soldiers held the town, and the enemy fell back.
 Четыре года они {защищали|защищать / защитить} эту границу. = For four years they defended this border.
 Ночью противник {напал|нападать / напасть} на склад. = In the night the enemy attacked the depot.
 Боевики часто {нападали|нападать / напасть} на этот район. = The militants often attacked this district.
@@ -167,14 +167,14 @@
 Всю ночь спасатели {спасали|спасать / спасти} людей. = All night the rescuers were saving people.
 При взрыве {пострадали|страдать / пострадать} пять человек. = Five people were hurt in the explosion.
 Он много лет {страдал|страдать / пострадать} от этой болезни. = He suffered from this illness for many years.
-Террористы {потребовали|требовать / потребовать} самолёт. = The terrorists demanded a plane.
+Вчера в десять утра террористы {потребовали|требовать / потребовать} самолёт. = Yesterday at ten in the morning the terrorists demanded a plane.
 Они каждый день {требовали|требовать / потребовать} новых переговоров. = Every day they demanded new talks.
 Террорист {убил|убивать / убить} двух заложников. = The terrorist killed two hostages.
 Нам {удалось|удаваться / удаться} спасти всех. = We managed to save everyone.
 Ему никогда не {удавалось|удаваться / удаться} прийти вовремя. = He never managed to come on time.
 Эксперты {оценили|оценивать / оценить} ситуацию как опасную. = The experts assessed the situation as dangerous.
 Нападение {произошло|происходить / произойти} у самой границы. = The attack took place right on the border.
-Что {происходит|происходить / произойти} в городе? = What is happening in the town?
+Что сейчас {происходит|происходить / произойти} в городе? = What is happening in the town right now?
 Не {отказывайтесь|отказываться / отказаться} от помощи. = Do not refuse help.
 {Спасите|спасать / спасти} нас! = Save us!
 Никто не {пострадал|страдать / пострадать}. = No one was hurt.

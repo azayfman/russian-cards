@@ -71,7 +71,7 @@ try{var s=JSON.parse(localStorage.getItem("rc3")||"{}").set||{};document.documen
  <div class="sfoot" id="sfoot"></div>
 </div>
 
-<div id="lab" hidden>
+<div id="lab" role="dialog" aria-modal="true" aria-label="Texts: practice session" hidden>
  <div class="sh">
   <button class="ibtn ghost" data-act="labQuit" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="sbar"><i id="lprog"></i></div>
@@ -81,7 +81,7 @@ try{var s=JSON.parse(localStorage.getItem("rc3")||"{}").set||{};document.documen
  </div>
  <div class="sbody" id="lbody"></div>
  <div class="sfoot" id="lfoot"></div>
- <div id="lgl" hidden></div>
+ <div id="lgl" role="status" aria-live="polite" hidden></div>
 </div>
 
 <div id="sheet" hidden><div class="sp" role="dialog" aria-modal="true" id="sp"><div class="grab" aria-hidden="true"></div><div id="spc"></div></div></div>

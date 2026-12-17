@@ -5,7 +5,7 @@
 В машине ехали {четверо|четыре|четыре, четвёртый, четырёх} мужчин. = Four men were travelling in the car.
 У соседей {трое|три|три, третий, трёх} сыновей. = The neighbours have three sons.
 Метель бушевала {трое|три|три, третьи, трёх} суток. = The blizzard raged for three days and nights.
-Их осталось только {двое|два|два, две, вторые}. = Only two of them were left.
+Из всей группы туристов их осталось только {двое|два|два, две, вторые}. = Of the whole group of tourists only two of them were left.
 В горы ушли {четверо|четыре|четыре, четвёртые, четырёх} друзей. = Four friends went off into the mountains.
 На трассе стояли {двое|два|два, две, двух} солдат. = Two soldiers were standing on the highway.
 У неё {четверо|четыре|четыре, четвёртый, четырьмя} внуков. = She has four grandsons.

@@ -28,14 +28,14 @@
 Две державы спорят из-за {островов|остров}. = Two powers are in dispute over the islands.
 Страны поделили между {собой|себя|себя, себе, себой} дно моря. = The countries divided the seabed between them.
 
-# comp103 | Longer, deeper, higher | The comparative of most adjectives ends in {-ее}: {длиннее}, {холоднее}, {теплее}. Some change the stem and take {-е}: {глубже}, {выше}, {шире}, {богаче}, {дальше}, {ближе}, {короче}, {суше}, {жарче}, {чище}, {дороже}. {Большой} → {больше}, {маленький} → {меньше}.
+# comp103 | Longer, deeper, higher | The comparative of most adjectives ends in {-ее}: {длиннее}, {холоднее}, {теплее}. Some change the stem and take {-е}: {глубже}, {выше}, {ниже}, {шире}, {богаче}, {дальше}, {ближе}, {короче}, {суше}, {жарче}, {чище}, {дороже}. {Большой} → {больше}, {маленький} → {меньше}.
 Лена {длиннее|длинный|длинее, длинная, длиннейшая} Волги. = The Lena is longer than the Volga.
 Байкал {глубже|глубокий|глубее, глубокее, глубочее} Ладожского озера. = Baikal is deeper than Lake Ladoga.
 Эльбрус {выше|высокий|высокее, высшее, высочее} Монблана. = Elbrus is higher than Mont Blanc.
 Россия {больше|большой|большее, большая, большей} Канады. = Russia is bigger than Canada.
 Европа {меньше|маленький|маленькее, малее, меньшая} Азии. = Europe is smaller than Asia.
 В Якутске зимой {холоднее|холодный|холодный, холоже, холодней всего}, чем в Москве. = In winter it is colder in Yakutsk than in Moscow.
-В Сочи {теплее|тёплый|тёплее, теплей, тёплый}, чем в Мурманске. = It is warmer in Sochi than in Murmansk.
+В Сочи {теплее|тёплый|тёплее, тёплый, тепле}, чем в Мурманске. = It is warmer in Sochi than in Murmansk.
 Волга {шире|широкий|широкее, ширее, широче} Москвы-реки. = The Volga is wider than the Moskva River.
 Сибирь {богаче|богатый|богатее, богатый, богатше} нефтью, чем Европа. = Siberia is richer in oil than Europe.
 Владивосток {дальше|далёкий|далёкее, далее, дальшее} от Москвы, чем Иркутск. = Vladivostok is farther from Moscow than Irkutsk.
@@ -46,7 +46,7 @@
 Вода в Байкале {чище|чистый|чистее, чищее, чистше}, чем в Волге. = The water in Baikal is cleaner than in the Volga.
 Золото {дороже|дорогой|дорогее, дорожее, дорогше} железа. = Gold is dearer than iron.
 Уголь {дешевле|дешёвый|дешёвее, дешевее, дешёвше} нефти. = Coal is cheaper than oil.
-Урал {старше|старый|старее, старшее, старче} Кавказа. = The Urals are older than the Caucasus.
+Урал {ниже|низкий|низее, низже, низший} Кавказа. = The Urals are lower than the Caucasus.
 Алмаз {твёрже|твёрдый|твёрдее, твердее, твёрдже} железа. = Diamond is harder than iron.
 Добывать нефть на дне моря {труднее|трудный|труднейше, трудный, трудже}, чем на суше. = Extracting oil from the seabed is harder than on land.
 Тихий океан {глубже|глубокий|глубокее, глубее, глубчее} Атлантического. = The Pacific Ocean is deeper than the Atlantic.
@@ -164,13 +164,13 @@
 # part103 | Participles on the map | A participle agrees with its noun: {страны, граничащие с Россией}; {нефть, добываемая в Сибири}. The short form is the predicate: {страна расположена}, {озеро покрыто льдом}.
 Страны, {граничащие|граничить|граничащих, граничащим, граничившая} с Россией, покупают у неё газ. = The countries bordering on Russia buy gas from it.
 Нефть, {добываемая|добывать|добывающая, добываемый, добываемую} в Сибири, идёт в Европу. = Oil extracted in Siberia goes to Europe.
-Газ, {добытый|добыть|добывший, добытая, добытого} на Севере, везут по трубам. = Gas extracted in the North is carried by pipeline.
-Река, {замерзающая|замерзать|замерзающий, замерзающую, замёрзшие} в октябре, открывается только в мае. = The river, which freezes in October, opens only in May.
+Газ, {добытый|добыть|добывший, добытая, добытого} на Севере, идёт по трубам на юг. = Gas extracted in the North flows south by pipeline.
+Река, {замерзающая|замерзать|замерзающий, замерзающую, замёрзшие} в октябре, вскрывается только в мае. = The river, which freezes in October, is free of ice only in May.
 Мурманск — порт, не {замерзающий|замерзать|замерзающая, замерзающего, замёрзшие} зимой. = Murmansk is a port that does not freeze in winter.
 Остров, {разделённый|разделить|разделивший, разделённая, разделённого} на две части, принадлежит двум странам. = The island, divided into two parts, belongs to two countries.
 Горы, {тянущиеся|тянуться|тянущихся, тянущимся, тянувшаяся} с севера на юг, делят материк. = The mountains running from north to south divide the continent.
 Месторождение, {расположенное|расположить|расположивший, расположенный, расположенного} на дне моря, очень богатое. = The field located on the seabed is very rich.
-Моря, {омывающие|омывать|омываемые, омывающих, омывающим} Россию, замерзают зимой. = The seas that wash Russia freeze in winter.
+Моря, {омывающие|омывать|омываемые, омывающих, омывающим} север страны, зимой покрыты льдом. = The seas that wash the north of the country are covered with ice in winter.
 Мы летели над островами, {покрытыми|покрыть|покрытые, покрытых, покрывшими} снегом. = We flew over islands covered in snow.
 Область {разделена|разделить|разделён, разделено, разделены} на двадцать районов. = The region is divided into twenty districts.
 Озеро {покрыто|покрыть|покрыт, покрыта, покрыты} льдом пять месяцев в году. = The lake is covered with ice five months of the year.

@@ -1,7 +1,7 @@
 @ Письмо из Казани | личное письмо | A letter from Kazan
 Дорогая бабушка!
 Вот уже месяц я живу в Казани. Город мне нравится, но я ещё не привык. Общежитие старое, зато до университета всего пять минут пешком. В комнате нас трое: я, Тимур из Уфы и Артём, который почти не разговаривает. С Тимуром мы уже подружились.
-Учиться трудно, особенно математика. Преподаватель говорит быстро, и я не всегда успеваю записывать. Тимур даёт мне свои тетради, а я помогаю ему с английским.
+Учиться трудно, труднее всего — математика. Преподаватель говорит быстро, и я не всегда успеваю записывать. Тимур даёт мне свои тетради, а я помогаю ему с английским.
 Готовлю сам. Твой суп пока не получается, но яичницу я уже не сжигаю. На ноябрьские праздники постараюсь приехать, если сдам зачёт.
 Обнимаю, твой Костя
 = Dear Grandma!
@@ -9,7 +9,7 @@
 = Studying is hard, mathematics especially. The lecturer speaks fast, and I do not always manage to take notes. Timur gives me his notebooks, and I help him with English.
 = I cook for myself. Your soup is not coming out right yet, but I no longer burn the fried eggs. I will try to come for the November holidays, if I pass my test.
 = Hugs, your Kostya
-* привыкнуть — to get used to; общежитие — dormitory; зато — but then, on the other hand; пешком — on foot; подружиться — to make friends; особенно — especially; преподаватель — lecturer; успевать — to manage in time; записывать — to take notes; тетрадь — notebook; готовить — to cook; получаться — to come out, turn out; яичница — fried eggs; сжигать — to burn; постараться — to try; сдать зачёт — to pass a test; обнимать — to hug
+* привыкнуть — to get used to; общежитие — dormitory; зато — but then, on the other hand; пешком — on foot; подружиться — to make friends; преподаватель — lecturer; успевать — to manage in time; записывать — to take notes; тетрадь — notebook; готовить — to cook; получаться — to come out, turn out; яичница — fried eggs; сжигать — to burn; постараться — to try; сдать зачёт — to pass a test; обнимать — to hug
 ? [infer] What is the relationship between Kostya and Timur?
 + They help each other, each with what he is better at. // Timur lends his notes; Kostya helps with English.
 ~ They have become friends. // True, but the letter shows what the friendship consists of.
@@ -125,18 +125,18 @@ x By twenty-two degrees. // That is Saturday's temperature.
 
 @ Сорок лет в одной школе | заметка | Forty years in one school
 В этом году учительнице географии Нине Сергеевне Беловой исполнилось семьдесят лет. Сорок из них она работает в школе № 5.
-Нина Сергеевна родилась в деревне и первой в семье получила высшее образование. В молодости она мечтала стать геологом, но заболела мать, и пришлось остаться в родном городе. «Я не жалею, — говорит она. — Я не увидела мир сама, зато мои ученики работают на трёх континентах».
+Нина Сергеевна родилась в деревне и первой в семье получила высшее образование. В молодости она мечтала стать геологом, но заболела мать, и пришлось остаться в родных местах. «Я не жалею, — говорит она. — Я не увидела мир сама, зато мои ученики работают на трёх континентах».
 Каждое лето она до сих пор водит старшеклассников в походы. На вопрос, когда она уйдёт на пенсию, Нина Сергеевна отвечает: «Когда устану. Пока не устала».
 = This year the geography teacher Nina Sergeyevna Belova turned seventy. For forty of those years she has worked at School No. 5.
-= Nina Sergeyevna was born in a village and was the first in her family to receive a higher education. In her youth she dreamed of becoming a geologist, but her mother fell ill, and she had to stay in her home town. "I have no regrets," she says. "I did not see the world myself, but then my pupils work on three continents."
+= Nina Sergeyevna was born in a village and was the first in her family to receive a higher education. In her youth she dreamed of becoming a geologist, but her mother fell ill, and she had to stay where she was born. "I have no regrets," she says. "I did not see the world myself, but then my pupils work on three continents."
 = Every summer she still takes the senior pupils on hikes. Asked when she will retire, Nina Sergeyevna answers: "When I get tired. I am not tired yet."
-* география — geography; исполниться — to turn (an age); высшее образование — higher education; молодость — youth; мечтать — to dream; геолог — geologist; заболеть — to fall ill; прийтись — to have to; родной — native, home; жалеть — to regret; зато — but then; ученик — pupil; континент — continent; до сих пор — still, to this day; старшеклассник — senior pupil; поход — hike; пенсия — pension, retirement; устать — to get tired
+* география — geography; исполниться — to turn (an age); высшее образование — higher education; молодость — youth; мечтать — to dream; геолог — geologist; заболеть — to fall ill; прийтись — to have to; родные места — one's native parts; жалеть — to regret; зато — but then; ученик — pupil; континент — continent; до сих пор — still, to this day; старшеклассник — senior pupil; поход — hike; пенсия — pension, retirement; устать — to get tired
 ? [cause] Why did Nina Sergeyevna not become a geologist?
-+ Her mother's illness kept her in her home town. // «Заболела мать, и пришлось остаться».
++ Her mother's illness kept her at home. // «Заболела мать, и пришлось остаться».
 ~ Family circumstances prevented it. // True, but the note says which.
 - She could not get a higher education. // She was the first in her family to get one.
 x She decided she preferred teaching. // «Пришлось» shows it was not a free choice.
-^ заболела мать, и пришлось остаться в родном городе
+^ заболела мать, и пришлось остаться в родных местах
 ? [infer] What does she mean by «мои ученики работают на трёх континентах»?
 + Her pupils have reached the wide world she herself never saw, and that consoles her. // «Зато» sets their travels against her own unseen world.
 ~ Her former pupils work in many countries. // True, but it misses why she says it.

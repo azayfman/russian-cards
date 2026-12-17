@@ -109,7 +109,7 @@ x To show that hire companies earn little. // Their income is not discussed.
 ~ Scooters reveal a problem in the city. // True, but the last two sentences add what a ban would and would not do.
 - Scooters make the city look ugly. // The mirror stands for what the scooters reveal, not for their appearance.
 x City officials should look at themselves more often. // The «лицо» is the city's transport, not the officials' vanity.
-^ он показывает, где городу не хватает транспорта
+^ Разбить зеркало можно | Только лицо от этого не изменится
 ? [infer] How does the author present the cities that regulated instead of banning?
 + Honestly, as a gain in safety that is smaller than a ban's. // «Травм там стало меньше, хотя и не так резко, как после запрета».
 ~ As having reduced injuries. // True, but the author concedes the limit of that success.
@@ -127,12 +127,12 @@ x Because buses would be withdrawn. // Nothing is said about withdrawing buses.
 Ещё пятнадцать лет назад на озеро Светлое приезжали в основном рыбаки и редкие туристы с палатками. Сегодня здесь за сезон бывает до миллиона человек, и вдоль южного берега почти без перерыва тянутся гостиницы, кафе и стоянки.
 Для жителей окрестных посёлков туризм стал спасением. Закрывшийся рыбный завод оставил без работы половину взрослых; теперь они сдают комнаты, возят гостей на катерах и продают копчёную рыбу. Местный бюджет вырос в несколько раз.
 У этой истории есть и другая сторона. Очистные сооружения, построенные для посёлка в пять тысяч жителей, летом принимают стоки от ста тысяч. Учёные, которые наблюдают за озером тридцать лет, отмечают, что у южного берега вода мутнеет, а водоросли, которых раньше здесь не было, уже занимают десятки гектаров. По их словам, озеро пока справляется, но запас прочности не бесконечен.
-Областные власти обещают построить новые очистные к концу десятилетия и одновременно — новую дорогу, которая сократит путь из города вдвое. Экологи обращают внимание на порядок слов: дорогу откроют раньше. А значит, какое-то время гостей станет ещё больше, а очищать воду будут по-прежнему старые сооружения.
+Областные власти обещают новую дорогу, которая сократит путь из города вдвое, уже через два года. Новые очистные сооружения обещаны только к концу десятилетия. Экологи обращают внимание на эти сроки: несколько лет гостей будет ещё больше, а очищать воду будут по-прежнему старые сооружения.
 = As recently as fifteen years ago it was mainly fishermen and the occasional tourist with a tent who came to Lake Svetloye. Today as many as a million people come here in a season, and along the southern shore hotels, cafés and car parks stretch almost without a break.
 = For the residents of the surrounding settlements tourism has been a salvation. The fish factory that closed left half the adults without work; now they let rooms, take guests out on motorboats and sell smoked fish. The local budget has grown several times over.
 = This story has another side too. The treatment works, built for a settlement of five thousand inhabitants, in summer receive the sewage of a hundred thousand. Scientists who have been observing the lake for thirty years note that near the southern shore the water is growing turbid, and algae that were not here before already cover dozens of hectares. In their words, the lake is coping for now, but its margin of safety is not infinite.
-= The regional authorities promise to build new treatment works by the end of the decade and, at the same time, a new road that will halve the journey from the city. Ecologists draw attention to the order of the words: the road will open first. And that means that for some time there will be still more guests, while the water will be treated by the old works as before.
-* в основном — mainly; рыбак — fisherman; палатка — tent; вдоль — along; тянуться — to stretch; стоянка — car park; окрестный — surrounding; посёлок — settlement; спасение — salvation; катер — motorboat; копчёный — smoked; очистные сооружения — treatment works; стоки — sewage; мутнеть — to grow turbid; водоросли — algae; гектар — hectare; справляться — to cope; запас прочности — margin of safety; бесконечный — infinite; десятилетие — decade; одновременно — at the same time; сократить — to shorten; эколог — ecologist; обращать внимание — to draw attention
+= The regional authorities promise a new road, which will halve the journey from the city, as early as two years from now. New treatment works are promised only by the end of the decade. Ecologists draw attention to these dates: for several years there will be still more guests, while the water will be treated by the old works as before.
+* в основном — mainly; рыбак — fisherman; палатка — tent; вдоль — along; тянуться — to stretch; стоянка — car park; окрестный — surrounding; посёлок — settlement; спасение — salvation; катер — motorboat; копчёный — smoked; очистные сооружения — treatment works; стоки — sewage; мутнеть — to grow turbid; водоросли — algae; гектар — hectare; справляться — to cope; запас прочности — margin of safety; бесконечный — infinite; десятилетие — decade; срок — date, deadline; сократить — to shorten; эколог — ecologist; обращать внимание — to draw attention
 ? [main] What is the central problem the overview describes?
 + The tourism that rescued the local economy is outgrowing the lake's ability to absorb it. // Salvation for the settlements; works built for five thousand serving a hundred thousand.
 ~ The lake is being damaged by too many visitors. // True, but it leaves out why nobody wants the visitors gone.
@@ -140,23 +140,23 @@ x Because buses would be withdrawn. // Nothing is said about withdrawing buses.
 x The closure of the fish factory has polluted the lake. // The factory's closure caused unemployment, not pollution.
 ^ Для жителей окрестных посёлков туризм стал спасением | Очистные сооружения, построенные для посёлка в пять тысяч жителей, летом принимают стоки от ста тысяч
 ? [infer] What worries the ecologists about the authorities' plan?
-+ The road will bring more visitors before the new treatment works exist. // «Дорогу откроют раньше».
++ The road will bring more visitors years before the new treatment works exist. // Two years for the road; the end of the decade for the works.
 ~ The timing of the two projects. // True, but the text spells out the consequence.
 - The new road will be built along the shore. // Its route is not described.
 x The treatment works will never be built. // They are promised by the end of the decade.
-^ дорогу откроют раньше | очищать воду будут по-прежнему старые сооружения
+^ уже через два года | Новые очистные сооружения обещаны только к концу десятилетия | очищать воду будут по-прежнему старые сооружения
 ? [infer] How do the scientists assess the lake's present state?
 + Still within its limits, but visibly under strain and with no guarantee for the future. // «Пока справляется, но запас прочности не бесконечен».
 ~ Worsening. // True, but they also say it is coping for now.
 - Beyond recovery. // «Пока справляется».
 x Healthy and unchanged. // The water is turbid and new algae cover dozens of hectares.
 ^ озеро пока справляется, но запас прочности не бесконечен
-? [vocab] What does «порядок слов» refer to here?
-+ The sequence in which the two projects will actually be completed. // The ecologists read the promise as a timetable: the road first.
-~ The way the authorities worded their promise. // True on the surface, but the point is the real order of events.
-- The grammar of the official statement. // The remark is about what will happen, not about grammar.
-x The order in which tourists arrive. // It concerns the road and the treatment works.
-^ Экологи обращают внимание на порядок слов: дорогу откроют раньше
+? [infer] What do the two promised dates show about the authorities' priorities?
++ Easier access for visitors comes first, and protecting the lake comes years later. // The road in two years; the treatment works «только к концу десятилетия».
+~ Both projects are planned, but not for the same time. // True, and the order of the two is what the ecologists object to.
+- Protecting the lake has been put first. // The treatment works are the later of the two.
+x The authorities mean to close the lake to tourists. // The road will bring more of them.
+^ уже через два года | Новые очистные сооружения обещаны только к концу десятилетия
 ? [cause] Why did the local people turn to tourism?
 + The fish factory closed and left half the adults jobless. // The closure is given as the background to renting rooms and running boats.
 ~ They needed new work. // True, but the text says why.

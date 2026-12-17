@@ -21,7 +21,7 @@ x Wives do all the housework. // Husbands «действительно дела�
 ~ Keeping records changed how they saw things. // True, but the text shows what became visible.
 - The husbands took over half the work. // The amount and division of work are not said to have changed.
 x They had less housework that month. // The text says the work did not shrink.
-^ Самих дел при этом меньше не стало
+^ Они попросили пары неделю записывать, кто что делал | часть работы невидима | Самих дел при этом меньше не стало
 ? [detail] Which kind of work do husbands tend to do, according to the records?
 + Tasks that are noticed at once: repairs, shopping, the car. // «Ту работу, которая бросается в глаза».
 ~ Occasional, visible jobs. // True, but the text lists them.

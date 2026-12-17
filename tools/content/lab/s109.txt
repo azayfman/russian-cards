@@ -75,7 +75,7 @@
 Они десять лет {копили|копить / накопить} на дом. = They saved for a house for ten years.
 Фермер {поставил|поставлять / поставить} магазину тонну овощей. = The farmer supplied the shop with a tonne of vegetables.
 Раньше завод {поставлял|поставлять / поставить} машины за рубеж. = The factory used to supply machines abroad.
-В прошлом году страна {произвела|производить / произвести} рекордный урожай пшеницы. = Last year the country produced a record wheat harvest.
+В прошлом году завод {произвёл|производить / произвести} десять тысяч тракторов. = Last year the factory produced ten thousand tractors.
 Этот завод сто лет {производил|производить / произвести} автомобили. = This factory made cars for a hundred years.
 Семья {взяла|брать / взять} ипотеку на двадцать лет. = The family took out a mortgage for twenty years.
 Он часто {брал|брать / взять} деньги в долг. = He often borrowed money.

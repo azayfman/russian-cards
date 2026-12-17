@@ -11,7 +11,7 @@
 ~ He is coming on Saturday instead of Friday. // True, but the note corrects a second thing as well.
 - He is coming on Friday evening with Misha. // Friday is the day that was cancelled; the evening is when Lena should call.
 x He is not coming after all. // He is still coming, only later.
-^ не в пятницу, а в субботу утром
+^ не в пятницу, а в субботу утром | не один, а с Мишей
 ? [infer] What should Lena do about the repairman?
 + Give him the money left for him and nothing more. // «Ничего сверх этого» sets the limit: that sum and no extra.
 ~ Give him the money from the hallway. // True, but the warning in the last sentence is the point.
@@ -108,7 +108,7 @@ x A grey collar and a red ear. // The colours are confused: the cat is grey, the
 ^ На шее у него красный ошейник, на левом ухе нет кончика
 ? [detail] What is promised to whoever finds the cat?
 + A reward, with no amount named. // «Нашедшему — вознаграждение».
-~ The family's gratitude. // Likely true, but the notice promises something more concrete.
+~ Something in return. // True, and the notice says what: a reward.
 - A grey kitten. // No kitten is mentioned.
 x Nothing: the family only asks for a call. // A reward is promised.
 ^ Нашедшему — вознаграждение
@@ -229,7 +229,7 @@ x Because it is far from the metro. // The metro is ten minutes away, and that i
 ^ Окна выходят во двор, поэтому тихо
 ? [infer] For whom would this apartment be inconvenient?
 + For someone who cannot manage stairs. // Third floor and «лифта нет».
-~ For a person with heavy bags. // Plausible, but the real obstacle is for someone who cannot climb at all.
+~ For anyone who dislikes stairs. // True, but for someone who cannot climb them it is impossible, not merely unpleasant.
 - For someone who has no car. // The metro is a ten-minute walk.
 x For someone who has no washing machine. // One is provided.
 ^ Лифта нет
@@ -305,7 +305,7 @@ x He can join the group at three o'clock. // Three o'clock is when the group ret
 ^ Автобус отходит от школы в 8:30 и ждать никого не будет
 ? [cause] Why should the pupils dress warmly?
 + Part of the visit is in the open air. // Given after the colon.
-~ Because it is October. // A fair guess, but the notice gives its own reason.
+~ Because of where the excursion takes them. // True, but vague: the notice says part of it is outdoors.
 - Because the bus is not heated. // The bus is not described.
 x Because the museum is closed and the tour is all outside. // Only «часть» is outdoors.
 ^ часть экскурсии проходит на улице
@@ -344,7 +344,7 @@ x Moving the department to the second floor. // The second floor is where the me
 ^ без него обсуждать бюджет нет смысла | Прошу всех прочитать отчёт за квартал до собрания
 ? [purpose] Why does Olga Petrovna add «читать его вслух мы не будем»?
 + To make clear that everyone must come already knowing the report. // It explains the request to read it beforehand.
-~ To save time at the meeting. // Probably true, but her point is what the staff must do before it.
+~ To say how the meeting will be run. // True, but her point is what the staff must do before it.
 - To say that the report is confidential. // Nothing suggests secrecy.
 x To say that the report is not important. // She asks everyone to read it.
 ^ читать его вслух мы не будем

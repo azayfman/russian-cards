@@ -47,7 +47,7 @@ x Matter-of-fact: a note of the walking time.
 = First we checked in our luggage, then went through passport control, and only in the departure lounge did we notice that the flight was cancelled.
 ? At what point did they learn the flight was cancelled?
 + After check-in and passport control, in the departure lounge.
-~ When it was too late to change anything easily.
+~ Only once they were past passport control.
 - At the check-in desk.
 x Before leaving home.
 ! «Только в зале ожидания» places the discovery after both earlier steps.

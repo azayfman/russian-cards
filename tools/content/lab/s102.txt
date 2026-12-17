@@ -31,28 +31,28 @@
 Через год она стала его {супругой|супруга}. = A year later she became his wife.
 
 # zhen | Женился, вышла замуж, поженились | A man: {женился на} + prepositional; his state: {женат на}. A woman: {вышла замуж за} + accusative; her state: {замужем за} + instrumental. The two together: {поженились}. | женился, вышла замуж, поженились, женат, замужем
-Брат {женился} на своей коллеге. = My brother married a colleague of his.
+В прошлом году брат {женился} на своей коллеге. = Last year my brother married a colleague of his.
 Сестра {вышла замуж} за врача. = My sister married a doctor.
 Олег и Нина {поженились} в прошлом году. = Oleg and Nina got married last year.
-Мой брат {женат} на француженке. = My brother is married to a Frenchwoman.
+Мой брат уже пять лет {женат} на француженке. = My brother has been married to a Frenchwoman for five years.
 Моя сестра {замужем} за инженером. = My sister is married to an engineer.
 Они {поженились} через месяц после знакомства. = They got married a month after they met.
-Его сын {женился} на дочери соседа. = His son married the neighbour's daughter.
+Этой весной его сын {женился} на дочери соседа. = This spring his son married the neighbour's daughter.
 Её дочь {вышла замуж} за иностранца. = Her daughter married a foreigner.
 Он уже десять лет {женат}. = He has been married for ten years now.
-Она давно {замужем} и воспитывает двух детей. = She has long been married and is raising two children.
+Она уже двадцать лет {замужем}. = She has been married for twenty years now.
 Анна {вышла замуж} очень рано, в восемнадцать лет. = Anna married very early, at eighteen.
 Иван {женился} на Марии, когда ему было тридцать. = Ivan married Maria when he was thirty.
 Мои родители {поженились} сорок лет назад. = My parents got married forty years ago.
-Виктор не {женат}: он холостяк. = Viktor is not married: he is a bachelor.
-Вера ещё не {замужем}. = Vera is not married yet.
+Виктор холост: он никогда не был {женат}. = Viktor is single: he has never been married.
+Вера ещё ни разу не была {замужем}. = Vera has never yet been married.
 Она {замужем} за моим братом. = She is married to my brother.
 
 # asp102 | Fell in love once, or kept falling | Perfective for one event: {влюбился}, {вступил}, {позаботился}, {заключил}, {обманул}, {посвятил}, {познакомился}, {развёлся}. Imperfective for a habit or a long process.
 Он {влюбился|влюбляться / влюбиться} в неё с первого взгляда. = He fell in love with her at first sight.
 В молодости он часто {влюблялся|влюбляться / влюбиться}. = In his youth he often fell in love.
 Они {вступили|вступать / вступить} в брак после университета. = They married after university.
-Сосед {позаботился|заботиться / позаботиться} о нашей собаке, пока мы были в отпуске. = Our neighbour took care of our dog while we were on vacation.
+Перед отъездом он {позаботился|заботиться / позаботиться} о билетах и гостинице. = Before leaving he saw to the tickets and the hotel.
 Она всю жизнь {заботилась|заботиться / позаботиться} о родителях. = All her life she looked after her parents.
 Молодые {заключили|заключать / заключить} брак в мае. = The young couple registered their marriage in May.
 Он много лет {обманывал|обманывать / обмануть} свою семью. = For many years he deceived his family.

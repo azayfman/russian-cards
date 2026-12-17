@@ -42,25 +42,25 @@ x It is false: forty people were injured. // Forty is the number moved to safety
 @ Последний звонок в Сосновке | репортаж | The last bell in Sosnovka
 В деревне Сосновка этой весной закрывают школу. В ней осталось одиннадцать учеников и четыре учителя. С сентября детей будут возить на автобусе в районный центр — сорок километров в одну сторону.
 В районной администрации объясняют решение просто: содержать здание дорого, а учителей по физике и английскому в Сосновке нет уже три года. «В большой школе дети получат то, чего мы здесь дать не можем», — говорит заместитель главы района.
-Родители с этим не спорят, но боятся другого. «Зимой дорогу заносит так, что автобус не ходит неделями, — говорит мать двоих школьников Вера Кузнецова. — И потом, где нет школы, оттуда уезжают молодые. Через пять лет здесь останутся одни старики».
+Родители согласны, что учителей не хватает, но боятся другого. «Зимой дорогу заносит так, что автобус не ходит неделями, — говорит мать двоих школьников Вера Кузнецова. — И потом, где нет школы, оттуда уезжают молодые. Через пять лет здесь останутся одни старики».
 Директор школы, проработавшая в ней тридцать лет, от комментариев отказалась. В последний учебный день она сама позвонила в школьный колокол.
 = In the village of Sosnovka the school is being closed this spring. Eleven pupils and four teachers remain in it. From September the children will be bussed to the district centre: forty kilometres each way.
 = The district administration explains the decision simply: the building is expensive to maintain, and there have been no physics or English teachers in Sosnovka for three years now. "In a big school the children will get what we cannot give them here," says the deputy head of the district.
-= The parents do not dispute this, but they fear something else. "In winter the road gets so snowed up that the bus does not run for weeks," says Vera Kuznetsova, the mother of two schoolchildren. "And then, where there is no school, the young leave. In five years only old people will be left here."
+= The parents agree that there are not enough teachers, but they fear something else. "In winter the road gets so snowed up that the bus does not run for weeks," says Vera Kuznetsova, the mother of two schoolchildren. "And then, where there is no school, the young leave. In five years only old people will be left here."
 = The head of the school, who has worked in it for thirty years, declined to comment. On the last day of term she rang the school bell herself.
-* возить — to transport; районный центр — district centre; в одну сторону — one way; администрация — administration; объяснять — to explain; содержать — to maintain; физика — physics; заместитель главы — deputy head; спорить — to argue, dispute; заносить — to cover with snow; неделями — for weeks on end; оттуда — from there; старик — old man; проработавшая — who has worked; комментарий — comment; отказаться — to decline; учебный — school (adj.); колокол — bell; сосновка — (village name, from «сосна», pine)
+* возить — to transport; районный центр — district centre; в одну сторону — one way; администрация — administration; объяснять — to explain; содержать — to maintain; физика — physics; заместитель главы — deputy head; заносить — to cover with snow; неделями — for weeks on end; оттуда — from there; старик — old man; проработавшая — who has worked; комментарий — comment; отказаться — to decline; учебный — school (adj.); колокол — bell; сосновка — (village name, from «сосна», pine)
 ? [main] What is the central conflict in the report?
-+ Officials see better schooling elsewhere; parents see a dangerous road and a dying village. // The parents «не спорят» about quality but «боятся другого».
++ Officials see better schooling elsewhere; parents see a dangerous road and a dying village. // The parents grant the point about teachers but «боятся другого».
 ~ The administration and the parents disagree about closing the school. // True, but they disagree about different things, which is the point.
-- Parents deny that the big school teaches better. // «Родители с этим не спорят».
+- Parents deny that the big school teaches better. // They agree that the village school lacks teachers.
 x Teachers are striking against the closure. // No strike is mentioned.
-^ Родители с этим не спорят, но боятся другого
+^ Родители согласны, что учителей не хватает, но боятся другого
 ? [infer] What do the parents accept in the officials' argument?
-+ That the village school cannot give a full education. // They «не спорят» with the point about missing teachers and the bigger school.
++ That the village school lacks the teachers for a full education. // «Родители согласны, что учителей не хватает».
 ~ Part of it. // True, but the text shows which part.
-- That the building costs too much to keep. // Their comments concern the children and the village, not costs.
-x Nothing: they reject all of it. // «Не спорят» says otherwise.
-^ В большой школе дети получат то, чего мы здесь дать не можем
+- That the building costs too much to keep. // That is the administration's argument; the parents agree only about the teachers.
+x Nothing: they reject all of it. // «Согласны» says otherwise.
+^ Родители согласны, что учителей не хватает | учителей по физике и английскому в Сосновке нет уже три года
 ? [infer] What is Vera Kuznetsova's deeper fear?
 + That losing the school will empty the village of young families. // «Где нет школы, оттуда уезжают молодые… останутся одни старики».
 ~ That the village has no future. // True, but she explains the mechanism.
@@ -121,7 +121,7 @@ x They are closing one after another. // Closures are not mentioned.
 
 @ «Мы приезжаем в чужую беду» | интервью | "We arrive in someone else's misfortune"
 Фельдшер скорой помощи Андрей Лаптев работает на линии девятнадцать лет. Мы спросили его, что в этой работе самое трудное.
-— Не кровь и не ночные смены, к этому привыкаешь за год. Труднее всего — ожидание людей. Нас вызывают, когда страшно, и ждут чуда. А мы не волшебники, мы приезжаем в чужую беду с одним чемоданом.
+— Не кровь и не ночные смены, к этому привыкаешь за год. Труднее всего — ожидания людей. Нас вызывают, когда страшно, и ждут чуда. А мы не волшебники, мы приезжаем в чужую беду с одним чемоданом.
 — Часто ли вас вызывают без причины?
 — Смотря что называть причиной. Одинокая бабушка звонит в третий раз за неделю: давление нормальное, сердце в порядке. Ей просто не с кем поговорить. Формально это ложный вызов. Но я не могу на неё сердиться. Сердиться надо на то, что к ней больше никто не приходит.
 — Почему вы не ушли в больницу, где спокойнее?
@@ -134,11 +134,11 @@ x They are closing one after another. // Closures are not mentioned.
 = "I tried, and lasted half a year. In a hospital the patient is a case history. Here I see how a person lives. Sometimes that explains more than the tests."
 * фельдшер — paramedic; скорая помощь — ambulance service; смена — shift; привыкать — to get used to; ожидание — expectation; вызывать — to call out; чудо — miracle; волшебник — wizard; беда — misfortune, trouble; смотря что — depending on what; одинокий — lonely; давление — blood pressure; формально — formally; ложный вызов — false call; сердиться — to be angry; спокойнее — quieter; выдержать — to last, endure; полгода — half a year; пациент — patient; история болезни — case history; анализ — test
 ? [main] What does Laptev find hardest in his work?
-+ That frightened people expect more than a paramedic can do. // «Труднее всего — ожидание людей… ждут чуда».
++ That frightened people expect more than a paramedic can do. // «Труднее всего — ожидания людей… ждут чуда».
 ~ The pressure put on him by patients. // True, but he says what kind of pressure.
 - The blood and the night shifts. // He names these only to set them aside.
 x False calls from lonely people. // He refuses to be angry about those.
-^ Труднее всего — ожидание людей
+^ Труднее всего — ожидания людей
 ? [infer] How does he regard the old woman's repeated calls?
 + As a sign of neglect by others, not as an abuse of the service. // «Сердиться надо на то, что к ней больше никто не приходит».
 ~ With understanding. // True, but he also says where the blame belongs.
@@ -209,12 +209,12 @@ x Only logs from houses. // Three hundred objects were found besides.
 В воскресенье в Приморске прошёл одиннадцатый городской марафон. Несмотря на дождь и ветер, на старт вышли почти две тысячи человек — на триста больше, чем в прошлом году.
 У мужчин победил тридцатилетний инженер Руслан Ахметов, для которого это был первый марафон в жизни. Он обошёл прошлогоднего чемпиона всего на четыре секунды. «Я не собирался выигрывать, я хотел просто добежать, — признался он. — На последнем километре увидел впереди спину лидера и подумал: а почему бы и нет?»
 У женщин первой, как и год назад, стала учительница физкультуры Ольга Демина.
-Не обошлось без происшествий: из-за сильного ветра упало ограждение, и участникам пришлось несколько минут бежать по тротуару. Организаторы принесли извинения и пообещали, что на результаты это не повлияло, поскольку задержка была одинаковой для всех лидеров.
+Не обошлось без происшествий: из-за сильного ветра упало ограждение, и участникам пришлось несколько минут бежать по тротуару. Организаторы принесли извинения и заверили, что на результаты это не повлияло, поскольку задержка была одинаковой для всех лидеров.
 Самому старшему участнику, который пробежал десять километров, исполнилось восемьдесят два года.
 = On Sunday the eleventh city marathon took place in Primorsk. In spite of rain and wind almost two thousand people came to the start: three hundred more than last year.
 = The men's race was won by a thirty-year-old engineer, Ruslan Akhmetov, for whom this was the first marathon of his life. He beat last year's champion by only four seconds. "I was not planning to win, I simply wanted to finish," he admitted. "In the last kilometre I saw the leader's back ahead of me and thought: well, why not?"
 = Among the women the first, as a year ago, was a physical education teacher, Olga Demina.
-= It did not pass without incident: because of the strong wind a barrier fell, and the participants had to run along the pavement for several minutes. The organisers apologised and promised that it had not affected the results, since the delay was the same for all the leaders.
+= It did not pass without incident: because of the strong wind a barrier fell, and the participants had to run along the pavement for several minutes. The organisers apologised and gave an assurance that it had not affected the results, since the delay was the same for all the leaders.
 = The oldest participant, who ran ten kilometres, was eighty-two.
 * марафон — marathon; несмотря на — in spite of; старт — start; инженер — engineer; обойти — to overtake, beat; прошлогодний — last year's; чемпион — champion; секунда — second; собираться — to intend; добежать — to run to the end; признаться — to admit; спина — back; лидер — leader; физкультура — physical education; обойтись без — to pass without; ограждение — barrier; участник — participant; тротуар — pavement; организатор — organiser; извинение — apology; повлиять — to affect; поскольку — since; задержка — delay; одинаковый — the same
 ? [infer] What made Akhmetov's win surprising?
@@ -231,7 +231,7 @@ x It was cancelled because of the weather. // A winner is named.
 ^ У женщин первой, как и год назад, стала учительница физкультуры Ольга Демина
 ? [infer] Why do the organisers say the fallen barrier did not change the results?
 + Every leader lost the same time on the detour. // «Задержка была одинаковой для всех лидеров».
-~ Because it affected the runners equally. // True, though the organisers speak only of the leaders.
+~ Because nobody at the front gained from it. // True, and the organisers give the reason: the same delay for every leader.
 - Because nobody ran on the pavement. // The runners did have to use it for several minutes.
 x Because the race was restarted. // No restart is mentioned.
 ^ поскольку задержка была одинаковой для всех лидеров
