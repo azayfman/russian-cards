@@ -9,7 +9,7 @@
 В {поликлиниках|поликлиника} всегда очереди. = There are always lines in the clinics.
 Он пишет статьи о вредных {привычках|привычка}. = He writes articles about bad habits.
 В {горах|гора} чистый воздух. = The air is clean in the mountains.
-Она заботится о {больных|больной|больной, больные, больным}. = She takes care of the sick.
+Она заботится о {больных|больной|больные, больным, больными}. = She takes care of the sick.
 В {анализах|анализ} всё хорошо. = Everything is fine in the tests.
 О {людях|человек} надо думать. = One must think of people.
 В {школах|школа} детям рассказывают о здоровье. = In schools children are told about health.
@@ -113,7 +113,7 @@
 У {бабушки|бабушка} высокое давление. = Grandmother has high blood pressure.
 У {отца|отец} болит сердце. = Father's heart is troubling him.
 У {матери|мать} грипп. = Mother has flu.
-У {больного|больной|больной, больному, больным} пищевое отравление. = The patient has food poisoning.
+У {больного|больной|больному, больным, больном} пищевое отравление. = The patient has food poisoning.
 У {сына|сын} болит горло. = My son has a sore throat.
 У {дочери|дочь} ожог на руке. = My daughter has a burn on her hand.
 У {врача|врач} сегодня много больных. = The doctor has many patients today.
@@ -207,7 +207,7 @@
 Его долго {лечили|лечить / вылечить}, но ему не стало лучше. = He was treated for a long time, but he did not get better.
 В прошлом году отец {бросил|бросать / бросить} курить. = Last year Father gave up smoking.
 Он много раз {бросал|бросать / бросить} курить и начинал опять. = He gave up smoking many times and started again.
-К вечеру она очень {устала|уставать / устать}. = By evening she was very tired.
+Сегодня к вечеру она очень {устала|уставать / устать} и рано легла спать. = By this evening she was very tired and went to bed early.
 На старой работе он сильно {уставал|уставать / устать}. = At his old job he used to get very tired.
 Вдруг он {почувствовал|чувствовать / почувствовать} боль в груди. = Suddenly he felt a pain in his chest.
 Всю неделю она {чувствовала|чувствовать / почувствовать} себя плохо. = All week she felt unwell.
@@ -216,7 +216,7 @@
 Сосед {умер|умирать / умереть} в прошлом году. = Our neighbour died last year.
 Медсестра {измерила|измерять / измерить} температуру: тридцать восемь. = The nurse took the temperature: thirty-eight.
 Каждое утро медсестра {измеряла|измерять / измерить} больным давление. = Every morning the nurse took the patients' blood pressure.
-Больной {пожаловался|жаловаться / пожаловаться} на боль в горле. = The patient complained of a sore throat.
+Больной {пожаловался|жаловаться / пожаловаться} на боль в горле, и врач выписал ему лекарство. = The patient complained of a sore throat, and the doctor prescribed him a medicine.
 Она никогда ни на что не {жаловалась|жаловаться / пожаловаться}. = She never complained of anything.
 Дети {помыли|мыть / помыть} руки и сели за стол. = The children washed their hands and sat down at the table.
 Он {заразился|заражаться / заразиться} гриппом на работе. = He caught flu at work.

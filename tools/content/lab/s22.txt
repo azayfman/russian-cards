@@ -204,7 +204,7 @@
 Я {дарю|дарить} маме цветы на каждый день рождения. = I give Mum flowers on every birthday.
 Что вы {дарите|дарить} друзьям на свадьбу? = What do you give friends for a wedding?
 Я {сержусь|сердиться}, когда ты опаздываешь. = I get angry when you are late.
-Не {сердись|сердиться} на меня! = Don't be angry with me!
+Мама, не {сердись|сердиться|сердитесь, сердишься, сердится} на меня! = Mum, don't be angry with me!
 Почему она всегда {улыбается|улыбаться}? = Why is she always smiling?
 Я {подарю|подарить} ему часы. = I will give him a watch.
 Он {женится|жениться} в мае. = He is getting married in May.
@@ -280,7 +280,7 @@
 Где {родилась|родиться} ваша жена? = Where was your wife born?
 
 # davno | Давно, долго, недавно | {Давно}: a long time ago, or for a long time up to now. {Долго}: for a long time, and it is over. {Недавно}: not long ago. | давно, долго, недавно
-Я {давно} живу в этом городе. = I have lived in this town for a long time.
+Я {давно} живу в этом городе, уже двадцать лет. = I have lived in this town for a long time, twenty years now.
 Вчера мы {долго} ждали автобус. = Yesterday we waited a long time for the bus.
 Он {недавно} женился: только месяц назад. = He got married recently: only a month ago.
 Это было очень {давно}, сорок лет назад. = That was very long ago, forty years back.
@@ -292,8 +292,8 @@
 Я {давно} не видел брата: уже пять лет. = I haven't seen my brother for a long time: five years now.
 Вчера она {долго} говорила по телефону. = Yesterday she talked on the phone for a long time.
 Они развелись {давно}, ещё до войны. = They divorced long ago, even before the war.
-Мы познакомились {недавно}, на свадьбе друга. = We met recently, at a friend's wedding.
-Дедушка {давно} на пенсии. = Grandfather has long been retired.
+Мы познакомились совсем {недавно}, на прошлой неделе. = We met quite recently, last week.
+Дедушка {давно} на пенсии: он не работает уже пятнадцать лет. = Grandfather has long been retired: he has not worked for fifteen years.
 
 # kto.takoi | Кто такой, кто такая, кто такие | The question follows the person asked about: {Кто такой этот мужчина?} {Кто такая эта женщина?} {Кто такие эти люди?} | такой, такая, такие
 Кто {такой} этот мужчина? = Who is this man?

@@ -17,14 +17,14 @@
 Загрязнение воздуха влияет на {здоровье|здоровье} людей. = Air pollution affects people's health.
 Жизнь на Земле зависит от {кислорода|кислород}. = Life on Earth depends on oxygen.
 Животные страдают от {загрязнения|загрязнение} рек. = Animals suffer from the pollution of rivers.
-Учёные говорят о гибели {лесов|лес}. = Scientists speak of the death of the forests.
+Учёные говорят о гибели тропических {лесов|лес}. = Scientists speak of the death of the tropical forests.
 Солнце — источник {энергии|энергия}. = The sun is a source of energy.
 Выбросы углекислого {газа|газ} растут. = Carbon dioxide emissions are growing.
 Грязная вода — угроза для {здоровья|здоровье}. = Dirty water is a threat to health.
 Курение вредит {лёгким|лёгкие|лёгкие, лёгких, лёгкими}. = Smoking harms the lungs.
 Кислотные дожди опасны для {растительности|растительность}. = Acid rain is dangerous for vegetation.
 Завод закрыли из-за вредных {выбросов|выброс}. = The factory was closed because of harmful emissions.
-Исчезновение {видов|вид} — большая проблема. = The extinction of species is a great problem.
+Исчезновение редких {видов|вид} — большая проблема. = The extinction of rare species is a great problem.
 Отравление {почвы|почва} ядами опасно для людей. = Poisoning the soil with toxins is dangerous for people.
 Жители побережья живут рыбным {промыслом|промысел}. = The people of the coast live by fishing.
 Станция работает на ядерном {топливе|топливо}. = The plant runs on nuclear fuel.
@@ -52,7 +52,7 @@
 Кто-то {выбросил|выбрасывать / выбросить} мусор прямо в лесу. = Someone dumped rubbish right in the forest.
 Раньше отходы просто {выбрасывали|выбрасывать / выбросить} в море. = Waste used simply to be dumped in the sea.
 Динозавры {вымерли|вымирать / вымереть} миллионы лет назад. = The dinosaurs died out millions of years ago.
-Редкие животные {вымирали|вымирать / вымереть} одно за другим. = Rare animals were dying out one after another.
+Сто лет подряд редкие животные {вымирали|вымирать / вымереть} одно за другим. = For a hundred years on end rare animals were dying out one after another.
 Компания {вырубила|вырубать / вырубить} лес у реки. = The company cut down the forest by the river.
 Здесь десять лет {вырубали|вырубать / вырубить} тайгу. = The taiga was felled here for ten years.
 Озеро {исчезло|исчезать / исчезнуть} за один год. = The lake vanished in a single year.
@@ -62,7 +62,7 @@
 За год завод {переработал|перерабатывать / переработать} тысячу тонн мусора. = In a year the plant recycled a thousand tonnes of rubbish.
 Раньше мусор не {перерабатывали|перерабатывать / переработать}, а только сжигали. = Rubbish used not to be recycled, only burned.
 Лесной пожар {вынудил|вынуждать / вынудить} животных уйти из заповедника. = The forest fire forced the animals to leave the reserve.
-Вчера сосед {сжёг|сжигать / сжечь} старые листья. = Yesterday our neighbour burned the old leaves.
+Вчера сосед собрал старые листья и {сжёг|сжигать / сжечь} их. = Yesterday our neighbour gathered up the old leaves and burned them.
 Каждую осень в деревне {сжигали|сжигать / сжечь} листья. = Every autumn leaves were burned in the village.
 За неделю снег {растаял|таять / растаять}. = Within a week the snow had melted.
 Весной лёд на реке медленно {таял|таять / растаять}. = In spring the ice on the river slowly melted.
@@ -115,7 +115,7 @@
 Сторож {сжёг|сжечь|сжегл, сожгла, сожгли} мусор во дворе. = The watchman burned the rubbish in the yard.
 Она {сожгла|сжечь|сжёг, сожгло, сожгли} старые письма. = She burned the old letters.
 Дети {сожгли|сжечь|сжёг, сожгла, сожгло} сухие листья. = The children burned the dry leaves.
-Завод {подверг|подвергнуть|подвергнул, подвергла, подвергли} город опасности. = The factory put the town in danger.
+Завод {подверг|подвергнуть|подвергло, подвергла, подвергли} город опасности. = The factory put the town in danger.
 Компания {подвергла|подвергнуть|подверг, подвергло, подвергли} рабочих риску. = The company exposed its workers to risk.
 Старый ледник {растаял|растаять|растаяла, растаяло, растаяли} полностью. = The old glacier has melted completely.
 Озеро {замёрзло|замёрзнуть|замёрз, замёрзла, замёрзли} в ноябре. = The lake froze in November.

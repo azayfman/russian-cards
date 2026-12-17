@@ -42,7 +42,7 @@
 Это окно. {Оно} там. = This is a window. It is over there.
 Это стул. {Он} тут. = This is a chair. It is here.
 
-# tut.tam | Тут or там | {Тут} is «here», {там} is «over there». | тут, там, дома
+# tut.tam | Тут or там | {Тут} is «here», {там} is «over there». | тут, там
 Экран тут, а карта {там}. = The screen is here, and the map is over there.
 Карта там, а доска {тут}. = The map is over there, and the board is here.
 Курсантка тут, а солдат {там}. = The woman cadet is here, and the soldier is over there.
@@ -54,7 +54,7 @@
 Комната не там, а {тут}. = The room is not over there but here.
 Я тут, а он {там}. = I am here, and he is over there.
 
-# kto.eto | Кто это? Это… | {Кто} «who» asks about a person. {Это} «this is» introduces the answer and never changes. | кто, это, там
+# kto.eto | Кто это? Это… | {Кто} «who» asks about a person. {Это} «this is» introduces the answer and never changes. | кто, это, он
 {Кто} это? — Это солдат. = Who is this? — This is a soldier.
 Кто это? — {Это} курсант. = Who is this? — This is a cadet.
 {Кто} это? — Это матрос. = Who is this? — This is a seaman.

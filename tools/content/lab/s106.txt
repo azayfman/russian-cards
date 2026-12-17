@@ -7,7 +7,7 @@
 Учёные работают над новым {лекарством|лекарство}. = Scientists are working on a new medicine.
 Он всю жизнь занимается {хирургией|хирургия}. = He has been in surgery all his life.
 Это помещение предназначается для {опытов|опыт}. = This room is intended for experiments.
-Оборудование предназначено для {операций|операция} на сердце. = The equipment is designed for heart operations.
+Оборудование предназначено для сложных {операций|операция} на сердце. = The equipment is designed for complex heart operations.
 Рентген применяют для {исследования|исследование} лёгких. = X-rays are used to examine the lungs.
 Этот метод применяют в {хирургии|хирургия}. = This method is used in surgery.
 Он умер от {рака|рак}. = He died of cancer.
@@ -24,7 +24,7 @@
 Врач предупредил больного об {операции|операция}. = The doctor warned the patient about the operation.
 Наука изучает строение {Вселенной|Вселенная|Вселенная, Вселенную, Вселенные}. = Science studies the structure of the universe.
 У неё проблемы с {давлением|давление}. = She has problems with her blood pressure.
-Рак — главный вызов современной {медицине|медицина}. = Cancer is the chief challenge to modern medicine.
+Рак бросает вызов современной {медицине|медицина}. = Cancer is a challenge to modern medicine.
 В рисе много {углеводов|углеводы|углеводы, углеводам, углеводах}. = Rice contains a lot of carbohydrates.
 Врач определил причину {болезни|болезнь}. = The doctor determined the cause of the illness.
 
@@ -68,8 +68,8 @@
 Учёные {определили|определять / определить} возраст Вселенной. = Scientists have determined the age of the universe.
 Хирург впервые {применил|применять / применить} новый метод. = The surgeon used the new method for the first time.
 Этот метод {применяли|применять / применить} много лет. = This method was used for many years.
-Болезнь {сказалась|сказываться / сказаться} на его работе. = The illness told on his work.
-Инженеры {усовершенствовали|совершенствовать / усовершенствовать} оборудование. = The engineers improved the equipment.
+Болезнь сразу {сказалась|сказываться / сказаться} на его работе: он стал ошибаться. = The illness told on his work at once: he began to make mistakes.
+За год инженеры {усовершенствовали|совершенствовать / усовершенствовать} оборудование. = Within a year the engineers improved the equipment.
 Он всю жизнь {совершенствовал|совершенствовать / усовершенствовать} свой метод. = All his life he was perfecting his method.
 Врачи {справились|справляться / справиться} с опухолью. = The doctors dealt with the tumour.
 Раньше врачи не {справлялись|справляться / справиться} с этой болезнью. = Doctors used not to be able to cope with this illness.

@@ -70,7 +70,7 @@
 Город основан {Петром|Пётр|Пётр, Петра, Петру} Первым. = The city was founded by Peter the Great.
 Счёт оплачен {отцом|отец}. = The bill was paid by Father.
 Багаж потерян {авиакомпанией|авиакомпания} во время пересадки. = The luggage was lost by the airline during the transfer.
-Экскурсия заказана {туристами|турист} заранее. = The excursion was ordered by the tourists in advance.
+Экскурсия заказана нашими {туристами|турист} заранее. = The excursion was ordered by our tourists in advance.
 
 # num.case | Numbers in other cases | Numbers decline too. {Два} → {двух}, {двум}, {двумя}. {Три} → {трёх}, {трём}, {тремя}. {Четыре} → {четырёх}, {четырём}, {четырьмя}. {Пять}–{двадцать} → {пяти} (gen., dat., prep.), {пятью} (inst.).
 Мы были в {двух|два} городах. = We were in two cities.
@@ -86,7 +86,7 @@
 Экскурсия для {шести|шесть} человек стоит дешевле. = An excursion for six people costs less.
 Мы остановились в одном из {пяти|пять} отелей на острове. = We stayed in one of the five hotels on the island.
 Без {пяти|пять} шесть мы были в аэропорту. = At five to six we were at the airport.
-Самолёт летит на высоте {десяти|десять} километров. = The plane flies at a height of ten kilometres.
+Самолёт летит на высоте {десяти|десять|десятью, десятым, десятая} километров. = The plane flies at a height of ten kilometres.
 Мы были на {обоих|оба} островах. = We were on both islands.
 Я знаком с {обеими|оба} сёстрами. = I know both sisters.
 У {обоих|оба} братьев есть билеты. = Both brothers have tickets.
@@ -115,22 +115,22 @@
 Мы {ждали|ждать / подождать} автобус два часа. = We waited two hours for the bus.
 Рейс {задержался|задерживаться / задержаться} на три часа. = The flight was delayed by three hours.
 Зимой рейсы часто {задерживались|задерживаться / задержаться}. = In winter flights were often delayed.
-Нас быстро {обслужили|обслуживать / обслужить} в этом ресторане. = We were served quickly in this restaurant.
+Вчера в этом ресторане нас {обслужили|обслуживать / обслужить} за десять минут. = Yesterday in this restaurant we were served in ten minutes.
 Авиакомпания {отменила|отменять / отменить} все рейсы. = The airline cancelled all flights.
 Утром группа {отправилась|отправляться / отправиться} в горы. = In the morning the group set off for the mountains.
 Мы {перекусили|перекусывать / перекусить} в кафе у вокзала. = We had a bite to eat in a café by the station.
-В Грузии мы {попробовали|пробовать / попробовать} баранину. = In Georgia we tried lamb.
-Он {пробовал|пробовать / попробовать} все блюда местной кухни. = He was sampling every dish of the local cuisine.
-Гид {посоветовал|советовать / посоветовать} нам этот ресторан. = The guide recommended this restaurant to us.
+В Грузии мы впервые {попробовали|пробовать / попробовать} баранину. = In Georgia we tried lamb for the first time.
+Весь отпуск он каждый день {пробовал|пробовать / попробовать} новые блюда местной кухни. = All through the holiday he tried new dishes of the local cuisine every day.
+Гид {посоветовал|советовать / посоветовать} нам этот ресторан, и мы сразу туда пошли. = The guide recommended this restaurant to us, and we went there at once.
 Друзья всегда {советовали|советовать / посоветовать} нам ехать на юг. = Our friends always advised us to go south.
 Мы {оставили|оставлять / оставить} официанту чаевые. = We left the waiter a tip.
-Я {постараюсь|стараться / постараться} вернуться вовремя. = I will try to be back on time.
+Завтра я {постараюсь|стараться / постараться} вернуться вовремя. = Tomorrow I will try to be back on time.
 В этот раз мы {остановились|останавливаться / остановиться} в маленьком отеле. = This time we stayed at a small hotel.
 Обычно они {останавливались|останавливаться / остановиться} у друзей. = They usually stayed with friends.
 Не {ждите|ждать / подождать} меня, идите на посадку. = Don't wait for me; go to boarding.
 {Попробуйте|пробовать / попробовать} это блюдо! = Try this dish!
 {Забронируйте|бронировать / забронировать} столик на семь часов. = Book a table for seven o'clock.
-Он {предпочёл|предпочитать / предпочесть} лететь, а не ехать на поезде. = He preferred to fly rather than go by train.
+В этот раз он {предпочёл|предпочитать / предпочесть} лететь, а не ехать на поезде. = This time he preferred to fly rather than go by train.
 
 # conj35 | Вернусь, доберусь, жду, путешествую | {Вернуться}: {вернусь}, {вернёшься}. {Добраться}: {доберусь}, {доберёшься}. {Ждать}: {жду}, {ждёшь}. {Путешествовать}: {путешествую}. {Советовать}: {советую}. {Предпочитать}: {предпочитаю}.
 Я {вернусь|вернуться} через неделю. = I will be back in a week.
@@ -173,7 +173,7 @@
 Многие туристы отдыхают {за рубежом}. = Many tourists holiday abroad.
 Они переехали {за рубеж} в прошлом году. = They moved abroad last year.
 Он вернулся {из-за рубежа} в мае. = He returned from abroad in May.
-Мы отправили посылку {за рубеж}. = We sent a parcel abroad.
+Брат живёт в Канаде, и мы отправили ему посылку {за рубеж}. = My brother lives in Canada, and we sent him a parcel abroad.
 Этот препарат сделан {за рубежом}. = This medicine is made abroad.
 
 # put | Путь: a noun of its own | {Путь} is masculine but declines unusually: genitive, dative and prepositional {пути}, instrumental {путём}.
@@ -192,15 +192,15 @@
 Баранина считается главным {блюдом|блюдо} местной кухни. = Lamb is considered the main dish of the local cuisine.
 Он считается хорошим {гидом|гид}. = He is considered a good guide.
 Этот остров считается {курортом|курорт}. = This island is considered a resort.
-Гид посоветовал {туристам|турист} взять тёплые вещи. = The guide advised the tourists to take warm things.
+Гид посоветовал всем {туристам|турист} взять тёплые вещи. = The guide advised all the tourists to take warm things.
 Врач советует {отцу|отец} есть меньше жирного. = The doctor advises Father to eat less fatty food.
 Я советую {тебе|ты} попробовать местную кухню. = I advise you to try the local cuisine.
 Мы ждём {брата|брат} в аэропорту. = We are waiting for my brother at the airport.
-Гид ждёт {туристов|турист} у автобуса. = The guide is waiting for the tourists by the bus.
+Гид ждёт своих {туристов|турист} у автобуса. = The guide is waiting for his tourists by the bus.
 Таможенник ждёт следующего {пассажира|пассажир}. = The customs officer is waiting for the next passenger.
 Она ждёт {сестру|сестра} у входа в отель. = She is waiting for her sister at the hotel entrance.
 Дети ждут {отца|отец} из командировки. = The children are waiting for their father to come back from his business trip.
-Официант оставил счёт на столе и ждёт {гостей|гость} у выхода. = The waiter has left the bill on the table and is waiting for the guests at the exit.
+Официант оставил счёт на столе и ждёт своих {гостей|гость} у выхода. = The waiter has left the bill on the table and is waiting for his guests at the exit.
 Мы остановились в {отеле|отель} у моря. = We stayed at a hotel by the sea.
 Они отдыхают на {курорте|курорт}. = They are on holiday at a resort.
 На {борту|борт|борте, борта, борт} самолёта сто пассажиров. = There are a hundred passengers on board the plane.

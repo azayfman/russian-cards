@@ -85,7 +85,7 @@
 Сегодня ветер {с} юга, поэтому тепло. = Today the wind is from the south, so it is warm.
 Вам привет {от} Анны! = Anna says hello to you!
 В нашей группе есть студенты {из} Германии. = There are students from Germany in our group.
-Такси едет {с} вокзала в центр. = The taxi is going from the station to the centre.
+Такси едет {с|-|из, в, на} вокзала в центр. = The taxi is going from the station to the centre.
 Этот шарф — подарок {от} бабушки. = This scarf is a present from Grandmother.
 Утром мы поехали {из} аэропорта в гостиницу. = In the morning we drove from the airport to the hotel.
 Друзья шли {с} концерта и пели. = The friends were walking from the concert and singing.
@@ -98,7 +98,7 @@
 Студенты идут {с} урока в столовую. = The students are going from the lesson to the mess hall.
 Наш новый сосед {из} России. = Our new neighbour is from Russia.
 Эти красивые цветы {от} мужа. = These beautiful flowers are from my husband.
-В воскресенье мы ехали {с} озера три часа. = On Sunday we drove three hours from the lake.
+В воскресенье мы ехали {с|-|из, в, на} озера три часа. = On Sunday we drove three hours from the lake.
 Командир только что приехал {из} штаба. = The commander has just arrived from headquarters.
 Далеко ли {от} вокзала до гостиницы? = Is it far from the station to the hotel?
 
@@ -116,8 +116,8 @@
 {Откуда} эти туристы? — Из Китая. = Where are these tourists from? — From China.
 {Куда} мы поедем в отпуск? — На Байкал. = Where shall we go on vacation? — To Lake Baikal.
 {Где} висит карта? — На стене. = Where is the map hanging? — On the wall.
-Я не знаю, {откуда} он приехал. = I don't know where he came from.
-Скажите, {куда} идёт этот поезд? = Tell me, where is this train going?
+Я не знаю, {откуда} он приехал: из Москвы или из Киева. = I don't know where he came from: Moscow or Kyiv.
+Скажите, {куда} идёт этот поезд: в Москву или в Минск? = Tell me, where is this train going: to Moscow or to Minsk?
 
 # tam3 | Там, туда, оттуда | {Там} is «there» as a place, {туда} is «to there», {оттуда} is «from there». | там, туда, оттуда
 Он был в Москве и только что приехал {оттуда}. = He was in Moscow and has just come from there.
@@ -127,7 +127,7 @@
 Видишь остров? Давай поплывём {туда}! = See the island? Let's sail there!
 Брат служит на Урале. {Там} холодная зима. = My brother serves in the Urals. The winter is cold there.
 Не ходи {туда}: это опасно. = Don't go there: it is dangerous.
-Она поехала в деревню и пишет {оттуда} письма. = She went to the village and writes letters from there.
+Она поехала в деревню и пишет {оттуда|-|туда, сюда, куда} письма. = She went to the village and writes letters from there.
 Это хорошая гостиница. Мы были {там} в прошлом году. = It is a good hotel. We were there last year.
 Командир в штабе. Я только что {оттуда}. = The commander is at headquarters. I have just come from there.
 
@@ -139,7 +139,7 @@
 {Здесь} нельзя курить. = You must not smoke here.
 Как попасть {отсюда} на вокзал? = How do I get from here to the station?
 Идите {сюда}, здесь есть свободное место. = Come here, there is a free seat here.
-{Отсюда} хорошо видно море. = You can see the sea well from here.
+{Отсюда|-|Сюда, Туда, Куда} хорошо видно море. = You can see the sea well from here.
 Мы приехали {сюда} на каникулы. = We came here for the school break.
 Летом {здесь} очень приятно. = It is very pleasant here in summer.
 
@@ -269,14 +269,14 @@
 Ребёнок {сидит} на стуле и ест кашу. = The child is sitting on a chair eating porridge.
 Ключ {лежит} в кармане. = The key is in the pocket.
 Стул {стоит} у окна. = The chair stands by the window.
-Бутылка {стоит} в холодильнике. = The bottle is standing in the fridge.
+Бутылка {стоит|-|висит, стоят, висят} в холодильнике. = The bottle is standing in the fridge.
 
 # pos.pl | Лежат, стоят, висят or сидят | The same four verbs for several things: flat things {лежат}, upright things {стоят}, things on a wall {висят}, people and animals {сидят}. | лежат, стоят, висят, сидят
 Ключи {лежат} на столе. = The keys are lying on the table.
 Часы {висят} на стене. = The clock hangs on the wall.
 Стулья {стоят} у стены. = The chairs stand by the wall.
 Дети {сидят} в классе. = The children are sitting in the classroom.
-Брюки {висят} в шкафу. = The trousers are hanging in the wardrobe.
+Брюки {висят|-|висит, стоят, стоит} в шкафу. = The trousers are hanging in the wardrobe.
 Журналы {лежат} на диване. = The magazines are lying on the sofa.
 Солдаты {стоят} на построении. = The soldiers are standing in formation.
 Картины {висят} в музее. = The paintings hang in the museum.
@@ -302,13 +302,13 @@
 Он {сидит|сидеть} в библиотеке каждый вечер. = He sits in the library every evening.
 
 # time3 | На неделю, через неделю, or just неделю | How long you plan to be away: {на} + accusative ({еду на неделю}). How long something actually lasted: no preposition ({был там неделю}). Counting from now: {через} ({через неделю}). | на, через, —
-Мы едем в отпуск {на} две недели. = We are going on vacation for two weeks.
+Мы едем в отпуск {на} две недели: с первого по четырнадцатое июля. = We are going on vacation for two weeks: from the first to the fourteenth of July.
 Он был в командировке {—} месяц. = He was on a business trip for a month.
 Отпуск начнётся {через} неделю. = The vacation starts in a week.
-Я еду в Москву {на} три дня. = I am going to Moscow for three days.
+В Москве я буду недолго: еду туда всего {на} три дня. = I shall not be in Moscow long: I am going there for only three days.
 Мы жили на юге {—} всё лето. = We lived in the south all summer.
 Поезд будет {через} час. = The train will be here in an hour.
-Он поехал в командировку {на} полтора месяца. = He went on a business trip for a month and a half.
+Он поехал в командировку {на} полтора месяца и вернётся только в мае. = He has gone on a business trip for a month and a half and will not be back until May.
 Они отдыхали на море {—} десять дней. = They were on holiday at the sea for ten days.
 {Через} год я закончу институт. = In a year I will finish the institute.
 Дай мне словарь {на} минуту. = Give me the dictionary for a minute.
@@ -316,7 +316,7 @@
 Самолёт полетит {через} двадцать минут. = The plane will take off in twenty minutes.
 Родители поехали в деревню {на} выходные. = My parents went to the village for the weekend.
 Он служил на севере {—} два года. = He served in the north for two years.
-Мы пойдём в отпуск {через} месяц. = We will go on leave in a month.
+Сейчас май, а в отпуск мы пойдём только {через} месяц, в июне. = It is May now, and we will not go on leave for another month, in June.
 Она взяла книгу в библиотеке {на} неделю. = She borrowed the book from the library for a week.
 Дождь шёл {—} всю ночь. = It rained all night.
 Урок начнётся {через} пять минут. = The lesson begins in five minutes.

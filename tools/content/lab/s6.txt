@@ -112,26 +112,26 @@
 {Днём}, в час, мы обедаем. = During the day, at one, we have lunch.
 {Вечером}, после работы, я дома. = In the evening, after work, I am at home.
 Завтракаем мы {утром}. = We have breakfast in the morning.
-{Ночью} на улице темно. = At night it is dark outside.
+{Ночью|-|Днём, Вчера, Завтра} на улице темно. = At night it is dark outside.
 Ужинаем мы {вечером}. = We have supper in the evening.
-{Днём} дети в школе. = During the day the children are at school.
+{Днём|-|Ночью, Вчера, Завтра} дети в школе. = During the day the children are at school.
 Этот завод работает и днём, и {ночью}, когда все спят. = This factory works both by day and at night, when everyone is asleep.
 Солнце встаёт {утром}. = The sun rises in the morning.
 {Вечером} мы смотрим телевизор и идём спать. = In the evening we watch television and go to bed.
-{Днём} солнечно и тепло. = During the day it is sunny and warm.
+{Днём|-|Ночью, Вчера, Завтра} солнечно и тепло. = During the day it is sunny and warm.
 
 # days | Позавчера, вчера, сегодня, завтра, послезавтра | Five days in a row: {позавчера}, {вчера}, {сегодня}, {завтра}, {послезавтра}. | позавчера, вчера, сегодня, завтра, послезавтра
 Сегодня вторник. {Вчера} был понедельник. = Today is Tuesday. Yesterday was Monday.
 Сегодня вторник. {Завтра} будет среда. = Today is Tuesday. Tomorrow will be Wednesday.
 Сегодня вторник. {Позавчера} было воскресенье. = Today is Tuesday. The day before yesterday was Sunday.
 Сегодня вторник. {Послезавтра} будет четверг. = Today is Tuesday. The day after tomorrow will be Thursday.
-{Вчера} я был дома, а сегодня работаю. = Yesterday I was at home, and today I am working.
-Сегодня я работаю, а {завтра} буду отдыхать. = Today I am working, and tomorrow I will rest.
+Сегодня среда. {Вчера}, во вторник, я был дома. = Today is Wednesday. Yesterday, on Tuesday, I was at home.
+Сегодня суббота. {Завтра}, в воскресенье, я буду отдыхать. = Today is Saturday. Tomorrow, on Sunday, I will rest.
 {Сегодня} холодно, а вчера было тепло. = Today it is cold, and yesterday it was warm.
 Сегодня пятница. {Позавчера} была среда. = Today is Friday. The day before yesterday was Wednesday.
 Сегодня пятница. {Послезавтра} будет воскресенье. = Today is Friday. The day after tomorrow will be Sunday.
-{Вчера} бабушка была в поликлинике. = Yesterday Grandmother was at the clinic.
-{Завтра} мы будем в деревне. = Tomorrow we will be in the village.
+Сегодня пятница. {Вчера}, в четверг, бабушка была в поликлинике. = Today is Friday. Yesterday, on Thursday, Grandmother was at the clinic.
+Сегодня понедельник. {Завтра}, во вторник, мы будем в деревне. = Today is Monday. Tomorrow, on Tuesday, we will be in the village.
 Сегодня суббота. {Вчера} была пятница. = Today is Saturday. Yesterday was Friday.
 
 # prep6 | Where: в городе, на заводе | For place, the noun after {в} or {на} takes {-е}: {в городе}, {в деревне}, {в аптеке}, {на заводе}, {на работе}.
@@ -153,23 +153,23 @@
 Позавчера они были в {театре|театр}. = The day before yesterday they were at the theatre.
 
 # blizko | Близко, далеко, недалеко | {Близко} near, {далеко} far, {недалеко} not far. | близко, далеко, недалеко
-Аптека {близко}: вот она, рядом. = The pharmacy is near: there it is, right beside us.
+Аптека {близко|-|далеко}: вот она, рядом. = The pharmacy is near: there it is, right beside us.
 Деревня {далеко}: сто километров. = The village is far: a hundred kilometres.
-Завод {недалеко}, можно идти пешком. = The factory is not far; you can walk.
+Завод {недалеко|-|далеко}, можно идти пешком. = The factory is not far; you can walk.
 Поликлиника очень {близко}, две минуты. = The clinic is very near, two minutes.
 Москва {далеко}, надо лететь. = Moscow is far; you have to fly.
-Бабушка живёт {недалеко}, на этой улице. = Grandmother lives not far away, on this street.
-Мой дом {близко}, вон он. = My house is near, there it is.
+Бабушка живёт {недалеко|-|далеко}, на этой улице. = Grandmother lives not far away, on this street.
+Мой дом {близко|-|далеко}, вон он. = My house is near, there it is.
 Это очень {далеко}: пять часов на поезде. = That is very far: five hours by train.
-Школа {недалеко}: десять минут пешком. = The school is not far: ten minutes on foot.
+Школа {недалеко|-|далеко}: десять минут пешком. = The school is not far: ten minutes on foot.
 Как {далеко} этот город? — Двести километров. = How far is this town? — Two hundred kilometres.
 
 # kazhetsya | Кажется, конечно, наверное | {Кажется} it seems; {конечно} of course; {наверное} probably. | кажется, конечно, наверное
 Ты знаешь, где аптека? — {Конечно}, знаю: я там работаю! = Do you know where the pharmacy is? — Of course I do: I work there!
-Где дедушка? — Не знаю точно. {Наверное}, дома. = Where is Grandfather? — I don't know for sure. Probably at home.
-Это твой дядя? — {Кажется}, да, но я плохо вижу. = Is that your uncle? — It seems so, but I can't see well.
+Где дедушка? — Не знаю точно. {Наверное|-|Конечно}, дома. = Where is Grandfather? — I don't know for sure. Probably at home.
+Это твой дядя? — {Кажется|-|Конечно}, да, но я плохо вижу. = Is that your uncle? — It seems so, but I can't see well.
 Вы живёте в этом городе? — {Конечно}! Я здесь родился. = Do you live in this town? — Of course! I was born here.
 Она сейчас на работе? — {Наверное}. Обычно днём она работает. = Is she at work now? — Probably. She usually works during the day.
-{Кажется}, завтра будет дождь: небо тёмное. = It looks as if it will rain tomorrow: the sky is dark.
+{Кажется|-|Конечно}, завтра будет дождь, но я не знаю точно. = It looks as if it will rain tomorrow, but I don't know for sure.
 Ты будешь дома вечером? — {Конечно}, как всегда. = Will you be at home in the evening? — Of course, as always.
-Он, {наверное}, живёт далеко: он всегда опаздывает. = He probably lives far away: he is always late.
+Я не знаю, где он живёт. {Наверное|-|Конечно}, далеко: он всегда опаздывает. = I don't know where he lives. Probably far away: he is always late.

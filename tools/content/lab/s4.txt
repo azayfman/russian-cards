@@ -5,26 +5,26 @@
 Это их {мужья|муж|мужи, мужа, мужу}. = These are their husbands.
 Это мои {сёстры|сестра|сестры, сестра, сестру}. = These are my sisters.
 Это их {жёны|жена|жены, жена, жену}. = These are their wives.
-Это наши {дочери|дочь|дочи, дочь, дочки}. = These are our daughters.
-Здесь {люди|человек|человеки, человека, человек}. = There are people here.
+Это наши {дочери|дочь|дочи, дочь, дочеря}. = These are our daughters.
+Здесь наши {люди|человек|человеки, человека, человек}. = Our people are here.
 Это наши {дети|ребёнок|ребёнки, ребёнка, ребёнок}. = These are our children.
 Это наши {матери|мать|мати, мать, матерь}. = These are our mothers.
 Вот мои {письма|письмо|письмы, письмо, письме}. = Here are my letters.
 Вот ваши {слова|слово|словы, слово, слове}. = Here are your words.
 Это русские {имена|имя|имя, имени, имены}. = These are Russian first names.
 Вот наши {гаражи|гараж|гаража, гараж, гараже}. = Here are our garages.
-Это {словари|словарь|словаря, словарь, словаре}. = These are dictionaries.
-Это {кольца|кольцо|кольцы, кольцо, кольце}. = These are rings.
+Это наши {словари|словарь|словаря, словарь, словаре}. = These are our dictionaries.
+Это наши {кольца|кольцо|кольцы, кольцо, кольце}. = These are our rings.
 Это наши {отцы|отец|отецы, отца, отец}. = These are our fathers.
 Это новые {самолёты|самолёт|самолёта, самолёт, самолёте}. = These are new planes.
 Это мои {подруги|подруга|подругы, подруга, подругу}. = These are my girl friends.
-Это {машины|машина|машини, машина, машину}. = These are cars.
-Это {граждане|гражданин|гражданины, гражданина, гражданин} России. = These are citizens of Russia.
+Это наши {машины|машина|машини, машина, машину}. = These are our cars.
+Они {граждане|гражданин|гражданины, гражданина, гражданин} России. = They are citizens of Russia.
 Это русские {буквы|буква|букви, буква, букву}. = These are Russian letters.
 Вот наши {парни|парень|пареньи, парня, парень}. = Here are our lads.
 Это мои {товарищи|товарищ|товарищы, товарища, товарищ}. = These are my comrades.
 
-# pl.only | Деньги, очки, часы, родители | Some nouns have no singular. Words that go with them are plural: {мои деньги}, {новые очки}, {наши родители}. | мой, моя, моё, мои
+# pl.only | Деньги, очки, часы, родители | Some nouns are used in the plural, and a few have no singular at all. Words that go with them are plural: {мои деньги}, {новые очки}, {наши родители}. | мой, моя, моё, мои
 Где {мои} деньги? = Where is my money?
 Это {мои} очки. = These are my glasses.
 Вот {мои} часы. = Here is my watch.

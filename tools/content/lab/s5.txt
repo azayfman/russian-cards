@@ -115,7 +115,7 @@
 Отец {в} гараже. = Father is in the garage.
 Книги стоят {на} полке. = The books are on the shelf.
 Командир {в} казарме. = The commander is in the barracks.
-Письмо {в} столе. = The letter is in the desk.
+Письмо {в} сумке. = The letter is in the bag.
 Часы {на} стене. = The clock is on the wall.
 Учительница {в} школе. = The teacher is at school.
 Медсестра работает {в} больнице. = The nurse works at the hospital.

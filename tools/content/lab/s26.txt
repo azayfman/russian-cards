@@ -30,7 +30,7 @@
 У меня денег {меньше|маленький}, чем у тебя. = I have less money than you.
 Сегодня я чувствую себя {лучше|хороший}. = Today I feel better.
 Погода стала ещё {хуже|плохой}. = The weather has become even worse.
-Эта монета гораздо {старее|старый}, чем та. = This coin is much older than that one.
+Эта монета гораздо {старее|старый|старая, старой, старейшая}, чем та. = This coin is much older than that one.
 Жить в деревне {спокойнее|спокойный|спокойный, спокойно, спокойная}, чем в городе. = Life in the country is calmer than in town.
 Он {умнее|умный}, чем кажется. = He is cleverer than he seems.
 Этот фильм {скучнее|скучный}, чем книга. = This film is duller than the book.
@@ -97,7 +97,7 @@
 По {четвергам|четверг} у него тренировка. = On Thursdays he has training.
 По {праздникам|праздник} вся семья собирается вместе. = On holidays the whole family gets together.
 По {выходным|выходной|выходной, выходные, выходных} мы ходим в поход. = At weekends we go hiking.
-По {дням|день} он спит, а по ночам работает. = By day he sleeps, and by night he works.
+По {вечерам|вечер} он учится, а по ночам работает. = In the evenings he studies, and at night he works.
 По {вечерам|вечер} молодёжь собирается на площади. = In the evenings the young people gather in the square.
 
 # dat.pl.adj | Dative plural: adjectives in -ым, -им | Adjectives and possessives take {-ым / -им} in the dative plural: {новым друзьям}, {своим родителям}, {маленьким детям}.
@@ -243,12 +243,12 @@
 Мать никогда не {разрешала|разрешать / разрешить} детям гулять ночью. = Their mother never let the children go out at night.
 После перерыва он {продолжил|продолжать / продолжить} рассказ. = After the break he went on with his story.
 Дождь {продолжался|продолжаться / продолжиться} весь день. = The rain went on all day.
-Фильм нам очень {понравился|нравиться / понравиться}. = We liked the film very much.
+Вчера мы посмотрели новый фильм, и он нам очень {понравился|нравиться / понравиться}. = Yesterday we watched a new film, and we liked it very much.
 В школе ему {нравилась|нравиться / понравиться} история. = At school he liked history.
-В двадцать лет он {увлёкся|увлекаться / увлечься} фотографией. = At twenty he took up photography.
+В двадцать лет он {увлёкся|увлекаться / увлечься} фотографией и с тех пор не расстаётся с камерой. = At twenty he took up photography, and since then he has never been without a camera.
 В молодости она {увлекалась|увлекаться / увлечься} танцами. = In her youth she was keen on dancing.
 Турист {сфотографировал|фотографировать / сфотографировать} церковь и пошёл дальше. = The tourist took a photograph of the church and walked on.
-Музыка {помешала|мешать / помешать} мне закончить работу. = The music kept me from finishing my work.
+Музыка {помешала|мешать / помешать} мне, и я не закончил работу вовремя. = The music got in my way, and I did not finish the work on time.
 
 # vmesto | Вместо + genitive | {Вместо} «instead of» takes the genitive: {вместо чая}, {вместо брата}.
 Вместо {чая|чай} он пьёт сок. = Instead of tea he drinks juice.
@@ -272,7 +272,7 @@
 Он увлекается {историей|история}. = He is keen on history.
 Она увлеклась {театром|театр}. = She became keen on the theatre.
 Дедушка увлекается {рыбалкой|рыбалка}. = Grandfather is keen on fishing.
-Наша дочь увлекается {танцем|танец}. = Our daughter is keen on dance.
+Наша дочь увлекается {плаванием|плавание}. = Our daughter is keen on swimming.
 
 # meshat | Мешать, разрешать + dative | The person disturbed or allowed stands in the dative: {не мешай брату}, {разрешил сыну}.
 Не мешай {брату|брат}: он занимается. = Don't disturb your brother: he is studying.
@@ -281,7 +281,7 @@
 Не мешайте {водителю|водитель}. = Don't distract the driver.
 Мать не разрешает {дочери|дочь} гулять поздно. = The mother doesn't let her daughter stay out late.
 Шум мешает {нам|мы} работать. = The noise keeps us from working.
-Врач разрешил {больному|больной|больной, больного, больным} вставать. = The doctor allowed the patient to get up.
+Врач разрешил {больному|больной|больного, больном, больными} вставать. = The doctor allowed the patient to get up.
 Простите, я {вам|вы} не мешаю? = Excuse me, am I disturbing you?
 Командир разрешил {солдату|солдат} позвонить домой. = The commander allowed the soldier to call home.
 Дети мешают {бабушке|бабушка} отдыхать. = The children are keeping Grandmother from resting.

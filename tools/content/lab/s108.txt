@@ -46,7 +46,7 @@
 # asp108 | Depicted once, or kept depicting | Perfective for one finished work or act: {изобразил}, {помолился}, {обрёл}, {снял}, {поставил}, {написал}, {сыграл}. Imperfective for a process or a habit.
 Художник {изобразил|изображать / изобразить} на картине бурное море. = The artist depicted a stormy sea in the picture.
 Он всю жизнь {изображал|изображать / изобразить} простых людей. = All his life he depicted ordinary people.
-Перед дорогой бабушка {помолилась|молиться / помолиться}. = Before the journey Grandmother said a prayer.
+Перед дорогой бабушка {помолилась|молиться / помолиться}, и мы поехали. = Before the journey Grandmother said a prayer, and we set off.
 Она каждый вечер {молилась|молиться / помолиться} за детей. = Every evening she prayed for her children.
 В монастыре он {обрёл|обретать / обрести} покой. = In the monastery he found peace.
 Режиссёр {снял|снимать / снять} этот фильм за три месяца. = The director shot this film in three months.
@@ -55,12 +55,12 @@
 Этот режиссёр всегда {ставил|ставить / поставить} классику. = This director always staged the classics.
 Художник {написал|писать / написать} этот пейзаж за один день. = The artist painted this landscape in a single day.
 Он десять лет {писал|писать / написать} одну картину. = He spent ten years painting one picture.
-Актриса прекрасно {сыграла|играть / сыграть} главную роль. = The actress played the leading role beautifully.
+Актриса прекрасно {сыграла|играть / сыграть} главную роль и получила за неё премию. = The actress played the leading role beautifully and received a prize for it.
 Она тридцать лет {играла|играть / сыграть} на этой сцене. = She played on this stage for thirty years.
 Музей {открыл|открывать / открыть} выставку икон. = The museum has opened an exhibition of icons.
 Поездка на море {вдохновила|вдохновлять / вдохновить} художника. = The trip to the sea inspired the artist.
 Природа всегда {вдохновляла|вдохновлять / вдохновить} поэтов. = Nature has always inspired poets.
-Труппа {выступила|выступать / выступить} в десяти городах. = The company performed in ten towns.
+За месяц труппа {выступила|выступать / выступить} в десяти городах. = In a month the company performed in ten towns.
 Летом труппа обычно {выступала|выступать / выступить} на юге. = In summer the company usually performed in the south.
 {Снимите|снимать / снять} фильм о нашем городе! = Make a film about our town!
 Художнику удалось {изобразить|изображать / изобразить} душу народа. = The artist managed to portray the soul of the people.

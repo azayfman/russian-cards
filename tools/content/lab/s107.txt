@@ -1,7 +1,7 @@
 # gov107 | Наблюдать за кем, проникнуть во что, годен к чему | {Наблюдать за}, {следить за} + instrumental. {Проникнуть в}, {внедриться в}, {призыв в} + accusative. {Уклонение от}, {отсрочка от}, {защита от} + genitive. {Годен к}, {доступ к} + dative. {Преимущество перед}, {долг перед} + instrumental. {Обвинить в} + prepositional.
 Разведка наблюдает за {посольством|посольство}. = Intelligence is keeping watch on the embassy.
 Шпион два года наблюдал за {учёным|учёный|учёный, учёного, учёному}. = The spy kept watch on the scientist for two years.
-Хакеры проникли в {сеть|сеть} министерства. = Hackers penetrated the ministry's network.
+Хакеры проникли в {сеть|сеть|сетью, сетям, сетях} министерства. = Hackers penetrated the ministry's network.
 Агент проник на {территорию|территория} завода. = The agent got into the grounds of the factory.
 Шпион внедрился в {ведомство|ведомство} пять лет назад. = The spy infiltrated the department five years ago.
 Весной начинается призыв в {армию|армия}. = The call-up to the army begins in spring.
@@ -21,7 +21,7 @@
 За {слежку|слежка} отвечает другое ведомство. = Another department is responsible for surveillance.
 За этот {подвиг|подвиг} он получил награду. = He received a decoration for this feat.
 Он рассказал о {сути|суть} дела. = He explained the essence of the matter.
-Перехват {сообщений|сообщение} помог раскрыть шпиона. = The interception of messages helped to expose the spy.
+Перехват нескольких {сообщений|сообщение} помог раскрыть шпиона. = The interception of several messages helped to expose the spy.
 После {отбора|отбор} осталось десять новобранцев. = After the selection ten recruits remained.
 Он служит в {разведке|разведка} десять лет. = He has served in intelligence for ten years.
 Срок срочной {службы|служба} — один год. = The term of compulsory service is one year.
@@ -29,7 +29,7 @@
 # dat107 | Verbs that take the dative | {Подчиняться}, {приказывать}, {служить}, {доверять}, {изменять}, {угрожать}, {докладывать}, {помогать}, {мешать} are followed by the dative.
 Солдат подчиняется {командиру|командир}. = A soldier obeys his commander.
 Все военные подчиняются {уставу|устав}. = All servicemen obey the regulations.
-Офицер приказал {солдатам|солдат} остановиться. = The officer ordered the soldiers to halt.
+Офицер приказал всем {солдатам|солдат} остановиться. = The officer ordered all the soldiers to halt.
 Он честно служит {родине|родина}. = He serves his country honestly.
 Командир доверяет своим {офицерам|офицер}. = The commander trusts his officers.
 Шпион изменил {родине|родина} за деньги. = The spy betrayed his country for money.
@@ -49,7 +49,7 @@
 Шпион {внедрился|внедряться / внедриться} в ведомство под чужим именем. = The spy infiltrated the department under an assumed name.
 Армия {отразила|отражать / отразить} нападение. = The army repelled the attack.
 Солдаты всю ночь {отражали|отражать / отразить|отразили, отражает, отразят} атаки противника. = All night the soldiers were beating off the enemy's attacks.
-Агент {подслушал|подслушивать / подслушать} разговор двух генералов. = The agent overheard a conversation between two generals.
+Агент {подслушал|подслушивать / подслушать} разговор двух генералов и сразу передал его в центр. = The agent overheard a conversation between two generals and at once passed it on to the centre.
 Соседка часто {подслушивала|подслушивать / подслушать} у двери. = The neighbour often listened at the door.
 Солдат {подчинился|подчиняться / подчиниться} приказу. = The soldier obeyed the order.
 Он никогда никому не {подчинялся|подчиняться / подчиниться}. = He never obeyed anyone.
@@ -58,11 +58,11 @@
 Его {призвали|призывать / призвать} в армию в восемнадцать лет. = He was called up to the army at eighteen.
 Каждую весну в армию {призывали|призывать / призвать} тысячи молодых людей. = Every spring thousands of young men were called up to the army.
 Он {уклонился|уклоняться / уклониться} от службы и уехал за рубеж. = He dodged service and went abroad.
-Специалисты {расшифровали|расшифровывать / расшифровать|расшифровывали, расшифруют, расшифровывают} сообщение за час. = The specialists decoded the message in an hour.
+Вчера специалисты {расшифровали|расшифровывать / расшифровать|расшифровывали, расшифруют, расшифровывают} сообщение всего за час. = Yesterday the specialists decoded the message in just an hour.
 Разведка {перехватила|перехватывать / перехватить} письмо шпиона. = Intelligence intercepted the spy's letter.
 Не {разглашайте|разглашать / разгласить} эту информацию. = Do not disclose this information.
 Брат {отслужил|служить / отслужить} год и вернулся домой. = My brother served his year and came home.
-Дед {служил|служить / отслужить} на флоте пять лет. = Grandfather served in the navy for five years.
+Дед долго {служил|служить / отслужить} на флоте: с двадцати до тридцати лет. = Grandfather served in the navy for a long time: from the age of twenty to thirty.
 Хакерам не удалось {взломать|взламывать / взломать} шифр. = The hackers did not manage to break the cipher.
 
 # conj107 | Вербую, взломаю, отражу, проникну, подчинюсь | {Вербовать}: {вербую}, {вербует}. {Взломать}: {взломаю}, {взломает}. {Отразить}: {отражу}, {отразит}. {Проникнуть}: {проникну}, {проникнет}; past {проник}, {проникла}. {Подчиниться}: {подчинюсь}, {подчинится}. {Следить}: {слежу}, {следит}.
@@ -78,7 +78,7 @@
 Я {подчиняюсь|подчиняться} только уставу. = I obey only the regulations.
 Кому вы {подчиняетесь|подчиняться}? = Whom do you answer to?
 Агент {проникнет|проникнуть} в здание ночью. = The agent will get into the building at night.
-Шпион {проник|проникнуть|проникнул, проникла, проникли} в штаб. = The spy got into headquarters.
+Шпион {проник|проникнуть|проникло, проникла, проникли} в штаб. = The spy got into headquarters.
 Разведчица {проникла|проникнуть|проник, проникло, проникли} в посольство. = The woman agent got into the embassy.
 Он никогда не {разгласит|разгласить} тайну. = He will never disclose the secret.
 Я не {разглашу|разгласить} ваше имя. = I will not disclose your name.
