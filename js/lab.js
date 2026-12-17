@@ -11,6 +11,16 @@ export const labHooks = { refresh() { }, tab() { return ''; } };
 export const QTYPES = ['Main idea', 'Detail', 'Inference', 'Cause and effect', 'Purpose', 'Tone and attitude', 'Meaning in context', 'Order and time', 'Who or what is meant', 'Numbers and amounts'];
 const ROLES = [['Best answer', 'ok'], ['True, but not the best answer', 'mid'], ['Tempting, but the text does not say it', 'no'], ['Ruled out by the text', 'no']];
 export const LEVELS = [['x1', '1', 'Notes, signs and short messages'], ['x1p', '1+', 'Announcements, letters, simple news'], ['x2', '2', 'News reports and factual articles'], ['x2p', '2+', 'Longer reports with background and opinion'], ['x3', '3', 'Commentary, argument, implied meaning']];
+// Settings arrive from storage and from imported backups, so every one is checked before it is used.
+const SET_OPT = { labScope: ['cur', 'upto', 'pick'], labInput: ['choose', 'type', 'mix'], labN: [20, 10, 30, 50], labEn: ['after', 'always', 'never'], labRule: ['wrong', 'always', 'never'], labQN: [10, 5, 15, 20], labQFeed: ['each', 'end'],
+  labGloss: ['after', 'never', 'always'], labAskEn: ['ask', 'always', 'never'], labFont: [1, 0, 2, 3], labSrc: ['lesson', 'exam'], labLevel: LEVELS.map(l => l[0]) };      // the first of each is the default
+const SET_BOOL = { labHint: true, labTagFirst: false, labRetry: true, labSay: false, labStrike: true, labHalf: false, labTimer: false, labCount: true };
+function fixSet() {
+  for (const k in SET_OPT) if (!SET_OPT[k].includes(S[k])) S[k] = SET_OPT[k][0];
+  for (const k in SET_BOOL) if (typeof S[k] !== 'boolean') S[k] = SET_BOOL[k];
+  S.labL = Array.isArray(S.labL) ? [...new Set(S.labL.filter(n => Number.isInteger(n) && n > 0))] : [];
+  if (!Number.isInteger(S.labCur) || S.labCur < 0) S.labCur = 0;
+}
 const lname = n => n >= THEM0 ? 'Thematic unit ' + (n - 100) : 'Lesson ' + n;
 const lvName = k => 'Level ' + (LEVELS.find(l => l[0] === k) || ['', k])[1];
 const TIN = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
@@ -83,6 +93,7 @@ const missCount = kind => Object.keys(LB.miss).filter(f => f[0] === kind).reduce
 // ---------------------------------------------------------------- the Texts screen
 const ring = (p, label) => { const C = 2 * Math.PI * 42; return `<div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - clamp(p, 0, 1))}"/></svg><b><span>${Math.round(p * 100)}%<small>${label}</small></span></b></div>`; };
 export function renderLab() {
+  fixSet();
   const el = $('#v-lab');
   if (!IX) { el.innerHTML = `<div class="top"><h1 class="ru">Тексты<small>Loading…</small></h1></div>`; labIndex().then(() => { if (labHooks.tab() === 'lab') renderLab(); }); return; }
   const top = `<div class="top"><h1 class="ru">Тексты<small>Sentences, quick reads and analysis</small></h1><button class="ibtn" data-act="labStats" aria-label="Progress in this section">${ic('chart')}</button><button class="ibtn" data-act="labSet" aria-label="Options for this section">${ic('sliders')}</button></div>`;
@@ -139,7 +150,7 @@ function passSheet(upd) {
   upd ? sheetUpdate(html) : sheet(html, () => labHooks.refresh());
 }
 export const labRows = () => [
-  seg('labInput', 'Sentence drills: answer by', 'Mixed switches between choosing and typing', [['choose', 'Choosing'], ['type', 'Typing'], ['mix', 'Mixed']]),
+  seg('labInput', 'Sentence drills: answer by', 'Mixed switches between the two. A gap with no dictionary form under it always gives choices', [['choose', 'Choosing'], ['type', 'Typing'], ['mix', 'Mixed']]),
   seg('labN', 'Sentences per round', '', [[10, '10'], [20, '20'], [30, '30'], [50, '50']]),
   seg('labEn', 'English for each sentence', '', [['always', 'Always'], ['after', 'After I answer'], ['never', 'Never']]),
   tog('labHint', 'Dictionary form under the gap', 'Off leaves you to work out which word is missing'),
@@ -222,7 +233,7 @@ function draw(pool, n, keyOf) {
 let LS_NOTE = '';
 
 // ----- sentence drills
-async function startFill(o = {}) {
+async function startFill(o = {}) { fixSet();
   await labIndex(); const ls = o.n ? [o.n] : scopeLessons('s'), data = (await Promise.all(ls.map(n => file('s' + n)))).filter(Boolean); let pool = [];
   for (const d of data) for (const it of d.items) { const tag = d.tags[it[1]]; if (o.tag && tag[0] !== o.tag) continue; pool.push({ f: 's' + d.n, n: d.n, it, tag }); }
   if (o.redo) { pool = []; for (const f of Object.keys(LB.miss).filter(f => f[0] === 's')) { const d = await file(f); if (d) for (const it of d.items) if (missOf(f).has(it[0])) pool.push({ f, n: d.n, it, tag: d.tags[it[1]] }); } }
@@ -232,7 +243,7 @@ async function startFill(o = {}) {
 }
 function showFill(same) {
   const s = LS; clearTimeout(s.timer); s.go = null; head(); if (s.pos >= s.q.length) return finish();
-  const x = s.q[s.pos], it = x.it, old = same && s.cur, choose = old ? old.choose : it[5].length > 0 && (isDash(it[3]) || it[5].some(isDash) || S.labInput === 'choose' || (S.labInput === 'mix' && rnd(2) === 0));
+  const x = s.q[s.pos], it = x.it, old = same && s.cur, choose = old ? old.choose : it[5].length > 0 && (!it[4] || isDash(it[3]) || it[5].some(isDash) || S.labInput === 'choose' || (S.labInput === 'mix' && rnd(2) === 0));
   const q = s.cur = { x, done: false, choose, opts: old ? old.opts : choose ? shuffle([it[3], ...it[5]]) : null }, short = choose && q.opts.every(o => plain(o).length <= 13);
   lbody.innerHTML = `<div class="qcard lcard"><div class="qlabel">${S.labTagFirst ? esc(x.tag[1]) : lname(x.n) + (x.again ? ' · once more' : '')}</div><div class="lsent ru" id="lsent">${gapH(it)}</div>${it[4] && S.labHint ? `<div class="lhint ru">(${ruH(it[4])})</div>` : ''}<div class="len" id="len"${S.labEn === 'always' ? '' : ' hidden'}>${esc(it[6])}</div></div>` +
     (choose ? `<div class="opts${short ? ' two' : ''}">${q.opts.map((o, i) => `<button class="opt ru" data-act="labPick" data-i="${i}"><kbd>${i + 1}</kbd><span>${isDash(o) ? '— <small>no word</small>' : ruH(o)}</span></button>`).join('')}</div>`
@@ -263,7 +274,7 @@ function fillOverride() {
 }
 
 // ----- quick reads
-async function startQuick(o = {}) {
+async function startQuick(o = {}) { fixSet();
   await labIndex(); let pool = []; const fs = o.redo ? Object.keys(LB.miss).filter(f => f[0] === 'q') : scopeLessons('q').map(n => 'q' + n);
   for (const f of fs) { const d = await file(f); if (d) for (const it of d.items) if (!o.redo || missOf(f).has(it[0])) pool.push({ f, n: d.n, it }); }
   if (!pool.length) { toast(o.redo ? 'Nothing to retry' : 'No quick reads here yet', o.redo ? '' : 'Pick another lesson', 'info'); sfx('err'); return; }
@@ -293,7 +304,7 @@ function quickPick(i) {
 function toastOnce(k, a, b) { if (META.seenTips['lab' + k]) return; META.seenTips['lab' + k] = 1; save(); setTimeout(() => toast(a, b, 'bulb'), 500); }
 
 // ----- analysis: a passage and its questions
-async function startDeep(f, id) {
+async function startDeep(f, id) { fixSet();
   await labIndex(); const d = await file(f), P = d && d.items.find(p => p.id === id); if (!P) { toast('Couldn’t open that passage', 'Check the connection and try again', 'info'); sfx('err'); return; }
   closeSheets(); openSes('deep', { f, P, total: P.q.length, pick: P.q.map(() => null), ord: P.q.map(() => shuffle([0, 1, 2, 3])), struck: P.q.map(() => new Set()), en: false, looked: 0, redraw: () => { if (!LS.fin) { const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; } } });
   if (S.labTimer) LS.clock = setInterval(() => { if (LS && !LS.fin) $('#lcount').textContent = fmtSec((Date.now() - LS.t0) / 1000); }, 1000);
@@ -371,12 +382,12 @@ function menu() {
 
 // ---------------------------------------------------------------- taps
 export const LAB_ACT = {
-  labScope() { scopeSheet(); }, labTopics() { labIndex().then(topicsSheet); }, labPass() { labIndex().then(() => passSheet()); }, labStats() { labIndex().then(statsSheet); }, labSet() { setSheet(); },
+  labScope() { fixSet(); scopeSheet(); }, labTopics() { labIndex().then(topicsSheet); }, labPass() { fixSet(); labIndex().then(() => passSheet()); }, labStats() { labIndex().then(statsSheet); }, labSet() { fixSet(); setSheet(); },
   labGuide() { sheet(`${sheetHead('Reading for the best answer', '')}${GUIDE}`, null, { push: sheetOpen() }); },
   labPickL(el) { const n = +el.dataset.n, set = new Set(S.labL); set.has(n) ? set.delete(n) : set.add(n); setS('labL', [...set]); sfx(set.has(n) ? 'on' : 'off'); hap(); scopeSheet(true); },
   labPickAll() { const all = lessonKeys('s'); setS('labL', all.every(n => S.labL.includes(n)) ? [] : all); sfx('seg'); hap(); scopeSheet(true); },
   labGo(el) { const d = el.dataset, o = { redo: !!d.redo, tag: d.tag || null, n: d.n ? +d.n : 0 }; d.m === 'quick' ? startQuick(o) : startFill(o); },
-  labRead(el) { const d = el.dataset; if (d.next) { const fs = S.labSrc === 'exam' ? [S.labLevel] : scopeLessons('p').map(String); for (const k of fs) { const u = (IX.p[k] || []).find(p => !LB.pass['p' + k + ':' + p[0]]); if (u) return startDeep('p' + k, u[0]); } return; } startDeep(d.f, d.id); },
+  labRead(el) { fixSet(); const d = el.dataset; if (d.next) { const fs = S.labSrc === 'exam' ? [S.labLevel] : scopeLessons('p').map(String); for (const k of fs) { const u = (IX.p[k] || []).find(p => !LB.pass['p' + k + ':' + p[0]]); if (u) return startDeep('p' + k, u[0]); } return; } startDeep(d.f, d.id); },
   labWipe(el) { if (!el.dataset.armed) { el.dataset.armed = 1; el.querySelector('small').textContent = 'Tap again to erase it'; sfx('err'); hap('bad'); setTimeout(() => { delete el.dataset.armed; }, 3500); return; } labReset(); closeSheets(); toast('Texts progress reset', '', 'check'); labHooks.refresh(); },
   labQuit() {
     const s = LS; if (!s) return;
