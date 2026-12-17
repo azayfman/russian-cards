@@ -77,3 +77,44 @@ x To celebrate the cadets' graduation. // The cadets are the hosts, not the ones
 - Five hours, from eleven to four. // Eleven is when the meeting starts, not when the doors open.
 x Until one o'clock. // One o'clock is dinner.
 ^ Двери института открываются в десять часов | заканчивается в четыре часа
+
+@ Распорядок дня | расписание | The daily routine
+Распорядок дня в нашей части простой.
+В шесть утра — подъём, потом зарядка и завтрак. С восьми до часу идут занятия. В половине второго — обед, после обеда час отдыха. С трёх до шести снова занятия или работа в парке. Ужин — в половине седьмого. С семи до девяти — свободное время: можно читать, писать письма, смотреть телевизор. В десять все уже спят.
+В субботу занятия заканчиваются в час. После обеда — баня и уборка казармы. В воскресенье подъём на час позже, занятий нет, и после завтрака можно пойти в город.
+Новые солдаты говорят, что самое трудное — не занятия, а подъём. Старые говорят, что самое трудное — это воскресенье, когда нечего делать.
+= The daily routine in our unit is simple.
+= At six in the morning is reveille, then exercises and breakfast. From eight to one there are classes. At half past one is lunch, and after lunch an hour of rest. From three to six there are classes again, or work in the vehicle park. Supper is at half past six. From seven to nine is free time: one can read, write letters, watch television. By ten everyone is asleep.
+= On Saturday classes end at one. After lunch come the bathhouse and cleaning the barracks. On Sunday reveille is an hour later, there are no classes, and after breakfast one can go into town.
+= The new soldiers say that the hardest thing is not the classes but reveille. The old ones say that the hardest thing is Sunday, when there is nothing to do.
+* распорядок дня — daily routine; часть — unit; подъём — reveille, getting up; зарядка — morning exercises; занятие — class; отдых — rest; парк — (vehicle) park; свободное время — free time; баня — bathhouse; уборка — cleaning; казарма — barracks; нечего делать — nothing to do
+? [num] How many hours of classes or work are there on an ordinary weekday?
++ Eight: five before lunch and three after. // From eight to one, and from three to six.
+~ Most of the day. // True, but the timetable lets us count.
+- Five. // That is the morning alone.
+x Ten. // The afternoon block is three hours, not five.
+^ С восьми до часу идут занятия | С трёх до шести снова занятия или работа в парке
+? [infer] At what time do the soldiers get up on Sunday?
++ At seven. // An hour later than the usual six.
+~ Later than on weekdays. // True, and the hour can be worked out.
+- At six. // That is the weekday time.
+x At ten. // Ten is when everyone is asleep.
+^ В воскресенье подъём на час позже
+? [tone] What is the point of the last paragraph?
++ A wry contrast: newcomers suffer from the routine, old hands from its absence. // Reveille for the new, an empty Sunday for the old.
+~ Different soldiers find different things hard. // True, and the humour lies in what the old soldiers name.
+- Everyone agrees that classes are the hardest part. // Neither group names the classes.
+x The old soldiers love Sundays. // They call Sunday the hardest.
+^ самое трудное — не занятия, а подъём | самое трудное — это воскресенье, когда нечего делать
+? [detail] What happens on Saturday afternoon?
++ The bathhouse and the cleaning of the barracks. // «После обеда — баня и уборка казармы».
+~ No classes. // True, and the text says what there is instead.
+- Classes, as on other days. // On Saturday they end at one.
+x A trip into town. // That is possible on Sunday.
+^ После обеда — баня и уборка казармы
+? [detail] How long is the free time on a weekday evening?
++ Two hours, from seven to nine. // «С семи до девяти — свободное время».
+~ A couple of hours after supper. // True, and the hours are given.
+- From seven until ten. // By ten everyone is asleep; free time ends at nine.
+x There is none. // Two hours are set aside.
+^ С семи до девяти — свободное время

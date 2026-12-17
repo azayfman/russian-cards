@@ -79,3 +79,48 @@ x The frying pan has to cool. // The pan must be hot.
 - To let them cool so that the butter does not melt. // Cold pancakes are said to be less tasty.
 x To keep them for the next day. // Nothing is said about keeping them.
 ^ Ешьте блины горячими
+
+@ Записка мужу | записка | A note to a husband
+Саша!
+Купи, пожалуйста, к ужину: чёрный хлеб (не белый!), литр молока, десять яиц и полкило сыра.
+Если будет свежая рыба, возьми килограмм. Если рыбы не будет, купи курицу. Овощи не покупай: мама вчера привезла из деревни. Вина тоже не надо, его принесут гости.
+И не забудь торт! В «Продуктах» на углу торты плохие. Зайди в кондитерскую у метро, только помни, что она работает до семи.
+Деньги на столе. Сдачу можешь не возвращать, но торт должен быть.
+Оля
+= Sasha!
+= For supper please buy: black bread (not white!), a litre of milk, ten eggs and half a kilo of cheese.
+= If there is fresh fish, get a kilogram. If there is no fish, buy a chicken. Do not buy vegetables: Mum brought some from the country yesterday. No wine is needed either; the guests will bring it.
+= And do not forget the cake! The cakes at the Produkty on the corner are bad. Go to the confectioner's by the metro, only remember that it is open until seven.
+= The money is on the table. You need not give back the change, but there must be a cake.
+= Olya
+* полкило — half a kilo; свежий — fresh; привезти — to bring (by vehicle); гость — guest; забыть — to forget; угол — corner; зайти — to drop in; кондитерская — confectioner's; сдача — change
+? [infer] What should Sasha buy if the shop has no fresh fish?
++ A chicken instead. // «Если рыбы не будет, купи курицу».
+~ Something else for the main dish. // True, and the note says what.
+- Frozen fish. // The note names chicken as the substitute.
+x Nothing in its place. // A substitute is named.
+^ Если рыбы не будет, купи курицу
+? [cause] Why are vegetables not on the list?
++ Olya's mother brought some from the country the day before. // «Мама вчера привезла из деревни».
+~ There are already vegetables at home. // True, and the note says where they came from.
+- The guests will bring them. // The guests bring the wine.
+x Nobody in the family eats vegetables. // They have a fresh supply.
+^ Овощи не покупай: мама вчера привезла из деревни
+? [infer] What is the most important item, to judge by the note?
++ The cake: it is mentioned twice, and nothing else is insisted on so firmly. // «И не забудь торт!» and «торт должен быть».
+~ The cake. // True, and the last line shows how much weight it carries.
+- The fish. // The fish can be replaced by chicken.
+x The wine. // The wine is not to be bought at all.
+^ И не забудь торт | торт должен быть
+? [infer] What is happening this evening?
++ Guests are coming to supper. // The shopping is «к ужину», and «гости» will bring the wine.
+~ A special supper. // True, and the note says who is coming.
+- Olya's mother is moving in. // She only brought vegetables.
+x Sasha and Olya are eating out. // Everything is being bought for supper at home.
+^ Вина тоже не надо, его принесут гости
+? [detail] Where and by when should the cake be bought?
++ At the confectioner's by the metro, before seven. // The corner shop's cakes are bad.
+~ At a proper cake shop. // True, and the note gives its place and hours.
+- At the Produkty on the corner. // Its cakes are called bad.
+x Anywhere, at any time. // The note is specific on both points.
+^ Зайди в кондитерскую у метро, только помни, что она работает до семи

@@ -71,3 +71,48 @@ x To announce an extra weekend discount. // The weekend has no discount at all.
 - Children's gloves at a reduced price. // The gloves are free; nothing there is reduced.
 x Twenty percent off. // That is the women's department.
 ^ В детском отделе скидки нет
+
+@ Как вернуть покупку | правила магазина | How to return a purchase
+Уважаемые покупатели!
+Вещь, купленную в нашем магазине, можно вернуть в течение четырнадцати дней. Для этого нужны чек и сама вещь в том виде, в каком вы её купили: с ярлыками и без следов носки.
+Обувь, которую уже носили на улице, мы не принимаем. Бельё и носки вернуть нельзя.
+Если вы платили картой, деньги вернутся на карту в течение трёх дней. Если наличными — полу'чите их сразу.
+Вещи, купленные со скидкой больше пятидесяти процентов, не возвращаются. Их можно только обменять на другой размер, если он есть в магазине.
+Нет чека? Покажите сообщение от банка об оплате — этого достаточно.
+= Dear customers!
+= An item bought in our shop can be returned within fourteen days. For this you need the receipt and the item itself in the condition in which you bought it: with its labels and with no signs of wear.
+= Footwear that has already been worn outdoors we do not accept. Underwear and socks cannot be returned.
+= If you paid by card, the money will come back to the card within three days. If in cash, you get it at once.
+= Items bought at a discount of more than fifty percent are not returnable. They can only be exchanged for another size, if the shop has it.
+= No receipt? Show the bank's message about the payment: that is enough.
+* вещь — item, thing; вернуть — to return; в течение — within; чек — receipt; вид — condition, appearance; ярлык — label; след — trace, sign; носка — wear; бельё — underwear; носки — socks; наличные — cash; скидка — discount; обменять — to exchange; размер — size; оплата — payment; достаточно — enough
+? [infer] A customer bought a jacket at seventy percent off, and it turns out to be too small. What can he do?
++ Exchange it for a larger size, if the shop has one; he cannot get his money back. // Discounts above fifty percent: exchange only.
+~ Ask for another size. // True, and the rules add that a refund is excluded.
+- Return it for a refund within fourteen days. // Heavily discounted items are not returnable.
+x Nothing at all. // An exchange is allowed.
+^ Вещи, купленные со скидкой больше пятидесяти процентов, не возвращаются | Их можно только обменять на другой размер
+? [infer] A customer has lost her receipt but paid by card. Can she return a dress bought five days ago?
++ Yes: the bank's payment message replaces the receipt. // «Этого достаточно».
+~ Yes, if she can prove the purchase. // True, and the rules say what counts as proof.
+- No: without a receipt nothing is accepted. // The last paragraph makes an exception.
+x No: five days is too late. // The limit is fourteen days.
+^ Покажите сообщение от банка об оплате — этого достаточно
+? [detail] Which things can never be returned?
++ Underwear and socks. // «Бельё и носки вернуть нельзя».
+~ Certain personal items. // True, and they are named.
+- All footwear. // Only footwear already worn outdoors is refused.
+x Jackets and coats. // Nothing forbids returning them.
+^ Бельё и носки вернуть нельзя
+? [detail] How quickly is the money returned?
++ At once for cash, within three days for a card payment. // Fourth paragraph.
+~ It depends on how you paid. // True, and both cases are stated.
+- Within fourteen days in every case. // Fourteen days is the time allowed for the return itself.
+x Money is never returned. // It is, unless the discount was above fifty percent.
+^ Если вы платили картой, деньги вернутся на карту в течение трёх дней | Если наличными — получите их сразу
+? [infer] Why would shoes be refused although they were bought only yesterday?
++ Because they have been worn outdoors. // The time limit is not the only condition.
+~ Because they are no longer as they were when bought. // True, and the rules give the particular case.
+- Because footwear has a shorter time limit. // The limit is the same; the condition is what matters.
+x Because the receipt is missing. // A bank message would do.
+^ Обувь, которую уже носили на улице, мы не принимаем

@@ -81,3 +81,42 @@ x The trip takes place in winter. // «Даже летом» shows it is summer.
 - Free time on the beach. // The beach comes after lunch.
 x A ride around the island by ship. // Nothing of the kind is planned.
 ^ Сначала пойдём пешком через лес к старой церкви
+
+@ Три дня в горах | дневник | Three days in the mountains
+День первый. Приехали в шесть утра. От вокзала до гостиницы шли пешком целый час, потому что автобус уже ушёл. Номер маленький, окно выходит на стену. Весь день шёл дождь. Игорь говорит, что зря мы сюда поехали. Я молчу.
+День второй. Утром вышло солнце, и из-за стены показалась гора. Мы поднимались на неё четыре часа. Наверху было так красиво, что Игорь забыл сфотографировать. Вниз шли молча, но уже по другой причине.
+День третий. Уезжаем вечером. Игорь с утра спрашивает у хозяйки, свободен ли наш номер в августе. Про стену за окном он больше не говорит.
+= Day one. We arrived at six in the morning. From the station to the hotel we walked for a whole hour, because the bus had already gone. The room is small, and the window looks onto a wall. It rained all day. Igor says we should never have come here. I keep silent.
+= Day two. In the morning the sun came out, and from behind the wall a mountain appeared. We climbed it for four hours. At the top it was so beautiful that Igor forgot to take a photograph. We walked down in silence, but now for a different reason.
+= Day three. We leave in the evening. Since morning Igor has been asking the landlady whether our room is free in August. He no longer talks about the wall outside the window.
+* пешком — on foot; номер — hotel room; выходить на — to look onto; стена — wall; зря — for nothing, a mistake; молчать — to be silent; показаться — to appear; подниматься — to climb; наверху — at the top; вниз — down; причина — reason; хозяйка — landlady; свободен — free, vacant
+? [main] How does Igor's opinion of the trip change?
++ From regretting that they came to wanting to come back. // «Зря мы сюда поехали» on day one; asking about August on day three.
+~ He comes to like the place. // True, and the diary shows both ends of the change.
+- He goes on complaining to the end. // On day three he has stopped.
+x He liked it from the first day. // On day one he thought the trip a mistake.
+^ Игорь говорит, что зря мы сюда поехали | спрашивает у хозяйки, свободен ли наш номер в августе
+? [infer] What is the «другая причина» for their silence on the way down?
++ They were overwhelmed by what they had seen, not sulking as on the first day. // The first silence followed a complaint; the second, a view so fine that he forgot his camera.
+~ They were moved by the view. // True, and the phrase sets it against the first day's mood.
+- They had quarrelled at the top. // Nothing suggests a quarrel.
+x They were too tired to speak. // Tiredness is not mentioned; beauty is.
+^ Наверху было так красиво, что Игорь забыл сфотографировать | Вниз шли молча, но уже по другой причине
+? [cause] Why did they walk to the hotel?
++ They had missed the bus. // «Потому что автобус уже ушёл».
+~ There was no transport when they arrived. // True, and the diary says why.
+- The hotel is next to the station. // It was an hour's walk.
+x They wanted to see the town. // They walked because they had to.
+^ шли пешком целый час, потому что автобус уже ушёл
+? [infer] What does «из-за стены показалась гора» tell us about the first day?
++ The mountain was there all along, hidden by the rain. // Only the wall could be seen until the sun came out.
+~ The view from the window is better than it first seemed. // True, and the reason it first seemed poor was the weather.
+- The wall was pulled down overnight. // The wall is still there on day three.
+x They changed rooms. // It is the same room they ask about for August.
+^ Утром вышло солнце, и из-за стены показалась гора
+? [tone] What is the narrator's attitude to Igor?
++ Quietly amused: she lets his changing words speak for themselves. // «Я молчу», and the dry last sentence.
+~ Patient. // True, and there is gentle irony in it too.
+- Angry with him throughout. // She never reproaches him.
+x Indifferent. // She watches him closely.
+^ Про стену за окном он больше не говорит
