@@ -148,7 +148,7 @@ for n in sorted(raw, key=int):
     VOC[int(n)] = {'v': core, 'x': ex2}
 
 # ---------------------------------------------------------------- parts of speech + dictionary data
-INF = re.compile(r'^[а-яё́]+(?:ть|ться|ти|тись|чь|чься)$')
+INF = re.compile(r'^[а-яё́]+(?:ть|ться|ти́?|ти́?сь|чь|чься)$')
 def strip_notes(ru):
     s = re.sub(r'\([^)]*\)|\[[^\]]*\]', ' ', ru)
     s = re.sub(r'\+\s*(?:Acc|Gen|Dat|Prep|Instr?|Inst|Nom|Inf|inf|infinitive)\.?', ' ', s)
@@ -178,7 +178,7 @@ def one(s): return orlib.acc((s or '').split(',')[0].split(';')[0].strip())
 def tag(e):
     ru, en = e['ru'], e['en']
     vp = verb_parts(ru)
-    if vp and (en.lower().startswith('to ') or '(verb' in en): e['pos'] = 'v'; e['verbs'] = vp; return
+    if vp and (re.search(r'(?:^|[:;(]\s*)to [a-z(]', en.lower()) or '(verb' in en): e['pos'] = 'v'; e['verbs'] = vp; return
     h = head(ru)
     if re.fullmatch(r'[\d\s,.–-]+(?:st|nd|rd|th)?', en) or re.fullmatch(r'\d+(?:st|nd|rd|th)', en): e['pos'] = '#'
     if ' ' in h or not re.fullmatch(r'[а-яёА-ЯЁ́-]+', h):
@@ -261,13 +261,19 @@ for n in sorted(VOC):
 for k, v in VB.items():
     if v.get('p') and v['p'] not in VB: v.pop('p')
 # aspect pairs written as 'impf / pf' in the book but unknown to the dictionary
-for n in VOC:
-    for e in VOC[n]['v']:
+BOOKP = set()
+for kind, n in [(kd, m) for kd in ('v', 'x') for m in sorted(VOC)]:      # the official lists first, then the come-across lists
+    for e in VOC[n][kind]:
         vs = e.get('verbs') or []
-        if len(vs) == 2 and all(orlib.bare(x) in VB for x in vs):
-            a, b = (VB[orlib.bare(x)] for x in vs)
-            if a['a'] == 'impf' and b['a'] == 'pf':
-                a.setdefault('p', orlib.bare(vs[1])); b.setdefault('p', orlib.bare(vs[0]))
+        if len(vs) in (2, 3) and all(orlib.bare(x) in VB for x in vs):      # 'ходить – идти / пойти': the last two are the pair
+            a, b = (VB[orlib.bare(x)] for x in vs[-2:])
+            if a['a'] == 'impf' and b['a'] == 'pf':                           # the pair the course teaches wins over the dictionary's
+                ka, kb = orlib.bare(vs[-2]), orlib.bare(vs[-1])
+                if ka == kb: continue                                         # врезаться: the two differ only in stress
+                if ka not in BOOKP and (len(vs) == 2 or 'p' not in a): a['p'] = kb; BOOKP.add(ka)
+                if kb not in BOOKP: b['p'] = ka; BOOKP.add(kb)                # the first pair taught keeps the verb (ставить / поставить)
+for k, v in VB.items():
+    if v.get('p') == k: v.pop('p')
 
 # ---------------------------------------------------------------- lessons
 T = dict(old['t'])

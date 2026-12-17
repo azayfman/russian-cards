@@ -9,7 +9,7 @@ import { toast, sparkAt, pulse } from './ui.js';
 export const DRILLS = [
   ['stress', 'Stress', 'Tap the stressed vowel', 'music'], ['spell', 'Spell', 'Build the word', 'puzzle'], ['gender', 'Gender', 'Он, она́, оно́', 'swap'],
   ['cases', 'Cases', 'Decline the noun', 'layers'], ['verbs', 'Conjugate', 'Fill the verb table', 'list'], ['pairs', 'Aspect', 'Find the partner', 'repeat'],
-  ['numbers', 'Numbers', 'Hear it, write it', 'hash'], ['cloze', 'Sentences', 'Fill the gap', 'text'], ['build', 'Word order', 'Rebuild the sentence', 'sort'],
+  ['numbers', 'Numbers', 'Hear it, write it', 'hash'], ['cloze', 'Sentences', 'Fill the gap', 'text'], ['build', 'Word order', 'Rebuild the sentence', 'sort'], ['dictation', 'Dictation', 'Hear a sentence, build it', 'ear'],
   ['speak', 'Speak', 'Record and compare', 'mic'], ['alphabet', 'Alphabet', 'Letters and sounds', 'keyboard'], ['script', 'Handwriting', 'Read cursive', 'pencil'],
 ];
 // The headword of a card with its stress mark kept ("кни́га (f.)" -> "кни́га"); '' if it is not one plain word.
@@ -168,17 +168,20 @@ MODES.build = {
   show(c) {
     const s = SES, words = c.s.ru.replace(/[.!?…,«»—]/g, '').split(/\s+/).filter(Boolean), w = words.map(x => x.toLowerCase()), tiles = shuffle(w.map((x, i) => i)); let guard = 0; while (tiles.every((t, i) => t === i) && guard++ < 5) tiles.sort(() => Math.random() - .5);
     s.cur = { base: c, w, tiles: tiles.map(i => w[i]), order: tiles, used: [], done: false, say: c.s.ru, build: true };
-    sbody.innerHTML = `<div class="qcard"><div class="qlabel">Put the words in order</div><div class="q-main en sm">${esc(c.en)}</div></div><div class="slots" id="slots"></div><div class="bank" id="bank">${s.cur.tiles.map((x, i) => `<button class="tl word" data-act="btl" data-i="${i}">${ruH(x)}</button>`).join('')}</div><div id="res"></div>`;
-    sfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="skip">Don’t know</button><button class="btn p" data-act="check">Check</button></div>`; s.cur.check = giveUp => buildCheck(giveUp);
+    const audio = s.mode === 'dictation', head = audio ? `<div class="qcard"><div class="qlabel">Build what you hear</div><button class="lbig" data-act="say" data-say="${esc(c.s.ru)}" data-force="1" aria-label="Play again">${ic('speaker')}</button><div><button class="chip" data-act="say" data-say="${esc(c.s.ru)}" data-rate=".65" data-force="1">Slower</button></div><div id="lrev"></div></div>` : `<div class="qcard"><div class="qlabel">Put the words in order</div><div class="q-main en sm">${esc(c.en)}</div></div>`;
+    sbody.innerHTML = `${head}<div class="slots" id="slots"></div><div class="bank" id="bank">${s.cur.tiles.map((x, i) => `<button class="tl word" data-act="btl" data-i="${i}">${ruH(x)}</button>`).join('')}</div><div id="res"></div>`;
+    sfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="skip">Don’t know</button><button class="btn p" data-act="check">Check</button></div>`; s.cur.check = giveUp => buildCheck(giveUp); if (audio) speak(c.s.ru, { force: true });
   }
 };
+MODES.dictation = { drill: true, noCards: true, need: MODES.build.need, start: MODES.build.start, show: MODES.build.show };
 function buildDraw() { const q = SES.cur; $('#slots').innerHTML = q.used.map((ti, k) => `<button class="tl word" data-act="unbtl" data-k="${k}">${ruH(q.tiles[ti])}</button>`).join(''); $$('#bank .tl').forEach((b, i) => b.classList.toggle('used', q.used.includes(i))); }
 export function buildTap(i) { const q = SES.cur; if (!q || q.done || !q.build || q.used.includes(i)) return; q.used.push(i); sfx('tile'); hap(); buildDraw(); if (q.used.length === q.w.length) buildCheck(false); }
 export function buildBack(k) { const q = SES.cur; if (!q || q.done || !q.build) return; q.used.splice(k, 1); sfx('untile'); hap(); buildDraw(); }
 function buildCheck(giveUp) {
   const s = SES, q = s.cur; if (q.done) return; if (!giveUp && !q.used.length) return; const got = q.used.map(t => plain(q.tiles[t])).join(' '), ok = !giveUp && got === q.w.map(plain).join(' '); q.done = true;
   $('#slots').classList.add(ok ? 'ok' : 'no'); $('#res').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}"><b>${ok ? ruH(pickOne(PRAISE)) : giveUp ? 'Here it is' : 'One natural order is'}</b><span class="ans ru" style="font-size:19px">${ruH(q.say)}</span></div>`;
-  drillRec(q.base, ok, { xp: 10 }); fb(ok); speak(q.say, { force: true }); nextBtn(s, q.base, ok, Math.max(S.advMs, 1500));
+  const lr = $('#lrev'); if (lr) lr.innerHTML = `<div class="q-sub" style="margin-top:10px">${esc(q.base.en)}</div>`;
+  drillRec(q.base, ok, { xp: 10 }); fb(ok); if (s.mode !== 'dictation' || !ok) speak(q.say, { force: true }); nextBtn(s, q.base, ok, Math.max(S.advMs, 1500));
 }
 
 // ----- speak: listen, record yourself, compare
@@ -233,4 +236,4 @@ MODES.script = {
   }
 };
 // Trainers that need extra data loaded before they can start.
-export async function prepDrill(mode) { if (mode === 'cases') await loadDict(); if (mode === 'cloze' || mode === 'build') await prepSentences(); }
+export async function prepDrill(mode) { if (mode === 'cases') await loadDict(); if (mode === 'cloze' || mode === 'build' || mode === 'dictation') await prepSentences(); }
