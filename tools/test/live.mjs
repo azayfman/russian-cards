@@ -51,6 +51,17 @@ try {
     document.querySelector('#sfoot [data-act=grade][data-g="3"]').click(); await w(900);
     const next = txt(document.querySelector('#fc .face.front')); document.querySelector('#sfoot [data-act=undo]').click(); await w(900);
     out.backReturns = txt(document.querySelector('#fc .face.front')) === out.front && next !== out.front; return out;`)));
+  // still offline: the app icon sheet opens, and a picture made on the spot becomes the icon
+  console.log('offline app icon:', JSON.stringify(await evalJs(`const w = ms => new Promise(r => setTimeout(r, ms)); const out = {};
+    const quit = document.querySelector('#ses [data-act=quit]'); if (quit && !document.querySelector('#ses').hidden) { quit.click(); await w(600); const d = [...document.querySelectorAll('#sfoot button')].find(b => /Done/.test(b.innerText)); d && d.click(); await w(400); }
+    const ai = await import('./js/appicon.js'); ai.ICON_ACT.appIcon(); await w(700);
+    out.sheet = !!document.querySelector('.icbig') && !!document.querySelector('label[for=icfile]');
+    const c = document.createElement('canvas'); c.width = 600; c.height = 400; const g = c.getContext('2d'); g.fillStyle = '#246'; g.fillRect(0, 0, 600, 400); g.fillStyle = '#fc0'; g.fillRect(200, 100, 200, 200);
+    const b = await new Promise(r => c.toBlob(r, 'image/png')); const dt = new DataTransfer(); dt.items.add(new File([b], 'p.png', { type: 'image/png' }));
+    const i = document.querySelector('#icfile'); i.files = dt.files; i.dispatchEvent(new Event('change', { bubbles: true })); await w(1200);
+    out.editor = !!document.querySelector('#icv canvas'); const save = document.querySelector('[data-act=iconSave]'); save && save.click(); await w(800);
+    const link = document.querySelector('link[rel="apple-touch-icon"]').getAttribute('href'); out.linkIsPhoto = /^data:image\\/png;base64,/.test(link); out.bytes = link.length;
+    ai.iconClear(); out.restored = document.querySelector('link[rel="apple-touch-icon"]').getAttribute('href'); return out;`)));
 } catch (e) { console.log('FAILED', e.message); }
 finally {
   // ask the browser to quit (that ends all of its processes), then make sure

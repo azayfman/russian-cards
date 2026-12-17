@@ -43,10 +43,11 @@ export async function iconImport(s, onlyIfNone) {
   try {
     const im = await loadImage(s), c = mk(OUT), g = c.getContext('2d'), m = Math.min(im.naturalWidth, im.naturalHeight); if (!(m > 0)) return false;
     g.fillStyle = '#000'; g.fillRect(0, 0, OUT, OUT); g.drawImage(im, (im.naturalWidth - m) / 2, (im.naturalHeight - m) / 2, m, m, 0, 0, OUT, OUT);
-    const d = c.toDataURL('image/png'); if (!valid(d) || !store(d)) return false; iconApply(); return true;
+    const d = c.toDataURL('image/png'); if (!valid(d) || !store(d)) return false; iconApply(); changed(); return true;
   } catch (e) { return false; }
 }
-export function iconClear() { store(null); iconApply(); }
+const changed = () => window.dispatchEvent(new Event('rc-icon'));
+export function iconClear() { store(null); iconApply(); changed(); }
 
 // ----- the settings row and the sheet
 export const iconRow = () => `<button class="row" data-act="appIcon"><img class="iclead" src="${iconUrl()}" alt=""><span>App icon<small>${iconGet() ? 'Your photo. Tap to change it' : 'Put a photo of your own on the Home Screen icon'}</small></span>${ic('next')}</button>`;
@@ -55,7 +56,7 @@ const standalone = () => navigator.standalone === true || (window.matchMedia && 
 const address = () => (location.host + location.pathname).replace(/index\.html$/, '');
 function steps() {
   const mine = !!iconGet();
-  if (isIOS() && standalone()) return `<div class="icsteps"><b>This icon is already on the Home Screen</b><p>An iPhone fixes the picture of an icon at the moment the icon is added, so this one keeps the picture it has. To get your photo onto the Home Screen:</p>
+  if (isIOS() && standalone()) return `<div class="icsteps"><b>This icon is already on the Home Screen</b><p>An iPhone fixes the picture of an icon at the moment the icon is added, so this one keeps the picture it has, and the picture above is only what this copy of the app has saved. To get your photo onto the Home Screen:</p>
     <ol><li>Export a backup here first: Settings, Offline and data. Each icon keeps its own progress.</li><li>Open <span class="icaddr">${esc(address())}</span> in Safari.</li><li>There, choose the photo: Settings, Painting and look, App icon.</li><li>Tap Safari’s Share button, then Add to Home Screen.</li><li>Open the new icon and import the backup. Then delete the old icon.</li></ol>
     <button class="btn s full" data-act="iconCopy">Copy the address</button></div>`;
   if (isIOS()) return `<div class="icsteps"><b>${mine ? 'Now add it to the Home Screen' : 'How it gets onto the Home Screen'}</b>
@@ -72,8 +73,8 @@ function overview() {
 }
 function editor() {
   return `${sheetHead('Move and zoom')}<div class="icv" id="icv" tabindex="0" role="group" aria-label="Your photo inside the icon’s square. Drag to move it. Pinch, or use the slider below, to zoom."></div>
-    <div class="iczoom"><button class="ibtn" data-act="iconZoom" data-d="-1" aria-label="Zoom out">${ic('minus')}</button><input type="range" id="iczoom" min="1" max="${E.zm.toFixed(2)}" step="0.01" value="1" aria-label="Zoom"${E.zm <= 1.001 ? ' disabled' : ''}><button class="ibtn" data-act="iconZoom" data-d="1" aria-label="Zoom in">${ic('plus')}</button></div>
-    <p class="note" style="text-align:center;margin:0 0 14px">Drag the photo to move it. Pinch or use the slider to zoom. What the square shows becomes the icon.</p>
+    <div class="iczoom"><button class="ibtn" data-act="iconZoom" data-d="-1" aria-label="Zoom out">${ic('minus')}</button><input type="range" id="iczoom" min="1" max="${E.zm.toFixed(2)}" step="0.01" value="1" aria-label="Zoom"${E.zm <= 1.001 ? ' disabled' : ''}><button class="ibtn" data-act="iconZoom" data-d="1" aria-label="Zoom in">${ic('plus')}</button><button class="ibtn" data-act="iconTurn" aria-label="Turn the photo a quarter to the right">${ic('repeat')}</button></div>
+    <p class="note" style="text-align:center;margin:0 0 14px">Drag the photo to move it. Pinch or use the slider to zoom. The round arrows turn it. What the square shows becomes the icon.</p>
     <div class="frow"><label class="btn s" for="icfile" role="button" tabindex="0" style="flex:1">Another photo</label><button class="btn p" data-act="iconSave" style="flex:1.4">Use as the icon</button></div>${FILE}`;
 }
 function open() { E = null; sheet(overview(), () => { E = null; }, { push: true }); }
@@ -143,11 +144,16 @@ window.addEventListener('resize', () => { const v = $('#icv'); if (E && v && v.c
 export const ICON_ACT = {
   appIcon() { open(); },
   iconZoom(el) { if (!E) return; zoomTo(E.z * (+el.dataset.d > 0 ? 1.2 : 1 / 1.2)); place(); const r = $('#iczoom'); if (r) r.value = E.z; },
+  iconTurn() {      // a quarter turn to the right: the point in the middle of the square stays in the middle
+    const v = $('#icv'); if (!E || !v) return; const c = document.createElement('canvas'); c.width = E.h; c.height = E.w; const g = c.getContext('2d');
+    g.translate(E.h, 0); g.rotate(Math.PI / 2); g.drawImage(E.c, 0, 0); const cx = E.h - E.cy, cy = E.cx;
+    E.c.remove(); E.c = c; E.w = c.width; E.h = c.height; E.cx = cx; E.cy = cy; v.append(c); place(); sfx('tap');
+  },
   iconSave() {
     if (!E) return; let d = null; try { d = cut(); } catch (e) { }
     if (!valid(d)) { toast('The icon could not be made from this photo', 'Try another one', 'info'); sfx('err'); return; }
     if (!store(d)) { toast('There is no room to save the icon', 'This device’s storage for the app is full', 'info'); sfx('err'); return; }
-    E = null; iconApply(); sheetUpdate(overview()); sfx('done'); hap('ok');
+    E = null; iconApply(); changed(); sheetUpdate(overview()); sfx('done'); hap('ok');
     toast('Icon saved', isIOS() && !standalone() ? 'Now tap Share, then Add to Home Screen' : isIOS() ? 'See the steps below for the Home Screen' : 'The tab shows it now', 'check');
   },
   iconReset() { iconClear(); E = null; sheetUpdate(overview()); sfx('off'); toast('Back to the original icon', '', 'check'); },

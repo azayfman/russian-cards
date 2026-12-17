@@ -244,6 +244,7 @@ document.addEventListener('keydown', e => {
 });
 if (window.visualViewport) { const vv = visualViewport, f = () => { const e = $('#ses'); if (!SES) { e.style.height = e.style.top = ''; e.style.bottom = ''; return; } e.style.height = vv.height + 'px'; e.style.top = vv.offsetTop + 'px'; e.style.bottom = 'auto'; }; vv.addEventListener('resize', f); vv.addEventListener('scroll', f); }
 window.addEventListener('rc-sheet-back', () => { if (refreshSection()) offlineRow(); });
+window.addEventListener('rc-icon', () => { if (!refreshSection() && TAB === 'set') settingsSearch($('#setq') ? $('#setq').value : ''); });      // the App icon row shows the new picture
 window.addEventListener('rc-storage-full', () => toast('Storage is full', 'Export a backup, then clear old data', 'info'));
 
 // ----- boot
