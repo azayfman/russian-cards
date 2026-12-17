@@ -12,21 +12,46 @@ e939dbf.mp3	больше	File:Ru-больше.ogg	Shtooka Project	CC BY 2.0 fr
 d4f57db.mp3	да	File:Ru-да.ogg	Shtooka Project	CC BY 2.0 fr
 af6eb83.mp3	Давай	File:Ru-давай.ogg	1640max	CC BY-SA 4.0
 5a0c98a.mp3	Давайте	File:LL-Q7737 (rus)-Rominf-давайте.wav	Rominf	CC BY-SA 4.0
+4283ca7.mp3	девятьсот	File:LL-Q7737 (rus)-XANA000-девятьсот.wav	XANA000	CC0
+4787199.mp3	детский	File:Ru-детский.ogg	Shtooka Project	CC BY 2.0 fr
 8e35c31.mp3	дом	File:LL-Q7737 (rus)-Tatiana Kerbush-дом.wav	Tatiana Kerbush	CC BY-SA 4.0
 e72723b.mp3	дома	File:Ru-дома.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 0b3dfe2.mp3	доска	File:Ru-доска.ogg	Shtooka Project	CC BY 2.0 fr
+7120e5a.mp3	женский	File:Ru-женский.ogg	Shtooka Project	CC BY 2.0 fr
 a59e2c2.mp3	и	File:LL-Q7737 (rus)-Tatiana Kerbush-и.wav	Tatiana Kerbush	CC BY-SA 4.0
+4538cca.mp3	карман	File:Ru-карман.ogg	Shtooka Project	CC BY 2.0 fr
 4164bc5.mp3	карта	File:Ru-карта.ogg	Shtooka Project	CC BY 2.0 fr
 285fcfc.mp3	класс	File:Ru-класс.ogg	Gulnara Streit	CC BY 2.0 fr
+e32bb68.mp3	когда-нибудь	File:Ru-когда-нибудь.ogg	1640max	CC BY-SA 4.0
 34cf877.mp3	комната	File:Ru-комната.ogg	Gulnara Streit	CC BY 2.0 fr
 1ee8496.mp3	кто	File:LL-Q7737 (rus)-Vikodist-кто.wav	Vikodist	CC0
 fface32.mp3	курсант	File:Ru-курсант.ogg	1640max	CC BY-SA 4.0
+cdda8f8.mp3	куртка	File:LL-Q7737 (rus)-Tatiana Kerbush-куртка.wav	Tatiana Kerbush	CC BY-SA 4.0
+ae0b55e.mp3	лучше	File:Ru-лучше.ogg	Shtooka Project	CC BY 2.0 fr
 2b54f8e.mp3	матрос	File:Ru-матрос.ogg	1640max	CC BY-SA 4.0
+27d21be.mp3	меньше	File:Ru-меньше.ogg	Shtooka Project	CC BY 2.0 fr
+fcfc609.mp3	мода	File:Ru-мода.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+770b146.mp3	модный	File:Ru-модный.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+503e2da.mp3	мужской	File:Ru-мужской.ogg	Shtooka Project	CC BY 2.0 fr
+c294e39.mp3	найти	File:Ru-найти.ogg	Shtooka Project	CC BY 2.0 fr
+432a70e.mp3	намного	File:Ru-намного.ogg	1640max	CC BY-SA 4.0
+34c328f.mp3	находить	File:Ru-находить.ogg	Shtooka Project	CC BY 2.0 fr
+5c3f9d0.mp3	носить	File:Ru-носи́ть.ogg	Pogrebnoj-Alexandroff	CC BY-SA 2.5
 f663f7d.mp3	окно	File:Ru-окно.ogg	Shtooka Project	CC BY 2.0 fr
+265f674.mp3	ответить	File:Ru-ответить.ogg	Shtooka Project	CC BY 2.0 fr
 d9a576d.mp3	отвечать	File:Ru-отвечать.ogg	Shtooka Project	CC BY 2.0 fr
+d02ffbc.mp3	отдохнуть	File:Ru-отдохнуть.ogg	Shtooka Project	CC BY 2.0 fr
 a42c81c.mp3	отдыхать	File:Ru-отдыхать.ogg	Shtooka Project	CC BY 2.0 fr
+0a276c7.mp3	перчатки	File:Ru-перчатки.ogg	Shtooka Project	CC BY 2.0 fr
+f619fde.mp3	показать	File:Ru-показать.ogg	Shtooka Project	CC BY 2.0 fr
+f8d0e9d.mp3	показывать	File:Ru-показывать.ogg	Shtooka Project	CC BY 2.0 fr
+8a7fdd0.mp3	покупка	File:Ru-покупка.ogg	1640max	CC BY-SA 4.0
 83514ff.mp3	понимать	File:Ru-понимать.ogg	Shtooka Project	CC BY 2.0 fr
+fee12c7.mp3	понять	File:Ru-понять.ogg	Shtooka Project	CC BY 2.0 fr
+2848c67.mp3	попросить	File:Ru-попросить.ogg	Shtooka Project	CC BY 2.0 fr
 03ce5d5.mp3	продавать	File:Ru-продавать.ogg	Shtooka Project	CC BY 2.0 fr
+6ea8ca9.mp3	продать	File:Ru-продать.ogg	Shtooka Project	CC BY 2.0 fr
+5707fab.mp3	просить	File:Ru-просить.ogg	Shtooka Project	CC BY 2.0 fr
 f60f4e0.mp3	сколько	File:Ru-сколько.ogg	Shtooka Project	CC BY 2.0 fr
 c9ea038.mp3	слышать	File:LL-Q7737 (rus)-Vikodist-слышать.wav	Vikodist	CC0
 f18cf5c.mp3	спрашивать	File:Ru-спрашивать.ogg	Shtooka Project	CC BY 2.0 fr

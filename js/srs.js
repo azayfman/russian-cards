@@ -131,6 +131,16 @@ export function reviewQueue() {
   const revCap = S.srs ? Math.max(0, S.revPerDay - L.rv) : 1e9, newCap = S.srs ? Math.max(0, S.newPerDay + (L.xn || 0) - L.nw) : 1e9;
   return { learn, rev: rev.slice(0, revCap), nw: (S.newOrder === 'random' ? shuffle(nw) : nw).slice(0, newCap), revAll: rev.length, newAll: nw.length };
 }
+// One lesson's own session: what is in learning or due there, then a day's worth of its new words. The deck is left alone.
+export function lessonQueue(ls) {
+  const now = Date.now(), learn = [], rev = [], nw = [];
+  for (const c of deckCards({ lessons: ls, types: S.types, extras: S.extras }, { filter: studyable })) {
+    const s = ST.cards[c.id];
+    if (!s || !s.s) nw.push(c); else if (s.s === 2) { if (dstart(s.d) <= dstart(now)) rev.push(c); } else learn.push(c);
+  }
+  rev.sort((a, b) => ST.cards[a.id].d - ST.cards[b.id].d);
+  return [...learn, ...rev, ...nw.slice(0, Math.max(5, S.newPerDay))];
+}
 export function buildReview() {
   const q = reviewQueue(); let rest;
   if (S.mixNew === 'newFirst') rest = [...q.nw, ...q.rev]; else if (S.mixNew === 'revFirst') rest = [...q.rev, ...q.nw];

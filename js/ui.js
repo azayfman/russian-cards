@@ -29,6 +29,8 @@ export function closeSheet(silent) {
 }
 export const sheetOpen = () => !$('#sheet').hidden;
 export const dropSheetHandler = () => { sheetClose = null; };
+// Leave every open drawer at once (before a session starts, or to look at the painting).
+export function closeSheets() { sheetStack = []; sheetClose = null; closeSheet(true); }
 // drag the sheet down to dismiss it
 (function dragSheet() {
   const sp = $('#sp'); let y0 = 0, dy = 0, drag = false, pid = null, t0 = 0;

@@ -1,7 +1,7 @@
 // Trainers: focused drills on one skill each (stress, spelling, gender, cases, aspect pairs, numbers, sentences, speaking, alphabet).
-import { $, $$, esc, ic, ruH, rnd, shuffle, plain, norm, pick as pickOne, VOWELS, vowelCount, ACU, clamp, wait } from './util.js';
+import { $, $$, esc, ic, ruH, rnd, shuffle, plain, norm, pick as pickOne, VOWELS, vowelCount, ACU, clamp, wait, sayClean } from './util.js';
 import { S, META, save } from './store.js';
-import { D, CARDS, DICT, loadDict, loadSentences, deckCards, LESSONS, ruOf, PRON } from './data.js';
+import { D, CARDS, DICT, loadDict, loadSentences, deckCards, LESSONS, ruOf, PRON, REV } from './data.js';
 import { sfx, hap, speak, stopSpeak, playBlob } from './audio.js';
 import { SES, MODES, sbody, sfoot, record, afterAnswer, advance, qCard, optsHtml, showType, makeQ, mcOptions, react, sealFx, normA, hooks, updHead, PRAISE, tinAttr, checkTyped, diffHtml } from './session.js';
 import { toast, sparkAt, pulse } from './ui.js';
@@ -148,7 +148,7 @@ export async function prepSentences() {
   hooks.exampleFor = c => { if (c.t !== 'v' || !SIDX) return null; const a = SIDX[norm(plain(headAcc(c.ru)) || c.key)]; if (!a) return null; const s = a[(c.id.length + (c.n || 0)) % a.length]; return [s.ru, s.en]; };
   return SENT;
 }
-const sentCards = () => { const ls = new Set(S.lessons), max = Math.max(...S.lessons.filter(n => n < 100), S.cur); let a = SENT.filter(s => ls.has(s.n)); if (a.length < 6) a = SENT.filter(s => s.n <= max); return shuffle(a).slice(0, S.drillN || 15).map((s, i) => ({ id: 's:' + s.n + ':' + i, t: 's', n: s.n, ru: s.ru, en: s.en, s })); };
+const sentCards = () => { const one = SES.opts && SES.opts.lesson, src = one ? (REV(one) || [one]) : S.lessons, ls = new Set(src), max = Math.max(...src.filter(n => n < 100), one ? 0 : S.cur); let a = SENT.filter(s => ls.has(s.n)); if (a.length < 6) a = SENT.filter(s => s.n <= max); return shuffle(a).slice(0, S.drillN || 15).map((s, i) => ({ id: 's:' + s.n + ':' + i, t: 's', n: s.n, ru: s.ru, en: s.en, s })); };
 MODES.cloze = {
   drill: true, noCards: true, need: 'No sentences for these lessons yet',
   start() { const s = SES; s.q = sentCards().filter(c => c.s.target); s.total = s.q.length; },
@@ -231,9 +231,10 @@ MODES.script = {
   drill: true, need: 'Needs vocabulary cards', filter: c => c.t === 'v' && plain(c.ru).length <= 30,
   start() { const s = SES; if (S.drillN > 0) { s.q = s.q.slice(0, S.drillN); s.total = s.q.length; } },
   show(c) {
-    const s = SES, q = s.cur = makeQ(c, 'mc', 'ru'); q.label = 'Read the handwriting'; q.promptHtml = `<div class="q-main" style="font-family:'Caveat',var(--fd);font-size:calc(46px*var(--fs));font-weight:600">${esc(plain(c.ru))}</div>`; q.show = 'ru';
+    const s = SES, q = s.cur = makeQ(c, 'mc', 'ru'); q.label = 'Read the handwriting'; q.promptHtml = `<div class="q-main" style="font-family:'Caveat',var(--fd);font-size:calc(46px*var(--fs));font-weight:600">${esc(sayClean(c.ru).replace(/[A-Za-z]+\.?/g, ' ').replace(/\s+/g, ' ').trim() || plain(c.ru))}</div>`; q.show = 'ru';
     q.opts = mcOptions(q, S.mcN); sbody.innerHTML = qCard(q) + optsHtml(q); sfoot.innerHTML = '';
   }
 };
 // Trainers that need extra data loaded before they can start.
+export const lessonSentences = async ls => { const all = await prepSentences(), set = new Set(ls); return all.filter(s => set.has(s.n)); };
 export async function prepDrill(mode) { if (mode === 'cases') await loadDict(); if (mode === 'cloze' || mode === 'build' || mode === 'dictation') await prepSentences(); }

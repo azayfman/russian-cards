@@ -5,7 +5,7 @@ import { D, CARDS, byL, byLx, deckCards, LESSONS, lessonName, lessonRu, lessonLa
 import { reviewQueue, counts, stat, STATUS, customQueue, readiness } from './srs.js';
 import { streak, rankOf, RANKS, insignia, todayQuests } from './game.js';
 import { MODE_INFO, SES } from './session.js';
-import { DRILLS } from './drills.js';
+import { DRILLS, lessonSentences } from './drills.js';
 import { sheet, sheetUpdate, closeSheet, toast, tog, seg, act, sheetHead, applyTheme, applySettings, currentTheme } from './ui.js';
 import { THEMES, THEME_GROUPS, available, themeById } from './themes.js';
 import { sfx, hap } from './audio.js';
@@ -75,6 +75,7 @@ export function renderCourse() {
 export function lessonHub(n) {
   const rv = REV(n), ls = rv || [n], cs = deckCards({ lessons: ls, types: { v: true }, extras: false }), o = counts(cs), xs = ls.flatMap(k => byLx[k] || []), verbs = ls.flatMap(k => D.vl[k] || []), T = META.lessonTests[n], inDeck = ls.every(k => S.lessons.includes(k));
   const list = (arr, lim = 400) => arr.slice(0, lim).map(c => `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot ${stat(c.id)}"></i><span><b class="ru">${ruH(c.ru)}</b><small>${esc(c.en)}</small></span><span class="tg">${ST.cards[c.id]?.st ? ic('star') : ''}</span></button>`).join('');
+  lessonSentences(ls).then(a => { const b = $('#lh-phr'); if (b && a.length) { b.hidden = false; b.querySelector('small').textContent = a.length + ' sentences built from these words: read, hear, practise'; } }).catch(() => { });
   loadGrammar().then(G => { const g = G.lessons && G.lessons[n]; const b = $('#lh-gram'); if (b && g) { b.hidden = false; b.querySelector('small').textContent = g.title || 'Notes and examples for this lesson'; } });
   sheet(`${sheetHead(isCustom(n) ? esc(lessonName(n)) : rv ? 'Lesson ' + n + ' · Review' : (n >= THEM0 ? 'Thematic unit ' + (n - 100) : 'Lesson ' + n), '')}
   <div class="lhero"><h2>${rv ? 'Review of ' + rv[0] + '–' + rv[rv.length - 1] : esc(lessonName(n))}</h2>${lessonRu(n) && !rv ? `<div class="rut ru">${ruH(lessonRu(n))}</div>` : ''}
@@ -87,12 +88,23 @@ export function lessonHub(n) {
    <button class="row" data-act="lMode" data-n="${n}" data-m="listen"><i class="lead">${ic('ear')}</i><span>Listen<small>Hear each word and recognise it</small></span>${ic('next')}</button>
    <button class="row" data-act="lMode" data-n="${n}" data-m="match"><i class="lead">${ic('grid')}</i><span>Match<small>Pair them against the clock</small></span>${ic('next')}</button>
    ${verbs.length ? `<button class="row" data-act="lMode" data-n="${n}" data-m="verbs"><i class="lead">${ic('swap')}</i><span>Conjugate<small>${verbs.length} verbs of this lesson</small></span>${ic('next')}</button>` : ''}
+   <button class="row" id="lh-phr" hidden data-act="phrases" data-n="${n}"><i class="lead">${ic('text')}</i><span>Phrases<small></small></span>${ic('next')}</button>
    <button class="row" id="lh-gram" hidden data-act="grammar" data-n="${n}"><i class="lead">${ic('book')}</i><span>Grammar<small></small></span>${ic('next')}</button>
   </div></div>
   ${isCustom(n) ? '' : `<div class="mod">Test day</div><div class="grp"><div class="row"><span>When is the test?<small>${Math.round(readiness(cs) * 100)}% ready now. A countdown and a cram button appear on the Study screen</small></span><input class="inp" type="date" id="examdate" data-n="${n}" value="${esc((S.exams || {})[n] || '')}" style="max-width:150px"></div>${(S.exams || {})[n] ? `<button class="row" data-act="examClear" data-n="${n}"><span>Clear the test date</span>${ic('x')}</button>` : ''}</div><div class="mod">This lesson and your deck</div><div class="grp"><button class="row${inDeck ? ' on' : ''}" data-act="lDeck" data-n="${n}"><span>In my deck<small>Its new words join your daily reviews</small></span><i class="sw"></i></button>${rv ? '' : `<button class="row${S.cur === n ? ' on' : ''}" data-act="lCur" data-n="${n}"><span>This is my current lesson</span><i class="sw"></i></button>`}</div>`}
   <div class="mod"><span>Vocabulary · ${cs.length}</span></div><div class="grp">${list(cs)}</div>
   ${xs.length ? `<div class="mod"><span>Words you came across · ${xs.length}</span></div><div class="grp">${tog('extras', 'Include these when I study', 'Off keeps your deck to the official list')}${list(xs)}</div>` : ''}
   ${verbs.length ? `<div class="mod"><span>Verbs · ${verbs.length}</span></div><div class="grp">${verbs.map(v => { const c = CARDS['c:' + v]; return c ? `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot ${stat(c.id)}"></i><span><b class="ru">${ruH(c.vb.i)}</b><small>${esc(c.vb.en)} · ${c.vb.a === 'pf' ? 'perfective' : 'imperfective'}</small></span><span class="tg"></span></button>` : ''; }).join('')}</div>` : ''}`);
+}
+
+// ---------------------------------------------------------------- phrase reader
+export async function phraseSheet(n) {
+  const rv = REV(n), ls = rv || [n], a = await lessonSentences(ls); if (!a.length) { toast('No phrases for this lesson yet', '', 'info'); return; }
+  const head = rv ? 'Lessons ' + rv[0] + '–' + rv[rv.length - 1] : n >= THEM0 ? 'Thematic unit ' + (n - 100) : 'Lesson ' + n;
+  sheet(`${sheetHead('Phrases', '')}<p class="note" style="margin:-6px 4px 12px">${esc(head)} · ${a.length} sentences made from the words of this lesson. Tap one to see what it means.</p>
+  <div class="grp" style="margin-bottom:12px"><button class="row" data-act="phShow" aria-pressed="false"><span>Show every translation</span><i class="sw"></i></button></div>
+  <div class="phgo"><button class="btn s" data-act="lSent" data-n="${n}" data-m="cloze">${ic('text')}Fill the gap</button><button class="btn s" data-act="lSent" data-n="${n}" data-m="build">${ic('sort')}Word order</button><button class="btn s" data-act="lSent" data-n="${n}" data-m="dictation">${ic('ear')}Dictation</button></div>
+  <div class="grp">${a.map(s => `<div class="phr" data-act="phRow" role="button" tabindex="0"><div class="ru">${ruH(s.ru)}</div><button class="spk" data-act="say" data-say="${esc(s.ru)}" data-force="1" aria-label="Listen">${ic('speaker')}</button><div class="en">${esc(s.en)}</div></div>`).join('')}</div>`, null, { push: true });
 }
 
 // ---------------------------------------------------------------- deck sheet

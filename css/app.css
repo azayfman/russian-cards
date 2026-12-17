@@ -259,6 +259,15 @@ button.tile:active{transform:scale(.95)}
 .steps{display:grid;gap:9px;margin-top:12px}
 
 /* ---------- lists of cards */
+.phr{display:grid;grid-template-columns:minmax(0,1fr) 42px;gap:3px 8px;align-items:center;padding:12px 8px 12px 14px;border-bottom:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.phr:last-child{border-bottom:0}
+.phr .ru{font:500 17px/1.35 var(--fr);overflow-wrap:anywhere}
+.phr .en{grid-column:1;font-size:14px;line-height:1.35;color:var(--mute);filter:blur(5px);opacity:.5;transition:filter .22s,opacity .22s;user-select:none;-webkit-user-select:none}
+.phr.open .en{filter:none;opacity:1}
+.phr .spk{grid-column:2;grid-row:1/3;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--acc);transition:transform var(--tap) var(--ease),background .15s}
+.phr .spk:active{transform:scale(.82);background:var(--line)}
+.phgo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.phgo .btn{min-width:0;padding:11px 6px;font-size:13.5px;gap:6px;flex-direction:column}
 .crow{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:11px 14px;text-align:left;min-height:56px;transition:background var(--tap)}
 .crow b{display:block;font:600 17.5px/1.25 var(--fr);overflow-wrap:anywhere}
 .crow .gn{font-size:.74em}
