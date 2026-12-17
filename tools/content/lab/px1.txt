@@ -360,3 +360,261 @@ x Come on Tuesday instead. // Tuesday's meeting is cancelled.
 - The day. // The day is exactly what has changed.
 x The subject of the report. // Nothing is said about the report changing or not.
 ^ Место то же — переговорная на втором этаже
+
+@ Найден телефон | объявление | Phone found
+Найден телефон!
+В воскресенье вечером на скамейке у фонтана в городском парке найден чёрный телефон в синем чехле. Экран немного разбит в правом верхнем углу.
+Телефон заблокирован, поэтому позвонить хозяину мы не можем. Если это ваш телефон, приходи'те в кафе «Парк» и назовите, какая фотография стоит на экране. Мы работаем каждый день с десяти до десяти.
+Через две недели, если хозяин не придёт, мы передадим телефон в полицию.
+= Phone found!
+= On Sunday evening a black phone in a blue case was found on a bench by the fountain in the city park. The screen is slightly cracked in the top right corner.
+= The phone is locked, so we cannot ring the owner. If it is your phone, come to the Park café and say which photograph is on the screen. We are open every day from ten to ten.
+= In two weeks, if the owner does not come, we will hand the phone over to the police.
+* найден — found; скамейка — bench; фонтан — fountain; чехле — (in a) case, cover; экран — screen; разбит — cracked, broken; угол — corner; заблокирован — locked; хозяин — owner; назвать — to name, say; передать — to hand over
+? [purpose] Why must the owner say which photograph is on the screen?
++ To prove that the phone is really his. // Anyone could claim a phone; only the owner knows its screen picture.
+~ So that the café can be sure whom it is giving the phone to. // True, but the point is that the answer serves as proof.
+- So that the café staff can unlock the phone. // Naming a picture does not unlock anything.
+x Because the photograph will be printed in the newspaper. // No newspaper is mentioned.
+^ назовите, какая фотография стоит на экране
+? [cause] Why have the finders not simply phoned the owner?
++ The phone is locked, so they cannot use it. // «Телефон заблокирован, поэтому…»
+~ They have no way of reaching him. // True, but the notice says why.
+- The screen is too badly broken. // It is only slightly cracked in one corner.
+x The battery is dead. // The battery is not mentioned.
+^ Телефон заблокирован, поэтому позвонить хозяину мы не можем
+? [infer] The owner reads the notice three weeks after that Sunday. Where should he go?
++ To the police: the café will have handed the phone in after two weeks. // «Через две недели… передадим телефон в полицию».
+~ Not to the café any more. // True, but the notice says where the phone will be.
+- To the Park café between ten and ten. // That was right only during the first two weeks.
+x To the bench by the fountain. // That is merely where it was found.
+^ Через две недели, если хозяин не придёт, мы передадим телефон в полицию
+? [detail] How can the phone be recognised?
++ Black, in a blue case, with a crack in the top right corner of the screen. // All three marks are given.
+~ By its colour and its case. // True, but the crack is the most particular mark.
+- Blue, in a black case. // The colours are the other way round.
+x By the owner's name on the back. // No name is mentioned.
+^ найден чёрный телефон в синем чехле | Экран немного разбит в правом верхнем углу
+? [detail] When is the café open?
++ Daily, from ten in the morning until ten at night. // «Каждый день с десяти до десяти».
+~ Every day. // True, and the hours are given too.
+- Only on Sunday evenings. // Sunday evening is when the phone was found.
+x From ten to two. // The hours are ten to ten.
+^ Мы работаем каждый день с десяти до десяти
+
+@ Записка соседке | записка | A note to a neighbour
+Дорогая Нина Ивановна!
+Спасибо, что согласились помочь. Мы уезжаем в пятницу и вернёмся через две недели, в субботу.
+Цветы на кухне нужно поливать через день, а большой цветок в комнате — только раз в неделю: он не любит много воды. Кота кормить не надо, мы берём его с собой.
+Почту, пожалуйста, кладите на стол в прихожей. Если придёт мастер по интернету, пустите его, но одного в квартире не оставляйте.
+Ключ потом оставьте себе до нашего приезда. Мы привезём вам подарок с моря!
+Лена и Игорь
+= Dear Nina Ivanovna,
+= Thank you for agreeing to help. We leave on Friday and will be back in two weeks, on a Saturday.
+= The flowers in the kitchen need watering every other day, but the big plant in the room only once a week: it does not like much water. The cat does not need feeding; we are taking him with us.
+= Please put the post on the table in the hallway. If the internet repairman comes, let him in, but do not leave him alone in the apartment.
+= Afterwards keep the key until we arrive. We will bring you a present from the sea!
+= Lena and Igor
+* согласиться — to agree; уезжать — to leave; поливать — to water; через день — every other day; раз в неделю — once a week; кормить — to feed; почта — post, mail; прихожая — hallway; мастер — repairman; пустить — to let in; оставлять — to leave; приезд — arrival
+? [detail] How often should the big plant in the room be watered?
++ Once a week, because too much water harms it. // «Только раз в неделю: он не любит много воды».
+~ Less often than the kitchen flowers. // True, but the note gives the exact rhythm.
+- Every other day. // That is for the kitchen flowers.
+x Never. // Once a week.
+^ большой цветок в комнате — только раз в неделю
+? [infer] What should Nina Ivanovna do if the repairman comes?
++ Let him in and stay in the apartment while he works. // «Пустите его, но одного в квартире не оставляйте».
+~ Let him in. // True, but the note adds a condition.
+- Tell him to come back in two weeks. // She is asked to let him in.
+x Give him the key. // She is to keep the key herself.
+^ пустите его, но одного в квартире не оставляйте
+? [cause] Why does the cat not need feeding?
++ The family is taking him along. // «Мы берём его с собой».
+~ He will not be in the apartment. // True, and the note says where he will be.
+- Another neighbour will feed him. // No other neighbour is mentioned.
+x The cat does not live there any more. // He is simply travelling with them.
+^ Кота кормить не надо, мы берём его с собой
+? [seq] What is to happen with the key?
++ Nina Ivanovna keeps it until the family returns. // «Оставьте себе до нашего приезда».
+~ It stays with the neighbour. // True, and the note says until when.
+- She leaves it on the hallway table. // The table is for the post.
+x She gives it to the repairman. // He must not even be left alone.
+^ Ключ потом оставьте себе до нашего приезда
+? [infer] Where is the family going?
++ To the seaside, for two weeks. // The present will be «с моря», and they return in two weeks.
+~ On holiday. // True, but the note lets us say where and for how long.
+- To their dacha for the weekend. // They are away two weeks, by the sea.
+x On a business trip to another country. // Nothing suggests work or abroad.
+^ Мы привезём вам подарок с моря
+
+@ Собрание жильцов | объявление | A residents' meeting
+Уважаемые жильцы дома № 12!
+В среду, 20 апреля, в 19:00 во дворе у первого подъезда состоится собрание. Если пойдёт дождь, собрание пройдёт в подвале.
+Вопросы: ремонт крыши, новая детская площадка, плата за уборку. По каждому вопросу будем голосовать.
+Решение считается принятым, если придёт больше половины жильцов. В прошлый раз пришло слишком мало людей, и собрание пришлось отменить. Пожалуйста, приходите! Если вы не можете, передайте свой голос соседу — бланк лежит в почтовом ящике.
+Совет дома
+= Dear residents of building No. 12!
+= On Wednesday 20 April at 19:00 a meeting will be held in the yard by the first entrance. If it rains, the meeting will take place in the basement.
+= Items: repair of the roof, a new playground, the charge for cleaning. We shall vote on each item.
+= A decision counts as adopted if more than half of the residents come. Last time too few people came, and the meeting had to be cancelled. Please come! If you cannot, pass your vote to a neighbour: the form is in your letterbox.
+= The house council
+* жилец — resident; подъезд — entrance; состояться — to be held; подвал — basement; крыша — roof; детская площадка — playground; плата — charge; уборка — cleaning; голосовать — to vote; принят — adopted; отменить — to cancel; передать голос — to pass on one's vote; бланк — form; почтовый ящик — letterbox; совет — council
+? [cause] Why does the council urge people so strongly to come?
++ Without more than half of the residents no decision is valid, and last time the meeting failed for that reason. // Both facts are in the fourth paragraph.
+~ Because attendance was poor last time. // True, but the rule about half the residents is what makes it matter.
+- Because the roof repair has already been decided. // It is still to be voted on.
+x Because those who stay away will be fined. // No fine is mentioned.
+^ Решение считается принятым, если придёт больше половины жильцов | В прошлый раз пришло слишком мало людей
+? [detail] What can a resident do who is unable to attend?
++ Give his vote to a neighbour, using the form in the letterbox. // «Передайте свой голос соседу».
+~ Take part through someone else. // True, but the notice says how.
+- Vote by telephone. // No telephone vote is offered.
+x Nothing: his vote is lost. // The vote can be passed on.
+^ Если вы не можете, передайте свой голос соседу — бланк лежит в почтовом ящике
+? [infer] Where will the meeting be held if it is raining on Wednesday evening?
++ In the basement, at the same time. // Only the place changes.
+~ Indoors. // True, and the notice names the place.
+- In the yard, as planned. // The yard is for dry weather.
+x It will be postponed. // A second place is given precisely so that it need not be.
+^ Если пойдёт дождь, собрание пройдёт в подвале
+? [detail] What is on the agenda?
++ The roof, a playground and the cleaning charge. // Three items are listed.
+~ Matters of repair and money. // True, but the items are named.
+- The election of a new house council. // No election is listed.
+x The lift and the car park. // Neither is mentioned.
+^ Вопросы: ремонт крыши, новая детская площадка, плата за уборку
+? [num] A building has ninety residents. How many must come for decisions to count?
++ At least forty-six. // «Больше половины»: more than forty-five.
+~ Roughly half of the building. // True as far as it goes, but «больше половины» fixes the exact minimum.
+- Forty-five. // Exactly half is not more than half.
+x Ninety. // Not everyone has to come.
+^ если придёт больше половины жильцов
+
+@ Курсы английского языка | реклама | English courses
+Школа «Глобус» приглашает на курсы английского языка!
+Занятия два раза в неделю по полтора часа, утром или вечером. В группе не больше восьми человек. Курс длится четыре месяца и стоит 24 тысячи рублей.
+Скидки: студентам и пенсионерам — 10 процентов. Если вы приведёте друга, каждый из вас заплатит на две тысячи меньше. Скидки не складываются.
+Первое занятие — бесплатное: приходи'те, посмотрите и решайте. Перед началом курса нужно пройти короткий тест, чтобы мы знали, в какую группу вас записать.
+Новые группы начинают работу 1 сентября.
+= The Globus school invites you to its English courses!
+= Classes are twice a week, an hour and a half each, in the morning or in the evening. There are no more than eight people in a group. The course lasts four months and costs 24 thousand roubles.
+= Discounts: for students and pensioners, 10 percent. If you bring a friend, each of you will pay two thousand less. Discounts cannot be combined.
+= The first class is free: come, have a look and decide. Before the course begins you need to take a short test, so that we know which group to put you in.
+= New groups start work on 1 September.
+* приглашать — to invite; занятие — class; полтора — one and a half; длиться — to last; скидка — discount; привести — to bring (a person); складываться — to be added together; бесплатный — free; пройти тест — to take a test; записать — to enrol; глобус — globe
+? [num] A student signs up together with a friend. What is the least she can pay?
++ 21,600 roubles: the ten-percent discount is the larger, and it cannot be added to the other. // Ten percent of 24 thousand is 2,400; the friend discount is 2,000; «скидки не складываются».
+~ Less than the full 24 thousand. // True, but the figures give the exact sum.
+- 19,600 roubles, with both discounts. // The discounts cannot be combined.
+x 24,000 roubles. // She is entitled to a discount.
+^ студентам и пенсионерам — 10 процентов | Скидки не складываются
+? [purpose] What is the test before the course for?
++ To place each learner in a group of the right level. // «Чтобы мы знали, в какую группу вас записать».
+~ To find out how much English a person knows. // True, and the advert says what that knowledge is used for.
+- To decide who is admitted to the school. // Nobody is turned away; the test only sorts.
+x To award a certificate. // No certificate is mentioned.
+^ нужно пройти короткий тест, чтобы мы знали, в какую группу вас записать
+? [infer] How can someone try the school without risk?
++ By attending the first class, which costs nothing. // «Первое занятие — бесплатное: приходите, посмотрите и решайте».
+~ By coming to see a class. // True, and the advert adds that it is free.
+- By paying for one month only. // The course is sold as a whole.
+x By taking the test. // The test places you; it shows you nothing of the teaching.
+^ Первое занятие — бесплатное
+? [num] How many hours of class are there in a week?
++ Three. // Twice a week, an hour and a half each time.
+~ A few. // True, but the figures give the number.
+- An hour and a half. // That is one class.
+x Eight. // Eight is the largest size of a group.
+^ Занятия два раза в неделю по полтора часа
+? [detail] What is promised about the size of the groups?
++ Never more than eight learners. // «Не больше восьми человек».
+~ They are small. // True, and the limit is stated.
+- Exactly eight learners. // Eight is the upper limit.
+x At least eight learners. // «Не больше» means at most.
+^ В группе не больше восьми человек
+
+@ Сообщение от службы доставки | сообщение | A message from the delivery service
+Здравствуйте! Ваш заказ № 4471 (стиральная машина) будет доставлен завтра, во вторник, с 14:00 до 18:00.
+Курьер позвонит вам за час до приезда. Если вы не ответите на звонок, доставка будет перенесена на другой день, и за неё придётся заплатить ещё раз.
+Доставка до двери квартиры входит в стоимость заказа. Подъём на этаж без лифта оплачивается отдельно: 100 рублей за каждый этаж. Установка в стоимость не входит.
+Пожалуйста, проверьте товар при курьере. После того как вы подпишете документы, претензии к внешнему виду не принимаются.
+Изменить время доставки можно сегодня до 20:00 по телефону 555-20-20.
+= Hello! Your order No. 4471 (a washing machine) will be delivered tomorrow, Tuesday, between 14:00 and 18:00.
+= The courier will telephone you an hour before arriving. If you do not answer the call, the delivery will be moved to another day, and it will have to be paid for again.
+= Delivery to the door of the apartment is included in the price of the order. Carrying up to a floor without a lift is charged separately: 100 roubles for each floor. Installation is not included in the price.
+= Please check the goods in the courier's presence. After you have signed the documents, complaints about the outward appearance are not accepted.
+= The delivery time can be changed today until 20:00 by telephoning 555-20-20.
+* заказ — order; доставлен — delivered; курьер — courier; перенесён — moved, rescheduled; входить в стоимость — to be included in the price; подъём — carrying up, lifting; оплачиваться — to be charged; отдельно — separately; установка — installation; проверить — to check; товар — goods; подписать — to sign; претензия — complaint; внешний вид — outward appearance; изменить — to change
+? [infer] The customer lives on the fourth floor of a building with no lift. What will the carrying up cost?
++ Four hundred roubles on top of the order. // «100 рублей за каждый этаж», charged separately.
+~ An extra charge depending on the floor. // True, and the sum can be worked out.
+- Nothing: delivery to the door is included. // It is included only where a lift does the lifting.
+x A hundred roubles. // That is the charge for a single floor.
+^ Подъём на этаж без лифта оплачивается отдельно: 100 рублей за каждый этаж
+? [cause] Why is it important to answer the courier's call?
++ A missed call means the delivery is postponed and must be paid for a second time. // «Будет перенесена… и за неё придётся заплатить ещё раз».
+~ Otherwise the machine will not come tomorrow. // True, but the message adds the cost.
+- The courier needs directions to the house. // Directions are not mentioned.
+x The order will be cancelled for good. // It is moved to another day.
+^ Если вы не ответите на звонок, доставка будет перенесена на другой день, и за неё придётся заплатить ещё раз
+? [infer] Why should the customer inspect the machine before signing?
++ Once the documents are signed, scratches and dents can no longer be claimed. // «Претензии к внешнему виду не принимаются».
+~ To make sure it has no visible damage. // True, and the message says why the moment matters.
+- Because the courier will install it only after inspection. // Installation is not part of the service.
+x Because signing costs extra. // Signing is free.
+^ После того как вы подпишете документы, претензии к внешнему виду не принимаются
+? [detail] What is not included in the price?
++ Installation, and carrying upstairs where there is no lift. // Both are named as extra.
+~ Some additional services. // True, but the message names them.
+- Delivery to the door. // That is included.
+x The washing machine itself. // It is the order.
+^ Установка в стоимость не входит
+? [seq] Until when can the delivery time be changed?
++ Until eight this evening, by telephone. // «Сегодня до 20:00».
+~ Today only. // True, and the hour is given.
+- Until an hour before the courier arrives. // That is when the courier calls.
+x Until Tuesday at 14:00. // That is when the delivery window opens.
+^ Изменить время доставки можно сегодня до 20:00
+
+@ Магазин закрыт на учёт | объявление | Shop closed for stocktaking
+Уважаемые покупатели!
+В понедельник, 3 марта, наш магазин закрыт на учёт. Во вторник мы откроемся на час позже обычного — в десять.
+Хлеб и молоко в понедельник можно купить в нашем киоске у входа: он работает с семи до двенадцати.
+Заказы, сделанные по телефону до воскресенья, мы привезём в понедельник, как обычно. Новые заказы в понедельник не принимаются.
+Со среды магазин работает по-старому: с девяти до девяти, в воскресенье — до шести.
+= Dear customers!
+= On Monday 3 March our shop is closed for stocktaking. On Tuesday we shall open an hour later than usual, at ten.
+= Bread and milk can be bought on Monday at our kiosk by the entrance: it is open from seven to twelve.
+= Orders placed by telephone before Sunday will be delivered on Monday as usual. New orders are not accepted on Monday.
+= From Wednesday the shop works as before: from nine to nine, and on Sunday until six.
+* покупатель — customer; учёт — stocktaking; обычный — usual; киоск — kiosk; вход — entrance; заказ — order; сделанный — placed, made; принимать — to accept; по-старому — as before
+? [infer] At what time does the shop usually open?
++ At nine. // On Tuesday it opens «на час позже обычного — в десять», and from Wednesday «с девяти».
+~ Earlier than ten. // True, and the notice lets us say exactly when.
+- At ten. // Ten is the late opening on Tuesday.
+x At seven. // Seven is when the kiosk opens on Monday.
+^ Во вторник мы откроемся на час позже обычного — в десять
+? [infer] A customer phones on Monday morning to order groceries. What happens?
++ The order is not taken that day. // «Новые заказы в понедельник не принимаются».
+~ He cannot get a delivery on Monday. // True, and more exactly, the order itself is refused.
+- The order is delivered the same day, as usual. // Only orders placed before Sunday are delivered on Monday.
+x The kiosk delivers it. // The kiosk only sells bread and milk at the entrance.
+^ Новые заказы в понедельник не принимаются
+? [detail] What can be bought on Monday, and where?
++ Bread and milk, at the kiosk by the entrance, until noon. // Third paragraph.
+~ A few basic things at the kiosk. // True, but the goods and hours are stated.
+- Everything, at the kiosk. // Only bread and milk are named.
+x Nothing at all. // The kiosk is open in the morning.
+^ Хлеб и молоко в понедельник можно купить в нашем киоске у входа: он работает с семи до двенадцати
+? [seq] From which day are the shop's hours fully back to normal?
++ From Wednesday. // «Со среды магазин работает по-старому».
+~ In the middle of the week. // True, and the day is named.
+- From Tuesday. // Tuesday still has a late opening.
+x From Monday. // On Monday the shop is closed.
+^ Со среды магазин работает по-старому
+? [detail] How late is the shop open on a normal Sunday?
++ Until six. // «В воскресенье — до шести».
+~ Not as late as on other days. // True, and the hour is given.
+- Until nine. // That is the closing time on other days.
+x It is closed on Sundays. // It is open until six.
+^ в воскресенье — до шести

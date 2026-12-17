@@ -325,3 +325,216 @@ x The cat is ill and needs a vet. // No illness is mentioned.
 - Open the suitcase himself. // It was already open.
 x Leave the compartment. // He stayed and watched.
 ^ Я подумал самое плохое и уже хотел позвать проводника
+
+@ Письмо в редакцию | письмо читателя | A letter to the editor
+Уважаемая редакция!
+Пишу вам от имени жителей дома 7 по улице Строителей. Третий месяц под нашими окнами строят торговый центр. Мы понимаем, что город растёт, и против самой стройки ничего не имеем.
+Но работы идут с шести утра до одиннадцати вечера, включая воскресенье. По закону шуметь можно только с восьми до восьми, а в выходные — с десяти. Мы дважды писали в строительную компанию. В первый раз нам не ответили, во второй — пообещали «принять меры». Прошёл месяц, и ничего не изменилось.
+В нашем доме живут старики и маленькие дети. Мы не просим остановить стройку. Мы просим только одного: чтобы закон работал и на нашей улице.
+С уважением, Татьяна Никитина и ещё 46 подписей
+= Dear Editors,
+= I am writing to you on behalf of the residents of building 7 on Stroiteley Street. For a third month a shopping centre has been under construction beneath our windows. We understand that the city is growing, and we have nothing against the building work as such.
+= But the work goes on from six in the morning until eleven at night, Sunday included. By law, noise is allowed only from eight to eight, and at weekends from ten. We have written twice to the construction company. The first time we got no answer; the second time they promised to "take measures". A month has passed, and nothing has changed.
+= Old people and small children live in our building. We are not asking for the building work to be stopped. We are asking for one thing only: that the law should work on our street too.
+= Yours faithfully, Tatyana Nikitina and 46 more signatures
+* редакция — editorial office; от имени — on behalf of; торговый центр — shopping centre; стройка — building work; включая — including; шуметь — to make noise; строительная компания — construction company; дважды — twice; принять меры — to take measures; измениться — to change; подпись — signature
+? [main] What exactly do the residents want?
++ That the builders keep to the legal hours for noise. // «Чтобы закон работал и на нашей улице».
+~ Less noise from the building site. // True, but they ask for something precise: the legal hours.
+- That the building of the shopping centre be stopped. // «Мы не просим остановить стройку».
+x Money from the construction company. // No compensation is asked for.
+^ Мы не просим остановить стройку | чтобы закон работал и на нашей улице
+? [infer] On a Sunday, how many hours of the builders' working day fall outside the law?
++ Four in the morning and three in the evening. // Work runs from six to eleven; at weekends noise is allowed from ten until eight.
+~ Several hours at each end of the day. // True, but the letter gives figures to count with.
+- Two in the morning and three in the evening. // That is the weekday calculation, from eight.
+x None: Sunday work is legal all day. // At weekends noise may begin only at ten.
+^ работы идут с шести утра до одиннадцати вечера, включая воскресенье | шуметь можно только с восьми до восьми, а в выходные — с десяти
+? [infer] Why is «принять меры» in quotation marks?
++ The writer is quoting a promise that turned out to be empty. // A month later «ничего не изменилось».
+~ These are the company's own words. // True, and the marks also show what the writer thinks of them.
+- The company took measures that worked. // Nothing changed.
+x The writer does not understand the phrase. // She understands it only too well.
+^ во второй — пообещали «принять меры» | Прошёл месяц, и ничего не изменилось
+? [purpose] Why does the letter say «против самой стройки ничего не имеем»?
++ To show that the complaint is reasonable and limited, not a protest against development. // It prepares the narrow demand at the end.
+~ To make clear what they are not objecting to. // True, and this makes the real demand harder to dismiss.
+- To thank the company for building a shopping centre. // No thanks are given.
+x To admit that the residents were wrong to complain. // The complaint follows at once.
+^ Мы понимаем, что город растёт, и против самой стройки ничего не имеем
+? [num] How many people in all signed the letter?
++ Forty-seven. // Tatyana Nikitina «и ещё 46 подписей».
+~ Nearly fifty. // True, and the exact number can be counted.
+- Forty-six. // That leaves out the writer herself.
+x Seven. // Seven is the number of the building.
+^ Татьяна Никитина и ещё 46 подписей
+
+@ Магазин на колёсах | заметка | A shop on wheels
+В Берёзовском районе начал работать магазин на колёсах. Два раза в неделю, во вторник и в пятницу, небольшой грузовик объезжает семь деревень, в которых нет ни одного магазина.
+В автолавке продают хлеб, молоко, крупы, мыло и лекарства без рецепта. Цены те же, что в районном центре: разницу оплачивает администрация. Можно сделать заказ, и в следующий раз водитель привезёт то, что нужно, — от лампочки до резиновых сапог.
+Водитель Геннадий Павлович работает ещё и почтальоном: привозит пенсии и письма. «Для многих бабушек я единственный гость за неделю, — говорит он. — Поэтому в каждой деревне стою не десять минут, как положено, а полчаса. Продать хлеб можно быстро. Выслушать человека быстро нельзя».
+Раньше жителям приходилось ездить за продуктами на автобусе, который ходит раз в день и не каждый день.
+= A shop on wheels has begun working in the Beryozovsky district. Twice a week, on Tuesday and Friday, a small truck makes the round of seven villages that have not a single shop.
+= The mobile shop sells bread, milk, cereals, soap and non-prescription medicines. The prices are the same as in the district centre: the administration pays the difference. One can place an order, and next time the driver will bring what is needed, from a light bulb to rubber boots.
+= The driver, Gennady Pavlovich, also works as the postman: he brings pensions and letters. "For many of the old women I am the only visitor in a week," he says. "So in each village I stop not for ten minutes, as laid down, but for half an hour. Bread can be sold quickly. A person cannot be heard out quickly."
+= Before, the residents had to travel for groceries on a bus that runs once a day, and not every day.
+* на колёсах — on wheels; грузовик — truck; объезжать — to make the round of; автолавка — mobile shop; крупа — cereals, groats; мыло — soap; рецепт — prescription; разница — difference; администрация — administration; лампочка — light bulb; резиновые сапоги — rubber boots; почтальон — postman; пенсия — pension; единственный — the only; положено — laid down, required; выслушать — to hear out
+? [infer] Why does the driver stay half an hour in each village instead of ten minutes?
++ Because the old people need someone to talk to as much as they need bread. // «Выслушать человека быстро нельзя».
+~ Because he takes time over his customers. // True, but he says what the time is for.
+- Because there are long queues for bread. // He says bread can be sold quickly.
+x Because the truck often breaks down. // No breakdowns are mentioned.
+^ Продать хлеб можно быстро | Выслушать человека быстро нельзя
+? [cause] Why are prices no higher than in the district centre?
++ The administration covers the extra cost. // «Разницу оплачивает администрация».
+~ The service is subsidised. // True, and the text says by whom.
+- The driver sells at a loss out of kindness. // The difference is paid officially.
+x The goods are of poorer quality. // Nothing of the kind is said.
+^ Цены те же, что в районном центре: разницу оплачивает администрация
+? [detail] What can a villager do if the shop does not carry something he needs?
++ Order it and receive it on the next visit. // «Можно сделать заказ, и в следующий раз водитель привезёт».
+~ Ask the driver for it. // True, and the text says how it works.
+- Take the bus to the district centre the same day. // The bus runs once a day and not every day.
+x Nothing: the shop sells only five kinds of goods. // Orders cover anything from a bulb to boots.
+^ Можно сделать заказ, и в следующий раз водитель привезёт то, что нужно
+? [infer] What does the driver's second job add to the picture?
++ He is the villages' link to the outside world, bringing pensions and letters as well as goods. // «Работает ещё и почтальоном».
+~ He does more than sell. // True, and the text says what.
+- He earns two salaries and is well off. // His pay is not discussed.
+x He has no time left for the shop. // He does both on the same round.
+^ Водитель Геннадий Павлович работает ещё и почтальоном: привозит пенсии и письма
+? [num] How many village stops does the truck make in a week?
++ Fourteen. // Seven villages, twice a week.
+~ More than ten. // True, and the figures give the number.
+- Seven. // That is one round.
+x Two. // Two is the number of rounds.
+^ Два раза в неделю, во вторник и в пятницу, небольшой грузовик объезжает семь деревень
+
+@ Как принимать лекарство | инструкция | How to take the medicine
+Таблетки от кашля «Бронхолин»
+Взрослым и детям старше двенадцати лет: по одной таблетке три раза в день после еды. Детям от шести до двенадцати лет: по половине таблетки два раза в день. Детям до шести лет лекарство давать нельзя.
+Таблетку нужно запивать водой. Нельзя запивать молоком или соком: лекарство будет действовать хуже.
+Курс лечения — не больше семи дней. Если на пятый день кашель не стал слабее, прекратите приём и обратитесь к врачу.
+Не принимайте лекарство, если вы водите машину: оно может вызывать сонливость. Не принимайте его вместе с другими лекарствами от кашля.
+Хранить в сухом месте, недоступном для детей.
+= Bronkholin cough tablets
+= Adults and children over twelve: one tablet three times a day after meals. Children from six to twelve: half a tablet twice a day. The medicine must not be given to children under six.
+= The tablet must be taken with water. It must not be taken with milk or juice: the medicine will work less well.
+= The course of treatment is no more than seven days. If on the fifth day the cough has not become weaker, stop taking it and see a doctor.
+= Do not take the medicine if you are driving a car: it can cause drowsiness. Do not take it together with other cough medicines.
+= Keep in a dry place out of the reach of children.
+* таблетка — tablet; кашель — cough; взрослый — adult; запивать — to wash down; сок — juice; действовать — to work, act; курс лечения — course of treatment; слабее — weaker; прекратить приём — to stop taking; обратиться к врачу — to see a doctor; вызывать — to cause; сонливость — drowsiness; хранить — to keep; сухой — dry; недоступный — out of reach
+? [num] How many tablets does a ten-year-old take in a day?
++ One in all: half a tablet, twice. // «По половине таблетки два раза в день».
+~ Fewer than an adult. // True, and the leaflet gives the exact dose.
+- Three. // That is the adult dose.
+x None: the medicine is forbidden to children. // It is forbidden only under six.
+^ Детям от шести до двенадцати лет: по половине таблетки два раза в день
+? [infer] A patient has taken the tablets for five days and coughs as much as before. What should he do?
++ Stop the tablets and go to a doctor. // «Прекратите приём и обратитесь к врачу».
+~ Not simply carry on. // True, and the leaflet says what to do instead.
+- Go on to the seventh day and then see. // The leaflet tells him to stop on the fifth.
+x Take two tablets at a time. // Nothing allows a larger dose.
+^ Если на пятый день кашель не стал слабее, прекратите приём и обратитесь к врачу
+? [cause] Why should a driver not take this medicine?
++ It may make him sleepy. // «Оно может вызывать сонливость».
+~ It can affect his alertness. // True, and the leaflet names the effect.
+- It weakens the eyesight. // Eyesight is not mentioned.
+x It is forbidden by traffic law. // The leaflet gives a medical reason, not a legal one.
+^ Не принимайте лекарство, если вы водите машину: оно может вызывать сонливость
+? [detail] What should the tablet be taken with?
++ Water, and not milk or juice. // «Запивать водой. Нельзя запивать молоком или соком».
+~ A drink. // True, but the leaflet is specific about which.
+- Milk, to protect the stomach. // Milk makes the medicine work less well.
+x Nothing: it is chewed dry. // It must be taken with water.
+^ Таблетку нужно запивать водой
+? [infer] An adult follows the instructions for the longest time allowed. How many tablets does he take?
++ Twenty-one. // Three a day for seven days.
+~ About twenty. // True, and the exact number can be worked out.
+- Seven. // Seven is the number of days.
+x Fifteen. // That would be five days.
+^ по одной таблетке три раза в день после еды | Курс лечения — не больше семи дней
+
+@ Нужны волонтёры | объявление | Volunteers wanted
+День города: нужны волонтёры!
+12 июня наш город отмечает день рождения. Оргкомитет ищет сто волонтёров от шестнадцати лет и старше. Опыт не нужен; тем, кому ещё нет восемнадцати, нужно письменное согласие родителей.
+Что делать: встречать гостей на вокзале, помогать пожилым людям найти места на концерте, раздавать воду и карты города. Волонтёры, знающие иностранный язык, будут работать с гостями из городов-побратимов.
+Рабочий день — шесть часов, в одну из двух смен: с девяти до трёх или с трёх до девяти. Каждому — футболка, обед и билет на вечерний концерт. Денег мы не платим.
+Записаться нужно до 1 июня. 5 июня для всех записавшихся пройдёт обязательная встреча; кто на неё не придёт, работать на празднике не сможет.
+= City Day: volunteers wanted!
+= On 12 June our city celebrates its birthday. The organising committee is looking for a hundred volunteers aged sixteen and over. No experience is needed; those who are not yet eighteen need the written consent of their parents.
+= What to do: meet guests at the railway station, help elderly people find their seats at the concert, hand out water and maps of the city. Volunteers who know a foreign language will work with guests from the twin towns.
+= The working day is six hours, in one of two shifts: from nine to three or from three to nine. Everyone gets a T-shirt, lunch and a ticket to the evening concert. We do not pay money.
+= You need to sign up before 1 June. On 5 June there will be a compulsory meeting for all who have signed up; anyone who does not come to it will not be able to work at the celebration.
+* волонтёр — volunteer; отмечать — to celebrate; оргкомитет — organising committee; опыт — experience; письменное согласие — written consent; пожилой — elderly; раздавать — to hand out; побратимов — (of the) twin towns; смена — shift; футболка — T-shirt; записаться — to sign up; обязательный — compulsory; встреча — meeting
+? [infer] A seventeen-year-old signs up on 30 May with her parents' consent but misses the meeting on 5 June. Can she volunteer?
++ No: the meeting is a condition for everyone. // «Кто на неё не придёт, работать на празднике не сможет».
+~ She will have a problem with the organisers. // True, but the notice states the outcome outright.
+- Yes: she is old enough and signed up in time. // Age and date are fine, but the meeting is compulsory.
+x No: she is too young. // The minimum age is sixteen.
+^ кто на неё не придёт, работать на празднике не сможет
+? [detail] What do volunteers receive?
++ A T-shirt, lunch and a concert ticket, but no pay. // «Денег мы не платим».
+~ Some things in kind. // True, and the notice lists them.
+- A small payment and a T-shirt. // No money is paid.
+x Nothing at all. // Three things are given.
+^ Каждому — футболка, обед и билет на вечерний концерт | Денег мы не платим
+? [infer] Which volunteers will work with guests from the twin towns?
++ Those who know a foreign language. // «Волонтёры, знающие иностранный язык».
+~ Those with a suitable skill. // True, and the notice names the skill.
+- Those over eighteen. // Age is not the criterion for this work.
+x Those on the morning shift. // The shift is not connected with this task.
+^ Волонтёры, знающие иностранный язык, будут работать с гостями из городов-побратимов
+? [infer] Can a volunteer on the afternoon shift use the ticket to the evening concert?
++ Hardly: the shift lasts until nine in the evening. // The second shift runs from three to nine.
+~ It would be difficult. // True, and the hours show why.
+- Yes, easily: the shift ends at three. // That is the morning shift.
+x No: afternoon volunteers get no ticket. // Everyone gets one.
+^ с девяти до трёх или с трёх до девяти
+? [detail] Who needs written consent from parents?
++ Volunteers aged sixteen or seventeen. // From sixteen, and consent is needed by those under eighteen.
+~ The youngest volunteers. // True, and the ages are given.
+- All volunteers. // Only those under eighteen.
+x Volunteers who know a foreign language. // Languages have nothing to do with consent.
+^ тем, кому ещё нет восемнадцати, нужно письменное согласие родителей
+
+@ Сто килограммов бумаги | школьные новости | A hundred kilograms of paper
+На прошлой неделе в школе № 3 собирали макулатуру. За пять дней ученики принесли почти две тонны старых газет, журналов и картона.
+Победил 5 «Б» класс: 312 килограммов. Второе место занял 9 «А» — на двадцать килограммов меньше. Интересно, что самый маленький класс, 2 «В», где всего шестнадцать учеников, оказался третьим.
+Секрет победителей прост. «Мы не носили бумагу из дома, — рассказывает ученица 5 «Б» Соня Морозова. — Мы написали объявление и повесили его в трёх соседних домах. Люди сами выносили нам старые газеты и ещё говорили спасибо».
+Деньги, полученные за макулатуру, школа потратит на книги для библиотеки. Какие именно книги покупать, решат сами ученики: голосование пройдёт в пятницу. Директор обещает не вмешиваться, «даже если победят комиксы».
+= Last week School No. 3 was collecting waste paper. In five days the pupils brought in almost two tonnes of old newspapers, magazines and cardboard.
+= The winner was class 5B: 312 kilograms. Second place went to 9A, with twenty kilograms less. Interestingly, the smallest class, 2V, which has only sixteen pupils, came third.
+= The winners' secret is simple. "We did not carry paper from home," says Sonya Morozova, a pupil in 5B. "We wrote a notice and put it up in three neighbouring buildings. People brought their old newspapers out to us themselves and even said thank you."
+= The money received for the waste paper will be spent by the school on books for the library. Exactly which books to buy will be decided by the pupils themselves: the vote will take place on Friday. The head teacher promises not to interfere, "even if comics win".
+* макулатура — waste paper; тонна — tonne; картон — cardboard; победить — to win; занять место — to take (a place); секрет — secret; повесить — to put up, hang; соседний — neighbouring; выносить — to bring out; потратить — to spend; голосование — vote; вмешиваться — to interfere; комикс — comic
+? [cause] How did class 5B manage to collect the most?
++ By asking the neighbours through notices instead of relying on paper from their own homes. // «Мы написали объявление и повесили его в трёх соседних домах».
+~ By organising themselves well. // True, and the text says how.
+- By having the most pupils. // The class's size is not given as the reason.
+x By buying old newspapers. // People gave them away.
+^ Мы не носили бумагу из дома | Мы написали объявление и повесили его в трёх соседних домах
+? [num] How much did class 9A collect?
++ 292 kilograms. // Twenty less than 312.
+~ A little less than the winners. // True, and the figures give the amount.
+- 332 kilograms. // That adds the twenty where it should be taken away.
+x 312 kilograms. // That is the winners' result.
+^ Победил 5 «Б» класс: 312 килограммов | на двадцать килограммов меньше
+? [infer] Why does the report call the third place «интересно»?
++ The smallest class in the school, with only sixteen pupils, did better than much larger ones. // «Самый маленький класс… оказался третьим».
+~ Because it was unexpected. // True, and the text says what made it so.
+- Because 2V collected more than the winners. // It came third.
+x Because 2V did not take part. // It took third place.
+^ самый маленький класс, 2 «В», где всего шестнадцать учеников, оказался третьим
+? [tone] What does the head teacher's remark about comics show?
++ Good-humoured willingness to let the pupils really decide. // He will not interfere «даже если победят комиксы».
+~ That he will respect the vote. // True, and the example makes it a joke at his own expense.
+- That he has forbidden comics. // He promises not to interfere.
+x That he wants the library to buy only comics. // Comics are the outcome he would like least.
+^ Директор обещает не вмешиваться, «даже если победят комиксы»
+? [detail] What will the money be spent on?
++ Library books chosen by the pupils' vote. // Both parts are stated.
+~ Books for the school library. // True, and the text adds who chooses them.
+- A school trip. // No trip is mentioned.
+x Prizes for the winning class. // No prizes are mentioned.
+^ школа потратит на книги для библиотеки | Какие именно книги покупать, решат сами ученики

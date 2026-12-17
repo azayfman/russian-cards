@@ -329,3 +329,130 @@ x Melnikova was dismissed. // She is quoted as still in charge.
 - The reading room is no longer quiet. // Silence remains there.
 x There are fewer books. // Nothing says the stock has shrunk.
 ^ Постоянные читатели жалуются, что стало тесно
+
+@ Суд остановил стройку в парке | судебная хроника | A court halts building in the park
+Областной суд запретил строить гостиницу на территории Приречного парка. Решение принято по иску жителей, которые два года добивались отмены разрешения на строительство.
+Спор шёл о том, считать ли участок частью парка. Застройщик утверждал, что это пустырь, который лишь граничит с парком, и ссылался на план города 2015 года. Жители представили более старую карту и фотографии, на которых на этом месте растут деревья. Суд согласился с жителями: по его мнению, границы парка были изменены на плане без обязательных общественных слушаний.
+Компания уже вложила в проект около сорока миллионов рублей и намерена подать апелляцию. «Мы купили участок законно и не отвечаем за ошибки чиновников», — заявил её представитель.
+Юристы считают, что у обеих сторон есть аргументы. Если решение устоит, компания, вероятно, потребует возмещения от мэрии, которая выдала разрешение. Платить в этом случае придётся из городского бюджета — то есть тем же жителям.
+Деревья на участке успели вырубить ещё в прошлом году.
+= The regional court has forbidden the building of a hotel on the grounds of Prirechny Park. The decision was taken on a suit by residents, who for two years had been seeking the cancellation of the building permit.
+= The dispute was over whether the plot should be considered part of the park. The developer maintained that it was waste ground merely bordering on the park, and referred to the city plan of 2015. The residents presented an older map and photographs in which trees are growing on the site. The court agreed with the residents: in its view the boundaries of the park had been altered on the plan without the obligatory public hearings.
+= The company has already invested about forty million roubles in the project and intends to lodge an appeal. "We bought the plot lawfully and are not responsible for officials' mistakes," its representative declared.
+= Lawyers think that both sides have arguments. If the decision stands, the company will probably demand compensation from the mayor's office, which issued the permit. In that case payment will have to come from the city budget, that is, from those same residents.
+= The trees on the plot had already been cut down last year.
+* иск — lawsuit; добиваться — to seek, strive for; отмена — cancellation; разрешение — permit; участок — plot; застройщик — developer; пустырь — waste ground; граничить — to border; ссылаться — to refer; представить — to present; граница — boundary; общественные слушания — public hearings; вложить — to invest; намерен — intends; апелляция — appeal; чиновник — official; аргумент — argument; устоять — to stand, hold; возмещение — compensation; выдать — to issue; вырубить — to cut down
+? [main] What did the court decide, and on what ground?
++ It banned the hotel because the park's boundary had been changed without the required public hearings. // «Границы парка были изменены на плане без обязательных общественных слушаний».
+~ It sided with the residents against the developer. // True, but the ground of the decision is the essential part.
+- It banned the hotel because the developer bought the land illegally. // The court's ground concerns the plan, not the purchase.
+x It allowed the building to continue. // It forbade it.
+^ Суд согласился с жителями: по его мнению, границы парка были изменены на плане без обязательных общественных слушаний
+? [infer] What irony does the report point out about a possible compensation claim?
++ The residents who won the case would end up paying for the victory through the city budget. // «Из городского бюджета — то есть тем же жителям».
+~ The city might have to pay the company. // True, but the report stresses who stands behind the city's money.
+- The company would have to pay the residents. // The possible claim runs from the company to the mayor's office.
+x Nobody would pay anything. // Compensation is called probable if the decision stands.
+^ Платить в этом случае придётся из городского бюджета — то есть тем же жителям
+? [infer] What does the last sentence add?
++ That the victory came too late for the trees the residents wanted to save. // They were cut down a year before the ruling.
+~ That the plot has already been changed. // True, and the point is that the ruling cannot undo it.
+- That the trees will be cut down if the appeal succeeds. // They are already gone.
+x That the residents cut the trees down themselves. // Nothing suggests this.
+^ Деревья на участке успели вырубить ещё в прошлом году
+? [detail] How did each side try to prove its case?
++ The developer with the 2015 city plan; the residents with an older map and photographs of trees. // Second paragraph.
+~ Each side produced documents. // True, but the text says which.
+- Both sides relied on the same 2015 plan. // The residents brought an older map.
+x Neither side had documents. // Both did.
+^ ссылался на план города 2015 года | Жители представили более старую карту и фотографии
+? [infer] How final is the decision?
++ Not final: the company means to appeal, and lawyers see arguments on both sides. // «Намерена подать апелляцию»; «если решение устоит».
+~ It may still be challenged. // True, and the text gives reasons to take the challenge seriously.
+- Final: no appeal is possible. // An appeal is announced.
+x Already overturned. // The appeal has not yet been lodged.
+^ намерена подать апелляцию | Если решение устоит
+
+@ Последний киномеханик | очерк | The last projectionist
+В кинотеатре «Звезда» больше нет плёнки. Два года назад здесь поставили цифровой проектор, и фильм теперь запускают одной кнопкой. Но Аркадий Семёнович Лунин, проработавший киномехаником сорок один год, по-прежнему приходит на каждый сеанс.
+Официально его должность называется «техник». Работы стало меньше, и он этого не скрывает: «Раньше я был нужен каждую минуту. Плёнка рвалась, горела, её надо было клеить на ходу. Зритель в зале ничего не знал, а у меня руки были в ожогах».
+Старый проектор он не дал выбросить. Аппарат стоит в фойе, и по субботам Лунин показывает школьникам, как он работает. Дети, по его словам, больше всего удивляются не механизму, а тому, что кино можно потрогать руками.
+О цифровой технике он говорит без обиды. «Картинка лучше, спорить глупо. Я жалею о другом. Раньше, если фильм шёл хорошо, это была немного и моя заслуга. Теперь он идёт хорошо всегда — и ничей».
+На пенсию он уйдёт в декабре. Нового техника искать не будут.
+= At the Zvezda cinema there is no film stock any more. Two years ago a digital projector was installed here, and a film is now started with a single button. But Arkady Semyonovich Lunin, who worked as a projectionist for forty-one years, still comes to every screening.
+= Officially his post is called "technician". There is less work, and he does not hide it: "I used to be needed every minute. The film tore, it burned, it had to be spliced on the run. The viewer in the hall knew nothing, and my hands were covered in burns."
+= He did not let the old projector be thrown out. The machine stands in the foyer, and on Saturdays Lunin shows schoolchildren how it works. The children, he says, are most surprised not by the mechanism but by the fact that cinema can be touched with your hands.
+= Of digital equipment he speaks without resentment. "The picture is better; it would be stupid to argue. I regret something else. Before, if a film ran well, that was a little bit my doing too. Now it always runs well, and it is nobody's."
+= He will retire in December. No new technician will be sought.
+* киномеханик — projectionist; плёнка — film (stock); цифровой — digital; проектор — projector; запускать — to start; сеанс — screening; должность — post; техник — technician; скрывать — to hide; рваться — to tear; клеить — to glue, splice; на ходу — on the run; ожог — burn; аппарат — machine; фойе — foyer; механизм — mechanism; потрогать — to touch; обида — resentment; жалеть — to regret; заслуга — merit, doing; ничей — nobody's
+? [main] What does Lunin regret about the change to digital projection?
++ That a good screening no longer owes anything to a person's skill. // «Теперь он идёт хорошо всегда — и ничей».
+~ That his work has lost its importance. // True, but he puts it more exactly: the result is now nobody's.
+- That the picture has become worse. // «Картинка лучше, спорить глупо».
+x That he was dismissed. // He still works there, as a technician.
+^ Раньше, если фильм шёл хорошо, это была немного и моя заслуга | Теперь он идёт хорошо всегда — и ничей
+? [tone] How does he speak of the new technology?
++ Fairly and without bitterness, while naming what was lost. // «Без обиды»; he grants the better picture.
+~ Calmly. // True, and the text shows both his fairness and his regret.
+- With anger at being replaced. // The text says «без обиды».
+x With enthusiasm and no regrets. // «Я жалею о другом».
+^ О цифровой технике он говорит без обиды
+? [infer] What does the children's surprise tell us?
++ For them film has always been something intangible, so a strip you can hold is a discovery. // They marvel that cinema «можно потрогать руками».
+~ That children today know only digital cinema. // True, and the detail shows what exactly they have never met.
+- That the old projector's mechanism fascinates them most. // «Не механизму».
+x That they have never been to a cinema. // They are surprised by film stock, not by cinema as such.
+^ Дети, по его словам, больше всего удивляются не механизму, а тому, что кино можно потрогать руками
+? [infer] What does the last paragraph imply?
++ With him the job itself disappears: the cinema no longer needs such a person. // «Нового техника искать не будут».
+~ He will not be replaced. // True, and the implication is that the trade ends with him.
+- The cinema is closing in December. // Only his post ends.
+x A younger projectionist is already being trained. // No one will be sought.
+^ Нового техника искать не будут
+? [detail] What did the audience never see in the days of film stock?
++ The projectionist mending torn and burning film during the show. // «Зритель в зале ничего не знал».
+~ The work going on in the projection booth. // True, and the text says what work.
+- The digital projector. // It did not exist then.
+x The old projector in the foyer. // It was put there later.
+^ Плёнка рвалась, горела, её надо было клеить на ходу | Зритель в зале ничего не знал
+
+@ Комната для студента | экономика | A room for a student
+Перед началом учебного года цены на съёмное жильё в университетских городах выросли в среднем на пятнадцать процентов. Комната в Приволжске теперь стоит около восемнадцати тысяч рублей в месяц — это больше, чем стипендия и половина средней зарплаты молодого специалиста.
+Риелторы объясняют рост просто: приезжих студентов становится больше, а мест в общежитиях не прибавляется. В Приволжском университете учатся двенадцать тысяч иногородних, а общежития рассчитаны на пять тысяч.
+Студенты приспосабливаются по-разному. Одни снимают квартиру втроём или вчетвером, другие селятся в пригороде и тратят на дорогу по два часа в день. Растёт и число тех, кто работает по вечерам: по данным опроса, таких уже больше половины. Преподаватели замечают, что на утренних лекциях стало больше спящих.
+Университет планирует построить новое общежитие на две тысячи мест, но не раньше чем через три года. Городские власти обсуждают другую меру — налоговые льготы для тех, кто сдаёт жильё студентам дешевле рынка. Экономисты сомневаются: льготу получить легко, а проверить настоящую цену аренды почти невозможно.
+= Before the start of the academic year, rents in university towns rose by fifteen percent on average. A room in Privolzhsk now costs about eighteen thousand roubles a month: that is more than a student grant and half the average salary of a young specialist.
+= Estate agents explain the rise simply: there are more and more incoming students, and no more places in the dormitories. Twelve thousand students from other towns study at Privolzhsk University, and the dormitories are designed for five thousand.
+= Students adapt in various ways. Some rent an apartment in threes or fours; others settle in the suburbs and spend two hours a day travelling. The number of those who work in the evenings is growing too: according to a survey, they are already more than half. Lecturers notice that there are more sleepers at morning lectures.
+= The university plans to build a new dormitory for two thousand, but not sooner than in three years. The city authorities are discussing another measure: tax concessions for those who let accommodation to students below the market price. Economists have their doubts: the concession is easy to obtain, and checking the real rent is almost impossible.
+* съёмное жильё — rented accommodation; в среднем — on average; стипендия — student grant; риелтор — estate agent; приезжий — incoming, from elsewhere; общежитие — dormitory; прибавляться — to increase; иногородний — from another town; рассчитан — designed for; приспосабливаться — to adapt; селиться — to settle; пригород — suburb; опрос — survey; лекция — lecture; налоговая льгота — tax concession; рынок — market; сомневаться — to doubt; аренда — rent
+? [main] What is the root of the problem, according to the article?
++ Far more students come from other towns than the dormitories can house. // Twelve thousand against five thousand places.
+~ A shortage of student housing. // True, and the article gives its size.
+- Greedy landlords who raise prices without reason. // The agents' explanation is demand, and the article does not dispute it.
+x A fall in the number of students. // Their number is growing.
+^ В Приволжском университете учатся двенадцать тысяч иногородних, а общежития рассчитаны на пять тысяч
+? [num] After the new dormitory is built, how many out-of-town students will still be without a dormitory place, at today's numbers?
++ Five thousand. // Twelve thousand, less five thousand places now, less two thousand new ones.
+~ Still several thousand. // True, and the figures give the number.
+- Seven thousand. // That is today's shortfall, before the new building.
+x None. // Two thousand places do not close a gap of seven thousand.
+^ новое общежитие на две тысячи мест
+? [infer] Why do economists doubt the tax concession?
++ Landlords could claim it while secretly charging the market price, since the real rent cannot be checked. // «Льготу получить легко, а проверить настоящую цену аренды почти невозможно».
+~ It would be hard to enforce. // True, and the text says where the difficulty lies.
+- It would be too expensive for the city. // Its cost is not discussed.
+x Students do not want cheaper housing. // Nothing of the kind is said.
+^ льготу получить легко, а проверить настоящую цену аренды почти невозможно
+? [infer] What link does the article suggest between rents and morning lectures?
++ Students who must work evenings to pay the rent come to lectures short of sleep. // More than half work in the evenings; more sleepers in the morning.
+~ High rents affect students' studies. // True, and the article shows how.
+- Lectures have been moved to the evening. // No such change is mentioned.
+x Students skip lectures to look for rooms. // They are present, but asleep.
+^ Растёт и число тех, кто работает по вечерам | на утренних лекциях стало больше спящих
+? [detail] How do students cope with the prices?
++ By sharing apartments, living in the suburbs, or taking evening jobs. // Third paragraph.
+~ In various ways. // True, but the article lists them.
+- By moving back to their home towns. // That is not among the ways listed.
+x By living free in the dormitories. // There are far too few places.
+^ Одни снимают квартиру втроём или вчетвером, другие селятся в пригороде
