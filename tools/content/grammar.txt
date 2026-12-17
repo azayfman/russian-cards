@@ -1,0 +1,716 @@
+#! Grammar notes written for this app. They follow the order of topics in the course but none of the textbook's text.
+#! Markup: "# Heading", "> русский | English", "! tip", "- item", "| a | b |" table rows, *highlight*, {Russian inline}.
+#! Stress marks are added by tools/build_content.py; an apostrophe after a vowel forces one.
+
+@ref cases compass The six cases | What each case does and the questions it answers
+Russian marks the job a noun does in the sentence by changing its ending. There are six jobs, so six cases.
+| Case | Answers | Main jobs |
+| Nominative | {кто? что?} | the subject; the dictionary form |
+| Genitive | {кого'? чего'?} | "of", possession, absence ({нет}), amounts, after 2–4 |
+| Dative | {кому'? чему'?} | "to/for" someone; age; {мне ну'жно}, {мне нра'вится} |
+| Accusative | {кого'? что?} | the direct object; direction with {в}, {на} |
+| Instrumental | {кем? чем?} | "with/by means of"; with {с}; after {быть}, {стать}, {занима'ться} |
+| Prepositional | {о ком? о чём?} | location with {в}, {на}; "about" with {о} |
+! Ask the case question in your head. {Я вижу… кого? что?} gives the accusative; {У меня нет… кого? чего?} gives the genitive.
+# One sentence, six cases
+> Это мой брат. | This is my brother. (nominative)
+> У меня нет бра'та. | I have no brother. (genitive)
+> Я звоню бра'ту. | I am calling my brother. (dative)
+> Я вижу бра'та. | I see my brother. (accusative)
+> Я говорю с бра'том. | I am talking with my brother. (instrumental)
+> Я думаю о бра'те. | I am thinking about my brother. (prepositional)
+
+@ref nouns layers Noun endings | Singular and plural, hard and soft
+The ending depends on the noun's gender and on whether its stem is hard or soft.
+# Singular
+| Case | Masculine | Neuter | Feminine |
+| Nom. | {стол}, {музе'й}, {слова'рь} | {окно'}, {мо'ре} | {кни'га}, {неде'ля}, {тетра'дь} |
+| Gen. | {стола'}, {музе'я} | {окна'}, {мо'ря} | {кни'ги}, {неде'ли}, {тетра'ди} |
+| Dat. | {столу'}, {музе'ю} | {окну'}, {мо'рю} | {кни'ге}, {неде'ле}, {тетра'ди} |
+| Acc. | = Nom. (things), = Gen. (living) | = Nom. | {кни'гу}, {неде'лю}, {тетра'дь} |
+| Inst. | {столо'м}, {музе'ем} | {окно'м}, {мо'рем} | {кни'гой}, {неде'лей}, {тетра'дью} |
+| Prep. | {столе'}, {музе'е} | {окне'}, {мо'ре} | {кни'ге}, {неде'ле}, {тетра'ди} |
+# Plural
+| Case | Ending | Examples |
+| Nom. | -ы / -и; neuter -а / -я | {столы'}, {кни'ги}, {о'кна}, {моря'} |
+| Gen. | -ов / -ев, -ей, or no ending | {столо'в}, {музе'ев}, {море'й}, {книг}, {о'кон} |
+| Dat. | -ам / -ям | {стола'м}, {кни'гам}, {моря'м} |
+| Acc. | = Nom. (things), = Gen. (living) | {кни'ги}, but {студе'нтов} |
+| Inst. | -ами / -ями | {стола'ми}, {кни'гами}, {моря'ми} |
+| Prep. | -ах / -ях | {стола'х}, {кни'гах}, {моря'х} |
+! Spelling rule: after {г, к, х, ж, ч, ш, щ} write {и}, never {ы}: {кни'ги}, {ру'чки}, {карандаши'}.
+
+@ref adjectives palette Adjective endings | новый and синий in every case
+Adjectives agree with their noun in gender, number and case. Hard type {но'вый}, soft type {си'ний}.
+| Case | Masc. / Neut. | Feminine | Plural |
+| Nom. | {но'вый}, {но'вое} / {си'ний}, {си'нее} | {но'вая} / {си'няя} | {но'вые} / {си'ние} |
+| Gen. | {но'вого} / {си'него} | {но'вой} / {си'ней} | {но'вых} / {си'них} |
+| Dat. | {но'вому} / {си'нему} | {но'вой} / {си'ней} | {но'вым} / {си'ним} |
+| Acc. | = Nom. or Gen. | {но'вую} / {си'нюю} | = Nom. or Gen. |
+| Inst. | {но'вым} / {си'ним} | {но'вой} / {си'ней} | {но'выми} / {си'ними} |
+| Prep. | {но'вом} / {си'нем} | {но'вой} / {си'ней} | {но'вых} / {си'них} |
+! The ending {-ого / -его} is pronounced with a {в}: {но'вого} sounds like "novava".
+- End-stressed adjectives take {-о'й} in the masculine: {большо'й}, {молодо'й}, {плохо'й}.
+- After {г, к, х, ж, ч, ш, щ} write {и}, not {ы}: {ру'сский}, {хоро'ший}, {ма'ленькие}.
+
+@ref pronouns swap Pronouns in every case | я, ты, он, она, мы, вы, они
+| Nom. | Gen. / Acc. | Dat. | Inst. | Prep. |
+| {я} | {меня'} | {мне} | {мной} | {обо мне'} |
+| {ты} | {тебя'} | {тебе'} | {тобо'й} | {о тебе'} |
+| {он}, {оно'} | {его'} | {ему'} | {им} | {о нём} |
+| {она'} | {её} | {ей} | {ей} | {о ней} |
+| {мы} | {нас} | {нам} | {на'ми} | {о нас} |
+| {вы} | {вас} | {вам} | {ва'ми} | {о вас} |
+| {они'} | {их} | {им} | {и'ми} | {о них} |
+! After a preposition the third-person forms add {н-}: {у него'}, {к ней}, {с ни'ми}, {о них}.
+- {его'}, {её}, {их} as possessives ("his, her, their") never change.
+- {свой} points back to the subject: {Он лю'бит свою' рабо'ту} — his own job.
+
+@ref verbs list Verb patterns | Present, past, future and commands
+# Present tense: two conjugations
+| | First: {чита'ть} | Second: {говори'ть} |
+| {я} | {чита'ю} | {говорю'} |
+| {ты} | {чита'ешь} | {говори'шь} |
+| {он, она'} | {чита'ет} | {говори'т} |
+| {мы} | {чита'ем} | {говори'м} |
+| {вы} | {чита'ете} | {говори'те} |
+| {они'} | {чита'ют} | {говоря'т} |
+# Past tense
+Drop {-ть}, add {-л, -ла, -ло, -ли}. The verb agrees with the subject in gender and number, not in person.
+> Он чита'л. Она чита'ла. Они чита'ли. | He read. She read. They read.
+# Future
+- Imperfective: {быть} + infinitive: {я бу'ду чита'ть} — I will be reading.
+- Perfective: conjugate it like a present tense: {я прочита'ю} — I will read (and finish).
+# Commands
+- Stem ends in a vowel: {-й(те)}: {чита'й}, {чита'йте}.
+- Stem ends in a consonant, stress on the ending: {-и'(те)}: {говори'}, {говори'те}.
+! Reflexive verbs add {-ся} after a consonant and {-сь} after a vowel: {учу'сь}, {у'чишься}, {учи'лся}, {учи'лась}.
+
+@ref aspect repeat Aspect in one page | Imperfective or perfective?
+Almost every action has two verbs. The *imperfective* describes the process or a habit; the *perfective* presents one finished whole with a result.
+| Use the imperfective for | Use the perfective for |
+| an action in progress: {я чита'л, когда'…} | a single completed action: {я прочита'л кни'гу} |
+| repetition: {ка'ждый день}, {ча'сто}, {обы'чно} | a result that matters now |
+| how long: {два часа'}, {до'лго} | how long it took to finish: {за два часа'} |
+| naming the activity in general | a sequence: first this, then that |
+| after {начина'ть}, {зака'нчивать}, {продолжа'ть} | a sudden or one-time event: {вдруг}, {наконе'ц} |
+> Я де'лал уро'ки два часа'. | I was doing homework for two hours.
+> Я сде'лал уро'ки за два часа'. | I got my homework done in two hours.
+! The perfective has no present tense. {Я сде'лаю} can only mean "I will do".
+- Negative commands are normally imperfective: {Не говори'!}
+- "Don't have to": {не на'до} + imperfective.
+
+@ref motion compass Verbs of motion | Going on foot, by vehicle, carrying, and the prefixes
+Each kind of movement has a pair of imperfective verbs. The *one-way* verb is a single trip in progress in one direction. The *round-trip* verb covers habits, trips there and back, and movement in general.
+| | One way, now | Habit / there and back |
+| on foot | {идти'} | {ходи'ть} |
+| by vehicle | {е'хать} | {е'здить} |
+| by air | {лете'ть} | {лета'ть} |
+| by water | {плыть} | {пла'вать} |
+| running | {бежа'ть} | {бе'гать} |
+| carry (on foot) | {нести'} | {носи'ть} |
+| lead, drive | {вести'} | {води'ть} |
+| transport | {везти'} | {вози'ть} |
+> Я иду' в магази'н. | I am on my way to the store.
+> Я ча'сто хожу' в магази'н. | I often go to the store.
+> Вчера' я ходи'л в кино'. | Yesterday I went to the movies (and came back).
+# Setting off: по-
+{пойти'}, {пое'хать}, {полете'ть} are perfective and mean "to set off, to go".
+> За'втра мы пое'дем на мо'ре. | Tomorrow we will go to the sea.
+# Prefixes
+| Prefix | Meaning | Example |
+| {при-} | arrive | {прийти'}, {прие'хать} |
+| {у-} | leave | {уйти'}, {уе'хать} |
+| {в-} | go in | {войти'} в + Acc. |
+| {вы-} | go out | {вы'йти} из + Gen. |
+| {под-} | come up to | {подойти'} к + Dat. |
+| {от-} | move away from | {отойти'} от + Gen. |
+| {пере-} | cross | {перейти'} у'лицу |
+| {про-} | go past, through | {пройти'} ми'мо |
+| {за-} | drop in; go behind | {зайти'} в магази'н |
+| {до-} | get as far as | {дойти'} до + Gen. |
+! With a prefix, the one-way verb becomes perfective and the round-trip verb becomes its imperfective partner: {приходи'ть} / {прийти'}.
+
+@ref numbers hash Numbers and what follows them | 1, 2–4, 5 and up
+| Number | The noun takes | Example |
+| 1, 21, 31… | nominative singular | {оди'н рубль}, {два'дцать одна' кни'га} |
+| 2, 3, 4, 22… | genitive singular | {два рубля'}, {три кни'ги}, {четы'ре часа'} |
+| 5–20, 25–30… | genitive plural | {пять рубле'й}, {де'сять книг}, {шесть часо'в} |
+| {мно'го}, {ма'ло}, {ско'лько}, {не'сколько} | genitive | {мно'го люде'й}, {ма'ло вре'мени} |
+! Only the last word of the number matters: {сто два'дцать оди'н рубль}, but {сто два'дцать два рубля'}.
+- {оди'н}, {одна'}, {одно'} and {два} (m., n.), {две} (f.) agree in gender.
+- {полтора'} (m., n.) and {полторы'} (f.) take the genitive singular: {полтора' часа'}.
+# Age
+> Мне два'дцать оди'н год. Ему' три го'да. Ей пять лет. | I am 21. He is 3. She is 5.
+# Dates
+> Сего'дня пя'тое ма'я. | Today is May fifth.
+> Он роди'лся пя'того ма'я. | He was born on May fifth.
+
+@ref prepositions puzzle Prepositions and their cases | Which case each one takes
+| Case | Prepositions |
+| Genitive | {у}, {от}, {до}, {из}, {с} (from), {без}, {для}, {о'коло}, {по'сле}, {кро'ме}, {из-за}, {вме'сто}, {среди'}, {во вре'мя} |
+| Dative | {к}, {по}, {благодаря'} |
+| Accusative | {в}, {на} (direction), {за} (for; behind, direction), {че'рез}, {про}, {несмотря' на} |
+| Instrumental | {с} (with), {над}, {под}, {пе'ред}, {за} (behind, location), {ме'жду}, {ря'дом с} |
+| Prepositional | {в}, {на} (location), {о}, {при} |
+# Where to, where, where from
+| Where to? | Where? | Where from? |
+| {в} + Acc.: {в шко'лу} | {в} + Prep.: {в шко'ле} | {из} + Gen.: {из шко'лы} |
+| {на} + Acc.: {на рабо'ту} | {на} + Prep.: {на рабо'те} | {с} + Gen.: {с рабо'ты} |
+| {к} + Dat.: {к врачу'} | {у} + Gen.: {у врача'} | {от} + Gen.: {от врача'} |
+! The pairs stay together: what takes {в} going in takes {из} coming out; {на} pairs with {с}; people take {к}, {у}, {от}.
+
+@ref time clock Time expressions | When, how long, how often
+| Meaning | Pattern | Example |
+| on a day | {в} + Acc. | {в понеде'льник}, {в сре'ду}, {в суббо'ту} |
+| in a month, year | {в} + Prep. | {в ма'е}, {в э'том году'} |
+| this / next week | {на} + Prep. | {на э'той неде'ле}, {на сле'дующей неде'ле} |
+| at an hour | {в} + Acc. | {в два часа'}, {в пять часо'в} |
+| for how long (doing) | Acc. alone | {я рабо'тал неде'лю} |
+| for how long (planned stay) | {на} + Acc. | {я прие'хал на неде'лю} |
+| in (after) | {че'рез} + Acc. | {че'рез неде'лю} |
+| ago | Acc. + {наза'д} | {неде'лю наза'д} |
+| how long it took | {за} + Acc. | {за два часа'} |
+| how often | {раз в} + Acc. | {два ра'за в неде'лю} |
+- Parts of the day and seasons use the instrumental with no preposition: {у'тром}, {ве'чером}, {зимо'й}, {ле'том}.
+
+@ref spelling pencil Spelling and sound rules | Small rules that explain many endings
+# Spelling
+- After {г, к, х, ж, ч, ш, щ} write {и}, never {ы}: {кни'ги}, {ма'ленький}.
+- After {г, к, х, ж, ч, ш, щ, ц} write {а} and {у}, never {я} and {ю}: {учу'}, {слы'шат}.
+- After {ж, ч, ш, щ, ц} an unstressed {о} in an ending becomes {е}: {хоро'шее}, {с му'жем}.
+# Sounds
+- Unstressed {о} sounds like a short "a": {молоко'} is "malako".
+- Unstressed {е} and {я} move toward "i": {телефо'н}, {язы'к}.
+- A voiced consonant at the end of a word is devoiced: {хлеб} ends in "p", {го'род} in "t".
+- {ё} is always stressed. In print it is usually written as plain {е}.
+- {ь} softens the consonant before it; {ъ} keeps a consonant and a vowel apart: {объявле'ние}.
+! {что} is pronounced "shto", and {-ого / -его} in endings sound like "-ova / -eva": {сего'дня} is "sivodnya".
+
+@lesson 1 Basic sentences: «это», word order, и and а
+Russian has no word for "is" or "are" in the present tense and no "a" or "the".
+> Это стол. | This is a table.
+> Он солда'т. | He is a soldier.
+# Questions
+A yes/no question keeps the same words and changes only the intonation: the voice rises on the word being asked about.
+> Это кла'сс? — Да, это класс. | Is this a classroom? — Yes, it is.
+With a question word, the voice falls: {Кто это?} {Что это?}
+# и and а
+- {и} joins similar things: {Это стол и стул.}
+- {а} contrasts: {Стол тут, а стул там.} "…whereas the chair is there."
+! {до'ма} means "at home"; {дом} is "house". {Он до'ма} — he is at home.
+
+@lesson 2 Gender, «мой / твой / наш / ваш», не and нет
+# Gender
+Every noun is masculine, feminine or neuter, and you can usually tell from the last letter.
+| Ending | Gender | Examples | Pronoun |
+| a consonant, {-й} | masculine | {журна'л}, {музе'й} | {он} |
+| {-а}, {-я} | feminine | {кни'га}, {неде'ля} | {она'} |
+| {-о}, {-е} | neuter | {окно'}, {мо'ре} | {оно'} |
+| {-ь} | masculine or feminine | {слова'рь} (m.), {тетра'дь} (f.) | learn with the word |
+# Possessives agree with the thing owned
+| Masculine | Feminine | Neuter |
+| {мой} | {моя'} | {моё} |
+| {твой} | {твоя'} | {твоё} |
+| {наш} | {на'ша} | {на'ше} |
+| {ваш} | {ва'ша} | {ва'ше} |
+> Это моя кни'га, а это твой журна'л. | This is my book, and this is your magazine.
+# не and нет
+- {нет} is "no" as a whole answer.
+- {не} stands right before the word it negates: {Это не журна'л, это газе'та.}
+! {ты} is for one person you know well; {вы} is for strangers, superiors, and any group.
+
+@lesson 3 Plurals, «его / её / их», «чей», numbers 0–10
+# Nominative plural
+| Singular ends in | Plural | Example |
+| a hard consonant, {-а} | {-ы} | {студе'нт} → {студе'нты}, {шко'ла} → {шко'лы} |
+| {-й}, {-ь}, {-я}; after {г к х ж ч ш щ} | {-и} | {музе'й} → {музе'и}, {кни'га} → {кни'ги} |
+| {-о} | {-а} | {окно'} → {о'кна} |
+| {-е} | {-я} | {мо'ре} → {моря'} |
+- Some masculine nouns take stressed {-а' / -я'}: {дом} → {дома'}, {го'род} → {города'}, {учи'тель} → {учителя'}.
+# Whose?
+{чей} agrees with the noun: {чей} (m.), {чья} (f.), {чьё} (n.), {чьи} (pl.).
+> Чья это кни'га? — Это её кни'га. | Whose book is this? — It is her book.
+! {его'}, {её}, {их} never change, whatever the noun: {его' дом}, {его' кни'га}, {его' кни'ги}.
+# Where things are
+{здесь} / {тут} here, {там} there, {сле'ва} on the left, {спра'ва} on the right, {пря'мо} straight ahead, {ря'дом} nearby.
+
+@lesson 4 Family, irregular plurals, «тоже»
+# Plurals to learn by heart
+| Singular | Plural |
+| {брат} | {бра'тья} |
+| {друг} | {друзья'} |
+| {сын} | {сыновья'} |
+| {муж} | {мужья'} |
+| {мать}, {дочь} | {ма'тери}, {до'чери} |
+| {челове'к} | {лю'ди} |
+| {ребёнок} | {де'ти} |
+| {сестра'}, {жена'} | {сёстры}, {жёны} |
+- Plural-only nouns have no singular: {де'ньги}, {очки'}, {часы'}, {роди'тели}.
+# Meeting people
+> Познако'мьтесь, пожа'луйста. Это мой друг. | Please meet my friend.
+> О'чень прия'тно. | Nice to meet you.
+! {то'же} means "also" when the same thing is true of someone else: {Я студе'нт. Он то'же студе'нт.}
+
+@lesson 5 Adjectives, ordinal numbers, where: «в» and «на»
+# Adjectives agree with the noun
+| Masculine | Feminine | Neuter | Plural |
+| {но'вый дом} | {но'вая кварти'ра} | {но'вое окно'} | {но'вые дома'} |
+| {большо'й} | {больша'я} | {большо'е} | {больши'е} |
+| {си'ний} | {си'няя} | {си'нее} | {си'ние} |
+{како'й}, {кака'я}, {како'е}, {каки'е} asks "what kind of?" and is itself an adjective.
+# Ordinal numbers
+{пе'рвый}, {второ'й}, {тре'тий}, {четвёртый}, {пя'тый}… are adjectives and agree like them: {пе'рвый уро'к}, {втора'я кварти'ра}.
+# Location: the prepositional case
+After {в} (in) and {на} (on, at) for location, most nouns end in {-е}.
+> Кни'га на столе'. Мы в магази'не. | The book is on the table. We are in the store.
+- {на} is used for open spaces and events: {на у'лице}, {на рабо'те}, {на уро'ке}.
+! Weather needs no verb: {Сего'дня дождь.} {На у'лице хо'лодно.}
+
+@lesson 6 Past of «быть», «жить» and «работать», «этот / тот», times of day
+# Was and were
+{быть} has no present, but in the past it agrees in gender and number.
+| {он был} | {она' была'} | {оно' бы'ло} | {они' бы'ли} |
+> Вчера' я была' до'ма. | Yesterday I (a woman) was at home.
+# Two first verbs
+| | {жить} | {рабо'тать} |
+| {я} | {живу'} | {рабо'таю} |
+| {ты} | {живёшь} | {рабо'таешь} |
+| {он, она'} | {живёт} | {рабо'тает} |
+| {мы} | {живём} | {рабо'таем} |
+| {вы} | {живёте} | {рабо'таете} |
+| {они'} | {живу'т} | {рабо'тают} |
+# This and that
+{э'тот}, {э'та}, {э'то}, {э'ти} point at something near; {тот}, {та}, {то}, {те} at something further away.
+! {Это стол} (this is a table) never changes. {Этот стол} (this table) agrees with its noun.
+# When
+{у'тром}, {днём}, {ве'чером}, {но'чью}; {позавчера'}, {вчера'}, {сего'дня}, {за'втра}, {послеза'втра}.
+
+@lesson 7 Present tense, commands, the accusative case
+# Two conjugations
+First conjugation ({-ешь}): {чита'ть}, {знать}, {де'лать}, {понима'ть}, {изуча'ть}. Second conjugation ({-ишь}): {говори'ть}, {учи'ть}, {ви'деть}.
+| | {чита'ть} | {говори'ть} | {писа'ть} | {ви'деть} |
+| {я} | {чита'ю} | {говорю'} | {пишу'} | {ви'жу} |
+| {ты} | {чита'ешь} | {говори'шь} | {пи'шешь} | {ви'дишь} |
+| {они'} | {чита'ют} | {говоря'т} | {пи'шут} | {ви'дят} |
+# The accusative: the direct object
+Only feminine nouns in {-а / -я} change: {-у / -ю}. Masculine and neuter things stay as they are.
+> Я чита'ю кни'гу и журна'л. | I am reading a book and a magazine.
+Pronouns: {меня'}, {тебя'}, {его'}, {её}, {нас}, {вас}, {их}.
+# Languages
+- {говори'ть}, {чита'ть}, {писа'ть}, {понима'ть} + {по-ру'сски}.
+- {изуча'ть}, {знать}, {учи'ть} + {ру'сский язы'к}.
+> Я изуча'ю ру'сский язы'к и уже' немно'го говорю' по-ру'сски. | I am studying Russian and already speak it a little.
+
+@lesson 8 Days of the week, past tense, accusative adjectives, having
+# On a day: в + accusative
+{в понеде'льник}, {во вто'рник}, {в сре'ду}, {в четве'рг}, {в пя'тницу}, {в суббо'ту}, {в воскресе'нье}.
+# Past tense
+Replace {-ть} with {-л, -ла, -ло, -ли}.
+> Он купи'л костю'м. Она' купи'ла пла'тье. Они' купи'ли о'бувь. | He bought a suit. She bought a dress. They bought shoes.
+# Adjectives in the accusative
+| Masculine thing / Neuter | Feminine | Plural things |
+| {но'вый костю'м}, {но'вое пальто'} | {но'вую руба'шку} | {но'вые ту'фли} |
+> Я хочу' купи'ть бе'лую руба'шку и чёрные брю'ки. | I want to buy a white shirt and black pants.
+# Having
+{у меня' есть}, {у тебя' есть}, {у него' есть}, {у неё есть}, {у нас есть}, {у вас есть}, {у них есть} + nominative.
+> У вас есть се'рый костю'м? | Do you have a gray suit?
+
+@lesson 9 Where and where to, «идти», adverbs, «можно» and «нельзя»
+# Location or direction?
+| Where? {где?} | Where to? {куда'?} |
+| {в} / {на} + prepositional | {в} / {на} + accusative |
+| {в шко'ле}, {на рабо'те} | {в шко'лу}, {на рабо'ту} |
+| {здесь}, {там}, {до'ма} | {сюда'}, {туда'}, {домо'й} |
+> Я иду' в библиоте'ку. Я в библиоте'ке. | I am going to the library. I am in the library.
+# идти: to be going on foot
+{иду'}, {идёшь}, {идёт}, {идём}, {идёте}, {иду'т}.
+# Adverbs in -о
+Take the adjective, swap the ending for {-о}: {бы'стрый} → {бы'стро}, {хоро'ший} → {хорошо'}, {тру'дный} → {тру'дно}.
+# Sentences with no subject
+> Здесь мо'жно кури'ть? — Нет, нельзя'. | May one smoke here? — No, it is not allowed.
+> Мне тру'дно. Сего'дня хо'лодно. | It is hard for me. It is cold today.
+
+@lesson 11 How often, «ходить» vs «идти», about: «о», «есть», both, such
+# Frequency
+{всегда'}, {ча'сто}, {иногда'}, {ре'дко}, {никогда' не}; {ка'ждый день}, {ка'ждую неде'лю}.
+# ходить or идти
+- {идти'}: one trip, under way now: {Я иду' в шко'лу.}
+- {ходи'ть}: a habit or a round trip: {Я хожу' в шко'лу ка'ждый день.}
+{хожу'}, {хо'дишь}, {хо'дит}, {хо'дим}, {хо'дите}, {хо'дят}.
+# About: о + prepositional
+{о} becomes {об} before a vowel: {о бра'те}, {об А'нне}, {обо мне'}.
+> О чём вы говори'те? — О рабо'те. | What are you talking about? — About work.
+# есть
+Use {есть} when the point is whether something exists; drop it when describing something already known.
+> У меня' есть брат. У него' си'ние глаза'. | I have a brother. He has blue eyes.
+# Both, such
+- {о'ба} for masculine and neuter, {о'бе} for feminine: {о'ба бра'та}, {о'бе сестры'}.
+- {тако'й} + adjective + noun; {так} + adverb or short form: {тако'й до'брый челове'к}, {так бы'стро}.
+
+@lesson 12 «ездить» vs «ехать», transport, «в лесу», negatives
+# By vehicle
+{е'хать} (one way, now): {е'ду}, {е'дешь}, {е'дет}, {е'дем}, {е'дете}, {е'дут}. {е'здить} (habit, round trip): {е'зжу}, {е'здишь}, {е'здят}.
+> Я е'ду на рабо'ту на авто'бусе. | I am riding to work by bus.
+- Means of transport: {на} + prepositional: {на маши'не}, {на по'езде}, {на метро'}, {на такси'}.
+# Prepositional in stressed -у
+Some short masculine nouns take {-у'} after {в} and {на}: {в лесу'}, {в саду'}, {в аэропорту'}, {на мосту'}, {на берегу'}, {в углу'}, {в шкафу'}, {на полу'}.
+# Pronouns after о
+{обо мне'}, {о тебе'}, {о нём}, {о ней}, {о нас}, {о вас}, {о них}.
+# Double negatives are required
+{никто'}, {ничего'}, {нигде'}, {никуда'}, {никогда'} always come with {не}.
+> Я никогда' не был в Москве'. Он ничего' не зна'ет. | I have never been to Moscow. He knows nothing.
+# мочь and хотеть
+{могу'}, {мо'жешь}, {мо'жет}, {мо'жем}, {мо'жете}, {мо'гут}; {хочу'}, {хо'чешь}, {хо'чет}, {хоти'м}, {хоти'те}, {хотя'т}.
+
+@lesson 13 Flying and swimming, adjectives in the prepositional, telling time
+# More verbs of motion
+| | One way | Habit / round trip |
+| by air | {лете'ть}: {лечу'}, {лети'шь} | {лета'ть}: {лета'ю} |
+| by water | {плыть}: {плыву'}, {плывёшь} | {пла'вать}: {пла'ваю} |
+# Adjectives in the prepositional
+Masculine and neuter {-ом / -ем}, feminine {-ой / -ей}.
+> Мы живём в большо'м до'ме на ти'хой у'лице. | We live in a big house on a quiet street.
+# What time is it?
+| {час} | {два, три, четы'ре часа'} | {пять… двена'дцать часо'в} |
+> Кото'рый час? — Сейча'с три часа'. | What time is it? — It is three o'clock.
+> Во ско'лько? — В семь часо'в утра'. | At what time? — At seven in the morning.
+{утра'} from 4 to noon, {дня} afternoon, {ве'чера} evening, {но'чи} night.
+# играть
+{игра'ть в} + accusative for games; {игра'ть на} + prepositional for instruments: {игра'ть в ша'хматы}, {игра'ть на гита'ре}.
+
+@lesson 14 Aspect, past and future, months, approximate time
+# Two verbs for one action
+The imperfective shows a process or a habit. The perfective shows one completed action with a result.
+| Imperfective | Perfective |
+| {де'лать} | {сде'лать} |
+| {гото'вить} | {пригото'вить} |
+| {за'втракать} | {поза'втракать} |
+| {встава'ть} | {встать} |
+> Я де'лал дома'шнюю рабо'ту весь ве'чер. | I was doing homework all evening.
+> Я сде'лал дома'шнюю рабо'ту. | I have done my homework.
+# Future
+- Imperfective: {бу'ду}, {бу'дешь}, {бу'дет}, {бу'дем}, {бу'дете}, {бу'дут} + infinitive.
+- Perfective: its "present" forms are the future: {я сде'лаю}, {она' пригото'вит}.
+# Months and years: в + prepositional
+{в январе'}, {в ма'е}, {в сентябре'}; {в э'том году'}, {в про'шлом году'}.
+# About
+Put the number after the noun: {часа' в два} — at about two o'clock.
+
+@lesson 16 Reflexive verbs and the genitive case
+# Verbs in -ся
+A reflexive verb has no direct object. Often the action comes back on the subject or simply happens by itself.
+| {открыва'ть} дверь | {Магази'н открыва'ется} в де'вять. |
+| {начина'ть} уро'к | {Уро'к начина'ется.} |
+| {умыва'ть} ребёнка | {Я умыва'юсь.} |
+Use {-ся} after a consonant, {-сь} after a vowel: {учу'сь}, {у'чишься}, {у'чится}, {у'чимся}, {у'читесь}, {у'чатся}.
+# Genitive singular
+| Masculine, neuter | {-а / -я} | {брат} → {бра'та}, {учи'тель} → {учи'теля}, {окно'} → {окна'} |
+| Feminine | {-ы / -и} | {сестра'} → {сестры'}, {неде'ля} → {неде'ли}, {кни'га} → {кни'ги} |
+# What it is for
+- Possession and "of": {кни'га бра'та} — my brother's book; {центр го'рода}.
+- After {до} (before, until), {по'сле} (after), {из} (from, out of).
+> По'сле рабо'ты я иду' домо'й. Он из Москвы'. | After work I go home. He is from Moscow.
+
+@lesson 17 Aspect with infinitives and commands; some milk
+# Choosing the infinitive
+- After {начина'ть}, {зака'нчивать}, {люби'ть} and for repeated actions: imperfective.
+- For one concrete result you want: perfective. {Я хочу' купи'ть хлеб.}
+# Commands
+- A one-time request is usually perfective: {Скажи'те, пожа'луйста…} {Купи' молоко'.}
+- "Don't!" and invitations are imperfective: {Не покупа'й!} {Сади'тесь, пожа'луйста.}
+# How perfectives are made
+| Add a prefix | {де'лать} → {сде'лать}, {плати'ть} → {заплати'ть} |
+| Change the suffix | {расска'зывать} → {рассказа'ть}, {зака'зывать} → {заказа'ть} |
+| A different verb | {говори'ть} → {сказа'ть}, {покупа'ть} → {купи'ть} |
+# Some of it: the partitive genitive
+The genitive after a container or measure, or on its own for "some".
+> стака'н молока', буты'лка воды', па'чка ча'я | a glass of milk, a bottle of water, a pack of tea
+> Купи' хле'ба и сы'ра. | Buy some bread and cheese.
+
+@lesson 18 Two to four, not having, «у» + genitive, aspect and time, let's
+# After 2, 3 and 4: genitive singular
+> два рубля', три ку'ртки, четы'ре часа' | two rubles, three jackets, four hours
+Then {пять рубле'й}: from five on, the genitive plural.
+# Not having: нет + genitive
+| Present | {У меня' нет су'мки.} |
+| Past | {У меня' не' было су'мки.} |
+| Future | {У меня' не бу'дет су'мки.} |
+! The thing that is missing goes into the genitive, and the verb never changes: always {нет}, {не' было}, {не бу'дет}.
+# Whose: у + genitive
+{у меня'}, {у тебя'}, {у него'}, {у неё}, {у нас}, {у вас}, {у них}; with a noun: {у бра'та есть маши'на}.
+# Aspect with time
+| How long it went on | accusative + imperfective | {Я чита'л два часа'.} |
+| How long it took to finish | {за} + accusative + perfective | {Я прочита'л кни'гу за два часа'.} |
+After {начина'ть}, {зака'нчивать}, {продолжа'ть} the infinitive is always imperfective.
+# Let's
+- {Дава'й(те)} + perfective {мы}-form for one action: {Дава'й ку'пим э'тот шарф!}
+- {Дава'й(те)} + imperfective infinitive for an activity: {Дава'йте говори'ть по-ру'сски.}
+- "Let's not": {Дава'й не бу'дем} + imperfective infinitive.
+# Comparing
+{бо'льше}, {ме'ньше}, {лу'чше}, {ху'же} + {чем} + nominative; {намно'го лу'чше} — much better.
+
+@lesson 19 From: «из / с / от»; near: «у / около»; setting off; time; one and a half
+# Three ways to say "from"
+| Went to | Came from | Used with |
+| {в} + Acc. | {из} + Gen. | enclosed places: {из шко'лы}, {из Москвы'} |
+| {на} + Acc. | {с} + Gen. | surfaces and events: {с рабо'ты}, {с конце'рта}, {с се'вера} |
+| {к} + Dat. | {от} + Gen. | people: {от врача'}, {от бра'та} |
+{отку'да} asks "where from?", {отсю'да} from here, {отту'да} from there.
+# Near
+{у} is right at, or at a person's place: {у окна'}, {у ба'бушки}. {о'коло} is somewhere near: {о'коло до'ма}.
+# по- : setting off
+{пойти'}, {пое'хать}, {полете'ть}, {поплы'ть} are perfective.
+> За'втра я пойду' в магази'н. Ле'том мы пое'дем на юг. | Tomorrow I will go to the store. In summer we will go south.
+With the position verbs {по-} means "for a little while": {посиде'ть}, {постоя'ть}, {полежа'ть}.
+# How long
+| I was there for a week | {Я был там неде'лю.} |
+| I am going for a week | {Я е'ду на неде'лю.} |
+| in a week from now | {че'рез неде'лю} |
+# One and a half
+{полтора'} with masculine and neuter, {полторы'} with feminine, both + genitive singular: {полтора' часа'}, {полторы' неде'ли}.
+# Sitting, standing, lying, hanging
+{сиде'ть}, {стоя'ть}, {лежа'ть}, {висе'ть} tell where something is. Flat things lie, upright things stand, things on a wall hang.
+
+@lesson 21 Adjectives in the genitive, «который», aspect in clauses, dates, each other
+# Genitive singular of adjectives
+Masculine and neuter {-ого / -его}, feminine {-ой / -ей}.
+> У меня' нет но'вого слова'ря. Он высо'кого ро'ста. | I have no new dictionary. He is tall.
+# который: who, which, that
+It takes its gender and number from the noun it refers to, and its case from its job in its own clause.
+> Это челове'к, кото'рый рабо'тает здесь. | This is the man who works here.
+> Это де'вушка, кото'рую я ви'дел вчера'. | This is the girl whom I saw yesterday.
+# Aspect in "when" clauses
+- Two imperfectives: the actions overlap. {Когда' я чита'л, она' спала'.}
+- Two perfectives: one follows the other. {Когда' я прочита'л кни'гу, я лёг спать.}
+# Dates
+> Како'е сего'дня число'? — Сего'дня пя'тое ма'я. | What is the date today? — It is May fifth.
+> Когда'? — Пя'того ма'я. | When? — On May fifth.
+# Age: dative + number
+> Мне два'дцать лет. Ему' три го'да. Ско'лько ей лет? | I am twenty. He is three. How old is she?
+# Each other
+Only the second word changes, and any preposition goes in the middle: {друг дру'га}, {друг дру'гу}, {друг с дру'гом}, {друг о дру'ге}.
+
+@lesson 22 The dative case; «к» and «по»
+# Dative singular
+| Masculine, neuter | {-у / -ю} | {бра'ту}, {учи'телю}, {окну'} |
+| Feminine | {-е}; {-ии} → {-ии}; {-ь} → {-и} | {сестре'}, {Мари'и}, {две'ри} |
+| Adjectives | {-ому / -ему}; {-ой / -ей} | {но'вому}, {но'вой} |
+Pronouns: {мне}, {тебе'}, {ему'}, {ей}, {нам}, {вам}, {им}.
+# When to use it
+- The person who receives: {Я подари'л ма'ме цветы'.} {Позвони' мне.}
+- With {помога'ть}, {звони'ть}, {говори'ть}, {дава'ть}, {дари'ть}.
+- With {нра'виться}, {ну'жно}, {мо'жно}, {хо'лодно}: {Мне нра'вится э'та пе'сня.}
+- Age: {Бра'ту два'дцать лет.}
+# к and по
+- {к} + dative: toward a place or to a person: {Я иду' к врачу'.}
+- {по} + dative: along, around, by means of: {гуля'ть по го'роду}, {говори'ть по телефо'ну}, {смотре'ть по телеви'зору}.
+! {давно'} is "a long time ago" or "for a long time up to now"; {до'лго} is simply "for a long time".
+
+@lesson 23 The instrumental case; «должен», «мочь», «уметь»
+# Instrumental singular
+| Masculine, neuter | {-ом / -ем} | {бра'том}, {учи'телем}, {окно'м} |
+| Feminine | {-ой / -ей}; {-ь} → {-ью} | {сестро'й}, {неде'лей}, {о'сенью} |
+| Adjectives | {-ым / -им}; {-ой / -ей} | {но'вым}, {но'вой} |
+Pronouns: {мной}, {тобо'й}, {им}, {ей}, {на'ми}, {ва'ми}, {и'ми}.
+# When to use it
+- The tool or means, no preposition: {писа'ть ру'чкой}.
+- {с} + instrumental, "together with": {с дру'гом}, {ко'фе с молоко'м}.
+- After {занима'ться}, {интересова'ться}, {стать}, {быть} (past and future): {Он хо'чет стать тре'нером.}
+# Must, can, know how
+| {до'лжен}, {должна'}, {должны'} | obligation; agrees with the subject | {Я до'лжен рабо'тать.} |
+| {мочь} | be able, have the chance | {Я не могу' прийти'.} |
+| {уме'ть} | have learned the skill | {Я уме'ю пла'вать.} |
+Past: {до'лжен был}, {должна' была'}. Future: {до'лжен бу'дет}.
+
+@lesson 24 «с» for "and", place prepositions, reciprocal verbs, last names, prefixed motion
+# Мы с братом
+Russian says "we with brother" for "my brother and I": {мы с дру'гом}, {мы с тобо'й}.
+# Where: prepositions with the instrumental
+{над} above, {под} under, {пе'ред} in front of, {за} behind, {ме'жду} between, {ря'дом с} next to.
+> Ла'мпа виси'т над столо'м. | The lamp hangs over the table.
+! Movement to that place switches {за} and {под} to the accusative: {положи'ть под стол}, but {лежа'ть под столо'м}.
+# Reciprocal -ся
+{встреча'ться}, {знако'миться}, {ви'деться}: the action goes both ways, usually with {с} + instrumental.
+> Мы познако'мились в про'шлом году'. | We met last year.
+# Last names
+Names in {-ов}, {-ев}, {-ин} decline almost like nouns but take adjective endings in a few places: {с Ивано'вым}, {Ивано'ва}, {Ивано'вой}. Foreign names ending in a vowel do not change.
+# Coming and going
+| Arrive | {приходи'ть} / {прийти'} |
+| Leave | {уходи'ть} / {уйти'} |
+| Go in | {входи'ть} / {войти'} в + Acc. |
+| Go out | {выходи'ть} / {вы'йти} из + Gen. |
+The first of each pair is imperfective, the second perfective.
+
+@lesson 26 Comparing, dative plural, impersonal sentences, needing, «свой»
+# Comparative
+- {бо'лее} + adjective: {бо'лее интере'сный}.
+- Or one word in {-ее}: {краси'вее}, {быстре'е}, {интере'снее}. Irregular: {бо'льше}, {ме'ньше}, {лу'чше}, {ху'же}, {доро'же}, {деше'вле}, {ста'рше}, {моло'же}.
+- "Than": {чем} + nominative, or the genitive alone: {Он ста'рше, чем я} = {Он ста'рше меня'}.
+- {гора'здо} / {намно'го} strengthen it: {гора'здо лу'чше}.
+# Superlative
+{са'мый} + adjective: {са'мый большо'й го'род}. Bookish forms end in {-ейший / -айший}: {важне'йший}, {велича'йший}.
+# Dative plural
+Nouns {-ам / -ям}, adjectives {-ым / -им}: {но'вым друзья'м}, {по вечера'м} (in the evenings).
+# Needing
+| {на'до} / {ну'жно} + infinitive | {Мне ну'жно рабо'тать.} |
+| {ну'жен}, {нужна'}, {ну'жно}, {нужны'} + noun | {Мне нужна' маши'на.} |
+The short form agrees with the thing needed, and the person is in the dative.
+# свой
+{свой} means "one's own" and refers to the subject of the clause.
+> Он лю'бит свою' жену'. | He loves his (own) wife.
+> Он лю'бит его' жену'. | He loves his (another man's) wife.
+
+@lesson 27 Genitive plural, accusative plural, amounts
+# Genitive plural
+| Nouns ending in | Ending | Example |
+| a hard consonant | {-ов} | {стол} → {столо'в} |
+| {-й} | {-ев} | {музе'й} → {музе'ев} |
+| {-ь}, {ж ч ш щ} | {-ей} | {день} → {дней}, {врач} → {враче'й} |
+| {-а}, {-о} | no ending | {кни'га} → {книг}, {ме'сто} → {мест} |
+| {-ия}, {-ие} | {-ий} | {ста'нция} → {ста'нций}, {зда'ние} → {зда'ний} |
+- When two consonants are left at the end, a vowel slips in: {окно'} → {о'кон}, {сестра'} → {сестёр}, {де'вушка} → {де'вушек}.
+- Learn: {челове'к} → {люде'й}, {друг} → {друзе'й}, {год} → {лет}, {ребёнок} → {дете'й}, {де'ньги} → {де'нег}.
+Adjectives: {-ых / -их}: {но'вых книг}.
+# After amounts
+{мно'го}, {ма'ло}, {немно'го}, {не'сколько}, {ско'лько}, {сто'лько}, {большинство'} + genitive plural for things you can count.
+> В лесу' живёт мно'го звере'й. | Many animals live in the forest.
+# Accusative plural
+Things look like the nominative plural; people and animals look like the genitive plural.
+> Я ви'жу но'вые дома'. Я ви'жу но'вых студе'нтов. | I see new houses. I see new students.
+
+@lesson 28 Prefixed verbs of motion
+A prefix gives the direction. The one-way verb with a prefix is perfective; the round-trip verb with the same prefix is its imperfective partner.
+| Prefix | Meaning | On foot | By vehicle |
+| {при-} | arrive | {приходи'ть} / {прийти'} | {приезжа'ть} / {прие'хать} |
+| {у-} | leave | {уходи'ть} / {уйти'} | {уезжа'ть} / {уе'хать} |
+| {в-} | in | {входи'ть} / {войти'} | {въезжа'ть} / {въе'хать} |
+| {вы-} | out | {выходи'ть} / {вы'йти} | {выезжа'ть} / {вы'ехать} |
+| {под-} | up to | {подходи'ть} / {подойти'} | {подъезжа'ть} / {подъе'хать} |
+| {от-} | away from | {отходи'ть} / {отойти'} | {отъезжа'ть} / {отъе'хать} |
+| {пере-} | across | {переходи'ть} / {перейти'} | {переезжа'ть} / {перее'хать} |
+| {про-} | past, through | {проходи'ть} / {пройти'} | {проезжа'ть} / {прое'хать} |
+| {за-} | drop in | {заходи'ть} / {зайти'} | {заезжа'ть} / {зае'хать} |
+| {до-} | reach | {доходи'ть} / {дойти'} | {доезжа'ть} / {дое'хать} |
+! With a prefix {е'здить} becomes {-езжать}: {приезжа'ть}, {уезжа'ть}.
+# Prepositions that go with them
+{в} + Acc., {из} + Gen., {к} + Dat., {от} + Gen., {че'рез} + Acc., {ми'мо} + Gen., {до} + Gen.
+> Он вы'шел из до'ма, перешёл у'лицу и вошёл в магази'н. | He left the house, crossed the street and went into the store.
+# Set expressions
+{вре'мя идёт} time passes, {дождь идёт} it is raining, {выходи'ть из стро'я} to break down, {прийти' в го'лову} to occur to someone.
+
+@lesson 29 Instrumental plural; "they say"
+# Instrumental plural
+Nouns {-ами / -ями}, adjectives {-ыми / -ими}: {с но'выми друзья'ми}, {ме'жду о'кнами}.
+A few end in {-ьми'}: {людьми'}, {детьми'}.
+# Uses of the instrumental, gathered
+- Means: {писа'ть карандашо'м}. With: {с друзья'ми}.
+- Place: {над}, {под}, {пе'ред}, {за}, {ме'жду}, {ря'дом с}.
+- After {быть}, {стать}, {рабо'тать}, {занима'ться}, {интересова'ться}, {по'льзоваться}, {управля'ть}.
+- Time of day and season: {у'тром}, {зимо'й}.
+# Sentences with no "they"
+The third person plural with no subject means "people" or "someone".
+> Здесь не ку'рят. | There is no smoking here.
+> Говоря'т, что он уе'хал. | They say he has left.
+> Мне позвони'ли. | Someone called me. / I got a call.
+
+@lesson 30 Prepositional plural, short adjectives, impersonal sentences, «пусть»
+# Prepositional plural
+Nouns {-ах / -ях}, adjectives {-ых / -их}: {в больши'х города'х}, {о но'вых лека'рствах}.
+# Short-form adjectives
+Used only as the predicate, they often describe a temporary state.
+| {здоро'в} | {здоро'ва} | {здоро'вы} | well |
+| {бо'лен} | {больна'} | {больны'} | ill |
+| {гото'в} | {гото'ва} | {гото'вы} | ready |
+| {за'нят} | {занята'} | {за'няты} | busy |
+| {рад} | {ра'да} | {ра'ды} | glad |
+> Он бо'лен, но ско'ро бу'дет здоро'в. | He is ill but will soon be well.
+# How you feel
+The person is in the dative or the accusative, and there is no subject.
+> Мне пло'хо. Мне хо'лодно. Меня' тошни'т. У меня' боли'т голова'. | I feel bad. I am cold. I feel sick. My head hurts.
+# пусть
+{пусть} + third-person verb: "let him / have him".
+> Пусть он позвони'т за'втра. | Have him call tomorrow.
+
+@lesson 32 Carrying, leading, transporting; «самый»; «же»
+# Three more pairs
+| | One way | Habit / round trip | Meaning |
+| carry in your hands | {нести'} | {носи'ть} | on foot |
+| lead, take a person | {вести'} | {води'ть} | on foot; also "drive" |
+| transport | {везти'} | {вози'ть} | by vehicle |
+{несу'}, {несёшь}; {веду'}, {ведёшь}; {везу'}, {везёшь}. Past: {нёс}, {несла'}; {вёл}, {вела'}; {вёз}, {везла'}.
+> Солда'ты несу'т боеприпа'сы. Грузови'к везёт продово'льствие. | The soldiers are carrying ammunition. The truck is hauling food.
+# Idioms
+{вести' бой}, {вести' ого'нь}, {вести' себя'}, {нести' поте'ри}, {носи'ть фо'рму}.
+# самый
+- {са'мый} + adjective: the most. {са'мый си'льный}.
+- {тот са'мый}: the very same. {в са'мом це'нтре}: right in the center.
+# же
+{же} stresses the word before it or marks sameness: {Я же говори'л!} {тот же день}, {там же}.
+
+@lesson 33 Prefixed carrying verbs, «чтобы», «-то» and «-нибудь»
+# Bringing and taking away
+The prefixes of motion work with {нести'}, {вести'}, {везти'} too.
+| {принести'} | bring (on foot) | {унести'} | carry away |
+| {привести'} | bring a person | {увести'} | lead away |
+| {привезти'} | bring by vehicle | {вы'везти} | take out by vehicle |
+Imperfective partners: {приноси'ть}, {приводи'ть}, {привози'ть}.
+# чтобы
+- Purpose, same subject: {что'бы} + infinitive. {Я пришёл, что'бы помо'чь.}
+- Wanting someone else to act: {что'бы} + past tense. {Я хочу', что'бы ты пришёл.}
+# Someone, something
+- {-то}: a definite one the speaker cannot name: {Кто'-то звони'л.}
+- {-нибудь}: any at all, not yet real; in questions, requests, the future: {Позвони'те кому'-нибудь.} {Вы когда'-нибудь бы'ли в Москве'?}
+
+@lesson 34 Participles: an introduction
+A participle is an adjective made from a verb. It replaces a {кото'рый} clause and is common in news and official writing.
+| Type | Made from | Ending | Example |
+| Present active | {они'}-form | {-ущий / -ющий}, {-ащий / -ящий} | {чита'ющий} — who is reading |
+| Past active | past stem | {-вший}, {-ший} | {чита'вший}, {прише'дший} — who read, who came |
+| Present passive | {мы}-form | {-емый}, {-имый} | {люби'мый} — loved |
+| Past passive | perfective | {-нный}, {-тый} | {напи'санный}, {откры'тый} — written, opened |
+> Челове'к, чита'ющий газе'ту, — мой брат. | The man reading the newspaper is my brother.
+> = Челове'к, кото'рый чита'ет газе'ту, — мой брат. |
+# Word order
+A participle phrase can stand before the noun with no commas, or after it set off by commas.
+> Отпра'вленное вчера' письмо' уже' пришло'. | The letter sent yesterday has already arrived.
+> Письмо', отпра'вленное вчера', уже' пришло'. |
+
+@lesson 35 Past passive participles, headlines, numbers in other cases
+# Made of perfective verbs
+| Infinitive in | Participle | Short form |
+| {-ать} | {-анный}: {написа'ть} → {напи'санный} | {напи'сан}, {напи'сана}, {напи'саны} |
+| {-ить}, {-еть} | {-енный}: {купи'ть} → {ку'пленный} | {ку'плен}, {ку'плена} |
+| some short verbs | {-тый}: {откры'ть} → {откры'тый} | {откры'т}, {откры'та} |
+The short form is the predicate of a passive sentence; the doer goes in the instrumental.
+> Рейс отменён. Дом постро'ен в про'шлом году'. | The flight is canceled. The house was built last year.
+# In headlines
+Headlines drop {был}: {Заде'ржан подозрева'емый} — Suspect detained.
+# Numbers decline too
+{пять} → {пяти'} (gen., dat., prep.), {пятью'} (inst.). {два} → {двух}, {двум}, {двумя'}. {оба} → {обо'их}, {обе} → {обе'их}.
+> в двух города'х, с пятью' друзья'ми, о'коло десяти' часо'в | in two cities, with five friends, around ten o'clock
+
+@lesson 37 Collective numbers; telling time precisely
+# Two of us
+{дво'е}, {тро'е}, {че'тверо}, {пя'теро} + genitive plural are used for groups of men or mixed groups, for children, and with plural-only nouns.
+> Нас бы'ло тро'е. У них дво'е дете'й. Дво'е су'ток. | There were three of us. They have two children. Two days and nights.
+{вдвоём}, {втроём}: as a pair, as a threesome.
+# Time
+| 2:05 | {пять мину'т тре'тьего} | five minutes of the third hour |
+| 2:15 | {че'тверть тре'тьего} | a quarter of the third |
+| 2:30 | {полови'на тре'тьего}, {полтре'тьего} | half of the third |
+| 2:45 | {без че'тверти три} | three without a quarter |
+| 2:55 | {без пяти' три} | three without five |
+! In the first half of the hour Russian looks ahead to the *coming* hour, with an ordinal in the genitive.
+News and timetables use the 24-hour clock: {в четы'рнадцать три'дцать}.
+
+@lesson 38 Verbal adverbs; one object for two verbs
+# While doing, having done
+A verbal adverb describes a second action by the same subject.
+| Imperfective: {-я / -а} | {чита'я} — while reading | {скрыва'ясь} — while hiding |
+| Perfective: {-в}, {-вшись} | {прочита'в} — having read | {верну'вшись} — having returned |
+> Уви'дев поли'цию, он скры'лся. | Having seen the police, he fled.
+! Both actions must have the same doer.
+# One object, two verbs
+When two verbs need different cases, the object cannot serve both. Give each verb its own form.
+> Он лю'бит свою' рабо'ту и горди'тся е'ю. | He loves his work and is proud of it.

@@ -1,0 +1,32 @@
+Recordings of Russian words from Wikimedia Commons (https://commons.wikimedia.org), used under the licence of each file.
+Each was trimmed, levelled and converted to MP3. Columns: file, word, Commons page, speaker, licence.
+
+51b4eac.mp3	а	File:LL-Q7737 (rus)-Tatiana Kerbush-А.wav	Tatiana Kerbush	CC BY-SA 4.0
+cd8f37e.mp3	авария	File:LL-Q7737 (rus)-Tatiana Kerbush-авария.wav	Tatiana Kerbush	CC BY-SA 4.0
+4c19ee7.mp3	август	File:LL-Q7737 (rus)-Tatiana Kerbush-август.wav	Tatiana Kerbush	CC BY-SA 4.0
+ec7b3cc.mp3	автобус	File:LL-Q7737 (rus)-Tatiana Kerbush-автобус.wav	Tatiana Kerbush	CC BY-SA 4.0
+a44ee12.mp3	автомат	File:LL-Q7737 (rus)-Tatiana Kerbush-автомат.wav	Tatiana Kerbush	CC BY-SA 4.0
+0760bd3.mp3	автомобиль	File:LL-Q7737 (rus)-Tatiana Kerbush-автомобиль.wav	Tatiana Kerbush	CC BY-SA 4.0
+e939dbf.mp3	больше	File:Ru-больше.ogg	Shtooka Project	CC BY 2.0 fr
+7e30ac6.mp3	восемьсот	File:LL-Q7737 (rus)-XANA000-восемьсот.wav	XANA000	CC0
+d4f57db.mp3	да	File:Ru-да.ogg	Shtooka Project	CC BY 2.0 fr
+af6eb83.mp3	Давай	File:Ru-давай.ogg	1640max	CC BY-SA 4.0
+5a0c98a.mp3	Давайте	File:LL-Q7737 (rus)-Rominf-давайте.wav	Rominf	CC BY-SA 4.0
+8e35c31.mp3	дом	File:LL-Q7737 (rus)-Tatiana Kerbush-дом.wav	Tatiana Kerbush	CC BY-SA 4.0
+e72723b.mp3	дома	File:Ru-дома.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+0b3dfe2.mp3	доска	File:Ru-доска.ogg	Shtooka Project	CC BY 2.0 fr
+a59e2c2.mp3	и	File:LL-Q7737 (rus)-Tatiana Kerbush-и.wav	Tatiana Kerbush	CC BY-SA 4.0
+4164bc5.mp3	карта	File:Ru-карта.ogg	Shtooka Project	CC BY 2.0 fr
+285fcfc.mp3	класс	File:Ru-класс.ogg	Gulnara Streit	CC BY 2.0 fr
+34cf877.mp3	комната	File:Ru-комната.ogg	Gulnara Streit	CC BY 2.0 fr
+1ee8496.mp3	кто	File:LL-Q7737 (rus)-Vikodist-кто.wav	Vikodist	CC0
+fface32.mp3	курсант	File:Ru-курсант.ogg	1640max	CC BY-SA 4.0
+2b54f8e.mp3	матрос	File:Ru-матрос.ogg	1640max	CC BY-SA 4.0
+f663f7d.mp3	окно	File:Ru-окно.ogg	Shtooka Project	CC BY 2.0 fr
+d9a576d.mp3	отвечать	File:Ru-отвечать.ogg	Shtooka Project	CC BY 2.0 fr
+a42c81c.mp3	отдыхать	File:Ru-отдыхать.ogg	Shtooka Project	CC BY 2.0 fr
+83514ff.mp3	понимать	File:Ru-понимать.ogg	Shtooka Project	CC BY 2.0 fr
+03ce5d5.mp3	продавать	File:Ru-продавать.ogg	Shtooka Project	CC BY 2.0 fr
+f60f4e0.mp3	сколько	File:Ru-сколько.ogg	Shtooka Project	CC BY 2.0 fr
+c9ea038.mp3	слышать	File:LL-Q7737 (rus)-Vikodist-слышать.wav	Vikodist	CC0
+f18cf5c.mp3	спрашивать	File:Ru-спрашивать.ogg	Shtooka Project	CC BY 2.0 fr

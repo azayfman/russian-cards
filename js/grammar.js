@@ -9,7 +9,7 @@ import { sheet, sheetHead } from './ui.js';
 const inline = s => esc(s).replace(/\{([^}]+)\}/g, (_, t) => `<b class="ru">${ruH(t).replace('<span class="ruw">', '').replace(/<\/span>$/, '')}</b>`).replace(/\*([^*]+)\*/g, '<span class="hl">$1</span>');
 export function renderMarkup(src) {
   const out = []; let list = null, table = null;
-  const flush = () => { if (list) { out.push('<ul>' + list.map(x => `<li>${x}</li>`).join('') + '</ul>'); list = null; } if (table) { const [h, ...rows] = table; out.push('<table><tr>' + h.map(c => `<th>${inline(c)}</th>`).join('') + '</tr>' + rows.map(r => '<tr>' + r.map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') + '</table>'); table = null; } };
+  const flush = () => { if (list) { out.push('<ul>' + list.map(x => `<li>${x}</li>`).join('') + '</ul>'); list = null; } if (table) { const head = !table[0].some(c => c.includes('{')), h = head ? table[0] : null, rows = head ? table.slice(1) : table; out.push('<div class="tw"><table>' + (h ? '<tr>' + h.map(c => `<th>${inline(c)}</th>`).join('') + '</tr>' : '') + rows.map(r => '<tr>' + r.map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') + '</table></div>'); table = null; } };
   for (let line of String(src || '').split('\n')) {
     line = line.trim(); if (!line) { flush(); continue; }
     if (line.startsWith('|')) { if (list) flush(); (table ??= []).push(line.replace(/^\||\|$/g, '').split('|').map(c => c.trim())); continue; }
