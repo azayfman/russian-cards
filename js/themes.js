@@ -5,9 +5,15 @@ import { S } from './store.js';
 // haze heat shimmer; water [top, bottom, strength] shimmer band; fog [strength, colour]; rays [x, y, strength]; grade colour wash.
 const T = (id, name, artist, year, where, o) => ({ id, name, artist, year, where, tone: 'dark', focus: .5, pan: .55, sound: 'court', amb: 'wind', fx: {}, ...o });
 export const THEMES = [
-  T('stanczyk', 'Stańczyk', 'Jan Matejko', '1862', 'National Museum, Warsaw', { group: 'Matejko', bg: '#0e0907', acc: '#e2b25a', acc2: '#b3271f', focus: .46, pan: .5, sound: 'court', amb: 'candle',
+  T('stanczyk', 'Stańczyk', 'Jan Matejko', '1862', 'Remastered with the ballroom opened', { group: 'Matejko', bg: '#0e0907', acc: '#e2b25a', acc2: '#b3271f', focus: .46, pan: .5, sound: 'court', amb: 'candle',
     note: 'The court jester sits alone with the news that Smolensk has been lost, while the ball carries on in the next room. A comet crosses the window behind him.',
     fx: { p: 'dust', pn: 46, pc: ['#ffe2aa', '#ffd08a'], flick: .5, glow: .25, fog: [.12, '#3a1d12'], grade: '#2a0e06' } }),
+  T('stanczyk-canvas', 'Stańczyk, the canvas', 'Jan Matejko', '1862', 'National Museum, Warsaw', { group: 'Matejko', bg: '#0d0806', acc: '#d9a654', acc2: '#a8261d', focus: .5, pan: .45, sound: 'bronze', amb: 'hall',
+    note: 'The painting as Matejko left it, edge to edge: the jester, the letter on the table, the comet in the window and a sliver of the ball behind the curtain.',
+    fx: { p: 'motes', pn: 34, pc: ['#ffe6b8', '#f3c98a'], flick: .35, glow: .2, fog: [.08, '#2a140c'], grade: '#1f0b05' } }),
+  T('stanczyk-wide', 'Stańczyk in widescreen', 'after Jan Matejko', '', 'A 16:9 remaster of the canvas', { card: 'glass', group: 'Matejko', bg: '#0c0908', acc: '#e7c07a', acc2: '#9b2d22', focus: .5, pan: .6, sound: 'crystal', amb: 'night',
+    note: 'The room widened to a cinema frame: more night in the window on the left, a carved door closing off the ball on the right.',
+    fx: { p: 'dust', pn: 30, pc: ['#ffe2aa', '#cfe0ff'], flick: .3, glow: .22, rays: [.12, .14, .18], fog: [.1, '#1c1420'] } }),
   T('stanczyk-omen', 'The Omen', 'after Jan Matejko', '', 'A reworking of Stańczyk', { card: 'glass', group: 'Matejko', bg: '#0a0d16', acc: '#7fb6e6', acc2: '#c0392b', focus: .44, pan: .5, sound: 'celestial', amb: 'wind',
     note: 'Stańczyk under an eclipse: the window turns cold blue while the ballroom still burns red.', fx: { p: 'dust', pn: 40, pc: ['#bfe0ff', '#8fb8ff'], flick: .3, glow: .3, fog: [.16, '#12203a'], bolt: .02, rays: [.12, .12, .25] } }),
   T('stanczyk-haunting', 'The Haunting', 'after Jan Matejko', '', 'A reworking of Stańczyk', { group: 'Matejko', bg: '#090a12', acc: '#9cc3e8', acc2: '#8e2a2a', focus: .46, pan: .5, sound: 'crypt', amb: 'wind',
