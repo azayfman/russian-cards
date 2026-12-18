@@ -1,0 +1,376 @@
+// Lesson 37, grammar: collective numbers and adverbs, telling time precisely, пришлось + dative, накануне / спустя, aspect of the lesson's verbs
+
+# coll | Двое, трое, четверо | Collective numbers for groups of people, for children and for plural-only nouns such as сутки and брюки
+
+R: В машине нас было четверо.
+r: {в машине ; нас было четверо}
+r: Нас в машине было четверо
+E: There were four of us in the car.
+e: {in the car ; there were four of us}
+D: 1
+
+R: У Ивана трое детей.
+r: У Ивана [есть|] [трое детей|три ребёнка|3 ребёнка]
+E: Ivan has three children.
+e: Ivan has three [children|kids]
+D: 1
+
+R: Их было пятеро: три брата и две сестры.
+r: Их было пятеро [[три|3] брата|трое братьев] и [две|2] сестры
+E: There were five of them: three brothers and two sisters.
+e: There were five of them [in all|] three brothers and two sisters
+D: 2
+
+R: Двое солдат помогли жителям восстановить дома.
+r: [Двое солдат|Два солдата|2 солдата] [помогли|помогали] жителям [восстановить|восстанавливать] [дома|их дома]
+E: Two soldiers helped the residents rebuild their houses.
+e: Two soldiers helped [the|] residents [rebuild|to rebuild|restore|to restore] their [houses|homes]
+D: 2
+W: 12 5
+
+R: Спасатели ищут двоих пропавших без вести.
+r: Спасатели ищут [двоих|двух|2] [пропавших без вести|пропавших]
+E: Rescuers are searching for two missing people.
+e: [The|] rescuers are [searching|looking] for two missing [people|persons]
+e: [The|] rescuers are [searching|looking] for two people [who went missing|who are missing|reported missing]
+D: 2
+W: 63 51
+
+R: Пожар в горах бушевал четверо суток.
+r: Пожар в горах бушевал [четверо суток|[четыре|4] дня и [четыре|4] ночи|[четыре|4] дня и ночи]
+r: В горах [четверо суток|[четыре|4] дня и [четыре|4] ночи|[четыре|4] дня и ночи] бушевал пожар
+r: [Четверо суток|[Четыре|4] дня и [четыре|4] ночи] в горах бушевал пожар
+r: В горах пожар бушевал [четверо суток|[четыре|4] дня и [четыре|4] ночи|[четыре|4] дня и ночи]
+E: The fire in the mountains raged for four days and nights.
+e: The fire in the mountains [raged|burned|was raging|was burning] for four [days and nights|days and four nights|full days|straight days|days straight|days]
+e: [A|The] fire [raged|burned|was raging|was burning] in the mountains for four [days and nights|days and four nights|full days|straight days|days straight|days]
+D: 2
+W: 2 68
+
+R: Курсант взял с собой двое брюк и три рубашки.
+r: Курсант взял {с собой ; [двое брюк|две пары брюк|2 пары брюк] и [три|3] рубашки}
+E: The cadet took two pairs of pants and three shirts with him.
+e: [The|A] cadet [took|brought] {[with him|along] ; two pairs of [pants|trousers|slacks] and three shirts}
+D: 2
+
+R: По предварительным данным, двое погибли и четверо пострадали.
+r: {по предварительным [данным|оценкам] ; [двое погибли|двое погибло|[два|2] человека погибли] и [четверо пострадали|четверо пострадало|[четыре|4] человека пострадали]}
+E: According to preliminary data, two people died and four were injured.
+e: {according to preliminary [data|estimates|figures|reports|information] ; two [people|] [died|were killed] and four [people|] were [injured|hurt]}
+D: 3
+W: 41
+
+# vdvoem | Вдвоём, втроём, вчетвером | Doing something as a pair, a threesome or a foursome
+
+R: Вы пойдёте вдвоём?
+r: [Вы|Только вы] вдвоём [пойдёте|идёте|поедете|едете]
+r: Вы [пойдёте|идёте|поедете|едете] [только|] вдвоём
+E: Is it just the two of you going?
+e: [Is it|Will it be] [just|only] the two of you going
+e: Are [just|only] the two of you going
+e: Are the two of you going [together|alone|by yourselves|on your own]
+e: Will [just|only] the two of you go
+e: Are you two going [alone|by yourselves|on your own|together]
+e: Are you going [together|alone|] just the two of you
+D: 1
+
+R: Давай пойдём в кино вдвоём.
+r: [Давай|Давайте] [пойдём|сходим] {в кино ; вдвоём}
+r: [Давай|Давайте] вдвоём [пойдём|сходим] в кино
+r: [Пойдём|Пошли] {в кино ; вдвоём}
+E: Let's go to the movies, just the two of us.
+e: Let us go to [the movies|a movie|the cinema] [together|] just the two of us
+e: Let us go to [the movies|a movie|the cinema] together
+e: Let us go see a movie [together|] just the two of us
+e: Let us go see a movie together
+e: Let the two of us go to [the movies|a movie|the cinema]
+D: 1
+
+R: Пожар в доме мы потушили вдвоём.
+r: Мы вдвоём потушили [пожар|огонь] в доме
+r: Мы потушили [пожар|огонь] в доме вдвоём
+r: [Пожар|Огонь] в доме мы [потушили вдвоём|вдвоём потушили]
+r: Вдвоём мы потушили [пожар|огонь] в доме
+E: The two of us put out the fire in the house.
+e: [The two of us|We two|Just the two of us] [put out|extinguished] [the fire in the house|the house fire]
+e: We [put out|extinguished] [the fire in the house|the house fire] [together|] just the two of us
+D: 2
+W: 73
+
+R: Мы втроём оказались в горах в метель.
+r: [Мы втроём|Втроём мы] оказались в горах [в метель|во время метели]
+r: [Мы втроём|Втроём мы] оказались [в метель|во время метели] в горах
+r: [В метель|Во время метели] мы втроём оказались в горах
+E: The three of us got caught in the mountains in a blizzard.
+e: The three of us [got caught|were caught|got stuck|ended up|found ourselves] in the mountains [in|during] a [blizzard|snowstorm]
+e: The three of us [got caught|were caught|got stuck|ended up|found ourselves] in a [blizzard|snowstorm] in the mountains
+D: 2
+W: 34 21
+
+R: После урагана нам пришлось вчетвером жить в одной комнате.
+r: {после урагана ; нам пришлось [вчетвером жить|жить вчетвером] в одной комнате}
+r: {после урагана ; [нам вчетвером|вчетвером нам] пришлось жить в одной комнате}
+E: After the hurricane the four of us had to live in one room.
+e: {after the hurricane ; the four of us [had to|were forced to] live in [one|a single|the same] room}
+e: {after the hurricane ; we [had to|were forced to] live [four to a room|four in one room]}
+e: After the hurricane we [had to|were forced to] live in [one|a single|the same] room [the four of us|all four of us]
+D: 3
+W: 50 76
+
+# clock | Half past, quarter past: the coming hour | Up to the half hour Russian names the coming hour: четверть восьмого, половина третьего; schedules use the 24-hour clock
+
+R: Сейчас половина третьего.
+r: Сейчас [половина третьего|полтретьего|два тридцать|2:30]
+E: It is half past two now.
+e: It is now [half past two|2:30]
+e: It is [half past two|2:30] [now|]
+D: 1
+
+R: Построение в четверть восьмого.
+r: Построение [будет|] в [четверть восьмого|пятнадцать минут восьмого|15 минут восьмого|семь пятнадцать|7:15]
+r: В [четверть восьмого|пятнадцать минут восьмого|15 минут восьмого|семь пятнадцать|7:15] [будет|] построение
+E: Formation is at a quarter past seven.
+e: [The|] formation [is|will be] at [a quarter past seven|quarter past seven|a quarter after seven|quarter after seven|7:15|0715|0715 hours]
+D: 1
+
+R: Автобус отправляется в восемнадцать сорок пять.
+r: Автобус [отправляется|уходит|отходит] [в восемнадцать сорок пять|в 18:45|в шесть сорок пять вечера|в 6:45 вечера|без четверти семь вечера|без пятнадцати семь вечера]
+E: The bus leaves at 18:45.
+e: [The|A] bus [leaves|departs|is leaving|is departing|will leave|will depart] at [18:45|1845|6:45 p.m.|6:45 in the evening|a quarter to seven in the evening]
+D: 1
+
+R: Сегодня я встал в десять минут шестого.
+r: {сегодня ; я [встал|встала] в [десять минут шестого|10 минут шестого|пять десять|5:10]}
+r: Я сегодня [встал|встала] в [десять минут шестого|10 минут шестого|пять десять|5:10]
+E: Today I got up at ten past five.
+e: {today ; I got up at [ten past five|ten after five|5:10]}
+D: 2
+
+R: Вертолёт прилетел в половине второго ночи.
+r: Вертолёт прилетел в [половине второго|полвторого|час тридцать|1:30] ночи
+r: В [половине второго|полвторого|час тридцать|1:30] ночи [прилетел вертолёт|вертолёт прилетел]
+E: The helicopter arrived at half past one in the morning.
+e: The helicopter [arrived|came|flew in|landed] at [half past one|1:30] [in the morning|at night|a.m.]
+e: At [half past one|1:30] [in the morning|at night|a.m.] the helicopter [arrived|came|flew in|landed]
+D: 2
+W: 3
+
+R: Эвакуацию объявили в четверть первого.
+r: {в [четверть первого|пятнадцать минут первого|15 минут первого|двенадцать пятнадцать|12:15] ; [эвакуацию объявили|объявили эвакуацию|объявили об эвакуации|эвакуация была объявлена]}
+E: The evacuation was announced at a quarter past twelve.
+e: {at [a quarter past twelve|quarter past twelve|a quarter after twelve|quarter after twelve|12:15] ; [the|an] evacuation was announced}
+e: {at [a quarter past twelve|quarter past twelve|a quarter after twelve|quarter after twelve|12:15] ; they announced [the|an] evacuation}
+D: 2
+W: 83 32
+
+R: Поезд, который должен был прийти в четверть одиннадцатого, опоздал на час.
+r: Поезд который должен был [прийти|приехать|прибыть] в [четверть одиннадцатого|пятнадцать минут одиннадцатого|15 минут одиннадцатого|десять пятнадцать|10:15] опоздал на [час|один час|1 час]
+E: The train that was supposed to arrive at a quarter past ten was an hour late.
+e: The train [that|which] [was supposed to arrive|was due to arrive|was due|should have arrived] at [a quarter past ten|quarter past ten|a quarter after ten|quarter after ten|10:15] [was an hour late|was one hour late|arrived an hour late|came an hour late]
+e: The train due [to arrive|] at [a quarter past ten|quarter past ten|a quarter after ten|quarter after ten|10:15] [was an hour late|was one hour late|arrived an hour late|came an hour late]
+D: 3
+
+# clock.bez | Без пяти три | After the half hour Russian counts down to the coming hour: без + genitive, then the hour: без четверти семь, без пяти час
+
+R: Сейчас без пяти десять.
+r: Сейчас без [пяти|5] [минут|] [десять|10]
+r: Сейчас [девять пятьдесят пять|9:55]
+E: It is five to ten now.
+e: It is now [five to ten|five till ten|five of ten|five minutes to ten|five minutes till ten|9:55]
+e: It is [five to ten|five till ten|five of ten|five minutes to ten|five minutes till ten|9:55] [now|]
+D: 1
+
+R: Ужин без четверти семь.
+r: Ужин [будет|] [без четверти семь|без пятнадцати семь|в шесть сорок пять|в 6:45]
+E: Dinner is at a quarter to seven.
+e: [Dinner|Supper] [is|will be] at [a quarter to seven|quarter to seven|a quarter till seven|quarter till seven|a quarter of seven|6:45]
+D: 1
+
+R: Я позвоню тебе без пяти час.
+r: Я [позвоню тебе|тебе позвоню|позвоню вам|вам позвоню] [без пяти час|без пяти минут час|в двенадцать пятьдесят пять|в 12:55]
+E: I will call you at five to one.
+e: I will [call|phone] you at [five to one|five till one|five of one|five minutes to one|12:55]
+e: I will give you a call at [five to one|five till one|five of one|five minutes to one|12:55]
+D: 1
+
+R: Снегопад закончился без двадцати пять утра.
+r: {снегопад [закончился|кончился|прекратился] ; [без двадцати пять утра|без двадцати минут пять утра|в четыре сорок утра|в 4:40 утра]}
+E: The snowfall ended at twenty to five in the morning.
+e: {the [snowfall|snow] [ended|stopped] ; at [twenty to five|twenty till five|twenty of five|twenty minutes to five|4:40] [in the morning|a.m.]}
+D: 2
+W: 59
+
+R: Мы пришли в казарму без десяти одиннадцать.
+r: Мы [пришли|приехали] в казарму [без десяти одиннадцать|без десяти минут одиннадцать|в десять пятьдесят|в 10:50]
+r: [Без десяти одиннадцать|В десять пятьдесят|В 10:50] мы [пришли|приехали] в казарму
+E: We got to the barracks at ten to eleven.
+e: We [got to|came to|arrived at|reached] the barracks at [ten to eleven|ten till eleven|ten of eleven|ten minutes to eleven|10:50]
+D: 2
+
+R: Когда спасатели приехали без двадцати пяти девять, дом был уже в дыму.
+r: Когда спасатели [приехали|прибыли|пришли] [без двадцати пяти девять|без двадцати пяти минут девять|в восемь тридцать пять|в 8:35] дом [был уже|уже был] в дыму
+r: Дом [был уже|уже был] в дыму когда спасатели [приехали|прибыли|пришли] [без двадцати пяти девять|без двадцати пяти минут девять|в восемь тридцать пять|в 8:35]
+E: When the rescuers arrived at twenty-five to nine, the house was already full of smoke.
+e: When the rescuers [arrived|got there|came] at [twenty-five to nine|twenty-five till nine|twenty-five of nine|twenty-five minutes to nine|8:35] the house was already [full of smoke|filled with smoke|engulfed in smoke]
+e: The house was already [full of smoke|filled with smoke|engulfed in smoke] when the rescuers [arrived|got there|came] at [twenty-five to nine|twenty-five till nine|twenty-five of nine|twenty-five minutes to nine|8:35]
+D: 3
+W: 63 10
+
+# prishlos | Пришлось + dative | Having to: the person in the dative, then приходится, пришлось or придётся and an infinitive
+
+R: Нам пришлось ждать спасателей.
+r: Нам пришлось [ждать|подождать] спасателей
+E: We had to wait for the rescuers.
+e: We [had to|were forced to] wait for [the|] rescuers
+D: 1
+W: 50 63
+
+R: Тебе придётся остаться дома.
+r: [Тебе|Вам] придётся [остаться|оставаться] дома
+E: You will have to stay home.
+e: You will have to stay [home|at home|in]
+e: You are going to have to stay [home|at home|in]
+D: 1
+W: 50 37
+
+R: Мне пришлось позвонить в МЧС.
+r: Мне пришлось [позвонить|звонить] в [МЧС|Министерство по чрезвычайным ситуациям]
+E: I had to call the Emergency Services Agency.
+e: I had to call the [Emergency Services Agency|emergency services|Emergencies Ministry|Ministry of Emergency Situations|Ministry for Emergency Situations]
+e: I had to call [emergency services|EMERCOM]
+D: 1
+W: 50 23
+
+R: Из-за гололёда курсантам приходится ходить очень медленно.
+r: {из-за [гололёда|гололедицы|льда] ; курсантам приходится ходить очень медленно}
+r: Курсантам из-за [гололёда|гололедицы|льда] приходится ходить очень медленно
+E: Because of the ice, the cadets have to walk very slowly.
+e: {[because of|due to] the [ice|icy conditions|black ice|icy roads] ; [the|] cadets [have to|are having to|are forced to] walk very slowly}
+D: 2
+W: 50 7
+
+R: Тебе когда-нибудь приходилось тушить пожар?
+r: [Тебе|Вам] когда-нибудь приходилось тушить [пожар|огонь]
+r: [Тебе|Вам] приходилось когда-нибудь тушить [пожар|огонь]
+r: Приходилось [ли тебе|ли вам|тебе|вам] когда-нибудь тушить [пожар|огонь]
+E: Have you ever had to put out a fire?
+e: Have you ever had to [put out|extinguish|fight] a fire
+e: Did you ever have to [put out|extinguish|fight] a fire
+D: 2
+W: 50 73
+
+R: Из-за паводка жителям некоторых сёл пришлось уехать.
+r: {из-за паводка ; жителям некоторых [сёл|деревень|населённых пунктов] пришлось уехать}
+r: Жителям некоторых [сёл|деревень|населённых пунктов] из-за паводка пришлось уехать
+E: Because of the flooding, residents of some villages had to leave.
+e: {[because of|due to] the [flooding|flood|floods] ; [the|] residents of [some|certain] villages had to [leave|move out|get out]}
+D: 2
+W: 39 28 50 12
+
+# case37 | Накануне, спустя | Накануне alone for "the day before", накануне + genitive for "on the eve of", спустя + accusative for "later"
+
+R: Накануне выпал снег.
+r: {накануне ; выпал снег}
+r: Снег выпал накануне
+E: Snow had fallen the day before.
+e: {[the day before|the previous day|a day earlier] ; [snow fell|snow had fallen|it snowed|it had snowed]}
+D: 1
+W: 24 6
+
+R: Спустя час вертолёт вернулся.
+r: {[спустя|через] час ; вертолёт вернулся}
+r: [Спустя|Через] час вернулся вертолёт
+E: An hour later the helicopter returned.
+e: {[an hour later|one hour later|after an hour|after one hour] ; the helicopter [returned|came back|was back]}
+D: 1
+W: 65 3
+
+R: Накануне экзамена я не спал всю ночь.
+r: {[накануне экзамена|перед экзаменом] ; я не [спал|спала] всю ночь}
+r: Всю ночь [накануне экзамена|перед экзаменом] я не [спал|спала]
+E: I didn't sleep all night before the exam.
+e: {[the night before the exam|the day before the exam|on the eve of the exam|before the exam] ; I [did not sleep all night|did not sleep the whole night|was up all night|was awake all night|stayed up all night|did not sleep at all]}
+D: 2
+W: 25
+
+R: Электроснабжение восстановили только спустя трое суток.
+r: [Электроснабжение восстановили|Электроснабжение было восстановлено|Восстановили электроснабжение] только [спустя|через] [трое суток|[три|3] дня]
+r: Только [спустя|через] [трое суток|[три|3] дня] [восстановили электроснабжение|электроснабжение восстановили|было восстановлено электроснабжение|электроснабжение было восстановлено]
+E: The power was restored only three days later.
+e: [The|] [power|electricity|power supply|electrical power] was restored only three days later
+e: [The|] [power|electricity|power supply|electrical power] was only restored three days later
+e: [The|] [power|electricity|power supply|electrical power] was not restored until three days later
+e: Only three days later was [the|] [power|electricity|power supply|electrical power] restored
+e: They only restored the [power|electricity|power supply] three days later
+e: They restored the [power|electricity|power supply] only three days later
+D: 2
+W: 85 5 65 68
+
+R: Спустя две недели после паводка школа опять открылась.
+r: {[спустя|через] [две|2] недели после паводка ; школа [опять открылась|снова открылась|открылась опять|открылась снова]}
+E: Two weeks after the flood the school reopened.
+e: {two weeks after the [flood|flooding] ; the school [reopened|opened again|opened back up]}
+D: 2
+W: 65 39
+
+R: Накануне Нового года в области объявили режим ЧС.
+r: {накануне Нового года ; в области [объявили|был объявлен] режим [ЧС|чрезвычайной ситуации]}
+r: В области накануне Нового года [объявили|был объявлен] режим [ЧС|чрезвычайной ситуации]
+E: On the eve of the New Year, a state of emergency was declared in the region.
+e: {[on the eve of the New Year|on the eve of New Year's|on New Year's Eve|the day before New Year's|the day before the New Year] ; [a|the] state of emergency was [declared|announced] in the [region|area|province|oblast]}
+e: {[on the eve of the New Year|on the eve of New Year's|on New Year's Eve|the day before New Year's|the day before the New Year] ; they declared [a|the] state of emergency in the [region|area|province|oblast]}
+D: 3
+W: 25 30 32 56
+
+# asp37 | Struck once, or kept striking | Perfective for one finished event (выпало, объявили, потушили), imperfective for a process or something that happens again and again
+
+R: Ночью выпало много снега.
+r: {[ночью|за ночь] ; выпало много снега}
+r: Много снега выпало [ночью|за ночь]
+E: A lot of snow fell during the night.
+e: {[during the night|at night|overnight|in the night|last night] ; [a lot of|lots of|much] snow fell}
+e: {[during the night|at night|overnight|in the night|last night] ; it snowed a lot}
+D: 1
+W: 6
+
+R: Власти объявили эвакуацию.
+r: Власти объявили [эвакуацию|об эвакуации]
+E: The authorities announced an evacuation.
+e: [The|] authorities [announced|declared] [an|the] evacuation
+D: 1
+W: 32 83
+
+R: Каждую весну паводки разрушают мосты в нашем районе.
+r: {каждую весну ; паводки разрушают мосты в нашем районе}
+r: {каждую весну ; в нашем районе паводки разрушают мосты}
+r: Паводки каждую весну разрушают мосты в нашем районе
+r: В нашем районе паводки каждую весну разрушают мосты
+E: Every spring, floods destroy the bridges in our area.
+e: {every spring ; [floods|the floods] [destroy|wash out] [the|] bridges in our [area|district|region]}
+e: {every spring ; [flooding|the flooding] [destroys|washes out] [the|] bridges in our [area|district|region]}
+D: 2
+W: 39 52
+
+R: Синоптики сообщают, что завтра ожидается сильный снегопад.
+r: Синоптики [сообщают|говорят] что [завтра ожидается сильный снегопад|сильный снегопад ожидается завтра]
+E: The forecasters report that heavy snowfall is expected tomorrow.
+e: [The|] [forecasters|weather forecasters|weathermen] [report|are reporting|say] [that|] [heavy snowfall|a heavy snowfall|heavy snow] is expected tomorrow
+e: [The|] [forecasters|weather forecasters|weathermen] [report|are reporting|say] [that|] tomorrow [heavy snowfall|a heavy snowfall|heavy snow] is expected
+D: 2
+W: 58 60 33 59
+
+R: Солдаты тушили пожар пять часов и наконец потушили его.
+r: Солдаты [тушили пожар [пять|5] часов|[пять|5] часов тушили пожар] и наконец [потушили его|его потушили]
+E: The soldiers fought the fire for five hours and finally put it out.
+e: [The|] soldiers [fought|were fighting|battled|tried to put out] the fire for five hours and [finally|at last|eventually] [put it out|extinguished it]
+e: [The|] soldiers spent five hours [fighting|battling|trying to put out] the fire and [finally|at last|eventually] [put it out|extinguished it]
+D: 3
+W: 73
+
+R: Вода в реке поднималась всю ночь, а утром превысила критический уровень.
+r: Вода в реке поднималась всю ночь [а|и] утром [она|] превысила критический уровень
+r: Всю ночь вода в реке поднималась [а|и] утром [она|] превысила критический уровень
+E: The water in the river kept rising all night, and in the morning it exceeded the critical level.
+e: [The water in the river|The river water|The river] [rose|was rising|kept rising|kept on rising|went on rising] all night [long|] and in the morning it [exceeded|passed|went above|rose above|topped|went over] the critical level
+D: 3
+W: 43 47 13 77

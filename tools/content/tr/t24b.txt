@@ -3,7 +3,7 @@
 # v.wishes | Wishes and toasts | Holiday greetings, birthday wishes, toasts and the replies to them
 
 R: С днём рождения, мама!
-r: {мама ; [с|поздравляю с|поздравляю тебя с] днём рождения}
+r: {мама ; [с днём рождения|с днём рождения тебя|поздравляю с днём рождения|поздравляю тебя с днём рождения]}
 E: Happy birthday, Mom!
 e: {Happy birthday ; [Mom|Mother|Mama]}
 D: 1
@@ -26,6 +26,8 @@ W: 2
 
 R: Спасибо, вас также!
 r: Спасибо , [и|] вас [также|тоже]
+r: Благодарю , и вас [также|тоже]
+r: [Спасибо|Благодарю] , и вас
 E: Thank you, same to you!
 e: [Thank you|Thanks] , [and|] [the|] same to you
 e: [Thank you|Thanks] , [and|] [you too|you as well|to you too|to you as well]
@@ -35,7 +37,7 @@ D: 1
 W: 3
 
 R: Приятного аппетита, Нина!
-r: {Нина ; приятного аппетита}
+r: {Нина ; [приятного аппетита|приятного тебе аппетита|приятного вам аппетита|приятного аппетита тебе|приятного аппетита вам]}
 E: Bon appetit, Nina!
 e: {Nina ; [Bon appetit|Bon appétit|Enjoy your meal]}
 D: 1
@@ -43,6 +45,7 @@ W: 0
 
 R: Спасибо, тебе также.
 r: Спасибо , [и|] тебе [также|тоже]
+r: Спасибо , и тебе
 E: Thanks, same to you.
 e: [Thank you|Thanks] , [and|] [the|] same to you
 e: [Thank you|Thanks] , [and|] [you too|you as well|to you too|to you as well]
@@ -75,14 +78,14 @@ D: 1
 W: 35 6
 
 R: Помоги мне накрыть на стол.
-r: [Помоги|Помогите] мне [накрыть|накрывать] на стол
+r: [Помоги|Помогите] мне [накрыть|накрывать] [на стол|стол]
 E: Help me set the table.
 e: Help me [to|] [set|lay] the table
 D: 1
 W: 34
 
 R: Положи чистые салфетки рядом с тарелками.
-r: [Положи|Положите] чистые салфетки рядом с тарелками
+r: [Положи|Положите] [чистые салфетки рядом с тарелками|рядом с тарелками чистые салфетки]
 E: Put the clean napkins next to the plates.
 e: [Put|Lay|Place|Set] [the|some|] clean napkins [next to|beside|by] the plates
 D: 2
@@ -100,6 +103,8 @@ W: 49
 R: Сначала поставь на стол тарелки, а потом положи ложки и вилки.
 r: Сначала [поставь на стол тарелки|поставь тарелки на стол] , [а потом|и потом|потом] положи ложки и вилки
 r: Сначала [поставьте на стол тарелки|поставьте тарелки на стол] , [а потом|и потом|потом] положите ложки и вилки
+r: Поставь сначала [на стол тарелки|тарелки на стол] , [а потом|и потом|потом] положи ложки и вилки
+r: Поставьте сначала [на стол тарелки|тарелки на стол] , [а потом|и потом|потом] положите ложки и вилки
 E: First put the plates on the table, and then lay out the spoons and forks.
 e: [First|First of all] [put|set|place] the plates on the table [and then|then|and after that|and afterwards] [lay out|put out|set out|put down|lay down] [the spoons and forks|the spoons and the forks|spoons and forks]
 e: [First|First of all] [put|set|place] the plates on the table [and then|then|and after that|and afterwards] [lay|put|place] [the spoons and forks|the spoons and the forks]
@@ -133,8 +138,8 @@ D: 2
 W: 41 24
 
 R: Купи на рынке колбасу и крупную картошку.
-r: {на рынке ; [купи|купите] [колбасу|колбасы] и [крупную картошку|крупной картошки|крупный картофель]}
-r: [Купи|Купите] на рынке [колбасу|колбасы] и [крупную картошку|крупной картошки|крупный картофель]
+r: {на рынке ; [купи|купите] [колбасу и крупную картошку|колбасу и крупный картофель|колбасы и крупной картошки|колбасы и крупного картофеля]}
+r: [Купи|Купите] на рынке [колбасу и крупную картошку|колбасу и крупный картофель|колбасы и крупной картошки|колбасы и крупного картофеля]
 E: Buy sausage and large potatoes at the market.
 e: {at the market ; buy [some|] [sausage|smoked sausage|bologna] and [some|] [large|big] potatoes}
 e: Buy [some|] [sausage|smoked sausage|bologna] and [some|] [large|big] potatoes [from|in] the market
@@ -151,7 +156,7 @@ D: 2
 W: 40 38 31
 
 R: Хозяйка приготовила разные закуски, а также большой пирог.
-r: Хозяйка [приготовила|сделала] разные закуски , а также большой пирог
+r: [Хозяйка|Хозяйка дома] [приготовила|готовила|сделала] разные закуски , [а также|а ещё] большой пирог
 E: The hostess made various appetizers and also a big pie.
 e: The [hostess|lady of the house] [made|prepared|cooked|fixed|has made|has prepared] [various|different|assorted|a variety of] [appetizers|hors d'oeuvres|starters] [and also|as well as] a [big|large] pie
 e: The [hostess|lady of the house] [made|prepared|cooked|fixed|has made|has prepared] [various|different|assorted|a variety of] [appetizers|hors d'oeuvres|starters] and a [big|large] pie [as well|too]
@@ -161,14 +166,15 @@ W: 69 19 61 39
 # v.guests | Hosts and guests | Inviting people over, visiting, introducing people and getting acquainted
 
 R: Соседи пригласили нас в гости.
-r: [Соседи|Наши соседи] [пригласили|приглашали] нас [в гости|к себе в гости|к себе]
+r: [Соседи|Наши соседи] [пригласили нас|нас пригласили|приглашали нас|нас приглашали] [в гости|к себе в гости|к себе]
 E: The neighbors invited us over.
 e: [The|Our] neighbors [invited|have invited] us [over|to their place|to their house|to their home|to visit|to visit them|over to their place|to come over|for a visit]
 D: 1
 W: 51 52
 
 R: У нас сегодня гостья из Москвы.
-r: [Сегодня у нас|У нас сегодня] гостья из Москвы
+r: {сегодня ; у нас гостья из Москвы}
+r: У нас сегодня гостья из Москвы
 E: We have a guest from Moscow today.
 e: {today ; we have a [guest|visitor|female guest|lady guest] from Moscow}
 N: the guest is a woman
@@ -176,8 +182,11 @@ D: 2
 W: 13
 
 R: На Рождество мы были в гостях у дедушки.
-r: {на Рождество ; мы были в гостях у [дедушки|нашего дедушки|моего дедушки]}
-r: {на Рождество ; мы [ходили|ездили] в гости к [дедушке|нашему дедушке|моему дедушке]}
+r: {[на Рождество|в Рождество] ; мы были [в гостях у|у] [дедушки|нашего дедушки|моего дедушки]}
+r: Мы [на Рождество|в Рождество] были [в гостях у|у] [дедушки|нашего дедушки|моего дедушки]
+r: {[на Рождество|в Рождество] ; мы [ходили|ездили] [в гости к [дедушке|нашему дедушке|моему дедушке]|к [дедушке|нашему дедушке|моему дедушке] (в гости) ]}
+r: Мы [на Рождество|в Рождество] [ходили|ездили] [в гости к [дедушке|нашему дедушке|моему дедушке]|к [дедушке|нашему дедушке|моему дедушке] (в гости) ]
+r: {[на Рождество|в Рождество] ; мы навестили [дедушку|нашего дедушку|моего дедушку]}
 E: At Christmas we visited Grandpa.
 e: {[at|on|for|over] Christmas ; we [visited|were visiting|went to visit|went to see] [Grandpa|Grandfather|Granddad|our grandfather|our grandpa|my grandfather|my grandpa]}
 e: {[at|on|for|over] Christmas ; we were [at|over at] [Grandpa's|Grandfather's|Granddad's|our grandfather's|our grandpa's|my grandfather's|my grandpa's] [place|house|]}
@@ -185,7 +194,10 @@ D: 2
 W: 15
 
 R: В воскресенье мы идём в гости к моему старшему брату.
-r: {в воскресенье ; мы [идём|пойдём|едем|поедем] в гости к [моему|] старшему брату}
+r: {в воскресенье ; мы [идём|пойдём|едем|поедем] [в гости к [моему|] старшему брату|к [моему|] старшему брату в гости]}
+r: Мы в воскресенье [идём|пойдём|едем|поедем] [в гости к [моему|] старшему брату|к [моему|] старшему брату в гости]
+r: {в воскресенье ; мы будем в гостях у [моего|] старшего брата}
+r: Мы в воскресенье будем в гостях у [моего|] старшего брата
 E: On Sunday we are going to visit my older brother.
 e: {[on Sunday|this Sunday] ; [we are going to visit|we are going to see|we are visiting|we will visit|we will go visit|we will go to visit|we will go see|we are going to go visit|we are going to go see] my [older|elder|big] brother}
 e: {[on Sunday|this Sunday] ; we are going [to|over to] my [older|elder|big] brother's [place|house|]}
@@ -193,8 +205,8 @@ D: 2
 W: 14
 
 R: Хозяин показал гостям свой новый дом.
-r: Хозяин [показал|показывал] гостям свой новый дом
-r: Хозяин [показал|показывал] свой новый дом гостям
+r: Хозяин [показал|показывал] [гостям|своим гостям] свой новый дом
+r: Хозяин [показал|показывал] свой новый дом [гостям|своим гостям]
 E: The host showed the guests his new house.
 e: The [host|owner] [showed|has shown|was showing] [the|his] guests his new [house|home]
 e: The [host|owner] [showed|has shown|was showing] his new [house|home] to [the|his] guests
@@ -202,16 +214,16 @@ D: 2
 W: 68 12
 
 R: Сегодня вечером я встречаюсь с друзьями в клубе.
-r: {сегодня вечером ; я [встречаюсь|встречусь] [с друзьями|с моими друзьями|со своими друзьями] в клубе}
-r: Я сегодня вечером [встречаюсь|встречусь] [с друзьями|с моими друзьями|со своими друзьями] в клубе
+r: {сегодня вечером ; я [встречаюсь|встречусь] [ [с друзьями|с моими друзьями|со своими друзьями] в клубе|в клубе [с друзьями|с моими друзьями|со своими друзьями] ]}
+r: Я сегодня вечером [встречаюсь|встречусь] [ [с друзьями|с моими друзьями|со своими друзьями] в клубе|в клубе [с друзьями|с моими друзьями|со своими друзьями] ]
 E: Tonight I am meeting friends at the club.
 e: {[tonight|this evening] ; [I am meeting|I am meeting with|I am meeting up with|I am getting together with|I will meet|I will meet with|I will meet up with|I am going to meet|I am going to meet with] [friends|my friends|some friends] [at|in] [the|a] club}
 D: 2
 W: 8
 
 R: Мы с Ниной познакомились на вечеринке в Москве.
-r: [Мы с Ниной|Нина и я] [познакомились|встретились] на вечеринке в Москве
-r: Я [познакомился|познакомилась] с Ниной на вечеринке в Москве
+r: [Мы с Ниной|Нина и я] [познакомились|встретились] [на вечеринке в Москве|в Москве на вечеринке]
+r: Я [познакомился|познакомилась] с Ниной [на вечеринке в Москве|в Москве на вечеринке]
 E: Nina and I met at a party in Moscow.
 e: Nina and I [met|first met|got acquainted|became acquainted|got to know each other|met each other] at a party in Moscow
 e: I [met|first met|got acquainted with|got to know] Nina at a party in Moscow
@@ -219,7 +231,7 @@ D: 2
 W: 23
 
 R: Когда придут все гости, я познакомлю вас с хозяйкой.
-r: {[когда придут все гости|когда все гости придут] ; я познакомлю [вас|тебя] с хозяйкой [дома|]}
+r: {[когда придут все гости|когда все гости придут] ; я [познакомлю вас|вас познакомлю|познакомлю тебя|тебя познакомлю] с хозяйкой [дома|]}
 E: When all the guests arrive, I will introduce you to the hostess.
 e: {when [all the|all of the|all our|all of our|all] guests [arrive|come|get here|are here|have arrived|have come] ; I will introduce you to [the hostess|our hostess|the lady of the house]}
 D: 3
@@ -228,21 +240,22 @@ W: 22 53 12 69
 # v.come | Coming and going | Arriving, leaving, going in and out, and being on time
 
 R: Входите, пожалуйста!
-r: {пожалуйста ; [входите|входи|войдите|войди|заходите|заходи]}
+r: {пожалуйста ; [входите|входи|войдите|войди|заходите|заходи|проходите|проходи]}
 E: Come in, please!
 e: {please ; [come in|come on in|enter]}
 D: 1
 W: 9
 
 R: Гости только что ушли.
-r: [Гости|Наши гости] только что ушли
+r: [Гости|Наши гости] [только что ушли|только что уехали|ушли только что|уехали только что]
 E: The guests have just left.
 e: [The|Our] guests [have just left|just left|have only just left|only just left|left just now|have just gone]
 D: 1
 W: 63 67 12
 
 R: Последний автобус уходит ровно в десять часов.
-r: Последний автобус уходит ровно в [десять|10] [часов|]
+r: Последний автобус [уходит|отходит|отправляется] ровно в [десять|10] [часов|]
+r: Последний автобус [уходит|отходит|отправляется] в [десять|10] [часов|] ровно
 E: The last bus leaves at exactly ten o'clock.
 e: The last bus [leaves|departs|is leaving|goes] [at exactly|exactly at|at precisely|precisely at|right at] [ten|ten o'clock]
 e: The last bus [leaves|departs|is leaving|goes] at [ten|ten o'clock] [sharp|exactly|precisely|on the dot]
@@ -250,8 +263,8 @@ D: 2
 W: 67 54
 
 R: К сожалению, Антон никогда не приходит вовремя.
-r: {к сожалению ; Антон никогда не приходит вовремя}
-r: Антон , к сожалению , никогда не приходит вовремя
+r: {к сожалению ; Антон никогда [не приходит вовремя|вовремя не приходит]}
+r: Антон , к сожалению , никогда [не приходит вовремя|вовремя не приходит]
 E: Unfortunately, Anton never comes on time.
 e: {[unfortunately|sadly] ; Anton never [comes|arrives|shows up|gets here] on time}
 e: {[unfortunately|sadly] ; Anton is never on time}
@@ -268,6 +281,7 @@ W: 10
 
 R: Не входите в класс, пока идёт экзамен.
 r: {не [входите|входи|заходите|заходи] в класс ; пока идёт экзамен}
+r: {не [входите|входи|заходите|заходи] в класс ; во время экзамена}
 E: Do not enter the classroom while the exam is in progress.
 e: {do not [enter|come into|go into|walk into] the [classroom|class] ; while the [exam|test|examination] is [in progress|going on|under way|underway|taking place|being held|being given]}
 e: Do not [enter|come into|go into|walk into] the [classroom|class] during the [exam|test|examination]
@@ -285,7 +299,7 @@ W: 43
 
 R: Над моей кроватью висит карта Москвы.
 r: Карта Москвы висит над моей кроватью
-r: У меня над кроватью висит карта Москвы
+r: [У меня над кроватью|Над кроватью у меня] висит карта Москвы
 E: A map of Moscow hangs above my bed.
 e: [A|The] map of Moscow [hangs|is hanging|is] [above|over] my bed
 e: There is a map of Moscow [hanging|] [above|over] my bed
@@ -306,17 +320,17 @@ D: 2
 W: 37
 
 R: Аптека находится между почтой и гостиницей.
-r: Аптека [находится|] между почтой и гостиницей
+r: Аптека [находится|] между почтой и [гостиницей|отелем]
 E: The pharmacy is between the post office and the hotel.
 e: The [pharmacy|drugstore|drug store] is [located|situated|] between the post office and the hotel
 D: 2
 W: 29
 
 R: Повесь пальто в шкаф за дверью, а сумку поставь под стол.
-r: Повесь [своё|] пальто в шкаф за дверью , а [свою|] сумку [поставь|положи] под стол
-r: Повесьте [своё|] пальто в шкаф за дверью , а [свою|] сумку [поставьте|положите] под стол
-r: Повесь [своё|] пальто в шкаф за дверью и [поставь|положи] [свою|] сумку под стол
-r: Повесьте [своё|] пальто в шкаф за дверью и [поставьте|положите] [свою|] сумку под стол
+r: Повесь [своё|] пальто в шкаф [за дверью|который за дверью] , а [свою|] сумку [поставь|положи] под стол
+r: Повесьте [своё|] пальто в шкаф [за дверью|который за дверью] , а [свою|] сумку [поставьте|положите] под стол
+r: Повесь [своё|] пальто в шкаф [за дверью|который за дверью] и [поставь|положи] [свою|] сумку под стол
+r: Повесьте [своё|] пальто в шкаф [за дверью|который за дверью] и [поставьте|положите] [свою|] сумку под стол
 E: Hang your coat in the wardrobe behind the door and put your bag under the table.
 e: [Hang|Hang up] [the|your] [coat|overcoat] in the [wardrobe|closet] behind the door [and|but] [put|set|stand|place] [the|your] [bag|purse|handbag] under the table
 e: Hang [the|your] [coat|overcoat] up in the [wardrobe|closet] behind the door [and|but] [put|set|stand|place] [the|your] [bag|purse|handbag] under the table
@@ -326,7 +340,7 @@ W: 5 17 60 43
 # v.order | Order, success and useful phrases | Порядок and its set phrases, «это зависит от», «на самом деле» and four adjectives
 
 R: У вас всё в порядке?
-r: [У вас|У тебя] всё [в порядке|хорошо]
+r: [У вас|У тебя] всё [в порядке|хорошо|нормально]
 r: [С вами|С тобой] всё в порядке
 E: Is everything all right with you?
 e: Is everything [all right|OK|fine|in order] [with you|]
@@ -341,6 +355,7 @@ D: 1
 W: 71
 
 R: Наш командир очень любит порядок.
+r: Нашему командиру очень нравится порядок
 E: Our commander really likes order.
 e: Our [commander|commanding officer|CO] [really likes|really loves|very much likes|loves|is very fond of] [order|orderliness|tidiness]
 e: Our [commander|commanding officer|CO] [likes|loves] [order|orderliness|tidiness] [very much|a lot]
@@ -350,21 +365,22 @@ W: 45
 R: Повторите, пожалуйста, всё по порядку.
 r: {пожалуйста ; [повторите|повтори] всё по порядку}
 r: [Повторите|Повтори] , пожалуйста , всё по порядку
+r: [Повторите|Повтори] всё , пожалуйста , по порядку
 E: Please repeat everything in order.
 e: {please ; [repeat|review|go over] [everything|it all|all of it] [in order|in sequence|step by step|in the right order|in the correct order|in sequential order]}
 D: 1
 W: 42 46
 
 R: Озеро здесь мелкое, а река очень глубокая.
-r: [Озеро здесь мелкое|Здесь озеро мелкое] , [а|но] река очень глубокая
+r: [Озеро здесь мелкое|Здесь озеро мелкое|Озеро тут мелкое|Тут озеро мелкое] , [а|но] река очень глубокая
 E: The lake here is shallow, and the river is very deep.
 e: [The lake here is shallow|The lake is shallow here|Here the lake is shallow] [and|but|while|whereas] the river is very deep
 D: 2
 W: 30 11
 
 R: На самом деле он очень успешный инженер.
-r: {на самом деле ; он очень успешный инженер}
-r: Он на самом деле очень успешный инженер
+r: {[на самом деле|вообще-то] ; он очень успешный инженер}
+r: Он [на самом деле|вообще-то] очень успешный инженер
 E: Actually, he is a very successful engineer.
 e: {[actually|in fact|in reality|as a matter of fact] ; he is a very successful engineer}
 e: He is [actually|in fact|in reality|really] a very successful engineer
@@ -374,6 +390,7 @@ W: 32 66
 
 R: Теперь машина в порядке, и мы можем ехать домой.
 r: [Теперь машина|Сейчас машина|Машина теперь|Машина сейчас] в порядке , и [мы можем|можно] [ехать|поехать] домой
+r: [Теперь|Сейчас] с машиной всё в порядке , и [мы можем|можно] [ехать|поехать] домой
 E: Now the car is in order, and we can drive home.
 e: [Now the car is|The car is now|The car now is] [in order|in working order|fine|OK|all right|in good shape] [and|so|] we can [drive|go|head] home
 e: The car is [in order|in working order|fine|OK|all right|in good shape] now [and|so|] we can [drive|go|head] home
@@ -393,6 +410,7 @@ R: Хозяева этой квартиры сейчас живут в Моск�
 r: Хозяева этой квартиры [сейчас|теперь] живут в Москве
 r: [Сейчас|Теперь] хозяева этой квартиры живут в Москве
 r: Хозяева этой квартиры живут [сейчас|теперь] в Москве
+r: Хозяева этой квартиры живут в Москве сейчас
 E: The owners of this apartment live in Moscow now.
 e: The [owners|landlords] of this [apartment|flat] [live|are living] in Moscow [now|right now|at the moment|currently|at present|these days]
 e: The [owners|landlords] of this [apartment|flat] [now live|are now living|currently live|are currently living] in Moscow
@@ -403,7 +421,8 @@ D: 2
 W: 70
 
 R: Мы с женой с удовольствием придём к вам на свадьбу.
-r: [Мы с женой|Моя жена и я] с удовольствием придём [к вам на свадьбу|к тебе на свадьбу|на вашу свадьбу|на твою свадьбу]
+r: [Мы с женой|Моя жена и я] [с удовольствием|с радостью] придём [к вам на свадьбу|к тебе на свадьбу|на вашу свадьбу|на твою свадьбу]
+r: [Мы с женой|Моя жена и я] придём [к вам на свадьбу|к тебе на свадьбу|на вашу свадьбу|на твою свадьбу] [с удовольствием|с радостью]
 E: My wife and I will gladly come to your wedding.
 e: My wife and I [will|would] [gladly|happily] come to your wedding
 e: My wife and I [will|would] be [glad|happy|delighted|pleased] to come to your wedding
@@ -413,7 +432,8 @@ D: 2
 W: 64 53
 
 R: Если вы придёте вовремя, мы начнём ровно в шесть.
-r: {если [вы придёте|ты придёшь] вовремя ; мы начнём ровно в [шесть|6] [часов|]}
+r: {если [вы придёте|ты придёшь] вовремя ; мы начнём [ровно в [шесть|6] [часов|]|в [шесть|6] [часов|] ровно]}
+r: Если [вы придёте|ты придёшь] вовремя , то мы начнём [ровно в [шесть|6] [часов|]|в [шесть|6] [часов|] ровно]
 E: If you come on time, we will start at exactly six.
 e: {if you [come|arrive|get here|are|show up] on time ; we will [start|begin] [at exactly|exactly at|at precisely|precisely at|right at] [six|six o'clock]}
 e: {if you [come|arrive|get here|are|show up] on time ; we will [start|begin] at [six|six o'clock] [sharp|exactly|precisely|on the dot]}
@@ -421,8 +441,8 @@ D: 3
 W: 53 7 54
 
 R: Друзья, у которых мы вчера были в гостях, недавно поженились.
-r: [Друзья|Наши друзья] , у которых мы [вчера были|были вчера] [в гостях|] , недавно поженились
-r: [Друзья|Наши друзья] , к которым мы [вчера ходили|ходили вчера] в гости , недавно поженились
+r: [Друзья|Наши друзья] , у которых мы [вчера были|были вчера] [в гостях|] , [недавно поженились|поженились недавно]
+r: [Друзья|Наши друзья] , к которым мы [вчера ходили|ходили вчера|вчера ездили|ездили вчера] [в гости|] , [недавно поженились|поженились недавно]
 E: The friends we visited yesterday got married recently.
 e: [The|Our] friends [we visited|that we visited|who we visited|whom we visited|we were visiting|that we were visiting|who we were visiting|whom we were visiting] yesterday [recently got married|got married recently|got married not long ago|were married recently|were recently married|have recently gotten married|have recently got married]
 e: The friends whose [place|house|home] we were at yesterday [recently got married|got married recently|got married not long ago|were married recently|were recently married]
@@ -430,8 +450,8 @@ D: 3
 W: 15
 
 R: Я также хочу поздравить вас с успехом и пожелать вам счастья.
-r: Я [также|тоже] хочу поздравить вас с [вашим|] успехом и пожелать вам счастья
-r: Я [также|тоже] хочу поздравить тебя с [твоим|] успехом и пожелать тебе счастья
+r: [Я также хочу|Я тоже хочу|Я хочу также|Также я хочу] поздравить вас с [вашим|] успехом и пожелать [вам|] счастья
+r: [Я также хочу|Я тоже хочу|Я хочу также|Также я хочу] поздравить тебя с [твоим|] успехом и пожелать [тебе|] счастья
 E: I also want to congratulate you on your success and wish you happiness.
 e: I [also want to|would also like to|also would like to|want to also] congratulate you on your success and [to|] wish you happiness
 e: I [want|would like] to congratulate you on your success and [to|] wish you happiness [as well|too]
@@ -439,7 +459,7 @@ D: 3
 W: 61 44 65 16
 
 R: Когда мы вошли в комнату, хозяйка уже накрывала на стол.
-r: {когда мы вошли в комнату ; хозяйка уже накрывала на стол}
+r: {когда мы [вошли|зашли] в комнату ; [хозяйка|хозяйка дома] уже накрывала [на стол|стол]}
 E: When we walked into the room, the hostess was already setting the table.
 e: {when we [walked into|came into|entered|went into|stepped into] the room ; the [hostess|lady of the house] was [already setting the table|already laying the table|setting the table already]}
 D: 3

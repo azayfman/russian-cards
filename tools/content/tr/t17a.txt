@@ -1,0 +1,347 @@
+# inf.proc | After начинать, заканчивать, любить: imperfective | After verbs of beginning, finishing and liking the infinitive is imperfective
+
+R: Ты любишь покупать подарки?
+r: [Ты любишь|Вы любите] покупать подарки
+E: Do you like buying presents?
+e: Do you [like|love] [buying|to buy] [presents|gifts]
+e: Do you enjoy buying [presents|gifts]
+D: 1
+W: 37
+
+R: Мой брат не любит говорить по-русски.
+r: [Мой|] брат не любит говорить по-русски
+E: My brother doesn't like to speak Russian.
+e: My brother does not [like|love] [speaking|to speak] Russian
+e: My brother does not enjoy speaking Russian
+D: 1
+W: 7
+
+R: Наконец курсанты закончили переводить статью.
+r: [Наконец курсанты|Курсанты наконец] закончили переводить статью
+E: The cadets finally finished translating the article.
+e: The cadets [finally finished|have finally finished] translating [the|an] article
+e: {[finally|at last] ; the cadets [finished|have finished] translating [the|an] article}
+D: 2
+W: 27 34
+
+R: Нина заканчивает писать список, а Олег заказывает такси.
+r: Нина заканчивает писать список [а|и] Олег заказывает такси
+E: Nina is finishing writing the list, and Oleg is ordering a taxi.
+e: Nina is finishing (writing) [the|a|her] list [and|while] Oleg is [ordering|calling] a taxi
+e: Nina finishes (writing) [the|a|her] list [and|while] Oleg [orders|calls] a taxi
+D: 2
+W: 53 14
+
+R: Бабушка любит рассказывать, как она жила в деревне.
+r: [Бабушка|Моя бабушка] любит рассказывать как (она) жила в деревне
+E: Grandma likes to talk about how she lived in the village.
+e: [Grandma|Grandmother|My grandma|My grandmother] [likes|loves] [to tell|telling] (about) how she [lived|used to live] in [the village|a village|the country|the countryside]
+e: [Grandma|Grandmother|My grandma|My grandmother] [likes|loves] [to talk|talking] about how she [lived|used to live] in [the village|a village|the country|the countryside]
+D: 3
+W: 41
+
+R: Когда мы закончили обедать, официант начал убирать со стола.
+r: Когда мы [закончили обедать|пообедали] официант начал убирать со стола
+r: Официант начал убирать со стола когда мы [закончили обедать|пообедали]
+E: When we finished lunch, the waiter started clearing the table.
+e: When we [finished|had finished] [lunch|dinner|eating lunch|eating dinner|having lunch|having dinner] the [waiter|server] [started|began] [clearing|to clear] the table
+e: The [waiter|server] [started|began] [clearing|to clear] the table when we [finished|had finished] [lunch|dinner|eating lunch|eating dinner|having lunch|having dinner]
+D: 3
+
+# inf.once | One result you want: perfective | After хотеть, мочь, решить the infinitive is perfective for one action with a result, imperfective for a repeated one
+
+R: Я хочу заказать десерт.
+r: (Я) хочу заказать десерт
+E: I want to order dessert.
+e: I [want|would like] to order [dessert|a dessert|the dessert|some dessert]
+D: 1
+W: 14 12
+
+R: Я хочу сказать спасибо.
+r: (Я) хочу сказать спасибо
+E: I want to say thank you.
+e: I [want|would like] to say [thank you|thanks]
+D: 1
+W: 7
+
+R: Вы можете перевести этот список на английский язык?
+r: [Вы можете|Ты можешь] перевести этот список на английский (язык)
+E: Can you translate this list into English?
+e: [Can|Could] you translate this list [into|to] English
+D: 2
+W: 34 53
+
+R: Сегодня вечером мы хотим купить свежую рыбу.
+r: {сегодня вечером ; мы хотим купить свежую рыбу}
+r: Мы [сегодня вечером хотим|хотим сегодня вечером] купить свежую рыбу
+E: Tonight we want to buy fresh fish.
+e: {[tonight|this evening] ; we want to buy (some) fresh fish}
+D: 2
+W: 37 46
+
+R: Мы решили заказать горячее и бутылку вина.
+r: Мы решили заказать [горячее|второе] и бутылку вина
+E: We decided to order a main course and a bottle of wine.
+e: We [decided|have decided] to order [a main course|the main course|main courses|an entree|the entree|entrees] and a bottle of wine
+D: 2
+W: 14 8 2
+
+R: Я не могу заплатить за обед: у меня только двести рублей.
+r: Я не могу заплатить за обед (потому что) у меня (есть) только [двести|200] рублей
+E: I can't pay for lunch: I only have two hundred rubles.
+e: I [can not|am not able to] pay for [lunch|dinner|the lunch|the dinner|my lunch|my dinner] (because) I [only have|have only|have only got] 200 rubles
+D: 2
+W: 36 11 44
+
+R: Теперь Вера хочет покупать овощи только в этом продуктовом магазине.
+r: {теперь ; Вера хочет покупать овощи только в этом продуктовом магазине}
+r: Вера теперь хочет покупать овощи только в этом продуктовом магазине
+E: Now Vera wants to buy vegetables only at this grocery store.
+e: {[now|nowadays|these days] ; Vera wants to buy [vegetables|her vegetables] only [at|in|from] this grocery store}
+e: [Now|Nowadays|These days] Vera only wants to buy [vegetables|her vegetables] [at|in|from] this grocery store
+e: Vera now [wants to buy [vegetables|her vegetables] only|only wants to buy [vegetables|her vegetables]] [at|in|from] this grocery store
+D: 3
+W: 56 37 29 40
+
+# imp.do | Please do it: perfective command | A request to do one thing once is perfective: купи, скажи, переведи, расскажи
+
+R: Купи, пожалуйста, картошку.
+r: {пожалуйста ; [купи|купите] [картошку|картошки|картофель]}
+r: [Купи|Купите] пожалуйста [картошку|картошки|картофель]
+E: Please buy some potatoes.
+e: {please ; [buy|get] [some|the|] potatoes}
+D: 1
+W: 37 16 15
+
+R: Переведи, что сказал официант.
+r: [Переведи|Переведите] что [сказал официант|официант сказал]
+E: Translate what the waiter said.
+e: Translate what the [waiter|server] said
+D: 2
+W: 34 7
+
+R: Расскажи, что ты видел в Москве.
+r: [Расскажи (мне) что (ты) [видел|видела]|Расскажите (мне) что (вы) видели] в Москве
+E: Tell me what you saw in Moscow.
+e: Tell [me|us] what you saw in Moscow
+D: 2
+W: 41
+
+R: Будьте добры, скажите, где продуктовый магазин?
+r: Будьте добры скажите [мне|пожалуйста|] где (здесь) продуктовый магазин
+E: Would you be so kind as to tell me where the grocery store is?
+e: [Would you be so kind as to|Be so kind as to|Would you please|Could you please|Will you please|Please] tell me where [the|a] grocery store is
+D: 2
+W: 1 7 40
+
+R: Прочитай список и купи всё, что там есть.
+r: [Прочитай список и купи|Прочитайте список и купите] всё что [там есть|есть в списке|в нём есть|там написано]
+E: Read the list and buy everything on it.
+e: Read the list and [buy|get] everything [on it|that is on it|on the list|that is on the list]
+D: 2
+W: 53 37
+
+R: Когда купишь продукты, скажи, сколько ты заплатил.
+r: Когда (ты) купишь продукты скажи (мне) сколько (ты) [заплатил|заплатила] (за них)
+r: Когда (вы) купите продукты скажите (мне) сколько (вы) заплатили (за них)
+r: Скажи (мне) сколько (ты) [заплатил|заплатила] (за них) когда (ты) купишь продукты
+r: Скажите (мне) сколько (вы) заплатили (за них) когда (вы) купите продукты
+E: When you buy the groceries, tell me how much you paid.
+e: When you [buy|have bought|get] (the) groceries [tell me|let me know] how much you paid (for them)
+e: [Tell me|Let me know] how much you paid (for them) when you [buy|have bought|get] (the) groceries
+D: 3
+W: 37 7 36
+
+# imp.dont | Don't: imperfective command | «Don't» is не + the imperfective: не покупай, не плати, не говори, не заказывай
+
+R: Не ешь весь торт!
+r: Не [ешь|ешьте] [весь|целый] торт
+E: Don't eat the whole cake!
+e: Do not eat [the whole cake|the entire cake|all the cake|all of the cake]
+D: 1
+
+R: Не плати за меня!
+r: Не [плати|платите] за меня
+E: Don't pay for me!
+e: Do not pay for me
+D: 1
+W: 36
+
+R: Не говори, что ты не помнишь!
+r: [Не говори что (ты) не помнишь|Не говорите что (вы) не помните]
+E: Don't say you don't remember!
+e: Do not [say|tell me] (that) you do not remember
+D: 2
+W: 7
+
+R: Не покупай этот сыр: он слишком солёный.
+r: Не [покупай|покупайте] этот сыр (потому что) он слишком солёный
+E: Don't buy this cheese: it's too salty.
+e: Do not buy this cheese (because) it is too salty
+D: 2
+W: 37 55 50 51
+
+R: Не заказывай десерт: у нас дома есть торт.
+r: Не [заказывай|заказывайте] десерт (потому что) {у нас ; дома} (есть) торт
+r: Не [заказывай|заказывайте] десерт (потому что) у нас есть торт дома
+E: Don't order dessert: we have a cake at home.
+e: Do not order [dessert|a dessert|any dessert] (because) {[we have|we have got] (a) cake ; at home}
+e: Do not order [dessert|a dessert|any dessert] (because) there is (a) cake at home
+D: 2
+W: 14 12
+
+R: Не переводите это слово: его все знают.
+r: Не [переводите|переводи] это слово (потому что) [его все знают|все его знают|все знают его|все знают это слово]
+E: Don't translate this word: everyone knows it.
+e: Do not translate this word (because) [everyone|everybody] knows it
+D: 2
+W: 34
+
+# part | Some of it, a glass of it | The genitive after a container, a piece or a half, and on its own for «some»: стакан молока, кусок пирога, купи сыра
+
+R: Хочешь чаю?
+r: [Хочешь|Ты хочешь|Хотите|Вы хотите] [чаю|чая|чай]
+E: Would you like some tea?
+e: [Would you like|Do you want] (some) tea
+e: Want some tea
+D: 1
+
+R: Купи сахара и соли.
+r: [Купи|Купите] [сахара и соли|сахару и соли|сахар и соль]
+E: Buy some sugar and salt.
+e: [Buy|Get] (some) sugar and (some) salt
+D: 1
+W: 37 45 52
+
+R: Кто съел полторта?
+r: Кто съел [полторта|половину торта]
+E: Who ate half the cake?
+e: Who [ate|has eaten] half [the|of the|a] cake
+D: 1
+W: 39 38
+
+R: Можно ещё чашку чая?
+r: Можно (мне) ещё (одну) чашку [чая|чаю]
+E: May I have another cup of tea?
+e: [May|Can|Could] I [have|get] [another|one more] cup of tea
+D: 1
+W: 59
+
+R: Вера выпила целый стакан молока.
+r: Вера выпила [целый|весь] стакан молока
+E: Vera drank a whole glass of milk.
+e: Vera [drank|has drunk] [a whole|an entire] glass of milk
+D: 2
+W: 58 54 23
+
+R: Брат выпил полбутылки сока.
+r: [Брат|Мой брат] выпил [полбутылки|половину бутылки] сока
+E: My brother drank half a bottle of juice.
+e: My brother [drank|has drunk] half [a|the] bottle of juice
+D: 2
+W: 39 2
+
+R: Олег заказал стакан пива и кусок пирога.
+r: Олег заказал кусок пирога и стакан пива
+E: Oleg ordered a glass of beer and a piece of pie.
+e: Oleg [ordered|has ordered] a glass of beer and a [piece|slice] of pie
+D: 2
+W: 14 54 35 20
+
+R: Когда будешь в магазине, купи сыра и ветчины.
+r: [Когда (ты) будешь в магазине купи|Когда (вы) будете в магазине купите] [сыра и ветчины|сыр и ветчину]
+r: [Купи [сыра и ветчины|сыр и ветчину] когда (ты) будешь в магазине|Купите [сыра и ветчины|сыр и ветчину] когда (вы) будете в магазине]
+E: When you're at the store, buy some cheese and ham.
+e: When you are [at|in] the [store|shop] [buy|get|pick up] (some) cheese and (some) ham
+e: [Buy|Get|Pick up] (some) cheese and (some) ham when you are [at|in] the [store|shop]
+D: 3
+W: 55 4
+
+# conj.pf | Perfective future: скажу, куплю, заплачу | A perfective verb with present endings means the future: заплатит, переведём, закажет, расскажу
+
+R: Кто заплатит за ужин?
+r: Кто [заплатит|будет платить] за ужин
+E: Who will pay for supper?
+e: Who [will pay|is going to pay|is paying] for [supper|dinner|the supper|the dinner]
+D: 1
+W: 36
+
+R: Мы скоро всё переведём.
+r: [Мы скоро всё переведём|Скоро мы всё переведём|Мы скоро переведём всё|Скоро мы переведём всё|Мы всё скоро переведём]
+E: We'll translate everything soon.
+e: {soon ; we will translate [everything|it all]}
+e: We will soon translate [everything|it all]
+D: 1
+W: 48 34
+
+R: На второе Ирина закажет рыбу и картошку.
+r: {на [второе|горячее] ; Ирина закажет рыбу и [картошку|картофель]}
+r: Ирина на [второе|горячее] закажет рыбу и [картошку|картофель]
+E: For the main course Irina will order fish and potatoes.
+e: {for [the|her] [main course|second course|entree] ; Irina [will|is going to] [order|have|get] fish and potatoes}
+D: 2
+W: 6 8 14 16 15
+
+R: Завтра я расскажу, что сказал командир.
+r: [Завтра я|Я завтра] [расскажу|скажу] (вам|тебе) что [сказал командир|командир сказал]
+E: Tomorrow I'll tell you what the commander said.
+e: Tomorrow I [will|am going to] tell (you) what the commander said
+e: I [will|am going to] tell (you) tomorrow what the commander said
+e: I [will|am going to] tell (you) what the commander said tomorrow
+D: 2
+W: 41 7
+
+R: Если я куплю лук и морковь, ты приготовишь ужин?
+r: Если я куплю лук и [морковь|морковку] [ты приготовишь|вы приготовите] ужин
+r: [Ты приготовишь|Вы приготовите] ужин если я куплю лук и [морковь|морковку]
+E: If I buy onions and carrots, will you make supper?
+e: If I buy [the|some|] onions and carrots will you [make|cook] [supper|dinner]
+e: Will you [make|cook] [supper|dinner] if I buy [the|some|] onions and carrots
+D: 3
+W: 37 21 24
+
+# money | Рубль, рубля, рублей | After 1: рубль, копейка; after 2, 3, 4: рубля, копейки; after 5 to 20 and the hundreds: рублей, копеек
+
+R: Благодарю! Сколько с меня?
+r: [Благодарю|Благодарю вас|Спасибо] Сколько с меня
+E: Thank you! How much do I owe?
+e: [Thank you|Thanks] [How much do I owe|What do I owe] (you)
+D: 1
+W: 0 47
+
+R: У меня только двадцать три рубля.
+r: У меня (есть) только [двадцать три|23] рубля
+E: I only have twenty-three rubles.
+e: I [only have|have only|have only got] 23 rubles
+D: 1
+W: 43
+
+R: С вас триста один рубль четыре копейки.
+r: С [вас|тебя] [триста один|301] рубль (и) [четыре|4] копейки
+E: That will be three hundred and one rubles and four kopecks.
+e: [That will be|That is|That comes to|You owe|It is] 301 rubles (and) 4 kopecks
+D: 2
+W: 57 42 18
+
+R: Сколько ты заплатил за эту бутылку вина?
+r: [Сколько ты [заплатил|заплатила]|Сколько вы заплатили] за эту бутылку вина
+E: How much did you pay for this bottle of wine?
+e: [How much|What] did you pay for this bottle of wine
+D: 2
+W: 36 2
+
+R: Я заплатил за овощи четыреста рублей пятьдесят копеек.
+r: Я [заплатил|заплатила] {за овощи ; [четыреста|400] рублей (и) [пятьдесят|50] копеек}
+r: За овощи я [заплатил|заплатила] [четыреста|400] рублей (и) [пятьдесят|50] копеек
+E: I paid four hundred rubles fifty kopecks for the vegetables.
+e: I paid 400 rubles (and) 50 kopecks for (the) vegetables
+D: 2
+W: 36 29 60 44 19
+
+R: Неделю назад я заплатил за пачку масла сто два рубля.
+r: {неделю (тому) назад ; я [заплатил|заплатила] {за пачку масла ; [сто два|102] рубля}}
+r: Я неделю (тому) назад [заплатил|заплатила] {за пачку масла ; [сто два|102] рубля}
+E: A week ago I paid a hundred and two rubles for a pack of butter.
+e: {[a|one] week ago ; I paid 102 rubles for a [pack|packet] of butter}
+D: 3
+W: 26 36 32 22 43

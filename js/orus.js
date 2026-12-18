@@ -8,7 +8,7 @@
 // Nothing here is loaded in Course mode. The index (2.6 KB) says how many words any choice holds; the words themselves come
 // in twelve files by frequency, read only when a choice needs them. Data: OpenRussian.org, CC BY-SA 4.0.
 import { $, esc, ic, ruH, norm, clamp, rnd, shuffle, dkey, dstart, fmtN, fmtSec, debounce, headword } from './util.js';
-import { ST, S, META, save, logDay } from './store.js';
+import { ST, S, META, save, flush, logDay } from './store.js';
 import { CARDS, OR_N, SRC } from './data.js';
 import { stat, matchStatus, STATUS, hardness, recallNow, reviewQueue, customQueue, patchCard, markKnown, resetCards } from './srs.js';
 import { sheet, sheetUpdate, closeSheet, closeSheets, sheetHead, sheetOpen, toast, confirmTap, tog, currentTheme } from './ui.js';
@@ -38,14 +38,15 @@ export function gloss(tr) {
 const POS = { noun: 'n', verb: 'v', adj: 'a', part: 'a', adv: 'd', num: '#', phrase: 'p' };      // the other kinds are plain words to the study modes
 const KIND = { noun: 'Noun', verb: 'Verb', adj: 'Adjective', part: 'Participle', adv: 'Adverb', pron: 'Pronoun', prep: 'Preposition', num: 'Numeral', phrase: 'Phrase', other: 'Conjunction, particle or other word' };
 function loadIndex() {
-  return ixP ??= getJSON('data/or/index.json').then(j => { if (!j || !Array.isArray(j.chunks) || !Array.isArray(j.grid) || !Array.isArray(j.bands)) throw new Error('bad dictionary index'); IX = j; return j; }).catch(e => { ixP = null; throw e; });
+  return ixP ??= getJSON('data/or/index.json').then(j => { if (!j || !Array.isArray(j.chunks) || !Array.isArray(j.grid) || !Array.isArray(j.bands) || !Array.isArray(j.cats) || !Array.isArray(j.levels)) throw new Error('bad dictionary index'); IX = j; return j; }).catch(e => { ixP = null; throw e; });
 }
 // One file of words becomes cards. A row is [id, rank, ru, en, cat, level, x, partner] (see tools/build_or.py).
 function register(i, rows) {
   if (!Array.isArray(rows)) throw new Error('bad dictionary file');
   const a = [], pos = IX.cats.map(c => POS[c[0]] || 'o'), noun = IX.cats.findIndex(c => c[0] === 'noun'), bands = IX.bands; let b = 0;
   for (const r of rows) {
-    if (!Array.isArray(r) || typeof r[2] !== 'string' || typeof r[3] !== 'string') continue;
+    if (!Array.isArray(r) || typeof r[2] !== 'string' || typeof r[3] !== 'string' || !Number.isFinite(r[1])) continue;
+    if (r[7] != null && typeof r[7] !== 'string') r[7] = '';
     while (b < bands.length - 1 && r[1] > bands[b][3]) b++;
     const c = { id: 'o:' + r[0], t: 'v', n: OR_N, h: OR_N, k: 0, ru: r[2], en: gloss(r[3]), pos: pos[r[4]] || 'o', key: norm(r[2]), alt: r[3], o: r, b, ch: i };
     if (r[4] === noun && (r[6] === 'm' || r[6] === 'f' || r[6] === 'n')) c.g = r[6];
@@ -70,23 +71,32 @@ export function orCount() {
 }
 // The files the chosen bands live in, and with them the files that hold words already started (they still come up for review).
 function needSel() { if (!orCount()) return []; const B = onIn('orBands', 'bands'), out = []; IX.chunks.forEach((c, i) => { if (IX.bands.some((b, k) => B[k] && b[2] <= c[2] && b[3] >= c[1])) out.push(i); }); return out; }
-function needed() { const out = new Set(needSel()); if (S.revAll && S.srs) for (const i of used()) if (IX.chunks[i]) out.add(i); return [...out].sort((a, b) => a - b); }
+function needed() { const out = new Set(needSel()); if (S.orRev && S.srs) for (const i of used()) if (IX.chunks[i]) out.add(i); return [...out].sort((a, b) => a - b); }
 // Load what is needed, most common words first. The screen is redrawn when the first file arrives and when the last one has.
 let LAST = Promise.resolve();
 const ensure = () => LAST = load();
 export const orSettled = () => LAST;      // resolves when the loading in progress has ended (for tests and timing)
 async function load() {
-  if (!IX) return; const my = ++RUN, todo = needed().filter(i => !CH[i]); if (!todo.length) return paint();
+  if (!IX) return; const my = ++RUN, todo = needed().filter(i => !CH[i]); if (!todo.length) { paint(); return find(); }
   BUSY++; let first = true;
   try { for (const i of todo) { if (my !== RUN) break; const ok = await loadChunk(i); if (ok && first && my === RUN) { first = false; paint(true); } } }
   finally { BUSY--; }
-  if (my === RUN) paint();
+  if (my === RUN) { paint(); await find(); }
 }
-// Bring what is on screen up to date after words have arrived.
+// Started words whose file was never noted (progress that came by sync, or from a session the phone ended) are looked for
+// once a run in the files not read yet, so that they still come back for review; their files are noted for next time.
+let FOUND = false;
+async function find() {
+  if (FOUND || !(S.orRev && S.srs) || !Object.keys(ST.cards).some(id => isO(id) && ST.cards[id].s && !ORC[id])) return; FOUND = true;
+  BUSY++; try { for (let i = 0; i < IX.chunks.length; i++) if (!CH[i]) await loadChunk(i); } finally { BUSY--; }
+  noteUsed(); paint();
+}
+// Bring what is on screen up to date after words have arrived: the deck sheet's total in place, and the screen under any
+// sheet as well (a sheet that is sliding shut, or one that does not redraw the screen when it closes, would leave it stale).
 function paint(early) {
   if (!SRC.or) return;
-  const t = $('#orTotal'); if (t && t.isConnected !== false && sheetOpen()) { t.innerHTML = totalLine(); return; }
-  if (SES || sheetOpen()) return;
+  const t = $('#orTotal'); if (t && sheetOpen() && !$('#sheet').classList.contains('out')) t.innerHTML = totalLine();
+  if (SES) return;
   const c = $('#v-cards'), h = $('#v-home'), p = $('#v-stats');
   if (c && !c.hidden) { if (!early) orRows(); } else if ((h && !h.hidden) || (p && !p.hidden && !early)) hooks.refresh();
 }
@@ -126,7 +136,7 @@ function noteUsed() {
 // Today's queue, as srs.js builds it for the course, without walking the whole deck: started words come from the progress
 // records, new words from the front of the deck (most common first, whatever the course's own order is).
 function queue(now, L) {
-  const d = deck(), t0 = dstart(now), learn = [], other = S.revAll && S.srs; let rev = [], nextDue = Infinity, taken = 0;
+  const d = deck(), t0 = dstart(now), learn = [], other = S.orRev && S.srs; let rev = [], nextDue = Infinity, taken = 0;
   for (const id in ST.cards) {
     if (!isO(id)) continue; const c = ORC[id]; if (!c) continue; const s = ST.cards[id], mine = c.dk === GEN;
     if (mine && (s.s || s.su)) taken++;
@@ -200,13 +210,15 @@ export async function orBoot() {
   const need = needed(); if (need.length) await loadChunk(need[0]);      // the first screen waits for the commonest words only
   ensure();
 }
-export const orExport = () => ({ v: 1, used: used() });
+export const orExport = () => { noteUsed(); return { v: 1, used: used() }; };
 export function orImport(j, replace) {
   if (j && Array.isArray(j.used)) S.orUsed = [...new Set([...(replace ? [] : used()), ...j.used.filter(i => Number.isInteger(i) && i >= 0)])].sort((a, b) => a - b);
   resync();
 }
 export function orReset() { if (!Object.keys(ST.cards).some(isO)) S.orUsed = []; resync(); }
 try { window.addEventListener('rc-closed', noteUsed); } catch (e) { }
+// A word scheduled from its card sheet outside the chosen bands must come back after the app is closed: its file is noted then.
+try { const keep = () => { noteUsed(); flush(); }; document.addEventListener('visibilitychange', () => { if (document.hidden) keep(); }); window.addEventListener('pagehide', keep); } catch (e) { }
 
 // ---------------------------------------------------------------- Study screen
 function deckTitle() {
@@ -298,7 +310,7 @@ function deckHtml() {
   <div class="quick"><button class="chip" data-act="orQuick" data-q="1000">Top 1,000</button><button class="chip" data-act="orQuick" data-q="5000">Top 5,000</button><button class="chip" data-act="orQuick" data-q="all">Everything</button></div>
   ${group('orBands', 'bands', 'How common')}${group('orCats', 'cats', 'Kind of word')}${group('orLevels', 'levels', 'Level')}
   <div class="mod">Your course</div><div class="grp"><button class="row${S.orSkip ? ' on' : ''}" data-act="orSkip" role="switch" aria-checked="${!!S.orSkip}"><span>Leave out words that are already in my course<small>A word your lessons or your own cards teach is not asked twice</small></span><i class="sw"></i></button></div>
-  <div class="mod">Review</div><div class="grp">${tog('revAll', 'Keep reviewing words I switch off', 'Words you have started still come up when they are due. New words only come from what is switched on')}</div>
+  <div class="mod">Review</div><div class="grp">${tog('orRev', 'Keep reviewing words I switch off', 'Words you have started still come up when they are due. New words only come from what is switched on')}</div>
   <p class="note">${fmtN(IX.total)} words in order of how often they are used, from OpenRussian.org (CC BY-SA 4.0). New words arrive most common first. “No level” means the word has no CEFR level in that list: most rarer words have none.</p>`;
 }
 function openDeck() { if (!IX) return; sheet(deckHtml(), () => { noteUsed(); save(); ensure(); hooks.refresh(); }); ensure(); }

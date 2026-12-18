@@ -1,0 +1,411 @@
+// Thematic Unit 8 (Culture), grammar: government of the unit's verbs and nouns, surnames in the cases,
+// aspect, conjugation, participles and a verbal adverb, adjective agreement, the prepositional, genitive plural
+
+# gov108 | Praying, believing, admiring | Молиться за + accusative, вера в + accusative, в рамках + genitive, с восхищением, обрести + accusative
+
+R: Мы молились за наших солдат.
+r: Мы [молились|помолились] за [наших|своих] солдат
+E: We prayed for our soldiers.
+e: We [prayed|were praying|said a prayer|said prayers] for our soldiers
+D: 1
+W: 18
+
+R: Вера в победу помогала солдатам.
+r: Вера в победу [помогала|помогла] солдатам
+r: Солдатам [помогала|помогла] вера в победу
+E: Faith in victory helped the soldiers.
+e: [Faith|Belief] in [victory|the victory] [helped|was helping|used to help] [the|] soldiers
+e: The soldiers were helped by [faith|belief] in [victory|the victory]
+D: 1
+W: 3
+
+R: Курсанты с восхищением слушали священника.
+r: Курсанты [с восхищением слушали священника|слушали священника с восхищением]
+E: The cadets listened to the priest with admiration.
+e: The cadets [listened|were listening] [to the priest with admiration|with admiration to the priest|to the priest admiringly|admiringly to the priest]
+D: 2
+W: 6 28
+
+R: В рамках гастролей труппа покажет три спектакля.
+r: {в рамках [гастролей|своих гастролей] ; труппа [покажет|будет показывать] [три|3] спектакля}
+r: Труппа в рамках [гастролей|своих гастролей] [покажет|будет показывать] [три|3] спектакля
+E: As part of the tour, the company will show three plays.
+e: {[as part of|in the framework of|within the framework of] [the|its] tour ; the [company|troupe|theater company] [will|is going to] [show|present|put on|stage|perform] three plays}
+e: {[as part of|in the framework of|within the framework of] [the|its] tour ; the [company|troupe|theater company] [will|is going to] [present|put on|stage|perform] three shows}
+e: {[as part of|in the framework of|within the framework of] [the|its] tour ; the [company|troupe|theater company] [will|is going to] [show|present|put on|stage] three productions}
+D: 2
+W: 0 8 30 34
+
+R: Художник долго искал вдохновение и наконец обрёл его в Монтерее.
+r: Художник долго искал [вдохновение|вдохновения] и [наконец|в конце концов] [обрёл|нашёл] его в Монтерее
+E: The artist searched for inspiration for a long time and finally found it in Monterey.
+e: The [artist|painter] [searched|looked|was searching|was looking] for inspiration for a long time and [finally|at last|eventually] found it in Monterey
+e: For a long time the [artist|painter] [searched|looked|was searching|was looking] for inspiration and [finally|at last|eventually] found it in Monterey
+e: The [artist|painter] spent a long time [searching|looking] for inspiration and [finally|at last|eventually] found it in Monterey
+D: 3
+W: 2 20 39
+
+# names108 | Surnames decline | A surname takes the case of its place in the sentence: пейзажи Левитана, иконы Рублёва, Анне Смирновой, с режиссёром Ивановым
+
+R: Я люблю пейзажи Левитана.
+E: I love Levitan's landscapes.
+e: I [love|like] [Levitan's landscapes|Levitan's landscape paintings|the landscapes of Levitan|the landscapes by Levitan|landscapes by Levitan|Levitan landscapes]
+D: 1
+W: 21
+
+R: Анна читала все произведения Толстого.
+r: Анна [читала|прочитала|прочла] все произведения Толстого
+E: Anna has read all of Tolstoy's works.
+e: Anna [has read|read] [all of Tolstoy's works|all Tolstoy's works|all the works of Tolstoy|all of the works of Tolstoy|all of Tolstoi's works|all Tolstoi's works|all the works of Tolstoi|all of the works of Tolstoi]
+D: 1
+W: 25
+
+R: В храме есть иконы Рублёва.
+r: В [храме|церкви] есть иконы Рублёва
+E: There are icons by Rublev in the church.
+e: {there are [some|] icons by [Rublev|Rublyov|Rublyev] ; in the [church|temple]}
+e: {there are [some|] [Rublev|Rublyov|Rublyev] icons ; in the [church|temple]}
+e: The [church|temple] has [[some|] icons by [Rublev|Rublyov|Rublyev]|[some|] [Rublev|Rublyov|Rublyev] icons]
+D: 2
+W: 15 35
+
+R: Мы с Анной ходили на выставку Репина.
+r: [Мы с Анной|Анна и я] [ходили|сходили|пошли] на выставку Репина
+r: [Мы с Анной|Анна и я] были на выставке Репина
+E: Anna and I went to the Repin exhibition.
+e: Anna and I went to [the|a] Repin exhibition
+e: Anna and I went to [the|an] exhibition of Repin's [paintings|works|pictures]
+D: 2
+W: 7
+
+R: Зрители подарили цветы Анне Смирновой.
+r: Зрители [подарили|дарили] [цветы Анне Смирновой|Анне Смирновой цветы]
+E: The audience gave flowers to Anna Smirnova.
+e: The [audience|spectators|viewers] gave [flowers to Anna Smirnova|Anna Smirnova flowers]
+e: The [audience|spectators|viewers] presented Anna Smirnova with flowers
+D: 2
+W: 13
+
+R: Мы долго разговаривали с режиссёром Ивановым о творчестве Пушкина.
+r: Мы долго [разговаривали|говорили] с режиссёром Ивановым [о творчестве Пушкина|про творчество Пушкина]
+r: Мы долго [разговаривали|говорили] [о творчестве Пушкина|про творчество Пушкина] с режиссёром Ивановым
+E: We talked for a long time with director Ivanov about Pushkin's work.
+e: We [talked|spoke] for a long time [with|to] [director Ivanov|the director Ivanov] about [Pushkin's work|Pushkin's works|Pushkin's creative work|the work of Pushkin|the works of Pushkin|Pushkin's writing|Pushkin's writings]
+e: We [talked|spoke] [with|to] [director Ivanov|the director Ivanov] for a long time about [Pushkin's work|Pushkin's works|Pushkin's creative work|the work of Pushkin|the works of Pushkin|Pushkin's writing|Pushkin's writings]
+e: We [talked|spoke] [with|to] [director Ivanov|the director Ivanov] about [Pushkin's work|Pushkin's works|Pushkin's creative work|the work of Pushkin|the works of Pushkin|Pushkin's writing|Pushkin's writings] for a long time
+e: We had a long [talk|conversation] with [director Ivanov|the director Ivanov] about [Pushkin's work|Pushkin's works|Pushkin's creative work|the work of Pushkin|the works of Pushkin|Pushkin's writing|Pushkin's writings]
+D: 3
+W: 26 33
+
+# asp108 | Depicted once, or kept depicting | Perfective for one finished act or its result (снял, обрёл, подарил); imperfective for a process, a habit or a long stretch of time (молилась целый час, изображал всю жизнь)
+
+R: Она молилась целый час.
+r: [Она молилась целый час|Она целый час молилась|Целый час она молилась]
+E: She prayed for a whole hour.
+e: She [prayed|was praying] for [a whole|an entire|a full] hour
+e: For [a whole|an entire|a full] hour she [prayed|was praying]
+e: She spent [a whole|an entire|a full] hour praying
+D: 1
+W: 18
+
+R: Режиссёр уже снял новый фильм.
+r: Режиссёр уже снял [свой|] новый фильм
+E: The director has already shot a new film.
+e: The director has already [shot|made|filmed] [a|his] new [film|movie]
+e: The director already [shot|made|filmed] [a|his] new [film|movie]
+e: The director has [shot|made|filmed] [a|his] new [film|movie] already
+D: 1
+W: 26 29
+
+R: Он обрёл веру и принял православие.
+r: Он [обрёл|нашёл] веру и [принял православие|перешёл в православие]
+E: He found faith and converted to Orthodoxy.
+e: He [found|gained] faith and [converted to|accepted|embraced|adopted] [Orthodoxy|Orthodox Christianity|the Orthodox faith]
+e: He [found|gained] faith and [became Orthodox|became an Orthodox Christian]
+D: 2
+W: 3 20 23
+
+R: Каждое лето труппа ездила на гастроли.
+r: {каждое лето ; труппа [ездила|уезжала|выезжала] на гастроли}
+r: Труппа каждое лето [ездила|уезжала|выезжала] на гастроли
+E: Every summer the company went on tour.
+e: {every summer ; the [company|troupe|theater company] [went|would go|used to go] on tour}
+e: {every summer ; the [company|troupe|theater company] toured}
+D: 2
+W: 8 34
+
+R: Шишкин всю жизнь изображал русский лес.
+r: [Шишкин всю жизнь|Всю жизнь Шишкин] [изображал|писал|рисовал] [русский лес|русские леса]
+r: Шишкин [изображал|писал|рисовал] [русский лес|русские леса] всю жизнь
+E: Shishkin depicted the Russian forest all his life.
+e: {[all his life|his whole life|throughout his life|his entire life] ; Shishkin [depicted|painted|portrayed] [the Russian forest|Russian forests]}
+e: Shishkin spent [all his life|his whole life|his entire life] [depicting|painting|portraying] [the Russian forest|Russian forests]
+D: 2
+W: 14
+
+R: Художник три года изображал этот храм, а потом подарил картину городу.
+r: [Художник три года|Три года художник] [изображал|писал|рисовал] [этот храм|эту церковь] [а|и] потом подарил [картину городу|городу картину|свою картину городу|городу свою картину]
+r: Художник [изображал|писал|рисовал] [этот храм|эту церковь] три года [а|и] потом подарил [картину городу|городу картину|свою картину городу|городу свою картину]
+E: The artist spent three years painting this church and then gave the painting to the town.
+e: The [artist|painter] spent three years [painting|depicting] this [church|temple] and [then|later|afterwards] [[gave|donated] the [painting|picture] to the [town|city]|gave the [town|city] the [painting|picture]]
+e: The [artist|painter] [painted|depicted|was painting] this [church|temple] for three years and [then|later|afterwards] [[gave|donated] the [painting|picture] to the [town|city]|gave the [town|city] the [painting|picture]]
+e: For three years the [artist|painter] [painted|depicted|was painting] this [church|temple] and [then|later|afterwards] [[gave|donated] the [painting|picture] to the [town|city]|gave the [town|city] the [painting|picture]]
+D: 3
+W: 14 35 39
+
+# conj108 | Молюсь, изображу, обрету, сниму | Forms of the lesson's verbs: помолись!, молимся; изобразишь; обретёшь; снимешь
+
+R: Помолись за меня!
+r: [Помолись|Помолитесь|Молись|Молитесь] за меня
+E: Pray for me!
+e: [Pray|Say a prayer] for me
+D: 1
+W: 18
+
+R: Ты снимешь меня на сцене?
+r: [Ты снимешь|Вы снимете|Ты будешь снимать|Вы будете снимать] меня на сцене
+r: [Ты меня снимешь|Вы меня снимете|Снимешь меня|Снимете меня] на сцене
+E: Will you film me on stage?
+e: Will you [film|photograph|take a picture of|take a photo of|take pictures of|take photos of] me on [the|] stage
+e: Are you going to [film|photograph|take a picture of|take a photo of|take pictures of|take photos of] me on [the|] stage
+D: 1
+W: 29 31
+
+R: Как ты изобразишь душу на картине?
+r: Как [ты изобразишь|вы изобразите] [душу на картине|на картине душу]
+E: How will you depict a soul in a painting?
+e: How [will you|are you going to] [depict|portray|show|paint] [a|the] soul in [a|the|your] [painting|picture]
+D: 2
+W: 10 14
+
+R: Я верю, что ты обретёшь счастье.
+r: Я верю что [ты обретёшь|вы обретёте|ты найдёшь|вы найдёте] счастье
+E: I believe you will find happiness.
+e: I believe [that|] you will find happiness
+D: 2
+W: 20
+
+R: Мы молимся за тех, кто сейчас на войне.
+r: Мы молимся за тех кто сейчас [на войне|воюет]
+r: Мы молимся за людей которые сейчас [на войне|воюют]
+E: We pray for those who are at war now.
+e: We [pray|are praying] for [those|the people|people] who are [at war|in the war|at the front|fighting in the war] [now|right now]
+e: We [pray|are praying] for [those|the people|people] who are now [at war|in the war|at the front|fighting in the war]
+D: 3
+W: 18
+
+# part108 | Painted, staged, filmed | Passive participles, short as the predicate (фильм снят, изображена) and long beside the noun (изобразивший, стоящим); a verbal adverb (посмотрев)
+
+R: Этот фильм снят в Монтерее.
+r: Этот фильм [снят|был снят|снимали|сняли] в Монтерее
+E: This film was shot in Monterey.
+e: This [film|movie] was [shot|filmed|made] in Monterey
+e: They [shot|filmed|made] this [film|movie] in Monterey
+D: 1
+W: 29
+
+R: На иконе изображена мать с ребёнком.
+r: На иконе изображена [мать|мама] с ребёнком
+r: Икона изображает [мать|маму] с ребёнком
+E: The icon shows a mother with a child.
+e: The icon [shows|depicts|portrays] a mother [with a child|and child|and a child|with her child|and her child]
+e: A mother [with a child|and child|and a child|with her child] [is depicted|is shown|is portrayed] [on|in] the icon
+e: [On|In] the icon [there is|is depicted|is shown] a mother [with a child|and child|and a child|with her child]
+D: 2
+W: 14 15
+
+R: Этот шедевр был создан сто лет назад.
+r: Этот шедевр [был создан|создан|был написан|написан] [сто|100] лет назад
+r: Этот шедевр [создали|написали] [сто|100] лет назад
+E: This masterpiece was created a hundred years ago.
+e: This masterpiece was [created|made|painted|written] [a hundred|one hundred] years ago
+D: 2
+W: 40
+
+R: Художник, изобразивший этот храм, жил в нашем городе.
+r: Художник [изобразивший|написавший|который изобразил|который написал] [этот храм|эту церковь] жил в нашем городе
+E: The artist who painted this church lived in our town.
+e: The [artist|painter] [who|that] [painted|depicted|portrayed] this [church|temple] [lived|used to live] in our [town|city]
+D: 3
+W: 14 35 39
+
+R: Священник подошёл к верующим, стоящим у иконы.
+r: Священник подошёл к верующим [стоящим|стоявшим|которые стояли] [у иконы|около иконы|возле иконы|рядом с иконой|перед иконой]
+E: The priest went up to the believers standing by the icon.
+e: The priest [went up to|walked up to|came up to|approached] the [believers|worshippers|worshipers|faithful] [standing|who were standing|that were standing] [by|near|next to|at|in front of] the icon
+D: 3
+W: 4 15 28
+
+R: Посмотрев спектакль, мы долго говорили о его сюжете.
+r: [Посмотрев спектакль|После спектакля|Когда мы посмотрели спектакль] мы долго [говорили|разговаривали] о [его|] сюжете
+E: After seeing the play, we talked about its plot for a long time.
+e: [After [seeing|watching] the [play|show|performance]|Having [seen|watched] the [play|show|performance]|After the [play|show|performance]] we [talked|spoke] [about [its|the] plot for a long time|for a long time about [its|the] plot]
+e: [After [seeing|watching] the [play|show|performance]|Having [seen|watched] the [play|show|performance]|After the [play|show|performance]] we had a long [talk|conversation|discussion] about [its|the] plot
+e: [After [seeing|watching] the [play|show|performance]|Having [seen|watched] the [play|show|performance]|After the [play|show|performance]] we spent a long time [talking about [its|the] plot|discussing [its|the] plot]
+e: We [talked|spoke] [about the plot for a long time|for a long time about the plot] after [seeing|watching] the [play|show|performance]
+D: 3
+W: 30 32
+
+# adj108 | Вечный, духовный, истинный | The lesson's adjectives agree with their noun in gender, number and case; a short form as the predicate (искусство вечно)
+
+R: Истинное искусство вечно.
+r: [Истинное|Настоящее] искусство [вечно|вечное]
+E: True art is eternal.
+e: [True|Real|Genuine] art is [eternal|everlasting]
+D: 1
+W: 5 16 17
+
+R: США — тоже светское государство.
+r: США [тоже|также] светское государство
+r: США [тоже|также] является светским государством
+E: The US is also a secular state.
+e: The [US|USA|United States|United States of America] is also a secular [state|country]
+e: The [US|USA|United States|United States of America] is a secular [state|country] [too|as well]
+D: 1
+W: 27
+
+R: Режиссёр снял свой первый художественный фильм в двадцать лет.
+r: {в [двадцать|20] лет ; режиссёр снял [свой|] первый художественный фильм}
+r: [Свой первый|Первый] художественный фильм режиссёр снял в [двадцать|20] лет
+r: Режиссёр снял [свой|] первый художественный фильм когда ему было [двадцать|20] лет
+E: The director shot his first feature film at twenty.
+e: {[at twenty|at the age of twenty|at age twenty|when he was twenty] ; the director [shot|made] his first feature [film|movie]}
+D: 2
+W: 26 29 38
+
+R: Священник говорил с курсантами о духовной жизни.
+r: Священник [говорил|разговаривал|поговорил] с курсантами [о духовной жизни|про духовную жизнь]
+r: Священник [говорил|разговаривал|поговорил] [о духовной жизни|про духовную жизнь] с курсантами
+E: The priest talked with the cadets about spiritual life.
+e: The priest [talked|spoke|was talking|was speaking] [with|to] the cadets about [the|] spiritual life
+e: The priest [talked|spoke] about [the|] spiritual life [with|to] the cadets
+e: The priest had a talk with the cadets about [the|] spiritual life
+D: 2
+W: 9 28
+
+R: Вечером в казарме мы пели душевные песни.
+r: {вечером ; в казарме ; мы [пели|спели] душевные песни}
+r: Вечером мы [пели|спели] в казарме душевные песни
+E: In the evening we sang soulful songs in the barracks.
+e: {in the evening ; in the barracks ; we [sang|were singing] [soulful|heartfelt] songs}
+e: In the evening we [sang|were singing] [soulful|heartfelt] songs in the barracks
+D: 2
+W: 11
+
+R: Родители учили нас вечным нравственным ценностям.
+r: [Родители|Наши родители] [учили|научили] нас вечным нравственным ценностям
+E: Our parents taught us eternal moral values.
+e: Our parents taught us [eternal|everlasting] moral [values|standards]
+D: 2
+W: 5 19
+
+R: В библиотеке нашего института много художественной литературы, в том числе на русском языке.
+r: В библиотеке нашего института [есть|] много художественной литературы в том числе [и|] на русском языке
+E: Our institute's library has a lot of fiction, including some in Russian.
+e: [Our institute's library|The library of our institute|The library at our institute] has [a lot of|lots of|plenty of] fiction including [some|] [fiction|books|] in Russian
+e: There is [a lot of|lots of|plenty of] fiction in [our institute's library|the library of our institute|the library at our institute] including [some|] [fiction|books|] in Russian
+D: 3
+W: 1 36 37
+
+# prep108 | Where and about what: the prepositional | В, на and о with the prepositional: на гастролях, на сцене, на представлении, в постановке, на выставке, о сюжете
+
+R: Моя сестра сейчас на гастролях.
+r: [Моя|] сестра сейчас на гастролях
+r: Сейчас [моя|] сестра на гастролях
+E: My sister is on tour now.
+e: {[now|right now|at the moment] ; my sister is [on tour|touring]}
+e: My sister is now [on tour|touring]
+D: 1
+W: 8
+
+R: Кто это на сцене?
+r: Кто [это|там|] на сцене
+E: Who is that on stage?
+e: Who is [that|this|] on [the|] stage
+D: 1
+W: 31
+
+R: На представлении было много детей.
+r: {на представлении ; было много детей}
+r: Много детей было на представлении
+E: There were a lot of children at the show.
+e: {there were [a lot of|lots of|many] [children|kids] ; at the [show|performance]}
+e: [A lot of|Lots of|Many] [children|kids] were at the [show|performance]
+D: 1
+W: 24
+
+R: Что тебе понравилось в этой постановке?
+r: Что [тебе|вам] [понравилось в этой постановке|в этой постановке понравилось]
+E: What did you like about this production?
+e: What did you like [about|in] this [production|staging|stage production]
+D: 2
+W: 22
+
+R: Анна и Олег познакомились на выставке живописи.
+r: [Анна и Олег|Анна с Олегом] познакомились на выставке [живописи|картин]
+E: Anna and Oleg met at a painting exhibition.
+e: Anna and Oleg [met|got acquainted|became acquainted] at [a painting exhibition|an exhibition of paintings|an art exhibition|the painting exhibition|the exhibition of paintings]
+D: 2
+W: 7 12
+
+R: Мы долго спорили о сюжете фильма, который сняли в нашем городе.
+r: Мы долго спорили [о сюжете|про сюжет] фильма [который сняли|который снимали|который был снят|снятого] в нашем городе
+E: We argued for a long time about the plot of the film that was shot in our town.
+e: We argued for a long time about the plot of the [film|movie] [[that|which] [was shot|was filmed|was made]|[shot|filmed|made]|[that|which|] they [shot|filmed|made]] in our [town|city]
+e: We [had a long argument|spent a long time arguing] about the plot of the [film|movie] [[that|which] [was shot|was filmed|was made]|[shot|filmed|made]|[that|which|] they [shot|filmed|made]] in our [town|city]
+D: 3
+W: 29 32
+
+# gp108 | Many works, many spectators: genitive plural | After сколько, несколько, больше and numbers from five: зрителей, фильмов, спектаклей, священников, выставок, картин
+
+R: Сколько зрителей было вчера?
+r: Сколько [зрителей было вчера|вчера было зрителей|было зрителей вчера|было вчера зрителей]
+E: How many spectators were there yesterday?
+e: How many [spectators|viewers|people in the audience|audience members] were there yesterday
+D: 1
+W: 13
+
+R: Мой дедушка снял двадцать фильмов.
+r: [Мой|] дедушка снял [двадцать|20] фильмов
+E: My grandfather made twenty films.
+e: My [grandfather|grandpa] [made|shot|directed|has made|has shot|has directed] twenty [films|movies]
+D: 1
+W: 29
+
+R: За неделю мы посмотрели пять спектаклей.
+r: {за [одну|] неделю ; мы посмотрели [пять|5] спектаклей}
+r: Мы за [одну|] неделю посмотрели [пять|5] спектаклей
+E: In one week we saw five plays.
+e: {[in|within] [one|a] week ; we [saw|watched] five [plays|shows|performances]}
+D: 2
+W: 30
+
+R: В этом храме служат несколько священников.
+r: В [этом храме|этой церкви] [служат|служит] несколько священников
+r: Несколько священников [служат|служит] в [этом храме|этой церкви]
+E: Several priests serve in this church.
+e: Several priests serve [in|at] this [church|temple]
+e: In this [church|temple] several priests serve
+e: There are several priests [serving|] [in|at] this [church|temple]
+e: This [church|temple] has several priests
+D: 2
+W: 28 35
+
+R: Курсанты посетили несколько выставок современных художников.
+r: Курсанты [посетили|посещали] несколько выставок современных художников
+r: Курсанты [ходили|сходили] на несколько выставок современных художников
+r: Курсанты побывали на нескольких выставках современных художников
+E: The cadets visited several exhibitions of contemporary artists.
+e: The cadets [visited|went to|attended] several exhibitions [of|by] [contemporary|modern] artists
+e: The cadets [visited|went to|attended] several exhibitions of works by [contemporary|modern] artists
+e: The cadets [visited|went to|attended] several [contemporary|modern] art exhibitions
+D: 2
+W: 7 39
+
+R: На выставке было больше ста картин, в том числе десять пейзажей Левитана.
+r: На выставке было [больше|более] [ста|100] картин в том числе [и|] [десять|10] пейзажей Левитана
+E: There were more than a hundred paintings at the exhibition, including ten landscapes by Levitan.
+e: {there were [more than|over] [a hundred|one hundred] [paintings|pictures] ; at the exhibition} including [ten landscapes by Levitan|ten Levitan landscapes|ten of Levitan's landscapes|ten landscape paintings by Levitan|ten of Levitan's landscape paintings]
+e: The exhibition had [more than|over] [a hundred|one hundred] [paintings|pictures] including [ten landscapes by Levitan|ten Levitan landscapes|ten of Levitan's landscapes|ten landscape paintings by Levitan|ten of Levitan's landscape paintings]
+D: 3
+W: 1 7 21

@@ -1,0 +1,403 @@
+// Lesson 35, grammar: past passive participles (short and long forms, the doer in the instrumental), number + adjective + noun, numbers in other cases, считаться / советовать / ждать
+
+# short | Short passive participle: отменён, отменена, отменены | The short form is the predicate and agrees with its subject; был and будет give the past and the future
+
+R: Рейс отменён.
+r: Рейс [отменили|был отменён]
+E: The flight has been canceled.
+e: The flight [has been|is|was] canceled
+D: 1
+W: 59 39
+
+R: Все билеты проданы.
+r: [Все билеты|Билеты все] [проданы|были проданы|продали|распроданы|были распроданы]
+r: [Проданы|Распроданы] все билеты
+E: All the tickets have been sold.
+e: All [the|of the|] tickets [have been|are|were] sold [out|]
+e: The tickets [have all been|are all|were all] sold [out|]
+D: 1
+
+R: Номер уже забронирован?
+r: Номер уже [забронирован|заказан|зарезервирован|забронировали|заказали]
+E: Has the room already been booked?
+e: Has the [hotel room|room] already been [booked|reserved]
+e: Has the [hotel room|room] been [booked|reserved] [already|yet]
+e: Is the [hotel room|room] already [booked|reserved]
+e: Is the [hotel room|room] [booked|reserved] [already|yet]
+D: 1
+W: 31 6
+
+R: Все чемоданы собраны?
+r: [Все чемоданы|Чемоданы все|Все ли чемоданы] [собраны|уложены|упакованы]
+E: Are all the suitcases packed?
+e: Are all [the|of the|] suitcases packed
+e: Have all [the|of the|] suitcases been packed
+e: Are the suitcases all packed
+e: Have the suitcases all been packed
+D: 1
+W: 72
+
+R: Чемодан уже сдан в багаж.
+r: Чемодан уже [сдан|сдали] [в багаж|]
+E: The suitcase has already been checked in.
+e: The suitcase [has already been|is already|was already] checked [in|as baggage|as luggage|]
+e: The suitcase has been checked [in|as baggage|as luggage|] already
+D: 1
+W: 72 2
+
+R: Задача выполнена, мы возвращаемся.
+r: [Задача выполнена|Задание выполнено|Миссия выполнена|Задачу выполнили|Задание выполнили] [и мы|мы|] возвращаемся [обратно|назад|]
+r: Мы выполнили [задачу|задание] и возвращаемся [обратно|назад|]
+E: The mission is accomplished; we are coming back.
+e: The [mission|task] [is|has been|was] [accomplished|completed|carried out|done] [and|] we are [coming back|returning|going back|heading back]
+e: Mission accomplished [and|] we are [coming back|returning|going back|heading back]
+D: 1
+W: 7
+
+R: На острове открыт новый курорт.
+r: На острове [открыт|был открыт|открылся|открыли] новый курорт
+E: A new resort has opened on the island.
+e: {on the island ; a new resort [has opened|has been opened|opened|was opened|is open]}
+D: 1
+W: 37 24
+
+R: Посадка на рейс в Москву закончена.
+r: Посадка на [рейс в Москву|рейс до Москвы|московский рейс] [закончена|закончилась|окончена|окончилась|завершена|завершилась]
+E: Boarding for the flight to Moscow has ended.
+e: Boarding [for|on] [the flight to Moscow|the Moscow flight] [has ended|is over|is complete|is completed|has been completed|has finished|is finished|is closed|has closed|ended|finished|closed|was completed]
+D: 2
+W: 51 59
+
+R: Всё решено: летом мы едем за рубеж.
+r: Всё решено летом мы [едем|поедем] [за рубеж|за границу]
+r: Всё решено [мы|] {летом ; [едем|поедем] [за рубеж|за границу]}
+r: Всё решено [мы|] [едем|поедем] летом [за рубеж|за границу]
+E: It's all decided: we're going abroad in the summer.
+e: [It is all|Everything is|Everything has been|It has all been|It is|It has been] [decided|settled] {[in the summer|this summer|in summer] ; we [are going|will go|are traveling|will travel|are going to go] [abroad|overseas]}
+D: 2
+W: 18
+
+R: Ваш багаж будет отправлен следующим рейсом.
+r: [Ваш|Твой] багаж [будет отправлен|отправят] [следующим рейсом|на следующем рейсе]
+E: Your luggage will be sent on the next flight.
+e: Your [luggage|baggage] [will be|is going to be] [sent|shipped|forwarded|put] on the next flight
+e: Your [luggage|baggage] [will be|is going to be] [sent|shipped|forwarded] [by|with] the next flight
+D: 2
+W: 0 59
+
+R: Этот железнодорожный вокзал был построен двести лет назад.
+r: Этот [железнодорожный|] вокзал [был построен|построен|построили] [двести|200] лет [назад|тому назад]
+r: [Двести|200] лет [назад|тому назад] [был построен этот [железнодорожный|] вокзал|построили этот [железнодорожный|] вокзал]
+r: [Эта железнодорожная станция была построена|Эта железнодорожная станция построена|Эту железнодорожную станцию построили] [двести|200] лет [назад|тому назад]
+E: This railroad station was built two hundred years ago.
+e: {200 years ago ; this [railroad station|railway station|train station|station] was built}
+D: 2
+W: 15
+
+R: Вчера все рейсы на остров были отменены из-за урагана.
+r: [Вчера все рейсы на остров|Все рейсы на остров вчера] [были отменены|отменили] из-за урагана
+r: Все рейсы на остров [были отменены вчера|отменили вчера|были вчера отменены] из-за урагана
+r: [Вчера из-за урагана|Из-за урагана вчера] [все рейсы на остров [были отменены|отменили]|[были отменены|отменили] все рейсы на остров]
+r: Вчера [были отменены|отменили] все рейсы на остров из-за урагана
+E: Yesterday all flights to the island were canceled because of a hurricane.
+e: {yesterday ; all [the|of the|] flights to the island were canceled [because of|due to] [a|the] hurricane}
+e: {yesterday ; [because of|due to] [a|the] hurricane all [the|of the|] flights to the island were canceled}
+e: All [the|of the|] flights to the island were canceled yesterday [because of|due to] [a|the] hurricane
+D: 3
+W: 59 37 39
+
+# short.long | Short or long | The short form is the predicate (рейс отменён); the long form stands beside a noun like an adjective (отменённый рейс)
+
+R: Он нашёл потерянный чемодан.
+r: Он нашёл [свой|] потерянный чемодан
+E: He found the lost suitcase.
+e: He found [the|his|a] lost suitcase
+D: 1
+W: 72
+
+R: Официант принёс заказанные блюда.
+r: Официант принёс [заказанные блюда|заказанные нами блюда|блюда заказанные нами|блюда которые мы заказали|блюда которые мы заказывали]
+E: The waiter brought the dishes we had ordered.
+e: The [waiter|server] [brought|brought out|brought over] the [dishes|food] [that|which|] [we|I|you|they|he|she] [had ordered|ordered]
+e: The [waiter|server] [brought|brought out|brought over] the ordered dishes
+D: 1
+W: 41 4
+
+R: В забронированном номере не было горячей воды.
+r: В [забронированном номере|забронированном нами номере|заказанном номере|заказанном нами номере|номере который мы забронировали|номере который мы заказали|номере который мы бронировали] [не было горячей воды|горячей воды не было]
+E: There was no hot water in the room we had booked.
+e: There [was no|was not any] hot water in the [room|hotel room] [that|which|] [we|I|you|they|he|she] [had booked|booked|had reserved|reserved]
+e: There [was no|was not any] hot water in the [booked|reserved] room
+e: The [room|hotel room] [that|which|] [we|I|you|they|he|she] [had booked|booked|had reserved|reserved] [had no|did not have any|did not have] hot water
+D: 2
+W: 6 31
+
+R: Потерянный чемодан нашли только через неделю.
+r: Потерянный чемодан [нашли|был найден] [только|лишь] через неделю
+r: [Только|Лишь] через неделю [нашли потерянный чемодан|потерянный чемодан нашли|был найден потерянный чемодан]
+E: The lost suitcase was found only a week later.
+e: The lost suitcase was [found only|only found] [a week later|after a week|after one week]
+e: The lost suitcase was not found until [a week later|after a week]
+e: They found the lost suitcase only [a week later|after a week]
+e: They only found the lost suitcase [a week later|after a week]
+D: 2
+W: 72
+
+R: Все пассажиры отменённого рейса остановились в одном отеле.
+r: Все пассажиры [отменённого рейса|с отменённого рейса|рейса который отменили|рейса который был отменён] остановились [в одном отеле|в одной гостинице|в одном и том же отеле|в одной и той же гостинице]
+E: All the passengers from the canceled flight stayed at one hotel.
+e: All [the|of the|] passengers [of|from|on] the canceled flight stayed [at|in] [one|the same|a single] hotel
+D: 3
+W: 42 39 59 36 38
+
+R: На столе стояли блюда, приготовленные хозяйкой.
+r: На столе [стояли|были] [блюда приготовленные хозяйкой|приготовленные хозяйкой блюда|блюда которые приготовила хозяйка|блюда которые хозяйка приготовила]
+r: [Блюда приготовленные хозяйкой|Приготовленные хозяйкой блюда] стояли на столе
+E: On the table were dishes prepared by the hostess.
+e: On the table [were|stood] [the|] dishes [prepared|made|cooked] by the hostess
+e: There were dishes [prepared|made|cooked] by the hostess on the table
+e: [The|] dishes [prepared|made|cooked] by the hostess [were|stood] on the table
+e: On the table [were|stood] [the|] dishes [that|which|] the hostess had [prepared|made|cooked]
+e: There were dishes on the table [that|which|] the hostess had [prepared|made|cooked]
+D: 3
+W: 4
+
+# agent | By whom: instrumental | In a passive sentence the doer stands in the instrumental: забронирован туроператором, приготовлены бабушкой
+
+R: Номер забронирован туроператором.
+r: Номер [забронирован|был забронирован|заказан|был заказан] туроператором
+r: [Номер забронировал туроператор|Туроператор забронировал номер|Номер заказал туроператор|Туроператор заказал номер]
+E: The room was booked by the tour operator.
+e: The [hotel room|room] [was|has been|is] [booked|reserved] by the [tour operator|tour company|travel service provider]
+e: The [tour operator|tour company|travel service provider] [booked|reserved|has booked|has reserved] the [hotel room|room]
+D: 1
+W: 31 6 69
+
+R: Эта жареная курица приготовлена моей бабушкой.
+r: Эта жареная курица [приготовлена|была приготовлена] [моей|] бабушкой
+r: Эту жареную курицу [приготовила|готовила] [моя|] бабушка
+r: [Моя|] бабушка приготовила эту жареную курицу
+E: This fried chicken was made by my grandmother.
+e: This fried chicken [was|has been] [made|cooked|prepared] by my [grandmother|grandma]
+e: My [grandmother|grandma] [made|cooked|prepared] this fried chicken
+D: 2
+W: 13 23
+
+R: Этот отель построен американской фирмой.
+r: Этот отель [построен|был построен] американской [фирмой|компанией]
+r: Эта гостиница [построена|была построена] американской [фирмой|компанией]
+r: [Этот отель построила американская [фирма|компания]|Американская [фирма|компания] построила этот отель]
+E: This hotel was built by an American company.
+e: This hotel [was|has been] built by an American [company|firm]
+e: An American [company|firm] built this hotel
+D: 2
+W: 38
+
+R: Чемоданы всех пассажиров были проверены таможенниками.
+r: Чемоданы всех пассажиров [были проверены|проверены] таможенниками
+r: [Таможенники проверили чемоданы всех пассажиров|Таможенники проверили чемоданы у всех пассажиров|Чемоданы всех пассажиров проверили таможенники]
+E: The suitcases of all the passengers were checked by customs officials.
+e: The suitcases of all [the|] passengers were [checked|inspected|searched] by [the|] customs [officials|officers|agents]
+e: All [the|] passengers' suitcases were [checked|inspected|searched] by [the|] customs [officials|officers|agents]
+e: [The|] customs [officials|officers|agents] [checked|inspected|searched] [the suitcases of all [the|] passengers|all [the|] passengers' suitcases]
+D: 2
+W: 72 42 66
+
+R: Маршрут нашего путешествия был выбран моими детьми.
+r: Маршрут [нашего путешествия|нашей поездки] [был выбран|выбран] [моими|] детьми
+r: [Маршрут [нашего путешествия|нашей поездки] [выбрали|выбирали] [мои|] дети|[Мои|] дети выбрали маршрут [нашего путешествия|нашей поездки]]
+E: The route of our trip was chosen by my children.
+e: The [route|itinerary] [of|for] our [trip|journey] was [chosen|picked|selected] by my [children|kids]
+e: Our [trip's|journey's] [route|itinerary] was [chosen|picked|selected] by my [children|kids]
+e: My [children|kids] [chose|picked|selected] the [route|itinerary] [of|for] our [trip|journey]
+D: 3
+W: 28 56
+
+# num.adj | Number + adjective + noun | After два, три, четыре and оба / обе the adjective is genitive plural (два больших чемодана); after пять and up both words are genitive plural
+
+R: У меня два больших чемодана.
+r: У меня [есть|] [два|2] больших чемодана
+E: I have two big suitcases.
+e: I [have|have got] two [big|large] suitcases
+D: 1
+W: 72
+
+R: В меню три горячих блюда.
+r: В меню [есть|] [три|3] горячих блюда
+E: There are three hot dishes on the menu.
+e: There are three hot dishes on the menu
+e: On the menu there are three hot dishes
+e: The menu [has|lists|offers|includes] three hot dishes
+D: 1
+W: 29 4
+
+R: На острове пять хороших отелей.
+r: На острове [есть|] [пять|5] хороших [отелей|гостиниц]
+E: There are five good hotels on the island.
+e: There are five good hotels on the island
+e: On the island there are five good hotels
+e: The island has five good hotels
+D: 1
+W: 37 38
+
+R: На борту двадцать два иностранных пассажира.
+r: На борту [есть|находятся|находится|] [двадцать два|22] иностранных пассажира
+E: There are twenty-two foreign passengers on board.
+e: There are 22 foreign passengers [on board|aboard]
+e: [On board|Aboard] there are 22 foreign passengers
+D: 2
+W: 5 42
+
+R: Оба моих старших брата живут за рубежом.
+r: Оба [моих|] старших брата живут [за рубежом|за границей]
+r: Мои старшие братья оба живут [за рубежом|за границей]
+E: Both of my older brothers live abroad.
+e: Both [of my|my] [older|elder|big] brothers live [abroad|overseas]
+e: My [older|elder|big] brothers both live [abroad|overseas]
+D: 2
+W: 19
+
+R: Мы забронировали два больших номера и один маленький.
+r: Мы [забронировали|заказали] [два|2] больших номера и [один|1] маленький [номер|]
+r: Мы [забронировали|заказали] [два|2] больших и [один|1] маленький номер
+E: We booked two big rooms and one small one.
+e: We [booked|reserved|have booked|have reserved] two [big|large] [rooms|hotel rooms] and [one small|a small] [one|room|hotel room]
+D: 2
+W: 6 31
+
+R: Обе мои младшие сестры предпочитают русскую кухню.
+r: Обе [мои младшие|моих младших|младшие|младших] сестры предпочитают русскую кухню
+r: Мои младшие сестры обе предпочитают русскую кухню
+E: Both of my younger sisters prefer Russian cuisine.
+e: Both [of my|my] [younger|little] sisters prefer Russian [cuisine|food|cooking]
+e: My [younger|little] sisters both prefer Russian [cuisine|food|cooking]
+D: 2
+W: 52 25
+
+# num.case | Numbers in other cases | Numbers decline: двух, двум, двумя; трёх, тремя; пяти, пятью; обоих, обеим. A declined number puts its noun in the same case
+
+R: Я вернусь к семи часам.
+r: [Я|] вернусь к [семи|7] [часам|]
+r: К [семи|7] [часам|] я вернусь
+E: I will be back by seven o'clock.
+e: I will be back by 7 [o'clock|]
+e: I will [return|come back|get back] by 7 [o'clock|]
+D: 1
+W: 7
+
+R: Мы ждали автобус больше двух часов.
+r: Мы ждали [автобус|автобуса] [больше|более] [двух|2] часов
+r: Мы [больше|более] [двух|2] часов ждали [автобус|автобуса]
+r: Автобус мы ждали [больше|более] [двух|2] часов
+E: We waited for the bus for more than two hours.
+e: We waited for [the|a] bus [for more than|more than|for over|over] two hours
+e: We waited [for more than|more than|for over|over] two hours for [the|a] bus
+D: 2
+W: 14
+
+R: Анна путешествует по России с двумя подругами.
+r: Анна {[путешествует|ездит] по России ; с [двумя|2] [подругами|друзьями]}
+r: Анна путешествует с [двумя|2] [подругами|друзьями] по России
+E: Anna is traveling around Russia with two friends.
+e: Anna [is traveling|travels] [around|across|through|in] Russia with two [friends|girlfriends|female friends]
+e: Anna [is traveling|travels] with two [friends|girlfriends|female friends] [around|across|through|in] Russia
+D: 2
+W: 55
+
+R: За месяц мы побывали в пяти странах.
+r: {за [один|] месяц ; мы [побывали|были] в [пяти|5] странах}
+r: Мы за [один|] месяц [побывали|были] в [пяти|5] странах
+r: {за [один|] месяц ; мы посетили [пять|5] стран}
+r: Мы за [один|] месяц посетили [пять|5] стран
+E: In a month we visited five countries.
+e: {[in|within] [a|one] month ; we [visited|have visited|went to|traveled to|have been to|were in] five countries}
+D: 2
+
+R: Я помогла двум иностранным туристам найти отель.
+r: [Я помогла|Я помог] [двум|2] иностранным туристам найти [отель|гостиницу|свой отель|свою гостиницу|их отель|их гостиницу]
+E: I helped two foreign tourists find their hotel.
+e: I helped two foreign tourists [find|to find] [a|the|their] hotel
+D: 2
+W: 68 38
+
+R: В обоих отелях не было свободных номеров.
+r: [В обоих отелях|В обеих гостиницах] [не было свободных номеров|свободных номеров не было]
+r: Свободных номеров не было [в обоих отелях|в обеих гостиницах]
+r: [Ни в одном из двух отелей|Ни в одной из двух гостиниц] не было свободных номеров
+E: There were no vacant rooms in either hotel.
+e: There [were no|were not any] [vacant|free|available|empty] rooms [in|at] either [hotel|of the hotels|of the two hotels]
+e: [Neither hotel|Neither of the hotels|Neither of the two hotels] had [any|] [vacant|free|available|empty] rooms
+e: [Both hotels|Both of the hotels] had no [vacant|free|available|empty] rooms
+D: 2
+W: 38 31
+
+R: Я позвонил обеим сёстрам и рассказал им о путешествии.
+r: [Я позвонил обеим [своим|моим|] сёстрам и рассказал|Я позвонила обеим [своим|моим|] сёстрам и рассказала] [им|] [о путешествии|о поездке|про путешествие|про поездку]
+E: I called both my sisters and told them about the trip.
+e: I [called|phoned] both [of my|my|the|of the|] sisters and told them about [the|my] [trip|journey]
+D: 3
+W: 56
+
+R: Самолёт с двадцатью пятью пассажирами на борту вернулся в аэропорт.
+r: Самолёт с [двадцатью пятью|25] пассажирами на борту вернулся [обратно|] в аэропорт
+r: Самолёт вернулся [обратно|] в аэропорт с [двадцатью пятью|25] пассажирами на борту
+r: Самолёт на борту которого [было|находилось] [двадцать пять|25] пассажиров вернулся [обратно|] в аэропорт
+E: The plane with twenty-five passengers on board returned to the airport.
+e: [The|A] plane with 25 passengers [on board|aboard] [returned|came back|went back|flew back] to the airport
+e: [The|A] plane [returned|came back|went back|flew back] to the airport with 25 passengers [on board|aboard]
+D: 3
+W: 42 5 7
+
+# case35 | Считаться чем, советовать кому, ждать кого | Считаться + instrumental, советовать + dative, ждать + accusative (or genitive) of what you wait for
+
+R: Подожди меня у выхода.
+r: [Подожди|Подождите|Жди|Ждите] меня [у выхода|около выхода|возле выхода|на выходе]
+E: Wait for me at the exit.
+e: Wait for me [at|by|near] the exit
+D: 1
+W: 14
+
+R: Мы ждём официанта уже полчаса.
+r: Мы [ждём официанта [уже|] [полчаса|тридцать минут|30 минут]|[уже|] [полчаса|тридцать минут|30 минут] ждём официанта]
+r: Официанта мы ждём [уже|] [полчаса|тридцать минут|30 минут]
+E: We have been waiting for the waiter for half an hour.
+e: We have been waiting for [the|our] [waiter|server] for [half an hour|a half hour|30 minutes] [already|now|]
+e: We have already been waiting for [the|our] [waiter|server] for [half an hour|a half hour|30 minutes]
+e: We have been waiting [half an hour|a half hour|30 minutes] for [the|our] [waiter|server] [already|now|]
+D: 2
+W: 14 41
+
+R: Официант посоветовал нам попробовать баранину.
+r: [Официант посоветовал нам|Нам официант посоветовал|Официант нам посоветовал] попробовать баранину
+E: The waiter advised us to try the lamb.
+e: The [waiter|server] advised us to try [the|] [lamb|mutton]
+e: The [waiter|server] [recommended|suggested] [that|] we try [the|] [lamb|mutton]
+e: The [waiter|server] recommended the [lamb|mutton] to us
+D: 2
+W: 61 41 54 3
+
+R: Что вы советуете туристам посмотреть в Москве?
+r: Что [вы советуете|вы посоветуете|вы рекомендуете|вы порекомендуете|ты советуешь|ты посоветуешь|ты рекомендуешь|ты порекомендуешь] [туристам посмотреть|посмотреть туристам] в Москве
+E: What do you recommend tourists see in Moscow?
+e: What [do|would] you recommend [that|] tourists see in Moscow
+e: What [do|would] you [advise|recommend] tourists to see in Moscow
+e: What [do|would] you recommend for tourists to see in Moscow
+D: 2
+W: 61 68
+
+R: Русская кухня считается довольно жирной.
+r: Русскую кухню считают довольно жирной
+r: Считается что русская кухня довольно жирная
+E: Russian cuisine is considered rather fatty.
+e: Russian [cuisine|food|cooking] is considered [to be|] [rather|quite|fairly|pretty|somewhat] [fatty|greasy|rich]
+D: 2
+W: 25 64 17
+
+R: Монтерей считается одним из самых красивых городов Калифорнии.
+r: Монтерей [считается|считают] одним из самых красивых городов [Калифорнии|в Калифорнии]
+r: Считается что Монтерей один из самых красивых городов [Калифорнии|в Калифорнии]
+E: Monterey is considered one of the most beautiful cities in California.
+e: Monterey is considered [to be|] one of the [most beautiful|prettiest|loveliest] [cities|towns] in California
+e: Monterey is considered [to be|] one of California's [most beautiful|prettiest|loveliest] [cities|towns]
+D: 3
+W: 64

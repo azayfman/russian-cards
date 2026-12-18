@@ -1,0 +1,380 @@
+# asp.past | Did it, or was doing it | Imperfective for a process or a habit, perfective for one finished action, in the past
+
+R: Ты уже позавтракал?
+r: [Ты уже [позавтракал|позавтракала|завтракал|завтракала]|Вы уже [позавтракали|завтракали]]
+E: Have you had breakfast yet?
+e: Have you [had|eaten] breakfast [yet|already]
+e: Have you already [had|eaten] breakfast
+e: Did you [have|eat] breakfast [yet|already]
+e: Did you already [have|eat] breakfast
+D: 1
+W: 12
+
+R: Что ты делал вчера вечером?
+r: Что [ты делал|ты делала|вы делали] вчера вечером
+r: Что ты вчера вечером [делал|делала]
+r: Что вы вчера вечером делали
+E: What did you do yesterday evening?
+e: What [did you do|were you doing] [yesterday evening|last night]
+D: 1
+W: 7
+
+R: Раньше я всегда вставал в пять часов.
+r: [Раньше я|Я раньше] всегда [вставал|вставала] в [пять|5] (часов)
+E: I always used to get up at five o'clock.
+e: I [always used to|used to always] get up at [five|five o'clock]
+e: [Before|Previously|In the past] I always got up at [five|five o'clock]
+D: 2
+W: 27 3
+
+R: Мама приготовила блины, и мы сразу позавтракали.
+r: [Мама|Мать] приготовила блины и мы [сразу позавтракали|позавтракали сразу]
+E: Mom made crepes, and we had breakfast right away.
+e: [My|] [mom|mother] [made|cooked] [crepes|pancakes|blini] and we [had|ate] breakfast [right away|immediately|at once]
+e: [My|] [mom|mother] [made|cooked] [crepes|pancakes|blini] and we immediately [had|ate] breakfast
+D: 2
+W: 5 12 34
+
+R: Обычно Нина встаёт в семь, а сегодня она встала в пять.
+r: [Обычно Нина|Нина обычно] встаёт в [семь|7] (часов) [а|но] сегодня (она) встала в [пять|5] (часов)
+E: Nina usually gets up at seven, but today she got up at five.
+e: [Nina usually|Usually Nina] gets up at [seven|seven o'clock] [but|and|while] today she got up at [five|five o'clock]
+e: [Nina usually|Usually Nina] gets up at [seven|seven o'clock] [but|and] she got up at [five|five o'clock] today
+D: 2
+W: 3
+
+R: Я весь вечер делал перевод, но не сделал его.
+r: {я делал перевод ; весь вечер} но (так и) не сделал (его)
+r: {я делала перевод ; весь вечер} но (так и) не сделала (его)
+r: Я весь вечер [делал перевод но (так и) не сделал|делала перевод но (так и) не сделала] (его)
+E: I was doing the translation all evening, but I didn't finish it.
+e: { [all evening|the whole evening] ; I [was doing|was working on|worked on] [the|a|my] translation } but (I) did not [finish|complete] it
+e: { [all evening|the whole evening] ; I [was doing|was working on|worked on] [the|a|my] translation } but (I) did not get it done
+D: 3
+W: 7
+
+R: Когда я делал домашнюю работу, брат смотрел новости.
+r: [Когда|Пока] я [делал|делала] [домашнюю работу|уроки] [мой|] брат смотрел новости
+r: [Мой|] брат смотрел новости [когда|пока] я [делал|делала] [домашнюю работу|уроки]
+E: While I was doing my homework, my brother was watching the news.
+e: [When|While] I was doing [my|the|] homework my brother was watching the news
+e: My brother was watching the news [when|while] I was doing [my|the|] homework
+e: While I did [my|the|] homework my brother watched the news
+D: 3
+W: 7 30
+
+# budu | Буду + imperfective infinitive | The imperfective future: буду, будешь, будет... + an imperfective infinitive
+
+R: Я не буду ужинать.
+r: Я [не буду ужинать|ужинать не буду]
+E: I'm not going to have dinner.
+e: I [am not going to|will not] [have|eat] [dinner|supper]
+e: I [will not be|am not] [having|eating] [dinner|supper]
+D: 1
+W: 2 40
+
+R: Кто будет готовить в субботу?
+r: Кто [будет готовить в субботу|в субботу будет готовить]
+E: Who will cook on Saturday?
+e: Who [will cook|will be cooking|is going to cook|is cooking] on Saturday
+D: 1
+W: 2 5
+
+R: Сегодня вечером мы будем смотреть новости.
+r: {сегодня вечером ; мы будем смотреть новости}
+r: Мы сегодня вечером будем смотреть новости
+E: Tonight we're going to watch the news.
+e: { [tonight|this evening] ; we [will watch|will be watching|are going to watch|are watching] the news }
+D: 2
+W: 2 30
+
+R: Анна будет переводить рассказ на английский язык.
+r: Анна будет переводить рассказ на английский (язык)
+E: Anna will be translating the story into English.
+e: Anna [will be translating|will translate|is going to translate|is going to be translating] [the|a] [story|short story] into English
+D: 2
+W: 2 25
+
+R: В октябре я буду работать в столице.
+r: {в октябре ; я буду работать в столице}
+r: Я в октябре буду работать в столице
+E: In October I'll be working in the capital.
+e: {in October ; I [will be working|will work|am going to work|am going to be working|am working] in the capital}
+D: 2
+W: 24 2 35
+
+R: Летом мы будем обедать на пляже каждый день.
+r: {летом ; мы будем обедать на пляже каждый день}
+r: {летом ; мы каждый день будем обедать на пляже}
+E: In the summer we'll have lunch on the beach every day.
+e: { [in the summer|in summer|this summer] ; we [will have|will eat|are going to have|are going to eat] lunch [on|at] the beach every day }
+D: 2
+W: 2 23
+
+R: В этом месяце курсанты будут ходить на физподготовку каждый день.
+r: {в этом месяце ; курсанты будут ходить на физподготовку каждый день}
+r: {в этом месяце ; курсанты каждый день будут ходить на физподготовку}
+E: This month the cadets will go to PT every day.
+e: {this month ; the cadets [will go|will be going|are going to go] to [PT|physical training] every day}
+e: {this month ; the cadets [will have|are going to have] [PT|physical training] every day}
+D: 2
+W: 2 18 42
+
+# fut.pf | Сделаю, приготовлю, встану | A perfective verb with present endings means one finished action in the future
+
+R: Я сделаю это завтра.
+r: {завтра ; я [сделаю это|это сделаю]}
+E: I'll do it tomorrow.
+e: {tomorrow ; I [will do|am going to do] [it|this|that]}
+e: {tomorrow ; I will get [it|this|that] done}
+D: 1
+W: 7
+
+R: На завтрак я приготовлю блины.
+r: {на завтрак ; я [приготовлю|буду готовить] блины}
+r: Я приготовлю на завтрак блины
+E: I'll make crepes for breakfast.
+e: {for breakfast ; I [will make|will cook|am going to make|am going to cook] [crepes|pancakes|blini]}
+D: 1
+W: 11 5
+
+R: Спасибо, я поужинаю дома.
+r: Спасибо я [поужинаю дома|дома поужинаю|буду ужинать дома]
+E: Thanks, I'll have dinner at home.
+e: [Thanks|Thank you] I [will have|will eat|am going to have|am going to eat|am having|will be having] [dinner|supper] at home
+D: 1
+W: 40
+
+R: Когда ты сделаешь перевод?
+r: Когда [ты сделаешь|вы сделаете] перевод
+E: When will you finish the translation?
+e: When will you [finish|do|complete] [the|your] translation
+e: When will you [get|have] [the|your] translation done
+e: When are you going to [finish|do|complete] [the|your] translation
+D: 1
+W: 7
+
+R: Мы пообедаем в столовой на втором этаже.
+r: Мы [пообедаем|будем обедать] в столовой на втором этаже
+E: We'll have lunch in the mess hall on the second floor.
+e: We [will have|will eat|are going to have|are going to eat|are having] lunch [in|at] the [mess hall|cafeteria|dining hall] on the second floor
+D: 2
+W: 23 36 44
+
+R: Завтра Олег встанет рано и приготовит завтрак.
+r: [Завтра Олег|Олег завтра] [встанет рано|рано встанет] и приготовит завтрак
+E: Tomorrow Oleg will get up early and make breakfast.
+e: {tomorrow ; Oleg will get up early and (will) [make|cook|prepare|fix] breakfast}
+e: {tomorrow ; Oleg is going to get up early and [make|cook|prepare|fix] breakfast}
+D: 2
+W: 3 5 10
+
+R: Вечером Ирина приготовит ужин, а Борис сделает домашнюю работу.
+r: {вечером ; Ирина [приготовит|будет готовить] ужин} [а|и] Борис [сделает|будет делать] [домашнюю работу|уроки]
+r: Ирина вечером [приготовит|будет готовить] ужин [а|и] Борис [сделает|будет делать] [домашнюю работу|уроки]
+E: This evening Irina will make dinner, and Boris will do his homework.
+e: { [in the evening|this evening|tonight] ; Irina [will make|will cook|is going to make|is going to cook] [dinner|supper] } [and|but] Boris [will do|is going to do] [his|the|] homework
+D: 3
+W: 5 38 7
+
+# months | In January, in May: в + prepositional | Months, год and месяц take в + prepositional; неделя takes на
+
+R: Мой день рождения в мае.
+r: [Мой день рождения|У меня день рождения|День рождения у меня] в мае
+E: My birthday is in May.
+e: [My birthday is|My birthday's] in May
+D: 1
+W: 16
+
+R: В сентябре мы будем в Монтерее.
+r: {в сентябре ; мы будем в Монтерее}
+r: Мы в сентябре будем в Монтерее
+E: We'll be in Monterey in September.
+e: {in September ; we [will be|are going to be] in Monterey}
+D: 1
+W: 28 2
+
+R: На этой неделе у нас экзамен.
+r: {на этой неделе ; у нас (будет) экзамен}
+r: У нас на этой неделе (будет) экзамен
+E: We have an exam this week.
+e: {this week ; we [have|have got] an exam}
+D: 1
+W: 19
+
+R: В прошлом году моя сестра жила в Москве.
+r: {в прошлом году ; [моя|] сестра жила в Москве}
+r: [Моя|] сестра в прошлом году жила в Москве
+E: Last year my sister lived in Moscow.
+e: {last year ; my sister [lived|was living] in Moscow}
+D: 2
+W: 4
+
+R: Раньше мы жили в Аризоне, а в этом году живём в Монтерее.
+r: [Раньше мы|Мы раньше] жили в Аризоне [а|но] в этом году (мы) живём в Монтерее
+E: We used to live in Arizona, but this year we live in Monterey.
+e: We used to live in Arizona [but|and] this year we [live|are living] in Monterey
+e: We used to live in Arizona [but|and] we [live|are living] in Monterey this year
+e: [Before|Previously] we lived in Arizona [but|and] this year we [live|are living] in Monterey
+D: 2
+W: 27 4
+
+R: В июне и в июле мы отдыхали на море, а в августе работали.
+r: {в июне и (в) июле ; мы отдыхали на море} [а|но] в августе (мы) работали
+E: In June and July we vacationed at the seaside, and in August we worked.
+e: {in June and July ; we [vacationed|were on vacation|relaxed|rested] [at the seaside|by the sea|at the sea|at the beach]} [and|but] in August we [worked|were working]
+e: {in June and July ; we [vacationed|were on vacation|relaxed|rested] [at the seaside|by the sea|at the sea|at the beach]} [and|but] we [worked|were working] in August
+D: 3
+W: 14 13 0
+
+# approx | About two o'clock | The number after the noun makes a time or a length of time approximate: часа в два, часа два
+
+R: Я встану часов в шесть.
+r: Я встану [часов в [шесть|6]|около [шести|6] (часов)]
+E: I'll get up at about six.
+e: I [will get up|am going to get up|am getting up] [at about|at around|around|about|at approximately] [six|six o'clock]
+D: 1
+W: 3
+
+R: Ребёнок спал часа три.
+r: Ребёнок спал [часа [три|3]|около [трёх|3] часов]
+E: The child slept for about three hours.
+e: The [child|baby|kid] slept (for) [about|around|approximately|roughly] three hours
+D: 1
+W: 32
+
+R: Вчера мы обедали в столовой часа в два.
+r: {вчера ; мы [обедали|пообедали] в столовой [часа в [два|2]|около [двух|2] (часов)]}
+r: Мы вчера [обедали|пообедали] в столовой [часа в [два|2]|около [двух|2] (часов)]
+E: Yesterday we had lunch in the mess hall at about two.
+e: {yesterday ; we [had|ate] lunch [in|at] the [mess hall|cafeteria|dining hall] [at about|at around|around|about|at approximately] [two|two o'clock]}
+D: 2
+W: 23 36
+
+R: Курсанты будут в спортзале часа два.
+r: Курсанты будут в спортзале [часа [два|2]|около [двух|2] часов]
+E: The cadets will be in the gym for about two hours.
+e: The cadets [will be|are going to be] [in|at] the gym (for) [about|around|approximately|roughly] two hours
+D: 2
+W: 2 33
+
+R: В январе я буду в Москве недели три.
+r: {в январе ; я буду в Москве [недели [три|3]|около [трёх|3] недель]}
+r: Я в январе буду в Москве [недели [три|3]|около [трёх|3] недель]
+E: In January I'll be in Moscow for about three weeks.
+e: {in January ; I [will be|am going to be] in Moscow (for) [about|around|approximately|roughly] three weeks}
+D: 2
+W: 45 2 19
+
+R: В прошлом году Нина жила в этой стране месяца три.
+r: {в прошлом году ; Нина жила в этой стране [месяца [три|3]|около [трёх|3] месяцев]}
+r: Нина в прошлом году жила в этой стране [месяца [три|3]|около [трёх|3] месяцев]
+E: Last year Nina lived in this country for about three months.
+e: {last year ; Nina [lived|was living] in this country (for) [about|around|approximately|roughly] three months}
+D: 3
+W: 4 37 18
+
+# ves | Весь день, всю неделю | Весь, вся, всё + a time word in the accusative tells how long something went on
+
+R: Вчера я спал всё утро.
+r: {вчера ; я [спал|спала] всё утро}
+r: [Вчера я|Я вчера] всё утро [спал|спала]
+r: Я вчера [спал|спала] всё утро
+E: Yesterday I slept all morning.
+e: {yesterday ; I [slept|was sleeping] [all morning|the whole morning]}
+e: I [slept|was sleeping] all yesterday morning
+D: 1
+W: 32
+
+R: Мы будем в столице всю неделю.
+r: {всю неделю ; мы будем в столице}
+r: Мы будем всю неделю в столице
+E: We'll be in the capital all week.
+e: { [all week|the whole week] ; we [will be|are going to be] in the capital }
+D: 2
+W: 2 35 19
+
+R: Весь месяц курсанты вставали в пять часов.
+r: {весь месяц ; курсанты вставали в [пять|5] (часов)}
+r: Курсанты весь месяц вставали в [пять|5] (часов)
+E: All month the cadets got up at five o'clock.
+e: { [all month|the whole month|for the whole month] ; the cadets [got up|were getting up|would get up] at [five|five o'clock] }
+D: 2
+W: 18 3
+
+R: Весь февраль мой брат работал в спортзале.
+r: {весь февраль ; [мой|] брат работал в спортзале}
+r: [Мой|] брат весь февраль работал в спортзале
+E: My brother worked at the gym all February.
+e: { [all February|all of February|the whole of February|all through February] ; my brother [worked|was working] [at|in] the gym }
+D: 2
+W: 41 33
+
+# conj.words | Если, хотя, потому что | Если with the future, хотя (although), потому что (because)
+
+R: Если ты устал, иди спать.
+r: [Если (ты) [устал|устала] иди спать|Если вы устали идите спать]
+r: [Иди спать если (ты) [устал|устала]|Идите спать если вы устали]
+E: If you're tired, go to bed.
+e: If you are tired go [to bed|to sleep]
+e: Go [to bed|to sleep] if you are tired
+D: 1
+W: 8 32
+
+R: Я не завтракал, потому что встал поздно.
+r: Я не [завтракал|позавтракал] потому что (я) [встал поздно|поздно встал]
+r: Я не [завтракала|позавтракала] потому что (я) [встала поздно|поздно встала]
+E: I didn't have breakfast because I got up late.
+e: I did not [have|eat] breakfast because I got up late
+e: I [have not had|have not eaten|skipped] breakfast because I got up late
+D: 2
+W: 12 3
+
+R: Если завтра будет хорошая погода, мы пообедаем на пляже.
+r: Если [завтра будет хорошая погода|завтра погода будет хорошая|погода завтра будет хорошая] мы [пообедаем|будем обедать] на пляже
+r: Мы [пообедаем|будем обедать] на пляже если [завтра будет хорошая погода|завтра погода будет хорошая|погода завтра будет хорошая]
+E: If the weather is good tomorrow, we'll have lunch on the beach.
+e: If [the weather is [good|nice] tomorrow|tomorrow the weather is [good|nice]|it is nice tomorrow] we [will have|will eat|are going to have|are going to eat] lunch [on|at] the beach
+e: We [will have|will eat|are going to have|are going to eat] lunch [on|at] the beach if [the weather is [good|nice] tomorrow|it is nice tomorrow]
+D: 3
+W: 8 23
+
+R: Хотя было уже поздно, курсанты ещё не спали.
+r: Хотя [было уже|уже было] поздно курсанты ещё не спали
+r: Курсанты ещё не спали хотя [было уже|уже было] поздно
+E: Although it was already late, the cadets weren't asleep yet.
+e: [Although|Though|Even though] it was already late the cadets [were not asleep yet|were not sleeping yet|were still awake|were still not asleep|still were not asleep|had not gone to sleep yet]
+e: The cadets [were not asleep yet|were not sleeping yet|were still awake|were still not asleep|still were not asleep|had not gone to sleep yet] [although|though|even though] it was already late
+D: 3
+W: 43 32
+
+# pora | Пора + infinitive | Пора + infinitive: it is time to do something
+
+R: Ещё не пора вставать.
+r: [Ещё не пора вставать|Вставать ещё не пора]
+E: It's not time to get up yet.
+e: It is not [time to get up yet|yet time to get up]
+D: 1
+W: 26 3
+
+R: Курсанты, пора идти на физподготовку!
+r: Курсанты пора (идти) на физподготовку
+E: Cadets, it's time to go to PT!
+e: Cadets (it is) time to go to [PT|physical training]
+e: Cadets (it is) time for [PT|physical training]
+D: 1
+W: 26 42
+
+R: Уже час, пора идти в столовую.
+r: Уже час (дня) пора (идти) в столовую
+E: It's already one o'clock; time to go to the mess hall.
+e: It is [already one|one already|already one o'clock|one o'clock already] (it is) time to go to the [mess hall|cafeteria|dining hall]
+D: 2
+W: 26 36
+
+R: Пора делать перевод, а ты всё ещё смотришь новости!
+r: Пора делать перевод [а ты (всё) ещё смотришь|а вы (всё) ещё смотрите] новости
+E: It's time to do the translation, and you're still watching the news!
+e: (It is) time to [do|work on] [the|your] translation [and|but] you are still watching the news
+D: 2
+W: 26 7 30

@@ -1,0 +1,381 @@
+# days | On a day: в + accusative | Days of the week after в (во вторник) to say when something happens
+
+R: В понедельник я не работаю.
+r: {[в понедельник|по понедельникам] ; я не работаю}
+r: Я [в понедельник|по понедельникам] не работаю
+E: I don't work on Monday.
+e: {on [Monday|Mondays] ; I do not work}
+D: 1
+W: 36
+
+R: Что ты делал в воскресенье?
+r: [Что ты [делал|делала]|Что вы делали] в воскресенье
+r: [Что ты в воскресенье [делал|делала]|Что вы в воскресенье делали]
+E: What did you do on Sunday?
+e: What [did you do|were you doing] on Sunday
+D: 1
+W: 5
+
+R: Во вторник у нас был диктант.
+r: {во вторник ; у нас был диктант}
+r: У нас во вторник был диктант
+E: We had a dictation on Tuesday.
+e: {on Tuesday ; we had [a|the] dictation}
+D: 1
+W: 6
+
+R: В пятницу вечером Анна и Олег были в магазине.
+r: {[в пятницу вечером|вечером в пятницу] ; Анна и Олег были в магазине}
+r: Анна и Олег [в пятницу вечером|вечером в пятницу] были в магазине
+r: Анна и Олег были [в пятницу вечером|вечером в пятницу] в магазине
+E: Anna and Oleg were at the store on Friday evening.
+e: {on Friday evening ; Anna and Oleg [were [at|in] the [store|shop]|went to the [store|shop]]}
+D: 2
+W: 40
+
+R: В среду и в четверг мы были в Москве.
+r: {[в среду и в четверг|в среду и четверг] ; мы были в Москве}
+r: Мы [в среду и в четверг|в среду и четверг] были в Москве
+E: We were in Moscow on Wednesday and Thursday.
+e: {on Wednesday and [on|] Thursday ; we were in Moscow}
+D: 2
+W: 48 59
+
+R: Во вторник я купил рубашку, а в субботу моя сестра купила туфли.
+r: {во вторник ; я [купил|купила] рубашку}, а {в субботу ; [моя|] сестра купила туфли}
+r: {во вторник ; я [купил|купила] рубашку}, а [моя|] сестра в субботу купила туфли
+r: Я во вторник [купил|купила] рубашку, а {в субботу ; [моя|] сестра купила туфли}
+r: Я во вторник [купил|купила] рубашку, а [моя|] сестра в субботу купила туфли
+E: On Tuesday I bought a shirt, and on Saturday my sister bought shoes.
+e: {on Tuesday ; I bought a shirt}, [and|while] {on Saturday ; my sister bought [shoes|dress shoes|some shoes|a pair of shoes]}
+D: 3
+W: 6 51 43 35 54
+
+# past | Past tense | Verbs in -л, -ла, -ли: купил for a finished purchase, читал and писал for a process
+
+R: Вчера Нина купила юбку.
+r: {вчера ; Нина купила юбку}
+r: Нина [вчера купила|купила вчера] юбку
+E: Nina bought a skirt yesterday.
+e: {yesterday ; Nina bought [a|the] skirt}
+D: 1
+W: 35 65
+
+R: Позавчера мы купили белые кроссовки.
+r: {позавчера ; мы купили белые кроссовки}
+r: Мы [позавчера купили|купили позавчера] белые кроссовки
+E: We bought white sneakers the day before yesterday.
+e: {[the day before yesterday|two days ago] ; we bought [white|some white|a pair of white] [sneakers|tennis shoes|running shoes|trainers]}
+D: 1
+W: 35 22
+
+R: Ты видел, какую шапку купил Антон?
+r: [Ты видел|Ты видела|Вы видели], какую шапку купил Антон
+r: [Ты видел|Ты видела|Вы видели], какую шапку Антон купил
+E: Did you see which hat Anton bought?
+e: [Did you see|Have you seen] [which|what] hat Anton bought
+D: 2
+W: 62 35
+
+R: Курсанты не понимали, что значит это слово.
+r: Курсанты не [понимали|поняли], что [значит это слово|это слово значит|значило это слово|это слово значило]
+E: The cadets didn't understand what this word meant.
+e: [The|] cadets did not understand what this word [meant|means]
+D: 2
+
+R: Вчера вечером Ирина читала журнал, а Борис писал письмо.
+r: {вчера вечером ; Ирина читала журнал}, а Борис писал письмо
+r: Ирина вчера вечером читала журнал, а Борис писал письмо
+E: Yesterday evening Irina was reading a magazine, and Boris was writing a letter.
+e: {[yesterday evening|last night|last evening] ; Irina [was reading|read] [a|the] magazine}, [and|while] Boris [was writing|wrote] [a|the] letter
+D: 2
+
+R: Олег не купил костюм, потому что он был очень дорогой.
+r: Олег не купил [костюм|этот костюм], потому что [он|костюм] был очень [дорогой|дорогим|дорог]
+E: Oleg didn't buy the suit because it was very expensive.
+e: Oleg did not buy [the|that] suit because it was [very|really] expensive
+D: 3
+W: 35 21 16
+
+# acc.adj | Adjectives in the accusative | Adjectives and possessives with the object of a verb: новую рубашку, новые туфли, нашего нового командира
+
+R: Я хочу купить зелёное платье.
+E: I want to buy a green dress.
+e: I [want|would like] to buy [a|the] green dress
+D: 1
+W: 66 18 32
+
+R: Покажите, пожалуйста, коричневые ботинки.
+r: {пожалуйста ; [покажите|покажи] [мне|] коричневые [ботинки|сапоги]}
+r: [Покажите|Покажи] [мне|], пожалуйста, коричневые [ботинки|сапоги]
+E: Please show me the brown boots.
+e: {please ; show me [the|some] brown [boots|lace-up boots]}
+D: 1
+W: 33 20 0
+
+R: Вы знаете нашего нового командира?
+r: [Вы знаете|Ты знаешь|Знаете ли вы|Знаешь ли ты] нашего нового командира
+E: Do you know our new commander?
+e: Do you know our new [commander|commanding officer]
+D: 1
+
+R: Какую юбку ты купила, серую или коричневую?
+r: [Какую юбку ты [купила|купил]|Какую юбку вы купили], серую или коричневую
+E: Which skirt did you buy, the gray one or the brown one?
+e: [Which|What] skirt did you buy, [the gray one or the brown one|the gray or the brown one|the gray one or the brown|gray or brown]
+D: 2
+W: 65 35 47 20
+
+R: Наш сосед продаёт большую белую машину.
+r: [Наш сосед|Наша соседка] продаёт [большую белую машину|большой белый автомобиль]
+E: Our neighbor is selling a big white car.
+e: Our neighbor is selling [a|the|his] [big|large] white car
+D: 2
+W: 37
+
+R: В четверг я купила красивое голубое пальто и новые чёрные сапоги.
+r: {в четверг ; я [купила|купил] красивое голубое пальто и новые чёрные [сапоги|ботинки]}
+r: Я в четверг [купила|купил] красивое голубое пальто и новые чёрные [сапоги|ботинки]
+r: Я [купила|купил] в четверг красивое голубое пальто и новые чёрные [сапоги|ботинки]
+E: On Thursday I bought a beautiful light blue overcoat and new black boots.
+e: {on Thursday ; I bought a [beautiful|pretty] light blue [overcoat|coat] and [some|] new black boots}
+D: 3
+W: 59 8 30 44 35
+
+# color | What color: agreement | Какого цвета? and colors that agree with the noun they describe
+
+R: Какого цвета твоя машина?
+r: [Какого цвета твоя машина|Какого цвета ваша машина|Твоя машина какого цвета|Ваша машина какого цвета]
+r: Какого цвета у [тебя|вас] машина
+r: Какой цвет у [твоей|вашей] машины
+E: What color is your car?
+D: 1
+W: 19 58
+
+R: Этот серый пиджак очень дорогой.
+r: Этот серый пиджак очень [дорогой|дорог]
+E: This gray sports coat is very expensive.
+e: This gray [sports coat|sport coat|jacket|blazer] is [very|really] expensive
+D: 1
+W: 47 31 16
+
+R: Её новые туфли жёлтые, а платье зелёное.
+r: Её новые туфли жёлтые, а [её|] платье зелёное
+r: Её новые туфли жёлтые, а платье у неё зелёное
+E: Her new shoes are yellow, and her dress is green.
+e: Her new [shoes|dress shoes] are yellow, [and|while|but] [her|the] dress is green
+D: 2
+W: 54 17 32 18
+
+R: Какого цвета брюки ты купил?
+r: [Какого цвета брюки ты [купил|купила]|Какого цвета брюки вы купили]
+r: [Какого цвета ты [купил|купила] брюки|Какого цвета вы купили брюки]
+E: What color pants did you buy?
+e: What color [pants|slacks|trousers] did you buy
+e: What color [are|were] the [pants|slacks|trousers] [that|] you bought
+D: 2
+W: 19 1 35
+
+R: Голубой и зелёный — мои любимые цвета.
+r: Голубой и зелёный [это|] мои любимые цвета
+r: Мои любимые цвета [это|] голубой и зелёный
+E: Light blue and green are my favorite colors.
+e: My favorite colors are light blue and green
+D: 2
+W: 8 18 58
+
+# ord | Eleven to twenty, eleventh to twentieth | Numbers 11 to 20 and their ordinals, which agree like adjectives
+
+R: Моя квартира номер шестнадцать.
+r: Моя квартира [номер [шестнадцать|16]|шестнадцатая|16 я]
+r: Номер моей квартиры [шестнадцать|16]
+r: У меня квартира номер [шестнадцать|16]
+E: My apartment is number sixteen.
+e: My [apartment|flat] is number 16
+e: My [apartment|flat] number is 16
+D: 1
+W: 64
+
+R: У меня двенадцатый размер.
+r: У меня [двенадцатый|12|12 й] размер
+r: Я ношу [двенадцатый|12|12 й] размер
+r: У меня размер [двенадцать|12]
+r: Мой размер [двенадцатый|двенадцать|12]
+E: I wear a size twelve.
+e: [I wear|I take|I am] [a|] size 12
+e: My size is 12
+D: 1
+W: 11 41
+
+R: Вчера был наш двадцатый урок.
+r: Вчера был наш [двадцатый|20 й] урок
+r: Наш [двадцатый|20 й] урок был вчера
+r: Вчера у нас был [двадцатый|20 й] урок
+E: Yesterday was our twentieth lesson.
+e: Yesterday was our [twentieth|20th] lesson
+e: Our [twentieth|20th] lesson was yesterday
+e: Yesterday we had our [twentieth|20th] lesson
+D: 1
+W: 9
+
+R: Ты понимаешь тринадцатое и четырнадцатое предложения?
+r: [Ты понимаешь|Вы понимаете] [[тринадцатое|13 е] и [четырнадцатое|14 е] [предложения|предложение]|предложения [тринадцать|13] и [четырнадцать|14]]
+E: Do you understand the thirteenth and fourteenth sentences?
+e: Do you understand [the thirteenth and [the|] fourteenth sentences|the 13th and [the|] 14th sentences|sentences 13 and 14]
+D: 2
+W: 52 60
+
+R: Сейчас мы читаем восемнадцатую страницу.
+r: {сейчас ; мы читаем [[восемнадцатую|18 ю] страницу|страницу [восемнадцать|18]]}
+r: Мы [сейчас читаем|читаем сейчас] [[восемнадцатую|18 ю] страницу|страницу [восемнадцать|18]]
+E: We are reading page eighteen now.
+e: {now ; we are reading [page 18|page number 18|the eighteenth page|the 18th page]}
+e: We are now reading [page 18|page number 18|the eighteenth page|the 18th page]
+D: 2
+W: 3
+
+# starsh | Старший, младший | Older and younger brothers and sisters, and senior ranks
+
+R: Его старшая сестра — старший сержант.
+r: У него старшая сестра — старший сержант
+E: His older sister is a senior sergeant.
+e: His [older|elder|big] sister is a senior sergeant
+D: 1
+W: 50 49
+
+R: Твой старший брат тоже курсант?
+r: [Твой|Ваш] старший брат тоже курсант
+E: Is your older brother a cadet too?
+e: Is your [older|elder|big] brother [a cadet too|also a cadet|a cadet as well]
+D: 1
+W: 50
+
+R: Это моя младшая сестра Вера, а это мой старший брат Олег.
+r: Это моя младшая сестра Вера, [а|и] это мой старший брат Олег
+E: This is my younger sister Vera, and this is my older brother Oleg.
+e: This is my [younger|little] sister Vera, and this is my [older|elder|big] brother Oleg
+D: 2
+W: 24 50
+
+R: Мой младший брат продаёт кроссовки в магазине.
+r: [Мой|] младший брат [продаёт кроссовки в магазине|в магазине продаёт кроссовки|продаёт в магазине кроссовки]
+E: My younger brother sells sneakers at a store.
+e: My [younger|little] brother [sells|is selling] [sneakers|tennis shoes|running shoes] [at|in] [a|the] [store|shop]
+D: 2
+W: 24 37 22
+
+R: Вчера мои младшие братья купили разные вещи: футболки, шапки и кроссовки.
+r: Вчера [мои|] младшие братья купили разные вещи: футболки, шапки и кроссовки
+r: [Мои|] младшие братья [вчера купили|купили вчера] разные вещи: футболки, шапки и кроссовки
+E: Yesterday my younger brothers bought various things: T-shirts, hats and sneakers.
+e: {yesterday ; my [younger|little] brothers bought [various|different] things}: [T-shirts|tee shirts], hats and [sneakers|tennis shoes]
+D: 3
+W: 23 42 2 57 62 22 35
+
+# conj8 | Покупаю, продаю | Present tense of покупать and продавать (продаю, продаёшь, продают)
+
+R: Кто продаёт этот ноутбук?
+E: Who is selling this laptop?
+e: Who [is selling|sells] this laptop
+D: 1
+W: 37
+
+R: Здесь продают обувь?
+r: [Здесь|Тут] продают обувь
+r: Они [здесь|тут] продают обувь
+r: [Здесь|Тут] продаётся обувь
+r: Обувь [здесь|тут] [продают|продаётся]
+E: Do they sell footwear here?
+e: Do they sell [footwear|shoes] here
+e: Is footwear sold here
+e: Are shoes sold here
+D: 1
+W: 37 25
+
+R: Мы не покупаем дорогую одежду, только дешёвую.
+r: Мы не покупаем дорогую одежду, [только|а только] дешёвую
+r: Мы не покупаем дорогую одежду, [а|] [мы|] покупаем только дешёвую
+r: Дорогую одежду мы не покупаем, [только|а только] дешёвую
+E: We don't buy expensive clothes, only cheap ones.
+e: We do not buy expensive clothes, only [cheap|inexpensive] [ones|clothes]
+e: We do not buy expensive clothing, only [cheap|inexpensive] clothing
+D: 2
+W: 34 16 26 15
+
+R: Я обычно покупаю продукты в субботу.
+r: [Я обычно|Обычно я] покупаю продукты [в субботу|по субботам]
+r: [В субботу|По субботам] я обычно покупаю продукты
+r: Обычно [в субботу|по субботам] я покупаю продукты
+r: Я [обычно в субботу|в субботу обычно|обычно по субботам|по субботам обычно] покупаю продукты
+r: Я покупаю продукты обычно [в субботу|по субботам]
+E: I usually buy groceries on Saturday.
+e: {on [Saturday|Saturdays] ; I usually buy [groceries|food]}
+e: Usually I buy [groceries|food] on [Saturday|Saturdays]
+D: 2
+W: 34 51
+
+R: Ты всегда покупаешь вещи на распродаже?
+r: [Ты всегда покупаешь|Вы всегда покупаете] вещи [на распродаже|на распродажах]
+r: [Ты всегда [на распродаже|на распродажах] покупаешь|Вы всегда [на распродаже|на распродажах] покупаете] вещи
+E: Do you always buy things on sale?
+e: Do you always buy things [on sale|at [a|the] sale|at sales]
+D: 2
+W: 34 2
+
+R: Мой дядя продаёт старый дом, а мы его покупаем.
+r: [Мой|] дядя продаёт [свой|] старый дом, [а|и] мы [его покупаем|покупаем его]
+E: My uncle is selling his old house, and we are buying it.
+e: My uncle is selling [his|an|the] old house, and we are buying it
+D: 3
+W: 37 34
+
+# est8 | У вас есть…? | Having: у меня есть, у вас есть, у неё есть + nominative
+
+R: У вас есть зелёные футболки?
+r: [У вас|У тебя] есть зелёные футболки
+r: Есть у [вас|тебя] зелёные футболки
+E: Do you have green T-shirts?
+e: Do you have [any|] green [T-shirts|tee shirts]
+e: Have you got [any|] green [T-shirts|tee shirts]
+D: 1
+W: 55 18 57
+
+R: У меня есть новый синий костюм и жёлтый галстук.
+r: У меня [есть|] новый синий костюм и жёлтый галстук
+E: I have a new blue suit and a yellow tie.
+e: I [have|have got] a new blue suit and a yellow tie
+D: 2
+W: 56 21 17 7
+
+R: У неё есть красное платье и белые туфли.
+r: У неё [есть|] красное платье и белые туфли
+E: She has a red dress and white shoes.
+e: She [has|has got] a red dress and white [shoes|dress shoes]
+D: 2
+W: 32 54
+
+R: У нас есть эти брюки, но только серые.
+r: [У нас есть эти брюки|Эти брюки у нас есть], [но|] только [серые|серого цвета]
+E: We have these pants, but only in gray.
+e: We [have|have got] these [pants|slacks|trousers], but only in gray
+e: We [have|have got] these [pants|slacks|trousers], but only gray ones
+D: 2
+W: 56 1 47
+
+R: У него была старая коричневая машина.
+r: У него [была старая коричневая машина|был старый коричневый автомобиль]
+E: He had an old brown car.
+e: He [had|used to have] an old brown car
+D: 2
+W: 20
+
+R: Покажите, пожалуйста, какие шапки у вас есть.
+r: {пожалуйста ; покажите [мне|] [какие шапки у вас есть|какие у вас есть шапки|какие у вас шапки]}
+r: Покажите [мне|], пожалуйста, [какие шапки у вас есть|какие у вас есть шапки|какие у вас шапки]
+r: {пожалуйста ; покажи [мне|] [какие шапки у тебя есть|какие у тебя есть шапки|какие у тебя шапки]}
+r: Покажи [мне|], пожалуйста, [какие шапки у тебя есть|какие у тебя есть шапки|какие у тебя шапки]
+E: Please show me what hats you have.
+e: {please ; show me [what|which] hats you have}
+e: {please ; show me the hats you have}
+D: 3
+W: 33 62 55

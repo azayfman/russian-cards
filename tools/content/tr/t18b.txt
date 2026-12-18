@@ -5,6 +5,7 @@
 
 R: Ключи у меня в кармане.
 r: Ключи [у меня в кармане|в кармане у меня|в моём кармане]
+r: У меня ключи в кармане
 E: The keys are in my pocket.
 e: [The|My] keys are in my pocket
 e: I [have|have got] [the|my] keys in my pocket
@@ -18,16 +19,16 @@ D: 1
 W: 20 25
 
 R: Я никогда не ношу галстук.
-r: Я никогда не ношу [галстук|галстука|галстуки]
+r: Я никогда не ношу [галстук|галстука|галстуки|галстуков]
 E: I never wear a tie.
 e: I [never|do not ever] wear [a tie|ties|a necktie|neckties]
 D: 1
 W: 21
 
 R: Купи, пожалуйста, тёплые носки.
-r: [Купи|Купите] пожалуйста тёплые носки
-r: Пожалуйста [купи|купите] тёплые носки
-r: [Купи|Купите] тёплые носки пожалуйста
+r: [Купи|Купите] пожалуйста [тёплые носки|тёплых носков]
+r: Пожалуйста [купи|купите] [тёплые носки|тёплых носков]
+r: [Купи|Купите] [тёплые носки|тёплых носков] пожалуйста
 E: Please buy some warm socks.
 e: Please buy [some|] warm socks
 e: Buy [some|] warm socks please
@@ -36,6 +37,8 @@ W: 22
 
 R: Вера носит шубу только зимой.
 r: Вера [носит шубу только зимой|только зимой носит шубу]
+r: Только зимой Вера носит шубу
+r: Шубу Вера носит только зимой
 E: Vera wears a fur coat only in winter.
 e: Vera wears [a|her] fur coat only [in|during] [the|] winter
 e: Vera only wears [a|her] fur coat [in|during] [the|] winter
@@ -45,6 +48,7 @@ W: 51 21
 
 R: В субботу Нина купила детскую куртку и шарф.
 r: {В субботу ; Нина купила детскую куртку и шарф}
+r: Нина [в субботу купила|купила в субботу] детскую куртку и шарф
 E: On Saturday Nina bought a children's jacket and a scarf.
 e: {On Saturday ; Nina bought a [children's|child's|kids'|kid's] [jacket|windbreaker] and [a|] scarf}
 D: 2
@@ -61,14 +65,14 @@ D: 1
 W: 6
 
 R: Это отличная покупка!
-r: Это [отличная|прекрасная|замечательная|превосходная|великолепная] покупка
+r: [Это|] [отличная|прекрасная|замечательная|превосходная|великолепная] покупка
 E: This is an excellent purchase!
 e: [This|That|It] is [an excellent|a great|a superb|a terrific|an outstanding] [purchase|buy]
 D: 1
 W: 27
 
 R: Мужская одежда на втором этаже.
-r: Мужская одежда [находится|] на втором этаже
+r: [Мужская одежда|Одежда для мужчин] [находится|] на [втором|2-м|2] этаже
 E: Men's clothing is on the second floor.
 e: [Men's|The men's] [clothing|wear|apparel] is on the [second|2nd] floor
 e: [Men's|The men's] clothes are on the [second|2nd] floor
@@ -77,7 +81,8 @@ D: 1
 W: 18
 
 R: Кожаные куртки опять в моде.
-r: Кожаные куртки [опять|снова] в моде
+r: Кожаные куртки [опять|снова] [в моде|модные]
+r: Кожаные куртки [опять|снова] вошли в моду
 E: Leather jackets are in fashion again.
 e: Leather jackets are [in fashion|in style|fashionable|in vogue] again
 e: Leather jackets are again [in fashion|in style|fashionable]
@@ -87,6 +92,7 @@ W: 16 13
 
 R: Я люблю делать покупки в торговом центре.
 r: [Я люблю|Мне нравится] делать покупки в торговом центре
+r: [Я люблю|Мне нравится] ходить [за покупками в торговый центр|в торговый центр за покупками]
 E: I like to shop at the mall.
 e: I [like|love] [to shop|shopping|to go shopping|going shopping|to do my shopping|doing my shopping] [at|in] [the|a] [mall|shopping center|shopping mall]
 e: I enjoy [shopping|going shopping|doing my shopping] [at|in] [the|a] [mall|shopping center|shopping mall]
@@ -96,6 +102,8 @@ W: 28
 R: В этом отделе продают женскую и детскую одежду.
 r: Этот отдел продаёт женскую и детскую одежду
 r: Женскую и детскую одежду продают в этом отделе
+r: В этом отделе продаётся женская и детская одежда
+r: Женская и детская одежда продаётся в этом отделе
 E: This department sells women's and children's clothing.
 e: This [department|section] sells [women's|ladies'] and [children's|kids'] [clothing|clothes|wear|apparel]
 e: They sell [women's|ladies'] and [children's|kids'] [clothing|clothes|wear|apparel] in this [department|section]
@@ -111,6 +119,7 @@ r: Пожалуйста [покажите (мне) что у вас [есть|]|
 r: [Покажите (мне) что у вас [есть|]|Покажи (мне) что у тебя [есть|]] в сумке пожалуйста
 r: [Покажите (мне) пожалуйста что в вашей|Покажи (мне) пожалуйста что в твоей] сумке
 r: Пожалуйста [покажите (мне) что в вашей|покажи (мне) что в твоей] сумке
+r: [Покажите (мне) что в вашей|Покажи (мне) что в твоей] сумке пожалуйста
 E: Please show me what you have in your bag.
 e: Please show [me|] what [you have|you have got|is] in [your|the] [bag|purse|handbag]
 e: Show [me|] what [you have|you have got|is] in [your|the] [bag|purse|handbag] please
@@ -120,6 +129,7 @@ W: 26 40
 # v.prices | Prices and numbers | Asking what things cost; the hundreds from 500 to 900
 
 R: Сколько стоят эти мужские перчатки?
+r: Сколько эти мужские перчатки стоят
 E: How much do these men's gloves cost?
 e: How much [do [these|those] men's gloves cost|are [these|those] men's gloves]
 e: What do [these|those] men's gloves cost
@@ -129,13 +139,14 @@ W: 35 18 25
 
 R: Сколько сыра ты купила?
 r: Сколько сыра [ты купила|ты купил|вы купили]
+r: Сколько [ты купила|ты купил|вы купили] сыра
 E: How much cheese did you buy?
 e: How much cheese [did you buy|have you bought]
 D: 1
 W: 34
 
 R: Цена билета — семьсот рублей.
-r: Цена [билета|на билет] [семьсот|700] рублей
+r: Цена [билета|на билет|одного билета] [семьсот|700] рублей
 E: The price of a ticket is seven hundred rubles.
 e: The [price|cost] of [a|the|one] ticket is 700 [rubles|roubles]
 e: The ticket price is 700 [rubles|roubles]
@@ -153,14 +164,14 @@ W: 17 32 40
 R: Я заплатил за носки шестьсот рублей.
 r: Я [заплатил|заплатила|платил|платила] за носки [шестьсот|600] рублей
 r: Я [заплатил|заплатила|платил|платила] [шестьсот|600] рублей за носки
-r: За носки я [заплатил|заплатила] [шестьсот|600] рублей
+r: За носки я [заплатил|заплатила|платил|платила] [шестьсот|600] рублей
 E: I paid six hundred rubles for the socks.
 e: I [paid|have paid] 600 [rubles|roubles] for [the|my|] socks
 D: 2
 W: 50 22
 
 R: За сколько Олег продал ноутбук?
-r: За сколько Олег продал [свой|] ноутбук
+r: [За сколько|За какую цену] Олег продал [свой|] ноутбук
 E: How much did Oleg sell his laptop for?
 e: How much did Oleg sell [his|the|a] [laptop|notebook|laptop computer|notebook computer] for
 e: For how much did Oleg sell [his|the|a] [laptop|notebook|laptop computer|notebook computer]
@@ -170,6 +181,7 @@ W: 36 30
 
 R: Раньше эти брюки стоили восемьсот рублей, а теперь девятьсот.
 r: [Раньше эти брюки|Эти брюки раньше|Эти брюки] стоили [восемьсот|800] рублей, [а|но] [теперь|сейчас] [стоят|они стоят|] [девятьсот|900] (рублей)
+r: Эти брюки стоили раньше [восемьсот|800] рублей, [а|но] [теперь|сейчас] [стоят|они стоят|] [девятьсот|900] (рублей)
 E: These pants used to cost eight hundred rubles, and now they cost nine hundred.
 e: [These|Those] [pants|trousers|slacks] used to [cost|be] 800 [rubles|roubles] [and|but] now [they cost|they are|] 900 (rubles|roubles)
 e: [Before|Earlier|Previously|Formerly] [these|those] [pants|trousers|slacks] cost 800 [rubles|roubles] [and|but] now [they cost|they are|] 900 (rubles|roubles)
@@ -180,7 +192,7 @@ W: 1 3
 # v.nothave | Not having | У меня нет, у него нет, у них нет and the missing thing in the genitive
 
 R: Сегодня холодно, а у меня нет шарфа.
-r: Сегодня холодно, [а|но] [у меня нет шарфа|шарфа у меня нет]
+r: Сегодня холодно, [а|но] [у меня нет шарфа|шарфа у меня нет|у меня шарфа нет]
 E: It's cold today, but I don't have a scarf.
 e: [{It is cold ; today}|Today is cold] [but|and] I [do not have|have not got] [a|my] scarf
 e: [{It is cold ; today}|Today is cold] [but|and] I have no scarf
@@ -188,7 +200,8 @@ D: 2
 W: 41 49
 
 R: У нас нет времени делать покупки.
-r: У нас нет времени [делать покупки|на покупки]
+r: У нас нет времени [делать покупки|на покупки|ходить за покупками]
+r: У нас нет времени, чтобы [делать покупки|ходить за покупками]
 E: We don't have time to shop.
 e: We [do not have|have not got] [time|the time|any time] [to shop|to go shopping|for shopping|to do the shopping|to do any shopping|to do our shopping]
 e: We have no time [to shop|to go shopping|for shopping|to do the shopping|to do any shopping|to do our shopping]
@@ -198,6 +211,7 @@ W: 42 28
 R: У неё есть шуба, но нет дублёнки.
 r: У неё есть шуба, но [нет дублёнки|дублёнки нет|у неё нет дублёнки]
 r: У неё есть шуба, а дублёнки [нет|у неё нет]
+r: У неё шуба есть, [а|но] дублёнки нет
 E: She has a fur coat, but she doesn't have a sheepskin coat.
 e: She has a fur coat but [she|] [does not have|has not got] a sheepskin [coat|jacket]
 e: She has a fur coat but [she has|has|] no sheepskin [coat|jacket]
@@ -206,7 +220,7 @@ D: 2
 W: 44 51 5
 
 R: Жаль, что у тебя нет собаки.
-r: [Жаль|Жалко|Как жаль], что [у тебя|у вас] нет собаки
+r: [Жаль|Жалко|Как жаль], что [у тебя|у вас] [нет собаки|собаки нет]
 E: It's a pity that you don't have a dog.
 e: [It is a pity|It is too bad|Too bad|It is a shame|What a pity|What a shame|Pity|Shame|It is unfortunate] [that|] you [do not have|have not got] a dog
 e: [It is a pity|It is too bad|Too bad|It is a shame|What a pity|What a shame|Pity|Shame|It is unfortunate] [that|] you have no dog
@@ -214,7 +228,8 @@ D: 2
 W: 46
 
 R: У него нет машины, поэтому он ездит на велосипеде.
-r: У него нет [машины|автомобиля], [поэтому|и поэтому] он ездит на велосипеде
+r: У него нет [машины|автомобиля], [поэтому|и поэтому|так что] он ездит на велосипеде
+r: У него [машины|автомобиля] нет, [поэтому|и поэтому|так что] он ездит на велосипеде
 E: He doesn't have a car, so he rides a bicycle.
 e: He [does not have|has not got] a car [so|therefore|that is why|which is why] he [rides|rides on|uses] [a|his] [bicycle|bike]
 e: He [does not have|has not got] a car [so|therefore|that is why|which is why] he [[goes|travels|gets around] by [bicycle|bike]|bikes|cycles]
@@ -225,7 +240,7 @@ W: 43
 
 R: Завтра у них не будет перерыва.
 r: {Завтра ; у них не будет перерыва}
-r: У них завтра не будет перерыва
+r: [Завтра у них|У них завтра] [не будет перерыва|перерыва не будет]
 E: They won't have a break tomorrow.
 e: {Tomorrow ; they will not have a break}
 e: {Tomorrow ; they will have no break}
@@ -236,21 +251,23 @@ W: 45
 # v.compare | Comparing | Больше, меньше, лучше and хуже with чем; намного for a big difference
 
 R: Эта сумка меньше, чем моя.
-r: Эта сумка меньше [чем моя|моей]
+r: Эта сумка меньше [чем моя|моей|чем моя сумка|моей сумки|чем у меня]
 E: This bag is smaller than mine.
 e: [This|That] [bag|purse|handbag] is smaller than [mine|my bag|my purse|my handbag]
 D: 1
 W: 15 40
 
 R: Мой новый костюм лучше, чем старый.
-r: Мой новый костюм лучше [чем старый|чем мой старый|старого]
+r: Мой новый костюм лучше [чем старый|чем мой старый] (костюм)
+r: Мой новый костюм лучше [старого|моего старого] (костюма)
 E: My new suit is better than my old one.
 e: My new suit is better than [my old one|the old one|my old suit|the old suit]
 D: 1
 W: 14
 
 R: Вчера я спал хуже, чем обычно.
-r: [Вчера я|Я вчера] [спал|спала] хуже, чем обычно
+r: [Вчера я|Я вчера] [спал|спала] хуже [чем обычно|обычного]
+r: Я [спал|спала] вчера хуже [чем обычно|обычного]
 E: Yesterday I slept worse than usual.
 e: {Yesterday ; I slept worse than [usual|normal|I usually do]}
 e: I slept worse yesterday than [usual|normal|I usually do]
@@ -258,7 +275,8 @@ D: 2
 W: 47
 
 R: Наша новая квартира намного больше, чем старая.
-r: Наша новая квартира [намного|гораздо] больше [чем старая|чем наша старая|старой]
+r: Наша новая квартира [намного|гораздо] больше [чем старая|чем наша старая] (квартира)
+r: Наша новая квартира [намного|гораздо] больше [старой|нашей старой] (квартиры)
 E: Our new apartment is much bigger than the old one.
 e: Our new [apartment|flat] is [much|a lot|far|way] [bigger|larger] than [the old one|our old one|the old apartment|our old apartment|the old flat|our old flat]
 D: 2
@@ -284,6 +302,7 @@ W: 23
 
 R: Нина попросила Антона купить два билета в театр.
 r: Нина [попросила|просила] Антона купить [два|2] билета в театр
+r: Нина [попросила|просила] Антона, чтобы он купил [два|2] билета в театр
 E: Nina asked Anton to buy two tickets to the theater.
 e: Nina asked Anton to [buy|get|purchase] 2 [tickets to the theater|tickets for the theater|theater tickets]
 D: 2
@@ -309,6 +328,7 @@ W: 29
 R: Давай сегодня отдохнём дома.
 r: [Давай|Давайте] {сегодня ; отдохнём дома}
 r: Сегодня [давай|давайте] отдохнём дома
+r: [Давай|Давайте] отдохнём сегодня дома
 E: Let's rest at home today.
 e: Let's [rest|relax|take a rest|have a rest] at home today
 e: Today let's [rest|relax|take a rest|have a rest] at home
@@ -325,7 +345,7 @@ D: 2
 W: 12 38
 
 R: Давай не будем говорить о моде.
-r: [Давай|Давайте] не будем говорить о моде
+r: [Давай|Давайте] не будем [говорить|разговаривать] [о моде|про моду]
 E: Let's not talk about fashion.
 e: Let's not [talk|speak] about fashion
 e: Let's not discuss fashion
@@ -358,7 +378,7 @@ D: 2
 W: 7
 
 R: Как только я закончу работу, мы поужинаем.
-r: {Как только я закончу [работу|работать] ; мы поужинаем}
+r: {Как только я закончу [работу|работать] ; [мы поужинаем|поужинаем|мы будем ужинать|будем ужинать]}
 E: As soon as I finish work, we'll have dinner.
 e: {As soon as I [finish|have finished|am done with|get done with] [work|my work] ; we will [have|eat] [dinner|supper]}
 e: {As soon as I [finish|have finished] working ; we will [have|eat] [dinner|supper]}
@@ -368,7 +388,7 @@ W: 10
 # mix | Mixed review | This lesson's words with the cases, tenses and aspect of earlier lessons
 
 R: У них был как раз мой размер.
-r: У них [был как раз|как раз был] мой размер
+r: У них [был как раз|как раз был|был именно] мой размер
 E: They had exactly my size.
 e: They had [exactly|just|precisely] my size
 e: They had my exact size
@@ -379,6 +399,7 @@ W: 9
 R: У меня в кармане было только девятьсот рублей.
 r: [У меня в кармане|В кармане у меня|В моём кармане] было только [девятьсот|900] рублей
 r: У меня было только [девятьсот|900] рублей в кармане
+r: У меня было в кармане только [девятьсот|900] рублей
 E: I had only nine hundred rubles in my pocket.
 e: I [had only|only had|had just] 900 [rubles|roubles] in my pocket
 e: There [were|was] only 900 [rubles|roubles] in my pocket
@@ -386,7 +407,8 @@ D: 2
 W: 3 11
 
 R: Я хочу больше отдыхать и меньше работать.
-r: Я хочу [больше отдыхать|отдыхать больше] [и|а] [меньше работать|работать меньше]
+r: Я хочу [больше отдыхать|отдыхать больше] и [меньше работать|работать меньше]
+r: Я хочу [больше отдыхать|отдыхать больше], а работать меньше
 E: I want to rest more and work less.
 e: I want to [rest|relax] more and [work|to work] less
 D: 2
@@ -394,6 +416,7 @@ W: 0 15 24
 
 R: Продавец спросил, какой у меня размер.
 r: Продавец спросил [меня|] какой [у меня|мой] размер
+r: Продавец спросил [меня|] какой размер я ношу
 E: The salesman asked what my size was.
 e: The [salesman|salesperson|sales clerk|clerk|seller|sales assistant|shop assistant] asked [me|] [what my size was|what my size is|what size I was|what size I am|what size I wore|what size I wear|what size I took|what size I take|my size|for my size]
 D: 2
@@ -416,7 +439,7 @@ D: 3
 W: 10 20 17 18 25
 
 R: Когда я услышал цену, я сразу понял, что не куплю эту шубу.
-r: Когда [я услышал цену, я сразу понял|я услышал цену, сразу понял|я услышала цену, я сразу поняла|я услышала цену, сразу поняла], что [не куплю|я не куплю] эту шубу
+r: Когда [я услышал цену, я сразу понял|я услышал цену, сразу понял|я услышала цену, я сразу поняла|я услышала цену, сразу поняла], что [не куплю|я не куплю|не буду покупать|я не буду покупать] эту шубу
 E: When I heard the price, I realized right away that I wouldn't buy this fur coat.
 e: When I heard the price I [realized|understood|knew] [right away|immediately|at once|straight away] [that|] I [would not buy|was not going to buy|would not be buying|will not buy] [this|that] fur coat
 e: When I heard the price I [immediately|at once] [realized|understood|knew] [that|] I [would not buy|was not going to buy|would not be buying|will not buy] [this|that] fur coat

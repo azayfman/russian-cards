@@ -1,0 +1,425 @@
+// Lesson 14 (Workday), vocabulary: translation sentences for both directions.
+// Every numbered word of the lesson is practised at least once (W: lines).
+
+# v.months | Months, weeks and years | The twelve months, a week, a month and a year
+
+R: У меня день рождения в ноябре.
+r: [У меня день рождения|Мой день рождения] в ноябре
+r: В ноябре у меня день рождения
+r: У меня в ноябре день рождения
+E: My birthday is in November.
+D: 1
+W: 20
+
+R: Весь декабрь я буду дома.
+r: {весь декабрь ; я буду дома}
+r: Я весь декабрь буду дома
+E: I will be home all December.
+e: I [will be|am going to be] [home|at home] [all December|all of December|the whole of December|for all of December|for the whole of December|the entire month of December|for the entire month of December]
+e: [All December|All of December|The whole of December] I [will be|am going to be] [home|at home]
+D: 1
+W: 6 2
+
+R: Январь и февраль — очень холодные месяцы.
+E: January and February are very cold months.
+D: 2
+W: 45 41 18
+
+R: В апреле и в мае здесь уже тепло.
+r: {в апреле и (в) мае ; [здесь|тут] уже тепло}
+r: [Здесь|Тут] в апреле и (в) мае уже тепло
+E: It is already warm here in April and May.
+e: {in April and (in) May ; it is already warm here}
+e: It is warm here already in April and (in) May
+D: 2
+W: 1 16
+
+R: Ты будешь в Москве в сентябре или в октябре?
+r: [Ты будешь|Вы будете] в Москве в сентябре или (в) октябре
+r: [Ты будешь|Вы будете] в сентябре или (в) октябре в Москве
+E: Will you be in Moscow in September or in October?
+e: [Will you be|Are you going to be] in Moscow in September or (in) October
+D: 2
+W: 28 24 2
+
+R: Что ты будешь делать в июне и в июле?
+r: [Что ты будешь делать|Что вы будете делать] в июне и (в) июле
+E: What will you do in June and July?
+e: What [will you do|will you be doing|are you going to do|are you doing] in June and (in) July
+D: 2
+W: 14 13 7 2
+
+R: В марте Олег был в Германии неделю.
+r: {в марте ; Олег был в Германии неделю}
+r: В марте Олег неделю был в Германии
+r: Олег в марте был в Германии неделю
+E: In March Oleg was in Germany for a week.
+e: {in March ; Oleg was in Germany for a week}
+e: {in March ; Oleg spent a week in Germany}
+e: Oleg was in Germany in March for a week
+D: 2
+W: 17 19
+
+R: Весь август я работал и не отдыхал.
+r: [Весь август я работал и не отдыхал|Весь август я работала и не отдыхала|Я работал весь август и не отдыхал|Я работала весь август и не отдыхала|Я весь август работал и не отдыхал|Я весь август работала и не отдыхала]
+E: I worked all August and didn't rest.
+e: I worked [all August|all of August|the whole of August|the entire month of August|all through August] and [did not rest|did not get any rest|got no rest|had no rest|did not take any time off|took no time off|did not take a break|did not have a break]
+e: [All August|All of August|All through August|The whole of August] I worked and [did not rest|did not get any rest|got no rest|had no rest|did not take any time off|took no time off|did not take a break|did not have a break]
+D: 2
+W: 0
+
+R: Я изучаю русский язык уже год.
+r: Я [изучаю|учу] русский (язык) уже год
+r: Я уже год [изучаю|учу] русский (язык)
+r: Уже год я [изучаю|учу] русский (язык)
+E: I have been studying Russian for a year.
+e: I have been [studying|learning] Russian for a year (now|already)
+e: I have already been [studying|learning] Russian for a year
+e: I have studied Russian for a year (now|already)
+e: For a year (now) I have been [studying|learning] Russian
+D: 2
+W: 4
+
+# v.meals | Breakfast, lunch and dinner | Meals, cooking and the mess hall
+
+R: Обед был очень вкусный.
+r: Обед был очень [вкусный|вкусным]
+E: Lunch was very tasty.
+e: [The|] lunch was very [tasty|good|delicious]
+D: 1
+W: 21
+
+R: Почему ты не завтракаешь?
+r: [Почему ты не завтракаешь|Почему вы не завтракаете]
+E: Why don't you eat breakfast?
+e: Why don't you [eat|have] breakfast
+e: Why do you not [eat|have] breakfast
+e: Why aren't you [eating|having] breakfast
+e: Why are you not [eating|having] breakfast
+e: Why do you skip breakfast
+D: 1
+W: 12
+
+R: Завтра завтрак будет в шесть.
+r: [Завтра завтрак|Завтрак завтра] будет в [шесть|6] [часов|утра|часов утра|]
+r: Завтрак будет завтра в [шесть|6] [часов|утра|часов утра|]
+E: Tomorrow breakfast will be at six.
+e: [Tomorrow breakfast|Breakfast tomorrow] [will be|is] at [six [o'clock|a.m.|in the morning|]|6:00 (a.m.)]
+e: Breakfast [will be|is] at [six [o'clock|a.m.|in the morning|]|6:00 (a.m.)] tomorrow
+e: Breakfast [will be|is] tomorrow at [six [o'clock|a.m.|in the morning|]|6:00 (a.m.)]
+D: 1
+W: 10 2
+
+R: На завтрак курсанты едят кашу.
+r: {на завтрак ; курсанты едят кашу}
+r: Курсанты на завтрак едят кашу
+E: The cadets eat porridge for breakfast.
+e: {for breakfast ; [the|] cadets [eat|have|are eating|are having] [porridge|kasha|hot cereal]}
+D: 1
+W: 11
+
+R: Каждый день мы обедаем вместе.
+r: {каждый день ; мы обедаем вместе}
+r: Мы каждый день обедаем вместе
+E: We have lunch together every day.
+e: {every day ; we [have|eat] lunch together}
+D: 1
+W: 23
+
+R: В нашей столовой хорошо готовят.
+r: В нашей столовой [хорошо готовят|готовят хорошо|вкусно готовят|готовят вкусно]
+E: They cook well in our mess hall.
+e: {in our [mess hall|cafeteria|dining hall] ; they cook well}
+e: The [food|cooking] is good in our [mess hall|cafeteria|dining hall]
+e: The [food|cooking] in our [mess hall|cafeteria|dining hall] is good
+e: Our [mess hall|cafeteria|dining hall] has good food
+D: 2
+W: 36 5
+
+R: Мама приготовила на обед рыбу и овощи.
+r: {на обед ; [Мама|Мать|Моя мама] приготовила рыбу и овощи}
+r: [Мама|Мать|Моя мама] приготовила на обед рыбу и овощи
+E: Mom made fish and vegetables for lunch.
+e: {for lunch ; [Mom|Mother|My mom|My mother] [made|cooked|prepared|has made|has cooked|has prepared] fish and vegetables}
+D: 2
+W: 22 5
+
+R: Вчера мы ужинали часов в девять.
+r: {вчера ; мы [ужинали|поужинали] [часов в девять|часов в 9|около девяти (часов)]}
+r: Мы вчера [ужинали|поужинали] [часов в девять|часов в 9|около девяти (часов)]
+E: Yesterday we had dinner at about nine.
+e: {yesterday ; we [had|ate] [dinner|supper] [at about|at around|around|about] [nine [o'clock|p.m.|in the evening|]|9:00 (p.m.)]}
+D: 2
+W: 40
+
+# v.day | The workday | Getting up, sleeping, PT and the gym
+
+R: Дети ещё спят.
+r: Дети [ещё|всё ещё] спят
+E: The children are still asleep.
+e: [The|My|Our] [children|kids] are still [asleep|sleeping]
+D: 1
+W: 32
+
+R: Не вставай, ещё рано.
+r: [Не вставай|Не вставайте] ещё рано
+r: Ещё рано [не вставай|не вставайте]
+E: Don't get up, it's still early.
+e: Do not get up it is still early
+e: Do not get up yet it is (still) early
+e: It is still early do not get up (yet)
+D: 1
+W: 3
+
+R: В выходные я встаю поздно.
+r: {в выходные (дни) ; я встаю поздно}
+r: Я в выходные (дни) встаю поздно
+E: On weekends I get up late.
+e: {[on weekends|on the weekend|on the weekends] ; I get up late}
+D: 1
+W: 3
+
+R: В шесть часов у нас физподготовка.
+r: {в [шесть|6] (часов|утра) ; у нас физподготовка}
+r: У нас в [шесть|6] (часов|утра) физподготовка
+E: We have PT at six o'clock.
+e: {at [six (o'clock)|6:00] ; we have [PT|physical training]}
+e: [PT|Physical training] is at [six (o'clock)|6:00]
+D: 1
+W: 42
+
+R: Наш спортзал на третьем этаже.
+r: Наш спортзал (находится) на третьем этаже
+E: Our gym is on the third floor.
+e: Our gym is (located) on the [third|3rd] floor
+D: 1
+W: 33 44
+
+R: Сделай это сразу, пожалуйста.
+r: [Сделай|Сделайте] это сразу пожалуйста
+r: [Сделай|Сделайте] пожалуйста это сразу
+r: Пожалуйста [сделай|сделайте] это сразу
+E: Please do it right away.
+e: Please do [it|this|that] [right away|at once|immediately|straight away]
+e: Do [it|this|that] [right away|at once|immediately|straight away] please
+D: 1
+W: 7 34
+
+R: Сколько часов ты обычно спишь?
+r: [Сколько часов ты обычно спишь|Сколько часов вы обычно спите]
+E: How many hours do you usually sleep?
+e: How many hours [do you usually sleep|do you normally sleep|of sleep do you usually get]
+D: 2
+W: 32
+
+R: Пора спать: завтра мы встаём в пять.
+r: Пора (идти) спать [завтра мы|мы завтра] [встаём|встанем] в [пять|5] [часов|утра|часов утра|]
+E: It's time for bed: tomorrow we get up at five.
+e: (It is) time [to sleep|to go to sleep|to go to bed|for bed] [tomorrow we [get up|are getting up|will get up|have to get up]|we [get up|are getting up|will get up|have to get up] tomorrow] at [five [o'clock|a.m.|in the morning|]|5:00 (a.m.)]
+D: 2
+W: 26 32 3
+
+# v.senses | Watching, hearing and translating | Смотреть, смотреть на, слышать, переводить
+
+R: Ты слышал новость?
+r: [Ты слышал|Ты слышала|Вы слышали] [новость|новости]
+E: Have you heard the news?
+e: [Have you heard|Did you hear] the news
+D: 1
+W: 29
+
+R: Мой отец любит смотреть спорт.
+r: [Мой отец|Мой папа|Отец|Папа] любит смотреть спорт
+E: My father likes to watch sports.
+e: My [father|dad] [likes|loves] [to watch|watching] [sports|sport]
+e: My [father|dad] enjoys watching [sports|sport]
+D: 1
+W: 30
+
+R: Я люблю смотреть на море.
+r: [Я люблю|Люблю|Мне нравится] смотреть на море
+E: I love looking at the sea.
+e: I [like|love] [to look|looking] at the sea
+e: I enjoy looking at the sea
+D: 1
+W: 31
+
+R: Капитана переводят в Вашингтон.
+E: The captain is being transferred to Washington.
+e: The [captain is|captain's] [being|getting] [transferred|moved|reassigned] to Washington (DC)
+e: They are [transferring|moving|reassigning] the captain to Washington (DC)
+D: 2
+W: 25
+
+R: Переводите эти предложения на английский язык.
+r: [Переводите|Переведите|Переводи|Переведи] эти предложения на английский (язык)
+E: Translate these sentences into English.
+e: Translate these sentences [into|to] English
+D: 2
+W: 25
+
+R: Я ничего не слышу: здесь очень громко.
+r: (Я) ничего не слышу [здесь|тут] очень громко
+r: [Здесь|Тут] очень громко (я) ничего не слышу
+E: I can't hear anything: it's very loud here.
+e: I [can not hear anything|do not hear anything|hear nothing|can hear nothing] it is [very|really] loud here
+e: It is [very|really] loud here I [can not hear anything|do not hear anything|hear nothing|can hear nothing]
+D: 2
+W: 29
+
+R: Мы переводили это письмо весь вечер.
+r: {весь вечер ; мы переводили это письмо}
+r: Мы весь вечер переводили это письмо
+E: We were translating this letter all evening.
+e: {[all evening|all evening long|the whole evening|the entire evening] ; we [were translating|translated] [this|that] letter}
+e: We spent [all evening|the whole evening|the entire evening] translating [this|that] letter
+D: 2
+W: 25
+
+# v.world | Countries and capitals | Страна and столица
+
+R: Россия — очень большая страна.
+E: Russia is a very big country.
+e: Russia is a very [big|large] country
+D: 1
+W: 37
+
+R: Вашингтон — столица США.
+r: [Вашингтон столица США|Столица США Вашингтон|Вашингтон столица Америки|Столица Америки Вашингтон]
+E: Washington is the capital of the US.
+e: Washington (DC) is the capital of [the US|the USA|the United States|the United States of America|America]
+e: The capital of [the US|the USA|the United States|the United States of America|America] is Washington (DC)
+D: 1
+W: 35
+
+R: Какая твоя любимая страна?
+r: [Какая твоя|Какая ваша] любимая страна
+r: Какая у [тебя|вас] любимая страна
+E: What is your favorite country?
+e: [What|Which] is your favorite country
+e: Which country is your favorite
+D: 1
+W: 37
+
+R: Это маленькая страна, но её столица — очень большой город.
+r: [Это маленькая страна|Эта страна маленькая] но её столица очень большой город
+E: This is a small country, but its capital is a very big city.
+e: [This|It] is a [small|little] country but its capital is a very [big|large] city
+e: This country is [small|little] but its capital is a very [big|large] city
+D: 2
+W: 37 35
+
+# v.talk | If, although, what a pity | Если, хотя, жаль, как жаль, раньше
+
+R: Если ты не спишь, иди сюда.
+r: [Если ты не спишь иди сюда|Если вы не спите идите сюда]
+r: [Иди сюда если ты не спишь|Идите сюда если вы не спите]
+E: If you're not asleep, come here.
+e: {if you are not [asleep|sleeping] ; come here}
+D: 2
+W: 8 32
+
+R: Раньше столовая была на первом этаже.
+r: {раньше ; столовая была на первом этаже}
+r: Столовая раньше была на первом этаже
+E: The mess hall used to be on the first floor.
+e: The [mess hall|cafeteria|dining hall] used to be on the [first|1st] floor
+e: {[before|previously|earlier] ; the [mess hall|cafeteria|dining hall] was on the [first|1st] floor}
+D: 2
+W: 27 36 44
+
+R: Как жаль, что ты не будешь на ужине!
+r: Как [жаль|жалко] что [ты не будешь|вы не будете] на ужине
+E: What a pity you won't be at dinner!
+e: What a [pity|shame] (that) you [will not|are not going to] be at [dinner|the dinner|supper]
+D: 3
+W: 15 2 38
+
+R: Жаль, что я раньше не изучал русский язык.
+r: [Жаль|Жалко] что я раньше не [изучал|изучала|учил|учила] русский (язык)
+r: [Жаль|Жалко] что я не [изучал|изучала|учил|учила] русский (язык) раньше
+E: It's a pity I didn't study Russian before.
+e: [It is a pity|It is too bad|Too bad|It is a shame|Pity] (that) I did not [study|learn] Russian [before|earlier]
+e: I wish I had [studied|learned] Russian [before|earlier|sooner]
+D: 3
+W: 9 27
+
+R: Хотя была суббота, курсанты встали в пять.
+r: {хотя (это) была суббота ; курсанты встали в [пять|5] [часов|утра|часов утра|]}
+E: Although it was Saturday, the cadets got up at five.
+e: {[Although|Though|Even though] it was Saturday ; [the|] cadets got up at [five [o'clock|a.m.|in the morning|]|5:00 (a.m.)]}
+D: 3
+W: 43 3
+
+R: Если я сделаю перевод сегодня, завтра я буду отдыхать.
+r: {если я [сделаю перевод сегодня|сегодня сделаю перевод] ; [завтра я|я завтра] [буду отдыхать|отдохну]}
+E: If I finish the translation today, I'll rest tomorrow.
+e: {if I [finish|do|complete|get done with] [the|my] translation today ; [I will [rest|relax|be resting|be relaxing|have a rest|take a break] tomorrow|tomorrow I will [rest|relax|be resting|be relaxing|have a rest|take a break]]}
+e: {if I get [the|my] translation done today ; [I will [rest|relax|be resting|be relaxing|have a rest|take a break] tomorrow|tomorrow I will [rest|relax|be resting|be relaxing|have a rest|take a break]]}
+D: 3
+W: 8 7
+
+R: Хотя я не люблю готовить, вчера я приготовил ужин.
+r: {хотя я не люблю готовить ; [вчера я приготовил ужин|я вчера приготовил ужин|я приготовил ужин вчера]}
+r: {хотя я не люблю готовить ; [вчера я приготовила ужин|я вчера приготовила ужин|я приготовила ужин вчера]}
+E: Although I don't like to cook, yesterday I made dinner.
+e: {[Although|Though|Even though] I do not like [cooking|to cook] ; [yesterday I [made|cooked] [dinner|supper]|I [made|cooked] [dinner|supper] yesterday]}
+D: 3
+W: 43 5 38
+
+# mix | Mixed review | This lesson's words with verbs of motion, times, commands and clauses from earlier lessons
+
+R: Я не слышал, как ты встала.
+r: Я не [слышал|слышала] как [ты встал|ты встала|вы встали]
+E: I didn't hear you get up.
+e: I did not hear you [get up|getting up]
+e: I did not hear when you got up
+D: 2
+W: 29 3
+
+R: Борис приготовил на ужин отличные блины.
+r: {на ужин ; Борис приготовил отличные блины}
+r: Борис приготовил на ужин отличные блины
+E: Boris made excellent crepes for dinner.
+e: {for [dinner|supper] ; Boris [made|cooked|has made] [excellent|great] [crepes|pancakes|blini|blinis|bliny]}
+D: 2
+W: 39 5
+
+R: В июле мы будем ездить на море каждую неделю.
+r: {в июле ; мы будем [ездить|ходить] на море каждую неделю}
+r: {в июле ; мы будем каждую неделю [ездить|ходить] на море}
+E: In July we will go to the sea every week.
+e: {in July ; we [will go|will be going|are going to go] to the [sea|beach|seaside|shore] every week}
+D: 2
+W: 13 19 2
+
+R: Сегодня мы будем ужинать поздно: папа ещё на работе.
+r: {сегодня ; мы [будем ужинать|поужинаем] поздно} [папа|отец] [ещё|всё ещё] на работе
+r: Мы сегодня [будем ужинать|поужинаем] поздно [папа|отец] [ещё|всё ещё] на работе
+E: We'll have dinner late today: Dad is still at work.
+e: {today ; we [will have|will eat|are having|are going to have|will be having] [dinner|supper] late} [Dad is|Dad's|Father is|my dad is|my dad's|my father is|my father's] still at work
+D: 2
+W: 40 2
+
+R: Курсанты, слушайте внимательно: завтра физподготовка будет в пять утра.
+r: Курсанты [слушайте внимательно|внимательно слушайте] [завтра физподготовка будет|физподготовка завтра будет|завтра физподготовка|завтра у нас физподготовка|завтра у вас физподготовка] в [пять|5] (часов) утра
+E: Cadets, listen carefully: tomorrow PT will be at five in the morning.
+e: Cadets listen [carefully|closely|attentively] [tomorrow [PT|physical training] [will be|is]|[PT|physical training] tomorrow [will be|is]|[PT|physical training] [will be|is] tomorrow] at [five|5:00] [a.m.|in the morning]
+D: 3
+W: 42 2
+
+R: Раньше я ходил в спортзал каждый день, а теперь хожу только в субботу.
+r: [Раньше я ходил|Раньше я ходила|Я раньше ходил|Я раньше ходила] в спортзал каждый день [а|но] [теперь|сейчас] (я хожу|хожу) только [в субботу|по субботам]
+E: I used to go to the gym every day, but now I only go on Saturdays.
+e: I used to go to the gym every day [but|and] now I [only go|go only] on [Saturdays|Saturday]
+e: [Before|Previously|Earlier] I went to the gym every day [but|and] now I [only go|go only] on [Saturdays|Saturday]
+e: I used to go to the gym every day [but|and] now only on Saturdays
+D: 3
+W: 27 33
+
+R: Наш преподаватель всегда смотрит на часы, когда мы пишем диктант.
+r: {[наш преподаватель|наша преподавательница|наш учитель|наша учительница] всегда смотрит на часы ; когда мы пишем диктант}
+E: Our teacher always looks at the clock when we write a dictation.
+e: {our [teacher|instructor] always looks at [the clock|his watch|her watch] ; when we [write|are writing|take|are taking|have] a dictation}
+D: 3
+W: 31

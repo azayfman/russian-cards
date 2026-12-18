@@ -1,0 +1,481 @@
+// Lesson 32, vocabulary: branches of the armed forces, supplies and transport, orders and reconnaissance, fire, attack and defense, losses and captivity
+
+# v.forces | Branches of service | The Army, Navy, Air Force, Marines and Airborne, infantry and artillery, and what people wear on duty
+
+R: Мой брат служит в армии.
+r: [Мой|] брат [служит|] в армии
+E: My brother serves in the army.
+e: My brother [serves|is serving|is] in the [army|military]
+D: 1
+W: 0
+
+R: Сестра Нины служит в военно-воздушных силах.
+r: Сестра Нины служит [в военно-воздушных силах|в ВВС]
+r: У Нины сестра служит [в военно-воздушных силах|в ВВС]
+r: [Нинина сестра|Сестра у Нины] служит [в военно-воздушных силах|в ВВС]
+E: Nina's sister serves in the Air Force.
+e: Nina's sister [serves|is serving|is] in the Air Force
+D: 1
+W: 16
+
+R: Вы служили в военно-морском флоте?
+r: [Вы служили|Ты служил|Ты служила] [в военно-морском флоте|в ВМФ|во флоте|на флоте]
+E: Did you serve in the Navy?
+e: [Did you serve|Have you served|Were you] in the Navy
+D: 1
+W: 17
+
+R: Отец Ивана служил в морской пехоте.
+r: [Отец|Папа] Ивана служил в морской пехоте
+r: У Ивана [отец|папа] служил в морской пехоте
+r: [Отец|Папа] у Ивана служил в морской пехоте
+E: Ivan's father served in the Marine Corps.
+e: Ivan's [father|dad] [served|was] in the [Marine Corps|Marines]
+e: Ivan's [father|dad] was a Marine
+D: 1
+W: 34
+
+R: На службе Анна не носит кольцо.
+r: {на службе ; Анна не носит [кольцо|кольца]}
+r: Анна на службе не носит [кольцо|кольца]
+r: [На службе Анна|Анна на службе] [кольцо|кольца] не носит
+E: Anna doesn't wear a ring on duty.
+e: {[on duty|at work|while on duty|while at work|when she is on duty|when she is at work] ; Anna does not wear [a|her] ring}
+D: 1
+W: 40
+
+R: Олег хочет служить в воздушно-десантных войсках.
+r: Олег хочет служить [в воздушно-десантных войсках|в ВДВ]
+E: Oleg wants to serve in the Airborne troops.
+e: Oleg wants to [serve in|be in] the Airborne [troops|forces|]
+D: 2
+W: 18 20
+
+R: У России и США очень мощные вооружённые силы.
+r: У [России и [у|] [США|Америки]|[США|Америки] и [у|] России] [есть|] очень [мощные|сильные] вооружённые силы
+r: Вооружённые силы [России и [США|Америки]|[США|Америки] и России] очень [мощные|сильные]
+E: Russia and the U.S. have very powerful armed forces.
+e: [Russia and [the U.S.|the US|the USA|the United States|America]|[The U.S.|The US|The USA|The United States|America] and Russia] have very [powerful|strong|mighty] armed forces
+e: The armed forces of [Russia and [the U.S.|the US|the USA|the United States|America]|[the U.S.|the US|the USA|the United States|America] and Russia] are very [powerful|strong|mighty]
+e: [Russia's and America's|America's and Russia's] armed forces are very [powerful|strong|mighty]
+D: 2
+W: 21 35
+
+R: Дедушка служил в пехоте, а его брат — в артиллерии.
+r: [Мой|] [дедушка|дед] служил в пехоте а его брат [служил|] в артиллерии
+E: My grandfather served in the infantry, and his brother in the artillery.
+e: [My grandfather|My grandpa|Grandpa|Grandfather] served in the infantry [and|while|but] his brother [served|was|] in the artillery
+D: 2
+W: 47 1
+
+# v.supply | Supplies and transport | Carrying, leading and hauling ammunition, provisions, medical supplies, shells and equipment
+
+R: Несите боеприпасы сюда!
+r: [Несите|Неси|Принесите|Принеси] {боеприпасы ; сюда}
+E: Bring the ammunition here!
+e: [Bring|Carry] [the|] [ammunition|ammo] [here|over here]
+D: 1
+W: 38 3
+
+R: На складе нет медикаментов.
+r: [На складе нет медикаментов|На складе медикаментов нет|Медикаментов на складе нет]
+E: There are no medical supplies at the depot.
+e: There are [no|not any] medical supplies [in|at] the [depot|warehouse|storehouse]
+e: The [depot|warehouse|storehouse] [has no|does not have any|does not have] medical supplies
+D: 1
+W: 72 33
+
+R: Что везёт этот грузовик?
+r: Что [везёт этот грузовик|этот грузовик везёт]
+E: What is this truck carrying?
+e: What is [this|that] truck [carrying|hauling|transporting|bringing]
+D: 1
+W: 7
+
+R: Кто водил вас по складу?
+r: Кто [водил вас|вас водил|водил тебя|тебя водил] по складу
+r: Кто {[показывал|показал] ; [вам|тебе]} склад
+E: Who showed you around the depot?
+e: Who [showed|took|walked|led] you around the [depot|warehouse|storehouse]
+e: Who gave you a tour of the [depot|warehouse|storehouse]
+D: 1
+W: 14 72
+
+R: Лейтенант ведёт курсантов к зенитным орудиям.
+r: Лейтенант ведёт курсантов к [зенитным орудиям|зениткам]
+E: The lieutenant is leading the cadets to the antiaircraft guns.
+e: The lieutenant is [leading|taking|walking] [the|] cadets to the [antiaircraft|anti-aircraft|AA] guns
+D: 2
+W: 8 31 32
+
+R: Каждую неделю этот вертолёт возит продовольствие на остров.
+r: {каждую неделю ; этот вертолёт возит [продовольствие на остров|на остров продовольствие|продукты на остров|на остров продукты]}
+r: Этот вертолёт каждую неделю возит [продовольствие на остров|на остров продовольствие|продукты на остров|на остров продукты]
+E: Every week this helicopter takes provisions to the island.
+e: {every week ; [this|that] helicopter [takes|carries|transports|brings|flies|delivers|hauls] [provisions|rations|food|food supplies] to the island}
+D: 2
+W: 19 60
+
+R: Мы три дня везли технику через горы.
+r: {[три|3] дня ; мы везли технику через горы}
+r: Мы [три|3] дня везли технику через горы
+E: For three days we were hauling the equipment across the mountains.
+e: {for three days ; we [were hauling|hauled|were transporting|transported|were moving|moved|were taking|took|were carrying|carried|were driving|drove] [the|] equipment [across|through|over] the mountains}
+D: 2
+W: 7 75
+
+R: Всю ночь мы носили снаряды со склада к орудиям.
+r: {всю ночь ; мы носили снаряды [со склада|от склада] к орудиям}
+r: Мы всю ночь носили снаряды [со склада|от склада] к орудиям
+E: All night we carried shells from the depot to the guns.
+e: {[all night|all night long|the whole night] ; we [carried|were carrying|hauled|were hauling] [the|] [shells|projectiles|rounds] from the [depot|warehouse|storehouse] to the guns}
+D: 3
+W: 39 73 72
+
+# v.orders | Orders, tasks and intelligence | Giving and carrying out orders and tasks, reconnaissance, information and combat readiness
+
+R: Я не могу выполнить этот приказ.
+r: [Я|] не могу [выполнить|выполнять] этот приказ
+E: I can't carry out this order.
+e: I [cannot|am not able to|am unable to] [carry out|follow|execute|obey|fulfill|complete] [this|that] [order|command]
+e: I [cannot|am not able to|am unable to] carry [this|that] [order|command] out
+D: 1
+W: 23 58
+
+R: Какие сведения есть у разведки?
+r: Какие сведения [есть|] у разведки
+r: Какие у разведки [есть|] сведения
+r: Какая информация [есть|] у разведки
+r: Какая у разведки [есть|] информация
+E: What information does intelligence have?
+e: What [information|intel|findings] does [intelligence|reconnaissance|recon] have
+D: 1
+W: 63 68
+
+R: Дети, почему вы так плохо ведёте себя?
+r: [Дети|Ребята] почему вы [так плохо ведёте себя|ведёте себя так плохо|так плохо себя ведёте|себя так плохо ведёте]
+E: Kids, why are you behaving so badly?
+e: [Kids|Children] why are you [behaving|acting] so badly
+e: [Kids|Children] why do you [behave|act] so badly
+e: [Kids|Children] why are you being so bad
+D: 1
+W: 11
+
+R: Полк находится в полной боевой готовности.
+r: Полк [находится|] в полной боевой готовности
+E: The regiment is at full combat readiness.
+e: The regiment is [at|in|in a state of] full combat readiness
+e: The regiment is fully [combat ready|ready for combat]
+D: 2
+W: 2
+
+R: Командир поставил перед нами трудную задачу.
+r: Командир поставил {перед нами ; [трудную|тяжёлую|сложную] задачу}
+r: Командир [поставил|дал] нам [трудную|тяжёлую|сложную] задачу
+E: The commander gave us a difficult task.
+e: The [commander|commanding officer] [gave|assigned|set] us a [difficult|hard|tough] [task|mission]
+e: The [commander|commanding officer] [gave|assigned] a [difficult|hard|tough] [task|mission] to us
+e: The [commander|commanding officer] set a [difficult|hard|tough] [task|mission] [for|before] us
+D: 2
+W: 27 26
+
+R: Кто приказал взорвать мост?
+r: Кто [приказал|дал приказ|отдал приказ] взорвать мост
+E: Who gave the order to blow up the bridge?
+e: Who gave the order to blow [up the bridge|the bridge up]
+e: Who [ordered|told] [them|you|us] to blow [up the bridge|the bridge up]
+e: Who ordered the bridge [blown up|to be blown up]
+D: 2
+W: 59 13
+
+R: Капитан приказал нам занять позицию на горе.
+r: Капитан [приказал нам|дал нам приказ|отдал нам приказ] занять позицию [на горе|на холме]
+E: The captain ordered us to take up a position on the hill.
+e: The captain [ordered|told|commanded] us to [take up|occupy|take] a position on the [hill|mountain]
+e: The captain gave us [an|the] order to [take up|occupy|take] a position on the [hill|mountain]
+D: 2
+W: 59 30 52
+
+R: Наш разведчик знает, где находится склад противника.
+r: Наш разведчик знает где [находится|] [склад противника|склад врага|вражеский склад]
+r: Наш разведчик знает где у [противника|врага] склад
+E: Our scout knows where the enemy's depot is.
+e: Our [scout|recon scout|reconnaissance scout|intelligence officer|intel officer] knows where the [enemy's|enemy|adversary's|opponent's] [depot|warehouse|storehouse|supply depot] is [located|]
+D: 3
+W: 64 72 61
+
+# v.fire | Fire and hits | Opening fire, hitting targets, shells and bullets, shooting down aircraft
+
+R: Кто открыл огонь первым?
+r: Кто [открыл огонь [первым|первый]|[первым|первый] открыл огонь]
+E: Who opened fire first?
+e: Who [opened fire first|first opened fire|was the first to open fire|fired first]
+D: 1
+W: 43 42
+
+R: Ты попал в цель?
+r: [Ты попал|Ты попала|Вы попали] в цель
+E: Did you hit the target?
+e: [Did you hit|Have you hit] the target
+D: 1
+W: 53 79
+
+R: Почему зенитки не ведут огонь?
+r: Почему [зенитки|зенитные орудия] не [ведут огонь|стреляют]
+r: Почему не [ведут огонь|стреляют] [зенитки|зенитные орудия]
+E: Why aren't the antiaircraft guns firing?
+e: Why are not the [antiaircraft|anti-aircraft|AA] guns [firing|shooting]
+e: Why are the [antiaircraft|anti-aircraft|AA] guns not [firing|shooting]
+D: 1
+W: 10 32
+
+R: Мы сбили два вертолёта, но потеряли самолёт.
+r: Мы сбили [два|2] вертолёта но [мы|] потеряли [один|] самолёт
+E: We shot down two helicopters but lost a plane.
+e: We [shot down two helicopters|shot two helicopters down|downed two helicopters] [but|yet|but we|yet we] lost [a plane|an airplane|an aircraft|one plane|one airplane|one aircraft]
+D: 2
+W: 67 74
+
+R: Снаряд попал в склад, и мы услышали взрыв.
+r: Снаряд попал [в склад|на склад] и мы [услышали|слышали] взрыв
+E: The shell hit the depot, and we heard an explosion.
+e: [The|A] [shell|projectile|round] [hit|struck] the [depot|warehouse|storehouse] and we heard [an explosion|the explosion|a blast|the blast]
+D: 2
+W: 73 53 72 12
+
+R: Пуля попала в стену прямо над моей головой.
+r: Пуля попала в стену прямо над [моей|] головой
+E: The bullet hit the wall right above my head.
+e: [The|A] bullet [hit|struck] the wall [right|just|directly|] [above|over] my head
+D: 2
+W: 62 53
+
+R: Снаряды падали всё ближе и ближе к нашей позиции.
+r: Снаряды падали всё ближе [и ближе|] к нашей позиции
+r: Снаряды падали ближе и ближе к нашей позиции
+E: The shells were falling closer and closer to our position.
+e: [The|] [shells|projectiles|rounds] [were falling|fell|kept falling|were landing|landed|kept landing] [closer and closer|ever closer|nearer and nearer] to our position
+D: 3
+W: 73 46 52
+
+# v.attack | Attack, defense and retreat | The enemy, battles, the offensive, defensive positions, encirclement and retreat
+
+R: Враг совсем близко!
+r: [Враг|Противник] [совсем|очень] близко
+r: [Враг|Противник] совсем рядом
+E: The enemy is very close!
+e: The [enemy|foe|adversary] is [very|really] [close|near]
+D: 1
+W: 22
+
+R: В городе идёт бой.
+r: [В городе идёт бой|Бой идёт в городе|В городе идут бои|Бои идут в городе]
+E: There is fighting in the city.
+e: There is [fighting|a battle|a fight|combat] [going on|taking place|underway|] in the [city|town]
+e: [A battle|Fighting|Combat] is [going on|taking place|underway] in the [city|town]
+e: In the [city|town] there is [fighting|a battle|a fight|combat] [going on|taking place|]
+D: 1
+W: 5 4
+
+R: Отступление было очень тяжёлым.
+r: Отступление было очень [тяжёлым|тяжёлое|трудным|трудное]
+E: The retreat was very hard.
+e: The retreat was very [hard|difficult|tough|rough]
+D: 1
+W: 45
+
+R: Мой прадедушка воевал против Германии.
+r: [Мой|] [прадедушка|прадед] воевал [против Германии|с Германией]
+E: My great-grandfather fought against Germany.
+e: My [great-grandfather|great-grandpa] [fought|fought against|waged war against|was at war with|went to war against] Germany
+D: 1
+W: 15
+
+R: Наши войска перешли в наступление на севере.
+r: {на севере ; наши войска [перешли|пошли] в наступление}
+r: Наши войска на севере [перешли|пошли] в наступление
+E: Our troops went on the offensive in the north.
+e: {in the north ; our [troops|forces] [went on the offensive|went over to the offensive|took the offensive|assumed the offensive|launched an offensive|went on the attack]}
+D: 2
+W: 20 37 36
+
+R: Ночью рота заняла оборону в лесу.
+r: {ночью ; рота заняла оборону в лесу}
+r: Рота ночью заняла оборону в лесу
+E: At night the company took up a defensive position in the forest.
+e: {[at night|during the night|in the night|overnight] ; [the|a] company [took up|occupied|assumed] [a defensive position|defensive positions] in the [forest|woods]}
+e: {[at night|during the night|in the night|overnight] ; [the|a] company set up [a defense|defenses|its defenses|a defensive position|defensive positions] in the [forest|woods]}
+D: 2
+W: 28 29 41
+
+R: Рота весь день вела бой в деревне.
+r: {весь день ; рота вела [бой|бои] в деревне}
+r: Рота весь день вела [бой|бои] в деревне
+E: The company was fighting in the village all day.
+e: {[all day|all day long|the whole day|the entire day] ; [the|a] company [was fighting|fought|was in combat|was engaged in combat|was waging a battle|waged a battle|was conducting a battle|conducted a battle] in the village}
+e: [The|A] company [was fighting|fought] [all day|all day long|the whole day|the entire day] in the village
+D: 2
+W: 9 4
+
+R: Три дня полк был в окружении, но не сдался.
+r: {[три|3] дня ; полк был [в окружении|окружён]} но [он|] не сдался
+r: Полк [три|3] дня был [в окружении|окружён] но [он|] не сдался
+E: For three days the regiment was encircled, but it did not surrender.
+e: {for three days ; the regiment was [encircled|surrounded|in encirclement]} but [it|] [did not surrender|did not give up|never surrendered|never gave up]
+D: 2
+W: 44 69
+
+R: Противник открыл огонь по нашим позициям, когда мы обедали.
+r: {[противник|враг] открыл огонь по нашим позициям ; [когда|пока] мы обедали}
+E: The enemy opened fire on our positions while we were having lunch.
+e: {the [enemy|adversary|opponent] opened fire [on|at|upon] our positions ; [while|when|as] we were [having lunch|eating lunch|at lunch]}
+D: 3
+W: 61 43 52
+
+R: Наши солдаты уничтожили три бронетранспортёра, которые везли пехоту противника.
+r: Наши солдаты уничтожили [три|3] [бронетранспортёра|БТР] [которые|что] везли [пехоту противника|пехоту врага|вражескую пехоту]
+E: Our soldiers destroyed three armored personnel carriers that were carrying enemy infantry.
+e: Our soldiers [destroyed|have destroyed|wiped out|took out|knocked out] three [armored personnel carriers|APCs] [that|which] [were carrying|were transporting|carried|transported] [enemy|the enemy's|the enemy|the adversary's] infantry
+e: Our soldiers [destroyed|have destroyed|wiped out|took out|knocked out] three [armored personnel carriers|APCs] [carrying|transporting] [enemy|the enemy's|the enemy|the adversary's] infantry
+D: 3
+W: 78 6 7 47 61
+
+# v.losses | Losses, captivity and the wounded | Killed and wounded, losses in men and equipment, prisoners, surrender, falling
+
+R: Командир ранен, но жив.
+r: Командир ранен но [он|] [жив|живой]
+E: The commander is wounded but alive.
+e: The [commander|commanding officer] is wounded but [he is|] [still|] alive
+e: The [commander|commanding officer] [was|has been] wounded but [he is|is] [still|] alive
+D: 1
+W: 65 24
+
+R: Сколько убитых и раненых?
+r: Сколько [убитых и раненых|раненых и убитых]
+E: How many killed and wounded are there?
+e: How many [killed and wounded|dead and wounded|wounded and killed|wounded and dead] [are there|do we have|]
+e: How many [people|men|soldiers] [were|have been] [killed and wounded|wounded and killed]
+D: 1
+W: 77 65
+
+R: Как ваш брат попал в плен?
+r: Как [ваш|твой] брат попал в плен
+r: Как попал в плен [ваш|твой] брат
+E: How did your brother get captured?
+e: How [did your brother get captured|was your brother captured|was your brother taken prisoner|did your brother get taken prisoner|did your brother become a prisoner|did your brother end up a prisoner|did your brother end up as a prisoner|did your brother end up in captivity|did your brother fall prisoner|did your brother wind up a prisoner|did your brother end up being captured]
+D: 1
+W: 54 48
+
+R: Сколько людей погибло на этой войне?
+r: Сколько [людей|человек] [погибло|умерло] [на этой войне|в этой войне]
+E: How many people died in this war?
+e: How many people [died|were killed|perished|have died|have been killed|lost their lives|fell] in [this|that] war
+D: 2
+W: 51
+
+R: Самолёт упал в озеро недалеко от города.
+r: {недалеко от города ; самолёт упал в озеро}
+E: The plane fell into a lake not far from the town.
+e: [The plane|A plane|The airplane|An airplane|The aircraft|An aircraft] [fell into|crashed into|crashed in|went down in|went down into|came down in] [a|the] lake [not far from|near|close to] [the town|town|the city]
+D: 2
+W: 46
+
+R: Почему наша рота несёт такие большие потери?
+r: Почему наша рота несёт такие [большие|тяжёлые] потери
+r: Почему у нашей роты такие [большие|тяжёлые] потери
+E: Why is our company suffering such heavy losses?
+e: Why is our company [suffering|taking|sustaining|having|incurring] such [heavy|big|great|large|serious] losses
+e: Why does our company [suffer|take|sustain|have|incur] such [heavy|big|great|large|serious] losses
+D: 2
+W: 57 56
+
+R: Каждый день мы теряем живую силу и технику.
+r: {каждый день ; мы теряем [живую силу и технику|технику и живую силу|людей и технику|технику и людей]}
+r: Мы каждый день теряем [живую силу и технику|технику и живую силу|людей и технику|технику и людей]
+E: Every day we are losing personnel and equipment.
+e: {every day ; we [are losing|lose] [personnel and equipment|manpower and equipment|men and equipment|troops and equipment|equipment and personnel|equipment and manpower|equipment and men]}
+D: 2
+W: 74 25 75
+
+R: Вчера разведчики взяли в плен лётчика.
+r: {вчера ; разведчики взяли [в плен лётчика|лётчика в плен|в плен пилота|пилота в плен]}
+r: Разведчики вчера взяли [в плен лётчика|лётчика в плен|в плен пилота|пилота в плен]
+E: Yesterday the scouts captured a pilot.
+e: {yesterday ; [the|] [scouts|recon scouts|reconnaissance scouts] [captured a pilot|took a pilot prisoner|took a pilot captive]}
+D: 2
+W: 49 64
+
+R: Раненых везут в тыл на вертолётах.
+r: Раненых везут в тыл [на вертолётах|на вертолёте|вертолётами]
+r: Раненых на [вертолётах|вертолёте] везут в тыл
+r: Раненых везут [на вертолётах|на вертолёте|вертолётами] в тыл
+E: The wounded are being taken to the rear by helicopter.
+e: [The wounded|The wounded soldiers|Wounded soldiers] are being [taken|transported|carried|flown|evacuated|moved|brought] to the rear [by helicopter|by helicopters|in helicopters|on helicopters]
+e: They are [taking|transporting|carrying|flying|evacuating|moving|bringing] the wounded to the rear [by helicopter|by helicopters|in helicopters|on helicopters]
+D: 2
+W: 65 7 76
+
+R: Солдаты противника бросили оружие и сдались в плен.
+r: [Солдаты противника|Солдаты врага|Вражеские солдаты] бросили [своё|] оружие и сдались [в плен|]
+E: The enemy soldiers threw down their weapons and surrendered.
+e: [The enemy|Enemy|The enemy's|The adversary's] soldiers [threw down|dropped|laid down|put down|threw away] their [weapons|arms|guns] and [surrendered|gave themselves up]
+D: 2
+W: 61 70 69
+
+R: Пленные сказали, что у них нет продовольствия.
+r: Пленные [сказали|говорили] что у них нет [продовольствия|продуктов]
+E: The prisoners said that they had no provisions.
+e: The [prisoners|POWs|captives|prisoners of war] said [that|] they [had|have] no [provisions|rations|food|food supplies]
+e: The [prisoners|POWs|captives|prisoners of war] said [that|] they [did|do] not have [any|] [provisions|rations|food|food supplies]
+D: 3
+W: 50 60
+
+# mix | Mixed review | The lesson's words with grammar from earlier lessons: стать + instrumental, borrowing, «который», «у + genitive» in the past, reasons
+
+R: Это просто потеря времени.
+r: Это [просто|только|всего лишь] [потеря|трата] времени
+E: This is just a waste of time.
+e: [This|That|It] is [just|simply|only|nothing but] a waste of time
+D: 1
+W: 55
+
+R: Моя цель — стать офицером военно-морского флота.
+r: Моя цель стать [офицером военно-морского флота|офицером ВМФ|офицером флота|морским офицером]
+E: My goal is to become a Navy officer.
+e: My [goal|aim|objective] is to become [a Navy officer|an officer in the Navy|a naval officer]
+D: 2
+W: 79 17
+
+R: Можно занять у тебя пятьсот рублей до пятницы?
+r: Можно [занять у тебя|у тебя занять|занять у вас|у вас занять] [пятьсот|500] рублей до пятницы
+r: Можно я займу у [тебя|вас] [пятьсот|500] рублей до пятницы
+r: [Можно мне|Могу я] [занять у тебя|у тебя занять|занять у вас|у вас занять] [пятьсот|500] рублей до пятницы
+E: Can I borrow five hundred rubles from you until Friday?
+e: [Can|Could|May] I borrow five hundred [rubles|roubles] [from you|] [until|till] Friday
+e: [Can|Could|Will|Would] you lend me five hundred [rubles|roubles] [until|till] Friday
+D: 2
+W: 28
+
+R: После боя у солдат совсем не было сил.
+r: {после боя ; у солдат совсем не [было|осталось] сил}
+r: У солдат после боя совсем не [было|осталось] сил
+E: After the battle the soldiers had no strength left at all.
+e: {after the [battle|fight|fighting] ; the soldiers had no [strength|energy] [left|] at all}
+e: {after the [battle|fight|fighting] ; the soldiers did not have any [strength|energy] [left|] at all}
+e: {after the [battle|fight|fighting] ; the soldiers were [completely|totally|utterly] exhausted}
+D: 2
+W: 4 71
+
+R: Мы потеряли много времени, потому что грузовик сломался.
+r: Мы [потеряли много времени|много времени потеряли] [потому что|так как|из-за того что] [грузовик сломался|сломался грузовик|у нас сломался грузовик]
+E: We lost a lot of time because the truck broke down.
+e: We [lost|wasted] [a lot of|lots of|a great deal of] time because [the|our] truck [broke down|had broken down]
+D: 3
+W: 74
+
+R: Это самый мощный взрыв, который я когда-нибудь слышал.
+r: Это самый [мощный|сильный] взрыв [который|что] я [когда-нибудь|когда-либо] [слышал|слышала]
+E: This is the most powerful explosion I have ever heard.
+e: [This|That|It] is the [most powerful|mightiest|strongest] [explosion|blast] [that|] I [have ever heard|ever heard]
+D: 3
+W: 66 35 12

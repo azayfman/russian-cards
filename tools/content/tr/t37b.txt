@@ -1,0 +1,528 @@
+# v.forecast | Weather and forecasts | What forecasters expect: snowfall, downpours, blizzards, fronts and icy roads
+
+R: Завтра ожидается снегопад.
+r: Снегопад ожидается завтра
+r: На завтра ожидается снегопад
+E: Snowfall is expected tomorrow.
+e: {tomorrow ; [snowfall|a snowfall|snow] is expected}
+e: [Snowfall|A snowfall|Snow] is expected for tomorrow
+e: {tomorrow ; [they are expecting|they expect] [snowfall|a snowfall|snow]}
+D: 1
+W: 33 59
+
+R: Утром выпал мокрый снег.
+r: Мокрый снег выпал утром
+E: Wet snow fell in the morning.
+e: {[in the morning|this morning] ; wet snow fell}
+D: 1
+W: 6 22
+
+R: Для октября это аномальная погода.
+r: Это аномальная погода для октября
+E: This is abnormal weather for October.
+e: [This|That] is [abnormal|atypical|unusual] weather for October
+e: For October [this|that] is [abnormal|atypical|unusual] weather
+e: [This|That] weather is [abnormal|atypical|unusual] for October
+D: 1
+W: 0
+
+R: Холодный фронт принесёт сильные ливни.
+r: Холодный фронт принесёт ( с собой ) сильные ливни
+E: A cold front will bring heavy downpours.
+e: [A|The] cold front [will bring|is going to bring] [heavy downpours|heavy showers|heavy rains|heavy rain|torrential rain|torrential rains|torrential downpours]
+D: 1
+W: 79 16
+
+R: Накануне синоптики предупредили о метели.
+r: {накануне ; синоптики [предупредили|предупреждали] о метели}
+r: Синоптики накануне [предупредили|предупреждали] о метели
+E: The day before, the forecasters warned of a blizzard.
+e: {[the day before|a day earlier|the previous day|on the previous day] ; [the|] [weather forecasters|forecasters|weathermen] [warned|had warned] [of|about] [a|the] [blizzard|snowstorm]}
+D: 1
+W: 24 48 21
+
+R: Синоптики обещают сухую и тёплую погоду на выходные.
+r: {на выходные ; синоптики обещают [сухую и тёплую|тёплую и сухую] погоду}
+r: Синоптики на выходные обещают [сухую и тёплую|тёплую и сухую] погоду
+E: The forecasters are promising dry, warm weather for the weekend.
+e: {for the weekend ; [the|] [weather forecasters|forecasters|weathermen] [are promising|promise|are predicting|predict|are forecasting|forecast] [dry warm|dry and warm|warm dry|warm and dry] weather}
+D: 2
+W: 58 69
+
+R: Метель бушевала всю ночь, и утром трассу закрыли.
+r: [Метель бушевала всю ночь|Всю ночь бушевала метель] и [утром [трассу|шоссе] закрыли|[трассу|шоссе] закрыли утром|утром закрыли [трассу|шоссе]]
+r: [Метель бушевала всю ночь|Всю ночь бушевала метель] и утром [трасса была закрыта|шоссе было закрыто]
+E: The blizzard raged all night, and in the morning the highway was closed.
+e: [The|A] [blizzard|snowstorm] [raged|was raging] all night ( long ) and [in the morning the highway was closed|the highway was closed in the morning|in the morning they closed the highway|they closed the highway in the morning]
+D: 2
+W: 2 21 72
+
+R: Из-за гололедицы на трассе было много аварий.
+r: {из-за [гололедицы|гололёда] ; на [трассе|шоссе] [было|произошло|случилось] много аварий}
+r: {из-за [гололедицы|гололёда] ; [было|произошло|случилось] много аварий на [трассе|шоссе]}
+r: На [трассе|шоссе] из-за [гололедицы|гололёда] [было|произошло|случилось] много аварий
+E: Because of the slick conditions, there were many accidents on the highway.
+e: {[because of|due to] [the|] [slick conditions|slick roads|icy roads|icy conditions|black ice|ice] ; there were [many|a lot of|lots of] accidents on the highway}
+e: {[because of|due to] [the|] [slick conditions|slick roads|icy roads|icy conditions|black ice|ice] ; [many|a lot of|lots of] accidents [happened|occurred] on the highway}
+e: On the highway there were [many|a lot of|lots of] accidents [because of|due to] [the|] [slick conditions|slick roads|icy roads|icy conditions|black ice|ice]
+D: 2
+W: 8 72
+
+R: Циклон принёс снег, а антициклон принесёт мороз.
+r: Циклон принёс ( с собой ) снег [а|и] антициклон принесёт ( с собой ) мороз
+E: The low-pressure system brought snow, and the high-pressure system will bring frost.
+e: [The low-pressure system|A low-pressure system|The low-pressure area|A low-pressure area|An area of low pressure|The area of low pressure] brought snow [and|but|while] [the high-pressure system|a high-pressure system|the high-pressure area|a high-pressure area|an area of high pressure|the area of high pressure|the anticyclone|an anticyclone] [will bring|is going to bring] [frost|freezing weather|freezing cold|a freeze|bitter cold|severe cold]
+D: 2
+W: 80 1
+
+R: Из-за непогоды железнодорожного сообщения с Мурманском нет уже двое суток.
+r: Из-за непогоды железнодорожного сообщения с Мурманском нет уже [двое суток|2 суток|два дня|2 дня]
+r: Из-за непогоды уже [двое суток|2 суток|два дня|2 дня] нет железнодорожного сообщения с Мурманском
+r: Уже [двое суток|2 суток|два дня|2 дня] из-за непогоды нет железнодорожного сообщения с Мурманском
+r: Железнодорожного сообщения с Мурманском нет уже [двое суток|2 суток|два дня|2 дня] из-за непогоды
+E: Because of the bad weather, there has been no rail service to Murmansk for two days now.
+e: {[because of|due to] ( the ) [bad|inclement|foul|severe] weather ; there has [been no|not been any] [rail|train|railroad|railway] service to Murmansk for [two days|48 hours|two days and nights|two full days] [now|already|]}
+e: {[because of|due to] ( the ) [bad|inclement|foul|severe] weather ; there has [been no|not been any] [rail|train|railroad|railway] service to Murmansk now for [two days|48 hours|two days and nights|two full days]}
+e: For [two days|48 hours] ( now ) there has [been no|not been any] [rail|train|railroad|railway] service to Murmansk [because of|due to] ( the ) [bad|inclement|foul|severe] weather
+D: 3
+W: 29 61 68
+
+# v.water | Water, mud and avalanches | Downpours, floods, mudflows, landslides and snow coming down the mountains
+
+R: После дождей начались оползни.
+r: Оползни начались после дождей
+E: Landslides started after the rains.
+e: {after the [rains|rain] ; [landslides|the landslides] [started|began|set in]}
+D: 1
+W: 35
+
+R: После ливня на трассе много грязи.
+r: {после ливня ; на [трассе|шоссе] много грязи}
+r: На [трассе|шоссе] после ливня много грязи
+E: After the downpour there is a lot of mud on the highway.
+e: {after the [downpour|heavy rain|rainstorm|cloudburst] ; there is [a lot of|lots of] mud on the highway}
+D: 1
+W: 16 72 9
+
+R: Мощный поток воды унёс две машины.
+r: [Мощный|Сильный] поток воды унёс [две|2] [машины|автомобиля]
+r: [Две|2] [машины|автомобиля] унёс [мощный|сильный] поток воды
+E: A powerful stream of water carried away two cars.
+e: [A|The] [powerful|strong|mighty] [stream|torrent|flow|current|rush] of water [carried away|swept away|washed away] two cars
+e: [A|The] [powerful|strong|mighty] [stream|torrent|flow|current|rush] of water [carried|swept|washed] two cars away
+e: Two cars were [carried away|swept away|washed away] by [a|the] [powerful|strong|mighty] [stream|torrent|flow|current|rush] of water
+D: 1
+W: 46
+
+R: Сель разрушил несколько домов у реки.
+r: Сель разрушил несколько домов [у реки|около реки|возле реки|рядом с рекой]
+r: [У реки|Около реки|Возле реки|Рядом с рекой] сель разрушил несколько домов
+E: A mudflow destroyed several houses by the river.
+e: [A|The] [mudflow|mud flow|mudslide] [destroyed|wrecked|has destroyed] [several|a few|a number of] houses [by|near|next to|beside|close to] the river
+e: [Several|A few|A number of] houses [by|near|next to|beside|close to] the river were destroyed by [a|the] [mudflow|mud flow|mudslide]
+D: 2
+W: 57 52
+
+R: Накануне свадьбы на город обрушился ливень.
+r: {накануне свадьбы ; на город обрушился ливень}
+r: {накануне свадьбы ; ливень обрушился на город}
+r: На город накануне свадьбы обрушился ливень
+E: On the eve of the wedding, a downpour hit the town.
+e: {[on the eve of|the day before|on the day before] [the|our|their] wedding ; [a|the] [downpour|rainstorm|cloudburst] [hit|struck|lashed|pounded] the [town|city]}
+e: {[on the eve of|the day before|on the day before] [the|our|their] wedding ; [heavy|torrential] rain [hit|struck|lashed|pounded] the [town|city]}
+D: 2
+W: 25 31 16
+
+R: За сутки вода в реке поднялась до критического уровня.
+r: {за сутки ; вода в реке поднялась до критического уровня}
+r: Вода в реке за сутки поднялась до критического уровня
+r: {за сутки ; уровень воды в реке поднялся до критического ( уровня )}
+E: In 24 hours, the water in the river rose to the critical level.
+e: {[in|within|over] [24 hours|a day|one day|a single day] ; the water in the river rose to [the|a] critical level}
+e: {[in|within|over] [24 hours|a day|one day|a single day] ; the river rose to [the|a] critical level}
+e: {[in|within|over] [24 hours|a day|one day|a single day] ; the [water level|level of the water] in the river rose to [the|a] critical [point|mark]}
+D: 2
+W: 68 43 13 77
+
+R: Огромная лавина обрушилась на гостиницу в горах.
+r: {в горах ; огромная лавина обрушилась на гостиницу}
+r: На гостиницу в горах обрушилась огромная лавина
+E: A huge avalanche hit a hotel in the mountains.
+e: [A huge|A massive|A giant|An enormous|The huge|The enormous|The massive|The giant] avalanche [hit|struck|slammed into|crashed down on|came down on|fell on] [a|the] [hotel in the mountains|mountain hotel]
+e: {in the mountains ; [a huge|a massive|a giant|an enormous|the huge|the enormous|the massive|the giant] avalanche [hit|struck|slammed into|crashed down on|came down on|fell on] [a|the] hotel}
+D: 2
+W: 15 31
+
+R: Из-за схода лавины трасса закрыта на сутки.
+r: {из-за [схода лавины|лавины] ; [трасса закрыта|шоссе закрыто] [на сутки|на день|на один день]}
+r: [Трасса|Шоссе] [на сутки|на день] [закрыта|закрыто] из-за [схода лавины|лавины]
+E: The highway is closed for a day because of an avalanche.
+e: {the highway [is|has been] closed for [a day|24 hours|one day|a full day] ; [because of|due to] [an|the] avalanche}
+D: 2
+W: 70 15 72 68
+
+# v.fire | Fire and smoke | Flames, smoke, helicopters and fighting fires around the clock
+
+R: Из окна шёл чёрный дым.
+r: Чёрный дым шёл из окна
+E: Black smoke was coming out of the window.
+e: Black smoke [was coming|was pouring|was billowing|was rising|came|poured] [out of|from] the window
+e: There was black smoke [coming|pouring|billowing] [out of|from] the window
+D: 1
+W: 10
+
+R: Над крышей поднималось пламя.
+r: Пламя поднималось над крышей
+E: Flames were rising above the roof.
+e: [Flames|The flames] [were rising|rose] [above|over] the roof
+e: [Fire|The fire] [was rising|rose] [above|over] the roof
+D: 1
+W: 40 43
+
+R: Жилой дом полностью сгорел.
+r: Жилой дом сгорел полностью
+r: Жилое здание [полностью сгорело|сгорело полностью]
+E: The apartment building burned down completely.
+e: [The|An] apartment building [burned down completely|completely burned down|burned down entirely|burned to the ground|was completely burned down|has completely burned down|has burned down completely]
+e: [The|A] residential building [burned down completely|completely burned down|burned down entirely|burned to the ground|was completely burned down|has completely burned down|has burned down completely]
+D: 1
+W: 11 44
+
+R: Спасатели остановили распространение огня.
+r: Спасатели остановили распространение [огня|пожара|пламени]
+E: The rescuers stopped the spread of the fire.
+e: [The|] rescuers [stopped|halted|have stopped] the spread of the [fire|flames|blaze]
+e: [The|] rescuers [stopped|have stopped] the fire from spreading
+D: 1
+W: 63 54
+
+R: Над городом летают вертолёты МЧС.
+r: Вертолёты МЧС летают над городом
+E: Emergency Services Agency helicopters are flying over the city.
+e: [The|] [Emergency Services Agency|Emergency Services|Emergencies Ministry|EMERCOM] helicopters [are flying|fly] [over|above] the [city|town]
+e: Helicopters [of|from] the [Emergency Services Agency|Emergencies Ministry|Ministry of Emergency Situations|Ministry for Emergency Situations|emergency services] [are flying|fly] [over|above] the [city|town]
+D: 2
+W: 3 23
+
+R: Пожар в лесу тушат круглые сутки.
+r: [Пожар в лесу|Лесной пожар] тушат [круглые сутки|круглосуточно]
+r: [Круглые сутки|Круглосуточно] тушат [пожар в лесу|лесной пожар]
+E: The forest fire is being fought around the clock.
+e: The [forest fire|fire in the forest|wildfire] is being [fought|put out|extinguished] [around the clock|round the clock|day and night|24 hours a day]
+e: They are fighting the [forest fire|fire in the forest|wildfire] [around the clock|round the clock|day and night|24 hours a day]
+D: 2
+W: 73 14
+
+R: Пожар на складе ликвидировали только к утру.
+r: Пожар на складе [ликвидировали|потушили] только к утру
+r: Только к утру [ликвидировали|потушили] пожар на складе
+r: Пожар на складе был [ликвидирован|потушен] только к утру
+E: The warehouse fire was put out only by morning.
+e: The [warehouse fire|fire at the warehouse|fire in the warehouse] was [put out|extinguished] only by [morning|the morning]
+e: The [warehouse fire|fire at the warehouse|fire in the warehouse] was only [put out|extinguished] by [morning|the morning]
+e: The [warehouse fire|fire at the warehouse|fire in the warehouse] was not [put out|extinguished] until [morning|the morning]
+e: They put out the [warehouse fire|fire at the warehouse|fire in the warehouse] only by [morning|the morning]
+e: They did not put out the [warehouse fire|fire at the warehouse|fire in the warehouse] until [morning|the morning]
+D: 2
+W: 17 73
+
+R: Пожар бушевал трое суток, а дым видели даже в Москве.
+r: [Пожар бушевал [трое суток|3 суток|три дня|3 дня]|[Трое суток|3 суток|Три дня|3 дня] бушевал пожар] [а|и] [дым был виден|дым видели] даже в Москве
+E: The fire raged for three days, and the smoke was seen even in Moscow.
+e: The fire [raged|was raging] for [three days|72 hours|three days and nights] [and|while] the smoke [could be seen|was seen|was visible] [even in Moscow|even from Moscow|as far away as Moscow]
+e: The fire [raged|was raging] for [three days|72 hours|three days and nights] and [people|you] could see the smoke [even in Moscow|even from Moscow|as far away as Moscow]
+e: The fire [raged|was raging] for [three days|72 hours|three days and nights] and even in Moscow [people|you] could see the smoke
+D: 3
+W: 2 68 10
+
+# v.damage | Damage and losses | Storms and tremors, power lines, the scale of destruction and what it costs
+
+R: Ветер сорвал с меня шапку.
+r: Ветер сорвал [шапку с меня|с моей головы шапку|шапку с моей головы]
+E: The wind tore my hat off.
+e: The wind [tore|ripped|blew|snatched] my [hat|cap] off ( my head )
+e: The wind [tore|ripped|blew|snatched] off my [hat|cap]
+e: The wind [tore|ripped|blew|snatched] the [hat|cap] off my head
+D: 1
+W: 66
+
+R: Спасатели ещё не знают масштаб разрушений.
+r: Спасатели [ещё|пока] не знают [масштаб|масштаба] разрушений
+r: Масштаб разрушений спасатели [ещё|пока] не знают
+E: The rescuers do not know the extent of the destruction yet.
+e: [The|] rescuers do not know the [extent|scale|scope] of the [destruction|devastation|damage] yet
+e: [The|] rescuers do not yet know the [extent|scale|scope] of the [destruction|devastation|damage]
+e: [The|] rescuers still do not know the [extent|scale|scope] of the [destruction|devastation|damage]
+D: 1
+W: 63 20 53
+
+R: Против стихии мы ничего не можем сделать.
+r: {против стихии ; мы ничего не можем сделать}
+r: {со стихией ; мы ничего не можем сделать}
+r: Мы не можем ничего сделать [против стихии|со стихией]
+r: Против стихии мы не можем ничего сделать
+E: We can do nothing against the forces of nature.
+e: We [can do nothing|cannot do anything] against [the forces of nature|the elements|nature|natural forces]
+e: There is nothing we can do against [the forces of nature|the elements|nature|natural forces]
+e: Against [the forces of nature|the elements|nature] we [can do nothing|cannot do anything]
+D: 2
+W: 67
+
+R: Удар молнии разрушил крышу старой церкви.
+r: Крышу старой церкви разрушил удар молнии
+E: A lightning strike destroyed the roof of the old church.
+e: [A|The] [lightning strike|bolt of lightning|lightning bolt|stroke of lightning] destroyed the roof of [the|an] old church
+e: [A|The] [lightning strike|bolt of lightning|lightning bolt|stroke of lightning] destroyed the old church's roof
+e: Lightning destroyed the roof of [the|an] old church
+e: The roof of the old church was destroyed by [a|] [lightning strike|bolt of lightning|lightning bolt|stroke of lightning]
+e: The roof of the old church was destroyed by lightning
+D: 2
+W: 75 52
+
+R: После второго толчка старый мост обрушился.
+r: {после второго толчка ; старый мост обрушился}
+r: После второго толчка обрушился старый мост
+E: After the second tremor, the old bridge collapsed.
+e: {after the second [tremor|jolt|shock] ; the old bridge [collapsed|fell down|caved in|came down]}
+D: 2
+W: 71 31
+
+R: После урагана на линиях электропередачи много повреждений.
+r: {после урагана ; на линиях [электропередачи|электропередач] много повреждений}
+r: На линиях [электропередачи|электропередач] после урагана много повреждений
+E: After the hurricane there is a lot of damage to the power lines.
+e: {after the [hurricane|gale|windstorm] ; there is [a lot of|lots of|extensive] damage to the power lines}
+e: {after the [hurricane|gale|windstorm] ; the power lines [are|have been] badly damaged}
+D: 2
+W: 76 19 42
+
+R: После землетрясения триста человек остались без крова.
+r: {после землетрясения ; [триста|300] человек [остались|осталось] без крова}
+r: После землетрясения без крова [остались|осталось] [триста|300] человек
+E: After the earthquake, three hundred people were left homeless.
+e: {after the earthquake ; 300 people were left [homeless|without a roof over their heads|without shelter|without homes|without a home]}
+D: 2
+W: 38 37
+
+R: После паводка десять населённых пунктов остались без связи.
+r: {после паводка ; [десять|10] населённых пунктов [остались|осталось] без связи}
+r: После паводка без связи [остались|осталось] [десять|10] населённых пунктов
+E: After the flooding, ten settlements were left without communications.
+e: {after the [flood|flooding|floods] ; 10 [settlements|populated areas|residential areas|towns and villages|communities|localities] were left without [communications|communication|any communication|phone service]}
+D: 2
+W: 39 27 37
+
+R: Убытки от паводка уже превысили сто тысяч рублей.
+r: Убытки от паводка уже превысили [сто тысяч|100 тысяч|100 000|100000] рублей
+E: The losses from the flooding have already exceeded a hundred thousand rubles.
+e: [The|] [losses|economic losses|damages] [from|caused by] the [flood|flooding] have already [exceeded|surpassed|topped] 100000 rubles
+e: [The|] [losses|economic losses|damages] [from|caused by] the [flood|flooding] already [exceeded|surpassed|topped] 100000 rubles
+e: [The|] [losses|economic losses|damages] [from|caused by] the [flood|flooding] have [exceeded|surpassed|topped] 100000 rubles already
+D: 2
+W: 74 39 47
+
+R: По предварительным оценкам, ущерб составил двести тысяч рублей.
+r: {по предварительным [оценкам|данным] ; [ущерб составил|убытки составили] [двести тысяч|200 тысяч|200 000|200000] рублей}
+r: Ущерб по предварительным [оценкам|данным] составил [двести тысяч|200 тысяч|200 000|200000] рублей
+r: Убытки по предварительным [оценкам|данным] составили [двести тысяч|200 тысяч|200 000|200000] рублей
+E: According to preliminary estimates, the damage came to two hundred thousand rubles.
+e: {according to preliminary [estimates|data|figures] ; the damage [came to|amounted to|was|totaled] 200000 rubles}
+e: {according to preliminary [estimates|data|figures] ; the [damages|losses] [came to|amounted to|were|totaled] 200000 rubles}
+D: 3
+W: 41 78 62
+
+R: Электроснабжение в посёлке полностью восстановили только через трое суток.
+r: [Электроснабжение в [посёлке|деревне|селе]|В [посёлке|деревне|селе] электроснабжение] [полностью восстановили|восстановили полностью] только через [трое суток|3 суток|три дня|3 дня]
+r: Только через [трое суток|3 суток|три дня|3 дня] [в [посёлке|деревне|селе] полностью восстановили электроснабжение|электроснабжение в [посёлке|деревне|селе] полностью восстановили]
+r: Электроснабжение в [посёлке|деревне|селе] было полностью восстановлено только через [трое суток|3 суток|три дня|3 дня]
+E: Power in the village was fully restored only three days later.
+e: [The|] [power|electricity|power supply|electrical power|electric power] in the [village|settlement|town] was [fully|completely] restored only [three days|72 hours|three days and nights] later
+e: [The|] [power|electricity|power supply|electrical power|electric power] in the [village|settlement|town] was only [fully|completely] restored [three days|72 hours|three days and nights] later
+e: [The|] [power|electricity|power supply|electrical power|electric power] in the [village|settlement|town] was not [fully|completely] restored until [three days|72 hours|three days and nights] later
+e: They [fully|completely] restored [the|] [power|electricity|power supply] in the [village|settlement|town] only [three days|72 hours] later
+e: They only [fully|completely] restored [the|] [power|electricity|power supply] in the [village|settlement|town] [three days|72 hours] later
+D: 3
+W: 85 44 5 68
+
+# v.rescue | Emergency response | Declaring emergencies, evacuating residents, searching for the missing
+
+R: На заводе произошло чрезвычайное происшествие.
+r: {на заводе ; [произошло|случилось] [чрезвычайное происшествие|ЧП]}
+r: [Чрезвычайное происшествие|ЧП] [произошло|случилось] на заводе
+E: An emergency occurred at the plant.
+e: {at the [plant|factory] ; [an emergency|an incident|an emergency incident|an emergency situation] [occurred|happened|took place]}
+e: There was [an emergency|an incident|an emergency incident] at the [plant|factory]
+D: 1
+W: 82 81
+
+R: Некоторые жители отказались уезжать.
+r: Некоторые жители отказались [уезжать|уехать|уходить|уйти]
+E: Some residents refused to leave.
+e: [Some|Some of the|Certain] residents [refused to leave|would not leave]
+D: 1
+W: 28 12
+
+R: Население посёлка составляет восемьсот человек.
+r: Население [посёлка|деревни|села] ( составляет ) [восемьсот|800] человек
+E: The population of the village is eight hundred people.
+e: The [population of the [village|settlement|town]|[village|settlement|town] population|[village's|settlement's|town's] population] [is|amounts to|totals|stands at] 800 ( people )
+e: The [village|settlement|town] has a population of 800 ( people )
+D: 1
+W: 26 62
+
+R: Сильный ветер осложнил эвакуацию жителей.
+r: Сильный ветер осложнил эвакуацию [жителей|населения]
+E: The strong wind complicated the evacuation of the residents.
+e: [The|A] strong wind [complicated|hampered] the evacuation of [the|] residents
+e: [The|] strong winds [complicated|hampered] the evacuation of [the|] residents
+e: [The|A] strong wind made the evacuation of [the|] residents [more difficult|harder|more complicated]
+e: [The|] strong winds made the evacuation of [the|] residents [more difficult|harder|more complicated]
+D: 1
+W: 36 83 12
+
+R: Об этом ЧП нам сообщили соседи.
+r: ( Наши ) соседи [сообщили|рассказали] нам об этом [ЧП|чрезвычайном происшествии|происшествии]
+r: Об этом [ЧП|чрезвычайном происшествии|происшествии] нам [сообщили|рассказали] ( наши ) соседи
+r: Нам об этом [ЧП|чрезвычайном происшествии|происшествии] [сообщили|рассказали] ( наши ) соседи
+E: Our neighbors told us about this incident.
+e: [The|Our] neighbors [told|informed|notified] us [about|of] this [incident|emergency]
+e: [The|Our] neighbors let us know about this [incident|emergency]
+e: We [learned|heard|found out] about this [incident|emergency] from [the|our] neighbors
+D: 1
+W: 60 81
+
+R: Спасательная операция продолжается уже вторые сутки.
+r: Спасательная операция [продолжается|идёт] уже [вторые сутки|двое суток|2 суток|второй день|два дня|2 дня]
+r: Уже [вторые сутки|двое суток|2 суток|второй день|два дня|2 дня] [продолжается|идёт] спасательная операция
+E: The rescue effort has been going on for two days now.
+e: The rescue [effort|operation] has been [going on|continuing|under way|underway] for [two days|48 hours|two days and nights] [now|already|]
+e: The rescue [effort|operation] is [now|already|] in its second day
+e: For [two days|48 hours] ( now ) the rescue [effort|operation] has been [going on|continuing|under way|underway]
+D: 1
+W: 64 68
+
+R: Из-за метели мы оказались в пробке на трассе.
+r: {из-за метели ; мы оказались в пробке на [трассе|шоссе]}
+r: Мы из-за метели оказались в пробке на [трассе|шоссе]
+E: Because of the blizzard, we ended up in a traffic jam on the highway.
+e: {[because of|due to] the [blizzard|snowstorm] ; we [ended up|found ourselves|got stuck|got caught|were stuck] in a traffic jam on the highway}
+D: 2
+W: 21 34 72
+
+R: Режим ЧС объявили в трёх районах области.
+r: [Режим ЧС|Режим чрезвычайной ситуации] [объявили|объявлен|был объявлен] в [трёх|3] районах области
+r: В [трёх|3] районах области [объявили|объявлен|был объявлен] [режим ЧС|режим чрезвычайной ситуации]
+E: A state of emergency was declared in three districts of the region.
+e: {[a|the] state of emergency [was declared|has been declared|was announced|has been announced] ; in three [districts|areas] of the [region|oblast]}
+e: {[a|the] state of emergency [was declared|has been declared] ; in three of the region's [districts|areas]}
+e: They [declared|announced] a state of emergency in three [districts|areas] of the [region|oblast]
+D: 2
+W: 56 32 30
+
+R: Спасатели до сих пор ищут троих пропавших без вести.
+r: Спасатели [до сих пор|всё ещё|ещё] ищут [троих|трёх|3] пропавших без вести
+r: До сих пор спасатели ищут [троих|трёх|3] пропавших без вести
+E: Rescuers are still searching for three missing people.
+e: [The|] rescuers are still [searching for|looking for] three missing [people|persons]
+e: [The|] rescuers are still [searching for|looking for] three people who [are missing|went missing]
+D: 2
+W: 63 51
+
+R: Жители получили экстренное предупреждение от МЧС.
+r: Жители получили от МЧС экстренное предупреждение
+r: От МЧС жители получили экстренное предупреждение
+E: The residents received an emergency warning from the Emergency Services Agency.
+e: [The|] residents [received|got] [an emergency|an urgent] warning from [the Emergency Services Agency|the Emergencies Ministry|the Ministry of Emergency Situations|the Ministry for Emergency Situations|EMERCOM|the emergency services|emergency services]
+D: 2
+W: 12 84 49 23
+
+R: Из-за паводка детям пришлось неделю учиться дома.
+r: {из-за паводка ; детям пришлось [неделю [учиться|заниматься] дома|[учиться|заниматься] дома неделю]}
+r: Детям из-за паводка пришлось [неделю [учиться|заниматься] дома|[учиться|заниматься] дома неделю]
+E: Because of the flooding, the children had to study at home for a week.
+e: {[because of|due to] the [flood|flooding|floods] ; [the|] [children|kids] had to [study|learn|do their schoolwork] at home for a week}
+D: 2
+W: 39 50
+
+R: Эвакуация жителей началась в половине третьего ночи.
+r: Эвакуация жителей началась [в половине третьего|в полтретьего|в два тридцать|в 2:30] ночи
+r: [В половине третьего|В полтретьего|В два тридцать|В 2:30] ночи началась эвакуация жителей
+E: The evacuation of the residents began at half past two in the morning.
+e: The evacuation of [the|] residents [began|started] at [half past two|two thirty|2:30] [in the morning|at night|a.m.]
+e: They [began|started] evacuating [the|] residents at [half past two|two thirty|2:30] [in the morning|at night|a.m.]
+e: At [half past two|two thirty|2:30] [in the morning|at night|a.m.] the evacuation of [the|] residents [began|started]
+D: 3
+W: 83 12
+
+R: Спустя месяц жители всё ещё ликвидируют последствия паводка.
+r: [Спустя месяц|Через месяц] жители [всё ещё|до сих пор|ещё] ликвидируют последствия паводка
+r: Жители [всё ещё|до сих пор] ликвидируют последствия паводка спустя месяц
+E: A month later, the residents are still cleaning up after the flood.
+e: {[a month|one month] later ; [the|] residents are still cleaning up after the [flood|flooding]}
+e: {[a month|one month] later ; [the|] residents are still [cleaning up|dealing with|clearing up] the aftermath of the [flood|flooding]}
+e: {[a month|one month] later ; [the|] residents are still dealing with the consequences of the [flood|flooding]}
+D: 3
+W: 65 17 18 45 12
+
+# mix | Mixed review | Disaster words with который, если, чтобы, -нибудь, participles and по + dative
+
+R: Разрушенные дома восстановят только к лету.
+r: Только к лету восстановят разрушенные дома
+r: Разрушенные дома будут восстановлены только к лету
+E: The destroyed houses will be rebuilt only by summer.
+e: [The|] destroyed houses will [be rebuilt|be restored] only by [summer|the summer]
+e: [The|] destroyed houses will only [be rebuilt|be restored] by [summer|the summer]
+e: [The|] destroyed houses will not [be rebuilt|be restored] until [summer|the summer]
+e: They will [rebuild|restore] the destroyed houses only by [summer|the summer]
+e: They will not [rebuild|restore] the destroyed houses until [summer|the summer]
+D: 2
+W: 52 5
+
+R: Позвони мне, если на трассе будет гололёд.
+r: [Позвони|Позвоните] мне если на [трассе|шоссе] будет [гололёд|гололедица]
+r: Если на [трассе|шоссе] будет [гололёд|гололедица] [позвони|позвоните] мне
+E: Call me if there is ice on the highway.
+e: {[call me|give me a call|phone me] ; if [there is ice on the highway|there are icy conditions on the highway|the highway is icy|the highway gets icy]}
+D: 2
+W: 7 72
+
+R: Кто-нибудь знает, когда восстановят электроснабжение?
+r: Кто-нибудь знает когда [восстановят электроснабжение|электроснабжение восстановят|будет восстановлено электроснабжение|электроснабжение будет восстановлено]
+E: Does anyone know when the power will be restored?
+e: Does [anyone|anybody] know when [the|] [power|electricity|power supply|electric power] [will be|is going to be] restored
+e: Does [anyone|anybody] know when they [will restore|are going to restore] [the|] [power|electricity|power supply]
+D: 2
+W: 5 85
+
+R: Новость о сходе лавины быстро распространилась по городу.
+r: Новость [о сходе лавины|о лавине] [быстро распространилась|распространилась быстро] по [городу|всему городу]
+r: Новости [о сходе лавины|о лавине] [быстро распространились|распространились быстро] по [городу|всему городу]
+r: По [городу|всему городу] быстро [распространилась новость|распространились новости] [о сходе лавины|о лавине]
+E: The news of the avalanche quickly spread through the town.
+e: [The|] news [of|about] the avalanche [quickly spread|spread quickly|rapidly spread|spread rapidly] [through|around|across|throughout|all over] the [town|city]
+D: 2
+W: 70 55
+
+R: Спасатели сделали всё возможное, чтобы найти пропавших без вести.
+r: Спасатели сделали [всё возможное|всё что могли] чтобы найти пропавших без вести
+E: The rescuers did everything possible to find the missing people.
+e: [The|] rescuers did [everything possible|everything they could|all they could|everything in their power|all that was possible] to find the missing [people|persons]
+e: [The|] rescuers did [everything possible|everything they could|all they could] to find [the people|those] who [were missing|had gone missing|went missing]
+D: 2
+W: 63 4 51
+
+R: Синоптик, который предупредил нас о метели, оказался прав.
+r: Синоптик который [предупредил|предупреждал] нас о метели оказался [прав|правым]
+E: The forecaster who warned us about the blizzard turned out to be right.
+e: The [weather forecaster|forecaster|weatherman] [who|that] [warned|had warned] us [about|of] the [blizzard|snowstorm] [turned out to be right|turned out right|proved right|proved to be right]
+D: 3
+W: 58 48 34 21
+
+R: Если уровень воды поднимется ещё выше, возможна эвакуация.
+r: Если уровень воды поднимется ещё выше [возможна|будет возможна] эвакуация
+r: [Эвакуация возможна|Возможна эвакуация] если уровень воды поднимется ещё выше
+E: If the water level rises any higher, an evacuation is possible.
+e: {if the [water level|level of the water] [rises|goes|gets] [any|even|] higher ; [an evacuation|evacuation] [is|will be] possible}
+e: {if the [water level|level of the water] [rises|goes|gets] [any|even|] higher ; there [may|might|could] be an evacuation}
+D: 3
+W: 77 43 4 83

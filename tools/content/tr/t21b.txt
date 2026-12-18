@@ -5,6 +5,7 @@
 R: У неё карие глаза.
 r: У неё глаза карие
 r: Глаза у неё карие
+r: Её глаза карие
 E: She has brown eyes.
 e: [She has got|She's got] brown eyes
 e: Her eyes are brown
@@ -21,6 +22,8 @@ W: 65
 
 R: Закрой рот и открой глаза!
 r: Закройте рот и откройте глаза
+r: Закрой рот, открой глаза
+r: Закройте рот, откройте глаза
 E: Close your mouth and open your eyes!
 e: [Close|Shut] your mouth and open your eyes
 D: 1
@@ -54,6 +57,8 @@ R: Какого роста твой брат?
 r: Какого роста [твой|ваш] брат
 r: Какой рост у [твоего|вашего] брата
 r: Какой у [твоего|вашего] брата рост
+r: [Твой|Ваш] брат какого роста
+r: Какого роста у [тебя|вас] брат
 E: How tall is your brother?
 e: What is your brother's height
 e: What height is your brother
@@ -63,6 +68,7 @@ W: 48
 R: Какое у него телосложение?
 r: Какое телосложение у него
 r: Какого он телосложения
+r: У него какое телосложение
 E: What is his build?
 e: What is his [build|physique|body type]
 e: What [kind of|sort of|] [build|physique] does he have
@@ -73,7 +79,7 @@ D: 1
 W: 63
 
 R: Мой отец высокого роста, а мама низкого.
-r: [Мой|] [отец|папа] высокого роста, а [моя|] [мама|мать] [низкого|низкого роста|невысокого|невысокого роста|маленького роста]
+r: [Мой|] [отец|папа] высокого роста, а [моя|] [мама|мать] [низкого|низкого роста|невысокого|невысокого роста|маленького роста|невысокая|низкая|маленькая]
 r: [Мой|] [отец|папа] высокий, а [моя|] [мама|мать] [низкого роста|невысокого роста|маленького роста|невысокая|низкая|маленькая]
 E: My father is tall, and my mother is short.
 e: My [father|dad] is tall, [and|but|while|whereas] [my mother|my mom|Mom|Mother] is short
@@ -94,7 +100,7 @@ D: 2
 W: 70 40 54 50
 
 R: У дедушки слабые ноги, поэтому он ходит медленно.
-r: У [моего|] [дедушки|деда] слабые ноги, поэтому он {ходит ; медленно}
+r: У [моего|] [дедушки|деда] слабые ноги, [поэтому|и поэтому|так что] он {ходит ; медленно}
 E: Grandpa has weak legs, so he walks slowly.
 e: [Grandpa|Grandfather|Granddad|My grandpa|My grandfather|My granddad] [has|has got] weak legs, [so|that is why|which is why|therefore|thus] he walks slowly
 e: [Grandpa's|Grandfather's|My grandpa's|My grandfather's] legs are weak, [so|that is why|which is why|therefore|thus] he walks slowly
@@ -122,6 +128,7 @@ W: 62
 
 R: Как выглядит твоя сестра?
 r: Как выглядит [твоя|ваша] сестра
+r: Как [твоя|ваша] сестра выглядит
 E: What does your sister look like?
 e: How does your sister look
 D: 1
@@ -132,6 +139,8 @@ r: {сегодня ; [ты очень хорошо выглядишь|ты вы�
 r: {сегодня ; [вы очень хорошо выглядите|вы выглядите очень хорошо]}
 r: Ты сегодня выглядишь очень хорошо
 r: Вы сегодня [очень хорошо выглядите|выглядите очень хорошо]
+r: Ты очень хорошо сегодня выглядишь
+r: Вы очень хорошо сегодня выглядите
 E: You look very good today.
 e: {today ; you look [very good|very nice|very well|really good|really nice|great]}
 e: {today ; you are looking [very good|very nice|very well|really good|really nice|great]}
@@ -182,6 +191,7 @@ W: 39 15
 R: Мои братья очень похожи друг на друга.
 r: Мои братья очень похожи [друг на друга|]
 r: Мои братья очень друг на друга похожи
+r: Мои братья друг на друга очень похожи
 E: My brothers look very much alike.
 e: My brothers [look|are] [very much|a lot|very] alike
 e: My brothers [look|are] very similar [to each other|to one another|]
@@ -196,7 +206,7 @@ W: 45 18
 # v.age | Age, profession and dates | Asking how old someone is, what they do and what the date is
 
 R: Ты знаешь, сколько ей лет?
-r: [Ты знаешь|Вы знаете|Знаешь|Знаете|Ты не знаешь|Вы не знаете], сколько ей лет
+r: [Ты знаешь|Вы знаете|Знаешь|Знаете|Ты не знаешь|Вы не знаете|Не знаешь|Не знаете], сколько ей лет
 E: Do you know how old she is?
 e: Do you know [how old she is|what her age is|her age]
 D: 1
@@ -214,6 +224,7 @@ r: Кто [твой|ваш] [отец|папа] по профессии
 r: Кто по профессии [твой|ваш] [отец|папа]
 r: Какая профессия у [твоего|вашего] [отца|папы]
 r: Какая у [твоего|вашего] [отца|папы] профессия
+r: Кем работает [твой|ваш] [отец|папа]
 E: What is your father's profession?
 e: What is your [father's|dad's] [profession|occupation|job|line of work]
 e: What does your [father|dad] do [for a living|for work|professionally|]
@@ -229,7 +240,7 @@ D: 2
 W: 19 20
 
 R: Наш командир — мужчина среднего возраста.
-r: Наш командир — [мужчина|человек] [среднего возраста|средних лет]
+r: Наш командир — [это|] [мужчина|человек] [среднего возраста|средних лет]
 E: Our commander is a middle-aged man.
 e: Our [commander|commanding officer|CO] is a [middle-aged man|man of middle age]
 D: 2
@@ -248,7 +259,7 @@ W: 69
 
 R: В нашем институте работает известный учёный.
 r: Известный учёный работает в нашем институте
-r: У нас в институте работает известный учёный
+r: [В нашем институте|У нас в институте] работает [один|] известный учёный
 E: A well-known scientist works at our institute.
 e: [A|The] [well-known|famous|renowned|prominent|noted] [scientist|scholar] [works|is working] [at|in] our institute
 e: There is a [well-known|famous|renowned|prominent|noted] [scientist|scholar] [working|who works] [at|in] our institute
@@ -266,9 +277,7 @@ W: 31
 # v.memory | Remembering and meeting | Помнить, вспомнить, забыть, встретить and clauses with который
 
 R: Ты помнишь, как его зовут?
-r: [Ты помнишь|Вы помните|Помнишь|Помните], как его зовут
-r: [Ты помнишь|Вы помните|Помнишь|Помните] его имя
-r: [Ты не помнишь|Вы не помните|Не помнишь|Не помните], как его зовут
+r: [Ты помнишь|Вы помните|Помнишь|Помните|Ты не помнишь|Вы не помните|Не помнишь|Не помните] [как его зовут|его имя]
 E: Do you remember his name?
 e: Do you remember [his name|what his name is|what he is called]
 D: 1
@@ -288,6 +297,7 @@ R: Вчера я встретил в магазине старого друга.
 r: {вчера ; я [встретил|встретила] в магазине [старого друга|своего старого друга|старую подругу|свою старую подругу]}
 r: {вчера ; я [встретил|встретила] [старого друга|своего старого друга|старую подругу|свою старую подругу] в магазине}
 r: Вчера в магазине я [встретил|встретила] [старого друга|своего старого друга|старую подругу|свою старую подругу]
+r: Вчера я в магазине [встретил|встретила] [старого друга|своего старого друга|старую подругу|свою старую подругу]
 r: Я вчера [встретил|встретила] в магазине [старого друга|своего старого друга|старую подругу|свою старую подругу]
 r: Я вчера [встретил|встретила] [старого друга|своего старого друга|старую подругу|свою старую подругу] в магазине
 r: Я вчера в магазине [встретил|встретила] [старого друга|своего старого друга|старую подругу|свою старую подругу]
@@ -315,7 +325,7 @@ D: 3
 W: 10 21
 
 R: Мужчина, которого мы встретили вчера, — мой сосед.
-r: [Мужчина|Человек], которого мы {встретили ; вчера}, [это|] мой сосед
+r: [Мужчина|Человек|Тот мужчина|Тот человек], которого мы {встретили ; вчера}, [это|] мой сосед
 E: The man we ran into yesterday is my neighbor.
 e: The man [whom|who|that|] we [ran into|met|bumped into|encountered] yesterday is my neighbor
 e: The man [whom|who|that|] we [ran into|met|bumped into|encountered] yesterday is a neighbor of mine
@@ -336,6 +346,8 @@ r: [Давай|Давайте] [немного|] побегаем после р�
 r: После работы [давай|давайте] [немного|] побегаем
 r: [Давай|Давайте] пойдём [бегать|побегать|побегаем] после работы
 r: [Пойдём|Пойдёмте] [побегаем|бегать|побегать] после работы
+r: [Давай|Давайте] после работы [немного|] побегаем
+r: [Давай|Давайте] после работы пойдём [бегать|побегать|побегаем]
 E: Let's go for a run after work!
 e: {after work ; let us [go for a run|go for a jog|go running|go jogging|go for a short run|have a run|run|jog|run around|run a little|run a bit|run for a bit|run for a while|run for a little while|jog a little|jog a bit|jog for a bit|jog for a while|do some running|do some jogging]}
 D: 1
@@ -351,8 +363,8 @@ W: 0 7
 
 R: Кто сидит позади тебя в классе?
 r: Кто сидит [позади тебя|позади вас|за тобой|за вами|сзади тебя|сзади вас] [в классе|на уроке]
-r: Кто в классе сидит [позади тебя|позади вас|за тобой|за вами|сзади тебя|сзади вас]
-r: Кто сидит в классе [позади тебя|позади вас|за тобой|за вами|сзади тебя|сзади вас]
+r: Кто [в классе|на уроке] сидит [позади тебя|позади вас|за тобой|за вами|сзади тебя|сзади вас]
+r: Кто сидит [в классе|на уроке] [позади тебя|позади вас|за тобой|за вами|сзади тебя|сзади вас]
 E: Who sits behind you in class?
 e: Who [sits|is sitting] behind you in [class|the classroom|the class]
 e: In [class|the classroom], who [sits|is sitting] behind you
@@ -388,7 +400,7 @@ D: 1
 W: 6 33 17
 
 R: Мой прадедушка никогда не рассказывал о войне.
-r: [Мой|] [прадедушка|прадед] никогда не [рассказывал|говорил] о войне
+r: [Мой|] [прадедушка|прадед] никогда не [рассказывал|говорил] [о войне|про войну]
 E: My great-grandfather never talked about the war.
 e: My [great-grandfather|great-grandpa|great-granddad] never [talked about|spoke about|spoke of|told about|told us about|told stories about] [the|] war
 e: My [great-grandfather|great-grandpa|great-granddad] has never [talked about|spoken about|spoken of|told us about|told stories about] [the|] war
@@ -408,6 +420,8 @@ R: Около нашего дома строят новую школу.
 r: [Около нашего дома|Рядом с нашим домом|Недалеко от нашего дома|У нашего дома|Возле нашего дома] строят новую школу
 r: Новую школу строят [около нашего дома|рядом с нашим домом|недалеко от нашего дома|у нашего дома|возле нашего дома]
 r: [Они|] строят новую школу [около нашего дома|рядом с нашим домом|недалеко от нашего дома|у нашего дома|возле нашего дома]
+r: [Около нашего дома|Рядом с нашим домом|Недалеко от нашего дома|У нашего дома|Возле нашего дома] строится новая школа
+r: Новая школа строится [около нашего дома|рядом с нашим домом|недалеко от нашего дома|у нашего дома|возле нашего дома]
 E: They are building a new school near our house.
 e: {[near|by|close to|not far from] our [house|home|building] ; they are building a new school}
 e: {[near|by|close to|not far from] our [house|home|building] ; a new school is being built}
@@ -418,6 +432,7 @@ W: 60
 # mix | Mixed review | This lesson's words with the grammar of earlier lessons
 
 R: Этот стул слишком низкий, а стол слишком высокий.
+r: Этот стул слишком [низкий|низок], а стол слишком [высокий|высок]
 E: This chair is too low, and the table is too high.
 e: [This|That] chair is too low, [and|but|while] the table is too [high|tall]
 D: 2
@@ -426,6 +441,7 @@ W: 35 13
 R: Десятого июня мы встречаем отца в аэропорту.
 r: {[десятого|10|10-го] июня ; мы [встречаем|будем встречать|встретим] [отца|папу|моего отца|моего папу|нашего отца|нашего папу] в аэропорту}
 r: Мы [десятого|10|10-го] июня [встречаем|будем встречать|встретим] [отца|папу|моего отца|моего папу|нашего отца|нашего папу] в аэропорту
+r: [Десятого|10|10-го] июня мы [встречаем|будем встречать|встретим] в аэропорту [отца|папу|моего отца|моего папу|нашего отца|нашего папу]
 E: On June tenth we are picking up my father at the airport.
 e: {[on June tenth|on June 10th|on June 10|on the tenth of June|on the 10th of June|on 10 June] ; we [are|will be] picking up [my father|my dad|our father|our dad|Father|Dad] [at|from] the airport}
 e: {[on June tenth|on June 10th|on June 10|on the tenth of June|on the 10th of June|on 10 June] ; we [are|will be] picking [my father|my dad|our father|our dad|Father|Dad] up [at|from] the airport}
@@ -453,7 +469,7 @@ D: 3
 W: 42 0 7
 
 R: Я помню только, что у него на голове была красная шапка.
-r: [Я помню только|Я только помню|Помню только], что [у него на голове была красная шапка|на голове у него была красная шапка|у него была красная шапка на голове|на его голове была красная шапка]
+r: [Я помню только|Я только помню|Помню только|Я помню только то|Помню только то], что [у него на голове была красная шапка|на голове у него была красная шапка|у него была красная шапка на голове|у него была на голове красная шапка|на его голове была красная шапка]
 E: I only remember that he had a red hat on his head.
 e: [I only remember|All I remember is|I just remember] [that|] [he had a red [hat|cap] on his head|he was wearing a red [hat|cap] on his head|there was a red [hat|cap] on his head|on his head was a red [hat|cap]|on his head there was a red [hat|cap]]
 e: I remember only that [he had a red [hat|cap] on his head|he was wearing a red [hat|cap] on his head|there was a red [hat|cap] on his head|on his head was a red [hat|cap]|on his head there was a red [hat|cap]]
@@ -461,8 +477,8 @@ D: 3
 W: 44 16
 
 R: Когда я вспомню его адрес, я позвоню тебе.
-r: Когда [я|] вспомню его адрес, [я|] [позвоню тебе|тебе позвоню|позвоню вам|вам позвоню]
-r: [Я|] [позвоню тебе|тебе позвоню|позвоню вам|вам позвоню], когда [я|] вспомню его адрес
+r: Когда [я|] вспомню его адрес, [я позвоню тебе|я тебе позвоню|я позвоню вам|я вам позвоню|позвоню тебе|позвоню вам]
+r: [Я позвоню тебе|Я тебе позвоню|Я позвоню вам|Я вам позвоню|Позвоню тебе|Позвоню вам], когда [я|] вспомню его адрес
 E: When I remember his address, I'll call you.
 e: When I [remember|recall] his address, I will [call you|give you a call|phone you|call you up]
 e: I will [call you|give you a call|phone you|call you up] when I [remember|recall] his address

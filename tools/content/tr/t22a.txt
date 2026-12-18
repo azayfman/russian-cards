@@ -19,6 +19,7 @@ W: 38
 
 R: Мы подарили дедушке новые часы.
 r: Мы [подарили|дали] {[нашему|своему|] [дедушке|деду] ; новые часы}
+r: Мы [нашему|своему|] [дедушке|деду] [подарили|дали] новые часы
 E: We gave Grandpa a new watch.
 e: We gave [our|my|] [grandpa|grandfather|granddad|grandad] a new [watch|clock] [as a gift|as a present|]
 e: We gifted [our|my|] [grandpa|grandfather|granddad|grandad] a new [watch|clock]
@@ -57,6 +58,7 @@ W: 21 32
 
 R: Спой маме песню!
 r: [Спой|Спойте] {[своей|] [маме|матери] ; песню}
+r: [Спой|Спойте] {для [своей|] [мамы|матери] ; песню}
 E: Sing Mom a song!
 e: Sing [your|] [mom|mother] [a|the] song
 e: Sing [a|the] song [to|for] [your|] [mom|mother]
@@ -68,6 +70,8 @@ r: Что [ты подаришь|ты будешь дарить] [своей|т�
 r: Что [вы подарите|вы будете дарить] [своей|вашей|] жене на [её|] день рождения
 r: Что [ты подаришь|ты будешь дарить] на день рождения [своей|твоей|] жене
 r: Что [вы подарите|вы будете дарить] на день рождения [своей|вашей|] жене
+r: Что ты [своей|твоей|] жене [подаришь|будешь дарить] на [её|] день рождения
+r: Что вы [своей|вашей|] жене [подарите|будете дарить] на [её|] день рождения
 E: What will you give your wife for her birthday?
 e: What [will you give|are you giving|are you going to give|will you get|are you getting|are you going to get|will you gift|are you gifting] your wife [for|on] her birthday
 e: What [will you give|are you giving|are you going to give] to your wife [for|on] her birthday
@@ -84,6 +88,7 @@ W: 0
 
 R: Скажи невесте, что мы поможем её матери.
 r: [Скажи|Скажите] невесте, что мы [поможем|будем помогать] её [матери|маме]
+r: [Скажи|Скажите] невесте, что мы её [матери|маме] [поможем|будем помогать]
 E: Tell the bride that we will help her mother.
 e: Tell the [bride|fiancée|fiancee] [that|] [we will|we are going to|we shall] help her [mother|mom]
 D: 3
@@ -101,6 +106,8 @@ W: 57
 R: Мы купили ему игрушку.
 r: Мы [купили ему|ему купили] игрушку
 r: Мы купили {для него ; игрушку}
+r: Мы для него купили игрушку
+r: Мы [ему|для него] игрушку купили
 E: We bought him a toy.
 e: We [bought|got|have bought] him [a|the] toy
 e: We [bought|got|have bought] [a|the] toy for him
@@ -109,6 +116,8 @@ W: 22
 
 R: Что вы им подарили на свадьбу?
 r: Что [вы им [подарили|дарили]|вы [подарили|дарили] им|ты им [подарил|подарила|дарил|дарила]|ты [подарил|подарила|дарил|дарила] им] на [их|] свадьбу
+r: Что вы им на [их|] свадьбу [подарили|дарили]
+r: Что ты им на [их|] свадьбу [подарил|подарила|дарил|дарила]
 E: What did you give them for their wedding?
 e: What did you [give|get|gift] them for [their|the] wedding
 e: What did you give them as a wedding [gift|present]
@@ -127,6 +136,7 @@ W: 38
 
 R: Бабушка часто пела нам русские песни.
 r: [Бабушка|Наша бабушка|Моя бабушка] [часто пела нам|часто нам пела|нам часто пела] русские песни
+r: [Бабушка|Наша бабушка|Моя бабушка] часто пела [для нас русские песни|русские песни для нас]
 E: Grandma often sang us Russian songs.
 e: [Grandma|Grandmother|Granny|My grandma|My grandmother|Our grandma|Our grandmother] [often sang|would often sing|often used to sing|used to often sing] us Russian songs
 e: [Grandma|Grandmother|Granny|My grandma|My grandmother|Our grandma|Our grandmother] [often sang|would often sing|often used to sing|used to often sing] Russian songs [to|for] us
@@ -135,7 +145,7 @@ D: 2
 W: 30 29
 
 R: Я дал ей совет, но она только засмеялась.
-r: Я [дал|дала] ей совет, [но|а] она [только|просто] [засмеялась|смеялась]
+r: Я [[дал|дала] ей|ей [дал|дала]] совет, [но|а] она [только|просто] [засмеялась|рассмеялась|смеялась]
 E: I gave her some advice, but she just laughed.
 e: I gave her [some|a piece of|] advice, but she [just|only|simply] [laughed|started laughing|started to laugh|began laughing|began to laugh|burst out laughing]
 D: 3
@@ -169,6 +179,8 @@ W: 43 23
 
 R: Мы закончим эту работу к среде.
 r: {Мы [закончим|сделаем] эту работу ; [к среде|до среды]}
+r: Мы [к среде|до среды] [закончим|сделаем] эту работу
+r: Эту работу мы {[закончим|сделаем] ; [к среде|до среды]}
 E: We will finish this work by Wednesday.
 e: {We [will finish|are going to finish|will complete|will be done with|will have finished|shall finish] this [work|job] ; by Wednesday}
 e: {We will [get|have] this [work|job] [done|finished] ; by Wednesday}
@@ -176,8 +188,8 @@ D: 2
 W: 23
 
 R: Я не знаю, к какому врачу мне надо идти.
-r: Я не знаю, к какому [врачу|доктору] [мне надо|мне нужно|надо|нужно|я должен|я должна] [идти|пойти|обратиться]
-r: Я не знаю, к какому [врачу|доктору] [мне|] [идти|обратиться]
+r: [Я не знаю|Не знаю], к какому [врачу|доктору] [мне надо|мне нужно|надо|нужно|я должен|я должна] [идти|пойти|обратиться]
+r: [Я не знаю|Не знаю], к какому [врачу|доктору] [мне|] [идти|обратиться]
 E: I don't know which doctor I need to go to.
 e: I do not know [which|what] doctor I [need to|have to|should|must|ought to] [go to|see|visit]
 e: I do not know [which|what] doctor to [go to|see|visit]
@@ -212,6 +224,7 @@ W: 33
 
 R: Не говорите по телефону на уроке!
 r: {Не [говорите|говори|разговаривайте|разговаривай] по телефону ; [на уроке|на уроках|на занятии|на занятиях|в классе|во время урока|во время занятия|во время занятий]}
+r: Не [говорите|говори|разговаривайте|разговаривай] [на уроке|на уроках|на занятии|на занятиях|в классе|во время урока|во время занятия|во время занятий] по телефону
 E: Don't talk on the phone in class!
 e: {Do not [talk|speak] on [the|your] [phone|telephone] ; [in class|during class|during the lesson|in the lesson|during the class|in the class]}
 D: 2
@@ -220,7 +233,7 @@ W: 34
 R: Каждое утро я слушаю новости по радио.
 r: {Каждое утро ; я слушаю новости по радио}
 r: {Каждое утро ; я слушаю по радио новости}
-r: Я каждое утро слушаю новости по радио
+r: Я каждое утро слушаю [новости по радио|по радио новости]
 E: Every morning I listen to the news on the radio.
 e: {[every|each] morning ; I listen to [the|] news on the radio}
 e: {[every|each] morning ; I listen to the radio news}
@@ -230,6 +243,7 @@ W: 35
 R: Машины не ездят по этому старому мосту.
 r: [Машины|Автомобили] не ездят по этому старому мосту
 r: По этому старому мосту [машины|автомобили] не ездят
+r: По этому старому мосту не ездят [машины|автомобили]
 r: [Машины|Автомобили] не ездят через этот старый мост
 E: Cars don't drive on this old bridge.
 e: [The|] cars do not [drive|go|travel] [on|across|over|along] this old bridge
@@ -249,22 +263,23 @@ W: 33 46
 
 R: Кому нравится этот танец?
 r: Кто любит этот танец
+r: Кому этот танец нравится
 E: Who likes this dance?
 e: Who [likes|enjoys] this dance
 D: 1
 W: 55
 
 R: Сколько лет вашей внучке?
-r: Сколько лет [вашей|твоей] внучке
-r: Сколько [вашей|твоей] внучке лет
+r: Сколько лет [вашей|твоей|] внучке
+r: Сколько [вашей|твоей|] внучке лет
 E: How old is your granddaughter?
 e: How old is your grand-daughter
 D: 1
 W: 4
 
 R: Жениху нужно купить новый костюм.
-r: Жениху [нужно|надо] купить новый костюм
-r: Жених должен купить новый костюм
+r: Жениху [нужно|надо] купить [себе|] новый костюм
+r: Жених должен купить [себе|] новый костюм
 E: The groom needs to buy a new suit.
 e: The [groom|bridegroom|fiancé|fiance] [needs to|has to|must] buy a new suit
 D: 2
@@ -273,6 +288,8 @@ W: 20
 R: Нашей бабушке не нравятся грубые люди.
 r: [Нашей|] бабушке не нравятся грубые люди
 r: [Наша|] бабушка не любит грубых людей
+r: [Нашей|] бабушке грубые люди не нравятся
+r: [Наша|] бабушка грубых людей не любит
 E: Our grandmother doesn't like rude people.
 e: [Our|] [grandmother|grandma|granny] [does not like|dislikes] [rude|impolite] people
 D: 2
@@ -281,12 +298,15 @@ W: 9
 R: Первому взводу нужно быть на полигоне в шесть часов.
 r: {Первому взводу [нужно|надо] быть на полигоне ; в [шесть часов|6 часов|шесть|6|6:00]}
 r: {Первый взвод должен быть на полигоне ; в [шесть часов|6 часов|шесть|6|6:00]}
+r: Первому взводу [нужно|надо] быть в [шесть часов|6 часов|шесть|6|6:00] на полигоне
+r: Первый взвод должен быть в [шесть часов|6 часов|шесть|6|6:00] на полигоне
 E: First Platoon needs to be at the range at six o'clock.
 e: {[First platoon|The first platoon|1st platoon|The 1st platoon] [needs to|has to|must] be [at the range|on the range|at the firing range|on the firing range|at the training ground|on the training ground|at the training area] ; at [six o'clock|six|6:00]}
 D: 2
 
 R: Моему брату нравится девушка, которая работает на фабрике.
-r: [Моему|] брату нравится девушка, которая работает на [фабрике|заводе]
+r: [Моему|] брату нравится [одна|] девушка, которая работает на [фабрике|заводе]
+r: [Моему|] брату нравится [одна|] девушка, работающая на [фабрике|заводе]
 E: My brother likes a girl who works at a factory.
 e: My brother likes [a|the] [girl|young woman|young lady] [who works|who is working|that works|that is working|working] [at|in] [a|the] [factory|mill]
 D: 3
@@ -302,14 +322,16 @@ W: 6
 
 R: Олег и Вера поженились в мае.
 r: {Олег и Вера поженились ; в мае}
+r: Олег и Вера в мае поженились
 E: Oleg and Vera got married in May.
 e: {Oleg and Vera [got married|married|were married] ; in May}
 D: 1
 W: 18
 
 R: Мой дядя никогда не был женат.
-r: [Мой|] дядя никогда не был женат
-r: [Мой|] дядя никогда не женился
+r: [Мой|] дядя [никогда|ни разу] не был женат
+r: [Мой|] дядя [никогда|ни разу] не женился
+r: [Мой|] дядя никогда женат не был
 E: My uncle has never been married.
 e: My uncle [has never been married|was never married|never was married|has never married|never married|never got married|has never gotten married]
 D: 2
@@ -323,7 +345,7 @@ D: 2
 W: 16 13
 
 R: Ирина выходит замуж за американского офицера.
-r: Ирина выходит за американского офицера
+r: Ирина [выходит|выйдет] [замуж|] за американского офицера
 E: Irina is marrying an American officer.
 e: Irina is [marrying|getting married to|going to marry] an American officer
 D: 2
@@ -349,7 +371,7 @@ D: 1
 W: 11 19
 
 R: Они недавно развелись.
-r: Они [недавно развелись|развелись недавно]
+r: [Они недавно развелись|Они развелись недавно|Недавно они развелись]
 E: They recently got divorced.
 e: They [recently got divorced|got divorced recently|recently divorced|divorced recently|got divorced not long ago|divorced not long ago|were recently divorced|were divorced recently|recently got a divorce|got a divorce recently|have recently divorced|have recently gotten divorced|have recently got divorced]
 D: 1
@@ -358,6 +380,7 @@ W: 27 42
 R: Ты давно здесь живёшь?
 r: [Ты давно [здесь|тут] живёшь|Ты давно живёшь [здесь|тут]|Ты [здесь|тут] давно живёшь|Давно ты [здесь|тут] живёшь]
 r: [Вы давно [здесь|тут] живёте|Вы давно живёте [здесь|тут]|Вы [здесь|тут] давно живёте|Давно вы [здесь|тут] живёте]
+r: [Ты живёшь [здесь|тут] давно|Вы живёте [здесь|тут] давно]
 E: Have you lived here long?
 e: Have you [lived|been living] here [long|for long|for a long time|a long time]
 D: 2
@@ -366,6 +389,7 @@ W: 11
 R: Почему ты так долго говорил по телефону?
 r: Почему [ты так долго [говорил|говорила|разговаривал|разговаривала]|вы так долго [говорили|разговаривали]] по телефону
 r: Почему [ты [говорил|говорила|разговаривал|разговаривала]|вы [говорили|разговаривали]] по телефону так долго
+r: Почему [ты так долго по телефону [говорил|говорила|разговаривал|разговаривала]|вы так долго по телефону [говорили|разговаривали]]
 E: Why were you talking on the phone for so long?
 e: Why were you [talking on the phone|speaking on the phone|on the phone] [for so long|so long|for such a long time]
 e: Why did you [talk|speak] on the phone [for so long|so long|for such a long time]
@@ -381,7 +405,9 @@ D: 3
 W: 11
 
 R: Мой племянник недавно закончил училище и теперь работает на заводе.
-r: [Мой|] племянник недавно [закончил|окончил] училище и [теперь|сейчас] [он|] работает на [заводе|фабрике]
+r: [Мой|] племянник недавно [закончил|окончил] училище и [[теперь|сейчас] [он|]|он [теперь|сейчас]] работает на [заводе|фабрике]
+r: [Мой|] племянник недавно [закончил|окончил] училище и работает [теперь|сейчас] на [заводе|фабрике]
+r: Недавно [мой|] племянник [закончил|окончил] училище и [[теперь|сейчас] [он|]|он [теперь|сейчас]] работает на [заводе|фабрике]
 E: My nephew recently finished vocational school and now works at a factory.
 e: My nephew recently [finished|graduated from|graduated|completed] [vocational school|the vocational school|a vocational school|trade school|technical school|the academy|an academy] and [now works|is now working|now he works|he now works] [at|in] [a|the] [factory|plant]
 e: My nephew has recently [finished|graduated from|completed] [vocational school|the vocational school|a vocational school|trade school|technical school|the academy|an academy] and [now works|is now working|now he works|he now works] [at|in] [a|the] [factory|plant]

@@ -147,7 +147,7 @@ def read_file(path, lesson, secs, items, used, seen, stats):
                 if err: warn(f'{name}:{ln}', f'{side}: pattern left out: {err}'); stats['badpat'] += 1
                 elif p not in pats[side]: pats[side].append(p)
         d = it.get('D')
-        if d not in (1, 2, 3): d = 1 if len(w) <= 5 else 2 if len(w) <= 10 else 3; warn(where, f'no D: line (1, 2 or 3): taken as {d} from the length')
+        if d not in (1, 2, 3): d = 1 if len(w) <= 5 else 2 if len(w) <= 10 else 3; warn(where, f'{"no D: line" if it.get("D") is None else "D: is not 1, 2 or 3"}: taken as {d} from the length')
         if not re.search('[' + A + ']', R): R = stressed(R, where)
         items.append([ident(w, used), si, R, E, pats['r'], pats['e'], d, it.get('N', '').strip(), words_of(it.get('W', []), lesson, where)])
     for ln, raw in enumerate(text.split('\n'), 1):
@@ -204,7 +204,7 @@ json.dump(index, io.open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8',
 
 bare_set = sorted(set(bare_words))
 print(f"translation sentences {index['total']} in {len(index['lessons'])} lessons and {tot_secs} sections, from {files} files | difficulty 1/2/3 = {'/'.join(map(str, tot_d))} | {tot_pat} patterns"
-      f" | left out: {stats['skipped']} unreadable items, {stats['dups']} repeated sentences, {stats['badpat']} patterns"
+      f" | left out: {stats['unread']} unreadable files, {stats['skipped']} unreadable items, {stats['dups']} repeated sentences, {stats['badpat']} patterns"
       + (f" | stress: {len(bare_words)} words left unmarked ({len(bare_set)} different)" if LAB else ' | no stress marks') + f" | warnings {len(warnings)}")
 for w in warnings: print('  WARNING', w)
 if REPORT and bare_set: print('  without a stress mark:', ', '.join(bare_set))

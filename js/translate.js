@@ -154,8 +154,9 @@ function scopeLessons() {
   const lower = all.filter(n => n < cur); return lower.length ? [lower[lower.length - 1]] : all.slice(0, 1);
 }
 function rangeText(ls) {
-  const a = ls.filter(n => n < THEM0), t = ls.filter(n => n >= THEM0), run = x => x.length > 2 && x[x.length - 1] - x[0] <= x.length + 3 ? x[0] + '–' + x[x.length - 1] : x.join(', ');
-  return [a.length ? (a.length > 1 ? 'Lessons ' : 'Lesson ') + run(a) : '', t.length ? (t.length > 1 ? 'Thematic units ' : 'Thematic unit ') + run(t.map(n => n - 100)) : ''].filter(Boolean).join(' and ');
+  // A run is named by its two ends when it leaves out no lesson that has sentences: review lessons have none, so "up to lesson 38" reads 1–38.
+  const all = lessonsAll(), a = ls.filter(n => n < THEM0), t = ls.filter(n => n >= THEM0), run = (x, o = 0) => x.length > 2 && all.filter(n => n >= x[0] && n <= x[x.length - 1]).length === x.length ? (x[0] - o) + '–' + (x[x.length - 1] - o) : x.map(n => n - o).join(', ');
+  return [a.length ? (a.length > 1 ? 'Lessons ' : 'Lesson ') + run(a) : '', t.length ? (t.length > 1 ? 'Thematic units ' : 'Thematic unit ') + run(t, 100) : ''].filter(Boolean).join(' and ');
 }
 function scopeText() { const ls = scopeLessons(); return ls.length === 1 ? lname(ls[0]) + ' · ' + lessonName(ls[0]) : ls.length > 8 && S.trScope === 'pick' ? ls.length + ' lessons picked' : rangeText(ls); }
 // The sections picked by hand that belong to the chosen lessons; null when none do, and then every section is used.
@@ -178,8 +179,8 @@ function nextDue() { let m = Infinity; for (const k in TP.due) m = Math.min(m, T
 let NOTE = '';
 function locate(n, id) { const L = IX.lessons[n]; if (L) for (let s = 0; s < L.secs.length; s++) for (let d = 0; d < 3; d++) if (L.secs[s][3][d].includes(id)) return { n, s, d: d + 1, id }; return null; }
 function dueItems(max, dirs) {
-  const out = [];
-  for (const k of shuffle(dueKeys())) { if (out.length >= max) break; const dir = k[k.indexOf(':') - 1]; if (!dirs.includes(dir)) continue; const x = locate(parseInt(k), k.slice(-4)); if (x) out.push({ ...x, dir, due: true }); }
+  const out = [], one = new Set();      // a sentence due both ways comes back one way in a round: the other way would only repeat what was just shown
+  for (const k of shuffle(dueKeys())) { if (out.length >= max) break; const dir = k[k.indexOf(':') - 1], sk = parseInt(k) + ':' + k.slice(-4); if (!dirs.includes(dir) || one.has(sk)) continue; const x = locate(parseInt(k), k.slice(-4)); if (x) { one.add(sk); out.push({ ...x, dir, due: true }); } }
   return out;
 }
 function draw(pl, N, dirs, taken = new Set()) {
@@ -225,10 +226,18 @@ function sideOf(x) {
   try { x.cp = compile(lang, canon, pats); } catch (e) { const good = pats.filter(p => { try { compile(lang, '', [p]); return true; } catch (e2) { return false; } }); try { x.cp = compile(lang, canon, good); } catch (e3) { x.cp = compile(lang, canon, []); } }
   return x.cp;
 }
+// The most words an accepted wording can have: every word of a pattern is one token of its tree.
+const most = n => n.t === 'tok' ? 1 : n.t === 'alt' ? Math.max(0, ...n.c.map(most)) : n.c.reduce((a, c) => a + most(c), 0);
 function judge(x, val) {
-  const lang = langOf(x.dir);
-  if (okSet(x.n + x.dir + ':' + x.id).has(words(lang, val).join(' '))) return { ok: true, exact: true, typos: 0, best: val, mine: true };
-  try { return check(sideOf(x), val, { typo: S.typo === 'all' || (S.typo === 'en' && lang === 'en') }); } catch (e) { return { ok: false, exact: false, typos: 0, errs: 1, best: '' }; }
+  const lang = langOf(x.dir), w = words(lang, val);
+  if (okSet(x.n + x.dir + ':' + x.id).has(w.join(' '))) return { ok: true, exact: true, typos: 0, best: val, mine: true };
+  try {
+    const cp = sideOf(x), typo = S.typo === 'all' || (S.typo === 'en' && lang === 'en'), cut = (cp.most ??= Math.max(0, ...cp.asts.map(most))) + 3;
+    // An answer with more words than any accepted wording cannot be right, slips or not. The search for the closest wording
+    // grows with the cube of the answer's length (a pasted paragraph froze the screen for seconds), so only its start is searched.
+    if (w.length > cut) { const r = check(cp, w.slice(0, cut).join(' '), { typo }); return { ok: false, exact: false, typos: 0, errs: (r.errs || 0) + w.length - cut, best: r.best }; }
+    return check(cp, val, { typo });
+  } catch (e) { return { ok: false, exact: false, typos: 0, errs: 1, best: '' }; }
 }
 // A typed answer as its words, each with what the matcher compares it as, so a word that differs can be marked where it stands.
 function tokens(lang, text) {
@@ -265,8 +274,9 @@ function ui() {
   const sh = $('#sheet'); sh && sh.parentNode ? sh.parentNode.insertBefore(root, sh) : document.body.append(root); body = $('#trbody'); foot = $('#trfoot');
   // Taps inside the session are handled here, so the app's own handler does not add its tap sound to the session's sounds.
   root.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; const f = TR_ACT[el.dataset.act]; if (f) { e.stopPropagation(); f(el, e); } });
-  root.addEventListener('input', e => { const t = e.target; if (t.id === 'trin') { t.style.height = 'auto'; t.style.height = Math.min(132, t.scrollHeight + 4) + 'px'; } });
+  root.addEventListener('input', e => { if (e.target.id === 'trin') grow(e.target); });
 }
+const grow = t => { t.style.height = 'auto'; t.style.height = Math.min(132, t.scrollHeight + 4) + 'px'; };      // the field grows with the answer, up to five lines
 // The screen is sized to what the keyboard leaves free, so the answer field and its buttons stay above it.
 function fit() { const vv = window.visualViewport; if (!vv || !root) return; if (!TS) { root.style.height = root.style.top = root.style.bottom = ''; return; } root.style.height = vv.height + 'px'; root.style.top = vv.offsetTop + 'px'; root.style.bottom = 'auto'; }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
@@ -292,7 +302,7 @@ function show() {
   const x = s.q[s.pos], it = x.it, ru = x.dir === 'r', pad = !ru && S.kbd; s.cur = { x, done: false, at: Date.now() };
   body.innerHTML = `<div class="qcard trcard"><div class="qlabel">${esc(lname(x.n) + (x.sec[1] ? ' · ' + x.sec[1] : ''))}${x.again ? ' · once more' : x.due ? ' · back again' : ''}</div><div class="trq${ru ? ' ru' : ''}" id="trq">${ru ? ruH(it[2]) : esc(it[3])}</div>${!ru && it[7] ? `<div class="trnote">${esc(it[7])}</div>` : ''}
    <div class="trto">${ic('pencil')}${ru ? 'Type it in English' : 'Type it in Russian'}</div>${ru ? `<div class="cbtns"><button data-act="trSay" aria-label="Listen">${ic('speaker')}</button></div>` : ''}</div><div id="trfb" role="status" aria-live="polite"></div>`;
-  foot.innerHTML = `<textarea class="tin trin${ru ? '' : ' ru'}" id="trin" rows="1" lang="${ru ? 'en' : 'ru'}" ${TIN} enterkeyhint="done" aria-label="${ru ? 'Your translation into English' : 'Your translation into Russian'}" placeholder="${ru ? 'In English' : 'По-русски'}"${pad ? ' readonly inputmode="none"' : ''}></textarea>${pad ? kbd() : ''}<div class="frow"><button class="btn s" data-act="trSkip">I don’t know</button><button class="btn p" data-act="trCheck">Check</button></div>`;
+  foot.innerHTML = `<textarea class="tin trin${ru ? '' : ' ru'}" id="trin" rows="1" maxlength="400" lang="${ru ? 'en' : 'ru'}" ${TIN} enterkeyhint="done" aria-label="${ru ? 'Your translation into English' : 'Your translation into Russian'}" placeholder="${ru ? 'In English' : 'По-русски'}"${pad ? ' readonly inputmode="none"' : ''}></textarea>${pad ? kbd() : ''}<div class="frow"><button class="btn s" data-act="trSkip">I don’t know</button><button class="btn p" data-act="trCheck">Check</button></div>`;
   body.scrollTop = 0; if (!pad) try { $('#trin').focus({ preventScroll: true }); } catch (e) { }
   if (ru && S.autoSpeak) speak(it[2], { tts: true });
 }
@@ -448,7 +458,7 @@ Object.assign(TR_ACT, {
   trCont() { const s = TS; if (s && s.go) { const g = s.go; s.go = null; sfx('tap'); g(); } },
   trOver() { override(); },
   trSay(el) { const t = (el && el.dataset.say) || (TS && TS.cur && TS.cur.x.it[2]); if (t) speak(t, { force: true, tts: true }); hap(); },
-  trKb(el) { const inp = $('#trin'), k = el.dataset.k; if (!inp || !TS || !TS.cur || TS.cur.done) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else { inp.value += k; sfx('key'); } hap(); },
+  trKb(el) { const inp = $('#trin'), k = el.dataset.k; if (!inp || !TS || !TS.cur || TS.cur.done) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else if (inp.value.length < 400) { inp.value += k; sfx('key'); } grow(inp); hap(); },      // a value set by code fires no input event, so the field is grown here
   trStress() { setS('stress', !S.stress); document.body.classList.toggle('stress-on', !!S.stress); for (const id of ['#trStress', '#lStress', '#qStress']) { const b = $(id); b && b.classList.toggle('on', !!S.stress); } sfx(S.stress ? 'on' : 'off'); hap(); },
   trMenu() { menu(); },
   trQuit() { const s = TS; if (!s) return; sfx('close'); if (!s.fin && s.right + s.wrong > 0) finish(); else closeSes(); },
@@ -466,4 +476,4 @@ document.addEventListener('keydown', e => {
   if (e.target.id === 'trin') { e.preventDefault(); return TR_ACT.trCheck(); }      // Enter checks; it never starts a new line
 });
 // For tools/test/translate.test.mjs.
-export const trTest = { store: () => TP, state: () => TS, index: loadIndex, file, fixSet, pool, draw, plan, resolve, dueKeys, markSeen, schedRight, sideOf, judge, addOk, sane, dn, wordCards, scopeLessons, secPicks, start, mark, override, diffH, IVL };
+export const trTest = { store: () => TP, state: () => TS, index: loadIndex, file, fixSet, pool, draw, plan, resolve, dueKeys, markSeen, schedRight, sideOf, judge, addOk, sane, dn, wordCards, scopeLessons, scopeText, secPicks, start, mark, override, diffH, IVL };

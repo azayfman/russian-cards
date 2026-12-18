@@ -11,7 +11,7 @@ D: 1
 W: 65
 
 R: Вы увлекаетесь шахматами?
-r: [Вы увлекаетесь|Ты увлекаешься] шахматами
+r: [Вы увлекаетесь|Ты увлекаешься|Вы интересуетесь|Ты интересуешься] шахматами
 E: Are you into chess?
 e: Are you [into|interested in|keen on|fond of] chess
 D: 1
@@ -54,16 +54,18 @@ D: 1
 W: 34 35
 
 R: Мы ездили на рыбалку и поймали много рыбы.
-r: Мы [ездили|ходили|поехали|пошли] на рыбалку и поймали много рыбы
-r: Мы были на рыбалке и поймали много рыбы
+r: Мы [ездили|ходили|поехали|пошли] на рыбалку и (мы) поймали много рыбы
+r: Мы были на рыбалке и (мы) поймали много рыбы
 E: We went fishing and caught a lot of fish.
 e: We went fishing and (we) caught [a lot of|lots of|many] fish
 D: 2
 W: 50 51 26
 
 R: В прошлом году мы ходили в поход в горы.
-r: {в прошлом году ; мы [ходили|пошли] в поход [в горы|в горах]}
-r: Мы в прошлом году [ходили|пошли] в поход [в горы|в горах]
+r: {в прошлом году ; мы [ходили|пошли|ездили|поехали] [в поход в горы|в горы в поход]}
+r: {в прошлом году ; мы [ходили|ездили] в поход в горах}
+r: Мы в прошлом году [ходили|пошли|ездили|поехали] [в поход в горы|в горы в поход]
+r: Мы в прошлом году [[ходили|ездили] в поход в горах|были в походе в горах]
 r: {в прошлом году ; мы были в походе в горах}
 E: Last year we went on a hike in the mountains.
 e: {last year ; we went [on|for] a [hike|long hike|trek] [in|to|into] the mountains}
@@ -73,7 +75,8 @@ D: 2
 W: 38 39
 
 R: Вместо рыбалки мы пошли на прогулку.
-r: {вместо рыбалки ; мы [пошли на прогулку|ходили на прогулку|пошли гулять|ходили гулять|погуляли]}
+r: {вместо рыбалки ; мы [пошли на прогулку|ходили на прогулку|пошли гулять|ходили гулять|пошли погулять|ходили погулять|погуляли|гуляли]}
+r: Мы вместо рыбалки [пошли на прогулку|ходили на прогулку|пошли гулять|ходили гулять|пошли погулять|ходили погулять|погуляли|гуляли]
 E: Instead of fishing, we went for a walk.
 e: {instead of [fishing|going fishing|the fishing trip|a fishing trip] ; we [went [for|on] a [walk|stroll|hike|short hike]|took a walk|went walking]}
 D: 2
@@ -82,6 +85,7 @@ W: 17 50 43 44
 R: Девочки собирали цветы в поле.
 r: [Девочки|Девушки] собирали {цветы ; [в|на] поле}
 r: [В|На] поле [девочки|девушки] собирали цветы
+r: [Девочки|Девушки] [в|на] поле собирали цветы
 E: The girls were picking flowers in the field.
 e: [The girls|Girls] [were picking|picked|were gathering|gathered] flowers in [the|a] field
 D: 2
@@ -103,6 +107,9 @@ r: Не [трать|тратьте] [время|своё время|времен
 r: Не [трать|тратьте] зря [время|своё время|времени]
 r: Не [теряй|теряйте] [время|времени] (зря)
 r: Не [теряй|теряйте] зря [время|времени]
+r: Не [надо|нужно] [тратить|терять] [время|своё время] зря
+r: Не [надо|нужно] [тратить|терять] зря [время|своё время]
+r: Не [надо|нужно] терять время
 E: Don't waste time!
 e: Do not waste [your|] time
 D: 1
@@ -110,7 +117,9 @@ W: 63 24
 
 R: Сколько времени продолжалось собрание?
 r: [Сколько времени|Как долго|Сколько] [продолжалось|шло|длилось] собрание
-r: [Сколько времени|Как долго] собрание [продолжалось|шло|длилось]
+r: [Сколько времени|Как долго|Сколько] собрание [продолжалось|шло|длилось]
+r: [Сколько времени|Как долго|Сколько] [продолжалась|шла|длилась] встреча
+r: [Сколько времени|Как долго|Сколько] встреча [продолжалась|шла|длилась]
 E: How long did the meeting last?
 e: How long did the meeting [last|go on|go on for|continue|take|run]
 e: How long was the meeting
@@ -118,15 +127,16 @@ D: 1
 W: 46 57
 
 R: Вы хорошо провели время в Москве?
-r: [Вы хорошо провели|Вы хорошо проводили|Ты хорошо провёл|Ты хорошо проводил|Ты хорошо провела|Ты хорошо проводила] время в Москве
+r: {в Москве ; [Вы хорошо провели|Вы хорошо проводили|Ты хорошо провёл|Ты хорошо проводил|Ты хорошо провела|Ты хорошо проводила] время}
 E: Did you have a good time in Moscow?
 e: [Did you have|Have you had] [a good time|a nice time|fun] in Moscow
 D: 2
 W: 42 41
 
 R: Сколько денег ты тратишь на еду?
-r: Сколько денег [ты тратишь|вы тратите] на еду
+r: Сколько (денег) [ты тратишь|вы тратите] на еду
 r: Сколько [ты тратишь|вы тратите] денег на еду
+r: Сколько [ты денег тратишь|вы денег тратите] на еду
 E: How much money do you spend on food?
 e: How much [money|] [do you spend|are you spending] on food
 D: 2
@@ -138,6 +148,7 @@ r: Мы взяли такси зря
 r: Нам не [надо|нужно] было брать такси
 r: Не [надо|нужно] было [нам|] брать такси
 r: Мы не должны были брать такси
+r: [Нам не стоило|Не стоило [нам|]] брать такси
 E: We shouldn't have taken a taxi.
 e: We should not have [taken|gotten|got] [a|the] [taxi|cab]
 e: We took [a|the] [taxi|cab] [for nothing|in vain|for no reason]
@@ -147,8 +158,8 @@ D: 2
 W: 24 14
 
 R: По средам мы собираемся у Антона.
-r: {[по средам|каждую среду] ; мы [собираемся|собираемся вместе|встречаемся] у Антона (дома)}
-r: Мы [по средам|каждую среду] [собираемся|собираемся вместе|встречаемся] у Антона (дома)
+r: {[по средам|каждую среду] ; мы [собираемся|собираемся вместе|встречаемся] [у Антона (дома)|дома у Антона]}
+r: Мы [по средам|каждую среду] [собираемся|собираемся вместе|встречаемся] [у Антона (дома)|дома у Антона]
 E: On Wednesdays we get together at Anton's place.
 e: {[on Wednesdays|every Wednesday] ; we [get together|gather|meet|meet up] at [Anton's|Anton's place|Anton's house|Anton's home]}
 D: 2
@@ -166,6 +177,8 @@ W: 54
 R: Я тебя не узнал!
 r: Я [тебя|вас] не [узнал|узнала]
 r: Я не [узнал|узнала] [тебя|вас]
+r: Не [узнал|узнала] [тебя|вас]
+r: [Тебя|Вас] не [узнал|узнала]
 E: I didn't recognize you!
 D: 1
 W: 67
@@ -173,6 +186,7 @@ W: 67
 R: Какой милый ребёнок у ваших соседей!
 r: Какой милый ребёнок у [ваших|твоих] соседей
 r: Какой у [ваших|твоих] соседей милый ребёнок
+r: У [ваших|твоих] соседей такой милый ребёнок
 E: What a sweet child your neighbors have!
 e: What a [sweet|nice|lovely|cute] [child|kid] your neighbors have
 e: Your neighbors have such a [sweet|nice|lovely|cute] [child|kid]
@@ -183,6 +197,7 @@ R: С кем ты общаешься в общежитии?
 r: С кем [ты общаешься|вы общаетесь] в общежитии
 r: С кем [ты в общежитии общаешься|вы в общежитии общаетесь]
 r: С кем [ты проводишь|вы проводите] время в общежитии
+r: С кем [ты в общежитии проводишь|вы в общежитии проводите] время
 E: Who do you hang out with in the dorm?
 e: [Who|Whom] do you [hang out|socialize|talk|speak|chat|communicate|interact|spend time] with [in|at] the [dorm|dormitory]
 e: [Who|Whom] are you [hanging out|socializing|talking|speaking|chatting|communicating|interacting|spending time] with [in|at] the [dorm|dormitory]
@@ -192,7 +207,7 @@ D: 2
 W: 32
 
 R: Его семья была бедная, а теперь он богатый человек.
-r: Его семья была [бедная|бедной|бедна], [а|но] [теперь он|сейчас он|он теперь|он сейчас] богатый [человек|мужчина]
+r: Его семья была [бедная|бедной|бедна], [а|но] [теперь он|сейчас он|он теперь|он сейчас] [богатый человек|богатый мужчина|богат|богатый]
 E: His family was poor, but now he is a rich man.
 e: His family [was|used to be] poor [but|and|while] [now he is|he is now] a [rich|wealthy] [man|person]
 e: His family [was|used to be] poor [but|and|while] he is a [rich|wealthy] [man|person] now
@@ -210,7 +225,7 @@ D: 1
 W: 6
 
 R: Молодёжи нужна работа.
-r: [Молодёжи|Молодым людям] [нужна|необходима] работа
+r: [Молодёжи|Молодым людям|Молодым] [нужна|необходима] работа
 E: Young people need work.
 e: [Young people|The young] need [work|jobs|a job|employment]
 e: [The youth|Youth] [need|needs] [work|jobs|employment]
@@ -269,8 +284,10 @@ D: 2
 W: 3
 
 R: Вчера мне совсем не хотелось работать.
-r: {вчера ; мне совсем не хотелось работать}
-r: Мне вчера совсем не хотелось работать
+r: {вчера ; мне [совсем|совершенно] не хотелось работать}
+r: Мне вчера [совсем|совершенно] не хотелось работать
+r: {вчера ; я [совсем|совершенно] не [хотел|хотела] работать}
+r: Я вчера [совсем|совершенно] не [хотел|хотела] работать
 E: Yesterday I didn't feel like working at all.
 e: {yesterday ; I did not feel like working at all}
 e: {yesterday ; I did not want to work at all}
@@ -278,8 +295,8 @@ D: 2
 W: 10 58
 
 R: Мне не хочется есть, но очень хочется сока.
-r: Мне не хочется есть, но [очень хочется|мне очень хочется] [сока|соку]
-r: Есть мне не хочется, но [очень хочется|мне очень хочется] [сока|соку]
+r: [Мне не хочется есть|Есть мне не хочется], [но|а] [очень хочется|мне очень хочется] [сока|соку|выпить сока|выпить соку]
+r: Я не хочу есть, [но|а] (я) очень хочу [сока|соку|выпить сока|выпить соку]
 E: I don't feel like eating, but I really feel like some juice.
 e: I [do not feel like eating|do not want to eat|am not hungry] but I [really feel like|really want|would really like|really would like|would love|very much want] [some|] juice
 e: I [do not feel like eating|do not want to eat|am not hungry] but I really feel like [having|drinking] [some|] juice
@@ -288,8 +305,10 @@ D: 2
 W: 8 9
 
 R: После тренировки мне хотелось холодной воды.
-r: {после тренировки ; мне [хотелось|захотелось] холодной воды}
-r: Мне после тренировки [хотелось|захотелось] холодной воды
+r: {после тренировки ; мне [хотелось|захотелось] (выпить) холодной воды}
+r: Мне после тренировки [хотелось|захотелось] (выпить) холодной воды
+r: {после тренировки ; я [хотел|хотела|захотел|захотела] (выпить) холодной воды}
+r: Я после тренировки [хотел|хотела|захотел|захотела] (выпить) холодной воды
 E: After practice I felt like some cold water.
 e: {[after [the|my] [workout|training|practice|training session]|after a [workout|practice|training session]|after [training|practice]] ; I [felt like|wanted|felt like having|felt like drinking] [some|] cold water}
 D: 2
@@ -310,6 +329,8 @@ W: 27
 
 R: Я забыл свой словарь дома.
 r: Я [забыл|забыла|оставил|оставила] {[свой|мой|] словарь ; дома}
+r: Я [свой|] словарь [забыл|забыла|оставил|оставила] дома
+r: Я [свой|] словарь дома [забыл|забыла|оставил|оставила]
 E: I forgot my dictionary at home.
 e: I [forgot|have forgotten|left|have left] my dictionary at home
 e: I [left|have left] my dictionary home
@@ -318,6 +339,7 @@ W: 53
 
 R: Командир разрешил нам отдохнуть.
 r: [Наш|] командир {[разрешил|позволил] ; нам} [отдохнуть|отдыхать]
+r: [Наш|] командир {дал ; нам} отдохнуть
 E: The commander allowed us to rest.
 e: [The|Our] [commander|commanding officer|CO] [allowed|permitted|has allowed|has permitted] us to [rest|take a rest|have a rest|take a break|relax]
 e: [The|Our] [commander|commanding officer|CO] let us [rest|take a rest|have a rest|take a break|relax]
@@ -328,6 +350,7 @@ W: 47
 R: Мы должны решить этот вопрос сегодня.
 r: {[Мы должны|Нам надо|Нам нужно|Нам необходимо] решить [этот вопрос|эту проблему] ; сегодня}
 r: [Мы должны|Нам надо|Нам нужно|Нам необходимо] сегодня решить [этот вопрос|эту проблему]
+r: [Мы сегодня должны|Нам сегодня надо|Нам сегодня нужно|Нам сегодня необходимо] решить [этот вопрос|эту проблему]
 E: We must solve this issue today.
 e: {we [must|have to|need to|have got to|should] [solve|resolve] this [issue|problem|question|matter] ; today}
 e: {we [must|have to|need to|have got to|should] [settle|decide] this [issue|question|matter] ; today}
@@ -353,7 +376,7 @@ D: 1
 W: 22
 
 R: Я совсем забыл о собрании!
-r: Я [совсем|совершенно|полностью] [забыл|забыла] [о собрании|про собрание]
+r: Я [совсем|совершенно|полностью] [забыл|забыла] [о собрании|про собрание|о встрече|про встречу]
 E: I completely forgot about the meeting!
 e: I [completely|totally|entirely] forgot (about) the meeting
 e: I forgot (about) the meeting [completely|totally|entirely]
@@ -364,6 +387,7 @@ W: 58 57
 
 R: Я не совсем понял ваш вопрос.
 r: Я [не совсем|не вполне|не очень] [понял|поняла] [ваш|твой] вопрос
+r: Я [ваш|твой] вопрос [не совсем|не вполне|не очень] [понял|поняла]
 E: I didn't quite understand your question.
 e: I did not [quite|really|fully|completely|entirely|exactly|totally] [understand|get] your question
 e: I have not [quite|really|fully|completely|entirely] understood your question
@@ -373,6 +397,7 @@ W: 59
 
 R: Мы взяли с собой куртки, ведь в горах холодно.
 r: Мы взяли {с собой ; [куртки|свои куртки]}, [ведь {в горах ; холодно}|в горах ведь холодно]
+r: Мы с собой взяли [куртки|свои куртки], [ведь {в горах ; холодно}|в горах ведь холодно]
 E: We took jackets with us; after all, it's cold in the mountains.
 e: We [took|brought] [jackets|our jackets] [with us|along] [after all|since|because|as|for] it is cold in the mountains
 e: We [took|brought] along [jackets|our jackets] [after all|since|because|as|for] it is cold in the mountains
@@ -415,6 +440,8 @@ r: Почему [ты не появился|ты не появилась|вы н
 r: Почему [ты вчера не пришёл|ты вчера не пришла|вы вчера не пришли] на построение
 r: Почему {вчера ; [ты не пришёл|ты не пришла|вы не пришли]} на построение
 r: Почему [ты не пришёл|ты не пришла|вы не пришли] на построение вчера
+r: Почему [ты вчера на построении не появился|ты вчера на построении не появилась|вы вчера на построении не появились]
+r: Почему [ты вчера на построение не пришёл|ты вчера на построение не пришла|вы вчера на построение не пришли]
 E: Why didn't you show up at formation yesterday?
 e: Why [didn't you|did you not] [[show up|turn up] [at|for|to]|appear [at|for]] [formation|the formation] yesterday
 e: Why [didn't you|did you not] [show up|turn up|appear] yesterday [at|for] [formation|the formation]
@@ -423,7 +450,7 @@ D: 2
 W: 40
 
 R: Наш сын стал подростком и увлёкся боксом.
-r: Наш сын стал подростком и [увлёкся|стал увлекаться|начал увлекаться] боксом
+r: [Наш|] сын стал подростком и [увлёкся|стал увлекаться|начал увлекаться|заинтересовался|стал интересоваться|начал интересоваться|занялся|стал заниматься|начал заниматься] боксом
 E: Our son became a teenager and got into boxing.
 e: Our son became a [teenager|teen] and [got into|took up|got interested in|became interested in] boxing
 e: Our son has become a [teenager|teen] and [has gotten into|has got into|has taken up|has become interested in|gotten into|got into|taken up|become interested in] boxing
@@ -439,14 +466,16 @@ W: 67 48
 
 R: Несмотря на дождь, солдаты продолжали бежать.
 r: {несмотря на дождь ; солдаты [продолжали|продолжили] [бежать|бегать]}
+r: Солдаты, несмотря на дождь, [продолжали|продолжили] [бежать|бегать]
 E: Despite the rain, the soldiers kept running.
 e: {[despite|in spite of] the rain ; [the|] soldiers [kept running|kept on running|continued running|continued to run|went on running|carried on running]}
 D: 3
 W: 45
 
 R: Твоя новая машина нравится мне гораздо больше, чем старая.
-r: [Твоя|Ваша] новая машина {нравится ; мне} [гораздо|намного] больше, чем [старая|старая машина]
-r: Мне нравится [твоя|ваша] новая машина [гораздо|намного] больше, чем [старая|старая машина]
+r: [Твоя|Ваша] новая машина {нравится ; мне} [гораздо|намного] больше, [чем старая|чем старая машина|старой|старой машины]
+r: Мне нравится [твоя|ваша] новая машина [гораздо|намного] больше, [чем старая|чем старая машина|старой|старой машины]
+r: Мне [твоя|ваша] новая машина нравится [гораздо|намного] больше, [чем старая|чем старая машина|старой|старой машины]
 r: Мне [гораздо|намного] больше нравится [твоя|ваша] новая машина, чем [старая|старая машина]
 r: [Твоя|Ваша] новая машина мне [гораздо|намного] больше нравится, чем [старая|старая машина]
 E: I like your new car much more than the old one.

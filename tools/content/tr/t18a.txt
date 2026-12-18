@@ -22,7 +22,7 @@ D: 2
 W: 25 33
 
 R: В нашем взводе двадцать два солдата и три сержанта.
-r: [В нашем взводе|У нас во взводе] [двадцать два|22] солдата и [три|3] сержанта
+r: [В нашем взводе|У нас во взводе] [есть|] [двадцать два|22] солдата и [три|3] сержанта
 E: There are twenty-two soldiers and three sergeants in our platoon.
 e: {there are 22 soldiers and three sergeants ; in our platoon}
 e: Our platoon has 22 soldiers and three sergeants
@@ -65,6 +65,7 @@ r: {сегодня ; её нет на работе}
 r: Её нет сегодня на работе
 r: {сегодня ; она не на работе}
 r: Она сегодня не на работе
+r: [Её сегодня|Сегодня её] на работе нет
 E: She isn't at work today.
 e: {today ; she is not at work}
 D: 2
@@ -98,6 +99,8 @@ W: 43
 
 R: Меня не было на построении.
 r: Я не [был|была] на построении
+r: Меня на построении не было
+r: Я на построении не [был|была]
 E: I wasn't at formation.
 e: I was not [at|in] [formation|the formation]
 D: 1
@@ -107,6 +110,8 @@ r: {в субботу ; нас не будет дома}
 r: Нас в субботу не будет дома
 r: {в субботу ; мы не будем дома}
 r: Мы в субботу не будем дома
+r: [В субботу нас|Нас в субботу] дома не будет
+r: [В субботу мы|Мы в субботу] дома не будем
 E: We won't be home on Saturday.
 e: {on Saturday ; we [will not|are not going to] be [home|at home]}
 D: 2
@@ -129,7 +134,7 @@ e: Why [weren't you|were you not] [at|in] [PT|physical training] yesterday
 D: 2
 
 R: Если ты купишь эту шубу, у нас не будет денег.
-r: Если [ты купишь|вы купите] эту шубу, [у нас не будет денег|денег у нас не будет]
+r: Если [ты купишь|вы купите] эту шубу, [то|] [у нас не будет денег|денег у нас не будет]
 r: У нас не будет денег, если [ты купишь|вы купите] эту шубу
 E: If you buy this fur coat, we won't have any money.
 e: If you buy this fur coat, we [will not have [any|] money|will have no money|will not have any money left|will have no money left]
@@ -217,7 +222,7 @@ D: 2
 W: 23
 
 R: За сколько времени вы уберёте казарму?
-r: За сколько времени [вы уберёте|ты уберёшь] казарму
+r: За сколько [времени|] [вы уберёте|ты уберёшь] казарму
 E: How long will it take you to clean the barracks?
 e: [How long|How much time] [will it|is it going to] take [you|for you] to [clean|clean up|tidy|tidy up] the barracks
 e: How [long|much time] will you need to [clean|clean up|tidy|tidy up] the barracks
@@ -228,6 +233,8 @@ W: 7
 
 R: Я переводил письмо три часа, а Вера перевела его за час.
 r: Я {[переводил|переводила] письмо ; [три|3] часа}, [а|но] Вера перевела [его|] за [час|один час|1 час]
+r: Я {[переводил|переводила] письмо ; [три|3] часа}, [а|но] Вера за [час|один час|1 час] [перевела его|его перевела|перевела]
+r: Я {[переводил|переводила] письмо ; [три|3] часа}, [а|но] Вера его перевела за [час|один час|1 час]
 E: I was translating the letter for three hours, but Vera translated it in an hour.
 e: I [was translating|translated] [the|a] letter for three hours, [but|and|while] Vera [translated it|did it] in [an hour|one hour]
 e: I spent three hours translating [the|a] letter, [but|and|while] Vera [translated it|did it] in [an hour|one hour]
@@ -280,7 +287,7 @@ D: 3
 W: 10
 
 R: Как только Антон услышал вопрос, он сразу ответил.
-r: Как только Антон услышал вопрос, он [сразу ответил|сразу же ответил|ответил сразу|сразу ответил на него|сразу на него ответил]
+r: Как только Антон услышал вопрос, [он|] [сразу ответил|сразу же ответил|ответил сразу|сразу ответил на него|сразу же ответил на него|сразу на него ответил]
 r: Антон [сразу ответил|сразу же ответил|ответил сразу], как только услышал вопрос
 E: As soon as Anton heard the question, he answered right away.
 e: As soon as Anton heard [the|a] question, he [answered|replied|responded|answered it] [right away|at once|immediately|straight away]
@@ -307,7 +314,7 @@ D: 1
 W: 2 24
 
 R: Давай не будем просить скидку.
-r: [Давай|Давайте] не [будем|] просить [скидку|скидки]
+r: [Давай|Давайте] не будем просить [скидку|скидки|о скидке]
 E: Let's not ask for a discount.
 e: Let's not [ask for|request] [a|the|any] discount
 D: 2
@@ -341,6 +348,7 @@ W: 2 31 26
 R: Твои перчатки лучше, чем мои.
 r: [Твои|Ваши] перчатки лучше, чем мои
 r: [Твои|Ваши] перчатки лучше моих
+r: У [тебя|вас] перчатки лучше, чем у меня
 E: Your gloves are better than mine.
 e: Your gloves are better than [mine|my gloves]
 D: 1
@@ -348,6 +356,8 @@ W: 14 25
 
 R: Я стреляю хуже, чем Антон.
 r: Я стреляю хуже Антона
+r: Я хуже стреляю, чем Антон
+r: Я стреляю хуже, чем [стреляет Антон|Антон стреляет]
 E: I shoot worse than Anton.
 e: I shoot worse than Anton [does|]
 e: I am shooting worse than Anton [is|]
@@ -368,6 +378,8 @@ R: Летом я отдыхаю больше, чем зимой.
 r: Я летом отдыхаю больше, чем зимой
 r: Я отдыхаю летом больше, чем зимой
 r: Я отдыхаю больше летом, чем зимой
+r: Летом я больше отдыхаю, чем зимой
+r: Я больше отдыхаю летом, чем зимой
 E: In the summer I rest more than in the winter.
 e: In [the|] summer I [rest|relax] more than [I do|] in [the|] winter
 e: I [rest|relax] more in [the|] summer than [I do|] in [the|] winter
@@ -379,6 +391,7 @@ W: 24 0
 R: Анна понимает по-русски лучше, чем говорит.
 r: Анна понимает [по-русски|русский|русский язык] лучше, чем говорит
 r: Анна лучше понимает [по-русски|русский|русский язык], чем говорит
+r: Анна [понимает русский [язык|] лучше|лучше понимает русский [язык|]], чем говорит на нём
 E: Anna understands Russian better than she speaks it.
 e: Anna understands Russian better than she [speaks it|speaks|can speak it|can speak]
 e: Anna is better at understanding Russian than [at|] speaking it
@@ -387,6 +400,7 @@ W: 29 14
 
 R: Честно говоря, эта дублёнка намного хуже, чем твоя старая куртка.
 r: Честно говоря, эта дублёнка [намного|гораздо] хуже, чем [твоя|ваша] старая куртка
+r: Честно говоря, эта дублёнка [намного|гораздо] хуже [твоей|вашей] старой куртки
 E: To be honest, this sheepskin coat is much worse than your old jacket.
 e: [To be honest|Honestly|Frankly|Frankly speaking|Honestly speaking|To tell the truth|To be frank], this [sheepskin coat|sheepskin|sheepskin jacket] is [much|a lot|far] worse than your old [jacket|windbreaker]
 D: 3

@@ -1,0 +1,398 @@
+// Thematic Unit 6 (Science and Technology), grammar: the cases the lesson's verbs govern, aspect, present and future forms
+// of the lesson's verbs, participles, the instrumental after стать / являться / оказаться / считаться, the genitive plural,
+// adverb or adjective. Participle items also accept the который clause and the other word order.
+
+# gov106 | Сказываться на чём, справляться с чем, применять для чего | Сказываться на + prepositional, справляться с + instrumental, применять для and предназначаться для + genitive, a verbal noun + genitive
+
+R: Для чего применяют это оборудование?
+r: Для чего [применяют|используют|применяется|используется] это оборудование
+r: Для чего это оборудование [применяют|используют|применяется|используется]
+E: What is this equipment used for?
+e: What is this equipment [used for|for]
+e: What do [they|people|you|we] use this equipment for
+D: 1
+W: 25 10
+
+R: Сержант не справился с новым оборудованием.
+r: Сержант [не справился|не смог справиться] с новым оборудованием
+E: The sergeant couldn't handle the new equipment.
+e: The sergeant [could not|was not able to|was unable to|failed to] [handle|cope with|deal with] [the|] new equipment
+e: The sergeant did not cope with [the|] new equipment
+D: 1
+W: 32 10
+
+R: Ночная работа плохо сказывается на здоровье.
+r: [Ночная работа|Работа ночью] [плохо|отрицательно] сказывается на здоровье
+r: [Ночная работа|Работа ночью] вредна для здоровья
+r: Работать ночью вредно для здоровья
+E: Working nights is bad for your health.
+e: [Working nights|Working at night|Night work|Working the night shift] [is bad for|has a bad effect on|has a negative effect on|negatively affects|adversely affects|takes a toll on|harms] [your|one's|people's|] health
+e: [Working nights|Working at night|Night work|Working the night shift] affects [your|one's|people's|] health [badly|negatively|adversely]
+D: 1
+W: 29
+
+R: Мы служим на благо нашей страны.
+r: Мы служим на благо [нашей|своей] страны
+E: We serve for the good of our country.
+e: We serve for the [good|benefit] of our country
+D: 1
+W: 1
+
+R: Новое общежитие предназначается для иностранных студентов.
+r: Новое общежитие [предназначается|предназначено] [для иностранных студентов|иностранным студентам]
+E: The new dorm is intended for foreign students.
+e: The new [dorm|dormitory|residence hall] is [intended|meant|designed|] for foreign students
+D: 2
+W: 23
+
+R: Врачи применили искусственный интеллект для анализа крови.
+r: [Врачи|Доктора] [применили|применяли|использовали] искусственный интеллект для [анализа|анализов] крови
+r: Для [анализа|анализов] крови [врачи|доктора] [применили|применяли|использовали] искусственный интеллект
+E: The doctors used artificial intelligence for blood tests.
+e: [The|] doctors [used|applied] [artificial intelligence|AI] [for blood tests|for [a|the] blood test|for blood analysis|to analyze [the|] blood|to test [the|] blood]
+D: 2
+W: 25 6 8
+
+R: Он посвятил свою жизнь исследованию Вселенной.
+r: Он посвятил [свою|] жизнь [исследованию|изучению] Вселенной
+E: He devoted his life to the study of the universe.
+e: He [devoted|dedicated] his life to [the study of the universe|studying the universe|researching the universe|research on the universe|research into the universe|exploring the universe|the exploration of the universe]
+D: 2
+W: 7 2
+
+R: Вредные привычки матери сказываются на здоровье плода.
+r: [Вредные|Плохие] привычки [матери|мамы] сказываются на здоровье плода
+E: A mother's bad habits affect the health of the fetus.
+e: [A|The] mother's [bad|harmful|unhealthy] habits [affect|impact|have an effect on|have an impact on|take a toll on] [the health of the fetus|the fetus's health|fetal health|the health of the unborn [baby|child]|the unborn [baby's|child's] health]
+e: [The|] [bad|harmful|unhealthy] habits of [a|the] mother [affect|impact|have an effect on|have an impact on|take a toll on] [the health of the fetus|the fetus's health|fetal health|the health of the unborn [baby|child]|the unborn [baby's|child's] health]
+D: 3
+W: 29 20
+
+# asp106 | Measured once, or kept measuring | Perfective for one finished act or its result (измерил, определить, справиться); imperfective for a habit, a repeated act or a stretch of time
+
+R: Медсестра уже измерила вам давление?
+r: [Медсестра уже измерила|Медбрат уже измерил] [вам|тебе|у вас|у тебя|ваше|твоё] давление
+r: [Медсестра [вам|тебе|у вас|у тебя] уже измерила|Медбрат [вам|тебе|у вас|у тебя] уже измерил] давление
+E: Has the nurse already taken your blood pressure?
+e: Has the nurse already [taken|measured|checked] your [blood pressure|pressure]
+e: Has the nurse [taken|measured|checked] your [blood pressure|pressure] [yet|already]
+e: Did the nurse already [take|measure|check] your [blood pressure|pressure]
+e: Did the nurse [take|measure|check] your [blood pressure|pressure] [yet|already]
+D: 1
+W: 5 4
+
+R: Измеряйте давление каждое утро.
+r: {[Измеряйте|Измеряй] давление ; [каждое утро|по утрам]}
+r: [Измеряйте|Измеряй] [каждое утро|по утрам] давление
+E: Take your blood pressure every morning.
+e: {[Take|Measure|Check] your [blood pressure|pressure] ; every morning}
+D: 1
+W: 5 4
+
+R: Сколько раз вы проводили этот опыт?
+r: Сколько раз [вы [проводили|делали]|ты [проводил|проводила|делал|делала]] этот опыт
+E: How many times did you do this experiment?
+e: How many times did you [do|conduct|perform|run|carry out] this experiment
+e: How many times have you [done|conducted|performed|run|carried out] this experiment
+D: 1
+W: 16
+
+R: В госпитале мне измеряли давление три раза в день.
+r: {[в госпитале|в больнице] ; [мне|у меня] измеряли давление ; [три|3] раза в день}
+E: In the hospital they took my blood pressure three times a day.
+e: {[in|at] the hospital ; [they|the nurses] [took|measured|checked|used to take|used to measure|used to check|would take|would measure|would check] my [blood pressure|pressure] three times a day}
+e: {[in|at] the hospital ; my [blood pressure|pressure] was [taken|measured|checked] three times a day}
+D: 2
+W: 5 4
+
+R: Врачи долго не могли определить причину болезни.
+r: [Врачи|Доктора] долго не могли [определить|установить] причину [болезни|заболевания]
+r: Долго [врачи|доктора] не могли [определить|установить] причину [болезни|заболевания]
+E: For a long time the doctors couldn't determine the cause of the illness.
+e: {for a long time ; [the|] doctors [could not|were unable to|were not able to] [determine|identify|establish|figure out|find] the cause of the [illness|disease|sickness]}
+D: 2
+W: 14
+
+R: Многие болезни легче предупредить, чем лечить.
+r: Многие болезни [легче|проще] [предупредить, чем [лечить|вылечить]|предотвратить, чем [лечить|вылечить]|предупреждать, чем лечить|предотвращать, чем лечить]
+E: Many illnesses are easier to prevent than to treat.
+e: Many [illnesses|diseases] are easier to prevent than [to treat|to cure|treat|cure]
+e: It is easier to prevent many [illnesses|diseases] than to [treat|cure] them
+D: 2
+W: 24
+
+R: Здоровый образ жизни помог ему справиться с болезнью.
+r: Здоровый образ жизни помог ему справиться [с болезнью|со своей болезнью]
+E: A healthy lifestyle helped him beat the illness.
+e: [A healthy lifestyle|His healthy lifestyle|Healthy living|A healthy way of life] helped him [to|] [beat|overcome|cope with|deal with|get over] [the|his] [illness|disease|sickness]
+D: 2
+W: 11 32
+
+R: Когда врач измерил мне давление, он сразу вызвал скорую.
+r: Когда [врач|доктор] измерил [мне|у меня|моё] давление, он сразу вызвал скорую [помощь|]
+r: [Врач|Доктор] сразу вызвал скорую [помощь|], когда измерил [мне|у меня|моё] давление
+r: Измерив [мне|у меня|моё] давление, [врач|доктор] сразу вызвал скорую [помощь|]
+E: When the doctor took my blood pressure, he immediately called an ambulance.
+e: [When|After|As soon as|Once] the doctor [took|measured|checked|had taken|had measured|had checked] my [blood pressure|pressure], he [immediately called an ambulance|called an ambulance [immediately|right away|at once]]
+e: After [taking|measuring|checking] my [blood pressure|pressure], the doctor [immediately called an ambulance|called an ambulance [immediately|right away|at once]]
+e: The doctor [immediately called an ambulance|called an ambulance [immediately|right away|at once]] [when|after|as soon as|once] he [took|measured|checked|had taken|had measured|had checked] my [blood pressure|pressure]
+D: 3
+W: 5 4
+
+# conj106 | Измерю, применю, справлюсь, совершенствую | Present and future forms of the lesson's verbs: определяете, применят, справимся, совершенствует, скажется
+
+R: Мы справимся без вас.
+r: Мы справимся без [вас|тебя]
+r: Без [вас|тебя] мы справимся
+E: We'll manage without you.
+e: We will [manage|cope|get by|handle it|be able to manage|be able to cope] without you
+e: We can [manage|cope|get by|handle it] without you
+D: 1
+W: 32
+
+R: Как вы определяете возраст дерева?
+r: [Как вы определяете|Как ты определяешь] возраст дерева
+E: How do you determine the age of a tree?
+e: How do you [determine|tell|figure out|find out|work out|establish] [the age of [a|the] tree|[a|the] tree's age|how old [a|the] tree is]
+D: 1
+W: 14
+
+R: Искусственный интеллект совершенствуется очень быстро.
+r: Искусственный интеллект [совершенствуется очень быстро|очень быстро совершенствуется]
+E: Artificial intelligence is improving very quickly.
+e: [Artificial intelligence|AI] [is improving|improves|is getting better|gets better|is being improved|is being refined|is advancing|advances] very [quickly|fast|rapidly]
+D: 1
+W: 31 6
+
+R: Как учёные применят это открытие?
+r: Как учёные [применят|используют] это открытие
+E: How will the scientists use this discovery?
+e: How will [the|] scientists [use|apply|make use of] this discovery
+D: 1
+W: 25 18
+
+R: Наша армия каждый год совершенствует своё оружие.
+r: {каждый год ; наша армия совершенствует [своё|] оружие}
+r: Наша армия каждый год совершенствует [своё|] оружие
+E: Every year our army improves its weapons.
+e: {every year ; our army [improves|upgrades|refines|perfects] its [weapons|weaponry|arms]}
+D: 2
+W: 30
+
+R: Эта ошибка отрицательно скажется на нашей работе.
+r: Эта ошибка [отрицательно скажется|скажется отрицательно|плохо скажется|скажется плохо] на нашей работе
+E: This mistake will have a negative effect on our work.
+e: This [mistake|error] will [have a negative effect on|have an adverse effect on|have a bad effect on|negatively affect|adversely affect|badly affect|hurt|harm] our work
+e: This [mistake|error] will affect our work [negatively|adversely|badly]
+D: 2
+W: 29 19
+
+# inst.pred | Стать кем, являться чем, оказаться каким | After стать, являться, оказаться, оставаться and считаться the noun or adjective is in the instrumental
+
+R: Опыт оказался очень опасным.
+r: [Опыт|Эксперимент] оказался очень опасным
+r: Оказалось, что [опыт|эксперимент] очень [опасный|опасен]
+E: The experiment turned out to be very dangerous.
+e: The experiment [turned out to be|proved to be|proved] very dangerous
+e: It turned out that the experiment was very dangerous
+D: 1
+W: 16
+
+R: Искусственное оплодотворение считается безопасным.
+r: Искусственное оплодотворение [считается|считают] безопасным
+E: In vitro fertilization is considered safe.
+e: [In vitro fertilization|IVF|Artificial insemination|Artificial fertilization] is considered [safe|to be safe]
+D: 1
+W: 13
+
+R: После той операции он стал совсем другим человеком.
+r: {после [той|этой] операции ; он стал совсем другим человеком}
+E: After that surgery he became a completely different person.
+e: {after [that|the|this] [surgery|operation] ; he became [a completely|a totally|an entirely] different [person|man]}
+D: 2
+W: 12
+
+R: Раньше такие операции считались очень трудными.
+r: [Раньше такие операции считались|Такие операции раньше считались] очень трудными
+E: Such operations used to be considered very difficult.
+e: [Such operations|Such surgeries|Operations like these|Surgeries like these|These kinds of operations|These kinds of surgeries] [used to be|were once|were previously|were formerly] considered very [difficult|hard]
+e: {[in the past|before|previously] ; [such operations|such surgeries|operations like these|surgeries like these] were considered very [difficult|hard]}
+D: 2
+W: 12
+
+R: Освоение Луны станет большим вызовом для инженеров.
+r: Освоение Луны [станет|будет] большим вызовом для инженеров
+r: Для инженеров освоение Луны [станет|будет] большим вызовом
+E: Colonizing the Moon will be a big challenge for engineers.
+e: [Colonizing the Moon|Exploring the Moon|The colonization of the Moon|Colonization of the Moon|The exploration of the Moon|Exploration of the Moon|Lunar exploration|Lunar colonization] will [be|become|pose] a [big|great|major] challenge [for|to] [the|] engineers
+D: 2
+W: 17 9 3
+
+R: Рак до сих пор остаётся одной из самых опасных болезней.
+r: Рак [до сих пор|всё ещё] [остаётся|является] одной из самых опасных болезней
+E: Cancer is still one of the most dangerous diseases.
+e: Cancer [is still|still is|remains|still remains] one of the most dangerous [diseases|illnesses]
+D: 3
+W: 27
+
+R: Хлеб и каша являются источниками углеводов, а мясо и рыба — источниками белка.
+r: [Хлеб и каша|Каша и хлеб] являются источниками углеводов, а [мясо и рыба|рыба и мясо] [источниками|являются источниками] [белка|белков]
+r: [Хлеб и каша|Каша и хлеб] это источники углеводов, а [мясо и рыба|рыба и мясо] [это|] источники [белка|белков]
+E: Bread and porridge are sources of carbohydrates, and meat and fish are sources of protein.
+e: [Bread and [porridge|kasha|hot cereal|cereal]|[Porridge|Kasha|Hot cereal|Cereal] and bread] [are sources|are a source] of [carbohydrates|carbs], [and|while|whereas] [meat and fish|fish and meat] [are sources|are a source] of protein
+D: 3
+W: 34 0
+
+# part106 | Conducted, discovered, measured | Participles: the long form agrees with its noun (рентген, сделанный вчера); the short form is the predicate (давление измерено)
+
+R: Это оборудование было куплено в прошлом году.
+r: {это оборудование [было куплено|купили] ; в прошлом году}
+E: This equipment was bought last year.
+e: {this equipment was [bought|purchased] ; last year}
+e: {[they|we] [bought|purchased] this equipment ; last year}
+D: 1
+W: 10
+
+R: Давление измерено, всё в порядке.
+r: [Давление|Ваше давление|Твоё давление] [измерено|измерили], всё в порядке
+E: Your blood pressure has been taken; everything is fine.
+e: [Your|The] [blood pressure|pressure] [has been|was] [taken|measured|checked], [everything is [fine|OK|all right|in order]|all is well|it is all fine]
+D: 1
+W: 5 4
+
+R: Оборудование, используемое в хирургии, очень дорогое.
+r: [Оборудование, используемое в хирургии|Оборудование, которое используется в хирургии|Оборудование, которое используют в хирургии|Оборудование, применяемое в хирургии|Оборудование, которое применяется в хирургии|Оборудование, которое применяют в хирургии|Используемое в хирургии оборудование|Применяемое в хирургии оборудование] [очень дорогое|стоит очень дорого]
+E: The equipment used in surgery is very expensive.
+e: The equipment [used|that is used|which is used|that they use|they use] in surgery is very expensive
+e: [The equipment [that|] surgeons use|Surgical equipment] is very expensive
+D: 2
+W: 10 35
+
+R: Врач показал мне рентген, сделанный вчера.
+r: [Врач показал|Врач показала|Доктор показал] мне [рентген, сделанный вчера|рентген, который сделали вчера|рентген, который был сделан вчера|сделанный вчера рентген|вчерашний рентген]
+E: The doctor showed me the x-ray taken yesterday.
+e: The doctor showed me the x-ray [taken|that was taken|which was taken|done|that was done|they took|that they took|they did|that they did] yesterday
+e: The doctor showed me [yesterday's x-ray|the x-ray from yesterday]
+D: 2
+W: 28
+
+R: Курсанты, справившиеся с задачей, получат выходной.
+r: [Курсанты, справившиеся с задачей|Курсанты, которые справились с задачей|Справившиеся с задачей курсанты] получат выходной [день|]
+E: The cadets who handled the task will get a day off.
+e: [The|] cadets [who|that] [handled|coped with|dealt with|completed|accomplished|have handled|have coped with|have dealt with|have completed|have accomplished] the task will [get|receive|have] a day off
+e: [The|] cadets [who|that] [handle|cope with|complete|accomplish] the task will [get|receive|have] a day off
+D: 3
+W: 32
+
+R: Врач, сделавший мне операцию, служил в армии.
+r: [Врач, сделавший мне операцию|Врач, делавший мне операцию|Врач, который сделал мне операцию|Врач, который делал мне операцию|Сделавший мне операцию врач|Доктор, сделавший мне операцию|Доктор, который сделал мне операцию|Доктор, который делал мне операцию] служил в армии
+E: The doctor who operated on me served in the army.
+e: The [doctor|surgeon] [who|that] [operated on me|performed my [surgery|operation]|did my [surgery|operation]|performed surgery on me|did surgery on me|performed an operation on me|did an operation on me] [served|had served|used to serve|was|had been] in the army
+D: 3
+W: 12
+
+# gp106 | Many discoveries, many experiments: genitive plural | After сколько, много, несколько, тысячи and numbers from five up: операций, опытов, опухолей, открытий, помещений
+
+R: Сколько операций вы сделали вчера?
+r: Сколько операций [вы [сделали|провели] вчера|вы вчера [сделали|провели]|вчера вы [сделали|провели]|ты [сделал|сделала|провёл|провела] вчера|ты вчера [сделал|сделала|провёл|провела]|вчера ты [сделал|сделала|провёл|провела]]
+E: How many operations did you do yesterday?
+e: How many [operations|surgeries] did you [do|perform|carry out] yesterday
+D: 1
+W: 12
+
+R: Мы провели двадцать пять опытов.
+r: Мы [провели|сделали] [двадцать пять|25] опытов
+E: We conducted twenty-five experiments.
+e: We [conducted|did|ran|performed|carried out|have conducted|have done|have run|have performed|have carried out] twenty-five experiments
+D: 1
+W: 16
+
+R: У больного нашли несколько опухолей.
+r: {у больного ; [нашли|обнаружили] несколько опухолей}
+E: Several tumors were found in the patient.
+e: [Several|A few|A number of] [tumors|tumours] were found in [the|a] patient
+e: [They|Doctors|The doctors] found [several|a few|a number of] [tumors|tumours] in [the|a] patient
+e: The patient was found to have [several|a few|a number of] [tumors|tumours]
+D: 2
+W: 15
+
+R: За последние десять лет учёные сделали много открытий.
+r: {за последние [десять|10] лет ; учёные сделали много открытий}
+r: Учёные за последние [десять|10] лет сделали много открытий
+E: Over the last ten years scientists have made many discoveries.
+e: {[over|in|during] the [last|past] ten years ; [the|] scientists [have made|made] [many|a lot of|lots of|numerous] discoveries}
+D: 2
+W: 18
+
+R: В новом здании штаба тридцать помещений.
+r: В новом здании штаба [есть|] [тридцать|30] [помещений|комнат]
+E: The new headquarters building has thirty rooms.
+e: The new [headquarters|HQ] building has thirty rooms
+e: There are thirty rooms in the new [headquarters|HQ] building
+e: In the new [headquarters|HQ] building there are thirty rooms
+D: 2
+W: 22
+
+R: Каждый год в России делают тысячи операций на сердце.
+r: {каждый год ; в России} [делают|проводят] тысячи операций на сердце
+r: В России [делают|проводят] тысячи операций на сердце каждый год
+r: Каждый год [делают|проводят] тысячи операций на сердце в России
+E: Every year thousands of heart operations are performed in Russia.
+e: {every year ; in Russia ; thousands of heart [operations|surgeries] are [performed|done|carried out]}
+e: {every year ; in Russia ; [they|doctors] [perform|do|carry out] thousands of heart [operations|surgeries]}
+D: 3
+W: 12
+
+# adv106 | Adverb or adjective | An adverb in -о tells how something happens (положительно, правильно); an adjective agrees with its noun (разнообразная еда, здоровый образ жизни)
+
+R: Прогулки положительно сказываются на настроении.
+r: Прогулки [положительно|хорошо] сказываются на настроении
+E: Walks have a positive effect on your mood.
+e: Walks [have a positive effect on|have a good effect on|have a beneficial effect on|positively affect|are good for] [your|one's|people's|the|] mood
+e: [Walking|Taking walks|Going for walks] [has a positive effect on|has a good effect on|has a beneficial effect on|positively affects|is good for] [your|one's|people's|the|] mood
+D: 1
+W: 21 29
+
+R: В нашей столовой очень разнообразная еда.
+r: [В нашей столовой|У нас в столовой] [очень разнообразная еда|еда очень разнообразная]
+r: Еда в нашей столовой очень разнообразная
+E: The food in our dining hall is very varied.
+e: The food [in|at] our [dining hall|cafeteria|mess hall|dining facility|canteen] is very [varied|diverse]
+e: Our [dining hall|cafeteria|mess hall|dining facility|canteen] has very [varied|diverse] food
+e: [In|At] our [dining hall|cafeteria|mess hall|dining facility|canteen] the food is very [varied|diverse]
+D: 1
+W: 26
+
+R: Командир положительно оценил работу курсантов.
+r: Командир [положительно оценил|оценил положительно] работу курсантов
+E: The commander rated the cadets' work positively.
+e: The commander [rated|assessed|evaluated|judged] [the cadets' work|the work of the cadets] positively
+e: The commander [positively rated|positively assessed|positively evaluated] [the cadets' work|the work of the cadets]
+e: The commander gave [the cadets' work a positive [assessment|evaluation|rating]|a positive [assessment|evaluation] of the cadets' work]
+D: 2
+W: 21
+
+R: Это лекарство отрицательно сказалось на его сердце.
+r: Это лекарство [отрицательно сказалось|сказалось отрицательно|плохо сказалось] на его сердце
+r: Этот препарат [отрицательно сказался|сказался отрицательно|плохо сказался] на его сердце
+E: This medicine had a negative effect on his heart.
+e: This [medicine|medication|drug] [had a negative effect on|had an adverse effect on|had a bad effect on|negatively affected|adversely affected|badly affected|harmed] his heart
+e: This [medicine|medication|drug] affected his heart [negatively|adversely|badly]
+D: 2
+W: 19 29
+
+R: Врачи нашли опухоль рано и таким образом спасли ему жизнь.
+r: [Врачи|Доктора] [[нашли|обнаружили] опухоль рано|рано [нашли|обнаружили] опухоль] и таким образом спасли [ему жизнь|его жизнь]
+E: The doctors found the tumor early and thus saved his life.
+e: [The|] doctors found [the|a|his] [tumor|tumour] early [and thus|and so|and in this way|and that way|and thereby|and by doing so|and that is how they] saved his life
+e: [The|] doctors found [the|a|his] [tumor|tumour] early, thus saving his life
+e: By finding [the|a|his] [tumor|tumour] early, [the|] doctors saved his life
+D: 2
+W: 15 33
+
+R: Он ведёт здоровый образ жизни: правильно питается и много гуляет.
+r: Он ведёт здоровый образ жизни: [он|] [правильно питается|питается правильно] и много гуляет
+E: He leads a healthy lifestyle: he eats right and walks a lot.
+e: He [leads a healthy lifestyle|lives a healthy lifestyle|has a healthy lifestyle|follows a healthy lifestyle|leads a healthy life|lives a healthy life] [he|] eats [right|properly|well|healthily|healthy] and [walks a lot|takes a lot of walks|goes for a lot of walks|goes for walks a lot]
+D: 3
+W: 11

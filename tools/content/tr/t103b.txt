@@ -1,0 +1,436 @@
+# v.globe | Russia on the globe | The globe, continents, dry land, area, distance, length and time zones
+
+R: Россия — самая большая страна на земном шаре.
+r: Россия (это) самая [большая|крупная] страна на земном шаре
+r: На земном шаре Россия (это) самая [большая|крупная] страна
+r: Самая [большая|крупная] страна на земном шаре (это) Россия
+E: Russia is the largest country on the globe.
+e: Russia is the [largest|biggest] country [on the globe|on Earth|on the Earth|on the planet|in the world]
+e: The [largest|biggest] country [on the globe|on Earth|on the Earth|on the planet|in the world] is Russia
+D: 1
+W: 14
+
+R: Австралия — это и страна, и материк.
+r: Австралия (это) и страна и материк
+r: Австралия (это) и материк и страна
+E: Australia is both a country and a continent.
+e: Australia is (both) a country and a continent
+e: Australia is (both) a continent and a country
+D: 1
+W: 19
+
+R: В России одиннадцать часовых поясов.
+r: [В России|У России] (есть) [одиннадцать|11] часовых поясов
+E: Russia has eleven time zones.
+e: Russia has eleven time zones
+e: There are eleven time zones in Russia
+e: In Russia there are eleven time zones
+e: Russia [spans|covers] eleven time zones
+D: 1
+W: 41
+
+R: Какое расстояние от Москвы до Монтерея?
+r: Какое расстояние [от Москвы до Монтерея|между Москвой и Монтереем]
+r: Какое от Москвы до Монтерея расстояние
+E: What is the distance from Moscow to Monterey?
+e: What is the distance [from Moscow to Monterey|between Moscow and Monterey]
+e: How far is it from Moscow to Monterey
+e: How far is Monterey from Moscow
+D: 1
+W: 33
+
+R: Площадь Аляски больше площади Техаса.
+r: Площадь Аляски больше [площади Техаса|чем площадь Техаса|чем у Техаса]
+r: [Аляска больше Техаса по площади|По площади Аляска больше Техаса|Аляска по площади больше Техаса]
+E: Alaska's area is larger than Texas's.
+e: [Alaska's area|The area of Alaska] is [larger|bigger|greater] than [Texas's|Texas'|that of Texas|the area of Texas|Texas's area|Texas' area]
+e: Alaska is [larger|bigger] in area than Texas
+e: Alaska is [larger|bigger] than Texas in area
+e: Alaska has a [larger|bigger|greater] area than Texas (does)
+D: 2
+W: 24
+
+R: Какая протяжённость у границы между Россией и Китаем?
+r: Какая протяжённость [у границы|границы] между [Россией и Китаем|Китаем и Россией]
+E: What is the length of the border between Russia and China?
+e: What is the length of the border between [Russia and China|China and Russia]
+e: How long is the border between [Russia and China|China and Russia]
+e: What is the length of the [Russia China|Russian Chinese|Sino Russian] border
+e: How long is the [Russia China|Russian Chinese|Sino Russian] border
+D: 2
+W: 30
+
+R: Через две недели моряки наконец увидели сушу.
+r: {через [две|2] недели ; [моряки|матросы] наконец увидели сушу}
+E: After two weeks the sailors finally saw land.
+e: {[after two weeks|two weeks later] ; [the|] sailors finally [saw|sighted|spotted] [land|dry land]}
+e: {[after two weeks|two weeks later] ; [the|] sailors [saw|sighted|spotted] [land|dry land] at last}
+D: 2
+W: 35
+
+R: Положение этой страны очень важно для её экономики.
+r: Положение этой страны очень важно для (её) экономики
+r: Для экономики этой страны её положение очень важно
+E: This country's location is very important for its economy.
+e: This country's (geographic|geographical) [location|position] is very important [for|to] its economy
+e: The (geographic|geographical) [location|position] of this country is very important [for|to] its economy
+D: 2
+W: 26
+
+# v.water | Seas, coasts and currents | Seas washing the shores, fresh water, coasts, straits, lake beds and currents
+
+R: Какие моря омывают берега России?
+r: Какие моря омывают [берега России|российские берега|Россию]
+E: Which seas wash the shores of Russia?
+e: [What|Which] seas [wash|lap] [the shores of Russia|Russia's shores|the Russian shores|the coasts of Russia|Russia's coasts|the Russian coast|Russia's coast]
+D: 1
+W: 23
+
+R: Вода в этом озере пресная.
+r: [Вода в этом озере|В этом озере вода] пресная
+r: В этом озере пресная вода
+E: The water in this lake is fresh.
+e: [The water in this lake|This lake's water] is fresh
+e: This lake has fresh water
+e: There is fresh water in this lake
+e: This is a [freshwater|fresh water] lake
+D: 1
+W: 31
+
+R: Не плавай здесь, тут сильное течение.
+r: [Не плавай|Не плавайте] здесь (потому что) [тут|здесь] сильное течение
+r: [Не плавай|Не плавайте] здесь (потому что) течение [тут|здесь] сильное
+E: Don't swim here, there is a strong current.
+e: Do not swim here (because) there is a strong current (here)
+e: Do not swim here (because) the current is strong (here)
+e: Do not swim here (because) the current here is strong
+D: 1
+W: 37
+
+R: Прошлым летом мы отдыхали на побережье Чёрного моря.
+r: {[прошлым летом|летом прошлого года] ; мы отдыхали на побережье Чёрного моря}
+r: Мы прошлым летом отдыхали на побережье Чёрного моря
+E: Last summer we vacationed on the Black Sea coast.
+e: {last summer ; we [vacationed|were vacationing|were on vacation|spent our vacation|had a vacation|had our vacation|rested] on [the Black Sea coast|the coast of the Black Sea|the Black Sea shore|the shore of the Black Sea]}
+D: 2
+W: 25
+
+R: Между Россией и Аляской находится Берингов пролив.
+r: Между [Россией и Аляской|Аляской и Россией] [находится|расположен] Берингов пролив
+r: Берингов пролив [находится|расположен] между [Россией и Аляской|Аляской и Россией]
+E: The Bering Strait lies between Russia and Alaska.
+e: The Bering Strait [lies|is|is located|is situated] between [Russia and Alaska|Alaska and Russia]
+e: Between [Russia and Alaska|Alaska and Russia] [lies|is] the Bering Strait
+D: 2
+W: 29
+
+R: На дне озера мы нашли старую лодку.
+r: {на дне озера ; мы нашли старую лодку}
+E: We found an old boat at the bottom of the lake.
+e: {we found an old boat ; [at|on] the bottom of [the|a] lake}
+e: {we found an old boat ; [at|on] the [lake bottom|lakebed|lake bed|lake floor]}
+D: 2
+W: 6
+
+R: Каспийское море — это огромный водоём, который делят пять стран.
+r: Каспийское море (это) огромный водоём который делят [пять|5] стран
+r: Каспийское море (это) огромный водоём который [пять|5] стран делят между собой
+r: Каспийское море (это) огромный водоём который делят между собой [пять|5] стран
+E: The Caspian Sea is a huge body of water that five countries share.
+e: The Caspian Sea is a [huge|vast|enormous|giant] [body of water|reservoir|basin] (that|which) five countries [share|divide|divide among themselves|divide between themselves|share among themselves]
+e: The Caspian Sea is a [huge|vast|enormous|giant] [body of water|reservoir|basin] [shared by|divided among|divided between] five countries
+D: 3
+W: 1 4
+
+# v.cold | Ice, deserts and climate zones | Freezing, glaciers, deserts, the Far North and climate zones
+
+R: На Аляске много ледников.
+r: На Аляске (есть) много ледников
+E: Alaska has many glaciers.
+e: Alaska has [many|a lot of|lots of|plenty of] glaciers
+e: There are [many|a lot of|lots of|plenty of] glaciers in Alaska
+e: In Alaska there are [many|a lot of|lots of|plenty of] glaciers
+D: 1
+W: 18
+
+R: В пустыне почти нет воды.
+r: В пустыне [почти нет воды|воды почти нет]
+E: There is almost no water in the desert.
+e: {in [the|a] desert ; there is [almost|nearly|practically] no water}
+e: {in [the|a] desert ; there is hardly any water}
+e: [The|A] desert has [almost|nearly|practically] no water
+e: [The|A] desert has hardly any water
+D: 1
+W: 32
+
+R: В каком климатическом поясе находится Калифорния?
+r: В каком климатическом поясе [находится|расположена] Калифорния
+E: What climate zone is California in?
+e: [What|Which] [climate|climatic] zone is California (located) in
+e: In [what|which] [climate|climatic] zone is California (located)
+D: 1
+W: 16 28
+
+R: Каждую зиму этот пролив замерзает, и по льду можно ходить.
+r: {каждую зиму ; этот пролив замерзает} и [по льду можно ходить|можно ходить по льду]
+E: Every winter this strait freezes, and you can walk on the ice.
+e: {every winter ; this strait freezes (over)} and [you|one|people] can walk [on|across] the ice
+e: {every winter ; this strait freezes (over)} and it is possible to walk [on|across] the ice
+D: 2
+W: 29 12
+
+R: Большая часть США находится в умеренном климатическом поясе.
+r: Большая часть США [находится|расположена] в умеренном климатическом поясе
+E: Most of the US lies in the temperate climate zone.
+e: [Most|The greater part|The larger part|The bigger part] of [the US|the USA|the United States|America] [lies|is|is located|is situated] in [the|a] [temperate|moderate] [climate|climatic] zone
+D: 2
+W: 40 16 28
+
+R: Мой дядя, который двадцать лет работал на Крайнем Севере, не боится мороза.
+r: [Мой|] дядя который [двадцать|20] лет работал на Крайнем Севере не боится [мороза|морозов|холода]
+r: [Мой|] дядя который работал на Крайнем Севере [двадцать|20] лет не боится [мороза|морозов|холода]
+E: My uncle, who worked in the Far North for twenty years, is not afraid of the cold.
+e: My uncle who worked in the [Far|Extreme] North for twenty years [is not afraid of|does not fear|is not scared of] [the cold|cold|frost|the frost|freezing cold|the freezing cold]
+e: My uncle who worked for twenty years in the [Far|Extreme] North [is not afraid of|does not fear|is not scared of] [the cold|cold|frost|the frost|freezing cold|the freezing cold]
+D: 3
+W: 17
+
+R: Если ночью будет мороз, озеро замёрзнет.
+r: Если ночью будет мороз (то) озеро замёрзнет
+r: Озеро замёрзнет если ночью будет мороз
+E: If there is a frost tonight, the lake will freeze.
+e: If there is (a) frost [tonight|at night|during the night] (then) the lake will freeze (over)
+e: The lake will freeze (over) if there is (a) frost [tonight|at night|during the night]
+e: If it is freezing [tonight|at night] (then) the lake will freeze (over)
+e: The lake will freeze (over) if it is freezing [tonight|at night]
+D: 3
+W: 12
+
+# v.minerals | Gold, diamonds, iron and coal | Mining, deposits, ore and metals
+
+R: Где добывают алмазы?
+r: Где [добывают|добываются] алмазы
+E: Where are diamonds mined?
+e: Where are diamonds [mined|extracted]
+e: Where do [they|people] [mine|extract] diamonds
+D: 1
+W: 7 0
+
+R: Этот мост сделан из железа.
+r: Этот мост [сделан|построен] из железа
+r: Этот мост из железа
+E: This bridge is made of iron.
+e: This bridge is [made|built] [of|from|out of] iron
+D: 1
+W: 9
+
+R: Здесь нашли большие залежи угля.
+r: Здесь [нашли|обнаружили] [большие|крупные] залежи угля
+r: Здесь были [найдены|обнаружены] [большие|крупные] залежи угля
+E: Large coal deposits were found here.
+e: [Large|Big|Major] [coal deposits|deposits of coal] [were|have been] [found|discovered] here
+e: They [found|discovered|have found|have discovered] [large|big|major] [coal deposits|deposits of coal] here
+D: 1
+W: 11 39
+
+R: Добыча золота здесь закончилась много лет назад.
+r: [Добыча золота здесь|Здесь добыча золота] закончилась много лет назад
+r: Добыча золота закончилась здесь много лет назад
+r: Много лет назад здесь закончилась добыча золота
+E: Gold mining ended here many years ago.
+e: Gold mining [ended|stopped|finished|came to an end] here many years ago
+e: Gold mining here [ended|stopped|finished|came to an end] many years ago
+e: Many years ago gold mining [ended|stopped|came to an end] here
+e: They [stopped|finished] mining gold here many years ago
+D: 2
+W: 8 15
+
+R: Железную руду возят на завод поездом.
+r: Железную руду [возят|привозят|доставляют] на завод [поездом|на поезде]
+r: Железную руду [возят|привозят|доставляют] [поездом|на поезде] на завод
+E: Iron ore is brought to the plant by train.
+e: (The) iron ore is [brought|taken|transported|carried|delivered|shipped] to the [plant|factory|mill] by train
+e: They [bring|take|transport|carry|deliver|ship] (the) iron ore to the [plant|factory|mill] by train
+D: 2
+W: 34 10
+
+R: В этом году рабочие добыли больше угля, чем в прошлом.
+r: {в этом году ; рабочие добыли больше угля} чем в прошлом (году)
+r: В этом году рабочие добыли угля больше чем в прошлом (году)
+E: This year the workers mined more coal than last year.
+e: {this year ; [the|] workers [mined|extracted|produced|have mined|have extracted|have produced] more coal} than (they did) last year
+D: 3
+W: 7 39
+
+# v.oil | Oil, gas and raw materials | The depths of the Earth, fields, reserves and the trade in raw materials
+
+R: Что находится в недрах Земли?
+r: Что (находится|лежит) в недрах [Земли|земного шара]
+E: What is in the depths of the Earth?
+e: What [is|lies|is found|is located] in the depths of [the|] Earth
+e: What [is|lies] deep inside [the|] Earth
+e: What is in the Earth's [depths|interior]
+e: What [is|lies] in the interior of [the|] Earth
+D: 1
+W: 21
+
+R: Когда открыли это месторождение нефти?
+r: Когда [открыли|нашли|обнаружили] это месторождение нефти
+r: Когда это месторождение нефти [открыли|нашли|обнаружили]
+r: Когда было [открыто|найдено|обнаружено] это месторождение нефти
+E: When was this oil field discovered?
+e: When was this [oil field|oilfield|oil deposit] [discovered|found]
+e: When did they [discover|find] this [oil field|oilfield|oil deposit]
+D: 1
+W: 20 22
+
+R: Какие полезные ископаемые добывают на Аляске?
+r: Какие полезные ископаемые [добывают|добываются] на Аляске
+r: Какие полезные ископаемые на Аляске [добывают|добываются]
+E: What mineral resources are mined in Alaska?
+e: [What|Which] [mineral resources|minerals] are [mined|extracted] in Alaska
+e: [What|Which] [mineral resources|minerals] do [they|people] [mine|extract] in Alaska
+D: 2
+W: 27 7
+
+R: Раньше Россия продавала много газа в Европу.
+r: [Раньше Россия|Россия раньше] продавала много газа [в Европу|Европе]
+r: [Раньше Россия|Россия раньше] продавала [в Европу|Европе] много газа
+E: Russia used to sell a lot of gas to Europe.
+e: Russia used to sell [a lot of|lots of] (natural) gas to Europe
+e: Russia used to sell Europe [a lot of|lots of] (natural) gas
+e: {[in the past|previously|earlier|before] ; Russia sold [a lot of|lots of] (natural) gas to Europe}
+D: 2
+W: 2
+
+R: Эта страна продаёт сырьё, а покупает технику.
+r: Эта страна продаёт сырьё [а|и] покупает технику
+E: This country sells raw materials and buys equipment.
+e: This country sells [raw materials|raw material] [and|but|while it] buys [equipment|machinery|technology|hardware]
+D: 2
+W: 36
+
+R: Учёные, которые изучают дно моря, нашли там новые запасы нефти.
+r: Учёные [которые изучают|изучающие] [дно моря|морское дно] [нашли там|там нашли|обнаружили там|там обнаружили] новые запасы нефти
+E: Scientists who study the seabed have found new oil reserves there.
+e: (The) scientists [who|that] [study|are studying|research] the [seabed|sea floor|seafloor|sea bottom|bottom of the sea] [found|have found|discovered|have discovered] new [oil reserves|reserves of oil] there
+e: (The) scientists studying the [seabed|sea floor|seafloor|sea bottom|bottom of the sea] [found|have found|discovered|have discovered] new [oil reserves|reserves of oil] there
+D: 3
+W: 6 13 22
+
+# v.borders | Borders and sharing | Bordering on countries, dividing and sharing, the great powers
+
+R: С какими странами граничит Россия?
+r: С какими [странами|государствами] граничит Россия
+E: Which countries does Russia border?
+e: [What|Which] countries [does Russia border|does Russia border on|does Russia share a border with|border Russia|border on Russia|share a border with Russia]
+D: 1
+W: 3
+
+R: В казарме я делю комнату с другом из Техаса.
+r: {в казарме ; я делю комнату с [другом|подругой] из Техаса}
+E: In the barracks I share a room with a friend from Texas.
+e: {in the barracks ; I [share|am sharing] [a|the|my] room with [a|my] friend from Texas}
+D: 2
+W: 4
+
+R: На юге Калифорния граничит с Мексикой.
+r: {на юге ; Калифорния граничит с Мексикой}
+E: In the south, California borders Mexico.
+e: {in the south ; California borders (on) Mexico}
+e: {in the south ; California shares a border with Mexico}
+e: California borders (on) Mexico [on|to] the south
+e: To the south California borders (on) Mexico
+D: 2
+W: 3
+
+R: Эти страны давно не могут поделить острова.
+r: Эти [страны|государства] (уже) давно не могут [поделить|разделить] острова
+r: Эти [страны|государства] не могут [поделить|разделить] острова уже давно
+E: These countries have long been unable to divide the islands.
+e: These countries have [long been unable|been unable for a long time] to [divide|divide up|split|split up] the islands
+e: These countries have [been unable|not been able] to [divide|divide up|split|split up] the islands for a long time (now)
+e: For a long time (now) these countries have [been unable|not been able] to [divide|divide up|split|split up] the islands
+D: 2
+W: 4
+
+R: Ни одна держава не хочет войны из-за этих островов.
+r: Ни одна держава не хочет [войны|воевать] из-за этих островов
+E: No power wants a war over these islands.
+e: [No|Not a single|Not one] [power|superpower|great power|country|nation] wants (a) war [over|because of] these islands
+e: [No|Not a single|Not one] [power|superpower|great power|country|nation] wants to [go to war|fight|wage war] [over|because of] these islands
+D: 2
+W: 5
+
+# mix | Mixed review | This lesson's words with earlier grammar: needing, purpose, relative clauses, participles and verbal adverbs
+
+R: К этому платью нужен красный пояс.
+r: [К этому платью|Для этого платья] нужен красный пояс
+E: This dress needs a red belt.
+e: This dress [needs|calls for|requires] a red belt
+e: You need a red belt [with|for] this dress
+e: A red belt is needed [with|for] this dress
+D: 1
+W: 28
+
+R: Возьми шапку, чтобы не замёрзнуть.
+r: [Возьми|Возьмите] (с собой) шапку чтобы не замёрзнуть
+r: [Возьми (с собой) шапку чтобы ты не [замёрз|замёрзла]|Возьмите (с собой) шапку чтобы вы не замёрзли]
+E: Take a hat so you don't freeze.
+e: Take [a|your] [hat|cap] (with you) so (that) you [do not|will not] freeze
+e: Take [a|your] [hat|cap] (with you) [so as not to|in order not to] freeze
+e: Take [a|your] [hat|cap] (with you) [or|or else|otherwise] you will freeze
+D: 2
+W: 12
+
+R: У нас есть запас воды и еды на три дня.
+r: У нас (есть) запас [воды и еды|еды и воды] на [три|3] дня
+r: На [три|3] дня у нас (есть) запас [воды и еды|еды и воды]
+E: We have a supply of water and food for three days.
+e: We have [a supply|a reserve|a stock|supplies|reserves|stocks] of [water and food|food and water] for three days
+e: We have a three day [supply|reserve|stock] of [water and food|food and water]
+D: 2
+W: 13
+
+R: В крайнем случае мы поедем на поезде.
+r: {в крайнем случае ; мы поедем [на поезде|поездом]}
+E: As a last resort, we will take the train.
+e: {[as a last resort|in the worst case|in the worst case scenario|if worst comes to worst|if the worst comes to the worst|if all else fails] ; we [will|are going to] [take the train|take a train|go by train|travel by train]}
+D: 2
+W: 17
+
+R: Железная дорога тянется через всю Сибирь.
+r: Железная дорога [тянется|проходит|идёт] через всю Сибирь
+E: The railroad stretches across all of Siberia.
+e: [The|A] [railroad|railway|rail line|railroad line|railway line] [stretches|runs|extends|goes] [across|through] [all of Siberia|the whole of Siberia|all Siberia]
+D: 2
+W: 10 38
+
+R: Мы изучали страны, граничащие с Китаем.
+r: Мы изучали страны [граничащие с Китаем|которые граничат с Китаем]
+r: Мы изучали граничащие с Китаем страны
+E: We studied the countries that border China.
+e: We [studied|were studying|have studied] [the|] countries [that|which] border (on) China
+e: We [studied|were studying|have studied] [the|] countries bordering (on) China
+D: 3
+W: 3
+
+R: Прочитав статью, курсанты узнали, сколько часовых поясов в России.
+r: Прочитав статью курсанты узнали сколько [часовых поясов в России|в России часовых поясов|часовых поясов у России]
+r: Курсанты прочитали статью и узнали сколько [часовых поясов в России|в России часовых поясов|часовых поясов у России]
+r: Когда курсанты прочитали статью они узнали сколько [часовых поясов в России|в России часовых поясов|часовых поясов у России]
+E: Having read the article, the cadets learned how many time zones there are in Russia.
+e: [Having read|After reading] [the|an] article the cadets [learned|found out|discovered] how many time zones [there are in Russia|there were in Russia|Russia has|Russia had]
+e: [After|When] the cadets [read|had read] [the|an] article they [learned|found out|discovered] how many time zones [there are in Russia|there were in Russia|Russia has|Russia had]
+e: The cadets read [the|an] article and [learned|found out|discovered] how many time zones [there are in Russia|there were in Russia|Russia has|Russia had]
+D: 3
+W: 41
+
+R: Некоторые учёные думают, что пресная вода скоро будет дороже нефти.
+r: Некоторые учёные думают что [пресная вода скоро|скоро пресная вода] [будет|станет] дороже [нефти|чем нефть]
+E: Some scientists think that fresh water will soon be more expensive than oil.
+e: Some scientists [think|believe] (that) fresh water will soon [be|become] [more expensive|pricier|costlier] than oil
+e: Some scientists [think|believe] (that) soon fresh water will [be|become] [more expensive|pricier|costlier] than oil
+e: Some scientists [think|believe] (that) fresh water will [be|become] [more expensive|pricier|costlier] than oil soon
+D: 3
+W: 31 22

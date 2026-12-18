@@ -1,0 +1,373 @@
+// Thematic Unit 2 (Family and Marriage), grammar: what case the lesson's verbs take, marrying (женился, вышла замуж, поженились), aspect, the forms of the lesson's verbs, друг друга, свой, the genitive plural
+
+# gov102 | Влюбиться в кого, заботиться о ком, посвятить кому | Влюбиться в and вступить в + accusative, забота о + prepositional, посвятить + dative, совмещать one thing and another
+
+R: Мой брат влюбился в Нину.
+r: [Мой|] брат влюбился в Нину
+E: My brother fell in love with Nina.
+e: My brother [fell|has fallen] in love with Nina
+D: 1
+W: 3
+
+R: Анна посвятила песню своей бабушке.
+r: Анна посвятила {песню ; [своей|] бабушке}
+E: Anna dedicated a song to her grandmother.
+e: Anna [dedicated|has dedicated] [a|the] song to her [grandmother|grandma|granny]
+D: 1
+W: 14
+
+R: В каком году они вступили в брак?
+r: В каком году они [вступили в брак|заключили брак|поженились]
+E: What year did they get married?
+e: [What|Which] year did they [get married|marry]
+e: In [what|which] year did they [get married|marry]
+D: 2
+W: 4 0
+
+R: Спасибо за заботу о нашем сыне.
+r: Спасибо [вам|] за [вашу|] заботу о нашем сыне
+r: Спасибо [тебе|] за [твою|] заботу о нашем сыне
+r: Спасибо, что [вы заботились|вы позаботились|ты заботился|ты заботилась|ты позаботился|ты позаботилась] о нашем сыне
+E: Thank you for taking care of our son.
+e: [Thank you|Thanks] for [taking care of|looking after|caring for] our son
+e: [Thank you|Thanks] for your care [for|of] our son
+D: 2
+W: 7
+
+R: В прошлом году Олег вступил в нашу команду.
+r: {в прошлом году ; Олег [вступил|пришёл] в нашу команду}
+r: Олег в прошлом году [вступил|пришёл] в нашу команду
+E: Last year Oleg joined our team.
+e: {last year ; Oleg joined our team}
+D: 2
+W: 4
+
+R: Солдатам трудно совмещать службу и семью.
+r: Солдатам [трудно|тяжело] [совмещать|совместить] [службу и семью|службу с семьёй|семью и службу]
+E: It is hard for soldiers to balance military service and family.
+e: It is [hard|difficult|tough] for soldiers to [balance|combine] [military|] service and [family|family life|a family]
+e: It is [hard|difficult|tough] for soldiers to [balance|combine] [family|family life] and [military|] service
+e: It is [hard|difficult|tough] for soldiers to combine [military|] service with [family|family life|a family]
+e: Soldiers find it [hard|difficult|tough] to [balance|combine] [military|] service and [family|family life|a family]
+D: 2
+W: 17
+
+R: Она влюбилась в молодого офицера, который служил в нашем полку.
+r: Она влюбилась в молодого офицера, который служил [в нашем полку|у нас в полку]
+E: She fell in love with a young officer who served in our regiment.
+e: She fell in love with a young officer [who|that] [served|was serving] in our regiment
+D: 3
+W: 3
+
+# zhen | Женился, вышла замуж, поженились | A man женится на + prepositional, a woman выходит замуж за + accusative, a couple поженились; being married: женат, замужем
+
+R: Ваш сын женат?
+r: [Ваш|Твой] сын женат
+E: Is your son married?
+D: 1
+
+R: Олег не женат, он холостяк.
+r: Олег не женат, он холостяк
+E: Oleg isn't married; he's a bachelor.
+e: Oleg is not married, he is [a bachelor|single]
+D: 1
+W: 19
+
+R: Нина вышла замуж за американца.
+r: Нина вышла [замуж за американца|за американца замуж]
+E: Nina married an American.
+e: Nina [married|has married|got married to|has gotten married to|has got married to] an American [man|]
+D: 1
+
+R: Анна и Иван поженятся летом.
+r: {летом ; Анна и Иван [поженятся|вступят в брак|заключат брак]}
+r: Анна и Иван летом [поженятся|вступят в брак|заключат брак]
+E: Anna and Ivan will get married in the summer.
+e: {[in the summer|this summer|next summer|in summer] ; Anna and Ivan [will get married|are getting married|are going to get married|will marry|are going to marry]}
+D: 1
+
+R: Мой друг женится на девушке из Москвы.
+r: [Мой|] друг [женится|собирается жениться] на девушке из Москвы
+E: My friend is marrying a girl from Moscow.
+e: My friend [is marrying|will marry|is going to marry|is getting married to|will get married to|is going to get married to] [a girl|a young woman] from Moscow
+e: A friend of mine [is marrying|will marry|is going to marry|is getting married to|will get married to|is going to get married to] [a girl|a young woman] from Moscow
+D: 2
+
+R: Вера замужем за лётчиком, а её сестра ещё не вышла замуж.
+r: Вера замужем за лётчиком, [а|но] [её|] сестра [ещё|пока] не [вышла замуж|замужем]
+E: Vera is married to a pilot, but her sister hasn't gotten married yet.
+e: Vera is married to a pilot, [but|and|while] her sister [has not gotten married yet|has not got married yet|has not married yet|has not yet gotten married|has not yet got married|has not yet married|is not married yet|is not yet married|is still not married|is still single]
+D: 3
+
+# asp102 | Fell in love once, or kept falling | Perfective for one finished event (заключили, позаботился, посвятил); imperfective for a habit, a long stretch of time and "never"
+
+R: В школе он часто влюблялся.
+r: {в школе ; он [часто влюблялся|влюблялся часто]}
+r: Он в школе часто влюблялся
+r: Когда он учился в школе, он часто влюблялся
+E: In school he often fell in love.
+e: {[in|at] school ; he [often fell|would often fall|often used to fall|used to often fall] in love}
+e: {[in|at] school ; he [fell|used to fall] in love [often|a lot]}
+e: When he was [in|at] school, he [often fell|would often fall|often used to fall|used to often fall] in love
+e: When he was [in|at] school, he [fell|used to fall] in love [often|a lot]
+D: 1
+W: 3
+
+R: Он никогда меня не обманывал.
+r: Он [никогда меня не обманывал|меня никогда не обманывал|никогда не обманывал меня]
+E: He has never deceived me.
+e: He [has never|never] [deceived|lied to|fooled|tricked] me
+D: 1
+W: 11
+
+R: Олег и Вера заключили брак в прошлую пятницу.
+r: {в прошлую пятницу ; Олег и Вера [заключили брак|вступили в брак|поженились]}
+r: Олег и Вера в прошлую пятницу [заключили брак|вступили в брак|поженились]
+E: Oleg and Vera got married last Friday.
+e: {last Friday ; Oleg and Vera [got married|married|registered their marriage|were married]}
+D: 2
+W: 9
+
+R: Перед свадьбой жених позаботился о кольцах.
+r: {перед свадьбой ; жених позаботился о кольцах}
+r: Жених перед свадьбой позаботился о кольцах
+E: Before the wedding the groom took care of the rings.
+e: {before the wedding ; the groom [took care of|saw to|handled|dealt with] the [wedding|] rings}
+D: 2
+W: 8
+
+R: Мой дедушка посвятил свою жизнь армии.
+r: [Мой|] дедушка посвятил {[свою|] жизнь ; армии}
+E: My grandfather devoted his life to the army.
+e: My [grandfather|grandpa] [devoted|dedicated|gave] his life to the army
+D: 2
+W: 14
+
+R: Каждый год она посвящала свой отпуск внукам.
+r: {каждый год ; она посвящала {[свой|] отпуск ; [своим|] внукам}}
+r: Она каждый год посвящала {[свой|] отпуск ; [своим|] внукам}
+E: Every year she devoted her vacation to her grandchildren.
+e: {every year ; she [devoted|would devote|used to devote|dedicated|would dedicate|used to dedicate] her [vacation|leave|time off] to her [grandchildren|grandkids]}
+e: {every year ; she [spent|would spend|used to spend] her [vacation|leave|time off] with her [grandchildren|grandkids]}
+D: 2
+W: 14
+
+R: Пока я служил в армии, родители заботились о моей собаке.
+r: {пока я [служил|служила] в армии ; [мои|] родители заботились о моей собаке}
+E: While I was serving in the army, my parents took care of my dog.
+e: {while I [was serving|served|was] in the army ; my parents [took care of|looked after|were taking care of|were looking after|cared for] my dog}
+D: 3
+W: 8
+
+# conj102 | Забочусь, влюбишься, обману, посвящу | Forms of the lesson's verbs: the present of заботиться (забочусь) and the future of the perfectives (влюбишься, обману, посвящу, позаботимся, вступит)
+
+R: Я забочусь о бабушке.
+r: Я забочусь о [своей|моей|] бабушке
+E: I take care of my grandmother.
+e: I [take care of|look after|care for] my [grandmother|grandma]
+e: I am [taking care of|looking after|caring for] my [grandmother|grandma]
+D: 1
+W: 8
+
+R: Ты в неё влюбишься.
+r: [Ты в неё влюбишься|Ты влюбишься в неё|Вы в неё влюбитесь|Вы влюбитесь в неё]
+E: You'll fall in love with her.
+e: You [will|are going to] fall in love with her
+D: 1
+W: 3
+
+R: Я никогда вас не обману.
+r: Я никогда [вас|тебя] не обману
+r: Я [вас|тебя] никогда не обману
+r: Я никогда не обману [вас|тебя]
+r: Я никогда не буду [вас|тебя] обманывать
+r: Я никогда [вас|тебя] не буду обманывать
+r: Я никогда не буду обманывать [вас|тебя]
+E: I will never deceive you.
+e: I [will never|am never going to|will not ever] [deceive|lie to|fool|trick] you
+D: 1
+W: 11
+
+R: Эту книгу я посвящу своим родителям.
+r: Эту книгу я посвящу [своим|моим|] родителям
+r: Я посвящу {эту книгу ; [своим|моим|] родителям}
+E: I will dedicate this book to my parents.
+e: I [will|am going to] dedicate this book to my parents
+D: 2
+W: 14
+
+R: Не волнуйся, мы позаботимся о твоей собаке.
+r: Не волнуйся, мы [позаботимся|будем заботиться] о твоей собаке
+r: Не волнуйтесь, мы [позаботимся|будем заботиться] о вашей собаке
+E: Don't worry, we'll take care of your dog.
+e: Do not worry, we [will|are going to] [take care of|look after] your dog
+D: 2
+W: 8
+
+R: Вера говорит, что никогда не вступит в брак.
+r: Вера говорит, что [она|] никогда не [вступит в брак|выйдет замуж]
+E: Vera says she will never get married.
+e: Vera says [that|] she [will never|is never going to|will not ever] [get married|marry]
+D: 2
+W: 4
+
+R: Если ты её обманешь, она уйдёт от тебя.
+r: Если ты [её обманешь|обманешь её], она [уйдёт от тебя|от тебя уйдёт|бросит тебя|тебя бросит]
+r: Если вы [её обманете|обманете её], она [уйдёт от вас|от вас уйдёт|бросит вас|вас бросит]
+r: Она [уйдёт от тебя|от тебя уйдёт|бросит тебя|тебя бросит], если ты [её обманешь|обманешь её]
+r: Она [уйдёт от вас|от вас уйдёт|бросит вас|вас бросит], если вы [её обманете|обманете её]
+E: If you deceive her, she will leave you.
+e: If you [deceive|lie to|fool|trick] her, she [will|is going to] leave you
+e: She [will|is going to] leave you if you [deceive|lie to|fool|trick] her
+D: 3
+W: 11
+
+# drug | Друг друга | Each other: the first друг never changes, the second takes the case its verb or preposition asks for: друг друга, друг другу, друг о друге, друг в друга, друг с другом, друг от друга
+
+R: Мы понимаем друг друга.
+r: Мы [понимаем друг друга|друг друга понимаем]
+E: We understand each other.
+e: We understand [each other|one another]
+D: 1
+
+R: Супруги должны заботиться друг о друге.
+r: [Супруги|Муж и жена] должны заботиться друг о друге
+E: Spouses should take care of each other.
+e: [Spouses|Married couples|Married people|Husbands and wives|A husband and wife|Husband and wife] [should|must|have to|need to|ought to] [take care of|look after|care for] [each other|one another]
+D: 2
+W: 18 8
+
+R: Братья давно не разговаривают друг с другом.
+r: Братья [уже|] давно не [разговаривают|говорят] друг с другом
+r: Братья давно друг с другом не [разговаривают|говорят]
+E: The brothers haven't spoken to each other in a long time.
+e: The brothers have not [spoken|talked|been speaking|been talking] [to|with] [each other|one another] [in a long time|for a long time|in ages|for ages|in a long while|for a long while]
+D: 2
+
+R: Анна и Борис влюбились друг в друга ещё в школе.
+r: Анна и Борис [влюбились друг в друга ещё в школе|ещё в школе влюбились друг в друга]
+E: Anna and Boris fell in love with each other back in school.
+e: Anna and Boris fell in love [with each other|with one another|] [back in school|back at school|in school|at school|when they were in school|when they were still in school|while they were still in school|while still in school]
+e: {back in school ; Anna and Boris fell in love [with each other|with one another|]}
+D: 2
+W: 3
+
+R: Сёстры живут далеко друг от друга, но звонят друг другу каждый день.
+r: Сёстры живут [далеко друг от друга|друг от друга далеко], но {звонят друг другу ; каждый день}
+E: The sisters live far from each other, but they call each other every day.
+e: The sisters live far [away|] from [each other|one another], but [they|] [call|phone] [each other|one another] every day
+e: The sisters live far [away|] from [each other|one another], but every day they [call|phone] [each other|one another]
+D: 3
+
+R: Мои соседи живут в гражданском браке и во всём помогают друг другу.
+r: [Мои|] соседи живут в гражданском браке и [во всём помогают друг другу|помогают друг другу во всём|друг другу во всём помогают|во всём друг другу помогают]
+E: My neighbors live in a common-law marriage and help each other with everything.
+e: My neighbors [live in|are in|have] a [common-law|civil] marriage and help [each other|one another] [with|in] everything
+e: My neighbors [live together without being married|live together unmarried|live together but are not married|cohabit] and help [each other|one another] [with|in] everything
+e: My neighbors are [domestic partners|in a domestic partnership] and help [each other|one another] [with|in] everything
+D: 3
+W: 5
+
+# svoj102 | Свой, or его, её, их | Свой points back to the subject of its own clause; его, её, их point to someone else and stand where the owner is not the subject (её муж работает)
+
+R: Дети — смысл её жизни.
+r: [Её|] дети смысл её жизни
+r: Смысл её жизни [её|] дети
+E: Her children are the meaning of her life.
+e: [Her|] [children|kids] are the [meaning|purpose] of her life
+e: The [meaning|purpose] of her life is [her children|her kids|children]
+D: 1
+W: 16
+
+R: Анна не обманывает своих друзей.
+r: Анна не обманывает своих [друзей|подруг]
+E: Anna doesn't deceive her friends.
+e: Anna [does not deceive|does not lie to|does not fool|does not trick] her friends
+D: 1
+W: 11
+
+R: Нина рассказала нам о своём женихе.
+r: Нина [рассказала нам|нам рассказала] о своём женихе
+E: Nina told us about her fiancé.
+e: Nina told us about her [fiancé|fiance|groom|husband-to-be]
+e: Nina [talked|spoke] to us about her [fiancé|fiance|groom|husband-to-be]
+D: 2
+
+R: Молодожёны пригласили нас в свою новую квартиру.
+r: Молодожёны [пригласили нас|нас пригласили] в свою новую квартиру
+E: The newlyweds invited us to their new apartment.
+e: The [newlyweds|newlywed couple|newly married couple] invited us [to|over to] their new [apartment|flat|place]
+D: 2
+W: 10
+
+R: Мой друг — холостяк, он живёт со своими родителями.
+r: [Мой|] друг холостяк [он|и|и он] живёт [со своими|с] родителями
+E: My friend is a bachelor; he lives with his parents.
+e: My friend is a bachelor [he|and he|and] lives with his parents
+e: My friend is a bachelor who lives with his parents
+e: A friend of mine is a bachelor [he|and he|and] lives with his parents
+D: 2
+W: 19
+
+R: Её муж сейчас в декрете, а она работает.
+r: [Её|] муж сейчас [находится|] в декрете, а она работает
+r: Сейчас [её|] муж [находится|] в декрете, а она работает
+E: Her husband is on parental leave now, and she is working.
+e: Her husband is on [parental|paternity|child care|childcare] leave [now|right now|at the moment|currently] [and|while|but] she [is working|works]
+e: [Now|Right now|At the moment|Currently] her husband is on [parental|paternity|child care|childcare] leave [and|while|but] she [is working|works]
+e: Her husband is [now|currently] on [parental|paternity|child care|childcare] leave [and|while|but] she [is working|works]
+D: 2
+W: 6
+
+# gp102 | Many marriages: genitive plural | After сколько, несколько, numbers from five up and a negated verb: гостей, браков, свадеб, отношений, лет, холостяков
+
+R: Я не понимаю их отношений.
+r: Я не понимаю их [отношений|отношения]
+E: I don't understand their relationship.
+e: I [do not understand|cannot understand|do not get] their relationship
+D: 1
+W: 12
+
+R: На бракосочетании было пятьдесят гостей.
+r: На [бракосочетании|свадьбе] было [пятьдесят|50] гостей
+E: There were fifty guests at the wedding ceremony.
+e: There were fifty guests at the [wedding|wedding ceremony|marriage ceremony]
+e: At the [wedding|wedding ceremony|marriage ceremony] there were fifty guests
+e: The [wedding|wedding ceremony|marriage ceremony] had fifty guests
+e: Fifty guests [were at|attended|came to] the [wedding|wedding ceremony|marriage ceremony]
+D: 1
+W: 1
+
+R: Мои родители женаты уже тридцать лет.
+r: [Мои|] родители [женаты|в браке] [уже|] [тридцать|30] лет
+r: [Мои|] родители [уже|] [тридцать|30] лет [женаты|в браке]
+E: My parents have been married for thirty years.
+e: My parents have [already|] been married [for|] thirty years [now|]
+D: 2
+
+R: В этом месяце у нас было несколько свадеб.
+r: {в этом месяце ; у нас было несколько свадеб}
+r: У нас в этом месяце было несколько свадеб
+E: We had several weddings this month.
+e: {this month ; we [had|have had] [several|a few] weddings}
+D: 2
+
+R: Сколько браков заключают в России каждый год?
+r: Сколько браков [заключают|заключается] [в России каждый год|каждый год в России]
+E: How many marriages are registered in Russia every year?
+e: How many marriages are [registered|performed|concluded|entered into] in Russia [every year|each year|a year|per year]
+e: How many marriages are [registered|performed|concluded|entered into] [every year|each year|a year|per year] in Russia
+e: How many marriages take place in Russia [every year|each year|a year|per year]
+e: How many couples get married in Russia [every year|each year|a year|per year]
+e: How many couples get married [every year|each year|a year|per year] in Russia
+D: 2
+W: 0 9
+
+R: В нашем взводе пять холостяков и три женатых солдата.
+r: [В нашем взводе|У нас во взводе] [пять|5] холостяков и [три|3] женатых солдата
+E: There are five bachelors and three married soldiers in our platoon.
+e: There are five bachelors and three married soldiers in our platoon
+e: In our platoon there are five bachelors and three married soldiers
+e: Our platoon has five bachelors and three married soldiers
+D: 3
+W: 19

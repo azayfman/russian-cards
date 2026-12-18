@@ -1,0 +1,400 @@
+// Lesson 34, grammar: the four participles (present and past, active and passive) with their two word orders, сам, aspect and forms of the lesson's verbs, the cases they govern
+// Participle items also accept the который clause and the other word order: both are correct translations.
+
+# pa.pres | Present active participle | -ущий, -ющий, -ащий, -ящий: "who is doing", in place of который + present
+
+R: Девушка, пишущая открытку, — моя сестра.
+r: [Девушка, пишущая открытку|Девушка, которая пишет открытку|Пишущая открытку девушка|Девочка, пишущая открытку|Девочка, которая пишет открытку|Пишущая открытку девочка] [это|] моя сестра
+E: The girl writing a greeting card is my sister.
+e: The [girl|young woman|young lady] [writing|who is writing|that is writing] [a|the] [greeting card|card|postcard] is my sister
+D: 1
+W: 34
+
+R: Курсанты, живущие в казарме, получают посылки от родителей.
+r: [Курсанты, живущие в казарме|Курсанты, живущие в казармах|Курсанты, которые живут в казарме|Курсанты, которые живут в казармах|Живущие в казарме курсанты|Живущие в казармах курсанты] получают посылки от [родителей|своих родителей]
+r: [Курсанты, живущие в казарме|Курсанты, живущие в казармах|Курсанты, которые живут в казарме|Курсанты, которые живут в казармах|Живущие в казарме курсанты|Живущие в казармах курсанты] получают от [родителей|своих родителей] посылки
+E: The cadets living in the barracks get packages from their parents.
+e: [The|] cadets [living|who live|that live|who are living|that are living] in [the|] barracks [get|receive] [packages|parcels] from their parents
+D: 2
+W: 51
+
+R: Почтальон, доставляющий нам письма, всегда приходит утром.
+r: Почтальон, [доставляющий|который доставляет|приносящий|который приносит] [нам письма|письма нам|наши письма], [всегда приходит утром|приходит всегда утром|всегда приходит по утрам]
+r: Почтальон, [который нам доставляет|который нам приносит] письма, [всегда приходит утром|приходит всегда утром|всегда приходит по утрам]
+r: [Доставляющий|Приносящий] [нам письма|наши письма] почтальон [всегда приходит утром|приходит всегда утром|всегда приходит по утрам]
+E: The mail carrier who delivers our letters always comes in the morning.
+e: The [mail carrier|mailman|postman|letter carrier] [who|that] [delivers our letters|delivers letters to us|brings our letters|brings us our letters|brings us letters|brings letters to us] always [comes|arrives] in the morning
+e: The [mail carrier|mailman|postman|letter carrier] [delivering our letters|delivering letters to us|bringing our letters|bringing us our letters|bringing us letters|bringing letters to us] always [comes|arrives] in the morning
+D: 2
+W: 53 11
+
+R: Студенты, пользующиеся этим приложением, быстро учат новые слова.
+r: [Студенты, пользующиеся этим приложением|Студенты, которые пользуются этим приложением|Пользующиеся этим приложением студенты|Студенты, использующие это приложение|Студенты, которые используют это приложение|Использующие это приложение студенты] [быстро учат новые слова|учат новые слова быстро]
+E: Students who use this app learn new words quickly.
+e: [The|] students [who use|that use|using] this [app|application] [learn new words quickly|learn new words fast|quickly learn new words]
+D: 2
+W: 49 57
+
+R: Я отправил посылку другу, служащему в Германии.
+r: [Я отправил|Я отправила|Я послал|Я послала] посылку [другу|моему другу|своему другу] [служащему|который служит] в Германии
+r: [Я отправил|Я отправила|Я послал|Я послала] посылку [подруге|моей подруге|своей подруге] [служащей|которая служит] в Германии
+E: I sent a package to a friend who is serving in Germany.
+e: I sent a [package|parcel] to [a|my] friend [who is serving|that is serving|who serves|that serves|serving|who is stationed|that is stationed|stationed] in Germany
+D: 2
+W: 38 51
+
+R: В нашем городе нет почтового отделения, работающего ночью.
+r: [В нашем городе|У нас в городе] нет [почтового отделения, работающего ночью|почтового отделения, которое работает ночью|работающего ночью почтового отделения|почтового отделения, которое открыто ночью|почтового отделения, открытого ночью]
+r: [В нашем городе|У нас в городе] нет [почты, работающей ночью|почты, которая работает ночью|работающей ночью почты|почты, которая открыта ночью|почты, открытой ночью]
+E: There is no post office branch in our town that is open at night.
+e: There [is no|is not a|is not any] post office [branch|] in our [town|city] [that|which] [is open|works|operates] at night
+e: In our [town|city] there [is no|is not a|is not any] post office [branch|] [that|which] [is open|works|operates] at night
+e: Our [town|city] [has no|does not have a|does not have any] post office [branch|] [that|which] [is open|works|operates] at night
+e: There [is no|is not a|is not any] post office [branch|] [open|working|operating] at night in our [town|city]
+e: In our [town|city] there [is no|is not a|is not any] post office [branch|] [open|working|operating] at night
+D: 3
+W: 54
+
+# pa.past | Past active participle | -вший, -ший: "who did", in place of который + past
+
+R: Где курсант, получивший посылку?
+r: Где [курсант|тот курсант], [получивший|который получил] посылку
+r: Где [курсантка|та курсантка], [получившая|которая получила] посылку
+E: Where is the cadet who got the package?
+e: Where is the cadet [who|that] [got|received|has received|has gotten] [the|a] [package|parcel]
+D: 1
+W: 51
+
+R: Я не знаю человека, отправившего мне это сообщение.
+r: Я не знаю [человека|того человека], [отправившего|пославшего|приславшего|который отправил|который послал|который прислал] [мне это сообщение|это сообщение мне]
+r: Я не знаю [человека|того человека], который мне [отправил|послал|прислал] это сообщение
+r: Я не знаю того, кто [отправил|послал|прислал] [мне это сообщение|это сообщение мне]
+r: Я не знаю того, кто мне [отправил|послал|прислал] это сообщение
+E: I don't know the person who sent me this message.
+e: I do not know the [person|man] [who|that] sent [me this message|this message to me|me that message|that message to me]
+D: 2
+W: 38 64
+
+R: Скачавшие игру пользователи получили бесплатное обновление.
+r: [Скачавшие игру пользователи|Загрузившие игру пользователи|Пользователи, скачавшие игру,|Пользователи, загрузившие игру,|Пользователи, которые скачали игру,|Пользователи, которые загрузили игру,] получили бесплатное обновление
+E: The users who downloaded the game received a free update.
+e: [The|] users [who|that] [downloaded|had downloaded] the game [received|got] a free update
+D: 2
+W: 61 48 1 25
+
+R: Мой дедушка, служивший на флоте, никогда не пользовался социальными сетями.
+r: [Мой|] дедушка, [служивший|который служил] [на флоте|во флоте|в военно-морском флоте|в ВМФ], никогда не [пользовался социальными сетями|пользовался соцсетями|использовал социальные сети|использовал соцсети]
+E: My grandfather, who served in the navy, has never used social media.
+e: My [grandfather|grandpa], who [served|had served|used to serve] in the [navy|fleet], [has never used|never used] social [media|networks|network sites|networking sites|media sites]
+e: My [grandfather|grandpa], who was in the navy, [has never used|never used] social [media|networks|network sites|networking sites|media sites]
+D: 3
+W: 49 68
+
+R: Магазин дал скидку покупателям, написавшим отзыв о товаре.
+r: Магазин [дал|сделал] скидку покупателям, [написавшим|которые написали] [отзыв о товаре|отзыв на товар]
+r: Магазин [дал|сделал] скидку тем покупателям, которые написали [отзыв о товаре|отзыв на товар]
+E: The store gave a discount to customers who wrote a review of the product.
+e: The [store|shop] gave [a discount|discounts] to [the|] [customers|shoppers|buyers] [who|that] wrote a review [of|about|on|for] the [product|item|merchandise|goods]
+D: 3
+W: 32 70
+
+# pp.pres | Present passive participle | -емый, -имый: "which is (being) done", made from the мы-form
+
+R: Какая твоя любимая социальная сеть?
+r: [Какая твоя|Какая ваша|Какая у тебя|Какая у вас] любимая [социальная сеть|соцсеть]
+r: Какая [социальная сеть|соцсеть] [твоя любимая|ваша любимая|у тебя любимая|у вас любимая]
+E: What is your favorite social network?
+e: [What|Which] is your favorite social [network|networking site|network site|media site|media network]
+D: 1
+W: 68
+
+R: Это самая посещаемая социальная сеть в России.
+r: Это самая посещаемая [социальная сеть|соцсеть] [в России|России]
+r: Это самая посещаемая в России [социальная сеть|соцсеть]
+r: В России это самая посещаемая [социальная сеть|соцсеть]
+E: This is the most visited social network in Russia.
+e: [This|That|It] is the most visited social [network|networking site|network site|media site|media network] in Russia
+e: [This|That|It] is Russia's most visited social [network|networking site|network site|media site|media network]
+e: In Russia [this|that|it] is the most visited social [network|networking site|network site|media site|media network]
+D: 2
+W: 50 68
+
+R: Количество фильмов, скачиваемых из сети, растёт каждый год.
+r: [Количество|Число] фильмов, [скачиваемых|загружаемых|скачанных|которые скачивают|которые скачиваются|которые люди скачивают] [из сети|из интернета] [растёт каждый год|каждый год растёт|растёт с каждым годом|с каждым годом растёт]
+r: [Количество|Число] фильмов, [скачиваемых|которые скачивают] в сети [растёт каждый год|каждый год растёт|растёт с каждым годом|с каждым годом растёт]
+r: [Количество|Число] [скачиваемых из сети|скачиваемых из интернета|скачиваемых в сети|загружаемых из сети|загружаемых из интернета|скачанных из сети|скачанных из интернета] фильмов [растёт каждый год|каждый год растёт|растёт с каждым годом|с каждым годом растёт]
+r: [Каждый год|С каждым годом] [количество|число] фильмов, [скачиваемых|загружаемых|скачанных|которые скачивают|которые скачиваются|которые люди скачивают] [из сети|из интернета] растёт
+r: [Каждый год|С каждым годом] [количество|число] [скачиваемых|загружаемых|скачанных] [из сети|из интернета] фильмов растёт
+E: The number of movies downloaded from the internet grows every year.
+e: {every year ; the [number|quantity] of [movies|films] [downloaded|being downloaded|that are downloaded|which are downloaded|that people download] [from the internet|from the net|from the network|online] [grows|is growing|increases|is increasing|rises|is rising|goes up]}
+D: 2
+W: 20 61 67
+
+R: Устройства, используемые в нашем взводе, не подключены к сети.
+r: [Устройства, используемые в нашем взводе|Устройства, которые используются в нашем взводе|Устройства, которые используют в нашем взводе|Устройства, которыми пользуются в нашем взводе|Используемые в нашем взводе устройства] не подключены к сети
+E: The devices used in our platoon are not connected to the network.
+e: The devices [used|that are used|which are used|that we use|which we use|we use] in our platoon are not connected to the [network|internet|net]
+D: 3
+W: 72 19 42 67
+
+R: Наша база данных, обновляемая каждую неделю, доступна всем сотрудникам.
+r: Наша база данных, [обновляемая|которую обновляют|которая обновляется] [каждую неделю|раз в неделю], доступна [всем сотрудникам|для всех сотрудников]
+r: Наша база данных, [которую каждую неделю обновляют|которая каждую неделю обновляется|которую раз в неделю обновляют|которая раз в неделю обновляется], доступна [всем сотрудникам|для всех сотрудников]
+r: Наша обновляемая [каждую неделю|раз в неделю] база данных доступна [всем сотрудникам|для всех сотрудников]
+E: Our database, which is updated every week, is accessible to all employees.
+e: Our database, [which is|that is|] updated [every week|weekly|once a week], is [accessible|available|open] to all [employees|staff|staff members|personnel|the employees|the staff|our employees|our staff]
+D: 3
+W: 8 26 13
+
+# pp.past | Past passive participle | -нный, -тый: "which has been done", made from perfective verbs
+
+R: Посылка уже отправлена.
+r: [Посылка уже отправлена|Посылка уже послана|Посылку уже отправили|Посылку уже послали]
+E: The package has already been sent.
+e: The [package|parcel] has [already been sent|been sent already|already been mailed|been mailed already|already been shipped|been shipped already]
+e: The [package|parcel] [was already sent|was sent already|is already sent|was already mailed|was already shipped]
+D: 1
+W: 51 38
+
+R: На столе лежал открытый конверт.
+r: На столе [лежал|был] открытый конверт
+r: Открытый конверт лежал на столе
+E: There was an open envelope on the table.
+e: There was an [open|opened] envelope [lying|] on the table
+e: On the table there was an [open|opened] envelope
+e: An [open|opened] envelope [was lying|lay] on the table
+e: On the table lay an [open|opened] envelope
+D: 1
+W: 21
+
+R: Где деньги, отправленные мамой неделю назад?
+r: Где деньги, [отправленные|посланные|присланные] [мамой|моей мамой] [неделю назад|неделю тому назад]
+r: Где деньги, [отправленные|посланные|присланные] [неделю назад|неделю тому назад] [мамой|моей мамой]
+r: Где деньги, которые [мама|моя мама] [отправила|послала|прислала] [неделю назад|неделю тому назад]
+r: Где деньги, которые [мама|моя мама] [неделю назад|неделю тому назад] [отправила|послала|прислала]
+r: Где деньги, которые [неделю назад|неделю тому назад] [отправила|послала|прислала] [мама|моя мама]
+r: Где деньги, которые [отправила|послала|прислала] [мама|моя мама] [неделю назад|неделю тому назад]
+E: Where is the money Mom sent a week ago?
+e: Where is the money [that|which|] [Mom|my mom|my mother] sent a week ago
+e: Where is the money sent by [Mom|my mom|my mother] a week ago
+D: 2
+W: 38
+
+R: Купленное в прошлом году устройство уже не работает.
+r: [Купленное в прошлом году устройство|Устройство, купленное в прошлом году,|Устройство, которое купили в прошлом году,|Устройство, которое было куплено в прошлом году,] [уже не работает|больше не работает|перестало работать|уже перестало работать]
+E: The device bought last year no longer works.
+e: The device [bought|purchased|that was bought|which was bought|that was purchased|which was purchased] last year [no longer works|does not work anymore|does not work any more|is not working anymore|has stopped working]
+D: 2
+W: 72
+
+R: Ты видел рекламу, показанную вчера по телевизору?
+r: [Ты видел|Ты видела|Вы видели] рекламу, [показанную вчера по телевизору|показанную по телевизору вчера|которую вчера показали по телевизору|которую показали вчера по телевизору|которую показали по телевизору вчера|которую вчера показывали по телевизору|которую показывали вчера по телевизору|которую показывали по телевизору вчера|которую вчера по телевизору показали|которую вчера по телевизору показывали]
+r: [Ты видел|Ты видела|Вы видели] показанную вчера по телевизору рекламу
+E: Did you see the commercial shown on TV yesterday?
+e: Did you see the [commercial|ad|advertisement] [shown|that was shown|which was shown|that they showed|they showed] on [TV|television] yesterday
+e: Did you see the [commercial|ad|advertisement] [that was|which was] on [TV|television] yesterday
+D: 2
+W: 58
+
+R: В ящике я нашла письма, написанные моим дедушкой.
+r: [В ящике я нашла|В ящике я нашёл|Я нашла в ящике|Я нашёл в ящике] письма, [написанные моим дедушкой|написанные дедушкой|которые написал мой дедушка|которые написал дедушка|которые мой дедушка написал|которые дедушка написал]
+r: [В ящике я нашла|В ящике я нашёл|Я нашла в ящике|Я нашёл в ящике] написанные [моим дедушкой|дедушкой] письма
+E: In the drawer I found letters written by my grandfather.
+e: In [the|a] drawer I found [some|] letters [written|that were written|which were written|that had been written] by my [grandfather|grandpa]
+e: In [the|a] drawer I found [some|] letters [that|which] my [grandfather|grandpa] [wrote|had written]
+e: I found [some|] letters in [the|a] drawer [written|that were written|which were written|that had been written] by my [grandfather|grandpa]
+e: I found [some|] letters in [the|a] drawer [that|which] my [grandfather|grandpa] [wrote|had written]
+e: I found [some|] letters written by my [grandfather|grandpa] in [the|a] drawer
+D: 3
+W: 74
+
+# sam | Сам, сама, само, сами | "Myself, himself, itself, themselves": сам agrees with the person or thing it stresses
+
+R: Я сам скачал это приложение.
+r: [Я сам скачал|Я сама скачала|Я сам загрузил|Я сама загрузила] это приложение
+r: [Я скачал|Я загрузил] это приложение сам
+r: [Я скачала|Я загрузила] это приложение сама
+r: Это приложение [я сам скачал|я скачал сам|я сам загрузил|я загрузил сам|я сама скачала|я скачала сама|я сама загрузила|я загрузила сама]
+E: I downloaded this app myself.
+e: I downloaded this [app|application] [myself|by myself|on my own]
+e: I myself downloaded this [app|application]
+D: 1
+W: 59 61 57
+
+R: Мы говорили с самим генералом.
+r: Мы [говорили|поговорили|разговаривали] с самим генералом
+E: We spoke with the general himself.
+e: We [spoke|talked|were talking|were speaking|have spoken|have talked] [with|to] the general himself
+D: 1
+W: 59
+
+R: Это приложение само сохраняет все данные.
+r: Это приложение [само сохраняет все данные|сохраняет все данные само|сохраняет само все данные]
+E: This app saves all the data by itself.
+e: This [app|application] saves all [the|of the|] data [by itself|on its own|itself|automatically]
+D: 2
+W: 59 57 66 7
+
+R: Мы сами отнесём посылку на почту.
+r: Мы сами [отнесём|отвезём] посылку [на почту|в почтовое отделение]
+r: Мы [отнесём|отвезём] посылку [на почту|в почтовое отделение] сами
+E: We will take the package to the post office ourselves.
+e: We [will|are going to] take the [package|parcel] to the post office [ourselves|by ourselves|on our own]
+e: We are taking the [package|parcel] to the post office [ourselves|by ourselves|on our own]
+e: We ourselves [will|are going to] take the [package|parcel] to the post office
+D: 2
+W: 59 51
+
+R: Ты сам подключил устройство к сети?
+r: [Ты сам подключил|Ты сама подключила|Вы сами подключили] устройство к сети
+r: [Ты подключил устройство к сети сам|Ты подключила устройство к сети сама|Вы подключили устройство к сети сами]
+E: Did you connect the device to the network yourself?
+e: Did you [connect the device to|hook the device up to|hook up the device to] the [network|internet|net] [yourself|by yourself|on your own|yourselves|by yourselves]
+e: Have you [connected the device to|hooked the device up to|hooked up the device to] the [network|internet|net] [yourself|by yourself|on your own|yourselves|by yourselves]
+e: Did you yourself connect the device to the [network|internet|net]
+D: 2
+W: 59 42 72 67
+
+# asp34 | Sent once, or used to send | Perfective for one finished result; imperfective for a habit, a process or a stretch of time
+
+R: Ты уже выбрал подарок для мамы?
+r: [Ты уже выбрал|Ты уже выбрала|Вы уже выбрали] подарок [для мамы|маме]
+r: [Ты уже выбрал|Ты уже выбрала|Вы уже выбрали] [маме|для мамы] подарок
+E: Have you chosen a present for Mom yet?
+e: Have you [already|] [chosen|picked|picked out|selected] a [present|gift] for [Mom|your mom|your mother]
+e: Have you [chosen|picked|picked out|selected] a [present|gift] for [Mom|your mom|your mother] [yet|already]
+e: Did you [already|] [choose|pick|pick out|select] a [present|gift] for [Mom|your mom|your mother]
+e: Did you [choose|pick|pick out|select] a [present|gift] for [Mom|your mom|your mother] [yet|already]
+D: 1
+W: 6
+
+R: Я скачивал обновление два часа.
+r: {[Я скачивал|Я скачивала|Я загружал|Я загружала] обновление ; [два|2] часа}
+r: Я [два|2] часа [скачивал|скачивала|загружал|загружала] обновление
+r: [Я потратил|Я потратила] [два|2] часа на [скачивание|загрузку] обновления
+E: I spent two hours downloading the update.
+e: I spent two hours downloading [the|an] update
+e: {for two hours ; I was downloading [the|an] update}
+D: 1
+W: 61 25
+
+R: Раньше люди часто писали письма и отправляли открытки.
+r: [Раньше люди часто|Люди раньше часто|В прошлом люди часто] писали письма и [отправляли|посылали] открытки
+E: In the past people often wrote letters and sent greeting cards.
+e: [In the past|Before|Earlier] people [often|frequently] wrote letters and sent [greeting cards|cards|postcards]
+e: People [often|frequently] wrote letters and sent [greeting cards|cards|postcards] in the past
+e: People used to write letters and send [greeting cards|cards|postcards] [often|a lot]
+e: People [often|frequently] used to write letters and send [greeting cards|cards|postcards]
+e: People used to [often|frequently] write letters and send [greeting cards|cards|postcards]
+D: 2
+W: 38 34
+
+R: Позвони мне, когда почтальон доставит посылку.
+r: [Позвони|Позвоните] мне, когда почтальон [доставит|принесёт|привезёт] посылку
+r: Когда почтальон [доставит|принесёт|привезёт] посылку, [позвони|позвоните] мне
+E: Call me when the mail carrier delivers the package.
+e: [Call me|Give me a call|Phone me] when the [mail carrier|mailman|postman|letter carrier] [delivers|brings|has delivered|has brought] the [package|parcel]
+e: When the [mail carrier|mailman|postman|letter carrier] [delivers|brings|has delivered|has brought] the [package|parcel], [call me|give me a call|phone me]
+D: 2
+W: 53 11 51
+
+R: Каждый год мы посещаем Москву, а в этом году посетили Петербург.
+r: [Каждый год мы посещаем Москву|Мы каждый год посещаем Москву|Мы посещаем Москву каждый год], [а|но] в этом году [мы|] [посетили Петербург|посетили Санкт-Петербург|побывали в Петербурге|побывали в Санкт-Петербурге]
+E: Every year we visit Moscow, but this year we visited Petersburg.
+e: {every year ; we visit Moscow} [but|and] this year we visited [Petersburg|St Petersburg|Saint Petersburg]
+e: {every year ; we visit Moscow} [but|and] we visited [Petersburg|St Petersburg|Saint Petersburg] this year
+D: 3
+W: 50
+
+# conj34 | Выберу, отправлю, создам, пользуюсь | Forms of the lesson's verbs: the future of the perfectives, the present of пользоваться and использовать
+
+R: Какими приложениями ты пользуешься?
+r: [Какими приложениями ты пользуешься|Какими приложениями вы пользуетесь|Какие приложения ты используешь|Какие приложения вы используете]
+E: What apps do you use?
+e: [What|Which] [apps|applications] [do you use|are you using]
+D: 1
+W: 49 57
+
+R: Завтра генерал посетит нашу роту.
+r: {Завтра ; генерал посетит нашу роту}
+r: Генерал завтра посетит нашу роту
+r: [Завтра нашу роту|Нашу роту завтра] посетит генерал
+E: Tomorrow the general will visit our company.
+e: {tomorrow ; the general [will visit|is visiting|is going to visit|will be visiting] our company}
+D: 1
+W: 50
+
+R: Кто создаст базу данных для нашего взвода?
+r: Кто [создаст|сделает|будет создавать|будет делать] [базу данных для нашего взвода|для нашего взвода базу данных]
+E: Who will create a database for our platoon?
+e: Who [will create|is going to create|will make|is going to make|will set up|is going to set up|will build|is going to build] [a|the] database for our platoon
+D: 2
+W: 63 8
+
+R: Если хочешь, я подключу твой ноутбук к нашей сети.
+r: [Если [ты|] хочешь, [я|] подключу твой ноутбук|Если [вы|] хотите, [я|] подключу ваш ноутбук] к нашей сети
+r: [Я подключу твой ноутбук к нашей сети, если [ты|] хочешь|Я подключу ваш ноутбук к нашей сети, если [вы|] хотите]
+E: If you want, I'll connect your laptop to our network.
+e: If you [want|like|wish], I will [connect your laptop to|hook your laptop up to|hook up your laptop to] our [network|net]
+e: I will [connect your laptop to|hook your laptop up to|hook up your laptop to] our [network|net] if you [want|like|wish]
+D: 2
+W: 42 67
+
+R: Если ты не обновишь приложение, оно не будет работать.
+r: [Если [ты|] не обновишь приложение|Если [вы|] не обновите приложение], [то|] [оно не будет работать|оно работать не будет]
+r: Приложение не будет работать, [если [ты|] его не обновишь|если [вы|] его не обновите|если [ты|] не обновишь его|если [вы|] не обновите его]
+E: If you don't update the app, it won't work.
+e: If you do not update the [app|application], it [will not|is not going to] work
+e: Unless you update the [app|application], it [will not|is not going to] work
+e: The [app|application] [will not|is not going to] work [if you do not update it|unless you update it]
+D: 2
+W: 26 57
+
+# case34 | Пользоваться чем, доступ к чему | Пользоваться + instrumental; доступ к, подключить к + dative; отличаться от, в отличие от + genitive; позволять + dative
+
+R: У тебя есть доступ к базе данных?
+r: [У тебя есть|У вас есть|Есть у тебя|Есть у вас|Ты имеешь|Вы имеете] доступ к базе данных
+E: Do you have access to the database?
+e: [Do you have|Have you got] access to the database
+D: 1
+W: 12 8
+
+R: Курсантам нельзя пользоваться мобильными устройствами на занятиях.
+r: {Курсантам [нельзя|не разрешают|не разрешается|не позволяют] [пользоваться мобильными устройствами|использовать мобильные устройства] ; [на занятиях|во время занятий|на уроках|во время уроков]}
+r: Курсантам [на занятиях|во время занятий|на уроках|во время уроков] [нельзя|не разрешают|не разрешается|не позволяют] [пользоваться мобильными устройствами|использовать мобильные устройства]
+E: Cadets are not allowed to use mobile devices in class.
+e: {[the|] cadets [are not allowed to|are not permitted to|may not|must not|cannot] use mobile devices ; [in class|during class|in classes|during classes]}
+D: 2
+W: 49 73
+
+R: Чем твой ноутбук отличается от моего?
+r: Чем [твой|ваш] ноутбук отличается от моего
+r: Чем отличается [твой|ваш] ноутбук от моего
+r: В чём отличие [твоего|вашего] ноутбука от моего
+E: How is your laptop different from mine?
+e: How is your laptop different [from|than] mine
+e: How does your laptop differ from mine
+e: What is the difference between your laptop and mine
+D: 2
+W: 35
+
+R: Командир позволил нам воспользоваться его ноутбуком.
+r: Командир [позволил|разрешил] нам [воспользоваться его ноутбуком|пользоваться его ноутбуком|использовать его ноутбук]
+E: The commander allowed us to use his laptop.
+e: The commander [allowed|permitted] us to use his laptop
+e: The commander let us use his laptop
+D: 2
+W: 45 49
+
+R: В отличие от Москвы, в нашей деревне нет беспроводной сети.
+r: В отличие от Москвы, [в нашей деревне|у нас в деревне|в нашем селе|у нас в селе] [нет беспроводной сети|беспроводной сети нет]
+r: [В нашей деревне|У нас в деревне|В нашем селе|У нас в селе], в отличие от Москвы, [нет беспроводной сети|беспроводной сети нет]
+r: [В нашей деревне|У нас в деревне|В нашем селе|У нас в селе] [нет беспроводной сети|беспроводной сети нет], в отличие от Москвы
+E: Unlike Moscow, our village has no wireless network.
+e: Unlike [in|] Moscow, our village [has no|does not have a] wireless network
+e: Unlike [in|] Moscow, our village [has no|does not have] [wireless internet|Wi-Fi|WiFi]
+e: Unlike [in|] Moscow, there [is no|is not a|is not any] wireless network in our village
+e: Unlike [in|] Moscow, there [is no|is not any] [wireless internet|Wi-Fi|WiFi] in our village
+e: Unlike [in|] Moscow, in our village there [is no|is not a] wireless network
+D: 3
+W: 37 2 67

@@ -1,0 +1,607 @@
+# v.cars | Buying, renting and insuring a car | The dealership, kinds of cars, car rental, insurance and the driver's license
+
+R: Покажите, пожалуйста, ваши права.
+r: [Пожалуйста|] покажите (мне) [ваши права|ваши водительские права|ваше водительское удостоверение|свои права|свои водительские права|своё водительское удостоверение|права|водительские права|водительское удостоверение]
+r: Покажите (мне) [ваши права|ваши водительские права|ваше водительское удостоверение|свои права|свои водительские права|своё водительское удостоверение|права|водительские права|водительское удостоверение] пожалуйста
+r: Покажите (мне) пожалуйста [ваши права|ваши водительские права|ваше водительское удостоверение|свои права|свои водительские права|своё водительское удостоверение|права|водительские права|водительское удостоверение]
+r: [Пожалуйста|] покажи (мне) [твои права|твои водительские права|твоё водительское удостоверение|свои права|свои водительские права|своё водительское удостоверение|права|водительские права|водительское удостоверение]
+r: Покажи (мне) [твои права|твои водительские права|твоё водительское удостоверение|свои права|свои водительские права|своё водительское удостоверение|права|водительские права|водительское удостоверение] пожалуйста
+r: Покажи (мне) пожалуйста [твои права|твои водительские права|твоё водительское удостоверение|свои права|свои водительские права|своё водительское удостоверение|права|водительские права|водительское удостоверение]
+E: Please show me your driver's license.
+e: [Please|] show (me) your [license|driver's license|driving license|driver license]
+e: Show (me) your [license|driver's license|driving license|driver license] please
+D: 1
+W: 1
+
+R: У вас есть страховка?
+r: У [вас|тебя] есть страховка
+r: Есть ли у [вас|тебя] страховка
+r: У [вас|тебя] страховка есть
+E: Do you have insurance?
+e: Do you have [insurance|car insurance|any insurance|an insurance policy]
+e: Have you got [insurance|car insurance|any insurance|an insurance policy]
+e: Are you insured
+D: 1
+W: 70
+
+R: Спасибо, ты настоящий друг!
+r: {[спасибо|спасибо тебе] ; [ты настоящий друг|ты настоящая подруга]}
+r: {[спасибо|спасибо вам] ; [вы настоящий друг|вы настоящая подруга]}
+E: Thank you, you're a true friend!
+e: {[thank you|thanks] ; you are a [true|real] friend}
+D: 1
+W: 35
+
+R: Когда ты получил водительское удостоверение?
+r: Когда [ты получил|ты получила|вы получили] [водительское удостоверение|права|водительские права|своё водительское удостоверение|свои права|свои водительские права]
+E: When did you get your driver's license?
+e: When did you [get|receive|obtain] [your|a] [driver's license|driving license|license|driver license]
+D: 1
+W: 15
+
+R: Вчера мы купили кроссовер в автосалоне.
+r: {вчера ; мы купили [кроссовер|внедорожник] в автосалоне}
+r: {вчера ; мы купили в автосалоне [кроссовер|внедорожник]}
+r: Мы вчера купили [кроссовер в автосалоне|в автосалоне кроссовер|внедорожник в автосалоне|в автосалоне внедорожник]
+r: [Вчера в автосалоне|В автосалоне вчера] мы купили [кроссовер|внедорожник]
+r: В автосалоне мы вчера купили [кроссовер|внедорожник]
+E: Yesterday we bought an SUV at a car dealership.
+e: {yesterday ; we bought [an SUV|a crossover|a crossover SUV] [at|from] [a|the] [car dealership|dealership|car showroom]}
+D: 2
+W: 27 6
+
+R: Внедорожник дороже, чем легковой автомобиль.
+r: Внедорожник [стоит|] дороже [чем легковой автомобиль|легкового автомобиля|чем легковая машина|легковой машины]
+r: Внедорожник [более дорогой|стоит больше] чем [легковой автомобиль|легковая машина]
+E: An off-road vehicle is more expensive than a passenger car.
+e: [An off-road vehicle|An SUV|An off-roader] [is more expensive|costs more] than a [passenger car|sedan|car|regular car|ordinary car]
+e: [Off-road vehicles|SUVs|Off-roaders] [are more expensive|cost more] than [passenger cars|sedans|cars|regular cars|ordinary cars]
+D: 2
+W: 13 28
+
+R: Прокат машин в аэропорту очень дорогой.
+r: [Прокат машин|Прокат автомобилей|Прокат машины|Прокат автомобиля] в аэропорту [очень дорогой|очень дорог|стоит очень дорого]
+r: [Аренда машин|Аренда автомобилей|Аренда машины|Аренда автомобиля] в аэропорту [очень дорогая|очень дорога|стоит очень дорого]
+r: В аэропорту [прокат машин|прокат автомобилей|прокат машины|прокат автомобиля] [очень дорогой|очень дорог|стоит очень дорого]
+r: В аэропорту [аренда машин|аренда автомобилей|аренда машины|аренда автомобиля] [очень дорогая|очень дорога|стоит очень дорого]
+r: В аэропорту очень [дорогой прокат машин|дорогой прокат автомобилей|дорогая аренда машин|дорогая аренда автомобилей]
+E: Car rental at the airport is very expensive.
+e: [Car rental|Renting a car|Car hire|Renting cars] at the airport is [very|really] expensive
+e: Car rentals at the airport are [very|really] expensive
+e: It is [very|really] expensive to rent a car at the airport
+e: At the airport [car rental|renting a car] is [very|really] expensive
+D: 2
+W: 54
+
+R: Сколько стоит аренда автомобиля на неделю?
+r: Сколько стоит [аренда|прокат] [автомобиля|машины] на [неделю|одну неделю]
+r: Сколько стоит взять [автомобиль|машину] [напрокат|в аренду] на [неделю|одну неделю]
+r: Сколько стоит взять [напрокат|в аренду] [автомобиль|машину] на [неделю|одну неделю]
+r: Сколько стоит арендовать [автомобиль|машину] на [неделю|одну неделю]
+E: How much does it cost to rent a car for a week?
+e: How much does it cost to rent a car for [a|one] week
+e: How much is it to rent a car for [a|one] week
+e: What does it cost to rent a car for [a|one] week
+e: How much is [a|] car rental for [a|one] week
+e: How much does [a|] car rental for [a|one] week cost
+e: How much does [a|] car rental cost for [a|one] week
+D: 2
+W: 8
+
+R: Зачем ты взял машину в аренду, если у тебя есть своя?
+r: [Зачем|Почему] [ты взял|ты взяла] [машину [в аренду|напрокат]|[в аренду|напрокат] машину] [если|когда] у тебя [есть своя|есть своя машина|своя машина]
+r: [Зачем|Почему] [ты взял|ты взяла] [автомобиль [в аренду|напрокат]|[в аренду|напрокат] автомобиль] [если|когда] у тебя [есть свой|есть свой автомобиль|свой автомобиль]
+r: [Зачем|Почему] [ты арендовал|ты арендовала] машину [если|когда] у тебя [есть своя|есть своя машина|своя машина]
+r: [Зачем|Почему] вы взяли [машину [в аренду|напрокат]|[в аренду|напрокат] машину] [если|когда] у вас [есть своя|есть своя машина|своя машина]
+r: [Зачем|Почему] вы взяли [автомобиль [в аренду|напрокат]|[в аренду|напрокат] автомобиль] [если|когда] у вас [есть свой|есть свой автомобиль|свой автомобиль]
+r: [Зачем|Почему] вы арендовали машину [если|когда] у вас [есть своя|есть своя машина|своя машина]
+E: Why did you rent a car if you have your own?
+e: Why did you rent a car [if|when] you have [your own|your own car|a car of your own|one of your own]
+e: What did you rent a car for [if|when] you have [your own|your own car|a car of your own|one of your own]
+e: Why did you get a rental car [if|when] you have [your own|your own car|a car of your own|one of your own]
+D: 3
+W: 26 9
+
+# v.service | Gas and repairs | Filling up, checking the car, breakdowns and the repair shop
+
+R: Где здесь заправка?
+r: Где [здесь|тут] [находится|рядом|] [заправка|автозаправка|АЗС|автозаправочная станция|бензоколонка]
+E: Where is the gas station around here?
+e: Where is [the|a] gas station [around here|here|nearby]
+e: Where is there a gas station [around here|here|nearby]
+D: 1
+W: 0
+
+R: Проверь, сколько у нас бензина.
+r: [Проверь|Проверьте] сколько [у нас|у нас есть|у нас осталось] бензина
+r: [Проверь|Проверьте] сколько бензина [у нас|у нас есть|у нас осталось|осталось у нас]
+E: Check how much gas we have.
+e: Check how much [gas|gasoline|fuel] we have [left|]
+e: Check how much [gas|gasoline|fuel] is left
+D: 1
+W: 53 10
+
+R: Я заправляю машину раз в неделю.
+r: {[раз|один раз] в неделю ; я заправляю [машину|автомобиль|свою машину|свой автомобиль|мою машину|мой автомобиль]}
+r: Я [раз|один раз] в неделю [заправляю [машину|автомобиль|свою машину|свой автомобиль|мою машину|мой автомобиль]|заправляюсь]
+r: {[раз|один раз] в неделю ; я заправляюсь}
+E: I fill up my car once a week.
+e: {once a week ; I [fill up|gas up|refuel] [my|the] car}
+e: {once a week ; I fill [my|the] car up}
+e: {once a week ; I [put gas in|fill] [my|the] car}
+e: {once a week ; I fill [my|the] car with [gas|gasoline]}
+e: {once a week ; I [fill up|get gas|gas up]}
+D: 2
+W: 25
+
+R: Почему твоя машина всё время ломается?
+r: Почему [твоя машина|ваша машина|твой автомобиль|ваш автомобиль] [всё время|постоянно|всегда] [ломается|выходит из строя]
+r: Почему [твоя машина|ваша машина|твой автомобиль|ваш автомобиль] [ломается|выходит из строя] [всё время|постоянно]
+r: Почему у [тебя|вас] [машина|автомобиль] [всё время|постоянно|всегда] [ломается|выходит из строя]
+r: Почему у [тебя|вас] [машина|автомобиль] [ломается|выходит из строя] [всё время|постоянно]
+E: Why does your car keep breaking down?
+e: Why does your car keep breaking down
+e: Why does your car always break down
+e: Why does your car break down all the time
+e: Why is your car always breaking down
+e: Why is your car breaking down all the time
+D: 2
+W: 29
+
+R: В этом автосервисе работают хорошие механики.
+r: В [этом автосервисе|этой автомастерской|этой мастерской] работают хорошие механики
+r: Хорошие механики работают в [этом автосервисе|этой автомастерской|этой мастерской]
+r: В [этом автосервисе|этой автомастерской|этой мастерской] хорошие механики
+E: Good mechanics work at this car repair shop.
+e: Good mechanics work [at|in] this [car repair shop|repair shop|auto repair shop|auto shop|garage|service center|car service center]
+e: This [car repair shop|repair shop|auto repair shop|auto shop|garage|service center|car service center] has good mechanics
+e: There are good mechanics [at|in] this [car repair shop|repair shop|auto repair shop|auto shop|garage|service center|car service center]
+e: The mechanics [at|in] this [car repair shop|repair shop|auto repair shop|auto shop|garage|service center|car service center] are good
+D: 2
+W: 7
+
+R: Брат поехал в автомастерскую за машиной.
+r: [Брат|Мой брат] [поехал|пошёл] в [автомастерскую|автосервис|мастерскую] за [машиной|автомобилем|своей машиной|своим автомобилем]
+r: [Брат|Мой брат] [поехал|пошёл] в [автомастерскую|автосервис|мастерскую] [забрать|взять|чтобы забрать|чтобы взять] [машину|автомобиль|свою машину|свой автомобиль]
+r: [Брат|Мой брат] [поехал|пошёл] за [машиной|автомобилем|своей машиной|своим автомобилем] в [автомастерскую|автосервис|мастерскую]
+E: My brother went to the repair shop to pick up the car.
+e: My brother [went|has gone|drove] to the [car repair shop|repair shop|auto repair shop|auto shop|garage] to [pick up|get|collect] [the|his|our] car
+e: My brother [went|has gone|drove] to the [car repair shop|repair shop|auto repair shop|auto shop|garage] to pick [the|his|our] car up
+e: My brother [went|has gone] to the [car repair shop|repair shop|auto repair shop|auto shop|garage] for [the|his|our] car
+e: My brother [went|has gone] to pick up [the|his|our] car [at|from] the [car repair shop|repair shop|auto repair shop|auto shop|garage]
+D: 2
+W: 5 23
+
+R: Механики отремонтировали мой внедорожник за два дня.
+r: Механики [отремонтировали|починили] мой [внедорожник|кроссовер] за [два|2] дня
+r: Механики за [два|2] дня [отремонтировали|починили] мой [внедорожник|кроссовер]
+r: Мой [внедорожник|кроссовер] механики [отремонтировали|починили] за [два|2] дня
+r: За [два|2] дня механики [отремонтировали|починили] мой [внедорожник|кроссовер]
+E: The mechanics repaired my off-road vehicle in two days.
+e: [The|] mechanics [repaired|fixed] my [off-road vehicle|SUV|off-roader] [in|within] two days
+e: In two days the mechanics [repaired|fixed] my [off-road vehicle|SUV|off-roader]
+e: It took the mechanics two days to [repair|fix] my [off-road vehicle|SUV|off-roader]
+D: 2
+W: 57 22 13
+
+R: Бензина было мало, так что мы заехали на заправку.
+r: [Бензина было мало|Бензина у нас было мало|У нас было мало бензина|Было мало бензина|У нас оставалось мало бензина] [так что|поэтому] мы [заехали|поехали] на [заправку|автозаправку|АЗС]
+r: [Бензина было мало|Бензина у нас было мало|У нас было мало бензина|Было мало бензина|У нас оставалось мало бензина] [так что|поэтому] мы остановились на [заправке|автозаправке|АЗС]
+E: We were low on gas, so we stopped at a gas station.
+e: We were [low|running low|short] on [gas|gasoline|fuel] so we [stopped at|pulled into|stopped by|went to|drove to|dropped by|swung by] [a|the] gas station
+e: [We did not have much|There was not much|We had little|We had very little] [gas|gasoline|fuel] [left|] so we [stopped at|pulled into|stopped by|went to|drove to|dropped by|swung by] [a|the] gas station
+D: 3
+W: 10 71 0
+
+# v.driving | Behind the wheel | Who drives, turns and lanes, speed, direction and the highway
+
+R: Кто был за рулём?
+r: Кто [был|сидел] за рулём
+r: Кто [вёл машину|вёл автомобиль|управлял машиной|управлял автомобилем]
+E: Who was behind the wheel?
+e: Who was [behind|at] the wheel
+e: Who was driving [the car|]
+D: 1
+W: 58 24
+
+R: Здесь очень опасный поворот.
+r: [Здесь|Тут] очень опасный поворот
+r: [Здесь|Тут] поворот очень опасный
+r: Поворот [здесь|тут] очень опасный
+r: Это очень опасный поворот
+r: [Здесь|Тут] есть очень опасный поворот
+E: There is a very dangerous turn here.
+e: There is a very dangerous [turn|curve|bend] here
+e: Here there is a very dangerous [turn|curve|bend]
+e: This is a very dangerous [turn|curve|bend]
+e: The [turn|curve|bend] here is very dangerous
+e: This [turn|curve|bend] is very dangerous
+D: 1
+W: 40 46
+
+R: На этом шоссе четыре полосы.
+r: На этом шоссе [четыре|4] полосы
+r: У этого шоссе [четыре|4] полосы
+r: На этом шоссе есть [четыре|4] полосы
+E: This highway has four lanes.
+e: This [highway|freeway] has four lanes
+e: There are four lanes on this [highway|freeway]
+e: On this [highway|freeway] there are four lanes
+e: This is a four-lane [highway|freeway]
+D: 1
+W: 48 78
+
+R: Мой отец научил меня водить машину.
+r: [Мой отец|Отец|Мой папа|Папа] научил меня водить [машину|автомобиль|]
+r: Меня научил водить [машину|автомобиль|] [мой отец|отец|мой папа|папа]
+r: [Мой отец|Отец|Мой папа|Папа] научил меня [управлять машиной|управлять автомобилем]
+r: Водить [машину|автомобиль|] меня научил [мой отец|отец|мой папа|папа]
+E: My father taught me to drive.
+e: My [father|dad] taught me [to drive|how to drive] [a car|]
+e: Dad taught me [to drive|how to drive] [a car|]
+e: I learned [to drive|how to drive] from my [father|dad]
+D: 2
+W: 16
+
+R: Мы ехали по шоссе на большой скорости.
+r: Мы ехали по шоссе [на большой скорости|на высокой скорости|с большой скоростью|с высокой скоростью]
+r: Мы ехали [на большой скорости|на высокой скорости|с большой скоростью|с высокой скоростью] по шоссе
+r: По шоссе мы ехали [на большой скорости|на высокой скорости|с большой скоростью|с высокой скоростью]
+E: We were driving down the highway at high speed.
+e: We [were driving|drove|were going|were traveling|were moving] [on|along|down] the [highway|freeway] at [high speed|a high speed|great speed|a great speed]
+e: We were [driving|going|traveling] at [high speed|a high speed|great speed|a great speed] [on|along|down] the [highway|freeway]
+e: We were speeding [on|along|down] the [highway|freeway]
+D: 2
+W: 63 78
+
+R: На следующем перекрёстке поверните направо.
+r: {на следующем перекрёстке ; [поверните|поверни|поворачивайте|поворачивай] направо}
+r: [Поверните|Поверни|Поворачивайте|Поворачивай] на следующем перекрёстке направо
+E: Turn right at the next intersection.
+e: {at the next intersection ; [turn right|make a right turn|make a right|take a right|turn to the right]}
+D: 2
+W: 43 45
+
+R: Вдоль шоссе растут высокие деревья.
+r: Вдоль шоссе растут высокие деревья
+r: Высокие деревья растут вдоль шоссе
+E: Tall trees grow along the highway.
+e: Tall trees grow along the [highway|freeway]
+e: Along the [highway|freeway] grow tall trees
+e: There are tall trees [growing|] along the [highway|freeway]
+e: Along the [highway|freeway] there are tall trees [growing|]
+e: The [highway|freeway] is lined with tall trees
+D: 2
+W: 11 78
+
+R: Скорая помощь проехала мимо нас по направлению к больнице.
+r: Скорая (помощь) проехала мимо нас [по направлению к [больнице|госпиталю]|в направлении [больницы|госпиталя]|в сторону [больницы|госпиталя]]
+r: Мимо нас проехала скорая (помощь) [по направлению к [больнице|госпиталю]|в направлении [больницы|госпиталя]|в сторону [больницы|госпиталя]]
+r: Мимо нас [по направлению к [больнице|госпиталю]|в направлении [больницы|госпиталя]|в сторону [больницы|госпиталя]] проехала скорая (помощь)
+E: The ambulance drove past us toward the hospital.
+e: [The|An] ambulance [drove|went|rushed|sped|raced|came] [past|by] us [toward|in the direction of|heading toward|heading for|headed toward|headed for|on its way to] the hospital
+e: [The|An] ambulance passed us [heading toward|heading for|headed toward|headed for|on its way to|going toward|driving toward] the hospital
+D: 2
+W: 62 30 32 33
+
+R: Я сяду за руль, когда мы выедем из города.
+r: {я сяду за руль ; когда мы [выедем из города|выедем за город]}
+E: I'll get behind the wheel when we get out of the city.
+e: {[I will|I am going to] [get behind the wheel|take the wheel|sit behind the wheel|drive|start driving|take over driving|take over the driving] ; when we [get out of|leave|are out of|drive out of] [the city|town|the town]}
+D: 3
+W: 59 58 24
+
+# v.traffic | Traffic, lights and pedestrians | Busy streets, rush hour and traffic jams, traffic lights, crosswalks and being late
+
+R: Зелёный свет, поехали!
+r: [Зелёный свет|Зелёный|Уже зелёный|Уже зелёный свет|Горит зелёный|Горит зелёный свет] [поехали|едем|поедем]
+E: It's a green light, let's go!
+e: [It is a green light|It is green|It is green now|The light is green|The light is green now|Green light|The light has turned green|The light turned green|It has turned green|It turned green] [let's go|go]
+D: 1
+W: 60
+
+R: На этой улице всегда большое движение.
+r: На этой улице всегда [большое|сильное|интенсивное|оживлённое] движение
+r: На этой улице движение всегда [большое|сильное|интенсивное|оживлённое]
+r: Движение на этой улице всегда [большое|сильное|интенсивное|оживлённое]
+E: There is always a lot of traffic on this street.
+e: There is always [a lot of|lots of|heavy] traffic on this street
+e: On this street there is always [a lot of|lots of|heavy] traffic
+e: This street always has [a lot of|lots of|heavy] traffic
+e: [The|] traffic on this street is always heavy
+D: 1
+W: 19
+
+R: Светофор на перекрёстке вышел из строя.
+r: Светофор на перекрёстке [вышел из строя|сломался|перестал работать]
+r: На перекрёстке [вышел из строя|сломался|перестал работать] светофор
+r: На перекрёстке светофор [вышел из строя|сломался|перестал работать]
+E: The traffic light at the intersection stopped working.
+e: The [traffic light|stoplight|traffic signal] at the intersection [stopped working|has stopped working|broke down|has broken down|broke|has broken|is out of order|went out|is not working]
+e: At the intersection the [traffic light|stoplight|traffic signal] [stopped working|has stopped working|broke down|has broken down|broke|has broken|is out of order|went out|is not working]
+D: 2
+W: 18 61 43
+
+R: Около школы нет ни светофора, ни перехода.
+r: [Около школы|Возле школы|У школы|Рядом со школой] нет ни светофора ни [перехода|пешеходного перехода]
+r: [Около школы|Возле школы|У школы|Рядом со школой] нет ни [перехода|пешеходного перехода] ни светофора
+r: Нет ни светофора ни [перехода|пешеходного перехода] [около школы|возле школы|у школы|рядом со школой]
+E: There is neither a traffic light nor a crosswalk near the school.
+e: There is neither a [traffic light|stoplight] nor a [crosswalk|pedestrian crossing] near the school
+e: There is no [traffic light|stoplight] [or|and no] [crosswalk|pedestrian crossing] near the school
+e: Near the school there is neither a [traffic light|stoplight] nor a [crosswalk|pedestrian crossing]
+e: Near the school there is no [traffic light|stoplight] [or|and no] [crosswalk|pedestrian crossing]
+D: 2
+W: 61 2
+
+R: В час пик на шоссе всегда пробки.
+r: {[в час пик|в часы пик] ; на шоссе всегда [пробки|бывают пробки|пробка|бывает пробка]}
+r: На шоссе [в час пик|в часы пик] всегда [пробки|бывают пробки|пробка|бывает пробка]
+r: [В час пик|В часы пик] всегда [пробки|бывают пробки|пробка|бывает пробка] на шоссе
+E: At rush hour there are always traffic jams on the highway.
+e: {[at|during|in] rush hour ; there are always traffic jams on the [highway|freeway]}
+e: {[at|during|in] rush hour ; there is always a traffic jam on the [highway|freeway]}
+e: {[at|during|in] rush hour ; the [highway|freeway] is always [jammed|congested|backed up]}
+e: On the [highway|freeway] there [are always traffic jams|is always a traffic jam] [at|during|in] rush hour
+D: 2
+W: 77 78 52
+
+R: Извини, я опоздала: была большая пробка.
+r: [Извини|Извините|Прости|Простите] [я|что я|что] [опоздал|опоздала] [была|потому что была|так как была|там была] большая пробка
+r: [Извини|Извините|Прости|Простите] [я|что я|что] [опоздал|опоздала] из-за большой пробки
+E: Sorry, I'm late: there was a big traffic jam.
+e: [Sorry|I am sorry] I am late [there was|because there was|I got stuck in|I was stuck in|because I got stuck in|because I was stuck in] a [big|bad|huge|terrible] traffic jam
+e: [Sorry|I am sorry] [I was late|for being late] [there was|because there was|I got stuck in|I was stuck in] a [big|bad|huge|terrible] traffic jam
+e: [Sorry|I am sorry] I am late because of a [big|bad|huge|terrible] traffic jam
+D: 2
+W: 39 52
+
+R: Водитель не остановился, хотя на переходе были пешеходы.
+r: Водитель не остановился [хотя|несмотря на то что] на [переходе|пешеходном переходе] [были|находились] пешеходы
+r: [Хотя|Несмотря на то что] на [переходе|пешеходном переходе] [были|находились] пешеходы водитель не остановился
+E: The driver didn't stop, although there were pedestrians in the crosswalk.
+e: The driver did not stop [although|even though|though] there were pedestrians [in|on|at] the [crosswalk|pedestrian crossing]
+e: [Although|Even though|Though] there were pedestrians [in|on|at] the [crosswalk|pedestrian crossing] the driver did not stop
+D: 3
+W: 42 2 44
+
+R: Если мы сейчас не выедем, мы опоздаем на самолёт.
+r: Если [мы|] {[сейчас|прямо сейчас] ; не [выедем|уедем|поедем|выйдем]} [мы|то мы|то|] опоздаем на самолёт
+r: Мы опоздаем на самолёт если [мы|] {[сейчас|прямо сейчас] ; не [выедем|уедем|поедем|выйдем]}
+E: If we don't leave now, we'll miss the plane.
+e: If we do not leave [now|right now] we [will|are going to] [miss|be late for] [the|our] [plane|flight]
+e: We [will|are going to] [miss|be late for] [the|our] [plane|flight] if we do not leave [now|right now]
+D: 3
+W: 39
+
+# v.accidents | Accidents and injuries | What happened, crashes and collisions, injuries, losing control and the ambulance
+
+R: Где произошла авария?
+r: Где [произошла|случилась|была] авария
+r: Где авария [произошла|случилась]
+r: Где [произошло|случилось|было] ДТП
+r: Где [произошёл|случился|был] несчастный случай
+E: Where did the accident happen?
+e: Where did the [accident|crash|car accident|traffic accident] [happen|occur|take place]
+e: Where was the [accident|crash]
+D: 1
+W: 3 4
+
+R: Что случилось с твоей машиной?
+r: Что [случилось|произошло] с [твоей машиной|вашей машиной|твоим автомобилем|вашим автомобилем]
+r: Что с [твоей машиной|вашей машиной|твоим автомобилем|вашим автомобилем] [случилось|произошло]
+E: What happened to your car?
+e: What happened [to|with] your car
+D: 1
+W: 64
+
+R: Позвоните в скорую помощь!
+r: [Позвоните|Позвони|Звоните|Звони] в скорую (помощь)
+r: [Вызовите|Вызови|Вызывайте|Вызывай] скорую (помощь)
+E: Call an ambulance!
+e: Call (for) [an|the] ambulance
+D: 1
+W: 62
+
+R: На заводе произошёл несчастный случай.
+r: [На заводе|На фабрике] [произошёл|случился|был] несчастный случай
+r: [На заводе|На фабрике] [произошла|случилась|была] авария
+E: There was an accident at the factory.
+e: There was an accident at the [factory|plant]
+e: An accident [happened|occurred|took place] at the [factory|plant]
+e: At the [factory|plant] there was an accident
+e: At the [factory|plant] an accident [happened|occurred|took place]
+D: 1
+W: 37 38
+
+R: Грузовик врезался в стену гаража.
+r: Грузовик [врезался|въехал] в стену гаража
+E: The truck crashed into the garage wall.
+e: [The|A] truck [crashed|slammed|smashed|ran|drove|plowed] into the [garage wall|wall of the garage]
+e: [The|A] truck hit the [garage wall|wall of the garage]
+D: 1
+W: 17
+
+R: На перекрёстке столкнулись две машины.
+r: На перекрёстке столкнулись [две|2] машины
+r: На перекрёстке столкнулись [два|2] автомобиля
+r: [Две|2] машины столкнулись на перекрёстке
+r: [Два|2] автомобиля столкнулись на перекрёстке
+E: Two cars collided at the intersection.
+e: {[at|in] the intersection ; two cars [collided|crashed|have collided|crashed into each other|ran into each other]}
+D: 1
+W: 67 43
+
+R: Вчера на шоссе произошло ДТП.
+r: {вчера ; на шоссе [[произошло|случилось|было] [ДТП|дорожно-транспортное происшествие]|[произошла|случилась|была] авария]}
+r: На шоссе вчера [[произошло|случилось|было] [ДТП|дорожно-транспортное происшествие]|[произошла|случилась|была] авария]
+E: There was a traffic accident on the highway yesterday.
+e: {yesterday ; there was [a traffic accident|a car accident|a road accident|an accident|a crash|a car crash] on the [highway|freeway]}
+e: {yesterday ; [a traffic accident|a car accident|a road accident|an accident|a crash|a car crash] [happened|occurred|took place] on the [highway|freeway]}
+D: 1
+W: 20 21 78
+
+R: Пешеход получил тяжёлую травму.
+r: Пешеход получил [тяжёлую|серьёзную] травму
+r: Пешеход получил [тяжёлые|серьёзные] травмы
+r: Пешеход был [тяжело|серьёзно] [ранен|травмирован]
+r: Пешеход [тяжело|серьёзно|сильно] пострадал
+E: The pedestrian was seriously injured.
+e: [The|A] pedestrian [was|got] [seriously|badly|severely] [injured|hurt]
+e: [The|A] pedestrian [received|suffered|sustained|got] a [serious|severe|bad] injury
+e: [The|A] pedestrian [received|suffered|sustained|got] [serious|severe|bad] injuries
+D: 1
+W: 44 72 73
+
+R: Водитель легкового автомобиля не справился с управлением.
+r: Водитель [легкового автомобиля|легковой машины|легковушки] [не справился с управлением|потерял управление] [машиной|автомобилем|]
+E: The driver of the passenger car lost control of the vehicle.
+e: The driver of the [passenger car|car|sedan] lost control [of the vehicle|of the car|of his car|of his vehicle|]
+e: The [passenger car|car|sedan] driver lost control [of the vehicle|of the car|of his car|of his vehicle|]
+D: 2
+W: 28 65 66
+
+R: Во время столкновения никто не получил травм.
+r: {[во время столкновения|при столкновении|в столкновении] ; никто не [получил травм|получил травму|получил травмы|пострадал|был ранен|был травмирован]}
+E: No one was injured in the collision.
+e: {[in|during] the collision ; [no one|nobody] [was|got] [injured|hurt]}
+e: {[in|during] the collision ; [no one|nobody] [got|received|suffered|sustained] [any injuries|an injury|injuries]}
+D: 2
+W: 14 68 73
+
+R: Кроссовер выехал на встречную полосу, и произошло лобовое столкновение.
+r: [Кроссовер|Внедорожник] выехал на [встречную|встречную полосу|полосу встречного движения] и [произошло|случилось|было] лобовое столкновение
+E: The SUV pulled into the oncoming lane, and there was a head-on collision.
+e: [The SUV|An SUV|The crossover|A crossover] [pulled|drove|went|veered|swerved|crossed|moved|crossed over|drifted] into [the oncoming lane|the oncoming traffic lane|oncoming traffic|the opposite lane|the lane of oncoming traffic] and there was a head-on collision
+e: [The SUV|An SUV|The crossover|A crossover] [pulled|drove|went|veered|swerved|crossed|moved|crossed over|drifted] into [the oncoming lane|the oncoming traffic lane|oncoming traffic|the opposite lane|the lane of oncoming traffic] and a head-on collision [happened|occurred|followed|took place]
+D: 3
+W: 27 49 69
+
+# v.rules | Rules, alcohol and safety | Traffic rules and violations, safe cars, drunk and sober drivers, bribes
+
+R: Это самый безопасный автомобиль в мире.
+r: Это [самый безопасный автомобиль|самая безопасная машина] в мире
+r: Это [самый безопасный в мире автомобиль|самая безопасная в мире машина]
+E: This is the safest car in the world.
+e: [This|It|That] is the safest car in the world
+e: [This|It|That] is the world's safest car
+D: 1
+W: 41
+
+R: Все должны знать правила дорожного движения.
+r: Все должны знать [правила дорожного движения|ПДД|правила движения]
+r: Каждый должен знать [правила дорожного движения|ПДД|правила движения]
+r: [Всем|Каждому] [нужно|надо] знать [правила дорожного движения|ПДД|правила движения]
+r: [Правила дорожного движения|ПДД|Правила движения] [должны знать все|должен знать каждый]
+E: Everyone must know the traffic rules.
+e: [Everyone|Everybody] [must|should|has to|needs to|ought to] know the [traffic rules|rules of the road|traffic regulations|driving regulations|traffic laws]
+D: 2
+W: 50 51
+
+R: Пьяный водитель хотел дать полиции взятку.
+r: Пьяный водитель хотел дать [полиции|полицейским] взятку
+r: Пьяный водитель хотел дать взятку [полиции|полицейским]
+r: Пьяный водитель хотел подкупить [полицию|полицейских]
+E: The drunk driver wanted to give the police a bribe.
+e: [The|A] drunk driver wanted to [give the police a bribe|give a bribe to the police|bribe the police|pay the police a bribe|pay a bribe to the police]
+D: 2
+W: 56 12
+
+R: В настоящее время водитель находится в больнице.
+r: {[в настоящее время|сейчас] ; водитель [находится|] в [больнице|госпитале]}
+r: Водитель [в настоящее время|сейчас] [находится|] в [больнице|госпитале]
+E: The driver is currently in the hospital.
+e: {[currently|at present|at the moment|at the present time|right now|now] ; the driver is in [the|] hospital}
+e: The driver is [currently|at present|now] in [the|] hospital
+D: 2
+W: 36
+
+R: Разговор по телефону за рулём — это нарушение ПДД.
+r: [Разговор|Разговаривать|Говорить] по телефону [за рулём|когда ведёшь машину] [это нарушение|нарушение|является нарушением] [ПДД|правил дорожного движения|правил движения]
+E: Talking on the phone while driving is a violation of the traffic rules.
+e: Talking on the phone [while driving|behind the wheel|at the wheel|when driving|while you are driving|when you are driving] is a violation of [the traffic rules|traffic rules|the rules of the road|the traffic regulations|traffic regulations|the traffic laws|traffic laws]
+e: Talking on the phone [while driving|behind the wheel|at the wheel|when driving|while you are driving|when you are driving] [violates|breaks|is against] the [traffic rules|rules of the road|traffic regulations|traffic laws]
+e: Talking on the phone [while driving|behind the wheel|at the wheel|when driving|while you are driving|when you are driving] is a traffic violation
+D: 2
+W: 34 51 58 24
+
+R: Водитель автобуса был трезвый, а водитель грузовика — пьяный.
+r: Водитель автобуса был [трезвый|трезвым|трезв] [а|но] водитель грузовика [пьяный|пьян|был пьяный|был пьяным|был пьян|был в нетрезвом виде|был в нетрезвом состоянии]
+r: Водитель автобуса был трезвым [а|но] водитель грузовика пьяным
+E: The bus driver was sober, but the truck driver was drunk.
+e: The bus driver was sober [but|and|while|whereas] the truck driver was drunk
+e: The driver of the bus was sober [but|and|while|whereas] the driver of the truck was drunk
+D: 3
+W: 74 56
+
+R: Его арестовали, потому что он управлял машиной в нетрезвом виде.
+r: Его арестовали [потому что|так как|за то что] он [управлял машиной|управлял автомобилем|вёл машину|вёл автомобиль|был за рулём] [в нетрезвом виде|в нетрезвом состоянии|пьяный|пьяным]
+r: Он был арестован [потому что|так как|за то что] (он) [управлял машиной|управлял автомобилем|вёл машину|вёл автомобиль|был за рулём] [в нетрезвом виде|в нетрезвом состоянии|пьяный|пьяным]
+E: He was arrested because he was driving under the influence.
+e: He [was|got] arrested [because|since|as] he [was driving|had been driving|drove] [under the influence|while intoxicated|drunk|while drunk|intoxicated]
+e: He was arrested for [driving under the influence|drunk driving|driving drunk|driving while intoxicated]
+e: They arrested him [because|since|as] he [was driving|had been driving|drove] [under the influence|while intoxicated|drunk|while drunk|intoxicated]
+D: 3
+W: 76 75
+
+# mix | Mixed review | The lesson's words with comparatives, «должен», «за» + time, «как только», «хватать» and «который»
+
+R: Новый кроссовер гораздо надёжнее старого.
+r: Новый [кроссовер|внедорожник] [гораздо|намного] надёжнее [старого|чем старый]
+r: Новый [кроссовер|внедорожник] [гораздо|намного] более надёжный чем старый
+E: The new SUV is much more reliable than the old one.
+e: The new [SUV|crossover] is [much|far|a lot] more reliable than the old [one|SUV|crossover]
+D: 2
+W: 27 31
+
+R: Водители должны останавливаться перед пешеходным переходом.
+r: Водители должны [останавливаться|остановиться] перед [пешеходным переходом|переходом]
+r: Перед [пешеходным переходом|переходом] водители должны [останавливаться|остановиться]
+E: Drivers must stop before a crosswalk.
+e: Drivers [must|should|have to|are supposed to|need to] stop [before|in front of|at] [a|the] [crosswalk|pedestrian crossing]
+e: Drivers [must|should|have to|are supposed to|need to] stop [before|in front of|at] [crosswalks|pedestrian crossings]
+D: 2
+W: 42 2
+
+R: Мы доехали до Монтерея за шесть часов.
+r: Мы доехали до Монтерея за [шесть|6] часов
+r: Мы за [шесть|6] часов доехали до Монтерея
+r: За [шесть|6] часов мы доехали до Монтерея
+r: До Монтерея мы доехали за [шесть|6] часов
+E: We got to Monterey in six hours.
+e: {in six hours ; we [got to|reached|made it to|drove to|arrived in] Monterey}
+e: It took us six hours to [get to|reach|drive to] Monterey
+D: 2
+W: 22
+
+R: Я позвоню тебе, как только заправлю машину.
+r: {я [позвоню тебе|тебе позвоню|позвоню вам|вам позвоню] ; как только [я|] [заправлю машину|заправлю автомобиль|заправлюсь]}
+E: I'll call you as soon as I fill up the car.
+e: {I will [call you|give you a call] ; as soon as I [fill up|have filled up|gas up|refuel|put gas in] [the|my] car}
+e: {I will [call you|give you a call] ; as soon as I [fill|have filled] [the|my] car up}
+e: {I will [call you|give you a call] ; as soon as I [get gas|have gotten gas|fill up|gas up]}
+D: 3
+W: 25
+
+R: Нам не хватило бензина, чтобы доехать до заправки.
+r: [Нам|У нас] не хватило бензина [чтобы доехать|доехать] до [заправки|автозаправки|АЗС]
+r: Бензина [нам|у нас] не хватило [чтобы доехать|доехать] до [заправки|автозаправки|АЗС]
+E: We didn't have enough gas to get to the gas station.
+e: We did not have enough [gas|gasoline|fuel] to [get to|reach|make it to|drive to] [the|a] gas station
+e: There was not enough [gas|gasoline|fuel] to [get to|reach|make it to|drive to] [the|a] gas station
+e: We ran out of [gas|gasoline|fuel] before [we got to|reaching|we reached] [the|a] gas station
+D: 3
+W: 10 0
+
+R: Машина, которую мы взяли напрокат, вышла из строя во время поездки.
+r: Машина которую мы [взяли напрокат|взяли в аренду|арендовали] [вышла из строя|сломалась] во время поездки
+r: Машина которую мы [взяли напрокат|взяли в аренду|арендовали] во время поездки [вышла из строя|сломалась]
+r: Автомобиль который мы [взяли напрокат|взяли в аренду|арендовали] [вышел из строя|сломался] во время поездки
+r: Автомобиль который мы [взяли напрокат|взяли в аренду|арендовали] во время поездки [вышел из строя|сломался]
+r: Во время поездки [машина которую мы [взяли напрокат|взяли в аренду|арендовали] [вышла из строя|сломалась]|автомобиль который мы [взяли напрокат|взяли в аренду|арендовали] [вышел из строя|сломался]]
+r: Во время поездки [[вышла из строя|сломалась] машина которую мы|[вышел из строя|сломался] автомобиль который мы] [взяли напрокат|взяли в аренду|арендовали]
+E: The car we rented broke down during the trip.
+e: {[during|on] the trip ; the car [we rented|that we rented|which we rented] [broke down|stopped working]}
+e: {[during|on] the trip ; our rental car [broke down|stopped working]}
+D: 3
+W: 55 18 14 47

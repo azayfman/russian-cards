@@ -1,0 +1,418 @@
+// Lesson 4 (My Family), all kinds: translation sentences for both directions.
+// Grammar points first (irregular plurals, plural-only nouns, possessives with the family, тоже, forms of address),
+// then vocabulary sections that practise every numbered word (W: lines), then a mixed review.
+// Level of Lesson 4: nominative only, no verbs except the set phrases (Познакомьтесь, Простите, Меня зовут, У вас есть).
+
+# pl.irr | Plurals to learn by heart | Братья, сёстры, сыновья, дочери, мужья, жёны, друзья, матери, люди
+
+R: Мои друзья — курсанты.
+r: Мои [друзья курсанты|подруги курсантки]
+E: My friends are cadets.
+D: 1
+W: 13
+
+R: Наши матери — учительницы.
+r: Наши [матери|мамы] [учительницы|учителя|преподавательницы|преподаватели]
+E: Our mothers are teachers.
+e: Our [mothers|moms] are teachers
+D: 1
+W: 20
+
+R: Антон и Олег — мои братья.
+r: {Антон и Олег ; мои братья}
+r: [Антон и Олег это мои братья|Мои братья это Антон и Олег]
+E: Anton and Oleg are my brothers.
+e: Anton and Oleg are my brothers
+e: My brothers are Anton and Oleg
+D: 1
+W: 0
+
+R: Мы здесь, а где наши сыновья?
+r: Мы [здесь|тут] [а|но] где наши сыновья
+r: Мы [здесь|тут] а наши сыновья где
+E: We're here, but where are our sons?
+e: We are here but where are our sons
+D: 1
+W: 42
+
+R: Это их мужья или их братья?
+r: Это их мужья или [это их|их|] братья
+E: Are these their husbands or their brothers?
+e: Are [these|those] their husbands or [their|] brothers
+D: 1
+W: 23 0
+
+R: Вера и Нина — не подруги, а сёстры.
+r: Вера и Нина [не подруги а сёстры|сёстры а не подруги]
+r: Вера и Нина не подруги [они|это] сёстры
+E: Vera and Nina aren't friends, they're sisters.
+e: Vera and Nina are not friends [they are|but|but they are] sisters
+e: Vera and Nina are sisters [not|and not] friends
+D: 2
+W: 31 39
+
+R: Слева мои дочери, а справа их друзья.
+r: {слева ; мои дочери} а {справа ; их [друзья|подруги]}
+E: On the left are my daughters, and on the right are their friends.
+e: [[On|To] the left are my daughters|My daughters are [on|to] the left] [and|while] [[on|to] the right are their friends|their friends are [on|to] the right]
+D: 2
+W: 12 13
+
+R: Это не солдаты, это просто люди.
+r: Это не солдаты [это|они|а] просто люди
+E: These aren't soldiers, they're just people.
+e: [These|Those|They] are not soldiers [they are|but|but they are] [just|simply] people
+D: 2
+W: 46 34
+
+# pl.only | Деньги, очки, часы, родители | Plural-only nouns take plural words: мои деньги, чьи очки, наши родители
+
+R: Ваши родители здесь?
+r: [Ваши|Твои] родители [здесь|тут]
+r: [Здесь|Тут] [ваши|твои] родители
+E: Are your parents here?
+D: 1
+W: 36
+
+R: Чьи это очки — твои или мои?
+r: [Чьи это очки|Это чьи очки] [твои или мои|ваши или мои|мои или твои|мои или ваши]
+E: Whose glasses are these, yours or mine?
+e: Whose glasses are [these|those|they] [yours or mine|mine or yours]
+e: Whose are [these|those] glasses [yours or mine|mine or yours]
+D: 1
+W: 27
+
+R: Это его часы, а не её.
+r: Это его часы [а не|не] её
+r: Это не её часы а его
+E: This is his watch, not hers.
+e: [This|That|It] is his [watch|clock] [not|and not] hers
+e: [This|That|It] is not her [watch|clock] [it is|but|but it is] his
+e: [This|That] [watch|clock] is his not hers
+D: 1
+W: 45
+
+R: Ваши деньги здесь, а часы там.
+r: [Ваши деньги [здесь|тут] а [ваши|] часы там|Твои деньги [здесь|тут] а [твои|] часы там]
+E: Your money is here, and your watch is over there.
+e: Your money is here [and|but|while] [your|the] [watch|clock] is [over there|there]
+D: 1
+W: 8 45
+
+R: Мои родители — инженеры, а я студент.
+r: Мои родители инженеры а я [студент|студентка]
+E: My parents are engineers, and I'm a student.
+e: My parents are engineers [and|but|while] I am a [student|college student]
+D: 2
+W: 36
+
+R: Молодой человек, ваши очки и часы тут.
+r: {Молодой человек ; [ваши очки и [ваши|] часы [тут|здесь]|[тут|здесь] ваши очки и [ваши|] часы]}
+E: Young man, your glasses and watch are here.
+e: {Young man ; your glasses and [your|] watch are here}
+D: 2
+W: 22 27 45
+
+# family | Мой, моя, мои with the family | Мой, твой, наш, ваш agree with the family member: мой отец, моя мать, мои родители
+
+R: Это твой отец?
+r: Это [твой|ваш] [отец|папа]
+E: Is this your father?
+e: Is [this|that] your [father|dad]
+D: 1
+W: 24
+
+R: Твоя семья здесь?
+r: [Твоя|Ваша] семья [здесь|тут]
+r: [Здесь|Тут] [твоя|ваша] семья
+E: Is your family here?
+D: 1
+W: 38
+
+R: Ваш муж — офицер?
+r: [Ваш|Твой] муж офицер
+E: Is your husband an officer?
+D: 1
+W: 23
+
+R: Чей это ребёнок — ваш?
+r: [Чей это ребёнок|Это чей ребёнок] [ваш|твой]
+E: Whose child is this, yours?
+e: Whose [child|kid|baby] is [this|that] yours
+D: 1
+W: 35
+
+R: Анна — моя жена, а Олег — её брат.
+r: Анна моя жена а Олег её брат
+E: Anna is my wife, and Oleg is her brother.
+e: Anna is my wife [and|while] Oleg is her brother
+D: 2
+W: 14 0
+
+R: Мой папа — механик, а мама — учительница.
+r: Мой [папа|отец] механик а [моя|] [мама|мать] [учительница|учитель|преподавательница|преподаватель]
+E: My dad is a mechanic, and my mom is a teacher.
+e: My [dad|father] is a mechanic [and|while] [my|] [mom|mother] is a teacher
+D: 2
+W: 28 19
+
+R: Наша дочь — студентка, а наш сын — курсант.
+r: Наша дочь студентка а [наш|] сын курсант
+E: Our daughter is a student, and our son is a cadet.
+e: Our daughter is a [student|college student] [and|while] our son is a cadet
+D: 2
+W: 12 42
+
+# tozhe | Тоже | Тоже: the same is true of someone else
+
+R: Ты студентка? Я тоже.
+r: [Ты|Вы] [студентка|студент] [я тоже [студентка|студент|]|и я|и я тоже]
+E: Are you a student? Me too.
+e: Are you a [student|college student] [me too|so am I|I am too|I am also a student|I am a student too]
+D: 1
+W: 44
+
+R: Мама дома, и папа тоже.
+r: [Мама|Мать] дома [и|] [папа|отец] тоже [дома|]
+E: Mom is at home, and so is Dad.
+e: [Mom|Mother] is [at home|home] and [so is [Dad|Father]|[Dad|Father] is too|[Dad|Father] is [at home|home] too|[Dad|Father] is also [at home|home]|[Dad|Father] is as well]
+D: 1
+W: 19 28 44
+
+R: Простите, вы тоже курсант?
+r: [Простите|Извините] вы тоже [курсант|курсантка]
+r: [Прости|Извини] ты тоже [курсант|курсантка]
+E: Excuse me, are you a cadet too?
+e: [Excuse me|Pardon me|Sorry] are you [a cadet too|also a cadet|a cadet as well]
+D: 1
+W: 33 44
+
+R: Мой словарь здесь, и твой тоже.
+r: Мой словарь [здесь|тут] [и|] [твой|ваш] тоже [здесь|тут|]
+E: My dictionary is here, and so is yours.
+e: My dictionary is here and [so is yours|yours is too|yours is here too|yours is also here|yours is as well|yours is here as well]
+D: 1
+W: 40 44
+
+R: Он лётчик, и его отец тоже лётчик.
+r: Он лётчик и его [отец|папа] тоже [лётчик|]
+E: He's a pilot, and his father is a pilot too.
+e: He is a pilot and [his [father|dad] is [a pilot too|also a pilot|a pilot as well]|so is his [father|dad]]
+D: 2
+W: 24 44
+
+R: Нина — моя подруга. Вера тоже моя подруга.
+r: Нина моя подруга [Вера тоже моя подруга|и Вера тоже]
+E: Nina is my friend. Vera is my friend too.
+e: Nina is my friend [Vera is [my friend too|also my friend|my friend as well]|and so is Vera|and Vera is too]
+D: 2
+W: 31 44
+
+# gospodin | Господин, госпожа, гражданин, гражданка, товарищ | Forms of address: Mr. and Mrs., citizen, comrade
+
+R: Госпожа Браун — ваша мама?
+r: Госпожа Браун [ваша|твоя] [мама|мать]
+E: Is Mrs. Brown your mom?
+e: Is Mrs Brown your [mom|mother]
+D: 1
+W: 4 19
+
+R: Гражданин, это ваши деньги?
+r: {[Гражданин|Гражданка] ; это ваши деньги}
+E: Citizen, is this your money?
+e: {[Citizen|Sir] ; is this your money}
+D: 1
+W: 5 8
+
+R: Моя мать — гражданка США.
+r: Моя [мать|мама] гражданка США
+E: My mother is a U.S. citizen.
+e: My [mother|mom] is [a US citizen|a USA citizen|a citizen of the US|a citizen of the USA|a citizen of the United States|an American citizen]
+D: 1
+W: 20 6
+
+R: Товарищ сержант, где ваши солдаты?
+r: {Товарищ сержант ; где ваши солдаты}
+E: Comrade Sergeant, where are your soldiers?
+e: {Comrade Sergeant ; where are your soldiers}
+D: 1
+W: 43
+
+R: Господин Смит — инженер, а госпожа Смит — доктор.
+r: Господин Смит инженер [а|и] госпожа Смит доктор
+E: Mr. Smith is an engineer, and Mrs. Smith is a doctor.
+e: Mr Smith is an engineer [and|while] Mrs Smith is a [doctor|physician]
+D: 2
+W: 3 4
+
+R: Дамы и господа, познакомьтесь, пожалуйста: это генерал Браун.
+r: Дамы и господа [познакомьтесь пожалуйста|пожалуйста познакомьтесь] [это|] генерал Браун
+E: Ladies and gentlemen, please meet General Brown.
+e: Ladies and gentlemen [please meet|let me introduce|allow me to introduce|I would like you to meet|please get acquainted this is] General Brown
+D: 2
+W: 3 32
+
+# v.meet | Greetings and introductions | Good morning, nice to meet you, names and patronymics, excuse me
+
+R: Доброе утро, папа! Где мама?
+r: Доброе утро папа [а|] где мама
+E: Good morning, Dad! Where's Mom?
+e: Good morning [Dad|Father] where is [Mom|Mother]
+D: 1
+W: 9 28 19
+
+R: Добрый вечер, господин Смит!
+E: Good evening, Mr. Smith!
+D: 1
+W: 10 3
+
+R: Очень приятно! Меня зовут Вера.
+r: Очень приятно [меня зовут Вера|моё имя Вера|я Вера]
+E: Nice to meet you! My name is Vera.
+e: [Nice|Pleased|Glad|Very nice|Very pleased] to meet you [my name is Vera|I am Vera]
+D: 1
+W: 26
+
+R: Доктор, как ваше имя-отчество?
+r: {Доктор ; как ваше [имя отчество|имя и отчество]}
+E: Doctor, what are your first name and patronymic?
+e: {Doctor ; what [are|is] your [first name|name] and patronymic}
+D: 1
+W: 17 16 15
+
+R: Добрый день! Простите, вы Анна Петровна?
+E: Good afternoon! Excuse me, are you Anna Petrovna?
+e: [Good afternoon|Good day] [excuse me|pardon me|sorry] are you Anna Petrovna
+D: 2
+W: 11 33
+
+R: Познакомьтесь, пожалуйста: это Олег, мой парень.
+r: Познакомьтесь пожалуйста [это|] [Олег мой парень|мой парень Олег]
+E: Please meet Oleg, my boyfriend.
+e: [Please meet|Meet|Let me introduce|I would like you to meet|I want you to meet] [Oleg my boyfriend|my boyfriend Oleg]
+e: Please get acquainted this is [Oleg my boyfriend|my boyfriend Oleg]
+D: 2
+W: 32 29
+
+R: Нина — это имя, а Петровна — отчество.
+r: Нина [это|] имя а Петровна [это|] отчество
+E: Nina is the first name, and Petrovna is the patronymic.
+e: Nina is [the|her|a] [first name|given name|name] [and|while] Petrovna is [the|her|a] patronymic
+D: 2
+W: 15 25
+
+R: Простите, девушка, это ваш словарь?
+r: [Простите девушка|Девушка простите] это ваш словарь
+E: Excuse me, miss, is this your dictionary?
+e: [Excuse me|Pardon me|Sorry] [miss|young lady] is [this|that] your dictionary
+e: [Miss|Young lady] [excuse me|pardon me] is [this|that] your dictionary
+D: 2
+W: 33 7 40
+
+# v.things | Cars, letters and other things | Car, garage, plane, ring, letters and words, with чей and где
+
+R: Это буква, а не слово.
+r: Это [буква а не слово|не слово а буква]
+E: This is a letter, not a word.
+e: [This|That|It] is a letter [not|and not] a word
+e: [This|That|It] is not a word [it is|but|but it is] a letter
+D: 1
+W: 1 41
+
+R: Простите, у вас есть словарь?
+E: Excuse me, do you have a dictionary?
+e: [Excuse me|Pardon me|Sorry] [do you have|have you got] a dictionary
+D: 1
+W: 33 40
+
+R: Это слово — имя или фамилия?
+E: Is this word a first name or a last name?
+e: Is [this|that] word a [first name|given name|name] or a [last name|surname|family name]
+D: 1
+W: 41 15
+
+R: Чьё это письмо — твоё или её?
+r: Чьё это письмо [твоё или её|её или твоё|ваше или её|её или ваше]
+E: Whose letter is this, yours or hers?
+e: Whose letter is [this|that|it] [yours or hers|hers or yours]
+D: 1
+W: 30
+
+R: Наш гараж слева, а машина справа.
+r: Наш гараж слева а [наша|] машина справа
+E: Our garage is on the left, and the car is on the right.
+e: Our garage is [on|to] the left [and|while] [the|our] car is [on|to] the right
+D: 2
+W: 2 21
+
+R: Это не наш самолёт, наш там.
+r: Это не наш самолёт наш [самолёт|] там
+E: That's not our plane; ours is over there.
+e: [This|That|It] is not our [plane|airplane] [ours|our [plane|airplane]] is [over there|there]
+D: 2
+W: 37
+
+R: Кольцо и часы — её, а очки — его.
+r: Кольцо и часы её [а|и] очки его
+E: The ring and the watch are hers, and the glasses are his.
+e: The ring and [the|] watch are hers [and|while|but] the glasses are his
+D: 2
+W: 18 45 27
+
+# mix | Mixed review | Family words with чей, его, её, их, где, здесь, там and ranks from earlier lessons
+
+R: Кто там? — Молодой человек и девушка.
+r: Кто там [там|] молодой человек и девушка
+E: Who's there? — A young man and a young woman.
+e: Who is [there|over there] a young man and a [young woman|girl|young lady]
+D: 1
+W: 22 7
+
+R: Где ваша машина — здесь или там?
+r: Где [ваша|твоя] машина [[здесь|тут] или там|там или [здесь|тут]]
+E: Where's your car, here or over there?
+e: Where is your car [here or [over there|there]|[over there|there] or here]
+D: 1
+W: 21
+
+R: Их отец — морпех, а мать — медсестра.
+r: Их [отец|папа] морпех а [их|] [мать|мама] медсестра
+E: Their father is a marine, and their mother is a nurse.
+e: Their [father|dad] is a marine [and|while] their [mother|mom] is a nurse
+D: 2
+W: 24 20
+
+R: Моя сестра — лейтенант, а её муж — капитан.
+r: Моя сестра лейтенант [а|и] её муж капитан
+E: My sister is a lieutenant, and her husband is a captain.
+e: My sister is a lieutenant [and|while] her husband is a captain
+D: 2
+W: 39 23
+
+R: Олег — не мой парень, он просто друг.
+r: Олег не мой парень [он|а] просто друг
+E: Oleg isn't my boyfriend, he's just a friend.
+e: Oleg is not my boyfriend [[he is|but|but he is] [just|simply]|just] a friend
+D: 2
+W: 29 34 13
+
+R: У вас есть дети? — Да, сын и дочь.
+r: [У вас|У тебя] есть дети да [есть|] сын и дочь
+E: Do you have children? — Yes, a son and a daughter.
+e: [Do you have|Have you got] [any|] [children|kids] yes [I have|] a son and a daughter
+D: 2
+W: 35 42 12
+
+R: Иван — гражданин США, и его жена тоже.
+r: Иван гражданин США и его жена тоже [гражданка США|]
+E: Ivan is a U.S. citizen, and so is his wife.
+e: Ivan is [a US citizen|a USA citizen|a citizen of the US|a citizen of the USA|a citizen of the United States|an American citizen] and [so is his wife|his wife is too|his wife is as well]
+D: 2
+W: 5 14 44
+
+R: Это моя семья: отец, мать, сестра и я.
+r: Это моя семья [мой|] [отец|папа] [моя|] [мать|мама] [моя|] сестра и я
+E: This is my family: my father, my mother, my sister and me.
+e: [This|Here] is my family [my|] [father|dad] [my|] [mother|mom] [my|] sister and [me|I]
+D: 2
+W: 38 24 20 39

@@ -1,0 +1,246 @@
+// Lesson 1 (In the Classroom), all kinds: translation sentences for both directions.
+// Grammar points first, then vocabulary sections that practise every numbered word (W: lines), then a mixed review.
+// Only lesson 1 words, the unlisted words (вода, минус, нет, плюс, танкист), names and pronouns. No "не", no cases.
+
+# kto.eto | Кто это? Это… | Asking who someone is with кто and naming people with это
+
+R: Кто это?
+E: Who is this?
+e: Who is [this|that|it]
+D: 1
+W: 9 23
+
+R: Это Олег и Ирина.
+E: This is Oleg and Irina.
+e: [This is|These are|That is|Those are|It is] Oleg and Irina
+D: 1
+W: 23 5
+
+R: Кто он и кто она?
+r: Кто он а кто она
+E: Who is he, and who is she?
+D: 1
+W: 9 14 5 15
+
+R: Кто там, Вера или Нина?
+E: Who is there, Vera or Nina?
+e: Who is [there|over there] Vera or Nina
+D: 1
+W: 9 19
+
+# da.net | Да or нет | Yes/no questions with the same word order, and answers with да and нет
+
+R: Вы курсант?
+r: [Ты курсант|Ты курсантка|Вы курсант|Вы курсантка]
+E: Are you a cadet?
+e: Are you a [cadet|student]
+D: 1
+W: 10
+
+R: Это класс?
+E: Is this a classroom?
+e: Is [this|that|it] [a|the] [classroom|class]
+D: 1
+W: 23 7
+
+R: Нет, это стул.
+E: No, this is a chair.
+e: No [this|that|it] is a chair
+D: 1
+W: 23 18
+
+R: Да, Антон тут, а Вера дома.
+r: Да Антон [тут|здесь] а Вера дома
+E: Yes, Anton is here, and Vera is at home.
+e: Yes Anton is [here|over here] [and|but|while|whereas] Vera is [at home|home]
+D: 2
+W: 1 20 0 3
+
+# i.a | И or а | И joins things that go together, а sets one thing against another
+
+R: Окно и экран там.
+E: The window and the screen are over there.
+e: The window and [the|] screen are [there|over there]
+D: 1
+W: 13 5 22 19
+
+R: Он курсант, а она солдат.
+E: He is a cadet, and she is a soldier.
+e: He is a [cadet|student] [and|but|while|whereas] she is a soldier
+D: 1
+W: 14 10 0 15 16
+
+R: Борис матрос, и Олег матрос.
+r: Борис матрос и Олег (тоже) матрос
+E: Boris is a seaman, and Oleg is a seaman too.
+e: Boris is a [seaman|sailor] and Oleg is a [seaman|sailor] [too|as well|]
+e: Boris is a [seaman|sailor] and Oleg is also a [seaman|sailor]
+e: Boris is a [seaman|sailor] and so is Oleg
+D: 2
+W: 12 5
+
+R: Тут стол, а там стул и карта.
+r: [Тут|Здесь] стол а там стул и карта
+E: There is a desk here, and a chair and a map over there.
+e: There is a [desk|table] [here|over here] and a chair and [a|] map [there|over there]
+e: There is a [desk|table] [here|over here] [and|while] there [is|are] a chair and [a|] map [there|over there]
+e: [Here|Over here] is a [desk|table] and [there|over there] [is|are] a chair and [a|] map
+D: 2
+W: 20 17 0 19 18 5 6
+
+# dom | Дом or дома | Дом is a house; дома means at home
+
+R: Мы дома.
+E: We are at home.
+e: We are [at|] home
+D: 1
+W: 3
+
+R: Ты дома?
+r: [Ты|Вы] дома
+E: Are you at home?
+e: Are you [at|] home
+D: 1
+W: 3
+
+R: Это дом?
+E: Is this a house?
+e: Is [this|that|it] [a|the] house
+D: 1
+W: 23 2
+
+R: Нина и Борис дома.
+E: Nina and Boris are at home.
+e: Nina and Boris are [at|] home
+D: 1
+W: 5 3
+
+# v.places | Things and places | Naming the things in a classroom and saying where they are
+
+R: Тут окно.
+r: [Тут|Здесь] (есть) окно
+E: There is a window here.
+e: There is a window [here|over here]
+e: [Here|Over here] is a window
+D: 1
+W: 20 13
+
+R: Дом там.
+E: The house is over there.
+e: The house is [there|over there]
+D: 1
+W: 2 19
+
+R: Тут урок?
+r: [Тут|Здесь] [урок|класс]
+E: Is there a class here?
+e: Is there a [class|lesson] [going on|] [here|over here]
+e: Is a [class|lesson] [going on|taking place] here
+D: 1
+W: 20 21
+
+R: Это доска или экран?
+E: Is this a board or a screen?
+e: Is [this|that|it] a [board|whiteboard|blackboard] or a screen
+D: 1
+W: 23 4 22
+
+R: Это карта, а это стол.
+E: This is a map, and this is a desk.
+e: [This|That] is [a|the] map and [this|that] is [a|the] [desk|table]
+D: 1
+W: 23 6 0 17
+
+R: Стол и стул тут?
+r: Стол и стул [тут|здесь]
+E: Are the desk and the chair here?
+e: Are the [desk|table] and [the|] chair [here|over here]
+D: 1
+W: 17 5 18 20
+
+R: Тут класс, а там комната.
+r: [Тут|Здесь] класс а там комната
+E: There is a classroom here, and a room over there.
+e: There is a [classroom|class] [here|over here] and a room [there|over there]
+e: There is a [classroom|class] [here|over here] [and|while] there is a room [there|over there]
+e: [Here|Over here] is a [classroom|class] and [there|over there] is a room
+D: 2
+W: 20 7 0 19 8
+
+# v.people | People | Cadets, soldiers and seamen: who is who and who is where
+
+R: Он танкист?
+E: Is he a tanker?
+e: Is he a [tanker|tankman|tank crewman]
+D: 1
+W: 14
+
+R: Курсант тут?
+r: [Курсант|Курсантка] [тут|здесь]
+E: Is the cadet here?
+e: Is the [cadet|student] [here|over here]
+D: 1
+W: 10 20
+
+R: Вы солдат или матрос?
+r: [Ты|Вы] солдат или матрос
+E: Are you a soldier or a seaman?
+e: Are you a soldier or a [seaman|sailor]
+D: 1
+W: 16 12
+
+R: Кто дома, Антон или Олег?
+E: Who is at home, Anton or Oleg?
+e: Who is [at home|home] Anton or Oleg
+D: 1
+W: 9 3
+
+R: Да, она курсантка, а он матрос.
+E: Yes, she is a cadet, and he is a seaman.
+e: Yes she is a [cadet|student] [and|but|while|whereas] he is a [seaman|sailor]
+D: 2
+W: 1 15 11 0 14 12
+
+# mix | Mixed review | The whole lesson: questions, answers and contrasts with this lesson's words
+
+R: Кто тут солдат?
+r: Кто [тут|здесь] солдат
+E: Who here is a soldier?
+e: Who here is a soldier
+e: Who is a soldier [here|over here]
+D: 1
+W: 9 20 16
+
+R: Ирина, ты курсантка?
+r: Ирина [ты|вы] курсантка
+E: Irina, are you a cadet?
+e: Irina are you a [cadet|student]
+D: 1
+W: 11
+
+R: Мы тут, а они дома.
+r: Мы [тут|здесь] а они дома
+E: We are here, and they are at home.
+e: We are [here|over here] [and|but|while|whereas] they are [at home|home]
+D: 1
+W: 20 0 3
+
+R: Это плюс или минус?
+E: Is this a plus or a minus?
+e: Is [this|that|it] [a plus|a plus sign] or [a minus|a minus sign]
+e: Is [this|that|it] plus or minus
+D: 1
+W: 23
+
+R: Это экран, а окно там.
+E: This is a screen, and the window is over there.
+e: [This|That|It] is [a|the] screen and the window is [there|over there]
+D: 2
+W: 23 22 0 13 19
+
+R: Танкист тут, а солдат и матрос там.
+r: Танкист [тут|здесь] а солдат и матрос там
+E: The tanker is here, and the soldier and the seaman are over there.
+e: The [tanker|tankman|tank crewman] is [here|over here] [and|but|while|whereas] the soldier and [the|] [seaman|sailor] are [there|over there]
+D: 2
+W: 20 0 16 5 12 19

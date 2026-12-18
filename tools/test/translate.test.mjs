@@ -2,7 +2,7 @@
 //   node tools/test/translate.test.mjs
 import './shim.mjs';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
-import { compile, accepts, norm } from '../../js/trmatch.js';
+import { compile, accepts, norm, check } from '../../js/trmatch.js';
 
 let fails = 0, n = 0;
 const ok = (c, what) => { n++; if (!c) { fails++; if (fails <= 40) console.log('FAIL ' + what); } };
@@ -127,6 +127,32 @@ let withW = 0;
 for (const l of lessons) for (const it of FILES[l].items) { if (!it[8].length) continue; withW++; const cs = T.wordCards(+l, it[8]); ok(cs.length === it[8].length && cs.every(c => c && CARDS[c.id] === c && c.t === 'v'), `t${l}.json ${it[0]}: every W: word has a card (${cs.length} of ${it[8].length})`); }
 ok(withW > 0, 'some sentences name their lesson words');
 { const diff = T.diffH('en', 'I has a red book', 'I have a red book.'); ok(/<i class="trx">has<\/i>/.test(diff[0]) && /<i class="trm">have<\/i>/.test(diff[1]) && !/trx">red/.test(diff[0]), 'the word that differs is marked on both sides'); }
+
+// a sentence due both ways comes back one way in a round, in a round of due ones and in an ordinary one
+{ tr.trReset(); const id = FILES[L1].items[0][0], due = T.store().due; due[L1 + 'r:' + id] = [T.dn(), 0]; due[L1 + 'e:' + id] = [T.dn() - 1, 0];
+  eq(T.plan({ due: true }).filter(x => x.id === id).length, 1, 'a sentence due both ways is asked one way in a round of due ones');
+  Object.assign(S, { trScope: 'pick', trL: [L1], trSec: [], trD: [1, 2, 3], trN: 10, trDir: 'mix' }); T.fixSet();
+  for (let i = 0; i < 20; i++) { const n = T.plan({}).filter(x => x.n === L1 && x.id === id).length; if (n !== 1) { ok(false, `a sentence due both ways is asked ${n} times in an ordinary round`); break; } }
+  tr.trReset(); }
+
+// the range is named by its ends when it leaves out no lesson with sentences (review lessons have none)
+{ const all = lessons.map(Number).sort((a, b) => a - b), les = all.filter(n => n < 101), cur = S.cur;
+  Object.assign(S, { trScope: 'upto', cur: les[les.length - 1] }); T.fixSet();
+  ok(les.length < 3 || T.scopeText() === `Lessons ${les[0]}–${les[les.length - 1]}`, 'everything up to the last lesson is named as a range: ' + T.scopeText());
+  if (les.length >= 4) { Object.assign(S, { trScope: 'pick', trL: [les[0], les[1], les[3]] }); T.fixSet(); eq(T.scopeText(), `Lessons ${les[0]}, ${les[1]}, ${les[3]}`, 'a pick that leaves out a lesson with sentences is listed'); }
+  S.cur = cur; }
+
+// a pasted paragraph is turned down at once, and the shortcut changes nothing that the matcher accepts
+{ const sides = []; for (const l of lessons) for (const it of FILES[l].items) for (const dir of ['r', 'e']) sides.push({ n: +l, id: it[0], dir, it, cp: null });
+  const big = sides.map(x => [x, T.sideOf(x).n]).sort((a, b) => b[1] - a[1])[0][0], lang = big.dir === 'r' ? 'en' : 'ru', canon = norm(lang, big.dir === 'r' ? big.it[3] : big.it[2]);
+  const para = Array.from({ length: 300 }, (_, i) => canon[i % canon.length] + (i % 3 ? '' : 'q')).join(' '); S.typo = 'all';
+  const t0 = performance.now(), r = T.judge(big, para), ms = performance.now() - t0; ok(!r.ok && typeof r.best === 'string' && r.best && ms < 3000, `a 300-word answer is turned down in ${ms.toFixed(0)} ms`);
+  let same = 0, tried = 0;
+  for (const x of sides.filter((_, i) => i % 37 === 0)) {
+    const lg = x.dir === 'r' ? 'en' : 'ru', w = norm(lg, x.dir === 'r' ? x.it[3] : x.it[2]), slip = w.map(t => t.length >= 6 && !/\d/.test(t) ? t.slice(0, 2) + (t[2] === 'q' ? 'z' : 'q') + t.slice(3) : t);
+    for (const a of [w, slip, [...w, 'extra'], [...slip, 'and', 'more', 'and', 'more'], [...w, ...w.slice(0, 2)]]) { const s = a.join(' '); tried++; if (T.judge(x, s).ok === check(T.sideOf(x), s, { typo: true }).ok) same++; else ok(false, `judge and the matcher disagree on «${s}»`); }
+  }
+  ok(same === tried && tried > 50, `judge agrees with the matcher on ${same} of ${tried} answers`); S.typo = 'en'; }
 
 console.log(fails ? `${fails} of ${n} checks failed` : `all ${n} checks passed: ${total} sentences in ${lessons.length} lessons, ${patterns} patterns`);
 process.exit(fails ? 1 : 0);

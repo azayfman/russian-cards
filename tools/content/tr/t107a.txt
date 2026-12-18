@@ -1,0 +1,428 @@
+// Thematic Unit 7 (Armed Forces, Security Services, Cybercrime), grammar: what case the lesson's verbs and nouns take,
+// verbs with the dative, aspect, the forms of the lesson's verbs, short adjectives, participles, adjective agreement,
+// the genitive plural
+
+# gov107 | Наблюдать за кем, проникнуть во что, годен к чему | Наблюдать за and слежка за + instrumental, проникнуть and внедриться в + accusative, уклонение от + genitive, подозрение в + prepositional, годен к + dative
+
+R: Сержант наблюдает за новобранцами.
+E: The sergeant is watching the recruits.
+e: The sergeant [is watching|watches|is keeping an eye on|keeps an eye on|is observing|observes|is keeping watch on|keeps watch on|is keeping watch over|keeps watch over] the [recruits|new recruits]
+D: 1
+W: 9 12
+
+R: Как шпион проник в казарму?
+r: [Как|Каким образом] шпион проник в казарму
+E: How did the spy get into the barracks?
+e: How did [the|a] spy [get into|get inside|penetrate|infiltrate|sneak into|make it into|manage to get into] the barracks
+D: 1
+W: 26 39
+
+R: Слежка за послом продолжалась месяц.
+r: [Слежка за послом продолжалась|Наблюдение за послом продолжалось] [месяц|один месяц]
+r: [Слежка за послом шла|Наблюдение за послом шло] месяц
+E: The surveillance of the ambassador lasted a month.
+e: [The|] surveillance [of|on] the ambassador [lasted|went on|lasted for|went on for|continued for|was carried out for|was conducted for] [a|one] month
+e: The ambassador was [under surveillance|kept under surveillance|watched] for [a|one] month
+D: 2
+W: 28 10
+
+R: Инженера арестовали по подозрению в шпионаже.
+r: [Инженера арестовали|Инженер был арестован|Инженер арестован] по подозрению в шпионаже
+E: The engineer was arrested on suspicion of espionage.
+e: [The|An] engineer [was arrested|has been arrested] on suspicion of [espionage|spying]
+e: They arrested [the|an] engineer on suspicion of [espionage|spying]
+D: 2
+W: 40
+
+R: Шпиону не удалось внедриться в наше ведомство.
+r: [Шпиону не удалось|Шпион не смог] внедриться в наше ведомство
+E: The spy didn't manage to infiltrate our agency.
+e: [The|A] spy [did not manage to|was not able to|could not|failed to|was unable to] [infiltrate|penetrate|get into] our [agency|department]
+e: [The|A] spy did not succeed in [infiltrating|penetrating|getting into] our [agency|department]
+D: 2
+W: 39 4 0
+
+R: Перед призывом в армию Олег закончил институт.
+r: {[перед призывом|до призыва] в армию ; Олег [закончил|окончил] институт}
+E: Before he was drafted into the army, Oleg graduated from college.
+e: {before [he was drafted|being drafted|he got drafted|he was conscripted|being conscripted|his conscription] [into the army|] ; Oleg [graduated from college|graduated from the institute|finished college|completed college]}
+D: 2
+W: 24
+
+R: За уклонение от службы можно попасть в тюрьму.
+r: {за уклонение от [военной|] службы ; можно попасть в тюрьму}
+E: You can go to prison for dodging military service.
+e: You can [go|be sent|get sent] to [prison|jail] for [evading|dodging|avoiding] [military|] service
+e: You can end up in [prison|jail] for [evading|dodging|avoiding] [military|] service
+e: You can [go|be sent] to [prison|jail] for draft [evasion|dodging]
+e: [Evading|Dodging|Avoiding] [military|] service can [land|put] you in [prison|jail]
+D: 2
+W: 34
+
+R: Врач сказал, что Антон годен к срочной службе.
+r: [Врач|Доктор] сказал что Антон годен к срочной службе
+E: The doctor said that Anton was fit for mandatory military service.
+e: [The|A] doctor said [that|] Anton [was|is] fit for [mandatory|compulsory|conscript] [military|] service
+D: 3
+W: 6 29
+
+# dat107 | Verbs that take the dative | Подчиняться, приказать, объяснить and позволять take the person or the order in the dative
+
+R: Объясни мне суть приказа.
+r: [Объясни|Объясните] мне суть приказа
+E: Explain the gist of the order to me.
+e: Explain [the gist|the essence|the substance|the point] of the order to me
+e: Explain to me [the gist|the essence|the substance|the point] of the order
+e: Explain to me what the order is [really|] about
+D: 1
+W: 31
+
+R: Новобранцу объяснили его обязанности.
+r: [Новобранцу объяснили|Объяснили новобранцу] [его|] обязанности
+r: Они объяснили новобранцу [его|] обязанности
+E: They explained his duties to the recruit.
+e: They explained [his|the] [duties|responsibilities|obligations] to the [recruit|new recruit]
+e: They explained to the [recruit|new recruit] [his|the] [duties|responsibilities|obligations]
+e: They explained to the [recruit|new recruit] what his [duties|responsibilities|obligations] were
+e: The recruit's [duties|responsibilities|obligations] were explained to him
+e: [His|The] [duties|responsibilities|obligations] were explained to the [recruit|new recruit]
+e: The [recruit|new recruit] had his [duties|responsibilities|obligations] explained to him
+D: 2
+W: 12 13
+
+R: Почему ты не подчинился приказу командира?
+r: Почему [ты не подчинился|ты не подчинилась|вы не подчинились] приказу командира
+E: Why didn't you obey the commander's order?
+e: Why did you not [obey|follow|comply with] [the|your] commander's order
+e: Why did you not [obey|follow|comply with] the order of [the|your] commander
+D: 2
+W: 21
+
+R: Его убеждения не позволяют ему служить в армии.
+r: [Его убеждения|Убеждения] не позволяют ему служить в армии
+E: His convictions don't allow him to serve in the army.
+e: His [convictions|beliefs|principles] [do not allow|will not allow|do not permit] him to serve in [the army|the military]
+e: His [convictions|beliefs|principles] [do not let|will not let] him serve in [the army|the military]
+D: 2
+W: 33
+
+R: Генерал приказал разведчикам проникнуть в город.
+r: Генерал приказал чтобы разведчики проникли в город
+E: The general ordered the scouts to get into the city.
+e: The general ordered [the|] [scouts|intelligence officers|recon troops|reconnaissance troops] to [get into|penetrate|infiltrate|sneak into|make their way into|slip into] the [city|town]
+D: 2
+W: 26
+
+R: Рядовой подчиняется сержанту, а сержант — лейтенанту.
+r: Рядовой подчиняется сержанту а сержант [подчиняется|] лейтенанту
+E: A private reports to a sergeant, and a sergeant reports to a lieutenant.
+e: [A|The] private [reports to|answers to|obeys|is subordinate to] [a|the] sergeant [and|while] [a|the] sergeant [reports to|answers to|obeys|is subordinate to] [a|the] lieutenant
+e: [A|The] private [reports to|answers to|is subordinate to] [a|the] sergeant and [a|the] sergeant to [a|the] lieutenant
+D: 2
+W: 21
+
+# asp107 | Hacked once, or kept hacking | Perfective (взломал, завербовал) for one act with a result; imperfective (подслушивал, взламывали, отражали, никогда не разглашал) for a process, an attempt or "never"
+
+R: Кто взломал этот шифр?
+E: Who broke this code?
+e: Who [broke|cracked|has broken|has cracked] [this|that] [code|cipher]
+D: 1
+W: 2 38
+
+R: Ты подслушивал наш разговор?
+r: [Ты подслушивал|Ты подслушивала|Вы подслушивали] наш разговор
+E: Were you eavesdropping on our conversation?
+e: [Were you eavesdropping on|Were you listening in on|Did you eavesdrop on|Did you listen in on|Have you been eavesdropping on|Have you been listening in on] our conversation
+D: 1
+W: 20
+
+R: Он никогда не разглашал государственную тайну.
+r: Он никогда не разглашал [государственную тайну|гостайну|государственной тайны|гостайны]
+E: He has never disclosed a state secret.
+e: He has never [disclosed|revealed|leaked|divulged|given away] [a state secret|state secrets|any state secrets]
+e: He never [disclosed|revealed|leaked|divulged|gave away] [a state secret|state secrets|any state secrets]
+D: 2
+W: 27 5
+
+R: Иностранная разведка завербовала его ещё в институте.
+r: {[иностранная разведка завербовала его|его завербовала иностранная разведка] ; ещё в институте}
+r: {[иностранная разведка завербовала его|его завербовала иностранная разведка] ; когда он ещё учился в институте}
+E: Foreign intelligence recruited him when he was still in college.
+e: {[foreign intelligence|a foreign intelligence service|a foreign intelligence agency] recruited him ; [when|while] he was still [in college|at college|at the institute]}
+e: {[foreign intelligence|a foreign intelligence service|a foreign intelligence agency] recruited him ; back in college}
+e: {he was recruited by [foreign intelligence|a foreign intelligence service|a foreign intelligence agency] ; [when|while] he was still [in college|at college|at the institute]}
+e: {he was recruited by [foreign intelligence|a foreign intelligence service|a foreign intelligence agency] ; back in college}
+D: 2
+W: 1
+
+R: Наши инженеры неделю взламывали шифр противника и наконец взломали его.
+r: Наши инженеры неделю взламывали шифр [противника|врага] и наконец взломали [его|]
+r: {неделю ; наши инженеры взламывали шифр [противника|врага]} и наконец взломали [его|]
+E: Our engineers worked on the enemy's code for a week and finally cracked it.
+e: {for a week ; our engineers [worked on|were working on|tried to crack|were trying to crack|tried to break|were trying to break] [the enemy's|the enemy] [code|cipher]} and [they|] [finally|eventually] [cracked|broke] it
+e: Our engineers spent a week [working on|trying to crack|trying to break] [the enemy's|the enemy] [code|cipher] and [they|] [finally|eventually] [cracked|broke] it
+D: 3
+W: 2 38
+
+R: Целый месяц мы отражали нападения, а потом перешли в наступление.
+r: {целый месяц ; мы отражали нападения} [а|и] потом [мы|] перешли в наступление
+r: Мы целый месяц отражали нападения [а|и] потом [мы|] перешли в наступление
+E: For a whole month we fought off attacks, and then we went on the offensive.
+e: {for [a whole|a full|an entire] month ; we [fought off|were fighting off|repelled|were repelling|beat off|were beating off|held off|were holding off] [the|] attacks} [and then|then|and after that] [we|] [went on the offensive|went over to the offensive|launched an offensive]
+e: We spent [a whole|a full|an entire] month [fighting off|repelling|beating off|holding off] [the|] attacks [and then|then|and after that] [we|] [went on the offensive|went over to the offensive|launched an offensive]
+D: 3
+W: 15
+
+# conj107 | Вербую, взломаю, отражу, проникну, подчинюсь | Present and perfective future forms: наблюдаешь, вербуете, подчинюсь, внедрится, взломаешь, разгласишь
+
+R: Ты наблюдаешь за мной?
+r: [Ты наблюдаешь|Вы наблюдаете] за мной
+E: Are you watching me?
+e: [Are you watching|Are you spying on|Are you keeping an eye on|Are you keeping watch on] me
+D: 1
+W: 9
+
+R: Кого вы вербуете?
+r: [Кого вы вербуете|Кого ты вербуешь]
+E: Who are you recruiting?
+e: [Who|Whom] [are you recruiting|do you recruit]
+D: 1
+W: 1
+
+R: Я никогда не подчинюсь врагу.
+r: Я никогда не подчинюсь [врагу|противнику]
+E: I'll never submit to the enemy.
+e: I [will never|am never going to] [submit to|obey|give in to|bow to|yield to] [the|an] enemy
+D: 1
+W: 21
+
+R: Наш человек внедрится в их ведомство через год.
+r: {через год ; наш человек внедрится в их ведомство}
+E: Our man will infiltrate their agency in a year.
+e: {[in a year|in one year|a year from now] ; our [man|guy] [will infiltrate|is going to infiltrate|will penetrate|is going to penetrate|will get into|is going to get into] their [agency|department]}
+D: 2
+W: 4 0
+
+R: Думаешь, ты взломаешь мой шифр?
+r: [Ты думаешь|Думаешь] [что|] [ты|] взломаешь мой шифр
+r: [Вы думаете|Думаете] [что|] [вы|] взломаете мой шифр
+E: Do you think you'll crack my code?
+e: [Do you think|You think] [that|] you [will|can|are going to] [crack|break] my [code|cipher]
+D: 2
+W: 2 38
+
+R: Если ты разгласишь гостайну, тебя посадят в тюрьму.
+r: {если ты разгласишь [государственную тайну|гостайну] ; [тебя посадят|ты попадёшь] в тюрьму}
+r: {если вы разгласите [государственную тайну|гостайну] ; [вас посадят|вы попадёте] в тюрьму}
+r: Если ты разгласишь [государственную тайну|гостайну] то [тебя посадят|ты попадёшь] в тюрьму
+r: Если вы разгласите [государственную тайну|гостайну] то [вас посадят|вы попадёте] в тюрьму
+E: If you disclose a state secret, you'll go to prison.
+e: {if you [disclose|reveal|leak|divulge] a state secret ; you [will|are going to] [go|be sent|get sent] to [prison|jail]}
+e: {if you [disclose|reveal|leak|divulge] a state secret ; you [will|are going to] [be put|end up|be locked up] in [prison|jail]}
+e: {if you [disclose|reveal|leak|divulge] a state secret ; they [will|are going to] [put you in|send you to|lock you up in|throw you in] [prison|jail]}
+D: 3
+W: 27 5
+
+# short107 | Годен, должен, обязан, готов | Short adjectives are predicates and agree with the subject: годны, предан, готов, должны были, прав
+
+R: Оба брата годны к службе.
+r: Оба брата годны к [военной|] службе
+E: Both brothers are fit for service.
+e: Both [brothers|of the brothers|the brothers|my brothers|of my brothers] are fit for [military|] service
+D: 1
+W: 6
+
+R: Он был предан своему командиру.
+r: Он был предан [своему|] командиру
+E: He was loyal to his commander.
+e: He was [loyal|devoted|faithful|dedicated] to his commander
+D: 1
+W: 22
+
+R: Ты готов выполнить свой долг?
+r: [Ты готов|Ты готова|Вы готовы] выполнить свой долг
+E: Are you ready to do your duty?
+e: Are you [ready|prepared] to [do|fulfill|perform|carry out] your duty
+D: 1
+W: 7
+
+R: По уставу солдат должен всегда носить форму.
+r: По уставу солдат [должен всегда|всегда должен] носить форму
+r: Солдат по уставу [должен всегда|всегда должен] носить форму
+E: According to regulations, a soldier must always wear his uniform.
+e: [According to [the|] regulations|By regulation|Under [the|] regulations] [a|the] soldier [must always|always has to|has to always] wear [his|a|the] uniform
+e: [A|The] soldier [must always|always has to|has to always] wear [his|a|the] uniform according to [the|] regulations
+e: [The|] regulations say [that|] [a|the] soldier [must always|always has to|has to always] wear [his|a|the] uniform
+D: 2
+W: 36
+
+R: Мы должны были наблюдать за посольством всю ночь.
+r: Мы должны были [всю ночь наблюдать за посольством|наблюдать за посольством всю ночь]
+r: Всю ночь мы должны были наблюдать за посольством
+r: [Нам надо было|Нам нужно было] [всю ночь наблюдать за посольством|наблюдать за посольством всю ночь]
+E: We had to watch the embassy all night.
+e: {all night ; we [had to|were supposed to] [watch|keep an eye on|keep watch on|keep watch over|observe] the embassy}
+e: We [had to|were supposed to] [watch|keep an eye on|keep watch on|keep watch over|observe] the embassy [all night long|the whole night|throughout the night]
+D: 2
+W: 9
+
+R: Сержант был прав: этот новобранец оказался шпионом.
+r: Сержант был прав [этот|тот] новобранец оказался шпионом
+E: The sergeant was right: that recruit turned out to be a spy.
+e: The sergeant was right [this|that] [recruit|new recruit] [turned out to be|proved to be|was actually|was in fact] a spy
+D: 3
+W: 12 39
+
+# part107 | Hacked, intercepted, recruited | Short passive participles as the predicate (взломана, отменена, завербован, поставлен) and long participles after a noun (проникший, наблюдающие)
+
+R: Наша сеть взломана!
+r: [Наша сеть взломана|Наша сеть была взломана|Нашу сеть взломали]
+E: Our network has been hacked!
+e: Our network [has been hacked|was hacked|is hacked|got hacked|has been broken into|was broken into]
+D: 1
+W: 2
+
+R: Его отсрочка отменена.
+r: [Его отсрочка отменена|Его отсрочка была отменена|Его отсрочку отменили|Ему отменили отсрочку]
+E: His deferment has been canceled.
+e: His [deferment|deferral|draft deferment] [has been|was] [canceled|revoked]
+D: 1
+W: 16
+
+R: Кем был завербован этот офицер?
+r: [Кем был завербован этот офицер|Кто завербовал этого офицера]
+E: Who was this officer recruited by?
+e: [Who|Whom] was [this|that] officer recruited by
+e: By whom was [this|that] officer recruited
+e: Who recruited [this|that] officer
+D: 2
+W: 1
+
+R: Призывник поставлен на учёт в военкомате.
+r: [Призывник поставлен|Призывник был поставлен|Призывника поставили] на учёт в военкомате
+E: The draftee has been registered with the conscription office.
+e: [The|A] [draftee|conscript] [has been|was] registered [with|at] the [conscription office|draft office|military enlistment office|enlistment office|military commissariat]
+D: 2
+W: 25 11 3
+
+R: Шпион, проникший в штаб, был арестован через час.
+r: [Шпион проникший в штаб был арестован|Шпиона проникшего в штаб арестовали|Шпион который проник в штаб был арестован|Шпиона который проник в штаб арестовали] через час
+E: The spy who had gotten into headquarters was arrested an hour later.
+e: The spy [who|that] [had gotten into|got into|had got into|had penetrated|penetrated|had infiltrated|infiltrated|had sneaked into|sneaked into|had snuck into|snuck into] [the|] headquarters was arrested [an hour later|one hour later|after an hour]
+D: 3
+W: 39 26
+
+R: Сотрудники, наблюдающие за посольством, работают круглые сутки.
+r: [Сотрудники наблюдающие за посольством|Сотрудники которые наблюдают за посольством] работают [круглые сутки|круглосуточно]
+E: The officers watching the embassy work around the clock.
+e: The [officers|agents|operatives|employees|staff members] [watching|who are watching|who watch|keeping watch on|who keep watch on|keeping an eye on|who keep an eye on] the embassy work [around the clock|round the clock|twenty-four hours a day|day and night]
+D: 3
+W: 9
+
+# adj107 | Ложный, цифровой, преданный | The adjective takes the gender, number and case of its noun: ложным новостям, ложная тревога, преданными солдатами, срочной службы, годными
+
+R: Не верь ложным новостям!
+r: [Не верь|Не верьте] ложным новостям
+E: Don't believe fake news!
+e: [Do not believe|Do not trust] [fake|false] news
+D: 1
+W: 8
+
+R: По сути, это была ложная тревога.
+r: [По сути это была ложная тревога|Это была по сути ложная тревога]
+E: Essentially, it was a false alarm.
+e: [Essentially|Basically|In essence] it was a false alarm
+e: It was [essentially|basically|in essence] a false alarm
+D: 1
+W: 32 8
+
+R: Ты знаешь, что такое цифровая слежка?
+r: [Ты знаешь|Вы знаете] что такое [цифровая слежка|цифровое наблюдение]
+E: Do you know what digital surveillance is?
+D: 2
+W: 37 28
+
+R: Командир гордится своими преданными солдатами.
+r: Командир гордится [своими|] преданными солдатами
+E: The commander is proud of his loyal soldiers.
+e: [The|A] commander is proud of his [loyal|devoted|dedicated|faithful] soldiers
+D: 2
+W: 22
+
+R: После срочной службы брат остался в армии.
+r: {после срочной службы ; [мой|] брат остался в армии}
+r: [Мой|] брат после срочной службы остался в армии
+E: After his mandatory service, my brother stayed in the army.
+e: {after [his|] [mandatory|compulsory|conscript] [military|] service ; my brother [stayed|stayed on|remained] in the army}
+D: 2
+W: 29
+
+R: Из ста призывников только сорок оказались годными к службе.
+r: Из [ста|100] призывников только [сорок|40] [оказались|оказалось] годными к [военной|] службе
+r: Только [сорок|40] из [ста|100] призывников [оказались|оказалось] годными к [военной|] службе
+r: Только [сорок|40] призывников из [ста|100] [оказались|оказалось] годными к [военной|] службе
+E: Out of a hundred draftees only forty turned out to be fit for service.
+e: [Out of|Of] [a hundred|one hundred] [draftees|conscripts] only forty [turned out to be|proved to be|were found to be|were found] fit for [military|] service
+e: Only forty [out of|of] [a hundred|one hundred] [draftees|conscripts] [turned out to be|proved to be|were found to be|were found] fit for [military|] service
+D: 3
+W: 25 6
+
+# gp107 | Many recruits, many duties: genitive plural | After сколько, много, меньше, несколько and numbers: уклонистов, преимуществ, звёзд, призывников, обязанностей, подвигов, новобранцев
+
+R: Военкомат ищет двенадцать уклонистов.
+r: Военкомат ищет [двенадцать|12] уклонистов
+E: The conscription office is looking for twelve draft dodgers.
+e: The [conscription office|draft office|military enlistment office|enlistment office|military commissariat] is [looking for|searching for|hunting for|trying to find] twelve draft [dodgers|evaders]
+D: 1
+W: 3 35
+
+R: У цифровых шифров много преимуществ.
+r: У цифровых шифров [есть|] много преимуществ
+E: Digital ciphers have many advantages.
+e: Digital [ciphers|codes] have [many|a lot of|lots of] [advantages|benefits]
+e: There are [many|a lot of|lots of] [advantages|benefits] to digital [ciphers|codes]
+D: 1
+W: 37 38 23
+
+R: Сколько звёзд на погонах у полковника?
+r: Сколько звёзд [на погонах у полковника|у полковника на погонах]
+r: Сколько у полковника звёзд на погонах
+E: How many stars does a colonel have on his shoulder boards?
+e: How many stars does [a|the] colonel have on his [shoulder boards|shoulder straps|epaulets]
+e: How many stars are [there|] on [a|the] colonel's [shoulder boards|shoulder straps|epaulets]
+D: 2
+W: 18
+
+R: Сколько призывников пришло сегодня в военкомат?
+r: Сколько призывников [пришло|пришли] [сегодня в военкомат|в военкомат сегодня]
+r: Сколько [призывников сегодня|сегодня призывников] [пришло|пришли] в военкомат
+E: How many draftees came to the conscription office today?
+e: How many [draftees|conscripts] [came|came in|reported] to the [conscription office|draft office|military enlistment office|enlistment office|military commissariat] today
+e: How many [draftees|conscripts] showed up [at|to] the [conscription office|draft office|military enlistment office|enlistment office|military commissariat] today
+D: 2
+W: 25 3
+
+R: У срочника меньше обязанностей, чем у сержанта.
+r: У срочника [меньше обязанностей|обязанностей меньше] чем у сержанта
+E: A conscript has fewer duties than a sergeant.
+e: [A|The] [conscript|conscript soldier|drafted soldier] has fewer [duties|responsibilities|obligations] than [a|the] sergeant
+D: 2
+W: 30 13
+
+R: Во время войны мой дедушка совершил несколько подвигов.
+r: {во время войны ; [мой|] дедушка совершил несколько подвигов}
+E: During the war my grandfather performed several heroic deeds.
+e: {during the war ; my [grandfather|grandpa] [performed|accomplished|did] [several|a few|a number of] [heroic deeds|feats|acts of bravery|brave deeds|feats of bravery|acts of heroism]}
+D: 2
+W: 19
+
+R: Отбор прошли только восемь новобранцев из тридцати.
+r: [Отбор прошли|Отбор прошло] только [восемь|8] новобранцев из [тридцати|30]
+r: Только [восемь|8] новобранцев из [тридцати|30] [прошли|прошло] отбор
+r: Из [тридцати|30] новобранцев [только [восемь|8] прошли отбор|отбор прошли только [восемь|8]]
+E: Only eight recruits out of thirty made it through selection.
+e: Only eight [recruits|new recruits] [out of|of] thirty [passed|made it through|got through] [the|] selection
+e: Only eight [out of|of] [the|] thirty [recruits|new recruits] [passed|made it through|got through] [the|] selection
+e: Out of thirty [recruits|new recruits] only eight [passed|made it through|got through] [the|] selection
+D: 3
+W: 14 12

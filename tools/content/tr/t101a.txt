@@ -1,0 +1,390 @@
+// Thematic Unit 1, grammar: government of the unit's verbs and prepositions, aspect, conjugation, participles, который, adjectives, genitive plural, verbal adverbs
+
+# gov101 | Обладать чем, сталкиваться с чем, среди кого | Verbs and prepositions with their cases: обладать + instrumental, сталкиваться с + instrumental, привлекать к + dative, предоставлять + dative, среди and со стороны + genitive
+
+R: Кто предоставит этим людям жильё?
+r: Кто [предоставит|даст] [этим людям жильё|жильё этим людям]
+E: Who will provide these people with housing?
+e: Who [will|is going to] [provide these people with housing|provide housing [for|to] these people|give these people housing|give housing to these people|provide these people with a place to live|give these people a place to live]
+D: 1
+W: 41
+
+R: Я никогда не сталкивался с такой нищетой.
+r: Я никогда не [сталкивался|сталкивалась] с такой [нищетой|бедностью]
+E: I have never encountered such poverty.
+e: I have never [encountered|come across|run into|faced|seen|been faced with] [such poverty|poverty like this|this kind of poverty|such misery]
+e: I never [encountered|came across|ran into|faced|saw] [such poverty|poverty like this|this kind of poverty|such misery]
+D: 2
+W: 59 29
+
+R: Эти семьи не получают помощи со стороны государства.
+r: {[со стороны государства|от государства] ; эти семьи не получают [никакой|] помощи}
+r: Эти семьи [со стороны государства|от государства] не получают [никакой|] помощи
+E: These families get no help from the state.
+e: {these families [get|receive] no help [at all|] ; from the [state|government]}
+e: {these families [do not get|do not receive] any help [at all|] ; from the [state|government]}
+D: 2
+W: 60
+
+R: Среди наших соотечественников за рубежом много врачей.
+r: {среди наших соотечественников [за рубежом|за границей] ; много врачей}
+r: Среди наших соотечественников [за рубежом|за границей] есть много врачей
+E: There are many doctors among our compatriots abroad.
+e: There are [many|a lot of|lots of] doctors among our [compatriots|fellow citizens|countrymen|fellow countrymen] [abroad|living abroad|who live abroad]
+e: Among our [compatriots|fellow citizens|countrymen|fellow countrymen] [abroad|living abroad|who live abroad] there are [many|a lot of|lots of] doctors
+e: Many of our [compatriots|fellow citizens|countrymen|fellow countrymen] [abroad|living abroad|who live abroad] are doctors
+D: 2
+W: 57 56
+
+R: Командир привлёк курсантов к работе в детском доме.
+r: Командир привлёк {курсантов ; к работе в [детском доме|приюте|сиротском учреждении]}
+E: The commander got the cadets involved in work at the orphanage.
+e: [The|A] commander got [the|] cadets involved in [the|] work at [the orphanage|an orphanage|the children's home|a children's home]
+e: [The|A] commander involved [the|] cadets in [the|] work at [the orphanage|an orphanage|the children's home|a children's home]
+e: [The|A] commander brought [the cadets in|in the cadets|in cadets] to work at [the orphanage|an orphanage|the children's home|a children's home]
+D: 2
+W: 43 14
+
+R: Опекун обладает теми же правами, что и родители.
+r: Опекун обладает теми же правами что и родители
+r: У опекуна [есть|] те же права что и у родителей
+E: A guardian has the same rights as the parents.
+e: [A|The] guardian [has|possesses|enjoys] the same rights as [the parents|parents|the parents do|parents do|a parent|a parent does]
+D: 2
+W: 36 32 40
+
+# asp101 | Arose once, or kept arising | Perfective for one finished event (возникло, удочерили, выросли), imperfective for a process, a habit or a "don't"
+
+R: Не покидайте город до утра.
+r: [Не покидайте|Не покидай] город до утра
+r: До утра [не покидайте|не покидай] город
+r: [Не уезжайте|Не уезжай] из города до утра
+r: До утра [не уезжайте|не уезжай] из города
+E: Don't leave the city until morning.
+e: Do not leave [the city|the town|town] [until|till|before] [morning|the morning]
+D: 1
+W: 39
+
+R: В прошлом году мы удочерили девочку из приюта.
+r: {в прошлом году ; мы удочерили девочку из [приюта|детского дома|сиротского учреждения]}
+r: Мы в прошлом году удочерили девочку из [приюта|детского дома|сиротского учреждения]
+E: Last year we adopted a girl from an orphanage.
+e: {last year ; we adopted a girl from [an orphanage|the orphanage|a shelter|the shelter|a children's home|the children's home]}
+D: 2
+W: 64 46
+
+R: У курсантов сразу возникло много вопросов.
+r: {у курсантов ; сразу возникло много вопросов}
+r: Сразу у курсантов возникло много вопросов
+E: The cadets immediately had a lot of questions.
+e: {[immediately|at once|right away] ; the cadets had [a lot of|many|lots of] questions}
+e: The cadets [immediately|at once] had [a lot of|many|lots of] questions
+e: [A lot of|Many|Lots of] questions [immediately arose|arose immediately|arose at once|arose right away|immediately came up|came up immediately|came up right away|came up at once] among the cadets
+D: 2
+W: 6
+
+R: Каждую осень молодые люди покидали деревню.
+r: {каждую осень ; [молодые люди покидали|молодёжь покидала] [деревню|село]}
+r: [Молодые люди каждую осень покидали|Молодёжь каждую осень покидала] [деревню|село]
+E: Every fall, young people left the village.
+e: {every [fall|autumn] ; [the|] young people [left|would leave|used to leave] [the|their] village}
+e: {every [fall|autumn] ; [the|] young people [left|would leave|used to leave] the countryside}
+D: 2
+W: 39
+
+R: Когда сыновья выросли, они удочерили девочку.
+r: Когда [их|] сыновья [выросли|стали взрослыми] они удочерили девочку
+r: Они удочерили девочку когда [их|] сыновья [выросли|стали взрослыми]
+E: When their sons grew up, they adopted a girl.
+e: When their sons [grew up|had grown up|were grown|were grown up] they adopted a [girl|daughter]
+e: They adopted a [girl|daughter] when their sons [grew up|had grown up|were grown|were grown up]
+D: 2
+W: 64
+
+R: Бабушка воспитывала нас одна, пока мама работала в Москве.
+r: Бабушка [одна [воспитывала|растила] нас|[воспитывала|растила] нас одна|одна нас [воспитывала|растила]] пока [мама|мать] работала в Москве
+r: Пока [мама|мать] работала в Москве бабушка [одна [воспитывала|растила] нас|[воспитывала|растила] нас одна|одна нас [воспитывала|растила]]
+E: Grandma raised us by herself while Mom was working in Moscow.
+e: [Grandma|Grandmother|Our grandma|Our grandmother] [raised us|brought us up|was raising us|was bringing us up] [alone|by herself|on her own] while [Mom|Mother|our mom|our mother] [was working|worked] in Moscow
+e: While [Mom|Mother|our mom|our mother] [was working|worked] in Moscow [Grandma|Grandmother|our grandma|our grandmother] [raised us|brought us up|was raising us|was bringing us up] [alone|by herself|on her own]
+D: 3
+W: 9
+
+# conj101 | Возникает, покину, привлеку, столкнусь | The present and future forms of the lesson's verbs: возникают, усыновлю, обладаете, привлечёт, столкнутся, покинете, предоставят
+
+R: Новые вопросы возникают каждый день.
+r: {каждый день ; [возникают новые вопросы|новые вопросы возникают]}
+E: New questions come up every day.
+e: {every day ; new questions [come up|arise|crop up|emerge|appear]}
+D: 1
+W: 6
+
+R: Я усыновлю его, если суд разрешит.
+r: {я [усыновлю его|его усыновлю] ; если суд [это|] [разрешит|позволит]}
+E: I will adopt him if the court allows it.
+e: {I [will|am going to] adopt him ; if the court [allows it|permits it|lets me|gives permission|gives its permission|approves|approves it]}
+D: 2
+W: 65
+
+R: Вы обладаете правом на бесплатное жильё.
+r: [Вы обладаете|Ты обладаешь] правом на бесплатное жильё
+r: [Вы имеете|Ты имеешь] право на бесплатное жильё
+r: [У вас|У тебя] есть право на бесплатное жильё
+E: You have the right to free housing.
+e: You [have|possess] [the|a] right to free housing
+e: You are entitled to free housing
+D: 2
+W: 32 40
+
+R: Этот закон привлечёт в нашу область много молодых семей.
+r: Этот закон привлечёт {[в нашу область|в наш регион] ; много молодых семей}
+E: This law will attract many young families to our region.
+e: This law [will|is going to] [attract|bring|draw] [many|a lot of|lots of] young families [to|into] our [region|province|oblast|area]
+D: 2
+W: 43
+
+R: С чем столкнутся эти дети, когда покинут приют?
+r: С чем столкнутся эти дети когда [они|] покинут [приют|детский дом|сиротское учреждение]
+r: Когда эти дети покинут [приют|детский дом|сиротское учреждение] с чем они столкнутся
+E: What will these children face when they leave the orphanage?
+e: What will these [children|kids] [face|encounter|run into|come up against|be faced with|be up against] when they leave the [orphanage|shelter|children's home]
+e: What are these [children|kids] going to [face|encounter|run into|come up against|be faced with|be up against] when they leave the [orphanage|shelter|children's home]
+e: When these [children|kids] leave the [orphanage|shelter|children's home] what will they [face|encounter|run into|come up against|be faced with|be up against]
+D: 3
+W: 59 39 46
+
+R: Когда вы покинете интернат, вам предоставят жильё.
+r: Когда [вы покинете интернат вам [предоставят|дадут] жильё|ты покинешь интернат тебе [предоставят|дадут] жильё]
+r: Когда [вы покинете интернат вы получите жильё|ты покинешь интернат ты получишь жильё]
+r: [Вам [предоставят|дадут] жильё когда вы покинете интернат|Тебе [предоставят|дадут] жильё когда ты покинешь интернат]
+r: [Вы получите жильё когда [вы|] покинете интернат|Ты получишь жильё когда [ты|] покинешь интернат]
+E: When you leave the boarding school, you will be given housing.
+e: {when you leave [the boarding school|boarding school|the residential school|the care home|the children's home] ; you will [be given|get|receive|be provided with|be provided] housing}
+e: {when you leave [the boarding school|boarding school|the residential school|the care home|the children's home] ; they will [give you|provide you with] housing}
+D: 3
+W: 39 18 41
+
+# part101 | Participles in society news | A participle agrees with its noun like an adjective (выдворенный иностранец, детей, живущих...); a short passive participle agrees with the subject (предоставлена)
+
+R: Этой семье предоставлена новая квартира.
+r: Этой семье [предоставили|дали] новую квартиру
+E: This family has been given a new apartment.
+e: This family [has been|was] [given|provided with|granted|allocated] a new [apartment|flat]
+D: 1
+W: 41
+
+R: Число детей, живущих в детских домах, падает.
+r: [Число|Количество] детей [живущих|которые живут] в [детских домах|приютах|сиротских учреждениях] [падает|уменьшается|снижается|сокращается]
+E: The number of children living in orphanages is falling.
+e: The number of [children|kids] [living|who live|who are living|that live] in [orphanages|children's homes] is [falling|decreasing|declining|going down|dropping|shrinking]
+D: 2
+W: 14
+
+R: Семья, усыновившая мальчика из детского дома, получила квартиру.
+r: Семья [усыновившая|которая усыновила] мальчика из [детского дома|приюта|сиротского учреждения] получила квартиру
+E: The family that adopted a boy from an orphanage got an apartment.
+e: [A|The] family [that|which|who] [adopted|had adopted] a boy from [an orphanage|the orphanage|a children's home|the children's home] [got|received|was given] [an apartment|a flat]
+D: 2
+W: 65 14
+
+R: Выдворенный из страны иностранец не может вернуться пять лет.
+r: [Выдворенный из страны иностранец|Иностранец выдворенный из страны|Иностранец которого выдворили из страны] [не может вернуться [пять|5] лет|[пять|5] лет не может вернуться|не может вернуться в течение [пяти|5] лет]
+E: A foreigner expelled from the country cannot come back for five years.
+e: [A|The] foreigner [expelled|who has been expelled|who was expelled|who is expelled] from the country [cannot|may not|is not allowed to|is not permitted to] [come back|return] for five years
+D: 2
+W: 10
+
+R: Этого мальчика, покинутого матерью в роддоме, усыновила семья из Тулы.
+r: Этого мальчика [покинутого матерью|которого мать покинула|которого покинула мать] в роддоме усыновила семья из Тулы
+r: Семья из Тулы усыновила этого мальчика [покинутого матерью|которого мать покинула|которого покинула мать] в роддоме
+r: Этот мальчик [покинутый матерью|которого мать покинула|которого покинула мать] в роддоме [был усыновлён|усыновлён] семьёй из Тулы
+E: This boy, abandoned by his mother at the maternity hospital, was adopted by a family from Tula.
+e: This boy [abandoned|left|who was abandoned|who was left|who had been abandoned|who had been left] by his mother [at|in] the maternity [hospital|ward] was adopted by a family from Tula
+e: This boy [whom|who|that] his mother [abandoned|left] [at|in] the maternity [hospital|ward] was adopted by a family from Tula
+e: This boy whose mother [abandoned|left] him [at|in] the maternity [hospital|ward] was adopted by a family from Tula
+e: A family from Tula adopted this boy [who was|who had been|] [abandoned|left] by his mother [at|in] the maternity [hospital|ward]
+D: 3
+W: 39 49 65
+
+R: Врач ответил на все вопросы, возникшие у родителей.
+r: Врач ответил на все вопросы [возникшие у родителей|которые возникли у родителей|которые были у родителей]
+r: На все вопросы [возникшие у родителей|которые возникли у родителей|которые были у родителей] ответил врач
+E: The doctor answered all the questions the parents had.
+e: [The|A] doctor answered all [the|of the] questions [that|which|] the parents had
+e: [The|A] doctor answered all [the|of the] questions [that|which] [arose|came up] among the parents
+e: [The|A] doctor answered all [the|of the] parents' questions
+D: 3
+W: 6
+
+# kot101 | Который in the right case | Который takes gender and number from its noun and its case from its job in its own clause
+
+R: Это опекун, о котором я говорил.
+r: Это опекун о котором я [говорил|говорила|рассказывал|рассказывала]
+E: This is the guardian I was talking about.
+e: [This|That] is the guardian [I|that I|who I|whom I] [was talking|talked|spoke|was speaking] about
+e: [This|That] is the guardian about whom I [was talking|talked|spoke|was speaking]
+D: 1
+W: 36
+
+R: Пандус, который построили у входа, слишком узкий.
+r: Пандус [который построили|который сделали|который был построен|построенный] [у входа|около входа|возле входа|перед входом] слишком узкий
+E: The ramp they built at the entrance is too narrow.
+e: The ramp [they|that they|which they|that was|which was|] built [at|by|near] the entrance is too narrow
+D: 2
+W: 37
+
+R: Мы помогаем соотечественникам, которым пришлось покинуть Россию.
+r: Мы помогаем [нашим|своим|] соотечественникам [которым пришлось|которые были вынуждены] [покинуть Россию|уехать из России]
+E: We help our compatriots who had to leave Russia.
+e: We [help|are helping] [our|] [compatriots|fellow citizens|countrymen|fellow countrymen] who [had to|were forced to] leave Russia
+D: 2
+W: 56 39
+
+R: Колясочник, с которым я познакомился вчера, работает в нашем штабе.
+r: Колясочник [с которым я {вчера ; [познакомился|познакомилась|встретился|встретилась]}|которого я {вчера ; [встретил|встретила]}] работает в нашем штабе
+E: The wheelchair user I met yesterday works at our headquarters.
+e: The wheelchair user [I|that I|who I|whom I] met yesterday works [at|in] our [headquarters|HQ]
+D: 3
+W: 20
+
+R: Женщина, у которой я снимаю квартиру, воспитывает приёмного сына.
+r: Женщина у которой я [снимаю|арендую] квартиру воспитывает приёмного сына
+E: The woman I rent my apartment from is raising a foster son.
+e: The woman [I|that I|who I|whom I] rent [an apartment|a flat|the apartment|the flat|my apartment|my flat] from is [raising|bringing up] [a foster|an adopted|her foster|her adopted] son
+e: The woman from whom I rent [an apartment|a flat|the apartment|the flat|my apartment|my flat] is [raising|bringing up] [a foster|an adopted|her foster|her adopted] son
+D: 3
+W: 9 45
+
+# adj101 | Малоимущий, уязвимый, приёмный | The lesson's adjectives take the gender, number and case of their noun
+
+R: Он из неблагополучной семьи.
+r: Он [родом|] из неблагополучной семьи
+r: Он происходит из неблагополучной семьи
+E: He comes from a dysfunctional family.
+e: He [comes|is] from a [dysfunctional|troubled|disadvantaged|problem] family
+D: 1
+W: 27
+
+R: Сколько лет вашей приёмной дочери?
+r: Сколько лет [вашей|твоей] приёмной дочери
+E: How old is your foster daughter?
+e: How old is your [foster|adopted] daughter
+D: 1
+W: 45
+
+R: Глухой мальчик хорошо читает по губам.
+r: Глухой мальчик [хорошо читает по губам|читает по губам хорошо]
+E: The deaf boy reads lips well.
+e: [The|A] deaf boy [reads lips well|is good at reading lips|lip-reads well|is good at lip-reading|is a good lip reader]
+D: 1
+W: 13
+
+R: В общественных зданиях должны быть пандусы.
+r: У общественных зданий должны быть пандусы
+E: Public buildings must have ramps.
+e: Public buildings [must|should|need to|have to] have ramps
+e: {in public buildings ; there [must|should|need to|have to] be ramps}
+D: 2
+W: 33 37
+
+R: Дети из малоимущих семей ездят на автобусе бесплатно.
+r: Дети из малоимущих семей [ездят на [автобусе|автобусах] бесплатно|бесплатно ездят на [автобусе|автобусах]|ездят бесплатно на [автобусе|автобусах]]
+E: Children from low-income families ride the bus for free.
+e: [Children|Kids] from [low-income|poor|needy] families ride [the bus|buses] [for free|free|free of charge|without paying]
+D: 2
+W: 23
+
+R: Пожилые люди — самая уязвимая часть общества.
+r: Пожилые люди [самая уязвимая часть общества|самый уязвимый слой общества]
+r: Пожилые люди являются [самой уязвимой частью общества|самым уязвимым слоем общества]
+E: Elderly people are the most vulnerable part of society.
+e: [Elderly people|Older people|Old people|The elderly] are the most vulnerable [part|segment|section|group] of society
+D: 2
+W: 66 34
+
+# gp101 | Many rights, many obstacles: genitive plural | After много, сколько, нет and numbers from five up: льгот, колясочников, семей, детских домов
+
+R: У военных много льгот.
+r: У [военных|военнослужащих] [есть|] много льгот
+E: Military personnel have a lot of benefits.
+e: [Military personnel|Service members|Servicemen|Military men] have [many|a lot of|lots of] [benefits|privileges]
+e: [Military personnel|Service members|Servicemen] get [many|a lot of|lots of] [benefits|privileges]
+e: The military [has|gets|enjoys] [many|a lot of|lots of] [benefits|privileges]
+D: 1
+W: 22
+
+R: Сколько колясочников живёт в вашем районе?
+r: Сколько колясочников [живёт|живут] в [вашем|твоём] районе
+E: How many wheelchair users live in your area?
+e: How many wheelchair users live in your [area|district|neighborhood|part of town]
+D: 1
+W: 20
+
+R: Сколько семей в этом году усыновили детей?
+r: Сколько семей [в этом году [усыновили|усыновило] детей|[усыновили|усыновило] детей в этом году]
+E: How many families adopted children this year?
+e: How many families [adopted|have adopted] [children|kids] this year
+D: 2
+W: 65
+
+R: В прошлом году в области закрыли пять детских домов.
+r: {в прошлом году ; в области закрыли [пять|5] [детских домов|приютов|сиротских учреждений]}
+r: В области в прошлом году закрыли [пять|5] [детских домов|приютов|сиротских учреждений]
+r: {в прошлом году ; в области было закрыто [пять|5] [детских домов|приютов|сиротских учреждений]}
+E: Last year five orphanages were closed in the region.
+e: {last year ; five [orphanages|children's homes] were closed in the [region|province|oblast]}
+e: {last year ; in the [region|province|oblast] five [orphanages|children's homes] were closed}
+e: {last year ; they closed five [orphanages|children's homes] in the [region|province|oblast]}
+e: Five [orphanages|children's homes] in the [region|province|oblast] were closed last year
+D: 2
+W: 14
+
+R: Среди беспризорников много детей из неблагополучных семей.
+r: Среди беспризорников [есть|] много детей из неблагополучных семей
+E: Among homeless children there are many kids from dysfunctional families.
+e: Among [the|] [homeless children|street children|homeless kids|street kids] there are [many|a lot of|lots of] [children|kids] from [dysfunctional|troubled|disadvantaged|problem] families
+e: There are [many|a lot of|lots of] [children|kids] from [dysfunctional|troubled|disadvantaged|problem] families among [the|] [homeless children|street children|homeless kids|street kids]
+e: Many [of the|] [homeless children|street children|homeless kids|street kids] come from [dysfunctional|troubled|disadvantaged|problem] families
+D: 2
+W: 57 2 27
+
+# vadv101 | Having left, faced with: verbal adverbs | Покинув, столкнувшись, получив for an action finished before the main one; воспитывая for one going on at the same time
+
+R: Покинув детский дом, Иван сразу нашёл работу.
+r: [Покинув [детский дом|приют|сиротское учреждение] Иван|Иван покинув [детский дом|приют|сиротское учреждение]] сразу нашёл работу
+r: [Когда|После того как] Иван покинул [детский дом|приют|сиротское учреждение] он сразу нашёл работу
+E: After leaving the orphanage, Ivan found a job right away.
+e: [After leaving|Having left|On leaving|When he left|After he left] the [orphanage|children's home] Ivan [immediately found [a job|work]|found [a job|work] [immediately|right away|at once]]
+e: Ivan [immediately found [a job|work]|found [a job|work] [immediately|right away|at once]] [after leaving|after he left|when he left|on leaving] the [orphanage|children's home]
+e: Ivan having left the [orphanage|children's home] [immediately found [a job|work]|found [a job|work] [immediately|right away|at once]]
+D: 2
+W: 39 14
+
+R: Столкнувшись с нищетой, семья покинула деревню.
+r: [Столкнувшись с [нищетой|бедностью] семья|Семья столкнувшись с [нищетой|бедностью]] покинула [деревню|село]
+r: Когда семья столкнулась с [нищетой|бедностью] она покинула [деревню|село]
+E: Faced with poverty, the family left the village.
+e: [Faced with|Facing|Having faced|Confronted with|Having encountered] [poverty|destitution] the family left [the|their] village
+e: When the family [faced|was faced with|encountered|ran into] poverty [it|they] left [the|their] village
+D: 2
+W: 59 29 39
+
+R: Получив ПМЖ, Олег купил квартиру в Москве.
+r: [Получив ПМЖ Олег|Олег получив ПМЖ] купил {квартиру ; в Москве}
+r: [Когда|После того как] Олег получил ПМЖ он купил {квартиру ; в Москве}
+E: After getting permanent residence, Oleg bought an apartment in Moscow.
+e: [After getting|After receiving|After obtaining|Having gotten|Having received|Having obtained|Once he got|When he got|After he got|After he received] permanent [residence|residency] Oleg bought [an apartment|a flat] in Moscow
+e: Oleg bought [an apartment|a flat] in Moscow [after getting|after receiving|after obtaining|once he got|when he got|after he got|after he received] permanent [residence|residency]
+D: 2
+W: 38
+
+R: Воспитывая троих детей одна, она работает на двух работах.
+r: [Воспитывая [троих|трёх|3] детей одна|Одна воспитывая [троих|трёх|3] детей] она работает на [двух|2] работах
+r: Она [воспитывая [троих|трёх|3] детей одна|одна воспитывая [троих|трёх|3] детей] работает на [двух|2] работах
+r: Она [одна воспитывает|воспитывает одна] [троих|трёх|3] детей и работает на [двух|2] работах
+E: Raising three children alone, she works two jobs.
+e: [Raising|While raising|Bringing up|While bringing up] three [children|kids] [alone|by herself|on her own] she [works two jobs|has two jobs|holds down two jobs|works at two jobs]
+e: She [works two jobs|has two jobs|holds down two jobs|works at two jobs] [while raising|while bringing up] three [children|kids] [alone|by herself|on her own]
+e: She [raises|is raising] three [children|kids] [alone|by herself|on her own] and [works two jobs|has two jobs|holds down two jobs|works at two jobs]
+D: 3
+W: 9

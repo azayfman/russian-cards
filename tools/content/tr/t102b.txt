@@ -1,0 +1,364 @@
+// Thematic Unit 2 (Family and Marriage), vocabulary. Every numbered word of the unit is on a W: line.
+
+# v.love | Love and trust | Falling in love, relationships, fidelity and deceit
+
+R: Не обманывай меня!
+r: Не обманывайте меня
+E: Don't lie to me!
+e: Do not [deceive|fool|trick] me
+D: 1
+W: 11
+
+R: Он влюбился в мою сестру.
+E: He fell in love with my sister.
+e: He has fallen in love with my sister
+D: 1
+W: 3
+
+R: Ты когда-нибудь влюблялась?
+r: [Ты когда-нибудь [влюблялся|влюблялась]|Вы когда-нибудь влюблялись]
+r: [Ты [влюблялся|влюблялась]|Вы влюблялись] когда-нибудь
+E: Have you ever fallen in love?
+e: Have you ever been in love
+e: Did you ever fall in love
+D: 1
+W: 3
+
+R: У них очень хорошие отношения.
+r: [Отношения у них|Их отношения] очень хорошие
+E: They have a very good relationship.
+e: They have [a very good relationship|very good relations|a really good relationship|really good relations]
+e: Their relationship is [very|really] good
+D: 1
+W: 12
+
+R: Нина всегда влюбляется в военных.
+E: Nina always falls in love with military men.
+e: Nina always [falls in love with|falls for] [military men|servicemen|men in the military|guys in the military]
+D: 2
+W: 3
+
+R: Для неё верность — самое важное в отношениях.
+r: {для неё ; верность [это|] [самое важное|самое главное|главное|самая важная вещь] в отношениях}
+r: {для неё ; [самое важное|самое главное|главное] в отношениях [это|] верность}
+E: For her, loyalty is the most important thing in a relationship.
+e: {[for|to] her ; [loyalty|fidelity|faithfulness] is the [most important|main] thing in [a relationship|relationships]}
+e: {[for|to] her ; the [most important|main] thing in [a relationship|relationships] is [loyalty|fidelity|faithfulness]}
+D: 2
+W: 2 12
+
+R: Он обманул жену, и она ушла от него.
+r: Он [обманул|обманывал] [жену|свою жену] и она [ушла от него|от него ушла|его бросила|бросила его]
+E: He deceived his wife, and she left him.
+e: He [deceived|lied to] his wife and she left him
+D: 2
+W: 11
+
+R: Они познакомились в Москве и сразу влюбились друг в друга.
+r: Они [познакомились|встретились] в Москве и [сразу|сразу же] влюбились друг в друга
+r: Они [познакомились|встретились] в Москве и влюбились друг в друга [сразу|сразу же]
+E: They met in Moscow and fell in love with each other right away.
+e: They met in Moscow and [immediately|right away|at once|instantly] fell in love [with each other|with one another|]
+e: They met in Moscow and fell in love [with each other|with one another|] [immediately|right away|at once|instantly]
+D: 3
+W: 3
+
+# v.wedding | Getting married | Marriage, the wedding ceremony, fees and newlyweds
+
+R: Их брак был очень счастливым.
+r: Их брак был очень [счастливым|счастливый]
+E: Their marriage was very happy.
+e: Their marriage was [very|really] happy
+e: They had a [very|really] happy marriage
+D: 1
+W: 0
+
+R: Бракосочетание будет в субботу.
+r: Бракосочетание в субботу
+E: The wedding ceremony will be on Saturday.
+e: The [wedding|marriage] ceremony [will be|is|is going to be|will take place|takes place] on Saturday
+e: The wedding [will be|is|is going to be|will take place|takes place] on Saturday
+D: 1
+W: 1
+
+R: Сколько стоит пошлина?
+E: How much is the fee?
+e: How much is the [fee|duty]
+e: What is the fee
+D: 1
+W: 15
+
+R: Мы заключили брак в Монтерее.
+r: {в Монтерее ; мы [заключили брак|поженились|вступили в брак]}
+r: Мы в Монтерее [заключили брак|поженились|вступили в брак]
+E: We got married in Monterey.
+e: {in Monterey ; we [got married|married|were married|registered our marriage]}
+D: 1
+W: 9
+
+R: Все гости поздравляли молодожёнов.
+r: Все гости [поздравляли|поздравили] молодожёнов
+E: All the guests congratulated the newlyweds.
+e: All [the|of the] guests [congratulated|were congratulating] the [newlyweds|newlywed couple]
+e: The guests all congratulated the [newlyweds|newlywed couple]
+D: 1
+W: 10
+
+R: Молодожёны пока живут у родителей.
+r: Молодожёны пока живут [у родителей|у своих родителей|с родителями|со своими родителями]
+r: Пока молодожёны живут [у родителей|у своих родителей|с родителями|со своими родителями]
+E: For now, the newlyweds are living with their parents.
+e: {[for now|for the time being] ; the [newlyweds|newlywed couple] [are living|live] with [their|his|her] parents}
+D: 2
+W: 10
+
+R: Перед бракосочетанием надо заплатить пошлину.
+r: {перед бракосочетанием ; [надо|нужно|необходимо] [заплатить|платить] пошлину}
+r: Пошлину [надо|нужно|необходимо] заплатить перед бракосочетанием
+r: {перед бракосочетанием ; [вы должны|ты должен|ты должна] [заплатить|платить] пошлину}
+E: You have to pay a fee before the wedding ceremony.
+e: {before the [wedding|wedding ceremony|marriage ceremony] ; you [have to|need to|must] pay [a|the] fee}
+e: [A|The] fee [has to|must] be paid before the [wedding|wedding ceremony|marriage ceremony]
+D: 2
+W: 1 15
+
+R: Они вступили в брак, когда им было двадцать лет.
+r: Они [вступили в брак|заключили брак|поженились] когда им было [двадцать|20] лет
+r: Когда им было [двадцать|20] лет они [вступили в брак|заключили брак|поженились]
+r: Они [вступили в брак|заключили брак|поженились] в [двадцать|20] лет
+E: They got married when they were twenty.
+e: They [got married|married] when they were [20|20 years old]
+e: When they were [20|20 years old] they [got married|married]
+e: They [got married|married] at [20|age 20|the age of 20]
+D: 3
+W: 4 0
+
+# v.spouses | Spouses and bachelors | Husbands and wives, single men, living together, sex on a form
+
+R: Мой брат до сих пор холостяк.
+r: [Мой|] брат [до сих пор|всё ещё|ещё] холостяк
+E: My brother is still a bachelor.
+e: My brother is still [a bachelor|single]
+D: 1
+W: 19
+
+R: Её супруг служит в армии.
+r: Её [супруг|муж] служит в армии
+E: Her spouse serves in the army.
+e: Her [spouse|husband] [serves|is serving|is] in the [army|military]
+D: 1
+W: 18
+
+R: Супруга полковника — врач.
+r: [Супруга|Жена] полковника [врач|доктор]
+E: The colonel's wife is a doctor.
+e: The colonel's [wife|spouse] is a [doctor|physician]
+e: The [wife|spouse] of the colonel is a [doctor|physician]
+D: 1
+W: 18
+
+R: Олег был холостяком до сорока лет.
+r: Олег был холостяком до [сорока|40] лет
+r: Олег до [сорока|40] лет был холостяком
+E: Oleg was a bachelor until he was forty.
+e: Oleg [was|remained|stayed] [a bachelor|single] [until|till] he was [40|40 years old]
+e: Oleg [was|remained|stayed] [a bachelor|single] [until|till] [40|age 40|the age of 40]
+D: 2
+W: 19
+
+R: Они уже пять лет живут в гражданском браке.
+r: Они [уже|] [пять|5] лет живут в гражданском браке
+r: {они живут в гражданском браке ; [уже|] [пять|5] лет}
+E: They have been in a common-law marriage for five years.
+e: They have been [in a common-law marriage|in a civil marriage|in a civil partnership|in a domestic partnership|living together|living together unmarried|cohabiting|living in a common-law marriage] for 5 years [now|]
+e: They have [lived together|lived together unmarried|cohabited] for 5 years [now|]
+D: 2
+W: 5
+
+R: Родители ещё не знают пол ребёнка.
+r: Родители [ещё|пока|пока ещё] не знают [пол|пола] ребёнка
+r: Родители [ещё|пока|пока ещё] не знают какого пола [ребёнок|будет ребёнок]
+E: The parents don't know the baby's sex yet.
+e: The parents do not know the [baby's|child's] [sex|gender] yet
+e: The parents do not yet know the [baby's|child's] [sex|gender]
+e: The parents still do not know the [baby's|child's] [sex|gender]
+e: The parents do not know the [sex|gender] of the [baby|child] yet
+D: 2
+W: 13
+
+R: В бланке нужно написать фамилию, имя и пол.
+r: {[в|на] бланке ; [нужно|надо|необходимо|вам нужно|вам надо] написать фамилию имя и пол}
+E: On the form, you need to write your last name, first name and sex.
+e: {[on|in] the form ; you [need to|have to|must] [write|write down|put|enter|fill in] [your|] [last name|surname|family name] [first name|given name] and [sex|gender]}
+D: 2
+W: 13
+
+# v.care | Care and family leave | Looking after people, and going on leave after a birth
+
+R: Спасибо за заботу!
+r: [Спасибо|Благодарю] за заботу
+E: Thank you for your care!
+e: [Thank you|Thanks] for [your care|caring|taking care of me|looking after me|your concern]
+D: 1
+W: 7
+
+R: Кто позаботится о собаке?
+r: Кто [позаботится|будет заботиться] о собаке
+E: Who will take care of the dog?
+e: Who [will|is going to] [take care of|look after|care for] the dog
+D: 1
+W: 8
+
+R: Моя жена сейчас в декрете.
+r: {сейчас ; [моя|] [жена|супруга] в декрете}
+r: [Моя|] [жена|супруга] сейчас в декрете
+E: My wife is on maternity leave now.
+e: {[now|right now|currently|at the moment] ; my wife is on [maternity|parental] leave}
+e: My wife is currently on [maternity|parental] leave
+D: 1
+W: 6
+
+R: Сержант всегда заботится о своих солдатах.
+r: Сержант всегда заботится о [своих|] солдатах
+E: The sergeant always takes care of his soldiers.
+e: [The|A] sergeant always [takes care of|looks after|cares for] his soldiers
+D: 2
+W: 8
+
+R: Забота о детях — главная задача родителей.
+r: Забота о детях [это|] главная задача родителей
+r: Главная задача родителей [это|] забота о детях
+E: Taking care of children is the parents' main job.
+e: [Taking care of|Caring for|Looking after|Care for|Care of] [the|] children is [the|] parents' main [job|task|duty|responsibility]
+e: [Taking care of|Caring for|Looking after] [the|] children is the main [job|task|duty|responsibility] of [the|] parents
+e: The [main|primary] [job|task|duty|responsibility] of [the|] parents is [taking care of|caring for|looking after|to take care of|to look after] [the|] children
+D: 2
+W: 7
+
+R: Её муж ушёл в декрет, а она вернулась на работу.
+r: Её [муж|супруг] [ушёл|пошёл] в декрет [а|и] она [вернулась|вышла] на работу
+E: Her husband went on paternity leave, and she went back to work.
+e: Her [husband|spouse] [went on|took] [paternity|parental|childcare] leave [and|while] she [went back|returned|came back] to work
+D: 2
+W: 6
+
+R: Когда мама болела, о ней заботились соседи.
+r: Когда [мама|мать|моя мама] болела [о ней заботились соседи|соседи заботились о ней]
+r: Соседи заботились о [маме|матери|моей маме] когда она болела
+E: When Mom was sick, the neighbors took care of her.
+e: When [Mom|my mom|Mother|my mother] was [sick|ill] [the|our|] neighbors [took care of|looked after|cared for|were taking care of|were looking after] her
+e: [The|Our|] neighbors [took care of|looked after|cared for|were taking care of|were looking after] [Mom|my mom|Mother|my mother] when she was [sick|ill]
+D: 3
+W: 8
+
+# v.devote | Devotion and balance | Devoting time, combining work and family, meaning, joining
+
+R: Он посвятил песню жене.
+r: Он посвятил [песню жене|жене песню|песню своей жене|своей жене песню]
+E: He dedicated a song to his wife.
+e: He dedicated [a|the] song to his wife
+D: 1
+W: 14
+
+R: Какой смысл ждать?
+r: Какой смысл в том чтобы ждать
+E: What's the point of waiting?
+e: What is the [point|sense|use] [of|in] waiting
+D: 1
+W: 16
+
+R: Я не понимаю смысла этого слова.
+r: Я не понимаю [смысла|смысл] этого слова
+r: Я не понимаю что [значит это слово|это слово значит]
+E: I don't understand the meaning of this word.
+e: I do not understand the meaning of [this|that] word
+e: I do not understand what [this|that] word means
+D: 2
+W: 16
+
+R: В прошлом году Ирина вступила в наш клуб.
+r: {в прошлом году ; Ирина вступила в наш клуб}
+r: Ирина в прошлом году вступила в наш клуб
+E: Last year Irina joined our club.
+e: {last year ; Irina [joined|became a member of] our club}
+D: 2
+W: 4
+
+R: Я посвящаю всё свободное время семье.
+r: Я посвящаю всё [своё|] свободное время [семье|своей семье]
+r: Всё [своё|] свободное время я посвящаю [семье|своей семье]
+r: Я всё [своё|] свободное время посвящаю [семье|своей семье]
+E: I devote all my free time to my family.
+e: I [devote|dedicate] all [my|of my] [free|spare] time to my family
+D: 2
+W: 14
+
+R: Мой дедушка посвятил армии сорок лет.
+r: [Мой|] дедушка посвятил [армии [сорок|40] лет|[сорок|40] лет армии]
+E: My grandfather devoted forty years to the army.
+e: My [grandfather|grandpa|granddad] [devoted|dedicated|gave] 40 years [of his life|] to the [army|military]
+D: 2
+W: 14
+
+R: Офицеру трудно совмещать службу и семью.
+r: Офицеру [трудно|тяжело] совмещать [службу и семью|службу с семьёй]
+E: It's hard for an officer to balance service and family.
+e: It is [hard|difficult|tough] for an officer to [balance|combine|juggle] [military service|service|the service|his service] and [family|a family|his family]
+e: It is [hard|difficult|tough] for officers to [balance|combine|juggle] [military service|service|the service] and [family|a family]
+e: An officer finds it [hard|difficult] to [balance|combine|juggle] [military service|service|the service|his service] and [family|a family|his family]
+D: 2
+W: 17
+
+# mix | Mixed review | The unit's words with earlier grammar: «который», «чтобы», «если», «пришлось», the dative
+
+R: На таможне нам пришлось заплатить пошлину.
+r: {на таможне ; [нам пришлось|нам надо было|нам нужно было|мы должны были] [заплатить|платить] пошлину}
+E: At customs we had to pay a duty.
+e: {at customs ; we had to pay [a|the] [duty|fee|customs duty|tariff]}
+D: 2
+W: 15
+
+R: Молодожёны решили посвятить первый год путешествиям.
+r: Молодожёны решили посвятить [[свой|] первый год путешествиям|путешествиям [свой|] первый год]
+E: The newlyweds decided to devote their first year to traveling.
+e: The [newlyweds|newlywed couple] decided to [devote|dedicate] [their|the] first year to [traveling|travel]
+D: 2
+W: 10 14
+
+R: Если ты меня обманешь, я больше не буду тебе верить.
+r: Если ты [меня обманешь|обманешь меня] я [больше не буду тебе верить|больше не буду верить тебе|тебе больше не буду верить|больше тебе не поверю|тебе больше не поверю|больше не поверю тебе]
+r: Если вы [меня обманете|обманете меня] я [больше не буду вам верить|больше не буду верить вам|вам больше не буду верить|больше вам не поверю|вам больше не поверю|больше не поверю вам]
+E: If you deceive me, I won't trust you anymore.
+e: {if you [deceive|lie to|fool|trick] me ; I [will not|am not going to] [trust|believe] you [anymore|any more|again]}
+e: {if you [deceive|lie to|fool|trick] me ; I will no longer [trust|believe] you}
+D: 3
+W: 11
+
+R: Многие молодые люди сначала живут в гражданском браке, а потом женятся.
+r: Многие молодые люди сначала живут в гражданском браке а потом [женятся|вступают в брак|заключают брак]
+E: Many young people first live in a common-law marriage and then get married.
+e: Many young people [first|at first] [live in a common-law marriage|live in a civil marriage|live in a domestic partnership|live together|live together unmarried|cohabit] and [then|later] [get married|marry]
+D: 3
+W: 5
+
+R: Холостяк, который влюбился в мою сестру, — мой командир.
+r: Холостяк который влюбился в мою сестру [это|] мой командир
+E: The bachelor who fell in love with my sister is my commander.
+e: The bachelor [who|that] [fell|has fallen] in love with my sister is my [commander|commanding officer]
+D: 3
+W: 19 3
+
+R: Чтобы совмещать работу и семью, мама встаёт в пять утра.
+r: {чтобы совмещать [работу и семью|работу с семьёй] ; [мама|мать|моя мама] встаёт в [пять|5] [утра|часов утра]}
+E: To balance work and family, Mom gets up at five in the morning.
+e: {[to|in order to] [balance|combine|juggle] work and family ; [Mom|my mom|Mother|my mother] [gets up|wakes up] at [5 am|5 in the morning|5 o'clock in the morning]}
+D: 3
+W: 17
+
+R: Командир позаботился о том, чтобы у солдат была горячая еда.
+r: Командир позаботился о том чтобы у солдат была горячая [еда|пища]
+E: The commander made sure the soldiers had hot food.
+e: The commander [made sure|saw to it|ensured] [that|] the soldiers [had|got|would have|would get] [hot food|a hot meal|hot meals]
+e: The commander took care that the soldiers [had|got] [hot food|a hot meal|hot meals]
+D: 3
+W: 8

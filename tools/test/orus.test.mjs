@@ -9,11 +9,14 @@ const node = selector => {
   return nodes.get(selector);
 };
 document.querySelector = node; document.body.style = {}; document.createElement = () => node('tmp');
+// the handlers the modules hang on the page, kept so that a test can fire them
+const heard = {}; document.addEventListener = globalThis.addEventListener = (k, f) => { (heard[k] ??= []).push(f); };
+const fire = k => { for (const f of heard[k] || []) f({ detail: {} }); };
 Object.assign(globalThis, { innerWidth: 430, innerHeight: 932, matchMedia: () => ({ matches: false }), requestAnimationFrame() { }, cancelAnimationFrame() { } });
 globalThis.speechSynthesis = { getVoices: () => [], cancel() { }, addEventListener() { }, speak(u) { u.onend && u.onend(); } }; globalThis.SpeechSynthesisUtterance = class { };
-// every file the app asks for is noted; a test can make some of them fail
-const asked = [], disk = globalThis.fetch; let broken = () => false;
-globalThis.fetch = async u => { asked.push(u); if (broken(u)) throw new TypeError('Failed to fetch'); return disk(u); };
+// every file the app asks for is noted; a test can make some of them fail, or answer with other contents
+const asked = [], disk = globalThis.fetch; let broken = () => false, fake = () => null;
+globalThis.fetch = async u => { asked.push(u); if (broken(u)) throw new TypeError('Failed to fetch'); const f = fake(u); return f === null ? disk(u) : { ok: true, status: 200, json: async () => f }; };
 const read = f => JSON.parse(readFileSync(new URL('../../data/or/' + f, import.meta.url), 'utf8'));
 const ms = f => { const t = performance.now(); f(); return performance.now() - t; };
 let checks = 0; const ok = (c, m) => { checks++; assert.ok(c, m); }, eq = (a, b, m) => { checks++; assert.deepEqual(a, b, m); };
@@ -43,6 +46,29 @@ const ids = a => a.map(c => c.id), now = Date.now();
 const go = async v => { await or.OR_ACT.orSrc({ dataset: { v }, textContent: '' }); await or.orSettled(); };
 const choose = async (bands, cats, levels, skip) => { Object.assign(S, { orBands: bands, orCats: cats, orLevels: levels, orSkip: skip }); or.OR_ACT.orRetry(); await or.orSettled(); return deckCards(); };
 const ALLB = IX.bands.map(b => b[0]), ALLC = IX.cats.map(c => c[0]), ALLL = IX.levels.map(l => l[0]);
+
+// ----- run on its own (a fresh start): progress whose word files were never noted, as it arrives by sync
+if (process.argv[2] === 'scan') {
+  const lost = [read('w05.json').w[10], read('w10.json').w[20]].map(r => 'o:' + r[0]);
+  for (const id of lost) ST.cards[id] = { s: 2, d: now - 864e5, i: 3, e: 250, r: 2, l: 0, p: 0, t: now - 4 * 864e5, m: now };
+  Object.assign(S, { src: 'or', orUsed: [] }); await or.orBoot(); await or.orSettled(); const q = srs.reviewQueue();
+  ok(or.orOn() && lost.every(id => q.rev.some(c => c.id === id)), 'started words in files nobody noted are found and come up for review');
+  eq(S.orUsed, [5, 10], 'and their files are noted for the next start');
+  console.log('scan: ' + checks + ' checks passed'); process.exit(0);
+}
+// ----- run on its own: a damaged index, damaged word files, an empty one
+if (process.argv[2] === 'damaged') {
+  fake = u => u.endsWith('index.json') ? { total: 1, chunks: [], grid: [], bands: [] } : null; await go('or');
+  ok(!or.orOn() && S.src === 'course', 'an index without its lists leaves the app in Course mode');
+  fake = u => u.endsWith('w00.json') ? { w: [null, 'x', [1], [7, 'NaN', 'я', 'I', 0, 1, ''], [70001, 1, 'тест', 'a test; trial', 1, 1, 'i', 42], [70002, 2, 'про́ба', 'a try', 0, 1, 'f']] } : u.endsWith('w01.json') ? { w: [] } : u.endsWith('w02.json') ? {} : null;
+  S.orSkip = false; await go('or'); let d = deckCards();
+  eq(ids(d), ['o:70001', 'o:70002'], 'rows that cannot be read are left out');
+  or.orHome(); or.orCards(); const info = or.orCardInfo(d[0]); ok(/a test/.test(info) && /imperfective/.test(info) && !/42/.test(info), 'the screens and the card sheet draw');
+  d = await choose(['f1', 'f3'], ALLC, ALLL, false); eq(d.length, 2, 'an empty word file adds nothing');
+  d = await choose(['f4'], ALLC, ALLL, false); or.orHome(); ok(!d.length && /Not saved here yet/.test(node('#v-home').innerHTML), 'a file that is not a word list counts as not there');
+  d = await choose([], ALLC, ALLL, false); or.orHome(); ok(/Choose your words/.test(node('#v-home').innerHTML), 'nothing chosen');
+  console.log('damaged: ' + checks + ' checks passed'); process.exit(0);
+}
 
 // ----- Course mode: nothing of the Dictionary is read, and the deck is what it always was
 eq([S.src, S.orBands, S.orSkip], ['course', ['f1'], true], 'defaults: Course mode, Top 500, course words left out');
@@ -79,6 +105,15 @@ ok(deck.some(c => courseKeys.has(c.key)), 'and it holds words of the course');
 const left = deck.filter(c => courseKeys.has(c.key)).length; deck = await choose(['f1'], S.orCats, ALLL, true);
 ok(500 - deck.length >= left && deck.every(c => !courseKeys.has(c.key)), 'with it on they are left out: ' + (500 - deck.length));
 
+// ----- words that arrive while a sheet is sliding shut still reach the Study screen under it
+{
+  let drawn = 0; const sh = node('#sheet'), home = node('#v-home'), was = sh.classList.contains;
+  session.hooks.refresh = () => drawn++; sh.hidden = home.hidden = false; sh.classList.contains = k => k === 'out';
+  S.orBands = ['f1', 'f3']; or.OR_ACT.orRetry(); await or.orSettled();
+  ok(asked.includes('data/or/w01.json') && drawn > 0, 'the Study screen is redrawn when words arrive under a closing sheet');
+  session.hooks.refresh = () => { }; sh.hidden = home.hidden = true; sh.classList.contains = was;
+}
+
 // ----- a choice yields exactly its words
 const want = (bands, cats, levels) => rows.filter(r => bands.includes(IX.bands[bandOf(r[1])][0]) && cats.includes(IX.cats[r[4]][0]) && levels.includes(IX.levels[r[5]][0])).map(r => 'o:' + r[0]);
 for (const [b, c, l] of [[['f2'], ['noun'], ['B1', 'B2']], [['f1', 'f3'], ['verb', 'adv'], ALLL], [['f4'], ALLC, ['none']], [['f2'], [], ALLL], [[], ALLC, ALLL]]) {
@@ -112,7 +147,8 @@ ok(live(A.id) && !live(deck0[0]) && srs.forecast(3)[0] === 2, 'statistics count 
 // switched off, a started word still comes back for review while "keep reviewing" is on
 const d2 = await choose(['f2'], S.orCats, ALLL, false);
 q = srs.reviewQueue(); ok(!d2.includes(A) && q.learn.includes(A) && q.rev.includes(B) && q.nw[0] === d2[0], 'words switched off are still reviewed');
-S.revAll = false; q = srs.reviewQueue(); ok(!q.learn.includes(A) && !q.rev.includes(B), 'unless "keep reviewing" is off'); S.revAll = true;
+S.orRev = false; q = srs.reviewQueue(); ok(!q.learn.includes(A) && !q.rev.includes(B), 'unless "keep reviewing" is off'); S.orRev = true;
+S.revAll = false; q = srs.reviewQueue(); ok(q.learn.includes(A) && q.rev.includes(B), 'the course\'s "keep reviewing" switch is a separate one'); S.revAll = true;
 deck = await choose(['f1', 'f2'], S.orCats, ALLL, false);
 
 // ----- study modes on Dictionary words
@@ -170,9 +206,16 @@ const time = {
 session.closeSession();
 ok(/of 89863 cards studied|of 89,863 cards studied/.test(node('#v-stats').innerHTML) && /Whole dictionary/.test(node('#v-stats').innerHTML), 'the Progress tab counts the whole dictionary');
 ok(time['daily queue'] < 60 && time['Study screen'] < 120 && time['deck again (cached)'] < 5, 'the Study screen does not walk the deck: ' + JSON.stringify(time));
+// a rare word scheduled from its card sheet: its file is noted when the app is put away, so it is read at the next start
+const rare = deck.find(c => c.o[1] > 45000 && c.o[1] < 50000); srs.reschedule(rare.id, 0); eq(S.orUsed, [0], 'not noted yet');
+document.hidden = true; fire('visibilitychange'); document.hidden = false; eq(S.orUsed, [0, rare.ch], 'noted when the app is hidden');
 S.orSkip = false; await go('course');
 eq(ids(deckCards()), deck0, 'with every word loaded, the course deck is still exactly what it was');
-eq(or.orExport().used, [0], 'used files are remembered');
+eq(or.orExport().used, [0, 7], 'used files are remembered');
+
+// ----- in a fresh start each: progress whose files were never noted, and damaged files
+const { spawnSync } = await import('node:child_process'), { fileURLToPath } = await import('node:url');
+for (const k of ['scan', 'damaged']) { const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), k], { encoding: 'utf8' }), out = (r.stdout + r.stderr).trim(); ok(r.status === 0, k + ' failed:\n' + out); console.log(out.split('\n').pop()); }
 console.log(checks + ' checks passed');
 for (const k in time) console.log('  ' + (time[k].toFixed(1) + ' ms').padStart(10) + '  ' + k + ' (all ' + IX.total + ' words)');
 process.exit(0);

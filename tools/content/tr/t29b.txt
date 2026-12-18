@@ -2,6 +2,7 @@
 
 R: Ты уже принял душ?
 r: [Ты уже принял|Ты уже приняла|Вы уже приняли] душ
+r: [Ты уже принимал|Ты уже принимала|Вы уже принимали] душ
 E: Have you already taken a shower?
 e: Have you already [taken a shower|had a shower|showered]
 e: Have you [taken a shower|had a shower|showered] [already|yet]
@@ -11,9 +12,9 @@ D: 1
 W: 12 13
 
 R: Закрой дверь в ванную, пожалуйста.
-r: [Закрой|Закройте] дверь [в ванную|ванной|в ванной] пожалуйста
-r: [Закрой|Закройте] пожалуйста дверь [в ванную|ванной|в ванной]
-r: Пожалуйста [закрой|закройте] дверь [в ванную|ванной|в ванной]
+r: [Закрой|Закройте] дверь [в ванную (комнату)|ванной (комнаты)|в ванной] пожалуйста
+r: [Закрой|Закройте] пожалуйста дверь [в ванную (комнату)|ванной (комнаты)|в ванной]
+r: Пожалуйста [закрой|закройте] дверь [в ванную (комнату)|ванной (комнаты)|в ванной]
 E: Close the bathroom door, please.
 e: [Close|Shut] the [bathroom door|door to the bathroom|door of the bathroom] please
 e: Please [close|shut] the [bathroom door|door to the bathroom|door of the bathroom]
@@ -33,6 +34,8 @@ R: После работы она любит принимать ванну.
 r: {после работы ; она любит принимать ванну}
 r: Она после работы любит принимать ванну
 r: {после работы ; ей нравится принимать ванну}
+r: Она любит после работы принимать ванну
+r: Ей [после работы нравится|нравится после работы] принимать ванну
 E: After work she likes to take a bath.
 e: {after work ; she [likes|loves] [to take a bath|taking a bath|to have a bath|having a bath|to take baths|taking baths]}
 D: 2
@@ -40,6 +43,7 @@ W: 2 3
 
 R: Его кабинет находится в конце коридора.
 r: Его кабинет (находится|расположен) в конце коридора
+r: В конце коридора (находится|расположен) его кабинет
 E: His office is at the end of the hallway.
 e: His [office|study] is (located|situated) at the end of the [hallway|hall|corridor]
 D: 2
@@ -60,14 +64,15 @@ W: 7 48
 # v.furniture | Furniture | Furniture and appliances, and where things stand, hang and lie
 
 R: Положи сыр в холодильник.
-r: [Положи|Положите|Убери|Уберите] сыр в холодильник
+r: [Положи|Положите|Убери|Уберите|Поставь|Поставьте] сыр в холодильник
 E: Put the cheese in the fridge.
 e: Put the cheese [in|into] the [fridge|refrigerator]
 D: 1
 W: 75
 
 R: Мы купили новую мебель для спальни.
-r: Мы купили новую мебель [для спальни|в спальню]
+r: {мы купили новую мебель ; [для (нашей) спальни|в (нашу) спальню]}
+r: Мы купили [для (нашей) спальни|в (нашу) спальню] новую мебель
 E: We bought new furniture for the bedroom.
 e: We [bought|have bought|purchased] (some) new furniture for [the|our] bedroom
 e: We [bought|have bought|purchased] (some) new bedroom furniture
@@ -107,6 +112,7 @@ W: 47 45
 
 R: Этот ковёр слишком большой для нашей гостиной.
 r: Этот ковёр слишком [большой|велик] для нашей гостиной
+r: Этот ковёр для нашей гостиной слишком [большой|велик]
 E: This rug is too big for our living room.
 e: This [rug|carpet] is too [big|large] for our living room
 D: 2
@@ -114,6 +120,7 @@ W: 22 7
 
 R: Эту картину мы повесим над кроватью.
 r: {эту картину ; мы повесим} над кроватью
+r: Над кроватью мы повесим эту картину
 E: We will hang this painting over the bed.
 e: We [will|are going to] [hang|hang up|put up] this [painting|picture] [over|above] the bed
 e: We [will|are going to] hang this [painting|picture] up [over|above] the bed
@@ -123,6 +130,7 @@ W: 19 27
 # v.looks | Shapes and qualities | Round, square and triangular things; cozy, comfortable and spacious homes
 
 R: Это круг или квадрат?
+r: Это круг или это квадрат
 E: Is this a circle or a square?
 e: Is [this|that|it] a circle or a square
 D: 1
@@ -164,14 +172,15 @@ W: 70 18
 
 R: Мне не нравится этот треугольный журнальный столик.
 r: Этот треугольный журнальный столик мне не нравится
+r: Мне этот треугольный журнальный столик не нравится
 E: I don't like this triangular coffee table.
 e: I do not like this [triangular|triangle shaped] coffee table
 D: 2
 W: 69 15
 
 R: Нам нужна просторная квартира, потому что у нас большая семья.
-r: Нам нужна просторная квартира [потому что|так как] [у нас большая семья|наша семья большая]
-r: Так как [у нас большая семья|наша семья большая] нам нужна просторная квартира
+r: Нам нужна просторная квартира [потому что|так как] [у нас большая семья|у нас семья большая|наша семья большая]
+r: Так как [у нас большая семья|у нас семья большая|наша семья большая] нам нужна просторная квартира
 E: We need a spacious apartment because we have a big family.
 e: We need a [spacious|roomy] [apartment|flat] [because|since|as] [we have a [big|large] family|our family is [big|large]]
 e: [Because|Since|As] [we have a [big|large] family|our family is [big|large]] we need a [spacious|roomy] [apartment|flat]
@@ -206,6 +215,8 @@ W: 23
 
 R: Моя фирма арендует два этажа в этом здании.
 r: Моя [фирма|компания] [арендует|снимает] [два|2] этажа в этом здании
+r: Моя [фирма|компания] [арендует|снимает] в этом здании [два|2] этажа
+r: В этом здании моя [фирма|компания] [арендует|снимает] [два|2] этажа
 E: My company rents two floors in this building.
 e: My [company|firm] [rents|is renting|leases|is leasing] two [floors|stories] [in|of] this building
 D: 2
@@ -237,8 +248,8 @@ D: 2
 W: 66 0
 
 R: Мы не живём в этой квартире, мы её сдаём.
-r: Мы не живём в этой квартире [мы её сдаём|мы сдаём её|а сдаём её]
-r: В этой квартире мы не живём [мы её сдаём|мы сдаём её|а сдаём её]
+r: Мы не живём в этой квартире [мы её сдаём|мы сдаём её|а сдаём её] (в аренду)
+r: В этой квартире мы не живём [мы её сдаём|мы сдаём её|а сдаём её] (в аренду)
 E: We don't live in this apartment; we rent it out.
 e: We do not live in this [apartment|flat] we [rent it out|are renting it out|rent it|let it|let it out|lease it|lease it out]
 e: We do not live in this [apartment|flat] but (we) [rent it out|are renting it out|let it out|lease it out]
@@ -246,7 +257,7 @@ D: 2
 W: 58
 
 R: Меня не устраивает эта квартира: она слишком шумная.
-r: [Меня не устраивает эта квартира|Эта квартира меня не устраивает|Эта квартира не устраивает меня] (потому что|так как) она слишком шумная
+r: [Меня не устраивает эта квартира|Меня эта квартира не устраивает|Эта квартира меня не устраивает|Эта квартира не устраивает меня] (потому что|так как) она слишком шумная
 E: This apartment doesn't suit me: it's too noisy.
 e: This [apartment|flat] [does not suit me|does not work for me|is not right for me|is not suitable for me] (because|since) it is too [noisy|loud]
 e: I am not [happy|satisfied] with this [apartment|flat] (because|since) it is too [noisy|loud]
@@ -271,7 +282,7 @@ D: 1
 W: 49
 
 R: Аптека расположена напротив нашего дома.
-r: Аптека [расположена|находится] напротив нашего дома
+r: Аптека [расположена|находится] напротив нашего [дома|здания]
 E: The pharmacy is located across from our building.
 e: The [pharmacy|drugstore|drug store] is (located|situated) [across from|opposite|across the street from|across the road from] our [building|house|apartment building]
 D: 1
@@ -279,6 +290,7 @@ W: 55 37
 
 R: На окраине города квартиры дешевле.
 r: {на окраине (города) ; квартиры (стоят) дешевле}
+r: Квартиры на окраине (города) (стоят) дешевле
 E: Apartments are cheaper on the outskirts of town.
 e: {on the outskirts (of town|of the city) ; [apartments|flats] are [cheaper|less expensive]}
 e: {on the outskirts (of town|of the city) ; [apartments|flats] cost less}
@@ -286,7 +298,8 @@ D: 1
 W: 42
 
 R: На этом участке мы построим дом.
-r: {на этом участке ; мы построим дом}
+r: {на этом участке ; мы [построим|будем строить] дом}
+r: Мы [построим|будем строить] на этом участке дом
 E: We will build a house on this lot.
 e: {on this [lot|plot|plot of land|piece of land|parcel] ; we [will|are going to] build a [house|home]}
 D: 2
@@ -327,15 +340,16 @@ D: 1
 W: 16
 
 R: По субботам наши соседи устраивают шумные вечеринки.
-r: {[по субботам|каждую субботу] ; наши соседи устраивают шумные вечеринки}
-r: Наши соседи [по субботам|каждую субботу] устраивают шумные вечеринки
+r: {[по субботам|каждую субботу] ; (наши) соседи устраивают шумные вечеринки}
+r: (Наши) соседи [по субботам|каждую субботу] устраивают шумные вечеринки
 E: On Saturdays our neighbors throw noisy parties.
 e: {[on Saturdays|every Saturday] ; our neighbors [throw|have|host|hold|organize|give|put on] [noisy|loud] parties}
 D: 2
 W: 71 76
 
 R: Среди гостей на новоселье было несколько иностранцев.
-r: На новоселье среди гостей было несколько иностранцев
+r: Среди гостей на новоселье [было|были] несколько иностранцев
+r: На новоселье среди гостей [было|были] несколько иностранцев
 r: Несколько иностранцев [было|были] среди гостей на новоселье
 E: There were several foreigners among the guests at the housewarming.
 e: There were [several|a few] foreigners among the guests at the [housewarming|house warming|housewarming party|house warming party]
@@ -345,7 +359,8 @@ D: 2
 W: 65 38
 
 R: Мы редко принимаем гостей, потому что у нас маленькая квартира.
-r: Мы редко принимаем гостей [потому что|так как] [у нас маленькая квартира|наша квартира маленькая]
+r: Мы редко принимаем гостей [потому что|так как] [у нас маленькая квартира|у нас квартира маленькая|наша квартира маленькая]
+r: Так как [у нас маленькая квартира|у нас квартира маленькая|наша квартира маленькая] мы редко принимаем гостей
 E: We rarely entertain guests because we have a small apartment.
 e: We [rarely|seldom] [entertain guests|entertain|have guests|have guests over|receive guests|host guests|have company|have people over|have visitors] [because|since|as] [we have a [small|little] [apartment|flat]|our [apartment|flat] is small]
 D: 3
@@ -361,7 +376,7 @@ D: 1
 W: 5
 
 R: Этот фильм снимали в Москве.
-r: Этот фильм [снимали|сняли|был снят] в Москве
+r: Этот фильм [снимали|сняли|был снят|снят] в Москве
 E: This movie was shot in Moscow.
 e: This [movie|film] was [shot|filmed|made] in Moscow
 e: They [shot|filmed|made] this [movie|film] in Moscow
@@ -404,14 +419,16 @@ D: 2
 W: 72
 
 R: Со временем ты будешь лучше говорить по-русски.
-r: {со временем ; [ты будешь|вы будете] [лучше говорить по-русски|говорить по-русски лучше]}
+r: {со временем ; [ты [будешь|станешь]|вы [будете|станете]] [лучше говорить по-русски|говорить по-русски лучше]}
+r: [Ты со временем [будешь|станешь]|Вы со временем [будете|станете]] [лучше говорить по-русски|говорить по-русски лучше]
 E: Over time you will speak Russian better.
 e: {[over time|with time|in time|as time goes by|as time goes on|as time passes] ; you will [speak Russian better|speak better Russian]}
 D: 2
 W: 62
 
 R: С одной стороны, квартира дорогая, но, с другой стороны, она рядом с метро.
-r: С одной стороны квартира дорогая [но|а|] с другой (стороны) она (находится|расположена) [рядом с метро|возле метро|около метро|у метро|недалеко от метро]
+r: С одной стороны квартира дорогая [но|а|] с другой (стороны) она (находится|расположена) [рядом с метро|возле метро|около метро|у метро|недалеко от метро|близко от метро]
+r: Квартира с одной стороны дорогая [но|а|] с другой (стороны) она (находится|расположена) [рядом с метро|возле метро|около метро|у метро|недалеко от метро|близко от метро]
 E: On the one hand, the apartment is expensive, but on the other hand, it is near the subway.
 e: On (the) one hand the [apartment|flat] is expensive [but|] on the other (hand) it is (located|situated) [near|close to|next to|by|right by] the [subway|metro|subway station|metro station]
 D: 3
@@ -434,6 +451,7 @@ R: Зимой в нашем общежитии часто не работает 
 r: {зимой ; [в нашем общежитии|у нас в общежитии]} [часто не работает отопление|отопление часто не работает]
 r: Зимой отопление [в нашем общежитии|у нас в общежитии] часто не работает
 r: Отопление [в нашем общежитии|у нас в общежитии] {зимой ; часто не работает}
+r: [В нашем общежитии|У нас в общежитии] отопление {зимой ; часто не работает}
 E: In winter the heating in our dormitory often doesn't work.
 e: {in [the|] winter ; the [heating|heat] in our [dormitory|dorm] often [does not work|is not working|fails|goes out]}
 e: {in [the|] winter ; the [heating|heat] in our [dormitory|dorm] is often [out|broken|not working|out of order|down]}

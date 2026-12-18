@@ -1,0 +1,405 @@
+# freq | Всегда, часто, иногда, редко, никогда | How often: всегда, часто, иногда, редко, никогда не
+
+R: Я редко хожу в кино.
+r: Я редко хожу [в кино|в кинотеатр]
+r: Я хожу [в кино|в кинотеатр] редко
+r: Я [в кино|в кинотеатр] [хожу редко|редко хожу]
+E: I rarely go to the movies.
+e: I [rarely|seldom] go to the [movies|cinema|movie theater]
+e: I go to the [movies|cinema|movie theater] [rarely|seldom]
+D: 1
+W: 34 44
+
+R: Ты часто ходишь на пляж?
+r: [Ты часто ходишь|Вы часто ходите] на пляж
+r: [Ты ходишь|Вы ходите] на пляж часто
+r: [Ты на пляж часто ходишь|Вы на пляж часто ходите]
+E: Do you often go to the beach?
+e: Do you go to the beach often
+D: 1
+W: 45 44
+
+R: Анна никогда не разговаривает на уроке, она всегда слушает.
+r: Анна никогда не [разговаривает|говорит] [на уроке|на уроках], [она|а|а она|] всегда слушает
+r: [На уроке|На уроках] Анна никогда не [разговаривает|говорит], [она|а|а она|] всегда слушает
+r: Анна [на уроке|на уроках] никогда не [разговаривает|говорит], [она|а|а она|] всегда слушает
+E: Anna never talks in class; she always listens.
+e: Anna never [talks|chats] [in class|during class|in the lesson|during the lesson] [and|] she always listens
+D: 2
+W: 31 4
+
+R: Мы иногда вместе обедаем в гостинице.
+r: [Мы иногда|Иногда мы] [вместе обедаем|обедаем вместе] в гостинице
+r: Мы иногда обедаем в гостинице вместе
+r: Мы вместе иногда обедаем в гостинице
+r: В гостинице мы иногда [вместе обедаем|обедаем вместе]
+E: We sometimes have lunch together at the hotel.
+e: [We sometimes|Sometimes we] [have|eat] lunch together [at|in] the hotel
+e: We [have|eat] lunch together [at|in] the hotel sometimes
+D: 2
+W: 15 2 6
+
+R: К счастью, в Монтерее редко идёт дождь.
+r: К счастью, в Монтерее [редко идёт дождь|дождь идёт редко|дождь редко идёт|редко идут дожди|дожди идут редко]
+r: К счастью, [дождь в Монтерее идёт редко|дожди в Монтерее идут редко]
+r: В Монтерее, к счастью, [редко идёт дождь|дождь идёт редко|редко идут дожди|дожди идут редко]
+E: Fortunately, it rarely rains in Monterey.
+e: [Fortunately|Luckily], {it [rarely|seldom] rains ; in Monterey}
+e: [Fortunately|Luckily], it rains [rarely|seldom] in Monterey
+D: 2
+W: 17 34 44
+
+# kazhd | Каждый день, каждую неделю | How often with каждый + accusative: каждый вечер, каждое утро, каждую субботу
+
+R: Каждый вечер мы смотрим новости.
+r: {каждый вечер ; мы смотрим новости}
+r: Мы каждый вечер смотрим новости
+r: Мы смотрим каждый вечер новости
+E: We watch the news every evening.
+e: {every [evening|night] ; we watch the news}
+D: 1
+W: 18
+
+R: Каждое утро бабушка читает газету.
+r: {каждое утро ; [моя|] бабушка читает газету}
+r: [Моя|] бабушка каждое утро читает газету
+r: [Моя|] бабушка читает каждое утро газету
+E: Grandma reads the newspaper every morning.
+e: {every morning ; [grandma|grandmother|my grandma|my grandmother] reads [the|a] [newspaper|paper]}
+D: 1
+W: 18
+
+R: Каждую субботу Нина и Вера вместе ходят в бассейн.
+r: {каждую субботу ; Нина и Вера [вместе ходят в бассейн|ходят в бассейн вместе|ходят вместе в бассейн]}
+r: Нина и Вера каждую субботу [вместе ходят в бассейн|ходят вместе в бассейн|ходят в бассейн вместе]
+E: Every Saturday Nina and Vera go to the pool together.
+e: {every Saturday ; Nina and Vera go to the [pool|swimming pool] together}
+D: 2
+W: 18 2 44
+
+R: Каждую неделю Ирина пишет письмо домой.
+r: {каждую неделю ; Ирина пишет [письмо домой|домой письмо]}
+r: Ирина каждую неделю пишет [письмо домой|домой письмо]
+E: Irina writes a letter home every week.
+e: {every week ; Irina writes [a letter|] home}
+D: 2
+W: 18
+
+R: Каждый рабочий день мой отец рано утром ходит на завод.
+r: {каждый рабочий день ; [мой отец|мой папа|отец|папа] [рано утром ходит на завод|ходит на завод рано утром|ходит рано утром на завод]}
+r: [Мой отец|Мой папа|Отец|Папа] каждый рабочий день [рано утром ходит на завод|ходит на завод рано утром|ходит рано утром на завод]
+r: Каждый рабочий день рано утром [мой отец|мой папа|отец|папа] ходит на завод
+E: Every workday my father goes to the factory early in the morning.
+e: {every [workday|working day|work day] ; my [father|dad] [goes|walks] to the [factory|plant] early in the morning}
+e: {every [workday|working day|work day] ; early in the morning my [father|dad] [goes|walks] to the [factory|plant]}
+D: 3
+W: 18 29 32 44
+
+# hodit | Ходить or идти | идти for one trip under way now or planned; ходить for habits, round trips and going to school
+
+R: Вера сейчас идёт в библиотеку.
+r: [Вера сейчас|Сейчас Вера] идёт в библиотеку
+r: Вера идёт [сейчас в библиотеку|в библиотеку сейчас]
+E: Vera is walking to the library now.
+e: {[right now|now] ; Vera is [walking|going|on her way|headed|heading] to the library}
+D: 1
+W: 44
+
+R: Мой сын уже ходит в школу.
+r: [Мой сын|Сын] уже ходит в школу
+E: My son already goes to school.
+e: My son [already goes to|is already going to|already attends|is already in] school
+e: My son [goes to|attends|is in] school already
+D: 1
+W: 44
+
+R: Завтра Олег не идёт на работу, он идёт в поликлинику.
+r: [Завтра Олег|Олег завтра] не идёт на работу, [он идёт|а идёт] в поликлинику
+r: Олег не идёт [на работу завтра|завтра на работу], [он идёт|а идёт] в поликлинику
+r: [Завтра Олег|Олег завтра] идёт не на работу, а в поликлинику
+E: Tomorrow Oleg isn't going to work; he's going to the clinic.
+e: {tomorrow ; Oleg is not going to work} [he is going|but he is going|instead he is going] to the [clinic|outpatient clinic]
+D: 2
+W: 44
+
+R: В субботу Антон и Нина ходили в театр.
+r: {в субботу ; Антон и Нина [ходили в театр|были в театре]}
+r: Антон и Нина в субботу [ходили в театр|были в театре]
+E: On Saturday Anton and Nina went to the theater.
+e: {on Saturday ; Anton and Nina went to the theater}
+D: 2
+W: 44
+
+R: Не ходите сегодня на пляж, идёт дождь.
+r: Не [ходи|ходите] сегодня на пляж, [потому что|] [идёт дождь|дождь идёт|на улице идёт дождь|на улице дождь]
+r: {сегодня ; не [ходи|ходите] на пляж} [потому что|] [идёт дождь|дождь идёт|на улице идёт дождь|на улице дождь]
+E: Don't go to the beach today, it's raining.
+e: {today ; do not go to the beach} [it is raining|because it is raining|since it is raining]
+D: 2
+W: 44
+
+R: Когда я иду домой, я всегда думаю о работе.
+r: Когда я иду домой, [я|] всегда думаю о [работе|своей работе|моей работе]
+r: Когда иду домой, я всегда думаю о [работе|своей работе|моей работе]
+r: Я всегда думаю о [работе|своей работе|моей работе], когда [я|] иду домой
+E: When I walk home, I always think about work.
+e: When I [walk|go|am walking|am going|am on my way] home, I always think [about|of] [work|my work|my job]
+e: I always think [about|of] [work|my work|my job] when I [walk|go|am walking|am going|am on my way] home
+D: 3
+W: 44 4 10 24
+
+R: Обычно Олег ходит в бассейн утром, а сегодня он идёт туда вечером.
+r: [Обычно Олег|Олег обычно] [ходит в бассейн утром|утром ходит в бассейн|ходит утром в бассейн], [а|но] сегодня [он|] идёт [туда|] вечером
+r: [Обычно Олег|Олег обычно] [ходит в бассейн утром|утром ходит в бассейн|ходит утром в бассейн], [а|но] сегодня вечером [он|] идёт туда
+E: Oleg usually goes to the pool in the morning, but today he's going there in the evening.
+e: [Oleg usually|Usually Oleg] goes to the [pool|swimming pool] in the morning, but today he is going [there|] in the evening
+e: [Oleg usually|Usually Oleg] goes to the [pool|swimming pool] in the morning, but [this evening he is going [there|]|he is going [there|] this evening]
+D: 3
+W: 44
+
+# o.prep | О + prepositional | About someone or something: о + prepositional, об before a vowel, обо мне
+
+R: О ком ты думаешь?
+r: [О ком ты думаешь|О ком вы думаете|Ты о ком думаешь|Вы о ком думаете]
+E: Who are you thinking about?
+e: [Who|Whom] are you thinking [about|of]
+e: [About whom|Of whom] are you thinking
+e: [Who|Whom] do you think [about|of]
+D: 1
+W: 10 24
+
+R: Ирина часто рассказывает об отце и о брате.
+r: Ирина часто [рассказывает|говорит] [об отце|о папе|о своём отце|о своём папе] и [о брате|брате|о своём брате]
+E: Irina often talks about her father and her brother.
+e: Irina often [talks|speaks|tells us|tells stories] about her [father|dad] and [her|] brother
+D: 2
+W: 45 33 24
+
+R: Мой дядя любит рассказывать о флоте.
+r: [Мой дядя|Дядя] любит [рассказывать|говорить|разговаривать] о флоте
+E: My uncle loves to talk about the navy.
+e: My uncle [loves|likes] [to talk|talking|to tell stories|telling stories] about the [navy|fleet]
+D: 2
+W: 19 33 24
+
+R: Вчера Нина и Вера разговаривали обо мне.
+r: {вчера ; Нина и Вера [разговаривали|говорили] обо мне}
+r: Нина и Вера вчера [разговаривали|говорили] обо мне
+E: Yesterday Nina and Vera were talking about me.
+e: {yesterday ; Nina and Vera [were talking|talked] about me}
+D: 2
+W: 31 24
+
+R: Когда я в казарме, я думаю о доме и о семье.
+r: Когда я в казарме, [я|] думаю о доме и [о|] [семье|своей семье|моей семье]
+r: Я думаю о доме и [о|] [семье|своей семье|моей семье], когда я в казарме
+E: When I'm in the barracks, I think about home and my family.
+e: When I am [in|at] the barracks, I think [about|of] home and [about|of|] [my|] family
+e: I think [about|of] home and [about|of|] [my|] family when I am [in|at] the barracks
+D: 3
+W: 10 24
+
+# u.est | Есть: there is, I have | есть says that something exists or that someone has it; it is dropped when describing
+
+R: Здесь рядом есть аптека?
+r: [Здесь рядом|Тут рядом|Рядом|Здесь недалеко|Тут недалеко|Недалеко|Здесь близко|Тут близко] есть аптека
+r: Есть [здесь рядом|тут рядом|рядом|здесь недалеко|тут недалеко|недалеко|здесь близко|тут близко] аптека
+E: Is there a pharmacy nearby?
+e: Is there a [pharmacy|drugstore] [nearby|near here|close by|around here|close to here]
+D: 1
+W: 11
+
+R: У вас есть другой словарь?
+r: [У вас|У тебя] есть [другой словарь|ещё один словарь]
+r: Есть у [вас|тебя] [другой словарь|ещё один словарь]
+E: Do you have another dictionary?
+e: [Do you have|Have you got] [another|a different|some other] dictionary
+D: 1
+W: 37 9
+
+R: У него очень добрые родители.
+r: [У него очень добрые родители|У него родители очень добрые|Родители у него очень добрые|Его родители очень добрые]
+E: He has very kind parents.
+e: He [has|has got] [very|really] kind parents
+e: His parents are [very|really] kind
+D: 1
+W: 8
+
+R: У меня есть знакомый в Москве, он врач.
+r: У меня есть знакомый в Москве, он [врач|доктор]
+r: [В Москве у меня|У меня в Москве] есть знакомый, он [врач|доктор]
+E: I have an acquaintance in Moscow; he's a doctor.
+e: {I [have|have got] an acquaintance ; in Moscow} [he is|and he is|who is] a [doctor|physician]
+D: 2
+W: 38 13 3
+
+R: У нас есть машина, но она очень старая.
+r: У нас есть автомобиль, но [он|] очень старый
+r: У нас есть машина, но очень старая
+E: We have a car, but it's very old.
+e: We [have|have got|own] a car, but it is [very|really] old
+D: 2
+W: 39
+
+R: В деревне есть школа, больница и почта.
+E: There is a school, a hospital and a post office in the village.
+e: {there is a school, a hospital and a post office ; in the village}
+e: The village has a school, a hospital and a post office
+D: 2
+W: 11
+
+R: Вера говорит, что у неё есть близкая подруга в Москве.
+r: Вера говорит, что у неё есть [близкая подруга|близкий друг] в Москве
+r: Вера говорит, что [в Москве у неё|у неё в Москве] есть [близкая подруга|близкий друг]
+E: Vera says she has a close friend in Moscow.
+e: Vera says [that|] she [has|has got] a close friend in Moscow
+D: 3
+W: 41 0
+
+# oba | Оба or обе | Both of them: оба for men or a man and a woman, обе for two women
+
+R: Мама и тётя обе бухгалтеры.
+r: [Мама|Мать|Моя мама|Моя мать] и [тётя|моя тётя] обе бухгалтеры
+r: И [мама|мать|моя мама|моя мать], и [тётя|моя тётя] бухгалтеры
+E: My mom and my aunt are both accountants.
+e: My [mom|mother] and [my|] aunt are both [accountants|bookkeepers]
+e: Both my [mom|mother] and [my|] aunt are [accountants|bookkeepers]
+e: [Mom|Mother] and my aunt are both [accountants|bookkeepers]
+D: 1
+W: 1
+
+R: Оба проспекта очень красивые.
+r: Оба проспекта очень [красивые|красивы]
+E: Both avenues are very beautiful.
+e: [Both avenues|Both the avenues|Both of the avenues] are [very|really] [beautiful|pretty]
+D: 1
+W: 28
+
+R: Вы оба часто ходите в эту библиотеку?
+r: Вы [оба|обе] часто ходите в эту библиотеку
+r: Вы [оба|обе] ходите в эту библиотеку часто
+E: Do you both often go to this library?
+e: Do [you both|both of you] often go to [this|that] library
+e: Do [you both|both of you] go to [this|that] library often
+D: 2
+W: 5 45 44
+
+R: Мы оба работаем на заводе и часто обедаем вместе.
+r: Мы [оба|обе] работаем на заводе и часто [обедаем вместе|вместе обедаем]
+E: We both work at the factory and often have lunch together.
+e: [We both|Both of us] work [at|in] [the|a] [factory|plant] and often [have|eat] lunch together
+D: 2
+W: 21 45 2
+
+R: Иван и Нина оба работают в больнице.
+r: Иван и Нина оба работают в [больнице|госпитале]
+r: И Иван, и Нина работают в [больнице|госпитале]
+E: Ivan and Nina both work at the hospital.
+e: Ivan and Nina both work [at|in] [the|a] hospital
+e: Both Ivan and Nina work [at|in] [the|a] hospital
+D: 2
+
+R: Борис и Вера врачи, и они оба часто работают поздно вечером.
+r: Борис и Вера [врачи|доктора], [и|] они оба часто работают поздно вечером
+r: Борис и Вера [врачи|доктора], и оба часто работают поздно вечером
+E: Boris and Vera are doctors, and they both often work late in the evening.
+e: Boris and Vera are [doctors|physicians] [and|] [they both|both of them] often work late in the [evening|evenings]
+D: 3
+W: 3 25 45 27
+
+# i.ni | И… и, ни… ни | Both… and: и… и; neither… nor: ни… ни with не on the verb
+
+R: И отец, и дядя — рабочие.
+r: И [мой отец|мой папа], и [мой дядя|дядя] рабочие
+r: [Мой отец|Мой папа] и [мой дядя|дядя] оба рабочие
+r: [Отец|Папа] и дядя оба рабочие
+r: И [отец|папа], и дядя рабочие
+E: Both my father and my uncle are workers.
+e: Both my [father|dad] and my uncle are [workers|laborers]
+e: My [father|dad] and my uncle are both [workers|laborers]
+D: 1
+W: 14 30
+
+R: Ни Вера, ни Анна не курят.
+r: Вера и Анна не курят
+E: Neither Vera nor Anna smokes.
+e: Neither Vera nor Anna [smokes|smoke]
+e: Vera and Anna do not smoke
+e: [Vera does not smoke and neither does Anna|Vera does not smoke, nor does Anna]
+D: 1
+W: 23
+
+R: И Олег, и Ирина любят гулять.
+r: И Олег, и Ирина любят [гулять|ходить гулять]
+r: Олег и Ирина оба любят [гулять|ходить гулять]
+E: Both Oleg and Irina love to go for walks.
+e: Both Oleg and Irina [love|like] [to go for walks|going for walks|to go for a walk|to take walks|taking walks|to walk|walking]
+e: Oleg and Irina both [love|like] [to go for walks|going for walks|to go for a walk|to take walks|taking walks|to walk|walking]
+D: 2
+W: 14 19 7
+
+R: Борис не знает ни Ирину, ни Нину.
+r: Борис не знает ни Ирины, ни Нины
+E: Boris knows neither Irina nor Nina.
+e: Boris does not know [either|] Irina or Nina
+D: 2
+W: 23
+
+R: К сожалению, ни я, ни мой брат не говорим по-русски.
+r: К сожалению, ни я, ни [мой брат|брат] не говорим по-русски
+r: К сожалению, ни [мой брат|брат], ни я не говорим по-русски
+r: [Ни я, ни мой брат|Ни я, ни брат|Ни мой брат, ни я|Ни брат, ни я], к сожалению, не говорим по-русски
+E: Unfortunately, neither my brother nor I speak Russian.
+e: Unfortunately, neither [my brother nor I|I nor my brother] speak Russian
+e: Unfortunately, my brother and I do not speak Russian
+e: Unfortunately, I do not speak Russian and neither does my brother
+D: 3
+W: 16 23
+
+# takoj | Так or такой | такой with an adjective or a noun, так with an adverb or a verb
+
+R: Твоя сестра такая добрая!
+r: [Твоя сестра|Ваша сестра] [такая добрая|так добра]
+E: Your sister is so kind!
+e: Your sister is [so kind|such a kind person]
+D: 1
+W: 36 8
+
+R: Это такая знакомая песня!
+E: That's such a familiar song!
+e: [It is|That is|This is] such a familiar song
+D: 1
+W: 36 12
+
+R: Мы так редко гуляем вместе!
+r: Мы так редко [гуляем вместе|вместе гуляем|ходим гулять вместе|вместе ходим гулять]
+r: Мы [гуляем вместе|вместе гуляем] так редко
+E: We so rarely go for walks together!
+e: We so [rarely|seldom] [go for walks|go for a walk|take walks|take a walk|walk] together
+e: We [go for walks|go for a walk|take walks|take a walk|walk] together so [rarely|seldom]
+D: 1
+W: 34 7 2
+
+R: Я не знал, что ты такой богатый!
+r: Я [не знал|не знала], что [ты такой богатый|ты такая богатая|вы такой богатый|вы такая богатая|вы такие богатые|ты так богат|ты так богата|вы так богаты]
+E: I didn't know you were so rich!
+e: I did not know [that|] you [were|are] so [rich|wealthy]
+D: 2
+W: 36
+
+R: Почему вы всегда так громко разговариваете?
+r: Почему вы всегда [так громко разговариваете|так громко говорите|разговариваете так громко|говорите так громко]
+r: Почему ты всегда [так громко разговариваешь|так громко говоришь|разговариваешь так громко|говоришь так громко]
+E: Why do you always talk so loudly?
+e: Why do you always [talk|speak] so [loudly|loud]
+e: Why are you always talking so [loudly|loud]
+D: 2
+W: 4 31
+
+R: Мне нравится этот город, потому что здесь такие красивые площади и проспекты.
+r: [Мне нравится этот город|Этот город мне нравится], потому что [здесь|тут] [есть|] такие красивые площади и проспекты
+E: I like this city because there are such beautiful squares and avenues here.
+e: I like this [city|town] because there are such [beautiful|pretty] squares and avenues [here|in it]
+e: I like this [city|town] because it has such [beautiful|pretty] squares and avenues
+D: 3
+W: 20 36 26 28

@@ -1,6 +1,7 @@
 # gen.adj.m | Genitive of adjectives: -ого, -его | Masculine and neuter adjectives, ordinals and words like этого, нашего in the genitive
 
 R: У меня нет второго ключа.
+r: Второго ключа у меня нет
 E: I don't have a second key.
 e: I [do not have|have not got] [a|the] second key
 e: I have no second key
@@ -17,6 +18,8 @@ R: Какого роста ваш новый командир?
 r: Какого роста [ваш|твой] новый командир
 r: [Ваш|Твой] новый командир какого роста
 r: Какой рост у [вашего|твоего] нового командира
+r: Какой у [вашего|твоего] нового командира рост
+r: Какого роста у [вас|тебя] новый командир
 E: How tall is your new commander?
 e: [How tall|What height] is your new [commander|commanding officer|CO]
 e: What is your new [commander's|commanding officer's] height
@@ -25,7 +28,7 @@ D: 1
 W: 48
 
 R: У этого пожилого мужчины седые усы.
-r: У этого пожилого [мужчины|человека] седые усы
+r: У этого пожилого [мужчины|человека] [седые усы|усы седые]
 E: This elderly man has a gray mustache.
 e: [This|That] [elderly|older|old] [man|gentleman] has a [gray|white] mustache
 e: [This|That] [elderly|older|old] [man's|gentleman's] mustache is [gray|white]
@@ -34,6 +37,8 @@ W: 34 53 65
 
 R: Я хорошо помню лицо этого молодого человека.
 r: Я хорошо помню лицо этого [молодого человека|молодого мужчины|парня]
+r: Лицо этого [молодого человека|молодого мужчины|парня] я хорошо помню
+r: Я помню лицо этого [молодого человека|молодого мужчины|парня] хорошо
 E: I remember this young man's face well.
 e: I remember [this|that] young man's face well
 e: I remember the face of [this|that] young man well
@@ -46,6 +51,8 @@ r: {Позади нашего общежития ; (они) строят нов�
 r: Новый спортзал строят позади нашего общежития
 r: {За нашим общежитием ; (они) строят новый спортзал}
 r: Новый спортзал строят за нашим общежитием
+r: {[Позади нашего общежития|За нашим общежитием] ; строится новый спортзал}
+r: Новый спортзал строится [позади нашего общежития|за нашим общежитием]
 E: They are building a new gym behind our dorm.
 e: {They are [building|constructing] a new [gym|gymnasium] ; [behind|in back of] our [dorm|dormitory]}
 e: {A new [gym|gymnasium] is being [built|constructed] ; [behind|in back of] our [dorm|dormitory]}
@@ -75,7 +82,7 @@ D: 1
 W: 22
 
 R: У твоей младшей сестры карие глаза?
-r: [У твоей|У вашей] младшей сестры карие глаза
+r: [У твоей|У вашей] младшей сестры [карие глаза|глаза карие]
 E: Does your younger sister have brown eyes?
 e: Does your [younger|little|kid] sister have brown eyes
 e: Are your [younger|little|kid] sister's eyes brown
@@ -136,6 +143,7 @@ W: 69
 R: Мы летим в Москву двенадцатого марта.
 r: {Мы [летим|полетим] в Москву ; [двенадцатого|12|12-го] марта}
 r: Мы [двенадцатого|12|12-го] марта [летим|полетим] в Москву
+r: Мы [летим|полетим] [двенадцатого|12|12-го] марта в Москву
 E: We are flying to Moscow on March 12th.
 e: {We [are flying|fly|will fly|will be flying|are going to fly] to Moscow ; (on) [March [12|12th|twelfth]|March the [12th|twelfth]|the [12th|twelfth] of March|12 March|12th March]}
 D: 2
@@ -150,6 +158,7 @@ D: 3
 # age.who | Age | Мне двадцать лет: the person in the dative, then the number and год, года or лет
 
 R: Сколько ей лет?
+r: Ей сколько лет
 E: How old is she?
 e: [What is her age|What age is she]
 D: 1
@@ -163,7 +172,7 @@ D: 1
 W: 19
 
 R: Ему только два года, но он уже хорошо говорит.
-r: Ему [только|всего|лишь] [два|2] года, [но|а] (он) уже хорошо говорит
+r: Ему [только|всего|лишь] [два|2] года, [но|а] (он) уже [хорошо говорит|говорит хорошо]
 E: He is only two years old, but he already speaks well.
 e: He is [only|just] [2|2 years old], [but|yet] (he) [already speaks well|already talks well|speaks well already|talks well already|is already speaking well|is already talking well]
 D: 2
@@ -194,14 +203,14 @@ D: 2
 W: 67 29
 
 R: Где письмо, которое лежало на моём столе?
-r: Где письмо, которое [лежало|было] [на моём столе|у меня на столе]
+r: Где (то) письмо, которое [лежало|было] [на моём столе|у меня на столе]
 E: Where is the letter that was lying on my desk?
 e: Where is the letter [that|which] [was lying|was|lay|was sitting] on my [desk|table]
 D: 2
 W: 29
 
 R: Я знаю женщину, которая построила этот дом.
-r: Я знаю женщину, которая [построила|строила] этот дом
+r: Я знаю (ту) женщину, которая [построила|строила] этот дом
 E: I know the woman who built this house.
 e: I know [the|a] [woman|lady] [who|that] built [this|that] [house|building]
 D: 2
@@ -209,20 +218,22 @@ W: 21 29 60
 
 R: У меня есть друг, который очень похож на тебя.
 r: У меня есть [друг, который очень похож|подруга, которая очень похожа] на [тебя|вас]
+r: У меня есть друг, который очень на [тебя|вас] похож
+r: У меня есть подруга, которая очень на [тебя|вас] похожа
 E: I have a friend who looks a lot like you.
 e: I [have|have got] a friend [who|that] [looks a lot like you|looks very much like you|looks very similar to you|resembles you a lot|resembles you very much|resembles you closely|is very similar to you|is a lot like you|is very much like you|really looks like you|really resembles you]
 D: 2
 W: 29 45 46
 
 R: Ты знаешь мужчину, который стоит позади Анны?
-r: [Ты знаешь|Вы знаете] [мужчину|человека], который стоит [позади Анны|за Анной]
+r: [Ты знаешь|Вы знаете] (того) [мужчину|человека], который стоит [позади Анны|за Анной]
 E: Do you know the man who is standing behind Anna?
 e: Do you know the [man|guy] [[who|that] [is standing|stands]|standing] [behind|in back of] Anna
 D: 2
 W: 34 29 41
 
 R: Солдаты, которые строили этот мост, жили в нашей деревне.
-r: Солдаты, которые [строили|построили] этот мост, жили в нашей деревне
+r: (Те) солдаты, которые [строили|построили] этот мост, жили [в нашей деревне|у нас в деревне]
 E: The soldiers who built this bridge lived in our village.
 e: The soldiers [who|that] [built|were building] [this|that] bridge [lived|were living] in our village
 D: 3
@@ -231,27 +242,28 @@ W: 29 60
 # kot.case | Который in other cases | Который as an object or after a preposition: its case comes from its job in its own clause
 
 R: Где словарь, который я купил?
-r: Где словарь, который я [купил|купила]
+r: Где (тот) словарь, который я [купил|купила]
 E: Where is the dictionary that I bought?
 e: Where is the dictionary [that|which|] I [bought|purchased]
 D: 2
 W: 29
 
 R: Платье, которое она выбрала, слишком короткое.
+r: (То) платье, которое она выбрала, слишком [короткое|коротко]
 E: The dress she chose is too short.
 e: The dress [that|which|] she [chose|picked|picked out|selected|has chosen|has picked|has picked out|has selected] is too short
 D: 2
 W: 29 28
 
 R: Это лейтенант, которого я встретил в аэропорту.
-r: Это лейтенант, которого я [встретил|встретила|встречал|встречала] в аэропорту
+r: Это (тот) лейтенант, которого я [встретил|встретила|встречал|встречала] в аэропорту
 E: This is the lieutenant I met at the airport.
 e: [This|That|He] is the lieutenant [that|who|whom|] I [met|ran into|encountered|picked up] [at|in] the airport
 D: 2
 W: 29 11
 
 R: Это здание, в котором работает моя жена.
-r: Это здание, [в котором|где] [работает моя жена|моя жена работает]
+r: Это (то) здание, [в котором|где] [работает моя жена|моя жена работает]
 E: This is the building where my wife works.
 e: [This|That|It] is the building [where my wife works|where my wife is working|in which my wife works|[that|which|] my wife works [in|at]]
 D: 2
@@ -285,7 +297,7 @@ D: 2
 W: 42
 
 R: Пока мы бегали вокруг озера, он спал в машине.
-r: {[Пока|Когда] мы бегали вокруг озера ; он спал в машине}
+r: {[Пока|Когда] мы бегали вокруг озера ; он спал в [машине|автомобиле]}
 E: While we were running around the lake, he was sleeping in the car.
 e: {[While|When] we [were running|ran|were jogging|jogged] around the lake ; he [was sleeping|slept|was asleep] in the car}
 D: 2
@@ -302,6 +314,7 @@ W: 60
 R: Когда я её встретил, я сразу вспомнил её имя.
 r: [Когда я [её встретил|встретил её], (я) сразу вспомнил|Когда я [её встретила|встретила её], (я) сразу вспомнила] [её имя|как её зовут]
 r: [Я сразу вспомнил [её имя|как её зовут], когда (я) [её встретил|встретил её]|Я сразу вспомнила [её имя|как её зовут], когда (я) [её встретила|встретила её]]
+r: [Когда я [её встретил|встретил её], (я) вспомнил её имя сразу|Когда я [её встретила|встретила её], (я) вспомнила её имя сразу]
 E: When I met her, I immediately remembered her name.
 e: {When I [met|ran into] her ; I [immediately|at once|instantly] [remembered|recalled] her [name|first name]}
 e: {When I [met|ran into] her ; I [remembered|recalled] her [name|first name] [immediately|at once|right away|instantly]}
@@ -341,6 +354,7 @@ W: 18
 R: Они часто звонят друг другу.
 r: Они часто друг другу звонят
 r: Они звонят друг другу часто
+r: Они друг другу часто звонят
 E: They often call each other.
 e: They [often|frequently] [call|phone|telephone] [each other|one another]
 e: They [call|phone|telephone] [each other|one another] [often|frequently|a lot]
@@ -359,6 +373,7 @@ R: Мы живём недалеко друг от друга.
 r: Мы живём [недалеко|близко] друг от друга
 r: Мы живём друг от друга недалеко
 r: Мы не живём далеко друг от друга
+r: Мы живём близко друг к другу
 E: We don't live far from each other.
 e: We [do not live far from|live not far from|live close to|live near|live near to] [each other|one another]
 e: We [do not live far apart|live close together]
@@ -368,6 +383,7 @@ W: 18
 R: Почему вы никогда не говорите друг о друге?
 r: Почему вы никогда не [говорите|рассказываете] друг о друге
 r: Почему вы никогда друг о друге не [говорите|рассказываете]
+r: Почему вы друг о друге никогда не [говорите|рассказываете]
 E: Why do you never talk about each other?
 e: Why do you (two|guys) never [talk|speak] [about|of] [each other|one another]
 e: Why don't you (two|guys) ever [talk|speak] [about|of] [each other|one another]
@@ -377,6 +393,7 @@ W: 18
 
 R: Они встретили друг друга, когда учились в институте.
 r: {Они [встретили друг друга|встретились|познакомились] ; когда (они) учились в институте}
+r: {Они [познакомились|встретились] друг с другом ; когда (они) учились в институте}
 E: They met each other when they were studying at the institute.
 e: {They met (each other|one another) ; [when|while] they [were studying at|studied at|were students at|were at|attended|were attending] [the institute|an institute|the college|college]}
 e: {They met (each other|one another) ; [when|while] they [were studying|studied|were students|were] in college}

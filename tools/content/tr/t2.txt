@@ -1,0 +1,396 @@
+// Lesson 2 (all): gender, мой / наш / твой / ваш, ты and вы, не and нет; then names, ranks, jobs and classroom things.
+// Every numbered word of the lesson is on a W: line. Only nominative sentences without verbs (the level of Lesson 2).
+
+# gender | Он, она, оно | Он, она, оно and они stand for people and for things of each gender
+
+R: Это не он, это она.
+r: Это не он [это|а] она
+E: That's not him, that's her.
+e: [That|It] is not him [it|that] is her
+e: This is not him it is her
+e: [That|It] is not him but her
+e: It is not he it is she
+D: 1
+W: 34
+
+R: Она лётчик, а он механик.
+E: She's a pilot, and he's a mechanic.
+e: She is a pilot [and|but|while|whereas] he is a mechanic
+D: 1
+W: 24 29
+
+R: Окно не тут, оно там.
+r: Окно не тут [оно|а] там
+E: The window isn't here, it's over there.
+e: The window is not here [it is|but|but it is] [over there|there]
+D: 1
+W: 36 34
+
+R: Она не медсестра, она доктор.
+r: Она не медсестра [она|а] доктор
+E: She isn't a nurse, she's a doctor.
+e: She is not a nurse [she is|but|but she is] a [doctor|physician]
+D: 1
+W: 27 34 6
+
+R: Это не мой ключ, он твой.
+r: Это не мой ключ [он|это|а] [твой|ваш]
+E: This isn't my key, it's yours.
+e: [This|That|It] is not my key [it is|but|but it is] yours
+e: [This|That] key is not mine [it is|but|but it is] yours
+D: 2
+W: 34 30 20 47
+
+R: Папка и газета не тут, они там.
+r: Папка и газета не тут [они|а] там
+E: The folder and the newspaper aren't here, they're over there.
+e: The folder and [the|] newspaper are not here [they are|but|but they are] [over there|there]
+D: 2
+W: 38 3 34 37
+
+# moj | Мой, моя, моё | Мой, моя, моё agree with the thing owned, not with the owner
+
+R: Мой журнал дома.
+E: My magazine is at home.
+e: My [magazine|journal] is at home
+D: 1
+W: 30 8
+
+R: Мой командир — майор.
+E: My commander is a major.
+e: My [commander|commanding officer|CO] is a major
+D: 1
+W: 30 22 25
+
+R: Моё звание — капрал.
+E: My rank is corporal.
+D: 1
+W: 30 18
+
+R: Моя папка и мой учебник дома.
+E: My folder and my textbook are at home.
+e: My folder and [my|] textbook are at home
+D: 2
+W: 30 38 49
+
+R: Где моя книга — тут или дома?
+r: Где моя книга [тут или дома|дома или тут]
+E: Where's my book, here or at home?
+e: Where is my book [here or at home|at home or here]
+D: 2
+W: 4 30 21 10
+
+R: Моя ручка там, где бумага.
+E: My pen is over there, where the paper is.
+e: My pen is [over there|there] where the paper is
+D: 3
+W: 30 41 4 0
+
+# nash | Наш, наша, наше | Наш, наша, наше: what belongs to us, agreeing with the thing owned
+
+R: Наша казарма там.
+E: Our barracks is over there.
+e: Our barracks [is|are] [over there|there]
+D: 1
+W: 33 13
+
+R: Это не наш институт.
+E: This isn't our institute.
+e: [This|That|It] is not our institute
+D: 1
+W: 33 12 34
+
+R: Наш генерал тут или дома?
+r: Наш генерал [тут или дома|дома или тут]
+E: Is our general here or at home?
+e: Is our general [here or at home|at home or here|here or home|home or here]
+D: 1
+W: 33 5 10
+
+R: Мы тут, а наш капитан дома.
+E: We're here, and our captain is at home.
+e: We are here [and|but|while] our captain is [at home|home]
+D: 2
+W: 32 33 17
+
+R: Наше окно там, а наша доска тут.
+E: Our window is over there, and our board is here.
+e: Our window is [over there|there] [and|but|while] our [board|blackboard|whiteboard|chalkboard] is here
+D: 2
+W: 33
+
+R: Наша медсестра — Нина, а наш доктор — Борис.
+E: Our nurse is Nina, and our doctor is Boris.
+e: Our nurse is Nina [and|while] our [doctor|physician] is Boris
+D: 2
+W: 33 27 6
+
+# ty.vy | Ты or вы | Ты and твой to a friend; вы and ваш to a stranger, a superior or a group
+
+R: Анна, ты студентка?
+r: Анна [ты|вы] студентка
+E: Anna, are you a student?
+e: Anna are you a [student|college student]
+D: 1
+W: 48 46
+
+R: Олег и Ирина, вы дома?
+E: Oleg and Irina, are you at home?
+e: Oleg and Irina are you [at home|home]
+D: 1
+W: 2
+
+R: Вы инженер или механик?
+r: [Ты|Вы] инженер или механик
+E: Are you an engineer or a mechanic?
+D: 1
+W: 2 11 29 10
+
+R: Здравствуйте, вы наш доктор?
+E: Hello, are you our doctor?
+e: [Hello|Hi] are you our [doctor|physician]
+D: 1
+W: 9 2 33 6
+
+R: Иван, где твой карандаш?
+r: Иван где [твой|ваш] карандаш
+r: Где [твой|ваш] карандаш Иван
+E: Ivan, where's your pencil?
+e: Ivan where is your pencil
+e: Where is your pencil Ivan
+D: 1
+W: 4 47 19
+
+R: Полковник, это ваша папка?
+r: Полковник это [ваша|твоя] папка
+r: Это [ваша|твоя] папка полковник
+E: Colonel, is this your folder?
+e: Colonel is [this|that] your folder
+e: Is [this|that] your folder Colonel
+D: 1
+W: 40 1 38
+
+R: Вера, твоя газета там, а мой журнал тут.
+r: Вера [твоя|ваша] газета там а мой журнал тут
+E: Vera, your newspaper is over there, and my magazine is here.
+e: Vera your newspaper is [over there|there] [and|but|while] my [magazine|journal] is here
+D: 2
+W: 47 3 30 8
+
+# ne.net | Не or нет | Нет answers "no"; не stands right before the word it denies
+
+R: Нет, я не капрал.
+E: No, I'm not a corporal.
+D: 1
+W: 35 51 34 18
+
+R: Нет, это не моя бумага.
+E: No, this isn't my paper.
+e: No [this|that|it] is not my paper
+e: No [this|that] paper is not mine
+D: 1
+W: 35 34 30 0
+
+R: Он не рядовой, он сержант.
+r: Он не рядовой [он|а] сержант
+E: He isn't a private, he's a sergeant.
+e: He is not a private [he is|but|but he is] a sergeant
+D: 1
+W: 34 42 43
+
+R: Я не студентка, я медсестра.
+r: Я не [студентка [я|а] медсестра|студент [я|а] медбрат]
+E: I'm not a student, I'm a nurse.
+e: I am not a [student|college student] [I am|but|but I am] a nurse
+D: 1
+W: 51 34 46 27
+
+R: Нет, это ручка, а не карандаш.
+r: Нет это не карандаш а ручка
+E: No, this is a pen, not a pencil.
+e: No [this|that|it] is a pen [not|and not] a pencil
+e: No [this|that|it] is not a pencil [it is|but|but it is] a pen
+D: 2
+W: 35 41 19 34
+
+R: Наш командир не полковник, а подполковник.
+r: Наш командир не полковник [а|он] подполковник
+E: Our commander isn't a colonel but a lieutenant colonel.
+e: Our [commander|commanding officer|CO] is not a colonel [but|he is|she is|but he is|but she is] a lieutenant colonel
+D: 2
+W: 33 22 34 40 39
+
+# v.people | Names, ranks and jobs | Introducing yourself and saying who is who
+
+R: Как вас зовут, лейтенант?
+r: Как [вас|тебя] зовут лейтенант
+r: Лейтенант как [вас|тебя] зовут
+E: What's your name, Lieutenant?
+e: What is your name Lieutenant
+e: Lieutenant what is your name
+D: 1
+W: 14 23
+
+R: Здравствуйте, как ваша фамилия?
+r: [Здравствуйте как ваша фамилия|Здравствуй как твоя фамилия]
+E: Hello, what's your last name?
+e: [Hello|Hi] what is your [last name|surname|family name]
+D: 1
+W: 9 15
+
+R: Меня зовут Борис, я инженер.
+r: Меня зовут Борис [и|] я инженер
+E: My name is Boris, and I'm an engineer.
+e: My name is Boris [and|] I am an engineer
+D: 1
+W: 28 51 11
+
+R: Иван — студент или курсант?
+E: Is Ivan a student or a cadet?
+e: Is Ivan a [student|college student] or a cadet
+D: 1
+W: 45 10
+
+R: Вера — медсестра или студентка?
+E: Is Vera a nurse or a student?
+e: Is Vera a nurse or a [student|college student]
+D: 1
+W: 27 46 10
+
+R: Антон — медбрат, а не доктор.
+r: Антон не доктор а медбрат
+E: Anton is a nurse, not a doctor.
+e: Anton is a [nurse|male nurse] [not|and not] a [doctor|physician]
+e: Anton is not a [doctor|physician] [but|he is|but he is] a [nurse|male nurse]
+D: 1
+W: 26 34 6
+
+R: Какое ваше звание — капитан или майор?
+r: Какое [ваше|твоё] звание [капитан или майор|майор или капитан]
+E: What's your rank, captain or major?
+e: What is your rank [captain or major|major or captain]
+D: 2
+W: 16 17 25 10
+
+R: Олег — морпех, а Борис — лётчик.
+E: Oleg is a marine, and Boris is a pilot.
+e: Oleg is a marine [and|but|while] Boris is a pilot
+D: 2
+W: 31 24
+
+R: Кто там — генерал или полковник?
+E: Who's over there, a general or a colonel?
+e: Who is [over there|there] [a general or a colonel|the general or the colonel]
+D: 2
+W: 5 40 10
+
+R: Капрал и ефрейтор тут, а сержант дома.
+E: The corporal and the PFC are here, and the sergeant is at home.
+e: The corporal and [the|] [PFC|private first class] are here [and|but|while] the sergeant is [at home|home]
+D: 2
+W: 18 7 43
+
+R: Лейтенант — лётчик, а капитан — инженер.
+E: The lieutenant is a pilot, and the captain is an engineer.
+e: The lieutenant is a pilot [and|but|while] the captain is an engineer
+D: 2
+W: 23 24 17 11
+
+# v.class | Classroom and base | Things in the classroom, the institute and the barracks; что and где
+
+R: Что это, ключ?
+E: What's this, a key?
+e: What is [this|that|it] a key
+D: 1
+W: 50 20
+
+R: Это книга или учебник?
+E: Is this a book or a textbook?
+e: Is [this|that|it] a book or a textbook
+D: 1
+W: 21 49 10
+
+R: Это не стена, это доска.
+r: Это не стена [это|а] доска
+E: That's not a wall, that's a board.
+e: [This|That|It] is not a wall [it is|but|but it is] a [board|blackboard|whiteboard|chalkboard]
+e: That is not a wall that is a [board|blackboard|whiteboard|chalkboard]
+e: This is not a wall this is a [board|blackboard|whiteboard|chalkboard]
+D: 1
+W: 44 34
+
+R: Институт там, а казарма тут.
+E: The institute is over there, and the barracks is here.
+e: The institute is [over there|there] [and|but|while] the barracks [is|are] here
+D: 1
+W: 12 13
+
+R: Что это — журнал или газета?
+r: Что это [журнал или газета|газета или журнал]
+E: What's this, a magazine or a newspaper?
+e: What is [this|that|it] [a magazine or a newspaper|a newspaper or a magazine]
+D: 2
+W: 50 8 3 10
+
+R: Где твой учебник и твоя книга?
+r: Где [твой учебник и твоя книга|ваш учебник и ваша книга]
+E: Where are your textbook and your book?
+e: Where are your textbook and [your|] book
+D: 2
+W: 4 47 49 21
+
+R: Карандаш и бумага тут, а ручка там.
+E: The pencil and the paper are here, and the pen is over there.
+e: The pencil and [the|] paper are here [and|but|while] [the|a] pen is [over there|there]
+e: A pencil and [some|] paper are here [and|but|while] [a|the] pen is [over there|there]
+D: 2
+W: 19 0 41
+
+# mix | Mixed review | This lesson's words with это, кто, где, да, и and а from Lesson 1
+
+R: Здравствуйте, я рядовой Иванов.
+E: Hello, I'm Private Ivanov.
+e: [Hello|Hi] I am Private Ivanov
+D: 1
+W: 9 51 42
+
+R: Ты тут, а мы дома.
+r: [Ты|Вы] тут а мы дома
+E: You're here, and we're at home.
+e: You are here [and|but|while] we are [at home|home]
+D: 1
+W: 48 32
+
+R: Где они, тут или дома?
+r: Где они [тут или дома|дома или тут]
+E: Where are they, here or at home?
+e: Where are they [here or at home|at home or here|here or home|home or here]
+D: 1
+W: 4 37 10
+
+R: Ваш ключ и ваша папка тут.
+r: [Ваш ключ и ваша папка тут|Твой ключ и твоя папка тут]
+E: Your key and your folder are here.
+e: Your key and [your|] folder are here
+D: 1
+W: 1 20 38
+
+R: Да, я механик, а она инженер.
+E: Yes, I'm a mechanic, and she's an engineer.
+e: Yes I am a mechanic [and|but|while] she is an engineer
+D: 2
+W: 51 29 11
+
+R: Подполковник тут, а где майор?
+E: The lieutenant colonel is here, but where's the major?
+e: The lieutenant colonel is here [but|and] where is the major
+D: 2
+W: 39 4 25
+
+R: Это наша казарма, а там институт.
+r: Это наша казарма а [там институт|институт там]
+E: This is our barracks, and the institute is over there.
+e: [This|That] is our barracks [and|while] the institute is [over there|there]
+e: [This|That] is our barracks and over there is the institute
+D: 2
+W: 33 13 12

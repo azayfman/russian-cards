@@ -1,0 +1,523 @@
+# v.post | At the post office | Envelopes, stamps, small parcels, packages, forms, the mail carrier and money transfers
+
+R: Дайте, пожалуйста, конверт и две марки.
+r: [Дайте|Дай] (мне) пожалуйста конверт и [две|2] марки
+r: Пожалуйста [дайте|дай] (мне) конверт и [две|2] марки
+r: [Дайте|Дай] (мне) конверт и [две|2] марки пожалуйста
+r: [Дайте|Дай] пожалуйста мне конверт и [две|2] марки
+E: Please give me an envelope and two stamps.
+e: Please give me an envelope and two [stamps|postage stamps]
+e: Give me an envelope and two [stamps|postage stamps] (please)
+e: [Can|Could|May] I have an envelope and two [stamps|postage stamps] (please)
+D: 1
+W: 21 24
+
+R: Положи эти письма в ящик стола.
+r: [Положи|Положите] эти письма в ящик [стола|письменного стола]
+E: Put these letters in the desk drawer.
+e: Put these letters [in|into] the [desk drawer|drawer of the desk|table drawer|drawer of the table]
+D: 1
+W: 74
+
+R: Я хочу отправить бандероль в Москву.
+r: (Я) хочу [отправить|послать] {[бандероль|маленькую посылку] ; в Москву}
+E: I want to send a small parcel to Moscow.
+e: I [want|would like] to send a [small parcel|small package|parcel] to Moscow
+D: 1
+W: 0 38
+
+R: Где можно взять бланк для посылки?
+r: Где [можно|мне можно|я могу|мне] [взять|получить] бланк для посылки
+r: Где взять бланк для посылки
+E: Where can I get a form for a package?
+e: Where can [I|you|we|one] [get|pick up|take] [a|the] form for [a|the|my] [package|parcel]
+e: Where can [I|you|we|one] [get|pick up] [a|the] [package|parcel] form
+D: 1
+W: 3 51
+
+R: Почтальон каждое утро кладёт письма в наш почтовый ящик.
+r: {каждое утро ; почтальон кладёт письма в наш почтовый ящик}
+r: Почтальон каждое утро кладёт письма в наш почтовый ящик
+E: Every morning the mail carrier puts letters in our mailbox.
+e: {[every morning|each morning] ; the [mail carrier|mailman|postman|letter carrier] puts [the|] letters [in|into] our mailbox}
+D: 2
+W: 53 75
+
+R: Вашу посылку доставят через три дня.
+r: {[Вашу|Твою] посылку доставят ; через [три|3] дня}
+r: {[Ваша|Твоя] посылка будет доставлена ; через [три|3] дня}
+E: Your package will be delivered in three days.
+e: {[in three days|three days from now] ; your [package|parcel] will be delivered}
+e: {[in three days|three days from now] ; they will deliver your [package|parcel]}
+D: 2
+W: 51 11
+
+R: Почтовое отделение на нашей улице закрывается в шесть часов.
+r: [Почтовое отделение|Почта] на нашей улице закрывается в [шесть|6] (часов)
+E: The post office on our street closes at six o'clock.
+e: The post office (branch) [on|in] our street closes at [six|six o'clock]
+D: 2
+W: 54
+
+R: Каждый месяц Иван отправляет родителям денежный перевод.
+r: {каждый месяц ; Иван [отправляет|посылает] {(своим) родителям ; [денежный перевод|перевод]}}
+r: Иван каждый месяц [отправляет|посылает] {(своим) родителям ; [денежный перевод|перевод]}
+E: Every month Ivan sends his parents a money transfer.
+e: {[every month|each month] ; Ivan sends his parents a [money transfer|wire transfer|transfer]}
+e: {[every month|each month] ; Ivan sends a [money transfer|wire transfer|transfer] to his parents}
+e: {[every month|each month] ; Ivan [wires|sends|transfers] money to his parents}
+e: {[every month|each month] ; Ivan [wires|sends] his parents money}
+D: 2
+W: 39 38
+
+# v.shop | Shopping online | Orders, delivery, payment, reviews, goods and services
+
+R: Доставка на дом бесплатная.
+r: Доставка на дом [бесплатно|бесплатна]
+E: Home delivery is free.
+e: [Home delivery|Delivery to your home|Delivery to your door|Delivery to the house] is free (of charge)
+D: 1
+W: 10 1
+
+R: Мой заказ ещё не пришёл.
+r: [Мой|] заказ [ещё|пока|до сих пор|всё ещё] не пришёл
+E: My order hasn't arrived yet.
+e: My order [has not arrived|has not come|did not arrive|did not come|is not here] yet
+e: My order [still has not arrived|still has not come|is still not here]
+D: 1
+W: 15
+
+R: Вчера я заказала новую куртку в сети.
+r: {вчера ; я [заказала|заказал] (себе) {новую куртку ; [в сети|в интернете|по интернету|через интернет|онлайн]}}
+r: Я вчера [заказала|заказал] (себе) {новую куртку ; [в сети|в интернете|по интернету|через интернет|онлайн]}
+E: Yesterday I ordered a new jacket online.
+e: {yesterday ; I ordered a new jacket [online|on the Internet|on the net|over the Internet]}
+D: 1
+W: 16 67
+
+R: Оплата доставки — двести рублей.
+r: Оплата [доставки|за доставку] [двести|200] рублей
+r: Доставка стоит [двести|200] рублей
+r: [Стоимость|Цена] доставки [двести|200] рублей
+r: Плата за доставку [двести|200] рублей
+E: The delivery fee is two hundred rubles.
+e: The [delivery fee|delivery charge|fee for delivery|charge for delivery|payment for delivery] is 200 rubles
+e: Delivery costs 200 rubles
+D: 1
+W: 30 10
+
+R: Какие услуги предлагает ваша фирма?
+r: Какие услуги [предлагает [ваша|твоя] [фирма|компания]|[ваша|твоя] [фирма|компания] предлагает]
+E: What services does your company offer?
+e: [What|Which] services does your [company|firm] offer
+e: [What|Which] services is your [company|firm] offering
+D: 1
+W: 71 55
+
+R: По телевизору слишком много рекламы.
+r: {[по телевизору|на телевидении] ; слишком много рекламы}
+r: По телевизору показывают слишком много рекламы
+E: There are too many commercials on TV.
+e: {there [are too many commercials|are too many ads|are too many advertisements|is too much advertising] ; on [TV|television]}
+e: [TV|Television] has too [many commercials|many ads|much advertising]
+D: 1
+W: 58
+
+R: Перед покупкой я всегда читаю отзывы.
+r: {перед покупкой ; я всегда читаю отзывы}
+r: Я [перед покупкой всегда|всегда перед покупкой] читаю отзывы
+r: {[перед тем как|прежде чем] купить [что-нибудь|что-то|] ; я всегда читаю отзывы}
+r: {[перед тем как|прежде чем] [что-нибудь|что-то] купить ; я всегда читаю отзывы}
+E: Before I buy something, I always read the reviews.
+e: {before [buying|buying something|buying anything|a purchase|making a purchase|I buy something|I buy anything] ; I always read [the reviews|reviews|the feedback|feedback|customer reviews|the customer reviews]}
+D: 2
+W: 33
+
+R: Анна написала плохой отзыв о доставке.
+r: Анна [написала|оставила] {[плохой|отрицательный|негативный] отзыв ; [о доставке|про доставку]}
+E: Anna wrote a bad review of the delivery.
+e: Anna [wrote|has written|posted|has posted|left|has left] a [bad|negative|poor] review [of|about] the delivery
+D: 2
+W: 32 10
+
+R: В этом магазине огромное количество товаров.
+r: В этом магазине (есть) огромное количество [товаров|товара]
+r: В этом магазине (есть) огромное число товаров
+r: У этого магазина (есть) огромное [количество|число] товаров
+E: This store has a huge amount of merchandise.
+e: This [store|shop] has [a huge|a tremendous|an enormous|a vast] [amount|quantity] of [merchandise|goods]
+e: This [store|shop] has [a huge|a tremendous|an enormous|a vast] number of [goods|products|items]
+e: {there is [a huge|a tremendous|an enormous|a vast] [amount|quantity] of [merchandise|goods] ; in this [store|shop]}
+e: {there are [a huge|a tremendous|an enormous|a vast] number of [goods|products|items] ; in this [store|shop]}
+D: 2
+W: 29 20 70
+
+R: Многие потребители выбирают самые дешёвые товары.
+r: Многие потребители выбирают [самые|наиболее] дешёвые товары
+r: Много потребителей [выбирают|выбирает] [самые|наиболее] дешёвые товары
+E: Many consumers choose the cheapest goods.
+e: [Many|A lot of|Lots of] consumers [choose|pick|select] the cheapest [goods|products|merchandise|items]
+D: 2
+W: 52 6 70
+
+R: У меня есть предложение: давай закажем ужин на дом.
+r: У меня (есть) предложение [давай|давайте] закажем ужин [на дом|домой|с доставкой на дом|с доставкой]
+r: У меня (есть) предложение [давай|давайте] закажем доставку ужина (на дом)
+E: I have a suggestion: let's have dinner delivered.
+e: I have a [suggestion|proposal] let us [have dinner delivered|get dinner delivered|have dinner delivered home|get dinner delivered home|order dinner in|order in dinner|order dinner for delivery|order dinner for home delivery|order dinner to the house]
+D: 2
+W: 56 16
+
+# v.net | Networks, devices and apps | Connecting, downloading, updating, saving, searching and getting support
+
+R: Подключи ноутбук к сети.
+r: [Подключи|Подключите] ноутбук к сети
+E: Connect the laptop to the network.
+e: [Connect|Hook up] [the|your] laptop to the [network|Internet]
+e: Hook [the|your] laptop up to the [network|Internet]
+D: 1
+W: 42 67
+
+R: Скачай это приложение, оно бесплатное.
+r: [Скачай|Скачайте|Загрузи|Загрузите] это приложение [оно бесплатное|оно бесплатно|это бесплатно]
+E: Download this app; it's free.
+e: Download this [app|application] [it is free|it is free of charge|it costs nothing]
+D: 1
+W: 61 57 1
+
+R: Каким поисковиком ты пользуешься?
+r: [Каким поисковиком ты пользуешься|Каким поисковиком вы пользуетесь|Ты каким поисковиком пользуешься|Вы каким поисковиком пользуетесь]
+r: [Какой поисковик ты используешь|Какой поисковик вы используете]
+E: Which search engine do you use?
+e: [Which|What] search engine [do you use|are you using]
+D: 1
+W: 47 49
+
+R: Беспроводная сеть здесь доступна всем.
+r: [Беспроводная сеть здесь|Здесь беспроводная сеть] доступна [всем|для всех|каждому]
+r: Беспроводная сеть доступна здесь [всем|для всех|каждому]
+E: The wireless network here is available to everyone.
+e: The [wireless network|Wi-Fi|wifi|wireless Internet] here is [available|accessible|open] to [everyone|everybody]
+e: {here ; the [wireless network|Wi-Fi|wifi|wireless Internet] is [available|accessible|open] to [everyone|everybody]}
+D: 2
+W: 2 67 13
+
+R: В деревне у бабушки очень плохая связь.
+r: [В деревне у [бабушки|моей бабушки]|У [бабушки|моей бабушки] в деревне|В бабушкиной деревне|В деревне [бабушки|моей бабушки]] [очень плохая связь|связь очень плохая]
+r: Связь [в деревне у [бабушки|моей бабушки]|у [бабушки|моей бабушки] в деревне|в бабушкиной деревне] очень плохая
+E: The connection is very bad in Grandma's village.
+e: {the connection is very [bad|poor] ; in [grandma's|my grandma's|grandmother's|my grandmother's] village}
+e: {[the reception|reception|the signal|the cell service|cell service|cell reception|the cell reception|the phone signal] is very [bad|poor] ; in [grandma's|my grandma's|grandmother's|my grandmother's] village}
+e: [Grandma's|My grandma's|Grandmother's|My grandmother's] village has a very [bad|poor] connection
+D: 2
+W: 60
+
+R: В казарме у солдат нет доступа к сети.
+r: {[в казарме|в казармах] ; у солдат нет доступа [к сети|к интернету|в сеть|в интернет]}
+r: У солдат [в казарме|в казармах] нет доступа [к сети|к интернету|в сеть|в интернет]
+r: {[в казарме|в казармах] ; солдаты не имеют доступа [к сети|к интернету|в сеть|в интернет]}
+E: In the barracks the soldiers have no access to the Internet.
+e: {in the barracks ; [the|] soldiers [do not have|have no] access to the [network|Internet]}
+e: {in the barracks ; [the|] soldiers [do not have|have no] [network|Internet] access}
+e: {in the barracks ; there is no [network|Internet] access for [the|] soldiers}
+D: 2
+W: 12 67
+
+R: На занятиях нельзя использовать мобильные устройства.
+r: {[на занятиях|на уроках|на занятии|на уроке|во время занятий|во время уроков|во время занятия|во время урока] ; [нельзя|тебе нельзя|вам нельзя|запрещено] [использовать мобильные устройства|пользоваться мобильными устройствами]}
+r: [Тебе|Вам] [на занятиях|на уроках|на занятии|на уроке|во время занятий|во время уроков|во время занятия|во время урока] нельзя [использовать мобильные устройства|пользоваться мобильными устройствами]
+E: You aren't allowed to use mobile devices in class.
+e: {[in class|during class|in classes|during classes] ; you [are not allowed to|cannot|may not|must not] use mobile devices}
+e: {[in class|during class|in classes|during classes] ; mobile devices [are not allowed|may not be used|cannot be used|must not be used]}
+e: {[in class|during class|in classes|during classes] ; [the|] use of mobile devices is not allowed}
+D: 2
+W: 19 73
+
+R: Брат загрузил на мой ноутбук новую игру.
+r: [Брат|Мой брат] [загрузил|скачал] {на мой ноутбук ; новую игру}
+r: [Брат|Мой брат] [загрузил|скачал] {мне на ноутбук ; новую игру}
+E: My brother downloaded a new game onto my laptop.
+e: My brother [downloaded|has downloaded|loaded|has loaded|installed|has installed|put|has put] a new game [onto|on] my laptop
+e: My brother [downloaded|has downloaded] a new game to my laptop
+D: 2
+W: 14
+
+R: Я обновил приложение, но обновление мне не понравилось.
+r: Я [обновил|обновила] приложение но [обновление мне не понравилось|мне не понравилось обновление|мне обновление не понравилось]
+E: I updated the app, but I didn't like the update.
+e: I updated the [app|application] but I [did not like|do not like] the update
+D: 2
+W: 26 25 57
+
+R: В этом приложении поиск работает очень плохо.
+r: {в этом приложении ; [поиск|функция поиска] [работает очень плохо|очень плохо работает]}
+r: [Поиск|Функция поиска] в этом приложении [работает очень плохо|очень плохо работает]
+r: В этом приложении очень плохо работает [поиск|функция поиска]
+E: The search function in this app works very poorly.
+e: [Search|The search|The search function|The search feature] in this [app|application] works very [badly|poorly]
+e: {in this [app|application] ; [search|the search|the search function|the search feature] works very [badly|poorly]}
+D: 2
+W: 46 57
+
+R: Данные пользователей сохраняются в базе данных.
+r: [Данные пользователей|Пользовательские данные] [сохраняются|хранятся|сохранены] в базе данных
+r: В базе данных [сохраняются|хранятся] [данные пользователей|пользовательские данные]
+r: [Данные пользователей|Пользовательские данные] [сохраняют|хранят] в базе данных
+r: В базе данных [сохраняют|хранят] [данные пользователей|пользовательские данные]
+E: User data is saved in a database.
+e: [User data|Users' data|The users' data|The user data|The data of [the|] users|Data on users|Data about users] [is|are] [saved|stored|kept] in [a|the] database
+D: 2
+W: 7 8 48 66
+
+R: Если приложение не работает, напишите в службу поддержки.
+r: {если приложение не работает ; [напишите|напиши|пишите|пиши] в службу поддержки (пользователей|клиентов)}
+r: {если приложение не работает ; [напишите|напиши|пишите|пиши] в поддержку}
+E: If the app doesn't work, write to customer support.
+e: {if the [app|application] [does not work|is not working] ; [write to|email|message] [support|customer support|tech support|technical support|user support|the support service|the support team|customer service]}
+D: 3
+W: 41 57
+
+# v.social | Social networks and messages | Texts, news feeds, subscriptions, followers and staying in touch
+
+R: Каждое утро я проверяю ленту новостей.
+r: {каждое утро ; я проверяю [свою|мою|] ленту новостей}
+r: Я каждое утро проверяю [свою|мою|] ленту новостей
+E: Every morning I check my news feed.
+e: {[every morning|each morning] ; I check [my|the] [news feed|newsfeed]}
+D: 1
+W: 22
+
+R: У отца есть подписка на две газеты.
+r: У [отца|папы|моего отца|моего папы] (есть) подписка на [две|2] газеты
+r: [Мой|] [отец|папа] подписан на [две|2] газеты
+E: Dad has a subscription to two newspapers.
+e: [Dad|My dad|Father|My father] has [a subscription|subscriptions] to two [newspapers|papers]
+e: [Dad|My dad|Father|My father] [subscribes|is subscribed] to two [newspapers|papers]
+D: 1
+W: 43
+
+R: Наша переписка началась пять лет назад.
+r: Наша переписка началась [пять|5] лет (тому) назад
+r: [Пять|5] лет (тому) назад началась наша переписка
+E: Our correspondence began five years ago.
+e: {five years ago ; our correspondence [began|started]}
+e: {five years ago ; we [began|started] [corresponding|writing to each other]}
+D: 1
+W: 40
+
+R: Мне не хватает живого общения.
+r: Мне не хватает [живого|реального|личного] общения
+r: Мне не хватает общения [вживую|в реальной жизни]
+r: Я скучаю по [живому|реальному|личному] общению
+E: I miss face-to-face communication.
+e: I [miss|lack|do not have enough|do not get enough] [face-to-face|in-person|real-life|real|live] [communication|interaction|contact]
+D: 2
+W: 27
+
+R: Утром я получил текстовое сообщение от командира.
+r: {утром ; я [получил|получила] {[текстовое сообщение|СМС] ; от командира}}
+r: Я утром [получил|получила] {[текстовое сообщение|СМС] ; от командира}
+E: In the morning I got a text message from the commander.
+e: {[in the morning|this morning] ; I [got|received] a [text message|text] from [the|my] commander}
+D: 2
+W: 65 64
+
+R: У Олега в соцсети уже тысяча подписчиков.
+r: У Олега [в соцсети|в социальной сети|в соцсетях|в социальных сетях] уже (есть) [тысяча|1000] подписчиков
+r: [В соцсети|В социальной сети|В соцсетях|В социальных сетях] у Олега уже (есть) [тысяча|1000] подписчиков
+r: У Олега уже (есть) [тысяча|1000] подписчиков [в соцсети|в социальной сети|в соцсетях|в социальных сетях]
+E: Oleg already has a thousand followers on social media.
+e: {on [social media|a social network|the social network] ; Oleg already has [a thousand|one thousand] [followers|subscribers]}
+e: Oleg has [a thousand|one thousand] [followers|subscribers] on [social media|a social network] already
+D: 2
+W: 44 68
+
+R: Никогда не отправляй личные данные по СМС.
+r: Никогда не [отправляй|посылай] [личные|свои личные] данные [по СМС|в СМС|через СМС|в текстовых сообщениях|в текстовом сообщении]
+r: Никогда не [отправляйте|посылайте] [личные|свои личные|ваши личные] данные [по СМС|в СМС|через СМС|в текстовых сообщениях|в текстовом сообщении]
+r: Никогда не [отправляй|посылай] [по СМС|в СМС] [личные|свои личные] данные
+r: Никогда не [отправляйте|посылайте] [по СМС|в СМС] [личные|свои личные|ваши личные] данные
+E: Never send personal data by text message.
+e: Never send [personal|your personal] [data|information|details|info] [by text|by text message|in a text|in a text message|in text messages|via text|via text message|over text|by SMS|via SMS]
+D: 2
+W: 23 7 62
+
+R: Бабушка впервые создала страницу в соцсети.
+r: {[впервые|в первый раз] ; [бабушка|моя бабушка] создала [свою|себе|] страницу [в соцсети|в социальной сети|в соцсетях|в социальных сетях]}
+r: [Бабушка|Моя бабушка] [впервые|в первый раз] создала [свою|себе|] страницу [в соцсети|в социальной сети|в соцсетях|в социальных сетях]
+E: For the first time, Grandma has created a page on social media.
+e: {for the first time ; [grandma|my grandma|grandmother|my grandmother] [created|has created|made|has made|set up|has set up] [a|her|her own] [page on social media|social media page|page on a social network|social network page]}
+D: 2
+W: 5 63 68
+
+R: Эту страницу каждый день посещают тысячи пользователей.
+r: {каждый день ; эту страницу посещают тысячи пользователей}
+r: Эту страницу каждый день посещают тысячи пользователей
+r: Тысячи пользователей [каждый день посещают эту страницу|посещают эту страницу каждый день]
+r: Каждый день тысячи пользователей посещают эту страницу
+E: Thousands of users visit this page every day.
+e: {[every day|each day|daily] ; thousands of users visit this page}
+e: {[every day|each day|daily] ; this page is visited by thousands of users}
+D: 2
+W: 50 48
+
+# v.rules | Laws, limits and differences | Laws, restrictions, opportunities, what differs and what exists
+
+R: Можно изменить адрес доставки?
+r: [Можно|Можно ли|Можно мне|Могу ли я|Могу я|Я могу] [изменить|поменять] адрес доставки
+r: Можно я [изменю|поменяю] адрес доставки
+E: Can I change the delivery address?
+e: [Can|May|Could] I change [the|my] [delivery address|shipping address|address for delivery|address for the delivery]
+e: Is it possible to change [the|my] [delivery address|shipping address]
+D: 1
+W: 18 10
+
+R: Для посылок есть ограничение по весу.
+r: {для посылок ; [есть|существует] ограничение [по весу|на вес|веса]}
+r: [Есть|Существует] ограничение на вес посылок
+E: There is a weight limit for packages.
+e: {there is a weight [limit|restriction|limitation] ; for [packages|parcels]}
+e: [Packages|Parcels] have a weight [limit|restriction|limitation]
+e: There is a [limit|restriction|limitation] on the weight of [packages|parcels]
+D: 2
+W: 28 51
+
+R: Чем новое устройство отличается от старого?
+r: Чем [новое|это новое] устройство отличается от старого
+r: Чем отличается [новое|это новое] устройство от старого
+r: [В чём|Какая] разница между новым устройством и старым
+r: [В чём|Какое] отличие нового устройства от старого
+E: How is the new device different from the old one?
+e: [How|In what way] [does the new device differ|is the new device different] from the old one
+e: What is the difference between the new device and the old one
+D: 2
+W: 35 72
+
+R: Это приложение работает только на определённых устройствах.
+r: Это приложение работает только на [определённых|конкретных|некоторых] устройствах
+E: This app only works on certain devices.
+e: This [app|application] [only works|works only] on [certain|specific|particular] devices
+D: 2
+W: 31 57 72
+
+R: Тридцать лет назад ещё не существовало социальных сетей.
+r: [Тридцать|30] лет (тому) назад ещё не [существовало|было] [социальных сетей|соцсетей]
+r: [Тридцать|30] лет (тому) назад [социальных сетей|соцсетей] ещё не [существовало|было]
+r: [Тридцать|30] лет (тому) назад [социальные сети|соцсети] ещё не существовали
+E: Thirty years ago, social networks didn't exist yet.
+e: {thirty years ago ; social [networks|media|networking sites] did not [exist yet|yet exist]}
+e: {thirty years ago ; there were no social [networks|networking sites] yet}
+e: {thirty years ago ; there was no social media yet}
+D: 2
+W: 69 68
+
+R: У курсантов есть возможность звонить домой раз в неделю.
+r: {(один) раз в неделю ; у курсантов есть возможность [звонить|позвонить] домой}
+r: У курсантов есть возможность (один) раз в неделю [звонить|позвонить] домой
+r: У курсантов (один) раз в неделю есть возможность [звонить|позвонить] домой
+E: The cadets have a chance to call home once a week.
+e: {once a week ; [the|] cadets have [the opportunity|an opportunity|the chance|a chance|the possibility|a possibility] to [call|phone] home}
+e: {once a week ; [the|] cadets get [the opportunity|an opportunity|the chance|a chance] to [call|phone] home}
+D: 2
+W: 4
+
+R: В отличие от брата, я редко пользуюсь социальными сетями.
+r: {в отличие от [брата|моего брата|своего брата] ; я редко [пользуюсь социальными сетями|пользуюсь соцсетями|использую социальные сети|использую соцсети]}
+r: Я в отличие от [брата|моего брата|своего брата] редко [пользуюсь социальными сетями|пользуюсь соцсетями|использую социальные сети|использую соцсети]
+E: Unlike my brother, I rarely use social media.
+e: {[unlike|in contrast to|as opposed to] my brother ; I [rarely|seldom] use social [media|networks|networking sites]}
+e: I [unlike|in contrast to] my brother [rarely|seldom] use social [media|networks|networking sites]
+D: 3
+W: 37 49 68
+
+R: В чём главное отличие нового приложения от старого?
+r: [В чём|Какое] [главное|основное] отличие нового приложения от старого
+r: [В чём|Какая] [главная|основная] разница между новым приложением и старым
+E: What is the main difference between the new app and the old one?
+e: What is the [main|chief|key|major|biggest|principal] difference between the new [app|application] and the old [one|app|application]
+D: 3
+W: 36 57
+
+R: Этот закон не позволяет фирмам продавать личные данные пользователей.
+r: Этот закон не [позволяет|разрешает] [фирмам|компаниям] продавать [личные|персональные] данные пользователей
+r: Этот закон запрещает [фирмам|компаниям] продавать [личные|персональные] данные пользователей
+E: This law doesn't allow companies to sell users' personal data.
+e: This law does not [allow|permit] [companies|firms] to sell [users' personal data|the users' personal data|the personal data of users|personal data of users|users' personal information|the personal information of users]
+e: This law does not let [companies|firms] sell [users' personal data|the users' personal data|the personal data of users|personal data of users|users' personal information|the personal information of users]
+e: This law [forbids|prohibits|bans] [companies|firms] from selling [users' personal data|the users' personal data|the personal data of users|personal data of users|users' personal information|the personal information of users]
+D: 3
+W: 17 45 23 7 48
+
+# mix | Mixed review | This lesson's words with сам, должен, -нибудь, numbers, чтобы, который and comparisons
+
+R: Я сам отправлю эту посылку завтра утром.
+r: {завтра утром ; я [сам|сама] [отправлю|пошлю] эту посылку}
+r: {завтра утром ; я [отправлю|пошлю] эту посылку [сам|сама]}
+r: Я [завтра утром сам|завтра утром сама|сам завтра утром|сама завтра утром] [отправлю|пошлю] эту посылку
+E: I'll send this package myself tomorrow morning.
+e: {tomorrow morning ; I [will|am going to] send this [package|parcel] (off) myself}
+e: {tomorrow morning ; I myself [will|am going to] send this [package|parcel]}
+D: 2
+W: 59 38 51
+
+R: Почтальон должен был доставить посылку вчера.
+r: {вчера ; почтальон должен был доставить посылку}
+r: Почтальон [должен был вчера|вчера должен был] доставить посылку
+E: The mail carrier was supposed to deliver the package yesterday.
+e: {yesterday ; the [mail carrier|mailman|postman|letter carrier] [was supposed to|was meant to|was to|had to] deliver the [package|parcel]}
+e: {yesterday ; the [mail carrier|mailman|postman|letter carrier] should have delivered the [package|parcel]}
+D: 2
+W: 53 11 51
+
+R: Ты когда-нибудь заказывал еду через приложение?
+r: [Ты когда-нибудь заказывал|Ты когда-нибудь заказывала|Вы когда-нибудь заказывали] {еду ; [через приложение|в приложении]}
+r: [Ты заказывал|Ты заказывала|Вы заказывали] когда-нибудь еду [через приложение|в приложении]
+E: Have you ever ordered food through an app?
+e: Have you ever ordered food [through|using|via|with|on|in|from] an [app|application]
+e: Did you ever order food [through|using|via|with|on|in|from] an [app|application]
+D: 2
+W: 16 57
+
+R: На прошлой неделе я отправила три посылки и пять открыток.
+r: {на прошлой неделе ; я [отправила|отправил|послала|послал] [три|3] посылки и [пять|5] открыток}
+r: Я на прошлой неделе [отправила|отправил|послала|послал] [три|3] посылки и [пять|5] открыток
+E: Last week I sent three packages and five cards.
+e: {last week ; I sent three [packages|parcels] and five [cards|greeting cards|postcards]}
+D: 2
+W: 38 51 34
+
+R: Чтобы скачать это приложение, нужно подключиться к сети.
+r: {чтобы [скачать|загрузить] это приложение ; [нужно|надо|необходимо|тебе нужно|тебе надо|вам нужно|вам надо|ты должен|ты должна|вы должны] подключиться к [сети|интернету]}
+E: To download this app, you need to connect to the network.
+e: {[to download|in order to download] this [app|application] ; you [need to|have to|must] connect to the [network|Internet]}
+D: 3
+W: 61 42
+
+R: Приложение, которое ты мне предложил, действительно удобное.
+r: Приложение которое ты мне [предложил|предложила|посоветовал|посоветовала] [действительно|правда|на самом деле] [удобное|удобно]
+r: Приложение которое ты [предложил|предложила|посоветовал|посоветовала] мне [действительно|правда|на самом деле] [удобное|удобно]
+r: Приложение которое вы мне [предложили|посоветовали] [действительно|правда|на самом деле] [удобное|удобно]
+r: Приложение которое вы [предложили|посоветовали] мне [действительно|правда|на самом деле] [удобное|удобно]
+E: The app you suggested to me really is convenient.
+e: The [app|application] [that|which|] you [suggested to me|recommended to me|suggested|recommended|offered me] [really is|is really|is truly|truly is|is actually|actually is|is indeed] [convenient|handy|easy to use|user-friendly]
+D: 3
+W: 55 9 57
+
+R: Отправить СМС гораздо быстрее, чем написать письмо.
+r: [Отправить|Послать|Написать] [СМС|текстовое сообщение] [гораздо|намного] быстрее чем [написать|писать] письмо
+r: [Отправлять|Посылать|Писать] [СМС|текстовое сообщение] [гораздо|намного] быстрее чем писать письмо
+r: [Гораздо|Намного] быстрее [отправить|послать|написать] [СМС|текстовое сообщение] чем [написать|писать] письмо
+E: Sending a text is much faster than writing a letter.
+e: Sending a [text|text message] is [much|a lot|far] [faster|quicker] than writing a letter
+e: It is [much|a lot|far] [faster|quicker] to send a [text|text message] than to write a letter
+D: 3
+W: 62 38
+
+R: Количество пользователей этого приложения растёт каждый месяц.
+r: {каждый месяц ; [количество|число] пользователей этого приложения [растёт|увеличивается]}
+r: [Количество|Число] пользователей этого приложения каждый месяц [растёт|увеличивается]
+r: Каждый месяц [растёт|увеличивается] [количество|число] пользователей этого приложения
+E: The number of users of this app grows every month.
+e: {[every month|each month] ; the number of [users of this app|users of this application|this app's users|this application's users] [grows|increases|goes up|rises|is growing|is increasing]}
+D: 3
+W: 20 48 57

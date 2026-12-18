@@ -3,7 +3,7 @@
 # pref.m | On foot: which prefix | Подойти к, отойти от, перейти (через), пройти мимо, дойти до: the prefix gives the direction and has its own preposition
 
 R: Отойдите от машины!
-r: [Отойдите|Отойди] от [машины|автомобиля]
+r: [Отойдите|Отойди|Отходите|Отходи] от [машины|автомобиля]
 E: Step away from the car!
 e: [Step|Move|Get|Walk|Stand|Back] away from the [car|vehicle]
 e: [Step|Move|Get|Stand] back from the [car|vehicle]
@@ -19,6 +19,7 @@ D: 1
 R: Вчера я прошла мимо твоего дома.
 r: {вчера ; я [прошла|прошёл|проходила|проходил] мимо [твоего|вашего] дома}
 r: Я вчера [прошла|прошёл|проходила|проходил] мимо [твоего|вашего] дома
+r: Я [прошла|прошёл|проходила|проходил] вчера мимо [твоего|вашего] дома
 E: Yesterday I walked past your house.
 e: {yesterday ; I [walked|went] [past|by] your [house|home|building]}
 e: {yesterday ; I passed [by|] your [house|home|building]}
@@ -26,7 +27,7 @@ D: 2
 W: 30
 
 R: Мы перешли дорогу и пошли вдоль реки.
-r: Мы перешли [через|] дорогу и пошли вдоль [реки|берега реки]
+r: Мы перешли [через|] дорогу и пошли [вдоль реки|вдоль берега реки|по берегу реки]
 E: We crossed the road and walked along the river.
 e: We [crossed|went across|walked across] the [road|street] and [walked|went|set off|headed|started walking|started off|headed off|started to walk|began walking|began to walk] [along|alongside] the river
 D: 2
@@ -35,6 +36,7 @@ W: 11
 R: За сколько времени вы дошли до озера?
 r: [За сколько времени|За сколько|За какое время] [вы дошли|ты дошёл|ты дошла] до озера
 r: [Сколько времени|Сколько|Как долго] [вы шли|ты шёл|ты шла] до озера
+r: Сколько времени [вам|тебе] [понадобилось|нужно было|было нужно] чтобы дойти до озера
 E: How long did it take you to walk to the lake?
 e: How [long|much time] did it take you to [walk to|get to|reach|make it to] the lake
 e: How [long|much time] did it take for you to [walk to|get to|reach] the lake
@@ -82,7 +84,9 @@ W: 13
 
 R: Кажется, мы проехали наш поворот.
 r: [Кажется|По-моему|Мне кажется|Мне кажется что|Я думаю|Я думаю что|Думаю|Думаю что] мы [проехали|пропустили] [наш|свой|] поворот
-r: Мы кажется [проехали|пропустили] [наш|свой|] поворот
+r: Мы [кажется|по-моему] [проехали|пропустили] [наш|свой|] поворот
+r: [Кажется|По-моему|Мне кажется|Мне кажется что|Я думаю|Я думаю что|Думаю|Думаю что] мы проехали мимо [нашего|своего|] поворота
+r: Мы [кажется|по-моему] проехали мимо [нашего|своего|] поворота
 E: I think we missed our turn.
 e: [I think|It seems|It looks like|It seems like|I believe|I guess|Looks like|Seems like|It appears|Apparently] we [missed|have missed|passed|have passed|drove past|have driven past|went past|have gone past] our [turn|turnoff|turning]
 e: [I think|It seems|I believe|It appears] that we [missed|have missed|passed|have passed|drove past|have driven past|went past|have gone past] our [turn|turnoff|turning]
@@ -99,10 +103,10 @@ D: 2
 W: 7 53
 
 R: Когда вы доедете до шоссе, поверните направо.
-r: Когда [вы|] [доедете|дойдёте] до шоссе поверните направо
-r: Когда [ты|] [доедешь|дойдёшь] до шоссе поверни направо
-r: Поверните направо когда [вы|] [доедете|дойдёте] до шоссе
-r: Поверни направо когда [ты|] [доедешь|дойдёшь] до шоссе
+r: Когда [вы|] [доедете|дойдёте] до шоссе [поверните|поворачивайте|сверните] направо
+r: Когда [ты|] [доедешь|дойдёшь] до шоссе [поверни|поворачивай|сверни] направо
+r: [Поверните|Поворачивайте|Сверните] направо когда [вы|] [доедете|дойдёте] до шоссе
+r: [Поверни|Поворачивай|Сверни] направо когда [ты|] [доедешь|дойдёшь] до шоссе
 E: When you reach the highway, turn right.
 e: [When|Once] you [reach|get to|come to|make it to|arrive at|hit] the [highway|freeway] [turn right|turn to the right|make a right|take a right|make a right turn]
 e: [Turn right|Turn to the right|Make a right|Take a right|Make a right turn] [when|once] you [reach|get to|come to|make it to|arrive at|hit] the [highway|freeway]
@@ -113,7 +117,7 @@ W: 78 45
 
 R: Все уже ушли.
 r: Все уже [ушли|уехали|разошлись|разъехались]
-r: Уже все [ушли|уехали]
+r: Уже все [ушли|уехали|разошлись|разъехались]
 E: Everyone has already left.
 e: [Everyone|Everybody] [has already left|already left|has left already|is already gone|has already gone|is gone already|left already|has gone already]
 e: [Everyone's|Everybody's] [already left|left already]
@@ -123,13 +127,15 @@ D: 1
 
 R: Он приехал час назад и уже уехал.
 r: Он [приехал|пришёл] час [тому|] назад и уже [уехал|ушёл]
+r: Час [тому|] назад он [приехал|пришёл] и уже [уехал|ушёл]
 E: He arrived an hour ago and has already left.
 e: He [arrived|came|got here|got in|came here] [an|one] hour ago and [he|] [has already left|already left|has left already|is already gone|has already gone|left already|is gone already]
 e: He [arrived|came|got here|got in|came here] [an|one] hour ago and [he's already left|he's left already]
 D: 2
 
 R: Не подходи к собаке, она опасная!
-r: Не [подходи|подходите] к [собаке|этой собаке] [потому что|так как|] она [опасная|опасна]
+r: Не [подходи|подходите] [близко|] к [собаке|этой собаке] [потому что|так как|] [она опасная|она опасна|это опасно]
+r: К [собаке|этой собаке] не [подходи|подходите] [потому что|так как|] [она опасная|она опасна|это опасно]
 E: Don't go near the dog, it's dangerous!
 e: Do not [go near|go up to|come near|approach|get close to|walk up to|come up to|get near|come close to|go close to] [the|that] dog [because|] [it|she] is dangerous
 D: 2
@@ -137,8 +143,11 @@ W: 40
 
 R: В субботу к нам приезжали друзья из Москвы.
 r: {в субботу ; к нам приезжали [в гости|] [наши|] друзья из Москвы}
+r: {в субботу ; к нам в гости приезжали [наши|] друзья из Москвы}
+r: {в субботу ; к нам [в гости|] из Москвы приезжали [наши|] друзья}
 r: {в субботу ; [наши|] друзья из Москвы приезжали к нам [в гости|]}
 r: К нам в субботу приезжали [в гости|] [наши|] друзья из Москвы
+r: К нам в субботу в гости приезжали [наши|] друзья из Москвы
 r: {в субботу ; у нас в гостях были [наши|] друзья из Москвы}
 E: On Saturday our friends from Moscow came to visit us.
 e: {on Saturday ; [our|some|] friends from Moscow [came to visit us|came to see us|visited us|came to visit|came to our place|came over|were visiting us|came for a visit|came to us]}
@@ -157,8 +166,8 @@ D: 2
 W: 39
 
 R: Когда мы подъезжали к городу, пошёл снег.
-r: Когда мы [подъезжали|подходили] к городу [пошёл снег|начался снег|начал идти снег|снег пошёл]
-r: [Пошёл снег|Начался снег] когда мы [подъезжали|подходили] к городу
+r: [Когда|Пока] мы [подъезжали|подходили|приближались] к городу [пошёл снег|начался снег|начал идти снег|снег пошёл]
+r: [Пошёл снег|Начался снег|Снег пошёл] [когда|пока] мы [подъезжали|подходили|приближались] к городу
 E: As we were approaching the city, it started to snow.
 e: [As|When|While] we were [approaching|driving up to|getting close to|nearing|coming up to|getting near|drawing near to] the [city|town] it [started|began] [to snow|snowing]
 e: [As|When|While] we were [approaching|driving up to|getting close to|nearing|coming up to|getting near|drawing near to] the [city|town] [the snow started|the snow began|snow started|snow began|snow started to fall|snow began to fall|snow started falling|snow began falling]
@@ -171,7 +180,8 @@ D: 3
 # pref.fut | Приеду, уйду, перейду | The perfective verbs have future endings: придёшь, приедет, зайдём, заедет, уедут, перейдём
 
 R: Когда ты придёшь домой?
-r: Когда [ты придёшь|вы придёте|ты приедешь|вы приедете] домой
+r: Когда [ты придёшь|вы придёте|ты приедешь|вы приедете|ты вернёшься|вы вернётесь] домой
+r: [Ты когда придёшь|Вы когда придёте|Ты когда приедешь|Вы когда приедете|Ты когда вернёшься|Вы когда вернётесь] домой
 E: When will you come home?
 e: When [will you|are you going to] [come|get|be coming|be getting|arrive|be] home
 e: When are you [coming|getting] home
@@ -181,6 +191,7 @@ D: 1
 R: Скорая помощь скоро приедет.
 r: [Скорая помощь|Скорая] скоро [приедет|подъедет|будет|будет здесь|прибудет]
 r: [Скорая помощь|Скорая] [приедет|подъедет|будет|прибудет] скоро
+r: Скоро [приедет|подъедет|будет|прибудет] [скорая помощь|скорая]
 E: The ambulance will arrive soon.
 e: [The|An] ambulance will [arrive|be here|come|get here|be arriving|be coming] [soon|shortly]
 e: [The|An] ambulance will soon [arrive|be here|come|get here]
@@ -191,6 +202,7 @@ W: 62
 R: Мы зайдём к вам после ужина.
 r: {после ужина ; мы [зайдём|заедем] [к вам|к тебе]}
 r: Мы после ужина [зайдём|заедем] [к вам|к тебе]
+r: {после ужина ; мы [к вам|к тебе] [зайдём|заедем]}
 E: We will stop by your place after dinner.
 e: {after [dinner|supper] ; we will [stop by|drop by|come by|swing by|stop over at|pop over to|come over to|drop in at|stop in at|pop by] your [place|house|home]}
 e: {after [dinner|supper] ; we will [stop by|drop by|come by|swing by|drop in|come over|stop in|pop in|stop over|pop over|pop by]}
@@ -201,7 +213,7 @@ D: 2
 R: Кто заедет за детьми после школы?
 r: Кто [заедет|зайдёт|приедет|придёт|поедет|пойдёт] за детьми после школы
 r: Кто после школы [заедет|зайдёт|приедет|придёт] за детьми
-r: Кто заберёт детей после школы
+r: Кто [заберёт детей после школы|после школы заберёт детей]
 E: Who will pick up the kids after school?
 e: Who [will pick up|is going to pick up|is picking up|will be picking up|will come for|will come to get|will get|will come get|will come by for|will stop by for|will collect|will fetch|will come and get|will swing by for|will go get|will go for] the [kids|children] after school
 e: Who [will pick|is going to pick|is picking|will be picking] the [kids|children] up after school
@@ -209,15 +221,16 @@ D: 2
 W: 23
 
 R: Мои родители уедут в отпуск в августе.
-r: {в августе ; мои родители [уедут|поедут] в отпуск}
-r: Мои родители в августе [уедут|поедут] в отпуск
+r: {в августе ; [мои|] родители [уедут|поедут] в отпуск}
+r: [Мои|] родители в августе [уедут|поедут] в отпуск
+r: [Мои|] родители [уедут|поедут] в августе в отпуск
 E: My parents will go away on vacation in August.
 e: {in August ; my parents [will go away|are going away|will leave|are leaving|will be leaving|will go|are going|are going to go away|are going to leave|will be going away|will go off|will head off] [on vacation|on a vacation|for vacation|for a vacation|on their vacation|for their vacation|on holiday|on leave]}
 D: 2
 
 R: Мы перейдём дорогу, когда будет зелёный свет.
-r: Мы перейдём [через|] дорогу [когда будет зелёный свет|когда будет зелёный|когда загорится зелёный свет|когда загорится зелёный|когда свет будет зелёным|когда светофор будет зелёным|когда на светофоре будет зелёный свет|когда на светофоре будет зелёный|когда включится зелёный свет|когда включится зелёный]
-r: [Когда будет зелёный свет|Когда будет зелёный|Когда загорится зелёный свет|Когда загорится зелёный|Когда свет будет зелёным|Когда светофор будет зелёным] мы перейдём [через|] дорогу
+r: Мы перейдём [через|] дорогу [когда будет зелёный свет|когда будет зелёный|когда загорится зелёный свет|когда загорится зелёный|когда свет будет зелёным|когда светофор будет зелёным|когда на светофоре будет зелёный свет|когда на светофоре будет зелёный|когда включится зелёный свет|когда включится зелёный|когда будет гореть зелёный свет|когда будет гореть зелёный]
+r: [Когда будет зелёный свет|Когда будет зелёный|Когда загорится зелёный свет|Когда загорится зелёный|Когда свет будет зелёным|Когда светофор будет зелёным|Когда будет гореть зелёный свет|Когда будет гореть зелёный] мы перейдём [через|] дорогу
 r: Мы перейдём [через|] дорогу на зелёный [свет|]
 E: We will cross the road when the light is green.
 e: We [will|are going to] cross the [road|street] when [the light is green|the light turns green|the light goes green|the light changes to green|there is a green light|the light is on green|we have a green light|the green light comes on|the light becomes green|the green light is on|we get a green light|the traffic light is green|the traffic light turns green|the light has turned green|we have the green light|we get the green light]
@@ -230,6 +243,7 @@ W: 60
 
 R: Во сколько ты выходишь из дома?
 r: [Во сколько|В котором часу|Когда|В какое время] [ты выходишь|вы выходите|ты уходишь|вы уходите|ты выезжаешь|вы выезжаете|ты уезжаешь|вы уезжаете] из дома
+r: [Ты во сколько выходишь|Вы во сколько выходите|Ты во сколько уходишь|Вы во сколько уходите|Ты во сколько выезжаешь|Вы во сколько выезжаете|Ты когда выходишь|Вы когда выходите] из дома
 E: What time do you leave the house?
 e: [What time|At what time|When] do you [leave|leave from] [the house|home|your house|your home]
 e: [What time|At what time|When] do you [go out of|walk out of|step out of|get out of|head out of] [the|your] house
@@ -238,7 +252,7 @@ e: What time do you leave [the house|home|your house] at
 D: 1
 
 R: Мы подъезжаем к светофору.
-r: Мы [подъезжаем|подходим|приближаемся] к светофору
+r: [Мы|] [подъезжаем|подходим|приближаемся] к светофору
 E: We are approaching the traffic light.
 e: We are [approaching|pulling up to|driving up to|coming up to|getting close to|nearing|getting near|coming up on|coming to] [the traffic light|a traffic light|the light|a light|the stoplight|a stoplight|the traffic lights|the traffic signal|a traffic signal|the lights]
 D: 1
@@ -247,6 +261,9 @@ W: 61
 R: Каждый день я проезжаю мимо вашего автосалона.
 r: {каждый день ; я [проезжаю|езжу] мимо [вашего|твоего] автосалона}
 r: Я каждый день [проезжаю|езжу] мимо [вашего|твоего] автосалона
+r: Я [проезжаю|езжу] каждый день мимо [вашего|твоего] автосалона
+r: {каждый день ; я проезжаю [ваш|твой] автосалон}
+r: Я каждый день проезжаю [ваш|твой] автосалон
 E: Every day I drive past your car dealership.
 e: {every day ; I [drive|go|ride] [past|by] your [car dealership|dealership|car showroom|showroom|auto dealership]}
 e: {every day ; I pass [by|] your [car dealership|dealership|car showroom|showroom|auto dealership]}
@@ -266,6 +283,8 @@ W: 2
 R: Он заходит ко мне, когда ему нужна помощь.
 r: Он [заходит|приходит|заезжает|приезжает] ко мне когда ему нужна помощь
 r: Когда ему нужна помощь он [заходит|приходит|заезжает|приезжает] ко мне
+r: Он ко мне [заходит|приходит|заезжает|приезжает] когда ему нужна помощь
+r: Когда ему нужна помощь он ко мне [заходит|приходит|заезжает|приезжает]
 E: He stops by my place when he needs help.
 e: He [stops by|drops by|comes by|swings by|comes over to|comes to|drops in at|stops in at] [my place|my house|my home] [when|whenever] he needs help
 e: He [stops by|drops by|comes by|swings by|comes over|drops in|stops in|pops in] [when|whenever] he needs help
@@ -294,6 +313,7 @@ W: 47
 
 R: Когда вы переехали в Монтерей?
 r: Когда [вы переехали|ты переехал|ты переехала] в [Монтерей|Монтеррей]
+r: [Вы когда переехали|Ты когда переехал|Ты когда переехала] в [Монтерей|Монтеррей]
 E: When did you move to Monterey?
 e: When did you [move|relocate] to Monterey
 D: 1
@@ -303,6 +323,8 @@ r: Мне это [не пришло в голову|в голову не при�
 r: Это [мне не пришло|не пришло мне|мне не приходило|не приходило мне] в голову
 r: Это мне в голову [не пришло|не приходило]
 r: Мне [не пришло|не приходило] это в голову
+r: Я [не подумал|не подумала] об этом
+r: Я об этом [не подумал|не подумала]
 E: That didn't occur to me.
 e: [That|It|This] [did not occur to me|never occurred to me|did not cross my mind|never crossed my mind|did not enter my mind|did not enter my head|never entered my mind|never entered my head|did not come to my mind|did not come into my mind|did not come into my head|did not come to my head|did not come to mind|had not occurred to me]
 e: I [did not think of|never thought of|did not think about] [that|it|this]
@@ -310,15 +332,16 @@ D: 2
 
 R: Во время учений два грузовика вышли из строя.
 r: {во время [учений|учения] ; [два|2] грузовика [вышли из строя|сломались]}
-r: {во время [учений|учения] ; [вышли из строя|сломались] [два|2] грузовика}
+r: Во время [учений|учения] [вышли из строя|сломались] [два|2] грузовика
+r: [Два|2] грузовика во время [учений|учения] [вышли из строя|сломались]
 E: During the exercise two trucks broke down.
 e: {during [the exercise|the exercises|exercises|the training exercise|the training exercises|training exercises|the maneuvers|maneuvers|the drills|drills|the field exercise|the field exercises|field exercises|the military exercise|the military exercises|military exercises|the training|training] ; 2 [trucks|semi-trucks|semis|lorries] [broke down|went out of commission|went out of service|failed|went out of order|stopped working|were put out of action]}
 D: 2
 W: 14 18
 
 R: Она вышла из себя, когда узнала о взятке.
-r: Она [вышла из себя|рассердилась|очень рассердилась] когда [она|] узнала [о взятке|про взятку|об этой взятке|про эту взятку]
-r: Когда она узнала [о взятке|про взятку|об этой взятке|про эту взятку] она [вышла из себя|рассердилась|очень рассердилась]
+r: Она [вышла из себя|рассердилась|очень рассердилась|разозлилась|очень разозлилась] когда [она|] узнала [о взятке|про взятку|об этой взятке|про эту взятку]
+r: Когда [она|] узнала [о взятке|про взятку|об этой взятке|про эту взятку] она [вышла из себя|рассердилась|очень рассердилась|разозлилась|очень разозлилась]
 E: She lost her temper when she found out about the bribe.
 e: She [lost her temper|got angry|got mad|became angry|lost it|blew up|flew off the handle|got furious|became furious|was furious|was beside herself|flew into a rage|lost her cool|got really angry|got very angry] when she [found out|learned|heard] about the bribe
 e: When she [found out|learned|heard] about the bribe she [lost her temper|got angry|got mad|became angry|lost it|blew up|flew off the handle|got furious|became furious|was furious|flew into a rage|lost her cool]
@@ -348,9 +371,9 @@ D: 1
 W: 16
 
 R: Моя сестра водит лучше, чем я.
-r: Моя сестра водит [машину|автомобиль|] лучше [чем я|меня]
-r: Моя сестра лучше [чем я|меня] водит [машину|автомобиль|]
-r: Моя сестра лучше водит [машину|автомобиль|] чем я
+r: [Моя|] сестра водит [машину|автомобиль|] лучше [чем я|меня]
+r: [Моя|] сестра лучше [чем я|меня] водит [машину|автомобиль|]
+r: [Моя|] сестра лучше водит [машину|автомобиль|] чем я
 E: My sister drives better than I do.
 e: My sister drives [a car|] better than [I do|me|I|I can|I drive]
 e: My sister is a better driver than [I am|me|I]
@@ -359,8 +382,8 @@ D: 2
 W: 16
 
 R: Ему нельзя водить машину: у него нет прав.
-r: Ему нельзя водить [машину|автомобиль|] [потому что|так как|] у него нет [прав|водительских прав|водительского удостоверения]
-r: Ему нельзя управлять [машиной|автомобилем] [потому что|так как|] у него нет [прав|водительских прав|водительского удостоверения]
+r: Ему нельзя водить [машину|автомобиль|] [потому что|так как|ведь|] у него нет [прав|водительских прав|водительского удостоверения]
+r: Ему нельзя управлять [машиной|автомобилем] [потому что|так как|ведь|] у него нет [прав|водительских прав|водительского удостоверения]
 E: He is not allowed to drive: he has no driver's license.
 e: He [is not allowed to|may not|cannot|must not|is not permitted to] drive [a car|the car|] [because|since|as|] he does not have [a|a driver's|his|his driver's|a driving] license
 e: He [is not allowed to|may not|cannot|must not|is not permitted to] drive [a car|the car|] [because|since|as|] he has no [license|driver's license|driving license]
@@ -370,6 +393,8 @@ W: 16 1
 
 R: Кто вёл автобус, когда случилась авария?
 r: Кто [вёл автобус|был за рулём автобуса|управлял автобусом] когда [случилась авария|произошла авария|авария случилась|авария произошла|случилось ДТП|произошло ДТП|ДТП случилось|ДТП произошло]
+r: Кто [вёл автобус|был за рулём автобуса|управлял автобусом] во время [аварии|ДТП]
+r: Когда [случилась авария|произошла авария|случилось ДТП|произошло ДТП] кто [вёл автобус|был за рулём автобуса|управлял автобусом]
 E: Who was driving the bus when the accident happened?
 e: Who [was driving|drove] the bus when the [accident|crash] [happened|occurred|took place]
 e: Who was [behind|at] the wheel of the bus when the [accident|crash] [happened|occurred|took place]
@@ -390,6 +415,7 @@ W: 29
 
 R: Не опаздывайте на построение!
 r: Не [опаздывайте|опаздывай|опоздайте|опоздай] на построение
+r: На построение не [опаздывайте|опаздывай|опоздайте|опоздай]
 E: Don't be late for formation!
 e: Do not [be|come|show up|arrive] late [for|to] [formation|the formation]
 D: 1
@@ -402,6 +428,7 @@ r: [Здесь|Тут] поворачивать налево нельзя
 r: [Здесь|Тут] налево поворачивать нельзя
 r: [Вам нельзя|Тебе нельзя|Нельзя] поворачивать налево [здесь|тут]
 r: Налево [здесь|тут] поворачивать нельзя
+r: [Здесь|Тут] [запрещено поворачивать налево|поворачивать налево запрещено|налево поворачивать запрещено]
 E: You are not allowed to turn left here.
 e: {here ; you [are not allowed to|cannot|may not|must not|are not permitted to] [turn left|make a left turn|make a left|take a left|turn to the left]}
 e: {here ; [one|we] [cannot|may not|must not] [turn left|make a left turn|make a left]}
@@ -411,7 +438,7 @@ D: 1
 W: 45
 
 R: Почему вы не остановились на красный свет?
-r: Почему [вы не остановились|ты не остановился|ты не остановилась] на [красный свет|красный|красный сигнал|красный сигнал светофора]
+r: Почему [вы не остановились|ты не остановился|ты не остановилась] на [красный свет|красный|красный сигнал|красный сигнал светофора|красном свете|красном]
 E: Why didn't you stop at the red light?
 e: Why [didn't you|did you not] stop [at|for|on] the red [light|signal|traffic light]
 e: Why [didn't you|did you not] stop [at|for|on] [red|a red light]
@@ -422,6 +449,7 @@ W: 42 60
 R: Мою машину отремонтируют за неделю.
 r: [Мою машину|Мой автомобиль] [отремонтируют|починят] [за неделю|за одну неделю|в течение недели]
 r: [Они|] [отремонтируют|починят] [мою машину|мой автомобиль] [за неделю|за одну неделю|в течение недели]
+r: Мне [отремонтируют|починят] [машину|автомобиль] [за неделю|за одну неделю|в течение недели]
 E: They will repair my car within a week.
 e: They will [fix|repair] my car [in|within] [a|one] week
 e: They will [get|have] my car [fixed|repaired] [in|within] [a|one] week
@@ -433,8 +461,10 @@ D: 2
 W: 57 22
 
 R: Никогда не садись за руль пьяным!
-r: Никогда не садись за руль [пьяным|пьяной|в нетрезвом виде|в нетрезвом состоянии|нетрезвым|нетрезвой]
-r: Никогда не садитесь за руль [пьяным|пьяной|пьяными|в нетрезвом виде|в нетрезвом состоянии|нетрезвым|нетрезвой|нетрезвыми]
+r: Никогда не садись за руль [пьяным|пьяной|в нетрезвом виде|в нетрезвом состоянии|нетрезвым|нетрезвой|в пьяном виде]
+r: Никогда не садитесь за руль [пьяным|пьяной|пьяными|в нетрезвом виде|в нетрезвом состоянии|нетрезвым|нетрезвой|нетрезвыми|в пьяном виде]
+r: Никогда не садись [пьяным|пьяной|в нетрезвом виде|в нетрезвом состоянии|нетрезвым|нетрезвой|в пьяном виде] за руль
+r: Никогда не садитесь [пьяным|пьяной|пьяными|в нетрезвом виде|в нетрезвом состоянии|нетрезвым|нетрезвой|нетрезвыми|в пьяном виде] за руль
 E: Never get behind the wheel drunk!
 e: Never [get|sit|climb] behind the [wheel|steering wheel] [drunk|when you are drunk|while drunk|while intoxicated|when drunk|under the influence|if you are drunk|while you are drunk|intoxicated|when intoxicated|while under the influence]
 e: Do not ever [get|sit] behind the [wheel|steering wheel] [drunk|when you are drunk|while drunk|while intoxicated|when drunk|under the influence|if you are drunk|intoxicated]
@@ -443,7 +473,7 @@ D: 2
 W: 59 58 56
 
 R: Грузовик выехал на встречную полосу и врезался в автобус.
-r: Грузовик [выехал|заехал] на [встречную полосу|встречную] и [врезался в автобус|столкнулся с автобусом]
+r: Грузовик [выехал|заехал] на [встречную полосу|встречную|полосу встречного движения] и [врезался в автобус|столкнулся с автобусом|въехал в автобус]
 E: The truck pulled out into the oncoming lane and crashed into a bus.
 e: [The|A] [truck|semi-truck|semi|lorry] [drove|went|pulled|moved|crossed|swerved|veered|pulled out|drove out|went out|drifted|crossed over|came] into [the oncoming lane|the oncoming traffic lane|the opposite lane|the lane of oncoming traffic|the opposing lane|oncoming traffic|an oncoming lane] and [crashed into|ran into|slammed into|smashed into|drove into|plowed into|hit|struck|collided with|rammed|rammed into] [a|the] bus
 e: [The|A] [truck|semi-truck|semi|lorry] entered [the oncoming lane|the oncoming traffic lane|the opposite lane|the lane of oncoming traffic|the opposing lane] and [crashed into|ran into|slammed into|smashed into|hit|struck|collided with|rammed|rammed into] [a|the] bus
