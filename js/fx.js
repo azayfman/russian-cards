@@ -105,7 +105,7 @@ export async function setTheme(theme, force) {
   st.cv.classList.remove('on');
   if (still) { still.style.backgroundImage = `url(${dir}thumb.webp)`; still.style.backgroundPosition = (theme.focus * 100) + '% 50%'; still.classList.add('on'); }
   st.theme = theme; st.ps.length = 0; st.flashQ.length = 0; st.flash = 0;
-  if (!st.ok || !S.fx) { if (still) { loadImg(dir + 'bg.webp').then(() => { if (tok === loadTok) still.style.backgroundImage = `url(${dir}bg.webp)`; }).catch(() => { }); } stop(); return; }
+  if (!st.ok || !S.fx || S.focusMode) { if (still) { loadImg(dir + 'bg.webp').then(() => { if (tok === loadTok) still.style.backgroundImage = `url(${dir}bg.webp)`; }).catch(() => { }); } stop(); return; }
   try {
     const [img, dep] = await Promise.all([loadImg(dir + 'bg.webp'), loadImg(dir + 'depth.webp')]);
     if (tok !== loadTok) return;
@@ -114,10 +114,10 @@ export async function setTheme(theme, force) {
     if (st.tex) gl.deleteTexture(st.tex); if (st.dtex) gl.deleteTexture(st.dtex);
     st.tex = texture(gl, src); st.dtex = texture(gl, dep); st.img = [img.width, img.height];
     applyParams(); seedParticles(); st.cv.classList.add('on'); kick();
-    setTimeout(() => { if (tok === loadTok && still && st.ok && S.fx) still.classList.remove('on'); }, 950);
+    setTimeout(() => { if (tok === loadTok && still && st.ok && S.fx && !S.focusMode) still.classList.remove('on'); }, 950);
   } catch (e) { if (still) still.style.backgroundImage = `url(${dir}bg.webp)`; }
 }
-export function applyParams() { st.fx = (st.theme && st.theme.fx) || {}; if (!S.fx) { stop(); const s = document.getElementById('bgimg'); if (s && st.theme) { s.style.backgroundImage = `url(themes/${st.theme.id}/bg.webp)`; s.classList.add('on'); } st.cv.classList.remove('on'); } else if (st.ok && st.tex) { st.cv.classList.add('on'); seedParticles(true); kick(); } }
+export function applyParams() { st.fx = (st.theme && st.theme.fx) || {}; if (!S.fx || S.focusMode) { stop(); const s = document.getElementById('bgimg'); if (s && st.theme) { s.style.backgroundImage = `url(themes/${st.theme.id}/bg.webp)`; s.classList.add('on'); } st.cv.classList.remove('on'); } else if (st.ok && st.tex) { st.cv.classList.add('on'); seedParticles(true); kick(); } }
 function resize() {
   const cv = st.cv; if (!cv) return; const q = S.fxQuality, dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   st.scale = q === 'low' ? .45 : q === 'med' ? .65 : q === 'high' ? .9 : st.autoScale || .7;
@@ -128,7 +128,7 @@ function resize() {
 }
 export const fxResize = resize;
 function stop() { cancelAnimationFrame(st.raf); st.raf = 0; }
-function kick() { if (!st.ok || !S.fx || !st.tex || !st.visible) { stop(); return; } if (!st.raf) { st.last = 0; st.raf = requestAnimationFrame(frame); } }
+function kick() { if (!st.ok || S.focusMode || !S.fx || !st.tex || !st.visible) { stop(); return; } if (!st.raf) { st.last = 0; st.raf = requestAnimationFrame(frame); } }
 export const fxKick = kick;
 
 // ----- particles
@@ -161,7 +161,7 @@ function seedParticles(keep) {
 }
 // A short burst of light at a screen point (0..1), used when answers land and when the screen is tapped.
 export function burst(x, y, n = 12, cols, o = {}) {
-  if (!st.ok || !S.fx || !S.fxParticles) return; const cs = (cols || (st.fx.pc) || ['#ffe2aa']).map(hexv);
+  if (!st.ok || S.focusMode || !S.fx || !S.fxParticles) return; const cs = (cols || (st.fx.pc) || ['#ffe2aa']).map(hexv);
   for (let i = 0; i < n && st.ps.length < MAXP; i++) {
     const a = Math.random() * 6.28, sp = (o.speed || .22) * (.3 + Math.random());
     st.ps.push({ burst: 1, x, y, vx: Math.cos(a) * sp * (st.h / st.w), vy: Math.sin(a) * sp - (o.up || .05), g: o.g ?? .25, wob: 0, vr: (Math.random() - .5) * 6, rot: Math.random() * 6.28, age: 0, life: (o.life || .9) * (.6 + Math.random() * .6), size: lerp(o.size ? o.size[0] : 4, o.size ? o.size[1] : 11, Math.random()), ph: 0, col: cs[rnd(cs.length)],
@@ -256,7 +256,7 @@ export async function enableTilt(on) {
 // ----- confetti (2D canvas on top of everything)
 const CF = { ps: [], raf: 0 };
 export function confetti(n = 90, y = .35, cols) {
-  if (!S.confetti || S.reduceMotion) return; const cv = document.getElementById('fx'); if (!cv) return;
+  if (S.focusMode || !S.confetti || S.reduceMotion) return; const cv = document.getElementById('fx'); if (!cv) return;
   const dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
   const css = getComputedStyle(document.documentElement); const acc = css.getPropertyValue('--acc').trim() || '#e2b25a', acc2 = css.getPropertyValue('--acc2').trim() || '#b3271f';
   cols = cols || [acc, acc2, '#ffffff', '#ffe9a8', '#7fd6a0', '#8ab8ff'];

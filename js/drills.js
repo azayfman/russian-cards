@@ -78,7 +78,7 @@ const CASE_FROM = { sg: [0, 16, 22, 7, 23, 5], pl: [3, 27, 26, 27, 29, 30] };   
 export const caseAllowed = () => { const out = []; for (const num of ['sg', 'pl']) CASE_FROM[num].forEach((ls, ci) => { if ((S.caseSet === 'all' || S.cur >= ls) && !(num === 'sg' && ci === 0)) out.push([num, ci]); }); return out.length ? out : [['sg', 5]]; };
 MODES.cases = {
   drill: true, noSrs: true, need: 'Needs nouns with declension tables', filter: c => c.t === 'v' && c.pos === 'n' && c.lem && DICT && DICT.n[c.lem] && !(DICT.n[c.lem][2] & 1),
-  start() { const s = SES; if (S.drillN > 0) { s.q = s.q.slice(0, S.drillN); s.total = s.q.length; } s.allowed = caseAllowed(); },
+  start() { const s = SES; if (S.drillN > 0) { s.q = s.q.slice(0, S.drillN); s.total = s.q.length; } s.allowed = s.opts.caseOnly ? [s.opts.caseOnly] : caseAllowed(); },
   show(c) {
     const s = SES, d = DICT.n[c.lem], [, , flags, sg, pl] = d; let opts = s.allowed.filter(([num, ci]) => (num === 'sg' ? sg[ci] && !(flags & 4) : pl[ci] && !(flags & 2)));
     if (!opts.length) opts = [['sg', 1]]; const [num, ci] = pickOne(opts), ans = (num === 'sg' ? sg : pl)[ci], nom = sg[0] || pl[0];
@@ -100,7 +100,7 @@ MODES.agree = {
     const s = SES; if (S.drillN > 0) { s.q = s.q.slice(0, S.drillN); s.total = s.q.length; }
     const ok = c => c.t === 'v' && c.pos === 'n' && c.lem && DICT.n[c.lem] && !DICT.a[c.lem] && GI[DICT.n[c.lem][0]] != null && !(DICT.n[c.lem][2] & 1) && !/(ого|его)$/.test(plain(DICT.n[c.lem][3][1] || '')) && !/(ая|яя)$/.test(plain(DICT.n[c.lem][3][0] || '')) && !/^(один|два|три|четыре|сорок|сто|.*(ять|емь|дцать|десят|сот))$/.test(plain(DICT.n[c.lem][3][0] || '').toLowerCase()) && !/\s/.test(plain(DICT.n[c.lem][3][0] || DICT.n[c.lem][4][0] || ' '));
     s.nouns = s.pool.filter(ok); if (s.nouns.length < 8) s.nouns = deckCards({ lessons: LESSONS().filter(n => n <= Math.max(S.cur, 5)), types: { v: true, c: false, f: false } }).filter(ok);
-    s.allowed = [['sg', 0], ['pl', 0], ...caseAllowed()];
+    s.allowed = s.opts.caseOnly ? [s.opts.caseOnly] : [['sg', 0], ['pl', 0], ...caseAllowed()];
   },
   show(c) {
     const s = SES, decl = DICT.a[c.lem][2]; let n, d, num, ci, noun;
@@ -189,11 +189,15 @@ export const numKinds = NUM_KINDS;
 // ----- sentences: fill the gap, rebuild the order
 let SENT = null, SIDX = null;
 export async function prepSentences() {
-  if (SENT) return SENT; const raw = await loadSentences(); SENT = []; SIDX = {};
+  if (SENT) return SENT; const [raw, extra] = await Promise.all([loadSentences(), fetch('data/examples.json').then(r=>r.json()).catch(()=>({}))]);
+  if (SENT) return SENT;
+  SENT = []; SIDX = {};
   const posOf = {}; for (const c of Object.values(CARDS)) if (c.t === 'v' && c.pos) posOf[norm(headAcc(c.ru))] ??= c.pos;
   const shape = (t, lem) => { t = plain(t).toLowerCase(); const l = norm(lem || ''); if (D.verbs[l] || (!posOf[l] && /(ть|ться|ти|чь)$/.test(l))) return /(ть|ться|ти|тись|чь|чься)$/.test(t) ? 'inf' : /(л|ла|ло|ли|лся|лась|лось|лись)$/.test(t) ? 'vpast' : 'vfin'; const p = posOf[l]; return p === 'a' ? 'adj' : p === 'n' ? 'noun' : 'other'; };
   for (const n in raw) for (const r of raw[n]) { const m = /\{([^}]+)\}/.exec(r[0]); const s = { n: +n, ru: r[0].replace(/[{}]/g, ''), en: r[1], target: m ? m[1] : null, lem: r[2] || (m ? norm(m[1]) : null), tpl: r[0] }; if (s.target) s.shape = shape(s.target, s.lem); SENT.push(s); if (s.lem) (SIDX[norm(s.lem)] ??= []).push(s); }
-  hooks.exampleFor = c => { if (c.t !== 'v' || !SIDX) return null; const a = SIDX[norm(plain(headAcc(c.ru)) || c.key)]; if (!a) return null; const s = a[(c.id.length + (c.n || 0)) % a.length]; return [s.ru, s.en]; };
+  hooks.exampleFor = c => { if (c.t !== 'v' || !SIDX) return null; if (c.ex) return [c.ex, c.exEn || ''];
+    const key = norm(plain(headAcc(c.ru)) || c.key), a = SIDX[key];
+    if (!a) return extra[c.n + ':' + key] || null; const s = a[(c.id.length + (c.n || 0)) % a.length]; return [s.ru, s.en, s.target]; };
   return SENT;
 }
 const sentCards = () => { const one = SES.opts && SES.opts.lesson, src = one ? (REV(one) || [one]) : S.lessons, ls = new Set(src), max = Math.max(...src.filter(n => n < 100), one ? 0 : S.cur); let a = SENT.filter(s => ls.has(s.n)); if (a.length < 6) a = SENT.filter(s => s.n <= max); return shuffle(a).slice(0, S.drillN || 15).map((s, i) => ({ id: 's:' + s.n + ':' + i, t: 's', n: s.n, ru: s.ru, en: s.en, s })); };

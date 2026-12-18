@@ -8,7 +8,7 @@ export const DEF = {
   lessons: [18], types: { v: true, c: false, f: false }, status: 'all', cur: 18, revAll: true, extras: false, subs: true, dedupe: true,
   // look
   theme: 'stanczyk', themeRotate: 'off', cardStyle: 'theme', glass: 1, textSize: 1, ruFont: 'serif', uiDensity: 'cozy', stress: true, stressTint: false, notes: true, tag: true,
-  flipAnim: 'flip', stackFx: true, reduceMotion: false, homeWod: true, homeProg: true, homeQuests: true, homeToday: true, todayMin: 20, homeModes: true, homeTrainers: true, homeTab: 'modes', tabLabels: true, scrim: .5, accent: 'theme', highContrast: false,
+  flipAnim: 'flip', stackFx: true, reduceMotion: false, focusMode: false, homeWod: true, homeProg: true, homeQuests: true, homeToday: true, todayMin: 20, homeModes: true, homeTrainers: true, homeTab: 'modes', tabLabels: true, scrim: .5, accent: 'theme', highContrast: false,
   // motion and effects
   fx: true, fxQuality: 'auto', fxFps: 60, fxIntensity: 1, fxParallax: true, fxTilt: false, fxDrift: true, fxParticles: true, fxDensity: 1, fxWarp: true, fxLight: true, fxFog: true, fxGrain: true, fxVignette: true,
   fxTouch: true, fxReact: true, fxCardTilt: true, fxButtons: true, fxTransitions: true, fxShake: true, fxSessionBg: true, fxTrail: true,
@@ -21,7 +21,7 @@ export const DEF = {
   // typing
   typeDir: 'en', yoEqual: true, ignoreCase: true, ignorePunct: true, typo: 'en', kbd: false, hints: true,
   // quizzes
-  mcN: 4, mcSame: true, listenBy: 'choose', matchPairs: 6, blitzSec: 60, testN: 20, testRuEn: true, testEnRu: true, testListen: true, testMC: false, testTF: false, testStrict: true, testLimit: 0,
+  mcN: 4, mcSame: true, listenBy: 'choose', matchPairs: 6, blitzSec: 60, testN: 20, testRuEn: true, testEnRu: true, testListen: true, testMC: false, testTF: false, testLimit: 0,
   caseMode: 'choose', caseSet: 'auto', numMax: 1000, numKind: 'hear', drillN: 15,
   // sound and feel
   sfx: true, vol: .7, soundPack: 'theme', sfxUi: true, sfxAnswer: true, sfxCeleb: true, sfxKeys: true, reverb: true, ambience: false, ambKind: 'theme', ambVol: .35,
@@ -105,6 +105,19 @@ export function flush() {
   mainDirty = cardsDirty = false; flushLog();
 }
 const mirror = debounce(() => { idbSet('state', JSON.stringify(ST)); }, 4000);
+export function setExamDate(n, date, at = Date.now()) {
+  if (date) S.exams[n] = date; else delete S.exams[n];
+  (META.examUpdates ??= {})[n] = at;
+  save();
+}
+export function mergeExamDates(exams, updated) {
+  for (const n of new Set([...Object.keys(exams||{}), ...Object.keys(updated||{})])) {
+    if (!/^\d+$/.test(n)) continue;
+    const date = exams?.[n], at = updated?.[n] ?? 0, local = META.examUpdates?.[n] ?? 0;
+    if (!Number.isFinite(at) || (date && !/^\d{4}-\d\d-\d\d$/.test(date))) continue;
+    if (at > local || (!local && !S.exams[n] && date)) setExamDate(n,date,at);
+  }
+}
 export function setS(k, v) { S[k] = v; save(); }
 // If localStorage was wiped but IndexedDB survived, bring the state back.
 export async function restoreIfEmpty() {
@@ -117,7 +130,13 @@ export async function restoreIfEmpty() {
 // ----- review log: one IndexedDB entry per study day, rows of [time, cardId, grade, stateBefore, intervalAfter(days), answerMs, mode]
 const logBuf = {}; let logLoaded = {};
 export function logReview(row) { const k = dkey(row[0]); (logBuf[k] ??= []).push(row); }
-async function flushLog() {
+// A backup or sync may run while the previous background write is still pending.
+let logWrites = Promise.resolve();
+function flushLog() {
+  if (Object.keys(logBuf).length) logWrites = logWrites.then(writeLog);
+  return logWrites;
+}
+async function writeLog() {
   for (const k of Object.keys(logBuf)) {
     const add = logBuf[k]; delete logBuf[k]; if (!add.length) continue;
     const cur = logLoaded[k] || (await idbGet('log:' + k)) || [];
@@ -131,14 +150,14 @@ export async function readLog(days) {
   return out;
 }
 export function popLog(id) { const k = dkey(); const b = logBuf[k]; if (b && b.length && b[b.length - 1][1] === id) { b.pop(); return; } const l = logLoaded[k]; if (l && l.length && l[l.length - 1][1] === id) { l.pop(); idbSet('log:' + k, l); } }
-export async function clearLog() { for (const k of await idbKeys('log:')) await idbDel(k); logLoaded = {}; for (const k in logBuf) delete logBuf[k]; }
+export async function clearLog() { await flushLog(); for (const k of await idbKeys('log:')) await idbDel(k); logLoaded = {}; for (const k in logBuf) delete logBuf[k]; }
 // A card record as the app expects it: numbers where numbers belong, known flags only. Null for anything that is not a record.
 export function saneCard(r) {
   if (!r || typeof r !== 'object' || Array.isArray(r) || typeof r.s !== 'number' || !isFinite(r.s)) return null;
   for (const k of ['d', 'i', 'e', 'r', 'l', 'p', 't', 'm', 'S', 'D', 'lg']) if (k in r && (typeof r[k] !== 'number' || !isFinite(r[k]))) delete r[k];
   if (r.fl != null && ![1, 2, 3, 4].includes(r.fl)) delete r.fl; if (r.no != null && typeof r.no !== 'string') delete r.no; return r;
 }
-export async function importLog(rows) { const by = {}; for (const r of rows || []) if (Array.isArray(r) && typeof r[0] === 'number') (by[dkey(r[0])] ??= []).push(r); for (const k in by) { const cur = (await idbGet('log:' + k)) || []; const seen = new Set(cur.map(r => r[0] + '|' + r[1])); const all = cur.concat(by[k].filter(r => !seen.has(r[0] + '|' + r[1]))).sort((a, b) => a[0] - b[0]); logLoaded[k] = all; await idbSet('log:' + k, all); } }
+export async function importLog(rows) { await flushLog(); const by = {}; for (const r of rows || []) if (Array.isArray(r) && typeof r[0] === 'number') (by[dkey(r[0])] ??= []).push(r); for (const k in by) { const cur = (await idbGet('log:' + k)) || []; const seen = new Set(cur.map(r => r[0] + '|' + r[1])); const all = cur.concat(by[k].filter(r => !seen.has(r[0] + '|' + r[1]))).sort((a, b) => a[0] - b[0]); logLoaded[k] = all; await idbSet('log:' + k, all); } }
 
 export function resetSettings(keep) { const k = {}; for (const x of keep || []) k[x] = S[x]; for (const x in S) delete S[x]; Object.assign(S, clone(DEF), k); save(); }
 export function resetMeta() { const m = META0(); for (const k in META) delete META[k]; Object.assign(META, m); save(); }

@@ -4,6 +4,7 @@
 // Card record: s state (0 new, 1 learning, 2 review, 3 relearning), d due time, i interval in days, e ease %, S stability,
 // D difficulty, r reviews, l lapses, p learning step, t last review, st star, su suspended, fl flag, no note, le leech.
 import { clamp, rnd, shuffle, DAYMS, dstart, dkey, dayAdd, daysBetween, fmtDays } from './util.js';
+import { evidence, score } from './learning.js';
 import { ST, S, save, logDay } from './store.js';
 import { D, CARDS, byL, byKey, deckCards, LESSONS, customDecks } from './data.js';
 
@@ -95,18 +96,28 @@ export function resetCards(ids) { for (const id of ids) { const o = ST.cards[id]
 export function reschedule(id, days) { const now = Date.now(), o = ST.cards[id] || blank(); ST.cards[id] = Object.assign(o, { s: 2, p: 0, i: Math.max(1, o.i || days), d: dayAdd(now, days), m: now, S: o.S || days, D: o.D || 5 }); save('cards'); }
 
 // ----- status
-export function stat(id) { const c = ST.cards[id]; if (!c || !c.s) return 'new'; if (c.su) return 'susp'; if (c.s === 2) return c.i >= S.matureIvl ? 'mature' : 'young'; return 'learning'; }
-export function isDue(c, now = Date.now()) { if (!c || !c.s || c.su) return false; return c.s === 2 ? dstart(c.d) <= dstart(now) : c.d <= now + 20 * 6e4; }
-export const STATUS = [['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['due', 'Due'], ['mastered', 'Mastered'], ['starred', 'Starred'], ['hard', 'Difficult'], ['flagged', 'Flagged'], ['noted', 'With notes']];
+export function stat(id) { const c = ST.cards[id]; if (!c || !c.s) return 'new'; if (c.su) return 'susp'; if (c.s === 2 && !c.r) return 'prior'; if (c.s === 2) return c.i >= S.matureIvl ? 'mature' : 'young'; return 'learning'; }
+export function isDue(c, now = Date.now()) { if (!c || !c.s || c.su) return false; return c.s === 2 ? dstart(c.d) <= dstart(now) : c.d <= now; }
+export const STATUS = [['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['due', 'Due'], ['mastered', 'Mastered'], ['prior', 'Previously known'], ['starred', 'Starred'], ['hard', 'Difficult'], ['flagged', 'Flagged'], ['noted', 'With notes']];
 export function matchStatus(id, f) {
   const s = ST.cards[id], k = stat(id);
-  return f === 'new' ? k === 'new' : f === 'learning' ? (k === 'learning' || k === 'young') : f === 'due' ? isDue(s) : f === 'mastered' ? k === 'mature' : f === 'starred' ? !!s?.st
+  return f === 'new' || f === 'prior' ? k === f : f === 'learning' ? (k === 'learning' || k === 'young') : f === 'due' ? isDue(s) : f === 'mastered' ? k === 'mature' : f === 'starred' ? !!s?.st
     : f === 'hard' ? !!(s && (s.l >= 3 || s.le)) : f === 'flagged' ? !!s?.fl : f === 'noted' ? !!s?.no : f === 'susp' ? !!s?.su : true;
 }
-export function counts(cards) { const o = { new: 0, learning: 0, young: 0, mature: 0, susp: 0 }; for (const c of cards) o[stat(c.id)]++; return o; }
-export const recallNow = id => { const c = ST.cards[id]; if (!c || c.s !== 2 || !c.S) return null; return retrievability(daysBetween(c.t || Date.now(), Date.now()), c.S); };
-// How ready a set of cards is for a test, 0..1: known cards count by their current recall, cards in learning for a little.
-export function readiness(cards) { if (!cards.length) return 0; let t = 0; for (const c of cards) { const s = ST.cards[c.id]; if (!s || !s.s || s.su) continue; if (s.s === 2) t += recallNow(c.id) ?? .9; else t += .35; } return t / cards.length; }
+export function counts(cards) { const o = { new: 0, learning: 0, young: 0, mature: 0, prior: 0, susp: 0 }; for (const c of cards) o[stat(c.id)]++; return o; }
+export const recallNow = id => { const c = ST.cards[id]; if (!c || c.s !== 2 || !c.S || !c.r) return null; return retrievability(daysBetween(c.t || Date.now(), Date.now()), c.S); };
+// Equal weight per word. A mature schedule alone cannot establish production or listening.
+export function readiness(cards) {
+  const db=evidence().cards;
+  return cards.reduce((sum,c)=>{
+    const st=ST.cards[c.id]; if (st?.su) return sum;
+    const memory=!st?.r ? 0 : st.s===2 ? (recallNow(c.id)??.9) : .35;
+    const rows=Object.values(db[c.id]||{});
+    const skills=rows.reduce((a,r)=>a+score(r),0)/4;
+    const [hits,tests]=rows.reduce(([h,n],r)=>[h+r[6],n+r[7]],[0,0]);
+    return sum + .4*memory + .3*skills + .3*(tests?hits/tests:0);
+  },0)/Math.max(1,cards.length);
+}
 export const weakFirst = cards => cards.slice().sort((a, b) => { const k = c => { const s = ST.cards[c.id]; return !s || !s.s ? -1 : s.s !== 2 ? 0 : (recallNow(c.id) ?? .9); }; return k(a) - k(b); });
 export const hardness = c => { const s = ST.cards[c.id]; return s && s.s ? s.l * 10 + (s.D ? s.D : (300 - s.e) / 20) + (s.s !== 2 ? 6 : 0) : 1; };
 
@@ -122,6 +133,7 @@ export function reviewQueue() {
     const rest = []; for (const id in ST.cards) { const s = ST.cards[id], c = CARDS[id]; if (!c || !s.s || s.su || inSel.has(id) || !S.types[c.t] || (c.k === 2 && !S.extras) || (c.k === 1 && !S.subs)) continue; rest.push(c); }
     base = sel.concat(rest);
   }
+  let nextDue = Infinity;
   const learn = [], rev = [], nw = [], newVerb = new Set();
   for (const c of base) {
     const s = ST.cards[c.id];
@@ -131,20 +143,21 @@ export function reviewQueue() {
       nw.push(c);
     } else if (!S.srs) { if (s.s !== 2 && inSel.has(c.id)) learn.push(c); }
     else if (s.s === 2) { if (dstart(s.d) <= dstart(now)) rev.push(c); }
-    else if (s.d <= now + 20 * 6e4) learn.push(c);
+    else if (s.d <= now) learn.push(c);
+    else nextDue = Math.min(nextDue, s.d);
   }
   if (S.revOrder === 'random') rev.splice(0, rev.length, ...shuffle(rev));
   else if (S.revOrder === 'hard') rev.sort((a, b) => hardness(b) - hardness(a));
   else rev.sort((a, b) => ST.cards[a.id].d - ST.cards[b.id].d);
   const revCap = S.srs ? Math.max(0, S.revPerDay - L.rv) : 1e9, newCap = S.srs ? Math.max(0, S.newPerDay + (L.xn || 0) - L.nw) : 1e9;
-  return { learn, rev: rev.slice(0, revCap), nw: (S.newOrder === 'random' ? shuffle(nw) : nw).slice(0, newCap), revAll: rev.length, newAll: nw.length };
+  return { learn, nextDue, rev: rev.slice(0, revCap), nw: (S.newOrder === 'random' ? shuffle(nw) : nw).slice(0, newCap), revAll: rev.length, newAll: nw.length };
 }
 // One lesson's own session: what is in learning or due there, then a day's worth of its new words. The deck is left alone.
 export function lessonQueue(ls) {
   const now = Date.now(), learn = [], rev = [], nw = [];
   for (const c of deckCards({ lessons: ls, types: S.types, extras: S.extras }, { filter: studyable })) {
     const s = ST.cards[c.id];
-    if (!s || !s.s) { if (!startedTwin(c)) nw.push(c); } else if (s.s === 2) { if (dstart(s.d) <= dstart(now)) rev.push(c); } else learn.push(c);
+    if (!s || !s.s) { if (!startedTwin(c)) nw.push(c); } else if (s.s === 2) { if (dstart(s.d) <= dstart(now)) rev.push(c); } else if (isDue(s, now)) learn.push(c);
   }
   rev.sort((a, b) => ST.cards[a.id].d - ST.cards[b.id].d);
   return [...learn, ...rev, ...nw.slice(0, Math.max(5, S.newPerDay))];

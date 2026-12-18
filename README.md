@@ -18,12 +18,25 @@ This page is the repository, where the code is kept. The app itself is at the ad
 - **Listening.** *Quick listens* play a short text in the phone's Russian voice and ask one question; *passages by ear* (24, at levels 1 to 2) are spoken a sentence at a time while the text stays hidden until the answers are in, with a choice of unlimited plays, two as in the exam, or one. Afterwards the text appears and can be heard again with each sentence lit as it is spoken.
 - **A mock reading exam.** Two forms of eight passages that appear nowhere else in the app, climbing from level 1 to level 3, about thirty questions against a clock. Nothing is marked until the end; then comes an estimated level, a breakdown by level and by kind of question, and a review of every passage. An unfinished exam is kept and can be picked up later. When both forms are used, further exams are put together from ladder passages not yet read.
 - **Today.** One card on the Study screen that sizes a sitting to 10, 20, 30 or 45 minutes: the cards that are due, then sentences (the ones due back and your weakest grammar points first), then a passage to read or to hear, one after another.
+- **Study tools.** Today saves the unanswered cards, sentences and questions as you go. A card in a learning step waits for its scheduled time. Words marked as previously known are shown separately from earned mastery. Search finds words, forms, grammar, examples and readings. Focus quiets the interface while keeping spoken Russian available.
+- **Mistakes and word pairs.** Review recognition, production, listening and application separately. Tap a weak skill or a grammar point for a short practice round. Word pairs include common Russian distinctions and personal mix-ups. A pair missed twice gets priority when both words are in the practice pool.
+- **Adaptive sentences.** Open *Texts → Adaptive sentences*. Each grammar point advances after two correct answers and drops one level after a miss. Work from choosing with and without English to typing forms, dictation and translating whole sentences. Use *I was right* for valid translations outside the accepted answers.
+- **Exam prep.** Select a lesson, set the date and practice untested words, spelling, listening or weak grammar. The readiness estimate combines scheduled recall (40%), accuracy across the four skills (30%) and test answers (30%). A timed test allows about 30 seconds per item. Class tests require an accepted answer in either language. The typo allowance applies only in practice.
 - **Your own app icon.** Settings → Painting and look → App icon: choose any picture from the photo library or the files, move and zoom it inside the square, and it becomes the icon. An iPhone takes an icon's picture at the moment the app is added to the Home Screen, so the photo is chosen in Safari first and the app added afterwards; the screen explains the steps.
 - **A course map.** Every lesson has its word list, verbs, grammar notes and example phrases written for this app, its own study session and its own test with a countdown to test day.
 - **Forty painting themes.** Each painting is drawn with depth parallax, slow drift, weather, light and particles, and has its own colors, synthesized sound pack and soundscape. Everything can be switched off piece by piece.
 - **Progress.** Streak with freezes, daily quests, ranks from рядовой to маршал, achievements, activity heat map, forecast, recall statistics.
 
-Progress is stored on the device only. Use *Settings → Offline and data → Export a backup* to keep a copy.
+## Backups and optional device sync
+
+Progress stays on this device by default. Use *Settings → Offline and data → Export a backup* to save a local copy, especially before the first sync. Backup files contain readable study data.
+
+1. To opt in, open *Settings → Offline and data → Sync devices*. Use a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) with only the Gists account permission set to read and write. Use a separate, unique passphrase of at least 14 characters. Keep the passphrase somewhere safe. The app stores neither secret.
+2. On the first device, leave the Gist ID blank and select *Create secret Gist and upload*. Save the returned ID. The browser encrypts the study data with AES-GCM before upload. GitHub receives the token for authentication and the encrypted files. A secret Gist can be accessed by anyone with its URL, so keep the ID private.
+3. On another device enter the same ID, a token for the same account and the same passphrase. Select *Merge and sync now*. Sync before and after studying on each device. There are no background uploads.
+4. Each browser writes its own files to the [Gist](https://docs.github.com/en/rest/gists/gists). Newer schedules, skill records, exam dates and Today plans take precedence. Concurrent daily totals use the larger count. The review history merges individual entries. Personal cards, notes and Texts progress travel with the sync. Appearance, audio preferences and the icon stay local.
+
+If a sync is interrupted, retry it. Local progress already merged stays on the device. Keep regular backups. Study data reset on one browser may return from another browser's snapshot. To start over across devices, clear the ID field and create a new Gist.
 
 ## Sources and licences
 
@@ -37,7 +50,7 @@ Progress is stored on the device only. Use *Settings → Offline and data → Ex
 
 There is no build step for the app itself: it is plain HTML, CSS and JavaScript modules.
 
-After changing any file, run `python tools/build_site.py`. It stamps a version and rewrites `sw.js` and `data/assets.json`, which is what tells installed copies to update.
+After changing any file, run `python tools/build_site.py`. It stamps a version and links sentence examples in `data/examples.json` and rewrites `sw.js` and `data/assets.json`, which is what tells installed copies to update.
 
 The other scripts in `tools/` rebuild the data from its sources and are only needed when the content changes:
 
@@ -52,5 +65,7 @@ The other scripts in `tools/` rebuild the data from its sources and are only nee
 | `build_themes.py` | Turns a painting into a theme: image, depth map, thumbnail |
 | `build_splash.py` | Draws the iPhone launch images in `splash/` |
 | `tools/test/srs.test.mjs` | Checks the scheduler and the data (`node tools/test/srs.test.mjs`) |
+| `tools/test/study.test.mjs` | Checks grading, checkpoints, skills, exam prep, adaptive practice and simulated two-device sync (`node tools/test/study.test.mjs`) |
+| `tools/test/offline.test.mjs` | Checks the generated service worker against the local files with simulated network failure (`node tools/test/offline.test.mjs`) |
 | `tools/test/syntax.mjs` | Parses every script as a module, which `node --check` alone does not do (`node tools/test/syntax.mjs`) |
 | `tools/test/live.mjs` | Opens the published site in a headless browser, waits for the offline copy, then reloads it with the network off (`node tools/test/live.mjs`) |

@@ -2,6 +2,9 @@
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, dkey, fmtSec, fmtN, pct, CUT } from './util.js';
 import { S, ST, META, save, setS, logDay } from './store.js';
 import { REV, THEM0, CUSTOM0, lessonName } from './data.js';
+import { levels, stage, moveStage, sentenceKey, explain } from './adaptive.js';
+import { track, undoTrack, lemmaCard } from './learning.js';
+import { beginStep, answerStep, remaining } from './checkpoint.js';
 import { newCustom } from './browse.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice } from './audio.js';
 import { addXP, celebQ, streak, grantFreeze } from './game.js';
@@ -13,7 +16,7 @@ export const QTYPES = ['Main idea', 'Detail', 'Inference', 'Cause and effect', '
 const ROLES = [['Best answer', 'ok'], ['True, but not the best answer', 'mid'], ['Tempting, but the text does not say it', 'no'], ['Ruled out by the text', 'no']];
 export const LEVELS = [['x1', '1', 'Notes, signs and short messages'], ['x1p', '1+', 'Announcements, letters, simple news'], ['x2', '2', 'News reports and factual articles'], ['x2p', '2+', 'Longer reports with background and opinion'], ['x3', '3', 'Commentary, argument, implied meaning']];
 // Settings arrive from storage and from imported backups, so every one is checked before it is used.
-const SET_OPT = { labScope: ['cur', 'upto', 'pick'], labInput: ['choose', 'type', 'mix'], labN: [20, 10, 30, 50], labEn: ['always', 'after', 'never'], labRule: ['wrong', 'always', 'never'], labQN: [10, 5, 15, 20], labQFeed: ['each', 'end'],
+const SET_OPT = { labScope: ['cur', 'upto', 'pick'], labInput: ['choose', 'type', 'mix', 'adaptive'], labN: [20, 10, 30, 50], labEn: ['always', 'after', 'never'], labRule: ['wrong', 'always', 'never'], labQN: [10, 5, 15, 20], labQFeed: ['each', 'end'],
   labGloss: ['after', 'never', 'always'], labAskEn: ['ask', 'always', 'never'], labFont: [1, 0, 2, 3], labSrc: ['lesson', 'exam'], labLevel: LEVELS.map(l => l[0]), labLLevel: LEVELS.map(l => l[0]), labPlays: [0, 2, 1], labExamMin: [60, 45, 90, 0] };      // the first of each is the default
 const SET_BOOL = { labHint: true, labTagFirst: false, labRetry: true, labSay: false, labStrike: true, labHalf: false, labTimer: false, labCount: true, labSched: true, labHear: false, labSlow: false };
 function fixSet() {
@@ -28,7 +31,7 @@ const TIN = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellchec
 
 // ---------------------------------------------------------------- progress (its own storage key)
 const KEY = 'rc3l';
-const fresh = () => ({ v: 1, seen: {}, miss: {}, tag: {}, typ: {}, lis: [0, 0, 0, 0], pass: {}, day: {}, due: {}, ex: [] });
+const fresh = () => ({ v: 1, seen: {}, miss: {}, tag: {}, typ: {}, lis: [0, 0, 0, 0], pass: {}, day: {}, due: {}, changed: {}, ex: [] });
 const FKEY = /^(?:[sqpl]x?\d+p?|e\d+)$/;      // sentences, quick reads, passages, listening passages, exam forms
 // A missed sentence comes back by itself: one day after the miss, then three, then seven. Right each time, and it is learned.
 const IVL = [1, 3, 7];
@@ -43,6 +46,10 @@ function sane(j) {
   if (obj(j.pass)) for (const k in j.pass) if (nums(j.pass[k], 3)) o.pass[k] = j.pass[k].slice(0, 4);
   if (obj(j.day)) for (const k in j.day) if (/^\d{4}-\d\d-\d\d$/.test(k) && nums(j.day[k], 7)) o.day[k] = j.day[k].slice(0, 7);
   if (obj(j.due)) for (const k in j.due) if (/^s\d+:[\w-]{4}$/.test(k) && nums(j.due[k], 2) && j.due[k][1] >= 0 && j.due[k][1] < IVL.length) o.due[k] = j.due[k].slice(0, 2);
+  for (const [k,t] of Object.entries(j.changed || {})) {
+    const [f,id]=k.split(':');
+    if (FKEY.test(f) && /^[\w-]{4}$/.test(id) && Number.isFinite(t)) o.changed[k]=t;
+  }
   if (Array.isArray(j.ex)) o.ex = j.ex.filter(saneEx).slice(-60);
   if (nums(j.lis, 4)) o.lis = j.lis.slice(0, 4).map(x => Math.max(0, Math.round(x)));
   return o;
@@ -63,25 +70,41 @@ adopt();
 const seenOf = f => SETS['s' + f] ??= new Set(ids(LB.seen[f]));
 const missOf = f => SETS['m' + f] ??= new Set(ids(LB.miss[f]));
 function markSeen(f, id) { const s = seenOf(f); if (s.has(id)) return; s.add(id); LB.seen[f] = (LB.seen[f] || '') + id; }
-function setMiss(f, id, on) { const s = missOf(f); if (on === s.has(id)) return; on ? s.add(id) : s.delete(id); LB.miss[f] = [...s].join(''); }
+function setMiss(f, id, on) { const s = missOf(f);
+  if (on || s.has(id)) LB.changed[f+':'+id]=Date.now();
+  if (on === s.has(id)) return; on ? s.add(id) : s.delete(id); LB.miss[f] = [...s].join(''); }
 const today = () => LB.day[dkey()] ??= [0, 0, 0, 0, 0, 0, 0];      // sentences, right, quick reads, best, passage questions, best, seconds
 export const labExport = () => JSON.parse(JSON.stringify(LB));
 export function labImport(j, replace) {
   const o = sane(j); if (replace) { LB = o; exDrop(); } else {
-    for (const k of ['seen', 'miss']) for (const f in o[k]) LB[k][f] = [...new Set(ids(LB[k][f]).concat(ids(o[k][f])))].join('');
-    for (const f in LB.miss) { const s = new Set(ids(LB.seen[f])); LB.miss[f] = ids(LB.miss[f]).filter(x => s.has(x)).join(''); }
+    // Older backups lack timestamps. Keep their misses unless a newer attempt
+    // resolved one. For newer data the same attempt owns the miss and its due time.
+    const files=new Set([...Object.keys(LB.miss),...Object.keys(o.miss)]);
+    for (const f in o.seen) LB.seen[f]=[...new Set([...ids(LB.seen[f]),...ids(o.seen[f])])].join('');
+    for (const f of files) {
+      const a=new Set(ids(LB.miss[f])), b=new Set(ids(o.miss[f])), seen=new Set(ids(LB.seen[f]));
+      for (const id of new Set([...a,...b])) {
+        const k=f+':'+id, local=LB.changed[k]||0, remote=o.changed[k]||0;
+        if (!seen.has(id)) { a.delete(id); continue; }
+        if (remote>local || (!local && !remote && b.has(id))) {
+          if (b.has(id)) a.add(id); else a.delete(id);
+          if (o.due[k]) LB.due[k]=o.due[k]; else delete LB.due[k];
+        }
+      }
+      LB.miss[f]=[...a].join('');
+    }
+    for (const [key,at] of Object.entries(o.changed)) LB.changed[key]=Math.max(at,LB.changed[key]||0);
     for (const k in o.tag) { const a = LB.tag[k]; if (!a || a[0] + a[1] < o.tag[k][0] + o.tag[k][1]) LB.tag[k] = o.tag[k]; }
     for (const k in o.typ) { const a = LB.typ[k], n = x => x[0] + x[1] + x[2] + x[3]; if (!a || n(a) < n(o.typ[k])) LB.typ[k] = o.typ[k]; }
     if (o.lis.reduce((a, b) => a + b, 0) > LB.lis.reduce((a, b) => a + b, 0)) LB.lis = o.lis;
     for (const k in o.pass) if (!LB.pass[k] || LB.pass[k][2] < o.pass[k][2]) LB.pass[k] = o.pass[k];
     for (const k in o.day) if (!LB.day[k] || LB.day[k][0] + LB.day[k][2] + LB.day[k][4] < o.day[k][0] + o.day[k][2] + o.day[k][4]) LB.day[k] = o.day[k];
-    for (const k in o.due) { const a = LB.due[k], b = o.due[k]; if (!a || b[1] < a[1] || (b[1] === a[1] && b[0] < a[0])) LB.due[k] = b; }
     for (const k in LB.due) { const [f, id] = k.split(':'); if (!ids(LB.miss[f]).includes(id)) delete LB.due[k]; }
     const have = new Set(LB.ex.map(e => e.t)); for (const e of o.ex) if (!have.has(e.t)) LB.ex.push(e); LB.ex.sort((a, b) => a.t - b.t); LB.ex = LB.ex.slice(-60);
   }
   adopt(); SETS = {}; flushLab();
 }
-export function labReset() { LB = fresh(); SETS = {}; flushLab(); exDrop(); }
+export function labReset() { delete META.stages; save(); LB = fresh(); SETS = {}; flushLab(); exDrop(); }
 
 // ---------------------------------------------------------------- content
 let IX = null; const FILES = {};
@@ -120,7 +143,7 @@ const missCount = kind => Object.keys(LB.miss).filter(f => f[0] === kind).reduce
 const dueKeys = () => { if (!S.labSched) return []; const d = dn(); return Object.keys(LB.due).filter(k => LB.due[k][0] <= d); };
 function nextDue() { let m = Infinity; for (const k in LB.due) m = Math.min(m, LB.due[k][0]); const n = m - dn(); return !isFinite(m) ? '' : n <= 1 ? 'The next ones return tomorrow.' : `The next ones return in ${n} days.`; }
 // Right again: the sentence returns after a longer gap, and after the last gap it is learned.
-function schedRight(f, id) { const k = f + ':' + id, r = S.labSched && LB.due[k]; if (r && r[0] > dn()) return; if (r && r[1] + 1 < IVL.length) LB.due[k] = [dn() + IVL[r[1] + 1], r[1] + 1]; else { delete LB.due[k]; setMiss(f, id, false); } }
+function schedRight(f, id) { const k = f + ':' + id, r = S.labSched && LB.due[k]; if (r && r[0] > dn()) return; if (r && r[1] + 1 < IVL.length) { LB.due[k] = [dn() + IVL[r[1] + 1], r[1] + 1]; LB.changed[k]=Date.now(); } else { delete LB.due[k]; setMiss(f, id, false); } }
 async function dueItems(max) { const out = []; for (const k of shuffle(dueKeys())) { if (out.length >= max) break; const [f, id] = k.split(':'), d = await file(f), it = d && d.items.find(i => i[0] === id); if (it) out.push({ f, n: d.n, it, tag: d.tags[it[1]], due: true }); } return out; }
 
 // ---------------------------------------------------------------- listening: the text is spoken a sentence at a time
@@ -218,6 +241,7 @@ export function renderLab() {
   el.innerHTML = top + `<button class="panel deckrow" data-act="labScope"><div><b>${esc(st[0])}</b><small>${esc(st[1])}</small></div>${ic('sliders')}</button>
   <section class="hero" style="margin-top:12px"><div class="hgrid"><div><h2>Sentence drills</h2><p class="sub">Fill in the ending or the verb form. ${sT ? `${fmtN(sT - sD)} of ${fmtN(sT)} still new` : 'No sentences for this lesson yet'}</p></div>${ring(sT ? sD / sT : 0, 'done')}</div>
    <div class="cta"><button class="btn w" data-act="labGo" data-m="fill"${sT ? '' : ' disabled'}>${ic('play', 'fill')}Start</button><button class="btn g" data-act="labTopics"${sT ? '' : ' disabled'}>Grammar points</button></div></section>
+  <button class="panel deckrow" data-act="labGo" data-m="fill" data-adaptive="1" style="margin-top:10px"><div><b>Adaptive sentences</b><small>Six levels from choosing to dictation and translation</small></div>${ic('next')}</button>
   ${sm ? `<button class="panel deckrow" data-act="labGo" data-m="fill" ${dueN ? 'data-due="1"' : 'data-redo="1"'} style="margin-top:10px"><div><b>${dueN ? `${dueN} missed sentence${dueN > 1 ? 's are' : ' is'} due again` : `${sm} missed sentence${sm > 1 ? 's' : ''}`}</b><small>${dueN ? `They return after 1, 3 and 7 days until they stick${sm > dueN ? ` · ${sm - dueN} more waiting` : ''}` : S.labSched ? `${nextDue()} Tap to go over them now` : 'Go over the ones you got wrong'}</small></div>${ic('repeat')}</button>` : ''}
   <h2 class="sec"><span>Reading</span></h2>
   <div class="modes"><button class="mode" data-act="labGo" data-m="quick"${qT ? '' : ' disabled'}><i>${ic('zap')}</i><b>Quick read</b><small>${qT ? `A short text, one hard question · ${qT - qD} of ${qT} new` : 'None for this lesson yet'}</small></button>
@@ -295,7 +319,7 @@ function examSheet(upd) {
   upd ? sheetUpdate(html) : sheet(html, () => labHooks.refresh());
 }
 export const labRows = () => [
-  seg('labInput', 'Sentence drills: answer by', 'Mixed switches between the two. A gap with no dictionary form under it always gives choices', [['choose', 'Choosing'], ['type', 'Typing'], ['mix', 'Mixed']]),
+  seg('labInput', 'Sentence drills: answer by', 'Adaptive moves up after two correct answers on a grammar point and down after a miss. Levels 5 and 6 use dictation and translation.', [['choose', 'Choosing'], ['type', 'Typing'], ['mix', 'Mixed'], ['adaptive','Adaptive']]),
   seg('labN', 'Sentences per round', '', [[10, '10'], [20, '20'], [30, '30'], [50, '50']]),
   seg('labEn', 'English for each sentence', 'Hiding it is harder: now and then only the meaning settles which form is right', [['always', 'Always'], ['after', 'After I answer'], ['never', 'Never']]),
   tog('labHint', 'Dictionary form under the gap', 'Off leaves you to work out which word is missing'),
@@ -385,49 +409,80 @@ function draw(pool, n, keyOf) {
 }
 let LS_NOTE = '';
 
+const itemId = x => x.f + ':' + x.it[0];
+async function resumeRound(o, fresh) {
+  const ids = remaining(o.today);
+  if (!ids) { beginStep(o.today, fresh.map(itemId)); return fresh; }
+  const q = [];
+  for (const key of ids) {
+    const [f, id] = key.split(':');
+    if (!/^[sq]\d+$/.test(f)) continue;
+    const d = await file(f), it = d?.items.find(t=>t[0]===id);
+    if (!d) return [];
+    if (it) q.push({f, n:d.n, it, tag:d.tags?.[it[1]]});
+  }
+  if (q.length) beginStep(o.today, q.map(itemId));
+  return q;
+}
 // ----- sentence drills
 async function startFill0(o = {}) { fixSet(); LOADERR = false;
   await labIndex(); const ls = o.n ? [o.n] : scopeLessons('s'), data = (await Promise.all(ls.map(n => file('s' + n)))).filter(Boolean); let pool = [];
   for (const d of data) for (const it of d.items) { const tag = d.tags[it[1]]; if (o.tag && tag[0] !== o.tag) continue; pool.push({ f: 's' + d.n, n: d.n, it, tag }); }
   if (o.redo) { pool = []; for (const f of Object.keys(LB.miss).filter(f => f[0] === 's')) { const d = await file(f); if (d) for (const it of d.items) if (missOf(f).has(it[0])) pool.push({ f, n: d.n, it, tag: d.tags[it[1]] }); } }
-  const N = o.count || S.labN, back = o.due ? await dueItems(N) : o.redo || o.tag ? [] : await dueItems(o.today ? Math.ceil(N / 2) : Math.max(2, Math.round(N / 4)));      // sentences whose day has come
+  const N = o.count || S.labN, back = o.due ? await dueItems(N) : o.redo || o.tag || o.ids ? [] : await dueItems(o.today ? Math.ceil(N / 2) : Math.max(2, Math.round(N / 4)));      // sentences whose day has come
+  if (o.ids) pool=pool.filter(x=>o.ids.includes(itemId(x)));
   if (o.due) pool = back;
   if (!pool.length) { LOADERR ? toast('Couldn’t load the sentences', 'Check the connection and try again', 'info') : toast(o.due ? 'Nothing is due yet' : o.redo ? 'Nothing to go over' : 'No sentences here yet', o.due ? nextDue() : o.redo ? '' : 'Pick another lesson', 'info'); sfx('err'); return; }
   const taken = new Set(back.map(x => x.f + x.it[0])); let weak = [];
   if (o.today && !o.redo) { const wk = new Set(weakTags(ls).slice(0, 3).map(t => tk(t.n, t.key))); weak = draw(pool.filter(x => wk.has(tk(x.n, x.tag[0])) && !taken.has(x.f + x.it[0])), Math.min(Math.round(N / 3), Math.max(0, N - back.length))); for (const x of weak) taken.add(x.f + x.it[0]); }
-  LS_NOTE = ''; const q = o.due ? shuffle(back) : o.redo ? shuffle(pool).slice(0, N) : shuffle([...back, ...weak, ...draw(pool.filter(x => !taken.has(x.f + x.it[0])), Math.max(0, N - back.length - weak.length), x => x.tag[0])]);
+  LS_NOTE = ''; const fresh = o.due ? shuffle(back) : o.redo ? shuffle(pool).slice(0, N) : shuffle([...back, ...weak, ...draw(pool.filter(x => !taken.has(x.f + x.it[0])), Math.max(0, N - back.length - weak.length), x => x.tag[0])]);
+  const q = await resumeRound(o, fresh);
+  if (!q.length) return toast('Couldn’t resume this step', 'Reconnect or start a new plan', 'info');
   closeSheets(); openSes('fill', { q, total: q.length, opts: o, redraw: () => { if (LS.cur && !LS.cur.done) showFill(true); } }); if (LS_NOTE) setTimeout(() => toast('Second lap', LS_NOTE, 'repeat'), 700); showFill();
 }
 function showFill(same) {
   const s = LS, typed = same && $('#ltin') ? $('#ltin').value : ''; clearTimeout(s.timer); s.go = null; head(); if (s.pos >= s.q.length) return finish();
-  const x = s.q[s.pos], it = x.it, old = same && s.cur, choose = old ? old.choose : it[5].length > 0 && (!it[4] || isDash(it[3]) || it[5].some(isDash) || S.labInput === 'choose' || (S.labInput === 'mix' && rnd(2) === 0));
-  const q = s.cur = { x, done: false, choose, at: old ? old.at : Date.now(), opts: old ? old.opts : choose ? shuffle([it[3], ...it[5]]) : null }, short = choose && q.opts.every(o => plain(o).length <= 13);
-  lbody.innerHTML = `<div class="qcard lcard"><div class="qlabel">${S.labTagFirst ? esc(x.tag[1]) : lname(x.n) + (x.again ? ' · once more' : x.due ? ' · back again' : '')}</div><div class="lsent ru" id="lsent">${gapH(it)}</div>${it[4] && S.labHint ? `<div class="lhint ru">(${ruH(it[4])})</div>` : ''}<div class="len" id="len"${S.labEn === 'always' ? '' : ' hidden'}>${esc(it[6])}</div></div>` +
+  const x = s.q[s.pos], it = x.it, old = same && s.cur;
+  const key=tk(x.n,x.tag[0]), prior=stage(key), level=old?old.level:(s.opts.adaptive||S.labInput==='adaptive')?prior[0]:0;
+  const whole=level>=5;
+  const choose = old ? old.choose : level ? level<=2 && it[5].length>0 :
+    it[5].length > 0 && (!it[4] || isDash(it[3]) || it[5].some(isDash) || S.labInput === 'choose' || (S.labInput === 'mix' && rnd(2) === 0));
+  const q = s.cur = { x, done: false, choose, key, level, prior, whole, at: old ? old.at : Date.now(), opts: old ? old.opts : choose ? shuffle([it[3], ...it[5]]) : null }, short = choose && q.opts.every(o => plain(o).length <= 13);
+  const label=level ? level+'/6 · '+levels[level] : S.labTagFirst ? esc(x.tag[1]) : lname(x.n) + (x.again ? ' · once more' : x.due ? ' · back again' : '');
+  const prompt=level===5 ? `<button class="chip" data-act="say" data-tts="1" data-say="${esc(fullText(it))}">${ic('speaker')}Play again</button>` : level===6 ? esc(it[6]) : gapH(it);
+  const hint=level ? level===3 : S.labHint;
+  lbody.innerHTML = `<div class="qcard lcard"><div class="qlabel">${label}</div><div class="lsent ru" id="lsent">${prompt}</div>${it[4] && hint ? `<div class="lhint ru">(${ruH(it[4])})</div>` : ''}${level>=3 && level<=4 && (isDash(it[3]) || it[5].some(isDash)) ? '<button class="chip" data-act="labEmpty">No word needed</button>' : ''}<div class="len" id="len"${(level?level===1:S.labEn==='always') ? '' : ' hidden'}>${esc(it[6])}</div></div>` +
     (choose ? `<div class="opts${short ? ' two' : ''}">${q.opts.map((o, i) => `<button class="opt ru" data-act="labPick" data-i="${i}"><kbd>${i + 1}</kbd><span>${isDash(o) ? '— <small>no word</small>' : ruH(o)}</span></button>`).join('')}</div>`
-      : `<input class="tin ru" id="ltin" lang="ru" ${TIN} enterkeyhint="done" placeholder="${it[4] ? 'the right form' : 'the missing word'}"${S.kbd ? ' readonly inputmode="none"' : ''}>${S.kbd ? kbd() : ''}`) + '<div id="lfb" role="status" aria-live="polite"></div>';
+      : `<input class="tin ru" id="ltin" lang="ru" ${TIN} enterkeyhint="done" placeholder="${whole ? 'Type the whole sentence' : it[4] ? 'the right form' : 'the missing word'}"${S.kbd ? ' readonly inputmode="none"' : ''}>${S.kbd ? kbd() : ''}`) + '<div id="lfb" role="status" aria-live="polite"></div>';
   lfoot.innerHTML = choose ? '' : `<div class="frow"><button class="btn s" data-act="labSkip">Don’t know</button><button class="btn p" data-act="labCheck">Check</button></div>`;
+  if (level===5 && !old) speak(fullText(it),{force:true,tts:true});
   if (!choose && typed) $('#ltin').value = typed;
   lbody.scrollTop = 0; if (!choose && !S.kbd) try { $('#ltin').focus({ preventScroll: true }); } catch (e) { }
 }
 function fillDone(val, giveUp) {
   const s = LS, q = s.cur; if (!q || q.done) return; const x = q.x, it = x.it;
   if (!giveUp && !q.choose && !String(val).trim()) { try { $('#ltin').focus(); } catch (e) { } return; }
-  q.done = true; q.val = val; const ok = q.ok = !giveUp && [it[3], ...(it[7] || [])].some(a => nm(a) === nm(val)), id = x.it[0], rule = S.labRule === 'always' || (S.labRule === 'wrong' && !ok);
+  q.done = true; q.val = val; const accepted=[it[3], ...(it[7] || [])];
+  const compare=v=>q.whole ? sentenceKey(nm(v)) : nm(v);
+  const ok = q.ok = !giveUp && accepted.some(a => compare(q.whole ? fullText([null,null,it[2],a]) : a) === compare(val)), id = x.it[0], rule = S.labRule === 'always' || (S.labRule === 'wrong' && !ok);
+  if (q.level && !x.again) moveStage(q.key,q.prior,ok);
+  q.tracking = track(lemmaCard(x.n,it[4]), q.level===5?'listen':'use', ok, {topic:'grammar|'+x.n+'|'+x.tag[0], expected:q.whole?fullText(it):it[3], you:val, context:it[2].replace('{}','…')});
+  answerStep(s.opts.today, itemId(x), ok);
   markSeen(x.f, id); (LB.tag[tk(x.n, x.tag[0])] ??= [0, 0])[ok ? 0 : 1]++; (s.byTag[x.tag[0] + '|' + x.n] ??= [x.tag[1], 0, 0])[ok ? 1 : 2]++;
   q.prevDue = LB.due[x.f + ':' + id] ? LB.due[x.f + ':' + id].slice() : null; q.wasWrong = s.wrongIds.has(x.f + id);
   if (!ok) { setMiss(x.f, id, true); s.wrongIds.add(x.f + id); s.missed.set(x.f + id, x); if (S.labSched) LB.due[x.f + ':' + id] = [dn() + IVL[0], 0]; } else if (!s.wrongIds.has(x.f + id)) schedRight(x.f, id);
   const d = today(); d[0]++; if (ok) d[1]++; tally(ok, ok ? (q.choose ? 5 : 8) : 1); persist();
-  $('#lsent').innerHTML = gapH(it, it[3], ok ? 'ok' : 'no'); if (S.labEn !== 'never') $('#len').hidden = false;
+  $('#lsent').innerHTML = gapH(it, it[3], ok ? 'ok' : 'no'); if (q.level || S.labEn !== 'never') $('#len').hidden = false;
   if (q.choose) $$('.opt', lbody).forEach((b, k) => { b.classList.add(nm(q.opts[k]) === nm(it[3]) ? 'ok' : q.opts[k] === val ? 'no' : 'dim'); b.disabled = true; });
   else { const inp = $('#ltin'); inp.readOnly = true; inp.classList.add(ok ? 'ok' : 'no'); try { inp.blur(); } catch (e) { } const k = $('.kbd', lbody); k && k.remove(); }
-  $('#lfb').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}" id="lres"><b${ok ? ' class="ru"' : ''}>${ok ? ruH(PRAISE[rnd(PRAISE.length)]) : giveUp ? 'Here it is' : 'Not quite'}</b>${ok ? '' : `<span class="ans ru">${isDash(it[3]) ? 'no word goes here' : ruH(it[3])}</span>`}${!ok && !giveUp && !q.choose ? `<small>You wrote: ${esc(String(val).trim())}</small>` : ''}</div>${rule ? `<div class="lrule"><b>${esc(x.tag[1])}</b>${mixH(x.tag[2])}</div>` : ''}<button class="chip lsay" data-act="say" data-say="${esc(fullText(it))}" data-tts="1">${ic('speaker')}Hear the sentence</button>`;
+  $('#lfb').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}" id="lres"><b${ok ? ' class="ru"' : ''}>${ok ? ruH(PRAISE[rnd(PRAISE.length)]) : giveUp ? 'Here it is' : 'Not quite'}</b>${ok ? '' : `<span class="ans ru">${q.whole ? ruH(fullText(it)) : isDash(it[3]) ? 'no word goes here' : ruH(it[3])}</span>`}${!ok && !giveUp && !q.choose ? `<small>You wrote: ${esc(String(val).trim())}</small>` : ''}</div>${rule ? `<div class="lrule"><b>${esc(x.tag[1])}</b>${mixH(x.tag[2])}${explain(it[4],it[3],x.tag[0])}</div>` : ''}<button class="chip lsay" data-act="say" data-say="${esc(fullText(it))}" data-tts="1">${ic('speaker')}Hear the sentence</button>`;
   react(ok, $('.lcard', lbody)); if (S.labSay) speak(fullText(it), { force: true, tts: true });
   const go = () => { if (LS !== s || s.cur !== q) return; s.go = null; x.tries = (x.tries || 0) + 1; if (!q.ok && S.labRetry && x.tries < 2) s.q.splice(Math.min(s.q.length, s.pos + 4 + rnd(3)), 0, Object.assign({}, x, { again: true })); else s.cleared++; s.pos++; showFill(); };
   if (ok && S.autoAdv && !rule && !S.labSay) { s.timer = setTimeout(go, Math.max(700, S.advMs)); lfoot.innerHTML = ''; }
   else { s.go = go; lfoot.innerHTML = `<div class="frow">${!ok && !giveUp && !q.choose ? '<button class="btn s" data-act="labOver">I was right</button>' : ''}<button class="btn p" data-act="labCont">Continue</button></div>`; if (!document.activeElement || document.activeElement.id !== 'ltin') try { $('[data-act=labCont]', lfoot).focus({ preventScroll: true }); } catch (e) { } requestAnimationFrame(() => { const r = $('#lfb'); r && r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }); }
 }
 function fillOverride() {
-  const s = LS, q = s && s.cur; if (!q || !q.done || q.ok || s.mode !== 'fill') return; q.ok = true; const x = q.x, id = x.it[0], T = LB.tag[tk(x.n, x.tag[0])], b = s.byTag[x.tag[0] + '|' + x.n], d = today();
+  const s = LS, q = s && s.cur; if (!q || !q.done || q.ok || s.mode !== 'fill') return; q.ok = true; if (q.level && !q.x.again) moveStage(q.key,q.prior,true); undoTrack(q.tracking); track(lemmaCard(q.x.n,q.x.it[4]),q.tracking.skill,true,{topic:q.tracking.topic}); if (!q.x.again) { answerStep(s.opts.today, itemId(q.x), false, true); answerStep(s.opts.today, itemId(q.x), true); } const x = q.x, id = x.it[0], T = LB.tag[tk(x.n, x.tag[0])], b = s.byTag[x.tag[0] + '|' + x.n], d = today();
   T[1]--; T[0]++; b[2]--; b[1]++; d[1]++; s.wrong--; s.right++;
   if (q.wasWrong) { if (q.prevDue) LB.due[x.f + ':' + id] = q.prevDue; }      // it was missed earlier in this round: that miss stands
   else { s.missed.delete(x.f + id); s.wrongIds.delete(x.f + id); if (q.prevDue) LB.due[x.f + ':' + id] = q.prevDue; else delete LB.due[x.f + ':' + id]; schedRight(x.f, id); }
@@ -437,10 +492,14 @@ function fillOverride() {
 
 // ----- quick reads
 async function startQuick0(o = {}) { fixSet(); LOADERR = false;
-  await labIndex(); let pool = []; const fs = o.redo ? Object.keys(LB.miss).filter(f => f[0] === 'q') : scopeLessons('q').map(n => 'q' + n);
+  await labIndex(); let pool = []; const fs = o.only ? ['q'+o.n] : o.redo ? Object.keys(LB.miss).filter(f => f[0] === 'q') : (o.type != null ? lessonKeys('q') : scopeLessons('q')).map(n => 'q' + n);
   for (const f of fs) { const d = await file(f); if (d) for (const it of d.items) if (!o.redo || missOf(f).has(it[0])) pool.push({ f, n: d.n, it }); }
+  if (o.only) pool=pool.filter(x=>x.it[0]===o.only);
+  if (o.type != null) pool=pool.filter(x=>String(x.it[1])===String(o.type));
   if (!pool.length) { LOADERR ? toast('Couldn’t load the texts', 'Check the connection and try again', 'info') : toast(o.redo ? 'Nothing to retry' : 'No quick reads here yet', o.redo ? '' : 'Pick another lesson', 'info'); sfx('err'); return; }
-  LS_NOTE = ''; const QN = o.count || S.labQN, q = o.redo ? shuffle(pool).slice(0, QN) : draw(pool, QN, x => x.it[1]);
+  LS_NOTE = ''; const QN = o.count || S.labQN, fresh = o.redo ? shuffle(pool).slice(0, QN) : draw(pool, QN, x => x.it[1]);
+  const q = await resumeRound(o, fresh);
+  if (!q.length) return toast('Couldn’t resume this step', 'Reconnect or start a new plan', 'info');
   closeSheets(); openSes('quick', { q, total: q.length, opts: o, hear: !!o.hear && !o.redo, redraw: () => { if (LS.cur && !LS.cur.done) showQuick(true); } }); if (LS_NOTE) setTimeout(() => toast('Second lap', LS_NOTE, 'repeat'), 700); showQuick();
 }
 const choicesH = (texts, qi, sel, struck) => `<div class="opts rdo">${texts.map((t, i) => `<div class="optw${struck && struck.has(i) ? ' struck' : ''}"><button class="opt${sel === i ? ' sel' : ''}" data-act="labPick" data-i="${i}"${qi != null ? ` data-q="${qi}"` : ''} aria-pressed="${sel === i}"><kbd>${'ABCD'[i]}</kbd><span>${esc(t)}</span></button>${S.labStrike ? `<button class="xbtn" data-act="labStrike" data-i="${i}"${qi != null ? ` data-q="${qi}"` : ''} aria-label="Cross out choice ${'ABCD'[i]}" aria-pressed="${!!(struck && struck.has(i))}">${ic('x')}</button>` : ''}</div>`).join('')}</div>`;
@@ -453,11 +512,15 @@ function showQuick(same) {
   lbody.innerHTML = `<div class="qcard rcard"><div class="qlabel">${s.hear ? 'Quick listen' : 'Quick read'} · ${lname(x.n)}</div>${s.hear ? `<div id="lhid">${playerH()}</div><div class="rtxt ru" id="lrtxt" hidden>${ruH(it[2])}</div>` : `<div class="rtxt ru">${ruH(it[2])}</div><div class="cbtns"><button data-act="say" data-say="${esc(it[2])}" data-tts="1" aria-label="Listen">${ic('speaker')}</button></div>`}</div><div class="rq">${esc(it[4])}</div><div id="lch">${choicesH(q.order.map(r => it[5][r]), null, null, q.struck)}</div><div id="lfb" role="status" aria-live="polite"></div>`;
   lfoot.innerHTML = ''; lbody.scrollTop = 0; if (s.hear) { spDraw(); if (!old) spToggle(true); }
 }
-function recRead(type, role, kind, hear) { if (hear) LB.lis[role]++; else (LB.typ[type] ??= [0, 0, 0, 0])[role]++; const d = today(); d[kind === 'q' ? 2 : 4]++; if (!role) d[kind === 'q' ? 3 : 5]++; LS.score += role === 0 ? 1 : role === 1 && S.labHalf ? .5 : 0; tally(role === 0, role === 0 ? 12 : role === 1 ? 5 : 1); }
+function recRead(type, role, kind, hear, question, choices) {
+  const answer = i => Array.isArray(choices[i]) ? choices[i][0] : choices[i];
+  track(null,hear?'listen':'read',role===0,{topic:(hear?'ear|':'text|')+type,context:question,you:answer(role),expected:answer(0)});
+   if (hear) LB.lis[role]++; else (LB.typ[type] ??= [0, 0, 0, 0])[role]++; const d = today(); d[kind === 'q' ? 2 : 4]++; if (!role) d[kind === 'q' ? 3 : 5]++; LS.score += role === 0 ? 1 : role === 1 && S.labHalf ? .5 : 0; tally(role === 0, role === 0 ? 12 : role === 1 ? 5 : 1); }
 function quickPick(i) {
   const s = LS, q = s.cur; if (!q || q.done) return; q.done = true; const x = q.x, it = x.it, role = q.role = q.order[i];
   if (s.hear) { spHalt(); SP.part = false; SP.i = 0; }
-  markSeen(x.f, it[0]); setMiss(x.f, it[0], role !== 0); recRead(it[1], role, 'q', s.hear); persist(); s.ans.push({ x, role, order: q.order, pick: i }); if (role) s.missed.set(x.f + it[0], x);
+  answerStep(s.opts.today, itemId(x), role === 0);
+  markSeen(x.f, it[0]); setMiss(x.f, it[0], role !== 0); recRead(it[1], role, 'q', s.hear, it[4], it[5]); persist(); s.ans.push({ x, role, order: q.order, pick: i }); if (role) s.missed.set(x.f + it[0], x);
   const go = () => { if (LS !== s || s.cur !== q) return; s.go = null; s.cleared++; s.pos++; showQuick(); };
   if (S.labQFeed === 'end') { sfx('tap'); hap(); $$('.opt', lbody).forEach((b, k) => { b.disabled = true; if (k === i) b.classList.add('sel'); }); s.timer = setTimeout(go, 260); return; }
   $('#lch').innerHTML = reviewH(it[5], q.order, i); if (s.hear) { $('#lrtxt').hidden = false; $('#lhid').innerHTML = playerH(true); spDraw(); }
@@ -471,7 +534,10 @@ function toastOnce(k, a, b) { if (META.seenTips['lab' + k]) return; META.seenTip
 async function startDeep0(f, id, hear, today) { fixSet();
   await labIndex(); const d = await file(f), P = d && d.items.find(p => p.id === id); if (!P) { toast('Couldn’t open that passage', 'Check the connection and try again', 'info'); sfx('err'); return; }
   { let k = -1; spLoad(P.ru.flat(), P.ru.flatMap((x, pi) => x.map((t, si) => pi + '.' + si)), P.ru.flatMap(x => { const d = /^[—–]/.test(plain(x[0] || '').trim()); if (d) k++; return x.map(() => d ? k : -1); })); }
-  closeSheets(); openSes('deep', { f, P, today: !!today, listen: f[0] === 'l' || !!hear, total: P.q.length, pick: P.q.map(() => null), ord: P.q.map(() => shuffle([0, 1, 2, 3])), struck: P.q.map(() => new Set()), en: false, looked: 0, redraw: () => { if (!LS.fin) { const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; } } });
+  closeSheets(); openSes('deep', { f, P, today, listen: f[0] === 'l' || !!hear, total: P.q.length, pick: P.q.map(() => null), ord: P.q.map(() => shuffle([0, 1, 2, 3])), struck: P.q.map(() => new Set()), en: false, looked: 0, redraw: () => { if (!LS.fin) { const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; } } });
+  if (today?.picks?.length === P.q.length) {
+    LS.pick = LS.ord.map((order, i) => order.includes(today.picks[i]) ? order.indexOf(today.picks[i]) : null);
+  }
   if (S.labTimer) startClock(LS);
   showPass(); toastOnce(LS.listen ? 'hear' : 'deep', LS.listen ? 'Read the questions, then listen' : 'Answer all the questions, then submit', LS.listen ? 'The text stays hidden until you submit your answers.' : 'You can change an answer until you submit. Nothing is marked before that.');
 }
@@ -541,7 +607,7 @@ function exEnd(timeUp) {
   const lv = {}, ty = {}; let best = 0, n = 0;
   for (const p of ex.parts) {
     p.roles = p.P.q.map((Q, qi) => p.pick[qi] == null ? null : p.ord[qi][p.pick[qi]]); const b = p.roles.filter(r => r === 0).length;
-    p.P.q.forEach((Q, qi) => { const r = p.roles[qi]; (lv[p.lv] ??= [0, 0])[1]++; (ty[Q[0]] ??= [0, 0])[1]++; n++; if (r === 0) { lv[p.lv][0]++; ty[Q[0]][0]++; best++; } if (r != null) recRead(Q[0], r, 'p'); });
+    p.P.q.forEach((Q, qi) => { const r = p.roles[qi]; (lv[p.lv] ??= [0, 0])[1]++; (ty[Q[0]] ??= [0, 0])[1]++; n++; if (r === 0) { lv[p.lv][0]++; ty[Q[0]][0]++; best++; } if (r != null) recRead(Q[0], r, 'p', false, Q[1], Q[2]); });
     markSeen(p.f, p.P.id); if (p.f[0] === 'p') { LB.pass[p.f + ':' + p.P.id] = [b, p.P.q.length, Date.now(), 0]; setMiss(p.f, p.P.id, b < p.P.q.length); }
   }
   ex.res = { t: Date.now(), secs: Math.round(ex.used), f: ex.form, est: exLevel(lv), lv, ty }; ex.best = best; LB.ex.push(ex.res); LB.ex = LB.ex.slice(-60);
@@ -574,10 +640,14 @@ function qBlock(Q, qi) {
   const r = s.roles[qi];
   return `<div class="pq done" id="pq${qi}"><div class="pqh"><b class="${r == null ? 'no' : ROLES[r][1]}">${qi + 1}</b><span>${esc(Q[1])}</span></div><div class="pqm"><span class="pchip">${QTYPES[Q[0]]}</span>${r == null ? '<span class="pchip">Not answered</span>' : ''}${Q[3].length ? `<button class="chip" data-act="labEv" data-q="${qi}">${ic('eye')}Show it in the text</button>` : ''}</div>${reviewH(Q[2], s.ord[qi], s.pick[qi])}</div>`;
 }
+function readingNav(s) {
+  const errors=s.fin?s.roles.map((role,i)=>role!==0?i:-1).filter(i=>i>=0):[];
+  return `<nav class="read-jumps" aria-label="Reading navigation"><button class="chip" data-act="labTop">${ic('up')}${s.listen&&!s.fin?'Audio':'Text'}</button><button class="chip" data-act="labJump">Questions</button>${errors.length?`<button class="chip" data-act="labJump" data-errors="${errors.join(',')}">Misses · ${errors.length}</button>`:''}</nav>`;
+}
 function showPass() {
   const s = LS, P = s.P, hid = !!s.listen && !s.fin, canGloss = !hid && !(s.ex && !s.fin) && (S.labGloss === 'always' || (s.fin && S.labGloss !== 'never')), best = s.fin ? s.roles.filter(r => r === 0).length : 0, n = P.q.length, blank = s.fin ? s.roles.filter(r => r == null).length : 0; hideGloss();
   const cnt = s.fin ? [0, 1, 2, 3].map(r => s.roles.filter(x => x === r).length) : null;
-  lbody.innerHTML = `<div class="pass f${S.labFont}"><div class="phead"><div><span class="pchip">${esc(P.g)}</span><span class="pchip">${passTag(s)}</span></div>${hid ? '<h2>Listen, then answer</h2>' : `<h2 class="ru">${wordsH(P.t)}</h2>`}${s.fin && s.en ? `<div class="pte">${esc(P.te)}</div>` : ''}</div>
+  lbody.innerHTML = `<div class="pass f${S.labFont}">${readingNav(s)}<div class="phead"><div><span class="pchip">${esc(P.g)}</span><span class="pchip">${passTag(s)}</span></div>${hid ? '<h2>Listen, then answer</h2>' : `<h2 class="ru">${wordsH(P.t)}</h2>`}${s.fin && s.en ? `<div class="pte">${esc(P.te)}</div>` : ''}</div>
   ${s.fin ? `<div class="panel pscore"><b>${best} of ${n}</b><div><span>best answers${s.secs && !s.ex ? ' · ' + fmtSec(s.secs) : ''}</span><div class="lsplit"><i class="ok" style="flex:${cnt[0]}"></i><i class="mid" style="flex:${cnt[1]}"></i><i class="no" style="flex:${cnt[2]}"></i><i class="x" style="flex:${cnt[3]}"></i></div><small>${[cnt[1] && cnt[1] + ' true but weaker', cnt[2] && cnt[2] + ' tempting', cnt[3] && cnt[3] + ' ruled out', blank && blank + ' not answered'].filter(Boolean).join(' · ') || 'Every choice was the best one'}</small></div></div>` : ''}
   ${hid ? `${playerH()}<p class="note pnote">The text appears once you submit your answers.</p>` : `${s.fin && !s.ex ? playerH(true) : ''}<div class="ptext ru${canGloss ? ' gl' : ''}" id="ptext">${P.ru.map((p, pi) => `<p>${p.map((t, si) => `<span class="sn" data-s="${pi}.${si}">${wordsH(t, canGloss && P.gl)}</span>`).join(' ')}</p>${s.fin && s.en ? `<p class="pen">${esc(P.en[pi])}</p>` : ''}`).join('')}</div>`}
   ${canGloss ? `<p class="note pnote">Tap any word to see what it means.</p>` : ''}<div class="pqs"><h2 class="sec"><span>${s.fin ? 'Your answers' : 'Questions'}</span></h2>${P.q.map(qBlock).join('')}</div></div>`;
@@ -586,12 +656,12 @@ function showPass() {
 function passFoot() {
   const s = LS; if (s.ex) return exFoot(); const left = s.pick.filter(p => p == null).length; s.cleared = s.total - left; head();
   lfoot.innerHTML = s.fin ? `<div class="frow"><button class="btn s" data-act="labEnTog">${s.en ? 'Hide English' : 'English'}</button><button class="btn s" data-act="labQuit">Done</button><button class="btn p" data-act="labNextPass">Next</button></div>`
-    : `<div class="frow"><button class="ibtn" data-act="labTop" aria-label="Back to the top of the text">${ic('up')}</button><button class="btn p" data-act="labSubmit" id="lsub"${left ? ' disabled' : ''}>${left ? (left === s.total ? 'Answer the ' + s.total + ' questions' : left + ' more to answer') : 'Submit answers'}</button></div>`;
+    : `<div class="frow"><button class="btn p" data-act="labSubmit" id="lsub"${left ? ' disabled' : ''}>${left ? (left === s.total ? 'Answer the ' + s.total + ' questions' : left + ' more to answer') : 'Submit answers'}</button></div>`;
 }
 function submitPass() {
   const s = LS, P = s && s.P; if (!s || s.ex || s.fin || s.pick.some(p => p == null)) return; s.fin = true; clearInterval(s.clock); spHalt(); SP.part = false; SP.i = 0; s.secs = (Date.now() - s.t0) / 1000; s.last = Date.now();
   s.roles = P.q.map((Q, qi) => s.ord[qi][s.pick[qi]]); const best = s.roles.filter(r => r === 0).length;
-  markSeen(s.f, P.id); setMiss(s.f, P.id, best < P.q.length); P.q.forEach((Q, qi) => recRead(Q[0], s.roles[qi], 'p', s.listen)); LB.pass[s.f + ':' + P.id] = [best, P.q.length, Date.now(), Math.round(s.secs)]; today()[6] += Math.min(1500, Math.round(s.secs)); if (S.labCount) logDay().t += Math.min(1500, Math.round(s.secs)); persist();
+  markSeen(s.f, P.id); setMiss(s.f, P.id, best < P.q.length); P.q.forEach((Q, qi) => recRead(Q[0], s.roles[qi], 'p', s.listen, Q[1], Q[2])); LB.pass[s.f + ':' + P.id] = [best, P.q.length, Date.now(), Math.round(s.secs)]; today()[6] += Math.min(1500, Math.round(s.secs)); if (S.labCount) logDay().t += Math.min(1500, Math.round(s.secs)); persist();
   sfx('done'); hap('ok'); pulse(best / P.q.length > .5 ? 1 : -.4); if (best === P.q.length) confetti(120); $('#lcount').textContent = best + '/' + P.q.length;
   if (S.labAskEn === 'ask') { s.en = false; showPass(); lbody.scrollTop = 0; modal(`<div class="insig">${ic('book')}</div><h2>${best} of ${P.q.length} best answers</h2><p>${s.listen ? 'See what was said, with its English beside it? Comparing it with what you heard' : 'Read the passage in English now? Comparing it with what you understood'} shows exactly where a wrong answer came from.</p><button class="btn p full" data-act="labEnYes">Review it in English</button><button class="btn s full" style="margin-top:10px" data-act="labEnNo">Not now, show my answers</button>`); }
   else { s.en = S.labAskEn === 'always'; showPass(); lbody.scrollTop = 0; }
@@ -648,7 +718,7 @@ export const LAB_ACT = {
   labGuide() { sheet(`${sheetHead('Reading for the best answer', '')}${GUIDE}`, null, { push: sheetOpen() }); },
   labPickL(el) { const n = +el.dataset.n, set = new Set(S.labL); set.has(n) ? set.delete(n) : set.add(n); setS('labL', [...set]); sfx(set.has(n) ? 'on' : 'off'); hap(); scopeSheet(true); },
   labPickAll() { const all = lessonKeys('s'); setS('labL', all.every(n => S.labL.includes(n)) ? [] : all); sfx('seg'); hap(); scopeSheet(true); },
-  labGo(el) { const d = el.dataset, o = { redo: !!d.redo, due: !!d.due, hear: !!d.hear, tag: d.tag || null, n: d.n ? +d.n : 0 }; d.m === 'quick' ? startQuick(o) : startFill(o); },
+  labGo(el) { const d = el.dataset, o = { only:d.only, ids:d.only?['s'+d.n+':'+d.only]:null, count:d.only?1:0, adaptive: !!d.adaptive, redo: !!d.redo, due: !!d.due, hear: !!d.hear, type:d.type, tag: d.tag || null, n: d.n ? +d.n : 0 }; return d.m === 'quick' ? startQuick(o) : startFill(o); },
   labRead(el) { fixSet(); const d = el.dataset; if (d.next) { const kind = d.kind === 'l' ? 'l' : 'p', fs = kind === 'l' ? [S.labLLevel] : S.labSrc === 'exam' ? [S.labLevel] : scopeLessons('p').map(String); for (const k of fs) { const u = (IX[kind][k] || []).find(p => !LB.pass[kind + k + ':' + p[0]]); if (u) return startDeep(kind + k, u[0], kind === 'p' && S.labHear); } return; } startDeep(d.f, d.id, d.f[0] === 'p' && S.labHear); },
   labHear() { fixSet(); labIndex().then(() => hearSheet()); }, labExam() { fixSet(); labIndex().then(() => examSheet()); },
   labExGo(el) { startExam(!!el.dataset.resume); },
@@ -663,7 +733,7 @@ export const LAB_ACT = {
   labQuit() {
     const s = LS; if (!s) return;
     if (s.ex && !s.fin) { if (!s.quitArmed) { s.quitArmed = true; toast('Leave the exam?', 'Tap × again. Your answers are kept and the clock stops', 'info'); sfx('err'); setTimeout(() => { if (LS === s) s.quitArmed = false; }, 3500); return; } exSave(); sfx('close'); return closeSes(); }
-    if (s.mode === 'deep' && !s.fin && s.pick.some(p => p != null) && !s.quitArmed) { s.quitArmed = true; toast('Leave this passage?', 'Tap × again. Your answers will not be kept', 'info'); sfx('err'); setTimeout(() => { if (LS === s) s.quitArmed = false; }, 3500); return; }
+    if (s.mode === 'deep' && !s.fin && s.pick.some(p => p != null) && !s.quitArmed) { s.quitArmed = true; toast('Leave this passage?', s.today ? 'Tap × again. Resume from Today' : 'Tap × again. Your answers will not be kept', 'info'); sfx('err'); setTimeout(() => { if (LS === s) s.quitArmed = false; }, 3500); return; }
     sfx('close'); if (!s.fin && s.mode !== 'deep' && s.right + s.wrong > 0) finish(); else closeSes();
   },
   labEnd() { closeSheets(); if (LS) LS.quitArmed = true; LAB_ACT.labQuit(); }, labMenu() { menu(); },
@@ -671,20 +741,33 @@ export const LAB_ACT = {
   labPick(el) {
     const s = LS; if (!s || s.fin) return; const i = +el.dataset.i;
     if (s.mode === 'fill') return fillDone(s.cur.opts[i], false); if (s.mode === 'quick') return quickPick(i);
-    const qi = +el.dataset.q; if (s.pick[qi] === i) return; s.pick[qi] = i; s.struck[qi].delete(i); sfx('seg'); hap(); $$('#pq' + qi + ' .opt').forEach((b, k) => { b.classList.toggle('sel', k === i); b.setAttribute('aria-pressed', k === i); }); const ow = $$('#pq' + qi + ' .optw')[i]; ow.classList.remove('struck'); const xb = $('.xbtn', ow); xb && xb.setAttribute('aria-pressed', 'false'); passFoot(); exSave();
+    const qi = +el.dataset.q; if (s.pick[qi] === i) return; s.pick[qi] = i; s.lastQuestion=qi; if (s.today) { if (META.td) META.td.updated=Date.now(); s.today.picks = s.pick.map((v,j)=>v == null ? null : s.ord[j][v]); save(); } s.struck[qi].delete(i); sfx('seg'); hap(); $$('#pq' + qi + ' .opt').forEach((b, k) => { b.classList.toggle('sel', k === i); b.setAttribute('aria-pressed', k === i); }); const ow = $$('#pq' + qi + ' .optw')[i]; ow.classList.remove('struck'); const xb = $('.xbtn', ow); xb && xb.setAttribute('aria-pressed', 'false'); passFoot(); exSave();
     if (s.pick.every(p => p != null)) { const b = $('#lsub'); b && b.classList.add('ready'); }
   },
   labStrike(el) { const s = LS; if (!s || s.fin || (s.cur && s.cur.done)) return; const i = +el.dataset.i, set = s.mode === 'deep' ? s.struck[+el.dataset.q] : s.cur.struck; if (s.mode === 'deep' && s.pick[+el.dataset.q] === i) return; set.has(i) ? set.delete(i) : set.add(i); el.closest('.optw').classList.toggle('struck', set.has(i)); el.setAttribute('aria-pressed', set.has(i)); sfx(set.has(i) ? 'untile' : 'tile'); hap(); },
+  labEmpty() { fillDone('—',false); },
   labCheck() { const i = $('#ltin'); i && fillDone(i.value, false); }, labSkip() { if (LS && LS.cur && Date.now() - (LS.cur.at || 0) < 400) return; fillDone('', true); },      // a second tap meant for Continue must not give up the next sentence
   labOver() { fillOverride(); },
   labCont() { const s = LS; if (s && s.go) { const g = s.go; s.go = null; sfx('tap'); g(); } },
   labKb(el) { const inp = $('#ltin'), k = el.dataset.k; if (!inp || (LS.cur && LS.cur.done)) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else { inp.value += k; sfx('key'); } hap(); },
   labEn() { const e = $('#len'); if (e) { e.hidden = !e.hidden; sfx('flip'); } },
-  labTop() { lbody.scrollTo({ top: 0, behavior: 'smooth' }); sfx('tap'); },
+  labJump(el) {
+    const s=LS;
+    let i=s.lastQuestion ?? Math.max(0,s.pick.findIndex(v=>v==null));
+    if (el.dataset.errors) {
+      const misses=el.dataset.errors.split(',').map(Number);
+      i=misses[((s.missCursor??-1)+1)%misses.length];s.missCursor=misses.indexOf(i);
+    }
+    $('#pq'+i)?.scrollIntoView({block:'start',behavior:S.focusMode||S.reduceMotion?'instant':'smooth'});
+  },
+  labTop() {
+    const first=$$('.pq',lbody).findIndex(q=>q.getBoundingClientRect().bottom>lbody.getBoundingClientRect().top+60);
+    if(first>=0 && $('.pqs',lbody)?.getBoundingClientRect().top<lbody.getBoundingClientRect().bottom) LS.lastQuestion=first;
+    lbody.scrollTo({ top: 0, behavior: 'smooth' }); sfx('tap'); },
   labSubmit() { submitPass(); },
-  labEnYes() { closeModal(); if (!LS) return; LS.en = true; sfx('open'); showPass(); lbody.scrollTop = 0; }, labEnNo() { closeModal(); if (!LS) return; LS.en = false; sfx('tap'); showPass(); lbody.scrollTop = 0; },
+  labEnYes() { closeModal(); if (!LS) return; LS.en = true; sfx('open'); showPass(); lbody.scrollTop = 0; }, labEnNo() { closeModal(); if (!LS) return; LS.en = false; sfx('tap'); showPass(); $('#pq'+Math.max(0,LS.roles.findIndex(r=>r!==0)))?.scrollIntoView({block:'start'}); },
   labEnTog() { const s = LS; if (!s || !s.fin) return; s.en = !s.en; sfx('flip'); const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; },
-  labEv(el) { const s = LS; if (!s) return; const Q = s.P.q[+el.dataset.q]; $$('.sn.ev', lbody).forEach(x => x.classList.remove('ev')); let first = null; for (const [p, i] of Q[3]) { const n = $(`.sn[data-s="${p}.${i}"]`, lbody); if (n) { n.classList.add('ev'); first ??= n; } } if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' }); sfx('flip'); hap(); },
+  labEv(el) { const s = LS; if (!s) return; s.lastQuestion=+el.dataset.q; const Q = s.P.q[+el.dataset.q]; $$('.sn.ev', lbody).forEach(x => x.classList.remove('ev')); let first = null; for (const [p, i] of Q[3]) { const n = $(`.sn[data-s="${p}.${i}"]`, lbody); if (n) { n.classList.add('ev'); first ??= n; } } if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' }); sfx('flip'); hap(); },
   labNextPass() { nextPass(); },
   labSave(el) {      // the word that was tapped becomes a card of the reader's own
     const g = GLW; if (!g || el.disabled) return;
@@ -692,8 +775,8 @@ export const LAB_ACT = {
     const u = newCustom(g.ru, g.en, deck.id, g.ex); if (!u) { toast('That word could not be saved', '', 'info'); sfx('err'); return; }
     save(); el.disabled = true; el.textContent = 'In my cards'; sfx('good'); hap('ok'); toast('Saved to your cards', `In the deck «${READ_DECK}», with its sentence`, 'check'); clearTimeout(glT); glT = setTimeout(() => { hideGloss(); $$('.w.on', lbody).forEach(x => x.classList.remove('on')); }, 1600);
   },
-  labMore() { const s = LS; if (!s) return; const o = Object.assign({}, s.opts, { redo: false, today: false }), m = s.mode; closeSes(); m === 'quick' ? startQuick(o) : startFill(o); },
-  labRedo() { const s = LS; if (!s) return; const xs = shuffle([...s.missed.values()]); closeSes(); openSes('fill', { q: xs.map(x => Object.assign({}, x, { again: false, tries: 0 })), total: xs.length, opts: { redo: true }, redraw: () => { if (LS.cur && !LS.cur.done) showFill(true); } }); showFill(); },
+  labMore() { const s = LS; if (!s) return; const o = Object.assign({}, s.opts, { redo: false, today: false, only: null, ids: null, count: 0 }), m = s.mode; closeSes(); m === 'quick' ? startQuick(o) : startFill(o); },
+  labRedo() { const s = LS; if (!s) return; const xs = shuffle([...s.missed.values()]); closeSes(); openSes('fill', { q: xs.map(x => Object.assign({}, x, { again: false, tries: 0 })), total: xs.length, opts: { redo: true, adaptive: s.opts.adaptive }, redraw: () => { if (LS.cur && !LS.cur.done) showFill(true); } }); showFill(); },
 };
 labHooks.pass = () => LAB_ACT.labPass();
 // settings changed from inside a sheet of this section
@@ -705,6 +788,8 @@ export function labOnSet(k) {
   if (k === 'labSlow') { const b = $('#lpsp'); if (b) { b.textContent = S.labSlow ? '0.8×' : '1×'; b.setAttribute('aria-pressed', !!S.labSlow); } }
   if (k === 'labTimer' && LS && LS.mode === 'deep' && !LS.ex && !LS.fin) { clearInterval(LS.clock); if (S.labTimer) startClock(LS); head(); }
 }
+export async function grammarStats(lessons) { await labIndex(); return tagStats(lessons || lessonKeys('s')); }
+export const questionName = k => QTYPES[k] || 'Comprehension';
 export const labBusy = () => !!LS || STARTING;
 // ---------------------------------------------------------------- for the Today session on the Study screen
 export async function labToday() {
@@ -713,7 +798,7 @@ export async function labToday() {
   return { sent: sl.reduce((a, n) => a + sTotal(n), 0), due: dueKeys().length, weak: weakTags(sl).slice(0, 3).map(t => t.title), quick: ql.reduce((a, n) => a + (IX.q[n] || 0), 0), pass: next('p', [...scopeLessons('p').map(String), S.labLevel]), hear: next('l', [S.labLLevel, ...LVK]) };
 }
 export function labStart(kind, o = {}) {
-  if (kind === 'fill') startFill({ count: o.n, today: true }); else if (kind === 'quick' || kind === 'hearq') startQuick({ count: o.n, hear: kind === 'hearq', today: true }); else if (kind === 'deep' || kind === 'hear') startDeep(o.f, o.id, false, true);
+  if (kind === 'fill') startFill({ count: o.n, today: o.step }); else if (kind === 'quick' || kind === 'hearq') startQuick({ count: o.n, hear: kind === 'hearq', today: o.step }); else if (kind === 'deep' || kind === 'hear') startDeep(o.f, o.id, kind === 'hear', o.step);
 }
 document.addEventListener('keydown', e => {
   const s = LS; if (!s || sheetOpen() || !$('#modal').hidden) return; const k = e.key, inField = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);

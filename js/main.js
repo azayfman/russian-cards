@@ -1,6 +1,6 @@
 // Start-up and every tap handler.
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, DAYMS, dstart, plain } from './util.js';
-import { ST, S, META, DEF, save, flush, setS, logDay, resetSettings, resetMeta, restoreIfEmpty, readLog, clearLog, importLog, saneCard, plainCards } from './store.js';
+import { ST, S, META, setExamDate, mergeExamDates, DEF, save, flush, setS, logDay, resetSettings, resetMeta, restoreIfEmpty, readLog, clearLog, importLog, saneCard, plainCards } from './store.js';
 import { D, CARDS, byL, loadData, deckCards, LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom } from './data.js';
 import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue, weakFirst, lessonQueue } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, ambience, noRuVoice } from './audio.js';
@@ -18,6 +18,12 @@ import { initFx, enableTilt } from './fx.js';
 import { offlineStatus, downloadAll, registerSW } from './offline.js';
 import { LAB_ACT, renderLab, labHooks, labOnSet, labBusy, labExport, labImport, labReset } from './lab.js';
 import { ICON_ACT, iconApply, iconExport, iconImport, iconClear, iconRestore } from './appicon.js';
+import { syncSheet } from './sync.js';
+import { openSearch } from './search.js';
+import { CONTRAST_ACT } from './contrast.js';
+import { COACH_ACT } from './coach.js';
+import { mergeStages } from './adaptive.js';
+import { mergeEvidence } from './learning.js';
 import { TODAY_ACT, todayHooks } from './today.js';
 
 VIEWS.cards = renderCards; VIEWS.stats = renderStats; VIEWS.set = renderSettings; VIEWS.lab = renderLab;
@@ -25,7 +31,7 @@ labHooks.refresh = refreshView; labHooks.tab = () => TAB;
 hooks.refresh = refreshView; hooks.openCard = openCard; hooks.openDeck = openDeck;
 // Run the same session again: the same cards (rebuilt when the session knows how), freshly shuffled for the quiz modes.
 // Restarting half-way keeps the same cards; Again after the end draws afresh.
-function rerun(s) { const m = s.mode, o = s.opts || {}, src = o.src ? o.src() : s.src || (!s.fin && m !== 'review' && !MODES[m].noCards ? s.q0 : null); closeSession(); return startMode(m, src ? (['cards', 'review', 'test', 'auto'].includes(m) ? src : shuffle(src)) : null, o); }
+function rerun(s) { const m = s.mode, {today, ...o} = s.opts || {}, src = o.src ? o.src() : s.src || (!s.fin && m !== 'review' && !MODES[m].noCards ? s.q0 : null); closeSession(); return startMode(m, src ? (['cards', 'review', 'test', 'auto'].includes(m) ? src : shuffle(src)) : null, o); }
 hooks.restart = () => { const s = SES; if (s) rerun(s); };
 // The few settings that matter to the mode in progress, offered in the session's own menu.
 const MODE_KEYS = { numbers: ['numKind', 'numMax', 'drillN'], cases: ['caseMode', 'caseSet', 'drillN'], agree: ['caseMode', 'caseSet', 'drillN'], past: ['caseMode', 'drillN'], match: ['matchPairs'], blitz: ['blitzSec'], learn: ['mcN', 'mcSame'], listen: ['listenBy', 'mcN'], write: ['typeDir', 'kbd'], test: ['testN'], stress: ['drillN'], spell: ['drillN', 'kbd'], gender: ['drillN'], pairs: ['drillN'], cloze: ['drillN'], build: ['drillN'], dictation: ['drillN', 'rate'], speak: ['drillN'], alphabet: ['drillN'], script: ['mcN', 'drillN'], auto: ['hfFront', 'hfBack', 'hfRepeat', 'hfEn', 'hfLoop'], review: ['typeInReview', 'revealFirst', 'fourBtn'], cards: ['typeInReview', 'revealFirst', 'fourBtn'] };
@@ -46,7 +52,7 @@ async function doExport(text, filename, title) {
   if (!standalone) try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/octet-stream' })); a.download = filename; document.body.append(a); a.click(); a.remove(); if (bk) setS('lastBackup', Date.now()); toast('Saved', filename, 'check'); if (TAB === 'set') renderSettings(); return; } catch (e) { }
   sheet(`${sheetHead(title)}<p class="note" style="margin:0 0 10px">Copy this text and keep it somewhere safe, such as a note or an email to yourself.</p><textarea class="inp" id="exta" style="min-height:220px;font-size:16px;line-height:1.2" readonly>${esc(text)}</textarea><button class="btn p full" style="margin-top:10px" data-act="copyEx"${bk ? ' data-bk="1"' : ''}>Copy to clipboard</button>`);
 }
-async function importData(txt, replace) {
+async function importData(txt, replace, syncing=false) {
   let j; try { j = JSON.parse(txt); } catch (e) { toast('That is not a valid backup', '', 'info'); sfx('err'); return; }
   const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
   if (!obj(j) || !obj(j.cards) || (j.v !== 3 && j.v !== 2)) { toast('That is not a backup from this app', '', 'info'); sfx('err'); return; }
@@ -70,17 +76,33 @@ async function importData(txt, replace) {
   for (const k in obj(m.log) ? m.log : {}) { const a = META.log[k], b = m.log[k]; if (obj(b) && (!a || (b.n || 0) > (a.n || 0))) META.log[k] = b; }
   for (const k in obj(m.best) ? m.best : {}) { const a = META.best[k], b = m.best[k]; META.best[k] = a == null ? b : /^m\d/.test(k) ? Math.min(a, b) : Math.max(a, b); }
   for (const k in obj(m.tot) ? m.tot : {}) { const a = META.tot[k], b = m.tot[k]; if (typeof b === 'number') META.tot[k] = Math.max(a || 0, b); else if (b && typeof b === 'object') META.tot[k] = Object.assign({}, b, a); else if (b && !a) META.tot[k] = b; }
-  Object.assign(META.frozen, obj(m.frozen) ? m.frozen : {}); Object.assign(META.lessonTests, obj(m.lessonTests) ? m.lessonTests : {}); META.freezes = Math.max(META.freezes || 0, +m.freezes || 0);
+  Object.assign(META.frozen, obj(m.frozen) ? m.frozen : {}); for(const [id,test] of Object.entries(m.lessonTests||{})) {
+    if (!obj(test) || !/^\d+$/.test(id)) continue;
+    const prev=META.lessonTests[id];
+    if (Number.isFinite(test.best)) META.lessonTests[id]={...(!prev || test.at>prev.at?test:prev),best:Math.max(test.best,prev?.best||0)};
+  } META.freezes = Math.max(META.freezes || 0, +m.freezes || 0);
   for (const k in META.best) if (typeof META.best[k] !== 'number') delete META.best[k];
   for (const k in META.lessonTests) { const T = META.lessonTests[k]; if (!obj(T) || typeof T.best !== 'number') delete META.lessonTests[k]; else for (const f in T) if (typeof T[f] !== 'number') delete T[f]; }
   for (const k in META.log) { const L = META.log[k]; for (const f of ['n', 'c', 'xp', 't', 'nw', 'rv']) if (typeof L[f] !== 'number') L[f] = 0; }
   const have = new Set(ST.custom.map(u => u.id)), del = new Set([...(ST.del || []), ...(Array.isArray(j.del) ? j.del.filter(x => typeof x === 'string') : [])]); ST.del = [...del];
   for (const d of Array.isArray(j.decks) ? j.decks : []) if (obj(d) && typeof d.id === 'number' && typeof d.name === 'string' && !ST.decks.some(x => x.id === d.id)) ST.decks.push(d);
   for (const u of Array.isArray(j.custom) ? j.custom : []) if (obj(u) && typeof u.id === 'string' && typeof u.ru === 'string' && typeof u.en === 'string' && !have.has(u.id) && !del.has(u.id)) { ST.custom.push(u); if (D && !CARDS[u.id]) addCustom(u); }
+  if (syncing) {
+    // Only a change on a newer device should supersede an existing custom card.
+    for (const u of ST.custom.slice()) if (del.has(u.id)) { removeCustom(u.id); ST.custom.splice(ST.custom.indexOf(u),1); delete ST.cards[u.id]; }
+    for (const u of j.custom||[]) {
+      const prev=ST.custom.find(c=>c.id===u.id);
+      if (prev && u.modified>(prev.modified||0) && typeof u.ru==='string' && typeof u.en==='string') {removeCustom(u.id);Object.assign(prev,u);addCustom(prev);}
+    }
+    if (m.td?.d===dkey() && (!META.td || META.td.d!==dkey() || (m.td.updated||0)>(META.td.updated||0))) META.td=m.td;
+    mergeExamDates(j.exams, m.examUpdates);
+  }
   if (Array.isArray(j.revlog)) await importLog(j.revlog);
+  if (replace) delete META.evidence;
+  mergeEvidence(m.evidence); mergeStages(m.stages);
   if (obj(j.lab)) labImport(j.lab, replace); else if (replace) labReset();
   if (typeof j.icon === 'string') await iconImport(j.icon, !replace); else if (replace && j.icon === null) iconClear();      // the app icon travels with a backup; merging keeps an icon this device already has
-  save('both'); flush(); applyTheme(true); applySettings(); closeSheet(); refreshView(); toast('Backup imported', n + ' card records', 'check'); sfx('done');
+  save('both'); flush(); if (syncing) {refreshView();return;} applyTheme(true); applySettings(); closeSheet(); refreshView(); toast('Backup imported', n + ' card records', 'check'); sfx('done');
 }
 function reminderFile() {
   const t = S.remindAt || '19:00', [h, m] = t.split(':').map(Number), d = new Date(); d.setHours(h, m, 0, 0); const p = n => String(n).padStart(2, '0'), stamp = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + 'T' + p(h) + p(m) + '00';
@@ -89,7 +111,7 @@ function reminderFile() {
 function welcome() {
   sheet(`<div class="sph" style="position:static"><h2 class="ru">Добро́ пожа́ловать</h2></div><p style="margin-bottom:14px;color:var(--mute)">A few quick choices and you are ready. You can change all of them later in Settings.</p>
   <div class="grp"><div class="row"><span>My current lesson</span><select class="inp" id="wcur">${LESSONS().filter(n => !isCustom(n)).map(n => `<option value="${n}"${n === S.cur ? ' selected' : ''}>${lessonLabel(n)} · ${esc(lessonName(n))}</option>`).join('')}</select></div>
-  <button class="row on" id="wknow" data-act="wtog"><span>I already know the earlier lessons<small>Their words skip the “new” queue and come back as spaced reviews over the next weeks</small></span><i class="sw"></i></button>
+  <button class="row" id="wknow" data-act="wtog"><span>I already know the earlier lessons<small>Schedule checkups over the coming weeks. These words count as prior knowledge until tested.</small></span><i class="sw"></i></button>
   <button class="row" id="wverb" data-act="wtog"><span>Add verb conjugation cards<small>A card for every verb in the lesson, with all its forms</small></span><i class="sw"></i></button>
   <button class="row" id="wamb" data-act="wtog"><span>Ambient soundscape<small>Fire, wind or birdsong under each painting. Button sounds are on either way</small></span><i class="sw"></i></button>
   <div class="row"><span>Daily goal<small>Cards per day</small></span><div class="step"><button data-act="step" data-k="goal" data-d="-1" aria-label="Less">−</button><output id="o-goal">${S.goal}</output><button data-act="step" data-k="goal" data-d="1" aria-label="More">+</button></div></div></div>
@@ -106,6 +128,9 @@ async function startMode(mode, cards, opts) {
 
 // ----- actions
 const ACT = {
+  syncDevices() { syncSheet(state=>importData(JSON.stringify(state),false,true)); },
+  globalSearch: openSearch,
+  focusMode(){setS('focusMode',!S.focusMode);applyTheme(true);applySettings();refreshView();},
   tab(el) { if (TAB === el.dataset.v) { window.scrollTo({ top: 0, behavior: noMotion() ? 'auto' : 'smooth' }); return; } showTab(el.dataset.v); sfx('tab'); hap(); },
   themes() { themeSheet(); }, art() { artSheet(); },
   gaze() { closeSheets(); const t = currentTheme(); $('#gazecap').innerHTML = esc(t.name) + '<small>' + esc(t.artist) + (t.year ? ', ' + t.year : '') + ' · tap anywhere to return</small>'; document.body.classList.add('gaze'); $('#gaze').hidden = false; sfx('theme'); },
@@ -133,7 +158,7 @@ const ACT = {
   custom() { customSheet(); },
   homeTab(el) { setS('homeTab', el.dataset.v); sfx('seg'); hap(); const y = scrollY; renderHome(); window.scrollTo(0, y); },
   examCram(el) { const n = +el.dataset.n, cs = weakFirst(deckCards({ lessons: lessonSel(n), types: { v: true, c: false, f: false } })).slice(0, 30); if (!cs.length) return; closeSheets(); startSession('cards', cs, { lesson: n }); },
-  examClear(el) { delete S.exams[el.dataset.n]; save(); sfx('off'); if (sheetOpen()) lessonHub(+el.dataset.n); else refreshView(); },
+  examClear(el) { setExamDate(el.dataset.n,''); sfx('off'); if (sheetOpen()) lessonHub(+el.dataset.n); else refreshView(); },
   cstudy(el) { const k = el.dataset.q; let cs; if (k === 'cram') cs = shuffle(deckCards({ lessons: [S.cur], types: { v: true, c: false, f: false } })); else if (k === 'preview') cs = reviewQueue().nw.concat(deckCards().filter(c => stat(c.id) === 'new')).filter((c, i, a) => a.indexOf(c) === i).slice(0, 30); else cs = customQueue(k); if (!cs.length) { toast('Nothing to study there', '', 'info'); sfx('err'); return; } closeSheets(); startSession(k === 'ahead' ? 'review' : 'cards', cs.slice(0, 100), k === 'preview' ? { noSrs: true } : k === 'ahead' ? { src: () => customQueue('ahead').slice(0, 100) } : {}); },
   // session
   quit() { quitSession(); sfx('close'); }, flip() { flipCard(); }, typeCheck() { typeCheck(); }, introGo() { introNext(false); }, introKnow() { introNext(true); }, grade(el) { gradeCard(+el.dataset.g); }, undo() { undo(); },
@@ -196,12 +221,18 @@ const ACT = {
   wtog(el) { el.classList.toggle('on'); sfx(el.classList.contains('on') ? 'on' : 'off'); hap(); },
   wgo() { const know = $('#wknow').classList.contains('on'); S.cur = +$('#wcur').value || S.cur; S.lessons = [S.cur]; S.types.c = $('#wverb').classList.contains('on'); S.ambience = $('#wamb').classList.contains('on'); if (know) markKnown(earlier(), true); S.seen = 1; save('both'); closeSheet(); sfx('done'); confetti(70); ambience(); },
 };
-Object.assign(ACT, LAB_ACT, ICON_ACT, TODAY_ACT);
+Object.assign(ACT, CONTRAST_ACT, COACH_ACT, LAB_ACT, ICON_ACT, TODAY_ACT);
+// Refresh once when a learning step becomes due, even if Study stays open.
+let dueTimer;
+window.addEventListener('rc-next-due', e => {
+  clearTimeout(dueTimer);
+  if (Number.isFinite(e.detail)) dueTimer = setTimeout(() => todayHooks.refresh(), Math.min(2147483000, Math.max(100, e.detail - Date.now() + 100)));
+});
 todayHooks.refresh = () => { if (TAB === 'home' && !SES && !labBusy()) renderHome(); };
 function onSet(k) {
   if (k.startsWith('lab')) labOnSet(k);
   if (SES && !SES.fin && RESTART_KEYS.has(k)) SES.restartOnClose = true;
-  if (k === 'theme' || k === 'accent' || k === 'highContrast') applyTheme(true); applySettings();
+  if (k === 'focusMode' || k === 'theme' || k === 'accent' || k === 'highContrast') applyTheme(true); applySettings();
   if (k === 'stress' || k === 'stressTint') updStressBtn(); if (k === 'haptics') hap('ok'); if (k === 'confetti' && S.confetti) confetti(60);
   if (k === 'fxTilt') setTilt(S.fxTilt); if (k === 'ambience' || k === 'sfx') ambience();
   if (['algo', 'srs', 'fx', 'accent', 'cardStyle', 'theme', 'themeRotate'].includes(k)) { if (refreshSection()) offlineRow(); else if (TAB === 'set' && !sheetOpen()) settingsSearch($('#setq') ? $('#setq').value : ''); }
@@ -212,6 +243,7 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (el) { if (el.disabled) return; const f = ACT[el.dataset.act]; if (f) { if (!el.closest('#ses,#lab,.row,.seg,.step,.tcard,.gb,.opt,.mt,.tl,.sy,.kbd,#tabs,.chip') && !['closeModal', 'quit', 'cont'].includes(el.dataset.act)) sfx('tap'); f(el, e); return; } }
   if (e.target.id === 'sheet') { closeSheet(); return; }
+  if (e.target.closest('[data-no-flip]')) return;
   const fc = e.target.closest('#fc'); if (fc && SES && S.tapFlip && SES.mode !== 'auto' && !(SES.dragged && Date.now() - SES.dragged < 350)) flipCard();
 });
 document.addEventListener('input', e => {
@@ -225,7 +257,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'brL') { BR.lesson = t.value; BR.limit = 60; brRows(); } else if (t.id === 'brT') { BR.type = t.value; BR.limit = 60; brRows(); } else if (t.id === 'brS') { BR.status = t.value; BR.limit = 60; brRows(); }
-  else if (t.id === 'examdate') { const n = t.dataset.n; if (t.value) S.exams[n] = t.value; else delete S.exams[n]; save(); sfx('on'); toast(t.value ? 'Test date saved' : 'Test date cleared', t.value ? 'A countdown will show on the Study screen' : '', 'calendar'); }
+  else if (t.id === 'examdate') { const n = t.dataset.n; setExamDate(n,t.value); sfx('on'); toast(t.value ? 'Test date saved' : 'Test date cleared', t.value ? 'A countdown will show on the Study screen' : '', 'calendar'); }
   else if (t.tagName === 'SELECT' && t.dataset.k) { setS(t.dataset.k, t.dataset.num ? +t.value : t.value); sfx('seg'); onSet(t.dataset.k); if (t.dataset.k === 'voice') ACT.testVoice(); if (t.dataset.k === 'soundPack') sfx('done'); }
   else if (t.tagName === 'INPUT' && t.type !== 'range' && t.dataset.k && (t.dataset.k === 'steps' || t.dataset.k === 'relearnSteps')) { const v = t.value.split(/[\s,]+/).map(Number).filter(x => x > 0 && x < 10000).join(' '); setS(t.dataset.k, v || DEF[t.dataset.k]); t.value = S[t.dataset.k]; }
   else if (t.type === 'range' && t.dataset.k === 'rate') ACT.testVoice(); else if (t.type === 'range' && t.dataset.k === 'vol') sfx('good');

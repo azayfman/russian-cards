@@ -2,7 +2,9 @@
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmtSec, wait, sayClean, DAYMS, dstart, dayAdd, NOTE } from './util.js';
 import { ST, S, META, save, flush, logDay, logReview, popLog, setS } from './store.js';
 import { D, CARDS, byL, deckCards, LESSONS, PRON, PSAY, ruOf, sayOf, tense, lessonShort, lessonName, isCustom, verbHome, posName, genderName, hasVocab } from './data.js';
-import { applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown } from './srs.js';
+import { evidence, pairKey, track, undoTrack, skillFor, lemmaCard } from './learning.js';
+import { answerStep } from './checkpoint.js';
+import { matchStatus, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice, hasNative } from './audio.js';
 import { addXP, celebQ, streak, checkAch, questEvent, RANKS, insignia, grantFreeze, rankOf } from './game.js';
 import { toast, sheet, closeSheet, modal, closeModal, flash, noMotion, confetti, pulse, burst, sparkAt, tog, seg, sheetHead, dropSheetHandler, lightning } from './ui.js';
@@ -17,11 +19,10 @@ export const MODE_INFO = [
 ];
 export const PRAISE = ['Пра́вильно!', 'Хорошо́!', 'Отли́чно!', 'Молоде́ц!', 'Ве́рно!', 'Здо́рово!', 'Так держа́ть!', 'Прекра́сно!', 'То́чно!'];
 const curDir = c => S.dir === 'mix' ? (c._d ??= (Math.random() < .5 ? 'ru' : 'en')) : S.dir;
-const SRS_MODES = new Set(['review']);
 
 // ----- engine
 export function startSession(mode, cards, opts = {}) {
-  stopSpeak(); SYN = null; let q;
+  stopSpeak(); SYN = null; knownWords = null; let q;
   if (cards) q = cards.slice();
   else if (mode === 'review') q = buildReview();
   else {
@@ -46,14 +47,14 @@ export function startSession(mode, cards, opts = {}) {
   META.tot.modes = Object.assign({}, META.tot.modes, { [mode === 'review' ? 'cards' : mode]: 1 });
   { const e = $('#ses'); e.style.height = e.style.top = e.style.bottom = ''; }
   $('#ses').hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#combo').hidden = true; updStressBtn(); actx();
-  sfx('start'); if (S.timebox > 0) SES.boxEnd = Date.now() + S.timebox * 60000;
+  sfx('start'); if (mode !== 'test' && S.timebox > 0) SES.boxEnd = Date.now() + S.timebox * 60000;
   const tip = { review: ['Tap the card to turn it, swipe it to answer', 'Right if you knew it, left if you did not. Back returns to the card before'], match: ['Tap a Russian tile, then its meaning', 'Each mismatch adds a second'], stress: ['Tap the stressed vowel', 'Listen afterwards to hear it'] }[mode];
   if (tip && !META.seenTips[mode]) { META.seenTips[mode] = 1; setTimeout(() => toast(tip[0], tip[1], 'bulb'), 900); }
   MODES[mode].start && MODES[mode].start();
   if (!SES.q.length && !MODES[mode].endless) { const need = MODES[mode].need || 'Nothing to practise here yet'; closeSession(); toast(need, 'Try other lessons in your deck', 'info'); sfx('err'); return false; }
   showCur(); return true;
 }
-const matchSel = c => { const s = ST.cards[c.id], k = stat(c.id), f = S.status; return f === 'new' ? k === 'new' : f === 'learning' ? (k === 'learning' || k === 'young') : f === 'due' ? !!(s && s.s && (s.s === 2 ? dstart(s.d) <= dstart() : true)) : f === 'mastered' ? k === 'mature' : f === 'starred' ? !!s?.st : f === 'hard' ? !!(s && (s.l >= 3 || s.le)) : f === 'flagged' ? !!s?.fl : f === 'noted' ? !!s?.no : true; };
+const matchSel = c => matchStatus(c.id, S.status);
 export function updHead() {
   const s = SES; if (!s) return;
   if (s._c !== s.cleared && s._c != null) { const b = $('.sbar'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
@@ -86,6 +87,16 @@ export function record(card, g, o = {}) {
   let applied = false; const real = !!CARDS[card.id];
   if (real && o.srs === true) { applySrs(card.id, g, now); applied = true; }
   else if (real && o.srs === 'practice' && S.practiceSrs) { const st = ST.cards[card.id]; if (!st || !st.s || st.s !== 2 || dstart(st.d) <= dstart(now) || g === 1) { applySrs(card.id, g, now); applied = true; } }
+  const q = s.cur || {}, skill = skillFor(s,card);
+  const attempt = q.you || s.typedRes?.val || '';
+  const target = real ? card : card.s ? lemmaCard(card.n,card.s.lem) : null;
+  const isVocab = card.t === 'v' && (!q.kind || q.kind === 'v');
+  const ru = q.ruAns ?? (s.ruSide === 'back');
+  const other = isVocab && attempt && g===1 && !q.tf ?
+    otherAnswer(normA(attempt,ru),ru) : null;
+  const topic = ['cases','agree'].includes(s.mode) ? s.mode+'|'+q.label : MODES[s.mode].drill ? s.mode : null;
+  s.hist.at(-1).tracking = track(target,skill,g>1 && !q.hints && !q.almost,{topic, test:s.mode==='test', other:q.other || other, you:attempt, expected:q.ans || (ru ? card.ru : card.en), context:q.label || s.mode});
+  answerStep(s.opts.today, card.id, g > 1);
   const first = L.n === 0; L.n++; if (g > 1) L.c++; if (applied) { if (wasNew) L.nw++; else if (prev.s === 2) L.rv++; }
   L.t += Math.min(60, Math.round((now - s.last) / 1000)); s.last = now;
   if (real) logReview([now, card.id, g, prev ? prev.s || 0 : 0, applied && ST.cards[card.id].s === 2 ? ST.cards[card.id].i : 0, ms, s.mode, prev ? prev.i || 0 : 0]);
@@ -96,20 +107,22 @@ export function record(card, g, o = {}) {
   fin.push(...questEvent('answers')); fin.push(...questEvent('minutes', Math.floor(L.t / 60), true));
   if (applied && wasNew) fin.push(...questEvent('new'));
   const got = addXP((o.xp ?? [0, 2, 6, 10, 12][g]) + (ok && S.combo ? Math.min(5, Math.floor(s.combo / 5)) : 0)); s.xp += got; save();
-  if (!o.silent) { if (got) xpFloat(got); comboUI(ok); }
+  if (!o.silent) { if (got && !S.focusMode) xpFloat(got); comboUI(ok); }
   if (first) s.firstToday = true; if (applied && wasNew) s.learned = (s.learned || 0) + 1;
-  if (applied && (!prev || !(prev.s === 2 && prev.i >= S.matureIvl)) && stat(card.id) === 'mature') { s.mastered = (s.mastered || 0) + 1; fin.push(...questEvent('mature')); }
+  if (applied && (!prev || !(prev.s === 2 && prev.r && prev.i >= S.matureIvl)) && stat(card.id) === 'mature') { s.mastered = (s.mastered || 0) + 1; fin.push(...questEvent('mature')); }
   if (L.n === S.goal) { if (S.celeb && !celebQ.some(x => x.goal)) celebQ.push({ goal: S.goal }); setTimeout(() => { toast('Daily goal reached', S.goal + ' cards today', 'check'); sfx('goal'); confetti(120); }, 450); }
   if (fin.length) setTimeout(() => { toast('Quest complete', fin.join(' · '), 'target'); sfx('quest'); hap('ok'); }, 700);
   announce(checkAch(false)); return applied;
 }
 export function announce(got) {
-  if (!got || !got.length) return;
+  if (S.focusMode || !got || !got.length) return;
   setTimeout(() => { if (got.length > 2) toast(got.length + ' achievements unlocked', got.map(a => a[1]).join(' · '), 'trophy'); else got.forEach((a, i) => setTimeout(() => toast(a[1], 'Achievement unlocked · ' + a[2], 'trophy'), i * 700)); sfx('ach'); hap('ok'); confetti(50); }, 500);
 }
 export function undoCore() {
   const s = SES, h = s && s.hist.pop(); if (!h) return false; const now = Date.now();
   if (CARDS[h.id]) { if (h.prev) ST.cards[h.id] = Object.assign(h.prev, { m: now }); else delete ST.cards[h.id]; popLog(h.id); }
+  undoTrack(h.tracking);
+  answerStep(s.opts.today, h.id, false, true);
   META.log[h.day] = h.log; META.xp = h.xp; META.tot = h.tot; META.best = h.best; if (h.quests) META.quests[h.day] = h.quests;
   Object.assign(s, h.ses); s.q = h.q; s.missed = new Map(h.missed.map(id => [id, CARDS[id]]).filter(x => x[1])); save('both'); return true;
 }
@@ -157,7 +170,7 @@ export function faces(c) {
     const ex = S.showExample ? hooks.exampleFor(c) : null, exH = ex ? `<div class="cex ru">${ruH(ex[0])}<small>${esc(ex[1])}</small></div>` : (c.ex ? `<div class="cex ru">${ruH(c.ex)}${c.exEn ? `<small>${esc(c.exEn)}</small>` : ''}</div>` : '');
     const vl = vlinks(c);
     // Plain cards carry one language a side. With «More on the back» the answer side also repeats the word and adds gender, an example and verb links.
-    const T = X ? tag : '', more = X ? chips + exH + vl : '';
+    const T = X ? tag : '', more = X ? chips + (S.showExample ? exH : '') + vl : S.showExample && exH ? `<details class="example" data-no-flip><summary>Example</summary>${exH}</details>` : '';
     return curDir(c) === 'ru' ? [T + btns(c.ru) + R, T + btns(c.ru) + E + (X || (labels && S.notes) ? `<div class="sub ru">${ruH(c.ru)}</div>` : '') + more + note, 'front'] : [T + btns() + E, T + btns(c.ru) + RF + (X ? `<div class="sub">${esc(c.en)}</div>` : '') + more + note, 'back'];
   }
   const vb = c.vb, X = S.cardExtras, T = X ? tag : '';
@@ -175,7 +188,7 @@ export function faces(c) {
 }
 function cardHtml(c, stamps) {
   const [f, b] = faces(c), s = SES, tb = c.t === 'c' ? ' tb' : '';
-  const sc = S.showState && s.mode === 'review' ? { new: 'new', learning: 'learning', young: 'review', mature: 'review', susp: '' }[stat(c.id)] : '';
+  const sc = S.showState && s.mode === 'review' ? { new: 'new', learning: 'learning', young: 'review', mature: 'review', prior: 'prior knowledge', susp: '' }[stat(c.id)] : '';
   return `<div class="stackw"><div class="fcw">${S.stackFx && s.q.length - s.pos > 1 ? '<div class="under u2"></div><div class="under"></div>' : ''}<div class="fc in fx-${S.flipAnim}" id="fc" tabindex="0" role="button" aria-label="Flashcard. Tap to turn it over.">${stamps ? `<span class="stamp y" aria-hidden="true">${S.fourBtn ? 'Good' : 'Got it'}</span><span class="stamp n" aria-hidden="true">${S.fourBtn ? 'Again' : 'Not yet'}</span>${S.fourBtn && S.swipeVert ? '<span class="stamp e" aria-hidden="true">Easy</span><span class="stamp h" aria-hidden="true">Hard</span>' : ''}` : ''}<div class="inner"><div class="face front">${f}${S.cardExtras || c.t !== 'v' ? `<span class="hint">${sc ? sc + (S.tapFlip ? ' · ' : '') : ''}${S.tapFlip ? 'tap to flip' : ''}</span>` : ''}</div><div class="face back${tb}">${b}</div></div></div></div></div>`;
 }
 function fcFoot() {
@@ -205,13 +218,14 @@ export function gradeCard(g) {
   record(c, g, { srs: s.opts.noSrs ? false : s.mode === 'review' ? true : 'practice', form: c.t !== 'v' }); sfx(g === 1 ? 'again' : g === 2 ? 'hard' : g === 4 ? 'easy' : 'good', s.combo); hap(g === 1 ? 'bad' : 'light'); react(g > 1, g === 4);
   const st = ST.cards[c.id]; s.tries[c.id] = (s.tries[c.id] || 0) + 1; let rq = false, far = false;
   if (st && st.le && !wasLeech) toast('This card keeps slipping', st.su ? 'It has been suspended. Find it under Cards → Suspended' : 'Add a note or an example to make it stick', 'flag');
-  if (s.tries[c.id] < 5) { if (s.mode === 'review' && S.srs) { rq = !!st && (st.s === 1 || st.s === 3); far = g > 1; } else rq = g === 1 && S.requeue; }
+  // Scheduled cards come back through the due queue. Only unscheduled practice repeats by position.
+  if (s.tries[c.id] < 5 && !(s.mode === 'review' && S.srs)) rq = g === 1 && S.requeue;
   if (el) { const sm = el.querySelector(g === 1 ? '.stamp.n' : g === 2 ? '.stamp.h' : g === 4 ? '.stamp.e' : '.stamp.y'); sm && sm.classList.add('hit'); el.style.transition = ''; el.classList.remove('in'); el.classList.add(g === 1 ? 'outL' : g === 2 ? 'outD' : g === 4 ? 'outU' : 'outR'); }
   s.timer = setTimeout(() => { if (SES === s) advance(c, rq, far); }, noMotion() ? 0 : 200);
 }
 function bindDrag(el) {
   if (!S.swipe || !el) return; let x0 = 0, y0 = 0, dx = 0, dy = 0, drag = 0, t0 = 0, pid = null; const st = k => el.querySelector('.stamp.' + k), SY = st('y'), SN = st('n'), SE = st('e'), SH = st('h');
-  el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; drag = 0; t0 = Date.now(); pid = e.pointerId; });
+  el.addEventListener('pointerdown', e => { if (e.target.closest('button,details')) return; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; drag = 0; t0 = Date.now(); pid = e.pointerId; });
   el.addEventListener('pointermove', e => {
     if (pid !== e.pointerId) return; dx = e.clientX - x0; dy = e.clientY - y0;
     if (!drag) { if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) drag = 1; else if (S.swipeVert && S.fourBtn && SES.flipped && Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx) * 1.4) drag = 2; if (drag) { try { el.setPointerCapture(pid); } catch (_) { } el.classList.remove('in'); } }
@@ -232,7 +246,7 @@ function introCard(c) {
 }
 export function introNext(known) {
   const s = SES, c = s && s.q[s.pos]; if (!c || !s.introShown) return; s.introShown = false; (s.intro ??= new Set()).add(c.id); sfx(known ? 'easy' : 'tap'); hap();
-  if (known) { markKnown([c.id]); s.cleared++; s.pos++; toast('Marked as known', 'It will come back as a review in a few weeks', 'check'); } else { s.q.splice(Math.min(s.q.length, s.pos + 3 + rnd(2)), 0, c); s.pos++; }
+  if (known) { answerStep(s.opts.today, c.id, true); markKnown([c.id]); s.cleared++; s.pos++; toast('Marked as known', 'It will come back as a review in a few weeks', 'check'); } else { s.q.splice(Math.min(s.q.length, s.pos + 3 + rnd(2)), 0, c); s.pos++; }
   showCur();
 }
 MODES.review = MODES.cards = {
@@ -260,7 +274,13 @@ MODES.auto = {
 const clsOf = c => c.t !== 'v' || c.pos === 'v' ? 'verb' : c.pos === '#' ? 'num' : c.pos === 'p' ? 'phrase' : c.pos === 'a' ? 'adj' : 'word';
 export function distract(card, n, f) {
   const key = x => f === 'en' ? x.en : plain(ruOf(x)), en0 = (card.en || '').trim().toLowerCase(), ru0 = plain(ruOf(card)), pool = SES.pool.filter(x => x.t !== 'f' && x.id !== card.id && (x.en || '').trim().toLowerCase() !== en0 && plain(ruOf(x)) !== ru0), cl = clsOf(card), seen = new Set([key(card)]), out = [];
-  const tiers = [shuffle(pool.filter(x => clsOf(x) === cl && (!S.mcSame || x.n === card.n))), shuffle(pool.filter(x => clsOf(x) === cl)), shuffle(pool), shuffle((byL[card.n] || []).concat(byL[S.cur] || [], byL[1] || []))];
+  // Include the most frequent mix-up in ordinary practice after two mistakes.
+  const pairs = evidence().pairs;
+  const frequent = card.t === 'v' && SES.mode !== 'test' && Object.keys(pairs).length
+    ? pool.filter(x=>x.t==='v' && !ST.cards[x.id]?.su)
+      .map(x=>[x,pairs[pairKey(card.id,x.id)]?.[0] || 0])
+      .filter(([,count])=>count>=2).sort((a,b)=>b[1]-a[1]).map(([x])=>x) : [];
+  const tiers = [frequent, shuffle(pool.filter(x => clsOf(x) === cl && (!S.mcSame || x.n === card.n))), shuffle(pool.filter(x => clsOf(x) === cl)), shuffle(pool), shuffle((byL[card.n] || []).concat(byL[S.cur] || [], byL[1] || []))];
   for (const t of tiers) for (const x of t) { const k = key(x); if (x.id === card.id || seen.has(k) || (x.en || '').trim().toLowerCase() === en0 || plain(ruOf(x)) === ru0) continue; seen.add(k); out.push(x); if (out.length >= n) return out; } return out;
 }
 const formOf = (c, i) => { const vb = c.vb; if (i == null) { const a = vb.np.map((f, k) => f ? k : -1).filter(k => k >= 0); i = a[rnd(a.length)]; } return { t: 'f', id: c.id, inf: c.inf, vb, i, f: vb.np[i], en: c.en, n: c.n }; };
@@ -281,7 +301,7 @@ export function mcOptions(q, n) {
 export const qCard = (q, extra = '') => `<div class="qcard"><div class="qlabel">${esc(q.label)}</div>${q.promptHtml}${q.show === 'ru' ? `<div class="cbtns"><button data-act="say" data-say="${esc(q.say)}" aria-label="Listen">${ic('speaker')}</button></div>` : ''}${extra}</div>`;
 export function sealFx(ok) { const h = $('.qcard', sbody); if (!h) return; const o = h.querySelector('.qseal'); o && o.remove(); const e = document.createElement('i'); e.className = 'qseal ' + (ok ? 'ok' : 'no'); e.innerHTML = ic(ok ? 'check' : 'x'); h.append(e); }
 export function afterAnswer(q, ok, o = {}) {
-  const s = SES, c = q.base; record(c, ok ? (o.hard ? 2 : 3) : 1, { srs: o.srs ?? (MODES[s.mode].noSrs ? false : 'practice'), typed: o.typed, form: q.kind === 'form' || q.kind === 'table', xp: ok ? (o.xp ?? 8) : 2, silent: o.silent, stat: o.stat });
+  const s = SES, c = q.base; record(c, ok ? (o.hard ? 2 : 3) : 1, { srs: s.opts.noSrs ? false : o.srs ?? (MODES[s.mode].noSrs ? false : 'practice'), typed: o.typed, form: q.kind === 'form' || q.kind === 'table', xp: ok ? (o.xp ?? 8) : 2, silent: o.silent, stat: o.stat });
   if (!o.silent) { sealFx(ok); sfx(ok ? 'good' : 'wrong', s.combo); hap(ok ? 'light' : 'bad'); react(ok); if (S.autoSpeak && q.ruAns && q.say) speak(q.say); }
   s.tries[c.id] = (s.tries[c.id] || 0) + 1; const rq = !ok && S.requeue && s.tries[c.id] < 4 && !MODES[s.mode].noRequeue;
   const go = () => { if (SES !== s || s.cur !== q) return; s.go = null; advance(c, rq); };
@@ -290,18 +310,18 @@ export function afterAnswer(q, ok, o = {}) {
   else { s.go = go; sfoot.innerHTML = `<div class="frow">${o.override && !ok ? '<button class="btn s" data-act="override">I was right</button>' : ''}<button class="btn p" data-act="cont">Continue</button></div>`; }
 }
 export function pick(i) {
-  const s = SES, q = s.cur; if (!q || q.done || !q.opts) return; q.done = true; const ok = q.opts[i] === q.ans; if (q.onPick) return q.onPick(i, ok);
+  const s = SES, q = s.cur; if (s.fin || !q || q.done || !q.opts) return; q.done = true; q.you = q.opts[i]; const ok = q.opts[i] === q.ans; if (q.onPick) return q.onPick(i, ok);
   $$('.opt', sbody).forEach((b, k) => { const t = s.mode === 'test', cl = q.opts[k] === q.ans ? (t ? (k === i ? '' : 'dim') : 'ok') : k === i ? (t ? '' : 'no') : 'dim'; cl && b.classList.add(cl); if (t && k === i) b.style.borderColor = 'var(--acc)'; });
   if (s.mode === 'test') { s.ans[s.pos] = { q, ok, you: q.opts[i] }; return afterAnswer(q, ok, { silent: true }); }
   if (s.mode === 'listen') $('#lrev') && ($('#lrev').innerHTML = `<div class="q-main ru sm" style="margin-top:10px">${ruH(q.say)}</div>`);
   afterAnswer(q, ok, { stat: q.stat });
 }
 export const optsHtml = q => `<div class="opts">${q.opts.map((o, i) => `<button class="opt${q.ruAns ? ' ru' : ''}" data-act="pick" data-i="${i}"><kbd>${i + 1}</kbd><span>${q.ruAns ? ruH(o) : esc(o)}</span></button>`).join('')}</div>`;
-MODES.learn = { show(c) { const s = SES, q = s.cur = makeQ(c, 'mc'); q.opts = mcOptions(q, S.mcN); sbody.innerHTML = qCard(q) + optsHtml(q); sfoot.innerHTML = ''; if (S.autoSpeak && q.show === 'ru') speak(q.say); } };
+MODES.learn = { show(c) { const s = SES, q = s.cur = makeQ(c, 'mc', s.opts.direction); q.opts = mcOptions(q, S.mcN); sbody.innerHTML = qCard(q) + optsHtml(q); sfoot.innerHTML = ''; if (S.autoSpeak && q.show === 'ru') speak(q.say); } };
 
 // ----- typing
 export function normA(s, isRu, keepPar) {
-  s = plain(s); if (S.ignoreCase) s = s.toLowerCase(); s = keepPar ? s.replace(/[()\[\]]/g, ' ') : s.replace(/\([^)]*\)|\[[^\]]*\]/g, ' '); s = s.replace(NOTE, ' ');
+  s = plain(s); if (S.ignoreCase) s = s.toLowerCase(); s = keepPar ? s.replace(/[()\[\]]/g, ' ') : s.replace(/\([^)]*\)|\[[^\]]*\]/g, ' '); if (isRu) s = s.replace(NOTE, ' ');
   if (S.ignorePunct) s = s.replace(/[.,!?…:;«»"“”'’—–]/g, ' ').replace(/\s-\s/g, ' '); if (isRu && S.yoEqual) s = s.replace(/ё/g, 'е').replace(/Ё/g, 'Е');
   s = s.replace(/\s+/g, ' ').trim(); if (!isRu) s = s.replace(/^(to|a|an|the) /i, ''); return s;
 }
@@ -309,14 +329,35 @@ export function alts(ans, isRu) {
   const a = new Set([normA(ans, isRu), normA(ans, isRu, true)]), np = ans.replace(/\([^)]*\)|\[[^\]]*\]/g, ' ');
   const add = p => { const n = normA(p, isRu); n && a.add(n); const m = normA(p, isRu, true); m && a.add(m); };
   ans.split(/\s*\/\s*|\s*;\s*|\s+–\s+/).forEach(add); np.split(/\s*\/\s*|\s*;\s*|\s+–\s+/).forEach(add);
+  if (isRu) {
+    // Pronoun alternatives are substitutions, not parenthetical notes.
+    plain(ans).replace(/(тебя|тебе|ты|твой)\s*\((вас|вам|вы|ваш)\)/gi, (m, informal, formal) => { add(plain(ans).replace(m, formal)); return m; });
+  }
   if (isRu) { const t = np.split(/[,?]\s*/).map(x => x.trim()).filter(Boolean); if (t.length > 1 && t.every(x => !/\s/.test(x) && x[0].toLowerCase() === t[0][0].toLowerCase())) t.forEach(add); }
   else np.split(/\s*[,;\/]\s*/).forEach(add);
   a.delete(''); return [...a];
 }
 function lev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const m = a.length, n = b.length; let p = Array.from({ length: n + 1 }, (_, i) => i); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+// A valid answer to another card must never win by edit distance.
+let knownWords, wordKey;
+function otherAnswer(v, ru) {
+  const key = [S.ignoreCase, S.ignorePunct, S.yoEqual, ST.custom.length].join();
+  if (!knownWords || wordKey !== key) {
+    knownWords = [new Map(), new Map()]; wordKey = key;
+    const index = (side, word, c) => {
+      const prev=knownWords[side].get(word);
+      if (!prev || (prev.t!=='v' && c.t==='v')) knownWords[side].set(word,c);
+    };
+    for (const c of Object.values(CARDS)) {
+      if (c.t !== 'f') for (const w of alts(c.en, false)) index(0,w,c);
+      for (const w of alts(c.t === 'f' ? c.f : ruOf(c), true)) index(1,w,c);
+    }
+  }
+  return knownWords[+!!ru].get(v);
+}
 export function checkTyped(val, ans, isRu, strict) {
   const v = normA(val, isRu), A = alts(ans, isRu); if (A.includes(v)) return { ok: true };
-  if (!strict && (S.typo === 'all' || (S.typo === 'en' && !isRu))) for (const a of A) { const lim = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0, d = lim ? lev(v, a) : 9; if (d > 0 && d <= lim) return { ok: true, almost: true }; }
+  if (!strict && (S.typo === 'all' || (S.typo === 'en' && !isRu))) for (const a of A) { const lim = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0, d = lim ? lev(v, a) : 9; if (d > 0 && d <= lim && !otherAnswer(v, isRu)) return { ok: true, almost: true }; }
   return { ok: false };
 }
 // Other words the course gives for exactly the same English (как долго / сколько времени, надо / нужно): typing one of them is right.
@@ -343,10 +384,11 @@ export function showType(q, head) {
   if (!osk) try { inp.focus({ preventScroll: true }); } catch (e) { }
 }
 export function checkWrite(giveUp) {
-  const s = SES, q = s.cur; if (!q || q.done) return; if (q.check) return q.check(giveUp); if (q.kind === 'table') return checkTable(giveUp); const inp = $('#tin'); if (!inp) return; const val = inp.value;
+  const s = SES, q = s.cur; if (s.fin || !q || q.done) return; if (q.check) return q.check(giveUp); if (q.kind === 'table') return checkTable(giveUp); const inp = $('#tin'); if (!inp) return; const val = inp.value;
   if (!giveUp && !val.trim()) { try { inp.focus(); } catch (e) { } return; }
-  const test = s.mode === 'test'; let r = giveUp ? { ok: false } : checkTyped(val, q.ans, q.ruAns, q.kind === 'form' || q.kind === 'case' || (test && S.testStrict && q.ruAns)); q.done = true;      // an ending is the whole point of a form drill: no typo allowance
-  if (!r.ok && !giveUp && q.ruAns && q.kind === 'v' && q.show === 'en') r = synCheck(val, q.card, test && S.testStrict) || r;
+  const test = s.mode === 'test'; let r = giveUp ? { ok: false } : checkTyped(val, q.ans, q.ruAns, q.kind === 'form' || q.kind === 'case' || test); q.done = true;      // an ending is the whole point of a form drill: no typo allowance
+  if (!r.ok && !giveUp && q.ruAns && q.kind === 'v' && q.show === 'en') r = synCheck(val, q.card, test) || r;
+  q.you = giveUp ? '' : val; q.almost = r.almost;
   if (test) { s.ans[s.pos] = { q, ok: r.ok, you: giveUp ? '' : val }; return afterAnswer(q, r.ok, { silent: true, typed: true }); }
   inp.classList.add(r.ok ? (r.almost ? 'al' : 'ok') : 'no'); inp.readOnly = true; const corr = q.ruAns ? ruH(q.ans) : esc(q.ans);
   $('#res').innerHTML = r.ok ? (r.almost ? `<div class="res al"><b>Almost. Check the spelling</b><span class="ans${q.ruAns ? ' ru' : ''}">${r.syn ? ruH(ruOf(r.syn)) : corr}</span></div>` : `<div class="res ok"><b class="ru">${ruH(PRAISE[rnd(PRAISE.length)])}</b>${normA(val, q.ruAns) !== normA(q.ans, q.ruAns) || q.ruAns ? `<span class="ans${q.ruAns ? ' ru' : ''}">${corr}</span>` : ''}${r.syn ? '<small>Your word means the same. The card has this one.</small>' : ''}</div>`)
@@ -366,14 +408,14 @@ function checkTable(giveUp) {
   if (s.mode === 'test') s.ans[s.pos] = { q, ok: !bad, you: '' };
   afterAnswer(q, bad <= 1 && !giveUp, { typed: true, hard: bad === 1, xp: 20, stay: bad > 0 });
 }
-MODES.write = { show(c) { const s = SES; if (c.t === 'c' && c.vb.np.filter(Boolean).length > 2) return writeTable(c); const q = s.cur = makeQ(c, 'type'); q.hints = 0; showType(q, qCard(q)); } };
+MODES.write = { show(c) { const s = SES; if (c.t === 'c' && c.vb.np.filter(Boolean).length > 2) return writeTable(c); const q = s.cur = makeQ(c, 'type', s.opts.direction); q.hints = 0; showType(q, qCard(q)); } };
 export function hint() { const s = SES, q = s.cur; if (!q || q.done || q.kind === 'table' || !q.ans || !$('#tin')) return; const p = primary(q.ans, q.ruAns); q.hints = Math.min(p.length, (q.hints || 0) + 1); const inp = $('#tin'); inp.value = p.slice(0, q.hints); sfx('tap'); try { S.kbd && q.ruAns || inp.focus(); } catch (e) { } }
 export function kbPress(k) { const s = SES, inp = s.kin && s.kin.isConnected ? s.kin : $('#tin'); if (!inp || (s.cur && s.cur.done)) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else { inp.value += k; sfx('key'); } hap(); }
 
 // ----- listen
 MODES.listen = {
   show(c) {
-    const s = SES, q = s.cur = makeQ(c, 'listen'), byType = S.listenBy === 'type', nov = noRuVoice() && !hasNative(q.say);
+    const s = SES, q = s.cur = makeQ(c, 'listen'), byType = !s.opts.skill && S.listenBy === 'type', nov = noRuVoice() && !hasNative(q.say);
     const head = `<div class="qcard"><div class="qlabel">${byType ? 'Type what you hear' : 'Listen and choose the meaning'}</div><button class="lbig" data-act="say" data-say="${esc(q.say)}" data-force="1" aria-label="Play again">${ic('speaker')}</button><div><button class="chip" data-act="say" data-say="${esc(q.say)}" data-rate=".6" data-force="1">Slower</button></div>${nov ? '<p class="note">No Russian voice was found on this device. Add one in Settings → Accessibility → Spoken Content → Voices.</p>' : ''}<div id="lrev"></div></div>`;
     if (byType) { q.label = ''; q.show = 'audio'; showType(q, head); } else { q.ruAns = false; q.ans = c.en; q.opts = mcOptions(q, S.mcN); sbody.innerHTML = head + optsHtml(q); sfoot.innerHTML = ''; }
     speak(q.say, { force: true });
@@ -396,6 +438,7 @@ export function matchTap(i) {
   const s = SES, m = s.m, el = $$('.mt', sbody); if (!m || m.lock || m.tiles[i].done) return;
   if (m.sel === i) { el[i].classList.remove('sel'); m.sel = null; return; } if (m.sel == null) { m.sel = i; el[i].classList.add('sel'); sfx('tap'); hap(); return; }
   const a = m.sel, ta = m.tiles[a], tb = m.tiles[i]; m.sel = null; el[a].classList.remove('sel');
+  if (ta.side!==tb.side) track(ta.c, 'read', ta.k===tb.k, { other:tb.c, context:'Match', you:tb.side ? tb.c.en : tb.c.ru, expected:tb.side ? ta.c.en : ta.c.ru });
   if (ta.k === tb.k && a !== i) {
     ta.done = tb.done = true; el[a].classList.add('ok'); el[i].classList.add('ok'); m.left--; s.cleared++; s.right++; s.combo++; s.best = Math.max(s.best, s.combo); sfx('pop'); hap(); sparkAt(el[i], 8); pulse(.4);
     tally(true); s.xp += addXP(4); save(); updHead();
@@ -422,13 +465,13 @@ MODES.blitz = {
     s.iv = setInterval(() => { if (SES !== s) return clearInterval(s.iv); const left = s.b.end - Date.now(), bar = $('#btime'), w = $('.tbar', sbody); if (bar) { bar.style.width = clamp(left / (S.blitzSec * 10), 0, 100) + '%'; w.classList.toggle('low', left < 6000); } if (left < 5200 && left > 0 && Math.floor(left / 1000) !== s.b.lt) { s.b.lt = Math.floor(left / 1000); sfx('tick'); } if (left <= 0) { clearInterval(s.iv); blitzEnd(); } }, 100);
   },
   show() {
-    const s = SES, b = s.b, c = s.q[b.i++ % s.q.length], truth = Math.random() < .5, d = truth ? null : distract(c, 1, 'en')[0]; b.c = c; b.truth = truth || !d; b.lock = false;
+    const s = SES, b = s.b, c = s.q[b.i++ % s.q.length], truth = Math.random() < .5, d = truth ? null : distract(c, 1, 'en')[0]; b.c = c; b.other=d; b.truth = truth || !d; b.lock = false;
     sbody.innerHTML = `<div class="tbar"><i id="btime" style="width:100%"></i></div><div class="score" id="bscore">${b.score}</div><div class="qcard" style="margin-top:14px"><div class="qlabel">Does it match?</div><div class="q-main ru">${ruH(ruOf(c))}</div><div class="q-main en sm" style="margin-top:14px;color:var(--acc2)">${esc(b.truth ? c.en : d.en)}</div><div id="bfix"></div></div>`;
     sfoot.innerHTML = `<div class="tf"><button class="gb a" data-act="tf" data-v="0">${ic('x')}No</button><button class="gb g" data-act="tf" data-v="1">${ic('check')}Yes</button></div>`;
   }
 };
 export function blitzAns(yes) {
-  const s = SES, b = s.b; if (!b || b.lock || s.fin) return; b.lock = true; const ok = yes === b.truth; tally(ok);
+  const s = SES, b = s.b; if (!b || b.lock || s.fin) return; b.lock = true; const ok = yes === b.truth; track(b.c,'read',ok,{other:b.other,context:'Blitz',you:yes ? b.other?.en : '',expected:b.c.en}); tally(ok);
   if (ok) { b.row++; b.score += 1 + (b.row % 5 === 0 ? 2 : 0); s.right++; s.combo++; s.best = Math.max(s.best, s.combo); sfx('good', b.row); hap(); pulse(.4); if (b.row % 5 === 0) { sfx('combo'); toast('+2 bonus', b.row + ' in a row', 'bolt'); } s.xp += addXP(3); save(); MODES.blitz.show(); }
   else { b.row = 0; s.wrong++; s.combo = 0; s.missed.set(b.c.id, b.c); sfx('wrong'); hap('bad'); pulse(-.7); const qc = $('.qcard', sbody); if (qc && S.fxShake) qc.style.animation = 'shake .35s'; $('#bfix').innerHTML = `<div class="res no" style="margin-top:12px"><span class="ans">${esc(b.c.en)}</span></div>`; save(); setTimeout(() => { if (SES === s && !s.fin) MODES.blitz.show(); }, 850); }
   const e = $('#bscore'); if (e) e.textContent = b.score;
@@ -442,14 +485,24 @@ function blitzEnd() {
 // ----- class test: no feedback until the end, then a graded paper
 MODES.test = {
   noRequeue: true, noSrs: true, start() {
-    const s = SES, kinds = [S.testRuEn && 'ruen', S.testEnRu && 'enru', S.testListen && 'listen', S.testMC && 'mc', S.testTF && 'tf'].filter(Boolean); if (!kinds.length) kinds.push('ruen');
+    const s = SES, kinds = s.opts.exam ? ['ruen','enru','listen'] : [S.testRuEn && 'ruen', S.testEnRu && 'enru', S.testListen && 'listen', S.testMC && 'mc', S.testTF && 'tf'].filter(Boolean); if (!kinds.length) kinds.push('ruen');
     s.q = shuffle(s.q.filter(c => c.t !== 'f')).slice(0, s.opts.n || S.testN); s.total = s.q.length;
     s.tk = s.q.map((c, i) => { let k = kinds[i % kinds.length]; if (c.t !== 'v' && (k === 'tf' || k === 'listen')) k = 'enru'; return k; }); s.tk = shuffle(s.tk); s.ans = [];
-    if (S.testLimit > 0) s.boxEnd = Date.now() + S.testLimit * 60000;
+    const minutes=s.opts.minutes ?? S.testLimit;
+    if (minutes>0) {
+      s.boxEnd=Date.now()+minutes*60000;
+      const tick=()=>{
+        if (SES!==s || s.fin) return clearInterval(s.iv);
+        const left=Math.max(0,Math.ceil((s.boxEnd-Date.now())/1000));
+        $('#scount').textContent=s.pos+'/'+s.total+' · '+fmtSec(left);
+        if (!left) { toast('Time is up','Unanswered questions count as wrong','clock'); finish(); }
+      };
+      s.iv=setInterval(tick,250); tick();
+    }
   },
   show(c) {
     const s = SES, k = s.tk[s.pos], sec = { ruen: 'Russian → English', enru: 'English → Russian', listen: 'Listening', mc: 'Multiple choice', tf: 'True or false' }[k];
-    if (k === 'ruen' || k === 'enru') { const q = s.cur = makeQ(c.t === 'c' ? c : c, 'type', k === 'ruen' ? 'ru' : 'en'); q.sec = k; q.label = sec + (k === 'enru' ? ' · spelling counts' : ''); return showType(q, qCard(q)); }
+    if (k === 'ruen' || k === 'enru') { const q = s.cur = makeQ(c, 'type', k === 'ruen' ? 'ru' : 'en'); q.sec = k; q.label = sec + (k === 'enru' ? ' · spelling counts' : ''); return showType(q, qCard(q)); }
     if (k === 'listen') { const q = s.cur = makeQ(c, 'listen', 'ru'); q.sec = k; q.show = 'audio'; q.label = ''; q.ruAns = false; q.ans = c.en; showType(q, `<div class="qcard"><div class="qlabel">${sec} · write the meaning</div><button class="lbig" data-act="say" data-say="${esc(q.say)}" data-force="1" aria-label="Play again">${ic('speaker')}</button></div>`); return speak(q.say, { force: true }); }
     if (k === 'tf') { const truth = Math.random() < .5, d = truth ? null : distract(c, 1, 'en')[0], q = s.cur = { base: c, kind: 'v', tf: true, sec: k, truth: truth || !d, say: ruOf(c), ans: c.en, label: sec }; q.shown = q.truth ? c.en : d.en;
       sbody.innerHTML = `<div class="qcard"><div class="qlabel">${sec}</div><div class="q-main ru">${ruH(ruOf(c))}</div><div class="q-main en sm" style="margin-top:14px;color:var(--acc2)">${esc(q.shown)}</div></div>`;
@@ -464,10 +517,10 @@ const gradeOf = acc => acc >= 90 ? 'A' : acc >= 80 ? 'B' : acc >= 70 ? 'C' : acc
 export function missedHtml() { const s = SES; if (!s.missed.size) return ''; return `<div class="missed"><h2 class="sec"><span>To go over again</span></h2><div class="grp">${[...s.missed.values()].slice(0, 40).map(c => `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot ${CARDS[c.id] ? stat(c.id) : ''}"></i><span><b class="ru">${ruH(c.t === 'f' ? PRON[c.i] + ' ' + c.f : ruOf(c))}</b><small>${esc(c.en)}</small></span></button>`).join('')}</div></div>`; }
 export function finish() {
   const s = SES; if (!s || s.fin) return; s.fin = true; clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); $('#combo').hidden = true;
-  const tot = s.right + s.wrong, unans = s.mode === 'test' ? Math.max(0, s.total - tot) : 0, acc = tot ? Math.round(s.right / (tot + unans) * 100) : 100, dur = (Date.now() - s.t0) / 1000; if (tot >= 10 && !s.wrong && !unans) META.tot.perfect = 1;
+  const tot = s.right + s.wrong, unans = s.mode === 'test' ? Math.max(0, s.total - tot) : 0, acc = tot + unans ? Math.round(s.right / (tot + unans) * 100) : 100, dur = (Date.now() - s.t0) / 1000; if (tot >= 10 && !s.wrong && !unans) META.tot.perfect = 1;
   const fin = []; if (tot >= 10 && acc >= 90) fin.push(...questEvent('accuracy')); if (MODES[s.mode].drill && tot >= 5) fin.push(...questEvent('drill'));
   const st = streak(); if (s.firstToday && st) { s.firstToday = false; celebQ.unshift({ streak: st, freeze: grantFreeze(st) }); }
-  const rq = S.srs ? reviewQueue() : null, more = rq ? rq.learn.length + rq.rev.length + rq.nw.length : 0; if (s.mode === 'review' && rq && !rq.learn.length && !rq.rev.length) fin.push(...questEvent('review'));
+  const rq = S.srs ? reviewQueue() : null, more = rq ? rq.learn.length + rq.rev.length + rq.nw.length : 0; if (s.mode === 'review' && rq && !Number.isFinite(rq.nextDue) && !rq.learn.length && !rq.rev.length) fin.push(...questEvent('review'));
   let testNote = '';
   if (s.mode === 'test' && tot) { META.tot.testsPassed = (META.tot.testsPassed || 0) + (acc >= 80 ? 1 : 0); if (acc === 100 && tot >= 10) META.tot.testsPerfect = (META.tot.testsPerfect || 0) + 1; const ln = s.opts.lesson; if (ln != null) { const T = META.lessonTests[ln] || { best: 0, n: 0 }; T.best = Math.max(T.best, acc); T.last = acc; T.n++; T.at = Date.now(); META.lessonTests[ln] = T; testNote = ` · best ${T.best}%`; } }
   announce(checkAch(true)); save(); flush(); if (fin.length) setTimeout(() => { toast('Quest complete', fin.join(' · '), 'target'); sfx('quest'); }, 1200);
@@ -475,15 +528,18 @@ export function finish() {
   const title = s.mode === 'auto' ? 'Playback finished' : !tot ? 'Session ended' : acc === 100 ? 'Flawless' : acc >= 85 ? 'Great work' : acc >= 60 ? 'Good effort' : 'Keep at it';
   let detail = '';
   if (s.mode === 'test' && s.ans) {
-    const secs = {}; s.ans.forEach(a => { if (!a) return; const k = a.q.sec || 'mc'; (secs[k] ??= [0, 0])[1]++; if (a.ok) secs[k][0]++; });
+    const secs = {};
+    s.tk.forEach((k,i) => { (secs[k] ??= [0, 0])[1]++; if (s.ans[i]?.ok) secs[k][0]++; });
     const secN = { ruen: 'Russian → English', enru: 'English → Russian', listen: 'Listening', mc: 'Multiple choice', tf: 'True or false' };
-    detail = `<div class="missed"><h2 class="sec"><span>By section</span></h2><div class="grp">${Object.keys(secs).map(k => `<div class="row"><span>${secN[k]}</span><b>${secs[k][0]} / ${secs[k][1]}</b></div>`).join('')}</div><h2 class="sec"><span>Your paper</span></h2><div class="grp">${s.ans.map(a => a ? `<button class="crow" data-act="card" data-id="${esc(a.q.base.id)}" style="grid-template-columns:22px minmax(0,1fr)"><span style="color:var(--${a.ok ? 'good' : 'bad'})">${ic(a.ok ? 'check' : 'x')}</span><span><b class="ru">${a.q.kind === 'form' ? PRON[a.q.fc.i] + ' … ' + ruH(a.q.fc.vb.i) : a.q.show === 'en' ? esc(a.q.base.en) : ruH(a.q.say)}</b><small>${a.q.ruAns ? ruH(a.q.ans) : esc(a.q.ans)}${a.ok || !a.you ? (a.ok ? '' : ' · no answer') : ' · you: ' + esc(a.you)}</small></span></button>` : '').join('')}</div></div>`;
+    const unanswered = s.q.map((c,i) => s.ans[i] ? '' :
+      `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot"></i><span><b class="ru">${ruH(ruOf(c))}</b><small>${esc(c.en)} · ${secN[s.tk[i]]} · unanswered</small></span></button>`).join('');
+    detail = `<div class="missed"><h2 class="sec"><span>By section</span></h2><div class="grp">${Object.keys(secs).map(k => `<div class="row"><span>${secN[k]}</span><b>${secs[k][0]} / ${secs[k][1]}</b></div>`).join('')}</div><h2 class="sec"><span>Your paper</span></h2><div class="grp">${s.ans.map(a => a ? `<button class="crow" data-act="card" data-id="${esc(a.q.base.id)}" style="grid-template-columns:22px minmax(0,1fr)"><span style="color:var(--${a.ok ? 'good' : 'bad'})">${ic(a.ok ? 'check' : 'x')}</span><span><b class="ru">${a.q.kind === 'form' ? PRON[a.q.fc.i] + ' … ' + ruH(a.q.fc.vb.i) : a.q.show === 'en' ? esc(a.q.base.en) : ruH(a.q.say)}</b><small>${a.q.ruAns ? ruH(a.q.ans) : esc(a.q.ans)}${a.ok || !a.you ? (a.ok ? '' : ' · no answer') : ' · you: ' + esc(a.you)}</small></span></button>` : '').join('')}${unanswered}</div></div>`;
   } else detail = missedHtml();
   sbody.innerHTML = `<div class="sum">${tot ? `<div class="sumring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="sring"/></svg><b>${s.mode === 'test' ? gradeOf(acc) : acc + '%'}</b></div>` : ''}<h2>${title}</h2><p>${s.mode === 'auto' ? s.cleared + ' card' + (s.cleared === 1 ? '' : 's') + ' played' : tot + ' answer' + (tot === 1 ? '' : 's')} · ${fmtSec(dur)}${s.mode === 'test' ? ' · ' + acc + '%' + testNote + (unans ? ' · ' + unans + ' not answered' : '') : ''}</p>
-  <div class="sgrid"><div><b>+${s.xp}</b><small>XP earned</small></div><div><b>${s.best}</b><small>Best run</small></div><div><b>${st}</b><small>Day streak</small></div></div>${s.learned || s.mastered ? `<p>${[s.learned && s.learned + ' new card' + (s.learned > 1 ? 's' : '') + ' started', s.mastered && s.mastered + ' mastered'].filter(Boolean).join(' · ')}</p>` : ''}${S.srs && more && s.mode === 'review' ? `<p>${more} more card${more > 1 ? 's' : ''} ready when you are.</p>` : ''}${detail}</div>`;
+  <div class="sgrid"><div><b>+${s.xp}</b><small>XP earned</small></div><div><b>${s.best}</b><small>Best run</small></div><div><b>${st}</b><small>Day streak</small></div></div>${s.learned || s.mastered ? `<p>${[s.learned && s.learned + ' new card' + (s.learned > 1 ? 's' : '') + ' started', s.mastered && s.mastered + ' mastered'].filter(Boolean).join(' · ')}</p>` : ''}${S.srs && more && s.mode === 'review' ? `<p>${more} more card${more > 1 ? 's' : ''} ready when you are.</p>` : ''}${s.mode === 'review' && Number.isFinite(rq?.nextDue) ? `<p>Next learning step at ${new Date(rq.nextDue).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})}. Try a sentence drill while you wait.</p>` : ''}${detail}</div>`;
   sbody.scrollTop = 0; requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#sring'); if (r) r.style.strokeDashoffset = C * (1 - acc / 100); }));
   const again = s.mode === 'review' ? (more ? `<button class="btn p" data-act="again">Keep going</button>` : '') : `<button class="btn p" data-act="again">Again</button>`;
-  const redoN = [...s.missed.values()].filter(c => CARDS[c.id]).length;
+  const redoN = s.mode==='contrast' ? 0 : [...s.missed.values()].filter(c => CARDS[c.id]).length;
   const back = S.undo && (s.mode === 'review' || s.mode === 'cards') && s.hist.length ? `<button class="btn s fcback" data-act="undo" aria-label="Back to the last card">${ic('undo')}<span>Back</span></button>` : '';
   sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${back}${redoN ? `<button class="btn s" data-act="redo">Redo ${redoN} missed</button>` : ''}<button class="btn s" data-act="quit">Done</button>${again}</div>`;
   if (tot) { sfx('done'); hap('ok'); pulse(1); if (acc >= 80 && tot >= 5) confetti(acc === 100 ? 160 : 90); } if (celebQ.length) setTimeout(showCeleb, 900);
@@ -508,7 +564,7 @@ export function sesMenu() {
 
 // ----- celebrations
 export function showCeleb() {
-  if (!S.celeb) { celebQ.length = 0; return; } if (!$('#modal').hidden) return; const c = celebQ.shift(); if (!c) return;
+  if (S.focusMode || !S.celeb) { celebQ.length = 0; return; } if (!$('#modal').hidden) return; const c = celebQ.shift(); if (!c) return;
   if (c.streak) {
     let hadGoal = false; for (let i = celebQ.length - 1; i >= 0; i--) if (celebQ[i].goal) { celebQ.splice(i, 1); hadGoal = true; }
     const t0 = dstart(), dow = (new Date(t0 + 1e3).getDay() + 6) % 7, L = 'MTWTFSS'; let w = '';

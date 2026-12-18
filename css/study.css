@@ -1,0 +1,25 @@
+.dot.prior,.legend i.dot.prior{background:transparent;border:2px solid var(--young)}
+.sync-form {padding:14px;margin:14px 0}
+.sync-form label {display:block;margin:5px 0 13px}
+.sync-form .inp {display:block;min-width:0;width:100%;max-width:none;margin-top:5px;font-size:16px}
+#runSync {margin:14px 0}
+#spc .note a {color:var(--acc)}
+.study-tools,.coach-links,.read-jumps{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.study-tools{justify-content:space-between}
+.coach-links .chip{justify-content:center;flex:1;white-space:nowrap;padding:10px 6px;font-size:14px;min-height:42px}
+.study-tools [aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.read-jumps{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);padding:6px 0;margin:0 0 10px;gap:6px}
+.read-jumps .chip{min-height:38px;flex:1;justify-content:center;white-space:nowrap;padding:7px}
+.pq{scroll-margin-top:62px}
+.grammar-help{border-top:1px solid var(--line);margin-top:10px;padding-top:6px}
+.grammar-help summary,.example summary{cursor:pointer;padding:8px 0;font-weight:700}
+.grammar-help p{margin:9px 0}
+.grammar-help .ru{font-size:18px}
+.form-change strong{color:var(--acc);text-decoration:underline}
+.prep-score{font:700 38px var(--fd);color:var(--acc)}
+#prepLesson,#prepDate{max-width:64%;min-width:0}
+#searchHits .row span{overflow-wrap:anywhere}
+.example{margin-top:14px;max-width:100%;font:600 16px var(--fb);color:var(--card-ink)}
+.example summary{text-align:center;opacity:.8}
+.quiet-study .xpf,.quiet-study #combo,.quiet-study #fx,.quiet-study #flash,.quiet-study .qseal{display:none!important}
+.quiet-study *{animation-duration:0s!important;transition-duration:0s!important}

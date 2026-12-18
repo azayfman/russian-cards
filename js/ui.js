@@ -7,7 +7,7 @@ import { setTheme as fxTheme, applyParams, fxResize, fxKick, tapRipple, burst, c
 import { thunder } from './audio.js';
 
 export const ROOT = document.documentElement;
-export const noMotion = () => S.reduceMotion || matchMedia('(prefers-reduced-motion:reduce)').matches;
+export const noMotion = () => S.focusMode || S.reduceMotion || matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // ----- sheets (bottom drawers)
 let sheetClose = null, sheetStack = [], sheetT = 0;
@@ -45,7 +45,7 @@ export function closeSheets() { sheetStack = []; sheetClose = null; closeSheet(t
 export function modal(html) { $('#mbox').innerHTML = html; $('#modal').hidden = false; }
 export function closeModal() { $('#modal').hidden = true; }
 const TQ = []; let tBusy = false;
-export function toast(msg, sub, icon) { if (TQ.some(x => x[0] === msg)) return; TQ.push([msg, sub, icon]); if (TQ.length > 3) TQ.splice(0, TQ.length - 3); if (!tBusy) nextToast(); }
+export function toast(msg, sub, icon) { if (S.focusMode && ['target','trophy'].includes(icon)) return; if (TQ.some(x => x[0] === msg)) return; TQ.push([msg, sub, icon]); if (TQ.length > 3) TQ.splice(0, TQ.length - 3); if (!tBusy) nextToast(); }
 function nextToast() {
   const a = TQ.shift(); if (!a) { tBusy = false; return; } tBusy = true;
   const t = document.createElement('div'), life = TQ.length ? 1300 : 2400; t.className = 'toast'; t.style.setProperty('--life', life + 'ms');
@@ -89,8 +89,8 @@ export function applySettings() {
   const b = document.body.classList, cs = S.cardStyle === 'theme' ? (currentTheme().card || 'parchment') : S.cardStyle;
   for (const c of [...b]) if (/^(card-|glass|font-)/.test(c)) b.remove(c);
   b.add('card-' + cs, 'glass' + S.glass); if (S.ruFont !== 'serif') b.add('font-' + S.ruFont);
-  b.toggle('stress-on', !!S.stress); b.toggle('stress-tint', !!S.stressTint); b.toggle('no-notes', !S.notes); b.toggle('no-tts', !S.tts); b.toggle('rm', !!S.reduceMotion); b.toggle('fx-btn', !!S.fxButtons && !S.reduceMotion);
-  b.toggle('swv', !!(S.swipe && S.swipeVert && S.fourBtn)); b.toggle('no-trans', !S.fxTransitions); b.toggle('no-shake', !S.fxShake); b.toggle('no-tablabels', !S.tabLabels); b.toggle('hc', !!S.highContrast); b.toggle('dense', S.uiDensity === 'compact'); b.toggle('focus', !S.fxSessionBg);
+  b.toggle('stress-on', !!S.stress); b.toggle('stress-tint', !!S.stressTint); b.toggle('no-notes', !S.notes); b.toggle('no-tts', !S.tts); b.toggle('quiet-study',!!S.focusMode); b.toggle('rm', S.focusMode || !!S.reduceMotion); b.toggle('fx-btn', !!S.fxButtons && !S.reduceMotion);
+  b.toggle('swv', !!(S.swipe && S.swipeVert && S.fourBtn)); b.toggle('no-trans', !S.fxTransitions); b.toggle('no-shake', !S.fxShake); b.toggle('no-tablabels', !S.tabLabels); b.toggle('hc', !!S.highContrast); b.toggle('dense', S.uiDensity === 'compact'); b.toggle('focus', S.focusMode || !S.fxSessionBg);
   ROOT.style.setProperty('--fs', [.85, 1, 1.18, 1.36][S.textSize] || 1); ROOT.style.setProperty('--scrim', S.scrim);
   applySession(); applyParams(); fxResize(); fxKick(); ambience();
 }

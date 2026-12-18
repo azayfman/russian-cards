@@ -18,6 +18,26 @@ def files(d, exts):
 def sha(path, n=10):
     return hashlib.sha1(open(path, 'rb').read()).hexdigest()[:n]
 
+# Compact link from a lesson + dictionary form to an attested sentence.
+# Keep a separate index so trainer pools and the order of existing examples stay stable.
+def normal(word):
+    return word.replace('́', '').lower().replace('ё', 'е')
+
+examples = {}
+for name in files('data/lab', ('.json',)):
+    if not re.search(r'/s\d+\.json$', name): continue
+    with open(name, encoding='utf-8') as source:
+        lesson = json.load(source)
+    for item in lesson['items']:
+        _, tag, text, answer, lemma, _, en = item[:7]
+        if not lemma or not en or answer == '—' or '{}' not in text: continue
+        key = str(lesson['n']) + ':' + normal(lemma)
+        example = [text.replace('{}', answer), en, answer, item[0], lesson['tags'][tag][0]]
+        if key not in examples or len(example[0]) < len(examples[key][0]):
+            examples[key] = example
+with open('data/examples.json', 'w', encoding='utf-8') as out:
+    json.dump(examples, out, ensure_ascii=False, separators=(',', ':'))
+
 core = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']
 core += files('css', ('.css',)) + files('js', ('.js',)) + files('fonts', ('.woff2',)) + files('art', ('.webp',))
 core += [f for f in files('data', ('.json',)) if not f.endswith('assets.json')]

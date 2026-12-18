@@ -100,7 +100,7 @@ const EV = {
   rank: p => { [-5, 0, 4, 7, 12, 16].forEach((s, i) => p.note(semi(p.root, s), i * .095, .8, .6)); p.low(semi(p.root, -12), 0, 1, .8); p.low(semi(p.root, -12), .57, 1, .9); p.note(semi(p.root, 24), .62, .6, 1.4); },
 };
 export function sfx(n, ...a) {
-  if (!S.sfx) return; if (UI.has(n) && !S.sfxUi) return; if (CELEB.has(n) && !S.sfxCeleb) return; if (KEYS.has(n) && !S.sfxKeys) return;
+  if (!S.sfx || S.focusMode) return; if (UI.has(n) && !S.sfxUi) return; if (CELEB.has(n) && !S.sfxCeleb) return; if (KEYS.has(n) && !S.sfxKeys) return;
   if (!UI.has(n) && !CELEB.has(n) && !KEYS.has(n) && !S.sfxAnswer) return;
   if (!actx()) return; try { EV[n] && EV[n](pack(), ...a); } catch (e) { }
 }
@@ -131,7 +131,7 @@ export const AMBIENCES = [['theme', 'Follow the theme'], ['candle', 'Candlelit r
 let themeAmb = 'wind';
 export const setThemeAmb = k => { themeAmb = k; };
 export function ambience() {
-  const want = S.sfx && S.ambience && !document.hidden ? (S.ambKind && S.ambKind !== 'theme' ? S.ambKind : themeAmb) : null;
+  const want = !S.focusMode && S.sfx && S.ambience && !document.hidden ? (S.ambKind && S.ambKind !== 'theme' ? S.ambKind : themeAmb) : null;
   if (want === AMB.kind && (!AC || !want || Math.abs(ambBus.gain.value - S.ambVol) < .001)) return;
   if (want && !AMBS[want]) { stopAmb(); return; }
   if (!want) { stopAmb(); return; }

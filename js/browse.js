@@ -2,6 +2,7 @@
 import { $, $$, esc, ic, ruH, plain, norm, fmtDays, DAYMS, dstart, uid, ACU, daysBetween, plural } from './util.js';
 import { ST, S, save } from './store.js';
 import { D, CARDS, byL, byLx, deckCards, LESSONS, lessonName, lessonShort, lessonLabel, customDecks, isCustom, CUSTOM0, PRON, ruOf, sayOf, loadDict, DICT, addCustom, removeCustom, searchCards, posName, genderName, audioFor, THEM0 } from './data.js';
+import { skillPanel } from './coach.js';
 import { stat, matchStatus, STATUS, patchCard, markKnown, resetCards, reschedule, recallNow, isDue } from './srs.js';
 import { sheet, sheetUpdate, closeSheet, toast, sheetHead, confirmTap } from './ui.js';
 import { SES, hooks, tinAttr } from './session.js';
@@ -41,7 +42,7 @@ export function renderCards() {
   <div class="search">${ic('search')}<input class="inp" id="brq" type="search" placeholder="Search Russian, English or a verb form" value="${esc(BR.q)}" ${tinAttr}></div>
   <div class="filters">${selH('brL', BR.lesson, [['deck', 'My deck'], ['all', 'All lessons'], ...customDecks().filter(d => byL[d.id]).map(d => [d.id, d.name]), ...LESSONS().filter(n => !isCustom(n)).map(n => [n, lessonShort(n) + ' ' + lessonName(n)])])}${selH('brT', BR.type, [['all', 'All types'], ['v', 'Vocabulary'], ['x', 'Come across'], ['c', 'Verb tables'], ['f', 'Verb forms']])}${selH('brS', BR.status, [...STATUS, ['susp', 'Suspended']].map(s => [s[0], s[0] === 'all' ? 'Any status' : s[1]]))}</div>
   <div class="scroll" style="margin-bottom:10px">${SORTS.map(s => `<button class="chip${BR.sort === s[0] ? ' on' : ''}" data-act="brSort" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>
-  <div class="legend" style="margin:0 2px 10px"><span><i style="background:color-mix(in srgb,var(--ink) 22%,transparent)"></i>New</span><span><i style="background:var(--learn)"></i>Learning</span><span><i style="background:var(--young)"></i>Young</span><span><i style="background:var(--good)"></i>Mastered</span></div><div id="clist"></div>`; brRows();
+  <div class="legend" style="margin:0 2px 10px"><span><i style="background:color-mix(in srgb,var(--ink) 22%,transparent)"></i>New</span><span><i style="background:var(--learn)"></i>Learning</span><span><i style="background:var(--young)"></i>Young</span><span><i style="background:var(--good)"></i>Mastered</span><span><i class="dot prior"></i>Previously known</span></div><div id="clist"></div>`; brRows();
 }
 
 // ----- one card
@@ -56,7 +57,7 @@ function adjTable(d) { const [comp, sh, decl] = d; return `<table class="decl"><
 function cardInfo(id) {
   const s = ST.cards[id]; if (!s || !s.s) return 'Not studied yet'; const now = Date.now(), dd = daysBetween(now, s.d), r = recallNow(id);
   const due = s.su ? 'Suspended' : s.s === 2 ? (dd <= 0 ? 'Due now' : 'Due in ' + fmtDays(dd)) : 'In learning';
-  return `${due} · interval ${s.s === 2 ? fmtDays(s.i) : '—'}${r != null ? ' · recall now about ' + Math.round(r * 100) + '%' : ''}${s.S ? ' · stability ' + fmtDays(s.S) + ' · difficulty ' + (s.D || 0).toFixed(1) + '/10' : ' · ease ' + s.e + '%'} · ${plural(s.r, 'review')} · ${plural(s.l, 'lapse')}${s.le ? ' · leech' : ''}`;
+  return `${stat(id)==='prior'?'Previously known · ':''}${due} · interval ${s.s === 2 ? fmtDays(s.i) : '—'}${r != null ? ' · recall now about ' + Math.round(r * 100) + '%' : ''}${s.S ? ' · stability ' + fmtDays(s.S) + ' · difficulty ' + (s.D || 0).toFixed(1) + '/10' : ' · ease ' + s.e + '%'} · ${plural(s.r, 'review')} · ${plural(s.l, 'lapse')}${s.le ? ' · leech' : ''}`;
 }
 export async function openCard(id, keepScroll) {
   const c = CARDS[id]; if (!c) return; const s = ST.cards[id] || {}, k = stat(id), y = keepScroll ? $('#sp').scrollTop : 0;
@@ -72,7 +73,7 @@ export async function openCard(id, keepScroll) {
     ${verbs.map(v => `<div class="mod"><span class="ru" style="text-transform:none;letter-spacing:0;font-size:15px">${ruH(D.verbs[v].i)}</span><button data-act="card" data-id="c:${esc(v)}">Open</button></div><div class="panel">${verbTable(D.verbs[v])}</div>`).join('')}
     ${nd ? `<div class="mod">Declension</div><div class="panel">${nounTable(nd)}</div>` : ''}${ad ? `<div class="mod">Forms</div><div class="panel" style="overflow-x:auto">${adjTable(ad)}</div>` : ''}
     ${ex || c.ex ? `<div class="mod">Example</div><div class="panel"><div class="ru" style="font:600 19px/1.35 var(--fr)">${ruH(ex ? ex[0] : c.ex)}</div><div style="color:var(--mute);margin-top:4px">${esc(ex ? ex[1] : c.exEn || '')}</div><button class="chip" style="margin-top:10px" data-act="say" data-say="${esc(ex ? ex[0] : c.ex)}" data-force="1">${ic('speaker')}Listen</button></div>` : ''}
-    <div class="mod">Schedule</div><p class="note" style="margin-top:0"><i class="dot ${k}" style="display:inline-block;margin-right:7px;vertical-align:0"></i>${cardInfo(id)}</p>
+    ${skillPanel(c)}<div class="mod">Schedule</div><p class="note" style="margin-top:0"><i class="dot ${k}" style="display:inline-block;margin-right:7px;vertical-align:0"></i>${cardInfo(id)}</p>
     <div class="quick" style="margin-top:12px"><button class="chip${s.st ? ' on' : ''}" data-act="cstar" data-id="${esc(id)}">${ic('star')}${s.st ? 'Starred' : 'Star'}</button><button class="chip${s.fl ? ' on' : ''}" data-act="cflag" data-id="${esc(id)}" ${s.fl ? `style="background:${FLAGS[s.fl][1]};color:#fff"` : ''}>${ic('flag')}${s.fl ? FLAGS[s.fl][0] : 'Flag'}</button><button class="chip${s.su ? ' on' : ''}" data-act="csusp" data-id="${esc(id)}">${ic('noeye')}${s.su ? 'Suspended' : 'Suspend'}</button><button class="chip" data-act="cknown" data-id="${esc(id)}">${ic('check')}Mark known</button><button class="chip" data-act="cdue" data-id="${esc(id)}" data-d="0">${ic('clock')}Due today</button><button class="chip" data-act="cdue" data-id="${esc(id)}" data-d="7">+7 days</button><button class="chip" data-act="creset" data-id="${esc(id)}">${ic('undo')}Reset</button>${c.custom ? `<button class="chip" data-act="cedit" data-id="${esc(id)}">${ic('pencil')}Edit</button><button class="chip" data-act="cdel" data-id="${esc(id)}">${ic('trash')}Delete</button>` : ''}</div>
     <div class="mod">My note</div><textarea class="inp" id="cnote" data-id="${esc(id)}" placeholder="A mnemonic, an example, anything that helps. It shows on the back of the card.">${esc(s.no || '')}</textarea>`;
   };
@@ -107,7 +108,7 @@ export function newCustom(ru, en, deck, ex, exEn) {
 }
 export function editCustom(id, ru, en, deck, ex, exEn) {
   const u = ST.custom.find(x => x.id === id); if (!u) return false; ru = stressed(ru); en = en.trim(); if (!ru || !en) return false;
-  removeCustom(id); Object.assign(u, { ru, en, deck: deck || u.deck || CUSTOM0, ex: ex && ex.trim() ? stressed(ex) : undefined, exEn: exEn && exEn.trim() ? exEn.trim() : undefined }); addCustom(u); if (!S.lessons.includes(u.deck)) S.lessons.push(u.deck); save(); return true;
+  removeCustom(id); Object.assign(u, { modified:Date.now(), ru, en, deck: deck || u.deck || CUSTOM0, ex: ex && ex.trim() ? stressed(ex) : undefined, exEn: exEn && exEn.trim() ? exEn.trim() : undefined }); addCustom(u); if (!S.lessons.includes(u.deck)) S.lessons.push(u.deck); save(); return true;
 }
 export function deleteCustom(id) { ST.custom = ST.custom.filter(u => u.id !== id); ST.del.push(id); removeCustom(id); delete ST.cards[id]; save('both'); }
 export function parseLines(text) {
