@@ -164,7 +164,7 @@ async function getBuf(url) {
   try { return await p; } catch (e) { bufCache.delete(url); throw e; }
 }
 export const hasNative = text => !!audioFor(text);
-// Speak Russian (or English) text. Resolves when the audio ends. o: {force, lang, rate, tts (skip recordings), onstart}
+// Speak Russian (or English) text. Resolves when the audio ends. o: {force, lang, rate, tts (skip recordings), onstart, max (ms to wait for a long text)}
 export function speak(text, o = {}) {
   if (!S.tts && !o.force) return Promise.resolve(); const t = sayClean(text); if (!t) return Promise.resolve();
   const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru'), tok = ++speakTok; stopSpeak(true);
@@ -192,7 +192,7 @@ function tts(t, lang, o) {
       const s = speechSynthesis; if (s.speaking || s.pending) s.cancel(); if (!VOICES.length) loadVoices();
       const u = new SpeechSynthesisUtterance(t); u.lang = lang; const isRu = lang.startsWith('ru');
       const v = isRu ? ruVoice() : VOICES.find(v => /^en[-_]US/i.test(v.lang) && v.default) || VOICES.find(v => /^en[-_]US/i.test(v.lang)) || VOICES.find(v => /^en/i.test(v.lang));
-      if (v) u.voice = v; u.rate = clamp((o.rate || 1) * S.rate, .4, 1.6); u.onstart = () => o.onstart && o.onstart(); u.onend = u.onerror = () => { if (curUtt === u) curUtt = null; res(); }; curUtt = u; s.speak(u); setTimeout(res, 12000);
+      if (v) u.voice = v; u.rate = clamp((o.rate || 1) * S.rate, .4, 1.6); u.onstart = () => o.onstart && o.onstart(); u.onend = u.onerror = () => { if (curUtt === u) curUtt = null; res(); }; curUtt = u; s.speak(u); setTimeout(res, o.max || 12000);
     } catch (e) { res(); }
   });
 }

@@ -2,7 +2,7 @@
 
     python tools/build_lab.py <folder with the OpenRussian CSV files> [report]
 
-Three kinds of source file, named by lesson (1-38, 101-109) or, for passages, by exam level (x1 x1p x2 x2p x3).
+Source files are named by lesson (1-38, 101-109) or, for passages, by exam level (x1 x1p x2 x2p x3).
 A letter after the number only splits a long file: s18.txt, s18b.txt.
 
   s<lesson>.txt   sentence drills, one gap per sentence
@@ -26,6 +26,8 @@ A letter after the number only splits a long file: s18.txt, s18b.txt.
       x plainly wrong
       ! why
 
+  lx<level>.txt   passages written to be heard (same layout as the reading passages; no brackets, the voice skips them)
+  e<number>.txt   one form of the mock exam: passages held back from everything else, each @ line ending with its level (| 1, | 1+, | 2, | 2+, | 3)
   p<lesson>.txt, px<level>.txt   passages, each starting with an @ line
       @ Russian title | genre | English title
       Russian paragraph (one per line)
@@ -384,7 +386,7 @@ for t in ('others', 'nouns', 'verbs', 'adjectives'):
             e = (r.get('translations_en') or '').strip()
             if e and lk not in or_en: or_en[lk] = '; '.join(x.strip() for x in re.split(r'[;]', e)[:2])[:70]
 def gloss(tok):
-    k = key(tok); cands = [k] + sorted(form2lem.get(k, ()), key=lambda l: (l not in course_en, l != k))
+    k = key(tok); cands = [k] + sorted(form2lem.get(k, ()), key=lambda l: (l not in course_en, l != k, l))      # the last key keeps two builds alike
     for l in cands:
         if l in course_en: return (l if l != k else '', course_en[l])
     for l in cands:
@@ -487,8 +489,11 @@ def cap_like(x, like): return x[0].upper() + x[1:] if like[:1].isupper() and x e
 
 # ---------------------------------------------------------------- sources
 def lesson_of(name):
-    m = re.match(r'([sqp])(x?)(\d+p?)', name); kind, x, num = m.groups()
+    m = re.match(r'e(\d+)', name)
+    if m: return 'e', int(m.group(1))
+    m = re.match(r'([sqpl])(x?)(\d+p?)', name); kind, x, num = m.groups()
     return kind, ('x' + num if x else int(num))
+EXLV = {'1': 'x1', '1+': 'x1p', '2': 'x2', '2+': 'x2p', '3': 'x3'}
 def ident(text, used):
     h = hashlib.sha1(key(bare(text)).encode()).digest(); i = 0
     while True:
@@ -646,7 +651,7 @@ def build_quick(n, files):
             items.append([ident(ru, used), TYPES.index(m.group(1)), stress(ru, where), ' '.join(d['=']), d['?'][0], ch, ' '.join(d['!'])]); stats['q'] += 1
     return {'n': n, 'items': items}
 SPLIT = re.compile(r'(?<=[.!?…])["»)]*\s+(?=[«"(—–-]*\s*[А-ЯЁA-Z0-9])')
-def build_passages(n, files):
+def build_passages(n, files, kind='p'):
     items = []; used = set()
     for path in files:
         cur = None; chunks = []
@@ -659,6 +664,8 @@ def build_passages(n, files):
         for c in chunks:
             where = f'{os.path.basename(path)}:{c[0]}'; h = [x.strip() for x in c[1][1:].split('|')]
             if len(h) < 3: bad(where, 'needs: @ Russian title | genre | English title'); continue
+            if kind == 'e' and (len(h) < 4 or h[3] not in EXLV): bad(where, 'a passage of an exam form ends its @ line with its level: | 1, | 1+, | 2, | 2+ or | 3'); continue
+            if kind == 'l' and re.search(r'[()\[\]]', ' '.join(l for l in c[2:] if l[0] not in '=*?+~-x^')): bad(where, 'a listening passage cannot have brackets: the voice skips what is inside them')
             ru, en, gl, qs = [], [], {}, []
             for l in c[2:]:
                 k = l[0]
@@ -680,7 +687,8 @@ def build_passages(n, files):
             if len(qs) < 2: bad(where, 'a passage needs at least two questions'); continue
             text = ' '.join(ru); fk = key(bare(h[0] + text))[:200]
             if fk in seen_sent: bad(where, 'the same passage as ' + seen_sent[fk]); continue
-            seen_sent[fk] = where; note_oov(n, text, where)
+            seen_sent[fk] = where
+            if kind == 'p': note_oov(n, text, where)
             paras = [[stress(s, where) for s in SPLIT.split(p)] for p in ru]; flat = [(pi, si, key(bare(s))) for pi, p in enumerate(paras) for si, s in enumerate(p)]
             qout = []
             for qi, q in enumerate(qs):
@@ -725,18 +733,20 @@ def build_passages(n, files):
                 if k in g or len(k) < 2 or (is_name(tok) and k not in course_en): continue
                 r = gloss(tok)
                 if r: g[k] = (r[0] + ': ' if r[0] else '') + r[1]
-            items.append({'id': ident(h[0] + text, used), 't': stress(h[0], where), 'g': h[1], 'te': h[2], 'ru': paras, 'en': en, 'gl': g, 'q': qout}); stats['p'] += 1
+            items.append({'id': ident(h[0] + text, used), 't': stress(h[0], where), 'g': h[1], 'te': h[2], 'ru': paras, 'en': en, 'gl': dict(sorted(g.items())), 'q': qout}); stats['p'] += 1; stats[kind + 'n'] = stats.get(kind + 'n', 0) + 1
+            if kind == 'e': items[-1]['lv'] = EXLV[h[3]]
+    if kind == 'e': items.sort(key=lambda it: list(EXLV.values()).index(it['lv']))      # an exam climbs
     return {'n': n, 'items': items}
 
 groups = {}
 for path in sorted(glob.glob(SRC + '/*.txt')):
     name = os.path.basename(path)
-    if not re.match(r'[sqp]x?\d+p?[a-z]*\.txt$', name): print('skipped', name); continue
+    if not re.match(r'(?:[sqp]x?\d+p?|lx\d+p?|e\d+)[a-z]*\.txt$', name): print('skipped', name); continue
     groups.setdefault(lesson_of(name), []).append(path)
-index = {'v': 1, 's': {}, 'q': {}, 'p': {}}
+index = {'v': 1, 's': {}, 'q': {}, 'p': {}, 'l': {}, 'e': {}}
 keep = set()
 for (kind, n), files in sorted(groups.items(), key=lambda x: (x[0][0], str(x[0][1]).zfill(4))):
-    data = (build_sentences if kind == 's' else build_quick if kind == 'q' else build_passages)(n, files)
+    data = build_sentences(n, files) if kind == 's' else build_quick(n, files) if kind == 'q' else build_passages(n, files, kind)
     if not data['items']: continue
     fn = f'{kind}{n}.json'; keep.add(fn)
     json.dump(data, io.open(f'{OUT}/{fn}', 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
@@ -745,13 +755,14 @@ for (kind, n), files in sorted(groups.items(), key=lambda x: (x[0][0], str(x[0][
         for it in data['items']: cnt[it[1]] += 1
         index['s'][str(n)] = [[t[0], t[1], c] for t, c in zip(data['tags'], cnt)]
     elif kind == 'q': index['q'][str(n)] = len(data['items'])
-    else: index['p'][str(n)] = [[it['id'], bare(it['t']), it['te'], it['g'], len(it['q']), sum(len(re.findall(WORD, bare(s))) for p in it['ru'] for s in p)] for it in data['items']]
+    elif kind == 'e': index['e'][str(n)] = [[it['id'], it['lv'], len(it['q'])] for it in data['items']]
+    else: index[kind][str(n)] = [[it['id'], bare(it['t']), it['te'], it['g'], len(it['q']), sum(len(re.findall(WORD, bare(s))) for p in it['ru'] for s in p)] for it in data['items']]
 for f in os.listdir(OUT):
     if f.endswith('.json') and f not in keep and f != 'index.json': os.remove(f'{OUT}/{f}')
 json.dump(index, io.open(f'{OUT}/index.json', 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
 
 print(f"sentences {stats['s']} (choices: {stats['auto']} from tables, {stats['given']} written, {stats['typed_only']} typed only; {stats['unverified']} answers not checked against a table)"
-      f" | quick reads {stats['q']} | passages {stats['p']} with {stats['pq']} questions | unknown words {len(unknown)}, ambiguous stress {len(ambiguous)} | problems {len(problems)}")
+      f" | quick reads {stats['q']} | passages {stats['p']} with {stats['pq']} questions (to read {stats.get('pn', 0)}, to hear {stats.get('ln', 0)}, in exam forms {stats.get('en', 0)}) | unknown words {len(unknown)}, ambiguous stress {len(ambiguous)} | problems {len(problems)}")
 # a stress mark typed by hand must never reach the reader as an apostrophe
 import glob as _glob
 for _f in sorted(_glob.glob(os.path.join(OUT, '*.json'))):

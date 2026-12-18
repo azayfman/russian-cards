@@ -1,0 +1,233 @@
+// Passages written to be heard, level 1: messages, announcements, short everyday talk. Numbers are spelled out so the voice reads them in the right form.
+
+@ Сообщение от Оли | голосовое сообщение | A voice message from Olya
+Привет, Катя, это Оля. Извини, я сегодня не смогу прийти в шесть: меня попросили остаться на работе до семи. Давай встретимся в половине восьмого, только не у кинотеатра, а прямо в кафе напротив. Билеты у меня, так что в кассу идти не надо. Если опоздаю, закажи мне, пожалуйста, зелёный чай. Пока!
+= Hi Katya, it's Olya. Sorry, I won't be able to come at six today: I've been asked to stay at work until seven. Let's meet at half past seven, only not by the cinema but right in the café opposite. I have the tickets, so there is no need to go to the ticket office. If I'm late, please order me a green tea. Bye!
+* остаться — to stay; напротив — opposite; касса — ticket office; опоздать — to be late; заказать — to order
+? [detail] What does Olya change about the meeting?
++ Both the time and the place: half past seven, in the café. // «В половине восьмого» and «не у кинотеатра, а прямо в кафе» are two changes.
+~ The time: she can only come later. // True, but she moves the meeting place as well.
+- The time: they will meet at seven by the cinema. // Seven is when her work ends, and the cinema is the place she cancels.
+x Nothing: she only warns that she may be a little late. // She cancels six o'clock outright.
+^ Давай встретимся в половине восьмого, только не у кинотеатра, а прямо в кафе напротив
+? [cause] Why can Olya not come at six?
++ She has been asked to stay at work until seven. // She gives this reason right after the colon.
+~ She is busy at work. // True, but the message says exactly what happened.
+- She has to go and buy the tickets first. // She already has the tickets.
+x She is already waiting for Katya in the café. // The café is where they will meet later.
+^ меня попросили остаться на работе до семи
+? [infer] What should Katya do if Olya is not there at half past seven?
++ Sit down in the café and order Olya a green tea. // «Если опоздаю, закажи мне зелёный чай» assumes Katya is already at a table.
+~ Wait for her. // True, but Olya also asks for something specific.
+- Go to the ticket office and collect the tickets. // Olya says there is no need to go to the ticket office.
+x Go into the cinema without her. // The tickets are with Olya.
+^ Если опоздаю, закажи мне, пожалуйста, зелёный чай
+
+@ Объявление на вокзале | объявление | A station announcement
+Уважаемые пассажиры! Скорый поезд номер сорок два Москва — Казань отправляется не с третьего, а с пятого пути. Время отправления не изменилось: восемнадцать часов двадцать минут. Посадка начинается за тридцать минут до отправления. Вагон-ресторан находится в середине поезда. Пожалуйста, не оставляйте свои вещи без присмотра.
+= Dear passengers! Express train number forty-two, Moscow to Kazan, departs not from track three but from track five. The departure time has not changed: eighteen twenty. Boarding begins thirty minutes before departure. The dining car is in the middle of the train. Please do not leave your belongings unattended.
+* скорый — express, fast; отправляться — to depart; путь — track; посадка — boarding; присмотр — supervision; вагон-ресторан — dining car; отправление — departure
+? [detail] What has changed for train forty-two?
++ Only the track: it leaves from track five instead of track three. // «Не с третьего, а с пятого пути», and the time «не изменилось».
+~ The track it leaves from. // True, but the announcement also makes clear that the time stays the same.
+- The track and the time: it now leaves from track five at eighteen thirty. // Thirty minutes is how long before departure boarding starts; the time itself is unchanged.
+x The train has been cancelled. // It departs as planned.
+^ отправляется не с третьего, а с пятого пути | Время отправления не изменилось
+? [num] When does boarding begin?
++ At ten to six. // Thirty minutes before 18:20 is 17:50.
+~ Half an hour before the train leaves. // True, but the clock time can be worked out.
+- At twenty past six. // That is when the train leaves.
+x Thirty minutes after departure. // «За тридцать минут до» means before.
+^ Посадка начинается за тридцать минут до отправления | восемнадцать часов двадцать минут
+? [purpose] What does the last sentence ask passengers to do?
++ Keep their belongings with them. // «Не оставляйте свои вещи без присмотра».
+~ Be careful at the station. // True in general, but the request is a specific one.
+- Hand in their luggage before boarding. // Nothing is said about handing luggage in.
+x Leave their things in the dining car. // The dining car is only located for them.
+^ не оставляйте свои вещи без присмотра
+
+@ Объявление в супермаркете | объявление | An announcement in a supermarket
+Уважаемые покупатели! Только сегодня до восьми часов вечера все молочные продукты продаются со скидкой двадцать процентов. Скидка не действует на детское питание. Свежий хлеб вы найдёте в конце зала, рядом с кассами. Напоминаем, что наш магазин работает каждый день с восьми утра до одиннадцати вечера. Спасибо за покупку!
+= Dear customers! Today only, until eight in the evening, all dairy products are sold at a twenty per cent discount. The discount does not apply to baby food. You will find fresh bread at the end of the hall, next to the checkouts. We remind you that our shop is open every day from eight in the morning until eleven at night. Thank you for shopping with us!
+* покупатель — customer; молочные продукты — dairy products; скидка — discount; действовать — to apply, be valid; детское питание — baby food; напоминать — to remind; покупка — purchase
+? [detail] What is cheaper today?
++ Dairy products, except baby food. // The discount covers «все молочные продукты» but «не действует на детское питание».
+~ Dairy products. // True, but one exception is named.
+- Dairy products and fresh bread. // The bread is only located for shoppers; no discount on it is mentioned.
+x Everything in the shop. // Only one group of goods is named.
+^ все молочные продукты продаются со скидкой двадцать процентов | Скидка не действует на детское питание
+? [seq] Until when can a shopper use the discount?
++ Until eight this evening. // «Только сегодня до восьми часов вечера».
+~ Only today. // True, but the hour is given too.
+- Until eleven tonight. // Eleven is when the shop closes every day.
+x Every day from eight in the morning. // Those are the opening hours, not the offer.
+^ Только сегодня до восьми часов вечера
+
+@ Заказ такси | разговор по телефону | Ordering a taxi
+— Такси «Город», добрый вечер.
+— Здравствуйте. Мне нужна машина на завтра, на пять утра, до аэропорта.
+— Ваш адрес?
+— Садовая улица, дом восемь. Нас двое, и у нас два больших чемодана.
+— Хорошо. Машина будет у подъезда без десяти пять. Поездка стоит девятьсот рублей, платить можно только наличными.
+— Понятно, спасибо.
+= "Gorod Taxi, good evening."
+= "Hello. I need a car for tomorrow, for five in the morning, to the airport."
+= "Your address?"
+= "Sadovaya Street, building eight. There are two of us, and we have two large suitcases."
+= "All right. The car will be at the entrance at ten to five. The ride costs nine hundred roubles; you can pay in cash only."
+= "I see, thank you."
+* чемодан — suitcase; подъезд — entrance (of a building); поездка — ride, trip; наличные — cash
+? [detail] When will the car arrive?
++ At ten to five in the morning, ten minutes before the time asked for. // The caller asks for five; the operator says «без десяти пять».
+~ Early tomorrow morning. // True, but the exact time is given.
+- At five in the morning. // That is the time the caller asked for; the car comes earlier.
+x At ten past five. // «Без десяти» is ten minutes before the hour, not after.
+^ Машина будет у подъезда без десяти пять
+? [infer] What should the caller have ready?
++ Nine hundred roubles in cash. // «Платить можно только наличными»: a card will not do.
+~ Money for the ride. // True, but how to pay is the point.
+- A bank card, because the fare is paid in advance. // Only cash is accepted, and paying in advance is not mentioned.
+x Eight hundred roubles. // Eight is the number of the building.
+^ Поездка стоит девятьсот рублей, платить можно только наличными
+
+@ Погода на завтра | прогноз погоды | Tomorrow's weather
+А теперь о погоде на завтра. Утром в городе будет холодно, около нуля, и туман. Днём выйдет солнце и станет теплее, до десяти градусов. Дождя не будет до самого вечера, но вечером он возможен. Ветер слабый. Водителям советуем утром ехать осторожно: на дорогах будет скользко.
+= And now for tomorrow's weather. In the morning it will be cold in the city, around zero, and foggy. In the afternoon the sun will come out and it will get warmer, up to ten degrees. There will be no rain right up until the evening, but in the evening it is possible. The wind is light. We advise drivers to drive carefully in the morning: the roads will be slippery.
+* туман — fog; градус — degree; возможный — possible; слабый — weak, light; водитель — driver; советовать — to advise; осторожно — carefully; скользко — slippery
+? [detail] What will the afternoon be like?
++ Sunny and warmer, up to ten degrees, with no rain. // «Днём выйдет солнце и станет теплее, до десяти градусов», and rain is possible only in the evening.
+~ Warmer than the morning. // True, but the forecast says much more.
+- Sunny, with rain from midday. // Rain is not expected «до самого вечера».
+x Cold and foggy, around zero. // That is the morning.
+^ Днём выйдет солнце и станет теплее, до десяти градусов | Дождя не будет до самого вечера
+? [cause] Why are drivers asked to take care in the morning?
++ The roads will be slippery. // The reason follows the colon.
+~ The morning weather will be bad for driving. // True, but the forecast names the danger.
+- Heavy rain is expected in the morning. // Rain is possible only in the evening.
+x A strong wind will be blowing. // «Ветер слабый».
+^ на дорогах будет скользко
+
+@ Сообщение для родителей | голосовое сообщение | A message for parents
+Добрый день, уважаемые родители! Говорит Анна Сергеевна, учитель третьего класса. В пятницу уроков не будет: мы всем классом едем в музей. Собираемся у школы в половине девятого, автобус уходит ровно в девять. Детям нужно взять с собой воду и бутерброды. Денег не надо, за билеты уже заплатила школа. Вернёмся примерно к двум часам.
+= Good afternoon, dear parents! This is Anna Sergeyevna, the third-year class teacher. There will be no lessons on Friday: the whole class is going to a museum. We gather at the school at half past eight; the bus leaves at nine sharp. The children need to bring water and sandwiches with them. No money is needed; the school has already paid for the tickets. We will be back at about two o'clock.
+* собираться — to gather; ровно — exactly, sharp; бутерброд — sandwich; вернуться — to return; примерно — approximately
+? [detail] What must the children bring on Friday?
++ Water and sandwiches, and no money. // «Взять с собой воду и бутерброды», and «денег не надо».
+~ Something to eat and drink. // True, but the message is more exact and adds what is not needed.
+- Water, sandwiches and money for the tickets. // The school has already paid for the tickets.
+x Their schoolbooks. // There will be no lessons that day.
+^ Детям нужно взять с собой воду и бутерброды | Денег не надо
+? [seq] By when should a child be at the school?
++ By half past eight, half an hour before the bus leaves. // «Собираемся у школы в половине девятого, автобус уходит ровно в девять».
+~ Before nine. // True, but the gathering time is stated.
+- By nine, when the class gathers. // Nine is when the bus leaves; the class gathers earlier.
+x By two o'clock. // That is when the class comes back.
+^ Собираемся у школы в половине девятого, автобус уходит ровно в девять
+? [main] What is the message mainly about?
++ Friday's class trip to a museum and how to get ready for it. // Every sentence serves that: the time, the place, what to bring, when they return.
+~ A trip to a museum. // True, but the message is practical instructions for parents.
+- A new timetable of lessons for the week. // Only Friday is affected, and by a trip, not a new timetable.
+x A request for money for museum tickets. // No money is needed.
+^ мы всем классом едем в музей
+
+@ В туристическом автобусе | объявление | On the tour bus
+Внимание, друзья! Мы приехали на главную площадь. У вас есть один час свободного времени. Здесь можно пообедать, купить сувениры или просто погулять. Автобус будет стоять за собором, а не там, где вы сейчас выходите. Мы уезжаем ровно в три часа и никого ждать не сможем: в четыре у нас поезд. Мой номер телефона есть в вашей программе.
+= Attention, friends! We have arrived at the main square. You have one hour of free time. Here you can have lunch, buy souvenirs or simply walk around. The bus will be parked behind the cathedral, not where you are getting off now. We leave at exactly three o'clock and will not be able to wait for anyone: we have a train at four. My phone number is in your programme.
+* площадь — square; свободный — free; сувенир — souvenir; собор — cathedral; программа — programme
+? [detail] Where should the tourists come back to?
++ Behind the cathedral, which is not where they got off. // «Автобус будет стоять за собором, а не там, где вы сейчас выходите».
+~ To the bus. // True, but the guide stresses that it will be in a different place.
+- To the spot on the main square where they got off. // The guide rules exactly that out.
+x To the railway station. // The train is later, and the group goes there together.
+^ Автобус будет стоять за собором, а не там, где вы сейчас выходите
+? [cause] Why can the bus not wait for latecomers?
++ The group has a train at four. // The reason comes after the colon.
+~ The group is short of time. // True, but the guide says why.
+- The free hour ends at four. // The bus leaves at three; four is the train.
+x The driver finishes work at three. // The driver's hours are not mentioned; the group itself is leaving for a train.
+^ никого ждать не сможем: в четыре у нас поезд
+? [infer] About what time is it when the guide is speaking?
++ About two o'clock. // One free hour, and the bus leaves at exactly three.
+~ Some time before three. // True, but the hour of free time lets you work it out.
+- About three o'clock. // Three is when the free hour ends.
+x About four o'clock. // At four the train leaves.
+^ У вас есть один час свободного времени | Мы уезжаем ровно в три часа
+
+@ В кафе | разговор | In a café
+— Добрый день! Что будете заказывать?
+— Мне, пожалуйста, борщ и котлету с рисом.
+— Борщ, к сожалению, уже закончился. Есть куриный суп и грибной.
+— Тогда грибной. А что у вас есть на десерт?
+— Яблочный пирог и мороженое.
+— Пирог, пожалуйста. И чёрный кофе без сахара. Кофе принесите сразу, если можно.
+= "Good afternoon! What will you have?"
+= "Borscht and a cutlet with rice for me, please."
+= "I'm afraid the borscht has already run out. There is chicken soup and mushroom soup."
+= "Mushroom, then. And what do you have for dessert?"
+= "Apple pie and ice cream."
+= "The pie, please. And a black coffee without sugar. Bring the coffee straight away, if you can."
+* заказывать — to order; котлета — cutlet, meat patty; закончиться — to run out; куриный — chicken; грибной — mushroom; пирог — pie; десерт — dessert
+? [detail] What will the customer have in the end?
++ Mushroom soup, a cutlet with rice, apple pie and black coffee. // Borscht is replaced by «грибной»; the cutlet, the pie and the coffee stay.
+~ Soup, a main course and a dessert. // True, but each dish is named.
+- Chicken soup, a cutlet with rice and ice cream. // Chicken soup and ice cream were offered, but each time the customer chose the other one.
+x Borscht and a cutlet with rice. // The borscht has run out.
+^ Тогда грибной | Пирог, пожалуйста | борщ и котлету с рисом
+? [cause] Why does the customer not get borscht?
++ It has already run out. // «Борщ, к сожалению, уже закончился».
+~ The café cannot serve it today. // True, but the waiter says why.
+- The customer decides that mushroom soup sounds better. // The customer asked for borscht first; the change is forced.
+x The café never serves borscht. // «Уже закончился» means there was some earlier.
+^ Борщ, к сожалению, уже закончился
+? [seq] What does the customer want brought first?
++ The coffee. // «Кофе принесите сразу, если можно».
+~ A drink. // True, but it is named.
+- The soup, as the first course. // That is the usual order, but the customer asks for the coffee straight away.
+x The pie. // The pie is dessert, and nothing is said about hurrying it.
+^ Кофе принесите сразу, если можно
+
+@ Автоответчик поликлиники | автоответчик | A clinic's answering machine
+Здравствуйте! Вы позвонили в городскую поликлинику номер два. К сожалению, сейчас регистратура закрыта. Мы работаем с понедельника по пятницу с восьми утра до семи вечера, а в субботу до двух часов дня. В воскресенье поликлиника не работает. Записаться к врачу можно также на нашем сайте в любое время. Если вам нужна срочная помощь, звоните по номеру сто три.
+= Hello! You have reached City Clinic Number Two. Unfortunately, the reception desk is closed at the moment. We are open Monday to Friday from eight in the morning until seven in the evening, and on Saturday until two in the afternoon. On Sunday the clinic is closed. You can also make an appointment with a doctor on our website at any time. If you need urgent help, call one-oh-three.
+* регистратура — reception desk; записаться — to make an appointment; сайт — website; срочный — urgent; помощь — help
+? [infer] A caller hears this at three on a Saturday afternoon. What is the quickest way to get an appointment?
++ Book it on the clinic's website. // The desk closed at two on Saturday, but the site works «в любое время».
+~ Use the internet. // True, but the message names the clinic's own site.
+- Call back at seven in the evening. // Seven is the weekday closing time; on Saturday the desk is shut after two, and all Sunday.
+x Call one-oh-three. // That number is only for urgent help.
+^ а в субботу до двух часов дня | Записаться к врачу можно также на нашем сайте в любое время
+? [detail] When is the reception desk open on weekdays?
++ From eight in the morning until seven in the evening. // «С понедельника по пятницу с восьми утра до семи вечера».
+~ For most of the day. // True, but the hours are stated.
+- From eight until two. // Two o'clock is the Saturday closing time.
+x Round the clock. // Only the website is available at any time.
+^ с понедельника по пятницу с восьми утра до семи вечера
+? [purpose] What is the number one-oh-three for?
++ For people who need urgent help. // «Если вам нужна срочная помощь».
+~ For medical help. // True, but the message limits it to urgent cases.
+- For making an appointment when the desk is closed. // Out of hours, appointments are made on the website.
+x For asking about the opening hours. // The hours are given in the message itself.
+^ Если вам нужна срочная помощь, звоните по номеру сто три
+
+@ Объявление в аэропорту | объявление | An airport announcement
+Внимание! Рейс триста пятнадцать в Сочи задерживается на один час из-за плохой погоды. Новое время вылета — пятнадцать сорок. Выход на посадку тот же, номер семь. Пассажиров этого рейса приглашаем в кафе на втором этаже: там вам бесплатно дадут чай или кофе. Не забудьте показать посадочный талон.
+= Attention! Flight three one five to Sochi is delayed by one hour because of bad weather. The new departure time is fifteen forty. The boarding gate is the same, number seven. Passengers on this flight are invited to the café on the second floor: there you will be given tea or coffee free of charge. Do not forget to show your boarding pass.
+* рейс — flight; задерживаться — to be delayed; вылет — departure (of a flight); выход на посадку — boarding gate; бесплатно — free of charge; посадочный талон — boarding pass
+? [detail] What stays the same for the flight to Sochi?
++ The boarding gate, number seven. // «Выход на посадку тот же, номер семь».
+~ The place where passengers board. // True, but the gate number is given.
+- The departure time. // The time has moved by an hour, to fifteen forty.
+x Nothing: both the gate and the time have changed. // The gate is explicitly the same.
+^ Выход на посадку тот же, номер семь
+? [num] When was the flight supposed to leave?
++ At twenty to three. // The new time is 15:40 and the delay is one hour.
+~ An hour earlier than it will now. // True, but the clock time can be worked out.
+- At twenty to four. // That is the new time.
+x At seven o'clock. // Seven is the gate number.
+^ задерживается на один час | Новое время вылета — пятнадцать сорок
+? [infer] How does a passenger get the free drink?
++ By showing a boarding pass in the café on the second floor. // The café is named, and «не забудьте показать посадочный талон».
+~ By going to the café upstairs. // True, but the pass has to be shown.
+- By asking at gate seven. // The gate is only where boarding takes place.
+x By paying and claiming the money back later. // The drinks are given «бесплатно».
+^ там вам бесплатно дадут чай или кофе | Не забудьте показать посадочный талон

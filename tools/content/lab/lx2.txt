@@ -1,0 +1,185 @@
+// Passages written to be heard, level 2: radio reports, interviews, a lecture, a working message.
+
+@ Снегопад в области | радионовости | Snowfall in the region
+Сильный снегопад, который начался в ночь на вторник, нарушил движение транспорта в нескольких районах области. По данным дорожной службы, на трассе между Ярцевом и областным центром в пробке стояло более двухсот машин. Спасатели развозили водителям горячий чай и топливо. К утру трассу удалось открыть, однако грузовикам проезд пока запрещён. В трёх посёлках из-за обрыва проводо'в нет электричества; его обещают вернуть в течение суток. Школы в этих посёлках сегодня закрыты, а в областном центре занятия идут как обычно. Синоптики предупреждают, что в четверг снегопад повторится, и советуют без необходимости не выезжать за город.
+= A heavy snowfall that began on the night before Tuesday has disrupted traffic in several districts of the region. According to the road service, more than two hundred vehicles stood in a jam on the highway between Yartsevo and the regional centre. Rescuers took hot tea and fuel round to the drivers. By morning the highway had been reopened, but lorries are still not allowed through. In three settlements there is no electricity because of broken power lines; it is promised back within twenty-four hours. Schools in those settlements are closed today, while in the regional centre lessons are going on as usual. Forecasters warn that the snowfall will be repeated on Thursday, and advise people not to leave town unless they have to.
+* снегопад — snowfall; нарушить — to disrupt; движение — traffic; трасса — highway; пробка — traffic jam; спасатель — rescuer; топливо — fuel; грузовик — lorry, truck; обрыв проводов — broken power lines; сутки — twenty-four hours; синоптик — weather forecaster; предупреждать — to warn; необходимость — necessity; посёлок — settlement; проезд — passage, way through
+? [main] What is the report mainly about?
++ The disruption a heavy snowfall has caused across the region, and what is being done about it. // Roads, power and schools are covered in turn, each with the state of things now.
+~ A heavy snowfall in the region. // True, but the report is about its consequences.
+- A serious road accident on the highway to the regional centre. // Vehicles stood in a jam; no accident is mentioned.
+x Preparations for a snowfall expected on Tuesday. // The snow has already fallen; the next is expected on Thursday.
+^ нарушил движение транспорта в нескольких районах области
+? [detail] What is the situation on the highway now?
++ It is open again, but not yet to lorries. // «Трассу удалось открыть, однако грузовикам проезд пока запрещён».
+~ Traffic is moving again. // True, but with a restriction.
+- It is open to lorries only, so that fuel can be brought in. // Lorries are exactly the ones still kept off it.
+x More than two hundred vehicles are still stuck there. // That was during the night.
+^ К утру трассу удалось открыть, однако грузовикам проезд пока запрещён
+? [detail] Where are schools closed today?
++ Only in the three settlements left without electricity. // «Школы в этих посёлках сегодня закрыты».
+~ In some of the places hit by the snow. // True, but the report says which.
+- Throughout the region, including the regional centre. // In the centre «занятия идут как обычно».
+x Nowhere: lessons are going on as usual everywhere. // That is true only of the regional centre.
+^ Школы в этих посёлках сегодня закрыты, а в областном центре занятия идут как обычно
+? [infer] Why do forecasters advise against leaving town?
++ More snow is expected on Thursday, so the roads may be blocked again. // «В четверг снегопад повторится».
+~ The weather is going to stay bad. // True, but they name the day and the danger is the one just described.
+- The highway will be closed for repairs on Thursday. // No repairs are mentioned.
+x The electricity in town will be off for twenty-four hours. // The outage is in three settlements, and that is how long its repair takes.
+^ в четверг снегопад повторится
+
+@ Библиотека без тишины | интервью | A library without silence
+— Елена Викторовна, говорят, что в эпоху интернета библиотеки никому не нужны. Вы согласны?
+— Нет. Читателей у нас за пять лет стало не меньше, а больше, только приходят они уже не всегда за книгами. Студентам нужно тихое место для работы, пенсионерам — компьютерные курсы, молодым родителям — детская комната.
+— То есть библиотека превращается в клуб?
+— Скорее в место, где можно бесплатно учиться. Книги никуда не де'лись, но теперь это только часть нашей работы.
+— А чего вам не хватает?
+— Не денег, как все думают, а людей. Молодые специалисты уходят, потому что зарплата маленькая. Из-за этого по вечерам мы вынуждены закрываться на час раньше.
+= "Elena Viktorovna, people say that in the age of the internet nobody needs libraries. Do you agree?"
+= "No. Over five years our readers have become not fewer but more numerous; only they no longer always come for books. Students need a quiet place to work, pensioners need computer courses, young parents need a children's room."
+= "So the library is turning into a club?"
+= "Rather into a place where you can study for free. The books have not gone anywhere, but now they are only part of our work."
+= "And what are you short of?"
+= "Not money, as everyone thinks, but people. Young specialists leave because the pay is low. Because of that we are forced to close an hour earlier in the evenings."
+* эпоха — age, era; согласен — in agreement; пенсионер — pensioner; превращаться — to turn into; скорее — rather; деться — to go, disappear; хватать — to be enough; специалист — specialist; зарплата — salary, pay; вынужден — forced; тихий — quiet
+? [main] What is the director's main point?
++ Libraries are still needed, because they have become places to work and learn, not only to borrow books. // More readers come, but «не всегда за книгами»; it is «место, где можно бесплатно учиться».
+~ People still come to libraries. // True, but she explains what they now come for.
+- Libraries survive because people have gone back to paper books. // She says visitors come «уже не всегда за книгами».
+x The internet has made libraries unnecessary. // That is the opinion she is asked about and rejects.
+^ место, где можно бесплатно учиться | приходят они уже не всегда за книгами
+? [detail] What has happened to the number of readers in five years?
++ It has grown. // «Не меньше, а больше».
+~ It has not fallen. // True, but she says more than that.
+- It has grown among students and fallen among pensioners. // Pensioners are named among those who come, for the computer courses.
+x It has fallen. // She says the opposite.
+^ Читателей у нас за пять лет стало не меньше, а больше
+? [cause] Why does the library close an hour earlier in the evenings?
++ It is short of staff: young specialists leave because the pay is low. // «Из-за этого» points back to the specialists who leave.
+~ It does not have enough staff. // True, but she also says why they leave.
+- It has no money to keep the building open in the evening. // She says what is lacking is «не денег… а людей».
+x Fewer and fewer readers come in the evening. // Readers have become more numerous, and no drop in the evening is mentioned.
+^ Молодые специалисты уходят, потому что зарплата маленькая | Из-за этого по вечерам мы вынуждены закрываться на час раньше
+? [vocab] What does she mean by «книги никуда не делись»?
++ The books are still there and still part of what the library does. // She adds at once: «теперь это только часть нашей работы».
+~ The library still has books. // True, but she is saying they have kept their place in its work.
+- The books have not been moved to another building. // The phrase is not about moving anything: nothing has disappeared.
+x Nobody borrows the books any more. // They remain part of the library's work.
+^ Книги никуда не делись, но теперь это только часть нашей работы
+
+@ Самокаты в городе | радиорепортаж | Scooters in the city
+С первого июня в нашем городе вводятся новые правила для электросамока'тов. Главное изменение — скорость: в парках и на тротуарах она не должна превышать пятнадцати километров в час, а возле школ и больниц — десяти. Ездить вдвоём на одном самокате теперь запрещено. Городские власти объясняют, что за прошлое лето число пострадавших пешеходов выросло вдвое. Компании, которые сдают самокаты в аренду, уже установили на них ограничители скорости. А вот владельцы собственных самокатов должны следить за скоростью сами, и именно их, по словам полиции, проверять труднее всего. Штраф за нарушение составит от одной до трёх тысяч рублей.
+= From the first of June new rules for electric scooters are being introduced in our city. The main change is speed: in parks and on pavements it must not exceed fifteen kilometres an hour, and near schools and hospitals ten. Riding two to a scooter is now forbidden. The city authorities explain that over last summer the number of pedestrians injured doubled. The companies that rent scooters out have already fitted speed limiters to them. Owners of their own scooters, however, have to watch their speed themselves, and it is they, according to the police, who are hardest of all to check. The fine for a breach will be from one to three thousand roubles.
+* электросамокат — electric scooter; самокат — scooter; вводятся — are being introduced; тротуар — pavement; превышать — to exceed; власти — authorities; пострадавший — injured; пешеход — pedestrian; вдвое — twofold; аренда — rent, hire; ограничитель — limiter; владелец — owner; собственный — own; штраф — fine; нарушение — breach; составить — to amount to; скорость — speed
+? [cause] Why are the rules being introduced?
++ Twice as many pedestrians were injured last summer. // «Число пострадавших пешеходов выросло вдвое».
+~ Scooters have become a danger to pedestrians. // True, but the authorities give a figure.
+- The number of scooters in the city doubled over the summer. // What doubled is the number of people injured.
+x The rental companies asked for them. // The companies only fitted limiters; the explanation comes from the authorities.
+^ за прошлое лето число пострадавших пешеходов выросло вдвое
+? [detail] What is the speed limit near a school?
++ Ten kilometres an hour. // «Возле школ и больниц — десяти».
+~ Lower than in the parks. // True, but the figure is given.
+- Fifteen kilometres an hour. // That is the limit in parks and on pavements.
+x There is none: scooters may not go there at all. // A limit is set there, so riding is allowed.
+^ а возле школ и больниц — десяти
+? [infer] Who, according to the police, will be the main difficulty?
++ People on their own scooters, whose speed nothing limits but themselves. // The rented ones have limiters; private owners «должны следить за скоростью сами».
+~ Private owners. // True, but the reason is that nothing holds their speed down.
+- The rental companies, which have not yet fitted limiters. // They have already fitted them.
+x Pedestrians in the parks. // They are the ones the rules protect.
+^ именно их, по словам полиции, проверять труднее всего | владельцы собственных самокатов должны следить за скоростью сами
+? [num] What does breaking the rules cost?
++ Between one and three thousand roubles. // «От одной до трёх тысяч рублей».
+~ At least a thousand roubles. // True, but the upper limit is given as well.
+- Up to fifteen thousand roubles. // Fifteen is a speed limit, not a sum.
+x Nothing so far: there is no fine yet. // The fine is announced together with the rules.
+^ Штраф за нарушение составит от одной до трёх тысяч рублей
+
+@ Зачем человеку сон | лекция | Why people need sleep
+Сегодня мы поговорим о сне. Долгое время учёные считали, что во сне мозг просто отдыхает. Теперь известно, что это не так: ночью он работает почти так же активно, как днём, только занят другим. Он сортирует то, что мы узнали за день, и решает, что сохранить, а что забыть. Именно поэтому студент, который учил всю ночь перед экзаменом, на следующий день помнит хуже, чем тот, кто выспался. Есть и вторая причина беречь сон. Опыты показывают, что человек, который спит меньше шести часов, ошибается так же часто, как слегка пьяный, но сам этого не замечает. И последнее: выспаться в выходные за всю неделю, к сожалению, нельзя.
+= Today we are going to talk about sleep. For a long time scientists believed that during sleep the brain simply rests. It is now known that this is not so: at night it works almost as actively as in the day, only it is busy with something else. It sorts what we have learned during the day and decides what to keep and what to forget. That is exactly why a student who studied all night before an exam remembers worse the next day than one who had a good night's sleep. There is a second reason to take care of one's sleep. Experiments show that a person who sleeps less than six hours makes mistakes as often as someone slightly drunk, but does not notice it himself. And one last thing: unfortunately, you cannot catch up at the weekend on a whole week's sleep.
+* сон — sleep; мозг — brain; сортировать — to sort; сохранить — to keep; выспаться — to get enough sleep; беречь — to take care of; опыт — experiment; ошибаться — to make mistakes; слегка — slightly; пьяный — drunk; замечать — to notice; учёный — scientist; активно — actively
+? [main] What is the lecturer's main message?
++ Sleep is active work by the brain, and going without it damages memory and attention. // The brain sorts the day's learning at night; too little sleep means worse recall and unnoticed mistakes.
+~ Sleep matters. // True, but the lecture says what sleep does and what its lack costs.
+- The brain works harder at night than it does in the day. // «Почти так же активно»: almost as actively, not more.
+x During sleep the brain simply rests. // That is the old view the lecturer calls wrong.
+^ ночью он работает почти так же активно, как днём, только занят другим
+? [cause] Why does a student who studied all night remember worse?
++ The brain had no sleep in which to sort and store what was learned. // Sorting and deciding «что сохранить» happens at night; «именно поэтому».
+~ The student did not sleep. // True, but the lecture explains what sleep would have done.
+- The student tried to learn too much at once. // The amount is not the problem; the missing sleep is.
+x The student slept too long before the exam. // The student did not sleep at all.
+^ Он сортирует то, что мы узнали за день, и решает, что сохранить, а что забыть | помнит хуже, чем тот, кто выспался
+? [infer] What is the danger in sleeping less than six hours?
++ You make as many mistakes as someone slightly drunk and do not realise it. // «Но сам этого не замечает».
+~ You make more mistakes. // True, but the worst of it is not noticing.
+- You feel drunk all the next day. // The comparison is about the number of mistakes; the person notices nothing.
+x You remember the day's learning better. // Short sleep is presented as harmful, not helpful.
+^ ошибается так же часто, как слегка пьяный, но сам этого не замечает
+? [detail] What does the lecturer say about weekends?
++ Sleep lost during the week cannot be made up then. // «Выспаться в выходные за всю неделю… нельзя».
+~ A long sleep at the weekend is no solution. // True, but the statement is flat: it cannot be done.
+- Sleeping long at the weekend is harmful. // The lecturer says it does not make up the loss, not that it does harm.
+x One long sleep at the weekend makes up for the week. // That is exactly what is denied.
+^ выспаться в выходные за всю неделю, к сожалению, нельзя
+
+@ Сообщение от коллеги | голосовое сообщение | A message from a colleague
+Игорь, привет, это Наталья. Слушай внимательно, планы меняются. Встречу с заказчиком перенесли с четверга на среду, потому что в четверг их директор улетает в Новосибирск. Значит, выезжать нам надо не в среду утром, а во вторник вечером. Билеты на поезд я уже поменяла, а вот гостиницу на лишнюю ночь должен заказать ты: у меня нет доступа к корпоративной карте. И ещё. Презентацию нужно сократить: нам дают не час, а сорок минут. Убери, пожалуйста, раздел про историю компании, а цифры за прошлый год оставь — о них точно спросят. Перезвони, когда всё сделаешь.
+= Igor, hi, it's Natalya. Listen carefully: the plans are changing. The meeting with the client has been moved from Thursday to Wednesday, because on Thursday their director is flying to Novosibirsk. That means we have to leave not on Wednesday morning but on Tuesday evening. I have already changed the train tickets, but the hotel for the extra night has to be booked by you: I have no access to the corporate card. One more thing. The presentation needs to be shortened: we are being given not an hour but forty minutes. Please take out the section on the company's history, but leave the figures for last year: they are sure to ask about them. Call me back when you have done everything.
+* заказчик — client; перенести — to move, reschedule; лишний — extra; доступ — access; корпоративный — corporate; презентация — presentation; сократить — to shorten; раздел — section; убрать — to remove; цифра — figure; перезвонить — to call back
+? [detail] What does Igor have to do himself?
++ Book the hotel for the extra night and shorten the presentation. // The hotel «должен заказать ты», and the cut to the presentation is asked of him too.
+~ Deal with part of the new arrangements. // True, but two tasks are named.
+- Change the train tickets and book the hotel. // Natalya has already changed the tickets.
+x Ring the client and move the meeting. // The meeting has already been moved.
+^ гостиницу на лишнюю ночь должен заказать ты | Убери, пожалуйста, раздел про историю компании
+? [cause] Why was the meeting moved to Wednesday?
++ The client's director flies to Novosibirsk on Thursday. // The reason follows «потому что».
+~ Thursday no longer suits the client. // True, but the reason is given.
+- Natalya and Igor cannot leave on Wednesday morning. // Their departure changes because of the meeting, not the other way round.
+x The presentation is not ready. // The presentation only has to be shortened.
+^ потому что в четверг их директор улетает в Новосибирск
+? [infer] Why should last year's figures stay in the presentation?
++ The client is certain to ask about them. // «О них точно спросят».
+~ They are important. // True, but she says why.
+- They take less time than the section on history. // Time is why something must go; it is not given as the reason the figures stay.
+x The client's director asked to hear the company's history. // The history section is the one being cut.
+^ цифры за прошлый год оставь — о них точно спросят
+? [seq] When do they leave now?
++ On Tuesday evening. // «Не в среду утром, а во вторник вечером».
+~ Earlier than planned. // True, but she says when.
+- On Wednesday morning. // That was the old plan.
+x On Thursday. // Thursday was the old day of the meeting.
+^ выезжать нам надо не в среду утром, а во вторник вечером
+
+@ Эксперимент во дворе | радиорепортаж | An experiment in the courtyard
+В одном из дворов на улице Чехова уже полгода идёт эксперимент: жильцы трёх домов сортируют мусор. Вместо обычных баков здесь стоят четыре разных — для бумаги, стекла, пластика и всего остального. Сначала, признаётся управляющая Ольга Белова, получалось плохо: люди бросали всё подряд в ближайший бак. Помогли не штрафы, которых никто и не вводил, а дети. В соседней школе провели урок о переработке отходов, и школьники стали поправлять родителей. Сейчас правильно сортируют около семидесяти процентов жильцов. Город обещает распространить этот опыт на весь район, если за год доля вырастет до восьмидесяти. Правда, некоторые жители недовольны: машина за стеклом приезжает слишком рано и будит весь двор.
+= In one of the courtyards on Chekhov Street an experiment has been running for half a year: the residents of three buildings sort their rubbish. Instead of the usual bins there are four different ones here, for paper, glass, plastic and everything else. At first, admits the manager Olga Belova, it went badly: people threw everything, without sorting, into the nearest bin. What helped was not fines, which nobody introduced anyway, but children. A lesson on recycling waste was held at the neighbouring school, and the pupils began correcting their parents. Now about seventy per cent of the residents sort correctly. The city promises to extend this experience to the whole district if within a year the share grows to eighty. True, some residents are unhappy: the lorry for the glass comes too early and wakes the whole courtyard.
+* эксперимент — experiment; жилец — resident; мусор — rubbish; бак — bin; стекло — glass; признаваться — to admit; подряд — one after another, without choosing; штраф — fine; переработка — recycling; отходы — waste; поправлять — to correct; доля — share; распространить — to extend; недоволен — unhappy; будить — to wake; сортировать — to sort; управляющая — manager; пластик — plastic
+? [cause] What made the residents start sorting properly?
++ Their children, after a lesson at school, began correcting them. // «Помогли… дети»: «школьники стали поправлять родителей».
+~ The neighbouring school helped. // True, but the change came through the children at home.
+- A lesson on recycling that was held for the residents. // The lesson was for the pupils, at their school.
+x Fines for using the wrong bin. // Fines «никто и не вводил».
+^ школьники стали поправлять родителей | Помогли не штрафы, которых никто и не вводил, а дети
+? [detail] What has to happen for the experiment to spread to the whole district?
++ Within a year, the share of residents sorting correctly must reach eighty per cent. // «Если за год доля вырастет до восьмидесяти».
+~ The results have to get better. // True, but the target and the time allowed are given.
+- Seventy per cent of the residents must sort correctly. // That is the figure now; the condition is eighty.
+x The residents must stop complaining about the lorry. // The complaint is reported, not made a condition.
+^ если за год доля вырастет до восьмидесяти
+? [tone] How does the report present the experiment?
++ As a success so far, though not without problems. // Seventy per cent sort correctly, but the bad start and the complaints are reported too.
+~ As a success. // True, but the report gives the difficulties as well.
+- As a model the whole city has already taken up. // The city only promises to extend it, and on a condition.
+x As a failure that only annoys the residents. // Most residents now sort correctly.
+^ Сейчас правильно сортируют около семидесяти процентов жильцов | некоторые жители недовольны
+? [detail] What are some residents unhappy about?
++ The lorry for the glass comes too early and wakes everyone. // «Приезжает слишком рано и будит весь двор».
+~ Noise in the courtyard. // True, but its source and the hour are named.
+- Having to sort glass separately. // The complaint is about the lorry, not the sorting.
+x The fines. // None were introduced.
+^ машина за стеклом приезжает слишком рано и будит весь двор
