@@ -3,7 +3,7 @@
 @ Записка для няни | записка | A note for the babysitter
 Оля, здравствуйте! Спасибо, что согласились прийти.
 Маша обедает в час: суп и рыба в холодильнике. Сладкое можно только после обеда и не больше одной конфеты. После еды она спит до трёх. Если не захочет спать, пусть просто полежит с книжкой.
-Гулять идите во двор, а не в парк: там сейчас ремонт. В пять придёт бабушка и заберёт Машу. Мой телефон на столе, но с двух до трёх я на совещании и ответить не смогу.
+Гулять идите во двор, а не в парк: там сейчас ремонт. В пять придёт бабушка и заберёт Машу. Мой номер телефона — на столе, но с двух до трёх я на совещании и ответить не смогу.
 = Olya, hello! Thank you for agreeing to come.
 = Masha has lunch at one: the soup and fish are in the fridge. Sweets are allowed only after lunch, and no more than one. After eating she sleeps until three. If she does not want to sleep, let her simply lie down with a book.
 = For a walk, go to the courtyard and not to the park: there are repair works there at the moment. At five Grandma will come and collect Masha. My phone number is on the table, but from two to three I am in a meeting and will not be able to answer.
@@ -12,40 +12,40 @@
 + One sweet at most, and only after lunch. // «Только после обеда и не больше одной конфеты».
 ~ Only a little. // True, but when and how many is said.
 - None at all today. // One is allowed after lunch.
-x As many as she likes once she has slept. // The limit is one, after lunch.
+x As many as she likes, once she has had her sleep. // The limit is one, after lunch.
 ^ Сладкое можно только после обеда и не больше одной конфеты
 ? [cause] Why should they not walk in the park?
 + Repair works are going on there. // «Там сейчас ремонт».
 ~ The park is not a good place just now. // True, but the note says why.
 - The park is too far for Masha to walk. // Distance is not mentioned; the reason is the works.
-x Grandma will be waiting in the courtyard. // Grandma comes to the flat at five to collect Masha.
+x The courtyard is being repaired. // The works are in the park; the courtyard is where they are told to go.
 ^ Гулять идите во двор, а не в парк: там сейчас ремонт
 ? [infer] When is there no point in ringing Masha's mother?
 + Between two and three, when she is in a meeting. // «Ответить не смогу».
 ~ For part of the afternoon. // True, but the hour is given.
 - After five, once Grandma has come. // Nothing says she cannot answer then.
-x At any time, because she left no number. // The number is on the table.
+x At any time at all, because she has left no telephone number. // The number is on the table.
 ^ с двух до трёх я на совещании и ответить не смогу
-? [seq] How does Masha's day go, in order?
+? [seq] How does Masha's day go, and at what times?
 + Lunch at one, sleep or a quiet rest until three, and Grandma at five. // Each time is given in the note.
 ~ Lunch, then a rest, then Grandma. // True, but the hours are stated.
 - A walk, lunch at three and sleep until five. // Three is when her rest ends, and five is when Grandma comes.
-x Lunch at one, and straight after it to Grandma's. // Grandma comes only at five.
+x Lunch at one, and straight after it Grandma takes her home for the rest of the day. // Grandma comes only at five.
 ^ Маша обедает в час | После еды она спит до трёх | В пять придёт бабушка и заберёт Машу
 
 @ Репетитор по математике | объявление | A maths tutor
 Студентка пятого курса университета даёт уроки математики школьникам 5–9 классов. Помогу с домашними заданиями и подготовлю к контрольной.
-Занятия у меня дома или онлайн. Один урок идёт час и стоит 800 рублей, онлайн — 600. Если заплатить сразу за месяц, каждый пятый урок бесплатный. К ученикам домой не езжу. Свободное время есть в будни после четырёх и в субботу до обеда. Пишите: Дарья.
+Занятия у меня дома или онлайн. Один урок идёт час и стоит 800 рублей, онлайн — 600. Если заплатить сразу за месяц, каждый пятый урок бесплатный. К ученикам домой не езжу. Свободное время есть в будни после четырёх и в субботу до обеда. Пишите. Дарья
 = A fifth-year university student gives maths lessons to schoolchildren in years 5 to 9. I will help with homework and prepare a pupil for a test.
-= Lessons are at my home or online. One lesson lasts an hour and costs 800 roubles; online, 600. If you pay for a month at once, every fifth lesson is free. I do not travel to pupils' homes. I have free time on weekdays after four and on Saturday before lunch. Write to me: Darya.
+= Lessons are at my home or online. One lesson lasts an hour and costs 800 roubles; online, 600. If you pay for a month at once, every fifth lesson is free. I do not travel to pupils' homes. I have free time on weekdays after four and on Saturday before lunch. Write to me. Darya
 * репетитор — tutor; курс — year (of university); домашнее задание — homework; контрольная — test; занятие — lesson; будни — weekdays; онлайн — online
 ? [detail] Where can a lesson take place?
 + At the tutor's home or online, but not at the pupil's home. // «У меня дома или онлайн»; «к ученикам домой не езжу».
 ~ At the tutor's home. // True, but there is a second way.
-- At the pupil's home, for 800 roubles. // «К ученикам домой не езжу».
+- At the pupil's own home, for 800 roubles, or online for 600. // «К ученикам домой не езжу».
 x Online only. // Lessons at her home are offered too.
 ^ Занятия у меня дома или онлайн | К ученикам домой не езжу
-? [num] How can a family pay less?
+? [detail] How can a family pay less?
 + By choosing online lessons, or by paying for a month at once, which makes every fifth lesson free. // Both ways are in the advert.
 ~ By choosing online lessons. // True, but there is a second saving.
 - By taking the lessons on Saturday. // Saturday is only a time when she is free.
@@ -53,17 +53,17 @@ x In no way: a lesson always costs 800 roubles. // Online it costs 600.
 ^ онлайн — 600 | Если заплатить сразу за месяц, каждый пятый урок бесплатный
 ? [infer] Which pupil can Darya not take?
 + One who is free only on weekday mornings. // She is free on weekdays after four and on Saturday before lunch.
-~ One whose free hours do not match hers. // True, but her hours are stated.
+~ One whose free hours do not match her own. // True, but her hours are stated.
 - One who is in year 9. // Years 5 to 9 are exactly whom she teaches.
 x One who wants lessons online. // Online lessons are offered.
 ^ Свободное время есть в будни после четырёх и в субботу до обеда
 
 @ Парковка у торгового центра | объявление | The car park at the shopping centre
-Уважаемые водители! Первые два часа парковка бесплатная. Каждый следующий час стоит 100 рублей. Покупателям супермаркета — три часа бесплатно: покажите чек на выезде.
+Уважаемые водители! Первые два часа парковка бесплатная. Каждый следующий час стоит 100 рублей. Покупателям супермаркета — три часа бесплатно: отскани'руйте чек в автомате.
 Оплатить парковку нужно в автомате у входа до того, как вы сядете в машину. На выезде оплаты нет. Ночью, с 23:00 до 7:00, парковка закрыта, и выехать нельзя. За потерянный талон — штраф 500 рублей.
-= Dear drivers! The first two hours of parking are free. Each further hour costs 100 roubles. For customers of the supermarket, three hours are free: show your receipt at the exit.
+= Dear drivers! The first two hours of parking are free. Each further hour costs 100 roubles. For customers of the supermarket, three hours are free: scan your receipt at the machine.
 = Parking must be paid for at the machine by the entrance before you get into your car. There is no payment at the exit. At night, from 23:00 to 7:00, the car park is closed and it is impossible to drive out. For a lost ticket there is a fine of 500 roubles.
-* водитель — driver; парковка — car park, parking; покупатель — customer; чек — receipt; выезд — exit (for cars); оплатить — to pay for; автомат — machine; талон — ticket; штраф — fine; выехать — to drive out; оплата — payment
+* водитель — driver; парковка — car park, parking; покупатель — customer; чек — receipt; выезд — exit (for cars); оплатить — to pay for; автомат — machine; талон — ticket; штраф — fine; выехать — to drive out; оплата — payment; отсканируйте — scan
 ? [num] A driver who bought nothing parks for four hours. What does he pay?
 + 200 roubles. // Two hours are free, then two hours at 100 roubles each.
 ~ Something for the last two hours. // True, but the sum can be worked out.
@@ -73,13 +73,13 @@ x Nothing. // Only the first two hours are free.
 ? [detail] Where and when is the parking paid for?
 + At the machine by the entrance, before getting into the car. // «В автомате у входа до того, как вы сядете в машину».
 ~ Before driving away. // True, but the place is named.
-- At the exit, when the receipt is shown. // «На выезде оплаты нет»; the receipt there only proves the free third hour.
+- At the exit, on the way out. // «На выезде оплаты нет».
 x At the supermarket checkout. // The supermarket gives a receipt, not a parking payment.
 ^ Оплатить парковку нужно в автомате у входа до того, как вы сядете в машину | На выезде оплаты нет
 ? [infer] Why is it unwise to leave a car there late in the evening?
 + After 23:00 it cannot be driven out until 7:00. // «Парковка закрыта, и выехать нельзя».
 ~ The car park closes for the night. // True, but the consequence is that the car is shut in.
-- Parking at night costs 500 roubles. // Five hundred roubles is the fine for a lost ticket.
+- Parking there at night costs five hundred roubles more. // Five hundred roubles is the fine for a lost ticket.
 x The car park is free only at night. // At night it is closed.
 ^ Ночью, с 23:00 до 7:00, парковка закрыта, и выехать нельзя
 
@@ -109,24 +109,24 @@ x Leave it at home and bring only its passport. // The animal itself must come.
 ^ кошки — в переноске | не кормите животное за два часа до прививки | С собой возьмите паспорт животного
 
 @ Чат нашего дома | переписка | Our building's chat
-Ирина, 12-я квартира: Соседи, лифт опять не работает! Кто-нибудь звонил в управляющую компанию?
+Ирина, 35-я квартира: Соседи, лифт опять не работает! Кто-нибудь звонил в управляющую компанию?
 Павел, 30-я квартира: Я звонил утром. Мастер придёт сегодня после двух. Сказали, что нужна новая деталь, а её привезут только в четверг.
-Ирина, 12-я квартира: То есть до четверга ходим пешком?
+Ирина, 35-я квартира: То есть до четверга ходим пешком?
 Павел, 30-я квартира: Нет, второй лифт, грузовой, включат уже сегодня вечером. Но он останавливается только на чётных этажах.
-Ирина, 12-я квартира: Мне на девятый. Ну что ж, один этаж пройду пешком.
-= Irina, flat 12: Neighbours, the lift is not working again! Has anyone rung the management company?
+Ирина, 35-я квартира: Мне на девятый. Ну что ж, один этаж пройду пешком.
+= Irina, flat 35: Neighbours, the lift is not working again! Has anyone rung the management company?
 = Pavel, flat 30: I rang this morning. The repairman will come today after two. They said a new part is needed, and it will be delivered only on Thursday.
-= Irina, flat 12: So until Thursday we walk?
+= Irina, flat 35: So until Thursday we walk?
 = Pavel, flat 30: No, the second lift, the goods lift, will be switched on this evening. But it stops only on the even-numbered floors.
-= Irina, flat 12: I am on the ninth. Well then, I will walk one floor.
+= Irina, flat 35: I need the ninth. Well then, I will walk one floor.
 * лифт — lift; управляющая компания — management company; мастер — repairman; деталь — part; грузовой — goods (lift); включить — to switch on; чётный — even-numbered; этаж — floor; пешком — on foot
 ? [seq] When will the broken lift work again?
 + Not before Thursday, when the new part arrives. // «Её привезут только в четверг».
-~ In a few days. // True, but the day is given.
-- Today after two, when the repairman comes. // He comes today, but the part he needs arrives only on Thursday.
+~ Not today. // True, but the day is given.
+- Today after two, as soon as the repairman has come. // He comes today, but the part he needs arrives only on Thursday.
 x It is already working. // «Лифт опять не работает».
 ^ нужна новая деталь, а её привезут только в четверг
-? [detail] What will the neighbours be able to use from this evening?
+? [detail] What will the neighbours be able to use from this evening, and what is the catch?
 + The goods lift, which stops only on even-numbered floors. // «Включат уже сегодня вечером»; «только на чётных этажах».
 ~ The second lift. // True, but with a limitation.
 - The goods lift, which stops on every floor. // It stops on even-numbered floors only.
@@ -145,7 +145,7 @@ x She would rather walk than use a lift. // She complains about having to walk.
 = From 1 November bus 105, "Station to Klyuchi village", goes over to its winter timetable. On weekdays the bus leaves the station at 7:15, 12:40 and 18:00. At weekends there is no midday run.
 = The last bus from Klyuchi to town leaves at 19:10, not at 20:30 as in summer. A ticket costs 90 roubles; for schoolchildren and pensioners, 45. Tickets are sold by the driver; payment is in cash only.
 * расписание — timetable; будни — weekdays; отправляться — to depart; рейс — run, service; пенсионер — pensioner; водитель — driver; оплата — payment; наличные — cash; дневной — midday, daytime
-? [detail] How many buses leave the station on a Sunday?
+? [num] How many buses leave the station on a Sunday?
 + Two: at 7:15 and at 18:00. // The midday run does not operate at weekends.
 ~ Fewer than on a weekday. // True, but the number can be worked out.
 - Three, as on any other day. // «В выходные дневного рейса нет».
@@ -179,7 +179,7 @@ x Nowhere: parcels are no longer given out here. // They are given out at window
 ? [detail] What is needed to collect one's own parcel?
 + A passport and the code from the message on one's telephone. // «Нужен паспорт и код из сообщения».
 ~ A document. // True, but a code is needed too.
-- A passport and a letter of authority. // The letter is needed only when collecting for someone else.
+- A passport and a letter of authority signed by the person who sent it. // The letter is needed only when collecting for someone else.
 x Stamps. // Stamps are simply sold at window 1.
 ^ нужен паспорт и код из сообщения, которое пришло на ваш телефон
 ? [infer] What has happened to a parcel that nobody has come for in three weeks?
@@ -198,7 +198,7 @@ x It has been given to a neighbour. // Without a letter of authority nobody else
 ? [detail] Which water may guests drink?
 + Only the water from the big bottles in the kitchen. // «Питьевая вода — в больших бутылках на кухне».
 ~ Not the tap water. // True, but the note also says which water to drink.
-- Tap water, once it has been boiled. // Boiling is not mentioned; tap water is for washing only.
+- Water from the tap, once it has been boiled for tea. // Boiling is not mentioned; tap water is for washing only.
 x Any water in the house. // «Вода из крана только для мытья».
 ^ Питьевая вода — в больших бутылках на кухне | Вода из крана только для мытья
 ? [cause] Why should guests take their rubbish away with them?
@@ -210,13 +210,13 @@ x The rubbish lorry never comes there. // It comes once a month.
 ? [detail] How should guests keep warm?
 + With the electric heaters, not the stove. // «Печку… не топите: в доме есть электрические обогреватели».
 ~ With what the house provides. // True, but one way is asked for and one ruled out.
-- By lighting the stove in the evenings. // Guests are asked not to light it.
+- By lighting the stove in the evenings, when it gets cold. // Guests are asked not to light it.
 x In no way: the house has no heating. // There are electric heaters.
 ^ Печку, пожалуйста, не топите: в доме есть электрические обогреватели
 ? [purpose] Why does the note mention the neighbours' dog?
 + So that the guests are not frightened by its barking. // «Громко лает, но не кусается».
 ~ To tell the guests about the dog next door. // True, but the point is to reassure them.
-- To warn the guests to keep away from it. // It does not bite; the note reassures rather than warns.
+- To warn the guests to keep well away from it and from the fence. // It does not bite; the note reassures rather than warns.
 x To ask the guests to feed it. // Nothing is asked of them.
 ^ он громко лает, но не кусается
 
@@ -229,10 +229,10 @@ x To ask the guests to feed it. // Nothing is asked of them.
 ? [detail] How is food paid for now?
 + With the school card, which parents top up on the school's website. // «Еда оплачивается школьной картой».
 ~ Without cash. // True, but the notice says how instead.
-- In cash or with the school card, as the family prefers. // «Платить наличными больше нельзя».
+- In cash or with the school card, whichever the family finds easier. // «Платить наличными больше нельзя».
 x It is not: meals are now free for everyone. // Meals are paid for with the card.
 ^ еда оплачивается школьной картой | Платить наличными больше нельзя
-? [infer] What happens to a child whose card is empty?
+? [detail] What happens to a child whose card is empty?
 + The child is given a meal all the same, and the parents are told. // «Всё равно накормят, а родителям придёт сообщение».
 ~ The child does not go hungry. // True, but the parents hear about it too.
 - The child must bring food from home that day. // Bringing food is allowed, not required.
@@ -246,17 +246,17 @@ x At 12:30. // That is when lunch begins.
 ^ Завтрак для младших классов — после первого урока, для старших — после второго
 
 @ Сообщение из автосервиса | сообщение | A message from the garage
-Здравствуйте, Виктор! Ваша машина готова. Мы поменяли масло и два передних колеса, как вы просили. Задние колёса менять пока не нужно, они в хорошем состоянии.
-Мастер заметил, что левая фара светит слабо. Лампа стоит 400 рублей, поменять её можно за пять минут, когда вы приедете. Общая сумма без лампы — 9200 рублей. Забрать машину можно сегодня до восьми или завтра с девяти. В воскресенье мы закрыты.
-= Hello, Viktor! Your car is ready. We have changed the oil and the two front wheels, as you asked. The rear wheels do not need changing for now; they are in good condition.
+Здравствуйте, Виктор! Ваша машина готова. Мы поменяли масло и две передние шины, как вы просили. Задние шины менять пока не нужно, они в хорошем состоянии.
+Мастер заметил, что левая фара светит слабо. Лампа стоит 400 рублей, поменять её можно за пять минут, когда вы приедете. Общая сумма без лампы — 9200 рублей. Забрать машину можно сегодня до восьми или завтра с девяти. В воскресенье мы не работаем.
+= Hello, Viktor! Your car is ready. We have changed the oil and the two front tyres, as you asked. The rear tyres do not need changing for now; they are in good condition.
 = The mechanic noticed that the left headlamp shines weakly. A bulb costs 400 roubles, and it can be changed in five minutes when you come. The total without the bulb is 9,200 roubles. You can collect the car today until eight or tomorrow from nine. On Sunday we are closed.
-* автосервис — garage, car repair shop; масло — oil; передний — front; задний — rear; колесо — wheel; состояние — condition; мастер — mechanic; заметить — to notice; фара — headlamp; лампа — bulb; сумма — total, sum; забрать — to collect
+* автосервис — garage, car repair shop; масло — oil; передний — front; задний — rear; шина — tyre; состояние — condition; мастер — mechanic; заметить — to notice; фара — headlamp; лампа — bulb; сумма — total, sum; забрать — to collect
 ? [detail] What work has been done on the car?
-+ The oil and the two front wheels have been changed. // «Мы поменяли масло и два передних колеса».
++ The oil and the two front tyres have been changed. // «Мы поменяли масло и две передние шины».
 ~ What Viktor asked for. // True, but the message says what that was.
-- The oil, all four wheels and a bulb have been changed. // The rear wheels did not need it, and the bulb has not been changed yet.
+- The oil, all four tyres and a bulb have been changed. // The rear tyres did not need it, and the bulb has not been changed yet.
 x None yet: the car is not ready. // «Ваша машина готова».
-^ Мы поменяли масло и два передних колеса, как вы просили
+^ Мы поменяли масло и две передние шины, как вы просили
 ? [num] What will Viktor pay if he agrees to the new bulb?
 + 9,600 roubles. // 9,200 and 400.
 ~ A little more than 9,200 roubles. // True, but the sum can be worked out.
@@ -266,6 +266,6 @@ x 400 roubles. // That is the bulb alone.
 ? [detail] When can he collect the car?
 + Today before eight, or tomorrow from nine. // «Сегодня до восьми или завтра с девяти».
 ~ Today or tomorrow. // True, but the hours are given.
-- On Sunday from nine. // On Sunday the garage is closed.
+- On Sunday from nine, when the garage is quiet. // On Sunday the garage is closed.
 x Not before next week. // It is ready today.
 ^ Забрать машину можно сегодня до восьми или завтра с девяти

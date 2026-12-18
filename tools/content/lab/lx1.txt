@@ -8,18 +8,18 @@
 + Both the time and the place: half past seven, in the café. // «В половине восьмого» and «не у кинотеатра, а прямо в кафе» are two changes.
 ~ The time: she can only come later. // True, but she moves the meeting place as well.
 - The time: they will meet at seven by the cinema. // Seven is when her work ends, and the cinema is the place she cancels.
-x Nothing: she only warns that she may be a little late. // She cancels six o'clock outright.
+x Nothing: she only warns that she may be a few minutes late. // She cancels six o'clock outright.
 ^ Давай встретимся в половине восьмого, только не у кинотеатра, а прямо в кафе напротив
 ? [cause] Why can Olya not come at six?
 + She has been asked to stay at work until seven. // She gives this reason right after the colon.
 ~ She is busy at work. // True, but the message says exactly what happened.
 - She has to go and buy the tickets first. // She already has the tickets.
-x She is already waiting for Katya in the café. // The café is where they will meet later.
+x She is already sitting in the café and waiting for Katya. // The café is where they will meet later.
 ^ меня попросили остаться на работе до семи
 ? [infer] What should Katya do if Olya is not there at half past seven?
-+ Sit down in the café and order Olya a green tea. // «Если опоздаю, закажи мне зелёный чай» assumes Katya is already at a table.
++ Sit down in the café and order Olya a green tea. // «Если опоздаю, закажи мне, пожалуйста, зелёный чай» assumes Katya is already at a table.
 ~ Wait for her. // True, but Olya also asks for something specific.
-- Go to the ticket office and collect the tickets. // Olya says there is no need to go to the ticket office.
+- Go to the ticket office and collect the tickets for both of them. // Olya says there is no need to go to the ticket office.
 x Go into the cinema without her. // The tickets are with Olya.
 ^ Если опоздаю, закажи мне, пожалуйста, зелёный чай
 
@@ -53,7 +53,7 @@ x Leave their things in the dining car. // The dining car is only located for th
 ? [detail] What is cheaper today?
 + Dairy products, except baby food. // The discount covers «все молочные продукты» but «не действует на детское питание».
 ~ Dairy products. // True, but one exception is named.
-- Dairy products and fresh bread. // The bread is only located for shoppers; no discount on it is mentioned.
+- Dairy products and the fresh bread by the checkouts. // The bread is only located for shoppers; no discount on it is mentioned.
 x Everything in the shop. // Only one group of goods is named.
 ^ все молочные продукты продаются со скидкой двадцать процентов | Скидка не действует на детское питание
 ? [seq] Until when can a shopper use the discount?
@@ -91,9 +91,9 @@ x Eight hundred roubles. // Eight is the number of the building.
 ^ Поездка стоит девятьсот рублей, платить можно только наличными
 
 @ Погода на завтра | прогноз погоды | Tomorrow's weather
-А теперь о погоде на завтра. Утром в городе будет холодно, около нуля, и туман. Днём выйдет солнце и станет теплее, до десяти градусов. Дождя не будет до самого вечера, но вечером он возможен. Ветер слабый. Водителям советуем утром ехать осторожно: на дорогах будет скользко.
+А теперь о погоде на завтра. Утром в городе будет холодно, около нуля, и туманно. Днём выйдет солнце и станет теплее, до десяти градусов. Дождя не будет до самого вечера, но вечером он возможен. Ветер слабый. Водителям советуем утром ехать осторожно: на дорогах будет скользко.
 = And now for tomorrow's weather. In the morning it will be cold in the city, around zero, and foggy. In the afternoon the sun will come out and it will get warmer, up to ten degrees. There will be no rain right up until the evening, but in the evening it is possible. The wind is light. We advise drivers to drive carefully in the morning: the roads will be slippery.
-* туман — fog; градус — degree; возможный — possible; слабый — weak, light; водитель — driver; советовать — to advise; осторожно — carefully; скользко — slippery
+* туманно — foggy; градус — degree; возможный — possible; слабый — weak, light; водитель — driver; советовать — to advise; осторожно — carefully; скользко — slippery
 ? [detail] What will the afternoon be like?
 + Sunny and warmer, up to ten degrees, with no rain. // «Днём выйдет солнце и станет теплее, до десяти градусов», and rain is possible only in the evening.
 ~ Warmer than the morning. // True, but the forecast says much more.
@@ -137,14 +137,14 @@ x A request for money for museum tickets. // No money is needed.
 ? [detail] Where should the tourists come back to?
 + Behind the cathedral, which is not where they got off. // «Автобус будет стоять за собором, а не там, где вы сейчас выходите».
 ~ To the bus. // True, but the guide stresses that it will be in a different place.
-- To the spot on the main square where they got off. // The guide rules exactly that out.
+- To the same spot on the main square where they got off the bus. // The guide rules exactly that out.
 x To the railway station. // The train is later, and the group goes there together.
 ^ Автобус будет стоять за собором, а не там, где вы сейчас выходите
 ? [cause] Why can the bus not wait for latecomers?
 + The group has a train at four. // The reason comes after the colon.
 ~ The group is short of time. // True, but the guide says why.
 - The free hour ends at four. // The bus leaves at three; four is the train.
-x The driver finishes work at three. // The driver's hours are not mentioned; the group itself is leaving for a train.
+x The group has plenty of time before its train. // The opposite: the four o'clock train is why nobody can be waited for.
 ^ никого ждать не сможем: в четыре у нас поезд
 ? [infer] About what time is it when the guide is speaking?
 + About two o'clock. // One free hour, and the bus leaves at exactly three.
@@ -187,15 +187,15 @@ x The pie. // The pie is dessert, and nothing is said about hurrying it.
 ^ Кофе принесите сразу, если можно
 
 @ Автоответчик поликлиники | автоответчик | A clinic's answering machine
-Здравствуйте! Вы позвонили в городскую поликлинику номер два. К сожалению, сейчас регистратура закрыта. Мы работаем с понедельника по пятницу с восьми утра до семи вечера, а в субботу до двух часов дня. В воскресенье поликлиника не работает. Записаться к врачу можно также на нашем сайте в любое время. Если вам нужна срочная помощь, звоните по номеру сто три.
-= Hello! You have reached City Clinic Number Two. Unfortunately, the reception desk is closed at the moment. We are open Monday to Friday from eight in the morning until seven in the evening, and on Saturday until two in the afternoon. On Sunday the clinic is closed. You can also make an appointment with a doctor on our website at any time. If you need urgent help, call one-oh-three.
+Здравствуйте! Вы позвонили в городскую поликлинику номер два. К сожалению, сейчас регистратура закрыта. Мы работаем с понедельника по пятницу с восьми утра до семи вечера. В субботу мы работаем до двух часов дня. В воскресенье поликлиника не работает. Записаться к врачу можно также на нашем сайте в любое время. Если вам нужна срочная помощь, звоните по номеру сто три.
+= Hello! You have reached City Clinic Number Two. Unfortunately, the reception desk is closed at the moment. We are open Monday to Friday from eight in the morning until seven in the evening. On Saturday we are open until two in the afternoon. On Sunday the clinic is closed. You can also make an appointment with a doctor on our website at any time. If you need urgent help, call one-oh-three.
 * регистратура — reception desk; записаться — to make an appointment; сайт — website; срочный — urgent; помощь — help
 ? [infer] A caller hears this at three on a Saturday afternoon. What is the quickest way to get an appointment?
 + Book it on the clinic's website. // The desk closed at two on Saturday, but the site works «в любое время».
 ~ Use the internet. // True, but the message names the clinic's own site.
 - Call back at seven in the evening. // Seven is the weekday closing time; on Saturday the desk is shut after two, and all Sunday.
 x Call one-oh-three. // That number is only for urgent help.
-^ а в субботу до двух часов дня | Записаться к врачу можно также на нашем сайте в любое время
+^ В субботу мы работаем до двух часов дня | Записаться к врачу можно также на нашем сайте в любое время
 ? [detail] When is the reception desk open on weekdays?
 + From eight in the morning until seven in the evening. // «С понедельника по пятницу с восьми утра до семи вечера».
 ~ For most of the day. // True, but the hours are stated.

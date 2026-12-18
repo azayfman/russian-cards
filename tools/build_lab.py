@@ -651,6 +651,7 @@ def build_quick(n, files):
             items.append([ident(ru, used), TYPES.index(m.group(1)), stress(ru, where), ' '.join(d['=']), d['?'][0], ch, ' '.join(d['!'])]); stats['q'] += 1
     return {'n': n, 'items': items}
 SPLIT = re.compile(r'(?<=[.!?…])["»)]*\s+(?=[«"(—–-]*\s*[А-ЯЁA-Z0-9])')
+FUNCW = PREPS | set('как что это так или ещё еще уже бы ли же не ни он она оно они'.split())
 def build_passages(n, files, kind='p'):
     items = []; used = set()
     for path in files:
@@ -706,7 +707,8 @@ def build_passages(n, files, kind='p'):
                 ak = key(bare(a)); label = lambda k: (bare(a) + ': ' if k != ak else '') + b
                 if ' ' in a:
                     got = 0
-                    for w in re.findall(WORD, bare(a)):      # each word of a phrase, in whatever case the passage has it
+                    ws = re.findall(WORD, bare(a)); ws = [w for w in ws if key(w) not in FUNCW and len(key(w)) > 2] or ws      # «выход на посадку» must not gloss every «на»
+                    for w in ws:      # each word of a phrase, in whatever case the passage has it
                         wl = form2lem.get(key(w), set()) | {key(w)}
                         for t in toks:
                             if key(t) == key(w) or (len(key(w)) > 2 and form2lem.get(key(t), set()) & wl): g[key(t)] = bare(a) + ': ' + b; got += 1

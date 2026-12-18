@@ -11,12 +11,13 @@ import { sfx, hap } from './audio.js';
 export const todayHooks = { refresh() { } };
 const MINS = [10, 20, 30, 45];
 const NAME = { cards: 'Cards', fill: 'Sentences', quick: 'Quick reads', deep: 'A passage to read', hearq: 'Quick listens', hear: 'A passage by ear' };
+const DONE = { cards: 'Cards done', fill: 'Sentences done', quick: 'Quick reads done', deep: 'Passage read', hearq: 'Quick listens done', hear: 'Passage heard' };
 let INFO = null, INFOK = '';
 const mins = () => MINS.includes(S.todayMin) ? S.todayMin : 20;
 // Today's plan, once it has been started. Kept with the rest of the progress, so it survives closing the app.
 function saved() {
   const t = META.td; if (!t || typeof t !== 'object' || t.d !== dkey() || !Array.isArray(t.steps) || !t.steps.length) return null;
-  return t.steps.every(s => s && typeof s === 'object' && NAME[s.k] && typeof s.sub === 'string' && (s.n == null || (Number.isInteger(s.n) && s.n > 0 && s.n <= 500)) && (s.res == null || typeof s.res === 'string')) ? t : null;
+  return t.steps.every(s => s && typeof s === 'object' && typeof s.k === 'string' && Object.prototype.hasOwnProperty.call(NAME, s.k) && typeof s.sub === 'string' && (s.n == null || (Number.isInteger(s.n) && s.n > 0 && s.n <= 500)) && (s.res == null || typeof s.res === 'string')) ? t : null;
 }
 function cardsDue() { if (!S.lessons.length) return 0; const q = reviewQueue(); return q.learn.length + q.rev.length + q.nw.length; }
 // What the minutes buy: about two fifths on cards, a third on sentences, the rest on a text.
@@ -44,7 +45,7 @@ export function todayCard() {
 function run() {
   const t = saved(), s = t && t.steps.find(x => !x.done); if (!s || SES || labBusy()) return;
   const skip = why => { s.done = 1; s.res = why; save(); todayHooks.refresh(); run(); };
-  if (s.k === 'cards') { const q = buildReview(s.n); if (!q.length) return skip('Nothing was due'); startSession('review', q, { today: true }); return; }
+  if (s.k === 'cards') { const q = buildReview(s.n); if (!q.length) return skip('Nothing was due'); startSession('review', q, { today: true, src: () => buildReview() }); return; }      // “Keep going” on the last screen brings what is still due, not these cards again
   labToday().then(i => {
     if (!i) { toast('Couldn’t load the texts', 'Check the connection and try again', 'info'); sfx('err'); return; }
     if (s.k === 'deep' || s.k === 'hear') { const p = s.k === 'deep' ? i.pass : i.hear; if (!p) return skip('Nothing unread was left'); labStart(s.k, p); }
@@ -59,14 +60,14 @@ window.addEventListener('rc-closed', e => {
   const d = e.detail || {}, t = saved(), s = t && t.steps.find(x => !x.done); if (!d.today || !s) return;
   const kind = { cards: 'cards', fill: 'fill', quick: 'quick', hearq: 'quick', deep: 'deep', hear: 'deep' }[s.k]; if (d.kind !== kind) return;
   if (!d.n) return;      // left before answering anything: the step stays open
-  s.done = 1; s.res = d.kind === 'cards' ? `${d.n} card${d.n > 1 ? 's' : ''}` : d.kind === 'fill' ? `${d.right} of ${d.n} right` : `${d.right} of ${d.n} best answers`; save();
+  s.done = 1; s.res = d.kind === 'cards' ? `${d.n} answer${d.n > 1 ? 's' : ''}` : d.kind === 'fill' ? `${d.right} of ${d.n} right` : `${d.right} of ${d.n} best answers`; save();
   const nx = t.steps.find(x => !x.done);
   const tick = () => {
     if (SES || labBusy()) return;      // “More” was tapped: carry on from the Study screen later
     if (!$('#modal').hidden || celebQ.length) return setTimeout(tick, 400);      // a promotion or a streak comes first
     todayHooks.refresh(); if (!nx) return done(t);
     const what = nx.k === 'deep' || nx.k === 'hear' ? NAME[nx.k].toLowerCase() + '. ' + nx.sub : nx.sub;
-    modal(`<div class="insig">${ic('check')}</div><h2>${NAME[s.k]} done</h2><p>${esc(s.res)}.</p><p style="margin-top:10px"><b>Next:</b> ${esc(what)}.</p><button class="btn p full" data-act="todayGo">${ic('play', 'fill')}Go on</button><button class="btn s full" style="margin-top:10px" data-act="todayStop">Stop here for now</button>`);
+    modal(`<div class="insig">${ic('check')}</div><h2>${DONE[s.k]}</h2><p>${esc(s.res)}.</p><p style="margin-top:10px"><b>Next:</b> ${esc(what)}.</p><button class="btn p full" data-act="todayGo">${ic('play', 'fill')}Go on</button><button class="btn s full" style="margin-top:10px" data-act="todayStop">Stop here for now</button>`);
   };
   setTimeout(tick, 420);
 });

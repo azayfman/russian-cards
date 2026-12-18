@@ -1,5 +1,5 @@
 // The Texts section: sentence drills, quick reads and reading analysis. Its progress is kept apart from the cards.
-import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, dkey, fmtSec, fmtN, pct } from './util.js';
+import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, dkey, fmtSec, fmtN, pct, CUT } from './util.js';
 import { S, ST, META, save, setS, logDay } from './store.js';
 import { REV, THEM0, CUSTOM0, lessonName } from './data.js';
 import { newCustom } from './browse.js';
@@ -32,7 +32,7 @@ const fresh = () => ({ v: 1, seen: {}, miss: {}, tag: {}, typ: {}, lis: [0, 0, 0
 const FKEY = /^(?:[sqpl]x?\d+p?|e\d+)$/;      // sentences, quick reads, passages, listening passages, exam forms
 // A missed sentence comes back by itself: one day after the miss, then three, then seven. Right each time, and it is learned.
 const IVL = [1, 3, 7];
-const dn = (t = Date.now()) => { const d = new Date(t); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };      // the calendar day as a number
+const dn = (t = Date.now()) => { const d = new Date(t - CUT); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };      // the calendar day as a number
 const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
 const nums = (a, n) => Array.isArray(a) && a.length >= n && a.every(x => typeof x === 'number' && isFinite(x));
 function sane(j) {
@@ -67,7 +67,7 @@ function setMiss(f, id, on) { const s = missOf(f); if (on === s.has(id)) return;
 const today = () => LB.day[dkey()] ??= [0, 0, 0, 0, 0, 0, 0];      // sentences, right, quick reads, best, passage questions, best, seconds
 export const labExport = () => JSON.parse(JSON.stringify(LB));
 export function labImport(j, replace) {
-  const o = sane(j); if (replace) LB = o; else {
+  const o = sane(j); if (replace) { LB = o; exDrop(); } else {
     for (const k of ['seen', 'miss']) for (const f in o[k]) LB[k][f] = [...new Set(ids(LB[k][f]).concat(ids(o[k][f])))].join('');
     for (const f in LB.miss) { const s = new Set(ids(LB.seen[f])); LB.miss[f] = ids(LB.miss[f]).filter(x => s.has(x)).join(''); }
     for (const k in o.tag) { const a = LB.tag[k]; if (!a || a[0] + a[1] < o.tag[k][0] + o.tag[k][1]) LB.tag[k] = o.tag[k]; }
@@ -75,7 +75,7 @@ export function labImport(j, replace) {
     if (o.lis.reduce((a, b) => a + b, 0) > LB.lis.reduce((a, b) => a + b, 0)) LB.lis = o.lis;
     for (const k in o.pass) if (!LB.pass[k] || LB.pass[k][2] < o.pass[k][2]) LB.pass[k] = o.pass[k];
     for (const k in o.day) if (!LB.day[k] || LB.day[k][0] + LB.day[k][2] + LB.day[k][4] < o.day[k][0] + o.day[k][2] + o.day[k][4]) LB.day[k] = o.day[k];
-    for (const k in o.due) if (!LB.due[k] || LB.due[k][0] < o.due[k][0]) LB.due[k] = o.due[k];
+    for (const k in o.due) { const a = LB.due[k], b = o.due[k]; if (!a || b[1] < a[1] || (b[1] === a[1] && b[0] < a[0])) LB.due[k] = b; }
     for (const k in LB.due) { const [f, id] = k.split(':'); if (!ids(LB.miss[f]).includes(id)) delete LB.due[k]; }
     const have = new Set(LB.ex.map(e => e.t)); for (const e of o.ex) if (!have.has(e.t)) LB.ex.push(e); LB.ex.sort((a, b) => a.t - b.t); LB.ex = LB.ex.slice(-60);
   }
@@ -120,45 +120,55 @@ const missCount = kind => Object.keys(LB.miss).filter(f => f[0] === kind).reduce
 const dueKeys = () => { if (!S.labSched) return []; const d = dn(); return Object.keys(LB.due).filter(k => LB.due[k][0] <= d); };
 function nextDue() { let m = Infinity; for (const k in LB.due) m = Math.min(m, LB.due[k][0]); const n = m - dn(); return !isFinite(m) ? '' : n <= 1 ? 'The next ones return tomorrow.' : `The next ones return in ${n} days.`; }
 // Right again: the sentence returns after a longer gap, and after the last gap it is learned.
-function schedRight(f, id) { const k = f + ':' + id, r = S.labSched && LB.due[k]; if (r && r[1] + 1 < IVL.length) LB.due[k] = [dn() + IVL[r[1] + 1], r[1] + 1]; else { delete LB.due[k]; setMiss(f, id, false); } }
+function schedRight(f, id) { const k = f + ':' + id, r = S.labSched && LB.due[k]; if (r && r[0] > dn()) return; if (r && r[1] + 1 < IVL.length) LB.due[k] = [dn() + IVL[r[1] + 1], r[1] + 1]; else { delete LB.due[k]; setMiss(f, id, false); } }
 async function dueItems(max) { const out = []; for (const k of shuffle(dueKeys())) { if (out.length >= max) break; const [f, id] = k.split(':'), d = await file(f), it = d && d.items.find(i => i[0] === id); if (it) out.push({ f, n: d.n, it, tag: d.tags[it[1]], due: true }); } return out; }
 
 // ---------------------------------------------------------------- listening: the text is spoken a sentence at a time
-const SP = { tok: 0, on: false, part: false, i: 0, list: [], keys: [], plays: 0 };
+const SP = { tok: 0, on: false, part: false, i: 0, list: [], keys: [], turn: [], plays: 0 };
 const sents = t => { const out = []; let cur = ''; for (const w of String(t).trim().split(/\s+/)) { cur += (cur ? ' ' : '') + w; if (/[.!?…]["»”)]*$/.test(w)) { out.push(cur); cur = ''; } } if (cur) out.push(cur); return out; };
-function spLoad(list, keys) { spHalt(); Object.assign(SP, { part: false, i: 0, list: list.filter(Boolean), keys: keys || [], plays: 0 }); }
-function spHalt() { SP.tok++; if (SP.on) { SP.on = false; stopSpeak(); } }
+// A conversation is read by one voice, so each change of speaker gets a longer pause and a different pitch. turn: whose line a sentence belongs to (-1 for plain narration).
+function spLoad(list, keys, turn) {
+  spHalt(); list = list.filter(Boolean); if (!turn) { let k = -1; turn = list.map(t => { if (/^[—–]/.test(plain(t).trim())) k++; return k; }); }
+  Object.assign(SP, { part: false, i: 0, list, keys: keys || [], turn, plays: 0 });
+}
+let spWake = null, SPOKE = false;      // SPOKE: the reader has started a play by hand, so the voice is allowed to start by itself from now on
+function wakeOn() { try { if (!spWake && navigator.wakeLock) navigator.wakeLock.request('screen').then(x => { if (SP.on && !spWake) spWake = x; else x.release(); }).catch(() => { }); } catch (e) { } }
+function wakeOff() { try { spWake && spWake.release(); } catch (e) { } spWake = null; }
+function spHalt() { SP.tok++; wakeOff(); if (SP.on) { SP.on = false; stopSpeak(); } }
+function spJump(i) { const was = SP.on; spHalt(); SP.part = true; SP.i = clamp(i, 0, Math.max(0, SP.list.length - 1)); spDraw(); if (was) { const tok = SP.tok; setTimeout(() => { if (tok === SP.tok && LS) spRun(SP.i); }, 160); } }
+document.addEventListener('visibilitychange', () => { if (document.hidden && SP.on) { spHalt(); spDraw(); } });      // the phone was locked or the app left: the play is paused, not lost
 // Once the answers are in, the passage can be heard as often as wanted.
 const spLimit = () => !LS || LS.fin || (LS.mode === 'quick' && LS.cur && LS.cur.done) ? 0 : S.labPlays;
 async function spRun(from) {
-  const tok = ++SP.tok, t0 = Date.now(); SP.on = true; SP.part = true;
+  const tok = ++SP.tok, t0 = Date.now(); SP.on = true; SP.part = true; wakeOn();      // the screen must not lock in the middle of a passage
   for (let i = from; i < SP.list.length; i++) {
-    SP.i = i; spDraw(); const t = SP.list[i];
-    await speak(t, { force: true, tts: true, rate: S.labSlow ? .8 : 1, max: 5000 + t.length * 260 });
-    if (tok !== SP.tok) return; await new Promise(r => setTimeout(r, 240)); if (tok !== SP.tok) return;
+    SP.i = i; spDraw(); const t = SP.list[i], who = SP.turn[i], next = SP.turn[i + 1];
+    await speak(t, { force: true, tts: true, rate: S.labSlow ? .8 : 1, pitch: who >= 0 && who % 2 ? .8 : 1, max: 5000 + t.length * 260 });
+    if (tok !== SP.tok) return; await new Promise(r => setTimeout(r, next != null && next !== who ? 700 : 240)); if (tok !== SP.tok) return;
   }
-  SP.on = false; SP.part = false; SP.i = 0;
+  SP.on = false; SP.part = false; SP.i = 0; wakeOff();
   if (Date.now() - t0 < 320 * (SP.list.length - from)) { SP.plays = Math.max(0, SP.plays - 1); toast('The voice did not start', 'Tap play once more', 'info'); }      // the speech was refused, so the play is not counted
   spDraw();
 }
 function spToggle(auto) {
-  if (SP.on) { spHalt(); sfx('tap'); return spDraw(); }
+  if (SP.on) { if (spLimit()) { toast('No pausing when plays are limited', 'As in the exam', 'info'); return; } spHalt(); sfx('tap'); return spDraw(); }
   if (!SP.list.length) return;
+  if (auto && (!SPOKE || spLimit())) return;      // the first play of a visit needs a tap, and a limited play is never spent for the reader
   if (noRuVoice()) { if (!auto) { toast('No Russian voice on this device', 'On an iPhone: Settings, Accessibility, Spoken Content, Voices', 'info'); sfx('err'); } return; }
   if (!SP.part) { const lim = spLimit(); if (lim && SP.plays >= lim) { toast(lim === 1 ? 'It plays once only' : 'Both plays are used', 'Answer from what you heard', 'info'); sfx('err'); return; } SP.plays++; SP.i = 0; }
-  actx(); spRun(SP.i);
+  if (!auto) SPOKE = true; actx(); spRun(SP.i);
 }
 function spDraw() {
   const b = $('#lplb'); if (!b) return; const n = SP.list.length, lim = spLimit(), left = lim ? Math.max(0, lim - SP.plays) : 0, spent = !!lim && !SP.part && !left;
-  b.innerHTML = ic(SP.on ? 'pause' : 'play', 'fill'); b.setAttribute('aria-label', SP.on ? 'Pause' : 'Play'); b.disabled = spent;
+  b.innerHTML = ic(SP.on ? (lim ? 'volume' : 'pause') : 'play', 'fill'); b.setAttribute('aria-label', SP.on ? (lim ? 'Playing' : 'Pause') : 'Play'); b.disabled = spent;
   $('#lplt').textContent = SP.on ? `Sentence ${SP.i + 1} of ${n}` : SP.part ? `Paused at sentence ${SP.i + 1} of ${n}` : spent ? 'No plays left' : SP.plays ? 'Play it again' : 'Tap to listen';
   $('#lpls').textContent = lim ? (left ? `${left} play${left > 1 ? 's' : ''} left` : SP.part ? 'This is the last play' : 'Answer from what you heard') : SP.plays ? `Played ${SP.plays} time${SP.plays > 1 ? 's' : ''}` : `${n} sentence${n > 1 ? 's' : ''}`;
   $('#lplf').style.width = (SP.on || SP.part ? (SP.i + (SP.on ? .5 : 0)) / Math.max(1, n) * 100 : 0) + '%';
   const k = $('#lplk'); if (k) k.disabled = !(SP.on || SP.part) || SP.i === 0;
   $$('.sn.sp', lbody).forEach(x => x.classList.remove('sp'));
-  if ((SP.on || SP.part) && SP.keys[SP.i]) { const e = $(`.sn[data-s="${SP.keys[SP.i]}"]`, lbody); if (e) { e.classList.add('sp'); if (SP.on) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }
+  if ((SP.on || SP.part) && SP.keys[SP.i]) { const e = $(`.sn[data-s="${SP.keys[SP.i]}"]`, lbody); if (e) { e.classList.add('sp'); const a = e.getBoundingClientRect(), v = lbody.getBoundingClientRect(), pt = $('#ptext').getBoundingClientRect(); if (SP.on && pt.bottom > v.top + 60 && pt.top < v.bottom - 60 && (a.top < v.top || a.bottom > v.bottom)) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }      // follow the voice only while the text itself is on screen
 }
-const playerH = mini => `<div class="lplayer${mini ? ' mini' : ''}"><button class="lplay" id="lplb" data-act="labPlay" aria-label="Play">${ic('play', 'fill')}</button><div class="lpinfo"><b id="lplt" role="status"></b><small id="lpls"></small><div class="lpbar"><i id="lplf"></i></div></div>${spLimit() ? '' : `<button class="ibtn" id="lplk" data-act="labPlayBack" aria-label="Back one sentence" disabled>${ic('undo')}</button>`}<button class="lpsp" id="lpsp" data-act="labSpeed" aria-label="Slower speech" aria-pressed="${!!S.labSlow}">${S.labSlow ? '0.8×' : '1×'}</button></div>`;
+const playerH = mini => `<div class="lplayer${mini ? ' mini' : ''}"><button class="lplay" id="lplb" data-act="labPlay" aria-label="Play">${ic('play', 'fill')}</button><div class="lpinfo"><b id="lplt"></b><small id="lpls"></small><div class="lpbar"><i id="lplf"></i></div></div>${spLimit() ? '' : `<button class="ibtn" id="lplk" data-act="labPlayBack" aria-label="Back one sentence" disabled>${ic('undo')}</button>`}<button class="lpsp" id="lpsp" data-act="labSpeed" aria-label="Slower speech" aria-pressed="${!!S.labSlow}">${S.labSlow ? '0.8×' : '1×'}</button></div>`;
 
 // ---------------------------------------------------------------- the mock exam: what it is built from, and where an unfinished one is kept
 const LVK = LEVELS.map(l => l[0]);
@@ -171,7 +181,7 @@ function exSave() {
 function exSaved() {
   try {
     const j = JSON.parse(localStorage.getItem(XKEY) || 'null');
-    if (obj(j) && j.v === 1 && typeof j.form === 'string' && typeof j.used === 'number' && j.used >= 0 && Array.isArray(j.parts) && j.parts.length && j.parts.every(p => Array.isArray(p) && typeof p[0] === 'string' && FKEY.test(p[0]) && typeof p[1] === 'string' && Array.isArray(p[3]) && Array.isArray(p[4]))) return j;
+    if (obj(j) && j.v === 1 && typeof j.form === 'string' && /^(mix|e\d+)$/.test(j.form) && typeof j.used === 'number' && j.used >= 0 && Array.isArray(j.parts) && j.parts.length && j.parts.every(p => Array.isArray(p) && typeof p[0] === 'string' && FKEY.test(p[0]) && typeof p[1] === 'string' && Array.isArray(p[3]) && Array.isArray(p[4]))) return j;
   } catch (e) { }
   return null;
 }
@@ -194,7 +204,7 @@ export function renderLab() {
   fixSet();
   const el = $('#v-lab');
   if (!IX) { el.innerHTML = `<div class="top"><h1 class="ru">Тексты<small>Loading…</small></h1></div>`; labIndex().then(() => { if (labHooks.tab() === 'lab') renderLab(); }); return; }
-  const top = `<div class="top"><h1 class="ru">Тексты<small>Sentences, quick reads and analysis</small></h1><button class="ibtn" data-act="labStats" aria-label="Progress in this section">${ic('chart')}</button><button class="ibtn" data-act="labSet" aria-label="Options for this section">${ic('sliders')}</button></div>`;
+  const top = `<div class="top"><h1 class="ru">Тексты<small>Sentences, reading, listening, a mock exam</small></h1><button class="ibtn" data-act="labStats" aria-label="Progress in this section">${ic('chart')}</button><button class="ibtn" data-act="labSet" aria-label="Options for this section">${ic('sliders')}</button></div>`;
   if (!Object.keys(IX.s).length && !Object.keys(IX.q).length && !Object.keys(IX.p).length) { el.innerHTML = top + `<div class="empty"><h2>${IX.ok ? 'Nothing here yet' : 'Couldn’t load this section'}</h2><p>${IX.ok ? 'The sentences have not been added.' : 'Check the connection, then open this tab again.'}</p></div>`; if (!IX.ok) IX = null; return; }
   sweep();
   const sl = scopeLessons('s'), ql = scopeLessons('q'), pl = scopeLessons('p'), st = scopeText();
@@ -274,7 +284,7 @@ function hearSheet(upd) {
 }
 const exDate = t => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 const exSum = e => { let b = 0, n = 0; for (const k in e.lv) { b += e.lv[k][0]; n += e.lv[k][1]; } return [b, n]; };
-const exRow = e => { const [b, n] = exSum(e); return `<div class="row"><span>${exDate(e.t)}<small>${b} of ${n} best · ${fmtSec(e.secs)} · ${e.f === 'mix' ? 'from the ladder' : 'form ' + e.f.slice(1)}</small></span><b>${estName(e.est)}</b></div>`; };
+const exRow = e => { const [b, n] = exSum(e); return `<div class="row"><span>${exDate(e.t)}<small>${b} of ${n} best · ${fmtSec(e.secs)} · ${e.f === 'mix' ? 'from the ladder' : 'form ' + esc(e.f.slice(1))}</small></span><b>${estName(e.est)}</b></div>`; };
 function examSheet(upd) {
   const sv = exSaved(), plan = exPlan(), nF = Object.keys(IX.e).length;
   const what = !plan ? 'Nothing is left to build an exam from.' : plan.kind === 'new' ? `${plan.left} of ${nF} prepared form${nF > 1 ? 's' : ''} still unseen. Their passages appear nowhere else in the app.` : plan.kind === 'mix' ? 'You have taken every prepared form. This exam is put together from ladder passages you have not read yet.' : 'Nothing unseen is left, so this repeats the form you took longest ago.';
@@ -333,6 +343,7 @@ const GUIDE = `<div class="panel lguide"><p>Every reading question here has four
 <h3><i class="x"></i>Ruled out</h3><p>The text says otherwise. If you understood the passage you can cross it out at once, which leaves three.</p>
 <h3>A way to work</h3><p>1. Read the question before the passage, so you know what to look for.<br>2. Read the whole passage once without stopping at unknown words.<br>3. Find the sentence that holds the answer and reread only that.<br>4. Cross out the choice the text rules out.<br>5. Test each remaining choice word by word against the text. Drop the one that adds something.<br>6. Between the last two, take the one that answers more of the question.</p>
 <h3>Words that change everything</h3><p><b class="ru">не, ни, без, кроме</b> turn a statement around. <b class="ru">только, лишь, даже, уже, ещё</b> narrow or widen it. <b class="ru">но, однако, хотя, зато</b> announce that the important part comes next. <b class="ru">потому что, поэтому, из-за, благодаря</b> mark cause and result: check which side is which.</p>
+<h3>By ear</h3><p>Read the questions before you press play: they tell you what to listen for. Let the passage run to the end once without stopping, then use the second play to check the one detail you are unsure of. Numbers, days, names and the small words <b class="ru">не</b> and <b class="ru">только</b> are what the questions turn on.</p>
 <h3>After you answer</h3><p>Open the English version and compare it with what you thought the passage said. A wrong answer usually comes from one misread sentence, and finding that sentence teaches more than the score does.</p></div>`;
 
 // ---------------------------------------------------------------- the session screen
@@ -403,7 +414,7 @@ function fillDone(val, giveUp) {
   if (!giveUp && !q.choose && !String(val).trim()) { try { $('#ltin').focus(); } catch (e) { } return; }
   q.done = true; q.val = val; const ok = q.ok = !giveUp && [it[3], ...(it[7] || [])].some(a => nm(a) === nm(val)), id = x.it[0], rule = S.labRule === 'always' || (S.labRule === 'wrong' && !ok);
   markSeen(x.f, id); (LB.tag[tk(x.n, x.tag[0])] ??= [0, 0])[ok ? 0 : 1]++; (s.byTag[x.tag[0] + '|' + x.n] ??= [x.tag[1], 0, 0])[ok ? 1 : 2]++;
-  q.prevDue = LB.due[x.f + ':' + id] ? LB.due[x.f + ':' + id].slice() : null;
+  q.prevDue = LB.due[x.f + ':' + id] ? LB.due[x.f + ':' + id].slice() : null; q.wasWrong = s.wrongIds.has(x.f + id);
   if (!ok) { setMiss(x.f, id, true); s.wrongIds.add(x.f + id); s.missed.set(x.f + id, x); if (S.labSched) LB.due[x.f + ':' + id] = [dn() + IVL[0], 0]; } else if (!s.wrongIds.has(x.f + id)) schedRight(x.f, id);
   const d = today(); d[0]++; if (ok) d[1]++; tally(ok, ok ? (q.choose ? 5 : 8) : 1); persist();
   $('#lsent').innerHTML = gapH(it, it[3], ok ? 'ok' : 'no'); if (S.labEn !== 'never') $('#len').hidden = false;
@@ -417,7 +428,10 @@ function fillDone(val, giveUp) {
 }
 function fillOverride() {
   const s = LS, q = s && s.cur; if (!q || !q.done || q.ok || s.mode !== 'fill') return; q.ok = true; const x = q.x, id = x.it[0], T = LB.tag[tk(x.n, x.tag[0])], b = s.byTag[x.tag[0] + '|' + x.n], d = today();
-  T[1]--; T[0]++; b[2]--; b[1]++; d[1]++; s.wrong--; s.right++; s.missed.delete(x.f + id); s.wrongIds.delete(x.f + id); if (q.prevDue) LB.due[x.f + ':' + id] = q.prevDue; else delete LB.due[x.f + ':' + id]; schedRight(x.f, id); if (S.labCount) { logDay().c++; save(); } persist();
+  T[1]--; T[0]++; b[2]--; b[1]++; d[1]++; s.wrong--; s.right++;
+  if (q.wasWrong) { if (q.prevDue) LB.due[x.f + ':' + id] = q.prevDue; }      // it was missed earlier in this round: that miss stands
+  else { s.missed.delete(x.f + id); s.wrongIds.delete(x.f + id); if (q.prevDue) LB.due[x.f + ':' + id] = q.prevDue; else delete LB.due[x.f + ':' + id]; schedRight(x.f, id); }
+  if (S.labCount) { logDay().c++; save(); } persist();
   $('#lres').className = 'res ok'; $('#lres').innerHTML = '<b>Counted as correct</b>'; const o = $('[data-act=labOver]', lfoot); o && o.remove(); sfx('good'); hap('ok');
 }
 
@@ -456,7 +470,8 @@ function toastOnce(k, a, b) { if (META.seenTips['lab' + k]) return; META.seenTip
 // ----- analysis: a passage and its questions
 async function startDeep0(f, id, hear, today) { fixSet();
   await labIndex(); const d = await file(f), P = d && d.items.find(p => p.id === id); if (!P) { toast('Couldn’t open that passage', 'Check the connection and try again', 'info'); sfx('err'); return; }
-  closeSheets(); spLoad(P.ru.flat(), P.ru.flatMap((x, pi) => x.map((t, si) => pi + '.' + si))); openSes('deep', { f, P, today: !!today, listen: f[0] === 'l' || !!hear, total: P.q.length, pick: P.q.map(() => null), ord: P.q.map(() => shuffle([0, 1, 2, 3])), struck: P.q.map(() => new Set()), en: false, looked: 0, redraw: () => { if (!LS.fin) { const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; } } });
+  { let k = -1; spLoad(P.ru.flat(), P.ru.flatMap((x, pi) => x.map((t, si) => pi + '.' + si)), P.ru.flatMap(x => { const d = /^[—–]/.test(plain(x[0] || '').trim()); if (d) k++; return x.map(() => d ? k : -1); })); }
+  closeSheets(); openSes('deep', { f, P, today: !!today, listen: f[0] === 'l' || !!hear, total: P.q.length, pick: P.q.map(() => null), ord: P.q.map(() => shuffle([0, 1, 2, 3])), struck: P.q.map(() => new Set()), en: false, looked: 0, redraw: () => { if (!LS.fin) { const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; } } });
   if (S.labTimer) startClock(LS);
   showPass(); toastOnce(LS.listen ? 'hear' : 'deep', LS.listen ? 'Read the questions, then listen' : 'Answer all the questions, then submit', LS.listen ? 'The text stays hidden until you submit your answers.' : 'You can change an answer until you submit. Nothing is marked before that.');
 }
@@ -642,8 +657,8 @@ export const LAB_ACT = {
   labExMap() { exMap(); }, labExJump(el) { closeSheets(); const s = LS; if (s && s.ex) exGo(clamp(+el.dataset.i | 0, 0, s.ex.parts.length - 1)); },
   labExEnd() { closeSheets(); exAsk(); }, labExDone() { exEnd(false); }, labExStay() { closeModal(); sfx('tap'); },
   labExRes() { if (LS && LS.ex && LS.fin) { sfx('tap'); showExRes(); } }, labExOpen(el) { const s = LS; if (s && s.ex && s.fin) { sfx('open'); s.ex.view = 'rev'; exGo(clamp(+el.dataset.i | 0, 0, s.ex.parts.length - 1)); } },
-  labPlay() { spToggle(); }, labPlayBack() { if (SP.i > 0 && (SP.on || SP.part)) { SP.i--; sfx('tap'); SP.on ? spRun(SP.i) : spDraw(); } },
-  labSpeed() { setS('labSlow', !S.labSlow); sfx(S.labSlow ? 'on' : 'off'); hap(); const b = $('#lpsp'); if (b) { b.textContent = S.labSlow ? '0.8×' : '1×'; b.setAttribute('aria-pressed', !!S.labSlow); } if (SP.on) spRun(SP.i); },
+  labPlay() { spToggle(); }, labPlayBack() { if (SP.i > 0 && (SP.on || SP.part)) { sfx('tap'); spJump(SP.i - 1); } },
+  labSpeed() { setS('labSlow', !S.labSlow); sfx(S.labSlow ? 'on' : 'off'); hap(); const b = $('#lpsp'); if (b) { b.textContent = S.labSlow ? '0.8×' : '1×'; b.setAttribute('aria-pressed', !!S.labSlow); } if (SP.on && !spLimit()) spJump(SP.i); },      // under a limit the new speed starts with the next sentence
   labWipe(el) { if (!el.dataset.armed) { el.dataset.armed = 1; el.querySelector('small').textContent = 'Tap again to erase it'; sfx('err'); hap('bad'); setTimeout(() => { delete el.dataset.armed; }, 3500); return; } labReset(); closeSheets(); toast('Texts progress reset', '', 'check'); labHooks.refresh(); },
   labQuit() {
     const s = LS; if (!s) return;
@@ -677,7 +692,7 @@ export const LAB_ACT = {
     const u = newCustom(g.ru, g.en, deck.id, g.ex); if (!u) { toast('That word could not be saved', '', 'info'); sfx('err'); return; }
     save(); el.disabled = true; el.textContent = 'In my cards'; sfx('good'); hap('ok'); toast('Saved to your cards', `In the deck «${READ_DECK}», with its sentence`, 'check'); clearTimeout(glT); glT = setTimeout(() => { hideGloss(); $$('.w.on', lbody).forEach(x => x.classList.remove('on')); }, 1600);
   },
-  labMore() { const s = LS; if (!s) return; const o = Object.assign({}, s.opts, { redo: false }), m = s.mode; closeSes(); m === 'quick' ? startQuick(o) : startFill(o); },
+  labMore() { const s = LS; if (!s) return; const o = Object.assign({}, s.opts, { redo: false, today: false }), m = s.mode; closeSes(); m === 'quick' ? startQuick(o) : startFill(o); },
   labRedo() { const s = LS; if (!s) return; const xs = shuffle([...s.missed.values()]); closeSes(); openSes('fill', { q: xs.map(x => Object.assign({}, x, { again: false, tries: 0 })), total: xs.length, opts: { redo: true }, redraw: () => { if (LS.cur && !LS.cur.done) showFill(true); } }); showFill(); },
 };
 labHooks.pass = () => LAB_ACT.labPass();

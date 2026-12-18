@@ -70,7 +70,7 @@ export const SECTIONS = () => [
     info('How the class test works', 'No hints and no feedback until the end, then a graded paper with every answer. Sections are mixed in equal parts.', 'clip'),
     tog('testRuEn', 'Russian → English', 'Read the Russian, write the meaning'), tog('testEnRu', 'English → Russian', 'Write the Russian yourself'), tog('testListen', 'Listening', 'Hear the Russian, write the meaning'), tog('testMC', 'Multiple choice'), tog('testTF', 'True or false'),
     tog('testStrict', 'Russian spelling must be exact', 'No typo forgiveness when you write Russian'), seg('testN', 'Questions', '', [[10, '10'], [20, '20'], [30, '30'], [50, '50'], [100, '100']]), st('testLimit', 'Time limit', '0 means no limit')]],
-  ['Texts', 'text', () => [info('Sentences, quick reads and analysis', 'The Texts tab drills whole sentences and reading. It keeps its own progress, apart from the cards.', 'text'), ...labRows()]],
+  ['Texts', 'text', () => [info('Sentences, reading, listening, a mock exam', 'The Texts tab drills whole sentences, reading and listening. It keeps its own progress, apart from the cards.', 'text'), ...labRows()]],
   ['Sound', 'music', () => [
     tog('sfx', 'Sound', 'Everything below'), rg('vol', 'Effects volume'), sel('soundPack', 'Sound pack', 'Each painting has its own; pick one to keep it everywhere', [['theme', 'Follow the painting'], ...SOUND_PACKS]), act('testSounds', 'Play the sounds', 'Runs through taps, answers and fanfares', { icon: 'play' }),
     tog('sfxUi', 'Buttons, switches and tabs'), tog('sfxAnswer', 'Answers and card turns'), tog('sfxKeys', 'Typing clicks'), tog('sfxCeleb', 'Fanfares', 'Combos, goals, promotions'), tog('reverb', 'Room echo'),

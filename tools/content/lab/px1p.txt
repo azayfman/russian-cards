@@ -13,19 +13,19 @@
 ? [infer] What is the relationship between Kostya and Timur?
 + They help each other, each with what he is better at. // Timur lends his notes; Kostya helps with English.
 ~ They have become friends. // True, but the letter shows what the friendship consists of.
-- Timur teaches Kostya, who gives nothing back. // Kostya helps him with English.
+- Timur teaches Kostya mathematics, and Kostya gives nothing back. // Kostya helps him with English.
 x They share a room but hardly speak. // That describes Artyom.
 ^ Тимур даёт мне свои тетради, а я помогаю ему с английским
 ? [cause] Why does Kostya find mathematics hard?
 + The lecturer talks faster than he can write. // «Говорит быстро, и я не всегда успеваю записывать».
 ~ He cannot keep up in class. // True, but the letter says what he cannot keep up with.
 - He has no notebooks. // He borrows Timur's notebooks because his own notes are incomplete.
-x The lectures are in English. // English is the subject he is good at.
+x All the mathematics lectures are given in English. // English is the subject he is good at.
 ^ Преподаватель говорит быстро, и я не всегда успеваю записывать
 ? [infer] Will Kostya come home in November?
 + Only if he passes his test; he is not promising. // «Постараюсь приехать, если сдам зачёт».
 ~ He hopes to. // True, but he names the condition.
-- Yes, he has already decided. // «Постараюсь» and «если» leave it open.
+- Yes: he has already decided and has bought his ticket. // «Постараюсь» and «если» leave it open.
 x No, he has to stay and cook. // Cooking has nothing to do with the trip.
 ^ На ноябрьские праздники постараюсь приехать, если сдам зачёт
 ? [tone] How does Kostya describe his cooking?
@@ -37,7 +37,7 @@ x As a disaster he has given up on. // He cooks for himself and is improving.
 ? [detail] What does Kostya say in favour of the dormitory?
 + It is very close to the university. // «Зато» introduces the advantage after «старое».
 ~ It has one good side. // True, but the letter says which.
-- It is new and comfortable. // It is old.
+- It is new, warm and very comfortable. // It is old.
 x He has a room to himself. // Three share the room.
 ^ Общежитие старое, зато до университета всего пять минут пешком
 
@@ -54,13 +54,13 @@ x He has a room to himself. // Three share the room.
 ? [main] What is the report mainly about?
 + A temporary change to one bus route and who gains and loses by it. // Route, duration and two reactions make up the whole text.
 ~ A change to the route of bus No. 12. // True, but it leaves out that the change is temporary and affects people differently.
-- The closure of bus No. 12 for the summer. // The bus keeps running, on another street.
+- The closure of bus No. 12 for the whole summer because of roadworks. // The bus keeps running, on another street.
 x The building of a new hospital. // The hospital is only a new stop.
 ^ С понедельника автобус № 12 меняет маршрут | Осенью, как обещают в городской администрации, двенадцатый вернётся на старый маршрут
 ? [infer] How certain is the return to the old route in the autumn?
 + It is a promise by officials, not an established fact. // «Как обещают в городской администрации» marks whose word it is.
 ~ It is expected. // True, but the text shows on whose word.
-- It is certain: the date has been fixed. // No date is given, only «осенью» and a promise.
+- It is certain: the date in the autumn has already been fixed. // No date is given, only «осенью» and a promise.
 x It is ruled out. // The administration says the bus will return.
 ^ Осенью, как обещают в городской администрации, двенадцатый вернётся на старый маршрут
 ? [cause] Why are the pensioners pleased?
@@ -72,7 +72,7 @@ x The bus is now free for them. // Fares are not mentioned.
 ? [detail] What has changed for the residents of Rechnaya Street?
 + Their nearest stop is now a quarter of an hour's walk away. // «До ближайшей остановки им теперь идти пятнадцать минут».
 ~ The bus is now less convenient for them. // True, but the text measures the inconvenience.
-- They now wait fifteen minutes longer for the bus. // Fifteen minutes is the walk; the interval is still twenty minutes.
+- They now have to wait fifteen minutes longer for every single bus. // Fifteen minutes is the walk; the interval is still twenty minutes.
 x They have no bus service at all until autumn. // They can still walk to a stop.
 ^ до ближайшей остановки им теперь идти пятнадцать минут
 ? [detail] What is said about the timetable?
@@ -101,7 +101,7 @@ x Sunday morning, before the rain gets heavy. // The rain begins in the morning 
 ? [cause] Why will the roads be especially dangerous on Sunday?
 + The first rain after a dry spell makes the surface slippery. // The forecast gives exactly this reason after the colon.
 ~ Because of the rain. // True, but the text explains why this rain is worse than usual.
-- Because of the strong north wind. // The wind is mentioned, but the warning concerns the asphalt.
+- Because of the strong north wind that is expected to blow all day. // The wind is mentioned, but the warning concerns the asphalt.
 x Because there will be ice. // Plus ten degrees is far from freezing.
 ^ после сухой недели первый дождь делает асфальт особенно скользким
 ? [seq] How will Sunday's rain develop?
@@ -134,7 +134,7 @@ x By twenty-two degrees. // That is Saturday's temperature.
 ? [cause] Why did Nina Sergeyevna not become a geologist?
 + Her mother's illness kept her at home. // «Заболела мать, и пришлось остаться».
 ~ Family circumstances prevented it. // True, but the note says which.
-- She could not get a higher education. // She was the first in her family to get one.
+- She could not get a higher education at that time. // She was the first in her family to get one.
 x She decided she preferred teaching. // «Пришлось» shows it was not a free choice.
 ^ заболела мать, и пришлось остаться в родных местах
 ? [infer] What does she mean by «мои ученики работают на трёх континентах»?
@@ -158,7 +158,7 @@ x At seventy. // That is her age now.
 ? [detail] What does she still do every summer?
 + Leads senior pupils on hikes. // «До сих пор водит старшеклассников в походы».
 ~ Spends time with her pupils. // True, but less exact.
-- Travels to other continents. // She says she never saw the world herself.
+- Travels to other continents herself. // She says she never saw the world herself.
 x Visits her native village. // The village is only where she was born.
 ^ Каждое лето она до сих пор водит старшеклассников в походы
 
@@ -187,7 +187,7 @@ x Nothing: everything can be hired. // The costume cannot.
 ? [detail] What rule applies to a five-year-old?
 + No certificate is needed, but an adult must be in the water with the child. // Both halves are in one sentence.
 ~ The child may swim under certain conditions. // True, but the rules state them.
-- The child needs a certificate valid for six months. // Children under seven are exempt.
+- A five-year-old needs a doctor's certificate that remains valid for six months. // Children under seven are exempt.
 x The child is not admitted. // Admission is allowed with an adult.
 ^ Детям до семи лет справка не нужна, но они плавают только вместе со взрослым
 ? [num] At what time does the pool's last session end?
@@ -200,7 +200,7 @@ x At 21:00. // That is when the last session begins.
 + Until July; after that he needs a new one. // «Справка действует шесть месяцев».
 ~ For half a year. // True, but the question asks for the month.
 - Until the end of the year. // The certificate lasts six months, not twelve.
-x For as long as he keeps coming. // Its validity is limited.
+x For as long as he keeps coming to the pool. // Its validity is limited.
 ^ Справка действует шесть месяцев
 
 @ Отзыв о гостинице «Маяк» | отзыв | A review of the Mayak hotel
@@ -216,7 +216,7 @@ x For as long as he keeps coming. // Its validity is limited.
 ? [tone] What is the reviewer's overall attitude to the hotel?
 + Balanced: real faults, but worth it for the right kind of guest. // «Не для всех»; good and bad are both listed, and the family may return.
 ~ Mixed. // True, but the review also says who should and should not come.
-- Negative: the reviewer warns everyone off. // The reviewer plans to return.
+- Negative: the reviewer warns every reader off and will not come back. // The reviewer plans to return.
 x Enthusiastic without reservation. // A whole paragraph lists the faults.
 ^ Скажу сразу: гостиница не для всех | Мы, наверное, вернёмся
 ? [infer] Why would the family come back in September and not in July?
@@ -228,7 +228,7 @@ x The café next door is closed in September. // Nothing is said about that.
 ? [infer] For which guest is the hotel a poor choice?
 + Someone who has to work online from his room in the evenings. // The internet works only in the lobby, and music plays until midnight.
 ~ Someone who wants comfort. // True, but this guest shows exactly which comforts are missing.
-- Someone who wants to swim every morning. // The sea is two minutes away.
+- Someone who wants to swim in the sea every morning before breakfast. // The sea is two minutes away.
 x Someone who likes a fresh breakfast. // The breakfasts are praised.
 ^ Интернет работает только в холле | Музыка из соседнего кафе играет до полуночи
 ? [detail] What does the reviewer say about the owner?
@@ -240,7 +240,7 @@ x She runs the café next door. // The café is a separate, noisy neighbour.
 ? [vocab] What does «вам сюда» mean here?
 + This is the right place for you. // It answers «ищите другое место» in the sentence before.
 ~ You can come here. // True in a sense, but the phrase is a recommendation, not a permission.
-- You must go somewhere else. // That is said to those who need comfort.
+- You must go somewhere else instead. // That is said to those who need comfort.
 x Come in, the door is here. // No door is involved; the phrase is figurative.
 ^ А если вы приехали ради моря и не сидите в номере — вам сюда
 
@@ -263,20 +263,20 @@ x Because the factory owners gave the land for a park. // The owners are not men
 ? [infer] What does the architect mean by «парк строят не для себя, а для детей»?
 + The park's real value will come only when the trees have grown. // He has just said a real forest is ten years away.
 ~ Parks are for future generations. // True, but here it answers the remark about small trees.
-- The park has playgrounds instead of things for adults. // Playgrounds are not mentioned; there is a café and a rink.
+- The park has playgrounds for children instead of anything for adults. // Playgrounds are not mentioned; there is a café and a rink.
 x Children built the park. // «Для детей» means for them, not by them.
 ^ Лет через десять здесь будет настоящий лес
 ? [detail] What remains of the factory?
 + The brick chimney and one workshop, now given a new use. // «Оставили кирпичную трубу и один цех».
 ~ Some of the old buildings. // True, but the report names them.
 - Nothing: everything was pulled down. // Two things were kept.
-x The whole factory, turned into a shopping centre. // The shopping centre was never built.
+x The whole factory, which was turned into a shopping centre. // The shopping centre was never built.
 ^ От завода оставили кирпичную трубу и один цех
 ? [detail] What is unusual about the skating rink?
 + It is indoors and operates in every season. // It is in the workshop and works «круглый год».
 ~ It is in a former factory building. // True, but the report also stresses that it never closes for the summer.
 - It opens only in winter. // «Круглый год».
-x It is the largest in the country. // No such claim is made.
+x It is the largest skating rink in the whole country. // No such claim is made.
 ^ каток, который будет работать круглый год
 ? [num] How long did the site stand empty?
 + Twelve years. // «Закрыли двенадцать лет назад, и всё это время территория стояла пустой».
@@ -299,12 +299,12 @@ x Three years. // Three thousand is the number of visitors.
 + The old man's cat, carried in secret. // A small grey head, a pet's name, fifteen years old, and animals are forbidden in the carriage.
 ~ A pet. // True, but the details let us say more: it was hidden because of the rule.
 - Something stolen. // That is what the narrator feared before the head appeared.
-x Sausage for the journey. // The sausage belonged to the narrator.
+x Sausage and bread for the long journey. // The sausage belonged to the narrator.
 ^ из чемодана показалась маленькая серая голова | С животными в этот вагон нельзя
 ? [cause] Why did the old man keep looking at the suitcase earlier?
 + He was anxious about the animal hidden inside. // The secret explains his silence and his watching.
 ~ He was worried about the suitcase. // True, but the story later shows what the worry was.
-- He was afraid the narrator would steal it. // Nothing suggests he distrusted the narrator.
+- He was afraid that the narrator would steal it. // Nothing suggests he distrusted the narrator.
 x The suitcase was new and expensive. // It was big and old.
 ^ Он всё время смотрел на чемодан и почти не разговаривал
 ? [tone] What do the narrator's actions at the end show?
@@ -316,7 +316,7 @@ x He reports the old man in the morning. // «Я ничего не сказал 
 ? [infer] What does «мы друг без друга не умеем» tell us?
 + The two are old companions who depend on each other. // He is eighty, she is fifteen: for a cat that too is old age.
 ~ He is very attached to his pet. // True, but he speaks of a bond that goes both ways.
-- He does not know how to look after a cat. // «Не умеем» here means cannot manage apart.
+- He does not really know how to look after a cat properly. // «Не умеем» here means cannot manage apart.
 x The cat is ill and needs a vet. // No illness is mentioned.
 ^ мне восемьдесят, ей пятнадцать
 ? [seq] What did the narrator nearly do before he understood?
@@ -341,13 +341,13 @@ x Leave the compartment. // He stayed and watched.
 ? [main] What exactly do the residents want?
 + That the builders keep to the legal hours for noise. // «Чтобы закон работал и на нашей улице».
 ~ Less noise from the building site. // True, but they ask for something precise: the legal hours.
-- That the building of the shopping centre be stopped. // «Мы не просим остановить стройку».
+- That the building of the shopping centre be stopped at once. // «Мы не просим остановить стройку».
 x Money from the construction company. // No compensation is asked for.
 ^ Мы не просим остановить стройку | чтобы закон работал и на нашей улице
 ? [infer] On a Sunday, how many hours of the builders' working day fall outside the law?
 + Four in the morning and three in the evening. // Work runs from six to eleven; at weekends noise is allowed from ten until eight.
 ~ Several hours at each end of the day. // True, but the letter gives figures to count with.
-- Two in the morning and three in the evening. // That is the weekday calculation, from eight.
+- Two in the morning and three more in the evening. // That is the weekday calculation, from eight.
 x None: Sunday work is legal all day. // At weekends noise may begin only at ten.
 ^ работы идут с шести утра до одиннадцати вечера, включая воскресенье | шуметь можно только с восьми до восьми, а в выходные — с десяти
 ? [infer] Why is «принять меры» in quotation marks?
@@ -445,7 +445,7 @@ x It is forbidden by traffic law. // The leaflet gives a medical reason, not a l
 ? [detail] What should the tablet be taken with?
 + Water, and not milk or juice. // «Запивать водой. Нельзя запивать молоком или соком».
 ~ A drink. // True, but the leaflet is specific about which.
-- Milk, to protect the stomach. // Milk makes the medicine work less well.
+- Milk, to protect the stomach lining. // Milk makes the medicine work less well.
 x Nothing: it is chewed dry. // It must be taken with water.
 ^ Таблетку нужно запивать водой
 ? [infer] An adult follows the instructions for the longest time allowed. How many tablets does he take?
@@ -476,20 +476,20 @@ x No: she is too young. // The minimum age is sixteen.
 ? [detail] What do volunteers receive?
 + A T-shirt, lunch and a concert ticket, but no pay. // «Денег мы не платим».
 ~ Some things in kind. // True, and the notice lists them.
-- A small payment and a T-shirt. // No money is paid.
+- A small payment for each day and a T-shirt to keep. // No money is paid.
 x Nothing at all. // Three things are given.
 ^ Каждому — футболка, обед и билет на вечерний концерт | Денег мы не платим
 ? [infer] Which volunteers will work with guests from the twin towns?
 + Those who know a foreign language. // «Волонтёры, знающие иностранный язык».
 ~ Those with a suitable skill. // True, and the notice names the skill.
 - Those over eighteen. // Age is not the criterion for this work.
-x Those on the morning shift. // The shift is not connected with this task.
+x Those who work on the morning shift. // The shift is not connected with this task.
 ^ Волонтёры, знающие иностранный язык, будут работать с гостями из городов-побратимов
 ? [infer] Can a volunteer on the afternoon shift use the ticket to the evening concert?
 + Hardly: the shift lasts until nine in the evening. // The second shift runs from three to nine.
 ~ It would be difficult. // True, and the hours show why.
 - Yes, easily: the shift ends at three. // That is the morning shift.
-x No: afternoon volunteers get no ticket. // Everyone gets one.
+x No: volunteers on the afternoon shift get no ticket. // Everyone gets one.
 ^ с девяти до трёх или с трёх до девяти
 ? [detail] Who needs written consent from parents?
 + Volunteers aged sixteen or seventeen. // From sixteen, and consent is needed by those under eighteen.
@@ -530,11 +530,11 @@ x Because 2V did not take part. // It took third place.
 + Good-humoured willingness to let the pupils really decide. // He will not interfere «даже если победят комиксы».
 ~ That he will respect the vote. // True, and the example makes it a joke at his own expense.
 - That he has forbidden comics. // He promises not to interfere.
-x That he wants the library to buy only comics. // Comics are the outcome he would like least.
+x That he wants the library to buy nothing but comics for the pupils. // Comics are the outcome he would like least.
 ^ Директор обещает не вмешиваться, «даже если победят комиксы»
 ? [detail] What will the money be spent on?
 + Library books chosen by the pupils' vote. // Both parts are stated.
 ~ Books for the school library. // True, and the text adds who chooses them.
 - A school trip. // No trip is mentioned.
-x Prizes for the winning class. // No prizes are mentioned.
+x Prizes for the class that won the competition. // No prizes are mentioned.
 ^ школа потратит на книги для библиотеки | Какие именно книги покупать, решат сами ученики

@@ -39,6 +39,19 @@ try {
     out.quick = await go('#v-lab [data-act="labGo"][data-m="quick"]:not([data-redo])');
     const levels = {}; for (const lv of ['x1', 'x1p', 'x2', 'x2p', 'x3']) levels[lv] = await fetch('data/lab/p' + lv + '.json').then(r => r.json()).then(j => (j.items || j.p || Object.values(j).find(Array.isArray) || []).length).catch(e => 'ERR');
     out.ladder = levels; return out;`)));
+  // still offline: a passage by ear keeps its text behind a player, the mock exam opens a held-back form, and Today has a plan
+  console.log('offline listening, exam, today:', JSON.stringify(await evalJs(`const w = ms => new Promise(r => setTimeout(r, ms)); const out = {}; const L = document.querySelector('#lab');
+    const hear = document.querySelector('#v-lab [data-act="labHear"]'); if (!hear) return { listening: 'no tile' }; hear.click(); await w(1500);
+    const nx = document.querySelector('#spc [data-act="labRead"][data-next]'); if (!nx) return { listening: 'no sheet' }; nx.click(); await w(2500);
+    out.player = !!L.querySelector('#lplb'); out.textHidden = !L.querySelector('#ptext'); out.questions = L.querySelectorAll('.pq').length;
+    document.querySelector('#lab [data-act="labQuit"]').click(); await w(800);
+    document.querySelector('#v-lab [data-act="labExam"]').click(); await w(1500);
+    const go = document.querySelector('#spc [data-act="labExGo"]'); if (!go) return Object.assign(out, { exam: 'no sheet' }); go.click(); await w(3000);
+    out.exam = ((L.querySelector('.phead') || {}).innerText || '').replace(/\\n/g, ' | ').slice(0, 60); out.clock = document.querySelector('#lcount').textContent;
+    const sv = JSON.parse(localStorage.getItem('rc3x') || '{}'); out.form = sv.form; out.parts = (sv.parts || []).length; out.examQuestions = (sv.parts || []).reduce((a, x) => a + x[3].length, 0);
+    document.querySelector('#lab [data-act="labQuit"]').click(); await w(500); document.querySelector('#lab [data-act="labQuit"]').click(); await w(900); localStorage.removeItem('rc3x');
+    document.querySelector('button[data-act="tab"][data-v="home"]').click(); await w(1500);
+    out.today = ((document.querySelector('#v-home .tday') || {}).innerText || 'no card').replace(/\\n+/g, ' | ').slice(0, 130); return out;`)));
   // still offline: a flashcard shows Russian only, turns over on a tap, and Back returns to it after an answer
   console.log('offline flashcards:', JSON.stringify(await evalJs(`const w = ms => new Promise(r => setTimeout(r, ms)); const out = {};
     document.querySelector('button[data-act="tab"][data-v="home"]').click(); await w(800);
