@@ -18,6 +18,7 @@ import { initFx, enableTilt } from './fx.js';
 import { offlineStatus, downloadAll, registerSW } from './offline.js';
 import { LAB_ACT, renderLab, labHooks, labOnSet, labBusy, labExport, labImport, labReset } from './lab.js';
 import { ICON_ACT, iconApply, iconExport, iconImport, iconClear, iconRestore } from './appicon.js';
+import { TODAY_ACT, todayHooks } from './today.js';
 
 VIEWS.cards = renderCards; VIEWS.stats = renderStats; VIEWS.set = renderSettings; VIEWS.lab = renderLab;
 labHooks.refresh = refreshView; labHooks.tab = () => TAB;
@@ -195,7 +196,8 @@ const ACT = {
   wtog(el) { el.classList.toggle('on'); sfx(el.classList.contains('on') ? 'on' : 'off'); hap(); },
   wgo() { const know = $('#wknow').classList.contains('on'); S.cur = +$('#wcur').value || S.cur; S.lessons = [S.cur]; S.types.c = $('#wverb').classList.contains('on'); S.ambience = $('#wamb').classList.contains('on'); if (know) markKnown(earlier(), true); S.seen = 1; save('both'); closeSheet(); sfx('done'); confetti(70); ambience(); },
 };
-Object.assign(ACT, LAB_ACT, ICON_ACT);
+Object.assign(ACT, LAB_ACT, ICON_ACT, TODAY_ACT);
+todayHooks.refresh = () => { if (TAB === 'home' && !SES && !labBusy()) renderHome(); };
 function onSet(k) {
   if (k.startsWith('lab')) labOnSet(k);
   if (SES && !SES.fin && RESTART_KEYS.has(k)) SES.restartOnClose = true;

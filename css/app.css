@@ -610,3 +610,16 @@ svg.chart .ar{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
 .icaddr{color:var(--ink);font-weight:700;word-break:break-all;-webkit-user-select:all;user-select:all}
 label.btn{cursor:pointer}
 .icfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+/* today's session */
+.tday{display:flex;flex-direction:column;gap:12px}
+.tsteps{display:flex;flex-direction:column;gap:11px}
+.tstep{display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;align-items:center}
+.tstep>i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13.5px var(--fb);font-style:normal;color:var(--mute);border:1.5px solid var(--line2)}
+.tstep>i .ic{width:16px;height:16px}
+.tstep b{display:block;font:700 15.5px var(--fb)}
+.tstep small{display:block;font-size:13px;color:var(--mute);margin-top:1px}
+.tstep.now>i{border-color:var(--acc);color:var(--acc)}
+.tstep.done>i{background:var(--good);border-color:var(--good);color:#0c1a10}
+.tstep.done b{color:var(--mute)}
+.tdone{display:flex;align-items:center;justify-content:center;gap:8px;font:700 15px var(--fb);color:var(--good);padding:4px 0 2px}
+.tdone .ic{width:18px;height:18px}

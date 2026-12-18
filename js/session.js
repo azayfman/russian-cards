@@ -492,6 +492,7 @@ export function closeSession() {
   const s = SES; if (!s) return; if (s.firstToday) { const n = streak(); n && celebQ.unshift({ streak: n, freeze: grantFreeze(n) }); }
   clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); try { s.wake && s.wake.release(); } catch (e) { } s.onClose && s.onClose();
   SES = null; $('#ses').hidden = true; document.body.classList.remove('in-session'); document.body.style.overflow = ''; { const e = $('#ses'); e.style.height = e.style.top = e.style.bottom = ''; } sbody.innerHTML = ''; sfoot.innerHTML = ''; flush(); hooks.refresh(); if (celebQ.length) setTimeout(showCeleb, 300);
+  window.dispatchEvent(new CustomEvent('rc-closed', { detail: { kind: 'cards', today: !!(s.opts && s.opts.today), n: s.right + s.wrong, right: s.right } }));
 }
 export function quitSession() { const s = SES; if (!s) return; if (!s.fin && (s.right + s.wrong > 0) && !MODES[s.mode].endless) finish(); else closeSession(); }
 export function updStressBtn() { $('#qStress').classList.toggle('on', !!S.stress); }

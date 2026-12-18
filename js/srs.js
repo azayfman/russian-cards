@@ -149,11 +149,11 @@ export function lessonQueue(ls) {
   rev.sort((a, b) => ST.cards[a.id].d - ST.cards[b.id].d);
   return [...learn, ...rev, ...nw.slice(0, Math.max(5, S.newPerDay))];
 }
-export function buildReview() {
+export function buildReview(max) {
   const q = reviewQueue(); let rest;
   if (S.mixNew === 'newFirst') rest = [...q.nw, ...q.rev]; else if (S.mixNew === 'revFirst') rest = [...q.rev, ...q.nw];
   else { rest = []; const a = q.rev, b = q.nw, t = a.length + b.length; let i = 0, j = 0; for (let k = 0; k < t; k++) { if (j >= b.length || (i < a.length && i / (a.length || 1) <= j / (b.length || 1))) rest.push(a[i++]); else rest.push(b[j++]); } }
-  const all = [...q.learn, ...rest]; return S.sessionSize > 0 ? all.slice(0, S.sessionSize) : all;
+  const all = [...q.learn, ...rest], cap = max > 0 ? max : S.sessionSize; return cap > 0 ? all.slice(0, cap) : all;
 }
 export function orderCards(a) {
   if (S.order === 'shuffle') return shuffle(a); if (S.order === 'hard') return a.slice().sort((x, y) => hardness(y) - hardness(x));

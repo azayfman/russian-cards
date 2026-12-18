@@ -352,6 +352,7 @@ function openSes(mode, extra) {
 function closeSes() {
   const s = LS; if (!s) return; clearTimeout(s.timer); clearInterval(s.clock); spHalt(); stopSpeak(); hideGloss(); $('#lcount').classList.remove('low'); if (s.firstToday) { const n = streak(); n && celebQ.unshift({ streak: n, freeze: grantFreeze(n) }); }
   LS = null; const e = $('#lab'); e.hidden = true; e.style.height = e.style.top = e.style.bottom = ''; document.body.classList.remove('in-session'); document.body.style.overflow = ''; lbody.innerHTML = ''; lfoot.innerHTML = ''; flushLab(); labHooks.refresh(); if (celebQ.length) setTimeout(showCeleb, 300);
+  window.dispatchEvent(new CustomEvent('rc-closed', { detail: { kind: s.mode, today: !!(s.today || (s.opts && s.opts.today)), n: s.right + s.wrong, right: s.right } }));
 }
 function head() { const s = LS; if (!s) return; $('#lprog').style.width = clamp(s.cleared / Math.max(1, s.total) * 100, 0, 100) + '%'; if (s.ex) { if (!s.fin) $('#lcount').textContent = s.ex.limit ? fmtSec(Math.max(0, s.ex.limit - s.ex.used)) : s.cleared + '/' + s.total; return; } if (!(s.mode === 'deep' && S.labTimer && !s.fin)) $('#lcount').textContent = s.cleared + '/' + s.total; }
 // Count one answer: the round's score, time, and (unless switched off) the day's goal, streak and XP.
@@ -378,11 +379,12 @@ async function startFill0(o = {}) { fixSet(); LOADERR = false;
   await labIndex(); const ls = o.n ? [o.n] : scopeLessons('s'), data = (await Promise.all(ls.map(n => file('s' + n)))).filter(Boolean); let pool = [];
   for (const d of data) for (const it of d.items) { const tag = d.tags[it[1]]; if (o.tag && tag[0] !== o.tag) continue; pool.push({ f: 's' + d.n, n: d.n, it, tag }); }
   if (o.redo) { pool = []; for (const f of Object.keys(LB.miss).filter(f => f[0] === 's')) { const d = await file(f); if (d) for (const it of d.items) if (missOf(f).has(it[0])) pool.push({ f, n: d.n, it, tag: d.tags[it[1]] }); } }
-  const N = o.count || S.labN, back = o.due ? await dueItems(N) : o.redo || o.tag ? [] : await dueItems(Math.max(2, Math.round(N / 4)));      // sentences whose day has come
+  const N = o.count || S.labN, back = o.due ? await dueItems(N) : o.redo || o.tag ? [] : await dueItems(o.today ? Math.ceil(N / 2) : Math.max(2, Math.round(N / 4)));      // sentences whose day has come
   if (o.due) pool = back;
   if (!pool.length) { LOADERR ? toast('Couldn’t load the sentences', 'Check the connection and try again', 'info') : toast(o.due ? 'Nothing is due yet' : o.redo ? 'Nothing to go over' : 'No sentences here yet', o.due ? nextDue() : o.redo ? '' : 'Pick another lesson', 'info'); sfx('err'); return; }
-  const taken = new Set(back.map(x => x.f + x.it[0]));
-  LS_NOTE = ''; const q = o.due ? shuffle(back) : o.redo ? shuffle(pool).slice(0, N) : shuffle([...back, ...draw(pool.filter(x => !taken.has(x.f + x.it[0])), Math.max(0, N - back.length), x => x.tag[0])]);
+  const taken = new Set(back.map(x => x.f + x.it[0])); let weak = [];
+  if (o.today && !o.redo) { const wk = new Set(weakTags(ls).slice(0, 3).map(t => tk(t.n, t.key))); weak = draw(pool.filter(x => wk.has(tk(x.n, x.tag[0])) && !taken.has(x.f + x.it[0])), Math.min(Math.round(N / 3), Math.max(0, N - back.length))); for (const x of weak) taken.add(x.f + x.it[0]); }
+  LS_NOTE = ''; const q = o.due ? shuffle(back) : o.redo ? shuffle(pool).slice(0, N) : shuffle([...back, ...weak, ...draw(pool.filter(x => !taken.has(x.f + x.it[0])), Math.max(0, N - back.length - weak.length), x => x.tag[0])]);
   closeSheets(); openSes('fill', { q, total: q.length, opts: o, redraw: () => { if (LS.cur && !LS.cur.done) showFill(true); } }); if (LS_NOTE) setTimeout(() => toast('Second lap', LS_NOTE, 'repeat'), 700); showFill();
 }
 function showFill(same) {
@@ -424,7 +426,7 @@ async function startQuick0(o = {}) { fixSet(); LOADERR = false;
   await labIndex(); let pool = []; const fs = o.redo ? Object.keys(LB.miss).filter(f => f[0] === 'q') : scopeLessons('q').map(n => 'q' + n);
   for (const f of fs) { const d = await file(f); if (d) for (const it of d.items) if (!o.redo || missOf(f).has(it[0])) pool.push({ f, n: d.n, it }); }
   if (!pool.length) { LOADERR ? toast('Couldn’t load the texts', 'Check the connection and try again', 'info') : toast(o.redo ? 'Nothing to retry' : 'No quick reads here yet', o.redo ? '' : 'Pick another lesson', 'info'); sfx('err'); return; }
-  LS_NOTE = ''; const q = o.redo ? shuffle(pool).slice(0, S.labQN) : draw(pool, S.labQN, x => x.it[1]);
+  LS_NOTE = ''; const QN = o.count || S.labQN, q = o.redo ? shuffle(pool).slice(0, QN) : draw(pool, QN, x => x.it[1]);
   closeSheets(); openSes('quick', { q, total: q.length, opts: o, hear: !!o.hear && !o.redo, redraw: () => { if (LS.cur && !LS.cur.done) showQuick(true); } }); if (LS_NOTE) setTimeout(() => toast('Second lap', LS_NOTE, 'repeat'), 700); showQuick();
 }
 const choicesH = (texts, qi, sel, struck) => `<div class="opts rdo">${texts.map((t, i) => `<div class="optw${struck && struck.has(i) ? ' struck' : ''}"><button class="opt${sel === i ? ' sel' : ''}" data-act="labPick" data-i="${i}"${qi != null ? ` data-q="${qi}"` : ''} aria-pressed="${sel === i}"><kbd>${'ABCD'[i]}</kbd><span>${esc(t)}</span></button>${S.labStrike ? `<button class="xbtn" data-act="labStrike" data-i="${i}"${qi != null ? ` data-q="${qi}"` : ''} aria-label="Cross out choice ${'ABCD'[i]}" aria-pressed="${!!(struck && struck.has(i))}">${ic('x')}</button>` : ''}</div>`).join('')}</div>`;
@@ -452,9 +454,9 @@ function quickPick(i) {
 function toastOnce(k, a, b) { if (META.seenTips['lab' + k]) return; META.seenTips['lab' + k] = 1; save(); setTimeout(() => toast(a, b, 'bulb'), 500); }
 
 // ----- analysis: a passage and its questions
-async function startDeep0(f, id, hear) { fixSet();
+async function startDeep0(f, id, hear, today) { fixSet();
   await labIndex(); const d = await file(f), P = d && d.items.find(p => p.id === id); if (!P) { toast('Couldn’t open that passage', 'Check the connection and try again', 'info'); sfx('err'); return; }
-  closeSheets(); spLoad(P.ru.flat(), P.ru.flatMap((x, pi) => x.map((t, si) => pi + '.' + si))); openSes('deep', { f, P, listen: f[0] === 'l' || !!hear, total: P.q.length, pick: P.q.map(() => null), ord: P.q.map(() => shuffle([0, 1, 2, 3])), struck: P.q.map(() => new Set()), en: false, looked: 0, redraw: () => { if (!LS.fin) { const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; } } });
+  closeSheets(); spLoad(P.ru.flat(), P.ru.flatMap((x, pi) => x.map((t, si) => pi + '.' + si))); openSes('deep', { f, P, today: !!today, listen: f[0] === 'l' || !!hear, total: P.q.length, pick: P.q.map(() => null), ord: P.q.map(() => shuffle([0, 1, 2, 3])), struck: P.q.map(() => new Set()), en: false, looked: 0, redraw: () => { if (!LS.fin) { const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; } } });
   if (S.labTimer) startClock(LS);
   showPass(); toastOnce(LS.listen ? 'hear' : 'deep', LS.listen ? 'Read the questions, then listen' : 'Answer all the questions, then submit', LS.listen ? 'The text stays hidden until you submit your answers.' : 'You can change an answer until you submit. Nothing is marked before that.');
 }
@@ -688,7 +690,16 @@ export function labOnSet(k) {
   if (k === 'labSlow') { const b = $('#lpsp'); if (b) { b.textContent = S.labSlow ? '0.8×' : '1×'; b.setAttribute('aria-pressed', !!S.labSlow); } }
   if (k === 'labTimer' && LS && LS.mode === 'deep' && !LS.ex && !LS.fin) { clearInterval(LS.clock); if (S.labTimer) startClock(LS); head(); }
 }
-export const labBusy = () => !!LS;
+export const labBusy = () => !!LS || STARTING;
+// ---------------------------------------------------------------- for the Today session on the Study screen
+export async function labToday() {
+  fixSet(); await labIndex(); if (!IX.ok) { IX = null; return null; }
+  const sl = scopeLessons('s'), ql = scopeLessons('q'), next = (kind, keys) => { for (const k of keys) { const u = (IX[kind][k] || []).find(p => !LB.pass[kind + k + ':' + p[0]]); if (u) return { f: kind + k, id: u[0], words: u[5], nq: u[4] }; } return null; };
+  return { sent: sl.reduce((a, n) => a + sTotal(n), 0), due: dueKeys().length, weak: weakTags(sl).slice(0, 3).map(t => t.title), quick: ql.reduce((a, n) => a + (IX.q[n] || 0), 0), pass: next('p', [...scopeLessons('p').map(String), S.labLevel]), hear: next('l', [S.labLLevel, ...LVK]) };
+}
+export function labStart(kind, o = {}) {
+  if (kind === 'fill') startFill({ count: o.n, today: true }); else if (kind === 'quick' || kind === 'hearq') startQuick({ count: o.n, hear: kind === 'hearq', today: true }); else if (kind === 'deep' || kind === 'hear') startDeep(o.f, o.id, false, true);
+}
 document.addEventListener('keydown', e => {
   const s = LS; if (!s || sheetOpen() || !$('#modal').hidden) return; const k = e.key, inField = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
   if (k === 'Escape') return LAB_ACT.labQuit();

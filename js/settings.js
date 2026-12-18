@@ -31,7 +31,7 @@ export const SECTIONS = () => [
     tog('highContrast', 'High contrast', 'Stronger borders and text'), tog('tabLabels', 'Labels under the tab icons'),
     tog('stress', 'Stress marks', 'Mark the stressed vowel in Russian words'), tog('stressTint', 'Colour the stressed vowel', 'Adds colour on top of the mark'), tog('notes', 'Grammar notes', 'Plurals, cases and other notes in parentheses'), tog('tag', 'Lesson tag on cards'), tog('showState', 'New / learning / review label on cards'),
     seg('flipAnim', 'Card turn', '', [['flip', 'Flip'], ['fade', 'Fade'], ['slide', 'Slide'], ['none', 'Instant']]), tog('stackFx', 'Card stack', 'Show the next cards peeking out behind'),
-    tog('homeQuests', 'Daily orders on the Study screen'), tog('homeModes', 'Practice modes on the Study screen'), tog('homeTrainers', 'Trainers on the Study screen'), tog('homeWod', 'Word of the day'), tog('homeProg', 'Lesson progress on the Study screen')]; }],
+    tog('homeToday', 'Today’s session on the Study screen', 'Cards, sentences and a text in one sitting'), tog('homeQuests', 'Daily orders on the Study screen'), tog('homeModes', 'Practice modes on the Study screen'), tog('homeTrainers', 'Trainers on the Study screen'), tog('homeWod', 'Word of the day'), tog('homeProg', 'Lesson progress on the Study screen')]; }],
   ['Motion and effects', 'sparkle', () => [
     tog('fx', 'Living painting', 'The painting moves: depth, drift, weather and light. Off shows it as a still image'), rg('fxIntensity', 'Strength of all effects'),
     seg('fxQuality', 'Rendering quality', 'Auto lowers detail if frames drop', [['auto', 'Auto'], ['low', 'Low'], ['med', 'Medium'], ['high', 'High']]), seg('fxFps', 'Frame rate limit', 'Lower saves battery', [[30, '30'], [60, '60'], [120, '120']]),
