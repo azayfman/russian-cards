@@ -3,20 +3,22 @@
 // then a mixed review. Every numbered word of the lesson is on a W: line.
 // Level of Lesson 6: past only of быть; жить and работать in the present (also for plans: завтра я работаю);
 // prepositional only of nouns (в городе, на заводе), no adjective or этот in the prepositional, no future.
+// English patterns with "Dad's", "store's" and the like are there because the matcher reads a noun + 's as a
+// possessive (Dad's = Dads), so "Dad's probably at work" needs its own wording.
 
 # byl | Был, была, было, были | The past of быть agrees with the subject: он был, она была, оно было, они были
 
 R: Позавчера был снег.
-r: Позавчера шёл снег
+r: Позавчера [шёл|падал] снег
 E: It snowed the day before yesterday.
-e: {the day before yesterday ; [it snowed|it was snowing|there was snow]}
+e: {[the day before yesterday|two days ago] ; [it snowed|it was snowing|there was snow]}
 D: 1
 W: 26 3
 
 R: Кто был в аптеке?
 E: Who was at the pharmacy?
 e: Who was [at|in] the [pharmacy|drugstore]
-e: Who has been to the [pharmacy|drugstore]
+e: Who [has been|went] to the [pharmacy|drugstore]
 D: 1
 W: 3 0
 
@@ -35,10 +37,10 @@ D: 1
 W: 3 8
 
 R: Бабушка и дедушка были в поликлинике.
-r: [Бабушка и дедушка|Мои бабушка и дедушка] были в поликлинике
+r: [Бабушка и дедушка|Мои бабушка и дедушка|Моя бабушка и мой дедушка] были в поликлинике
 E: Grandma and Grandpa were at the clinic.
-e: [my|] [grandma|grandmother] and [my|] [grandpa|grandfather] were [at|in] the [clinic|outpatient clinic]
-e: My grandparents were [at|in] the [clinic|outpatient clinic]
+e: [my|] [grandma|grandmother] and [my|] [grandpa|grandfather] [were at|were in|went to] [the clinic|a clinic|the outpatient clinic|an outpatient clinic]
+e: My grandparents [were at|were in|went to] [the clinic|a clinic|the outpatient clinic|an outpatient clinic]
 D: 1
 W: 1 11 3 27
 
@@ -46,12 +48,14 @@ R: Позавчера мы все были в театре.
 r: {позавчера ; [мы все|все мы] были в театре}
 r: Мы [все позавчера|позавчера все] были в театре
 E: The day before yesterday we were all at the theater.
-e: {the day before yesterday ; [we were all|all of us were|we all were] [at|in] the theater}
+e: {[the day before yesterday|two days ago] ; [we were all|all of us were|we all were] [at|in] the theater}
+e: {[the day before yesterday|two days ago] ; [we all went|all of us went] to the theater}
 D: 2
 W: 26 6 3
 
 R: Ночью дядя был на заводе, а тётя была дома.
-r: {ночью ; [мой|] дядя был на заводе} а [моя|] тётя была дома
+r: {ночью ; [мой|] дядя был на заводе} а [моя|] тётя [была|] дома
+r: [Мой|] дядя ночью был на заводе а [моя|] тётя [была|] дома
 E: At night my uncle was at the factory, and my aunt was at home.
 e: {[at night|during the night] ; my uncle was [at|in] the [factory|plant]} [and|while|but] my aunt was [at home|home]
 D: 2
@@ -67,13 +71,15 @@ W: 16
 
 R: Кто живёт в квартире номер пять?
 r: Кто живёт в квартире [номер|] [пять|5]
+r: Кто живёт в пятой квартире
 E: Who lives in apartment number five?
-e: Who [lives|is living] in apartment [number|] five
+e: Who [lives|is living] in [apartment|flat] [number|no|] five
 D: 1
 W: 16
 
 R: Вы живёте близко или далеко?
 r: [Вы живёте|Ты живёшь] [близко или далеко|далеко или близко]
+r: [Вы [близко или далеко|далеко или близко] живёте|Ты [близко или далеко|далеко или близко] живёшь]
 E: Do you live close by or far away?
 e: Do you live [close by|close|nearby|near] or [far away|far]
 e: Do you live [far away|far] or [close by|close|nearby|near]
@@ -81,17 +87,20 @@ D: 1
 W: 16 2 10
 
 R: Где живут твои бабушка и дедушка?
-r: Где живут [твои|ваши] бабушка и дедушка
+r: Где живут [твои бабушка и дедушка|ваши бабушка и дедушка|твоя бабушка и твой дедушка|ваша бабушка и ваш дедушка]
 r: Где [твои|ваши] бабушка и дедушка живут
 E: Where do your grandmother and grandfather live?
 e: Where do your [grandmother|grandma] and [your|] [grandfather|grandpa] live
-e: Where do your grandparents live
+e: Where are your [grandmother|grandma] and [your|] [grandfather|grandpa] living
+e: Where [do your grandparents live|are your grandparents living]
 D: 1
 W: 16 1 11
 
 R: Мои сёстры живут не здесь, а в Москве.
 r: Мои сёстры живут не [здесь|тут] а в Москве
 r: Мои сёстры живут в Москве а не [здесь|тут]
+r: Мои сёстры [не живут [здесь|тут]|[здесь|тут] не живут|живут не [здесь|тут]] они живут в Москве
+r: Мои сёстры [не живут [здесь|тут]|[здесь|тут] не живут] а живут в Москве
 E: My sisters don't live here, they live in Moscow.
 e: My sisters do not live here [they live|but|but they live] in Moscow
 e: My sisters live in Moscow [not|and not] here
@@ -116,14 +125,15 @@ D: 1
 W: 32 17
 
 R: Бабушка уже не работает.
-r: [Бабушка|Моя бабушка] уже не работает
+r: [Бабушка|Моя бабушка] [уже|больше] не работает
 E: Grandma doesn't work anymore.
-e: [my|] [grandma|grandmother] [does not work|is not working] [anymore|any more]
+e: [my|] [grandma|grandmother] [does not work|is not working] [anymore|any more|any longer]
 e: [my|] [grandma|grandmother] no longer works
 D: 1
 W: 1 32
 
 R: Анна и Ирина работают в больнице.
+r: Анна и Ирина работают в госпитале
 E: Anna and Irina work at a hospital.
 e: Anna and Irina [work|are working] [at|in] [a|the] hospital
 D: 1
@@ -131,9 +141,11 @@ W: 32
 
 R: Вы работаете днём или ночью?
 r: [Вы работаете|Ты работаешь] [днём или ночью|ночью или днём]
+r: [Вы [днём или ночью|ночью или днём] работаете|Ты [днём или ночью|ночью или днём] работаешь]
 E: Do you work during the day or at night?
 e: [Do you work|Are you working] [during the day|in the daytime|by day] or at night
 e: [Do you work|Are you working] at night or [during the day|in the daytime|by day]
+e: [Do you work|Are you working] [by day or by night|by night or by day]
 e: Do you work days or nights
 D: 1
 W: 32 14 25
@@ -163,9 +175,10 @@ W: 37 9
 
 R: Эти газеты ваши?
 r: Эти газеты [ваши|твои]
+r: Это [ваши|твои] газеты
 E: Are these newspapers yours?
-e: Are these newspapers yours
-e: Are these your newspapers
+e: Are these [newspapers|papers] yours
+e: Are these your [newspapers|papers]
 D: 1
 W: 37
 
@@ -176,7 +189,7 @@ D: 1
 W: 37
 
 R: Все эти машины наши.
-r: [Все эти машины|Эти машины все] наши
+r: [Все эти [машины|автомобили]|Эти [машины|автомобили] все] наши
 E: All these cars are ours.
 e: All [of|] these cars are ours
 e: These cars are all ours
@@ -191,6 +204,7 @@ D: 1
 W: 37 15 33
 
 R: Это моя тётя, а эта девушка — её дочь.
+r: Это моя тётя а эта девочка её дочь
 E: This is my aunt, and this girl is her daughter.
 e: This is my aunt [and|while] this [girl|young woman] is her daughter
 D: 2
@@ -199,14 +213,16 @@ W: 37 33
 # tot | Тот, та, то, те | That, those: тот дом, та девушка, то кольцо, те курсанты, often against этот
 
 R: Тот магазин сегодня не работает.
-r: {сегодня ; тот магазин не работает}
+r: {сегодня ; тот магазин [не работает|закрыт]}
+r: Тот магазин сегодня закрыт
 E: That store is closed today.
 e: {today ; that [store|shop] [is closed|is not open]}
+e: {today ; that [store's|shop's] [closed|not open]}
 D: 1
 W: 34 32
 
 R: Та девушка — твоя подруга?
-r: Та девушка [твоя|ваша] подруга
+r: Та [девушка|девочка] [твоя|ваша] подруга
 E: Is that girl your friend?
 e: Is that [girl|young woman] your [friend|girlfriend]
 D: 1
@@ -215,21 +231,21 @@ W: 34
 R: Тот дом — наш, а этот — их.
 r: Тот дом наш а этот [дом|] их
 E: That house is ours, and this one is theirs.
-e: That house is ours [and|while|but] this [one|] is theirs
+e: That house is ours [and|while|but] this [one|house|] is theirs
 D: 1
 W: 34 37
 
 R: То кольцо — её, а это — моё.
 r: То кольцо её а это [кольцо|] моё
 E: That ring is hers, and this one is mine.
-e: That ring is hers [and|while|but] this [one|] is mine
+e: That ring is hers [and|while|but] this [one|ring|] is mine
 D: 1
 W: 34 37
 
 R: Те курсанты были на поле, а эти — в классе.
-r: Те курсанты были на поле а эти [были|] в классе
+r: Те курсанты были на поле а эти [курсанты|] [были|] в классе
 E: Those cadets were in the field, and these were in the classroom.
-e: Those cadets were [in|on] the field [and|while|but] these [ones|] were in [the classroom|class]
+e: Those cadets were [in|on] the field [and|while|but] these [ones|cadets|] [were|] in [the classroom|class]
 D: 2
 W: 34 3 37
 
@@ -244,12 +260,12 @@ D: 1
 W: 5
 
 R: Завтра я работаю утром.
-r: Я [завтра работаю утром|работаю завтра утром]
+r: Я [завтра работаю утром|работаю завтра утром|завтра утром работаю]
 r: Завтра утром я работаю
 E: Tomorrow I'm working in the morning.
-e: {tomorrow ; I [am working|work] in the morning}
-e: I [am working|work] tomorrow morning
-e: Tomorrow morning I [am working|work]
+e: {tomorrow ; I [am working|work|will work|will be working] in the morning}
+e: I [am working|work|will work|will be working] tomorrow morning
+e: Tomorrow morning I [am working|work|will work|will be working]
 D: 1
 W: 18 32 36
 
@@ -257,7 +273,7 @@ R: Ночью мы не работаем.
 r: {ночью ; мы не работаем}
 r: Мы ночью не работаем
 E: We don't work at night.
-e: {at night ; we [do not work|are not working]}
+e: {[at night|during the night] ; we [do not work|are not working]}
 e: We do not work nights
 D: 1
 W: 25 32
@@ -266,7 +282,7 @@ R: Послезавтра Антон и Нина не работают.
 r: {послезавтра ; Антон и Нина не работают}
 r: Антон и Нина послезавтра не работают
 E: Anton and Nina aren't working the day after tomorrow.
-e: {the day after tomorrow ; Anton and Nina [are not working|do not work]}
+e: {the day after tomorrow ; Anton and Nina [are not working|do not work|will not be working|will not work]}
 D: 1
 W: 28 32
 
@@ -274,21 +290,24 @@ R: Вчера вечером все были в клубе.
 r: {вчера вечером ; все были в клубе}
 r: Все вчера вечером были в клубе
 E: Yesterday evening everyone was at the club.
-e: {[yesterday evening|last night] ; [everyone|everybody] was [at|in] the club}
+e: {[yesterday evening|last night|last evening] ; [everyone|everybody] was [at|in] the club}
+e: {[yesterday evening|last night|last evening] ; [everyone|everybody] went to the club}
 D: 2
 W: 8 5 6 3
 
 R: Сегодня утро ясное, а вчера был туман.
-r: Сегодня [утро ясное|ясное утро] а вчера был туман
+r: Сегодня [утро ясное|ясное утро] [а|но] вчера был туман
+r: [Утро сегодня ясное|Сегодня утром ясно] [а|но] вчера был туман
 E: This morning is clear, but yesterday it was foggy.
-e: [This morning is clear|This morning it is clear|It is a clear morning today|Today the morning is clear|Today is a clear morning|Today it is a clear morning] [and|but|while|whereas] yesterday [it was foggy|there was fog|there was a fog]
+e: [This morning is clear|This morning it is clear|It is a clear morning today|Today the morning is clear|The morning is clear today|Today is a clear morning|Today it is a clear morning] [and|but|while|whereas] [yesterday it was foggy|yesterday there was fog|yesterday there was a fog|yesterday was foggy|it was foggy yesterday|there was fog yesterday]
 D: 2
 W: 35 8 3
 
 R: Когда ты был в поликлинике — позавчера?
 r: Когда [ты был|ты была|вы были] в поликлинике позавчера
 E: When were you at the clinic, the day before yesterday?
-e: When were you [at|in] the [clinic|outpatient clinic] the day before yesterday
+e: When were you [at|in] the [clinic|outpatient clinic] [the day before yesterday|two days ago]
+e: When did you go to the [clinic|outpatient clinic] [the day before yesterday|two days ago]
 D: 2
 W: 20 3 27 26
 
@@ -317,6 +336,7 @@ W: 4 3
 R: Наш завод недалеко.
 E: Our factory isn't far away.
 e: Our [factory|plant] is not far [away|from here|]
+e: Our [factory's|plant's] not far [away|from here|]
 D: 1
 W: 23 17
 
@@ -339,8 +359,11 @@ r: [Наверное|Наверно] [папа|отец|мой папа|мой �
 r: [Наверное|Наверно] сейчас [папа|отец|мой папа|мой отец] на работе
 r: [Папа|Отец|Мой папа|Мой отец] сейчас [наверное|наверно] на работе
 r: [Папа|Отец|Мой папа|Мой отец] [наверное|наверно] сейчас на работе
+r: Сейчас [папа|отец|мой папа|мой отец] [наверное|наверно] на работе
+r: Сейчас [наверное|наверно] [папа|отец|мой папа|мой отец] на работе
 E: Dad is probably at work now.
 e: [Dad|Father|My dad|My father] is probably at work [now|right now]
+e: [Dad's|Father's|My dad's|My father's] probably at work [now|right now]
 e: Probably [Dad|Father|my dad|my father] is at work [now|right now]
 D: 1
 W: 22 31
@@ -349,21 +372,22 @@ R: Кажется, их деревня очень далеко.
 r: [Кажется их деревня|Их деревня кажется] очень далеко
 E: It seems their village is very far away.
 e: It seems [that|] their village is very far [away|]
+e: [It seems like|It looks like] their village is very far [away|]
 e: Their village seems [to be|] very far [away|]
-e: It looks like their village is very far [away|]
 D: 2
 W: 19 13 10
 
 R: Конечно, все курсанты живут в казарме.
-r: [Конечно все курсанты|Все курсанты конечно] живут в казарме
+r: [Конечно все курсанты|Все курсанты конечно] живут в [казарме|казармах]
 E: Of course all the cadets live in the barracks.
-e: [Of course|Certainly] [all the cadets|all of the cadets|all cadets] live in the barracks
-e: [Of course|Certainly] the cadets all live in the barracks
+e: [Of course|Certainly] [all the cadets|all of the cadets|all cadets] live in [the|] barracks
+e: [Of course|Certainly] the cadets all live in [the|] barracks
+e: [All the cadets|All of the cadets|All cadets] live in [the|] barracks of course
 D: 2
 W: 21 6 16
 
 R: Это правда, что твой дедушка работает на заводе?
-r: Это правда что [твой|ваш] дедушка работает на заводе
+r: [Это|] правда что [твой|ваш] дедушка работает на заводе
 E: Is it true that your grandpa works at a factory?
 e: Is it true [that|] your [grandpa|grandfather] [works|is working] [at|in] [a|the] [factory|plant]
 D: 3
@@ -382,6 +406,7 @@ R: Её дядя — инженер, он работает на заводе.
 r: Её дядя инженер [он|и|и он] работает на заводе
 E: Her uncle is an engineer; he works at a factory.
 e: Her uncle is an engineer [and|] he [works|is working] [at|in] [a|the] [factory|plant]
+e: Her uncle's an engineer [and|] he works [at|in] [a|the] [factory|plant]
 e: Her uncle is an engineer [who works|working] [at|in] [a|the] [factory|plant]
 e: Her uncle is an engineer at [a|the] [factory|plant]
 D: 2
@@ -391,12 +416,13 @@ R: Где работает ваш новый механик — в гараже?
 r: Где [работает [ваш|твой] новый механик|[ваш|твой] новый механик работает] в гараже
 E: Where does your new mechanic work, in the garage?
 e: [Where does your new mechanic work|Where is your new mechanic working] [in|at] the garage
+e: [Where does your new mechanic work|Where is your new mechanic working] at a garage
 D: 2
 W: 32
 
 R: Какая погода была вчера в деревне?
-r: Какая [погода была|была погода] {вчера ; в деревне}
-r: Какая вчера [была погода|погода была] в деревне
+r: Какая {[погода была|была погода] ; вчера ; в деревне}
+r: Какая погода {была ; вчера ; в деревне}
 E: What was the weather like in the country yesterday?
 e: [What was the weather like|What was the weather|How was the weather] {in the [country|countryside|village] ; yesterday}
 D: 2
@@ -405,6 +431,7 @@ W: 3 8 13
 R: Где вчера утром был капитан Иванов?
 r: Где [был капитан Иванов вчера утром|был вчера утром капитан Иванов|капитан Иванов был вчера утром]
 E: Where was Captain Ivanov yesterday morning?
+e: Where was Capt Ivanov yesterday morning
 D: 2
 W: 8 36 3
 
@@ -416,10 +443,11 @@ D: 3
 W: 8 3 6
 
 R: Когда папа на работе, мама и бабушка дома.
-r: Когда [мой|] [папа|отец] на работе [мама|мать] и бабушка дома
-r: [Мама|Мать] и бабушка дома когда [мой|] [папа|отец] на работе
+r: Когда [мой|] [папа|отец] на работе [мама и бабушка|мать и бабушка|моя мама и бабушка|моя мать и бабушка|моя мама и моя бабушка|моя мать и моя бабушка|мои мама и бабушка] дома
+r: [Мама и бабушка|Мать и бабушка|Моя мама и бабушка|Моя мать и бабушка|Моя мама и моя бабушка|Моя мать и моя бабушка|Мои мама и бабушка] дома когда [мой|] [папа|отец] на работе
 E: When Dad is at work, Mom and Grandma are at home.
 e: When [Dad|my dad|Father|my father] is at work [Mom|my mom|Mother|my mother] and [Grandma|my grandma|Grandmother|my grandmother] are [at home|home]
+e: When [Dad's|my dad's|Father's|my father's] at work [Mom|my mom|Mother|my mother] and [Grandma|my grandma|Grandmother|my grandmother] are [at home|home]
 e: [Mom|My mom|Mother|My mother] and [Grandma|my grandma|Grandmother|my grandmother] are [at home|home] when [Dad|my dad|Father|my father] is at work
 D: 3
 W: 20 31 1

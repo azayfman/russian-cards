@@ -11,6 +11,7 @@ W: 15
 R: Мы отмечаем День независимости в июле.
 r: {в июле ; мы [отмечаем|празднуем] День независимости}
 r: Мы в июле [отмечаем|празднуем] День независимости
+r: Мы [отмечаем|празднуем] в июле День независимости
 E: We celebrate Independence Day in July.
 e: {in July ; we [celebrate|mark|observe] Independence Day}
 D: 1
@@ -19,28 +20,30 @@ W: 16
 R: Мой отец служил в армии до распада Советского Союза.
 r: {до распада [Советского Союза|СССР] ; [мой отец|мой папа|отец|папа] [служил|был] в армии}
 r: [Мой отец|Мой папа|Отец|Папа] до распада [Советского Союза|СССР] [служил|был] в армии
+r: {до того как распался [Советский Союз|СССР] ; [мой отец|мой папа|отец|папа] [служил|был] в армии}
 E: My father served in the army until the collapse of the Soviet Union.
-e: {[until|before] the [collapse|breakup|break up|fall|dissolution|disintegration] of the [Soviet Union|USSR] ; my [father|dad] [served|was] in the army}
-e: {[until|before] the [Soviet Union|USSR] [collapsed|broke up|fell apart|fell] ; my [father|dad] [served|was] in the army}
+e: {[until|up until|before] the [collapse|breakup|break up|fall|dissolution|disintegration] of the [Soviet Union|USSR] ; my [father|dad] [served|was|had served|had been] in the army}
+e: {[until|up until|before] the [Soviet Union|USSR] [collapsed|broke up|fell apart|fell] ; my [father|dad] [served|was|had served|had been] in the army}
 D: 2
-W: 31
+W: 31 35
 
 R: После образования нового государства многие жители покинули страну.
-r: {после образования нового государства ; многие жители [покинули страну|уехали из страны]}
-r: Многие жители после образования нового государства [покинули страну|уехали из страны]
+r: {после образования нового государства ; [многие жители|многие из жителей] [покинули страну|уехали из страны]}
+r: [Многие жители|Многие из жителей] после образования нового государства [покинули страну|уехали из страны]
+r: После образования нового государства страну покинули [многие жители|многие из жителей]
 E: After the formation of the new state, many residents left the country.
-e: {after the [formation|creation|founding|establishment] of [the|a] new state ; many [residents|inhabitants|of the residents|of the inhabitants] left the country}
-e: {after [the|a] new state [was formed|was created|was founded|was established] ; many [residents|inhabitants|of the residents|of the inhabitants] left the country}
+e: {after the [formation|creation|founding|establishment] of [the|a] new state ; [many|a lot of|lots of|many of the|a lot of the|lots of the] [residents|inhabitants] left the country}
+e: {after [the|a] new state [was formed|was created|was founded|was established] ; [many|a lot of|lots of|many of the|a lot of the|lots of the] [residents|inhabitants] left the country}
 D: 2
 W: 17
 
 R: В прошлом году в этой стране произошёл государственный переворот.
-r: [В прошлом году в этой стране|В этой стране в прошлом году] [произошёл|был] (государственный) переворот
-r: В прошлом году произошёл (государственный) переворот в этой стране
-r: В этой стране произошёл (государственный) переворот в прошлом году
+r: [В прошлом году в этой стране|В этой стране в прошлом году] [произошёл|был|случился] (государственный) переворот
+r: В прошлом году [произошёл|случился] (государственный) переворот в этой стране
+r: В этой стране [произошёл|случился] (государственный) переворот в прошлом году
 E: Last year there was a coup in this country.
-e: {last year ; there was a [coup|coup d'etat|coup d'état] in this country}
-e: {last year ; a [coup|coup d'etat|coup d'état] [took place|happened|occurred] in this country}
+e: {last year ; in this country ; there was a [coup|coup d'etat|coup d'état]}
+e: {last year ; in this country ; a [coup|coup d'etat|coup d'état] [took place|happened|occurred]}
 e: {last year ; this country had a [coup|coup d'etat|coup d'état]}
 D: 2
 W: 6
@@ -49,17 +52,19 @@ R: Эти старые церкви — часть нашего наследия
 r: Эти старые церкви (это) часть нашего наследия
 r: Эти старые церкви являются частью нашего наследия
 E: These old churches are part of our heritage.
-e: [These|Those] old churches are (a) part of our heritage
+e: [These|Those] old churches are (a) part of our [heritage|legacy]
 D: 2
 W: 14
 
 R: Многие связывают распад Советского Союза с именем Горбачёва.
 r: [Многие|Многие люди] связывают распад [Советского Союза|СССР] с [именем Горбачёва|Горбачёвым]
+r: Распад [Советского Союза|СССР] [многие|многие люди] связывают с [именем Горбачёва|Горбачёвым]
 E: Many people associate the collapse of the Soviet Union with Gorbachev's name.
-e: [Many|Many people|A lot of people|Lots of people] [associate|link|connect] the [collapse|breakup|break up|fall|dissolution|disintegration] of the [Soviet Union|USSR] with [Gorbachev|Gorbachev's name|the name of Gorbachev|the name Gorbachev]
-e: [Many|Many people|A lot of people|Lots of people] link the [collapse|breakup|break up|fall|dissolution|disintegration] of the [Soviet Union|USSR] to [Gorbachev|Gorbachev's name|the name of Gorbachev]
+e: [Many|Many people|A lot of people|Lots of people] [associate|link|connect] [the [collapse|breakup|break up|fall|dissolution|disintegration] of the [Soviet Union|USSR]|the [Soviet Union's|USSR's] [collapse|breakup|break up|fall|dissolution|disintegration]] with [Gorbachev|Gorbachev's name|the name of Gorbachev|the name Gorbachev]
+e: [Many|Many people|A lot of people|Lots of people] link [the [collapse|breakup|break up|fall|dissolution|disintegration] of the [Soviet Union|USSR]|the [Soviet Union's|USSR's] [collapse|breakup|break up|fall|dissolution|disintegration]] to [Gorbachev|Gorbachev's name|the name of Gorbachev|the name Gorbachev]
+e: [Many|Many people|A lot of people|Lots of people] [associate|link|connect] [Gorbachev|Gorbachev's name|the name of Gorbachev|the name Gorbachev] with the [collapse|breakup|break up|fall|dissolution|disintegration] of the [Soviet Union|USSR]
 D: 3
-W: 34 31
+W: 34 31 35
 
 # v.diplomacy | Embassies and diplomats | Ambassadors, the Foreign Ministry, treaties and cooperation
 
@@ -88,33 +93,36 @@ R: Договор о взаимной помощи подписали в Мос�
 r: Договор о взаимной помощи [подписали|был подписан|подписан] в Москве
 r: В Москве [подписали|был подписан|подписан] договор о взаимной помощи
 E: The mutual assistance treaty was signed in Moscow.
-e: {in Moscow ; [the|a] mutual [assistance|aid] [treaty|agreement|pact] was signed}
-e: {in Moscow ; the [treaty|agreement|pact] [on|of] mutual [assistance|aid] was signed}
-e: {in Moscow ; a [treaty|pact] [on|of] mutual [assistance|aid] was signed}
-e: {in Moscow ; an agreement [on|of] mutual [assistance|aid] was signed}
+e: {in Moscow ; [the|a] mutual [assistance|aid] [treaty|agreement|pact] [was signed|has been signed]}
+e: {in Moscow ; the [treaty|agreement|pact] [on|of] mutual [assistance|aid] [was signed|has been signed]}
+e: {in Moscow ; a [treaty|pact] [on|of] mutual [assistance|aid] [was signed|has been signed]}
+e: {in Moscow ; an agreement [on|of] mutual [assistance|aid] [was signed|has been signed]}
 e: {in Moscow ; they signed [the|a] mutual [assistance|aid] [treaty|agreement|pact]}
-e: {in Moscow ; they signed the [treaty|agreement|pact] [on|of] mutual [assistance|aid]}
+e: {in Moscow ; they signed [the [treaty|agreement|pact]|a [treaty|pact]|an agreement] [on|of] mutual [assistance|aid]}
 D: 2
 W: 0
 
 R: Встреча послов укрепила отношения между странами.
 r: Встреча послов укрепила отношения между [странами|этими странами]
 E: The ambassadors' meeting strengthened relations between the countries.
-e: The [ambassadors'|ambassadors] meeting [strengthened|has strengthened] [relations|the relations|ties|the ties] between the countries
-e: The meeting of (the) ambassadors [strengthened|has strengthened] [relations|the relations|ties|the ties] between the countries
+e: The [ambassadors'|ambassadors] meeting [strengthened|has strengthened|reinforced|has reinforced|consolidated|has consolidated] [relations|the relations|ties|the ties] between the countries
+e: The meeting [of|between] (the) ambassadors [strengthened|has strengthened|reinforced|has reinforced|consolidated|has consolidated] [relations|the relations|ties|the ties] between the countries
 D: 2
 W: 38 27
 
 R: МИД России сообщил, что посольство будет закрыто.
 r: [МИД России|Российский МИД] [сообщил|объявил] что посольство [будет закрыто|закроют|закроется]
-r: Министерство иностранных дел России [сообщило|объявило] что посольство [будет закрыто|закроют|закроется]
+r: [Министерство иностранных дел России|Российское министерство иностранных дел] [сообщило|объявило] что посольство [будет закрыто|закроют|закроется]
 E: The Russian Foreign Ministry announced that the embassy would be closed.
-e: [The Russian Foreign Ministry|The Russian Ministry of Foreign Affairs|Russia's Foreign Ministry|Russia's Ministry of Foreign Affairs|The Foreign Ministry of Russia|The Ministry of Foreign Affairs of Russia|The Russian MFA] [announced|reported|said|stated|has announced|has reported|has said|has stated] (that) the embassy [will be closed|would be closed|is going to be closed|was going to be closed|is to be closed|was to be closed|will close|would close]
+e: [The Russian Foreign Ministry|The Russian Ministry of Foreign Affairs|Russia's Foreign Ministry|Russia's Ministry of Foreign Affairs|The Foreign Ministry of Russia|The Ministry of Foreign Affairs of Russia|The Russian MFA] [announced|reported|said|stated] (that) the embassy [will be [closed|shut down]|would be [closed|shut down]|is going to be [closed|shut down]|was going to be [closed|shut down]|is to be [closed|shut down]|was to be [closed|shut down]|will [close|shut down]|would [close|shut down]]
+e: [The Russian Foreign Ministry|The Russian Ministry of Foreign Affairs|Russia's Foreign Ministry|Russia's Ministry of Foreign Affairs|The Foreign Ministry of Russia|The Ministry of Foreign Affairs of Russia|The Russian MFA] [has announced|has reported|has said|has stated] (that) the embassy [will be [closed|shut down]|would be [closed|shut down]|is going to be [closed|shut down]|is to be [closed|shut down]|will [close|shut down]|would [close|shut down]]
 D: 2
 W: 11 28
 
 R: Посол отметил, что отношения между нашими странами стали лучше.
 r: Посол отметил что отношения между нашими странами [стали лучше|улучшились]
+r: Посол отметил что между нашими странами отношения [стали лучше|улучшились]
+r: Посол отметил что отношения наших стран [стали лучше|улучшились]
 E: The ambassador noted that relations between our countries had improved.
 e: The ambassador [noted|pointed out|remarked|observed] (that) [relations|the relations|ties] between our countries [had improved|have improved|improved|had gotten better|have gotten better|got better|had become better|have become better]
 D: 3
@@ -123,16 +131,19 @@ W: 27 20
 # v.tension | Tension and confrontation | Troops, borders, arms races and the Cold War
 
 R: Войска двигаются к столице.
-r: Войска [двигаются|движутся] к столице
-r: К столице [двигаются|движутся] войска
+r: Войска [двигаются|движутся|идут] [к столице|в сторону столицы|по направлению к столице]
+r: [К столице|В сторону столицы] [двигаются|движутся|идут] войска
 E: Troops are moving toward the capital.
-e: [The|] troops are [moving|advancing|heading] toward the capital
-e: [The|] troops are heading [to|for] the capital
+e: [The|] troops are [moving|advancing|heading] [toward|in the direction of] the capital
+e: [The|] troops are [heading to|heading for|moving to] the capital
 D: 1
 W: 7
 
 R: Напряжённость на границе растёт.
-r: На границе растёт напряжённость
+r: [Напряжённость на границе|На границе напряжённость] [растёт|усиливается]
+r: На границе [растёт|усиливается] напряжённость
+r: Напряжённость [растёт|усиливается] на границе
+r: [Растёт|Усиливается] напряжённость на границе
 E: Tension on the border is growing.
 e: [Tension|The tension] [on|at|along] the border is [growing|rising|increasing|mounting]
 e: {[tension|the tension] is [growing|rising|increasing|mounting] ; [on|at|along] the border}
@@ -146,17 +157,19 @@ R: Гонка вооружений опять началась.
 r: [Гонка вооружений опять началась|Опять началась гонка вооружений|Гонка вооружений началась опять]
 r: [Гонка вооружений снова началась|Снова началась гонка вооружений|Гонка вооружений началась снова]
 E: The arms race has started again.
-e: The arms race [has started|started|has begun|began] again
+e: The arms race [has started|started|has begun|began] [again|once again]
+e: The arms race [has started|started] up again
+e: [Once again|Again] the arms race [has started|started|has begun|began]
 e: The arms race [has resumed|resumed]
 D: 1
 W: 5
 
 R: Обе страны наращивают военное присутствие на границе.
-r: {на границе ; обе страны наращивают [военное присутствие|своё военное присутствие]}
-r: Обе страны наращивают на границе [военное присутствие|своё военное присутствие]
+r: {на границе ; обе страны [наращивают|усиливают] [военное присутствие|своё военное присутствие]}
+r: Обе страны [наращивают|усиливают] на границе [военное присутствие|своё военное присутствие]
 E: Both countries are building up their military presence on the border.
-e: {[both countries|both of the countries|the two countries] are [building up|increasing|boosting|expanding] [their|] military presence ; [on|at|along] the border}
-e: {[both countries|both of the countries|the two countries] [build up|increase|boost|expand] [their|] military presence ; [on|at|along] the border}
+e: {[both countries|both of the countries|the two countries] are [building up|increasing|boosting|expanding|strengthening] [their|] military presence ; [on|at|along] the border}
+e: {[both countries|both of the countries|the two countries] [build up|increase|boost|expand|strengthen] [their|] military presence ; [on|at|along] the border}
 D: 2
 W: 13 29
 
@@ -169,14 +182,14 @@ D: 2
 W: 10
 
 R: Никто не хочет нового противостояния между Востоком и Западом.
-r: Никто не хочет [нового противостояния|новое противостояние] между Востоком и Западом
+r: Никто не хочет [нового противостояния|новое противостояние] [между Востоком и Западом|Востока и Запада]
 E: Nobody wants a new confrontation between East and West.
-e: [Nobody|No one] wants [a new|another] [confrontation|standoff] between [East and West|the East and the West|the East and West]
+e: [Nobody|No one] wants [a new|another] [confrontation|standoff|conflict] between [East and West|the East and the West|the East and West]
 D: 2
 W: 30
 
 R: Вмешательство других стран только усилило напряжённость.
-r: Вмешательство других [стран|государств] только усилило напряжённость
+r: Вмешательство других [стран|государств] [только|лишь] усилило напряжённость
 E: The interference of other countries only increased the tension.
 e: [The|] [interference|intervention|meddling] [of|by|from] other countries [only|has only] [increased|heightened|intensified|raised|escalated|added to] [the|] [tension|tensions]
 e: Other countries' [interference|intervention|meddling] [only|has only] [increased|heightened|intensified|raised|escalated|added to] [the|] [tension|tensions]
@@ -206,10 +219,11 @@ W: 3
 # v.society | Strikes, votes and resignations | What workers, voters and officials do
 
 R: Рабочие начали забастовку.
-r: Рабочие [начали забастовку|объявили забастовку|вышли на забастовку|забастовали]
+r: Рабочие [начали забастовку|объявили забастовку|вышли на забастовку|забастовали|начали бастовать]
 E: The workers went on strike.
-e: [The|] workers [went on strike|have gone on strike]
+e: [The|] workers [went on strike|have gone on strike|went out on strike|have gone out on strike]
 e: [The|] workers [started|began|launched|have started|have begun|have launched] a strike
+e: [The|] workers [started|began|have started|have begun] [striking|to strike]
 D: 1
 W: 8
 
@@ -232,31 +246,34 @@ W: 23
 R: Дедушка любит спорить о политике.
 r: [Дедушка|Мой дедушка] любит [спорить|поспорить] о политике
 E: Grandpa loves to argue about politics.
-e: [Grandpa|Grandfather|My grandpa|My grandfather] [loves|likes] [to argue|arguing] about politics
-e: [Grandpa|Grandfather|My grandpa|My grandfather] [loves|likes] [to debate|debating] politics
+e: [Grandpa|Grandfather|Granddad|My grandpa|My grandfather|My granddad] [loves|likes] [to argue|arguing] [about|over] politics
+e: [Grandpa|Grandfather|Granddad|My grandpa|My grandfather|My granddad] [loves|likes] [to debate|debating] politics
 D: 1
 W: 36
 
 R: Забастовка охватила все заводы города.
-r: Забастовка [охватила|распространилась на] все заводы [города|в городе]
+r: Забастовка [охватила|распространилась на] все [заводы|фабрики] [города|в городе]
 E: The strike spread to all the factories in the city.
-e: [The|A] strike [spread to|has spread to|covered|has covered|engulfed|has engulfed|swept through|has swept through|involved|has involved] all [the|of the|] factories [in|of] the [city|town]
-e: [The|A] strike [spread to|has spread to|covered|has covered|engulfed|has engulfed|swept through|has swept through|involved|has involved] all the [city's|town's] factories
-e: [The|A] strike [spread to|has spread to|covered|has covered|engulfed|has engulfed|swept through|has swept through|involved|has involved] every factory in the [city|town]
+e: [The|A] strike [spread to|has spread to|covered|has covered|engulfed|has engulfed|swept through|has swept through|involved|has involved] all [the|of the|] [factories|plants] [in|of] the [city|town]
+e: [The|A] strike [spread to|has spread to|covered|has covered|engulfed|has engulfed|swept through|has swept through|involved|has involved] all the [city's|town's] [factories|plants]
+e: [The|A] strike [spread to|has spread to|covered|has covered|engulfed|has engulfed|swept through|has swept through|involved|has involved] every [factory|plant] in the [city|town]
 D: 2
 W: 8 25
 
 R: Жители острова проголосовали за независимость.
 r: Жители острова [проголосовали|голосовали] за независимость
 E: The residents of the island voted for independence.
-e: The [residents|inhabitants|people] of the island [voted|have voted] for independence
-e: The island's [residents|inhabitants|people] [voted|have voted] for independence
+e: [The|] [residents|inhabitants] of the island [voted|have voted] for independence
+e: The people of the island [voted|have voted] for independence
+e: The [island's|island] [residents|inhabitants] [voted|have voted] for independence
+e: The island's people [voted|have voted] for independence
 e: [The|] islanders [voted|have voted] for independence
 D: 2
 W: 4 16
 
 R: Народ требует отставки начальника полиции.
 r: [Народ требует|Люди требуют] отставки начальника полиции
+r: [Народ требует|Люди требуют] чтобы начальник полиции ушёл в отставку
 E: The people are demanding the resignation of the police chief.
 e: [The|] people [are demanding|demand] the resignation of the [police chief|chief of police|head of the police|head of police]
 e: [The|] people [are demanding|demand] the [police chief's|chief of police's] resignation
@@ -265,17 +282,19 @@ D: 2
 W: 22
 
 R: Из-за отсутствия денег завод закрылся.
-r: {из-за [отсутствия|нехватки|недостатка] денег ; завод [закрылся|закрыли|был закрыт]}
+r: {из-за [отсутствия|нехватки|недостатка] денег ; [завод закрылся|завод закрыли|завод был закрыт|фабрика закрылась|фабрику закрыли|фабрика была закрыта]}
 r: Завод из-за [отсутствия|нехватки|недостатка] денег [закрылся|закрыли|был закрыт]
+r: Фабрика из-за [отсутствия|нехватки|недостатка] денег [закрылась|была закрыта]
+r: Фабрику из-за [отсутствия|нехватки|недостатка] денег закрыли
 E: The factory closed because of a lack of money.
-e: {[because of|due to|owing to] [a|the|] lack of [money|funds|funding] ; [the|a] factory [closed|has closed|closed down|has closed down|shut down|has shut down|was closed|has been closed|was shut down|has been shut down]}
-e: {because there was no money ; [the|a] factory [closed|has closed|closed down|has closed down|shut down|has shut down|was closed|has been closed|was shut down|has been shut down]}
+e: {[[because of|due to|owing to] [a|the|]|for] lack of [money|funds|funding] ; [the|a] [factory|plant] [closed|has closed|closed down|has closed down|shut down|has shut down|was closed|has been closed|was shut down|has been shut down]}
+e: {because there was no money ; [the|a] [factory|plant] [closed|has closed|closed down|has closed down|shut down|has shut down|was closed|has been closed|was shut down|has been shut down]}
 D: 2
 W: 24
 
 R: В нашей жизни произошли большие перемены.
-r: В нашей жизни [произошли|случились|были] большие перемены
-r: Большие перемены [произошли|случились] в нашей жизни
+r: В нашей жизни [произошли|случились|были] большие [перемены|изменения]
+r: Большие [перемены|изменения] [произошли|случились] в нашей жизни
 E: Big changes have taken place in our lives.
 e: {in our [life|lives] ; [big|great|major] changes [have taken place|have happened|have occurred|took place|happened|occurred]}
 e: There [have been|were] [big|great|major] changes in our [life|lives]
@@ -295,7 +314,7 @@ W: 42
 R: Моя сестра учится в частной школе.
 r: [Моя сестра|Сестра] [учится в частной школе|ходит в частную школу]
 E: My sister goes to a private school.
-e: My sister [goes to|attends|studies at|is studying at|is at] [a|] private school
+e: My sister [goes to|attends|studies at|is studying at|studies in|is studying in|is at|is in] [a|] private school
 D: 1
 W: 41
 
@@ -306,8 +325,9 @@ r: [Мой сын|Сын] [ездил|поехал] летом в лагерь
 r: {летом ; [мой сын|сын] был в лагере}
 r: [Мой сын|Сын] летом был в лагере
 E: In the summer, my son went to camp.
-e: {[in the summer|in summer|this summer|during the summer|over the summer] ; [my|our] son went to [camp|a camp|summer camp]}
-e: {[in the summer|in summer|this summer|during the summer|over the summer] ; [my|our] son was at [camp|a camp|summer camp]}
+e: {[in the summer|in summer|this summer|during the summer|over the summer] ; [my|our] son went to [camp|a camp|summer camp|a summer camp]}
+e: {[in the summer|in summer|this summer|during the summer|over the summer] ; [my|our] son was at [camp|a camp|summer camp|a summer camp]}
+e: [My|Our] son [went to|was at] [summer camp|a summer camp]
 D: 1
 W: 10
 
@@ -324,26 +344,32 @@ W: 40
 R: Во время пожара семья потеряла всё имущество.
 r: {[во время пожара|при пожаре|в пожаре] ; семья потеряла всё [своё|] имущество}
 r: Семья [во время пожара|при пожаре|в пожаре] потеряла всё [своё|] имущество
+r: Семья потеряла [во время пожара|при пожаре|в пожаре] всё [своё|] имущество
 E: The family lost all its property in the fire.
-e: {[in the fire|during the fire|in a fire|during a fire] ; [the|a] family lost all [its|their|of its|of their|] [property|belongings|possessions]}
+e: {[in the fire|during the fire|in a fire|during a fire] ; [the|a] family lost all [its|their|of its|of their] [property|belongings|possessions]}
 D: 2
 W: 9
 
 R: Сестра осуществила свою мечту и стала лётчиком.
 r: [Сестра|Моя сестра] осуществила [свою мечту|мечту] и стала [лётчиком|лётчицей]
 E: My sister fulfilled her dream and became a pilot.
-e: [My|Our] sister [fulfilled|realized|achieved|accomplished] her dream and became a pilot
-e: [My|Our] sister made her dream come true and became a pilot
+e: [My|Our] sister [fulfilled|realized|achieved|accomplished] her dream [and became|by becoming] a pilot
+e: [My|Our] sister has [fulfilled|realized|achieved|accomplished] her dream and become a pilot
+e: [My|Our] sister made her dream come true [and became|by becoming] a pilot
 D: 2
 W: 18
 
 R: Его мечта осуществилась только через десять лет.
 r: Его мечта [осуществилась|сбылась] [только|лишь] через [десять|10] лет
 r: [Только|Лишь] через [десять|10] лет его мечта [осуществилась|сбылась]
+r: [Только|Лишь] через [десять|10] лет [осуществилась|сбылась] его мечта
 E: His dream came true only ten years later.
 e: His dream [came true|was realized|was fulfilled] only [ten years later|after ten years]
-e: His dream only [came true|was realized|was fulfilled] [ten years later|after ten years]
+e: His dream only came true [ten years later|after ten years]
+e: His dream was only [realized|fulfilled] [ten years later|after ten years]
 e: His dream did not [come true|get realized] until ten years later
+e: His dream [was not realized|was not fulfilled] until ten years later
+e: His dream did not come true for ten years
 e: Only ten years later did his dream come true
 e: It was only ten years later that his dream came true
 D: 2
@@ -352,31 +378,36 @@ W: 19
 R: Каждую неделю он должен отмечаться в полиции.
 r: {каждую неделю ; [он должен|ему нужно|ему надо] отмечаться в полиции}
 r: [Он должен|Ему нужно|Ему надо] каждую неделю отмечаться в полиции
+r: [Он каждую неделю должен|Ему каждую неделю нужно|Ему каждую неделю надо] отмечаться в полиции
 E: Every week he has to check in with the police.
 e: {[every week|each week] ; he [has to|must|needs to|is required to|has got to] [check in with|register with|report to] the police}
+e: {[every week|each week] ; he [has to|must|needs to|is required to|has got to] [check in at|register at|report to] the police station}
+e: {[every week|each week] ; he's got to [check in with|register with|report to] the police}
 D: 2
 W: 21
 
 # mix | Mixed review | This lesson's words with comparatives, «который», participles, verbal adverbs and «чтобы»
 
 R: Противостояние между двумя державами стало ещё опаснее.
-r: Противостояние между [двумя|2] державами стало ещё [опаснее|более опасным]
+r: Противостояние [между [двумя|2] державами|[двух|2] держав] стало ещё [опаснее|более опасным]
 E: The confrontation between the two powers has become even more dangerous.
-e: [The|] [confrontation|standoff] between the two powers [has become|became|has gotten|got|has grown|grew] even more dangerous
+e: [The|] [confrontation|standoff|conflict] between the two powers [has become|became|has gotten|got|has grown|grew] even more dangerous
 D: 2
 W: 30
 
 R: Посол, который работал в Москве, хорошо говорит по-русски.
-r: Посол [который работал|работавший] в Москве [хорошо говорит по-русски|говорит по-русски хорошо]
+r: Посол [который работал|работавший] в Москве [хорошо говорит по-русски|говорит по-русски хорошо|хорошо говорит на русском языке|говорит на русском языке хорошо]
 E: The ambassador who worked in Moscow speaks Russian well.
-e: The ambassador [who|that] [worked|used to work|had worked|has worked] in Moscow speaks [Russian well|good Russian]
+e: The ambassador [who|that] [worked|used to work|has worked] in Moscow speaks [Russian well|good Russian]
 D: 3
 W: 27
 
 R: Генерал потребовал, чтобы армия не вмешивалась в политику.
 r: Генерал [потребовал|требовал] чтобы армия не вмешивалась в политику
+r: Генерал [потребовал|требовал] чтобы армия в политику не вмешивалась
+r: Генерал [потребовал|требовал] от армии не вмешиваться в политику
 E: The general demanded that the army not interfere in politics.
-e: The general [demanded|insisted] (that) the army [not interfere|should not interfere|not meddle|should not meddle|not get involved|should not get involved] in politics
+e: The general [demanded|insisted] (that) the army [not interfere|should not interfere|not meddle|should not meddle|not intervene|should not intervene|not get involved|should not get involved] in politics
 e: The general [demanded|insisted] (that) the army [stay out of|should stay out of] politics
 D: 3
 W: 2
@@ -386,16 +417,16 @@ r: Подписав договор обе страны укрепили [сво�
 r: Обе страны подписав договор укрепили [свой|] союз
 r: Обе страны укрепили [свой|] союз подписав договор
 E: By signing the treaty, both countries strengthened their alliance.
-e: [By signing|Having signed|After signing|After they signed|When they signed|Signing] the [treaty|agreement] both [countries|of the countries] [strengthened|consolidated|reinforced] their [alliance|union]
-e: Both [countries|of the countries] [strengthened|consolidated|reinforced] their [alliance|union] [by signing|after signing|after they signed|when they signed] the [treaty|agreement]
+e: [By signing|Having signed|After signing|After they signed|When they signed|Signing] the [treaty|agreement] [both countries|both of the countries|the two countries] [strengthened|consolidated|reinforced] their [alliance|union]
+e: [Both countries|Both of the countries|The two countries] [strengthened|consolidated|reinforced] their [alliance|union] [by signing|after signing|after they signed|when they signed] the [treaty|agreement]
 D: 3
 W: 38 35
 
 R: Забастовка, которая началась в понедельник, всё ещё продолжается.
-r: Забастовка [которая началась|начавшаяся] в понедельник [всё ещё|ещё|до сих пор] продолжается
-r: Забастовка [которая началась|начавшаяся] в понедельник продолжается до сих пор
+r: Забастовка [которая началась|начавшаяся] в понедельник [всё ещё|ещё|до сих пор] [продолжается|идёт]
+r: Забастовка [которая началась|начавшаяся] в понедельник [продолжается|идёт] до сих пор
 E: The strike that began on Monday is still going on.
-e: The strike [that|which] [began|started] [on|] Monday is still [going on|continuing|on|underway|under way]
+e: The strike [that|which] [began|started] [on|] Monday is still [going on|continuing|on|underway|under way|ongoing]
 e: The strike [that|which] [began|started] [on|] Monday still continues
 D: 3
 W: 8
@@ -409,10 +440,10 @@ D: 3
 W: 43 35
 
 R: Мы долго спорили с соседом о том, за кого голосовать.
-r: Мы долго спорили с [соседом|соседкой] о том за кого [голосовать|проголосовать|нам голосовать|нам проголосовать]
+r: Мы долго спорили с [соседом|соседкой|нашим соседом|нашей соседкой] [о том|] за кого [голосовать|проголосовать|нам голосовать|нам проголосовать]
 E: We argued with our neighbor for a long time about who to vote for.
 e: We argued with [our|the|a] neighbor for a long time [about|over] [who|whom] [to vote for|we should vote for]
-e: We argued for a long time with [our|the|a] neighbor [about|over] [who|whom] [to vote for|we should vote for]
+e: [We argued for a long time|For a long time we argued|We spent a long time arguing] with [our|the|a] neighbor [about|over] [who|whom] [to vote for|we should vote for]
 e: We had a long argument with [our|the|a] neighbor [about|over] [who|whom] [to vote for|we should vote for]
 e: We argued with [our|the|a] neighbor for a long time about for whom to vote
 D: 3

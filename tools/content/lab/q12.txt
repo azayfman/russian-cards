@@ -69,3 +69,21 @@ x An hour faster.
 - The brother, who takes the streetcar.
 x Neither of them.
 ! «Она живёт далеко»: «она» is the sister. «Он — близко» is the brother.
+
+[detail] — Извините, где здесь остановка? — Прямо, потом направо, на площади.
+= "Excuse me, where is the stop around here?" "Straight ahead, then to the right, on the square."
+? Where is the stop?
++ On the square: straight ahead, then to the right.
+~ Not far from here.
+- Straight ahead, then to the left.
+x On the bridge.
+! «Прямо, потом направо, на площади». «Налево» is never said.
+
+[vocab] — Вы были в лесу? — Нет, я никогда не был в лесу.
+= "Have you been in the forest?" "No, I have never been in the forest."
+? What does «никогда не был» tell us?
++ He has not once been in the forest.
+~ He is not in the forest now.
+- He was there a long time ago.
+x He is in the forest now.
+! «Никогда не» means not once, at any time: he has never been there.

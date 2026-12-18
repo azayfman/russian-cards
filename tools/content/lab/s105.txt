@@ -25,14 +25,14 @@
 Напряжённость между {державами|держава} усилилась. = Tension between the powers has increased.
 Переговоры о {союзе|союз} идут второй год. = Talks about an alliance are in their second year.
 Забастовка охватила всю {страну|страна}. = The strike spread through the whole country.
-Он отказался от частной {собственности|собственность}. = He gave up private property.
+Он отказался от частной {собственности|собственность|со'бственность, со'бственностью}. = He gave up private property.
 Жители с {тревогой|тревога} ждут перемен. = The residents await the changes with anxiety.
 После государственного {переворота|переворот} посол покинул страну. = After the coup the ambassador left the country.
 Страна гордится своим культурным {наследием|наследие}. = The country is proud of its cultural heritage.
 Большинство проголосовало за {независимость|независимость}. = The majority voted for independence.
 Суд действовал в соответствии с {законом|закон}. = The court acted in accordance with the law.
 Посол долго спорил с {журналистами~журналистом|журналист}. = The ambassador argued with the journalists for a long time.
-Эта перемена связана с {распадом|распад} союза. = This change is connected with the break-up of the union.
+Эта перемена свя'зана с {распадом|распад} союза. = This change is connected with the break-up of the union.
 Министр не хочет вмешиваться в {забастовку|забастовка}. = The minister does not want to intervene in the strike.
 Народ голосует за {перемены~перемену|перемена}. = The people are voting for change.
 
@@ -99,7 +99,7 @@
 Соседи {вмешиваются|вмешиваться} в наши дела. = The neighbors interfere in our affairs.
 Я {рассмотрю|рассмотреть} ваше предложение. = I will consider your proposal.
 Суд {рассмотрит|рассмотреть} дело в мае. = The court will hear the case in May.
-Депутаты {рассмотрят|рассмотреть} закон осенью. = The deputies will examine the law in the autumn.
+Депутаты {рассмотрят|рассмотреть} закон осенью. = The deputies will examine the law in the fall.
 Комиссия {рассматривает|рассматривать} три проекта. = The commission is examining three drafts.
 Я {свяжу|связать} вас с послом. = I will put you in touch with the ambassador.
 Этот договор {свяжет|связать} обе страны. = This treaty will bind both countries.
@@ -114,8 +114,8 @@
 Правительство {осуществит|осуществить} реформу. = The government will carry out the reform.
 Страна {нарастит|нарастить} добычу нефти. = The country will increase its oil production.
 Министр {уйдёт|уйти} в отставку. = The minister will resign.
-Его {похоронят|похоронить|похоронит, похоронишь, похоронено} в родном городе. = He will be buried in his home town.
-Мы {дви'гаемся~движемся|двигаться|дви'гаюсь, дви'гаетесь, дви'гаются} к независимости. = We are moving towards independence.
+Его {похоронят|похоронить|похоро'нит, похоро'нишь, похоро'нено} в родном городе. = He will be buried in his home town.
+Мы {дви'гаемся~движемся|двигаться|дви'гаюсь, дви'гаетесь, дви'гаются} к независимости. = We are moving toward independence.
 Депутаты {отметят|отметить} годовщину независимости. = The deputies will mark the anniversary of independence.
 Мы {проголосуем|проголосовать} завтра утром. = We will vote tomorrow morning.
 Они {рассмотрят|рассмотреть} ваше предложение. = They will consider your proposal.
@@ -135,7 +135,7 @@
 Депутат признался, {что} голосовал против. = The deputy admitted that he had voted against.
 Посол попросил, {чтобы} ему дали слово. = The ambassador asked to be given the floor.
 Все знают, {что} страна получила независимость в 1991 году. = Everyone knows that the country gained independence in 1991.
-Важно, {чтобы} в будущем другие державы не вмешивались. = It is important that in future other powers should not interfere.
+Важно, {чтобы} в будущем другие державы не вмешивались. = It is important that in the future other powers should not interfere.
 Президент объявил, {что} выборы состоятся в марте. = The president announced that the elections will be held in March.
 Профсоюз просит, {чтобы} правительство выполнило договор. = The trade union asks the government to honor the agreement.
 Министр считает, {что} гонка вооружений опасна. = The minister believes that the arms race is dangerous.
@@ -146,7 +146,7 @@
 Депутаты требуют, {чтобы} министр объяснил своё решение. = The deputies demand that the minister explain his decision.
 Все знают, {что} союз распадается. = Everyone knows that the union is breaking up.
 
-# part105 | Signed, adopted, examined | The short passive participle is the predicate and agrees with its subject: {закон принят}, {решение принято}, {границы укреплены}. The long form agrees with its noun: {договор, подписанный вчера}.
+# part105 | Signed, adopted, examined | The short passive participle is the predicate and agrees with its subject: {закон принят}, {решение принято}, {границы укреплены'}. The long form agrees with its noun: {договор, подпи'санный вчера}. Active participles ({-щий}, {-вший}) name the doer: {депутаты, проголосова'вшие за закон}; passive ones ({-емый}, {-нный}) name what is done: {закон, принятый парламентом}.
 Закон {принят|принять|принята, принято, приняты} большинством голосов. = The law was passed by a majority of votes.
 Решение {принято|принять|принят, принята, приняты}. = The decision has been taken.
 Договор {подпи'сан|подписать|подпи'сана, подпи'сано, подпи'саны} в Москве. = The treaty was signed in Moscow.
@@ -192,10 +192,10 @@
 Это {частная|частный} собственность. = This is private property.
 Журналист работает в {независимой|независимый} газете. = The journalist works for an independent newspaper.
 Стороны говорили о {взаимном|взаимный} доверии. = The sides spoke of mutual trust.
-Он учится в {частной|частный} школе. = He goes to a private school.
+Он учится в {частной|частный|ча'стный, ча'стная, ча'стную} школе. = He goes to a private school.
 Страны подписали договор о {взаимных|взаимный} гарантиях. = The countries signed a treaty of mutual guarantees.
 
-# gp105 | Many members, many treaties: genitive plural | After {много}, {несколько}, {сколько}, {большинство} and numbers from five up: {членов}, {послов}, {посольств}, {союзов}, {перемен}, {забастовок}, {государств}.
+# gp105 | Many members, many treaties: genitive plural | After {много}, {несколько}, {сколько}, {большинство}, {нет}, {до} and numbers from five up: {членов}, {послов}, {посольств}, {союзов}, {перемен}, {забастовок}, {государств}.
 В союзе тридцать {членов|член}. = The alliance has thirty members.
 На встречу пришли десять {послов|посол}. = Ten ambassadors came to the meeting.
 В столице сто {посольств|посольство}. = There are a hundred embassies in the capital.

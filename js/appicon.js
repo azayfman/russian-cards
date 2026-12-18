@@ -61,17 +61,17 @@ const changed = () => window.dispatchEvent(new Event('rc-icon'));
 export function iconClear() { store(null); iconApply(); changed(); }
 
 // ----- the settings row and the sheet
-export const iconRow = () => `<button class="row" data-act="appIcon"><img class="iclead" src="${iconUrl()}" alt=""><span>App icon<small>${iconGet() ? 'Your photo. Tap to change it' : 'Put a photo of your own on the Home Screen icon'}</small></span>${ic('next')}</button>`;
+export const iconRow = () => `<button class="row" data-act="appIcon"><img class="iclead" src="${iconUrl()}" alt=""><span>App icon<small>${iconGet() ? 'Your photo. Tap to change it' : isIOS() ? 'Put a photo of your own on the Home Screen icon' : 'Put a photo of your own on the browser tab'}</small></span>${ic('next')}</button>`;
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = () => navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
 const address = () => (location.host + location.pathname).replace(/index\.html$/, '');
 function steps() {
   const mine = !!iconGet();
   if (isIOS() && standalone()) return `<div class="icsteps"><b>This icon is already on the Home Screen</b><p>An iPhone fixes the picture of an icon at the moment the icon is added, so this one keeps the picture it has, and the picture above is only what this copy of the app has saved. To get your photo onto the Home Screen:</p>
-    <ol><li>Export a backup here first: Settings, Offline and data. Each icon keeps its own progress.</li><li>Open <span class="icaddr">${esc(address())}</span> in Safari.</li><li>There, choose the photo: Settings, Painting and look, App icon.</li><li>Open Safari’s Share menu (look under ⋯ if you do not see it) and choose Add to Home Screen.</li><li>Open the new icon and import the backup. Then delete the old icon.</li></ol>
+    <ol><li>Export a backup here first: Settings, Offline and data. Each icon keeps its own progress.</li><li>Open <span class="icaddr">${esc(address())}</span> in Safari.</li><li>There, choose the photo: Settings, Painting and look, App icon.</li><li>Open Safari’s Share menu (look under ⋯ if you do not see it) and choose Add to Home Screen.</li><li>Open the new icon, then Settings, Offline and data, Import a backup, and choose Replace all: the new icon is empty, and Merge would leave its settings at their defaults. Check your cards are there before you delete the old icon.</li></ol>
     <button class="btn s full" data-act="iconCopy">Copy the address</button></div>`;
   if (isIOS()) return `<div class="icsteps"><b>${mine ? 'Now add it to the Home Screen' : 'How it gets onto the Home Screen'}</b>
-    <ol>${mine ? '' : '<li>Choose a photo, then move and zoom it inside the square.</li>'}<li>Open Safari’s Share menu (look under ⋯ if you do not see it) and choose Add to Home Screen. The icon takes the photo at that moment.</li><li>An icon of this app that is already there keeps its old picture and its own progress. Export a backup from it (Settings, Offline and data), import it in the new icon, then delete the old one.</li></ol></div>`;
+    <ol>${mine ? '' : '<li>Choose a photo, then move and zoom it inside the square.</li>'}<li>Open Safari’s Share menu (look under ⋯ if you do not see it) and choose Add to Home Screen. The icon takes the photo at that moment.</li><li>An icon of this app that is already there keeps its old picture and its own progress. Export a backup from it (Settings, Offline and data). In the new icon, import it with Replace all, so your settings come too, and check your cards are there before you delete the old one.</li></ol></div>`;
   return `<div class="icsteps"><b>Where the photo shows</b><p>The browser tab takes the picture; some browsers show it only after the page is loaded again. On an iPhone or iPad, open the app in Safari, choose the photo there, then open the Share menu and choose Add to Home Screen: the icon takes the photo at that moment.</p></div>`;
 }
 const FILE = '<input type="file" id="icfile" class="icfile" accept="image/*" tabindex="-1" aria-hidden="true">';      // kept in the page, only out of sight: an iPhone opens the photo picker for a label more reliably that way
@@ -178,7 +178,7 @@ export const ICON_ACT = {
     drop(); iconApply(); changed(); sheetUpdate(overview()); top(); focus('label[for=icfile]'); sfx('done'); hap('ok');
     toast('Icon saved', isIOS() && !standalone() ? 'Now open Share and choose Add to Home Screen' : isIOS() ? 'See the steps below for the Home Screen' : 'It is kept on this device', 'check');
   },
-  iconReset() { iconClear(); drop(); sheetUpdate(overview()); top(); focus('label[for=icfile]'); sfx('off'); toast('Back to the original icon', '', 'check'); },
+  iconReset() { iconClear(); drop(); sheetUpdate(overview()); top(); focus('label[for=icfile]'); sfx('off'); isIOS() && standalone() ? toast('This copy uses the original icon again', 'The Home Screen icon keeps its picture until it is added again', 'check') : toast('Back to the original icon', '', 'check'); },
   iconCopy() {
     const a = 'https://' + address(), say = () => toast('Address copied', 'Paste it into Safari', 'check');
     try { navigator.clipboard.writeText(a).then(say, () => toast(a, 'Type this address into Safari', 'info')); } catch (e) { toast(a, 'Type this address into Safari', 'info'); }

@@ -69,3 +69,21 @@ x He has not started the letter.
 - Translate a book.
 x Work.
 ! «В июне — отдыхать». Work comes in May and the translation in July.
+
+[cause] Сегодня я не завтракал: я встал поздно, и сразу пора было на работу.
+= I did not have breakfast today: I got up late, and it was time to go to work at once.
+? Why did the speaker skip breakfast?
++ He got up late and had no time.
+~ The morning was short for him.
+- He does not like breakfast.
+x He had breakfast at work.
+! The colon gives the reason: «встал поздно», and «сразу пора было на работу» left no time.
+
+[detail] Обычно я обедаю в час, а ужинаю в семь. Но сегодня я пообедаю поздно, в три.
+= Usually I have lunch at one and dinner at seven. But today I will have lunch late, at three.
+? When will the speaker have lunch today?
++ At three.
+~ Later than usual.
+- At one.
+x At seven.
+! «Но сегодня я пообедаю поздно, в три». One is the usual time, and seven is dinner.

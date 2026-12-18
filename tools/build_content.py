@@ -9,6 +9,7 @@ import sys, os, io, re, json, csv
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 ORDIR = sys.argv[1] if len(sys.argv) > 1 else None; REPORT = len(sys.argv) > 2
+if not ORDIR or not os.path.isdir(ORDIR): sys.exit('usage: python tools/build_content.py <OpenRussian folder> [report]   (without the folder most stress marks would be lost)')
 A = '́'; VOW = 'аеёиоуыэюяАЕЁИОУЫЭЮЯ'
 csv.field_size_limit(10 ** 8)
 acc = lambda s: re.sub('([' + VOW + "])'", r'\1' + A, s or '').replace("'", '')
@@ -43,6 +44,7 @@ if ORDIR:
                             if A in a or 'ё' in a: forms.setdefault(key(a), set()).add(a)
 # little words that carry no stress of their own in running speech
 CLITIC = set('и а но да не ни в во на с со к ко у о об из за по от до для без под над при про через между или что как же бы ли то это эта этот эти мой моя моё мои твой твоя твоё твои его её их он она оно они мы вы ты я все всё был так там тут где кто чем уже ещё'.split())
+PROCLITIC = set('не ни на за по под из от до без про'.split())
 unknown, ambiguous = [], []
 def stress(text, where=''):
     text = acc(text)
@@ -50,6 +52,8 @@ def stress(text, where=''):
         tok = m.group(0)
         if nvow(tok) < 2 or A in tok or 'ё' in tok.lower(): return tok
         if len(tok) <= 4 and (text[max(0, m.start() - 1):m.start()] == '-' or text[m.end():m.end() + 1] == '-'): return tok      # an ending or a prefix, not a word
+        pw = re.search('([а-яёА-ЯЁ' + A + ']+)\\s+$', text[:m.start()])
+        if pw and A in pw.group(1) and key(pw.group(1)) in PROCLITIC: return tok      # не́ было, на́ пол: a little word that carries the stress takes it from the next
         k = key(tok); cand = own.get(k) or forms.get(k)
         if tok.lower() in ('или', 'если', 'очень', 'уже', 'это', 'эта', 'эти', 'его', 'она', 'они', 'оно', 'меня', 'тебя', 'мои', 'твои', 'моя', 'твоя', 'наша', 'ваша', 'ваше', 'наше', 'наши', 'ваши', 'себя', 'него', 'неё', 'тоже', 'ему', 'мне', 'нас', 'вас', 'этот', 'этом', 'этой', 'эту', 'этого', 'этому', 'чего', 'кого', 'когда', 'куда', 'пока', 'около', 'после', 'через', 'перед', 'между', 'чтобы', 'какой', 'какая', 'какое', 'какие', 'моей', 'моего', 'нашем', 'нашей', 'своей', 'свою', 'своих', 'всех', 'одного', 'одной'):
             fixed = {'или': 'и́ли', 'если': 'е́сли', 'очень': 'о́чень', 'уже': 'уже́', 'это': 'э́то', 'эта': 'э́та', 'эти': 'э́ти', 'его': 'его́', 'она': 'она́', 'они': 'они́', 'оно': 'оно́', 'меня': 'меня́', 'тебя': 'тебя́', 'мои': 'мои́', 'твои': 'твои́', 'моя': 'моя́', 'твоя': 'твоя́',
@@ -99,6 +103,8 @@ if os.path.exists(gp):
         cur['body'].append(ru_in(line, f'grammar:{ln}'))
     for g in list(gram['lessons'].values()) + gram['ref']: g['body'] = '\n'.join(g['body']).strip()
 json.dump(gram, io.open('data/grammar.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+for g in list(gram['lessons'].values()) + gram['ref']:      # Russian left outside {braces} keeps a typed apostrophe and the UI font
+    for x in re.findall(r"[а-яёА-ЯЁ]+'[а-яё]*", re.sub(r'\{[^}]*\}', '', '\n'.join(l for l in g['body'].split('\n') if not l.startswith('> ')))): print('  apostrophe outside braces:', g.get('title', ''), x)
 print('sentences', n_s, 'in', len(sent), 'lessons | grammar notes', len(gram['lessons']), 'reference pages', len(gram['ref']), '| unknown words', len(unknown), 'ambiguous', len(ambiguous))
 if REPORT:
     for t, w in unknown: print('  unknown  ', t, w)

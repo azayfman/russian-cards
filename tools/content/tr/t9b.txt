@@ -6,20 +6,20 @@
 R: Он немец или англичанин?
 r: Он немец или [он|] англичанин
 E: Is he German or English?
-e: Is he [German|a German] or [English|an Englishman]
+e: Is he [German|a German] or [is he|] [English|an Englishman]
 D: 1
 W: 30 4
 
 R: Мой друг — француз.
 r: [Мой друг француз|Моя подруга француженка]
 E: My friend is French.
-e: My friend is [French|a Frenchman|a French guy]
+e: My friend is [French|a Frenchman|a French man|a French guy]
 D: 1
 W: 55
 
 R: Его родители — испанцы.
 E: His parents are Spanish.
-e: His parents are [Spanish|Spaniards]
+e: His parents are [Spanish|Spaniards|Spanish people]
 D: 1
 W: 19
 
@@ -55,27 +55,29 @@ W: 33 56
 R: Ваш командир — русский?
 r: [Ваш|Твой] командир русский
 E: Is your commander Russian?
-e: Is your commander [Russian|a Russian]
+e: Is your [commander|commanding officer] [Russian|a Russian]
 D: 1
 W: 46
 
 R: Эта француженка — военный врач.
 r: Эта француженка [военный врач|военврач|военный доктор]
 E:This Frenchwoman is a military doctor.
-e: [This|That] [Frenchwoman|French woman|French lady] is a military doctor
+e: [This|That] [Frenchwoman|French woman|French lady] is a military [doctor|physician]
 D: 1
 W: 54 8
 
 R: Не все россияне — русские.
 r: Не все [россияне|граждане России] [русские|этнические русские]
+r: Не каждый [россиянин|гражданин России] [русский|этнический русский]
 E: Not all citizens of Russia are ethnic Russians.
 e: Not all [Russian citizens|citizens of Russia|citizens of the Russian Federation] are [Russian|Russians|ethnic Russians|ethnically Russian]
 e: Not every [Russian citizen|citizen of Russia|citizen of the Russian Federation] is [Russian|a Russian|an ethnic Russian|ethnically Russian]
+e: Not all of Russia's citizens are [Russian|Russians|ethnic Russians|ethnically Russian]
 D: 2
 W: 41 45
 
 R: Мы американцы, а наши преподаватели — русские.
-r: Мы американцы а наши [преподаватели|учителя|преподавательницы|учительницы] русские
+r: Мы [американцы|американки] а наши [преподаватели|учителя|преподавательницы|учительницы] русские
 E: We are Americans, and our teachers are Russian.
 e: We are [Americans|American] [and|but|while|whereas] our [teachers|instructors] are [Russian|Russians]
 D: 2
@@ -84,7 +86,7 @@ W: 2 45
 R: Олег — россиянин, но он живёт в Монтерее.
 r: Олег [россиянин|гражданин России] но [он|] живёт в Монтерее
 E: Oleg is a Russian citizen, but he lives in Monterey.
-e: Oleg is a [Russian citizen|citizen of Russia|citizen of the Russian Federation] [but|yet] he lives in Monterey
+e: Oleg is a [Russian citizen|citizen of Russia|citizen of the Russian Federation] [but|yet] [he|] lives in Monterey
 D: 2
 W: 42
 
@@ -100,8 +102,10 @@ r: [Вчера на встрече|На встрече вчера] были [а�
 r: {вчера ; [англичане и немцы|немцы и англичане] были на встрече}
 r: [Англичане и немцы|Немцы и англичане] вчера были на встрече
 E: There were English and German people at the meeting yesterday.
-e: {yesterday ; there were [English and German people|Englishmen and Germans|English people and Germans] at the meeting}
+e: {yesterday ; there were [some|] [English and German people|Englishmen and Germans|English people and Germans] at the meeting}
 e: {yesterday ; [some|] [English and German people|Englishmen and Germans|English people and Germans] were at the meeting}
+e: [At the meeting yesterday|Yesterday at the meeting] there were [some|] [English and German people|Englishmen and Germans|English people and Germans]
+e: There were [some|] [English and German people|Englishmen and Germans|English people and Germans] at yesterday's meeting
 D: 2
 W: 3 33 10
 
@@ -110,19 +114,21 @@ W: 3 33 10
 R: Куда идут эти солдаты?
 r: Куда [идут эти солдаты|эти солдаты идут]
 E: Where are these soldiers going?
-e: Where are [these|those] soldiers [going|going to|headed|heading|walking]
+e: Where are [these|those] soldiers [going|going to|headed|headed to|heading|heading to|walking|walking to]
 D: 1
 W: 20 15
 
 R: Мама, иди сюда!
 r: [Мама|Мам] иди сюда
+r: Иди сюда [мама|мам]
 E:Mom, come here!
 e: [Mom|Mother] come [over|] here
+e: Come [over|] here [Mom|Mother]
 D: 1
 W: 15 49
 
 R: Я иду домой, до завтра!
-r: [Я|] иду домой до завтра
+r: [Я|] иду домой [до завтра|увидимся завтра]
 E:I'm going home, see you tomorrow!
 e: I am [going|heading|walking] home see you tomorrow
 e: I am on my way home see you tomorrow
@@ -132,8 +138,8 @@ W: 15 14 11
 R: Полковник идёт на встречу в штаб.
 r: Полковник идёт [на встречу в штаб|на встречу в штабе|в штаб на встречу]
 E: The colonel is going to a meeting at headquarters.
-e: The colonel is [going|heading|walking|on his way] to [a|the] meeting at [headquarters|the headquarters|HQ]
-e: The colonel is [going|heading|walking|on his way] to [headquarters|the headquarters|HQ] for [a|the] meeting
+e: The colonel is [going|heading|walking|on his way] to [a|the] meeting at [headquarters|the headquarters|HQ|the HQ]
+e: The colonel is [going|heading|walking|on his way] to [headquarters|the headquarters|HQ|the HQ] for [a|the] meeting
 D: 2
 W: 15 10
 
@@ -145,6 +151,8 @@ r: Сегодня в первый раз я иду в русский театр
 r: Я иду сегодня в русский театр в первый раз
 E: Today I'm going to a Russian theater for the first time.
 e: {today ; I am going to [a|the] Russian theater for the first time}
+e: Today for the first time I am going to [a|the] Russian theater
+e: I am going to [a|the] Russian theater today for the first time
 D: 2
 W: 7 15
 
@@ -157,16 +165,18 @@ r: Можно [мне|] [задать вопрос|задать вам вопр�
 r: Можно вопрос [товарищ сержант|сержант]
 E: Sergeant, may I ask a question?
 e: [Sergeant|Comrade Sergeant] [may|can|could] I ask [you|] a question
+e: [May|Can|Could] I ask [you|] a question [Sergeant|Comrade Sergeant]
 D: 1
 W: 28 9
 
 R: Сегодня домашняя работа лёгкая.
 r: Домашняя работа [сегодня|на сегодня] лёгкая
 r: Сегодняшняя домашняя работа лёгкая
+r: Сегодня лёгкая домашняя работа
 E: Today's homework is easy.
 e: [Today's homework|Our homework today|The homework today|Our homework for today|The homework for today] is easy
-e: [The|Our] homework is easy today
-e: Today [the|our] homework is easy
+e: [The|Our|] homework is easy today
+e: Today [the|our|] homework is easy
 D: 1
 W: 12 22
 
@@ -176,6 +186,7 @@ r: Курсанты меня часто спрашивают [о Москве|п
 r: Часто курсанты [спрашивают меня|меня спрашивают] [о Москве|про Москву]
 E: The cadets often ask me about Moscow.
 e: [The|] cadets [often|frequently] ask me about Moscow
+e: [The|] cadets ask me about Moscow [often|frequently]
 D: 2
 W: 48
 
@@ -183,7 +194,7 @@ R: В пятницу у нас трудный экзамен.
 r: {в пятницу ; у нас [будет|] трудный экзамен}
 r: У нас в пятницу [будет|] трудный экзамен
 E: We have a difficult exam on Friday.
-e: {on Friday ; we [have|have got|are having] a [difficult|hard|tough] [exam|test]}
+e: {[on|] Friday ; we [have|have got|are having|will have] a [difficult|hard|tough] [exam|test]}
 D: 2
 W: 57 52
 
@@ -199,6 +210,7 @@ W: 13 12
 R: Вчера Анна отвечала на все вопросы.
 r: {вчера ; Анна [отвечала|ответила] на все вопросы}
 r: Анна вчера [отвечала|ответила] на все вопросы
+r: Анна [отвечала|ответила] вчера на все вопросы
 E: Yesterday Anna answered all the questions.
 e: {yesterday ; Anna [answered|was answering] all [of|] the questions}
 e: {yesterday ; Anna answered every question}
@@ -236,7 +248,7 @@ r: Я говорю по-немецки [немного|чуть-чуть|нем�
 r: Я говорю [немного|чуть-чуть|немножко] по-немецки
 E: I speak a little German.
 e: I [speak|can speak] [a little|a little bit of|some|a bit of] German
-e: I [speak|can speak] German a little
+e: I [speak|can speak] German [a little|a little bit]
 D: 1
 W: 32
 
@@ -251,15 +263,18 @@ r: {дома ; мы [говорим|разговариваем] только п�
 r: Мы дома [говорим|разговариваем] только по-русски
 r: Мы [говорим|разговариваем] дома только по-русски
 E: At home we speak only Russian.
-e: {at home ; we [speak only Russian|only speak Russian|speak Russian only]}
+e: {at home ; we [speak only Russian|only speak Russian]}
+e: At home we speak Russian only
+e: {at home ; we [speak|talk] only in Russian}
+e: {at home ; we only [speak|talk] in Russian}
 D: 1
 W: 50
 
 R: Курсанты быстро учат новые слова.
 r: Курсанты [быстро учат новые слова|учат новые слова быстро]
 E: The cadets learn new words quickly.
-e: [The|] cadets [learn|are learning|memorize] new words [quickly|fast]
-e: [The|] cadets [quickly learn|are quickly learning|quickly memorize] new words
+e: [The|] cadets [learn|are learning|memorize] [the|] new words [quickly|fast]
+e: [The|] cadets [quickly learn|are quickly learning|quickly memorize] [the|] new words
 D: 2
 W: 6
 
@@ -267,7 +282,7 @@ R: Русский язык трудный, но очень интересный.
 r: Русский язык трудный но [он|] очень интересный
 r: Русский трудный но очень интересный язык
 E: The Russian language is difficult but very interesting.
-e: [Russian|The Russian language] is [difficult|hard] but very interesting
+e: [Russian|The Russian language] is [difficult|hard] but [it is|] very interesting
 e: Russian is a [difficult|hard] but very interesting language
 D: 2
 W: 52 16
@@ -287,8 +302,8 @@ r: Можно [говорить|разговаривать] по-английс�
 E: Is it OK to speak English here?
 e: [Can|May] [I|we|one] speak English here
 e: Can you speak English here
-e: Is it [OK|all right|allowed|permitted] to speak English here
-e: Are we allowed to speak English here
+e: Is it [OK|all right|allowed|permitted|possible] to speak English here
+e: [Am I|Are we] allowed to speak English here
 e: Is speaking English allowed here
 D: 1
 W: 27
@@ -298,7 +313,9 @@ r: [В казарме|В казармах] [курить нельзя|нельз
 r: Нельзя курить [в казарме|в казармах]
 r: Курить [в казарме|в казармах] нельзя
 E: Smoking is not allowed in the barracks.
-e: {in the barracks ; [smoking is not allowed|smoking is forbidden|smoking is prohibited|you cannot smoke|you may not smoke|you are not allowed to smoke|one cannot smoke]}
+e: {in the barracks ; [smoking is not allowed|smoking is forbidden|smoking is prohibited|you cannot smoke|you may not smoke|you are not allowed to smoke|one cannot smoke|one may not smoke]}
+e: Smoking in the barracks is [not allowed|forbidden|prohibited]
+e: It is [forbidden|prohibited] to smoke in the barracks
 e: No smoking in the barracks
 D: 1
 W: 29 21
@@ -316,7 +333,7 @@ R: Здесь нельзя курить, иди на улицу.
 r: [Здесь нельзя курить|Здесь курить нельзя|Курить здесь нельзя|Нельзя здесь курить|Нельзя курить здесь] [иди|идите] на улицу
 r: [Тут нельзя курить|Тут курить нельзя|Курить тут нельзя|Нельзя тут курить|Нельзя курить тут] [иди|идите] на улицу
 E: You can't smoke here, go outside.
-e: [You cannot smoke here|You may not smoke here|You are not allowed to smoke here|Smoking is not allowed here|No smoking here] go outside
+e: [You cannot smoke here|You may not smoke here|You are not allowed to smoke here|Smoking is not allowed here|No smoking here] go [outside|outdoors]
 D: 2
 W: 29 21 15
 
@@ -328,6 +345,7 @@ e: {in the library ; you [can|may] read and write} but you [cannot|may not|are n
 e: {in the library ; you [can|may] read and write} but not [talk|speak] loudly
 e: {in the library ; you [can|may] read and write} but [talking loudly|loud talking] is not allowed
 e: {in the library ; one can read and write} but one cannot [talk|speak] loudly
+e: {in the library ; you are allowed to read and write} but you are not allowed to [talk|speak] loudly
 D: 3
 W: 27 29
 
@@ -339,22 +357,26 @@ r: Почему Анна не [на уроке|в классе] сегодня
 r: Почему [Анны сегодня нет|сегодня Анны нет] [на уроке|в классе]
 r: Почему Анны нет [на уроке|в классе] сегодня
 E: Why isn't Anna in class today?
-e: Why is Anna not in class today
+e: Why is Anna not [in class|at the lesson] today
+e: Why isn't Anna at the lesson today
 D: 1
 W: 38
 
 R: Сегодня мы не идём на пляж, потому что холодно.
 r: {сегодня ; мы не идём на пляж} потому что холодно
 r: Мы [сегодня не идём|не идём сегодня] на пляж потому что холодно
+r: Мы не идём на пляж потому что сегодня холодно
 E: We aren't going to the beach today because it's cold.
 e: {today ; we are not going to the beach} because it is cold
+e: We are not going to the beach because it is cold today
 D: 2
 W: 15 37
 
 R: Мой брат живёт в Испании, поэтому он хорошо говорит по-испански.
 r: [Мой|] брат живёт в Испании [поэтому|и поэтому] [он|] [хорошо говорит по-испански|говорит по-испански хорошо]
 E: My brother lives in Spain, so he speaks Spanish well.
-e: My brother lives in Spain [so|and so|that is why|therefore|which is why] he speaks [Spanish well|good Spanish]
+e: My brother lives in Spain [so|and so|that is why|and that is why|therefore|and therefore|which is why] he speaks [Spanish well|good Spanish]
+e: My brother lives in Spain [and so|and therefore] speaks [Spanish well|good Spanish]
 D: 3
 W: 39
 
@@ -364,6 +386,7 @@ E: Speaking Spanish is easy for me because my mother is Spanish.
 e: [Speaking|To speak] Spanish is easy for me because my [mother|mom] is [Spanish|a Spaniard]
 e: It is easy for me to speak Spanish because my [mother|mom] is [Spanish|a Spaniard]
 e: I find [it easy to speak Spanish|speaking Spanish easy] because my [mother|mom] is [Spanish|a Spaniard]
+e: For me [speaking Spanish is easy|it is easy to speak Spanish] because my [mother|mom] is [Spanish|a Spaniard]
 D: 3
 W: 23 37 18
 
@@ -395,10 +418,13 @@ D: 2
 W: 57 52
 
 R: Иван, почему ты идёшь туда так медленно?
-r: Иван почему [ты идёшь туда так медленно|ты так медленно идёшь туда|ты туда идёшь так медленно|ты так медленно туда идёшь]
-r: Иван почему [вы идёте туда так медленно|вы так медленно идёте туда|вы туда идёте так медленно|вы так медленно туда идёте]
+r: Иван почему [ты идёшь туда так медленно|ты так медленно идёшь туда|ты туда идёшь так медленно|ты так медленно туда идёшь|ты туда так медленно идёшь]
+r: Иван почему [вы идёте туда так медленно|вы так медленно идёте туда|вы туда идёте так медленно|вы так медленно туда идёте|вы туда так медленно идёте]
+r: Почему [ты идёшь туда так медленно|ты так медленно идёшь туда|ты туда идёшь так медленно|ты так медленно туда идёшь|ты туда так медленно идёшь] Иван
+r: Почему [вы идёте туда так медленно|вы так медленно идёте туда|вы туда идёте так медленно|вы так медленно туда идёте|вы туда так медленно идёте] Иван
 E: Ivan, why are you walking there so slowly?
 e: Ivan why are you [walking|going] there so slowly
+e: Why are you [walking|going] there so slowly Ivan
 D: 2
 W: 38 15 53 25
 
@@ -412,7 +438,7 @@ W: 36 35 9
 R: Наш новый преподаватель — француз, но он хорошо говорит по-английски.
 r: Наш новый [преподаватель|учитель] француз но [он|] [хорошо говорит по-английски|говорит по-английски хорошо]
 E: Our new teacher is French, but he speaks English well.
-e: Our new [teacher|instructor] is [French|a Frenchman] but he speaks [English well|good English]
+e: Our new [teacher|instructor] is [French|a Frenchman] but [he|] speaks [English well|good English]
 D: 3
 W: 55
 
@@ -420,6 +446,9 @@ R: На встрече американцы спрашивали, а русск�
 r: [На встрече американцы|Американцы на встрече] [спрашивали|задавали вопросы] а [русские|россияне] [отвечали|отвечали на них|отвечали на вопросы|отвечали на их вопросы]
 r: [На встрече американцы|Американцы на встрече] задали вопросы а [русские|россияне] [ответили|ответили на них|ответили на их вопросы]
 E: At the meeting the Americans asked questions and the Russians answered.
-e: {at the meeting ; the Americans [asked questions|asked|were asking questions|were asking]} [and|while] the Russians [answered|were answering] [them|]
+e: {at the meeting ; the Americans [asked questions|asked]} [and|while] the Russians answered [them|]
+e: {at the meeting ; the Americans [were asking questions|were asking]} [and|while] the Russians were answering [them|]
+e: {at the meeting ; Americans [asked questions|asked]} [and|while] Russians answered [them|]
+e: {at the meeting ; Americans [were asking questions|were asking]} [and|while] Russians were answering [them|]
 D: 3
 W: 10 2 48 45 35

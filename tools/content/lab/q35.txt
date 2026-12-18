@@ -26,13 +26,13 @@ x The plane tickets for that day had all been sold out weeks before.
 ! «Хотя» admits that the train is slower; the second sentence gives the reason that outweighs it.
 
 [detail] Завтрак включён в стоимость номера и подаётся с 7 до 10 утра. Ужин можно заказать в ресторане отеля за отдельную плату.
-= Breakfast is included in the price of the room and is served from 7 to 10 in the morning. Supper can be ordered in the hotel restaurant for a separate charge.
+= Breakfast is included in the price of the room and is served from 7 to 10 in the morning. Dinner can be ordered in the hotel restaurant for a separate charge.
 ? Which meals does the room price cover?
 + Breakfast only.
 ~ One meal a day.
-- Breakfast and supper.
+- Breakfast and dinner.
 x No meals at all.
-! Breakfast is «включён»; supper is «за отдельную плату».
+! Breakfast is «включён»; dinner is «за отдельную плату».
 
 [tone] Туроператор обещал «отель в двух шагах от моря». Шаги, видимо, были очень большие: до пляжа мы шли двадцать пять минут.
 = The tour operator promised "a hotel two steps from the sea". The steps must have been very large ones: it took us twenty-five minutes to walk to the beach.

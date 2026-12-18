@@ -14,13 +14,13 @@
 О {людях|человек} надо думать. = One must think of people.
 В {школах|школа} детям рассказывают о здоровье. = In schools children are told about health.
 В {сёлах|село} не хватает врачей. = The villages are short of doctors.
-Мы читали о {симптомах|симптом} гриппа. = We read about the symptoms of flu.
+Мы читали о {симптомах|симптом} гриппа. = We read about the symptoms of the flu.
 На {заводах|завод} рабочие проходят медосмотр. = At the factories the workers have medical check-ups.
 В {рецептах|рецепт} врач пишет название лекарства. = In prescriptions the doctor writes the name of the medicine.
 Он лежал в разных {больницах|больница}. = He was in various hospitals.
 В {лесах|лес} много полезных трав. = There are many healing herbs in the forests.
 Врач спрашивал о {родителях|родители}. = The doctor asked about my parents.
-В {очередях|очередь} люди часто заражаются гриппом. = People often catch flu in lines.
+В {очередях|очередь} люди часто заражаются гриппом. = People often catch the flu in lines.
 Об этих {препаратах|препарат} пишут в газетах. = These drugs are written about in the newspapers.
 На {руках|рука} у него были ожоги. = He had burns on his hands.
 В {глазах|глаз} у неё были слёзы. = There were tears in her eyes.
@@ -48,22 +48,22 @@
 Сын уже {здоро'в} и ходит в школу. = Our son is well again and goes to school.
 Дочь {здоро'ва}, температуры нет. = Our daughter is well; she has no temperature.
 Дети {здоро'вы}, слава Богу. = The children are well, thank God.
-Вы совершенно {здоро'вы}, сказал врач Анне. = "You are perfectly healthy," the doctor said to Anna.
+«Вы совершенно {здоро'вы}», — сказал врач Анне. = "You are perfectly healthy," the doctor said to Anna.
 Мой дедушка {здоро'в}, хотя ему девяносто лет. = My grandfather is in good health, though he is ninety.
 Бабушка {здоро'ва} и много гуляет. = Grandmother is well and walks a lot.
 Будьте {здоро'вы}! = Bless you!
 
 # bolen | Болен, больна, больны | The short form «ill»: {он болен}, {она больна}, {они больны}. | болен, больна, больны
-Мой брат {болен}: у него грипп. = My brother is ill: he has flu.
+Мой брат {болен}: у него грипп. = My brother is ill: he has the flu.
 Сестра {больна} уже неделю. = My sister has been ill for a week.
 Дети {больны}, поэтому мы дома. = The children are ill, so we are at home.
 Вы {больны}? Вам надо лечь. = Are you ill? You should lie down.
 Он {болен}, но скоро выздоровеет. = He is ill but will soon recover.
 Она была {больна} и не пришла на работу. = She was ill and did not come to work.
-Оба брата {больны} гриппом. = Both brothers are down with flu.
+Оба брата {больны} гриппом. = Both brothers are down with the flu.
 
 # gotov | Готов, готова, готово, готовы | The short form «ready»: {он готов}, {она готова}, {всё готово}, {они готовы}. | готов, готова, готово, готовы
-Врач {готов} вас принять. = The doctor is ready to see you.
+Врач {готов~готова} вас принять. = The doctor is ready to see you.
 Медсестра {готова} сделать укол. = The nurse is ready to give the injection.
 Всё {готово} к операции. = Everything is ready for the operation.
 Анализы уже {готовы}. = The tests are ready.
@@ -76,13 +76,13 @@
 Врач сейчас {занят}: у него больной. = The doctor is busy now: he has a patient.
 Медсестра {занята}, подождите минуту. = The nurse is busy; wait a minute.
 Все врачи {заняты}. = All the doctors are busy.
-Извините, я {занят}, — сказал доктор Иванов. = "Excuse me, I am busy," said Doctor Ivanov.
+«Извините, я {занят}», — сказал доктор Иванов. = "Excuse me, I am busy," said Doctor Ivanov.
 Она очень {занята} и не может ответить. = She is very busy and cannot answer.
 Вы {заняты} сегодня вечером, Анна Петровна? = Are you busy this evening, Anna Petrovna?
 Кабинет {занят}, там идёт приём. = The office is occupied; a patient is being seen.
 
 # dovolen | Доволен, довольна, довольны | The short form «pleased», with the instrumental: {он доволен}, {она довольна}, {они довольны}. | доволен, довольна, довольны
-Врач {доволен} результатами анализов. = The doctor is pleased with the test results.
+Врач {доволен~довольна} результатами анализов. = The doctor is pleased with the test results.
 Больная {довольна} лечением. = The patient is pleased with her treatment.
 Родители {довольны} новым врачом. = The parents are pleased with the new doctor.
 Он {доволен}, что бросил курить. = He is glad that he gave up smoking.
@@ -112,7 +112,7 @@
 У {ребёнка|ребёнок} кашель и насморк. = The child has a cough and a runny nose.
 У {бабушки|бабушка} высокое давление. = Grandmother has high blood pressure.
 У {отца|отец} болит сердце. = Father's heart is troubling him.
-У {матери|мать} грипп. = Mother has flu.
+У {матери|мать} грипп. = Mother has the flu.
 У {больного|больной|больному, больным, больном} пищевое отравление. = The patient has food poisoning.
 У {сына|сын} болит горло. = My son has a sore throat.
 У {дочери|дочь} ожог на руке. = My daughter has a burn on her hand.
@@ -125,15 +125,15 @@
 {Ей|она} уже лучше. = She is better already.
 {Тебе|ты} холодно? = Are you cold?
 {Тебя|ты} знобит? = Are you shivering?
-{Ему|он} стало хуже. = He got worse.
+{Ему|он|он, его', него'} стало хуже. = He got worse.
 {Её|она} тошнит уже два дня. = She has felt sick for two days.
 {Нам|мы} было страшно. = We were frightened.
-{Вам|вы} больно? = Does it hurt?
+{Вам|вы} бо'льно? = Does it hurt?
 {Им|они} стало лучше после лекарства. = They felt better after the medicine.
 {Мне|я} трудно дышать. = It is hard for me to breathe.
 {Меня|я} знобило всю ночь. = I shivered all night.
-{Ему|он} нельзя вставать. = He must not get up.
-{Ей|она} нужно лечь в больницу. = She needs to go into hospital.
+{Ему|он|он, его', него'} нельзя вставать. = He must not get up.
+{Ей|она} нужно лечь в больницу. = She needs to go into the hospital.
 Больному стало лучше, и {его|он} выписали из больницы. = The patient felt better, and he was discharged from the hospital.
 {Вам|вы} надо бросить курить. = You need to give up smoking.
 {Мне|я} жарко: наверное, температура. = I am hot: probably a temperature.
@@ -159,7 +159,7 @@
 # conj30 | Болею, чувствую, ложусь, лягу | {Болеть}: {болею}, {болеешь}. {Чувствовать}: {чувствую}, {чувствуешь}. {Ложиться}: {ложусь}, {ложишься}. {Лечь}: {лягу}, {ляжешь}, {лягут}. {Мыть}: {мою}, {моешь}. {Уставать}: {устаю}, {устаёшь}.
 Я редко {болею|болеть}. = I am seldom ill.
 Ты часто {болеешь|болеть}? = Are you often ill?
-Он {болеет|болеть} гриппом. = He has flu.
+Он {болеет|болеть} гриппом. = He has the flu.
 Дети {болеют|болеть} каждую зиму. = The children are ill every winter.
 Я {чувствую|чувствовать} себя хорошо. = I feel well.
 Как ты себя {чувствуешь|чувствовать}? = How do you feel?
@@ -169,7 +169,7 @@
 Ты {ложишься|ложиться} слишком поздно. = You go to bed too late.
 Дети {ложатся|ложиться} в девять. = The children go to bed at nine.
 Сегодня я {лягу|лечь} рано. = Today I will go to bed early.
-Ты {ляжешь|лечь} в больницу? = Will you go into hospital?
+Ты {ляжешь|лечь} в больницу? = Will you go into the hospital?
 Он {ляжет|лечь} на операцию в мае. = He will go in for an operation in May.
 Я {мою|мыть} руки перед едой. = I wash my hands before eating.
 Ты {моешь|мыть} фрукты? = Do you wash fruit?
@@ -219,30 +219,30 @@
 Больной {пожаловался~жаловался|жаловаться / пожаловаться} на боль в горле, и врач выписал ему лекарство. = The patient complained of a sore throat, and the doctor prescribed him a medicine.
 Она никогда ни на что не {жаловалась|жаловаться / пожаловаться}. = She never complained of anything.
 Дети {помыли|мыть / помыть} руки и сели за стол. = The children washed their hands and sat down at the table.
-Он {заразился|заражаться / заразиться} гриппом на работе. = He caught flu at work.
+Он {заразился|заражаться / заразиться} гриппом на работе. = He caught the flu at work.
 Я {отравился~отравилась|отравляться / отравиться} рыбой. = I got food poisoning from fish.
 
-# ot | Лекарство от, болеть чем, жаловаться на | A medicine {от} + genitive ({от кашля}). To be ill with: instrumental ({болеть гриппом}). To complain {на} + accusative ({на боль}).
+# ot | Лекарство от, болеть чем, жаловаться на | A medicine {от} + genitive ({от кашля}). To be ill with: instrumental ({болеть гриппом}). To complain {на} + accusative ({на боль}). Also: {лечиться от} + genitive; {волноваться за} + accusative or {о} + prepositional; {записаться на}, {лечь в} + accusative; {выписать из} + genitive.
 Мне нужно лекарство от {кашля|кашель}. = I need medicine for a cough.
-Это средство от {гриппа|грипп}. = This is a remedy for flu.
+Это средство от {гриппа|грипп}. = This is a remedy for the flu.
 Врач выписал лекарство от {простуды|простуда}. = The doctor prescribed medicine for a cold.
 У вас есть что-нибудь от {боли|боль}? = Do you have anything for pain?
 Это таблетки от {температуры|температура}. = These are tablets for a temperature.
 Купи капли от {насморка|насморк}. = Buy drops for a runny nose.
-Вся семья болеет {гриппом|грипп}. = The whole family has flu.
+Вся семья болеет {гриппом|грипп}. = The whole family has the flu.
 В детстве я болел тяжёлой {болезнью|болезнь}. = As a child I had a serious illness.
-Он заразился {гриппом|грипп} от брата. = He caught flu from his brother.
+Он заразился {гриппом|грипп} от брата. = He caught the flu from his brother.
 Она отравилась {рыбой|рыба}. = She got food poisoning from fish.
 Больной жалуется на {боль|боль} в животе. = The patient complains of a pain in the stomach.
 Она жалуется на {горло|горло}. = She complains of her throat.
 Он жалуется на {кашель|кашель}. = He complains of a cough.
 Дедушка жалуется на {сердце|сердце}. = Grandfather complains of his heart.
 Бабушка жалуется на {спину|спина}. = Grandmother complains of her back.
-Он лечится от {гриппа|грипп} дома. = He is being treated for flu at home.
+Он лечится от {гриппа|грипп} дома. = He is being treated for the flu at home.
 Врач вылечил её от тяжёлой {болезни|болезнь}. = The doctor cured her of a serious illness.
 Мать волнуется за {сына|сын}. = The mother worries about her son.
-Мы волнуемся о его {здоровье|здоровье}. = We worry about his health.
+Мы волнуемся о его {здоровье|здоровье|здоро'вья, здоро'вью, здоро'вьем}. = We worry about his health.
 Я записался на {приём|приём} к врачу. = I made an appointment with the doctor.
 Его выписали из {больницы|больница} вчера. = He was discharged from the hospital yesterday.
-Она легла в {больницу|больница} на неделю. = She went into hospital for a week.
+Она легла в {больницу|больница} на неделю. = She went into the hospital for a week.
 Мы вызвали {врача|врач} на дом. = We called the doctor to the house.

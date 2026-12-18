@@ -1,80 +1,80 @@
 @ Куда уходит сэкономленное время | эссе | Where the saved time goes
 Каждое новое изобретение обещает нам время. Стиральная машина освободила целый день в неделю, электронная почта избавила от похода на почту, навигатор — от необходимости спрашивать дорогу. Если сложить всё, что мы сберегли за последние сто лет, получится вторая жизнь. Остаётся понять, почему никто из нас её не заметил.
-Самое простое объяснение — мы тратим сэкономленное на пустяки. Оно приятно тем, что позволяет ругать телефон и чувствовать себя жертвой. Но оно неверно, или, точнее, недостаточно. Дело в том, что техника экономит время не нам, а задаче. Письмо, которое шло неделю, приучало ждать неделю. Письмо, которое приходит мгновенно, требует мгновенного ответа. Скорость, едва появившись, перестаёт быть подарком и становится нормой, а норму уже не замечают — замечают только её нарушение.
-Отсюда странный итог: чем больше времени освобождают машины, тем больше дел в него помещается, и занятость растёт вместе с производительностью. Наши прабабушки стирали руками и, судя по письмам, находили час посидеть на крыльце. Мы стираем нажатием кнопки и этого часа найти не можем.
+Самое простое объяснение — мы тратим сэкономленное на пустяки. Оно приятно тем, что позволяет ругать телефон и чувствовать себя жертвой. Но оно неверно, или, точнее, недостаточно. Дело в том, что техника экономит время не нам, а задаче. Письмо, которое шло неделю, приучало ждать неделю. Письмо, которое приходит мгновенно, требует мгновенного ответа. Скорость, едва появи'вшись, перестаёт быть подарком и становится нормой, а норму уже не замечают — замечают только её нарушение.
+Отсюда странный итог: чем больше времени освобождают машины, тем больше дел в него помещается, и загруженность растёт вместе с производительностью. Наши прабабушки стирали руками и, судя по письмам, находили час посидеть на крыльце. Мы стираем нажатием кнопки и этого часа найти не можем.
 Было бы наивно призывать вернуться к корыту. Но стоит признать, что свободное время — не остаток, который образуется сам, когда дела сделаны. Дела не бывают сделаны. Свободное время приходится назначать, как встречу, и защищать, как границу, — в том числе от устройств, которые были куплены, чтобы его подарить.
-= Every new invention promises us time. The washing machine freed a whole day a week, e-mail spared us the trip to the post office, the navigator the need to ask the way. If we add up everything we have saved over the past hundred years, it comes to a second life. It remains to understand why none of us has noticed it.
-= The simplest explanation is that we spend what we save on trifles. It is pleasant in that it allows us to scold the telephone and feel ourselves the victim. But it is wrong, or, more precisely, insufficient. The point is that technology saves time not for us but for the task. A letter that took a week taught people to wait a week. A letter that arrives instantly demands an instant reply. Speed, as soon as it appears, ceases to be a gift and becomes the norm, and a norm is no longer noticed; only its breach is noticed.
+= Every new invention promises us time. The washing machine freed a whole day a week, e-mail spared us the trip to the post office, GPS the need to ask the way. If we add up everything we have saved over the past hundred years, it comes to a second life. It remains to understand why none of us has noticed it.
+= The simplest explanation is that we spend what we save on trifles. It is pleasant in that it lets us blame the phone and feel like victims. But it is wrong, or, more precisely, insufficient. The point is that technology saves time not for us but for the task. A letter that took a week taught people to wait a week. A letter that arrives instantly demands an instant reply. Speed, as soon as it appears, ceases to be a gift and becomes the norm, and a norm is no longer noticed; only a lapse from it is noticed.
 = Hence a strange result: the more time machines free, the more tasks fit into it, and busyness grows together with productivity. Our great-grandmothers washed by hand and, judging by their letters, found an hour to sit on the porch. We wash at the press of a button and cannot find that hour.
-= It would be naive to call for a return to the washtub. But it is worth admitting that free time is not a remainder that forms by itself when the tasks are done. Tasks are never done. Free time has to be appointed, like a meeting, and defended, like a frontier, among other things from the devices that were bought in order to give it to us.
-* изобретение — invention; освободить — to free; избавить — to spare, rid; навигатор — navigator; необходимость — need; сложить — to add up; сберечь — to save; пустяк — trifle; ругать — to scold; жертва — victim; неверный — wrong; недостаточный — insufficient; приучать — to accustom; мгновенно — instantly; едва — hardly, as soon as; норма — norm; нарушение — breach; итог — result; помещаться — to fit; занятость — busyness; производительность — productivity; прабабушка — great-grandmother; судя по — judging by; крыльцо — porch; нажатие — press; наивно — naive; призывать — to call for; корыто — washtub; остаток — remainder; образоваться — to form; назначать — to appoint; устройство — device
+= It would be naive to call for a return to the washtub. But it is worth admitting that free time is not a remainder that forms by itself when the tasks are done. Tasks are never done. Free time has to be scheduled, like a meeting, and defended, like a frontier, among other things from the devices that were bought in order to give it to us.
+* изобретение — invention; освободить — to free; избавить — to spare, rid; навигатор — GPS (car navigator); необходимость — need; сложить — to add up; сберечь — to save; пустяк — trifle; ругать — to blame, curse; жертва — victim; неверный — wrong; недостаточный — insufficient; приучать — to accustom; мгновенно — instantly; едва — hardly, as soon as; норма — norm; нарушение — breach; итог — result; помещаться — to fit; загруженность — busyness, workload; производительность — productivity; прабабушка — great-grandmother; судя по — judging by; крыльцо — porch; нажатие — press; наивно — naive; призывать — to call for; корыто — washtub; остаток — remainder; образоваться — to form; назначать — to schedule, set; устройство — device
 ? [main] What is the essay's central thesis?
-+ Saved time is absorbed by rising expectations, so leisure must be deliberately set aside and defended. // The mechanism is in the second paragraph, the consequence in the last.
-~ Technology does not give us the free time it promises. // True, but it states the puzzle without the author's explanation or remedy.
-- People waste on their phones and other trifles all the time that washing machines and e-mail have saved them. // The author calls this explanation pleasant but insufficient.
++ Saved time feeds new demands; guard leisure. // The mechanism is in the second paragraph, the consequence in the last.
+~ Technology does not give us the free time that it promises. // True, but it states the puzzle without the author's explanation or remedy.
+- We waste all the saved time on phones and trifles. // The author calls this explanation pleasant but insufficient.
 x We should give up modern appliances. // «Было бы наивно призывать вернуться к корыту».
 ^ Скорость, едва появившись, перестаёт быть подарком и становится нормой | Свободное время приходится назначать, как встречу, и защищать, как границу
 ? [infer] Why does the author call the «пустяки» explanation «приятно»?
-+ Because it lets us blame a gadget and avoid looking at how expectations work. // It «позволяет ругать телефон и чувствовать себя жертвой».
++ It lets us blame a gadget. // It «позволяет ругать телефон и чувствовать себя жертвой».
 ~ Because it is the easiest explanation to accept. // True, but the author says what makes it comfortable.
 - Because wasting time on trifles is enjoyable. // The pleasure lies in the explanation, not in the trifles.
 x Because the author thinks it is correct. // It is called wrong, or at least insufficient.
 ^ Оно приятно тем, что позволяет ругать телефон и чувствовать себя жертвой
 ? [vocab] What does «техника экономит время не нам, а задаче» mean?
-+ The task gets done faster, but the gain is claimed by new demands, not by the person. // The example of the instant letter demanding an instant reply follows at once.
-~ Machines speed up work. // True, but the phrase is about who keeps the benefit.
-- Machines work for themselves and for their makers, not for the people who buy and use them. // The contrast is between the person and the task, not between people and machines.
++ The time saved goes to new demands. // The example of the instant letter demanding an instant reply follows at once.
+~ Machines get tasks done faster than people did. // True, but the phrase is about who keeps the benefit.
+- Machines serve their makers, not their users. // The contrast is between the person and the task, not between people and machines.
 x Technology wastes more time than it saves. // The author accepts that it saves time.
 ^ Письмо, которое приходит мгновенно, требует мгновенного ответа
 ? [purpose] What is the role of the great-grandmothers in the argument?
-+ They show that leisure does not depend on how fast the chores are done. // Slow washing, yet an hour on the porch; fast washing, and no hour.
++ Leisure does not depend on how fast chores are done. // Slow washing, yet an hour on the porch; fast washing, and no hour.
 ~ They provide a contrast with the present. // True, but the contrast serves a specific claim about leisure.
 - They show that life in the past was better. // The author refuses nostalgia in the next paragraph.
 x They prove that washing by hand saves more time than a washing machine does. // No such claim is made.
 ^ находили час посидеть на крыльце | этого часа найти не можем
 ? [infer] With which statement would the author most likely agree?
-+ Leisure will not appear when you finish your tasks; you have to decide on it beforehand. // «Дела не бывают сделаны»; free time must be «назначать».
++ Leisure must be planned; it never comes on its own. // «Дела не бывают сделаны»; free time must be «назначать».
 ~ People today are too busy. // True to the essay, but it is the starting observation, not the conclusion.
-- The faster we learn to answer our messages, the more free time we shall have left at the end of the day. // Speed only raises the norm.
+- The faster we answer messages, the more free time we have. // Speed only raises the norm.
 x Productivity and busyness move in opposite directions. // The essay says they grow together.
 ^ Дела не бывают сделаны
 
 @ Средняя зарплата | колонка редактора | The average wage
-Раз в квартал статистическое ведомство сообщает, что средняя зарплата в стране снова выросла, и раз в квартал читатели пишут в редакцию одно и то же письмо: «Где вы видели такие зарплаты?» Обе стороны искренни, и обе правы. Просто они говорят о разных вещах, называя их одним словом.
-Средняя арифметическая устроена так, что один директор банка перевешивает сотню кассиров. Если в комнату, где сидят десять учителей, войдёт миллиардер, средний доход присутствующих вырастет в тысячи раз, хотя ни один учитель не станет богаче. Статистики это прекрасно знают и потому считают ещё и медиану — уровень, ниже которого получает ровно половина работающих. Медиана в нашей стране меньше средней примерно на четверть. Её тоже публикуют, но мелким шрифтом и на двадцатой странице.
-Было бы легко обвинить ведомство в лукавстве. Думаю, дело проще и хуже. Средняя растёт быстрее и выглядит лучше, и никому не нужно ничего скрывать — достаточно каждый раз начинать пресс-релиз именно с неё. Ложь требует усилий, а привычка не требует.
+Раз в квартал статистическое ведомство сообщает, что средняя зарплата в стране снова выросла, и раз в квартал читатели пишут в редакцию одно и то же письмо: «Где вы видели такие зарплаты?» Обе стороны искренни, и обе правы. Просто они говорят о разных вещах, называ'я их одним словом.
+Средняя арифметическая устро'ена так, что один директор банка перевешивает сотню кассиров. Если в комнату, где сидят десять учителей, войдёт миллиардер, средний доход присутствующих вырастет в тысячи раз, хотя ни один учитель не станет богаче. Статистики это прекрасно знают и потому считают ещё и медиану — уровень, ниже которого получает ровно половина рабо'тающих. Медиана в нашей стране меньше средней примерно на четверть. Её тоже публикуют, но мелким шрифтом и на двадцатой странице.
+Было бы легко обвинить ведомство в лукавстве. Думаю, дело проще и хуже. Средняя растёт быстрее и выглядит лучше, и никому' не нужно ничего скрывать — достаточно каждый раз начинать пресс-релиз именно с неё. Ложь требует усилий, а привычка не требует.
 Беда не в цифре, а в том, что по ней принимают решения. Если пособие, штраф или стоимость жилья «для среднего гражданина» рассчитывают от средней зарплаты, то рассчитывают их для человека, которого не существует. Реальный же гражданин, живущий на медиану, узнаёт о своём благополучии из новостей и, естественно, не верит. А недоверие к одной цифре легко переносится на все остальные, включая те, которым верить стоило бы.
 = Once a quarter the statistical office reports that the average wage in the country has risen again, and once a quarter readers write the same letter to the editors: "Where have you seen wages like that?" Both sides are sincere, and both are right. They are simply talking about different things while calling them by one word.
 = The arithmetic mean is so constructed that one bank director outweighs a hundred cashiers. If a billionaire walks into a room where ten teachers are sitting, the average income of those present will rise thousands of times over, although not one teacher will become richer. Statisticians know this perfectly well and therefore also calculate the median: the level below which exactly half of those working are paid. The median in our country is roughly a quarter less than the mean. It too is published, but in small print and on page twenty.
-= It would be easy to accuse the office of slyness. I think the matter is simpler and worse. The mean grows faster and looks better, and no one needs to hide anything: it is enough to begin the press release with precisely that figure every time. A lie requires effort, and a habit does not.
+= It would be easy to accuse the office of being disingenuous. I think the matter is simpler and worse. The mean grows faster and looks better, and no one needs to hide anything: it is enough to begin the press release with precisely that figure every time. A lie requires effort, and a habit does not.
 = The trouble is not the figure but the fact that decisions are made by it. If a benefit, a fine or the cost of housing "for the average citizen" is calculated from the average wage, then it is calculated for a person who does not exist. The real citizen, living on the median, learns of his prosperity from the news and, naturally, does not believe it. And distrust of one figure is easily transferred to all the others, including those that would be worth believing.
-* квартал — quarter (of a year); ведомство — office, agency; редакция — editorial office; искренний — sincere; средняя арифметическая — arithmetic mean; перевешивать — to outweigh; кассир — cashier; миллиардер — billionaire; доход — income; присутствующий — person present; медиана — median; ровно — exactly; четверть — a quarter; публиковать — to publish; шрифт — print, type; обвинить — to accuse; лукавство — slyness; скрывать — to hide; релиз — (press) release; усилие — effort; привычка — habit; беда — trouble; пособие — benefit; штраф — fine; гражданин — citizen; рассчитывать — to calculate; благополучие — prosperity; естественно — naturally; недоверие — distrust; переноситься — to be transferred
+* квартал — quarter (of a year); ведомство — office, agency; редакция — editorial office; искренний — sincere; средняя арифметическая — arithmetic mean; перевешивать — to outweigh; кассир — cashier; миллиардер — billionaire; доход — income; присутствующий — person present; медиана — median; ровно — exactly; четверть — a quarter; публиковать — to publish; шрифт — print, type; обвинить — to accuse; лукавство — disingenuousness, guile; скрывать — to hide; пресс-релиз — press release; усилие — effort; привычка — habit; беда — trouble; пособие — benefit; штраф — fine; гражданин — citizen; рассчитывать — to calculate; благополучие — prosperity; естественно — naturally; недоверие — distrust; переноситься — to be transferred; банк — bank; правы — (are) right; называя — calling
 ? [main] What is the editor's main point?
-+ The headline average describes almost no one, and governing by it breeds a distrust that spreads to sound figures too. // The mechanism of the mean, then the harm in the last paragraph.
-~ The average wage gives a misleading picture of what people earn. // True, but the column's weight falls on the consequences.
++ The average misleads, and decisions based on it breed distrust. // The mechanism of the mean, then the harm in the last paragraph.
+~ The average wage misleads about what people earn. // True, but the column's weight falls on the consequences.
 - The statistical office deliberately lies about wages. // The author rejects this: no one needs to hide anything.
 x Readers who complain do not understand statistics. // The author says both sides are right.
 ^ Беда не в цифре, а в том, что по ней принимают решения | недоверие к одной цифре легко переносится на все остальные
 ? [purpose] What is the function of the billionaire example?
-+ To show how one extreme income raises the mean while changing nobody else's situation. // «Ни один учитель не станет богаче».
-~ To explain how an average is calculated. // True, but the example targets one property of it.
-- To criticize the wealth of billionaires, whose incomes are thousands of times a teacher's. // The example is arithmetical, not moral.
++ One huge income lifts the mean, but no one gets richer. // «Ни один учитель не станет богаче».
+~ To explain how an average is calculated from incomes. // True, but the example targets one property of it.
+- To criticize billionaires' wealth. // The example is arithmetical, not moral.
 x To show that teachers are badly paid. // Their pay is not the subject; the arithmetic is.
 ^ средний доход присутствующих вырастет в тысячи раз, хотя ни один учитель не станет богаче
 ? [infer] What does the author mean by «дело проще и хуже»?
-+ No plot is needed: a convenient routine misleads just as well, and is harder to stop. // «Ложь требует усилий, а привычка не требует».
-~ The cause is habit and not deceit. // True, but it leaves out why the author calls that worse.
++ A habit misleads with no effort. // «Ложь требует усилий, а привычка не требует»: no plot is needed, and nothing to expose.
+~ The cause is habit, not deceit, and habit needs no effort. // True, but it leaves out why the author calls that worse.
 - The office is hiding the median from the public. // The median is published, only inconspicuously.
 x The statisticians do not know about the median. // They «прекрасно знают».
 ^ Ложь требует усилий, а привычка не требует
 ? [tone] What is the tone of «мелким шрифтом и на двадцатой странице»?
-+ Dry irony about a figure that is technically public and practically buried. // «Её тоже публикуют, но…»
++ Dry irony: public, but buried. // «Её тоже публикуют, но…»
 ~ Critical of how the median is presented. // True, but the criticism takes the form of irony.
 - Approving: the office is thorough. // «Но» turns the remark against the office.
-x Angry and accusing: the office is charged with hiding the truth from the public. // The very next sentences decline to accuse: «Было бы легко обвинить… дело проще и хуже».
+x Angry: the office is accused of hiding the truth. // The very next sentences decline to accuse: «Было бы легко обвинить… дело проще и хуже».
 ^ Её тоже публикуют, но мелким шрифтом и на двадцатой странице
 ? [infer] Who is the «человек, которого не существует»?
-+ The citizen who earns the mean wage, on whom rules are modeled though hardly anyone earns it. // Benefits and fines are calculated «от средней зарплаты».
++ The mean-wage citizen, who barely exists. // Benefits and fines are calculated «от средней зарплаты», though hardly anyone earns it.
 ~ The average citizen of official calculations. // True, but the text says why he is unreal.
 - The billionaire in the room. // He is a thought experiment in another paragraph.
 x The reader who writes to the editors. // That reader is the real citizen living on the median.
@@ -89,116 +89,116 @@ x The reader who writes to the editors. // That reader is the real citizen livin
 = And yet to wave the purists away would be too easy. They are mistaken in the diagnosis, but they feel a real pain. The language really does not suffer from borrowings: it digests them, attaches Russian endings to them and a generation later considers them its own. Something else suffers: understanding between people who live at the same time.
 = When an official speaks of "drivers of growth" and a manager asks someone to "approve the budget" in half-English, they are not enriching the language. They are drawing a boundary: whoever understood is one of us, whoever did not is an outsider. Here the borrowing serves not as a name for a new thing but as a pass to a closed club. It is precisely this, and not the sound of the word, that rightly irritates a grandmother in front of the screen.
 = The trouble is that only time can tell the one from the other. "Kompyuter" took root because it named a thing that had not existed before. The half-English "approve" will vanish as soon as it goes out of fashion, because the Russian word for it has gone nowhere. Laws on protecting the language are powerless here: they ban words by list, and words are not the point. The point is why a person opens his mouth: to be understood or to be admired.
-* жалоба — complaint; гибнуть — to perish; напор — pressure; ровесница — one of the same age; возмущаться — to be indignant; исконный — native, original; заменить — to replace; наблюдение — observation; отмахнуться — to wave away; пурист — purist; диагноз — diagnosis; заимствование — borrowing; переваривать — to digest; приделывать — to attach; окончание — ending; поколение — generation; чиновник — official; обогащать — to enrich; посторонний — outsider; пропуск — pass; звучание — sound; справедливо — rightly; раздражать — to irritate; отличить — to tell apart; прижиться — to take root; мода — fashion; утвердить — to approve; бессильный — powerless; список — list; оценить — to appreciate, rate
+* жалоба — complaint; гибнуть — to perish; напор — pressure; ровесница — one of the same age; возмущаться — to be indignant; исконный — native, original; заменить — to replace; наблюдение — observation; отмахнуться — to wave away; пурист — purist; диагноз — diagnosis; заимствование — borrowing; переваривать — to digest; приделывать — to attach; окончание — ending; поколение — generation; чиновник — official; обогащать — to enrich; посторонний — outsider; пропуск — pass; звучание — sound; справедливо — rightly; раздражать — to irritate; отличить — to tell apart; прижиться — to take root; мода — fashion; утвердить — to approve; бессильный — powerless; список — list; оценить — to appreciate, rate; заапрувить — (office jargon, from English) to approve; драйвер роста — growth driver
 ? [main] What is the author's position on foreign words?
-+ Borrowing does the language no harm; the harm lies in using words to shut others out. // The language «переваривает» borrowings; what suffers is «понимание между людьми».
++ Borrowing is harmless; words used to shut others out are not. // The language «переваривает» borrowings; what suffers is «понимание между людьми».
 ~ The purists are wrong about the danger to the language. // True, but the author goes on to say what they are right about.
-- Foreign words are destroying Russian and must be restricted by law before it is too late. // The author says the language does not suffer.
+- Foreign words are destroying Russian and need a law. // The author says the language does not suffer.
 x Every foreign word enriches the language. // The jargon examples «не обогащают язык».
 ^ Язык действительно не страдает от заимствований | Они проводят границу: кто понял — свой, кто не понял — посторонний
 ? [infer] What does «ошибаются в диагнозе, но чувствуют настоящую боль» say about the purists?
-+ Their explanation is wrong, but the problem they sense is real. // The pain is the loss of mutual understanding, not the death of the language.
-~ They are partly right. // True, but the sentence says exactly which part.
++ Wrong cause, real problem. // The pain is the loss of mutual understanding, not the death of the language.
+~ They are partly right about the problem. // True, but the sentence says exactly which part.
 - They are right on every point. // «Ошибаются в диагнозе».
 x Their complaints are a passing fashion and can safely be dismissed out of hand. // «Отмахнуться… было бы слишком легко».
 ^ Они ошибаются в диагнозе, но чувствуют настоящую боль
 ? [infer] What separates «компьютер» from «заапрувить» in the author's view?
-+ The first named something new; the second duplicates a living Russian word and serves only as a badge. // «Называл вещь, которой раньше не было» against «„утвердить“ никуда не делось».
++ One met a need; one is a badge. // «Называл вещь, которой раньше не было» against «„утвердить“ никуда не делось».
 ~ One will survive and the other will not. // True, but the author gives the reason.
 - The first is older, and old borrowings are always better. // Age is the result, not the criterion.
 x The first sounds more Russian. // The author says sound is not the issue.
 ^ «Компьютер» прижился, потому что называл вещь, которой раньше не было | потому что «утвердить» никуда не делось
 ? [infer] Why does the author call language-protection laws «бессильны»?
-+ They list words, whereas the real fault is the speaker's motive, which no list can reach. // «Они запрещают слова списком, а дело не в словах».
++ Words aren't the problem. // «Они запрещают слова списком, а дело не в словах»: the fault is the speaker's motive.
 ~ They cannot solve the problem. // True, but the text explains why not.
 - Nobody obeys them. // Obedience is not discussed.
-x They ban the wrong words and should be rewritten to ban a different, longer list of them. // No list of words would help, by the author's argument.
+x They ban the wrong words and need a longer list. // No list of words would help, by the author's argument.
 ^ они запрещают слова списком, а дело не в словах
 ? [purpose] Why does the first paragraph end with «казалось бы»?
-+ To signal that the easy dismissal of the purists is about to be questioned. // The next paragraph begins «И всё же».
++ To prepare the turn: «И всё же». // It signals that the easy dismissal of the purists is about to be questioned.
 ~ To soften the claim. // True, but its job is to prepare the turn in the argument.
 - To show the author has no opinion. // The essay argues a clear position.
 x To agree fully that the question is closed. // «И всё же» reopens it.
 ^ Одного этого наблюдения, казалось бы, достаточно, чтобы закрыть вопрос
 
 @ Дом, которого нет | колонка | The house that is not there
-На прошлой неделе в нашем городе снесли дом купца Бородина. Сто сорок лет он простоял на углу Соборной улицы, последние двадцать — без крыши. Защитники старины успели провести три пикета; застройщик успел получить все разрешения. На месте дома будет жилой комплекс с подземной парковкой.
+На прошлой неделе в нашем городе снесли дом купца Бороди'на. Сто сорок лет он простоял на углу Соборной улицы, последние двадцать — без крыши. Защитники старины успели провести три пикета; застройщик успел получить все разрешения. На месте дома будет жилой комплекс с подземной парковкой.
 Привычный сюжет требует назвать виноватого, и кандидатов достаточно. Но я хочу сказать о другом. Двадцать лет дом стоял пустой, и все эти годы мимо него ходили те же люди, которые в день сноса принесли к забору цветы. Среди них был и я. Мы любили этот дом так, как любят дальнего родственника: искренне, но не настолько, чтобы платить за его лечение.
 Город, говорят нам, должен развиваться, и это правда. Людям нужно где-то жить, и квартира с лифтом лучше развалины с лепниной. Но у развития есть свойство, о котором редко говорят: оно необратимо только в одну сторону. Парковку можно построить и через десять лет. Дом тысяча восемьсот восьмидесятого года построить нельзя уже никогда — можно лишь изготовить его копию, которая будет помнить не больше, чем фотография.
-Я не знаю, как надо было поступить с домом Бородина. Знаю только, что вопрос «сносить или сохранять» мы задаём слишком поздно — когда сохранять уже нечего, и ответ остаётся один. Настоящий выбор делается раньше и тише: в тот год, когда протекла крыша, а город решил, что это подождёт.
-= Last week the house of the merchant Borodin was demolished in our town. For a hundred and forty years it stood on the corner of Sobornaya Street, the last twenty without a roof. The defenders of the old town managed to hold three pickets; the developer managed to obtain all the permits. In place of the house there will be a residential complex with an underground parking lot.
+Я не знаю, как надо было поступить с домом Бороди'на. Знаю только, что вопрос «сносить или сохранять» мы задаём слишком поздно — когда сохранять уже нечего, и ответ остаётся один. Настоящий выбор делается раньше и тише: в тот год, когда протекла крыша, а город решил, что это подождёт.
+= Last week the house of the merchant Borodin was demolished in our town. For a hundred and forty years it stood on the corner of Sobornaya Street, the last twenty without a roof. Preservationists managed to hold three pickets; the developer managed to obtain all the permits. In place of the house there will be a residential complex with an underground parking lot.
 = The usual plot requires that a culprit be named, and there are candidates enough. But I want to speak of something else. For twenty years the house stood empty, and all those years the same people walked past it who on the day of the demolition brought flowers to the fence. I was among them. We loved this house the way one loves a distant relative: sincerely, but not so much as to pay for his treatment.
 = The town, we are told, must develop, and that is true. People need somewhere to live, and an apartment with an elevator is better than a ruin with stucco moldings. But development has a property that is rarely spoken of: it is irreversible in one direction only. A parking lot can be built ten years from now as well. A house of the year eighteen eighty can never be built again: one can only manufacture a copy of it, which will remember no more than a photograph does.
 = I do not know what should have been done with Borodin's house. I know only that we ask the question "demolish or preserve" too late: when there is already nothing to preserve, and only one answer remains. The real choice is made earlier and more quietly: in the year when the roof began to leak and the town decided that it could wait.
-* снести — to demolish; купец — merchant; простоять — to stand (for a time); крыша — roof; защитник — defender; старина — the old days, heritage; пикет — picket; застройщик — developer; разрешение — permit; жилой комплекс — residential complex; подземный — underground; сюжет — plot; виноватый — culprit; снос — demolition; забор — fence; дальний родственник — distant relative; искренне — sincerely; лечение — treatment; развиваться — to develop; развалина — ruin; лепнина — stucco molding; свойство — property; необратимый — irreversible; изготовить — to manufacture; копия — copy; поступить — to act, deal with; сохранять — to preserve; выбор — choice; протечь — to leak
+* снести — to demolish; купец — merchant; простоять — to stand (for a time); крыша — roof; защитник — defender; старина — the old days, heritage; пикет — picket; застройщик — developer; разрешение — permit; жилой комплекс — residential complex; подземный — underground; сюжет — plot; виноватый — culprit; снос — demolition; забор — fence; дальний родственник — distant relative; искренне — sincerely; лечение — treatment; развиваться — to develop; развалина — ruin; лепнина — stucco molding; свойство — property; необратимый — irreversible; изготовить — to manufacture; копия — copy; поступить — to act, deal with; сохранять — to preserve; выбор — choice; протечь — to leak; Соборная — Sobornaya (Cathedral) Street
 ? [main] What is the column's main point?
-+ Old buildings are lost not on the day of demolition but through years of neglect in which the public shares. // «Настоящий выбор делается раньше и тише».
++ The real loss came through years of shared neglect. // «Настоящий выбор делается раньше и тише».
 ~ The demolition of the Borodin house was a loss for the town. // True, but the author is concerned with when and by whom the loss was really decided.
-- The developer alone is to blame for destroying the town's heritage, and the author demands that he be punished. // The author declines to name a culprit and includes himself among the neglectful.
+- The developer alone is to blame and must be punished. // The author declines to name a culprit and includes himself among the neglectful.
 x Old houses must give way, because people need housing. // The author grants the need but argues that the loss is irreversible.
 ^ Настоящий выбор делается раньше и тише: в тот год, когда протекла крыша, а город решил, что это подождёт
 ? [vocab] What does the comparison with a «дальний родственник» express?
 + Affection that was genuine but stopped short of any sacrifice. // «Искренне, но не настолько, чтобы платить за его лечение».
-~ That the townspeople were, in their own way, genuinely fond of the house. // True, but the comparison is about the limit of that fondness.
+~ That the townspeople were fond of the house. // True, but the comparison is about the limit of that fondness.
 - That the house belonged to the author's family. // The relative is a figure of speech.
 x That nobody cared about the house. // The love is called sincere.
 ^ искренне, но не настолько, чтобы платить за его лечение
 ? [infer] Why does the author write «среди них был и я»?
-+ To include himself in the blame and so avoid preaching from outside. // He has just described those who walked past for twenty years and then brought flowers.
++ To share the blame rather than preach. // He has just described those who walked past for twenty years and then brought flowers.
 ~ To say that he was present at the demolition. // True, but the point is that he too had walked past.
 - To boast of having defended the house. // Bringing flowers after twenty years of passing by is presented as too little.
 x To show that he supported the developer. // He stood with those who mourned.
 ^ мимо него ходили те же люди, которые в день сноса принесли к забору цветы
 ? [infer] What is the argument about irreversibility?
-+ Postponing new construction costs nothing permanent, whereas demolition can never be undone. // The parking lot can wait ten years; the 1880 house can never be built again.
++ Demolition is final. // The parking lot can wait ten years; the 1880 house can never be built again.
 ~ An old building cannot be replaced. // True, but the argument is the asymmetry with what can be built later.
-- New buildings can always be turned back into old ones, since an exact copy remembers as much as the original. // A copy «будет помнить не больше, чем фотография».
+- New buildings can always be made old again with a copy. // A copy «будет помнить не больше, чем фотография».
 x Development is harmful in every direction. // The author accepts that the town must develop.
 ^ Парковку можно построить и через десять лет | Дом тысяча восемьсот восьмидесятого года построить нельзя уже никогда
 ? [tone] How does the author treat the claim that the town must develop?
-+ He concedes it honestly and then shows what it leaves out. // «И это правда… Но у развития есть свойство…»
-~ He accepts it in part. // True, but the structure, concession then limit, is the point.
++ He concedes it, then limits it. // «И это правда… Но у развития есть свойство…»
+~ He accepts it as true, up to a point. // True, but the structure, concession then limit, is the point.
 - He rejects it outright as nothing more than a developer's excuse. // «И это правда».
 x He accepts it without reservation. // «Но» introduces the reservation.
 ^ Город, говорят нам, должен развиваться, и это правда
 
-@ Все эксперты | размышление | Everyone an expert
+@ Все — эксперты | размышление | Everyone an expert
 Принято считать, что интернет обесценил знание: раз любой факт находится за три секунды, специалист больше не нужен. Мне кажется, произошло обратное. Обесценился не эксперт, а факт. Когда сведений мало, ценен тот, кто их хранит. Когда их бесконечно много, ценен тот, кто умеет отличить важное от шума, — а это и есть определение эксперта.
-Трудность в том, что умение отличать невидимо. Врач, который за минуту отбрасывает девять диагнозов из десяти, со стороны выглядит так же, как человек, прочитавший одну статью и выбравший тот диагноз, который ему понравился. Оба говорят уверенно. Более того, второй обычно говорит увереннее: сомнение приходит вместе с опытом, и новичок от него свободен.
+Трудность в том, что умение отличать невидимо. Врач, который за минуту отбрасывает девять диагнозов из десяти, со стороны выглядит так же, как человек, прочита'вший одну статью и выбравший тот диагноз, который ему понравился. Оба говорят уверенно. Более того, второй обычно говорит увереннее: сомнение приходит вместе с опытом, и новичок от него свободен.
 Поэтому публика, вынужденная выбирать, кому верить, выбирает по внешним признакам — по уверенности, по простоте, по числу подписчиков. Это не глупость, а экономия: проверить диплом труднее, чем посмотреть ролик. Но у такой экономии есть цена. Специалист, который честно говорит «данных недостаточно» или «зависит от обстоятельств», проигрывает тому, кто на любой вопрос отвечает сразу.
-Отсюда, по-моему, следует не призыв «доверяйте экспертам» — его повторяют давно и без успеха. Следует нечто более скромное. Стоит насторожиться всякий раз, когда ответ на сложный вопрос звучит слишком гладко. Гладкость — свойство речи, а не истины. Истина, как правило, приходит с оговорками, и чем их больше, тем вероятнее, что говорящий действительно смотрел.
+Отсюда, по-моему, следует не призыв «доверяйте экспертам» — его повторяют давно и без успеха. Следует нечто более скромное. Стоит насторожиться всякий раз, когда ответ на сложный вопрос звучит слишком гладко. Гладкость — свойство речи, а не истины. Истина, как правило, приходит с оговорками, и чем их больше, тем вероя'тнее, что говорящий действительно смотрел.
 = It is commonly held that the internet has devalued knowledge: since any fact is found in three seconds, the specialist is no longer needed. It seems to me that the opposite has happened. It is not the expert who has been devalued but the fact. When information is scarce, the one who keeps it is valuable. When it is infinitely plentiful, the one who can tell the important from the noise is valuable, and that is precisely the definition of an expert.
 = The difficulty is that the ability to tell apart is invisible. A doctor who in a minute discards nine diagnoses out of ten looks from outside just like a person who has read one article and chosen the diagnosis he liked. Both speak confidently. What is more, the second usually speaks more confidently: doubt comes with experience, and the beginner is free of it.
 = Therefore the public, forced to choose whom to believe, chooses by outward signs: by confidence, by simplicity, by the number of followers. This is not stupidity but economy: checking a diploma is harder than watching a clip. But such economy has a price. The specialist who honestly says "the data are insufficient" or "it depends on the circumstances" loses to the one who answers any question at once.
 = From this, in my view, there follows not the appeal "trust the experts"; it has long been repeated, and without success. Something more modest follows. It is worth being on one's guard every time the answer to a complicated question sounds too smooth. Smoothness is a property of speech, not of truth. Truth, as a rule, comes with reservations, and the more of them there are, the likelier it is that the speaker really looked.
-* принято считать — it is commonly held; обесценить — to devalue; обратное — the opposite; сведения — information; хранить — to keep; бесконечно — infinitely; шум — noise; определение — definition; невидимый — invisible; отбрасывать — to discard; диагноз — diagnosis; со стороны — from outside; уверенно — confidently; сомнение — doubt; новичок — beginner; публика — the public; вынужденный — forced; внешний признак — outward sign; подписчик — follower; глупость — stupidity; диплом — diploma; ролик — video clip; обстоятельство — circumstance; проигрывать — to lose; призыв — appeal; скромный — modest; насторожиться — to be on one's guard; гладко — smoothly; гладкость — smoothness; истина — truth; оговорка — reservation; вероятно — likely
+* принято считать — it is commonly held; обесценить — to devalue; обратное — the opposite; сведений — information; хранить — to keep; бесконечно — infinitely; шум — noise; определение — definition; невидимый — invisible; отбрасывать — to discard; диагноз — diagnosis; со стороны — from outside; уверенно — confidently; сомнение — doubt; новичок — beginner; публика — the public; вынужденный — forced; внешний признак — outward sign; подписчик — follower; глупость — stupidity; диплом — diploma; ролик — video clip; обстоятельство — circumstance; проигрывать — to lose; призыв — appeal; скромный — modest; насторожиться — to be on one's guard; гладко — smoothly; гладкость — smoothness; истина — truth; оговорка — reservation; вероятно — likely; прочитавший — who has read; вероятнее — more likely
 ? [main] What is the author's central claim?
-+ Abundant facts make judgment more valuable but harder to recognize, so too smooth an answer should arouse suspicion. // Diagnosis in paragraphs one to three; the modest rule in the last.
-~ Expertise matters more, not less, in the age of the internet. // True, but it omits the problem of recognizing it and the author's advice.
++ Judgment matters more but is harder to see, so beware smooth answers. // Diagnosis in paragraphs one to three; the modest rule in the last.
+~ Expertise matters more, not less, in the internet age. // True, but it omits the problem of recognizing it and the author's advice.
 - The internet has made experts unnecessary. // That is the common view the author reverses.
 x People should simply trust experts. // The author sets that appeal aside as repeated «без успеха».
 ^ Обесценился не эксперт, а факт | Стоит насторожиться всякий раз, когда ответ на сложный вопрос звучит слишком гладко
 ? [infer] According to the text, why does a beginner often sound more confident than a specialist?
-+ He has not yet met the cases that teach doubt. // «Сомнение приходит вместе с опытом, и новичок от него свободен».
++ He hasn't learned doubt yet. // «Сомнение приходит вместе с опытом, и новичок от него свободен».
 ~ Because he knows less. // True, but the text names what exactly he lacks.
 - Because he has checked more sources. // He has read one article.
 x Because specialists are trained to hide their views. // Their hesitation is honesty, not concealment.
 ^ сомнение приходит вместе с опытом, и новичок от него свободен
 ? [tone] How does the author judge the public's habit of choosing by outward signs?
-+ With understanding: it is a rational shortcut, though one with a cost. // «Это не глупость, а экономия… Но у такой экономии есть цена».
-~ As understandable. // True, but the author adds at once that it has a price.
++ With understanding: a sensible shortcut, with a cost. // «Это не глупость, а экономия… Но у такой экономии есть цена».
+~ As understandable, given how hard checking is. // True, but the author adds at once that it has a price.
 - As plain stupidity. // «Это не глупость».
 x As the best method available, and one that costs honest specialists nothing. // Its price is that honest specialists lose.
 ^ Это не глупость, а экономия | Но у такой экономии есть цена
 ? [vocab] What does «гладкость — свойство речи, а не истины» mean?
-+ A fluent, unqualified answer shows skill in speaking and proves nothing about being right. // It explains why smooth answers should put us on guard.
++ Fluency proves skill, not truth. // It explains why smooth answers should put us on guard.
 ~ Good speakers are not always right. // True, but the sentence makes a sharper point about what fluency is evidence of.
 - Truth can never be expressed clearly. // The author says truth usually has reservations, not that it must be obscure.
 x Smooth speakers are usually liars. // Unreliability, not lying, is the charge.
 ^ Гладкость — свойство речи, а не истины
 ? [infer] Which speaker would the author be most inclined to trust?
-+ One who says the answer depends on circumstances and explains which. // «Чем их больше, тем вероятнее, что говорящий действительно смотрел».
-~ One who admits what he does not know. // True, but the text values the detailed reservations of someone who has looked.
++ One whose answer is full of reservations. // «Чем их больше, тем вероятнее, что говорящий действительно смотрел».
+~ One who sounds less sure than a beginner. // True, but the text values the reservations themselves, which show he has looked.
 - One with the largest number of followers, since so many people cannot all be wrong. // Followers are an outward sign.
 x One who answers every question at once. // That is the speaker the honest specialist loses to.
 ^ Истина, как правило, приходит с оговорками

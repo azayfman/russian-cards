@@ -1,7 +1,7 @@
 # letat | Летать or лететь | Лететь for one trip in one direction, now or planned; летать for a habit, round trips and flying in general
 
 R: Завтра я лечу в Москву.
-r: {завтра ; я [лечу|полечу] в Москву}
+r: {завтра ; [я|] [лечу|полечу] в Москву}
 r: Я завтра [лечу|полечу] в Москву
 E: Tomorrow I'm flying to Moscow.
 e: {tomorrow ; I [am flying|fly|will fly|will be flying|am going to fly] to Moscow}
@@ -19,13 +19,13 @@ D: 1
 W: 35
 
 R: Куда вы летите в эти выходные?
-r: Куда [вы летите|ты летишь] [в эти выходные|на этих выходных|на выходные]
+r: Куда [вы летите|ты летишь|вы полетите|ты полетишь] [в эти выходные|на этих выходных|на выходные]
 r: Куда [вы в эти выходные летите|ты в эти выходные летишь]
 r: [В эти выходные|На этих выходных] куда [вы летите|ты летишь]
 E: Where are you flying this weekend?
 e: Where are you flying [to|] this weekend
 e: This weekend where are you flying [to|]
-e: Where [will you fly|are you going to fly] [to|] this weekend
+e: Where [will you fly|will you be flying|are you going to fly] [to|] this weekend
 D: 2
 W: 35 18
 
@@ -33,22 +33,23 @@ R: Мой отец лётчик, он летает каждый день.
 r: [Мой|] [отец|папа] лётчик [он|и он|и] [летает каждый день|каждый день летает]
 E: My father is a pilot; he flies every day.
 e: My [father|dad] is a pilot [he|and he|and] flies every day
+e: My [father's|dad's] a pilot [he|and he|and] flies every day
 e: My [father|dad] is a pilot who flies every day
 D: 2
 W: 35
 
 R: Мы летели очень низко и видели всё озеро.
-r: Мы летели очень низко [и|и мы] [видели|могли видеть] всё озеро
+r: Мы [летели очень низко|очень низко летели] [и|и мы] [видели|могли видеть] всё озеро
 E: We were flying very low and could see the whole lake.
-e: We [were flying|flew] very low [and|and we|so we] [could see|saw] [the whole lake|the entire lake|all of the lake]
+e: We [were flying|flew] very low [and|and we|so we] [could see|saw] [the whole lake|the entire lake|all of the lake|all the lake]
 D: 2
 W: 35 6 40
 
 R: Мой брат часто летает в Москву, но сейчас он летит в Сочи.
-r: [Мой|] брат часто летает в Москву [но сейчас он|но он сейчас|но сейчас|а сейчас он|а сейчас] летит в Сочи
+r: [Мой|] брат часто летает в Москву [но|а] [сейчас он|он сейчас|сейчас|прямо сейчас он|он прямо сейчас|прямо сейчас] летит в Сочи
 E: My brother often flies to Moscow, but right now he's flying to Sochi.
-e: My brother [often flies to Moscow|flies to Moscow often|flies to Moscow a lot] [but|and] [right now|now|this time] he is flying to Sochi
-e: My brother [often flies to Moscow|flies to Moscow often|flies to Moscow a lot] [but|and] he is flying to Sochi [right now|now|this time]
+e: My brother [often flies to Moscow|frequently flies to Moscow|flies to Moscow often|flies to Moscow frequently|flies to Moscow a lot] but [right now|now|at the moment|this time] he is flying to Sochi
+e: My brother [often flies to Moscow|frequently flies to Moscow|flies to Moscow often|flies to Moscow frequently|flies to Moscow a lot] but he is flying to Sochi [right now|now|at the moment|this time]
 D: 3
 W: 35
 
@@ -65,38 +66,45 @@ R: Не плавай так далеко!
 r: [Не плавай|Не плавайте] так далеко
 E: Don't swim so far out!
 e: Do not swim [so|that] far [out|]
+e: Do not swim out [so|that] far
 D: 1
 W: 46
 
 R: Посмотри, как быстро плывёт Нина!
-r: [Посмотри|Посмотрите|Смотри|Смотрите] как быстро [плывёт Нина|Нина плывёт]
+r: [Посмотри|Посмотрите|Смотри|Смотрите] как [быстро плывёт Нина|быстро Нина плывёт|Нина быстро плывёт]
 E: Look how fast Nina is swimming!
-e: Look [at|] how [fast|quickly] Nina is swimming
+e: [Look [at|]|Watch] how [fast|quickly] Nina is swimming
 D: 2
 W: 46
 
 R: Мы плывём в Сочи на большом белом теплоходе.
 r: Мы плывём {в Сочи ; на большом белом теплоходе}
 r: Мы на большом белом теплоходе плывём в Сочи
+r: [На большом белом теплоходе мы плывём в Сочи|В Сочи мы плывём на большом белом теплоходе]
 E: We are sailing to Sochi on a big white ship.
-e: We are [sailing|going|traveling|cruising] {to Sochi ; [on|aboard] a [big|large] white [ship|motor ship]}
+e: We are [sailing|going|traveling|cruising] {to Sochi ; [on|aboard|in] a [big|large] white [ship|motor ship]}
+e: We are taking a [big|large] white [ship|motor ship] to Sochi
 D: 2
 W: 46 54
 
 R: Здесь нельзя плавать: вода очень холодная.
 r: [Здесь|Тут] [нельзя плавать|плавать нельзя] [потому что|] вода очень холодная
+r: Плавать [здесь|тут] нельзя [потому что|] вода очень холодная
 E: You can't swim here: the water is very cold.
-e: [You cannot|One cannot|You may not|You are not allowed to] swim here [because|] the water is very cold
-e: Swimming is not allowed here [because|] the water is very cold
-e: It is [impossible|not possible] to swim here [because|] the water is very cold
+e: [You cannot|One cannot|You may not|You are not allowed to] swim here [because|since|] the [water is|water's] very cold
+e: Swimming is not allowed here [because|since|] the [water is|water's] very cold
+e: It is [impossible|not possible] to swim here [because|since|] the [water is|water's] very cold
+e: No swimming here [because|since|] the [water is|water's] very cold
 D: 2
 W: 46 14 58
 
 R: Когда мы плыли на лодке на остров, было очень жарко.
-r: {когда мы плыли [на лодке на остров|на остров на лодке] ; было очень жарко}
+r: {когда мы [плыли на лодке на остров|плыли на остров на лодке|на лодке плыли на остров] ; было очень жарко}
 E: When we were going to the island by boat, it was very hot.
-e: {[when|while] we were [going|sailing|traveling|rowing] [to the island [by boat|in a boat|in the boat|on a boat]|[by boat|in a boat|in the boat|on a boat] to the island] ; it was very hot}
-e: {when we [went|sailed|rowed] [to the island [by boat|in a boat|in the boat|on a boat]|[by boat|in a boat|in the boat|on a boat] to the island] ; it was very hot}
+e: {[when|while] we were [going|sailing|traveling|rowing] [to the island [by [boat|rowboat]|in a [boat|rowboat]|in the [boat|rowboat]|on a [boat|rowboat]]|[by [boat|rowboat]|in a [boat|rowboat]|in the [boat|rowboat]|on a [boat|rowboat]] to the island] ; it was very hot}
+e: {when we [went|sailed|rowed] [to the island [by [boat|rowboat]|in a [boat|rowboat]|in the [boat|rowboat]|on a [boat|rowboat]]|[by [boat|rowboat]|in a [boat|rowboat]|in the [boat|rowboat]|on a [boat|rowboat]] to the island] ; it was very hot}
+e: {[when|while] we were taking a [boat|rowboat] to the island ; it was very hot}
+e: {when we took a [boat|rowboat] to the island ; it was very hot}
 D: 3
 W: 46 36 21
 
@@ -107,6 +115,7 @@ r: [Вода в этом бассейне тёплая|В этом бассей�
 E: The water in this pool is warm.
 e: The water in this [pool|swimming pool] is warm
 e: In this [pool|swimming pool] the water is warm
+e: The water is warm in this [pool|swimming pool]
 e: This [pool|swimming pool] has warm water
 D: 1
 W: 14 0 55
@@ -115,11 +124,13 @@ R: Моя сестра отдыхает на Чёрном море.
 r: [Моя|] сестра отдыхает на Чёрном море
 E: My sister is on vacation at the Black Sea.
 e: My sister [is on vacation|is vacationing|vacations|is having a vacation|is taking a vacation|is resting|is relaxing] [at|on|by] the Black Sea
+e: My sister is spending her vacation [at|on|by] the Black Sea
 D: 2
 W: 44 38
 
 R: О чьём велосипеде ты говоришь?
 r: О чьём велосипеде [ты говоришь|вы говорите]
+r: Про чей велосипед [ты говоришь|вы говорите]
 E: Whose bike are you talking about?
 e: Whose [bike|bicycle] are you [talking|speaking] about
 e: About whose [bike|bicycle] are you [talking|speaking]
@@ -129,8 +140,8 @@ W: 5
 R: В каком озере можно плавать?
 r: В каком озере [можно плавать|ты можешь плавать|вы можете плавать]
 E: Which lake can you swim in?
-e: [Which|What] lake [can you|can one|can we|is it possible to|is it OK to|are you allowed to] swim in
-e: In [which|what] lake [can you|can one|can we|is it possible to|is it OK to|are you allowed to] swim
+e: [Which|What] lake [can you|can one|can we|is it possible to|is it OK to|are you allowed to|are we allowed to] swim in
+e: In [which|what] lake [can you|can one|can we|is it possible to|is it OK to|are you allowed to|are we allowed to] swim
 D: 2
 W: 40 46
 
@@ -145,8 +156,8 @@ D: 2
 W: 46 55 38
 
 R: Вчера мы обедали в новом месте на пляже.
-r: {вчера ; мы обедали в новом месте на пляже}
-r: Мы вчера обедали в новом месте на пляже
+r: {вчера ; мы [обедали|пообедали] [в новом месте на пляже|на пляже в новом месте]}
+r: Мы вчера [обедали|пообедали] [в новом месте на пляже|на пляже в новом месте]
 E: Yesterday we had lunch at a new place on the beach.
 e: {yesterday ; we [had lunch|ate lunch] [at|in] a new [place|spot] [on|at|by] the beach}
 D: 2
@@ -155,16 +166,16 @@ W: 37 47
 R: Наш номер на третьем этаже, а бассейн — на первом.
 r: [Наш номер|Наша комната] [|находится] на третьем этаже а бассейн [|находится] на первом [|этаже]
 E: Our room is on the third floor, and the pool is on the first.
-e: Our [room|hotel room] is on the third floor [and|but|while] the [pool|swimming pool] is on the first [floor|]
-e: Our [room|hotel room] is on the third floor and the [pool|swimming pool] on the first [floor|]
+e: Our [room|hotel room] is on the third floor [and|but|while] the [pool|swimming pool] is on the [first [floor|]|ground floor]
+e: Our [room|hotel room] is on the third floor and the [pool|swimming pool] on the [first [floor|]|ground floor]
 D: 2
 W: 0
 
 R: В последнем письме Ирина писала о новой работе.
-r: {в последнем письме ; Ирина [писала|написала] о [своей|] новой работе}
-r: Ирина в последнем письме [писала|написала] о [своей|] новой работе
+r: {в [своём|] [последнем|прошлом] письме ; Ирина [писала|написала] о [своей|] новой работе}
+r: Ирина в [своём|] [последнем|прошлом] письме [писала|написала] о [своей|] новой работе
 E: In her last letter Irina wrote about her new job.
-e: {in [her|the] [last|latest|most recent] letter ; Irina wrote about [her new job|her new work|a new job]}
+e: {in [her|the] [last|latest|most recent] letter ; Irina wrote about [her new job|her new work|a new job|the new job]}
 D: 3
 W: 48
 
@@ -174,24 +185,24 @@ R: Извините, который час?
 r: [Извините|Простите|Извини|Прости] который [сейчас|] час
 r: [Извините|Простите|Извини|Прости] сколько [сейчас|] времени
 E: Excuse me, what time is it?
-e: Excuse me [what time is it|what is the time|do you have the time]
+e: [Excuse me|Pardon me|Sorry] [what time is it|what is the time|do you have the time]
 D: 1
 W: 28
 
 R: В котором часу у вас экзамен?
-r: [В котором часу|Во сколько] [у вас|у тебя] экзамен
+r: [В котором часу|Во сколько] [у вас|у тебя|ваш|твой] экзамен
 E: What time is your exam?
-e: [What time|At what time|When] is your exam
+e: [What time|At what time] is your exam
 e: What time is your exam at
-e: [What time|At what time|When] do you have [your|the|an] exam
+e: [What time|At what time] do you have [your|the|an] exam
 D: 1
 W: 3
 
 R: Во сколько ты обычно встаёшь?
 r: [Во сколько|В котором часу] [ты обычно встаёшь|вы обычно встаёте|ты встаёшь обычно|вы встаёте обычно]
 E: What time do you usually get up?
-e: [What time|At what time|When] do you usually get up
-e: What time do you usually get up at
+e: [What time|At what time] do you [usually|normally] get up
+e: What time do you [usually|normally] get up at
 D: 1
 W: 7
 
@@ -203,25 +214,26 @@ D: 1
 W: 48 9 60
 
 R: Уже двенадцать часов, а мы ещё не обедали.
-r: [Уже|Сейчас уже] [двенадцать|12] часов [а|но] мы [ещё|всё ещё|до сих пор] не обедали
-r: Мы [ещё|всё ещё|до сих пор] не обедали [а|но] уже [двенадцать|12] часов
+r: [Уже|Сейчас уже] [двенадцать|12] [часов|] [а|но] мы [ещё|всё ещё|до сих пор] не обедали
+r: Мы [ещё|всё ещё|до сих пор] не обедали [а|но] уже [двенадцать|12] [часов|]
 E: It's already twelve o'clock, and we haven't had lunch yet.
 e: It is [already [twelve|twelve o'clock|noon]|[twelve|twelve o'clock|noon] already] [and|but] we [have not had lunch yet|have not eaten lunch yet|still have not had lunch|still have not eaten lunch|have not had lunch|have not eaten lunch|did not have lunch yet|did not eat lunch yet]
+e: We [have not had lunch yet|have not eaten lunch yet|still have not had lunch|still have not eaten lunch] [and|but] it is already [twelve|twelve o'clock|noon]
 D: 2
 W: 30 60
 
 R: Я не помню, во сколько у нас игра.
-r: Я не помню [во сколько|в котором часу] [у нас игра|наша игра|у нас будет игра]
+r: [Я|] не помню [во сколько|в котором часу] [у нас игра|наша игра|у нас будет игра]
 E: I don't remember what time our game is.
-e: I [do not remember|cannot remember|do not recall] [what time|at what time|when] our game is
-e: I [do not remember|cannot remember|do not recall] [what time|at what time|when] we have [a|our|the] game
+e: I [do not remember|cannot remember|do not recall] [what time|at what time] our game is
+e: I [do not remember|cannot remember|do not recall] [what time|at what time] we have [a|our|the] game
 D: 3
 W: 7 22
 
 # day.part | Утра, дня, вечера, ночи | Clock time with the part of the day: утра, дня, вечера, ночи, where English says a.m. and p.m.
 
 R: Уже час ночи!
-r: [Уже|Сейчас уже] час ночи
+r: [Уже|Сейчас уже] [час|1 час] ночи
 E: It's already one in the morning!
 e: It is already one [in the morning|a.m.|o'clock in the morning]
 e: It is one [in the morning|a.m.|o'clock in the morning] already
@@ -231,9 +243,12 @@ W: 34
 R: В два часа дня на пляже очень жарко.
 r: {в [два|2] часа дня ; на пляже} очень жарко
 r: На пляже очень жарко в [два|2] часа дня
+r: В [два|2] часа дня очень жарко на пляже
 E: At two in the afternoon it's very hot on the beach.
 e: {at two [in the afternoon|p.m.|o'clock in the afternoon] ; it is very hot [on|at] the beach}
 e: {at two [in the afternoon|p.m.|o'clock in the afternoon] ; the beach is very hot}
+e: {at two [in the afternoon|p.m.|o'clock in the afternoon] ; [on|at] the beach} it is very hot
+e: [On|At] the beach it is very hot at two [in the afternoon|p.m.|o'clock in the afternoon]
 D: 2
 W: 8 33 47 21
 
@@ -241,21 +256,21 @@ R: Мой самолёт в Москву в шесть часов вечера.
 r: [Мой самолёт|У меня самолёт] в Москву в [шесть|6] [часов|] вечера
 E: My plane to Moscow is at six p.m.
 e: My [plane|flight] to Moscow [is|leaves|departs] at six [p.m.|in the evening|o'clock in the evening]
-e: I have a [plane|flight] to Moscow at six [p.m.|in the evening|o'clock in the evening]
+e: I have a flight to Moscow at six [p.m.|in the evening|o'clock in the evening]
 D: 2
 W: 11 32
 
 R: Почему ты пьёшь чай в три часа ночи?
-r: Почему [ты пьёшь|вы пьёте] чай в [три|3] часа ночи
-r: Почему [ты в [три|3] часа ночи пьёшь|вы в [три|3] часа ночи пьёте] чай
+r: Почему {[ты пьёшь|вы пьёте] чай ; в [три|3] [часа|] ночи}
+r: Почему [ты в [три|3] [часа|] ночи пьёшь|вы в [три|3] [часа|] ночи пьёте] чай
 E: Why are you drinking tea at three in the morning?
-e: Why [are you drinking|do you drink] tea at three [in the morning|a.m.|o'clock in the morning]
+e: Why [are you drinking|do you drink|are you having|do you have] tea at three [in the morning|a.m.|o'clock in the morning]
 D: 2
 W: 45 59
 
 R: В час ночи мы ещё играли в видеоигры.
-r: {в час ночи ; мы [ещё|всё ещё] играли в видеоигры}
-r: Мы в час ночи [ещё|всё ещё] играли в видеоигры
+r: {в [час|1 час] ночи ; мы [ещё|всё ещё] играли в видеоигры}
+r: Мы в [час|1 час] ночи [ещё|всё ещё] играли в видеоигры
 E: At one in the morning we were still playing video games.
 e: {at one [in the morning|a.m.|o'clock in the morning] ; we were still playing [video games|videogames]}
 D: 2
@@ -275,11 +290,12 @@ R: Ты играешь в видеоигры?
 r: [Ты играешь|Вы играете] в видеоигры
 E: Do you play video games?
 e: Do you play [video games|videogames]
+e: Are you playing [video games|videogames]
 D: 1
 W: 23 25
 
 R: Моя дочь хорошо играет на рояле.
-r: [Моя|] дочь хорошо играет на [рояле|пианино]
+r: [Моя|] дочь [хорошо играет на [рояле|пианино]|играет на [рояле|пианино] хорошо]
 E: My daughter plays the piano well.
 e: My daughter plays [the|] [piano|grand piano] well
 e: My daughter is good at playing [the|] piano
@@ -298,14 +314,17 @@ W: 22 23 25
 R: Дети весь день играют на пляже.
 r: Дети [весь день играют на пляже|играют на пляже весь день|играют весь день на пляже]
 r: Весь день дети играют на пляже
+r: На пляже дети [весь день играют|играют весь день]
 E: The kids play on the beach all day.
-e: [The|] [kids|children] [play|are playing] [on|at] the beach all day [long|]
-e: All day [long|] the [kids|children] [play|are playing] [on|at] the beach
+e: [The|] [kids|children] [play|are playing] [on|at] the beach [all day [long|]|the whole day]
+e: [The|] [kids|children] [play|are playing] [all day [long|]|the whole day] [on|at] the beach
+e: [All day [long|]|The whole day] the [kids|children] [play|are playing] [on|at] the beach
 D: 2
 W: 6 23 47
 
 R: Мой брат не играет ни на рояле, ни в видеоигры.
 r: [Мой|] брат не играет ни на [рояле|пианино] ни в видеоигры
+r: [Мой|] брат не играет на [рояле|пианино] и не играет в видеоигры
 E: My brother plays neither the piano nor video games.
 e: My brother plays neither [the|] piano nor [video games|videogames]
 e: My brother does not play [the|] piano or [video games|videogames]
@@ -320,29 +339,30 @@ R: Вера купила два билета на игру.
 r: Вера купила [два|2] билета на игру
 r: Вера купила на игру [два|2] билета
 E: Vera bought two tickets to the game.
-e: Vera [bought|got|has bought] two tickets [to|for] the game
+e: Vera [bought|got|has bought] two tickets [to|for] the [game|match]
 D: 1
 W: 1 22
 
 R: Мы хотим купить билеты в Москву.
-r: Мы хотим купить билеты [в Москву|до Москвы]
+r: Мы хотим купить билеты [в Москву|до Москвы|на Москву]
 E: We want to buy tickets to Moscow.
-e: We [want|would like] to buy tickets [to|for] Moscow
+e: We [want|would like] to [buy|get] tickets [to|for] Moscow
 D: 1
 W: 1
 
 R: Почему ты купил билет на последний автобус?
 r: Почему [ты купил|ты купила|вы купили] билет на последний автобус
 E: Why did you buy a ticket for the last bus?
-e: Why did you [buy|get] a ticket for the last bus
+e: Why did you [buy|get] [a|the] ticket for the last bus
+e: Why have you bought [a|the] ticket for the last bus
 D: 2
 W: 1 48
 
 R: Я не знаю, где можно купить билет на теплоход.
-r: Я не знаю где [можно|] купить билет на теплоход
+r: [Я|] не знаю где [можно|мне|я могу|] купить билет на теплоход
 E: I don't know where to buy a ticket for the ship.
-e: I [do not know|have no idea] where [to buy|I can buy|one can buy|you can buy|to get|I can get|you can get] a ticket for the [ship|motor ship]
-e: I [do not know|have no idea] where [to buy|I can buy|one can buy|you can buy|to get|I can get|you can get] a ship ticket
+e: I [do not know|have no idea] where [to buy|I can buy|one can buy|you can buy|it is possible to buy|to get|I can get|you can get] a ticket for the [ship|motor ship]
+e: I [do not know|have no idea] where [to buy|I can buy|one can buy|you can buy|it is possible to buy|to get|I can get|you can get] a ship ticket
 D: 3
 W: 1 54
 
@@ -352,24 +372,24 @@ R: Что вы обычно едите утром?
 r: Что [вы обычно едите|ты обычно ешь] утром
 r: Что [вы утром обычно едите|ты утром обычно ешь|вы обычно утром едите|ты обычно утром ешь]
 E: What do you usually eat in the morning?
-e: {what do you usually eat ; in the morning}
+e: {what do you [usually|normally] eat ; in the morning}
 D: 1
 W: 19
 
 R: Почему дети не едят овсянку?
-r: Почему дети не едят [овсянку|овсяную кашу]
+r: Почему дети [не едят овсянку|не едят овсяную кашу|овсянку не едят|овсяную кашу не едят]
 E: Why don't the kids eat oatmeal?
-e: Why do not the [kids|children] eat [their|] oatmeal
-e: Why do the [kids|children] not eat [their|] oatmeal
-e: Why are not the [kids|children] eating [their|] oatmeal
-e: Why are the [kids|children] not eating [their|] oatmeal
+e: Why do not [the|] [kids|children] eat [their|] oatmeal
+e: Why do [the|] [kids|children] not eat [their|] oatmeal
+e: Why are not [the|] [kids|children] eating [their|] oatmeal
+e: Why are [the|] [kids|children] not eating [their|] oatmeal
 D: 1
 W: 19 27
 
 R: Мой муж не ест ни мясо, ни рыбу.
 r: [Мой|] муж не ест ни [мясо ни рыбу|мяса ни рыбы]
 E: My husband eats neither meat nor fish.
-e: My husband [eats neither meat nor fish|does not eat meat or fish|does not eat either meat or fish|eats no meat or fish]
+e: My husband [eats neither meat nor fish|does not eat meat or fish|does not eat either meat or fish|eats no meat or fish|does not eat meat and does not eat fish]
 D: 2
 W: 19 39 51
 
@@ -379,12 +399,14 @@ r: Мы вчера на пляже ели бутерброды и пили хо�
 r: Мы {вчера ; на пляже} ели бутерброды и пили холодный сок
 E: Yesterday at the beach we ate sandwiches and drank cold juice.
 e: {yesterday ; [at|on] the beach ; we [ate|had] sandwiches and drank cold juice}
+e: {yesterday ; [at|on] the beach ; we had sandwiches and cold juice}
+e: {yesterday ; [at|on] the beach ; we were eating sandwiches and drinking cold juice}
 D: 2
 W: 2 19 45 47 52 58
 
 R: Когда на улице жарко, мы пьём холодную воду или сок.
 r: {когда [на улице жарко|жарко на улице] ; мы пьём холодную воду или сок}
 E: When it's hot outside, we drink cold water or juice.
-e: {when it is hot [outside|out] ; we drink cold water or juice}
+e: {when it is hot [outside|out|outdoors] ; we drink cold water or juice}
 D: 3
 W: 21 45 14 58 52

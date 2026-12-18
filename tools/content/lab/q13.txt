@@ -69,3 +69,21 @@ x At eight in the evening.
 - She flies a helicopter.
 x She stays at home.
 ! «Его жена плавает в бассейне»; the helicopter is Oleg's.
+
+[num] — Который час? — Два часа. — А игра во сколько? — В пять.
+= "What time is it?" "Two o'clock." "And what time is the game?" "At five."
+? How long is it until the game?
++ Three hours.
+~ A few hours.
+- Two hours.
+x Five hours.
+! It is two o'clock and the game is «в пять»: five minus two is three. Two is the time now.
+
+[detail] Летом мы везде ездим на велосипеде, а зимой — на автобусе.
+= In summer we go everywhere by bicycle, and in winter by bus.
+? How do they get around in winter?
++ By bus.
+~ Not by bicycle.
+- By bicycle.
+x On foot.
+! «А зимой — на автобусе». The bicycle is for the summer.

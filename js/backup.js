@@ -2,7 +2,7 @@
 // step that replaces or erases progress (so it can be undone). No screen code here: main.js and sync.js ask and report.
 import { dkey, clone } from './util.js';
 import { ST, S, META, DEF, save, flush, saneSet, saneMeta, saneCard, saneCustom, saneDeck, keysOf, clearLog, importLog, trimLog, readLog, resetMeta, plainCards, mergeExamDates, idbGet, idbSet } from './store.js';
-import { D, CARDS, addCustom, removeCustom } from './data.js';
+import { D, CARDS, addCustom, removeCustom, migrateIds } from './data.js';
 import { resetCards } from './srs.js';
 import { mergeEvidence } from './learning.js';
 import { mergeStages } from './adaptive.js';
@@ -91,7 +91,8 @@ const when = c => weight(c)[1];
 // A "Reset all progress" on any device (META.resetAt) wins over everything older: older records, days and counters from a
 // device that has not seen the reset are left out, and a reset seen for the first time is applied here too.
 // Returns what changed, for the message.
-export async function mergeInto(j, { replace = false } = {}) {
+// settings: also take the backup's settings (a merge onto a phone with no progress of its own yet).
+export async function mergeInto(j, { replace = false, settings = false } = {}) {
   const out = { cards: 0, custom: 0, decks: 0, removed: 0, reset: false };
   const m = j.meta || {}, localReset = replace ? 0 : META.resetAt || 0, remoteReset = m.resetAt || 0;
   if (replace) {
@@ -107,10 +108,10 @@ export async function mergeInto(j, { replace = false } = {}) {
   }
   if (!stale) mergeCounters(m, replace);
   else for (const k in m.log || {}) if (k >= dkey(R) && (!META.log[k] || m.log[k].n > META.log[k].n)) META.log[k] = m.log[k];
-  if (replace && j.set) {
+  if ((replace || settings) && j.set) {
     const set = j.set; for (const k in S) delete S[k]; Object.assign(S, clone(DEF), set); S.types = Object.assign({}, DEF.types, set.types); if (!(set.fcV >= 2)) plainCards(S);
     if (!THEMES.some(t => t.id === S.theme)) S.theme = DEF.theme;
-    S.lastBackup = j.exported ? Math.min(Date.now(), Date.parse(j.exported)) : Date.now();      // this device now holds what the file holds
+    if (replace) S.lastBackup = j.exported ? Math.min(Date.now(), Date.parse(j.exported)) : Date.now();      // this device now holds what the file holds
   }
   if (!replace) mergeExamDates(j.exams, m.examUpdates);
   if (j.td && j.td.d === dkey() && (!META.td || META.td.d !== dkey() || (j.td.updated || 0) > (META.td.updated || 0))) META.td = j.td;
@@ -141,6 +142,7 @@ export async function mergeInto(j, { replace = false } = {}) {
   }
   if (j.or) orImport(j.or, replace); else if (replace) orReset();
   if (typeof j.icon === 'string') await iconImport(j.icon, !replace); else if (replace && j.icon === null) iconClear();      // the app icon travels with a backup; merging keeps an icon this device already has
+  if (D) migrateIds();      // a backup or another device may hold progress under a card's old id
   save('both'); flush();
   return out;
 }
@@ -168,11 +170,11 @@ async function resetHere(at) {
 
 // ----- the copy kept before a destructive step
 export async function fullState() {
-  let revlog = []; try { revlog = await readLog(); } catch (e) { }
+  let revlog = null; try { revlog = await readLog(); } catch (e) { }      // null: it could not be read (main.js says so)
   return { ...ST, revlog, lab: labExport(), tr: trExport(), or: orExport(), icon: iconExport(), exported: new Date().toISOString() };
 }
 // Kept in IndexedDB under 'undo': what to call it, when, and the whole state as a backup would hold it.
-export async function keepUndo(label) { const data = await fullState(); return idbSet('undo', JSON.stringify({ label, at: Date.now(), data })); }
+export async function keepUndo(label, data) { try { data ??= await fullState(); return await idbSet('undo', JSON.stringify({ label, at: Date.now(), data })); } catch (e) { return false; } }
 export async function readUndo() { try { const u = JSON.parse(await idbGet('undo') || 'null'); return obj(u) && obj(u.data) && num(u.at) ? u : null; } catch (e) { return null; } }
 export async function undoLast() { const u = await readUndo(); if (!u) return null; const p = parseBackup(u.data); if (!p.j) return null; await mergeInto(p.j, { replace: true }); return u; }
 // "Reset all progress": schedules, counters, the review log and Texts progress go; notes, stars, flags and suspensions stay.

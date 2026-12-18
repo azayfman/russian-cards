@@ -3,52 +3,56 @@
 R: Аптека уже закрывается.
 E: The pharmacy is already closing.
 e: The [pharmacy|drugstore] is [already closing|closing already]
+e: The [pharmacy's|drugstore's] [already closing|closing already]
 D: 1
 W: 17
 
 R: Во сколько открывается спортзал?
 r: [Во сколько|В котором часу|Когда] открывается спортзал
+r: [Во сколько|В котором часу|Когда] спортзал открывается
 E: What time does the gym open?
-e: [What time|At what time|When] does the gym open
+e: [What time|At what time|When] does the gym [open|open up]
 D: 1
 W: 32
 
 R: Если дверь не открывается, откройте окно.
-r: Если дверь не открывается, [откройте|открой] окно
-r: [Откройте|Открой] окно, если дверь не открывается
+r: Если дверь не [открывается|откроется], [откройте|открой] окно
+r: [Откройте|Открой] окно, если дверь не [открывается|откроется]
 E: If the door won't open, open the window.
-e: If the door [will not open|does not open], open [the|a] window
+e: If the door [will not open|does not open], [then|] open [the|a] window
 e: Open [the|a] window if the door [will not open|does not open]
 D: 2
 W: 32 31
 
 R: Лейтенант начинает занятие ровно в девять.
-r: {ровно в [девять|9] [часов|] ; лейтенант начинает занятие}
+r: {ровно в [девять|9] [часов|] ; лейтенант начинает [занятие|урок]}
+r: Лейтенант ровно в [девять|9] [часов|] начинает [занятие|урок]
 E: The lieutenant starts class at exactly nine.
-e: {at [exactly|precisely] [nine|nine o'clock] ; the lieutenant [starts|begins] [class|the class|the lesson]}
-e: The lieutenant [starts|begins] [class|the class|the lesson] at [nine|nine o'clock] [sharp|exactly]
+e: {at [exactly|precisely] [nine|nine o'clock] ; the lieutenant [starts|begins] [class|the class|his class|the lesson|his lesson]}
+e: The lieutenant [starts|begins] [class|the class|his class|the lesson|his lesson] at [nine|nine o'clock] [sharp|exactly]
 D: 2
 W: 18 26
 
 R: Я закончу службу в следующем году.
-r: {в следующем году ; я закончу службу}
-r: Я в следующем году закончу службу
+r: {в следующем году ; я закончу [свою|] службу}
+r: Я в следующем году закончу [свою|] службу
 E: I'll finish my service next year.
-e: {next year ; I will [finish|complete] my service}
-e: I am finishing my service next year
+e: {next year ; I [will|am going to] [finish|complete] my service}
+e: {next year ; I am [finishing|completing] my service}
 D: 2
 W: 14 46
 
 R: Мама умыла сына, а потом умылась.
-r: [Мама|Мать] умыла сына, [а|и] потом [умылась|умылась сама|сама умылась]
+r: [Мама|Мать] умыла [своего|] сына, [а|и] потом [умылась|умылась сама|сама умылась]
 E: Mom washed her son's face and then washed her own.
-e: [Mom|Mother] washed her son's face [and then|then|and then she] [washed her own face|washed her own|washed hers|washed up]
+e: [Mom|Mother] washed her son's face [and then|then|and then she] [washed her own face|washed her own|washed hers|washed up|washed her face]
+e: [Mom|Mother] washed her son's face [and then|then] her own
 D: 2
 W: 62 63
 
 R: Когда занятие заканчивается, преподаватель закрывает окна и дверь.
-r: Когда занятие заканчивается, [преподаватель|преподавательница|учитель|учительница] закрывает окна и дверь
-r: [Преподаватель|Преподавательница|Учитель|Учительница] закрывает окна и дверь, когда занятие заканчивается
+r: Когда [занятие|урок] заканчивается, [преподаватель|преподавательница|учитель|учительница] закрывает окна и дверь
+r: [Преподаватель|Преподавательница|Учитель|Учительница] закрывает окна и дверь, когда [занятие|урок] заканчивается
 E: When class is over, the teacher closes the windows and the door.
 e: When [class|the class|the lesson] [is over|ends|finishes], the [teacher|instructor] [closes|shuts] the windows and [the|] door
 e: The [teacher|instructor] [closes|shuts] the windows and [the|] door when [class|the class|the lesson] [is over|ends|finishes]
@@ -69,11 +73,12 @@ R: Моя дочь учится читать.
 r: [Моя|] дочь учится читать
 E: My daughter is learning to read.
 e: My daughter is learning [to read|how to read]
+e: My daughter's learning [to read|how to read]
 D: 1
 W: 65
 
 R: Я учу сына говорить по-русски.
-r: Я учу [сына|моего сына] говорить по-русски
+r: Я учу [сына|моего сына|своего сына] говорить по-русски
 E: I'm teaching my son to speak Russian.
 e: I [am teaching|teach] my son [to speak|how to speak] Russian
 D: 2
@@ -82,8 +87,8 @@ W: 64
 R: Скоро курсанты научатся стрелять из пулемёта.
 r: Курсанты скоро научатся стрелять из пулемёта
 E: The cadets will soon learn to fire a machine gun.
-e: [The cadets will soon learn|Soon the cadets will learn] [to fire|how to fire|to shoot|how to shoot] [a|the] machine gun
-e: The cadets will learn [to fire|how to fire|to shoot|how to shoot] [a|the] machine gun soon
+e: [The cadets will soon learn|Soon the cadets will learn|The cadets are soon going to learn|Soon the cadets are going to learn] [to fire|how to fire|to shoot|how to shoot] [a|the] machine gun
+e: The cadets [will learn|are going to learn] [to fire|how to fire|to shoot|how to shoot] [a|the] machine gun soon
 D: 2
 W: 65 54 38
 
@@ -91,7 +96,8 @@ R: В прошлом году Ирина училась в Москве, а те
 r: {в прошлом году ; Ирина училась в Москве} [а|но] [теперь|сейчас] [она|] служит на флоте
 r: Ирина в прошлом году училась в Москве [а|но] [теперь|сейчас] [она|] служит на флоте
 E: Last year Irina studied in Moscow, and now she serves in the Navy.
-e: {last year ; Irina [studied|was studying|was a student] in Moscow} [and|but] now she [serves|is serving|is] in the navy
+e: {last year ; Irina [studied|was studying|was a student|went to school] in Moscow} [and|but] now [she serves|she is serving|she is|serves] in the navy
+e: {last year ; Irina [studied|was studying|was a student|went to school] in Moscow} [and|but] she [serves|is serving|is] in the navy now
 D: 3
 W: 66 47
 
@@ -107,7 +113,7 @@ W: 63
 R: Где ты учишься?
 r: [Где ты учишься|Где вы учитесь|Ты где учишься|Вы где учитесь]
 E: Where do you go to school?
-e: Where [do you study|do you go to school|are you studying]
+e: Where [do you study|do you go to school|are you studying|do you go to college|are you going to school]
 D: 1
 W: 66
 
@@ -115,12 +121,13 @@ R: Учения начинаются послезавтра.
 r: {послезавтра ; учения [начинаются|начнутся]}
 r: Послезавтра [начинаются|начнутся] учения
 E: The exercises begin the day after tomorrow.
-e: {the day after tomorrow ; the [exercises|military exercises] [begin|start|will begin|will start|are beginning|are starting]}
+e: {the day after tomorrow ; the [exercises|military exercises] [begin|start|will begin|will start|are beginning|are starting|are going to begin|are going to start]}
 D: 1
 W: 27
 
 R: Магазины здесь открываются рано и закрываются поздно.
 r: [Здесь магазины|Магазины здесь] открываются рано и закрываются поздно
+r: [Здесь магазины|Магазины здесь] рано открываются и поздно закрываются
 E: Stores here open early and close late.
 e: [The stores|Stores|The shops|Shops] here open early and close late
 e: Here [the stores|stores|the shops|shops] open early and close late
@@ -129,9 +136,11 @@ W: 32 17
 
 R: Курсанты встают в шесть и сразу умываются.
 r: Курсанты встают в [шесть|6] [часов|] и сразу умываются
+r: В [шесть|6] [часов|] курсанты встают и сразу умываются
 E: The cadets get up at six and wash up right away.
 e: [The cadets|Cadets] get up at [six|six o'clock] and [wash up|wash their faces] [right away|immediately|at once]
 e: [The cadets|Cadets] get up at [six|six o'clock] and immediately [wash up|wash their faces]
+e: At [six|six o'clock] [the cadets|cadets] get up and [wash up|wash their faces] [right away|immediately|at once]
 D: 2
 W: 63
 
@@ -147,16 +156,16 @@ W: 65 54 0 5
 R: Ты уже умылся?
 r: [Ты уже умылся|Ты уже умылась|Вы уже умылись]
 E: Have you washed your face yet?
-e: Have you [washed your face|washed up] yet
+e: Have you [washed your face|washed up] [yet|already]
 e: Have you already [washed your face|washed up]
-e: Did you [wash your face|wash up] yet
+e: Did you [wash your face|wash up] [yet|already]
 e: Did you already [wash your face|wash up]
 D: 1
 W: 63
 
 R: Построение уже закончилось.
 E: Formation is already over.
-e: [Formation|The formation] [is already over|is over already|has already ended|already ended|has ended already|has already finished|already finished]
+e: [Formation|The formation] [is already over|is over already|has already ended|already ended|has ended already|has already finished|already finished|has finished already]
 D: 1
 W: 36 15
 
@@ -186,7 +195,7 @@ D: 2
 W: 27
 
 R: Мой отец научился стрелять, когда служил на флоте.
-r: [Мой|] [отец|папа] научился стрелять, когда служил на флоте
+r: [Мой|] [отец|папа] научился стрелять, когда [он|] служил на флоте
 r: Когда [мой|] [отец|папа] служил на флоте, он научился стрелять
 E: My father learned to shoot when he served in the Navy.
 e: My [father|dad] learned [to shoot|how to shoot] [when|while] he [served|was serving|was] in the navy
@@ -220,20 +229,20 @@ W: 4
 R: Сын полковника служит в нашем полку.
 r: В нашем полку служит сын полковника
 E: The colonel's son serves in our regiment.
-e: [The colonel's son|The son of the colonel|A colonel's son] [serves|is serving] in our regiment
+e: [The colonel's son|The son of the colonel|A colonel's son] [serves|is serving|is] in our regiment
 D: 2
 W: 47 34
 
 R: Наша рота стоит около штаба части.
 E: Our company is stationed near unit headquarters.
-e: Our company is [stationed|located|] near [the unit headquarters|unit headquarters|the headquarters of the unit|the unit's headquarters|the unit HQ|unit HQ|the unit's HQ]
+e: Our company is [stationed|located|standing|] [near|close to] [the unit headquarters|unit headquarters|the headquarters of the unit|the unit's headquarters|the unit HQ|unit HQ|the unit's HQ]
 D: 2
 W: 41 53 67
 
 R: Дочь старшины учится в Москве, а сын служит в полку отца.
-r: Дочь старшины учится в Москве, а [его|] сын служит в полку отца
+r: Дочь старшины учится в Москве, а [его|] сын служит в полку [своего|] отца
 E: The first sergeant's daughter studies in Moscow, and his son serves in his father's regiment.
-e: The [first sergeant's|master sergeant's|petty officer's] daughter [studies|is studying|goes to school|is a student] in Moscow [and|while|but] [his|the] son [serves|is serving] in his father's regiment
+e: The [first sergeant's|master sergeant's|petty officer's] daughter [studies|is studying|goes to school|is a student] in Moscow [and|while|but] [his|the] son [serves|is serving] in his [father's|dad's] regiment
 D: 3
 W: 51 66 47 34
 
@@ -243,6 +252,7 @@ R: До казармы далеко?
 r: [До казармы далеко|Далеко до казармы]
 E: Is it far to the barracks?
 e: [Is|Are] the barracks far [away|]
+e: Is it a long way to the barracks
 D: 1
 W: 13
 
@@ -250,16 +260,17 @@ R: До обеда мы стреляем на полигоне.
 r: {до обеда ; мы стреляем на полигоне}
 r: Мы до обеда стреляем на полигоне
 E: Before lunch we shoot at the range.
-e: {before [lunch|dinner] ; we [shoot|fire|are shooting|are firing] [at the range|at the firing range|on the range|on the firing range|at the training ground]}
+e: {[before|until|till] [lunch|dinner] ; we [shoot|fire|are shooting|are firing] [at the range|at the firing range|on the range|on the firing range|at the training ground]}
 D: 2
 W: 13 54 33
 
 R: Завтра я буду на полигоне до вечера.
 r: Завтра я буду {на полигоне ; до вечера}
 r: Я завтра буду {на полигоне ; до вечера}
+r: Завтра до вечера я буду на полигоне
 E: Tomorrow I'll be at the range until evening.
-e: {tomorrow ; I will be [at the range|at the firing range|on the range|at the training ground] [until|till] [evening|the evening]}
-e: I will be [at the range|at the firing range|on the range|at the training ground] tomorrow [until|till] [evening|the evening]
+e: {tomorrow ; I [will be|am going to be] [at the range|at the firing range|on the range|on the firing range|at the training ground] [until|till] [evening|the evening]}
+e: I [will be|am going to be] [at the range|at the firing range|on the range|on the firing range|at the training ground] tomorrow [until|till] [evening|the evening]
 D: 2
 W: 13 33
 
@@ -267,7 +278,7 @@ R: Мы убирали казарму до ужина.
 r: {до ужина ; мы убирали [казарму|в казарме]}
 r: Мы до ужина убирали [казарму|в казарме]
 E: We were cleaning the barracks until supper.
-e: {[until|till] [supper|dinner] ; we [cleaned|were cleaning|tidied|were tidying] [up|] the barracks}
+e: {[until|till|before] [supper|dinner] ; we [cleaned|were cleaning|tidied|were tidying] [up|] the barracks}
 D: 2
 W: 13 61
 
@@ -280,7 +291,7 @@ D: 2
 W: 13
 
 R: До подъёма ещё час, но сержант уже умылся.
-r: [До подъёма ещё час|Ещё час до подъёма] но сержант уже умылся
+r: [До подъёма ещё час|Ещё час до подъёма] [но|а] сержант уже умылся
 E: It's still an hour until reveille, but the sergeant has already washed up.
 e: [There is|It is] still [an|one] hour [until|till|before] reveille but the sergeant [has already|already] [washed up|washed his face]
 e: [There is|It is] still [an|one] hour [until|till|before] reveille but the sergeant has [washed up|washed his face] already
@@ -292,6 +303,7 @@ W: 13 63
 
 R: Что ты делаешь после работы?
 r: Что [ты делаешь|вы делаете] после работы
+r: Что [ты после работы делаешь|вы после работы делаете]
 E: What do you do after work?
 e: What [do you do|are you doing] after work
 D: 1
@@ -299,6 +311,7 @@ W: 35
 
 R: После завтрака у нас строевые занятия.
 r: {после завтрака ; у нас строевые занятия}
+r: У нас после завтрака строевые занятия
 E: After breakfast we have drill.
 e: {after breakfast ; we have [drill|drills|drill instruction|drill practice]}
 D: 1
@@ -346,22 +359,23 @@ W: 20 37
 R: Ты уже стрелял из миномёта?
 r: [Ты уже стрелял|Ты уже стреляла|Вы уже стреляли] из миномёта
 E: Have you fired a mortar yet?
-e: Have you [fired|shot] a mortar yet
-e: Have you already [fired|shot] a mortar
-e: Did you [fire|shoot] a mortar yet
-e: Did you already [fire|shoot] a mortar
+e: Have you [fired|shot] [a|the] mortar [yet|already]
+e: Have you already [fired|shot] [a|the] mortar
+e: Did you [fire|shoot] [a|the] mortar [yet|already]
+e: Did you already [fire|shoot] [a|the] mortar
 D: 1
 W: 20 54 24
 
 R: Солдаты идут из столовой в казарму.
 r: Солдаты идут {из столовой ; в казарму}
 E: The soldiers are walking from the mess hall to the barracks.
-e: [The soldiers|Soldiers] [are walking|are going|are heading] from the [mess hall|dining hall|cafeteria] to the barracks
+e: [The soldiers|Soldiers] [are walking|are going|are heading] {from the [mess hall|dining hall|cafeteria] ; to the barracks}
 D: 2
 W: 20
 
 R: Вчера наш взвод стрелял из пулемёта.
 r: Наш взвод вчера стрелял из пулемёта
+r: Наш взвод стрелял из пулемёта вчера
 E: Yesterday our platoon fired a machine gun.
 e: {yesterday ; our platoon [fired|was firing|shot|was shooting] [a|the] machine gun}
 D: 2

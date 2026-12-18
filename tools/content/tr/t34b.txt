@@ -1,13 +1,15 @@
 # v.post | At the post office | Envelopes, stamps, small parcels, packages, forms, the mail carrier and money transfers
 
 R: Дайте, пожалуйста, конверт и две марки.
-r: [Дайте|Дай] (мне) пожалуйста конверт и [две|2] марки
-r: Пожалуйста [дайте|дай] (мне) конверт и [две|2] марки
-r: [Дайте|Дай] (мне) конверт и [две|2] марки пожалуйста
-r: [Дайте|Дай] пожалуйста мне конверт и [две|2] марки
+r: [Дайте|Дай] (мне) пожалуйста (один) конверт и [две|2] марки
+r: Пожалуйста [дайте|дай] (мне) (один) конверт и [две|2] марки
+r: [Дайте|Дай] (мне) (один) конверт и [две|2] марки пожалуйста
+r: [Дайте|Дай] пожалуйста мне (один) конверт и [две|2] марки
 E: Please give me an envelope and two stamps.
-e: Please give me an envelope and two [stamps|postage stamps]
-e: Give me an envelope and two [stamps|postage stamps] (please)
+e: Please give me [an|one] envelope and two [stamps|postage stamps]
+e: Give me [an|one] envelope and two [stamps|postage stamps] (please)
+e: [Can|Could] you please give me [an|one] envelope and two [stamps|postage stamps]
+e: [Can|Could] you give me [an|one] envelope and two [stamps|postage stamps] (please)
 e: [Can|Could|May] I have an envelope and two [stamps|postage stamps] (please)
 D: 1
 W: 21 24
@@ -15,14 +17,15 @@ W: 21 24
 R: Положи эти письма в ящик стола.
 r: [Положи|Положите] эти письма в ящик [стола|письменного стола]
 E: Put these letters in the desk drawer.
-e: Put these letters [in|into] the [desk drawer|drawer of the desk|table drawer|drawer of the table]
+e: [Put|Place] these letters [in|into] the [desk drawer|drawer of the desk|table drawer|drawer of the table]
+e: [Put|Place] these letters [in|into] a [desk drawer|table drawer]
 D: 1
 W: 74
 
 R: Я хочу отправить бандероль в Москву.
 r: (Я) хочу [отправить|послать] {[бандероль|маленькую посылку] ; в Москву}
 E: I want to send a small parcel to Moscow.
-e: I [want|would like] to send a [small parcel|small package|parcel] to Moscow
+e: I [want|would like] to [send|mail] a [small parcel|small package|parcel] to Moscow
 D: 1
 W: 0 38
 
@@ -30,8 +33,10 @@ R: Где можно взять бланк для посылки?
 r: Где [можно|мне можно|я могу|мне] [взять|получить] бланк для посылки
 r: Где взять бланк для посылки
 E: Where can I get a form for a package?
-e: Where can [I|you|we|one] [get|pick up|take] [a|the] form for [a|the|my] [package|parcel]
+e: Where can [I|you|we|one] [get|pick up] [a|the] form for [a|the|my] [package|parcel]
 e: Where can [I|you|we|one] [get|pick up] [a|the] [package|parcel] form
+e: Where do I [get|pick up] [a|the] form for [a|the|my] [package|parcel]
+e: Where do I [get|pick up] [a|the] [package|parcel] form
 D: 1
 W: 3 51
 
@@ -47,15 +52,15 @@ R: Вашу посылку доставят через три дня.
 r: {[Вашу|Твою] посылку доставят ; через [три|3] дня}
 r: {[Ваша|Твоя] посылка будет доставлена ; через [три|3] дня}
 E: Your package will be delivered in three days.
-e: {[in three days|three days from now] ; your [package|parcel] will be delivered}
-e: {[in three days|three days from now] ; they will deliver your [package|parcel]}
+e: {[in three days|three days from now] ; your [package|parcel] [will be|is going to be] delivered}
+e: {[in three days|three days from now] ; they [will|are going to] deliver your [package|parcel]}
 D: 2
 W: 51 11
 
 R: Почтовое отделение на нашей улице закрывается в шесть часов.
 r: [Почтовое отделение|Почта] на нашей улице закрывается в [шесть|6] (часов)
 E: The post office on our street closes at six o'clock.
-e: The post office (branch) [on|in] our street closes at [six|six o'clock]
+e: The post office (branch) [on|in] our street closes at [six|six o'clock|6:00]
 D: 2
 W: 54
 
@@ -75,7 +80,7 @@ W: 39 38
 R: Доставка на дом бесплатная.
 r: Доставка на дом [бесплатно|бесплатна]
 E: Home delivery is free.
-e: [Home delivery|Delivery to your home|Delivery to your door|Delivery to the house] is free (of charge)
+e: [Home delivery|Delivery to your home|Delivery to your house|Delivery to your door|Delivery to the house] is free (of charge)
 D: 1
 W: 10 1
 
@@ -84,6 +89,7 @@ r: [Мой|] заказ [ещё|пока|до сих пор|всё ещё] не 
 E: My order hasn't arrived yet.
 e: My order [has not arrived|has not come|did not arrive|did not come|is not here] yet
 e: My order [still has not arrived|still has not come|is still not here]
+e: My order has not yet [arrived|come]
 D: 1
 W: 15
 
@@ -101,8 +107,8 @@ r: Доставка стоит [двести|200] рублей
 r: [Стоимость|Цена] доставки [двести|200] рублей
 r: Плата за доставку [двести|200] рублей
 E: The delivery fee is two hundred rubles.
-e: The [delivery fee|delivery charge|fee for delivery|charge for delivery|payment for delivery] is 200 rubles
-e: Delivery costs 200 rubles
+e: The [delivery fee|delivery charge|delivery cost|fee for delivery|charge for delivery|cost of delivery|payment for delivery|shipping fee|shipping charge|shipping cost|cost of shipping] is 200 rubles
+e: [Delivery|Shipping] [costs|is] 200 rubles
 D: 1
 W: 30 10
 
@@ -111,6 +117,7 @@ r: Какие услуги [предлагает [ваша|твоя] [фирма
 E: What services does your company offer?
 e: [What|Which] services does your [company|firm] offer
 e: [What|Which] services is your [company|firm] offering
+e: What [kind of|kinds of] services does your [company|firm] offer
 D: 1
 W: 71 55
 
@@ -128,8 +135,10 @@ r: {перед покупкой ; я всегда читаю отзывы}
 r: Я [перед покупкой всегда|всегда перед покупкой] читаю отзывы
 r: {[перед тем как|прежде чем] купить [что-нибудь|что-то|] ; я всегда читаю отзывы}
 r: {[перед тем как|прежде чем] [что-нибудь|что-то] купить ; я всегда читаю отзывы}
+r: {[перед тем как|прежде чем] покупать [что-нибудь|что-то|] ; я всегда читаю отзывы}
+r: {[перед тем как|прежде чем] [что-нибудь|что-то] покупать ; я всегда читаю отзывы}
 E: Before I buy something, I always read the reviews.
-e: {before [buying|buying something|buying anything|a purchase|making a purchase|I buy something|I buy anything] ; I always read [the reviews|reviews|the feedback|feedback|customer reviews|the customer reviews]}
+e: {before [buying|buying something|buying anything|purchasing|purchasing something|purchasing anything|a purchase|making a purchase|I buy something|I buy anything|I make a purchase] ; I always read [the reviews|reviews|the feedback|feedback|customer reviews|the customer reviews]}
 D: 2
 W: 33
 
@@ -164,7 +173,7 @@ R: У меня есть предложение: давай закажем ужи
 r: У меня (есть) предложение [давай|давайте] закажем ужин [на дом|домой|с доставкой на дом|с доставкой]
 r: У меня (есть) предложение [давай|давайте] закажем доставку ужина (на дом)
 E: I have a suggestion: let's have dinner delivered.
-e: I have a [suggestion|proposal] let us [have dinner delivered|get dinner delivered|have dinner delivered home|get dinner delivered home|order dinner in|order in dinner|order dinner for delivery|order dinner for home delivery|order dinner to the house]
+e: I [have|have got] a [suggestion|proposal] let us [have dinner delivered|get dinner delivered|have dinner delivered home|get dinner delivered home|order dinner in|order in dinner|order dinner for delivery|order dinner for home delivery|order dinner to the house]
 D: 2
 W: 56 16
 
@@ -197,8 +206,8 @@ R: Беспроводная сеть здесь доступна всем.
 r: [Беспроводная сеть здесь|Здесь беспроводная сеть] доступна [всем|для всех|каждому]
 r: Беспроводная сеть доступна здесь [всем|для всех|каждому]
 E: The wireless network here is available to everyone.
-e: The [wireless network|Wi-Fi|wifi|wireless Internet] here is [available|accessible|open] to [everyone|everybody]
-e: {here ; the [wireless network|Wi-Fi|wifi|wireless Internet] is [available|accessible|open] to [everyone|everybody]}
+e: The [wireless network|Wi-Fi|wifi|wireless Internet] here is [available|accessible|open] to [everyone|everybody|all]
+e: {here ; the [wireless network|Wi-Fi|wifi|wireless Internet] is [available|accessible|open] to [everyone|everybody|all]}
 D: 2
 W: 2 67 13
 
@@ -209,6 +218,7 @@ E: The connection is very bad in Grandma's village.
 e: {the connection is very [bad|poor] ; in [grandma's|my grandma's|grandmother's|my grandmother's] village}
 e: {[the reception|reception|the signal|the cell service|cell service|cell reception|the cell reception|the phone signal] is very [bad|poor] ; in [grandma's|my grandma's|grandmother's|my grandmother's] village}
 e: [Grandma's|My grandma's|Grandmother's|My grandmother's] village has a very [bad|poor] connection
+e: [The connection|The reception|Reception|The signal|The cell service|Cell service|Cell reception|The cell reception|The phone signal] in [grandma's|my grandma's|grandmother's|my grandmother's] village is very [bad|poor]
 D: 2
 W: 60
 
@@ -220,6 +230,8 @@ E: In the barracks the soldiers have no access to the Internet.
 e: {in the barracks ; [the|] soldiers [do not have|have no] access to the [network|Internet]}
 e: {in the barracks ; [the|] soldiers [do not have|have no] [network|Internet] access}
 e: {in the barracks ; there is no [network|Internet] access for [the|] soldiers}
+e: [The|] soldiers in the barracks [do not have|have no] access to the [network|Internet]
+e: [The|] soldiers in the barracks [do not have|have no] [network|Internet] access
 D: 2
 W: 12 67
 
@@ -227,9 +239,10 @@ R: На занятиях нельзя использовать мобильны�
 r: {[на занятиях|на уроках|на занятии|на уроке|во время занятий|во время уроков|во время занятия|во время урока] ; [нельзя|тебе нельзя|вам нельзя|запрещено] [использовать мобильные устройства|пользоваться мобильными устройствами]}
 r: [Тебе|Вам] [на занятиях|на уроках|на занятии|на уроке|во время занятий|во время уроков|во время занятия|во время урока] нельзя [использовать мобильные устройства|пользоваться мобильными устройствами]
 E: You aren't allowed to use mobile devices in class.
-e: {[in class|during class|in classes|during classes] ; you [are not allowed to|cannot|may not|must not] use mobile devices}
+e: {[in class|during class|in classes|during classes] ; you [are not allowed to|are not supposed to|cannot|may not|must not] use mobile devices}
 e: {[in class|during class|in classes|during classes] ; mobile devices [are not allowed|may not be used|cannot be used|must not be used]}
-e: {[in class|during class|in classes|during classes] ; [the|] use of mobile devices is not allowed}
+e: {[in class|during class|in classes|during classes] ; [the use of|using] mobile devices is not allowed}
+e: [Using|The use of] mobile devices [in class|during class|in classes|during classes] is not allowed
 D: 2
 W: 19 73
 
@@ -246,6 +259,7 @@ R: Я обновил приложение, но обновление мне не
 r: Я [обновил|обновила] приложение но [обновление мне не понравилось|мне не понравилось обновление|мне обновление не понравилось]
 E: I updated the app, but I didn't like the update.
 e: I updated the [app|application] but I [did not like|do not like] the update
+e: I have updated the [app|application] but I do not like the update
 D: 2
 W: 26 25 57
 
@@ -266,6 +280,7 @@ r: [Данные пользователей|Пользовательские д�
 r: В базе данных [сохраняют|хранят] [данные пользователей|пользовательские данные]
 E: User data is saved in a database.
 e: [User data|Users' data|The users' data|The user data|The data of [the|] users|Data on users|Data about users] [is|are] [saved|stored|kept] in [a|the] database
+e: [User data|Users' data|The users' data|The user data|The data of [the|] users|Data on users|Data about users] [is|are] saved to [a|the] database
 D: 2
 W: 7 8 48 66
 
@@ -274,6 +289,7 @@ r: {если приложение не работает ; [напишите|на
 r: {если приложение не работает ; [напишите|напиши|пишите|пиши] в поддержку}
 E: If the app doesn't work, write to customer support.
 e: {if the [app|application] [does not work|is not working] ; [write to|email|message] [support|customer support|tech support|technical support|user support|the support service|the support team|customer service]}
+e: {if the [app|application] [does not work|is not working] ; write [support|customer support|tech support|technical support|the support team|customer service]}
 D: 3
 W: 41 57
 
@@ -291,7 +307,7 @@ R: У отца есть подписка на две газеты.
 r: У [отца|папы|моего отца|моего папы] (есть) подписка на [две|2] газеты
 r: [Мой|] [отец|папа] подписан на [две|2] газеты
 E: Dad has a subscription to two newspapers.
-e: [Dad|My dad|Father|My father] has [a subscription|subscriptions] to two [newspapers|papers]
+e: [Dad|My dad|Father|My father] [has|has got] [a subscription|subscriptions] to two [newspapers|papers]
 e: [Dad|My dad|Father|My father] [subscribes|is subscribed] to two [newspapers|papers]
 D: 1
 W: 43
@@ -310,7 +326,7 @@ r: Мне не хватает [живого|реального|личного] �
 r: Мне не хватает общения [вживую|в реальной жизни]
 r: Я скучаю по [живому|реальному|личному] общению
 E: I miss face-to-face communication.
-e: I [miss|lack|do not have enough|do not get enough] [face-to-face|in-person|real-life|real|live] [communication|interaction|contact]
+e: I [miss|lack|do not have enough|do not get enough] [face-to-face|in-person|real-life|real] [communication|interaction|contact]
 D: 2
 W: 27
 
@@ -338,7 +354,7 @@ r: Никогда не [отправляйте|посылайте] [личные
 r: Никогда не [отправляй|посылай] [по СМС|в СМС] [личные|свои личные] данные
 r: Никогда не [отправляйте|посылайте] [по СМС|в СМС] [личные|свои личные|ваши личные] данные
 E: Never send personal data by text message.
-e: Never send [personal|your personal] [data|information|details|info] [by text|by text message|in a text|in a text message|in text messages|via text|via text message|over text|by SMS|via SMS]
+e: [Never|Do not ever] send [personal|your personal] [data|information|details|info] [by text|by text message|in a text|in a text message|in text messages|via text|via text message|over text|by SMS|via SMS]
 D: 2
 W: 23 7 62
 
@@ -347,6 +363,7 @@ r: {[впервые|в первый раз] ; [бабушка|моя бабуш�
 r: [Бабушка|Моя бабушка] [впервые|в первый раз] создала [свою|себе|] страницу [в соцсети|в социальной сети|в соцсетях|в социальных сетях]
 E: For the first time, Grandma has created a page on social media.
 e: {for the first time ; [grandma|my grandma|grandmother|my grandmother] [created|has created|made|has made|set up|has set up] [a|her|her own] [page on social media|social media page|page on a social network|social network page]}
+e: [Grandma|My grandma|Grandmother|My grandmother] [created|has created|made|has made|set up|has set up] her first [page on social media|social media page|page on a social network|social network page]
 D: 2
 W: 5 63 68
 
@@ -369,6 +386,7 @@ r: Можно я [изменю|поменяю] адрес доставки
 E: Can I change the delivery address?
 e: [Can|May|Could] I change [the|my] [delivery address|shipping address|address for delivery|address for the delivery]
 e: Is it possible to change [the|my] [delivery address|shipping address]
+e: [Can|Could] [the|my] [delivery address|shipping address] be changed
 D: 1
 W: 18 10
 
@@ -388,15 +406,17 @@ r: Чем отличается [новое|это новое] устройств
 r: [В чём|Какая] разница между новым устройством и старым
 r: [В чём|Какое] отличие нового устройства от старого
 E: How is the new device different from the old one?
-e: [How|In what way] [does the new device differ|is the new device different] from the old one
-e: What is the difference between the new device and the old one
+e: [How|In what way] [does the new device differ|is the new device different] from the old [one|device]
+e: [How|In what way] is the new device different than the old [one|device]
+e: What is the difference between the new device and the old [one|device]
 D: 2
 W: 35 72
 
 R: Это приложение работает только на определённых устройствах.
 r: Это приложение работает только на [определённых|конкретных|некоторых] устройствах
 E: This app only works on certain devices.
-e: This [app|application] [only works|works only] on [certain|specific|particular] devices
+e: This [app|application] [only works|works only|only runs|runs only] on [certain|specific|particular] devices
+e: This [app|application] [works|runs] on [certain|specific|particular] devices only
 D: 2
 W: 31 57 72
 
@@ -407,6 +427,7 @@ r: [Тридцать|30] лет (тому) назад [социальные се
 E: Thirty years ago, social networks didn't exist yet.
 e: {thirty years ago ; social [networks|media|networking sites] did not [exist yet|yet exist]}
 e: {thirty years ago ; there were no social [networks|networking sites] yet}
+e: {thirty years ago ; there were not any social [networks|networking sites] yet}
 e: {thirty years ago ; there was no social media yet}
 D: 2
 W: 69 68
@@ -416,7 +437,7 @@ r: {(один) раз в неделю ; у курсантов есть возм�
 r: У курсантов есть возможность (один) раз в неделю [звонить|позвонить] домой
 r: У курсантов (один) раз в неделю есть возможность [звонить|позвонить] домой
 E: The cadets have a chance to call home once a week.
-e: {once a week ; [the|] cadets have [the opportunity|an opportunity|the chance|a chance|the possibility|a possibility] to [call|phone] home}
+e: {once a week ; [the|] cadets have [the opportunity|an opportunity|the chance|a chance] to [call|phone] home}
 e: {once a week ; [the|] cadets get [the opportunity|an opportunity|the chance|a chance] to [call|phone] home}
 D: 2
 W: 4
@@ -455,8 +476,8 @@ r: {завтра утром ; я [сам|сама] [отправлю|пошлю]
 r: {завтра утром ; я [отправлю|пошлю] эту посылку [сам|сама]}
 r: Я [завтра утром сам|завтра утром сама|сам завтра утром|сама завтра утром] [отправлю|пошлю] эту посылку
 E: I'll send this package myself tomorrow morning.
-e: {tomorrow morning ; I [will|am going to] send this [package|parcel] (off) myself}
-e: {tomorrow morning ; I myself [will|am going to] send this [package|parcel]}
+e: {tomorrow morning ; I [will|am going to] [send|mail] this [package|parcel] (off) myself}
+e: {tomorrow morning ; I myself [will|am going to] [send|mail] this [package|parcel]}
 D: 2
 W: 59 38 51
 
@@ -482,7 +503,7 @@ R: На прошлой неделе я отправила три посылки 
 r: {на прошлой неделе ; я [отправила|отправил|послала|послал] [три|3] посылки и [пять|5] открыток}
 r: Я на прошлой неделе [отправила|отправил|послала|послал] [три|3] посылки и [пять|5] открыток
 E: Last week I sent three packages and five cards.
-e: {last week ; I sent three [packages|parcels] and five [cards|greeting cards|postcards]}
+e: {last week ; I [sent|mailed] three [packages|parcels] and five [cards|greeting cards|postcards]}
 D: 2
 W: 38 51 34
 
@@ -510,6 +531,7 @@ r: [Гораздо|Намного] быстрее [отправить|посла
 E: Sending a text is much faster than writing a letter.
 e: Sending a [text|text message] is [much|a lot|far] [faster|quicker] than writing a letter
 e: It is [much|a lot|far] [faster|quicker] to send a [text|text message] than to write a letter
+e: Texting is [much|a lot|far] [faster|quicker] than writing a letter
 D: 3
 W: 62 38
 

@@ -20,7 +20,7 @@
 Солдаты на плечах {несут} боеприпасы на позицию. = The soldiers are carrying ammunition to the position on their shoulders.
 Грузовики {везут} снаряды на склад. = The trucks are taking shells to the depot.
 Сержанты {ведут} солдат на построение. = The sergeants are leading the soldiers to formation.
-Санитары {несут} раненого на носилках. = The orderlies are carrying a wounded man on a stretcher.
+Санитары {несут} раненого на носи'лках. = The orderlies are carrying a wounded man on a stretcher.
 Поезда {везут} войска к границе. = The trains are carrying troops to the border.
 Разведчики пешком {ведут} пленных через лес. = The scouts are leading the prisoners through the forest on foot.
 Матросы на руках {несут} ящики на корабль. = The seamen are carrying crates onto the ship by hand.
@@ -30,7 +30,7 @@
 
 # nosit | Нести or носить, вести or водить, везти or возить | One way, now: {нести}, {вести}, {везти}. As a habit, there and back, or in general: {носить}, {водить}, {возить}.
 Смотри, солдат {несёт|носить / нести} раненого. = Look, a soldier is carrying a wounded man.
-Почтальон каждый день {носит|носить / нести} письма в штаб. = Every day the postman carries letters to headquarters.
+Почтальон каждый день {носит|носить / нести} письма в штаб. = Every day the mail carrier carries letters to headquarters.
 Сейчас сержант {ведёт|водить / вести} взвод в столовую. = Right now the sergeant is taking the platoon to the mess hall.
 Сержант каждый день {водит|водить / вести} взвод на полигон. = Every day the sergeant takes the platoon to the training ground.
 Этот грузовик сейчас {везёт|возить / везти} боеприпасы на позицию. = This truck is taking ammunition to the position right now.
@@ -120,7 +120,7 @@
 Это {самая|самый} важная задача. = This is the most important task.
 Он попал в {самую|самый} цель. = He hit the target dead center.
 Противник перешёл в наступление в {самом|самый} начале дня. = The enemy went on the offensive at the very start of the day.
-Это {самое|самый} опасное место на фронте. = This is the most dangerous place on the front.
+Это {самое|самый} опасное место на фро'нте. = This is the most dangerous place on the front.
 
 # zhe | Тот же, та же, те же | {Же} after {тот} means «the same»: {тот же полк}, {та же рота}, {то же место}, {те же люди}; {там же} in the same place, {тогда же} at the same time. {Тот} changes for case.
 Мы служили в {том|тот} же полку. = We served in the same regiment.
@@ -159,17 +159,17 @@
 За два дня наши войска {заняли|занимать / занять} город. = In two days our troops took the town.
 Солдат {попал|попадать / попасть} в плен. = The soldier was taken prisoner.
 Мы никогда не {сдадимся|сдаваться / сдаться|сдамся, сдадутся, сдаться}! = We will never surrender!
-Не {теряйте|терять / потерять} времени! = Don't waste time!
+Не {теряйте|терять / потерять|потеря'йте, теря'ете, потеря'ть} времени! = Don't waste time!
 {Выполните~Выполняйте|выполнять / выполнить} приказ, лейтенант! = Carry out the order, Lieutenant!
-Не {сдавайтесь|сдаваться / сдаться}, помощь идёт! = Don't give up, help is coming!
+Не {сдавайтесь|сдаваться / сдаться|сда'йтесь, сдаётесь, сда'ться}, помощь идёт! = Don't give up, help is coming!
 Противник {перешёл|переходить / перейти} в наступление на рассвете. = The enemy went on the offensive at dawn.
 Он {упал|падать / упасть} и больше не встал. = He fell and did not get up again.
 Взвод {занял|занимать / занять} оборону у моста за пять минут. = The platoon took up a defensive position at the bridge in five minutes.
 
-# conj32 | Выполню, упаду, потеряю | Perfective futures: {выполню}, {упаду}, {попаду}, {прикажу}, {собью}, {потеряю}, {уничтожу}, {взорву}, {займу}. {Погибнуть}: {погибнет}. {Сдаться}: {сдамся}, {сдастся}.
+# conj32 | Выполню, упаду, потеряю | Perfective futures: {выполню}, {упаду}, {попаду}, {прикажу}, {собью}, {потеряю}, {уничтожу}, {взорву}, {займу'}. {Погибнуть}: {погибнет}. {Сдаться}: {сдамся}, {сдастся}.
 Я {выполню|выполнить} приказ. = I will carry out the order.
 Ты {выполнишь|выполнить} эту задачу? = Will you carry out this task?
-Рота {выполнит|выполнить} задачу к утру. = The company will complete the task by morning.
+Рота {выполнит|выполнить} задачу к утру'. = The company will complete the task by morning.
 Осторожно, ты {упадёшь|упасть}! = Careful, you will fall!
 Снаряд {упадёт|упасть} за рекой. = The shell will fall beyond the river.
 Я {попаду|попасть} в цель с первого раза. = I will hit the target the first time.
@@ -188,7 +188,7 @@
 Наши войска {занимают|занимать} оборону. = Our troops are taking up a defensive position.
 Артиллерия {уничтожает|уничтожать} технику противника. = The artillery is destroying the enemy's equipment.
 
-# mil.case | Огонь по врагу, попасть в цель | {Открыть огонь по} + dative. {Попасть в} + accusative. {Воевать с} + instrumental, {против} + genitive. {Приказать} + dative. Place: {в плену}, {в тылу}, {в бою}.
+# mil.case | Огонь по врагу, попасть в цель | {Открыть огонь по} + dative. {Попасть в} + accusative. {Воевать с} + instrumental, {против} + genitive. {Приказать} + dative. Place: {в плену}, {в тылу}, {в бою}. Also: {перед} + instrumental ({перед ротой}); {после}, {из}, {от}, {нет} and {не хватает} + genitive; {в} + accusative for where to ({в наступление}); {за} + instrumental for beyond ({за рекой}).
 Артиллерия открыла огонь по {врагу|враг}. = The artillery opened fire on the enemy.
 Зенитки ведут огонь по {самолёту|самолёт}. = The anti-aircraft guns are firing at the plane.
 Вторая пуля тоже попала в {цель|цель}. = The second bullet hit the target too.
@@ -212,12 +212,12 @@
 У нас нет {продовольствия|продовольствие}. = We have no provisions.
 Не хватает {медикаментов|медикаменты}. = There is a shortage of medical supplies.
 Он служит в морской {пехоте|пехота}. = He serves in the marines.
-Самолёт упал за {рекой|река}. = The plane came down beyond the river.
+Самолёт упал за {рекой|река|реке, река'м, рек}. = The plane came down beyond the river.
 
 # gp.mil | Genitive plural of military words | {войска} → {войск}, {бой} → {боёв}, {сведения} → {сведений}, {потеря} → {потерь}, {сила} → {сил}, {снаряд} → {снарядов}, {пуля} → {пуль}.
 В городе много {войск|войска|войско'в, войска, войскам}. = There are many troops in the town.
 После тяжёлых {боёв|бой} полк отошёл в тыл. = After heavy fighting the regiment withdrew to the rear.
-У нас нет {сведений|сведения|сведения, сведениям, сведениях} о противнике. = We have no information about the enemy.
+У нас нет {све'дений|сведения|све'дения, све'дениям, све'дениях} о противнике. = We have no information about the enemy.
 Полк вышел из боя без {потерь|потеря}. = The regiment came out of the battle without losses.
 У противника больше {сил|сила}, чем у нас. = The enemy has more forces than we do.
 На складе тысяча {снарядов|снаряд}. = There are a thousand shells in the depot.

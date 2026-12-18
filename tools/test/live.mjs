@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const URL0 = process.argv[2] || 'https://azayfman.github.io/russian-cards/';
 const here = dirname(fileURLToPath(import.meta.url)), prof = join(here, 'edgeprof-' + Date.now());
-const exe = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
+const exe = [process.env.CHROME, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
 if (!exe) { console.log('no Chromium browser found'); process.exit(2); }
 mkdirSync(prof, { recursive: true });
 const port = 9300 + Math.floor(Math.random() * 400);
@@ -75,7 +75,7 @@ try {
     out.editor = !!document.querySelector('#icv canvas'); const save = document.querySelector('[data-act=iconSave]'); save && save.click(); await w(800);
     const link = document.querySelector('link[rel="apple-touch-icon"]').getAttribute('href'); out.linkIsPhoto = /^data:image\\/png;base64,/.test(link); out.bytes = link.length;
     ai.iconClear(); out.restored = document.querySelector('link[rel="apple-touch-icon"]').getAttribute('href'); return out;`)));
-} catch (e) { console.log('FAILED', e.message); }
+} catch (e) { console.log('FAILED', e.message); process.exitCode = 1; }
 finally {
   // ask the browser to quit (that ends all of its processes), then make sure
   const gone = new Promise(r => child.once('exit', r));
@@ -86,4 +86,4 @@ finally {
   // the browser lets go of its profile a moment after it exits
   for (let i = 0; i < 10; i++) { try { rmSync(prof, { recursive: true, force: true, maxRetries: 3, retryDelay: 300 }); } catch (e) { } if (!existsSync(prof)) break; await sleep(500); }
 }
-process.exit(0);
+process.exit(process.exitCode || 0);

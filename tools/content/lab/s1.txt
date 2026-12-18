@@ -96,7 +96,7 @@
 Это урок? — {Да}, это урок. = Is this a lesson? — Yes, it is a lesson.
 Это доска? — {Нет}, это карта. = Is this a board? — No, it is a map.
 
-# kursant | Курсант or курсантка | A man is {курсант}, a woman is {курсантка}. | курсант, курсантка, курсанты
+# kursant | Курсант or курсантка | A man is {курсант}, a woman is {курсантка}. Several cadets: {курсанты}. | курсант, курсантка, курсанты
 Антон — {курсант}. = Anton is a cadet.
 Анна — {курсантка}. = Anna is a cadet.
 Иван — {курсант}, а Мария — курсантка. = Ivan is a cadet, and Maria is a cadet too.

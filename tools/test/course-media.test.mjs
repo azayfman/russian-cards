@@ -1,0 +1,83 @@
+// Example sentences linked to their cards (the examples block of tools/build_site.py) and the recordings index
+// (tools/fetch_audio.py: data/audio.json, audio/SOURCES.txt, audio/w): every example reaches a card through the app's own
+// lookup, and every recording, source line and credit agrees with the others and with the course's stress.
+import './shim.mjs';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+Object.assign(globalThis, { innerWidth: 390, innerHeight: 844, matchMedia: () => ({ matches: false }), requestAnimationFrame() { }, cancelAnimationFrame() { } });
+const nd = { style: { setProperty() { } }, dataset: {}, classList: { add() { }, remove() { }, toggle() { }, contains() { return false; } }, addEventListener() { }, querySelector() { return null; }, querySelectorAll() { return []; }, setAttribute() { }, focus() { } };
+document.querySelector = () => nd; document.createElement = () => nd; document.body.style = {};
+const read = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
+const DM = await import('../../js/data.js'); await DM.loadData();
+const { prepSentences, headAcc } = await import('../../js/drills.js'); await prepSentences();
+const { hooks } = await import('../../js/session.js');
+const { norm, plain } = await import('../../js/util.js');
+const A = '\u0301', LET = /[а-яёА-ЯЁ\u0301a-zA-Z-]/;
+const examples = JSON.parse(read('data/examples.json'));
+
+// ----- examples: each entry is shown on a card, its target form stands in its sentence, and most cards have one
+const cards = [...new Set([...Object.values(DM.byL).flat(), ...Object.values(DM.byLx).flat()])];
+const shown = new Set(); let official = 0, withEx = 0;
+const exOf = w => cards.filter(c => norm(c.ru) === w).map(c => hooks.exampleFor(c));
+for (const c of cards) {
+  const e = hooks.exampleFor(c), k = c.n + ':' + norm(plain(headAcc(c.ru)) || c.key);
+  if (c.k !== 2) { official++; if (e) withEx++; }
+  if (e && examples[k] && examples[k][0] === e[0]) shown.add(k);
+}
+const unseen = Object.keys(examples).filter(k => !shown.has(k));
+assert.equal(unseen.length, 0, 'examples no card shows: ' + unseen.slice(0, 10).join(', '));
+for (const [k, e] of Object.entries(examples)) {
+  if (!e[2]) continue;
+  let at = e[0].indexOf(e[2]); while (at >= 0 && (LET.test(e[0][at - 1] || ' ') || LET.test(e[0][at + e[2].length] || ' '))) at = e[0].indexOf(e[2], at + 1);
+  assert.ok(at >= 0, `${k}: target «${e[2]}» is not a word of «${e[0]}»`);
+  assert.ok(plain(e[0]).replace(/[^а-яё ]/gi, '').trim().split(/\s+/).length > e[2].split(/\s+/).length, `${k}: the sentence is only the card's own words`);
+}
+assert.ok(withEx >= 1950, `official cards with an example: ${withEx} of ${official}`);
+const one = (w, re, why) => { const es = exOf(w); assert.ok(es.length && es.every(e => e && re.test(e[0])), why + ': ' + JSON.stringify(es.map(e => e && e[0]))); };
+one('по-испански', /по-испа́нски/, 'по-испански shows по-испански, not «испанский язык»');
+one('англичанин', /англича́нин/, 'англичанин shows англичанин, not англичанка');
+one('англичанка', /англича́нка/, 'англичанка has its own sentence');
+one('теплый', /тёпл(?:ый|ая|ое|ые|ого|ой|ом|ую|ым|ых)(?![а-яё])/i, 'тёплый shows the adjective, not the adverb тепло');
+one('убивать / убить', /уби/, 'a pair card finds a sentence with either member');
+
+// ----- recordings: one file per entry, one source line per file, credits that add up, no other stress than the course's
+const audio = JSON.parse(read('data/audio.json')), W = audio.w;
+const files = new Set(readdirSync(new URL('../../audio/w/', import.meta.url)).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4)));
+const fids = Object.values(W).map(v => v[0]);
+assert.equal(new Set(fids).size, fids.length, 'two words share a file');
+assert.deepEqual(fids.filter(f => !files.has(f)), [], 'entries without their file');
+assert.deepEqual([...files].filter(f => !fids.includes(f)), [], 'files no entry uses');
+const key = s => plain(s).toLowerCase().replace(/ё/g, 'е').trim();
+const src = read('audio/SOURCES.txt').split('\n').filter(l => /^\w+\.mp3\t/.test(l)).map(l => l.split('\t'));
+assert.equal(src.length, fids.length, 'one source line per recording');
+for (const [f, word, title, by, lic] of src) {
+  const k = key(word); assert.ok(W[k] && W[k][0] + '.mp3' === f, `SOURCES.txt ${f} ${word} is not the file of that word`);
+  assert.ok(/^File:/.test(title) && by && lic, `SOURCES.txt ${f}: title, speaker and licence`);
+  const c = audio.credits[W[k][1]]; assert.ok(c.by === by && c.lic === lic, `${word}: credit ${c.by} / ${c.lic} but SOURCES.txt says ${by} / ${lic}`);
+}
+const n = audio.credits.reduce((a, c) => a + c.n, 0);
+assert.equal(n, fids.length, 'credits count every recording');
+for (const [i, c] of audio.credits.entries()) assert.equal(c.n, Object.values(W).filter(v => v[1] === i).length, `credit ${c.by}: count`);
+const rows = audio.credits.map(c => c.by + '|' + c.lic); assert.equal(new Set(rows).size, rows.length, 'a speaker and licence listed twice');
+for (const c of audio.credits) {
+  assert.ok(c.by && !/^\[\d+\]$|^User:|\(|^The |^Audio sample/.test(c.by), 'a speaker name as Commons wrote it: ' + c.by);
+  assert.ok(/^Public domain$/.test(c.lic) || /^https?:\/\/creativecommons\.org\//.test(c.url), 'a licence without its link: ' + c.by + ' ' + c.lic);
+}
+for (const p of ['Pogrebnoj-Alexandroff', 'Shtooka']) assert.equal(new Set(audio.credits.filter(c => c.by.includes(p)).map(c => c.by)).size, 1, 'one name for ' + p);
+// the course's own spellings of each key, with their stress (a mark, ё or a lone vowel)
+const spell = {}, D = DM.D;
+const addW = w => { w = w.replace(/^[\s.,!?…:;«»"()\[\]–-]+|[\s.,!?…:;«»"()\[\]–-]+$/g, ''); if (w && /^[а-яёА-ЯЁ\u0301\- ]+$/.test(w)) (spell[key(w)] ??= new Set()).add(w.toLowerCase()); };
+for (const sec of ['vocab', 'extra']) for (const rows of Object.values(D[sec] || {})) for (const r of rows)
+  for (let part of r[0].replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/\+\s*[A-Za-z.]+/g, ' ').split(/\s*(?:\/|,|;|–| - )\s*/)) {
+    part = part.replace(/[A-Za-z.]+/g, ' ').replace(/\s+/g, ' ').trim(); addW(part); part.split(' ').forEach(addW);
+  }
+for (const v of Object.values(D.verbs)) [v.i, ...v.np, ...v.pa, ...v.im].filter(Boolean).forEach(addW);
+const stressAt = w => { const p = plain(w), i = w.indexOf(A); if (i > 0) return plain(w.slice(0, i)).length - 1; if (p.includes('ё')) return p.indexOf('ё'); const v = [...p].flatMap((ch, j) => 'аеиоуыэюя'.includes(ch) ? [j] : []); return v.length === 1 ? v[0] : -1; };
+for (const [f, word, title] of src) {
+  const t = (/LL-Q7737 \(rus\)-.+?-(.+)\.\w+$/.exec(title) || /Ru-(.+)\.\w+$/i.exec(title) || [])[1];
+  if (!t || !(t.includes(A) || /ё/i.test(t)) || t.includes(' ')) continue;
+  const tw = t.toLowerCase(), ts = stressAt(tw), sp = [...(spell[key(word)] || [])];
+  assert.ok(!sp.length || sp.some(s => { const cs = stressAt(s); return cs < 0 || (cs === ts && /ё/.test(s) === /ё/.test(tw)); }), `${f} ${title} is stressed otherwise than the course (${sp.join(', ')})`);
+}
+for (const k of ['пора', 'вина', 'была', 'должно', 'счастливо', 'аренда']) assert.ok(!W[k], k + ': the recording of another stress, or a fragment, is gone');
+console.log(`Examples: ${Object.keys(examples).length} entries, all shown; ${withEx} of ${official} official cards have one. Recordings: ${fids.length} files, ${audio.credits.length} credit rows, sources and stress agree.`);

@@ -5,7 +5,7 @@
 # v.body | Blood, pressure and x-rays | Blood tests, blood pressure, x-rays, tumors and cancer
 
 R: У бабушки высокое давление.
-r: У [бабушки|моей бабушки] высокое давление
+r: У [бабушки|моей бабушки] [высокое давление|высокое артериальное давление|давление высокое]
 E: Grandma has high blood pressure.
 e: [Grandma|My grandma|My grandmother|Grandmother|Granny|My granny] has high blood pressure
 e: [Grandma's|My grandma's|My grandmother's|Grandmother's|Granny's|My granny's] blood pressure is high
@@ -13,70 +13,78 @@ D: 1
 W: 4
 
 R: Измерьте мне, пожалуйста, давление.
-r: [Измерь|Измерьте] (пожалуйста) мне давление
-r: [Измерь|Измерьте] мне (пожалуйста) давление
-r: [Измерь|Измерьте] мне давление (пожалуйста)
-r: Пожалуйста [измерь|измерьте] мне давление
-r: [Измерь|Измерьте] моё давление (пожалуйста)
-r: Пожалуйста [измерь|измерьте] моё давление
+r: [Измерь|Измерьте] пожалуйста мне (артериальное) давление
+r: [Измерь|Измерьте] мне пожалуйста (артериальное) давление
+r: [Измерь|Измерьте] мне (артериальное) давление пожалуйста
+r: Пожалуйста [измерь|измерьте] мне (артериальное) давление
+r: [Измерь|Измерьте] пожалуйста моё (артериальное) давление
+r: [Измерь|Измерьте] моё (артериальное) давление пожалуйста
+r: Пожалуйста [измерь|измерьте] моё (артериальное) давление
 E: Please take my blood pressure.
 e: Please [take|measure|check] my blood pressure
-e: [Take|Measure|Check] my blood pressure (please)
+e: [Take|Measure|Check] my blood pressure please
 D: 1
 W: 5 4
 
 R: Солдат потерял много крови.
 E: The soldier lost a lot of blood.
-e: [The|A] soldier [lost|has lost] [a lot of|lots of|much] blood
+e: [The|A] soldier [lost|has lost] [a lot of|lots of|much|a great deal of] blood
 D: 1
 W: 8
 
 R: Вам нужно сделать рентген.
 r: [Вам|Тебе] [нужно|надо|необходимо] [сделать|пройти] рентген
 r: [Вам|Тебе] нужен рентген
+r: [Вы должны|Ты должен|Ты должна] [сделать|пройти] рентген
 E: You need to get an x-ray.
-e: You [need to|have to|must] [get|have] an x-ray (done)
+e: You [need to|have to|must] [get|have] an x-ray (done|taken)
+e: You [need to|have to|must] [get|be] x-rayed
 e: You need an x-ray
 D: 1
 W: 28
 
 R: Анализ крови показал, что у него рак.
-r: Анализ крови показал что [у него рак|он болен раком]
+r: Анализ крови показал что [у него рак|он болен раком|он болеет раком]
 E: The blood test showed that he had cancer.
-e: [The|A|His] blood test [showed|revealed|has shown|has revealed] (that) he [has|had] cancer
+e: [The|A|His] blood test [showed|revealed|found] (that) he [has|had] cancer
+e: [The|A|His] blood test [has shown|has revealed|has found] (that) he has cancer
+e: [The|His] blood work [showed|revealed|found] (that) he [has|had] cancer
 D: 2
 W: 8 27
 
 R: Врач посмотрел рентген и увидел в лёгких опухоль.
 r: [Врач|Доктор] посмотрел (на) рентген и увидел [в лёгких опухоль|опухоль в лёгких]
 E: The doctor looked at the x-ray and saw a tumor in the lungs.
-e: [The|A] doctor [looked at|examined|studied|checked] the x-ray and [saw|noticed|spotted] a tumor in the lungs
+e: [The|A] doctor [looked at|examined|studied|checked] the x-ray and [saw|noticed|spotted] a [tumor|tumour] in [the|his|her|the patient's] lungs
 D: 2
 W: 28 15
 
 # v.hospital | Surgery and the hospital | Operations, hospital rooms and equipment, x-rays in pregnancy, IVF
 
 R: В этом помещении курить нельзя.
-r: [В этом помещении курить нельзя|В этом помещении нельзя курить|Курить в этом помещении нельзя|Нельзя курить в этом помещении]
+r: {в [этом помещении|этой комнате] ; [курить нельзя|нельзя курить|курить запрещено|запрещено курить]}
+r: Курить в [этом помещении|этой комнате] [нельзя|запрещено]
 E: Smoking is not allowed in this room.
-e: [Smoking is not allowed|Smoking is not permitted|Smoking is prohibited|Smoking is forbidden|You cannot smoke|You may not smoke|You are not allowed to smoke|No smoking] in this [room|space|area]
-e: In this [room|space|area] [smoking is not allowed|smoking is not permitted|smoking is prohibited|smoking is forbidden|you cannot smoke|you may not smoke|you are not allowed to smoke]
+e: [Smoking is not allowed|Smoking is not permitted|Smoking is prohibited|Smoking is forbidden|You cannot smoke|You may not smoke|You must not smoke|You are not allowed to smoke|No smoking] in this [room|space|area]
+e: In this [room|space|area] [smoking is not allowed|smoking is not permitted|smoking is prohibited|smoking is forbidden|you cannot smoke|you may not smoke|you must not smoke|you are not allowed to smoke]
+e: It is [forbidden|prohibited] to smoke in this [room|space|area]
 e: [Smoking is not allowed|Smoking is not permitted|Smoking is prohibited|Smoking is forbidden|No smoking] on these premises
 D: 1
 W: 22
 
 R: Операция продолжалась три часа.
-r: Операция [продолжалась|шла] [три|3] часа
+r: Операция [продолжалась|шла|заняла] [три|3] часа
 E: The surgery lasted three hours.
 e: The [surgery|operation] [lasted|lasted for|went on for|took] three hours
 D: 1
 W: 12
 
 R: Эта больница предназначается для военных.
-r: [Эта больница|Этот госпиталь] [предназначается|предназначена] [для военных|военным]
+r: Эта больница [предназначается|предназначена] [для военных|военным]
+r: Этот госпиталь [предназначается|предназначен] [для военных|военным]
 E: This hospital is intended for military personnel.
-e: [This|That] hospital is [intended|meant|designed] for [military personnel|servicemen|service members|the military]
-e: [This|That] hospital is for [military personnel|servicemen|service members|the military]
+e: [This|That] hospital is [intended|meant|designed] for [military personnel|servicemen|service members|servicemembers|the military]
+e: [This|That] hospital is for [military personnel|servicemen|service members|servicemembers|the military]
 D: 1
 W: 23
 
@@ -86,13 +94,14 @@ r: [Моему отцу|Моему папе|Отцу|Папе] завтра [с�
 r: {завтра ; у [моего отца|моего папы|отца|папы] (будет) операция на сердце}
 r: У [моего отца|моего папы|отца|папы] завтра (будет) операция на сердце
 E: My father is having heart surgery tomorrow.
-e: {tomorrow ; my [father|dad] [is having|will have|is going to have|has|is getting|will get|is going to get] [heart surgery|an operation on his heart|a heart operation|surgery on his heart]}
+e: {tomorrow ; my [father|dad] [is having|will have|is going to have|has|is getting|will get|is going to get|will undergo|is undergoing|is going to undergo] [heart surgery|an operation on his heart|a heart operation|surgery on his heart]}
 e: {tomorrow ; [they|the doctors] [will operate|are going to operate|are operating] on my [father's|dad's] heart}
+e: {tomorrow ; [they|the doctors] [will do|will perform|are going to do|are going to perform|are doing|are performing] [heart surgery|a heart operation] on my [father|dad]}
 D: 2
 W: 12
 
 R: Новое оборудование стоит в отдельном помещении.
-r: Новое оборудование [стоит|находится] в отдельном помещении
+r: Новое оборудование [стоит|находится|] в [отдельном помещении|отдельной комнате]
 E: The new equipment is in a separate room.
 e: The new equipment is [in|kept in|located in|installed in|set up in|housed in] a separate room
 e: The new equipment [stands|sits] in a separate room
@@ -102,8 +111,8 @@ W: 10 22
 R: Рентген может отрицательно сказаться на плоде.
 r: Рентген может [отрицательно|плохо] [сказаться|сказываться] на плоде
 E: X-rays can negatively affect the fetus.
-e: [X-rays|An x-ray|X-ray radiation|X-ray exposure] [can|may|could] [negatively affect|adversely affect|have a negative effect on|have an adverse effect on|have a negative impact on|harm|hurt|damage] the fetus
-e: [X-rays|An x-ray|X-ray radiation|X-ray exposure] [can|may|could] affect the fetus [negatively|adversely]
+e: [X-rays|An x-ray|X-ray radiation|X-ray exposure] [can|may|could] [negatively affect|adversely affect|have a negative effect on|have an adverse effect on|have a negative impact on|have a harmful effect on|be harmful to|harm|hurt|damage] the [fetus|foetus]
+e: [X-rays|An x-ray|X-ray radiation|X-ray exposure] [can|may|could] affect the [fetus|foetus] [negatively|adversely]
 D: 2
 W: 28 19 29 20
 
@@ -111,7 +120,7 @@ R: Благодаря искусственному оплодотворению 
 r: {благодаря искусственному оплодотворению ; у них родился сын}
 r: У них благодаря искусственному оплодотворению родился сын
 E: Thanks to in vitro fertilization, they had a son.
-e: {thanks to [IVF|in vitro fertilization|artificial insemination|artificial fertilization] ; [they had a son|a son was born to them]}
+e: {thanks to [IVF|in vitro fertilization|artificial insemination|artificial fertilization] ; [they had a son|they had a baby boy|a son was born to them]}
 D: 3
 W: 13
 
@@ -119,6 +128,7 @@ W: 13
 
 R: Ему нужно разнообразное питание.
 r: Ему [нужно|необходимо] разнообразное питание
+r: Ему [нужно|надо|необходимо] разнообразно питаться
 E: He needs a varied diet.
 e: He needs a [varied|diverse] diet
 e: He needs [varied|diverse] [nutrition|food]
@@ -146,30 +156,32 @@ R: Мясо, рыба и сыр богаты белком.
 r: Мясо рыба и сыр богаты [белком|белками]
 r: В мясе рыбе и сыре много [белка|белков]
 E: Meat, fish and cheese are rich in protein.
-e: Meat fish and cheese [are rich in|contain a lot of|have a lot of|are high in] protein
+e: Meat fish and cheese [are rich in|contain a lot of|have a lot of|contain lots of|have lots of|are high in] protein
 e: There is a lot of protein in meat fish and cheese
 D: 2
 W: 0
 
 R: Сладкое отрицательно сказывается на зубах.
 r: Сладкое [отрицательно|плохо] сказывается на зубах
+r: Сладкая [еда|пища] [отрицательно|плохо] сказывается на зубах
 E: Sweets have a negative effect on teeth.
-e: [Sweets|Sweet things|Sugary foods] [have a negative effect on|have an adverse effect on|have a negative impact on|negatively affect|adversely affect|are bad for|harm|hurt|damage] [the|your|] teeth
-e: [Sweet food|Sugary food] [has a negative effect on|has an adverse effect on|has a negative impact on|negatively affects|adversely affects|is bad for|harms|hurts|damages] [the|your|] teeth
-e: [Sweets|Sweet things|Sugary foods] affect [the|your|] teeth [negatively|adversely]
+e: [Sweets|Sweet things|Sugary foods|Sweet foods] [have a negative effect on|have an adverse effect on|have a negative impact on|negatively affect|adversely affect|are bad for|are harmful to|harm|hurt|damage] [the|your|] teeth
+e: [Sweet food|Sugary food] [has a negative effect on|has an adverse effect on|has a negative impact on|negatively affects|adversely affects|is bad for|is harmful to|harms|hurts|damages] [the|your|] teeth
+e: [Sweets|Sweet things|Sugary foods|Sweet foods] affect [the|your|] teeth [negatively|adversely]
 D: 2
 W: 19 29
 
 R: Плавание положительно сказывается на спине.
 r: Плавание [положительно|хорошо] сказывается на спине
 E: Swimming has a positive effect on the back.
-e: Swimming [has a positive effect on|has a positive impact on|has a beneficial effect on|has a good effect on|positively affects|is good for] [the|your] back
+e: Swimming [has a positive effect on|has a positive impact on|has a beneficial effect on|has a good effect on|positively affects|benefits|is good for|is beneficial for|is beneficial to] [the|your] back
 e: Swimming affects [the|your] back positively
 D: 2
 W: 21 29
 
 R: Спорт помогает предупредить многие болезни.
 r: Спорт помогает [предупредить|предупреждать|предотвратить|предотвращать] [многие болезни|много болезней]
+r: Занятия спортом помогают [предупредить|предупреждать|предотвратить|предотвращать] [многие болезни|много болезней]
 E: Sports help prevent many diseases.
 e: [Sports help|Sport helps|Playing sports helps] (to) prevent many [diseases|illnesses]
 D: 2
@@ -193,14 +205,15 @@ D: 1
 W: 16
 
 R: Это исследование продолжалось пять лет.
-r: Это исследование [продолжалось|шло] [пять|5] лет
+r: Это исследование [продолжалось|шло|заняло] [пять|5] лет
 E: This research lasted five years.
-e: [This|That] [research|study] [lasted|lasted for|went on for|continued for|took] five years
+e: [This|That] [research|study|survey] [lasted|lasted for|went on for|continued for|took] five years
 D: 1
 W: 7
 
 R: В этом исследовании применяли новое оборудование.
 r: В этом исследовании [применяли|применили|использовали|применялось|использовалось|было применено|было использовано] новое оборудование
+r: Новое оборудование [применяли|применили|использовали|применялось|использовалось|было применено|было использовано] в этом исследовании
 E: New equipment was used in this study.
 e: {in this [study|research] ; new equipment was used}
 e: {in this [study|research] ; they used new equipment}
@@ -217,9 +230,10 @@ D: 2
 W: 19 29 10
 
 R: Об этом открытии писали все газеты.
-r: [Об этом открытии писали все газеты|Все газеты писали об этом открытии]
+r: [Об этом открытии [писали|написали] все газеты|Все газеты [писали|написали] об этом открытии]
 E: All the newspapers wrote about this discovery.
 e: [All the|All|All of the] newspapers [wrote|were writing|have written] about [this|that] discovery
+e: [All the|All of the] papers [wrote|were writing|have written] about [this|that] discovery
 e: Every newspaper [wrote|was writing|has written] about [this|that] discovery
 D: 2
 W: 18
@@ -235,19 +249,22 @@ D: 1
 W: 2
 
 R: Как измеряют расстояние до Луны?
-r: Как [измеряют|измеряется] расстояние до Луны
+r: Как [измеряют|измеряется|они измеряют] расстояние до Луны
 E: How do they measure the distance to the Moon?
 e: How [do they|do people|do you|does one|do we] measure the distance to the Moon
 e: How is the distance to the Moon measured
 D: 1
 W: 5 9
 
-R: Американцы впервые полетели на Луну в 1969 году.
-r: {в 1969 году ; американцы впервые [полетели|летали] на Луну}
-r: Американцы в 1969 году впервые [полетели|летали] на Луну
-E: Americans first flew to the Moon in 1969.
-e: {in 1969 ; [the|] Americans first [flew|went] to the Moon}
-e: {in 1969 ; [the|] Americans [flew|went] to the Moon for the first time}
+// 1969 is the first landing; the first flight to the Moon (Apollo 8) was in December 1968, so not «полетели».
+R: Американцы впервые побывали на Луне в 1969 году.
+r: {в 1969 году ; американцы впервые [побывали|были] на Луне}
+r: Американцы в 1969 году впервые [побывали|были] на Луне
+r: {в 1969 году ; американцы впервые посетили Луну}
+r: Американцы в 1969 году впервые посетили Луну
+E: Americans first visited the Moon in 1969.
+e: {in 1969 ; [the|] Americans first [visited|went to|landed on] the Moon}
+e: {in 1969 ; [the|] Americans [visited|went to|landed on|were on] the Moon for the first time}
 D: 2
 W: 9
 
@@ -268,12 +285,12 @@ W: 17 9
 R: Эта задача стала для нас настоящим вызовом.
 r: Эта задача стала [для нас настоящим вызовом|настоящим вызовом для нас]
 E: This task became a real challenge for us.
-e: [This|That] [task|mission|assignment] [became|has become|turned out to be|proved to be] a [real|true] challenge for us
+e: [This|That] [task|mission|assignment|problem] [became|has become|turned out to be|proved to be] a [real|true] challenge for us
 D: 2
 W: 3
 
 R: Учёные из разных стран работают вместе на благо всех людей.
-r: Учёные из разных стран [работают вместе|вместе работают] на благо всех людей
+r: Учёные [из разных стран|разных стран] [работают вместе|вместе работают] на благо всех людей
 E: Scientists from different countries work together for the good of all people.
 e: [Scientists|The scientists] from [different|various] countries [work|are working] together for the [good|benefit] of [all people|everyone|all mankind|all humanity|all of humanity|all humankind]
 D: 3
@@ -298,10 +315,10 @@ D: 1
 W: 6
 
 R: Военная техника совершенствуется каждый год.
-r: {каждый год ; [военная техника|военное оборудование] совершенствуется}
-r: [Военная техника|Военное оборудование] каждый год совершенствуется
+r: {[каждый год|с каждым годом] ; [военная техника|военное оборудование] совершенствуется}
+r: [Военная техника|Военное оборудование] [каждый год|с каждым годом] совершенствуется
 E: Military equipment improves every year.
-e: {every year ; military [equipment|hardware|technology] [improves|gets better|is improved|is upgraded|is refined|is being improved|is improving]}
+e: {every year ; military [equipment|hardware|technology] [improves|gets better|becomes better|is improved|is upgraded|is refined|is being improved|is improving]}
 D: 2
 W: 31
 
@@ -310,58 +327,62 @@ r: Искусственный интеллект уже [применяют|ис
 r: В хирургии уже [применяют|используют|применяется|используется] искусственный интеллект
 E: Artificial intelligence is already used in surgery.
 e: [Artificial intelligence|AI] is already [used|being used|applied|being applied] in surgery
+e: [Artificial intelligence|AI] is [used|being used|applied|being applied] in surgery already
 e: {in surgery ; they already use [artificial intelligence|AI]}
 e: Surgery already uses [artificial intelligence|AI]
 D: 2
 W: 6 25 35
 
 R: Искусственный интеллект справляется с самыми разнообразными задачами.
-r: Искусственный интеллект [справляется|может справиться|может справляться] с [самыми разнообразными|разнообразными|самыми разными] задачами
+r: Искусственный интеллект [справляется|может справиться|может справляться] с [самыми разнообразными|разнообразными|самыми разными|разными] задачами
 E: Artificial intelligence can handle a wide variety of tasks.
-e: [Artificial intelligence|AI] [handles|copes with|deals with|can handle|can cope with|can deal with] [a wide variety of|a great variety of|a wide range of|all kinds of|all sorts of|the most diverse|the most varied|very diverse|very different|diverse|various] tasks
+e: [Artificial intelligence|AI] [handles|copes with|deals with|can handle|can cope with|can deal with] [a wide variety of|a great variety of|a wide range of|all kinds of|all sorts of|very diverse|very different|diverse|various] tasks
 D: 2
 W: 6 32 26
 
 R: Фирма усовершенствовала своё приложение, и теперь оно работает быстрее.
 r: Фирма усовершенствовала [своё|] приложение и [теперь оно|оно теперь|сейчас оно|оно сейчас] работает быстрее
 E: The company improved its app, and now it works faster.
-e: The [company|firm] [improved|has improved|upgraded|has upgraded] its [app|application] and [now it [works|runs|is]|it now [works|runs]|it is now] faster
-e: The [company|firm] [improved|has improved|upgraded|has upgraded] its [app|application] and it [works|runs|is] faster now
+e: The [company|firm] [improved|has improved|upgraded|has upgraded] [its|their] [app|application] and [now it [works|runs|is]|it now [works|runs]|it is now] faster
+e: The [company|firm] [improved|has improved|upgraded|has upgraded] [its|their] [app|application] and it [works|runs|is] faster now
 D: 3
 W: 30
 
 R: Он каждый день разговаривает с соседом по-русски и таким образом совершенствует свой русский.
-r: {каждый день ; он [разговаривает|говорит] [с соседом|со своим соседом] по-русски} и таким образом совершенствует свой русский (язык)
-r: Он каждый день [разговаривает|говорит] [с соседом|со своим соседом] по-русски и таким образом совершенствует свой русский (язык)
-r: {каждый день ; он [разговаривает|говорит] по-русски [с соседом|со своим соседом]} и таким образом совершенствует свой русский (язык)
-r: Он каждый день [разговаривает|говорит] по-русски [с соседом|со своим соседом] и таким образом совершенствует свой русский (язык)
+r: {каждый день ; он [разговаривает|говорит] [с соседом|со своим соседом] по-русски} и таким образом (он) совершенствует свой русский (язык)
+r: Он каждый день [разговаривает|говорит] [с соседом|со своим соседом] по-русски и таким образом (он) совершенствует свой русский (язык)
+r: {каждый день ; он [разговаривает|говорит] по-русски [с соседом|со своим соседом]} и таким образом (он) совершенствует свой русский (язык)
+r: Он каждый день [разговаривает|говорит] по-русски [с соседом|со своим соседом] и таким образом (он) совершенствует свой русский (язык)
 E: He talks with his neighbor in Russian every day, and in this way he improves his Russian.
-e: {every day ; he [talks|speaks] [with|to] his neighbor in Russian} and [in this way|this way|that way|in that way|thus|so] (he) improves his Russian
-e: {every day ; he speaks Russian [with|to] his neighbor} and [in this way|this way|that way|in that way|thus|so] (he) improves his Russian
+e: {every day ; he [talks|speaks] [[with|to] his neighbor in Russian|in Russian [with|to] his neighbor]} and [in this way|this way|that way|in that way|thus|thereby|so] (he) [improves|is improving] his Russian
+e: {every day ; he speaks Russian [with|to] his neighbor} and [in this way|this way|that way|in that way|thus|thereby|so] (he) [improves|is improving] his Russian
 D: 3
 W: 33 30
 
 # mix | Mixed review | The unit's words with который, чтобы, verbal adverbs, participles and если with the future
 
 R: Наша работа уже приносит плоды.
-r: Наша работа уже [приносит|даёт] плоды
+r: Наша работа уже [приносит|даёт] (свои) плоды
 E: Our work is already bearing fruit.
 e: Our work is already [bearing fruit|producing results|paying off|yielding results]
+e: Our work already bears fruit
 e: Our work is [bearing fruit|paying off] already
 D: 1
 W: 20
 
 R: Исследование показало, что многие курсанты мало спят.
 r: Исследование показало что многие курсанты [мало спят|спят мало]
+r: Исследование показало что много курсантов [мало спят|спят мало|мало спит|спит мало]
 E: The survey showed that many cadets don't get much sleep.
-e: [The|A] [survey|study] [showed|has shown|revealed|found] (that) many [cadets|of the cadets] [sleep little|do not sleep much|do not get much sleep|get little sleep]
-e: The research [showed|has shown|revealed|found] (that) many [cadets|of the cadets] [sleep little|do not sleep much|do not get much sleep|get little sleep]
+e: [The|A] [survey|study] [showed|has shown|revealed|found] (that) [many cadets|many of the cadets|a lot of cadets|a lot of the cadets|lots of cadets] [sleep little|do not sleep much|do not get much sleep|get little sleep]
+e: The research [showed|has shown|revealed|found] (that) [many cadets|many of the cadets|a lot of cadets|a lot of the cadets|lots of cadets] [sleep little|do not sleep much|do not get much sleep|get little sleep]
 D: 2
 W: 7
 
 R: Открытие, которое сделали наши учёные, поможет лечить рак.
 r: Открытие которое [сделали наши учёные|наши учёные сделали] поможет лечить рак
 r: Открытие сделанное нашими учёными поможет лечить рак
+r: Сделанное нашими учёными открытие поможет лечить рак
 E: The discovery our scientists made will help treat cancer.
 e: The discovery [that|which|] our scientists [made|have made] will help [treat|to treat|in treating|in the treatment of] cancer
 e: The discovery made by our scientists will help [treat|to treat|in treating|in the treatment of] cancer
@@ -369,25 +390,27 @@ D: 3
 W: 18 27
 
 R: Чтобы справиться с болезнью, ему нужно изменить образ жизни.
-r: {чтобы справиться с болезнью ; ему [нужно|надо|необходимо] изменить [свой|] образ жизни}
+r: {чтобы справиться с болезнью ; [ему [нужно|надо|необходимо]|он должен] [изменить|поменять] [свой|] образ жизни}
 E: To cope with the illness, he needs to change his lifestyle.
 e: {[to|in order to] [cope with|deal with|handle|overcome|beat] [the|his] [illness|disease] ; he [needs to|has to|must] change his [lifestyle|way of life]}
 D: 3
 W: 32 11
 
 R: Определив причину болезни, врач выписал лекарство.
-r: Врач определив причину болезни выписал лекарство
-r: Когда врач определил причину болезни он выписал лекарство
-r: Врач определил причину болезни и выписал лекарство
+r: Определив причину заболевания врач выписал лекарство
+r: Врач определив причину [болезни|заболевания] выписал лекарство
+r: Когда врач определил причину [болезни|заболевания] он выписал лекарство
+r: Врач определил причину [болезни|заболевания] и выписал лекарство
 E: Having determined the cause of the illness, the doctor prescribed medicine.
 e: [Having [determined|identified|established]|After [determining|identifying|establishing]|After [he|she] (had) [determined|identified|established]|Once [he|she] had [determined|identified|established]] the cause of the [illness|disease] the doctor prescribed [medicine|medication|a medicine|a medication|a drug]
 e: The doctor [determined|identified|established] the cause of the [illness|disease] and prescribed [medicine|medication|a medicine|a medication|a drug]
+e: The doctor having [determined|identified|established] the cause of the [illness|disease] prescribed [medicine|medication|a medicine|a medication|a drug]
 D: 3
 W: 14
 
 R: Если ты будешь вести здоровый образ жизни, ты будешь дольше жить.
-r: {если (ты) будешь вести здоровый образ жизни ; (ты) будешь [дольше жить|жить дольше]}
-r: {если вы будете вести здоровый образ жизни ; (вы) будете [дольше жить|жить дольше]}
+r: {если (ты) [будешь вести|ведёшь] здоровый образ жизни ; (ты) будешь [дольше жить|жить дольше]}
+r: {если вы [будете вести|ведёте] здоровый образ жизни ; (вы) будете [дольше жить|жить дольше]}
 E: If you lead a healthy lifestyle, you will live longer.
 e: {if you [lead|live|have|follow|maintain|keep] a healthy [lifestyle|way of life] ; you will live longer}
 D: 3

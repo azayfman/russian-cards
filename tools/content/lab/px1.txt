@@ -1,20 +1,20 @@
 @ Записка на двери | записка | A note on the door
 Лена! Я ушла в поликлинику, буду дома около трёх. Обед на плите, только разогрей.
-Звонил дядя Коля: он приедет не в пятницу, а в субботу утром, и не один, а с Мишей. Позвони ему вечером, но не поздно — он рано ложится.
+Звонил дядя Коля: он приедет не в пятницу, а в субботу утром, и не один, а с Ми'шей. Позвони ему вечером, но не поздно — он рано ложится.
 И ещё: сегодня придёт мастер чинить стиральную машину. Деньги для него лежат в прихожей под зеркалом. Без меня ничего сверх этого ему не плати! Мама
-= Lena! I have gone to the clinic and will be home around three. Dinner is on the stove, just heat it up.
+= Lena! I have gone to the clinic and will be home around three. Lunch is on the stove; just heat it up.
 = Uncle Kolya called: he is coming not on Friday but on Saturday morning, and not alone but with Misha. Call him this evening, but not late: he goes to bed early.
 = One more thing: the repairman is coming today to fix the washing machine. The money for him is in the hallway under the mirror. Without me, do not pay him anything beyond that! Mom
-* плита — stove; разогреть — to heat up; мастер — repairman; чинить — to repair; стиральная машина — washing machine; прихожая — hallway; зеркало — mirror; сверх — over, beyond; ложиться — to go to bed; уйти — to leave, go out
+* плита — stove; разогреть — to heat up; мастер — repairman; чинить — to repair; стиральная машина — washing machine; прихожая — hallway; зеркало — mirror; сверх этого — beyond that; ложиться — to go to bed; уйти — to leave, go out
 ? [detail] What has changed about Uncle Kolya's visit?
-+ Both the day and the company: he comes on Saturday morning and brings Misha. // «Не в пятницу, а в субботу» and «не один, а с Мишей» are two corrections.
++ The day and the company: Saturday, and with Misha. // «Не в пятницу, а в субботу» and «не один, а с Мишей» are two corrections.
 ~ He is coming on Saturday instead of Friday. // True, but the note corrects a second thing as well.
-- He is coming on Friday evening after all, and bringing Misha with him for the weekend. // Friday is the day that was canceled; the evening is when Lena should call.
+- He comes on Friday evening after all, with Misha. // Friday is the day that was canceled; the evening is when Lena should call.
 x He is not coming after all. // He is still coming, only later.
 ^ не в пятницу, а в субботу утром | не один, а с Мишей
 ? [infer] What should Lena do about the repairman?
 + Give him the money left for him and nothing more. // «Ничего сверх этого» sets the limit: that sum and no extra.
-~ Give him the money from the hallway. // True, but the warning in the last sentence is the point.
+~ Pay him with the money under the mirror in the hallway. // True, but the warning in the last sentence is the point: nothing beyond that sum.
 - Not pay him anything until her mother is home again. // The money is left precisely so that Lena can pay. Only extra payment is forbidden.
 x Call him and cancel the repair. // He is expected today.
 ^ Без меня ничего сверх этого ему не плати
@@ -26,10 +26,16 @@ x Her mother will be asleep. // The mother's sleep is not mentioned.
 ^ он рано ложится
 ? [seq] Where is the mother, and when is she back?
 + At the clinic, back at about three. // The first line gives both.
-~ Out, and back in the afternoon. // True, but both details are stated exactly.
+~ Out of the house, and back in the afternoon. // True, but both details are stated exactly.
 - At work, back after three. // She went to the clinic, and «около трёх» is about three, not after.
 x At Uncle Kolya's, and back on Saturday morning. // Saturday is when the uncle arrives.
 ^ Я ушла в поликлинику, буду дома около трёх
+? [main] What is the note mainly for?
++ News and instructions while she is out. // The uncle's change of plans, the call, the repairman and his money.
+~ To pass on Uncle Kolya's new plans. // True, but that is one of three things; the note also covers the call and the repairman.
+- To ask Lena to repair the washing machine herself. // A repairman is coming to do it.
+x To say that Mom will be away until Saturday. // She will be home around three.
+^ Звонил дядя Коля | сегодня придёт мастер чинить стиральную машину
 
 @ Объявление в подъезде | объявление | A notice in the entrance hall
 Уважаемые жильцы!
@@ -37,8 +43,8 @@ x At Uncle Kolya's, and back on Saturday morning. // Saturday is when the uncle 
 Просим заранее набрать воду для питья. Лифт в этот день работает как обычно. Если работы закончатся раньше, воду включат сразу.
 Управляющая компания
 = Dear residents!
-= On Thursday 14 March, from 9:00 to 17:00, there will be no hot water in our building. The cold water will be turned off for one hour only, from 13:00 to 14:00. The reason is the repair of pipes in the basement.
-= Please draw drinking water in advance. The elevator is working as usual that day. If the work finishes earlier, the water will be turned on at once.
+= On Thursday, March 14, from 9:00 to 17:00, there will be no hot water in our building. The cold water will be turned off for one hour only, from 13:00 to 14:00. The reason is the repair of pipes in the basement.
+= Please store up some drinking water in advance. The elevator is working as usual that day. If the work finishes earlier, the water will be turned on at once.
 = The management company
 * жилец — resident, tenant; отключить — to turn off, cut off; причина — reason; ремонт — repair; труба — pipe; подвал — basement; заранее — in advance; набрать воду — to fill up with water; питьё — drinking; лифт — elevator; как обычно — as usual; включить — to turn on; управляющая компания — building management company; уважаемый — dear, respected
 ? [detail] During which hours will the building have no water at all?
@@ -48,25 +54,25 @@ x At Uncle Kolya's, and back on Saturday morning. // Saturday is when the uncle 
 x All of Thursday and Friday. // Friday is never mentioned.
 ^ Холодную воду отключат только на один час, с 13:00 до 14:00
 ? [purpose] Why are residents asked to «набрать воду»?
-+ To have water to drink during the hour when the faucets are dry. // The water is «для питья», and only one hour has no cold water.
++ To have drinking water for the dry hour. // The water is «для питья», and only one hour has no cold water.
 ~ To be ready for the repair work. // True, but it does not say what the water is for.
 - To be able to wash while the hot water is off. // The stored water is for drinking; cold water still runs most of the day.
 x Because the water will be dirty for several days after the repair. // Nothing is said about dirty water.
 ^ Просим заранее набрать воду для питья
 ? [infer] What can be concluded about 17:00?
-+ It is the latest the water should be back; it may return sooner. // «Если работы закончатся раньше, воду включат сразу».
++ It is the latest time; the water may return sooner. // «Если работы закончатся раньше, воду включат сразу».
 ~ The repair is planned to be over by then. // True, but the last sentence adds that the time is not fixed.
-- The water will stay off until exactly 17:00, whatever happens with the repair. // The notice promises to turn it on at once if work ends early.
-x The elevator will start working again at 17:00. // The elevator is not affected at all.
+- The water stays off until exactly 17:00. // The notice promises to turn it on at once if work ends early.
+x The elevator will start again at 17:00. // The elevator is not affected at all.
 ^ Если работы закончатся раньше, воду включат сразу
-? [cause] What is being repaired?
+? [detail] What is being repaired?
 + Pipes in the basement. // «Ремонт труб в подвале» is named as the reason.
 ~ Part of the building's water system. // True, but less exact than the notice.
 - The elevator. // The elevator is mentioned only to say that it works.
 x The roof. // The roof is not mentioned.
 ^ Причина — ремонт труб в подвале
 ? [detail] What does the notice say about the elevator?
-+ The works do not affect it. // «Работает как обычно»: as usual.
++ The repair does not affect it. // «Работает как обычно»: as usual.
 ~ Residents can use it on Thursday. // True, but «как обычно» says more: nothing changes.
 - It will be off for one hour, like the cold water. // The one-hour break concerns cold water only.
 x It is being repaired together with the pipes. // Only pipes are being repaired.
@@ -75,31 +81,31 @@ x It is being repaired together with the pipes. // Only pipes are being repaired
 @ Пропал кот | объявление | Lost cat
 Пропал кот!
 15 мая во дворе дома 8 на улице Садовой пропал серый кот по кличке Дым. Ему три года. На шее у него красный ошейник, на левом ухе нет кончика. Кот домашний, людей не боится, но на чужие руки не идёт.
-Если вы его видели, позвоните, пожалуйста, в любое время. Нашедшему — вознаграждение. Очень ждём: дочка плачет каждый вечер.
-Семья Орловых, телефон 555-01-42
+Если вы его видели, позвоните, пожалуйста, в любое время. Наше'дшему — вознаграждение. Очень ждём: дочка плачет каждый вечер.
+Семья Орло'вых, телефон 555-01-42
 = Lost cat!
-= On 15 May a gray cat called Dym went missing in the yard of building 8 on Sadovaya Street. He is three years old. He has a red collar around his neck, and the tip of his left ear is missing. He is a house cat and is not afraid of people, but he will not let strangers pick him up.
+= On May 15 a gray cat called Dym went missing in the yard of building 8 on Sadovaya Street. He is three years old. He has a red collar around his neck, and the tip of his left ear is missing. He is a house cat and is not afraid of people, but he will not let strangers pick him up.
 = If you have seen him, please call at any time. There is a reward for the finder. We are waiting anxiously: our daughter cries every evening.
 = The Orlov family, telephone 555-01-42
-* пропасть — to go missing; двор — yard; серый — gray; кличка — (pet's) name; шея — neck; ошейник — collar; ухо — ear; кончик — tip; домашний — domestic, house (pet); бояться — to be afraid of; чужой — someone else's, a stranger's; нашедшему — to the finder; вознаграждение — reward; плакать — to cry; дым — smoke
-? [infer] How is Dym likely to behave with a stranger who finds him?
-+ He will not flee in fear, but he will not let himself be picked up. // «Людей не боится, но на чужие руки не идёт».
-~ He will be calm around people. // True, but the notice adds the limit after «но».
-- He will come willingly into the arms of any stranger who calls him by name. // «На чужие руки не идёт» says the opposite.
-x He will attack: he is a wild cat. // He is «домашний».
+* пропасть — to go missing; двор — yard; серый — gray; шея — neck; ошейник — collar; ухо — ear; кончик — tip; домашний — domestic, house (pet); бояться — to be afraid of; нашедшему — to the finder; вознаграждение — reward; плакать — to cry; дым — smoke; по кличке — named; на чужие руки не идёт — won't let strangers pick him up; левый — left; дом — building
+? [vocab] What does «на чужие руки не идёт» tell us about Dym?
++ He won't let strangers pick him up. // «Людей не боится, но на чужие руки не идёт».
+~ He is wary of strangers. // True, but the phrase says exactly what he will not do: be picked up.
+- He won't eat from a stranger's hand. // «Идти на руки» is about being picked up, not about food.
+x He goes to anyone who calls him. // The phrase says the opposite.
 ^ людей не боится, но на чужие руки не идёт
 ? [detail] When may people call the family?
 + At any hour. // «В любое время».
 ~ As soon as they have seen the cat. // True, but the notice also removes any limit on the hour.
 - In the evening, when the family is at home. // The evening is when the daughter cries; it is not a time for calls.
-x Only on 15 May. // That is the day the cat went missing.
+x Only on May 15. // That is the day the cat went missing.
 ^ позвоните, пожалуйста, в любое время
-? [purpose] Why does the notice mention the daughter?
-+ To move readers to help by showing how much the cat is missed. // It follows «очень ждём» and explains it.
-~ To show that this is a family pet. // True, but «домашний» already said so; the tears are there to touch the reader.
-- To explain that the daughter was the one who let the cat out and lost him. // Nothing says who lost him.
-x To say that the daughter will pay the reward. // The reward is offered by the family.
-^ дочка плачет каждый вечер
+? [main] What is the notice mainly for?
++ To get anyone who sees Dym to call the family. // The description, «позвоните… в любое время» and the reward all serve that.
+~ To describe a gray cat with a red collar. // True, but the description serves the request to call.
+- To warn neighbors that a cat is loose in the yard. // It asks for help finding him, not for caution.
+x To find a new home for a gray cat. // The family wants its own cat back.
+^ Если вы его видели, позвоните, пожалуйста, в любое время
 ? [detail] Which two marks set this cat apart from other gray cats?
 + A red collar and a left ear without its tip. // Both are given in one sentence.
 ~ A collar and a damaged ear. // True, but the color and the side are stated.
@@ -108,8 +114,8 @@ x A gray collar and a red ear. // The colors are confused: the cat is gray, the 
 ^ На шее у него красный ошейник, на левом ухе нет кончика
 ? [detail] What is promised to whoever finds the cat?
 + A reward, with no amount named. // «Нашедшему — вознаграждение».
-~ Something in return. // True, and the notice says what: a reward.
-- A gray kitten. // No kitten is mentioned.
+~ Something in return for finding him. // True, and the notice says what: a reward.
+- A reward of a fixed sum. // No sum is named.
 x Nothing: the family only asks for a call. // A reward is promised.
 ^ Нашедшему — вознаграждение
 
@@ -117,119 +123,119 @@ x Nothing: the family only asks for a call. // A reward is promised.
 Уважаемые покупатели!
 31 декабря аптека работает с 8:00 до 16:00. 1 и 2 января — выходные дни. С 3 января мы работаем как обычно: с 8:00 до 21:00, без перерыва на обед.
 Лекарства по рецепту в праздничные дни можно получить в дежурной аптеке на проспекте Мира, дом 15. Она открыта круглые сутки.
-С Новым годом! Будьте здоровы!
+С Новым годом! Будьте здоро'вы!
 = Dear customers!
-= On 31 December the pharmacy is open from 8:00 to 16:00. 1 and 2 January are days off. From 3 January we are open as usual: from 8:00 to 21:00, with no lunch break.
-= On the holidays prescription medicines can be obtained at the duty pharmacy at 15 Prospekt Mira. It is open around the clock.
+= On December 31 the pharmacy is open from 8:00 to 16:00. January 1 and 2 are days off. From January 3 we are open as usual: from 8:00 to 21:00, with no lunch break.
+= On the holidays prescription medicines can be obtained at the all-night pharmacy at 15 Prospekt Mira. It is open around the clock.
 = Happy New Year! Stay healthy!
-* покупатель — customer; аптека — pharmacy; выходной день — day off; перерыв — break; рецепт — prescription; праздничный — holiday (adj.); дежурный — on duty; проспект — avenue; круглые сутки — around the clock; будьте здоровы — stay healthy
-? [infer] Someone needs a prescription medicine on the evening of 31 December. What should they do?
-+ Go to the duty pharmacy on Prospekt Mira. // This pharmacy shuts at 16:00 that day; the duty one is open «круглые сутки».
+* покупатель — customer; аптека — pharmacy; выходной день — day off; перерыв — break; рецепт — prescription; праздничный — holiday (adj.); дежурный — on duty, all-night; проспект — avenue; круглые сутки — around the clock; будьте здоровы — stay healthy
+? [infer] Someone needs a prescription medicine on the evening of December 31. What should they do?
++ Go to the all-night pharmacy on Prospekt Mira. // This pharmacy shuts at 16:00 that day; the one on duty is open «круглые сутки».
 ~ Go to another pharmacy. // True, but the notice names exactly which one.
-- Come to this pharmacy before 21:00. // 21:00 is the usual closing time; on 31 December it closes at 16:00.
-x Wait until 1 January, when this pharmacy opens. // 1 and 2 January are days off.
+- Come to this pharmacy before 21:00. // 21:00 is the usual closing time; on December 31 it closes at 16:00.
+x Wait until January 1, when this pharmacy opens. // January 1 and 2 are days off.
 ^ 31 декабря аптека работает с 8:00 до 16:00 | Она открыта круглые сутки
 ? [detail] When does the pharmacy return to its normal hours?
-+ On 3 January. // «С 3 января мы работаем как обычно».
++ On January 3. // «С 3 января мы работаем как обычно».
 ~ After the holidays. // True, but the date is given.
-- On 2 January. // The 2nd is still a day off.
-x On 31 December. // That day has shortened hours.
+- On January 2. // The 2nd is still a day off.
+x On December 31. // That day has shortened hours.
 ^ С 3 января мы работаем как обычно
 ? [detail] What is said about the normal working day?
 + It runs from eight to nine in the evening with no break. // «С 8:00 до 21:00, без перерыва на обед».
 ~ The pharmacy is open thirteen hours a day. // True by arithmetic, but it leaves out that there is no lunch break.
-- It runs from eight to four with a lunch break. // Eight to four is 31 December only, and no break is mentioned for that day either.
+- It runs from eight to four with a lunch break. // Eight to four is December 31 only, and no break is mentioned for that day either.
 x It is open around the clock. // That is the duty pharmacy.
 ^ с 8:00 до 21:00, без перерыва на обед
 ? [purpose] Why is the pharmacy on Prospekt Mira mentioned?
-+ So that people know where to get medicine while this one is closed. // It is named for «праздничные дни», when this pharmacy does not work.
++ To say where to get medicine while this one is shut. // It is named for «праздничные дни», when this pharmacy does not work.
 ~ Because it is open around the clock. // True, but that fact is given to serve the reader's need on the holidays.
-- Because this pharmacy is moving to that address for good after the holidays. // From 3 January this pharmacy works as usual at its own place.
+- This pharmacy is moving there after the holidays. // From January 3 this pharmacy works as usual at its own place.
 x Because prescriptions are not accepted at this pharmacy. // Nothing says so.
 ^ Лекарства по рецепту в праздничные дни можно получить в дежурной аптеке
 ? [num] How many full days will this pharmacy be shut?
-+ Two. // 1 and 2 January; on 31 December it is open until four.
++ Two. // January 1 and 2; on December 31 it is open until four.
 ~ A couple of days at the start of January. // True, but the notice lets you count exactly.
-- Three. // That counts 31 December, which is a shortened working day.
+- Three. // That counts December 31, which is a shortened working day.
 x None. // The first two days of January are days off.
 ^ 1 и 2 января — выходные дни
 
 @ Сообщения подруге | переписка | Messages to a friend
 Катя, привет! Планы меняются. Я не успеваю к шести: начальник попросил закончить отчёт сегодня.
 Давай встретимся не у кинотеатра, а прямо в зале. Билеты у меня в телефоне, я перешлю тебе твой. Фильм начинается в 18:40, сначала десять минут идёт реклама, так что я успею.
-Купи, пожалуйста, мне воду без газа. Попкорн не бери — я на диете. Деньги отдам при встрече.
-= Katya, hi! Plans are changing. I can't make it by six: my boss has asked me to finish the report today.
-= Let's meet not outside the cinema but right in the auditorium. The tickets are on my phone; I'll forward you yours. The film starts at 18:40, and first there are ten minutes of advertisements, so I'll make it.
+Купи, пожалуйста, мне воду без газа. Попко'рн не бери — я на диете. Деньги отдам при встрече.
+= Katya, hi! Change of plans. I can't make it by six: my boss has asked me to finish the report today.
+= Let's meet not outside the movie theater but right in the auditorium. The tickets are on my phone; I'll forward you yours. The movie starts at 18:40, and first there are ten minutes of ads, so I'll make it.
 = Please buy me some still water. Don't get popcorn: I'm on a diet. I'll pay you back when we meet.
-* планы меняются — plans are changing; успевать — to make it, be in time; начальник — boss; отчёт — report; кинотеатр — cinema; зал — auditorium, hall; переслать — to forward; реклама — advertisements; газ — gas, fizz; попкорн — popcorn; диета — diet; отдать — to give back; при встрече — when we meet
+* планы меняются — change of plans; успевать — to make it, be in time; начальник — boss; отчёт — report; кинотеатр — movie theater; зал — auditorium, hall; переслать — to forward; идёт реклама — the ads are on; газ — gas, fizz; попкорн — popcorn; диета — diet; отдать — to give back; при встрече — when we meet; билет — ticket; так что — so
 ? [infer] When does the writer expect to reach her seat?
-+ After 18:40 but before the film itself begins. // The ten minutes of ads are why she says «я успею».
-~ A little late. // True, but she explains why being late will not matter.
++ After 18:40, before the movie itself. // The ten minutes of ads are why she says «я успею».
+~ Later than they first planned. // True, but she explains why being late will not matter.
 - By six, as first planned. // «Я не успеваю к шести».
 x After the film is over. // She says she will make it.
 ^ сначала десять минут идёт реклама, так что я успею
 ? [detail] What has changed about the meeting place?
-+ They will meet inside the auditorium instead of outside the cinema. // «Не у кинотеатра, а прямо в зале».
-~ They will meet at the cinema, but in a different spot. // True, but the message says exactly where.
++ Inside the auditorium, not outside. // «Не у кинотеатра, а прямо в зале».
+~ They will meet at the movie theater, but in a different spot. // True, but the message says exactly where.
 - They will meet at the writer's office. // The office is where she is delayed, not where they meet.
 x They will meet at a café after the film. // No café is mentioned.
 ^ Давай встретимся не у кинотеатра, а прямо в зале
 ? [cause] Why is the writer running late?
 + Her boss wants the report finished today. // Stated after the colon.
-~ Something came up at work. // True, but the message says what.
+~ She has to stay late at work, so she will miss six. // True, but the message says why.
 - She still has to buy the tickets at the box office. // The tickets are already on her phone.
 x She is on a diet. // The diet explains the popcorn, not the delay.
 ^ начальник попросил закончить отчёт сегодня
 ? [detail] What exactly should Katya buy?
 + Still water for the writer, and no popcorn. // «Воду без газа» and «попкорн не бери».
-~ A drink for the writer. // True, but the kind of drink and the ban on popcorn are both stated.
+~ Still water, which the writer will pay back. // True, but the ban on popcorn is part of it.
 - Sparkling water and popcorn. // «Без газа» means still, and popcorn is ruled out.
-x The cinema tickets. // The writer already has them.
+x The movie tickets. // The writer already has them.
 ^ Купи, пожалуйста, мне воду без газа | Попкорн не бери
-? [infer] How will Katya get into the auditorium without the writer?
-+ With the ticket that the writer forwards to her phone. // «Я перешлю тебе твой».
-~ With an electronic ticket. // True, but the message says where it comes from.
-- She will buy a new ticket at the box office. // The tickets are already bought.
-x She will wait at the entrance until the writer arrives. // They are to meet inside.
+? [infer] How will Katya get her ticket?
++ The writer will forward it to her phone. // «Я перешлю тебе твой».
+~ As an electronic ticket. // True, but the message says where it comes from.
+- She will buy one at the box office. // The tickets are already bought.
+x The writer will give it to her at the entrance. // They are to meet inside, and the ticket comes by phone.
 ^ Билеты у меня в телефоне, я перешлю тебе твой
 
 @ Сдаётся квартира | объявление | Apartment for rent
 Сдаётся двухкомнатная квартира на третьем этаже пятиэтажного дома. Лифта нет. До метро десять минут пешком.
 В квартире есть холодильник, стиральная машина и новая плита. Мебель только на кухне и в одной комнате. Окна выходят во двор, поэтому тихо.
 Цена — 40 тысяч рублей в месяц плюс счёт за электричество. Вода и отопление входят в цену. Сдаём на длительный срок, семье без животных. Студентов просим не беспокоить.
-Звонить после 19:00, спросить Ирину.
+Звонить после 19:00, спросить Ири'ну.
 = A two-room apartment is for rent on the third floor of a five-story building. There is no elevator. The metro is ten minutes' walk away.
 = The apartment has a refrigerator, a washing machine and a new stove. There is furniture only in the kitchen and in one room. The windows look onto the yard, so it is quiet.
 = The price is 40 thousand rubles a month plus the electricity bill. Water and heating are included in the price. We are renting it out long-term, to a family without pets. Students need not apply.
 = Call after 19:00 and ask for Irina.
-* сдаваться — to be for rent; двухкомнатный — two-room; этаж — floor, story; пятиэтажный — five-story; лифт — elevator; пешком — on foot; холодильник — refrigerator; стиральная машина — washing machine; плита — stove; мебель — furniture; выходить во двор — to look onto the yard; счёт — bill; электричество — electricity; отопление — heating; входить в цену — to be included in the price; длительный срок — long term; животное — animal, pet; беспокоить — to bother
+* сдаваться — to be for rent; двухкомнатный — two-room; этаж — floor, story; пятиэтажный — five-story; лифт — elevator; пешком — on foot; холодильник — refrigerator; стиральная машина — washing machine; плита — stove; мебель — furniture; выходить во двор — to look onto the yard; счёт — bill; электричество — electricity; отопление — heating; входить в цену — to be included in the price; длительный срок — long term; животное — animal, pet; беспокоить — to bother; тихо — quiet; дом — building
 ? [num] What will a tenant pay each month?
-+ Forty thousand rubles and, on top of that, the electricity used. // «Плюс счёт за электричество»; water and heating are already inside the forty.
++ Forty thousand plus electricity. // «Плюс счёт за электричество»; water and heating are already inside the forty.
 ~ At least forty thousand rubles. // True, but the ad says exactly what is added.
-- Forty thousand rubles, plus water, heating and electricity on top. // Water and heating «входят в цену».
+- Forty thousand, plus water, heating and power. // Water and heating «входят в цену».
 x Forty thousand rubles for everything. // Electricity is charged separately.
 ^ Цена — 40 тысяч рублей в месяц плюс счёт за электричество | Вода и отопление входят в цену
 ? [infer] Who is the most suitable tenant?
-+ A couple with a child who plan to stay for several years. // A family, long term, no pets.
-~ A family. // True, but the ad adds two more conditions: long term and no animals.
-- A family with a small dog who need a place for a year or more. // «Без животных» rules them out.
-x Two students for the academic year. // «Студентов просим не беспокоить».
++ A family planning to stay for years. // A family, long term, no pets.
+~ A family without pets. // True, but the ad also wants someone who will stay long.
+- A family with a small dog, for a year or more. // «Без животных» rules them out.
+x Two students for the school year. // «Студентов просим не беспокоить».
 ^ Сдаём на длительный срок, семье без животных
 ? [detail] How is the apartment furnished?
-+ Partly: the kitchen and one of the two rooms. // «Только на кухне и в одной комнате».
-~ There is some furniture. // True, but the ad says where.
++ In the kitchen and one room. // «Только на кухне и в одной комнате».
+~ There is furniture in the kitchen. // True, but one room is furnished too.
 - Fully, with new furniture in every one of the rooms. // Only the stove is called new, and one room is empty.
 x Not at all. // The kitchen and one room are furnished.
 ^ Мебель только на кухне и в одной комнате
 ? [cause] Why is the apartment quiet?
-+ Its windows face the yard, not the street. // «Поэтому» links the two.
++ Its windows face the yard. // «Поэтому» links the two.
 ~ Because of where its windows look. // True, but vaguer than the ad.
 - Because it is on the top floor. // It is on the third floor of five.
 x Because it is a long way from the metro and the road. // The metro is ten minutes away, and that is not given as the reason.
 ^ Окна выходят во двор, поэтому тихо
 ? [infer] For whom would this apartment be inconvenient?
 + For someone who cannot manage stairs. // Third floor and «лифта нет».
-~ For anyone who dislikes stairs. // True, but for someone who cannot climb them it is impossible, not merely unpleasant.
+~ For anyone who dislikes climbing stairs every day. // True, but for someone who cannot climb them it is impossible, not merely unpleasant.
 - For someone who has no car. // The metro is a ten-minute walk.
 x For someone who has no washing machine. // One is provided.
 ^ Лифта нет
@@ -251,26 +257,26 @@ x For someone who has no washing machine. // One is provided.
 x Nothing: there is no business lunch on Fridays. // It is the weekend that has none.
 ^ По пятницам рыбный день: на горячее только рыба
 ? [num] How much does the lunch cost without soup, with a dessert, on an ordinary day?
-+ 280 rubles plus the price of the dessert. // «Без супа — 280»; «десерт в цену не входит».
-~ More than 280 rubles. // True, but it does not say why.
++ 280 rubles plus the dessert. // «Без супа — 280»; «десерт в цену не входит».
+~ At least 280 rubles. // True, but it does not say what is added.
 - 280 rubles. // The dessert is paid for separately.
 x 350 rubles. // That is the price with soup, and still without dessert.
 ^ Без супа — 280 рублей | Десерт в цену не входит
 ? [detail] What must a guest do to get a free dessert?
 + Come on his birthday and prove it with a passport. // «В день рождения мы дарим его бесплатно — покажите паспорт».
-~ Come on his birthday. // True, but the café also asks for proof.
+~ Come on his birthday and ask for it. // True, but the café also asks for proof.
 - Order the full lunch with soup and show the receipt. // The free dessert depends on the birthday, not on the soup.
 x Book a table in advance. // Booking is advised for another reason.
 ^ в день рождения мы дарим его бесплатно — покажите паспорт
-? [cause] Why does the café advise booking?
-+ It is crowded at lunchtime. // «В обед у нас много гостей».
-~ So as to be sure of a table. // True, but the ad gives the reason behind it.
-- Because the lunch is served only by reservation. // Booking is «лучше», not required.
-x Because the café is closed on weekends. // On weekends the ordinary menu applies.
-^ в обед у нас много гостей
+? [ref] In «мы дарим его бесплатно», what is «его»?
++ The dessert. // «Десерт в цену не входит, но… мы дарим его бесплатно».
+~ Something the café gives away. // True, but the ad names it.
+- The business lunch. // The lunch is paid for; only the dessert is a gift.
+x The passport. // The passport is what the guest shows.
+^ Десерт в цену не входит, но в день рождения мы дарим его бесплатно
 ? [detail] What happens at the café on a Sunday?
-+ It is open, but only with the ordinary menu. // «Бизнес-ланча нет, работает обычное меню».
-~ There is no business lunch. // True, but the ad adds what there is instead.
++ Open, with the ordinary menu. // «Бизнес-ланча нет, работает обычное меню».
+~ There is no business lunch that day. // True, but the ad adds what there is instead.
 - It is closed. // The ordinary menu «работает».
 x It serves only fish. // That is Friday.
 ^ По субботам и воскресеньям бизнес-ланча нет, работает обычное меню
@@ -279,31 +285,31 @@ x It serves only fish. // That is Friday.
 Внимание, шестые классы!
 В субботу, 12 октября, состоится экскурсия в Музей космонавтики. Автобус отходит от школы в 8:30 и ждать никого не будет. Вернёмся примерно к трём часам дня.
 Стоимость — 600 рублей: это автобус и билет в музей. Обед не входит, возьмите с собой бутерброды и воду. Деньги и письменное согласие родителей нужно сдать классному руководителю до среды.
-Без согласия родителей на экскурсию не берём, даже если деньги сданы. Одевайтесь тепло: часть экскурсии проходит на улице.
+Без согласия родителей на экскурсию не берём, даже если деньги сданы'. Одевайтесь тепло: часть экскурсии проходит на улице.
 = Attention, sixth-graders!
-= On Saturday 12 October there will be an excursion to the Museum of Cosmonautics. The bus leaves from the school at 8:30 and will not wait for anyone. We will be back at about three in the afternoon.
+= On Saturday, October 12, there will be an excursion to the Museum of Cosmonautics. The bus leaves from the school at 8:30 and will not wait for anyone. We will be back at about three in the afternoon.
 = The cost is 600 rubles: that is the bus and the museum ticket. Lunch is not included; bring sandwiches and water. Money and written parental consent must be handed to the homeroom teacher by Wednesday.
 = Without parental consent we do not take anyone on the excursion, even if the money has been paid. Dress warmly: part of the excursion takes place outdoors.
-* внимание — attention; состояться — to take place; экскурсия — excursion; космонавтика — cosmonautics, space travel; отходить — to depart; примерно — approximately; стоимость — cost; бутерброд — sandwich; письменный — written; согласие — consent; сдать — to hand in; классный руководитель — homeroom teacher; одеваться — to dress; проходить — to take place
-? [infer] A pupil hands in 600 rubles on Tuesday but brings no note from home. What happens?
+* внимание — attention; состояться — to take place; экскурсия — excursion; космонавтика — cosmonautics, space travel; отходить — to depart; примерно — approximately; стоимость — cost; бутерброд — sandwich; письменный — written; согласие — consent; сдать — to hand in; классный руководитель — homeroom teacher; одеваться — to dress; проходить — to take place; сданы — have been handed in; входить — to be included
+? [infer] A student hands in 600 rubles on Tuesday but brings no note from home. What happens?
 + He stays behind: money alone is not enough. // «Без согласия родителей на экскурсию не берём, даже если деньги сданы».
-~ He has a problem. // True, but the notice states the outcome plainly.
+~ He has handed in only one of the two things needed. // True, but the notice states the outcome plainly: he stays behind.
 - He goes, because he paid before the deadline. // Payment does not replace the parents' consent.
-x He goes, but has to pay for lunch. // Lunch is not sold on the trip at all, and he is not going.
+x He goes, but has to pay for lunch. // The notice tells students to bring their own lunch, and he is not going.
 ^ Без согласия родителей на экскурсию не берём, даже если деньги сданы
 ? [detail] What does the 600 rubles cover?
 + Transport and admission, but no food. // «Это автобус и билет в музей. Обед не входит».
-~ The bus and the museum. // True, but the notice also says what is left out.
+~ The bus there and back and the museum. // True, but the notice also says what is left out.
 - The bus, the entrance ticket and lunch on the way. // «Обед не входит».
-x Only the museum ticket. // The bus is included.
+x Only the museum ticket, not the bus ride. // The bus is included.
 ^ это автобус и билет в музей | Обед не входит
-? [infer] What happens to a pupil who reaches the school at 8:35?
-+ The bus will already have left without him. // It leaves at 8:30 and «ждать никого не будет».
-~ He will be late. // True, but the notice says what lateness costs.
+? [infer] What happens to a student who reaches the school at 8:35?
++ The bus will have left without him. // It leaves at 8:30 and «ждать никого не будет».
+~ He will be five minutes late for the bus. // True, but the notice says what lateness costs.
 - The bus will wait five more minutes for him. // The notice rules waiting out.
 x He can join the group at three o'clock. // Three o'clock is when the group returns.
 ^ Автобус отходит от школы в 8:30 и ждать никого не будет
-? [cause] Why should the pupils dress warmly?
+? [cause] Why should the students dress warmly?
 + Part of the visit is in the open air. // Given after the colon.
 ~ Because of where the excursion takes them. // True, but vague: the notice says part of it is outdoors.
 - Because the bus is not heated. // The bus is not described.
@@ -313,7 +319,7 @@ x Because the museum is closed and the tour is all outside. // Only «часть
 + To the homeroom teacher, by Wednesday. // «Классному руководителю до среды».
 ~ To a teacher, before the trip. // True, but the day and the person are named.
 - To the bus driver, on Saturday morning. // Nothing is handed in on the day.
-x To the museum, by 12 October. // The school collects the money, not the museum.
+x To the museum, by October 12. // The school collects the money, not the museum.
 ^ нужно сдать классному руководителю до среды
 
 @ Письмо коллегам | электронное письмо | An e-mail to colleagues
@@ -323,40 +329,40 @@ x To the museum, by 12 October. // The school collects the money, not the museum
 Место то же — переговорная на втором этаже. Прошу всех прочитать отчёт за квартал до собрания: читать его вслух мы не будем. Кто не может прийти, напишите мне сегодня до конца дня.
 Спасибо,
 Ольга Петровна
-= Subject: the department meeting is being moved
+= Subject: department meeting moved
 = Colleagues, good afternoon!
 = The department meeting that was set for Tuesday is being moved to Thursday at 11:00. The reason is simple: on Tuesday the director will be away on a business trip, and without him there is no point in discussing the budget.
-= The place is the same: the meeting room on the second floor. I ask everyone to read the quarterly report before the meeting: we are not going to read it aloud. Anyone who cannot come, write to me today before the end of the day.
+= The place is the same: the meeting room on the second floor. I ask everyone to read the quarterly report before the meeting: we are not going to read it aloud. If you can't come, email me by the end of today.
 = Thank you,
 = Olga Petrovna
-* тема — subject; собрание — meeting; отдел — department; переноситься — to be moved, postponed; назначено — scheduled; командировка — business trip; обсуждать — to discuss; бюджет — budget; смысл — sense, point; переговорная — meeting room; отчёт — report; квартал — quarter (of a year); вслух — aloud; коллега — colleague
+* тема — subject; собрание — meeting; отдел — department; переноситься — to be moved, postponed; назначено — scheduled; командировка — business trip; обсуждать — to discuss; бюджет — budget; смысл — sense, point; переговорная — meeting room; отчёт — report; квартал — quarter (of a year); вслух — aloud; коллега — colleague; то же — the same
 ? [cause] Why has the meeting been moved?
-+ The budget cannot usefully be discussed without the director, who is away on Tuesday. // Both halves of the reason are in one sentence.
++ The director, needed for the budget, is away on Tuesday. // Both halves of the reason are in one sentence.
 ~ The director cannot attend on Tuesday. // True, but the letter also says why his presence matters.
 - The meeting room is taken on Tuesday. // The room is «то же»: it has not changed.
 x Nobody has read the report yet. // The report is to be read before the meeting, but that is not why it moved.
 ^ во вторник директор будет в командировке, а без него обсуждать бюджет нет смысла
 ? [infer] What will the meeting on Thursday be about?
-+ The budget, in the light of the quarterly report. // The budget is why the director is needed, and the report must be read beforehand.
-~ Money matters. // True, but the letter is more exact.
++ The budget, in light of the report. // The budget is why the director is needed, and the quarterly report must be read beforehand.
+~ Matters the director needs to be present for. // True, but the letter names the subject: the budget.
 - The director's business trip. // The trip only explains the new date.
 x Moving the whole department up to the second floor. // The second floor is where the meeting room is.
 ^ без него обсуждать бюджет нет смысла | Прошу всех прочитать отчёт за квартал до собрания
 ? [purpose] Why does Olga Petrovna add «читать его вслух мы не будем»?
-+ To make clear that everyone must come already knowing the report. // It explains the request to read it beforehand.
++ Everyone must come having read it. // It explains the request to read it beforehand.
 ~ To say how the meeting will be run. // True, but her point is what the staff must do before it.
 - To say that the report is confidential. // Nothing suggests secrecy.
 x To say that the report is not important. // She asks everyone to read it.
 ^ читать его вслух мы не будем
 ? [detail] What should someone do who cannot attend on Thursday?
-+ Tell Olga Petrovna in writing before today is over. // «Напишите мне сегодня до конца дня».
-~ Let her know. // True, but the letter says how and by when.
++ Write to her by the end of today. // «Напишите мне сегодня до конца дня».
+~ Let her know that they will miss it. // True, but the letter says how and by when.
 - Tell the director as soon as he returns from his trip. // The reply goes to the writer, today.
 x Come on Tuesday instead. // Tuesday's meeting is canceled.
 ^ Кто не может прийти, напишите мне сегодня до конца дня
 ? [detail] What stays the same?
 + The room. // «Место то же».
-~ Where people have to go. // True, but vaguer.
+~ The floor. // True, but «место то же» means the very room, not just the floor.
 - The day. // The day is exactly what has changed.
 x The subject of the report. // Nothing is said about the report changing or not.
 ^ Место то же — переговорная на втором этаже
@@ -364,19 +370,19 @@ x The subject of the report. // Nothing is said about the report changing or not
 @ Найден телефон | объявление | Phone found
 Найден телефон!
 В воскресенье вечером на скамейке у фонтана в городском парке найден чёрный телефон в синем чехле. Экран немного разбит в правом верхнем углу.
-Телефон заблокирован, поэтому позвонить хозяину мы не можем. Если это ваш телефон, приходи'те в кафе «Парк» и назовите, какая фотография стоит на экране. Мы работаем каждый день с десяти до десяти.
+Телефон заблоки'рован, поэтому позвонить хозяину мы не можем. Если это ваш телефон, приходи'те в кафе «Парк» и назовите, какая фотография стоит на экране. Мы работаем каждый день с десяти до десяти.
 Через две недели, если хозяин не придёт, мы передадим телефон в полицию.
 = Phone found!
 = On Sunday evening a black phone in a blue case was found on a bench by the fountain in the city park. The screen is slightly cracked in the top right corner.
 = The phone is locked, so we cannot call the owner. If it is your phone, come to the Park café and say which photograph is on the screen. We are open every day from ten to ten.
 = In two weeks, if the owner does not come, we will hand the phone over to the police.
-* найден — found; скамейка — bench; фонтан — fountain; чехле — (in a) case, cover; экран — screen; разбит — cracked, broken; угол — corner; заблокирован — locked; хозяин — owner; назвать — to name, say; передать — to hand over
-? [purpose] Why must the owner say which photograph is on the screen?
-+ To prove that the phone is really his. // Anyone could claim a phone; only the owner knows its screen picture.
-~ So that the café can be sure whom it is giving the phone to. // True, but the point is that the answer serves as proof.
-- So that the café staff can unlock the phone. // Naming a picture does not unlock anything.
-x Because the photograph will be printed in the newspaper. // No newspaper is mentioned.
-^ назовите, какая фотография стоит на экране
+* найден — found; скамейка — bench; фонтан — fountain; чехле — (in a) case, cover; экран — screen; разбит — cracked, broken; угол — corner; заблокирован — locked; хозяин — owner; назвать — to name, say; передать — to hand over; стоит на экране — is on the screen
+? [detail] Where exactly was the phone found?
++ On a bench by the park fountain. // «На скамейке у фонтана в городском парке».
+~ Somewhere in the city park on Sunday. // True, but the notice gives the very spot.
+- At the Park café, on a table by the window. // The café is where the owner should come.
+x On the bus to the park. // It was on a bench in the park.
+^ на скамейке у фонтана в городском парке найден чёрный телефон
 ? [cause] Why have the finders not simply phoned the owner?
 + The phone is locked, so they cannot use it. // «Телефон заблокирован, поэтому…»
 ~ They have no way of reaching him. // True, but the notice says why.
@@ -390,16 +396,16 @@ x The battery is dead. // The battery is not mentioned.
 x To the bench by the fountain. // That is merely where it was found.
 ^ Через две недели, если хозяин не придёт, мы передадим телефон в полицию
 ? [detail] How can the phone be recognized?
-+ Black, in a blue case, with a crack in the top right corner of the screen. // All three marks are given.
-~ By its color and its case. // True, but the crack is the most particular mark.
++ Black, blue case, cracked top right. // All three marks are given.
+~ By its black color and its blue case. // True, but the crack is the most particular mark.
 - Blue, in a black case. // The colors are the other way around.
 x By the owner's name on the back. // No name is mentioned.
 ^ найден чёрный телефон в синем чехле | Экран немного разбит в правом верхнем углу
 ? [detail] When is the café open?
-+ Daily, from ten in the morning until ten at night. // «Каждый день с десяти до десяти».
++ Every day, ten to ten. // «Каждый день с десяти до десяти».
 ~ Every day. // True, and the hours are given too.
-- Only on Sunday evenings, which is when the phone was found. // The café is open every day from ten to ten; Sunday evening is only when the phone was found.
-x From ten to two. // The hours are ten to ten.
+- From ten to ten, but not on Sundays. // «Каждый день»: Sundays too.
+x From ten to two, Monday to Friday. // The hours are ten to ten, every day.
 ^ Мы работаем каждый день с десяти до десяти
 
 @ Записка соседке | записка | A note to a neighbor
@@ -415,7 +421,7 @@ x From ten to two. // The hours are ten to ten.
 = Please put the mail on the table in the hallway. If the internet repairman comes, let him in, but do not leave him alone in the apartment.
 = Please keep the key until we get back. We will bring you a present from the sea!
 = Lena and Igor
-* согласиться — to agree; уезжать — to leave; поливать — to water; через день — every other day; раз в неделю — once a week; кормить — to feed; почта — mail; прихожая — hallway; мастер — repairman; пустить — to let in; оставлять — to leave; приезд — arrival
+* согласиться — to agree; уезжать — to leave; поливать — to water; через день — every other day; раз в неделю — once a week; кормить — to feed; почта — mail; прихожая — hallway; мастер — repairman; пустить — to let in; оставлять — to leave; приезд — arrival; кухня — kitchen
 ? [detail] How often should the big plant in the room be watered?
 + Once a week, because too much water harms it. // «Только раз в неделю: он не любит много воды».
 ~ Less often than the kitchen flowers. // True, but the note gives the exact rhythm.
@@ -423,8 +429,8 @@ x From ten to two. // The hours are ten to ten.
 x Never. // Once a week.
 ^ большой цветок в комнате — только раз в неделю
 ? [infer] What should Nina Ivanovna do if the repairman comes?
-+ Let him in and stay in the apartment while he works. // «Пустите его, но одного в квартире не оставляйте».
-~ Let him in. // True, but the note adds a condition.
++ Let him in and stay while he works. // «Пустите его, но одного в квартире не оставляйте».
+~ Let him in when he comes about the internet. // True, but the note adds a condition.
 - Tell him to come back in two weeks, when the owner is home. // She is asked to let him in.
 x Give him the key. // She is to keep the key herself.
 ^ пустите его, но одного в квартире не оставляйте
@@ -435,8 +441,8 @@ x Give him the key. // She is to keep the key herself.
 x The cat does not live there any more. // He is simply traveling with them.
 ^ Кота кормить не надо, мы берём его с собой
 ? [seq] What is to happen with the key?
-+ Nina Ivanovna keeps it until the family returns. // «Оставьте себе до нашего приезда».
-~ It stays with the neighbor. // True, and the note says until when.
++ She keeps it until they return. // «Оставьте у себя до нашего приезда».
+~ It stays with the neighbor for now. // True, and the note says until when.
 - She leaves it on the hallway table with the mail. // The table is for the mail.
 x She gives it to the repairman. // He must not even be left alone.
 ^ Ключ, пожалуйста, оставьте у себя до нашего приезда
@@ -444,12 +450,12 @@ x She gives it to the repairman. // He must not even be left alone.
 + To the seaside, for two weeks. // The present will be «с моря», and they return in two weeks.
 ~ On vacation. // True, but the note lets us say where and for how long.
 - To their dacha for the weekend. // They are away two weeks, by the sea.
-x On a business trip to another country. // Nothing suggests work or abroad.
+x On a business trip abroad. // Nothing suggests work or abroad.
 ^ Мы привезём вам подарок с моря
 
 @ Собрание жильцов | объявление | A residents' meeting
 Уважаемые жильцы дома № 12!
-В среду, 20 апреля, в 19:00 во дворе у первого подъезда состоится собрание. Если пойдёт дождь, собрание пройдёт в подвале.
+В сре'ду, 20 апреля, в 19:00 во дворе у первого подъезда состоится собрание. Если пойдёт дождь, собрание пройдёт в подвале.
 Вопросы: ремонт крыши, новая детская площадка, плата за уборку. По каждому вопросу будем голосовать.
 Решения можно принять, только если придёт больше половины жильцов. В прошлый раз пришло слишком мало людей, и собрание пришлось отменить. Пожалуйста, приходите! Если вы не можете, передайте свой голос соседу — бланк лежит в почтовом ящике.
 Совет дома
@@ -458,29 +464,29 @@ x On a business trip to another country. // Nothing suggests work or abroad.
 = Agenda: roof repair, a new playground, the cleaning fee. We will vote on each item.
 = Decisions can be made only if more than half of the residents come. Last time too few people came, and the meeting had to be canceled. Please come! If you cannot, pass your vote to a neighbor: the form is in your mailbox.
 = The building council
-* жилец — resident; подъезд — entrance; состояться — to be held; подвал — basement; крыша — roof; детская площадка — playground; плата — charge; уборка — cleaning; голосовать — to vote; принять решение — to make a decision; отменить — to cancel; передать голос — to pass on one's vote; бланк — form; почтовый ящик — mailbox; совет — council
+* жилец — resident; подъезд — entrance; состояться — to be held; подвал — basement; крыша — roof; детская площадка — playground; плата — charge; уборка — cleaning; голосовать — to vote; принять решение — to make a decision; отменить — to cancel; передать голос — to pass on one's vote; бланк — form; почтовый ящик — mailbox; совет — council; пойдёт дождь — it rains; пройти — to take place; дом — building
 ? [cause] Why does the council urge people so strongly to come?
-+ Without more than half of the residents no decision is valid, and last time the meeting failed for that reason. // Both facts are in the fourth paragraph.
-~ Because attendance was poor last time. // True, but the rule about half the residents is what makes it matter.
++ Decisions need more than half, and last time they failed. // Both facts are in the fourth paragraph.
+~ Last time too few came, and the meeting was canceled. // True, but the rule about half the residents is what makes it matter.
 - Because the roof repair has already been decided. // It is still to be voted on.
 x Because those who stay away will be fined. // No fine is mentioned.
 ^ Решения можно принять, только если придёт больше половины жильцов | В прошлый раз пришло слишком мало людей
 ? [detail] What can a resident do who is unable to attend?
-+ Give his vote to a neighbor, using the form in the mailbox. // «Передайте свой голос соседу».
-~ Take part through someone else. // True, but the notice says how.
++ Pass his vote to a neighbor. // «Передайте свой голос соседу».
+~ Fill in the form from his mailbox. // True, but the notice says what the form is for: passing his vote to a neighbor.
 - Vote by telephone. // No telephone vote is offered.
 x Nothing: his vote is lost. // The vote can be passed on.
 ^ Если вы не можете, передайте свой голос соседу — бланк лежит в почтовом ящике
-? [infer] Where will the meeting be held if it is raining on Wednesday evening?
+? [detail] Where will the meeting be held if it is raining on Wednesday evening?
 + In the basement, at the same time. // Only the place changes.
-~ Indoors. // True, and the notice names the place.
+~ Somewhere indoors instead of the yard. // True, and the notice names the place.
 - In the yard, at the time that was planned. // The yard is for dry weather.
 x It will be postponed. // A second place is given precisely so that it need not be.
 ^ Если пойдёт дождь, собрание пройдёт в подвале
 ? [detail] What is on the agenda?
 + The roof, a playground and the cleaning charge. // Three items are listed.
 ~ Matters of repair and money. // True, but the items are named.
-- The election of a new council for the whole house. // No election is listed.
+- The election of a new council for the whole building. // No election is listed.
 x The elevator and the parking lot. // Neither is mentioned.
 ^ Вопросы: ремонт крыши, новая детская площадка, плата за уборку
 ? [num] A building has ninety residents. How many must come for decisions to count?
@@ -498,26 +504,26 @@ x Ninety. // Not everyone has to come.
 Новые группы начинают работу 1 сентября.
 = The Globus school invites you to its English courses!
 = Classes are twice a week, an hour and a half each, in the morning or in the evening. There are no more than eight people in a group. The course lasts four months and costs 24 thousand rubles.
-= Discounts: for students and pensioners, 10 percent. If you bring a friend, each of you will pay two thousand less. Discounts cannot be combined.
+= Discounts: for students and retirees, 10 percent. If you bring a friend, each of you will pay two thousand less. Discounts cannot be combined.
 = The first class is free: come, have a look and decide. Before the course begins you need to take a short test, so that we know which group to put you in.
-= New groups start work on 1 September.
-* приглашать — to invite; занятие — class; полтора — one and a half; длиться — to last; скидка — discount; привести — to bring (a person); складываться — to be added together; бесплатный — free; пройти тест — to take a test; записать — to enroll; глобус — globe
+= New groups start on September 1.
+* приглашать — to invite; занятие — class; полтора — one and a half; длиться — to last; скидка — discount; привести — to bring (a person); складываться — to be added together; бесплатный — free; пройти тест — to take a test; записать — to enroll; глобус — globe; первое занятие — the first class; стоить — to cost; час — hour; пенсионер — retiree
 ? [num] A student signs up together with a friend. What is the least she can pay?
-+ 21,600 rubles: the ten-percent discount is the larger, and it cannot be added to the other. // Ten percent of 24 thousand is 2,400; the friend discount is 2,000; «скидки не складываются».
-~ Less than the full 24 thousand. // True, but the figures give the exact sum.
++ 21,600 rubles: the bigger discount alone. // Ten percent of 24 thousand is 2,400; the friend discount is 2,000; «скидки не складываются».
+~ Less than the full price of 24 thousand rubles. // True, but the figures give the exact sum.
 - 19,600 rubles, with both discounts. // The discounts cannot be combined.
 x 24,000 rubles. // She is entitled to a discount.
-^ студентам и пенсионерам — 10 процентов | Скидки не складываются
-? [purpose] What is the test before the course for?
-+ To place each learner in a group of the right level. // «Чтобы мы знали, в какую группу вас записать».
-~ To find out how much English a person knows. // True, and the ad says what that knowledge is used for.
-- To decide who is admitted to the school and who is not. // Nobody is turned away; the test only sorts.
-x To award a certificate. // No certificate is mentioned.
-^ нужно пройти короткий тест, чтобы мы знали, в какую группу вас записать
+^ студентам и пенсионерам — 10 процентов | каждый из вас заплатит на две тысячи меньше | Скидки не складываются
+? [main] What does the ad mainly offer?
++ An English course: its terms and how to join. // Schedule, group size, price, discounts, a free first class, a placement test, the start date.
+~ A free first English class for anyone who comes. // True, but that is one part of the ad.
+- Free English lessons for students and retirees. // They get ten percent off; only the first class is free.
+x A job teaching English at the Globus school. // It invites learners, not teachers.
+^ Школа «Глобус» приглашает на курсы английского языка
 ? [infer] How can someone try the school without risk?
-+ By attending the first class, which costs nothing. // «Первое занятие — бесплатное: приходите, посмотрите и решайте».
-~ By coming to see a class. // True, and the ad adds that it is free.
-- By paying for one month only. // The course is sold as a whole.
++ Come to the first class, which is free. // «Первое занятие — бесплатное: приходите, посмотрите и решайте».
+~ By coming to see a class before deciding. // True, and the ad adds that it is free.
+- By paying for one month only. // Only the four-month course and its price are mentioned.
 x By taking the test. // The test places you; it shows you nothing of the teaching.
 ^ Первое занятие — бесплатное
 ? [num] How many hours of class are there in a week?
@@ -534,17 +540,17 @@ x At least eight learners in each. // «Не больше» means at most.
 ^ В группе не больше восьми человек
 
 @ Сообщение от службы доставки | сообщение | A message from the delivery service
-Здравствуйте! Ваш заказ № 4471 (стиральная машина) будет доставлен завтра, во вторник, с 14:00 до 18:00.
-Курьер позвонит вам за час до приезда. Если вы не ответите на звонок, доставка будет перенесена на другой день, и за неё придётся заплатить ещё раз.
+Здравствуйте! Ваш заказ № 4471 (стиральная машина) будет доста'влен завтра, во вторник, с 14:00 до 18:00.
+Курьер позвонит вам за час до приезда. Если вы не ответите на звонок, доставка будет перенесена' на другой день, и за неё придётся заплатить ещё раз.
 Доставка до двери квартиры входит в стоимость заказа. Подъём на этаж без лифта оплачивается отдельно: 100 рублей за каждый этаж. Установка в стоимость не входит.
 Пожалуйста, проверьте товар при курьере. После того как вы подпишете документы, претензии к внешнему виду не принимаются.
 Изменить время доставки можно сегодня до 20:00 по телефону 555-20-20.
 = Hello! Your order No. 4471 (a washing machine) will be delivered tomorrow, Tuesday, between 14:00 and 18:00.
 = The courier will telephone you an hour before arriving. If you do not answer the call, the delivery will be moved to another day, and it will have to be paid for again.
-= Delivery to the door of the apartment is included in the price of the order. Carrying up to a floor without an elevator is charged separately: 100 rubles for each floor. Installation is not included in the price.
-= Please check the goods in the courier's presence. After you have signed the documents, complaints about the outward appearance are not accepted.
+= Delivery to the door of the apartment is included in the price of the order. Carrying the order upstairs where there is no elevator costs extra: 100 rubles a floor. Installation is not included in the price.
+= Please check the goods while the courier is there. After you have signed the documents, complaints about cosmetic damage are not accepted.
 = The delivery time can be changed today until 20:00 by telephoning 555-20-20.
-* заказ — order; доставлен — delivered; курьер — courier; перенесён — moved, rescheduled; входить в стоимость — to be included in the price; подъём — carrying up, lifting; оплачиваться — to be charged; отдельно — separately; установка — installation; проверить — to check; товар — goods; подписать — to sign; претензия — complaint; внешний вид — outward appearance; изменить — to change
+* заказ — order; доставлен — delivered; курьер — courier; перенесён — moved, rescheduled; входить в стоимость — to be included in the price; подъём — carrying up, lifting; оплачиваться — to be charged; отдельно — separately; установка — installation; проверить — to check; товар — goods; подписать — to sign; претензия — complaint; внешний вид — outward appearance; изменить — to change; ещё раз — again; машина — machine; принимаются — are accepted; внешний вид — appearance; претензия — complaint, claim
 ? [infer] The customer lives on the fourth floor of a building with no elevator. What will the carrying up cost?
 + Four hundred rubles on top of the order. // «100 рублей за каждый этаж», charged separately.
 ~ An extra charge depending on the floor. // True, and the sum can be worked out.
@@ -552,23 +558,23 @@ x At least eight learners in each. // «Не больше» means at most.
 x A hundred rubles. // That is the charge for a single floor.
 ^ Подъём на этаж без лифта оплачивается отдельно: 100 рублей за каждый этаж
 ? [cause] Why is it important to answer the courier's call?
-+ A missed call means the delivery is postponed and must be paid for a second time. // «Будет перенесена… и за неё придётся заплатить ещё раз».
-~ Otherwise the machine will not come tomorrow. // True, but the message adds the cost.
++ The delivery is moved, and he pays for it again. // «Будет перенесена… и за неё придётся заплатить ещё раз».
+~ Otherwise the machine will not come tomorrow afternoon. // True, but the message adds the cost.
 - The courier needs directions to the house. // Directions are not mentioned.
 x The order will be canceled for good. // It is moved to another day.
 ^ Если вы не ответите на звонок, доставка будет перенесена на другой день, и за неё придётся заплатить ещё раз
-? [infer] Why should the customer inspect the machine before signing?
-+ Once the documents are signed, scratches and dents can no longer be claimed. // «Претензии к внешнему виду не принимаются».
-~ To make sure it has no visible damage. // True, and the message says why the moment matters.
-- Because the courier will install it only after the customer has inspected it. // Installation is not part of the service.
-x Because signing costs extra. // Signing is free.
+? [vocab] What does «претензии к внешнему виду не принимаются» mean?
++ Scratches and dents can't be claimed later. // After signing, complaints about how the machine looks are not accepted.
+~ Some complaints won't be accepted. // True, but the phrase says which: about how it looks.
+- Complaints about how it works won't be accepted. // Only complaints about its appearance are ruled out.
+x The machine cannot be returned for any reason. // Only complaints about its appearance are ruled out after signing.
 ^ После того как вы подпишете документы, претензии к внешнему виду не принимаются
 ? [detail] What is not included in the price?
-+ Installation, and carrying upstairs where there is no elevator. // Both are named as extra.
-~ Some additional services. // True, but the message names them.
++ Installation, and carrying upstairs. // Both are named as extra.
+~ Installation of the machine. // True, but carrying upstairs without an elevator is extra too.
 - Delivery to the door. // That is included.
 x The washing machine itself. // It is the order.
-^ Установка в стоимость не входит
+^ Установка в стоимость не входит | Подъём на этаж без лифта оплачивается отдельно
 ? [seq] Until when can the delivery time be changed?
 + Until eight this evening, by telephone. // «Сегодня до 20:00».
 ~ Today only. // True, and the hour is given.
@@ -576,19 +582,19 @@ x The washing machine itself. // It is the order.
 x Until Tuesday at 14:00. // That is when the delivery window opens.
 ^ Изменить время доставки можно сегодня до 20:00
 
-@ Магазин закрыт на учёт | объявление | Shop closed for inventory
+@ Магазин закрыт на учёт | объявление | Store closed for inventory
 Уважаемые покупатели!
 В понедельник, 3 марта, наш магазин закрыт на учёт. Во вторник мы откроемся на час позже обычного — в десять.
 Хлеб и молоко в понедельник можно купить в нашем киоске у входа: он работает с семи до двенадцати.
 Заказы, сделанные по телефону до воскресенья, мы привезём в понедельник, как обычно. Новые заказы в понедельник не принимаются.
 Со среды магазин работает по-старому: с девяти до девяти, в воскресенье — до шести.
 = Dear customers!
-= On Monday 3 March our shop is closed for inventory. On Tuesday we shall open an hour later than usual, at ten.
+= On Monday, March 3, our store is closed for inventory. On Tuesday we will open an hour later than usual, at ten.
 = Bread and milk can be bought on Monday at our kiosk by the entrance: it is open from seven to twelve.
 = Orders placed by telephone before Sunday will be delivered on Monday as usual. New orders are not accepted on Monday.
-= From Wednesday the shop works as before: from nine to nine, and on Sunday until six.
-* покупатель — customer; учёт — inventory count; обычный — usual; киоск — kiosk; вход — entrance; заказ — order; сделанный — placed, made; принимать — to accept; по-старому — as before
-? [infer] At what time does the shop usually open?
+= From Wednesday the store is open as before: from nine to nine, and on Sunday until six.
+* покупатель — customer; учёт — inventory count; обычный — usual; киоск — kiosk; вход — entrance; заказ — order; сделанный — placed, made; принимаются — are accepted; по-старому — as before
+? [infer] At what time does the store usually open?
 + At nine. // On Tuesday it opens «на час позже обычного — в десять», and from Wednesday «с девяти».
 ~ Earlier than ten. // True, and the notice lets us say exactly when.
 - At ten. // Ten is the late opening on Tuesday.
@@ -601,18 +607,18 @@ x At seven. // Seven is when the kiosk opens on Monday.
 x The kiosk delivers it. // The kiosk only sells bread and milk at the entrance.
 ^ Новые заказы в понедельник не принимаются
 ? [detail] What can be bought on Monday, and where?
-+ Bread and milk, at the kiosk by the entrance, until noon. // Third paragraph.
++ Bread and milk at the kiosk, until noon. // Third paragraph.
 ~ A few basic things at the kiosk. // True, but the goods and hours are stated.
 - Everything, at the kiosk. // Only bread and milk are named.
 x Nothing at all. // The kiosk is open in the morning.
 ^ Хлеб и молоко в понедельник можно купить в нашем киоске у входа: он работает с семи до двенадцати
-? [seq] From which day are the shop's hours fully back to normal?
-+ From Wednesday. // «Со среды магазин работает по-старому».
-~ In the middle of the week. // True, and the day is named.
-- From Tuesday. // Tuesday still has a late opening.
-x From Monday. // On Monday the shop is closed.
+? [vocab] What does «работает по-старому» mean here?
++ It keeps its usual hours again. // «С девяти до девяти, в воскресенье — до шести»: the hours from before.
+~ It is open again. // True, but «по-старому» says more: with the old hours.
+- It works in an old-fashioned way. // «По-старому» here means as before, not old-fashioned.
+x It has new opening hours. // The old ones come back.
 ^ Со среды магазин работает по-старому
-? [detail] How late is the shop open on a normal Sunday?
+? [detail] How late is the store open on a normal Sunday?
 + Until six. // «В воскресенье — до шести».
 ~ Not as late as on other days. // True, and the hour is given.
 - Until nine. // That is the closing time on other days.

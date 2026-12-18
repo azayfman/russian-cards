@@ -6,8 +6,8 @@
 R: Ты ездишь в школу на автобусе?
 r: [Ты ездишь|Вы ездите] [в школу на автобусе|на автобусе в школу]
 E: Do you take the bus to school?
-e: Do you [take|ride] the bus to school
-e: Do you [go|ride|get] to school [by bus|on the bus]
+e: Do you [take|ride] [the|a] bus to [school|the school]
+e: Do you [go|ride|get] to [school|the school] [by bus|on the bus|on a bus]
 D: 1
 W: 0 6
 
@@ -16,14 +16,15 @@ r: [Обычно я|Я обычно] езжу [в институт на метр
 E: I usually take the subway to the institute.
 e: [I usually|Usually I] [take|ride] the [subway|metro] to the institute
 e: [I usually|Usually I] [go|get|travel|commute] to the institute [by|on the] [subway|metro]
+e: [I usually|Usually I] [go|travel] [by|on the] [subway|metro] to the institute
 D: 1
 W: 6 11
 
 R: Ваш поезд уже на вокзале.
 r: [Ваш|Твой] поезд уже на вокзале
 E: Your train is already at the station.
-e: Your train is already [at|in] the [station|railroad station|train station|railway station]
-e: Your train is [at|in] the [station|railroad station|train station|railway station] already
+e: Your [train is|train's] already [at|in] the [station|railroad station|train station|railway station]
+e: Your [train is|train's] [at|in] the [station|railroad station|train station|railway station] already
 D: 1
 W: 28 3
 
@@ -38,28 +39,29 @@ D: 2
 W: 44 3
 
 R: Здесь ходят только автобусы и троллейбусы.
-r: [Здесь|Тут] ходят только автобусы и троллейбусы
+r: [Здесь|Тут] [ходят|ездят] только [автобусы и троллейбусы|троллейбусы и автобусы]
 E: Only buses and trolley buses run here.
-e: Only buses and [trolley buses|trolleybuses] [run|go] here
-e: Here only buses and [trolley buses|trolleybuses] run
-e: There are only buses and [trolley buses|trolleybuses] here
+e: Only [buses and [trolley buses|trolleybuses]|[trolley buses|trolleybuses] and buses] [run|go] here
+e: Here only [buses and [trolley buses|trolleybuses]|[trolley buses|trolleybuses] and buses] [run|go]
+e: There are only [buses and [trolley buses|trolleybuses]|[trolley buses|trolleybuses] and buses] here
 D: 2
 W: 0 45
 
 R: Мы можем ехать на метро или на такси.
-r: Мы можем ехать [на метро или на такси|на такси или на метро]
+r: Мы можем [ехать|поехать] [на метро или (на) такси|на такси или (на) метро|или на метро или на такси|или на такси или на метро]
 E: We can take the subway or a taxi.
 e: We can [take|ride] the [subway|metro] or [take|] a [taxi|cab]
 e: We can take a [taxi|cab] or the [subway|metro]
+e: We can [take either|either take] the [subway|metro] or a [taxi|cab]
 e: We can go [by|on the] [subway|metro] or [by taxi|by cab|in a taxi|in a cab]
 e: We can go by [subway|metro] or [taxi|cab]
 D: 2
 W: 14 11 42 6
 
 R: Почему ты не хочешь ехать на трамвае?
-r: Почему [ты не хочешь|вы не хотите] ехать на трамвае
+r: Почему [ты не хочешь|вы не хотите] [ехать|поехать] на трамвае
 E: Why don't you want to take the streetcar?
-e: Why [don't you|do you not] want to [take|ride|ride on] the [streetcar|tram|trolley]
+e: Why [don't you|do you not] want to [take|ride|ride on|go on] [the|a] [streetcar|tram|trolley]
 e: Why [don't you|do you not] want to go by [streetcar|tram|trolley]
 D: 2
 W: 50 44 6
@@ -67,24 +69,24 @@ W: 50 44 6
 R: Вера едет в аэропорт на такси, а мы на метро.
 r: Вера едет [в аэропорт на такси|на такси в аэропорт] а мы [едем|] на метро
 E: Vera is taking a taxi to the airport, and we are taking the subway.
-e: [Vera is [taking|riding in] a [taxi|cab] to the airport|Vera is going to the airport [by|in a] [taxi|cab]] [and|but|while] we are [taking|riding] the [subway|metro]
-e: [Vera is [taking|riding in] a [taxi|cab] to the airport|Vera is going to the airport [by|in a] [taxi|cab]] [and|but|while] we are going [by|on the] [subway|metro]
+e: [[Vera is|Vera's] [taking|riding in] a [taxi|cab] to the airport|[Vera is|Vera's] going to the airport [by|in a] [taxi|cab]] [and|but|while] we are [taking|riding] the [subway|metro]
+e: [[Vera is|Vera's] [taking|riding in] a [taxi|cab] to the airport|[Vera is|Vera's] going to the airport [by|in a] [taxi|cab]] [and|but|while] we are going [by|on the] [subway|metro]
 D: 3
 W: 6 1 42 11
 
 # v.directions | Asking the way | Where things are, how to get there, left and right
 
 R: Извините, где здесь находится почта?
-r: [Извините|Извини] где [здесь|тут] [находится|] почта
+r: [Извините|Извини|Простите|Прости] где [здесь|тут] [находится|] почта
 E: Excuse me, where is the post office around here?
-e: Excuse me where is the post office (located) [around here|here|near here|nearby]
+e: Excuse me where is [the|a] post office (located) [around here|here|near here|nearby]
 D: 1
 W: 7 4
 
 R: Наша школа находится на углу.
 r: Наша школа [находится|] на углу
 E: Our school is on the corner.
-e: Our school is (located) on the corner
+e: Our school is (located) [on|at] the corner
 D: 1
 W: 48 46 4
 
@@ -92,39 +94,40 @@ R: Идите прямо, а потом направо.
 r: [Идите|Иди] прямо [а|и|] потом направо
 r: [Идите прямо [а|и|] потом идите|Иди прямо [а|и|] потом иди] направо
 E: Go straight, and then turn right.
-e: Go straight (ahead) [and|] then [turn|go|] right
-e: Go straight (ahead) [and|] then [take|make] a right
+e: [Go|Walk] straight (ahead) [and|] then [turn|go|] [right|to the right]
+e: [Go|Walk] straight (ahead) [and|] then [take|make] a right
 D: 1
 W: 16
 
 R: Посмотрите налево: это наша церковь.
 r: [Посмотрите|Посмотри|Смотрите|Смотри] налево [это|вот] наша церковь
 E: Look to the left: that's our church.
-e: Look [to the left|left] [that is|this is|there is|it is] our church
+e: Look [to the left|left|to your left] [that is|this is|there is|it is] our church
 D: 2
 W: 33 15 51
 
 R: Скажите, пожалуйста, как попасть на рынок?
-r: [Скажите|Скажи] пожалуйста как [мне|] попасть на рынок
-r: Пожалуйста [скажите|скажи] как [мне|] попасть на рынок
-r: [Вы не скажете|Ты не скажешь] пожалуйста как [мне|] попасть на рынок
+r: [Скажите|Скажи] (мне) пожалуйста как [мне|нам|] попасть на рынок
+r: Пожалуйста [скажите|скажи] (мне) как [мне|нам|] попасть на рынок
+r: [Вы не скажете|Ты не скажешь] (пожалуйста) как [мне|нам|] попасть на рынок
+r: [Вы можете|Вы не можете|Ты можешь|Ты не можешь] (мне) сказать как [мне|нам|] попасть на рынок
 E: Could you please tell me how to get to the market?
-e: [Could|Can|Would] you [please|] tell me how to get to the [market|marketplace]
-e: [Could|Can|Would] you tell me how to get to the [market|marketplace] please
-e: [Please tell me|Tell me please] how to get to the [market|marketplace]
+e: [Could|Can|Would] you [please|] tell me how [to|I can|we can] get to the [market|marketplace]
+e: [Could|Can|Would] you tell me how [to|I can|we can] get to the [market|marketplace] please
+e: [Please tell me|Tell me please] how [to|I can|we can] get to the [market|marketplace]
 D: 2
 W: 8 40
 
 R: В нашем квартале есть аптека и кинотеатр.
 r: [В нашем квартале|У нас в квартале] есть [аптека и кинотеатр|кинотеатр и аптека]
 E: There is a pharmacy and a movie theater on our block.
-e: {[on|in] our block ; there is a [pharmacy|drugstore] and a [movie theater|cinema]}
-e: Our block has a [pharmacy|drugstore] and a [movie theater|cinema]
+e: {[on|in] our block ; there [is|are] [a [pharmacy|drugstore] and a [movie theater|cinema]|a [movie theater|cinema] and a [pharmacy|drugstore]]}
+e: Our block has [a [pharmacy|drugstore] and a [movie theater|cinema]|a [movie theater|cinema] and a [pharmacy|drugstore]]
 D: 2
 W: 9
 
 R: Ты не знаешь, как попасть в торговый центр?
-r: [Ты не знаешь|Ты знаешь|Вы не знаете|Вы знаете] как попасть в торговый центр
+r: [Ты не знаешь|Ты знаешь|Вы не знаете|Вы знаете] как [мне|нам|] попасть в торговый центр
 E: Do you know how to get to the mall?
 e: Do you [know|happen to know] how to get to the [mall|shopping center|shopping mall]
 e: Do you know how [I|we] can get to the [mall|shopping center|shopping mall]
@@ -132,7 +135,8 @@ D: 2
 W: 8 43
 
 R: Извините, вы не знаете, где находятся казармы?
-r: [Извините вы не знаете|Извините вы знаете|Извини ты не знаешь|Извини ты знаешь] где [находятся|] казармы
+r: [Извините|Простите] [вы не знаете|вы знаете] где [находятся|] казармы
+r: [Извини|Прости] [ты не знаешь|ты знаешь] где [находятся|] казармы
 E: Excuse me, do you know where the barracks are?
 e: Excuse me do you [know|happen to know] where the barracks are (located)
 D: 2
@@ -142,28 +146,29 @@ W: 7 5
 
 R: Мы живём в новом районе.
 E: We live in a new neighborhood.
-e: We live in a new [neighborhood|district|area]
+e: We [live|are living] in [a|the] new [neighborhood|district|area]
 D: 1
 W: 38
 
 R: Дети любят гулять в лесу.
-r: [Дети любят|Детям нравится] гулять в лесу
+r: [Дети любят|Детям нравится] гулять [в лесу|по лесу]
 E: The children love walking in the forest.
 e: [The|] [children|kids] [love|like] [walking|to walk|taking walks|to take walks|going for walks|to go for walks] in the [forest|woods]
 D: 1
 W: 10
 
 R: Посмотри, какой красивый мост!
-r: [Посмотри|Посмотрите|Смотри|Смотрите] какой красивый мост
+r: [Посмотри|Посмотрите|Смотри|Смотрите] [какой красивый мост|какой мост красивый]
 E: Look, what a beautiful bridge!
 e: Look what a [beautiful|pretty|lovely] bridge
 e: Look at [that|this|the] [beautiful|pretty|lovely] bridge
+e: Look how [beautiful|pretty|lovely] [the|this|that] bridge is
 D: 1
 W: 33 13
 
 R: Вечером мы гуляли на берегу.
-r: {вечером ; мы гуляли на берегу}
-r: Мы вечером гуляли на берегу
+r: {вечером ; мы гуляли [на берегу|по берегу]}
+r: Мы вечером гуляли [на берегу|по берегу]
 E: In the evening we took a walk on the shore.
 e: {in the evening ; we [walked|took a walk|went for a walk|were walking|went walking] [on|along] the [shore|bank]}
 D: 1
@@ -172,11 +177,12 @@ W: 2
 R: Мой отец раньше работал в порту.
 r: [Мой отец|Мой папа|Отец|Папа] раньше работал в порту
 r: Раньше [мой отец|мой папа|отец|папа] работал в порту
+r: [Мой отец|Мой папа|Отец|Папа] работал раньше в порту
 E: My father used to work at the port.
-e: My [father|dad] used to work [at|in] the port
-e: [Previously|Formerly] my [father|dad] worked [at|in] the port
-e: My [father|dad] worked [at|in] the port [previously|before]
-e: My [father|dad] [previously|formerly|once] worked [at|in] the port
+e: My [father|dad] used to work [at|in] [the|a] port
+e: [Previously|Formerly] my [father|dad] worked [at|in] [the|a] port
+e: My [father|dad] worked [at|in] [the|a] port [previously|before]
+e: My [father|dad] [previously|formerly|once] worked [at|in] [the|a] port
 D: 2
 W: 32
 
@@ -188,17 +194,17 @@ D: 2
 W: 1 3
 
 R: Торговый центр большой, а парковка маленькая.
-r: Торговый центр большой [а|но] парковка маленькая
+r: Торговый центр большой [а|но] парковка [маленькая|небольшая]
 E: The mall is big, but the parking lot is small.
-e: The [mall|shopping center|shopping mall] is [big|large] [but|and|while] the [parking lot|parking area] is small
+e: The [mall|shopping center|shopping mall] is [big|large] [but|and|while] [the|its] [parking lot|parking area] is small
 D: 2
 W: 43 27
 
 R: Здесь река узкая, и мост короткий.
-r: [Здесь|Тут] река узкая [и|а] мост короткий
-r: Река [здесь|тут] узкая [и|а] мост короткий
+r: [Здесь|Тут] река узкая и мост короткий
+r: Река [здесь|тут] узкая и мост короткий
 E: The river is narrow here, and the bridge is short.
-e: [The river is narrow here|Here the river is narrow] and the bridge is short
+e: [The river is narrow here|Here the river is narrow|The river here is narrow] and the bridge is short
 D: 2
 W: 39 13
 
@@ -208,7 +214,8 @@ r: Вера в воскресенье [ходила|ездила] в церко�
 r: {в воскресенье ; Вера была в церкви}
 r: Вера в воскресенье была в церкви
 E: On Sunday Vera went to church.
-e: {on Sunday ; Vera went to [the|] church}
+e: {[on|last] Sunday ; Vera went to [the|] church}
+e: {[on|last] Sunday ; Vera was [at|in] [the|] church}
 D: 2
 W: 51
 
@@ -222,23 +229,25 @@ W: 41
 
 R: Мама ездит на рынок на троллейбусе, а папа на машине.
 r: [Мама|Мать] ездит [на рынок на троллейбусе|на троллейбусе на рынок] а [папа|отец] [ездит|] на машине
+r: На рынок [мама|мать] ездит на троллейбусе а [папа|отец] [ездит|] на машине
 E: Mom takes the trolley bus to the market, and Dad goes by car.
 e: [Mom|Mother|My mom|My mother] [takes|rides] the [trolley bus|trolleybus] to the [market|marketplace] [and|but|while] [Dad|Father|my dad|my father] [goes by car|drives|takes the car]
 e: [Mom|Mother|My mom|My mother] goes to the [market|marketplace] [by|on the] [trolley bus|trolleybus] [and|but|while] [Dad|Father|my dad|my father] [goes by car|drives|takes the car]
+e: [Mom|Mother|My mom|My mother] goes to the [market|marketplace] [by|on the] [trolley bus|trolleybus] [and|but] [Dad|Father|my dad|my father] by car
 D: 2
 W: 40 45 6
 
 # v.home | At home | On the floor, in the corner, in the wardrobe
 
 R: Почему твоё пальто на полу?
-r: Почему [твоё|ваше] пальто на полу
+r: Почему [твоё|ваше] пальто (лежит) на полу
 E: Why is your coat on the floor?
-e: Why is your [coat|overcoat] on the floor
+e: Why is your [coat|overcoat] (lying) on the floor
 D: 1
 W: 31
 
 R: В углу большой старый шкаф.
-r: В углу [стоит|] большой старый шкаф
+r: В углу [стоит|есть|] большой старый шкаф
 E: There is a big old wardrobe in the corner.
 e: {in the corner ; there is a [big|large] old [wardrobe|cabinet]}
 e: In the corner [stands|is] a [big|large] old [wardrobe|cabinet]
@@ -246,18 +255,19 @@ D: 1
 W: 47 46 52
 
 R: Может быть, твои ключи в шкафу?
-r: Может быть [твои|ваши] ключи в шкафу
-r: [Твои|Ваши] ключи может быть в шкафу
+r: Может быть [твои|ваши] ключи (лежат) в шкафу
+r: [Твои|Ваши] ключи может быть (лежат) в шкафу
 E: Maybe your keys are in the wardrobe?
 e: [Maybe|Perhaps] your keys are in the [wardrobe|closet|cabinet]
 e: Could your keys be in the [wardrobe|closet|cabinet]
+e: Your keys [may|might] be in the [wardrobe|closet|cabinet]
 D: 1
 W: 12 52
 
 R: Старые газеты на полу, в углу.
-r: Старые газеты [на полу в углу|в углу на полу]
+r: Старые газеты (лежат) [на полу в углу|в углу на полу]
 E: The old newspapers are on the floor in the corner.
-e: [The|] old newspapers are [on the floor in the corner|in the corner on the floor]
+e: [The|] old [newspapers|papers] are (lying) [on the floor in the corner|in the corner on the floor]
 D: 2
 W: 31 47 46
 
@@ -280,12 +290,12 @@ W: 29 50 52
 R: Мой брат — продавец, а его жена — продавщица.
 r: [Мой|] брат продавец [а|и] его жена продавщица
 E: My brother is a salesman, and his wife is a saleswoman.
-e: My brother is a [salesman|salesperson|sales clerk|salesclerk] and his wife is a [saleswoman|salesperson|sales clerk|salesclerk]
+e: My brother is a [salesman|salesperson|sales clerk|salesclerk] [and|while] his wife is a [saleswoman|salesperson|sales clerk|salesclerk]
 D: 2
 W: 34 35
 
 R: Продавщица не понимает, что хочет покупательница.
-r: Продавщица не понимает что [хочет покупательница|покупательница хочет|хочет покупатель|покупатель хочет]
+r: Продавщица не понимает [что|чего] [хочет покупательница|покупательница хочет|хочет покупатель|покупатель хочет]
 E: The saleswoman doesn't understand what the customer wants.
 e: The [saleswoman|salesperson|sales clerk|salesclerk|clerk] [does not understand|cannot understand] what the [customer|shopper] wants
 D: 3
@@ -295,49 +305,53 @@ W: 35 30 50
 
 R: Здесь нигде нельзя курить.
 r: [Здесь|Тут] нигде нельзя курить
+r: [Здесь|Тут] нельзя [нигде курить|курить нигде]
 r: Нигде [здесь|тут] нельзя курить
 r: Курить [здесь|тут] нигде нельзя
 E: You can't smoke anywhere here.
-e: [You|One] [cannot|may not|must not] smoke anywhere here
-e: [You are|One is] not allowed to smoke anywhere here
-e: Smoking is not allowed anywhere here
-e: There is no smoking anywhere here
+e: [You|One] [cannot|may not|must not] smoke anywhere (around) here
+e: [You are|One is] not allowed to smoke anywhere (around) here
+e: Smoking is not allowed anywhere (around) here
+e: There is no smoking anywhere (around) here
 D: 1
 W: 20
 
 R: Антон никогда не ходит пешком.
-r: Антон [никогда не ходит пешком|пешком никогда не ходит|никогда никуда не ходит пешком]
+r: Антон [никогда не ходит пешком|пешком никогда не ходит]
+r: Антон [никогда никуда|никуда никогда] [не ходит пешком|пешком не ходит]
 E: Anton never goes anywhere on foot.
 e: Anton never [walks|goes on foot|walks anywhere|goes anywhere on foot]
+e: Anton does not ever [walk|go on foot|walk anywhere|go anywhere on foot]
 D: 1
 W: 21 49
 
 R: Сегодня покупатели ничего не покупают.
-r: {сегодня ; покупатели [ничего не покупают|не покупают ничего]}
-r: Покупатели сегодня [ничего не покупают|не покупают ничего]
+r: {сегодня ; [покупатели|покупательницы] [ничего не покупают|не покупают ничего]}
+r: [Покупатели|Покупательницы] сегодня [ничего не покупают|не покупают ничего]
 E: Today the shoppers aren't buying anything.
 e: {today ; [the|] [shoppers|customers] [are not buying anything|are buying nothing]}
 D: 2
 W: 25 29
 
 R: В субботу Олег никуда не хочет ехать.
-r: {в субботу ; Олег [никуда не хочет|не хочет никуда] [ехать|идти]}
-r: Олег в субботу [никуда не хочет|не хочет никуда] [ехать|идти]
+r: {в субботу ; Олег [никуда не хочет [ехать|идти]|не хочет никуда [ехать|идти]|не хочет [ехать|идти] никуда]}
+r: Олег в субботу [никуда не хочет [ехать|идти]|не хочет никуда [ехать|идти]|не хочет [ехать|идти] никуда]
 E: Oleg doesn't want to go anywhere on Saturday.
 e: {on Saturday ; Oleg does not want to go anywhere}
 D: 2
 W: 24 50 6
 
 R: Мой новый сосед ещё никого здесь не знает.
-r: [Мой новый сосед|Моя новая соседка] [ещё никого здесь не знает|здесь ещё никого не знает|ещё никого не знает здесь|ещё не знает здесь никого]
+r: [Мой новый сосед|Моя новая соседка] [ещё никого здесь не знает|здесь ещё никого не знает|ещё никого не знает здесь|ещё не знает здесь никого|никого здесь ещё не знает|ещё здесь никого не знает]
 E: My new neighbor doesn't know anyone here yet.
 e: My new neighbor [does not know anyone|does not know anybody|knows no one|knows nobody] here yet
 e: My new neighbor still [does not know anyone|does not know anybody|knows no one|knows nobody] here
+e: My new neighbor does not yet know [anyone|anybody] here
 D: 2
 W: 23
 
 R: Почему никто не ездит на этом трамвае?
-r: Почему [никто не ездит на этом трамвае|на этом трамвае никто не ездит]
+r: Почему [никто не ездит на этом трамвае|на этом трамвае никто не ездит|никто на этом трамвае не ездит]
 E: Why doesn't anyone ride this streetcar?
 e: Why [does not anyone|does not anybody] [ride|take|ride on] this [streetcar|tram|trolley]
 e: Why does [nobody|no one] [ride|take|ride on] this [streetcar|tram|trolley]
@@ -348,16 +362,17 @@ W: 22 44 6
 
 R: Нина, я так рада тебя видеть!
 r: Нина я [так|очень] [рада|рад] [тебя видеть|вас видеть|видеть тебя|видеть вас]
+r: Нина как я [рада|рад] [тебя видеть|вас видеть|видеть тебя|видеть вас]
 E: Nina, I'm so glad to see you!
-e: Nina I am [so|really|very] [glad|happy] to see you
+e: Nina I am [so|really|very] [glad|happy|pleased] to see you
 e: Nina it is so [good|nice] to see you
 D: 1
 W: 53 36
 
 R: Не может быть! Ты продаёшь машину?
-r: Не может быть [ты продаёшь (свою) машину|вы продаёте (свою) машину]
+r: Не может быть [ты продаёшь (свою) машину|вы продаёте (свою) машину|ты (свою) машину продаёшь|вы (свою) машину продаёте]
 E: That can't be! You're selling your car?
-e: [That cannot be|It cannot be|No way|You do not say|Impossible] [you are selling|are you selling] [your|the] car
+e: [That cannot be|It cannot be|No way|You do not say|Impossible|That is impossible] [you are selling|are you selling] [your|the|a] car
 D: 1
 W: 18
 
@@ -365,17 +380,17 @@ R: Может быть, Ирина уже в аэропорту.
 r: Может быть Ирина уже в аэропорту
 r: Ирина может быть уже в аэропорту
 E: Maybe Irina is already at the airport.
-e: [Maybe|Perhaps] Irina is already at the airport
-e: [Maybe|Perhaps] Irina is at the airport already
-e: Irina [may|might] already be at the airport
-e: Irina is [maybe|perhaps] already at the airport
+e: [Maybe|Perhaps] [Irina is|Irina's] already [at|in] the airport
+e: [Maybe|Perhaps] [Irina is|Irina's] [at|in] the airport already
+e: Irina [may|might] [already be [at|in] the airport|be [at|in] the airport already]
+e: [Irina is|Irina's] [maybe|perhaps] already [at|in] the airport
 D: 1
 W: 12 1
 
 R: Родители рады, что я живу недалеко.
-r: [Мои родители|Родители] рады что я живу [недалеко|близко|рядом]
+r: [Мои родители|Родители] рады что я [живу [недалеко|близко|рядом]|[недалеко|близко|рядом] живу]
 E: My parents are glad that I live nearby.
-e: My parents are [glad|happy] (that) I live [nearby|close by|close|not far away]
+e: My parents are [glad|happy|pleased] (that) I live [nearby|close by|close|not far away|not far]
 D: 2
 W: 36
 
@@ -389,6 +404,7 @@ W: 19 49
 
 R: Разве этот автобус не идёт в аэропорт?
 r: [Разве|Неужели|] этот автобус не [идёт|едет|ходит] в аэропорт
+r: [Разве|Неужели|] этот автобус в аэропорт не [идёт|едет|ходит]
 E: Doesn't this bus go to the airport?
 e: [Does not this bus|Does this bus not] go to the airport
 e: [Is not this bus|Is this bus not] going to the airport
@@ -400,43 +416,44 @@ R: Не думаю, что Антон сейчас на рынке.
 r: [Не думаю|Я не думаю] что [Антон сейчас|сейчас Антон] на рынке
 r: [Не думаю|Я не думаю] что Антон на рынке сейчас
 E: I don't think Anton is at the market now.
-e: I do not think (that) Anton is at the [market|marketplace] [now|right now]
-e: I do not think (that) Anton is now at the [market|marketplace]
+e: I do not think (that) [Anton is|Anton's] at the [market|marketplace] [now|right now]
+e: I do not think (that) [Anton is|Anton's] now at the [market|marketplace]
 D: 3
 W: 17 40
 
 # mix | Mixed review | This lesson's words with the grammar of earlier lessons
 
 R: Моя тётя живёт в маленьком городе на реке.
-r: [Моя|] тётя живёт в маленьком городе на реке
+r: [Моя|] тётя живёт в [маленьком|небольшом] городе на реке
 E: My aunt lives in a small town on a river.
-e: My aunt lives in a [small|little] [town|city] on [a|the] river
+e: My aunt lives in a [small|little] [town|city] [on|by] [a|the] river
 D: 2
 W: 39
 
 R: Вчера мы ездили в торговый центр и купили новый диван.
 r: {вчера ; мы [ездили|ходили] в торговый центр и купили новый диван}
 r: Мы вчера [ездили|ходили] в торговый центр и купили новый диван
+r: Мы [ездили|ходили] вчера в торговый центр и купили новый диван
 r: {вчера ; мы были в торговом центре и купили новый диван}
 E: Yesterday we went to the mall and bought a new sofa.
-e: {yesterday ; we went to the [mall|shopping center|shopping mall] and bought a new [sofa|couch]}
-e: We went to the [mall|shopping center|shopping mall] yesterday and bought a new [sofa|couch]
+e: {yesterday ; we [went|drove] to the [mall|shopping center|shopping mall] and bought a new [sofa|couch]}
+e: We [went|drove] to the [mall|shopping center|shopping mall] yesterday and bought a new [sofa|couch]
 D: 2
 W: 6 43
 
 R: Мы не можем ехать на поезде, потому что вокзал далеко.
 r: Мы не можем [ехать|поехать] на поезде потому что вокзал далеко
 E: We can't go by train because the station is far away.
-e: We [cannot|are not able to] [go|travel] by train because the [station|railroad station|train station|railway station] is far (away)
-e: We [cannot|are not able to] take the train because the [station|railroad station|train station|railway station] is far (away)
+e: We [cannot|are not able to] [go|travel] [by train|on the train] because the [station|railroad station|train station|railway station] is far (away)
+e: We [cannot|are not able to] [take|ride] the train because the [station|railroad station|train station|railway station] is far (away)
 D: 3
 W: 14 28 3 6
 
 R: Остановка недалеко, поэтому я всегда езжу в город на автобусе.
-r: Остановка [недалеко|близко|рядом] поэтому я всегда езжу [в город на автобусе|на автобусе в город]
+r: Остановка [недалеко|близко|рядом] [поэтому|и поэтому] я всегда езжу [в город на автобусе|на автобусе в город]
 E: The stop is close by, so I always take the bus into town.
-e: The [stop|bus stop] is [close by|close|near|nearby|not far away|not far] so I always [take|ride] the bus [into town|to town|into the city|to the city]
-e: The [stop|bus stop] is [close by|close|near|nearby|not far away|not far] so I always go [into town|to town|into the city|to the city] [by bus|on the bus]
+e: The [stop|bus stop] is [close by|close|near|nearby|not far away|not far] [so|and so|that is why] I always [take|ride] the bus [into town|to town|into the city|to the city]
+e: The [stop|bus stop] is [close by|close|near|nearby|not far away|not far] [so|and so|that is why] I always go [into town|to town|into the city|to the city] [by bus|on the bus]
 D: 3
 W: 26 0 6
 
@@ -450,18 +467,18 @@ D: 3
 W: 49 44 6
 
 R: Наша новая продавщица — американка, и все говорят о ней.
-r: Наша новая продавщица американка и все [говорят о ней|о ней говорят]
+r: Наша новая продавщица американка и [все говорят о ней|все о ней говорят|о ней все говорят]
 E: Our new saleswoman is American, and everyone is talking about her.
 e: Our new [saleswoman|salesclerk|sales clerk|salesperson] is [American|an American|an American woman] and [everyone|everybody] [is talking|talks] about her
 D: 3
 W: 35
 
 R: Когда я ехала на работу, я видела Бориса на мосту.
-r: Когда [я ехала на работу я [видела|увидела]|я ехал на работу я [видел|увидел]] [Бориса на мосту|на мосту Бориса]
+r: Когда [я ехала на работу (я) [видела|увидела]|я ехал на работу (я) [видел|увидел]] [Бориса на мосту|на мосту Бориса]
 r: [Я [видела|увидела] Бориса на мосту когда (я) ехала|Я [видел|увидел] Бориса на мосту когда (я) ехал] на работу
 E: When I was driving to work, I saw Boris on the bridge.
-e: When I was [driving|going|riding|on my way] to work I saw Boris on the bridge
-e: I saw Boris on the bridge when I was [driving|going|riding|on my way] to work
+e: [When|While|As] I was [driving|going|riding|on my way] to work I saw Boris on the bridge
+e: I saw Boris on the bridge [when|while|as] I was [driving|going|riding|on my way] to work
 e: [On my way to work I saw Boris on the bridge|I saw Boris on the bridge on my way to work]
 D: 3
 W: 6 13

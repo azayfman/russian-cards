@@ -69,3 +69,21 @@ x Out in the yard.
 - The old black one.
 x Neither of them.
 ! «Белая — моя», and the white car is the new one. «Чёрная — не моя».
+
+[detail] — Где девочка? — Она в магазине. — А мальчик? — Мальчик на улице, во дворе.
+= "Where is the girl?" "She is in the store." "And the boy?" "The boy is outside, in the yard."
+? Where is the boy?
++ Outside, in the yard.
+~ Not in the store.
+- In the store.
+x At school.
+! «Мальчик на улице, во дворе». The store is where the girl is.
+
+[ref] Это наш новый дом, а это старый. Новый дом большой и красивый, а старый — маленький.
+= This is our new house, and this is the old one. The new house is big and beautiful, and the old one is small.
+? Which house is small?
++ The old one.
+~ Not the new one.
+- The new one.
+x Both of them.
+! «А старый — маленький». «Большой и красивый» describe the new house.

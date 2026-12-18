@@ -1,6 +1,6 @@
 # inf.proc | After начинать, заканчивать, любить: imperfective | After verbs of beginning, finishing and liking, and after {учиться}, the infinitive is always imperfective: {начал готовить}, {закончила обедать}, {люблю покупать}.
-Он начал {готовить|готовить / приготовить} ужин в шесть часов. = He began cooking supper at six o'clock.
-Мы закончили {обедать|обедать / пообедать} и пошли на урок. = We finished eating dinner and went to class.
+Он начал {готовить|готовить / приготовить} ужин в шесть часов. = He began cooking dinner at six o'clock.
+Мы закончили {обедать|обедать / пообедать} и пошли на урок. = We finished eating lunch and went to class.
 Я люблю {покупать|покупать / купить} продукты на рынке. = I like buying groceries at the market.
 Она учится {готовить|готовить / приготовить} блины. = She is learning to make pancakes.
 Курсанты начали {переводить|переводить / перевести} статью. = The cadets began translating the article.
@@ -15,7 +15,7 @@
 Мой брат любит {заказывать|заказывать / заказать} острые блюда. = My brother likes ordering spicy dishes.
 Я учусь {делать|делать / сделать} настоящий русский чай. = I am learning to make real Russian tea.
 В девять часов магазин начинает {продавать|продавать / продать} свежий хлеб. = At nine o'clock the store starts selling fresh bread.
-Мы закончили {ужинать|ужинать / поужинать} очень поздно. = We finished supper very late.
+Мы закончили {ужинать|ужинать / поужинать} очень поздно. = We finished dinner very late.
 Сестра не любит {готовить|готовить / приготовить}. = My sister does not like cooking.
 Он начал {учить|учить / выучить} русский язык в прошлом году. = He began learning Russian last year.
 Мама закончила {покупать|покупать / купить} продукты и пошла домой. = Mom finished buying the groceries and went home.
@@ -27,15 +27,15 @@
 # inf.once | One result you want: perfective | When you want, need or are able to get one thing done, once, the infinitive is perfective: {хочу купить хлеб}, {надо заплатить}. For something regular or repeated, imperfective: {хочу каждый день покупать}.
 Я хочу {купить|покупать / купить} хлеб и молоко. = I want to buy bread and milk.
 Мне надо {заплатить|платить / заплатить} за обед и вернуться на работу. = I need to pay for lunch and go back to work.
-Сегодня на ужин я хочу {заказать|заказывать / заказать} пиццу. = Today I want to order a pizza for supper.
+Сегодня на ужин я хочу {заказать|заказывать / заказать} пиццу. = Today I want to order a pizza for dinner.
 Можно {сказать|говорить / сказать} одно слово? = May I say one word?
 Ты можешь {перевести|переводить / перевести} это предложение? = Can you translate this sentence?
 Я хочу {рассказать|рассказывать / рассказать} вам одну историю. = I want to tell you a story.
 Нам надо {купить|покупать / купить} подарок маме. = We need to buy a present for Mom.
-Мне нужно {приготовить|готовить / приготовить} ужин до семи часов. = I need to have supper ready by seven o'clock.
+Мне нужно {приготовить|готовить / приготовить} ужин до семи часов. = I need to have dinner ready by seven o'clock.
 Он хочет {сделать|делать / сделать} заказ. = He wants to place an order.
 Я хочу каждый день {покупать|покупать / купить} свежий хлеб. = I want to buy fresh bread every day.
-Вам надо всегда {платить|платить / заплатить} в кассе. = You must always pay at the cash desk.
+Вам надо всегда {платить|платить / заплатить} в кассе. = You must always pay at the cash register.
 Она хочет часто {готовить|готовить / приготовить} рыбу. = She wants to cook fish often.
 Сегодня я должен {написать|писать / написать} письмо брату и отправить его. = Today I have to write a letter to my brother and send it.
 Тебе надо {прочитать|читать / прочитать} этот рассказ до завтра. = You need to read this story by tomorrow.
@@ -46,8 +46,8 @@
 Она хочет каждое утро {пить|пить / выпить} свежий сок. = She wants to drink fresh juice every morning.
 Мы хотим {выпить|пить / выпить} чашку чая и пойти домой. = We want to drink a cup of tea and go home.
 Он хочет {съесть|есть / съесть} целый торт! = He wants to eat a whole cake!
-Нам нужно {убрать|убирать / убрать} кухню до обеда. = We need to tidy the kitchen before dinner.
-Мне надо {спросить|спрашивать / спросить} официанта, где касса. = I need to ask the waiter where the cash desk is.
+Нам нужно {убрать|убирать / убрать} кухню до обеда. = We need to tidy the kitchen before lunch.
+Мне надо {спросить|спрашивать / спросить} официанта, где касса. = I need to ask the waiter where the cash register is.
 Ты должен {ответить|отвечать / ответить} на это письмо сегодня. = You must answer this letter today.
 Я хочу {взять|брать / взять} ещё один кусок пирога. = I want to take one more piece of pie.
 В этом году я хочу много {читать|читать / прочитать} по-русски. = This year I want to read a lot in Russian.
@@ -56,15 +56,15 @@
 Я хочу {показать|показывать / показать} вам наш город. = I want to show you our town.
 
 # imp.do | Please do it: perfective command | A request to do one thing, once, is perfective: {скажите}, {купи}, {заплати}, {переведи}, {расскажи}.
-{Скажите|говорить / сказать}, пожалуйста, где касса? = Tell me, please, where is the cash desk?
+{Скажите|говорить / сказать}, пожалуйста, где касса? = Tell me, please, where is the cash register?
 {Купи|покупать / купить} молоко и хлеб, пожалуйста. = Buy milk and bread, please.
-{Заплати|платить / заплатить} за обед, а я заплачу за кино. = You pay for dinner, and I will pay for the cinema.
+{Заплати|платить / заплатить} за обед, а я заплачу за кино. = You pay for lunch, and I will pay for the movies.
 {Переведи|переводить / перевести} это слово, пожалуйста. = Translate this word, please.
 {Расскажи~Рассказывай|рассказывать / рассказать} о своей семье. = Tell us about your family.
-{Закажи|заказывать / заказать} пиццу на ужин. = Order a pizza for supper.
+{Закажи|заказывать / заказать} пиццу на ужин. = Order a pizza for dinner.
 {Покажите|показывать / показать}, пожалуйста, этот торт. = Show me this cake, please.
 {Сделай|делать / сделать} чай, пожалуйста. = Make some tea, please.
-{Приготовь|готовить / приготовить|Приготовить, Приготовишь, Приготовил} ужин сегодня ты. = You make supper today.
+{Приготовь|готовить / приготовить|Приготовить, Приготовишь, Приготовил} ужин сегодня ты. = You make dinner today.
 {Напиши|писать / написать} список продуктов. = Write a shopping list.
 {Прочитайте|читать / прочитать|Прочитать, Прочитаете, Прочитали} это предложение ещё раз. = Read this sentence once more.
 {Позвони~Звони|звонить / позвонить} мне вечером. = Call me this evening.
@@ -120,7 +120,7 @@
 Бабушка, {расскажи|рассказать} о своей деревне. = Grandma, tell us about your village.
 Товарищ капитан, {покажите|показать} это место на карте. = Comrade Captain, show this place on the map.
 Лена, {покажи|показать} новую кухню. = Lena, show us the new kitchen.
-Будьте добры, {заплатите|заплатить} в кассе. = Be so kind as to pay at the cash desk.
+Будьте добры, {заплатите|заплатить} в кассе. = Be so kind as to pay at the cash register.
 Дима, {заплати|заплатить} за меня: у меня нет денег. = Dima, pay for me: I have no money.
 Ребята, {сделайте|сделать} перерыв. = Guys, take a break.
 Нина, {сделай|сделать} бутерброды на завтрак. = Nina, make sandwiches for breakfast.
@@ -130,7 +130,7 @@
 # part | Some of it, a glass of it | After a container, a measure or a share, the substance is genitive: {стакан молока}, {бутылка воды}, {кусок сыра}, {пачка масла}, {половина торта}.
 Дайте, пожалуйста, бутылку {воды|вода}. = A bottle of water, please.
 Я хочу стакан {молока|молоко}. = I want a glass of milk.
-Она купила пачку {чая|чай}. = She bought a pack of tea.
+Она купила пачку {чая~чаю|чай}. = She bought a pack of tea.
 Возьми кусок {сыра|сыр} и хлеб. = Take a piece of cheese and bread.
 На столе стоит чашка {чая|чай}. = There is a cup of tea on the table.
 Мы купили бутылку {масла|масло}. = We bought a bottle of oil.
@@ -139,7 +139,7 @@
 Официант, стакан {сока|сок}, пожалуйста! = Waiter, a glass of juice, please!
 Она выпила чашку {молока|молоко}. = She drank a cup of milk.
 В списке есть бутылка {вина|вино}. = There is a bottle of wine on the list.
-На обед я взял кусок {рыбы|рыба}. = For dinner I took a piece of fish.
+На обед я взял кусок {рыбы|рыба}. = For lunch I took a piece of fish.
 Хочешь кусок {пирога|пирог}? = Would you like a piece of pie?
 Он заказал стакан {пива|пиво}. = He ordered a glass of beer.
 Мама купила пачку {сахара|сахар}. = Mom bought a pack of sugar.
@@ -158,7 +158,7 @@
 Он купил килограмм {моркови|морковь}. = He bought a kilogram of carrots.
 
 # za.acc | Платить за + accusative | You pay {за} something, in the accusative: {заплатить за обед}, {за куртку}, {за воду}.
-Я заплатил за {обед|обед}. = I paid for dinner.
+Я заплатил за {обед|обед}. = I paid for lunch.
 Сколько ты заплатила за {куртку|куртка}? = How much did you pay for the jacket?
 Кто платит за {пиццу|пицца}? = Who is paying for the pizza?
 Он заплатил за {рыбу|рыба} триста рублей. = He paid three hundred rubles for the fish.
@@ -176,7 +176,7 @@
 Мы заплатили за {икру|икра} слишком много. = We paid too much for the caviar.
 Сколько с нас за {закуску|закуска}? = How much do we owe for the appetizer?
 Я хочу заплатить за {десерт|десерт}. = I want to pay for dessert.
-Спасибо за {ужин|ужин}! = Thank you for supper!
+Спасибо за {ужин|ужин}! = Thank you for dinner!
 Благодарю вас за {подарок|подарок}. = Thank you for the present.
 
 # conj.pf | Perfective future: скажу, куплю, заплачу | A perfective verb has no present. With present endings it means the future: {скажу}, {закажешь}, {переведёт}, {заплатим}, {ку'пите}, {расскажут}.
@@ -200,8 +200,8 @@
 Курсанты {переведут|перевести} эти предложения завтра. = The cadets will translate these sentences tomorrow.
 Я {заплачу|заплатить} за всех. = I will pay for everyone.
 Ты {заплатишь|заплатить} или я? = Will you pay, or shall I?
-Он {заплатит|заплатить} в кассе. = He will pay at the cash desk.
-Мы {заплатим|заплатить} после обеда. = We will pay after dinner.
+Он {заплатит|заплатить} в кассе. = He will pay at the cash register.
+Мы {заплатим|заплатить} после обеда. = We will pay after lunch.
 Вы {заплатите|заплатить} сейчас или потом? = Will you pay now or later?
 Они {заплатят|заплатить} банковской картой. = They will pay by bank card.
 Я {куплю|купить} хлеб и сыр. = I will buy bread and cheese.
@@ -212,13 +212,13 @@
 Они {купят|купить} подарок вместе. = They will buy a present together.
 Я {расскажу|рассказать} вам об этом блюде. = I will tell you about this dish.
 Бабушка {расскажет|рассказать}, как готовить блины. = Grandma will tell us how to make pancakes.
-Вечером мы {расскажем|рассказать} о нашей поездке. = In the evening we will tell about our trip.
+Вечером мы {расскажем|рассказать} о нашей поездке. = In the evening we will tell you about our trip.
 Они {расскажут|рассказать} всё, что помнят. = They will tell everything they remember.
 
 # conj.impf | Present: плачу, перевожу, покупаю | The я-form sometimes changes a consonant: {платить} → {плачу}, {переводить} → {перевожу}, {говорить} → {говорю}. Verbs in {-ывать} keep it: {заказываю}, {рассказываю}.
-Я всегда {плачу|платить} в кассе. = I always pay at the cash desk.
+Я всегда {плачу|платить} в кассе. = I always pay at the cash register.
 Сколько ты {платишь|платить} за квартиру? = How much do you pay for the apartment?
-Он {платит|платить} за обед каждый день. = He pays for dinner every day.
+Он {платит|платить} за обед каждый день. = He pays for lunch every day.
 Мы {платим|платить} триста рублей за билет. = We pay three hundred rubles for a ticket.
 Вы {платите|платить} картой? = Are you paying by card?
 Они {платят|платить} слишком много. = They pay too much.
@@ -231,14 +231,14 @@
 Мы {покупаем|покупать} продукты в субботу. = We buy groceries on Saturday.
 Они {покупают|покупать} рыбу у моря. = They buy fish by the sea.
 Я обычно {заказываю|заказывать} чай без сахара. = I usually order tea without sugar.
-Что вы обычно {заказываете|заказывать} на обед? = What do you usually order for dinner?
+Что вы обычно {заказываете|заказывать} на обед? = What do you usually order for lunch?
 Дедушка часто {рассказывает|рассказывать} о службе. = Grandfather often talks about his service.
 Почему ты никогда не {рассказываешь|рассказывать} о работе? = Why do you never talk about work?
 Я {говорю|говорить} по-русски каждый день. = I speak Russian every day.
 Они {говорят|говорить}, что здесь самая вкусная рыба. = They say the fish here is the tastiest.
 
 # past.pf | Past: сказал, сказала, сказали | The past agrees with the subject: {он сказал}, {она сказала}, {они сказали}. {Перевести} is irregular: {перевёл}, {перевела}, {перевели}.
-Мама {сказала|сказать}, что ужин готов. = Mom said that supper was ready.
+Мама {сказала|сказать}, что ужин готов. = Mom said that dinner was ready.
 Официант {сказал|сказать}, что рыбы сегодня нет. = The waiter said there was no fish today.
 Они {сказали|сказать}, что придут в семь. = They said they would come at seven.
 Антон {заказал|заказать} суп и мясо. = Anton ordered soup and meat.
@@ -247,7 +247,7 @@
 Студент {перевёл|перевести} рассказ за час. = The student translated the story in an hour.
 Марина {перевела|перевести} меню для туристов. = Marina translated the menu for the tourists.
 Курсанты {перевели|перевести} все предложения. = The cadets translated all the sentences.
-Отец {заплатил|заплатить} за обед. = Father paid for dinner.
+Отец {заплатил|заплатить} за обед. = Father paid for lunch.
 Сестра {заплатила|заплатить} за билеты. = My sister paid for the tickets.
 Гости {заплатили|заплатить} и пошли домой. = The guests paid and went home.
 Брат {купил|купить} целую пачку мороженого. = My brother bought a whole pack of ice cream.
@@ -257,7 +257,7 @@
 Учительница {рассказала|рассказать} о русской кухне. = The teacher told us about Russian cooking.
 Друзья {рассказали|рассказать} о новом кафе. = My friends told me about a new café.
 
-# money | Рубль, рубля, рублей | After 1 (and 21, 31…): {рубль}, {копейка}. After 2, 3, 4: {рубля}, {копейки}. After 5 to 20 and after the hundreds: {рублей}, {копеек}.
+# money | Рубль, рубля, рублей | The last word of the number decides. After 1 (and 21, 31…): {рубль}, {копейка}. After 2, 3, 4 (and 22–24, 92…): {рубля}, {копейки}. After 5 to 20, the round tens and the hundreds: {рублей}, {копеек}.
 Хлеб стоит сорок {рублей|рубль|рубль, рубля, рубли}. = The bread costs forty rubles.
 Молоко стоит девяносто два {рубля|рубль|рубль, рублей, рубли}. = The milk costs ninety-two rubles.
 С вас двести {рублей|рубль|рубль, рубля, рубли}. = That will be two hundred rubles.
@@ -275,13 +275,13 @@
 Мороженое стоило тогда двадцать две {копейки|копейка|копейка, копеек, копейку}. = Ice cream cost twenty-two kopecks then.
 Бутылка воды стоит шестьдесят {рублей|рубль|рубль, рубля, рубли}. = A bottle of water costs sixty rubles.
 
-# adj.gender | The adjective agrees with the noun | Masculine {-ый / -ий / -ой}, feminine {-ая / -яя}, neuter {-ое / -ее}, plural {-ые / -ие}: {свежий хлеб}, {свежая рыба}, {свежее молоко}, {свежие овощи}.
+# adj.gender | The adjective agrees with the noun | Masculine {-ый / -ий / -ой}, feminine {-ая / -яя}, neuter {-ое / -ее}, plural {-ые / -ие}: {свежий хлеб}, {свежая рыба}, {све'жее молоко}, {свежие овощи}.
 Это очень {вкусная|вкусный|вкусный, вкусное, вкусные} рыба. = This is very tasty fish.
 Какой {вкусный|вкусный|вкусная, вкусное, вкусные} пирог! = What a tasty pie!
 У вас есть {свежее|свежий|свежий, свежая, свежие} молоко? = Do you have fresh milk?
-На рынке всегда {свежие|свежий|свежий, свежая, свежее} овощи. = The vegetables at the market are always fresh.
+На рынке всегда {свежие|свежий|свежий, свежая, све'жее} овощи. = The vegetables at the market are always fresh.
 Осторожно, чай очень {горячий|горячий|горячая, горячее, горячие}. = Careful, the tea is very hot.
-Каша ещё {горячая|горячий|горячий, горячее, горячие}. = The porridge is still hot.
+Каша ещё {горячая|горячий|горячий, горячее, горячие}. = The cereal is still hot.
 Это блюдо слишком {острое|острый|острый, острая, острые}. = This dish is too spicy.
 Эта закуска очень {острая|острый|острый, острое, острые}. = This appetizer is very spicy.
 Я не люблю {сладкий|сладкий|сладкая, сладкое, сладкие} чай. = I don't like sweet tea.
@@ -308,13 +308,13 @@
 Они заказали {холодное пиво|холодное пиво}. = They ordered cold beer.
 Гости выпили {целую бутылку|целая бутылка} вина. = The guests drank a whole bottle of wine.
 Мама приготовила {вкусный торт|вкусный торт}. = Mom made a tasty cake.
-Купи, пожалуйста, {свежее молоко|свежее молоко}. = Please buy fresh milk.
-Я хочу {горячую кашу|горячая каша}. = I want hot porridge.
+Купи, пожалуйста, {све'жее молоко|све'жее молоко}. = Please buy fresh milk.
+Я хочу {горячую кашу|горячая каша}. = I want hot cereal.
 Он съел {целую пачку|целая пачка} мороженого. = He ate a whole pack of ice cream.
 Мы нашли {отличный ресторан|отличный ресторан}. = We found an excellent restaurant.
 Она купила {красную икру|красная икра}. = She bought red caviar.
 Официант принёс {холодную воду|холодная вода}. = The waiter brought cold water.
-На ужин мы приготовили {острое блюдо|острое блюдо}. = For supper we made a spicy dish.
+На ужин мы приготовили {острое блюдо|острое блюдо}. = For dinner we made a spicy dish.
 Я не ем {солёную ветчину|солёная ветчина}. = I don't eat salty ham.
 Возьми {большую чашку|большая чашка}. = Take the big cup.
 Дайте, пожалуйста, {чистый стакан|чистый стакан}. = A clean glass, please.
@@ -344,4 +344,4 @@
 Я видел его только {секунду|секунда} назад. = I saw him just a second ago.
 Они заказали столик {неделю|неделя} тому назад. = They booked the table a week ago.
 Два года {назад|-|вперёд, после, через} мы жили в Москве. = Two years ago we lived in Moscow.
-Обед закончился полчаса {назад|-|потом, после, через}. = Dinner ended half an hour ago.
+Обед закончился полчаса {назад|-|потом, после, через}. = Lunch ended half an hour ago.

@@ -1,6 +1,6 @@
 // Settings, progress and persistence. Everything lives on the device:
-// localStorage holds settings and card schedules (read synchronously at start),
-// IndexedDB holds the review log and a second copy of the whole state.
+// localStorage holds settings and card schedules (read synchronously at start; schedules a record at a time, see keyed()),
+// IndexedDB holds the review log, a second copy of the whole state, and the copy kept for Undo (backup.js).
 import { clone, dkey, DAYMS } from './util.js';
 
 export const DEF = {
@@ -31,7 +31,7 @@ export const DEF = {
   // hands-free
   hfFront: 3, hfBack: 3, hfEn: true, hfRepeat: 1, hfLoop: false,
   // texts: sentence drills, quick reads, analysis
-  labScope: 'cur', labCur: 0, labL: [], labN: 20, labInput: 'choose', labEn: 'always', labHint: true, labRule: 'wrong', labTagFirst: false, labRetry: true, labSay: false, labCount: true,
+  labScope: 'cur', labCur: 0, labL: [], labN: 20, labInput: 'adaptive', labEn: 'always', labHint: true, labRule: 'wrong', labTagFirst: false, labRetry: true, labSay: false, labCount: true,
   labQN: 10, labQFeed: 'each', labStrike: true, labHalf: false, labGloss: 'after', labAskEn: 'ask', labTimer: false, labFont: 1, labSrc: 'lesson', labLevel: 'x1', labLLevel: 'x1', labPlays: 0, labSlow: false, labHear: false, labSched: true, labExamMin: 60,
   // dictionary mode (js/orus.js)
   src: 'course', orBands: ['f1'], orCats: ['noun', 'verb', 'adj', 'adv', 'pron', 'prep', 'num', 'phrase', 'other'], orLevels: ['none', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'], orSkip: true, orUsed: [], orGone: [], orSt: '', orRev: true,
@@ -110,14 +110,15 @@ export function saneMeta(m, own) {
   else for (const k of ['evidence', 'stages', 'td']) if (k in o && !isObj(o[k])) delete o[k];
   return o;
 }
-// A custom card as the app makes them (browse.js newCustom): an id of its own kind, the two sides, and a deck number of its own range.
+// A custom card as the app makes them (browse.js newCustom): an id of its own kind, the two sides, and a deck number of its own range
+// (browse.js newDeckId: from CUSTOM0 up, at random below about 2e9).
 export function saneCustom(u) {
   if (!isObj(u) || typeof u.id !== 'string' || !/^u:[\w-]{1,40}$/.test(u.id) || typeof u.ru !== 'string' || typeof u.en !== 'string' || !u.ru.trim() || !u.en.trim()) return null;
-  const o = { id: u.id, ru: u.ru.slice(0, 500), en: u.en.slice(0, 500), deck: Number.isInteger(u.deck) && u.deck >= 1000 && u.deck < 900000 ? u.deck : 1000 };
+  const o = { id: u.id, ru: u.ru.slice(0, 500), en: u.en.slice(0, 500), deck: Number.isInteger(u.deck) && u.deck >= 1000 && u.deck <= 2 ** 32 ? u.deck : 1000 };
   if (typeof u.ex === 'string' && u.ex) o.ex = u.ex.slice(0, 1000); if (typeof u.exEn === 'string' && u.exEn) o.exEn = u.exEn.slice(0, 1000); if (num(u.modified)) o.modified = u.modified;
   return o;
 }
-export const saneDeck = d => isObj(d) && Number.isInteger(d.id) && d.id >= 1001 && d.id < 900000 && typeof d.name === 'string' && d.name.trim() ? { id: d.id, name: d.name.slice(0, 80) } : null;
+export const saneDeck = d => isObj(d) && Number.isInteger(d.id) && d.id >= 1001 && d.id <= 2 ** 32 && typeof d.name === 'string' && d.name.trim() ? { id: d.id, name: d.name.slice(0, 80) } : null;
 // The first version of this app kept its data under another key, with the same card ids. If that is all this device has,
 // its progress is carried over once; the old copy is left where it is.
 let fromV2 = false;
@@ -157,10 +158,48 @@ function fill(j, c) {
   ST.del = ST.del.filter(x => typeof x === 'string'); ST.decks = ST.decks.filter(d => isObj(d) && num(d.id) && typeof d.name === 'string');
   return { set, meta };
 }
+// ----- maps saved a record at a time
+// Card schedules (rc3c) and the per-card evidence rows (rc3v) are written whole only now and then. In between, the records that
+// changed since go to a small journal key (rc3cj, rc3vj), so an answer no longer rewrites thousands of records. The whole copy
+// carries a mark ('#') and a journal names the mark of the copy it belongs to, so it is never put on top of a later whole copy.
+function keyed(key, jkey) {
+  // saved: each record as last written. The first write of a run is whole: until then what is stored is not known record by record.
+  let saved = new Map(), jr = new Map(), base = '', first = true;
+  const body = m => [...m].map(([id, s]) => JSON.stringify(id) + ':' + s).join(',');
+  return {
+    read(map) {      // the whole copy as read, with its journal applied
+      if (!isObj(map)) return map; base = typeof map['#'] === 'string' ? map['#'] : ''; delete map['#'];
+      const j = readLS(jkey); if (base && isObj(j) && j.b === base && isObj(j.r)) for (const id of keysOf(j.r)) { if (j.r[id] === 0) delete map[id]; else map[id] = j.r[id]; }
+      return map;
+    },
+    whole() { first = true; },
+    write(map) {     // throws when the browser refuses the write
+      const now = new Map(), add = [];
+      for (const id in map) { const s = JSON.stringify(map[id]); if (s === undefined) continue; now.set(id, s); if (saved.get(id) !== s) add.push(id); }
+      for (const id of saved.keys()) if (!now.has(id)) add.push(id);
+      if (!add.length && !first) return;
+      const jr2 = new Map(jr); for (const id of add) jr2.set(id, now.has(id) ? now.get(id) : '0');
+      const journal = () => { localStorage.setItem(jkey, '{"b":' + JSON.stringify(base) + ',"r":{' + body(jr2) + '}}'); jr = jr2; saved = now; };
+      if (base && !first && jr2.size <= 400) return journal();
+      const b = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      try { localStorage.setItem(key, '{"#":' + JSON.stringify(b) + (now.size ? ',' : '') + body(now) + '}'); }
+      catch (e) { if (base && !first) return journal(); throw e; }      // at the storage limit a journal may still fit
+      base = b; jr = new Map(); saved = now; first = false; try { localStorage.removeItem(jkey); } catch (e) { }
+    },
+  };
+}
+const CJ = keyed(LSC, 'rc3cj'), VJ = keyed('rc3v', 'rc3vj');
+// Another tab of the app wrote (a desktop browser; the Home Screen app has its own storage): its whole copies have marks this tab's
+// journals do not name, so write whole again, and let main.js say that two copies are open.
+window.addEventListener('storage', e => { if (!e.key || !/^rc3/.test(e.key)) return; CJ.whole(); VJ.whole(); window.dispatchEvent(new CustomEvent('rc-other-tab')); });
+const evTime = e => Math.max(0, ...Object.values(isObj(e) ? e : {}).map(r => Array.isArray(r) && num(r[2]) ? r[2] : 0));
 (function load() {
-  const raw = rawLS(LS), rawC = rawLS(LSC), j = readLS(LS), c = readLS(LSC);
+  const raw = rawLS(LS), rawC = rawLS(LSC), j = readLS(LS), c = CJ.read(readLS(LSC)), rawV = rawLS('rc3v'), v = VJ.read(readLS('rc3v'));
   if (raw && !isObj(j)) loadIssue = 'damaged'; else if (j && j.v > 3) loadIssue = 'newer'; else if (j && j.v !== 3) loadIssue = 'damaged';
   if (rawC && !isObj(c)) loadIssue ||= 'damaged';
+  if (rawV && !isObj(v)) loadIssue ||= 'damaged';
+  // The evidence rows of each card live under rc3v; rows still inside rc3 (written before, or by an older version) count where newer.
+  if (isObj(v) && isObj(j) && isObj(j.meta)) { const ev = isObj(j.meta.evidence) ? j.meta.evidence : (j.meta.evidence = {}), old = isObj(ev.cards) ? ev.cards : {}; for (const id of keysOf(old)) if (!v[id] || evTime(old[id]) > evTime(v[id])) v[id] = old[id]; ev.cards = v; }
   if (j && j.v === 3 && !rawC && !isObj(j.cards) && Object.keys(isObj(j.meta) && isObj(j.meta.log) ? j.meta.log : {}).length) loadIssue ||= 'damaged';      // studied, yet no card schedules
   if (!raw && !rawC) fromV2 = adoptV2();
   const { set, meta } = fill(j && j.v === 3 ? j : null, c);
@@ -212,14 +251,20 @@ export function flush() {
   clearTimeout(saveT);
   if (!ready) { if (mainDirty || cardsDirty) saveT = setTimeout(flush, 1000); return; }
   const dirty = mainDirty || cardsDirty; let ok = true;
-  if (cardsDirty) try { localStorage.setItem(LSC, JSON.stringify(ST.cards)); cardsDirty = false; } catch (e) { ok = false; }
-  if (mainDirty) try { const { cards, ...rest } = ST; localStorage.setItem(LS, JSON.stringify(rest)); mainDirty = false; } catch (e) { ok = false; }
+  if (cardsDirty) try { CJ.write(ST.cards); cardsDirty = false; } catch (e) { ok = false; }
+  if (mainDirty) try { writeMain(); mainDirty = false; } catch (e) { ok = false; }
   if (dirty && ok) try { localStorage.setItem(LSAT, String(chg)); } catch (e) { ok = false; }
   if (dirty) {
     if (ok) mirror(); else { mirrorNow(); clearTimeout(retryT); retryT = setTimeout(() => { if (mainDirty || cardsDirty) flush(); }, 30000); }
     storageEvent(ok);
   }
   flushLog();
+}
+// rc3: everything but the card schedules and the evidence rows of each card (rc3v, written first: rc3 never points at rows not yet saved).
+function writeMain() {
+  const ev = META.evidence, rows = isObj(ev) && isObj(ev.cards) ? ev.cards : null, { cards, ...rest } = ST;
+  VJ.write(rows || {}); if (rows) ev.cards = undefined;      // no rows (a reset, a replaced backup): rc3v is emptied too
+  try { localStorage.setItem(LS, JSON.stringify(rest)); } finally { if (rows) ev.cards = rows; }
 }
 // The second copy in IndexedDB: the whole state, the parts other modules register here (Texts and Translation progress) and the
 // time of the change it holds. Written once saving pauses for 4 s (at most 20 s behind), at once after a refused write, and on hide.
@@ -265,7 +310,7 @@ export async function restoreNewer() {
     const good = isObj(j) && j.v === 3 && isObj(j.cards) && isObj(j.meta) && (Object.keys(j.cards).length > 0 || Object.keys(isObj(j.meta.log) ? j.meta.log : {}).length > 0);
     const how = !good ? null : empty ? 'empty' : loadIssue === 'damaged' ? 'damaged' : num(j.at) && j.at > lsAt ? 'newer' : null;
     if (how) { adoptState(j); chg = Math.max(Date.now(), num(j.at) ? j.at : 0); mainDirty = cardsDirty = true; }
-    else if (loadIssue === 'damaged') await idbSet('bad:' + Date.now(), JSON.stringify({ rc3: rawLS(LS), rc3c: rawLS(LSC) }));
+    else if (loadIssue === 'damaged') { const bad = {}; for (const k of [LS, LSC, 'rc3cj', 'rc3v', 'rc3vj']) bad[k] = rawLS(k); await idbSet('bad:' + Date.now(), JSON.stringify(bad)); }
     out = { how, issue: loadIssue, parts: how && isObj(j.parts) ? j.parts : null };
   } catch (e) { }
   loadIssue = null; ready = true; if (mainDirty || cardsDirty) flush();
@@ -298,7 +343,7 @@ export async function readLog(days) {
   for (const k of (days ? keys.slice(-days) : keys)) { const rows = logLoaded[k.slice(4)] || (await idbGet(k)) || []; logLoaded[k.slice(4)] = rows; for (const r of rows) out.push(r); }
   return out;
 }
-export function popLog(id) { const k = dkey(); const b = logBuf[k]; if (b && b.length && b[b.length - 1][1] === id) { b.pop(); return; } const l = logLoaded[k]; if (l && l.length && l[l.length - 1][1] === id) { l.pop(); idbSet('log:' + k, l); } }
+export function popLog(id, k = dkey()) { const b = logBuf[k]; if (b && b.length && b[b.length - 1][1] === id) { b.pop(); return; } const l = logLoaded[k]; if (l && l.length && l[l.length - 1][1] === id) { l.pop(); idbSet('log:' + k, l); } }
 export async function clearLog() { await flushLog(); for (const k of await idbKeys('log:')) await idbDel(k); logLoaded = {}; for (const k in logBuf) delete logBuf[k]; }
 // A card record as the app expects it: numbers where numbers belong, known flags only. Null for anything that is not a record.
 // ft holds when each note, star, flag or suspension was last set (srs.js patchCard); rs when the schedule was last reset.

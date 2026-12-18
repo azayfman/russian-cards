@@ -1,4 +1,4 @@
-# gov102 | Влюбиться в кого, заботиться о ком, посвятить кому | {Влюбиться в}, {вступить в}, {выйти замуж за} + accusative. {Заботиться о}, {жениться на}, {женат на} + prepositional. {Посвятить} + dative. {Совмещать с}, {развестись с}, {замужем за}, {отношения с} + instrumental.
+# gov102 | Влюбиться в кого, заботиться о ком, посвятить кому | {Влюбиться в}, {вступить в}, {выйти замуж за} + accusative. {Заботиться о}, {жениться на}, {женат на} + prepositional. {Посвятить} + dative. {Совмещать с}, {развестись с}, {замужем за}, {отношения с} + instrumental. {Остаться}, {стать}, {гордиться} + instrumental too ({остался холостяком}). {После}, {для} and a noun after a noun + genitive ({после бракосочетания}, {обоих полов}).
 Он влюбился в {одноклассницу|одноклассница}. = He fell in love with a classmate.
 Она влюбилась в {музыканта|музыкант}. = She fell in love with a musician.
 Они вступили в {брак|брак} в 2020 году. = They married in 2020.
@@ -27,7 +27,7 @@
 После {бракосочетания|бракосочетание} молодожёны уехали на море. = After the wedding ceremony the newlyweds left for the sea.
 Она вышла из {декрета|декрет} через год. = She came back from maternity leave after a year.
 Люди обоих {полов|пол} имеют равные права. = People of both sexes have equal rights.
-Он так и остался {холостяком|холостяк}. = He remained a bachelor after all.
+Он так и остался {холостяком|холостяк}. = He never did marry.
 Через год она стала его {супругой|супруга}. = A year later she became his wife.
 Сестра влюбилась в {соседа|сосед}. = My sister fell in love with the neighbor.
 Она вступила в {клуб|клуб} молодых матерей. = She joined a club for young mothers.
@@ -79,7 +79,7 @@
 Она всегда {посвящала|посвящать / посвятить} выходные детям. = She always devoted her weekends to the children.
 Ей удалось {совместить|совмещать / совместить} работу и семью. = She managed to combine work and family.
 Пять лет она успешно {совмещала|совмещать / совместить} учёбу и работу. = For five years she successfully combined study and work.
-Они {познакомились|знакомиться / познакомиться} в университете. = They met at university.
+Они {познакомились|знакомиться / познакомиться} в университете. = They met in college.
 Супруги {развелись|разводиться / развестись} через два года. = The couple divorced two years later.
 Вчера супруги {поссорились|ссориться / поссориться} из-за денег. = Yesterday the couple quarreled over money.
 Раньше они часто {ссорились|ссориться / поссориться}. = They used to quarrel often.
@@ -105,7 +105,7 @@
 Ты {влюбишься|влюбиться} в этот город. = You will fall in love with this city.
 Он {влюбляется|влюбляться} каждую весну. = He falls in love every spring.
 Я {вступлю|вступить} в брак только по любви. = I will marry only for love.
-Они {вступят|вступить} в брак осенью. = They will marry in the autumn.
+Они {вступят|вступить} в брак осенью. = They will marry in the fall.
 Молодые люди {вступают|вступать} в брак всё позже. = Young people are marrying later and later.
 Я {забочусь|заботиться} о родителях. = I look after my parents.
 Ты {заботишься|заботиться} о своём здоровье? = Do you look after your health?
@@ -125,7 +125,7 @@
 Я {женюсь|жениться} на ней. = I will marry her.
 Мой брат {женится|жениться} в сентябре. = My brother is getting married in September.
 Я {выйду|выйти} за него замуж. = I will marry him.
-Она {выйдет|выйти} замуж осенью. = She will get married in the autumn.
+Она {выйдет|выйти} замуж осенью. = She will get married in the fall.
 Мы {разведёмся|развестись}, если так будет дальше. = We will divorce if things go on like this.
 Они {разводятся|разводиться}. = They are getting divorced.
 Мы {поженимся|пожениться} летом. = We will get married in the summer.
@@ -138,7 +138,7 @@
 Я {женюсь|жениться} только по любви. = I will marry only for love.
 Как она {совмещает|совмещать} работу и троих детей? = How does she combine work and three children?
 Мы никогда не {обманем|обмануть} друг друга. = We will never deceive each other.
-Она {выйдет|выйти} замуж за Игоря осенью. = She will marry Igor in the autumn.
+Она {выйдет|выйти} замуж за Игоря осенью. = She will marry Igor in the fall.
 
 # drug | Друг друга | «Each other»: the first {друг} never changes; the second takes the case the verb or preposition asks for, and a preposition stands between the two: {друг друга}, {друг другу}, {друг с другом}, {друг о друге}.
 Супруги любят друг {друга|друг}. = The husband and wife love each other.
@@ -186,7 +186,7 @@
 Это Вера, а это {её|-|своя, свою, свой} супруг. = This is Vera, and this is her husband.
 Иван женат. {Его|-|Свой, Своя, Свою} жена работает в школе. = Ivan is married. His wife works at a school.
 У Анны есть брат. {Её|-|Свой, Своя, Своего} брат недавно женился. = Anna has a brother. Her brother recently got married.
-Молодожёны продали машину. Теперь {их|-|своя, свои, свою} машина принадлежит соседу. = The newlyweds sold their car. Now their car belongs to a neighbor.
+Молодожёны продали машину. Теперь {их|-|своя, свои, свою} бывшая машина принадлежит соседу. = The newlyweds sold their car. Now their old car belongs to a neighbor.
 Супруги редко видят {своих|-|свои, своим, своими} внуков. = The couple seldom see their grandchildren.
 Холостяк любит {свою|-|своя, своей, свой} свободу. = The bachelor loves his freedom.
 Мать посвятила жизнь {своим|-|свои, своих, своими} детям. = The mother devoted her life to her children.
@@ -201,7 +201,7 @@
 У них не было серьёзных {отношений|отношение}. = They did not have a serious relationship.
 Государственных {пошлин|пошлина} стало больше. = There are more state fees now.
 Сколько {разводов|развод} было в прошлом году? = How many divorces were there last year?
-У слова «брак» несколько {смыслов|смысл}. = The word "brak" has several meanings.
+У слова «брак» несколько {значений|значение}. = The word "brak" has several meanings.
 Пять {свадеб|свадьба} за один месяц! = Five weddings in a single month!
 На свадьбе было сто {гостей|гость}. = There were a hundred guests at the wedding.
 У них нет {детей|дети}. = They have no children.

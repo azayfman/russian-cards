@@ -5,7 +5,7 @@ r: Второго ключа у меня нет
 r: У меня второго ключа нет
 E: I don't have a second key.
 e: I [do not have|have not got] [a|the] second key
-e: I have no second key
+e: I [have no|have got no] second key
 D: 1
 
 R: Мы оба высокого роста.
@@ -55,9 +55,9 @@ r: Новый спортзал строят за нашим общежитием
 r: {[Позади нашего общежития|За нашим общежитием] ; строится новый спортзал}
 r: Новый спортзал строится [позади нашего общежития|за нашим общежитием]
 E: They are building a new gym behind our dorm.
-e: {They are [building|constructing] a new [gym|gymnasium] ; [behind|in back of] our [dorm|dormitory]}
+e: {They are [building|constructing|putting up] a new [gym|gymnasium] ; [behind|in back of] our [dorm|dormitory]}
 e: {A new [gym|gymnasium] is being [built|constructed] ; [behind|in back of] our [dorm|dormitory]}
-e: There is a new [gym|gymnasium] being [built|constructed] [behind|in back of] our [dorm|dormitory]
+e: {There is a new [gym|gymnasium] being [built|constructed] ; [behind|in back of] our [dorm|dormitory]}
 D: 2
 W: 41 60
 
@@ -93,8 +93,8 @@ D: 2
 W: 27 15
 
 R: Впереди третьей роты бегут два сержанта.
-r: {Впереди [третьей|3-й] роты ; бегут [два|2] сержанта}
-r: {Перед [третьей|3-й] ротой ; бегут [два|2] сержанта}
+r: Впереди [третьей|3-й] роты бегут [два|2] сержанта
+r: Перед [третьей|3-й] ротой бегут [два|2] сержанта
 r: [Два|2] сержанта бегут [впереди [третьей|3-й] роты|перед [третьей|3-й] ротой]
 E: Two sergeants are running ahead of the third company.
 e: {Two sergeants are [running|jogging] ; [ahead of|in front of] (the) [third|3rd] company}
@@ -148,14 +148,16 @@ r: {Мы [летим|полетим] в Москву ; [двенадцатого
 r: Мы [двенадцатого|12|12-го] марта [летим|полетим] в Москву
 r: Мы [летим|полетим] [двенадцатого|12|12-го] марта в Москву
 E: We are flying to Moscow on March 12th.
-e: {We [are flying|fly|will fly|will be flying|are going to fly] to Moscow ; (on) [March [12|12th|twelfth]|March the [12th|twelfth]|the [12th|twelfth] of March|12 March|12th March]}
+e: We [are flying|fly|will fly|will be flying|are going to fly] to Moscow (on) [March [12|12th|twelfth]|March the [12th|twelfth]|the [12th|twelfth] of March|12 March|12th March]
+e: On [March [12|12th|twelfth]|March the [12th|twelfth]|the [12th|twelfth] of March|12 March|12th March] we [are flying|fly|will fly|will be flying|are going to fly] to Moscow
 D: 2
 
 R: Командир сказал, что учения начнутся двадцатого сентября.
 r: Командир [сказал|говорил], что учения [начнутся|начинаются] [двадцатого|20|20-го] сентября
 r: Командир [сказал|говорил], что [двадцатого|20|20-го] сентября [начнутся|начинаются] учения
 E: The commander said that the exercises will begin on September 20th.
-e: The [commander|commanding officer|CO] said (that) [(the) [exercises|military exercises|maneuvers] [will begin|would begin|will start|would start|begin|start]|the [exercise|military exercise] [will begin|would begin|will start|would start|begins|starts]] (on) [September [20|20th|twentieth]|September the [20th|twentieth]|the [20th|twentieth] of September|20 September|20th September]
+e: The [commander|commanding officer|CO] said (that) [(the) [exercises|military exercises|maneuvers] [will begin|would begin|will start|would start|begin|start|are going to begin|are going to start|were going to begin|were going to start]|the [exercise|military exercise] [will begin|would begin|will start|would start|begins|starts|is going to begin|is going to start|was going to begin|was going to start]] (on) [September [20|20th|twentieth]|September the [20th|twentieth]|the [20th|twentieth] of September|20 September|20th September]
+e: The [commander|commanding officer|CO] said that on [September [20|20th|twentieth]|September the [20th|twentieth]|the [20th|twentieth] of September|20 September|20th September] [(the) [exercises|military exercises|maneuvers] [will begin|would begin|will start|would start|begin|start|are going to begin|are going to start|were going to begin|were going to start]|the [exercise|military exercise] [will begin|would begin|will start|would start|begins|starts|is going to begin|is going to start|was going to begin|was going to start]]
 D: 3
 
 # age.who | Age | Мне двадцать лет: the person in the dative, then the number and год, года or лет
@@ -177,7 +179,7 @@ W: 19
 R: Ему только два года, но он уже хорошо говорит.
 r: Ему [только|всего|лишь] [два|2] года, [но|а] (он) уже [хорошо говорит|говорит хорошо]
 E: He is only two years old, but he already speaks well.
-e: He is [only|just] [2|2 years old], [but|yet] (he) [already speaks well|already talks well|speaks well already|talks well already|is already speaking well|is already talking well]
+e: He is [only|just] [2|2 years old], [but|yet] (he) [already speaks well|already talks well|speaks well already|talks well already|is already speaking well|is already talking well|can already speak well|can already talk well]
 D: 2
 W: 19
 
@@ -208,7 +210,7 @@ W: 67 29
 R: Где письмо, которое лежало на моём столе?
 r: Где (то) письмо, которое [лежало|было] [на моём столе|у меня на столе]
 E: Where is the letter that was lying on my desk?
-e: Where is the letter [that|which] [was lying|was|lay|was sitting] on my [desk|table]
+e: Where is the letter [that|which] [was lying|was|lay|was sitting|had been lying] on my [desk|table]
 D: 2
 W: 29
 
@@ -231,7 +233,7 @@ W: 29 45 46
 R: Ты знаешь мужчину, который стоит позади Анны?
 r: [Ты знаешь|Вы знаете] (того) [мужчину|человека], который стоит [позади Анны|за Анной]
 E: Do you know the man who is standing behind Anna?
-e: Do you know the [man|guy] [[who|that] [is standing|stands]|standing] [behind|in back of] Anna
+e: Do you know [the|that] [man|guy] [[who|that] [is standing|stands]|standing] [behind|in back of] Anna
 D: 2
 W: 34 29 41
 
@@ -285,8 +287,8 @@ R: Как зовут девушку, у которой длинные русые
 r: Как зовут (ту) [девушку|девочку], у которой длинные русые волосы
 r: Как зовут (ту) [девушку|девочку] с длинными русыми волосами
 E: What is the name of the girl who has long dark blond hair?
-e: What is the name of the [girl|young woman|young lady] [who has|that has|with] long [dark blond|dark blonde|light brown] hair
-e: What is the [girl|young woman|young lady] [who has|that has|with] long [dark blond|dark blonde|light brown] hair called
+e: What is the name of [the|that] [girl|young woman|young lady] [who has|that has|with] long [dark blond|dark blonde|dirty blond|dirty blonde|light brown] hair
+e: What is [the|that] [girl|young woman|young lady] [who has|that has|with] long [dark blond|dark blonde|dirty blond|dirty blonde|light brown] hair called
 D: 3
 W: 29 17 51 8
 
@@ -295,14 +297,16 @@ W: 29 17 51 8
 R: Пока я спал, она приготовила завтрак.
 r: {[Пока|Когда] я [спал|спала] ; она [приготовила|сделала] завтрак}
 E: While I was sleeping, she made breakfast.
-e: {[While|When] I [was sleeping|slept|was asleep] ; she [made|cooked|prepared|fixed] breakfast}
+e: {[While|When] I [was sleeping|was asleep] ; she [made|cooked|prepared|fixed] breakfast}
+e: {While I slept ; she [made|cooked|prepared|fixed] breakfast}
 D: 2
 W: 42
 
 R: Пока мы бегали вокруг озера, он спал в машине.
 r: {[Пока|Когда] мы бегали вокруг озера ; он спал в [машине|автомобиле]}
 E: While we were running around the lake, he was sleeping in the car.
-e: {[While|When] we [were running|ran|were jogging|jogged] around the lake ; he [was sleeping|slept|was asleep] in the car}
+e: {[While|When] we [were running|were jogging] around the lake ; he [was sleeping|slept|was asleep] in the car}
+e: {While we [ran|jogged] around the lake ; he [was sleeping|slept|was asleep] in the car}
 D: 2
 W: 42 0 7
 
@@ -310,7 +314,7 @@ R: Когда вы построите дом, пригласите нас!
 r: [Когда (ты) построишь дом, пригласи|Когда (вы) построите дом, пригласите] нас
 r: [Пригласи нас, когда (ты) построишь|Пригласите нас, когда (вы) построите] дом
 E: When you build the house, invite us!
-e: {When you [build|have built|finish building|have finished building] [the|your|a] house ; invite us (over)}
+e: {[When|Once] you [build|have built|finish building|have finished building] [the|your|a] house ; invite us (over)}
 D: 2
 W: 60
 
@@ -400,6 +404,7 @@ r: {Они [познакомились|встретились] друг с др�
 E: They met each other when they were studying at the institute.
 e: {They met (each other|one another) ; [when|while] they [were studying at|studied at|were students at|were at|attended|were attending] [the institute|an institute|the college|college]}
 e: {They met (each other|one another) ; [when|while] they [were studying|studied|were students|were] in college}
+e: {They met (each other|one another) ; [when|while] they were college students}
 e: {They met (each other|one another) ; [when|while] [studying at|attending] [the institute|an institute|the college|college]}
 e: {They met (each other|one another) ; [when|while] [studying in|in] college}
 D: 3

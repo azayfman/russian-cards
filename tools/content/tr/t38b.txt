@@ -1,39 +1,44 @@
 # v.crimes | Crimes and criminals | Thieves, robbers, swindlers and the crimes they commit
 
 R: Вор украл мою сумку.
-r: Вор украл [мою сумку|у меня сумку]
+r: Вор [украл|похитил] [мою сумку|у меня сумку]
+r: У меня вор [украл|похитил] сумку
+r: Мою сумку [украл|похитил] вор
 E: A thief stole my bag.
 e: [A|The] thief [stole|has stolen] my [bag|purse|handbag]
+e: My [bag|purse|handbag] [was|has been] stolen by [a|the] thief
 D: 1
 W: 4 18
 
 R: Мошенники часто звонят пожилым людям.
-r: [Мошенники часто|Часто мошенники] звонят пожилым людям
+r: [Мошенники часто|Часто мошенники] звонят [пожилым людям|пожилым|людям пожилого возраста]
+r: Пожилым людям часто звонят мошенники
 E: Con artists often call elderly people.
-e: [Con artists|Swindlers|Scammers|Con men|Fraudsters] [often|frequently] [call|phone] [elderly people|old people|older people|the elderly|seniors]
-e: [Often|Frequently] [con artists|swindlers|scammers|con men|fraudsters] [call|phone] [elderly people|old people|older people|the elderly|seniors]
+e: [Con artists|Swindlers|Scammers|Con men|Fraudsters] [often|frequently] [call|phone] [elderly people|old people|older people|the elderly|seniors|senior citizens]
+e: [Often|Frequently] [con artists|swindlers|scammers|con men|fraudsters] [call|phone] [elderly people|old people|older people|the elderly|seniors|senior citizens]
+e: [Con artists|Swindlers|Scammers|Con men|Fraudsters] [call|phone] [elderly people|old people|older people|the elderly|seniors|senior citizens] [often|frequently]
 D: 1
 W: 25
 
 R: В нашем городе растёт преступность.
-r: {в нашем городе ; растёт преступность}
-r: [Преступность в нашем городе|В нашем городе преступность] растёт
+r: {в нашем городе ; [растёт преступность|преступность растёт]}
+r: Преступность в нашем городе растёт
 E: Crime is rising in our city.
-e: {[crime|the crime rate|criminal activity] is [rising|growing|increasing|going up|on the rise] ; in our [city|town]}
-e: [Crime|The crime rate|Criminal activity] in our [city|town] is [rising|growing|increasing|going up|on the rise]
+e: {[crime|the crime rate|criminal activity] [is|has been] [rising|growing|increasing|going up|on the rise] ; in our [city|town]}
+e: [Crime|The crime rate|Criminal activity] in our [city|town] [is|has been] [rising|growing|increasing|going up|on the rise]
 D: 1
 W: 50
 
 R: Ночью грабители ограбили квартиру нашего соседа.
-r: {[ночью|вчера ночью|прошлой ночью] ; грабители ограбили квартиру [нашего соседа|нашей соседки]}
-r: Грабители [ночью|вчера ночью|прошлой ночью] ограбили квартиру [нашего соседа|нашей соседки]
+r: {[ночью|вчера ночью|прошлой ночью|сегодня ночью] ; грабители ограбили квартиру [нашего соседа|нашей соседки]}
+r: Грабители [ночью|вчера ночью|прошлой ночью|сегодня ночью] ограбили квартиру [нашего соседа|нашей соседки]
 E: Last night burglars robbed our neighbor's apartment.
-e: {[last night|at night|during the night|in the night|overnight] ; [burglars|robbers] [robbed|burglarized|burgled] our neighbor's [apartment|flat]}
+e: {[last night|at night|during the night|in the night|overnight] ; [the|] [burglars|robbers] [robbed|burglarized|burgled] our neighbor's [apartment|flat]}
 D: 2
 W: 7 8
 
 R: Этот молодой человек совершил тяжкое преступление.
-r: Этот молодой человек совершил [серьёзное|тяжёлое] преступление
+r: Этот [молодой человек|парень] совершил [тяжкое|серьёзное|тяжёлое] преступление
 E: This young man has committed a serious crime.
 e: [This|That] young man [committed|has committed] a [serious crime|grave crime|serious offense|grave offense|felony]
 D: 2
@@ -41,9 +46,10 @@ W: 67 75 48
 
 R: Кражу совершили двое несовершеннолетних.
 r: Двое несовершеннолетних совершили кражу
+r: Кража была совершена двумя несовершеннолетними
 E: The theft was committed by two minors.
 e: [The|A] theft was committed by two [minors|juveniles|underage kids|underage teenagers]
-e: Two [minors|juveniles|underage kids|underage teenagers] committed the theft
+e: Two [minors|juveniles|underage kids|underage teenagers] committed [the|a] theft
 D: 2
 W: 17 67 30
 
@@ -51,22 +57,25 @@ R: Со склада украли два автомата.
 r: {со склада ; украли [два|2] автомата}
 r: [Два|2] автомата [украли|были украдены] со склада
 r: Со склада были украдены [два|2] автомата
+r: Со склада было украдено [два|2] автомата
 r: Кто-то украл [со склада [два|2] автомата|[два|2] автомата со склада]
 E: Two assault rifles were stolen from the depot.
-e: Two [assault rifles|automatic rifles|submachine guns] were stolen from [the|a] [depot|warehouse|storehouse|supply depot|storeroom]
+e: Two [assault rifles|automatic rifles|submachine guns] [were|have been] stolen from [the|a] [depot|warehouse|storehouse|supply depot|storeroom]
 e: [Someone|They] stole two [assault rifles|automatic rifles|submachine guns] from [the|a] [depot|warehouse|storehouse|supply depot|storeroom]
 D: 2
 W: 18
 
 R: Злоумышленники попали в квартиру через окно.
 r: {[злоумышленники|преступники] [попали|вошли|проникли] в квартиру ; через окно}
+r: [Злоумышленники|Преступники] через окно [попали|вошли|проникли] в квартиру
 E: The culprits got into the apartment through the window.
 e: {[the|] [culprits|criminals|perpetrators|intruders] [got into|entered|came into] the [apartment|flat] ; through [a|the] window}
 D: 2
 W: 16
 
 R: Это уже третий случай кражи в нашей казарме.
-r: Это уже третий случай кражи [в нашей казарме|у нас в казарме]
+r: Это уже [третий случай кражи|третья кража] [в нашей казарме|в наших казармах|у нас в казарме]
+r: [В нашей казарме|В наших казармах|У нас в казарме] это уже [третий случай кражи|третья кража]
 E: This is already the third case of theft in our barracks.
 e: [This|That|It] is already the third [case|instance|incident] of theft in our barracks
 e: [This|That|It] is the third [case|instance|incident] of theft in our barracks [already|now]
@@ -75,7 +84,7 @@ D: 2
 W: 66 17
 
 R: Преступники похитили сына богатого человека и потребовали деньги.
-r: [Преступники|Злоумышленники] похитили сына богатого человека и потребовали [деньги|денег]
+r: [Преступники|Злоумышленники] похитили сына богатого [человека|мужчины] и потребовали [деньги|денег]
 E: The criminals kidnapped a rich man's son and demanded money.
 e: [The|] criminals [kidnapped|abducted] [a|the] [rich|wealthy] man's son and demanded [money|a ransom]
 e: [The|] criminals [kidnapped|abducted] the son of a [rich|wealthy] man and demanded [money|a ransom]
@@ -85,38 +94,38 @@ W: 49 46
 # v.police | Going to the police | Reporting a crime, witnesses, the hunt for the culprit and arrests
 
 R: Вчера я обратилась в полицию.
-r: {вчера ; я [обратилась|обратился|ходила|ходил|пошла|пошёл] в полицию}
-r: Я вчера [обратилась|обратился|ходила|ходил|пошла|пошёл] в полицию
+r: {вчера ; я [обратилась|обратился|ходила|ходил|ездила|ездил|пошла|пошёл] в полицию}
+r: Я вчера [обратилась|обратился|ходила|ходил|ездила|ездил|пошла|пошёл] в полицию
 E: I went to the police yesterday.
 e: {yesterday ; I [went to|contacted|turned to] the police}
 D: 1
 W: 35
 
 R: Полиция ищет очевидцев ограбления.
-r: Полиция ищет [очевидцев|свидетелей] ограбления
+r: Полиция [ищет|разыскивает] [очевидцев|свидетелей] ограбления
 E: The police are looking for witnesses to the robbery.
 e: [The|] police are [looking for|searching for|seeking] [eyewitnesses|witnesses] [to|of] the [robbery|mugging|burglary]
 D: 1
 W: 42 39
 
 R: Грабитель скрылся на машине.
-r: Грабитель скрылся на [машине|автомобиле]
+r: Грабитель [скрылся|сбежал] на [машине|автомобиле]
 E: The robber escaped by car.
 e: [The|A] [robber|mugger|burglar] [escaped|fled|got away|made off|took off] [by car|in a car]
 D: 1
 W: 7 63
 
 R: Если вы что-нибудь знаете, обратитесь в полицию.
-r: Если [вы [что-нибудь|что-то] знаете, обратитесь|ты [что-нибудь|что-то] знаешь, обратись] в полицию
-r: [Обратитесь в полицию, если вы [что-нибудь|что-то] знаете|Обратись в полицию, если ты [что-нибудь|что-то] знаешь]
+r: Если [вы [что-нибудь знаете|знаете что-нибудь|что-то знаете|знаете что-то], (то) обратитесь|ты [что-нибудь знаешь|знаешь что-нибудь|что-то знаешь|знаешь что-то], (то) обратись] в полицию
+r: [Обратитесь в полицию, если вы [что-нибудь знаете|знаете что-нибудь|что-то знаете|знаете что-то]|Обратись в полицию, если ты [что-нибудь знаешь|знаешь что-нибудь|что-то знаешь|знаешь что-то]]
 E: If you know anything, contact the police.
-e: {if you know [anything|something] ; [contact|go to|turn to] the police}
+e: {if you know [anything|something] ; [contact|go to|turn to|get in touch with] the police}
 D: 2
 W: 35
 
 R: Полиция объявила грабителя в розыск.
 r: Полиция объявила [грабителя в розыск|в розыск грабителя]
-r: Полиция начала розыск грабителя
+r: Полиция [объявила|начала] розыск грабителя
 E: The police put the robber on the wanted list.
 e: [The|] police [put|have put|placed|have placed] the [robber|mugger|burglar] on the wanted list
 e: [The|] police [launched|have launched|started|have started|began] a [manhunt|search] for the [robber|mugger|burglar]
@@ -134,8 +143,9 @@ W: 28 25 59
 
 R: Сотрудники уголовного розыска быстро задержали вора.
 r: Сотрудники уголовного розыска [быстро задержали вора|задержали вора быстро]
+r: Вора быстро задержали сотрудники уголовного розыска
 E: Criminal investigation officers quickly detained the thief.
-e: [Criminal investigation|Criminal investigation department] [officers|detectives|agents] [quickly detained the thief|detained the thief quickly|quickly apprehended the thief|apprehended the thief quickly|quickly caught the thief|caught the thief quickly]
+e: [The|] [Criminal investigation|Criminal investigation department] [officers|detectives|agents] [quickly detained the thief|detained the thief quickly|quickly apprehended the thief|apprehended the thief quickly|quickly caught the thief|caught the thief quickly]
 e: [The|] [officers|detectives|agents] [of|from] the criminal investigation [department|office|division] [quickly detained the thief|detained the thief quickly|quickly apprehended the thief|apprehended the thief quickly|quickly caught the thief|caught the thief quickly]
 D: 2
 W: 78 59 14 4
@@ -149,24 +159,25 @@ D: 2
 W: 29 8
 
 R: Во время обыска полиция обнаружила оружие.
-r: {во время обыска ; полиция [обнаружила|нашла] оружие}
-r: Полиция во время обыска [обнаружила|нашла] оружие
+r: {[во время обыска|при обыске] ; полиция [обнаружила|нашла] оружие}
+r: Полиция [во время обыска|при обыске] [обнаружила|нашла] оружие
 E: During the search the police discovered weapons.
 e: {during [the|a] search ; [the|] police [discovered|found|uncovered] [weapons|a weapon|arms]}
 D: 2
 W: 38 34
 
 R: Свидетель рассказал полиции, что грабителей было двое.
-r: [Свидетель рассказал|Свидетель сказал|Очевидец рассказал|Очевидец сказал|Свидетельница рассказала|Свидетельница сказала] полиции, что грабителей было двое
+r: [Свидетель рассказал|Свидетель сказал|Очевидец рассказал|Очевидец сказал|Свидетельница рассказала|Свидетельница сказала] полиции, что [грабителей было двое|было двое грабителей|было два грабителя]
 E: The witness told the police that there were two robbers.
-e: [The|A] [witness|eyewitness|bystander] told the police (that) there [were|had been] two [robbers|muggers|burglars]
+e: [The|A] [witness|bystander] told (the) police (that) there [were|had been] two [robbers|muggers|burglars]
+e: [The|An] eyewitness told (the) police (that) there [were|had been] two [robbers|muggers|burglars]
 D: 3
 W: 61 7
 
 R: Убийца скрылся, однако полиция быстро его нашла.
-r: Убийца скрылся, [однако|но] полиция [быстро его нашла|его быстро нашла|быстро нашла его]
+r: Убийца [скрылся|сбежал], [однако|но] полиция [быстро его [нашла|обнаружила]|его быстро [нашла|обнаружила]|быстро [нашла|обнаружила] его]
 E: The murderer escaped, but the police quickly found him.
-e: The [murderer|killer] [escaped|fled|got away|hid|went into hiding] [but|however|yet] the police [quickly found him|found him quickly]
+e: The [murderer|killer] [escaped|fled|got away|hid|went into hiding] [but|however|yet] [the|] police [quickly found him|found him quickly]
 D: 3
 W: 77 63 40
 
@@ -175,14 +186,14 @@ W: 77 63 40
 R: Следователь выясняет обстоятельства дела.
 r: Следователь [устанавливает|изучает] обстоятельства дела
 E: The investigator is looking into the circumstances of the case.
-e: [The|An] investigator is [looking into|investigating|examining|establishing|determining|ascertaining|trying to establish|trying to determine|trying to find out|trying to ascertain] the circumstances of the case
+e: [The|An] investigator is [looking into|investigating|examining|establishing|determining|ascertaining|clarifying|trying to establish|trying to determine|trying to find out|trying to ascertain|trying to clarify] the circumstances of the case
 D: 1
 W: 64 6 36 9
 
 R: У следователя нет доказательств.
 r: У следователя нет (никаких) доказательств
 E: The investigator has no evidence.
-e: The investigator [has no|does not have any|does not have] [evidence|proof]
+e: The investigator [has no|does not have any|does not have|has not got any] [evidence|proof]
 D: 1
 W: 64 10
 
@@ -194,9 +205,9 @@ D: 1
 W: 44 17
 
 R: Задержан подозреваемый в убийстве.
-r: [Подозреваемый в убийстве задержан|Задержали подозреваемого в убийстве|Подозреваемого в убийстве задержали|Задержана подозреваемая в убийстве|Подозреваемая в убийстве задержана]
+r: [Подозреваемый в убийстве (был) задержан|Был задержан подозреваемый в убийстве|Задержали подозреваемого в убийстве|Подозреваемого в убийстве задержали|Задержана подозреваемая в убийстве|Была задержана подозреваемая в убийстве|Подозреваемая в убийстве (была) задержана]
 E: A murder suspect has been detained.
-e: [A|The] [murder suspect|homicide suspect|suspect in the murder|suspect in a murder|man suspected of murder|person suspected of murder] [has been|was] detained
+e: [A|The] [murder suspect|homicide suspect|suspect in the murder|suspect in a murder|man suspected of murder|person suspected of murder] [has been|was] [detained|taken into custody]
 D: 1
 W: 43 14 76
 
@@ -211,13 +222,14 @@ W: 57 48
 R: Её арестовали по подозрению в краже.
 r: [Её арестовали|Она была арестована] по подозрению в краже
 E: She was arrested on suspicion of theft.
-e: She [was|has been] arrested on suspicion of [theft|stealing]
-e: They arrested her on suspicion of [theft|stealing]
+e: She [was|has been] arrested on suspicion of [theft|the theft|stealing]
+e: They arrested her on suspicion of [theft|the theft|stealing]
 D: 2
 W: 1 45 17
 
 R: Следствие установило личность убийцы.
-r: Следствие [установило|выяснило], кто убийца
+r: [Следствие выяснило|Расследование установило|Расследование выяснило] личность убийцы
+r: [Следствие|Расследование] [установило|выяснило], кто [убийца|был убийцей]
 E: The investigation has established the murderer's identity.
 e: The investigation [established|has established|determined|has determined] the [murderer's|killer's] identity
 e: The investigation [established|has established|determined|has determined] the identity of the [murderer|killer]
@@ -228,6 +240,7 @@ W: 65 80 20 19 77
 
 R: Полиция проверяет причастность задержанного к ограблению.
 r: Полиция проверяет причастность [задержанного|задержанной] к ограблению
+r: Полиция проверяет, [причастен ли задержанный|причастна ли задержанная|был ли задержанный причастен|была ли задержанная причастна] к ограблению
 E: The police are checking the detainee's involvement in the robbery.
 e: [The|] police are [checking|looking into|investigating|verifying] the [detainee's involvement|involvement of the detainee] in the [robbery|mugging|burglary]
 e: [The|] police are checking [whether|if] the detainee was involved in the [robbery|mugging|burglary]
@@ -235,7 +248,8 @@ D: 2
 W: 55 13 39
 
 R: Оперативно-розыскные мероприятия идут уже неделю.
-r: Оперативно-розыскные мероприятия [идут уже неделю|уже неделю идут|продолжаются уже неделю|уже неделю продолжаются|проводятся уже неделю|уже неделю проводятся]
+r: Оперативно-розыскные мероприятия [[идут|продолжаются|проводятся|ведутся] уже неделю|уже неделю [идут|продолжаются|проводятся|ведутся]]
+r: Уже неделю [идут|продолжаются|проводятся|ведутся] оперативно-розыскные мероприятия
 E: The investigative operations have been going on for a week now.
 e: [The|] [investigative|law enforcement|search] operations have been [going on|continuing|under way|underway] for a week [now|already|]
 e: [The|] [investigative|law enforcement|search] operations have already been [going on|continuing|under way|underway] for a week
@@ -243,21 +257,21 @@ D: 2
 W: 41 24
 
 R: Расследование этого убийства заняло два года.
-r: Расследование этого убийства [заняло|продолжалось|шло] [два|2] года
+r: Расследование этого убийства [заняло|продолжалось|длилось|шло] [два|2] года
 E: The investigation of this murder took two years.
 e: The investigation [of|into] [this|that] murder [took|lasted] two years
 D: 2
 W: 58 76
 
 R: Как вы докажете, что вас не было дома?
-r: Как [вы докажете, что вас|ты докажешь, что тебя] не было дома
+r: Как [вы докажете, что вас|ты докажешь, что тебя] [не было дома|дома не было]
 E: How will you prove that you weren't home?
 e: How [will you|are you going to|can you] prove (that) you [were not|were not at] home
 D: 3
 W: 11
 
 R: Следователи выяснили, что у вора был соучастник.
-r: Следователи [выяснили|установили|узнали], что у вора был соучастник
+r: Следователи [выяснили|установили|узнали|обнаружили], что у вора [был|есть] соучастник
 E: The investigators found out that the thief had an accomplice.
 e: [The|] investigators [found out|discovered|established|determined|learned|ascertained] (that) the thief had an accomplice
 D: 3
@@ -266,7 +280,7 @@ W: 6 68
 # v.charges | Charges and the prosecutor | Criminal cases, charges, the accused and their attorneys
 
 R: Прокуратура возбудила уголовное дело.
-r: Прокуратура открыла уголовное дело
+r: Прокуратура [открыла|завела] уголовное дело
 E: The prosecutor's office has opened a criminal case.
 e: The [public prosecutor's office|prosecutor's office] [opened|has opened|initiated|has initiated|started|has started] a criminal case
 e: The [public prosecutor's office|prosecutor's office] [filed|has filed|brought|has brought] criminal charges
@@ -285,7 +299,7 @@ W: 33
 R: Обвиняемый отказался отвечать на вопросы.
 r: [Обвиняемый отказался|Обвиняемая отказалась] [отвечать|ответить] на вопросы
 E: The accused refused to answer questions.
-e: The [accused|defendant] refused to answer [questions|the questions|any questions]
+e: The [accused|defendant] [refused|declined] to answer [questions|the questions|any questions]
 D: 1
 W: 32
 
@@ -305,18 +319,19 @@ D: 2
 W: 71 70
 
 R: Мошеннику предъявили обвинение в краже.
-r: [Мошеннику предъявили|Мошеннику было предъявлено] обвинение в краже
+r: [Мошеннику предъявили|Мошеннику было предъявлено|Мошеннику предъявлено] обвинение в краже
 r: Мошенника обвинили в краже
 E: The con artist has been charged with theft.
 e: The [con artist|swindler|scammer|con man|fraudster] [has been|was] charged with theft
 e: They [charged|have charged] the [con artist|swindler|scammer|con man|fraudster] with theft
+e: The [con artist|swindler|scammer|con man|fraudster] [has been|was] [accused of|indicted for] theft
 D: 2
 W: 47 31 25 17
 
 R: В суде прокуратура не смогла доказать обвинение.
-r: {[в суде|на суде] ; прокуратура не смогла доказать обвинение}
-r: Прокуратура [в суде|на суде] не смогла доказать обвинение
-r: Прокуратура не смогла [в суде|на суде] доказать обвинение
+r: {[в суде|на суде] ; прокуратура не [смогла|могла] доказать обвинение}
+r: Прокуратура [в суде|на суде] не [смогла|могла] доказать обвинение
+r: Прокуратура не [смогла|могла] [в суде|на суде] доказать обвинение
 E: In court the prosecution could not prove the charge.
 e: {in court ; the [prosecution|prosecutor's office|public prosecutor's office] [could not|was not able to|was unable to|failed to] prove the [charge|charges|accusation]}
 D: 2
@@ -327,29 +342,30 @@ W: 72 56 11 31
 R: Суд начнётся в понедельник.
 r: [В понедельник начнётся суд|В понедельник суд начнётся|Суд начинается в понедельник|В понедельник начинается суд]
 E: The trial will begin on Monday.
-e: The [trial|court hearing|hearing] [will begin|will start|is going to begin|is going to start|begins|starts|is beginning|is starting] on Monday
+e: The [trial|court hearing|hearing] [will begin|will start|is going to begin|is going to start|begins|starts|is beginning|is starting] (on) Monday
+e: On Monday the [trial|court hearing|hearing] [will begin|will start|is going to begin|is going to start|begins|starts|is beginning|is starting]
 D: 1
 W: 72
 
 R: Судья была очень строгой.
-r: Судья [был очень строгим|была очень строгой|был очень строгий|была очень строгая]
+r: Судья [был очень строгим|была очень строгой|был очень строгий|была очень строгая|был очень строг|была очень строга]
 E: The judge was very strict.
 e: The judge was very [strict|harsh|tough|severe|stern]
 D: 1
 W: 73
 
 R: На суде обвиняемый полностью признал свою вину.
-r: {на суде ; обвиняемый полностью признал [свою|] вину}
-r: На суде обвиняемый признал [свою|] вину полностью
-r: Обвиняемый [на суде полностью признал|полностью признал на суде] [свою|] вину
+r: {[на суде|в суде] ; обвиняемый полностью признал [свою|] вину}
+r: [На суде|В суде] обвиняемый признал [свою|] вину полностью
+r: Обвиняемый [[на суде|в суде] полностью признал|полностью признал [на суде|в суде]] [свою|] вину
 E: At the trial the accused fully admitted his guilt.
-e: {[at the trial|at trial|in court|during the trial] ; the [accused|defendant] [fully admitted|completely admitted|fully acknowledged|fully confessed] his guilt}
-e: {[at the trial|at trial|in court|during the trial] ; the [accused|defendant] admitted his guilt [fully|completely|in full]}
+e: {[at the trial|at trial|in court|during the trial] ; the [accused|defendant] [fully admitted|completely admitted|fully acknowledged|fully confessed] [his|] guilt}
+e: {[at the trial|at trial|in court|during the trial] ; the [accused|defendant] admitted [his|] guilt [fully|completely|in full]}
 D: 2
 W: 53 2 32
 
 R: Суд признал вину обоих братьев.
-r: Суд признал [вину обоих братьев|обоих братьев виновными]
+r: Суд признал [вину обоих братьев|обоих братьев виновными|виновными обоих братьев]
 E: The court found both brothers guilty.
 e: The court found [both brothers|both of the brothers|the two brothers] guilty
 D: 2
@@ -357,33 +373,39 @@ W: 54 2 72
 
 R: Приговор убийце вынесут на следующей неделе.
 r: [Приговор убийце вынесут на следующей неделе|На следующей неделе убийце вынесут приговор|Убийце вынесут приговор на следующей неделе|На следующей неделе вынесут приговор убийце]
+r: [Приговор убийце будет вынесен|Убийце будет вынесен приговор] на следующей неделе
+r: На следующей неделе [приговор убийце будет вынесен|убийце будет вынесен приговор|будет вынесен приговор убийце]
+r: {на следующей неделе ; суд вынесет [приговор убийце|убийце приговор]}
 E: The murderer will be sentenced next week.
-e: {next week ; the [murderer|killer] will be sentenced}
+e: {next week ; the [murderer|killer] [will be|is going to be] sentenced}
 e: {next week ; [the court|the judge|they] will [sentence the [murderer|killer]|pass sentence on the [murderer|killer]]}
+e: {next week ; sentence will be passed on the [murderer|killer]}
 D: 2
 W: 5 51 77
 
 R: Суд приговорил грабителя к шести годам тюремного заключения.
 r: Суд приговорил грабителя к [шести|6] годам [тюремного заключения|заключения|тюрьмы|лишения свободы]
 E: The court sentenced the robber to six years in prison.
-e: The court sentenced the [robber|mugger|burglar] to six years [in prison|of imprisonment|in jail|of incarceration|behind bars]
+e: The court sentenced the [robber|mugger|burglar] to six years [in prison|of imprisonment|imprisonment|in jail|of incarceration|behind bars]
 D: 2
 W: 52 7 15
 
 R: Какая мера наказания ждёт этого человека?
-r: [Какая мера наказания|Какое наказание] ждёт [этого человека|этого мужчину]
+r: [Какая мера наказания|Какое наказание] [ждёт|ожидает] [этого человека|этого мужчину]
 E: What punishment awaits this man?
-e: What [punishment|sentence|penalty] [awaits|is waiting for] [this|that] [man|person]
+e: What (kind of) [punishment|sentence|penalty] [awaits|is waiting for] [this|that] [man|person]
 e: What [punishment|sentence|penalty] [does|will] [this|that] [man|person] face
 e: What [punishment|sentence|penalty] is [this|that] [man|person] facing
 D: 2
 W: 23 26
 
 R: Доказательств было мало, однако суд признал его вину.
-r: Доказательств было мало, [однако|но] суд [признал его вину|признал его виновным]
+r: [Доказательств было мало|Было мало доказательств], [однако|но] суд [признал его вину|признал его виновным]
+r: Хотя [доказательств было мало|было мало доказательств], суд [признал его вину|признал его виновным]
 E: There was little evidence; however, the court found him guilty.
 e: There was [little|not much] evidence [but|yet] the court [still|nevertheless|] found him guilty
 e: There was [little|not much] evidence however the court found him guilty
+e: Although there was [little|not much] evidence the court found him guilty
 D: 3
 W: 40 10 54 2
 
@@ -393,18 +415,19 @@ R: Он получил условный срок.
 r: [Он получил|Ему дали] условный срок
 E: He got a suspended sentence.
 e: He [got|received|was given] [a suspended sentence|probation|a probationary sentence]
+e: He was put on probation
 D: 1
 W: 79
 
 R: Мой дядя сидел в тюрьме.
-r: [Мой|] дядя [сидел|был] в тюрьме
+r: [Мой|] дядя [сидел|был] [в тюрьме|за решёткой]
 E: My uncle was in prison.
 e: My uncle [was in prison|has been in prison|was in jail|has been in jail|did time|did time in prison|served time|served time in prison]
 D: 1
 W: 74
 
 R: Его посадили в тюрьму на десять лет.
-r: Его посадили [в тюрьму|за решётку] на [десять|10] лет
+r: Его посадили [[в тюрьму|за решётку] на [десять|10] лет|на [десять|10] лет [в тюрьму|за решётку]]
 r: Его на [десять|10] лет посадили [в тюрьму|за решётку]
 E: He was sent to prison for ten years.
 e: He was [sent to prison|put in prison|put behind bars|imprisoned|locked up|jailed|sent to jail|put in jail] for ten years
@@ -413,8 +436,9 @@ D: 2
 W: 60 74
 
 R: Он уже восемь лет сидит за решёткой.
-r: Он уже [восемь|8] лет [сидит|находится|] за решёткой
-r: Он [сидит|находится|] за решёткой уже [восемь|8] лет
+r: Он уже [восемь|8] лет [сидит|находится|] [за решёткой|в тюрьме]
+r: Он [сидит|находится|] [за решёткой|в тюрьме] уже [восемь|8] лет
+r: Уже [восемь|8] лет он [сидит|находится|] [за решёткой|в тюрьме]
 E: He has been behind bars for eight years now.
 e: He has been [behind bars|in prison|in jail] for eight years [already|now|]
 e: He has already been [behind bars|in prison|in jail] for eight years
@@ -423,7 +447,7 @@ W: 12
 
 R: На какой срок его посадили?
 r: На какой срок его посадили [в тюрьму|за решётку]
-r: На сколько его посадили [в тюрьму|за решётку|]
+r: На сколько (лет) его посадили [в тюрьму|за решётку|]
 E: How long was he sent to prison for?
 e: How long was he [sent to prison|put in prison|put behind bars|jailed|locked up|sent to jail|put in jail] for
 e: How long was he [imprisoned|jailed|locked up]
@@ -433,7 +457,7 @@ D: 2
 W: 69 60
 
 R: Суд лишил водителя прав на год.
-r: Суд [лишил водителя [прав|водительских прав] на год|на год лишил водителя [прав|водительских прав]]
+r: Суд [лишил водителя [прав|водительских прав|водительского удостоверения] на год|на год лишил водителя [прав|водительских прав|водительского удостоверения]]
 E: The court took away the driver's license for a year.
 e: The court [took away|suspended|revoked] the driver's license for [a|one] year
 e: The court took the driver's license away for [a|one] year
@@ -442,7 +466,7 @@ D: 2
 W: 21
 
 R: Лишение свободы — не единственная мера наказания.
-r: [Лишение свободы|Тюремное заключение|Заключение] (это) [не единственная мера наказания|не единственное наказание]
+r: [Лишение свободы|Тюремное заключение|Заключение] (это) [не единственная мера наказания|не единственное наказание|не единственный вид наказания]
 E: Incarceration is not the only form of punishment.
 e: [Incarceration|Imprisonment|Prison|Confinement|Deprivation of freedom|Deprivation of liberty] is not the only [punishment|form of punishment|kind of punishment|type of punishment|penalty|sentence]
 D: 2
@@ -450,6 +474,7 @@ W: 22 62 23
 
 R: За нарушение правил водитель заплатил штраф.
 r: {за нарушение правил ; водитель заплатил штраф}
+r: Водитель заплатил штраф за то, что нарушил правила
 E: The driver paid a fine for breaking the rules.
 e: {the driver paid a fine ; for [breaking|violating] the [rules|traffic rules]}
 e: The driver was fined for [breaking|violating] the [rules|traffic rules]
@@ -457,10 +482,11 @@ D: 2
 W: 81
 
 R: После пяти лет в тюрьме он наконец вышел на свободу.
-r: {после [пяти|5] лет в тюрьме ; он наконец [вышел на свободу|оказался на свободе]}
+r: {после [пяти|5] лет [в тюрьме|тюрьмы] ; он наконец [вышел на свободу|оказался на свободе]}
+r: {после [пяти|5] лет [в тюрьме|тюрьмы] ; его наконец освободили}
 E: After five years in prison he was finally released.
-e: {after five years in prison ; he was finally [released|set free|freed]}
-e: {after five years in prison ; he finally [got out|came out|walked free|went free|was released]}
+e: {after five years in [prison|jail] ; he was finally [released|set free|freed]}
+e: {after five years in [prison|jail] ; he finally [got out|came out|walked free|went free|was released]}
 D: 3
 W: 62 74
 
@@ -474,7 +500,7 @@ D: 2
 W: 0 32
 
 R: Убийство — более тяжкое преступление, чем кража.
-r: Убийство (это) более тяжкое преступление, чем кража
+r: Убийство (это) более [тяжкое|серьёзное|тяжёлое] преступление, чем кража
 E: Murder is a more serious crime than theft.
 e: [Murder|Homicide] is a [more serious|graver|worse] [crime|offense] than [theft|stealing]
 D: 2
@@ -485,13 +511,13 @@ r: [Украденную машину|Украденный автомобиль]
 r: В лесу [нашли|обнаружили] [украденную машину|украденный автомобиль]
 r: [Украденная машина была найдена|Украденная машина была обнаружена|Украденный автомобиль был найден|Украденный автомобиль был обнаружен] в лесу
 E: The stolen car was found in the forest.
-e: The stolen car was [found|discovered] in [the forest|a forest|the woods]
+e: The stolen car [was|has been] [found|discovered] in [the forest|a forest|the woods]
 e: [They|The police|Someone] found the stolen car in [the forest|a forest|the woods]
 D: 2
-W: 18 34
+W: 18
 
 R: Сержант, который видел ограбление, стал главным свидетелем.
-r: Сержант, [который видел|видевший] ограбление, стал главным свидетелем
+r: Сержант, [который видел|который увидел|видевший] ограбление, стал главным свидетелем
 E: The sergeant who saw the robbery became the main witness.
 e: The sergeant [who|that] [saw|had seen|witnessed|had witnessed] the [robbery|mugging|burglary] became the [main|key|chief|principal|star] witness
 D: 3
@@ -499,25 +525,29 @@ W: 61 39
 
 R: Узнав правду, мать обратилась к адвокату.
 r: Узнав правду, [мать|мама] обратилась к адвокату
+r: [Мать|Мама], узнав правду, обратилась к адвокату
 r: Когда [мать|мама] узнала правду, она обратилась к адвокату
 E: Having learned the truth, the mother turned to an attorney.
 e: [Having learned|Having found out|After learning|After finding out|Upon learning|On learning|Learning] the truth [the|his|her|my] [mother|mom] [turned to|went to|contacted|consulted] [an attorney|a lawyer]
 e: [After|When|Once] [the|his|her|my] [mother|mom] [learned|found out] the truth she [turned to|went to|contacted|consulted] [an attorney|a lawyer]
+e: [The|His|Her|My] [mother|mom] [having learned|having found out|after learning|after finding out|upon learning|on learning] the truth [turned to|went to|contacted|consulted] [an attorney|a lawyer]
 D: 3
 W: 35 0
 
 R: Совершая преступление, многие не думают о наказании.
 r: Совершая [преступление|преступления], многие (люди) не думают о наказании
 r: Многие (люди), совершая [преступление|преступления], не думают о наказании
+r: Многие (люди) не думают о наказании, совершая [преступление|преступления]
 E: When committing a crime, many people don't think about the punishment.
-e: [When committing|While committing|Committing|When they commit|When they are committing] [a crime|crimes] many people [do not think|are not thinking] about [the punishment|punishment|the penalty]
-e: Many people [do not think|are not thinking] about [the punishment|punishment|the penalty] [when|while] [committing|they commit|they are committing] [a crime|crimes]
+e: [When committing|While committing|Committing|When they commit|When they are committing] [a crime|crimes] many (people) [do not think|are not thinking] about [the punishment|punishment|the penalty]
+e: Many (people) [do not think|are not thinking] about [the punishment|punishment|the penalty] [when|while] [committing|they commit|they are committing] [a crime|crimes]
 D: 3
 W: 67 48 26
 
 R: Если вы нарушите закон, вам придётся заплатить штраф.
-r: [Если вы нарушите закон, вам|Если ты нарушишь закон, тебе] придётся заплатить штраф
+r: [Если вы нарушите закон, (то) вам|Если ты нарушишь закон, (то) тебе] придётся заплатить штраф
 r: [Вам придётся заплатить штраф, если вы нарушите закон|Тебе придётся заплатить штраф, если ты нарушишь закон]
+r: [Если вы нарушите закон, (то) вы должны будете|Если ты нарушишь закон, (то) ты [должен|должна] будешь] заплатить штраф
 E: If you break the law, you'll have to pay a fine.
 e: {if you [break|violate] the law ; you [will|are going to] have to pay a fine}
 D: 3

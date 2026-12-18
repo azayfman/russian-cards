@@ -1,28 +1,28 @@
 # gov106 | Сказываться на чём, справляться с чем, применять для чего | {Сказываться на} + prepositional. {Справляться с}, {работать над}, {заниматься} + instrumental. {Предназначаться для}, {применять для}, {умереть от}, {лечить от}, {состоять из} + genitive. {Исследование}, {освоение}, {открытие} + genitive.
-Курение отрицательно сказывается на {здоровье|здоровье}. = Smoking has a harmful effect on health.
+Курение отрицательно сказывается на {здоровье|здоровье|здоро'вья, здоро'вью, здоро'вьем}. = Smoking has a harmful effect on health.
 Плохой сон сказывается на {давлении|давление}. = Poor sleep affects blood pressure.
 Образ жизни сказывается на {работе|работа} сердца. = Lifestyle affects the working of the heart.
 Врачи справились с {болезнью|болезнь}. = The doctors got the better of the illness.
 Искусственный интеллект легко справляется с этой {задачей|задача}. = Artificial intelligence copes easily with this task.
 Учёные работают над новым {лекарством|лекарство}. = Scientists are working on a new medicine.
-Он всю жизнь занимается {хирургией|хирургия}. = He has been in surgery all his life.
+Он всю жизнь занимается {хирургией|хирургия}. = He has practiced surgery all his life.
 Это помещение предназначается для {опытов|опыт}. = This room is intended for experiments.
 Оборудование предназначено для сложных {операций|операция} на сердце. = The equipment is designed for complex heart operations.
 Рентген применяют для {исследования|исследование} лёгких. = X-rays are used to examine the lungs.
 Этот метод применяют в {хирургии|хирургия}. = This method is used in surgery.
 Он умер от {рака|рак}. = He died of cancer.
-Её лечат от {опухоли|опухоль}. = She is being treated for a tumour.
+Её лечат от {опухоли|опухоль}. = She is being treated for a tumor.
 Мясо состоит из {белков|белок} и жиров. = Meat consists of proteins and fats.
 Исследование {Луны|Луна} продолжается. = The exploration of the Moon continues.
 Освоение {космоса|космос} стоит дорого. = The exploration of space is expensive.
 Открытие {рентгена|рентген} изменило медицину. = The discovery of X-rays changed medicine.
-Больному сделали анализ {крови|кровь}. = The patient was given a blood test.
+Больному сделали анализ {крови|кровь|кровь, кро'вью}. = The patient was given a blood test.
 Хирург сделал операцию {ребёнку|ребёнок}. = The surgeon operated on the child.
 Учёные трудятся на благо {общества|общество}. = Scientists labor for the good of society.
 Полёт на {Луну|Луна} длился три дня. = The flight to the Moon lasted three days.
 Многое зависит от образа {жизни|жизнь}. = Much depends on one's way of life.
 Врач предупредил больного об {операции|операция}. = The doctor warned the patient about the operation.
-Наука изучает строение {Вселенной|Вселенная|Вселенная, Вселе'нную, Вселе'нные}. = Science studies the structure of the universe.
+Наука изучает строение {Вселенной|Вселенная|Вселе'нная, Вселе'нную}. = Science studies the structure of the universe.
 У неё проблемы с {давлением|давление}. = She has problems with her blood pressure.
 Рак бросает вызов современной {медицине|медицина}. = Cancer is a challenge to modern medicine.
 В рисе много {углеводов|углеводы|углеводы, углеводам, углеводах}. = Rice contains a lot of carbohydrates.
@@ -33,13 +33,13 @@
 Этот аппарат применяют для {операций~операции|операция} на сердце. = This device is used for heart operations.
 Она занимается {исследованиями~исследованием|исследование} крови. = She does research on blood.
 Эти аппараты предназначаются для сельских {больниц|больница}. = These devices are intended for country hospitals.
-Плохая еда сказывается на {крови|кровь}. = Poor food affects the blood.
+Плохая еда сказывается на {крови|кровь|кровь, кро'вью}. = Poor food affects the blood.
 Организм сам справляется с {болезнью|болезнь}. = The body copes with the illness by itself.
 Лаборатория работает над {созданием|создание} искусственной крови. = The laboratory is working on creating artificial blood.
 
 # adv106 | Adverb or adjective | A word that describes an action is an adverb in {-о}: {операция прошла успешно}. A word that describes a thing is an adjective and agrees with it: {успешная операция}.
 Курение {отрицательно|отрицательный|отрицательный, отрицательное, отрицательная} сказывается на лёгких. = Smoking has a harmful effect on the lungs.
-Спорт {положительно|положительный|положительный, положительное, положительная} влияет на давление. = Sport has a beneficial effect on blood pressure.
+Спорт {положительно|положительный|положительный, положительное, положительная} влияет на давление. = Sports have a beneficial effect on blood pressure.
 Анализ дал {отрицательный|отрицательный|отрицательно, отрицательная, отрицательное} результат. = The test gave a negative result.
 Врач {внимательно|внимательный|внимательный, внимательная, внимательное} изучил рентген. = The doctor studied the X-ray carefully.
 Это {важное|важный|важно, важная, важный} открытие. = This is an important discovery.
@@ -50,7 +50,7 @@
 Давление {резко|резкий|резкий, резкое, резкая} упало. = The pressure fell sharply.
 У больного {высокое|высокий|высоко, высокая, высокий} давление. = The patient has high blood pressure.
 Наука развивается очень {быстро|быстрый|быстрый, быстрое, быстрая}. = Science is developing very fast.
-Опухоль {медленно|медленный|медленный, медленная, медленное} растёт. = The tumour is growing slowly.
+Опухоль {медленно|медленный|медленный, медленная, медленное} растёт. = The tumor is growing slowly.
 Это {разнообразная|разнообразный|разнообразно, разнообразный, разнообразное} пища: в ней есть белки и углеводы. = This is a varied diet: it has proteins and carbohydrates.
 Хирург работал {быстро|быстрый|быстрый, быстрая, быстрое} и точно. = The surgeon worked quickly and precisely.
 Новое лекарство действует {медленно|медленный|медленный, медленная, медленные}. = The new medicine acts slowly.
@@ -69,7 +69,7 @@
 Белки являются {основой|основа} жизни. = Proteins are the basis of life.
 Искусственный интеллект станет {помощником|помощник} врача. = Artificial intelligence will become the doctor's assistant.
 Опыт оказался {успешным|успешный}. = The experiment turned out to be successful.
-Опухоль оказалась {неопасной|неопасный}. = The tumour turned out to be harmless.
+Опухоль оказалась {неопасной|неопасный}. = The tumor turned out to be harmless.
 Операция считается {трудной|трудный}. = The operation is considered difficult.
 Задача казалась {простой|простой}. = The task seemed simple.
 Она стала первой {женщиной|женщина} в космосе. = She became the first woman in space.
@@ -108,7 +108,7 @@
 Не {применяйте|применять / применить|применяете, примените, применить} это лекарство без врача. = Do not use this medicine without a doctor.
 Учёным удалось {определить|определять / определить} причину болезни. = The scientists managed to determine the cause of the illness.
 Он {изобрёл|изобретать / изобрести} новый прибор и получил патент. = He invented a new instrument and got a patent.
-Опухоль {исчезла|исчезать / исчезнуть} после лечения. = The tumour disappeared after treatment.
+Опухоль {исчезла|исчезать / исчезнуть} после лечения. = The tumor disappeared after treatment.
 Вчера учёные точно {определили|определять / определить} возраст находки. = Yesterday the scientists precisely determined the age of the find.
 Раньше врачи {определяли|определять / определить} болезнь только по анализу крови. = Doctors used to identify the illness only by a blood test.
 Хирург впервые {применил|применять / применить} новый метод и спас больного. = The surgeon used the new method for the first time and saved the patient.
@@ -124,7 +124,7 @@
 Врач {измерит|измерить} температуру. = The doctor will take the temperature.
 Этот прибор {измеряет|измерять} давление крови. = This instrument measures blood pressure.
 Я {определю|определить} причину сам. = I will determine the cause myself.
-Анализ {определит|определить}, есть ли опухоль. = The test will determine whether there is a tumour.
+Анализ {определит|определить}, есть ли опухоль. = The test will determine whether there is a tumor.
 Как учёные {определяют|определять} возраст планет? = How do scientists determine the age of planets?
 Я {применю|применить} другой метод. = I will use another method.
 Хирург {применит|применить} новое оборудование. = The surgeon will use the new equipment.
@@ -154,20 +154,20 @@
 Они {справятся|справиться} с любой проблемой. = They will cope with any problem.
 Шум плохо {сказывается|сказываться} на работе мозга. = Noise has a bad effect on the working of the brain.
 
-# part106 | Conducted, discovered, measured | The long participle agrees with its noun: {исследование, проведённое учёными}. The short form is the predicate: {опыт проведён}, {опухоль удалена}.
+# part106 | Conducted, discovered, measured | The long participle agrees with its noun: {исследование, проведённое учёными}. The short form is the predicate: {опыт проведён}, {опухоль удалена}. Active participles ({-щий}, {-вший}) name the doer: {учёный, сде'лавший открытие}; passive ones ({-емый}, {-нный}) name what is done: {открытие, сде'ланное учёным}.
 Исследование, {проведённое|провести|прове'дший, проведённый, проведённого} учёными, дало новые данные. = The study conducted by the scientists yielded new data.
 Оборудование, {предназначенное|предназначить|предназна'чивший, предназначенный, предназначенного} для операций, стоит миллионы. = Equipment designed for operations costs millions.
 Метод, {применя'емый|применять|применя'ющий, применя'емая, применя'емого} в хирургии, очень точный. = The method used in surgery is very precise.
-Опухоль, {обнару'женная|обнаружить|обнару'жившая, обнару'женный, обнару'женную} на рентгене, оказалась маленькой. = The tumour found on the X-ray turned out to be small.
-Учёные, {изуча'ющие|изучать|изуча'ющих, изуча'емые, изуча'ющим} Вселенную, сделали открытие. = The scientists who study the universe have made a discovery.
+Опухоль, {обнару'женная|обнаружить|обнару'жившая, обнару'женный, обнару'женную} на рентгене, оказалась маленькой. = The tumor found on the X-ray turned out to be small.
+Учёные, {изуча'ющие|изучать|изуча'ющих, изуча'емые, изуча'ющим} Вселе'нную, сделали открытие. = The scientists who study the universe have made a discovery.
 Открытие, {сде'ланное|сделать|сде'лавшее, сде'ланный, сде'ланного} в прошлом году, удивило всех. = The discovery made last year surprised everyone.
-Ребёнок, {родившийся|родиться|родившаяся, родившегося, рождённого} после искусственного оплодотворения, здоров. = The child born after artificial insemination is healthy.
+Ребёнок, {родившийся|родиться|родившаяся, родившегося, рождённого} после искусственного оплодотворе'ния, здоров. = The child born after artificial insemination is healthy.
 Давление, {измеренное|измерить|изме'рившее, измеренный, измеренного} утром, было нормальным. = The blood pressure taken in the morning was normal.
 Врачи говорили о больных, {спра'вившихся|справиться|спра'вившиеся, спра'вившимся, спра'вившимися} с раком. = The doctors spoke of patients who had beaten cancer.
 Мы работаем на оборудовании, {усовершенствованном|усовершенствовать|усовершенствованное, усовершенствованного, усоверше'нствовавшем} нашими инженерами. = We work on equipment improved by our engineers.
 Опыт {проведён|провести|проведена, проведено, проведены} успешно. = The experiment has been carried out successfully.
 Открытие {сделано|сделать|сделан, сделана, сделаны} случайно. = The discovery was made by chance.
-Опухоль {удалена|удалить|удалён, удалено, удалены}. = The tumour has been removed.
+Опухоль {удалена|удалить|удалён, удалено, удалены}. = The tumor has been removed.
 Оборудование {установлено|установить|установлен, установлена, установлены} в новом помещении. = The equipment has been installed in the new room.
 Причина болезни {определена'|определить|определён, определено', определены}. = The cause of the illness has been determined.
 Метод {усовершенствован|усовершенствовать|усовершенствована, усовершенствовано, усовершенствованы}. = The method has been improved.
@@ -178,7 +178,7 @@
 Лекарство, {со'зданное|создать|со'зданный, со'зданного, созда'вшее} в этой лаборатории, спасло тысячи людей. = The medicine created in this laboratory has saved thousands of people.
 Опыт, {проведённый|провести|проведённое, проведённого, прове'дший} на прошлой неделе, не удался. = The experiment carried out last week failed.
 Врач посмотрел на давление, {измеренное|измерить|измеренный, измеренного, изме'рившее} утром. = The doctor looked at the pressure measured in the morning.
-Учёные говорят об опухоли, {на'йденной|найти|на'йденная, на'йденную, наше'дшей} у больного. = The scientists are talking about a tumour found in the patient.
+Учёные говорят об опухоли, {на'йденной|найти|на'йденная, на'йденную, наше'дшей} у больного. = The scientists are talking about a tumor found in the patient.
 Аппарат, {усовершенствованный|усовершенствовать|усовершенствованного, усовершенствованному, усоверше'нствовавший} инженерами, работает тише. = The device improved by the engineers runs more quietly.
 Метод, {применя'емый|применять|применя'емого, применя'емая, применя'ющий} в хирургии, очень точен. = The method used in surgery is very precise.
 В помещении, {предназначенном|предназначить|предназначенный, предназначенного, предназна'чившем} для опытов, всегда холодно. = In the room intended for experiments it is always cold.
@@ -186,7 +186,7 @@
 Мы читаем об операции, {сде'ланной|сделать|сде'ланная, сде'ланную, сде'лавшей} роботом. = We are reading about an operation performed by a robot.
 Учёный, {сде'лавший|сделать|сде'лавшего, сде'лавшему, сде'ланный} это открытие, получил премию. = The scientist who made this discovery received a prize.
 
-# gp106 | Many discoveries, many experiments: genitive plural | After {много}, {несколько}, {сколько}, {сотни} and numbers from five up: {исследований}, {открытий}, {опытов}, {операций}, {белков}.
+# gp106 | Many discoveries, many experiments: genitive plural | After {много}, {несколько}, {сколько}, {сотни}, {нет} and numbers from five up: {исследований}, {открытий}, {опытов}, {операций}, {белков}.
 Учёные провели сотни {исследований|исследование}. = Scientists have carried out hundreds of studies.
 В двадцатом веке было сделано много {открытий|открытие}. = Many discoveries were made in the twentieth century.
 Он поставил тысячу {опытов|опыт}. = He conducted a thousand experiments.

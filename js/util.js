@@ -23,7 +23,9 @@ export const dayAdd = (ts, n) => { const d = new Date(ts - CUT); d.setHours(0, 0
 export const daysBetween = (a, b) => Math.round((dstart(b) - dstart(a)) / DAYMS);
 
 // ----- text
-export const plain = s => String(s ?? '').replace(/́/g, '');
+// Text pasted from a PDF may carry й and ё as two characters, or a grave or spacing acute as the stress mark: those are folded
+// first (the course data has none of them, so card ids do not move).
+export const plain = s => { s = String(s ?? ''); if (/[\u0300\u0306\u0308\u00b4]/.test(s)) s = s.replace(/[\u0300\u00b4]/g, '').normalize('NFC'); return s.replace(/́/g, ''); };
 export const norm = s => plain(s).toLowerCase().replace(/ё/g, 'е');
 export const VOWELS = 'аеёиоуыэюяАЕЁИОУЫЭЮЯ';
 export const isVowel = ch => VOWELS.includes(ch);

@@ -71,7 +71,7 @@ x He got married long ago.
 ! «Женат» is said only of a man; a woman is «замужем». So the form of the word gives the speaker's sex as well.
 
 [main] У нас в семье день рождения — главный праздник. В этот день нельзя работать, нельзя сердиться, и все должны позвонить, даже те, кто живёт на другом конце страны.
-= In our family a birthday is the main holiday. On that day you may not work, you may not be cross, and everyone must call, even those who live at the other end of the country.
+= In our family a birthday is the main holiday. On that day you may not work, you may not get angry, and everyone must call, even those who live at the other end of the country.
 ? What is the main idea?
 + In this family a birthday is a serious occasion with rules that everyone keeps.
 ~ Birthdays matter a great deal in this family.
@@ -165,7 +165,7 @@ x The grandfather's own.
 ? What does «упрямый» mean?
 + Stubborn: he will not change his mind.
 ~ Hard to argue with.
-- Clever.
+- Smart.
 x Easily persuaded by anyone who argues with him.
 ! The colon explains the word: once he has decided, argument is useless.
 

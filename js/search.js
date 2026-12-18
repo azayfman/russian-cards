@@ -40,7 +40,7 @@ async function collect(partial) {
   for (const [n, x] of Object.entries(g.lessons || {})) grammar.push({ attr: 'data-act="grammar" data-n="' + (+n) + '"', title: x.title, body: x.body });
   for (const x of g.ref || []) grammar.push({ attr: 'data-act="gref" data-id="' + esc(x.id) + '"', title: x.title, body: x.body });
   for (const [n, rows] of Object.entries(sentences)) for (const [ru, en] of rows) texts.push({ ru: true, title: ru.replace(/[{}]/g, ''), body: en, en, n: +n, go: 'data-act="phrases" data-n="' + (+n) + '"', goLabel: 'All phrases of this lesson' });
-  const lessons = ALL_LESSONS().filter(n => !isCustom(n) && D.lessons[n]).map(n => ({ n, title: (n >= THEM0 ? 'Thematic unit ' + (n - 100) : 'Lesson ' + n) + ' · ' + lessonName(n), body: lessonRu(n), extra: n >= THEM0 ? 'thematic unit ' + (n - 100) + ' t' + (n - 100) : 'lesson ' + n + ' l' + n }));
+  const lessons = ALL_LESSONS().filter(n => !isCustom(n) && D.lessons[n]).map(n => ({ n, title: (n >= THEM0 ? 'Thematic unit ' + (n - 100) : 'Lesson ' + n) + ' · ' + lessonName(n), body: lessonRu(n), extra: n >= THEM0 ? 'thematic unit ' + (n - 100) + ' t' + (n - 100) : 'lesson ' + n + ' l' + n + ' урок ' + n }));
   const keyed = a => { for (const x of a) x.key = skey(x.title + ' ' + x.body + ' ' + (x.extra || '')); return a; };
   keyed(grammar); keyed(lessons); keyed(texts);
   idx = { forms, grammar, lessons, texts, missing: 0, done: false }; partial();      // forms, grammar and phrases can be searched now
@@ -71,7 +71,7 @@ const RX = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function hl(text, words, ru) {
   text = String(text ?? ''); const pats = words.filter(w => w.length > 1 || words.length === 1).map(w => [...w].map(ch => (ch === 'е' ? '[её]' : RX(ch)) + '\u0301?').join(''));
   const parts = pats.length ? text.split(new RegExp('(' + pats.join('|') + ')', 'iu')) : [text];
-  const h = parts.map((p, i) => { let x = esc(p); if (ru) x = x.replace(/([а-яёА-ЯЁ])\u0301/g, '<span class="st">$1</span>').replace(/\u0301/g, ''); return i % 2 ? `<mark ${MK}>${x}</mark>` : x; }).join('');
+  const h = parts.map((p, i) => { let x = esc(p); x = x.replace(/([а-яёА-ЯЁ])\u0301/g, '<span class="st">$1</span>').replace(/\u0301/g, ''); return i % 2 ? `<mark ${MK}>${x}</mark>` : x; }).join('');
   return ru ? '<span class="ruw">' + h + '</span>' : h;
 }
 // A short piece of a long text around the first word found.
@@ -132,7 +132,7 @@ function preview(x) {
   <button class="btn p full" style="margin-top:14px" ${x.go}>${esc(x.goLabel)}</button>`, null, { push: true });
 }
 export function openSearch() {
-  sheet(sheetHead('Search the course') + `<div class="search">${ic('search')}<input class="inp" id="allSearch" type="search" placeholder="Russian or English" value="${esc(Q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search the course"></div><p class="note" id="searchStatus" role="status" aria-live="polite" style="margin:6px 4px 0;min-height:1em"></p><div id="searchHits"></div>`);
+  sheet(sheetHead('Search the course') + `<div class="search">${ic('search')}<input class="inp" id="allSearch" type="search" placeholder="Russian or English" value="${esc(Q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search the course"></div><p class="note" id="searchStatus" role="status" aria-live="polite" style="margin:6px 4px 0;min-height:1em"></p><div id="searchHits"></div>`, null, { back: render });      // back from a card or a note: draw the hits again, the index may have grown meanwhile
   const input = $('#allSearch'); input.focus(); if (Q) input.select(); render();
   (loading ??= collect(render)).then(d => { if (d.missing) loading = null; render(); }).catch(() => { loading = null; const o = $('#searchHits'); if (o) o.insertAdjacentHTML('beforeend', '<p class="note">Some course material is unavailable.</p>'); });
 }

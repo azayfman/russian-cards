@@ -1,40 +1,40 @@
 @ Спор о проливе | международный обзор | The dispute over the strait
-Пролив Узкий, разделяющий Северную Ладонию и Мерийскую республику, шириной всего сорок километров. Сто лет граница проходила посередине, и это всех устраивало: кроме рыбы, делить было нечего.
-Всё изменилось три года назад, когда на дне пролива, ближе к мерийскому берегу, обнаружили крупное месторождение газа. Ладония заявила, что границу нужно проводить не по середине пролива, а по самой глубокой его части: в этом случае большая часть месторождения оказывается на её стороне. Мерия отвечает, что столетняя граница не может зависеть от того, что нашли под водой.
-Юристы видят сильные стороны у обеих позиций. Правило середины применяется чаще, но и правило глубины известно международному праву.
-Наблюдатели обращают внимание на другое. Добывать газ со дна пролива технически может только ладонская компания, а ближайший порт, способный принять этот газ, находится в Мерии. Иначе говоря, каждая сторона владеет половиной ключа. Это не гарантирует согласия, но делает его единственным выгодным исходом.
+Ширина пролива Узкий, разделяющего Северную Ладо'нию и Мери'йскую Республику, — всего сорок километров. Сто лет граница проходила посередине, и это всех устраивало: кроме рыбы, делить было нечего.
+Всё изменилось три года назад, когда на дне пролива, ближе к мерийскому берегу, обнаружили крупное месторождение газа. Ладо'ния заявила, что границу нужно проводить не по середине пролива, а по самой глубокой его части: в этом случае большая часть месторождения оказывается на её стороне. Ме'рия отвечает, что столетняя граница не может зависеть от того, что нашли под водой.
+Юристы видят сильные стороны у обеих позиций. Правило середины применяется чаще, но и правило глубины известно международному праву, хотя обычно его применяют к рекам.
+Наблюдатели обращают внимание на другое. Добывать газ со дна пролива технически может только ладо'нская компания, а ближайший порт, способный принять этот газ, находится в Ме'рии. Иначе говоря, каждая сторона владеет половиной ключа. Это не гарантирует согласия, но делает его единственным выгодным исходом.
 = The Narrow Strait, which separates Northern Ladonia and the Merian Republic, is only forty kilometers wide. For a hundred years the border ran down the middle, and that suited everyone: apart from fish there was nothing to divide.
 = Everything changed three years ago, when a large gas field was discovered on the bed of the strait, nearer the Merian shore. Ladonia declared that the border should be drawn not along the middle of the strait but along its deepest part: in that case the greater part of the field ends up on its side. Meria replies that a hundred-year-old border cannot depend on what has been found under the water.
-= Lawyers see strong points in both positions. The rule of the middle is applied more often, but the rule of depth too is known to international law.
+= Lawyers see strong points in both positions. The rule of the middle is applied more often, but the rule of depth too is known to international law, though it is usually applied to rivers.
 = Observers draw attention to something else. Technically, only a Ladonian company can extract gas from the bed of the strait, while the nearest port able to receive that gas is in Meria. In other words, each side holds half of the key. This does not guarantee agreement, but it makes agreement the only profitable outcome.
-* пролив — strait; разделяющий — which separates; ширина — width; посередине — down the middle; устраивать — to suit; дно — bed, bottom; обнаружить — to discover; месторождение — field, deposit; заявить — to declare; проводить границу — to draw a border; столетний — hundred-year-old; юрист — lawyer; позиция — position; правило — rule; применяться — to be applied; международное право — international law; наблюдатель — observer; добывать — to extract; технически — technically; способный — able; иначе говоря — in other words; владеть — to hold, own; ключ — key; гарантировать — to guarantee; согласие — agreement; выгодный — profitable; исход — outcome
+* пролив — strait; разделяющего — which separates; ширина — width; посередине — down the middle; устраивать — to suit; дно — bed, bottom; обнаружить — to discover; месторождение — field, deposit; заявить — to declare; проводить границу — to draw a border; столетний — hundred-year-old; юрист — lawyer; позиция — position; правило — rule; применяться — to be applied; международное право — international law; наблюдатель — observer; добывать — to extract; технически — technically; способный — able; иначе говоря — in other words; владеть — to hold, own; ключ — key; гарантировать — to guarantee; согласие — agreement; выгодный — profitable; исход — outcome; часть — part
 ? [main] What is the overview's conclusion about the dispute?
-+ Neither side can profit from the gas without the other, so agreement is the only outcome that pays. // One has the technology, the other the port.
-~ The two countries depend on each other. // True, but the overview draws a conclusion from that.
-- Ladonia is legally in the right, and the other side will sooner or later have to accept the new border. // Lawyers see strong points on both sides.
++ Agreement is the only outcome that pays. // One has the technology, the other the port: neither can profit alone.
+~ The two countries depend on each other for the gas. // True, but the overview draws a conclusion from that.
+- Ladonia is right in law, and Meria will have to accept it. // Lawyers see strong points on both sides.
 x The dispute will lead to war. // The text points to agreement as the profitable outcome.
 ^ каждая сторона владеет половиной ключа | делает его единственным выгодным исходом
 ? [cause] Why did a border accepted for a hundred years become disputed?
 + Gas was found under the strait, so the line now decides who owns it. // Before that, «кроме рыбы, делить было нечего».
 ~ The value of the strait changed. // True, but the text says what changed it.
 - Meria moved the border. // Meria defends the old border.
-x The strait itself has become much wider over the last hundred years. // Its width has not changed.
+x The strait has grown much wider in a hundred years. // Its width has not changed.
 ^ на дне пролива, ближе к мерийскому берегу, обнаружили крупное месторождение газа
-? [infer] Why does Ladonia propose the deepest part as the border?
-+ That line would put most of the gas field on its side. // «В этом случае большая часть месторождения оказывается на её стороне».
+? [cause] Why does Ladonia propose the deepest part as the border?
++ It would give Ladonia most of the gas field. // «В этом случае большая часть месторождения оказывается на её стороне».
 ~ Because that rule favors it. // True, but the text says how.
 - Because it is the rule used most often. // The rule of the middle is the commoner one.
 x Because the deepest part is exactly in the middle. // If it were, the proposal would change nothing.
 ^ в этом случае большая часть месторождения оказывается на её стороне
 ? [vocab] What does «каждая сторона владеет половиной ключа» mean here?
-+ Each has something the other needs in order to profit from the gas. // Ladonia can extract; Meria has the port.
-~ Neither side can manage alone. // True, and the text says what each one lacks.
++ Each needs the other to profit. // Ladonia can extract; Meria has the port.
+~ Ladonia has the company that can extract the gas. // True, but that is only one half of the key: the port is Meria's.
 - The field is divided exactly in half. // The division of the field is what they dispute.
-x Each side literally holds a key to the gates of the other side's port. // The key is a figure of speech.
+x Each side literally holds a key to the other's port. // The key is a figure of speech.
 ^ Добывать газ со дна пролива технически может только ладонская компания, а ближайший порт, способный принять этот газ, находится в Мерии
-? [infer] How certain is the author that the sides will agree?
-+ Not certain: agreement is the rational outcome, but nothing guarantees it. // «Это не гарантирует согласия, но…»
-~ Hopeful. // True, but the author marks the limit of that hope.
-- Certain: an agreement has been signed. // No agreement is reported.
-x Convinced that no agreement is possible while the present leaders are in power. // It is called the only profitable outcome.
+? [tone] How certain is the author that the sides will agree?
++ Unsure: it is rational, not guaranteed. // «Это не гарантирует согласия, но…»
+~ Cautious about predicting it. // True, but the author also says why agreement is the rational outcome.
+- Certain: an agreement has already been signed. // No agreement is reported.
+x Convinced that no agreement is possible. // It is called the only profitable outcome.
 ^ Это не гарантирует согласия

@@ -37,7 +37,7 @@
 У меня только три {копейки|копейка}. = I have only three kopecks.
 Она прочитала четыре {журнала|журнал} о моде. = She read four magazines about fashion.
 В этом районе две {больницы|больница}. = There are two hospitals in this district.
-На экзамене было три {вопроса|вопрос}. = There were three questions in the exam.
+На экзамене было три {вопроса|вопрос}. = There were three questions on the exam.
 Мы заказали два {пирога|пирог} и торт. = We ordered two pies and a cake.
 
 # dva | Два or две | {Два} goes with masculine and neuter nouns, {две} with feminine ones: {два брата}, {два окна}, {две сестры}. | два, две, двух
@@ -52,7 +52,7 @@
 Я купил {два|2} шарфа. = I bought two scarves.
 В нашем городе {две|2} реки. = There are two rivers in our town.
 У него {два|2} сына. = He has two sons.
-Экзамен идёт {две|2} недели. = The exams go on for two weeks.
+Экзамены идут {две|2} недели. = The exams go on for two weeks.
 В слове «мода» {два|2} слога. = The word «мода» has two syllables.
 Мы заказали {две|2} пиццы. = We ordered two pizzas.
 
@@ -90,7 +90,7 @@
 У него нет {сына|сын}, только дочь. = He has no son, only a daughter.
 Сегодня в отделе нет {перерыва|перерыв}. = There is no break in the department today.
 В этом районе нет {школы|школа}. = There is no school in this district.
-В кармане нет {ключа|ключ}. = The key is not in the pocket.
+В кармане нет {ключа|ключ}. = There is no key in the pocket.
 В нашей столовой сегодня нет {рыбы|рыба}. = There is no fish in our mess hall today.
 На этой неделе нет {распродажи|распродажа}. = There is no sale this week.
 У нашего соседа нет {гаража|гараж}. = Our neighbor has no garage.
@@ -166,7 +166,7 @@
 У {продавщицы|продавщица} нет времени на разговоры. = The saleswoman has no time for conversations.
 У {водителя|водитель} есть карта города. = The driver has a map of the city.
 
-# upron | У меня, у него, у них | After {у} the pronoun is genitive: {у меня}, {у тебя}, {у него}, {у неё}, {у нас}, {у вас}, {у них}. Он, она and они take н- after a preposition.
+# upron | У меня, у него, у них | After {у} the pronoun is genitive: {у меня}, {у тебя}, {у него}, {у неё}, {у нас}, {у вас}, {у них}. {Он}, {она} and {они} take н- after a preposition: {у него}, not у его.
 Это мой брат. У {него|он} есть машина. = This is my brother. He has a car.
 Это Анна. У {неё|она} новая сумка. = This is Anna. She has a new bag.
 Мы курсанты. У {нас|мы} мало свободного времени. = We are cadets. We have little free time.
@@ -175,7 +175,7 @@
 Я не могу купить эту шубу: у {меня|я} нет денег. = I can't buy this fur coat: I have no money.
 Вы преподаватель? У {вас|вы} есть минута? = Are you the teacher? Do you have a minute?
 Это наши соседи. У {них|они} три собаки. = These are our neighbors. They have three dogs.
-Сергей не идёт в кино: у {него|он} завтра экзамен. = Sergei is not going to the cinema: he has an exam tomorrow.
+Сергей не идёт в кино: у {него|он} завтра экзамен. = Sergei is not going to the movies: he has an exam tomorrow.
 Моя сестра любит моду. У {неё|она} четыре шубы. = My sister loves fashion. She has four fur coats.
 Я хочу купить перчатки, но у {меня|я} только сто рублей. = I want to buy gloves, but I have only a hundred rubles.
 Ты всегда так хорошо отвечаешь! У {тебя|ты} хороший преподаватель? = You always answer so well! Do you have a good teacher?
@@ -193,8 +193,8 @@
 Марина {написала|писать / написать} статью за три дня. = Marina wrote the article in three days.
 Мы {делали|делать / сделать} домашнюю работу весь вечер. = We did homework all evening.
 Он {сделал|делать / сделать} упражнение за десять минут. = He did the exercise in ten minutes.
-Мама {готовила|готовить / приготовить} обед два часа. = Mother was cooking dinner for two hours.
-Бабушка {приготовила|готовить / приготовить} ужин за полчаса. = Grandmother made supper in half an hour.
+Мама {готовила|готовить / приготовить} обед два часа. = Mother was cooking lunch for two hours.
+Бабушка {приготовила|готовить / приготовить} ужин за полчаса. = Grandmother made dinner in half an hour.
 Они {отдыхали|отдыхать / отдохнуть} на море две недели. = They were on vacation at the sea for two weeks.
 За выходные он хорошо {отдохнул|отдыхать / отдохнуть}. = He had a good rest over the weekend.
 Брат {переводил|переводить / перевести} рассказ весь день. = My brother was translating the story all day.
@@ -204,16 +204,16 @@
 Преподаватель {рассказывал|рассказывать / рассказать} о Москве весь урок. = The teacher talked about Moscow for the whole lesson.
 Дети {завтракали|завтракать / позавтракать} целый час. = The children were having breakfast for a whole hour.
 Мы {позавтракали|завтракать / позавтракать} за пятнадцать минут. = We had breakfast in fifteen minutes.
-Курсанты {обедали|обедать / пообедать} только двадцать минут. = The cadets had only twenty minutes for dinner.
-Он {пообедал|обедать / пообедать} за десять минут и пошёл на урок. = He ate dinner in ten minutes and went to class.
+Курсанты {обедали|обедать / пообедать} только двадцать минут. = The cadets spent only twenty minutes on lunch.
+Он {пообедал|обедать / пообедать} за десять минут и пошёл на урок. = He ate lunch in ten minutes and went to class.
 Продавец долго {показывал|показывать / показать} нам куртки. = The salesman spent a long time showing us jackets.
 Она долго {отвечала|отвечать / ответить} на вопрос преподавателя. = She took a long time answering the teacher's question.
 Антон {закончил|заканчивать / закончить} работу за неделю. = Anton finished the work in a week.
 Сколько времени вы {читали|читать / прочитать} эту книгу? — Три дня. = How long were you reading this book? — Three days.
 За сколько времени вы {прочитали|читать / прочитать} эту книгу? — За три дня. = How long did it take you to read this book? — Three days.
 Как долго он {отвечал|отвечать / ответить} на экзамене? = How long was he answering at the exam?
-Мы {ужинали|ужинать / поужинать} весь вечер и много говорили. = We spent the whole evening over supper and talked a lot.
-Друзья {поужинали|ужинать / поужинать} за полчаса и пошли в кино. = The friends had supper in half an hour and went to the cinema.
+Мы {ужинали|ужинать / поужинать} весь вечер и много говорили. = We spent the whole evening over dinner and talked a lot.
+Друзья {поужинали|ужинать / поужинать} за полчаса и пошли в кино. = The friends had dinner in half an hour and went to the movies.
 Сосед {продавал|продавать / продать} свою машину три месяца. = The neighbor was trying to sell his car for three months.
 Сосед {продал|продавать / продать} свою машину за три дня. = The neighbor sold his car in three days.
 Мы {покупали|покупать / купить} подарки весь день. = We were buying presents all day.
@@ -225,7 +225,7 @@
 Весь день мы {смотрели|смотреть / посмотреть} новости. = We watched the news all day.
 За выходные дети {посмотрели|смотреть / посмотреть} четыре фильма. = Over the weekend the children watched four films.
 Она {платила|платить / заплатить} за эту машину три года. = She was paying for this car for three years.
-Отец {заплатил|платить / заплатить} за квартиру за один год. = Father paid off the apartment in one year.
+Отец {сделал|делать / сделать} ремонт в квартире за один месяц. = Father renovated the apartment in one month.
 
 # asp.za | За or nothing | With «how long it took to finish» the time takes {за}: {сделал за час}. With «how long it went on» there is no preposition at all: {делал час}. | за, —
 Я прочитал рассказ {за} час. = I read the story in an hour.
@@ -235,7 +235,7 @@
 Мы отдыхали в деревне {—} три недели. = We were on vacation in the village for three weeks.
 Они убрали комнату {за} полчаса. = They tidied the room in half an hour.
 Курсант отвечал на вопрос {—} пять минут. = The cadet spent five minutes answering the question.
-Мама приготовила обед {за} сорок минут. = Mother made dinner in forty minutes.
+Мама приготовила обед {за} сорок минут. = Mother made lunch in forty minutes.
 Продавец показывал нам шубы {—} целый час. = The salesman showed us fur coats for a whole hour.
 Брат нашёл работу {за} одну неделю. = My brother found a job in one week.
 Мы говорили о моде {—} весь вечер. = We talked about fashion all evening.
@@ -249,7 +249,7 @@
 Давай {купим|купить} эту куртку! = Let's buy this jacket!
 Давайте {спросим|спросить} продавца. = Let's ask the salesman.
 Давай {посмотрим|посмотреть} новый фильм. = Let's watch the new film.
-Давайте {пообедаем|пообедать} в столовой. = Let's have dinner in the mess hall.
+Давайте {пообедаем|пообедать} в столовой. = Let's have lunch in the mess hall.
 Давай {покажем|показать} маме наши покупки. = Let's show Mom our purchases.
 Давайте {сделаем|сделать} перерыв. = Let's take a break.
 Давай {закажем|заказать} пиццу. = Let's order a pizza.
@@ -258,7 +258,7 @@
 Давай {отдохнём|отдохнуть} немного. = Let's rest a little.
 Давай {попросим|попросить} счёт. = Let's ask for the bill.
 Давайте {закончим|закончить} работу сегодня. = Let's finish the work today.
-Давай {приготовим|приготовить} ужин вместе. = Let's make supper together.
+Давай {приготовим|приготовить} ужин вместе. = Let's make dinner together.
 Давай {найдём|найти} этот магазин на карте. = Let's find this store on the map.
 Давайте {ответим|ответить} на это письмо завтра. = Let's answer this letter tomorrow.
 Давай {продадим|продать} старую машину. = Let's sell the old car.
@@ -267,8 +267,8 @@
 Давай {позавтракаем|позавтракать} в кафе. = Let's have breakfast in a café.
 Давай {откроем|открыть} окно: здесь жарко. = Let's open the window: it is hot in here.
 Давай {закроем|закрыть} дверь: здесь холодно. = Let's close the door: it is cold in here.
-Давай {уберём|убрать} комнату до обеда. = Let's tidy the room before dinner.
-Давайте {поужинаем|поужинать} дома. = Let's have supper at home.
+Давай {уберём|убрать} комнату до обеда. = Let's tidy the room before lunch.
+Давайте {поужинаем|поужинать} дома. = Let's have dinner at home.
 Давай {заплатим|заплатить} банковской картой. = Let's pay by bank card.
 Давайте {прочитаем|прочитать} это предложение ещё раз. = Let's read this sentence once more.
 Давайте каждый день {читать|читать / прочитать} по-русски. = Let's read in Russian every day.
@@ -307,13 +307,13 @@
 Я отдыхаю меньше, чем мой {друг|друг}. = I rest less than my friend.
 
 # gen.adj | Ahead: adjective + noun in the genitive | Masculine and neuter adjectives take {-ого / -его}, feminine ones {-ой / -ей}: {нет свободного времени}, {у моей сестры}, {много домашней работы}. Lesson 21 teaches this in full.
-У курсанта нет {свободного времени|свободное время}. = A cadet has no free time.
+У курсанта нет {свободного времени|свободное время|свобо'дном вре'мени, свобо'дное вре'мя, свобо'дным вре'менем}. = A cadet has no free time.
 В общежитии нет {горячей воды|горячая вода}. = There is no hot water in the dormitory.
 У меня нет {кредитной карточки|кредитная карточка}. = I don't have a credit card.
 У этой девушки нет {зимней одежды|зимняя одежда}. = This girl has no winter clothes.
 У неё нет {тёплого шарфа|тёплый шарф}. = She doesn't have a warm scarf.
 У неё не было {зимней куртки|зимняя куртка}. = She didn't have a winter jacket.
-Завтра у меня не будет {свободного времени|свободное время}. = I won't have any free time tomorrow.
+Завтра у меня не будет {свободного времени|свободное время|свобо'дное вре'мя, свобо'дном вре'мени, свобо'дному вре'мени}. = I won't have any free time tomorrow.
 У {моего брата|мой брат} есть кожаная куртка. = My brother has a leather jacket.
 У {моей сестры|моя сестра} четыре сумки. = My sister has four bags.
 У {нашего преподавателя|наш преподаватель} есть машина. = Our teacher has a car.

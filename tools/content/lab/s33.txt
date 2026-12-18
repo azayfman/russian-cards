@@ -27,8 +27,8 @@
 Сестра {привезла} из отпуска сувениры. = My sister brought souvenirs back from her vacation.
 
 # bring.asp | Brought once, or used to bring | Perfective {принести}, {привести}, {привезти}, {унести}, {увезти} for one delivery. Imperfective {приносить}, {приводить}, {привозить}, {уносить}, {увозить} for a habit or a repeated action.
-Вчера почтальон {принёс|приносить / принести} письмо от брата. = Yesterday the postman brought a letter from my brother.
-Почтальон {приносил|приносить / принести} письма каждое утро. = The postman brought letters every morning.
+Вчера почтальон {принёс|приносить / принести} письмо от брата. = Yesterday the mail carrier brought a letter from my brother.
+Почтальон {приносил|приносить / принести} письма каждое утро. = The mail carrier brought letters every morning.
 Отец {привёз|привозить / привезти} детям подарки из командировки, и дети очень обрадовались. = Father brought the children presents from his business trip, and they were very pleased.
 Из каждой командировки отец {привозил|привозить / привезти} подарки. = Father brought presents from every business trip.
 Она {привела|приводить / привести} подругу на праздник. = She brought a friend to the party.
@@ -82,7 +82,7 @@
 Он пошёл в армию, чтобы {защищать|-|защищал, защищает, защитит} свою страну. = He joined the army to defend his country.
 Представители встретились, чтобы {начать|-|начали, начнут, начинают} переговоры. = The representatives met to begin talks.
 
-# chtoby.past | Чтобы + past: wanting someone else to act | When one person wants another to do something, {чтобы} is followed by the past tense, whatever the time: {я хочу, чтобы ты пришёл}.
+# chtoby.past | Чтобы + past: wanting someone else to act | When one person wants another to do something, {чтобы} is followed by the past tense, whatever the time: {я хочу, чтобы ты пришёл}. With no one named it is neuter: {чтобы было тихо}.
 Я хочу, чтобы ты {пришёл|прийти} завтра, Антон. = I want you to come tomorrow, Anton.
 Командир хочет, чтобы солдаты {были|быть} готовы. = The commander wants the soldiers to be ready.
 Мать хочет, чтобы дочь {стала|стать} врачом. = The mother wants her daughter to become a doctor.
@@ -97,10 +97,10 @@
 Власти требуют, чтобы террористы {отпустили|отпустить} заложников. = The authorities demand that the terrorists release the hostages.
 Скажи ему, чтобы он {подождал|подождать}. = Tell him to wait.
 Нужно, чтобы все {участвовали|участвовать} в учениях. = Everyone must take part in the exercises.
-Важно, чтобы никто не {пострадал|пострадать}. = It is important that no one should be hurt.
+Важно, чтобы никто не {пострадал|пострадать}. = It is important that no one get hurt.
 Я хочу, чтобы было {тихо|тихий|тихий, тихая, тихие}. = I want it to be quiet.
 
-# to.nibud | -то or -нибудь | {-то}: someone or something definite that the speaker cannot name: {кто-то звонил}. {-нибудь}: anyone or anything at all, not yet real; in questions, requests and the future: {позвоните кому-нибудь}. | то, нибудь
+# to.nibud | -то or -нибудь | {-то}: someone or something definite that the speaker cannot name: {кто-то звонил}. {-нибудь}: anyone or anything at all, not yet real; in questions, requests and the future: {позвоните кому-нибудь}. In a question {-то} assumes the thing exists: {Вам кто-то помог?} | то, нибудь
 Кто-{то} звонил тебе утром, но не сказал своё имя. = Someone called you this morning but did not give his name.
 Позвоните кому-{нибудь} из сотрудников. = Call any one of the staff.
 Вы когда-{нибудь} были на границе? = Have you ever been to the border?
@@ -113,7 +113,7 @@
 Он почему-{то} отказался участвовать. = For some reason he refused to take part.
 У вас есть какие-{нибудь} сведения о пострадавших? = Do you have any information about the victims?
 В здании что-{то} взорвалось. = Something exploded in the building.
-Купи что-{нибудь} на ужин. = Buy something for supper.
+Купи что-{нибудь} на ужин. = Buy something for dinner.
 Когда-{то} здесь была граница. = Once there was a border here.
 Когда-{нибудь} мы узнаем правду. = Some day we will learn the truth.
 Кто-{то} из участников учений получил травму. = One of the participants in the exercises was injured.
@@ -128,10 +128,10 @@
 Террористы какое-{то} время молчали. = For some time the terrorists were silent.
 Дайте мне какую-{нибудь} ручку. = Give me a pen, any pen.
 
-# gen33 | Бояться, кроме, от + genitive | {Бояться} takes the genitive: {бояться темноты}. So do {кроме}, {защищать от}, {отказаться от}, {страдать от}, {при условии}.
+# gen33 | Бояться, кроме, от + genitive | {Бояться} takes the genitive: {бояться темноты}. So do {кроме}, {без}, {среди}, {добиться}, {зависеть от}, {защищать от}, {отказаться от}, {страдать от}, {при условии}.
 Ребёнок боится {темноты|темнота}. = The child is afraid of the dark.
 Солдат не должен бояться {врага|враг}. = A soldier must not fear the enemy.
-Она боится {высоты|высота}. = She is afraid of heights.
+Она боится {высоты'|высота}. = She is afraid of heights.
 Никто не боится {этого человека|этот человек}. = No one is afraid of this man.
 Все пришли, кроме {командира|командир}. = Everyone came except the commander.
 Кроме {меня|я}, никто не знал об этом. = Apart from me, no one knew about it.
@@ -170,12 +170,12 @@
 Вчера в десять утра террористы {потребовали~требовали|требовать / потребовать} самолёт. = Yesterday at ten in the morning the terrorists demanded a plane.
 Они каждый день {требовали|требовать / потребовать} новых переговоров. = Every day they demanded new talks.
 Террорист {убил|убивать / убить} двух заложников. = The terrorist killed two hostages.
-Нам {удалось|удаваться / удаться} спасти всех. = We managed to save everyone.
-Ему никогда не {удавалось|удаваться / удаться} прийти вовремя. = He never managed to come on time.
+Нам {удало'сь|удаваться / удаться|удава'лось, удава'лись, удали'сь} спасти всех. = We managed to save everyone.
+Ему никогда не {удавалось|удаваться / удаться|удало'сь, удава'лись, удали'сь} прийти вовремя. = He never managed to come on time.
 Эксперты {оценили~оценивали|оценивать / оценить} ситуацию как опасную. = The experts assessed the situation as dangerous.
 Нападение {произошло|происходить / произойти} у самой границы. = The attack took place right on the border.
 Что сейчас {происходит|происходить / произойти} в городе? = What is happening in the town right now?
-Не {отказывайтесь|отказываться / отказаться} от помощи. = Do not refuse help.
+Не {отказывайтесь|отказываться / отказаться|откажи'тесь, отка'зываетесь, отказа'ться} от помощи. = Do not refuse help.
 {Спасите|спасать / спасти} нас! = Save us!
 Никто не {пострадал|страдать / пострадать}. = No one was hurt.
 Власти {отказались~отказывались|отказываться / отказаться} выполнять требования. = The authorities refused to meet the demands.
@@ -196,7 +196,7 @@
 Я {требую|требовать} ответа! = I demand an answer!
 Они {требуют|требовать} встречи с представителем властей. = They demand a meeting with a government representative.
 Я {участвую|участвовать} в учениях. = I am taking part in the exercises.
-В манёврах {участвуют|участвовать} три страны. = Three countries are taking part in the manoeuvres.
+В манёврах {участвуют|участвовать} три страны. = Three countries are taking part in the maneuvers.
 Мы {действуем|действовать} вместе с полицией. = We are acting together with the police.
 Закон {действует|действовать} с первого января. = The law has been in force since the first of January.
 Армия {защитит|защитить} границу. = The army will defend the border.
@@ -210,7 +210,7 @@
 Эксперты {оценивают|оценивать} ситуацию. = The experts are assessing the situation.
 Здесь часто {происходят|происходить} аварии. = Accidents often happen here.
 
-# case33 | Нападение на, ответственность за, участие в | {Нападение на} + accusative. {Ответственность за} + accusative. {Подготовка к} + dative. {Участие в} + prepositional. {При} + prepositional.
+# case33 | Нападение на, ответственность за, участие в | {Нападение на} + accusative. {Ответственность за} + accusative. {Подготовка к} + dative. {Участие в} + prepositional. {При} + prepositional. Also: {борьба с}, {переговоры с}, {сотрудничать с} + instrumental; {дать оценку} + dative; {перейти через} + accusative; {отказаться от}, {выйти из} + genitive. A noun after a noun is genitive: {защита границы}, {угроза нападения}.
 Нападение на {склад|склад} произошло ночью. = The attack on the depot took place at night.
 Боевики напали на {деревню|деревня}. = The militants attacked the village.
 Он несёт ответственность за {операцию|операция}. = He bears responsibility for the operation.
@@ -236,7 +236,7 @@
 
 # udalos | Удалось + dative | {Удаться} has no personal subject: the person stands in the dative, and an infinitive follows: {нам удалось спасти}, {ему не удастся уйти}.
 {Нам|мы} удалось спасти всех заложников. = We managed to save all the hostages.
-{Ему|он} не удалось уйти от полиции. = He did not manage to get away from the police.
+{Ему|он|он, его', него'} не удалось уйти от полиции. = He did not manage to get away from the police.
 {Ей|она} удалось предотвратить взрыв. = She managed to prevent the explosion.
 {Полиции|полиция} удалось захватить боевиков. = The police managed to capture the militants.
 {Мне|я} удалось поговорить с командиром. = I managed to speak with the commander.

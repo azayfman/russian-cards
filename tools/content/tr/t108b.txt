@@ -4,7 +4,7 @@ R: Вчера мы ходили на спектакль.
 r: {вчера ; мы [ходили на спектакль|пошли на спектакль|были на спектакле]}
 r: Мы вчера [ходили на спектакль|пошли на спектакль|были на спектакле]
 E: Yesterday we went to a play.
-e: {yesterday ; we went to [a|the] [play|show|performance]}
+e: {yesterday ; we went to [see|] [a|the] [play|show|performance]}
 e: {yesterday ; we [were at|saw] [a|the] [play|show|performance]}
 D: 1
 W: 30
@@ -13,17 +13,19 @@ R: Мне очень понравилась эта постановка.
 r: {мне очень понравилась ; эта постановка}
 r: Мне эта постановка очень понравилась
 E: I really liked this production.
-e: I really [liked|enjoyed] [this|that] [production|staging]
-e: I [liked|enjoyed] [this|that] [production|staging] [very much|a lot]
+e: I really [liked|enjoyed] [this|that] [production|staging|show]
+e: I [liked|enjoyed] [this|that] [production|staging|show] [very much|a lot]
+e: I [really|] loved [this|that] [production|staging|show]
 D: 1
 W: 22
 
 R: На сцене стоял старый рояль.
-r: На сцене [стоял|был] старый рояль
+r: На сцене [стоял|был|находился] старый рояль
 r: Старый рояль стоял на сцене
 E: There was an old grand piano on the stage.
 e: {on [the|] stage ; there was an old [grand piano|piano]}
-e: An old [grand piano|piano] stood on [the|] stage
+e: There was an old [grand piano|piano] standing on [the|] stage
+e: An old [grand piano|piano] [stood|was standing|was] on [the|] stage
 e: On [the|] stage stood an old [grand piano|piano]
 D: 1
 W: 31
@@ -31,6 +33,7 @@ W: 31
 R: Кто режиссёр этого спектакля?
 r: Кто режиссёр этого спектакля
 r: Кто поставил этот спектакль
+r: Кто является режиссёром этого спектакля
 E: Who is the director of this play?
 e: Who is the director of [this|that] [play|show|production]
 e: Who is [this|that] [play's|show's|production's] director
@@ -39,18 +42,18 @@ D: 1
 W: 26 30
 
 R: Труппа театра поедет на гастроли в США.
-r: [Труппа театра|Театральная труппа] поедет на гастроли в [США|Америку]
-r: [Труппа театра|Театральная труппа] поедет в [США|Америку] на гастроли
+r: [Труппа театра|Театральная труппа] [поедет|едет|отправится|собирается поехать] на гастроли в [США|Америку]
+r: [Труппа театра|Театральная труппа] [поедет|едет|отправится|собирается поехать] в [США|Америку] на гастроли
 E: The theater company is going on tour to the United States.
-e: The [theater|theater's] [company|troupe] [will go|is going|is going to go] on [a|] tour [to|in] the [United States|US|USA]
-e: The [theater|theater's] [company|troupe] [will go|is going|is going to go] to the [United States|US|USA] on [a|] tour
-e: The [theater|theater's] [company|troupe] [will tour|is going to tour|is touring] the [United States|US|USA]
+e: The [theater|theater's] [company|troupe] [will go|is going|is going to go] on [a|] tour [to|in] [the United States|the US|the USA|America]
+e: The [theater|theater's] [company|troupe] [will go|is going|is going to go] to [the United States|the US|the USA|America] on [a|] tour
+e: The [theater|theater's] [company|troupe] [will tour|is going to tour|is touring|will be touring] [the United States|the US|the USA|America]
 D: 2
 W: 34 8
 
 R: В рамках гастролей труппа покажет три спектакля.
-r: {в рамках гастролей ; труппа покажет [три|3] спектакля}
-r: Труппа в рамках гастролей покажет [три|3] спектакля
+r: {в рамках (своих) гастролей ; труппа [покажет|сыграет] [три|3] спектакля}
+r: Труппа в рамках (своих) гастролей [покажет|сыграет] [три|3] спектакля
 E: As part of the tour, the company will show three plays.
 e: {[as part of|within the framework of|in the framework of] [the|its] tour ; the [company|troupe] [will show|will present|will perform|will stage|will put on|is going to show|is going to present|is going to perform|is going to stage|is going to put on] three [plays|shows|productions]}
 D: 2
@@ -65,12 +68,12 @@ D: 2
 W: 24 13 6
 
 R: Представление, которое мы видели в субботу, было интересным, но слишком длинным.
-r: Представление которое мы [видели|смотрели] в субботу было интересным но слишком длинным
-r: Представление которое мы в субботу [видели|смотрели] было интересным но слишком длинным
-r: Спектакль который мы [видели|смотрели] в субботу был интересным но слишком длинным
-r: Спектакль который мы в субботу [видели|смотрели] был интересным но слишком длинным
+r: Представление которое мы [видели|смотрели|посмотрели] в субботу было [интересным но слишком [длинным|долгим]|интересное но слишком [длинное|долгое]]
+r: Представление которое мы в субботу [видели|смотрели|посмотрели] было [интересным но слишком [длинным|долгим]|интересное но слишком [длинное|долгое]]
+r: Спектакль который мы [видели|смотрели|посмотрели] в субботу был [интересным но слишком [длинным|долгим]|интересный но слишком [длинный|долгий]]
+r: Спектакль который мы в субботу [видели|смотрели|посмотрели] был [интересным но слишком [длинным|долгим]|интересный но слишком [длинный|долгий]]
 E: The performance we saw on Saturday was interesting but too long.
-e: The [performance|show] [that|which|] we [saw|watched] on Saturday was interesting but [it was|] too long
+e: The [performance|show] [that|which|] we [saw|watched] [on|] Saturday was interesting but [it was|] too long
 D: 3
 W: 24
 
@@ -79,9 +82,11 @@ W: 24
 R: Где снимали этот фильм?
 r: Где [снимали|сняли] этот фильм
 r: Где [был снят|снимался] этот фильм
+r: Где этот фильм [снимали|сняли|был снят|снимался]
 E: Where was this movie filmed?
 e: Where was [this|that] [movie|film] [filmed|shot|made]
 e: Where did they [film|shoot|make] [this|that] [movie|film]
+e: Where were they [filming|shooting] [this|that] [movie|film]
 D: 1
 W: 29
 
@@ -99,8 +104,8 @@ R: Мне не понравился сюжет этого фильма.
 r: {мне не понравился ; сюжет этого фильма}
 r: Мне сюжет этого фильма не понравился
 E: I didn't like the plot of this movie.
-e: I did not like the [plot|storyline] of [this|that] [movie|film]
-e: I did not like [this|that] [movie's|film's] [plot|storyline]
+e: I [did not like|disliked] the [plot|storyline|story] of [this|that] [movie|film]
+e: I [did not like|disliked] [this|that] [movie's|film's] [plot|storyline|story]
 D: 2
 W: 32
 
@@ -112,20 +117,22 @@ D: 2
 W: 26 29 38
 
 R: Мы видели все его фильмы, в том числе последний.
-r: Мы [видели|смотрели] все его фильмы в том числе (и) последний
-r: Мы [видели|смотрели] все его фильмы включая последний
+r: Мы [видели|смотрели|посмотрели] все его фильмы в том числе (и) последний
+r: Мы [видели|смотрели|посмотрели] все его фильмы включая последний
 E: We have seen all his movies, including the latest one.
 e: We [have seen|saw|have watched|watched] all [of|] his [movies|films] including the [latest|last|most recent|newest] [one|]
 D: 2
 W: 1
 
 R: Ты читал книгу, по которой сняли этот фильм?
-r: [Ты читал|Ты читала|Вы читали] книгу по которой [сняли|был снят|снят] этот фильм
-r: [Ты читал|Ты читала|Вы читали] книгу по которой этот фильм [сняли|был снят|снят]
+r: [Ты читал|Ты читала|Вы читали|Ты прочитал|Ты прочитала|Вы прочитали] книгу по которой [сняли|был снят|снят] этот фильм
+r: [Ты читал|Ты читала|Вы читали|Ты прочитал|Ты прочитала|Вы прочитали] книгу по которой этот фильм [сняли|был снят|снят]
 E: Have you read the book this movie is based on?
-e: [Have you read|Did you read] the book [that|which|] [this|that] [movie|film] [is|was] based on
+e: [Have you read|Did you read] the book [that|which|] [this|that] [movie|film] [is|was] [based on|adapted from]
 e: [Have you read|Did you read] the book on which [this|that] [movie|film] [is|was] based
-e: [Have you read|Did you read] the book [that|which|] [this|that] [movie|film] was [made|shot] from
+e: [Have you read|Did you read] the book [that|which|] [this|that] [movie|film] was made from
+e: [Have you read|Did you read] the book [that|which|] they made [this|that] [movie|film] from
+e: [Have you read|Did you read] the book [that|which|] they based [this|that] [movie|film] on
 D: 3
 W: 29
 
@@ -135,6 +142,7 @@ R: Моя сестра — художник.
 r: [Моя сестра|Сестра] [художник|художница]
 E: My sister is an artist.
 e: My sister is [an artist|a painter]
+e: My sister's [an artist|a painter]
 D: 1
 W: 39
 
@@ -142,7 +150,7 @@ R: Вы любите русскую живопись?
 r: [Вы любите|Ты любишь] русскую живопись
 r: [Вам|Тебе] нравится русская живопись
 E: Do you like Russian painting?
-e: Do you [like|love] Russian painting
+e: Do you [like|love] Russian [painting|paintings]
 D: 1
 W: 12
 
@@ -156,6 +164,7 @@ W: 39 21
 R: Что изображено на этой картине?
 r: Что изображено на этой картине
 r: Что на этой картине изображено
+r: Что изображает эта картина
 E: What is depicted in this painting?
 e: What is [depicted|shown|portrayed] in [this|that] [painting|picture]
 e: What does [this|that] [painting|picture] [depict|show|portray]
@@ -166,26 +175,30 @@ R: Моя дочь учится в художественной школе.
 r: [Моя дочь|Дочь] учится в художественной школе
 r: [Моя дочь|Дочь] ходит в художественную школу
 E: My daughter studies at an art school.
-e: My daughter [studies|is studying|is a student] at [an|the] art school
+e: My daughter [studies|is studying|is a student] at [an|the|] art school
 e: My daughter [goes to|attends] [an|the|] art school
+e: My daughter is in art school
 D: 2
 W: 36
 
 R: В Третьяковской галерее открылась новая выставка.
 r: {в [Третьяковской галерее|Третьяковке] ; открылась новая выставка}
 r: Новая выставка открылась в [Третьяковской галерее|Третьяковке]
+r: {в [Третьяковской галерее|Третьяковке] ; открыли новую выставку}
 E: A new exhibition has opened at the Tretyakov Gallery.
 e: {[at|in] the [Tretyakov|Tretiakov] Gallery ; a new [exhibition|exhibit|show] [has opened|opened|has been opened|was opened]}
+e: The [Tretyakov|Tretiakov] Gallery [has opened|opened] a new [exhibition|exhibit|show]
 D: 2
 W: 7
 
 R: Мы с восхищением смотрели на этот шедевр.
-r: Мы с восхищением смотрели на этот шедевр
-r: Мы смотрели [на этот шедевр с восхищением|с восхищением на этот шедевр]
-r: С восхищением мы смотрели на этот шедевр
+r: Мы с восхищением [смотрели|посмотрели] на этот шедевр
+r: Мы [смотрели|посмотрели] [на этот шедевр с восхищением|с восхищением на этот шедевр]
+r: С восхищением мы [смотрели|посмотрели] на этот шедевр
 E: We looked at this masterpiece with admiration.
 e: We [looked|were looking|gazed|were gazing] at [this|that] masterpiece [with admiration|admiringly]
 e: We [looked|were looking|gazed|were gazing] [with admiration|admiringly] at [this|that] masterpiece
+e: With admiration we [looked|were looking|gazed|were gazing] at [this|that] masterpiece
 e: We [admired|were admiring] [this|that] masterpiece
 D: 2
 W: 40 6
@@ -199,7 +212,7 @@ D: 2
 W: 15 25 16
 
 R: Художник, который изобразил эту деревню, родился в Сибири.
-r: Художник [который изобразил|изобразивший] эту деревню родился в Сибири
+r: [Художник|Тот художник] [который изобразил|изобразивший] эту деревню родился в Сибири
 E: The artist who depicted this village was born in Siberia.
 e: The [artist|painter] [who|that] [depicted|painted|portrayed] [this|that] village was born in Siberia
 D: 3
@@ -219,7 +232,7 @@ W: 37
 R: Где ты ищешь вдохновение?
 r: Где [ты ищешь|вы ищете] [вдохновение|вдохновения]
 E: Where do you look for inspiration?
-e: Where do you [look for|search for|seek] inspiration
+e: Where [do you look for|are you looking for|do you search for|are you searching for|do you seek] [your|] inspiration
 D: 1
 W: 2
 
@@ -227,7 +240,8 @@ R: У неё добрая душа.
 r: У неё добрая душа
 r: Душа у неё добрая
 E: She has a kind soul.
-e: She has a [kind|good] soul
+e: She [has|has got] a [kind|good] soul
+e: She's got a [kind|good] soul
 D: 1
 W: 10
 
@@ -243,12 +257,13 @@ R: У нас был очень душевный разговор.
 r: У нас был очень душевный разговор
 r: Мы очень душевно [поговорили|разговаривали]
 E: We had a very heartfelt conversation.
-e: We had a very [heartfelt|warm|sincere|soulful] [conversation|talk]
+e: We had a [very|really] [heartfelt|warm|sincere|soulful] [conversation|talk]
 D: 2
 W: 11
 
 R: Творчество Чехова известно во всём мире.
 r: Творчество Чехова известно [во всём мире|по всему миру|всему миру]
+r: Творчество Чехова знают [во всём мире|по всему миру]
 E: Chekhov's work is known all over the world.
 e: [Chekhov's|Chekov's] [work|creative work|writing] is [known|famous|well known] [all over the world|throughout the world|around the world|worldwide|the world over]
 e: [Chekhov's|Chekov's] works are [known|famous|well known] [all over the world|throughout the world|around the world|worldwide|the world over]
@@ -261,8 +276,8 @@ R: В вере она обрела смысл жизни.
 r: {в вере ; она [обрела|нашла] смысл жизни}
 r: Она в вере [обрела|нашла] смысл жизни
 E: She found the meaning of life in faith.
-e: {in [her|] faith ; she found the meaning of life}
-e: {in [her|] faith ; she found [a|] meaning in life}
+e: {in [her|] faith ; she [found|discovered] the meaning of [her|] life}
+e: {in [her|] faith ; she [found|discovered] [a|] meaning in life}
 D: 2
 W: 3 20
 
@@ -284,14 +299,14 @@ W: 17 16 19
 
 R: Моя бабушка — верующая.
 r: [Моя бабушка|Бабушка] верующая
-r: [Моя бабушка|Бабушка] верующий человек
+r: [Моя бабушка|Бабушка] [верующий человек|верующая женщина]
 E: My grandmother is a believer.
 e: My [grandmother|grandma] is [a believer|religious|a religious person|a person of faith]
 D: 1
 W: 4
 
 R: Помолись за нас!
-r: [Помолись|Помолитесь|Молись|Молитесь] за нас
+r: [Помолись|Помолитесь|Молись|Молитесь] [за нас|о нас]
 E: Pray for us!
 e: Pray for us
 e: Say a prayer for us
@@ -306,7 +321,7 @@ D: 1
 W: 23
 
 R: Священник молится за солдат.
-r: Священник молится за солдат
+r: Священник молится [за солдат|о солдатах]
 E: The priest is praying for the soldiers.
 e: [The|A] priest [is praying|prays] for [the|] soldiers
 D: 1
@@ -321,8 +336,9 @@ D: 2
 W: 35
 
 R: Для неё духовные ценности важнее денег.
-r: {для неё ; духовные ценности [важнее денег|важнее чем деньги]}
-r: Духовные ценности для неё [важнее денег|важнее чем деньги]
+r: {для неё ; духовные ценности [важнее денег|важнее чем деньги|более важны чем деньги]}
+r: Духовные ценности для неё [важнее денег|важнее чем деньги|более важны чем деньги]
+r: Духовные ценности [важнее|более важны] для неё чем деньги
 E: Spiritual values are more important to her than money.
 e: {[to|for] her ; spiritual values are more important than money}
 e: Spiritual values are more important [to|for] her than money
@@ -331,11 +347,12 @@ D: 2
 W: 9
 
 R: США — светское государство, но там много верующих.
-r: [США|Америка] (это) светское государство но там (есть) много верующих
-r: США являются светским государством но там (есть) много верующих
-r: Америка является светским государством но там (есть) много верующих
+r: [США|Америка] (это) светское государство но там (есть) много верующих (людей)
+r: США являются светским государством но там (есть) много верующих (людей)
+r: Америка является светским государством но там (есть) много верующих (людей)
 E: The US is a secular state, but there are many believers there.
-e: [The US|The USA|The United States|America] is a secular [state|country|nation] but there are [many|a lot of|lots of] believers [there|in the country]
+e: [The US|The USA|The United States|America] is a secular [state|country|nation] but there are [many|a lot of|lots of] [believers|religious people] [there|in the country]
+e: [The US|The USA|The United States|America] is a secular [state|country|nation] but it has [many|a lot of|lots of] [believers|religious people]
 e: [The US|The USA|The United States|America] is a secular [state|country|nation] but [many|a lot of|lots of] people there are believers
 D: 2
 W: 27 4
@@ -343,8 +360,8 @@ W: 27 4
 R: Верующие, которые пришли в храм, долго молились перед иконой.
 r: Верующие [которые пришли|пришедшие] в [храм|церковь] долго молились перед иконой
 E: The believers who came to the church prayed in front of the icon for a long time.
-e: The [believers|worshippers|worshipers] [who|that] came to [the church|church|the temple] [prayed|were praying] [in front of|before] the icon for a long time
-e: The [believers|worshippers|worshipers] [who|that] came to [the church|church|the temple] [prayed|were praying] for a long time [in front of|before] the icon
+e: The [believers|worshippers|worshipers] [who|that] [came|had come] to [the church|church|the temple] [prayed|were praying] [in front of|before] the icon for a long time
+e: The [believers|worshippers|worshipers] [who|that] [came|had come] to [the church|church|the temple] [prayed|were praying] for a long time [in front of|before] the icon
 D: 3
 W: 4 35 18 15
 
@@ -376,9 +393,9 @@ D: 2
 W: 7 15
 
 R: Нашей труппе не хватает денег на новую постановку.
-r: Нашей труппе не хватает денег [на новую постановку|для новой постановки]
+r: [Нашей труппе|У нашей труппы] не хватает денег [на новую постановку|для новой постановки]
 E: Our company doesn't have enough money for a new production.
-e: Our [company|troupe|theater company] does not have enough money for a new [production|staging|show]
+e: Our [company|troupe|theater company] [does not have|has not got] enough money for a new [production|staging|show]
 e: Our [company|troupe|theater company] [lacks|is short of|is short on] money for a new [production|staging|show]
 e: Our [company|troupe|theater company] lacks the money for a new [production|staging|show]
 D: 2
@@ -388,7 +405,7 @@ R: Ирина с детства увлекается художественно�
 r: {с детства ; Ирина [увлекается художественной литературой|любит художественную литературу]}
 r: Ирина с детства [увлекается художественной литературой|любит художественную литературу]
 E: Irina has loved fiction since childhood.
-e: {since [childhood|her childhood|she was a child|she was little] ; Irina has [loved|been fond of|been into|been keen on|been passionate about] fiction}
+e: {since [childhood|her childhood|she was a child|she was a kid|she was little] ; Irina has [loved|been fond of|been into|been keen on|been passionate about|been interested in] fiction}
 D: 2
 W: 37
 
@@ -405,8 +422,8 @@ D: 2
 W: 7
 
 R: Фильм, снятый этим режиссёром, понравился зрителям во многих странах.
-r: Фильм [снятый этим режиссёром|который снял этот режиссёр] понравился зрителям во многих странах
-r: Зрителям во многих странах понравился фильм [снятый этим режиссёром|который снял этот режиссёр]
+r: Фильм [снятый этим режиссёром|который снял этот режиссёр|который был снят этим режиссёром] понравился зрителям во многих странах
+r: Зрителям во многих странах понравился фильм [снятый этим режиссёром|который снял этот режиссёр|который был снят этим режиссёром]
 E: Viewers in many countries liked the film made by this director.
 e: [Viewers|Audiences|Moviegoers|The viewers|The audiences] in many countries liked the [film|movie] [made|shot|directed] by [this|that] director
 e: [Viewers|Audiences|Moviegoers|The viewers|The audiences] in many countries liked the [film|movie] [that|which|] [this|that] director [made|shot|directed]

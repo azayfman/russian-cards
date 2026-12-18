@@ -109,7 +109,7 @@ x Only before formation.
 [infer] Рядовой Петров написал домой: «Кормят хорошо, сплю много, сержант добрый». Мама прочитала и сказала: «Значит, ему там трудно».
 = Private Petrov wrote home: "The food is good, I sleep a lot, the sergeant is kind." His mother read it and said: "That means it is hard for him there."
 ? Why does the mother conclude that her son is having a hard time?
-+ She knows he writes that everything is fine precisely when it is not.
++ She reads a letter of nothing but good news as a sign of trouble.
 ~ She does not take the letter at its word.
 - The letter says plainly that the food is bad and that the days are far too long.
 x The sergeant wrote to her.

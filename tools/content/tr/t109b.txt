@@ -4,11 +4,11 @@
 # v.cash | Cash, deposits and savings | Carrying cash, opening a deposit, its rate, saving up and losing savings
 
 R: У меня нет наличных.
-r: У меня нет наличных [денег|]
+r: У меня нет [никаких|] наличных [денег|]
 E: I don't have any cash.
 e: I do not have [any|] cash [on me|with me|]
 e: I have no cash [on me|with me|]
-e: I have not got any cash [on me|with me|]
+e: I have not got [any|] cash [on me|with me|]
 D: 1
 W: 12
 
@@ -16,6 +16,8 @@ R: Он всегда носит с собой наличные.
 r: Он всегда носит [с собой|] наличные [деньги|]
 r: Он всегда носит наличные [деньги|] с собой
 r: У него всегда [есть|] с собой наличные [деньги|]
+r: У него с собой всегда [есть|] наличные [деньги|]
+r: Он всегда с собой носит наличные [деньги|]
 E: He always carries cash with him.
 e: He always carries [some|] cash [with him|on him|]
 e: He always has [some|] cash [with him|on him]
@@ -23,26 +25,28 @@ D: 1
 W: 12
 
 R: Какая ставка по этому вкладу?
-r: Какая ставка по этому вкладу
-r: Какая [ставка у этого вклада|у этого вклада ставка]
+r: [Какая|Какова] [процентная|] ставка по этому вкладу
+r: Какая [процентная|] ставка у этого вклада
+r: Какая у этого вклада [процентная|] ставка
 E: What is the rate on this deposit?
 e: What is the [interest|] rate [on|for] [this|that] deposit
+e: What is [this|that] deposit's [interest|] rate
 e: What [interest|] rate does [this|that] deposit [pay|have|offer|give]
 D: 1
 W: 24 2
 
 R: В прошлом месяце мы открыли вклад на год.
-r: {в прошлом месяце ; мы открыли вклад на [год|один год|1 год]}
-r: Мы в прошлом месяце открыли вклад на [год|один год|1 год]
+r: {в прошлом месяце ; мы открыли [вклад на [год|один год|1 год]|годовой вклад]}
+r: Мы [в прошлом месяце открыли|открыли в прошлом месяце] [вклад на [год|один год|1 год]|годовой вклад]
 E: Last month we opened a one-year deposit.
-e: {last month ; we opened a [one-year|twelve-month] [bank|] deposit}
-e: {last month ; we opened a [bank|] deposit for [a|one] year}
+e: {last month ; we opened a [one-year|twelve-month|year-long] [bank|] deposit [account|]}
+e: {last month ; we opened a [bank|] deposit [account|] for [a|one] year}
 D: 2
 W: 2
 
 R: Много лет назад мой дедушка потерял все свои сбережения.
-r: {много лет назад ; [мой|] дедушка потерял все [свои|] сбережения}
-r: [Мой|] дедушка много лет назад потерял все [свои|] сбережения
+r: {много лет [тому|] назад ; [мой|] дедушка потерял все [свои|] сбережения}
+r: [Мой|] дедушка много лет [тому|] назад потерял все [свои|] сбережения
 E: Many years ago my grandfather lost all his savings.
 e: {many years ago ; my [grandfather|grandpa] lost all [of|] his savings}
 D: 2
@@ -53,23 +57,25 @@ r: Сколько [тебе|вам] [нужно|надо] накопить [де
 r: Сколько денег [тебе|вам] [нужно|надо] накопить на квартиру
 E: How much do you need to save for an apartment?
 e: How much [money|] do you [need|have] to save [up|] for [an apartment|a flat|the apartment|the flat]
+e: How much [money|] do you [need|have] to save [up|] to buy [an apartment|a flat]
 D: 2
 W: 10
 
 R: Ирина копит деньги, потому что хочет поехать за рубеж.
-r: Ирина копит [деньги|] [потому что|так как] [она|] хочет поехать за [рубеж|границу]
+r: Ирина копит [деньги|] [потому что|так как] [она|] хочет [поехать|съездить] за [рубеж|границу]
 E: Irina is saving money because she wants to go abroad.
-e: Irina [is saving|saves] [up|] [money|] because she wants to [go|travel] abroad
-e: Irina is putting [money aside|aside money] because she wants to [go|travel] abroad
+e: Irina [is saving|saves] [up|] [money|] [because|since] she wants to [go|travel] [abroad|overseas]
+e: Irina is putting [money aside|aside money] [because|since] she wants to [go|travel] [abroad|overseas]
 D: 2
 W: 10
 
 R: Деньги, которые мы накопили на отпуск, нам пришлось потратить на новый холодильник.
 r: Деньги которые мы [накопили|копили] на отпуск [нам|] пришлось потратить на новый холодильник
 r: Нам пришлось потратить на новый холодильник деньги которые мы [накопили|копили] на отпуск
+r: Нам пришлось потратить деньги которые мы [накопили|копили] на отпуск на новый холодильник
 E: We had to spend the money we had saved for our vacation on a new refrigerator.
-e: We had to spend the money [that|which|] we [had saved|saved|had been saving|were saving] [up|] for [our|the|a] [vacation|holiday] on a new [refrigerator|fridge]
-e: The money [that|which|] we [had saved|saved|had been saving|were saving] [up|] for [our|the|a] [vacation|holiday] had to be spent on a new [refrigerator|fridge]
+e: We had to spend the money [that|which|] we [had saved|saved|had been saving|were saving] [up|] for [our vacation|the vacation|a vacation|vacation|our holiday|the holiday|a holiday] on a new [refrigerator|fridge]
+e: The money [that|which|] we [had saved|saved|had been saving|were saving] [up|] for [our vacation|the vacation|a vacation|vacation|our holiday|the holiday|a holiday] [had to be spent|we had to spend] on a new [refrigerator|fridge]
 D: 3
 W: 10
 
@@ -78,23 +84,24 @@ W: 10
 R: Мы взяли ипотеку.
 r: Мы [взяли|оформили|получили] [ипотеку|ипотечный кредит]
 E: We took out a mortgage.
-e: We [took out|have taken out|got|have gotten] a mortgage
+e: We [took out|have taken out|took|got|have gotten] a mortgage
 D: 1
 W: 9
 
 R: Ставки по кредитам опять выросли.
-r: Ставки по [кредитам|займам] опять [выросли|поднялись]
-r: Опять [выросли|поднялись] ставки по [кредитам|займам]
+r: [Ставки|Процентные ставки] по [кредитам|займам] [опять|снова] [выросли|поднялись|повысились]
+r: [Опять|Снова] [выросли|поднялись|повысились] [ставки|процентные ставки] по [кредитам|займам]
+r: Кредитные ставки [опять|снова] [выросли|поднялись|повысились]
 E: Loan rates have gone up again.
-e: [loan rates|loan interest rates|interest rates on loans|rates on loans|the rates on loans|the interest rates on loans] [have gone up|have risen|have increased|have grown|went up|rose|increased|grew] again
-e: [loan rates|loan interest rates|interest rates on loans|rates on loans|the rates on loans|the interest rates on loans] are up again
+e: [loan rates|the loan rates|loan interest rates|interest rates on loans|rates on loans|the rates on loans|the interest rates on loans] [have gone up|have risen|have increased|have grown|went up|rose|increased|grew] [again|once again]
+e: [loan rates|the loan rates|loan interest rates|interest rates on loans|rates on loans|the rates on loans|the interest rates on loans] are up [again|once again]
 D: 1
 W: 24 11
 
 R: Мы построили дачу за счёт кредита.
-r: Мы построили дачу [за счёт кредита|за счёт займа|в кредит]
-r: [Дачу мы построили|За счёт кредита мы построили дачу|За счёт займа мы построили дачу]
-r: Дачу мы построили [за счёт кредита|за счёт займа|в кредит]
+r: Мы построили [дачу|нашу дачу|свою дачу] [за счёт кредита|за счёт займа|в кредит|с помощью кредита]
+r: [Дачу|Нашу дачу|Свою дачу] мы построили [за счёт кредита|за счёт займа|в кредит|с помощью кредита]
+r: [За счёт кредита|За счёт займа|С помощью кредита] мы построили [дачу|нашу дачу|свою дачу]
 E: We built our dacha with a loan.
 e: We built [our|the|a] [dacha|summer house|country house] [with|using|with the help of|by means of] a loan
 e: We built [our|the|a] [dacha|summer house|country house] on credit
@@ -103,62 +110,64 @@ D: 2
 W: 6 11
 
 R: Фирме нужен заём, чтобы купить новую технику.
-r: Фирме нужен [заём|кредит] чтобы купить [новую технику|новое оборудование]
-r: Чтобы купить [новую технику|новое оборудование] фирме нужен [заём|кредит]
+r: Фирме [нужен|необходим] [заём|кредит] [чтобы купить новую технику|чтобы купить новое оборудование|для покупки новой техники|для покупки нового оборудования]
+r: [Чтобы купить новую технику|Чтобы купить новое оборудование|Для покупки новой техники|Для покупки нового оборудования] фирме [нужен|необходим] [заём|кредит]
 E: The firm needs a loan to buy new equipment.
-e: The [firm|company] needs a loan [to buy|in order to buy|so it can buy|so that it can buy] new [equipment|machinery]
-e: [To buy|In order to buy] new [equipment|machinery] the [firm|company] needs a loan
+e: The [firm|company] needs a loan [to buy|to purchase|in order to buy|in order to purchase|so it can buy|so that it can buy|for buying|for purchasing] new [equipment|machinery]
+e: [To buy|To purchase|In order to buy|In order to purchase] new [equipment|machinery] the [firm|company] needs a loan
 D: 2
 W: 7
 
 R: Ипотека — это кредит на покупку недвижимости.
 r: Ипотека [это|] [кредит|заём] [на покупку|для покупки] недвижимости
 E: A mortgage is a loan for buying real estate.
-e: A mortgage is a loan [for buying|to buy|for the purchase of|for purchasing] [real estate|property]
+e: A mortgage is a loan [for buying|to buy|to purchase|for the purchase of|for purchasing] [real estate|property]
 e: A mortgage is a [real estate|property] loan
 D: 2
 W: 9 11 13
 
 R: Я не хочу брать кредит по такой высокой ставке.
-r: Я не хочу брать [кредит|заём] [по такой высокой ставке|под такую высокую ставку|с такой высокой ставкой]
+r: [Я|] не хочу брать [кредит|заём] [по такой высокой ставке|под такую высокую ставку|с такой высокой ставкой]
 E: I don't want to take out a loan at such a high rate.
 e: I do not want to [take out|take|get] a loan [at|with] such a high [interest|] rate
 D: 2
 W: 11 24
 
 R: Олег решил взять ипотеку, потому что снимать квартиру стало слишком дорого.
-r: Олег решил взять ипотеку [потому что|так как] снимать квартиру стало слишком дорого
-r: Олег решил взять ипотеку [потому что|так как] стало слишком дорого снимать квартиру
+r: Олег решил [взять|оформить] ипотеку [потому что|так как] снимать квартиру стало слишком дорого
+r: Олег решил [взять|оформить] ипотеку [потому что|так как] стало слишком дорого снимать квартиру
+r: Олег решил [взять|оформить] ипотеку [потому что|так как] аренда квартиры стала слишком дорогой
 E: Oleg decided to take out a mortgage because renting an apartment had become too expensive.
-e: Oleg decided to [take out|get] a mortgage because renting [an apartment|a flat] [had become|became|has become|had gotten|had got|got] too expensive
-e: Oleg decided to [take out|get] a mortgage because it [had become|became|has become|had gotten|had got|got] too expensive to rent [an apartment|a flat]
+e: Oleg decided to [take out|take|get] a mortgage [because|since] renting [an apartment|a flat] [had become|became|has become|had gotten|had got|got] too expensive
+e: Oleg decided to [take out|take|get] a mortgage [because|since] it [had become|became|has become|had gotten|had got|got] too expensive to rent [an apartment|a flat]
 D: 3
 W: 9
 
 # v.invest | Stocks and investing | Shares, assets, investing in a deal, a share of the profit, whether a deal pays off
 
 R: Акции этой фирмы опять упали.
-r: Акции этой фирмы опять упали [в цене|]
-r: Опять упали акции этой фирмы
+r: Акции этой фирмы [опять|снова] упали [в цене|]
+r: [Опять|Снова] упали акции этой фирмы
 E: This firm's shares have fallen again.
-e: [this|that] [firm's|company's] [shares|stocks] [have fallen|fell|have dropped|dropped|went down|have gone down] [in price|in value|] again
-e: the [shares|stocks] of [this|that] [firm|company] [have fallen|fell|have dropped|dropped|went down|have gone down] [in price|in value|] again
-e: [this|that] [firm's|company's] stock [has fallen|fell|has dropped|dropped|went down|has gone down] [in price|in value|] again
+e: [this|that] [firm's|company's] [shares|stocks] [have fallen|fell|have dropped|dropped|went down|have gone down] [in price|in value|] [again|once again]
+e: [the|] [shares|stocks] of [this|that] [firm|company] [have fallen|fell|have dropped|dropped|went down|have gone down] [in price|in value|] [again|once again]
+e: [this|that] [firm's|company's] stock [has fallen|fell|has dropped|dropped|went down|has gone down] [in price|in value|] [again|once again]
 D: 1
 W: 1
 
 R: Во что лучше вкладывать деньги?
-r: [Во что|Куда] лучше [вкладывать|вложить] деньги
+r: [Во что|Куда] [лучше|лучше всего] [вкладывать|вложить] деньги
 E: What is the best thing to invest money in?
 e: What is the best thing to invest [money|your money|] in
 e: What is [it|] [best|better] to invest [money|your money|] in
-e: Where is [it|] [best|better] to invest [money|your money|]
+e: Where is it [best|better] to invest [money|your money|]
 e: Where is the best place to invest [money|your money|]
 D: 1
 W: 3
 
 R: Сколько вы вложили в эту сделку?
 r: Сколько [денег|] [вы вложили|ты вложил|ты вложила] в эту сделку
+r: Сколько [вы вложили|ты вложил|ты вложила] денег в эту сделку
 E: How much did you invest in this deal?
 e: How much [money|] did you [invest|put] [in|into] [this|that] [deal|transaction]
 e: How much [money|] have you [invested|put] [in|into] [this|that] [deal|transaction]
@@ -166,9 +175,10 @@ D: 1
 W: 3 22
 
 R: В прошлом году активы нашей фирмы выросли.
-r: {в прошлом году ; активы нашей фирмы выросли}
-r: Активы нашей фирмы в прошлом году выросли
-r: В прошлом году выросли активы нашей фирмы
+r: {в прошлом году ; активы нашей фирмы [выросли|увеличились]}
+r: Активы нашей фирмы в прошлом году [выросли|увеличились]
+r: В прошлом году [выросли|увеличились] активы нашей фирмы
+r: {в прошлом году ; у нашей фирмы [выросли|увеличились] активы}
 E: Last year our firm's assets grew.
 e: {last year ; our [firm's|company's] assets [grew|increased|went up|rose]}
 e: {last year ; the assets of our [firm|company] [grew|increased|went up|rose]}
@@ -178,8 +188,10 @@ W: 0
 R: Говорят, что вкладывать деньги в акции опасно.
 r: Говорят [что|] вкладывать [деньги|] в акции опасно
 r: Говорят [что|] опасно вкладывать [деньги|] в акции
+r: Вкладывать [деньги|] в акции говорят опасно
 E: They say that investing money in stocks is dangerous.
 e: [they say|people say|it is said] [that|] investing [money|] [in|into] [stocks|shares] is [dangerous|risky]
+e: [they say|people say|it is said] [that|] to invest [money|] [in|into] [stocks|shares] is [dangerous|risky]
 e: [they say|people say|it is said] [that|] putting money [in|into] [stocks|shares] is [dangerous|risky]
 e: [they say|people say|it is said] [that|] it is [dangerous|risky] to invest [money|] [in|into] [stocks|shares]
 e: [they say|people say|it is said] [that|] it is [dangerous|risky] to put money [in|into] [stocks|shares]
@@ -207,12 +219,12 @@ D: 3
 W: 3
 
 R: Сделка оказалась не такой выгодной, как мы думали.
-r: Сделка оказалась не такой выгодной как мы думали
+r: Сделка оказалась не [такой|настолько] выгодной как мы думали
 r: Сделка оказалась менее выгодной чем мы думали
 E: The deal turned out to be less profitable than we thought.
-e: The [deal|transaction] turned out [to be|] less [profitable|lucrative|advantageous] than we [thought|had thought|expected|had expected]
-e: The [deal|transaction] turned out [to be|] not as [profitable|lucrative|advantageous] as we [thought|had thought|expected|had expected]
-e: The [deal|transaction] turned out not to be as [profitable|lucrative|advantageous] as we [thought|had thought|expected|had expected]
+e: The [deal|transaction] [turned out|proved] [to be|] less [profitable|lucrative|advantageous] than we [thought|had thought|expected|had expected]
+e: The [deal|transaction] [turned out|proved] [to be|] not [as|so] [profitable|lucrative|advantageous] as we [thought|had thought|expected|had expected]
+e: The [deal|transaction] [turned out|proved] not to be [as|so] [profitable|lucrative|advantageous] as we [thought|had thought|expected|had expected]
 D: 3
 W: 22 4
 
@@ -220,8 +232,10 @@ W: 22 4
 
 R: Что производит этот завод?
 r: Что [производит этот завод|производит эта фабрика|этот завод производит|эта фабрика производит]
+r: Что производят [на этом заводе|на этой фабрике]
 E: What does this factory make?
 e: What does [this|that] [factory|plant] [make|produce|manufacture]
+e: What is [this|that] [factory|plant] [making|producing|manufacturing]
 D: 1
 W: 19
 
@@ -229,6 +243,9 @@ R: Где произвели эту машину?
 r: Где [произвели|сделали] [эту машину|этот автомобиль]
 r: Где [была произведена|была сделана|произведена|сделана] эта машина
 r: Где [был произведён|был сделан|произведён|сделан] этот автомобиль
+r: Где [эту машину|этот автомобиль] [произвели|сделали]
+r: Где эта машина была [произведена|сделана]
+r: Где этот автомобиль был [произведён|сделан]
 E: Where was this car made?
 e: Where was [this|that] car [made|produced|manufactured|built]
 e: Where did they [make|produce|manufacture|build] [this|that] car
@@ -238,27 +255,28 @@ W: 19
 R: Кто поставляет вам мебель?
 r: Кто [вам поставляет|тебе поставляет|поставляет вам|поставляет тебе] мебель
 E: Who supplies you with furniture?
-e: Who supplies [you with|your] furniture
-e: Who supplies furniture to you
-e: Who delivers [your|] furniture
+e: Who [supplies|is supplying] [you with|your] furniture
+e: Who [supplies|is supplying] furniture to you
+e: Who delivers your furniture
 e: Who delivers furniture to you
 D: 1
 W: 16
 
 R: Фирма опять не поставила товар вовремя.
-r: Фирма опять [не поставила [товар|товары] вовремя|вовремя не поставила [товар|товары]|не поставила вовремя [товар|товары]]
+r: Фирма [опять|снова] [не [поставила|доставила] [товар|товары] вовремя|вовремя не [поставила|доставила] [товар|товары]|не [поставила|доставила] вовремя [товар|товары]]
+r: [Опять|Снова] фирма не [поставила|доставила] [товар|товары] вовремя
 E: The firm didn't deliver the goods on time again.
-e: The [firm|company] [did not deliver|failed to deliver] the [goods|merchandise] on time again
-e: [Once again|Again] the [firm|company] [did not deliver|failed to deliver] the [goods|merchandise] on time
-e: The [firm|company] [again|once again] [did not deliver|failed to deliver] the [goods|merchandise] on time
-e: The [firm|company] has [again|once again] failed to deliver the [goods|merchandise] on time
+e: The [firm|company] [did not deliver|failed to deliver|did not supply|failed to supply] the [goods|merchandise] on time again
+e: [Once again|Again] the [firm|company] [did not deliver|failed to deliver|did not supply|failed to supply] the [goods|merchandise] on time
+e: The [firm|company] [again|once again] [did not deliver|failed to deliver|did not supply|failed to supply] the [goods|merchandise] on time
+e: The [firm|company] has [again|once again] failed to [deliver|supply] the [goods|merchandise] on time
 D: 2
 W: 16
 
 R: Брат хочет стать предпринимателем и открыть свою фирму.
-r: [Брат|Мой брат] хочет стать предпринимателем и открыть свою фирму
+r: [Брат|Мой брат] хочет стать предпринимателем и [открыть|создать] свою фирму
 E: My brother wants to become an entrepreneur and start his own firm.
-e: My brother wants to [become|be] an entrepreneur and [start|open|set up] his own [firm|company|business]
+e: My brother wants to [become|be] an entrepreneur and [start|open|set up|found] his own [firm|company|business]
 D: 2
 W: 17
 
@@ -266,9 +284,12 @@ R: Для предпринимателя самый важный показат�
 r: Для предпринимателя [самый важный|главный|самый главный] показатель [это|] прибыль
 r: [Самый важный|Главный|Самый главный] показатель для предпринимателя [это|] прибыль
 r: Прибыль [это|] [самый важный|главный|самый главный] показатель для предпринимателя
+r: [Самым важным|Главным|Самым главным] показателем для предпринимателя является прибыль
+r: Для предпринимателя [самым важным|главным|самым главным] показателем является прибыль
 E: For an entrepreneur, the most important indicator is profit.
-e: {for [an entrepreneur|entrepreneurs] ; the [most important|main|key|chief] [indicator|measure|criterion] is profit}
-e: Profit is the [most important|main|key|chief] [indicator|measure|criterion] for [an entrepreneur|entrepreneurs]
+e: {for [an entrepreneur|entrepreneurs] ; the [most important|main|key|chief] [indicator|measure|criterion|number] is profit}
+e: {for [an entrepreneur|entrepreneurs] ; profit is the [most important|main|key|chief] [indicator|measure|criterion|number]}
+e: The [most important|main|key|chief] [indicator|measure|criterion|number] for [an entrepreneur|entrepreneurs] is profit
 D: 2
 W: 17 15 18
 
@@ -276,12 +297,14 @@ R: Заключив выгодную сделку, предпринимател�
 r: Заключив выгодную сделку предприниматель купил [себе|] [новую машину|новый автомобиль]
 r: Предприниматель заключив выгодную сделку купил [себе|] [новую машину|новый автомобиль]
 r: Предприниматель купил [себе|] [новую машину|новый автомобиль] заключив выгодную сделку
-r: Когда предприниматель заключил выгодную сделку [он|] купил [себе|] [новую машину|новый автомобиль]
+r: [Когда|После того как] предприниматель заключил выгодную сделку [он|] купил [себе|] [новую машину|новый автомобиль]
 r: Предприниматель заключил выгодную сделку и купил [себе|] [новую машину|новый автомобиль]
 E: Having closed a profitable deal, the entrepreneur bought himself a new car.
-e: {[having closed|having made|having concluded|after closing|after making|after concluding] a [profitable|lucrative|good] [deal|transaction] ; [the|an] entrepreneur bought [himself|] a new car}
-e: [After|When|Once] [the|an] entrepreneur [closed|made|concluded|had closed|had made|had concluded] a [profitable|lucrative|good] [deal|transaction] he bought [himself|] a new car
-e: [The|An] entrepreneur [closed|made|concluded] a [profitable|lucrative|good] [deal|transaction] and bought [himself|] a new car
+e: {[[having closed|having made|having concluded|after closing|after making|after concluding] a [profitable|lucrative|good] [deal|transaction]|[having struck|after striking] a [profitable|lucrative|good] deal] ; [the|an] entrepreneur bought [himself|] a new car}
+e: [After|When|Once] [the|an] entrepreneur [[closed|made|concluded|had closed|had made|had concluded] a [profitable|lucrative|good] [deal|transaction]|[struck|had struck] a [profitable|lucrative|good] deal] he bought [himself|] a new car
+e: [After|When|Once] he [[closed|made|concluded|had closed|had made|had concluded] a [profitable|lucrative|good] [deal|transaction]|[struck|had struck] a [profitable|lucrative|good] deal] the entrepreneur bought [himself|] a new car
+e: The entrepreneur [[having closed|having made|having concluded] a [profitable|lucrative|good] [deal|transaction]|having struck a [profitable|lucrative|good] deal] bought [himself|] a new car
+e: [The|An] entrepreneur [[closed|made|concluded] a [profitable|lucrative|good] [deal|transaction]|struck a [profitable|lucrative|good] deal] and bought [himself|] a new car
 D: 3
 W: 22 4 17
 
@@ -291,7 +314,7 @@ R: В этом году у нас богатый урожай.
 r: {в этом году ; у нас [богатый|большой] урожай}
 r: У нас в этом году [богатый|большой] урожай
 E: We have a big harvest this year.
-e: {this year ; we [have|have got] [a big|a large|a rich|a bumper|an abundant] [harvest|crop]}
+e: {this year ; we [have|have got|have had] [a big|a large|a rich|a bumper|an abundant] [harvest|crop]}
 e: {this year ; [our|the] [harvest|crop] is [big|large|abundant]}
 e: This year's [harvest|crop] is [big|large|abundant]
 D: 1
@@ -308,8 +331,10 @@ W: 20
 R: Хлеб делают из пшеницы.
 r: Хлеб [делают|производят] из пшеницы
 r: Из пшеницы [делают|производят] хлеб
+r: Хлеб [делается|производится] из пшеницы
 E: Bread is made from wheat.
 e: Bread is [made|produced] [from|out of] wheat
+e: Bread is made of wheat
 e: [They|People] make bread [from|out of] wheat
 D: 1
 W: 20
@@ -317,7 +342,7 @@ W: 20
 R: Наша деревня живёт за счёт сельского хозяйства.
 r: [Наша деревня|Наше село] живёт [за счёт сельского хозяйства|сельским хозяйством]
 E: Our village lives off farming.
-e: Our village [lives off|lives on|lives by|makes its living from|makes a living from|depends on] [farming|agriculture]
+e: Our village [lives off|lives on|lives by|makes its living from|makes a living from|depends on|relies on] [farming|agriculture]
 D: 2
 W: 6 23
 
@@ -333,8 +358,10 @@ W: 23
 R: Эта область производит больше всего зерна в стране.
 r: Эта область производит больше всего зерна в стране
 r: Больше всего зерна в стране производит эта область
+r: Эта область производит самое большое количество зерна в стране
 E: This region produces the most grain in the country.
 e: [This|That] [region|province|oblast] produces the most grain in the country
+e: [This|That] [region|province|oblast] produces the [largest|greatest] [amount|quantity] of grain in the country
 e: [This|That] [region|province|oblast] produces more grain than any other [region|province|oblast] in the country
 D: 2
 W: 19 8
@@ -351,10 +378,13 @@ D: 2
 W: 14 25
 
 R: Если урожай будет плохим, нам придётся покупать зерно за рубежом.
-r: {если урожай будет [плохим|плохой] ; нам придётся [покупать|купить] зерно за [рубежом|границей]}
-r: Если урожай будет [плохим|плохой] то нам придётся [покупать|купить] зерно за [рубежом|границей]
+r: {если урожай будет [плохим|плохой] ; [нам придётся|нам нужно будет|нам надо будет|мы должны будем] [покупать|купить] зерно [за рубежом|за границей|из-за рубежа|из-за границы]}
+r: Если урожай будет [плохим|плохой] то [нам придётся|нам нужно будет|нам надо будет|мы должны будем] [покупать|купить] зерно [за рубежом|за границей|из-за рубежа|из-за границы]
+r: {если будет плохой урожай ; [нам придётся|нам нужно будет|нам надо будет|мы должны будем] [покупать|купить] зерно [за рубежом|за границей|из-за рубежа|из-за границы]}
+r: Если будет плохой урожай то [нам придётся|нам нужно будет|нам надо будет|мы должны будем] [покупать|купить] зерно [за рубежом|за границей|из-за рубежа|из-за границы]
 E: If the harvest is bad, we will have to buy grain abroad.
 e: {if the [harvest|crop] is [bad|poor] ; we [will have to|are going to have to|will need to] [buy grain abroad|buy grain from abroad|import grain]}
+e: {if there is a [bad|poor] [harvest|crop] ; we [will have to|are going to have to|will need to] [buy grain abroad|buy grain from abroad|import grain]}
 D: 3
 W: 25 8
 
@@ -362,15 +392,18 @@ W: 25 8
 
 R: Какой объём у этого холодильника?
 r: Какой [объём у этого холодильника|у этого холодильника объём|объём этого холодильника]
+r: Каков объём этого холодильника
+r: Какого объёма этот холодильник
 E: What is the capacity of this refrigerator?
 e: What is the [capacity|volume] of [this|that] [refrigerator|fridge]
 e: What is [this|that] [refrigerator's|fridge's] [capacity|volume]
-e: What capacity does [this|that] [refrigerator|fridge] have
+e: What [capacity|volume] does [this|that] [refrigerator|fridge] have
 D: 1
 W: 14
 
 R: Мне не хватает наличных.
 r: [Мне|У меня] не хватает наличных [денег|]
+r: У меня недостаточно наличных [денег|]
 E: I don't have enough cash.
 e: I do not have enough cash [on me|with me|]
 e: I have not got enough cash [on me|with me|]
@@ -379,10 +412,11 @@ D: 1
 W: 12
 
 R: Зачем брать кредит, если можно накопить?
-r: Зачем брать [кредит|заём] [если|когда] можно накопить [деньги|]
+r: Зачем брать [кредит|заём] [если|когда] [можно накопить|ты можешь накопить|вы можете накопить] [деньги|денег|]
 E: Why take out a loan if you can save up?
 e: Why [take out|take|get] a loan [if|when] you can save [up|] [the money|money|] [instead|]
-e: Why would you [take out|take|get] a loan [if|when] you can save [up|] [the money|money|] [instead|]
+e: Why [would|should] you [take out|take|get] a loan [if|when] you can save [up|] [the money|money|] [instead|]
+e: Why [take out|take|get] a loan [if|when] it is possible to save [up|] [the money|money|] [instead|]
 D: 2
 W: 11 10
 
@@ -390,31 +424,31 @@ R: Иван продал свою долю в фирме младшему бра
 r: Иван продал [свою|] долю [в фирме|фирмы] [своему|] младшему брату
 r: Иван продал [своему|] младшему брату [свою|] долю [в фирме|фирмы]
 E: Ivan sold his share in the firm to his younger brother.
-e: Ivan sold his [share|stake] [in|of] the [firm|company] to his [younger|little] brother
-e: Ivan sold his [younger|little] brother his [share|stake] [in|of] the [firm|company]
+e: Ivan sold his [share in|share of|stake in] the [firm|company] to his [younger|little] brother
+e: Ivan sold his [younger|little] brother his [share in|share of|stake in] the [firm|company]
 D: 2
 W: 5
 
 R: Анна и Борис потратили все свои сбережения на свадьбу дочери.
-r: Анна и Борис потратили все [свои|] сбережения на свадьбу [дочери|своей дочери]
-r: Анна и Борис потратили на свадьбу [дочери|своей дочери] все [свои|] сбережения
+r: [Анна и Борис|Анна с Борисом] потратили все [свои|] сбережения на свадьбу [дочери|своей дочери]
+r: [Анна и Борис|Анна с Борисом] потратили на свадьбу [дочери|своей дочери] все [свои|] сбережения
 E: Anna and Boris spent all their savings on their daughter's wedding.
-e: Anna and Boris spent all [of|] their savings on [their daughter's wedding|the wedding of their daughter]
+e: Anna and Boris [spent|have spent] all [of|] their savings on [their daughter's wedding|the wedding of their daughter]
 D: 2
 W: 21
 
 R: Сейчас ставки по вкладам ниже, чем год назад.
-r: [Сейчас|Теперь] ставки по вкладам [ниже|меньше] чем год назад
-r: Ставки по вкладам [сейчас|теперь] [ниже|меньше] чем год назад
+r: [Сейчас|Теперь] ставки по вкладам [ниже|меньше] чем [были|] год [тому|] назад
+r: Ставки по вкладам [сейчас|теперь] [ниже|меньше] чем [были|] год [тому|] назад
 E: Deposit rates are lower now than a year ago.
-e: [deposit rates|deposit interest rates|interest rates on deposits|rates on deposits|the rates on deposits|the interest rates on deposits] are lower now than [a year ago|they were a year ago]
-e: [now|today|currently] [deposit rates|deposit interest rates|interest rates on deposits|rates on deposits|the rates on deposits|the interest rates on deposits] are lower than [a year ago|they were a year ago]
-e: [deposit rates|deposit interest rates|interest rates on deposits|rates on deposits|the rates on deposits|the interest rates on deposits] are [now|currently] lower than [a year ago|they were a year ago]
+e: [deposit rates|deposit interest rates|interest rates on deposits|rates on deposits|the rates on deposits|the interest rates on deposits] are lower [now|today] than [a year ago|one year ago|they were a year ago|they were one year ago]
+e: [now|today|currently] [deposit rates|deposit interest rates|interest rates on deposits|rates on deposits|the rates on deposits|the interest rates on deposits] are lower than [a year ago|one year ago|they were a year ago|they were one year ago]
+e: [deposit rates|deposit interest rates|interest rates on deposits|rates on deposits|the rates on deposits|the interest rates on deposits] are [now|currently] lower than [a year ago|one year ago|they were a year ago|they were one year ago]
 D: 2
 W: 24 2
 
 R: Квартира, которую мы купили в ипотеку, находится недалеко от работы.
-r: Квартира которую мы [купили|взяли] в ипотеку [находится|] недалеко от работы
+r: Квартира которую мы [купили|взяли] [в ипотеку|по ипотеке] [находится|] недалеко от работы
 E: The apartment we bought with a mortgage is not far from work.
 e: The [apartment|flat] [that|which|] we bought [with|on|using] a mortgage is [located|] not far from work
 e: The [apartment|flat] [that|which|] we bought [with|on|using] a mortgage is [located|] [close to|near] work

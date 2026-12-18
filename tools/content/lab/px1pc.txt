@@ -2,27 +2,27 @@
 
 @ Памятка для туристов | памятка | Advice for hikers
 Перед походом в горы зарегистрируйтесь у спасателей: это бесплатно и занимает пять минут. Сообщите, по какому маршруту вы идёте и когда плани'руете вернуться. Если вы не вернётесь вовремя, вас начнут искать.
-Погода в горах меняется быстро. Даже летом берите с собой тёплую одежду, дождевик и запас воды. Телефон работает не везде, поэтому не рассчитывайте только на него: возьмите бумажную карту.
+Погода в горах меняется быстро. Даже летом берите с собой тёплую одежду, дождевик и запас воды. Телефон работает не везде, поэтому не рассчитывайте только на него: возьмите бума'жную карту.
 Не ходите в одиночку и не сходите с тропы. Если вы заблудились, оставайтесь на месте — так вас найдут быстрее. После похода обязательно сообщите спасателям, что вы вернулись, иначе они отправятся вас искать.
 = Before a hike in the mountains, register with the rescue service: it is free and takes five minutes. Say which route you are taking and when you plan to return. If you do not return on time, a search for you will begin.
-= The weather in the mountains changes quickly. Even in summer take warm clothing, a raincoat and a supply of water with you. The telephone does not work everywhere, so do not count on it alone: take a paper map.
+= The weather in the mountains changes quickly. Even in summer take warm clothing, a raincoat and a supply of water with you. Your phone won't work everywhere, so do not count on it alone: take a paper map.
 = Do not go alone and do not leave the path. If you have lost your way, stay where you are: that way you will be found sooner. After the hike, be sure to tell the rescuers that you have returned, otherwise they will set out to look for you.
-* поход — hike; зарегистрироваться — to register; спасатель — rescuer; маршрут — route; вовремя — on time; дождевик — raincoat; запас — supply; рассчитывать — to count on; в одиночку — alone, on one's own; тропа — path; заблудиться — to lose one's way; иначе — otherwise; сходить — to leave, step off
+* поход — hike; зарегистрироваться — to register; спасатель — rescuer; маршрут — route; вовремя — on time; дождевик — raincoat; запас — supply; рассчитывать — to count on; в одиночку — alone, on one's own; тропа — path; заблудиться — to lose one's way; иначе — otherwise; сходить — to leave, step off; бумажный — paper (adj.)
 ? [purpose] Why should hikers register before setting out?
-+ So that a search begins if they do not come back on time. // «Если вы не вернётесь вовремя, вас начнут искать».
-~ For their own safety. // True, but the leaflet says how it helps.
++ So a search starts if they are late back. // «Если вы не вернётесь вовремя, вас начнут искать».
+~ To keep the rescue service informed of their route. // True, but the point is what that makes possible: a search if they are late.
 - Because a hike in the mountains has to be paid for in advance. // Registration is free.
 x So that rescuers go with them on the route. // Rescuers set out only if the hikers fail to return.
 ^ Если вы не вернётесь вовремя, вас начнут искать
 ? [cause] Why is a paper map recommended?
-+ The telephone does not work everywhere in the mountains. // «Телефон работает не везде, поэтому…».
-~ A telephone alone is not enough. // True, but the leaflet says why.
++ Phones don't work everywhere there. // «Телефон работает не везде, поэтому…».
+~ The phone should not be the only thing they count on. // True, but the leaflet says why: it does not work everywhere.
 - Telephones are not allowed on the route. // They are allowed; they simply cannot be relied on.
 x The telephone works everywhere, but its battery runs down. // «Телефон работает не везде».
 ^ Телефон работает не везде, поэтому не рассчитывайте только на него
 ? [detail] What should a hiker who is lost do?
 + Stay in one place and wait to be found. // «Оставайтесь на месте — так вас найдут быстрее».
-~ Wait for help. // True, but the advice is specifically not to move.
+~ Wait for the rescuers, who will be looking for them. // True, but the advice is specifically not to move.
 - Go down by the shortest way. // Moving is what the leaflet advises against.
 x Leave the path at once and look for a road or a river. // «Не сходите с тропы», and stay where you are.
 ^ Если вы заблудились, оставайтесь на месте — так вас найдут быстрее
@@ -36,32 +36,32 @@ x Nothing. // A search is started.
 @ Хор ждёт новых голосов | объявление | The choir is waiting for new voices
 Городской хор «Радуга» приглашает взрослых, которые любят петь. Знать ноты не обязательно: половина наших участников пришла к нам без музыкального образования. Нужны прежде всего мужские голоса — сейчас в хоре сорок женщин и только девять мужчин.
 Репетиции проходят по понедельникам и четвергам с семи до девяти вечера в Доме музыки. Занятия бесплатные, но от участников мы ждём серьёзного отношения: тот, кто пропустил три репетиции подряд без уважительной причины, на концерте не выступает.
-Прослушивание состоится пятнадцатого сентября. Петь можно любую песню, которую вы хорошо знаете. Бояться не надо: мы никому не отказываем, а только решаем, в какую группу голосов вас записать.
+Прослушивание состоится пятнадцатого сентября. Петь можно любую песню, которую вы хорошо знаете. Бояться не надо: мы никому' не отказываем, а только решаем, в какую группу голосов вас записать.
 = The city choir "Raduga" invites adults who love singing. Reading music is not essential: half of our members came to us without a musical education. Male voices above all are needed: at the moment the choir has forty women and only nine men.
 = Rehearsals are held on Mondays and Thursdays from seven to nine in the evening at the House of Music. The sessions are free, but we expect a serious attitude from members: anyone who has missed three rehearsals in a row without good reason does not perform at the concert.
 = The audition will take place on the fifteenth of September. You may sing any song you know well. There is no need to be afraid: we turn nobody away, we only decide which group of voices to put you in.
-* хор — choir; голос — voice; нота — note (in music); образование — education; участник — member; репетиция — rehearsal; отношение — attitude; пропустить — to miss; подряд — in a row; прослушивание — audition; отказывать — to turn away, refuse; состояться — to take place; уважительный — valid, good (of a reason); обязательно — essential, necessarily
+* хор — choir; голос — voice; нота — note (in music); образование — education; участник — member; репетиция — rehearsal; отношение — attitude; пропустить — to miss; подряд — in a row; прослушивание — audition; отказывать — to turn away, refuse; состояться — to take place; уважительный — valid, good (of a reason); обязательно — essential, necessarily; прежде всего — above all
 ? [detail] Whom does the choir need most?
-+ Men: there are only nine of them to forty women. // «Нужны прежде всего мужские голоса».
-~ New singers. // True, but one kind above all.
++ Men's voices. // «Нужны прежде всего мужские голоса»: nine men to forty women.
+~ Singers who need not read music. // True, but one kind above all: men.
 - People with a musical education, who can read notes. // «Знать ноты не обязательно».
 x Children who love singing. // The choir invites adults.
 ^ Нужны прежде всего мужские голоса
-? [detail] On what terms does one sing in the choir?
+? [detail] What are the terms for singing in the choir?
 + There is no fee, but regular attendance is expected. // «Занятия бесплатные, но от участников мы ждём серьёзного отношения».
 ~ There is no fee. // True, but something is asked in return.
 - A payment for every rehearsal missed. // The penalty for missing rehearsals is not singing at the concert.
 x A monthly fee. // The sessions are free.
 ^ Занятия бесплатные, но от участников мы ждём серьёзного отношения
 ? [purpose] What is the audition for?
-+ To decide which voice group a newcomer joins, not to turn anyone away. // «Мы никому не отказываем, а только решаем, в какую группу голосов вас записать».
++ To place newcomers in a voice group. // «Мы никому не отказываем, а только решаем, в какую группу голосов вас записать».
 ~ To hear how a newcomer sings. // True, but the notice says what is decided.
 - To choose the best singers for the concert and to turn the weakest away. // Nobody is turned away at the audition.
 x To check that newcomers can read music. // Reading music is not required.
 ^ мы никому не отказываем, а только решаем, в какую группу голосов вас записать
 ? [detail] What happens to a member who misses three rehearsals running for no good reason?
 + That member does not sing at the concert. // «На концерте не выступает».
-~ There are consequences. // True, but the notice names one.
+~ There are consequences for that member. // True, but the notice names one.
 - That member is put out of the choir for good. // Only the concert is mentioned.
 x Nothing happens. // The member is kept off the stage at the concert.
 ^ тот, кто пропустил три репетиции подряд без уважительной причины, на концерте не выступает
@@ -77,29 +77,29 @@ x Nothing happens. // The member is kept off the stage at the concert.
 = The noisiest work will take the first two weeks. The workmen will come on weekdays from ten in the morning and finish no later than five. From one to three, when small children are asleep, they will make no noise. On weekends and on holidays there is no work at all.
 = We will haul away the construction debris ourselves; the freight elevator will be in use only early in the morning. If something bothers you, please do not put up with it but call us at once. Our number is on the door of the apartment.
 = Thank you in advance for your patience. Marina and Oleg
-* ремонт — renovation; неудобство — inconvenience; заранее — in advance; шумный — noisy; рабочий — workman; будни — weekdays; шуметь — to make noise; строительный — building; мусор — trash, debris; вывозить — to remove; мешать — to bother; терпеть — to put up with; терпение — patience; благодарить — to thank; грузовой — freight (elevator)
+* ремонт — renovation; неудобство — inconvenience; заранее — in advance; шумный — noisy; рабочий — workman; будни — weekdays; шуметь — to make noise; строительный — building; мусор — trash, debris; вывозить — to remove; мешать — to bother; терпеть — to put up with; терпение — patience; благодарить — to thank; грузовой — freight (elevator); пожалуйста — please
 ? [purpose] Why have Marina and Oleg written this letter?
-+ To warn the neighbors about the renovation and show how they will keep the disturbance down. // «Хотим заранее рассказать о наших планах», and the plans are all limits on noise.
++ To warn them and show how the noise will be limited. // «Хотим заранее рассказать о наших планах», and the plans are all limits on noise.
 ~ To tell the neighbors about their renovation. // True, but the letter is mostly about sparing them.
 - To ask the neighbors' permission to begin. // They announce the start; they do not ask.
 x To complain about noise from apartment 47. // Apartment 47 is their own.
 ^ хотим заранее рассказать о наших планах | Понимаем, что это неудобство для всех
-? [detail] When will it be quiet on a weekday?
+? [detail] When will the workmen make no noise on a weekday?
 + Before ten, from one to three, and after five. // Work runs from ten to five, with a silent break from one to three.
 ~ While small children have their afternoon sleep. // True, but the mornings and evenings are quiet too.
 - Only from one to three. // It is also quiet before ten and after five.
 x All day, because the work is done on weekends. // On weekends there is no work at all.
 ^ с десяти утра и заканчивать не позже пяти | С часу до трёх, когда спят маленькие дети, шуметь не будут
 ? [detail] What will the neighbors be spared?
-+ Work on weekends and on holidays, and construction debris left in the building. // Both are promised.
-~ Noise on their days off. // True, but they are spared the construction debris too.
-- Any noise at all once the first two weeks of the work have passed, since the rest is done in silence. // Only the noisiest work ends then.
++ Weekend and holiday work, and debris left behind. // Both are promised.
+~ Noise on weekends and holidays. // True, but they are spared the construction debris too.
+- Any noise at all after the first two weeks of work. // Only the noisiest work ends then.
 x Workmen on weekdays. // Weekdays are when the work is done.
 ^ В выходные и праздники работ нет совсем | Строительный мусор мы будем вывозить сами
 ? [tone] What is the tone of the letter?
-+ Considerate: the writers expect to be a nuisance and try to soften it. // «Понимаем, что это неудобство»; «не терпите, а сразу звоните нам».
-~ Polite. // True, but it goes beyond politeness.
-- Dry and formal: a list of rules that the neighbors are expected to follow. // The rules bind the writers, and they invite complaints.
++ Considerate: they try to soften the nuisance. // «Понимаем, что это неудобство»; «не терпите, а сразу звоните нам».
+~ Polite and grateful for the neighbors' patience. // True, but it goes beyond politeness: they plan around the neighbors.
+- Dry and formal: rules the neighbors must follow. // The rules bind the writers, and they invite complaints.
 x Irritated with the neighbors. // The writers thank them for their patience.
 ^ Понимаем, что это неудобство для всех | пожалуйста, не терпите, а сразу звоните нам
 
@@ -110,16 +110,16 @@ x Irritated with the neighbors. // The writers thank them for their patience.
 = This story was told to me by the driver of the bus I take to work every morning.
 = Several years ago, at the terminus, a ginger dog got onto his bus. She lay down by the rear door, rode four stops and got off at the market. In the evening she rode back just as calmly. This went on for a whole week. The driver decided that the dog was lost, and was already thinking of taking her in himself.
 = But on Sunday she came to the stop not alone but with an old man. It turned out that his wife sells vegetables at the market, and the dog goes to her "at work" every day because she is bored at home. The old man wanted to pay for all her journeys. The driver did not take the money, but ever since he always waits if the ginger passenger is late.
-* конечная остановка — terminus; рыжий — ginger; задний — rear; спокойно — calmly; продолжаться — to go on; потеряться — to get lost; забрать — to take; старик — old man; оказаться — to turn out; торговать — to sell, trade; скучно — bored; поездка — journey; опаздывать — to be late; пассажирка — passenger
+* конечная остановка — terminus; рыжий — ginger; задний — rear; спокойно — calmly; продолжаться — to go on; потеряться — to get lost; забрать — to take; старик — old man; оказаться — to turn out; торговать — to sell, trade; скучно — bored; поездка — journey; опаздывать — to be late; пассажирка — passenger; с тех пор — ever since
 ? [detail] Where did the dog go every day, and to whom?
-+ To the market, where the old man's wife sells vegetables. // «Собака каждый день ездит к ней „на работу“».
-~ To the market. // True, but to whom is the point.
++ To the old man's wife at the market. // «Собака каждый день ездит к ней „на работу“».
+~ To the market, four stops away. // True, but to whom is the point.
 - To the terminus, to wait for the old man. // The terminus is where she gets on.
 x Nowhere in particular: she was lost and rode about looking for her home. // That is what the driver wrongly supposed.
 ^ собака каждый день ездит к ней «на работу» | проехала четыре остановки и вышла у рынка
-? [infer] What had the driver supposed before that Sunday, and what was he about to do?
-+ That the dog was lost; he was about to take her in himself. // «Решил, что собака потерялась, и уже хотел забрать её себе».
-~ That the dog was lost. // True, but he had also made a plan.
+? [detail] What had the driver supposed before that Sunday, and what was he about to do?
++ That she was lost; he would take her in. // «Решил, что собака потерялась, и уже хотел забрать её себе».
+~ That the dog was lost and had no owner. // True, but he had also made a plan.
 - That the dog belonged to someone who traded at the market every day. // That is what he learned on Sunday.
 x That the dog was dangerous. // She lay calmly by the door.
 ^ Водитель решил, что собака потерялась, и уже хотел забрать её себе
@@ -130,8 +130,8 @@ x That the dog was dangerous. // She lay calmly by the door.
 x She is lost and looking for her home. // She has a home and returns to it every evening.
 ^ потому что дома ей скучно
 ? [tone] What does the ending show about the driver?
-+ He has grown fond of the dog: he takes no money and holds the bus for her. // «Денег не взял, но с тех пор всегда ждёт».
-~ He is kind to the dog. // True, but the ending shows a lasting attachment.
++ He has grown fond of her. // «Денег не взял, но с тех пор всегда ждёт».
+~ He is kind to the dog and refuses the old man's money. // True, but the ending shows a lasting attachment: he waits for her.
 - He wants to be paid for her journeys after all. // He refused the money.
 x He no longer lets her on the bus. // He waits for her.
 ^ Водитель денег не взял, но с тех пор всегда ждёт, если рыжая пассажирка опаздывает
@@ -140,30 +140,30 @@ x He no longer lets her on the bus. // He waits for her.
 Разбила экран телефона и обратилась в «Экран», потому что они ближе всех к моему дому. По телефону мне назвали цену — три тысячи — и срок: один день. На месте мастер посмотрел аппарат и сказал, что, кроме экрана, нужно менять батарею, и это ещё полторы тысячи. Я засомневалась, потому что батарея работала нормально, и отказалась.
 Экран поменяли хорошо, претензий нет. Но готов телефон был не через день, а через три: ждали деталь. Мне никто не позвонил, я дважды приходила зря.
 Итог: работу делают качественно, но о сроках говорят неправду и пытаются продать лишнее. Если вы не спешите и умеете говорить «нет», обращаться можно.
-= I smashed my phone's screen and went to Ekran because they are the nearest to my home. On the telephone I was given a price, three thousand, and a time: one day. On the spot the repairman looked at the handset and said that besides the screen the battery needed replacing, which was another one and a half thousand. I had my doubts, because the battery was working normally, and I refused.
+= I smashed my phone's screen and went to Ekran because they are the nearest to my home. On the telephone I was given a price, three thousand, and a time: one day. On the spot the repairman looked at the phone and said that besides the screen the battery needed replacing, which was another one and a half thousand. I had my doubts, because the battery was working normally, and I refused.
 = The screen was replaced well; no complaints. But the phone was ready not in a day but in three: they were waiting for a part. Nobody called me, and twice I came for nothing.
 = To sum up: they do the work well, but they do not tell the truth about times and try to sell you what you do not need. If you are in no hurry and know how to say "no", you can go to them.
-* мастерская — repair shop; разбить — to smash; экран — screen; обратиться — to go to, turn to; срок — time, deadline; мастер — repairman; аппарат — handset, device; батарея — battery; засомневаться — to begin to doubt; отказаться — to refuse; претензия — complaint; деталь — part; зря — for nothing; итог — summing-up, result; качественно — to a high standard; лишний — unneeded; спешить — to be in a hurry
+* мастерская — repair shop; разбить — to smash; экран — screen; обратиться — to go to, turn to; срок — time, deadline; мастер — repairman; аппарат — handset, device; батарея — battery; засомневаться — to begin to doubt; отказаться — to refuse; претензия — complaint; деталь — part; зря — for nothing; итог — summing-up, result; качественно — to a high standard; лишний — unneeded; спешить — to be in a hurry; полторы — one and a half
 ? [main] What is the reviewer's verdict?
-+ The repair itself is good, but the shop misleads about times and pushes work that is not needed. // «Работу делают качественно, но о сроках говорят неправду и пытаются продать лишнее».
++ Good repairs, but untrue times and needless extras. // «Работу делают качественно, но о сроках говорят неправду и пытаются продать лишнее».
 ~ The shop does good work. // True, but the verdict has a second half.
 - The shop is cheap but slow. // The price is not judged; the complaints are about false times and extra sales.
 x The shop does poor work and should be avoided. // «Работу делают качественно… обращаться можно».
 ^ работу делают качественно, но о сроках говорят неправду и пытаются продать лишнее
 ? [cause] Why did she refuse the new battery?
-+ Her battery was working normally, so she doubted that it needed replacing. // «Я засомневалась, потому что батарея работала нормально».
-~ She did not trust the advice. // True, but she says why.
++ Her battery was working fine. // «Я засомневалась, потому что батарея работала нормально».
+~ She did not trust the repairman's advice. // True, but she says why.
 - It would have meant three more days of waiting, and she needed the phone at once. // The three days were spent waiting for the screen part.
 x Nobody offered her one. // The repairman said the battery had to be changed.
 ^ Я засомневалась, потому что батарея работала нормально, и отказалась
 ? [detail] What went wrong with the timing?
-+ The repair took three days instead of one, and nobody told her. // «Не через день, а через три»; «мне никто не позвонил».
-~ The phone was ready late. // True, but how late, and the silence, are part of the complaint.
++ Three days instead of one, with no call. // «Не через день, а через три»; «мне никто не позвонил».
+~ The phone was ready late because of a missing part. // True, but how late, and the silence, are part of the complaint.
 - The repair took an extra day because she had refused the new battery. // The delay was caused by a missing part.
-x Nothing: the phone was ready in a day. // It took three.
+x Nothing: the phone was ready in a single day. // It took three.
 ^ готов телефон был не через день, а через три | Мне никто не позвонил, я дважды приходила зря
-? [infer] For whom does she think the shop will do?
-+ For someone with time to spare who will not be talked into extra repairs. // «Если вы не спешите и умеете говорить „нет“».
+? [infer] Who does she think the shop is right for?
++ Someone patient who can say no. // «Если вы не спешите и умеете говорить „нет“».
 ~ For a careful customer. // True, but she names two conditions.
 - For anyone who lives nearby. // Nearness was her own reason for going, not her recommendation.
 x For someone who needs a repair urgently. // The shop is for those who «не спешат».
@@ -171,32 +171,32 @@ x For someone who needs a repair urgently. // The shop is for those who «не �
 
 @ Ночь в музее: билетов почти не осталось | городские новости | Night at the museum: almost no tickets left
 В субботу краеведческий музей впервые будет открыт до полуночи. Для посетителей подготовили экскурсии с фонарями по тёмным залам, концерт старинной музыки и мастер-класс для детей, где можно сделать глиняную игрушку.
-Билеты на ночные экскурсии, которые стоят в два раза дороже обычных, раскупи'ли за три дня. Директор музея Алла Жукова признаётся, что такого не ожидала: «Обычно в субботу к нам приходит человек сто, а тут продано уже шестьсот билетов». Остались только билеты на концерт.
+Билеты на ночные экскурсии, которые сто'ят в два раза дороже обычных, раскупи'ли за три дня. Директор музея А'лла Жу'кова признаётся, что такого не ожидала: «Обычно в субботу к нам приходит человек сто, а тут про'дано уже шестьсот билетов». Остались только билеты на концерт.
 Если вечер пройдёт удачно, музей будет проводить такие ночи раз в месяц. Жителей соседних домов просят с пониманием отнестись к шуму.
-= On Saturday the local history museum will be open until midnight for the first time. For visitors there will be tours by lantern through the dark halls, a concert of early music and a workshop for children where a clay toy can be made.
-= The tickets for the night tours, which cost twice as much as ordinary ones, were bought up in three days. The museum's director, Alla Zhukova, admits she did not expect this: "Usually about a hundred people come to us on a Saturday, and here six hundred tickets have already been sold." Only tickets for the concert are left.
+= On Saturday the local history museum will be open until midnight for the first time. For visitors there will be tours by lantern through the dark halls, a concert of early music and a workshop where children can make a clay toy.
+= The tickets for the night tours, which cost twice as much as ordinary ones, were bought up in three days. The museum's director, Alla Zhukova, admits she did not expect this: "Usually about a hundred people come to us on a Saturday, but this time six hundred tickets have already been sold." Only tickets for the concert are left.
 = If the evening goes well, the museum will hold such nights once a month. Residents of the neighboring buildings are asked to be understanding about the noise.
-* краеведческий — local history; впервые — for the first time; полночь — midnight; посетитель — visitor; фонарь — lantern; старинный — early, old; мастер-класс — workshop; глиняный — clay; игрушка — toy; раскупить — to buy up; признаваться — to admit; ожидать — to expect; удачно — successfully; отнестись — to regard, treat; понимание — understanding
+* краеведческий — local history; впервые — for the first time; полночь — midnight; посетитель — visitor; фонарь — lantern; старинный — early, old; мастер-класс — workshop; глиняный — clay; игрушка — toy; раскупить — to buy up; признаваться — to admit; ожидать — to expect; удачно — successfully; отнестись — to regard, treat; понимание — understanding; стоить — to cost
 ? [detail] Which tickets can still be bought?
 + Only those for the concert. // «Остались только билеты на концерт».
 ~ Some, but not all. // True, but the report says which.
 - Those for the night tours, at twice the usual price. // Those were bought up in three days.
 x None at all. // Concert tickets are left.
 ^ Остались только билеты на концерт
-? [infer] What surprised the director?
-+ That six hundred tickets were sold, where about a hundred people usually come on a Saturday. // Her own comparison.
+? [detail] What surprised the director?
++ Six hundred tickets sold, against a usual hundred. // Her own comparison.
 ~ That so many people wanted to come. // True, but she gives the figures.
 - That only a hundred people bought tickets. // A hundred is the usual Saturday attendance.
 x That the tickets proved too expensive to sell. // They sold out in three days.
 ^ Обычно в субботу к нам приходит человек сто, а тут продано уже шестьсот билетов
 ? [detail] On what does the future of such nights depend?
-+ On whether this Saturday's evening goes well. // «Если вечер пройдёт удачно».
++ On this Saturday going well. // «Если вечер пройдёт удачно».
 ~ On this first attempt. // True, but the condition is that it succeeds.
 - On whether the neighbors agree. // The neighbors are only asked to be understanding.
 x On nothing: monthly nights are already fixed for the whole year. // They are planned only if this one goes well.
 ^ Если вечер пройдёт удачно, музей будет проводить такие ночи раз в месяц
 ? [purpose] Why does the report speak to the residents of neighboring buildings?
-+ To ask them to bear with the noise of a late evening. // «Просят с пониманием отнестись к шуму».
++ To ask them to bear with the noise. // «Просят с пониманием отнестись к шуму».
 ~ To let them know about the event. // True, but something is asked of them.
 - To invite them to come free of charge. // No free admission is offered.
 x To tell them that the museum will be closed on Saturday evening. // It will be open, and late.
@@ -206,37 +206,37 @@ x To tell them that the museum will be closed on Saturday evening. // It will be
 В трёх супермаркетах города появились автоматы, которые принимают пустые пластиковые бутылки и алюминиевые банки. За каждую бутылку покупатель получает один балл, за банку — два. Баллы превращаются в скидку: сто баллов — это пятьдесят рублей на покупки в том же магазине.
 Пользоваться автоматом просто, но есть правила. Бутылка должна быть пустой, с крышкой и с этикеткой: по ней автомат понимает, что именно ему дали. Мятые бутылки и стекло он не принимает.
 За первый месяц жители сдали больше сорока тысяч бутылок. Чаще всего их приносят школьники и пенсионеры. Если так пойдёт дальше, к весне автоматы поставят ещё в десяти магазинах.
-= Machines that take empty plastic bottles and aluminum cans have appeared in three of the city's supermarkets. For each bottle the customer gets one point; for a can, two. The points turn into a discount: a hundred points is fifty rubles towards shopping in the same store.
+= Machines that take empty plastic bottles and aluminum cans have appeared in three of the city's supermarkets. For each bottle the customer gets one point; for a can, two. The points turn into a discount: a hundred points is fifty rubles toward shopping in the same store.
 = The machine is simple to use, but there are rules. A bottle must be empty, with its cap and with its label: by the label the machine understands what exactly it has been given. It does not accept crushed bottles or glass.
-= In the first month residents handed in more than forty thousand bottles. Most often they are brought by schoolchildren and pensioners. If things go on like this, by spring machines will be installed in ten more shops.
-* автомат — machine; пластиковый — plastic; алюминиевый — aluminum; банка — can; балл — point; превращаться — to turn into; скидка — discount; крышка — cap, lid; этикетка — label; мятый — crushed; стекло — glass; сдать — to hand in; пенсионер — pensioner; покупатель — customer
+= In the first month residents handed in more than forty thousand bottles. Most often they are brought by schoolchildren and seniors. If things go on like this, by spring machines will be installed in ten more stores.
+* автомат — machine; пластиковый — plastic; алюминиевый — aluminum; банка — can; балл — point; превращаться — to turn into; скидка — discount; крышка — cap, lid; этикетка — label; мятый — crushed; стекло — glass; сдать — to hand in; пенсионер — pensioner; покупатель — customer; в том же — in the same; чаще всего — most often
 ? [num] What does a customer get for fifty cans?
-+ A hundred points, which is fifty rubles off shopping in that store. // A can is worth two points.
-~ A discount. // True, but its size can be worked out.
++ A hundred points: fifty rubles off. // A can is worth two points.
+~ A discount on shopping in that store. // True, but its size can be worked out.
 - Fifty rubles in cash. // The points become a discount on purchases, not cash.
 x Nothing: the machine takes bottles only. // It takes aluminum cans too.
 ^ за банку — два | сто баллов — это пятьдесят рублей на покупки в том же магазине
 ? [cause] Why must a bottle keep its label?
-+ By the label the machine recognizes what it has been given. // «По ней автомат понимает, что именно ему дали».
-~ The machine needs it. // True, but what for is said.
-- The shop wants to know where and when the bottle was bought. // Nothing is said about where it was bought.
++ The machine reads it to know the item. // «По ней автомат понимает, что именно ему дали».
+~ The machine needs it to accept the bottle. // True, but what for is said.
+- The store wants to know where and when the bottle was bought. // Nothing is said about where it was bought.
 x Bottles without labels earn more points. // Without a label the machine cannot tell what the bottle is.
 ^ по ней автомат понимает, что именно ему дали
 ? [detail] What will the machine refuse?
 + Crushed bottles and glass. // «Мятые бутылки и стекло он не принимает».
 ~ Some kinds of container. // True, but they are named.
-- Aluminum cans. // Cans are accepted, at two points each.
+- Bottles without caps. // Caps must stay on; it is crushed bottles and glass it refuses.
 x Empty bottles with their caps on. // That is exactly what it wants.
 ^ Мятые бутылки и стекло он не принимает
 ? [infer] How is the scheme doing?
-+ Well enough that ten more shops may have machines by spring. // More than forty thousand bottles in the first month.
-~ People are using it. // True, but the figures and the plan say how much.
-- Poorly: it is used mostly by schoolchildren, and few adults have tried it. // Forty thousand bottles in a month is not presented as poor.
++ Well: more machines may come by spring. // More than forty thousand bottles in the first month.
+~ People handed in forty thousand bottles in a month. // True, but the question is what that means for the scheme.
+- Poorly: mostly schoolchildren and seniors use it. // Forty thousand bottles in a month is not presented as poor.
 x It is being shut down after a month. // More machines are planned.
 ^ За первый месяц жители сдали больше сорока тысяч бутылок | к весне автоматы поставят ещё в десяти магазинах
 
 @ Хлеб в четыре утра | интервью | Bread at four in the morning
-Пекарня Ивана Громова открывается в семь, но сам он приходит на работу в четыре.
+Пекарня Ивана Гро'мова открывается в семь, но сам он приходит на работу в четыре.
 — Иван, зачем так рано?
 — Тесто нельзя торопить. Хлеб, который я продаю утром, я начинаю готовить ещё накануне вечером.
 — У вас всего шесть видов хлеба. Почему так мало?
@@ -258,19 +258,19 @@ x It is being shut down after a month. // More machines are planned.
 x He bakes twenty kinds of bread. // He bakes six.
 ^ Тесто нельзя торопить
 ? [infer] What do the empty shelves at midday show?
-+ His customers value the quality: everything he bakes is sold. // «Покупатели это понимают».
-~ His bread sells well. // True, but he offers it as proof that six good kinds are enough.
++ Customers value quality: it all sells. // «Покупатели это понимают».
+~ His bread sells out every day. // True, but he offers it as proof that six good kinds are enough.
 - He bakes too little to make a living and will soon have to close. // Nothing suggests he is struggling.
 x People do not care for his bread. // It is gone by midday.
 ^ Покупатели это понимают: к полудню полки обычно пустые
 ? [cause] Why does he refuse to bake more?
-+ Growing would mean hired staff and a bigger oven, and so higher prices than his customers could pay. // «А значит, поднимать цены».
++ More staff and a bigger oven would mean higher prices. // «А значит, поднимать цены».
 ~ He does not want to raise his prices. // True, but he explains what would force him to.
 - He does not want to work with other people. // Hiring is a cost in his reasoning, not a matter of taste.
 x Nobody would buy more bread. // The shelves are empty by midday.
 ^ придётся нанимать людей и покупать большую печь, а значит, поднимать цены
 ? [vocab] Whom does «бабушка из соседнего дома» stand for?
-+ His ordinary local customers, for whom the price matters. // He names her as «мой покупатель» when explaining why prices must not rise.
++ His ordinary local customers. // He names her as «мой покупатель» when explaining why prices must not rise.
 ~ An elderly neighbor who buys his bread. // True as far as the words go, but she stands for all his customers.
 - His own grandmother. // «Бабушка из соседнего дома» is a customer, not a relative.
 x Wealthy customers from the center. // She is the one who would stop coming if prices rose.

@@ -1,4 +1,4 @@
-# va.impf | While doing: -я, -а | The imperfective verbal adverb names a second action going on at the same time, by the same person. Take the {они}-form, drop the ending, add {-я} ({-а} after ж, ч, ш, щ): {читают} → {читая}, {держат} → {держа}. Reflexive: {-ясь}. Verbs in {-авать} keep {-ва-}: {давая}.
+# va.impf | While doing: -я, -а | The imperfective verbal adverb names a second action going on at the same time, by the same person. Take the {они}-form, drop the ending, add {-я} ({-а} after ж, ч, ш, щ): {читают} → {читая}, {держат} → {держа'}. Reflexive: {-ясь}. Verbs in {-авать} keep {-ва-}: {дава'я}.
 {Читая|читать|чита'в, читает, читал} дело, следователь делал заметки. = While reading the case file, the investigator made notes.
 {Скрыва'ясь|скрываться|скрыва'я, скрывается, скрывался} от полиции, он жил у друзей. = While hiding from the police, he lived with friends.
 {Зная|знать|знав, знает, знал} правду, свидетель молчал. = Knowing the truth, the witness kept silent.
@@ -14,22 +14,22 @@
 {Стоя|стоять|стоя'в, стоит, стоял} у окна, очевидец видел всё. = Standing at the window, the eyewitness saw everything.
 {Живя|жить|жив, живёт, жил} за рубежом, мошенник скрывался от следствия. = Living abroad, the swindler was hiding from the investigation.
 {Обвиня'я|обвинять|обвиня'в, обвиняет, обвинял} других, он не видит своей вины. = Accusing others, he does not see his own guilt.
-{Проходя'|проходить|проходи'в, проходит, проходил} мимо магазина, свидетель услышал крик. = Walking past the shop, the witness heard a scream.
+{Проходя'|проходить|проходи'в, проходит, проходил} мимо магазина, свидетель услышал крик. = Walking past the store, the witness heard a scream.
 {Изуча'я|изучать|изуча'в, изучает, изучал} доказательства, следователь нашёл ошибку. = While studying the evidence, the investigator found a mistake.
 {Убега'я|убегать|убега'в, убегает, убегал} от полиции, грабитель потерял сумку. = Running from the police, the robber lost his bag.
 {Дава'я|давать|дая', даёт, давал} показания, свидетель очень волновался. = While giving testimony, the witness was very nervous.
 Не {зная|знать|знав, знает, знать} закона, легко его нарушить. = Not knowing the law, it is easy to break it.
-{Держа'|держать|держа'я, держит, держал} в руке нож, неизвестный вошёл в магазин. = Holding a knife in his hand, an unidentified man walked into the shop.
+{Держа'|держать|держа'я, держит, держал} в руке нож, неизвестный вошёл в магазин. = Holding a knife in his hand, an unidentified man walked into the store.
 {Обраща'ясь|обращаться|обраща'я, обращается, обращался} к суду, адвокат говорил тихо и спокойно. = Addressing the court, the lawyer spoke quietly and calmly.
 {Возвращаясь|возвращаться|возвраща'я, возвращается, возвращалась} с работы, она каждый вечер проходила мимо суда. = On her way back from work she walked past the courthouse every evening.
 {Крича|кричать|крича'я, кричит, кричали} «Полиция!», сотрудники вошли в квартиру. = Shouting "Police!", the officers entered the apartment.
 {Ду'мая|думать|ду'мав, думает, думал} о приговоре, он не спал всю ночь. = Thinking about the sentence, he did not sleep all night.
 {Отвечая|отвечать|отвеча'в, отвечает, отвечал} на вопросы следователя, задержанный всё время смотрел в пол. = Answering the investigator's questions, the detainee stared at the floor the whole time.
 
-# va.pf | Having done: -в, -вшись | The perfective verbal adverb names an action finished before the main one. Take the past, drop {-л}, add {-в}: {увидел} → {увидев}. Reflexive: {-вшись}: {вернувшись}. Verbs like {прийти} take {-я}: {придя}, {выйдя}, {найдя}.
+# va.pf | Having done: -в, -вшись | The perfective verbal adverb names an action finished before the main one. Take the past, drop {-л}, add {-в}: {увидел} → {увидев}. Reflexive: {-вшись}: {вернувшись}. Verbs like {прийти} take {-я}: {придя'}, {выйдя}, {найдя'}.
 {Увидев|увидеть|уви'девшись, увидел, увидит} полицию, вор убежал. = Having seen the police, the thief ran away.
 {Украв|украсть|укра'вшись, украл, украдёт} кошелёк, вор скрылся в метро. = Having stolen the wallet, the thief vanished into the metro.
-{Вернувшись|вернуться|вернув, вернулась, вернётся} домой, она обнаружила, что квартиру ограбили. = On returning home she discovered that the apartment had been burgled.
+{Вернувшись|вернуться|вернув, вернулась, вернётся} домой, она обнаружила, что квартиру ограбили. = On returning home she discovered that the apartment had been burglarized.
 {Выйдя|выйти|вы'шев, вышел, выйдет} из тюрьмы, он нашёл работу и женился. = Having come out of prison, he found a job and got married.
 {Совершив|совершить|соверши'вшись, совершил, совершит} преступление, он в ту же ночь уехал из страны. = Having committed the crime, he left the country that same night.
 {Прочитав|прочитать|прочита'я, прочитал, прочитает} приговор, судья закрыл папку. = Having read out the sentence, the judge closed the folder.
@@ -47,7 +47,7 @@
 {Доказа'в|доказать|доказа'вшись, доказал, докажет} вину обвиняемого, прокурор потребовал десять лет. = Having proved the guilt of the accused, the prosecutor demanded ten years.
 {Огра'бив|ограбить|огра'бившись, ограбили, ограбят} банк, преступники скрылись на машине. = Having robbed the bank, the criminals escaped by car.
 {Установи'в|установить|установи'вшись, установила, установит} личность преступника, полиция объявила его в розыск. = Having established the criminal's identity, the police put him on the wanted list.
-{Обнару'жив|обнаружить|обнару'жившись, обнаружил, обнаружит} кражу, директор магазина вызвал полицию. = Having discovered the theft, the shop manager called the police.
+{Обнару'жив|обнаружить|обнару'жившись, обнаружил, обнаружит} кражу, директор магазина вызвал полицию. = Having discovered the theft, the store manager called the police.
 {Нару'шив|нарушить|нару'шившись, нарушил, нарушит} закон, он получил большой штраф. = Having broken the law, he received a large fine.
 {Арестова'в|арестовать|арестова'вшись, арестовала, арестует} подозреваемых, полиция нашла у них оружие. = Having arrested the suspects, the police found weapons on them.
 {Отсиде'в|отсидеть|отсиде'вшись, отсидел, отсидит} пять лет, он вышел на свободу. = Having served five years, he was released.
@@ -71,18 +71,18 @@
 {Узнав|узнавать / узнать|узнава'я, узнал, узнаёт} о приговоре, мать заплакала. = On learning of the sentence, the mother burst into tears.
 {Сев|садиться / сесть|садя'сь, сели, садятся} в машину, грабители уехали. = Having got into the car, the robbers drove off.
 {Задержав|задерживать / задержать|заде'рживая, задержали, задерживают} двух мошенников, полицейские отвезли их в отделение. = Having detained two swindlers, the officers took them to the police station.
-{Расска'зывая|рассказывать / рассказать|рассказа'в, рассказала, рассказывает} о той ночи, свидетельница несколько раз останавливалась. = While telling about that night, the witness stopped several times.
+{Расска'зывая|рассказывать / рассказать|рассказа'в, рассказала, рассказывает} о той ночи, свидетельница несколько раз останавливалась. = While describing that night, the witness stopped several times.
 {Рассказа'в|рассказывать / рассказать|расска'зывая, рассказала, рассказывает} всё следователю, она пошла домой. = Having told the investigator everything, she went home.
 
-# obj2 | One object, two verbs | When two verbs need different cases, one noun cannot serve both. The second verb gets a pronoun in its own case: {любит работу и гордится ею}.
+# obj2 | One object, two verbs | When two verbs need different cases, one noun cannot serve both. The second verb gets a pronoun in its own case: {любит работу и гордится е'ю}. Even when the case is the same, the pronoun is usually repeated: {нашли документы и передали их}.
 Следователь нашёл свидетеля и поговорил с {ним|он}. = The investigator found the witness and had a talk with him.
 Полиция долго искала преступника и наконец задержала {его|он}. = The police looked for the criminal for a long time and finally detained him.
-Судья выслушал адвоката и ответил {ему|он}. = The judge heard the lawyer out and answered him.
-Она знает этого человека и доверяет {ему|он}. = She knows this man and trusts him.
+Судья выслушал адвоката и ответил {ему|он|он, его', него'}. = The judge heard the lawyer out and answered him.
+Она знает этого человека и доверяет {ему|он|он, его', него'}. = She knows this man and trusts him.
 Он любит свою работу и гордится {е'ю~ей|она}. = He loves his work and is proud of it.
-Мы уважаем закон и подчиняемся {ему|он}. = We respect the law and obey it.
-Следователь вызвал свидетелей и задал {им|они} вопросы. = The investigator summoned the witnesses and put questions to them.
-Полиция задержала подозреваемого и предъявила {ему|он} обвинение. = The police detained the suspect and charged him.
+Мы уважаем закон и подчиняемся {ему|он|он, его', него'}. = We respect the law and obey it.
+Следователь вызвал свидетелей и задал {им|они|и'ми, ни'ми, они'} вопросы. = The investigator summoned the witnesses and asked them questions.
+Полиция задержала подозреваемого и предъявила {ему|он|он, его', него'} обвинение. = The police detained the suspect and charged him.
 Грабители увидели охрану и испугались {её|она}. = The robbers saw the guards and took fright.
 Вор украл сумку и скрылся с {ней~нею|она}. = The thief stole a bag and made off with it.
 Свидетель видел преступников и рассказал о {них|они} полиции. = The witness saw the criminals and told the police about them.
@@ -92,11 +92,11 @@
 Судья прочитал дело и вернул {его|оно} следователю. = The judge read the case file and returned it to the investigator.
 Я видел преступление и сообщил о {нём|оно} в полицию. = I saw the crime and reported it to the police.
 Полиция обнаружила машину и осмотрела {её|она}. = The police found the car and examined it.
-Он встретил соучастника и передал {ему|он} деньги. = He met his accomplice and handed him the money.
-Мать любит сына и верит {ему|он}. = The mother loves her son and believes him.
-Журналисты ждали прокурора и задали {ему|он} несколько вопросов. = The journalists waited for the prosecutor and asked him several questions.
+Он встретил соучастника и передал {ему|он|он, его', него'} деньги. = He met his accomplice and handed him the money.
+Мать любит сына и верит {ему|он|он, его', него'}. = The mother loves her son and believes him.
+Журналисты ждали прокурора и задали {ему|он|он, его', него'} несколько вопросов. = The journalists waited for the prosecutor and asked him several questions.
 Преступник увидел следователя и убежал от {него|он}. = The criminal saw the investigator and ran from him.
-Он купил пистолет и угрожал {им|он} продавцу. = He bought a pistol and threatened the shop assistant with it.
+Он купил пистолет и угрожал {им|он} продавцу. = He bought a pistol and threatened the sales clerk with it.
 Она нашла кошелёк и отнесла {его|он} в полицию. = She found a wallet and took it to the police.
 Суд выслушал свидетельницу и поверил {ей|она}. = The court heard the witness and believed her.
 
@@ -128,12 +128,12 @@
 Полиция быстро {установила|устанавливать / установить} личность неизвестного. = The police quickly established the unidentified man's identity.
 Следствие {выяснило|выяснять / выяснить}, что у преступника был соучастник. = The investigation established that the criminal had an accomplice.
 Следователи две недели {выясняли|выяснять / выяснить} обстоятельства дела. = The investigators spent two weeks looking into the circumstances of the case.
-Не {нарушайте|нарушать / нарушить} закон! = Do not break the law!
+Не {нарушайте|нарушать / нарушить|нару'шьте, наруша'ете, нару'шить} закон! = Do not break the law!
 {Обратитесь|обращаться / обратиться} в полицию, если увидите этого человека. = Contact the police if you see this man.
 
 # conj38 | Краду, докажу, обращусь, скроется | {Красть}: {краду}, {крадёшь}, {крадут}. {Доказать}: {докажу}, {докажет}. {Обратиться}: {обращусь}, {обратится}. {Скрыться}: {скроюсь}, {скроется}. {Посадить}: {посажу}, {посадят}. {Грабить}: {граблю}, {грабит}. {Арестовать}: {арестую}, {арестуют}.
 Я никогда не {краду|красть}. = I never steal.
-Кто {крадёт|красть} деньги из кассы? = Who is stealing money from the till?
+Кто {крадёт|красть} деньги из кассы? = Who is stealing money from the cash register?
 Воры {крадут|красть} телефоны в метро. = Thieves steal phones in the metro.
 Он {украдёт|украсть} всё, что увидит. = He will steal everything he sees.
 Я {докажу|доказать}, что я прав. = I will prove that I am right.
@@ -149,9 +149,9 @@
 Он уже год {скрывается|скрываться} от следствия. = He has been hiding from the investigation for a year now.
 Суд {лишит|лишить} его свободы. = The court will deprive him of his liberty.
 Его {посадят|посадить} в тюрьму. = He will be sent to prison.
-Я {посажу|посадить} этого мошенника! — сказал следователь. = "I will put that swindler away!" said the investigator.
+— Я {посажу|посадить} этого мошенника! — сказал следователь. = "I will put that swindler away!" said the investigator.
 Этот человек {грабит|грабить} туристов. = This man robs tourists.
-Я не {граблю|грабить} людей, — сказал задержанный. = "I don't rob people," said the detainee.
+— Я не {граблю|грабить} людей, — сказал задержанный. = "I don't rob people," said the detainee.
 Его {обвинят|обвинить} в краже. = He will be accused of theft.
 Прокуратура {обвиняет|обвинять} его в убийстве. = The prosecutor's office accuses him of murder.
 Полиция {задержит|задержать} их на границе. = The police will detain them at the border.
@@ -202,7 +202,7 @@
 Ему грозит до десяти {лет|год|года, годы, годам} лишения свободы. = He faces up to ten years' imprisonment.
 Дело передали другому {следователю|следователь}. = The case was handed to another investigator.
 У {преступника|преступник} был соучастник. = The criminal had an accomplice.
-Мошенники украли деньги у {пенсионеров|пенсионер}. = Swindlers stole money from pensioners.
+Мошенники украли деньги у {пенсионеров|пенсионер}. = Swindlers stole money from retirees.
 
 # reshetka | За решётку or за решёткой, в розыск or в розыске | Motion or a change takes the accusative: {посадить за решётку}, {объявить в розыск}. A state takes the instrumental or prepositional: {сидеть за решёткой}, {находиться в розыске}. | за решётку, за решёткой, в розыск, в розыске
 Его посадили {за решётку} на десять лет. = He was put behind bars for ten years.
@@ -236,38 +236,38 @@
 У {следователя|следователь} много вопросов. = The investigator has many questions.
 Перед {судом|суд} стоял молодой человек. = A young man stood before the court.
 В зале не было {судей|судья}. = There were no judges in the courtroom.
-Журналисты задавали вопросы {судьям|судья}. = The journalists put questions to the judges.
+Журналисты задавали вопросы {судьям|судья}. = The journalists asked the judges questions.
 Дело рассматривают три {судьи|судья}. = Three judges are hearing the case.
 Имя {убийцы|убийца} пока неизвестно. = The murderer's name is not yet known.
 {Свидетелей|свидетель} преступления нет. = There are no witnesses to the crime.
 Он сидит в {тюрьме|тюрьма} за ограбление. = He is in prison for robbery.
 
-# adjn | Подозреваемый, обвиняемый, задержанный | These nouns are adjectives in form and decline like adjectives: {подозреваемого}, {обвиняемому}, {с задержанным}, {о неизвестных}.
+# adjn | Подозреваемый, обвиняемый, задержанный | These nouns are adjectives in form and decline like adjectives: {подозреваемого}, {обвиняемому}, {с заде'ржанным}, {о неизвестных}.
 Полиция задержала {подозреваемого|подозреваемый|подозреваемый, подозреваемому, подозрева'емым} в аэропорту. = The police detained the suspect at the airport.
 Суд вынес приговор {обвиняемому|обвиняемый|обвиняемый, обвиняемого, обвиняемым}. = The court sentenced the accused.
 У {задержанного|задержанный|задержанный, заде'ржанному, заде'ржанным} нашли оружие. = Weapons were found on the detainee.
 Адвокат говорил с {обвиняемым|обвиняемый|обвиняемый, обвиняемого, обвиняемому} два часа. = The lawyer talked with the accused for two hours.
 Личность {неизвестного|неизвестный|неизвестный, неизвестному, неизвестным} установлена. = The unidentified man's identity has been established.
 Среди {заде'ржанных|задержанный|заде'ржанные, заде'ржанным, заде'ржанными} двое несовершеннолетних. = Among those detained are two minors.
-Полиция ищет {неизвестных|неизвестный|неизвестные, неизвестным, неизвестными}, ограбивших банк. = The police are looking for the unidentified persons who robbed the bank.
-Следователь задал вопросы {подозрева'емой|подозреваемый|подозрева'емая, подозрева'емую, подозреваемого}. = The investigator put questions to the female suspect.
+Полиция ищет {неизвестных|неизвестный|неизвестные, неизвестным, неизвестными}, огра'бивших банк. = The police are looking for the unidentified persons who robbed the bank.
+Следователь задал вопросы {подозрева'емой|подозреваемый|подозрева'емая, подозрева'емую, подозреваемого}. = The investigator asked the female suspect questions.
 Кражу совершил {несовершеннолетний|несовершеннолетний|несовершеннолетнего, несовершеннолетнему, несовершеннолетним}. = The theft was committed by a minor.
 Суд отправил {несовершеннолетнего|несовершеннолетний|несовершеннолетний, несовершеннолетнему, несовершеннолетним} домой к родителям. = The court sent the minor home to his parents.
 Об {обвиняемом|обвиняемый|обвиняемый, обвиняемого, обвиняемым} известно мало. = Little is known about the accused.
 Адвокат {подозреваемого|подозреваемый|подозреваемый, подозреваемому, подозрева'емым} отказался говорить с журналистами. = The suspect's lawyer refused to speak to journalists.
 Обвинение предъявлено двум {подозрева'емым|подозреваемый|подозрева'емые, подозреваемых, подозрева'емыми}. = Two suspects have been charged.
 
-# news38 | Задержан, возбуждено, установлена | Crime reports use the short passive participle; it agrees with its subject: {задержан подозреваемый}, {возбуждено дело}, {личность установлена}, {грабители арестованы}.
+# news38 | Задержан, возбуждено, установлена | Crime reports use the short passive participle; it agrees with its subject: {задержан подозреваемый}, {возбуждено дело}, {личность установлена}, {грабители аресто'ваны}.
 {Задержан|задержать|задержана, заде'ржано, задержаны} подозреваемый в краже. = A theft suspect has been detained.
 {Возбуждено|возбудить|возбуждён, возбуждена, возбуждены} уголовное дело. = A criminal case has been opened.
 Личность преступника {установлена|установить|установлен, установлено, установлены}. = The criminal's identity has been established.
 Преступление {раскрыто|раскрыть|раскрыт, раскрыта, раскрыты}. = The crime has been solved.
 Обвинение {предъявлено|предъявить|предъя'влен, предъя'влена, предъя'влены} трём жителям города. = Three residents of the town have been charged.
-Приговор {вынесен|вынести|вы'несена, вы'несено, вы'несены}. = Sentence has been passed.
+Приговор {вынесен|вынести|вы'несена, вы'несено, вы'несены}. = The sentence has been handed down.
 Грабители {аресто'ваны|арестовать|аресто'ван, аресто'вана, аресто'вано}. = The robbers have been arrested.
-Директор банка {приговорён|приговорить|приговорена, приговорено, приговорены} к шести годам. = The bank director has been sentenced to six years.
+Директор банка {приговорён~приговорена|приговорить|приговорено, приговорены, приговори'ли} к шести годам. = The bank director has been sentenced to six years.
 Мошенник {объявлен|объявить|объявлена, объявлено, объя'влены} в розыск. = The swindler has been put on the wanted list.
-Деньги {укра'дены|украсть|укра'ден, укра'дена, укра'дено} из кассы. = The money was stolen from the till.
+Деньги {укра'дены|украсть|укра'ден, укра'дена, укра'дено} из кассы. = The money was stolen from the cash register.
 Машина {обнару'жена|обнаружить|обнару'жен, обнару'жено, обнару'жены} в лесу. = The car has been found in the forest.
 Вина обвиняемого {доказана|доказать|доказан, доказано, доказаны}. = The guilt of the accused has been proved.
 Банк {огра'блен|ограбить|огра'блена, огра'блено, огра'блены} второй раз за год. = The bank has been robbed for the second time in a year.

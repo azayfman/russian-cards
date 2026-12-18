@@ -4,6 +4,8 @@ import { $, esc } from './util.js';
 import { sheet, sheetHead, toast } from './ui.js';
 import { ST, readLog, flush } from './store.js';
 import { labExport } from './lab.js';
+import { trExport } from './translate.js';
+import { orExport } from './orus.js';
 
 const encoder=new TextEncoder(), decoder=new TextDecoder();
 const bytes=n=>crypto.getRandomValues(new Uint8Array(n));
@@ -38,14 +40,18 @@ export async function unseal(payload,pass) {
   if (state?.v!==3 || !state.cards || !state.meta || !state.lab) throw Error('Incomplete sync data.');
   return state;
 }
+// The Gist ID, also from a pasted Gist address (its last part).
+export const gistId=v=>{const m=/([a-f0-9]{16,64})\/?(?:[?#].*)?$/i.exec(v.trim());return m?m[1]:v.trim();};
+const STATUS={401:'GitHub did not accept the token: it may have expired. Make a new one.',403:'The token may lack Gists permission, or GitHub asks to wait a while. Check the token, then try later.',404:'No Gist with this ID for this token. Check the ID, and that the token belongs to the same GitHub account.'};
 async function gist(token,id,body) {
-  if (id && !/^[a-f0-9]{16,64}$/i.test(id)) throw Error('Paste just the Gist ID, without the URL.');
-  const res=await fetch('https://api.github.com/gists'+(id?'/'+id:''),{
+  if (id && !/^[a-f0-9]{16,64}$/i.test(id)) throw Error('That is not a Gist ID. Paste the ID or the Gist’s address.');
+  let res;
+  try { res=await fetch('https://api.github.com/gists'+(id?'/'+id:''),{
     method:body?(id?'PATCH':'POST'):'GET',credentials:'omit',cache:'no-store',redirect:'error',
     headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},
     body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(30000)
-  });
-  if (!res.ok) throw Error('GitHub returned '+res.status+'. Check the token, Gist permissions and ID.');
+  }); } catch(e) { throw Error(e&&e.name==='TimeoutError'?'GitHub did not answer within 30 seconds. Try again on a better connection.':'GitHub could not be reached. Check the connection and try again.'); }
+  if (!res.ok) throw Error(STATUS[res.status]||'GitHub returned '+res.status+'. Check the token, Gist permissions and ID.');
   return res.json();
 }
 const partName=(device,i)=>'russian-cards-'+device+'-'+i+'.txt';
@@ -81,7 +87,7 @@ export async function exchange({token,pass,id,device,snapshot,merge,request=gist
 async function snapshot() {
   flush();
   const {cards,custom,meta,decks,del}=ST;
-  return {v:3,cards,custom,meta,decks,del,lab:labExport(),revlog:await readLog(),exams:ST.set.exams};
+  return {v:3,cards,custom,meta,decks,del,lab:labExport(),tr:trExport(),or:orExport(),revlog:await readLog(),exams:ST.set.exams};      // or: which Dictionary files hold the words studied, so the other device loads them
 }
 let busy=false;
 export function syncSheet(merge) {
@@ -90,13 +96,15 @@ export function syncSheet(merge) {
     <div class="grp sync-form">
     <label>Gist ID<input id="syncId" class="inp" placeholder="Leave blank on the first device" value="${esc(id)}" autocapitalize="none"></label>
     <label>GitHub token<input id="syncToken" class="inp" type="password" autocomplete="off" placeholder="Gists read and write only"></label>
-    <label>Sync passphrase<input id="syncPass" class="inp" type="password" autocomplete="new-password" placeholder="At least 14 characters"></label></div>
+    <label>Sync passphrase<input id="syncPass" class="inp" type="password" autocomplete="new-password" placeholder="At least 14 characters"></label>
+    <label id="syncAgainL">The passphrase again<input id="syncAgain" class="inp" type="password" autocomplete="new-password" placeholder="A typo here would lock you out"></label></div>
     <p class="note">Use a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">fine-grained GitHub token</a> with Gists read and write access. Use a separate, unique passphrase and save it safely. The app saves neither secret. A lost passphrase cannot be recovered.</p>
-    <p class="note">On another device, enter the same Gist ID and passphrase. Sync before and after studying. Newer card schedules win. Concurrent daily totals use the larger count. Keep a local backup.</p>
+    <p class="note">On another device, enter the same Gist ID and passphrase. Sync before and after studying. For each card the schedule with the most recent real review wins, and notes, stars and flags keep the latest change from either side. Daily totals and XP keep the larger of the two. Test dates travel; study settings stay on each device. Keep a local backup.</p>
     <button class="btn p full" id="runSync"></button>
     <p class="note" id="syncResult" role="status">${last?'Last sync · '+esc(new Date(+last).toLocaleString()):'Sync is off until you choose to upload.'}</p>`,null,{push:true});
   const run=$('#runSync'),result=$('#syncResult'),field=$('#syncId'),key=$('#syncPass'),auth=$('#syncToken');
-  const label=()=>run.textContent=field.value.trim()?'Merge and sync now':'Create secret Gist and upload';
+  // A new Gist is sealed with the passphrase typed now, and a typo could never be undone: it is typed twice then.
+  const label=()=>{run.textContent=field.value.trim()?'Merge and sync now':'Create secret Gist and upload';$('#syncAgainL').hidden=!!field.value.trim();};
   field.oninput=label;label();
   run.onclick=async()=>{
     if (busy) return;
@@ -104,15 +112,18 @@ export function syncSheet(merge) {
       result.textContent='You’re offline. Your progress stays on this device. Reconnect when you want to sync.';
       return;
     }
+    if (!field.value.trim() && key.value!==$('#syncAgain').value) {result.textContent='The two passphrases are not the same. Type them again.';return;}
     busy=true;run.disabled=true;result.textContent='Syncing…';
+    const got={devices:0,cards:0,reset:false};
     try {
       let device=localStorage.getItem('rc-sync-device');
       if (!device) {device=Array.from(bytes(8),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('rc-sync-device',device);}
-      const synced=await exchange({token:auth.value.trim(),pass:key.value,id:field.value.trim(),device,snapshot,merge});
+      const synced=await exchange({token:auth.value.trim(),pass:key.value,id:gistId(field.value),device,snapshot,merge:async s=>{const o=await merge(s);got.devices++;got.cards+=o?.cards||0;if(o?.reset)got.reset=true;}});
       field.value=synced;label();
       localStorage.setItem('rc-sync-id',synced);localStorage.setItem('rc-sync-date',Date.now());
-      key.value='';auth.value='';result.textContent='Synced. Copy the Gist ID above to your other device.';toast('Progress synced','','check');
-    } catch(e) {result.textContent='Sync stopped. '+e.message;if(!run.isConnected) toast('Sync stopped','Open Sync devices to try again','info');}
+      const from=got.devices?`Merged ${got.devices} other device${got.devices>1?'s':''}: ${got.cards} card record${got.cards===1?'':'s'} changed here${got.reset?', and a reset of all progress made there':''}.`:'No other device has synced to this Gist yet.';
+      key.value='';auth.value='';$('#syncAgain').value='';result.textContent='Synced. '+from+' Copy the Gist ID above to your other device.';toast('Progress synced',from,'check');
+    } catch(e) {const part=got.devices?' Progress from the other device was already merged here; only the upload failed.':'';result.textContent='Sync stopped. '+e.message+part;if(!run.isConnected) toast('Sync stopped','Open Sync devices to try again','info');}
     finally {busy=false;run.disabled=false;}
   };
 }

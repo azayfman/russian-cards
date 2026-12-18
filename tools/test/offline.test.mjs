@@ -62,6 +62,8 @@ assert.ok(store.has('rc-core-stale'));
 assert.equal(previous.get(key('js/main.js')).toString(), 'old build');
 incomplete = false;
 await send('install');
+assert.equal(installed,false,'an update waits until the page asks for it');      // platform: the page sends rc-skip when it can reload
+listeners.message({data:'rc-skip'});
 assert.ok(installed);
 assert.equal(installProgress[0].done,0);
 assert.equal(installProgress.at(-1).done,installProgress.at(-1).total);

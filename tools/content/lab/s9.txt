@@ -8,7 +8,7 @@
 Я {иду|идти} на встречу. = I am going to a meeting.
 Ты {идёшь|идти} на урок? = Are you going to class?
 Преподаватель {идёт|идти} в класс. = The teacher is going to the classroom.
-Мы {идём|идти} в кино. = We are going to the cinema.
+Мы {идём|идти} в кино. = We are going to the movies.
 Почему вы {идёте|идти} так медленно? = Why are you walking so slowly?
 Студенты {идут|идти} в институт. = The students are going to the institute.
 Кто {идёт|идти}? = Who goes there?
@@ -30,7 +30,7 @@
 Сейчас я иду на важную {встречу|встреча}. = I am on my way to an important meeting.
 Командир сейчас на {встрече|встреча}. = The commander is in a meeting now.
 Дети идут в {класс|класс}. = The children are going to the classroom.
-Ученики уже сидят в {классе|класс}. = The pupils are already sitting in the classroom.
+Ученики уже сидят в {классе|класс}. = The students are already sitting in the classroom.
 Мы идём на {почту|почта}. = We are going to the post office.
 Она работает на {почте|почта}. = She works at the post office.
 Он идёт в {институт|институт}. = He is going to the institute.
@@ -45,7 +45,7 @@
 Летом дети весь день играют на {улице|улица}. = In summer the children play outside all day.
 Я иду в {комнату|комната}. = I am going into the room.
 Она сейчас в {комнате|комната}. = She is in the room now.
-Они идут в {кино|кино|кине', кина, кину}. = They are going to the cinema.
+Они идут в {кино|кино|кине', кина', кину'}. = They are going to the movies.
 Офицеры идут в {штаб|штаб}. = The officers are going to headquarters.
 Офицеры сейчас в {штабе|штаб}. = The officers are at headquarters now.
 Она идёт на {урок|урок}. = She is going to the lesson.
@@ -61,7 +61,7 @@
 Мы делаем домашнюю работу {дома}. = We do our homework at home.
 Когда ты идёшь {домой}? = When are you going home?
 {Дома} мы говорим по-английски. = At home we speak English.
-Он написал письмо {домой}. = He wrote a letter home.
+Он идёт {домой}. = He is going home.
 В субботу мы были {дома}. = On Saturday we were at home.
 Уже поздно, иди {домой}. = It is late already, go home.
 
@@ -97,7 +97,7 @@
 {Где} будет экзамен? = Where will the exam be?
 {Куда} мы идём сегодня вечером? = Where are we going this evening?
 
-# adv | Быстро or быстрый | An adverb in {-о} describes how something is done: {он быстро читает}. An adjective describes a noun and agrees with it: {быстрый ответ}.
+# adv | Быстро or быстрый | An adverb in {-о} describes how something is done: {он быстро читает}. An adjective describes a noun and agrees with it: {быстрый ответ}. The same {-о} word can say how a person feels: {мне трудно говорить}.
 Он {быстро|быстрый|быстрый, быстрая, быстрое} читает по-русски. = He reads Russian quickly.
 Это {быстрый|быстрый|быстро, быстрая, быстрое} ответ. = That is a quick answer.
 Она {хорошо|хороший|хороший, хорошая, хорошее} говорит по-испански. = She speaks Spanish well.
@@ -129,7 +129,7 @@
 Здесь {нельзя} ходить: это опасно. = You must not walk here: it is dangerous.
 {Можно} посмотреть вашу книгу? — Конечно. = May I look at your book? — Of course.
 На уроке русского языка {нельзя} говорить по-английски. = In the Russian lesson you may not speak English.
-Сейчас перерыв, {можно} отдыхать. = It is break time now; you may rest.
+Сейчас перерыв, {можно|-|нельзя} отдыхать. = It is break time now; you may rest.
 В классе {нельзя} есть, а в столовой можно. = You may not eat in the classroom, but in the cafeteria you may.
 {Можно} я отвечу на этот вопрос? = May I answer this question?
 Детям {нельзя} курить. = Children must not smoke.
@@ -145,13 +145,13 @@
 Анна — {русская|русский|русский, русские, по-русски}. = Anna is Russian.
 Иван и Анна — {русские|русский|русский, русская, по-русски}. = Ivan and Anna are Russians.
 Ганс — {немец|немец|немка, немцы, немецкий}. = Hans is a German.
-Грета — {немка|немец|немец, немцы, немецкая}. = Greta is a German.
+Гре'та — {немка|немец|немец, немцы, немецкая}. = Greta is a German.
 Наши соседи — {немцы|немец|немец, немка, немецкие}. = Our neighbors are Germans.
 Пьер — {француз|француз|француженка, французы, французский}. = Pierre is a Frenchman.
-Мари — {француженка|француз|француз, французы, французская}. = Marie is a Frenchwoman.
+Мари' — {француженка|француз|француз, французы, французская}. = Marie is a Frenchwoman.
 Эти студенты — {французы|француз|француз, француженка, французские}. = These students are French.
-Хосе — {испанец|испанец|испанка, испанцы, испанский}. = José is a Spaniard.
-Кармен — {испанка|испанец|испанец, испанцы, испанская}. = Carmen is a Spaniard.
+Хосе' — {испанец|испанец|испанка, испанцы, испанский}. = José is a Spaniard.
+Карме'н — {испанка|испанец|испанец, испанцы, испанская}. = Carmen is a Spaniard.
 Его родители — {испанцы|испанец|испанец, испанка, испанские}. = His parents are Spaniards.
 Мистер Смит — {англичанин|англичанин|англичанка, англичане, английский}. = Mr. Smith is an Englishman.
 Его жена — {англичанка|англичанин|англичанин, англичане, английская}. = His wife is an Englishwoman.
@@ -201,7 +201,7 @@
 Мы изучаем русский язык, {потому что} это интересно. = We are studying Russian because it is interesting.
 Вопрос был лёгкий, {поэтому} я ответил быстро. = The question was easy, so I answered quickly.
 
-# skolko | Много, мало, немного | {Много} a lot, {мало} too little, {немного} a little, a bit. | много, мало, немного
+# skolko | Много, мало, немного | {Много} a lot, {мало} little, not much (often «too little»), {немного} a little, a bit. | много, мало, немного
 Он {много} читает: три книги в неделю. = He reads a lot: three books a week.
 Я {немного} говорю по-русски: только простые слова. = I speak a little Russian: only simple words.
 Ты {мало} спишь: только пять часов! = You sleep too little: only five hours!
@@ -213,11 +213,11 @@
 Это трудно, потому что мы {мало} читаем по-русски. = It is hard because we read too little in Russian.
 Он курит {много}: пачку в день. = He smokes a lot: a pack a day.
 
-# acc9 | Answer the question, listen to the music | {Отвечать на} + accusative ({на вопрос}); {слушать} + accusative ({слушать музыку}).
+# acc9 | Answer the question, listen to the music | {Отвечать на} + accusative ({на вопрос}); {слушать} + accusative ({слушать музыку}). Any other direct object is accusative too: {читает газету}, {изучает физику}.
 Студент отвечает на {вопрос|вопрос}. = The student is answering the question.
 Я слушаю {музыку|музыка}. = I am listening to music.
 Мы отвечаем на {письмо|письмо}. = We are answering the letter.
-Она слушает {радио|радио|ра'диу, радием, радии}. = She is listening to the radio.
+Она слушает {радио|радио|ра'диу, ра'дием, ра'дии}. = She is listening to the radio.
 Курсанты слушают {лекцию|лекция}. = The cadets are listening to a lecture.
 Он отвечает на {записку|записка}. = He is answering the note.
 Мы слушаем {песню|песня}. = We are listening to a song.

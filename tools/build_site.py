@@ -36,6 +36,13 @@ def head_acc(ru):                   # js/drills.js headAcc
     s = re.sub(r'\([^)]*\)|\[[^\]]*\]', ' ', ru); s = re.sub(r'\+\s*[A-Za-z.]+', ' ', s)
     s = re.split(r'\s*(?:/|,|;|–| - )\s*', s)[0]; s = re.sub(r'[A-Za-z.!?…:«»"]+', ' ', s); s = re.sub(r'\s+', ' ', s).strip()
     return s if re.fullmatch(RUW, s) else ''
+def headword(ru):                   # js/util.js headword
+    s = re.sub(r'\+\s*[A-Za-z.]+', ' ', re.sub(r'\([^)]*\)|\[[^\]]*\]', ' ', ru.replace(ACU, '')))
+    s = re.sub(r'\s+', ' ', re.sub(r'[A-Za-z.]+', ' ', re.split(r'\s*(?:/|,|;|–| - )\s*', s)[0]))
+    return re.sub(r'^[\s.,!?…:;«»"+-]+|[\s.,!?…:;«»"+-]+$', '', s)
+STOPW = set('the and for with from one its his her not also very smb smth someone something about into out off etc'.split())
+def gloss_words(en):                # js/data.js glossWords: the words of an English gloss that say what it means
+    return {w for w in re.findall('[a-z]{3,}', re.sub(r'\([^)]*\)|\[[^\]]*\]', ' ', str(en).lower())) if w not in STOPW}
 def card_parts(ru):
     """The alternatives of an entry ("де́лать / сде́лать", "мой, моя́, моё"), each a list of [word, gap]: how many other
     words a sentence may put after it. A note, a number or "…" holds a place (у (+ Gen.) температу́ра, в 5 часо́в);
@@ -69,14 +76,20 @@ PREPS = {'в', 'во', 'на', 'с', 'со', 'к', 'ко', 'у', 'о', 'об', '
 
 def build_examples():
     course = json.load(io.open('data/course.json', encoding='utf-8')); dic = json.load(io.open('data/dict.json', encoding='utf-8'))
-    # the cards, as js/data.js makes them: official words, then "come across" words that are not official anywhere
-    cards, official = [], {}
+    # the cards, as js/data.js indexData makes them: official words, then "come across" words that are no official card (the same
+    # Russian, or the same headword with an English that shares a word: officialFor). A card with its own example (x.ex) shows that.
+    cards, official, by_head, xcards = [], {}, {}, {}
     for n in sorted(course['vocab'], key=int):
         for r in course['vocab'][n]:
-            c = {'n': int(n), 'ru': r[0], 'x': (r[4] if len(r) > 4 else None) or {}, 'k': r[2] or 0, 'pos': r[3]}; cards.append(c); official.setdefault(normal(r[0]), c)
+            c = {'n': int(n), 'ru': r[0], 'en': r[1], 'x': (r[4] if len(r) > 4 else None) or {}, 'k': r[2] or 0, 'pos': r[3]}; cards.append(c)
+            official.setdefault(normal(r[0]), []).append(c); by_head.setdefault(normal(headword(r[0])), []).append(c)
+    def official_for(key, ru, en):
+        same = official.get(key, []); near = same + [c for c in by_head.get(normal(headword(ru)), []) if c not in same]
+        return next((c for c in near if gloss_words(c['en']) & gloss_words(en)), same[0] if same else None)
     for n in sorted(course.get('extra') or {}, key=int):
         for r in course['extra'][n]:
-            if normal(r[0]) not in official: official[normal(r[0])] = c = {'n': int(n), 'ru': r[0], 'x': (r[4] if len(r) > 4 else None) or {}, 'k': 2, 'pos': r[3]}; cards.append(c)
+            if official_for(normal(r[0]), r[0], r[1]) or normal(r[0]) in xcards: continue
+            xcards[normal(r[0])] = c = {'n': int(n), 'ru': r[0], 'en': r[1], 'x': (r[4] if len(r) > 4 else None) or {}, 'k': 2, 'pos': r[3]}; cards.append(c)
     for c in cards: c['key'] = normal(head_acc(c['ru']) or c['ru']); c['parts'] = card_parts(c['ru'])
     # every form of a word, by lemma: the noun and adjective tables (not the neuter short form or the comparative, which
     # are the adverbs тепло́, бы́стро), the verb tables, and each one-word headword as a form of itself
@@ -123,7 +136,7 @@ def build_examples():
         a = sk(s['ans']); lems = [normal(h) for h in re.split(r'\s*/\s*', hint) if re.fullmatch(RUW, h.strip())]
         if not lems or any(a in table.get(l, ()) for l in lems): continue
         if owner.get(a) or any(l in dic['n'] or l in dic['a'] for l in lems): continue
-        share = lambda l: len(os.path.commonprefix([l, normal(a)]))
+        share = lambda l, b=normal(a): next((i for i, (x, y) in enumerate(zip(l, b)) if x != y), min(len(l), len(b)))     # letters in common at the start
         best = max(share(l) for l in lems)
         if best >= min(3, len(normal(a))):
             for l in lems:
@@ -167,7 +180,7 @@ def build_examples():
     examples, used, report = {}, {}, {}
     for c in cards:
         n, k = c['n'], c['key']; ek = str(n) + ':' + k
-        if ek in examples or k in sidx or not c['parts']: continue
+        if ek in examples or k in sidx or not c['parts'] or c['x'].get('ex'): continue
         own = {sk(w) for p in c['parts'] for w, _ in p}
         lems_all = {normal(w) for p in c['parts'] for w, _ in p} | {normal(v) for v in c['x'].get('v') or []} | ({c['x']['l']} if c['x'].get('l') else set())
         preps = {w for w in re.findall(r'([а-яё]+)\s*\+', c['ru'].lower()) if w in PREPS} - own      # отлича́ться (от + Gen.)
@@ -177,7 +190,7 @@ def build_examples():
             pool = set.intersection(*(candidates(f) for f in fs))
             for i in pool:
                 s = sents[i]
-                if s['n'] > n: continue
+                if s['n'] > n or len(s['tok']) <= len(p): continue        # never a later lesson; «С Но́вым го́дом!» alone repeats the card
                 toks = s['tok']; hits = [[hit(t, *f) for _, _, t in toks] for f in fs]
                 def place(w, j0, picks):    # every in-order placement of the words, each within its gap of the one before
                     if w == len(fs): yield picks; return
@@ -195,7 +208,7 @@ def build_examples():
                     score -= 1 if s['tag'].startswith('gp') else 0                              # counting frames: «шесть военкома́тов»
                     score -= min(3, sum(0.5 for _, _, t in toks if ACU not in t and 'ё' not in t.lower() and vowels(t) > 1))
                     score -= min(3, sum(1 for _, _, t in toks if first.get(low(t), 0) > n and sk(t) not in own))
-                    score += 1 if preps and preps & {low(t) for _, _, t in toks} else 0
+                    score += (5 if preps & {low(t) for _, _, t in toks[js[-1] + 1:js[-1] + 3]} else 1 if preps & {low(t) for _, _, t in toks} else 0) if preps else 0   # the government the card marks: «отлича́ется от»
                     score -= 1.5 * used.get((n, i), 0)
                     rank = (s['n'] != n, -score, n - s['n'], i)
                     if best is None or rank < best[0]: best = (rank, i, target)
@@ -203,12 +216,18 @@ def build_examples():
             _, i, target = best; s = sents[i]; used[(n, i)] = used.get((n, i), 0) + 1
             examples[ek] = [s['ru'], s['en'], target] if target else [s['ru'], s['en']]
     for c in cards:                 # official cards per lesson: how many have an example here or in Phrases
-        if c['k'] != 2: r = report.setdefault(c['n'], [0, 0]); r[0] += 1; r[1] += c['key'] in sidx or str(c['n']) + ':' + c['key'] in examples
+        if c['k'] != 2: r = report.setdefault(c['n'], [0, 0]); r[0] += 1; r[1] += bool(c['x'].get('ex')) or c['key'] in sidx or str(c['n']) + ':' + c['key'] in examples
     return examples, report
 
+import sys
+CHECK, STALE = '--check' in sys.argv[1:], []    # --check: build everything in memory, write nothing, list the files that differ
+def put(path, text):
+    if CHECK:
+        if not os.path.exists(path) or io.open(path, encoding='utf-8', newline='').read() != text: STALE.append(path)
+    else:
+        with io.open(path, 'w', encoding='utf-8', newline='\n') as out: out.write(text)
 examples, ex_report = build_examples()
-with open('data/examples.json', 'w', encoding='utf-8') as out:
-    json.dump(examples, out, ensure_ascii=False, separators=(',', ':'))
+put('data/examples.json', json.dumps(examples, ensure_ascii=False, separators=(',', ':')))
 print('examples: %d of %d official cards have one (%d from here); per lesson: %s' % (sum(r[1] for r in ex_report.values()),
       sum(r[0] for r in ex_report.values()), len(examples), ' '.join('L%d %d/%d' % (n, r[1], r[0]) for n, r in sorted(ex_report.items()))))
 # ----- end of examples
@@ -271,9 +290,12 @@ async function install() {
   await Promise.all(Array.from({length:6}, copy));
   await target.put('./', await target.match('index.html'));
   await target.put(MANIFEST, manifest);
-  await self.skipWaiting();
+  // The first install takes over at once. An update waits: a page still running the old build would otherwise load the new
+  // build's files part-way through. The page asks for it (offline.js) at a moment it can reload.
+  if (!previous) await self.skipWaiting();
 }
 self.addEventListener('install', e => e.waitUntil(install()));
+self.addEventListener('message', e => { if (e.data === 'rc-skip') self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('rc-core-') && k !== CORE)
     .map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -311,10 +333,11 @@ self.addEventListener('fetch', e => {
 # Any changed file, including a media-only release, must trigger a worker update.
 stamp = hashlib.sha256((SW + json.dumps([core_hashes, hashes])).encode()).hexdigest()[:10]
 ver = datetime.datetime.now().strftime('%Y.%m.%d') + '-' + stamp
+was = re.search(r"const VER = '([^']+)'", io.open('sw.js', encoding='utf-8').read()) if os.path.exists('sw.js') else None
+if was and was.group(1).endswith('-' + stamp): ver = was.group(1)     # nothing changed: keep the version, or every phone downloads it all again
 manifest = {'ver': ver, 'themes': themes, 'core': ['./'] + core, 'coreHashes': core_hashes,
             'lazy': lazy, 'hashes': hashes, 'bytes': total}
-with io.open('data/assets.json', 'w', encoding='utf-8') as out:
-    json.dump(manifest, out, separators=(',', ':'))
-with io.open('sw.js', 'w', encoding='utf-8', newline='\n') as out:
-    out.write(SW.replace('__VER__', ver).replace('__MANIFEST_HASH__', sha('data/assets.json')))
+mtext = json.dumps(manifest, separators=(',', ':')); put('data/assets.json', mtext)
+put('sw.js', SW.replace('__VER__', ver).replace('__MANIFEST_HASH__', hashlib.sha256(mtext.encode('utf-8')).hexdigest()[:16]))
 print('version', ver, '| core', len(core) + 2, 'files', sum(os.path.getsize(f) for f in core) // 1024, 'KB | themes', len(themes), '| lazy', len(lazy), 'files | total', round(total / 1048576, 1), 'MB')
+if CHECK: print('stale, run tools/build_site.py:' if STALE else 'generated files are up to date', *STALE); sys.exit(1 if STALE else 0)

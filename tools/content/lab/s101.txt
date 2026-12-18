@@ -1,4 +1,4 @@
-# gov101 | Обладать чем, сталкиваться с чем, среди кого | {Обладать} + instrumental. {Сталкиваться с} + instrumental. {Привлекать к} + dative. {Среди}, {со стороны}, {без попечения}, {за чертой}, {лишение} + genitive. {Предоставлять} + dative of the person.
+# gov101 | Обладать чем, сталкиваться с чем, среди кого | {Обладать} + instrumental. {Сталкиваться с} + instrumental. {Привлекать к} + dative. {Среди}, {со стороны}, {без попечения}, {за чертой}, {лишение} + genitive. {Предоставлять} + dative of the person. Set phrase: {с одной стороны}, {с другой стороны}.
 Каждый человек обладает {правом|право} на образование. = Every person has the right to an education.
 Этот мальчик обладает редким {талантом|талант}. = This boy possesses a rare talent.
 Инвалиды часто сталкиваются с {препятствиями|препятствие}. = Disabled people often run into obstacles.
@@ -10,7 +10,7 @@
 Среди малоимущих {семей|семья} много многодетных. = Among low-income families there are many with several children.
 Со стороны {государства|государство} нужна помощь. = Help is needed from the state.
 Со стороны {общества|общество} нет поддержки. = There is no support on the part of society.
-Многие пенсионеры живут за чертой {бедности|бедность}. = Many pensioners live below the poverty line.
+Многие пенсионеры живут за чертой {бедности|бедность}. = Many retirees live below the poverty line.
 Ребёнок остался без попечения {родителей|родитель}. = The child was left without parental care.
 Суд принял решение о лишении родительских {прав|право}. = The court ruled to terminate parental rights.
 Просить помощи — ниже его {достоинства|достоинство}. = Asking for help is beneath his dignity.
@@ -34,13 +34,14 @@
 Молодые семьи часто сталкиваются с {нищетой|нищета}. = Young families often come up against poverty.
 Слепые люди сталкиваются с {трудностями|трудность} на каждой улице. = Blind people come up against difficulties in every street.
 Суд привлёк опекуна к {ответственности|ответственность}. = The court held the guardian responsible.
-Среди {воспитанников|воспитанник} интерната много талантливых детей. = Among the pupils of the boarding school there are many talented children.
-Среди {малоимущих|малоимущий} много пенсионеров. = Among the poor there are many pensioners.
+Среди {воспитанников|воспитанник} интерната много талантливых детей. = Among the students of the boarding school there are many talented children.
+Среди {малоимущих|малоимущий} много пенсионеров. = Among the poor there are many retirees.
 Конфликт возник на почве {бедности|бедность}. = The conflict arose on the grounds of poverty.
 Семья получила помощь со стороны {общества|общество}. = The family received help from society.
-Колясочники сталкиваются с {препятствиями|препятствие} даже в новых домах. = Wheelchair users meet obstacles even in new buildings.
+Коля'сочники сталкиваются с {препятствиями|препятствие} даже в новых домах. = Wheelchair users meet obstacles even in new buildings.
 Не все обладают {мужеством|мужество} усыновить больного ребёнка. = Not everyone has the courage to adopt a sick child.
 Школа привлекла родителей к {ремонту|ремонт} классов. = The school brought the parents into repairing the classrooms.
+С одной {стороны|сторона}, это дорого; с другой — необходимо. = On the one hand it is expensive; on the other, it is necessary.
 
 # asp101 | Arose once, or kept arising | Perfective for one event with a result: {возник}, {воспитал}, {покинул}, {предоставил}, {привлёк}, {усыновил}, {столкнулся}. Imperfective for a process or a habit.
 После закрытия завода в городе сразу {возникли|возникать / возникнуть} новые проблемы. = After the factory closed, new problems arose in the town at once.
@@ -56,8 +57,8 @@
 Супруги {усыновили|усыновлять / усыновить} мальчика из детского дома. = The couple adopted a boy from an orphanage.
 Они {удочерили|удочерять / удочерить} трёхлетнюю девочку. = They adopted a three-year-old girl.
 Он впервые {столкнулся|сталкиваться / столкнуться} с такой проблемой. = He ran into such a problem for the first time.
-Колясочники каждый день {сталкивались|сталкиваться / столкнуться} с препятствиями. = Wheelchair users ran into obstacles every day.
-Не {покидайте|покидать / покинуть} детей в трудную минуту. = Do not abandon children in a difficult moment.
+Коля'сочники каждый день {сталкивались|сталкиваться / столкнуться} с препятствиями. = Wheelchair users ran into obstacles every day.
+Не {покидайте|покидать / покинуть|поки'ньте, покида'ете, поки'нуть} детей в трудную минуту. = Do not abandon children in a difficult moment.
 Если завтра {возникнут|возникать / возникнуть} вопросы, звоните. = If questions arise tomorrow, call.
 {Предоставьте|предоставлять / предоставить} нам, пожалуйста, эти данные. = Please provide us with these data.
 Президент {удостоил|удостаивать / удостоить} врача государственной награды. = The president honored the doctor with a state award.
@@ -86,7 +87,7 @@
 Я никогда не {покину|покинуть} свою семью. = I will never leave my family.
 Молодые люди {покидают|покидать} деревню. = Young people are leaving the countryside.
 Государство {предоставит|предоставить} семье льготы. = The state will grant the family benefits.
-Город {предоставляет|предоставлять} малоимущим бесплатные обеды. = The city provides free dinners for the poor.
+Город {предоставляет|предоставлять} малоимущим бесплатные обеды. = The city provides free lunches for the poor.
 Эта работа меня не {привлекает|привлекать}. = This work does not appeal to me.
 Мы {привлечём|привлечь} специалистов. = We will bring in specialists.
 Его {привлекут|привлечь} к ответственности. = He will be held to account.
@@ -108,7 +109,7 @@
 Опека {предоставляет|предоставлять} приёмным семьям психолога. = The guardianship service provides foster families with a psychologist.
 Такие семьи часто {сталкиваются|сталкиваться} с бедностью. = Such families often come up against poverty.
 
-# part101 | Participles in society news | A participle agrees with its noun in gender, number and case, like any adjective: {детям, оставшимся без родителей}; {о людях, живущих в нищете}.
+# part101 | Participles in society news | A participle agrees with its noun in gender, number and case, like any adjective: {детям, оста'вшимся без родителей}; {о людях, живущих в нищете}. Active participles ({-щий}, {-вший}) name the doer: {бабушка, воспита'вшая внуков}. Passive ones ({-емый}, {-нный}) name what is done: {дети, воспитанные бабушкой}.
 Семья, {живущая|жить|живущий, живущую, жи'вшие} за чертой бедности, получает льготы. = A family living below the poverty line receives benefits.
 Государство помогает детям, {оста'вшимся|остаться|оста'вшиеся, оста'вшихся, оста'вшимися} без родителей. = The state helps children left without parents.
 Мы говорили о людях, {живущих|жить|живущие, живущим, живущими} в нищете. = We were talking about people living in poverty.
@@ -120,7 +121,7 @@
 Проблемы, {возника'ющие|возникать|возника'ющих, возника'ющим, возника'ющими} в неблагополучных семьях, сказываются на детях. = The problems arising in troubled families affect the children.
 Родители, {лишённые|лишить|лиши'вшие, лишённых, лишённым} родительских прав, не могут забрать ребёнка. = Parents stripped of their parental rights cannot take the child back.
 Человек, {облада'ющий|обладать|облада'ющего, облада'ющая, облада'ющему} правами, должен знать и свои обязанности. = A person who has rights must know his duties too.
-Семьи, {воспи'тывающие|воспитывать|воспи'тывающих, воспитанные, воспи'тывающим} троих детей, получают помощь. = Families raising three children receive assistance.
+Се'мьи, {воспи'тывающие|воспитывать|воспи'тывающих, воспитанные, воспи'тывающим} троих детей, получают помощь. = Families raising three children receive assistance.
 Мы помогаем семьям, {столкну'вшимся|столкнуться|столкну'вшиеся, столкну'вшихся, столкну'вшимися} с нищетой. = We help families that have come up against poverty.
 Ребёнок {усыновлён|усыновить|усыновлена, усыновлено, усыновлены} год назад. = The child was adopted a year ago.
 Девочка {удочерена'|удочерить|удочерён, удочерено', удочерены'} семьёй из Казани. = The girl has been adopted by a family from Kazan.
@@ -154,7 +155,7 @@
 Соотечественники, {которые|который} живут за рубежом, могут вернуться. = Compatriots who live abroad may come back.
 Судьба, о {которой|который} он мечтал, оказалась другой. = The destiny he had dreamed of turned out differently.
 Препятствия, {которые|который} встречает колясочник, — это лестницы и узкие двери. = The obstacles a wheelchair user meets are stairs and narrow doors.
-Семьи, {которым|который} не хватает денег, получают льготы. = Families that are short of money receive benefits.
+Се'мьи, {которым|который} не хватает денег, получают льготы. = Families that are short of money receive benefits.
 Приют, в {котором|который} выросла Анна, закрыли. = The orphanage in which Anna grew up has been closed.
 Опекун, с {которым|который} мы говорили, воспитывает двух мальчиков. = The guardian we spoke with is raising two boys.
 Льготы, о {которых|который} вы спрашиваете, получают только малоимущие. = The benefits you are asking about go only to the poor.
@@ -174,10 +175,9 @@
 Для {слепых|слепой} людей есть специальные книги. = There are special books for blind people.
 В городе много {беспризо'рных|беспризорный|беспризо'рные, беспризо'рным, беспризо'рными} детей. = There are many homeless children in the town.
 Она работает в {детском|детский} доме. = She works in an orphanage.
-Газеты формируют {общественное|общественный} мнение. = Newspapers shape public opinion.
+Газеты формиру'ют {общественное|общественный} мнение. = Newspapers shape public opinion.
 Он живёт в {благополучном|благополучный} районе. = He lives in a safe district.
 {Обездоленным|обездоленный|обездоленные, обездоленных, обездоленными} детям нужна семья. = Destitute children need a family.
-С одной {стороны|сторона}, это дорого; с другой — необходимо. = On the one hand it is expensive; on the other, it is necessary.
 Их доходы ниже {прожиточного|прожиточный} минимума. = Their income is below the subsistence minimum.
 Они переехали на {постоянное|постоянный} место жительства в Канаду. = They moved to Canada for permanent residence.
 В {сиротских|сиротский} учреждениях живут тысячи детей. = Thousands of children live in orphanages.
@@ -190,11 +190,11 @@
 
 # gp101 | Many rights, many obstacles: genitive plural | After {много}, {несколько}, {сколько}, {нет} and numbers from five up: {льгот}, {препятствий}, {прав}, {судеб}, {слоёв}, {семей}.
 У этой семьи нет никаких {льгот|льгота}. = This family has no benefits at all.
-На пути колясочника много {препятствий|препятствие}. = There are many obstacles in a wheelchair user's way.
+На пути коля'сочника много {препятствий|препятствие}. = There are many obstacles in a wheelchair user's way.
 У детей столько же {прав|право}, сколько у взрослых. = Children have as many rights as adults.
 Война изменила много {судеб|судьба}. = The war changed many lives.
 В обществе несколько {слоёв|слой}. = Society has several strata.
-В этом магазине нет детских {колясок|коляска}. = This shop has no baby carriages.
+В этом магазине нет детских {колясок|коляска}. = This store has no baby carriages.
 В городе не хватает {приютов|приют}. = The town does not have enough shelters.
 Сколько {семей|семья} живёт за чертой бедности? = How many families live below the poverty line?
 За рубежом живут миллионы наших {соотечественников|соотечественник}. = Millions of our compatriots live abroad.
@@ -207,7 +207,7 @@
 В городе пять {приютов|приют}. = There are five shelters in the town.
 У этого закона много {противников|противник}. = This law has many opponents.
 Сколько {опекунов|опекун} было на собрании? = How many guardians were at the meeting?
-В интернате живёт сорок {воспитанников|воспитанник}. = Forty pupils live in the boarding school.
+В интернате живёт сорок {воспитанников|воспитанник}. = Forty students live in the boarding school.
 У колясочников в этом городе нет {пандусов|пандус}. = Wheelchair users in this town have no ramps.
 Несколько {обществ|общество} помогают глухим детям. = Several societies help deaf children.
 В стране стало меньше {беспризорников|беспризорник}. = There are fewer homeless children in the country now.

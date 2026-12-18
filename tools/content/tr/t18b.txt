@@ -21,6 +21,7 @@ W: 20 25
 R: Я никогда не ношу галстук.
 r: Я никогда не ношу [галстук|галстука|галстуки|галстуков]
 r: [Галстук|Галстуки|Галстуков] я никогда не ношу
+r: Я [галстук|галстуки|галстуков] никогда не ношу
 E: I never wear a tie.
 e: I [never|do not ever] wear [a tie|ties|a necktie|neckties]
 D: 1
@@ -40,6 +41,7 @@ R: Вера носит шубу только зимой.
 r: Вера [носит шубу только зимой|только зимой носит шубу]
 r: Только зимой Вера носит шубу
 r: Шубу Вера носит только зимой
+r: Вера шубу носит только зимой
 E: Vera wears a fur coat only in winter.
 e: Vera wears [a|her] fur coat only [in|during] [the|] winter
 e: Vera only wears [a|her] fur coat [in|during] [the|] winter
@@ -76,9 +78,9 @@ W: 27
 R: Мужская одежда на втором этаже.
 r: [Мужская одежда|Одежда для мужчин] [находится|] на [втором|2-м|2] этаже
 E: Men's clothing is on the second floor.
-e: [Men's|The men's] [clothing|wear|apparel] is on the [second|2nd] floor
-e: [Men's|The men's] clothes are on the [second|2nd] floor
-e: Menswear is on the [second|2nd] floor
+e: [Men's|The men's] [clothing|wear|apparel] is (located) on the [second|2nd] floor
+e: [Men's|The men's] clothes are (located) on the [second|2nd] floor
+e: Menswear is (located) on the [second|2nd] floor
 D: 1
 W: 18
 
@@ -86,15 +88,16 @@ R: Кожаные куртки опять в моде.
 r: Кожаные куртки [опять|снова] [в моде|модные]
 r: Кожаные куртки [опять|снова] вошли в моду
 E: Leather jackets are in fashion again.
-e: Leather jackets are [in fashion|in style|fashionable|in vogue] [again|once again]
-e: Leather jackets are [again|once again] [in fashion|in style|fashionable]
+e: Leather jackets are [in fashion|in style|fashionable|trendy|in vogue] [again|once again]
+e: Leather jackets are [again|once again] [in fashion|in style|fashionable|trendy]
 e: Leather jackets are back in [fashion|style] (again)
+e: Leather jackets have come back into [fashion|style]
 D: 1
 W: 16 13
 
 R: Я люблю делать покупки в торговом центре.
-r: [Я люблю|Мне нравится] делать покупки в торговом центре
-r: [Я люблю|Мне нравится] ходить [за покупками в торговый центр|в торговый центр за покупками]
+r: [Я люблю|Люблю|Мне нравится] делать покупки в торговом центре
+r: [Я люблю|Люблю|Мне нравится] ходить [за покупками в торговый центр|в торговый центр за покупками]
 E: I like to shop at the mall.
 e: I [like|love] [to shop|shopping|to go shopping|going shopping|to do my shopping|doing my shopping] [at|in] [the|a] [mall|shopping center|shopping mall]
 e: I enjoy [shopping|going shopping|doing my shopping] [at|in] [the|a] [mall|shopping center|shopping mall]
@@ -113,6 +116,8 @@ e: They sell [women's|ladies'] and [children's|kids'] [clothing|clothes|wear|app
 e: In this [department|section] they sell [women's|ladies'] and [children's|kids'] [clothing|clothes|wear|apparel]
 e: [Women's|Ladies'] and [children's|kids'] [clothing|wear|apparel] is sold in this [department|section]
 e: [Women's|Ladies'] and [children's|kids'] clothes are sold in this [department|section]
+e: In this [department|section] [women's|ladies'] and [children's|kids'] [clothing|wear|apparel] is sold
+e: In this [department|section] [women's|ladies'] and [children's|kids'] clothes are sold
 e: This [department|section] sells [clothing|clothes] for women and children
 e: {In this [department|section] ; they sell [clothing|clothes] for women and children}
 D: 2
@@ -126,9 +131,12 @@ r: [Покажите (мне) пожалуйста что в вашей|Пока
 r: Пожалуйста [покажите (мне) что в вашей|покажи (мне) что в твоей] сумке
 r: [Покажите (мне) что в вашей|Покажи (мне) что в твоей] сумке пожалуйста
 E: Please show me what you have in your bag.
-e: Please show [me|] what [you have|you have got|is] in [your|the] [bag|purse|handbag]
-e: Show [me|] what [you have|you have got|is] in [your|the] [bag|purse|handbag] please
-e: Show me please what [you have|you have got|is] in [your|the] [bag|purse|handbag]
+e: Please show [me|] what [you have|you have got] in [your|the] [bag|purse|handbag]
+e: Please show [me|] what is in your [bag|purse|handbag]
+e: Show [me|] what [you have|you have got] in [your|the] [bag|purse|handbag] please
+e: Show [me|] what is in your [bag|purse|handbag] please
+e: Show me please what [you have|you have got] in [your|the] [bag|purse|handbag]
+e: Show me please what is in your [bag|purse|handbag]
 D: 2
 W: 26 40
 
@@ -154,7 +162,7 @@ W: 34
 R: Цена билета — семьсот рублей.
 r: Цена [билета|на билет|одного билета] [семьсот|700] рублей
 E: The price of a ticket is seven hundred rubles.
-e: The [price|cost] of [a|the|one] ticket is 700 [rubles|roubles]
+e: The [price|cost] [of|for] [a|the|one] ticket is 700 [rubles|roubles]
 e: The ticket price is 700 [rubles|roubles]
 e: [A|The] ticket's price is 700 [rubles|roubles]
 D: 1
@@ -216,7 +224,7 @@ D: 2
 W: 42 28
 
 R: У неё есть шуба, но нет дублёнки.
-r: У неё есть шуба, но [нет дублёнки|дублёнки нет|у неё нет дублёнки]
+r: У неё есть шуба, но [нет дублёнки|дублёнки нет|у неё нет дублёнки|дублёнки у неё нет]
 r: У неё есть шуба, а дублёнки [нет|у неё нет]
 r: У неё шуба есть, [а|но] дублёнки нет
 E: She has a fur coat, but she doesn't have a sheepskin coat.
@@ -229,7 +237,7 @@ D: 2
 W: 44 51 5
 
 R: Жаль, что у тебя нет собаки.
-r: [Жаль|Жалко|Как жаль], что [у тебя|у вас] [нет собаки|собаки нет]
+r: [Жаль|Жалко|Как жаль], (что) [у тебя|у вас] [нет собаки|собаки нет]
 E: It's a pity that you don't have a dog.
 e: [It is a pity|It is too bad|Too bad|It is a shame|What a pity|What a shame|Pity|Shame|It is unfortunate] [that|] you [do not have|have not got] a dog
 e: [It is a pity|It is too bad|Too bad|It is a shame|What a pity|What a shame|Pity|Shame|It is unfortunate] [that|] you have no dog
@@ -296,7 +304,7 @@ W: 0 19
 
 R: Я тебя не слышу.
 r: Я [тебя|вас] не слышу
-r: Я не слышу [тебя|вас]
+r: (Я) не слышу [тебя|вас]
 E: I can't hear you.
 e: I [can not|do not] hear you
 D: 1
@@ -314,7 +322,7 @@ R: Нина попросила Антона купить два билета в 
 r: Нина [попросила|просила] Антона купить [два|2] билета в театр
 r: Нина [попросила|просила] Антона, чтобы он купил [два|2] билета в театр
 E: Nina asked Anton to buy two tickets to the theater.
-e: Nina asked Anton to [buy|get|purchase] 2 [tickets to the theater|tickets for the theater|theater tickets]
+e: Nina [asked|has asked] Anton to [buy|get|purchase] 2 [tickets to the theater|tickets for the theater|theater tickets]
 D: 2
 W: 31
 
@@ -328,8 +336,8 @@ W: 39 40
 R: Борис сразу понял, что это не его размер.
 r: Борис [сразу понял|понял сразу], что это [был|] не его размер
 E: Boris realized right away that it wasn't his size.
-e: Boris [realized|understood] [right away|immediately|at once|straight away|instantly] [that|] [it|this] [was not|is not] his size
-e: Boris [immediately|at once|instantly] [realized|understood] [that|] [it|this] [was not|is not] his size
+e: Boris [realized|understood|knew] [right away|immediately|at once|straight away|instantly] [that|] [it|this] [was not|is not] his size
+e: Boris [immediately|at once|instantly] [realized|understood|knew] [that|] [it|this] [was not|is not] his size
 D: 3
 W: 29
 
@@ -340,8 +348,8 @@ r: [Давай|Давайте] {сегодня ; отдохнём дома}
 r: Сегодня [давай|давайте] отдохнём дома
 r: [Давай|Давайте] отдохнём сегодня дома
 E: Let's rest at home today.
-e: Let's [rest|relax|take a rest|have a rest] at home today
-e: Today let's [rest|relax|take a rest|have a rest] at home
+e: Let's [rest|relax|take a rest|have a rest|get some rest] at home today
+e: Today let's [rest|relax|take a rest|have a rest|get some rest] at home
 D: 1
 W: 2 24
 
@@ -371,7 +379,7 @@ D: 2
 W: 37
 
 R: Как долго вы изучаете русский язык?
-r: [Как долго|Сколько времени] [вы изучаете|ты изучаешь|вы учите|ты учишь|вы уже изучаете|ты уже изучаешь|вы уже учите|ты уже учишь] русский [язык|]
+r: [Как долго|Как давно|Сколько времени] [вы изучаете|ты изучаешь|вы учите|ты учишь|вы уже изучаете|ты уже изучаешь|вы уже учите|ты уже учишь] русский [язык|]
 E: How long have you been studying Russian?
 e: [How long|For how long] have you been [studying|learning] [Russian|the Russian language]
 e: How long have you studied [Russian|the Russian language]
@@ -390,7 +398,7 @@ W: 7
 R: Как только я закончу работу, мы поужинаем.
 r: {Как только я закончу [работу|работать] ; [мы поужинаем|поужинаем|мы будем ужинать|будем ужинать]}
 E: As soon as I finish work, we'll have dinner.
-e: {As soon as I [finish|have finished|am done with|get done with] [work|my work] ; we [will|are going to] [have|eat] [dinner|supper]}
+e: {As soon as I [finish|have finished|am done with|get done with|am finished with] [work|my work] ; we [will|are going to] [have|eat] [dinner|supper]}
 e: {As soon as I [finish|have finished] working ; we [will|are going to] [have|eat] [dinner|supper]}
 D: 3
 W: 10
@@ -412,23 +420,24 @@ r: У меня было только [девятьсот|900] рублей в к
 r: У меня было в кармане только [девятьсот|900] рублей
 E: I had only nine hundred rubles in my pocket.
 e: {I [had only|only had|had just] 900 [rubles|roubles] ; in my pocket}
-e: There [were|was] only 900 [rubles|roubles] in my pocket
+e: {There [were|was] only 900 [rubles|roubles] ; in my pocket}
 D: 2
 W: 3 11
 
 R: Я хочу больше отдыхать и меньше работать.
 r: Я хочу [больше отдыхать|отдыхать больше] и [меньше работать|работать меньше]
-r: Я хочу [больше отдыхать|отдыхать больше], а работать меньше
+r: Я хочу [больше отдыхать|отдыхать больше], а [работать меньше|меньше работать]
 E: I want to rest more and work less.
 e: I want to [rest|relax] more and [work|to work] less
 D: 2
 W: 0 15 24
 
 R: Продавец спросил, какой у меня размер.
-r: Продавец спросил [меня|] какой [у меня|мой] размер
-r: Продавец спросил [меня|] какой размер я ношу
+r: Продавец спросил [меня|у меня|] какой [у меня|мой] размер
+r: Продавец спросил [меня|у меня|] какой размер я ношу
 E: The salesman asked what my size was.
-e: [The|A] [salesman|salesperson|sales clerk|clerk|seller|sales assistant|shop assistant] asked [me|] [what my size was|what my size is|what size I was|what size I am|what size I wore|what size I wear|what size I took|what size I take|my size|for my size]
+e: [The|A] [salesman|salesperson|sales clerk|salesclerk|clerk|seller|sales assistant|shop assistant] asked [me|] [what my size was|what my size is|what size I was|what size I am|what size I wore|what size I wear|what size I took|what size I take|my size|for my size]
+e: [The|A] [salesman|salesperson|sales clerk|salesclerk|clerk|seller|sales assistant|shop assistant] asked [me|] which size I [wore|wear|took|take]
 D: 2
 W: 39
 
@@ -441,10 +450,10 @@ W: 29 40
 
 R: Борис купил модные перчатки, как только нашёл мужской отдел.
 r: Борис купил модные перчатки, как только [нашёл|он нашёл] мужской отдел
-r: Как только Борис нашёл мужской отдел, он купил модные перчатки
+r: Как только Борис нашёл мужской отдел, (он) купил модные перчатки
 E: Boris bought fashionable gloves as soon as he found the men's department.
-e: Boris bought [some|] [fashionable|stylish|trendy] gloves as soon as he found the men's [department|section]
-e: As soon as [Boris found the men's [department|section] he|he found the men's [department|section] Boris] bought [some|] [fashionable|stylish|trendy] gloves
+e: Boris bought [some|] [fashionable|stylish|trendy] gloves as soon as he [found|had found] the men's [department|section]
+e: As soon as [Boris [found|had found] the men's [department|section] he|he [found|had found] the men's [department|section] Boris] bought [some|] [fashionable|stylish|trendy] gloves
 D: 3
 W: 10 20 17 18 25
 
@@ -452,7 +461,7 @@ R: Когда я услышал цену, я сразу понял, что не 
 r: Когда я услышал цену, (я) [сразу понял|понял сразу], что [не куплю|я не куплю|не буду покупать|я не буду покупать] эту шубу
 r: Когда я услышала цену, (я) [сразу поняла|поняла сразу], что [не куплю|я не куплю|не буду покупать|я не буду покупать] эту шубу
 E: When I heard the price, I realized right away that I wouldn't buy this fur coat.
-e: When I heard the price I [realized|understood|knew] [right away|immediately|at once|straight away] [that|] I [would not buy|was not going to buy|would not be buying] [this|that] fur coat
-e: When I heard the price I [immediately|at once] [realized|understood|knew] [that|] I [would not buy|was not going to buy|would not be buying] [this|that] fur coat
+e: When I heard the price I [realized|understood|knew] [right away|immediately|at once|straight away|instantly] [that|] I [would not buy|was not going to buy|would not be buying] [this|that] fur coat
+e: When I heard the price I [immediately|at once|instantly] [realized|understood|knew] [that|] I [would not buy|was not going to buy|would not be buying] [this|that] fur coat
 D: 3
 W: 38 48 29 51

@@ -1,15 +1,15 @@
 @ Письмо из отпуска | письмо | A letter from vacation
-Здравствуй, Наташа! Пишу тебе из Сочи. Мы здесь уже полторы недели.
+Здравствуй, Наташа! Пишу тебе из Со'чи. Мы здесь уже полторы недели.
 Сначала мы хотели лететь, но билеты на самолёт стоили слишком дорого, и мы поехали на поезде. Ехали два дня, зато видели всю страну с севера на юг.
-Наша гостиница стоит недалеко от моря, но далеко от центра. По-моему, это даже лучше: здесь тихо, а до пляжа пять минут пешком. Олег каждое утро плавает, а я лежу на пляже и читаю. Вчера мы плавали на теплоходе, а завтра поедем в горы.
-Одно плохо: через четыре дня нам надо ехать домой, а в понедельник Олег уже летит в командировку на Урал. Отдыхать всегда мало!
+Наша гостиница стоит недалеко от моря, но далеко от центра. По-мо'ему, это даже лучше: здесь тихо, а до пляжа пять минут пешком. Олег каждое утро плавает, а я лежу на пляже и читаю. Вчера мы плавали на теплоходе, а завтра поедем в горы.
+Одно плохо: через четыре дня нам надо ехать домой, а в понедельник Олег уже летит в командировку на Урал. Отпуска всегда мало!
 Как твои каникулы? Напиши. Твоя Лена
 = Hello, Natasha! I am writing to you from Sochi. We have been here for a week and a half already.
-= At first we wanted to fly, but the plane tickets cost too much, and we went by train. We traveled for two days, but then we saw the whole country from north to south.
+= At first we wanted to fly, but the plane tickets cost too much, and we went by train. We traveled for two days, but we got to see the whole country from north to south.
 = Our hotel is not far from the sea, but far from the center. I think that is even better: it is quiet here, and the beach is five minutes' walk away. Oleg swims every morning, and I lie on the beach and read. Yesterday we went out on a ship, and tomorrow we are going to the mountains.
 = One thing is bad: in four days we have to go home, and on Monday Oleg is already flying to the Urals on business. There is never enough vacation!
 = How is your school break? Write to me. Yours, Lena
-* зато — but then, on the other hand; тихо — quiet; даже — even; одно — one thing
+* зато — but then, on the other hand; тихо — quiet; даже — even; одно — one thing; наш — our; полторы — one and a half; по-моему — I think, in my opinion
 ? [cause] Why did they travel by train?
 + Plane tickets cost too much. // «Билеты на самолёт стоили слишком дорого, и мы поехали на поезде»: the price is the reason given.
 ~ They gave up the idea of flying. // True, but it says what happened, not why.
@@ -17,21 +17,21 @@
 x There were no flights to Sochi. // They could have flown; it was a question of price.
 ^ билеты на самолёт стоили слишком дорого
 ? [tone] How does Lena feel about the hotel being far from the center?
-+ She counts it as an advantage: it is quiet and the beach is close. // «По-моему, это даже лучше» and the two reasons after the colon.
++ As an advantage: quiet, near the beach. // «По-моему, это даже лучше» and the two reasons after the colon.
 ~ She does not mind it. // True, but she goes further: she says it is better.
 - She is annoyed that the center is hard to reach. // No complaint is made; she praises the place.
 x She would like the hotel to be much further away from the sea and the noise. // The short walk to the beach is one of the things she likes.
 ^ По-моему, это даже лучше
 ? [seq] Which outing is behind them, and which is still to come?
-+ The trip on the ship is behind them; the mountains come tomorrow. // «Вчера мы плавали на теплоходе, а завтра поедем в горы.»
-~ They have been out on the water. // True, but the question asks about both outings.
++ Ship behind them; mountains tomorrow. // «Вчера мы плавали на теплоходе, а завтра поедем в горы.»
+~ They have already been out on a ship on the sea. // True, but the question asks about both outings.
 - They went to the mountains yesterday and will go on a ship tomorrow. // The two are the other way around.
 x They have not left the hotel yet. // They swim, lie on the beach and have been on a ship.
 ^ Вчера мы плавали на теплоходе, а завтра поедем в горы
-? [infer] What makes Lena write «Отдыхать всегда мало!»?
-+ The vacation ends in four days, and right after it Oleg leaves on a business trip. // Both facts stand in the sentence just before the exclamation.
+? [infer] What makes Lena write «Отпуска всегда мало!»?
++ The vacation ends soon, and Oleg leaves straight after. // Both facts stand in the sentence just before the exclamation.
 ~ The vacation is nearly over. // True, but it leaves out Oleg's trip, which is half of her complaint.
-- They have had only four days of vacation so far, and it has rained on all of them. // Four days is what is left; they have been there a week and a half.
+- They have had only four days of vacation, all of them rainy. // Four days is what is left; they have been there a week and a half.
 x Oleg has to work during the vacation. // His trip begins on Monday, after they go home.
 ^ через четыре дня нам надо ехать домой
 ? [num] About how long will their stay in Sochi be in all?
@@ -42,31 +42,31 @@ x Four days. // Four days is only what remains.
 ^ Мы здесь уже полторы недели | через четыре дня
 
 @ Экскурсия на остров | объявление | A trip to the island
-Туристы! В субботу наша группа поплывёт на остров Белый.
+Уважаемые туристы! В субботу наша группа поплывёт на остров Белый.
 Теплоход отходит от причала у гостиницы в восемь часов утра. Плыть до острова полтора часа. Не опаздывайте: следующий теплоход пойдёт только через три часа.
 На острове мы будем до пяти часов вечера. Сначала пойдём пешком через лес к старой церкви (это два километра), потом будет обед и свободное время на пляже.
 Обед стоит пятьсот рублей; платить надо сегодня у входа в ресторан гостиницы. Возьмите тёплую куртку: на воде утром холодно, даже летом.
-= Tourists! On Saturday our group will sail to Bely Island.
+= Dear tourists! On Saturday our group will sail to Bely Island.
 = The ship leaves from the pier by the hotel at eight o'clock in the morning. The crossing to the island takes an hour and a half. Do not be late: the next ship will not go for three hours.
 = We will be on the island until five in the evening. First we will walk through the forest to an old church (that is two kilometers), then there will be lunch and free time on the beach.
 = Lunch costs five hundred rubles; it has to be paid for today at the entrance to the hotel restaurant. Bring a warm jacket: it is cold on the water in the morning, even in summer.
-* причал — pier; отходить — to leave, depart; опаздывать — to be late; следующий — next; группа — group; взять — to take; даже — even
+* причал — pier; отходить — to leave, depart; опаздывать — to be late; следующий — next; группа — group; взять — to take; даже — even; полтора — one and a half; наш — our
 ? [num] When does the group reach the island?
-+ At about half past nine in the morning. // The ship leaves at eight and the crossing takes an hour and a half.
++ About half past nine. // The ship leaves at eight and the crossing takes an hour and a half.
 ~ Some time in the morning. // True, but the two figures give the time exactly.
 - At eight in the morning. // Eight is when the ship leaves the pier.
 x At five in the evening. // Five is when the stay on the island ends.
 ^ в восемь часов утра | Плыть до острова полтора часа
 ? [infer] What happens to someone who misses the eight o'clock ship?
-+ They can still go, but three hours later, and they lose much of the day. // The next ship goes «только через три часа».
-~ They have to wait for the next ship. // True, but the notice says how long, and that is the warning.
++ A three-hour wait, and much of the day lost. // The next ship goes «только через три часа».
+~ They have to wait for the next ship from the pier. // True, but the notice says how long, and that is the warning.
 - They cannot get to the island that day. // There is a later ship.
 x They can simply take another ship from the same pier just half an hour later. // The wait is three hours.
 ^ следующий теплоход пойдёт только через три часа
 ? [detail] What has to be done today?
-+ Pay five hundred rubles for lunch at the entrance to the hotel restaurant. // Sum, purpose and place are all in the last paragraph.
++ Pay 500 rubles for lunch at the restaurant door. // Sum, purpose and place are all in the last paragraph.
 ~ Pay for lunch. // True, but it leaves out how much and where.
-- Buy a ticket for the ship at the pier and hand it to the guide before evening. // No ticket is mentioned; the money is for lunch.
+- Buy a ship ticket at the pier and give it to the guide. // No ticket is mentioned; the money is for lunch.
 x Have lunch in the hotel restaurant. // The restaurant entrance is where one pays; lunch is on the island.
 ^ платить надо сегодня у входа в ресторан гостиницы
 ? [cause] Why is a warm jacket advised?
@@ -76,8 +76,8 @@ x Have lunch in the hotel restaurant. // The restaurant entrance is where one pa
 x The trip takes place in winter. // «Даже летом» shows it is summer.
 ^ на воде утром холодно, даже летом
 ? [seq] What is planned on the island before lunch?
-+ A two-kilometer walk through the forest to an old church. // «Сначала пойдём пешком через лес к старой церкви».
-~ A walk. // True, but the text gives where to, how far and by what way.
++ A walk through the forest to a church. // «Сначала пойдём пешком через лес к старой церкви».
+~ A walk, before lunch and the beach. // True, but the text gives where to and how far.
 - Free time on the beach. // The beach comes after lunch.
 x A ride right around the island by ship, with a stop to swim. // Nothing of the kind is planned.
 ^ Сначала пойдём пешком через лес к старой церкви
@@ -91,13 +91,13 @@ x A ride right around the island by ship, with a stop to swim. // Nothing of the
 = Day three. We leave in the evening. Since morning Igor has been asking the landlady whether our room is free in August. He no longer talks about the wall outside the window.
 * пешком — on foot; номер — hotel room; выходить на — to look onto; стена — wall; зря — for nothing, a mistake; молчать — to be silent; показаться — to appear; подниматься — to climb; наверху — at the top; вниз — down; причина — reason; хозяйка — landlady; свободен — free, vacant
 ? [main] How does Igor's opinion of the trip change?
-+ From regretting that they came to wanting to come back. // «Зря мы сюда поехали» on day one; asking about August on day three.
++ From regret to wanting to return. // «Зря мы сюда поехали» on day one; asking about August on day three.
 ~ He comes to like the place. // True, and the diary shows both ends of the change.
 - He goes on complaining to the very end of the third day. // On day three he has stopped.
 x He liked it from the first day. // On day one he thought the trip a mistake.
 ^ Игорь говорит, что зря мы сюда поехали | спрашивает у хозяйки, свободен ли наш номер в августе
 ? [infer] What is the «другая причина» for their silence on the way down?
-+ They were overwhelmed by what they had seen, not sulking as on the first day. // The first silence followed a complaint; the second, a view so fine that he forgot his camera.
++ Awe at what they had seen, not the gloom of day one. // The first silence followed a complaint; the second, a view so fine that he forgot his camera.
 ~ They were moved by the view. // True, and the phrase sets it against the first day's mood.
 - They had quarreled at the top. // Nothing suggests a quarrel.
 x They were too tired to speak. // Tiredness is not mentioned; beauty is.
@@ -115,7 +115,7 @@ x They wanted to see the town. // They walked because they had to.
 x They changed rooms. // It is the same room they ask about for August.
 ^ Утром вышло солнце, и из-за стены показалась гора
 ? [tone] What is the narrator's attitude to Igor?
-+ Quietly amused: she lets his changing words speak for themselves. // «Я молчу», and the dry last sentence.
++ Quietly amused. // «Я молчу», and the dry last sentence: she lets his changing words speak for themselves.
 ~ Patient. // True, and there is gentle irony in it too.
 - Angry with him throughout. // She never reproaches him.
 x Indifferent. // She watches him closely.

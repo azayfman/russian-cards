@@ -69,3 +69,21 @@ x Nowhere at all.
 - He speaks Russian better than English.
 x He does not speak English.
 ! He is «американец», so English is his own language; Russian he still speaks «медленно».
+
+[detail] — Куда вы идёте? — Домой. — А Анна? — Она идёт на встречу.
+= "Where are you going?" "Home." "And Anna?" "She is going to a meeting."
+? Where is Anna going?
++ To a meeting.
+~ Not home.
+- Home.
+x To the library.
+! «Она идёт на встречу». «Домой» is where the first speaker is going.
+
+[detail] На уроке мы много слушаем и читаем, но мало говорим. Дома мы делаем домашнюю работу: пишем упражнение.
+= In class we listen and read a lot but speak little. At home we do our homework: we write an exercise.
+? What do they do little of in class?
++ Speak.
+~ Something other than listening and reading.
+- Read.
+x Nothing: they do everything a lot.
+! «Много слушаем и читаем, но мало говорим»: «но» sets speaking apart. The exercise is written at home.

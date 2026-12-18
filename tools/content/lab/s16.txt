@@ -9,7 +9,7 @@
 Старшина {открывает|открывать / открываться} дверь казармы. = The first sergeant opens the barracks door.
 Утром я {умываюсь|умывать / умываться} холодной водой. = In the morning I wash with cold water.
 Мама {умывает|умывать / умываться} ребёнка. = Mom is washing the child's face.
-Фильм {начался|начать / начаться} в семь часов. = The film began at seven o'clock.
+Фильм {начался'|начать / начаться} в семь часов. = The film began at seven o'clock.
 Она {начала|начать / начаться} службу в прошлом году. = She began her service last year.
 Экзамен {закончился|закончить / закончиться} в час. = The exam ended at one.
 Курсанты {закончили|закончить / закончиться} урок и пошли в столовую. = The cadets finished the lesson and went to the mess hall.
@@ -25,8 +25,8 @@
 Когда {закрывается|закрывать / закрываться} столовая? = When does the mess hall close?
 Строевые занятия {закончились|закончить / закончиться} в полдень. = Drill ended at noon.
 Рота {закончила|закончить / закончиться} стрельбу в четыре часа. = The company finished shooting at four o'clock.
-Учения {начались|начать / начаться} в понедельник. = The exercises began on Monday.
-Полк {начал|начать / начаться} учения в понедельник. = The regiment began exercises on Monday.
+Учения {начались|начать / начаться|на'чали, на'чал, начался'} в понедельник. = The exercises began on Monday.
+Полк {начал|начать / начаться|начался', на'чали, начали'сь} учения в понедельник. = The regiment began exercises on Monday.
 Новый магазин {открылся|открыть / открыться} около вокзала. = A new store has opened near the station.
 Почему аптека {закрылась|закрыть / закрыться} так рано? = Why did the pharmacy close so early?
 
@@ -48,7 +48,7 @@
 Они {учили|учить / учиться} этот текст два дня. = They were learning this text for two days.
 Мой брат {учился|учить / учиться} в этой школе. = My brother went to this school.
 
-# refl.conj | -ся after a consonant, -сь after a vowel | {учусь}, {учишься}, {учится}, {учимся}, {у'читесь}, {учатся}; {умываюсь}, {умываешься}, {умывается}.
+# refl.conj | Person endings of -ся verbs | {-ся} after a consonant, {-сь} after a vowel: {учусь}, {учишься}, {учится}, {учимся}, {у'читесь}, {учатся}; {умываюсь}, {умываешься}, {умывается}.
 Я {учусь|учиться} на первом курсе. = I am in my first year.
 Ты {учишься|учиться} хорошо. = You are a good student.
 Он {учится|учиться} стрелять из винтовки. = He is learning to fire a rifle.
@@ -73,9 +73,9 @@
 Мария {училась|учиться} в Москве. = Maria studied in Moscow.
 Мы {учились|учиться} вместе. = We studied together.
 Урок {начался|начаться} ровно в девять. = The lesson began at exactly nine.
-Служба {началась|начаться} в сентябре. = The service began in September.
-Построение {началось|начаться} в семь часов. = Formation began at seven o'clock.
-Занятия {начались|начаться} вчера. = Classes began yesterday.
+Служба {началась|начаться|начало'сь, начали'сь, начался'} в сентябре. = The service began in September.
+Построение {началось|начаться|начался', начали'сь, начала'сь} в семь часов. = Formation began at seven o'clock.
+Занятия {начались|начаться|начала'сь, начался', начало'сь} вчера. = Classes began yesterday.
 Фильм {закончился|закончиться} поздно. = The film ended late.
 Стрельба {закончилась|закончиться} в час. = The shooting ended at one.
 Занятие {закончилось|закончиться} в двенадцать. = The class ended at twelve.
@@ -129,7 +129,7 @@
 Это оружие {пехоты|пехота}. = This is an infantry weapon.
 
 # gen.do | До + genitive | {До} means before or until, and as far as. It takes the genitive: {до обеда}, {до пятницы}, {до казармы}.
-До {обеда|обед} у нас строевые занятия. = Before dinner we have drill.
+До {обеда|обед} у нас строевые занятия. = Before lunch we have drill.
 До {построения|построение} десять минут. = It is ten minutes until formation.
 До {службы|служба} он работал на заводе. = Before his service he worked at a factory.
 До {отбоя|отбой} ещё час. = It is still an hour until lights out.
@@ -164,8 +164,8 @@
 После {подъёма|подъём} мы быстро умываемся. = After reveille we wash quickly.
 После {урока|урок} я иду в библиотеку. = After the lesson I go to the library.
 После {экзамена|экзамен} будут каникулы. = After the exam there will be a break.
-После {обеда|обед} рота идёт на полигон. = After dinner the company goes to the training ground.
-После {ужина|ужин} у нас свободное время. = After supper we have free time.
+После {обеда|обед} рота идёт на полигон. = After lunch the company goes to the training ground.
+После {ужина|ужин} у нас свободное время. = After dinner we have free time.
 После {дождя|дождь} на полигоне много воды. = After rain there is a lot of water on the training ground.
 После {зимы|зима} начинаются учения. = After winter the exercises begin.
 После {фильма|фильм} мы пошли домой. = After the film we went home.
@@ -186,12 +186,12 @@
 Они стреляли из {орудия|орудие} всю ночь. = They fired the gun all night.
 Взвод учится стрелять из {миномёта|миномёт}. = The platoon is learning to fire a mortar.
 Моряк приехал из {порта|порт}. = The sailor came from the port.
-Этот прапорщик из {Казани|Казань|Казань, Казанью, Каза'ням}. = This warrant officer is from Kazan.
+Этот прапорщик из {Казани|Казань|Казань, Казанью}. = This warrant officer is from Kazan.
 Мой друг из {деревни|деревня}. = My friend is from a village.
 Она взяла книгу из {библиотеки|библиотека}. = She took a book from the library.
 Мы приехали из {города|город} в субботу. = We arrived from the city on Saturday.
 Из {окна|окно} видно полигон. = The training ground can be seen from the window.
-Это письмо из {дома|дом}. = This letter is from home.
+Это письмо из {дома|дом|до'ме, дом, до'мом}. = This letter is from home.
 Из {столовой|столовая} рота идёт на занятия. = From the mess hall the company goes to class.
 
 # ord | Thirtieth, fortieth, hundredth | Ordinal numbers are adjectives and follow the noun's gender: {тридцатый урок}, {тридцатая страница}, {тридцатое упражнение}.
@@ -269,7 +269,7 @@
 За один месяц она {научилась|учиться / научиться} стрелять. = In one month she learned to shoot.
 Сержант {научил|учить / научить} солдата стрелять за неделю. = The sergeant taught the soldier to shoot in a week.
 Сержант долго {учил|учить / научить} солдата стрелять. = The sergeant spent a long time teaching the soldier to shoot.
-Занятия всегда {начинались|начинаться / начаться} с построения. = Classes always began with formation.
+Занятия всегда {начинались|начинаться / начаться|начали'сь, начина'лся, начался'} с построения. = Classes always began with formation.
 Сегодня занятие {началось|начинаться / начаться} без построения. = Today class began without formation.
 Раньше магазин {открывался|открываться / открыться} в восемь. = The store used to open at eight.
 Дверь вдруг {открылась|открываться / открыться}. = The door suddenly opened.
@@ -281,7 +281,7 @@
 Мы ещё не {закончили|заканчивать / закончить} упражнение. = We have not finished the exercise yet.
 
 # acc.obj | Open it, close it, begin it: accusative | These verbs without {-ся} take a direct object in the accusative: {открыть дверь}, {закрыть книгу}, {начать службу}, {убирать казарму}.
-Откройте {книгу|книга} на тридцатой странице. = Open the book at page thirty.
+Откройте {книгу|книга} на тридцатой странице. = Open the book to page thirty.
 Закройте, пожалуйста, {дверь|дверь}. = Close the door, please.
 Он начал {службу|служба} в сентябре. = He began his service in September.
 Мы закончили {работу|работа} в пять. = We finished work at five.
@@ -318,11 +318,11 @@
 Они летят на {вертолёте|вертолёт}. = They are flying in a helicopter.
 Солдаты едут на {грузовике|грузовик}. = The soldiers are riding in a truck.
 Курсанты едут на полигон на {грузовике|грузовик}. = The cadets are riding to the training ground in a truck.
-Мой отец тоже служил в этом {полку|полк|полк, полка, полке'}. = My father also served in this regiment.
+Мой отец тоже служил в этом {полку|полк|полк, полка', полке'}. = My father also served in this regiment.
 Наш корабль уже неделю стоит в {порту|порт|порт, порта, порте}. = Our ship has been in port for a week.
 Учения были в {лесу|лес|лес, леса, лесе}. = The exercises were in the forest.
 Мы говорили о {службе|служба}. = We talked about the service.
-Он рассказал об этом {полке'|полк|полк, полка, полку}. = He told us about this regiment.
+Он рассказал об этом {полке'|полк|полк, полка', полку'}. = He told us about this regiment.
 Лётчик сидит в {истребителе|истребитель}. = The pilot is sitting in the fighter.
 В {роте|рота} сто человек. = There are a hundred men in the company.
 На {стрельбе|стрельба} надо быть внимательным. = You have to be careful at shooting practice.

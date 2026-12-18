@@ -9,14 +9,15 @@ E: I'm saving for a car.
 e: I [am saving|save] [up|] for a car
 e: I [am saving|save] [up|] money for a car
 e: I am putting [money aside|aside money] for a car
+e: I [am saving|save] [up|] [money|] to buy a car
 D: 1
 W: 10
 
 R: Мы вложили деньги в недвижимость.
 r: Мы [вложили|вкладывали] деньги в недвижимость
 E: We invested money in real estate.
-e: We [invested|have invested] [money|] [in|into] [real estate|property]
-e: We [put|have put] money into [real estate|property]
+e: We [invested|have invested] [money|our money|the money|] [in|into] [real estate|property]
+e: We [put|have put] [money|our money|the money] [in|into] [real estate|property]
 D: 1
 W: 3 13
 
@@ -24,8 +25,8 @@ R: Каждый год Канада поставляет пшеницу в Ки�
 r: {каждый год ; Канада поставляет [пшеницу в Китай|в Китай пшеницу|пшеницу Китаю]}
 r: Канада каждый год поставляет [пшеницу в Китай|в Китай пшеницу|пшеницу Китаю]
 E: Every year Canada supplies wheat to China.
-e: {every year ; Canada [supplies|exports|delivers] wheat to China}
-e: {every year ; Canada supplies China with wheat}
+e: {[every|each] year ; Canada [supplies|exports|delivers] wheat to China}
+e: {[every|each] year ; Canada supplies China with wheat}
 D: 2
 W: 16 20
 
@@ -33,9 +34,11 @@ R: Анна купила квартиру за счёт своих сбереж�
 r: {Анна купила квартиру ; за счёт [своих|] сбережений}
 r: Анна купила квартиру на [свои|] сбережения
 r: На свои сбережения Анна купила квартиру
+r: Анна [на свои сбережения|за счёт своих сбережений|за счёт сбережений] купила квартиру
 E: Anna bought an apartment with her savings.
-e: Anna bought [an apartment|the apartment|a flat|the flat] [with|using|out of|from] her [own|] savings
-e: Anna used her [own|] savings to buy [an apartment|the apartment|a flat|the flat]
+e: Anna [bought|purchased] [an apartment|the apartment|a flat|the flat] [with|using|out of|from] her [own|] savings
+e: [With|Using] her [own|] savings Anna [bought|purchased] [an apartment|the apartment|a flat|the flat]
+e: Anna used her [own|] savings to [buy|purchase] [an apartment|the apartment|a flat|the flat]
 D: 2
 W: 6 21
 
@@ -48,7 +51,9 @@ W: 5
 
 R: Объём сделок с недвижимостью в нашем городе растёт.
 r: В нашем городе [растёт объём сделок с недвижимостью|объём сделок с недвижимостью растёт]
+r: Объём сделок с недвижимостью растёт в нашем городе
 E: The volume of real estate deals in our city is growing.
+e: The volume of [real estate|property] [deals|transactions] is [growing|rising|increasing|going up] in our [city|town]
 e: The volume of [real estate|property] [deals|transactions] in our [city|town] is [growing|rising|increasing|going up]
 e: The volume of [deals|transactions] [in|involving] [real estate|property] in our [city|town] is [growing|rising|increasing|going up]
 e: In our [city|town] the volume of [real estate|property] [deals|transactions] is [growing|rising|increasing|going up]
@@ -56,13 +61,14 @@ D: 2
 W: 14 22 13
 
 R: Сколько ты платишь за ипотеку каждый месяц?
-r: Сколько [ты платишь|вы платите] за ипотеку [каждый месяц|в месяц]
-r: Сколько [ты платишь|вы платите] [каждый месяц|в месяц] за ипотеку
-r: Сколько [каждый месяц|в месяц] [ты платишь|вы платите] за ипотеку
+r: Сколько [ты платишь|вы платите] [за ипотеку|по ипотеке] [каждый месяц|в месяц]
+r: Сколько [ты платишь|вы платите] [каждый месяц|в месяц] [за ипотеку|по ипотеке]
+r: Сколько [каждый месяц|в месяц] [ты платишь|вы платите] [за ипотеку|по ипотеке]
+r: Сколько [ты каждый месяц платишь|вы каждый месяц платите|ты в месяц платишь|вы в месяц платите] [за ипотеку|по ипотеке]
 E: How much do you pay for your mortgage every month?
-e: How much do you pay [for|on] [your|the] mortgage [every|each|a|per] month
-e: How much do you pay [every|each|a|per] month [for|on] [your|the] mortgage
-e: [Every|Each] month how much do you pay [for|on] [your|the] mortgage
+e: How much [do you pay|are you paying] [for|on] [your|the] mortgage [every month|each month|a month|per month|monthly]
+e: How much [do you pay|are you paying] [every month|each month|a month|per month|monthly] [for|on] [your|the] mortgage
+e: [Every|Each] month how much [do you pay|are you paying] [for|on] [your|the] mortgage
 D: 2
 W: 9
 
@@ -70,30 +76,31 @@ R: Если ставка по кредиту будет высокой, мы н�
 r: {если ставка по [кредиту|займу] будет [высокой|высокая] ; мы не сможем купить дом}
 r: Если ставка по [кредиту|займу] будет [высокой|высокая] то мы не сможем купить дом
 E: If the interest rate on the loan is high, we won't be able to buy a house.
-e: {if the [interest|] rate on the loan is high ; we [will not be able to|cannot|are not going to be able to] buy [a|the] house}
-e: {if the [loan|loan's] [interest|] rate is high ; we [will not be able to|cannot|are not going to be able to] buy [a|the] house}
+e: {if the [interest|] rate on the loan is high ; we [will not be able to|cannot|are not going to be able to] buy [a|the] [house|home]}
+e: {if the [loan|loan's] [interest|] rate is high ; we [will not be able to|cannot|are not going to be able to] buy [a|the] [house|home]}
 D: 3
-W: 24 11 7
+W: 24 11
 
 # inst109 | Verbs that take the instrumental | Заниматься, управлять, гордиться, интересоваться and доволен are followed by the instrumental
 
 R: Мой дедушка занимается сельским хозяйством.
 r: [Мой|] дедушка [занимается сельским хозяйством|работает в сельском хозяйстве]
 E: My grandfather is engaged in farming.
-e: My [grandfather|grandpa] [is engaged in|works in|is in] [farming|agriculture]
+e: My [grandfather|grandpa] [is engaged in|is involved in|works in|is in] [farming|agriculture]
 e: My [grandfather|grandpa] [farms|does farming]
 D: 1
 W: 23
 
 R: Вера довольна сделкой.
 E: Vera is happy with the deal.
-e: Vera is [happy|pleased|satisfied|content] with the [deal|transaction]
+e: [Vera is|Vera's] [happy|pleased|satisfied|content] with the [deal|transaction]
+e: [Vera is|Vera's] [happy|pleased] about the [deal|transaction]
 D: 1
 W: 22
 
 R: Борис уже пять лет управляет недвижимостью своей семьи.
-r: Борис уже [пять|5] лет управляет недвижимостью [своей|] семьи
-r: Борис управляет недвижимостью [своей|] семьи уже [пять|5] лет
+r: Борис [уже|] [пять|5] лет управляет недвижимостью [своей|] семьи
+r: Борис управляет недвижимостью [своей|] семьи [уже|] [пять|5] лет
 r: Уже [пять|5] лет Борис управляет недвижимостью [своей|] семьи
 E: Boris has been managing his family's real estate for five years.
 e: Boris has [been managing|managed] [his|the] family's [real estate|property] for five years [now|]
@@ -113,11 +120,13 @@ R: Антон заинтересовался акциями, когда ему �
 r: {Антон [заинтересовался|начал интересоваться|стал интересоваться] акциями ; когда ему было [двадцать|20] лет}
 r: Антон [заинтересовался|начал интересоваться|стал интересоваться] акциями в [двадцать|20] лет
 r: В [двадцать|20] лет Антон [заинтересовался|начал интересоваться|стал интересоваться] акциями
+r: Антон в [двадцать|20] лет [заинтересовался|начал интересоваться|стал интересоваться] акциями
+r: Когда Антону было [двадцать|20] лет он [заинтересовался|начал интересоваться|стал интересоваться] акциями
 E: Anton became interested in stocks when he was twenty.
 e: {Anton [became|got] interested in [stocks|shares] ; when he was twenty [years old|]}
 e: {Anton [took|developed] an interest in [stocks|shares] ; when he was twenty [years old|]}
-e: Anton [became|got] interested in [stocks|shares] at [the age of twenty|age twenty|twenty]
-e: At [the age of twenty|age twenty|twenty] Anton [became|got] interested in [stocks|shares]
+e: Anton [became interested|got interested|took an interest|developed an interest] in [stocks|shares] at [the age of twenty|age twenty|twenty]
+e: At [the age of twenty|age twenty|twenty] Anton [became interested|got interested|took an interest|developed an interest] in [stocks|shares]
 D: 3
 W: 1
 
@@ -127,8 +136,9 @@ R: Во что вы вложите деньги?
 r: [Во что|Куда] [вы вложите|ты вложишь] [эти|] деньги
 E: What will you invest the money in?
 e: What [will you|are you going to] invest [the|this|your|] money in
-e: What [will you|are you going to] put [the|this|your] money into
+e: What [will you|are you going to] put [the|this|your] money [in|into]
 e: [In|Into] what [will you|are you going to] invest [the|this|your|] money
+e: Where [will you|are you going to] [invest|put] [the|this|your] money
 D: 1
 W: 3
 
@@ -141,6 +151,7 @@ W: 10
 
 R: Когда вы поставите нам пшеницу?
 r: Когда [вы поставите нам|вы нам поставите|ты поставишь нам|ты нам поставишь] пшеницу
+r: Когда [вы доставите нам|вы нам доставите|ты доставишь нам|ты нам доставишь] пшеницу
 E: When will you deliver the wheat to us?
 e: When [will you|are you going to] [deliver|supply] [the|] wheat to us
 e: When [will you|are you going to] deliver us the wheat
@@ -149,7 +160,7 @@ D: 1
 W: 16 20
 
 R: Мы производим технику для сельского хозяйства.
-r: Мы производим [технику|оборудование] для сельского хозяйства
+r: Мы [производим|делаем] [технику|оборудование] для сельского хозяйства
 E: We make machinery for agriculture.
 e: We [make|produce|manufacture] [machinery|equipment] for [agriculture|farming|farms]
 e: We [make|produce|manufacture] [farm|agricultural|farming] [machinery|equipment]
@@ -158,23 +169,25 @@ W: 19 23
 
 R: Я всегда плачу наличными, а мой брат платит картой.
 r: Я всегда плачу наличными [а|но] [мой|] брат платит [картой|карточкой|банковской картой]
+r: Я всегда плачу наличными а [мой|] брат [картой|карточкой|банковской картой]
 E: I always pay in cash, but my brother pays by card.
 e: I always pay [in cash|cash|with cash] [but|and|while|whereas] my brother pays [by card|with a card|with his card|by bank card|with a bank card|with his bank card]
 D: 2
 W: 12
 
 R: Если Ирина накопит деньги, она вложит их в недвижимость.
-r: Если Ирина накопит [деньги|денег] [то|] она вложит их в недвижимость
+r: Если Ирина накопит [деньги|денег] [то|] она [вложит их|их вложит] в недвижимость
+r: Если Ирина накопит [деньги|денег] то вложит их в недвижимость
 E: If Irina saves up some money, she will invest it in real estate.
 e: If Irina saves [up|] [the|some|] money she [will|is going to] invest it [in|into] [real estate|property]
-e: If Irina saves [up|] [the|some|] money she [will|is going to] put it into [real estate|property]
+e: If Irina saves [up|] [the|some|] money she [will|is going to] put it [in|into] [real estate|property]
 D: 3
 W: 10 3 13
 
 # asp109 | Invested once, or kept investing | Perfective for one finished act or a result reached (накопил, собрали, вложила); imperfective for a habit, a long stretch of time and a "don't"
 
 R: Олег уже накопил на машину.
-r: Олег уже накопил [деньги|] на [машину|автомобиль]
+r: Олег уже накопил [деньги|денег|] на [машину|автомобиль]
 E: Oleg has already saved up for a car.
 e: Oleg [has already saved|already saved] [up|] [money|enough|enough money|] for a car
 e: Oleg has saved [up|] [money|enough|enough money|] for a car already
@@ -182,11 +195,11 @@ D: 1
 W: 10
 
 R: Раньше наша деревня поставляла зерно в Москву.
-r: {раньше ; наша деревня поставляла [зерно в Москву|зерно Москве]}
-r: Наша деревня раньше поставляла [зерно в Москву|зерно Москве]
+r: {раньше ; наша деревня поставляла [зерно в Москву|в Москву зерно|зерно Москве]}
+r: Наша деревня раньше поставляла [зерно в Москву|в Москву зерно|зерно Москве]
 E: Our village used to supply grain to Moscow.
-e: Our village used to [supply|deliver] grain to Moscow
-e: Our village used to supply Moscow with grain
+e: [In the past|] our village used to [supply|deliver] grain to Moscow
+e: [In the past|] our village used to supply Moscow with grain
 e: [Before|Previously|In the past|Formerly] our village [supplied grain to Moscow|delivered grain to Moscow|supplied Moscow with grain]
 e: Our village [previously|formerly] [supplied grain to Moscow|delivered grain to Moscow|supplied Moscow with grain]
 e: Our village [supplied grain to Moscow|delivered grain to Moscow|supplied Moscow with grain] [before|previously|in the past]
@@ -209,6 +222,7 @@ r: {из-за засухи ; у нас был плохой урожай}
 r: {из-за засухи ; [наш|] урожай был [плохой|плохим]}
 E: Because of the drought, we had a poor harvest.
 e: {[because of|due to|owing to] [the|a] drought ; we [had|gathered|got|brought in] a [poor|bad] [harvest|crop]}
+e: {[because of|due to|owing to] [the|a] drought ; we harvested a [poor|bad] crop}
 e: {[because of|due to|owing to] [the|a] drought ; our [harvest|crop] was [poor|bad]}
 D: 2
 W: 25
@@ -216,13 +230,14 @@ W: 25
 R: Не вкладывай все деньги в одну сделку!
 r: Не [вкладывай|вкладывайте] все [свои|] деньги в одну сделку
 E: Don't put all your money into one deal!
-e: Do not [put|invest] all [of|] your money [in|into] [one|a single|just one] [deal|transaction]
+e: Do not [put|invest] all [of|] [your|the] money [in|into] [one|a single|just one] [deal|transaction]
 D: 2
 W: 3 22
 
 R: Нина десять лет копила на дом, а потом вложила все деньги в акции.
-r: Нина [десять|10] лет копила [деньги|] на дом [а|и] потом вложила все [эти|] деньги в акции
-r: Нина копила [деньги|] на дом [десять|10] лет [а|и] потом вложила все [эти|] деньги в акции
+r: Нина [десять|10] лет копила [деньги|] на дом [а|и] потом [она|] вложила все [эти|] деньги в акции
+r: Нина копила [деньги|] на дом [десять|10] лет [а|и] потом [она|] вложила все [эти|] деньги в акции
+r: [Десять|10] лет Нина копила [деньги|] на дом [а|и] потом [она|] вложила все [эти|] деньги в акции
 E: Nina saved for a house for ten years, and then she put all the money into stocks.
 e: Nina [saved|was saving] [up|] [money|] for a house for ten years [and|but|] then [she|] [put|invested] [all the|all of the|all her|all of her|all that] money [in|into] [stocks|shares]
 e: For ten years Nina [saved|was saving] [up|] [money|] for a house [and|but|] then [she|] [put|invested] [all the|all of the|all her|all of her|all that] money [in|into] [stocks|shares]
@@ -237,6 +252,7 @@ r: Пшеницу уже продали
 E: The wheat has already been sold.
 e: The wheat [has already been|was already|is already] sold
 e: The wheat has been sold already
+e: The wheat's [already been sold|been sold already]
 D: 1
 W: 20
 
@@ -244,12 +260,12 @@ R: Акции куплены за наличные.
 r: Акции [куплены|были куплены] за наличные [деньги|]
 r: Акции купили за наличные [деньги|]
 E: The shares were bought for cash.
-e: The [shares|stocks] [were|have been] bought [for|with] cash
+e: The [shares|stocks] [were|have been] [bought|purchased] [for|with|in] cash
 D: 1
 W: 1 12
 
 R: Вся пшеница уже поставлена покупателям.
-r: Вся пшеница уже [поставлена|была поставлена] покупателям
+r: Вся пшеница уже [поставлена|была поставлена|доставлена|была доставлена] покупателям
 r: Всю пшеницу уже поставили покупателям
 E: All the wheat has already been delivered to the buyers.
 e: All [of|] the wheat [has already been|was already] [delivered|supplied] to the [buyers|customers]
@@ -258,23 +274,25 @@ D: 2
 W: 20 16
 
 R: Мебель, произведённая на нашей фабрике, продаётся в Европе.
-r: Мебель [произведённая|которую производят] [на нашей фабрике|на нашем заводе] продаётся в Европе
-r: Мебель [произведённую|которую производят] [на нашей фабрике|на нашем заводе] продают в Европе
+r: Мебель [произведённая|сделанная|которую производят|которую делают|которая производится] [на нашей фабрике|на нашем заводе] продаётся в Европе
+r: Мебель [произведённую|сделанную|которую производят|которую делают] [на нашей фабрике|на нашем заводе] продают в Европе
 E: Furniture made at our factory is sold in Europe.
-e: [The|] furniture [made|produced|manufactured] [at|in|by] our [factory|plant] is sold in Europe
-e: [The|] furniture [that|which] [is made|is produced|is manufactured] [at|in|by] our [factory|plant] is sold in Europe
+e: [The|] furniture [made|produced|manufactured] [at|in|by] our [factory|plant] [is sold|sells] in Europe
+e: [The|] furniture [that|which] [is made|is produced|is manufactured] [at|in|by] our [factory|plant] [is sold|sells] in Europe
+e: [The|] furniture [that|which|] we [make|produce|manufacture] [at|in] our [factory|plant] [is sold|sells] in Europe
 D: 2
 W: 19
 
 R: Предприниматель, купивший нашу землю, построил там завод.
 r: Предприниматель [купивший|который купил] нашу землю построил [там завод|на ней завод|там фабрику|на ней фабрику]
 E: The entrepreneur who bought our land built a factory there.
-e: The entrepreneur [who|that] [bought|had bought] our land built a [factory|plant] [there|on it]
+e: [The|An] entrepreneur [who|that] [bought|had bought|purchased|had purchased] our land built a [factory|plant] [there|on it]
 D: 3
 W: 17
 
 R: Мы получили большую прибыль от денег, вложенных в сельское хозяйство.
-r: Мы получили большую прибыль от денег [вложенных|которые вложили|которые мы вложили] в сельское хозяйство
+r: Мы получили большую прибыль от денег [вложенных|которые вложили|которые мы вложили|которые были вложены] в сельское хозяйство
+r: Мы получили большую прибыль от вложенных в сельское хозяйство денег
 E: We made a big profit on the money invested in agriculture.
 e: We [made|got|received|earned] a [big|large] profit [from|on] the money [invested|we invested|that we invested|which we invested|that was invested|which was invested|we had invested|that we had invested] [in|into] [agriculture|farming]
 D: 3
@@ -307,16 +325,18 @@ r: Сколько [людей|человек] в России [работает|
 r: Сколько [людей|человек] [работает|работают] в сельском хозяйстве в России
 r: Сколько [людей|человек] [работает|работают] в России в сельском хозяйстве
 E: How many people in Russia work in agriculture?
-e: How many people in Russia work in [agriculture|farming]
-e: How many people work in [agriculture|farming] in Russia
-e: In Russia how many people work in [agriculture|farming]
+e: How many people in Russia [work|are working] in [agriculture|farming]
+e: How many people [work|are working] in [agriculture|farming] in Russia
+e: In Russia how many people [work|are working] in [agriculture|farming]
 D: 2
 W: 23
 
 R: Что выгоднее: вклад или недвижимость?
 r: Что [выгоднее|более выгодно] вклад или недвижимость
+r: Вклад или недвижимость что [выгоднее|более выгодно]
 E: Which is more profitable, a deposit or real estate?
 e: [Which|What] is more [profitable|advantageous|lucrative|beneficial] [a deposit|a bank deposit] or [real estate|property]
+e: [A deposit|A bank deposit] or [real estate|property] [which|what] is more [profitable|advantageous|lucrative|beneficial]
 e: Is [a deposit|a bank deposit] or [real estate|property] more [profitable|advantageous|lucrative|beneficial]
 D: 2
 W: 4 2 13
@@ -324,7 +344,7 @@ W: 4 2 13
 R: Предприниматель предложил нам выгодные условия, но мы отказались.
 r: Предприниматель предложил нам выгодные условия [но|а] мы [отказались|от них отказались|отказались от них]
 E: The entrepreneur offered us favorable terms, but we refused.
-e: [The|An] entrepreneur offered us [favorable|good|advantageous] [terms|conditions] but we [refused|declined|said no|turned them down|turned him down|turned the offer down|turned down the offer]
+e: [The|An] entrepreneur offered us [favorable|good|advantageous] [terms|conditions] but we [refused|declined|said no|turned them down|turned him down|turned the offer down|turned down the offer|rejected them|rejected the offer]
 D: 2
 W: 17 4
 
@@ -367,6 +387,7 @@ R: В этом году выросло несколько важных пока�
 r: В этом году [выросло|выросли] несколько важных показателей
 r: Несколько важных показателей [выросло|выросли] в этом году
 r: В этом году несколько важных показателей [выросло|выросли]
+r: Несколько важных показателей в этом году [выросло|выросли]
 E: Several important indicators went up this year.
 e: {this year ; [several|a few|a number of] important indicators [rose|went up|grew|increased|have risen|have gone up|have grown|have increased]}
 D: 2
@@ -378,6 +399,7 @@ r: В нашей области было несколько плохих уро�
 E: In the last five years there have been several bad harvests in our region.
 e: {[in|over|during] the [last|past] five years ; there [have been|were] [several|a few|a number of] [bad|poor] harvests in our [region|province|oblast]}
 e: {[in|over|during] the [last|past] five years ; in our [region|province|oblast]} there [have been|were] [several|a few|a number of] [bad|poor] harvests
+e: In our [region|province|oblast] there [have been|were] [several|a few|a number of] [bad|poor] harvests [in|over|during] the [last|past] five years
 e: {our [region|province|oblast] has had [several|a few|a number of] [bad|poor] harvests ; [in|over|during] the [last|past] five years}
 D: 3
 W: 25
@@ -388,8 +410,8 @@ R: Мне дали кредит на три года.
 r: Мне дали [кредит|заём] на [три|3] года
 r: Я [получил|получила|взял|взяла] [кредит|заём] на [три|3] года
 E: I got a loan for three years.
-e: I [got|was given|received] a loan for three years
-e: I [got|was given|received] a three-year loan
+e: I [got|was given|received|have been given|have received] a loan for three years
+e: I [got|was given|received|have been given|have received] a three-year loan
 e: They gave me a [loan for three years|three-year loan]
 D: 1
 W: 11
@@ -404,14 +426,16 @@ W: 22
 R: За год я накопил двадцать одну тысячу рублей.
 r: {за год ; я [накопил|накопила] [двадцать одну тысячу|21 тысячу|21000|21 000] рублей}
 r: Я [накопил|накопила] за год [двадцать одну тысячу|21 тысячу|21000|21 000] рублей
+r: Я за год [накопил|накопила] [двадцать одну тысячу|21 тысячу|21000|21 000] рублей
 E: In a year I saved twenty-one thousand rubles.
-e: {[in|over|within] [a|one] year ; I [saved|have saved] [up|] twenty-one thousand rubles}
+e: {[in|over|within] [a|one] year ; I [saved|have saved] [up|] [twenty-one thousand|21 thousand] rubles}
 D: 2
 W: 10
 
 R: Мои родители копили на дом двадцать два года.
 r: [Мои|] родители копили [деньги|] на дом [двадцать два|22] года
 r: [Мои|] родители [двадцать два|22] года копили [деньги|] на дом
+r: [Двадцать два|22] года [мои|] родители копили [деньги|] на дом
 E: My parents saved for a house for twenty-two years.
 e: My parents [saved|were saving] [up|] [money|] for a house for twenty-two years
 e: For twenty-two years my parents [saved|were saving] [up|] [money|] for a house
@@ -419,9 +443,9 @@ D: 2
 W: 10
 
 R: Двадцать пять предпринимателей, вложивших деньги в наш район, получили прибыль.
-r: [Двадцать пять|25] предпринимателей [вложивших|которые вложили] деньги в наш район [получили|получило] прибыль
+r: [Двадцать пять|25] предпринимателей [вложивших|которые вложили] деньги в наш район получили прибыль
 E: Twenty-five entrepreneurs who invested money in our district made a profit.
-e: Twenty-five entrepreneurs [who|that] [invested|had invested] [money|] [in|into] our [district|area] [made|got|earned|turned] [a profit|profits]
-e: Twenty-five entrepreneurs [who|that] [put|had put] money into our [district|area] [made|got|earned|turned] [a profit|profits]
+e: Twenty-five entrepreneurs [who|that] [invested|had invested] [money|] [in|into] our [district|area] [[made|earned] [a profit|profits]|[got|turned] a profit]
+e: Twenty-five entrepreneurs [who|that] [put|had put] money into our [district|area] [[made|earned] [a profit|profits]|[got|turned] a profit]
 D: 3
 W: 17 3 18

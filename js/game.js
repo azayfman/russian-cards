@@ -104,10 +104,12 @@ const QP = [
   ['answers', n => `Answer ${n} questions`, [20, 30, 40, 60], 'cards'], ['row', n => `Get ${n} right in a row`, [8, 10, 15], 'flame'], ['new', n => `Learn ${n} new cards`, [5, 10, 15], 'plus'], ['minutes', n => `Study for ${n} minutes`, [5, 10, 15], 'clock'],
   ['typed', n => `Type ${n} correct answers`, [8, 12, 20], 'pencil'], ['listen', n => `Get ${n} listening questions right`, [8, 12], 'ear'], ['accuracy', () => 'Finish a session of 10+ at 90% or better', [1], 'target'], ['review', () => 'Clear every review that is due', [1], 'check'],
   ['drill', n => `Finish ${n} trainer round${n > 1 ? 's' : ''}`, [1, 2], 'puzzle'], ['match', () => 'Clear a match board', [1], 'grid'], ['forms', n => `Get ${n} verb forms right`, [8, 12], 'list'], ['mature', n => `Master ${n} card${n > 1 ? 's' : ''}`, [1, 3], 'star'],
+  ['today', () => 'Finish the Today plan', [1], 'play'],
 ];
 // Orders today's deck can meet, with the goals it allows: verb forms need verb cards in the deck, mastering needs a due card whose next interval can reach the mark,
 // new cards and reviews need some waiting. null: not today.
 function feasible(id, opts) {
+  if (id === 'today') return null;      // not drawn: it is always the first order when Today is on (questsOf)
   if (id === 'forms') return S.types?.c || S.types?.f ? opts : null;
   if (id === 'review') { const q = reviewQueue(); return q.rev.length + q.learn.length ? opts : null; }
   if (id === 'new') { const n = reviewQueue().nw.length, o = opts.filter(g => g <= n); return o.length ? o : null; }
@@ -118,7 +120,8 @@ function seedRand(seed) { let x = 0; for (const ch of seed) x = (x * 31 + ch.cha
 function questsOf(k) {
   let q = META.quests[k];
   if (!q) {
-    const r = seedRand(k + 'q'), pool = QP.map(x => [x[0], feasible(x[0], x[2])]).filter(x => x[1]), ids = [];
+    // With Today on, its plan is always one of the three orders, so the orders and the sitting the app recommends point the same way.
+    const r = seedRand(k + 'q'), pool = QP.map(x => [x[0], feasible(x[0], x[2])]).filter(x => x[1]), ids = S.homeToday === false ? [] : [['today', 1]];
     while (ids.length < 3 && pool.length) { const i = Math.floor(r() * pool.length), [id, opts] = pool.splice(i, 1)[0]; ids.push([id, opts[Math.floor(r() * opts.length)]]); }
     q = META.quests[k] = { ids, prog: {}, done: {} };
     for (const old of Object.keys(META.quests)) if (old < dk(dayAdd(dstart(), -14))) delete META.quests[old];

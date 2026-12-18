@@ -1,35 +1,35 @@
 @ Как попасть в музей | записка | How to get to the museum
 Дорогой Том!
 Музей находится в центре, на улице Пушкина. От гостиницы ты можешь ехать на автобусе номер три или на метро.
-Автобус идёт от гостиницы до музея, но едет долго: утром в городе пробки. На метро быстрее, но от станции нужно идти пешком десять минут. Иди прямо, потом направо. Музей — большое белое здание напротив парка.
-Я не могу поехать вместе: я работаю до двух. Давай встретимся у входа в три часа. Билеты я уже купил.
+Автобус идёт от гостиницы до музея, но едет долго: днём в центре пробки. На метро быстрее, но от станции нужно идти пешком десять минут. Иди прямо, потом направо. Музей — большое белое здание напротив парка.
+Я не могу поехать с тобой: я работаю до двух. Давай встретимся у входа в три часа. Билеты я уже купил.
 Олег
 = Dear Tom,
 = The museum is in the center, on Pushkin Street. From the hotel you can go by bus number three or by metro.
-= The bus goes from the hotel to the museum, but it takes a long time: in the morning there are traffic jams in the city. The metro is quicker, but from the station you have to walk for ten minutes. Go straight on, then right. The museum is a big white building opposite the park.
-= I cannot come along: I am working until two. Let us meet at the entrance at three o'clock. I have already bought the tickets.
+= The bus goes from the hotel to the museum, but it takes a long time: there are traffic jams in the center during the day. The metro is quicker, but from the station you have to walk for ten minutes. Go straight, then turn right. The museum is a big white building across from the park.
+= I can't go with you: I'm working until two. Let's meet at the entrance at three o'clock. I have already bought the tickets.
 = Oleg
-* находиться — to be located; гостиница — hotel; пробка — traffic jam; пешком — on foot; прямо — straight on; направо — to the right; напротив — opposite; вход — entrance; встретиться — to meet; билет — ticket
+* находиться — to be located; гостиница — hotel; пробка — traffic jam; пешком — on foot; прямо — straight; направо — to the right; напротив — across from; вход — entrance; встретиться — to meet; билет — ticket
 ? [infer] What is the trade-off between the two ways of getting there?
-+ The bus goes door to door but is slow; the metro is quick but leaves a ten-minute walk. // Both are described in the third paragraph.
++ Bus: door to door but slow; metro: quick, then a walk. // Both are described in the third paragraph.
 ~ Each has an advantage and a drawback. // True, but the note says which.
-- The bus is both quicker and cheaper than the metro, and it stops right outside the museum. // The bus is slow because of traffic jams.
+- The bus is quicker and cheaper, and stops at the museum. // The bus is slow because of traffic jams.
 x The metro stops at the museum door. // There is a ten-minute walk from the station.
 ^ Автобус идёт от гостиницы до музея, но едет долго | На метро быстрее, но от станции нужно идти пешком десять минут
 ? [cause] Why is Oleg not traveling with Tom?
 + He is at work until two. // «Я работаю до двух».
-~ He is busy. // True, but the note says with what and until when.
+~ He is busy at work today. // True, but the note says until when.
 - He does not want to see the museum. // He bought the tickets and will meet Tom there.
 x He has no ticket. // He has already bought the tickets.
-^ Я не могу поехать вместе: я работаю до двух
+^ Я не могу поехать с тобой: я работаю до двух
 ? [detail] How will Tom recognize the museum?
-+ It is a big white building opposite the park. // Last sentence of the third paragraph.
-~ By its appearance and position. // True, but the note describes both.
-- It is a small building in the middle of the park. // It is big and stands opposite the park.
++ Big, white, across from the park. // Last sentence of the third paragraph.
+~ By its look and its place in the city. // True, but the note describes both.
+- It is a small building in the middle of the park. // It is big and stands across from the park.
 x It is next to the hotel. // It is a bus or metro ride away.
 ^ Музей — большое белое здание напротив парка
-? [seq] What is the plan for meeting?
-+ At the museum entrance at three, with tickets already bought. // «У входа в три часа. Билеты я уже купил».
+? [detail] What is the plan for meeting?
++ At the entrance at three; he has the tickets. // «У входа в три часа. Билеты я уже купил».
 ~ At the museum in the afternoon. // True, but the place and time are exact.
 - At the hotel at two. // Two is when Oleg finishes work.
 x At the metro station at three. // The meeting place is the museum entrance.

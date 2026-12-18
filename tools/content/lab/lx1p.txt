@@ -2,19 +2,19 @@
 
 @ Городские новости | радионовости | City news
 В эфире городские новости. С понедельника мост через реку Каменку закрывается на ремонт. Работы продлятся до конца августа. Автобусы номер три и номер семь в это время пойдут по другой дороге, через Южный мост. Поэтому поездка станет длиннее примерно на двадцать минут. Пешеходы смогут, как и раньше, переходить по мосту: для них оставят узкую дорожку. Мэр города сказал, что мост не ремонтировали тридцать лет и ждать больше нельзя.
-= City news on the air. From Monday the bridge over the River Kamenka is closing for repairs. The work will last until the end of August. Buses number three and number seven will take a different road during this time, over the South Bridge. So the journey will become about twenty minutes longer. Pedestrians will be able to cross by the bridge as before: a narrow path will be left for them. The city's mayor said that the bridge had not been repaired for thirty years and that it was impossible to wait any longer.
+= City news on the air. From Monday the bridge over the Kamenka River is closing for repairs. The work will last until the end of August. Buses number three and number seven will take a different road during this time, over the South Bridge. So the trip will take about twenty minutes longer. Pedestrians will be able to cross the bridge as before: a narrow path will be left for them. The city's mayor said that the bridge had not been repaired for thirty years and that it was impossible to wait any longer.
 * эфир — air (broadcast); мост — bridge; продлиться — to last; пешеход — pedestrian; узкий — narrow; дорожка — path; мэр — mayor; ремонтировать — to repair
 ? [detail] Who will still be able to use the bridge during the repairs?
-+ People on foot, along a narrow path. // «Пешеходы смогут, как и раньше, переходить по мосту».
++ People on foot. // «Пешеходы смогут, как и раньше, переходить по мосту».
 ~ Some of the people who use it now. // True, but the report says who.
 - Buses three and seven, only more slowly. // The buses go another way, over the South Bridge.
 x Nobody: it is closed to everyone. // A path is left for pedestrians.
 ^ Пешеходы смогут, как и раньше, переходить по мосту
 ? [cause] Why will the bus journey be longer?
 + The buses have to go around by the South Bridge. // «Пойдут по другой дороге, через Южный мост. Поэтому поездка станет длиннее».
-~ Because of the repairs. // True, but the direct cause is the detour.
+~ The bridge over the Kamenka will be closed for repairs. // True, but the direct cause is the detour.
 - The buses will cross the bridge slowly because of the works. // They will not cross it at all.
-x The buses will stop running until the end of August. // They keep running, by another road.
+x The buses will stop running for the summer. // They keep running, by another road.
 ^ пойдут по другой дороге, через Южный мост | Поэтому поездка станет длиннее
 ? [infer] Why does the mayor mention thirty years?
 + To show that the repair can no longer be put off. // «Не ремонтировали тридцать лет и ждать больше нельзя».
@@ -22,29 +22,41 @@ x The buses will stop running until the end of August. // They keep running, by 
 - To say that the repair will take a long time. // The work lasts only until the end of August.
 x To show that the bridge can wait a little longer. // He says the opposite: «ждать больше нельзя».
 ^ мост не ремонтировали тридцать лет и ждать больше нельзя
+? [main] What is the news item mainly about?
++ A bridge closing for repairs, and how traffic will manage. // The closure, its length, the bus detour and the path for pedestrians.
+~ Buses three and seven taking a longer road until the end of August. // True, but that is one part; the item is about the closure as a whole.
+- A new bridge being built over the Kamenka. // The old bridge is being repaired, not replaced.
+x A bridge closed for good after thirty years. // It closes until the end of August.
+^ С понедельника мост через реку Каменку закрывается на ремонт
 
 @ Сообщение от хозяина квартиры | голосовое сообщение | A message from the landlord
-Здравствуйте, Андрей, это Виктор Петрович, хозяин квартиры. Звоню по двум вопросам. Во-первых, в среду придёт электрик проверить счётчик. Он будет между десятью и двенадцатью, так что, пожалуйста, будьте дома или оставьте ключ соседке из шестой квартиры. Во-вторых, вы спрашивали про стиральную машину. Чинить старую уже нет смысла, поэтому в субботу привезут новую. За неё платить не нужно, но старую помогите, пожалуйста, вынести во двор. Спасибо, до свидания.
+Здравствуйте, Андрей, это Виктор Петрович, хозяин квартиры. Звоню по двум вопросам. Во-первых, в сре'ду придёт электрик проверить счётчик. Он будет между десятью и двенадцатью, так что, пожалуйста, будьте дома или оставьте ключ соседке из шестой квартиры. Во-вторых, вы спрашивали про стиральную машину. Чинить старую уже нет смысла, поэтому в субботу привезут новую. За неё платить не нужно, но старую помогите, пожалуйста, вынести во двор. Спасибо, до свидания.
 = Hello, Andrei, this is Viktor Petrovich, the owner of the apartment. I am calling about two things. First, on Wednesday an electrician will come to check the meter. He will be there between ten and twelve, so please be at home or leave the key with the neighbor in apartment six. Second, you asked about the washing machine. There is no point in repairing the old one any more, so a new one will be delivered on Saturday. You do not need to pay for it, but please help carry the old one out into the yard. Thank you, goodbye.
-* хозяин — owner, landlord; электрик — electrician; счётчик — meter; смысл — sense, point; чинить — to repair; вынести — to carry out; двор — yard; стиральная машина — washing machine
+* хозяин — owner, landlord; электрик — electrician; счётчик — meter; смысл — sense, point; чинить — to repair; вынести — to carry out; двор — yard; стиральная машина — washing machine; до свидания — goodbye
 ? [detail] What should Andrei do about Wednesday?
-+ Be at home between ten and twelve, or leave the key with the neighbor in apartment six. // Both ways are offered.
-~ Make sure the electrician can get in. // True, but the landlord says exactly how.
-- Leave the key under the mat for the electrician, who will come between ten and twelve and let himself in. // The key goes to the neighbor, for the electrician.
++ Be in from ten to twelve, or leave the key with the neighbor. // Both ways are offered.
+~ Make sure the electrician can get in to check the meter. // True, but the landlord says exactly how.
+- Leave the key under the mat for the electrician. // The key goes to the neighbor in apartment six.
 x Take the meter to the electrician. // The electrician comes to the apartment.
 ^ будьте дома или оставьте ключ соседке из шестой квартиры
 ? [cause] Why is a new washing machine coming?
 + The old one is no longer worth repairing. // «Чинить старую уже нет смысла, поэтому в субботу привезут новую».
-~ There is a problem with the old one. // True, but the landlord gives his reason for replacing rather than repairing it.
+~ Andrei had asked him about the washing machine. // True, but that is how it came up; the reason is that the old one is not worth fixing.
 - Andrei asked the landlord to buy a new one. // He only asked about the machine; the decision is the landlord's.
 x The electrician advised it. // The electrician has not come yet, and he is coming about the meter.
 ^ Чинить старую уже нет смысла, поэтому в субботу привезут новую
 ? [infer] What does the new machine mean for Andrei?
-+ He pays nothing but is asked to help carry the old one out. // «Платить не нужно, но старую помогите… вынести».
++ He pays nothing but must help move the old one. // «Платить не нужно, но старую помогите… вынести».
 ~ He does not have to pay for it. // True, but he is also asked for help.
 - He pays half the price and the landlord the rest. // No sharing of the cost is mentioned.
-x He pays the full price in cash when it is delivered on Saturday. // He does not have to pay.
+x He pays in cash when it comes on Saturday. // He does not have to pay.
 ^ За неё платить не нужно, но старую помогите, пожалуйста, вынести во двор
+? [main] What is the message mainly about?
++ The electrician's visit and the new washing machine. // «Звоню по двум вопросам»: the meter, then the machine.
+~ An electrician coming on Wednesday to check the meter. // True, but that is only the first of the two matters.
+- A rent increase to pay for the new washing machine. // The machine costs Andrei nothing, and the rent is not mentioned.
+x Complaints about how Andrei looks after the apartment. // The landlord complains about nothing.
+^ Звоню по двум вопросам
 
 @ Звонок в фитнес-клуб | разговор по телефону | A call to a fitness club
 — Фитнес-клуб «Энергия», слушаю вас.
@@ -61,21 +73,21 @@ x He pays the full price in cash when it is delivered on Saturday. // He does no
 = "In the yearly one, yes. In the monthly one, no: the pool has to be paid for separately."
 = "I see. And may I come and have a look first?"
 = "Of course. The first session with us is free; just bring your passport."
-* абонемент — membership; годовой — yearly; четверть — quarter; бассейн — swimming pool; входить — to be included; отдельно — separately; занятие — session, class; месячный — monthly
+* абонемент — membership; годовой — yearly; четверть — quarter; бассейн — swimming pool; входить — to be included; отдельно — separately; месячный — monthly; стоить — to cost; первое занятие — the first session
 ? [num] How much does a yearly membership cost this week?
 + Eighteen thousand rubles. // A quarter off twenty-four thousand.
-~ Less than twenty-four thousand. // True, but the price can be worked out.
+~ More than three thousand rubles. // True, but the price can be worked out: a quarter off twenty-four thousand.
 - Twenty-four thousand rubles. // That is the usual price; until the end of the week it is a quarter cheaper.
 x Three thousand rubles. // That is the price for one month.
 ^ на год — двадцать четыре тысячи | годовой абонемент стоит на четверть дешевле
 ? [detail] What does the caller learn about the pool?
-+ It is included in the yearly membership but costs extra with the monthly one. // «В годовой — да. В месячный — нет».
++ Included in the yearly membership, extra with the monthly. // «В годовой — да. В месячный — нет».
 ~ It is not always included in the price. // True, but the rule is stated exactly.
-- It is included in every membership this week, monthly or yearly, as part of the special offer. // This week's offer is only about the price of the yearly membership.
+- It is included in every membership this week. // This week's offer is only about the price of the yearly membership.
 x The club has no pool. // It has one; the question is who pays extra.
 ^ за бассейн нужно платить отдельно | В годовой — да
-? [infer] What does the caller need in order to try the club?
-+ Only her passport: the first session costs nothing. // «Первое занятие у нас бесплатное, только возьмите с собой паспорт».
+? [detail] What does the caller need in order to try the club?
++ Her passport. // «Первое занятие у нас бесплатное, только возьмите с собой паспорт».
 ~ A document of some kind. // True, but which one is said.
 - Her passport and three thousand rubles for the first month. // Money is for a membership, not for the first visit.
 x Nothing at all. // The passport is required.
@@ -83,16 +95,16 @@ x Nothing at all. // The passport is required.
 
 @ В музее | экскурсия | In the museum
 Добрый день, меня зовут Марина, я ваш экскурсовод. Наша экскурсия продлится около часа. Сначала несколько правил. Фотографировать в музее можно, но без вспышки: яркий свет вреден для старых картин. Руками ничего трогать нельзя. Этот дом построил в девятнадцатом веке купец Морозов. Он жил здесь с семьёй, а в конце жизни подарил дом и всю свою коллекцию городу. Поэтому вход в музей по воскресеньям до сих пор бесплатный: так хотел сам Морозов.
-= Good afternoon, my name is Marina and I am your guide. Our tour will last about an hour. First, a few rules. You may take photographs in the museum, but without flash: bright light is harmful to old paintings. Nothing may be touched with your hands. This house was built in the nineteenth century by the merchant Morozov. He lived here with his family, and at the end of his life he gave the house and his whole collection to the city. That is why admission to the museum on Sundays is still free: Morozov himself wanted it so.
+= Good afternoon, my name is Marina and I am your guide. Our tour will last about an hour. First, a few rules. You may take photographs in the museum, but without flash: bright light is harmful to old paintings. You may not touch anything. This house was built in the nineteenth century by the merchant Morozov. He lived here with his family, and at the end of his life he gave the house and his whole collection to the city. That is why admission to the museum on Sundays is still free: that was Morozov's own wish.
 * экскурсовод — guide; вспышка — flash; яркий — bright; вредный — harmful; трогать — to touch; купец — merchant; век — century; коллекция — collection; вход — admission, entrance; подарить — to give as a gift
 ? [detail] What is the rule about photographs?
 + They are allowed, but only without flash. // «Можно, но без вспышки».
-~ They are allowed. // True, but there is a condition.
+~ They are allowed during the tour. // True, but there is a condition.
 - They are forbidden, because light harms the paintings. // Only the flash is forbidden.
-x They are allowed only on Sundays. // Sunday is about free admission.
+x They are allowed only on Sundays, when entry is free. // Sunday is about free admission.
 ^ Фотографировать в музее можно, но без вспышки
 ? [cause] Why is the museum free on Sundays?
-+ Morozov, who gave the house to the city, wished it. // «Так хотел сам Морозов».
++ It was Morozov's own wish. // «Так хотел сам Морозов».
 ~ It is an old custom of the museum. // True, «до сих пор», but the guide says whose wish it was.
 - The city decided to thank Morozov for his gift in this way. // The wish was Morozov's own, not a decision of the city.
 x Admission is free every day. // Only on Sundays.
@@ -100,24 +112,30 @@ x Admission is free every day. // Only on Sundays.
 ? [seq] What did Morozov do at the end of his life?
 + He gave the house and his whole collection to the city. // «Подарил дом и всю свою коллекцию городу».
 ~ He gave his house away. // True, but the collection went with it.
-- He sold the house to the city and moved away to live with his family. // «Подарил» is a gift, not a sale, and no move is mentioned.
+- He sold the house to the city. // «Подарил» is a gift, not a sale.
 x He built the house for his family. // That was earlier, in the nineteenth century, when he came to live there.
 ^ в конце жизни подарил дом и всю свою коллекцию городу
+? [main] What is the guide's talk mainly about?
++ The museum's rules and the story of its house. // «Сначала несколько правил», then the merchant who built the house.
+~ The merchant who built the house and gave it to the city. // True, but that is the second half; she begins with the rules for the tour.
+- The paintings that bright light has damaged. // Light is mentioned as a danger; no damage is reported.
+x The price of tickets on weekdays. // Only free Sunday admission is mentioned.
+^ Сначала несколько правил | Этот дом построил в девятнадцатом веке купец Морозов
 
 @ Короткое интервью | интервью | A short interview
-— Сегодня у нас в гостях Дарья Орлова, которая вчера выиграла городской марафон. Дарья, вы давно бегаете?
+— Сегодня у нас в гостях Дарья Орло'ва, которая вчера выиграла городской марафон. Дарья, вы давно бегаете?
 — Всего три года. Раньше я вообще не любила спорт. Начала бегать, потому что врач посоветовал больше двигаться.
 — Что было самым трудным вчера?
 — Не дистанция, а жара. После тридцатого километра я хотела остановиться, но увидела у дороги своих детей с плакатом и побежала дальше.
 — Что вы будете делать теперь?
 — Сначала отдохну неделю. А осенью поеду на марафон в Казань.
 = "Our guest today is Darya Orlova, who won the city marathon yesterday. Darya, have you been running long?"
-= "Only three years. Before that I did not like sport at all. I started running because a doctor advised me to move more."
+= "Only three years. Before that I did not like sports at all. I started running because a doctor advised me to move more."
 = "What was the hardest thing yesterday?"
 = "Not the distance but the heat. After the thirtieth kilometer I wanted to stop, but I saw my children by the road with a banner and ran on."
 = "What will you do now?"
-= "First I will rest for a week. And in the autumn I will go to the marathon in Kazan."
-* выиграть — to win; марафон — marathon; посоветовать — to advise; двигаться — to move; дистанция — distance; жара — heat; плакат — poster, banner; остановиться — to stop
+= "First I will rest for a week. And in the fall I will go to the marathon in Kazan."
+* выиграть — to win; марафон — marathon; посоветовать — to advise; двигаться — to move; дистанция — distance; жара — heat; плакат — poster, banner; остановиться — to stop; начать — to begin
 ? [cause] Why did Darya take up running?
 + A doctor advised her to move more. // «Потому что врач посоветовал больше двигаться».
 ~ For the sake of her health. // True, but the push came from a doctor.
@@ -126,37 +144,37 @@ x She had always loved sport. // She says the opposite: «раньше я воо
 ^ потому что врач посоветовал больше двигаться
 ? [detail] What was hardest for her in the race?
 + The heat, not the distance. // «Не дистанция, а жара».
-~ The weather. // True, but she names it.
+~ The weather on the day of the race. // True, but she names it.
 - The last twelve kilometers of the distance. // She wanted to stop after kilometer thirty, but says the distance was not the hard part.
 x Running with none of her family there. // Her children were standing by the road.
 ^ Не дистанция, а жара
 ? [infer] What kept her going after the thirtieth kilometer?
 + Seeing her children by the road with a banner. // «Увидела у дороги своих детей с плакатом и побежала дальше».
 ~ The support of people by the road. // True, but they were her own children.
-- The thought of the next marathon, in Kazan in the autumn. // Kazan is her plan for the autumn, not what helped during the race.
+- The thought of the next marathon, in Kazan in the fall. // Kazan is her plan for the fall, not what helped during the race.
 x She stopped for a rest and then ran on. // She only wanted to stop; she did not.
 ^ увидела у дороги своих детей с плакатом и побежала дальше
 
 @ Объявление в электричке | объявление | An announcement on a suburban train
-Уважаемые пассажиры! Наш поезд следует до станции Зелёная без остановок на станциях Луговая и Сосновка. Пассажиров, которым нужны эти станции, просим выйти на следующей остановке. Там можно пересесть на электричку, которая идёт через десять минут с той же платформы. Ваши билеты действительны, покупать новые не нужно. Напоминаем, что курить в вагонах и та'мбурах запрещено. Счастливого пути!
-= Dear passengers! Our train is running to Zelyonaya station without stopping at Lugovaya and Sosnovka stations. Passengers who need those stations are asked to get off at the next stop. There you can change to the suburban train that leaves in ten minutes from the same platform. Your tickets are valid; there is no need to buy new ones. We remind you that smoking in the cars and vestibules is forbidden. Have a good journey!
+Уважаемые пассажиры! Наш поезд следует до станции Зелёная без остановок на станциях Лугова'я и Сосно'вка. Пассажиров, которым нужны эти станции, просим выйти на следующей остановке. Там можно пересесть на электричку, которая идёт через десять минут с той же платформы. Ваши билеты действительны, покупать новые не нужно. Напоминаем, что курить в вагонах и та'мбурах запрещено. Счастливого пути!
+= Dear passengers! Our train is running to Zelyonaya station without stopping at Lugovaya and Sosnovka stations. Passengers who need those stations are asked to get off at the next stop. There you can change to the suburban train that leaves in ten minutes from the same platform. Your tickets are valid; there is no need to buy new ones. We remind you that smoking in the cars and vestibules is forbidden. Have a good trip!
 * следовать — to proceed, run; остановка — stop; пересесть — to change (trains); платформа — platform; действительный — valid; тамбур — vestibule (of a train car); запрещено — forbidden; курить — to smoke; электричка — suburban train
 ? [detail] What should a passenger traveling to Sosnovka do?
-+ Get off at the next stop and take the train that leaves ten minutes later from the same platform. // Exactly what the announcement asks.
-~ Change trains. // True, but where and to which train is said.
++ Get off next stop and take the following train. // Exactly what the announcement asks: the train that leaves ten minutes later from the same platform.
+~ Change to another train on the way. // True, but where and to which train is said.
 - Stay on the train and get off at Zelyonaya. // This train passes Sosnovka without stopping, so that would carry the passenger past it.
 x Buy a new ticket at the next stop. // The tickets stay valid.
 ^ просим выйти на следующей остановке | пересесть на электричку, которая идёт через десять минут с той же платформы
-? [infer] What is unusual about this train?
+? [detail] What is unusual about this train?
 + It skips two stations on the way to Zelyonaya. // «Без остановок на станциях Луговая и Сосновка».
-~ It does not stop everywhere. // True, but which stops are skipped is the news.
-- It ends its run at the next stop, where everybody has to get off. // It goes on to Zelyonaya; only some passengers get off at the next stop.
+~ It does not stop at every station on its way. // True, but which stops are skipped is the news.
+- It ends its run at the next stop, where all must get off. // It goes on to Zelyonaya; only some passengers get off at the next stop.
 x It is leaving ten minutes late. // Ten minutes is when the other train follows.
 ^ следует до станции Зелёная без остановок на станциях Луговая и Сосновка
 ? [purpose] Why are passengers told that their tickets are valid?
-+ So that those who change trains know they need not pay again. // «Покупать новые не нужно».
++ So those who change trains won't pay again. // «Покупать новые не нужно».
 ~ To reassure the passengers. // True, but about one concrete thing.
-- Because inspectors will be checking tickets on the platform at the next stop. // No check is mentioned.
+- Inspectors will check tickets at the next stop. // No check is mentioned.
 x Because the tickets must be exchanged at Zelyonaya. // Nothing is exchanged: the same tickets remain good.
 ^ Ваши билеты действительны, покупать новые не нужно
 
@@ -165,19 +183,19 @@ x Because the tickets must be exchanged at Zelyonaya. // Nothing is exchanged: t
 = I want to tell you how I missed my plane last year. I got to the airport two hours early, calmly drank a coffee and sat down to read by gate number twelve. I read and read and suddenly noticed that there was nobody around. It turned out that the gate had been changed to twenty-two, and I had not heard the announcement because I was wearing headphones. I ran across the whole airport, but the doors had already been closed. The next flight was not until the morning. Since then I do not put headphones on at the airport.
 * опоздать — to be late, miss; заметить — to notice; оказаться — to turn out; поменять — to change; наушники — headphones; надевать — to put on; рейс — flight; выход — gate, exit
 ? [cause] Why did the speaker miss the plane?
-+ The gate was changed and he did not hear the announcement through his headphones. // «Выход поменяли… а объявление я не услышал, потому что был в наушниках».
-~ He did not notice that the gate had changed. // True, but why he did not notice is the point of the story.
++ He was wearing headphones and missed the gate change. // «Выход поменяли… а объявление я не услышал, потому что был в наушниках».
+~ He was sitting at gate twelve when the plane left from twenty-two. // True, but why he did not know is the point of the story.
 - He was reading and lost track of the time. // He was reading, but time was not the problem: he was at the wrong gate.
 x He arrived at the airport too late. // He came two hours early.
 ^ объявление я не услышал, потому что был в наушниках
 ? [seq] What happened after he noticed that nobody was around?
-+ He learned of the new gate and ran there, but the doors were already closed. // The gate had become twenty-two; «двери уже закрыли».
++ He ran to the new gate, but the doors had closed. // The gate had become twenty-two; «двери уже закрыли».
 ~ He ran to another gate. // True, but the story also says how the run ended.
-- He ran back to gate twelve, where they let him on at the very last moment. // Twelve is the gate he was sitting at, and he did not get on.
+- He ran back to gate twelve and just made it. // Twelve is the gate he was sitting at, and he did not get on.
 x He went to drink a coffee. // The coffee came first, before the reading.
 ^ Я побежал через весь аэропорт, но двери уже закрыли
 ? [infer] What did he learn from this?
-+ Not to shut out announcements when he is at an airport. // «С тех пор в аэропорту я наушники не надеваю».
++ No headphones at airports. // «С тех пор в аэропорту я наушники не надеваю».
 ~ To be more careful at airports. // True, but he names the one habit he changed.
 - To come to the airport much earlier. // He was early enough; time was not the problem.
 x To stop flying and travel by train. // He still talks about what he does at the airport.
@@ -185,7 +203,7 @@ x To stop flying and travel by train. // He still talks about what he does at th
 
 @ Звонок в гостиницу | разговор по телефону | A call to a hotel
 — Гостиница «Север», добрый день.
-— Здравствуйте. Моя фамилия Соколов, у меня заказан номер на три ночи, с пятого по восьмое мая. Я хотел бы приехать на день раньше.
+— Здравствуйте. Моя фамилия Соколо'в, у меня заказан номер на три ночи, с пятого по восьмое мая. Я хотел бы приехать на день раньше.
 — Одну минуту. Четвёртого мая свободен только номер без балкона. Он немного дешевле вашего.
 — А можно на первую ночь поселиться в нём, а потом переехать в мой?
 — Можно, но тогда утром пятого нужно освободить номер до двенадцати, а ваш будет готов только к двум.
@@ -196,11 +214,11 @@ x To stop flying and travel by train. // He still talks about what he does at th
 = "And could I stay in it for the first night and then move into mine?"
 = "You could, but then on the morning of the fifth the room has to be vacated by twelve, and yours will be ready only by two."
 = "No problem, I will leave my things with you and go for a walk around the city."
-* заказать — to book; балкон — balcony; освободить — to vacate; готовый — ready; номер — hotel room; свободный — free, vacant; поселиться — to move in, to check in (to a room)
+* заказать — to book; балкон — balcony; освободить — to vacate; готовый — ready; номер — hotel room; свободный — free, vacant; поселиться — to move in, to check in (to a room); мой — my (here: my room); ничего страшного — no problem
 ? [detail] What does Mr. Sokolov want to change?
-+ He wants to arrive a day earlier, on the fourth of May. // «Я хотел бы приехать на день раньше».
++ To arrive a day earlier. // «Я хотел бы приехать на день раньше».
 ~ The dates of his stay. // True, but only the start moves, and by one day.
-- He wants a cheaper room without a balcony for the whole of his stay. // That room is only what is free on the fourth; he keeps his own for the rest.
+- He wants a cheaper room without a balcony for his whole stay. // That room is only what is free on the fourth; he keeps his own for the rest.
 x He wants to cancel his booking. // He is adding a night, not canceling.
 ^ Я хотел бы приехать на день раньше
 ? [infer] What will he do between twelve and two on the fifth?
@@ -210,8 +228,8 @@ x He wants to cancel his booking. // He is adding a night, not canceling.
 x Move into his own room straight away. // It will be ready only by two.
 ^ я оставлю вещи у вас и пойду гулять по городу | нужно освободить номер до двенадцати, а ваш будет готов только к двум
 ? [num] How many nights will he spend at the hotel in all?
-+ Four: one in the room without a balcony and three in his own. // From the fourth to the eighth.
-~ One more than he first booked. // True, but the number can be worked out.
++ Four. // From the fourth to the eighth: one night in the room without a balcony, three in his own.
+~ More than two nights. // True, but the number can be worked out: three booked, plus one.
 - Three, from the fifth to the eighth. // That is the first booking, before the extra night.
 x Eight nights. // The eighth is the date he leaves.
 ^ у меня заказан номер на три ночи, с пятого по восьмое мая | Я хотел бы приехать на день раньше

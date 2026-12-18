@@ -1,6 +1,6 @@
 @ Сводка на утро вторника | оперативная сводка | The situation report for Tuesday morning
 Накануне вечером на Приозёрный район обрушился ураган. Скорость ветра превышала тридцать метров в секунду.
-По предварительным данным на 8:00, пострадали одиннадцать человек, двое из них находятся в больнице. Погибших нет. Один человек, рыбак, вышедший на озеро в понедельник днём, числится пропавшим без вести; его ищут с вертолёта.
+По предварительным данным на 8:00, пострадали одиннадцать человек, двое из них находятся в больнице. Погибших нет. Один человек, рыбак, вы'шедший на озеро в понедельник днём, числится пропавшим без ве'сти; его ищут с вертолёта.
 Повреждено около ста сорока жилых домов, с двух школ сорвало крыши. Без электроснабжения остаются четыре населённых пункта. Восстановить его обещают в течение суток, если позволит погода: синоптики ожидают новый ливень во второй половине дня.
 Движение по трассе на областной центр закрыто из-за упавших деревьев. В районе введён режим чрезвычайной ситуации. Круглые сутки работают горячая линия и два пункта временного размещения.
 Размер ущерба пока не определён.
@@ -9,7 +9,7 @@
 = About a hundred and forty residential houses have been damaged, and the roofs were torn off two schools. Four settlements remain without power. It is promised that the supply will be restored within twenty-four hours, weather permitting: forecasters expect a new downpour in the second half of the day.
 = Traffic on the highway to the regional center is closed because of fallen trees. A state of emergency has been introduced in the district. A hotline and two temporary accommodation centers are operating around the clock.
 = The extent of the damage has not yet been determined.
-* сводка — situation report; накануне — the day before; обрушиться — to strike; превышать — to exceed; предварительный — preliminary; пострадать — to be hurt; рыбак — fisherman; вышедший — who went out; числиться — to be listed; пропавший без вести — missing; вертолёт — helicopter; повреждён — damaged; сорвать — to tear off; электроснабжение — power supply; населённый пункт — settlement; в течение суток — within twenty-four hours; позволить — to permit; ливень — downpour; трасса — highway; режим чрезвычайной ситуации — state of emergency; горячая линия — hotline; пункт временного размещения — temporary accommodation center; ущерб — damage; определён — determined
+* сводка — situation report; накануне — the day before; обрушиться — to strike; превышать — to exceed; предварительный — preliminary; пострадать — to be hurt; рыбак — fisherman; вышедший — who went out; числиться — to be listed; пропавшим без вести — (listed as) missing; вертолёт — helicopter; повреждено — damaged; сорвать — to tear off; электроснабжение — power supply; населённый пункт — settlement; в течение суток — within twenty-four hours; позволить — to permit; ливень — downpour; трасса — highway; режим чрезвычайной ситуации — state of emergency; горячая линия — hotline; пункт временного размещения — temporary accommodation center; ущерб — damage; определён — determined; упавших — fallen; пока — so far; введён — declared
 ? [infer] How firm is the promise to restore power within a day?
 + It depends on the weather. // «Если позволит погода», and a new downpour is forecast.
 ~ Power is to be back within twenty-four hours. // True, but it leaves out the condition that makes the promise shaky.
@@ -42,17 +42,17 @@ x The highway was washed away by the downpour. // The downpour is only expected 
 ^ Движение по трассе на областной центр закрыто из-за упавших деревьев
 
 @ Улица после огня | очерк | The street after the fire
-В августе лесной пожар за один час уничтожил в посёлке Борки сорок домов. Людей успели вывезти, но вернуться им было некуда.
+В августе лесной пожар за один час уничтожил в посёлке Бо'рки сорок домов. Людей успели вывезти, но вернуться им было некуда.
 Государство выплатило деньги на строительство. Их хватило бы на небольшой дом, если бы цены на материалы не выросли в то же лето почти вдвое. К октябрю стало ясно, что до зимы под крышей окажутся немногие.
 Тогда на собрании улицы встал плотник Фёдор Ильич. Его собственный дом сгорел одним из первых. «Сорок домов мы до снега не построим, — сказал он. — А десять — построим, если строить вместе. Сначала тем, у кого малые дети и старики. Остальные перезимуют у них».
-Так и сделали. К декабрю стояло одиннадцать домов, и в каждом жило по три-четыре семьи. Дом Фёдора Ильича в списке был тридцать восьмым. Его достроили через год, в сентябре.
+Так и сделали. К декабрю стояло одиннадцать домов, и в каждом жило по три-четыре семьи. Дом Фёдора Ильича' в списке был тридцать восьмым. Его достроили через год, в сентябре.
 «Тесно было, — вспоминает соседка. — Зато за ту зиму мы узнали друг друга лучше, чем за двадцать лет».
 = In August a forest fire destroyed forty houses in the settlement of Borki within one hour. The people were got out in time, but they had nowhere to return to.
 = The state paid out money for rebuilding. It would have been enough for a small house, had the prices of materials not almost doubled that same summer. By October it had become clear that few would be under a roof before winter.
 = Then at a meeting of the street the carpenter Fyodor Ilyich stood up. His own house had been one of the first to burn. "We will not build forty houses before the snow," he said. "But we will build ten, if we build together. First for those who have small children and old people. The rest will winter with them."
 = And so they did. By December eleven houses were standing, and three or four families lived in each. Fyodor Ilyich's house was thirty-eighth on the list. It was finished a year later, in September.
 = "It was cramped," a neighbor recalls. "But in that winter we got to know each other better than in twenty years."
-* уничтожить — to destroy; вывезти — to get out, evacuate; некуда — nowhere (to go); выплатить — to pay out; строительство — building; хватить — to be enough; материал — material; вдвое — twofold; собрание — meeting; плотник — carpenter; собственный — own; сгореть — to burn down; перезимовать — to spend the winter; список — list; достроить — to finish building; тесно — cramped; вспоминать — to recall
+* уничтожить — to destroy; вывезти — to get out, evacuate; некуда — nowhere (to go); выплатить — to pay out; строительство — building; хватить — to be enough; материал — material; вдвое — twofold; собрание — meeting; плотник — carpenter; собственный — own; сгореть — to burn down; перезимовать — to spend the winter; список — list; достроить — to finish building; тесно — cramped; вспоминать — to recall; тем — to those
 ? [main] What is the sketch about?
 + How neighbors built houses together and shared them. // The carpenter's plan and its result.
 ~ How a fire destroyed forty houses in one hour. // True, but that is only how the sketch begins.

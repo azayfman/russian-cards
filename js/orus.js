@@ -7,7 +7,7 @@
 // on "the deck" without naming lessons ask SRC.or (data.js) for it: the deck, the daily queue, wrong choices, statistics.
 // Nothing here is loaded in Course mode. The index (2.6 KB) says how many words any choice holds; the words themselves come
 // in twelve files by frequency, read only when a choice needs them. Data: OpenRussian.org, CC BY-SA 4.0.
-import { $, esc, ic, ruH, norm, clamp, rnd, shuffle, dkey, dstart, fmtN, fmtSec, debounce, headword } from './util.js';
+import { $, esc, ic, ruH, norm, plain, clamp, rnd, shuffle, dkey, dstart, fmtN, fmtSec, debounce, headword } from './util.js';
 import { ST, S, META, save, flush, logDay } from './store.js';
 import { CARDS, OR_N, SRC } from './data.js';
 import { stat, matchStatus, STATUS, hardness, recallNow, reviewQueue, customQueue, patchCard, markKnown, resetCards } from './srs.js';
@@ -41,15 +41,26 @@ export function gloss(tr) {
 }
 const POS = { noun: 'n', verb: 'v', adj: 'a', part: 'a', adv: 'd', num: '#', phrase: 'p' };      // the other kinds are plain words to the study modes
 const KIND = { noun: 'Noun', verb: 'Verb', adj: 'Adjective', part: 'Participle', adv: 'Adverb', pron: 'Pronoun', prep: 'Preposition', num: 'Numeral', phrase: 'Phrase', other: 'Conjunction, particle or other word' };
+// The index is checked whole, since every screen of the mode adds up its counts: one that is not what build_or.py writes
+// keeps the Dictionary closed (Course mode stays on) instead of breaking the Study screen.
+const isRow = (x, n) => Array.isArray(x) && x.length >= n, isCount = x => Number.isFinite(x) && x >= 0;
+function goodIndex(j) {
+  if (!j || ![j.chunks, j.grid, j.bands, j.cats, j.levels].every(Array.isArray) || !j.chunks.length || !j.bands.length || !j.cats.length || !j.levels.length) return false;
+  if (!j.chunks.every(c => isRow(c, 4) && typeof c[0] === 'string' && /^[\w-]+\.json$/.test(c[0]) && isCount(c[1]) && isCount(c[2]))) return false;
+  if (!j.bands.every(b => isRow(b, 4) && typeof b[0] === 'string' && isCount(b[2]) && isCount(b[3])) || !j.cats.every(c => isRow(c, 2) && typeof c[0] === 'string') || !j.levels.every(l => isRow(l, 1) && typeof l[0] === 'string')) return false;
+  if (j.grid.length !== j.cats.length || !j.grid.every(g => Array.isArray(g) && g.length === j.bands.length && g.every(r => Array.isArray(r) && r.length === j.levels.length && r.every(isCount)))) return false;
+  if (!isCount(j.total)) j.total = j.chunks.reduce((n, c) => n + (isCount(c[3]) ? c[3] : 0), 0);
+  return true;
+}
 function loadIndex() {
-  return ixP ??= getJSON('data/or/index.json').then(j => { if (!j || !Array.isArray(j.chunks) || !Array.isArray(j.grid) || !Array.isArray(j.bands) || !Array.isArray(j.cats) || !Array.isArray(j.levels)) throw new Error('bad dictionary index'); IX = j; return j; }).catch(e => { ixP = null; throw e; });
+  return ixP ??= getJSON('data/or/index.json').then(j => { if (!goodIndex(j)) throw new Error('bad dictionary index'); IX = j; return j; }).catch(e => { ixP = null; throw e; });
 }
 // One file of words becomes cards. A row is [id, rank, ru, en, cat, level, x, partner] (see tools/build_or.py).
 function register(i, rows) {
   if (!Array.isArray(rows)) throw new Error('bad dictionary file');
   const a = [], pos = IX.cats.map(c => POS[c[0]] || 'o'), noun = IX.cats.findIndex(c => c[0] === 'noun'), bands = IX.bands; let b = 0;
   for (const r of rows) {
-    if (!Array.isArray(r) || typeof r[2] !== 'string' || typeof r[3] !== 'string' || !Number.isFinite(r[1])) continue;
+    if (!Array.isArray(r) || !Number.isInteger(r[0]) || typeof r[2] !== 'string' || !r[2].trim() || typeof r[3] !== 'string' || !r[3].trim() || !Number.isFinite(r[1])) continue;      // a card needs both sides
     if (r[7] != null && typeof r[7] !== 'string') r[7] = '';
     while (b < bands.length - 1 && r[1] > bands[b][3]) b++;
     const c = { id: 'o:' + r[0], t: 'v', n: OR_N, h: OR_N, k: 0, ru: r[2], en: gloss(r[3]), pos: pos[r[4]] || 'o', key: norm(r[2]), alt: r[3], o: r, b, ch: i };
@@ -110,11 +121,12 @@ function paint(early) {
   if (c && !c.hidden) { if (!early) orRows(); } else if ((h && !h.hidden) || (p && !p.hidden && !early)) hooks.refresh();
 }
 // Words that are in the course already: its vocabulary as printed, the headword of each entry («звезда́ (pl. звёзды)» is
-// звезда), and its verbs. The user's own cards count too.
+// звезда), and its verbs. The user's own cards count too. Every word of an entry that teaches two («наве́рно / наве́рное»,
+// «нуль, ноль») counts, not only the first.
 let CK = null, CKN = -1;
 function courseKeys() {
   if (CK && CKN === ST.custom.length) return CK; CK = new Set(); CKN = ST.custom.length;
-  for (const c of Object.values(CARDS)) { if (c.t === 'v') { CK.add(c.key); const h = norm(headword(c.ru)); if (h) CK.add(h); } else if (c.t === 'c') CK.add(norm(c.inf)); }
+  for (const c of Object.values(CARDS)) { if (c.t === 'v') { CK.add(c.key); for (const p of plain(c.ru).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').split(/\s*(?:\/|,|;|–| - )\s*/)) { const h = norm(headword(p)); if (h) CK.add(h); } } else if (c.t === 'c') CK.add(norm(c.inf)); }
   return CK;
 }
 // The deck: the loaded words that the switches allow, most common first. It is rebuilt only when the choice, the loaded
@@ -135,20 +147,23 @@ let ALL = [], ALLN = -1;
 const allLoaded = () => { if (ALLN !== NL) { ALL = []; for (const a of CH) if (a) for (const c of a) ALL.push(c); ALLN = NL; } return ALL; };
 const started = () => { const out = []; for (const id in ST.cards) { if (!isO(id)) continue; const c = ORC[id]; if (c && !ST.cards[id].su) out.push(c); } return out; };
 // Remember which files hold words that have been started, so that their reviews come back after the choice has moved on.
+// A new word put first in today's new words ('Due today' on its card sheet sets nx, srs.js reschedule) counts for today.
 function noteUsed() {
-  if (!IX) return; const u = new Set(used()), n = u.size;
-  for (const id in ST.cards) { if (!isO(id) || !ST.cards[id].s) continue; const c = ORC[id]; if (c) u.add(c.ch); }
+  if (!IX) return; const u = new Set(used()), n = u.size, t0 = dstart();
+  for (const id in ST.cards) { if (!isO(id) || !(ST.cards[id].s || ST.cards[id].nx >= t0)) continue; const c = ORC[id]; if (c) u.add(c.ch); }
   if (u.size !== n) { S.orUsed = [...u].sort((a, b) => a - b); save(); }
 }
 
 // ---------------------------------------------------------------- what the rest of the app asks for (SRC.or)
 // Today's queue, as srs.js builds it for the course, without walking the whole deck: started words come from the progress
-// records, new words from the front of the deck (most common first, whatever the course's own order is).
+// records, new words from the front of the deck (most common first, whatever the course's own order is). A new word asked
+// for today on its card sheet (nx, as srs.js does for the course) comes first, from the deck or not.
 function queue(now, L) {
-  const d = deck(), t0 = dstart(now), learn = [], other = S.orRev && S.srs; let rev = [], nextDue = Infinity, taken = 0;
+  const d = deck(), t0 = dstart(now), learn = [], other = S.orRev && S.srs, asked = []; let rev = [], nextDue = Infinity, taken = 0, extra = 0;
   for (const id in ST.cards) {
     if (!isO(id)) continue; const c = ORC[id]; if (!c) continue; const s = ST.cards[id], mine = c.dk === GEN;
     if (mine && (s.s || s.su)) taken++;
+    if (!s.s && !s.su && s.nx >= t0) { asked.push(c); if (!mine) extra++; }
     if (!s.s || s.su || !(mine || other)) continue;
     if (!S.srs) { if (s.s !== 2) learn.push(c); }
     else if (s.s === 2) { if (dstart(s.d) <= t0) rev.push(c); }
@@ -158,8 +173,9 @@ function queue(now, L) {
   if (S.revOrder === 'random') rev = shuffle(rev); else if (S.revOrder === 'hard') rev.sort((a, b) => hardness(b) - hardness(a)); else rev.sort((a, b) => ST.cards[a.id].d - ST.cards[b.id].d);
   // The day's limits count Dictionary words only (session.js keeps them apart), so the course and the Dictionary do not use up each other's
   const revCap = S.srs ? Math.max(0, S.revPerDay - (+L.orv || 0)) : 1e9, newCap = S.srs ? Math.max(0, S.newPerDay + (+L.oxn || 0) - (+L.onw || 0)) : 1e9, nw = [];
-  for (let i = 0; i < d.length && nw.length < newCap; i++) { const s = ST.cards[d[i].id]; if (!s || (!s.s && !s.su)) nw.push(d[i]); }
-  return { learn, nextDue, rev: rev.slice(0, revCap), nw, revAll: rev.length, newAll: Math.max(0, d.length - taken) };
+  for (const c of asked) if (nw.length < newCap) nw.push(c);
+  for (let i = 0; i < d.length && nw.length < newCap; i++) { const s = ST.cards[d[i].id]; if (!s || (!s.s && !s.su && !(s.nx >= t0))) nw.push(d[i]); }
+  return { learn, nextDue, rev: rev.slice(0, revCap), nw, revAll: rev.length, newAll: Math.max(0, d.length - taken) + extra };
 }
 // Wrong choices for a question come from words about as common as the ones being asked, a few hundred at most:
 // the study modes look through this list for every question.
@@ -217,7 +233,7 @@ export async function orBoot() {
   const base = hooks.openDeck; hooks.openDeck = () => orOn() ? openDeck() : base();      // "no cards for this mode" leads to the deck of the mode that is on
   if (S.src !== 'or') return;
   if (!(await enter())) { setSrc('course'); return; }
-  const need = needed(); if (need.length) await loadChunk(need[0]);      // the first screen waits for the commonest words only
+  const need = needSel().concat(needed()); if (need.length) await loadChunk(need[0]);      // the first screen waits for the commonest words of the deck only
   ensure();
 }
 export const orExport = () => { noteUsed(); return { v: 1, used: used() }; };
@@ -259,20 +275,27 @@ let WOD = { id: null, open: false };
 // course alone (Today, exam countdowns, the mistake and exam links, lesson progress, eight trainers) is left out.
 export function orHome() {
   const el = $('#v-home'), L = logDay(), st = streak(), rk = rankOf(META.xp), R = RANKS[rk], nx = RANKS[rk + 1], d = deck(), q = reviewQueue(), due = q.learn.length + q.rev.length, nw = q.nw.length, tot = due + nw, C = 2 * Math.PI * 42, h = new Date().getHours();
-  const hello = h >= 4 && h < 12 ? 'До́брое у́тро!' : h >= 12 && h < 17 ? 'До́брый день!' : h >= 17 && h < 23 ? 'До́брый ве́чер!' : 'До́брой но́чи!';
+  const hello = h >= 4 && h < 12 ? 'До́брое у́тро!' : h >= 12 && h < 17 ? 'До́брый день!' : h >= 17 ? 'До́брый ве́чер!' : 'Здра́вствуйте!';      // as the course's Study screen greets (views.js)
   const choose = `<button class="btn w" data-act="orDeck">Choose words</button>`, anyway = `<button class="btn g" data-act="start" data-m="cards">Practice anyway</button>`;
-  let hd, sub, cta;
+  let hd, sub, cta; const miss = needSel().filter(i => !CH[i]), wait = pending(miss);
+  // Words of the choice whose file could not be read (offline before it was saved): the deck row says how many are not here.
+  const gap = !wait && miss.length ? Math.max(0, orCount() - d.length - SKIPPED) : 0;
   if (!d.length && !due) {
-    const miss = needSel().filter(i => !CH[i]);
     if (!orCount()) { hd = 'Choose your words'; sub = 'Nothing is switched on in the Dictionary deck.'; cta = choose; }
-    else if (pending(miss)) { hd = 'Opening the dictionary'; sub = 'Loading…'; cta = ''; }
+    else if (wait) { hd = 'Opening the dictionary'; sub = 'Loading…'; cta = ''; }
     else if (miss.length) { hd = 'Not saved here yet'; sub = 'These words are kept on this device the next time the app is opened online.'; cta = `<button class="btn w" data-act="orRetry">Try again</button>`; }
     else { hd = 'Nothing new here'; sub = 'Every word of this choice is in your course already.'; cta = choose; }
   }
-  else if (tot) { hd = tot + ' card' + (tot > 1 ? 's' : '') + ' ready'; sub = S.srs ? `${due} to review · ${nw} new` : `${fmtN(tot)} still to learn in this deck`; cta = `<button class="btn w" data-act="start" data-m="review">${ic('play', 'fill')}${S.srs ? 'Start review' : 'Study now'}</button>`; }
+  else if (tot) { hd = fmtN(tot) + ' card' + (tot > 1 ? 's' : '') + ' ready'; sub = S.srs ? `${fmtN(due)} to review · ${fmtN(nw)} new` : `${fmtN(tot)} still to learn in this deck`; cta = `<button class="btn w" data-act="start" data-m="review">${ic('play', 'fill')}${S.srs ? 'Start review' : 'Study now'}</button>`;
+    if (S.srs && q.revAll > q.rev.length) sub += ` · ${fmtN(q.revAll)} due in all, about ${Math.ceil(q.revAll / Math.max(1, S.revPerDay))} days at ${fmtN(S.revPerDay)} a day`; }      // the daily cap hides a backlog; say how big it is
   else { hd = 'All caught up'; sub = S.srs ? (q.newAll ? 'Reviews are done. More new words unlock tomorrow.' : 'Nothing is due right now.') : 'You know every word in this deck.'; cta = (S.srs && q.newAll ? `<button class="btn w" data-act="orMoreNew">Learn 10 more</button>` : '') + (S.srs && q.newAll ? anyway : anyway.replace('btn g', 'btn w')); }
   window.dispatchEvent(new CustomEvent('rc-next-due', { detail: q.nextDue }));
-  if (Number.isFinite(q.nextDue)) { if (!tot) { hd = 'A short break'; cta = anyway; } sub = (tot ? sub + ' · ' : '') + 'Next repeat at ' + new Date(q.nextDue).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+  // While learning steps wait, the day's new words can still be raised: a session that has just ended lands here.
+  if (Number.isFinite(q.nextDue)) {
+    const nd = new Date(q.nextDue), today = dkey(q.nextDue) === dkey(), when = (today ? '' : nd.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ', ') + nd.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    if (!tot) { hd = 'A short break'; cta = (S.srs && q.newAll ? `<button class="btn g" data-act="orMoreNew">Learn 10 more</button>` : '') + anyway; }
+    sub = (tot ? sub + ' · ' : '') + 'Next repeat ' + (today ? 'at ' : 'on ') + when;
+  }
   let wod = null; if (d.length) { let x = 0; for (const ch of dkey()) x = (x * 31 + ch.charCodeAt(0)) >>> 0; wod = d[x % d.length]; if (WOD.id !== wod.id) WOD = { id: wod.id, open: false }; }
   const rows = S.homeProg ? bandRows() : '', quests = S.quests ? todayQuests() : [], th = currentTheme(), drills = DRILLS.filter(m => !NO_DRILL.has(m[0]));
   el.innerHTML = `<div class="top"><h1 class="ru">Русский<small class="ru">${ruH(hello)}</small></h1><button class="ibtn" data-act="globalSearch" aria-label="Search">${ic('search')}</button><button class="ibtn" data-act="themes" aria-label="Themes">${ic('palette')}</button><button class="pill fire${L.n ? '' : ' off'}" data-act="tab" data-v="stats" aria-label="${st}-day streak">${ic('flame', 'fill')}${st}</button></div>
@@ -282,7 +305,7 @@ export function orHome() {
   ${quests.length && S.homeQuests ? `<h2 class="sec"><span>Today’s orders</span><span style="flex:none;text-transform:none;letter-spacing:0;font-weight:600">${quests.filter(x => x.done).length} of 3</span></h2><div class="panel">${quests.map(x => `<div class="quest${x.done ? ' done' : ''}"><i>${ic(x.done ? 'check' : x.icon)}</i><div><b>${esc(x.label)}</b><div class="bar"><i style="width:${x.prog / x.goal * 100}%"></i></div></div><em>${x.done ? '+30 XP' : x.prog + '/' + x.goal}</em></div>`).join('')}</div>` : ''}
   <h2 class="sec"><span>Your deck</span><button data-act="orDeck">Change</button></h2>
   ${orSwitch()}
-  <button class="panel deckrow" data-act="orDeck"><div><b>${esc(deckTitle())}</b><small>${esc(deckSub(d.length))}${BUSY ? ' · loading…' : ''}${SKIPPED ? ' · ' + fmtN(SKIPPED) + ' already in your course left out' : ''}</small></div>${ic('sliders')}</button>
+  <button class="panel deckrow" data-act="orDeck"><div><b>${esc(deckTitle())}</b><small>${esc(deckSub(d.length))}${BUSY ? ' · loading…' : gap ? ' · ' + fmtN(gap) + ' not on this device yet' : ''}${SKIPPED ? ' · ' + fmtN(SKIPPED) + ' already in your course left out' : ''}</small></div>${ic('sliders')}</button>
   <p class="note">Today’s plan, exam prep, lesson progress and the verb, case and sentence trainers use the course’s own lessons and tables. They are in Course.</p>
   ${S.homeModes || S.homeTrainers ? `<h2 class="sec"><span>Practice</span><button data-act="custom">Custom study</button></h2>${S.homeModes && S.homeTrainers ? `<div class="seg" style="margin-bottom:10px"><button class="${S.homeTab !== 'drills' ? 'on' : ''}" data-act="homeTab" data-v="modes">Study modes</button><button class="${S.homeTab === 'drills' ? 'on' : ''}" data-act="homeTab" data-v="drills">Trainers</button></div>` : ''}
   ${S.homeModes && (S.homeTab !== 'drills' || !S.homeTrainers) ? `<div class="modes">${MODE_INFO.map(m => { let t = m[2]; if (m[0] === 'match' && META.best['m' + S.matchPairs] != null) t = 'Best ' + fmtSec(META.best['m' + S.matchPairs]); if (m[0] === 'blitz' && META.best['b' + S.blitzSec]) t = 'High score ' + META.best['b' + S.blitzSec]; return `<button class="mode" data-act="start" data-m="${m[0]}"><i>${ic(m[3])}</i><b>${m[1]}</b><small>${t}</small></button>`; }).join('')}</div>` : `<div class="modes three">${drills.map(m => `<button class="mode" data-act="start" data-m="${m[0]}"><i>${ic(m[3])}</i><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div>`}` : ''}
@@ -367,7 +390,8 @@ export function orRows() {
   if (!cs.length && OB.q.trim() && OB.scope !== 'all') { OB.scope = 'all'; cs = obList(); OB.scope = 'deck'; WIDE = cs.length > 0; }      // nothing in the deck: look through every loaded word
   const cnt = $('#orcount'); if (cnt) cnt.textContent = fmtN(cs.length) + (cs.length === 1 ? ' word' : ' words') + (WIDE ? ' · from every loaded word' : '') + (BUSY ? ' · loading…' : '');
   // The whole dictionary is offered while a search looks through less than all of it: words not read yet, or only the deck.
-  const rest = IX.total - NL, wider = !!OB.q.trim() && (rest > 0 || (OB.scope !== 'all' && !WIDE));
+  // With every word read, an empty list has already looked through all of them (above), so there is nothing wider to offer.
+  const rest = IX.total - NL, wider = !!OB.q.trim() && (rest > 0 || (OB.scope !== 'all' && !WIDE && cs.length > 0 && deck().length < NL));
   el.innerHTML = (cs.length ? `<div class="grp">${cs.slice(0, OB.limit).map(orow).join('')}</div>${cs.length > OB.limit ? `<button class="btn s full" style="margin-top:10px" data-act="orMore">Show more (${fmtN(cs.length - OB.limit)} left)</button>` : ''}`
     : `<div class="empty"><h2>No words match</h2><p>${OB.q.trim() ? (wider ? 'Try another spelling, or search the whole dictionary.' : 'Try another spelling.') : 'Try a different filter, or switch more words on in the deck.'}</p></div>`)
     + (wider ? `<button class="btn s full" style="margin-top:10px" data-act="orAll" id="orAllBtn">Search the whole dictionary</button><p class="note">${rest > 0 ? `Reads the other ${fmtN(rest)} words from this device and looks through them too.` : 'Looks through every word of the dictionary, not only your deck.'}</p>` : '');
@@ -422,7 +446,9 @@ export const orBandRows = () => IX && SRC.or ? bandRows(true) : '';
 let SWITCHING = false;
 export const OR_ACT = {
   async orSrc(el) {
-    const to = el.dataset.v === 'or'; if (to === orOn() || SWITCHING) return; sfx('seg'); hap();
+    // Never under an open session (the switch can still take keyboard focus there): its words would stop being cards, and the
+    // rest of its answers would not be saved.
+    const to = el.dataset.v === 'or'; if (to === orOn() || SWITCHING || SES) return; sfx('seg'); hap();
     if (!to) { leave(); setSrc('course'); return hooks.refresh(); }
     SWITCHING = true; el.textContent = 'Opening…'; setSrc('or'); const ok = await enter(); SWITCHING = false;
     if (!ok) { setSrc('course'); toast('The dictionary is not on this device yet', 'Open the app online once and it is saved for good', 'info'); return hooks.refresh(); }

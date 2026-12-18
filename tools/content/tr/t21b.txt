@@ -17,6 +17,7 @@ r: [Мой|] старший брат носит усы
 r: У [моего|] старшего брата [есть|] усы
 E: My older brother has a mustache.
 e: My [older|elder|big] brother [has|wears|has got] a mustache
+e: My [older|elder|big] brother's got a mustache
 D: 1
 W: 65
 
@@ -32,8 +33,10 @@ W: 49 15
 R: У моего дедушки седые волосы и короткая борода.
 r: У [моего|] [дедушки|деда] седые волосы и короткая борода
 r: [Мой|] [дедушка|дед] седой, и у него короткая борода
+r: У [моего|] [дедушки|деда] волосы седые, [и|а] борода короткая
 E: My grandfather has gray hair and a short beard.
 e: My [grandfather|grandpa|granddad] [has|has got] [gray|white] hair and a short beard
+e: My [grandfather's|grandpa's|granddad's] got [gray|white] hair and a short beard
 e: My [grandfather|grandpa|granddad] is [gray-haired|white-haired] and has a short beard
 D: 2
 W: 53 8 28 3
@@ -103,6 +106,7 @@ R: У этого солдата широкие плечи и сильные ру
 r: У этого солдата плечи широкие [и|а] руки сильные
 E: This soldier has broad shoulders and strong arms.
 e: [This|That] soldier [has|has got] [broad|wide] shoulders and strong [arms|hands]
+e: [This|That] soldier's got [broad|wide] shoulders and strong [arms|hands]
 D: 2
 W: 70 40 54 50
 
@@ -116,6 +120,7 @@ W: 57 37
 
 R: Раньше он был худой, а теперь полный.
 r: [Раньше он|Он раньше] был [худой|худым], [а|но] [теперь|сейчас] [он|] полный
+r: Он был [худой|худым] раньше, [а|но] [теперь|сейчас] [он|] полный
 E: He used to be skinny, but now he is heavyset.
 e: He used to be [skinny|thin], [but|and] {now ; he is [heavyset|heavy-set|plump|stout|chubby|heavy|overweight]}
 e: [Before|Earlier|Previously|In the past] he was [skinny|thin], [but|and] {now ; he is [heavyset|heavy-set|plump|stout|chubby|heavy|overweight]}
@@ -173,8 +178,8 @@ R: У них симпатичные дети.
 r: Их дети симпатичные
 r: Дети у них симпатичные
 E: They have cute kids.
-e: They [have|have got] [cute|nice-looking|good-looking|lovely|adorable|pretty|attractive] [kids|children]
-e: Their [kids|children] are [cute|nice-looking|good-looking|lovely|adorable|pretty|attractive]
+e: They [have|have got] [cute|nice-looking|good-looking|lovely|adorable|pretty] [kids|children]
+e: Their [kids|children] are [cute|nice-looking|good-looking|lovely|adorable|pretty]
 D: 1
 W: 55
 
@@ -279,7 +284,7 @@ D: 2
 W: 24 67
 
 R: Я знаю, что он инженер, но кто он по специальности?
-r: Я знаю, [что|] он инженер, [но|а] [кто он по специальности|какая у него специальность|какая его специальность]
+r: [Я|] знаю, [что|] он инженер, [но|а] [кто он по специальности|какая у него специальность|какая его специальность]
 E: I know he's an engineer, but what is his specialty?
 e: I know [that|] he is an engineer, but what is his [specialty|speciality|specialization|area of specialization|area of expertise|field|field of expertise]
 e: I know [that|] he is an engineer, but what [does he specialize in|does he specialise in|kind of engineer is he|is he by specialty|is he by training]
@@ -296,10 +301,10 @@ D: 1
 W: 44
 
 R: Извините, я забыл ваше имя.
-r: [Извините|Простите], я [забыл|забыла] ваше имя
-r: [Извини|Прости], я [забыл|забыла] твоё имя
-r: [Извините|Простите], я [забыл|забыла], как вас зовут
-r: [Извини|Прости], я [забыл|забыла], как тебя зовут
+r: [Извините|Простите], [я|] [забыл|забыла] ваше имя
+r: [Извини|Прости], [я|] [забыл|забыла] твоё имя
+r: [Извините|Простите], [я|] [забыл|забыла], как вас зовут
+r: [Извини|Прости], [я|] [забыл|забыла], как тебя зовут
 E: Sorry, I forgot your name.
 e: [Sorry|I am sorry|Excuse me|Forgive me|Pardon me], [but|] I [forgot|have forgotten] your [name|first name]
 D: 1
@@ -324,6 +329,7 @@ r: [Бабушка|Моя бабушка] часто вспоминает [св�
 r: [Бабушка|Моя бабушка] часто вспоминает о [своей|] жизни в деревне
 E: Grandma often recalls her life in the village.
 e: [Grandma|Grandmother|Granny|My grandma|My grandmother] [often|frequently] [recalls|remembers|reminisces about|thinks back on|thinks back to|looks back on] [her|] life in the [village|country|countryside]
+e: [Grandma|Grandmother|Granny|My grandma|My grandmother] [often|frequently] [recalls|remembers] living in the [village|country|countryside]
 D: 2
 W: 10 22
 
@@ -470,8 +476,8 @@ W: 11
 R: Полиция знает, что этот преступник часто меняет внешность.
 r: Полиция знает, что этот преступник часто меняет [внешность|свою внешность]
 E: The police know that this criminal often changes his appearance.
-e: [The|] police know [that|] [this|that] criminal [often|frequently] changes [his appearance|his looks|his look|appearance|the way he looks]
-e: [The|] police know [that|] [this|that] criminal changes [his appearance|his looks|his look|appearance|the way he looks] [often|frequently]
+e: [The|] police know [that|] [this|that] criminal [often|frequently] changes [his appearance|his looks|his look|the way he looks]
+e: [The|] police know [that|] [this|that] criminal changes [his appearance|his looks|his look|the way he looks] [often|frequently]
 D: 3
 W: 4
 
@@ -489,7 +495,8 @@ W: 42 0 7
 R: Я помню только, что у него на голове была красная шапка.
 r: [Я помню только|Я только помню|Помню только|Я помню только то|Помню только то], что [у него на голове была красная шапка|на голове у него была красная шапка|у него была красная шапка на голове|у него была на голове красная шапка|на его голове была красная шапка]
 E: I only remember that he had a red hat on his head.
-e: [I only remember|All I remember is|I just remember|The only thing I remember is] [that|] [he had a red [hat|cap] on his head|he was wearing a red [hat|cap] on his head|there was a red [hat|cap] on his head|on his head was a red [hat|cap]|on his head there was a red [hat|cap]]
+e: [I only remember|All I remember is|I just remember|The only thing I remember is] [that|] [he had a red [hat|cap] on his head|he was wearing a red [hat|cap] on his head|there was a red [hat|cap] on his head]
+e: [I only remember|All I remember is|I just remember|The only thing I remember is] that [on his head was a red [hat|cap]|on his head there was a red [hat|cap]]
 e: I remember only that [he had a red [hat|cap] on his head|he was wearing a red [hat|cap] on his head|there was a red [hat|cap] on his head|on his head was a red [hat|cap]|on his head there was a red [hat|cap]]
 D: 3
 W: 44 16

@@ -11,6 +11,7 @@ R: Вера продала две шубы.
 r: Вера продала [две|2] шубы
 E: Vera sold two fur coats.
 e: Vera [sold|has sold] two [fur coats|furs]
+e: Vera's sold two [fur coats|furs]
 D: 1
 W: 30 51
 
@@ -41,6 +42,7 @@ W: 13
 # net | Нет + genitive | What you do not have, and who is not there, stands in the genitive after нет
 
 R: У них нет гаража.
+r: У них гаража нет
 E: They don't have a garage.
 e: They [do not have|have not got] a garage
 e: They have no garage
@@ -57,6 +59,7 @@ D: 1
 
 R: У тебя нет карандаша?
 r: [Разве|] [у тебя|у вас] нет карандаша
+r: [У тебя|У вас] разве нет карандаша
 E: Don't you have a pencil?
 e: [Don't you have|Do you not have|You don't have|Haven't you got|Have you not got] [a|the] pencil
 e: You have no pencil
@@ -89,11 +92,13 @@ E: There is neither meat nor fish at the market today.
 e: {today ; there is [neither meat nor fish|no meat or fish|no meat and no fish|not any meat or fish|not meat or fish] [at|in] the market}
 e: {today ; the market has [neither meat nor fish|no meat or fish|no meat and no fish]}
 e: {today ; the market [does not have|has not got] [meat or fish|any meat or fish|either meat or fish]}
+e: [At the market today|Today at the market] there is [neither meat nor fish|no meat or fish|no meat and no fish|not any meat or fish]
 D: 2
 
 # netpast | Не было, не будет | Not having and not being there in the past and the future: не было, не будет + genitive
 
 R: У него не было билета.
+r: У него билета не было
 E: He didn't have a ticket.
 e: He did not have [a|the|his] ticket
 e: He had no ticket
@@ -121,8 +126,10 @@ e: {[on|] Saturday ; we [will not|are not going to] be [home|at home]}
 D: 2
 
 R: У Олега никогда не было дублёнки.
+r: У Олега дублёнки никогда не было
 E: Oleg has never had a sheepskin coat.
 e: Oleg [has never had|never had|has never owned|never owned] a [sheepskin coat|sheepskin|sheepskin jacket]
+e: Oleg's never [had|owned] a [sheepskin coat|sheepskin|sheepskin jacket]
 D: 2
 W: 5
 
@@ -138,7 +145,7 @@ e: Why [weren't you|were you not] [at|in] [PT|physical training] yesterday
 D: 2
 
 R: Если ты купишь эту шубу, у нас не будет денег.
-r: Если [ты купишь|вы купите] эту шубу, [то|] [у нас не будет денег|денег у нас не будет]
+r: Если [ты купишь|вы купите] эту шубу, [то|] [у нас не будет денег|денег у нас не будет|у нас денег не будет]
 r: У нас не будет денег, если [ты купишь|вы купите] эту шубу
 E: If you buy this fur coat, we won't have any money.
 e: If you buy this fur coat, we [will not have [any|] money|will have no money|will not have any money left|will have no money left|are not going to have [any|] money|are not going to have any money left]
@@ -178,10 +185,11 @@ E: Irina used to have a dog, and now she has a cat.
 e: Irina [used to have|had|once had] a dog, [and|but] now [she has|she has got|she's got] a cat
 e: Irina [used to have|had|once had] a dog, [and|but] [she has|she has got|she's got] a cat now
 e: Irina [used to have|had|once had] a dog, [and|but] now [has|has got] a cat
+e: Irina had a dog before, [and|but] now [she has|she has got|she's got] a cat
 D: 2
 
 R: Когда у меня будут деньги, я куплю кожаную куртку.
-r: Когда у меня будут деньги, я куплю [себе|] [кожаную куртку|кожаный пиджак]
+r: Когда у меня будут деньги, [я|] куплю [себе|] [кожаную куртку|кожаный пиджак]
 r: Я куплю [себе|] [кожаную куртку|кожаный пиджак], когда у меня будут деньги
 E: When I have money, I will buy a leather jacket.
 e: [When|Once] I [have|get] [money|the money|some money], I [will|am going to] buy [a|myself a] leather jacket
@@ -269,6 +277,8 @@ e: Anna [finally|at last] found [a job|work]
 e: Anna has [finally|at last] found [a job|work]
 e: Anna [found|has found] [a job|work] at last
 e: [Finally|At last] Anna [found|has found] [a job|work]
+e: Anna's [finally|at last] found [a job|work]
+e: Anna's found [a job|work] at last
 D: 1
 W: 20
 
@@ -284,6 +294,7 @@ E: Nina always used to wear a fur coat, but yesterday she bought a jacket.
 e: Nina [always used to wear|used to always wear|always wore|had always worn] [a fur coat|fur coats], [[but|and] yesterday she bought [herself|] a [jacket|windbreaker]|but she bought [herself|] a [jacket|windbreaker] yesterday]
 e: [Before|In the past|Earlier|Previously] Nina always wore [a fur coat|fur coats], [[but|and] yesterday she bought [herself|] a [jacket|windbreaker]|but she bought [herself|] a [jacket|windbreaker] yesterday]
 e: Nina always wore [a fur coat|fur coats] [before|in the past], [[but|and] yesterday she bought [herself|] a [jacket|windbreaker]|but she bought [herself|] a [jacket|windbreaker] yesterday]
+e: Nina [always used to wear|used to always wear|always wore|had always worn] [a fur coat|fur coats] but bought [herself|] a [jacket|windbreaker] yesterday
 D: 2
 W: 21 51 13
 
@@ -304,6 +315,8 @@ e: As soon as Anton heard [the|a] question, he [answered|replied|responded|answe
 e: As soon as Anton heard [the|a] question, he [immediately|at once] [answered|replied|responded|answered it]
 e: Anton [answered|replied|responded] [right away|at once|immediately|straight away] as soon as he heard [the|a] question
 e: Anton [immediately|at once] [answered|replied|responded] as soon as he heard [the|a] question
+e: Anton [answered|replied to|responded to] the question [right away|at once|immediately|straight away] as soon as he heard it
+e: Anton [immediately|at once] [answered|replied to|responded to] the question as soon as he heard it
 D: 3
 W: 10 38 23
 
@@ -351,6 +364,7 @@ R: Давайте попросим Ирину показать, где нахо�
 r: [Давайте|Давай] попросим Ирину показать [нам|], где [находится рынок|рынок находится|рынок]
 E: Let's ask Irina to show us where the market is.
 e: Let's ask Irina to show [us|] where the market is [located|]
+e: Let's ask Irina to show [us|] where the market's located
 D: 3
 W: 2 31 26
 
@@ -381,7 +395,7 @@ R: Этот карман намного меньше, чем тот.
 r: Этот карман [намного|гораздо] меньше, чем тот
 r: Этот карман [намного|гораздо] меньше того
 E: This pocket is much smaller than that one.
-e: This pocket is [much|a lot|far] smaller than that [one|pocket]
+e: [This pocket is|This pocket's] [much|a lot|far] smaller than that [one|pocket]
 D: 2
 W: 11 19 15
 
@@ -405,7 +419,7 @@ r: Анна лучше понимает [по-русски|русский|рус
 r: Анна [понимает русский [язык|] лучше|лучше понимает русский [язык|]], чем [она|] говорит на нём
 E: Anna understands Russian better than she speaks it.
 e: Anna understands Russian better than she [speaks it|speaks|can speak it|can speak]
-e: Anna is better at understanding Russian than [at|] speaking it
+e: [Anna is|Anna's] better at understanding Russian than [at|] speaking it
 D: 2
 W: 29 14
 

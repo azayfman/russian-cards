@@ -11,6 +11,7 @@ D: 1
 W: 4
 
 R: Там горы и поля.
+r: Там (есть) горы и поля
 E: There are mountains and fields over there.
 e: There are mountains and fields [over there|there]
 e: Over there [are|there are] mountains and fields
@@ -23,6 +24,8 @@ r: Это школы а не библиотеки
 E: These aren't libraries, they're schools.
 e: [These|Those|They] are not libraries [they are|but] schools
 e: [These|Those|They] are schools not libraries
+e: These are not libraries these are schools
+e: Those are not libraries those are schools
 D: 1
 W: 0 51
 
@@ -32,19 +35,22 @@ r: Это кинотеатры а не театры
 E: These aren't theaters, they're movie theaters.
 e: [These|Those|They] are not theaters [they are|but] [movie theaters|cinemas|movie houses]
 e: [These|Those|They] are [movie theaters|cinemas|movie houses] not theaters
+e: These are not theaters these are [movie theaters|cinemas|movie houses]
+e: Those are not theaters those are [movie theaters|cinemas|movie houses]
 D: 1
 W: 43 19
 
 R: Справа здания, а слева поля.
+r: Справа (есть) здания а слева (есть) поля
 E: There are buildings on the right and fields on the left.
-e: There are buildings on the right and [there are|] fields on the left
-e: There are buildings on the right while there are fields on the left
-e: On the right [are|there are] buildings [and|while] on the left [are|there are] fields
+e: There are buildings [on|to] the right [and|but] [there are|] fields [on|to] the left
+e: There are buildings [on|to] the right while there are fields [on|to] the left
+e: [On|To] the right [are|there are] buildings [and|while|but] [on|to] the left [are|there are|] fields
 D: 2
 W: 41 14 39 29
 
 R: Студенты и курсанты здесь, а преподаватели там.
-r: [Студенты|Студентки] и [курсанты|курсантки] [здесь|тут] а [преподаватели|преподавательницы] там
+r: [Студенты|Студентки] и [курсанты|курсантки] [здесь|тут] а [преподаватели|преподавательницы|учителя|учительницы] там
 E: The students and cadets are here, and the instructors are over there.
 e: The students and [the|] cadets are here [and|but|while] the [instructors|teachers] are [over there|there]
 D: 2
@@ -53,7 +59,7 @@ W: 15 31
 R: Офицеры и водители там, где штаб.
 r: Офицеры и [водители|шоферы] там где штаб
 E: The officers and drivers are over there, where headquarters is.
-e: The officers and [the|] drivers are [over there|there] where [the|] headquarters [is|are]
+e: The officers and [the|] drivers are [over there|there|] where [the|] [headquarters [is|are]|HQ is]
 D: 3
 W: 26 4 52
 
@@ -61,12 +67,13 @@ W: 26 4 52
 
 R: Его комната слева.
 E: His room is on the left.
+e: His room is [on|to] the left
 D: 1
 W: 12 39
 
 R: Их дом справа.
 E: Their house is on the right.
-e: Their [house|home] is on the right
+e: Their [house|home] is [on|to] the right
 D: 1
 W: 16 41
 
@@ -88,20 +95,21 @@ R: Это не его улица, а её.
 r: Это не его улица [а её|а её улица|это её|это её улица]
 r: Это её улица а не его
 E: This isn't his street, it's hers.
-e: [This|That|It] is not his street [it is hers|but hers|but it is hers]
+e: [This|That|It] is not his street [it is hers|it is her street|but hers|but it is hers]
 e: [This|That|It] is her street not his
+e: [This|That] street is not his [it is hers|but hers]
 D: 2
 W: 12 13 45
 
 R: Это школа, а это её двор.
 E: This is the school, and this is its yard.
-e: [This|That] is [the|a] school and [this|that] is its [yard|schoolyard|courtyard]
+e: [This|That] is [the|a] school and [this|that] is its [yard|schoolyard|school yard|courtyard]
 D: 2
 W: 51 13
 
 R: Антон — офицер, а это его штаб.
 E: Anton is an officer, and this is his headquarters.
-e: Anton is an officer and [this|that|here] is his headquarters
+e: [Anton is|Anton's] an officer and [this|that|here] is his [headquarters|HQ]
 D: 2
 W: 26 12 52
 
@@ -132,6 +140,7 @@ R: Чей это автомобиль — его или её?
 r: Чей это автомобиль [его или её|её или его]
 E: Whose car is this, his or hers?
 e: Whose [car|automobile] is [this|that|it] [his or hers|hers or his]
+e: Whose is [this|that] [car|automobile] [his or hers|hers or his]
 D: 2
 W: 48 12 13
 
@@ -139,21 +148,24 @@ R: Чьи это журналы — ваши или наши?
 r: Чьи это журналы [ваши или наши|наши или ваши|твои или наши|наши или твои]
 E: Whose magazines are these, yours or ours?
 e: Whose magazines are [these|those|they] [yours or ours|ours or yours]
+e: Whose are [these|those] magazines [yours or ours|ours or yours]
 D: 2
 W: 48 2 22
 
 R: Чьё это здание справа?
 E: Whose building is that on the right?
-e: Whose building is [that|this|it] on the right
-e: Whose is the building on the right
+e: Whose building is [that|this|it] [on|to] the right
+e: Whose is [the|that|this] building [on|to] the right
 D: 2
 W: 48 14 41
 
 R: Скажите, пожалуйста, чей это дом?
+r: [Скажите пожалуйста|Пожалуйста скажите] чей это дом
+r: [Скажи пожалуйста|Пожалуйста скажи] чей это дом
 E: Tell me, please, whose house is this?
-e: [Tell me please|Please tell me] whose house [is this|this is]
-e: Could you [please|] tell me whose house this is
-e: Excuse me whose house is this
+e: [Tell me please|Please tell me] whose [house|home] [is this|this is]
+e: Could you [please|] tell me whose [house|home] this is
+e: Excuse me whose [house|home] is this
 D: 2
 W: 38 48
 
@@ -184,13 +196,14 @@ W: 2 15
 R: Ваши книги здесь, а журналы там.
 r: [Ваши книги [здесь|тут] а [ваши|] журналы там|Твои книги [здесь|тут] а [твои|] журналы там]
 E: Your books are here, and your magazines are over there.
-e: Your books are here [and|while] [your|the] magazines are [over there|there]
+e: Your books are here [and|while|but] [your|the] magazines are [over there|there]
 D: 2
 W: 2 15
 
 R: Наши казармы прямо, а штаб справа.
+r: [Наши казармы|Наша казарма] прямо а штаб справа
 E: Our barracks are straight ahead, and headquarters is on the right.
-e: Our barracks [are|is] straight ahead [and|while] [the|] headquarters [is|are] on the right
+e: Our barracks [are|is] straight ahead [and|while|but] [the|] [headquarters [is|are]|HQ is] [on|to] the right
 D: 2
 W: 22 34 52 41
 
@@ -198,36 +211,38 @@ R: Нет, это не мои газеты, а её.
 r: Нет это не мои газеты [а её|а её газеты|это её|это её газеты]
 r: Нет это её газеты а не мои
 E: No, these aren't my newspapers, they're hers.
-e: No [these|those|they] are not my newspapers [they are hers|but hers|but they are hers]
+e: No [these|those|they] are not my newspapers [they are hers|they are her newspapers|but hers|but they are hers]
 e: No [these|those|they] are her newspapers not mine
+e: No [these|those] newspapers are not mine [they are hers|but hers]
 D: 2
 W: 21 13
 
 # odin | Один, одна, одно; два, две; numbers to ten | One and two agree with the noun; counting from zero to ten
 
 R: Три плюс четыре — семь.
-r: [Три|3] плюс [четыре|4] [семь|7]
+r: [Три|3] плюс [четыре|4] (будет) [семь|7]
 E: Three plus four is seven.
 e: Three plus four [is|equals|makes|is equal to] seven
+e: Three and four [is|are|make|makes] seven
 D: 1
 W: 44 49 37
 
 R: Десять минус шесть — четыре.
-r: [Десять|10] минус [шесть|6] [четыре|4]
+r: [Десять|10] минус [шесть|6] (будет) [четыре|4]
 E: Ten minus six is four.
 e: Ten minus six [is|equals|makes|is equal to|leaves] four
 D: 1
 W: 9 50 49
 
 R: Пять минус пять — ноль.
-r: [Пять|5] минус [пять|5] [ноль|нуль|0]
+r: [Пять|5] минус [пять|5] (будет) [ноль|нуль|0]
 E: Five minus five is zero.
 e: Five minus five [is|equals|makes|is equal to] zero
 D: 1
 W: 35 24
 
 R: Здесь одна школа и один театр.
-r: [Здесь|Тут] [одна|1] школа и [один|1] театр
+r: [Здесь|Тут] (есть) [одна|1] школа и [один|1] театр
 E: There's one school and one theater here.
 e: There is one school and one theater here
 e: Here there is one school and one theater
@@ -235,7 +250,7 @@ D: 2
 W: 15 25 51 43
 
 R: Там две дороги и одно поле.
-r: Там [две|2] дороги и [одно|1] поле
+r: Там (есть) [две|2] дороги и [одно|1] поле
 E: There are two roads and one field over there.
 e: There are two roads and one field [over there|there]
 e: Over there [are|there are] two roads and one field
@@ -243,10 +258,10 @@ D: 2
 W: 7 10 25 29
 
 R: Справа одно здание, а слева два.
-r: Справа [одно|1] здание а слева [два|2] (здания)
+r: Справа (есть) [одно|1] здание а слева [два|2] (здания)
 E: There's one building on the right and two on the left.
-e: There is one building on the right and [there are|] two on the left
-e: On the right [is|there is] one building [and|while] on the left [are|there are] two
+e: There is one building [on|to] the right [and|but] [there are|] two (buildings) [on|to] the left
+e: [On|To] the right [is|there is] one building [and|while|but] [on|to] the left [are|there are] two (buildings)
 D: 2
 W: 41 25 14 39 7
 
@@ -263,13 +278,14 @@ R: Где здесь кино?
 r: Где [здесь|тут] [кино|кинотеатр]
 E: Where's the movie theater around here?
 e: Where is the [movie theater|cinema|movie house] [around here|here|near here|]
+e: Where is [a|there a] [movie theater|cinema|movie house] [around here|near here]
 e: Where are the movies [around here|]
 D: 1
 W: 18 15
 
 R: Штаб прямо, а клуб слева.
 E: Headquarters is straight ahead, and the club is on the left.
-e: [The|] headquarters [is|are] straight ahead [and|while|but] the club is on the left
+e: [The|] [headquarters [is|are]|HQ is] straight ahead [and|while|but] the club is [on|to] the left
 D: 1
 W: 52 34 20 39
 
@@ -277,31 +293,33 @@ R: Госпиталь не здесь, он справа.
 r: Госпиталь не [здесь|тут] [он|а] справа
 r: Госпиталь справа а не [здесь|тут]
 E: The military hospital isn't here, it's on the right.
-e: The [military|army|] hospital is not here [it is|but|but it is] on the right
-e: The [military|army|] hospital is on the right not here
+e: The [military|army|] hospital is not here [it is|but|but it is] [on|to] the right
+e: The [military|army|] hospital is [on|to] the right not here
 D: 1
 W: 6 15 41
 
 R: Кинотеатр справа, а театр прямо.
 r: [Кинотеатр|Кино] справа а театр прямо
 E: The movie theater is on the right, and the theater is straight ahead.
-e: The [movie theater|cinema|movie house] is on the right [and|while|but] the theater is straight ahead
+e: The [movie theater|cinema|movie house] is [on|to] the right [and|while|but] the theater is straight ahead
 D: 2
 W: 19 41 43 34
 
 R: Слева школа, а справа почта и библиотека.
+r: Слева (есть) школа а справа (есть) почта и библиотека
 E: There's a school on the left, and a post office and a library on the right.
-e: There is a school on the left and [there is|there are|] [a post office and a library|a post office and library] on the right
-e: There is a school on the left while there [is|are] [a post office and a library|a post office and library] on the right
-e: On the left [is a|is the|there is a] school [and|while] on the right [are|is|there are|there is] [a post office and a library|the post office and the library|a post office and library|the post office and library]
-e: The school is on the left [and|while] the post office and [the|] library are on the right
+e: There is a school [on|to] the left [and|but] [there is|there are|] a post office and (a) library [on|to] the right
+e: There is a school [on|to] the left while there [is|are] a post office and (a) library [on|to] the right
+e: [On|To] the left [is a|is the|there is a] school [and|while|but] [on|to] the right [are|is|there are|there is] a post office and (a) library
+e: [On|To] the left [is a|is the|there is a] school [and|while|but] [on|to] the right [are|is] the post office and (the) library
+e: The school is [on|to] the left [and|while] the post office and (the) library are [on|to] the right
 D: 2
 W: 39 51 41 30 0
 
 R: Наш клуб рядом, там, где кинотеатр.
 r: Наш клуб рядом там где [кинотеатр|кино]
 E: Our club is nearby, over there where the movie theater is.
-e: Our club is [nearby|close by|near by] [over there|there] where the [movie theater|cinema|movie house] is
+e: Our club is [nearby|close by|near by|close] [over there|there|] where the [movie theater|cinema|movie house] is
 D: 3
 W: 20 36 19
 
@@ -315,7 +333,7 @@ W: 33
 
 R: Пока, Нина!
 E: Bye, Nina!
-e: [Bye|Bye bye|See you] Nina
+e: [Bye|Bye bye|See you|So long] Nina
 D: 1
 W: 28
 
@@ -332,6 +350,8 @@ D: 1
 W: 40 27
 
 R: Скажите, пожалуйста, какой ваш адрес?
+r: [Скажите пожалуйста|Пожалуйста скажите] какой ваш адрес
+r: [Скажи пожалуйста|Пожалуйста скажи] какой твой адрес
 E: Tell me, please, what's your address?
 e: [Tell me please|Please tell me] what [is your address|your address is]
 e: Could you [please|] tell me [what your address is|your address]
@@ -340,25 +360,28 @@ D: 2
 W: 38 17
 
 R: Скажите, пожалуйста, где здесь штаб?
-r: Скажите пожалуйста где [здесь|тут|] штаб
+r: [Скажите (пожалуйста)|Пожалуйста скажите] где [здесь|тут|] штаб
+r: [Скажи (пожалуйста)|Пожалуйста скажи] где [здесь|тут|] штаб
 E: Could you tell me where headquarters is?
-e: Could you [please|] tell me where [the|] headquarters [is|are] [around here|]
-e: [Tell me please|Please tell me] where [is the headquarters|is headquarters|the headquarters is|headquarters is] [around here|]
-e: Excuse me where is [the|] headquarters [around here|]
+e: Could you [please|] tell me where [the|] [headquarters [is|are]|HQ is] [around here|]
+e: [Tell me please|Please tell me] where [is the headquarters|is headquarters|is HQ|the headquarters is|headquarters is|HQ is] [around here|here|]
+e: Excuse me where is [the|] [headquarters|HQ] [around here|here|]
 D: 2
 W: 38 15 52
 
 R: Мой адрес — улица Франклин, дом пять.
-r: Мой адрес улица [Франклин|Франклина] дом (номер) [пять|5]
+r: Мой адрес улица [Франклин|Франклина] [дом (номер)|] [пять|5]
 E: My address is 5 Franklin Street.
-e: My address is Franklin Street [number|house number|building|building number] 5
+e: My address is [5|number 5] Franklin [Street|St]
+e: My address is Franklin [Street|St] [number|house|house number|building|building number] 5
 D: 2
 W: 45 35
 
 R: Наша комната — номер восемь, а их — номер девять.
-r: Наша комната номер [восемь|8] а их (комната) номер [девять|9]
+r: Наша комната номер [восемь|8] а их [комната номер|номер|] [девять|9]
 E: Our room is number eight, and theirs is number nine.
 e: Our room is (number) eight [and|while|but] [theirs|their room] is (number) nine
+e: Our room number is eight [and|while|but] [theirs|their room number] is nine
 D: 2
 W: 23 3 16 8
 
@@ -382,7 +405,7 @@ W: 4 26
 R: Это ваша библиотека или их?
 r: Это [ваша|твоя] библиотека или [их|их библиотека]
 E: Is this your library or theirs?
-e: Is [this|that|it] your library or theirs
+e: Is [this|that|it] your library or [theirs|their library]
 D: 1
 W: 0 16
 
@@ -404,7 +427,7 @@ R: Нет, это не мой номер, а его.
 r: Нет это не мой номер [а его|а его номер|это его|это его номер]
 r: Нет это его номер а не мой
 E: No, that's not my number, it's his.
-e: No [this|that|it] is not my number [it is his|but his|but it is his]
+e: No [this|that|it] is not my number [it is his|it is his number|but his|but it is his]
 e: No [this|that|it] is his number not mine
 D: 2
 W: 23 12
@@ -412,13 +435,13 @@ W: 23 12
 R: Где здесь буфет — справа или слева?
 r: Где [здесь|тут] буфет [справа или слева|слева или справа]
 E: Where's the snack bar here, on the right or on the left?
-e: Where is the [snack bar|lunchroom|coffee shop|cafeteria] [here|around here|] [on the right or on the left|on the right or the left|on the left or on the right|on the left or the right]
+e: Where is the [snack bar|lunchroom|coffee shop|cafeteria] [here|around here|] [on the right or on the left|on the right or the left|on the right or left|on the left or on the right|on the left or the right|on the left or right|to the right or to the left|to the right or the left|to the right or left|to the left or to the right|to the left or the right|to the left or right]
 D: 2
 W: 15 41 39
 
 R: Здесь наш институт, а где ваши казармы?
-r: [Здесь|Тут] наш институт а где [ваши|твои] казармы
-r: Наш институт [здесь|тут] а где [ваши|твои] казармы
+r: [Здесь|Тут] наш институт а где [ваши казармы|твои казармы|ваша казарма|твоя казарма]
+r: Наш институт [здесь|тут] а где [ваши казармы|твои казармы|ваша казарма|твоя казарма]
 E: Our institute is here, but where are your barracks?
 e: Our institute is here [but|and] where [are|is] your barracks
 e: Here is our institute [but|and] where [are|is] your barracks

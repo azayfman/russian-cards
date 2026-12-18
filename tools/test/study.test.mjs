@@ -125,7 +125,8 @@ assert.equal(moveStage(topic,stage(topic),false),5);
 assert.equal(sentenceKey('Я купи́л шарф!'),sentenceKey('я купил шарф'));
 assert.match(explain('большой город','большом городе','prep'),/Куда/);
 assert.match(explain('большой город','большом городе','prep'),/горо[д]<strong>е/);
-assert.equal(skillFor({mode:'review',ruSide:'back',opts:{}},x),'write');
+assert.equal(skillFor({mode:'review',ruSide:'back',opts:{}},x),'read');      // a self-graded English-to-Russian flip is recall, not checked production
+assert.equal(skillFor({mode:'review',ruSide:'back',typedRes:{ok:true},opts:{}},x),'write');
 assert.equal(skillFor({mode:'listen',opts:{}},x),'listen');
 console.log('Checkpoints, examples, independent skills, pairs, adaptive progression and exam priorities passed.');
 // Use a real gap from the course, then type the complete translation.
@@ -163,7 +164,7 @@ const remote={id:'abcdef1234567890',public:false,files:{}};
 let writes=0,merged=[];
 const request=async(t,id,body)=>{
   assert.equal(t,token);
-  if(body){writes++;if(!id) assert.equal(body.public,false);Object.assign(remote.files,body.files);}
+  if(body){writes++;if(!id) assert.equal(body.public,false);for(const [k,v] of Object.entries(body.files)) if(v===null) delete remote.files[k]; else remote.files[k]=v;}      // as GitHub does: a file sent as null is deleted
   return structuredClone(remote);
 };
 const opts={token,pass,device:alice,request,snapshot:async()=>sample,merge:async j=>merged.push(j)};
@@ -181,5 +182,11 @@ assert.deepEqual(remote,copy);
 remote.public=true;
 await assert.rejects(exchange({...opts,id}),/secret/);
 assert.equal(writes,2);
+// a state that grows to two parts and shrinks back to one: the second part is deleted, and the other device still reads it
+remote.public=false;
+const big={...sample,meta:{note:(await import('node:crypto')).randomBytes(720000).toString('base64')}};
+await exchange({...opts,id,snapshot:async()=>big});assert.ok(remote.files['russian-cards-'+alice+'-1.txt'],'a large state takes two parts');
+await exchange({...opts,id});assert.equal(remote.files['russian-cards-'+alice+'-1.txt'],undefined);
+await exchange({...opts,id,device:bob});assert.deepEqual(merged.at(-1),sample);
 console.log('Simulated two devices, encryption, wrong passphrase, interrupted upload and public Gist rejection passed.');
 process.exit(0);

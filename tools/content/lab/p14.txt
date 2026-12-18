@@ -9,19 +9,19 @@
 = Yesterday I finished a big book. I had been translating it from September to March. Today I got up at six, as always, sat down at the desk, and remembered that there was nothing to translate. Until eight I simply looked out of the window. It was a very strange morning.
 * переводчик — translator; значить — to mean; тихо — quiet; страница — page; уходить — to leave; исправлять — to correct; ошибка — mistake; закончить — to finish; вспомнить — to remember; нечего — there is nothing (to); странный — strange
 ? [infer] Why was this morning "very strange"?
-+ His routine brought him to the desk at six, and for the first time in months there was nothing to do. // The book was finished the day before.
-~ He had no work. // True, but the strangeness lies in habit meeting an empty desk.
++ Habit brought him to an empty desk. // His routine brought him to the desk at six, and the book was finished the day before.
+~ He had no work, for the first time in months. // True, but the strangeness lies in habit meeting an empty desk.
 - He overslept. // He got up at six, as always.
 x His family got up at six too. // They get up at eight.
 ^ сел за стол — и вспомнил, что переводить нечего
 ? [cause] Why does he get up at six?
-+ The house is quiet then, and he can work before the family wakes. // «Потому что утром в доме тихо».
-~ To work in the morning. // True, but the text says why the morning.
++ The house is quiet then. // «Потому что утром в доме тихо».
+~ To get work done before breakfast. // True, but the text says why the morning.
 - His wife leaves for work at six, and he drives her to the station first. // The family gets up at eight.
 x He has to travel to an office. // He works at home.
 ^ Я встаю в шесть, потому что утром в доме тихо
 ? [detail] What does he do in the afternoon?
-+ Rereads the morning's translation and corrects its mistakes. // «Читаю то, что перевёл утром, и исправляю ошибки».
++ He rereads and corrects the morning's work. // «Читаю то, что перевёл утром, и исправляю ошибки».
 ~ He checks his work. // True, and the text says what the checking consists of.
 - Translates more pages. // «После обеда я уже не перевожу».
 x Walks all afternoon. // The walk lasts an hour.
@@ -33,7 +33,7 @@ x Walks all afternoon. // The walk lasts an hour.
 x One day. // He finished it yesterday; he did not do it in a day.
 ^ Я переводил её с сентября по март
 ? [tone] What is the tone of «их всегда больше, чем я думал»?
-+ Rueful self-knowledge: every day he finds more mistakes than he expected. // «Всегда» makes it a rule about himself.
++ Wry self-knowledge. // «Всегда» makes it a rule about himself: every day he finds more mistakes than he expected.
 ~ Honest. // True, and lightly self-mocking too.
 - Proud of how few mistakes he makes now compared with when he first began translating. // He finds more, not fewer.
 x Angry at his editor. // No editor is mentioned.

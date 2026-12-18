@@ -2,11 +2,12 @@
 
 R: Какие у боевиков требования?
 r: Какие [у боевиков есть требования|требования (есть) у боевиков]
-r: [Каковы требования боевиков|Чего требуют боевики]
+r: [Каковы требования боевиков|Чего требуют боевики|Что требуют боевики]
 E: What are the militants' demands?
 e: What are the [militants'|insurgents'|fighters'] demands
 e: What [demands do the [militants|insurgents|fighters] have|are the demands of the [militants|insurgents|fighters]]
 e: What do the [militants|insurgents|fighters] demand
+e: What are the [militants|insurgents|fighters] demanding
 D: 1
 W: 61 0
 
@@ -16,6 +17,7 @@ r: [Есть|Существует] угроза (того) что [на горо
 E: There is a threat of an attack on the city.
 e: There is a threat of [an attack|attack|an assault] on the [city|town]
 e: There is a threat [that the [city|town] will be attacked|of the [city|town] being attacked]
+e: The [city|town] is under (the) threat of [an attack|attack]
 D: 2
 W: 64 24
 
@@ -26,21 +28,22 @@ r: {в метро ; [террорист-смертник|смертник] вз�
 r: В метро взорвался [террорист-смертник|смертник]
 E: A suicide bomber blew himself up in the subway.
 e: {[A|The] suicide bomber blew himself up ; [in the subway|in the metro|on the subway|on the metro]}
+e: {[A|The] suicide bomber has blown himself up ; [in the subway|in the metro|on the subway|on the metro]}
 D: 2
 W: 47
 
 R: Боевики захватили школу и взяли в заложники учителей.
 r: Боевики захватили школу и [взяли|захватили] [в заложники [учителей|преподавателей]|[учителей|преподавателей] в заложники]
 E: The militants seized the school and took the teachers hostage.
-e: [The|] [militants|insurgents|fighters] [seized|captured|took over] [a|the] school and took [the|] teachers [hostage|as hostages]
-e: [The|] [militants|insurgents|fighters] have [seized|captured|taken over] [a|the] school and [have|] taken [the|] teachers [hostage|as hostages]
+e: [The|] [militants|insurgents|fighters] [seized|captured|took over] [a|the] school and took [the|its|] teachers [hostage|as hostages]
+e: [The|] [militants|insurgents|fighters] have [seized|captured|taken over] [a|the] school and [have|] taken [the|its|] teachers [hostage|as hostages]
 D: 2
 W: 0 18 15 14
 
 R: Боевики отказались выйти из здания.
 r: Боевики отказались [выйти|выходить] из здания
 E: The militants refused to come out of the building.
-e: [The|] [militants|insurgents|fighters] refused to [come out of|get out of|leave|exit] the building
+e: [The|] [militants|insurgents|fighters] [refused|have refused] to [come out of|get out of|go out of|leave|exit] the building
 D: 2
 W: 0 33
 
@@ -52,21 +55,24 @@ r: [Вчера в аэропорту|В аэропорту вчера] [захв
 E: There was a hostage-taking at the airport yesterday.
 e: {yesterday ; there was [a hostage-taking|a hostage seizure|a hostage situation|hostage-taking] at the airport}
 e: {yesterday ; [a hostage-taking|a hostage seizure|a hostage situation] [took place|occurred|happened] at the airport}
+e: {yesterday ; hostages were taken at the airport}
 D: 2
 W: 16 17 46
 
 R: Они требуют, чтобы власти дали им машину.
 r: Они требуют чтобы власти [дали им|им дали] [машину|автомобиль]
 r: Они требуют чтобы им власти дали [машину|автомобиль]
+r: Они требуют от властей [чтобы им дали машину|чтобы им дали автомобиль|машину|автомобиль]
 E: They are demanding that the authorities give them a car.
-e: They [are demanding|demand] (that) the authorities give them a car
+e: They [are demanding|demand] (that) the authorities [give them|provide them with] a car
+e: They [are demanding|demand] a car from the authorities
 D: 3
 W: 62 5 74
 
 R: Он рассказал нам, как его захватили в заложники.
 r: Он [рассказал нам|нам рассказал] [как|о том как] его [захватили|взяли] в заложники
 E: He told us how he had been taken hostage.
-e: He told us (about) how he [had been|was] taken hostage
+e: He told us (about) how he [had been|was] taken [hostage|as a hostage]
 e: He told us (about) how they [had taken|took] him hostage
 D: 3
 W: 19 14
@@ -75,23 +81,29 @@ W: 19 14
 
 R: Мы помним всех погибших.
 r: Мы помним всех (тех) кто [погиб|умер]
+r: Мы помним всех погибших людей
 E: We remember all those who died.
-e: We remember all [the dead|those who died|the people who died|who died|those who were killed|the people who were killed|the fallen]
-e: We remember everyone who [died|was killed]
+e: We remember all [the dead|those who died|the people who died|who died|those who were killed|the people who were killed|the fallen|those killed]
+e: We remember all of [the dead|those who died|the people who died|those who were killed|the people who were killed|the fallen|those killed]
+e: We remember [everyone|everybody] who [died|was killed]
 D: 1
 W: 38
 
 R: Сколько жертв было при взрыве?
 r: Сколько [жертв было|было жертв] [при взрыве|во время взрыва]
+r: Сколько [при взрыве|во время взрыва] было жертв
 E: How many casualties were there in the explosion?
 e: How many [casualties|victims] were there [in|during|from] the [explosion|blast]
+e: How many casualties did the [explosion|blast] cause
 D: 1
 W: 13 44
 
 R: Пострадавшим сразу оказали помощь.
 r: Пострадавшим [сразу (же) оказали помощь|оказали помощь сразу|сразу (же) помогли|помогли сразу|сразу (же) была оказана помощь]
+r: Пострадавшим помощь [сразу (же) оказали|оказали сразу (же)]
 E: The injured were given help right away.
 e: The [injured|victims|injured people] were [given help|helped] [right away|immediately|at once]
+e: The [injured|victims|injured people] were given immediate help
 e: The [injured|victims|injured people] were immediately [given help|helped]
 e: The [injured|victims|injured people] [got|received] help [right away|immediately|at once]
 e: The [injured|victims|injured people] immediately [got|received] help
@@ -101,14 +113,15 @@ W: 40
 R: Мой дедушка страдает болезнью сердца.
 r: [Мой|] [дедушка|дед] страдает [болезнью сердца|сердечной болезнью|от болезни сердца|от сердечной болезни]
 E: My grandfather suffers from heart disease.
-e: My [grandfather|grandpa] [suffers|is suffering] from heart disease
+e: My [grandfather|grandpa|granddad] [suffers|is suffering] from heart disease
+e: My [grandfather|grandpa|granddad] has heart disease
 D: 1
 W: 56
 
 R: Никого не убили, но многие пострадали.
 r: [Никого не убили|Никто не погиб|Никто не был убит] но [многие (люди) пострадали|много людей пострадало|много человек пострадало|многие были ранены]
 E: No one was killed, but many people were injured.
-e: [No one|Nobody] was killed but [many|many people|a lot of people|lots of people] were [injured|hurt]
+e: [No one|Nobody] was killed but [many|many people|a lot of people|lots of people] [were|got] [injured|hurt]
 D: 2
 W: 63 57
 
@@ -118,13 +131,14 @@ r: [Врачи|Доктора] [всю|целую] ночь боролись з�
 r: [Врачи|Доктора] боролись [всю|целую] ночь за его жизнь
 E: The doctors fought for his life all night.
 e: {[all night|all night long|the whole night|throughout the night] ; [the|] doctors [fought|were fighting|struggled] for his life}
+e: [The|] doctors [fought|were fighting|struggled] [all night|all night long|the whole night|throughout the night] for his life
 D: 2
 W: 2
 
 R: Полиция действовала быстро, и никто не пострадал.
 r: Полиция [действовала быстро|быстро действовала] и [никто не пострадал|никого не ранили|никто не был ранен]
 E: The police acted quickly, and nobody was hurt.
-e: [The|] police acted [quickly|fast|swiftly] and [nobody|no one] was [hurt|injured]
+e: [The|] police acted [quickly|fast|swiftly] and [nobody|no one] [was|got] [hurt|injured]
 D: 2
 W: 11 57
 
@@ -133,9 +147,10 @@ r: Народ этой страны (уже) давно страдает от в
 r: Народ этой страны страдает от войны (уже) давно
 r: [Люди этой страны|Люди в этой стране] (уже) давно страдают от войны
 E: The people of this country have suffered from war for a long time.
-e: [The people of this country|This country's people] have [long suffered|long been suffering] from [the|] war
-e: [The people of this country|This country's people] have [suffered|been suffering] from [the|] war for a long time (now)
-e: [The people of this country|This country's people] have [suffered|been suffering] for a long time from [the|] war
+e: [The people of this country|The people in this country|This country's people] have [long suffered|long been suffering] from [the|] war
+e: [The people of this country|The people in this country|This country's people] have [suffered|been suffering] from [the|] war for a long time (now)
+e: [The people of this country|The people in this country|This country's people] have [suffered|been suffering] for a long time from [the|] war
+e: For a long time [the people of this country|the people in this country|this country's people] have [suffered|been suffering] from [the|] war
 D: 2
 W: 26 55
 
@@ -144,8 +159,9 @@ r: Представитель [властей|власти] сказал что 
 r: Представитель [властей|власти] сказал что заложников удалось спасти
 r: Представитель [властей|власти] сказал что они смогли спасти заложников
 E: A representative of the authorities said that they had managed to save the hostages.
-e: [A|The] [representative of the authorities|government representative|representative of the government] said (that) they [had managed|managed] to [save|rescue] the hostages
-e: [A|The] [representative of the authorities|government representative|representative of the government] said (that) the hostages had been [successfully|] [saved|rescued]
+e: [A|The] [representative of the authorities|government representative|representative of the government] said (that) they [had managed|managed|had been able|were able] to [save|rescue] the hostages
+e: [A|The] [representative of the authorities|government representative|representative of the government] said (that) they [had succeeded|succeeded] in [saving|rescuing] the hostages
+e: [A|The] [representative of the authorities|government representative|representative of the government] said (that) the hostages [had been|were] [successfully|] [saved|rescued]
 D: 3
 W: 43 5 65 54 14
 
@@ -156,21 +172,23 @@ r: [Мой|] брат [сотрудник полиции|полицейский]
 r: [Мой|] брат является сотрудником полиции
 E: My brother is a police officer.
 e: My brother is a [police officer|policeman]
+e: My brother's a [police officer|policeman]
 D: 1
 W: 51
 
 R: Сотрудничество с полицией очень важно.
 r: Сотрудничество с полицией (это) очень важно
-r: [Сотрудничать с полицией очень важно|Очень важно сотрудничать с полицией]
+r: [Сотрудничать с полицией очень важно|Очень важно сотрудничать с полицией|Очень важно сотрудничество с полицией]
 E: Cooperation with the police is very important.
-e: [Cooperation|Collaboration|Cooperating] with the police is very important
+e: [Cooperation|Collaboration|Cooperating] with [the|] police is very important
+e: It is very important to cooperate with [the|] police
 D: 1
 W: 53
 
 R: Моя сестра работает в государственной школе.
 r: [Моя|] сестра работает в государственной школе
 E: My sister works at a public school.
-e: My sister works [at|in] a [public|state] school
+e: My sister [works|is working] [at|in] [a|the] [public|state] school
 D: 1
 W: 7
 
@@ -179,16 +197,21 @@ r: Кто [сейчас|теперь] (находится) у власти в [�
 r: Кто у власти [сейчас|теперь] в [этом государстве|этой стране]
 r: Кто у власти в [этом государстве|этой стране] [сейчас|теперь]
 r: Кто в [этом государстве|этой стране] [сейчас|теперь] у власти
+r: Кто [сейчас|теперь] в [этом государстве|этой стране] у власти
 r: Кто [сейчас|теперь] стоит у власти в [этом государстве|этой стране]
 E: Who is in power in this country now?
 e: Who is in power in this [country|state|nation] [now|right now|at the moment|currently]
 e: Who is [now|currently] in power in this [country|state|nation]
+e: Who is in power [now|right now|currently] in this [country|state|nation]
+e: Who holds power in this [country|state|nation] [now|right now|at the moment|currently]
+e: Who [now|currently] holds power in this [country|state|nation]
 D: 2
 W: 4 6
 
 R: Борьба за власть продолжалась много лет.
 r: Борьба за власть [продолжалась|шла|длилась] много лет
 r: Борьба за власть много лет [продолжалась|шла|длилась]
+r: Много лет [продолжалась|шла|длилась] борьба за власть
 E: The power struggle went on for many years.
 e: [The|A] [power struggle|struggle for power|fight for power] [went on|continued|lasted] for many years
 e: [The|A] [power struggle|struggle for power|fight for power] lasted many years
@@ -207,12 +230,12 @@ R: Командир несёт ответственность за своих с
 r: Командир несёт ответственность за [своих|] солдат
 r: Командир отвечает за [своих|] солдат
 E: The commander is responsible for his soldiers.
-e: [The|A] commander [is responsible|bears responsibility|has responsibility] for his soldiers
+e: [The|A] commander [is responsible|bears responsibility|has responsibility|is accountable] for his soldiers
 D: 2
 W: 31 29
 
 R: Пока никто не взял на себя ответственность за нападение.
-r: [Пока никто не взял|Никто пока не взял|Никто ещё не взял|Пока ещё никто не взял|До сих пор никто не взял] на себя ответственность за нападение
+r: [Пока никто не взял|Никто пока не взял|Никто ещё не взял|Пока ещё никто не взял|Никто пока ещё не взял|До сих пор никто не взял] на себя ответственность за нападение
 E: So far, no one has claimed responsibility for the attack.
 e: So far [no one|nobody] has [claimed|taken|accepted] responsibility for the attack
 e: [No one|Nobody] has [claimed|taken|accepted] responsibility for the attack [yet|so far]
@@ -243,8 +266,8 @@ W: 73
 R: Наш полк будет участвовать в манёврах.
 r: Наш полк [будет участвовать|будет принимать участие|примет участие] в [манёврах|учениях]
 E: Our regiment will take part in the maneuvers.
-e: Our regiment [will|is going to] [take part|participate] in the [maneuvers|exercises|military exercises]
-e: Our regiment will be [taking part|participating] in the [maneuvers|exercises|military exercises]
+e: Our regiment [will|is going to] [take part|participate] in [the|] [maneuvers|exercises|military exercises]
+e: Our regiment will be [taking part|participating] in [the|] [maneuvers|exercises|military exercises]
 D: 2
 W: 23 72
 
@@ -252,14 +275,17 @@ R: Наша часть находится недалеко от границы.
 r: Наша часть (находится) [недалеко от границы|около границы|близко от границы|близко к границе|рядом с границей|у границы]
 r: Наша часть [расположена|стоит] [недалеко от границы|около границы|близко от границы|близко к границе|рядом с границей|у границы]
 E: Our unit is not far from the border.
-e: Our unit is [located|stationed|] [not far from|near|close to] the border
+e: Our unit is [located|stationed|based|] [not far from|near|close to] the border
 D: 2
 W: 8
 
 R: Каждый участник учений получил новую форму.
 r: [Каждый участник|Каждый из участников] [учений|манёвров] получил новую форму
+r: Новую форму получил [каждый участник|каждый из участников] [учений|манёвров]
 E: Each participant in the exercises received a new uniform.
 e: [Each|Every] participant [in|of] the [exercises|exercise|military exercises|training exercises|maneuvers] [received|got|was given] a new uniform
+e: Each of the participants [in|of] the [exercises|exercise|military exercises|training exercises|maneuvers] [received|got|was given] a new uniform
+e: [Everyone|Everybody] who [took part|participated] in the [exercises|exercise|military exercises|training exercises|maneuvers] [received|got|was given] a new uniform
 D: 2
 W: 71 73
 
@@ -272,6 +298,9 @@ E: Military operations have been going on in this area for a month.
 e: Military operations have been [going on|under way|underway|taking place|in progress] in this [area|region|district] for a month (now|already)
 e: In this [area|region|district] military operations have been [going on|under way|underway|taking place|in progress] for a month (now|already)
 e: {there has been fighting in this [area|region|district] ; for a month (now|already)}
+e: Military operations have been [going on|under way|underway|taking place|in progress] for a month (now|already) in this [area|region|district]
+e: There have been military operations in this [area|region|district] for a month (now|already)
+e: For a month (now) [there have been military operations|military operations have been [going on|under way|underway|taking place|in progress]] in this [area|region|district]
 D: 2
 W: 10
 
@@ -296,6 +325,7 @@ W: 69
 R: Какую оценку ты получил на экзамене?
 r: Какую оценку [ты получил|ты получила|вы получили] [на экзамене|за экзамен]
 r: Какую [ты получил|ты получила|вы получили] оценку [на экзамене|за экзамен]
+r: Какую [ты оценку получил|ты оценку получила|вы оценку получили] [на экзамене|за экзамен]
 E: What grade did you get on the exam?
 e: What [grade|mark] did you [get|receive] [on|in|for] the [exam|examination]
 D: 1
@@ -311,9 +341,9 @@ W: 32
 R: Все сотрудники нашей фирмы прошли подготовку.
 r: Все [сотрудники|работники] нашей [фирмы|компании] прошли [подготовку|обучение]
 E: All the employees of our company have gone through training.
-e: All [the|of the|] employees of our [company|firm] [went through|have gone through|completed|have completed|underwent|have undergone|received|have received] training
+e: All [the|of the|] employees [of|in] our [company|firm] [went through|have gone through|completed|have completed|underwent|have undergone|received|have received] training
 e: All [of|] our [company's|firm's] employees [went through|have gone through|completed|have completed|underwent|have undergone|received|have received] training
-e: All [the|of the|] employees of our [company|firm] [were|have been] trained
+e: All [the|of the|] employees [of|in] our [company|firm] [were|have been] trained
 D: 2
 W: 50 39
 
@@ -321,6 +351,7 @@ R: Как вы оцениваете нашу подготовку?
 r: [Как вы оцениваете|Как ты оцениваешь] нашу подготовку
 E: How do you assess our training?
 e: How [do|would] you [assess|evaluate|rate] our [training|preparation]
+e: What is your assessment of our [training|preparation]
 D: 2
 W: 36 39
 
@@ -328,8 +359,8 @@ R: Командир дал оценку действиям каждого сол
 r: Командир оценил действия [каждого солдата|каждого из солдат]
 r: Командир дал оценку действиям каждого из солдат
 E: The commander gave an assessment of each soldier's actions.
-e: The commander gave [an|his] assessment of [each|every] soldier's actions
-e: The commander gave [an|his] assessment of the actions of [each|every] soldier
+e: The commander gave [an|his] [assessment|evaluation] of [each|every] soldier's actions
+e: The commander gave [an|his] [assessment|evaluation] of the actions of [each|every] soldier
 e: The commander [assessed|evaluated] [each|every] soldier's actions
 e: The commander [assessed|evaluated] the actions of [each|every] soldier
 D: 2
@@ -341,7 +372,7 @@ R: Не бойся, я тебя защищу.
 r: Не бойся я [тебя защищу|защищу тебя|тебя буду защищать|буду тебя защищать|буду защищать тебя]
 r: Не бойтесь я [вас защищу|защищу вас|вас буду защищать|буду вас защищать|буду защищать вас]
 E: Don't be afraid, I'll protect you.
-e: Do not be [afraid|scared] I [will|am going to] [protect|defend] you
+e: Do not be [afraid|scared|frightened] I [will|am going to] [protect|defend] you
 D: 1
 W: 3 21
 
@@ -349,7 +380,7 @@ R: Вчера мы смотрели очень страшный фильм.
 r: {вчера ; мы [смотрели|посмотрели] [очень страшный фильм|очень страшное кино]}
 r: Мы [вчера [смотрели|посмотрели]|[смотрели|посмотрели] вчера] [очень страшный фильм|очень страшное кино]
 E: Yesterday we watched a very scary movie.
-e: {yesterday ; we [watched|saw] a very [scary|frightening] [movie|film]}
+e: {yesterday ; we [watched|saw|were watching] a very [scary|frightening] [movie|film]}
 D: 1
 W: 59
 
@@ -357,7 +388,7 @@ R: Эта куртка — хорошая защита от холода.
 r: Эта куртка (это) хорошая защита от холода
 r: Эта куртка хорошо защищает от холода
 E: This jacket is good protection against the cold.
-e: This jacket [is|gives] good protection [against|from] [the|] cold
+e: This jacket [is|gives|provides] good protection [against|from] [the|] cold
 e: This jacket protects (you) well [against|from] [the|] cold
 D: 2
 W: 20
@@ -391,15 +422,16 @@ r: У нас [есть|] достаточно [воды и продуктов|в
 r: Достаточно ли у нас [воды и продуктов|воды и еды|продуктов и воды|еды и воды]
 r: [У нас хватает|Хватает ли у нас] [воды и продуктов|воды и еды|продуктов и воды|еды и воды]
 E: Do we have enough water and food?
-e: [Do we have|Have we got] enough water and [food|groceries|provisions]
+e: [Do we have|Have we got] enough [water and [food|groceries|provisions]|[food|groceries|provisions] and water]
 D: 1
 W: 12
 
 R: На вокзале было очень много народу.
 r: {на [вокзале|станции] ; было (очень) много [народу|народа|людей]}
 E: There were a lot of people at the station.
-e: {there were [a lot of|lots of|so many|very many] people ; at the [station|train station|railroad station|railway station]}
+e: {there were [a lot of|lots of|so many|very many|many] people ; at the [station|train station|railroad station|railway station]}
 e: The [station|train station|railroad station|railway station] was very crowded
+e: It was very crowded at the [station|train station|railroad station|railway station]
 D: 1
 W: 27
 
@@ -408,9 +440,9 @@ r: Кроме Олега все курсанты сдали экзамен
 r: Все курсанты сдали экзамен кроме Олега
 r: Экзамен сдали все курсанты кроме Олега
 E: All the cadets except Oleg passed the exam.
-e: All [the|of the|] cadets [except|except for|but] Oleg passed the exam
+e: All [the|of the|] cadets [except|except for|but|apart from|aside from|other than] Oleg passed the exam
 e: All [the|of the|] cadets passed the exam except (for) Oleg
-e: Except for Oleg all [the|of the|] cadets passed the exam
+e: [Except for|Apart from|Aside from] Oleg all [the|of the|] cadets passed the exam
 D: 2
 W: 22
 
@@ -426,7 +458,7 @@ W: 60
 R: Я поеду с тобой, но при одном условии.
 r: (Я) [поеду|пойду] с [тобой|вами] но (только) [при одном условии|с одним условием]
 E: I'll go with you, but on one condition.
-e: I [will|am going to] [go|come] with you but (only) [on|under] one condition
+e: I [will|am going to] [go|come] with you (but) (only) [on|under] one condition
 D: 2
 W: 67 66
 
@@ -434,7 +466,7 @@ R: Мы будем вести переговоры при условии, что
 r: Мы [будем вести|проведём] переговоры при условии что никто не [пострадает|будет ранен]
 r: При условии что никто не [пострадает|будет ранен] мы [будем вести|проведём] переговоры
 E: We will negotiate on condition that no one gets hurt.
-e: We [will|are going to] [negotiate|hold talks|conduct negotiations|have talks] [on condition that|on the condition that|under the condition that|provided that|providing that|provided|as long as] [no one|nobody] [gets|is] [hurt|injured]
+e: We [will|are going to] [negotiate|hold talks|hold negotiations|conduct negotiations|have talks] [on condition that|on the condition that|under the condition that|provided that|providing that|provided|as long as] [no one|nobody] [gets|is] [hurt|injured]
 D: 3
 W: 68 37 57
 
@@ -454,8 +486,9 @@ R: Кроме русского, Нина знает испанский и нем
 r: Кроме русского (языка) Нина знает (ещё|также) испанский и немецкий (языки)
 r: Нина кроме русского (языка) знает (ещё|также) испанский и немецкий (языки)
 r: Нина знает испанский и немецкий (языки) кроме русского (языка)
+r: Кроме русского (языка) Нина также знает испанский и немецкий (языки)
 E: Besides Russian, Nina knows Spanish and German.
-e: {[besides|in addition to|apart from|aside from] Russian ; Nina [knows|speaks] Spanish and German}
+e: {[besides|in addition to|apart from|aside from] Russian ; Nina (also) [knows|speaks] Spanish and German}
 e: Nina [knows|speaks] Spanish and German as well as Russian
 D: 2
 W: 22
@@ -465,13 +498,15 @@ r: Он [достаточно хорошо говорит по-русски|го
 E: He speaks Russian well enough to work in Moscow.
 e: He speaks Russian [well enough|sufficiently well] to work in Moscow
 e: He speaks good enough Russian to work in Moscow
+e: His Russian is good enough for him to work in Moscow
 D: 3
 W: 12 74
 
 R: Сотрудник полиции спас ребёнка, который упал в реку.
 r: [Сотрудник полиции спас|Сотрудница полиции спасла|Полицейский спас] ребёнка [который упал в реку|упавшего в реку]
+r: [Сотрудник полиции спас|Сотрудница полиции спасла|Полицейский спас] упавшего в реку ребёнка
 E: A police officer saved a child who had fallen into the river.
-e: [A|The] [police officer|policeman] [saved|rescued] [a|the] child [who|that] [had fallen|fell] [into|in] the river
+e: [A|The] [police officer|policeman] [saved|rescued] [a|the] [child|kid] [who|that] [had fallen|fell] [into|in] the river
 D: 3
 W: 51 54
 
@@ -479,7 +514,7 @@ R: Если боевики нападут на город, армия защит
 r: Если боевики нападут на город (то|тогда) армия [защитит|будет защищать] [народ|людей]
 r: Армия [защитит|будет защищать] [народ|людей] если боевики нападут на город
 E: If the militants attack the city, the army will protect the people.
-e: {if [the|] [militants|insurgents|fighters] attack the [city|town] ; the army will [protect|defend] [the people|people]}
+e: {if [the|] [militants|insurgents|fighters] attack the [city|town] ; the army [will|is going to] [protect|defend] [the people|people]}
 D: 3
 W: 0 25 21 26
 
@@ -495,5 +530,6 @@ r: Я [никогда ничего|ничего никогда] не боялс�
 r: Я [никогда ничего|ничего никогда] не боялась [но|а] [тогда|в тот раз] [мне было страшно|я боялась]
 E: I was never afraid of anything, but that time I was scared.
 e: I [was never|had never been] [afraid|scared] of anything but [that time|then|at that time|at that moment] I was [scared|afraid|frightened]
+e: I [was never|had never been] [afraid|scared] of anything but I was [scared|afraid|frightened] [that time|then|at that time|at that moment]
 D: 3
 W: 3 60 59

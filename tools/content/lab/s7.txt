@@ -36,7 +36,7 @@
 Мы все {изучаем|изучать} один язык. = We are all studying the same language.
 Что {делает|делать} ваш сын? = What does your son do?
 
-# conj2 | Second conjugation, and писать, видеть | {Говорить}: {говорю}, {говоришь}, {говорят}. {Учить}: {учу}, {учишь}, {учат}. {Видеть}: {вижу}, {видишь}, {видят}. {Писать}: {пишу}, {пишешь}, {пишут}.
+# conj2 | Говорю, учу, вижу; пишу | {Говорить}: {говорю}, {говоришь}, {говорят}. {Учить}: {учу}, {учишь}, {учат}. {Видеть} too, with {д} → {ж} in the я-form: {вижу}, {видишь}, {видят}. {Писать} is first conjugation: {пишу}, {пишешь}, {пишут}.
 Я {говорю|говорить} по-русски. = I speak Russian.
 Ты {говоришь|говорить} по-испански? = Do you speak Spanish?
 Он {говорит|говорить} очень быстро. = He speaks very fast.
@@ -60,7 +60,7 @@
 Моя подруга {пишет|писать} статью о школе. = My friend is writing an article about the school.
 Мы {пишем|писать} упражнение. = We are writing an exercise.
 Вы {пишете|писать} по-русски? = Do you write in Russian?
-Они {пишут|писать} диктант. = They are writing a dictation.
+Они {пишут|писать} диктант. = They are taking a dictation.
 Преподаватель {говорит|говорить} медленно. = The teacher speaks slowly.
 Я плохо {вижу|видеть}. = I don't see well.
 Курсанты {пишут|писать} предложения. = The cadets are writing sentences.
@@ -89,14 +89,14 @@
 Я знаю эту {тему|тема}. = I know this topic.
 Курсант видит {доску|доска}. = The cadet sees the board.
 Она учит {букву|буква} «я». = She is learning the letter "я".
-Мы пишем {диктант|диктант}. = We are writing a dictation.
+Мы пишем {диктант|диктант}. = We are taking a dictation.
 Я вижу {дверь|дверь}. = I see a door.
 Он знает {физику|физика}. = He knows physics.
 Они изучают {экономику|экономика}. = They are studying economics.
 Дай, пожалуйста, {ручку|ручка}. = Give me a pen, please.
 Я вижу {бумагу|бумага} на столе. = I see paper on the table.
 Он читает {визитку|визитка}. = He is reading a business card.
-Мы знаем {политику|политика} плохо. = We know politics poorly.
+Мы знаем {политику|политика} плохо. = We don't know much about politics.
 Она видит {школу|школа}. = She can see the school.
 Ты знаешь эту {улицу|улица}? = Do you know this street?
 Я изучаю {карту|карта} города. = I am studying a map of the town.
@@ -128,7 +128,7 @@
 Это упражнения. Мы {их|они} делаем. = These are exercises. We are doing them.
 Вот ошибка. Вы {её|она} видите? = Here is a mistake. Do you see it?
 
-# po | По-русски or русский язык | After {говорить}, {читать}, {писать}, {понимать}: {по-русски}. After {изучать}, {знать}, {учить}: {русский язык}. | по-русски, русский язык, русски
+# po | По-русски or русский язык | After {говорить}, {читать}, {писать}, {понимать}: {по-русски}. After {изучать}, {знать}, {учить}: {русский язык}. {Понимать} takes either. | по-русски, русский язык, русски
 Дома я говорю {по-русски}. = At home I speak Russian.
 В институте я изучаю {русский язык}. = At the institute I am studying Russian.
 Она хорошо пишет {по-русски}. = She writes Russian well.
@@ -155,24 +155,24 @@
 Я хочу знать {испанский язык|по-испански|по-испански, испанская, испански}. = I want to know Spanish.
 
 # imp | Read! Write! Speak! | To one person you know well: {читай}, {пиши}, {говори}. To several people, or politely: add {-те}: {читайте}, {пишите}, {говорите}.
-Антон, {читай|читать} громко! = Anton, read loudly!
+Антон, {читай~читайте|читать} громко! = Anton, read loudly!
 Курсанты, {читайте|читать} текст. = Cadets, read the text.
-Анна, {пиши|писать} быстро. = Anna, write quickly.
-{Пишите|писать}, пожалуйста, по-русски. = Please write in Russian.
+Анна, {пиши~пишите|писать} быстро. = Anna, write quickly.
+{Пишите~Пиши|писать}, пожалуйста, по-русски. = Please write in Russian.
 Сын, {говори|говорить} медленно. = Son, speak slowly.
-{Говорите|говорить}, пожалуйста, громко. = Please speak loudly.
+{Говорите~Говори|говорить}, пожалуйста, громко. = Please speak loudly.
 Саша, {делай|делать} уроки! = Sasha, do your lessons!
 Студенты, {делайте|делать} упражнение пять. = Students, do exercise five.
 Оля, {слушай|слушать} внимательно. = Olya, listen carefully.
 {Слушайте|слушать} и отвечайте. = Listen and answer.
 Миша, {смотри|смотреть} на доску. = Misha, look at the board.
-{Смотрите|смотреть} сюда, пожалуйста. = Look here, please.
+{Смотрите~Смотри|смотреть} сюда, пожалуйста. = Look here, please.
 Дима, {учи|учить} слова каждый день. = Dima, learn words every day.
-{Учите|учить} новые слова, это важно. = Learn the new words; it is important.
-{Скажите|сказать}, пожалуйста, как по-русски «table»? = Tell me, please, what is the Russian for "table"?
+{Учите~Учи|учить} новые слова, это важно. = Learn the new words; it is important.
+{Скажите~Скажи|сказать}, пожалуйста, как по-русски «table»? = Tell me, please, what is the Russian for "table"?
 Маша, {изучай|изучать} языки! = Masha, study languages!
-{Читайте|читать} эту страницу ещё раз. = Read this page once more.
-{Пишите|писать} предложения в тетради. = Write the sentences in your notebooks.
+{Читайте~Читай|читать} эту страницу ещё раз. = Read this page once more.
+{Пишите~Пиши|писать} предложения в тетради. = Write the sentences in your notebooks.
 
 # kak | Хорошо or хороший | {Хорошо} and {плохо} say how something is done: {он хорошо говорит}. {Хороший} and {плохой} describe a noun: {хороший студент}.
 Он {хорошо|хороший|хороший, хорошая, хорошее} говорит по-русски. = He speaks Russian well.

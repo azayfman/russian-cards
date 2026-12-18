@@ -2,7 +2,7 @@
 Сейчас я {иду|ходить / идти} в библиотеку. = Right now I am walking to the library.
 Каждый день я {хожу|ходить / идти} в школу. = Every day I go to school.
 Куда ты {идёшь|ходить / идти}? — В гостиницу. = Where are you going? — To the hotel.
-Мы часто {ходим|ходить / идти} в кино. = We often go to the cinema.
+Мы часто {ходим|ходить / идти} в кино. = We often go to the movies.
 Смотри, вон {идёт|ходить / идти} наш преподаватель! = Look, there goes our teacher!
 Мой брат {ходит|ходить / идти} в бассейн каждую субботу. = My brother goes to the pool every Saturday.
 Мы {идём|ходить / идти} на площадь. Хотите с нами? = We are walking to the square. Want to come with us?
@@ -12,7 +12,7 @@
 Ты {ходишь|ходить / идти} в спортзал? — Да, три раза в неделю. = Do you go to the gym? — Yes, three times a week.
 Вы {идёте|ходить / идти} на урок? Он уже начался. = Are you going to class? It has already begun.
 Вчера мы {ходили|ходить / идти} в гости. = Yesterday we went visiting.
-Когда я его видел, он {шёл|ходить / идти} по проспекту. = When I saw him, he was walking along the avenue.
+Когда я его видел, он {шёл~ходил|ходить / идти|шли, ходили, идёт} по проспекту. = When I saw him, he was walking along the avenue.
 Я не люблю {ходить|ходить / идти} пешком. = I don't like walking.
 По субботам они {ходят|ходить / идти} на рынок. = On Saturdays they go to the market.
 Иногда я {хожу|ходить / идти} на работу пешком. = Sometimes I walk to work.
@@ -24,7 +24,7 @@
 
 # conj11 | Хожу, люблю, гуляю, думаю | {Ходить}: {хожу}, {ходишь}, {ходят}. {Любить}: {люблю}, {любишь}, {любят}. {Гулять}: {гуляю}. {Думать}: {думаю}. {Разговаривать}: {разговариваю}. {Рассказывать}: {рассказываю}.
 Я {хожу|ходить} в гостиницу каждый день: я там работаю. = I go to the hotel every day: I work there.
-Ты {ходишь|ходить} в кино? = Do you go to the cinema?
+Ты {ходишь|ходить} в кино? = Do you go to the movies?
 Он {ходит|ходить} очень быстро. = He walks very fast.
 Мы {ходим|ходить} на работу вместе. = We walk to work together.
 Вы {ходите|ходить} в церковь? = Do you go to church?
@@ -49,12 +49,12 @@
 О чём вы {разговариваете|разговаривать}? = What are you talking about?
 Они {разговаривают|разговаривать} по-русски. = They are talking in Russian.
 Он часто {рассказывает|рассказывать} о своей семье. = He often talks about his family.
-Я {рассказываю|рассказывать} о нашем городе. = I am telling about our town.
+Я {рассказываю|рассказывать} о нашем городе. = I am telling you about our town.
 Вы {рассказываете|рассказывать} очень интересно. = You tell it very interestingly.
 
 # o.prep | О + prepositional | «About» is {о} + prepositional: {о брате}, {о работе}, {о погоде}.
 Мы говорим о {работе|работа}. = We are talking about work.
-Он рассказывает о {брате|брат}. = He is telling about his brother.
+Он рассказывает о {брате|брат}. = He is telling us about his brother.
 Я думаю о {семье|семья}. = I am thinking about my family.
 Они разговаривают о {погоде|погода}. = They are talking about the weather.
 Что ты знаешь о {Москве|Москва}? = What do you know about Moscow?
@@ -65,26 +65,26 @@
 Я читаю книгу о {России|Россия}. = I am reading a book about Russia.
 Что вы думаете о новом {фильме|фильм}? = What do you think of the new film?
 Они разговаривают о {политике|политика}. = They are talking about politics.
-Бабушка рассказывает о {деревне|деревня}. = Grandmother is telling about the village.
+Бабушка рассказывает о {деревне|деревня}. = Grandmother is telling us about the village.
 Я ничего не знаю о {друге|друг} брата. = I know nothing about my brother's friend.
 Мы говорили о {сестре|сестра}. = We were talking about my sister.
 Он мечтает о {море|море}. = He dreams of the sea.
 Дети говорят о {собаке|собака}. = The children are talking about the dog.
 Что вы знаете о {гостинице|гостиница}? = What do you know about the hotel?
-Он рассказывает о новой {работе|работа}. = He is telling about his new job.
+Он рассказывает о новой {работе|работа}. = He is telling us about his new job.
 Я думаю о {маме|мама}. = I am thinking about Mom.
 Мы читали о {враче|врач} в газете. = We read about the doctor in the newspaper.
 Она рассказала о {площади|площадь} в центре города. = She told us about the square in the center of town.
 В газете пишут о {проспекте|проспект}. = They are writing about the avenue in the newspaper.
 Что ты знаешь о {музыке|музыка}? = What do you know about music?
 Мы разговаривали о {жизни|жизнь}. = We talked about life.
-Преподаватель рассказывает о {языке|язык}. = The teacher is telling about the language.
+Преподаватель рассказывает о {языке|язык}. = The teacher is telling us about the language.
 
 # o.ob | О or об | Before a consonant sound: {о}. Before a vowel sound (а, и, о, у, э): {об}. {О брате}, but {об Анне}, {об экзамене}. | о, об, в
 Вечером мы всегда говорим {о} работе. = In the evening we always talk about work.
 Мы говорим {об} экзамене. = We are talking about the exam.
 Дедушка часто рассказывает {о} брате. = Grandfather often tells about his brother.
-Он рассказывает {об} Анне. = He is telling about Anna.
+Он рассказывает {об} Анне. = He is telling us about Anna.
 Я думаю {об} уроке. = I am thinking about the lesson.
 Я думаю {о} школе. = I am thinking about school.
 Что ты знаешь {об} институте? = What do you know about the institute?
@@ -145,7 +145,7 @@
 Мне не {нравятся} такие разговоры. = I don't like such conversations.
 
 # freq | Всегда, часто, иногда, редко, никогда | From always to never: {всегда}, {часто}, {иногда}, {редко}, {никогда не}. | всегда, часто, иногда, редко, никогда
-Я {редко|-|часто, всегда, никогда} хожу в кино: раз в год. = I seldom go to the cinema: once a year.
+Я {редко|-|часто, всегда, никогда} хожу в кино: раз в год. = I seldom go to the movies: once a year.
 Он гуляет {часто}: почти каждый день. = He goes for walks often: almost every day.
 Она {всегда} говорит правду. Каждый раз. = She always tells the truth. Every time.
 Я {никогда} не курю. = I never smoke.
@@ -160,7 +160,7 @@
 Мы {часто|-|никогда, редко} гуляем на площади: мы живём рядом. = We often walk in the square: we live close by.
 Он {редко|-|всегда, часто, никогда} бывает дома: много работает. = He is seldom at home: he works a lot.
 
-# u.est | У меня есть, у него есть | «To have» is {у} + genitive pronoun + {есть}: {у меня}, {у тебя}, {у него}, {у неё}, {у нас}, {у вас}, {у них}.
+# u.est | У меня есть, у него есть | «To have» is {у} + genitive pronoun + {есть}: {у меня}, {у тебя}, {у него}, {у неё}, {у нас}, {у вас}, {у них}. After {у}, as after any preposition, {его}, {её}, {их} take н-: {у него}, not у его.
 У {меня|я} есть брат. = I have a brother.
 У {тебя|ты} есть близкий друг? = Do you have a close friend?
 У {него|он} есть машина. = He has a car.
@@ -173,8 +173,8 @@
 Мы рабочие. У {нас|мы} есть работа. = We are workers. We have work.
 Это мои знакомые. У {них|они} есть гостиница. = These are my acquaintances. They have a hotel.
 Я студент. У {меня|я} есть словарь. = I am a student. I have a dictionary.
-Ты врач? У {тебя|ты} есть время? = Are you a doctor? Do you have time?
-Вы бухгалтер? У {вас|вы} есть вопросы? = Are you an accountant? Do you have questions?
+Ты свободен? У {тебя|ты} есть время? = Are you free? Do you have time?
+Вы всё поняли? У {вас|вы} есть вопросы? = Did you understand everything? Do you have questions?
 
 # i.ni | И… и, ни… ни | «Both… and» is {и… и}. «Neither… nor» is {ни… ни}, with {не} on the verb. | и, ни, или
 У меня есть {и} брат, и сестра. = I have both a brother and a sister.
@@ -210,9 +210,9 @@
 Сегодня у нас {рабочая|рабочий} суббота. = Today is a working Saturday for us.
 Это {такая|такой} хорошая новость! = It is such good news!
 
-# kazhd | Каждый день, каждую неделю | «Every…» as a length of time stands in the accusative: {каждый день}, {каждую неделю}, {каждое утро}.
+# kazhd | Каждый день, каждую неделю | Time phrases with {каждый} «every» (and {весь} «all») stand in the accusative: {каждый день}, {каждую неделю}, {каждое утро}.
 Я гуляю {каждый день|каждый день}. = I go for a walk every day.
-Мы ходим в кино {каждую неделю|каждая неделя}. = We go to the cinema every week.
+Мы ходим в кино {каждую неделю|каждая неделя}. = We go to the movies every week.
 Он гуляет {каждое утро|каждое утро}. = He goes for a walk every morning.
 Она ходит на рынок {каждую субботу|каждая суббота}. = She goes to the market every Saturday.
 Мы разговариваем {каждый вечер|каждый вечер}. = We talk every evening.
@@ -229,11 +229,11 @@
 Он любит {читать|читать} газеты. = He likes reading newspapers.
 Мы любим {разговаривать|разговаривать} вечером. = We like to talk in the evening.
 Она любит {думать|думать} о будущем. = She likes thinking about the future.
-Дети любят {ходить|ходить} в кино. = Children love going to the cinema.
+Дети любят {ходить|ходить} в кино. = Children love going to the movies.
 Я люблю {музыку|музыка}. = I love music.
 Он любит {работу|работа}. = He loves his work.
 Мы любим {Москву|Москва}. = We love Moscow.
 Она любит {маму|мама}. = She loves her mom.
 Они любят {гостиницу|гостиница} у моря. = They love the hotel by the sea.
 Я люблю эту {площадь|площадь}. = I love this square.
-Он любит {рассказывать|рассказывать} о своей собаке. = He loves telling about his dog.
+Он любит {рассказывать|рассказывать} о своей собаке. = He loves telling people about his dog.

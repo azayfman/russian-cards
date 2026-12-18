@@ -30,7 +30,7 @@
 У меня денег {меньше|маленький}, чем у тебя. = I have less money than you.
 Сегодня я чувствую себя {лучше|хороший}. = Today I feel better.
 Погода стала ещё {хуже|плохой}. = The weather has become even worse.
-Эта монета гораздо {старее|старый|старая, старой, старейшая}, чем та. = This coin is much older than that one.
+Эта монета гораздо {старше|старый|старая, старой, старейшая}, чем та. = This coin is much older than that one.
 Жить в деревне {спокойнее|спокойный|спокойный, спокойно, спокойная}, чем в городе. = Life in the country is calmer than in town.
 Он {умнее|умный}, чем кажется. = He is cleverer than he seems.
 Этот фильм {скучнее|скучный}, чем книга. = This film is duller than the book.
@@ -44,7 +44,7 @@
 Ты умнее {брата|брат}. = You are cleverer than your brother.
 Эта девочка младше {сестры|сестра}. = This girl is younger than her sister.
 Он сильнее {тебя|ты}. = He is stronger than you.
-Здоровье дороже {золота|золото}. = Health is more expensive than gold.
+Здоровье дороже {золота|золото}. = Health is worth more than gold.
 Собака быстрее {человека|человек}. = A dog is faster than a man.
 Наша команда лучше {вас|вы}. = Our team is better than you.
 Они богаче {нас|мы}. = They are richer than us.
@@ -86,12 +86,12 @@
 
 # po.pl | По вечерам, по субботам | A repeated time is {по} + dative plural: {по вечерам} in the evenings, {по субботам} on Saturdays.
 По {вечерам|вечер} мы гуляем в парке. = In the evenings we walk in the park.
-По {утрам|утро} я бегаю. = In the mornings I go running.
+По {утра'м|утро|у'тра, утра'ми, утра'х} я бегаю. = In the mornings I go running.
 По {субботам|суббота} мы ходим на рынок. = On Saturdays we go to the market.
 По {воскресеньям|воскресенье} он ездит на охоту. = On Sundays he goes hunting.
 По {понедельникам|понедельник} музей закрыт. = On Mondays the museum is closed.
 По {ночам|ночь} здесь очень тихо. = At night it is very quiet here.
-По {пятницам|пятница} мы ходим в кино. = On Fridays we go to the cinema.
+По {пятницам|пятница} мы ходим в кино. = On Fridays we go to the movies.
 По {средам|среда} у нас физподготовка. = On Wednesdays we have PT.
 По {вторникам|вторник} она ходит в бассейн. = On Tuesdays she goes to the pool.
 По {четвергам|четверг} у него тренировка. = On Thursdays he has training.
@@ -128,7 +128,7 @@
 Брату {нужен} совет. = My brother needs advice.
 Нам {нужна} большая квартира. = We need a big apartment.
 Для похода {нужны} тёплые вещи. = Warm things are needed for the trek.
-Мне {нужно} молоко для каши. = I need milk for the porridge.
+Мне {нужно} молоко для каши. = I need milk for the hot cereal.
 Городу {нужен} новый стадион. = The town needs a new stadium.
 Детям {нужна} собака, говорит дочь. = "The children need a dog," says our daughter.
 Тебе {нужны} очки. = You need glasses.
@@ -142,7 +142,7 @@
 {Брату|брат} нужна машина. = My brother needs a car.
 {Мне|я} хочется спать. = I feel like sleeping.
 {Сестре|сестра} нужен отдых. = My sister needs a rest.
-{Ему|он} хочется чаю. = He feels like some tea.
+{Ему|он|он, его', него'} хочется чаю. = He feels like some tea.
 {Ей|она} хотелось пойти на прогулку. = She felt like going for a walk.
 {Нам|мы} нужны новые книги. = We need new books.
 {Тебе|ты} нужно больше общаться. = You need to socialize more.
@@ -152,7 +152,7 @@
 {Маме|мама} хочется тишины. = Mom longs for some quiet.
 {Подростку|подросток} нужны друзья. = A teenager needs friends.
 
-# svoj | Свой: one's own | {Свой} points back to the subject of its own clause, whoever that is: {я люблю свою работу}, {он любит свою жену}. It changes like {мой}.
+# svoj | Свой: one's own | {Свой} points back to the subject of its own clause, whoever that is: {я люблю свою работу}, {он любит свою жену}. It changes like {мой}. With {я}, {ты}, {мы}, {вы} the plain {мой}, {твой}, {наш}, {ваш} are also correct.
 Он любит {свою|свой} жену. = He loves his wife.
 Я взял {свой|свой} фотоаппарат. = I took my camera.
 Она потратила {свои|свой} деньги на книги. = She spent her money on books.
@@ -212,9 +212,9 @@
 Мы {собираемся|собираться} в поход. = We are getting ready for a trek.
 Я {решу|решить} это завтра. = I will decide that tomorrow.
 Ты {решишь|решить} эту проблему? = Will you solve this problem?
-Я {увлекаюсь|увлекаться} фотографией. = I am keen on photography.
-Чем ты {увлекаешься|увлекаться}? = What are you keen on?
-Мой сын {увлекается|увлекаться} охотой. = My son is keen on hunting.
+Я {увлекаюсь|увлекаться} фотографией. = I am really into photography.
+Чем ты {увлекаешься|увлекаться}? = What are you into?
+Мой сын {увлекается|увлекаться} охотой. = My son is really into hunting.
 Мы часто {общаемся|общаться} по телефону. = We often talk on the phone.
 Он {коллекционирует|коллекционировать} монеты. = He collects coins.
 Я {фотографирую|фотографировать} птиц. = I photograph birds.
@@ -246,14 +246,14 @@
 Вчера мы посмотрели новый фильм, и он нам очень {понравился|нравиться / понравиться}. = Yesterday we watched a new film, and we liked it very much.
 В школе ему {нравилась|нравиться / понравиться} история. = At school he liked history.
 В двадцать лет он {увлёкся|увлекаться / увлечься} фотографией и с тех пор не расстаётся с камерой. = At twenty he took up photography, and since then he has never been without a camera.
-В молодости она {увлекалась|увлекаться / увлечься} танцами. = In her youth she was keen on dancing.
+В молодости она {увлекалась|увлекаться / увлечься} танцами. = In her youth she was into dancing.
 Турист {сфотографи'ровал|фотографировать / сфотографировать|фотографировал, фотографировали, сфотографи'ровали} церковь и пошёл дальше. = The tourist took a photograph of the church and walked on.
 Музыка {помешала~мешала|мешать / помешать} мне, и я не закончил работу вовремя. = The music got in my way, and I did not finish the work on time.
 
 # vmesto | Вместо + genitive | {Вместо} «instead of» takes the genitive: {вместо чая}, {вместо брата}.
 Вместо {чая|чай} он пьёт сок. = Instead of tea he drinks juice.
 На охоту вместо {отца|отец} поехал дядя. = Instead of Father, my uncle went hunting.
-Вместо {прогулки|прогулка} мы пошли в кино. = Instead of a walk we went to the cinema.
+Вместо {прогулки|прогулка} мы пошли в кино. = Instead of a walk we went to the movies.
 Вместо {отдыха|отдых} он работал все выходные. = Instead of resting he worked all weekend.
 Она взяла куртку вместо {пальто|пальто|пальта', пальту', пальто'м}. = She took a jacket instead of a coat.
 Вместо {урока|урок} у нас была экскурсия. = Instead of a lesson we had an excursion.
@@ -263,16 +263,16 @@
 Вместо {сестры|сестра} пришла её подруга. = Instead of my sister, her friend came.
 
 # uvlek | Увлекаться + instrumental | What you are keen on stands in the instrumental: {увлекаться музыкой}, {спортом}, {охотой}.
-Мой брат увлекается {музыкой|музыка}. = My brother is keen on music.
-Она увлекается {спортом|спорт}. = She is keen on sport.
-Отец увлекается {охотой|охота}. = Father is keen on hunting.
-Моя жена увлекается {фотографией|фотография}. = My wife is keen on photography.
-Сын увлекается {футболом|футбол}. = My son is keen on soccer.
+Мой брат увлекается {музыкой|музыка}. = My brother is really into music.
+Она увлекается {спортом|спорт}. = She is really into sports.
+Отец увлекается {охотой|охота}. = Father is really into hunting.
+Моя жена увлекается {фотографией|фотография}. = My wife is really into photography.
+Сын увлекается {футболом|футбол}. = My son is really into soccer.
 Молодёжь увлекается {интернетом|интернет}. = Young people are absorbed in the internet.
-Он увлекается {историей|история}. = He is keen on history.
-Она увлеклась {театром|театр}. = She became keen on the theater.
-Дедушка увлекается {рыбалкой|рыбалка}. = Grandfather is keen on fishing.
-Наша дочь увлекается {плаванием|плавание}. = Our daughter is keen on swimming.
+Он увлекается {историей|история}. = He is really into history.
+Она увлеклась {театром|театр}. = She got into the theater.
+Дедушка увлекается {рыбалкой|рыбалка}. = Grandfather is really into fishing.
+Наша дочь увлекается {плаванием|плавание}. = Our daughter is really into swimming.
 
 # meshat | Мешать, разрешать + dative | The person disturbed or allowed stands in the dative: {не мешай брату}, {разрешил сыну}.
 Не мешай {брату|брат}: он занимается. = Don't disturb your brother: he is studying.

@@ -49,7 +49,25 @@ const EX = {
   past:['In the singular, past tense agrees with gender.','Он чита́л.','Она́ чита́ла.'],
   gender:['Он stands for a masculine noun, она for a feminine one, оно for a neuter one.','Где стол? — Он здесь.','Где кни́га? — Она́ здесь.'],
   dates:['Which date it is: the nominative. On a date: the genitive.','Сего́дня пя́тое ма́я.','Мы прие́хали пя́того ма́я.'],
-  about:['О and the prepositional: what you talk or think about.','Э́то моя́ семья́.','Я ду́маю о семье́.']
+  about:['О and the prepositional: what you talk or think about.','Э́то моя́ семья́.','Я ду́маю о семье́.'],
+  home:['Где? — дома, здесь, там. Куда? — домой, сюда, туда.','Я сейча́с до́ма.','Я иду́ домо́й.'],
+  motion:['Идти, ехать, лететь: one trip in one direction, under way. Ходить, ездить, летать: there and back, or again and again.','Сейча́с я иду́ в магази́н.','Я ча́сто хожу́ в магази́н.'],
+  refl:['Without -ся the verb takes an object. With -ся it does not: the action stays with the subject.','Я начина́ю уро́к.','Уро́к начина́ется.'],
+  learn:['Учить takes an object: what you learn, or whom you teach. Учиться: to study somewhere, or, with an infinitive, to learn how.','Я учу́ но́вые слова́.','Я учу́сь в шко́ле.'],
+  can:['Мочь: something allows it, or does not. Уметь: you have learned how.','Сего́дня я не могу́ пла́вать: вода́ холо́дная.','Я уме́ю пла́вать.'],
+  pos:['Лежать: lying flat. Стоять: standing upright. Висеть: hanging.','Кни́га лежи́т на столе́.','Ла́мпа виси́т над столо́м.'],
+  putv:['Положить: to lay flat. Поставить: to stand upright. Повесить: to hang.','Я положи́л кни́гу на стол.','Я поста́вил ва́зу на стол.'],
+  genadj:['The adjective takes the case of its noun: after до, от, у, нет and the like, the genitive.','Э́то но́вый дом.','Мы живём недалеко́ от но́вого до́ма.'],
+  kot:['Который takes the gender and number of the noun it stands for, and the case its own clause needs.','Э́то друг, кото́рый живёт в Москве́.','Э́то друг, кото́рого я давно́ зна́ю.'],
+  cmp:['Than: чем and the nominative, or the genitive with no чем.','Брат вы́ше, чем я.','Брат вы́ше меня́.'],
+  zhen:['Жениться на and the prepositional, of a man. Выйти замуж за and the accusative, of a woman.','Ива́н жени́лся на Ма́ше.','Ма́ша вы́шла за́муж за Ива́на.'],
+  izza:['Из-за and the genitive: the cause of something bad. Благодаря and the dative: the cause of something good.','Мы опозда́ли из-за дождя́.','Мы успе́ли благодаря́ дру́гу.'],
+  svoj:['Свой points back to the subject of its own clause. Его, её and их point to someone else.','Ива́н чита́ет свою́ кни́гу.','Ива́н чита́ет его́ кни́гу.'],
+  tonib:['-то: one particular person or thing the speaker does not name. -нибудь: any one at all, in a question, a request or the future.','Кто́-то звони́л тебе́.','Тебе́ кто́-нибудь звони́л?'],
+  chtoby:['Что reports a fact. Чтобы states what someone wants done, with the past tense when someone else is to act.','Он сказа́л, что брат пришёл.','Он сказа́л, что́бы брат пришёл.'],
+  pa:['An active participle stands for который and a verb.','Челове́к, кото́рый чита́ет газе́ту, — мой брат.','Челове́к, чита́ющий газе́ту, — мой брат.'],
+  pp:['A short passive participle is the predicate. A long one describes a noun and agrees with it.','Догово́р подпи́сан.','Догово́р, подпи́санный вчера́, уже́ де́йствует.'],
+  ger:['An imperfective gerund: while doing. A perfective gerund: having done, before the main action.','Чита́я газе́ту, он пил ко́фе.','Прочита́в газе́ту, он пошёл на рабо́ту.']
 };
 const TAGS = {};
 const put = (pair, keys) => keys.split(' ').forEach(k => TAGS[k] = pair);
@@ -67,7 +85,13 @@ put('acc','acc acc.adj acc9 acc13 acc.obj acc.food acc.pl acc.pron'); put('time'
 put('conj','conj conj1 conj2 conj8 conj9 conj11 conj12 conj13 conj16 conj21 conj23 conj24 conj26 conj27 conj29 conj30 conj32 conj33 conj34 conj35 conj37 conj38 conj101 conj102 conj103 conj104 conj105 conj106 conj107 conj108 conj109 conj.impf conj.pf pres14 zhit rabotat idti give moch.conj budu.conj pos.conj came.conj bring.conj carry.conj refl.conj motion.pres pref.pres pref.fut');
 put('past','past byl past.pf refl.past poiti.past carry.past past104 rod');
 put('gender','gender on on3'); put('dates','dates'); put('about','o.prep');
+put('home','doma zdes tam3 zdes3'); put('motion','hodit ezdit letat plavat begat nosit vodit'); put('refl','refl.choice recip'); put('learn','uchit'); put('can','moch.umet');
+put('pos','pos.sg pos.pl'); put('genadj','gen.adj gen.adj.m gen.adj.f'); put('kot','kot.nom kot.case kot101'); put('cmp','cmp.gen comp.gen');
+put('zhen','zhen.case zhen'); put('izza','izza izza.case'); put('svoj','svoj svoj.ego svoj102'); put('tonib','to.nibud'); put('chtoby','chtoby.past chto.chtoby');
+put('pa','pa.pres pa.past'); put('pp','pp.pres pp.past short short.long part101 part103 part104 part105 part106 part107 part108 part109'); put('ger','va.impf va.pf va.pair');
 TAGS['9:skolko'] = '';      // lesson 9 drills много and мало as adverbs, with no noun after them
+TAGS['24:put'] = 'putv'; TAGS['35:put'] = '';      // the same key: положить / поставить in lesson 24, the noun путь in lesson 35
+TAGS['22:zhen'] = '';      // lesson 22's zhen is женат / замужем, the short forms, not the verbs
 export const examplePair = (tag, n) => EX[(n != null && (n + ':' + tag) in TAGS) ? TAGS[n + ':' + tag] : TAGS[tag]] || null;
 
 const common = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return i; };

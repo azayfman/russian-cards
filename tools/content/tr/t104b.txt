@@ -5,6 +5,7 @@ r: Много птиц живёт в этом болоте
 E: Many birds live in this swamp.
 e: [Many|A lot of|Lots of] birds live in this [swamp|wetland|marsh|bog]
 e: There are [many|a lot of|lots of] birds [living|] in this [swamp|wetland|marsh|bog]
+e: In this [swamp|wetland|marsh|bog] there are [many|a lot of|lots of] birds
 e: This [swamp|wetland|marsh|bog] is home to [many|a lot of|lots of] birds
 D: 1
 W: 1
@@ -12,9 +13,10 @@ W: 1
 R: В заповеднике поймали браконьера.
 r: {в заповеднике ; поймали браконьера}
 r: [Браконьер был пойман в заповеднике|В заповеднике был пойман браконьер|Браконьера поймали в заповеднике]
+r: [В заповеднике пойман браконьер|Браконьер пойман в заповеднике]
 E: A poacher was caught in the nature reserve.
-e: {[a|the] poacher was caught ; in [the|a] [nature reserve|reserve|wildlife reserve|nature preserve|preserve|wildlife preserve|sanctuary|wildlife sanctuary|nature sanctuary]}
-e: {they caught [a|the] poacher ; in [the|a] [nature reserve|reserve|wildlife reserve|nature preserve|preserve|wildlife preserve|sanctuary|wildlife sanctuary|nature sanctuary]}
+e: {[a|the] poacher [was caught|has been caught|got caught] ; in [the|a] [nature reserve|reserve|wildlife reserve|nature preserve|preserve|wildlife preserve|sanctuary|wildlife sanctuary|nature sanctuary]}
+e: {they [caught|have caught] [a|the] poacher ; in [the|a] [nature reserve|reserve|wildlife reserve|nature preserve|preserve|wildlife preserve|sanctuary|wildlife sanctuary|nature sanctuary]}
 D: 1
 W: 2 22
 
@@ -33,20 +35,29 @@ e: [These|Those] birds will [soon die out|die out soon|soon become extinct|becom
 e: Soon [these|those] birds will [die out|become extinct|go extinct]
 e: [These|Those] birds are going to [die out|become extinct|go extinct] soon
 e: [These|Those] birds are soon going to [die out|become extinct|go extinct]
+e: Soon [these|those] birds are going to [die out|become extinct|go extinct]
+e: [These|Those] birds will [soon be extinct|be extinct soon]
+e: Soon [these|those] birds will be extinct
 D: 1
 W: 10
 
 R: Куда исчезла вся рыба из этой реки?
-r: [Куда из этой реки исчезла вся рыба|Куда исчезли все рыбы из этой реки]
+r: Куда [исчезла|ушла] вся рыба из этой реки
+r: Куда из этой реки [исчезла|ушла] вся рыба
+r: Куда [исчезла|ушла] из этой реки вся рыба
+r: Куда исчезла вся рыба в этой реке
+r: Куда исчезли все рыбы [из этой реки|в этой реке]
 E: Where did all the fish in this river go?
 e: Where did all [the|of the] fish [in|from|of] this river [go|disappear|disappear to|vanish|vanish to]
 e: Where have all [the|of the] fish [in|from|of] this river [gone|disappeared|disappeared to|vanished|vanished to]
+e: Where has all [the|of the] fish [in|from|of] this river [gone|disappeared|disappeared to|vanished|vanished to]
 D: 2
 W: 26
 
 R: Власти запретили промысел рыбы в этом озере.
-r: {власти запретили [промысел рыбы|рыбный промысел] ; в этом озере}
-r: Власти запретили в этом озере [промысел рыбы|рыбный промысел]
+r: {власти запретили [промысел рыбы|рыбный промысел|промысел] ; [в|на] этом озере}
+r: Власти запретили [в|на] этом озере [промысел рыбы|рыбный промысел|промысел]
+r: [Промысел рыбы|Рыбный промысел] [в|на] этом озере [запрещён|был запрещён] властями
 E: The authorities have banned commercial fishing in this lake.
 e: {[the|] authorities [have banned|banned|have prohibited|prohibited|have forbidden|forbade|have outlawed|outlawed] commercial fishing ; [in|on] this lake}
 e: Commercial fishing [in|on] this lake [has been|was] [banned|prohibited|forbidden|outlawed] by the authorities
@@ -57,19 +68,22 @@ R: Учёные изучают причины гибели рыбы в реке.
 r: Учёные изучают причины гибели [рыбы|рыб] в реке
 E: Scientists are studying the causes of the fish deaths in the river.
 e: [The|] scientists [are studying|study|are investigating|investigate|are looking into|are examining|examine] the [causes of|reasons for] the [death|deaths|die-off] of [the|] fish in the river
-e: [The|] scientists [are studying|study|are investigating|investigate|are looking into|are examining|examine] the [causes of|reasons for] the fish [deaths|kill|die-off] in the river
+e: [The|] scientists [are studying|study|are investigating|investigate|are looking into|are examining|examine] the [causes of|reasons for] [the fish deaths|fish deaths|fish death|the fish kill|the fish die-off] in the river
 e: [The|] scientists [are studying|are investigating|are looking into|are trying to find out] why [the|] fish [are dying|have been dying|died|have died] in the river
 D: 2
 W: 17
 
 R: Браконьерство — главная причина исчезновения этих зверей.
-r: Браконьерство (это) главная причина исчезновения этих [зверей|животных]
-r: Браконьерство является главной причиной исчезновения этих [зверей|животных]
-r: Главная причина исчезновения этих [зверей|животных] (это) браконьерство
+r: Браконьерство (это) [главная|основная] причина [исчезновения|вымирания] этих [зверей|животных]
+r: Браконьерство является [главной|основной] причиной [исчезновения|вымирания] этих [зверей|животных]
+r: [Главная|Основная] причина [исчезновения|вымирания] этих [зверей|животных] (это) браконьерство
+r: [Главной|Основной] причиной [исчезновения|вымирания] этих [зверей|животных] является браконьерство
 E: Poaching is the main cause of the extinction of these animals.
 e: Poaching is the [main|primary|chief|principal|leading] [cause of|reason for] the [extinction|disappearance] of these [animals|wild animals|beasts]
 e: The [main|primary|chief|principal|leading] [cause of|reason for] the [extinction|disappearance] of these [animals|wild animals|beasts] is poaching
 e: Poaching is the [main|primary|chief|principal|leading] reason [why|] these [animals|wild animals|beasts] are [disappearing|dying out|going extinct|becoming extinct]
+e: Poaching is the [main|primary|chief|principal|leading] [cause of|reason for] these [animals'|wild animals'] [extinction|disappearance]
+e: The [main|primary|chief|principal|leading] reason [why|] these [animals|wild animals|beasts] are [disappearing|dying out|going extinct|becoming extinct] is poaching
 D: 2
 W: 3 27
 
@@ -82,13 +96,16 @@ e: It is [hard|difficult] for me to breathe
 e: I [find it|am finding it] [hard|difficult] to breathe
 e: I [have|am having] [trouble|difficulty|a hard time] breathing
 e: Breathing is [hard|difficult] for me
+e: I find breathing [hard|difficult]
 D: 1
 W: 18
 
 R: Алмаз — это чистый углерод.
 r: Алмаз (это) чистый углерод
+r: Алмаз является чистым углеродом
 E: Diamond is pure carbon.
-e: [Diamond is|A diamond is|Diamonds are] [pure carbon|made of pure carbon|made up of pure carbon|composed of pure carbon]
+e: [Diamond is|A diamond is|Diamonds are] [pure carbon|made of pure carbon|made from pure carbon|made up of pure carbon|composed of pure carbon]
+e: [Diamond consists|A diamond consists|Diamonds consist] of pure carbon
 D: 1
 W: 49
 
@@ -105,47 +122,52 @@ W: 28
 R: Врач сказал, что у меня слабые лёгкие.
 r: [Врач|Доктор] [сказал|сказала] (мне) что у меня слабые лёгкие
 E: The doctor said I have weak lungs.
-e: [The|My|A] doctor [said|told me] [that|] I [have|had] weak lungs
+e: [The|My|A] doctor [said|told me] [that|] I [have|had|have got] weak lungs
 e: [The|My|A] doctor [said|told me] [that|] my lungs [are|were] weak
 D: 2
 W: 30
 
 R: Выхлопные газы особенно вредны для детей.
-r: [Для детей выхлопные газы особенно вредны|Выхлопные газы вредны особенно для детей]
+r: [Для детей выхлопные газы особенно вредны|Выхлопные газы вредны особенно для детей|Выхлопные газы для детей особенно вредны]
 E: Exhaust fumes are especially harmful to children.
 e: Exhaust [fumes|gases] are [especially|particularly] [harmful to|harmful for|bad for] [children|kids]
-e: Exhaust is [especially|particularly] [harmful to|harmful for|bad for] [children|kids]
+e: Exhaust (gas) is [especially|particularly] [harmful to|harmful for|bad for] [children|kids]
 D: 2
 W: 16
 
 R: Вчера на заводе произошёл выброс ядовитого газа.
-r: [Вчера на заводе|На заводе вчера] [произошёл|был] выброс ядовитого газа
+r: [Вчера на заводе|На заводе вчера] [произошёл|был|случился] выброс ядовитого газа
+r: Вчера [произошёл|был|случился] выброс ядовитого газа на заводе
 E: Yesterday there was a release of toxic gas at the plant.
 e: {yesterday ; there was a [release|leak|discharge] of [toxic|poisonous] gas at [the|a] [plant|factory]}
 e: {yesterday ; there was an emission of [toxic|poisonous] gas at [the|a] [plant|factory]}
-e: {yesterday ; there was a [toxic|poisonous] gas [release|leak] at [the|a] [plant|factory]}
+e: {yesterday ; there was a [toxic|poisonous] gas [release|leak|emission] at [the|a] [plant|factory]}
+e: {yesterday ; a [release|leak|discharge] of [toxic|poisonous] gas [occurred|happened] at [the|a] [plant|factory]}
+e: {yesterday ; a [toxic|poisonous] gas [release|leak] [occurred|happened] at [the|a] [plant|factory]}
 e: {yesterday ; [toxic|poisonous] gas [was released|leaked|escaped] at [the|a] [plant|factory]}
 D: 2
 W: 9 51 14
 
 R: Главный источник загрязнения воздуха в городе — машины.
-r: Главный источник загрязнения воздуха в городе (это) [машины|автомобили]
-r: В городе главный источник загрязнения воздуха (это) [машины|автомобили]
-r: [Машины|Автомобили] (это) главный источник загрязнения воздуха в городе
-r: [Машины|Автомобили] являются главным источником загрязнения воздуха в городе
+r: [Главный|Основной] источник загрязнения воздуха в городе (это) [машины|автомобили]
+r: В городе [главный|основной] источник загрязнения воздуха (это) [машины|автомобили]
+r: [Машины|Автомобили] (это) [главный|основной] источник загрязнения воздуха в городе
+r: [Машины|Автомобили] являются [главным|основным] источником загрязнения воздуха в городе
+r: [Главным|Основным] источником загрязнения воздуха в городе являются [машины|автомобили]
 E: The main source of air pollution in the city is cars.
 e: The [main|primary|chief|principal|leading] source of air pollution in the [city|town] is [cars|automobiles]
 e: [Cars|Automobiles] are the [main|primary|chief|principal|leading] source of air pollution in the [city|town]
+e: The [city's|town's] [main|primary|chief|principal|leading] source of air pollution is [cars|automobiles]
 e: In the [city|town] [the [main|primary|chief|principal|leading] source of air pollution is [cars|automobiles]|[cars|automobiles] are the [main|primary|chief|principal|leading] source of air pollution]
 D: 2
 W: 25 21
 
 R: Летом на наших улицах столько пыли, что трудно дышать.
-r: [Летом на наших улицах|На наших улицах летом] [столько|так много] пыли что [трудно|тяжело] дышать
+r: [Летом на наших улицах|На наших улицах летом] [столько|так много] пыли что [[трудно|тяжело] дышать|дышать [трудно|тяжело]]
 E: In summer there is so much dust on our streets that it's hard to breathe.
-e: {in [the|] summer ; there is so much dust [on|in] our streets} that it is [hard|difficult] to breathe
-e: In [the|] summer our streets are so dusty that it is [hard|difficult] to breathe
-e: Our streets are so dusty in [the|] summer that it is [hard|difficult] to breathe
+e: {[in summer|in the summer|during the summer|during summer] ; there is so much dust [on|in] our streets} that [it is [hard|difficult] to breathe|breathing is [hard|difficult]]
+e: [In summer|In the summer|During the summer|During summer] our streets are so dusty that [it is [hard|difficult] to breathe|breathing is [hard|difficult]]
+e: Our streets are so dusty [in summer|in the summer|during the summer|during summer] that [it is [hard|difficult] to breathe|breathing is [hard|difficult]]
 D: 3
 W: 44 18
 
@@ -154,25 +176,33 @@ W: 44 18
 R: Не выбрасывай старую одежду!
 r: Не выбрасывай [свою|твою|] старую одежду
 r: Не выбрасывайте [свою|вашу|] старую одежду
+r: [Свою|Твою|] старую одежду не выбрасывай
+r: [Свою|Вашу|] старую одежду не выбрасывайте
 E: Don't throw away your old clothes!
-e: Do not throw [away|out] [your|the|] old clothes
-e: Do not throw [your|the|] old clothes [away|out]
+e: Do not throw [away|out] [your|the|] old [clothes|clothing]
+e: Do not throw [your|the|] old [clothes|clothing] [away|out]
 D: 1
 W: 8
 
 R: Куда выбросить этот мусор?
 r: [Куда (мне) выбросить этот мусор|Куда (мне) этот мусор выбросить|Куда можно выбросить этот мусор]
+r: Куда я [должен|должна] выбросить этот мусор
 E: Where should I throw this garbage away?
 e: Where [should|do|can] [I|we] throw [away|out|] this [garbage|trash|rubbish]
 e: Where [should|do|can] [I|we] throw this [garbage|trash|rubbish] [away|out|]
+e: Where should this [garbage|trash|rubbish] be thrown [away|out|]
 D: 1
 W: 8 31
 
 R: Сжигать мусор во дворе запрещено.
 r: [Сжигать мусор во дворе|Во дворе сжигать мусор] [запрещено|нельзя]
 r: [Запрещено|Нельзя] сжигать мусор во дворе
+r: Во дворе [запрещено|нельзя] сжигать мусор
+r: Сжигание мусора во дворе запрещено
 E: Burning garbage in the yard is prohibited.
-e: Burning [garbage|trash|rubbish] in the [yard|courtyard] is [prohibited|forbidden|banned|not allowed|not permitted]
+e: [Burning [garbage|trash|rubbish]|Garbage burning|Trash burning] in the [yard|courtyard] is [prohibited|forbidden|banned|not allowed|not permitted]
+e: Burning [garbage|trash|rubbish] is [prohibited|forbidden|banned|not allowed|not permitted] in the [yard|courtyard]
+e: In the [yard|courtyard] burning [garbage|trash|rubbish] is [prohibited|forbidden|banned|not allowed|not permitted]
 e: It is [prohibited|forbidden|not allowed|not permitted] to burn [garbage|trash|rubbish] in the [yard|courtyard]
 e: You [can not|may not|must not|are not allowed to] burn [garbage|trash|rubbish] in the [yard|courtyard]
 D: 1
@@ -180,20 +210,24 @@ W: 46 31
 
 R: Половину бытовых отходов можно переработать.
 r: Половину бытовых отходов можно перерабатывать
-r: Можно переработать половину бытовых отходов
+r: Можно [переработать|перерабатывать] половину бытовых отходов
 r: Половина бытовых отходов может быть переработана
 E: Half of household waste can be recycled.
-e: Half [of|of the|the] [household|domestic|consumer] waste can be recycled
-e: [You|We|One] can recycle half [of|of the|the] [household|domestic|consumer] waste
+e: Half [of|of the|the] [household waste|domestic waste|consumer waste|household garbage|household trash] can be recycled
+e: [You|We|One] can recycle half [of|of the|the] [household waste|domestic waste|consumer waste|household garbage|household trash]
+e: It is possible to recycle half [of|of the|the] [household waste|domestic waste|consumer waste|household garbage|household trash]
 D: 2
 W: 5 4 39
 
 R: Солдаты весь день очищали дорогу от снега.
-r: {весь день ; солдаты [очищали|чистили] дорогу от снега}
-r: Солдаты весь день [очищали|чистили] дорогу от снега
+r: {[весь день|целый день] ; солдаты [очищали|чистили] дорогу от снега}
+r: Солдаты [весь день|целый день] [очищали|чистили] дорогу от снега
+r: {[весь день|целый день] ; солдаты убирали снег с дороги}
+r: Солдаты [весь день|целый день] убирали снег с дороги
+r: Солдаты провели [весь день|целый день] очищая дорогу от снега
 E: The soldiers spent the whole day clearing snow off the road.
-e: [The|] soldiers spent [all day|the whole day|the entire day] clearing [snow [off|from] the road|the road of snow]
-e: {[all day|the whole day|all day long] ; [the|] soldiers [were clearing|cleared] [snow [off|from] the road|the road of snow]}
+e: [The|] soldiers spent [all day|all day long|the whole day|the entire day] clearing [[the|] snow [off|from] the road|the road of snow]
+e: {[all day|the whole day|all day long|the entire day] ; [the|] soldiers [were clearing|cleared] [[the|] snow [off|from] the road|the road of snow]}
 D: 2
 W: 36
 
@@ -201,9 +235,12 @@ R: Мусор, который нельзя переработать, сжига�
 r: Мусор который [нельзя переработать|невозможно переработать] [сжигают|сжигается] за городом
 r: Мусор который не может быть переработан [сжигают|сжигается] за городом
 r: За городом сжигают мусор который [нельзя переработать|невозможно переработать]
+r: Мусор который переработать нельзя [сжигают|сжигается] за городом
 E: Garbage that can't be recycled is burned outside the city.
-e: [The|] [garbage|trash|rubbish|waste] [that|which] can not be recycled is burned [outside the city|outside the town|outside town|outside of town|outside of the city|out of town]
-e: They burn [the|] [garbage|trash|rubbish|waste] [that|which] can not be recycled [outside the city|outside the town|outside town|outside of town|outside of the city|out of town]
+e: [The|] [garbage|trash|rubbish|waste] [that|which] can not be recycled [is burned|gets burned|is incinerated] [outside the city|outside the town|outside town|outside of town|outside of the city|out of town]
+e: They [burn|incinerate] [the|] [garbage|trash|rubbish|waste] [that|which] can not be recycled [outside the city|outside the town|outside town|outside of town|outside of the city|out of town]
+e: [Outside the city|Outside the town|Outside town|Outside of town|Outside of the city|Out of town] they [burn|incinerate] [the|] [garbage|trash|rubbish|waste] [that|which] can not be recycled
+e: [Non-recyclable|Nonrecyclable] [garbage|trash|rubbish|waste] [is burned|gets burned|is incinerated] [outside the city|outside the town|outside town|outside of town|outside of the city|out of town]
 D: 3
 W: 31 39 46
 
@@ -212,8 +249,9 @@ W: 31 39 46
 R: Не ешь эти грибы, они ядовитые!
 r: Не [ешь|ешьте] эти грибы они [ядовитые|ядовиты]
 r: Эти грибы [ядовитые|ядовиты] не [ешь|ешьте] их
+r: Не [ешь|ешьте] эти грибы потому что они [ядовитые|ядовиты]
 E: Don't eat these mushrooms, they're poisonous!
-e: Do not eat [these|those] mushrooms they are [poisonous|toxic]
+e: Do not eat [these|those] mushrooms [because|] they are [poisonous|toxic]
 e: [These|Those] mushrooms are [poisonous|toxic] do not eat them
 D: 1
 W: 51
@@ -222,13 +260,14 @@ R: Ядерные отходы опасны тысячи лет.
 r: Ядерные отходы [опасны|остаются опасными] [тысячи лет|в течение тысяч лет]
 r: Ядерные отходы тысячи лет [опасны|остаются опасными]
 E: Nuclear waste is dangerous for thousands of years.
-e: Nuclear waste [is|remains|stays] [dangerous|hazardous] for thousands of years
+e: [Nuclear waste [is|remains|stays]|Nuclear wastes [are|remain|stay]] [dangerous|hazardous] for thousands of years
 D: 1
 W: 52 35
 
 R: В нашем саду мы не используем яды.
-r: {в нашем саду ; мы не используем [яды|ядов|яд]}
-r: Мы в нашем саду не используем [яды|ядов|яд]
+r: {в [нашем|своём] саду ; мы не используем [яды|ядов|яд]}
+r: Мы в [нашем|своём] саду не используем [яды|ядов|яд]
+r: {в [нашем|своём] саду ; мы не пользуемся [ядами|ядом]}
 E: We don't use poisons in our garden.
 e: {we do not use [poison|poisons|any poison|any poisons] ; in our garden}
 e: {we use no [poison|poisons] ; in our garden}
@@ -237,16 +276,19 @@ W: 50
 
 R: Ядовитые отходы отравили всю рыбу в озере.
 r: [В озере ядовитые отходы отравили всю рыбу|Ядовитые отходы отравили в озере всю рыбу]
+r: Ядовитые отходы отравили всех рыб в озере
+r: Вся рыба в озере была отравлена ядовитыми отходами
 E: Toxic waste poisoned all the fish in the lake.
-e: [The|] [toxic|poisonous] waste [poisoned|has poisoned] [all the|all of the|all] fish in the lake
+e: [[The|] [toxic|poisonous] waste [poisoned|has poisoned]|[Toxic|Poisonous] wastes [poisoned|have poisoned]] [all the|all of the|all] fish in the lake
+e: [All the|All of the|All] fish in the lake [were|have been] poisoned by [the|] [toxic|poisonous] [waste|wastes]
 D: 2
 W: 34 51 35
 
 R: Учёные нашли в почве вредные вещества.
-r: Учёные [нашли|обнаружили] [в почве вредные вещества|вредные вещества в почве]
-r: В почве учёные [нашли|обнаружили] вредные вещества
+r: Учёные [нашли|обнаружили] [в [почве|земле] вредные вещества|вредные вещества в [почве|земле]]
+r: В [почве|земле] учёные [нашли|обнаружили] вредные вещества
 E: Scientists found harmful substances in the soil.
-e: {[the|] scientists [found|have found|discovered|have discovered|detected|have detected] [harmful|hazardous] substances ; in the soil}
+e: {[the|] scientists [found|have found|discovered|have discovered|detected|have detected] [harmful|hazardous] [substances|materials] ; in the soil}
 D: 2
 W: 7 6 42
 
@@ -254,60 +296,71 @@ R: Туристы часто загрязняют берега рек и озё�
 r: [Туристы часто|Часто туристы] загрязняют берега [рек и озёр|озёр и рек]
 E: Tourists often pollute the banks of rivers and lakes.
 e: [Tourists often|Tourists frequently|Often tourists|Frequently tourists] pollute the [banks|shores] of [rivers and lakes|lakes and rivers]
-e: Tourists [often|frequently] pollute [river and lake shores|riverbanks and lakeshores|river banks and lake shores|the banks of rivers and the shores of lakes]
+e: Tourists [often|frequently] pollute [the|] [river and lake shores|riverbanks and lakeshores|river banks and lake shores]
+e: Tourists [often|frequently] pollute the banks of rivers and the shores of lakes
 D: 2
 W: 20
 
 R: После наводнения возникла угроза заражения воды.
-r: {после наводнения ; [возникла|появилась|была] угроза заражения воды}
+r: {после наводнения ; [возникла|появилась|была] угроза [заражения|загрязнения] воды}
 E: After the flood, there was a threat of water contamination.
-e: {after [the|a] flood ; there was a [threat|danger|risk] of [water contamination|contamination of the water|the water being contaminated]}
-e: {after [the|a] flood ; a [threat|danger|risk] of [water contamination|contamination of the water] [arose|appeared|emerged]}
+e: {after [the flood|a flood|the flooding] ; there was a [threat|danger|risk] of [water contamination|contamination of the water|the water being contaminated]}
+e: {after [the flood|a flood|the flooding] ; a [threat|danger|risk] of [water contamination|contamination of the water] [arose|appeared|emerged]}
 D: 2
 W: 23
 
 R: После аварии на заводе сорок человек попали в больницу с отравлением.
 r: {после аварии на заводе ; [сорок|40] человек [попали|попало] в больницу с отравлением}
+r: {после аварии на заводе ; [сорок|40] человек [оказались|оказалось] в больнице с отравлением}
+r: {после аварии на заводе ; [сорок|40] человек с отравлением [попали|попало] в больницу}
+r: После аварии на заводе в больницу с отравлением [попали|попало] [сорок|40] человек
 E: After the accident at the plant, forty people ended up in the hospital with poisoning.
-e: {after [the|an] accident at the [plant|factory] ; forty people [ended up|landed] in [the|] hospital with poisoning}
-e: {after [the|an] accident at the [plant|factory] ; forty people [were taken|went] to [the|] hospital with poisoning}
-e: {after [the|an] accident at the [plant|factory] ; forty people were hospitalized with poisoning}
+e: {[after [the|an] accident at the [plant|factory]|after the [plant|factory] accident] ; forty people [ended up|landed] in [the|] hospital with poisoning}
+e: {[after [the|an] accident at the [plant|factory]|after the [plant|factory] accident] ; forty people [were taken|went|were admitted] to [the|] hospital with poisoning}
+e: {[after [the|an] accident at the [plant|factory]|after the [plant|factory] accident] ; forty people were hospitalized with poisoning}
 D: 3
 W: 33
 
 # v.climate | Climate, ice and fuel | Global warming, acid rain, melting, fuel and emissions
 
 R: Мороженое растаяло, пока мы шли домой.
-r: Пока мы шли домой мороженое растаяло
+r: Мороженое растаяло [пока|когда] мы шли [домой|домой пешком|пешком домой]
+r: [Пока|Когда] мы шли [домой|домой пешком|пешком домой] мороженое растаяло
 E: The ice cream melted while we were walking home.
-e: [The|Our] ice cream melted [while we were walking home|while we walked home|on our way home|on the way home]
-e: [While we were walking home|While we walked home|On our way home|On the way home] [the|our] ice cream melted
+e: [The|Our] ice cream melted [while we were walking home|while we walked home|as we were walking home|as we walked home|when we were walking home|on our way home|on the way home]
+e: [While we were walking home|While we walked home|As we were walking home|As we walked home|When we were walking home|On our way home|On the way home] [the|our] ice cream melted
 D: 2
 W: 47
 
 R: У вертолёта почти не осталось топлива.
 r: [У вертолёта|В вертолёте] почти не осталось топлива
 r: [У вертолёта|В вертолёте] топлива почти не осталось
+r: Топлива [у вертолёта|в вертолёте] почти не осталось
 E: The helicopter has almost no fuel left.
-e: The helicopter has [almost no|nearly no|hardly any|practically no|virtually no] fuel left
-e: The helicopter [is almost out of|is nearly out of|is practically out of|has almost run out of|has nearly run out of] fuel
-e: There is [almost no|nearly no|hardly any|practically no|virtually no] fuel left in the helicopter
+e: The helicopter [has|had] [almost no|nearly no|hardly any|practically no|virtually no] fuel left
+e: The helicopter [is|was] [almost|nearly|practically] out of fuel
+e: The helicopter [has|had] [almost|nearly] run out of fuel
+e: There [is|was] [almost no|nearly no|hardly any|practically no|virtually no] fuel left in the helicopter
 D: 2
 W: 48
 
 R: Кислотные дожди вредны и для растений, и для животных.
 r: [Кислотные дожди вредны|Кислотный дождь вреден] [и для растений и для животных|как для растений так и для животных|для растений и животных|для растений и для животных]
+r: [Кислотные дожди вредны|Кислотный дождь вреден] [и растениям и животным|растениям и животным]
 E: Acid rain is harmful to both plants and animals.
 e: Acid rain is [harmful to|harmful for|bad for] both plants and animals
+e: Acid rain is harmful both to plants and (to) animals
+e: Acid rain is [harmful|bad] both for plants and (for) animals
 e: Acid rain is [harmful to|harmful for|bad for] plants and animals [alike|]
 e: Acid rain harms [both plants and animals|plants and animals|plants and animals alike]
 D: 2
 W: 29
 
 R: Утром машины во дворе были покрыты пылью.
-r: {утром ; машины во дворе были покрыты пылью}
-r: Утром во дворе машины были покрыты пылью
-r: {утром ; пыль покрывала машины во дворе}
+r: {утром ; [машины|автомобили] во дворе были покрыты пылью}
+r: Утром во дворе [машины|автомобили] были покрыты пылью
+r: [Машины|Автомобили] во дворе утром были покрыты пылью
+r: {утром ; пыль покрывала [машины|автомобили] во дворе}
 E: In the morning the cars in the yard were covered with dust.
 e: {[in the morning|this morning] ; the cars in the [yard|courtyard] were covered [with|in] dust}
 e: {[in the morning|this morning] ; dust covered the cars in the [yard|courtyard]}
@@ -319,6 +372,7 @@ r: {из-за глобального потепления ; зимы стали 
 r: Зимы из-за глобального потепления стали [короче и теплее|теплее и короче]
 E: Because of global warming, winters have become shorter and warmer.
 e: {[because of|due to] global warming ; [the|] winters [have become|have gotten|have grown|became|got|grew] [shorter and warmer|warmer and shorter]}
+e: Global warming has made [the|] winters [shorter and warmer|warmer and shorter]
 D: 2
 W: 38
 
@@ -330,21 +384,21 @@ D: 2
 W: 32 9
 
 R: Из-за парникового эффекта на Земле становится всё теплее.
-r: {из-за парникового эффекта ; на Земле становится всё теплее}
-r: На Земле из-за парникового эффекта становится всё теплее
-r: {из-за парникового эффекта ; Земля становится всё теплее}
+r: {из-за парникового эффекта ; на Земле становится всё теплее (и теплее)}
+r: На Земле из-за парникового эффекта становится всё теплее (и теплее)
+r: {из-за парникового эффекта ; Земля становится всё теплее (и теплее)}
 E: Because of the greenhouse effect, it is getting warmer and warmer on Earth.
-e: {[because of|due to] the greenhouse effect ; it is getting [warmer and warmer|increasingly warm|ever warmer|warmer] on [Earth|the Earth]}
-e: {[because of|due to] the greenhouse effect ; [Earth|the Earth] is getting [warmer and warmer|increasingly warm|ever warmer|warmer]}
+e: {[because of|due to] the greenhouse effect ; it is [getting|becoming] [warmer and warmer|increasingly warm|ever warmer|warmer] on [Earth|the Earth]}
+e: {[because of|due to] the greenhouse effect ; [Earth|the Earth] is [getting|becoming] [warmer and warmer|increasingly warm|ever warmer|warmer]}
 D: 3
 W: 37
 
 R: Если люди продолжат сжигать уголь и нефть, углекислого газа в воздухе станет ещё больше.
-r: Если люди [продолжат|будут продолжать] сжигать [уголь и нефть|нефть и уголь] [углекислого газа в воздухе [станет|будет] ещё больше|в воздухе [станет|будет] ещё больше углекислого газа]
+r: Если люди [продолжат|будут продолжать] сжигать [уголь и нефть|нефть и уголь] (то) [углекислого газа в воздухе [станет|будет] ещё больше|в воздухе [станет|будет] ещё больше углекислого газа]
 r: [Углекислого газа в воздухе [станет|будет] ещё больше|В воздухе [станет|будет] ещё больше углекислого газа] если люди [продолжат|будут продолжать] сжигать [уголь и нефть|нефть и уголь]
 E: If people keep burning coal and oil, there will be even more carbon dioxide in the air.
-e: If people [keep burning|keep on burning|continue burning|continue to burn|go on burning] [coal and oil|oil and coal] there will be even more [carbon dioxide|CO2] in the air
-e: There will be even more [carbon dioxide|CO2] in the air if people [keep burning|keep on burning|continue burning|continue to burn|go on burning] [coal and oil|oil and coal]
+e: If people [keep burning|keep on burning|continue burning|continue to burn|go on burning] [coal and oil|oil and coal] there [will be|is going to be] [even|still] more [carbon dioxide|CO2] in the air
+e: There [will be|is going to be] [even|still] more [carbon dioxide|CO2] in the air if people [keep burning|keep on burning|continue burning|continue to burn|go on burning] [coal and oil|oil and coal]
 D: 3
 W: 15 14 46
 
@@ -353,7 +407,7 @@ W: 15 14 46
 R: Эта куртка из искусственной кожи.
 r: Эта куртка сделана из искусственной кожи
 E: This jacket is made of artificial leather.
-e: [This|That] jacket is [made of|made from|] [artificial|synthetic|fake|faux|imitation] leather
+e: [This|That] jacket is [made of|made from|made out of|] [artificial|synthetic|fake|faux|imitation] leather
 D: 1
 W: 24
 
@@ -361,7 +415,7 @@ R: Это озеро естественное или искусственное?
 r: Это естественное или искусственное озеро
 E: Is this lake natural or artificial?
 e: Is [this|that] lake natural or [artificial|man-made|manmade]
-e: Is [this|that] a natural or [an artificial|a man-made|a manmade] lake
+e: Is [this|that] a natural or [an artificial|a man-made|a manmade|artificial|man-made|manmade] lake
 e: Is [this|that] a natural lake or [an artificial|a man-made|a manmade] [lake|one]
 D: 1
 W: 19 24
@@ -369,49 +423,61 @@ W: 19 24
 R: Жители деревни против вырубки леса.
 r: Жители деревни выступают против вырубки леса
 E: The villagers are against cutting down the forest.
-e: [The|] [villagers|village residents|residents of the village|people of the village|people in the village|inhabitants of the village] [are against|oppose|are opposed to] [cutting down the forest|the cutting down of the forest|the felling of the forest|the logging of the forest|logging in the forest|the forest being cut down|deforestation|clearing the forest|the clearing of the forest]
+e: [The|] [villagers|village residents|residents of the village|people of the village|people in the village|inhabitants of the village] [are against|oppose|are opposed to] [cutting down the forest|cutting the forest down|cutting down the woods|cutting the woods down|the cutting down of the forest|the felling of the forest|the logging of the forest|logging in the forest|the forest being cut down|deforestation|clearing the forest|the clearing of the forest]
 D: 1
 W: 13
 
 R: Зачем вырубили все деревья около школы?
-r: [Зачем|Почему] [вырубили все деревья|все деревья вырубили] [около|возле|у] школы
+r: [Зачем|Почему] (они) вырубили все деревья [около школы|возле школы|у школы|рядом со школой]
+r: [Зачем|Почему] все деревья вырубили [около школы|возле школы|у школы|рядом со школой]
+r: [Зачем|Почему] все деревья [около школы|возле школы|у школы|рядом со школой] вырубили
+r: [Зачем|Почему] были вырублены все деревья [около школы|возле школы|у школы|рядом со школой]
+r: [Зачем|Почему] все деревья [около школы|возле школы|у школы|рядом со школой] были вырублены
 E: Why did they cut down all the trees near the school?
-e: Why did they cut [down all the trees|all the trees down] [near|by|around|next to] the school
-e: Why were all the trees [near|by|around|next to] the school cut down
+e: Why [did|have] they cut [down all the trees|down all of the trees|all the trees down|all of the trees down] [near|by|around|next to] the school
+e: Why were all [the|of the] trees [near|by|around|next to] the school cut down
+e: Why have all [the|of the] trees [near|by|around|next to] the school been cut down
 D: 2
 W: 12
 
 R: Дым от пожаров вынудил нас закрыть все окна.
-r: Дым от пожаров [вынудил|заставил] нас закрыть все окна
+r: Дым [от пожаров|пожаров] [вынудил|заставил] нас закрыть все окна
 r: Из-за дыма от пожаров нам пришлось закрыть все окна
 E: The smoke from the fires forced us to close all the windows.
-e: [The|] smoke from [the|] fires [forced|compelled] us to [close|shut] all [the|] windows
-e: [The|] smoke from [the|] fires made us [close|shut] all [the|] windows
+e: [The|] smoke from [the|] fires [forced|compelled] us to [close|shut] [all [the|of the|] windows|every window]
+e: [The|] smoke from [the|] fires made us [close|shut] [all [the|of the|] windows|every window]
+e: {because of [the|] smoke from [the|] fires ; we had to [close|shut] [all [the|of the|] windows|every window]}
 D: 2
 W: 11
 
 R: Мы должны сберечь эти болота для наших детей.
-r: [Мы должны|Нам нужно|Нам надо] [сберечь|сохранить|беречь] эти болота для [наших|своих] детей
+r: [Мы должны|Нам нужно|Нам надо] [сберечь|сохранить|беречь|спасти] эти болота для [наших|своих] детей
+r: Эти болота [мы должны|нам нужно|нам надо] [сберечь|сохранить|беречь|спасти] для [наших|своих] детей
 E: We must save these wetlands for our children.
-e: We [must|have to|need to|should] [save|preserve|protect|conserve] [these|those] [swamps|wetlands|marshes|bogs] for our [children|kids]
+e: We [must|have to|need to|should|have got to] [save|preserve|protect|conserve] [these|those] [swamps|wetlands|marshes|bogs] for our [children|kids]
 D: 2
 W: 0 1
 
 R: По новому закону браконьеров будут подвергать строгому наказанию.
 r: {по новому закону ; браконьеров будут подвергать строгому наказанию}
 r: {по новому закону ; браконьеров будут строго наказывать}
+r: {по новому закону ; браконьеры будут строго наказаны}
+r: {по новому закону ; браконьеров строго накажут}
+r: {по новому закону ; браконьеров подвергнут строгому наказанию}
+r: {по новому закону ; браконьеры будут подвергаться строгому наказанию}
 E: Under the new law, poachers will be severely punished.
-e: {[under|according to] the new law ; poachers will be [severely|strictly|harshly] punished}
+e: {[under|according to] the new law ; poachers [will|are going to] be [severely|strictly|harshly] punished}
+e: {[under|according to] the new law ; poachers [will|are going to] be punished [severely|strictly|harshly]}
 e: {[under|according to] the new law ; poachers will [be subjected to|face|receive|get] [severe|strict|harsh] punishment}
 D: 3
 W: 40 2
 
 R: Чем мы будем дышать, если вырубим все леса?
 r: Чем мы будем дышать если (мы) вырубим все леса
-r: Если (мы) вырубим все леса чем мы будем дышать
+r: Если (мы) вырубим все леса (то) чем мы будем дышать
 E: What will we breathe if we cut down all the forests?
-e: What [will we|are we going to] breathe if we cut [down all the forests|all the forests down|down all forests]
-e: If we cut [down all the forests|all the forests down|down all forests] what [will we|are we going to] breathe
+e: What [will we|are we going to] breathe if we [cut|chop] [down all the forests|down all of the forests|all the forests down|all of the forests down|down all forests]
+e: If we [cut|chop] [down all the forests|down all of the forests|all the forests down|all of the forests down|down all forests] what [will we|are we going to] breathe
 D: 3
 W: 18 12
 
@@ -420,15 +486,18 @@ W: 18 12
 R: Говорят, что вода в этой реке ядовитая.
 r: Говорят (что) вода в этой реке [ядовитая|ядовита]
 r: Говорят (что) в этой реке ядовитая вода
+r: Говорят (что) в этой реке вода [ядовитая|ядовита]
 E: They say the water in this river is poisonous.
 e: [They say|People say|I hear|I have heard|It is said] [that|] the water in this river is [poisonous|toxic]
+e: [They say|People say|I hear|I have heard] [that|] this river's water is [poisonous|toxic]
+e: The water in this river is said to be [poisonous|toxic]
 D: 2
 W: 51
 
 R: Ледники в горах тают быстрее, чем раньше.
-r: [Ледники в горах|В горах ледники] тают быстрее чем раньше
+r: [Ледники в горах|В горах ледники|Горные ледники] тают быстрее чем раньше
 E: The glaciers in the mountains are melting faster than before.
-e: [The glaciers in the mountains|Glaciers in the mountains|Mountain glaciers|The mountain glaciers] [are melting|melt] [faster|more quickly] than [before|they used to|in the past|they did before]
+e: [The glaciers in the mountains|Glaciers in the mountains|Mountain glaciers|The mountain glaciers] [are melting|melt] [faster|more quickly|quicker] than [before|they used to|in the past|they did before]
 D: 2
 W: 47
 
@@ -437,7 +506,8 @@ r: [Раньше в этом заповеднике|В этом заповедн
 E: Far more animals used to live in this nature reserve.
 e: [Many|Far|A lot] more [animals|wild animals] used to live in this [nature reserve|reserve|wildlife reserve|nature preserve|preserve|wildlife preserve|sanctuary|wildlife sanctuary|nature sanctuary]
 e: There used to be [many|far|a lot] more [animals|wild animals] in this [nature reserve|reserve|wildlife reserve|nature preserve|preserve|wildlife preserve|sanctuary|wildlife sanctuary|nature sanctuary]
-e: {in the past ; [many|far|a lot] more [animals|wild animals] lived in this [nature reserve|reserve|wildlife reserve|nature preserve|preserve|wildlife preserve|sanctuary|wildlife sanctuary|nature sanctuary]}
+e: {[in the past|previously] ; [many|far|a lot] more [animals|wild animals] lived in this [nature reserve|reserve|wildlife reserve|nature preserve|preserve|wildlife preserve|sanctuary|wildlife sanctuary|nature sanctuary]}
+e: [Many|Far|A lot] more [animals|wild animals] lived in this [nature reserve|reserve|wildlife reserve|nature preserve|preserve|wildlife preserve|sanctuary|wildlife sanctuary|nature sanctuary] before
 e: This [nature reserve|reserve|wildlife reserve|nature preserve|preserve|wildlife preserve|sanctuary|wildlife sanctuary|nature sanctuary] used to [have|be home to] [many|far|a lot] more [animals|wild animals]
 D: 2
 W: 22
@@ -445,7 +515,8 @@ W: 22
 R: Сжигая топливо, машины загрязняют воздух.
 r: [Сжигая топливо [машины|автомобили] загрязняют воздух|[Машины|Автомобили] сжигая топливо загрязняют воздух|[Машины|Автомобили] загрязняют воздух сжигая топливо]
 E: By burning fuel, cars pollute the air.
-e: {[by burning|when they burn|as they burn] fuel ; cars pollute the air}
+e: {[by burning|when they burn|as they burn] fuel ; [cars|automobiles] pollute the air}
+e: Burning fuel [cars|automobiles] pollute the air
 D: 3
 W: 46 48 20
 
@@ -453,16 +524,17 @@ R: Мы хотим, чтобы наш город перерабатывал ве
 r: Мы хотим чтобы наш город [перерабатывал|переработал] весь [свой|] мусор
 E: We want our city to recycle all its garbage.
 e: We [want|would like] our [city|town] to recycle all [of|] its [garbage|trash|waste|rubbish]
-e: We [want|would like] our [city|town] to recycle all [the|of the] [garbage|trash|waste|rubbish]
+e: We [want|would like] our [city|town] to recycle all [the|of the|] [garbage|trash|waste|rubbish]
 D: 3
 W: 39 31
 
 R: Озеро, в которое завод выбрасывал отходы, наконец очистили.
-r: Озеро в которое [этот|] завод выбрасывал [свои|] отходы [наконец очистили|наконец было очищено|наконец очищено]
-r: Наконец очистили озеро в которое [этот|] завод выбрасывал [свои|] отходы
+r: Озеро [в которое|куда] [этот|] завод выбрасывал [свои|] отходы [наконец|наконец-то] [очистили|было очищено|очищено]
+r: [Наконец|Наконец-то] очистили озеро [в которое|куда] [этот|] завод выбрасывал [свои|] отходы
 E: The lake the plant used to dump its waste into has finally been cleaned up.
-e: The lake [that|which|] the [plant|factory] [used to dump|dumped|had dumped|was dumping|had been dumping] [its|] waste into [has finally been|was finally|has been finally] cleaned [up|]
-e: The lake into which the [plant|factory] [used to dump|dumped|had dumped|was dumping|had been dumping] [its|] waste [has finally been|was finally|has been finally] cleaned [up|]
-e: [They have|They] finally cleaned [up|] the lake [that|which|] the [plant|factory] [used to dump|dumped|had dumped|was dumping|had been dumping] [its|] waste into
+e: The lake [that|which|] the [plant|factory] [used to dump|dumped|had dumped|was dumping|had been dumping|used to throw|threw] [its|] waste into [has finally been|was finally|has been finally] cleaned [up|]
+e: The lake [into which|where] the [plant|factory] [used to dump|dumped|had dumped|was dumping|had been dumping|used to throw|threw] [its|] waste [has finally been|was finally|has been finally] cleaned [up|]
+e: [They have|They] finally cleaned [up|] the lake [that|which|] the [plant|factory] [used to dump|dumped|had dumped|was dumping|had been dumping|used to throw|threw] [its|] waste into
+e: The lake [that|which|] the [plant|factory] [used to dump|dumped] [its|] waste into [has been|was] cleaned [up|] at last
 D: 3
 W: 8 35 36

@@ -5,9 +5,9 @@ import { D, CARDS, byL, deckCards, LESSONS, PRON, PSAY, ruOf, sayOf, tense, less
 import { SRC } from './data.js';
 import { evidence, pairKey, track, undoTrack, skillFor, lemmaCard } from './learning.js';
 import { answerStep } from './checkpoint.js';
-import { matchStatus, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown } from './srs.js';
+import { matchStatus, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown, restoreCard, newLeft, bringBack, reschedule } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice, hasNative } from './audio.js';
-import { addXP, celebQ, streak, checkAch, questEvent, RANKS, insignia, grantFreeze, rankOf } from './game.js';
+import { addXP, celebQ, streak, checkAch, questEvent, RANKS, insignia, grantFreeze, rankOf, studiedToday } from './game.js';
 import { toast, sheet, closeSheet, modal, closeModal, flash, noMotion, confetti, pulse, burst, sparkAt, tog, seg, sheetHead, dropSheetHandler, lightning } from './ui.js';
 
 export let SES = null;
@@ -19,58 +19,82 @@ export const MODE_INFO = [
   ['match', 'Match', 'Pair words against the clock', 'grid'], ['blitz', 'Blitz', 'True or false, beat the timer', 'bolt'], ['test', 'Class test', 'Graded like a vocabulary quiz', 'clip'], ['auto', 'Hands-free', 'Cards play themselves with audio', 'auto'],
 ];
 export const PRAISE = ['Пра́вильно!', 'Хорошо́!', 'Отли́чно!', 'Молоде́ц!', 'Ве́рно!', 'Здо́рово!', 'Так держа́ть!', 'Прекра́сно!', 'То́чно!'];
-const curDir = c => S.dir === 'mix' ? (c._d ??= (Math.random() < .5 ? 'ru' : 'en')) : S.dir;
+// 'Mixed' draws each card's side once per session (a missed card comes back the same way round) and afresh in the next one.
+const curDir = c => S.dir !== 'mix' ? S.dir : SES ? ((SES.dirs ??= new Map()).get(c.id) ?? (SES.dirs.set(c.id, Math.random() < .5 ? 'ru' : 'en'), SES.dirs.get(c.id))) : Math.random() < .5 ? 'ru' : 'en';
 
 // ----- engine
 export function startSession(mode, cards, opts = {}) {
-  stopSpeak(); SYN = null; knownWords = null; let q;
+  stopSpeak(); SYN = null; let q, book = null;      // the typed-answer index (otherAnswer) is kept: its key notices a change of cards or settings
   if (cards) q = cards.slice();
   else if (mode === 'review') q = buildReview();
   else {
     q = orderCards(deckCards(null, { filter: c => !ST.cards[c.id]?.su }).filter(c => S.status === 'all' || matchSel(c)));
     if (mode === 'listen' || mode === 'match' || mode === 'blitz') { const seen = new Set(); q = q.map(c => c.t === 'f' && mode !== 'match' ? CARDS['c:' + c.inf] : c).filter(c => !seen.has(c.id) && seen.add(c.id)); }
+    if (mode === 'match' || mode === 'blitz') q = shuffle(q);      // in textbook order every round would open on the same words
     if (S.sessionSize > 0 && ['cards', 'learn', 'write', 'listen', 'auto'].includes(mode)) {
-      if (S.order === 'book' && q.length > S.sessionSize) { const cur = META.cursor ??= {}, off = (cur[mode] || 0) % q.length; q = q.slice(off).concat(q.slice(0, off)); cur[mode] = (off + S.sessionSize) % q.length; }      // pick up where the last session stopped
+      // book order picks up where the last session of this mode on this deck stopped; the place moves on by the cards done (cursorDone)
+      if (S.order === 'book' && q.length > S.sessionSize) { const k = mode + '|' + deckSig(), off = ((META.cursor ??= {})[k] || 0) % q.length; q = q.slice(off).concat(q.slice(0, off)); book = { k, off, n: q.length }; }
       q = q.slice(0, S.sessionSize);
     }
     if (MODES[mode].drill && S.order === 'book') q = shuffle(q);
   }
   if (MODES[mode].filter) q = q.filter(MODES[mode].filter);
   if (!q.length && !MODES[mode].noCards) {
-    toast(mode === 'review' ? 'Nothing due right now' : 'No cards for this mode', mode === 'review' ? 'Try a practice mode or add lessons' : MODES[mode].need || 'Choose lessons and card types first', 'info'); sfx('err');
+    const filt = !cards && mode !== 'review' && S.status !== 'all' && deckCards(null, { filter: c => !ST.cards[c.id]?.su }).length;      // the deck has cards, the 'Only include' filter left none
+    toast(mode === 'review' ? 'Nothing due right now' : filt ? 'No cards match “Only include”' : 'No cards for this mode', mode === 'review' ? 'Try a practice mode or add lessons' : filt ? 'It is set to ' + statusName(S.status) + '. Change it in the deck.' : MODES[mode].need || 'Choose lessons and card types first', 'info'); sfx('err');
     if (mode !== 'review' && !cards) hooks.openDeck(); return false;
   }
   SES = { mode, q, pos: 0, total: q.length, cleared: 0, right: 0, wrong: 0, xp: 0, combo: 0, best: 0, t0: Date.now(), last: Date.now(), missed: new Map(), hist: [], tries: {}, tok: 0, opts, src: cards ? cards.slice() : null, q0: q.slice(), shown: Date.now(),
     pool: deckCards({ lessons: S.lessons.length ? S.lessons : LESSONS(), types: S.types }) };
   // wrong choices should come from the words being studied: a lesson opened on its own brings its own pool
   if (cards && cards.length >= 6 && cards.some(c => CARDS[c.id])) { const ls = [...new Set(cards.map(c => c.n).filter(n => byL[n]))].slice(0, 12); SES.pool = [...new Set(cards.filter(c => CARDS[c.id]).concat(ls.flatMap(n => byL[n])))]; }
-  if (SES.pool.length < 8) SES.pool = deckCards({ lessons: LESSONS(), types: { v: true, c: true, f: false } });
+  if (SES.pool.length < 8) SES.pool = [...new Set(SES.pool.concat(deckCards({ lessons: LESSONS(), types: { v: true, c: true, f: false } })))];      // a small deck keeps its own cards first, the course pads it out
+  SES.book = book; setTimeout(() => { if (SES && !knownWords && Object.keys(CARDS).length < 15000) try { otherAnswer('', true); } catch (e) { } }, 1500);      // build the typed-answer index while the first card is read, not at the first mistake (not for the whole dictionary: that would freeze the screen)
   if (SRC.or) SES.pool = SRC.or.pool(SES.q, SES.pool);      // Dictionary words: wrong choices from words about as common (js/orus.js)
   META.tot.modes = Object.assign({}, META.tot.modes, { [mode === 'review' ? 'cards' : mode]: 1 });
   { const e = $('#ses'); e.style.height = e.style.top = e.style.bottom = ''; }
   $('#ses').hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#combo').hidden = true; updStressBtn(); actx();
   sfx('start'); if (mode !== 'test' && S.timebox > 0) SES.boxEnd = Date.now() + S.timebox * 60000;
-  const tip = { review: ['Tap the card to turn it, swipe it to answer', 'Right if you knew it, left if you did not. Back returns to the card before'], match: ['Tap a Russian tile, then its meaning', 'Each mismatch adds a second'], stress: ['Tap the stressed vowel', 'Listen afterwards to hear it'] }[mode];
+  const tip = { review: [S.tapFlip ? 'Tap the card to turn it, swipe it to answer' : 'Show answer turns the card, a swipe answers it', 'Right if you knew it, left if you did not. Back returns to the card before'], match: ['Tap a Russian tile, then its meaning', 'Each mismatch adds a second'], stress: ['Tap the stressed vowel', 'Listen afterwards to hear it'] }[mode];
   if (tip && !META.seenTips[mode]) { META.seenTips[mode] = 1; setTimeout(() => toast(tip[0], tip[1], 'bulb'), 900); }
   MODES[mode].start && MODES[mode].start();
-  if (!SES.q.length && !MODES[mode].endless) { const need = MODES[mode].need || 'Nothing to practise here yet'; closeSession(); toast(need, 'Try other lessons in your deck', 'info'); sfx('err'); return false; }
+  if (!SES.q.length && !MODES[mode].endless) { const need = MODES[mode].need || 'Nothing to practice here yet'; closeSession(); toast(need, 'Try other lessons in your deck', 'info'); sfx('err'); return false; }
   showCur(); return true;
 }
 const matchSel = c => matchStatus(c.id, S.status);
+const deckSig = () => [S.lessons.join(','), Object.keys(S.types).filter(t => S.types[t]).join(''), S.status, S.extras ? 1 : 0].join('|');
+const statusName = k => ({ new: 'New', learning: 'Learning', due: 'Due', mastered: 'Mastered', prior: 'Previously known', starred: 'Starred', hard: 'Difficult', flagged: 'Flagged', noted: 'With notes' }[k] || k);
+// The book-order place moves on by the cards actually done, when the session closes.
+function cursorDone(s) { const b = s.book; if (!b || b.done) return; b.done = 1; (META.cursor ??= {})[b.k] = (b.off + Math.min(s.cleared, S.sessionSize > 0 ? S.sessionSize : s.cleared)) % b.n; save(); }
 export function updHead() {
   const s = SES; if (!s) return;
   if (s._c !== s.cleared && s._c != null) { const b = $('.sbar'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
-  s._c = s.cleared; $('#sprog').style.width = clamp(s.cleared / Math.max(1, s.total) * 100, 0, 100) + '%'; $('#scount').textContent = s.hideCount ? '' : s.cleared + '/' + s.total;
+  s._c = s.cleared; $('#sprog').style.width = clamp(s.cleared / Math.max(1, s.total) * 100, 0, 100) + '%';
+  const left = s.mode === 'test' && s.boxEnd && !s.fin ? Math.max(0, Math.ceil((s.boxEnd - Date.now()) / 1000)) : -1, sc = $('#scount');      // a timed test shows its clock here, written in one place so it does not flicker
+  sc.textContent = s.hideCount ? '' : s.cleared + '/' + s.total + (left >= 0 ? ' · ' + fmtSec(left) : ''); if (sc.style) sc.style.color = left >= 0 && left <= 60 ? 'var(--bad)' : '';
 }
 export function showCur() {
-  const s = SES; if (!s) return; clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.clock); s.go = null; s.busy = false; updHead();
+  const s = SES; if (!s) return; clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.clock); s.go = null; s.busy = false; pullDue(s); updHead();
   if (s.boxEnd && Date.now() > s.boxEnd && !s.fin) { if (s.mode === 'test') toast('Time is up', 'Unanswered questions count as wrong', 'clock'); else toast('Time box finished', S.timebox + ' minutes are up', 'clock'); return finish(); }
   if (s.pos >= s.q.length && !MODES[s.mode].endless) return finish();
   s.shown = Date.now(); MODES[s.mode].show(s.q[s.pos]);
   if (S.showTimer && !MODES[s.mode].ownTimer) startClock();
 }
+// Review ('Repeat missed cards'): a card missed or still in its learning steps comes back in the same sitting once its step is due.
+// At the end of the queue one due within 20 minutes is shown early, as long as it is not the card just answered.
+const AHEAD = 20 * 6e4;
+function pullDue(s) {
+  if (s.mode !== 'review' || !s.lrn || !s.lrn.size || s.fin) return;
+  const now = Date.now(), end = s.pos >= s.q.length, last = s.q[s.pos - 1]; let best = null;
+  for (const [id, c] of s.lrn) {
+    const st = ST.cards[id]; if (!st || !(st.s === 1 || st.s === 3) || st.su) { s.lrn.delete(id); continue; } if (s.q.indexOf(c, s.pos) >= 0) continue;
+    if ((st.d <= now || (end && st.d <= now + AHEAD && (!last || last.id !== id))) && (!best || st.d < ST.cards[best.id].d)) best = c;
+  }
+  if (best) { s.lrn.delete(best.id); s.q.splice(s.pos, 0, best); s.total++; }
+}
 function startClock() { const s = SES; let el = $('.timerchip'); if (!el) { el = document.createElement('div'); el.className = 'timerchip'; sbody.prepend(el); } const up = () => { if (SES !== s) return clearInterval(s.clock); const t = (Date.now() - s.shown) / 1000; el.textContent = fmtSec(t); el.classList.toggle('low', S.answerLimit > 0 && t > S.answerLimit * .7); }; up(); s.clock = setInterval(up, 500); }
-export function advance(card, rq, far) { const s = SES; if (rq) s.q.splice(Math.min(s.q.length, s.pos + 1 + (far ? 7 + rnd(4) : 3 + rnd(3))), 0, card); else s.cleared++; s.pos++; showCur(); }
+export function advance(card, rq, far) { const s = SES; if (rq && s.pos + 1 >= s.q.length && (s.tries[card.id] || 0) >= 2) rq = false;      // a missed last card comes straight back once, not again and again
+  if (rq) s.q.splice(Math.min(s.q.length, s.pos + 1 + (far ? 7 + rnd(4) : 3 + rnd(3))), 0, card); else s.cleared++; s.pos++; showCur(); }
 function xpFloat(n) { if (!S.xp) return; const e = document.createElement('div'); e.className = 'xpf'; e.textContent = '+' + n + ' XP'; $('#ses').append(e); setTimeout(() => e.remove(), 900); }
 function comboUI(ok) {
   const el = $('#combo'), s = SES; if (!S.combo || !ok || s.combo < 3) { el.hidden = true; return; } el.hidden = false; el.textContent = s.combo + ' in a row';
@@ -81,62 +105,94 @@ export function react(ok, strong) {
   pulse(ok ? (strong ? 1 : .6) : -.9); flash(ok ? (strong ? 'gold' : 'good') : 'bad');
   if (ok) { const el = $('#fc') || $('.qcard', sbody) || sbody; sparkAt(el, strong ? 22 : 12); }
 }
-// Record one answer. g: 1 again, 2 hard, 3 good, 4 easy. o.srs: true (schedule), 'practice' (schedule if it helps), false.
+// One undo record per answer: every store an answer touches, so Back puts back exactly that answer and nothing done since.
+function snap(id, prev, now) {
+  const s = SES, d = dkey(now), step = s.opts.today;
+  return { id, prev, at: now, day: d, log: clone(logDay()), xp: META.xp, tot: clone(META.tot), best: clone(META.best), quests: clone(META.quests[d]), ach: clone(META.ach), celeb: celebQ.slice(), q: s.q.slice(),
+    ses: { pos: s.pos, cleared: s.cleared, total: s.total, right: s.right, wrong: s.wrong, combo: s.combo, xp: s.xp, best: s.best, act: s.act, learned: s.learned, mastered: s.mastered, firstToday: s.firstToday, tries: { ...s.tries } },
+    missed: [...s.missed.keys()], step: step?.ids?.includes(id) ? Object.hasOwn(step.answers || {}, id) : null };
+}
+// Record one answer. g: 1 again, 2 hard, 3 good, 4 easy. o.srs: true (schedule), 'practice' (schedule if it helps), false. o.light: a pick among options.
 export function record(card, g, o = {}) {
-  const s = SES, now = Date.now(), prev = clone(ST.cards[card.id]) || null, wasNew = !prev || !prev.s, L = logDay(), ms = Math.min(60000, now - s.shown);
-  s.hist.push({ id: card.id, prev, day: dkey(), log: clone(L), xp: META.xp, tot: clone(META.tot), best: clone(META.best), quests: clone(META.quests[dkey()]), q: s.q.slice(), ses: { pos: s.pos, cleared: s.cleared, right: s.right, wrong: s.wrong, combo: s.combo, xp: s.xp, best: s.best }, missed: [...s.missed.keys()] });
-  if (s.hist.length > 40) s.hist.shift();
+  const s = SES, now = Date.now(), prev = clone(ST.cards[card.id]) || null, wasNew = !prev || !prev.s, L = logDay(), ms = Math.min(60000, now - s.shown), active0 = studiedToday();
+  s.hist.push(snap(card.id, prev, now));
+  if (s.hist.length > 60) s.hist.shift();
   let applied = false; const real = !!CARDS[card.id];
   if (real && o.srs === true) { applySrs(card.id, g, now); applied = true; }
-  else if (real && o.srs === 'practice' && S.practiceSrs) { const st = ST.cards[card.id]; if (!st || !st.s || st.s !== 2 || dstart(st.d) <= dstart(now) || g === 1) { applySrs(card.id, g, now); applied = true; } }
+  else if (real && o.srs === 'practice' && S.practiceSrs) {
+    // Practice is lighter evidence than a review. A new word starts only within the day's new-word allowance; a learning step moves on only when it is due;
+    // a due review is graded once a session, and a pick among options counts as Hard at most; a miss on a review card that is not due brings it back tomorrow.
+    const st = prev, due = st && st.s && (st.s === 2 ? dstart(st.d) <= dstart(now) : st.d <= now), again = (s.tries[card.id] || 0) > 0;
+    const go = gg => { applySrs(card.id, gg, now); applied = true; };
+    if (wasNew) { if (!S.srs || card.o || newLeft(L) > 0) go(g); }
+    else if (st.s !== 2) { if (due || g === 1) go(g); }
+    else if (due) { if (!again) go(o.light && g > 2 ? 2 : g); }
+    else if (g === 1) { if (S.srs) bringBack(card.id, now); else go(1); }      // the plain known / not-known deck: a miss is a miss
+  }
   const q = s.cur || {}, skill = skillFor(s,card);
   const attempt = q.you || s.typedRes?.val || '';
-  const target = real ? card : card.s ? lemmaCard(card.n,card.s.lem) : null;
+  const target = real ? card : card.s && skill ? lemmaCard(card.n,card.s.lem) : null;      // a sentence's word order or dictation stays under its topic, not on one word
   const isVocab = card.t === 'v' && (!q.kind || q.kind === 'v');
   const ru = q.ruAns ?? (s.ruSide === 'back');
-  const other = isVocab && attempt && g===1 && !q.tf ?
-    otherAnswer(normA(attempt,ru),ru) : null;
+  const other = isVocab && attempt && g===1 && !q.tf && !q.oc ?
+    otherAnswer(normA(attempt,ru),ru) : null;      // a pick among options names its card itself (q.other)
   const topic = ['cases','agree'].includes(s.mode) ? s.mode+'|'+q.label : MODES[s.mode].drill ? s.mode : null;
-  s.hist.at(-1).tracking = track(target,skill,g>1 && !q.hints && !q.almost,{topic, test:s.mode==='test', other:q.other || other, you:attempt, expected:q.ans || (ru ? card.ru : card.en), context:q.label || s.mode});
+  // Unaided: no hint, and no Russian spelling slip. An English slip still shows the word was recognized. A hinted answer is filed 'with a hint'.
+  const trk = [target, skill, { topic, test: s.mode === 'test', other: q.other || other, you: attempt, expected: q.ans || (card.s ? card.ru || card.en : MODES[s.mode].drill ? ruOf(card) : ru ? card.ru : card.en), context: (q.label || MODE_NAME[s.mode] || s.mode) + (q.hints && g > 1 ? ' · with a hint' : '') }];
+  const hh = s.hist.at(-1); hh.trk = trk; hh.tracking = track(trk[0], trk[1], g > 1 && !q.hints && !(q.almost && ru), trk[2]);
   answerStep(s.opts.today, card.id, g > 1);
-  const first = L.n === 0; L.n++; if (g > 1) L.c++; if (applied) { if (wasNew) L.nw++; else if (prev.s === 2) L.rv++; }
+  L.n++; if (g > 1) L.c++; if (applied) { if (wasNew) L.nw++; else if (prev.s === 2) L.rv++; }
   if (applied && card.o) { if (wasNew) L.onw = (+L.onw || 0) + 1; else if (prev.s === 2) L.orv = (+L.orv || 0) + 1; }      // Dictionary words are also counted apart: each deck keeps its own daily limits (js/orus.js)
-  L.t += Math.min(60, Math.round((now - s.last) / 1000)); s.last = now;
-  if (real) logReview([now, card.id, g, prev ? prev.s || 0 : 0, applied && ST.cards[card.id].s === 2 ? ST.cards[card.id].i : 0, ms, s.mode, prev ? prev.i || 0 : 0]);
+  tick(now);
+  if (real) logReview([now, card.id, g, prev ? prev.s || 0 : 0, applied && ST.cards[card.id].s === 2 ? ST.cards[card.id].i : 0, ms, s.mode, prev ? prev.i || 0 : 0, prev ? prev.r || 0 : 0]);
   META.tot.n = (META.tot.n || 0) + 1; const h = new Date().getHours(); if (h >= 22 || h < 4) META.tot.night = 1; if (h >= 4 && h < 7) META.tot.early = 1;
   const ok = g > 1; const fin = [];
-  if (ok) { s.right++; s.combo++; s.best = Math.max(s.best, s.combo); if (s.combo > (META.best.combo || 0)) META.best.combo = s.combo; if (o.typed) { META.tot.typed = (META.tot.typed || 0) + 1; fin.push(...questEvent('typed')); } if (o.form) { META.tot.forms = (META.tot.forms || 0) + 1; fin.push(...questEvent('forms')); } if (o.stat) META.tot[o.stat] = (META.tot[o.stat] || 0) + 1; fin.push(...questEvent('row', s.combo, true)); if (s.mode === 'listen') fin.push(...questEvent('listen')); }
+  // Runs, 'in a row' quests and the run bonus are for answers the app checked, not for self-graded flips
+  if (ok) { s.right++; s.combo++; s.best = Math.max(s.best, s.combo); if (!o.self && s.combo > (META.best.combo || 0)) META.best.combo = s.combo; if (o.typed) { META.tot.typed = (META.tot.typed || 0) + 1; fin.push(...questEvent('typed')); } if (o.form) { META.tot.forms = (META.tot.forms || 0) + 1; fin.push(...questEvent('forms')); } if (o.stat) META.tot[o.stat] = (META.tot[o.stat] || 0) + 1; if (!o.self) fin.push(...questEvent('row', s.combo, true)); if (s.mode === 'listen') fin.push(...questEvent('listen')); }
   else { s.wrong++; s.combo = 0; s.missed.set(card.id, card); }
   fin.push(...questEvent('answers')); fin.push(...questEvent('minutes', Math.floor(L.t / 60), true));
   if (applied && wasNew) fin.push(...questEvent('new'));
-  const got = addXP((o.xp ?? [0, 2, 6, 10, 12][g]) + (ok && S.combo ? Math.min(5, Math.floor(s.combo / 5)) : 0)); s.xp += got; save();
+  const got = addXP((o.xp ?? [0, 2, 6, 10, 12][g]) + (ok && !o.self ? Math.min(5, Math.floor(s.combo / 5)) : 0)); s.xp += got; save();      // the run bonus no longer depends on whether the counter is shown
   if (!o.silent) { if (got && !S.focusMode) xpFloat(got); comboUI(ok); }
-  if (first) s.firstToday = true; if (applied && wasNew) s.learned = (s.learned || 0) + 1;
+  if (!active0 && studiedToday()) s.firstToday = true; if (applied && wasNew) s.learned = (s.learned || 0) + 1;      // this answer made today a streak day (with 'Streak needs the full goal', the goal)
   if (applied && (!prev || !(prev.s === 2 && prev.r && prev.i >= S.matureIvl)) && stat(card.id) === 'mature') { s.mastered = (s.mastered || 0) + 1; fin.push(...questEvent('mature')); }
-  if (L.n === S.goal) { if (S.celeb && !celebQ.some(x => x.goal)) celebQ.push({ goal: S.goal }); setTimeout(() => { toast('Daily goal reached', S.goal + ' cards today', 'check'); sfx('goal'); confetti(120); }, 450); }
-  if (fin.length) setTimeout(() => { toast('Quest complete', fin.join(' · '), 'target'); sfx('quest'); hap('ok'); }, 700);
-  announce(checkAch(false)); return applied;
+  cheer(L, fin); return applied;
 }
+// The day's goal, quests and achievements. A class test keeps them for its paper; a Today plan shows the goal as a toast, not a pop-up.
+function cheer(L, fin) {
+  const s = SES, quiet = s.mode === 'test', shout = (f, ms) => quiet ? (s.held ??= []).push(f) : setTimeout(f, ms);
+  if (L.n === S.goal) { if (S.celeb && !s.opts.today && !celebQ.some(x => x.goal)) celebQ.push({ goal: S.goal }); shout(() => { toast('Daily goal reached', S.goal + ' cards today', 'check'); sfx('goal'); confetti(120); }, 450); }
+  if (fin.length) shout(() => { toast('Quest complete', fin.join(' · '), 'target'); sfx('quest'); hap('ok'); }, 700);
+  if (!quiet) announce(checkAch(false));
+}
+// Study time: the gap since the last answer, at most a minute, so a pause is not counted as study. s.act is the session's own.
+function tick(now = Date.now()) { const s = SES, gap = Math.min(60, Math.max(0, Math.round((now - s.last) / 1000))); logDay().t += gap; s.act = (s.act || 0) + gap; s.last = now; }
+const MODE_NAME = { review: 'Review', cards: 'Flashcard', learn: 'Multiple choice', write: 'Write', listen: 'Listen', match: 'Match', blitz: 'Blitz', test: 'Class test', auto: 'Hands-free', stress: 'Stress', spell: 'Spell', gender: 'Gender', cases: 'Cases', agree: 'Agreement', past: 'Past tense', pairs: 'Aspect', numbers: 'Numbers', cloze: 'Sentences', build: 'Word order', dictation: 'Dictation', speak: 'Speak', alphabet: 'Alphabet', script: 'Handwriting', contrast: 'Word pairs' };
 export function announce(got) {
   if (S.focusMode || !got || !got.length) return;
   setTimeout(() => { if (got.length > 2) toast(got.length + ' achievements unlocked', got.map(a => a[1]).join(' · '), 'trophy'); else got.forEach((a, i) => setTimeout(() => toast(a[1], 'Achievement unlocked · ' + a[2], 'trophy'), i * 700)); sfx('ach'); hap('ok'); confetti(50); }, 500);
 }
 export function undoCore() {
-  const s = SES, h = s && s.hist.pop(); if (!h) return false; const now = Date.now();
-  if (CARDS[h.id]) { if (h.prev) ST.cards[h.id] = Object.assign(h.prev, { m: now }); else delete ST.cards[h.id]; popLog(h.id); }
+  const s = SES, h = s && s.hist.pop(); if (!h) return false;
+  if (CARDS[h.id]) { if (h.at) restoreCard(h.id, h.prev, h.at); else if (h.prev) ST.cards[h.id] = Object.assign(h.prev, { m: Date.now() }); else delete ST.cards[h.id]; popLog(h.id, h.day); }
   undoTrack(h.tracking);
-  answerStep(s.opts.today, h.id, false, true);
-  META.log[h.day] = h.log; META.xp = h.xp; META.tot = h.tot; META.best = h.best; if (h.quests) META.quests[h.day] = h.quests;
+  if (h.step === false) answerStep(s.opts.today, h.id, false, true);      // only when this answer was the card's first in the Today step
+  META.log[h.day] = h.log; META.xp = h.xp; META.tot = h.tot; META.best = h.best; if (h.quests) META.quests[h.day] = h.quests; if (h.ach) META.ach = h.ach;
+  if (h.celeb) celebQ.splice(0, celebQ.length, ...h.celeb);      // a promotion the answer earned goes with it
+  if (h.intro && s.intro) s.intro.delete(h.id);      // its introduction shows again
   Object.assign(s, h.ses); s.q = h.q; s.missed = new Map(h.missed.map(id => [id, CARDS[id]]).filter(x => x[1])); save('both'); return true;
 }
 export function undo() {
-  const s = SES; if (!s || s.busy) return;
-  if (s.fin) { if (!(s.mode === 'review' || s.mode === 'cards') || !s.hist.length) return; s.fin = false; }      // back from the summary to the last card
+  const s = SES; if (!s || s.busy || s.mode === 'test') return;
+  if (s.fin) { if (!(s.mode === 'review' || s.mode === 'cards') || !s.hist.length) return; s.fin = false; if (s.boxEnd && Date.now() > s.boxEnd) s.boxEnd = Date.now() + 60000; }      // back from the summary to the last card; an expired time box gives it a minute
+  clearTimeout(s.timer); s.go = null;
   if (undoCore()) { sfx('swipe'); hap(); $('#combo').hidden = true; showCur(); const el = $('#fc'); if (el && !noMotion()) { el.classList.remove('in'); el.classList.add('backin'); } } else { toast('This is the first card', 'There is nothing before it to go back to', 'info'); sfx('err'); }
 }
 
 // ----- flashcards
-const vlinks = c => { const out = []; for (const w of plain(c.ru).replace(/\([^)]*\)/g, ' ').split(/[\s\/,;]+/)) if (D.verbs[w] && !out.includes(w)) out.push(w); return out.length ? `<div class="vl">${out.slice(0, 2).map(w => `<button class="vlink ru" data-act="card" data-id="c:${esc(w)}">${ruH(D.verbs[w].i)} · all forms</button>`).join('')}</div>` : ''; };
+// «у меня есть» is possession and «без вести» a set phrase: their есть and вести are not the verbs to eat and to lead
+const NOVERB = /(^|\s)у\s+\S+\s+(нет|есть)|без\s+вести/i;
+const vlinks = c => { const out = [], skip = NOVERB.test(plain(c.ru)); for (const w of plain(c.ru).replace(/\([^)]*\)/g, ' ').split(/[\s\/,;]+/)) if (D.verbs[w] && !out.includes(w) && !(skip && (w === 'есть' || w === 'вести'))) out.push(w); return out.length ? `<div class="vl">${out.slice(0, 2).map(w => `<button class="vlink ru" data-act="card" data-id="c:${esc(w)}">${ruH(D.verbs[w].i)} · all forms</button>`).join('')}</div>` : ''; };
 const longCls = (s, a = 22, b = 44) => { const n = plain(s).length; return n > b ? ' vlong' : n > a ? ' long' : ''; };
 // The word lists attach English grammar labels to the Russian entry: «звезда (pl. звёзды)», «до + Gen.», «Dat. + нужен + Nom.».
 // A plain card keeps its Russian side Russian: labels with Latin letters move to the answer side. Russian in brackets stays.
@@ -144,7 +200,8 @@ export function plainRu(ru) {
   const src = String(ru ?? ''); if (!/[A-Za-z]/.test(src)) return src;
   const t = src.replace(/\s*(\([^)]*[A-Za-z][^)]*\)|\[[^\]]*[A-Za-z][^\]]*\])/g, ' ').replace(NOTE, m => /[A-Za-z]/.test(m) ? ' ' : m)
     .replace(/\s+/g, ' ').replace(/\s+([,;.!?])/g, '$1').replace(/(\/\s*)+\//g, '/').replace(/^[\s+,;\/]+|[\s+,;\/]+$/g, '').trim();
-  return t && !/[A-Za-z]/.test(t) ? t : src;
+  const u = t.split(/\s*;\s*/).filter((x, i) => !i || !/^(?:(?:в|во|на|за|с|со|к|ко|о|об|у|по|до|из|от|для|без|про|через|под|над|при|между)\s*\/?\s*)+$/i.test(x)).join('; ');      // a part left with prepositions only («; на / за») goes
+  return u && !/[A-Za-z]/.test(u) ? u : src;
 }
 // Two entries can differ only by their label: «с + Gen.» is 'from', «с (+ Instr.)» is 'with'. Without the label both fronts would read «с».
 // Where that happens and the meanings share no word, the label is what tells the cards apart, so those cards keep it.
@@ -157,7 +214,8 @@ function twins() {
   TWIN = new Set(); TWIN_N = ids.length;
   for (const k in g) {
     const a = g[k]; if (a.length < 2) continue; const w = a.map(c => enWords(c.en));
-    a.forEach((c, i) => { if (a.some((d, j) => j !== i && d.ru !== c.ru && ![...w[i]].some(x => [...w[j]].some(y => x === y || (x.length > 3 && y.startsWith(x)) || (y.length > 3 && x.startsWith(y)))))) TWIN.add(c.id); });
+    // in one lesson two such fronts always keep their labels: the learner could not tell which meaning is asked
+    a.forEach((c, i) => { if (a.some((d, j) => j !== i && d.ru !== c.ru && (d.n === c.n || ![...w[i]].some(x => [...w[j]].some(y => x === y || (x.length > 3 && y.startsWith(x)) || (y.length > 3 && x.startsWith(y))))))) TWIN.add(c.id); });
   }
   return TWIN;
 }
@@ -173,7 +231,8 @@ export function faces(c) {
     const ex = S.showExample ? hooks.exampleFor(c) : null, exH = ex ? `<div class="cex ru">${ruH(ex[0])}<small>${esc(ex[1])}</small></div>` : (c.ex ? `<div class="cex ru">${ruH(c.ex)}${c.exEn ? `<small>${esc(c.exEn)}</small>` : ''}</div>` : '');
     const vl = vlinks(c);
     // Plain cards carry one language a side. With «More on the back» the answer side also repeats the word and adds gender, an example and verb links.
-    const T = X ? tag : '', more = X ? chips + (S.showExample ? exH : '') + vl : S.showExample && exH ? `<details class="example" data-no-flip><summary>Example</summary>${exH}</details>` : '';
+    // the back always names a noun's gender and opens its example: the context that makes a word stick
+    const T = X ? tag : '', more = X ? chips + (S.showExample ? exH : '') + vl : chips + (S.showExample && exH ? `<details class="example" data-no-flip open><summary>Example</summary>${exH}</details>` : '');
     return curDir(c) === 'ru' ? [T + btns(c.ru) + R, T + btns(c.ru) + E + (X || (labels && S.notes) ? `<div class="sub ru">${ruH(c.ru)}</div>` : '') + more + note, 'front'] : [T + btns() + E, T + btns(c.ru) + RF + (X ? `<div class="sub">${esc(c.en)}</div>` : '') + more + note, 'back'];
   }
   const vb = c.vb, X = S.cardExtras, T = X ? tag : '';
@@ -192,37 +251,44 @@ export function faces(c) {
 function cardHtml(c, stamps) {
   const [f, b] = faces(c), s = SES, tb = c.t === 'c' ? ' tb' : '';
   const sc = S.showState && s.mode === 'review' ? { new: 'new', learning: 'learning', young: 'review', mature: 'review', prior: 'prior knowledge', susp: '' }[stat(c.id)] : '';
-  return `<div class="stackw"><div class="fcw">${S.stackFx && s.q.length - s.pos > 1 ? '<div class="under u2"></div><div class="under"></div>' : ''}<div class="fc in fx-${S.flipAnim}" id="fc" tabindex="0" role="button" aria-label="Flashcard. Tap to turn it over.">${stamps ? `<span class="stamp y" aria-hidden="true">${S.fourBtn ? 'Good' : 'Got it'}</span><span class="stamp n" aria-hidden="true">${S.fourBtn ? 'Again' : 'Not yet'}</span>${S.fourBtn && S.swipeVert ? '<span class="stamp e" aria-hidden="true">Easy</span><span class="stamp h" aria-hidden="true">Hard</span>' : ''}` : ''}<div class="inner"><div class="face front">${f}${S.cardExtras || c.t !== 'v' ? `<span class="hint">${sc ? sc + (S.tapFlip ? ' · ' : '') : ''}${S.tapFlip ? 'tap to flip' : ''}</span>` : ''}</div><div class="face back${tb}">${b}</div></div></div></div></div>`;
+  return `<div class="stackw"><div class="fcw">${S.stackFx && s.q.length - s.pos > 1 ? '<div class="under u2"></div><div class="under"></div>' : ''}<div class="fc in fx-${S.flipAnim}" id="fc" tabindex="0" role="group" aria-roledescription="flashcard">${stamps ? `<span class="stamp y" aria-hidden="true">${S.fourBtn ? 'Good' : 'Got it'}</span><span class="stamp n" aria-hidden="true">${S.fourBtn ? 'Again' : 'Not yet'}</span>${S.fourBtn && S.swipeVert ? '<span class="stamp e" aria-hidden="true">Easy</span><span class="stamp h" aria-hidden="true">Hard</span>' : ''}` : ''}<div class="inner"><div class="face front">${f}${S.cardExtras || c.t !== 'v' ? `<span class="hint">${sc ? sc + (S.tapFlip ? ' · ' : '') : ''}${S.tapFlip ? 'tap to flip' : ''}</span>` : ''}</div><div class="face back${tb}" aria-hidden="true">${b}</div></div></div></div><button data-act="flip" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Turn the card</button></div>`;      // a screen reader hears the front, then the back once it is turned
 }
+const holdBack = c => S.revealFirst || (S.typeInReview && c.t === 'v');
 function fcFoot() {
   const s = SES, c = s.q[s.pos], can = s.hist.length > 0;
   const u = !S.undo ? '' : S.fourBtn ? `<button class="ibtn" data-act="undo" aria-label="Back to the previous card"${can ? '' : ' disabled style="opacity:.35"'}>${ic('undo')}</button>`
     : `<button class="btn s fcback" data-act="undo" aria-label="Back to the previous card"${can ? '' : ' disabled'}>${ic('undo')}<span>Back</span></button>`;
-  const tips = (META.seenTips.fcHint | 0) < 40 && (S.tapFlip || S.swipe) ? `<div class="fchint">${[S.tapFlip ? 'tap the card to turn it' : '', S.swipe ? 'swipe right if you knew it, left if not' : ''].filter(Boolean).join(' · ')}</div>` : '';
+  const tips = (META.seenTips.fcHint | 0) < 40 && (S.tapFlip || S.swipe) ? `<div class="fchint">${[S.tapFlip ? 'tap the card to turn it' : '', S.swipe && (s.flipped || !holdBack(c)) ? 'swipe right if you knew it, left if not' : ''].filter(Boolean).join(' · ')}</div>` : '';
   if (S.typeInReview && !s.flipped && c.t === 'v') { const ruAns = s.ruSide === 'back'; sfoot.innerHTML = `<div class="frow">${u}<input class="tin${ruAns ? ' ru' : ''}" id="tin" ${tinAttr} enterkeyhint="done" lang="${ruAns ? 'ru' : 'en'}" placeholder="${ruAns ? 'по-русски' : 'in English'}" style="margin:0;flex:1;min-width:0;font-size:18px;padding:12px"><button class="btn p" data-act="typeCheck" style="flex:none">Check</button></div>`; return; }
-  if (S.revealFirst && !s.flipped) { sfoot.innerHTML = `${tips}<div class="frow">${u}<button class="btn p" data-act="flip">Show answer</button></div>`; return; }
+  if ((S.revealFirst || !S.tapFlip) && !s.flipped) { sfoot.innerHTML = `${tips}<div class="frow">${u}<button class="btn p" data-act="flip">Show answer</button></div>`; return; }      // with tap-to-turn off, this button is the way to turn the card
   const prev = ST.cards[c.id], lb = g => S.showIvl && S.srs && s.mode === 'review' ? `<small>${ivlLabel(prev, g)}</small>` : '';
   const B = S.fourBtn ? [[1, 'a', 'Again'], [2, 'h', 'Hard'], [3, 'g', 'Good'], [4, 'e', 'Easy']] : [[1, 'a', 'Not yet'], [3, 'g', 'Got it']];
-  const tr = s.typedRes, trH = tr ? `<div class="res ${tr.ok ? (tr.almost ? 'al' : 'ok') : 'no'}" style="margin:0 0 8px;padding:9px 12px"><b style="font-size:15px">${tr.ok ? (tr.almost ? 'Almost: check the spelling' : 'You typed it right') : tr.val ? 'You typed: ' + (tr.ru ? diffHtml(tr.val, tr.want) : esc(tr.val)) : 'No answer typed'}</b></div>` : '';
+  const tr = s.typedRes, trH = tr ? `<div class="res ${tr.ok ? (tr.almost ? 'al' : 'ok') : 'no'}" style="margin:0 0 8px;padding:9px 12px"><b style="font-size:15px">${tr.ok ? (tr.almost ? 'Almost: ' + diffHtml(tr.val, tr.want) : 'You typed it right') : tr.val ? 'You typed: ' + diffHtml(tr.val, tr.want) : 'No answer typed'}</b></div>` : '';
   sfoot.innerHTML = `${tips}${trH}<div class="frow">${u}<div class="grades ${S.fourBtn ? 'g4' : 'g2'}" style="flex:1">${B.map(b => `<button class="gb ${b[1]}" data-act="grade" data-g="${b[0]}"${tr && ((tr.ok && b[0] === 3) || (!tr.ok && b[0] === 1)) ? ' style="outline:3px solid var(--ink);outline-offset:2px"' : ''}>${b[2]}${lb(b[0])}</button>`).join('')}</div></div>`;
 }
 export function typeCheck() {
   const s = SES, c = s && s.q[s.pos], inp = $('#tin'); if (!c || s.flipped || !inp) return; const ruAns = s.ruSide === 'back', want = ruAns ? c.ru : c.en, val = inp.value.trim();
-  let r = val ? checkTyped(val, want, ruAns, false) : { ok: false }; if (!r.ok && val && ruAns) r = synCheck(val, c, false) || r; s.typedRes = { ok: r.ok, almost: r.almost, val, ru: ruAns, want: primary(want, ruAns) }; try { inp.blur(); } catch (e) { }
+  if (val && wrongScript(val, want, ruAns)) return keyNote(inp, ruAns);
+  let r = val ? checkTyped(val, want, ruAns, false) : { ok: false }; if (!r.ok && val && ruAns) r = synCheck(val, c, false) || r; s.typedRes = { ok: r.ok, almost: r.almost, val, ru: ruAns, want: diffTo(val, want, ruAns) }; try { inp.blur(); } catch (e) { }
   flipCard(); fcFoot(); if (r.ok) { META.tot.typed = (META.tot.typed || 0) + 1; }
 }
 export function flipCard() {
-  const s = SES, el = $('#fc'); if (s && s.introShown) return introNext(false); if (!el || s.busy) return; s.flipped = !s.flipped; el.classList.toggle('flip', s.flipped); sfx('flip'); hap(); const c = s.q[s.pos]; clearTimeout(s.limT);
-  if (S.autoSpeak && s.mode !== 'auto' && s.flipped && s.ruSide === 'back') speak(sayOf(c)); if ((S.revealFirst || S.typeInReview) && s.mode !== 'auto') fcFoot();
+  const s = SES, el = $('#fc'); if (s && s.introShown) return introNext(false); if (!el || s.busy) return; s.flipped = !s.flipped; el.classList.toggle('flip', s.flipped);
+  { const fr = el.querySelector('.face.front'), bk = el.querySelector('.face.back'); if (fr && bk && fr.setAttribute) { fr.setAttribute('aria-hidden', String(s.flipped)); bk.setAttribute('aria-hidden', String(!s.flipped)); if (s.flipped && s.mode !== 'auto') srSay(bk.textContent || ''); } } if (s.mode !== 'auto') { sfx('flip'); hap(); } const c = s.q[s.pos]; clearTimeout(s.limT);      // hands-free turns quietly, under its own speech
+  if (S.autoSpeak && s.mode !== 'auto' && s.flipped && s.ruSide === 'back') speak(sayOf(c)); if ((S.revealFirst || S.typeInReview || !S.tapFlip) && s.mode !== 'auto') fcFoot();
 }
 export function gradeCard(g) {
   if (SES && SES.introShown) return introNext(false);
-  const s = SES, c = s.q[s.pos], el = $('#fc'); if (!c || s.busy || s.mode === 'auto' || (s.mode !== 'review' && s.mode !== 'cards')) return; s.busy = true; const wasLeech = !!ST.cards[c.id]?.le; META.seenTips.fcHint = (META.seenTips.fcHint | 0) + 1;
-  record(c, g, { srs: s.opts.noSrs ? false : s.mode === 'review' ? true : 'practice', form: c.t !== 'v' }); sfx(g === 1 ? 'again' : g === 2 ? 'hard' : g === 4 ? 'easy' : 'good', s.combo); hap(g === 1 ? 'bad' : 'light'); react(g > 1, g === 4);
+  const s = SES, c = s.q[s.pos], el = $('#fc'); if (!c || s.busy || s.mode === 'auto' || (s.mode !== 'review' && s.mode !== 'cards')) return;
+  if (Date.now() - (s.lastIn || 0) < 400) return;      // the second tap of a double tap would grade the next card unseen
+  if (!s.flipped && holdBack(c)) return S.typeInReview && c.t === 'v' && $('#tin') ? typeCheck() : flipCard();      // 'Turn the card first' and 'Type the answer' hold a grade back until the card is turned
+  s.busy = true; s.lastIn = Date.now(); const wasLeech = !!ST.cards[c.id]?.le; META.seenTips.fcHint = (META.seenTips.fcHint | 0) + 1;
+  record(c, g, { srs: s.opts.noSrs ? false : s.mode === 'review' ? true : 'practice', form: c.t !== 'v', self: !s.typedRes, xp: s.typedRes ? undefined : 8 });      // a self-graded flip pays the same for any grade sfx(g === 1 ? 'again' : g === 2 ? 'hard' : g === 4 ? 'easy' : 'good', s.combo); hap(g === 1 ? 'bad' : 'light'); react(g > 1, g === 4);
   const st = ST.cards[c.id]; s.tries[c.id] = (s.tries[c.id] || 0) + 1; let rq = false, far = false;
   if (st && st.le && !wasLeech) toast('This card keeps slipping', st.su ? 'It has been suspended. Find it under Cards → Suspended' : 'Add a note or an example to make it stick', 'flag');
-  // Scheduled cards come back through the due queue. Only unscheduled practice repeats by position.
+  // Scheduled cards come back when their learning step is due (pullDue). Only unscheduled practice repeats by position.
   if (s.tries[c.id] < 5 && !(s.mode === 'review' && S.srs)) rq = g === 1 && S.requeue;
+  if (s.mode === 'review' && S.srs && S.requeue && st && (st.s === 1 || st.s === 3) && !s.opts.noSrs) (s.lrn ??= new Map()).set(c.id, c);
   if (el) { const sm = el.querySelector(g === 1 ? '.stamp.n' : g === 2 ? '.stamp.h' : g === 4 ? '.stamp.e' : '.stamp.y'); sm && sm.classList.add('hit'); el.style.transition = ''; el.classList.remove('in'); el.classList.add(g === 1 ? 'outL' : g === 2 ? 'outD' : g === 4 ? 'outU' : 'outR'); }
   s.timer = setTimeout(() => { if (SES === s) advance(c, rq, far); }, noMotion() ? 0 : 200);
 }
@@ -236,60 +302,84 @@ function bindDrag(el) {
     else if (drag === 2) { el.style.transition = 'none'; el.style.transform = `translateY(${dy}px) scale(${1 - Math.min(.1, Math.abs(dy) / 1500)})` + (S.fxCardTilt ? ` rotateX(${clamp(-dy / 16, -12, 12)}deg)` : ''); const k = clamp(Math.abs(dy) / 90, 0, 1); if (SE) SE.style.opacity = dy < 0 ? k : 0; if (SH) SH.style.opacity = dy > 0 ? k : 0; }
   });
   const end = e => {
-    if (pid !== e.pointerId) return; pid = null; if (!drag) return; SES.dragged = Date.now(); const d = drag === 1 ? dx : dy, v = Math.abs(d) / Math.max(1, Date.now() - t0);
-    if (Math.abs(d) > 90 || (v > .6 && Math.abs(d) > 36)) gradeCard(drag === 1 ? (dx > 0 ? 3 : 1) : (dy < 0 ? 4 : 2));
-    else { el.style.transition = 'transform .28s cubic-bezier(.2,1.5,.4,1)'; el.style.transform = ''; for (const x of [SY, SN, SE, SH]) if (x) x.style.opacity = 0; } drag = 0;
+    if (pid !== e.pointerId) return; pid = null; if (!drag) return; SES.dragged = Date.now(); const d = drag === 1 ? dx : dy, v = Math.abs(d) / Math.max(1, Date.now() - t0), c = SES.q[SES.pos];
+    // A drag the system cancelled, a flick shorter than 60 px, or one nearly as steep as it is wide is not an answer; nor is a swipe on a card that must be turned first.
+    const go = e.type !== 'pointercancel' && (Math.abs(d) > 90 || (v > .6 && Math.abs(d) > 60)) && (drag !== 1 || Math.abs(dx) > Math.abs(dy) * 1.3);
+    if (go && !(c && !SES.flipped && holdBack(c))) gradeCard(drag === 1 ? (dx > 0 ? 3 : 1) : (dy < 0 ? 4 : 2));
+    else { el.style.transition = 'transform .28s cubic-bezier(.2,1.5,.4,1)'; el.style.transform = ''; for (const x of [SY, SN, SE, SH]) if (x) x.style.opacity = 0; if (go) gradeCard(3); } drag = 0;      // gradeCard turns a held card instead
   };
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
 }
 function introCard(c) {
   const s = SES, ex = hooks.exampleFor(c), kind = c.t === 'v' ? posName(c.pos) : 'verb';
   sbody.innerHTML = `<div class="stackw"><div class="qcard" style="width:100%;max-width:440px;padding:34px 20px 28px"><div class="qlabel">New ${c.k === 2 ? 'word you came across' : kind} · ${lessonShort(c.n)}</div><div class="q-main ru${longCls(ruOf(c), 20, 40) ? ' sm' : ''}">${ruH(ruOf(c))}</div><div class="q-sub" style="font-size:20px;color:var(--card-ink);margin-top:14px">${esc(c.en)}</div>${c.g ? `<div class="chips2"><span>${genderName(c.g)}</span></div>` : ''}${c.t === 'c' ? `<span class="asp">${c.vb.a === 'pf' ? 'perfective' : 'imperfective'}</span>` : ''}${ex ? `<div class="cex ru">${ruH(ex[0])}<small>${esc(ex[1])}</small></div>` : ''}<div class="cbtns"><button data-act="say" data-say="${esc(sayOf(c))}" data-force="1" aria-label="Listen">${ic('speaker')}</button></div></div></div>`;
-  sfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="introKnow">I know this</button><button class="btn p" data-act="introGo">Got it</button></div>`; speak(sayOf(c));
+  const back = S.undo && s.hist.length ? `<button class="ibtn" data-act="undo" aria-label="Back to the previous card">${ic('undo')}</button>` : '';
+  sfoot.innerHTML = `<div class="frow">${back}<button class="btn s" data-act="introKnow">I know this</button><button class="btn p" data-act="introGo">Got it</button></div>`; speak(sayOf(c));
 }
 export function introNext(known) {
   const s = SES, c = s && s.q[s.pos]; if (!c || !s.introShown) return; s.introShown = false; (s.intro ??= new Set()).add(c.id); sfx(known ? 'easy' : 'tap'); hap();
-  if (known) { answerStep(s.opts.today, c.id, true); markKnown([c.id]); s.cleared++; s.pos++; toast('Marked as known', 'It will come back as a review in a few weeks', 'check'); } else { s.q.splice(Math.min(s.q.length, s.pos + 3 + rnd(2)), 0, c); s.pos++; }
+  if (known) { s.hist.push(Object.assign(snap(c.id, clone(ST.cards[c.id]) || null, Date.now()), { intro: true })); answerStep(s.opts.today, c.id, true); markKnown([c.id]); s.cleared++; s.pos++; toast('Marked as known', 'It will come back as a review in a few weeks', 'check'); } else { s.q.splice(Math.min(s.q.length, s.pos + 3 + rnd(2)), 0, c); s.pos++; }      // Back takes 'I know this' back too
   showCur();
 }
 MODES.review = MODES.cards = {
   show(c) {
     const s = SES; if (S.introNew && s.mode === 'review' && S.srs && c.t !== 'f' && stat(c.id) === 'new' && !(s.intro && s.intro.has(c.id))) { s.introShown = true; return introCard(c); }
     s.introShown = false; s.flipped = false; s.typedRes = null; s.ruSide = faces(c)[2]; sbody.innerHTML = cardHtml(c, true); fcFoot(); if (S.typeInReview && c.t === 'v' && !S.kbd) try { $('#tin') && $('#tin').focus({ preventScroll: true }); } catch (e) { } bindDrag($('#fc')); if (S.autoSpeak && s.ruSide === 'front') speak(sayOf(c));
-    const lim = S.answerLimit > 0 ? S.answerLimit : S.autoFlip > 0 ? S.autoFlip : 0; if (lim) s.limT = setTimeout(() => { if (SES === s && !s.flipped && !s.busy) flipCard(); }, lim * 1000);
+    // 'Reveal the answer after' (the hidden old autoFlip value no longer counts: Settings shows the limit as off). What was typed by then is checked, not thrown away.
+    const lim = S.answerLimit > 0 ? S.answerLimit : 0; if (lim) s.limT = setTimeout(() => { if (SES === s && !s.flipped && !s.busy) { if (S.typeInReview && c.t === 'v' && $('#tin')) typeCheck(); else flipCard(); } }, lim * 1000);
   }
 };
 
 // ----- hands-free
+let PRIMED = false;
+// The screen wake lock: taken while hands-free plays, given back on pause, at the end and in the background (the browser drops it there anyway).
+function wakeOn(s) { if (s.wake || s.waking) return; try { if (!navigator.wakeLock) return; s.waking = true; navigator.wakeLock.request('screen').then(w => { s.waking = false; if (SES === s && s.playing && !document.hidden) { s.wake = w; } else w.release(); }).catch(() => { s.waking = false; }); } catch (e) { s.waking = false; } }
+function wakeOff(s) { try { s.wake && s.wake.release(); } catch (e) { } s.wake = null; }
 MODES.auto = {
-  start() { SES.playing = true; try { navigator.wakeLock && navigator.wakeLock.request('screen').then(w => { if (SES) SES.wake = w; else w.release(); }).catch(() => { }); } catch (e) { } },
+  // iOS plays speech only after one speak() inside a tap: the Play tap that starts hands-free makes that call, silently, once.
+  start() { SES.playing = true; if (!PRIMED) try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); PRIMED = true; } catch (e) { } },
   show(c) {
     const s = SES, tk = ++s.tok; s.flipped = false; const rs = s.ruSide = faces(c)[2]; sbody.innerHTML = cardHtml(c, false);
     sfoot.innerHTML = `<div class="frow"><button class="ibtn" data-act="hfPrev" aria-label="Previous">${ic('prev')}</button><button class="btn p" data-act="hfPlay">${s.playing ? ic('pause') + 'Pause' : ic('play', 'fill') + 'Play'}</button><button class="ibtn" data-act="hfNext" aria-label="Next">${ic('next')}</button></div>`;
-    if (!s.playing) return; const live = () => SES === s && s.tok === tk && s.playing;
-    const ru = async () => { for (let i = 0; i < Math.max(1, S.hfRepeat); i++) { if (!live()) return; if (c.t === 'c' && s.flipped) await speak(c.vb.np.filter(Boolean).map((f, k) => PSAY[k] + ' ' + f).join(', '), { force: true, tts: true }); else await speak(sayOf(c), { force: true }); if (i < S.hfRepeat - 1) await wait(500); } };
-    const side = async k => { if ((rs === 'front') === (k === 'front')) await ru(); else if (S.hfEn) await speak(c.en.replace(/\([^)]*\)/g, ''), { lang: 'en-US', rate: 1.1, force: true }); };
-    (async () => { await wait(250); if (!live()) return; await side('front'); if (!live()) return; await wait(S.hfFront * 1000); if (!live()) return; flipCard(); await side('back'); if (!live()) return; await wait(S.hfBack * 1000); if (!live()) return; s.cleared++; s.pos++; if (S.hfLoop && s.pos >= s.q.length) { s.pos = 0; s.cleared = 0; } showCur(); })();
+    if (!s.playing) { wakeOff(s); return; } wakeOn(s); s.last = Date.now(); const live = () => SES === s && s.tok === tk && s.playing;      // the screen stays lit only while it plays
+    const ru = async () => { for (let i = 0; i < Math.max(1, S.hfRepeat); i++) { if (!live()) return; await speak(sayOf(c), { force: true }); if (i < S.hfRepeat - 1) await wait(500); } };
+    const en = () => S.hfEn && live() ? speak(c.en.replace(/\([^)]*\)/g, ''), { lang: 'en-US', rate: 1.1, force: true }) : null;
+    // a verb table's back reads its forms («я чита́ю, ты чита́ешь…»), then the meaning
+    const side = async k => { if (k === 'back' && c.t === 'c') { if (live()) await speak(c.vb.np.map((f, i) => f ? PSAY[i] + ' ' + f : '').filter(Boolean).join(', '), { force: true, tts: true }); await en(); return; } if ((rs === 'front') === (k === 'front')) await ru(); else await en(); };
+    (async () => { await wait(250); if (!live()) return; await side('front'); if (!live()) return; await wait(S.hfFront * 1000); if (!live()) return; flipCard(); await side('back'); if (!live()) return; await wait(S.hfBack * 1000); if (!live()) return; tick(); s.cleared++; s.pos++; if (S.hfLoop && s.pos >= s.q.length) { s.pos = 0; s.cleared = 0; } showCur(); })();      // listening time is study time; nothing is scheduled
   }
 };
 
 // ----- questions
 const clsOf = c => c.t !== 'v' || c.pos === 'v' ? 'verb' : c.pos === '#' ? 'num' : c.pos === 'p' ? 'phrase' : c.pos === 'a' ? 'adj' : 'word';
+// The senses of an entry, normalized as typed answers are. A card that shares one with the answer is right too, so it is never offered as a wrong option.
+const SENSE = new Map();
+const senses = (t, isRu) => { const k = (isRu ? 'r' : 'e') + t; let v = SENSE.get(k); if (!v) { v = new Set(forms(String(t || ''), isRu).map(f => normA(f, isRu)).filter(Boolean)); if (SENSE.size > 30000) SENSE.clear(); SENSE.set(k, v); } return v; };
+const meets = (a, b) => { for (const x of a) if (b.has(x)) return true; return false; };
+// A wrong option of another shape (a sentence among words, a 'to …' verb among nouns) gives the answer away.
+const shapeOf = c => /[.!?…]$/.test(String(c.en || '').trim()) || /[.!?…]$/.test(plain(ruOf(c)).trim()) ? 's' : /^to\s/i.test(c.en || '') ? 'v' : 'w';
+const sound = c => norm(sayClean(sayOf(c))).replace(/[^\p{L}\d ]/gu, '').trim();
 export function distract(card, n, f) {
-  const key = x => f === 'en' ? x.en : plain(ruOf(x)), en0 = (card.en || '').trim().toLowerCase(), ru0 = plain(ruOf(card)), pool = SES.pool.filter(x => x.t !== 'f' && x.id !== card.id && (x.en || '').trim().toLowerCase() !== en0 && plain(ruOf(x)) !== ru0), cl = clsOf(card), seen = new Set([key(card)]), out = [];
+  const key = x => f === 'en' ? x.en : plain(ruOf(x)), en0 = (card.en || '').trim().toLowerCase(), ru0 = plain(ruOf(card)), pool = SES.pool.filter(x => x.t !== 'f' && x.id !== card.id && (x.en || '').trim().toLowerCase() !== en0 && plain(ruOf(x)) !== ru0), cl = clsOf(card), sh = shapeOf(card), seen = new Set([key(card)]), out = [];
+  // Not a wrong option: a card that shares a meaning or a Russian form with the answer, or in Listen one that sounds the same.
+  const E0 = senses(card.en, false), R0 = senses(ruOf(card), true), heard = SES.mode === 'listen' || SES.cur?.sec === 'listen' ? sound(card) : null;
+  const fair = x => !meets(senses(x.en, false), E0) && !meets(senses(ruOf(x), true), R0) && (heard == null || sound(x) !== heard);
   // Include the most frequent mix-up in ordinary practice after two mistakes.
   const pairs = evidence().pairs;
-  const frequent = card.t === 'v' && SES.mode !== 'test' && Object.keys(pairs).length
-    ? pool.filter(x=>x.t==='v' && !ST.cards[x.id]?.su)
-      .map(x=>[x,pairs[pairKey(card.id,x.id)]?.[0] || 0])
-      .filter(([,count])=>count>=2).sort((a,b)=>b[1]-a[1]).map(([x])=>x) : [];
-  const tiers = [frequent, shuffle(pool.filter(x => clsOf(x) === cl && (!S.mcSame || x.n === card.n))), shuffle(pool.filter(x => clsOf(x) === cl)), shuffle(pool), shuffle((byL[card.n] || []).concat(byL[S.cur] || [], byL[1] || []))];
-  for (const t of tiers) for (const x of t) { const k = key(x); if (x.id === card.id || seen.has(k) || (x.en || '').trim().toLowerCase() === en0 || plain(ruOf(x)) === ru0) continue; seen.add(k); out.push(x); if (out.length >= n) return out; } return out;
+  // A partner from another lesson comes too: it is a word the learner has met and mixed up twice.
+  const me = JSON.stringify(card.id), frequent = card.t === 'v' && SES.mode !== 'test'
+    ? Object.entries(pairs).filter(([k, r]) => (r?.[0] || 0) >= 2 && k.includes(me)).map(([k, r]) => [CARDS[JSON.parse(k).find(x => x !== card.id)], r[0]])
+      .filter(([x]) => x && x.t === 'v' && !ST.cards[x.id]?.su).sort((a, b) => b[1] - a[1]).map(([x]) => x) : [];
+  const near = pool.filter(x => clsOf(x) === cl && (!S.mcSame || x.n === card.n)), same = pool.filter(x => clsOf(x) === cl);
+  const tiers = [frequent, shuffle(near.filter(x => shapeOf(x) === sh)), shuffle(near), shuffle(same.filter(x => shapeOf(x) === sh)), shuffle(same), shuffle(pool), shuffle((byL[card.n] || []).concat(byL[S.cur] || [], byL[1] || []))];
+  for (const t of tiers) for (const x of t) { const k = key(x); if (x.id === card.id || seen.has(k) || (x.en || '').trim().toLowerCase() === en0 || plain(ruOf(x)) === ru0 || !fair(x)) continue; seen.add(k); out.push(x); if (out.length >= n) return out; } return out;
 }
+const lcsub = (a, b) => { let best = 0; for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) { let k = 0; while (a[i + k] && a[i + k] === b[j + k]) k++; if (k > best) best = k; } return best; };      // longest run of letters two words share
 const formOf = (c, i) => { const vb = c.vb; if (i == null) { const a = vb.np.map((f, k) => f ? k : -1).filter(k => k >= 0); i = a[rnd(a.length)]; } return { t: 'f', id: c.id, inf: c.inf, vb, i, f: vb.np[i], en: c.en, n: c.n }; };
 export function makeQ(card, want, dirOverride) {
   let c = card;
-  if (c.t === 'c' && want === 'mc' && c.vb.p && D.verbs[c.vb.p] && Math.random() < .22) { const pf = c.vb.a !== 'pf'; return { base: card, card: c, kind: 'pair', show: 'ru', label: `Which verb is its ${pf ? 'perfective' : 'imperfective'} partner?`, promptHtml: `<div class="q-main ru">${ruH(c.vb.i)}</div><div class="q-sub">${esc(c.en)} · ${pf ? 'imperfective' : 'perfective'}</div>`, ans: D.verbs[c.vb.p].i, ruAns: true, say: c.vb.i }; }
+  // the aspect-partner question, but not for a partner the course only teaches later
+  if (c.t === 'c' && want === 'mc' && c.vb.p && D.verbs[c.vb.p] && !(verbHome[c.vb.p] > c.n) && Math.random() < .22) { const pf = c.vb.a !== 'pf'; return { base: card, card: c, kind: 'pair', show: 'ru', label: `Which verb is its ${pf ? 'perfective' : 'imperfective'} partner?`, promptHtml: `<div class="q-main ru">${ruH(c.vb.i)}</div><div class="q-sub">${esc(c.en)} · ${pf ? 'imperfective' : 'perfective'}</div>`, ans: D.verbs[c.vb.p].i, ruAns: true, say: c.vb.i }; }
   if (c.t === 'c' && want !== 'listen' && !dirOverride && c.vb.np.some(Boolean) && (want === 'type' || Math.random() < .6)) c = formOf(c);
   if (c.t === 'f') return { base: card, fc: c, kind: 'form', show: 'form', label: want === 'type' ? 'Type the right form' : 'Which form fits?', promptHtml: `<div class="q-main ru">${PRON[c.i]} …</div><div class="q-sub"><b class="ru" style="color:var(--card-ink)">${ruH(c.vb.i)}</b> · ${tense(c)} · ${esc(c.en)}</div>`, ans: c.f, ruAns: true, say: PSAY[c.i] + ' ' + c.f };
   const dir = dirOverride || (want === 'listen' ? (S.listenBy === 'type' ? 'en' : 'ru') : want === 'type' ? (S.typeDir === 'follow' ? curDir(c) : S.typeDir === 'ru' ? 'ru' : 'en') : curDir(c)), R = ruOf(c);
@@ -297,26 +387,43 @@ export function makeQ(card, want, dirOverride) {
     : { base: card, card: c, kind: 'v', show: 'en', label: 'How do you say it in Russian?', promptHtml: `<div class="q-main en${c.en.length > 40 ? ' sm' : ''}">${esc(c.en)}</div>`, ans: R, ruAns: true, say: R };
 }
 export function mcOptions(q, n) {
-  if (q.kind === 'pair') { const a = D.verbs[q.card.vb.p].a, o = shuffle(Object.keys(D.verbs).filter(k => D.verbs[k].a === a && k !== q.card.vb.p && k !== q.card.inf)).sort((x, y) => (verbHome[x] === q.card.n ? 0 : 1) - (verbHome[y] === q.card.n ? 0 : 1)).slice(0, n - 1).map(k => D.verbs[k].i); return shuffle([q.ans, ...o]); }
+  // Aspect partner: wrong options of the right aspect that share the root (написа́ть beside записа́ть, переписа́ть), so the root alone does not give it away; then the lesson's own verbs.
+  if (q.kind === 'pair') { const a = D.verbs[q.card.vb.p].a, root = w => { let b = 0; for (const x of [q.card.inf, q.card.vb.p]) b = Math.max(b, lcsub(plain(w), plain(x))); return b; }, o = shuffle(Object.keys(D.verbs).filter(k => D.verbs[k].a === a && k !== q.card.vb.p && k !== q.card.inf && !(verbHome[k] > Math.max(+q.card.n || 0, +S.cur || 0)))).map(k => [k, Math.min(root(k), 5), verbHome[k] === q.card.n ? 1 : 0]).sort((x, y) => y[1] - x[1] || y[2] - x[2]).slice(0, n - 1).map(x => D.verbs[x[0]].i); return shuffle([q.ans, ...o]); }
   if (q.kind === 'form') { const vb = q.fc.vb; let o = [...new Set(vb.np.filter(f => f && f !== q.ans))]; if (o.length < n - 1) o = o.concat(vb.pa.filter(f => f && !o.includes(f) && f !== q.ans)); return shuffle([q.ans, ...shuffle(o).slice(0, n - 1)]); }
-  return shuffle([q.ans, ...distract(q.card, n - 1, q.ruAns ? 'ru' : 'en').map(x => q.ruAns ? ruOf(x) : x.en)]);
+  const ds = distract(q.card, n - 1, q.ruAns ? 'ru' : 'en'), txt = x => q.ruAns ? ruOf(x) : x.en; q.oc = { [q.ans]: q.card }; for (const x of ds) q.oc[txt(x)] ??= x;      // q.oc: the card behind each option, so a mix-up is filed against the card picked
+  return shuffle([q.ans, ...ds.map(txt)]);
 }
 export const qCard = (q, extra = '') => `<div class="qcard"><div class="qlabel">${esc(q.label)}</div>${q.promptHtml}${q.show === 'ru' ? `<div class="cbtns"><button data-act="say" data-say="${esc(q.say)}" aria-label="Listen">${ic('speaker')}</button></div>` : ''}${extra}</div>`;
 export function sealFx(ok) { const h = $('.qcard', sbody); if (!h) return; const o = h.querySelector('.qseal'); o && o.remove(); const e = document.createElement('i'); e.className = 'qseal ' + (ok ? 'ok' : 'no'); e.innerHTML = ic(ok ? 'check' : 'x'); h.append(e); }
 export function afterAnswer(q, ok, o = {}) {
-  const s = SES, c = q.base; record(c, ok ? (o.hard ? 2 : 3) : 1, { srs: s.opts.noSrs ? false : o.srs ?? (MODES[s.mode].noSrs ? false : 'practice'), typed: o.typed, form: q.kind === 'form' || q.kind === 'table', xp: ok ? (o.xp ?? 8) : 2, silent: o.silent, stat: o.stat });
-  if (!o.silent) { sealFx(ok); sfx(ok ? 'good' : 'wrong', s.combo); hap(ok ? 'light' : 'bad'); react(ok); if (S.autoSpeak && q.ruAns && q.say) speak(q.say); }
+  // A pick among options is lighter evidence than a typed answer; the aspect-partner question says nothing about the conjugation card's own schedule.
+  const s = SES, c = q.base; record(c, ok ? (o.hard ? 2 : 3) : 1, { srs: s.opts.noSrs || q.kind === 'pair' ? false : o.srs ?? (MODES[s.mode].noSrs ? false : 'practice'), light: !!q.opts && !o.typed, typed: o.typed, form: q.kind === 'form' || q.kind === 'table', xp: ok ? (o.xp ?? 8) : 2, silent: o.silent, stat: o.stat });
+  if (!o.silent) { sealFx(ok); sfx(ok ? 'good' : 'wrong', s.combo); hap(ok ? 'light' : 'bad'); react(ok); if (S.autoSpeak && q.ruAns && q.say) speak(q.say); else if (!ok && s.mode === 'listen' && q.say) speak(q.say, { force: true }); srSay(ok ? 'Right.' : 'Not quite. The answer: ' + plain(q.ans || '')); }
   s.tries[c.id] = (s.tries[c.id] || 0) + 1; const rq = !ok && S.requeue && s.tries[c.id] < 4 && !MODES[s.mode].noRequeue;
-  const go = () => { if (SES !== s || s.cur !== q) return; s.go = null; advance(c, rq); };
+  const go = () => { if (SES !== s || s.cur !== q || s.fin) return; s.go = null; advance(c, rq); };      // not after the summary is up
   if (o.silent) { s.timer = setTimeout(go, 220); return; }
   if (ok && S.autoAdv && !o.stay) { s.timer = setTimeout(go, S.advMs); sfoot.innerHTML = ''; }
-  else { s.go = go; sfoot.innerHTML = `<div class="frow">${o.override && !ok ? '<button class="btn s" data-act="override">I was right</button>' : ''}<button class="btn p" data-act="cont">Continue</button></div>`; }
+  else {
+    const back = S.undo && ['learn', 'listen', 'write'].includes(s.mode) ? `<button class="btn s fcback" data-act="undo" aria-label="Take this answer back">${ic('undo')}<span>Back</span></button>` : '';      // a slip of the thumb can be taken back
+    s.go = go; sfoot.innerHTML = `<div class="frow">${back}${o.override && !ok ? '<button class="btn s" data-act="override">I was right</button>' : ''}<button class="btn p" data-act="cont">Continue</button></div>`;
+    try { $('[data-act=cont]', sfoot).focus({ preventScroll: true }); } catch (e) { }
+  }
 }
+// One live region in the session screen, so a screen reader hears each result.
+function srSay(t) { try { srSay1(t); } catch (e) { } }
+function srSay1(t) { let e = $('#sesLive'); if (!e) { e = document.createElement('div'); e.id = 'sesLive'; e.setAttribute('role', 'status'); e.setAttribute('aria-live', 'polite'); e.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap'; const h = $('#ses'); if (!h || !h.append) return; h.append(e); } e.textContent = ''; setTimeout(() => { e.textContent = t; }, 30); }
 export function pick(i) {
-  const s = SES, q = s.cur; if (s.fin || !q || q.done || !q.opts) return; q.done = true; q.you = q.opts[i]; const ok = q.opts[i] === q.ans; if (q.onPick) return q.onPick(i, ok);
-  $$('.opt', sbody).forEach((b, k) => { const t = s.mode === 'test', cl = q.opts[k] === q.ans ? (t ? (k === i ? '' : 'dim') : 'ok') : k === i ? (t ? '' : 'no') : 'dim'; cl && b.classList.add(cl); if (t && k === i) b.style.borderColor = 'var(--acc)'; });
-  if (s.mode === 'test') { s.ans[s.pos] = { q, ok, you: q.opts[i] }; return afterAnswer(q, ok, { silent: true }); }
+  const s = SES, q = s.cur; if (s.fin || !q || q.done || !q.opts || Date.now() - (s.shown || 0) < 300) return;      // a tap within 0.3 s of a new question was meant for the last one
+  q.done = true; q.you = q.opts[i]; const ok = q.opts[i] === q.ans; if (!ok && q.oc) q.other = q.oc[q.opts[i]]; if (q.onPick) return q.onPick(i, ok);
+  const t = s.mode === 'test';
+  $$('.opt', sbody).forEach((b, k) => {
+    const cl = q.opts[k] === q.ans ? (t ? (k === i ? '' : 'dim') : 'ok') : k === i ? (t ? '' : 'no') : 'dim'; cl && b.classList.add(cl); if (t && k === i) b.style.borderColor = 'var(--acc)';
+    // after a pick: what the right and the picked option mean (the ✓ and ✕ marks come from app.css)
+    if (!t && (cl === 'ok' || cl === 'no')) { const x = q.oc && q.oc[q.opts[k]], g = x && (q.ruAns ? x.en : ruOf(x)), sp = b.querySelector && b.querySelector('span'); if (g && sp) sp.insertAdjacentHTML('beforeend', `<small class="${q.ruAns ? '' : 'ru'}" style="display:block;opacity:.75;font-size:.8em;margin-top:2px">${q.ruAns ? esc(g) : ruH(g)}</small>`); b.setAttribute('aria-label', (cl === 'ok' ? 'Right answer: ' : 'Your pick, not right: ') + (b.textContent || '')); }
+  });
+  if (t) { s.ans[s.pos] = { q, ok, you: q.opts[i] }; return afterAnswer(q, ok, { silent: true }); }
   if (s.mode === 'listen') $('#lrev') && ($('#lrev').innerHTML = `<div class="q-main ru sm" style="margin-top:10px">${ruH(q.say)}</div>`);
+  else if (q.say && q.show !== 'ru') { const qc = $('.qcard', sbody); if (qc && qc.querySelector && !qc.querySelector('[data-act=say]')) qc.insertAdjacentHTML('beforeend', `<div class="cbtns"><button data-act="say" data-say="${esc(q.say)}" aria-label="Listen">${ic('speaker')}</button></div>`); }      // the Russian can be heard in either direction once answered
   afterAnswer(q, ok, { stat: q.stat });
 }
 export const optsHtml = q => `<div class="opts">${q.opts.map((o, i) => `<button class="opt${q.ruAns ? ' ru' : ''}" data-act="pick" data-i="${i}"><kbd>${i + 1}</kbd><span>${q.ruAns ? ruH(o) : esc(o)}</span></button>`).join('')}</div>`;
@@ -330,11 +437,15 @@ const enNum = w => { w = w.toLowerCase(); if (EN_O[w]) return ordS(EN_O[w]); if 
 const EN_CONTR = [[/\b(can)['’]?t\b|\b(can)not\b/gi, 'can not'], [/\bwon['’]?t\b/gi, 'will not'], [/\b(do|does|did|is|are|was|were|could|would|should|have|has|had|must|need)n['’]?t\b/gi, '$1 not'], [/\b(\w+)n['’]t\b/gi, '$1 not'],
   [/\bi['’]?m\b/gi, 'i am'], [/\b(you|we|they)['’]re\b|\b(you|they)re\b/gi, (m, a, b) => (a || b) + ' are'], [/\b(it|that|what|he|she|there|here|who|where|how)['’]s\b|\b(that|what|there|here|where)s\b/gi, (m, a, b) => (a || b) + ' is'], [/\blet['’]s\b/gi, 'let us'],
   [/\b(\w+)['’]ve\b/gi, '$1 have'], [/\b(\w+)['’]ll\b/gi, '$1 will'], [/\b(i|you|he|she|we|they)['’]d\b/gi, '$1 would'], [/\b(smth|sth)\b\.?/gi, 'something'], [/\b(smb|smbd|sb)\b\.?/gi, 'somebody'], [/\bokay\b/gi, 'ok']];
-const enNorm = s => { for (const [re, to] of EN_CONTR) s = s.replace(re, to); return s.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-](one|two|three|four|five|six|seven|eight|nine|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth)\b/gi, (m, t, u) => { const a = EN_T[t.toLowerCase()], b = enNum(u); return /\D/.test(b) ? ordS(a + parseInt(b)) : String(a + +b); }).replace(/\b[a-z]+\b/gi, w => enNum(w) ?? w); };
-// keepYo: compare ё as written (a class test asks for the spelling)
-export function normA(s, isRu, keepPar, keepYo) {
+// British spellings count as the American ones the glosses use.
+const EN_BR = { colour: 'color', favourite: 'favorite', honour: 'honor', neighbour: 'neighbor', behaviour: 'behavior', labour: 'labor', harbour: 'harbor', flavour: 'flavor', humour: 'humor', rumour: 'rumor', grey: 'gray', theatre: 'theater', centre: 'center', metre: 'meter', litre: 'liter', programme: 'program', travelled: 'traveled', travelling: 'traveling', traveller: 'traveler', cheque: 'check', jewellery: 'jewelry', aeroplane: 'airplane', defence: 'defense', licence: 'license', offence: 'offense', practise: 'practice', organise: 'organize', realise: 'realize', recognise: 'recognize', apologise: 'apologize', pyjamas: 'pajamas', tyre: 'tire', plough: 'plow', mum: 'mom', maths: 'math' };
+const EN_BR_RE = new RegExp('\\b(' + Object.keys(EN_BR).join('|') + ')(s?)\\b', 'gi');
+// nums false: number words stay words, so a slip in 'sevneth' can still be measured against 'seventh'.
+const enNorm = (s, nums = true) => { for (const [re, to] of EN_CONTR) s = s.replace(re, to); s = s.replace(EN_BR_RE, (m, w, p) => EN_BR[w.toLowerCase()] + p); if (!nums) return s; return s.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-](one|two|three|four|five|six|seven|eight|nine|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth)\b/gi, (m, t, u) => { const a = EN_T[t.toLowerCase()], b = enNum(u); return /\D/.test(b) ? ordS(a + parseInt(b)) : String(a + +b); }).replace(/\b[a-z]+\b/gi, w => enNum(w) ?? w); };
+// keepYo: compare ё as written (a class test asks for the spelling). words: English number words are not turned into digits.
+export function normA(s, isRu, keepPar, keepYo, words) {
   s = plain(s); if (S.ignoreCase) s = s.toLowerCase(); s = keepPar ? s.replace(/[()\[\]]/g, ' ') : s.replace(/\([^)]*\)|\[[^\]]*\]/g, ' '); if (isRu) s = s.replace(NOTE, ' ');
-  s = s.replace(/(^|[^\p{L}])((?:\p{L}\.){2,})/gu, (m, a, b) => a + b.replace(/\./g, '')); if (!isRu) s = enNorm(s);      // U.S.A., Ф.И.О.
+  s = s.replace(/(^|[^\p{L}])((?:\p{L}\.){2,})/gu, (m, a, b) => a + b.replace(/\./g, '')); if (!isRu) s = enNorm(s, !words);      // U.S.A., Ф.И.О.
   if (S.ignorePunct) s = s.replace(/[.,!?…:;«»"“”'’—–]/g, ' ').replace(/\s-\s/g, ' '); if (isRu && S.yoEqual && !keepYo) s = s.replace(/ё/g, 'е').replace(/Ё/g, 'Е');
   s = s.replace(/\s+/g, ' ').trim(); if (!isRu) s = s.replace(/^(to|a|an|the) /i, ''); return s;
 }
@@ -375,6 +486,7 @@ function sides(s, isRu) {
   const U = P.map(units); if (U.every(u => u.length === U[0].length) || P.slice(0, -1).some(p => /[.!?…]$/.test(p))) return P;
   const head = U[0].slice(0, -1), tail = U[U.length - 1].slice(1), slot = [U[0][U[0].length - 1], ...U.slice(1, -1).map(u => u.join(' ')), U[U.length - 1][0]];
   if (slot.some(x => stem(x, head.concat(tail))) || (isRu && new Set(slot.map(x => ADJ.test(lw(x)))).size > 1)) return P;
+  if (!isRu && slot.some((x, i) => slot.some((y, j) => i !== j && lw(y).length >= 3 && lw(x).length > lw(y).length && lw(x).startsWith(lw(y))))) return P;      // «hometown / home state»: one word for two
   return slot.map(x => [...head, x, ...tail].join(' '));
 }
 // Spell out the bracketed groups of one answer.
@@ -410,6 +522,10 @@ function expand(s, isRu) {
   }
   return V.map(v => v.map((x, i) => (i && x[1] ? ' ' : '') + x[0]).join('')).concat(whole);
 }
+// Russian number words for the digits in an entry: the on-screen keyboard has none, and «пять часов» is the same answer as «5 часов».
+const RU_1 = ',один,два,три,четыре,пять,шесть,семь,восемь,девять,десять,одиннадцать,двенадцать,тринадцать,четырнадцать,пятнадцать,шестнадцать,семнадцать,восемнадцать,девятнадцать'.split(','), RU_10 = ',,двадцать,тридцать,сорок,пятьдесят,шестьдесят,семьдесят,восемьдесят,девяносто'.split(','), RU_100 = ',сто,двести,триста,четыреста,пятьсот,шестьсот,семьсот,восемьсот,девятьсот'.split(',');
+const ruNum = n => n > 999 ? null : !n ? 'ноль' : [RU_100[Math.floor(n / 100)], n % 100 < 20 ? RU_1[n % 100] : RU_10[Math.floor(n % 100 / 10)] + ' ' + RU_1[n % 10]].join(' ').replace(/\s+/g, ' ').trim();
+const ruDigits = f => { const w = f.replace(/\d+/g, d => ruNum(+d) ?? d); if (w === f) return []; const sub = (a, b) => w.replace(new RegExp('(?<!\\p{L})' + a + '(?!\\p{L})', 'gu'), b); return [w, sub('один', 'одна'), sub('один', 'одно'), sub('два', 'две')]; };
 const SENT = /(?<=[!?…]|\p{L}{3}\.)\s+(?=[A-ZА-ЯЁ«"])/gu;
 const FORMS = new Map();
 export function forms(ans, isRu) {
@@ -426,11 +542,12 @@ export function forms(ans, isRu) {
     for (const p of ps) for (const t of splitTop(p, SENT)) for (const o of isRu ? [t] : splitTop(t, /\s+or\s+/g)) for (const x of sides(o.trim(), isRu)) out.push(...expand(x, isRu));
   }
   if (!isRu) for (const f of out.slice()) { const b = f.replace(/\s*\b(smth|smb|smbd|sth|sb|something|somebody|someone)\b\.?/gi, ''); if (b !== f) out.push(b); }      // 'to lay smth.' → 'to lay'
+  if (isRu) for (const f of out.slice()) if (/\d/.test(f)) out.push(...ruDigits(f));      // «5 часо́в» typed «пять часов»
   const r = [...new Set(out.map(x => x.replace(/\s+([,.!?…;:])/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,;:–+-]+|[\s,;:–+-]+$/g, '').trim()).filter(hasW))];
   if (FORMS.size > 20000) FORMS.clear(); FORMS.set(key, r); return r;
 }
 export function alts(ans, isRu) { const a = new Set([normA(ans, isRu), normA(ans, isRu, true)]); for (const f of forms(ans, isRu)) a.add(normA(f, isRu)); a.delete(''); return [...a]; }
-// Edit distance; a swap of two neighbouring letters counts as one slip. cap: give up beyond this many.
+// Edit distance; a swap of two neighboring letters counts as one slip. cap: give up beyond this many.
 function lev(a, b, cap = 2) { if (Math.abs(a.length - b.length) > cap) return 9; const m = a.length, n = b.length; let q = null, p = Array.from({ length: n + 1 }, (_, i) => i); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (q && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], q[j - 2] + 1); } q = p; p = c; } return p[n]; }
 // The accepted form closest to what was typed: what 'You wrote' compares against, and what a hint continues.
 export function closest(val, ans, isRu) { const v = normA(val, isRu), F = forms(ans, isRu); let best = F[0] || plain(ans), d = 1e9; if (v) for (const f of F) { const e = lev(v, normA(f, isRu), 1e9); if (e < d) { d = e; best = f; } } return best; }
@@ -444,7 +561,7 @@ function together(val, set, isRu) {
 // A valid answer to another card must never win by edit distance.
 let knownWords, wordKey;
 function otherAnswer(v, ru) {
-  const key = [S.ignoreCase, S.ignorePunct, S.yoEqual, ST.custom.length, Object.keys(CARDS).length].join();
+  const key = [S.ignoreCase, S.ignorePunct, S.yoEqual, ST.custom.length, ST.custom.reduce((n, c) => n + String(c.ru || '').length * 7 + String(c.en || '').length, 0), Object.keys(CARDS).length].join();      // an edited custom card changes the key too
   if (!knownWords || wordKey !== key) {
     knownWords = [new Map(), new Map()]; wordKey = key;
     const index = (side, word, c) => {
@@ -462,8 +579,12 @@ export function checkTyped(val, ans, isRu, strict) {
   const v = normA(val, isRu), A = alts(ans, isRu), set = new Set(A);
   if (set.has(v)) return strict && isRu && S.yoEqual && /ё/i.test(val) && !yoRight(val, ans) ? { ok: false } : { ok: true };
   if (together(val, set, isRu)) return { ok: true };
-  // a slip of a letter or two, but not another word: a plural ('expenses'), or the answer to another card ('sixty' for 'sixth')
-  if (!strict && (S.typo === 'all' || (S.typo === 'en' && !isRu))) for (const a of A) { const lim = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0, d = lim ? lev(v, a) : 9; if (d > 0 && d <= lim && !(!isRu && (a + 's' === v || v + 's' === a || a + 'es' === v)) && !otherAnswer(v, isRu)) return { ok: true, almost: true }; }
+  // a slip of a letter or two, but not another word: a plural ('expenses'), a Russian ending ('доску' for 'доска'), or the answer to another card ('sixty' for 'sixth').
+  // English number words are also compared as words, so 'sevneth' is a slip for 'seventh'.
+  if (!strict && (S.typo === 'all' || (S.typo === 'en' && !isRu))) {
+    const P = A.map(a => [v, a]); if (!isRu) { const w = normA(val, false, false, false, true); for (const f of forms(ans, false)) P.push([w, normA(f, false, false, false, true)]); }
+    for (const [x, a] of P) { const lim = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0, d = lim ? lev(x, a) : 9; if (d > 0 && d <= lim && !(isRu ? cpre(x, a) >= Math.min(x.length, a.length) - 2 : a + 's' === x || x + 's' === a || a + 'es' === x) && !otherAnswer(v, isRu)) return { ok: true, almost: true }; }
+  }
   return { ok: false };
 }
 // 'Spelling counts': е may stand for ё, as Russian print does, but ё may not stand for е (всё for все).
@@ -474,6 +595,18 @@ export const synOf = c => { if (!c || !c.en) return []; if (SRC.or && c.o) retur
 const synCheck = (val, c, strict) => { for (const x of synOf(c)) { const t = checkTyped(val, ruOf(x), true, strict); if (t.ok) return { ok: true, almost: t.almost, syn: x }; } return null; };
 // The plain first answer of an entry: no labels, no ending list, no brackets («до + Gen.» → до, «но́вый, -ая» → новый).
 export const primary = (ans, isRu) => forms(ans, isRu)[0] || plain(ans).trim();
+// What a typed answer is compared with on screen: the accepted form nearest to it, without the 'to', article or end mark the learner left off.
+export function diffTo(val, ans, isRu) {
+  let f = closest(val, ans, isRu); const t = String(val || '').trim();
+  if (!isRu && !/^(to|a|an|the)\s/i.test(t)) f = f.replace(/^(to|a|an|the)\s+/i, ''); if (!/[.!?…]$/.test(t)) f = f.replace(/\s*[.!?…]+$/, ''); return f;
+}
+// Typed in the other alphabet because the keyboard was not switched: that is not an answer, so nothing is graded.
+export const wrongScript = (val, ans, isRu) => isRu ? /[a-z]/i.test(val) && !/[а-яё]/i.test(val) && !forms(ans, true).some(f => /[a-z]/i.test(f)) : /[а-яё]/i.test(val) && !/[a-z]/i.test(val);
+function keyNote(inp, isRu) {
+  const t = 'Switch to the ' + (isRu ? 'Russian' : 'English') + ' keyboard', r = $('#res', sbody); sfx('err'); hap('bad');
+  if (r) r.innerHTML = `<div class="res al" role="status"><b>${t}</b><small>Nothing was graded. Type it again.</small></div>`; else toast(t, 'Nothing was graded', 'info');
+  try { inp.style.animation = 'none'; void inp.offsetWidth; inp.style.animation = 'shake .35s'; inp.focus(); } catch (e) { }
+}
 // Mark which letters of what was typed differ from the answer (longest common subsequence).
 export function diffHtml(you, ans) {
   const a = [...you], b = [...ans]; if (a.length > 70 || b.length > 70) return esc(you); const m = a.length, n = b.length, L = Array.from({ length: m + 1 }, () => new Uint8Array(n + 1));
@@ -495,16 +628,19 @@ export function showType(q, head) {
 export function checkWrite(giveUp) {
   const s = SES, q = s.cur; if (s.fin || !q || q.done) return; if (q.check) return q.check(giveUp); if (q.kind === 'table') return checkTable(giveUp); const inp = $('#tin'); if (!inp) return; const val = inp.value;
   if (!giveUp && !val.trim()) { try { inp.focus(); } catch (e) { } return; }
+  if (!giveUp && wrongScript(val, q.ans, q.ruAns)) return keyNote(inp, q.ruAns);
   const test = s.mode === 'test'; let r = giveUp ? { ok: false } : checkTyped(val, q.ans, q.ruAns, q.kind === 'form' || q.kind === 'case' || test); q.done = true;      // an ending is the whole point of a form drill: no typo allowance
   if (!r.ok && !giveUp && q.ruAns && q.kind === 'v' && q.show === 'en') r = synCheck(val, q.card, test) || r;
   if (!r.ok && !giveUp && !q.ruAns && q.kind === 'v' && q.card && q.card.alt && q.ans === q.card.en) r = checkTyped(val, q.card.alt, false, test);      // a Dictionary word: any meaning it lists is right, not only the short one on the card
+  // Hints that gave away more than a third of the word leave nothing recalled: that counts as a miss, not as a right answer.
+  const shown = r.ok && q.hints > 0 && q.hints * 3 > (q.hintLen || 1); if (shown) r = { ok: false, shown: true };
   q.you = giveUp ? '' : val; q.almost = r.almost;
-  if (test) { s.ans[s.pos] = { q, ok: r.ok, you: giveUp ? '' : val }; return afterAnswer(q, r.ok, { silent: true, typed: true }); }
-  inp.classList.add(r.ok ? (r.almost ? 'al' : 'ok') : 'no'); inp.readOnly = true; const corr = q.ruAns ? ruH(q.ans) : esc(q.ans);
-  $('#res').innerHTML = r.ok ? (r.almost ? `<div class="res al"><b>Almost. Check the spelling</b><span class="ans${q.ruAns ? ' ru' : ''}">${r.syn ? ruH(ruOf(r.syn)) : corr}</span></div>` : `<div class="res ok"><b class="ru">${ruH(PRAISE[rnd(PRAISE.length)])}</b>${normA(val, q.ruAns) !== normA(q.ans, q.ruAns) || q.ruAns ? `<span class="ans${q.ruAns ? ' ru' : ''}">${corr}</span>` : ''}${r.syn ? '<small>Your word means the same. The card has this one.</small>' : ''}</div>`)
-    : `<div class="res no"><b>${giveUp ? 'Here it is' : 'Not quite'}</b><span class="ans${q.ruAns ? ' ru' : ''}">${corr}</span>${giveUp ? '' : `<small>You wrote: ${q.ruAns ? diffHtml(val.trim(), primary(q.ans, true)) : esc(val)}</small>`}</div>`;
+  if (test) { s.ans[s.pos] = { q, ok: r.ok, you: giveUp ? '' : val }; afterAnswer(q, r.ok, { silent: true, typed: true }); s.ans[s.pos].h = s.hist.at(-1); return; }
+  inp.classList.add(r.ok ? (r.almost ? 'al' : 'ok') : 'no'); inp.readOnly = true; const corr = q.ruAns ? ruH(q.ans) : esc(q.ans), wrote = `<small>You wrote: ${diffHtml(val.trim(), diffTo(val, q.ans, q.ruAns))}</small>`;
+  $('#res').innerHTML = r.ok ? (r.almost ? `<div class="res al"><b>Almost. Check the spelling</b><span class="ans${q.ruAns ? ' ru' : ''}">${r.syn ? ruH(ruOf(r.syn)) : corr}</span>${r.syn ? '' : wrote}</div>` : `<div class="res ok"><b class="ru">${q.hints ? 'Right, with a hint' : ruH(PRAISE[rnd(PRAISE.length)])}</b>${normA(val, q.ruAns) !== normA(q.ans, q.ruAns) || q.ruAns ? `<span class="ans${q.ruAns ? ' ru' : ''}">${corr}</span>` : ''}${r.syn ? '<small>Your word means the same. The card has this one.</small>' : ''}</div>`)
+    : `<div class="res no"><b>${giveUp ? 'Here it is' : shown ? 'Revealed by the hints' : 'Not quite'}</b><span class="ans${q.ruAns ? ' ru' : ''}">${corr}</span>${giveUp || shown ? '' : wrote}</div>`;
   if (s.mode === 'listen' && $('#lrev')) $('#lrev').innerHTML = `<div class="q-sub">${esc(q.base.en)}</div>`;
-  afterAnswer(q, r.ok, { typed: true, hard: q.hints > 0 || r.almost, xp: 12, override: !giveUp, stay: r.almost, stat: q.stat });
+  afterAnswer(q, r.ok, { typed: !q.hints, hard: q.hints > 0 || r.almost, xp: q.hints ? 6 : 12, override: !giveUp && !shown, stay: r.almost, stat: q.stat });
 }
 function writeTable(c) {
   const s = SES, vb = c.vb, osk = S.kbd; s.cur = { base: c, kind: 'table', say: vb.i };
@@ -513,13 +649,21 @@ function writeTable(c) {
   sfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="skip">Don’t know</button><button class="btn p" data-act="check">Check</button></div>`; const f = $('.cji', sbody); s.kin = f; try { f && f.focus({ preventScroll: true }); } catch (e) { }
 }
 function checkTable(giveUp) {
-  const s = SES, q = s.cur, vb = q.base.vb; let bad = 0; q.done = true;
-  $$('.cji', sbody).forEach(inp => { const f = vb.np[+inp.dataset.i], ok = !giveUp && normA(inp.value, true) === normA(f, true); inp.classList.add(ok ? 'ok' : 'no'); inp.readOnly = true; if (!ok) { bad++; inp.parentNode.insertAdjacentHTML('beforeend', `<div class="fix ru">${ruH(f)}</div>`); } });
+  const s = SES, q = s.cur, vb = q.base.vb; let bad = 0; const cells = $$('.cji', sbody);
+  if (!giveUp && cells.every(inp => !inp.value.trim())) { try { cells[0] && cells[0].focus(); } catch (e) { } return; }      // Check on an empty table is a stray tap, not an answer
+  q.done = true;
+  cells.forEach(inp => { const f = vb.np[+inp.dataset.i], ok = !giveUp && normA(inp.value, true) === normA(f, true); inp.classList.add(ok ? 'ok' : 'no'); inp.readOnly = true; if (!ok) { bad++; inp.parentNode.insertAdjacentHTML('beforeend', `<div class="fix ru">${ruH(f)}</div>`); } });
   if (s.mode === 'test') s.ans[s.pos] = { q, ok: !bad, you: '' };
-  afterAnswer(q, bad <= 1 && !giveUp, { typed: true, hard: bad === 1, xp: 20, stay: bad > 0 });
+  afterAnswer(q, !bad && !giveUp, { typed: true, xp: 20, stay: bad > 0 });      // one wrong form is a wrong table: the red cell and a green seal would say two things
 }
 MODES.write = { show(c) { const s = SES; if (c.t === 'c' && c.vb.np.filter(Boolean).length > 2) return writeTable(c); const q = s.cur = makeQ(c, 'type', s.opts.direction); q.hints = 0; showType(q, qCard(q)); } };
-export function hint() { const s = SES, q = s.cur; if (!q || q.done || q.kind === 'table' || !q.ans || !$('#tin')) return; const p = primary(q.ans, q.ruAns); q.hints = Math.min(p.length, (q.hints || 0) + 1); const inp = $('#tin'); inp.value = p.slice(0, q.hints); sfx('tap'); try { S.kbd && q.ruAns || inp.focus(); } catch (e) { } }
+// A hint keeps what is typed correctly so far and adds the next letter of the accepted form nearest to it (no labels, no leading 'to').
+export function hint() {
+  const s = SES, q = s.cur, inp = $('#tin'); if (!q || q.done || q.kind === 'table' || !q.ans || !inp) return;
+  let p = closest(inp.value, q.ans, q.ruAns); if (!q.ruAns) p = p.replace(/^(to|a|an|the)\s+/i, '');
+  const t = inp.value; let k = 0; while (k < t.length && k < p.length && norm(t[k]) === norm(p[k])) k++;
+  if (k >= p.length) { sfx('err'); return; } q.hints = (q.hints || 0) + 1; q.hintLen = [...p].length; inp.value = p.slice(0, k + 1); sfx('tap'); try { S.kbd && q.ruAns || inp.focus(); } catch (e) { }
+}
 export function kbPress(k) { const s = SES, inp = s.kin && s.kin.isConnected ? s.kin : $('#tin'); if (!inp || (s.cur && s.cur.done)) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else { inp.value += k; sfx('key'); } hap(); }
 
 // ----- listen
@@ -534,78 +678,106 @@ MODES.listen = {
 
 // ----- match
 const mtxt = c => c.t === 'f' ? [`${PRON[c.i]} · ${ruH(c.vb.i)}`, ruH(c.f), true] : [ruH(ruOf(c)), esc(c.en), false];
+const longTile = c => plain(ruOf(c)).length > 26 || (c.en || '').length > 34;
 MODES.match = {
   endless: true, ownTimer: true, start() { SES.mi = 0; SES.boards = 0; }, show() {
-    const s = SES, n = S.matchPairs, short = s.q.filter(c => plain(ruOf(c)).length <= 26 && c.en.length <= 34), src = short.length >= n ? short : s.q, pk = [], seen = new Set();
-    for (let k = 0; k < src.length && pk.length < n; k++) { const c = src[(s.mi + k) % src.length], key = plain(ruOf(c)) + '|' + c.en; if (seen.has(key) || seen.has(c.en)) continue; seen.add(key); seen.add(c.en); pk.push(c); }
-    s.mi += n; const tiles = shuffle(pk.flatMap((c, k) => [{ k, side: 0, c }, { k, side: 1, c }]));
-    s.m = { tiles, sel: null, left: pk.length, t0: Date.now(), pen: 0, miss: 0, n: pk.length }; s.total = pk.length; s.cleared = 0; updHead();
+    // Short entries fill a board; long ones join too, two a board at most, so the long phrases of later lessons are not left out.
+    // No two tiles may read the same: not the same Russian, not the same English.
+    const s = SES, n = S.matchPairs, pk = [], seen = new Set(); let k = 0, nl = 0;
+    for (; k < s.q.length && pk.length < n; k++) { const c = s.q[(s.mi + k) % s.q.length], r = plain(ruOf(c)), L = longTile(c); if (seen.has(r) || seen.has('e' + c.en) || (L && nl >= 2)) continue; if (L) nl++; seen.add(r); seen.add('e' + c.en); pk.push(c); }
+    s.mi = (s.mi + Math.max(k, 1)) % Math.max(1, s.q.length); const tiles = shuffle(pk.flatMap((c, k) => [{ k, side: 0, c }, { k, side: 1, c }]));
+    s.m = { tiles, sel: null, left: pk.length, t0: Date.now(), pen: 0, miss: 0, n: pk.length, bad: [] }; s.total = pk.length; s.cleared = 0; updHead();
     sbody.innerHTML = `<div class="timer" id="mtime">0:00</div><div class="mgrid">${tiles.map((t, i) => { const x = mtxt(t.c); return `<button class="mt${t.side === 0 || x[2] ? ' ru' : ''}" data-act="mt" data-i="${i}" style="animation-delay:${i * 18}ms">${x[t.side]}</button>`; }).join('')}</div>`; sfoot.innerHTML = '';
-    clearInterval(s.iv); s.iv = setInterval(() => { const e = $('#mtime'); if (e && SES === s) e.textContent = fmtSec((Date.now() - s.m.t0) / 1000 + s.m.pen); }, 250);
+    clearInterval(s.iv); s.iv = setInterval(() => { const e = $('#mtime'); if (e && SES === s && !s.held0) e.textContent = fmtSec((Date.now() - s.m.t0) / 1000 + s.m.pen); }, 250);
   }
 };
 export function matchTap(i) {
-  const s = SES, m = s.m, el = $$('.mt', sbody); if (!m || m.lock || m.tiles[i].done) return;
+  const s = SES, m = s.m, el = $$('.mt', sbody); if (!m || !m.tiles[i] || m.tiles[i].done || (m.busy && m.busy.has(i))) return;
   if (m.sel === i) { el[i].classList.remove('sel'); m.sel = null; return; } if (m.sel == null) { m.sel = i; el[i].classList.add('sel'); sfx('tap'); hap(); return; }
-  const a = m.sel, ta = m.tiles[a], tb = m.tiles[i]; m.sel = null; el[a].classList.remove('sel');
-  if (ta.side!==tb.side) track(ta.c, 'read', ta.k===tb.k, { other:tb.c, context:'Match', you:tb.side ? tb.c.en : tb.c.ru, expected:tb.side ? ta.c.en : ta.c.ru });
-  if (ta.k === tb.k && a !== i) {
+  const a = m.sel, ta = m.tiles[a], tb = m.tiles[i];
+  if (ta.side === tb.side) { el[a].classList.remove('sel'); m.sel = i; el[i].classList.add('sel'); sfx('tap'); hap(); return; }      // another tile on the same side is a change of mind, not a mismatch
+  m.sel = null; el[a].classList.remove('sel'); const ok = ta.k === tb.k;
+  // The last pair of a board is found by elimination and says nothing. A mismatch among twelve tiles is mostly a slip, so it is not filed as a word pair.
+  if (!(ok && m.left === 1)) track(ta.c, 'read', ok, { other: null, context: 'Match', you: tb.side ? tb.c.en : tb.c.ru, expected: tb.side ? ta.c.en : ta.c.ru });
+  tally(ok);
+  if (ok) {
     ta.done = tb.done = true; el[a].classList.add('ok'); el[i].classList.add('ok'); m.left--; s.cleared++; s.right++; s.combo++; s.best = Math.max(s.best, s.combo); sfx('pop'); hap(); sparkAt(el[i], 8); pulse(.4);
-    tally(true); s.xp += addXP(4); save(); updHead();
+    s.xp += addXP(4); save(); updHead();
     if (!m.left) {
       clearInterval(s.iv); const t = (Date.now() - m.t0) / 1000 + m.pen, key = 'm' + m.n, best = META.best[key], rec = best == null || t < best; if (rec) META.best[key] = +t.toFixed(1); if (t < 30 && m.n >= 6) META.tot.matchFast = 1; s.boards++;
       const fin = questEvent('match'); save(); announce(checkAch(false)); if (fin.length) toast('Quest complete', fin.join(' · '), 'target');
-      setTimeout(() => { if (SES !== s) return; sfx('done'); if (rec) confetti(110); sbody.innerHTML = `<div class="sum"><h2>${rec ? 'New best time' : 'Board cleared'}</h2><div class="score">${fmtSec(t)}</div><p style="margin-top:8px">${m.miss ? m.miss + ' mismatch' + (m.miss > 1 ? 'es' : '') + ' (+1 s each)' : 'No mismatches'} · best ${fmtSec(META.best[key])}</p></div>`; sfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="quit">Done</button><button class="btn p" data-act="again">Next board</button></div>`; }, 450);
+      setTimeout(() => {
+        if (SES !== s) return; sfx('done'); if (rec) confetti(110); const redoN = [...s.missed.values()].filter(c => CARDS[c.id]).length;
+        const bad = m.bad.length ? `<div class="missed"><h2 class="sec"><span>Mixed up on this board</span></h2><div class="grp">${m.bad.slice(0, 12).map(([x, y]) => `<button class="crow" data-act="card" data-id="${esc(x.id)}"><i class="dot"></i><span><b class="ru">${ruH(ruOf(x))}</b><small>${esc(x.en)} · not “${esc(y.en)}” (${ruH(ruOf(y))})</small></span></button>`).join('')}</div></div>` : '';
+        sbody.innerHTML = `<div class="sum"><h2>${rec ? 'New best time' : 'Board cleared'}</h2><div class="score">${fmtSec(t)}</div><p style="margin-top:8px">${m.miss ? m.miss + ' mismatch' + (m.miss > 1 ? 'es' : '') + ' (+1 s each)' : 'No mismatches'} · best ${fmtSec(META.best[key])}</p>${bad}</div>`;
+        sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${redoN ? `<button class="btn s" data-act="redo">Redo ${redoN} missed</button>` : ''}<button class="btn s" data-act="quit">Done</button><button class="btn p" data-act="again">Next board</button></div>`;
+      }, 450);
     }
-  } else { m.miss++; m.pen += 1; s.wrong++; s.combo = 0; s.missed.set(ta.c.id, ta.c); m.lock = true; el[a].classList.add('no'); el[i].classList.add('no'); sfx('wrong'); hap('bad'); pulse(-.5); setTimeout(() => { el[a] && el[a].classList.remove('no'); el[i] && el[i].classList.remove('no'); m.lock = false; }, 380); }
+  } else {
+    m.miss++; m.pen += 1; s.wrong++; s.combo = 0; s.missed.set(ta.c.id, ta.c); m.bad.push(ta.side ? [tb.c, ta.c] : [ta.c, tb.c]); m.busy = new Set([a, i]);      // only the two flashing tiles wait; the rest of the board takes taps
+    el[a].classList.add('no'); el[i].classList.add('no'); sfx('wrong'); hap('bad'); pulse(-.5); setTimeout(() => { el[a] && el[a].classList.remove('no'); el[i] && el[i].classList.remove('no'); m.busy = null; }, 380);
+  }
 }
 
-// Match and Blitz count their own answers; the day's first answer, the daily goal and the quests are owed all the same.
+// Match and Blitz count their own answers, right and wrong; the day's first answer, its study time, the daily goal and the quests are owed all the same.
 function tally(ok) {
-  const s = SES, L = logDay(), first = L.n === 0; L.n++; if (ok) L.c++; META.tot.n = (META.tot.n || 0) + 1; if (first) s.firstToday = true;
-  const fin = questEvent('answers');
-  if (L.n === S.goal) { if (S.celeb && !celebQ.some(x => x.goal)) celebQ.push({ goal: S.goal }); setTimeout(() => { toast('Daily goal reached', S.goal + ' cards today', 'check'); sfx('goal'); confetti(120); }, 450); }
-  if (fin.length) setTimeout(() => { toast('Quest complete', fin.join(' · '), 'target'); sfx('quest'); hap('ok'); }, 700);
+  const s = SES, L = logDay(), a0 = studiedToday(); L.n++; if (ok) L.c++; META.tot.n = (META.tot.n || 0) + 1; tick(); if (!a0 && studiedToday()) s.firstToday = true;
+  cheer(L, questEvent('answers'));
 }
 
 // ----- blitz
 MODES.blitz = {
   endless: true, ownTimer: true, start() {
-    const s = SES; s.hideCount = true; s.b = { score: 0, i: 0, end: Date.now() + S.blitzSec * 1000, row: 0 }; clearInterval(s.iv);
-    s.iv = setInterval(() => { if (SES !== s) return clearInterval(s.iv); const left = s.b.end - Date.now(), bar = $('#btime'), w = $('.tbar', sbody); if (bar) { bar.style.width = clamp(left / (S.blitzSec * 10), 0, 100) + '%'; w.classList.toggle('low', left < 6000); } if (left < 5200 && left > 0 && Math.floor(left / 1000) !== s.b.lt) { s.b.lt = Math.floor(left / 1000); sfx('tick'); } if (left <= 0) { clearInterval(s.iv); blitzEnd(); } }, 100);
+    const s = SES; s.hideCount = true; s.b = { score: 0, i: 0, sec: S.blitzSec, end: Date.now() + S.blitzSec * 1000, row: 0 }; clearInterval(s.iv);      // b.sec: the length this round started with, for its bar and its record
+    s.iv = setInterval(() => { if (SES !== s) return clearInterval(s.iv); if (s.held0) return; const left = s.b.end - Date.now(), bar = $('#btime'), w = $('.tbar', sbody); if (bar) { bar.style.width = clamp(left / (s.b.sec * 10), 0, 100) + '%'; w.classList.toggle('low', left < 6000); } if (left < 5200 && left > 0 && Math.floor(left / 1000) !== s.b.lt) { s.b.lt = Math.floor(left / 1000); sfx('tick'); } if (left <= 0) { clearInterval(s.iv); blitzEnd(); } }, 100);
   },
   show() {
-    const s = SES, b = s.b, c = s.q[b.i++ % s.q.length], truth = Math.random() < .5, d = truth ? null : distract(c, 1, 'en')[0]; b.c = c; b.other=d; b.truth = truth || !d; b.lock = false;
-    sbody.innerHTML = `<div class="tbar"><i id="btime" style="width:100%"></i></div><div class="score" id="bscore">${b.score}</div><div class="qcard" style="margin-top:14px"><div class="qlabel">Does it match?</div><div class="q-main ru">${ruH(ruOf(c))}</div><div class="q-main en sm" style="margin-top:14px;color:var(--acc2)">${esc(b.truth ? c.en : d.en)}</div><div id="bfix"></div></div>`;
+    const s = SES, b = s.b, c = s.q[b.i++ % s.q.length], truth = Math.random() < .5, d = truth ? null : distract(c, 1, 'en')[0]; b.c = c; b.other=d; b.truth = truth || !d; b.lock = false; b.at = Date.now();
+    const w = clamp((b.end - Date.now()) / (b.sec * 10), 0, 100);      // the bar starts where the clock is, not full
+    sbody.innerHTML = `<div class="tbar${b.end - Date.now() < 6000 ? ' low' : ''}"><i id="btime" style="width:${w}%"></i></div><div class="score" id="bscore">${b.score}</div><div class="qcard" style="margin-top:14px"><div class="qlabel">Does it match?</div><div class="q-main ru">${ruH(ruOf(c))}</div><div class="q-main en sm" style="margin-top:14px;color:var(--acc2)">${esc(b.truth ? c.en : d.en)}</div><div id="bfix"></div></div>`;
     sfoot.innerHTML = `<div class="tf"><button class="gb a" data-act="tf" data-v="0">${ic('x')}No</button><button class="gb g" data-act="tf" data-v="1">${ic('check')}Yes</button></div>`;
   }
 };
 export function blitzAns(yes) {
-  const s = SES, b = s.b; if (!b || b.lock || s.fin) return; b.lock = true; const ok = yes === b.truth; track(b.c,'read',ok,{other:b.other,context:'Blitz',you:yes ? b.other?.en : '',expected:b.c.en}); tally(ok);
+  const s = SES, b = s.b; if (!b || b.lock || s.fin || s.held0 || Date.now() - (b.at || 0) < 250) return;      // the second tap of a double tap would answer a statement not yet read
+  b.lock = true; const ok = yes === b.truth; track(b.c,'read',ok,{other:b.other,context:'Blitz',you:yes ? b.other?.en : '',expected:b.c.en}); tally(ok);
   if (ok) { b.row++; b.score += 1 + (b.row % 5 === 0 ? 2 : 0); s.right++; s.combo++; s.best = Math.max(s.best, s.combo); sfx('good', b.row); hap(); pulse(.4); if (b.row % 5 === 0) { sfx('combo'); toast('+2 bonus', b.row + ' in a row', 'bolt'); } s.xp += addXP(3); save(); MODES.blitz.show(); }
-  else { b.row = 0; s.wrong++; s.combo = 0; s.missed.set(b.c.id, b.c); sfx('wrong'); hap('bad'); pulse(-.7); const qc = $('.qcard', sbody); if (qc && S.fxShake) qc.style.animation = 'shake .35s'; $('#bfix').innerHTML = `<div class="res no" style="margin-top:12px"><span class="ans">${esc(b.c.en)}</span></div>`; save(); setTimeout(() => { if (SES === s && !s.fin) MODES.blitz.show(); }, 850); }
+  else {
+    // a wrong answer costs two seconds, so guessing does not beat reading; the feedback says what each word means
+    b.row = 0; b.end -= 2000; s.wrong++; s.combo = 0; s.missed.set(b.c.id, b.c); sfx('wrong'); hap('bad'); pulse(-.7); const qc = $('.qcard', sbody); if (qc && S.fxShake) qc.style.animation = 'shake .35s';
+    $('#bfix').innerHTML = `<div class="res no" style="margin-top:12px">${b.truth ? `<b>It does match</b><span class="ans">${esc(b.c.en)}</span>` : `<b><span class="ru">${ruH(ruOf(b.c))}</span> means</b><span class="ans">${esc(b.c.en)}</span><small>“${esc(b.other.en)}” is <span class="ru">${ruH(ruOf(b.other))}</span></small>`}<small>−2 s</small></div>`;
+    save(); setTimeout(() => { if (SES === s && !s.fin) MODES.blitz.show(); }, b.truth ? 850 : 1300);
+  }
   const e = $('#bscore'); if (e) e.textContent = b.score;
 }
 function blitzEnd() {
-  const s = SES, b = s.b, key = 'b' + S.blitzSec, best = META.best[key] || 0, rec = b.score > best; if (rec) META.best[key] = b.score; if (b.score > (META.best.blitz || 0)) META.best.blitz = b.score; save(); announce(checkAch(false)); s.fin = true; sfx('done'); if (rec && b.score > 3) confetti(120);
-  const tot = s.right + s.wrong; sbody.innerHTML = `<div class="sum"><h2>${rec && b.score > 3 ? 'New high score' : 'Time’s up'}</h2><div class="score">${b.score}</div><p style="margin-top:8px">${tot ? Math.round(s.right / tot * 100) : 0}% accurate · best ${META.best[key] || 0}</p>${missedHtml()}</div>`;
-  sfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="quit">Done</button><button class="btn p" data-act="again">Play again</button></div>`; if (celebQ.length) setTimeout(showCeleb, 700);
+  // A record or achievement needs four answers in five right: blind tapping does not set one.
+  const s = SES, b = s.b, key = 'b' + b.sec, tot = s.right + s.wrong, fair = tot > 0 && s.right / tot >= .8, best = META.best[key] || 0, rec = fair && b.score > best; if (rec) META.best[key] = b.score; if (fair && b.score > (META.best.blitz || 0)) META.best.blitz = b.score; save(); announce(checkAch(false)); s.fin = true; sfx('done'); if (rec && b.score > 3) confetti(120);
+  streakCheer(s); const redoN = [...s.missed.values()].filter(c => CARDS[c.id]).length;
+  sbody.innerHTML = `<div class="sum"><h2>${rec && b.score > 3 ? 'New high score' : 'Time’s up'}</h2><div class="score">${b.score}</div><p style="margin-top:8px">${tot ? Math.round(s.right / tot * 100) : 0}% accurate · best ${META.best[key] || 0}${!fair && tot ? ' · a record needs 80% right' : ''}</p>${missedHtml()}</div>`;
+  // the buttons wait a moment: a tap meant for Yes or No at the buzzer would land on them
+  sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${redoN ? `<button class="btn s" data-act="redo" disabled>Redo ${redoN} missed</button>` : ''}<button class="btn s" data-act="quit" disabled>Done</button><button class="btn p" data-act="again" disabled>Play again</button></div>`;
+  setTimeout(() => { if (SES === s) $$('button', sfoot).forEach(x => { x.disabled = false; }); }, 700);
+  if (celebQ.length) setTimeout(showCeleb, 900);
 }
 
 // ----- class test: no feedback until the end, then a graded paper
 MODES.test = {
   noRequeue: true, noSrs: true, start() {
     const s = SES, kinds = s.opts.exam ? ['ruen','enru','listen'] : [S.testRuEn && 'ruen', S.testEnRu && 'enru', S.testListen && 'listen', S.testMC && 'mc', S.testTF && 'tf'].filter(Boolean); if (!kinds.length) kinds.push('ruen');
-    s.q = shuffle(s.q.filter(c => c.t !== 'f')).slice(0, s.opts.n || S.testN); s.total = s.q.length;
-    s.tk = s.q.map((c, i) => { let k = kinds[i % kinds.length]; if (c.t !== 'v' && (k === 'tf' || k === 'listen')) k = 'enru'; return k; }); s.tk = shuffle(s.tk); s.ans = [];
+    // a retake takes the words tested least so far first, so several papers cover the lesson
+    const tested = c => Object.values(evidence().cards[c.id] || {}).reduce((a, r) => a + (r[7] || 0), 0);
+    s.q = shuffle(s.q.filter(c => c.t !== 'f')).sort((a, b) => tested(a) - tested(b)).slice(0, s.opts.n || S.testN); s.total = s.q.length;
+    // shuffle the kinds first, then keep verb cards out of true/false and listening (a shuffle after the rule undid it)
+    s.tk = shuffle(s.q.map((c, i) => kinds[i % kinds.length])).map((k, i) => s.q[i].t !== 'v' && (k === 'tf' || k === 'listen') ? 'enru' : k); s.ans = [];
     const minutes=s.opts.minutes ?? S.testLimit;
     if (minutes>0) {
       s.boxEnd=Date.now()+minutes*60000;
       const tick=()=>{
         if (SES!==s || s.fin) return clearInterval(s.iv);
-        const left=Math.max(0,Math.ceil((s.boxEnd-Date.now())/1000));
-        $('#scount').textContent=s.pos+'/'+s.total+' · '+fmtSec(left);
-        if (!left) { toast('Time is up','Unanswered questions count as wrong','clock'); finish(); }
+        const left=Math.max(0,Math.ceil((s.boxEnd-Date.now())/1000)); updHead();
+        if (left === 60 && !s.warned) { s.warned = 1; hap('bad'); toast('One minute left', '', 'clock'); }
+        if (!left) { const q = s.cur, inp = $('#tin'); if (q && !q.done && !q.opts && !q.tf && inp && inp.value && inp.value.trim()) checkWrite(false); toast('Time is up','Unanswered questions count as wrong','clock'); finish(); }      // what is in the box when time runs out is the answer
       };
       s.iv=setInterval(tick,250); tick();
     }
@@ -613,7 +785,7 @@ MODES.test = {
   show(c) {
     const s = SES, k = s.tk[s.pos], sec = { ruen: 'Russian → English', enru: 'English → Russian', listen: 'Listening', mc: 'Multiple choice', tf: 'True or false' }[k];
     if (k === 'ruen' || k === 'enru') { const q = s.cur = makeQ(c, 'type', k === 'ruen' ? 'ru' : 'en'); q.sec = k; q.label = sec + (k === 'enru' ? ' · spelling counts' : ''); return showType(q, qCard(q)); }
-    if (k === 'listen') { const q = s.cur = makeQ(c, 'listen', 'ru'); q.sec = k; q.show = 'audio'; q.label = ''; q.ruAns = false; q.ans = c.en; showType(q, `<div class="qcard"><div class="qlabel">${sec} · write the meaning</div><button class="lbig" data-act="say" data-say="${esc(q.say)}" data-force="1" aria-label="Play again">${ic('speaker')}</button></div>`); return speak(q.say, { force: true }); }
+    if (k === 'listen') { const q = s.cur = makeQ(c, 'listen', 'ru'); q.sec = k; q.show = 'audio'; q.label = ''; q.ruAns = false; q.ans = c.en; const nov = noRuVoice() && !hasNative(q.say); showType(q, `<div class="qcard"><div class="qlabel">${sec} · write the meaning</div><button class="lbig" data-act="say" data-say="${esc(q.say)}" data-force="1" aria-label="Play again">${ic('speaker')}</button>${nov ? '<p class="note">This phone has no Russian voice, so this word cannot be played. Skip it, or add a voice in Settings → Accessibility → Spoken Content → Voices.</p>' : ''}</div>`); return speak(q.say, { force: true }); }
     if (k === 'tf') { const truth = Math.random() < .5, d = truth ? null : distract(c, 1, 'en')[0], q = s.cur = { base: c, kind: 'v', tf: true, sec: k, truth: truth || !d, say: ruOf(c), ans: c.en, label: sec }; q.shown = q.truth ? c.en : d.en;
       sbody.innerHTML = `<div class="qcard"><div class="qlabel">${sec}</div><div class="q-main ru">${ruH(ruOf(c))}</div><div class="q-main en sm" style="margin-top:14px;color:var(--acc2)">${esc(q.shown)}</div></div>`;
       sfoot.innerHTML = `<div class="tf"><button class="gb a" data-act="ttf" data-v="0">False</button><button class="gb g" data-act="ttf" data-v="1">True</button></div>`; return; }
@@ -626,60 +798,123 @@ const gradeOf = acc => acc >= 90 ? 'A' : acc >= 80 ? 'B' : acc >= 70 ? 'C' : acc
 // ----- finish
 export function missedHtml() { const s = SES; if (!s.missed.size) return ''; return `<div class="missed"><h2 class="sec"><span>To go over again</span></h2><div class="grp">${[...s.missed.values()].slice(0, 40).map(c => `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot ${CARDS[c.id] ? stat(c.id) : ''}"></i><span><b class="ru">${ruH(c.t === 'f' ? PRON[c.i] + ' ' + c.f : ruOf(c))}</b><small>${esc(c.en)}</small></span></button>`).join('')}</div></div>`; }
 export function finish() {
-  const s = SES; if (!s || s.fin) return; s.fin = true; clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); $('#combo').hidden = true;
-  const tot = s.right + s.wrong, unans = s.mode === 'test' ? Math.max(0, s.total - tot) : 0, acc = tot + unans ? Math.round(s.right / (tot + unans) * 100) : 100, dur = (Date.now() - s.t0) / 1000; if (tot >= 10 && !s.wrong && !unans) META.tot.perfect = 1;
+  const s = SES; if (!s || s.fin) return; s.fin = true; s.go = null; clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); wakeOff(s); $('#combo').hidden = true;
+  const tot = s.right + s.wrong, unans = s.mode === 'test' ? Math.max(0, s.total - tot) : 0, acc = tot + unans ? Math.round(s.right / (tot + unans) * 100) : 100; if (tot >= 10 && !s.wrong && !unans) META.tot.perfect = 1;
   const fin = []; if (tot >= 10 && acc >= 90) fin.push(...questEvent('accuracy')); if (MODES[s.mode].drill && tot >= 5) fin.push(...questEvent('drill'));
-  const st = streak(); if (s.firstToday && st) { s.firstToday = false; celebQ.unshift({ streak: st, freeze: grantFreeze(st) }); }
-  const rq = S.srs ? reviewQueue() : null, more = rq ? rq.learn.length + rq.rev.length + rq.nw.length : 0; if (s.mode === 'review' && rq && !Number.isFinite(rq.nextDue) && !rq.learn.length && !rq.rev.length) fin.push(...questEvent('review'));
-  let testNote = '';
-  if (s.mode === 'test' && tot) { META.tot.testsPassed = (META.tot.testsPassed || 0) + (acc >= 80 ? 1 : 0); if (acc === 100 && tot >= 10) META.tot.testsPerfect = (META.tot.testsPerfect || 0) + 1; const ln = s.opts.lesson; if (ln != null) { const T = META.lessonTests[ln] || { best: 0, n: 0 }; T.best = Math.max(T.best, acc); T.last = acc; T.n++; T.at = Date.now(); META.lessonTests[ln] = T; testNote = ` · best ${T.best}%`; } }
+  streakCheer(s);
+  const rq = S.srs ? reviewQueue() : null, more = rq ? (s.opts.src ? s.opts.src().length : rq.learn.length + rq.rev.length + rq.nw.length) : 0; if (s.mode === 'review' && rq && !Number.isFinite(rq.nextDue) && !rq.learn.length && !rq.rev.length) fin.push(...questEvent('review'));      // Keep going restarts from the session's own source (a lesson, Review ahead) when it has one
+  s.sum = { rq, more, st: streak() };
+  if (s.mode === 'test') testDone(s, tot, unans, acc);
   announce(checkAch(true)); save(); flush(); if (fin.length) setTimeout(() => { toast('Quest complete', fin.join(' · '), 'target'); sfx('quest'); }, 1200);
-  $('#sprog').style.width = '100%'; const C = 2 * Math.PI * 62;
-  const title = s.mode === 'auto' ? 'Playback finished' : !tot ? 'Session ended' : acc === 100 ? 'Flawless' : acc >= 85 ? 'Great work' : acc >= 60 ? 'Good effort' : 'Keep at it';
-  let detail = '';
-  if (s.mode === 'test' && s.ans) {
-    const secs = {};
-    s.tk.forEach((k,i) => { (secs[k] ??= [0, 0])[1]++; if (s.ans[i]?.ok) secs[k][0]++; });
-    const secN = { ruen: 'Russian → English', enru: 'English → Russian', listen: 'Listening', mc: 'Multiple choice', tf: 'True or false' };
-    const unanswered = s.q.map((c,i) => s.ans[i] ? '' :
-      `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot"></i><span><b class="ru">${ruH(ruOf(c))}</b><small>${esc(c.en)} · ${secN[s.tk[i]]} · unanswered</small></span></button>`).join('');
-    detail = `<div class="missed"><h2 class="sec"><span>By section</span></h2><div class="grp">${Object.keys(secs).map(k => `<div class="row"><span>${secN[k]}</span><b>${secs[k][0]} / ${secs[k][1]}</b></div>`).join('')}</div><h2 class="sec"><span>Your paper</span></h2><div class="grp">${s.ans.map(a => a ? `<button class="crow" data-act="card" data-id="${esc(a.q.base.id)}" style="grid-template-columns:22px minmax(0,1fr)"><span style="color:var(--${a.ok ? 'good' : 'bad'})">${ic(a.ok ? 'check' : 'x')}</span><span><b class="ru">${a.q.kind === 'form' ? PRON[a.q.fc.i] + ' … ' + ruH(a.q.fc.vb.i) : a.q.show === 'en' ? esc(a.q.base.en) : ruH(a.q.say)}</b><small>${a.q.ruAns ? ruH(a.q.ans) : esc(a.q.ans)}${a.ok || !a.you ? (a.ok ? '' : ' · no answer') : ' · you: ' + esc(a.you)}</small></span></button>` : '').join('')}${unanswered}</div></div>`;
-  } else detail = missedHtml();
-  sbody.innerHTML = `<div class="sum">${tot ? `<div class="sumring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="sring"/></svg><b>${s.mode === 'test' ? gradeOf(acc) : acc + '%'}</b></div>` : ''}<h2>${title}</h2><p>${s.mode === 'auto' ? s.cleared + ' card' + (s.cleared === 1 ? '' : 's') + ' played' : tot + ' answer' + (tot === 1 ? '' : 's')} · ${fmtSec(dur)}${s.mode === 'test' ? ' · ' + acc + '%' + testNote + (unans ? ' · ' + unans + ' not answered' : '') : ''}</p>
-  <div class="sgrid"><div><b>+${s.xp}</b><small>XP earned</small></div><div><b>${s.best}</b><small>Best run</small></div><div><b>${st}</b><small>Day streak</small></div></div>${s.learned || s.mastered ? `<p>${[s.learned && s.learned + ' new card' + (s.learned > 1 ? 's' : '') + ' started', s.mastered && s.mastered + ' mastered'].filter(Boolean).join(' · ')}</p>` : ''}${S.srs && more && s.mode === 'review' ? `<p>${more} more card${more > 1 ? 's' : ''} ready when you are.</p>` : ''}${s.mode === 'review' && Number.isFinite(rq?.nextDue) ? `<p>Next learning step at ${new Date(rq.nextDue).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})}. Try a sentence drill while you wait.</p>` : ''}${detail}</div>`;
+  (s.held || []).forEach((f, i) => setTimeout(f, 1600 + i * 700)); s.held = null;      // the goal and quests a class test kept for its paper
+  paintSum(s);
+  if (tot) { sfx('done'); hap('ok'); pulse(1); if (acc >= 80 && tot >= 5) confetti(acc === 100 ? 160 : 90); } else if (s.mode === 'auto' && s.cleared) sfx('done');
+  if (celebQ.length) setTimeout(showCeleb, 900);
+}
+// The day became a streak day in this session. Inside a Today plan that is a toast: the plan goes on, so no 'come back tomorrow' pop-up.
+function streakCheer(s) {
+  const st = streak(); if (!s.firstToday || !st) return; s.firstToday = false; const fz = grantFreeze(st);
+  if (s.opts && s.opts.today) toast(st + '-day streak', fz ? 'You earned a streak freeze' : st > 1 ? 'You showed up again' : 'Today counts', 'flame'); else celebQ.unshift({ streak: st, freeze: fz });
+}
+const SEC_N = { ruen: 'Russian → English', enru: 'English → Russian', listen: 'Listening', mc: 'Multiple choice', tf: 'True or false' };
+// A class test is stored as a result only when it was handed in or ran out of time; one ended early by the learner is shown, not counted.
+function testDone(s, tot, unans, acc) {
+  s.q.forEach((c, i) => { if (!s.ans[i] && CARDS[c.id]) s.missed.set(c.id, c); });      // unanswered words are 'Redo missed' too
+  if (!tot) return; if (s.quit && unans) { s.testNote = ' · ended early, not counted'; return; }
+  s.T0 = s.opts.lesson != null ? clone(META.lessonTests[s.opts.lesson]) : null; testStore(s, acc);
+  // A review word missed on the paper comes back in tomorrow's review instead of keeping its long interval.
+  if (S.srs && S.practiceSrs) s.ans.forEach(a => { const id = a && !a.ok && a.q.base && a.q.base.id, c = id && CARDS[id] && ST.cards[id], d = c && c.d; if (c && bringBack(id)) { a.pull = d; s.pulled = (s.pulled || 0) + 1; } });
+}
+function testStore(s, acc) {
+  const was = s.paper || {}, pass = acc >= 80 ? 1 : 0, perf = acc === 100 && s.right + s.wrong >= 10 ? 1 : 0;
+  META.tot.testsPassed = (META.tot.testsPassed || 0) + pass - (was.pass || 0); META.tot.testsPerfect = (META.tot.testsPerfect || 0) + perf - (was.perf || 0); s.paper = { pass, perf };
+  const ln = s.opts.lesson; if (ln == null) return; const T = Object.assign({ best: 0, n: 0 }, s.T0); T.best = Math.max(T.best, acc); T.last = acc; T.n++; T.at = Date.now(); META.lessonTests[ln] = T; s.testNote = ` · best ${T.best}%`;
+}
+// 'I was right' on a paper row: the answer counts as correct, and the score, the stored result, the word's evidence and its schedule follow.
+export function paperOk(i) {
+  const s = SES, a = s && s.fin && s.mode === 'test' && s.ans && s.ans[i]; if (!a || a.ok || !a.you || !a.h) return;
+  a.ok = a.over = true; s.right++; s.wrong--; s.missed.delete(a.q.base.id);
+  const h = a.h; if (h.tracking) undoTrack(h.tracking); if (h.trk) h.tracking = track(h.trk[0], h.trk[1], true, Object.assign({}, h.trk[2], { other: null }));
+  const L = META.log[h.day]; if (L) L.c++; s.xp += addXP(6);
+  if (a.pull) { const c = ST.cards[a.q.base.id]; if (c) { c.d = a.pull; save('cards'); } a.pull = 0; s.pulled--; }
+  const tot = s.right + s.wrong, unans = Math.max(0, s.total - tot), acc = Math.round(s.right / Math.max(1, tot + unans) * 100);
+  if (!(s.quit && unans)) testStore(s, acc); save(); paintSum(s); sfx('good'); hap();
+}
+function paperHtml(s) {
+  const secs = {}; s.tk.forEach((k, i) => { (secs[k] ??= [0, 0])[1]++; if (s.ans[i]?.ok) secs[k][0]++; });
+  const typed = a => !a.q.opts && !a.q.tf, row = (a, i) => {
+    const can = !a.ok && a.you && a.h && typed(a), you = a.ok ? (a.over ? ' · counted as right' : '') : !a.you ? ' · no answer' : ' · you: ' + (typed(a) ? diffHtml(a.you.trim(), diffTo(a.you, a.q.ans, a.q.ruAns)) : esc(a.you));
+    const r = `<button class="crow" data-act="card" data-id="${esc(a.q.base.id)}" style="grid-template-columns:22px minmax(0,1fr);flex:1;min-width:0"><span style="color:var(--${a.ok ? 'good' : 'bad'})">${ic(a.ok ? 'check' : 'x')}</span><span><b class="ru">${a.q.kind === 'form' ? PRON[a.q.fc.i] + ' … ' + ruH(a.q.fc.vb.i) : a.q.show === 'en' ? esc(a.q.base.en) : ruH(a.q.say)}</b><small>${a.q.ruAns ? ruH(a.q.ans) : esc(a.q.ans)}${you} · ${SEC_N[a.q.sec] || ''}</small></span></button>`;
+    return can ? `<div style="display:flex;align-items:center;gap:6px">${r}<button class="btn s" data-sact="paperOk" data-i="${i}" style="flex:none;padding:6px 10px;font-size:13px">I was right</button></div>` : r;
+  };
+  const unanswered = s.q.map((c, i) => s.ans[i] ? '' : `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot"></i><span><b class="ru">${ruH(ruOf(c))}</b><small>${esc(c.en)} · ${SEC_N[s.tk[i]]} · unanswered</small></span></button>`).join('');
+  return `<div class="missed"><h2 class="sec"><span>By section</span></h2><div class="grp">${Object.keys(secs).map(k => `<div class="row"><span>${SEC_N[k]}</span><b>${secs[k][0]} / ${secs[k][1]}</b></div>`).join('')}</div>${s.pulled ? `<p class="note" style="margin:8px 4px 0">${s.pulled} missed word${s.pulled > 1 ? 's come' : ' comes'} back in tomorrow’s review.</p>` : ''}<h2 class="sec"><span>Your paper</span></h2><div class="grp">${s.ans.map((a, i) => a ? row(a, i) : '').join('')}${unanswered}</div></div>`;
+}
+// The summary screen, drawn again when a paper answer is counted as right.
+function paintSum(s) {
+  const tot = s.right + s.wrong, test = s.mode === 'test', unans = test ? Math.max(0, s.total - tot) : 0, acc = tot + unans ? Math.round(s.right / (tot + unans) * 100) : 100, { rq, more, st } = s.sum, C = 2 * Math.PI * 62, auto = s.mode === 'auto';
+  $('#sprog').style.width = '100%';
+  const title = auto ? 'Playback finished' : test && s.quit && unans ? 'Test ended early' : !tot ? 'Session ended' : acc === 100 ? 'Flawless' : acc >= 85 ? 'Great work' : acc >= 60 ? 'Good effort' : 'Keep at it';
+  const detail = test && s.ans ? paperHtml(s) : missedHtml(), mins = Math.round((s.act || 0) / 60);
+  const tiles = auto ? [[s.cleared, 'Cards played'], [mins, mins === 1 ? 'Minute' : 'Minutes'], [st, 'Day streak']] : [['+' + s.xp, 'XP earned'], [s.best, 'Best run'], [st, 'Day streak']];
+  sbody.innerHTML = `<div class="sum">${tot ? `<div class="sumring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="sring"/></svg><b>${test ? gradeOf(acc) : acc + '%'}</b></div>` : ''}<h2>${title}</h2><p>${auto ? s.cleared + ' card' + (s.cleared === 1 ? '' : 's') + ' played' : tot + ' answer' + (tot === 1 ? '' : 's')} · ${fmtSec(s.act || 0)}${test ? ' · ' + acc + '%' + (s.testNote || '') + (unans ? ' · ' + unans + ' not answered' : '') : ''}</p>
+  <div class="sgrid">${tiles.map(t => `<div><b>${t[0]}</b><small>${t[1]}</small></div>`).join('')}</div>${s.learned || s.mastered ? `<p>${[s.learned && s.learned + ' new card' + (s.learned > 1 ? 's' : '') + ' started', s.mastered && s.mastered + ' mastered'].filter(Boolean).join(' · ')}</p>` : ''}${S.srs && more && s.mode === 'review' && !s.opts.today ? `<p>${more} more card${more > 1 ? 's' : ''} ready when you are.</p>` : ''}${s.mode === 'review' && Number.isFinite(rq?.nextDue) ? `<p>Next learning step at ${new Date(rq.nextDue).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})}. Try a sentence drill while you wait.</p>` : ''}${detail}</div>`;
   sbody.scrollTop = 0; requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#sring'); if (r) r.style.strokeDashoffset = C * (1 - acc / 100); }));
-  const again = s.mode === 'review' ? (more ? `<button class="btn p" data-act="again">Keep going</button>` : '') : `<button class="btn p" data-act="again">Again</button>`;
-  const redoN = s.mode==='contrast' ? 0 : [...s.missed.values()].filter(c => CARDS[c.id]).length;
+  // In a Today plan the main button hands over to the next step; Keep going would leave the plan.
+  const plan = !!s.opts.today, again = plan ? '' : s.mode === 'review' ? (more ? `<button class="btn p" data-act="again">Keep going</button>` : '') : `<button class="btn p" data-act="again">Again</button>`;
+  const redoN = s.mode === 'contrast' ? 0 : [...s.missed.values()].filter(c => CARDS[c.id]).length;
   const back = S.undo && (s.mode === 'review' || s.mode === 'cards') && s.hist.length ? `<button class="btn s fcback" data-act="undo" aria-label="Back to the last card">${ic('undo')}<span>Back</span></button>` : '';
-  sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${back}${redoN ? `<button class="btn s" data-act="redo">Redo ${redoN} missed</button>` : ''}<button class="btn s" data-act="quit">Done</button>${again}</div>`;
-  if (tot) { sfx('done'); hap('ok'); pulse(1); if (acc >= 80 && tot >= 5) confetti(acc === 100 ? 160 : 90); } if (celebQ.length) setTimeout(showCeleb, 900);
+  sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${back}${redoN && !plan ? `<button class="btn s" data-act="redo">Redo ${redoN} missed</button>` : ''}<button class="btn ${plan ? 'p' : 's'}" data-act="quit">${plan ? 'Next step' : 'Done'}</button>${again}</div>`;
 }
 export function closeSession() {
-  const s = SES; if (!s) return; if (s.firstToday) { const n = streak(); n && celebQ.unshift({ streak: n, freeze: grantFreeze(n) }); }
-  clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); try { s.wake && s.wake.release(); } catch (e) { } s.onClose && s.onClose();
+  const s = SES; if (!s) return; streakCheer(s); cursorDone(s);
+  clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); wakeOff(s); s.onClose && s.onClose();
   SES = null; $('#ses').hidden = true; document.body.classList.remove('in-session'); document.body.style.overflow = ''; { const e = $('#ses'); e.style.height = e.style.top = e.style.bottom = ''; } sbody.innerHTML = ''; sfoot.innerHTML = ''; flush(); hooks.refresh(); if (celebQ.length) setTimeout(showCeleb, 300);
   window.dispatchEvent(new CustomEvent('rc-closed', { detail: { kind: 'cards', today: !!(s.opts && s.opts.today), n: s.right + s.wrong, right: s.right } }));
 }
-export function quitSession() { const s = SES; if (!s) return; if (!s.fin && (s.right + s.wrong > 0) && !MODES[s.mode].endless) finish(); else closeSession(); }
+// × and Escape. A class test with questions left asks first (and 'Ask before ending a session' asks everywhere); a test ended early is shown, not counted.
+export function quitSession(sure) {
+  const s = SES; if (!s) return; const n = s.right + s.wrong, left = s.mode === 'test' ? s.total - n : 0, endless = MODES[s.mode].endless;
+  if (!sure && !s.fin && n > 0 && !endless && (left > 0 || S.confirmQuit)) {
+    modal(`<h2>${s.mode === 'test' ? 'End the test now?' : 'End this session?'}</h2><p>${s.mode === 'test' ? `${left} question${left > 1 ? 's are' : ' is'} not answered. Your paper is shown, but it does not count as a result.` : 'Your answers so far are kept.'}</p><div class="frow"><button class="btn s" data-act="closeModal">Keep going</button><button class="btn p" data-sact="quitNow">${s.mode === 'test' ? 'End the test' : 'End'}</button></div>`); return;
+  }
+  if (!s.fin && n > 0 && !endless) { if (s.mode === 'test') s.quit = true; finish(); } else closeSession();
+}
+// Session buttons that main.js does not know: data-sact.
+const SACT = { paperOk: el => paperOk(+el.dataset.i), quitNow: () => { closeModal(); quitSession(true); } };
+document.addEventListener('click', e => { const el = e.target && e.target.closest && e.target.closest('[data-sact]'); if (!el || el.disabled) return; const f = SACT[el.dataset.sact]; if (f) { sfx('tap'); f(el); } });
 export function updStressBtn() { $('#qStress').classList.toggle('on', !!S.stress); }
 export function sesMenu() {
-  const s = SES, c = s && !s.fin && s.q[s.pos];
-  const mo = s && !s.fin ? hooks.modeOptions(s.mode) : '';
+  // 'This card' is the card on screen (Blitz: its statement; Match: the selected tile), never in a class test, where it would show the answer.
+  // A lesson test has a set number of questions, so its Questions option, which would do nothing, is left out. Blitz and Match clocks stop while this is open.
+  const s = SES, mt = s && s.m && s.m.sel != null && s.m.tiles[s.m.sel], c = s && !s.fin && s.mode !== 'test' && (s.mode === 'blitz' ? s.b && s.b.c : s.mode === 'match' ? mt && mt.c : s.q[s.pos]);
+  const mo = s && !s.fin && !(s.mode === 'test' && s.opts.n) ? hooks.modeOptions(s.mode) : '';
+  if (s && !s.fin) clockStop(s);
   sheet(`${sheetHead('Session options', 'Done')}
   ${mo ? `<div class="grp">${mo}</div><p class="note" style="margin:8px 4px 0">Changing these restarts the round.</p><div class="mod"></div>` : ''}${c && CARDS[c.id] ? `<div class="grp"><button class="row" data-act="card" data-id="${esc(c.id)}"><i class="lead">${ic('cards')}</i><span>This card<small>Star, flag, suspend, add a note, see its schedule</small></span>${ic('next')}</button></div><div class="mod"></div>` : ''}
   <div class="grp">${tog('stress', 'Stress marks', 'Mark the stressed vowel')}${tog('autoSpeak', 'Speak Russian automatically')}${tog('notes', 'Grammar notes')}${tog('sfx', 'Sound effects')}${tog('haptics', 'Haptic taps')}${tog('showTimer', 'Timer on each card')}
   ${seg('dir', 'Show first', '', [['ru', 'Russian'], ['en', 'English'], ['mix', 'Mixed']])}${seg('textSize', 'Card text size', '', [[0, 'S'], [1, 'M'], [2, 'L'], [3, 'XL']])}</div>
-  <div class="mod"></div><div class="frow"><button class="btn s" data-act="restart">Restart</button><button class="btn s danger" data-act="endNow">End session</button></div>`, () => { if (SES && SES.restartOnClose && !SES.fin) hooks.restart(); });
+  <div class="mod"></div><div class="frow"><button class="btn s" data-act="restart">Restart</button><button class="btn s danger" data-act="endNow">End session</button></div>`, () => { if (SES) clockGo(SES); if (SES && SES.restartOnClose && !SES.fin) hooks.restart(); });
 }
+// Blitz and Match run on the clock: it stops while the session menu is open or the app is in the background, and the time away is given back.
+function clockStop(s) { if ((s.mode === 'blitz' || s.mode === 'match') && !s.fin && !s.held0) s.held0 = Date.now(); }
+function clockGo(s) { if (!s.held0) return; const away = Date.now() - s.held0; s.held0 = 0; if (s.b) s.b.end += away; if (s.m) s.m.t0 += away; }
+document.addEventListener('visibilitychange', () => {
+  const s = SES; if (!s || s.fin) return;
+  if (document.hidden) { clockStop(s); if (s.mode === 'auto' && s.playing) { s.playing = false; s.tok++; stopSpeak(); showCur(); } wakeOff(s); return; }      // hands-free pauses: on return it waits for Play
+  if (!sheetUp()) clockGo(s);
+});
+const sheetUp = () => { const e = $('#sheet'); return !!(e && !e.hidden); };
 
 // ----- celebrations
 export function showCeleb() {
-  if (S.focusMode || !S.celeb) { celebQ.length = 0; return; } if (!$('#modal').hidden) return; const c = celebQ.shift(); if (!c) return;
+  if (S.focusMode || !S.celeb) { const fz = celebQ.find(x => x.froze); celebQ.length = 0; if (fz) toast('Streak saved', 'A streak freeze covered ' + fz.froze + ' missed day' + (fz.froze > 1 ? 's' : ''), 'snow'); return; }      // a spent freeze is news even in focus mode if (!$('#modal').hidden) return; if (SES && !SES.fin && MODES[SES.mode] && MODES[SES.mode].ownTimer) return;      // never over a running Blitz or Match clock: the queue waits for the end
+  const c = celebQ.shift(); if (!c) return;
   if (c.streak) {
     let hadGoal = false; for (let i = celebQ.length - 1; i >= 0; i--) if (celebQ[i].goal) { celebQ.splice(i, 1); hadGoal = true; }
     const t0 = dstart(), dow = (new Date(t0 + 1e3).getDay() + 6) % 7, L = 'MTWTFSS'; let w = '';
     for (let i = 0; i < 7; i++) { const d = dayAdd(t0, i - dow), k = dkey(d + 1e3), on = ((META.log[k] || {}).n || 0) > 0; w += `<i class="${on ? 'on' : META.frozen[k] ? 'fz' : ''}${i === dow ? ' td' : ''}">${L[i]}</i>`; }
-    modal(`<div class="insig">${ic('flame', 'fill')}</div><h2>${c.streak}-day streak</h2><p>${c.streak > 1 ? 'You showed up again. That is how it sticks.' : 'Day one is done. Come back tomorrow to keep it going.'}${hadGoal ? ' Daily goal reached, too.' : ''}${c.freeze ? ' You earned a streak freeze.' : ''}</p><div class="wk">${w}</div><button class="btn p full" data-act="closeModal">Continue</button>`); sfx('streak'); hap('ok'); confetti(80, .4); return;
+    modal(`<div class="insig">${ic('flame', 'fill')}</div><h2>${c.streak}-day streak</h2><p>${c.streak > 1 ? 'You showed up again. That is how it sticks.' : 'Day one of your streak. Each day you study adds one.'}${hadGoal ? ' Daily goal reached, too.' : ''}${c.freeze ? ' You earned a streak freeze.' : ''}</p><div class="wk">${w}</div><button class="btn p full" data-act="closeModal">Continue</button>`); sfx('streak'); hap('ok'); confetti(80, .4); return;
   }
   if (c.goal) { modal(`<div class="insig">${ic('check')}</div><h2>Daily goal reached</h2><p>${c.goal} cards today. Anything more is a bonus.</p><button class="btn p full" data-act="closeModal">Continue</button>`); sfx('goal'); hap('ok'); confetti(90, .4); return; }
   if (c.froze) { modal(`<div class="insig">${ic('snow')}</div><h2>Streak saved</h2><p>You missed ${c.froze} day${c.froze > 1 ? 's' : ''}, and a streak freeze covered it. Your ${c.st}-day streak is safe.</p><button class="btn p full" data-act="closeModal">Carry on</button>`); sfx('star'); return; }

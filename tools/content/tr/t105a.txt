@@ -6,10 +6,11 @@
 R: Рабочие завода проголосовали за забастовку.
 r: Рабочие [завода|на заводе] [проголосовали|голосовали] за забастовку
 E: The factory workers voted for a strike.
-e: The [factory|plant] workers voted [for|in favor of] [a|the] strike
-e: [The|] workers [at|of] the [factory|plant] voted [for|in favor of] [a|the] strike
-e: The [factory|plant] workers voted to [strike|go on strike]
-e: [The|] workers [at|of] the [factory|plant] voted to [strike|go on strike]
+e: [The|] [factory|plant] workers [voted|have voted] [for|in favor of] [a|the] strike
+e: [The|] workers [at|of] the [factory|plant] [voted|have voted] [for|in favor of] [a|the] strike
+e: [The|] [factory|plant] workers [voted|have voted] to [strike|go on strike]
+e: [The|] workers [at|of] the [factory|plant] [voted|have voted] to [strike|go on strike]
+e: The [factory's|plant's] workers [voted|have voted] [[for|in favor of] [a|the] strike|to [strike|go on strike]]
 D: 1
 W: 4 8
 
@@ -21,17 +22,18 @@ D: 1
 W: 3
 
 R: Мы не будем вмешиваться в ваши отношения.
-r: Мы не [будем вмешиваться|вмешаемся] в [ваши|твои] отношения
+r: Мы не [будем вмешиваться|станем вмешиваться|вмешаемся] в [ваши|твои] отношения
 E: We won't interfere in your relationship.
 e: We [will not|are not going to] [interfere in|interfere with|meddle in|get involved in|intrude on] your [relationship|relations]
+e: We will not be [interfering in|interfering with|meddling in|getting involved in] your [relationship|relations]
 D: 2
 W: 2
 
 R: Антон часто спорит с отцом о политике.
 r: Антон часто спорит {[с отцом|с папой|со своим отцом|со своим папой] ; [о политике|про политику]}
 E: Anton often argues with his father about politics.
-e: Anton [often|frequently] argues {with his [father|dad] ; about politics}
-e: Anton [often|frequently] [has arguments|gets into arguments] {with his [father|dad] ; about politics}
+e: Anton [often|frequently] argues {with his [father|dad] ; [about|over] politics}
+e: Anton [often|frequently] [has arguments|gets into arguments] {with his [father|dad] ; [about|over] politics}
 e: Anton [often|frequently] [argues|debates] politics with his [father|dad]
 D: 2
 W: 36
@@ -51,38 +53,41 @@ W: 34 31 35 5
 
 R: Ты за или против забастовки?
 r: [Ты|Вы] за или против забастовки
+r: [Ты|Вы] за забастовку или против [неё|]
 E: Are you for or against the strike?
-e: Are you for or against [the|a] strike
-e: Are you [for|in favor of] [the|a] strike or against it
+e: Are you [for|in favor of] or against [the|a] strike
+e: Are you [for|in favor of] [the|a] strike or against [it|]
+e: Do you support or oppose [the|a] strike
 D: 1
 W: 8
 
 R: Жители острова проголосовали за независимость.
 r: Жители острова [проголосовали|голосовали] за независимость
 E: The residents of the island voted for independence.
-e: The [residents|inhabitants|people] of the island voted [for|in favor of] independence
-e: The island's [residents|inhabitants|people] voted [for|in favor of] independence
-e: The island [residents|inhabitants] voted [for|in favor of] independence
-e: The islanders voted [for|in favor of] independence
+e: The [residents|inhabitants|people] of the island [voted|have voted] [for|in favor of] independence
+e: [Residents|Inhabitants] of the island [voted|have voted] [for|in favor of] independence
+e: The island's [residents|inhabitants|people] [voted|have voted] [for|in favor of] independence
+e: The island [residents|inhabitants] [voted|have voted] [for|in favor of] independence
+e: The islanders [voted|have voted] [for|in favor of] independence
 D: 1
 W: 4 16
 
 R: Мы против вмешательства в нашу экономику.
 r: Мы [против|выступаем против] вмешательства в нашу экономику
 E: We are against interference in our economy.
-e: We [are against|oppose|are opposed to] [interference|intervention|meddling] in our economy
+e: We [are against|oppose|are opposed to] [the|] [interference|intervention|meddling] in our economy
 D: 2
 W: 1
 
 R: Почему ты голосовал против этого договора?
 r: Почему [ты [голосовал|голосовала|проголосовал|проголосовала]|вы [голосовали|проголосовали]] против этого договора
 E: Why did you vote against this treaty?
-e: Why did you vote against this [treaty|agreement]
+e: Why did you vote against [this|that] [treaty|agreement]
 D: 2
 W: 4
 
 R: Мы против присутствия иностранных войск в нашей стране.
-r: Мы [против|выступаем против] [присутствия иностранных войск в нашей стране|присутствия в нашей стране иностранных войск]
+r: Мы [против|выступаем против] [присутствия иностранных войск в [нашей|своей] стране|присутствия в [нашей|своей] стране иностранных войск]
 E: We are against the presence of foreign troops in our country.
 e: We [are against|oppose|are opposed to] the presence of foreign [troops|forces] in our country
 e: We [are against|oppose|are opposed to] foreign [troops|forces] [being|] in our country
@@ -90,9 +95,10 @@ D: 2
 W: 29
 
 R: Сначала он был за союз с Китаем, а теперь он против.
-r: Сначала он был за союз с Китаем, [а|но] [теперь|сейчас] [он|] против [него|]
+r: Сначала он был за союз с Китаем, [а|но] [теперь|сейчас] [он|] против [него|этого|]
 E: At first he was for an alliance with China, but now he is against it.
-e: [At first|Initially|In the beginning] he was [for|in favor of] [an|the] [alliance|union] with China, [but|and] now he [is against it|is against|opposes it|is opposed to it|is opposed]
+e: [At first|Initially|In the beginning|First] he was [for|in favor of] [an alliance|a union|the alliance|the union] with China, [but|and] now he [is against it|is against|opposes it|is opposed to it|is opposed]
+e: [At first|Initially|In the beginning|First] he supported [an alliance|a union|the alliance|the union] with China, [but|and] now he [is against it|opposes it|is opposed to it]
 D: 3
 W: 35
 
@@ -102,60 +108,64 @@ R: Не вмешивайся!
 r: Не [вмешивайся|вмешивайтесь]
 E: Don't interfere!
 e: Do not [interfere|meddle|butt in|intervene|get involved]
-e: Stay out of [it|this]
+e: [Stay|Keep] out of [it|this]
 D: 1
 W: 2
 
 R: Вчера посол ушёл в отставку.
 r: {вчера ; посол ушёл в отставку}
+r: Посол вчера ушёл в отставку
 E: The ambassador resigned yesterday.
-e: {yesterday ; the ambassador [resigned|stepped down|quit|handed in his resignation]}
+e: {yesterday ; the ambassador [resigned|stepped down|quit|handed in his resignation|submitted his resignation]}
 D: 1
 W: 23 22 27
 
 R: Эти слова только усилили напряжённость.
 r: Эти слова только усилили [напряжённость|напряжение]
 E: These words only increased the tension.
-e: [These|Those] words [only|just] [increased|heightened|intensified|raised|added to|worsened|strengthened] the [tension|tensions]
+e: [These|Those] words [only|just] [increased|heightened|intensified|raised|escalated|added to|worsened] the [tension|tensions]
+e: [These|Those] words [only|just] [increased|heightened|intensified|raised|escalated] [tension|tensions]
 e: [These|Those] words [only|just] made the [tension|tensions] worse
 D: 1
 W: 39 12
 
 R: Через двадцать лет он наконец осуществил свою мечту.
-r: {через [двадцать|20] лет ; он наконец осуществил [свою|] мечту}
+r: {[через|спустя] [двадцать|20] лет ; он [наконец|наконец-то] осуществил [свою|] мечту}
+r: [Через|Спустя] [двадцать|20] лет он осуществил [наконец|наконец-то] [свою|] мечту
 E: Twenty years later he finally realized his dream.
 e: {[twenty years later|after twenty years] ; he finally [realized|fulfilled|achieved|accomplished] his dream}
 e: {[twenty years later|after twenty years] ; he finally made his dream come true}
+e: {[twenty years later|after twenty years] ; he [realized|fulfilled|achieved|accomplished] his dream at last}
 D: 2
 W: 18
 
 R: Обе страны продолжали наращивать ядерное оружие.
-r: Обе страны [продолжали|продолжили] наращивать [своё|] ядерное оружие
+r: [Обе страны|Оба государства] [продолжали|продолжили] наращивать [своё|] ядерное оружие
 E: Both countries continued to build up nuclear weapons.
-e: Both countries continued [to build up|building up|to increase|increasing|to expand|expanding|to boost|boosting] [their|] nuclear weapons
-e: Both countries kept [building up|increasing|expanding|boosting] [their|] nuclear weapons
+e: Both [countries|nations] continued [to build up|building up|to increase|increasing|to expand|expanding|to boost|boosting] [their|] nuclear weapons
+e: Both [countries|nations] [kept|went on] [building up|increasing|expanding|boosting] [their|] nuclear weapons
 D: 2
 W: 13
 
 R: Сколько раз ты голосовал за этот закон?
 r: Сколько раз [ты голосовал|ты голосовала|вы голосовали] за этот закон
 E: How many times have you voted for this law?
-e: How many times [did you vote|have you voted] for this [law|bill]
+e: How many times [did you vote|have you voted] for [this|that] [law|bill]
 D: 2
 W: 4
 
 R: Мы поспорили, и теперь он со мной не разговаривает.
-r: Мы поспорили, и [теперь|сейчас] он [со мной не разговаривает|не разговаривает со мной]
+r: Мы поспорили, [и|а|] [теперь|сейчас] он [со мной не разговаривает|не разговаривает со мной]
 E: We had an argument, and now he isn't talking to me.
-e: We [had an argument|argued|had a fight|had a quarrel|quarreled|quarrelled], and now he [is not talking|is not speaking|will not talk|will not speak|does not talk|does not speak] to me
+e: We [had an argument|got into an argument|argued|had a fight|had a quarrel|quarreled|quarrelled], and now he [is not talking|is not speaking|will not talk|will not speak|does not talk|does not speak] to me
 D: 2
 W: 36
 
 R: Его похоронили в Москве, рядом с отцом.
 r: [Его похоронили|Он был похоронен] [в Москве рядом с отцом|рядом с отцом в Москве]
 E: He was buried in Moscow, next to his father.
-e: He was buried [in Moscow next to his father|next to his father in Moscow|in Moscow beside his father|beside his father in Moscow]
-e: They buried him [in Moscow next to his father|next to his father in Moscow|in Moscow beside his father|beside his father in Moscow]
+e: He was buried {in Moscow ; [next to|beside] his [father|dad]}
+e: They buried him {in Moscow ; [next to|beside] his [father|dad]}
 D: 2
 W: 40
 
@@ -169,47 +179,50 @@ D: 1
 W: 4
 
 R: Почему вы всегда спорите?
-r: Почему [вы всегда спорите|ты всегда споришь]
+r: Почему [вы всегда спорите|ты всегда споришь|вы всё время спорите|ты всё время споришь]
 E: Why do you always argue?
 e: Why [do you always argue|are you always arguing]
+e: Why [do you argue|are you arguing] all the time
 D: 1
 W: 36
 
 R: Ты двигаешься слишком медленно.
 r: [Ты двигаешься|Вы двигаетесь|Ты движешься|Вы движетесь] слишком медленно
+r: [Ты слишком медленно [двигаешься|движешься]|Вы слишком медленно [двигаетесь|движетесь]]
 E: You're moving too slowly.
 e: You [are moving|move] too slowly
 D: 1
 W: 7
 
 R: Мы укрепим наш союз.
-r: Мы [укрепим|будем укреплять] [наш|] союз
+r: Мы [укрепим|будем укреплять] [наш|свой|] союз
 E: We will strengthen our alliance.
 e: We [will|are going to] [strengthen|consolidate|reinforce] our [alliance|union]
 D: 1
 W: 38 35
 
 R: Мы расширим сотрудничество с Канадой.
-r: Мы [расширим|будем расширять] [наше|] сотрудничество с Канадой
+r: Мы [расширим|будем расширять] [наше|своё|] сотрудничество с Канадой
 E: We will expand cooperation with Canada.
 e: We [will|are going to] [expand|broaden|extend|increase|widen] [our|] cooperation with Canada
 D: 1
 W: 33
 
 R: Как вы думаете, забастовка охватит другие города?
-r: Как [вы думаете|ты думаешь], [забастовка охватит другие города|охватит ли забастовка другие города]
-r: [Вы думаете|Ты думаешь], [что|] забастовка охватит другие города
+r: Как [вы думаете|ты думаешь], забастовка [охватит|распространится на] другие города
+r: Как [вы думаете|ты думаешь], [охватит ли забастовка другие города|распространится ли забастовка на другие города]
+r: [Вы думаете|Ты думаешь|Думаете|Думаешь], [что|] забастовка [охватит|распространится на] другие города
 E: Do you think the strike will spread to other cities?
-e: Do you think [that|] the strike will [spread to|reach|engulf|affect|spread into] other [cities|towns]
+e: Do you think [that|] the strike [will|is going to] [spread to|reach|engulf|affect|spread into] other [cities|towns]
 e: What do you think, will the strike [spread to|reach|engulf|affect|spread into] other [cities|towns]
 D: 2
 W: 25 8
 
 R: Если наши соседи вмешаются, мы усилим войска на границе.
-r: Если [наши|] соседи вмешаются, мы усилим [наши|] войска [на границе|у границы]
-r: Мы усилим [наши|] войска [на границе|у границы], если [наши|] соседи вмешаются
+r: Если [наши|] соседи вмешаются, [то|] мы усилим [наши|свои|] войска [на границе|у границы]
+r: Мы усилим [наши|свои|] войска [на границе|у границы], если [наши|] соседи вмешаются
 E: If our neighbors intervene, we will reinforce our troops on the border.
-e: {if our neighbors [intervene|interfere|get involved] ; we [will|are going to] [reinforce|strengthen|build up] [our|the] troops [on|at] the border}
+e: {if our neighbors [intervene|interfere|get involved] ; we [will|are going to] [reinforce|strengthen|build up] [our|the] [troops|forces] [on|at|along] the border}
 D: 3
 W: 2 39
 
@@ -225,14 +238,16 @@ W: 4
 R: Посол попросил, чтобы его связали с МИДом.
 r: Посол [попросил|просил] [чтобы его связали|связать его] с [МИДом|министерством иностранных дел]
 E: The ambassador asked to be put in touch with the Foreign Ministry.
-e: The ambassador asked to be [put in touch|connected] with the [Foreign Ministry|Ministry of Foreign Affairs]
+e: The ambassador asked to be [put in touch|put in contact|connected] with the [Foreign Ministry|Ministry of Foreign Affairs]
 e: The ambassador asked to be [connected|put through] to the [Foreign Ministry|Ministry of Foreign Affairs]
-e: The ambassador asked them to put him in touch with the [Foreign Ministry|Ministry of Foreign Affairs]
+e: The ambassador asked that he be [put in touch|put in contact|connected] with the [Foreign Ministry|Ministry of Foreign Affairs]
+e: The ambassador asked them to [put him in touch|put him in contact|connect him] with the [Foreign Ministry|Ministry of Foreign Affairs]
+e: The ambassador asked them to [connect him|put him through] to the [Foreign Ministry|Ministry of Foreign Affairs]
 D: 2
 W: 34 11 27
 
 R: Все боялись, что противостояние закончится войной.
-r: Все боялись, что противостояние [закончится|кончится] войной
+r: Все боялись [того|], что противостояние [закончится|кончится] войной
 E: Everyone was afraid that the confrontation would end in war.
 e: [Everyone|Everybody] [was afraid|was scared|feared|was worried] [that|] the [confrontation|standoff|conflict] would end [in war|in a war|with a war]
 D: 2
@@ -241,8 +256,8 @@ W: 30
 R: Мы не хотим, чтобы другие страны вмешивались в нашу жизнь.
 r: Мы не хотим, чтобы другие [страны|государства] [вмешивались|вмешались] в нашу жизнь
 E: We don't want other countries to interfere in our lives.
-e: We do not want other countries to [interfere in|interfere with|meddle in|intervene in] our [lives|life]
-e: We do not want other countries [interfering in|interfering with|meddling in|intervening in] our [lives|life]
+e: We do not want other [countries|nations] to [interfere in|interfere with|meddle in|intervene in] our [lives|life]
+e: We do not want other [countries|nations] [interfering in|interfering with|meddling in|intervening in] our [lives|life]
 D: 3
 W: 2
 
@@ -257,11 +272,11 @@ W: 20 27
 # part105 | Signed, adopted, examined | Passive participles in the short and the long form, and passive verbs in -ся
 
 R: Этот вопрос уже рассмотрен.
-r: Этот вопрос уже [рассмотрен|был рассмотрен|рассмотрели]
+r: Этот вопрос [уже рассмотрен|уже был рассмотрен|был уже рассмотрен|уже рассмотрели]
 E: This issue has already been considered.
-e: This [issue|question|matter] has already been [considered|examined|looked at|reviewed]
-e: This [issue|question|matter] has been [considered|examined|looked at|reviewed] already
-e: This [issue|question|matter] was already [considered|examined|looked at|reviewed]
+e: This [issue|question|matter] has already been [considered|examined|looked at|looked into|reviewed]
+e: This [issue|question|matter] has been [considered|examined|looked at|looked into|reviewed] already
+e: This [issue|question|matter] was already [considered|examined|looked at|looked into|reviewed]
 D: 1
 W: 32
 
@@ -269,8 +284,9 @@ R: Закон о частной собственности был принят �
 r: {в прошлом году ; закон о частной собственности [был принят|приняли]}
 r: В прошлом году [приняли закон|был принят закон] о частной собственности
 E: The law on private property was passed last year.
-e: {last year ; the [law on|law about|law concerning|law regarding] private property was [passed|adopted|approved|enacted]}
-e: {last year ; the private property law was [passed|adopted|approved|enacted]}
+e: {last year ; [the|a] [law on|law about|law concerning|law regarding] private property was [passed|adopted|approved|enacted]}
+e: {last year ; [the|a] private property law was [passed|adopted|approved|enacted]}
+e: {last year ; they [passed|adopted|approved|enacted] [the|a] [law on|law about|law concerning|law regarding] private property}
 D: 2
 W: 42 41
 
@@ -278,28 +294,32 @@ R: Рейсы в Москву осуществляются каждый день
 r: [Рейсы в Москву [осуществляются|выполняются] каждый день|Каждый день [осуществляются|выполняются] рейсы в Москву]
 E: Flights to Moscow are operated every day.
 e: Flights to Moscow [are operated|operate|run|are run|are made|take place|are flown] [every day|daily]
-e: There are flights to Moscow [every day|daily]
+e: {every day ; there are flights to Moscow}
+e: There are [daily flights to Moscow|flights to Moscow daily]
 D: 2
 W: 19
 
 R: Забастовка, начавшаяся в понедельник, охватила три завода.
 r: Забастовка, [начавшаяся|которая началась] в понедельник, [охватила|распространилась на] [три|3] завода
+r: Начавшаяся в понедельник забастовка [охватила|распространилась на] [три|3] завода
 E: The strike that began on Monday has spread to three factories.
-e: The strike [that|which] [began|started] [on|] Monday [has spread to|spread to|has covered|covered|has engulfed|engulfed|has affected|affected|has involved|involved|has hit|hit] three [factories|plants]
+e: The strike [that|which] [began|started|broke out] [on|] Monday [has spread to|spread to|has covered|covered|has engulfed|engulfed|has affected|affected|has involved|involved|has hit|hit] three [factories|plants]
 D: 3
 W: 8 25
 
 R: Имущество, оставленное отцом, разделили между братьями.
 r: Имущество, [оставленное отцом|которое оставил отец], [разделили|поделили|было разделено|было поделено] между братьями
+r: Оставленное отцом имущество [разделили|поделили|было разделено|было поделено] между братьями
 E: The property left by their father was divided between the brothers.
-e: The [property|estate] [left by [their|the] father|[that|which|] [their|the] father left] was divided [between|among] the brothers
-e: The assets [left by [their|the] father|[that|which|] [their|the] father left] were divided [between|among] the brothers
-e: They divided the [property|estate|assets] [left by [their|the] father|[that|which|] [their|the] father left] [between|among] the brothers
+e: The [property|estate] [left by [their|the] father|[that|which|] [their|the] father left] was [divided|split] [between|among] the brothers
+e: The assets [left by [their|the] father|[that|which|] [their|the] father left] were [divided|split] [between|among] the brothers
+e: They [divided|split] the [property|estate|assets] [left by [their|the] father|[that|which|] [their|the] father left] [between|among] the brothers
 D: 3
 W: 9
 
 R: Перемены, связанные с распадом СССР, охватили всю страну.
 r: Перемены, [связанные|которые были связаны|которые связаны] с распадом [СССР|Советского Союза], охватили всю страну
+r: Связанные с распадом [СССР|Советского Союза] перемены охватили всю страну
 E: The changes connected with the collapse of the USSR swept the whole country.
 e: [The|] changes [connected with|connected to|linked to|linked with|associated with|related to|tied to|that came with|that were connected with|that were linked to] the [collapse|breakup|break up|fall|disintegration|dissolution] of the [USSR|Soviet Union] [swept|swept through|swept across|spread across|spread through|engulfed|affected|touched|covered|gripped|encompassed] the [whole|entire] country
 D: 3
@@ -308,13 +328,14 @@ W: 26 34 31 25
 # adj105 | Взаимный, независимый, частный | The adjective takes the gender, number and case of its noun
 
 R: Мы живём в независимой стране.
+r: Мы живём в [независимой стране|независимом государстве]
 E: We live in an independent country.
-e: We [live|are living] in an independent [country|nation]
+e: We [live|are living] in an independent [country|nation|state]
 D: 1
 W: 15
 
 R: У Нины частная фирма.
-r: У Нины [есть|] частная фирма
+r: У Нины [есть|] частная [фирма|компания]
 E: Nina has a private company.
 e: Nina [has|owns] a private [company|firm|business]
 D: 1
@@ -333,9 +354,9 @@ R: Государственное имущество продали частны
 r: [Государственное имущество [продали|было продано]|Продали государственное имущество] частным [фирмам|компаниям]
 r: [Государственную собственность продали|Государственная собственность была продана] частным [фирмам|компаниям]
 E: State property was sold to private companies.
-e: [The|] [state|government] property was sold to private [companies|firms|businesses]
-e: [The|] [state|government] assets were sold to private [companies|firms|businesses]
-e: They sold [the|] [state|government] [property|assets] to private [companies|firms|businesses]
+e: [The|] [state|government] property was [sold|sold off] to private [companies|firms|businesses]
+e: [The|] [state|government] assets were [sold|sold off] to private [companies|firms|businesses]
+e: They [sold|sold off] [the|] [state|government] [property|assets] to private [companies|firms|businesses]
 D: 2
 W: 9 41
 
@@ -343,16 +364,17 @@ R: Бывший посол живёт в частном доме недалек�
 r: Бывший посол живёт в частном доме [недалеко от Москвы|около Москвы|рядом с Москвой|под Москвой]
 r: Бывший посол живёт [недалеко от Москвы|около Москвы|рядом с Москвой|под Москвой] в частном доме
 E: The former ambassador lives in a private house not far from Moscow.
-e: The former ambassador lives in a private [house|home] [not far from|near|close to|outside] Moscow
+e: The former ambassador [lives|is living] in a private [house|home] [not far from|near|close to|outside] Moscow
+e: The former ambassador [lives|is living] [not far from|near|close to|outside] Moscow in a private [house|home]
 D: 2
 W: 27 41
 
 # gp105 | Many members, many embassies: genitive plural | After сколько, много, несколько and numbers from five up the noun stands in the genitive plural
 
 R: Сколько посольств в Вашингтоне?
-r: [Сколько посольств в Вашингтоне|Сколько в Вашингтоне посольств]
+r: [Сколько посольств [находится|] в Вашингтоне|Сколько в Вашингтоне посольств]
 E: How many embassies are there in Washington?
-e: How many embassies [are there|are] in Washington
+e: How many embassies [are there|are|are located] in Washington
 e: How many embassies does Washington have
 D: 1
 W: 28
@@ -365,16 +387,17 @@ D: 1
 W: 8
 
 R: Сначала в союзе было только пять членов.
-r: Сначала [в союзе|у союза] было только [пять|5] членов
-r: [В союзе|У союза] сначала было только [пять|5] членов
+r: Сначала [в союзе|у союза] было [только|всего] [пять|5] членов
+r: [В союзе|У союза] сначала было [только|всего] [пять|5] членов
 E: At first the alliance had only five members.
-e: {[at first|initially|in the beginning] ; the [alliance|union|coalition] [had only|only had] five members}
-e: {[at first|initially|in the beginning] ; there were only five members in the [alliance|union|coalition]}
+e: {[at first|initially|in the beginning] ; the [alliance|union|coalition] [had only|only had|had just] five members}
+e: {[at first|initially|in the beginning] ; there were [only|just] five members in the [alliance|union|coalition]}
 D: 2
 W: 43 35
 
 R: Наш дедушка помнит много государственных переворотов.
-r: [Наш|] дедушка помнит много государственных переворотов
+r: [Наш|] дедушка помнит много [государственных|] переворотов
+r: [Наш|] дедушка помнит многие [государственные|] перевороты
 E: Our grandfather remembers many coups.
 e: Our [grandfather|grandpa] remembers [many|a lot of|lots of] coups
 D: 2
@@ -383,7 +406,7 @@ W: 6
 R: Сколько членов союза проголосовало против?
 r: Сколько членов союза [проголосовало|проголосовали|голосовало|голосовали] против
 E: How many members of the alliance voted against?
-e: How many [members of the [alliance|union|coalition]|[alliance|union|coalition] members] voted [against|against it|no]
+e: How many [members of the [alliance|union|coalition]|[alliance|union|coalition] members] [voted|have voted] [against|against it|no]
 D: 2
 W: 43 35 4
 
@@ -391,7 +414,7 @@ R: После распада СССР началось образование н
 r: После распада [СССР|Советского Союза] началось образование новых независимых государств
 r: Образование новых независимых государств началось после распада [СССР|Советского Союза]
 E: After the collapse of the USSR, the formation of new independent states began.
-e: {after the [collapse|breakup|break up|fall|disintegration|dissolution] of the [USSR|Soviet Union] ; the formation of new independent states [began|started]}
-e: After the [collapse|breakup|break up|fall|disintegration|dissolution] of the [USSR|Soviet Union], new independent states [began|started] to form
+e: {after the [collapse|breakup|break up|fall|disintegration|dissolution] of the [USSR|Soviet Union] ; the formation of new independent [states|countries] [began|started]}
+e: After the [collapse|breakup|break up|fall|disintegration|dissolution] of the [USSR|Soviet Union], new independent [states|countries] [began|started] [to form|forming]
 D: 3
 W: 31 17 15

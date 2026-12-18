@@ -5,8 +5,10 @@
 # gov103 | Граничить с чем, делить на что, богат чем | The lesson's verbs and adjectives with their cases: с + instrumental, на + accusative, богат + instrumental, добыча + genitive
 
 R: Аляска граничит с Канадой.
+r: Аляска имеет общую границу с Канадой
 E: Alaska borders Canada.
 e: Alaska [borders|borders on|has a border with|shares a border with] Canada
+e: Alaska is bordered by Canada
 D: 1
 W: 3
 
@@ -17,7 +19,7 @@ D: 1
 W: 22 2 15
 
 R: Анна делит квартиру с подругой из Техаса.
-r: Анна делит квартиру с [подругой|другом] из Техаса
+r: Анна делит квартиру [с подругой|с другом|со своей подругой|со своим другом] из Техаса
 E: Anna shares an apartment with a friend from Texas.
 e: Anna [shares|is sharing] [an apartment|the apartment|her apartment|a flat|the flat|her flat] with [a|her] friend from Texas
 D: 2
@@ -28,20 +30,22 @@ r: Калифорния граничит с [тремя|3] штатами и [с
 E: California borders three states and Mexico.
 e: California [borders|borders on] three states and Mexico
 e: California [shares borders|has borders|shares a border|has a border] with three states and [with|] Mexico
+e: California is bordered by three states and [by|] Mexico
 D: 2
 W: 3
 
 R: Преподаватель разделил класс на две команды.
 r: [Преподаватель [разделил|поделил]|Преподавательница [разделила|поделила]|Учитель [разделил|поделил]|Учительница [разделила|поделила]] класс на [две|2] команды
 E: The teacher divided the class into two teams.
-e: [The teacher|A teacher|The instructor|An instructor] [divided|split|divided up|split up] the class into two teams
+e: [The teacher|A teacher|The instructor|An instructor] [divided|split|divided up|split up|has divided|has split|has divided up|has split up] the class into two teams
+e: [The teacher|A teacher|The instructor|An instructor] [divided|split|has divided|has split] the class up into two teams
 D: 2
 W: 4
 
 R: Недра этой страны богаты полезными ископаемыми.
 E: This country's subsoil is rich in mineral resources.
 e: This country's [subsoil is|depths are] rich in [mineral resources|minerals]
-e: The subsoil of this country is rich in [mineral resources|minerals]
+e: The [subsoil of this country is|depths of this country are] rich in [mineral resources|minerals]
 D: 2
 W: 21 27
 
@@ -53,10 +57,10 @@ D: 2
 W: 32 38 25
 
 R: Добыча нефти на дне моря стоит очень дорого.
-r: Добыча нефти [на дне моря|на морском дне] стоит очень дорого
-r: Добывать нефть [на дне моря|на морском дне] [стоит|] очень дорого
+r: Добыча нефти [на дне моря|на морском дне|со дна моря|с морского дна] [стоит очень дорого|очень дорогая]
+r: Добывать нефть [на дне моря|на морском дне|со дна моря|с морского дна] [стоит|] очень дорого
 E: Oil extraction from the seabed is very expensive.
-e: [Oil extraction|Extracting oil|Oil production|Producing oil] [from|on] the [seabed|sea floor|seafloor|sea bottom|bottom of the sea] [is very expensive|is very costly|costs a lot|costs a lot of money]
+e: [Oil extraction|Extracting oil|Oil production|Producing oil|The extraction of oil|Extraction of oil] [from|on] the [seabed|sea floor|seafloor|sea bottom|bottom of the sea] [is very expensive|is really expensive|is very costly|costs a lot|costs a lot of money]
 D: 2
 W: 8 22 6
 
@@ -66,56 +70,64 @@ R: Давай поделим работу.
 r: [Давай|Давайте] [поделим|разделим] работу
 E: Let's split the work.
 e: Let's [split|split up|divide|divide up|share] the work
+e: Let's [split|divide] the work up
 D: 1
 W: 4
 
 R: Остров омывают два моря.
 r: [Остров омывают [два|2] моря|[Два|2] моря омывают остров|Остров омывается [двумя|2] морями]
 E: The island is washed by two seas.
-e: [The|An] island is [washed|surrounded] by two seas
+e: The island is [washed|surrounded] by two seas
 e: Two seas [wash|surround] the island
 D: 1
 W: 23
 
 R: Если не возьмёшь куртку, ты замёрзнешь.
-r: Если [ты|] не возьмёшь куртку, [ты|то|] замёрзнешь
-r: Если [вы|] не возьмёте куртку, [вы|то|] замёрзнете
-r: [Ты|] замёрзнешь, если не возьмёшь куртку
-r: [Вы|] замёрзнете, если не возьмёте куртку
+r: Если [ты|] [не возьмёшь куртку|куртку не возьмёшь|не возьмёшь с собой куртку|не возьмёшь куртку с собой], [ты|то|то ты|] замёрзнешь
+r: Если [вы|] [не возьмёте куртку|куртку не возьмёте|не возьмёте с собой куртку|не возьмёте куртку с собой], [вы|то|то вы|] замёрзнете
+r: [Ты|] замёрзнешь, если [ты|] [не возьмёшь куртку|не возьмёшь с собой куртку|не возьмёшь куртку с собой]
+r: [Вы|] замёрзнете, если [вы|] [не возьмёте куртку|не возьмёте с собой куртку|не возьмёте куртку с собой]
 E: If you don't take a jacket, you'll freeze.
-e: {if you do not [take|bring] [a|your] jacket ; you [will|are going to] [freeze|get cold]}
+e: {if you do not [take|bring] [a|your] jacket [with you|] ; you [will|are going to] [freeze|get cold]}
+e: {unless you [take|bring] [a|your] jacket [with you|] ; you [will|are going to] [freeze|get cold]}
 D: 2
 W: 12
 
 R: Какие страны граничат с Россией на западе?
 r: Какие страны [граничат с Россией на западе|на западе граничат с Россией]
+r: С какими странами [граничит Россия на западе|Россия граничит на западе|на западе граничит Россия]
 E: Which countries border Russia in the west?
 e: [Which|What] countries border [on|] Russia [in|on|to] the west
+e: [In|On|To] the west [which|what] countries border [on|] Russia
 e: [Which|What] countries [have a border|share a border] with Russia [in|on|to] the west
+e: [Which|What] countries does Russia border [on|] [in|to] the west
 D: 2
 W: 3
 
 R: Почему Чёрное море не замерзает зимой?
 r: Почему Чёрное море {не замерзает ; зимой}
-r: Почему зимой Чёрное море не замерзает
+r: Почему зимой [Чёрное море не замерзает|не замерзает Чёрное море]
 E: Why doesn't the Black Sea freeze in winter?
-e: Why does not the Black Sea freeze [over|] [in winter|in the winter|during the winter|in wintertime]
-e: Why does the Black Sea not freeze [over|] [in winter|in the winter|during the winter|in wintertime]
+e: Why does not the Black Sea freeze [over|] [in winter|in the winter|during the winter|in wintertime|in the wintertime]
+e: Why does the Black Sea not freeze [over|] [in winter|in the winter|during the winter|in wintertime|in the wintertime]
 D: 2
 W: 12
 
 R: Сколько угля добывают в Вайоминге?
 r: Сколько угля [добывают|добывается] в Вайоминге
 r: Сколько угля в Вайоминге [добывают|добывается]
+r: Сколько в Вайоминге [добывают|добывается] угля
 E: How much coal is mined in Wyoming?
-e: How much coal [is mined|is extracted|is produced|gets mined|do they mine|do they extract|do they produce] in Wyoming
+e: How much coal [is mined|is being mined|is extracted|is produced|gets mined|do they mine|are they mining|do they extract|do they produce] in Wyoming
+e: How much coal does Wyoming [produce|mine]
 D: 2
 W: 7 39
 
 R: Эта улица тянется через весь город.
-r: Эта улица [тянется|протянулась] через весь город
+r: Эта улица [тянется|протянулась|идёт|проходит] через весь город
 E: This street runs through the whole city.
 e: This street [runs|stretches|extends|goes] [through|across] the [whole|entire] [city|town]
+e: This street [runs|stretches|extends|goes] all the way [through|across] the [city|town]
 D: 2
 W: 38
 
@@ -126,31 +138,37 @@ E: Has the lake frozen yet?
 e: Has the lake [frozen|frozen over] [yet|already]
 e: Has the lake already [frozen|frozen over]
 e: Did the lake [freeze|freeze over] [yet|already]
+e: Did the lake already [freeze|freeze over]
 e: Is the lake [frozen|frozen over] [yet|already]
+e: Is the lake already [frozen|frozen over]
 D: 1
 W: 12
 
 R: Раньше здесь добывали алмазы.
-r: {раньше ; [здесь|тут]} добывали алмазы
+r: {раньше ; [здесь|тут]} [добывали|добывались] алмазы
+r: Алмазы {раньше ; [здесь|тут]} [добывали|добывались]
+r: Алмазы раньше [добывали|добывались] [здесь|тут]
 E: Diamonds used to be mined here.
 e: Diamonds used to be [mined|extracted] here
-e: They used to [mine|extract] diamonds here
-e: [In the past|Previously] [diamonds were mined here|they mined diamonds here]
-e: Diamonds were [once|previously] mined here
+e: [They|People] used to [mine|extract] diamonds here
+e: {[in the past|previously] ; [diamonds were [mined|extracted] here|[they|people] mined diamonds here]}
+e: [Diamonds were mined here|They mined diamonds here|People mined diamonds here] before
+e: Diamonds were [once|previously|formerly] mined here
 D: 1
 W: 7 0
 
 R: Братья поделили землю отца.
 r: Братья [поделили|разделили] землю [отца|своего отца]
 E: The brothers divided their father's land.
-e: The brothers [divided|split|divided up|split up] [their|the] father's land
-e: The brothers [divided|split|divided up|split up] the land of their father
+e: The brothers [divided|split|divided up|split up|have divided|have split|have divided up|have split up] [their|the] father's land
+e: The brothers [divided|split|divided up|split up|have divided|have split|have divided up|have split up] the land of their father
 D: 1
 W: 4
 
 R: В прошлом году река замёрзла уже в октябре.
-r: В прошлом году река замёрзла [уже|ещё] в октябре
+r: В прошлом году река [замёрзла [уже|ещё] в октябре|[уже|ещё] в октябре замёрзла]
 r: Река в прошлом году замёрзла [уже|ещё] в октябре
+r: В прошлом году [уже|ещё] в октябре река замёрзла
 E: Last year the river froze as early as October.
 e: {last year ; the river [froze|froze over] as early as October}
 e: Last year the river [froze|froze over] already in October
@@ -158,34 +176,38 @@ D: 2
 W: 12
 
 R: В прошлом году фирма добыла больше нефти, чем раньше.
-r: {в прошлом году ; фирма} добыла больше нефти, чем раньше
+r: {в прошлом году ; фирма} [добыла|добывала] больше нефти, чем раньше
 E: Last year the company extracted more oil than before.
-e: Last year the [company|firm] [extracted|produced|pumped] more oil than [before|previously|in the past|it had before]
-e: The [company|firm] [extracted|produced|pumped] more oil last year than [before|previously|in the past|it had before]
+e: Last year the [company|firm] [extracted|produced|pumped] more oil than [before|previously|in the past|it had before|it did before]
+e: The [company|firm] [extracted|produced|pumped] more oil last year than [before|previously|in the past|it had before|it did before]
 D: 2
 W: 7 22
 
 R: Когда я был маленьким, озеро замерзало каждую зиму.
-r: Когда я [был маленьким|была маленькой], озеро {замерзало ; каждую зиму}
-r: Озеро {замерзало ; каждую зиму}, когда я [был маленьким|была маленькой]
+r: Когда я [был маленьким|был маленький|был ребёнком|была маленькой|была маленькая|была ребёнком], [озеро замерзало каждую зиму|озеро каждую зиму замерзало|каждую зиму озеро замерзало]
+r: Озеро {замерзало ; каждую зиму}, когда я [был маленьким|был маленький|был ребёнком|была маленькой|была маленькая|была ребёнком]
 E: When I was little, the lake froze every winter.
 e: {when I was [little|small|a kid|a child] ; the lake [froze|froze over|used to freeze|used to freeze over|would freeze|would freeze over] every winter}
+e: When I was [little|small|a kid|a child] every winter the lake [froze|froze over|used to freeze|used to freeze over|would freeze|would freeze over]
 D: 3
 W: 12
 
 # comp103 | Longer, colder, deeper | Comparatives of adjectives, with чем before the thing compared
 
 R: Этот ледник длиннее, чем тот.
-r: Этот ледник длиннее [того|чем тот]
+r: Этот ледник длиннее [того|чем тот|того ледника|чем тот ледник]
 E: This glacier is longer than that one.
 e: This glacier is longer than that [one|glacier|one is]
 D: 1
 W: 18
 
 R: Течение в проливе сильнее, чем в реке.
-r: [Течение в проливе|В проливе течение] сильнее, чем в реке
+r: [Течение в проливе|В проливе течение] сильнее, чем [в реке|течение в реке]
 E: The current in the strait is stronger than in the river.
-e: The current in the strait is stronger than [in the river|the current in the river|that in the river|the one in the river|the river's]
+e: The current in the strait is stronger than [in the river|it is in the river|the current in the river|that in the river|the one in the river|the river's]
+e: The strait's current is stronger than [the river's|the current in the river|the one in the river]
+e: In the strait the current is stronger than [in the river|it is in the river]
+e: The current is stronger in the strait than [in the river|it is in the river]
 D: 2
 W: 37 29
 
@@ -193,6 +215,7 @@ R: Запасы газа здесь больше, чем мы думали.
 r: {здесь ; запасы газа} [больше|крупнее], чем мы думали
 E: The gas reserves here are larger than we thought.
 e: [The|] gas reserves here are [larger|bigger|greater] than we [thought|had thought]
+e: [The|] gas reserves are [larger|bigger|greater] here than we [thought|had thought]
 e: The reserves of gas here are [larger|bigger|greater] than we [thought|had thought]
 e: Here the gas reserves are [larger|bigger|greater] than we [thought|had thought]
 e: There are [larger|bigger|greater] gas reserves here than we [thought|had thought]
@@ -204,6 +227,7 @@ r: {зимой ; на крайнем севере} [намного|горазд�
 E: In winter it is much colder in the far north than in Moscow.
 e: {[in winter|in the winter|during the winter] ; it is [much|a lot|far] colder in the far north than in Moscow}
 e: In the far north it is [much|a lot|far] colder [in winter|in the winter|during the winter] than in Moscow
+e: It is [much|a lot|far] colder in the far north [in winter|in the winter|during the winter] than in Moscow
 e: {[in winter|in the winter|during the winter] ; the far north is [much|a lot|far] colder than Moscow}
 D: 2
 W: 17
@@ -211,7 +235,7 @@ W: 17
 R: Расстояние от Монтерея до Сан-Франциско меньше, чем до Лос-Анджелеса.
 r: Расстояние от Монтерея до Сан-Франциско [меньше|короче], чем [расстояние|] до Лос-Анджелеса
 E: The distance from Monterey to San Francisco is shorter than to Los Angeles.
-e: The distance from Monterey to San Francisco is [shorter|smaller|less] than [the distance|that|] to Los Angeles
+e: The distance from Monterey to San Francisco is [shorter|smaller|less] than [the distance|that|the one|it is|] to Los Angeles
 D: 3
 W: 33
 
@@ -231,25 +255,25 @@ D: 1
 W: 1
 
 R: Пресная вода здесь дороже нефти.
-r: {здесь ; пресная вода} дороже [нефти|чем нефть]
+r: {здесь ; пресная вода} [стоит|] дороже [нефти|чем нефть]
 E: Fresh water here is more expensive than oil.
-e: Fresh water here [is more expensive than|is pricier than|is costlier than|costs more than] oil
-e: Fresh water [is more expensive than|is pricier than|is costlier than|costs more than] oil here
-e: Here fresh water [is more expensive than|is pricier than|is costlier than|costs more than] oil
+e: [Fresh water|Freshwater] here [is more expensive than|is pricier than|is costlier than|costs more than] oil
+e: [Fresh water|Freshwater] [is more expensive than|is pricier than|is costlier than|costs more than] oil here
+e: Here [fresh water|freshwater] [is more expensive than|is pricier than|is costlier than|costs more than] oil
 D: 1
 W: 31 22
 
 R: Австралия меньше любого другого материка.
-r: Австралия меньше, чем любой другой материк
+r: Австралия меньше [чем любой другой материк|всех других материков]
 E: Australia is smaller than any other continent.
-e: Australia is smaller than [any|every] other continent
+e: Australia is smaller than [any other continent|every other continent|all other continents|all the other continents]
 D: 2
 W: 19
 
 R: Площадь Аляски больше площади Техаса.
 r: Площадь Аляски больше [площади Техаса|чем площадь Техаса]
 E: The area of Alaska is larger than the area of Texas.
-e: [The area of Alaska|Alaska's area] is [larger|bigger|greater] than [the area of Texas|Texas's area|that of Texas|Texas's]
+e: [The area of Alaska|Alaska's area] is [larger|bigger|greater] than [the area of Texas|Texas's area|Texas' area|that of Texas|Texas's]
 e: Alaska is [larger|bigger] in area than Texas
 D: 2
 W: 24
@@ -259,7 +283,7 @@ W: 24
 R: Одна из моих сестёр живёт на побережье.
 r: Одна из моих сестёр живёт [на побережье|на берегу моря|на берегу океана]
 E: One of my sisters lives on the coast.
-e: One of my sisters lives [on the coast|on the shore|at the shore]
+e: One of my sisters [lives|is living] [on the coast|on the shore|at the shore]
 D: 2
 W: 25
 
@@ -269,12 +293,15 @@ r: США являются одной из [самых богатых|богат
 E: The US is one of the richest powers in the world.
 e: The [US|USA|United States] is one of the [richest|wealthiest] [powers|superpowers|nations|countries] [in|of] the world
 e: America is one of the [richest|wealthiest] [powers|superpowers|nations|countries] [in|of] the world
+e: [The US|The USA|The United States|America] is one of the world's [richest|wealthiest] [powers|superpowers|nations|countries]
 D: 2
 W: 5
 
 R: На Аляске нашли одно из самых крупных месторождений золота.
 r: На Аляске [нашли|было найдено] одно из [самых крупных|самых больших|крупнейших] [месторождений золота|золотых месторождений]
 r: Одно из [самых крупных|самых больших|крупнейших] [месторождений золота|золотых месторождений] [нашли|было найдено] на Аляске
+r: На Аляске [нашли одну|была найдена одна] из [самых крупных|самых больших|крупнейших] залежей золота
+r: [Одну из [самых крупных|самых больших|крупнейших] залежей золота нашли|Одна из [самых крупных|самых больших|крупнейших] залежей золота была найдена] на Аляске
 E: One of the largest gold deposits was found in Alaska.
 e: One of the [largest|biggest] [gold deposits|gold fields|deposits of gold] [was found|was discovered|has been found|has been discovered] in Alaska
 e: In Alaska one of the [largest|biggest] [gold deposits|gold fields|deposits of gold] [was found|was discovered|has been found|has been discovered]
@@ -285,7 +312,8 @@ W: 20 15
 R: Мой дедушка жил в одном из самых холодных городов земного шара.
 r: [Мой|] дедушка жил в одном из [самых холодных|холоднейших] городов [земного шара|на земном шаре|Земли|на Земле|мира|в мире]
 E: My grandfather lived in one of the coldest cities on Earth.
-e: My [grandfather|grandpa] lived in one of the coldest [cities|towns] [on Earth|on the globe|on the planet|in the world]
+e: My [grandfather|grandpa] [lived|used to live] in one of the coldest [cities|towns] [on Earth|on the Earth|on the globe|on the planet|in the world|of the world]
+e: My [grandfather|grandpa] [lived|used to live] in one of the world's coldest [cities|towns]
 D: 3
 W: 14
 
@@ -307,10 +335,11 @@ D: 1
 W: 18
 
 R: Сколько часовых поясов в США?
-r: Сколько [часовых поясов в США|в США часовых поясов]
+r: Сколько [часовых поясов в США|в США часовых поясов|часовых поясов есть в США]
 E: How many time zones are there in the US?
-e: How many time zones are there in the [US|USA|United States]
-e: How many time zones does the [US|USA|United States] have
+e: How many time zones are there in [the US|the USA|the United States|America]
+e: How many time zones are in [the US|the USA|the United States|America]
+e: How many time zones does [the US|the USA|the United States|America] have
 D: 1
 W: 41 28
 
@@ -347,35 +376,37 @@ D: 2
 W: 25
 
 R: Земной шар разделён на климатические пояса.
-r: [Земной шар [разделён|поделён]|Земля разделена|Землю делят|Земной шар делят] на климатические пояса
+r: [Земной шар [разделён|поделён|делится]|Земля [разделена|поделена|делится]|[Землю|Земной шар] делят] на климатические пояса
 E: The globe is divided into climate zones.
 e: [The globe|The Earth|Earth] is divided into [climate|climatic] zones
 D: 2
 W: 14 4 16 28
 
 R: Железную руду, добытую здесь, продают в Китай.
-r: Железную руду, [добытую|добываемую] здесь, продают в Китай
-r: [Добытую|Добываемую] здесь железную руду продают в Китай
-r: Железную руду, которую [здесь добывают|добывают здесь|здесь добыли|добыли здесь], продают в Китай
-r: Железная руда, [добытая|добываемая] здесь, продаётся в Китай
+r: Железную руду, [добытую|добываемую] здесь, продают [в Китай|Китаю]
+r: [Добытую|Добываемую] здесь железную руду продают [в Китай|Китаю]
+r: Железную руду, которую [здесь добывают|добывают здесь|здесь добыли|добыли здесь], продают [в Китай|Китаю]
+r: Железная руда, [добытая|добываемая] здесь, продаётся [в Китай|Китаю]
+r: Железная руда, которую [здесь добывают|добывают здесь|здесь добыли|добыли здесь], продаётся [в Китай|Китаю]
 E: The iron ore mined here is sold to China.
-e: [The|] iron ore [mined|extracted|that is mined|that is extracted|which is mined|which is extracted|that has been mined] here is sold to China
-e: They sell the iron ore [mined|extracted|that is mined|that is extracted|which is mined|which is extracted] here to China
+e: [The|] iron ore [mined|extracted|[that|which] [is|was|has been] [mined|extracted]] here is sold to China
+e: They sell the iron ore [mined|extracted|[that|which] [is|was|has been] [mined|extracted]] here to China
 D: 3
 W: 7 10 34
 
 R: Я никогда не был в штатах, граничащих с Канадой.
-r: Я никогда не [был|была] в штатах, [граничащих|которые граничат] с Канадой
+r: Я [никогда|ни разу] не [был|была|бывал|бывала] в штатах, [граничащих|которые граничат] с Канадой
 E: I have never been to the states bordering Canada.
 e: I have never been [to|in] [the|any|any of the] states [bordering|bordering on|that border|that border on|which border|which border on] Canada
 e: I have never visited [the|any|any of the] states [bordering|bordering on|that border|that border on|which border|which border on] Canada
+e: I was never in [the|any|any of the] states [bordering|bordering on|that border|that border on|which border|which border on] Canada
 D: 3
 W: 3
 
 R: Люди, живущие на крайнем севере, не боятся холода.
-r: Люди, [живущие|которые живут] на крайнем севере, не боятся [холода|мороза|морозов]
-r: Жители крайнего севера не боятся [холода|мороза|морозов]
+r: Люди, [живущие|которые живут] на крайнем севере, [не боятся [холода|мороза|морозов]|[холода|мороза|морозов] не боятся]
+r: Жители крайнего севера [не боятся [холода|мороза|морозов]|[холода|мороза|морозов] не боятся]
 E: People living in the far north are not afraid of the cold.
-e: [People|Those] [living|who live|that live] in the far north are not afraid of [the cold|cold|frost|freezing cold]
+e: [People|The people|Those] [living|who live|that live] in the far north [are not afraid of|are not scared of|do not fear] [the cold|cold|the freezing cold|freezing cold]
 D: 3
 W: 17

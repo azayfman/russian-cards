@@ -13,6 +13,7 @@ W: 65
 
 R: Вы увлекаетесь шахматами?
 r: [Вы увлекаетесь|Ты увлекаешься|Вы интересуетесь|Ты интересуешься] шахматами
+r: [Увлекаетесь ли вы|Увлекаешься ли ты|Интересуетесь ли вы|Интересуешься ли ты] шахматами
 E: Are you into chess?
 e: Are you [into|interested in|keen on|fond of] chess
 e: Do you have an interest in chess
@@ -77,6 +78,7 @@ E: Last year we went on a hike in the mountains.
 e: {last year ; we went [on|for] a [hike|long hike|trek] [in|to|into] the mountains}
 e: {last year ; we went on a [camping trip|hiking trip] [in|to|into] the mountains}
 e: {last year ; we [went hiking|went trekking|went camping|went backpacking|hiked|trekked|camped|took a hike] in the mountains}
+e: {last year ; we went [on|for] a mountain [hike|trek]}
 D: 2
 W: 38 39
 
@@ -85,7 +87,7 @@ r: {вместо рыбалки ; мы [пошли на прогулку|ход�
 r: Мы вместо рыбалки [пошли на прогулку|ходили на прогулку|пошли гулять|ходили гулять|пошли погулять|ходили погулять|погуляли|гуляли]
 r: {вместо того чтобы [пойти на рыбалку|ловить рыбу] ; мы [пошли на прогулку|ходили на прогулку|пошли гулять|ходили гулять|пошли погулять|ходили погулять|погуляли]}
 E: Instead of fishing, we went for a walk.
-e: {instead of [fishing|going fishing|the fishing trip|a fishing trip] ; we [went [for|on] a [walk|stroll|hike|short hike]|went out for a [walk|stroll]|took a walk|went walking]}
+e: {instead of [fishing|going fishing|the fishing trip|a fishing trip] ; we [went [for|on] a [walk|stroll|short hike]|went out for a [walk|stroll]|took a [walk|stroll]|went walking]}
 D: 2
 W: 17 50 43 44
 
@@ -105,7 +107,7 @@ r: Мы проводим {много времени ; вместе}
 r: Мы много времени проводим вместе
 r: Мы вместе проводим много времени
 E: We spend a lot of time together.
-e: We [spend|are spending] [a lot of|lots of|much|a great deal of] time [together|with each other]
+e: We [spend|are spending] [a lot of|lots of|much|a great deal of|plenty of] time [together|with each other]
 D: 1
 W: 41
 
@@ -156,6 +158,8 @@ W: 62
 R: Мы зря взяли такси.
 r: [Мы зря|Зря мы] [взяли|брали] такси
 r: Мы взяли такси зря
+r: [Мы зря|Зря мы] поехали на такси
+r: Мы поехали на такси зря
 r: Нам не [надо|нужно] было брать такси
 r: Не [надо|нужно] было [нам|] брать такси
 r: Мы не должны были брать такси
@@ -171,8 +175,9 @@ W: 24 14
 R: По средам мы собираемся у Антона.
 r: {[по средам|каждую среду] ; мы [собираемся|собираемся вместе|встречаемся] [у Антона (дома)|дома у Антона]}
 r: Мы [по средам|каждую среду] [собираемся|собираемся вместе|встречаемся] [у Антона (дома)|дома у Антона]
+r: Мы [собираемся|собираемся вместе|встречаемся] [по средам|каждую среду] [у Антона (дома)|дома у Антона]
 E: On Wednesdays we get together at Anton's place.
-e: {[on Wednesdays|every Wednesday] ; we [get together|gather|meet|meet up] at [Anton's|Anton's place|Anton's house|Anton's home|Anton's apartment]}
+e: {[on Wednesdays|Wednesdays|every Wednesday|each Wednesday] ; we [get together|gather|meet|meet up] at [Anton's|Anton's place|Anton's house|Anton's home|Anton's apartment]}
 D: 2
 W: 36 56
 
@@ -223,6 +228,7 @@ E: His family was poor, but now he is a rich man.
 e: His family [was|used to be] poor [but|and|while] [now he is|he is now] a [rich|wealthy] [man|person]
 e: His family [was|used to be] poor [but|and|while] he is a [rich|wealthy] [man|person] now
 e: His family [was|used to be] poor [but|and|while] [now he is|he is now] [rich|wealthy]
+e: His family [was|used to be] poor [but|and|while] he is [rich|wealthy] now
 D: 3
 W: 12 13
 
@@ -263,8 +269,9 @@ R: Солдатам необходимо оружие.
 r: Оружие необходимо [солдатам|для солдат]
 r: Для солдат необходимо оружие
 E: Weapons are essential for soldiers.
-e: [Weapons are|Arms are|Weaponry is|A weapon is] [essential|necessary|vital] [for|to] [soldiers|the soldiers]
-e: [Soldiers|The soldiers] [need|really need|absolutely need|require] [weapons|arms|weaponry|a weapon]
+e: [Weapons are|Arms are|Weaponry is] [essential|necessary|vital] [for|to] [soldiers|the soldiers]
+e: A weapon is [essential|necessary|vital] [for|to] soldiers
+e: [Soldiers|The soldiers] [need|really need|absolutely need|require] [weapons|arms|weaponry]
 D: 1
 W: 2
 
@@ -295,10 +302,10 @@ D: 2
 W: 3
 
 R: Вчера мне совсем не хотелось работать.
-r: {вчера ; мне [совсем|совершенно] не хотелось работать}
-r: Мне вчера [совсем|совершенно] не хотелось работать
-r: {вчера ; я [совсем|совершенно] не [хотел|хотела] работать}
-r: Я вчера [совсем|совершенно] не [хотел|хотела] работать
+r: {вчера ; мне [совсем|совершенно|вообще] не хотелось работать}
+r: Мне вчера [совсем|совершенно|вообще] не хотелось работать
+r: {вчера ; я [совсем|совершенно|вообще] не [хотел|хотела] работать}
+r: Я вчера [совсем|совершенно|вообще] не [хотел|хотела] работать
 E: Yesterday I didn't feel like working at all.
 e: {yesterday ; I did not feel like working at all}
 e: {yesterday ; I did not want to work at all}
@@ -308,9 +315,11 @@ W: 10 58
 R: Мне не хочется есть, но очень хочется сока.
 r: [Мне не хочется есть|Есть мне не хочется], [но|а] [очень хочется|мне очень хочется] [сока|соку|выпить сока|выпить соку]
 r: Я не хочу есть, [но|а] (я) очень хочу [сока|соку|выпить сока|выпить соку]
+r: [Мне не хочется есть|Есть мне не хочется], [но|а] я очень хочу [сока|соку|выпить сока|выпить соку]
+r: Я не хочу есть, [но|а] мне очень хочется [сока|соку|выпить сока|выпить соку]
 E: I don't feel like eating, but I really feel like some juice.
-e: I [do not feel like eating|do not want to eat|am not hungry] but I [really feel like|really want|would really like|really would like|would love|very much want] [some|] juice
-e: I [do not feel like eating|do not want to eat|am not hungry] but I [really feel like having|really feel like drinking|really want to drink|would really like to drink|would love to drink] [some|] juice
+e: I [do not feel like eating|do not want to eat|am not hungry] but I [really feel like|really want|would really like|really would like|would love|would really love|very much want] [some|] juice
+e: I [do not feel like eating|do not want to eat|am not hungry] but I [really feel like having|really feel like drinking|really want to drink|would really like to drink|would love to drink|would really love to drink] [some|] juice
 e: I [do not feel like eating|do not want to eat|am not hungry] but I [want|would like] [some|] juice very much
 D: 2
 W: 8 9
@@ -334,7 +343,8 @@ E: Is our dog bothering you?
 e: Is our dog [bothering|disturbing] you
 e: Does our dog [bother|disturb] you
 e: Our dog is not [bothering|disturbing] you is it
-e: Is our dog in your way
+e: Our dog does not [bother|disturb] you does it
+e: Is our dog [in|getting in] your way
 D: 1
 W: 27
 
@@ -390,6 +400,8 @@ W: 22
 
 R: Я совсем забыл о собрании!
 r: Я [совсем|совершенно|полностью] [забыл|забыла] [о собрании|про собрание|о встрече|про встречу]
+r: [Совсем|Совершенно] [забыл|забыла] [о собрании|про собрание|о встрече|про встречу]
+r: Я [о собрании|про собрание|о встрече|про встречу] [совсем|совершенно] [забыл|забыла]
 E: I completely forgot about the meeting!
 e: I [completely|totally|entirely] forgot (about) the meeting
 e: I forgot (about) the meeting [completely|totally|entirely]
@@ -399,9 +411,9 @@ D: 1
 W: 58 57
 
 R: Я не совсем понял ваш вопрос.
-r: Я [не совсем|не вполне|не очень] [понял|поняла] [ваш|твой] вопрос
+r: Я [не совсем|не вполне|не очень] [понял|поняла] [ваш|твой|] вопрос
 r: Я [ваш|твой] вопрос [не совсем|не вполне|не очень] [понял|поняла]
-r: [Не совсем|Не вполне] [понял|поняла] [ваш|твой] вопрос
+r: [Не совсем|Не вполне] [понял|поняла] [ваш|твой|] вопрос
 E: I didn't quite understand your question.
 e: I did not [quite|really|fully|completely|entirely|exactly|totally] [understand|get] your question
 e: I have not [quite|really|fully|completely|entirely] understood your question
@@ -414,10 +426,12 @@ R: Мы взяли с собой куртки, ведь в горах холод
 r: Мы взяли {с собой ; [куртки|свои куртки]}, [ведь {в горах ; холодно}|в горах ведь холодно]
 r: Мы с собой взяли [куртки|свои куртки], [ведь {в горах ; холодно}|в горах ведь холодно]
 E: We took jackets with us; after all, it's cold in the mountains.
-e: We [took|brought] [jackets|our jackets] [with us|along] [after all|since|because|as|for] it is cold in the mountains
-e: We [took|brought] along [jackets|our jackets] [after all|since|because|as|for] it is cold in the mountains
-e: We [took|brought] [jackets|our jackets] [with us|along] it is cold in the mountains [after all|you know]
-e: We [took|brought] along [jackets|our jackets] it is cold in the mountains [after all|you know]
+e: We [took|brought] [jackets|our jackets|the jackets] [with us|along] [after all|since|because|as|for] it is cold in the mountains
+e: We [took|brought] along [jackets|our jackets|the jackets] [after all|since|because|as|for] it is cold in the mountains
+e: We [took|brought] [jackets|our jackets|the jackets] [with us|along] it is cold in the mountains [after all|you know]
+e: We [took|brought] along [jackets|our jackets|the jackets] it is cold in the mountains [after all|you know]
+e: We brought [jackets|our jackets|the jackets] [after all|since|because|as|for] it is cold in the mountains
+e: We brought [jackets|our jackets|the jackets] it is cold in the mountains [after all|you know]
 D: 3
 W: 14 15 16
 

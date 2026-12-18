@@ -1,6 +1,7 @@
 # Example sentences, written for this app (not taken from the textbook). One per line:
 #   lesson | Russian, the word to blank out in {braces} | English | headword of the card it illustrates (optional)
 #   ... | other natural orders of the same words, one per field (optional; the Word order trainer accepts them)
+# When two cards share a headword in different senses, give the whole card text («рабочий (adj. noun)»): the sentence is then that card's example.
 # Stress marks are added by tools/build_content.py; write an apostrophe after a vowel to force a stress (сло'во).
 1 | Это {карта}. | This is a map. | карта
 1 | {Кто} это? Это курсант. | Who is this? It is a cadet. | кто | Это кто? Это курсант.
@@ -105,6 +106,8 @@
 11 | Мы {вместе} изучаем русский язык. | We study Russian together. | вместе | Мы изучаем русский язык вместе.
 11 | Он такой {добрый} человек! | He is such a kind person! | добрый
 11 | Мы {иногда} разговариваем по-русски. | We sometimes talk in Russian. | иногда | Иногда мы разговариваем по-русски.
+11 | Мой брат — {рабочий} на заводе. | My brother is a worker at a factory. | рабочий (adj. noun)
+11 | Это мой старый {знакомый}. | This is an old acquaintance of mine. | знакомый (adj. noun)
 12 | Я е'ду на работу на {автобусе}. | I am riding to work by bus. | автобус | Я еду на автобусе на работу. | На работу я еду на автобусе.
 12 | Где находится {вокзал}? | Where is the train station? | вокзал
 12 | Мы {хотим} жить в этом районе. | We want to live in this district. | хотеть
@@ -268,7 +271,7 @@
 27 | Не {беспокойся}, всё будет хорошо. | Don't worry, everything will be fine. | беспокоиться
 27 | Он {обещал} позвонить вечером. | He promised to call in the evening. | обещать | Он обещал вечером позвонить.
 27 | Пожар начался {внезапно}. | The fire started suddenly. | внезапно | Внезапно начался пожар.
-27 | На небе не было ни одного {о'блака}. | There was not a single cloud in the sky. | облако
+27 | На небе не' было ни одного {о'блака}. | There was not a single cloud in the sky. | облако
 27 | Учитель {объяснил} нам новое правило. | The teacher explained the new rule to us. | объяснять
 28 | На перекрёстке {поверните} направо. | Turn right at the intersection. | поворачивать | Поверните направо на перекрёстке.
 28 | Вчера на шоссе произошла {авария}. | Yesterday there was a crash on the highway. | авария | На шоссе вчера произошла авария.
@@ -391,13 +394,13 @@
 101 | У входа в здание нет {пандуса}. | There is no ramp at the entrance to the building. | пандус
 101 | Её {воспитала} бабушка. | She was raised by her grandmother. | воспитывать
 102 | Их {брак} был счастливым. | Their marriage was a happy one. | брак
-102 | Они {влюбились} друг в друга ещё в школе. | They fell in love with each other back in school. | влюбляться
+102 | Они {влюбились} друг в друга ещё в школе. | They fell in love with each other back in school. | влюбляться | Они ещё в школе влюбились друг в друга.
 102 | {Молодожёны} уехали в свадебное путешествие. | The newlyweds left on their honeymoon. | молодожёны
 102 | Она {заботится} о своих родителях. | She takes care of her parents. | заботиться
-102 | У них хорошие {отношения}. | They have a good relationship. | отношения
+102 | У них хорошие {отношения}. | They have a good relationship. | отношения | Отношения у них хорошие.
 102 | Он не хочет жениться и остаётся {холостяком}. | He does not want to marry and remains a bachelor. | холостяк
-102 | Трудно {совмещать} работу и семью. | It is hard to combine work and family. | совмещать
-102 | Он никогда не {обманывал} свою жену. | He never deceived his wife. | обманывать
+102 | Трудно {совмещать} работу и семью. | It is hard to combine work and family. | совмещать | Совмещать работу и семью трудно.
+102 | Он никогда не {обманывал} свою жену. | He never deceived his wife. | обманывать | Свою жену он никогда не обманывал.
 103 | Россия {граничит} с Кита'ем. | Russia borders China. | граничить
 103 | В Сиби'ри {добывают} нефть и газ. | Oil and gas are extracted in Siberia. | добывать | Нефть и газ добывают в Сибири.
 103 | Зимой озеро {замерзает}. | In winter the lake freezes. | замерзать | Озеро замерзает зимой. | Озеро зимой замерзает.

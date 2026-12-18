@@ -22,21 +22,22 @@ r: [Ты часто ездишь|Вы часто ездите] в Москву
 r: [Ты ездишь в Москву часто|Вы ездите в Москву часто]
 r: [Ты в Москву часто ездишь|Вы в Москву часто ездите]
 E: Do you often go to Moscow?
-e: Do you often [go|travel|drive] to Moscow
-e: Do you [go|travel|drive] to Moscow often
+e: Do you [often|frequently] [go|travel|drive] to Moscow
+e: Do you [go|travel|drive] to Moscow [often|a lot|frequently]
 D: 1
 W: 6
 
 R: Не езди так быстро!
 r: [Не езди|Не ездите|Не езжай|Не езжайте] [так быстро|так быстро на машине|на машине так быстро]
 E: Don't drive so fast!
-e: Do not [drive|ride|go] [so|that] fast
+e: Do not [drive|ride|go] [so|that] [fast|quickly]
 D: 1
 W: 6
 
 R: Позавчера Олег ездил в аэропорт.
 r: {позавчера ; Олег ездил в аэропорт}
 r: Олег позавчера ездил в аэропорт
+r: Олег ездил позавчера в аэропорт
 E: The day before yesterday Oleg went to the airport.
 e: {the day before yesterday ; Oleg [went|drove] to the airport}
 D: 2
@@ -44,6 +45,7 @@ W: 1 6
 
 R: Мой брат не умеет ездить на велосипеде.
 r: [Мой|] брат не умеет ездить на велосипеде
+r: [Мой|] брат не умеет на велосипеде ездить
 E: My brother doesn't know how to ride a bike.
 e: My brother [does not know how to|cannot] ride a [bike|bicycle]
 D: 2
@@ -52,17 +54,20 @@ W: 6
 R: В субботу Нина едет в деревню.
 r: {в субботу ; Нина едет в деревню}
 r: Нина в субботу едет в деревню
+r: Нина едет в субботу в деревню
 E: Nina is going to the country on Saturday.
-e: {on Saturday ; Nina is [going|driving|traveling|heading] to [the country|the countryside|the village|a village]}
+e: {[on|this] Saturday ; Nina is [going|driving|traveling|heading] to [the country|the countryside|the village|a village]}
+e: {[on|this] Saturday ; Nina will [go|drive|travel] to [the country|the countryside|the village|a village]}
 D: 2
 W: 6
 
 R: Когда я ехал домой, я видел Ивана.
-r: [Когда я ехал домой (я) видел|Когда я ехала домой (я) видела] Ивана
-r: [Я видел Ивана когда (я) ехал|Я видела Ивана когда (я) ехала] домой
+r: [Когда я ехал домой (на машине) (я) видел|Когда я ехала домой (на машине) (я) видела] Ивана
+r: [Я видел Ивана когда (я) ехал|Я видела Ивана когда (я) ехала] домой (на машине)
 E: When I was driving home, I saw Ivan.
-e: [When|While] I was [driving|going|riding|on my way] home I saw Ivan
-e: I saw Ivan [when|while] I was [driving|going|riding|on my way] home
+e: [When|While] I was [driving|going|riding|heading|on my way] home I saw Ivan
+e: I saw Ivan [when|while] I was [driving|going|riding|heading|on my way] home
+e: {while [driving|riding|heading] home ; I saw Ivan}
 e: {on my way home ; I saw Ivan}
 D: 3
 W: 6
@@ -72,6 +77,8 @@ r: [На работу я хожу пешком|Я хожу на работу п�
 E: I walk to work, but I drive to the mall.
 e: I [walk to work|go to work on foot|go on foot to work] [but|and|while] I [drive|take the car] to the [mall|shopping center|shopping mall]
 e: I [walk to work|go to work on foot|go on foot to work] [but|and|while] I go to the [mall|shopping center|shopping mall] by car
+e: I [walk to work|go to work on foot|go on foot to work] [but|and] [drive|take the car] to the [mall|shopping center|shopping mall]
+e: I [walk to work|go to work on foot|go on foot to work] [but|and] go to the [mall|shopping center|shopping mall] by car
 D: 3
 W: 49 6 43
 
@@ -81,7 +88,8 @@ R: Ты едешь на метро или на такси?
 r: [Ты едешь|Вы едете] на метро или (на) такси
 E: Are you taking the subway or a taxi?
 e: Are you taking the [subway|metro] or [a|the] [taxi|cab]
-e: Are you [going|traveling|riding] [by subway or by taxi|by subway or taxi|by metro or by taxi|by metro or taxi]
+e: Are you [taking|riding] the [subway|metro] or taking [a|the] [taxi|cab]
+e: Are you [going|traveling] [by subway or by taxi|by subway or taxi|by metro or by taxi|by metro or taxi]
 D: 1
 W: 6 11 42
 
@@ -90,7 +98,7 @@ r: Олег ездит [на работу на [машине|автомобил�
 r: Олег на [машине|автомобиле] ездит на работу
 E: Oleg drives to work.
 e: Oleg [drives|drives his car|takes the car|takes his car] to work
-e: Oleg [goes|gets|travels] to work by car
+e: Oleg [goes|gets|travels] to work [by car|in his car]
 D: 1
 W: 6
 
@@ -98,8 +106,8 @@ R: Мои родители ездят в церковь на автобусе.
 r: [Мои|] родители ездят [в церковь на автобусе|на автобусе в церковь]
 r: [Мои|] родители на автобусе ездят в церковь
 E: My parents go to church by bus.
-e: My parents [go|ride|travel] to (the) church by bus
-e: My parents take the bus to (the) church
+e: My parents [go|ride|travel] to (the) church [by bus|on the bus]
+e: My parents [take|ride] [the|a] bus to (the) church
 D: 2
 W: 51 0 6
 
@@ -107,7 +115,7 @@ R: Каждую субботу Ирина ездит на рынок на тра
 r: {каждую субботу ; Ирина ездит [на рынок на трамвае|на трамвае на рынок]}
 r: Ирина каждую субботу ездит [на рынок на трамвае|на трамвае на рынок]
 E: Every Saturday Irina takes the streetcar to the market.
-e: {[every Saturday|on Saturdays] ; Irina takes [the|a] [streetcar|tram] to the market}
+e: {[every Saturday|on Saturdays] ; Irina [takes|rides] [the|a] [streetcar|tram] to the market}
 e: {[every Saturday|on Saturdays] ; Irina [goes|rides|travels] to the market [by streetcar|by tram|on the streetcar|on the tram|on a streetcar|on a tram]}
 D: 2
 W: 40 44 6
@@ -116,9 +124,9 @@ R: Вера любит ездить на поезде, а не на автобу
 r: Вера любит ездить на поезде [а|] не на автобусе
 r: Вера любит ездить не на автобусе а на поезде
 E: Vera likes to travel by train, not by bus.
-e: Vera [likes|loves] [to travel|traveling|to go|going] by train [and|] not by bus
-e: Vera [likes|loves] [to take|taking] the train [and|] not the bus
-e: Vera [likes|loves] [to ride|riding] [the|a] train [and|] not [the|a] bus
+e: Vera [likes|loves] [to travel|traveling|to go|going] by train [[and|] not|rather than] by bus
+e: Vera [likes|loves] [to take|taking] the train [[and|] not|rather than] the bus
+e: Vera [likes|loves] [to ride|riding] [the|a] train [[and|] not|rather than] [the|a] bus
 D: 2
 W: 28 0 6
 
@@ -136,16 +144,16 @@ R: Как попасть на вокзал на метро?
 r: Как (мне) [попасть на вокзал на метро|на метро попасть на вокзал]
 r: Как я могу [попасть на вокзал на метро|на метро попасть на вокзал]
 E: How do I get to the train station by subway?
-e: How [do I|do we|do you|can I|can we] get to the [train|railroad|railway|] station [by subway|by metro|on the subway|on the metro]
+e: How [do I|do we|do you|can I|can we|can you] get to the [train|railroad|railway|] station [by subway|by metro|on the subway|on the metro]
 D: 2
 W: 8 3 11
 
 # loc.u | В лесу, на мосту, в аэропорту | A few short masculine nouns take stressed -у after в and на
 
 R: Твоё пальто в шкафу.
-r: [Твое|Ваше] пальто в шкафу
+r: [Твое|Ваше] пальто [находится|] в шкафу
 E: Your coat is in the closet.
-e: Your coat is in the [closet|wardrobe]
+e: Your [coat|overcoat] is in the [closet|wardrobe]
 D: 1
 W: 52
 
@@ -153,14 +161,15 @@ R: Бабушка сейчас в саду.
 r: {сейчас ; (моя|наша) бабушка в саду}
 r: (Моя|Наша) бабушка сейчас в саду
 E: Grandma is in the garden now.
-e: {[now|right now] ; [grandma|grandmother|my grandma|my grandmother|our grandma|our grandmother] is in the [garden|orchard]}
+e: {[now|right now] ; [grandma|grandmother|granny|my grandma|my grandmother|my granny|our grandma|our grandmother|our granny] is in the [garden|orchard]}
+e: [grandma|grandmother|granny|my grandma|my grandmother|my granny|our grandma|our grandmother|our granny] is now in the [garden|orchard]
 D: 1
 W: 41
 
 R: Остановка находится на углу.
 r: Остановка [находится|] на углу
 E: The stop is on the corner.
-e: The [bus|] stop is [located|] on the corner
+e: The [bus|] stop is [located|] [on|at] the corner
 D: 1
 W: 26 46 48 4
 
@@ -168,7 +177,7 @@ R: Летом мы часто гуляем в лесу.
 r: {летом ; мы часто гуляем в лесу}
 r: Мы летом часто гуляем в лесу
 E: In the summer we often take walks in the woods.
-e: {[in the summer|in summer|during the summer] ; we often [take walks|take a walk|go for walks|go for a walk|go walking|walk] in the [woods|forest]}
+e: {[in the summer|in summer|during the summer|in the summertime] ; we often [take walks|take a walk|go for walks|go for a walk|go walking|walk] in the [woods|forest]}
 D: 2
 W: 10
 
@@ -177,7 +186,7 @@ r: [Мой|] [отец|папа] [раньше работал в порту|ра
 r: Раньше [мой|] [отец|папа] работал в порту
 E: My father used to work at the port.
 e: My [father|dad] used to work [at|in] the port
-e: My [father|dad] [previously worked|once worked|worked] [at|in] the port
+e: My [father|dad] [previously worked|once worked|formerly worked] [at|in] the port
 e: My [father|dad] worked [at|in] the port before
 D: 2
 W: 32
@@ -188,6 +197,7 @@ r: На мосту вчера была пробка
 r: Вчера была пробка на мосту
 E: There was a traffic jam on the bridge yesterday.
 e: {yesterday ; there was a [traffic jam|jam] on the bridge}
+e: {yesterday ; on the bridge there was a [traffic jam|jam]}
 D: 2
 W: 13
 
@@ -210,8 +220,8 @@ W: 2
 R: Я часто думаю о тебе.
 r: Я [часто думаю о [тебе|вас]|о [тебе|вас] часто думаю|часто о [тебе|вас] думаю|думаю о [тебе|вас] часто]
 E: I often think about you.
-e: I often think [about|of] you
-e: I think [about|of] you often
+e: I [often|frequently] think [about|of] you
+e: I think [about|of] you [often|a lot|frequently]
 D: 1
 
 R: Что вы знаете о нём?
@@ -223,28 +233,28 @@ D: 1
 R: Почему ты говоришь обо мне?
 r: Почему [ты говоришь обо мне|вы говорите обо мне|ты обо мне говоришь|вы обо мне говорите]
 E: Why are you talking about me?
-e: Why [are you talking|do you talk|are you speaking] about me
+e: Why [are you talking|do you talk|are you speaking|do you speak] about me
 D: 1
 
 R: Нина живёт в Москве, и мы часто думаем о ней.
 r: Нина живет в Москве и мы [часто думаем о ней|о ней часто думаем|часто о ней думаем]
 E: Nina lives in Moscow, and we often think about her.
-e: Nina lives in Moscow and we often think [about|of] her
-e: Nina lives in Moscow and we think [about|of] her often
+e: Nina lives in Moscow and we [often|frequently] think [about|of] her
+e: Nina lives in Moscow and we think [about|of] her [often|a lot|frequently]
 D: 2
 
 R: Наш командир часто говорит о вас.
 r: [Наш|] командир [часто говорит о [вас|тебе]|о [вас|тебе] часто говорит|часто о [вас|тебе] говорит]
 E: Our commander often talks about you.
-e: Our commander often [talks|speaks] about you
-e: Our commander [talks|speaks] about you often
+e: Our commander [often|frequently] [talks|speaks] about you
+e: Our commander [talks|speaks] about you [often|a lot|frequently]
 D: 2
 
 R: Неужели они говорили о нас?
 r: [Неужели|Разве] они [[говорили|разговаривали] о нас|о нас [говорили|разговаривали]]
 E: Were they really talking about us?
 e: [Were they really talking|Did they really talk|Were they really speaking|Did they really speak] about us
-e: Really they were talking about us
+e: [Really they were|They were really] [talking|speaking] about us
 D: 2
 W: 19
 
@@ -252,7 +262,7 @@ R: Это мои новые соседи, но я ничего о них не з
 r: Это мои новые соседи но я [ничего о них не знаю|ничего не знаю о них|о них ничего не знаю|не знаю о них ничего]
 r: Это мои новые соседи но о них я ничего не знаю
 E: These are my new neighbors, but I don't know anything about them.
-e: [These are|They are] my new neighbors but I [do not know anything|know nothing] about them
+e: [These are|They are] my new neighbors but I [do not know anything|know nothing|do not know a thing] about them
 D: 3
 W: 25
 
@@ -262,6 +272,7 @@ R: Здесь никто не живёт.
 r: [Здесь никто не живет|Никто здесь не живет|Никто не живет здесь|Тут никто не живет|Никто тут не живет|Никто не живет тут]
 E: Nobody lives here.
 e: [Nobody|No one] [lives|is living] here
+e: There is [nobody|no one] living here
 D: 1
 W: 22
 
@@ -275,7 +286,7 @@ W: 20
 R: Эта продавщица ничего не знает.
 r: Эта продавщица не знает ничего
 E: This saleswoman doesn't know anything.
-e: This [saleswoman|saleslady|salesclerk|sales clerk|salesgirl|shop assistant|sales assistant] [does not know anything|knows nothing]
+e: This [saleswoman|saleslady|salesclerk|sales clerk|salesgirl|salesperson|shop assistant|sales assistant] [does not know anything|knows nothing]
 D: 1
 W: 25 35
 
@@ -283,14 +294,14 @@ R: В субботу мы никуда не едем.
 r: {в субботу ; мы никуда не [едем|идем]}
 r: Мы в субботу никуда не [едем|идем]
 E: We aren't going anywhere on Saturday.
-e: {on Saturday ; we are not [going|driving] anywhere}
+e: {[on|this] Saturday ; we are not [going|driving] anywhere}
 D: 2
 W: 24 6
 
 R: Мой дедушка никогда не ездил на метро.
 r: [Мой|] дедушка никогда не ездил на метро
 E: My grandfather has never ridden the subway.
-e: My [grandfather|grandpa] [has never ridden|never rode|has never been on|has never taken|never took] the [subway|metro]
+e: My [grandfather|grandpa] [has never ridden|never rode|has never ridden on|never rode on|has never been on|has never taken|never took] the [subway|metro]
 e: My [grandfather|grandpa] [has never traveled|never traveled|has never gone|never went] by [subway|metro]
 D: 2
 W: 21 11 6
@@ -313,8 +324,9 @@ W: 22 50 40 6
 
 R: Разве ты никогда не видел океан?
 r: [Разве|Неужели] [ты никогда не видел|ты никогда не видела|вы никогда не видели] [океан|океана]
+r: [Ты разве никогда не видел|Ты разве никогда не видела|Вы разве никогда не видели] [океан|океана]
 E: Have you really never seen the ocean?
-e: [Have you really never seen|Have you never seen|Haven't you ever seen|Have you not ever seen|You have really never seen|You have never seen] the ocean
+e: [Have you really never seen|Have you never seen|Haven't you ever seen|Have you not ever seen|You have really never seen|You really have never seen|Really you have never seen|You have never seen] the ocean
 D: 2
 W: 37 21
 
@@ -326,8 +338,9 @@ r: Мы вчера [ничего не [купили|покупали] в тор�
 r: {вчера ; мы не [купили|покупали] ничего в торговом центре}
 r: Вчера в торговом центре мы не [купили|покупали] ничего
 r: Мы вчера не [купили|покупали] ничего в торговом центре
+r: Вчера мы в торговом центре ничего не [купили|покупали]
 E: We didn't buy anything at the mall yesterday.
-e: {yesterday ; we [did not buy anything|bought nothing] [at|in] the [mall|shopping center|shopping mall]}
+e: {yesterday ; [at|in] the [mall|shopping center|shopping mall] ; we [did not buy anything|bought nothing]}
 D: 3
 W: 25 43
 
@@ -342,7 +355,7 @@ W: 50 38
 R: Извините, я не могу говорить: я на работе.
 r: [Извини|Извините|Прости|Простите] я не могу [говорить|разговаривать] [я|потому что я] на работе
 E: Sorry, I can't talk, I'm at work.
-e: [Sorry|I am sorry|Excuse me] I [cannot|am not able to] talk [I am|because I am] at work
+e: [Sorry|I am sorry|Excuse me] I [cannot|am not able to] [talk|speak] [I am|because I am] at work
 D: 2
 W: 7 14
 
@@ -357,15 +370,15 @@ W: 14 43 49
 R: Почему ты не хочешь ехать на поезде?
 r: Почему [ты не хочешь|вы не хотите] [ехать|ездить] на поезде
 E: Why don't you want to go by train?
-e: Why [don't you want|do you not want] to [go|travel|ride] by train
-e: Why [don't you want|do you not want] to take the train
+e: Why [don't you want|do you not want] to [go|travel] by train
+e: Why [don't you want|do you not want] to [take|ride] the train
 D: 2
 W: 50 28 6
 
 R: Дети хотят гулять, но на улице дождь.
 r: Дети хотят [гулять|идти гулять] [но|а] [на улице дождь|на улице идет дождь|идет дождь]
 E: The children want to go for a walk, but it's raining outside.
-e: The [children|kids] want to [go for a walk|take a walk|go walking] but it is raining [outside|]
+e: The [children|kids] want to [go for a walk|go out for a walk|take a walk|go walking] but it is raining [outside|]
 D: 2
 W: 50
 
@@ -373,6 +386,7 @@ R: Вчера я не мог работать, потому что болел.
 r: {вчера ; я не мог работать} потому что [я|] болел
 r: {вчера ; я не могла работать} потому что [я|] болела
 r: Я вчера [не мог работать потому что [я|] болел|не могла работать потому что [я|] болела]
+r: Я [не мог вчера работать потому что [я|] болел|не могла вчера работать потому что [я|] болела]
 E: I couldn't work yesterday because I was sick.
 e: {yesterday ; I [could not|was not able to|was unable to] work} because I was [sick|ill]
 D: 3
@@ -382,7 +396,8 @@ R: Раньше Антон хотел жить в Москве, а теперь 
 r: {раньше ; Антон хотел жить в Москве} [а|но] [теперь|сейчас] (он) не хочет [жить там|там жить|жить в Москве|]
 r: Антон раньше хотел жить в Москве [а|но] [теперь|сейчас] (он) не хочет [жить там|там жить|жить в Москве|]
 E: Anton used to want to live in Moscow, but now he doesn't.
-e: [Anton used to want|Anton once wanted|Anton previously wanted|Previously Anton wanted] to live in Moscow [but|and] now he [does not|does not want to]
-e: Anton wanted to live in Moscow before [but|and] now he [does not|does not want to]
+e: [Anton used to want|Anton once wanted|Anton previously wanted|Previously Anton wanted|Before Anton wanted] to live in Moscow [but|and] now he [does not|does not want to|does not want to live there]
+e: Anton wanted to live in Moscow before [but|and] now he [does not|does not want to|does not want to live there]
+e: [Anton used to want|Anton once wanted|Anton previously wanted|Previously Anton wanted|Before Anton wanted|Anton wanted] to live in Moscow but he does not [anymore|want to anymore]
 D: 3
 W: 50

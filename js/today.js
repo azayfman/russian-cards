@@ -1,13 +1,13 @@
 // Today: one sitting that takes in what is due. Cards first, then the Russian typed from English, then sentences, then something to read or to hear, sized to the minutes you have.
 import { $, esc, ic, dkey } from './util.js';
-import { duePractice, targeted, productionWords, soonExam } from './coach.js';
+import { duePractice, targeted, productionWords, soonExam, prepPlan } from './coach.js';
 import { skills } from './learning.js';
-import { CARDS, lessonLabel } from './data.js';
+import { CARDS, lessonLabel, deckCards, REV } from './data.js';
 import { beginStep, remaining } from './checkpoint.js';
 import { ST, S, META, save, setS, logDay } from './store.js';
-import { isDue, reviewQueue, buildReview } from './srs.js';
+import { isDue, reviewQueue, buildReview, lessonQueue } from './srs.js';
 import { SES, startSession, updHead } from './session.js';
-import { celebQ, lastRun } from './game.js';
+import { celebQ, lastRun, questEvent } from './game.js';
 import { labToday, labStart, labBusy } from './lab.js';
 import { trBusy } from './translate.js';
 import { modal, closeModal, toast } from './ui.js';
@@ -15,13 +15,15 @@ import { sfx, hap } from './audio.js';
 
 export const todayHooks = { refresh() { } };
 const MINS = [10, 20, 30, 45];
-const NAME = { skill: 'Weak words', cards: 'Cards', write: 'Type the Russian', fill: 'Sentences', quick: 'Quick reads', deep: 'A passage to read', hearq: 'Quick listens', hear: 'A passage by ear' };
-const DONE = { skill: 'Weak words practiced', cards: 'Cards done', write: 'Typing done', fill: 'Sentences done', quick: 'Quick reads done', deep: 'Passage read', hearq: 'Quick listens done', hear: 'Passage heard' };
-const KIND = { skill: 'cards', cards: 'cards', write: 'cards', fill: 'fill', quick: 'quick', hearq: 'quick', deep: 'deep', hear: 'deep' };      // what the session reports when it closes
+const NAME = { skill: 'Weak words', cards: 'Cards', exam: 'Test words', write: 'Type the Russian', test: 'Practice test', fill: 'Sentences', quick: 'Quick reads', deep: 'A passage to read', hearq: 'Quick listens', hear: 'A passage by ear' };
+const DONE = { skill: 'Weak words practiced', cards: 'Cards done', exam: 'Test words done', write: 'Typing done', test: 'Practice test done', fill: 'Sentences done', quick: 'Quick reads done', deep: 'Passage read', hearq: 'Quick listens done', hear: 'Passage heard' };
+const KIND = { skill: 'cards', cards: 'cards', exam: 'cards', write: 'cards', test: 'cards', fill: 'fill', quick: 'quick', hearq: 'quick', deep: 'deep', hear: 'deep' };      // what the session reports when it closes
 // Rough seconds per item, for the time the plan will really take.
-const SECS = { cards: 9, skill: 12, write: 20, fill: 15, quick: 45, hearq: 60, deep: 300, hear: 180 };
+const SECS = { cards: 9, exam: 9, skill: 12, write: 20, test: 30, fill: 15, quick: 45, hearq: 60, deep: 300, hear: 180 };
+const testWhen = d => d === 0 ? 'the test is today' : d === 1 ? 'the test is tomorrow' : `the test is in ${d} days`;
 let INFO = null, INFOK = '', LIVE = null, ARMED = 0;
 const mins = () => MINS.includes(S.todayMin) ? S.todayMin : 20;
+const low = s => s[0].toLowerCase() + s.slice(1);      // “Go on with type the Russian”, keeping the capital of Russian
 // Today's plan, once it has been started. Kept with the rest of the progress, so it survives closing the app.
 function saved() {
   const t = META.td; if (!t || typeof t !== 'object' || t.d !== dkey() || !Array.isArray(t.steps) || !t.steps.length) return null;
@@ -35,9 +37,16 @@ export function todayCards(n) {
   const q = queue(), due = [...q.learn, ...q.rev], ids = new Set([...due.slice(0, n), ...q.nw.slice(0, Math.max(0, n - due.length))].map(c => c.id));
   return buildReview(1e9).filter(c => ids.has(c.id)).slice(0, n);
 }
+// A test within a week: the words of its lesson that the deck leaves out. Its new words come first in the day's new-word allowance.
+function testWords(ex, min) {
+  const deck = new Set(deckCards({ lessons: S.lessons, types: S.types, extras: S.extras }).map(c => c.id)), out = lessonQueue(REV(ex.n) || [ex.n]).filter(c => c.t === 'v' && !deck.has(c.id));
+  return [...out.filter(c => ST.cards[c.id]?.s), ...out.filter(c => !ST.cards[c.id]?.s).slice(0, newCap())].slice(0, min <= 10 ? 10 : 20);
+}
+const newCap = () => { const L = logDay(); return S.srs ? Math.max(0, S.newPerDay + (L.xn || 0) - Math.max(0, L.nw - (+L.onw || 0))) : 1e9; };      // Dictionary words (L.onw) have their own allowance
 // What the minutes buy: about two fifths on cards, a few words typed from English, a third on sentences, the rest on a text. Card time a light day leaves unused goes to sentences.
 export function plan(min, lab) {
-  const steps = [], q = queue(), due = q.learn.length + q.rev.length, cards = due + q.nw.length, budget = cardBudget(min);
+  const ex = soonExam(7), pick = ex ? testWords(ex, min) : [], fresh = pick.filter(c => !ST.cards[c.id]?.s).length;
+  const steps = [], q = queue(), due = q.learn.length + q.rev.length, cards = due + Math.min(q.nw.length, Math.max(0, newCap() - fresh)), budget = cardBudget(min);
   let spare = 0;
   if (cards) {
     const n = Math.min(cards, budget), over = due - n, more = MINS.find(m => m > min && cardBudget(m) >= due);
@@ -46,11 +55,14 @@ export function plan(min, lab) {
   }
   const focus = duePractice(min <= 10 ? 3 : 6);
   if (focus) steps.push({ k: 'skill', skill: focus.skill, ids: focus.items.map(c => c.id), n: focus.items.length, sub: skills[focus.skill] + ' · ' + focus.items.length + ' to revisit' });
+  if (pick.length) steps.push({ k: 'exam', ids: pick.map(c => c.id), n: pick.length, sub: `${pick.length} card${pick.length > 1 ? 's' : ''} from Lesson ${lessonLabel(ex.n)} · ${testWhen(ex.days)}` });
   // A short production step: words already recognized, typed from English and checked. A test within a week narrows it to that test's words.
   const pw = productionWords(min <= 10 ? 5 : min <= 20 ? 8 : min <= 30 ? 10 : 12, new Set(focus ? focus.items.map(c => c.id) : []));
   if (pw.items.length >= 3) { const k = pw.items.length; steps.push({ k: 'write', ids: pw.items.map(c => c.id), n: k, sub: `${k} ${pw.exam ? `words for the Lesson ${lessonLabel(pw.exam.n)} test` : 'words you recognize'}, typed from English` }); }
+  // The day before the test, and on the day: the timed practice test, as in Exam prep.
+  if (ex && ex.days <= 1 && min >= 20) { const p = prepPlan(ex.n); if (p.size) steps.push({ k: 'test', lesson: ex.n, n: p.size, sub: `Lesson ${lessonLabel(ex.n)} · ${p.size} questions in ${Math.max(1, Math.ceil(p.size * .5))} minutes · ${testWhen(ex.days)}` }); }
   if (!lab) return steps;
-  const typing = steps.some(s => s.k === 'write') ? steps.find(s => s.k === 'write').n * SECS.write : 0;
+  const typing = steps.filter(s => s.k === 'write' || s.k === 'exam' || s.k === 'test').reduce((a, s) => a + s.n * SECS[s.k], 0);
   if (lab.sent) { const n = Math.min(50, Math.max(10, Math.round(Math.max(0, min * 60 * (cards ? .35 : .6) + spare - typing) / SECS.fill / 2) * 2)), back = Math.min(lab.due, Math.ceil(n / 2)); steps.push({ k: 'fill', n, sub: `${n} sentences${back ? `, ${back} back from earlier` : ''}${lab.weak.length ? ', your weakest points first' : ''}` }); }
   if (min <= 10) { if (lab.quick) steps.push({ k: 'quick', n: 3, sub: '3 short texts, one question each' }); return steps; }
   if (lab.pass) steps.push({ k: 'deep', sub: `About ${lab.pass.words} words and ${lab.pass.nq} questions` }); else if (lab.quick) steps.push({ k: 'quick', n: 5, sub: '5 short texts, one question each' });
@@ -64,7 +76,7 @@ export const planMinutes = steps => Math.max(1, Math.round(steps.filter(s => !s.
 function probe() { labToday().then(i => { const k = JSON.stringify(i); if (k !== INFOK) { INFOK = k; INFO = i || { none: true }; todayHooks.refresh(); } }).catch(() => { if (!INFO) { INFO = { none: true }; todayHooks.refresh(); } }); }
 // A cards step whose cards were all done elsewhere is done: the card says so, and the button names the step that will really start.
 function recheck(t) {
-  const s = t && t.steps.find(x => !x.done); if (!s || s.k !== 'cards' || SES) return;
+  const s = t && t.steps.find(x => !x.done); if (!s || (s.k !== 'cards' && s.k !== 'exam') || SES) return;
   const left = remaining(s), open = left ? left.filter(id => CARDS[id] && !ST.cards[id]?.su && (!ST.cards[id]?.s || isDue(ST.cards[id]))).length : cardsDue();
   if (open) return;
   t.updated = Date.now(); s.done = 1; s.res = s.count ? `${s.correct} of ${s.count} right` : 'Caught up elsewhere'; save(); recheck(t);
@@ -80,11 +92,13 @@ export function todayCard() {
   if (S.homeToday === false) return ''; probe();
   let t = saved(); recheck(t); t = saved();
   const min = mins(), steps = t ? t.steps : INFO ? plan(min, INFO.none ? null : INFO) : null, next = t && t.steps.find(s => !s.done), all = !!t && !next, L = logDay();
+  if (all && questEvent('today').length) toast('Quest complete', 'Finish the Today plan', 'target');      // the order is met however the last step ended (done here, done elsewhere, skipped)
   // Done with the plan, but the words it introduced are due again for their learning step: offer that second look instead of a flat “Done”.
-  const q = all ? queue() : null, back = q ? q.learn.length + q.rev.length : 0;
-  const tail = all ? (back ? `<div class="tdone">${ic('check')}Plan done</div><button class="btn p full" data-act="todayAgain">${ic('play', 'fill')}A second look · ${back} card${back > 1 ? 's' : ''} due again</button>`
-    : `<div class="tdone">${ic('check')}Done for today</div>${Number.isFinite(q.nextDue) ? `<p class="note" style="text-align:center">The words you just learned come back at ${new Date(q.nextDue).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} for a second look.</p>` : ''}`)
-    : steps && steps.length ? `<div class="frow"><button class="btn p" data-act="todayGo">${ic('play', 'fill')}${t ? (sResume(next) ? 'Resume ' : t.steps.some(s => s.done) ? 'Go on with ' : 'Start ') + NAME[next.k].toLowerCase() : 'Start · about ' + planMinutes(steps) + ' minutes'}</button>${t ? `<button class="btn s sm" data-act="todaySkip" aria-label="Skip ${esc(NAME[next.k].toLowerCase())} today">Skip</button>` : ''}</div>` : '';
+  const q = all ? queue() : null, again = q ? q.learn.length : 0, more = q ? q.rev.length : 0, pl = (n, w) => n + ' ' + w + (n > 1 ? 's' : '');
+  const soon = q && Number.isFinite(q.nextDue) && dkey(q.nextDue) === dkey() ? new Date(q.nextDue).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+  const tail = all ? (again + more ? `<div class="tdone">${ic('check')}Plan done</div><button class="btn p full" data-act="todayAgain">${ic('play', 'fill')}${again ? `A second look · ${pl(again, 'card')}${more ? ` and ${pl(more, 'review')}` : ''}` : `${pl(more, 'more review')} due`}</button>`
+    : `<div class="tdone">${ic('check')}Done for today</div>${soon ? `<p class="note" style="text-align:center">The words you just learned come back at ${soon} for a second look.</p>` : ''}`)
+    : steps && steps.length ? `<div class="frow"><button class="btn p" data-act="todayGo">${ic('play', 'fill')}${t ? (sResume(next) ? 'Resume ' : t.steps.some(s => s.done) ? 'Go on with ' : 'Start ') + low(NAME[next.k]) : 'Start · about ' + planMinutes(steps) + ' minutes'}</button>${t ? `<button class="btn s sm" data-act="todaySkip" aria-label="Skip ${esc(low(NAME[next.k]))} today">Skip</button>` : ''}</div>` : '';
   const state = s => s.done ? 'done' : s === next ? 'next' : 'to do';
   return `<h2 class="sec"><span>Today</span>${t ? `<button data-act="todayNew">${all ? 'Plan another' : 'Start over'}</button>` : ''}</h2><div class="panel tday">${awayNote(t)}
   ${!t && L.n && L.n >= S.goal ? `<p class="note">${L.n} answers today, past your goal. This plan is extra.</p>` : ''}
@@ -109,11 +123,15 @@ function run() {
     if (!q.length || !Object.hasOwn(skills, sk)) return skip(s.count ? `${s.correct} of ${s.count} right` : 'No cards remaining');
     beginStep(s, q.map(c => c.id)); LIVE = s; targeted(sk, q, { today: s }); resumeHead(s); return;
   }
-  if (s.k === 'cards') {
+  if (s.k === 'cards' || s.k === 'exam') {
     const q = left ? left.map(id => CARDS[id]).filter(c => c && !ST.cards[c.id]?.su && (!ST.cards[c.id]?.s || isDue(ST.cards[c.id]))) : todayCards(s.n);
     if (!q.length) return skip(s.count ? `${s.correct} of ${s.count} right` : 'Caught up elsewhere');
     beginStep(s, q.map(c => c.id)); LIVE = s;
-    startSession('review', q, { today: s, src: () => buildReview() }); resumeHead(s); return;
+    startSession('review', q, s.k === 'cards' ? { today: s, src: () => buildReview() } : { today: s }); resumeHead(s); return;
+  }
+  if (s.k === 'test') {
+    const p = prepPlan(s.lesson); if (!p.size) return skip('No words to test');
+    LIVE = s; startSession('test', p.cs, { lesson: s.lesson, exam: true, n: p.size, minutes: Math.max(1, Math.ceil(p.size * .5)), today: s }); return;
   }
   labToday().then(i => {
     if (!i) { toast('Couldn’t load the texts', 'Check the connection and try again', 'info'); sfx('err'); return; }
@@ -123,12 +141,15 @@ function run() {
   });
 }
 function done(t) {
-  modal(`<div class="insig">${ic('check')}</div><h2>Today is done</h2><p>${t.steps.map(s => `${NAME[s.k]}: ${esc(s.res || 'done')}`).join('<br>')}</p><button class="btn p full" data-act="closeModal">Good</button>`); sfx('done'); hap('ok');
+  const fin = questEvent('today');      // the daily order that is the plan itself
+  modal(`<div class="insig">${ic('check')}</div><h2>Today is done</h2><p>${t.steps.map(s => `${NAME[s.k]}: ${esc(s.res || 'done')}`).join('<br>')}</p>${fin.length ? `<p class="note" style="margin-top:10px">Order complete: ${esc(fin.join(' · '))}</p>` : ''}<button class="btn p full" data-act="closeModal">Good</button>`); sfx('done'); hap('ok');
 }
 // Closing partway keeps the same step and the same unanswered items. The step is the one Today opened, so a step the Texts side already marked done at Submit is not counted twice.
 window.addEventListener('rc-closed', e => {
   const d = e.detail || {}, t = saved(); if (!d.today || !t) return;
-  const s = LIVE && t.steps.includes(LIVE) ? LIVE : t.steps.find(x => !x.done); LIVE = null; if (!s || d.kind !== KIND[s.k]) return;
+  // Without the step Today opened (it is set whenever Today starts one), only a card session falls back to the current step: a passage marked done at Submit
+  // must not be counted again as the passage by ear that follows it.
+  const s = LIVE && t.steps.includes(LIVE) ? LIVE : d.kind === 'cards' ? t.steps.find(x => !x.done) : null; LIVE = null; if (!s || d.kind !== KIND[s.k]) return;
   if (!s.done) {
     if (remaining(s)?.length || (!s.count && !d.n)) { todayHooks.refresh(); return; }
     t.updated = Date.now(); s.done = 1; s.res = `${s.count ? s.correct : d.right} of ${s.count || d.n} right`; save();
@@ -139,7 +160,7 @@ window.addEventListener('rc-closed', e => {
     if (trBusy()) return;
     if (!$('#modal').hidden || celebQ.length) return setTimeout(tick, 400);      // a promotion or a streak comes first
     todayHooks.refresh(); if (!nx) { if (!t.fin) { t.fin = 1; save(); done(t); } return; }
-    const what = nx.k === 'deep' || nx.k === 'hear' ? NAME[nx.k].toLowerCase() + '. ' + nx.sub : nx.sub;
+    const what = nx.k === 'deep' || nx.k === 'hear' ? low(NAME[nx.k]) + '. ' + nx.sub : nx.sub;
     modal(`<div class="insig">${ic('check')}</div><h2>${DONE[s.k]}</h2><p>${esc(s.res)}.</p><p style="margin-top:10px"><b>Next:</b> ${esc(what)}.</p><button class="btn p full" data-act="todayGo">${ic('play', 'fill')}Go on</button><button class="btn s full" style="margin-top:10px" data-act="todayStop">Stop here for now</button>`);
   };
   setTimeout(tick, 420);

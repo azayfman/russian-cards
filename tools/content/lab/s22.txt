@@ -2,7 +2,7 @@
 Вечером я позвоню {брату|брат}. = In the evening I will call my brother.
 Мы подарили {отцу|отец} часы. = We gave Father a watch.
 Он всегда помогает {другу|друг}. = He always helps his friend.
-Мама дала {сыну|сын} деньги на обед. = Mom gave her son money for dinner.
+Мама дала {сыну|сын} деньги на обед. = Mom gave her son money for lunch.
 Скажите {врачу|врач}, что у вас болит голова. = Tell the doctor that you have a headache.
 Внук написал {дедушке|дедушка} письмо. = The grandson wrote a letter to his grandfather.
 Студент ответил {учителю|учитель} по-русски. = The student answered the teacher in Russian.
@@ -51,20 +51,20 @@
 Он подарил {молодой жене|молодая жена} машину. = He gave his young wife a car.
 Скажи {нашей учительнице|наша учительница}, что я болею. = Tell our teacher that I am ill.
 Она дала {этой девочке|эта девочка} конфету. = She gave this little girl a piece of candy.
-Мы подарили {нашей маме|наша мама} большой торт. = We gave our Mom a big cake.
+Мы подарили {нашей маме|наша мама} большой торт. = We gave our mom a big cake.
 Он помог {старшей сестре|старшая сестра} купить подарок. = He helped his older sister buy a present.
 
-# dat.pron | Мне, тебе, ему, ей, нам, вам, им | Dative pronouns: {мне}, {тебе}, {ему}, {ей}, {нам}, {вам}, {им}. After a preposition, он, она and они add н-: {к нему}, {к ней}, {к ним}.
+# dat.pron | Мне, тебе, ему, ей, нам, вам, им | Dative pronouns: {мне}, {тебе}, {ему}, {ей}, {нам}, {вам}, {им}. After a preposition, {он}, {она} and {они} add н-: {к нему}, {к ней}, {к ним}.
 Позвони {мне|я} завтра утром. = Call me tomorrow morning.
 Я подарю {тебе|ты} эту книгу. = I will give you this book.
-Это мой брат. Я часто звоню {ему|он}. = This is my brother. I often call him.
+Это мой брат. Я часто звоню {ему|он|он, его', него'}. = This is my brother. I often call him.
 Это моя сестра. Я помогаю {ей|она}. = This is my sister. I help her.
 Преподаватель дал {нам|мы} новые учебники. = The teacher gave us new textbooks.
 Я покажу {вам|вы} наш город. = I will show you our town.
 У них свадьба. Что мы подарим {им|они}? = They are having a wedding. What shall we give them?
 Дайте {мне|я}, пожалуйста, чашку чая. = Give me a cup of tea, please.
 Что {тебе|ты} подарили на день рождения? = What were you given for your birthday?
-Дедушка плохо слышит. Говорите {ему|он} громко. = Grandfather is hard of hearing. Speak loudly to him.
+Дедушка плохо слышит. Говорите {ему|он|он, его', него'} громко. = Grandfather is hard of hearing. Speak loudly to him.
 У мамы день рождения. Мы подарили {ей|она} цветы. = It is Mom's birthday. We gave her flowers.
 Помогите {нам|мы}, пожалуйста. = Help us, please.
 Я хочу сказать {вам|вы} спасибо. = I want to say thank you to you.
@@ -77,17 +77,17 @@
 Сестра улыбнулась {мне|я}. = My sister smiled at me.
 Я никогда не забуду, как ты помог {мне|я}. = I will never forget how you helped me.
 Она сердится на меня и не звонит {мне|я}. = She is angry with me and does not call me.
-Это мой друг. Я дал {ему|он} твой адрес. = This is my friend. I gave him your address.
+Это мой друг. Я дал {ему|он|он, его', него'} твой адрес. = This is my friend. I gave him your address.
 Она любит петь. Мы подарили {ей|она} гитару. = She loves singing. We gave her a guitar.
 
-# k | К + dative | {К} means towards a place, or to a person's: {к окну}, {к врачу}, {к бабушке}.
+# k | К + dative | {К} means toward a place, or to a person's: {к окну}, {к врачу}, {к бабушке}. With a time it means «by»: {к вечеру}, {к обеду}.
 Завтра я иду к {врачу|врач}. = Tomorrow I am going to the doctor's.
 Летом мы поедем к {бабушке|бабушка}. = In summer we will go to Grandmother's.
 В субботу он идёт к {другу|друг}. = On Saturday he is going to a friend's.
-Туристы идут к {морю|море}. = The tourists are walking towards the sea.
+Туристы идут к {морю|море}. = The tourists are walking toward the sea.
 Подойди к {окну|окно}. = Come to the window.
 Она подошла к {двери|дверь}. = She went up to the door.
-Машина едет к {дому|дом}. = The car is driving towards the house.
+Машина едет к {дому|дом}. = The car is driving toward the house.
 Дорога идёт к {реке|река}. = The road leads to the river.
 Солдат подошёл к {командиру|командир}. = The soldier went up to the commander.
 Вечером я поеду к {сестре|сестра}. = In the evening I will go to my sister's.
@@ -100,12 +100,12 @@
 Мы едем в гости к {дедушке|дедушка}. = We are going to visit Grandfather.
 Автобус подъехал к {остановке|остановка}. = The bus pulled up to the stop.
 Они идут к {выходу|выход}. = They are walking to the exit.
-Корабль плывёт к {берегу|берег}. = The ship is sailing towards the shore.
+Корабль плывёт к {берегу|берег}. = The ship is sailing toward the shore.
 Дети бегут к {отцу|отец}. = The children are running to their father.
-К {вечеру|вечер} стало холодно. = Towards evening it grew cold.
-К {обеду|обед} мы закончим работу. = By dinner time we will finish the work.
+К {вечеру|вечер} стало холодно. = Toward evening it grew cold.
+К {обеду|обед} мы закончим работу. = By lunchtime we will finish the work.
 
-# po | По + dative | {По} means along or around a place, and «by» a means of communication: {по улице}, {по городу}, {по телефону}, {по телевизору}.
+# po | По + dative | {По} means along or around a place, and «by» a means of communication: {по улице}, {по городу}, {по телефону}, {по телевизору}. Also the subject or field: {экзамен по истории}, {по профессии}, {сестра по отцу}.
 Мы гуляли по {городу|город} весь день. = We walked around the town all day.
 Идите прямо по этой {улице|улица}. = Go straight along this street.
 Дети бегают по {парку|парк}. = The children are running around the park.
@@ -119,14 +119,14 @@
 Туристы ходят по {музею|музей}. = The tourists are walking around the museum.
 Кот ходит по {комнате|комната}. = The cat is walking around the room.
 Мы долго ездили по {стране|страна}. = We traveled around the country for a long time.
-Я слышал эту песню по {радио|радио|ра'диу, радии, радием}. = I heard this song on the radio.
+Я слышал эту песню по {радио|радио|ра'диу, ра'дии, ра'дием}. = I heard this song on the radio.
 Корабль плыл по {морю|море} три дня. = The ship sailed on the sea for three days.
 Он ходит по {квартире|квартира} и поёт. = He walks around the apartment singing.
 Курсанты бегут по {стадиону|стадион}. = The cadets are running around the stadium.
 Мы шли по {площади|площадь} к вокзалу. = We walked across the square to the station.
 Экзамен по {русскому языку|русский язык} будет в пятницу. = The Russian exam will be on Friday.
 У нас сегодня урок по {истории|история}. = Today we have a history lesson.
-Она моя сестра по {отцу|отец}. = She is my sister on my father's side.
+Она моя сестра по {отцу|отец}. = She is my half-sister: we have the same father.
 Кто он по {профессии|профессия}? = What is he by profession?
 
 # nrav.who | Кому нравится | With {нравиться}, {нужно}, {надо}, {можно}, {нельзя}, {холодно}, {скучно}, {весело} and with age, the person stands in the dative: {брату нравится}, {маме холодно}, {сестре пять лет}.
@@ -139,7 +139,7 @@
 {Бабушке|бабушка} холодно: закройте окно. = Grandmother is cold: close the window.
 {Ребёнку|ребёнок} скучно одному дома. = The child is bored alone at home.
 {Отцу|отец} надо отдохнуть. = Father needs to rest.
-{Дочери|дочь} нельзя есть сладкое. = Our daughter must not eat sweet things.
+{Дочери|дочь} нельзя есть сладкое. = Our daughter must not eat sweets.
 {Брату|брат} двадцать лет. = My brother is twenty.
 {Сестре|сестра} пять лет. = My sister is five.
 {Дедушке|дедушка} уже восемьдесят семь лет. = Grandfather is already eighty-seven.
@@ -150,10 +150,10 @@
 {Гостю|гость} было очень приятно. = The guest was very pleased.
 {Невесте|невеста} нравится белое платье. = The bride likes the white dress.
 {Другу|друг} нужна твоя помощь. = Your friend needs your help.
-{Врачу|врач} можно позвонить после обеда. = The doctor can be called after dinner.
+{Врачу|врач} нужно отдохнуть после обеда. = The doctor needs to rest after lunch.
 {Племяннику|племянник} нравятся машины. = My nephew likes cars.
 
-# nrav.verb | Нравится or нравятся | The verb agrees with the thing that is liked: one thing or an action {нравится}, several things {нравятся}. | нравится, нравятся, нравлюсь
+# nrav.verb | Нравится or нравятся | The verb agrees with the thing that is liked: one thing or an action {нравится}, several things {нравятся}. The liked person can be {я} or {ты}: {я тебе нравлюсь}, {ты мне нравишься}. | нравится, нравятся, нравлюсь, нравишься
 Мне {нравится} эта песня. = I like this song.
 Мне {нравятся} русские песни. = I like Russian songs.
 Тебе {нравится} танцевать? = Do you like dancing?
@@ -166,6 +166,9 @@
 Бабушке {нравится} моя невеста. = Grandmother likes my fiancée.
 Мне не {нравятся} грубые слова. = I don't like rude words.
 Брату {нравится} петь. = My brother likes to sing.
+Ты мне очень {нравишься}. = I like you very much.
+Я тебе {нравлюсь}? = Do you like me?
+Мне кажется, ты ей {нравишься}. = I think she likes you.
 
 # give | Даю, дам, помогу, пою, смеюсь | {Давать}: {даю}, {даёшь}. {Дать}: {дам}, {дашь}, {даст}, {дадим}, {дадите}, {дадут}. {Помочь}: {помогу}, {поможешь}, {помогут}. {Петь}: {пою}, {поёшь}. {Смеяться}: {смеюсь}, {смеёшься}.
 Я {дам|дать} тебе мой номер телефона. = I will give you my phone number.
@@ -174,7 +177,7 @@
 Мы {дадим|дать} вам ответ завтра. = We will give you an answer tomorrow.
 Вы {дадите|дать} мне ваш адрес? = Will you give me your address?
 Они {дадут|дать} нам машину на выходные. = They will let us have the car for the weekend.
-Я всегда {даю|давать} детям деньги на обед. = I always give the children money for dinner.
+Я всегда {даю|давать} детям деньги на обед. = I always give the children money for lunch.
 Почему ты не {даёшь|давать} мне сказать? = Why don't you let me speak?
 Она {даёт|давать} уроки английского языка. = She gives English lessons.
 Родители {дают|давать} нам хорошие советы. = Our parents give us good advice.
@@ -209,7 +212,7 @@
 Я {подарю|подарить} ему часы. = I will give him a watch.
 Он {женится|жениться} в мае. = He is getting married in May.
 
-# asp22 | Called once, or used to call | Perfective for one finished event: {позвонил}, {подарил}, {помог}, {засмеялся}, {улыбнулся}. Imperfective for a habit or something that went on: {часто звонил}, {всегда дарил}, {долго смеялся}.
+# asp22 | Called once, or used to call | Perfective for one finished event: {позвонил}, {подарил}, {помог}, {засмеялся}, {улыбнулся}. Imperfective for a habit or something that went on: {часто звонил}, {всегда дарил}, {долго смеялся}. {Жениться} is both aspects; {пожениться} is said of a couple.
 Вчера брат наконец {позвонил|звонить / позвонить} мне в десять часов. = Yesterday my brother finally called me at ten o'clock.
 Раньше он {звонил|звонить / позвонить} мне каждый день. = He used to call me every day.
 На свадьбу мы {подарили~дарили|дарить / подарить} им картину. = For the wedding we gave them a painting.
@@ -217,7 +220,7 @@
 Сосед {помог|помогать / помочь} мне открыть дверь, и я вошёл в квартиру. = A neighbor helped me open the door, and I went into the apartment.
 В школе старший брат часто {помогал|помогать / помочь} мне. = At school my older brother often helped me.
 Она {дала|давать / дать} мне свой адрес и ушла. = She gave me her address and left.
-Каждое утро мама {давала|давать / дать} нам деньги на обед. = Every morning Mom gave us money for dinner.
+Каждое утро мама {давала|давать / дать} нам деньги на обед. = Every morning Mom gave us money for lunch.
 На свадьбе невеста {спела|петь / спеть} одну песню. = At the wedding the bride sang one song.
 Весь вечер гости {пели|петь / спеть} и танцевали. = All evening the guests sang and danced.
 Он услышал шутку и {засмеялся|смеяться / засмеяться}. = He heard the joke and burst out laughing.
@@ -233,7 +236,7 @@
 Мой сын {родился|рождаться / родиться} пятого мая. = My son was born on the fifth of May.
 Я обязательно {позвоню|звонить / позвонить} вам завтра. = I will definitely call you tomorrow.
 {Позвони~Звони|звонить / позвонить} мне, когда приедешь. = Call me when you arrive.
-Не {звони|звонить / позвонить} мне на работу. = Don't call me at work.
+Не {звони|звонить / позвонить|позвони', звони'шь, позвони'ть} мне на работу. = Don't call me at work.
 {Помоги|помогать / помочь} мне, пожалуйста: сумка тяжёлая. = Help me, please: the bag is heavy.
 {Дай|давать / дать} мне, пожалуйста, ручку. = Give me a pen, please.
 
@@ -307,18 +310,18 @@
 
 # char | What a person is like | Adjectives of character agree with the person: {весёлый парень}, {весёлая девушка}, {весёлые ребята}.
 Мой дядя — очень {весёлый|весёлый} человек. = My uncle is a very cheerful man.
-Какая {весёлая|весёлый} свадьба! = What a merry wedding!
+Какая {весёлая|весёлый} свадьба! = What a fun wedding!
 Наш старшина {строгий|строгий}, но добрый. = Our first sergeant is strict but kind.
 У неё {строгая|строгий} мать. = She has a strict mother.
 Жених и невеста очень {счастливые~счастливы|счастливый}. = The bride and groom are very happy.
 Это был {счастливый|счастливый} день. = It was a happy day.
-Почему ты сегодня такой {сердитый|сердитый}? = Why are you so cross today?
+Почему ты сегодня такой {сердитый|сердитый}? = Why are you so angry today?
 У нашей соседки {грубый|грубый} голос. = Our neighbor has a rough voice.
 Его сестра — очень {умная|умный} девушка. = His sister is a very clever girl.
 Это {глупый|глупый} вопрос. = That is a silly question.
 Какая {скучная|скучный} вечеринка! = What a boring party!
-Мой племянник — {простой|простой} и добрый парень. = My nephew is a plain, kind fellow.
+Мой племянник — {простой|простой} и добрый парень. = My nephew is a down-to-earth, kind guy.
 У неё {красивый|красивый} голос. = She has a beautiful voice.
 Это мой {двоюродный|двоюродный} брат. = This is my cousin.
-Это моя {двоюродная|двоюродный} сестра. = This is my girl cousin.
+Это моя {двоюродная|двоюродный} сестра. = This is my cousin.
 Её {бывший|бывший} муж живёт в Москве. = Her former husband lives in Moscow.

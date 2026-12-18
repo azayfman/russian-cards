@@ -12,33 +12,39 @@ D: 1
 W: 31 12
 
 R: Наш капитан ещё молодой.
-r: Наш капитан ещё [молодой|молод]
+r: Наш капитан [ещё|всё ещё] [молодой|молод]
+r: Капитан у нас [ещё|всё ещё] [молодой|молод]
 E: Our captain is still young.
+e: Our [captain is|captain's] still young
 D: 1
 W: 26 14
 
 R: Где мои чёрные очки?
 E: Where are my black glasses?
+e: Where are my black [glasses|eyeglasses]
 D: 1
 W: 58
 
 R: Наша квартира очень большая.
+r: [Наша квартира|Квартира у нас] очень большая
 E: Our apartment is very big.
-e: Our [apartment|flat] is very [big|large]
+e: Our [apartment is|apartment's|flat is|flat's] [very|really] [big|large]
 D: 1
 W: 20 34 3
 
 R: Это красивая белая машина.
+r: Это [красивая белая машина|красивый белый автомобиль]
 E: This is a beautiful white car.
-e: [This|That|It] is a [beautiful|pretty] white car
+e: [This|That|It] is a [beautiful|pretty|lovely|handsome] white [car|automobile]
 D: 1
 W: 21 2
 
 R: Моя машина старая, но хорошая.
-r: Моя машина старая но [она|] хорошая
+r: [Моя машина|Машина у меня] старая но [она|] хорошая
+r: Мой автомобиль старый но [он|] хороший
 E: My car is old, but it's good.
-e: My car is old but [it is|] good
-e: My car is old but it is a good one
+e: My [car is|car's] old but [it is|] good
+e: My [car is|car's] old but it is a good [one|car]
 D: 1
 W: 49 30 56
 
@@ -50,7 +56,7 @@ D: 2
 W: 40 0
 
 R: Это русский учебник, а это английский словарь.
-r: Это [русский|российский] учебник а это английский словарь
+r: Это [русский учебник|российский учебник|учебник русского языка] а это английский словарь
 E: This is a Russian textbook, and this is an English dictionary.
 e: [This|That] is a Russian textbook [and|but|while] [this|that] is an English dictionary
 D: 2
@@ -60,6 +66,7 @@ W: 41 1
 
 R: Какая погода в Монтерее?
 r: Какая [погода в Монтерее|в Монтерее погода]
+r: В Монтерее какая погода
 E: What's the weather like in Monterey?
 e: What is the weather like in Monterey
 e: What is the weather in Monterey like
@@ -69,94 +76,102 @@ W: 19 37 4
 
 R: Какая у него квартира?
 r: Какая [у него квартира|квартира у него]
+r: У него какая квартира
 E: What's his apartment like?
 e: What is his [apartment|flat] like
-e: What [kind|sort] of [apartment|flat] does he have
-e: What [kind|sort] of [apartment|flat] has he got
+e: What [kind|sort|type] of [apartment|flat] does he have
+e: What [kind|sort|type] of [apartment|flat] has he got
 D: 1
 W: 19 20
 
 R: Какой красивый двор!
+r: Какой двор красивый
 E: What a beautiful yard!
-e: What a [beautiful|pretty|lovely] [yard|courtyard|backyard]
-e: How [beautiful|pretty|lovely] the [yard|courtyard|backyard] is
+e: What a [beautiful|pretty|lovely] [yard|courtyard|backyard|front yard]
+e: How [beautiful|pretty|lovely] the [yard|courtyard|backyard|front yard] is
 D: 1
 W: 19 21 8
 
 R: Какие это газеты — русские или американские?
 r: Какие это газеты [[русские|российские] или американские|американские или [русские|российские]]
 E: What kind of newspapers are these, Russian or American?
-e: What [kind|sort] of newspapers are [these|those|they] [Russian or American|American or Russian]
+e: What [kind|sort|kinds|sorts] of [newspapers|papers] are [these|those|they] [Russian or American|American or Russian]
 e: What newspapers are [these|those] [Russian or American|American or Russian]
-e: Are [these|those] [Russian or American|American or Russian] newspapers
+e: Are [these|those] [Russian or American|American or Russian] [newspapers|papers]
+e: Are [these|those] [newspapers|papers] [Russian or American|American or Russian]
 D: 2
 W: 19 41 0
 
 R: Какой у вас дом — большой или маленький?
-r: Какой у [вас|тебя] дом [большой или маленький|маленький или большой]
+r: [Какой у вас дом|Какой дом у вас|У вас какой дом|Какой ваш дом] [большой или маленький|маленький или большой]
+r: [Какой у тебя дом|Какой дом у тебя|У тебя какой дом|Какой твой дом] [большой или маленький|маленький или большой]
+r: У [вас|тебя] [большой или маленький|маленький или большой] дом
 E: What's your house like, big or small?
-e: What is your house like [big or small|small or big|large or small|small or large]
-e: What [kind|sort] of house do you have [big or small|small or big|large or small|small or large]
-e: Is your house [big or small|small or big|large or small|small or large]
+e: What is your [house|home] like [big or small|small or big|large or small|small or large]
+e: What [kind|sort] of house [do you have|have you got] [big or small|small or big|large or small|small or large]
+e: Is your [house|home] [big or small|small or big|large or small|small or large]
 D: 2
 W: 19 3 24
 
 R: Какая машина ваша — красная или синяя?
-r: Какая машина [ваша|твоя] [красная или синяя|синяя или красная]
-r: Какая [ваша|твоя] машина [красная или синяя|синяя или красная]
+r: Какая [машина ваша|ваша машина|из машин ваша] [красная или синяя|синяя или красная]
+r: Какая [машина твоя|твоя машина|из машин твоя] [красная или синяя|синяя или красная]
+r: Какой [автомобиль ваш|ваш автомобиль|автомобиль твой|твой автомобиль] [красный или синий|синий или красный]
 E: Which car is yours, the red one or the blue one?
-e: Which car is yours [the red one or the blue one|the blue one or the red one|the red or the blue one|the blue or the red one|red or blue|blue or red]
-e: Which [one is|is] your car [the red one or the blue one|the blue one or the red one|the red or the blue one|the blue or the red one|red or blue|blue or red]
+e: Which [car is|car's] yours [the red one or the [blue|dark blue|navy blue] one|the [blue|dark blue|navy blue] one or the red one|the red or the [blue|dark blue|navy blue] one|the [blue|dark blue|navy blue] or the red one|the red or the [blue|dark blue|navy blue]|the [blue|dark blue|navy blue] or the red|red or [blue|dark blue|navy blue]|[blue|dark blue|navy blue] or red]
+e: Which [one is|is] your car [the red one or the [blue|dark blue|navy blue] one|the [blue|dark blue|navy blue] one or the red one|the red or the [blue|dark blue|navy blue] one|the [blue|dark blue|navy blue] or the red one|the red or the [blue|dark blue|navy blue]|the [blue|dark blue|navy blue] or the red|red or [blue|dark blue|navy blue]|[blue|dark blue|navy blue] or red]
 D: 2
 W: 19 22 45
 
 # ord | First, second, third | Ordinal numbers are adjectives and agree with the noun: первый дом, вторая комната, седьмое здание
 
 R: Моя квартира — четвёртая слева.
+r: Моя квартира [четвёртая|4-я] слева
 E: My apartment is the fourth one on the left.
-e: My [apartment|flat] is [the fourth [one|]|fourth] [on|from] the left
+e: My [apartment is|apartment's|flat is|flat's] [the [fourth|4th] [one|]|fourth|4th] [on|from] the left
 D: 1
 W: 20 57
 
 R: Наш класс — шестой справа.
+r: Наш класс [шестой|6-й] справа
 E: Our classroom is the sixth one on the right.
-e: Our [classroom|class] is [the sixth [one|]|sixth] [on|from] the right
+e: Our [classroom is|classroom's|class is] [the [sixth|6th] [one|]|sixth|6th] [on|from] the right
 D: 1
 W: 59
 
 R: Где девятая школа?
-r: Где [девятая школа|школа номер [девять|9]]
+r: Где [девятая школа|9-я школа|школа номер [девять|9]]
 E: Where is School Number 9?
-e: Where is [the ninth school|School [Number|No|] 9]
+e: Where is [the [ninth|9th] school|School [Number|No|] 9]
 D: 1
 W: 10
 
 R: Это уже десятое письмо.
-r: Это уже [десятое письмо|десятая буква]
+r: Это уже [десятое письмо|10-е письмо|десятая буква|10-я буква]
 E: This is already the tenth letter.
-e: [This|That|It] is already the tenth letter
-e: [This|That|It] is the tenth letter already
+e: [This|That|It] is already the [tenth|10th] letter
+e: [This|That|It] is the [tenth|10th] letter already
 D: 1
 W: 55 11
 
 R: Первый дом слева — наш, а третий — их.
-r: Первый дом слева наш а третий [дом|] их
+r: [Первый|1-й] дом слева наш а [третий|3-й] [дом|] [слева|] их
 E: The first house on the left is ours, and the third one is theirs.
-e: The first house [on|from] the left is ours [and|but|while] the third [one|house|] is theirs
+e: The [first|1st] house [on|from] the left is ours [and|but|while] the [third|3rd] [one|house|] is theirs
 D: 2
 W: 35 52
 
 R: Вторая комната — моя, а пятая — твоя.
-r: Вторая комната моя а пятая [комната|] [твоя|ваша]
+r: [Вторая|2-я] комната моя а [пятая|5-я] [комната|] [твоя|ваша]
 E: The second room is mine, and the fifth one is yours.
-e: The second room is mine [and|but|while] the fifth [one|room|] is yours
+e: The [second|2nd] room is mine [and|but|while] the [fifth|5th] [one|room|] is yours
 D: 2
 W: 7 39
 
 R: Седьмое здание справа — наш штаб, а восьмое — клуб.
-r: Седьмое здание справа наш штаб а восьмое [здание|] клуб
+r: [Седьмое|7-е] здание справа наш штаб а [восьмое|8-е] [здание|] клуб
 E: The seventh building on the right is our headquarters, and the eighth one is the club.
-e: The seventh building [on|from] the right is our [headquarters|HQ] [and|while] the eighth [one|building|] is [the|a] club
+e: The [seventh|7th] building [on|from] the right is our [headquarters|HQ] [and|but|while] the [eighth|8th] [one|building|] is [the|a] club
 D: 2
 W: 43 6
 
@@ -164,110 +179,120 @@ W: 43 6
 
 R: Собака во дворе.
 E: The dog is in the yard.
-e: The dog is in the [yard|courtyard|backyard|front yard]
+e: The [dog is|dog's] in the [yard|courtyard|backyard|front yard]
 D: 1
 W: 4 8
 
 R: Твои очки на диване.
 r: [Твои|Ваши] очки на диване
 E: Your glasses are on the couch.
-e: Your glasses are on the [couch|sofa]
+e: Your [glasses|eyeglasses] are on the [couch|sofa]
 D: 1
 W: 27 12
 
 R: Анна и Нина сейчас в магазине.
 r: [Анна и Нина сейчас|Сейчас Анна и Нина] в магазине
 E: Anna and Nina are at the store now.
-e: Anna and Nina are [at|in] the [store|shop] [right now|now]
+e: Anna and Nina are [at|in] the [store|shop] [right now|now|at the moment]
 e: Anna and Nina are now [at|in] the [store|shop]
-e: [Right now|Now] Anna and Nina are [at|in] the [store|shop]
+e: [Right now|Now|At the moment] Anna and Nina are [at|in] the [store|shop]
 D: 1
-W: 44 23
+W: 44 23 4
 
 R: Деньги на столе, а ключи в машине.
+r: Деньги на столе а ключи в автомобиле
 E: The money is on the table, and the keys are in the car.
-e: The money is on the table [and|but|while] the keys are in the car
+e: The [money is|money's] on the table [and|but|while] the keys are in the car
 D: 2
 W: 27 4
 
 R: Капитан ещё в казарме или уже в клубе?
+r: Капитан [ещё|всё ещё] в казарме или [он|] уже в клубе
 E: Is the captain still in the barracks or already at the club?
-e: Is the captain still [in|at] the barracks or [already at the club|already in the club|at the club already]
+e: Is the captain still [in|at] the barracks or [is he|] [already at the club|already in the club|at the club already|in the club already]
 D: 2
 W: 14 55 4
 
 R: Сегодня Олег не на уроке, а в больнице.
-r: {сегодня ; Олег} не на уроке а в больнице
-r: {сегодня ; Олег} в больнице а не на уроке
+r: {сегодня ; Олег} не [на уроке|в классе] [а|он] в [больнице|госпитале]
+r: {сегодня ; Олег} в [больнице|госпитале] а не [на уроке|в классе]
 E: Today Oleg isn't in class, he's in the hospital.
-e: {today ; Oleg is not [in class|at class]} [he is|but|but he is] [in|at] the hospital
-e: {today ; Oleg is [in|at] the hospital} [not|and not] [in class|at class]
+e: {today ; Oleg is not [in class|at class|at the lesson]} [he is|but|but he is] [in|at] the hospital
+e: {today ; Oleg is [in|at] the hospital} [not|and not] [in class|at class|at the lesson]
 D: 2
 W: 42 27 4
 
 R: Наш дом в Москве, но сейчас мы в Монтерее.
-r: Наш дом в Москве но [сейчас мы|мы сейчас] в Монтерее
+r: Наш дом в Москве [но|а] [сейчас мы|мы сейчас] в Монтерее
 E: Our home is in Moscow, but right now we're in Monterey.
-e: Our [house|home] is in Moscow but [right now|now] we are in Monterey
-e: Our [house|home] is in Moscow but we are [now in Monterey|in Monterey now|in Monterey right now]
+e: Our [house is|home is|house's|home's] in Moscow but [right now|now|at the moment] we are in Monterey
+e: Our [house is|home is|house's|home's] in Moscow but we are [now in Monterey|in Monterey now|in Monterey right now|in Monterey at the moment]
 D: 2
 W: 4 30 44
 
 # weather | The weather | No verb is needed in the present: сегодня дождь, на улице снег; adjectives agree with погода
 
 R: Сегодня туман.
+r: Сегодня [туман|туманно]
 E: It's foggy today.
 e: {[It is foggy|There is fog] ; today}
+e: It is a foggy day today
 D: 1
 W: 42 53
 
 R: В Москве сейчас снег.
-r: [В Москве сейчас|Сейчас в Москве] снег
+r: [В Москве сейчас|Сейчас в Москве] [идёт|] снег
 E: It's snowing in Moscow now.
 e: It is snowing in Moscow [right now|now]
+e: It is snowing [right now|now] in Moscow
 e: [Right now|Now] it is snowing in Moscow
 e: In Moscow it is snowing [right now|now]
 e: There is snow in Moscow [right now|now]
+e: In Moscow there is snow [right now|now]
 D: 1
 W: 4 44 46
 
 R: Сейчас на улице дождь.
-r: [Сейчас на улице|На улице сейчас] дождь
+r: [Сейчас на улице|На улице сейчас] [идёт|] дождь
 E: It's raining outside right now.
 e: It is raining [outside|out] [right now|now]
+e: It is raining [right now|now] outside
 e: [Right now|Now] it is raining [outside|out]
+e: Outside it is raining [right now|now]
 D: 1
 W: 44 28 13
 
 R: Погода сегодня ясная и солнечная.
-r: [Погода сегодня|Сегодня погода] ясная и солнечная
-r: Сегодня ясная [и|] солнечная погода
+r: [Погода сегодня|Сегодня погода] [ясная и солнечная|солнечная и ясная]
+r: Сегодня [ясная [и|] солнечная|солнечная [и|] ясная] погода
+r: Сегодня [ясно и солнечно|солнечно и ясно]
 E: The weather is clear and sunny today.
-e: {the weather is clear and sunny ; today}
-e: The weather today is clear and sunny
-e: {it is clear and sunny ; today}
+e: {the [weather is|weather's] [clear and sunny|sunny and clear] ; today}
+e: [The weather today|Today's weather] is [clear and sunny|sunny and clear]
+e: {it is [clear and sunny|sunny and clear] ; today}
+e: It is a clear and sunny day today
 D: 1
 W: 37 60 47 42
 
 R: Сегодня очень хорошая погода, но на улице ветер.
-r: [Сегодня очень хорошая погода|Погода сегодня очень хорошая|Сегодня погода очень хорошая] но на улице ветер
+r: [Сегодня очень хорошая погода|Погода сегодня очень хорошая|Сегодня погода очень хорошая] [но|а] на улице [ветер|ветрено]
 E: The weather is very good today, but it's windy outside.
-e: [The weather is very [good|nice] today|Today the weather is very [good|nice]|The weather today is very [good|nice]|It is very [good|nice] weather today] but [it is windy [outside|out]|outside it is windy|there is [a|] wind outside]
+e: [The [weather is|weather's] [very|really] [good|nice] today|Today the [weather is|weather's] [very|really] [good|nice]|[The weather today|Today's weather] is [very|really] [good|nice]|It is [very|really] [good|nice] weather today] but [it is windy [outside|out]|outside it is windy|there is [a|] wind outside]
 D: 2
 W: 34 56 37 28 5 42
 
 R: В Монтерее обычно туман, но сегодня солнечная погода.
-r: [В Монтерее обычно|Обычно в Монтерее] туман но [сегодня солнечная погода|сегодня погода солнечная|погода сегодня солнечная]
+r: [В Монтерее обычно|Обычно в Монтерее] [туман|туманно] [но|а] [сегодня солнечная погода|сегодня погода солнечная|погода сегодня солнечная|сегодня солнечно]
 E: It's usually foggy in Monterey, but today the weather is sunny.
-e: [It is usually foggy in Monterey|In Monterey it is usually foggy|Usually it is foggy in Monterey|Monterey is usually foggy|There is usually fog in Monterey|In Monterey there is usually fog] but [today the weather is sunny|the weather is sunny today|today it is sunny|it is sunny today]
+e: [It is usually foggy in Monterey|In Monterey it is usually foggy|Usually it is foggy in Monterey|Monterey is usually foggy|There is usually fog in Monterey|In Monterey there is usually fog|Usually there is fog in Monterey] but [today the [weather is|weather's] sunny|the [weather is|weather's] sunny today|today's weather is sunny|today it is sunny|it is sunny today]
 D: 2
 W: 4 33 53 30 47 42
 
 # v.talk | How are you? | Asking how people are, answering and saying goodbye
 
 R: Как вы поживаете, капитан?
-r: Как [вы поживаете|поживаете|ваши дела|дела] капитан
-r: Капитан как [вы поживаете|поживаете|ваши дела|дела]
+r: Как [вы поживаете|поживаете|ваши дела|у вас дела|дела|вы] капитан
+r: Капитан как [вы поживаете|поживаете|ваши дела|у вас дела|дела|вы]
 E: How are you, Captain?
 e: How are you [doing|] Captain
 e: Captain how are you [doing|]
@@ -275,47 +300,51 @@ D: 1
 W: 17
 
 R: Привет, Борис, как твои дела?
-r: [Привет|Здравствуй] Борис как [твои|] дела
-r: [Привет|Здравствуй] как [твои|] дела Борис
-r: Здравствуйте Борис как [ваши|] дела
+r: [Привет|Здравствуй] Борис как [твои|у тебя|] дела
+r: [Привет|Здравствуй] как [твои|у тебя|] дела Борис
+r: Борис привет как [твои|у тебя|] дела
+r: Здравствуйте Борис как [ваши|у вас|] дела
 E: Hi, Boris, how are things?
-e: [Hi|Hello] Boris how [are things|are you|are you doing|is it going|are things with you]
-e: [Hi|Hello] how [are things|are you|are you doing|is it going] Boris
+e: [Hi|Hello|Hey] Boris how [are things|are you|are you doing|is it going|are things with you]
+e: [Hi|Hello|Hey] how [are things|are you|are you doing|is it going] Boris
 D: 1
 W: 16
 
 R: Неплохо, как обычно.
 r: Как обычно неплохо
 E: Not bad, as usual.
-e: As usual not bad
+e: Not too bad as usual
+e: As usual not [bad|too bad]
 D: 1
 W: 29 18
 
 R: Спасибо, хорошо, а как ваш отец?
 r: {спасибо ; хорошо} а как [ваш|твой] [отец|папа]
 E: Fine, thanks, and how's your father?
-e: [Fine thanks|Fine thank you|Good thanks|Good thank you|I am fine thanks|I am fine thank you] [and|] how is your [father|dad]
+e: [Fine thanks|Fine thank you|Good thanks|Good thank you|I am fine thanks|I am fine thank you|Thanks fine|Thank you fine|Thanks good|Thank you good|Thanks I am fine|Thank you I am fine] [and|] [how is your [father|dad] [doing|]|how about your [father|dad]|what about your [father|dad]]
 D: 1
 W: 48 15
 
 R: Нормально, а как твои родители?
 r: Нормально а как [твои|ваши] родители
 E: OK, and how are your parents?
-e: [OK|Okay|All right|Alright] [and|] how are your parents
+e: [OK|Okay|All right|Alright|Fine] [and|] [how are your parents [doing|]|how about your parents|what about your parents]
 D: 1
 W: 32
 
 R: Погода сегодня так себе.
 r: [Погода сегодня|Сегодня погода] так себе
+r: Сегодня так себе погода
 E: The weather is so-so today.
-e: {the weather is so-so ; today}
-e: The weather today is so-so
+e: {the [weather is|weather's] so-so ; today}
+e: [The weather today|Today's weather] is so-so
 D: 1
 W: 37 51 42
 
 R: Счастливо, Анна, увидимся!
-r: [Счастливо Анна|Анна счастливо] увидимся
-r: Счастливо увидимся Анна
+r: [Счастливо|Всего хорошего|Всего доброго] Анна [увидимся|до встречи]
+r: Анна [счастливо|всего хорошего|всего доброго] [увидимся|до встречи]
+r: [Счастливо|Всего хорошего|Всего доброго] [увидимся|до встречи] Анна
 E: All the best, Anna, see you!
 e: [All the best|Take care|Good luck] Anna see you [later|soon|]
 e: Anna [all the best|take care|good luck] see you [later|soon|]
@@ -332,47 +361,51 @@ D: 1
 W: 25 9
 
 R: Моя новая полка очень маленькая.
+r: [Моя новая полка|Новая полка у меня] очень маленькая
 E: My new shelf is very small.
-e: My new shelf is very [small|little]
+e: My new [shelf is|shelf's] [very|really] [small|little]
 D: 1
 W: 31 38 34 24
 
 R: Это плохой магазин, но он рядом.
-r: Это плохой магазин но [он|] рядом
+r: Это плохой магазин но [он|] [рядом|близко]
 E: This is a bad store, but it's nearby.
 e: [This|That|It] is a bad [store|shop] but it is [nearby|close by|close|near here|close to here|next door]
 D: 1
 W: 36 23 30
 
 R: Это не моя полка, моя — белая.
-r: Это не моя полка [а|] моя белая
+r: Это не моя полка [а|] моя [полка|] белая
 E: That's not my shelf, mine is the white one.
-e: [This|That|It] is not my shelf [mine is|but mine is] [the white one|white]
-e: [This|That] shelf is not mine [mine is|but mine is] [the white one|white]
+e: [This|That|It] is not my shelf [but|] [mine is|mine's|my shelf is] [the white one|white]
+e: [This|That] shelf is not mine [but|] [mine is|mine's|my shelf is] [the white one|white]
 D: 1
 W: 38 2
 
 R: Во дворе маленький мальчик и его собака.
 r: Маленький мальчик и его собака во дворе
 E: There's a little boy and his dog in the yard.
-e: There [is|are] a [little|small] boy and his dog in the [yard|courtyard|backyard]
-e: In the [yard|courtyard|backyard] there [is|are] a [little|small] boy and his dog
-e: A [little|small] boy and his dog are in the [yard|courtyard|backyard]
+e: There [is|are] a [little|small] boy and his dog in the [yard|courtyard|backyard|front yard]
+e: In the [yard|courtyard|backyard|front yard] there [is|are] a [little|small] boy and his dog
+e: A [little|small] boy and his dog are in the [yard|courtyard|backyard|front yard]
 D: 2
 W: 4 8 24 25
 
 R: Справа большой синий диван и полка.
+r: Большой синий диван и полка справа
 E: On the right there's a big blue couch and a shelf.
-e: [On|To] the right there [is|are] a [big|large] blue [couch|sofa] and a shelf
-e: There [is|are] a [big|large] blue [couch|sofa] and a shelf [on|to] the right
-e: [On|To] the right [is|are] a [big|large] blue [couch|sofa] and a shelf
+e: [On|To] the right there [is|are] a [big|large] [blue|dark blue|navy blue] [couch|sofa] and a shelf
+e: There [is|are] a [big|large] [blue|dark blue|navy blue] [couch|sofa] and a shelf [on|to] the right
+e: [On|To] the right [is|are] a [big|large] [blue|dark blue|navy blue] [couch|sofa] and a shelf
+e: A [big|large] [blue|dark blue|navy blue] [couch|sofa] and a shelf are [on|to] the right
 D: 2
 W: 3 45 12 38
 
 R: У него очень красивая квартира в Москве.
 r: {у него [есть|] очень красивая квартира ; в Москве}
+r: У него в Москве [есть|] очень красивая квартира
 E: He has a very beautiful apartment in Moscow.
-e: {he [has|has got] a very [beautiful|pretty] [apartment|flat] ; in Moscow}
+e: {[he has|he has got|he's got] a [very|really] [beautiful|pretty|lovely] [apartment|flat] ; in Moscow}
 D: 2
 W: 34 21 20 4
 
@@ -381,10 +414,13 @@ W: 34 21 20 4
 R: Кто ещё в классе?
 E: Who else is in the classroom?
 e: Who else is in [the classroom|the class|class]
+e: Who is still in [the classroom|the class|class]
 D: 1
 W: 14 4
 
 R: Чья это красная машина?
+r: Чья [это|эта] красная машина
+r: Чей [это|этот] красный автомобиль
 E: Whose red car is this?
 e: Whose red car is [this|that|it]
 e: Whose is [this|that] red car
@@ -393,14 +429,17 @@ W: 22
 
 R: У вас есть английский словарь?
 r: У [вас|тебя] есть английский словарь
+r: Есть у [вас|тебя] английский словарь
 E: Do you have an English dictionary?
 e: [Do you have|Have you got] an English dictionary
 D: 1
 W: 1
 
 R: Это её новая квартира или его?
+r: Это её новая квартира или его [квартира|]
+r: Эта новая квартира её или его
 E: Is this her new apartment or his?
-e: Is [this|that] her new [apartment|flat] or his
+e: Is [this|that|it] her new [apartment|flat] or [his|his apartment|his flat|is it his]
 e: Is [this|that] new [apartment|flat] hers or his
 D: 1
 W: 31 20
@@ -408,24 +447,25 @@ W: 31 20
 R: Наши учителя молодые и очень хорошие.
 r: Наши [учителя|преподаватели|учительницы|преподавательницы] молодые и очень хорошие
 E: Our teachers are young and very good.
-e: Our [teachers|instructors] are young and very good
+e: Our [teachers|instructors] are young and [very|really] good
 D: 1
 W: 26 34 56
 
 R: Мой отец сейчас не дома, а в гараже.
-r: [Мой [отец|папа] сейчас|Сейчас мой [отец|папа]] не дома а в гараже
-r: [Мой [отец|папа] сейчас|Сейчас мой [отец|папа]] в гараже а не дома
+r: [[Мой|] [отец|папа] сейчас|Сейчас [мой|] [отец|папа]] не дома [а|он] в гараже
+r: [[Мой|] [отец|папа] сейчас|Сейчас [мой|] [отец|папа]] в гараже а не дома
 E: My father isn't at home now, he's in the garage.
-e: My [father|dad] is not [at home|home] [right now|now] [he is|but|but he is] in the garage
-e: [Right now|Now] my [father|dad] is not [at home|home] [he is|but|but he is] in the garage
-e: My [father|dad] is in the garage [right now|now] [not|and not] [at home|home]
+e: My [father is|dad is|father's|dad's] not [at home|home] [right now|now|at the moment] [he is|but|but he is] in the garage
+e: [Right now|Now|At the moment] my [father is|dad is|father's|dad's] not [at home|home] [he is|but|but he is] in the garage
+e: My [father is|dad is|father's|dad's] in the garage [right now|now|at the moment] [not|and not] [at home|home]
 D: 2
 W: 44 4
 
 R: Наши дочери тоже уже большие, но они ещё дома.
-r: Наши дочери тоже уже большие но [они|] ещё дома
+r: Наши дочери тоже уже большие но [они|] [ещё|всё ещё] дома
 E: Our daughters are already grown up too, but they're still at home.
-e: Our daughters are already [big|grown up] too but they are still [at home|home]
-e: Our daughters are also already [big|grown up] but they are still [at home|home]
+e: Our daughters are already [big|grown up|grown] too but they are still [at home|home]
+e: Our daughters are also already [big|grown up|grown] but they are still [at home|home]
+e: Our daughters are also [big|grown up|grown] already but they are still [at home|home]
 D: 3
-W: 55 14 30
+W: 55 14 30 3

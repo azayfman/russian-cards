@@ -63,8 +63,9 @@ export function track(c, skill, ok, {topic, test, other, you, expected, context}
     const entry = { at, id, skill, topic, you:String(you || '').slice(0,160), expected:String(expected || '').slice(0,160), context:String(context || '').slice(0,180) };
     previous.misses = db.misses;
     db.misses = [entry,...db.misses].slice(0,100);
-    // The words missed under each topic, newest first, so a weak-spot round finds them after the shared log has moved on.
-    if (id && topic) { const t = db.tids ??= {}; previous.tids = [topic,t[topic]]; t[topic] = [id,...(t[topic] || []).filter(x=>x!==id)].slice(0,30); }
+    // The words missed under each trainer topic, newest first, so a weak-spot round finds them after the shared log has moved on.
+    // Grammar points and Texts questions reopen their own drills and need no list, which keeps this small.
+    if (id && topic && !/^(grammar|text|ear)\|/.test(topic)) { const t = db.tids ??= {}; previous.tids = [topic,t[topic]]; t[topic] = [id,...(t[topic] || []).filter(x=>x!==id)].slice(0,15); }
     if (pair) {
       previous.pair=pair; previous.pairValue=db.pairs[pair];
       db.pairs[pair] = [(db.pairs[pair]?.[0] || 0)+1,at,0,at+600000];
@@ -117,6 +118,6 @@ export function mergeEvidence(j) {
   for (const [id,rows] of Object.entries(j.cards || {})) if (Object.hasOwn(CARDS,id)) mergeRows(db.cards[id]??={},rows);
   mergeRows(db.topics,j.topics);
   for (const [k,r] of Object.entries(j.pairs || {})) if (k.startsWith('[') && Array.isArray(r) && r.every(Number.isFinite) && r[0]>(db.pairs[k]?.[0]||0)) db.pairs[k]=r;
-  for (const [k,ids] of Object.entries(j.tids || {})) if (!(k in Object.prototype) && Array.isArray(ids)) { const t = db.tids ??= {}; t[k] = [...new Set([...(t[k] || []),...ids.filter(id=>typeof id==='string' && Object.hasOwn(CARDS,id))])].slice(0,30); }
+  for (const [k,ids] of Object.entries(j.tids || {})) if (!(k in Object.prototype) && Array.isArray(ids)) { const t = db.tids ??= {}; t[k] = [...new Set([...(t[k] || []),...ids.filter(id=>typeof id==='string' && Object.hasOwn(CARDS,id))])].slice(0,15); }
   if (Array.isArray(j.misses)) db.misses=[...new Map([...db.misses,...j.misses].filter(m=>Number.isFinite(m?.at)).map(m=>[m.at+'|'+m.id+'|'+m.topic+'|'+m.context,m])).values()].sort((a,b)=>b.at-a.at).slice(0,100);
 }

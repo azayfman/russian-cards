@@ -2,7 +2,7 @@
 // one of the accepted wordings (js/trmatch.js). The sentences are built into data/tr by tools/build_tr.py: an index that
 // holds every sentence's id by lesson, section and difficulty, and one file per lesson. Progress has its own storage key.
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, dkey, fmtSec, fmtN, pct, CUT } from './util.js';
-import { S, META, save, setS, logDay } from './store.js';
+import { S, META, save, setS, logDay, idbGet, idbSet } from './store.js';
 import { D, CARDS, REV, THEM0, lessonName, lessonLabel } from './data.js';
 import { sfx, hap, speak, stopSpeak, actx } from './audio.js';
 import { addXP, celebQ, streak, grantFreeze } from './game.js';
@@ -16,7 +16,7 @@ export const trHooks = { refresh() { }, tab() { return ''; } };      // set by m
 // A direction is named by what is shown: r, the Russian is shown and English is typed; e, the English is shown and Russian is typed.
 const DIRS = ['r', 'e'], DSHORT = { r: 'RU → EN', e: 'EN → RU' };
 const dirsOf = v => v === 'ru' ? ['r'] : v === 'en' ? ['e'] : DIRS;
-const dirText = () => S.trDir === 'ru' ? 'Russian → English' : S.trDir === 'en' ? 'English → Russian' : 'both directions';
+const dirText = () => S.trDir === 'ru' ? 'Russian → English' : S.trDir === 'en' ? 'English → Russian' : 'Both directions';
 const lname = n => n >= THEM0 ? 'Thematic unit ' + (n - 100) : 'Lesson ' + n;
 const TIN = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
 // Settings arrive from storage and from imported backups, so every one is checked before it is used. The first of each is the default.
@@ -51,10 +51,24 @@ function sane(j) {
 }
 let TP = fresh();
 try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.v === 1) TP = sane(j); } catch (e) { }
-let saveT = 0, SETS = {}, OKS = null;
-function flush() { clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(TP)); } catch (e) { window.dispatchEvent(new CustomEvent('rc-storage-full')); } }
+// SAVED is what storage holds: an unchanged store is never written, so an idle second tab, or a store this version cannot read,
+// is not overwritten when the page is hidden.
+let saveT = 0, mirT = 0, SETS = {}, OKS = null, SAVED = JSON.stringify(TP);
+// A second copy in IndexedDB, as the cards and Texts keep one: if the browser clears localStorage alone, the progress comes back.
+// It follows a change by a few seconds, and is written at once when the page is left.
+function mirror(now) { clearTimeout(mirT); mirT = 0; if (now) idbSet('tr', SAVED); else mirT = setTimeout(() => { mirT = 0; idbSet('tr', SAVED); }, 4000); }
+function flush(now) {
+  clearTimeout(saveT); const j = JSON.stringify(TP);
+  if (j !== SAVED) { try { localStorage.setItem(KEY, j); SAVED = j; mirror(now === true); } catch (e) { window.dispatchEvent(new CustomEvent('rc-storage-full')); } }
+  else if (now === true && mirT) mirror(true);
+}
 const persist = () => { clearTimeout(saveT); saveT = setTimeout(flush, 400); };
-window.addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+window.addEventListener('pagehide', () => flush(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(true); });
+let lsGone = false; try { lsGone = localStorage.getItem(KEY) == null; } catch (e) { }
+if (lsGone) idbGet('tr').then(v => {      // localStorage was cleared: bring back the copy
+  let j = null; try { j = JSON.parse(v || 'null'); } catch (e) { } if (!obj(j) || j.v !== 1) return;
+  trImport(j, !Object.keys(TP.seen).length && !TP.ok.length); if (!trBusy() && ['home', 'lab'].includes(trHooks.tab())) trHooks.refresh();
+}).catch(() => { });
 const seenOf = f => SETS[f] ??= new Set(ids(TP.seen[f]));
 // A sentence answered again moves to the end of its list, so a second lap starts with the ones seen longest ago.
 function markSeen(f, id) { const a = ids(TP.seen[f]).filter(x => x !== id); a.push(id); TP.seen[f] = a.join(''); seenOf(f).add(id); }
@@ -178,9 +192,10 @@ function nextDue() { let m = Infinity; for (const k in TP.due) m = Math.min(m, T
 // in a round, never both.
 let NOTE = '';
 function locate(n, id) { const L = IX.lessons[n]; if (L) for (let s = 0; s < L.secs.length; s++) for (let d = 0; d < 3; d++) if (L.secs[s][3][d].includes(id)) return { n, s, d: d + 1, id }; return null; }
-function dueItems(max, dirs) {
+// only: the lessons a round may take them from (lessons picked by hand keep the others' due sentences out).
+function dueItems(max, dirs, only) {
   const out = [], one = new Set();      // a sentence due both ways comes back one way in a round: the other way would only repeat what was just shown
-  for (const k of shuffle(dueKeys())) { if (out.length >= max) break; const dir = k[k.indexOf(':') - 1], sk = parseInt(k) + ':' + k.slice(-4); if (!dirs.includes(dir) || one.has(sk)) continue; const x = locate(parseInt(k), k.slice(-4)); if (x) { one.add(sk); out.push({ ...x, dir, due: true }); } }
+  for (const k of shuffle(dueKeys())) { if (out.length >= max) break; const dir = k[k.indexOf(':') - 1], sk = parseInt(k) + ':' + k.slice(-4); if (!dirs.includes(dir) || one.has(sk) || (only && !only.includes(parseInt(k)))) continue; const x = locate(parseInt(k), k.slice(-4)); if (x) { one.add(sk); out.push({ ...x, dir, due: true }); } }
   return out;
 }
 function draw(pl, N, dirs, taken = new Set()) {
@@ -194,21 +209,22 @@ function draw(pl, N, dirs, taken = new Set()) {
     cnt[dir]++; left--; taken.add(sk(x)); out.push({ ...x, dir });
   }
   if (out.length < N && !left) {      // every new one is in: the round is made up with old ones, which stand after them
-    const pos = {}, old = [];
+    // A missed sentence goes first only once its day has come: until then it waits, or every round of the lap would be the same misses.
+    const pos = {}, old = [], day = dn(), back = k => !!TP.due[k] && TP.due[k][0] <= day;
     for (const x of pl) {
       if (taken.has(sk(x))) continue; let b = null;
-      for (const d of dirs) { const f = x.n + d; if (!seenOf(f).has(x.id)) continue; const o = (TP.due[f + ':' + x.id] ? -1e6 : 0) + (pos[f] ??= Object.fromEntries(ids(TP.seen[f]).map((id, i) => [id, i])))[x.id]; if (!b || o < b.o) b = { ...x, dir: d, o }; }
+      for (const d of dirs) { const f = x.n + d; if (!seenOf(f).has(x.id)) continue; const o = (back(f + ':' + x.id) ? -1e6 : 0) + (pos[f] ??= Object.fromEntries(ids(TP.seen[f]).map((id, i) => [id, i])))[x.id]; if (!b || o < b.o) b = { ...x, dir: d, o }; }
       if (b) old.push(b);
     }
-    if (old.length && !neu) NOTE = 'You have seen every one of these. Starting again with the ones you missed and the oldest.';
+    if (old.length && !neu) NOTE = 'You have seen every one of these. Starting again with the ones seen longest ago.';
     return [...shuffle(out), ...shuffle(old.sort((a, b) => a.o - b.o).slice(0, N - out.length).map(x => Object.assign(x, { lap: true })))];
   }
   return shuffle(out);
 }
 function plan(o = {}) {
   if (o.due) return shuffle(dueItems(DUEMAX, DIRS));
-  const dirs = dirsOf(S.trDir), N = o.count || S.trN, pl = pool(); if (!pl.length) return [];
-  const back = dueItems(Math.max(2, Math.round(N / 4)), dirs), taken = new Set(back.map(x => x.n + ':' + x.id)), got = draw(pl, Math.max(0, N - back.length), dirs, taken);
+  const dirs = dirsOf(S.trDir), N = o.count || S.trN, ls = scopeLessons(), pl = pool(ls); if (!pl.length) return [];
+  const back = dueItems(Math.max(2, Math.round(N / 4)), dirs, S.trScope === 'pick' ? ls : null), taken = new Set(back.map(x => x.n + ':' + x.id)), got = draw(pl, Math.max(0, N - back.length), dirs, taken);
   return [...shuffle([...back, ...got.filter(x => !x.lap)]), ...got.filter(x => x.lap)];
 }
 // The chosen sentences with their text: only the lessons that a round draws from are loaded.
@@ -344,7 +360,8 @@ function override() {
   if (q.wasWrong) { if (q.prevDue) TP.due[key] = q.prevDue; }      // it was missed earlier in this round: that miss stands
   else { s.missed.delete(key); s.wrongIds.delete(key); if (q.prevDue) TP.due[key] = q.prevDue; else delete TP.due[key]; schedRight(key); }
   addOk(x, q.val); if (S.labCount !== false) { logDay().c++; save(); } persist();
-  const r = $('#trres'), ru = x.dir === 'e'; if (r) { r.className = 'res ok'; r.innerHTML = `<b>Counted as correct</b><span class="ans${ru ? ' ru' : ''}">${ru ? ruH(q.val) : esc(q.val)}</span><small>This answer will be accepted for this sentence from now on.</small><small>Model answer: ${ru ? ruH(x.it[2]) : esc(x.it[3])}</small>`; }      // the answer that now counts stays in view const o = $('[data-act=trOver]', foot); o && o.remove(); sfx('good'); hap('ok');
+  const r = $('#trres'), ru = x.dir === 'e'; if (r) { r.className = 'res ok'; r.innerHTML = `<b>Counted as correct</b><span class="ans${ru ? ' ru' : ''}">${ru ? ruH(q.val) : esc(q.val)}</span><small>This answer will be accepted for this sentence from now on.</small><small>Model answer: ${ru ? ruH(x.it[2]) : esc(x.it[3])}</small>`; }      // the answer that now counts stays in view
+  const o = $('[data-act=trOver]', foot); o && o.remove(); try { $('[data-act=trCont]', foot).focus({ preventScroll: true }); } catch (e) { } sfx('good'); hap('ok');      // the tapped button is gone: Continue takes the focus
 }
 const missRow = x => `<div class="phr open trmiss"><div class="ru">${ruH(x.it[2])}</div><button class="spk" data-act="trSay" data-say="${esc(x.it[2])}" aria-label="Listen">${ic('speaker')}</button><div class="en">${esc(x.it[3])}<small>${DSHORT[x.dir]}${x.you ? ' · you wrote: ' + esc(x.you) : ''}</small></div></div>`;
 function finish() {
@@ -453,7 +470,8 @@ Object.assign(TR_ACT, {
   trOks() { okSheet(); },
   trOkCopy() { const t = $('#trokta'), text = okText(), show = () => { if (t) { t.hidden = false; t.select(); } toast('Select all and copy', '', 'info'); }; try { navigator.clipboard.writeText(text).then(() => toast('Copied', TP.ok.length + ' answer' + (TP.ok.length > 1 ? 's' : ''), 'check'), show); } catch (e) { show(); } },
   trOkDel(el) { const i = +el.dataset.i; if (!TP.ok[i]) return; TP.ok.splice(i, 1); OKS = null; flush(); sfx('del'); hap(); okSheet(true); },
-  trWipe(el) { if (!el.dataset.armed) { el.dataset.armed = 1; el.querySelector('small').textContent = 'Tap again to erase it'; sfx('err'); hap('bad'); setTimeout(() => { delete el.dataset.armed; }, 3500); return; } trReset(); closeSheets(); toast('Translation progress reset', '', 'check'); trHooks.refresh(); },
+  // Two taps erase, and a quick double tap counts as one: the second must come after the warning could be read.
+  trWipe(el) { const sm = el.querySelector('small'), at = +el.dataset.armed || 0; if (!at) { const was = sm.textContent; el.dataset.armed = Date.now(); sm.textContent = 'Tap again to erase it'; sfx('err'); hap('bad'); setTimeout(() => { delete el.dataset.armed; sm.textContent = was; }, 3500); return; } if (Date.now() - at < 600) return; trReset(); closeSheets(); toast('Translation progress reset', '', 'check'); trHooks.refresh(); },
   // in a round
   trCheck() { const i = $('#trin'); i && mark(i.value, false); },
   trSkip() { if (TS && TS.cur && Date.now() - TS.cur.at < 400) return; mark('', true); },      // a second tap meant for Continue must not give up the next sentence
@@ -478,4 +496,4 @@ document.addEventListener('keydown', e => {
   if (e.target.id === 'trin') { e.preventDefault(); return TR_ACT.trCheck(); }      // Enter checks; it never starts a new line
 });
 // For tools/test/translate.test.mjs.
-export const trTest = { store: () => TP, state: () => TS, index: loadIndex, file, fixSet, pool, draw, plan, resolve, dueKeys, markSeen, schedRight, sideOf, judge, addOk, sane, dn, wordCards, scopeLessons, scopeText, secPicks, start, mark, override, diffH, IVL };
+export const trTest = { store: () => TP, state: () => TS, index: loadIndex, flush, saneIndex, file, fixSet, pool, draw, plan, resolve, dueKeys, markSeen, schedRight, sideOf, judge, addOk, sane, dn, wordCards, scopeLessons, scopeText, secPicks, start, mark, override, diffH, IVL };

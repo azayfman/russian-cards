@@ -1,4 +1,4 @@
-# gov107 | Наблюдать за кем, проникнуть во что, годен к чему | {Наблюдать за}, {следить за} + instrumental. {Проникнуть в}, {внедриться в}, {призыв в} + accusative. {Уклонение от}, {отсрочка от}, {защита от} + genitive. {Годен к}, {доступ к} + dative. {Преимущество перед}, {долг перед} + instrumental. {Обвинить в} + prepositional.
+# gov107 | Наблюдать за кем, проникнуть во что, годен к чему | {Наблюдать за}, {следить за} + instrumental. {Проникнуть в}, {внедриться в}, {призыв в} + accusative. {Уклонение от}, {отсрочка от}, {защита от} + genitive. {Годен к}, {доступ к} + dative. {Преимущество перед}, {долг перед} + instrumental. {Обвинить в} + prepositional. {Отвечать за} + accusative, and {за} + accusative for what is rewarded ({за подвиг}). {По} + dative ({по уставу}). A noun after a noun is genitive ({перехват сообщений}).
 Разведка наблюдает за {посольством|посольство}. = Intelligence is keeping watch on the embassy.
 Шпион два года наблюдал за {учёным|учёный|учёный, учёного, учёному}. = The spy kept watch on the scientist for two years.
 Хакеры проникли в {сеть|сеть|сетью, сетям, сетях} министерства. = Hackers penetrated the ministry's network.
@@ -53,7 +53,7 @@
 Он тридцать лет служил {стране|страна}. = He served the country for thirty years.
 Командир доверяет своим {солдатам|солдат}. = The commander trusts his soldiers.
 Генерал приказал всем {офицерам|офицер} проверить шифр. = The general ordered all the officers to check the code.
-Этот шифр угрожает {безопасности|безопасность} страны. = This code threatens the country's security.
+Этот шпион угрожает {безопасности|безопасность} страны. = This spy is a threat to the country's security.
 
 # asp107 | Hacked once, or kept hacking | Perfective for one act with a result: {завербовал}, {взломал}, {внедрился}, {отразил}, {подслушал}, {проник}, {разгласил}. Imperfective for a process, a habit or an attempt.
 Разведка {завербовала|вербовать / завербовать} инженера завода. = Intelligence recruited an engineer from the factory.
@@ -61,7 +61,7 @@
 Ночью хакеры {взломали|взламывать / взломать} сайт министерства. = In the night hackers broke into the ministry's site.
 Эта группа три года {взламывала|взламывать / взломать} банки. = For three years this group hacked into banks.
 Шпион {внедрился|внедряться / внедриться} в ведомство под чужим именем. = The spy infiltrated the department under an assumed name.
-Армия {отразила|отражать / отразить|отража'ла, отража'ли, отрази'ли} нападение. = The army repelled the attack.
+Армия {отразила~отражала|отражать / отразить|отрази'ли, отража'ют, отрази'ло} нападение. = The army repelled the attack.
 Солдаты всю ночь {отража'ли|отражать / отразить|отразили, отражает, отразят} атаки противника. = All night the soldiers were beating off the enemy's attacks.
 Агент {подслушал|подслушивать / подслушать} разговор двух генералов и сразу передал его в центр. = The agent overheard a conversation between two generals and at once passed it on to the center.
 Соседка часто {подслушивала|подслушивать / подслушать} у двери. = The neighbor often listened at the door.
@@ -84,7 +84,7 @@
 Вчера он случайно {подслушал|подслушивать / подслушать} разговор двух офицеров. = Yesterday he happened to overhear a conversation between two officers.
 Ночью разведчики {проникли|проникать / проникнуть} на завод и сделали фотографии. = In the night the scouts got into the factory and took photographs.
 Солдат сразу {подчинился|подчиняться / подчиниться} приказу. = The soldier obeyed the order at once.
-Журналист {разгласил|разглашать / разгласить} государственную тайну и был арестован. = The journalist disclosed a state secret and was arrested.
+Журналист {разгласил|разглашать / разгласить} государственную тайну и был аресто'ван. = The journalist disclosed a state secret and was arrested.
 
 # conj107 | Вербую, взломаю, отражу, проникну, подчинюсь | {Вербовать}: {вербую}, {вербует}. {Взломать}: {взломаю}, {взломает}. {Отразить}: {отражу}, {отразит}. {Проникнуть}: {проникну}, {проникнет}; past {проник}, {проникла}. {Подчиниться}: {подчинюсь}, {подчинится}. {Следить}: {слежу}, {следит}.
 Разведка {вербует|вербовать} молодых специалистов. = Intelligence recruits young specialists.
@@ -105,10 +105,10 @@
 Я не {разглашу|разгласить} ваше имя. = I will not disclose your name.
 Я {наблюдаю|наблюдать} за этим домом уже неделю. = I have been watching this house for a week now.
 Кто {наблюдает|наблюдать} за границей? = Who is watching the border?
-Его {призовут|призвать} в армию осенью. = He will be called up to the army in the autumn.
+Его {призовут|призвать} в армию осенью. = He will be called up to the army in the fall.
 Я {служу|служить} в армии. = I serve in the army.
 Где {служит|служить} ваш сын? = Where does your son serve?
-Срочники {служат|служить} один год. = Conscripts serve for one year.
+Сро'чники {служат|служить} один год. = Conscripts serve for one year.
 Я {слежу|следить} за новостями. = I follow the news.
 Разведка {следит|следить} за каждым его шагом. = Intelligence follows his every step.
 Хакер {взломает|взломать} этот шифр за час. = A hacker will crack this code in an hour.
@@ -143,7 +143,7 @@
 Корабль {готов|готовый|готова, готово, готовы} к выходу в море. = The ship is ready to put to sea.
 Эти призывники {годны|годный|годен, годна, годно} к службе в авиации. = These draftees are fit for service in aviation.
 
-# part107 | Hacked, intercepted, recruited | The short passive participle is the predicate and agrees with its subject: {шифр взломан}, {атака отражена}. The long form agrees with its noun: {агент, внедрённый в ведомство}.
+# part107 | Hacked, intercepted, recruited | The short passive participle is the predicate and agrees with its subject: {шифр взло'ман}, {атака отражена'}. The long form agrees with its noun: {агент, внедрённый в ведомство}.
 Шпион {задержан|задержать|задержана, заде'ржано, задержаны} на границе. = The spy has been detained at the border.
 Шифр {взло'ман|взломать|взло'мана, взло'мано, взло'маны}. = The cipher has been broken.
 Сообщение {перехва'чено|перехватить|перехва'чен, перехва'чена, перехва'чены} ночью. = The message was intercepted in the night.
@@ -158,7 +158,7 @@
 Призывники, {признанные|признать|призна'вшие, признанных, признанным} годными, отправляются в армию. = Draftees found fit go into the army.
 Молодые люди, {уклоня'ющиеся|уклоняться|уклоня'ющихся, уклоня'ющимся, уклони'вшаяся} от службы, нарушают закон. = Young men who dodge service are breaking the law.
 Агент, {внедрённый|внедрить|внедри'вший, внедрённая, внедрённого} в ведомство, передавал данные пять лет. = The agent planted in the department passed on data for five years.
-Сообщение, {перехва'ченное|перехватить|перехвати'вшее, перехва'ченный, перехва'ченного} ночью, расшифровали к утру. = The message intercepted in the night was decoded by morning.
+Сообщение, {перехва'ченное|перехватить|перехвати'вшее, перехва'ченный, перехва'ченного} ночью, расшифровали к утру'. = The message intercepted in the night was decoded by morning.
 Офицер говорил о солдатах, {соверши'вших|совершить|соверши'вшие, соверши'вшим, совершёнными} подвиг. = The officer spoke of the soldiers who had performed the feat.
 Новобранец {признан|признать|при'знана, признано, признаны} годным к службе. = The recruit has been found fit for service.
 Отсрочка {получена|получить|получен, полу'чено, получены}. = The deferment has been obtained.
@@ -168,7 +168,7 @@
 Первая атака {отражена'|отразить|отражён, отражено', отражены'} без потерь. = The first attack has been repelled without losses.
 Серверы {взло'маны|взломать|взло'ман, взло'мана, взло'мано} этой ночью. = The servers were hacked last night.
 Призывник {признан|признать|при'знана, признано, признаны} годным к службе. = The draftee has been found fit for service.
-Разговоры {подслу'шаны|подслушать|подслу'шан, подслу'шана, подслу'шано} и записаны. = The conversations have been overheard and recorded.
+Разговоры {подслу'шаны|подслушать|подслу'шан, подслу'шана, подслу'шано} и запи'саны. = The conversations have been overheard and recorded.
 
 # adj107 | Ложный, цифровой, преданный | The adjective takes the gender, number and case of its noun.
 Это был {ложный|ложный} сигнал. = It was a false alarm.
@@ -186,7 +186,7 @@
 Он был {преданным|преданный} другом. = He was a devoted friend.
 Разведка работает с {цифровыми|цифровой} картами. = Intelligence works with digital maps.
 Шпион дал полиции {ложный|ложный} адрес. = The spy gave the police a false address.
-Срочники живут по {строгому|строгий} уставу. = Conscripts live by strict regulations.
+Сро'чники живут по {строгому|строгий} уставу. = Conscripts live by strict regulations.
 Солдат получил медаль за {настоящий|настоящий} подвиг. = The soldier received a medal for a real feat.
 У страны есть {цифровые|цифровой} карты всех границ. = The country has digital maps of all its borders.
 

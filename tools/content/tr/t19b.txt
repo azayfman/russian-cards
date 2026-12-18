@@ -17,6 +17,7 @@ R: Зимой я никуда не езжу.
 r: {Зимой ; [я|] никуда не [езжу|хожу]}
 r: Я зимой никуда не [езжу|хожу]
 r: {Зимой ; я не [езжу|хожу] никуда}
+r: Я зимой не [езжу|хожу] никуда
 E: I don't go anywhere in the winter.
 e: {[in|during] [the|] winter ; I do not [go|travel] anywhere}
 e: {[in|during] [the|] winter ; I go nowhere}
@@ -32,6 +33,8 @@ e: [Summer|The summer] is short here but [it is|] [very|really] hot
 e: here [summer|the summer] is short but [it is|] [very|really] hot
 e: [Summers|The summers] here are short but [they are|] [very|really] hot
 e: [Summers|The summers] are short here but [they are|] [very|really] hot
+e: [Summer|The summer] is short but [it is|] [very|really] hot here
+e: [Summers|The summers] are short but [they are|] [very|really] hot here
 D: 2
 W: 20
 
@@ -41,9 +44,9 @@ r: Мы летом {каждый день ; [плаваем|купаемся] в
 r: [Каждый день летом|Летом каждый день] мы [плаваем|купаемся] в озере
 r: Мы каждый день летом [плаваем|купаемся] в озере
 E: In the summer we swim in the lake every day.
-e: {[in|during] [the|] summer ; we [swim|go swimming] in the lake [every day|each day|daily]}
-e: [in|during] [the|] summer we [swim|go swimming] [every day|each day|daily] in the lake
-e: [every day|each day] [in|during] [the|] summer we [swim|go swimming] in the lake
+e: {[in|during] [the|] summer ; we [swim|go swimming] in [the|a] lake [every day|each day|daily]}
+e: [in|during] [the|] summer we [swim|go swimming] [every day|each day|daily] in [the|a] lake
+e: [every day|each day] [in|during] [the|] summer we [swim|go swimming] in [the|a] lake
 D: 2
 W: 21
 
@@ -93,9 +96,9 @@ r: {В этом году ; я [иду в отпуск|пойду в отпуск
 r: Я в этом году [иду в отпуск|пойду в отпуск|ухожу в отпуск|уйду в отпуск|беру отпуск|возьму отпуск] в августе
 r: В этом году [в августе я|я в августе] [иду в отпуск|пойду в отпуск|ухожу в отпуск|уйду в отпуск|беру отпуск|возьму отпуск]
 E: This year I am taking leave in August.
-e: {this year ; I [am taking|am going on|will take|will go on|am going to take|am going to go on|take|go on] [leave|vacation] in August}
-e: {this year ; I [am taking|will take|am going to take|take] [my leave|my vacation|a vacation] in August}
-e: {this year ; I [am going on|will go on|am going to go on] a vacation in August}
+e: {this year ; I [am taking|am going on|will take|will go on|am going to take|am going to go on|will be taking|will be going on|take|go on] [leave|vacation] in August}
+e: {this year ; I [am taking|will take|am going to take|will be taking|take] [my leave|my vacation|a vacation] in August}
+e: {this year ; I [am going on|will go on|am going to go on|will be going on] a vacation in August}
 D: 2
 W: 31
 
@@ -104,7 +107,8 @@ r: {[Мой|] муж ездит в [командировку|командиро�
 r: [Мой|] муж каждый месяц ездит в [командировку|командировки]
 r: [Мой|] муж ездит каждый месяц в [командировку|командировки]
 E: My husband goes on a business trip every month.
-e: {[every|each] month ; my husband [goes on a business trip|goes on business trips|goes on TDY|goes TDY|goes on a TDY|travels on business|travels for work|goes away on business|takes a business trip]}
+e: {[every|each] month ; my husband [goes on a business trip|goes on business trips|goes on TDY|goes TDY|goes on a TDY|travels on business|travels for business|travels for work|goes away on business|takes a business trip]}
+e: my husband [goes on a business trip|goes on business trips|goes on TDY|goes TDY|goes on a TDY|travels on business|travels for business|travels for work|goes away on business|takes a business trip] monthly
 D: 2
 W: 15
 
@@ -116,14 +120,15 @@ E: Last year I went home for the school break.
 e: {last year ; I [went|traveled] home for [the|my|] [school break|break|vacation|school vacation]}
 e: {last year ; I [went|traveled] home for a vacation}
 e: {last year ; I [went|traveled] home for [the|my] [holidays|school holidays]}
-e: {last year ; I [went|traveled] home [on|over|during] [the|my|] [school break|break|vacation]}
+e: {last year ; I [went|traveled] home [over|during] [the|my|] [school break|break|vacation]}
+e: {last year ; I [went|traveled] home on [my|] [school break|break|vacation]}
 D: 2
 W: 12
 
 R: Командировка была тяжёлая, но интересная.
 r: Командировка была [тяжёлая, но интересная|тяжёлой, но интересной|трудная, но интересная|трудной, но интересной]
 E: The business trip was hard but interesting.
-e: The [business trip|TDY|TDY trip|work trip] was [hard|difficult|tough|rough] but [it was|] interesting
+e: [The|My] [business trip|TDY|TDY trip|work trip] was [hard|difficult|tough|rough] but [it was|] interesting
 D: 2
 W: 13 50
 
@@ -148,7 +153,7 @@ W: 43
 R: Наш новый лейтенант с юго-запада.
 r: Наш новый лейтенант [родом|] с юго-запада
 E: Our new lieutenant is from the southwest.
-e: Our new lieutenant [is|comes] from the [southwest|south west]
+e: Our new [lieutenant is|lieutenant's|lieutenant comes] from the [southwest|south west]
 D: 1
 W: 56 41
 
@@ -159,9 +164,9 @@ e: It is [very|really] hot [in the south|down south] [right now|now|at the momen
 e: [Right now|Now|At the moment] it is [very|really] hot [in the south|down south]
 e: It is [now|currently] [very|really] hot [in the south|down south]
 e: It is [very|really] hot [right now|now] [in the south|down south]
-e: {in the south ; [right now|now|at the moment]} it is [very|really] hot
-e: in the south it is [very|really] hot [right now|now|at the moment]
-e: in the south it is [now|currently] [very|really] hot
+e: {[in the south|down south] ; [right now|now|at the moment]} it is [very|really] hot
+e: [in the south|down south] it is [very|really] hot [right now|now|at the moment]
+e: [in the south|down south] it is [now|currently] [very|really] hot
 D: 1
 W: 54
 
@@ -169,6 +174,8 @@ R: Океан на западе, а горы на востоке.
 r: Океан [находится|] на западе, [а|] горы [находятся|] на востоке
 r: Океан [находится|] к западу, [а|] горы [находятся|] к востоку
 r: На западе [находится|] океан, [а|] на востоке [находятся|] горы
+r: Океан [находится|] на западе, [а|] на востоке [находятся|] горы
+r: На западе [находится|] океан, [а|] горы [находятся|] на востоке
 E: The ocean is to the west, and the mountains are to the east.
 e: The ocean [is|lies|is located] [to|in] the west and [the|] mountains [are|lie|are located|] [to|in] the east
 e: The ocean [is|lies|is located] [to|in] the west [while|but|whereas] [the|] mountains [are|lie|are located] [to|in] the east
@@ -179,6 +186,7 @@ W: 7 5
 R: Мой брат купил дом на юго-востоке.
 r: [Мой|] брат купил [себе|] дом на юго-востоке
 r: [Мой|] брат купил [себе|] на юго-востоке дом
+r: На юго-востоке [мой|] брат купил [себе|] дом
 E: My brother bought a house in the southeast.
 e: My brother [bought|has bought|purchased|has purchased] [a|the] [house|home] in the [southeast|south east]
 D: 2
@@ -218,6 +226,7 @@ W: 10
 R: Завтра наш корабль поплывёт в Японию.
 r: {Завтра ; наш корабль [поплывёт|пойдёт|уплывёт|отплывёт|уйдёт|отправится] в Японию}
 r: Наш корабль завтра [поплывёт|пойдёт|уплывёт|отплывёт|уйдёт|отправится] в Японию
+r: Наш корабль [поплывёт|пойдёт|уплывёт|отплывёт|уйдёт|отправится] завтра в Японию
 E: Tomorrow our ship will sail to Japan.
 e: {tomorrow ; our [ship|vessel] [will sail|sails|is sailing|is going to sail|will be sailing|will go|is going|will head] to Japan}
 e: {tomorrow ; our [ship|vessel] [will sail|sails|is sailing|is going to sail|will set sail|sets sail|is setting sail|will leave|leaves|is leaving|will set off|will depart|departs] for Japan}
@@ -272,9 +281,9 @@ R: Отсюда мы поедем прямо в гостиницу, потому
 r: [Отсюда [мы|] [поедем|пойдём]|Мы отсюда [поедем|пойдём]|Мы [поедем|пойдём] отсюда] [прямо|сразу] в гостиницу, [потому что|так как] я очень [устал|устала]
 r: Мы [поедем|пойдём] [прямо|сразу] в гостиницу отсюда, [потому что|так как] я очень [устал|устала]
 E: From here we will go straight to the hotel because I am very tired.
-e: From here we [will go|are going|are going to go|will drive|will head] [straight|directly|right] to the hotel [because|since|as] I am [very|really] tired
-e: We [will go|are going|are going to go|will drive|will head] [straight|directly|right] to the hotel from here [because|since|as] I am [very|really] tired
-e: We [will go|are going|are going to go|will drive|will head] [straight|directly] from here to the hotel [because|since|as] I am [very|really] tired
+e: From here we [will go|are going|are going to go|will drive|will head|are heading|are going to head] [straight|directly|right] to the hotel [because|since|as] I am [very|really] tired
+e: We [will go|are going|are going to go|will drive|will head|are heading|are going to head] [straight|directly|right] to the hotel from here [because|since|as] I am [very|really] tired
+e: We [will go|are going|are going to go|will drive|will head|are heading|are going to head] [straight|directly] from here to the hotel [because|since|as] I am [very|really] tired
 D: 3
 W: 33 6
 
@@ -295,7 +304,7 @@ r: [Хотите|Вы хотите|Хочешь|Ты хочешь|Не хоти�
 r: [Хотите|Вы хотите|Хочешь|Ты хочешь|Не хотите|Вы не хотите|Не хочешь|Ты не хочешь] [здесь|тут] [немного|немножко|] посидеть
 r: [Хотите|Вы хотите|Хочешь|Ты хочешь|Не хотите|Вы не хотите|Не хочешь|Ты не хочешь] [немного|немножко] [здесь|тут] посидеть
 E: Do you want to sit here for a while?
-e: [Do you want|Would you like] to [sit|sit down] here [for a while|for a bit|for a little while|a while|a bit|for a little bit|a little while|for a little|a little|for some time]
+e: [Do you want|Would you like] to [sit|sit down] here [for a while|for a bit|for a little while|a while|a bit|for a little bit|a little bit|a little while|for a little|a little|for some time]
 e: [Do you want|Would you like] to sit [for a while|for a bit|for a little while|a while|for some time] here
 e: Want to sit here [for a while|for a bit|a while|a bit]
 D: 1
@@ -330,7 +339,7 @@ r: Это расписание [здесь|тут] [повисит|будет в
 r: Это расписание будет [здесь|тут] висеть до пятницы
 E: This schedule will hang here until Friday.
 e: This [schedule|timetable] will [hang|be hanging|stay up|stay hanging|remain hanging|be up|stay posted|be posted] here [for a while|for some time|] [until|till|up until] Friday
-e: This [schedule|timetable] is going to [hang|stay up|stay hanging|remain hanging|be up|stay posted|be posted] here [until|till|up until] Friday
+e: This [schedule|timetable] is going to [hang|be hanging|stay up|stay hanging|remain hanging|be up|stay posted|be posted] here [until|till|up until] Friday
 D: 2
 W: 4
 
@@ -365,7 +374,7 @@ W: 45
 R: Какой прекрасный день!
 r: [Какой|Что за] [прекрасный|чудесный|замечательный|отличный] день
 E: What a wonderful day!
-e: What a [wonderful|great|beautiful|lovely|splendid|gorgeous|fine|magnificent|fantastic|marvelous] day
+e: What a [wonderful|great|beautiful|lovely|splendid|gorgeous|fine|magnificent|fantastic|marvelous|marvellous] day
 e: What an [excellent|amazing] day
 e: Such a [wonderful|great|beautiful|lovely] day
 D: 1

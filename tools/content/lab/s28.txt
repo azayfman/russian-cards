@@ -31,7 +31,7 @@
 Бабушка {перешла} дорогу очень медленно. = Grandmother crossed the road very slowly.
 
 # pref.car | Which prefix: by car | The same prefixes with {ехал}: {приехал}, {уехал}, {въехал}, {выехал}, {подъехал}, {отъехал}, {переехал}, {проехал}, {заехал}, {доехал}. | приехал, уехал, въехал, выехал, подъехал, отъехал, переехал, проехал, заехал, доехал
-Троллейбус {подъехал} к остановке. = The trolleybus pulled up to the stop.
+Троллейбус {подъехал} к остановке. = The trolley bus pulled up to the stop.
 Грузовик {отъехал} от заправки. = The truck pulled away from the gas station.
 Водитель {переехал|-|въехал, подъехал, отъехал} мост и повернул налево. = The driver crossed the bridge and turned left.
 Он {проехал} мимо поворота и должен был вернуться. = He drove past the turning and had to go back.
@@ -48,7 +48,7 @@
 Таксист {доехал} до аэропорта за сорок минут. = The taxi driver got to the airport in forty minutes.
 Сосед {заехал|-|въехал, отъехал, переехал} за мной в семь утра. = My neighbor called for me at seven in the morning.
 
-# pref.prep | The preposition that goes with the prefix | {войти в} + acc., {выйти из} + gen., {подойти к} + dat., {отойти от} + gen., {перейти через} + acc., {пройти мимо} + gen., {дойти до} + gen. | в, из, к, от, через, мимо, до
+# pref.prep | The preposition that goes with the prefix | {войти в} + acc., {выйти из} + gen., {подойти к} + dat., {отойти от} + gen., {перейти через} + acc., {пройти мимо} + gen., {дойти до} + gen. Also {прийти к}, {заехать к} + dat., {уйти из} + gen., {уехать от} + gen. | в, из, к, от, через, мимо, до
 Он вошёл {в} автосервис. = He went into the garage.
 Она вышла {из} машины. = She got out of the car.
 Пешеход подошёл {к} переходу. = The pedestrian came up to the crossing.
@@ -65,7 +65,7 @@
 Мы доехали {до} заправки. = We reached the gas station.
 Он зашёл {в} автосалон посмотреть цены. = He dropped into the car showroom to look at the prices.
 Мы заехали {к} бабушке по дороге. = We called on Grandmother on the way.
-Он ушёл {из} автомастерской в шесть. = He left the car repair shop at six.
+Он ушёл {из} автомасте'рской в шесть. = He left the car repair shop at six.
 Она пришла {к} начальнику. = She came to see the boss.
 Он уехал {от} нас рано утром. = He left us early in the morning.
 Автомобиль проехал {через} перекрёсток. = The car drove through the intersection.
@@ -125,11 +125,11 @@
 Он {подошёл|подходить / подойти} к машине, открыл дверь и сел за руль. = He walked up to the car, opened the door and got behind the wheel.
 Я обязательно {приеду|приезжать / приехать} к тебе, когда закончу работу. = I will certainly come to see you when I finish work.
 Он всегда {приезжает|приезжать / приехать|приезжают, приехал, приедут} вовремя. = He always arrives on time.
-Не {переходи|переходить / перейти} дорогу на красный свет! = Don't cross the road on a red light!
+Не {переходи|переходить / перейти|перейди', перехо'дишь, перейти'} дорогу на красный свет! = Don't cross the road on a red light!
 {Перейдите~Переходите|переходить / перейти} улицу и поверните направо. = Cross the street and turn right.
 Ты уже {уезжаешь|уезжать / уехать}? Посиди ещё немного! = Are you leaving already? Stay a little longer!
 Они {уехали|уезжать / уехать} час назад. = They left an hour ago.
-{Заходите|заходить / зайти} к нам, когда будете в городе! = Drop in on us when you are in town!
+{Заходите~Зайдите|заходить / зайти} к нам, когда будете в городе! = Drop in on us when you are in town!
 Он {отъехал|отъезжать / отъехать} от дома и вспомнил, что забыл права'. = He drove away from the house and remembered that he had forgotten his license.
 
 # pref.fut | Приеду, уйду, перейду | Perfective, so the endings mean the future: {приеду}, {уедешь}, {перейдёт}, {пройдём}, {зайдёте}, {дойдут}.
@@ -194,7 +194,7 @@
 Автобус {остановился|останавливаться / остановиться} у светофора. = The bus stopped at the traffic light.
 Раньше этот автобус {останавливался|останавливаться / остановиться} около нашего дома. = This bus used to stop near our house.
 На перекрёстке он {повернул|поворачивать / повернуть} направо. = At the intersection he turned right.
-Когда машина {поворачивала|поворачивать / повернуть} налево, в неё врезался грузовик. = As the car was turning left, a truck crashed into it.
+Когда машина {поворачивала|поворачивать / повернуть} налево, в неё вре'зался грузовик. = As the car was turning left, a truck crashed into it.
 Механик {проверил|проверять / проверить} машину и сказал, что всё в порядке. = The mechanic checked the car and said everything was in order.
 Он всегда {проверял|проверять / проверить} машину перед поездкой. = He always checked the car before a trip.
 Сегодня я {опоздал~опоздала|опаздывать / опоздать} на работу из-за пробки. = Today I was late for work because of a traffic jam.
@@ -208,19 +208,19 @@
 Мы {заправили|заправлять / заправить} машину и поехали дальше. = We filled up the car and drove on.
 Грузовик {столкнулся|сталкиваться / столкнуться} с автобусом. = A truck collided with a bus.
 Водитель не {справился|справляться / справиться} с управлением. = The driver lost control of the vehicle.
-Автомобиль {врезался|вре'заться|врезались, врезалась, врезаться} в дерево. = The car crashed into a tree.
+Автомобиль {врезался|вре'заться|вре'зались, вре'залась, вре'заться} в дерево. = The car crashed into a tree.
 {Остановите|останавливать / остановить} машину, пожалуйста! = Stop the car, please!
-Не {останавливайтесь|останавливаться / остановиться} на мосту. = Don't stop on the bridge.
+Не {останавливайтесь|останавливаться / остановиться|останови'тесь, остана'вливаетесь, останови'ться} на мосту. = Don't stop on the bridge.
 {Поверните~Поворачивайте|поворачивать / повернуть} налево у светофора. = Turn left at the traffic light.
 {Проверьте~Проверяйте|проверять / проверить} бензин перед поездкой. = Check the gas before the trip.
-{Садитесь|садиться / сесть} в машину, поехали! = Get into the car, let's go!
+{Садитесь~Сядьте|садиться / сесть} в машину, поехали! = Get into the car, let's go!
 Я {сяду|сесть} за руль, а ты отдохни. = I will take the wheel, and you rest.
 Механик {проверит|проверить} машину завтра. = The mechanic will check the car tomorrow.
 Мы {остановимся|остановиться} у заправки. = We will stop at the gas station.
 Я {поверну|повернуть} на следующем перекрёстке. = I will turn at the next intersection.
 Если ты не поедешь сейчас, ты {опоздаешь|опоздать}. = If you don't go now, you will be late.
 
-# road | За рулём: cases on the road | {Управлять} + instrumental ({управлять автомобилем}). {За} + instrumental for what you go to fetch ({за хлебом}). {Во время} + genitive ({во время поездки}). {Мимо} and {вдоль} + genitive.
+# road | За рулём: cases on the road | {Управлять} + instrumental ({управлять автомобилем}). {За} + instrumental for what you go to fetch ({за хлебом}). {Во время} + genitive ({во время поездки}). {Мимо} and {вдоль} + genitive. {Справиться с}, {столкнуться с} + instrumental; {врезаться в}, {опоздать на} + accusative.
 Он управляет {автомобилем|автомобиль} уже десять лет. = He has been driving a car for ten years.
 Лётчик управляет {самолётом|самолёт}. = The pilot flies the plane.
 Она управляет большим {автобусом|автобус}. = She drives a big bus.
@@ -237,7 +237,7 @@
 Автобус проехал мимо {остановки|остановка}. = The bus drove past the stop.
 Он не справился с {управлением|управление}. = He lost control of the vehicle.
 На перекрёстке легковой автомобиль столкнулся с {автобусом|автобус}. = At the intersection a car collided with a bus.
-Машина врезалась в {дерево|дерево}. = The car crashed into a tree.
-Автомобиль врезался в {стену|стена}. = The car crashed into a wall.
+Машина вре'залась в {дерево|дерево}. = The car crashed into a tree.
+Автомобиль вре'зался в {стену|стена}. = The car crashed into a wall.
 Он опоздал на {работу|работа} из-за пробки. = He was late for work because of a traffic jam.
 Мы опоздали на {поезд|поезд}. = We missed the train.

@@ -13,17 +13,19 @@ R: Нам не сказали причину задержки.
 r: Нам не сказали [причину|причины] задержки
 r: [Причину задержки нам|Нам причину задержки] не сказали
 r: Они [не сказали нам|нам не сказали] причину задержки
+r: [Нам не сказали о причине задержки|О причине задержки нам не сказали]
 E: They didn't tell us the reason for the delay.
-e: They did not tell us the [reason for|cause of] the delay
-e: We were not told the [reason for|cause of] the delay
+e: They [did not tell us|have not told us] the [reason for|cause of] the delay
+e: We [were not told|have not been told] the [reason for|cause of] the delay
+e: They did not tell us what the [reason for|cause of] the delay was
 D: 1
 W: 53 22
 
 R: Пассажиры ждут посадку на самолёт.
 r: Пассажиры ждут [посадку|посадки] [на самолёт|в самолёт]
 E: The passengers are waiting to board the plane.
-e: [The|] passengers [are waiting|wait] to [board|get on] [the|their] plane
-e: [The|] passengers [are waiting|wait] for boarding
+e: [The|] passengers [are waiting|wait] to [board|get on] [the|their] [plane|airplane]
+e: [The|] passengers [are waiting|wait] [to board|for boarding]
 D: 1
 W: 42 14 51
 
@@ -34,24 +36,29 @@ r: Вставать во время посадки (самолёта) нельз
 E: You can't get up during landing.
 e: {during [the|] landing ; you [cannot|may not|must not|are not allowed to] [get up|stand up]}
 e: {during [the|] landing ; [getting up|standing up] is not allowed}
+e: [Getting up|Standing up] during [the|] landing is not allowed
+e: {while the plane is landing ; you [cannot|may not|must not|are not allowed to] [get up|stand up]}
 D: 1
 W: 50
 
 R: Еда на борту была не очень вкусной.
-r: Еда [на борту (самолёта)|в самолёте] была не очень [вкусной|вкусная|хорошей|хорошая]
-r: [На борту (самолёта)|В самолёте] еда была не очень [вкусной|вкусная|хорошей|хорошая]
+r: [Еда|Пища] [на борту (самолёта)|в самолёте] была не очень [вкусной|вкусная|хорошей|хорошая]
+r: [На борту (самолёта)|В самолёте] [еда|пища] была не очень [вкусной|вкусная|хорошей|хорошая]
+r: Питание [на борту (самолёта)|в самолёте] было не очень [вкусным|вкусное|хорошим|хорошее]
+r: [На борту (самолёта)|В самолёте] питание было не очень [вкусным|вкусное|хорошим|хорошее]
 E: The food on board wasn't very good.
-e: The food [on board|aboard] (the plane) [was not very good|was not very tasty|was not that good|was not so good|did not taste very good|was not very delicious]
-e: The [in flight|inflight] food [was not very good|was not very tasty|was not that good|was not so good|did not taste very good|was not very delicious]
+e: The [food|meal] [on board (the plane)|aboard (the plane)|on the plane] [was not very good|was not very tasty|was not that good|was not so good|did not taste very good|was not very delicious]
+e: The [in flight|inflight] [food|meal] [was not very good|was not very tasty|was not that good|was not so good|did not taste very good|was not very delicious]
+e: [On board|On the plane] the [food|meal] [was not very good|was not very tasty|was not that good|was not so good|did not taste very good]
 D: 2
 W: 12 5
 
 R: Перелёт из Нью-Йорка в Москву занимает десять часов.
-r: [Перелёт|Полёт] из Нью-Йорка [в Москву|до Москвы] [занимает|длится|продолжается] [десять|10] часов
-r: Рейс из Нью-Йорка [в Москву|до Москвы] длится [десять|10] часов
+r: [Перелёт|Полёт] [из Нью-Йорка в Москву|из Нью-Йорка до Москвы|от Нью-Йорка до Москвы] [занимает|длится|продолжается] [десять|10] часов
+r: Рейс [из Нью-Йорка в Москву|из Нью-Йорка до Москвы|от Нью-Йорка до Москвы] длится [десять|10] часов
 E: The flight from New York to Moscow takes ten hours.
-e: [The|A] flight from New York to Moscow [takes|lasts] ten hours
-e: [The|A] flight from New York to Moscow is ten hours (long)
+e: [The|A] [flight from New York to Moscow|New York to Moscow flight] [takes|lasts] ten hours
+e: [The|A] [flight from New York to Moscow|New York to Moscow flight] is ten hours (long)
 e: It takes ten hours to fly from New York to Moscow
 e: Flying from New York to Moscow takes ten hours
 D: 2
@@ -62,9 +69,9 @@ r: {во время полёта ; пассажирам [давали|дали] 
 r: Пассажирам во время полёта [давали|дали] напитки
 E: During the flight, the passengers were given drinks.
 e: {during the flight ; [the|] passengers were [given|served] [drinks|beverages]}
-e: {during the flight ; they [gave|served] [the|] passengers [drinks|beverages]}
+e: {during the flight ; they [gave|served|were giving|were serving] [the|] passengers [drinks|beverages]}
 e: {during the flight ; [drinks|beverages] were [given|served] to [the|] passengers}
-e: {during the flight ; they served [drinks|beverages] to [the|] passengers}
+e: {during the flight ; they [gave|served|were giving|were serving] [drinks|beverages] to [the|] passengers}
 D: 2
 W: 49 42 30
 
@@ -72,19 +79,21 @@ R: Из-за снега рейс в Москву задержался на дв�
 r: {из-за снега ; рейс [в Москву|на Москву|до Москвы] [задержался|был задержан] на [два|2] часа}
 r: {из-за снега ; рейс [в Москву|на Москву|до Москвы] задержали на [два|2] часа}
 r: Рейс [в Москву|на Москву|до Москвы] из-за снега [задержался|был задержан] на [два|2] часа
+r: Рейс [в Москву|на Москву|до Москвы] [задержался|был задержан] из-за снега на [два|2] часа
 r: Из-за снега задержали рейс [в Москву|на Москву|до Москвы] на [два|2] часа
 E: Because of the snow, the flight to Moscow was delayed two hours.
 e: {[because of|due to] [the|] snow ; the [flight to Moscow|Moscow flight] [was|got|has been] delayed [by|for|] two hours}
 e: {[because of|due to] [the|] snow ; they delayed the [flight to Moscow|Moscow flight] [by|for|] two hours}
+e: {[because of|due to] [the|] snow ; the [flight to Moscow|Moscow flight] was two hours late}
 D: 2
 W: 59 21
 
 # v.bags | Luggage and customs | Checking suitcases and going through customs
 
 R: Где можно сдать багаж?
-r: Где [можно|мне можно|я могу|мне] сдать (свой|мой) багаж
+r: Где [можно|мне можно|я могу|мне|] сдать (свой|мой) багаж
 E: Where can I check my luggage?
-e: Where [can|do] I check (in) [my|] [luggage|baggage|bags]
+e: Where [can|do] I check (in) [my|the|] [luggage|baggage|bags]
 e: Where can [we|you|one] check (in) [the|] [luggage|baggage]
 e: Where can we check (in) our [luggage|baggage|bags]
 e: Where can you check (in) your [luggage|baggage|bags]
@@ -93,10 +102,12 @@ W: 0 1
 
 R: На таможне проверили мой чемодан.
 r: {на таможне ; [проверили мой чемодан|мой чемодан проверили|мой чемодан был проверен]}
+r: {на таможне ; [проверяли мой чемодан|мой чемодан проверяли]}
 r: На таможне был проверен мой чемодан
 E: My suitcase was checked at customs.
 e: {at customs ; my suitcase [was|got] [checked|inspected]}
 e: {at customs ; they [checked|inspected] my suitcase}
+e: Customs [checked|inspected] my suitcase
 D: 1
 W: 65 72
 
@@ -110,18 +121,19 @@ W: 66 72
 
 R: Этот чемодан я сдам в багаж, а сумку возьму с собой.
 r: [Этот чемодан я сдам в багаж|Я сдам этот чемодан в багаж|Я сдам в багаж этот чемодан] а [сумку (я) возьму с собой|с собой (я) возьму сумку|возьму с собой сумку|возьму сумку с собой]
+r: Я сдам [этот чемодан в багаж|в багаж этот чемодан] и возьму [сумку с собой|с собой сумку]
 E: I'll check this suitcase, and I'll take the bag with me.
-e: I will check this suitcase [and|but] I will take [the|my] [bag|handbag|purse] with me
-e: I will check this suitcase [and|but] take [the|my] [bag|handbag|purse] with me
-e: I am going to check this suitcase [and|but] (I am going to) take [the|my] [bag|handbag|purse] with me
+e: I will [check this suitcase|check in this suitcase|check this suitcase in] [and|but] I will take [the|my] [bag|handbag|purse] with me
+e: I will [check this suitcase|check in this suitcase|check this suitcase in] [and|but] take [the|my] [bag|handbag|purse] with me
+e: I am going to [check this suitcase|check in this suitcase|check this suitcase in] [and|but] (I am going to) take [the|my] [bag|handbag|purse] with me
 D: 3
 W: 72 2
 
 # v.abroad | Trips abroad | Travelers, trips abroad, tour operators and itineraries
 
 R: Ты когда-нибудь ездил за рубеж?
-r: [Ты когда-нибудь [ездил|ездила]|Вы когда-нибудь ездили] [за рубеж|за границу]
-r: [Ты [ездил|ездила]|Вы ездили] когда-нибудь [за рубеж|за границу]
+r: [Ты когда-нибудь [ездил|ездила|выезжал|выезжала]|Вы когда-нибудь [ездили|выезжали]] [за рубеж|за границу]
+r: [Ты [ездил|ездила|выезжал|выезжала]|Вы [ездили|выезжали]] когда-нибудь [за рубеж|за границу]
 r: [Ты когда-нибудь [был|была|бывал|бывала|путешествовал|путешествовала]|Вы когда-нибудь [были|бывали|путешествовали]] [за рубежом|за границей]
 r: [Ты [был|была|бывал|бывала|путешествовал|путешествовала]|Вы [были|бывали|путешествовали]] когда-нибудь [за рубежом|за границей]
 E: Have you ever traveled abroad?
@@ -134,7 +146,7 @@ R: Это была её первая заграничная поездка.
 r: Это была её первая [заграничная поездка|поездка за рубеж|поездка за границу]
 r: Это было её первое [заграничное путешествие|путешествие за рубеж|путешествие за границу]
 E: It was her first trip abroad.
-e: [It|This|That] was her first [trip abroad|trip overseas|overseas trip|foreign trip|trip to a foreign country]
+e: [It|This|That] was her first [trip abroad|trip overseas|overseas trip|foreign trip|international trip|trip to a foreign country]
 D: 1
 W: 20
 
@@ -147,22 +159,25 @@ D: 2
 W: 69 28
 
 R: Это путешествие было самым интересным в моей жизни.
-r: Это путешествие было самым интересным в моей жизни
-r: Эта поездка была самой интересной в моей жизни
+r: Это путешествие было [самым интересным|самое интересное] в моей жизни
+r: Эта поездка была [самой интересной|самая интересная] в моей жизни
 r: Это было самое интересное путешествие в моей жизни
 r: Это была самая интересная поездка в моей жизни
 E: This trip was the most interesting one of my life.
-e: This [trip|journey] was the most interesting (one) [of|in] my life
-e: [This|It] was the most interesting [trip|journey] [of|in] my life
+e: [This|That] [trip|journey] was the most interesting (one) [of|in] my life
+e: [This|That|It] was the most interesting [trip|journey] [of|in] my life
 D: 2
 W: 56
 
 R: Мой брат — настоящий путешественник: он был в двадцати странах.
 r: (Мой) брат настоящий путешественник он [был|побывал|бывал] в [двадцати|20] странах
 r: (Мой) брат настоящий путешественник он [уже был|уже побывал|уже бывал|был уже|побывал уже] в [двадцати|20] странах
+r: (Мой) брат настоящий путешественник он (уже) посетил [двадцать|20] стран
 E: My brother is a real traveler: he has been to twenty countries.
 e: My brother is a [real|true] traveler he has [been to|been in|visited|traveled to] twenty countries
 e: My brother is a [real|true] traveler he has already [been to|been in|visited|traveled to] twenty countries
+// the matcher reads "he's" as "he is", so "he is been" is the only way to accept "he's been"
+e: My brother is a [real|true] traveler he is (already) [been to|been in] twenty countries
 D: 3
 W: 57
 
@@ -172,7 +187,8 @@ R: Обслуживание в этом отеле очень хорошее.
 r: Обслуживание [в этом отеле|в этой гостинице] очень хорошее
 r: [В этом отеле|В этой гостинице] [очень хорошее обслуживание|обслуживание очень хорошее]
 E: The service at this hotel is very good.
-e: The service [at|in] this hotel is very good
+e: {[at|in] this hotel ; [the|] service is very good}
+e: [The|] service [at|in] this hotel is very good
 e: This hotel has very good service
 D: 1
 W: 34 38
@@ -181,26 +197,28 @@ R: Летом на курортах очень много туристов.
 r: {летом ; на курортах (бывает) (очень) много туристов}
 r: На курортах летом (бывает) (очень) много туристов
 E: In the summer there are a lot of tourists at the resorts.
-e: {in [the|] summer ; there are [a lot of|lots of|many|very many|a great many] tourists [at|in] [the|] [resorts|resort towns]}
+e: {in [the|] summer ; [at|in] [the|] [resorts|resort towns] ; there are [a lot of|lots of|many|very many|a great many] tourists}
 e: {in [the|] summer ; the [resorts|resort towns] [are full of|have a lot of|have lots of|have many] tourists}
 D: 2
 W: 24 68
 
 R: В Сочи мы остановились у друзей, а не в отеле.
-r: [В Сочи мы [остановились|жили]|Мы [остановились|жили] в Сочи] у друзей а не в [отеле|гостинице]
+r: [В Сочи мы [остановились|жили]|Мы [остановились|жили] в Сочи|Мы в Сочи [остановились|жили]] у друзей а не в [отеле|гостинице]
 r: Мы [остановились|жили] у друзей в Сочи а не в [отеле|гостинице]
-r: [В Сочи мы [остановились|жили]|Мы [остановились|жили] в Сочи] не в [отеле|гостинице] а у друзей
+r: [В Сочи мы [остановились|жили]|Мы [остановились|жили] в Сочи|Мы в Сочи [остановились|жили]] не в [отеле|гостинице] а у друзей
 E: In Sochi we stayed with friends, not at a hotel.
-e: In Sochi we stayed with [friends|our friends|some friends] [not|and not|rather than] [at|in] a hotel
-e: We stayed with [friends|our friends|some friends] in Sochi [not|and not|rather than] [at|in] a hotel
+e: In Sochi we stayed with [friends|our friends|some friends] [not|and not|rather than|instead of] [at|in] a hotel
+e: We stayed with [friends|our friends|some friends] in Sochi [not|and not|rather than|instead of] [at|in] a hotel
+e: [In Sochi we stayed|We stayed in Sochi] not [at|in] a hotel but with [friends|our friends|some friends]
 D: 2
 W: 36 38
 
 R: Я хочу забронировать номер в отеле на три ночи.
 r: [Я хочу|Я бы хотел|Я бы хотела|Я хотел бы|Я хотела бы] [забронировать|заказать] номер [в отеле|в гостинице] на [три|3] ночи
 r: [Я хочу|Я бы хотел|Я бы хотела|Я хотел бы|Я хотела бы] [забронировать|заказать] [в отеле|в гостинице] номер на [три|3] ночи
+r: [Я хочу|Я бы хотел|Я бы хотела|Я хотел бы|Я хотела бы] [забронировать|заказать] номер на [три|3] ночи [в отеле|в гостинице]
 E: I want to book a hotel room for three nights.
-e: I [want|would like] to [book|reserve] a [hotel room|room at a hotel|room in a hotel] for three nights
+e: I [want|would like] to [book|reserve] a [hotel room|room at a hotel|room in a hotel|room at the hotel|room in the hotel] for three nights
 D: 2
 W: 6 31 38
 
@@ -209,9 +227,11 @@ r: Какие достопримечательности [вы советует�
 r: Какие достопримечательности в Москве [вы советуете|ты советуешь|вы посоветуете|ты посоветуешь] (мне|нам) посмотреть
 r: Какие достопримечательности [вы [мне|нам] советуете|ты [мне|нам] советуешь|вы [мне|нам] посоветуете|ты [мне|нам] посоветуешь] посмотреть в Москве
 r: Какие достопримечательности в Москве [вы [мне|нам] советуете|ты [мне|нам] советуешь|вы [мне|нам] посоветуете|ты [мне|нам] посоветуешь] посмотреть
+r: Какие достопримечательности Москвы [вы советуете|ты советуешь|вы посоветуете|ты посоветуешь] (мне|нам) посмотреть
+r: Какие достопримечательности Москвы [вы [мне|нам] советуете|ты [мне|нам] советуешь|вы [мне|нам] посоветуете|ты [мне|нам] посоветуешь] посмотреть
 E: What sights do you recommend seeing in Moscow?
-e: [What|Which] [sights|tourist attractions|attractions|places of interest] [do|would] you [recommend|suggest] [seeing|visiting] in Moscow
-e: [What|Which] [sights|tourist attractions|attractions|places of interest] in Moscow [do|would] you [recommend|suggest] [seeing|visiting]
+e: [What|Which] [sights|tourist attractions|attractions|places of interest] [do|would] you [recommend|suggest|advise] [seeing|visiting] in Moscow
+e: [What|Which] [sights|tourist attractions|attractions|places of interest] in Moscow [do|would] you [recommend|suggest|advise] [seeing|visiting]
 e: [What|Which] [sights|tourist attractions|attractions|places of interest] [do|would] you [recommend|suggest] (that) [I|we] [see|visit] in Moscow
 e: [What|Which] [sights|tourist attractions|attractions|places of interest] [do|would] you advise [me|us] to [see|visit] in Moscow
 D: 2
@@ -222,8 +242,8 @@ r: Туризм считается важной частью экономики 
 r: [В Турции туризм|Туризм в Турции] считается важной частью экономики
 r: Туризм считается важной частью турецкой экономики
 E: Tourism is considered an important part of Turkey's economy.
-e: Tourism is considered (to be) an important part of [Turkey's economy|the Turkish economy|the economy of Turkey]
-e: In Turkey tourism is considered (to be) an important part of the economy
+e: Tourism is [considered (to be)|regarded as] an important part of [Turkey's economy|the Turkish economy|the economy of Turkey]
+e: [In Turkey tourism|Tourism in Turkey] is [considered (to be)|regarded as] an important part of the economy
 D: 3
 W: 67 64
 
@@ -233,7 +253,8 @@ R: Когда вы вернётесь из отпуска?
 r: Когда [вы вернётесь|ты вернёшься] из отпуска
 E: When will you be back from vacation?
 e: When will you [be back|come back|get back|return] from [your|] [vacation|leave]
-e: When are you [coming back|getting back] from [your|] [vacation|leave]
+e: When are you [coming back|getting back|returning] from [your|] [vacation|leave]
+e: When do you [get back|come back|return] from [your|] [vacation|leave]
 D: 1
 W: 7
 
@@ -241,16 +262,16 @@ R: Когда отправляется поезд на Владивосток?
 r: [Когда|Во сколько|В котором часу] [отправляется|уходит] поезд [на Владивосток|до Владивостока|во Владивосток]
 r: [Когда|Во сколько|В котором часу] поезд [на Владивосток|до Владивостока|во Владивосток] [отправляется|уходит]
 E: When does the train to Vladivostok leave?
-e: [When|What time|At what time] does the train [to|for] Vladivostok [leave|depart]
-e: When is the train [to|for] Vladivostok leaving
+e: [When|What time|At what time] does [the train to Vladivostok|the train for Vladivostok|the Vladivostok train] [leave|depart]
+e: When is [the train to Vladivostok|the train for Vladivostok|the Vladivostok train] [leaving|departing]
 D: 1
 W: 40
 
 R: Наш отель недалеко от железнодорожного вокзала.
-r: [Наш отель|Наша гостиница] (находится) [недалеко|близко] от [железнодорожного вокзала|вокзала]
+r: [Наш отель|Наша гостиница] (находится) [недалеко|близко] от [железнодорожного вокзала|ж д вокзала|вокзала]
 E: Our hotel is not far from the railroad station.
-e: Our hotel is not far from the [railroad|railway|train] station
-e: Our hotel is [near|close to] the [railroad|railway|train] station
+e: Our hotel is (located) not far from the [railroad|railway|train] station
+e: Our hotel is (located) [near|close to] the [railroad|railway|train] station
 D: 2
 W: 15 38
 
@@ -258,25 +279,28 @@ R: У нас есть лишний билет на поезд, поедешь с
 r: У нас (есть) лишний билет на поезд [(ты) поедешь|(вы) поедете] с нами
 E: We have an extra train ticket; will you come with us?
 e: We [have|have got] [an extra|a spare] [train ticket|ticket for the train] [will|would] you [come|go] with us
-e: We [have|have got] [an extra|a spare] [train ticket|ticket for the train] do you want to [come|go] with us
+e: We [have|have got] [an extra|a spare] [train ticket|ticket for the train] [do you want|would you like] to [come|go] with us
+e: We [have|have got] [an extra|a spare] [train ticket|ticket for the train] are you [coming|going] with us
 D: 2
 W: 26
 
 R: Счастливого пути, позвони, когда доберёшься!
-r: [Счастливого пути|Хорошей поездки] (и) [позвони (мне) когда доберёшься|позвоните (мне) когда доберётесь]
-r: [Счастливого пути|Хорошей поездки] [когда доберёшься позвони (мне)|когда доберётесь позвоните (мне)]
+r: [Счастливого пути|Хорошей поездки] (и) [позвони (мне) когда [доберёшься|приедешь]|позвоните (мне) когда [доберётесь|приедете]]
+r: [Счастливого пути|Хорошей поездки] [когда [доберёшься|приедешь] позвони (мне)|когда [доберётесь|приедете] позвоните (мне)]
 E: Have a good trip, and call me when you get there!
-e: [Have a [good|safe|nice|great] trip|Bon voyage|Safe travels] (and) [call me|give me a call] when you [get there|arrive|make it there|reach your destination]
+e: [Have a [good|safe|nice|great] trip|Bon voyage|Safe travels] (and) [call me|give me a call|call] when you [get there|arrive|make it there|reach your destination]
 D: 2
 W: 58 10
 
 R: Туда мы летели, а обратно ехали на поезде.
-r: [Туда мы летели|Мы летели туда|Туда мы летели самолётом|Туда мы летели на самолёте] а обратно (мы) [ехали|поехали] [на поезде|поездом]
-r: [Туда мы летели|Мы летели туда|Туда мы летели самолётом|Туда мы летели на самолёте] а вернулись [на поезде|поездом]
+r: [Туда мы [летели|полетели] (самолётом|на самолёте)|Мы [летели|полетели] туда|Мы туда [летели|полетели]] а обратно (мы) [ехали|поехали] [на поезде|поездом]
+r: [Туда мы [летели|полетели] (самолётом|на самолёте)|Мы [летели|полетели] туда|Мы туда [летели|полетели]] а вернулись [на поезде|поездом]
 E: We flew there and came back by train.
-e: We flew there [and|but] [came|went|got|traveled] back [by train|on the train|on a train]
-e: We [went|traveled|got] there by plane [and|but] [came|went|got|traveled] back [by train|on the train|on a train]
-e: We [flew there|went there by plane] [and|but] took the train back
+e: We flew there [and|but] (we) [came|went|traveled] back [by train|on the train|on a train]
+e: We flew there [and|but] (we) [got back|returned] by train
+e: We [went|traveled|got] there by plane [and|but] (we) [came|went|traveled] back [by train|on the train|on a train]
+e: We [went|traveled|got] there by plane [and|but] (we) [got back|returned] by train
+e: We [flew there|went there by plane] [and|but] (we) took the train back
 D: 3
 W: 32
 
@@ -285,7 +309,7 @@ W: 32
 R: Дети голодные, давай перекусим.
 r: Дети [голодные|голодны] (так что|поэтому) [давай|давайте] перекусим
 E: The kids are hungry, so let's have a snack.
-e: The [kids|children] are hungry (so) let's [have a snack|have a bite to eat|have a bite|grab a bite|grab a bite to eat|grab a snack|get a bite to eat|eat something|have something to eat|get something to eat]
+e: The [kids|children] are hungry (so) let's [have a snack|have a bite to eat|have a bite|grab a bite|grab a bite to eat|grab a snack|get a snack|get a bite to eat|eat something|have something to eat|get something to eat]
 D: 1
 W: 9 43
 
@@ -317,6 +341,7 @@ R: В этом блюде слишком много жира и соли.
 r: В этом блюде слишком много [жира и соли|соли и жира]
 E: This dish has too much fat and salt.
 e: This dish has too much [fat and salt|salt and fat|grease and salt|salt and grease] (in it)
+e: This dish contains too much [fat and salt|salt and fat|grease and salt|salt and grease]
 e: There is too much [fat and salt|salt and fat|grease and salt|salt and grease] in this dish
 D: 2
 W: 4 16 62
@@ -339,21 +364,22 @@ r: В столовой курсанты [питаются|едят] [три|3] �
 E: The cadets eat in the dining hall three times a day.
 e: {[the|] cadets eat [in|at] the [dining hall|mess hall|dining facility|cafeteria|canteen] ; three times a day}
 e: [The|] cadets eat three times a day [in|at] the [dining hall|mess hall|dining facility|cafeteria|canteen]
+e: {[the|] cadets eat three meals a day ; [in|at] the [dining hall|mess hall|dining facility|cafeteria|canteen]}
 D: 2
 W: 47
 
 R: Когда будешь в Москве, обязательно попробуй блины.
-r: {когда (ты) будешь в Москве ; обязательно попробуй блины}
-r: {когда (вы) будете в Москве ; обязательно попробуйте блины}
+r: {когда (ты) будешь в Москве ; [обязательно попробуй|попробуй обязательно] [блины|блинов]}
+r: {когда (вы) будете в Москве ; [обязательно попробуйте|попробуйте обязательно] [блины|блинов]}
 E: When you're in Moscow, be sure to try blini.
-e: {when you [are in|get to|visit|go to] Moscow ; [be sure to|make sure to|make sure you|definitely|do] try [the|] [blini|blinis|bliny|crepes|Russian pancakes|pancakes]}
+e: {when you [are in|get to|visit|go to] Moscow ; [be sure to|make sure to|make sure you|definitely|do|you must|you have to] try [the|] [blini|blinis|bliny|crepes|Russian pancakes|pancakes]}
 D: 2
 W: 35 54
 
 R: Когда я путешествую, я всегда стараюсь попробовать местную кухню.
 r: {когда (я) путешествую ; (я) всегда стараюсь [попробовать|пробовать] местную кухню}
 E: When I travel, I always try to taste the local cuisine.
-e: {when I travel ; I always [try|make an effort|do my best] to [try|taste|sample] [the|] local [cuisine|food|dishes]}
+e: {when I [travel|am traveling] ; I always [try|make an effort|do my best] to [try|taste|sample] [the|] local [cuisine|food|dishes]}
 D: 3
 W: 55 63 54 25
 
@@ -367,7 +393,8 @@ r: Официант [дайте|принесите] (мне) пожалуйст�
 r: Официант пожалуйста [дайте|принесите] (мне) меню
 r: Официант меню пожалуйста
 E: Waiter, may I have the menu?
-e: Waiter [may|can|could] [I|we] [have|see] the menu (please)
+e: Waiter [may|can|could] [I|we] [have|see] [the|a] menu (please)
+e: Waiter [can|could] [I|we] get [the|a] menu (please)
 e: Waiter the menu please
 e: Waiter (please) bring [me|us] the menu
 D: 1
@@ -379,8 +406,9 @@ r: Какие напитки есть [у вас|у тебя]
 r: Какие [у вас|у тебя] (есть) напитки
 E: What drinks do you have?
 e: [What|Which] [drinks|beverages] do you have
+e: What [kind of|kinds of] [drinks|beverages] do you have
 e: What [drinks|beverages] have you got
-e: What do you have to drink
+e: What do you have [to drink|for drinks]
 D: 1
 W: 30
 
@@ -396,26 +424,28 @@ D: 1
 W: 70 71
 
 R: Попробуй баранину, здесь её очень вкусно готовят.
-r: [Попробуй|Попробуйте] баранину [здесь её|её здесь] очень [вкусно|хорошо] готовят
-r: [Попробуй|Попробуйте] баранину [здесь её|её здесь] готовят очень [вкусно|хорошо]
+r: [Попробуй|Попробуйте] баранину [здесь её|её здесь|тут её|её тут] очень [вкусно|хорошо] готовят
+r: [Попробуй|Попробуйте] баранину [здесь её|её здесь|тут её|её тут] готовят очень [вкусно|хорошо]
 E: Try the lamb; they cook it really well here.
 e: [Try|Taste] [the|some] [lamb|mutton] {here ; they [cook|make|prepare] it [very well|really well]}
+e: [Try|Taste] [the|some] [lamb|mutton] {here ; they make it [very|really] [tasty|delicious]}
 e: [Try|Taste] [the|some] [lamb|mutton] {here ; it is [cooked|made|prepared] [very well|really well]}
 D: 2
 W: 54 3
 
 R: Здесь можно заказать любое блюдо из меню.
-r: {здесь ; можно заказать любое блюдо из меню}
-r: {здесь ; [вы можете|ты можешь] заказать любое блюдо из меню}
-r: [Вы можете|Ты можешь|Можно] заказать здесь любое блюдо из меню
+r: {[здесь|тут] ; можно заказать любое блюдо из меню}
+r: {[здесь|тут] ; [вы можете|ты можешь] заказать любое блюдо из меню}
+r: [Вы можете|Ты можешь|Можно] заказать [здесь|тут] любое блюдо из меню
 E: You can order any dish on the menu here.
-e: {here ; [you|one|we] can order [any dish|anything] [on|from] the menu}
+e: {here ; [you|one|we] [can|may] order [any dish|anything] [on|from] the menu}
 D: 2
 W: 27 4 29
 
 R: Мы ждали час, но нас никто не обслужил.
 r: Мы [ждали|подождали] час [но|а] [нас никто|никто нас] не [обслужил|обслуживал]
 r: Мы час ждали [но|а] [нас никто|никто нас] не [обслужил|обслуживал]
+r: Мы [ждали час|час ждали|подождали час] но никто не обслужил нас
 E: We waited for an hour, but nobody served us.
 e: We waited (for) an hour [but|and] [nobody|no one] [served us|waited on us|came to serve us]
 e: We waited (for) an hour but we were not served
@@ -423,16 +453,17 @@ D: 2
 W: 14 33
 
 R: В Америке официанту обычно оставляют чаевые.
-r: {[в Америке|в США] ; официанту обычно оставляют чаевые}
-r: {[в Америке|в США] ; обычно [оставляют официанту чаевые|оставляют чаевые официанту|официанту оставляют чаевые]}
-r: [В Америке|В США] люди обычно [оставляют официанту чаевые|оставляют чаевые официанту]
-r: Обычно [в Америке|в США] [официанту оставляют чаевые|оставляют официанту чаевые|оставляют чаевые официанту]
+r: {[в Америке|в США] ; [официанту|официантам] обычно оставляют чаевые}
+r: {[в Америке|в США] ; обычно [оставляют официанту чаевые|оставляют чаевые официанту|официанту оставляют чаевые|оставляют официантам чаевые|оставляют чаевые официантам|официантам оставляют чаевые]}
+r: [В Америке|В США] люди обычно [оставляют официанту чаевые|оставляют чаевые официанту|оставляют официантам чаевые|оставляют чаевые официантам]
+r: Обычно [в Америке|в США] [официанту оставляют чаевые|оставляют официанту чаевые|оставляют чаевые официанту|официантам оставляют чаевые|оставляют официантам чаевые|оставляют чаевые официантам]
 E: In America, people usually leave the waiter a tip.
-e: {in [America|the US|the USA|the United States] ; [people|we] usually tip [the waiter|waiters]}
+e: {in [America|the US|the USA|the United States] ; [people|we|they] usually tip [the waiter|waiters]}
 e: {in [America|the US|the USA|the United States] ; you usually tip [the waiter|waiters|your waiter]}
-e: {in [America|the US|the USA|the United States] ; [people|we] usually leave the waiter a tip}
+e: {in [America|the US|the USA|the United States] ; [people|we|they] usually leave the waiter a tip}
 e: {in [America|the US|the USA|the United States] ; you usually leave [the waiter|your waiter] a tip}
-e: {in [America|the US|the USA|the United States] ; [people|we] usually leave [a tip|tips] for [the waiter|waiters]}
+e: {in [America|the US|the USA|the United States] ; [people|we|they] usually leave [a tip|tips] for [the waiter|waiters]}
+e: {in [America|the US|the USA|the United States] ; [waiters are|the waiter is] usually tipped}
 e: {in [America|the US|the USA|the United States] ; you usually leave [a tip|tips] for [the waiter|waiters|your waiter]}
 D: 2
 W: 41 71 70
@@ -440,20 +471,20 @@ W: 41 71 70
 # mix | Mixed review | This lesson's words with conditions, clauses, cases and numbers from earlier lessons
 
 R: Если рейс отменят, мы вернёмся в отель.
-r: {если [рейс отменят|рейс будет отменён|отменят рейс] ; мы [вернёмся (обратно)|поедем обратно] [в отель|в гостиницу]}
-r: Если [рейс отменят|рейс будет отменён|отменят рейс] то мы [вернёмся (обратно)|поедем обратно] [в отель|в гостиницу]
+r: {если [рейс отменят|рейс будет отменён|рейс отменён|отменят рейс] ; мы [вернёмся (обратно)|поедем обратно] [в отель|в гостиницу]}
+r: Если [рейс отменят|рейс будет отменён|рейс отменён|отменят рейс] то мы [вернёмся (обратно)|поедем обратно] [в отель|в гостиницу]
 E: If the flight is canceled, we'll go back to the hotel.
-e: {if [the|our] flight [is canceled|gets canceled] ; we will [go back|return|come back|get back|head back] to the hotel}
-e: {if they cancel [the|our] flight ; we will [go back|return|come back|get back|head back] to the hotel}
+e: {if [the|our] flight [is canceled|gets canceled] ; we [will|are going to] [go back|return|come back|get back|head back] to the hotel}
+e: {if they cancel [the|our] flight ; we [will|are going to] [go back|return|come back|get back|head back] to the hotel}
 D: 2
 W: 59 39 7 38
 
 R: Таможенники проверили багаж всех пассажиров.
-r: Таможенники [проверили|проверяли] [багаж всех пассажиров|у всех пассажиров багаж|багаж у всех пассажиров]
+r: Таможенники [проверили|проверяли] [багаж всех пассажиров|у всех пассажиров багаж|багаж у всех пассажиров|весь багаж пассажиров]
 E: The customs officers checked all the passengers' luggage.
-e: [The|] customs [officers|officials|agents] [checked|inspected] [all the|all] passengers' [luggage|baggage|bags]
-e: [The|] customs [officers|officials|agents] [checked|inspected] the [luggage|baggage|bags] of all (the) passengers
-e: [The|] customs [officers|officials|agents] [checked|inspected] [every passenger's|everyone's] [luggage|baggage|bags]
+e: [The|] customs [officers|officials|agents] [checked|inspected] [all the|all|all of the] passengers' [luggage|baggage|bags]
+e: [The|] customs [officers|officials|agents] [checked|inspected] the [luggage|baggage|bags] of [all the|all|all of the] passengers
+e: [The|] customs [officers|officials|agents] [checked|inspected] every passenger's [luggage|baggage|bags]
 D: 2
 W: 66 0 42
 
@@ -462,13 +493,14 @@ r: {из-за задержки рейса ; мы опоздали на пере�
 r: Мы из-за задержки рейса опоздали на пересадку
 E: Because of the flight delay, we missed our connection.
 e: {[because of|due to] the [flight delay|delay of the flight|flight's delay|delayed flight] ; we [missed|were late for] [our|the] [connection|connecting flight|transfer]}
+e: {because [the|our] flight was delayed ; we [missed|were late for] [our|the] [connection|connecting flight|transfer]}
 D: 2
 W: 22 59 45
 
 R: Мой отец служил в армии за рубежом и много путешествовал.
 r: (Мой) [отец|папа] служил [в армии за рубежом|за рубежом в армии|в армии за границей|за границей в армии] и много [путешествовал|ездил]
 E: My father served in the army abroad and traveled a lot.
-e: My [father|dad] served [in the army abroad|abroad in the army|in the army overseas|overseas in the army] and [traveled a lot|did a lot of traveling|traveled a great deal|traveled extensively]
+e: My [father|dad] served [in the army abroad|abroad in the army|in the army overseas|overseas in the army] and (he) [traveled a lot|did a lot of traveling|traveled a great deal|traveled extensively]
 D: 2
 W: 19 55
 
@@ -477,22 +509,23 @@ r: {[две|2] недели ; мы путешествовали по остро�
 r: {[две|2] недели ; мы путешествовали [на теплоходе|на корабле] по островам}
 r: Мы [две|2] недели путешествовали [по островам [на теплоходе|на корабле]|[на теплоходе|на корабле] по островам]
 E: For two weeks we traveled around the islands by ship.
-e: {for two weeks ; we traveled [around|among|through|between] the islands [by ship|on a ship|by boat|on a boat|by steamship|on a steamship]}
+e: {for two weeks ; we traveled [around|among|through|between|] the islands [by ship|on a ship|by boat|on a boat|by steamship|on a steamship]}
 e: {for two weeks ; we traveled [by ship|on a ship|by boat|on a boat] [around|among|through|between] the islands}
 e: We spent two weeks traveling [around|among|through|between] the islands [by ship|on a ship|by boat|on a boat]
 D: 2
 W: 55 37
 
 R: Как только мы доберёмся до отеля, я тебе позвоню.
-r: {как только мы [доберёмся [до отеля|до гостиницы|в отель|в гостиницу]|приедем [в отель|в гостиницу]] ; я [тебе позвоню|позвоню тебе|вам позвоню|позвоню вам]}
+r: {как только (мы) [доберёмся [до отеля|до гостиницы|в отель|в гостиницу]|приедем [в отель|в гостиницу]] ; я [тебе позвоню|позвоню тебе|вам позвоню|позвоню вам]}
 E: As soon as we get to the hotel, I'll call you.
 e: {as soon as we [get to|reach|make it to|arrive at] the hotel ; I will [call you|phone you|give you a call]}
 D: 3
 W: 10 38
 
 R: Туристам, которые предпочитают нежирную пищу, мы советуем курицу или рыбу.
-r: {туристам которые предпочитают нежирную [пищу|еду] ; (мы) советуем [курицу или рыбу|рыбу или курицу]}
+r: {туристам [которые предпочитают|предпочитающим] нежирную [пищу|еду] ; (мы) советуем [курицу или рыбу|рыбу или курицу]}
+r: Мы советуем туристам [которые предпочитают|предпочитающим] нежирную [пищу|еду] [курицу или рыбу|рыбу или курицу]
 E: For tourists who prefer lean food, we recommend chicken or fish.
-e: {[for|to] tourists who prefer [lean|low fat|non fatty|non greasy] [food|foods] ; we [recommend|suggest] chicken or fish}
+e: {[for|to] tourists [who|that] prefer [lean|low fat|non fatty|non greasy] [food|foods] ; we [recommend|suggest] [chicken or fish|fish or chicken]}
 D: 3
 W: 68 52 17 48 61 23

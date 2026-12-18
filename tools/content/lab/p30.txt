@@ -1,7 +1,7 @@
 @ Памятка перед операцией | памятка | Instructions before an operation
-Ваша операция назначена на среду, 9:00.
+Ваша операция назначена на сре'ду, 9:00.
 Во вторник поужинайте не позже 19:00, ужин должен быть лёгким. После полуночи нельзя ни есть, ни пить, даже воду. Если вы постоянно принимаете лекарства от давления, примите их утром как обычно и запейте одним глотком воды — это единственное исключение.
-В среду приезжайте к 7:30. Возьмите с собой паспорт и результаты анализов. Украшения и часы оставьте дома.
+В сре'ду приезжайте к 7:30. Возьмите с собой паспорт и результаты анализов. Украшения и часы оставьте дома.
 После операции вы проведёте в больнице одну ночь. Домой вас должен забрать взрослый родственник или друг: садиться за руль нельзя целые сутки.
 Если накануне у вас поднялась температура или начался кашель, позвоните нам: операцию, возможно, придётся перенести.
 = Your operation is scheduled for Wednesday at 9:00.
@@ -9,7 +9,7 @@
 = On Wednesday arrive by 7:30. Bring your passport and your test results with you. Leave jewelry and watches at home.
 = After the operation you will spend one night in the hospital. An adult relative or friend must pick you up: you may not drive for a full twenty-four hours.
 = If on the day before you develop a temperature or a cough, call us: the operation may have to be postponed.
-* назначена — scheduled; поужинать — to have supper; лёгкий — light; полночь — midnight; постоянно — regularly; давление — blood pressure; запить — to wash down; глоток — sip; исключение — exception; украшение — jewelry; забрать — to pick up; взрослый — adult; садиться за руль — to get behind the wheel; сутки — twenty-four hours; накануне — the day before; возможно — possibly; перенести — to postpone
+* назначена — scheduled; поужинать — to have supper; лёгкий — light; полночь — midnight; постоянно — regularly; давление — blood pressure; запить — to wash down; глоток — sip; исключение — exception; украшение — jewelry; забрать — to pick up; взрослый — adult; садиться за руль — to get behind the wheel; сутки — twenty-four hours; накануне — the day before; возможно — possibly; перенести — to postpone; целые сутки — a full twenty-four hours
 ? [infer] A patient takes blood-pressure tablets every day. What may he swallow on Wednesday morning?
 + His usual tablets with one sip of water. // «Это единственное исключение».
 ~ The tablets he takes every morning. // True, but the leaflet also allows one sip of water to wash them down.
@@ -62,7 +62,7 @@ x A new medicine. // No medicine is mentioned.
 ~ He kept going back to smoking after a while. // True, but the phrase gives the length: a month.
 - He smoked one pack a month. // The phrase is about how long he held out, not about how much he smoked.
 x He needed a month to prepare for each attempt. // The month is how long each attempt lasted.
-^ бросал шесть раз
+^ Каждый раз меня хватало на месяц
 ? [infer] Why did the doctor say «бросать курить вам не надо»?
 + To change how the narrator saw himself. // He goes on: «вы просто больше не курите».
 ~ He did not mean that the narrator could keep smoking. // True, but it says only what he did not mean, not what he was aiming at.

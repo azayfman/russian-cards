@@ -10,7 +10,7 @@ W: 41 6
 R: От кого этот подарок?
 E: Who is this present from?
 e: [Who|Whom] is this [present|gift] from
-e: From [whom|who] is this [present|gift]
+e: From whom is this [present|gift]
 D: 1
 W: 27
 
@@ -43,12 +43,13 @@ W: 13 6
 R: Я иду не из магазина, а от соседа.
 r: Я [иду|еду] не из магазина , а от [[моего|своего|] соседа|[моей|своей|] соседки]
 r: Я не из магазина [иду|еду] , а от [[моего|своего|] соседа|[моей|своей|] соседки]
+r: Я [иду|еду] от [[моего|своего|] соседа|[моей|своей|] соседки] , а не из магазина
 E: I am coming not from the store but from my neighbor's.
 e: I am [coming|walking|coming back] not from the [store|shop] [but|but rather] from [my|the|a|our] [neighbor's|neighbor's place|neighbor's house|neighbor]
 e: I am not [coming|walking|coming back] from the [store|shop] [but|but rather] from [my|the|a|our] [neighbor's|neighbor's place|neighbor's house|neighbor]
 e: I am not coming from the [store|shop] I am coming from [my|the|a|our] [neighbor's|neighbor's place|neighbor's house|neighbor]
 e: I am not walking from the [store|shop] I am walking from [my|the|a|our] [neighbor's|neighbor's place|neighbor's house|neighbor]
-e: I am [coming|walking] from [my|the|a|our] [neighbor's|neighbor's place|neighbor's house|neighbor] not from the [store|shop]
+e: I am [coming|walking] from [my|the|a|our] [neighbor's|neighbor's place|neighbor's house|neighbor] not [from|] the [store|shop]
 D: 2
 W: 27 10
 
@@ -74,9 +75,9 @@ D: 1
 W: 52 48
 
 R: Вчера мы были у Анны.
-r: {вчера ; мы были у Анны (дома)}
-r: Мы вчера были у Анны (дома)
-r: Мы были вчера у Анны (дома)
+r: {вчера ; мы были [у Анны|у Анны дома|дома у Анны]}
+r: Мы вчера были [у Анны|у Анны дома|дома у Анны]
+r: Мы были вчера [у Анны|у Анны дома|дома у Анны]
 E: Yesterday we were at Anna's.
 e: {yesterday ; we were (over) at [Anna's|Anna's place|Anna's house|Anna's home]}
 e: {yesterday ; we [visited|were visiting] Anna}
@@ -90,6 +91,7 @@ r: Девочка сидит рядом [с бабушкой|со своей б�
 E: The girl is sitting near her grandmother.
 e: The [girl|little girl] [is sitting|sits|is seated] [near|next to|by|beside|close to] [her grandmother|her grandma|her granny|Grandmother|Grandma|the grandmother]
 e: The [girl's|little girl's] sitting [near|next to|by|beside|close to] [her grandmother|her grandma|her granny|Grandmother|Grandma|the grandmother]
+e: A [girl|little girl] [is sitting|sits] [near|next to|by|beside|close to] her [grandmother|grandma|granny]
 D: 1
 W: 24 45
 
@@ -104,6 +106,8 @@ W: 24 17
 R: Ты купил этот велосипед у соседа?
 r: [Ты купил|Ты купила|Ты покупал|Ты покупала] {этот велосипед ; у [[твоего|своего|] соседа|[твоей|своей|] соседки]}
 r: [Вы купили|Вы покупали] {этот велосипед ; у [[вашего|своего|] соседа|[вашей|своей|] соседки]}
+r: Этот велосипед [ты купил|ты купила|ты покупал|ты покупала] у [[твоего|своего|] соседа|[твоей|своей|] соседки]
+r: Этот велосипед [вы купили|вы покупали] у [[вашего|своего|] соседа|[вашей|своей|] соседки]
 E: Did you buy this bicycle from your neighbor?
 e: [Did you buy|Have you bought] this [bicycle|bike] from [your|the|a|our] neighbor
 D: 2
@@ -141,6 +145,7 @@ W: 2 19
 R: Ты поедешь отсюда на вокзал на автобусе или на такси?
 r: [Ты поедешь|Вы поедете] {отсюда ; на вокзал} на автобусе или (на) такси
 r: [Ты отсюда поедешь|Вы отсюда поедете|Отсюда ты поедешь|Отсюда вы поедете] на вокзал на автобусе или (на) такси
+r: Отсюда на вокзал [ты поедешь|вы поедете] на автобусе или (на) такси
 E: Will you go from here to the train station by bus or by taxi?
 e: [Will you go|Are you going|Are you going to go|Will you ride|Will you travel|Will you be going] {from here ; to the [station|train station|railroad station|railway station|terminal]} by bus or [by|] [taxi|cab]
 e: [Will you take|Are you going to take|Are you taking] [a|the] bus or a [taxi|cab] {from here ; to the [station|train station|railroad station|railway station|terminal]}
@@ -232,6 +237,7 @@ r: Мы постояли [немного|] на берегу
 E: We stood on the shore for a little while.
 e: We stood {on the [shore|bank] ; [for a bit|for a little|for a little bit|for a while|for a little while|for a short while|for a short time|for some time|a bit|a little|a little bit|a while|a little while|briefly]}
 e: We briefly stood on the [shore|bank]
+e: [For a bit|For a little bit|For a while|For a little while|For a short while|For a short time|For some time] we stood on the [shore|bank]
 D: 1
 W: 49
 
@@ -249,6 +255,7 @@ r: Борис [немного постоял на остановке|посто�
 E: Boris stood at the bus stop for a while and then went on foot.
 e: Boris stood {at the [bus stop|stop] ; [for a while|for a bit|for a little|for a little while|for a little bit|for some time|for a short while|a while|a bit|a little|a little while|briefly]} [and then|then|and|and afterwards|and after that|but then] [he|] [went on foot|walked|set off on foot|left on foot|started walking|went off on foot]
 e: Boris stood at the [bus stop|stop] [and then|then|and afterwards|and after that|but then] [he|] [went on foot|walked|set off on foot|left on foot|started walking|went off on foot]
+e: [For a while|For a bit|For a little while|For a little bit|For some time|For a short while] Boris stood at the [bus stop|stop] [and then|then|and afterwards|and after that|but then] [he|] [went on foot|walked|set off on foot|left on foot|started walking|went off on foot]
 D: 2
 W: 49 10
 
@@ -309,6 +316,7 @@ R: Письмо от Нины лежит на столе в твоей комн�
 r: Письмо от Нины лежит {на столе ; [в твоей комнате|в вашей комнате|у тебя в комнате|у вас в комнате]}
 E: The letter from Nina is lying on the table in your room.
 e: [The letter from Nina|Nina's letter] [is lying|is|lies|is sitting] on the [table|desk] in your room
+e: A letter from Nina [is lying|is|lies|is sitting] on the [table|desk] in your room
 D: 2
 W: 17 27
 
@@ -328,7 +336,7 @@ E: I am going on leave in a week.
 e: {in [a|one] week ; I [am going on|go on|am taking|am starting|start|am going to go on|am going to take] [leave|vacation|my leave|my vacation]}
 e: {in [a|one] week ; I [am taking|will take] a vacation}
 e: {in [a|one] week ; I will [go on|take|start] [leave|vacation|my leave|my vacation]}
-e: {[a|one] week from now ; I [am going on|am taking|am starting] [leave|vacation|my leave|my vacation]}
+e: {[a|one] week from now ; I [am going on|am taking|am starting|go on|will go on|will take|will start|am going to go on|am going to take] [leave|vacation|my leave|my vacation]}
 D: 1
 W: 31 53
 
@@ -346,7 +354,7 @@ W: 30
 R: Как долго тебе нужно быть в командировке?
 r: [Как долго|Сколько времени|Сколько] [тебе|вам] [нужно|надо] быть в командировке
 E: How long do you need to be on your business trip?
-e: [How long|For how long] [do you need to|do you have to|must you] be [on your business trip|on the business trip|on a business trip|on TDY|on your TDY|TDY|away on business|on business|away on a business trip|away on your business trip]
+e: [How long|For how long] [do you need to|do you have to|must you] be [on your business trip|on the business trip|on a business trip|on TDY|on your TDY|TDY|away on business|away on a business trip|away on your business trip]
 D: 2
 W: 23 14
 
@@ -364,6 +372,7 @@ r: Мы [жили на западе [год|один год]|[год|один г
 E: We lived in the west for a year, and in a month we will go east for two years.
 e: We lived [in the west for [a|one] year|for [a|one] year in the west|[a|one] year in the west|in the west [a|one] year|out west for [a|one] year] [and|but] [in [a|one] month|a month from now] we [will go|are going|will be going|will head|are heading|will travel|are going to go] [east|to the east|back east|out east] for two years
 e: We lived [in the west for [a|one] year|for [a|one] year in the west|[a|one] year in the west|in the west [a|one] year|out west for [a|one] year] [and|but] we [will go|are going|will be going|will head|are heading|will travel|are going to go] [east|to the east|back east|out east] for two years [in [a|one] month|a month from now]
+e: For [a|one] year we lived [in the west|out west] [and|but] [[in [a|one] month|a month from now] we [will go|are going|will be going|will head|are heading|will travel|are going to go] [east|to the east|back east|out east] for two years|we [will go|are going|will be going|will head|are heading|will travel|are going to go] [east|to the east|back east|out east] for two years [in [a|one] month|a month from now]]
 D: 3
 W: 7 53 6 5
 
@@ -374,6 +383,7 @@ r: Мы [ехали|ездили] (на машине) полтора часа
 r: Мы полтора часа [ехали|ездили] (на машине)
 E: We drove for an hour and a half.
 e: We [drove|rode|traveled|were driving|were riding|were traveling|were on the road] (for) [an hour and a half|one and a half hours|1.5 hours|ninety minutes|an hour and thirty minutes]
+e: For [an hour and a half|one and a half hours|1.5 hours|ninety minutes|an hour and thirty minutes] we [drove|rode|traveled|were driving|were riding|were traveling|were on the road]
 D: 1
 W: 36 6
 

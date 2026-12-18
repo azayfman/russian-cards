@@ -5,13 +5,14 @@ r: Её интересуют картины
 r: Ей интересны картины
 E: She is interested in paintings.
 e: She [is interested in|has an interest in|takes an interest in] [paintings|pictures]
+e: [Paintings|Pictures] interest her
 D: 1
 W: 19
 
 R: Ты уже познакомился с соседями?
-r: Ты уже [познакомился|познакомилась] [с|со своими] соседями
-r: Вы уже познакомились [с|со своими] соседями
-r: [Ты [с|со своими] соседями уже [познакомился|познакомилась]|Вы [с|со своими] соседями уже познакомились]
+r: Ты уже [познакомился|познакомилась] [с|со своими|с твоими] соседями
+r: Вы уже познакомились [с|со своими|с вашими] соседями
+r: [Ты [с|со своими|с твоими] соседями уже [познакомился|познакомилась]|Вы [с|со своими|с вашими] соседями уже познакомились]
 r: [С|Со своими] соседями [ты уже [познакомился|познакомилась]|вы уже познакомились]
 r: Уже [познакомился|познакомилась|познакомились] [с|со своими] соседями
 E: Have you met the neighbors yet?
@@ -29,8 +30,8 @@ W: 26.60
 R: Лестница находится между спальнями.
 r: Лестница [находится|расположена|] между спальнями
 E: The staircase is between the bedrooms.
-e: The [staircase|stairway] is [located|situated|] between the bedrooms
-e: The stairs are [located|situated|] between the bedrooms
+e: The [staircase|stairway] is [located|situated|] [between|in between] the bedrooms
+e: The stairs are [located|situated|] [between|in between] the bedrooms
 D: 1
 W: 32 64
 
@@ -41,6 +42,7 @@ e: {there is a [cabinet|bookcase|wardrobe|cupboard] with books ; in the living r
 e: A [cabinet|bookcase|wardrobe|cupboard] with books [stands|is] in the living room
 e: In the living room [stands|is] a [cabinet|bookcase|wardrobe|cupboard] with books
 e: The living room has a [cabinet|bookcase|wardrobe|cupboard] with books
+e: There is a [cabinet|bookcase|wardrobe|cupboard] with books standing in the living room
 D: 2
 W: 7
 
@@ -51,7 +53,7 @@ r: [С|Вместе с|С нашими|Со своими|Вместе с наш�
 r: Мы [с|вместе с] [друзьями и родственниками|родственниками и друзьями|друзьями и родными|родными и друзьями|друзьями и с родственниками|друзьями и с родными] [отметили|отмечали|отпраздновали|праздновали] [наше|своё|] новоселье
 E: We celebrated our housewarming with friends and relatives.
 e: We [celebrated|had] [our|the] [housewarming|house warming] [party|] [with|together with] [our|] [friends and relatives|friends and family|relatives and friends|family and friends]
-e: We had a [housewarming|house warming] party [with|together with] [our|] [friends and relatives|friends and family|relatives and friends|family and friends]
+e: We had a [housewarming|house warming] [party|] [with|together with] [our|] [friends and relatives|friends and family|relatives and friends|family and friends]
 D: 2
 W: 38
 
@@ -65,6 +67,7 @@ e: Nina [is having|has] [guests|company] over [together with|with|along with] he
 e: Nina and her daughters [are entertaining|entertain|are receiving|receive] [guests|the guests|company] [together|]
 e: Nina and her daughters [are hosting|host] [guests|the guests] [together|]
 e: Nina [together with|along with] her daughters [is entertaining|entertains|is receiving|receives|is hosting|hosts] [guests|the guests]
+e: [Together with|Along with] her daughters Nina [is entertaining|entertains|is receiving|receives|is hosting|hosts] [guests|the guests]
 D: 2
 W: 51
 
@@ -162,8 +165,8 @@ D: 1
 W: 38
 
 R: Говорят, что аренда здесь очень дорогая.
-r: [Они|] говорят, [что|] [аренда здесь|аренда тут|здесь аренда|тут аренда] очень дорогая
-r: [Они|] говорят, [что|] [здесь|тут] очень дорогая аренда
+r: Говорят, [что|] [аренда здесь|аренда тут|здесь аренда|тут аренда] очень дорогая
+r: Говорят, [что|] [здесь|тут] очень дорогая аренда
 E: They say that rent is very expensive here.
 e: [They say|People say|It is said] [that|] [rent|the rent] [here is very [expensive|high]|is very [expensive|high] here]
 e: [They say|People say|It is said] [that|] [it is very expensive to rent here|renting here is very expensive|renting is very expensive here]
@@ -181,6 +184,7 @@ r: В этой гостинице не курят
 E: Smoking is prohibited in this hotel.
 e: {smoking is [prohibited|forbidden|not allowed|not permitted|banned] ; in this hotel}
 e: {they [prohibit|forbid|do not allow|do not permit|ban] smoking ; in this hotel}
+e: {they do not let [you|people] smoke ; in this hotel}
 e: It is [prohibited|forbidden] to smoke in this hotel
 e: [You are|One is] not allowed to smoke in this hotel
 e: [No smoking is allowed|There is no smoking] in this hotel
@@ -317,7 +321,7 @@ D: 2
 W: 7 41 76
 
 R: В старой квартире окна выходили на лес.
-r: [В старой квартире окна|Окна в старой квартире|Окна старой квартиры] выходили на лес
+r: [В старой квартире окна|Окна в старой квартире|Окна старой квартиры] выходили [на|в] лес
 E: In the old apartment the windows faced the forest.
 e: {in [the|our|my] old [apartment|flat] ; the windows [faced|used to face|overlooked|used to overlook|looked out on|looked out onto|looked onto|looked out at|looked out over] [the forest|the woods|a forest]}
 e: The windows [in|of] [the|our|my] old [apartment|flat] [faced|used to face|overlooked|used to overlook|looked out on|looked out onto|looked onto|looked out at|looked out over] [the forest|the woods|a forest]
@@ -387,7 +391,7 @@ R: Сначала я приму ванну, а потом приготовлю �
 r: [Сначала я|Я сначала|Сначала] приму ванну, [а|и|] [потом|затем] [я|] [приготовлю|сделаю] ужин
 E: First I'll take a bath, and then I'll make dinner.
 e: First [I will|I am going to] [take|have] a bath [and then|then|and after that|and afterwards] [I will|I am going to|] [make|cook|fix|prepare] [dinner|supper]
-e: [I will|I am going to] [first take a bath|take a bath first] [and then|then|and after that|and afterwards] [I will|I am going to|] [make|cook|fix|prepare] [dinner|supper]
+e: [I will|I am going to] [first [take|have] a bath|[take|have] a bath first] [and then|then|and after that|and afterwards] [I will|I am going to|] [make|cook|fix|prepare] [dinner|supper]
 D: 3
 W: 3
 
@@ -424,6 +428,7 @@ R: Нельзя верить всем объявлениям.
 r: Нельзя верить [всем объявлениям|каждому объявлению|всей рекламе]
 r: [Всем объявлениям|Каждому объявлению|Всей рекламе] верить нельзя
 r: Верить [всем объявлениям|каждому объявлению|всей рекламе] нельзя
+r: Не [всем объявлениям|каждому объявлению|всей рекламе] можно верить
 E: You can't believe all the ads.
 e: [You|One] [can't|shouldn't|mustn't] [believe|trust] [all the ads|all ads|all of the ads|every ad|all the advertisements|all advertisements|all of the advertisements|every advertisement|all the classified ads|all classified ads|every classified ad|all the announcements|every announcement]
 D: 2
@@ -433,7 +438,7 @@ R: Мы поверили соседям и не проверили догово�
 r: Мы [поверили|верили] [соседям|нашим соседям|своим соседям] и не [проверили|проверяли] [договор|договора]
 r: Мы [поверили|верили] [соседям|нашим соседям|своим соседям] и договор не [проверили|проверяли]
 E: We believed the neighbors and didn't check the contract.
-e: We [believed|trusted] [the|our] neighbors and did not [check|verify|look over|review] the [contract|agreement|lease]
+e: We [believed|trusted] [the|our] neighbors and [we|] did not [check|verify|look over|review] the [contract|agreement|lease]
 D: 2
 W: 5 10
 

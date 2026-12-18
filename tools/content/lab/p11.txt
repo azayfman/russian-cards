@@ -8,16 +8,16 @@
 = He loves the dog very much. It is old and walks slowly, so we do not walk far. Sasha says that it is the dog that takes the walk, and we merely walk alongside.
 = I think that Sasha is a good doctor. He knows how to listen. Even when I talk about bookkeeping.
 * занят — busy; обычно — usually; собака — dog; рядом — alongside; уметь — to know how; бухгалтерия — bookkeeping
-? [infer] What does Sasha do when asked about the hospital?
-+ He gives a short answer and changes the subject to his dog. // «Как всегда» — и рассказывает о своей собаке.
-~ He avoids the subject. // True, but the text shows how.
-- He tells long and funny stories about his patients and the doctors. // He does not like talking about work.
+? [detail] What does Sasha do when asked about the hospital?
++ He says «As always» and talks about his dog. // «Как всегда» — и рассказывает о своей собаке.
+~ He avoids the subject of the hospital. // True, but the text shows how.
+- He tells funny stories about his patients. // He does not like talking about work.
 x He gets angry. // He is «очень добрый» and simply changes the subject.
 ^ он отвечает: «Как всегда» — и рассказывает о своей собаке
 ? [cause] Why do they not walk far?
 + Sasha's dog is old and slow. // «Она старая и ходит медленно, поэтому…»
 ~ Because of the dog. // True, but the text says what about the dog.
-- Sasha is always busy. // He is busy at work, but on Saturday they walk.
+- Sasha is always busy at the hospital. // He is busy at work, but on Saturday they walk.
 x The narrator does not like walking. // Nothing suggests it.
 ^ Она старая и ходит медленно, поэтому мы гуляем недалеко
 ? [infer] Why does the narrator think Sasha is a good doctor?
@@ -27,8 +27,8 @@ x The narrator does not like walking. // Nothing suggests it.
 x Because he works on Saturdays. // On Saturdays he goes for a walk.
 ^ Он умеет слушать
 ? [tone] What is the tone of Sasha's remark about who is taking the walk?
-+ Affectionate humor about the old dog setting the pace. // «Это она гуляет, а мы только ходим рядом».
-~ Joking. // True, and the joke shows his fondness for the dog.
++ Fond humor about the old dog. // «Это она гуляет, а мы только ходим рядом».
+~ Joking, about who leads whom. // True, and the joke shows his fondness for the dog.
 - Complaining about the dog. // He loves it very much.
 x Serious instruction. // It is a joke.
 ^ Саша говорит, что это она гуляет, а мы только ходим рядом

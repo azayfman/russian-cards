@@ -64,7 +64,7 @@ const PFS = `precision mediump float;varying vec4 c;varying float r,k;void main(
 const MAXP = 260, STRIDE = 9;
 const st = { gl: null, cv: null, ok: false, prog: null, pprog: null, u: {}, pu: {}, tex: null, dtex: null, img: [1, 1], theme: null, raf: 0, last: 0, t: 0, dpr: 1, scale: .75, w: 0, h: 0,
   par: [0, 0], parT: [0, 0], tilt: [0, 0], flash: 0, flashX: .5, flashQ: [], pulse: 0, tap: [.5, .5], tapT: -9, ps: [], buf: null, vbuf: null, slow: 0, frames: 0, visible: true, sesDim: 0, listeners: {},
-  boltAt: -9e9, texFor: null, stillFor: null, failed: false, prev: 0, ivMin: 16.7, ivCur: 1e9, ivN: 0, gov: '' };
+  boltAt: -9e9, texFor: null, stillFor: null, failed: false, loading: null, prev: 0, ivCur: 1e9, dts: [], gov: '' };
 // Reduce motion: the app's own switch, Focus mode, or the phone's setting. The painting then holds still and nothing flashes.
 const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
 export const rmNow = () => !!(S.reduceMotion || S.focusMode || (mq && mq.matches));
@@ -92,7 +92,7 @@ export function initFx(canvas) {
     st.ok = true;
   } catch (e) { st.ok = false; st.gl = null; }
   resize(); if (st.wired) return st.ok; st.wired = true;          // listeners are attached once, even if the GL context is rebuilt
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => { resize(); kick(); });          // a resized canvas is blank until it is drawn again, also when the loop rests
   document.addEventListener('visibilitychange', () => { st.visible = !document.hidden; kick(); });
   if (mq) { const ch = () => { applyParams(); kick(); }; mq.addEventListener ? mq.addEventListener('change', ch) : mq.addListener && mq.addListener(ch); }
   // a session opening or closing decides whether the painting can be seen; the loop rests while it cannot
@@ -113,9 +113,9 @@ let loadTok = 0;
 export async function setTheme(theme, force) {
   if (!force && st.theme && st.theme.id === theme.id) { applyParams(); return; }
   const tok = ++loadTok; const still = document.getElementById('bgimg'); const dir = 'themes/' + theme.id + '/';
-  st.cv.classList.remove('on');
-  if (still) { still.style.backgroundImage = `url(${dir}thumb.webp)`; still.style.backgroundPosition = (theme.focus * 100) + '% 50%'; still.classList.add('on'); }
-  st.theme = theme; st.ps.length = 0; st.flashQ.length = 0; st.flash = 0; st.stillFor = null; st.failed = false; st.loading = null;
+  st.cv.classList.remove('on'); const keep = st.stillFor === theme.id;      // the full still of this painting is already up: keep it
+  if (still) { if (!keep) still.style.backgroundImage = `url(${dir}thumb.webp)`; still.style.backgroundPosition = (theme.focus * 100) + '% 50%'; still.classList.add('on'); }
+  st.theme = theme; st.ps.length = 0; st.flashQ.length = 0; st.flash = 0; if (!keep) st.stillFor = null; st.failed = false; st.loading = null;
   if (!st.ok || !S.fx || S.focusMode) { showStill(); stop(); return; }
   st.loading = theme.id;
   try {
@@ -142,7 +142,7 @@ function showStill() {
 let stillT = 0;
 export function applyParams() {
   st.fx = (st.theme && st.theme.fx) || {};
-  const gov = (S.fxFps || 60) + '/' + S.fxQuality; if (gov !== st.gov) { st.gov = gov; st.autoScale = 0; st.frames = st.slow = 0; }      // a new limit or quality starts the auto quality afresh
+  const gov = (S.fxFps || 60) + '/' + S.fxQuality; if (gov !== st.gov) { st.gov = gov; st.autoScale = 0; st.dts = []; st.ivCur = 1e9; }      // a new limit or quality starts the auto quality afresh
   if (!S.fx || S.focusMode) { stop(); clearTimeout(stillT); showStill(); st.cv.classList.remove('on'); return; }
   if (!st.ok || !st.theme) return;
   if (!st.tex || st.texFor !== st.theme.id) { if (!st.failed && st.loading !== st.theme.id) setTheme(st.theme, true); return; }      // turned on after starting with it off: load it now
@@ -208,24 +208,31 @@ export function pulse(v) { if (rmNow()) return; st.pulse = v; kick(); }
 export function tapRipple(x, y) { if (!S.fxTouch || !st.ok || rmNow()) return; st.tap = [x, y]; st.tapT = st.t; }
 // One soft swell of light per bolt, at most one bolt every 3 s, and none at all under reduce motion. The old bolt was a
 // strobe of up to four full-screen flashes in under half a second (above the three-flashes-a-second limit for photosensitivity).
+// Returns whether a bolt was shown, so thunder only follows a flash that happened.
 export function lightning(x) {
-  if (rmNow() || !S.fxLight) return; const now = Date.now(); if (now - st.boltAt < 3000) return; st.boltAt = now;
-  st.flashQ.push({ t: st.t, x: x ?? Math.random() }); kick();
+  if (!st.ok || rmNow() || !S.fxLight) return false; const now = Date.now(); if (now - st.boltAt < 3000) return false; st.boltAt = now;
+  st.flashQ.push({ t: st.t, x: x ?? Math.random() }); kick(); return true;
 }
-const BOLT_RISE = .12, BOLT_FALL = .38, BOLT_MAX = .14;          // seconds up, seconds down, light added at the brightest
-const boltAt = a => a < BOLT_RISE ? a / BOLT_RISE : Math.max(0, 1 - (a - BOLT_RISE) / BOLT_FALL) ** 2;
+const BOLT_RISE = .12, BOLT_FALL = .38, BOLT_MAX = .14;          // seconds up, seconds down, light added at the brightest (about +0.15 at most)
+const swell = a => a < BOLT_RISE ? a / BOLT_RISE : Math.max(0, 1 - (a - BOLT_RISE) / BOLT_FALL) ** 2;
 export function setTilt(x, y) { st.tilt[0] = clamp(x, -1, 1); st.tilt[1] = clamp(y, -1, 1); }
 export function onFx(ev, fn) { (st.listeners[ev] ??= []).push(fn); }
 const emit = (ev, a) => (st.listeners[ev] || []).forEach(f => { try { f(a); } catch (e) { } });
 
 function frame(now) {
   st.raf = requestAnimationFrame(frame);
-  const cap = S.fxFps || 60, minDt = 1000 / cap - 2;
-  if (st.last && now - st.last < minDt) return;
+  // the gap between animation frames shows the display's own rate (30 Hz in Low Power Mode); measured before frames are skipped for the limit
+  const raw = now - st.prev; st.prev = now; if (raw > 4 && raw < 200) st.ivCur = Math.min(st.ivCur, raw);
+  const rest = !live(); if (rest) stop();          // nothing moves or nothing shows: this frame is drawn, then the loop rests until kick()
+  // behind a study session the painting sits under a scrim and a blur: 30 frames a second look the same there and cost half
+  const cap = Math.min(S.fxFps || 60, body().contains('in-session') ? 30 : 120), minDt = 1000 / cap - 2; if (cap !== st.capWas) { st.capWas = cap; st.dts = []; }
+  if (!rest && st.last && now - st.last < minDt) return;
   let dt = st.last ? (now - st.last) / 1000 : .016; st.last = now; if (dt > .1) dt = .1;
-  // adaptive resolution: if frames run long, render fewer pixels
-  if (S.fxQuality === 'auto') { st.frames++; if (dt > .024) st.slow++; if (st.frames >= 90) { const r = st.slow / st.frames; if (r > .35 && (st.autoScale || .7) > .4) { st.autoScale = (st.autoScale || .7) - .12; resize(); } else if (r < .03 && (st.autoScale || .7) < .8) { st.autoScale = (st.autoScale || .7) + .05; resize(); } st.frames = st.slow = 0; } }
-  const rm = S.reduceMotion; const I = rm ? 0 : clamp(S.fxIntensity, 0, 1.6);
+  // adaptive resolution: if frames run long, render fewer pixels. Long means late against both the limit asked for and the
+  // display's own rate, so a 30 fps limit or a 30 Hz display is not taken for a slow phone.
+  if (S.fxQuality === 'auto' && !rest) { st.dts.push(dt * 1000); if (st.dts.length >= 90) { const exp = Math.max(1000 / cap, st.ivCur < 1e9 ? st.ivCur : 0), r = st.dts.filter(d => d > exp * 1.5).length / st.dts.length, a = st.autoScale || .7; st.dts = []; st.ivCur = 1e9;
+    if (r > .35 && a > .4) { st.autoScale = a - .12; resize(); } else if (r < .03 && a < .8) { st.autoScale = a + .05; resize(); } } }
+  const rm = rmNow(); const I = rm ? 0 : clamp(S.fxIntensity, 0, 1.6); if (rm) { st.flashQ.length = 0; st.pulse = 0; }
   st.t += dt * (rm ? .15 : 1);
   const gl = st.gl, f = st.fx || {}, th = st.theme; if (!gl || !th) return;
   // camera: cover fit, slow drift across the hidden part of the painting, parallax from tilt/touch/scroll
@@ -239,10 +246,10 @@ function frame(now) {
   const pk = S.fxParallax && !rm ? .055 * clamp(S.fxIntensity, .2, 1.5) : 0;
   st.par[0] = lerp(st.par[0], (st.parT[0] * .55 + st.tilt[0]) * pk, .06); st.par[1] = lerp(st.par[1], (st.parT[1] * .4 + st.tilt[1]) * pk, .06);
   // lightning
-  if (S.fxLight && f.bolt && !rm && Math.random() < f.bolt * dt * clamp(S.fxIntensity, .3, 1.4)) { lightning(); emit('bolt'); }
+  if (S.fxLight && f.bolt && !rm && Math.random() < f.bolt * dt * clamp(S.fxIntensity, .3, 1.4) && lightning()) emit('bolt');
   let fl = 0, fx = st.flashX;
-  for (let i = st.flashQ.length - 1; i >= 0; i--) { const q = st.flashQ[i], a = st.t - q.t; if (a > .7) { st.flashQ.splice(i, 1); continue; } let v = 0; for (let k = 0; k < q.n; k++) { const tk = a - k * .11; if (tk >= 0) v = Math.max(v, Math.exp(-tk * 16) * (k % 2 ? .6 : 1)); } if (v > fl) { fl = v; fx = q.x; } }
-  st.flash = fl; st.flashX = fx; st.pulse *= Math.pow(.02, dt);
+  for (let i = st.flashQ.length - 1; i >= 0; i--) { const q = st.flashQ[i], a = st.t - q.t; if (a > BOLT_RISE + BOLT_FALL) { st.flashQ.splice(i, 1); continue; } const v = swell(Math.max(0, a)); if (v > fl) { fl = v; fx = q.x; } }
+  st.flash = fl * BOLT_MAX * clamp(S.fxIntensity, 0, 1); st.flashX = fx; st.pulse *= Math.pow(.02, dt);      // the 'strength of all effects' slider softens it too
   if (Math.abs(st.pulse) < .003) st.pulse = 0;
   gl.disable(gl.BLEND); gl.useProgram(st.prog); const u = st.u;
   gl.bindBuffer(gl.ARRAY_BUFFER, st.vbuf); const loc = st.aP; gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
@@ -298,16 +305,18 @@ export async function enableTilt(on) {
 // ----- confetti (2D canvas on top of everything)
 const CF = { ps: [], raf: 0 };
 export function confetti(n = 90, y = .35, cols) {
-  if (S.focusMode || !S.confetti || S.reduceMotion) return; const cv = document.getElementById('fx'); if (!cv) return;
+  if (!S.confetti || rmNow()) return; const cv = document.getElementById('fx'); if (!cv) return;
   const dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
   const css = getComputedStyle(document.documentElement); const acc = css.getPropertyValue('--acc').trim() || '#e2b25a', acc2 = css.getPropertyValue('--acc2').trim() || '#b3271f';
   cols = cols || [acc, acc2, '#ffffff', '#ffe9a8', '#7fd6a0', '#8ab8ff'];
   for (let i = 0; i < n; i++) CF.ps.push({ x: W / 2 + (Math.random() - .5) * W * .5, y: H * y, vx: (Math.random() - .5) * 15, vy: -Math.random() * 15 - 4, r: Math.random() * 6 + 5, c: cols[rnd(cols.length)], a: Math.random() * 6.28, va: (Math.random() - .5) * .4, l: 0, f: Math.random() * .2 + .08, m: 300, s: rnd(3) });
   if (!CF.raf) {
-    const ctx = cv.getContext('2d'); const loop = () => {
+    // the motion is counted in 60 Hz steps of real time, so it falls at the same speed at 30, 60 or 120 frames a second
+    const ctx = cv.getContext('2d'); let last = 0; const loop = now => {
+      const k = last ? clamp((now - last) / 16.67, .25, 4) : 1; last = now;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); CF.ps = CF.ps.filter(p => p.y < H + 30 && p.l < p.m);
       for (const p of CF.ps) {
-        p.vy += .3; p.vx *= .99; p.vx += Math.sin(p.l * .07 + p.a) * .1; if (p.vy > 5.2) p.vy = 5.2; p.x += p.vx; p.y += p.vy; p.a += p.va; p.l++;
+        p.vy += .3 * k; p.vx *= Math.pow(.99, k); p.vx += Math.sin(p.l * .07 + p.a) * .1 * k; if (p.vy > 5.2) p.vy = 5.2; p.x += p.vx * k; p.y += p.vy * k; p.a += p.va * k; p.l += k;
         ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.globalAlpha = p.l > p.m - 60 ? (p.m - p.l) / 60 : 1; ctx.scale(Math.cos(p.l * p.f) || .05, 1);
         if (p.s === 0) ctx.fillRect(-p.r / 2, -p.r / 3, p.r, p.r * .66); else if (p.s === 1) { ctx.beginPath(); ctx.moveTo(0, -p.r * .8); ctx.lineTo(p.r * .5, 0); ctx.lineTo(0, p.r * .8); ctx.lineTo(-p.r * .5, 0); ctx.fill(); } else { ctx.beginPath(); ctx.arc(0, 0, p.r * .42, 0, 6.28); ctx.fill(); }
         ctx.restore();

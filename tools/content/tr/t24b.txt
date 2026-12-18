@@ -10,7 +10,7 @@ D: 1
 W: 56
 
 R: С Рождеством и Новым годом!
-r: [С|Поздравляю с|Поздравляю вас с|Поздравляю тебя с] [Рождеством|Рождеством Христовым] и [с|] Новым годом
+r: [С|(Я) поздравляю с|(Я) поздравляю вас с|(Я) поздравляю тебя с] [Рождеством|Рождеством Христовым] и [с|] Новым годом
 r: Счастливого Рождества и [счастливого|] Нового года
 E: Merry Christmas and Happy New Year!
 e: [Merry|Happy] Christmas and [a|] Happy New Year
@@ -18,7 +18,7 @@ D: 1
 W: 58 57
 
 R: С праздником тебя, Олег!
-r: {Олег ; [с праздником|с праздником тебя|с праздником вас|поздравляю с праздником|поздравляю тебя с праздником|поздравляю вас с праздником]}
+r: {Олег ; [с праздником|с праздником тебя|с праздником вас|(я) поздравляю с праздником|(я) поздравляю тебя с праздником|(я) поздравляю вас с праздником]}
 E: Happy holiday, Oleg!
 e: {Oleg ; happy [holiday|holidays] [to you|]}
 D: 1
@@ -94,7 +94,7 @@ D: 2
 W: 25 59 55 62
 
 R: После ужина на столе было много грязной посуды.
-r: После ужина на столе [было|стояло|лежало] много грязной посуды
+r: {после ужина ; на столе [было|стояло|лежало] много грязной посуды}
 r: На столе после ужина [было|стояло|лежало] много грязной посуды
 E: After dinner there were a lot of dirty dishes on the table.
 e: {after [dinner|supper] ; there were [a lot of|lots of|many] dirty dishes on the table}
@@ -122,6 +122,8 @@ r: Что у нас [есть|] на закуску
 E: What do we have for an appetizer?
 e: What [do we have|have we got|are we having] [for|as] [an appetizer|appetizers|a starter|starters|the appetizer|the appetizer course|an appetizer course|hors d'oeuvres]
 e: What is for [an appetizer|appetizers|a starter|starters|the appetizer|the appetizer course|hors d'oeuvres]
+e: What is the [appetizer|starter]
+e: What are the [appetizers|starters|hors d'oeuvres]
 D: 1
 W: 20
 
@@ -136,8 +138,8 @@ W: 4
 R: Нина испекла пирожки с капустой и с мясом.
 r: Нина [испекла|пекла] пирожки с капустой и [с|] мясом
 E: Nina baked pirozhki with cabbage and with meat.
-e: Nina [baked|has baked] [pirozhki|piroshki|pirozhkis|small pies|little pies|hand pies|stuffed buns|buns|turnovers] with cabbage and [with|] meat
-e: Nina [baked|has baked] cabbage and meat [pirozhki|piroshki|pirozhkis|hand pies|buns|turnovers]
+e: Nina [baked|has baked] [some|] [pirozhki|piroshki|pirozhkis|small pies|little pies|hand pies|stuffed buns|buns|turnovers] with cabbage and [with|] meat
+e: Nina [baked|has baked] [some|] cabbage and meat [pirozhki|piroshki|pirozhkis|hand pies|buns|turnovers]
 D: 2
 W: 41 24
 
@@ -173,6 +175,7 @@ R: Соседи пригласили нас в гости.
 r: [Соседи|Наши соседи] [пригласили нас|нас пригласили|приглашали нас|нас приглашали] [в гости|к себе в гости|к себе]
 E: The neighbors invited us over.
 e: [The|Our] neighbors [invited|have invited] us [over|to their place|to their house|to their home|to visit|to visit them|over to their place|to come over|for a visit|to come visit|to come and visit]
+e: [The|Our] neighbors [asked|have asked] us [over|over to their place|to come over]
 D: 1
 W: 51 52
 
@@ -180,7 +183,7 @@ R: У нас сегодня гостья из Москвы.
 r: {сегодня ; у нас гостья из Москвы}
 r: У нас сегодня гостья из Москвы
 E: We have a guest from Moscow today.
-e: {today ; we [have|have got] a [guest|visitor|female guest|lady guest] from Moscow}
+e: {today ; we [have|have got|are having] a [guest|visitor|female guest|lady guest] from Moscow}
 N: the guest is a woman
 D: 2
 W: 13
@@ -199,10 +202,12 @@ D: 2
 W: 15
 
 R: В воскресенье мы идём в гости к моему старшему брату.
-r: {в воскресенье ; мы [идём|пойдём|едем|поедем] [в гости к [моему|] старшему брату|к [моему|] старшему брату в гости]}
-r: Мы в воскресенье [идём|пойдём|едем|поедем] [в гости к [моему|] старшему брату|к [моему|] старшему брату в гости]
+r: {в воскресенье ; мы [идём|пойдём|едем|поедем] [в гости к [моему|] старшему брату|к [моему|] старшему брату (в гости) ]}
+r: Мы в воскресенье [идём|пойдём|едем|поедем] [в гости к [моему|] старшему брату|к [моему|] старшему брату (в гости) ]
 r: {в воскресенье ; мы будем в гостях у [моего|] старшего брата}
 r: Мы в воскресенье будем в гостях у [моего|] старшего брата
+r: {в воскресенье ; мы навестим [моего|] старшего брата}
+r: Мы в воскресенье навестим [моего|] старшего брата
 E: On Sunday we are going to visit my older brother.
 e: {[on Sunday|this Sunday] ; [we are going to visit|we are going to see|we are visiting|we will visit|we will be visiting|we will go visit|we will go to visit|we will go see|we are going to go visit|we are going to go see] my [older|elder|big] brother}
 e: {[on Sunday|this Sunday] ; we are going [to|over to] my [older|elder|big] brother's [place|house|]}
@@ -400,8 +405,9 @@ R: Теперь машина в порядке, и мы можем ехать д
 r: [Теперь машина|Сейчас машина|Машина теперь|Машина сейчас] в порядке , и [мы можем|можно] [ехать|поехать] домой
 r: [Теперь|Сейчас] с машиной всё [в порядке|хорошо|нормально] , и [мы можем|можно] [ехать|поехать] домой
 E: Now the car is all right, and we can drive home.
-e: [Now the car is|The car is now|The car now is] [in order|in working order|fine|OK|all right|in good shape] [and|so|] we can [drive|go|head] home
-e: The car is [in order|in working order|fine|OK|all right|in good shape] now [and|so|] we can [drive|go|head] home
+e: [Now the car is|Now the car's] [in order|in working order|fine|OK|all right|in good shape] [and|so|] we can [drive|go|head] home
+e: [The car is now|The car's now|The car now is] [in order|in working order|fine|OK|all right|in good shape] [and|so] we can [drive|go|head] home
+e: [The car is|The car's] [in order|in working order|fine|OK|all right|in good shape] now [and|so] we can [drive|go|head] home
 D: 2
 W: 47
 
@@ -451,6 +457,7 @@ W: 53 7 54
 R: Друзья, у которых мы вчера были в гостях, недавно поженились.
 r: [Друзья|Наши друзья] , у которых мы [вчера были|были вчера] [в гостях|] , [недавно поженились|поженились недавно]
 r: [Друзья|Наши друзья] , к которым мы [вчера ходили|ходили вчера|вчера ездили|ездили вчера] [в гости|] , [недавно поженились|поженились недавно]
+r: [Друзья|Наши друзья] , которых мы [вчера навестили|навестили вчера] , [недавно поженились|поженились недавно]
 E: The friends we visited yesterday got married recently.
 e: [The|Our] friends [we visited|that we visited|who we visited|whom we visited|we were visiting|that we were visiting|who we were visiting|whom we were visiting] yesterday [recently got married|got married recently|got married not long ago|were married recently|were recently married|have recently gotten married|have recently got married]
 e: The friends whose [place|house|home] we were at yesterday [recently got married|got married recently|got married not long ago|were married recently|were recently married]

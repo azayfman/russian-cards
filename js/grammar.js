@@ -6,17 +6,17 @@ import { sheet, sheetHead } from './ui.js';
 
 // Markup: "# Heading", "> русский | English" (example), "! tip", "- item", "| a | b |" table rows (first row is the header),
 // *text* highlights; Russian inside {curly braces} is set in the Russian face with its stress marks.
-const inline = s => esc(s).replace(/\{([^}]+)\}/g, (_, t) => `<b class="ru" lang="ru">${ruH(t).replace(/^<span class="ruw"[^>]*>/, '').replace(/<\/span>$/, '')}</b>`).replace(/\*([^*]+)\*/g, '<span class="hl">$1</span>');
+const inline = s => String(s).split(/(\{[^}]+\})/).map(p => /^\{[^}]+\}$/.test(p) ? `<b class="ru" lang="ru">${ruH(p.slice(1, -1)).replace(/^<span class="ruw"[^>]*>/, '').replace(/<\/span>$/, '')}</b>` : esc(p)).join('').replace(/\*([^*]+)\*/g, '<span class="hl">$1</span>');      // ruH escapes the Russian itself: escaping it twice showed &amp;
 export function renderMarkup(src) {
   const out = []; let list = null, table = null;
-  const flush = () => { if (list) { out.push('<ul>' + list.map(x => `<li>${x}</li>`).join('') + '</ul>'); list = null; } if (table) { const head = !table[0].some(c => c.includes('{')), h = head ? table[0] : null, rows = head ? table.slice(1) : table; out.push('<div class="tw"><table>' + (h ? '<tr>' + h.map(c => `<th>${inline(c)}</th>`).join('') + '</tr>' : '') + rows.map(r => '<tr>' + r.map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') + '</table></div>'); table = null; } };
+  const flush = () => { if (list) { out.push('<ul>' + list.map(x => `<li>${x}</li>`).join('') + '</ul>'); list = null; } if (table) { const head = !table[0].some(c => c.includes('{')) || table[0][0] === '' || table[0].every(c => /^[A-Za-z]/.test(c)),      /* a header row: no Russian, an empty corner cell, or every cell opening in English (Where? {где?}) */ h = head ? table[0] : null, rows = head ? table.slice(1) : table; out.push('<div class="tw"><table>' + (h ? '<tr>' + h.map(c => `<th>${inline(c)}</th>`).join('') + '</tr>' : '') + rows.map(r => '<tr>' + r.map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') + '</table></div>'); table = null; } };
   for (let line of String(src || '').split('\n')) {
     line = line.trim(); if (!line) { flush(); continue; }
     if (line.startsWith('|')) { if (list) flush(); (table ??= []).push(line.replace(/^\||\|$/g, '').split('|').map(c => c.trim())); continue; }
     if (line.startsWith('- ')) { if (table) flush(); (list ??= []).push(inline(line.slice(2))); continue; }
     flush();
     if (line.startsWith('# ')) out.push(`<h3>${inline(line.slice(2))}</h3>`);
-    else if (line.startsWith('> ')) { const [ru, en] = line.slice(2).split(' | '); out.push(`<div class="ex"><b>${ruH(ru)}</b>${en ? `<small>${esc(en)}</small>` : ''}<button class="chip" style="margin-top:7px;padding:5px 10px" data-act="say" data-say="${esc(ru)}" data-force="1">${ic('speaker')}</button></div>`); }
+    else if (line.startsWith('> ')) { const b = line.slice(2), i = b.search(/\s\|(\s|$)/), ru = (i < 0 ? b : b.slice(0, i)).trim(), en = i < 0 ? '' : b.slice(i + 2).trim();      /* the first " | " only; a bare trailing "|" is no translation */ out.push(`<div class="ex"><b>${ruH(ru)}</b>${en ? `<small>${esc(en)}</small>` : ''}<button class="chip" style="margin-top:7px;padding:5px 10px" data-act="say" data-say="${esc(ru)}" data-force="1">${ic('speaker')}</button></div>`); }
     else if (line.startsWith('! ')) out.push(`<div class="tip">${inline(line.slice(2))}</div>`);
     else out.push(`<p>${inline(line)}</p>`);
   }

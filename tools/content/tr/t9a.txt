@@ -1,15 +1,17 @@
 # idti | Иду, идёшь, идут | The verb идти in the present: иду, идёшь, идёт, идём, идёте, идут
 
 R: Ирина идёт в аптеку.
+r: Ирина в аптеку идёт
 E: Irina is going to the pharmacy.
-e: Irina is [going|walking|heading] to the [pharmacy|drugstore]
+e: Irina is [going|walking|heading] to [the|a] [pharmacy|drugstore|drug store]
+e: Irina is on her way to [the|a] [pharmacy|drugstore|drug store]
 D: 1
 W: 15
 
 R: Куда идут курсанты?
 r: Куда [идут курсанты|курсанты идут|идут курсантки|курсантки идут]
 E: Where are the cadets going?
-e: Where are [the|] cadets [going|heading|headed|walking]
+e: Where are the cadets [going|heading|headed|walking]
 D: 1
 W: 15 20
 
@@ -17,39 +19,44 @@ R: Ты идёшь домой или в библиотеку?
 r: [Ты идёшь|Вы идёте] домой или в библиотеку
 r: [Ты домой идёшь|Вы домой идёте] или в библиотеку
 E: Are you going home or to the library?
-e: Are you [going|heading] home or to the library
+e: Are you [going|heading|walking] home or to the library
+e: Are you on your way home or to the library
+e: Are you going home or are you going to the library
 D: 2
 W: 14 15
 
 R: Сегодня вечером мы идём в театр.
-r: {сегодня вечером ; мы [идём|пойдём] в театр}
-r: Мы сегодня вечером [идём|пойдём] в театр
-r: Мы [идём|пойдём] сегодня вечером в театр
+r: {[сегодня вечером|вечером] ; мы [идём|пойдём] в театр}
+r: Мы [сегодня вечером|вечером] [идём|пойдём] в театр
+r: Мы [идём|пойдём] [сегодня вечером|вечером] в театр
 E: We're going to the theater tonight.
 e: {[tonight|this evening] ; we are going to the theater}
+e: {[tonight|this evening] ; we are going to go to the theater}
+e: {[tonight|this evening] ; we will go to the theater}
 D: 2
 W: 15
 
 R: Мой брат идёт в бассейн, а я иду на пляж.
 r: [Мой|] брат идёт в бассейн, а я [иду|] на пляж
 E: My brother is going to the pool, and I'm going to the beach.
-e: My brother is [going|heading] to the [pool|swimming pool] [and|but|while] I am [going|heading] to the beach
+e: My brother is [going|heading|walking] to the [pool|swimming pool] [and|but|while] I am [going|heading|walking] to the beach
 D: 2
 W: 15
 
 R: Капитан спрашивает, куда мы идём так быстро.
 r: Капитан спрашивает, куда мы [идём так быстро|так быстро идём]
 E: The captain is asking where we're going so fast.
-e: The captain [is asking|asks] where we are [going|walking] so [fast|quickly]
+e: The captain [is asking|asks] where we are [going|walking|heading] so [fast|quickly]
 D: 3
 W: 6 15 20 48
 
 # kuda.gde | Going there, or being there | Where to: в / на + accusative (в школу). Where: в / на + prepositional (в школе)
 
 R: Папа идёт на завод.
-r: [Папа|Отец|Мой папа|Мой отец] идёт на завод
+r: [Папа|Отец|Мой папа|Мой отец] [идёт на завод|на завод идёт]
 E: Dad is going to the factory.
-e: [Dad|My dad|Father|My father] is [going|heading] to the [factory|plant]
+e: [Dad|My dad|Father|My father] is [going|heading|walking] to the [factory|plant]
+e: [Dad|My dad|Father|My father] is on his way to the [factory|plant]
 D: 1
 W: 15
 
@@ -57,17 +64,18 @@ R: Вера сейчас в школе, а потом она идёт на вс�
 r: [Вера сейчас в школе|Сейчас Вера в школе] а потом [она|] [идёт|пойдёт] на встречу
 r: [Вера сейчас в школе|Сейчас Вера в школе] а она потом [идёт|пойдёт] на встречу
 E: Vera is at school now, and later she's going to a meeting.
-e: [Vera is at school now|Vera is now at school|Now Vera is at school|Vera is in school now] [and|but] [later|then|after that|afterwards] she is going to [a|the] meeting
+e: [Vera is at school now|Vera is now at school|Now Vera is at school|Right now Vera is at school|Vera is in school now] [and|but] [later|later on|then|after that|afterwards] she is going to [a|the] meeting
+e: [Vera is at school now|Vera is now at school|Now Vera is at school|Right now Vera is at school|Vera is in school now] [and|but] she is going to [a|the] meeting [later|later on|after that|afterwards]
 D: 2
 W: 10 15
 
 R: Вчера мы были в театре, а сегодня идём в кино.
-r: [Вчера мы были|Мы вчера были] в театре, а [сегодня мы|сегодня|мы сегодня] [идём|пойдём] в [кино|кинотеатр]
+r: [Вчера мы были в театре|Мы вчера были в театре|Мы были в театре вчера], а [сегодня мы|сегодня|мы сегодня] [идём|пойдём] в [кино|кинотеатр]
 E: Yesterday we were at the theater, and today we're going to the movies.
-e: Yesterday we were [at|in] the theater [and|but] today we are going to [the movies|the cinema|a movie]
-e: We were [at|in] the theater yesterday [and|but] today we are going to [the movies|the cinema|a movie]
-e: Yesterday we were [at|in] the theater [and|but] we are going to [the movies|the cinema|a movie] today
-e: We were [at|in] the theater yesterday [and|but] we are going to [the movies|the cinema|a movie] today
+e: [Yesterday we were [at|in] the theater|Yesterday we went to the theater] [and|but] today we are going to [the movies|the cinema|a movie|the movie theater|see a movie]
+e: [We were [at|in] the theater yesterday|We went to the theater yesterday] [and|but] today we are going to [the movies|the cinema|a movie|the movie theater|see a movie]
+e: [Yesterday we were [at|in] the theater|Yesterday we went to the theater] [and|but] we are going to [the movies|the cinema|a movie|the movie theater|see a movie] today
+e: [We were [at|in] the theater yesterday|We went to the theater yesterday] [and|but] we are going to [the movies|the cinema|a movie|the movie theater|see a movie] today
 D: 2
 W: 15
 
@@ -93,14 +101,14 @@ r: Мы [идём туда|туда идём] [в|] первый раз
 r: Мы [в|] первый раз [идём туда|туда идём]
 r: [В|] первый раз мы [идём туда|туда идём]
 E: We're going there for the first time.
-e: We are [going|heading] there for the first time
+e: {for the first time ; we are [going|heading] there}
 D: 1
 W: 7 15 53
 
 R: Идите сюда и слушайте!
 r: [Идите сюда и слушайте|Иди сюда и слушай]
 E: Come here and listen!
-e: Come [here|over here] and listen
+e: Come [here|over here] and [listen|listen up]
 D: 1
 W: 15 47 49
 
@@ -112,16 +120,16 @@ D: 2
 W: 15 49
 
 R: Там курят, поэтому я туда не иду.
-r: Там курят, [поэтому|и поэтому] я [туда не иду|не иду туда|туда не пойду|не пойду туда]
+r: [Там курят|Там люди курят|Люди там курят], [поэтому|и поэтому] я [туда не иду|не иду туда|туда не пойду|не пойду туда]
 E: People smoke there, so I'm not going there.
-e: [People smoke|People are smoking|They smoke|They are smoking] there [so|that's why|and that's why|therefore] I am not going there
+e: [People smoke|People are smoking|They smoke|They are smoking] there [so|that's why|and that's why|therefore] I am not going [there|]
 D: 2
 W: 15 21 39 53
 
 R: Анна идёт сюда, потому что здесь можно курить.
 r: Анна [идёт сюда|сюда идёт], потому что [[здесь|тут] можно курить|можно курить [здесь|тут]|[здесь|тут] курить можно|курить [здесь|тут] можно]
 E: Anna is coming here because smoking is allowed here.
-e: Anna is coming [here|this way] because [smoking is allowed|you can smoke|you may smoke|one can smoke|one may smoke|you are allowed to smoke|people can smoke] here
+e: Anna is coming [here|this way] because [smoking is allowed|smoking is permitted|you can smoke|you may smoke|one can smoke|one may smoke|you are allowed to smoke|people can smoke] here
 e: Anna is coming [here|this way] because it is [OK|all right] to smoke here
 D: 3
 W: 15 21 27 37 49
@@ -130,9 +138,10 @@ W: 15 21 27 37 49
 
 R: Почему ты не идёшь домой?
 r: Почему [ты не идёшь домой|ты домой не идёшь|вы не идёте домой|вы домой не идёте]
-r: [Ты почему не идёшь|Вы почему не идёте] домой
+r: [Ты почему не идёшь домой|Вы почему не идёте домой|Ты почему домой не идёшь|Вы почему домой не идёте]
 E: Why aren't you going home?
-e: Why are you not going home
+e: Why are you not [going|heading] home
+e: Why aren't you heading home
 D: 1
 W: 14 15 38
 
@@ -164,9 +173,9 @@ r: Я [не иду домой|домой не иду|не пойду домой|
 r: Я [не иду домой|домой не иду|не пойду домой|домой не пойду], потому что {сегодня вечером ; у [меня|нас] [будет|] экзамен}
 r: Я [не иду домой|домой не иду|не пойду домой|домой не пойду], потому что у [меня|нас] сегодня вечером [будет|] экзамен
 E: I'm not going home because there's an exam tonight.
-e: I am not going home because there is [an exam|a test] [tonight|this evening]
-e: I am not going home because [tonight|this evening] there is [an exam|a test]
-e: I am not going home because [I have|we have] [an exam|a test] [tonight|this evening]
+e: I am not going home because there [is|will be] [an exam|a test] [tonight|this evening]
+e: I am not going home because [tonight|this evening] there [is|will be] [an exam|a test]
+e: I am not going home because [I have|we have|I have got|we have got] [an exam|a test] [tonight|this evening]
 D: 3
 W: 14 15 37 57
 
@@ -198,7 +207,7 @@ R: Мой друг — немец, но он плохо говорит по-не
 r: Мой друг немец, но [он|] [плохо говорит по-немецки|говорит по-немецки плохо]
 r: Мой друг немец, но по-немецки он [плохо говорит|говорит плохо]
 E: My friend is German, but he speaks German poorly.
-e: My friend is [German|a German] but he speaks German [poorly|badly]
+e: My friend is [German|a German] but he speaks [German poorly|German badly|poor German]
 e: My friend is [German|a German] but he does not speak German well
 D: 2
 W: 30
@@ -214,7 +223,7 @@ W: 16 40
 R: Ирина хорошо отвечает, потому что много читает.
 r: Ирина [хорошо отвечает|отвечает хорошо], потому что [она|] [много читает|читает много]
 E: Irina answers well because she reads a lot.
-e: Irina [answers well|gives good answers] because she reads a lot
+e: Irina [answers well|gives good answers|is answering well] because she reads a lot
 D: 2
 W: 26 35 37
 
@@ -233,6 +242,7 @@ R: Сегодня очень холодно.
 r: {сегодня ; очень холодно}
 E: It's very cold today.
 e: {today ; it is very cold}
+e: Today is very cold
 D: 1
 
 R: Читать по-немецки легко?
@@ -247,7 +257,7 @@ R: Изучать русский язык интересно, но трудно.
 r: [Изучать|Учить] русский [язык|] интересно, но трудно
 r: Русский [язык|] [изучать|учить] интересно, но трудно
 E: Studying Russian is interesting but hard.
-e: [Studying|Learning] [Russian|the Russian language] is interesting but [hard|difficult]
+e: [Studying|Learning] [Russian|the Russian language] is interesting but [it is|] [hard|difficult]
 e: It is interesting but [hard|difficult] to [study|learn] [Russian|the Russian language]
 D: 2
 W: 51
@@ -255,7 +265,7 @@ W: 51
 R: На уроке было скучно, поэтому курсанты плохо слушали.
 r: [На уроке было скучно|Урок был скучный|Урок был скучным] [поэтому|и поэтому] курсанты [плохо слушали|слушали плохо]
 E: The lesson was boring, so the cadets didn't listen well.
-e: [The lesson was boring|The class was boring|It was boring in class] [so|that's why|and that's why|and so] [the|] cadets [did not listen well|listened poorly|listened badly|were not listening well]
+e: [The lesson was boring|The class was boring|It was boring in class] [so|that's why|and that's why|and so] the cadets [did not listen well|listened poorly|listened badly|were not listening well]
 D: 2
 W: 39 47
 
@@ -263,9 +273,9 @@ R: Сегодня жарко, поэтому мы идём на пляж, а н�
 r: {сегодня ; жарко} [поэтому|и поэтому] мы [идём|пойдём] на пляж, а не в библиотеку
 r: {сегодня ; жарко} [поэтому|и поэтому] мы [идём|пойдём] не в библиотеку, а на пляж
 E: It's hot today, so we're going to the beach and not to the library.
-e: {today ; it is hot} [so|that's why|and that's why|and so] we are going to the beach [and not|not|rather than] to the library
-e: {today ; it is hot} [so|that's why|and that's why|and so] we are going to the beach instead of the library
-e: {today ; it is hot} [so|that's why|and that's why|and so] we are not going to the library but to the beach
+e: [{today ; it is hot}|today is hot] [so|that's why|and that's why|and so] we are going to the beach [and not|not|rather than] [to|] the library
+e: [{today ; it is hot}|today is hot] [so|that's why|and that's why|and so] we are going to the beach instead of the library
+e: [{today ; it is hot}|today is hot] [so|that's why|and that's why|and so] we are not going to the library but to the beach
 D: 3
 W: 15 39
 
@@ -275,7 +285,7 @@ R: В казарме нельзя курить.
 r: {в казарме ; нельзя курить}
 r: [В казарме курить нельзя|Курить в казарме нельзя]
 E: You can't smoke in the barracks.
-e: {in the barracks ; [you can't smoke|you may not smoke|you are not allowed to smoke|smoking is not allowed|one can't smoke|one may not smoke|you must not smoke|there is no smoking]}
+e: {in the barracks ; [you can't smoke|you may not smoke|you are not allowed to smoke|smoking is not allowed|smoking is forbidden|smoking is prohibited|one can't smoke|one may not smoke|you must not smoke|there is no smoking]}
 e: No smoking in the barracks
 D: 1
 W: 21 29
@@ -286,8 +296,8 @@ r: Можно [нам|] [идти|пойти] на обед, [товарищ с�
 r: [Товарищ сержант|Сержант], нам можно [идти|пойти] на обед
 r: [Товарищ сержант|Сержант], можно мы пойдём на обед
 E: Sergeant, may we go to lunch?
-e: [Sergeant|Comrade Sergeant] [may|can] [I|we] go to lunch
-e: [May|Can] [I|we] go to lunch [Sergeant|Comrade Sergeant]
+e: [Sergeant|Comrade Sergeant] [may|can] [I|we] go [to|for] lunch
+e: [May|Can] [I|we] go [to|for] lunch [Sergeant|Comrade Sergeant]
 D: 2
 W: 15 27
 
@@ -296,9 +306,9 @@ r: Почему [нам|] [[здесь|тут] нельзя|нельзя [зде
 r: Почему [нам|] нельзя [разговаривать|говорить] [здесь|тут]
 r: Почему [здесь|тут] [разговаривать|говорить] нельзя
 E: Why can't we talk here?
-e: Why [can't we|can't you|can't one|can't people|aren't we allowed to|aren't you allowed to] talk here
-e: Why can [we|you|one] not talk here
-e: Why [are we|are you] not allowed to talk here
+e: Why [can't we|can't you|can't one|can't people|aren't we allowed to|aren't you allowed to] [talk|speak] here
+e: Why can [we|you|one] not [talk|speak] here
+e: Why [are we|are you] not allowed to [talk|speak] here
 e: Why [isn't talking|is talking not] allowed here
 D: 2
 W: 29 38
@@ -322,6 +332,8 @@ r: [Говорить|Разговаривать] [в классе|на урок�
 E: In class you may speak only Russian.
 e: [In class|In the classroom] you [can|may|are allowed to] [only speak Russian|speak only Russian|speak only in Russian|only speak in Russian|speak Russian only]
 e: You [can|may|are allowed to] [speak only Russian|speak only in Russian|only speak Russian|only speak in Russian] [in class|in the classroom]
+e: [In class|In the classroom] you are only allowed to speak [Russian|in Russian]
+e: You are only allowed to speak [Russian|in Russian] [in class|in the classroom]
 D: 2
 W: 27 50
 
@@ -329,9 +341,9 @@ R: В госпитале нельзя курить и громко говори�
 r: В [госпитале|больнице] нельзя курить [и|или] [громко говорить|говорить громко|громко разговаривать|разговаривать громко], [а|но] на улице можно
 r: В [госпитале|больнице] курить и [громко говорить|говорить громко|громко разговаривать|разговаривать громко] нельзя, [а|но] на улице можно
 E: In the hospital you can't smoke or talk loudly, but outside you can.
-e: [In|At] the hospital you [can't|may not|are not allowed to] smoke or [talk|speak] loudly but outside you [can|may|are allowed to]
-e: You [can't|may not|are not allowed to] smoke or [talk|speak] loudly [in|at] the hospital but [outside you can|outside you may|you can outside|you may outside]
-e: Smoking and [talking|speaking] loudly are not allowed [in|at] the hospital but outside they are
+e: [In|At] [the|a] hospital you [can't|may not|are not allowed to] smoke or [talk|speak] loudly but [outside you can|outside you may|outside you are allowed to|you can outside|you may outside]
+e: You [can't|may not|are not allowed to] smoke or [talk|speak] loudly [in|at] [the|a] hospital but [outside you can|outside you may|you can outside|you may outside]
+e: Smoking and [talking|speaking] loudly are not allowed [in|at] [the|a] hospital but outside they are
 D: 3
 W: 21 27 29
 
@@ -380,8 +392,9 @@ R: Раньше папа курил, а сейчас не курит.
 r: {раньше ; [папа|отец|мой папа|мой отец] курил} [а|но] [сейчас|теперь] [он|] [больше|] не курит
 r: [Папа|Отец|Мой папа|Мой отец] раньше курил, [а|но] [сейчас|теперь] [он|] [больше|] не курит
 E: Dad used to smoke, but now he doesn't.
-e: [Dad|My dad|Father|My father] used to smoke but [now he does not|he does not now|he does not anymore|he does not any more|now he does not smoke|he does not smoke now|he does not smoke anymore|he does not smoke any more]
-e: [Dad|My dad|Father|My father] [smoked before|smoked in the past] but [now he does not|he does not now|now he does not smoke|he does not smoke now]
+e: [Dad|My dad|Father|My father] used to smoke but [now he does not|he does not now|he does not anymore|he does not any more|now he does not smoke|he does not smoke now|he does not smoke anymore|he does not smoke any more|now he does not smoke anymore|now he does not smoke any more|he no longer smokes|now he no longer smokes|he no longer does]
+e: [Dad|My dad|Father|My father] [smoked before|smoked in the past] but [now he does not|he does not now|now he does not smoke|he does not smoke now|he no longer smokes|now he no longer smokes]
+e: [Before|In the past] [Dad|my dad|Father|my father] smoked but [now he does not|he does not now|now he does not smoke|he does not smoke now|he no longer smokes|now he no longer smokes]
 D: 2
 W: 21
 

@@ -69,3 +69,21 @@ x Neither of them likes soccer.
 - He lives at the hotel.
 x He has never been there.
 ! He goes every day, does not live there and knows everyone: most probably he works there.
+
+[detail] — Вы оба врачи? — Нет, только он врач, а я бухгалтер. — А ваши жёны? — Они обе врачи.
+= "Are you both doctors?" "No, only he is a doctor, and I am an accountant." "And your wives?" "They are both doctors."
+? Which of them are doctors?
++ He and both wives.
+~ More than one of them.
+- Both men.
+x Only the speaker.
+! «Только он врач, а я бухгалтер», and «они обе врачи»: «обе» takes in both wives.
+
+[cause] Мой друг и я гуляем каждый вечер, но сегодня не гуляем: к сожалению, он работает поздно.
+= My friend and I go for a walk every evening, but today we are not walking: unfortunately, he is working late.
+? Why are they not walking today?
++ The friend is working late.
+~ Something has come up for the friend.
+- The weather is bad.
+x They never walk together.
+! The colon gives the reason: «он работает поздно», and «к сожалению» shows the speaker is sorry about it. The weather is not mentioned.

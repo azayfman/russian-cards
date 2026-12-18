@@ -3,6 +3,7 @@
 R: Что сейчас делают курсанты?
 r: Что { сейчас ; [делают курсанты|курсанты делают] }
 r: Что курсанты сейчас делают
+r: Что делают сейчас курсанты
 E: What are the cadets doing now?
 e: What are the cadets doing [now|right now|at the moment]
 D: 1
@@ -12,29 +13,31 @@ R: Каждый вечер мы читаем новости.
 r: {каждый вечер ; мы читаем новости}
 r: Мы каждый вечер читаем новости
 E: We read the news every evening.
-e: {every [evening|night] ; we read the news}
+e: {[every|each] [evening|night] ; we read [the|] news}
 D: 1
 W: 38
 
 R: Что изучают ваши дети в школе?
-r: Что { [изучают [ваши|твои] дети|[ваши|твои] дети изучают] ; в школе }
+r: Что { [[изучают|учат] [ваши|твои] дети|[ваши|твои] дети [изучают|учат]] ; в школе }
 E: What do your children study at school?
-e: What [do your [children|kids] study|are your [children|kids] studying] [at|in] school
+e: What [do your [children|kids] [study|learn]|are your [children|kids] [studying|learning]] [at|in] school
 D: 2
 W: 9
 
 R: Я понимаю каждое слово, но не понимаю предложение.
-r: Я понимаю каждое слово, но не понимаю [это|] предложение
+r: Я понимаю [каждое слово|все слова], но [я|] не понимаю [это|] предложение
+r: Я понимаю [каждое слово|все слова], [но|а] [это|] предложение [я|] не понимаю
+r: [Каждое слово|Все слова] я понимаю, [но|а] [это|] предложение [я|] не понимаю
 E: I understand every word, but I don't understand the sentence.
-e: I understand [every|each] word, but I do not understand [the|this] sentence
-e: I understand [every|each] word, but not [the|this] sentence
+e: I understand [[every|each] word|all [the|of the] words], but [I|] do not understand [the|this] sentence
+e: I understand [[every|each] word|all [the|of the] words], but not [the|this] sentence
 D: 2
 W: 24 27
 
 R: Вы не знаете, где живёт наш новый преподаватель?
-r: [Вы не знаете|Ты не знаешь|Вы знаете|Ты знаешь], где [живёт наш новый преподаватель|наш новый преподаватель живёт|живёт наша новая преподавательница|наша новая преподавательница живёт]
+r: [Вы не знаете|Ты не знаешь|Вы знаете|Ты знаешь], где [живёт наш новый [преподаватель|учитель]|наш новый [преподаватель|учитель] живёт|живёт наша новая [преподавательница|учительница]|наша новая [преподавательница|учительница] живёт]
 E: Do you happen to know where our new teacher lives?
-e: [Do you happen to know|Do you know|Would you know|Do you by any chance know] where our new [teacher|instructor] lives
+e: [Do you happen to know|Do you know|Would you know|Would you happen to know|Do you by any chance know|You do not happen to know] where our new [teacher|instructor] lives
 D: 3
 W: 3 8
 
@@ -48,7 +51,7 @@ D: 1
 W: 1
 
 R: Что говорит преподаватель?
-r: Что [говорит преподаватель|преподаватель говорит|говорит преподавательница|преподавательница говорит]
+r: Что [говорит [преподаватель|учитель]|[преподаватель|учитель] говорит|говорит [преподавательница|учительница]|[преподавательница|учительница] говорит]
 E: What is the teacher saying?
 e: What [is the [teacher|instructor] saying|does the [teacher|instructor] say]
 D: 1
@@ -70,6 +73,7 @@ W: 20 30
 
 R: Ты пишешь очень хорошо, но говоришь плохо.
 r: [Ты [пишешь очень хорошо|очень хорошо пишешь] [но|а] [говоришь плохо|плохо говоришь]|Вы [пишете очень хорошо|очень хорошо пишете] [но|а] [говорите плохо|плохо говорите]]
+r: [Ты [пишешь очень хорошо|очень хорошо пишешь], но ты [говоришь плохо|плохо говоришь]|Вы [пишете очень хорошо|очень хорошо пишете], но вы [говорите плохо|плохо говорите]]
 E: You write very well, but you speak poorly.
 e: You write [very|really] well, but [you|] speak [poorly|badly]
 e: You write [very|really] well, but [you|] [do not speak well|do not speak very well]
@@ -77,18 +81,20 @@ D: 2
 W: 20 37 4 21
 
 R: Курсанты пишут предложения, а преподаватель видит все ошибки.
-r: Курсанты пишут предложения, [а|и] [преподаватель|преподавательница] видит все ошибки
+r: Курсанты пишут предложения, [а|и] [преподаватель|преподавательница|учитель|учительница] видит все ошибки
 E: The cadets are writing sentences, and the teacher sees all the mistakes.
-e: The cadets are writing sentences, [and|while] the [teacher|instructor] [sees|can see] [[all the|all of the] [mistakes|errors]|every [mistake|error]]
-e: The cadets write sentences, [and|while] the [teacher|instructor] [sees|can see] [[all the|all of the] [mistakes|errors]|every [mistake|error]]
+e: [The|] cadets are writing sentences, [and|while] the [teacher|instructor] [sees|can see] [all [the|of the|their|of their] [mistakes|errors]|every [mistake|error]]
+e: The cadets write sentences, [and|while] the [teacher|instructor] [sees|can see] [all [the|of the|their|of their] [mistakes|errors]|every [mistake|error]]
 D: 3
 W: 20 27 1 19
 
 # acc | The direct object: accusative | Feminine nouns in -а, -я take -у, -ю; masculine and neuter things and plurals of things stay; people: Ивана, Анну
 
 R: Вера читает статью в журнале.
+r: Вера читает в журнале статью
 E: Vera is reading an article in a magazine.
 e: Vera [is reading|reads] [an|the] article in [a|the] magazine
+e: Vera [is reading|reads] a magazine article
 D: 1
 W: 38 30
 
@@ -100,26 +106,28 @@ W: 8
 
 R: Я вижу Анну, но не вижу Ивана.
 r: Я вижу Анну, но [я|] [не вижу Ивана|Ивана не вижу]
-r: Я вижу Анну, а Ивана не вижу
+r: Я вижу Анну, но Ивана я не вижу
+r: [Я вижу Анну|Анну я вижу], а Ивана [я|] не вижу
+r: Анну я вижу, но Ивана [я|] не вижу
 r: Я вижу Анну, но не Ивана
 E: I see Anna, but I don't see Ivan.
-e: I [see|can see] Anna, but I [do not see|cannot see] Ivan
+e: I [see|can see] Anna, but [I|] [do not see|cannot see] Ivan
 e: I [see|can see] Anna, but not Ivan
 D: 2
 W: 1
 
 R: Мама пишет письмо, а папа читает газету.
-r: [Мама|Мать] пишет письмо, а [папа|отец] читает газету
+r: [Мама|Моя мама|Мать|Моя мать] пишет письмо, а [папа|мой папа|отец|мой отец] читает газету
 E: Mom is writing a letter, and Dad is reading the newspaper.
-e: [Mom|My mom|Mother|My mother] is writing [a|the] letter, [and|while] [Dad|my dad|Father|my father] is reading [a|the] [newspaper|paper]
+e: [Mom|My mom|Mother|My mother] is writing [a|the] letter, [and|while|but] [Dad|my dad|Father|my father] is reading [a|the] [newspaper|paper]
 D: 2
 W: 20 38
 
 R: Мой брат изучает физику, а сестра — экономику.
-r: [Мой|] брат изучает физику, а [моя|] сестра [изучает|] экономику
+r: [Мой|] брат [изучает|учит] физику, а [моя|] сестра [изучает|учит|] экономику
 E: My brother studies physics, and my sister studies economics.
-e: My brother studies physics, [and|while] my sister studies economics
-e: My brother is studying physics, [and|while] my sister is studying economics
+e: My brother studies physics, [and|while|but] my sister studies economics
+e: My brother is studying physics, [and|while|but] my sister is studying economics
 e: My brother [studies|is studying] physics, and my sister economics
 D: 2
 W: 9
@@ -134,7 +142,7 @@ W: 38 29
 # acc.pron | Меня, тебя, его, её, нас, вас, их | Personal pronouns as the object of a verb
 
 R: Нина, преподаватель тебя не видит.
-r: Нина, [преподаватель|преподавательница] [тебя не видит|не видит тебя]
+r: Нина, [преподаватель|преподавательница|учитель|учительница] [тебя не видит|не видит тебя]
 E: Nina, the teacher can't see you.
 e: Nina, the [teacher|instructor] [does not see|cannot see] you
 D: 1
@@ -144,16 +152,17 @@ R: Почему ты меня не понимаешь?
 r: Почему [ты меня не понимаешь|ты не понимаешь меня|вы меня не понимаете|вы не понимаете меня]
 E: Why don't you understand me?
 e: Why do you not understand me
+e: Why can't you understand me
 D: 1
 W: 24 16
 
 R: Мы вас видим, а вы нас видите?
-r: Мы [вас видим|видим вас], а вы [нас видите|видите нас]
-r: Мы [тебя видим|видим тебя], а ты [нас видишь|видишь нас]
+r: Мы [вас видим|видим вас], [а|] вы [нас видите|видите нас]
+r: Мы [тебя видим|видим тебя], [а|] ты [нас видишь|видишь нас]
 E: We can see you. Can you see us?
 e: We [see|can see] you, [but|] [do you see|can you see] us
 D: 2
-W: 0 33 17 1
+W: 0 17 1
 
 R: Вы знаете Ирину? Её все здесь знают.
 r: [Вы знаете|Ты знаешь] Ирину? [Её все здесь знают|Её здесь все знают|Все здесь её знают|Здесь все её знают|Все здесь знают её|Здесь её все знают]
@@ -165,7 +174,7 @@ W: 8 7
 R: Это наши новые соседи, но мы их ещё не знаем.
 r: Это наши новые соседи, но мы [их ещё не знаем|ещё не знаем их|ещё их не знаем]
 E: These are our new neighbors, but we don't know them yet.
-e: [These are|They are] our new neighbors, but we [do not know them yet|do not yet know them]
+e: [These are|Those are|They are] our new neighbors, but we [do not know them yet|do not yet know them|still do not know them]
 D: 2
 W: 12 8
 
@@ -183,7 +192,8 @@ r: Как [это будет|это сказать|сказать это] по-�
 E: How do you say this in Russian?
 e: [How do you say|How do I say|How would you say] [this|that|it] in Russian
 e: What is [this|that] in Russian
-e: What is the Russian for [this|that]
+e: What is the Russian [word|] for [this|that]
+e: How is [this|that|it] said in Russian
 D: 1
 W: 13 14 25
 
@@ -195,7 +205,7 @@ D: 1
 W: 38 25 37
 
 R: Они понимают по-русски, но не говорят.
-r: Они понимают по-русски, но не говорят [по-русски|]
+r: Они понимают по-русски, но [они|] не говорят [по-русски|]
 E: They understand Russian but don't speak it.
 e: They understand Russian, but [they|] [do not speak it|do not speak Russian|cannot speak it|cannot speak Russian]
 D: 2
@@ -214,13 +224,15 @@ r: [Я [изучаю|учу] [русский язык|русский] уже г�
 E: I've been studying Russian for a year now.
 e: I have been [studying|learning] [Russian|the Russian language] for [a|one] year [now|already|]
 e: I have already been [studying|learning] [Russian|the Russian language] for [a|one] year
+e: I have studied [Russian|the Russian language] for [a|one] year [now|already|]
+e: For a year now, I have been [studying|learning] [Russian|the Russian language]
 D: 2
 W: 9 40
 
 R: Мой сын учит русский язык в школе и уже хорошо пишет по-русски.
-r: [Мой|] сын [[учит|изучает] [русский язык|русский] в школе|в школе [учит|изучает] [русский язык|русский]] и уже [хорошо пишет по-русски|пишет по-русски хорошо]
+r: [Мой|] сын [[учит|изучает] [русский язык|русский] в школе|в школе [учит|изучает] [русский язык|русский]|[учит|изучает] в школе [русский язык|русский]] и [он|] уже [хорошо пишет по-русски|пишет по-русски хорошо]
 E: My son is learning Russian at school and already writes it well.
-e: My son [is learning|is studying|learns|studies] [Russian|the Russian language] [at|in] school and [he|] already writes [it|Russian] well
+e: My son [is learning|is studying|learns|studies] [Russian|the Russian language] [at|in] school and [he|] [already writes [it|Russian] well|writes [it|Russian] well already]
 e: My son [is learning|is studying|learns|studies] [Russian|the Russian language] [at|in] school and [he|] already writes well in Russian
 D: 3
 W: 35 40 20 25 37
@@ -259,7 +271,7 @@ W: 35 11 18 40
 R: Анна читает немецкие газеты, но по-немецки не говорит.
 r: Анна читает немецкие газеты, но [она|] [по-немецки не говорит|не говорит по-немецки]
 E: Anna reads German newspapers, but she doesn't speak German.
-e: Anna [reads|is reading] German newspapers, but [she|] [does not speak German|cannot speak German]
+e: Anna [reads|is reading] German [newspapers|papers], but [she|] [does not speak German|cannot speak German]
 D: 3
 W: 38 18 23 4
 
@@ -274,6 +286,8 @@ W: 38 25
 
 R: Олег, не делай уроки ночью!
 r: Олег, [не делай|не делайте] [уроки|домашнюю работу] ночью
+r: Олег, [не делай|не делайте] ночью [уроки|домашнюю работу]
+r: Олег, ночью [не делай|не делайте] [уроки|домашнюю работу]
 E: Oleg, don't do your homework at night!
 e: Oleg, do not do [your|] homework at night
 D: 1
@@ -281,7 +295,9 @@ W: 5
 
 R: Курсанты, читайте рассказ на странице восемь.
 r: Курсанты, [читайте|прочитайте] рассказ на странице [восемь|8]
+r: Курсанты, [читайте|прочитайте] рассказ на восьмой странице
 E: Cadets, read the story on page eight.
+e: Cadets, read the short story on page eight
 D: 2
 W: 38 28 31
 
@@ -296,14 +312,16 @@ W: 34 5 6
 
 R: На уроке говорите только по-русски!
 r: { на уроке ; [говорите|говори] только по-русски }
+r: [Говорите|Говори] на уроке только по-русски
 E: In class, speak only Russian!
-e: In class, [speak only Russian|only speak Russian|speak Russian only|speak only in Russian|only speak in Russian|speak in Russian only]
-e: [Speak only Russian|Only speak Russian|Speak only in Russian|Only speak in Russian] in class
+e: [In|During] class, [speak only Russian|only speak Russian|speak Russian only|speak only in Russian|only speak in Russian|speak in Russian only]
+e: [Speak only Russian|Only speak Russian|Speak only in Russian|Only speak in Russian] [in|during] class
 D: 2
 W: 4 25
 
 R: Не пиши так, это ошибка.
 r: [Не пиши|Не пишите] [так|это так], это ошибка
+r: Так не [пиши|пишите], это ошибка
 E: Don't write it like that; it's a mistake.
 e: Do not write [it|] [like that|that way|like this|this way], [it is|that is|this is] [a mistake|an error]
 D: 2
@@ -321,7 +339,8 @@ W: 15 8
 R: Что значит это предложение?
 r: Что [значит это предложение|это предложение значит]
 E: What does this sentence mean?
-e: What is the meaning of this sentence
+e: What does that sentence mean
+e: What is the meaning of [this|that] sentence
 D: 1
 W: 39 27
 
@@ -343,6 +362,6 @@ R: Ты не знаешь, кого Антон видит каждый вече�
 r: [Ты не знаешь|Вы не знаете|Ты знаешь|Вы знаете], кого [Антон видит|видит Антон] { каждый вечер ; в библиотеке }
 r: [Ты не знаешь|Вы не знаете|Ты знаешь|Вы знаете], кого Антон каждый вечер видит в библиотеке
 E: Do you happen to know who Anton sees at the library every evening?
-e: [Do you happen to know|Do you know|Would you know] [who|whom] Anton sees { [at|in] the library ; every [evening|night] }
+e: [Do you happen to know|Do you know|Would you know|Would you happen to know|Do you by any chance know|You do not happen to know] [who|whom] Anton sees { [at|in] the library ; every [evening|night] }
 D: 3
 W: 3 15 1

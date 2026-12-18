@@ -67,5 +67,23 @@ x He is a student at a military institute.
 + The folder and the magazine.
 ~ The folder.
 - The key.
-x All three things.
+x All three: the key, the folder and the magazine.
 ! «Ключ тут» keeps the key here; «папка там» and «журнал тоже там» put the other two over there.
+
+[ref] — Это ваш командир? — Нет, это наш доктор. Наш командир — полковник Орлов. — А где он? — Он там.
+= "Is this your commander?" "No, this is our doctor. Our commander is Colonel Orlov." "And where is he?" "He is over there."
+? Who is over there?
++ Colonel Orlov, the commander.
+~ An officer.
+- The doctor.
+x Nobody is there.
+! «А где он? — Он там»: «он» is the commander just named, Colonel Orlov. The doctor is the one in front of them.
+
+[detail] — Вы лётчик? — Нет, я механик. — А ваш командир? — Он лётчик. — А ты, ефрейтор? — Я? Я не лётчик. Я механик.
+= "Are you a pilot?" "No, I am a mechanic." "And your commander?" "He is a pilot." "And you, private first class?" "Me? I am not a pilot. I am a mechanic."
+? Who in the conversation is a pilot?
++ The commander.
+~ Neither of the men who answer about themselves.
+- The first man who answers.
+x All three of them.
+! «Нет, я механик» and «я не лётчик» rule out the two who speak about themselves; «А ваш командир? — Он лётчик».

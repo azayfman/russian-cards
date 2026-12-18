@@ -13,7 +13,7 @@
 = Vitya from our entrance is serving in the next company. We seldom see each other, but when we do, we talk only about home.
 = A hundred and twelve days until the discharge order. I am counting.
 = Your Sasha
-* волноваться — to worry; поправиться — to put on weight; строгий — strict; справедливый — fair; учения — exercise; снаряжение — gear, equipment; ночевать — to spend the night; носки — socks; пара — pair; крем — cream; заметить — to notice; подъезд — entrance (of an apartment block); рота — company; видеться — to see each other; приказ — order; считать — to count
+* волноваться — to worry; поправиться — to put on weight; строгий — strict; справедливый — fair; учения — exercise; снаряжение — gear, equipment; ночевать — to spend the night; носки — socks; пара — pair; крем — cream; заметить — to notice; подъезд — entrance (of an apartment block); рота — company; видеться — to see each other; приказ — order; считать — to count; пришли — send (from прислать); пожалуйста — please
 ? [infer] What do the details reveal that Sasha does not say outright?
 + His service is harder than his cheerful opening admits. // Sore feet, a night in the forest, a request for warm socks and hand cream.
 ~ He needs socks and hand cream from home. // True, but the requests also hint at his conditions.
@@ -46,15 +46,15 @@ x Sasha's sergeant. // The sergeant is «у нас»; Vitya is in another compan
 ^ Витя из нашего подъезда служит в соседней роте
 
 @ Учения «Северный ветер» | военные новости | Exercise Northern Wind
-На севере страны завершились учения «Северный ветер». В них участвовали около восьми тысяч военнослужащих, двести единиц техники и тридцать самолётов.
+На севере страны завершились учения «Северный ветер». В них участвовали около восьми тысяч военнослу'жащих, двести единиц техники и тридцать самолётов.
 По сценарию «противник» высадился на побережье и захватил порт. За трое суток войска должны были остановить его продвижение, а затем вернуть порт. Первую задачу выполнили на сутки раньше срока. Со второй возникли трудности: из-за шторма корабли не смогли подойти к берегу, и высадку десанта пришлось заменить ударом с суши.
 Министр обороны оценил учения как успешные, отметив, однако, что связь между флотом и сухопутными войсками «требует внимания». Независимые эксперты выражаются резче: по их мнению, именно плохая связь, а не шторм, была главной причиной задержки.
 Следующие учения пройдут осенью.
 = In the north of the country the exercise Northern Wind has ended. About eight thousand servicemen, two hundred pieces of equipment and thirty aircraft took part in it.
 = According to the scenario, the "enemy" landed on the coast and seized a port. Within three days the troops were to halt his advance and then retake the port. The first task was completed a day ahead of schedule. With the second, difficulties arose: because of a storm the ships could not approach the shore, and the amphibious landing had to be replaced by a strike from the land.
 = The defense minister judged the exercise a success, noting, however, that communications between the navy and the ground forces "require attention". Independent experts put it more sharply: in their opinion it was precisely poor communications, and not the storm, that was the main cause of the delay.
-= The next exercise will take place in the autumn.
-* завершиться — to end; военнослужащий — serviceman; единица техники — piece of equipment; сценарий — scenario; высадиться — to land; захватить — to seize; продвижение — advance; срок — deadline; шторм — storm; высадка десанта — amphibious landing; заменить — to replace; удар — strike; суша — land; министр обороны — defense minister; связь — communications; сухопутные войска — ground forces; требовать внимания — to require attention; выражаться — to express oneself; резче — more sharply; задержка — delay
+= The next exercise will take place in the fall.
+* завершиться — to end; военнослужащий — serviceman; единица техники — piece of equipment; сценарий — scenario; высадиться — to land; захватить — to seize; продвижение — advance; срок — deadline; шторм — storm; высадка десанта — amphibious landing; заменить — to replace; удар — strike; суша — land; министр обороны — defense minister; связь — communications; сухопутные войска — ground forces; требовать внимания — to require attention; выражаться — to express oneself; резче — more sharply; задержка — delay; отметив — noting; войска — troops; на сутки — by a day
 ? [main] What picture of the exercise does the report give?
 + A success, but with a real weakness in communications. // Success, «однако», then the experts' sharper view.
 ~ An exercise whose first task was done a day early. // True, but that is one detail; the report goes on to the trouble with the second task.

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const nodes = new Map();
 const node = selector => {
-  if (!nodes.has(selector)) nodes.set(selector, { style: { setProperty() { } }, dataset: {}, hidden: true, classList: { add() { }, remove() { }, toggle() { }, contains() { return false; } }, addEventListener() { }, querySelector(s) { return node(selector + ' ' + s); }, querySelectorAll() { return []; }, focus() { }, blur() { }, setAttribute() { }, append() { }, remove() { }, prepend() { }, getBoundingClientRect() { return { width: 100, height: 100, top: 1, left: 1 }; } });
+  if (!nodes.has(selector)) nodes.set(selector, { style: { setProperty() { } }, dataset: {}, hidden: true, textContent: '', classList: { add() { }, remove() { }, toggle() { }, contains() { return false; } }, addEventListener() { }, querySelector(s) { return node(selector + ' ' + s); }, querySelectorAll() { return []; }, focus() { }, blur() { }, setAttribute() { }, append() { }, remove() { }, prepend() { }, getBoundingClientRect() { return { width: 100, height: 100, top: 1, left: 1 }; } });
   return nodes.get(selector);
 };
 document.querySelector = node; document.body.style = {}; document.createElement = () => node('tmp');
@@ -35,7 +35,7 @@ eq(IX.cats.map(c => c[2]), IX.cats.map((c, i) => rows.filter(r => r[4] === i).le
 eq(IX.bands.map(b => b[4]), IX.bands.map((b, i) => rows.filter(r => bandOf(r[1]) === i).length), 'band counts');
 eq(IX.levels.map(l => l[1]), IX.levels.map((l, i) => rows.filter(r => r[5] === i).length), 'level counts');
 
-const { S, ST, DEF } = await import('../../js/store.js');
+const { S, ST, DEF, logDay } = await import('../../js/store.js');
 const { loadData, CARDS, deckCards, OR_N, SRC, live, lessonName, lessonShort, lessonLabel } = await import('../../js/data.js');
 const srs = await import('../../js/srs.js');
 const session = await import('../../js/session.js');
@@ -50,17 +50,37 @@ const ALLB = IX.bands.map(b => b[0]), ALLC = IX.cats.map(c => c[0]), ALLL = IX.l
 // ----- run on its own (a fresh start): progress whose word files were never noted, as it arrives by sync
 if (process.argv[2] === 'scan') {
   const lost = [read('w05.json').w[10], read('w10.json').w[20]].map(r => 'o:' + r[0]);
-  for (const id of lost) ST.cards[id] = { s: 2, d: now - 864e5, i: 3, e: 250, r: 2, l: 0, p: 0, t: now - 4 * 864e5, m: now };
+  for (const id of lost.concat('o:999999999')) ST.cards[id] = { s: 2, d: now - 864e5, i: 3, e: 250, r: 2, l: 0, p: 0, t: now - 4 * 864e5, m: now };
   Object.assign(S, { src: 'or', orUsed: [] }); await or.orBoot(); await or.orSettled(); const q = srs.reviewQueue();
   ok(or.orOn() && lost.every(id => q.rev.some(c => c.id === id)), 'started words in files nobody noted are found and come up for review');
   eq(S.orUsed, [5, 10], 'and their files are noted for the next start');
+  eq(S.orGone, ['o:999999999'], 'a started word that no file holds is remembered');
   console.log('scan: ' + checks + ' checks passed'); process.exit(0);
+}
+// ----- run on its own: the next start after that reads only what the deck and the noted files need, not every file again
+if (process.argv[2] === 'gone') {
+  ST.cards['o:999999999'] = { s: 2, d: now - 864e5, i: 3, e: 250, r: 2, l: 0, p: 0, t: now - 4 * 864e5, m: now };
+  Object.assign(S, { src: 'or', orUsed: [], orGone: ['o:999999999'] }); await or.orBoot(); await or.orSettled();
+  eq(asked.filter(u => /data\/or\/w/.test(u)), ['data/or/w00.json'], 'a word that is gone does not make each start read all 7.7 MB');
+  console.log('gone: ' + checks + ' checks passed'); process.exit(0);
+}
+// ----- run on its own: the first screen of a start waits for the deck's first file, not for a file noted for old reviews
+if (process.argv[2] === 'boot') {
+  ST.cards['o:' + read('w00.json').w[3][0]] = { s: 2, d: now + 3 * 864e5, i: 3, e: 250, r: 2, l: 0, p: 0, t: now - 4 * 864e5, m: now };
+  Object.assign(S, { src: 'or', orBands: ['f7'], orUsed: [0] }); await or.orBoot(); const early = deckCards().length, first = asked.filter(u => /data\/or\/w/.test(u))[0];
+  ok(first === 'data/or/w05.json' && early > 0, 'the deck\'s first file comes first: ' + first + ', ' + early + ' words');
+  await or.orSettled(); ok(asked.includes('data/or/w00.json') && deckCards().every(c => c.o[1] > 20000), 'the noted file follows, for its reviews only');
+  console.log('boot: ' + checks + ' checks passed'); process.exit(0);
 }
 // ----- run on its own: a damaged index, damaged word files, an empty one
 if (process.argv[2] === 'damaged') {
   fake = u => u.endsWith('index.json') ? { total: 1, chunks: [], grid: [], bands: [] } : null; await go('or');
   ok(!or.orOn() && S.src === 'course', 'an index without its lists leaves the app in Course mode');
-  fake = u => u.endsWith('w00.json') ? { w: [null, 'x', [1], [7, 'NaN', 'я', 'I', 0, 1, ''], [70001, 1, 'тест', 'a test; trial', 1, 1, 'i', 42], [70002, 2, 'про́ба', 'a try', 0, 1, 'f']] } : u.endsWith('w01.json') ? { w: [] } : u.endsWith('w02.json') ? {} : null;
+  // an index whose lists are there but not of the right shape: the Study screen would add them up, so the mode stays closed
+  for (const [bad, what] of [[{ ...IX, grid: [[1]] }, 'a grid of the wrong shape'], [{ ...IX, grid: IX.grid.map(g => g.map(r => r.map(() => 'x'))) }, 'counts that are not numbers'], [{ ...IX, chunks: [['../x.json', 1, 2, 3]] }, 'a file name outside data/or'], [{ ...IX, bands: IX.bands.map(b => [b[0]]) }, 'bands without their ranks']]) {
+    fake = u => u.endsWith('index.json') ? bad : null; await go('or'); ok(!or.orOn() && S.src === 'course' && !SRC.or, what + ' leaves the app in Course mode');
+  }
+  fake = u => u.endsWith('w00.json') ? { w: [null, 'x', [1], [7, 'NaN', 'я', 'I', 0, 1, ''], [70001, 1, 'тест', 'a test; trial', 1, 1, 'i', 42], [70002, 2, 'про́ба', 'a try', 0, 1, 'f'], [70003, 3, '  ', 'blank', 0, 1, ''], [70004, 4, 'пусто', ' ', 0, 1, ''], ['x', 5, 'слово', 'word', 0, 1, '']] } : u.endsWith('w01.json') ? { w: [] } : u.endsWith('w02.json') ? {} : null;
   S.orSkip = false; await go('or'); let d = deckCards();
   eq(ids(d), ['o:70001', 'o:70002'], 'rows that cannot be read are left out');
   or.orHome(); or.orCards(); const info = or.orCardInfo(d[0]); ok(/a test/.test(info) && /imperfective/.test(info) && !/42/.test(info), 'the screens and the card sheet draw');
@@ -177,6 +197,11 @@ deck = await choose(['f1', 'f2'], S.orCats, ALLL, false);
   eq([fresh.length, L.nw, L.onw], [5, 5, 5], 'Dictionary words count among the day\'s new words, and apart'); eq(nw(), S.newPerDay - 5, 'they use up the Dictionary\'s allowance');
   await go('course'); eq(ids(srs.reviewQueue().nw), queue0, 'but not the course\'s');
   await go('or'); L.onw = S.newPerDay; eq(nw(), 0, 'a full day in the Dictionary'); session.hooks.refresh = () => { };
+  { // the session has just ended and a learning step waits: the Study screen says so and still offers more new words
+    const a = ST.cards[A.id].d, b = ST.cards[B.id].d; ST.cards[A.id].d = Date.now() + 600e3; ST.cards[B.id].d = Date.now() + 3 * 864e5;
+    or.orHome(); const h = node('#v-home').innerHTML; ok(/A short break/.test(h) && /data-act="orMoreNew"/.test(h), 'while a learning step waits, "Learn 10 more" is offered');
+    ST.cards[A.id].d = a; ST.cards[B.id].d = b;
+  }
   or.OR_ACT.orMoreNew(); session.closeSession(); eq([L.oxn, L.xn || 0, nw()], [10, 0, 10], '"Learn 10 more" there raises the Dictionary\'s limit only');
   await go('course'); eq(ids(srs.reviewQueue().nw), queue0, 'the course\'s queue is still what it was'); await go('or');
   for (const c of fresh) delete ST.cards[c.id]; for (const k in L) delete L[k]; Object.assign(L, was);
@@ -188,7 +213,9 @@ ok(s.q.length === S.sessionSize && s.q.every(c => c.n === OR_N), 'a round of Dic
 ok(s.pool.length >= 20 && s.pool.length <= 900 && s.pool.every(c => c.n === OR_N), 'wrong choices come from a few hundred Dictionary words: ' + s.pool.length);
 ok(s.cur.opts.length === S.mcN && new Set(s.cur.opts).size === S.mcN && s.cur.opts.includes(s.cur.ans), 'four different choices, one of them right');
 session.closeSession();
-ok(session.startSession('review') && session.SES.q[0] === A, 'the review opens on the Dictionary queue'); session.closeSession();
+ok(session.startSession('review') && session.SES.q[0] === A, 'the review opens on the Dictionary queue');
+// the switch can take keyboard focus under the session: switching there would leave the rest of the session's answers unsaved
+await or.OR_ACT.orSrc({ dataset: { v: 'course' }, textContent: '' }); ok(or.orOn() && S.src === 'or' && SRC.or && CARDS[A.id] === A, 'the deck is not switched under an open session'); session.closeSession();
 Object.assign(S, { testRuEn: true, testEnRu: false, testListen: false, testMC: false, testTF: false });
 const typed = (card, text) => { session.startSession('test', [card]); const t = session.SES; node('#tin').value = text; session.checkWrite(false); clearTimeout(t.timer); const r = t.ans[0].ok; session.closeSession(); return r; };
 ok(typed(otk, 'to refuse') && typed(otk, 'to decline') && typed(otk, 'relinquish') && !typed(otk, 'to agree'), 'any meaning the word lists is right, another is not');
@@ -219,8 +246,15 @@ deck = await choose(['f1', 'f2', 'f3', 'f4', 'f5'], ALLC, ALLL, false);      // 
 eq([deck.length, or.orCount()], [5000, 10000], 'a file that fails leaves the words that did load');
 ok(srs.reviewQueue().nw.length === 20 && session.startSession('learn'), 'and studying goes on'); session.closeSession();
 or.orHome(); ok(/Top 10,000/.test(node('#v-home').innerHTML), 'the Study screen draws');
+ok(/5,000 not on this device yet/.test(node('#v-home').innerHTML) && !/Not saved here yet/.test(node('#v-home').innerHTML), 'and its deck row says how many words are not on this device');
 broken = () => false; or.OR_ACT.orRetry(); await or.orSettled();
 eq(deckCards().length, 10000, 'trying again loads the rest');
+{ // a course entry that teaches two words leaves out both («наве́рно / наве́рное», «нуль, ноль»)
+  const { norm } = await import('../../js/util.js'), two = ['наверное', 'ноль'];
+  ok(two.every(k => rows.some(r => norm(r[2]) === k && r[1] <= 10000)), 'these words are in the Top 10,000');
+  ok(two.every(k => Object.values(CARDS).some(c => c.t === 'v' && c.key !== k && c.key.includes(k))), 'and the second word of a course entry');
+  deck = await choose(['f1', 'f2', 'f3', 'f4', 'f5'], ALLC, ALLL, true); ok(two.every(k => !deck.some(c => c.key === k)), 'every word of a course entry is left out, not only the first: ' + two.filter(k => deck.some(c => c.key === k)));
+}
 
 // ----- everything: all 89,863 words, and how long the screens take
 const t0 = performance.now(); deck = await choose(ALLB, ALLC, ALLL, false); const tLoad = performance.now() - t0;
@@ -240,13 +274,22 @@ ok(time['daily queue'] < 60 && time['Study screen'] < 120 && time['deck again (c
 // a rare word scheduled from its card sheet: its file is noted when the app is put away, so it is read at the next start
 const rare = deck.find(c => c.o[1] > 45000 && c.o[1] < 50000); srs.reschedule(rare.id, 0); eq(S.orUsed, [0], 'not noted yet');
 document.hidden = true; fire('visibilitychange'); document.hidden = false; eq(S.orUsed, [0, rare.ch], 'noted when the app is hidden');
+// 'Due today' on a new word (srs.js reschedule) puts it first in today's new words, as it does for the course
+ok(!ST.cards[rare.id].s && srs.reviewQueue().nw[0] === rare && srs.reviewQueue().nw.length === 20, 'a new word asked for today comes first');
+// with every word read, a search that finds nothing has looked everywhere: no "Search the whole dictionary" that would do nothing
+{
+  const q = v => { for (const f of heard.input || []) try { f({ target: { id: 'orq', value: v } }); } catch (e) { } or.orRows(); return node('#orlist').innerHTML; };
+  ok(!/data-act="orAll"/.test(q('zzzq')) && /Try another spelling\./.test(q('zzzq')), 'nothing to widen once every word is read');
+  deck = await choose(['f1'], ALLC, ALLL, false); ok(/data-act="orAll"/.test(q('дом')) && /not only your deck/.test(q('дом')), 'a deck smaller than what is read still offers the rest');
+  q(''); deck = await choose(ALLB, ALLC, ALLL, false);
+}
 S.orSkip = false; await go('course');
 eq(ids(deckCards()), deck0, 'with every word loaded, the course deck is still exactly what it was');
 eq(or.orExport().used, [0, 7], 'used files are remembered');
 
 // ----- in a fresh start each: progress whose files were never noted, and damaged files
 const { spawnSync } = await import('node:child_process'), { fileURLToPath } = await import('node:url');
-for (const k of ['scan', 'damaged']) { const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), k], { encoding: 'utf8' }), out = (r.stdout + r.stderr).trim(); ok(r.status === 0, k + ' failed:\n' + out); console.log(out.split('\n').pop()); }
+for (const k of ['scan', 'gone', 'boot', 'damaged']) { const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), k], { encoding: 'utf8' }), out = (r.stdout + r.stderr).trim(); ok(r.status === 0, k + ' failed:\n' + out); console.log(out.split('\n').pop()); }
 console.log(checks + ' checks passed');
 for (const k in time) console.log('  ' + (time[k].toFixed(1) + ' ms').padStart(10) + '  ' + k + ' (all ' + IX.total + ' words)');
 process.exit(0);

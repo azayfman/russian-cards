@@ -1,31 +1,31 @@
 # asp.past | Did it, or was doing it | The imperfective shows a process, a habit or something repeated: {делал весь вечер}, {всегда готовила}. The perfective shows one finished action with a result: {сделал}, {приготовила}, {встал}.
 Вчера Антон {делал|делать / сделать} домашнюю работу весь вечер. = Yesterday Anton was doing homework all evening.
 Антон уже {сделал|делать / сделать} домашнюю работу и теперь отдыхает. = Anton has already done his homework and is resting now.
-Пока мама {готовила|готовить / приготовить} обед, мы смотрели телевизор. = While Mom was cooking dinner, we were watching television.
-Мама {приготовила|готовить / приготовить} обед. Садитесь за стол! = Mom has made dinner. Sit down at the table!
+Пока мама {готовила|готовить / приготовить} обед, мы смотрели телевизор. = While Mom was cooking lunch, we were watching television.
+Мама {приготовила|готовить / приготовить} обед. Садитесь за стол! = Mom has made lunch. Sit down at the table!
 Раньше он всегда {завтракал|завтракать / позавтракать} дома. = He always used to have breakfast at home.
 Сегодня он быстро {позавтракал|завтракать / позавтракать} и пошёл на работу. = Today he had a quick breakfast and went to work.
-Курсанты {обедали|обедать / пообедать} в столовой каждый день. = The cadets had dinner in the mess hall every day.
-Курсанты {пообедали|обедать / пообедать} и пошли на занятия. = The cadets had dinner and went to class.
-В субботу мы долго {ужинали|ужинать / поужинать} и разговаривали. = On Saturday we lingered over supper and talked.
-Мы {поужинали|ужинать / поужинать}, и я сразу пошёл спать. = We had supper, and I went straight to bed.
+Курсанты {обедали|обедать / пообедать} в столовой каждый день. = The cadets had lunch in the mess hall every day.
+Курсанты {пообедали|обедать / пообедать} и пошли на занятия. = The cadets had lunch and went to class.
+В субботу мы долго {ужинали|ужинать / поужинать} и разговаривали. = On Saturday we lingered over dinner and talked.
+Мы {поужинали|ужинать / поужинать}, и я сразу пошёл спать. = We had dinner, and I went straight to bed.
 Летом дедушка всегда {вставал|вставать / встать} в пять часов. = In summer Grandfather always got up at five o'clock.
 Сегодня он {встал|вставать / встать} в десять: сегодня выходной. = Today he got up at ten: it is a day off.
 Что ты {делал~делала|делать / сделать} вчера вечером? — Читал. = What were you doing yesterday evening? — Reading.
 Сестра весь день {готовила|готовить / приготовить} блины. = My sister spent the whole day making pancakes.
 Бабушка уже {приготовила|готовить / приготовить} завтрак. = Grandmother has already made breakfast.
 Он часто {обедал|обедать / пообедать} в этом кафе. = He often had lunch in this café.
-Мы уже {пообедали|обедать / пообедать|пообедал, пообедать, пообедаем}, спасибо. = We have already had lunch, thank you.
-В детстве мы {ужинали|ужинать / поужинать} в семь часов. = When we were children we had supper at seven o'clock.
-Дети {поужинали|ужинать / поужинать} и сразу сели смотреть фильм. = The children had supper and at once sat down to watch a film.
+Мы уже {пообедали~обедали|обедать / пообедать|пообедал, пообедать, пообедаем}, спасибо. = We have already had lunch, thank you.
+В детстве мы {ужинали|ужинать / поужинать} в семь часов. = When we were children we had dinner at seven o'clock.
+Дети {поужинали|ужинать / поужинать} и сразу сели смотреть фильм. = The children had dinner and at once sat down to watch a film.
 Каждое утро она {вставала|вставать / встать} и делала зарядку. = Every morning she got up and did her exercises.
 Она {встала|вставать / встать}, открыла окно и посмотрела на улицу. = She got up, opened the window and looked out at the street.
 Вчера мы {делали|делать / сделать} упражнения два часа. = Yesterday we did exercises for two hours.
 Наконец мы {сделали|делать / сделать} все упражнения. = At last we have done all the exercises.
 Студенты долго {завтракали|завтракать / позавтракать} и опоздали на урок. = The students took a long time over breakfast and were late for class.
-Ты уже {позавтракал~позавтракала|завтракать / позавтракать|позавтракали, позавтракать, позавтракаешь}, Саша? = Have you had breakfast yet, Sasha?
-Отец {готовил|готовить / приготовить} ужин каждую пятницу. = Father cooked supper every Friday.
-Сегодня ужин {приготовил|готовить / приготовить|приготовила, приготовили, приготовить} отец. = Today Father made supper.
+Ты уже {позавтракал~позавтракала~завтракал~завтракала|завтракать / позавтракать|позавтракали, позавтракать, позавтракаешь}, Саша? = Have you had breakfast yet, Sasha?
+Отец {готовил|готовить / приготовить} ужин каждую пятницу. = Father cooked dinner every Friday.
+Сегодня ужин {приготовил~готовил|готовить / приготовить|приготовила, приготовили, приготовить} отец. = Today Father made dinner.
 Обычно они {вставали|вставать / встать} рано, но сегодня встали поздно. = They usually got up early, but today they got up late.
 Обычно дети вставали в семь, но сегодня {встали|вставать / встать} в девять. = The children usually got up at seven, but today they got up at nine.
 
@@ -33,11 +33,11 @@
 Завтра я буду {работать|работать / поработать} весь день. = Tomorrow I will be working all day.
 Завтра я буду {работать|работать / поработать} с утра до вечера. = Tomorrow I will be working from morning till evening.
 Что ты будешь {делать|делать / сделать} в субботу? = What will you be doing on Saturday?
-Сегодня ужин будет {готовить|готовить / приготовить} папа. = Today Dad will be cooking supper.
+Сегодня ужин будет {готовить|готовить / приготовить} папа. = Today Dad will be cooking dinner.
 В воскресенье мы будем {завтракать|завтракать / позавтракать} поздно. = On Sunday we will have breakfast late.
 Где вы будете {обедать|обедать / пообедать} завтра? = Where will you have lunch tomorrow?
 Летом я буду {вставать|вставать / встать} в шесть часов каждый день. = In summer I will get up at six every day.
-Они будут {ужинать|ужинать / поужинать} в столовой. = They will have supper in the mess hall.
+Они будут {ужинать|ужинать / поужинать} в столовой. = They will have dinner in the mess hall.
 Дети будут {спать|спать / поспать} до девяти. = The children will sleep until nine.
 Завтра на уроке мы будем {переводить|переводить / перевести} статью. = Tomorrow in class we will be translating an article.
 В июле она будет {жить|жить / пожить} в деревне. = In July she will be living in the village.
@@ -58,17 +58,17 @@
 Они {будут|быть} в спортзале после работы. = They will be in the gym after work.
 В субботу я {буду|быть} работать. = On Saturday I will be working.
 Что ты {будешь|быть} делать летом? = What will you be doing in summer?
-Она {будет|быть} готовить ужин. = She will be cooking supper.
-Мы {будем|быть} ужинать в семь. = We will have supper at seven.
+Она {будет|быть} готовить ужин. = She will be cooking dinner.
+Мы {будем|быть} ужинать в семь. = We will have dinner at seven.
 Вы {будете|быть} чай или кофе? = Will you have tea or coffee?
-Курсанты {будут|быть} писать диктант в пятницу. = The cadets will be writing a dictation on Friday.
+Курсанты {будут|быть} писать диктант в пятницу. = The cadets will be taking a dictation on Friday.
 Скоро {будет|быть} зима. = Soon it will be winter.
 Где ты {будешь|быть} в августе? = Where will you be in August?
 Через год я {буду|быть} переводчиком. = In a year I will be a translator.
 Экзамены {будут|быть} в мае. = The exams will be in May.
 
 # fut.pf | Сделаю, приготовлю, встану | A perfective verb has no present: with present endings it means the future. {Сделать}: {сделаю}. {Приготовить}: {приготовлю}, {приготовишь}. {Встать}: {встану}, {встанешь}.
-Я {сделаю|сделать} домашнюю работу после ужина. = I will do my homework after supper.
+Я {сделаю|сделать} домашнюю работу после ужина. = I will do my homework after dinner.
 Ты {сделаешь|сделать} это упражнение за пять минут. = You will do this exercise in five minutes.
 Он {сделает|сделать} перевод завтра. = He will do the translation tomorrow.
 Мы {сделаем|сделать} всё вовремя. = We will do everything on time.
@@ -77,9 +77,9 @@
 Сегодня я {приготовлю|приготовить} рыбу. = Today I will cook fish.
 Что ты {приготовишь|приготовить} на обед? = What will you make for lunch?
 Мама {приготовит|приготовить} блины в воскресенье. = Mom will make pancakes on Sunday.
-Мы {приготовим|приготовить} ужин вместе. = We will make supper together.
+Мы {приготовим|приготовить} ужин вместе. = We will make dinner together.
 Вы {приготовите|приготовить} завтрак сами? = Will you make breakfast yourselves?
-Они {приготовят|приготовить} большой обед. = They will make a big dinner.
+Они {приготовят|приготовить} большой обед. = They will make a big lunch.
 Завтра я {встану|встать} в пять. = Tomorrow I will get up at five.
 Ты {встанешь|встать} рано? = Will you get up early?
 Он {встанет|встать} в шесть и пойдёт в спортзал. = He will get up at six and go to the gym.
@@ -88,10 +88,10 @@
 Дети {встанут|встать} поздно: завтра выходной. = The children will get up late: tomorrow is a day off.
 Я {позавтракаю|позавтракать} и сразу пойду на работу. = I will have breakfast and go straight to work.
 Мы {пообедаем|пообедать} в столовой, а потом пойдём на урок. = We will have lunch in the mess hall and then go to class.
-Он {поужинает|поужинать} дома. = He will have supper at home.
+Он {поужинает|поужинать} дома. = He will have dinner at home.
 Ты {пообедаешь|пообедать} с нами? = Will you have lunch with us?
 Они {позавтракают|позавтракать} в гостинице. = They will have breakfast at the hotel.
-Мы {поужинаем|поужинать} в восемь, когда папа придёт с работы. = We will have supper at eight, when Dad comes home from work.
+Мы {поужинаем|поужинать} в восемь, когда папа придёт с работы. = We will have dinner at eight, when Dad comes home from work.
 Я {переведу|перевести} статью сегодня вечером. = I will translate the article this evening.
 Она {посмотрит|посмотреть} этот фильм завтра. = She will watch this film tomorrow.
 
@@ -104,8 +104,8 @@
 Курсанты {встают|вставать} в шесть утра. = The cadets get up at six in the morning.
 Я {готовлю|готовить} завтрак каждое утро. = I make breakfast every morning.
 Ты хорошо {готовишь|готовить}! = You cook well!
-Мама {готовит|готовить} обед. = Mom is cooking dinner.
-Мы {готовим|готовить} ужин вместе. = We cook supper together.
+Мама {готовит|готовить} обед. = Mom is cooking lunch.
+Мы {готовим|готовить} ужин вместе. = We cook dinner together.
 Что вы {готовите|готовить}? = What are you cooking?
 Они {готовят|готовить} блины. = They are making pancakes.
 Я {сплю|спать} восемь часов. = I sleep eight hours.
@@ -130,7 +130,7 @@
 Они {переводят|переводить} новости. = They translate the news.
 Я {завтракаю|завтракать} в семь часов. = I have breakfast at seven o'clock.
 Где ты {обедаешь|обедать}? = Where do you have lunch?
-Мы {ужинаем|ужинать} дома. = We have supper at home.
+Мы {ужинаем|ужинать} дома. = We have dinner at home.
 Они {обедают|обедать} в столовой. = They have lunch in the mess hall.
 
 # months | In January, in May: в + prepositional | Months take {в} + prepositional: {в январе}, {в мае}, {в сентябре}. So do {год} and {месяц}: {в этом году}, {в прошлом месяце}. But {неделя} takes {на}: {на этой неделе}.
@@ -163,23 +163,23 @@
 В {апреле|апрель} он будет в Москве. = In April he will be in Moscow.
 В {октябре|октябрь} здесь очень красиво. = It is very beautiful here in October.
 
-# na.meal | На завтрак, на обед, на ужин | «For breakfast» is {на завтрак}. What you eat is a direct object, so it is accusative: {на завтрак я ем кашу}.
-На завтрак я ем {кашу|каша}. = For breakfast I eat porridge.
+# na.meal | На завтрак, на обед, на ужин | «For breakfast» is {на завтрак}. What you eat is a direct object, so it is accusative: {на завтрак я ем кашу}. With {у нас} or {есть} the food is the subject, so it is nominative: {на обед у нас рыба}.
+На завтрак я ем {кашу|каша}. = For breakfast I eat hot cereal.
 На обед у нас {рыба|рыба}. = For lunch we have fish.
-На ужин мама готовит {рыбу|рыба}. = For supper Mom is cooking fish.
+На ужин мама готовит {рыбу|рыба}. = For dinner Mom is cooking fish.
 На завтрак он пьёт {воду|вода} и чай. = For breakfast he drinks water and tea.
-На обед я хочу {мясо|мясо}. = For lunch I want meat.
-На ужин мы едим {овсянку|овсянка}? Нет, спасибо! = Porridge for supper? No, thank you!
+На обед я хочу {мясо~мяса|мясо}. = For lunch I want meat.
+На ужин мы едим {овсянку|овсянка}? Нет, спасибо! = Oatmeal for dinner? No, thank you!
 Что вы едите на {завтрак|завтрак}? = What do you eat for breakfast?
 Что сегодня на {обед|обед}? = What is for lunch today?
-Что ты будешь готовить на {ужин|ужин}? = What will you cook for supper?
+Что ты будешь готовить на {ужин|ужин}? = What will you cook for dinner?
 На завтрак я обычно ем {бутерброд|бутерброд}. = For breakfast I usually eat a sandwich.
 На обед он заказал {пиццу|пицца}. = He ordered a pizza for lunch.
-На ужин бабушка приготовила {курицу|курица}. = Grandmother made chicken for supper.
+На ужин бабушка приготовила {курицу|курица}. = Grandmother made chicken for dinner.
 На завтрак дети едят {хлопья|хлопья|хлопьев, хлопьях, хлопьям}. = For breakfast the children eat cereal.
 На обед в столовой всегда {суп|суп}. = There is always soup for lunch in the mess hall.
 На десерт мы ели {мороженое|мороженое|мороженого, мороженому, мороженым}. = For dessert we had ice cream.
-На ужин я люблю {картошку|картошка}. = I like potatoes for supper.
+На ужин я люблю {картошку|картошка}. = I like potatoes for dinner.
 
 # pora | Пора + infinitive | {Пора} «it is time» is followed by an infinitive: {пора вставать}, {пора обедать}, {пора спать}.
 Уже семь часов. Пора {вставать|вставать}. = It is seven o'clock already. Time to get up.
@@ -187,10 +187,10 @@
 Уже поздно. Пора {спать|спать}. = It is late already. Time to sleep.
 Урок закончился. Пора {идти|идти} домой. = The lesson is over. Time to go home.
 Дети, пора {завтракать|завтракать}! = Children, time for breakfast!
-Уже семь вечера. Пора {ужинать|ужинать}. = It is seven in the evening already. Time for supper.
+Уже семь вечера. Пора {ужинать|ужинать}. = It is seven in the evening already. Time for dinner.
 Экзамен завтра. Пора {учить|учить} слова. = The exam is tomorrow. Time to learn the words.
 Перерыв закончился, пора {работать|работать}. = The break is over; time to work.
-Гости скоро придут. Пора {готовить|готовить} обед. = The guests will be here soon. Time to cook dinner.
+Гости скоро придут. Пора {готовить|готовить} обед. = The guests will be here soon. Time to cook lunch.
 Уже восемь. Пора {смотреть|смотреть} новости. = It is eight already. Time to watch the news.
 Сентябрь! Пора {изучать|изучать} русский язык. = September! Time to study Russian.
 Мы здесь уже три часа. Пора {ехать|ехать} домой. = We have been here three hours already. Time to drive home.
@@ -198,11 +198,11 @@
 Все уже в классе. Пора {начинать|начинать} урок. = Everyone is in the classroom. Time to begin the lesson.
 
 # approx | About two o'clock | Putting the number after the noun makes it approximate: {в два часа} is at two o'clock, {часа в два} is at about two.
-Он придёт {часа в два|≈ в два часа|в два часа, в часа два, два в часа}. = He will come at about two o'clock.
-Мы обедаем {часов в двенадцать|≈ в двенадцать часов|в двенадцать часов, в часов двенадцать, двенадцать в часов}. = We have lunch at about twelve.
-Я встаю {часов в шесть|≈ в шесть часов|в шесть часов, в часов шесть, шесть в часов}. = I get up at about six.
-Урок закончится {часа в три|≈ в три часа|в три часа, в часа три, три в часа}. = The lesson will end at about three.
-Мы ужинаем {часов в семь|≈ в семь часов|в семь часов, в часов семь, семь в часов}. = We have supper at about seven.
+Он придёт {часа в два|≈ в два часа|в два часа, два часа, часа два}. = He will come at about two o'clock.
+Мы обедаем {часов в двенадцать|≈ в двенадцать часов|в двенадцать часов, двенадцать часов, часов двенадцать}. = We have lunch at about twelve.
+Я встаю {часов в шесть|≈ в шесть часов|в шесть часов, шесть часов, часов шесть}. = I get up at about six.
+Урок закончится {часа в три|≈ в три часа|в три часа, три часа, часа три}. = The lesson will end at about three.
+Мы ужинаем {часов в семь|≈ в семь часов|в семь часов, семь часов, часов семь}. = We have dinner at about seven.
 Она была здесь {минут десять|≈ десять минут|десять минут, минут в десять, в десять минут}. = She was here for about ten minutes.
 Мы ждали {часа два|≈ два часа|два часа, в два часа, часа в два}. = We waited about two hours.
 Ему {лет сорок|≈ сорок лет|сорок лет, в сорок лет, лет в сорок}. = He is about forty.
@@ -220,29 +220,29 @@
 Он хорошо говорит по-русски, {хотя} изучает язык только год. = He speaks Russian well, although he has been studying it for only a year.
 Мы обедаем в столовой, {потому что} там вкусно готовят. = We have lunch in the mess hall because the cooking is good there.
 Завтра экзамен, {поэтому} я сегодня не смотрю телевизор. = Tomorrow is the exam, so I am not watching television today.
-{Если} хочешь, я приготовлю ужин. = If you like, I will make supper.
+{Если} хочешь, я приготовлю ужин. = If you like, I will make dinner.
 {Хотя} он встал рано, он опоздал на работу. = Although he got up early, he was late for work.
 Я сплю днём, {потому что} работаю ночью. = I sleep during the day because I work at night.
 Сегодня выходной, {поэтому} мы встали поздно. = Today is a day off, so we got up late.
 Позвони мне, {если} будешь в столице. = Call me if you are in the capital.
 Она не завтракает, {хотя} врач говорит, что завтракать надо. = She skips breakfast, although the doctor says one should eat it.
 Дети не слышат нас, {потому что} громко играет музыка. = The children can't hear us because the music is playing loudly.
-Он не ужинал, {поэтому} сейчас хочет есть. = He had no supper, so now he is hungry.
+Он не ужинал, {поэтому} сейчас хочет есть. = He had no dinner, so now he is hungry.
 {Если} не будет физподготовки, мы пойдём в спортзал сами. = If there is no PT, we will go to the gym by ourselves.
 Я люблю зиму, {хотя} не люблю холод. = I like winter, although I don't like the cold.
-Жаль, что вы не были на ужине, {потому что} он был очень вкусный. = It is a pity you were not at supper, because it was very good.
+Жаль, что вы не были на ужине, {потому что} он был очень вкусный. = It is a pity you were not at dinner, because it was very good.
 В феврале было очень холодно, {поэтому} мы мало гуляли. = It was very cold in February, so we did not walk much.
 
-# smotret | Смотреть or смотреть на | You {смотреть} a film, the news, television: accusative with no preposition. You {смотреть на} a person or a thing when you turn your eyes to it. | на, —, в
+# smotret | Смотреть or смотреть на | You {смотреть} a film, the news, television: accusative with no preposition. You {смотреть на} a person or a thing when you turn your eyes to it. {Смотреть в} is to look into or out of something: {смотреть в окно}, {в карту}. | на, —, в
 Вечером я смотрю {—} телевизор. = In the evening I watch television.
 Он смотрит {на} часы. = He is looking at his watch.
 Мы смотрели {—} новый фильм. = We were watching a new film.
 Почему ты смотришь {на} меня? = Why are you looking at me?
 Дедушка смотрит {—} новости каждый вечер. = Grandfather watches the news every evening.
-Туристы смотрят {на} море. = The tourists are looking at the sea.
-Курсанты смотрят {на} карту. = The cadets are looking at the map.
+Туристы смотрят {на} нас. = The tourists are looking at us.
+Курсанты смотрят {на} сержанта. = The cadets are looking at the sergeant.
 В субботу мы смотрели {—} футбол. = On Saturday we watched soccer.
-Посмотри {на} эту фотографию! = Look at this photograph!
+Посмотри {на} меня! = Look at me!
 Дети смотрят {—} мультфильмы. = The children are watching cartoons.
 Она смотрит {на} улицу. = She is looking out at the street.
 Вчера мы смотрели {—} интересную передачу. = Yesterday we watched an interesting program.
@@ -260,19 +260,19 @@
 Наш класс на втором {этаже|этаж}. = Our classroom is on the second floor.
 Он спит в маленькой {комнате|комната}. = He sleeps in a small room.
 Мы были в {Москве|Москва} в мае. = We were in Moscow in May.
-Она готовит обед на {кухне|кухня}. = She is cooking dinner in the kitchen.
+Она готовит обед на {кухне|кухня}. = She is cooking lunch in the kitchen.
 Дети спят в своей {комнате|комната}. = The children are asleep in their room.
 Курсанты сейчас на {физподгото'вке|физподготовка|физподготовка, физподготовку, физподготовки}. = The cadets are at PT now.
 Я слышал об этом на {работе|работа}. = I heard about it at work.
 В этой {стране|страна} всегда тепло. = It is always warm in this country.
-Они ужинают в {гостинице|гостиница}. = They are having supper at the hotel.
+Они ужинают в {гостинице|гостиница}. = They are having dinner at the hotel.
 В {столице|столица} много театров. = There are many theaters in the capital.
 На третьем {этаже|этаж} есть библиотека. = There is a library on the third floor.
 
 # adv.time | Раньше, теперь, потом, сразу | {Раньше} before, formerly; {теперь} now, as things are today; {потом} then, afterwards; {сразу} at once. | раньше, теперь, потом, сразу
 {Раньше} я жил в деревне, а сейчас живу в столице. = I used to live in a village, and now I live in the capital.
 Раньше он не завтракал, а {теперь} завтракает каждый день. = He used to skip breakfast, but now he has breakfast every day.
-Сначала мы пообедаем, а {потом} пойдём в кино. = First we will have lunch, and then we will go to the cinema.
+Сначала мы пообедаем, а {потом} пойдём в кино. = First we will have lunch, and then we will go to the movies.
 Он встал и {сразу|-|раньше, теперь, давно} пошёл в спортзал. = He got up and went straight to the gym.
 {Раньше} здесь была школа, а сейчас здесь гостиница. = There used to be a school here, and now there is a hotel.
 Я изучал испанский язык, а {теперь} изучаю русский. = I studied Spanish, and now I am studying Russian.
@@ -283,7 +283,7 @@
 Сначала физподготовка, {потом} завтрак. = First PT, then breakfast.
 Я не понял вопрос {сразу}, но потом понял. = I did not understand the question at once, but then I did.
 {Раньше} зима была холодная, а сейчас тёплая. = Winters used to be cold, and now they are mild.
-Мы поужинали и {сразу|-|раньше, теперь, давно} пошли спать. = We had supper and went straight to bed.
+Мы поужинали и {сразу|-|раньше, теперь, давно} пошли спать. = We had dinner and went straight to bed.
 
 # ves | Весь день, всю неделю | «All, the whole» agrees with its noun; a length of time is accusative: {весь день}, {всю неделю}, {всё утро}, {все выходные}.
 Я работал {весь день|весь день}. = I worked all day.
@@ -294,9 +294,9 @@
 Он переводил статью {весь вечер|весь вечер}. = He was translating the article all evening.
 Дети смотрели телевизор {весь месяц|весь месяц}. = The children watched television all month.
 Я изучал русский язык {весь год|весь год}. = I studied Russian all year.
-Мама готовила {всё воскресенье|всё воскресенье}. = Mom cooked all Sunday.
+Мама готовила {всё воскресенье|всё воскресенье}. = Mom cooked all day Sunday.
 Они жили в столице {всю зиму|вся зима}. = They lived in the capital all winter.
-Мы гуляли {всю субботу|вся суббота}. = We were out walking all Saturday.
+Мы гуляли {всю субботу|вся суббота}. = We were out walking all day Saturday.
 Он спал {весь урок|весь урок}! = He slept through the whole lesson!
 {Всё лето|всё лето} мы жили в деревне. = We lived in the village all summer.
-{Всю осень|вся осень} шёл дождь. = It rained all autumn.
+{Всю осень|вся осень} шёл дождь. = It rained all fall.

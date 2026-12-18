@@ -4,14 +4,14 @@
 В аэропорту я заполнил заявление о пропаже багажа; его номер указан ниже. Мне обещали доставить чемодан в отель в течение двух суток. Сегодня шестой день. На мои звонки отвечают, что багаж «ищут».
 В чемодане находились одежда и документы для конференции, ради которой я прилетел. Самое необходимое мне пришлось купить. Чеки на сумму девять тысяч рублей прилагаю.
 Прошу, во-первых, сообщить, где находится мой багаж, и, во-вторых, возместить мои расходы. Если ответа не будет в течение десяти дней, я буду вынужден обратиться в суд.
-С уважением, Павел Громов
+С уважением, Павел Гро'мов
 = Dear Sirs,
-= On 12 June I flew on your flight 318 from Moscow to Irkutsk with a stop in Novosibirsk. In Moscow I checked in one suitcase. The suitcase did not arrive in Irkutsk.
+= On June 12 I flew on your flight 318 from Moscow to Irkutsk with a stop in Novosibirsk. In Moscow I checked in one suitcase. The suitcase did not arrive in Irkutsk.
 = At the airport I filled in a lost-luggage report; its number is given below. I was promised that the suitcase would be delivered to my hotel within two days. Today is the sixth day. When I call, I am told that the luggage is "being looked for".
 = The suitcase contained clothes and documents for the conference for which I had flown in. I had to buy the bare necessities. I enclose receipts for a total of nine thousand rubles.
 = I ask you, first, to inform me where my luggage is and, secondly, to reimburse my expenses. If there is no answer within ten days, I shall be obliged to go to court.
-= Yours faithfully, Pavel Gromov
-* претензия — claim, complaint; пересадка — transfer; прибыть — to arrive; заполнить — to fill in; заявление — report, statement; пропажа — loss; указан — given, indicated; в течение — within; конференция — conference; ради — for the sake of; необходимое — necessities; чек — receipt; сумма — sum; прилагать — to enclose; возместить — to reimburse; расходы — expenses; вынужден — obliged; обратиться в суд — to go to court
+= Sincerely, Pavel Gromov
+* претензия — claim, complaint; промежуточная посадка — stopover; прибыть — to arrive; заполнить — to fill in; заявление — report, statement; пропажа — loss; указан — given, indicated; в течение — within; конференция — conference; ради — for the sake of; необходимое — necessities; чек — receipt; сумма — sum; прилагать — to enclose; возместить — to reimburse; расходы — expenses; вынужден — obliged; обратиться в суд — to go to court; мой — my; звонок — call
 ? [purpose] What two things does the passenger want from the airline?
 + To know where his bag is and to be repaid. // «Во-первых… во-вторых…»
 ~ To get back the nine thousand rubles he spent. // True, but that is only the second of his two requests.
@@ -54,7 +54,7 @@ x By ten days. // Ten days is the deadline he sets for an answer.
 = So as not to sit in the departure lounge for eight hours, we got on the first bus without even looking where it was going. It took us to a small seaside town that was in none of our plans. There turned out to be neither museums nor sights there: only a market, an old harbor and a café where the owner fried the fish himself and spoke no language known to us.
 = We sat at his place for three hours. The children fed the cats, and my wife laughed for the first time in a week. We made the evening flight ten minutes before boarding closed.
 = The cities we had traveled for I already remember badly. This one I remember whole.
-* виноват — at fault; перепутать — to mix up; посадка — boarding; молчать — to be silent; зал ожидания — departure lounge; городок — small town; достопримечательность — sight; рынок — market; порт — harbor; хозяин — owner; жарить — to fry; известный — known; просидеть — to sit (for a time); кормить — to feed; ради — for the sake of
+* виноват — at fault; перепутать — to mix up; посадка — boarding; молчать — to be silent; зал ожидания — departure lounge; городок — small town; достопримечательность — sight; рынок — market; порт — harbor; хозяин — owner; жарить — to fry; известный — known; просидеть — to sit (for a time); кормить — to feed; ради — for the sake of; семья — family; сесть — to get on (a bus); час — hour; идти — to go (of a bus); посмотрев — having looked
 ? [main] What is the point of the story?
 + A mistake gave them the best day of the trip. // First and last sentences frame it.
 ~ They found a seaside town that was in none of their plans. // True, but it leaves out the point: that day became the best of the vacation.

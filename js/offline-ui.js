@@ -1,7 +1,9 @@
 import { $, ic } from './util.js';
-import { offlineStatus } from './offline.js';
+import { offlineStatus, autoMedia } from './offline.js';
+// main.js fills this in: how much of its storage the progress uses, and whether the browser keeps it for good.
+export const ROOM = { info: null };
 
-let saved = null, course = null, media = null, check = 0;
+let saved = null, course = null, media = null, check = 0, room = '';
 export function indicator(status, activity, online) {
   if (activity && online) {
     const {phase, done, total} = activity;
@@ -42,9 +44,9 @@ export function paintOffline() {
       : !saved.coreReady ? 'Waiting for the offline course'
       : `${saved.done} of ${saved.total} files saved for offline use`;
   }
-  if (saved) b.textContent = saved.coreReady
-    ? `${(saved.bytes/1048576).toFixed(0)} MB including paintings and recordings. For offline dictation and listening, install a Russian voice on this device.`
-    : 'Keep the app open online. Downloads resume automatically when you reconnect.';
+  if (saved) b.textContent = (saved.coreReady
+    ? `${(saved.bytes/1048576).toFixed(0)} MB including paintings and recordings.${saved.ready || autoMedia() ? '' : ' In a browser tab they download only when you tap the row below; the Home Screen app saves them by itself.'} For offline dictation and listening, install a Russian voice on this device.`
+    : 'Keep the app open online. Downloads resume automatically when you reconnect.') + room;
 }
 
 export async function offlineRow() {
@@ -52,6 +54,9 @@ export async function offlineRow() {
   const next = await offlineStatus().catch(() => ({total:0, ready:false}));
   if (id !== check) return;
   saved = next;
+  // Progress has about 5 MB of browser storage (about 2.5 million characters); say how much is used, and whether the browser keeps it for good.
+  const r = ROOM.info && await ROOM.info().catch(() => null);
+  room = r ? ` Your progress uses ${Math.max(1, Math.round(r.used / 25e3))}% of its storage here. ${r.kept ? 'The browser keeps it for good.' : 'The browser may clear it when the phone runs short of space, so keep a backup.'}` : '';
   paintOffline();
 }
 window.addEventListener('rc-offline-status', () => {

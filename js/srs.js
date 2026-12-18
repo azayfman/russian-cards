@@ -39,7 +39,8 @@ export function nextState(prev, g, now = Date.now()) {
   c.r++; const mod = S.ivlMod / 100;
   const grad = iv => { c.s = 2; c.p = 0; c.i = cap(iv); c.d = dayAdd(now, c.i); };
   if (!S.srs) {                                   // plain known / not-known deck
-    c.t = now; if (g >= 3) grad(Math.max(c.i || 0, S.matureIvl)); else { if (g === 1 && wasReview) c.l++; c.s = 1; c.i = 0; c.d = now; } return c;
+    // a word is known after one right answer, and mastered only when it is right again on a later day
+    const t0 = c.t; c.t = now; if (g >= 3) grad(wasReview && t0 && dstart(t0) < dstart(now) ? Math.max(c.i || 0, S.matureIvl) : Math.max(c.i || 0, 1)); else { if (g === 1 && wasReview) c.l++; c.s = 1; c.i = 0; c.d = now; } return c;
   }
   const fsrs = S.algo === 'fsrs';
   if (fsrs) {
@@ -51,12 +52,15 @@ export function nextState(prev, g, now = Date.now()) {
   if (wasReview) {
     const late = Math.max(0, daysBetween(c.d, now));
     if (g === 1) {
-      c.l++; c.e = Math.max(130, c.e - 20);
+      c.l++; c.e = Math.max(130, c.e - 20); c.lt = now;      // lt: when it was last forgotten ('Forgotten today' keeps it after it is relearned)
       c.i = fsrs ? cap(Math.min(c.i, fIvl())) : cap(c.i * S.lapseMult / 100);
       const rs = stepsOf('relearnSteps');
       if (rs.length) { c.s = 3; c.p = 0; c.d = now + rs[0] * 6e4; } else c.d = dayAdd(now, c.i);
-      if (c.l >= S.leechN) { c.le = 1; if (S.leechAct === 'suspend') c.su = 1; }
-    } else if (fsrs) {
+      if (c.l + Math.floor((c.lf || 0) / 4) >= S.leechN) { c.le = 1; if (S.leechAct === 'suspend') c.su = 1; } c.ok = 0;
+    }
+    if (g > 1 && (c.ok = (c.ok || 0) + 1) >= 4 && c.le) c.le = 0;      // four right reviews in a row clear the leech mark (0, so applySrs does not copy the old one back)
+    if (g === 1) { /* the lapse is set above */ }
+    else if (fsrs) {
       // keep Hard ≤ Good ≤ Easy and never shrink a remembered card below one day
       const base = fIvl(); let iv = base;
       if (g === 2) iv = Math.min(base, Math.max(c.i, 1) * 1.2 + 1);
@@ -68,10 +72,10 @@ export function nextState(prev, g, now = Date.now()) {
     else { c.e += 15; grad(Math.max(c.i + 2, (c.i + late) * c.e / 100 * S.easyBonus / 100 * mod)); }
     c.t = now; return c;
   }
-  const rel = c.s === 3; const st = stepsOf(rel ? 'relearnSteps' : 'steps'); if (!st.length) st.push(1);
+  const rel = c.s === 3, fresh = !c.s; const st = stepsOf(rel ? 'relearnSteps' : 'steps'); if (!st.length) st.push(1);
   if (c.s === 0) { c.s = 1; c.p = 0; }
   const out = good => fsrs ? Math.max(1, fIvl()) : rel ? Math.max(1, c.i) + (good ? 0 : 1) : good ? S.gradIvl : S.easyIvl;
-  if (g === 1) { c.p = 0; c.d = now + st[0] * 6e4; }
+  if (g === 1) { c.p = 0; c.d = now + st[0] * 6e4; if (!fresh) { c.lf = (c.lf || 0) + 1; if (c.l + Math.floor(c.lf / 4) >= S.leechN) { c.le = 1; if (S.leechAct === 'suspend') c.su = 1; } } }      // four misses while learning count as one lapse toward the leech mark
   else if (g === 2) { const a = st[Math.min(c.p, st.length - 1)]; c.d = now + (c.p === 0 ? (a + (st[1] || a * 2)) / 2 : a) * 6e4; }
   else if (g === 3) { c.p++; if (c.p >= st.length) grad(out(true)); else c.d = now + st[c.p] * 6e4; }
   else grad(fsrs ? Math.max(out(false), 2) : out(false));
@@ -80,25 +84,49 @@ export function nextState(prev, g, now = Date.now()) {
 export function ivlLabel(prev, g) { const now = Date.now(), c = nextState(prev, g, now); if (c.s === 2) return fmtDays(c.i); const m = Math.round((c.d - now) / 6e4); return m < 1 ? '<1m' : m < 60 ? m + 'm' : Math.round(m / 60) + 'h'; }
 export function applySrs(id, g, now = Date.now()) {
   const prev = ST.cards[id], c = nextState(prev, g, now);
-  if (S.srs && S.fuzz && c.s === 2 && c.i > 3 && prev && prev.s === 2) { c.i = clamp(Math.round(c.i * (.95 + Math.random() * .1)), 1, S.maxIvl); c.d = dayAdd(now, c.i); }
+  // 'Spread reviews': cards learned together drift apart, also when they graduate and on short intervals (a day either way from 3 days up)
+  if (S.srs && S.fuzz && c.s === 2 && c.i >= 3) { const f = Math.max(1, Math.round(c.i * .05)); c.i = clamp(c.i + rnd(2 * f + 1) - f, 1, S.maxIvl); c.d = dayAdd(now, c.i); }
   if (prev) for (const k of ['st', 'su', 'no', 'le', 'fl']) if (prev[k] && c[k] == null) c[k] = prev[k];
+  if (!prev || !prev.s) c.n0 = now;      // n0: when the card was started
   c.m = now; c.lg = g; ST.cards[id] = c; save('cards'); return c;
 }
 // ft keeps when each of these fields was last set, so a merge can keep a note typed on one device and a review done on another.
 export function patchCard(id, p) { const c = ST.cards[id] || blank(), now = Date.now(); Object.assign(c, p, { m: now }); c.ft = Object.assign({}, c.ft); for (const k in p) c.ft[k] = now; for (const k in c) if (c[k] === null) delete c[k]; ST.cards[id] = c; save('cards'); return c; }
+// Back after an answer given at `at`: the schedule as it was before it, keeping the star, note and flag as they are now
+// (set on the card sheet since), and a suspension set by hand since. prev null: the card had no record.
+export function restoreCard(id, prev, at) {
+  const cur = ST.cards[id] || {}, keep = {}; for (const k of ['st', 'no', 'fl', 'ft']) if (cur[k] != null) keep[k] = cur[k];
+  const su = cur.ft && cur.ft.su > at ? cur.su : prev && prev.su, c = Object.assign(prev ? Object.assign({}, prev) : blank(), { st: null, no: null, fl: null, ft: null, su: su || null }, keep);
+  for (const k in c) if (c[k] == null) delete c[k];
+  if (prev || Object.keys(keep).length || su) { c.m = Date.now(); ST.cards[id] = c; } else delete ST.cards[id];
+  save('cards');
+}
+// New words that may still start today.
+export const newLeft = (L = logDay()) => S.newPerDay + (L.xn || 0) - Math.max(0, L.nw - (+L.onw || 0));
+// A practice miss on a review card that is not due yet: it comes back tomorrow, where a review decides, instead of losing its interval to a quiz slip.
+export function bringBack(id, now = Date.now()) { const c = ST.cards[id], t = dayAdd(now, 1); if (!c || c.s !== 2 || c.d <= t) return false; c.d = t; c.m = now; save('cards'); return true; }
 export function markKnown(ids, stagger) {
   const now = Date.now();
   for (const id of ids) {
     const iv = stagger ? S.matureIvl + rnd(40) : S.matureIvl, o = ST.cards[id] || {};
-    ST.cards[id] = Object.assign({ e: S.startEase, r: 0, l: 0 }, o, { s: 2, p: 0, i: iv, S: Math.max(o.S || 0, iv), D: o.D || 5, d: dayAdd(now, stagger ? 3 + rnd(iv) : iv), t: now, m: now });
+    const longer = o.s === 2 && (o.i || 0) >= iv;      // 'Mark known' never shortens a longer interval or brings a later due date forward
+    ST.cards[id] = Object.assign({ e: S.startEase, r: 0, l: 0 }, o, { s: 2, p: 0, i: longer ? o.i : iv, S: Math.max(o.S || 0, iv), D: o.D || 5, d: longer ? Math.max(o.d || 0, dayAdd(now, 1)) : dayAdd(now, stagger ? 3 + rnd(iv) : iv), t: now, m: now });
   }
   save('cards');
 }
 export function resetCards(ids) { const now = Date.now(); for (const id of ids) { const o = ST.cards[id]; if (!o) continue; const k = Object.assign(blank(), { m: now, rs: now }); for (const f of ['st', 'no', 'fl', 'su', 'ft']) if (o[f]) k[f] = o[f]; ST.cards[id] = k; } save('cards'); }      // rs: a reset a merge must not undo
-export function reschedule(id, days) { const now = Date.now(), o = ST.cards[id] || blank(); ST.cards[id] = Object.assign(o, { s: 2, p: 0, i: Math.max(1, o.i || days), d: dayAdd(now, days), m: now, S: o.S || days, D: o.D || 5 }); save('cards'); }
+// 'Due today' and '+7 days' on the card sheet. A new card stays new and is put first in today's new words; a card in learning stays in learning, due now;
+// a review card moves to today, or a week after its due date (never earlier than it was). The card is taken out of suspension: it was asked for.
+export function reschedule(id, days) {
+  const now = Date.now(), o = ST.cards[id] || blank(), un = o.su ? { su: null } : null;
+  if (!o.s && !days) Object.assign(o, { nx: dstart(now) });
+  else if (o.s === 1 || o.s === 3) { if (days) Object.assign(o, { s: 2, p: 0, i: Math.max(1, o.i || days), d: dayAdd(now, days), S: o.S || days, D: o.D || 5 }); else o.d = now; }
+  else Object.assign(o, { s: 2, p: 0, i: Math.max(1, o.i || days), d: days ? dayAdd(Math.max(o.d || 0, now), days) : dayAdd(now, 0), S: o.S || days, D: o.D || 5 });
+  o.m = now; ST.cards[id] = o; if (un) { delete o.su; (o.ft = Object.assign({}, o.ft)).su = now; } save('cards');
+}
 
 // ----- status
-export function stat(id) { const c = ST.cards[id]; if (!c || !c.s) return 'new'; if (c.su) return 'susp'; if (c.s === 2 && !c.r) return 'prior'; if (c.s === 2) return c.i >= S.matureIvl ? 'mature' : 'young'; return 'learning'; }
+export function stat(id) { const c = ST.cards[id]; if (!c || !c.s) return 'new'; if (c.su) return 'susp'; if (c.s === 2 && !c.r) return 'prior'; if (c.s === 2) return c.i >= Math.min(S.matureIvl, S.maxIvl) ? 'mature' : 'young'; return 'learning'; }      // with 'Longest interval' below 'Mastered at', the longest interval counts as mastered
 export function isDue(c, now = Date.now()) { if (!c || !c.s || c.su) return false; return c.s === 2 ? dstart(c.d) <= dstart(now) : c.d <= now; }
 export const STATUS = [['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['due', 'Due'], ['mastered', 'Mastered'], ['prior', 'Previously known'], ['starred', 'Starred'], ['hard', 'Difficult'], ['flagged', 'Flagged'], ['noted', 'With notes']];
 export function matchStatus(id, f) {
@@ -107,17 +135,21 @@ export function matchStatus(id, f) {
     : f === 'hard' ? !!(s && (s.l >= 3 || s.le)) : f === 'flagged' ? !!s?.fl : f === 'noted' ? !!s?.no : f === 'susp' ? !!s?.su : true;
 }
 export function counts(cards) { const o = { new: 0, learning: 0, young: 0, mature: 0, prior: 0, susp: 0 }; for (const c of cards) o[stat(c.id)]++; return o; }
-export const recallNow = id => { const c = ST.cards[id]; if (!c || c.s !== 2 || !c.S || !c.r) return null; return retrievability(daysBetween(c.t || Date.now(), Date.now()), c.S); };
+// Under SM-2 (or a card that never had FSRS) the interval stands in for stability, as nextState does: an overdue word does not read 90% recalled.
+export const recallAt = (id, at = Date.now()) => { const c = ST.cards[id]; if (!c || c.s !== 2 || !c.r) return null; const st = S.algo === 'fsrs' ? c.S || c.i : c.i || c.S; if (!st) return null; return retrievability(daysBetween(c.t || at, at), st); };
+export const recallNow = id => recallAt(id, Date.now());
 // Equal weight per word. A mature schedule alone cannot establish production or listening.
-export function readiness(cards) {
+// at: when the words are needed (a test date): memory is the recall expected then, not today. Test accuracy counts one
+// attempt more than was made, so a single right answer is not read as a sure thing.
+export function readiness(cards, at = Date.now()) {
   const db=evidence().cards;
   return cards.reduce((sum,c)=>{
     const st=ST.cards[c.id]; if (st?.su) return sum;
-    const memory=!st?.r ? 0 : st.s===2 ? (recallNow(c.id)??.9) : .35;
+    const memory=!st?.r ? 0 : st.s===2 ? (recallAt(c.id, Math.max(at, Date.now()))??.9) : .35;
     const rows=Object.values(db[c.id]||{});
-    const skills=rows.reduce((a,r)=>a+score(r),0)/4;
+    const skills=Object.entries(db[c.id]||{}).reduce((a,[k,r])=>a+(k==='use'?0:score(r)),0)/3;      // the skills a class test measures: recognition, production, listening
     const [hits,tests]=rows.reduce(([h,n],r)=>[h+r[6],n+r[7]],[0,0]);
-    return sum + .4*memory + .3*skills + .3*(tests?hits/tests:0);
+    return sum + .4*memory + .3*skills + .3*(tests?hits/(tests+1):0);
   },0)/Math.max(1,cards.length);
 }
 export const weakFirst = cards => cards.slice().sort((a, b) => { const k = c => { const s = ST.cards[c.id]; return !s || !s.s ? -1 : s.s !== 2 ? 0 : (recallNow(c.id) ?? .9); }; return k(a) - k(b); });
@@ -126,18 +158,24 @@ export const hardness = c => { const s = ST.cards[c.id]; return s && s.s ? s.l *
 // ----- the daily queue
 const studyable = c => !ST.cards[c.id]?.su;
 // The same entry, word for word, already started in another lesson: it is not a new word any more.
-const startedTwin = c => S.dedupe && c.t === 'v' && (byKey[c.key] || []).some(x => x.id !== c.id && x.en === c.en && ST.cards[x.id]?.s);
+// Glosses are compared without brackets, case and punctuation: a repeat with a slightly different gloss is still a repeat.
+const glossKey = s => String(s || '').toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+const startedTwin = c => S.dedupe && c.t === 'v' && (byKey[c.key] || []).some(x => x.id !== c.id && (x.en === c.en || glossKey(x.en) === glossKey(c.en)) && ST.cards[x.id]?.s);
+// 'One new verb form a day per verb' holds across queue builds: a verb with a form started today gets no other new form today.
+const formsToday = now => { const t = dstart(now), out = new Set(); for (const id in ST.cards) { const s = ST.cards[id]; if (s.n0 >= t && id.startsWith('f:') && CARDS[id]) out.add(CARDS[id].inf); } return out; };
 export function reviewQueue() {
   const now = Date.now(), L = logDay();
   if (SRC.or) return SRC.or.queue(now, L);      // Dictionary mode builds the same queue from its own deck (js/orus.js)
   const sel = deckCards({ lessons: S.lessons, types: S.types, extras: S.extras }, { filter: studyable }), inSel = new Set(sel.map(c => c.id));
-  let base = sel;
+  let base = sel; const have = new Set(inSel);
+  // 'Words you came across' off stops new ones only: those already started keep coming back, as Progress counts them
+  if (S.srs && !S.extras) { const more = deckCards({ lessons: S.lessons, types: S.types, extras: true }, { filter: studyable }).filter(c => c.k === 2 && ST.cards[c.id]?.s && !have.has(c.id)); more.forEach(c => have.add(c.id)); base = base.concat(more); }
   if (S.revAll && S.srs && S.lessons.length) {     // cards started earlier in lessons outside the deck still come back when due
-    const rest = []; for (const id in ST.cards) { const s = ST.cards[id], c = CARDS[id]; if (!c || !s.s || s.su || inSel.has(id) || !S.types[c.t] || (c.k === 2 && !S.extras) || (c.k === 1 && !S.subs)) continue; rest.push(c); }
-    base = sel.concat(rest);
+    const rest = []; for (const id in ST.cards) { const s = ST.cards[id], c = CARDS[id]; if (!c || !s.s || s.su || have.has(id) || !S.types[c.t] || (c.k === 1 && !S.subs)) continue; rest.push(c); }
+    base = base.concat(rest);
   }
   let nextDue = Infinity;
-  const learn = [], rev = [], nw = [], newVerb = new Set();
+  const learn = [], rev = [], nw = [], newVerb = S.bury ? formsToday(now) : new Set();
   for (const c of base) {
     const s = ST.cards[c.id];
     if (!s || !s.s) {
@@ -151,19 +189,20 @@ export function reviewQueue() {
   }
   if (S.revOrder === 'random') rev.splice(0, rev.length, ...shuffle(rev));
   else if (S.revOrder === 'hard') rev.sort((a, b) => hardness(b) - hardness(a));
-  else rev.sort((a, b) => ST.cards[a.id].d - ST.cards[b.id].d);
-  const revCap = S.srs ? Math.max(0, S.revPerDay - (L.rv - (+L.orv || 0))) : 1e9, newCap = S.srs ? Math.max(0, S.newPerDay + (L.xn || 0) - (L.nw - (+L.onw || 0))) : 1e9;      // Dictionary words do not use up the course's daily limits
-  return { learn, nextDue, rev: rev.slice(0, revCap), nw: (S.newOrder === 'random' ? shuffle(nw) : nw).slice(0, newCap), revAll: rev.length, newAll: nw.length };
+  else { const r = new Map(rev.map(c => [c.id, Math.random()])); rev.sort((a, b) => dstart(ST.cards[a.id].d) - dstart(ST.cards[b.id].d) || r.get(a.id) - r.get(b.id)); }      // most overdue day first; within a day, mixed
+  if (S.newOrder === 'random') nw.splice(0, nw.length, ...shuffle(nw)); nw.sort((a, b) => (ST.cards[b.id]?.nx >= dstart(now) ? 1 : 0) - (ST.cards[a.id]?.nx >= dstart(now) ? 1 : 0));      // 'Due today' on a new card puts it first
+  const revCap = S.srs ? Math.max(0, S.revPerDay - Math.max(0, L.rv - (+L.orv || 0))) : 1e9, newCap = S.srs ? Math.max(0, S.newPerDay + (L.xn || 0) - Math.max(0, L.nw - (+L.onw || 0))) : 1e9;      // Dictionary words do not use up the course's daily limits
+  return { learn, nextDue, rev: rev.slice(0, revCap), nw: nw.slice(0, newCap), revAll: rev.length, newAll: nw.length };
 }
 // One lesson's own session: what is in learning or due there, then a day's worth of its new words. The deck is left alone.
 export function lessonQueue(ls) {
-  const now = Date.now(), learn = [], rev = [], nw = [];
+  const now = Date.now(), learn = [], rev = [], nw = [], newVerb = S.bury ? formsToday(now) : new Set();
   for (const c of deckCards({ lessons: ls, types: S.types, extras: S.extras }, { filter: studyable })) {
     const s = ST.cards[c.id];
-    if (!s || !s.s) { if (!startedTwin(c)) nw.push(c); } else if (s.s === 2) { if (dstart(s.d) <= dstart(now)) rev.push(c); } else if (isDue(s, now)) learn.push(c);
+    if (!s || !s.s) { if (startedTwin(c)) continue; if (S.bury && c.t === 'f') { if (newVerb.has(c.inf)) continue; newVerb.add(c.inf); } nw.push(c); } else if (s.s === 2) { if (dstart(s.d) <= dstart(now)) rev.push(c); } else if (isDue(s, now)) learn.push(c);
   }
   rev.sort((a, b) => ST.cards[a.id].d - ST.cards[b.id].d);
-  return [...learn, ...rev, ...nw.slice(0, Math.max(5, S.newPerDay))];
+  return [...learn, ...rev, ...nw.slice(0, S.srs ? Math.max(0, newLeft()) : Math.max(5, S.newPerDay))];      // new words come out of the same daily allowance as Review
 }
 export function buildReview(max) {
   const q = reviewQueue(); let rest;
@@ -181,7 +220,7 @@ export function orderCards(a) {
 export function customQueue(kind, arg) {
   const now = Date.now(), t0 = dstart(now), pool = SRC.or ? SRC.or.started() : deckCards({ lessons: LESSONS().concat(customDecks().map(d => d.id)), types: { v: true, c: true, f: true }, extras: true }, { filter: studyable });
   const st = c => ST.cards[c.id];
-  if (kind === 'forgot') return pool.filter(c => { const s = st(c); return s && s.t >= dayAdd(t0, 1 - (arg || 1)) && (s.s === 3 || s.s === 1 && s.l > 0 || s.lg === 1); });
+  if (kind === 'forgot') return pool.filter(c => { const s = st(c), from = dayAdd(t0, 1 - (arg || 1)); return s && ((s.lt || 0) >= from || (s.t >= from && (s.s === 3 || s.s === 1 && s.l > 0 || s.lg === 1))); });
   if (kind === 'ahead') return pool.filter(c => { const s = st(c); return s && s.s === 2 && dstart(s.d) > t0 && dstart(s.d) <= dayAdd(t0, arg || 2); }).sort((a, b) => st(a).d - st(b).d);
   if (kind === 'starred') return pool.filter(c => st(c)?.st);
   if (kind === 'leech') return pool.filter(c => { const s = st(c); return s && (s.le || s.l >= 3); }).sort((a, b) => st(b).l - st(a).l);

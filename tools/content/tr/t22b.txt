@@ -18,17 +18,22 @@ D: 1
 W: 24 43
 
 R: Эта женщина — наша родственница.
+r: Эта женщина [это|] наша родственница
 r: Эта женщина нам родственница
 E: This woman is our relative.
-e: [This|That] woman is [our relative|a relative of ours|related to us|one of our relatives]
+e: [This|That] [woman is|woman's] [our relative|a relative of ours|related to us|one of our relatives]
 D: 1
 W: 45
 
 R: Внуки часто звонят дедушке.
 r: Внуки часто звонят [дедушке|своему дедушке|деду|своему деду]
+r: Внуки звонят [дедушке|своему дедушке|деду|своему деду] часто
+r: Внуки часто [дедушке|своему дедушке|деду|своему деду] звонят
 E: The grandchildren often call their grandfather.
-e: [The|] [grandchildren|grandkids] [often|frequently] [call|phone] [their|] [grandfather|grandpa|granddad]
-e: [The|] [grandchildren|grandkids] [call|phone] [their|] [grandfather|grandpa|granddad] [often|frequently|a lot]
+e: [The|] [grandchildren|grandkids] [often|frequently] [call|phone] their [grandfather|grandpa|granddad]
+e: [The|] [grandchildren|grandkids] [call|phone] their [grandfather|grandpa|granddad] [often|frequently|a lot]
+e: The [grandchildren|grandkids] [often|frequently] [call|phone] [Grandfather|Grandpa|Granddad]
+e: The [grandchildren|grandkids] [call|phone] [Grandfather|Grandpa|Granddad] [often|frequently|a lot]
 D: 1
 W: 3 21
 
@@ -36,6 +41,7 @@ R: У моей бабушки два внука и одна внучка.
 r: У [моей|] бабушки [есть|] [ [два|2] внука|двое внуков ] и [одна|1|] внучка
 E: My grandmother has two grandsons and one granddaughter.
 e: My [grandmother|grandma|granny] [has|has got] two grandsons and [one|a] granddaughter
+e: My [grandmother's|grandma's|granny's] got two grandsons and [one|a] granddaughter
 D: 2
 W: 2 4
 
@@ -62,6 +68,7 @@ W: 41
 
 R: Она не хочет развода.
 r: Она не хочет [развода|развод|разводиться|развестись]
+r: Она развода не хочет
 E: She doesn't want a divorce.
 e: She does not want [a|the] divorce
 e: She does not want to [get divorced|divorce|get a divorce]
@@ -109,6 +116,7 @@ W: 17 6
 R: Мои родители поженились в мае.
 r: {в мае ; [мои|] родители поженились}
 r: [Мои|] родители в мае поженились
+r: В мае поженились [мои|] родители
 E: My parents got married in May.
 e: {in May ; my [parents|folks] [got married|married|were married]}
 D: 1
@@ -124,6 +132,7 @@ W: 16
 R: На свадьбе были все наши родственники.
 r: На свадьбе были все наши [родственники|родные]
 r: Все наши [родственники|родные] были на свадьбе
+r: Наши [родственники|родные] все были на свадьбе
 E: All our relatives were at the wedding.
 e: All [of|] our [relatives|relations] were at the wedding
 e: Our [relatives|relations] were all at the wedding
@@ -141,6 +150,8 @@ W: 25 54
 R: Невеста была в белом платье, а жених — в чёрном костюме.
 r: Невеста была в белом платье а жених [был|] в чёрном костюме
 r: На невесте было белое платье а на женихе [был|] чёрный костюм
+r: Невеста была в белом платье и жених был в чёрном костюме
+r: Невеста была одета в белое платье а жених [был одет|] в чёрный костюм
 E: The bride was in a white dress, and the groom was in a black suit.
 e: The bride was in a white dress [and|while|but] the [groom|bridegroom] [was in|wore|was wearing] a black suit
 e: The bride was in a white dress and the [groom|bridegroom] in a black suit
@@ -171,9 +182,9 @@ R: Кому ты купил эти цветы?
 r: [Кому|Для кого] [ты купил|ты купила|вы купили] эти цветы
 r: [Кому|Для кого] [ты эти цветы купил|ты эти цветы купила|вы эти цветы купили]
 E: Who did you buy these flowers for?
-e: [Who|Whom] did you [buy|get] these flowers for
-e: For whom did you buy these flowers
-e: [Who|Whom] have you bought these flowers for
+e: [Who|Whom] did you [buy|get] [these|those] flowers for
+e: For whom did you buy [these|those] flowers
+e: [Who|Whom] have you bought [these|those] flowers for
 D: 2
 W: 61
 
@@ -197,8 +208,8 @@ r: {[на день рождения|на его день рождения|ко �
 r: Мы подарили хорошие часы [нашему|своему|] командиру [на день рождения|на его день рождения|ко дню рождения|к его дню рождения]
 r: Мы [на день рождения|на его день рождения|ко дню рождения|к его дню рождения] подарили [нашему|своему|] командиру хорошие часы
 E: We gave our commander a good watch for his birthday.
-e: {[ [for|on] his birthday|as a birthday [present|gift] ] ; we gave our [commander|commanding officer|CO] a [good|nice|fine] [watch|clock]}
-e: We gave a [good|nice|fine] [watch|clock] to our [commander|commanding officer|CO] [ [for|on] his birthday|as a birthday [present|gift] ]
+e: {[ [for|on] his birthday|[as|for] a birthday [present|gift] ] ; we gave our [commander|commanding officer|CO] a [good|nice|fine] [watch|clock]}
+e: We gave a [good|nice|fine] [watch|clock] to our [commander|commanding officer|CO] [ [for|on] his birthday|[as|for] a birthday [present|gift] ]
 D: 3
 W: 12 15
 
@@ -224,7 +235,7 @@ W: 39
 R: Это скучная и глупая книга.
 r: Эта книга скучная и глупая
 E: This is a boring and stupid book.
-e: [This|It|That] is a [boring|dull] and [stupid|silly|dumb|foolish] book
+e: [This|It|That] is a [boring|dull] [and|] [stupid|silly|dumb|foolish] book
 e: This book is [boring|dull] and [stupid|silly|dumb|foolish]
 D: 1
 W: 50 7
@@ -232,7 +243,7 @@ W: 50 7
 R: Его дочь — умная и весёлая девочка.
 r: Его [дочь|дочка] умная и весёлая [девочка|девушка]
 E: His daughter is a smart and cheerful girl.
-e: His [daughter is|daughter's] [a smart|a clever|a bright|an intelligent] and [cheerful|fun|merry|jolly|fun-loving] [girl|little girl]
+e: His [daughter is|daughter's] [a smart|a clever|a bright|an intelligent] [and|] [cheerful|fun|merry|jolly|fun-loving] [girl|little girl]
 D: 2
 W: 58 1
 
@@ -264,8 +275,8 @@ r: У [тебя|вас] очень приятный голос
 r: [Твой|Ваш] голос очень приятный
 r: У [тебя|вас] голос очень приятный
 E: You have a very pleasant voice.
-e: You [have|have got] a very [pleasant|nice|lovely] voice
-e: Your voice is very [pleasant|nice|lovely]
+e: You [have|have got] a [very|really] [pleasant|nice|lovely] voice
+e: Your voice is [very|really] [pleasant|nice|lovely]
 D: 1
 W: 8
 
@@ -303,6 +314,7 @@ W: 33
 R: Мы каждый день разговариваем по телефону.
 r: {каждый день ; мы [разговариваем|говорим] по телефону}
 r: Мы каждый день [разговариваем|говорим] по телефону
+r: Мы каждый день по телефону [разговариваем|говорим]
 E: We talk on the phone every day.
 e: {[every day|each day|daily] ; we [talk|speak|chat] [on the phone|over the phone|by phone|on the telephone]}
 D: 2
@@ -311,6 +323,8 @@ W: 34
 R: В воскресенье я пойду к двоюродному брату.
 r: {в воскресенье ; я [пойду|поеду] к [двоюродному брату|двоюродной сестре|моему двоюродному брату|моей двоюродной сестре|своему двоюродному брату|своей двоюродной сестре]}
 r: Я в воскресенье [пойду|поеду] к [двоюродному брату|двоюродной сестре|моему двоюродному брату|моей двоюродной сестре|своему двоюродному брату|своей двоюродной сестре]
+r: {в воскресенье ; я [пойду|поеду] к [кузену|кузине|моему кузену|моей кузине|своему кузену|своей кузине]}
+r: Я в воскресенье [пойду|поеду] к [кузену|кузине|моему кузену|моей кузине|своему кузену|своей кузине]
 E: On Sunday I will go to my cousin's place.
 e: {on Sunday ; [I will go|I am going|I am going to go] [to my cousin's place|to my cousin's|to my cousin's house|to see my cousin|to visit my cousin|over to my cousin's]}
 e: {on Sunday ; [I will|I am going to] [visit|go see|go and see|go visit] my cousin}
@@ -328,7 +342,7 @@ D: 2
 W: 23 37
 
 R: Я слушаю новости по радио, а жена смотрит их по телевизору.
-r: Я слушаю [новости по радио|по радио новости] а [жена|моя жена] [смотрит их|их смотрит|смотрит новости] по телевизору
+r: Я [слушаю новости по радио|слушаю по радио новости|по радио слушаю новости] а [жена|моя жена] [смотрит их|их смотрит|смотрит новости] по телевизору
 E: I listen to the news on the radio, and my wife watches it on TV.
 e: I listen to the news on the radio [and|while|but|whereas] my wife watches [it|the news] on [TV|the TV]
 e: I am listening to the news on the radio [and|while|but|whereas] my [wife is|wife's] watching [it|the news] on [TV|the TV]
@@ -340,12 +354,12 @@ W: 35 36
 R: Осторожно, чай очень горячий!
 r: [Осторожно|Будь осторожен|Будь осторожна|Будьте осторожны] чай очень горячий
 E: Careful, the tea is very hot!
-e: [Careful|Be careful|Watch out|Look out] [the tea is|the tea's] very hot
+e: [Careful|Be careful|Watch out|Look out] [the tea is|the tea's] [very|really] hot
 D: 1
 W: 28
 
 R: Дети не дают бабушке отдыхать.
-r: Дети не дают бабушке [отдыхать|отдохнуть]
+r: Дети не дают [бабушке|своей бабушке] [отдыхать|отдохнуть]
 E: The children don't let Grandma rest.
 e: The [children|kids] [do not let|are not letting|will not let] [Grandma|Grandmother|Granny|their grandmother|their grandma|the grandmother] [rest|relax|get any rest|have a rest]
 D: 2
@@ -368,7 +382,7 @@ D: 2
 W: 46
 
 R: Ребята, давайте споём эту весёлую песню!
-r: {ребята ; [давайте|] споём эту весёлую песню}
+r: {[ребята|парни] ; [давайте|] споём эту весёлую песню}
 E: Guys, let's sing this cheerful song!
 e: [Guys|Folks|Kids|You guys|Hey guys] let's sing [this|that] [cheerful|merry|fun|happy|jolly|lively] song
 e: Let's sing [this|that] [cheerful|merry|fun|happy|jolly|lively] song [guys|folks|kids|you guys]
@@ -389,6 +403,6 @@ r: {если [вы|] [мне позвоните|позвоните мне] ; [я
 r: {если [ты|] [мне позвонишь|позвонишь мне] ; [я помогу тебе|я тебе помогу] с [домашней работой|твоей домашней работой|домашним заданием|твоим домашним заданием|уроками]}
 r: {если [вы|] [мне позвоните|позвоните мне] ; [я помогу вам|я вам помогу] с [домашней работой|вашей домашней работой|домашним заданием|вашим домашним заданием|уроками]}
 E: If you call me, I'll help you do your homework.
-e: {if you [call me|give me a call|phone me] ; I will help you [do|to do|with] [your|the] homework}
+e: {if you [call me|give me a call|phone me] ; I [will|am going to] help you [do|to do|with] [your|the] homework}
 D: 3
 W: 21 38

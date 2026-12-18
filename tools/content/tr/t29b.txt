@@ -27,6 +27,7 @@ E: A large mirror hangs in the entryway.
 e: {in the [entryway|entry|entrance hall|entry hall|front hall|foyer] ; a [big|large] mirror [hangs|is hanging]}
 e: There is a [big|large] mirror (hanging) in the [entryway|entry|entrance hall|entry hall|front hall|foyer]
 e: In the [entryway|entry|entrance hall|entry hall|front hall|foyer] (there) [hangs|is] a [big|large] mirror
+e: In the [entryway|entry|entrance hall|entry hall|front hall|foyer] there is a [big|large] mirror hanging
 D: 2
 W: 52 17
 
@@ -46,21 +47,21 @@ R: Его кабинет находится в конце коридора.
 r: Его кабинет (находится|расположен) в конце коридора
 r: В конце коридора (находится|расположен) его кабинет
 E: His office is at the end of the hallway.
-e: His [office|study] is (located|situated) at the end of the [hallway|hall|corridor]
+e: His [office|study] is [located|situated|down|] at the end of the [hallway|hall|corridor]
 e: At the end of the [hallway|hall|corridor] is his [office|study]
 D: 2
 W: 18 24
 
 R: В нашей гостиной высокие потолки.
-r: [В нашей гостиной|У нас в гостиной] [высокие потолки|потолки высокие]
-r: Потолки [в нашей гостиной|у нас в гостиной] высокие
+r: [В нашей гостиной|У нас в гостиной|В гостиной у нас] [высокие потолки|потолки высокие]
+r: Потолки [в нашей гостиной|у нас в гостиной|в гостиной у нас] высокие
 E: Our living room has high ceilings.
-e: Our living room has [high|tall] ceilings
-e: Our living room has a high ceiling
+e: Our living room [has|has got] [high|tall] ceilings
+e: Our living room [has|has got] a high ceiling
 e: [The ceilings in our living room are|The ceiling in our living room is] high
 e: Our living room's [ceilings are|ceiling is] high
 e: There are high ceilings in our living room
-e: We have high ceilings in our living room
+e: We [have|have got] high ceilings in our living room
 e: In our living room [the ceilings are high|there are high ceilings]
 D: 2
 W: 7 48
@@ -70,7 +71,8 @@ W: 7 48
 R: Положи сыр в холодильник.
 r: [Положи|Положите|Убери|Уберите|Поставь|Поставьте] сыр в холодильник
 E: Put the cheese in the fridge.
-e: Put the cheese [in|into] the [fridge|refrigerator]
+e: [Put|Place] the cheese [in|into] the [fridge|refrigerator]
+e: Put the cheese away in the [fridge|refrigerator]
 D: 1
 W: 75
 
@@ -80,6 +82,7 @@ r: Мы купили [для (нашей) спальни|в (нашу) спал�
 E: We bought new furniture for the bedroom.
 e: We [bought|have bought|purchased] (some) new furniture for [the|our] bedroom
 e: We [bought|have bought|purchased] (some) new bedroom furniture
+e: For [the|our] bedroom we [bought|have bought|purchased] (some) new furniture
 D: 1
 W: 34 64
 
@@ -89,6 +92,7 @@ E: A modern chandelier hangs over the table.
 e: {[over|above] the table ; a [modern|contemporary] chandelier [hangs|is hanging]}
 e: There is a [modern|contemporary] chandelier (hanging) [over|above] the table
 e: [Over|Above] the table (there) [hangs|is] a [modern|contemporary] chandelier
+e: [Over|Above] the table there is a [modern|contemporary] chandelier hanging
 D: 1
 W: 33 63
 
@@ -104,6 +108,7 @@ r: [Дедушка|Мой дедушка] сидит в кресле и чита
 E: Grandpa is sitting in the armchair and reading the newspaper.
 e: [Grandpa|Grandfather|Granddad|Grandad|My grandpa|My grandfather|My granddad|My grandad] is sitting in [the armchair|an armchair|his armchair|the chair|a chair|his chair|the recliner|a recliner|his recliner|the easy chair|an easy chair|his easy chair] [and|and is|] reading [the|a|his] [newspaper|paper]
 e: [Grandpa|Grandfather|Granddad|Grandad|My grandpa|My grandfather|My granddad|My grandad] sits in [the armchair|an armchair|his armchair|the chair|a chair|his chair|the recliner|a recliner|his recliner|the easy chair|an easy chair|his easy chair] and reads [the|a|his] [newspaper|paper]
+e: [Grandpa's|Grandfather's|Granddad's|Grandad's|My grandpa's|My grandfather's|My granddad's|My grandad's] sitting in [the armchair|an armchair|his armchair|the chair|a chair|his chair|the recliner|a recliner|his recliner|the easy chair|an easy chair|his easy chair] [and|and is|] reading [the|a|his] [newspaper|paper]
 D: 2
 W: 26
 
@@ -111,14 +116,17 @@ R: Кот спит на полу под письменным столом.
 r: [Кот|Кошка] спит {на полу ; под письменным столом}
 E: The cat is sleeping on the floor under the desk.
 e: [The|Our] cat [is sleeping|sleeps|is asleep] {on the floor ; [under|underneath|beneath] the [desk|writing desk]}
+e: [The|Our] [cat's sleeping|cat's asleep] {on the floor ; [under|underneath|beneath] the [desk|writing desk]}
 D: 2
 W: 47 45
 
 R: Этот ковёр слишком большой для нашей гостиной.
 r: Этот ковёр слишком [большой|велик] для нашей гостиной
 r: Этот ковёр для нашей гостиной слишком [большой|велик]
+r: Для нашей гостиной этот ковёр слишком [большой|велик]
 E: This rug is too big for our living room.
 e: This [rug|carpet] is too [big|large] for our living room
+e: This [rug's|carpet's] too [big|large] for our living room
 D: 2
 W: 22 7
 
@@ -128,7 +136,7 @@ r: Над кроватью мы повесим эту картину
 r: Мы повесим над кроватью эту картину
 E: We will hang this painting over the bed.
 e: We [will|are going to] [hang|hang up|put up] this [painting|picture] [over|above] the bed
-e: We [will|are going to] hang this [painting|picture] up [over|above] the bed
+e: We [will|are going to] [hang|put] this [painting|picture] up [over|above] the bed
 D: 2
 W: 19 27
 
@@ -188,8 +196,8 @@ D: 2
 W: 69 15
 
 R: Нам нужна просторная квартира, потому что у нас большая семья.
-r: Нам нужна просторная квартира [потому что|так как] [у нас большая семья|у нас семья большая|наша семья большая]
-r: Так как [у нас большая семья|у нас семья большая|наша семья большая] нам нужна просторная квартира
+r: Нам нужна просторная квартира [потому что|так как] [у нас большая семья|у нас семья большая|наша семья большая|семья у нас большая]
+r: Так как [у нас большая семья|у нас семья большая|наша семья большая|семья у нас большая] нам нужна просторная квартира
 E: We need a spacious apartment because we have a big family.
 e: We need a [spacious|roomy] [apartment|flat] [because|since|as] [we [have|have got] a [big|large] family|our family is [big|large]]
 e: [Because|Since|As] [we [have|have got] a [big|large] family|our family is [big|large]] we need a [spacious|roomy] [apartment|flat]
@@ -209,7 +217,7 @@ D: 1
 W: 10 11
 
 R: Мы ищем жильё недалеко от метро.
-r: Мы ищем жильё [недалеко от|около|возле|у|близко от|рядом с] метро
+r: Мы ищем жильё [недалеко от|около|возле|у|близко от|близко к|рядом с] метро
 E: We are looking for housing near the subway.
 e: We [are looking for|are searching for|are seeking|are hunting for] [housing|a place|a place to live|somewhere to live|a home|lodging|accommodation|accommodations] [near|not far from|close to|by] the [subway|metro|subway station|metro station]
 D: 2
@@ -223,7 +231,7 @@ D: 2
 W: 23
 
 R: Моя фирма арендует два этажа в этом здании.
-r: Моя [фирма|компания] [арендует|снимает] [два|2] этажа в этом здании
+r: Моя [фирма|компания] [арендует|снимает] [два|2] этажа [в этом здании|этого здания]
 r: Моя [фирма|компания] [арендует|снимает] в этом здании [два|2] этажа
 r: В этом здании моя [фирма|компания] [арендует|снимает] [два|2] этажа
 E: My company rents two floors in this building.
@@ -232,7 +240,7 @@ D: 2
 W: 1
 
 R: Она нашла комнату по объявлению в газете.
-r: Она нашла комнату [по объявлению|через объявление] в газете
+r: Она нашла комнату [по объявлению|через объявление] [в газете|из газеты]
 E: She found a room through an ad in the newspaper.
 e: She found [a|the] room [through|from|via|using|thanks to] [an ad|an advertisement|an advert|a classified ad|a classified advertisement|a listing] in the [newspaper|paper]
 e: She found [a|the] room [through|from|via|using|thanks to] a newspaper [ad|advertisement|advert|listing]
@@ -241,18 +249,20 @@ W: 40
 
 R: Мой брат снимает комнату у пожилой женщины.
 r: [Мой|] брат [снимает|арендует] комнату у пожилой женщины
+r: [Мой|] брат [снимает|арендует] у пожилой женщины комнату
 E: My brother rents a room from an elderly woman.
 e: My brother [rents|is renting] a room from an [elderly|older|old] [woman|lady]
+e: My brother's renting a room from an [elderly|older|old] [woman|lady]
 D: 2
 W: 60
 
 R: Стоимость аренды зависит от района.
 r: [Стоимость|Цена] аренды зависит от района
 E: The cost of rent depends on the neighborhood.
-e: The [cost|price] of [rent|the rent|renting|a rental|the rental] depends on the [neighborhood|district|area|part of town]
-e: The [rental cost|rental price] depends on the [neighborhood|district|area|part of town]
-e: [Rental costs|Rental prices|Rent prices|Rents] depend on the [neighborhood|district|area|part of town]
-e: [The rent|Rent] depends on the [neighborhood|district|area|part of town]
+e: The [cost|price] of [rent|the rent|renting|a rental|the rental] depends on the [neighborhood|neighbourhood|district|area|part of town]
+e: The [rental cost|rental price] depends on the [neighborhood|neighbourhood|district|area|part of town]
+e: [Rental costs|Rental prices|Rent prices|Rents] depend on the [neighborhood|neighbourhood|district|area|part of town]
+e: [The rent|Rent] depends on the [neighborhood|neighbourhood|district|area|part of town]
 D: 2
 W: 66 0
 
@@ -278,7 +288,7 @@ W: 77 76
 
 R: Мы живём возле вокзала.
 r: Мы живём [возле|около|у|недалеко от|близко от] вокзала
-r: Мы живём рядом с вокзалом
+r: Мы живём [рядом с вокзалом|близко к вокзалу]
 E: We live near the train station.
 e: We live [near|by|close to|next to|not far from|right by] the [train station|station|railway station|railroad station]
 D: 1
@@ -311,6 +321,7 @@ W: 42
 R: На этом участке мы построим дом.
 r: {на этом участке ; мы [построим|будем строить] дом}
 r: Мы [построим|будем строить] на этом участке дом
+r: Мы на этом участке [построим|будем строить] дом
 E: We will build a house on this lot.
 e: {on this [lot|plot|plot of land|piece of land|parcel] ; we [will|are going to] build a [house|home]}
 D: 2
@@ -368,12 +379,13 @@ E: There were several foreigners among the guests at the housewarming.
 e: There were [several|a few|some] foreigners among the guests at the [housewarming|house warming|housewarming party|house warming party]
 e: Among the guests at the [housewarming|house warming|housewarming party|house warming party] (there) were [several|a few|some] foreigners
 e: [Several|A few|Some] foreigners were among the guests at the [housewarming|house warming|housewarming party|house warming party]
+e: At the [housewarming|house warming|housewarming party|house warming party] there were [several|a few|some] foreigners among the guests
 D: 2
 W: 65 38
 
 R: Мы редко принимаем гостей, потому что у нас маленькая квартира.
-r: Мы редко принимаем гостей [потому что|так как] [у нас маленькая квартира|у нас квартира маленькая|наша квартира маленькая]
-r: Так как [у нас маленькая квартира|у нас квартира маленькая|наша квартира маленькая] мы редко принимаем гостей
+r: Мы редко принимаем гостей [потому что|так как] [у нас маленькая квартира|у нас квартира маленькая|наша квартира маленькая|квартира у нас маленькая]
+r: Так как [у нас маленькая квартира|у нас квартира маленькая|наша квартира маленькая|квартира у нас маленькая] мы редко принимаем гостей
 E: We rarely entertain guests because we have a small apartment.
 e: We [rarely|seldom] [entertain guests|entertain|have guests|have guests over|receive guests|host guests|have company|have people over|have visitors] [because|since|as] [we [have|have got] a [small|little] [apartment|flat]|our [apartment|flat] is small]
 e: [Because|Since|As] [we [have|have got] a [small|little] [apartment|flat]|our [apartment|flat] is small] we [rarely|seldom] [entertain guests|entertain|have guests|have guests over|receive guests|host guests|have company|have people over|have visitors]
@@ -390,7 +402,7 @@ D: 1
 W: 5
 
 R: Этот фильм снимали в Москве.
-r: Этот фильм [снимали|сняли|был снят|снят] в Москве
+r: Этот фильм [снимали|сняли|был снят|снят|снимался] в Москве
 E: This movie was shot in Moscow.
 e: This [movie|film] was [shot|filmed|made] in Moscow
 e: They [shot|filmed|made] this [movie|film] in Moscow
@@ -398,8 +410,8 @@ D: 1
 W: 61
 
 R: Жить у моря — моя мечта.
-r: Жить [у моря|около моря|возле моря|на море|рядом с морем] (это) моя мечта
-r: Моя мечта (это) жить [у моря|около моря|возле моря|на море|рядом с морем]
+r: Жить [у моря|около моря|возле моря|на море|рядом с морем|на берегу моря] (это) моя мечта
+r: Моя мечта (это) жить [у моря|около моря|возле моря|на море|рядом с морем|на берегу моря]
 E: Living by the sea is my dream.
 e: [Living|To live] [by|near|beside|next to] the sea is my dream
 e: My dream is [to live|living] [by|near|beside|next to] the sea
@@ -414,6 +426,8 @@ e: Ivan [was|has been|got] accepted [to|into|at|by] [a|the] military [school|aca
 e: Ivan [was|has been|got] admitted [to|into] [a|the] military [school|academy|college]
 e: Ivan got into [a|the] military [school|academy|college]
 e: They [accepted|have accepted|admitted|have admitted] Ivan [to|into] [a|the] military [school|academy|college]
+e: Ivan [[was|has been|got] [accepted|admitted] [to|into]|got into] military school
+e: They [accepted|have accepted|admitted|have admitted] Ivan [to|into] military school
 D: 2
 W: 50
 
@@ -442,8 +456,8 @@ D: 2
 W: 62
 
 R: С одной стороны, квартира дорогая, но, с другой стороны, она рядом с метро.
-r: С одной стороны квартира дорогая [но|а|] с другой (стороны) она (находится|расположена) [рядом с метро|возле метро|около метро|у метро|недалеко от метро|близко от метро]
-r: Квартира с одной стороны дорогая [но|а|] с другой (стороны) она (находится|расположена) [рядом с метро|возле метро|около метро|у метро|недалеко от метро|близко от метро]
+r: С одной стороны квартира дорогая [но|а|] с другой (стороны) она (находится|расположена) [рядом с метро|возле метро|около метро|у метро|недалеко от метро|близко от метро|близко к метро]
+r: Квартира с одной стороны дорогая [но|а|] с другой (стороны) она (находится|расположена) [рядом с метро|возле метро|около метро|у метро|недалеко от метро|близко от метро|близко к метро]
 E: On the one hand, the apartment is expensive, but on the other hand, it is near the subway.
 e: On (the) one hand the [apartment|flat] is expensive [but|] on the other (hand) it is (located|situated) [near|close to|next to|by|right by] the [subway|metro|subway station|metro station]
 D: 3
@@ -483,9 +497,10 @@ D: 2
 W: 43 12
 
 R: Когда мы подпишем договор, хозяин даст нам ключи.
-r: {когда мы подпишем [договор|контракт] ; хозяин (квартиры) даст нам ключи}
+r: {когда мы подпишем [договор|контракт] ; хозяин (квартиры) [даст нам|нам даст] ключи}
 E: When we sign the contract, the landlord will give us the keys.
 e: {when we [sign|have signed] the [contract|agreement|lease] ; the [landlord|owner] [will|is going to] [give|hand] us the keys}
+e: {when we [sign|have signed] the [contract|agreement|lease] ; the [landlord's|owner's] going to [give|hand] us the keys}
 D: 3
 W: 10 11
 

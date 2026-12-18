@@ -25,7 +25,7 @@
 Она пришла с {цветами|цветок}. = She came with flowers.
 Кресла стоят рядом с {диванами|диван}. = The armchairs stand beside the sofas.
 Мы пользуемся коммунальными {услугами|услуга}. = We use the utilities.
-Он заплатил {деньгами|деньги} родителей. = He paid with his parents' money.
+Он заплатил {деньгами|деньги|деньга'х, деньга'м, де'нег} родителей. = He paid with his parents' money.
 Между {этажами|этаж} есть лестница. = Between the floors there is a staircase.
 Ребёнок играет с {игрушками|игрушка}. = The child is playing with toys.
 Мы говорили с {жильцами|жилец} дома. = We spoke with the residents of the building.
@@ -117,7 +117,7 @@
 Здание {расположено} в центре. = The building is located in the center.
 Магазины {расположены} на первом этаже. = The stores are located on the first floor.
 
-# rooms | In the living room, in the bathroom | Room names that look like adjectives decline like adjectives: {в гостиной}, {в ванной}, {в прихожей}. The others are ordinary nouns: {в спальне}, {на кухне}, {в коридоре}.
+# rooms | In the living room, in the bathroom | Room names that look like adjectives decline like adjectives: {в гостиной}, {в ванной}, {в прихожей}. The others are ordinary nouns: {в спальне}, {на кухне}, {в коридоре}, {на полу}, {на крыше}, {в договоре}. At a desk is {за} + instrumental: {за письменным столом}.
 Гости сидят в {гостиной|гостиная|гостиная, гостиную, гости'не}. = The guests are sitting in the living room.
 Зеркало висит в {ванной|ванная|ванная, ванную, ванне}. = The mirror hangs in the bathroom.
 Пальто висит в {прихожей|прихожая|прихожая, прихожую, прихо'же}. = The coat hangs in the entryway.
@@ -161,9 +161,9 @@
 Брат {устроился|устраиваться / устроиться} на работу в банк. = My brother got a job at a bank.
 Мы {подписали|подписывать / подписать} договор вчера и сразу получили ключи. = We signed the contract yesterday and got the keys at once.
 {Снимите|снимать / снять|Снять, Снимете, Сняли} обувь, пожалуйста. = Take off your shoes, please.
-Не {снимайте|снимать / снять} куртку: здесь холодно. = Don't take off your jacket: it is cold in here.
+Не {снимайте|снимать / снять|сними'те, снима'ете, снять} куртку: здесь холодно. = Don't take off your jacket: it is cold in here.
 {Примите|принимать / принять|Принять, Примете, Приняли} это лекарство после еды. = Take this medicine after food.
-Не {верь|верить / поверить} этому объявлению! = Don't believe this advertisement!
+Не {верь|верить / поверить|пове'рь, ве'ришь, пове'рить} этому объявлению! = Don't believe this advertisement!
 
 # conj29 | Сниму, сдам, приму, верю | {Снять}: {сниму}, {снимешь}. {Сдать} goes like {дать}: {сдам}, {сдашь}, {сдаст}, {сдадим}, {сдадите}, {сдадут}. {Принять}: {приму}, {примешь}. {Верить}: {верю}, {веришь}.
 Я {сниму|снять} квартиру рядом с работой. = I will rent an apartment near work.
@@ -226,7 +226,7 @@
 Наши окна выходят на {парк|парк}. = Our windows look onto the park.
 Окна выходят на {дорогу|дорога}, поэтому здесь шумно. = The windows look onto the road, so it is noisy here.
 
-# verit | Верить + dative | You believe someone or something in the dative: {верить другу}, {верить объявлению}.
+# verit | Верить + dative | You believe someone or something in the dative: {верить другу}, {верить объявлению}. {Запретить} takes the dative of the person too: {запретить детям}.
 Я верю {брату|брат}. = I believe my brother.
 Мы не верим {хозяину|хозяин} этого дома. = We do not trust the owner of this house.
 Не верь этому {объявлению|объявление}. = Don't believe this advertisement.
@@ -234,6 +234,6 @@
 Он верит {врачу|врач}. = He trusts the doctor.
 Я не верю {рекламе|реклама}. = I don't believe advertising.
 Дети верят {родителям|родители}. = Children trust their parents.
-Вы верите {ему|он}? = Do you believe him?
+Вы верите {ему|он|он, его', него'}? = Do you believe him?
 Она верит только {себе|себя}. = She trusts only herself.
 Он запретил {детям|ребёнок} играть на лестнице. = He forbade the children to play on the stairs.

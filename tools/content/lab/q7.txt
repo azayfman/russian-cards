@@ -69,3 +69,21 @@ x Perfect.
 - The teacher does not know the Russian word.
 x The cadets asked him to.
 ! Silence after «Что значит это слово?» shows that they do not know it, and the English gives the meaning.
+
+[ref] — Вы знаете Олега? — Знаю. Я вижу его каждый день: он мой сосед. — А его жену? — Её я не знаю.
+= "Do you know Oleg?" "I do. I see him every day: he is my neighbor." "And his wife?" "Her I do not know."
+? Whom does the speaker not know?
++ Oleg's wife.
+~ Someone in Oleg's family.
+- Oleg, the neighbor.
+x Nobody: he knows them both.
+! «Её я не знаю»: «её» is Oleg's wife, asked about in «А его жену?». Oleg he sees every day.
+
+[detail] — Что вы делаете? — Читаю статью. — По-немецки? — Нет, по-французски. Немецкий я не знаю.
+= "What are you doing?" "Reading an article." "In German?" "No, in French. I do not know German."
+? What language is the article in?
++ French.
+~ A foreign language.
+- German.
+x Russian.
+! «Нет, по-французски» corrects the guess «по-немецки», and «немецкий я не знаю» rules German out.

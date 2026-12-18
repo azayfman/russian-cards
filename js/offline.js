@@ -9,13 +9,18 @@ async function manifest() {
   return r.json();
 }
 const notify = () => window.dispatchEvent(new CustomEvent('rc-offline-status'));
+// Paintings and recordings (about 36 MB) download by themselves only in the installed app, or once the learner has asked for them
+// (Settings, Save missing files now). Where the display mode cannot be told, as before: always.
+const standalone = () => navigator.standalone === true || !window.matchMedia || matchMedia('(display-mode: standalone)').matches;
+export const autoMedia = () => { try { return standalone() || localStorage.getItem('rc-media') === '1'; } catch (e) { return true; } };
+export function wantMedia() { try { localStorage.setItem('rc-media', '1'); } catch (e) { } }
 
 export function registerSW(toast) {
   if (!supported()) return;
   const sw = navigator.serviceWorker, had = !!sw.controller;
   let registration, checking, pending = false, retry;
   function sync(allowRetry = true) {
-    if (!sw.controller || navigator.onLine === false) return;
+    if (!sw.controller || navigator.onLine === false || !autoMedia()) return;
     clearTimeout(retry);
     // A reconnect or worker switch during a download needs one more pass.
     if (running) queued = true;
@@ -32,7 +37,7 @@ export function registerSW(toast) {
     sync();
     if (checking) return;
     checking = (async () => {
-      registration ||= await sw.register('sw.js', {updateViaCache:'none'});
+      if (!registration) { registration = await sw.register('sw.js', {updateViaCache:'none'}); watch(registration); }
       if (registration.active && !registration.installing) await registration.update();
     })().catch(() => { registration = null; }).finally(() => { checking = null; });
   }
@@ -52,21 +57,30 @@ export function registerSW(toast) {
     }
     course({phase:'course',done:e.data.done,total:e.data.total});
   });
+  // A new build waits (sw.js) until this page asks for it, at a moment it can reload: never under a session, an exam or a dialog.
+  let asked = false;
+  const ready = () => { if (pending) return; pending = true; toast?.('Update ready', 'It loads the next time you come back to the app', 'download'); };
+  function watch(reg) {
+    if (reg.waiting && sw.controller) ready();
+    reg.addEventListener && reg.addEventListener('updatefound', () => { const w = reg.installing; w && w.addEventListener('statechange', () => { if (w.state === 'installed' && sw.controller) ready(); }); });
+  }
+  const idle = () => ['ses','lab','sheet','modal'].every(id => document.getElementById(id).hidden);
+  const reload = () => { window.dispatchEvent(new Event('rc-reload')); location.reload(); };
   sw.addEventListener('controllerchange', () => {
     installer = null;
     course(null);
     notify();
     sync();
-    if (!had || pending) return;
-    pending = true;
-    toast?.('Update ready', 'It will load the next time you open the app', 'download');
+    if (asked) return reload();
+    if (!had) return;
+    ready();      // a worker of an older build took over by itself: reload at the next safe moment
   });
-  // An installed app may resume without loading a new document. Don't reload
-  // a study session, exam or open dialog to apply an update.
+  // An installed app may resume without loading a new document.
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return;
-    if (pending && ['ses','lab','sheet','modal'].every(id => document.getElementById(id).hidden)) {
-      location.reload();
+    if (pending && idle()) {
+      const w = registration && registration.waiting;
+      if (w) { asked = true; w.postMessage('rc-skip'); setTimeout(() => { if (asked) reload(); }, 4000); } else reload();
       return;
     }
     check();

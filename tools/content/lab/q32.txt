@@ -61,7 +61,7 @@ x Disappointment.
 x Sent home for good.
 ! «Тыл» is the rear. The rest is the purpose of the move; two days show it was temporary.
 
-[main] Армия — это не только оружие. На одного солдата, который воюет, работают несколько человек: они везут ему еду, топливо и боеприпасы. Без них он провоюет не больше трёх дней.
+[main] Армия — это не только оружие. На одного солдата, который воюет, работают несколько человек: они везут ему еду, топливо и боеприпасы. Без них он провою'ет не больше трёх дней.
 = An army is not only weapons. For each soldier who fights, several people are working: they bring him food, fuel and ammunition. Without them he can fight for three days at most.
 ? What is the main point?
 + An army's ability to fight depends on the supply effort behind each soldier.

@@ -1,40 +1,40 @@
 @ Зачем нужны пустые таблетки | наука | What dummy tablets are for
-Прежде чем новое лекарство попадёт в аптеку, его обязательно сравнивают с плацебо — таблеткой, в которой нет ничего, кроме сахара. Со стороны это выглядит странно: зачем лечить людей ничем?
+Прежде чем новое лекарство попадёт в аптеку, его, как правило, сравнивают с плацебо — таблеткой, в которой нет ничего, кроме сахара. Со стороны это выглядит странно: зачем лечить людей ничем?
 Дело в том, что больному часто становится лучше просто потому, что его лечат. Он верит в таблетку, внимательнее относится к себе, да и многие болезни проходят сами. Если дать лекарство ста пациентам и семьдесят из них выздоровеют, это ещё ничего не доказывает: возможно, шестьдесят пять выздоровели бы и так.
 Поэтому пациентов делят на две группы случайным образом. Одни получают настоящее лекарство, другие — пустую таблетку, причём ни больные, ни врачи не знают, кому что досталось. Врач не должен знать, потому что иначе он, сам того не желая, будет внимательнее к «настоящей» группе и увидит улучшение там, где его нет.
 Лекарство считается действующим, только если разница между группами слишком велика, чтобы быть случайной. Многие препараты, на которые возлагали большие надежды, этой проверки не выдержали. Учёные считают это не неудачей метода, а его главным достоинством.
-= Before a new medicine reaches the pharmacy it is always compared with a placebo: a tablet that contains nothing but sugar. From outside this looks strange: why treat people with nothing?
+= Before a new medicine reaches the pharmacy it is usually compared with a placebo: a tablet that contains nothing but sugar. To an outsider this looks strange: why treat people with nothing?
 = The point is that a sick person often gets better simply because he is being treated. He believes in the tablet, pays closer attention to himself, and besides, many illnesses pass of their own accord. If the medicine is given to a hundred patients and seventy of them recover, this proves nothing yet: perhaps sixty-five would have recovered anyway.
 = Therefore the patients are divided into two groups at random. Some receive the real medicine, others the dummy tablet, and neither the patients nor the doctors know who got what. The doctor must not know, because otherwise he will, without wishing to, be more attentive to the "real" group and see improvement where there is none.
-= A medicine is considered effective only if the difference between the groups is too large to be chance. Many preparations on which great hopes were placed have not passed this test. Scientists regard this not as a failure of the method but as its chief merit.
-* сравнивать — to compare; плацебо — placebo; со стороны — from outside; лечить — to treat; относиться — to treat, regard; доказывать — to prove; и так — anyway; случайным образом — at random; настоящий — real; достаться — to fall to, be received; иначе — otherwise; сам того не желая — without wishing to; улучшение — improvement; действующий — effective; разница — difference; случайный — chance, random; препарат — preparation, drug; возлагать надежды — to place hopes; выдержать проверку — to pass a test; неудача — failure; достоинство — merit
-? [main] Why are new medicines tested against a placebo?
-+ To separate the medicine's own effect from the improvement that treatment of any kind brings. // Patients improve «просто потому, что их лечат»; only the difference between groups counts.
-~ To find out whether the medicine works. // True, but the text explains what must be subtracted.
-- To give some of the patients no treatment at all and so save the hospital's money on medicines. // Cost is not mentioned.
-x To show that sugar cures illness. // Sugar stands for no treatment at all.
-^ больному часто становится лучше просто потому, что его лечат | только если разница между группами слишком велика, чтобы быть случайной
+= A medicine is considered effective only if the difference between the groups is too large to be chance. Many drugs on which great hopes were placed have not passed this test. Scientists regard this not as a failure of the method but as its chief merit.
+* сравнивать — to compare; плацебо — placebo; со стороны — from outside; лечить — to treat; относиться — to treat, regard; доказывать — to prove; и так — anyway; случайным образом — at random; настоящий — real; достаться — to fall to, be received; иначе — otherwise; сам того не желая — without wishing to; улучшение — improvement; действующий — effective; разница — difference; случайный — chance, random; препарат — preparation, drug; возлагать надежды — to place hopes; выдержать проверку — to pass a test; неудача — failure; достоинство — merit; больной — sick person, patient; ничем — with nothing; внимательнее — more attentively; как правило — as a rule
+? [cause] According to the text, why may a patient improve even on a dummy tablet?
++ Belief, closer self-care, and illnesses that pass anyway. // «Он верит в таблетку, внимательнее относится к себе, да и многие болезни проходят сами».
+~ He believes in the tablet and takes more care of himself. // True, but the text adds a third reason: many illnesses pass on their own.
+- Sugar itself has a mild healing effect. // The sugar stands for no treatment at all.
+x The doctors secretly give him real medicine. // Neither doctors nor patients know who gets what.
+^ Он верит в таблетку, внимательнее относится к себе, да и многие болезни проходят сами
 ? [cause] Why must the doctors not know who receives the real medicine?
-+ They would unconsciously favor that group and see improvement that is not there. // «Сам того не желая… увидит улучшение там, где его нет».
++ Unconscious bias toward the "real" group. // «Сам того не желая… увидит улучшение там, где его нет».
 ~ Their knowledge could distort the results. // True, but the text says how.
-- They might sell the real medicine. // No dishonesty is suggested; the bias is unintended.
-x They might refuse to give out dummy tablets to people who are seriously ill and need help. // Refusal is not mentioned.
+- They might give the game away to the patients. // The text gives another reason: the doctor's own unconscious attention.
+x They might refuse to give dummies to the very ill. // Refusal is not mentioned.
 ^ иначе он, сам того не желая, будет внимательнее к «настоящей» группе
-? [infer] In the example, how many of the seventy recoveries might be due to the medicine?
+? [num] In the example, how many of the seventy recoveries might be due to the medicine?
 + Perhaps only five. // Seventy recovered; sixty-five might have done so anyway.
-~ Only a small part. // True, but the example lets us count.
-- All seventy. // That is the conclusion the text warns against.
+~ Only a small part of them. // True, but the example lets us count.
+- All seventy of them. // That is the conclusion the text warns against.
 x Sixty-five. // That is the number who might have recovered without it.
 ^ возможно, шестьдесят пять выздоровели бы и так
 ? [infer] Why do scientists call failed medicines the method's «главным достоинством»?
-+ A test that can reject hopeful drugs is doing exactly what it exists for. // Failures show that the test discriminates.
++ A test that can reject drugs is doing its job. // Failures show that the test discriminates.
 ~ Because the method is strict. // True, but the point is that rejecting is its purpose.
 - Because failed medicines are cheaper. // Price is not discussed.
-x Because scientists enjoy disappointing the people who hoped for a new cure. // The remark is about reliability, not pleasure.
+x Because scientists enjoy disappointing those who hoped. // The remark is about reliability, not pleasure.
 ^ Учёные считают это не неудачей метода, а его главным достоинством
-? [detail] How are patients assigned to the two groups?
-+ By chance. // «Случайным образом».
-~ Without anyone choosing. // True, and the text has a term for it.
-- By the seriousness of their illness. // That would spoil the comparison, and it is not what the text says.
-x By their own wish. // Patients do not even know their group.
-^ Поэтому пациентов делят на две группы случайным образом
+? [vocab] What does «сам того не желая» mean here?
++ Without meaning to. // The doctor does not intend to favor the group; it happens anyway.
+~ Without noticing it himself. // True in effect, but the phrase says he does not want it.
+- Because he wants the drug to work. // His wish is not the point; the bias is unintended.
+x Against the patient's wishes. // It is the doctor's own will that is meant.
+^ иначе он, сам того не желая, будет внимательнее к «настоящей» группе

@@ -6,8 +6,8 @@ import { collection } from './collection.js';
 // haze heat shimmer; water [top, bottom, strength] shimmer band; fog [strength, color]; rays [x, y, strength]; grade color wash.
 const T = (id, name, artist, year, where, o) => ({ id, name, artist, year, where, tone: 'dark', focus: .5, pan: .55, sound: 'court', amb: 'wind', fx: {}, ...o });
 export const THEMES = [
-  T('stanczyk', 'Stańczyk', 'Jan Matejko', '1862', 'Remastered with the ballroom opened', { group: 'Matejko', bg: '#0e0907', acc: '#e2b25a', acc2: '#b3271f', focus: .46, pan: .5, sound: 'court', amb: 'candle',
-    note: 'The court jester sits alone with the news that Smolensk has been lost, while the ball carries on in the next room. A comet crosses the window behind him.',
+  T('stanczyk', 'Stańczyk', 'after Jan Matejko', '', 'A remaster of the 1862 canvas, with the ballroom opened', { group: 'Matejko', bg: '#0e0907', acc: '#e2b25a', acc2: '#b3271f', focus: .46, pan: .5, sound: 'court', amb: 'candle',
+    note: 'The court jester sits alone with the news that Smolensk has been lost to Muscovy (1514), while the ball carries on in the next room. A comet crosses the window behind him.',
     fx: { p: 'dust', pn: 46, pc: ['#ffe2aa', '#ffd08a'], flick: .5, glow: .25, fog: [.12, '#3a1d12'], grade: '#2a0e06' } }),
   T('stanczyk-canvas', 'Stańczyk, the canvas', 'Jan Matejko', '1862', 'National Museum, Warsaw', { group: 'Matejko', bg: '#0d0806', acc: '#d9a654', acc2: '#a8261d', focus: .5, pan: .45, sound: 'bronze', amb: 'hall',
     note: 'The painting as Matejko left it, edge to edge: the jester, the letter on the table, the comet in the window and a sliver of the ball behind the curtain.',
@@ -50,16 +50,16 @@ export const THEMES = [
     note: 'Утро в сосновом лесу. Bear cubs climb a fallen pine while mist lifts out of the ravine.', fx: { p: 'motes', pn: 50, pc: ['#fff0c0', '#e8f0b0'], rays: [.62, .1, .55], fog: [.35, '#c8c8a0'], glow: .2 } }),
   T('dnieper', 'Moonlit Night on the Dnieper', 'Arkhip Kuindzhi', '1880', 'Russian Museum, St Petersburg', { card: 'glass', group: 'Russian masters', bg: '#050908', acc: '#bfe6c8', acc2: '#f2e6a8', focus: .5, pan: .6, sound: 'celestial', amb: 'night',
     note: 'Лунная ночь на Днепре. Kuindzhi showed this one painting alone, in a dark room, and people looked behind the canvas for a lamp.', fx: { p: 'stars', pn: 70, pc: ['#e8fff0', '#ffffff'], water: [.55, .8, .45], glow: .65, fog: [.1, '#0a2018'] } }),
-  T('bogatyrs', 'Bogatyrs', 'Viktor Vasnetsov', '1898', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', bg: '#12140f', acc: '#e0b060', acc2: '#a03a2a', focus: .5, pan: .7, sound: 'steppe', amb: 'wind',
+  T('bogatyrs', 'Bogatyrs', 'Viktor Vasnetsov', '1881–98', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', bg: '#12140f', acc: '#e0b060', acc2: '#a03a2a', focus: .5, pan: .7, sound: 'steppe', amb: 'wind',
     note: 'Богатыри. Dobrynya Nikitich, Ilya Muromets and Alyosha Popovich keep watch on the border of the Russian land.', fx: { p: 'seeds', pn: 46, pc: ['#f0e8c8', '#d8d0a8'], fog: [.14, '#8a9080'], glow: .15 } }),
   T('demon', 'The Demon Seated', 'Mikhail Vrubel', '1890', 'Tretyakov Gallery, Moscow', { card: 'ink', group: 'Russian masters', bg: '#0f0a12', acc: '#d89a6a', acc2: '#7a6ad8', focus: .42, pan: .6, sound: 'crypt', amb: 'drone',
     note: 'Демон сидящий. Vrubel’s demon from Lermontov’s poem: not evil, but a sorrowing spirit among crystal flowers.', fx: { p: 'sparks', pn: 46, pc: ['#ffb080', '#b8a0ff', '#ff8aa0'], glow: .5, fog: [.14, '#2a1a3a'] } }),
   T('swan-princess', 'The Swan Princess', 'Mikhail Vrubel', '1900', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', bg: '#0c1018', acc: '#cfe0f0', acc2: '#e8a8b8', focus: .5, pan: .2, sound: 'crystal', amb: 'sea',
     note: 'Царевна-Лебедь. The princess from Pushkin’s Tale of Tsar Saltan, turning back for one look as dusk falls.', fx: { p: 'snow', pn: 50, pc: ['#ffffff', '#e0ecff'], glow: .35, fog: [.18, '#28324a'], water: [.8, 1, .3] } }),
-  T('golden-autumn', 'Golden Autumn', 'Isaac Levitan', '1895', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', tone: 'light', bg: '#ece6d2', acc: '#b86a10', acc2: '#2a6a9a', focus: .4, pan: .7, sound: 'forest', amb: 'birds',
-    note: 'Золотая осень. Birches along a small river on a bright, cold day near the end of September.', fx: { p: 'leaves', pn: 40, pc: ['#f2b020', '#e88a10', '#f8d860'], water: [.5, .8, .35], glow: .15, rays: [.2, .05, .25] } }),
+  T('golden-autumn', 'Golden Autumn. Slobodka', 'Isaac Levitan', '1889', 'Russian Museum, St Petersburg', { group: 'Russian masters', tone: 'light', bg: '#ece6d2', acc: '#b86a10', acc2: '#2a6a9a', focus: .4, pan: .7, sound: 'forest', amb: 'birds',
+    note: 'Золотая осень. Слободка. Log huts along a village road, and one birch gone gold under a pale autumn sky.', fx: { p: 'leaves', pn: 40, pc: ['#f2b020', '#e88a10', '#f8d860'], glow: .15, rays: [.2, .05, .25] } }),
   T('barge-haulers', 'Barge Haulers on the Volga', 'Ilya Repin', '1870–73', 'Russian Museum, St Petersburg', { group: 'Russian masters', bg: '#17140e', acc: '#e8c080', acc2: '#5a9ac0', focus: .42, pan: .8, sound: 'steppe', amb: 'sea',
-    note: 'Бурлаки на Волге. Eleven men drag a barge upstream in the heat. Repin sketched every one of them from life.', fx: { p: 'dust', pn: 40, pc: ['#fff0c8', '#f0d8a0'], haze: .45, water: [.35, .6, .3], glow: .15, fog: [.1, '#c8b080'] } }),
+    note: 'Бурлаки на Волге. Eleven men drag a barge upstream in the heat. Repin made studies of the haulers from life on the Volga.', fx: { p: 'dust', pn: 40, pc: ['#fff0c8', '#f0d8a0'], haze: .45, water: [.35, .6, .3], glow: .15, fog: [.1, '#c8b080'] } }),
   T('morozova', 'Boyarynya Morozova', 'Vasily Surikov', '1887', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', bg: '#12141a', acc: '#e8d8b0', acc2: '#b83a3a', focus: .45, pan: .8, sound: 'winter', amb: 'winter',
     note: 'Боярыня Морозова. The Old Believer noblewoman is hauled through Moscow in chains, two fingers raised in defiance.', fx: { p: 'snow', pn: 90, pc: ['#ffffff', '#e8eef8'], fog: [.2, '#aab0c0'], glow: .1 } }),
   T('apotheosis', 'The Apotheosis of War', 'Vasily Vereshchagin', '1871', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', bg: '#17130c', acc: '#e8c070', acc2: '#6a9ac8', focus: .5, pan: .6, sound: 'steppe', amb: 'wind',
@@ -68,10 +68,10 @@ export const THEMES = [
     note: 'Последний день Помпеи. The painting that made Russian art famous in Europe; Pushkin and Gogol both wrote about it.', fx: { p: 'embers', pn: 70, pc: ['#ffc080', '#ff6a30', '#e8d8c8'], haze: .5, glow: .6, bolt: .14, flick: .35, fog: [.2, '#4a160a'] } }),
   T('maslenitsa', 'Maslenitsa', 'Boris Kustodiev', '1916', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', tone: 'light', bg: '#e9eaf2', acc: '#c23a5a', acc2: '#2a6ab0', focus: .5, pan: .85, sound: 'winter', amb: 'winter',
     note: 'Масленица. Shrovetide week: sleighs, bells, a fairground and pink evening snow over a provincial town.', fx: { p: 'snow', pn: 70, pc: ['#ffffff', '#fff0f4'], glow: .2, fog: [.1, '#ffffff'] } }),
-  T('birch-grove', 'Birch Grove', 'Arkhip Kuindzhi', '1879', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', tone: 'light', bg: '#e4ecd4', acc: '#2f7a2a', acc2: '#b08a10', focus: .5, pan: .6, sound: 'forest', amb: 'birds',
+  T('birch-grove', 'Birch Grove', 'Arkhip Kuindzhi', '1879', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', bg: '#0d130b', acc: '#c8dc78', acc2: '#e8c860', focus: .5, pan: .6, sound: 'forest', amb: 'birds',
     note: 'Берёзовая роща. Sunlight so strong it seems to come from behind the canvas.', fx: { p: 'motes', pn: 50, pc: ['#ffffe0', '#f0ffd0'], rays: [.5, 0, .45], glow: .3, water: [.6, .8, .2] } }),
   T('grey-wolf', 'Ivan Tsarevich Riding the Grey Wolf', 'Viktor Vasnetsov', '1889', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', bg: '#0b0f0c', acc: '#e0c080', acc2: '#d88aa0', focus: .5, pan: .2, sound: 'forest', amb: 'night',
-    note: 'Иван-царевич на Сером Волке. The prince and Elena the Fair flee through the dark forest on the back of the wolf.', fx: { p: 'fireflies', pn: 36, pc: ['#e8ffb0', '#fff0a0'], fog: [.3, '#1a2a20'], glow: .2 } }),
+    note: 'Иван-царевич на Сером волке. The prince and Elena the Fair flee through the dark forest on the back of the wolf.', fx: { p: 'fireflies', pn: 36, pc: ['#e8ffb0', '#fff0a0'], fog: [.3, '#1a2a20'], glow: .2 } }),
   T('overseas-guests', 'Guests from Overseas', 'Nicholas Roerich', '1901', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', bg: '#0c1420', acc: '#f0c060', acc2: '#e0503a', focus: .5, pan: .6, sound: 'sea', amb: 'sea',
     note: 'Заморские гости. Varangian ships sail down a northern river toward the land of the Slavs.', fx: { p: 'spray', pn: 36, pc: ['#ffffff', '#d8ecff'], water: [.5, 1, .55], glow: .2 } }),
   T('composition-vii', 'Composition VII', 'Wassily Kandinsky', '1913', 'Tretyakov Gallery, Moscow', { card: 'plain', group: 'Russian masters', bg: '#10101a', acc: '#f2c230', acc2: '#e0452a', focus: .5, pan: .8, sound: 'glass', amb: 'none',
@@ -86,7 +86,7 @@ export const THEMES = [
     note: 'Чёрное море. Nothing but water and sky as a storm begins. Kramskoi called it one of the most magnificent paintings he knew.', fx: { p: 'spray', pn: 46, pc: ['#e8f4f8', '#b8d0d8'], water: [.45, 1, 1], fog: [.2, '#1a2a30'], bolt: .03 } }),
   T('alyonushka', 'Alyonushka', 'Viktor Vasnetsov', '1881', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', bg: '#0f120d', acc: '#e0a870', acc2: '#8ab070', focus: .5, pan: .2, sound: 'forest', amb: 'birds',
     note: 'Алёнушка. The orphan girl of the folk tale sits by a dark pond, grieving for her brother Ivanushka.', fx: { p: 'leaves', pn: 26, pc: ['#e8b040', '#c88a20', '#a8b860'], water: [.78, 1, .45], fog: [.2, '#2a3020'], glow: .1 } }),
-  T('trinity', 'The Trinity', 'Andrei Rublev', 'c. 1411', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', tone: 'light', bg: '#ebe2c8', acc: '#a8700c', acc2: '#2a5a9a', focus: .5, pan: .15, sound: 'icon', amb: 'choir',
+  T('trinity', 'The Trinity', 'Andrei Rublev', '1411 or 1425–27', 'Trinity Lavra of St Sergius, Sergiev Posad (Tretyakov Gallery until 2023)', { group: 'Russian masters', tone: 'light', bg: '#ebe2c8', acc: '#a8700c', acc2: '#2a5a9a', focus: .5, pan: .15, sound: 'icon', amb: 'choir',
     note: 'Троица. The most celebrated of all Russian icons: three angels at Abraham’s table, in a circle with no beginning or end.', fx: { p: 'motes', pn: 50, pc: ['#fff0b0', '#ffe080'], glow: .45, rays: [.5, .1, .25] } }),
   T('unknown-woman', 'Portrait of an Unknown Woman', 'Ivan Kramskoi', '1883', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', bg: '#100e12', acc: '#e0c8a0', acc2: '#7a8ad0', focus: .5, pan: .4, sound: 'court', amb: 'winter',
     note: 'Неизвестная. Nobody knows who she was. She looks down from an open carriage on Nevsky Prospect on a frosty day.', fx: { p: 'snow', pn: 50, pc: ['#ffffff', '#e8e8f8'], fog: [.25, '#c8b8b0'], glow: .15 } }),
@@ -111,18 +111,24 @@ export const ACCENTS = { gold: '#e2b25a', crimson: '#d24a3a', azure: '#4a9be0', 
 export function palette(t) {
   const light = t.tone === 'light', bg = t.bg;
   let acc = S.accent && S.accent !== 'theme' && ACCENTS[S.accent] ? ACCENTS[S.accent] : t.acc;
-  if (light) acc = readable(acc, '#ffffff', 3.6); else acc = readable(acc, mix(bg, acc, .08), 5);
-  const ink = light ? mix('#14110c', bg, .04) : mix('#fbf3e2', acc, .06);
+  // the accent is also small text (tab labels, counters, links): on light themes it must read at 4.5:1 against the background itself
+  if (light) acc = readable(acc, bg, 4.5); else acc = readable(acc, mix(bg, acc, .08), 5);
+  const ink = light ? mix('#14110c', bg, .04) : mix('#fbf3e2', acc, .06), card = mix('#f2e6cc', acc, .06), dk = mix('#000000', acc, .16);
+  const surf = light ? mix('#ffffff', bg, .25) : bg;      // what text in panels mostly sits on
   const p = {
-    '--bg': bg, '--ink': ink, '--mute': mix(ink, bg, light ? .34 : .36), '--faint': mix(ink, bg, .55),
-    '--acc': acc, '--acc2': t.acc2, '--acc-ink': lum(acc) > .32 ? mix('#000000', acc, .16) : '#ffffff', '--glow': rgba(acc, light ? .35 : .55),
+    '--bg': bg, '--ink': ink, '--mute': mix(ink, bg, light ? .34 : .36), '--faint': mix(ink, bg, .42),
+    // button text: whichever of near-black and white reads better on this accent (a fixed luminance cut gave white on azure, 2.98:1)
+    '--acc': acc, '--acc2': t.acc2, '--acc-ink': contrast(dk, acc) >= contrast('#ffffff', acc) ? dk : '#ffffff', '--glow': rgba(acc, light ? .35 : .55),
+    // the stressed vowel in the second accent colour (Stress tint), made readable for each surface it lands on
+    '--st-ui': readable(t.acc2, surf, 4.8), '--st-light': readable(t.acc2, card, 4.8), '--st-dark': readable(t.acc2, '#17130f', 4.8),
     '--line': rgba(light ? ink : acc, light ? .16 : .22), '--line2': rgba(light ? ink : acc, light ? .3 : .42),
-    '--panel': rgba(light ? mix('#ffffff', bg, .25) : mix(bg, acc, .05), light ? .8 : .74), '--panel2': rgba(light ? '#ffffff' : mix(bg, acc, .12), light ? .9 : .84),
+    // panels let the painting through, but not so much that muted text in them drops under 4.5:1 over a bright sky
+    '--panel': rgba(light ? mix('#ffffff', bg, .25) : mix(bg, acc, .05), light ? .86 : .84), '--panel2': rgba(light ? '#ffffff' : mix(bg, acc, .12), light ? .92 : .88),
     '--bar': rgba(light ? mix('#ffffff', bg, .4) : mix(bg, '#000000', .1), light ? .82 : .78), '--field': light ? 'rgba(0,0,0,.07)' : 'rgba(0,0,0,.34)', '--ses': rgba(bg, light ? .72 : .6),
-    '--good': light ? '#2f8a48' : '#7fc48a', '--bad': light ? '#b8372a' : '#e8705a', '--warn': light ? '#b07a0c' : '#e9b949', '--young': light ? '#2a7a96' : '#6fb7c9', '--learn': light ? '#b07a0c' : '#e9b949',
+    '--good': light ? '#246f39' : '#7fc48a', '--bad': light ? '#b8372a' : '#e8705a', '--warn': light ? '#8a5f08' : '#e9b949', '--young': light ? '#236a83' : '#6fb7c9', '--learn': light ? '#8a5f08' : '#e9b949',
     '--shadow': light ? '0 14px 40px rgba(60,50,30,.28)' : '0 14px 40px rgba(0,0,0,.5)', '--shadow2': light ? '0 4px 14px rgba(60,50,30,.18)' : '0 4px 14px rgba(0,0,0,.4)',
-    '--card': mix('#f2e6cc', acc, .06), '--card2': mix('#e4d3b0', acc, .08), '--card-ink': '#2a1c10', '--card-mute': '#6d5a40', '--card-line': 'rgba(72,48,22,.25)',
+    '--card': card, '--card2': mix('#e4d3b0', acc, .08), '--card-ink': '#2a1c10', '--card-mute': '#5e4c33', '--card-line': 'rgba(72,48,22,.25)',
   };
-  if (S.highContrast) { p['--mute'] = mix(ink, bg, .16); p['--line'] = rgba(ink, .5); p['--line2'] = rgba(ink, .75); }
+  // High contrast lives in app.css (.hc on body), which is where it takes effect; it was also written here, on html, where the body rule overrode it
   return p;
 }

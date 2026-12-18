@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- No inline script, no script from elsewhere: markup that reaches the page from a crafted backup cannot run. Sync talks to api.github.com only. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Русский</title>
 <meta name="description" content="An offline Russian study app: spaced repetition, drills, grammar and living painting themes.">
@@ -33,12 +35,7 @@
 <link rel="stylesheet" href="css/orus.css">
 <link rel="stylesheet" href="css/translate.css">
 <link rel="stylesheet" href="css/gallery.css">
-<script>
-// Paint the saved theme's base colour before anything loads, so there is no flash.
-try{var s=JSON.parse(localStorage.getItem("rc3")||"{}").set||{};document.documentElement.dataset.theme=s.theme||"stanczyk";var c=localStorage.getItem("rc3bg");if(c)document.documentElement.style.setProperty("--bg",c)}catch(e){}
-// A photo chosen as the app icon (Settings, App icon) goes into the icon links at once: the Home Screen reads them when the app is added.
-try{var p=localStorage.getItem("rc3icon");if(p&&p.length<700000&&/^data:image\/png;base64,[A-Za-z0-9+\/]+=*$/.test(p)){var L=document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]');for(var i=0;i<L.length;i++){L[i].setAttribute("data-orig",L[i].getAttribute("href"));L[i].setAttribute("href",p)}}}catch(e){}
-</script>
+<script src="js/early.js"></script>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -99,10 +96,6 @@ try{var p=localStorage.getItem("rc3icon");if(p&&p.length<700000&&/^data:image\/p
 <label id="hapl" aria-hidden="true"><input type="checkbox" switch id="hapi" tabindex="-1"></label>
 
 <script type="module" src="js/main.js"></script>
-<script>
-// If the app has not started after a while (a failed download, a very old browser), say so instead of spinning forever.
-setTimeout(function(){var b=document.querySelector("#v-home .boot");if(!b)return;b.innerHTML='<div class="bootmark ru">Русский</div><p style="color:var(--mute);max-width:260px;margin:0 auto">The app could not start. Check the connection and try again.</p><button class="btn p" style="margin:6px auto 0;flex:none" onclick="location.reload()">Reload</button>'},12000);
-</script>
 <noscript><p style="padding:40px;color:#fff">This app needs JavaScript.</p></noscript>
 </body>
 </html>

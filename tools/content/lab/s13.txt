@@ -38,16 +38,16 @@
 Когда мы {плыли|плавать / плыть} на остров, начался дождь. = While we were sailing to the island, it began to rain.
 Этот моряк {плавал|плавать / плыть} на корабле десять лет. = This sailor served on a ship for ten years.
 Вы {плаваете|плавать / плыть} зимой? — Да, в бассейне. = Do you swim in winter? — Yes, in a pool.
-Посмотри, кто {плывёт|плавать / плыть} к нашей лодке? Это Антон? = Look, who is swimming towards our boat? Is it Anton?
+Посмотри, кто {плывёт|плавать / плыть} к нашей лодке? Это Антон? = Look, who is swimming toward our boat? Is it Anton?
 
-# conj13 | Пью, ем, лечу, плыву, играю | {Пить}: {пью}, {пьёшь}, {пьют}. {Есть} «to eat»: {ем}, {ешь}, {ест}, {едим}, {едите}, {едят}. {Лететь}: {лечу}, {летишь}. {Плыть}: {плыву}, {плывёшь}.
+# conj13 | Пью, ем, лечу, плыву, играю | {Пить}: {пью}, {пьёшь}, {пьют}. {Есть} «to eat»: {ем}, {ешь}, {ест}, {едим}, {едите}, {едят}. {Лететь}: {лечу}, {летишь}. {Плыть}: {плыву}, {плывёшь}. Past: {пил}, {пила}; {ел}, {ела}, {ели}.
 Утром я {пью|пить} чай. = In the morning I drink tea.
 Что ты {пьёшь|пить}? = What are you drinking?
 Он {пьёт|пить} только воду. = He drinks only water.
 Мы {пьём|пить} сок на завтрак. = We drink juice at breakfast.
 Вы {пьёте|пить} чай с сахаром? = Do you take sugar in your tea?
 Дети {пьют|пить} молоко. = The children are drinking milk.
-Я {ем|есть} кашу каждое утро. = I eat porridge every morning.
+Я {ем|есть} кашу каждое утро. = I eat hot cereal every morning.
 Почему ты не {ешь|есть} мясо? = Why don't you eat meat?
 Она {ест|есть} только рыбу. = She eats only fish.
 Мы {едим|есть} в столовой. = We eat in the mess hall.
@@ -83,9 +83,9 @@
 # adj.prep | In a big city, in cold water | In the prepositional the adjective takes {-ом / -ем} with masculine and neuter nouns and {-ой / -ей} with feminine ones: {в большом городе}, {в холодной воде}, {на синем море}.
 Мой брат живёт в {большом городе|большой город} на юге. = My brother lives in a big city in the south.
 Дети плавают в {холодной воде|холодная вода}. = The children are swimming in cold water.
-Мы отдыхали на {тёплом море|тёплое море}. = We had a vacation by a warm sea.
+Мы отдыхали на {тёплом море|тёплое море|тёплое мо'ре, тёплого мо'ря, тёплому мо'рю}. = We had a vacation by a warm sea.
 Я плаваю в {новом бассейне|новый бассейн}. = I swim in the new pool.
-Мы были на {красивом озере|красивое озеро}. = We were at a beautiful lake.
+Мы были на {красивом озере|красивое озеро|краси'вое о'зеро, краси'вому о'зеру, краси'вым о'зером}. = We were at a beautiful lake.
 Они плывут в {старой лодке|старая лодка}. = They are sailing in an old boat.
 На {последнем уроке|последний урок} мы читали рассказ. = In the last lesson we read a story.
 Он работает на {большом теплоходе|большой теплоход}. = He works on a big ship.
@@ -102,23 +102,23 @@
 В {нашем городе|наш город} есть большой бассейн. = There is a big pool in our town.
 В {моей комнате|моя комната} тепло. = It is warm in my room.
 Мы плавали в {Тихом океане|Тихий океан}. = We swam in the Pacific Ocean.
-Она работает в {хорошем месте|хорошее место}. = She works in a good place.
+Она работает в {хорошем месте|хорошее место|хоро'шее ме'сто, хоро'шего ме'ста, хоро'шим ме'стом}. = She works in a good place.
 На {этом пляже|этот пляж} всегда много людей. = There are always a lot of people on this beach.
 Он был в {чёрном костюме|чёрный костюм}. = He was in a black suit.
 Мы отдыхали в {хорошей гостинице|хорошая гостиница}. = We stayed at a good hotel.
 В {горячем чае|горячий чай} слишком много сахара. = There is too much sugar in the hot tea.
 Мы были на {последнем этаже|последний этаж}. = We were on the top floor.
 Я читал об этом в {интересной книге|интересная книга}. = I read about it in an interesting book.
-Дети играют на {большом поле|большое поле}. = The children are playing in a big field.
+Дети играют на {большом поле|большое поле|большо'е по'ле, большо'му по'лю, большо'го по'ля}. = The children are playing in a big field.
 Он плавал на {большом корабле|большой корабль}. = He sailed on a big ship.
-В {свободном номере|свободный номер} нет телевизора. = There is no television in the free room.
+В {свободном номере|свободный номер} нет телевизора. = There is no television in the vacant room.
 Мы сидим в {тёплой комнате|тёплая комната} и пьём чай. = We are sitting in a warm room drinking tea.
-В {чистом озере|чистое озеро} приятно плавать. = It is pleasant to swim in a clean lake.
+В {чистом озере|чистое озеро|чи'стое о'зеро, чи'стому о'зеру, чи'стым о'зером} приятно плавать. = It is pleasant to swim in a clean lake.
 На {нашей улице|наша улица} нет магазина. = There is no store on our street.
 Он живёт в {соседнем доме|соседний дом}. = He lives in the house next door.
 Я учусь в {военном институте|военный институт}. = I study at a military institute.
 
-# chas | Час, часа, часов | After 1: {час}. After 2, 3, 4: {часа'}. After 5–20: {часов}. | час, часа', часов
+# chas | Час, часа, часов | After 1: {час}. After 2, 3, 4: {часа'}. After 5–20: {часов}. The last word of the number decides: {двадцать один час}, {двадцать четыре часа'}. | час, часа', часов
 Сейчас два {часа}. = It is two o'clock now.
 Сейчас пять {часов}. = It is five o'clock now.
 Сейчас один {час}. = It is one o'clock now.
@@ -129,7 +129,7 @@
 Сейчас двенадцать {часов}. = It is twelve o'clock now.
 В сутках двадцать четыре {часа}. = There are twenty-four hours in a day.
 Он спал только шесть {часов}. = He slept only six hours.
-Мы были на пляже двадцать один {час}? Нет, конечно: один час! = Were we on the beach twenty-one hours? Of course not: one hour!
+Поезд идёт до Москвы двадцать один {час}. = The train takes twenty-one hours to get to Moscow.
 Урок идёт один {час}. = The lesson lasts one hour.
 До Москвы восемь {часов} на поезде. = It is eight hours to Moscow by train.
 Сейчас одиннадцать {часов} вечера. = It is eleven o'clock in the evening now.
@@ -141,12 +141,12 @@
 Он пришёл домой очень поздно, в два часа {ночи}. = He came home very late, at two in the morning.
 После обеда, в три часа {дня}, мы летим домой. = After lunch, at three in the afternoon, we fly home.
 Занятия начинаются в восемь часов {утра}. = Classes begin at eight in the morning.
-Мы ужинаем в семь часов {вечера}. = We have supper at seven in the evening.
-В три часа {ночи} все спят. = At three in the night everyone is asleep.
+Мы ужинаем в семь часов {вечера}. = We have dinner at seven in the evening.
+В три часа {ночи} все спят. = At three in the morning everyone is asleep.
 Магазин открывается в девять часов {утра}. = The store opens at nine in the morning.
 Игра была в четыре часа {дня}. = The game was at four in the afternoon.
 В десять часов {вечера} дети уже спят. = At ten in the evening the children are already asleep.
-Поезд будет очень поздно, в час {ночи}. = The train will come very late, at one in the night.
+Поезд будет очень поздно, в час {ночи}. = The train will come very late, at one in the morning.
 
 # igrat | Играть в or играть на | A game or a sport: {играть в} + accusative ({в футбол}, {в шахматы}). A musical instrument: {играть на} + prepositional ({на гитаре}). | в, на, с
 Мой брат играет {в} футбол. = My brother plays soccer.
@@ -184,7 +184,7 @@
 
 # acc13 | Eat it, drink it: accusative | What you eat or drink is the direct object: feminine {-у}; the rest stay as in the dictionary. {пью воду}, {ем кашу}, {ем хлеб}.
 Я пью {воду|вода}. = I am drinking water.
-Он ест {кашу|каша}. = He is eating porridge.
+Он ест {кашу|каша}. = He is eating hot cereal.
 Мы едим {рыбу|рыба}. = We are eating fish.
 Она пьёт {сок|сок}. = She is drinking juice.
 Дети едят {хлеб|хлеб}. = The children are eating bread.
@@ -228,9 +228,9 @@
 Она купила билет в {бассейн|бассейн}. = She bought a ticket to the pool.
 Дайте, пожалуйста, два билета на {автобус|автобус}. = Two bus tickets, please.
 
-# place13 | On the beach, at the lake | For place, {в} and {на} take the prepositional: {на пляже}, {на озере}, {в бассейне}, {на лодке}.
+# place13 | On the beach, at the lake | For place, {в} and {на} take the prepositional: {на пляже}, {на озере}, {в бассейне}, {на лодке}. Also {на велосипеде} (how you go), and {о} + prepositional «about»: {об отдыхе}.
 Мы отдыхаем на {пляже|пляж}. = We are relaxing on the beach.
-Они были на {озере|озеро} всё воскресенье. = They were at the lake all Sunday.
+Они были на {озере|озеро} всё воскресенье. = They were at the lake all day Sunday.
 Летом мы живём на {море|море}. = In summer we live by the sea.
 Дети плавают в {бассейне|бассейн}. = The children are swimming in the pool.
 Рыба живёт в {океане|океан}. = Fish live in the ocean.

@@ -21,16 +21,18 @@ r: Я сегодня себя [чувствую [неважно|не очень 
 r: Я себя сегодня [чувствую [неважно|не очень хорошо|не очень]|[неважно|не очень хорошо] чувствую]
 r: Я себя чувствую сегодня [неважно|не очень хорошо|не очень]
 E: I'm not feeling so good today.
-e: {today ; I [am not feeling|do not feel] [so good|so well|too good|too well|very good|very well|that good|that well|so great|too great|great|well]}
+e: {today ; I [am not feeling|do not feel] [so good|so well|too good|too well|very good|very well|that good|that well|so great|too great|that great|great|good|well]}
+e: {today ; I [feel|am feeling] unwell}
 D: 1
 W: 1 91
 
 R: Спасибо, ничего, только немного устал.
-r: Спасибо, [ничего|нормально|я чувствую себя нормально|я нормально себя чувствую], [только|просто] [я|] немного [устал|устала]
-r: Спасибо, [ничего|нормально|я чувствую себя нормально|я нормально себя чувствую], я [только|просто] немного [устал|устала]
-r: Спасибо, [ничего|нормально|я чувствую себя нормально|я нормально себя чувствую], [только|просто] [устал|устала] немного
+r: Спасибо, [ничего|нормально|я чувствую себя нормально|я нормально себя чувствую|я себя чувствую нормально|я себя нормально чувствую], [только|просто] [я|] немного [устал|устала]
+r: Спасибо, [ничего|нормально|я чувствую себя нормально|я нормально себя чувствую|я себя чувствую нормально|я себя нормально чувствую], я [только|просто] немного [устал|устала]
+r: Спасибо, [ничего|нормально|я чувствую себя нормально|я нормально себя чувствую|я себя чувствую нормально|я себя нормально чувствую], [только|просто] [устал|устала] немного
 E: Thank you, I feel OK, just a little tired.
-e: [Thank you|Thanks] [I feel OK|I am OK|I feel fine|I am fine|I feel all right|I am all right|I am feeling OK|I am feeling fine|I am doing OK|not bad|OK|fine|all right] [I am|] [just|only] [a little|a bit|a little bit|slightly] tired
+e: [Thank you|Thanks] [I feel OK|I am OK|I feel fine|I am fine|I feel all right|I am all right|I am feeling OK|I am feeling fine|I am doing OK|I am doing fine|I am doing all right|not bad|not too bad|OK|fine|all right] [I am|] [just|only] [a little|a bit|a little bit|slightly] tired
+e: [Thank you|Thanks] [I feel OK|I am OK|I feel fine|I am fine|I feel all right|I am all right|I am feeling OK|I am feeling fine|I am doing OK|I am doing fine|I am doing all right|not bad|not too bad|OK|fine|all right] but [I am|] [a little|a bit|a little bit|slightly] tired
 D: 1
 W: 2 89
 
@@ -40,9 +42,10 @@ r: Спасибо, доктор, мне сегодня (уже) лучше
 r: Спасибо, доктор, {сегодня ; я (уже) чувствую себя лучше}
 r: Спасибо, доктор, {сегодня ; я чувствую себя (уже) лучше}
 r: Спасибо, доктор, я сегодня (уже) чувствую себя лучше
-r: Спасибо, доктор, {сегодня ; я лучше себя чувствую}
+r: Спасибо, доктор, {сегодня ; я (уже) лучше себя чувствую}
 r: Спасибо, доктор, {сегодня ; я себя чувствую (уже) лучше}
-r: Спасибо, доктор, я сегодня (уже) [лучше себя чувствую|себя чувствую лучше]
+r: Спасибо, доктор, {сегодня ; я себя (уже) лучше чувствую}
+r: Спасибо, доктор, я сегодня (уже) [лучше себя чувствую|себя чувствую лучше|себя лучше чувствую]
 r: Спасибо, доктор, я себя сегодня (уже) чувствую лучше
 E: Thank you, doctor, I feel better today.
 e: [Thank you|Thanks] [doctor|doc] {today ; I [feel|am feeling|am] better}
@@ -52,8 +55,8 @@ W: 3
 R: Когда я устаю, у меня плохое настроение.
 r: {когда [я|] устаю ; [у меня плохое настроение|я в плохом настроении|настроение у меня плохое|у меня настроение плохое]}
 E: When I get tired, I'm in a bad mood.
-e: {when I [get|am|feel] tired ; I [am in a bad mood|get in a bad mood|get into a bad mood|have a bad mood|am in a poor mood]}
-e: {when I [get|am|feel] tired ; my mood is bad}
+e: {[when|whenever] I [get|am|feel] tired ; I [am in a bad mood|get in a bad mood|get into a bad mood|have a bad mood|am in a poor mood]}
+e: {[when|whenever] I [get|am|feel] tired ; my mood is bad}
 D: 2
 W: 89 58
 
@@ -61,6 +64,7 @@ R: Я чувствую, что ты волнуешься.
 r: [Я чувствую|Чувствую], (что) [ты волнуешься|вы волнуетесь|ты беспокоишься|вы беспокоитесь]
 E: I can feel that you're worried.
 e: I [can feel|feel|can sense|sense|can tell] (that) you are [worried|worrying|nervous|anxious|stressed]
+e: I feel like you are [worried|worrying|nervous|anxious|stressed]
 D: 2
 W: 90 17
 
@@ -80,8 +84,8 @@ W: 7 42
 R: У Антона сильный кашель и насморк.
 r: У Антона насморк и сильный кашель
 E: Anton has a bad cough and a runny nose.
-e: Anton has a [bad|strong|severe|heavy|nasty|terrible] cough and [a|] runny nose
-e: Anton has a runny nose and a [bad|strong|severe|heavy|nasty|terrible] cough
+e: [Anton has|Anton has got|Anton's got] a [bad|strong|severe|heavy|nasty|terrible] cough and [a|] runny nose
+e: [Anton has|Anton has got|Anton's got] a runny nose and a [bad|strong|severe|heavy|nasty|terrible] cough
 D: 1
 W: 46 57
 
@@ -95,10 +99,11 @@ D: 1
 W: 41 38
 
 R: У меня болит живот, и меня тошнит.
-r: [У меня болит живот|У меня живот болит], и [меня|] тошнит
+r: [У меня болит живот|У меня живот болит], [и меня|и|меня] тошнит
+r: Меня тошнит, и у меня [болит живот|живот болит]
 E: My stomach hurts and I feel nauseous.
-e: [My stomach hurts|My stomach aches|My stomach is hurting|My belly hurts|My abdomen hurts|My tummy hurts] and I [feel nauseous|am nauseous|feel sick|feel nauseated|am nauseated|feel queasy|am feeling nauseous|am feeling sick|am feeling nauseated|feel sick to my stomach]
-e: [I have a stomachache|I have a stomach ache|I have stomach pain|I have a bellyache] and [I|] [feel nauseous|am nauseous|feel sick|feel nauseated|am nauseated|feel queasy|am feeling nauseous|am feeling sick|am feeling nauseated|feel sick to my stomach]
+e: [My stomach hurts|My stomach aches|My stomach is hurting|My belly hurts|My abdomen hurts|My tummy hurts] and I [feel nauseous|am nauseous|feel sick|feel nauseated|am nauseated|feel queasy|am feeling nauseous|am feeling sick|am feeling nauseated|am feeling queasy|feel sick to my stomach]
+e: [I have a stomachache|I have a stomach ache|I have stomach pain|I have a bellyache] and [I|] [feel nauseous|am nauseous|feel sick|feel nauseated|am nauseated|feel queasy|am feeling nauseous|am feeling sick|am feeling nauseated|am feeling queasy|feel sick to my stomach]
 D: 2
 W: 30 80 81 7
 
@@ -106,8 +111,8 @@ R: У моего сына болит горло и высокая темпера
 r: У [моего|] сына болит горло и [у него|] высокая температура
 r: У [моего|] сына высокая температура и [у него|] болит горло
 E: My son has a sore throat and a high fever.
-e: My son has a sore throat and [a high fever|a high temperature|high fever]
-e: My son has [a high fever|a high temperature] and a sore throat
+e: My son [has|has got] a sore throat and [a high fever|a high temperature|high fever|high temperature]
+e: My son [has|has got] [a high fever|a high temperature] and a sore throat
 e: My son's throat [hurts|is sore] and he has [a high fever|a high temperature]
 D: 2
 W: 7 25 87
@@ -115,7 +120,7 @@ W: 7 25 87
 R: Мальчика знобит, дайте ему горячего чая.
 r: Мальчика знобит, [дайте|дай] ему [горячего чая|горячего чаю|горячий чай|немного горячего чая|немного горячего чаю]
 E: The boy has chills; give him some hot tea.
-e: The boy [has chills|has the chills|is shivering|is having chills|has got chills|has got the chills] give him [some|] hot tea
+e: The boy [has chills|has the chills|is shivering|is having chills|has got chills|has got the chills] [so|] give him [some|] hot tea
 D: 2
 W: 38 39
 
@@ -123,10 +128,10 @@ R: Всю ночь меня знобило и тошнило.
 r: {всю ночь ; меня [знобило и тошнило|тошнило и знобило]}
 r: Меня всю ночь [знобило и тошнило|тошнило и знобило]
 E: All night I had chills and felt nauseous.
-e: {[all night|all night long|the whole night|the entire night] ; I [had chills|had the chills|shivered|was shivering] and [felt|was] [nauseous|sick|nauseated|queasy]}
-e: {[all night|all night long|the whole night|the entire night] ; I was shivering and feeling [nauseous|sick|nauseated|queasy]}
+e: {[all night|all night long|the whole night|the entire night] ; I [had chills|had the chills|shivered|was shivering] and [felt [nauseous|sick|nauseated|queasy]|was [nauseous|nauseated|queasy]]}
+e: {[all night|all night long|the whole night|the entire night] ; I was shivering and [feeling [nauseous|sick|nauseated|queasy]|nauseous|nauseated|queasy]}
 e: {[all night|all night long|the whole night|the entire night] ; I had [chills|the chills] and nausea}
-e: {[all night|all night long|the whole night|the entire night] ; I [felt|was] [nauseous|sick|nauseated|queasy] and [had chills|had the chills|was shivering]}
+e: {[all night|all night long|the whole night|the entire night] ; I [felt [nauseous|sick|nauseated|queasy]|was [nauseous|nauseated|queasy]] and [had chills|had the chills|was shivering]}
 D: 2
 W: 40 82
 
@@ -138,20 +143,21 @@ r: Вдруг в самолёте меня [затошнило|начало то
 E: On the plane I suddenly started feeling nauseous.
 e: {[on|in] the [plane|airplane] ; I suddenly [started|began] [feeling|to feel] [nauseous|sick|nauseated|queasy]}
 e: {[on|in] the [plane|airplane] ; I suddenly [felt|got|became] [nauseous|sick|nauseated|queasy]}
-e: {[on|in] the [plane|airplane] ; suddenly I [started|began] [feeling|to feel] [nauseous|sick|nauseated|queasy]}
-e: {[on|in] the [plane|airplane] ; suddenly I [felt|got|became] [nauseous|sick|nauseated|queasy]}
+e: {[on|in] the [plane|airplane] ; [suddenly|all of a sudden] I [started|began] [feeling|to feel] [nauseous|sick|nauseated|queasy]}
+e: {[on|in] the [plane|airplane] ; [suddenly|all of a sudden] I [felt|got|became] [nauseous|sick|nauseated|queasy]}
+e: [Suddenly|All of a sudden] [on|in] the [plane|airplane] I [started feeling|started to feel|began feeling|began to feel|felt|got|became] [nauseous|sick|nauseated|queasy]
 D: 2
 W: 83 80
 
 R: У него больная нога, и он ходит с трудом.
-r: У него больная нога, и [он|] [ходит с трудом|с трудом ходит]
+r: У него больная нога, [и он|он] [ходит с трудом|с трудом ходит]
 E: He has a bad leg and walks with difficulty.
-e: He has a [bad|sore] [leg|foot] and [he|] [walks with difficulty|has difficulty walking|has trouble walking|has a hard time walking|can hardly walk|can barely walk]
+e: He [has|has got] a [bad|sore] [leg|foot] [and|and he|so he] [walks with difficulty|has difficulty walking|has trouble walking|has a hard time walking|can hardly walk|can barely walk]
 D: 2
 W: 13 85
 
 R: У механика ожог на руке, и он жалуется на сильную боль.
-r: У механика [ожог на руке|на руке ожог], и [он|] жалуется на [сильную боль|сильные боли]
+r: У механика [ожог на руке|на руке ожог|ожог руки], [и он|он] жалуется на [сильную боль|сильные боли]
 E: The mechanic has a burn on his hand and complains of severe pain.
 e: The mechanic has a burn on his [hand|arm] and [he|] [complains|is complaining] [of|about] [severe pain|strong pain|bad pain|intense pain|sharp pain|a lot of pain|a severe pain|a strong pain|a bad pain|a sharp pain|great pain|terrible pain]
 D: 3
@@ -165,7 +171,7 @@ r: [Многие|Многие люди] зимой [болеют|заболев�
 r: {зимой ; много людей [болеет|болеют|заболевает|заболевают] гриппом}
 r: Зимой гриппом [болеют|заболевают] [многие|многие люди]
 E: In the winter many people get the flu.
-e: {[in the winter|in winter|during the winter|during winter] ; [many people|a lot of people|lots of people|many] [get|have|catch|come down with|are sick with|get sick with] [the flu|flu|influenza]}
+e: {[in the winter|in winter|during the winter|during winter|in the wintertime|in wintertime] ; [many people|a lot of people|lots of people|many] [get|have|catch|come down with|are sick with|get sick with] [the flu|flu|influenza]}
 D: 1
 W: 10 27
 
@@ -176,7 +182,7 @@ r: У нескольких солдат было пищевое отравлен
 E: Several soldiers got food poisoning from the fish.
 e: [Several|A few|Some] soldiers [got|had|came down with] food poisoning from [the|eating the|eating|] fish
 e: [Several|A few|Some] soldiers [got sick|got ill|became ill|became sick] from [the|eating the|eating|] fish
-e: [Several|A few|Some] soldiers [got poisoned|were poisoned] [by|from|with] [the|] fish
+e: [Several|A few|Some] soldiers [got poisoned|were poisoned] [by|from] [the|] fish
 D: 1
 W: 61
 
@@ -192,7 +198,7 @@ W: 67
 R: Врач сказал, что у него пищевое отравление.
 r: [Врач|Доктор] [сказал|сказала], что у него пищевое отравление
 E: The doctor said that he has food poisoning.
-e: The doctor said (that) he [has|had|has got] food poisoning
+e: [The|A] doctor said (that) he [has|had|has got] food poisoning
 D: 2
 W: 63
 
@@ -219,7 +225,7 @@ R: Его дедушка умер от болезни сердца.
 r: Его [дедушка|дед] умер от [болезни|заболевания] сердца
 r: Его [дедушка|дед] умер от [сердечной болезни|сердечного заболевания]
 E: His grandfather died of heart disease.
-e: His [grandfather|grandpa|granddad] died [of|from] [heart disease|a heart disease|a heart condition|a disease of the heart|heart illness|a heart illness|a heart ailment]
+e: His [grandfather|grandpa|granddad] [died of|died from|passed away from] [heart disease|a heart disease|a heart condition|a disease of the heart|heart illness|a heart illness|a heart ailment]
 D: 2
 W: 88 9 75
 
@@ -236,8 +242,9 @@ R: Какой у вас рост и вес?
 r: [Какой|Какие] у [вас|тебя] [рост и вес|вес и рост]
 r: [Какой ваш|Какой твой|Какие ваши|Какие твои] [рост и вес|вес и рост]
 r: Какой у [вас|тебя] [рост и какой вес|вес и какой рост]
+r: [Какой у вас рост и какой у вас вес|Какой у вас вес и какой у вас рост|Какой у тебя рост и какой у тебя вес|Какой у тебя вес и какой у тебя рост]
 E: What are your height and weight?
-e: What [is|are] your [height and weight|weight and height]
+e: What [is|are] your [height and weight|weight and height|height and your weight|weight and your height]
 e: How tall are you and how much do you weigh
 e: How much do you weigh and how tall are you
 D: 1
@@ -246,8 +253,9 @@ W: 16
 R: Медсестра измерила мне температуру и давление.
 r: [Медсестра измерила|Медсестра померила|Медбрат измерил|Медбрат померил] [мне|у меня] [температуру и давление|давление и температуру|температуру и артериальное давление|артериальное давление и температуру]
 r: [Медсестра мне измерила|Медсестра мне померила|Медбрат мне измерил|Медбрат мне померил] [температуру и давление|давление и температуру|температуру и артериальное давление|артериальное давление и температуру]
+r: Мне [медсестра измерила|медсестра померила|медбрат измерил|медбрат померил] [температуру и давление|давление и температуру|температуру и артериальное давление|артериальное давление и температуру]
 E: The nurse took my temperature and blood pressure.
-e: The nurse [took|measured|checked] my [temperature and blood pressure|blood pressure and temperature|temperature and my blood pressure|blood pressure and my temperature]
+e: [The|A] nurse [took|measured|checked] my [temperature and blood pressure|blood pressure and temperature|temperature and my blood pressure|blood pressure and my temperature|temperature and pressure|pressure and temperature]
 D: 2
 W: 43 44 45 4
 
@@ -260,6 +268,7 @@ r: Я [записалась|записался] на пятницу к [врач
 r: На пятницу я [записалась|записался] [на приём к [врачу|доктору]|к [врачу|доктору] на приём|к [врачу|доктору]]
 E: I made a doctor's appointment for Friday.
 e: I [made|scheduled|booked|set up|got|have made|have scheduled|have booked] [a doctor's appointment|an appointment with the doctor|an appointment with a doctor|a doctor appointment|an appointment to see the doctor|an appointment to see a doctor|an appointment at the doctor's|an appointment with my doctor] for Friday
+e: I [made|scheduled|booked|set up|have made|have scheduled|have booked] an appointment for Friday with [the|a|my] doctor
 D: 2
 W: 65 66
 
@@ -268,6 +277,7 @@ r: {каждый год ; все солдаты проходят [медосмо
 r: Все солдаты каждый год проходят [медосмотр|медицинский осмотр]
 E: Every year all soldiers have a medical exam.
 e: {[every year|each year] ; all [soldiers|the soldiers|of the soldiers] [have|undergo|get|go through|take] a [medical exam|medical examination|medical checkup|medical check-up|physical|physical exam|physical examination|medical|checkup|check-up|health check]}
+e: {[every year|each year] ; all [soldiers|the soldiers|of the soldiers] [have|undergo|get|go through|take] [medical exams|medical examinations|medical checkups|physicals|physical exams|checkups]}
 D: 2
 W: 69
 
@@ -275,7 +285,7 @@ R: Больные задают врачу много вопросов.
 r: [Больные|Пациенты] задают [врачу|доктору] много вопросов
 r: [Больные|Пациенты] задают много вопросов [врачу|доктору]
 E: Patients ask the doctor a lot of questions.
-e: [Patients|The patients|Sick people] ask [the|their] doctor [a lot of|many|lots of] questions
+e: [Patients|The patients|Sick people] [ask|are asking] [the|their] doctor [a lot of|many|lots of] questions
 D: 2
 W: 14 32
 
@@ -298,6 +308,7 @@ r: [Врач|Доктор] [доволен|довольна] [вашими|тв�
 r: [Врач|Доктор] [доволен|довольна] результатами [ваших|твоих] анализов
 E: The doctor is pleased with your lab tests.
 e: The doctor is [pleased|happy|satisfied|content] with your [lab tests|tests|lab results|test results|labs|lab work|lab test results]
+e: The doctor is [pleased|happy|satisfied|content] with the results of your [lab tests|tests]
 D: 2
 W: 28 8
 
@@ -305,8 +316,10 @@ W: 28 8
 
 R: Чем вы лечите насморк?
 r: Чем [вы лечите [насморк|свой насморк|ваш насморк]|ты лечишь [насморк|свой насморк|твой насморк]]
+r: Чем [вы лечитесь|ты лечишься] от насморка
 E: What do you treat a runny nose with?
 e: What do you treat [a|your|the] runny nose with
+e: What are you treating your runny nose with
 e: What do you [use|take] [for|to treat] [a|your|the] runny nose
 e: With what do you treat [a|your|the] runny nose
 e: How do you treat [a|your|the] runny nose
@@ -321,6 +334,7 @@ r: [Какое лекарство|Какой препарат] [выписал|�
 r: [Какое лекарство|Какой препарат] [вам|тебе] [врач|доктор] [выписал|выписала]
 E: What medicine did the doctor prescribe you?
 e: [What|Which] [medicine|medication|drug] did [the|your] doctor prescribe [you|for you|to you|]
+e: [What|Which] [medicine|medication|drug] has [the|your] doctor prescribed [you|for you|to you|]
 D: 1
 W: 50 48
 
@@ -328,9 +342,10 @@ R: Врач выписал мне рецепт на лекарство от ка
 r: [Врач|Доктор] [выписал|выписала|дал|дала|написал|написала] мне рецепт на [лекарство|средство|препарат] от кашля
 r: [Врач|Доктор] мне [выписал|выписала|дал|дала|написал|написала] рецепт на [лекарство|средство|препарат] от кашля
 E: The doctor wrote me a prescription for cough medicine.
-e: The doctor [wrote|gave] me a prescription for [cough medicine|a cough medicine|cough medication|a cough medication|medicine for my cough|medicine for a cough|a medicine for my cough|a cough remedy|medicine for the cough|some cough medicine]
+e: The doctor [wrote me|wrote me out|gave me] a prescription for [cough medicine|a cough medicine|cough medication|a cough medication|medicine for my cough|medicine for a cough|a medicine for my cough|a cough remedy|medicine for the cough|some cough medicine]
 e: The doctor wrote [out|] a prescription for [cough medicine|a cough medicine|cough medication|medicine for my cough] for me
 e: The doctor prescribed me [cough medicine|a cough medicine|cough medication|a cough medication|medicine for my cough|medicine for a cough|some cough medicine]
+e: The doctor prescribed [cough medicine|a cough medicine|cough medication|a cough medication|some cough medicine] for me
 D: 2
 W: 71 72 48 46
 
@@ -339,7 +354,7 @@ r: [Принимайте|Принимай|Пейте|Пей] [это лекар�
 r: [Принимайте|Принимай|Пейте|Пей] [это лекарство|этот препарат] после еды [утром и вечером|по утрам и вечерам|по утрам и по вечерам]
 r: [Утром и вечером|По утрам и вечерам|По утрам и по вечерам] после еды [принимайте|принимай|пейте|пей] [это лекарство|этот препарат]
 E: Take this medicine in the morning and in the evening after meals.
-e: Take this [medicine|medication|drug] [in the morning and in the evening|in the morning and evening|in the morning and the evening|morning and evening|mornings and evenings] after [meals|eating|a meal|food|you eat|your meals]
+e: Take this [medicine|medication|drug] [in the morning and in the evening|in the morning and evening|in the morning and the evening|morning and evening|mornings and evenings|in the mornings and evenings|in the mornings and in the evenings] after [meals|eating|a meal|food|you eat|your meals]
 e: Take this [medicine|medication|drug] after [meals|eating|a meal|food|you eat|your meals] [in the morning and in the evening|in the morning and evening|in the morning and the evening|morning and evening]
 D: 2
 W: 49 48
@@ -348,14 +363,15 @@ R: Сколько раз в день вы принимаете этот преп
 r: Сколько раз в день [вы принимаете|ты принимаешь|вы пьёте|ты пьёшь] [этот препарат|это лекарство]
 r: Сколько раз [вы принимаете|ты принимаешь|вы пьёте|ты пьёшь] [этот препарат|это лекарство] в день
 E: How many times a day do you take this medication?
-e: How many times [a|per|each|every] day do you take this [medication|medicine|drug]
-e: How many times do you take this [medication|medicine|drug] [a|per|each|every] day
+e: How many times [a|per|each|every] day [do you take|are you taking] this [medication|medicine|drug]
+e: How many times [do you take|are you taking] this [medication|medicine|drug] [a|per|each|every] day
 D: 2
 W: 5 6
 
 R: В аптеке мне дали хорошее средство от боли в горле.
 r: {в аптеке ; мне дали хорошее [средство|лекарство] от боли в горле}
 r: Мне в аптеке дали хорошее [средство|лекарство] от боли в горле
+r: В аптеке дали мне хорошее [средство|лекарство] от боли в горле
 E: At the pharmacy they gave me a good remedy for a sore throat.
 e: {[at|in] the [pharmacy|drugstore|drug store] ; they gave me [a good remedy|a good medicine|good medicine|something good] for [a sore throat|my sore throat|sore throats|throat pain|the pain in my throat]}
 e: {[at|in] the [pharmacy|drugstore|drug store] ; I was given [a good remedy|a good medicine|good medicine|something good] for [a sore throat|my sore throat|sore throats|throat pain|the pain in my throat]}
@@ -427,6 +443,7 @@ r: [Мой|] начальник попросил меня показать [ем
 r: [Мой|] начальник попросил, чтобы я [показал|показала] [ему|] [больничный лист|больничный|мой больничный лист|мой больничный|свой больничный лист|свой больничный|справку|мою справку|свою справку]
 E: My boss asked me to show him my doctor's note.
 e: [My|The] [boss|supervisor|manager|chief] asked me to show [him|] [the|my|a] [doctor's note|sick note|sick leave certificate|sick leave note|medical certificate]
+e: [My|The] [boss|supervisor|manager|chief] asked me to show [the|my|a] [doctor's note|sick note|sick leave certificate|sick leave note|medical certificate] to him
 e: [My|The] [boss|supervisor|manager|chief] asked to see [the|my|a] [doctor's note|sick note|sick leave certificate|sick leave note|medical certificate]
 e: [My|The] [boss|supervisor|manager|chief] asked me for [the|my|a] [doctor's note|sick note|sick leave certificate|sick leave note|medical certificate]
 D: 2
@@ -438,6 +455,7 @@ r: [Бабушка|Наша бабушка|Моя бабушка] [была бо
 E: Grandma was sick, and we called a doctor to the house.
 e: [Grandma|Grandmother|Our grandma|Our grandmother|My grandma|My grandmother|Granny] was [sick|ill] [and|so|and so] we [called|called for] [a|the] doctor to [the house|our house|her house|the home|our home|her home]
 e: [Grandma|Grandmother|Our grandma|Our grandmother|My grandma|My grandmother|Granny] was [sick|ill] [and|so|and so] we [called|called for] [a|the] doctor to [come to the house|come to our house|come to her house|make a house call]
+e: [Grandma|Grandmother|Our grandma|Our grandmother|My grandma|My grandmother|Granny] was [sick|ill] [and|so|and so] we called [a|the] doctor for a house call
 e: [Grandma|Grandmother|Our grandma|Our grandmother|My grandma|My grandmother|Granny] was [sick|ill] [and|so|and so] we [requested|asked for|called for|arranged] a [doctor's house call|doctor house call|house call|house call from the doctor|house call from a doctor]
 e: [Grandma|Grandmother|Our grandma|Our grandmother|My grandma|My grandmother|Granny] was [sick|ill] [and|so|and so] we had [a|the] doctor come to [the house|our house|her house|the home|our home|her home]
 e: [Grandma|Grandmother|Our grandma|Our grandmother|My grandma|My grandmother|Granny] was [sick|ill] [and|so|and so] we asked [a|the] doctor to [come to the house|come to our house|come to her house|make a house call]
@@ -461,8 +479,8 @@ W: 56
 R: Сладкие напитки вредны для зубов.
 r: Сладкие напитки вредны [для ваших зубов|для твоих зубов|зубам]
 E: Sweet drinks are bad for your teeth.
-e: [Sweet|Sugary] drinks are [bad|harmful|unhealthy] for [your|the|] teeth
-e: [Sweet|Sugary] drinks are harmful to [your|the|] teeth
+e: [Sweet|Sugary] [drinks|beverages] are [bad|harmful|unhealthy] for [your|the|] teeth
+e: [Sweet|Sugary] [drinks|beverages] are harmful to [your|the|] teeth
 D: 1
 W: 18 42
 
@@ -478,7 +496,7 @@ R: Мой отец без труда бросил курить.
 r: [Мой|] [отец|папа] [без труда|легко] бросил курить
 r: [Мой|] [отец|папа] бросил курить [без труда|легко]
 E: My father quit smoking without difficulty.
-e: My [father|dad] [quit|stopped|gave up] smoking [without difficulty|without any difficulty|with no difficulty|without trouble|without any trouble|with no trouble|easily|with ease|without effort|effortlessly|without any effort|without a problem|without any problems]
+e: My [father|dad] [quit|stopped|gave up|has quit|has stopped|has given up] smoking [without difficulty|without any difficulty|with no difficulty|without trouble|without any trouble|with no trouble|easily|with ease|without effort|effortlessly|without any effort|without a problem|without any problems]
 e: My [father|dad] easily [quit|stopped|gave up] smoking
 e: My [father|dad] had no [trouble|difficulty|problem] [quitting|giving up|stopping] smoking
 D: 2
@@ -488,21 +506,23 @@ R: Врач рассказал нам о профилактике заболев
 r: [Врач|Доктор] [рассказал|рассказала|рассказывал|рассказывала] нам о профилактике [заболеваний|болезней]
 r: [Врач|Доктор] нам [рассказал|рассказала|рассказывал|рассказывала] о профилактике [заболеваний|болезней]
 E: The doctor told us about disease prevention.
-e: The doctor [told us about|talked to us about|spoke to us about|talked with us about] [disease prevention|preventing disease|preventing diseases|the prevention of disease|the prevention of diseases|prevention of disease|prevention of diseases|preventing illness|preventing illnesses|illness prevention|how to prevent disease|how to prevent diseases|how to prevent illness|preventive care|preventative care]
+e: The doctor [told us about|talked to us about|spoke to us about|talked with us about] [disease prevention|preventing disease|preventing diseases|the prevention of disease|the prevention of diseases|prevention of disease|prevention of diseases|preventing illness|preventing illnesses|illness prevention|the prevention of illness|the prevention of illnesses|prevention of illness|prevention of illnesses|how to prevent disease|how to prevent diseases|how to prevent illness|preventive care|preventative care]
 D: 2
 W: 68 31
 
 R: Здоровый образ жизни — это спорт, полезная еда и отдых.
 r: Здоровый образ жизни (это) спорт, [полезная|здоровая] еда и отдых
 E: A healthy lifestyle is sports, healthy food and rest.
-e: [A healthy lifestyle|A healthy way of life|Healthy living|A healthy life style] [is|means] [sports|sport|exercise] [healthy|wholesome|nutritious] food and rest
+e: [A healthy lifestyle|A healthy way of life|Healthy living|A healthy life style] [is|means] [sports|sport|exercise] [healthy|wholesome|nutritious] food and [rest|relaxation]
+e: [A healthy lifestyle|A healthy way of life|Healthy living|A healthy life style] [is|means] [sports|sport|exercise] healthy eating and [rest|relaxation]
 D: 2
 W: 36 37 64
 
 R: У меня есть одна вредная привычка: я поздно ложусь спать.
 r: У меня (есть) одна [вредная|плохая] привычка: [я поздно ложусь спать|я ложусь спать поздно|я поздно ложусь|поздно ложусь спать|ложусь спать поздно]
 E: I have one bad habit: I go to bed late.
-e: I have [one bad|one unhealthy|one harmful|a bad|an unhealthy|a harmful] habit I go to [bed|sleep] late
+e: I [have|have got] [one bad|one unhealthy|one harmful|a bad|an unhealthy|a harmful] habit I go to [bed|sleep] late
+e: I [have|have got] [one bad|one unhealthy|one harmful|a bad|an unhealthy|a harmful] habit going to [bed|sleep] late
 D: 3
 W: 18 19 55 53
 
@@ -511,6 +531,7 @@ W: 18 19 55 53
 R: Врачам хорошо платят за их тяжёлый труд.
 r: [Врачам|Докторам] хорошо платят за [их тяжёлый труд|тяжёлый труд|их тяжёлую работу|тяжёлую работу]
 r: [Врачам|Докторам] платят хорошо за [их тяжёлый труд|тяжёлый труд|их тяжёлую работу|тяжёлую работу]
+r: [Врачам|Докторам] за [их тяжёлый труд|тяжёлый труд|их тяжёлую работу|тяжёлую работу] хорошо платят
 E: Doctors are paid well for their hard work.
 e: Doctors [are paid well|are well paid|get paid well] for their [hard|difficult] [work|labor]
 e: They pay doctors well for their [hard|difficult] [work|labor]
@@ -543,9 +564,9 @@ r: Он год назад бросил курить и с тех пор [он|] 
 r: [Год назад он|Он год назад] бросил курить и он с тех пор [не болеет|не болел]
 r: Он бросил курить год назад и он с тех пор [не болеет|не болел]
 E: A year ago he quit smoking and hasn't been sick since then.
-e: [A year ago|One year ago] he [quit|stopped|gave up] smoking and [he|] [has not been sick|has not gotten sick|has not been ill|has not got sick] [since then|since]
+e: [A year ago|One year ago] he [quit|stopped|gave up] smoking and [he|] [has not been sick|has not gotten sick|has not been ill|has not got sick] [since then|since|ever since]
 e: [A year ago|One year ago] he [quit|stopped|gave up] smoking and since then [he|] has not [been sick|gotten sick|been ill|got sick]
-e: He [quit|stopped|gave up] smoking [a year ago|one year ago] and [he|] [has not been sick|has not gotten sick|has not been ill|has not got sick] [since then|since]
+e: He [quit|stopped|gave up] smoking [a year ago|one year ago] and [he|] [has not been sick|has not gotten sick|has not been ill|has not got sick] [since then|since|ever since]
 e: He [quit|stopped|gave up] smoking [a year ago|one year ago] and since then [he|] has not [been sick|gotten sick|been ill|got sick]
 D: 3
 W: 73 15 10
@@ -554,8 +575,9 @@ R: С тех пор как я начал бегать, у меня не боли
 r: С тех пор как я [начал|начала|стал|стала] бегать, [у меня не болит спина|спина у меня не болит|у меня больше не болит спина|у меня спина не болит|спина у меня больше не болит]
 r: [У меня не болит спина|У меня больше не болит спина|Спина у меня не болит|Спина у меня больше не болит|У меня спина не болит|У меня спина больше не болит] с тех пор, как я [начал|начала|стал|стала] бегать
 E: Since I started running, my back hasn't hurt.
-e: [Since|Ever since|Since the time] I [started|began] [running|to run|jogging] my back [has not hurt|does not hurt|has not been hurting|has stopped hurting|no longer hurts|has not ached]
-e: My back [has not hurt|does not hurt|has not been hurting|no longer hurts|has stopped hurting] [since|ever since] I [started|began] [running|to run|jogging]
+e: [Since|Ever since|Since the time] I [started|began] [running|to run|jogging] my back [has not hurt|does not hurt anymore|does not hurt any more|has not been hurting|has stopped hurting|no longer hurts|has not ached]
+e: My back [has not hurt|has not been hurting|has stopped hurting] [since|ever since] I [started|began] [running|to run|jogging]
+e: My back [no longer hurts|does not hurt anymore|does not hurt any more] since I [started|began] [running|to run|jogging]
 D: 3
 W: 74 7 76
 
@@ -566,6 +588,7 @@ r: Он [был болен|болел], но [он|] всё равно приш�
 E: He was sick; nevertheless, he came to class.
 e: He was [sick|ill] [nevertheless|however|but nevertheless|and nevertheless|but still|still|yet|and yet|nonetheless|but nonetheless|even so|but even so] he came to [class|classes|the class|the lesson|his classes|his class]
 e: He was [sick|ill] [but|and|yet|] he [nevertheless|nonetheless|still] came to [class|classes|the class|the lesson|his classes|his class]
+e: He was [sick|ill] [but|and|yet] [nevertheless|nonetheless|still] came to [class|classes|the class|the lesson|his classes|his class]
 e: He was [sick|ill] [but|and|yet] he came to [class|classes|the class|the lesson|his classes|his class] [nevertheless|nonetheless|anyway|all the same]
 D: 3
 W: 79 13

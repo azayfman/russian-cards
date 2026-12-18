@@ -5,30 +5,36 @@
 
 R: Он моряк, а его брат — лётчик.
 r: Он моряк а брат у него лётчик
+r: Он матрос а [его брат|брат у него] лётчик
 E: He is a sailor, and his brother is a pilot.
-e: He is a sailor [and|but|while] his brother is [a pilot|an aviator]
+e: He is a [sailor|seaman] [and|but|while|whereas] his brother is [a pilot|an aviator]
 D: 1
 W: 25
 
 R: Какие войска стоят в этом городе?
 r: Какие войска [стоят|находятся] в этом городе
 E: What troops are stationed in this city?
-e: [What|Which] troops are [stationed|based|located] in this [city|town]
+e: [What|Which] [troops|forces] are [stationed|based|located] in [this|that] [city|town]
 D: 1
 W: 6 53
 
 R: В каком роде войск служил ваш отец?
 r: В каком роде войск служил [ваш|твой] [отец|папа]
 r: В каком роде войск [ваш|твой] [отец|папа] служил
+r: В каких войсках служил [ваш|твой] [отец|папа]
+r: В каких войсках [ваш|твой] [отец|папа] служил
 E: What branch of the service did your father serve in?
 e: [What|Which] branch [of service|of the service|of the military|of the armed forces|] did your [father|dad] serve in
 e: In [what|which] branch [of service|of the service|of the military|of the armed forces|] did your [father|dad] serve
+e: [What|Which] [service|military] branch did your [father|dad] serve in
+e: In [what|which] [service|military] branch did your [father|dad] serve
 D: 2
 W: 7 47
 
 R: Старшина роты раньше служил на флоте.
-r: Раньше старшина роты служил на флоте
-r: Старшина роты служил раньше на флоте
+r: Раньше старшина роты служил [на|во] флоте
+r: Старшина роты [раньше служил|служил раньше] [на|во] флоте
+r: Старшина роты служил [на|во] флоте раньше
 E: The company first sergeant used to serve in the navy.
 e: [The company first sergeant|The company master sergeant|The company's first sergeant|The company's master sergeant|The first sergeant of the company|The master sergeant of the company] [used to serve|previously served|once served] in the navy
 e: [The company first sergeant|The company master sergeant|The company's first sergeant|The company's master sergeant|The first sergeant of the company|The master sergeant of the company] served in the navy [before|earlier|previously|in the past]
@@ -38,22 +44,24 @@ W: 51 41 47
 R: Служба в морской пехоте трудная, но интересная.
 r: Служить в морской пехоте трудно но интересно
 E: Service in the Marine Corps is hard but interesting.
-e: [Service|Serving] in the [Marine Corps|Marines] is [hard|difficult|tough] but interesting
+e: [Service|Serving] in the [Marine Corps|Marines] is [hard|difficult|tough] [but|but it is] interesting
+e: Marine Corps service is [hard|difficult|tough] [but|but it is] interesting
 D: 2
 W: 46
 
 R: Мой дядя — прапорщик, он служит в штабе полка.
 r: Мой дядя прапорщик [он|и|] служит в штабе полка
 E: My uncle is a warrant officer; he serves at regimental headquarters.
-e: My uncle is a warrant officer [and|] he [serves|is serving] [at|in] [regimental headquarters|the regimental headquarters|regiment headquarters|the regiment headquarters|the regiment's headquarters|the headquarters of the regiment|regimental HQ|the regimental HQ|the regiment's HQ]
-e: My uncle is a warrant officer [who|and] [serves|is serving] [at|in] [regimental headquarters|the regimental headquarters|regiment headquarters|the regiment headquarters|the regiment's headquarters|the headquarters of the regiment|regimental HQ|the regimental HQ|the regiment's HQ]
+e: My uncle is a warrant officer [and|] he [serves|is serving] [at|in] [regimental headquarters|the regimental headquarters|regiment headquarters|the regiment headquarters|the regiment's headquarters|the headquarters of the regiment|regimental HQ|the regimental HQ|regiment HQ|the regiment HQ|the regiment's HQ]
+e: My uncle is a warrant officer [who|and] [serves|is serving] [at|in] [regimental headquarters|the regimental headquarters|regiment headquarters|the regiment headquarters|the regiment's headquarters|the headquarters of the regiment|regimental HQ|the regimental HQ|regiment HQ|the regiment HQ|the regiment's HQ]
 D: 2
 W: 37 34 47
 
 R: Мой дедушка служил в восьмидесятом полку, а отец — в девяностом.
 r: [Мой|] дедушка служил в [восьмидесятом|80 м] полку а [мой|] [отец|папа] [служил|] в [девяностом|90 м] (полку)
 E: My grandfather served in the Eightieth Regiment, and my father in the Ninetieth.
-e: My [grandfather|grandpa] served in the [80th|eightieth] regiment [and|while|but] my [father|dad] [served|] in the [90th|ninetieth] (regiment|one)
+e: My [grandfather|grandpa] served in the [80th|eightieth] regiment and my [father|dad] [served|] in the [90th|ninetieth] (regiment|one)
+e: My [grandfather|grandpa] served in the [80th|eightieth] regiment [while|but] my [father|dad] served in the [90th|ninetieth] (regiment|one)
 D: 3
 W: 9 12 47 34
 
@@ -62,7 +70,7 @@ W: 9 12 47 34
 R: Это бомбардировщик или истребитель?
 r: Это бомбардировщик или это истребитель
 E: Is that a bomber or a fighter jet?
-e: Is [that|this|it] a bomber or a fighter (jet)
+e: Is [that|this|it] a bomber or (a) fighter (jet|plane)
 D: 1
 W: 1 21
 
@@ -72,6 +80,7 @@ E: What is this mortar called?
 e: What is [this|that] mortar called
 e: What is the name of [this|that] mortar
 e: What do you call [this|that] mortar
+e: What is [this|that] mortar's name
 D: 1
 W: 22 24
 
@@ -93,9 +102,9 @@ D: 1
 W: 54 5 20
 
 R: На полигоне стоят старые орудия.
-r: На полигоне [стоят|есть] старые орудия
+r: На полигоне [стоят|есть|находятся] старые орудия
 E: There are old cannons at the firing range.
-e: There are [some|] old [cannons|guns|heavy guns|heavy weapons] [at|on] the [firing range|range|shooting range|training ground]
+e: There are [some|] old [cannons|guns|heavy guns|heavy weapons] (standing) [at|on] the [firing range|range|shooting range|training ground]
 e: [At|On] the [firing range|range|shooting range|training ground] there are [some|] old [cannons|guns|heavy guns|heavy weapons]
 D: 2
 W: 33 53 28
@@ -104,16 +113,18 @@ R: Какое оружие есть в вашей роте?
 r: Какое оружие [есть|] в [вашей|твоей] роте
 r: Какое оружие [есть|] у [вас|тебя] в роте
 r: Какое у [вас|тебя] в роте [есть|] оружие
+r: Какое оружие [есть|] у [вашей|твоей] роты
 E: What weapons does your company have?
 e: [What|What kind of|What kinds of|Which] weapons does your company have
-e: [What|What kind of|What kinds of|Which] weapons are there in your company
+e: [What|What kind of|What kinds of|Which] weapons has your company got
+e: [What|What kind of|What kinds of|Which] weapons [are there in|are in] your company
 e: [What|What kind of|What kinds of|Which] weapons do you have in your company
 e: What [kind of|] arms does your company have
 D: 2
 W: 29 41
 
 R: Командир отделения учит нас стрелять из пулемёта.
-r: [Наш|] командир отделения учит нас стрелять из пулемёта
+r: [Наш|] командир отделения [учит нас|нас учит] стрелять из пулемёта
 E: The squad leader is teaching us to fire a machine gun.
 e: [The|Our] squad [leader|commander] [is teaching|teaches] us [to fire|to shoot|how to fire|how to shoot] [a|the] machine gun
 D: 2
@@ -121,9 +132,11 @@ W: 30 64 54 38
 
 R: В последнее время мы часто стреляем на полигоне.
 r: {в последнее время ; мы часто стреляем на полигоне}
+r: Мы в последнее время часто стреляем на полигоне
 E: Lately we have often been shooting at the range.
-e: {[lately|recently] ; we have often been [shooting|firing] [at|on] the [firing range|range|shooting range|training ground]}
-e: {[lately|recently] ; we have been [shooting|firing] [at|on] the [firing range|range|shooting range|training ground] [often|a lot]}
+e: {[lately|recently] ; we have [often|frequently] been [shooting|firing] [at|on] the [firing range|range|shooting range|training ground]}
+e: {[lately|recently] ; we have been [shooting|firing] [at|on] the [firing range|range|shooting range|training ground] [often|a lot|frequently]}
+e: {[lately|recently] ; we have [often|frequently] [shot|fired] [at|on] the [firing range|range|shooting range|training ground]}
 e: {lately ; we often [shoot|fire] [at|on] the [firing range|range|shooting range|training ground]}
 D: 2
 W: 2 54 33
@@ -136,6 +149,9 @@ E: Formation will be after breakfast.
 e: [Formation|The formation] will be after breakfast
 e: After breakfast there will be [a|] formation
 e: There will be [a|] formation after breakfast
+e: [Formation|The formation] is going to be after breakfast
+e: After breakfast there is going to be [a|] formation
+e: There is going to be [a|] formation after breakfast
 e: {after breakfast ; we will have [a|] formation}
 D: 1
 W: 36 35
@@ -152,6 +168,7 @@ W: 62
 
 R: Мы убрали казарму до ужина.
 r: {до ужина ; мы убрали [казарму|в казарме]}
+r: Мы до ужина убрали [казарму|в казарме]
 E: We cleaned the barracks before supper.
 e: {before [supper|dinner] ; we [cleaned|cleaned up|tidied|tidied up] the barracks}
 D: 1
@@ -159,13 +176,14 @@ W: 61 13
 
 R: После подъёма солдаты умываются и чистят зубы.
 r: {после подъёма ; солдаты умываются и чистят зубы}
+r: Солдаты после подъёма умываются и чистят зубы
 E: After reveille the soldiers wash their faces and brush their teeth.
 e: {after reveille ; [the|] soldiers [wash their faces|wash up|wash] and brush their teeth}
 D: 2
 W: 35 63
 
 R: Строевые занятия уже закончились, и взвод сейчас в столовой.
-r: Строевые занятия уже закончились и [взвод сейчас|сейчас взвод|взвод теперь|теперь взвод] в столовой
+r: Строевые занятия уже закончились и [взвод сейчас|сейчас взвод|взвод теперь|теперь взвод] (находится) в столовой
 E: Drill is already over, and the platoon is in the mess hall now.
 e: [Drill|Drill instruction|The drill] [is already over|is over already|has already ended|has ended already|already ended|has already finished|already finished|is already finished] [and|so] the platoon is now in the [mess hall|dining hall|chow hall|cafeteria]
 e: [Drill|Drill instruction|The drill] [is already over|is over already|has already ended|has ended already|already ended|has already finished|already finished|is already finished] [and|so] the platoon is in the [mess hall|dining hall|chow hall|cafeteria] now
@@ -176,13 +194,15 @@ W: 19 15 4
 R: Зимой у нас тёмная форма, а летом — светлая.
 r: [Зимой у нас|У нас зимой] тёмная форма а летом [светлая|светлая форма|у нас светлая]
 r: Зимой наша форма тёмная а летом светлая
+r: [Зимой у нас|У нас зимой] форма тёмная а летом [светлая|у нас светлая]
+r: Наша форма зимой тёмная а летом светлая
 E: In winter our uniform is dark, and in summer it is light.
 e: In [the|] winter our uniform is dark [and|but|while] in [the|] summer it is light
 e: In [the|] winter our uniforms are dark [and|but|while] in [the|] summer they are light
 e: In [the|] winter we [have|wear] a dark uniform [and|but|while] in [the|] summer [we have|we wear|] a light one
 e: In [the|] winter we [have|wear] dark uniforms [and|but|while] in [the|] summer [we have|we wear|] light ones
-e: Our uniform is dark in [the|] winter and light in [the|] summer
-e: Our uniforms are dark in [the|] winter and light in [the|] summer
+e: Our uniform is dark in [the|] winter [and|but] light in [the|] summer
+e: Our uniforms are dark in [the|] winter [and|but] light in [the|] summer
 D: 2
 W: 55 42
 
@@ -190,9 +210,9 @@ R: Зимой, когда мы встаём, ещё темно, а летом у
 r: Зимой [когда мы встаём ещё темно|ещё темно когда мы встаём] а летом уже светло
 r: Когда мы встаём зимой ещё темно а летом уже светло
 E: In winter it is still dark when we get up, but in summer it is already light.
-e: In [the|] winter it is still dark when we get up [and|but|while] in [the|] summer it is already light
-e: In [the|] winter when we get up it is still dark [and|but|while] in [the|] summer it is already light
-e: When we get up in [the|] winter it is still dark [and|but|while] in [the|] summer it is already light
+e: In [the|] winter it is still dark when we get up [and|but|while] in [the|] summer it is [already light|light already]
+e: In [the|] winter when we get up it is still dark [and|but|while] in [the|] summer it is [already light|light already]
+e: When we get up in [the|] winter it is still dark [and|but|while] in [the|] summer it is [already light|light already]
 D: 3
 W: 56 43
 
@@ -209,7 +229,7 @@ W: 32
 R: Не открывай окно, сегодня очень холодно.
 r: [Не открывай|Не открывайте] окно (потому что) [сегодня очень холодно|очень холодно сегодня]
 E: Don't open the window; it's very cold today.
-e: Do not open the window (because) [it is very cold today|today it is very cold]
+e: Do not open the window (because) [it is [very|really] cold today|today it is [very|really] cold]
 D: 2
 W: 31
 
@@ -222,15 +242,15 @@ W: 16 26
 R: Магазин в нашей части закрывается в восемь.
 r: [Магазин в нашей части|В нашей части магазин] закрывается в [восемь|8] (часов)
 E: The store at our unit closes at eight.
-e: The [store|shop] [at|in] our unit closes at 8 (o'clock)
-e: [At|In] our unit the [store|shop] closes at 8 (o'clock)
+e: The [store|shop] [at|in] our unit closes at [8 (o'clock)|8 00]
+e: [At|In] our unit the [store|shop] closes at [8 (o'clock)|8 00]
 D: 2
 W: 17 67
 
 R: Кто научил тебя так хорошо стрелять?
 r: Кто [научил тебя|научил вас|тебя научил|вас научил] [так хорошо стрелять|стрелять так хорошо]
 E: Who taught you to shoot so well?
-e: Who taught you [to shoot|how to shoot] so well
+e: Who taught you [to shoot|how to shoot] [so|that] well
 D: 2
 W: 64 54
 
@@ -244,44 +264,45 @@ W: 65 3
 R: Когда я учился в институте, я жил в общежитии.
 r: Когда я учился в институте (я) жил в общежитии
 r: Когда я училась в институте (я) жила в общежитии
-r: Я жил в общежитии когда учился в институте
-r: Я жила в общежитии когда училась в институте
+r: Я жил в общежитии когда (я) учился в институте
+r: Я жила в общежитии когда (я) училась в институте
 E: When I was studying at the institute, I lived in a dorm.
-e: When I [studied|was studying|was a student] at [the|an] institute I [lived|was living] in [a|the] [dorm|dormitory]
-e: I [lived|was living] in [a|the] [dorm|dormitory] when I [studied|was studying|was a student] at [the|an] institute
+e: When I [studied|was studying|was a student] at [the|an] institute I [lived|was living|used to live] in [a|the] [dorm|dormitory]
+e: I [lived|was living|used to live] in [a|the] [dorm|dormitory] when I [studied|was studying|was a student] at [the|an] institute
 D: 3
 W: 66
 
 # v.count | Thirty to a thousand | Times, pages, addresses and unit numbers
 
 R: Откройте учебник на странице пятьдесят.
-r: [Откройте|Открой] учебник на странице [пятьдесят|50]
-r: [Откройте|Открой] учебник на [пятидесятой|50 й] странице
+r: [Откройте (ваш|свой)|Открой (свой)] учебник на странице [пятьдесят|50]
+r: [Откройте (ваш|свой)|Открой (свой)] учебник на [пятидесятой|50 й] странице
 E: Open your textbook to page fifty.
-e: Open [your|the] [textbook|textbooks] [to|at|on] page 50
+e: Open [your|the] [textbook|textbooks|book|books] [to|at|on] page 50
 D: 1
 W: 40 31
 
 R: Занятие будет в классе номер сто.
-r: Занятие будет в классе (номер) [сто|100]
-r: В классе (номер) [сто|100] будет занятие
+r: [Занятие|Урок] будет в классе (номер) [сто|100]
+r: В классе (номер) [сто|100] будет [занятие|урок]
 E: The class will be in classroom one hundred.
-e: [The|Our] class will be [held|] in [classroom|room] [number|] 100
-e: There will be a class in [classroom|room] [number|] 100
+e: [The|Our|] class will be [held|] in [classroom|room] [number|] 100
+e: [The|Our] lesson will be [held|] in [classroom|room] [number|] 100
+e: There will be a [class|lesson] in [classroom|room] [number|] 100
 D: 1
 W: 52 18
 
 R: Штаб полка находится в здании номер восемьдесят.
 r: Штаб полка [находится|] в здании (номер) [восемьдесят|80]
 E: The regimental headquarters is in building eighty.
-e: [The regimental headquarters|Regimental headquarters|The regiment headquarters|The regiment's headquarters|The headquarters of the regiment|The regimental HQ|The regiment's HQ] [is|are] [located|] in building [number|] 80
+e: [The regimental headquarters|Regimental headquarters|The regiment headquarters|The regiment's headquarters|The headquarters of the regiment|The regimental HQ|Regimental HQ|The regiment HQ|The regiment's HQ] [is|are] [located|] in building [number|] 80
 D: 2
 W: 8 34
 
 R: Мой брат служит в части номер тысяча шестьдесят.
 r: [Мой|] брат служит в части (номер) [тысяча шестьдесят|1060]
 E: My brother serves in unit one thousand sixty.
-e: My brother [serves|is serving] in unit [number|] 1060
+e: My brother [serves|is serving] in unit [number|No|] [1060|10 60]
 D: 2
 W: 59 69 67 47
 
@@ -289,14 +310,14 @@ R: Моя бабушка живёт на улице Пушкина, дом де�
 r: [Моя|] бабушка живёт на улице Пушкина дом [девяносто|90] квартира [семьдесят|70]
 r: [Моя|] бабушка живёт на улице Пушкина в доме (номер) [девяносто|90] в квартире (номер) [семьдесят|70]
 E: My grandmother lives at 90 Pushkin Street, apartment 70.
-e: My [grandmother|grandma] lives at 90 Pushkin Street [apartment|apt|in apartment] 70
-e: My [grandmother|grandma] lives [on|at] Pushkin Street [number|] 90 [apartment|apt|in apartment] 70
-e: My [grandmother|grandma] lives in apartment 70 at 90 Pushkin Street
+e: My [grandmother|grandma] lives at 90 Pushkin [Street|St] [apartment|apt|in apartment] 70
+e: My [grandmother|grandma] lives [on|at] Pushkin [Street|St] [number|] 90 [apartment|apt|in apartment] 70
+e: My [grandmother|grandma] lives in apartment 70 at 90 Pushkin [Street|St]
 D: 2
 W: 11 45
 
 R: Мы встаём в пять сорок, а занятия начинаются в восемь тридцать.
-r: Мы встаём в [пять сорок|5 40] а занятия начинаются в [восемь тридцать|8 30]
+r: Мы встаём в [пять сорок|5 40] а [занятия|уроки] начинаются в [восемь тридцать|8 30]
 E: We get up at five forty, and classes begin at eight thirty.
 e: We get up at 5 40 [and|but|while] [classes begin|classes start|our classes begin|our classes start|class begins|class starts] at [8 30|half past 8]
 D: 2
@@ -309,18 +330,20 @@ r: Сегодня [тридцатое|30|30 е] сентября
 E: Today is September thirtieth.
 e: Today is [September 30|September 30th|September thirtieth|September the 30th|September the thirtieth|the 30th of September|the thirtieth of September]
 e: It is [September 30|September 30th|September thirtieth|the 30th of September|the thirtieth of September] today
+e: Today's [September 30|September 30th|September thirtieth|the 30th of September|the thirtieth of September]
 D: 1
 W: 57
 
 R: Он читает эту книгу в сотый раз.
 r: Он [читает эту книгу в [сотый|100 й] раз|в [сотый|100 й] раз читает эту книгу]
+r: Эту книгу он читает в [сотый|100 й] раз
 E: He is reading this book for the hundredth time.
 e: He is reading [this|that] book for the [hundredth|100th|one hundredth] time
 D: 1
 W: 50
 
 R: Наш завод сделал тысячный вертолёт.
-r: Наш завод сделал [тысячный|1000 й] вертолёт
+r: Наш завод сделал (свой) [тысячный|1000 й] вертолёт
 E: Our factory has made its thousandth helicopter.
 e: Our [factory|plant] [has made|made|has built|built|has produced|produced] [its|the] [thousandth|1000th|one thousandth] helicopter
 D: 2
@@ -330,13 +353,14 @@ R: Мы жили в Нью-Йорке на Пятидесятой улице.
 r: [Мы жили в Нью Йорке|В Нью Йорке мы жили] на [Пятидесятой|50 й] улице
 r: Мы жили на [Пятидесятой|50 й] улице в Нью Йорке
 E: We lived on Fiftieth Street in New York.
-e: {in New York ; we [lived|used to live] on [50th|Fiftieth] Street}
-e: We [lived|used to live] in New York on [50th|Fiftieth] Street
+e: {in New York ; we [lived|used to live] on [50th|Fiftieth] [Street|St]}
+e: We [lived|used to live] in New York on [50th|Fiftieth] [Street|St]
 D: 2
 W: 39
 
 R: Это уже шестидесятая страница, а я ещё ничего не понимаю!
-r: Это уже [шестидесятая|60 я] страница а я [ещё|до сих пор] ничего не понимаю
+r: Это уже [шестидесятая|60 я] страница [а|но] я [ещё|до сих пор] ничего не понимаю
+r: Это уже страница [шестьдесят|60] [а|но] я [ещё|до сих пор] ничего не понимаю
 E: This is already page sixty, and I still don't understand anything!
 e: [This|It] is already [page 60|the 60th page|the sixtieth page] [and|but] I [still do not understand anything|still understand nothing|still do not understand a thing|do not understand anything yet|do not understand a thing yet]
 e: [This|It] is [page 60|the 60th page|the sixtieth page] already [and|but] I [still do not understand anything|still understand nothing|still do not understand a thing|do not understand anything yet|do not understand a thing yet]
@@ -346,10 +370,15 @@ W: 68
 R: Мой брат учится в семидесятой школе, а сестра — в сороковой.
 r: [Мой|] брат учится в [семидесятой|70 й] школе а [моя|] сестра [учится|] в [сороковой|40 й] (школе)
 r: [Мой|] брат учится в школе номер [семьдесят|70] а [моя|] сестра [учится|] в школе номер [сорок|40]
+r: [Мой|] брат ходит в [семидесятую|70 ю] школу а [моя|] сестра [ходит|] в [сороковую|40 ю] (школу)
+r: [Мой|] брат ходит в школу номер [семьдесят|70] а [моя|] сестра [ходит|] в школу номер [сорок|40]
 E: My brother goes to School No. 70, and my sister to School No. 40.
-e: My brother goes to School [Number|No|] 70 [and|while] my sister [goes to|to] School [Number|No|] 40
-e: My brother [studies|is studying] at School [Number|No|] 70 [and|while] my sister [studies|is studying|] at School [Number|No|] 40
-e: My brother attends School [Number|No|] 70 [and|while] my sister [attends|] School [Number|No|] 40
+e: My brother goes to School [Number|No|] 70 and my sister [goes to|to] School [Number|No|] 40
+e: My brother goes to School [Number|No|] 70 while my sister goes to School [Number|No|] 40
+e: My brother [studies|is studying] at School [Number|No|] 70 and my sister [studies|is studying|] at School [Number|No|] 40
+e: My brother [studies|is studying] at School [Number|No|] 70 while my sister [studies|is studying] at School [Number|No|] 40
+e: My brother attends School [Number|No|] 70 and my sister [attends|] School [Number|No|] 40
+e: My brother attends School [Number|No|] 70 while my sister attends School [Number|No|] 40
 e: My brother [goes to|studies at|attends] the [70th|seventieth] school [and|while] my sister [goes to|studies at|attends] the [40th|fortieth] (school|one)
 D: 3
 W: 44 49 66
@@ -359,7 +388,7 @@ W: 44 49 66
 R: Я никогда не стрелял из автомата.
 r: Я никогда не [стрелял|стреляла] из автомата
 E: I have never fired an assault rifle.
-e: I [have never|never] [fired|shot] an assault rifle
+e: I [have never|never] [fired|shot] an [assault|automatic] rifle
 D: 1
 W: 54 0 20
 
@@ -367,28 +396,31 @@ R: Ваш командир из Москвы или из Казани?
 r: [Ваш|Твой] командир из Москвы или (из) Казани
 E: Is your commander from Moscow or from Kazan?
 e: Is your commander from Moscow or (from) Kazan
+e: Does your commander come from Moscow or (from) Kazan
 D: 1
 W: 20
 
 R: Скажите, пожалуйста, когда открывается столовая?
 r: [Скажите|Скажи] пожалуйста когда [открывается столовая|столовая открывается]
-r: [Извините|Простите] (скажите пожалуйста) когда [открывается столовая|столовая открывается]
-r: [Извини|Прости] (скажи пожалуйста) когда [открывается столовая|столовая открывается]
+r: [Извините|Простите] (скажите пожалуйста|пожалуйста) когда [открывается столовая|столовая открывается]
+r: [Извини|Прости] (скажи пожалуйста|пожалуйста) когда [открывается столовая|столовая открывается]
 E: Excuse me, when does the mess hall open?
-e: Excuse me when does the [mess hall|dining hall|chow hall|cafeteria] open
-e: [Please tell me|Tell me please|Could you tell me|Can you tell me|Could you please tell me|Can you please tell me|Excuse me could you tell me|Excuse me can you tell me] when the [mess hall|dining hall|chow hall|cafeteria] opens
+e: Excuse me [when|what time] does the [mess hall|dining hall|chow hall|cafeteria] open
+e: [Please tell me|Tell me please|Could you tell me|Can you tell me|Could you please tell me|Can you please tell me|Excuse me could you tell me|Excuse me can you tell me] [when|what time] the [mess hall|dining hall|chow hall|cafeteria] opens
 D: 2
 W: 32
 
 R: Наш полк стоял в этом лесу всё лето.
 r: {всё лето ; наш полк стоял в этом лесу}
+r: Наш полк [всё лето стоял в этом лесу|стоял всё лето в этом лесу]
 E: Our regiment was stationed in this forest all summer.
-e: {[all summer|the whole summer|all summer long] ; our regiment was stationed in [this forest|that forest|these woods|those woods]}
+e: {[all summer|the whole summer|all summer long|for the whole summer] ; our regiment was stationed in [this forest|that forest|these woods|those woods]}
 D: 2
 W: 34 53
 
 R: Вчера старшина рассказывал о службе на флоте.
-r: {вчера ; старшина [рассказывал|рассказал|говорил] (нам) о (своей) службе на флоте}
+r: {вчера ; старшина [рассказывал|рассказал|говорил] (нам) о (своей) службе [на|во] флоте}
+r: Старшина вчера [рассказывал|рассказал|говорил] (нам) о (своей) службе [на|во] флоте
 E: Yesterday the first sergeant talked about his service in the navy.
 e: {yesterday ; the [first sergeant|master sergeant|petty officer] [talked|was talking|spoke|was speaking|told us] about [his service|service|serving] in the navy}
 D: 2
@@ -400,15 +432,15 @@ r: Когда ты закончишь службу что (ты) будешь д
 r: Что (вы) будете делать когда (вы) закончите службу
 r: Что (ты) будешь делать когда (ты) закончишь службу
 E: When you finish your service, what will you do?
-e: {when you [finish|complete] [your|] service ; [what will you do|what are you going to do]}
+e: {when you [finish|complete|have finished|have completed] [your|] service ; [what will you do|what are you going to do]}
 D: 3
 W: 14 46
 
 R: Если вы не закроете дверь, в комнате будет холодно.
-r: Если [вы не закроете|ты не закроешь] дверь в комнате будет холодно
-r: В комнате будет холодно если [вы не закроете|ты не закроешь] дверь
+r: Если [вы не закроете|ты не закроешь|не закроете|не закроешь] дверь в комнате будет холодно
+r: В комнате будет холодно если [вы не закроете|ты не закроешь|не закроете|не закроешь] дверь
 E: If you don't close the door, the room will be cold.
-e: If you do not [close|shut] the door [the room will be cold|it will be cold in the room|the room will get cold|it will get cold in the room]
-e: [The room will be cold|It will be cold in the room|The room will get cold|It will get cold in the room] if you do not [close|shut] the door
+e: If you do not [close|shut] the door [the room will be cold|it will be cold in the room|the room will get cold|it will get cold in the room|the room is going to be cold|it is going to be cold in the room|the room is going to get cold]
+e: [The room will be cold|It will be cold in the room|The room will get cold|It will get cold in the room|The room is going to be cold|It is going to be cold in the room|The room is going to get cold] if you do not [close|shut] the door
 D: 3
 W: 16

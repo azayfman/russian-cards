@@ -16,7 +16,7 @@ const styles = {
 const subjects = {
   'ninth-wave':'storm sea ocean sunrise shipwreck', 'black-sea':'ocean clouds',
   'pine-forest':'morning landscape bears trees', dnieper:'moon night river landscape',
-  bogatyrs:'warriors folklore horses', 'golden-autumn':'trees landscape river fall',
+  bogatyrs:'warriors folklore horses', 'golden-autumn':'trees landscape village slobodka fall',
   'birch-grove':'trees forest landscape', 'grey-wolf':'folklore forest fairy tale',
   'flying-carpet':'folklore fairy tale', alyonushka:'pond folklore forest fairy tale',
   'swan-princess':'folklore fairy tale', 'composition-vii':'expressionism modernism',

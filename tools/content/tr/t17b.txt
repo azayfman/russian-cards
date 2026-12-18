@@ -8,11 +8,12 @@ r: Какие овощи [ты купил|ты купила|вы купили|т
 E: What vegetables did you buy?
 e: [What|Which] vegetables did you [buy|get]
 e: [What|Which] vegetables have you bought
+e: What [kind|kinds] of vegetables [did you buy|did you get|have you bought]
 D: 1
 W: 29 37
 
 R: В моём списке картошка, морковка и лук.
-r: [В моём списке|У меня в списке] (есть) [картошка|картофель] [морковка|морковь] и лук
+r: [В моём списке|У меня в списке|В списке у меня] (есть) [картошка|картофель] [морковка|морковь] и лук
 E: My list has potatoes, carrots and onions.
 e: My list has potatoes carrots and onions (on it)
 e: On my list [are|there are|I have] potatoes carrots and onions
@@ -27,61 +28,72 @@ r: [Морковь|Морковку] и лук я куплю на рынке
 r: Я куплю [морковь|морковку] и лук на рынке
 r: Я куплю на рынке [морковь|морковку] и лук
 r: На рынке я куплю [морковь|морковку] и лук
+r: Я на рынке куплю [морковь|морковку] и лук
 E: I'll buy the carrots and onions at the market.
-e: {I [will|am going to] [buy|get] [the|] carrots and [the|] onions ; [at|in] the market}
+e: {I [will|am going to] [buy|get] [the carrots and the onions|the carrots and onions|carrots and onions] ; [at|in] the market}
+e: [The carrots and onions|Carrots and onions] I [will|am going to] [buy|get] [at|in] the market
 D: 2
 W: 24 21 37
 
 R: В этом продуктовом магазине картофель всегда свежий.
 r: {В этом продуктовом (магазине) ; [картофель всегда свежий|картошка всегда свежая]}
+r: Картофель в этом продуктовом (магазине) всегда свежий
+r: Картошка в этом продуктовом (магазине) всегда свежая
+r: В этом продуктовом (магазине) всегда [свежий картофель|свежая картошка]
 E: In this grocery store the potatoes are always fresh.
 e: {[In|At] this grocery [store|shop] ; [the|] potatoes are always fresh}
 e: [The|] potatoes [in|at] this grocery [store|shop] are always fresh
 e: This grocery [store|shop] always has fresh potatoes
+// the matcher reads "store's" as "stores"
+e: This grocery [stores|shops] potatoes are always fresh
+e: {[In|At] this grocery [store|shop] ; there are always fresh potatoes}
 D: 2
 W: 40 15 46
 
 R: Молоко, масло и сахар есть в любом продуктовом магазине.
-r: Молоко масло и сахар есть в любом продуктовом (магазине)
-r: В любом продуктовом (магазине) есть молоко масло и сахар
-r: В любом продуктовом (магазине) продают молоко масло и сахар
+r: Молоко масло и сахар [есть|продают] в [любом|каждом] продуктовом (магазине)
+r: В [любом|каждом] продуктовом (магазине) [есть|продают] молоко масло и сахар
 E: Any grocery store has milk, butter and sugar.
-e: [Any|Every] grocery [store|shop] has milk [butter|oil] and sugar
-e: Milk [butter|oil] and sugar are [in|at|sold in|sold at] [any|every] grocery [store|shop]
+e: [Any|Every] grocery [store|shop] [has|sells] milk [butter|oil] and sugar
+e: Milk [butter|oil] and sugar are [in|at|sold in|sold at|available in|available at] [any|every] grocery [store|shop]
+e: Milk [butter|oil] and sugar can be [found|bought] [in|at] [any|every] grocery [store|shop]
 e: You can [find|buy|get] milk [butter|oil] and sugar [in|at] [any|every] grocery [store|shop]
-e: There [is|are] milk [butter|oil] and sugar in [any|every] grocery [store|shop]
+e: There [is|are] milk [butter|oil] and sugar [in|at] [any|every] grocery [store|shop]
 D: 2
 W: 23 22 45 40
 
 # v.amount | A cup, a pack, a piece | Containers, pieces, halves and wholes with the genitive
 
 R: Он выпил две чашки чая.
-r: Он выпил [две|2] чашки чая
+r: Он выпил [две|2] чашки [чая|чаю]
 E: He drank two cups of tea.
 e: He [drank|had|has drunk|has had] two cups of tea
+// the matcher reads "he's" as "he is", so "he is had" is the only way to accept "he's had"
+e: He is had two cups of tea
 D: 1
 W: 59
 
 R: Я выпил только полстакана сока.
-r: Я [выпил|выпила] только [полстакана|половину стакана] сока
-r: Я только [полстакана|половину стакана] сока [выпил|выпила]
+r: Я [выпил|выпила] только [полстакана|половину стакана] [сока|соку]
+r: Я только [полстакана|половину стакана] [сока|соку] [выпил|выпила]
 E: I drank only half a glass of juice.
-e: I [drank|had] [only|just] half a glass of juice
-e: I only [drank|had] half a glass of juice
+e: I [drank|had] [only|just] half [a|of a] glass of juice
+e: I only [drank|had] half [a|of a] glass of juice
+e: I have [only drunk|only had|drunk only|had only] half [a|of a] glass of juice
 D: 1
 W: 39 54
 
 R: Нина купила три пачки масла.
 r: Нина купила [три|3] пачки масла
 E: Nina bought three packs of butter.
-e: Nina bought three [packs|packets|packages] of butter
+e: Nina [bought|got|purchased|has bought] three [packs|packets|packages] of butter
 D: 1
 W: 32 22 37
 
 R: Отец купил две бутылки пива и бутылку вина.
 r: [Отец|Папа|Мой отец|Мой папа] купил [две|2] бутылки пива и (одну) бутылку вина
 E: Dad bought two bottles of beer and a bottle of wine.
-e: [Dad|Father|My dad|My father] bought two bottles of beer and [a|one] bottle of wine
+e: [Dad|Father|My dad|My father] [bought|got|has bought] two bottles of beer and [a|one] bottle of wine
 D: 2
 W: 2 35 37
 
@@ -96,13 +108,14 @@ W: 58 20
 # v.taste | How it tastes | Fresh, tasty, hot, spicy, sweet and salty; too much and even
 
 R: Сегодня в столовой отличный обед.
-r: [Сегодня в столовой|В столовой сегодня] отличный обед
+r: {сегодня ; в столовой} [отличный обед|обед отличный]
 r: [Сегодня обед в столовой|Обед в столовой сегодня] отличный
 E: There's an excellent lunch in the dining hall today.
-e: {Today ; there is [an excellent|a great|a terrific|a superb|an outstanding] [lunch|dinner] [in|at] the [dining hall|mess hall|cafeteria|canteen|dining facility]}
-e: {Today ; the [dining hall|mess hall|cafeteria|canteen|dining facility] has [an excellent|a great|a terrific|a superb|an outstanding] [lunch|dinner]}
-e: {Today ; [the|] [lunch|dinner] [in|at] the [dining hall|mess hall|cafeteria|canteen|dining facility] is [excellent|great|terrific|superb|outstanding]}
-e: Today's [lunch|dinner] [in|at] the [dining hall|mess hall|cafeteria|canteen|dining facility] is [excellent|great|terrific|superb|outstanding]
+e: {Today ; there is [an excellent|a great|a terrific|a superb|an outstanding] lunch [in|at] the [dining hall|mess hall|chow hall|cafeteria|canteen|dining facility]}
+e: There is [an excellent|a great|a terrific|a superb|an outstanding] lunch today [in|at] the [dining hall|mess hall|chow hall|cafeteria|canteen|dining facility]
+e: {Today ; the [dining hall|mess hall|chow hall|cafeteria|canteen|dining facility] has [an excellent|a great|a terrific|a superb|an outstanding] lunch}
+e: {Today ; [the|] lunch [in|at] the [dining hall|mess hall|chow hall|cafeteria|canteen|dining facility] is [excellent|great|terrific|superb|outstanding]}
+e: Today's lunch [in|at] the [dining hall|mess hall|chow hall|cafeteria|canteen|dining facility] is [excellent|great|terrific|superb|outstanding]
 D: 1
 W: 31
 
@@ -110,6 +123,7 @@ R: В этом блюде слишком много соли.
 r: В этом блюде [слишком много соли|соли слишком много]
 E: There is too much salt in this dish.
 e: There is too much salt in [this|that] dish
+e: In [this|that] dish there is too much salt
 e: [This|That] dish has too much salt (in it)
 D: 1
 W: 52 50
@@ -130,10 +144,12 @@ D: 2
 W: 46 10 9
 
 R: Я люблю острые блюда, а моя жена — сладкие.
-r: Я люблю острые блюда а [моя жена|жена] (любит) сладкие
+r: Я люблю острые блюда а [моя жена|жена] (любит) сладкие (блюда)
+r: Мне нравятся острые блюда а [моей жене|жене] (нравятся) сладкие (блюда)
 E: I like spicy dishes, and my wife likes sweet ones.
-e: I [like|love] spicy dishes [and|but|while|whereas] my wife [likes|loves] sweet [ones|dishes]
-e: I [like|love] spicy dishes [and|but|while|whereas] my wife sweet ones
+e: I [like|love] [spicy|hot] dishes [and|but|while|whereas] my wife [likes|loves] sweet [ones|dishes]
+e: I [like|love] [spicy|hot] dishes [and|but|while|whereas] my wife sweet ones
+e: I [like|love] [spicy|hot] food [and|but|while|whereas] my wife [likes|loves] sweet food
 D: 2
 W: 30 49
 
@@ -142,12 +158,13 @@ W: 30 49
 R: Что ты хочешь на второе?
 r: Что [ты хочешь|вы хотите] (заказать) на [второе|горячее]
 E: What do you want for the main course?
-e: What [do you want|would you like] (to order) for [the|your|] [main course|second course|entree]
+e: What [do you want|would you like] (to order|to have|to eat) for [the|your] [main course|second course|entree|main dish]
+e: What [do you want|would you like] (to order|to have|to eat) for [main course|second course]
 D: 1
-W: 6 8
+W: 6
 
 R: Благодарю вас, всё было очень вкусно!
-r: [Благодарю вас|Благодарю|Спасибо|Спасибо вам] всё было очень вкусно
+r: [Благодарю вас|Благодарю тебя|Благодарю|Спасибо|Спасибо вам|Спасибо тебе] всё было очень вкусно
 E: Thank you, everything was very tasty!
 e: [Thank you|Thanks] everything was very [tasty|delicious|good]
 e: [Thank you|Thanks] it was all very [tasty|delicious|good]
@@ -156,26 +173,29 @@ D: 1
 W: 0 5
 
 R: Я не буду заказывать первое.
-r: Я не буду заказывать первое
-r: Первое я [не буду заказывать|заказывать не буду]
+r: Я не буду заказывать первое (блюдо)
+r: Первое (блюдо) я [не буду заказывать|заказывать не буду]
 E: I won't order a first course.
 e: I [will not|am not going to] order [a|the] first course
 e: I will not be ordering [a|the] first course
+e: I am not ordering [a|the] first course
 D: 1
 W: 33 14
 
 R: На горячее мы заказали рыбу и картошку.
 r: {На [горячее|второе] ; мы заказали рыбу и [картошку|картофель]}
+r: Мы заказали на [горячее|второе] рыбу и [картошку|картофель]
 E: For the main course we ordered fish and potatoes.
-e: {For [the|our|] [main course|entree|second course] ; we ordered [the|] fish and potatoes}
+e: {For [the|our] [main course|entree|second course|main dish] ; we ordered [the|] fish and potatoes}
+e: {For [main course|second course] ; we ordered [the|] fish and potatoes}
 D: 2
 W: 8 14 16
 
 R: Будьте добры, скажите, что у вас есть на десерт?
 r: [Будьте добры|Пожалуйста|Будьте добры пожалуйста] скажите (мне) что у вас (есть) на десерт
-r: Скажите (мне) пожалуйста что у вас (есть) на десерт
+r: (Будьте добры) скажите (мне) пожалуйста что у вас (есть) на десерт
 E: Would you be so kind as to tell me what you have for dessert?
-e: [Would|Could] you be so kind as to tell me [what you have|what there is] for dessert
+e: [Would you be so kind as to|Could you be so kind as to|Be so kind as to|Would you kindly|Could you kindly] tell me [what you have|what there is] for dessert
 e: [Would|Could|Can|Will] you please tell me [what you have|what there is] for dessert
 e: [Could|Can|Would] you tell me [what you have|what there is] for dessert (please)
 e: Please tell me [what you have|what there is] for dessert
@@ -197,6 +217,7 @@ r: [Ты уже заплатил|Ты уже заплатила|Вы уже за
 E: Have you already paid for the drinks?
 e: [Have you already paid|Did you already pay] for the [drinks|beverages]
 e: [Have you paid|Did you pay] for the [drinks|beverages] already
+e: Have you paid for the [drinks|beverages] yet
 D: 1
 W: 36 28
 
@@ -204,9 +225,9 @@ R: Рубль — это сто копеек.
 r: [Рубль|Один рубль] (это) [сто|100] копеек
 r: В [рубле|одном рубле] [сто|100] копеек
 E: A ruble is a hundred kopecks.
-e: [A|One] ruble [is|equals|is equal to|is worth] 100 kopecks
+e: [A|One|The] ruble [is|equals|is equal to|is worth] 100 kopecks
 e: There are 100 kopecks in [a|one] ruble
-e: [A|One] ruble has 100 kopecks
+e: [A|One|The] ruble has 100 kopecks
 D: 1
 W: 42 17 19
 
@@ -229,7 +250,7 @@ W: 36 57 44 55
 R: Целый торт — четыреста рублей, а половина — двести.
 r: Целый торт (это) [четыреста|400] рублей а [половина|половина торта|полторта] (это) [двести|200] (рублей)
 E: A whole cake is four hundred rubles, and half is two hundred.
-e: [A whole|An entire] cake [is|costs] 400 rubles [and|but|while] [half|a half|half a cake|half of a cake] [is|costs] 200 (rubles)
+e: [A whole|An entire|The whole|The entire] cake [is|costs] 400 rubles [and|but|while] [half|a half|half a cake|half of a cake|half of it] [is|costs] 200 (rubles)
 D: 2
 W: 58 60 44 38 11
 
@@ -238,12 +259,12 @@ W: 58 60 44 38 11
 R: Будьте добры, переведите это слово.
 r: Будьте добры переведите (пожалуйста) это слово
 r: [Переведите пожалуйста|Пожалуйста переведите] это слово
-r: Переведите это слово пожалуйста
+r: (Будьте добры) переведите это слово пожалуйста
 r: [Будь добр|Будь добра] переведи (пожалуйста) это слово
 r: [Переведи пожалуйста|Пожалуйста переведи] это слово
-r: Переведи это слово пожалуйста
+r: ([Будь добр|Будь добра]) переведи это слово пожалуйста
 E: Would you be so kind as to translate this word?
-e: [Would|Could] you be so kind as to translate [this|that] word
+e: [Would you be so kind as to|Could you be so kind as to|Be so kind as to|Would you kindly|Could you kindly] translate [this|that] word
 e: [Would|Could|Can|Will] you please translate [this|that] word
 e: Please translate [this|that] word
 e: Translate [this|that] word please
@@ -253,6 +274,7 @@ W: 1 34
 
 R: В следующем году меня переведут в Монтерей.
 r: {В следующем году ; меня переведут в Монтерей}
+r: Меня в следующем году переведут в Монтерей
 E: Next year I'll be transferred to Monterey.
 e: {Next year ; I [will be|am going to be|am being|will get|am going to get|am getting] transferred to Monterey}
 e: {Next year ; they [will transfer|are going to transfer|are transferring] me to Monterey}
@@ -263,9 +285,11 @@ R: Вчера дедушка долго рассказывал о Москве.
 r: Вчера (мой) дедушка долго [рассказывал|говорил] о Москве
 r: (Мой) дедушка вчера долго [рассказывал|говорил] о Москве
 E: Yesterday Grandpa talked about Moscow for a long time.
-e: {Yesterday ; [Grandpa|Grandfather|my grandpa|my grandfather] [talked|spoke|was talking|told us] about Moscow for a long time}
-e: {Yesterday ; [Grandpa|Grandfather|my grandpa|my grandfather] [talked|spoke|was talking|told us] for a long time about Moscow}
-e: {Yesterday ; [Grandpa|Grandfather|my grandpa|my grandfather] spent a long time [talking|telling us] about Moscow}
+e: {Yesterday ; [Grandpa|Grandfather|my grandpa|my grandfather] [talked|spoke|was talking] about Moscow (for) a long time}
+e: {Yesterday ; [Grandpa|Grandfather|my grandpa|my grandfather] [talked|spoke|was talking] (for) a long time about Moscow}
+e: {Yesterday ; [Grandpa|Grandfather|my grandpa|my grandfather] [told us|told me|was telling us|was telling me] about Moscow for a long time}
+e: {Yesterday ; [Grandpa|Grandfather|my grandpa|my grandfather] [told us|told me|was telling us|was telling me] for a long time about Moscow}
+e: {Yesterday ; [Grandpa|Grandfather|my grandpa|my grandfather] spent a long time [talking|telling us|telling me] about Moscow}
 D: 2
 W: 13 41
 
@@ -273,7 +297,7 @@ R: Расскажи, что ты купил в продуктовом магаз
 r: [Расскажи|Скажи] (мне) что ты [купил|купила] в продуктовом (магазине)
 r: [Расскажите|Скажите] (мне) что вы купили в продуктовом (магазине)
 E: Tell me what you bought at the grocery store.
-e: Tell [me|us] what you [bought|got|have bought] [at|in] the grocery [store|shop]
+e: Tell [me|us] what you [bought|got|have bought] [at|in] [the|a] grocery [store|shop]
 D: 3
 W: 41 37 40
 
@@ -291,6 +315,7 @@ r: [Мы скоро|Скоро (мы)] будем ужинать
 E: We'll be having dinner soon.
 e: We [will|are going to] [have|eat] [dinner|supper] soon
 e: We will be [having|eating] [dinner|supper] soon
+e: We are [having|eating] [dinner|supper] soon
 e: We will soon [have|eat|be having|be eating] [dinner|supper]
 e: Soon we [will|are going to] [have|eat] [dinner|supper]
 e: Soon we will be [having|eating] [dinner|supper]
@@ -298,10 +323,11 @@ D: 1
 W: 48
 
 R: Наконец мы купили новую машину.
-r: [Наконец|Наконец-то] мы купили новую машину
-r: Мы [наконец|наконец-то] купили новую машину
+r: [Наконец|Наконец-то] мы купили [новую машину|новый автомобиль]
+r: Мы [наконец|наконец-то] купили [новую машину|новый автомобиль]
 E: We finally bought a new car.
 e: We [finally|at last] [bought|got] a new car
+e: We [bought|got] a new car at last
 e: We have finally [bought|got|gotten] a new car
 e: [Finally|At last] we [bought|got|have bought] a new car
 D: 1
@@ -312,7 +338,7 @@ r: Я [купил|купила] этот сыр [три|3] дня (тому) н�
 r: Этот сыр я [купил|купила] [три|3] дня (тому) назад
 r: [Три|3] дня (тому) назад я [купил|купила] этот сыр
 E: I bought this cheese three days ago.
-e: {I [bought|got] [this|that] cheese ; three days ago}
+e: {I [bought|got|purchased] [this|that] cheese ; three days ago}
 D: 2
 W: 26 37 55
 
@@ -325,7 +351,7 @@ D: 2
 W: 3 7
 
 R: Раньше я пил пиво, а теперь пью только молоко.
-r: Раньше я [пил|пила] пиво а [теперь|сейчас] (я) пью только молоко
+r: [Раньше я|Я раньше] [пил|пила] пиво [а|но] [теперь|сейчас] (я) пью только молоко
 E: I used to drink beer, but now I drink only milk.
 e: I used to drink beer [but|and] [now|nowadays|these days] I [drink only|only drink|just drink] milk
 e: [Before|In the past] I drank beer [but|and] [now|nowadays|these days] I [drink only|only drink|just drink] milk
@@ -339,48 +365,51 @@ R: Если хочешь, мы закажем десерт.
 r: Если [хочешь|ты хочешь|хотите|вы хотите] мы закажем десерт
 r: Мы закажем десерт если [хочешь|ты хочешь|хотите|вы хотите]
 E: If you want, we'll order dessert.
-e: {If you [want|like|would like] ; we will order [a|some|] dessert}
+e: {If you [want|want to|like|would like] ; we will order [a|some|] dessert}
 D: 2
 W: 14 12
 
 R: Не покупай молоко, я его вчера купила.
-r: [Не покупай|Не покупайте] молоко я (его) вчера [купила|купил]
-r: [Не покупай|Не покупайте] молоко я [купила|купил] (его) вчера
-r: [Не покупай|Не покупайте] молоко вчера я (его) [купила|купил]
+r: [Не покупай|Не покупайте] [молоко|молока] я (его) вчера [купила|купил]
+r: [Не покупай|Не покупайте] [молоко|молока] я вчера его [купила|купил]
+r: [Не покупай|Не покупайте] [молоко|молока] я [купила|купил] (его) вчера
+r: [Не покупай|Не покупайте] [молоко|молока] вчера я (его) [купила|купил]
 E: Don't buy milk; I bought some yesterday.
-e: Do not buy [any|] milk I bought [some|it] yesterday
-e: Do not buy [any|] milk yesterday I bought [some|it]
+e: Do not buy [milk I [bought|got] [some|it]|any milk I [bought|got] some|the milk I [bought|got] it] yesterday
+e: Do not buy [milk yesterday I [bought|got] [some|it]|any milk yesterday I [bought|got] some|the milk yesterday I [bought|got] it]
 D: 2
 W: 37 23
 
 R: Когда мы жили в Москве, мы покупали продукты в маленьком продуктовом магазине.
 r: Когда мы жили в Москве (мы) покупали продукты в маленьком продуктовом (магазине)
+r: Мы покупали продукты в маленьком продуктовом (магазине) когда (мы) жили в Москве
 E: When we lived in Moscow, we bought groceries in a small grocery store.
-e: When we [lived|were living] in Moscow we [bought|used to buy|would buy] [our|] [groceries|food] [in|at] a [small|little] grocery [store|shop]
-e: We [bought|used to buy] [our|] [groceries|food] [in|at] a [small|little] grocery [store|shop] when we [lived|were living] in Moscow
+e: When we [lived|were living] in Moscow we [bought|used to buy|would buy] [our|] [groceries|food] [in|at] [a|the] [small|little] grocery [store|shop]
+e: We [bought|used to buy|would buy] [our|] [groceries|food] [in|at] [a|the] [small|little] grocery [store|shop] when we [lived|were living] in Moscow
 D: 3
 W: 37 40
 
 R: Как только мы сделали заказ, официант сказал, что рыба несвежая.
-r: Как только мы [сделали заказ|заказали] официант сказал что рыба [несвежая|не свежая]
+r: Как только мы [сделали заказ|заказали] официант сказал (нам) что рыба [несвежая|не свежая]
 E: As soon as we placed our order, the waiter said the fish wasn't fresh.
 e: As soon as we [placed our order|placed the order|placed an order|made our order|ordered] the [waiter|server] [said|told us] (that) the fish [was not|is not] fresh
 e: The [waiter|server] [said|told us] (that) the fish [was not|is not] fresh as soon as we [placed our order|placed the order|made our order|ordered]
 D: 3
-W: 14 7 46
+W: 7 46
 
 R: Год назад я не мог даже сказать «спасибо», а теперь говорю по-русски.
 r: Год (тому) назад я [не мог даже|даже не мог|не могла даже|даже не могла] сказать спасибо а [теперь|сейчас] (я) говорю по-русски
 r: Год (тому) назад я не [мог|могла] сказать даже спасибо а [теперь|сейчас] (я) говорю по-русски
 E: A year ago I couldn't even say "thank you", and now I speak Russian.
-e: {A year ago ; I [could not|was not able to|was unable to] even say thank you} [and|but] now I [speak|can speak] Russian
+e: {A year ago ; I [could not even|was not able to even|was unable to even|was not even able to] say [thank you|thanks]} [and|but] [now I [speak|can speak] Russian|I [speak|can speak] Russian now]
 D: 3
 W: 26 10 7 56
 
 R: Теперь я буду покупать овощи только на рынке, потому что там всё свежее.
 r: [Теперь я|Я теперь] буду покупать овощи только на рынке потому что [там всё|всё там] свежее
 E: From now on I'll buy vegetables only at the market, because everything there is fresh.
-e: {[From now on|Now] ; I [will|am going to] [buy|get] [my|] vegetables only at the market} [because|since] everything [there is fresh|is fresh there]
-e: {[From now on|Now] ; I [will|am going to] only [buy|get] [my|] vegetables at the market} [because|since] everything [there is fresh|is fresh there]
+// without stress marks «свежее» also reads as the comparative, so "fresher" is accepted too
+e: {[From now on|Now] ; I [will [buy|get]|am going to [buy|get]|will be [buying|getting]] [my|] vegetables [only at the market|at the market only]} [because|since] everything [there is fresh|is fresh there|there is fresher|is fresher there]
+e: {[From now on|Now] ; I [will|am going to] only [buy|get] [my|] vegetables at the market} [because|since] everything [there is fresh|is fresh there|there is fresher|is fresher there]
 D: 3
 W: 56 37 29 46

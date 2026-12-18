@@ -69,3 +69,21 @@ x Military ranks.
 - Only the brother.
 x The mother and father.
 ! «Брат — студент» and «я тоже студентка»: «тоже» adds the speaker, and «студентка» shows she is a woman.
+
+[detail] — Как ваше имя-отчество? — Анна Ивановна. — А ваш муж? — Его зовут Олег Петрович.
+= "What are your first name and patronymic?" "Anna Ivanovna." "And your husband?" "His name is Oleg Petrovich."
+? What is the husband's patronymic?
++ Petrovich.
+~ A name made from his father's first name.
+- Ivanovna.
+x Oleg.
+! «Олег Петрович»: Oleg is his first name and Petrovich his patronymic. Ivanovna is Anna's.
+
+[vocab] — Добрый вечер! Я Олег. Познакомьтесь, пожалуйста: это моя девушка Нина. — Очень приятно.
+= "Good evening! I am Oleg. Let me introduce you: this is my girlfriend Nina." "Nice to meet you."
+? What is Nina to Oleg?
++ His girlfriend.
+~ A young woman he knows well.
+- His wife.
+x His daughter.
+! «Моя девушка», said by Oleg as he introduces her, is his girlfriend. A wife would be «моя жена», a daughter «моя дочь».

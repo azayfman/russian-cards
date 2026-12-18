@@ -9,30 +9,30 @@
 = Later we repaired the house. And the neighbor's dog has been fed by the whole street ever since.
 * разбудить — to wake; соседский — the neighbor's; лаять — to bark; двор — yard; крыльцо — porch; подниматься — to rise; дойти — to reach; собирать вещи — to pack; холм — hill; сад — garden; отремонтировать — to repair; с тех пор — since then; кормить — to feed
 ? [cause] Why were the villagers unprepared, although they had been warned?
-+ They trusted that their street stood too high for the water to reach. // «Наша улица высоко, до нас не дойдёт. Поэтому вещи никто не собирал».
++ They thought their street was too high. // «Наша улица высоко, до нас не дойдёт. Поэтому вещи никто не собирал».
 ~ They did not take the warnings seriously. // True, but the text gives their reason.
 - Nobody had told them the river was rising. // The radio had spoken of it for two days.
 x The flood came in the middle of the day, while most of them were away at work. // It came at night.
 ^ наша улица высоко, до нас не дойдёт
 ? [infer] What does the last sentence tell us?
-+ The street is grateful to the dog whose barking woke people in time. // The dog raised the alarm; now everyone feeds it.
++ The street is grateful to the dog. // The dog raised the alarm; now everyone feeds it.
 ~ The neighbors look after the dog now. // True, but the story shows why.
 - The dog's owner moved away from the village for good soon after the flood. // Nothing says the neighbor left.
 x The dog was lost in the flood. // It is fed «с тех пор».
 ^ А собаку соседа с тех пор кормит вся улица
 ? [seq] What did the family do in the first ten minutes?
-+ Gathered documents, children and the cat and climbed to the school on the hill. // One sentence gives it all.
++ Took papers, children and cat to the school. // One sentence gives it all: documents, children, the cat, and the school on the hill.
 ~ Left the house for higher ground. // True, but the text says what they took and where they went.
 - Packed their belongings into the car. // «Вещи никто не собирал», and no car is mentioned.
 x Waited on the porch for help. // They left at once.
 ^ мы взяли документы, детей и кота и поднялись на холм к школе
 ? [detail] What did they find in the morning?
-+ Their garden almost gone: only a few trees remained. // «От нашего сада осталось только несколько деревьев».
++ The garden almost gone. // «От нашего сада осталось только несколько деревьев».
 ~ Serious damage. // True, but the text says to what.
 - Their house washed away. // The house was later repaired, so it stood.
 x Everything exactly as it had been the evening before. // The garden was destroyed.
 ^ от нашего сада осталось только несколько деревьев
-? [infer] How many people had reached the school before this family?
+? [num] How many people had reached the school before this family?
 + About a hundred. // «Человек сто»: the number after the noun means «about».
 ~ Many of the neighbors. // True, but a figure is given.
 - Exactly one hundred. // The word order «человек сто» makes it approximate.
@@ -45,9 +45,9 @@ x No one: they were the first. // «Там уже было…»
 Летом, наоборот, бывает плюс тридцать, и это время жители любят меньше всего: появляются комары, а дороги превращаются в грязь.
 «Зимой у нас чисто, тихо и красиво, — говорит учитель Семён Петрович. — К холоду привыкаешь за год. К комарам я не привык за тридцать».
 = The village of Studyonoye is called one of the coldest places in the country. In winter it is usually minus forty-five here, and several times it has been as low as minus sixty.
-= Life does not stop for all that. The school is closed only when the temperature falls below minus fifty-two, and even then only for the junior classes. Cars are not switched off at all in winter: if the engine stops, it will not start again until spring.
+= Life does not stop for all that. The school is closed only when the temperature falls below minus fifty-two, and even then only for the junior classes. Cars are not turned off at all in winter: if the engine stops, it will not start again until spring.
 = In summer, on the contrary, it can be plus thirty, and this is the time the residents like least of all: mosquitoes appear, and the roads turn into mud.
-= "In winter it is clean, quiet and beautiful here," says the teacher Semyon Petrovich. "You get used to the cold in a year. I have not got used to the mosquitoes in thirty."
+= "In winter it is clean, quiet and beautiful here," says the teacher Semyon Petrovich. "You get used to the cold in a year. I still haven't gotten used to the mosquitoes in thirty."
 * при этом — for all that; останавливаться — to stop; падать — to fall; и то — and even then; младший — junior; выключать — to switch off; мотор — engine; завестись — to start (of an engine); наоборот — on the contrary; комар — mosquito; превращаться — to turn into; грязь — mud; привыкать — to get used to; студёный — icy cold
 ? [infer] It is minus fifty outside. What happens at the school?
 + Lessons go on for everyone. // The school closes only below minus fifty-two, and then only for the juniors.
@@ -56,19 +56,19 @@ x No one: they were the first. // «Там уже было…»
 x Only the junior classes stay at home. // That happens only below minus fifty-two.
 ^ Школу закрывают, только когда температура падает ниже минус пятидесяти двух
 ? [cause] Why are engines left running all winter?
-+ A stopped engine cannot be started again in such cold. // «До весны он уже не заведётся».
-~ Because of the cold. // True, but the text says what the cold would do.
++ A stopped engine won't start again. // «До весны он уже не заведётся».
+~ Because of the extreme cold in winter. // True, but the text says what the cold would do.
 - To keep the garages warm. // Garages are not mentioned.
 x Because gasoline is so cheap there that nobody bothers to save it. // The price of gasoline is not mentioned.
 ^ если мотор остановится, до весны он уже не заведётся
 ? [infer] Which season do the villagers prefer, and why?
-+ Winter: it is clean, quiet and beautiful, while summer brings mosquitoes and mud. // Summer is what they «любят меньше всего».
++ Winter: clean, quiet, beautiful; no mosquitoes. // Summer is what they «любят меньше всего».
 ~ Winter. // True, but the question also asks why.
 - Summer, because it is warm at last. // Summer is the season they like least.
 x Neither: they want to leave. // Nothing suggests they want to leave.
 ^ это время жители любят меньше всего | Зимой у нас чисто, тихо и красиво
 ? [tone] What is the tone of the teacher's last two sentences?
-+ Dry humor: a year was enough for the frost, thirty were not enough for the mosquitoes. // The two sentences mirror each other.
++ Dry humor about frost and mosquitoes. // The two sentences mirror each other: a year was enough for the frost, thirty were not enough for the mosquitoes.
 ~ He finds the mosquitoes worse than the cold. // True, but he says it as a joke.
 - Bitter complaint about life in the village. // He has just called winter clean, quiet and beautiful.
 x Pride in having beaten the mosquitoes. // «Не привык».

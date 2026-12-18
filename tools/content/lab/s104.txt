@@ -1,4 +1,4 @@
-# gov104 | Дышать чем, очищать от чего, вести к чему | {Дышать}, {загрязнять}, {покрывать} + instrumental of the means. {Подвергать} + dative. {Очищать от}, {зависеть от}, {страдать от} + genitive. {Бороться с} + instrumental. {Вести к}, {приводить к} + dative. {Влиять на} + accusative. {Вредить} + dative. {Опасен для} + genitive.
+# gov104 | Дышать чем, очищать от чего, вести к чему | {Дышать}, {загрязнять}, {покрывать} + instrumental of the means. {Подвергать} + dative. {Очищать от}, {зависеть от}, {страдать от} + genitive. {Бороться с} + instrumental. {Вести к}, {приводить к} + dative. {Влиять на} + accusative. {Вредить} + dative. {Опасен для} + genitive. Also {беречь} + accusative, {источник} + genitive ({источник энергии}), {жить} + instrumental of a trade ({жить промыслом}).
 Мы дышим {воздухом|воздух}, который загрязняют заводы. = We breathe air that factories pollute.
 В городе люди дышат {пылью|пыль}. = In the city people breathe dust.
 Завод загрязняет реку {отходами|отходы|отходы, отходов, отходам}. = The factory pollutes the river with waste.
@@ -14,7 +14,7 @@
 Заповедник борется с {браконьерством|браконьерство}. = The nature reserve is fighting poaching.
 Вырубка лесов ведёт к {потеплению|потепление} климата. = Deforestation leads to a warming of the climate.
 Парниковый эффект приводит к {таянию|таяние} ледников. = The greenhouse effect leads to the melting of glaciers.
-Загрязнение воздуха влияет на {здоровье|здоровье} людей. = Air pollution affects people's health.
+Загрязнение воздуха влияет на {здоровье|здоровье|здоро'вья, здоро'вью, здоро'вьем} людей. = Air pollution affects people's health.
 Жизнь на Земле зависит от {кислорода|кислород}. = Life on Earth depends on oxygen.
 Животные страдают от {загрязнения|загрязнение} рек. = Animals suffer from the pollution of rivers.
 Учёные говорят о гибели тропических {лесов|лес}. = Scientists speak of the death of the tropical forests.
@@ -68,7 +68,7 @@
 Раньше мусор не {перерабатывали|перерабатывать / переработать}, а только сжигали. = Trash used not to be recycled, only burned.
 Лесной пожар {вынудил|вынуждать / вынудить} животных уйти из заповедника. = The forest fire forced the animals to leave the reserve.
 Вчера сосед собрал старые листья и {сжёг|сжигать / сжечь} их. = Yesterday our neighbor gathered up the old leaves and burned them.
-Каждую осень в деревне {сжигали|сжигать / сжечь} листья. = Every autumn leaves were burned in the village.
+Каждую осень в деревне {сжигали|сжигать / сжечь} листья. = Every fall leaves were burned in the village.
 За неделю снег {растаял|таять / растаять}. = Within a week the snow had melted.
 Весь апрель лёд на реке медленно {таял|таять / растаять}. = All through April the ice on the river slowly melted.
 Ночью снег {покрыл|покрывать / покрыть} всю землю. = In the night snow covered all the ground.
@@ -92,7 +92,7 @@
 Снег {тает|таять} в апреле. = The snow melts in April.
 Ледники {тают|таять} из-за потепления. = The glaciers are melting because of the warming.
 Этот вид скоро {исчезнет|исчезнуть}. = This species will soon disappear.
-Леса {исчезают|исчезать} с карты. = Forests are vanishing from the map.
+Леса' {исчезают|исчезать} с карты. = Forests are vanishing from the map.
 Если ничего не изменится, тигры {вымрут|вымереть}. = If nothing changes, tigers will die out.
 Я {выброшу|выбросить} этот мусор. = I will throw this trash out.
 Он {выбрасывает|выбрасывать} бутылки в реку. = He throws bottles into the river.
@@ -103,7 +103,7 @@
 Эти отходы {отравят|отравить} почву. = This waste will poison the soil.
 Выхлопные газы {отравляют|отравлять} воздух. = Exhaust gases poison the air.
 К утру снег {покроет|покрыть} землю. = By morning snow will cover the ground.
-Леса {покрывают|покрывать} половину страны. = Forests cover half the country.
+Леса' {покрывают|покрывать} половину страны. = Forests cover half the country.
 Я {сожгу|сжечь} эти бумаги. = I will burn these papers.
 Они {сожгут|сжечь} мусор за деревней. = They will burn the trash outside the village.
 Завод {сжигает|сжигать} отходы. = The plant incinerates waste.
@@ -136,7 +136,7 @@
 Старик {сжёг|сжечь|сжёгл, сожгла, сожгли} сухие листья в саду. = The old man burned the dry leaves in the garden.
 Она всегда {берегла|беречь|берёг, берегли, берегло} природу. = She always took care of nature.
 
-# pass104 | Passive with -ся | An imperfective verb with {-ся} can mean «is being done»: the thing acted on becomes the subject, and the doer, if named, stands in the instrumental: {вода очищается}, {природа охраняется законом}.
+# pass104 | Passive with -ся | An imperfective verb with {-ся} can mean «is being done»: the thing acted on becomes the subject, and the doer, if named, stands in the instrumental: {вода очищается}, {природа охраня'ется законом}.
 Вода {очищается|очищать|очищает, очищаются, очищают} на специальной станции. = The water is purified at a special plant.
 Почва {отравляется|отравлять|отравляет, отравляются, отравляют} ядами. = The soil is being poisoned by toxins.
 Тайга {выруба'ется|вырубать|вырубает, выруба'ются, вырубают} слишком быстро. = The taiga is being felled too fast.
@@ -150,15 +150,15 @@
 Редкие животные {охраня'ются|охранять|охраняют, охраня'ется, охраняли} государством. = Rare animals are protected by the state.
 Реки {загрязня'ются|загрязнять|загрязняют, загрязня'ется, загрязняли} заводами. = The rivers are being polluted by factories.
 Заповедники {создаются|создавать|создают, создаётся, создавали} государством. = Nature reserves are created by the state.
-Леса {уничтожаются|уничтожать|уничтожают, уничтожается, уничтожали} пожарами. = The forests are being destroyed by fires.
+Леса' {уничтожаются|уничтожать|уничтожают, уничтожается, уничтожали} пожарами. = The forests are being destroyed by fires.
 Мусор {сжигается|сжигать|сжигает, сжигаются, сжигаемся} на специальном заводе. = The trash is burned at a special plant.
 Старые газеты {перерабатываются|перерабатывать|перерабатывает, перерабатывается, перерабатываемся} в новую бумагу. = Old newspapers are recycled into new paper.
 Лес {выруба'ется|вырубать|вырубает, выруба'ются, выруба'емся} очень быстро. = The forest is being cut down very fast.
 
-# part104 | Polluted, vanishing, recycled | A participle agrees with its noun like an adjective: {загрязнённым воздухом}, {вымирающих животных}. The short form is the predicate: {река загрязнена}, {лес вырублен}.
+# part104 | Polluted, vanishing, recycled | A participle agrees with its noun like an adjective: {загрязнённым воздухом}, {вымирающих животных}. The short form is the predicate: {река загрязнена'}, {лес вы'рублен}.
 Мы дышим {загрязнённым|загрязнить|загрязнённый, загрязнённого, загрязни'вшим} воздухом. = We breathe polluted air.
 Учёные спасают {вымирающих|вымирать|вымирающие, вымирающим, вымирающими} животных. = Scientists are saving endangered animals.
-В Красную книгу внесены {исчезающие|исчезать|исчезающих, исчезающим, исчезающими} виды. = Vanishing species are entered in the Red Book.
+В Красную книгу внесены' {исчезающие|исчезать|исчезающих, исчезающим, исчезающими} виды. = Vanishing species are entered in the Red Book.
 Из {перерабо'танных|переработать|перерабо'танные, перерабо'танным, перерабо'тавших} отходов делают бумагу. = Paper is made from recycled waste.
 Нельзя пить {отравленную|отравить|отравленная, отравленной, отрави'вшую} воду. = You must not drink poisoned water.
 На месте {вы'рубленного|вырубить|вырубленный, вы'рубленному, вы'рубившего} леса посадили новые деревья. = New trees were planted where the forest had been felled.
@@ -183,18 +183,18 @@
 # adj104 | Ядовитый, естественный, бытовой | The adjective takes the gender, number and case of its noun.
 Это {искусственное|искусственный} озеро. = This is an artificial lake.
 В лесу растут {ядовитые|ядовитый} грибы. = Poisonous mushrooms grow in the forest.
-Страна строит {ядерную|ядерный} станцию. = The country is building a nuclear plant.
+Страна строит {атомную|атомный} электростанцию. = The country is building a nuclear power plant.
 Город не знает, что делать с {бытовыми|бытовой} отходами. = The town does not know what to do with household waste.
 Завод выбрасывает в воздух {вредные|вредный} вещества. = The factory releases harmful substances into the air.
 После {кислотного|кислотный} дождя погибли деревья. = After the acid rain the trees died.
 Учёные говорят о {парниковом|парниковый} эффекте. = Scientists speak of the greenhouse effect.
 Мы должны беречь {окружающую|окружающий|окружающая, окружающей, окружающий} среду. = We must protect the environment.
-Машины без {выхлопных|выхлопной} газов — будущее транспорта. = Cars without exhaust gases are the future of transport.
+Машины без {выхлопных|выхлопной|выхлопны'е, выхлопны'ми, выхлопны'м} газов — будущее транспорта. = Cars without exhaust gases are the future of transport.
 Его укусила {ядовитая|ядовитый} змея. = He was bitten by a poisonous snake.
 Из {искусственных|искусственный} материалов делают одежду. = Clothes are made from synthetic materials.
 {Глобальное|глобальный} потепление — главная тема встречи. = Global warming is the main subject of the meeting.
 В {естественных|естественный} условиях эти животные живут двадцать лет. = In natural conditions these animals live for twenty years.
-Нефть заменят {естественными|естественный} источниками энергии. = Oil will be replaced by natural sources of energy.
+Нефть заменят {возобновля'емыми|возобновля'емый|возобновля'емые, возобновля'емых, возобновля'емым} источниками энергии. = Oil will be replaced by renewable sources of energy.
 Заводы выбрасывают в воздух {вредные|вредный} вещества. = Factories discharge harmful substances into the air.
 В заповеднике сохранилась {естественная|естественный} растительность. = Natural vegetation has survived in the reserve.
 Эта рыба погибла от {ядовитых|ядовитый} отходов. = These fish died of toxic waste.

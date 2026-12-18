@@ -9,7 +9,7 @@ r: Мы [ходили|ездили] вчера на полигон
 r: {Вчера ; мы были на полигоне}
 r: Мы [вчера были|были вчера] на полигоне
 E: Yesterday we went to the firing range.
-e: {yesterday ; we [went|walked] to [the|a] [firing range|range|shooting range|training ground|training area]}
+e: {yesterday ; we [went|walked|went out] to [the|a] [firing range|range|shooting range|training ground|training area]}
 e: {yesterday ; we were at [the|a] [firing range|range|shooting range|training ground|training area]}
 D: 1
 
@@ -25,17 +25,19 @@ D: 1
 R: Он встал и пошёл к двери.
 r: Он [встал|поднялся] и [пошёл|подошёл|направился] к двери
 E: He got up and went to the door.
-e: He [got up|stood up|stood|rose] and [went|walked|headed] [to|toward|over to] the door
-e: He [got up|stood up|stood|rose] and [headed|made|started|set off] for the door
-e: He [got up|stood up|stood|rose] and [started|set off|headed off] toward the door
+e: He [got up|stood up|stood|rose|got to his feet] and [went|walked|headed] [to|toward|over to] the door
+e: He [got up|stood up|stood|rose|got to his feet] and [headed|made|started|set off] for the door
+e: He [got up|stood up|stood|rose|got to his feet] and [started|set off|headed off] toward the door
 D: 2
 
 R: После обеда мы походили по городу.
 r: {После обеда ; мы [немного|] [походили|погуляли|прогулялись] по городу}
 r: Мы после обеда [немного|] [походили|погуляли|прогулялись] по городу
+r: {После обеда ; мы [походили|погуляли|прогулялись] немного по городу}
 E: After lunch we walked around town for a while.
 e: {after lunch ; we [walked|strolled|wandered] [around|about] [town|the town|the city] [for a while|for a little while|for a bit|for a little bit|a little|a bit|for some time|]}
 e: {after lunch ; we [took a walk|took a short walk|took a little walk|went for a walk|went for a short walk|went for a little walk] [around|through] [town|the town|the city]}
+e: {after lunch ; we spent [some time|a while|a little while|a little time] walking [around|about] [town|the town|the city]}
 D: 2
 
 R: Когда я шла в штаб, я встретила Антона.
@@ -49,7 +51,7 @@ e: [When|While|As] I was on my way to [headquarters|the headquarters|HQ|the HQ],
 e: I [met|ran into|bumped into|encountered|came across] Anton [when|while|as] I was on my way to [headquarters|the headquarters|HQ|the HQ]
 e: {on [my|the] way to [headquarters|the headquarters|HQ|the HQ] ; I [met|ran into|bumped into|encountered|came across] Anton}
 e: {[while|when] [walking|going] to [headquarters|the headquarters|HQ|the HQ] ; I [met|ran into|bumped into|encountered|came across] Anton}
-e: {as I walked to [headquarters|the headquarters|HQ|the HQ] ; I [met|ran into|bumped into|encountered|came across] Anton}
+e: {[as|when|while] I walked to [headquarters|the headquarters|HQ|the HQ] ; I [met|ran into|bumped into|encountered|came across] Anton}
 D: 3
 
 # carry.conj | Несу, веду, везу | The present of нести (in your hands), вести (leading, on foot) and везти (by vehicle): one way, right now
@@ -115,7 +117,7 @@ R: Каждое воскресенье Борис водит детей в ба�
 r: {[Каждое воскресенье|По воскресеньям] ; Борис [водит|возит] [своих|] детей в бассейн}
 r: Борис [каждое воскресенье|по воскресеньям] [водит|возит] [своих|] детей в бассейн
 E: Every Sunday Boris takes his children to the pool.
-e: {[every Sunday|on Sundays] ; Boris [takes|walks] [his|the] [children|kids] to the [pool|swimming pool]}
+e: {[every Sunday|each Sunday|on Sundays] ; Boris [takes|walks] [his|the] [children|kids] to the [pool|swimming pool]}
 D: 2
 W: 14
 
@@ -130,15 +132,15 @@ R: В субботу мы возили гостей в Монтерей.
 r: {В субботу ; мы [возили|повезли|отвезли] [гостей|наших гостей|своих гостей] в Монтерей}
 r: Мы в субботу [возили|повезли|отвезли] [гостей|наших гостей|своих гостей] в Монтерей
 E: On Saturday we took our guests to Monterey.
-e: {[on Saturday|Saturday] ; we [took|drove] [our|the|] guests to Monterey}
+e: {[on Saturday|Saturday|last Saturday] ; we [took|drove] [our|the|] guests to Monterey}
 D: 2
 W: 19
 
 R: Раньше я возил детей в школу, а теперь они ходят пешком.
-r: [Раньше я|Я раньше] [возил|возила|отвозил|отвозила] [детей|своих детей] в школу, [а|но] [теперь|сейчас] [они|] ходят [туда|в школу|] пешком
+r: [Раньше я|Я раньше] [возил|возила|отвозил|отвозила] [детей|своих детей] в школу [на машине|], [а|но] [теперь|сейчас] они ходят [туда|в школу|] пешком
 E: I used to drive the kids to school, but now they walk.
-e: I used to [drive|take] [the|my] [kids|children] to school [by car|], [but|and] [now they [walk|go on foot|walk there|walk to school]|they [walk|go on foot|walk there|walk to school] now]
-e: [Before|Previously|In the past] I [drove|took|used to drive|used to take] [the|my] [kids|children] to school [by car|], [but|and] [now they [walk|go on foot|walk there|walk to school]|they [walk|go on foot|walk there|walk to school] now]
+e: I used to [drive|take] [the|my] [kids|children] to school [by car|], [but|and] [now they [walk|go on foot|walk there|walk to school|go to school on foot]|they [walk|go on foot|walk there|walk to school|go to school on foot] now]
+e: [Before|Previously|In the past] I [drove|took|used to drive|used to take] [the|my] [kids|children] to school [by car|], [but|and] [now they [walk|go on foot|walk there|walk to school|go to school on foot]|they [walk|go on foot|walk there|walk to school|go to school on foot] now]
 D: 3
 W: 19
 
@@ -177,13 +179,13 @@ D: 2
 W: 7
 
 R: Я упала, когда несла посуду на кухню.
-r: [Я упала, когда [я|] несла {посуду ; [на|в] кухню}|Я упал, когда [я|] нёс {посуду ; [на|в] кухню}]
-r: [Когда я несла {посуду ; [на|в] кухню}, [я|] упала|Когда я нёс {посуду ; [на|в] кухню}, [я|] упал]
+r: [Я упала, [когда|пока] [я|] несла {посуду ; [на|в] кухню}|Я упал, [когда|пока] [я|] нёс {посуду ; [на|в] кухню}]
+r: [[Когда|Пока] я несла {посуду ; [на|в] кухню}, [я|] упала|[Когда|Пока] я нёс {посуду ; [на|в] кухню}, [я|] упал]
 E: I fell when I was carrying dishes to the kitchen.
 e: I fell [down|over|] [when|while|as] I was [carrying|taking] [the|some|] [dishes|dishware|tableware] [to|into] the kitchen
-e: I fell [down|over|] while [carrying|taking] [the|some|] [dishes|dishware|tableware] [to|into] the kitchen
+e: I fell [down|over|] [while|when] [carrying|taking] [the|some|] [dishes|dishware|tableware] [to|into] the kitchen
 e: [When|While|As] I was [carrying|taking] [the|some|] [dishes|dishware|tableware] [to|into] the kitchen, I fell [down|over|]
-e: While [carrying|taking] [the|some|] [dishes|dishware|tableware] [to|into] the kitchen, I fell [down|over|]
+e: [While|When] [carrying|taking] [the|some|] [dishes|dishware|tableware] [to|into] the kitchen, I fell [down|over|]
 D: 3
 W: 46 38
 
@@ -191,7 +193,7 @@ R: Мы видели, как солдаты вели пленных через �
 r: Мы [видели|увидели], как солдаты [вели|ведут] {[пленных|военнопленных] ; [через деревню|по деревне]}
 r: Мы [видели|увидели] солдат, которые вели [пленных|военнопленных] [через деревню|по деревне]
 E: We saw the soldiers leading prisoners through the village.
-e: We saw [the|] soldiers [leading|taking|marching|walking|lead|take|march] [the|some|] [prisoners|POWs|captives|prisoners of war] through the village
+e: We saw [the|] soldiers [leading|taking|marching|walking|lead|take|march|walk] [the|some|] [prisoners|POWs|captives|prisoners of war] through the village
 e: We saw how [the|] soldiers [led|were leading|took|were taking|marched|were marching] [the|some|] [prisoners|POWs|captives|prisoners of war] through the village
 D: 3
 W: 8 50
@@ -234,6 +236,8 @@ e: Our mortars [were firing|fired|kept firing] [on|at|upon] [the|an] enemy [depo
 e: Our mortars [were conducting|conducted|were laying down|laid down] fire on the [enemy's|adversary's|opponent's] [depot|warehouse|storehouse|storage depot|supply depot]
 e: Our mortars [were conducting|conducted|were laying down|laid down] fire on [the|an] enemy [depot|warehouse|storehouse|storage depot|supply depot]
 e: Our mortars [were firing|fired] [on|at] the [depot|warehouse|storehouse] of the enemy
+e: Our mortars [were shelling|shelled|kept shelling] the [enemy's|adversary's|opponent's] [depot|warehouse|storehouse|storage depot|supply depot]
+e: Our mortars [were shelling|shelled|kept shelling] [the|an] enemy [depot|warehouse|storehouse|storage depot|supply depot]
 D: 2
 W: 10 42 72 61
 
@@ -241,8 +245,10 @@ R: Ты должен носить форму каждый день?
 r: [Ты должен|Ты должна|Вы должны] {носить форму ; каждый день}
 r: [Ты каждый день должен|Ты каждый день должна|Вы каждый день должны] носить форму
 r: [Тебе|Вам] [надо|нужно] {носить форму ; каждый день}
+r: Каждый день [ты должен|ты должна|вы должны|тебе надо|тебе нужно|вам надо|вам нужно] носить форму
+r: [Тебе|Вам] каждый день [надо|нужно] носить форму
 E: Do you have to wear a uniform every day?
-e: [Do you have to|Must you|Do you need to|Are you required to|Are you supposed to|Have you got to] wear [a|your|the] uniform every day
+e: [Do you have to|Must you|Do you need to|Are you required to|Are you supposed to|Have you got to] wear [a|your|the] uniform [every day|each day]
 D: 2
 W: 40
 
@@ -283,7 +289,8 @@ W: 35 66 0
 R: Наша позиция была на самом берегу реки.
 r: Наша позиция [была|находилась|была расположена] [на самом берегу реки|прямо на берегу реки|у самого берега реки]
 E: Our position was right on the bank of the river.
-e: Our position was [located|situated|] [right on the|on the very|right at the|at the very] [bank of the river|riverbank|river bank|shore of the river|edge of the river|river's edge]
+e: Our position was [located|situated|] [right on the|on the very|right at the|at the very] [bank of the river|riverbank|river bank|shore of the river|edge of the river]
+e: Our position was [located|situated|] right [on|at] the river's edge
 D: 2
 W: 52 66
 
@@ -309,7 +316,8 @@ R: Мы же друзья!
 r: [Мы же друзья|Мы ведь друзья|Ведь мы друзья|Ведь мы же друзья|Но мы же друзья|Мы же с тобой друзья|Мы же с вами друзья]
 r: В конце концов, мы [же|] друзья
 E: We are friends, after all!
-e: [After all, we are friends|But we are friends|We are friends, are we not|We are friends, you know|We are friends]
+e: [After all, we are friends|But we are friends|We are friends, are we not|We are friends, aren't we|We are friends, you know|We are friends]
+e: But [we are friends, after all|after all, we are friends]
 D: 1
 
 R: Он сказал то же самое.
@@ -377,7 +385,7 @@ r: Будьте осторожны, не упадите
 r: [Смотри, не упади|Смотрите, не упадите]
 E: Careful, don't fall!
 e: [Careful|Be careful|Watch out|Look out|Take care], do not fall [down|over|]
-e: [Be careful|Take care] not to fall [down|over|]
+e: [Be careful|Careful|Take care] not to fall [down|over|]
 D: 1
 W: 46
 
@@ -396,6 +404,7 @@ r: Завтра утром [перейдём|переходим|пойдём|и�
 E: Tomorrow morning we will go on the offensive.
 e: {tomorrow morning ; we [will go|are going|go|are going to go|will be going] [on the offensive|over to the offensive|onto the offensive|on the attack|over to the attack]}
 e: {tomorrow morning ; we [will assume|will take|are assuming|are taking|assume|take|are going to assume|are going to take] the offensive}
+e: {tomorrow morning ; we [will launch|are launching|launch|are going to launch] an offensive}
 D: 2
 W: 37 36
 
@@ -416,7 +425,7 @@ r: Если самолёт [полетит|будет лететь|пролет�
 r: Если самолёт [полетит|будет лететь|пролетит|будет пролетать|будет летать] над городом, [то|] его собьют [зенитки|зенитные орудия]
 r: [Зенитки|Зенитные орудия] собьют самолёт, если он [полетит|будет лететь|пролетит|будет пролетать|будет летать] над городом
 E: If the plane flies over the town, the antiaircraft guns will shoot it down.
-e: If [the plane|the airplane|the aircraft|a plane|an airplane|an aircraft] flies [over|above] the [town|city], the [antiaircraft guns|anti-aircraft guns|AA guns|flak guns] will [shoot it down|down it|knock it down|bring it down]
-e: The [antiaircraft guns|anti-aircraft guns|AA guns|flak guns] will [shoot the [plane|airplane|aircraft] down|shoot down the [plane|airplane|aircraft]|down the [plane|airplane|aircraft]] if it flies [over|above] the [town|city]
+e: If [the plane|the airplane|the aircraft|a plane|an airplane|an aircraft] flies [over|above] the [town|city], [the|] [antiaircraft guns|anti-aircraft guns|AA guns|flak guns] [will|are going to] [shoot it down|down it|knock it down|bring it down]
+e: [The|] [antiaircraft guns|anti-aircraft guns|AA guns|flak guns] [will|are going to] [shoot the [plane|airplane|aircraft] down|shoot down the [plane|airplane|aircraft]|down the [plane|airplane|aircraft]] if it flies [over|above] the [town|city]
 D: 3
 W: 67 32

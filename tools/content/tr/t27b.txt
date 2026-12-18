@@ -5,9 +5,9 @@ r: [Здесь|Тут] очень красивая природа
 r: [Здесь|Тут] природа очень [красивая|красива]
 r: Природа [здесь|тут] очень [красивая|красива]
 E: The nature here is very beautiful.
-e: [The nature|Nature|The scenery] here is [very|really] beautiful
-e: [The nature|Nature|The scenery] is [very|really] beautiful here
-e: Here [the nature|nature|the scenery] is [very|really] beautiful
+e: [The nature|Nature|The scenery] here is [very|really] [beautiful|pretty]
+e: [The nature|Nature|The scenery] is [very|really] [beautiful|pretty] here
+e: Here [the nature|nature|the scenery] is [very|really] [beautiful|pretty]
 D: 1
 W: 58
 
@@ -24,9 +24,10 @@ R: У вас есть домашние животные?
 r: У [вас|тебя] есть [домашние животные|домашнее животное|какие-нибудь домашние животные|питомцы|питомец|какие-нибудь питомцы]
 r: У [вас|тебя] дома есть [животные|животное]
 r: Есть ли у [вас|тебя] [домашние животные|домашнее животное|какие-нибудь домашние животные|питомцы|питомец]
+r: Есть у [вас|тебя] [домашние животные|домашнее животное|какие-нибудь домашние животные|питомцы|питомец]
 E: Do you have any pets?
-e: Do you have [any pets|pets|a pet]
-e: Have you got [any pets|pets|a pet]
+e: Do you have [any pets|pets|a pet|any domestic animals|domestic animals]
+e: Have you got [any pets|pets|a pet|any domestic animals|domestic animals]
 D: 1
 W: 21
 
@@ -36,7 +37,7 @@ r: Какие в этом лесу растут (лекарственные) т�
 r: Что за (лекарственные) травы растут в этом лесу
 E: What herbs grow in this forest?
 e: [What|Which] [herbs|medicinal herbs|grasses] [grow|are growing] in [this forest|these woods]
-e: What [kind|kinds|sort|sorts] of [herbs|grasses] [grow|are growing] in [this forest|these woods]
+e: What [kind|kinds|sort|sorts|type|types] of [herbs|grasses] [grow|are growing] in [this forest|these woods]
 D: 1
 W: 74 65
 
@@ -56,22 +57,24 @@ e: There are [trees and bushes|trees and shrubs|bushes and trees|shrubs and tree
 e: In front of the barracks there are [trees and bushes|trees and shrubs|bushes and trees|shrubs and trees] growing
 e: In front of the barracks [trees and bushes|trees and shrubs|bushes and trees|shrubs and trees] [grow|are growing]
 e: In front of the barracks grow [trees and bushes|trees and shrubs|bushes and trees|shrubs and trees]
+e: There are [trees and bushes|trees and shrubs|bushes and trees|shrubs and trees] in front of the barracks
+e: In front of the barracks there are [trees and bushes|trees and shrubs|bushes and trees|shrubs and trees]
 D: 2
 W: 17 31 65
 
 R: Дети лежат на траве и смотрят на облака.
 E: The children are lying on the grass and looking at the clouds.
-e: [The|] [children|kids] are lying [on|in] the grass [and|and are|] looking at the clouds
-e: [The|] [children|kids] are lying [on|in] the grass [and|and are|] [watching|gazing at] the clouds
-e: [The|] [children|kids] lie [on|in] the grass and [look at|watch|gaze at] the clouds
+e: [The|] [children|kids] are lying [on|in] the grass [and|and are|] looking (up) at the clouds
+e: [The|] [children|kids] are lying [on|in] the grass [and|and are|] [watching|gazing at|gazing up at] the clouds
+e: [The|] [children|kids] lie [on|in] the grass and [look at|look up at|watch|gaze at|gaze up at] the clouds
 D: 2
 W: 73 42
 
 R: Не сиди на земле, она холодная!
-r: Не [сиди|сидите] на земле, (потому что) [она|земля] холодная
-r: Не [садись|садитесь] на землю, (потому что) [она|земля] холодная
+r: Не [сиди|сидите] на земле, (потому что|так как) [она|земля] холодная
+r: Не [садись|садитесь] на землю, (потому что|так как) [она|земля] холодная
 E: Don't sit on the ground, it's cold!
-e: Do not sit (down) on the ground [it is|the ground is] cold
+e: Do not sit (down) on the ground (because|since) [it is|the ground is] cold
 D: 2
 W: 26
 
@@ -101,6 +104,8 @@ e: The morning was [cool|chilly] and [overcast|cloudy|gray]
 e: It was [overcast|cloudy|gray] and [cool|chilly] in the morning
 e: It was [cool|chilly] and [overcast|cloudy|gray] in the morning
 e: In the morning it was [overcast|cloudy|gray] and [cool|chilly]
+e: It was [an overcast|a cloudy|a gray] and [cool|chilly] morning
+e: It was a [cool|chilly] and [overcast|cloudy|gray] morning
 D: 1
 W: 47 62
 
@@ -124,6 +129,7 @@ e: I like neither [the|] cold nor [the|] heat
 e: I do not like [either|] [the|] heat or [the|] cold
 e: I do not like [either|] [the|] cold or [the|] heat
 e: I like neither hot nor cold weather
+e: I like neither hot weather nor cold weather
 e: I do not like [either|] hot or cold weather
 e: I do not like hot weather or cold weather
 e: I dislike both [the|] heat and [the|] cold
@@ -134,12 +140,13 @@ R: В горах воздух чище, чем в городе.
 r: В горах воздух [чище|более чистый], чем (воздух) в городе
 r: Воздух в горах [чище|более чистый], чем (воздух) в городе
 r: Воздух [чище|более чистый] в горах, чем в городе
+r: В горах более чистый воздух, чем в городе
 E: The air in the mountains is cleaner than in the city.
-e: The air in the mountains is [cleaner|purer] than (the air) in the [city|town]
-e: The air in the mountains is [cleaner|purer] than it is in the [city|town]
+e: The air in the mountains is [cleaner|purer] than (the air) in [the city|the town|town]
+e: The air in the mountains is [cleaner|purer] than it is in [the city|the town|town]
 e: The air in the mountains is [cleaner|purer] than [the|] city air
-e: In the mountains the air is [cleaner|purer] than (it is) in the [city|town]
-e: The air is [cleaner|purer] in the mountains than (it is) in the [city|town]
+e: In the mountains the air is [cleaner|purer] than (it is) in [the city|the town|town]
+e: The air is [cleaner|purer] in the mountains than (it is) in [the city|the town|town]
 e: [The|] mountain air is [cleaner|purer] than [the|] city air
 D: 2
 W: 9 77
@@ -165,6 +172,7 @@ r: [По прогнозу|Согласно прогнозу] (погоды) {з�
 r: Завтра [по прогнозу|согласно прогнозу] (погоды) будет гроза
 r: Прогноз (погоды) обещает [на завтра|завтра] грозу
 r: На завтра прогноз (погоды) обещает грозу
+r: Прогноз (погоды) обещает грозу [на завтра|завтра]
 E: According to the weather forecast, there will be a thunderstorm tomorrow.
 e: According to the (weather) forecast {there [will be|is going to be] a [thunderstorm|storm] ; tomorrow}
 e: According to the (weather) forecast {we [will have|are going to have|will get|are going to get] a [thunderstorm|storm] ; tomorrow}
@@ -172,6 +180,7 @@ e: According to the (weather) forecast a [thunderstorm|storm] is [expected|comin
 e: The (weather) forecast says [that|] {there [will be|is going to be] a [thunderstorm|storm] ; tomorrow}
 e: The (weather) forecast [calls for|is for|predicts|is calling for|is predicting] a [thunderstorm|storm] tomorrow
 e: {there [will be|is going to be] a [thunderstorm|storm] tomorrow ; according to the (weather) forecast}
+e: Tomorrow according to the (weather) forecast there [will be|is going to be] a [thunderstorm|storm]
 D: 2
 W: 61 14
 
@@ -179,8 +188,10 @@ R: На выходные обещают осадки и сильный вете�
 r: {[на выходные|в выходные|на выходных] ; обещают [осадки и сильный ветер|сильный ветер и осадки]}
 r: {на выходные ; прогноз (погоды) обещает [осадки и сильный ветер|сильный ветер и осадки]}
 r: Прогноз (погоды) обещает на выходные [осадки и сильный ветер|сильный ветер и осадки]
+r: Прогноз (погоды) на выходные обещает [осадки и сильный ветер|сильный ветер и осадки]
 E: Precipitation and strong wind are forecast for the weekend.
 e: Precipitation and [strong|high|heavy] [wind|winds] are [forecast|forecasted|predicted|expected|promised|in the forecast] for [the|this] weekend
+e: Precipitation and [strong|high|heavy] [wind|winds] are [forecast|forecasted|predicted|expected|in the forecast] [this|over the|on the] weekend
 e: They [are forecasting|forecast|are predicting|predict|are promising|promise|are calling for] precipitation and [strong|high|heavy] [wind|winds] for [the|this] weekend
 e: For [the|this] weekend they [are forecasting|forecast|are predicting|predict|are promising|promise] precipitation and [strong|high|heavy] [wind|winds]
 e: The forecast for [the|this] weekend is [for|] precipitation and [strong|high|heavy] [wind|winds]
@@ -196,21 +207,24 @@ r: Зимой [здесь|тут] [сильные|большие] морозы
 r: [Здесь|Тут] зимой [сильные|большие] морозы
 E: In winter there are severe frosts here.
 e: {in [the|] winter ; there are [severe|hard|heavy|bitter|strong|harsh|sharp|intense] frosts here}
-e: {in [the|] winter ; there are [severe|bitter|extreme|] freezing temperatures here}
+e: {in [the|] winter ; there are [severe|bitter|extreme] freezing temperatures here}
 e: {in [the|] winter ; we [get|have] [severe|hard|heavy|bitter|strong|harsh] frosts here}
 e: {in [the|] winter ; [severe|hard|heavy|bitter|strong|harsh] frosts [happen|occur] here}
-e: {in [the|] winter ; it gets [bitterly|extremely|freezing|severely] cold here}
+e: {in [the|] winter ; it gets [bitterly|extremely|freezing] cold here}
 e: Here in [the|] winter there are [severe|hard|heavy|bitter|strong|harsh] frosts
 D: 2
 W: 35
 
 R: В начале недели было тепло, а в конце стало холодно.
 r: В начале недели было тепло, [а|но] в конце (недели) стало холодно
+r: Было тепло в начале недели, [а|но] в конце (недели) стало холодно
 E: At the beginning of the week it was warm, but at the end it got cold.
 e: [At the beginning|In the beginning|At the start] of the week it was warm [but|and|and then] at the end (of the week) it [got|became|turned|grew] cold
 e: [At the beginning|In the beginning|At the start] of the week it was warm [but|and|and then] (it) [got|became|turned|grew] cold at the end (of the week)
 e: It was warm [at the beginning|in the beginning|at the start] of the week [but|and|and then] at the end (of the week) it [got|became|turned|grew] cold
 e: It was warm [at the beginning|in the beginning|at the start] of the week [but|and|and then] (it) [got|became|turned|grew] cold at the end (of the week)
+e: Early in the week it was warm [but|and|and then] at the end (of the week) it [got|became|turned|grew] cold
+e: It was warm early in the week [but|and|and then] (it) [got|became|turned|grew] cold at the end (of the week)
 D: 3
 W: 37 30
 
@@ -241,6 +255,7 @@ r: Землетрясение (это) стихийное бедствие
 r: Землетрясение является стихийным бедствием
 E: An earthquake is a natural disaster.
 e: [An|The] earthquake is a natural [disaster|calamity]
+e: Earthquakes are natural [disasters|calamities]
 D: 1
 W: 25 68 4
 
@@ -249,7 +264,8 @@ r: [Ты когда-нибудь видел|Ты когда-нибудь вид�
 r: [Ты видел|Ты видела|Вы видели] когда-нибудь ураган
 r: [Видел ли ты|Видела ли ты|Видели ли вы] когда-нибудь ураган
 E: Have you ever seen a hurricane?
-e: Did you ever see a hurricane
+e: Have you ever seen a hurricane before
+e: Did you ever see a hurricane (before)
 D: 1
 W: 75
 
@@ -258,8 +274,11 @@ r: Из-за молнии дом наших соседей сгорел
 r: Дом наших соседей сгорел [из-за|от] молнии
 r: От молнии сгорел дом наших соседей
 r: {из-за молнии ; у наших соседей сгорел дом}
+r: У наших соседей из-за молнии сгорел дом
+r: Дом наших соседей из-за молнии сгорел
 E: Our neighbors' house burned down because of lightning.
 e: {our neighbors' house [burned down|burned|burned to the ground|burned up] ; [because of|due to] [lightning|the lightning|a lightning strike]}
+e: {our neighbors' house [has burned down|has burned to the ground] ; [because of|due to] [lightning|the lightning|a lightning strike]}
 e: The house of our neighbors [burned down|burned|burned to the ground] [because of|due to] [lightning|the lightning|a lightning strike]
 D: 2
 W: 34 12 28
@@ -269,10 +288,12 @@ r: Наводнение (это) настоящее бедствие для жи
 r: Для жителей [посёлка|маленького города|небольшого города|городка] наводнение (это) настоящее бедствие
 r: Наводнение является настоящим бедствием для жителей [посёлка|маленького города|небольшого города|городка]
 r: Для жителей [посёлка|маленького города|небольшого города|городка] наводнение является настоящим бедствием
+r: Наводнение (это) настоящая беда для жителей [посёлка|маленького города|небольшого города|городка]
+r: Для жителей [посёлка|маленького города|небольшого города|городка] наводнение (это) настоящая беда
 E: The flood is a real disaster for the residents of the small town.
-e: [The flood|A flood|The flooding|Flooding] is a [real|true|genuine] [disaster|calamity] for the [residents|inhabitants|people] of the [small town|town|settlement|village]
-e: [The flood|A flood|The flooding|Flooding] is a [real|true|genuine] [disaster|calamity] for the [small town's|town's|village's] [residents|inhabitants|people]
-e: For the [residents|inhabitants|people] of the [small town|town|settlement|village] [the flood|a flood|the flooding|flooding] is a [real|true|genuine] [disaster|calamity]
+e: [The flood|A flood|The flooding|Flooding] is a [real|true|genuine] [disaster|calamity|catastrophe] for [the|] [residents|inhabitants|people] of the [small town|town|settlement|village]
+e: [The flood|A flood|The flooding|Flooding] is a [real|true|genuine] [disaster|calamity|catastrophe] for the [small town's|town's|village's] [residents|inhabitants|people]
+e: For [the|] [residents|inhabitants|people] of the [small town|town|settlement|village] [the flood|a flood|the flooding|flooding] is a [real|true|genuine] [disaster|calamity|catastrophe]
 D: 2
 W: 36 4 55
 
@@ -280,10 +301,10 @@ R: Наш полк оказывает помощь жителям города.
 r: Наш полк оказывает жителям города помощь
 r: Наш полк помогает жителям города
 E: Our regiment is providing assistance to the residents of the city.
-e: Our regiment [is providing|provides|is rendering|renders|is giving|gives] [assistance|aid|help] to the [residents|inhabitants|people] of the [city|town]
+e: Our regiment [is providing|provides|is rendering|renders|is giving|gives] [assistance|aid|help] to [the|] [residents|inhabitants|people] of the [city|town]
 e: Our regiment [is providing|provides|is rendering|renders|is giving|gives] [assistance|aid|help] to the [city's|town's] [residents|inhabitants|people]
 e: Our regiment [is providing|provides|is rendering|renders|is giving|gives] [assistance|aid|help] to [the|] [city|town] residents
-e: Our regiment [is helping|helps|is assisting|assists|is aiding|aids] the [residents|inhabitants|people] of the [city|town]
+e: Our regiment [is helping|helps|is assisting|assists|is aiding|aids] [the|] [residents|inhabitants|people] of the [city|town]
 e: Our regiment [is helping|helps|is assisting|assists|is aiding|aids] the [city's|town's] [residents|inhabitants|people]
 e: Our regiment [is helping|helps|is assisting|assists|is aiding|aids] [the|] [city|town] residents
 D: 2
@@ -294,7 +315,7 @@ r: Настоящий друг всегда поможет (тебе|вам) в 
 r: Настоящий друг в беде всегда поможет
 r: В беде настоящий друг всегда поможет
 E: A true friend will always help in times of trouble.
-e: A [true|real|genuine] friend will always help (you) [in times of trouble|in a time of trouble|in time of trouble|in trouble|in times of need|in a time of need|in need|in hard times|in misfortune]
+e: A [true|real|genuine] friend will always help (you) [in times of trouble|in a time of trouble|in time of trouble|in trouble|in times of need|in a time of need|in need|in hard times|in difficult times|in misfortune]
 e: A [true|real|genuine] friend will always help (you) when [you are in trouble|there is trouble|trouble comes]
 e: A [true|real|genuine] friend will always help (you) out [in times of trouble|in a time of trouble|in times of need|when you are in trouble]
 D: 2
@@ -308,6 +329,8 @@ e: {[at night|during the night|last night|in the night] ; an earthquake [suddenl
 e: {[at night|during the night|last night|in the night] ; an earthquake [suddenly began|suddenly started|began suddenly|started suddenly|suddenly struck|struck suddenly|suddenly hit|suddenly occurred|suddenly happened]} but there are [fortunately|luckily|thankfully] no [victims|casualties]
 e: {[at night|during the night|last night|in the night] ; an earthquake [suddenly began|suddenly started|began suddenly|started suddenly|suddenly struck|struck suddenly|suddenly hit|suddenly occurred|suddenly happened]} but there are no [victims|casualties] [fortunately|luckily|thankfully]
 e: {[at night|during the night|last night|in the night] ; suddenly an earthquake [began|started|struck|hit|occurred|happened]} but [fortunately|luckily|thankfully|happily] there are no [victims|casualties]
+e: Suddenly [at night|during the night|last night|in the night] an earthquake [began|started|struck|hit|occurred|happened] but [fortunately|luckily|thankfully|happily] there are no [victims|casualties]
+e: [At night|During the night|Last night|In the night] there was suddenly an earthquake but [fortunately|luckily|thankfully|happily] there are no [victims|casualties]
 D: 3
 W: 8 25 19
 
@@ -316,9 +339,9 @@ r: Сильные дожди являются главной причиной н
 r: Главная причина наводнения (это) сильные дожди
 r: Сильные дожди (это) главная причина наводнения
 E: Heavy rains are the main cause of the flood.
-e: [Heavy|Strong] rains are the [main|chief|principal|primary] [cause of|reason for] the [flood|flooding]
-e: Heavy [rain|rainfall] is the [main|chief|principal|primary] [cause of|reason for] the [flood|flooding]
-e: The [main|chief|principal|primary] [cause of|reason for] the [flood|flooding] is [heavy rains|strong rains|heavy rain|heavy rainfall]
+e: [The|] [heavy|strong] rains are the [main|chief|principal|primary] [cause of|reason for] [the flood|the flooding|flooding]
+e: Heavy [rain|rainfall] is the [main|chief|principal|primary] [cause of|reason for] [the flood|the flooding|flooding]
+e: The [main|chief|principal|primary] [cause of|reason for] [the flood|the flooding|flooding] is [heavy rains|strong rains|heavy rain|heavy rainfall|the heavy rains]
 D: 3
 W: 11 59 79 36
 
@@ -362,8 +385,11 @@ r: Антон [пообещал|обещал] каждую неделю [пос�
 r: Антон [пообещал|обещал] нам [посылать|присылать|отправлять] письма каждую неделю
 r: Антон [пообещал|обещал] нам каждую неделю [посылать|присылать|отправлять] письма
 r: Антон [пообещал|обещал], что будет [посылать|присылать|отправлять] нам письма каждую неделю
+r: Антон [пообещал|обещал], что [будет каждую неделю|каждую неделю будет] [посылать|присылать|отправлять] нам письма
 E: Anton promised to send us letters every week.
 e: Anton [promised|has promised] to [send|mail] us letters [every|each] week
+e: Anton [promised|has promised] to [send|mail] us a letter [every|each] week
+e: Anton promised [that|] he would [send|mail] us a letter [every|each] week
 e: Anton [promised|has promised] to [send|mail] letters to us [every|each] week
 e: Anton promised [that|] he would [send|mail] us letters [every|each] week
 e: Anton promised us [that|] he would [send|mail] (us) letters [every|each] week
@@ -387,6 +413,7 @@ r: [Мой сын|Сын] является моим главным помощн�
 r: В саду [мой сын|сын] является моим главным помощником
 E: My son is my main helper in the garden.
 e: My son is my [main|chief|principal|number one|primary] [helper|assistant] in the [garden|orchard]
+e: In the [garden|orchard] my son is my [main|chief|principal|number one|primary] [helper|assistant]
 D: 2
 W: 54 11
 
@@ -394,6 +421,7 @@ R: Этот стакан грязный, дай мне, пожалуйста, ч
 r: Этот стакан грязный, [дай|дайте] (мне) пожалуйста чистый (стакан)
 r: Этот стакан грязный, пожалуйста [дай|дайте] (мне) чистый (стакан)
 r: Этот стакан грязный, [дай|дайте] (мне) чистый (стакан) пожалуйста
+r: Этот стакан грязный, [дай|дайте] пожалуйста мне чистый (стакан)
 E: This glass is dirty; please give me a clean one.
 e: This glass is dirty please [give|hand|pass|bring|get] me a clean [one|glass]
 e: This glass is dirty [give|hand|pass|bring|get] me a clean [one|glass] please
@@ -408,10 +436,11 @@ r: [Объясните|Объясни] (мне) ещё раз это прави�
 r: Пожалуйста [объясните|объясни] (мне) это правило ещё раз
 r: Пожалуйста [объясните|объясни] (мне) ещё раз это правило
 r: [Объясните|Объясни] (мне) ещё раз пожалуйста это правило
+r: [Объясните|Объясни] (мне) это правило пожалуйста ещё раз
 E: Please explain this rule one more time.
-e: Please explain this rule (to me) [one more time|once more|again|once again|another time]
+e: Please explain this rule (to me) [one more time|once more|again|once again]
 e: Please explain this rule [one more time|once more|again|once again] to me
-e: Explain this rule (to me) [one more time|once more|again|once again|another time] please
+e: Explain this rule (to me) [one more time|once more|again|once again] please
 D: 2
 W: 43
 
@@ -439,7 +468,7 @@ W: 0
 R: Я купил несколько бутылок воды.
 r: Я [купил|купила] несколько бутылок [воды|с водой]
 E: I bought several bottles of water.
-e: I [bought|have bought|purchased] [several|a few|some] bottles of water
+e: I [bought|have bought|purchased|have purchased] [several|a few|some] bottles of water
 D: 1
 W: 40
 
@@ -455,6 +484,7 @@ W: 2
 
 R: Не беспокойся, еды хватит всем.
 r: Не [беспокойся|беспокойтесь|волнуйся|волнуйтесь], [еды хватит всем|еды всем хватит|всем хватит еды|еды хватит на всех|еды на всех хватит|на всех хватит еды]
+r: Не [беспокойся|беспокойтесь|волнуйся|волнуйтесь], [еды будет хватать всем|еды всем будет хватать|всем будет хватать еды|еды будет хватать на всех|еды на всех будет хватать|на всех будет хватать еды]
 E: Don't worry, there will be enough food for everyone.
 e: Do not worry there [will be|is going to be|is] enough food for [everyone|everybody|all]
 e: Do not worry there [will be|is] enough food to go around
@@ -497,6 +527,7 @@ W: 33 55
 
 R: Из-за засухи растениям не хватает воды.
 r: {из-за засухи ; растениям не хватает воды}
+r: Растениям из-за засухи не хватает воды
 E: Because of the drought, the plants don't have enough water.
 e: {[because of|due to] the drought ; [the|] plants [do not have|are not getting|do not get] enough water}
 e: {[because of|due to] the drought ; [the|] plants [lack|are lacking|are short of|are short on] water}
@@ -514,14 +545,15 @@ W: 6 53
 
 R: По причине плохой погоды самолёты не летают.
 r: {[по причине|из-за] плохой погоды ; самолёты не летают}
+r: Самолёты [по причине|из-за] плохой погоды не летают
 E: Because of bad weather, the planes are not flying.
 e: {[because of|due to|on account of|owing to] [the|] bad weather ; [the|] [planes|airplanes|aircraft] [are not flying|do not fly]}
 D: 2
 W: 60 59
 
 R: Пока шёл дождь, мы играли в шахматы.
-r: Пока [шёл дождь|дождь шёл], мы играли в шахматы
-r: Мы играли в шахматы, пока [шёл дождь|дождь шёл]
+r: [Пока|Когда] [шёл дождь|дождь шёл], мы играли в шахматы
+r: Мы играли в шахматы, [пока|когда] [шёл дождь|дождь шёл]
 E: While it was raining, we played chess.
 e: While it [was raining|rained] we [played|were playing] chess
 e: We [played|were playing] chess while it [was raining|rained]
@@ -542,13 +574,15 @@ r: [Я позвонил|Я позвонила|Я звонил|Я звонила]
 r: Чтобы узнать [новое расписание|о новом расписании], [я позвонил|я позвонила|я звонил|я звонила] [начальнику|своему начальнику|моему начальнику|начальнице|своей начальнице|моей начальнице]
 E: I called my supervisor to find out the new schedule.
 e: I [called|phoned|telephoned|called up|rang] [my|the] [supervisor|boss|chief|manager] [to|in order to] [find out|learn] (about) the new [schedule|timetable]
+e: I [called|phoned|telephoned|called up|rang] [my|the] [supervisor|boss|chief|manager] [to|in order to] find out what the new [schedule|timetable] [is|was]
 D: 3
 W: 78 38
 
 R: Мы сидели в машине, пока не перестал дождь.
 r: Мы сидели в машине, [пока не перестал дождь|пока дождь не перестал|пока не закончился дождь|пока дождь не закончился|пока не кончился дождь|пока дождь не кончился|пока не прошёл дождь|пока дождь не прошёл|пока не перестал идти дождь|пока дождь не перестал идти]
+r: [Пока не перестал дождь|Пока дождь не перестал|Пока не закончился дождь|Пока дождь не закончился|Пока не кончился дождь|Пока дождь не кончился], мы сидели в машине
 E: We sat in the car until the rain stopped.
-e: We [sat|stayed|were sitting|remained] in the car until [the rain stopped|it stopped raining|the rain ended|the rain let up|the rain had stopped|it had stopped raining]
+e: We [sat|stayed|were sitting|remained] in the car [until|till] [the rain stopped|it stopped raining|the rain ended|the rain let up|the rain had stopped|it had stopped raining|the rain was over]
 D: 3
 W: 51 48
 
@@ -556,8 +590,10 @@ W: 51 48
 
 R: Не ходите по льду: это опасно!
 r: Не [ходите|ходи] по льду, (это) опасно
+r: Не [ходите|ходи] по льду, [потому что|так как] это опасно
 E: Don't walk on the ice: it's dangerous!
 e: Do not [walk|go|go out] on the ice [it is dangerous|that is dangerous|it is not safe|it is unsafe]
+e: Do not [walk|go|go out] on the ice because [it is dangerous|it is not safe|it is unsafe]
 D: 2
 W: 32
 
@@ -586,6 +622,7 @@ r: [Учительница|Преподавательница] [объяснил
 r: [Учительница|Преподавательница] нам [объяснила|объясняла], почему небо [голубое|синее]
 E: The teacher explained to us why the sky is blue.
 e: [The|Our] [teacher|instructor] [explained|has explained] to us why the sky is blue
+e: [The|Our] [teacher|instructor] explained to us why the sky was blue
 D: 3
 W: 43 39
 
@@ -595,15 +632,16 @@ r: [Мы поедем|Мы пойдём] на природу, если [завт
 E: If the weather is nice tomorrow, we will go out into nature.
 e: [If the weather is [good|nice|fine] tomorrow|If tomorrow the weather is [good|nice|fine]|If the weather tomorrow is [good|nice|fine]|If we have [good|nice] weather tomorrow|If there is [good|nice] weather tomorrow|If it is nice (out) tomorrow] we [will|are going to] [go out into nature|go into nature|get out into nature|head out into nature|go out in nature|go to the countryside|go out to the countryside|go to the country|go out to the country|drive out to the country|drive out to the countryside|go into the great outdoors|go out into the great outdoors]
 e: We [will|are going to] [go out into nature|go into nature|get out into nature|head out into nature|go out in nature|go to the countryside|go out to the countryside|go to the country|go out to the country|drive out to the country|drive out to the countryside|go into the great outdoors|go out into the great outdoors] [if the weather is [good|nice|fine] tomorrow|if tomorrow the weather is [good|nice|fine]|if we have [good|nice] weather tomorrow|if there is [good|nice] weather tomorrow|if it is nice (out) tomorrow]
+e: We [will|are going to] [go out into nature|go into nature|get out into nature|go to the countryside|go out to the countryside|go to the country|go out to the country] tomorrow if [the weather is good|the weather is nice|the weather is fine|it is nice (out)]
 D: 3
 W: 58
 
 R: Командир сказал, что большинство солдат получит отпуск в конце месяца.
-r: Командир [сказал|говорил], что большинство солдат [получит|получат] отпуск в конце месяца
-r: Командир [сказал|говорил], что в конце месяца большинство солдат [получит|получат] отпуск
-r: Командир [сказал|говорил], что большинство солдат в конце месяца [получит|получат] отпуск
+r: Командир [сказал|говорил], что большинство (из) солдат [получит|получат] отпуск в конце месяца
+r: Командир [сказал|говорил], что в конце месяца большинство (из) солдат [получит|получат] отпуск
+r: Командир [сказал|говорил], что большинство (из) солдат в конце месяца [получит|получат] отпуск
 E: The commander said that most of the soldiers will get leave at the end of the month.
-e: [The|Our] [commander|commanding officer|CO] said [that|] [most of the soldiers|the majority of the soldiers|most soldiers|the majority of soldiers] [will|would|are going to] [get|receive|be given|be granted] [leave|a leave|vacation|a vacation|time off] at the end of the month
-e: [The|Our] [commander|commanding officer|CO] said [that|] at the end of the month [most of the soldiers|the majority of the soldiers|most soldiers|the majority of soldiers] [will|would] [get|receive|be given|be granted] [leave|a leave|vacation|a vacation|time off]
+e: [The|Our] [commander|commanding officer|CO] said [that|] [most of the soldiers|the majority of the soldiers|most soldiers|the majority of soldiers] [will|would|are going to|were going to] [get|receive|be given|be granted] [leave|a leave|vacation|a vacation|time off] at the end of the month
+e: [The|Our] [commander|commanding officer|CO] said [that|] at the end of the month [most of the soldiers|the majority of the soldiers|most soldiers|the majority of soldiers] [will|would|are going to|were going to] [get|receive|be given|be granted] [leave|a leave|vacation|a vacation|time off]
 D: 3
 W: 7 52 30

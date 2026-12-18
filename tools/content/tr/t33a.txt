@@ -5,17 +5,18 @@
 R: Я принесу вам воды.
 r: [Я|] [принесу|привезу] [вам|тебе] [воды|воду|немного воды]
 r: Я [вам|тебе] [принесу|привезу] [воды|воду|немного воды]
+r: Я [вам|тебе] [воды|воду] [принесу|привезу]
 E: I'll bring you some water.
-e: I [will|am going to] bring you [some|] water
-e: I [will|am going to] bring [some|] water [for you|to you]
-e: I [will|am going to] get you [some|] water
+e: I [will|am going to] [bring|get|fetch] you [some|] water
+e: I [will|am going to] [bring|get|fetch] [some|] water for you
+e: I [will|am going to] bring [some|] water to you
 D: 1
 
 R: Медсестра принесла лекарство пострадавшему.
 r: Медсестра принесла {[лекарство|лекарства] ; [пострадавшему|раненому]}
 r: Медбрат принёс {[лекарство|лекарства] ; [пострадавшему|раненому]}
 E: The nurse brought medicine to the injured man.
-e: [The|A] nurse brought [the|some|] [medicine|medication] to the [injured man|injured person|victim|casualty]
+e: [The|A] nurse brought [the|some|] [medicine|medication] [to|for] the [injured man|injured person|victim|casualty]
 e: [The|A] nurse brought the [injured man|injured person|victim|casualty] [the|some|] [medicine|medication]
 D: 1
 W: 40
@@ -24,15 +25,17 @@ R: Ирина привела на переговоры переводчика.
 r: Ирина [привела|привезла] [с собой|] {переводчика ; на переговоры}
 r: Ирина [привела|привезла] переводчика с собой на переговоры
 r: На переговоры Ирина [привела|привезла] [с собой|] переводчика
+r: Ирина [привела|привезла] на переговоры с собой переводчика
 E: Irina brought an interpreter to the talks.
-e: Irina brought [an interpreter|a translator|the interpreter|the translator] [with her|] to the [talks|negotiations]
-e: Irina brought [an interpreter|a translator|the interpreter|the translator] to the [talks|negotiations] with her
+e: Irina [brought|took] [an interpreter|a translator|the interpreter|the translator] [with her|along|] to the [talks|negotiations]
+e: Irina [brought|took] along [an interpreter|a translator|the interpreter|the translator] to the [talks|negotiations]
+e: Irina [brought|took] [an interpreter|a translator|the interpreter|the translator] to the [talks|negotiations] with her
 D: 1
 W: 37
 
 R: Лейтенант привёл свой взвод к границе.
 r: Лейтенант [привёл|повёл] [свой|] взвод [к границе|на границу]
-r: Лейтенант привёл [к границе|на границу] [свой|] взвод
+r: Лейтенант [привёл|повёл] [к границе|на границу] [свой|] взвод
 r: Лейтенант довёл [свой|] взвод до границы
 E: The lieutenant led his platoon to the border.
 e: The lieutenant [led|brought|took|marched] [his|the] platoon [to|up to] the border
@@ -43,15 +46,16 @@ R: Вертолёт привёз врачей в пострадавший рай
 r: Вертолёт привёз {[врачей|докторов] ; в пострадавший район}
 r: В пострадавший район вертолёт привёз [врачей|докторов]
 E: A helicopter brought doctors to the affected area.
-e: [A|The] helicopter [brought|flew|carried|took] [the|] doctors to the [affected|stricken] [area|district|region]
+e: [A|The] helicopter [brought|flew|carried|took|delivered] [the|] doctors [to|into] the [affected|stricken] [area|district|region]
 D: 2
 W: 40
 
 R: Завтра утром грузовики привезут на склад боеприпасы.
 r: {Завтра утром ; грузовики привезут {боеприпасы ; на склад}}
 r: Грузовики [завтра утром привезут|привезут завтра утром] {боеприпасы ; на склад}
+r: Завтра утром на склад грузовики привезут боеприпасы
 E: Tomorrow morning the trucks will bring ammunition to the depot.
-e: {tomorrow morning ; [the|] trucks [will bring|are going to bring|are bringing|will be bringing|will deliver|are delivering] [the|] [ammunition|ammo] to the [depot|warehouse|supply depot|storehouse]}
+e: {tomorrow morning ; [the|] trucks [will bring|are going to bring|are bringing|will be bringing|will deliver|are delivering|will take|are going to take|are taking] [the|] [ammunition|ammo] to the [depot|warehouse|supply depot|storehouse]}
 D: 2
 
 # bring.asp | Taking away; bringing again and again | Унести, увести, вывезти, увезти for one trip away; привозить, отвозить for a habit
@@ -71,16 +75,17 @@ R: Боевики увели заложников в лес.
 r: Боевики [увели|отвели] {заложников ; в лес}
 E: The militants led the hostages away into the forest.
 e: The [militants|fighters|insurgents] [led|took] [the|] hostages [away|off] into the [forest|woods]
-e: The [militants|fighters|insurgents] [led|took] [the|] hostages into the [forest|woods]
+e: The [militants|fighters|insurgents] [led|took] [the|] hostages [into|to] the [forest|woods]
 e: The [militants|fighters|insurgents] [led|took] [the|] hostages away to the [forest|woods]
+e: The [militants|fighters|insurgents] [led|took] away [the|] hostages into the [forest|woods]
 D: 1
 W: 0 14
 
 R: Каждое утро грузовик привозил в казарму хлеб.
-r: {Каждое утро ; грузовик привозил {хлеб ; в казарму}}
-r: Грузовик каждое утро привозил {хлеб ; в казарму}
+r: {Каждое утро ; грузовик [привозил|возил] {хлеб ; в казарму}}
+r: Грузовик каждое утро [привозил|возил] {хлеб ; в казарму}
 E: Every morning a truck brought bread to the barracks.
-e: {every morning ; [a|the] truck [brought|used to bring|would bring|delivered|used to deliver|would deliver] bread to the barracks}
+e: {[every|each] morning ; [a|the] truck [brought|used to bring|would bring|delivered|used to deliver|would deliver|took|used to take|would take] [the|] bread to the barracks}
 D: 2
 
 R: Власти вывезли жителей из пострадавшего района.
@@ -89,6 +94,7 @@ r: Из пострадавшего района власти [вывезли|в�
 E: The authorities took the residents out of the affected area.
 e: The authorities [took|moved|got|brought] [the|] [residents|inhabitants] out of the [affected|stricken] [area|district|region]
 e: The authorities [evacuated|removed] [the|] [residents|inhabitants] from the [affected|stricken] [area|district|region]
+e: The authorities took [the|] [residents|inhabitants] away from the [affected|stricken] [area|district|region]
 D: 2
 W: 5 40
 
@@ -96,16 +102,16 @@ R: Каждый день Олег отвозил сына в детский са
 r: {Каждый день ; Олег [отвозил|возил|привозил] [своего|] сына в детский сад}
 r: Олег каждый день [отвозил|возил|привозил] [своего|] сына в детский сад
 E: Every day Oleg drove his son to kindergarten.
-e: {every day ; Oleg [drove|took|used to drive|used to take|would drive|would take] his son to [kindergarten|the kindergarten|preschool|daycare]}
+e: {[every|each] day ; Oleg [drove|took|used to drive|used to take|would drive|would take] his son to [kindergarten|the kindergarten|preschool|the preschool|daycare|day care]}
 D: 2
 
 R: Когда заложников спасли, их сразу увезли в больницу.
 r: Когда [заложников спасли|спасли заложников], их сразу [же|] [увезли|отвезли|привезли] в [больницу|госпиталь]
 E: When the hostages were rescued, they were immediately taken to the hospital.
-e: [When|After|Once] the hostages were [rescued|saved], they were [immediately taken|taken immediately] to [the|a] hospital
-e: [When|After|Once] the hostages were [rescued|saved], they were taken to [the|a] hospital [immediately|right away|at once]
-e: [When|After|Once] they [rescued|saved] the hostages, they [immediately took them|took them immediately] to [the|a] hospital
-e: [When|After|Once] they [rescued|saved] the hostages, they took them to [the|a] hospital [immediately|right away|at once]
+e: [When|After|Once] the hostages [were|had been] [rescued|saved], they were [immediately taken|taken immediately] to [the|a] hospital
+e: [When|After|Once] the hostages [were|had been] [rescued|saved], they were taken to [the|a] hospital [immediately|right away|at once]
+e: [When|After|Once] they [rescued|saved|had rescued|had saved] the hostages, they [immediately took them|took them immediately] to [the|a] hospital
+e: [When|After|Once] they [rescued|saved|had rescued|had saved] the hostages, they took them to [the|a] hospital [immediately|right away|at once]
 D: 3
 W: 14 54
 
@@ -115,7 +121,7 @@ R: Мы здесь, чтобы защищать вас.
 r: Мы [здесь|тут|находимся здесь], [для того|] чтобы [защищать|защитить] [вас|тебя]
 r: Мы [здесь|тут|находимся здесь], [для того|] чтобы [вас|тебя] [защищать|защитить]
 E: We are here to protect you.
-e: We are here [to|in order to] [protect|defend] you
+e: We are here [to|in order to|so we can|so that we can] [protect|defend] you
 D: 1
 W: 21 74
 
@@ -130,7 +136,7 @@ W: 2 51 74
 R: Чтобы предотвратить нападение, власти закрыли границу.
 r: {[Для того|] чтобы предотвратить нападение ; власти закрыли границу}
 E: To prevent an attack, the authorities closed the border.
-e: {[To|In order to] [prevent|avert] [an|the] attack ; the authorities [closed|shut] the border}
+e: {[To|In order to] [prevent|avert] [an|the] [attack|assault] ; the authorities [closed|shut|shut down] the border}
 D: 2
 W: 42 24 5 8 74
 
@@ -138,7 +144,7 @@ R: У нас достаточно солдат, чтобы защитить гр
 r: У нас [есть|] достаточно солдат, [для того|] чтобы [защитить|защищать] границу
 r: [У нас|Нам] хватает солдат, [для того|] чтобы [защитить|защищать] границу
 E: We have enough soldiers to defend the border.
-e: We have enough soldiers [to|in order to] [defend|protect] the border
+e: We [have|have got] enough soldiers [to|in order to] [defend|protect] the border
 D: 2
 W: 12 21 8 74
 
@@ -154,7 +160,7 @@ R: Чтобы не бояться, надо знать, что делать пр
 r: {[Для того|] чтобы не бояться ; [вам|тебе|] [надо|нужно|необходимо] знать, что делать [при нападении|во время нападения]}
 r: {[Для того|] чтобы не бояться ; [вы должны|ты должен|ты должна] знать, что делать [при нападении|во время нападения]}
 E: In order not to be afraid, you need to know what to do in an attack.
-e: {[In order not to|So as not to|To not] be afraid ; [you need to|you have to|you must|you should|one needs to|one has to|one must|one should] know what to do [in an attack|during an attack|in case of an attack|in the event of an attack|if there is an attack|when there is an attack]}
+e: {[In order not to|So as not to|To not|In order to not] be [afraid|scared] ; [you need to|you have to|you must|you should|one needs to|one has to|one must|one should] know what to do [in an attack|during an attack|in case of an attack|in the event of an attack|if there is an attack|when there is an attack]}
 D: 3
 W: 3 44 24 74
 
@@ -171,10 +177,10 @@ W: 36 39 73 74
 # chtoby.past | Чтобы + past: wanting someone else to act | Хотеть, требовать, сказать + чтобы + past tense when another person is to act, whatever the time
 
 R: Мама хочет, чтобы я ей позвонил.
-r: [Мама|Мать|Моя мама|Моя мать] хочет, чтобы я [ей|] [позвонил|позвонила|звонил|звонила]
+r: [Мама|Мать|Моя мама|Моя мать] хочет, чтобы я ей [позвонил|позвонила|звонил|звонила]
 r: [Мама|Мать|Моя мама|Моя мать] хочет, чтобы я [позвонил|позвонила|звонил|звонила] ей
 E: Mom wants me to call her.
-e: [Mom|My mom|My mother|Mother] wants me to [call|phone] [her|]
+e: [Mom|My mom|My mother|Mother] wants me to [call|phone] her
 e: [Mom|My mom|My mother|Mother] wants me to give her a call
 D: 1
 W: 74
@@ -183,7 +189,7 @@ R: Скажи им, чтобы они не боялись.
 r: [Скажи|Скажите] им, чтобы [они|] не боялись
 r: [Скажи|Скажите] им, пусть [они|] не боятся
 E: Tell them not to be afraid.
-e: Tell them [not to be afraid|not to be scared|not to fear|that they should not be afraid|they should not be afraid]
+e: Tell them [not to be afraid|not to be scared|to not be afraid|to not be scared|not to fear|that they should not be afraid|they should not be afraid]
 D: 1
 W: 3 74
 
@@ -192,8 +198,8 @@ r: Боевики [потребовали|требовали], чтобы вла
 r: Боевики [потребовали|требовали], чтобы власти им [привезли|принесли] [деньги|денег]
 r: Боевики [потребовали|требовали] от властей, чтобы [они|те] [привезли|принесли] им [деньги|денег]
 E: The militants demanded that the authorities bring them money.
-e: The [militants|fighters|insurgents] demanded [that|] the authorities bring them [money|the money|some money]
-e: The [militants|fighters|insurgents] demanded [that|] the authorities bring [money|the money|some money] to them
+e: The [militants|fighters|insurgents] demanded [that|] the authorities [bring|should bring] them [money|the money|some money]
+e: The [militants|fighters|insurgents] demanded [that|] the authorities [bring|should bring] [money|the money|some money] to them
 D: 2
 W: 0 62 5 74
 
@@ -203,32 +209,36 @@ r: [Я хочу|Хочу], чтобы никто не пострадал
 E: I don't want anyone to get hurt.
 e: I do not want [anyone|anybody] to [get|be] [hurt|injured|harmed]
 e: I want [no one|nobody] to [get|be] [hurt|injured|harmed]
+e: I do not want [anyone|anybody] getting [hurt|injured|harmed]
 D: 2
 W: 57 74
 
 R: Мы хотим, чтобы наши дети жили без страха.
 r: [Мы хотим|Хотим], чтобы [наши|] дети жили без страха
 E: We want our children to live without fear.
-e: We want our [children|kids] to live [without fear|free of fear|free from fear]
+e: We want our [children|kids] to live [without fear|free of fear|free from fear|without being afraid]
 D: 2
 W: 58 74
 
 R: Ты хочешь, чтобы я принёс тебе что-нибудь?
 r: [Ты хочешь|Хочешь], чтобы я [принёс|принесла|привёз|привезла] тебе что-нибудь
 r: [Ты хочешь|Хочешь], чтобы я [тебе что-нибудь|что-нибудь тебе] [принёс|принесла|привёз|привезла]
+r: [Ты хочешь|Хочешь], чтобы я тебе [принёс|принесла|привёз|привезла] что-нибудь
 r: [Вы хотите|Хотите], чтобы я [принёс|принесла|привёз|привезла] вам что-нибудь
 r: [Вы хотите|Хотите], чтобы я [вам что-нибудь|что-нибудь вам] [принёс|принесла|привёз|привезла]
+r: [Вы хотите|Хотите], чтобы я вам [принёс|принесла|привёз|привезла] что-нибудь
 E: Do you want me to bring you anything?
-e: [Do you want|Would you like] me to bring you [anything|something]
-e: [Do you want|Would you like] me to bring [anything|something] for you
+e: [Do you want|Would you like] me to [bring|get] you [anything|something]
+e: [Do you want|Would you like] me to [bring|get] [anything|something] for you
 D: 3
 W: 74
 
 R: Жители требуют, чтобы власти защитили их от нападений боевиков.
 r: Жители требуют, чтобы власти [защитили|защищали] их от нападений боевиков
 r: Жители требуют, чтобы власти их [защитили|защищали] от нападений боевиков
+r: Жители требуют от властей, чтобы [они|те] [защитили|защищали] их от нападений боевиков
 E: The residents are demanding that the authorities protect them from militant attacks.
-e: [The|] [residents|inhabitants|locals] [are demanding|demand] [that|] the authorities protect them [from|against] [militant attacks|insurgent attacks|attacks by [the|] militants|attacks by [the|] insurgents|the militants' attacks]
+e: [The|] [residents|inhabitants|locals] [are demanding|demand] [that|] the authorities [protect|defend] them [from|against] [militant attacks|insurgent attacks|attacks by [the|] [militants|insurgents|fighters]|[attacks|the attacks] of the [militants|insurgents|fighters]|the [militants'|insurgents'|fighters'] attacks]
 D: 3
 W: 62 5 21 24 0 74
 
@@ -237,7 +247,7 @@ W: 62 5 21 24 0 74
 R: Кто-то напал на сотрудника полиции.
 r: На сотрудника полиции кто-то напал
 E: Someone attacked a police officer.
-e: [Someone|Somebody] [attacked|assaulted] [a|the] [police officer|policeman]
+e: [Someone|Somebody] [attacked|assaulted] [a|the] [police officer|policeman|cop]
 D: 1
 W: 25 51
 
@@ -245,7 +255,7 @@ R: Ты что-нибудь знаешь о нападении?
 r: [Ты что-нибудь знаешь|Вы что-нибудь знаете|Ты знаешь что-нибудь|Вы знаете что-нибудь|Знаешь что-нибудь|Знаете что-нибудь] о нападении
 r: [Вам|Тебе] что-нибудь известно о нападении
 E: Do you know anything about the attack?
-e: Do you know [anything|something] about the attack
+e: Do you know [anything|something] about the [attack|assault]
 D: 1
 W: 24
 
@@ -262,14 +272,14 @@ R: Ночью на границе произошло что-то страшно�
 r: {ночью ; на границе ; [произошло|случилось] что-то страшное}
 r: {ночью ; на границе ; что-то страшное [произошло|случилось]}
 E: Something terrible happened on the border during the night.
-e: {[during the night|at night|in the night|overnight|last night] ; something [terrible|horrible|awful|dreadful] happened ; [on|at] the border}
+e: {[during the night|at night|in the night|overnight|last night] ; something [terrible|horrible|awful|dreadful|scary] happened ; [on|at] the border}
 D: 2
 W: 46 8 59
 
 R: Боевики что-то требуют, но мы не знаем что.
 r: Боевики [что-то требуют|требуют что-то|чего-то требуют|требуют чего-то], но [мы|] не знаем, [что|чего]
 E: The militants are demanding something, but we don't know what.
-e: The [militants|fighters|insurgents] [are demanding|demand] something, but we [do not know|have no idea] what
+e: The [militants|fighters|insurgents] [are demanding|demand] something, but we [do not know|have no idea] [what|what it is]
 D: 2
 W: 0 62
 
@@ -288,7 +298,8 @@ r: [Мой|] дедушка служил когда-то на этой гран�
 r: [Мой дедушка раньше|Раньше мой дедушка|Дедушка раньше|Раньше дедушка] служил на этой границе
 E: My grandfather once served on this border.
 e: [My grandfather|My grandpa|Grandpa|Grandfather] [once served|used to serve] [on|at] [this|that] border
-e: At one time [my grandfather|my grandpa|grandpa] served [on|at] [this|that] border
+e: {At one time ; [my grandfather|my grandpa|grandpa] served [on|at] [this|that] border}
+e: Once [my grandfather|my grandpa|grandpa] served [on|at] [this|that] border
 D: 2
 W: 8
 
@@ -305,9 +316,10 @@ D: 2
 W: 70 69 48 73
 
 R: Кто-то уже взял на себя ответственность за нападение на школу.
+r: Ответственность за нападение на школу [уже кто-то|кто-то уже] взял на себя
 E: Someone has already claimed responsibility for the attack on the school.
-e: [Someone|Somebody] [has already claimed|already claimed|has already taken|already took|has already accepted|already accepted] responsibility for the attack on the school
-e: [Someone|Somebody] [has claimed|claimed|has taken|took] responsibility for the attack on the school already
+e: [Someone|Somebody] [has already claimed|already claimed|has already taken|already took|has already accepted|already accepted] responsibility for the [attack|assault] on the school
+e: [Someone|Somebody] [has claimed|claimed|has taken|took] responsibility for the [attack|assault] on the school already
 D: 3
 W: 30 29 24
 
@@ -324,7 +336,7 @@ W: 3
 R: Солдаты защищали деревню от боевиков.
 r: Солдаты защищали село от боевиков
 E: The soldiers were defending the village against the militants.
-e: The soldiers [were defending|defended|were protecting|protected] the village [from|against] the [militants|fighters|insurgents]
+e: The soldiers [were defending|defended|were protecting|protected] the village [from|against] [the|] [militants|fighters|insurgents]
 D: 1
 W: 21 0
 
@@ -335,8 +347,10 @@ r: Никого, кроме нас, там не было
 r: {Там не было никого ; кроме нас}
 r: {Никого там не было ; кроме нас}
 E: There was no one there except us.
-e: There was [no one|nobody|not anyone] there [except|but|besides|except for|apart from|other than] us
+e: There was [no one|nobody|not anyone|not anybody] there [except|but|besides|except for|apart from|other than] us
+e: There was [no one|nobody] [but|except|except for|besides] us there
 e: [No one|Nobody] was there [except|but|besides|except for|apart from|other than] us
+e: [No one|Nobody] [except|but|besides|except for|apart from|other than] us was there
 e: [Except for|Apart from|Besides|Other than] us, there was [no one|nobody] there
 e: [Except for|Apart from|Besides|Other than] us, [no one|nobody] was there
 D: 1
@@ -347,6 +361,8 @@ r: Почему [вы отказались|ты отказался|ты отка
 E: Why did you turn down our offer?
 e: Why did you [turn down|refuse|reject|decline] our [offer|proposal]
 e: Why did you turn our [offer|proposal] down
+e: Why have you [turned down|refused|rejected|declined] our [offer|proposal]
+e: Why have you turned our [offer|proposal] down
 D: 2
 W: 32
 
@@ -355,7 +371,7 @@ r: Кроме денег, боевики [потребовали|требова�
 r: Боевики, кроме денег, [потребовали|требовали] [самолёт и переводчика|переводчика и самолёт]
 r: Боевики [потребовали|требовали], кроме денег, [самолёт и переводчика|переводчика и самолёт]
 E: Besides money, the militants demanded a plane and an interpreter.
-e: [Besides|In addition to|Apart from|Aside from|As well as] [money|the money], the [militants|fighters|insurgents] demanded [a plane|an airplane|an aircraft] and [an interpreter|a translator]
+e: [Besides|In addition to|Apart from|Aside from|As well as] [money|the money], the [militants|fighters|insurgents] [demanded|also demanded] [a plane|an airplane|an aircraft] and [an interpreter|a translator]
 e: The [militants|fighters|insurgents] demanded [a plane|an airplane|an aircraft] and [an interpreter|a translator] [in addition to|besides|as well as] [money|the money]
 D: 2
 W: 22 0 62
@@ -364,8 +380,10 @@ R: Власти готовы к переговорам при условии, ч
 r: Власти готовы [к переговорам|начать переговоры|вести переговоры] при условии, что [никто из заложников не пострадает|ни один из заложников не пострадает|заложники не пострадают]
 r: При условии, что [никто из заложников не пострадает|ни один из заложников не пострадает|заложники не пострадают], власти готовы [к переговорам|начать переговоры|вести переговоры]
 E: The authorities are ready for talks on condition that none of the hostages are harmed.
-e: The authorities are [ready|prepared] [for talks|for negotiations|to negotiate|to hold talks|to start talks|to begin talks] [on condition that|on the condition that|provided that|providing that|as long as] [none of the hostages [is|are|gets|get] [hurt|harmed|injured]|no hostages [are|get] [hurt|harmed|injured]|no hostage [is|gets] [hurt|harmed|injured]]
-e: [On condition that|On the condition that|Provided that|Providing that|As long as] [none of the hostages [is|are|gets|get] [hurt|harmed|injured]|no hostages [are|get] [hurt|harmed|injured]|no hostage [is|gets] [hurt|harmed|injured]], the authorities are [ready|prepared] [for talks|for negotiations|to negotiate|to hold talks|to start talks|to begin talks]
+e: The authorities are [ready|prepared] [for talks|for negotiations|to negotiate|to hold talks|to start talks|to begin talks] [on condition that|on the condition that|provided that|providing that|provided|providing|as long as] [none of the hostages [is|are|gets|get] [hurt|harmed|injured]|no hostages [are|get] [hurt|harmed|injured]|no hostage [is|gets] [hurt|harmed|injured]]
+e: The authorities are willing [to negotiate|to hold talks|to start talks|to begin talks] [on condition that|on the condition that|provided that|providing that|provided|providing|as long as] [none of the hostages [is|are|gets|get] [hurt|harmed|injured]|no hostages [are|get] [hurt|harmed|injured]|no hostage [is|gets] [hurt|harmed|injured]]
+e: [On condition that|On the condition that|Provided that|Providing that|Provided|Providing|As long as] [none of the hostages [is|are|gets|get] [hurt|harmed|injured]|no hostages [are|get] [hurt|harmed|injured]|no hostage [is|gets] [hurt|harmed|injured]], the authorities are [ready|prepared] [for talks|for negotiations|to negotiate|to hold talks|to start talks|to begin talks]
+e: [On condition that|On the condition that|Provided that|Providing that|Provided|Providing|As long as] [none of the hostages [is|are|gets|get] [hurt|harmed|injured]|no hostages [are|get] [hurt|harmed|injured]|no hostage [is|gets] [hurt|harmed|injured]], the authorities are willing [to negotiate|to hold talks|to start talks|to begin talks]
 D: 3
 W: 5 37 68 66 14 57
 
@@ -382,8 +400,8 @@ W: 65
 R: Полиции удалось предотвратить нападение на аэропорт.
 r: Полиция [смогла|сумела] предотвратить нападение на аэропорт
 E: The police managed to prevent an attack on the airport.
-e: The police [managed to|were able to] [prevent|avert] [an|the] attack on the airport
-e: The police succeeded in [preventing|averting] [an|the] attack on the airport
+e: [The|] police [managed to|were able to] [prevent|avert] [an|the] [attack|assault] on the airport
+e: [The|] police succeeded in [preventing|averting] [an|the] [attack|assault] on the airport
 D: 2
 W: 65 42 24
 
@@ -400,7 +418,8 @@ R: Как вам удалось спасти столько людей?
 r: Как [вам|тебе] удалось спасти [столько [людей|человек|народу]|так много [людей|народу]]
 r: Как [вы смогли|ты смог|ты смогла|вы сумели|ты сумел|ты сумела] спасти [столько [людей|человек|народу]|так много [людей|народу]]
 E: How did you manage to save so many people?
-e: How [did you manage to|were you able to] [save|rescue] so many people
+e: How [did you manage to|were you able to] [save|rescue] [so|that] many people
+e: How did you succeed in [saving|rescuing] [so|that] many people
 D: 2
 W: 65 54
 
@@ -420,5 +439,6 @@ r: Боевики захватили школу, но сотрудники по�
 E: The militants seized the school, but police officers managed to get all the children out of the building.
 e: The [militants|fighters|insurgents] [seized|captured|took over] the school, but [police officers|the police officers|the police] [managed to|were able to] [get|bring|lead|take] all [of|] the [children|kids] out of the building
 e: The [militants|fighters|insurgents] [seized|captured|took over] the school, but [police officers|the police officers|the police] succeeded in [getting|bringing|leading|taking] all [of|] the [children|kids] out of the building
+e: The [militants|fighters|insurgents] [seized|captured|took over] the school, but [police officers|the police officers|the police] [managed to evacuate|were able to evacuate|succeeded in evacuating] all [of|] the [children|kids] from the building
 D: 3
 W: 0 18 65 51

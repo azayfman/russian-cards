@@ -17,7 +17,7 @@ lists, then OpenRussian, then the words around a form with two readings). Withou
 cannot settle, the word stays unmarked. A word of the lesson named on a W: line is kept as its number in data/course.json;
 a word of another lesson as "lesson.number". --report lists the words that stayed without a stress mark.
 """
-import sys, os, io, re, json, glob, hashlib, base64, unicodedata
+import sys, os, io, re, json, glob, hashlib, base64, unicodedata, time
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 
@@ -114,6 +114,14 @@ def words_of(tokens, lesson, where):
         w = num if les == str(lesson) else f'{les}.{num}'
         if w not in out: out.append(w)
     return out
+# A word named on a W: line appears in its sentence in some form (the start of one of its words). When most of a lesson's do not,
+# its numbers point at the wrong entries: the word list in data/course.json changed under them, and the W: lines need renumbering.
+def _stems(ru):
+    t = re.sub(r'\([^)]*\)|\[[^\]]*\]|\+\s*\w+\.?', ' ', ru.replace(A, '').lower().replace('ё', 'е'))
+    return [w[:4 if len(w) >= 5 else 3] for w in re.findall('[а-я]+', t) if len(w) >= 3]
+def named_in(sentence, ru):
+    st = _stems(ru); sw = re.findall('[а-я]+', sentence.replace(A, '').lower().replace('ё', 'е'))
+    return not st or any(w.startswith(s) for s in st for w in sw)
 
 # ---------------------------------------------------------------- reading one source file
 def read_file(path, lesson, secs, items, used, seen, stats):
@@ -149,7 +157,9 @@ def read_file(path, lesson, secs, items, used, seen, stats):
         d = it.get('D')
         if d not in (1, 2, 3): d = 1 if len(w) <= 5 else 2 if len(w) <= 10 else 3; warn(where, f'{"no D: line" if it.get("D") is None else "D: is not 1, 2 or 3"}: taken as {d} from the length')
         if not re.search('[' + A + ']', R): R = stressed(R, where)
-        items.append([ident(w, used), si, R, E, pats['r'], pats['e'], d, it.get('N', '').strip(), words_of(it.get('W', []), lesson, where)])
+        ws = words_of(it.get('W', []), lesson, where)
+        for x in ws if VOCAB is not None else []: les, _, num = str(x).rpartition('.'); stats['wn'] += 1; stats['wmiss'] += not named_in(R, VOCAB[les or str(lesson)][int(num)][0])
+        items.append([ident(w, used), si, R, E, pats['r'], pats['e'], d, it.get('N', '').strip(), ws])
     for ln, raw in enumerate(text.split('\n'), 1):
         line = raw.strip()
         if not line: close(); continue
@@ -173,6 +183,16 @@ def read_file(path, lesson, secs, items, used, seen, stats):
     close()
 
 # ---------------------------------------------------------------- build
+def save_json(path, obj):
+    """Written whole or not at all. A file another program holds for a moment (Windows answers Errno 22 or 13) is tried again."""
+    text = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
+    for i in range(6):
+        try:
+            with io.open(path + '.tmp', 'w', encoding='utf-8', newline='\n') as f: f.write(text)
+            os.replace(path + '.tmp', path); return
+        except OSError:
+            if i == 5: raise
+            time.sleep(.5)
 groups = {}
 for path in sorted(glob.glob(os.path.join(SRC, '*.txt'))):
     m = re.match(r'^t(\d+)([a-z]?)\.txt$', os.path.basename(path))
@@ -180,13 +200,15 @@ for path in sorted(glob.glob(os.path.join(SRC, '*.txt'))):
     groups.setdefault(int(m.group(1)), []).append((m.group(2), path))
 os.makedirs(OUT, exist_ok=True)
 index = {'v': 1, 'total': 0, 'lessons': {}}; keep = {'index.json'}; seen = {}
-stats = {'read': 0, 'skipped': 0, 'dups': 0, 'badpat': 0, 'unread': 0}; tot_d = [0, 0, 0]; tot_secs = 0; tot_pat = 0; files = 0; bare_words = []
+stats = {'read': 0, 'skipped': 0, 'dups': 0, 'badpat': 0, 'unread': 0, 'wn': 0, 'wmiss': 0}; tot_d = [0, 0, 0]; tot_secs = 0; tot_pat = 0; files = 0; bare_words = []
 for n in sorted(groups):
-    secs, items, used = [], [], set()
+    secs, items, used = [], [], set(); w0 = (stats['wn'], stats['wmiss'])
     for _, path in sorted(groups[n]):
         files += 1
         try: read_file(path, n, secs, items, used, seen, stats)
         except Exception as e: warn(os.path.basename(path), f'the rest of the file was left out ({type(e).__name__}: {e})'); stats['unread'] += 1
+    wn, wm = stats['wn'] - w0[0], stats['wmiss'] - w0[1]
+    if wn >= 10 and wm > wn / 2: warn(f't{n}', f'{wm} of {wn} words named on W: lines are not in their sentences: the numbers look shifted (did the word list in data/course.json change?)')
     if not items: continue
     live = [i for i in range(len(secs)) if any(it[1] == i for it in items)]      # a section whose items were all left out is not listed
     for it in items: it[1] = live.index(it[1])
@@ -194,13 +216,13 @@ for n in sorted(groups):
     cnt = [[0, 0, 0] for _ in secs]; sid = [['', '', ''] for _ in secs]
     for it in items: cnt[it[1]][it[6] - 1] += 1; sid[it[1]][it[6] - 1] += it[0]; tot_d[it[6] - 1] += 1; tot_pat += len(it[4]) + len(it[5])
     fn = f't{n}.json'; keep.add(fn); tot_secs += len(secs)
-    json.dump({'n': n, 'secs': secs, 'items': items}, io.open(os.path.join(OUT, fn), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
+    save_json(os.path.join(OUT, fn), {'n': n, 'secs': secs, 'items': items})
     index['lessons'][str(n)] = {'n': len(items), 'd': [sum(c[i] for c in cnt) for i in range(3)], 'secs': [s + [sum(c), c, i] for s, c, i in zip(secs, cnt, sid)]}
     for it in items: bare_words += [t.lower() for t in re.findall('[а-яёА-ЯЁ' + A + ']+', it[2]) if sum(ch in 'аеёиоуыэюяАЕЁИОУЫЭЮЯ' for ch in t) >= 2 and A not in t and 'ё' not in t.lower()]
     index['total'] += len(items)
 for f in os.listdir(OUT):
     if re.match(r'^t\d+\.json$', f) and f not in keep: os.remove(os.path.join(OUT, f))
-json.dump(index, io.open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
+save_json(os.path.join(OUT, 'index.json'), index)
 
 bare_set = sorted(set(bare_words))
 print(f"translation sentences {index['total']} in {len(index['lessons'])} lessons and {tot_secs} sections, from {files} files | difficulty 1/2/3 = {'/'.join(map(str, tot_d))} | {tot_pat} patterns"

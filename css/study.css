@@ -8,7 +8,7 @@
 .study-tools{justify-content:space-between}
 .coach-links .chip{justify-content:center;flex:1;white-space:nowrap;padding:10px 6px;font-size:14px;min-height:42px}
 .study-tools [aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
-.read-jumps{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);padding:6px 0;margin:0 0 10px;gap:6px}
+.read-jumps{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding:6px 0;margin:0 0 10px;gap:6px}
 .read-jumps .chip{min-height:38px;flex:1;justify-content:center;white-space:nowrap;padding:7px}
 .pq{scroll-margin-top:62px}
 .grammar-help{border-top:1px solid var(--line);margin-top:10px;padding-top:6px}

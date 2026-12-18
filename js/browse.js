@@ -128,7 +128,7 @@ export async function openCard(id, keepScroll) {
     ${nd ? `<div class="mod">Declension</div><div class="panel">${nounTable(nd)}</div>` : ''}${ad ? `<div class="mod">Forms</div><div class="panel" style="overflow-x:auto">${adjTable(ad)}</div>` : ''}
     ${ex || c.ex ? `<div class="mod">Example</div><div class="panel"><div class="ru" style="font:600 19px/1.35 var(--fr)">${ruH(ex ? ex[0] : c.ex)}</div><div style="color:var(--mute);margin-top:4px">${esc(ex ? ex[1] : c.exEn || '')}</div><button class="chip" style="margin-top:10px" data-act="say" data-say="${esc(ex ? ex[0] : c.ex)}" data-force="1">${ic('speaker')}Listen</button></div>` : ''}
     ${skillPanel(c)}<div class="mod">Schedule</div><p class="note" style="margin-top:0"><i class="dot ${k}" style="display:inline-block;margin-right:7px;vertical-align:0"></i>${cardInfo(id)}</p><div id="chist" data-id="${esc(id)}"></div>
-    <div class="quick" style="margin-top:12px"><button class="chip${s.st ? ' on' : ''}" data-act="cstar" data-id="${esc(id)}">${ic('star')}${s.st ? 'Starred' : 'Star'}</button><button class="chip${s.fl ? ' on' : ''}" data-act="cflag" data-id="${esc(id)}" ${s.fl ? `style="background:${FLAGS[s.fl][1]};color:#fff"` : ''}>${ic('flag')}${s.fl ? FLAGS[s.fl][0] : 'Flag'}</button><button class="chip${s.su ? ' on' : ''}" data-act="csusp" data-id="${esc(id)}">${ic('noeye')}${s.su ? 'Suspended' : 'Suspend'}</button><button class="chip" data-act="cknown" data-id="${esc(id)}">${ic('check')}Mark known</button><button class="chip" data-act="cdue" data-id="${esc(id)}" data-d="0">${ic('clock')}Due today</button><button class="chip" data-act="cdue" data-id="${esc(id)}" data-d="7">+7 days</button><button class="chip" data-act="creset" data-id="${esc(id)}">${ic('undo')}Reset</button>${c.custom ? `<button class="chip" data-act="cedit" data-id="${esc(id)}">${ic('pencil')}Edit</button><button class="chip" data-act="cdel" data-id="${esc(id)}">${ic('trash')}Delete</button>` : ''}</div>
+    <div class="quick" style="margin-top:12px"><button class="chip${s.st ? ' on' : ''}" data-act="cstar" data-id="${esc(id)}">${ic('star')}${s.st ? 'Starred' : 'Star'}</button><button class="chip${s.fl ? ' on' : ''}" data-act="cflag" data-id="${esc(id)}" ${s.fl ? `style="background:${FLAGS[s.fl][1]};color:#fff"` : ''}>${ic('flag')}${s.fl ? FLAGS[s.fl][0] : 'Flag'}</button><button class="chip${s.su ? ' on' : ''}" data-act="csusp" data-id="${esc(id)}">${ic('noeye')}${s.su ? 'Suspended' : 'Suspend'}</button><button class="chip" data-act="cknown" data-id="${esc(id)}">${ic('check')}Mark known</button><button class="chip" data-act="cdue" data-id="${esc(id)}" data-d="0">${ic('clock')}Due today</button><button class="chip" data-act="cdue" data-id="${esc(id)}" data-d="7">+7 days</button><button class="chip" data-sact="creset" data-id="${esc(id)}">${ic('undo')}Reset</button>${c.custom ? `<button class="chip" data-act="cedit" data-id="${esc(id)}">${ic('pencil')}Edit</button><button class="chip" data-act="cdel" data-id="${esc(id)}">${ic('trash')}Delete</button>` : ''}</div>
     <div class="mod">My note</div><textarea class="inp" id="cnote" data-id="${esc(id)}" placeholder="A mnemonic, an example, anything that helps. It shows on the back of the card.">${esc(s.no || '')}</textarea>`;
   };
   // A card opened from another drawer (the search, a lesson, another card) goes on top of it; coming back draws this card afresh.
@@ -164,18 +164,6 @@ export function deckChoice(later) {
     const o = document.createElement('option'); o.value = String(id); o.textContent = name; sel.insertBefore(o, sel.lastElementChild); sel.value = String(id); return id; };      // the next card goes to the same deck without asking again
   return later ? { make } : make();
 }
-// Decks from a backup or another device. One whose name is known here is that deck; another deck under an id used here gets a new id. Their incoming cards follow.
-export function mergeDecks(decks, custom) {
-  const map = new Map();
-  for (const d of Array.isArray(decks) ? decks : []) {
-    if (!d || typeof d !== 'object' || typeof d.id !== 'number' || typeof d.name !== 'string') continue;
-    const same = customDecks().find(x => x.name === d.name);
-    if (same) { if (same.id !== d.id) map.set(d.id, same.id); continue; }
-    if (customDecks().some(x => x.id === d.id)) { const id = newDeckId(); map.set(d.id, id); ST.decks.push({ id, name: d.name }); } else ST.decks.push({ id: d.id, name: d.name });
-  }
-  if (map.size) for (const u of Array.isArray(custom) ? custom : []) if (u && typeof u === 'object' && map.has(u.deck)) u.deck = map.get(u.deck);
-  return map;
-}
 export function newCustom(ru, en, deck, ex, exEn) {
   ru = stressed(ru); en = en.trim(); if (!ru || !en) return null;
   const u = { id: 'u:' + uid(), ru, en, deck: deck || CUSTOM0 }; if (ex && ex.trim()) { u.ex = stressed(ex); if (exEn) u.exEn = exEn.trim(); }
@@ -183,6 +171,7 @@ export function newCustom(ru, en, deck, ex, exEn) {
 }
 export function editCustom(id, ru, en, deck, ex, exEn) {
   const u = ST.custom.find(x => x.id === id); if (!u) return false; ru = stressed(ru); en = en.trim(); if (!ru || !en) return false;
+  if (norm(ru) !== norm(u.ru) && en.toLowerCase() !== u.en.trim().toLowerCase()) delete ST.cards[id];
   removeCustom(id); Object.assign(u, { modified:Date.now(), ru, en, deck: deck || u.deck || CUSTOM0, ex: ex && ex.trim() ? stressed(ex) : undefined, exEn: exEn && exEn.trim() ? exEn.trim() : undefined }); addCustom(u); if (!S.lessons.includes(u.deck)) S.lessons.push(u.deck); save(); return true;
 }
 // Your own cards go with everything that points at them: their schedule, and their rows in the Mistake notebook and the word pairs.
@@ -235,7 +224,7 @@ export function parseLines(text) {
     for (const r of rows) add(r[0], width > 2 || r.length <= 2 ? r[1] : r.slice(1).join(sep === ',' ? ', ' : '; '));
     return out;
   }
-  for (let line of lines) { line = line.trim(); let m = [line]; for (const sp of [/\s+=\s+|=/, /\s+[–—]\s+|\s+-\s+/, /\s*;\s*/, /\s*,\s*/]) { if (m.length >= 2) break; const i = line.search(sp); if (i > 0) { const mm = sp.exec(line); m = [line.slice(0, i), line.slice(i + mm[0].length)]; } } if (m.length < 2) { out.skipped++; continue; } add(m[0].replace(/^"|"$/g, ''), m[1].replace(/^"|"$/g, '')); }
+  for (let line of lines) { line = line.trim(); let m = line.includes('\t') ? line.split('\t').filter(x => x.trim()) : [line]; for (const sp of [/\s+=\s+|=/, /\s+[–—]\s+|\s+-\s+/, /\s*;\s*/, /\s*,\s*/]) { if (m.length >= 2) break; const i = line.search(sp); if (i > 0) { const mm = sp.exec(line); m = [line.slice(0, i), line.slice(i + mm[0].length)]; } } if (m.length < 2) { out.skipped++; continue; } add(m[0].replace(/^"|"$/g, ''), m[1].replace(/^"|"$/g, '')); }
   return out;
 }
 // A file's text in whatever encoding it came in: UTF-8 first, UTF-16 by its mark, else the Windows Cyrillic code page that Excel uses in a Russian locale.
@@ -262,10 +251,12 @@ Object.assign(SACT, {
   importFile() {
     const f = $('#acf') && $('#acf').files[0]; if (!f) { toast('Choose a file first', '', 'info'); return; }
     const d = deckChoice(true); if (!d) return;
-    readText(f).then(t => { const rows = parseLines(t); let n = 0, id = null; if (rows.length) { id = d.make(); for (const [a, b] of rows) if (newCustom(a, b, id)) n++; }
-      if (!n) { toast('No cards found in that file', 'One card per line: Russian, then English, separated by a tab or a comma', 'info'); sfx('err'); return; }
-      save(); closeSheet(); toast(plural(n, 'card') + ' imported', 'In “' + lessonName(id) + '”' + (rows.skipped ? ' · ' + plural(rows.skipped, 'line') + ' without Russian skipped' : ''), 'check'); sfx('done'); }).catch(() => { toast('Could not read that file', '', 'info'); sfx('err'); });
+    readText(f).then(t => { const have = new Set(ST.custom.map(u => norm(u.ru) + '|' + u.en.trim().toLowerCase())), rows = parseLines(t), fresh = rows.filter(([a, b]) => !have.has(norm(stressed(a)) + '|' + b.trim().toLowerCase())), dup = rows.length - fresh.length; let n = 0, id = null;
+      if (fresh.length) { id = d.make(); for (const [a, b] of fresh) if (newCustom(a, b, id)) n++; }
+      if (!n) { toast(dup ? 'Every card in that file is here already' : 'No cards found in that file', dup ? plural(dup, 'card') + ' skipped' : 'One card per line: Russian, then English, separated by a tab or a comma', 'info'); sfx('err'); return; }
+      save(); closeSheet(); toast(plural(n, 'card') + ' imported', 'In “' + lessonName(id) + '”' + (dup ? ' · ' + dup + ' already here' : '') + (rows.skipped ? ' · ' + plural(rows.skipped, 'line') + ' without Russian skipped' : ''), 'check'); sfx('done'); }).catch(() => { toast('Could not read that file', '', 'info'); sfx('err'); });
   },
+  creset(el) { confirmTap(el, () => { const id = el.dataset.id; resetCards([id]); toast('Progress reset for this card', 'It is a new card again'); sfx('seg'); openCard(id, true); }); },
   bulkDel(el) { confirmTap(el, () => { const ids = brList().filter(c => c.custom).map(c => c.id); deleteCustoms(ids); closeSheet(); toast(plural(ids.length, 'card') + ' deleted', '', 'check'); sfx('seg'); hooks.refresh(); }); },
   deckRen(el) {
     const n = +el.dataset.n, d = ST.decks.find(x => x.id === n); if (!d) return; const name = (prompt('New name of the deck', d.name) || '').trim(); if (!name || name === d.name) return;

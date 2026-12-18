@@ -1,6 +1,6 @@
 // Course data: lessons, vocabulary, verbs, the dictionary tables and the recording index.
 import { plain, norm, headword, sayClean, recKeys } from './util.js';
-import { ST, S } from './store.js';
+import { ST, S, META, save } from './store.js';
 
 export let D = null;                    // raw course.json
 export const CARDS = {};                // id -> card
@@ -8,6 +8,7 @@ export const byL = {};                  // lesson -> official vocabulary cards (
 export const byLx = {};                 // lesson -> "come across" cards (may point at official cards of other lessons)
 export const verbHome = {};             // infinitive -> first lesson
 export const byKey = {};                // normalised Russian -> [cards]
+export const ALIAS = {};                // old card id -> new id: a corrected entry, or a come-across word that is now an official card
 export let AUDIO = { w: {}, credits: [] };
 export let DICT = null;
 export const PRON = ['я', 'ты', 'он / она', 'мы', 'вы', 'они'], PSAY = ['я', 'ты', 'он', 'мы', 'вы', 'они'];
@@ -25,11 +26,12 @@ export async function loadData() {
   D = course; AUDIO = audio; indexData();
   return D;
 }
-export async function loadDict() { if (!DICT) DICT = await getJSON('data/dict.json').catch(() => ({ n: {}, a: {} })); return DICT; }
+// A file that failed to load gives an empty stand-in for this call only: it is not kept, so the next call tries again.
+export async function loadDict() { if (!DICT) DICT = await getJSON('data/dict.json').catch(() => null); return DICT || { n: {}, a: {} }; }
 let SENT = null;
-export async function loadSentences() { if (!SENT) SENT = await getJSON('data/sentences.json').catch(() => ({})); return SENT; }
+export async function loadSentences() { if (!SENT) SENT = await getJSON('data/sentences.json').catch(() => null); return SENT || {}; }
 let GRAM = null;
-export async function loadGrammar() { if (!GRAM) GRAM = await getJSON('data/grammar.json').catch(() => ({ lessons: {}, ref: [] })); return GRAM; }
+export async function loadGrammar() { if (!GRAM) GRAM = await getJSON('data/grammar.json').catch(() => null); return GRAM || { lessons: {}, ref: [] }; }
 
 function put(c) { CARDS[c.id] = c; (byKey[c.key] ??= []).push(c); return c; }
 export function addCustom(u) {
@@ -41,33 +43,58 @@ export function removeCustom(id) {
   const c = CARDS[id]; if (!c) return;
   delete CARDS[id]; byL[c.n] = (byL[c.n] || []).filter(x => x.id !== id); byKey[c.key] = (byKey[c.key] || []).filter(x => x.id !== id);
 }
+// Words of an English gloss that say what it means (not «the», «to», «smth»): two glosses that share one name the same sense.
+const STOPW = new Set('the and for with from one its his her not also very smb smth someone something about into out off etc'.split(' '));
+const glossWords = en => new Set((String(en).toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').match(/[a-z]{3,}/g) || []).filter(w => !STOPW.has(w)));
+const sameSense = (a, b) => { const A = glossWords(a); for (const w of glossWords(b)) if (A.has(w)) return true; return false; };
 function indexData() {
   for (const k of Object.keys(CARDS)) delete CARDS[k];
-  for (const o of [byL, byLx, verbHome, byKey]) for (const k of Object.keys(o)) delete o[k];
+  for (const o of [byL, byLx, verbHome, byKey, ALIAS]) for (const k of Object.keys(o)) delete o[k];
+  Object.assign(ALIAS, D.alias || {});
   // official vocabulary
   for (const n in D.vocab) D.vocab[n].forEach((r, i) => {
     const [ru, en, k, pos, x] = r; let id = 'v:' + n + ':' + plain(ru);
     if (CARDS[id]) id += '#' + i;
-    const c = put({ id, t: 'v', n: +n, h: +n, k: k || 0, ru, en, pos, key: norm(ru), lem: x && x.l, g: x && x.g, vs: x && x.v });
+    const c = put({ id, t: 'v', n: +n, h: +n, k: k || 0, ru, en, pos, key: norm(ru), lem: x && x.l, g: x && x.g, vs: x && x.v, ex: x && x.ex && x.ex[0], exEn: x && x.ex && x.ex[1] });
     (byL[n] ??= []).push(c);
   });
-  // "come across" words: one card per distinct word; a word that is official somewhere reuses that card
-  const official = {}; for (const id in CARDS) { const c = CARDS[id]; (official[c.key] ??= c); }
+  // "come across" words: one card per distinct word. A word that is official somewhere reuses that card: the one with the same
+  // Russian, or else the same headword («вре́мя» is «вре́мя (neut.)»), and of those the one whose English shares a word with the row's
+  // («но́мер — hotel room» is the lesson 35 card, not «но́мер — number»). A row with no such card is a card of its own.
+  const official = {}, byHead = {};
+  for (const id in CARDS) { const c = CARDS[id]; (official[c.key] ??= []).push(c); (byHead[norm(headword(c.ru))] ??= []).push(c); }
+  const officialFor = (key, ru, en) => { const same = official[key] || [], all = [...same, ...(byHead[norm(headword(ru))] || []).filter(c => !same.includes(c))]; return all.find(c => sameSense(c.en, en)) || same[0]; };
   for (const n in D.extra || {}) D.extra[n].forEach(r => {
     const [ru, en, , pos, x] = r, key = norm(ru);
-    let c = official[key] || CARDS['x:' + key];
+    let c = officialFor(key, ru, en) || CARDS['x:' + key];
     if (!c) c = put({ id: 'x:' + key, t: 'v', n: +n, h: +n, k: 2, ru, en, pos, key, lem: x && x.l, g: x && x.g, vs: x && x.v, seen: [] });
+    else if (c.k !== 2) ALIAS['x:' + key] ??= c.id;                  // a come-across card of an earlier build: its progress goes to the official card
     if (c.k === 2 && !c.seen.includes(+n)) c.seen.push(+n);
     const L = (byLx[n] ??= []); if (!L.includes(c)) L.push(c);
   });
-  // verbs
+  // verbs: at home in the first lesson that lists them, or else the first "come across" list that names them
   for (const n in D.vl) for (const inf of D.vl[n]) verbHome[inf] ??= +n;
+  for (const n in D.vx || {}) for (const inf of D.vx[n]) verbHome[inf] ??= +n;
   for (const inf in D.verbs) {
     const vb = D.verbs[inf], h = verbHome[inf] || 0;
     put({ id: 'c:' + inf, t: 'c', n: h, h, k: 0, inf, vb, ru: vb.i, en: vb.en, pos: 'v', key: 'c:' + inf });
     vb.np.forEach((f, i) => { if (f) put({ id: 'f:' + inf + ':' + i, t: 'f', n: h, h, k: 0, inf, vb, i, f, ru: PRON[i] + ' ' + f, en: vb.en, pos: 'v', key: 'f:' + inf + ':' + i }); });
   }
   const del = new Set(ST.del); ST.custom = ST.custom.filter(u => !del.has(u.id)); ST.custom.forEach(addCustom);
+  migrateIds();
+}
+// Progress saved under an old card id moves to the new one, unless the new card has progress of its own. Called after loading
+// the course and after a backup or sync brings in saved data.
+export function migrateIds() {
+  const ev = META.evidence && META.evidence.cards; let moved = 0;
+  for (const o in ALIAS) {
+    let n = ALIAS[o]; for (let i = 0; i < 9 && ALIAS[n] && !CARDS[n]; i++) n = ALIAS[n];      // an alias of an alias
+    if (CARDS[o] || !CARDS[n]) continue;
+    if (ST.cards[o]) { if (!ST.cards[n]) ST.cards[n] = ST.cards[o]; delete ST.cards[o]; moved++; }
+    if (ev && ev[o]) { if (!ev[n]) ev[n] = ev[o]; delete ev[o]; moved++; }
+  }
+  if (moved) save('both');
+  return moved;
 }
 
 export const LESSONS = () => Object.keys(D.vocab).map(Number).sort((a, b) => a - b);
@@ -92,13 +119,13 @@ export function deckCards(sel, opts = {}) {
   const ls = [...lessons].sort((a, b) => a - b);
   for (const n of ls) {
     if (types.v) for (const c of byL[n] || []) { if (c.k === 1 && !subs) continue; add(c); }
-    if ((types.c || types.f) && D.vl[n]) for (const inf of D.vl[n]) {
+    if (types.c || types.f) for (const inf of [...(D.vl[n] || []), ...(extras && D.vx ? D.vx[n] || [] : [])]) {      // verbs met only in "come across" lists with them
       if (seenVerb.has(inf)) continue; seenVerb.add(inf);
       if (types.c) add(CARDS['c:' + inf]);
       if (types.f) for (let i = 0; i < 6; i++) { const c = CARDS['f:' + inf + ':' + i]; c && add(c); }
     }
+    if (types.v && extras) for (const c of byLx[n] || []) { if (c.k === 1 && !subs) continue; add(c); }      // each lesson's "come across" words right after its own
   }
-  if (types.v && extras) for (const n of ls) for (const c of byLx[n] || []) add(c);
   return opts.filter ? out.filter(opts.filter) : out;
 }
 export const lessonCards = (n, types) => deckCards({ lessons: [n], types: types || S.types });
@@ -120,9 +147,29 @@ export const audioCount = () => Object.keys(AUDIO.w).length;
 export const audioFiles = () => Object.values(AUDIO.w).map(a => 'audio/w/' + a[0] + '.mp3');
 
 // ----- search
+// Best matches first: the headword itself or a form of it (a verb's, or a noun's or adjective's once dict.json is loaded: «книги»),
+// then a whole English meaning («ear» is ухо before ясный), a headword that starts with the query, a whole English word,
+// and last any substring. Ties keep the list's order. An apostrophe typed for stress («молоко'») is ignored.
+const FORMS_OF = new WeakMap();
+function formsOf(c) {
+  let f = FORMS_OF.get(c); if (f) return f;
+  const d = c.t !== 'v' && c.vb ? [...c.vb.np, ...c.vb.pa, ...(c.vb.im || [])] : DICT && c.lem ? (DICT.n[c.lem] ? [...DICT.n[c.lem][3], ...DICT.n[c.lem][4]] : DICT.a[c.lem] ? DICT.a[c.lem][2].flat() : []) : [];
+  f = new Set(d.filter(Boolean).map(norm)); if (DICT || c.t !== 'v') FORMS_OF.set(c, f); return f;
+}
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function searchCards(q, pool) {
-  const nq = norm(q).trim(); if (!nq) return pool;
-  return pool.filter(c => norm(c.ru).includes(nq) || c.en.toLowerCase().includes(nq) || (c.t !== 'v' && c.vb && [...c.vb.np, ...c.vb.pa].some(f => f && norm(f).includes(nq))));
+  const nq = norm(q).replace(/['’`]/g, '').replace(/\s+/g, ' ').trim(); if (!nq) return pool;
+  const bare = nq.replace(/^to /, ''), word = new RegExp('(^|[^a-z])' + reEsc(nq) + '($|[^a-z])');
+  const score = c => {
+    const ru = norm(c.ru), h = norm(headword(c.ru)), en = c.en.toLowerCase(), fs = formsOf(c);
+    if (h === nq || ru === nq || fs.has(nq)) return 6;
+    if (en.replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').split(/[,;/]/).some(m => m.trim().replace(/^to /, '') === bare)) return 5;
+    if (h.startsWith(nq)) return 4;
+    if (word.test(en)) return 3;
+    if (ru.includes(nq) || [...fs].some(f => f.includes(nq))) return 2;
+    return en.includes(nq) ? 1 : 0;
+  };
+  return pool.map((c, i) => [score(c), i, c]).filter(x => x[0]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]);
 }
 export const dictNoun = c => DICT && c.lem ? DICT.n[c.lem] : null;
 export const dictAdj = c => DICT && c.lem ? DICT.a[c.lem] : null;

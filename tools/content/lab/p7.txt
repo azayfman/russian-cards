@@ -3,22 +3,22 @@
 Сейчас урок. Мы читаем текст. Я понимаю не всё, но уже много. Мой друг Том понимает всё, но говорит плохо. А я говорю хорошо, но пишу плохо.
 Дома я учу слова и делаю уроки. Том не учит слова: он читает русские журналы. Ирина Петровна говорит, что мы оба делаем правильно.
 = I am a cadet. I study Russian at the institute. Our teacher is Irina Petrovna. She speaks only Russian.
-= It is lesson time now. We are reading a text. I do not understand everything, but already a lot. My friend Tom understands everything but speaks badly. And I speak well but write badly.
+= Now it's time for class. We are reading a text. I don't understand everything yet, but I already understand a lot. My friend Tom understands everything but speaks badly. And I speak well but write badly.
 = At home I learn words and do my homework. Tom does not learn words: he reads Russian magazines. Irina Petrovna says that we are both doing the right thing.
-* курсант — cadet; преподаватель — teacher; текст — text; оба — both; правильно — correctly, the right thing
+* курсант — cadet; преподаватель — teacher; текст — text; оба — both; правильно — correctly, the right thing; наш — our; по-русски — in Russian
 ? [detail] What are the narrator's strong and weak points?
 + He speaks well and writes badly. // «Я говорю хорошо, но пишу плохо».
 ~ He is better at some things than at others. // True, but the text says which.
 - He understands everything but speaks badly. // That is Tom.
 x He writes well and speaks badly. // The other way around.
 ^ А я говорю хорошо, но пишу плохо
-? [infer] How do the two friends study at home?
-+ Differently: one learns words, the other reads magazines. // «Я учу слова… Том не учит слова: он читает русские журналы».
-~ Each in his own way. // True, but the text names the two ways.
+? [detail] How do the two friends study at home?
++ One learns words, the other reads magazines. // «Я учу слова… Том не учит слова: он читает русские журналы».
+~ The narrator learns words; Tom does something else. // True, but the text says what Tom does: he reads magazines.
 - Both learn words. // Tom does not.
 x Neither of them does any work at home; they study only in class. // Both study.
 ^ Том не учит слова: он читает русские журналы
-? [infer] What does the teacher think of their methods?
+? [detail] What does the teacher think of their methods?
 + She approves of both. // «Мы оба делаем правильно».
 ~ She does not criticize them. // True, but she goes further and approves.
 - She tells Tom to learn words too. // She says both are right.

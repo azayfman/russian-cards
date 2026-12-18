@@ -6,9 +6,11 @@ r: [На|В] небе сегодня нет (никаких) облаков
 r: {сегодня ; нет (никаких) облаков [на|в] небе}
 r: [Сегодня [на|в] небе|[На|В] небе сегодня] (никаких) облаков нет
 r: (Никаких) облаков [на|в] небе сегодня нет
+r: Сегодня (никаких) облаков [на|в] небе нет
+r: (Никаких) облаков сегодня [на|в] небе нет
 E: There are no clouds in the sky today.
 e: {today ; there are [no|not any] clouds in the sky}
-e: {today ; the sky has no clouds}
+e: {today ; the sky [has no|does not have any] clouds}
 e: {today ; there is not a cloud in the sky}
 D: 1
 W: 42 39
@@ -30,6 +32,7 @@ E: It will be twenty-five degrees tomorrow.
 e: {tomorrow ; it [will|is going to] be [twenty-five degrees|twenty-five|plus twenty-five degrees|plus twenty-five]}
 e: Tomorrow [will|is going to] be [twenty-five degrees|plus twenty-five degrees]
 e: {tomorrow ; the temperature [will|is going to] be [twenty-five degrees|twenty-five|plus twenty-five degrees|plus twenty-five]}
+e: [The temperature tomorrow|Tomorrow's temperature] [will|is going to] be [twenty-five degrees|twenty-five|plus twenty-five degrees|plus twenty-five]
 D: 1
 W: 13
 
@@ -58,10 +61,10 @@ D: 2
 W: 75 49
 
 R: Благодаря помощи наших братьев мы построили дом за шесть месяцев.
-r: {благодаря помощи [наших|своих|] братьев ; мы построили дом за [шесть месяцев|6 месяцев|полгода]}
-r: {благодаря помощи [наших|своих|] братьев ; мы за [шесть месяцев|6 месяцев|полгода] построили дом}
+r: {[благодаря помощи|с помощью] [наших|своих|] братьев ; мы построили дом за [шесть месяцев|6 месяцев|полгода]}
+r: {[благодаря помощи|с помощью] [наших|своих|] братьев ; мы за [шесть месяцев|6 месяцев|полгода] построили дом}
 E: Thanks to our brothers' help, we built the house in six months.
-e: {thanks to [our brothers' help|the help of our brothers|help from our brothers|our brothers' assistance|the assistance of our brothers] ; we built [the|a|our] [house|home] [in|within] [six months|half a year]}
+e: {[thanks to|with] [our brothers' help|the help of our brothers|help from our brothers|our brothers' assistance|the assistance of our brothers] ; we built [the|a|our] [house|home] [in|within] [six months|half a year]}
 D: 3
 W: 6 53
 
@@ -92,6 +95,7 @@ E: The snow didn't stop for five days and five nights.
 e: {for five days and [five|] nights ; the snow [did not stop|did not let up|did not stop falling]}
 e: {for five days and [five|] nights ; it did not stop snowing}
 e: {for five days and [five|] nights ; [it kept snowing|the snow kept falling|it snowed [nonstop|non stop|without stopping]]}
+e: It snowed for five days and [five|] nights [nonstop|non stop|without stopping]
 D: 2
 W: 48
 
@@ -108,8 +112,8 @@ D: 2
 W: 7 66 21
 
 R: Начальник пообещал, что пошлёт в посёлок несколько врачей.
-r: Начальник [пообещал|обещал], что [он|] [пошлёт|отправит] {в [посёлок|маленький посёлок|маленький город|городок] ; несколько [врачей|докторов]}
-r: Начальник [пообещал|обещал] [послать|отправить] {в [посёлок|маленький посёлок|маленький город|городок] ; несколько [врачей|докторов]}
+r: Начальник [пообещал|обещал], что [он|] [пошлёт|отправит] {в [посёлок|маленький посёлок|маленький город|городок] ; [несколько|нескольких] [врачей|докторов]}
+r: Начальник [пообещал|обещал] [послать|отправить] {в [посёлок|маленький посёлок|маленький город|городок] ; [несколько|нескольких] [врачей|докторов]}
 E: The supervisor promised that he would send several doctors to the small town.
 e: The [supervisor|boss|chief|manager] [promised|has promised] [that|] he [would|will] send [several|a few|some] doctors to the [small town|town|village|settlement]
 e: The [supervisor|boss|chief|manager] [promised|has promised] to send [several|a few|some] doctors to the [small town|town|village|settlement]
@@ -131,7 +135,7 @@ W: 19
 R: Сколько звёзд ты видишь на небе?
 r: Сколько звёзд [ты видишь|вы видите|видишь|видите] [на|в] небе
 r: Сколько [ты видишь|вы видите] звёзд [на|в] небе
-r: Сколько звёзд [на|в] небе [ты видишь|вы видите]
+r: Сколько звёзд [на|в] небе [ты видишь|вы видите|видишь|видите]
 r: Сколько [ты видишь|вы видите] [на|в] небе звёзд
 r: Сколько [на|в] небе звёзд [ты видишь|вы видите]
 r: Сколько [ты звёзд видишь|вы звёзд видите] [на|в] небе
@@ -168,6 +172,8 @@ W: 57 14
 R: После наводнений и землетрясений людям необходима помощь.
 r: {после наводнений и землетрясений ; людям [необходима|нужна] помощь}
 r: {после наводнений и землетрясений ; люди нуждаются в помощи}
+r: Людям после наводнений и землетрясений [необходима|нужна] помощь
+r: Люди после наводнений и землетрясений нуждаются в помощи
 E: After floods and earthquakes, people need help.
 e: {after [the|] floods and earthquakes ; people [need|require|are in need of] [help|aid|assistance]}
 D: 2
@@ -188,8 +194,8 @@ R: У нас нет домашних животных.
 r: У нас нет [никаких|] [домашних животных|питомцев|домашних питомцев]
 r: (Никаких) [домашних животных|питомцев|домашних питомцев] у нас нет
 E: We don't have any pets.
-e: We [do not have|have not got] [any|] [pets|domestic animals]
-e: We have no [pets|domestic animals]
+e: We [do not have|have not got] [any|] [pets|domestic animals|farm animals]
+e: We have no [pets|domestic animals|farm animals]
 D: 1
 W: 21
 
@@ -212,7 +218,7 @@ W: 72 55
 R: Я получил письма от своих старших братьев.
 r: Я [получил|получила|получал|получала] письма от [своих|моих|] старших братьев
 E: I received letters from my older brothers.
-e: I [received|got|have received|have gotten] [the|] letters from my [older|elder|big] brothers
+e: I [received|got|have received|have gotten] [the|some|] letters from my [older|elder|big] brothers
 D: 2
 W: 52
 
@@ -222,7 +228,7 @@ r: В (той) деревне, [где|в которой] [[выросла|ро�
 E: In the village where my mom grew up, there were no tall buildings.
 e: In the [village|small town|rural town|small rural town] [[where|in which] my [mom|mother] grew up|my [mom|mother] grew up in], there were [no|not any] [tall|high] buildings
 e: There were [no|not any] [tall|high] buildings in the [village|small town|rural town|small rural town] [[where|in which] my [mom|mother] grew up|my [mom|mother] grew up in]
-e: The [village|small town|rural town|small rural town] [[where|in which] my [mom|mother] grew up|my [mom|mother] grew up in] [had no|did not have any] [tall|high] buildings
+e: The [village|small town|rural town|small rural town] [[where|in which] my [mom|mother] grew up|my [mom|mother] grew up in] [had no|did not have any|did not have] [tall|high] buildings
 D: 3
 W: 66 65
 
@@ -286,6 +292,7 @@ W: 42
 R: Ты знаешь наших новых помощниц?
 r: [Ты знаешь|Вы знаете|Знаешь|Знаете] наших новых [помощниц|помощников]
 r: [Ты знаком|Ты знакома|Вы знакомы] с нашими новыми [помощницами|помощниками]
+r: [Знаешь ли ты|Знаете ли вы] наших новых [помощниц|помощников]
 E: Do you know our new assistants?
 e: Do you know our new [assistants|helpers|aides]
 D: 1
@@ -332,7 +339,7 @@ W: 45
 R: Из-за жары я не могу спать.
 r: {из-за жары ; [я|] не могу спать}
 r: Я из-за жары не могу спать
-r: [Из-за жары я|Я из-за жары] спать не могу
+r: [Из-за жары я|Я из-за жары|Из-за жары] спать не могу
 E: I can't sleep because of the heat.
 e: {[because of|due to] the [heat|hot weather] ; I [cannot|am not able to|am unable to] sleep}
 D: 1
@@ -360,6 +367,7 @@ r: {благодаря дождям ; в этом году [нет засухи|
 r: Благодаря дождям засухи в этом году нет
 r: В этом году благодаря дождям [нет засухи|засухи нет]
 r: Засухи в этом году нет благодаря дождям
+r: Благодаря дождям [нет засухи|засухи нет] в этом году
 E: Thanks to the rains, there is no drought this year.
 e: {thanks to the [rains|rain] ; there is [no|not a|not any] drought ; this year}
 e: {thanks to the [rains|rain] ; we [have no|do not have a] drought ; this year}
@@ -380,8 +388,9 @@ W: 28 6
 R: Тебе хватает денег?
 r: [Тебе|Вам] {хватает ; денег}
 r: Денег [тебе|вам] хватает
-r: Хватает (ли) [тебе|вам] денег
+r: Хватает (ли) [тебе|вам|у тебя|у вас] денег
 r: У [тебя|вас] [есть достаточно|достаточно|хватает] денег
+r: У [тебя|вас] денег хватает
 E: Do you have enough money?
 e: [Do you have|Have you got] enough money
 D: 1
@@ -403,6 +412,7 @@ r: [Нам|У нас] хватит {[продуктов|еды] ; на неде�
 r: Хватит (ли) [нам|у нас] {[продуктов|еды] ; на неделю}
 r: {[Продуктов|Еды] ; нам} хватит на неделю
 r: [Нам|У нас] на неделю хватит [продуктов|еды]
+r: [У нас будет|Будет ли у нас] достаточно [продуктов|еды] на неделю
 E: Will we have enough food for a week?
 e: [Will we have|Are we going to have] enough [food|groceries] for [a|the|one] week
 e: Will we have enough [food|groceries] to last [us|] [a|the] week

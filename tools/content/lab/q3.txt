@@ -69,3 +69,21 @@ x Neither of them has a car.
 - The theater, which is right here.
 x The library.
 ! He asks «это кинотеатр?» and is told it is a theater. The movie theater is «там, слева».
+
+[detail] — Скажите, пожалуйста, это дом номер семь? — Нет, это дом номер пять. Дом номер семь там, справа.
+= "Tell me, please, is this building number seven?" "No, this is building number five. Building number seven is over there, on the right."
+? Which building are they standing at?
++ Number five.
+~ Not the one the speaker is looking for.
+- Number seven.
+x Number two.
+! «Нет, это дом номер пять». Number seven, the one he asks about, is «там, справа».
+
+[detail] — Скажите, пожалуйста, какой ваш номер? — Два, ноль, семь, девять. — А его номер? — Его номер: два, ноль, семь, восемь.
+= "Tell me, please, what is your number?" "Two, zero, seven, nine." "And his number?" "His number is two, zero, seven, eight."
+? How does his number differ from the speaker's?
++ Only in the last digit: eight, not nine.
+~ It is not quite the same number.
+- It does not: the two numbers are the same.
+x In every digit.
+! The first three digits, «два, ноль, семь», are the same in both; then «девять» against «восемь».

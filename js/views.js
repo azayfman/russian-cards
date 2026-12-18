@@ -6,7 +6,7 @@ import { reviewQueue, counts, stat, STATUS, customQueue, readiness, matchStatus 
 import { streak, rankOf, RANKS, insignia, todayQuests } from './game.js';
 import { MODE_INFO, SES } from './session.js';
 import { DRILLS, lessonSentences } from './drills.js';
-import { sheet, sheetUpdate, closeSheet, toast, tog, seg, act, sheetHead, applyTheme, applySettings, currentTheme, SACT } from './ui.js';
+import { sheet, sheetUpdate, closeSheet, toast, tog, seg, act, sheetHead, applyTheme, applySettings, currentTheme } from './ui.js';
 import { sfx, hap } from './audio.js';
 import { todayCard } from './today.js';
 import { trHome } from './translate.js';
@@ -29,6 +29,8 @@ export function rangeText(L) {
 }
 // How many cards of the deck the "Only include" filter lets the practice modes use.
 const statusOnly = deck => deck.filter(c => matchStatus(c.id, S.status)).length;
+// What a tap on an unfinished daily order starts (game.js quest ids).
+const QGO = { answers: 'data-act="start" data-m="review"', typed: 'data-act="start" data-m="write"', listen: 'data-act="start" data-m="listen"', match: 'data-act="start" data-m="match"', forms: 'data-act="start" data-m="verbs"', drill: 'data-act="homeTab" data-v="drills"', today: 'data-act="todayGo"' };
 const typeText = () => [S.types.v && 'Vocabulary', S.types.c && 'Verb tables', S.types.f && 'Verb forms'].filter(Boolean).join(' · ') || 'No card types';
 let WOD = { id: null, open: false };
 export const wodState = () => WOD;
@@ -57,17 +59,17 @@ export function renderHome() {
   const near = S.lessons.filter(n => lessonCards(n).length).sort((a, b) => Math.abs(a - S.cur) - Math.abs(b - S.cur) || b - a).slice(0, 8).sort((a, b) => a - b);
   const rows = near.map(n => { const cs = lessonCards(n), o = counts(cs); return `<div class="lprow"><b>${lessonLabel(n)}</b><div>${esc(lessonName(n))}${seg3(o, cs.length)}</div><small>${o.mature + o.young}/${cs.length}${o.prior ? ` · ${o.prior} known` : ''}</small></div>`; }).join('');
   const quests = S.quests ? todayQuests() : [];
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const allEx = Object.keys(S.exams || {}).map(n => { const d = new Date(S.exams[n] + 'T00:00:00'), days = Math.round((d - today) / 864e5); return { n: +n, days }; }).filter(x => byL[x.n] || REV(x.n)), exams = allEx.filter(x => x.days >= 0 && x.days <= 30).sort((a, b) => a.days - b.days);
+  // Days to a test counted in study days (they turn at 4 am), as everywhere else in the app.
+  const allEx = Object.keys(S.exams || {}).map(n => ({ n: +n, days: daysBetween(Date.now(), new Date(S.exams[n] + 'T12:00:00').getTime()) })).filter(x => Number.isFinite(x.days)).filter(x => byL[x.n] || REV(x.n)), exams = allEx.filter(x => x.days >= 0 && x.days <= 30).sort((a, b) => a.days - b.days);
   // A test date that has just passed is not dropped in silence: offer to clear it or to set the next one.
-  const pastH = allEx.filter(x => x.days < 0 && x.days >= -7).map(x => `<div class="panel" style="margin-top:12px"><b style="display:block">The Lesson ${lessonLabel(x.n)} test date has passed</b><small style="color:var(--mute)">Clear it, or set the date of your next test in its lesson.</small><div class="frow" style="margin-top:10px"><button class="btn s sm" style="flex:1" data-act="examClear" data-n="${x.n}">Clear the date</button><button class="btn p sm" style="flex:1" data-act="lessonHub" data-n="${S.cur > x.n ? S.cur : x.n + 1}">Next test</button></div></div>`).join('');
+  const pastH = allEx.filter(x => x.days < 0 && x.days >= -7).map(x => `<div class="panel" style="margin-top:12px"><b style="display:block">The Lesson ${lessonLabel(x.n)} test date has passed</b><small style="color:var(--mute)">Clear it, or set the date of your next test in its lesson.</small><div class="frow" style="margin-top:10px"><button class="btn s sm" style="flex:1" data-act="examClear" data-n="${x.n}">Clear the date</button><button class="btn p sm" style="flex:1" data-act="lessonHub" data-n="${S.cur > x.n ? S.cur : LESSONS().find(k => k > x.n && k < THEM0) || x.n}">Next test</button></div></div>`).join('');
   const examH = exams.map(x => { const cs = examCards(x.n), r = Math.round(readiness(cs) * 100); return `<div class="panel" style="margin-top:12px;border-color:var(--acc)"><div style="display:flex;align-items:center;gap:12px"><i class="lead" style="width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink);flex:none">${ic('clip')}</i><div style="flex:1;min-width:0"><b style="font:700 18px var(--fd);display:block">Lesson ${lessonLabel(x.n)} test ${x.days === 0 ? 'today' : x.days === 1 ? 'tomorrow' : 'in ' + x.days + ' days'}</b><small style="color:var(--mute);font-size:14px">${r}% ready · ${cs.length} words</small><div class="bar" style="margin-top:7px"><i style="width:${Math.max(2, r)}%"></i></div></div></div><div class="frow" style="margin-top:12px"><button class="btn s sm" style="flex:1" data-act="lTest" data-n="${x.n}">Class test</button><button class="btn p sm" style="flex:1" data-act="examPrep" data-n="${x.n}">Exam prep</button></div></div>`; }).join('') + pastH;
   const th = currentTheme();
   el.innerHTML = `<div class="top"><h1 class="ru">Русский<small class="ru">${ruH(hello)}</small></h1><button class="ibtn" data-act="globalSearch" aria-label="Search the course">${ic('search')}</button><button class="ibtn" data-act="themes" aria-label="Themes">${ic('palette')}</button><button class="pill fire${L.n ? '' : ' off'}" data-act="tab" data-v="stats" aria-label="${st}-day streak">${ic('flame', 'fill')}${st}</button></div>
   <section class="hero"><div class="hgrid"><div><h2>${hd}</h2><p class="sub">${sub}</p><div id="home-offline"><i aria-hidden="true"></i><span role="status" aria-atomic="true"></span><b></b></div></div><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="hring" cx="50" cy="50" r="42" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b><span>${L.n}<small>of ${S.goal} today</small></span></b></div></div>${S.homeToday && tot && !tDone ? '' : `<div class="cta">${cta}</div>`}</section>
-  <div class="study-tools"><button class="chip" data-act="focusMode" aria-pressed="${!!S.focusMode}">${ic(S.focusMode?'check':'eye')}${S.focusMode?'Focus on':'Focus'}</button>${S.homeToday && tot && !tDone?'<button class="chip" data-act="start" data-m="review">Cards only</button>':''}</div>
+  <div class="study-tools"><button class="chip" data-act="focusMode" aria-pressed="${!!S.focusMode}">${ic(S.focusMode?'check':'eye')}${S.focusMode?'Focus on':'Focus'}</button>${S.homeToday && tot && !tDone?'<button class="chip" data-act="start" data-m="review">Review only</button>':''}</div>
   ${todayCard()}${examH}${S.xp && !S.focusMode ? `<button class="panel xp" data-act="tab" data-v="stats" style="margin-top:12px"><span class="chev">${insignia(rk)}</span><div style="flex:1;min-width:0"><div class="rk ru">${ruH(R[0])}<small>${R[1]} · ${fmtN(META.xp)} XP${nx ? ' · ' + fmtN(nx[2] - META.xp) + ' to ' + nx[1].toLowerCase() : ''}</small></div><div class="bar" style="margin-top:7px"><i style="width:${nx ? clamp((META.xp - R[2]) / (nx[2] - R[2]) * 100, 2, 100) : 100}%"></i></div></div></button>` : ''}
-  ${quests.length && S.homeQuests && !S.focusMode ? `<h2 class="sec"><span>Today’s orders</span><span style="flex:none;text-transform:none;letter-spacing:0;font-weight:600">${quests.filter(x => x.done).length} of 3</span></h2><div class="panel">${quests.map(x => `<div class="quest${x.done ? ' done' : ''}"><i>${ic(x.done ? 'check' : x.icon)}</i><div><b>${esc(x.label)}</b><div class="bar"><i style="width:${x.prog / x.goal * 100}%"></i></div></div><em>${x.done ? '+30 XP' : x.prog + '/' + x.goal}</em></div>`).join('')}</div>` : ''}
+  ${quests.length && S.homeQuests && !S.focusMode ? `<h2 class="sec"><span>Today’s orders</span><span style="flex:none;text-transform:none;letter-spacing:0;font-weight:600">${quests.filter(x => x.done).length} of 3</span></h2><div class="panel">${quests.map(x => `${x.done ? '<div' : `<button ${QGO[x.id] || QGO.answers} style="width:100%;text-align:left"`} class="quest${x.done ? ' done' : ''}"><i>${ic(x.done ? 'check' : x.icon)}</i><div><b>${esc(x.label)}</b><div class="bar"><i style="width:${x.prog / x.goal * 100}%"></i></div></div><em>${x.done ? '+30 XP' : x.prog + '/' + x.goal}</em>${x.done ? '</div>' : '</button>'}`).join('')}</div>` : ''}
   <div class="coach-links"><button class="chip" data-act="notebook">${ic('pencil')}Mistake notebook</button><button class="chip" data-act="confusions">${ic('swap')}Words I confuse</button><button class="chip" data-act="examPrep">${ic('clip')}Exam prep</button></div>
   <h2 class="sec"><span>Your deck</span><button data-act="deck">Change</button></h2>
   ${orSwitch()}
@@ -164,21 +166,21 @@ export function deckUpd() { sheetUpdate(deckHtml()); }
 // ---------------------------------------------------------------- custom study
 export function customSheet() {
   if (orOn()) return orCustomSheet();
-  const n = k => customQueue(k).length, cap = k => { const x = n(k); return x > 100 ? `${fmtN(x)} cards; one session takes the first 100` : plural(x, 'card'); };
+  // Each row's real count; a session takes at most 100 cards (main.js cstudy), and a row says so when it holds more.
+  const M = {}, n = k => M[k] ??= customQueue(k).length, N = k => plural(n(k), 'card'), more = k => n(k) > 100 ? ' · 100 a session' : '';
   sheet(`${sheetHead('Custom study')}<p class="note" style="margin:-6px 4px 12px">Extra sessions outside the daily queue. Review ahead reschedules its cards like a normal review. ${S.practiceSrs ? 'The others count as practice: a right answer leaves a card that is not yet due where it is, but new words, due cards and wrong answers are scheduled.' : 'The others leave your schedule alone, because practice does not count toward scheduling (Settings, Scheduling).'}</p>
   <div class="grp">
-   <button class="row" data-act="cstudy" data-q="forgot"><i class="lead">${ic('undo')}</i><span>Forgotten today<small>${cap('forgot')} you missed</small></span>${ic('next')}</button>
-   <button class="row" data-act="cstudy" data-q="today"><i class="lead">${ic('repeat')}</i><span>Everything from today<small>${cap('today')}, once more</small></span>${ic('next')}</button>
-   <button class="row" data-act="cstudy" data-q="ahead"><i class="lead">${ic('calendar')}</i><span>Review ahead<small>${cap('ahead')} due in the next two days. Answers here move their next review</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="forgot"><i class="lead">${ic('undo')}</i><span>Forgotten today<small>${N('forgot')} you missed${more('forgot')}</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="today"><i class="lead">${ic('repeat')}</i><span>Everything from today<small>${N('today')}, once more${more('today')}</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="ahead"><i class="lead">${ic('calendar')}</i><span>Review ahead<small>${N('ahead')} due in the next two days${more('ahead')}. Answers here move their next review</small></span>${ic('next')}</button>
    <button class="row" data-act="cstudy" data-q="weak"><i class="lead">${ic('target')}</i><span>Weakest memories<small>${(w => w ? 'The ' + plural(w, 'card') : 'The cards')(n('weak'))} you are most likely to have forgotten</small></span>${ic('next')}</button>
-   <button class="row" data-act="cstudy" data-q="leech"><i class="lead">${ic('flag')}</i><span>Difficult cards<small>${cap('leech')} forgotten three times or more, or marked difficult</small></span>${ic('next')}</button>
-   <button class="row" data-act="cstudy" data-q="starred"><i class="lead">${ic('star')}</i><span>Starred<small>${cap('starred')}</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="leech"><i class="lead">${ic('flag')}</i><span>Difficult cards<small>${N('leech')} forgotten three times or more, or marked difficult${more('leech')}</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="starred"><i class="lead">${ic('star')}</i><span>Starred<small>${N('starred')}${more('starred')}</small></span>${ic('next')}</button>
    <button class="row" data-act="cstudy" data-q="cram"><i class="lead">${ic('zap')}</i><span>Cram the current lesson<small>Every word of lesson ${lessonLabel(S.cur)}${S.practiceSrs ? '. New words you answer join your schedule' : ''}</small></span>${ic('next')}</button>
    <button class="row" data-act="cstudy" data-q="preview"><i class="lead">${ic('eye')}</i><span>Preview new cards<small>Look through the next new words without scheduling them</small></span>${ic('next')}</button>
   </div>`);
 }
 
 export const VIEWS = { home: renderHome, course: renderCourse };
-// Taps handled on these screens (see SACT in ui.js).
-Object.assign(SACT, {});
-export function refreshView() { if (!D || SES) return; const f = VIEWS[TAB]; f && f(); }
+// Without the course (it failed to load), only Settings can still be drawn: its rows do not need the cards.
+export function refreshView() { if (SES || (!D && TAB !== 'set')) return; const f = VIEWS[TAB]; f && f(); }

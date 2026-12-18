@@ -2,19 +2,19 @@
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, norm, headword, dkey, dayAdd, fmtSec, fmtN, pct, CUT, debounce } from './util.js';
 import { trLabRow } from './translate.js';
 import { S, ST, META, save, setS, logDay, idbGet, idbSet } from './store.js';
-import { REV, THEM0, CUSTOM0, lessonName, CARDS, loadDict } from './data.js';
+import { REV, THEM0, CUSTOM0, lessonName, CARDS, D, loadDict } from './data.js';
 import { levels, stage, moveStage, sentenceKey, explain, hintKind } from './adaptive.js';
 import { track, undoTrack, lemmaCard, evidence } from './learning.js';
 import { beginStep, answerStep, remaining } from './checkpoint.js';
-import { newCustom } from './browse.js';
+import { newCustom, newDeckId } from './browse.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice } from './audio.js';
 import { addXP, celebQ, streak, grantFreeze, questEvent, checkAch } from './game.js';
 import { sheet, sheetUpdate, closeSheets, sheetOpen, modal, closeModal, toast, flash, confetti, pulse, sparkAt, tog, seg, sheetHead } from './ui.js';
-import { showCeleb, PRAISE, announce } from './session.js';
+import { showCeleb, PRAISE, announce, normA } from './session.js';
 
 export const labHooks = { refresh() { }, tab() { return ''; } };
 export const QTYPES = ['Main idea', 'Detail', 'Inference', 'Cause and effect', 'Purpose', 'Tone and attitude', 'Meaning in context', 'Order and time', 'Who or what is meant', 'Numbers and amounts'];
-const ROLES = [['Best answer', 'ok'], ['True, but not the best answer', 'mid'], ['Tempting, but the text does not say it', 'no'], ['Ruled out by the text', 'no']];
+const ROLES = [['Best answer', 'ok'], ['True, but not the best answer', 'mid'], ['Tempting, but wrong', 'no'], ['Clearly wrong', 'no']];
 export const LEVELS = [['x1', '1', 'Notes, signs and short messages'], ['x1p', '1+', 'Announcements, letters, simple news'], ['x2', '2', 'News reports and factual articles'], ['x2p', '2+', 'Longer reports with background and opinion'], ['x3', '3', 'Commentary, argument, implied meaning']];
 // Settings arrive from storage and from imported backups, so every one is checked before it is used.
 const SET_OPT = { labScope: ['cur', 'upto', 'pick'], labInput: ['choose', 'type', 'mix', 'adaptive'], labN: [20, 10, 30, 50], labEn: ['always', 'after', 'never'], labRule: ['wrong', 'always', 'never'], labQN: [10, 5, 15, 20], labQFeed: ['each', 'end'],
@@ -44,7 +44,7 @@ function sane(j) {
   for (const k of ['seen', 'miss']) if (obj(j[k])) for (const f in j[k]) if (typeof j[k][f] === 'string' && FKEY.test(f) && /^[\w-]*$/.test(j[k][f]) && j[k][f].length % 4 === 0) o[k][f] = j[k][f];
   if (obj(j.tag)) for (const k in j.tag) if (/^\d+:[\w.-]+$/.test(k) && nums(j.tag[k], 2)) o.tag[k] = j.tag[k].slice(0, 2);
   if (obj(j.typ)) for (const k in j.typ) if (/^\d$/.test(k) && +k < QTYPES.length && nums(j.typ[k], 4)) o.typ[k] = j.typ[k].slice(0, 4);
-  if (obj(j.pass)) for (const k in j.pass) if (nums(j.pass[k], 3)) o.pass[k] = j.pass[k].slice(0, 4);
+  if (obj(j.pass)) for (const k in j.pass) if (nums(j.pass[k], 3) && /^(?:[pl]x?\d+p?|e\d+):[\w-]{4}$/.test(k)) o.pass[k] = j.pass[k].slice(0, 5);      // best, questions, when, seconds (first reading); the last reread's best
   if (obj(j.day)) for (const k in j.day) if (/^\d{4}-\d\d-\d\d$/.test(k) && nums(j.day[k], 7)) o.day[k] = j.day[k].slice(0, 7);
   if (obj(j.due)) for (const k in j.due) if (/^s\d+:[\w-]{4}$/.test(k) && nums(j.due[k], 2) && j.due[k][1] >= 0 && j.due[k][1] < IVL.length) o.due[k] = j.due[k].slice(0, 2);
   for (const [k,t] of Object.entries(j.changed || {})) {
@@ -64,18 +64,19 @@ function cleanEx(e) { const o = { t: e.t, secs: e.secs, f: e.f, est: e.est, lv: 
 function adopt() { const d = dn(); for (const f in LB.miss) if (f[0] === 's') for (const id of ids(LB.miss[f])) LB.due[f + ':' + id] ??= [d, 0]; }
 export let LB = fresh();
 try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.v === 1) LB = sane(j); } catch (e) { }
+{ const old = Date.now() - 120 * 864e5; for (const k in LB.changed) if (LB.changed[k] < old && !(LB.miss[k.split(':')[0]] || '').includes(k.split(':')[1])) delete LB.changed[k]; }      // an answer's stamp only matters for a while; a current miss keeps its own
 // SAVED is what storage holds: an unchanged store is never written, so an idle second tab or an unreadable store cannot erase newer progress.
 let saveT = 0, SETS = {}, SAVED = JSON.stringify(LB);
 // A second copy in IndexedDB, as the cards have: if the browser clears localStorage alone, Texts progress and an unfinished exam come back.
-const mirrorLab = debounce(() => { let x = null; try { x = localStorage.getItem('rc3x'); } catch (e) { } idbSet('lab', JSON.stringify({ lb: SAVED, x })); }, 4000);
+const mirrorLab = debounce(() => { let x = null, p = null; try { x = localStorage.getItem('rc3x'); p = localStorage.getItem('rc3p'); } catch (e) { } idbSet('lab', JSON.stringify({ lb: SAVED, x, p })); }, 4000);
 function flushLab() { clearTimeout(saveT); const j = JSON.stringify(LB); if (j === SAVED) return; try { localStorage.setItem(KEY, j); SAVED = j; mirrorLab(); } catch (e) { window.dispatchEvent(new CustomEvent('rc-storage-full')); } }
 if (localStorage.getItem(KEY) == null) idbGet('lab').then(v => {
   let j = null; try { j = JSON.parse(v || 'null'); } catch (e) { } if (!obj(j) || localStorage.getItem(KEY) != null) return;
-  try { const lb = JSON.parse(j.lb || 'null'); if (lb && lb.v === 1) labImport(lb, !Object.keys(LB.seen).length && !Object.keys(LB.pass).length && !LB.ex.length); if (j.x && localStorage.getItem('rc3x') == null) localStorage.setItem('rc3x', j.x); } catch (e) { }
+  try { const lb = JSON.parse(j.lb || 'null'); if (lb && lb.v === 1) labImport(lb, !Object.keys(LB.seen).length && !Object.keys(LB.pass).length && !LB.ex.length); if (j.x && localStorage.getItem('rc3x') == null) localStorage.setItem('rc3x', j.x); if (j.p && localStorage.getItem('rc3p') == null) localStorage.setItem('rc3p', j.p); } catch (e) { }
   if (labHooks.tab() === 'lab' && !LS) renderLab();
 }).catch(() => { });
 const persist = () => { clearTimeout(saveT); saveT = setTimeout(flushLab, 400); };
-window.addEventListener('pagehide', () => { flushLab(); exSave(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { flushLab(); exSave(); } });
+window.addEventListener('pagehide', () => { flushLab(); exSave(); psSave(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { flushLab(); exSave(); psSave(); } });
 const tk = (n, key) => n + ':' + key;
 const ids = s => { const o = []; for (let i = 0; i + 4 <= (s || '').length; i += 4) o.push(s.slice(i, i + 4)); return o; };
 adopt();
@@ -84,7 +85,7 @@ const missOf = f => SETS['m' + f] ??= new Set(ids(LB.miss[f]));
 // The string keeps the order of the last sighting: an item answered again moves to the end, so its front is always what was practised longest ago.
 function markSeen(f, id) { const s = seenOf(f); if (s.has(id)) { const a = ids(LB.seen[f]).filter(x => x !== id); a.push(id); LB.seen[f] = a.join(''); return; } s.add(id); LB.seen[f] = (LB.seen[f] || '') + id; }
 function setMiss(f, id, on) { const s = missOf(f);
-  if (on || s.has(id)) LB.changed[f+':'+id]=Date.now();
+  LB.changed[f+':'+id]=Date.now();      // every graded attempt: in a two-device merge the newest one decides
   if (on === s.has(id)) return; on ? s.add(id) : s.delete(id); LB.miss[f] = [...s].join(''); }
 const today = () => LB.day[dkey()] ??= [0, 0, 0, 0, 0, 0, 0];      // sentences, right, quick reads, best, passage questions, best, seconds
 export const labExport = () => JSON.parse(JSON.stringify(LB));
@@ -137,13 +138,14 @@ function prune(name, j) {
 }
 async function file(name) { if (!FILES[name]) { const j = await fetch(`data/lab/${name}.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!j || !Array.isArray(j.items)) { LOADERR = true; return null; } FILES[name] = j; prune(name, j); } return FILES[name]; }
 let SWEPT = false;      // once per visit, every file the reader has touched is checked against its present contents
-function sweep() { if (SWEPT) return; SWEPT = true; const fs = [...new Set([...Object.keys(LB.seen), ...Object.keys(LB.miss), ...Object.keys(LB.pass).map(k => k.split(':')[0]), ...Object.keys(LB.due).map(k => k.split(':')[0])])].filter(f => (IX[f[0]] || {})[f.slice(1)]); if (!fs.length) return; const before = JSON.stringify([LB.seen, LB.miss, Object.keys(LB.pass).length]); Promise.all(fs.map(file)).then(() => { if (JSON.stringify([LB.seen, LB.miss, Object.keys(LB.pass).length]) !== before && labHooks.tab() === 'lab' && !LS) renderLab(); }); }
+const hashStr = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
+function sweep() { if (SWEPT) return; SWEPT = true; const sig = hashStr(JSON.stringify(IX)); let last = null; try { last = localStorage.getItem('rc3sw'); } catch (e) { } if (last === sig) return; const fs = [...new Set([...Object.keys(LB.seen), ...Object.keys(LB.miss), ...Object.keys(LB.pass).map(k => k.split(':')[0]), ...Object.keys(LB.due).map(k => k.split(':')[0])])].filter(f => (IX[f[0]] || {})[f.slice(1)]); const done = () => { try { localStorage.setItem('rc3sw', sig); } catch (e) { } }; if (!fs.length) return done(); const before = JSON.stringify([LB.seen, LB.miss, Object.keys(LB.pass).length]); Promise.all(fs.map(file)).then(() => { if (!LOADERR) done(); if (JSON.stringify([LB.seen, LB.miss, Object.keys(LB.pass).length]) !== before && labHooks.tab() === 'lab' && !LS) renderLab(); }); }
 export const labCur = () => S.labCur || S.cur;
 const lessonKeys = kind => Object.keys(IX[kind]).filter(k => /^\d+$/.test(k)).map(Number).sort((a, b) => a - b);
 function scopeLessons(kind = 's') {
   const all = lessonKeys(kind), cur = labCur(), rv = REV(cur);
-  if (S.labScope === 'pick') { const p = all.filter(n => S.labL.includes(n)); if (p.length) return p; }
-  if (S.labScope === 'upto') { const p = all.filter(n => n <= cur); if (p.length) return p; }
+  if (S.labScope === 'pick' && S.labL.length) return all.filter(n => S.labL.includes(n));      // what the learner chose, even if it has nothing of this kind
+  if (S.labScope === 'upto') return all.filter(n => n <= cur);
   if (rv) { const p = all.filter(n => rv.includes(n)); if (p.length) return p; }
   if (all.includes(cur)) return [cur];
   const lower = all.filter(n => n < cur); return lower.length ? [lower[lower.length - 1]] : all.slice(0, 1);
@@ -151,7 +153,7 @@ function scopeLessons(kind = 's') {
 function scopeText() {
   const cur = labCur(), ls = scopeLessons('s');
   if (S.labScope === 'pick' && S.labL.length) return [ls.length === 1 ? lname(ls[0]) : ls.length + ' lessons picked', 'Only the lessons you chose'];
-  if (S.labScope === 'upto') return ['Lessons 1–' + (cur >= THEM0 ? '38 and the thematic units' : cur), 'Everything up to ' + lname(cur).toLowerCase() + ', mixed'];
+  if (S.labScope === 'upto') return [cur === 1 ? 'Lesson 1' : 'Lessons 1–' + (cur >= THEM0 ? '38 and the thematic units' : cur), 'Everything up to ' + lname(cur).toLowerCase() + ', mixed'];
   const one = ls.length === 1 ? ls[0] : null;
   return [one ? lname(one) + ' · ' + lessonName(one) : lname(cur), one && one !== cur ? 'The nearest lesson with sentences' : S.labCur ? 'Chosen for this section' : 'Follows your current lesson'];
 }
@@ -171,7 +173,7 @@ const sents = t => { const out = [], ws = String(t).trim().split(/\s+/); let cur
 // A conversation is read by one voice, so each change of speaker gets a longer pause and a different pitch. turn: whose line a sentence belongs to (-1 for plain narration).
 function spLoad(list, keys, turn) {
   spHalt(); list = list.filter(Boolean); if (!turn) { let k = -1; turn = list.map(t => { if (/^[—–]/.test(plain(t).trim())) k++; return k; }); }
-  Object.assign(SP, { part: false, i: 0, list, keys: keys || [], turn, plays: 0, paid: false, started: false });
+  Object.assign(SP, { part: false, i: 0, list, keys: keys || [], turn, plays: 0, paid: false, started: false, heard: false });      // heard: the voice has really spoken in this passage
 }
 let spWake = null, SPOKE = false;      // SPOKE: the reader has started a play by hand, so the voice is allowed to start by itself from now on
 function wakeOn() { try { if (!spWake && navigator.wakeLock) navigator.wakeLock.request('screen').then(x => { if (SP.on && !spWake) spWake = x; else x.release(); }).catch(() => { }); } catch (e) { } }
@@ -189,7 +191,7 @@ async function spRun(from) {
   setTimeout(() => { if (tok === SP.tok && SP.on && !SP.started) { spHalt(); spRefund(); spDraw(); } }, 5000);
   for (let i = from; i < SP.list.length; i++) {
     SP.i = i; spDraw(); const t = SP.list[i], who = SP.turn[i], next = SP.turn[i + 1];
-    await speak(t, { force: true, tts: true, rate: S.labSlow ? .8 : 1, pitch: who >= 0 && who % 2 ? .8 : 1, max: 5000 + t.length * 260, onstart: () => { if (tok === SP.tok) { SP.started = true; SP.paid = false; } } });
+    await speak(t, { force: true, tts: true, rate: S.labSlow ? .8 : 1, pitch: who >= 0 && who % 2 ? .8 : 1, max: 5000 + t.length * 260, onstart: () => { if (tok === SP.tok) { SP.started = SP.heard = true; SP.paid = false; } } });
     if (tok !== SP.tok) return; await new Promise(r => setTimeout(r, next != null && next !== who ? 700 : 240)); if (tok !== SP.tok) return;
   }
   SP.on = false; SP.part = false; SP.i = 0; wakeOff();
@@ -204,13 +206,24 @@ function spToggle(auto) {
   if (!SP.part) { const lim = spLimit(); if (lim && SP.plays >= lim) { toast(lim === 1 ? 'It plays once only' : 'Both plays are used', 'Answer from what you heard', 'info'); sfx('err'); return; } SP.plays++; SP.paid = true; SP.i = 0; }
   if (!auto) SPOKE = true; actx(); spRun(SP.i);
 }
+// After the answers: one sentence (or the few a question rests on) played on its own.
+async function spOnly(ix) {
+  if (spLimit() || !ix.length) return; spHalt(); const tok = ++SP.tok; SP.on = true; SP.part = true; actx();
+  for (const i of ix) { SP.i = i; spDraw(); await speak(SP.list[i], { force: true, tts: true, rate: S.labSlow ? .8 : 1, max: 5000 + SP.list[i].length * 260 }); if (tok !== SP.tok) return; await new Promise(r => setTimeout(r, 240)); if (tok !== SP.tok) return; }
+  SP.on = false; SP.part = false; SP.i = 0; spDraw();
+}
+// A redraw keeps the reader's place: the first sentence or question on screen stays where it was, whatever changed above it.
+function keepPlace(draw) {
+  const top = lbody.getBoundingClientRect().top, a = $$('.sn, .pq', lbody).find(x => x.getBoundingClientRect().bottom > top + 4), key = a && (a.dataset.s ? `.sn[data-s="${a.dataset.s}"]` : '#' + a.id), off = a ? a.getBoundingClientRect().top - top : 0, y = lbody.scrollTop;
+  draw(); const b = key && $(key, lbody); if (b) lbody.scrollTop += b.getBoundingClientRect().top - lbody.getBoundingClientRect().top - off; else lbody.scrollTop = y;
+}
 function spDraw() {
   const b = $('#lplb'); if (!b) return; const n = SP.list.length, lim = spLimit(), left = lim ? Math.max(0, lim - SP.plays) : 0, spent = !!lim && !SP.part && !left;
-  b.innerHTML = SP.on && !lim ? ic('pause') : ic(SP.on ? 'volume' : 'play', 'fill');      // the pause glyph is two strokes, which a filled icon would not draw b.setAttribute('aria-label', SP.on ? (lim ? 'Playing' : 'Pause') : 'Play'); b.disabled = spent;
+  b.innerHTML = SP.on && !lim ? ic('pause') : ic(SP.on ? 'volume' : 'play', 'fill'); b.setAttribute('aria-label', SP.on ? (lim ? 'Playing' : 'Pause') : 'Play'); b.disabled = spent;      // the pause glyph is two strokes, which a filled icon would not draw
   $('#lplt').textContent = SP.on ? `Sentence ${SP.i + 1} of ${n}` : SP.part ? `Paused at sentence ${SP.i + 1} of ${n}` : spent ? 'No plays left' : SP.plays ? 'Play it again' : 'Tap to listen';
   $('#lpls').textContent = lim ? (left ? `${left} play${left > 1 ? 's' : ''} left` : SP.part ? 'This is the last play' : 'Answer from what you heard') : SP.plays ? `Played ${SP.plays} time${SP.plays > 1 ? 's' : ''}` : `${n} sentence${n > 1 ? 's' : ''}`;
   $('#lplf').style.width = (SP.on || SP.part ? (SP.i + (SP.on ? .5 : 0)) / Math.max(1, n) * 100 : 0) + '%';
-  const k = $('#lplk'); if (k) k.disabled = !(SP.on || SP.part) || SP.i === 0;
+  const k = $('#lplk'); if (k) k.disabled = SP.on || SP.part ? SP.i === 0 : !(SP.plays && !lim);      // idle after a play, Back replays the last sentence
   $$('.sn.sp', lbody).forEach(x => x.classList.remove('sp'));
   if ((SP.on || SP.part) && SP.keys[SP.i]) { const e = $(`.sn[data-s="${SP.keys[SP.i]}"]`, lbody); if (e) { e.classList.add('sp'); const a = e.getBoundingClientRect(), v = lbody.getBoundingClientRect(), pt = $('#ptext').getBoundingClientRect(); if (SP.on && pt.bottom > v.top + 60 && pt.top < v.bottom - 60 && (a.top < v.top || a.bottom > v.bottom)) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }      // follow the voice only while the text itself is on screen
 }
@@ -233,11 +246,19 @@ function exSaved() {
   return null;
 }
 function exDrop() { try { localStorage.removeItem(XKEY); } catch (e) { } mirrorLab(); }
+// A passage with answers not yet submitted is kept the same way, so a reload or an evicted app does not lose them (Today keeps its own).
+function psSave() {
+  const s = LS; if (!s || s.mode !== 'deep' || s.ex || s.today || s.fin || (!s.pick.some(p => p != null) && !(s.listen && SP.plays))) return;      // plays used under a limit are kept too
+  try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, f: s.f, id: s.P.id, listen: !!s.listen, pick: s.pick, ord: s.ord, struck: s.struck.map(x => [...x]), secs: Math.round((Date.now() - s.t0) / 1000), plays: SP.plays, t: Date.now() })); } catch (e) { }
+  mirrorLab();
+}
+function psSaved() { try { const j = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (obj(j) && j.v === 1 && typeof j.f === 'string' && FKEY.test(j.f) && /^[pl]/.test(j.f) && typeof j.id === 'string' && Array.isArray(j.pick) && Array.isArray(j.ord) && j.pick.length === j.ord.length) return j; } catch (e) { } return null; }
+function psDrop() { try { localStorage.removeItem(PKEY); } catch (e) { } mirrorLab(); }
 // A sitting with more than a third of its questions blank gives no level, does not use up its form, and is left out of "last time".
 const exSum = e => { let b = 0, n = 0; for (const k in e.lv) { b += e.lv[k][0]; n += e.lv[k][1]; } return [b, n]; };
 const exCounts = e => !(e.bl > exSum(e)[1] / 3);
 const exLast = () => LB.ex.filter(e => exCounts(e) && !e.rep).pop();
-const XWANT = { x1: 6, x1p: 6, x2: 7, x2p: 5, x3: 6 };      // questions per level on the prepared forms
+const XWANT = { x1: 6, x1p: 6, x2: 6, x2p: 6, x3: 6 };      // questions per level on the prepared forms
 // Which exam comes next: a prepared form not yet taken, then one put together from the ladder, about as long as a form. A level whose
 // passages are all read lends the one read longest ago; only when most levels have run out does the form taken longest ago come back.
 function exPlan() {
@@ -280,22 +301,23 @@ export function renderLab() {
   ${sm ? `<button class="panel deckrow" data-act="labGo" data-m="fill" ${dueN ? 'data-due="1"' : 'data-redo="1"'} style="margin-top:10px"><div><b>${dueN ? `${dueN} missed sentence${dueN > 1 ? 's are' : ' is'} due again` : `${sm} missed sentence${sm > 1 ? 's' : ''}`}</b><small>${dueN ? `They return after 1, 3 and 7 days until they stick${sm > dueN ? ` · ${sm - dueN} more waiting` : ''}` : S.labSched ? `${nextDue()} Tap to go over them now` : 'Go over the ones you got wrong'}</small></div>${ic('repeat')}</button>` : ''}
   <h2 class="sec"><span>Reading</span></h2>
   <div class="modes"><button class="mode" data-act="labGo" data-m="quick"${qT ? '' : ' disabled'}><i>${ic('zap')}</i><b>Quick read</b><small>${qT ? `A short text, one hard question · ${qT - qD} of ${qT} new` : 'None for this lesson yet'}</small></button>
-   <button class="mode" data-act="labPass"${pT + xT ? '' : ' disabled'}><i>${ic('book')}</i><b>Analysis</b><small>${pT + xT ? `Passages with exam-style questions · ${pT + xT - pD - xD} unread` : 'No passages yet'}</small></button></div>
+   <button class="mode" data-act="labPass"${pT + xT ? '' : ' disabled'}><i>${ic('book')}</i><b>Passages</b><small>${pT + xT ? `Exam-style questions, by lesson or by level · ${S.labSrc === 'exam' ? `${(IX.p[S.labLevel] || []).length - doneIn('p' + S.labLevel, (IX.p[S.labLevel] || []).length)} unread at level ${esc(estName(S.labLevel))}` : `${pT - pD} unread in your lessons`}` : 'No passages yet'}</small></button></div>
   ${qm ? `<button class="panel deckrow" data-act="labGo" data-m="quick" data-redo="1" style="margin-top:10px"><div><b>${qm} quick read${qm > 1 ? 's' : ''} to retry</b><small>The ones where you did not pick the best answer</small></div>${ic('repeat')}</button>` : ''}
+  <button class="panel deckrow" data-act="labOwn" style="margin-top:10px"><div><b>A text of your own</b><small>Paste a handout or a news item, then tap any word for its meaning</small></div>${ic('next')}</button>
   <h2 class="sec"><span>Listening</span></h2>
   <div class="modes"><button class="mode" data-act="labGo" data-m="quick" data-hear="1"${qT ? '' : ' disabled'}><i>${ic('ear')}</i><b>Quick listen</b><small>${qT ? `A short text by ear, one question · ${qT - qD} of ${qT} new` : 'None for this lesson yet'}</small></button>
    <button class="mode" data-act="labHear"${lT ? '' : ' disabled'}><i>${ic('volume')}</i><b>Passages by ear</b><small>${lT ? `Spoken once or more, text hidden until you answer · ${lT - lD} unheard` : 'No listening passages yet'}</small></button></div>
   <h2 class="sec"><span>Exam</span></h2>
-  <button class="panel deckrow" data-act="labExam"${canEx ? '' : ' disabled'}><div><b>${sv ? 'Mock exam in progress' : 'Mock reading exam'}</b><small>${sv ? `${sv.parts.reduce((a, x) => a + x[3].filter(v => v != null).length, 0)} answered so far · tap to pick it up again` : `${plan && plan.kind === 'again' ? 'A practice repeat of a form you have taken' : 'Unseen passages from level 1 up to 3'}, marked only at the end${lastEx ? ` · last time: ${estName(lastEx.est) === 'Below 1' ? 'below level 1' : 'level ' + estName(lastEx.est)}` : ''}`}</small></div>${ic('award')}</button>
+  <button class="panel deckrow" data-act="labExam"${canEx ? '' : ' disabled'}><div><b>${sv ? 'Mock exam in progress' : 'Mock reading exam'}</b><small>${sv ? `${sv.parts.reduce((a, x) => a + x[3].filter(v => v != null).length, 0)} answered so far · tap to pick it up again` : `${plan && plan.kind === 'again' ? 'A practice repeat of a form you have taken' : 'Unseen passages from level 1 up to 3'}, marked only at the end${lastEx ? ` · last time: ${exEst(lastEx) === '0' ? 'below level 1' : 'level ' + estName(exEst(lastEx))}` : ''}`}</small></div>${ic('award')}</button>
   ${d ? `<h2 class="sec"><span>Today in this section</span></h2><div class="sgrid" style="margin:0"><div><b>${d[0]}</b><small>sentences${d[0] ? ' · ' + pct(d[1], d[0]) + '%' : ''}</small></div><div><b>${d[2] + d[4]}</b><small>questions${d[2] + d[4] ? ' · ' + pct(d[3] + d[5], d[2] + d[4]) + '% best' : ''}</small></div><div><b>${Math.round(d[6] / 60)}</b><small>minutes</small></div></div>` : ''}
   ${weak.length ? `<h2 class="sec"><span>Weak spots</span><button data-act="labTopics">All points</button></h2><div class="grp">${weak.map(t => tagRow(t)).join('')}</div>` : ''}
-  <h2 class="sec"><span>Know the questions</span></h2><div class="grp"><button class="row" data-act="labGuide"><i class="lead">${ic('compass')}</i><span>How to read for the best answer<small>What the four choices are doing, and how to tell them apart</small></span>${ic('next')}</button><button class="row" data-act="labStats"><i class="lead">${ic('chart')}</i><span>Your reading profile<small>${profileLine()}</small></span>${ic('next')}</button></div>`;
+  <h2 class="sec"><span>Know the questions</span></h2><div class="grp"><button class="row" data-act="labGuide"><i class="lead">${ic('compass')}</i><span>Reading for the best answer<small>What the four choices are doing, and how to tell them apart</small></span>${ic('next')}</button><button class="row" data-act="labStats"><i class="lead">${ic('chart')}</i><span>Your reading profile<small>${profileLine()}</small></span>${ic('next')}</button></div>`;
 }
 function tagStats(ls) {      // every grammar point of these lessons with what has been done
   const out = []; for (const n of ls) for (const t of IX.s[n] || []) { const r = LB.tag[tk(n, t[0])] || [0, 0]; out.push({ n, key: t[0], title: t[1], total: t[2], right: r[0], wrong: r[1] }); } return out;
 }
 const weakTags = ls => { const seen = new Set(); return tagStats(ls).filter(t => t.right + t.wrong >= 4 && t.wrong / (t.right + t.wrong) > .2 && !seen.has(tk(t.n, t.key)) && seen.add(tk(t.n, t.key))).sort((a, b) => b.wrong / (b.right + b.wrong) - a.wrong / (a.right + a.wrong)); };
-const tagRow = t => { const n = t.right + t.wrong; return `<button class="row" data-act="labGo" data-m="fill" data-tag="${esc(t.key)}" data-n="${t.n}"><span>${esc(t.title)}<small>${lname(t.n)} · ${t.total} sentences${n ? ' · ' + pct(t.right, n) + '% right of ' + n : ''}</small></span>${n ? `<b>${pct(t.right, n)}%</b>` : ic('next')}</button>`; };
+const tagRow = t => { const n = t.right + t.wrong; return `<button class="row" data-act="labGo" data-m="fill" data-tag="${esc(t.key)}" data-n="${t.n}"><span>${esc(t.title)}<small>${lname(t.n)} · ${t.total} sentences${n ? ' · ' + pct(t.right, n) + '% right of ' + n : ''}${META.stages && META.stages[tk(t.n, t.key)] ? ' · adaptive level ' + META.stages[tk(t.n, t.key)][0] : ''}</small></span>${n ? `<b>${pct(t.right, n)}%</b>` : ic('next')}</button>`; };
 function profileLine() {
   const t = [0, 0, 0, 0]; for (const k in LB.typ) LB.typ[k].forEach((v, i) => t[i] += v); const n = t[0] + t[1] + t[2] + t[3];
   return n ? `${pct(t[0], n)}% best answers over ${n} questions` : 'Appears after your first reading questions';
@@ -316,7 +338,8 @@ function topicsSheet() {
 }
 function passSheet(upd) {
   const exam = S.labSrc === 'exam', files = exam ? [S.labLevel] : scopeLessons('p').map(String); let rows = '', n = 0, un = 0;
-  for (const k of files) for (const p of IX.p[k] || []) { const f = 'p' + k, r = LB.pass[f + ':' + p[0]]; n++; if (!r) un++; rows += `<button class="crow" data-act="labRead" data-f="${f}" data-id="${esc(p[0])}"><i class="dot ${r ? (r[0] === r[1] ? 'mature' : 'young') : ''}"></i><span><b class="ru">${esc(p[1])}</b><small>${esc(p[3])} · ${p[5]} words · ${p[4]} questions${exam ? '' : ' · ' + lname(+k).toLowerCase()}${r ? ' · ' + r[0] + ' of ' + r[1] + ' best' : ''}</small></span><span class="tg">${ic('next')}</span></button>`; }
+  const again = [];      // read, but not every answer was the best one: offered again
+  for (const k of files) for (const p of IX.p[k] || []) { const f = 'p' + k, r = LB.pass[f + ':' + p[0]]; n++; if (!r) un++; else if (missOf(f).has(p[0])) again.push([f, p[0]]); rows += `<button class="crow" data-act="labRead" data-f="${f}" data-id="${esc(p[0])}"><i class="dot ${r ? (r[0] === r[1] ? 'mature' : 'young') : ''}"></i><span><b class="ru">${r || !S.labHear ? esc(p[1]) : 'Passage ' + n}</b><small>${esc(p[3])} · ${p[5]} words · ${p[4]} questions${exam ? '' : ' · ' + lname(+k).toLowerCase()}${r ? ' · ' + r[0] + ' of ' + r[1] + ' best' : ''}</small></span><span class="tg">${ic('next')}</span></button>`; }
   const lv = LEVELS.find(l => l[0] === S.labLevel) || LEVELS[0];
   // Where the reader stands on this rung of the ladder, and whether to move
   let rung = '';
@@ -325,9 +348,9 @@ function passSheet(upd) {
     const li = LEVELS.indexOf(lv), share = q ? Math.round(100 * b / q) : 0, up = LEVELS[li + 1], down = LEVELS[li - 1];
     rung = !read ? `${n} passages at this level, none read yet.` : `${read} of ${n} read, ${share}% best answers.` + (read >= 3 && share >= 70 && up && (IX.p[up[0]] || []).length ? ` You are ready to try level ${up[1]}.` : read >= 3 && share < 40 && down ? ` Level ${down[1]} would be better practice for now.` : '');
   }
-  const html = `${sheetHead('Analysis', '')}<p class="note" style="margin:-6px 4px 12px">Read the passage, answer every question, then see why each choice is best, weaker, tempting or wrong.</p>
-  <div class="grp">${seg('labSrc', 'Passages', '', [['lesson', 'My lessons'], ['exam', 'Exam ladder']])}${exam ? seg('labLevel', 'Level', esc(lv[2]), LEVELS.map(l => [l[0], l[1] + ((IX.p[l[0]] || []).length ? '' : ' ·')])) : ''}${tog('labHear', 'Listen instead of reading', 'The passage is spoken and its text stays hidden until you submit')}</div>${rung ? `<p class="note" style="margin:10px 4px 0">${esc(rung)}</p>` : ''}
-  ${n ? `<div class="cta" style="margin:12px 0"><button class="btn p" data-act="labRead" data-next="1"${un ? '' : ' disabled'}>${ic('play', 'fill')}${un ? 'Next unread passage' : 'All read'}</button></div><div class="grp">${rows}</div>` : `<div class="empty"><h2>No passages here yet</h2><p>${exam ? 'This level has not been written yet.' : 'Try the exam ladder, or widen the lessons.'}</p></div>`}`;
+  const html = `${sheetHead('Passages', '')}<p class="note" style="margin:-6px 4px 12px">Read the passage, answer every question, then see why each choice is best, weaker, tempting or wrong.</p>
+  <div class="grp">${seg('labSrc', 'Passages', '', [['lesson', 'My lessons'], ['exam', 'Exam ladder']])}${exam ? seg('labLevel', 'Level', esc(lv[2]), LEVELS.map(l => [l[0], l[1] + ((IX.p[l[0]] || []).length ? '' : ' ·')])) : ''}${tog('labHear', 'Listen instead of reading', 'The passage is spoken and its text stays hidden until you submit')}</div>${rung ? `<p class="note" style="margin:10px 4px 0">${esc(rung)}</p>` : ''}${exam && Object.keys(IX.e).every(n => LB.ex.some(e => e.f === 'e' + n)) ? '<p class="note" style="margin:6px 4px 0">Mock exams are built from these passages now: each one read here is one fewer unseen for the exam.</p>' : ''}
+  ${n ? `<div class="cta" style="margin:12px 0"><button class="btn p" data-act="labRead" data-next="1"${un ? '' : ' disabled'}>${ic('play', 'fill')}${un ? 'Next unread passage' : 'All read'}</button>${again.length ? `<button class="btn s" data-act="labRead" data-f="${again[0][0]}" data-id="${esc(again[0][1])}">Read a missed one again · ${again.length}</button>` : ''}</div><div class="grp">${rows}</div>` : `<div class="empty"><h2>No passages here yet</h2><p>${exam ? 'This level has not been written yet.' : 'Try the exam ladder, or widen the lessons.'}</p></div>`}`;
   upd ? sheetUpdate(html) : sheet(html, () => labHooks.refresh());
 }
 // Passages written for the ear: the list never shows a title before the passage has been heard.
@@ -344,44 +367,45 @@ function hearSheet(upd) {
 const exDate = t => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 // A past sitting: what kind it was, and a tap opens its result and review again.
 const exTags = e => [e.f === 'mix' ? 'from the ladder' : 'form ' + esc(e.f.slice(1)), e.up && 'time ran out', e.rep && (e.f !== 'mix' ? 'practice repeat' : e.rep + ' read before'), !exCounts(e) && 'not enough answered'].filter(Boolean).join(' · ');
-const exRow = e => { const [b, n] = exSum(e), body = `<span>${exDate(e.t)}<small>${b} of ${n} best · ${fmtSec(e.secs)} · ${exTags(e)}</small></span><b>${exCounts(e) ? estName(e.est) : '—'}</b>`; return e.parts ? `<button class="row" data-act="labExPast" data-t="${e.t}">${body}</button>` : `<div class="row">${body}</div>`; };
+const exRow = e => { const [b, n] = exSum(e), body = `<span>${exDate(e.t)}<small>${b} of ${n} best · ${fmtSec(e.secs)} · ${exTags(e)}</small></span><b>${exCounts(e) ? estName(exEst(e)) : '—'}</b>`; return e.parts ? `<button class="row" data-act="labExPast" data-t="${e.t}">${body}</button>` : `<div class="row">${body}</div>`; };
 function examSheet(upd) {
   const sv = exSaved(), plan = exPlan(), nF = Object.keys(IX.e).length;
   const what = !plan ? 'Nothing is left to build an exam from.' : plan.kind === 'new' ? `${plan.left} of ${nF} prepared form${nF > 1 ? 's' : ''} still unseen. Their passages appear nowhere else in the app.` : plan.kind === 'mix' ? `You have taken every prepared form. This exam is put together from ladder passages ${plan.rep ? `you have not read yet, with ${plan.rep} you read longest ago where a level has run out` : 'you have not read yet'}.` : 'Nothing unseen is left, so this repeats the form you took longest ago. It is marked as a practice repeat.';
   const html = `${sheetHead('Mock reading exam', '')}<p class="note" style="margin:-6px 4px 12px">Passages that climb from level 1 to level 3, about thirty questions. No hints, no English and no marking until the end. Then an estimated level, and where the points went.</p>
-  ${sv ? `<div class="panel exgo"><b>An exam is in progress</b><small>${sv.parts.reduce((a, x) => a + x[3].filter(v => v != null).length, 0)} of ${sv.parts.reduce((a, x) => a + x[3].length, 0)} answered · ${fmtSec(sv.used)} used${sv.limit ? ' of ' + fmtSec(sv.limit) : ''}</small><div class="frow"><button class="btn s" data-act="labExDrop">Discard it</button><button class="btn p" data-act="labExGo" data-resume="1">${ic('play', 'fill')}Pick it up</button></div></div>` : `<div class="grp">${seg('labExamMin', 'Time limit', 'For thirty questions: 60 minutes is two a question, 90 minutes three', [[45, '45 min'], [60, '60 min'], [90, '90 min'], [0, 'None']])}</div><p class="note" style="margin:10px 4px 0">${what}</p>
+  ${sv ? `<div class="panel exgo"><b>An exam is in progress</b><small>${sv.parts.reduce((a, x) => a + x[3].filter(v => v != null).length, 0)} of ${sv.parts.reduce((a, x) => a + x[3].length, 0)} answered · ${fmtSec(sv.used)} used${sv.limit ? ' of ' + fmtSec(sv.limit) : ''}</small><div class="frow"><button class="btn s" data-act="labExDrop">Discard it</button><button class="btn p" data-act="labExGo" data-resume="1">${ic('play', 'fill')}Pick it up</button></div></div>` : `<div class="grp">${seg('labExamMin', 'Time limit', 'For thirty questions. The real test allows about three minutes a question, which is 90; 60 is a stricter pace', [[45, '45 min'], [60, '60 min'], [90, '90 min'], [0, 'None']])}</div><p class="note" style="margin:10px 4px 0">${what}</p>
   <div class="cta" style="margin:12px 0"><button class="btn p" data-act="labExGo"${plan ? '' : ' disabled'}>${ic('play', 'fill')}Start the exam</button></div>`}
   ${LB.ex.length ? `<div class="mod">Your exams</div><div class="grp">${LB.ex.slice().reverse().slice(0, 12).map(exRow).join('')}</div>` : ''}`;
   upd ? sheetUpdate(html) : sheet(html, () => labHooks.refresh());
 }
 export const labRows = () => [
-  seg('labInput', 'Sentence drills: answer by', 'Adaptive moves up after two correct answers on a grammar point and down after a miss. Levels 5 and 6 use dictation and translation.', [['choose', 'Choosing'], ['type', 'Typing'], ['mix', 'Mixed'], ['adaptive','Adaptive']]),
+  seg('labInput', 'Sentence drills: answer by', 'A sentence with no dictionary form under its gap is always answered by choosing. Adaptive moves up after two correct answers on a grammar point and down after a miss. Levels 5 and 6 use dictation and translation, judged on the form in the gap.', [['choose', 'Choosing'], ['type', 'Typing'], ['mix', 'Mixed'], ['adaptive','Adaptive']]),
   seg('labN', 'Sentences per round', '', [[10, '10'], [20, '20'], [30, '30'], [50, '50']]),
-  seg('labEn', 'English for each sentence', 'Hiding it is harder: now and then only the meaning settles which form is right', [['always', 'Always'], ['after', 'After I answer'], ['never', 'Never']]),
+  seg('labEn', 'English for each sentence', 'Hiding it is harder. Aspect and motion-verb pairs always keep it: only the meaning settles which one is right', [['always', 'Always'], ['after', 'After I answer'], ['never', 'Never']]),
   tog('labHint', 'Dictionary form under the gap', 'Off leaves you to work out which word is missing'),
   seg('labRule', 'Explain the rule', '', [['wrong', 'When I miss'], ['always', 'Every time'], ['never', 'Never']]),
   tog('labTagFirst', 'Name the grammar point first', 'Shows what is being tested before you answer. Easier'),
-  tog('labRetry', 'Bring back missed sentences', 'Later in the same round'),
+  tog('labRetry', 'Repeat misses in this round', 'A missed sentence comes back a few sentences later'),
   tog('labSay', 'Read each sentence aloud', 'After you answer'),
   seg('labQN', 'Quick reads per round', '', [[5, '5'], [10, '10'], [15, '15'], [20, '20']]),
   seg('labQFeed', 'Quick reads: show the answer', '', [['each', 'After each one'], ['end', 'At the end']]),
   tog('labStrike', 'Cross out choices', 'A small × beside each choice, to rule it out as you think'),
-  tog('labHalf', 'Half a point for the second-best answer', 'Exams give nothing for it'),
+  tog('labHalf', 'Quick reads: half a point for the second-best answer', 'Only the quick-read score uses it; exams give nothing for it'),
   seg('labGloss', 'Tap a word in a passage to translate it', '', [['never', 'Never'], ['after', 'After answering'], ['always', 'Any time']]),
   seg('labAskEn', 'English version after a passage', '', [['ask', 'Ask me'], ['always', 'Always'], ['never', 'Never']]),
   tog('labTimer', 'Time each passage'),
   seg('labFont', 'Passage text size', '', [[0, 'S'], [1, 'M'], [2, 'L'], [3, 'XL']]),
   tog('labCount', 'Count toward streak, goal and XP', 'Off keeps this section entirely apart from the cards'),
-  tog('labSched', 'Bring missed sentences back later', 'One day after a miss, then three, then seven. Right each time, and the sentence is learned'),
+  tog('labSched', 'Review misses on later days', 'One day after a miss, then three, then seven. Right each time, and the sentence is learned'),
   seg('labPlays', 'Listening: plays before you answer', 'The exam plays a passage twice', [[0, 'Any number'], [2, 'Two'], [1, 'One']]),
   tog('labSlow', 'Listening: slower speech', 'About four fifths of the usual speed'),
   seg('labExamMin', 'Mock exam: time limit', '', [[45, '45 min'], [60, '60 min'], [90, '90 min'], [0, 'None']]),
 ];
-const setSheet = () => sheet(`${sheetHead('Texts options', 'Done')}<div class="grp">${labRows().join('')}</div>`, () => { if (LS && !LS.fin) LS.redraw && LS.redraw(); else labHooks.refresh(); }, { push: sheetOpen() });
+const SETG = [['Sentence drills', [0, 1, 2, 3, 4, 5, 6, 17, 7]], ['Reading', [8, 9, 10, 11, 12, 13, 14, 15]], ['Listening', [18, 19]], ['Mock exam', [20]], ['This section', [16]]];
+const setSheet = () => { const r = labRows(); sheet(`${sheetHead('Texts options', 'Done')}${SETG.map(([t, ix]) => `<div class="mod">${t}</div><div class="grp">${ix.map(i => r[i]).join('')}</div>`).join('')}`, () => { if (LS && LS.redraw && (!LS.fin || LS.mode === 'deep')) LS.redraw(); else if (!LS) labHooks.refresh(); }, { push: sheetOpen() }); };
 function statsSheet() {
   const t = [0, 0, 0, 0]; for (const k in LB.typ) LB.typ[k].forEach((v, i) => t[i] += v); const n = t[0] + t[1] + t[2] + t[3];
   let sr = 0, sw = 0; for (const k in LB.tag) { sr += LB.tag[k][0]; sw += LB.tag[k][1]; } const lisN = LB.lis.reduce((a, b) => a + b, 0);
-  const days = []; for (let i = 13; i >= 0; i--) { const dt = new Date(Date.now() - i * 864e5), k = dkey(dt.getTime()), d = LB.day[k]; days.push([+k.slice(-2), d ? d[0] + d[2] + d[4] : 0]); } const mx = Math.max(1, ...days.map(d => d[1]));
+  const days = []; for (let i = 13; i >= 0; i--) { const k = dkey(dayAdd(Date.now(), -i)), d = LB.day[k]; days.push([+k.slice(-2), d ? d[0] + d[2] + d[4] : 0]); } const mx = Math.max(1, ...days.map(d => d[1]));
   const types = Object.keys(LB.typ).map(k => ({ k: +k, a: LB.typ[k], n: LB.typ[k].reduce((x, y) => x + y, 0) })).filter(x => x.n).sort((a, b) => a.a[0] / a.n - b.a[0] / b.n);
   let coach = 'Answer some reading questions and this will show which kind of wrong answer catches you most.';
   if (n >= 8) { const miss = n - t[0]; coach = !miss ? 'Every pick so far was the best answer.' : t[1] >= t[2] && t[1] >= t[3] ? 'Most of your misses are answers that are true but not the best. Before you choose, ask which option covers the whole question, not just one correct detail.' : t[2] >= t[3] ? 'Most of your misses are tempting answers that go a step further than the text. Check every word of the choice against the passage: one unsupported detail makes it wrong.' : 'Most of your misses are answers the text rules out. Slow down on the passage itself: reread the sentence the question points to before looking at the choices.'; }
@@ -402,43 +426,125 @@ const GUIDE = `<div class="panel lguide"><p>Every reading question here has four
 <h3><i class="no"></i>Tempting</h3><p>Most of it matches the text, then one piece goes further: a stronger word (all, never, must), a cause the text does not give, a detail borrowed from another sentence. One unsupported piece makes the whole choice wrong.</p>
 <h3><i class="x"></i>Ruled out</h3><p>The text says otherwise. If you understood the passage you can cross it out at once, which leaves three.</p>
 <h3>A way to work</h3><p>1. Read the question before the passage, so you know what to look for.<br>2. Read the whole passage once without stopping at unknown words.<br>3. Find the sentence that holds the answer and reread only that.<br>4. Cross out the choice the text rules out.<br>5. Test each remaining choice word by word against the text. Drop the one that adds something.<br>6. Between the last two, take the one that answers more of the question.</p>
-<h3>Words that change everything</h3><p><b class="ru">не, ни, без, кроме</b> turn a statement around. <b class="ru">только, лишь, даже, уже, ещё</b> narrow or widen it. <b class="ru">но, однако, хотя, зато</b> announce that the important part comes next. <b class="ru">потому что, поэтому, из-за, благодаря</b> mark cause and result: check which side is which.</p>
+<h3>Words that change everything</h3><p><b class="ru">не, ни, без, кроме</b> turn a statement around. <b class="ru">только, лишь, даже, уже, ещё</b> narrow or widen it. <b class="ru">но, однако, зато</b> announce that the important part comes next; <b class="ru">хотя</b> grants a point that the rest of the sentence outweighs. <b class="ru">потому что, поэтому, из-за, благодаря</b> mark cause and result: check which side is which.</p>
 <h3>By ear</h3><p>Read the questions before you press play: they tell you what to listen for. Let the passage run to the end once without stopping, then use the second play to check the one detail you are unsure of. Numbers, days, names and the small words <b class="ru">не</b> and <b class="ru">только</b> are what the questions turn on.</p>
 <h3>After you answer</h3><p>Open the English version and compare it with what you thought the passage said. A wrong answer usually comes from one misread sentence, and finding that sentence teaches more than the score does.</p></div>`;
 
 // ---------------------------------------------------------------- the session screen
 let LS = null;
 const lbody = $('#lbody'), lfoot = $('#lfoot');
-const nm = v => { let t = plain(v).trim().toLowerCase().replace(/\s+/g, ' '); if (S.yoEqual) t = t.replace(/ё/g, 'е'); return t; };
+// Typed answers follow the Cards rules (punctuation and quotes ignored when the setting says so). Case never matters here.
+const nmY = v => normA(String(v), true, false, true).toLowerCase().replace(/\s+/g, ' ').trim();
+const nm = v => { const t = nmY(v); return S.yoEqual ? t.replace(/ё/g, 'е') : t; };
+// е typed for ё passes when the setting allows it; ё typed for е does not: все and всё are different words.
+const sameAns = (val, ans) => { const v = nmY(val), a = nmY(ans); return v === a || (S.yoEqual && v === a.replace(/ё/g, 'е')); };
 const mixH = t => String(t).split(/\{([^}]*)\}/).map((p, i) => i % 2 ? `<span class="ru">${ruH(p)}</span>` : esc(p)).join('');
 const isDash = a => plain(a).trim() === '—';
 function gapH(it, fill, cls) { const [a, b] = it[2].split('{}'); return ruH(a) + `<span class="gap${fill == null ? '' : ' f'}${cls ? ' ' + cls : ''}"${fill == null ? ' role="img" aria-label="blank"' : ''}>${fill == null ? '' : isDash(fill) ? '∅' : ruH(fill)}</span>` + ruH(b || ''); }
 const fullText = it => { const [a, b] = it[2].split('{}'); return (a + (isDash(it[3]) ? '' : it[3]) + (b || '')).replace(/\s+([.,!?;:])/g, '$1').replace(/\s+/g, ' ').trim(); };
-const wordsH = (s, gl) => esc(s).replace(/[А-Яа-яЁё́]+/g, w => `<span class="w"${gl && gl[plain(w).toLowerCase().replace(/ё/g, 'е')] ? ' role="button" tabindex="0"' : ''}>${w.replace(/([а-яёА-ЯЁ])́/g, '<span class="st">$1</span>').replace(/́/g, '')}</span>`);
+// ----- tap-to-translate. A hyphenated word is one word: из-за is 'because of', not из 'from' and за 'behind'. A phrase gloss
+// ('детский сад: kindergarten') is shown only where the phrase stands, its words in a row (inflected); elsewhere the word falls back
+// to a course word of that form, or has no gloss, rather than a wrong one. Keys are tried with ё, then with ё read as е.
+const WRE = /[А-Яа-яЁё́]+(?:-[А-Яа-яЁё́]+)*/g;
+const HY = { 'из-за': 'because of; from behind', 'из-под': 'from under', 'по-прежнему': 'as before; still', 'по-моему': 'in my opinion', 'по-твоему': 'in your opinion', 'по-вашему': 'in your opinion', 'по-нашему': 'in our opinion', 'по-своему': 'in one’s own way', 'по-другому': 'differently', 'по-разному': 'in different ways', 'по-новому': 'in a new way', 'по-старому': 'the old way, as before', 'по-настоящему': 'really, properly', 'по-русски': 'in Russian', 'по-английски': 'in English', 'по-немецки': 'in German', 'по-французски': 'in French', 'по-испански': 'in Spanish', 'по-китайски': 'in Chinese', 'по-арабски': 'in Arabic', 'во-первых': 'firstly', 'во-вторых': 'secondly', 'в-третьих': 'thirdly', 'всё-таки': 'all the same, still', 'все-таки': 'all the same, still', 'кое-что': 'something', 'кое-где': 'here and there', 'кое-как': 'somehow, carelessly', 'кое-кто': 'some people', 'чуть-чуть': 'a little', 'вот-вот': 'any moment now', 'еле-еле': 'barely', 'давным-давно': 'long, long ago', 'шеф-повар': 'head chef', 'вагон-ресторан': 'dining car', 'фитнес-клуб': 'fitness club', 'бизнес-ланч': 'business lunch', 'мастер-класс': 'master class', 'пресс-релиз': 'press release', 'интернет-магазин': 'online store', 'город-побратим': 'twin city', 'северо-запад': 'northwest', 'юго-запад': 'southwest', 'северо-восток': 'northeast', 'юго-восток': 'southeast' };
+const HYF = { 'бизнес-ланча': 'бизнес-ланч', 'бизнес-ланчем': 'бизнес-ланч', 'городов-побратимов': 'город-побратим', 'города-побратима': 'город-побратим', 'города-побратимы': 'город-побратим', 'шеф-повара': 'шеф-повар', 'вагоне-ресторане': 'вагон-ресторан', 'вагон-ресторане': 'вагон-ресторан', 'мастер-класса': 'мастер-класс', 'мастер-классы': 'мастер-класс', 'фитнес-клубе': 'фитнес-клуб', 'северо-западе': 'северо-запад', 'юго-западе': 'юго-запад', 'северо-востоке': 'северо-восток', 'юго-востоке': 'юго-восток' };
+const SOME = { кто: 'someone', кого: 'someone', кому: 'someone', кем: 'someone', ком: 'someone', что: 'something', чего: 'something', чему: 'something', чем: 'something', где: 'somewhere', куда: 'somewhere', откуда: 'from somewhere', когда: 'once, at some time', как: 'somehow', почему: 'for some reason', зачем: 'for some reason', сколько: 'some, a few' };
+const ANY = { someone: 'anyone', something: 'anything', somewhere: 'anywhere', 'from somewhere': 'from anywhere', 'once, at some time': 'ever, at any time', somehow: 'in any way', 'some, some kind of': 'any', 'someone’s': 'anyone’s', 'some, a few': 'any' };
+const NUMS = { один: 'one', одна: 'one', два: 'two', две: 'two', три: 'three', четыре: 'four', пять: 'five', шесть: 'six', семь: 'seven', восемь: 'eight', девять: 'nine', десять: 'ten', день: 'a day', год: 'a year', неделя: 'a week', час: 'an hour' };
+const glKey = w => plain(w).toLowerCase();
+const glAt = (P, pi, si) => { const o = P.gs && P.gs[pi + '.' + si]; return o ? { ...P.gl, ...o } : P.gl; };      // the builder's glosses for this sentence where they differ from the passage's ('' for none)
+const glGet = (gl, w) => { const k = glKey(w); return gl[k] ?? gl[k.replace(/ё/g, 'е')]; };
+const glMean = g => { const m = /^([^:]+): (.*)$/.exec(g || ''); return m ? m[2] : g; };
+export function hyGloss(gl, w) {
+  const k = glKey(w).replace(/ё/g, 'е'), whole = HYF[k] || k, [a, ...rest] = k.split('-'), b = rest.join('-');
+  if (HY[whole] || HY[k]) return whole + ': ' + (HY[whole] || HY[k]);
+  if (/^(то|нибудь|либо)$/.test(b)) { const some = SOME[a] || (/^как(ой|ая|ое|ие|ого|ому|им|ом|ую|их|ими)$/.test(a) ? 'some, some kind of' : /^ч(ей|ья|ье|ьи|ьего|ьей|ьему|ьим|ьих|ью)$/.test(a) ? 'someone’s' : ''); if (some) return k + ': ' + (b === 'то' ? some : ANY[some] || some); }
+  if (NUMS[a] && NUMS[b]) return k + ': ' + NUMS[a] + ' or ' + NUMS[b].replace(/^an? /, '');
+  if (a === 'по' && /(ому|ему)$/.test(b)) { const g = glGet(gl, b); if (g) return k + ': in a … way (' + (/^[^:]+: /.test(g) ? g : b + ': ' + g) + ')'; }
+  for (const p of [a, ...rest]) { const g = glGet(gl, p); if (g && glKey(g).replace(/ё/g, 'е').startsWith(whole + ':')) return g; }      // a part carries the whole compound's gloss
+  if (a === 'по' || /^(то|нибудь|либо|ка|таки)$/.test(b)) return null;      // never the meaning of по or of a particle on its own
+  const gs = [a, ...rest].map(p => glGet(gl, p)).filter(Boolean); return gs.length ? k + ': ' + gs.map(glMean).join(' + ') : null;
+}
+// Does the phrase of a phrase gloss stand here, its words in a row around token i? Inflected forms count: a long word may change its last two letters.
+const stemEq = (t, p) => p.length <= 2 ? t === p : p.length === 3 ? t.startsWith(p) : (() => { let n = 0; while (n < t.length && t[n] === p[n]) n++; return n >= Math.max(3, p.length - 2); })();
+export function phraseHere(toks, i, phrase) {
+  const pw = glKey(phrase).replace(/ё/g, 'е').split(/\s+/).filter(Boolean), tw = toks.map(t => glKey(t).replace(/ё/g, 'е'));
+  for (let s = i - pw.length + 1; s <= i; s++) if (s >= 0 && s + pw.length <= tw.length && pw.every((p, j) => stemEq(tw[s + j], p))) return true;
+  return false;
+}
+const stressHead = ru => String(ru).split(/\s*(?:\/|,|;|\(|\[|\+| – | - )\s*/)[0].trim();      // a card's first word, stress marks kept
+let FORMS = null;      // a word form -> [stressed headword, English], from the dictionary tables and the course words: the fallback for a stray phrase gloss
+function formsIndex() {
+  if (FORMS || !DICT_READY) return FORMS; FORMS = new Map(); const en = new Map(); for (const c of Object.values(CARDS)) if (c.t === 'v' && !c.custom) { const h = norm(headword(c.ru)); if (!en.has(h)) en.set(h, [stressHead(c.ru), c.en]); }
+  const put = (f, lem) => { const e = en.get(norm(lem)); if (e && f) { const k = norm(f); if (!FORMS.has(k)) FORMS.set(k, e); } };
+  for (const [lem, r] of Object.entries(DICT_READY.n || {})) [...(r[3] || []), ...(r[4] || [])].forEach(f => put(f, lem));
+  for (const [lem, r] of Object.entries(DICT_READY.a || {})) (r[2] || []).flat().forEach(f => put(f, lem));
+  for (const vb of Object.values((D && D.verbs) || {})) for (const f of [vb.i, ...(vb.np || []), ...(vb.pa || []), ...(vb.im || [])]) if (f && vb.i && vb.en) { const k = norm(f); if (!FORMS.has(k)) FORMS.set(k, [vb.i, vb.en]); }
+  for (const [h, e] of en) if (!FORMS.has(h)) FORMS.set(h, e);
+  return FORMS;
+}
+let DICT_READY = null; const dictSoon = () => { if (!DICT_READY) loadDict().then(d => { DICT_READY = d || { n: {}, a: {} }; FORMS = null; }).catch(() => { }); };
+// The gloss for token i of a sentence, or null.
+export function glossAt(gl, toks, i) {
+  const w = toks[i]; if (!gl) return null; let g = glGet(gl, w);
+  if (w.includes('-') && !g) return hyGloss(gl, w);
+  const m = /^([а-яё́ -]+): (.*)$/i.exec(g || '');
+  if (m && /\s/.test(m[1].trim()) && !phraseHere(toks, i, m[1])) { const f = formsIndex() && FORMS.get(norm(w)); return f ? f[0] + ': ' + f[1] : null; }
+  return g || null;
+}
+// A text of the learner's own: a class handout or a news item, pasted, split into sentences, and every word looked up in the course's
+// words, the dictionary tables, the verb tables and the personal pronouns, with the same tap glossary and 'My cards' as a passage.
+const OWNKEY = 'rc3o';
+const PRONS = { меня: 'я: me', мне: 'я: (to) me', мной: 'я: (by) me', тебя: 'ты: you', тебе: 'ты: (to) you', тобой: 'ты: (by) you', его: 'он: him, it; his', ему: 'он: (to) him', ним: 'он: him', нём: 'он: him, it', ней: 'она: her', её: 'она: her; hers', ее: 'она: her; hers', ей: 'она: (to) her', нас: 'мы: us', нам: 'мы: (to) us', нами: 'мы: (by) us', вас: 'вы: you', вам: 'вы: (to) you', вами: 'вы: (by) you', их: 'они: them; their', им: 'они: (to) them', ими: 'они: (by) them', них: 'они: them' };
+export function ownGl(text) {
+  const gl = {}, F = formsIndex() || new Map();
+  for (const w of new Set((String(text).match(WRE) || []).map(glKey))) { const f = F.get(norm(w)), p = PRONS[w]; if (p) gl[w] = p; else if (f) gl[w] = norm(f[0]) === norm(w) ? f[1] : plain(f[0]).toLowerCase() + ': ' + f[1]; }
+  return gl;
+}
+async function startOwn0(text) {
+  fixSet(); text = String(text || '').trim().slice(0, 6000); if (!text) { toast('Paste a text first', '', 'info'); return; } try { localStorage.setItem(OWNKEY, text); } catch (e) { }
+  DICT_READY = (await loadDict().catch(() => null)) || { n: {}, a: {} }; FORMS = null;
+  const ru = text.split(/\n+/).map(p => sents(p.trim())).filter(p => p.length), P = { id: 'own', t: '', g: 'Your text', te: '', ru, en: [], gl: ownGl(text), q: [] };
+  spLoad(ru.flat(), ru.flatMap((x, pi) => x.map((t, si) => pi + '.' + si)));
+  closeSheets(); openSes('deep', { f: 'own', P, own: true, fin: true, total: 0, pick: [], ord: [], struck: [], roles: [], en: false, looked: 0, redraw: () => keepPlace(showPass) }); showPass();
+}
+function ownSheet() {
+  let t = ''; try { t = localStorage.getItem(OWNKEY) || ''; } catch (e) { }
+  sheet(`${sheetHead('A text of your own', '')}<p class="note" style="margin:-6px 4px 12px">Paste a class handout, a news item or a message. Tap a word for its meaning from the course’s words and tables, and keep it in your cards with its sentence. Words the course does not have stay plain.</p><textarea class="ownt ru" id="ownt" lang="ru" rows="9" maxlength="6000" ${TIN} placeholder="Вставьте текст сюда" aria-label="Your text">${esc(t)}</textarea><div class="cta" style="margin:12px 0"><button class="btn p" data-act="labOwnGo">${ic('book')}Read it</button></div>`, () => labHooks.refresh());
+}
+const wordsH = (s, gl) => { const toks = String(s).match(WRE) || []; let i = 0; return esc(s).replace(WRE, w => { const g = gl ? glossAt(gl, toks, i) : null; i++; return `<span class="w"${g ? ` role="button" tabindex="0" data-g="${esc(g)}"` : ''}>${w.replace(/([а-яёА-ЯЁ])́/g, '<span class="st">$1</span>').replace(/́/g, '')}</span>`; }); };
 const kbd = () => `<div class="kbd">${['йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбюё'].map(r => `<div>${[...r].map(k => `<button data-act="labKb" data-k="${k}">${k}</button>`).join('')}</div>`).join('')}<div><button data-act="labKb" data-k="-">-</button><button class="wide" data-act="labKb" data-k=" ">пробел</button><button class="wide" data-act="labKb" data-k="bs" aria-label="Delete">${ic('back')}</button></div></div>`;
 function openSes(mode, extra) {
   stopSpeak(); LS = Object.assign({ mode, pos: 0, cleared: 0, total: 0, right: 0, wrong: 0, score: 0, combo: 0, best: 0, xp: 0, t0: Date.now(), last: Date.now(), missed: new Map(), wrongIds: new Set(), byTag: {}, ans: [], fin: false }, extra);
   const e = $('#lab'); e.style.height = e.style.top = e.style.bottom = ''; e.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#lStress').classList.toggle('on', !!S.stress); actx(); sfx('start');
 }
+// A streak or goal celebration waits while 'More' or 'Redo' opens the next round, and shows when that one closes.
+function celebLater() { if (LS) return; if (STARTING) return setTimeout(celebLater, 300); if (celebQ.length) showCeleb(); }
 function closeSes() {
-  const s = LS; if (!s) return; clearTimeout(s.timer); clearInterval(s.clock); spHalt(); stopSpeak(); hideGloss(); $('#lcount').classList.remove('low'); if (s.firstToday) { const n = streak(); n && celebQ.unshift({ streak: n, freeze: grantFreeze(n) }); }
-  LS = null; const e = $('#lab'); e.hidden = true; e.style.height = e.style.top = e.style.bottom = ''; document.body.classList.remove('in-session'); document.body.style.overflow = ''; lbody.innerHTML = ''; lfoot.innerHTML = ''; flushLab(); labHooks.refresh(); if (celebQ.length) setTimeout(showCeleb, 300);
+  const s = LS; if (!s) return; clearTimeout(s.timer); clearInterval(s.clock); spHalt(); stopSpeak(); hideGloss(); exCond(false); $('#lcount').classList.remove('low'); if (s.firstToday) { const n = streak(); n && celebQ.unshift({ streak: n, freeze: grantFreeze(n) }); }
+  LS = null; const e = $('#lab'); e.hidden = true; e.style.height = e.style.top = e.style.bottom = ''; document.body.classList.remove('in-session'); document.body.style.overflow = ''; lbody.innerHTML = ''; lfoot.innerHTML = ''; flushLab(); labHooks.refresh(); if (celebQ.length) setTimeout(celebLater, 300);
   window.dispatchEvent(new CustomEvent('rc-closed', { detail: { kind: s.mode, today: !!(s.today || (s.opts && s.opts.today)), n: s.right + s.wrong, right: s.right } }));
 }
-function head() { const s = LS; if (!s) return; $('#lprog').style.width = clamp(s.cleared / Math.max(1, s.total) * 100, 0, 100) + '%'; if (s.ex) { if (!s.fin) $('#lcount').textContent = s.ex.limit ? fmtSec(Math.max(0, s.ex.limit - s.ex.used)) : s.cleared + '/' + s.total; return; } if (!(s.mode === 'deep' && S.labTimer && !s.fin)) $('#lcount').textContent = s.cleared + '/' + s.total; }
+function head() { const s = LS; if (!s) return; $('#lprog').style.width = clamp(s.cleared / Math.max(1, s.total) * 100, 0, 100) + '%'; if (s.ex) { if (!s.fin) $('#lcount').textContent = fmtSec(s.ex.limit ? Math.max(0, s.ex.limit - s.ex.used) : s.ex.used); return; } if (s.mode === 'deep' && s.fin && s.roles) $('#lcount').textContent = s.roles.filter(r => r === 0).length + '/' + s.total; else if (!(s.mode === 'deep' && S.labTimer && !s.fin)) $('#lcount').textContent = s.cleared + '/' + s.total; }      // a submitted passage shows its score
 // Count one answer: the round's score, time, and (unless switched off) the day's goal, streak and XP.
-function tally(ok, xp) {
+// The daily goal, the day's orders and achievements move with Texts answers as they do with cards (session.js record()).
+function tally(ok, xp, hear) {
   const s = LS, now = Date.now(); if (ok) { s.right++; s.combo++; s.best = Math.max(s.best, s.combo); } else { s.wrong++; s.combo = 0; }
   const secs = Math.min(90, Math.round((now - s.last) / 1000)); s.last = now; today()[6] += secs;
-  if (S.labCount) { const L = logDay(); if (L.n === 0) s.firstToday = true; L.n++; if (ok) L.c++; L.t += Math.min(60, secs); META.tot.n = (META.tot.n || 0) + 1; s.xp += addXP(xp); save(); }
+  if (!S.labCount) return;
+  const L = logDay(); if (L.n === 0) s.firstToday = true; L.n++; if (ok) L.c++; L.t += Math.min(60, secs); META.tot.n = (META.tot.n || 0) + 1; s.xp += addXP(xp);
+  const fin = [...questEvent('answers'), ...questEvent('minutes', Math.floor(L.t / 60), true)]; if (ok) { fin.push(...questEvent('row', s.combo, true)); if (hear) fin.push(...questEvent('listen')); }
+  if (L.n === S.goal) { if (S.celeb && !celebQ.some(x => x.goal)) celebQ.push({ goal: S.goal }); setTimeout(() => { toast('Daily goal reached', S.goal + ' answers today', 'check'); sfx('goal'); confetti(120); }, 450); }
+  save(); announce(checkAch(false)); if (fin.length) setTimeout(() => { toast('Quest complete', fin.join(' · '), 'target'); sfx('quest'); }, 900);
 }
 function react(ok, el) { sfx(ok ? 'good' : 'wrong', LS ? LS.combo : 0); hap(ok ? 'light' : 'bad'); pulse(ok ? .6 : -.9); flash(ok ? 'good' : 'bad'); if (ok && el) sparkAt(el, 12); }
-// New items first, spread across the grammar points; once everything has been seen, missed ones and then the oldest.
+// New items first, spread across the grammar points; once everything has been seen, missed ones and then the ones practised longest ago
+// (markSeen keeps LB.seen in order of the last answer). A missed sentence waits for its day when the schedule is on: it comes back through dueItems.
 function draw(pool, n, keyOf) {
   const neu = pool.filter(x => !seenOf(x.f).has(x.it[0])), groups = {}; for (const x of shuffle(neu)) (groups[keyOf ? keyOf(x) : ''] ??= []).push(x);
   const order = shuffle(Object.keys(groups)), out = []; while (out.length < n && order.some(k => groups[k].length)) for (const k of order) { if (out.length >= n) break; const x = groups[k].pop(); x && out.push(x); }
   if (out.length < n) {
-    const pos = {}, old = pool.filter(x => seenOf(x.f).has(x.it[0])); for (const x of old) { const str = LB.seen[x.f] || ''; x._o = (missOf(x.f).has(x.it[0]) ? -1e6 : 0) + (pos[x.f] ??= Object.fromEntries(ids(str).map((id, i) => [id, i])))[x.it[0]]; }
+    const pos = {}, old = pool.filter(x => seenOf(x.f).has(x.it[0])); for (const x of old) { const str = LB.seen[x.f] || ''; x._o = (missOf(x.f).has(x.it[0]) && !(x.f[0] === 's' && S.labSched) ? -1e6 : 0) + (pos[x.f] ??= Object.fromEntries(ids(str).map((id, i) => [id, i])))[x.it[0]]; }
     out.push(...old.sort((a, b) => a._o - b._o).slice(0, n - out.length)); if (old.length && !neu.length) LS_NOTE = 'You have seen every one of these. Starting again with the ones you missed and the oldest.';
   }
   return shuffle(out);
@@ -465,14 +571,15 @@ async function startFill0(o = {}) { fixSet(); LOADERR = false;
   await labIndex(); const ls = o.n ? [o.n] : scopeLessons('s'), data = (await Promise.all(ls.map(n => file('s' + n)))).filter(Boolean); let pool = [];
   for (const d of data) for (const it of d.items) { const tag = d.tags[it[1]]; if (o.tag && tag[0] !== o.tag) continue; pool.push({ f: 's' + d.n, n: d.n, it, tag }); }
   if (o.redo) { pool = []; for (const f of Object.keys(LB.miss).filter(f => f[0] === 's')) { const d = await file(f); if (d) for (const it of d.items) if (missOf(f).has(it[0])) pool.push({ f, n: d.n, it, tag: d.tags[it[1]] }); } }
-  const N = o.count || S.labN, back = o.due ? await dueItems(N) : o.redo || o.tag || o.ids ? [] : await dueItems(o.today ? Math.ceil(N / 2) : Math.max(2, Math.round(N / 4)));      // sentences whose day has come
+  const chosen = o.n || S.labScope !== 'cur' || S.labCur ? ls : null;      // lessons the learner picked keep other lessons' due sentences out; following the course, every due sentence may come back
+  const N = o.count || S.labN, back = o.due ? await dueItems(N) : o.redo || o.tag || o.ids ? [] : await dueItems(o.today ? Math.ceil(N / 2) : Math.max(2, Math.round(N / 4)), chosen);      // sentences whose day has come
   if (o.ids) pool=pool.filter(x=>o.ids.includes(itemId(x)));
   if (o.due) pool = back;
   if (!pool.length) { LOADERR ? toast('Couldn’t load the sentences', 'Check the connection and try again', 'info') : toast(o.due ? 'Nothing is due yet' : o.redo ? 'Nothing to go over' : 'No sentences here yet', o.due ? nextDue() : o.redo ? '' : 'Pick another lesson', 'info'); sfx('err'); return; }
   const taken = new Set(back.map(x => x.f + x.it[0])); let weak = [];
   if (o.today && !o.redo) { const wk = new Set(weakTags(ls).slice(0, 3).map(t => tk(t.n, t.key))); weak = draw(pool.filter(x => wk.has(tk(x.n, x.tag[0])) && !taken.has(x.f + x.it[0])), Math.min(Math.round(N / 3), Math.max(0, N - back.length))); for (const x of weak) taken.add(x.f + x.it[0]); }
   LS_NOTE = ''; const fresh = o.due ? shuffle(back) : o.redo ? shuffle(pool).slice(0, N) : shuffle([...back, ...weak, ...draw(pool.filter(x => !taken.has(x.f + x.it[0])), Math.max(0, N - back.length - weak.length), x => x.tag[0])]);
-  const q = await resumeRound(o, fresh);
+  const q = await resumeRound(o, fresh); if (o.ids) LS_NOTE = '';      // one sentence opened from Search is not a lap
   if (!q.length) return toast('Couldn’t resume this step', 'Reconnect or start a new plan', 'info');
   closeSheets(); openSes('fill', { q, total: q.length, opts: o, redraw: () => { if (LS.cur && !LS.cur.done) showFill(true); } }); if (LS_NOTE) setTimeout(() => toast('Second lap', LS_NOTE, 'repeat'), 700); showFill();
 }
@@ -480,63 +587,104 @@ function showFill(same) {
   const s = LS, typed = same && $('#ltin') ? $('#ltin').value : ''; clearTimeout(s.timer); s.go = null; head(); if (s.pos >= s.q.length) return finish();
   const x = s.q[s.pos], it = x.it, old = same && s.cur;
   const key=tk(x.n,x.tag[0]), prior=stage(key), level=old?old.level:(s.opts.adaptive||S.labInput==='adaptive')?prior[0]:0;
-  const whole=level>=5;
+  const deaf = level===5 && noRuVoice(), whole=level>=5 && !deaf;      // no Russian voice: level 5 is asked as a gap, and the level is not lost for it
+  // What settles the answer must stay on screen. A meaning hint (English, a number, an arrow) is always shown; an aspect or motion pair
+  // keeps its English, since both members often fit the grammar; levels 3 and 4 keep the English, 3 also the dictionary form.
+  const hk = hintKind(it[4]), hint = !!it[4] && !whole && (hk==='mean' || (level ? level===3 : S.labHint)), en = !whole && (level ? level!==2 || hk==='pair' : S.labEn==='always' || hk==='pair');
   const choose = old ? old.choose : level ? level<=2 && it[5].length>0 :
     it[5].length > 0 && (!it[4] || isDash(it[3]) || it[5].some(isDash) || S.labInput === 'choose' || (S.labInput === 'mix' && rnd(2) === 0));
-  const q = s.cur = { x, done: false, choose, key, level, prior, whole, at: old ? old.at : Date.now(), opts: old ? old.opts : choose ? shuffle([it[3], ...it[5]]) : null }, short = choose && q.opts.every(o => plain(o).length <= 13);
-  const label=level ? level+'/6 · '+levels[level] : S.labTagFirst ? esc(x.tag[1]) : lname(x.n) + (x.again ? ' · once more' : x.due ? ' · back again' : '');
-  const prompt=level===5 ? `<button class="chip" data-act="say" data-tts="1" data-say="${esc(fullText(it))}">${ic('speaker')}Play again</button>` : level===6 ? esc(it[6]) : gapH(it);
-  const hint=level ? level===3 : S.labHint;
-  lbody.innerHTML = `<div class="qcard lcard"><div class="qlabel">${label}</div><div class="lsent ru" id="lsent">${prompt}</div>${it[4] && hint ? `<div class="lhint ru">(${ruH(it[4])})</div>` : ''}${level>=3 && level<=4 && (isDash(it[3]) || it[5].some(isDash)) ? '<button class="chip" data-act="labEmpty">No word needed</button>' : ''}<div class="len" id="len"${(level?level===1:S.labEn==='always') ? '' : ' hidden'}>${esc(it[6])}</div></div>` +
+  const q = s.cur = { x, done: false, choose, key, level, prior, whole, at: old ? old.at : Date.now(), opts: old ? old.opts : choose ? shuffle([it[3], ...it[5]]) : null }, short = choose && q.opts.every(o => plain(o).length <= 11);
+  const label=level ? level+'/6 · '+(deaf ? 'Fill the gap · no Russian voice for dictation' : levels[level]) : S.labTagFirst ? esc(x.tag[1]) : lname(x.n) + (x.again ? ' · once more' : x.due ? ' · back again' : '');
+  const prompt=whole && level===5 ? `<button class="chip" data-act="say" data-tts="1" data-say="${esc(fullText(it))}">${ic('speaker')}Play again</button>` : level===6 ? esc(it[6]) : gapH(it);
+  lbody.innerHTML = `<div class="qcard lcard"><div class="qlabel">${label}</div><div class="lsent ru" id="lsent">${prompt}</div>${hint ? `<div class="lhint ru">(${ruH(it[4])})</div>` : ''}${level>=3 && !whole && (isDash(it[3]) || it[5].some(isDash)) ? '<button class="chip" data-act="labEmpty">No word needed</button>' : ''}<div class="len" id="len"${en ? '' : ' hidden'}>${esc(it[6])}</div></div>` +
     (choose ? `<div class="opts${short ? ' two' : ''}">${q.opts.map((o, i) => `<button class="opt ru" data-act="labPick" data-i="${i}"><kbd>${i + 1}</kbd><span>${isDash(o) ? '— <small>no word</small>' : ruH(o)}</span></button>`).join('')}</div>`
-      : `<input class="tin ru" id="ltin" lang="ru" ${TIN} enterkeyhint="done" placeholder="${whole ? 'Type the whole sentence' : it[4] ? 'the right form' : 'the missing word'}"${S.kbd ? ' readonly inputmode="none"' : ''}>${S.kbd ? kbd() : ''}`) + '<div id="lfb" role="status" aria-live="polite"></div>';
+      : `<input class="tin ru" id="ltin" lang="ru" ${TIN} enterkeyhint="done" placeholder="${whole ? 'Type the whole sentence' : hint ? 'the right form' : 'the missing word'}"${S.kbd ? ' readonly inputmode="none"' : ''}>${S.kbd ? kbd() : ''}`) + '<div id="lfb" role="status" aria-live="polite"></div>';
   lfoot.innerHTML = choose ? '' : `<div class="frow"><button class="btn s" data-act="labSkip">Don’t know</button><button class="btn p" data-act="labCheck">Check</button></div>`;
-  if (level===5 && !old) speak(fullText(it),{force:true,tts:true});
+  s.shown = Date.now();      // a tap meant for the screen before this one is ignored for a moment
+  if (whole && level===5 && !old) speak(fullText(it),{force:true,tts:true});
   if (!choose && typed) $('#ltin').value = typed;
   lbody.scrollTop = 0; if (!choose && !S.kbd) try { $('#ltin').focus({ preventScroll: true }); } catch (e) { }
 }
+// Levels 5 and 6 are judged on the grammar point. A sentence is right when its words match one the course accepts, in any order;
+// when the gap's form is there and most of the other words match, the form counts as right and the differences are shown.
+const toks = v => sentenceKey(nmY(v)).split(' ').filter(Boolean);
+const tokEq = (u, e) => u === e || (S.yoEqual && u === e.replace(/ё/g, 'е'));
+const bagHits = (v, e) => { const left = e.slice(); let n = 0; for (const w of v) { const k = left.findIndex(x => tokEq(w, x)); if (k >= 0) { left.splice(k, 1); n++; } } return n; };
+export function judgeWhole(val, cands) {      // cands: [[a whole sentence the course accepts, the words in its gap], ...]
+  const v = toks(val); let best = { ok: false, form: false, how: '', model: cands[0][0] };
+  for (const [full, gap] of cands) {
+    const e = toks(full), g = toks(gap), hits = bagHits(v, e);
+    if (v.length === e.length && v.every((w, i) => tokEq(w, e[i]))) return { ok: true, form: true, how: 'same', model: full };
+    if (v.length === e.length && hits === e.length) { best = { ok: true, form: true, how: 'order', model: full }; continue; }
+    const at = g.length > 0 && v.some((_, i) => g.every((w, j) => i + j < v.length && tokEq(v[i + j], w)));
+    if (at && !best.ok) best = hits / Math.max(v.length, e.length) >= .6 ? { ok: true, form: true, how: 'form', model: full } : { ok: false, form: true, how: '', model: full };
+  }
+  return best;
+}
+// The learner's sentence with the words the course's version does not have underlined.
+function wordDiff(val, model) { const left = toks(model); return String(val).trim().split(/\s+/).map(w => { const t = toks(w)[0], k = t == null ? -1 : left.findIndex(x => tokEq(t, x)); if (k >= 0) { left.splice(k, 1); return esc(w); } return t == null ? esc(w) : `<u>${esc(w)}</u>`; }).join(' '); }
 function fillDone(val, giveUp) {
   const s = LS, q = s.cur; if (!q || q.done) return; const x = q.x, it = x.it;
   if (!giveUp && !q.choose && !String(val).trim()) { try { $('#ltin').focus(); } catch (e) { } return; }
   q.done = true; q.val = val; const accepted=[it[3], ...(it[7] || [])];
-  const compare=v=>q.whole ? sentenceKey(nm(v)) : nm(v);
-  const ok = q.ok = !giveUp && accepted.some(a => compare(q.whole ? fullText([null,null,it[2],a]) : a) === compare(val)), id = x.it[0], rule = S.labRule === 'always' || (S.labRule === 'wrong' && !ok);
-  if (q.level && !x.again) moveStage(q.key,q.prior,ok);
-  q.tracking = track(lemmaCard(x.n,it[4]), q.level===5?'listen':'use', ok, {topic:'grammar|'+x.n+'|'+x.tag[0], expected:q.whole?fullText(it):it[3], you:val, context:it[2].replace('{}','…')});
+  let ok, form = false, how = '';
+  if (q.whole) {      // at level 6 every sentence of the lesson with the same English is accepted too
+    const cands = accepted.map(a => [fullText([null, null, it[2], a]), a]); if (q.level === 6) for (const o of (FILES[x.f] || {}).items || []) if (o !== it && o[6] === it[6]) cands.push([fullText(o), o[3]]);
+    const j = giveUp ? { ok: false, form: false, how: '', model: cands[0][0] } : judgeWhole(val, cands); ok = j.ok; form = j.form; how = j.how; q.model = j.model;
+  } else ok = !giveUp && accepted.some(a => sameAns(val, a));
+  q.ok = ok; const gram = q.gram = ok || form, first = !x.again, id = x.it[0], rule = S.labRule === 'always' || (S.labRule === 'wrong' && !ok);      // gram: the grammar point itself was right
+  q.combo = s.combo;
+  if (q.level && first && ok === gram) { const nx = moveStage(q.key,q.prior,ok); if (nx !== q.prior[0]) setTimeout(() => toast(nx > q.prior[0] ? 'Up to level ' + nx : 'Back to level ' + nx, levels[nx] + ' · ' + x.tag[1], nx > q.prior[0] ? 'up' : 'info'), 500); }      // a slip elsewhere in a dictated or translated sentence neither lifts nor drops the point
+  q.tracking = S.labCount ? track(lemmaCard(x.n,it[4]), q.level===5 && q.whole?'listen':'use', gram, {topic:'grammar|'+x.n+'|'+x.tag[0], expected:q.whole?fullText(it):it[3], you:val, context:it[2].replace('{}','…')}) : null;      // switched off, Texts stays apart from the cards
   answerStep(s.opts.today, itemId(x), ok);
-  markSeen(x.f, id); (LB.tag[tk(x.n, x.tag[0])] ??= [0, 0])[ok ? 0 : 1]++; (s.byTag[x.tag[0] + '|' + x.n] ??= [x.tag[1], 0, 0])[ok ? 1 : 2]++;
+  markSeen(x.f, id); if (first) { (LB.tag[tk(x.n, x.tag[0])] ??= [0, 0])[gram ? 0 : 1]++; (s.byTag[x.tag[0] + '|' + x.n] ??= [x.tag[1], 0, 0])[gram ? 1 : 2]++; }      // a retry is not fresh evidence about the point
   q.prevDue = LB.due[x.f + ':' + id] ? LB.due[x.f + ':' + id].slice() : null; q.wasWrong = s.wrongIds.has(x.f + id);
-  if (!ok) { setMiss(x.f, id, true); s.wrongIds.add(x.f + id); s.missed.set(x.f + id, x); if (S.labSched) LB.due[x.f + ':' + id] = [dn() + IVL[0], 0]; } else if (!s.wrongIds.has(x.f + id)) schedRight(x.f, id);
-  const d = today(); d[0]++; if (ok) d[1]++; tally(ok, ok ? (q.choose ? 5 : 8) : 1); persist();
-  $('#lsent').innerHTML = gapH(it, it[3], ok ? 'ok' : 'no'); if (q.level || S.labEn !== 'never') $('#len').hidden = false;
+  if (!gram) { setMiss(x.f, id, true); s.wrongIds.add(x.f + id); s.missed.set(x.f + id, x); if (S.labSched) LB.due[x.f + ':' + id] = [dn() + IVL[0], 0]; } else if (!s.wrongIds.has(x.f + id)) schedRight(x.f, id);
+  const d = today(); if (first) { d[0]++; if (ok) d[1]++; } tally(ok, ok ? (q.choose ? 5 : 8) : 1); persist();
+  $('#lsent').innerHTML = gapH(it, it[3], gram ? 'ok' : 'no'); if (q.level || S.labEn !== 'never') $('#len').hidden = false;
   if (q.choose) $$('.opt', lbody).forEach((b, k) => { b.classList.add(nm(q.opts[k]) === nm(it[3]) ? 'ok' : q.opts[k] === val ? 'no' : 'dim'); b.disabled = true; });
   else { const inp = $('#ltin'); inp.readOnly = true; inp.classList.add(ok ? 'ok' : 'no'); try { inp.blur(); } catch (e) { } const k = $('.kbd', lbody); k && k.remove(); }
-  $('#lfb').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}" id="lres"><b${ok ? ' class="ru"' : ''}>${ok ? ruH(PRAISE[rnd(PRAISE.length)]) : giveUp ? 'Here it is' : 'Not quite'}</b>${ok ? '' : `<span class="ans ru">${q.whole ? ruH(fullText(it)) : isDash(it[3]) ? 'no word goes here' : ruH(it[3])}</span>`}${!ok && !giveUp && !q.choose ? `<small>You wrote: ${esc(String(val).trim())}</small>` : ''}</div>${rule ? `<div class="lrule"><b>${esc(x.tag[1])}</b>${mixH(x.tag[2])}${explain(it[4],it[3],x.tag[0])}</div>` : ''}<button class="chip lsay" data-act="say" data-say="${esc(fullText(it))}" data-tts="1">${ic('speaker')}Hear the sentence</button>`;
+  const model = q.whole ? ruH(q.model || fullText(it)) : isDash(it[3]) ? 'no word goes here' : ruH(it[3]), mine = q.whole ? wordDiff(val, q.model) : esc(String(val).trim());
+  const note = how === 'order' ? `<small>The words are right. The course puts them: <span class="ru">${model}</span></small>` : how === 'form' ? `<small>The form is right. The course has: <span class="ru">${model}</span></small><small>You wrote: <span class="ru">${mine}</span></small>` : '';
+  $('#lfb').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}" id="lres"><b${ok ? ' class="ru"' : ''}>${ok ? ruH(PRAISE[rnd(PRAISE.length)]) : giveUp ? 'Here it is' : form ? 'The form is right, the sentence is not' : 'Not quite'}</b>${ok ? note : `<span class="ans ru">${model}</span>`}${!ok && !giveUp && !q.choose ? `<small>You wrote: <span class="ru">${mine}</span></small>` : ''}</div>${rule ? `<div class="lrule"><b>${esc(x.tag[1])}</b>${mixH(x.tag[2])}${explain(it[4],it[3],x.tag[0],x.n)}</div>` : ''}<button class="chip lsay" data-act="say" data-say="${esc(fullText(it))}" data-tts="1">${ic('speaker')}Hear the sentence</button>`;
   react(ok, $('.lcard', lbody)); if (S.labSay) speak(fullText(it), { force: true, tts: true });
-  const go = () => { if (LS !== s || s.cur !== q) return; s.go = null; x.tries = (x.tries || 0) + 1; if (!q.ok && S.labRetry && x.tries < 2) s.q.splice(Math.min(s.q.length, s.pos + 4 + rnd(3)), 0, Object.assign({}, x, { again: true })); else s.cleared++; s.pos++; showFill(); };
-  if (ok && S.autoAdv && !rule && !S.labSay) { s.timer = setTimeout(go, Math.max(700, S.advMs)); lfoot.innerHTML = ''; }
+  // A missed sentence comes back later in the round, but only with at least three others in between; near the end it waits in the summary.
+  const go = () => { if (LS !== s || s.cur !== q) return; s.go = null; x.tries = (x.tries || 0) + 1; if (!q.gram && S.labRetry && x.tries < 2 && s.q.length - s.pos - 1 >= 3) s.q.splice(Math.min(s.q.length, s.pos + 4 + rnd(3)), 0, Object.assign({}, x, { again: true })); else s.cleared++; s.pos++; showFill(); };
+  if (ok && S.autoAdv && !rule && !S.labSay && !note) { s.timer = setTimeout(go, Math.max(700, S.advMs)); lfoot.innerHTML = ''; }
   else { s.go = go; lfoot.innerHTML = `<div class="frow">${!ok && !giveUp && !q.choose ? '<button class="btn s" data-act="labOver">I was right</button>' : ''}<button class="btn p" data-act="labCont">Continue</button></div>`; if (!document.activeElement || document.activeElement.id !== 'ltin') try { $('[data-act=labCont]', lfoot).focus({ preventScroll: true }); } catch (e) { } requestAnimationFrame(() => { const r = $('#lfb'); r && r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }); }
 }
+// 'I was right': the answer is scored as a right typed one after all, with its XP, its place in the run and green marking.
 function fillOverride() {
-  const s = LS, q = s && s.cur; if (!q || !q.done || q.ok || s.mode !== 'fill') return; q.ok = true; if (q.level && !q.x.again) moveStage(q.key,q.prior,true); undoTrack(q.tracking); track(lemmaCard(q.x.n,q.x.it[4]),q.tracking.skill,true,{topic:q.tracking.topic}); if (!q.x.again) { answerStep(s.opts.today, itemId(q.x), false, true); answerStep(s.opts.today, itemId(q.x), true); } const x = q.x, id = x.it[0], T = LB.tag[tk(x.n, x.tag[0])], b = s.byTag[x.tag[0] + '|' + x.n], d = today();
-  T[1]--; T[0]++; b[2]--; b[1]++; d[1]++; s.wrong--; s.right++;
-  if (q.wasWrong) { if (q.prevDue) LB.due[x.f + ':' + id] = q.prevDue; }      // it was missed earlier in this round: that miss stands
-  else { s.missed.delete(x.f + id); s.wrongIds.delete(x.f + id); if (q.prevDue) LB.due[x.f + ':' + id] = q.prevDue; else delete LB.due[x.f + ':' + id]; schedRight(x.f, id); }
-  if (S.labCount) { logDay().c++; save(); } persist();
-  $('#lres').className = 'res ok'; $('#lres').innerHTML = '<b>Counted as correct</b>'; const o = $('[data-act=labOver]', lfoot); o && o.remove(); sfx('good'); hap('ok');
+  const s = LS, q = s && s.cur; if (!q || !q.done || q.ok || s.mode !== 'fill') return; q.ok = true; const x = q.x, id = x.it[0], first = !x.again, d = today();
+  if (q.level && first) moveStage(q.key,q.prior,true);
+  if (q.tracking) { undoTrack(q.tracking); track(lemmaCard(x.n,x.it[4]),q.tracking.skill,true,{topic:q.tracking.topic}); }
+  if (first) { answerStep(s.opts.today, itemId(x), false, true); answerStep(s.opts.today, itemId(x), true); }
+  if (first && !q.gram) { const T = LB.tag[tk(x.n, x.tag[0])], b = s.byTag[x.tag[0] + '|' + x.n]; T[1]--; T[0]++; b[2]--; b[1]++; }
+  if (first) d[1]++; s.wrong--; s.right++; s.combo = (q.combo || 0) + 1; s.best = Math.max(s.best, s.combo);
+  if (!q.gram) {
+    if (q.wasWrong) { if (q.prevDue) LB.due[x.f + ':' + id] = q.prevDue; }      // it was missed earlier in this round: that miss stands
+    else { s.missed.delete(x.f + id); s.wrongIds.delete(x.f + id); if (q.prevDue) LB.due[x.f + ':' + id] = q.prevDue; else delete LB.due[x.f + ':' + id]; schedRight(x.f, id); }
+  }
+  q.gram = true; if (S.labCount) { logDay().c++; s.xp += addXP(7); save(); } persist();      // a wrong typed answer earned 1 XP, a right one 8
+  $('#lres').className = 'res ok'; $('#lres').innerHTML = '<b>Counted as correct</b>'; for (const e of $$('#lsent .gap, #ltin', lbody)) e.classList.replace('no', 'ok'); const o = $('[data-act=labOver]', lfoot); o && o.remove(); sfx('good'); hap('ok');
 }
 
 // ----- quick reads
 async function startQuick0(o = {}) { fixSet(); LOADERR = false;
-  await labIndex(); let pool = []; const fs = o.only ? ['q'+o.n] : o.redo ? Object.keys(LB.miss).filter(f => f[0] === 'q') : (o.type != null ? lessonKeys('q') : scopeLessons('q')).map(n => 'q' + n);
-  for (const f of fs) { const d = await file(f); if (d) for (const it of d.items) if (!o.redo || missOf(f).has(it[0])) pool.push({ f, n: d.n, it }); }
+  await labIndex(); let pool = []; const cur = labCur(), fs = o.only ? ['q'+o.n] : o.redo ? Object.keys(LB.miss).filter(f => f[0] === 'q') : (o.type != null ? lessonKeys('q').filter(n => n <= cur) : scopeLessons('q')).map(n => 'q' + n);
+  const load = async fs => { const out = []; (await Promise.all(fs.map(file))).forEach((d, i) => { if (d) for (const it of d.items) if (!o.redo || missOf(fs[i]).has(it[0])) out.push({ f: fs[i], n: d.n, it }); }); return out; };
+  pool = await load(fs);
   if (o.only) pool=pool.filter(x=>x.it[0]===o.only);
-  if (o.type != null) pool=pool.filter(x=>String(x.it[1])===String(o.type));
+  if (o.type != null) {      // one kind of question: from the lessons up to the learner's, and from later ones only when those have none
+    pool=pool.filter(x=>String(x.it[1])===String(o.type));
+    if (!pool.length && !o.redo) { pool = (await load(lessonKeys('q').filter(n => n > cur).map(n => 'q' + n))).filter(x => String(x.it[1]) === String(o.type)); if (pool.length) setTimeout(() => toast('From later lessons', 'Your lessons have none of this kind yet', 'info'), 700); }
+  }
   if (!pool.length) { LOADERR ? toast('Couldn’t load the texts', 'Check the connection and try again', 'info') : toast(o.redo ? 'Nothing to retry' : 'No quick reads here yet', o.redo ? '' : 'Pick another lesson', 'info'); sfx('err'); return; }
   LS_NOTE = ''; const QN = o.count || S.labQN, fresh = o.redo ? shuffle(pool).slice(0, QN) : draw(pool, QN, x => x.it[1]);
   const q = await resumeRound(o, fresh);
   if (!q.length) return toast('Couldn’t resume this step', 'Reconnect or start a new plan', 'info');
-  closeSheets(); openSes('quick', { q, total: q.length, opts: o, hear: !!o.hear && !o.redo, redraw: () => { if (LS.cur && !LS.cur.done) showQuick(true); } }); if (LS_NOTE) setTimeout(() => toast('Second lap', LS_NOTE, 'repeat'), 700); showQuick();
+  const deaf = !!o.hear && noRuVoice(); if (deaf) setTimeout(() => toast('No Russian voice on this device', 'These texts are shown to read instead', 'info'), 700);      // nothing could be heard, so nothing is counted as listening
+  closeSheets(); openSes('quick', { q, total: q.length, opts: o, hear: !!o.hear && !o.redo && !deaf, redraw: () => { if (LS.cur && !LS.cur.done) showQuick(true); } }); if (LS_NOTE) setTimeout(() => toast('Second lap', LS_NOTE, 'repeat'), 700); showQuick();
 }
 const choicesH = (texts, qi, sel, struck) => `<div class="opts rdo">${texts.map((t, i) => `<div class="optw${struck && struck.has(i) ? ' struck' : ''}"><button class="opt${sel === i ? ' sel' : ''}" data-act="labPick" data-i="${i}"${qi != null ? ` data-q="${qi}"` : ''} aria-pressed="${sel === i}"><kbd>${'ABCD'[i]}</kbd><span>${esc(t)}</span></button>${S.labStrike ? `<button class="xbtn" data-act="labStrike" data-i="${i}"${qi != null ? ` data-q="${qi}"` : ''} aria-label="Cross out choice ${'ABCD'[i]}" aria-pressed="${!!(struck && struck.has(i))}">${ic('x')}</button>` : ''}</div>`).join('')}</div>`;
 // The four choices once answered: what each one was, and why.
@@ -546,12 +694,23 @@ function showQuick(same) {
   const x = s.q[s.pos], it = x.it, old = same && s.cur, q = s.cur = old || { x, done: false, order: shuffle([0, 1, 2, 3]), struck: new Set() };
   if (s.hear && !old) spLoad(sents(it[2]));
   lbody.innerHTML = `<div class="qcard rcard"><div class="qlabel">${s.hear ? 'Quick listen' : 'Quick read'} · ${lname(x.n)}</div>${s.hear ? `<div id="lhid">${playerH()}</div><div class="rtxt ru" id="lrtxt" hidden>${ruH(it[2])}</div>` : `<div class="rtxt ru">${ruH(it[2])}</div><div class="cbtns"><button data-act="say" data-say="${esc(it[2])}" data-tts="1" aria-label="Listen">${ic('speaker')}</button></div>`}</div><div class="rq">${esc(it[4])}</div><div id="lch">${choicesH(q.order.map(r => it[5][r]), null, null, q.struck)}</div><div id="lfb" role="status" aria-live="polite"></div>`;
-  lfoot.innerHTML = ''; lbody.scrollTop = 0; if (s.hear) { spDraw(); if (!old) spToggle(true); }
+  lfoot.innerHTML = ''; lbody.scrollTop = 0; s.shown = Date.now(); if (q.sel != null) quickSel(q.sel, true); if (s.hear) { spDraw(); if (!old) spToggle(true); }
 }
-function recRead(type, role, kind, hear, question, choices) {
+// A quick read is one hard question: the first tap only selects, and Check or a second tap on the same choice answers it.
+function quickSel(i, redraw) {
+  const s = LS, q = s && s.cur; if (!q || q.done || q.struck.has(i)) return;      // a crossed-out choice takes no tap until it is restored
+  if (s.hear && !SP.heard) { toast('Listen first', 'Tap play, then answer from what you heard', 'info'); sfx('err'); return; }      // an answer with nothing heard is not listening
+  if (q.sel === i && !redraw) return quickPick(i);
+  q.sel = i; if (!redraw) { sfx('seg'); hap(); }
+  $$('#lch .opt').forEach((b, k) => { b.classList.toggle('sel', k === i); b.setAttribute('aria-pressed', k === i); });
+  lfoot.innerHTML = `<div class="frow"><button class="btn p ready" data-act="labQCheck">Check</button></div>`;
+}
+// again: a passage read before. Its answers are remembered, so they are not evidence about reading: no profile, no notebook, little XP.
+function recRead(type, role, kind, hear, question, choices, again) {
   const answer = i => Array.isArray(choices[i]) ? choices[i][0] : choices[i];
-  track(null,hear?'listen':'read',role===0,{topic:(hear?'ear|':'text|')+type,context:question,you:answer(role),expected:answer(0)});
-   if (hear) LB.lis[role]++; else (LB.typ[type] ??= [0, 0, 0, 0])[role]++; const d = today(); d[kind === 'q' ? 2 : 4]++; if (!role) d[kind === 'q' ? 3 : 5]++; LS.score += role === 0 ? 1 : role === 1 && S.labHalf ? .5 : 0; tally(role === 0, role === 0 ? 12 : role === 1 ? 5 : 1); }
+  if (S.labCount && !again) track(null,hear?'listen':'read',role===0,{topic:(hear?'ear|':'text|')+type,context:question,you:answer(role),expected:answer(0)});
+  if (!again) { if (hear) LB.lis[role]++; else (LB.typ[type] ??= [0, 0, 0, 0])[role]++; }
+  const d = today(); d[kind === 'q' ? 2 : 4]++; if (!role) d[kind === 'q' ? 3 : 5]++; LS.score += role === 0 ? 1 : role === 1 && S.labHalf ? .5 : 0; tally(role === 0, again ? (role === 0 ? 2 : 0) : role === 0 ? 12 : role === 1 ? 5 : 1, hear); }
 function quickPick(i) {
   const s = LS, q = s.cur; if (!q || q.done) return; q.done = true; const x = q.x, it = x.it, role = q.role = q.order[i];
   if (s.hear) { spHalt(); SP.part = false; SP.i = 0; }
@@ -567,12 +726,19 @@ function quickPick(i) {
 function toastOnce(k, a, b) { if (META.seenTips['lab' + k]) return; META.seenTips['lab' + k] = 1; save(); setTimeout(() => toast(a, b, 'bulb'), 500); }
 
 // ----- analysis: a passage and its questions
-async function startDeep0(f, id, hear, today) { fixSet();
+async function startDeep0(f, id, hear, today) { fixSet(); dictSoon();
   await labIndex(); const d = await file(f), P = d && d.items.find(p => p.id === id); if (!P) { toast('Couldn’t open that passage', 'Check the connection and try again', 'info'); sfx('err'); return; }
   { let k = -1; spLoad(P.ru.flat(), P.ru.flatMap((x, pi) => x.map((t, si) => pi + '.' + si)), P.ru.flatMap(x => { const d = /^[—–]/.test(plain(x[0] || '').trim()); if (d) k++; return x.map(() => d ? k : -1); })); }
-  closeSheets(); openSes('deep', { f, P, today, listen: f[0] === 'l' || !!hear, total: P.q.length, pick: P.q.map(() => null), ord: P.q.map(() => shuffle([0, 1, 2, 3])), struck: P.q.map(() => new Set()), en: false, looked: 0, redraw: () => { if (!LS.fin) { const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; } } });
+  closeSheets(); openSes('deep', { f, P, today, listen: f[0] === 'l' || !!hear, total: P.q.length, pick: P.q.map(() => null), ord: P.q.map(() => shuffle([0, 1, 2, 3])), struck: P.q.map(() => new Set()), en: false, looked: 0, redraw: () => keepPlace(showPass) });
   if (today?.picks?.length === P.q.length) {
     LS.pick = LS.ord.map((order, i) => order.includes(today.picks[i]) ? order.indexOf(today.picks[i]) : null);
+  }
+  const sv = !today && psSaved();      // the same passage left unfinished: its answers, choice order, crossings-out, time and plays come back
+  if (sv && sv.f === f && sv.id === id && sv.pick.length === P.q.length) {
+    const okOrd = o => Array.isArray(o) && o.length === 4 && [0, 1, 2, 3].every(r => o.includes(r));
+    LS.ord = LS.ord.map((o, i) => okOrd(sv.ord[i]) ? sv.ord[i].slice() : o); LS.pick = sv.pick.map(x => Number.isInteger(x) && x >= 0 && x < 4 ? x : null);
+    LS.struck = LS.struck.map((x, i) => new Set((Array.isArray(sv.struck) && Array.isArray(sv.struck[i]) ? sv.struck[i] : []).filter(r => Number.isInteger(r) && r >= 0 && r < 4 && r !== LS.pick[i])));
+    if (Number.isFinite(sv.secs) && sv.secs > 0) LS.t0 = Date.now() - Math.min(sv.secs, 6 * 3600) * 1000; if (Number.isInteger(sv.plays) && sv.plays > 0) { SP.plays = Math.min(sv.plays, 9); SP.heard = true; }
   }
   if (S.labTimer) startClock(LS);
   showPass(); toastOnce(LS.listen ? 'hear' : 'deep', LS.listen ? 'Read the questions, then listen' : 'Answer all the questions, then submit', LS.listen ? 'The text stays hidden until you submit your answers.' : 'You can change an answer until you submit. Nothing is marked before that.');
@@ -606,24 +772,42 @@ async function startExam0(resume) { fixSet(); LOADERR = false;
   if (!ex) { if (resume && !LOADERR) exDrop(); toast(LOADERR ? 'Couldn’t load the exam' : resume ? 'That exam can no longer be picked up' : 'No exam could be put together', LOADERR ? 'Check the connection and try again' : resume ? 'Its passages have changed since' : '', 'info'); sfx('err'); if ($('#spc .exgo')) examSheet(true); return; }
   closeSheets(); const p0 = ex.parts[ex.pi];
   openSes('deep', { ex, f: p0.f, P: p0.P, total: ex.parts.reduce((a, p) => a + p.P.q.length, 0), pick: p0.pick, ord: p0.ord, struck: p0.struck, en: false, looked: 0, redraw: () => { if (!LS.fin) { const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; } } });
-  spLoad([]); exClock(LS); showPass(); exSave(); toastOnce('exam', 'Nothing is marked until the end', 'Move between the passages as you like. If you leave, your answers are kept.');
+  exCond(true); spLoad([]); exClock(LS); showPass(); exSave(); toastOnce('exam', 'Nothing is marked until the end', 'Move between the passages as you like. If you leave, your answers are kept.');
 }
-// The clock counts only while the exam is on the screen.
+// Exam conditions: real test texts carry no stress marks, so they are hidden (and their switch with them) until the answers are marked.
+function exCond(on) { $('#lab').classList.toggle('nost', !!on); const b = $('#lStress'); if (b) b.hidden = !!on; }
+// A past sitting opened again from the history: its result and every passage with the answers given, read only.
+async function exReopen(t) {
+  const e = LB.ex.find(x => x.t === t); if (!e || !e.parts) return; await labIndex(); const parts = [];
+  for (const [f, id, lv, pick, ord] of e.parts) {
+    const d = await file(f), P = d && d.items.find(x => x.id === id); if (!P || P.q.length !== pick.length) { toast(LOADERR ? 'Couldn’t load that exam' : 'That exam can no longer be opened', LOADERR ? 'Check the connection and try again' : 'Its passages have changed since', 'info'); sfx('err'); return; }
+    const p = mkPart(f, P, lv); p.pick = pick.slice(); p.ord = ord.map(o => o.slice()); p.roles = P.q.map((Q, qi) => p.pick[qi] == null ? null : p.ord[qi][p.pick[qi]]); parts.push(p);
+  }
+  const ex = { form: e.f, parts, pi: 0, used: e.secs, limit: 0, rep: e.rep || 0, res: e, timeUp: !!e.up, past: true }; ex.best = parts.reduce((a, p) => a + p.roles.filter(r => r === 0).length, 0);
+  closeSheets(); const p0 = parts[0];
+  openSes('deep', { ex, f: p0.f, P: p0.P, total: parts.reduce((a, p) => a + p.P.q.length, 0), pick: p0.pick, ord: p0.ord, struck: p0.struck, roles: p0.roles, fin: true, en: false, looked: 0, redraw: () => { const y = lbody.scrollTop; ex.view === 'res' ? showExRes() : showPass(); lbody.scrollTop = y; } });
+  spLoad([]); showExRes();
+}// The clock counts only while the exam is on the screen.
 function exClock(s) {
   clearInterval(s.clock); let at = Date.now(), n = 0;
   s.clock = setInterval(() => {
     if (LS !== s || s.fin) return clearInterval(s.clock); const now = Date.now(), dt = (now - at) / 1000; at = now; if (document.hidden || dt > 5) return;
     s.ex.used += dt; if (++n % 15 === 0) exSave();
-    if (s.ex.limit) { const left = s.ex.limit - s.ex.used, c = $('#lcount'); c.textContent = fmtSec(Math.max(0, left)); c.classList.toggle('low', left < 300); if (left <= 0) exEnd(true); }
+    const c = $('#lcount');
+    if (s.ex.limit) {      // a warning at ten and at two minutes left, so the end does not arrive unannounced in the middle of a question
+      const left = s.ex.limit - s.ex.used; c.textContent = fmtSec(Math.max(0, left)); c.classList.toggle('low', left < 300);
+      for (const m of [600, 120]) if (left <= m && s.ex.limit > m + 60 && !(s.warned ??= {})[m]) { s.warned[m] = 1; toast(m / 60 + ' minutes left', 'When time runs out the exam is marked as it stands', 'clock'); hap('bad'); }
+      if (left <= 0) exEnd(true);
+    } else c.textContent = fmtSec(s.ex.used);      // with no limit, the time used
   }, 1000);
 }
 function exGo(i) {
-  const s = LS, ex = s.ex, p = ex.parts[i]; ex.pi = i; Object.assign(s, { f: p.f, P: p.P, pick: p.pick, ord: p.ord, struck: p.struck, roles: p.roles });
+  const s = LS, ex = s.ex, p = ex.parts[i]; ex.pi = i; Object.assign(s, { f: p.f, P: p.P, pick: p.pick, ord: p.ord, struck: p.struck, roles: p.roles, lastQuestion: undefined, missCursor: undefined, readAt: undefined });      // the Questions chip starts afresh on each passage
   showPass(); lbody.scrollTop = 0; exSave();
 }
 function exFoot() {
   const s = LS, ex = s.ex, n = ex.parts.length, left = ex.parts.reduce((a, p) => a + p.pick.filter(x => x == null).length, 0);
-  if (s.fin) { lfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="labEnTog">${s.en ? 'Hide English' : 'English'}</button><button class="btn s" data-act="labExRes">Results</button><button class="btn p" data-act="labExNext"${ex.pi + 1 < n ? '' : ' disabled'}>Next</button></div>`; return; }
+  if (s.fin) { lfoot.innerHTML = `<div class="frow"><button class="ibtn" data-act="labExPrev" aria-label="Previous passage"${ex.pi ? '' : ' disabled'}>${ic('prev')}</button><button class="btn s" data-act="labEnTog">${s.en ? 'Hide English' : 'English'}</button><button class="btn s" data-act="labExRes">Results</button><button class="btn p" data-act="labExNext"${ex.pi + 1 < n ? '' : ' disabled'}>Next</button></div>`; return; }
   s.cleared = s.total - left; head(); const last = ex.pi === n - 1;
   lfoot.innerHTML = `<div class="frow"><button class="ibtn" data-act="labExPrev" aria-label="Previous passage"${ex.pi ? '' : ' disabled'}>${ic('prev')}</button><button class="btn s" data-act="labExMap">${left ? left + ' to answer' : 'All answered'}</button><button class="btn p${last && !left ? ' ready' : ''}" data-act="${last ? 'labExEnd' : 'labExNext'}" id="lsub">${last ? 'Finish' : 'Next passage'}</button></div>`;
 }
@@ -636,69 +820,101 @@ function exAsk() {
   const s = LS; if (!s || !s.ex || s.fin) return; const left = s.ex.parts.reduce((a, p) => a + p.pick.filter(x => x == null).length, 0);
   modal(`<div class="insig">${ic('flag')}</div><h2>Finish the exam?</h2><p>${left ? `${left} question${left > 1 ? 's are' : ' is'} not answered and will score nothing.` : 'Every question is answered.'} After this the answers are marked and can no longer be changed.</p><button class="btn p full" data-act="labExDone">Finish and see my level</button><button class="btn s full" style="margin-top:10px" data-act="labExStay">Keep working</button>`);
 }
-// The highest level held: the best answer on at least 70% of its questions, and every level below it held as well.
-const HOLD = .7;
-function exLevel(lv) { let est = '0'; for (const k of LVK) { const r = lv[k]; if (!r || !r[1]) continue; if (r[0] / r[1] >= HOLD) est = k; else break; } return est; }
+// The level estimate. A level is held when the best answer was chosen on two thirds of its questions (4 of 6) and on 70% of all the
+// questions up to it. One level that is not held is passed over when the two above it are held and four answers in five so far were
+// best: one slip on a six-question level must not sink a strong sitting, while a reader who misses a whole level stops there. Half or
+// more right overall is never 'Below 1'. lo and hi: the range one or two answers could move the estimate within.
+const HOLD = 2 / 3, POOL = .7, SKIP = .8;
+export const exNeed = n => Math.ceil(n * HOLD - 1e-9);
+export function exLevel(lv) {
+  const ks = LVK.filter(k => lv[k] && lv[k][1]), st = {}, sum = to => ks.slice(0, to).reduce((a, k) => [a[0] + lv[k][0], a[1] + lv[k][1]], [0, 0]);
+  const holds = i => { const r = lv[ks[i]], [b, n] = sum(i + 1); return r[0] >= exNeed(r[1]) && b / n >= POOL - 1e-9; };
+  let est = '0', skip = '', stop = false;
+  ks.forEach((k, i) => {
+    if (stop) { st[k] = holds(i) ? 'held' : 'no'; return; }
+    if (holds(i)) { est = k; st[k] = 'held'; return; }
+    const [b, n] = sum(i + 3); if (!skip && i + 2 < ks.length && holds(i + 1) && holds(i + 2) && b / n >= SKIP) { skip = k; st[k] = 'skip'; return; }
+    st[k] = 'no'; stop = true;
+  });
+  const [tb, tn] = sum(ks.length), low = est === '0' && tn > 0 && tb / tn >= .5; if (low) est = 'x1';
+  const i = LVK.indexOf(est), up = LVK[i + 1], ur = up && lv[up], hi = ur && ur[1] && ur[0] / ur[1] >= .5 ? up : est;
+  const lo = est !== '0' && (skip || low || lv[est][0] === exNeed(lv[est][1])) ? LVK[i - 1] || '0' : est;
+  return { est, skip, low, st, lo, hi };
+}
+const exEst = e => exLevel(e.lv).est;      // past sittings are read with today's rule
+// Only what was sat is recorded: a passage with no answer stays unread, and a sitting keeps its blanks, its picks and how it ended.
 function exEnd(timeUp) {
-  const s = LS, ex = s && s.ex; if (!ex || s.fin) return; closeModal(); closeSheets(); hideGloss(); s.fin = true; clearInterval(s.clock); s.secs = ex.used; s.last = Date.now(); ex.timeUp = !!timeUp;
-  const lv = {}, ty = {}; let best = 0, n = 0;
+  const s = LS, ex = s && s.ex; if (!ex || s.fin) return; closeModal(); closeSheets(); hideGloss(); s.fin = true; clearInterval(s.clock); s.secs = ex.used; s.last = Date.now(); ex.timeUp = !!timeUp; exCond(false);
+  const lv = {}, ty = {}, prev = exLast(); let best = 0, n = 0, bl = 0;
   for (const p of ex.parts) {
-    p.roles = p.P.q.map((Q, qi) => p.pick[qi] == null ? null : p.ord[qi][p.pick[qi]]); const b = p.roles.filter(r => r === 0).length;
-    p.P.q.forEach((Q, qi) => { const r = p.roles[qi]; (lv[p.lv] ??= [0, 0])[1]++; (ty[Q[0]] ??= [0, 0])[1]++; n++; if (r === 0) { lv[p.lv][0]++; ty[Q[0]][0]++; best++; } if (r != null) recRead(Q[0], r, 'p', false, Q[1], Q[2]); });
-    markSeen(p.f, p.P.id); if (p.f[0] === 'p') { LB.pass[p.f + ':' + p.P.id] = [b, p.P.q.length, Date.now(), 0]; setMiss(p.f, p.P.id, b < p.P.q.length); }
+    p.roles = p.P.q.map((Q, qi) => p.pick[qi] == null ? null : p.ord[qi][p.pick[qi]]); const b = p.roles.filter(r => r === 0).length, k = p.f + ':' + p.P.id, read = p.f[0] === 'p' && LB.pass[k], again = ex.form === 'mix' ? !!read : !!ex.rep;
+    p.P.q.forEach((Q, qi) => { const r = p.roles[qi]; (lv[p.lv] ??= [0, 0])[1]++; (ty[Q[0]] ??= [0, 0])[1]++; n++; if (r == null) bl++; if (r === 0) { lv[p.lv][0]++; ty[Q[0]][0]++; best++; } if (r != null) recRead(Q[0], r, 'p', false, Q[1], Q[2], again); });
+    if (!p.roles.some(r => r != null)) continue;
+    markSeen(p.f, p.P.id); if (p.f[0] === 'p') { LB.pass[k] = read ? [read[0], read[1], Date.now(), read[3], b] : [b, p.P.q.length, Date.now(), 0]; setMiss(p.f, p.P.id, b < p.P.q.length); }
   }
-  ex.res = { t: Date.now(), secs: Math.round(ex.used), f: ex.form, est: exLevel(lv), lv, ty }; ex.best = best; LB.ex.push(ex.res); LB.ex = LB.ex.slice(-60);
+  const L = exLevel(lv);
+  ex.res = { t: Date.now(), secs: Math.round(ex.used), f: ex.form, est: L.est, lv, ty, parts: ex.parts.map(p => [p.f, p.P.id, p.lv, p.pick.slice(), p.ord.map(o => o.slice())]) };
+  if (bl) ex.res.bl = bl; if (timeUp) ex.res.up = 1; if (ex.rep) ex.res.rep = ex.rep;
+  ex.best = best; LB.ex.push(ex.res); LB.ex = LB.ex.slice(-60);
   const secs = Math.min(3 * 3600, Math.round(ex.used)); today()[6] += secs; if (S.labCount) { logDay().t += secs; save(); } exDrop(); flushLab();
-  showExRes(); sfx('done'); hap('ok'); pulse(best / Math.max(1, n) > .5 ? 1 : -.4); if (best / Math.max(1, n) >= HOLD) confetti(120);
+  showExRes(); sfx('done'); hap('ok'); pulse(best / Math.max(1, n) > .5 ? 1 : -.4);
+  if (exCounts(ex.res) && !ex.rep && L.est !== '0' && !L.low && (!prev || LVK.indexOf(L.est) >= LVK.indexOf(exEst(prev)))) confetti(120);      // for the level, not the raw score
   if (timeUp) toast('Time is up', 'The exam was marked as it stood', 'clock');
 }
 function showExRes() {
-  const s = LS, ex = s.ex, r = ex.res, n = s.total, lvl = LEVELS.find(l => l[0] === r.est), ans = ex.parts.flatMap(p => p.roles), c = [0, 1, 2, 3].map(x => ans.filter(a => a === x).length), blank = ans.filter(a => a == null).length;
+  const s = LS, ex = s.ex, r = ex.res, n = s.total, L = exLevel(r.lv), counts = exCounts(r), lvl = LEVELS.find(l => l[0] === L.est), ans = ex.parts.flatMap(p => p.roles), c = [0, 1, 2, 3].map(x => ans.filter(a => a === x).length), blank = ans.filter(a => a == null).length;
   ex.view = 'res'; hideGloss(); $('#lprog').style.width = '100%'; const lc = $('#lcount'); lc.classList.remove('low'); lc.textContent = ex.best + '/' + n;
-  const up = LVK[LVK.indexOf(r.est) + 1], upR = up && r.lv[up], near = upR && upR[0] / upR[1] >= .5;
   const types = Object.keys(r.ty).map(k => [+k, r.ty[k]]).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]);
-  lbody.innerHTML = `<div class="sum exsum"><div class="exlv"><small>Estimated reading level</small><b>${estName(r.est)}</b><span>${lvl ? esc(lvl[2]) : 'Level 1 was not held on this form'}</span></div>
-  <p>${ex.best} of ${n} best answers · ${fmtSec(r.secs)}${ex.timeUp ? ' · time ran out' : ''}</p>
-  <div class="missed"><h2 class="sec"><span>By level</span></h2><div class="grp">${LEVELS.filter(l => r.lv[l[0]]).map(l => { const a = r.lv[l[0]], held = a[0] / a[1] >= HOLD; return `<div class="row exrow"><span>Level ${l[1]}<small>${a[0]} of ${a[1]} best · ${held ? 'held' : 'not held'}</small></span><div class="exbar"><i class="${held ? 'ok' : 'no'}" style="width:${a[0] / a[1] * 100}%"></i><u></u></div></div>`; }).join('')}</div>
-  <p class="note" style="margin:10px 4px 0">A level is held when you chose the best answer on at least 70% of its questions. Your level is the highest one held with every level under it held too.${near ? ` You are close to level ${estName(up)}.` : ''} This is an estimate from ${n} questions, not an official score.</p>
+  const STATE = { held: ['held', 'ok'], skip: ['passed over: the two levels above were held', 'mid'], no: ['not held', 'no'] };
+  const why = !counts ? `More than a third of the questions were left blank, so this sitting gives no level${ex.form !== 'mix' && !ex.rep ? ' and the form stays unused' : ''}.` : L.low ? 'No level was held, but half or more of all the answers were best, so the estimate stays at level 1.' : L.skip ? `An uneven profile: ${lvName(L.skip).toLowerCase()} was not held, but the two levels above it were, with four answers in five best so far.` : '';
+  const hist = LB.ex.filter(e => exCounts(e) && !e.rep && e.t <= r.t).slice(-3).map(e => estName(exEst(e)));
+  const tags = [ex.timeUp && 'time ran out', ex.rep && (ex.form !== 'mix' ? 'a practice repeat of a form taken before' : ex.rep + ' passage' + (ex.rep > 1 ? 's' : '') + ' read before'), blank && blank + ' not answered'].filter(Boolean);
+  lbody.innerHTML = `<div class="sum exsum"><div class="exlv"><small>Estimated reading level</small><b>${counts ? estName(L.est) : '—'}</b><span>${!counts ? 'Not enough answered to estimate' : (lvl ? esc(lvl[2]) : 'Level 1 was not held on this form') + (L.lo !== L.hi ? ` · likely ${estName(L.lo)} to ${estName(L.hi)}` : '')}</span></div>
+  <p>${ex.best} of ${n} best answers · ${fmtSec(r.secs)}${tags.length ? ' · ' + tags.join(' · ') : ''}</p>${why ? `<p class="note" style="margin:6px 4px 0">${esc(why)}</p>` : ''}
+  <div class="missed"><h2 class="sec"><span>By level</span></h2><div class="grp">${LEVELS.filter(l => r.lv[l[0]]).map(l => { const a = r.lv[l[0]], st = STATE[L.st[l[0]]] || STATE.no; return `<div class="row exrow"><span>Level ${l[1]}<small>${a[0]} of ${a[1]} best · needs ${exNeed(a[1])} · ${st[0]}</small></span><div class="exbar"><i class="${st[1]}" style="width:${a[0] / a[1] * 100}%"></i><u></u></div></div>`; }).join('')}</div>
+  <p class="note" style="margin:10px 4px 0">A level is held when you chose the best answer on two thirds of its questions and on 70% of all the questions up to it. Your level is the highest one held with the levels under it held too, though one weak level is passed over when the two above it are held and four answers in five were best.${counts && L.hi !== L.est ? ` You are close to level ${estName(L.hi)}.` : ''} This is an estimate from ${n} questions, not an official score.${hist.length > 1 ? ` Your last sittings: ${hist.join(' · ')}.` : ''}</p>
   <h2 class="sec"><span>By kind of question</span></h2><div class="grp">${types.map(([k, a]) => `<div class="row"><span>${QTYPES[k]}<small>${a[0]} of ${a[1]} best</small></span><b>${pct(a[0], a[1])}%</b></div>`).join('')}</div>
   <h2 class="sec"><span>Which answers you picked</span></h2><div class="panel"><div class="lsplit"><i class="ok" style="flex:${c[0]}"></i><i class="mid" style="flex:${c[1]}"></i><i class="no" style="flex:${c[2]}"></i><i class="x" style="flex:${c[3] + blank}"></i></div><div class="legend"><span><i style="background:var(--good)"></i>${c[0]} best</span><span><i style="background:var(--warn)"></i>${c[1]} true but weaker</span><span><i style="background:var(--bad)"></i>${c[2]} tempting</span><span><i style="background:var(--faint)"></i>${c[3]} ruled out${blank ? ' · ' + blank + ' not answered' : ''}</span></div></div>
   <h2 class="sec"><span>Go through the passages</span></h2><div class="grp">${ex.parts.map((p, i) => { const b = p.roles.filter(x => x === 0).length; return `<button class="row" data-act="labExOpen" data-i="${i}"><span><span class="ru">${ruH(p.P.t)}</span><small>${lvName(p.lv)} · ${b} of ${p.roles.length} best</small></span>${ic('next')}</button>`; }).join('')}</div></div></div>`;
   lfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="labExOpen" data-i="0">Review the passages</button><button class="btn p" data-act="labQuit">Done</button></div>`; lbody.scrollTop = 0;
 }
-function startClock(s) { clearInterval(s.clock); s.clock = setInterval(() => { if (LS !== s || s.fin) return clearInterval(s.clock); $('#lcount').textContent = fmtSec((Date.now() - s.t0) / 1000); }, 1000); }
+function startClock(s) { clearInterval(s.clock); $('#lcount').textContent = fmtSec((Date.now() - s.t0) / 1000); s.clock = setInterval(() => { if (LS !== s || s.fin) return clearInterval(s.clock); $('#lcount').textContent = fmtSec((Date.now() - s.t0) / 1000); }, 1000); }
 let STARTING = false;
 const once = f => async (...a) => { if (STARTING || LS) return; STARTING = true; try { return await f(...a); } finally { STARTING = false; } };
-const startFill = once(startFill0), startQuick = once(startQuick0), startDeep = once(startDeep0), startExam = once(startExam0);
-const passTag = s => s.ex ? (s.fin ? lvName(s.ex.parts[s.ex.pi].lv) + ' · ' : '') + `Passage ${s.ex.pi + 1} of ${s.ex.parts.length}` : s.f[1] === 'x' ? lvName(s.f.slice(1)) : lname(+s.f.slice(1));
+const startFill = once(startFill0), startQuick = once(startQuick0), startDeep = once(startDeep0), startExam = once(startExam0), exPast = once(exReopen), startOwn = once(startOwn0);
+const passTag = s => s.own ? 'Tap a word for its meaning' : s.ex ? (s.fin ? lvName(s.ex.parts[s.ex.pi].lv) + ' · ' : '') + `Passage ${s.ex.pi + 1} of ${s.ex.parts.length}` : s.f[1] === 'x' ? lvName(s.f.slice(1)) : lname(+s.f.slice(1));
 function qBlock(Q, qi) {
   const s = LS;
   if (!s.fin) return `<div class="pq" id="pq${qi}"><div class="pqh"><b>${qi + 1}</b><span>${esc(Q[1])}</span></div>${choicesH(s.ord[qi].map(r => Q[2][r][0]), qi, s.pick[qi], s.struck[qi])}</div>`;
   const r = s.roles[qi];
-  return `<div class="pq done" id="pq${qi}"><div class="pqh"><b class="${r == null ? 'no' : ROLES[r][1]}">${qi + 1}</b><span>${esc(Q[1])}</span></div><div class="pqm"><span class="pchip">${QTYPES[Q[0]]}</span>${r == null ? '<span class="pchip">Not answered</span>' : ''}${Q[3].length ? `<button class="chip" data-act="labEv" data-q="${qi}">${ic('eye')}Show it in the text</button>` : ''}</div>${reviewH(Q[2], s.ord[qi], s.pick[qi])}</div>`;
+  return `<div class="pq done" id="pq${qi}"><div class="pqh"><b class="${r == null ? 'no' : ROLES[r][1]}">${qi + 1}</b><span>${esc(Q[1])}</span></div><div class="pqm"><span class="pchip">${QTYPES[Q[0]]}</span>${r == null ? '<span class="pchip">Not answered</span>' : ''}${Q[3].length ? `<button class="chip" data-act="labEv" data-q="${qi}">${ic('eye')}Show it in the text</button>` : ''}${Q[3].length && SP.list.length && !s.ex ? `<button class="chip" data-act="labEvSay" data-q="${qi}">${ic('speaker')}Hear it</button>` : ''}</div>${reviewH(Q[2], s.ord[qi], s.pick[qi])}</div>`;
 }
 function readingNav(s) {
+  if (s.own) return '';
   const errors=s.fin?s.roles.map((role,i)=>role!==0?i:-1).filter(i=>i>=0):[];
   return `<nav class="read-jumps" aria-label="Reading navigation"><button class="chip" data-act="labTop">${ic('up')}${s.listen&&!s.fin?'Audio':'Text'}</button><button class="chip" data-act="labJump">Questions</button>${errors.length?`<button class="chip" data-act="labJump" data-errors="${errors.join(',')}">Misses · ${errors.length}</button>`:''}</nav>`;
 }
 function showPass() {
-  const s = LS, P = s.P, hid = !!s.listen && !s.fin, canGloss = !hid && !(s.ex && !s.fin) && (S.labGloss === 'always' || (s.fin && S.labGloss !== 'never')), best = s.fin ? s.roles.filter(r => r === 0).length : 0, n = P.q.length, blank = s.fin ? s.roles.filter(r => r == null).length : 0; hideGloss();
+  const s = LS, P = s.P, hid = !!s.listen && !s.fin, canGloss = s.own || !hid && !(s.ex && !s.fin) && (S.labGloss === 'always' || (s.fin && S.labGloss !== 'never')), best = s.fin ? s.roles.filter(r => r === 0).length : 0, n = P.q.length, blank = s.fin ? s.roles.filter(r => r == null).length : 0; hideGloss();
   const cnt = s.fin ? [0, 1, 2, 3].map(r => s.roles.filter(x => x === r).length) : null;
-  lbody.innerHTML = `<div class="pass f${S.labFont}">${readingNav(s)}<div class="phead"><div><span class="pchip">${esc(P.g)}</span><span class="pchip">${passTag(s)}</span></div>${hid ? '<h2>Listen, then answer</h2>' : `<h2 class="ru">${wordsH(P.t)}</h2>`}${s.fin && s.en ? `<div class="pte">${esc(P.te)}</div>` : ''}</div>
-  ${s.fin ? `<div class="panel pscore"><b>${best} of ${n}</b><div><span>best answers${s.secs && !s.ex ? ' · ' + fmtSec(s.secs) : ''}</span><div class="lsplit"><i class="ok" style="flex:${cnt[0]}"></i><i class="mid" style="flex:${cnt[1]}"></i><i class="no" style="flex:${cnt[2]}"></i><i class="x" style="flex:${cnt[3]}"></i></div><small>${[cnt[1] && cnt[1] + ' true but weaker', cnt[2] && cnt[2] + ' tempting', cnt[3] && cnt[3] + ' ruled out', blank && blank + ' not answered'].filter(Boolean).join(' · ') || 'Every choice was the best one'}</small></div></div>` : ''}
-  ${hid ? `${playerH()}<p class="note pnote">The text appears once you submit your answers.</p>` : `${s.fin && !s.ex ? playerH(true) : ''}<div class="ptext ru${canGloss ? ' gl' : ''}" id="ptext">${P.ru.map((p, pi) => `<p>${p.map((t, si) => `<span class="sn" data-s="${pi}.${si}">${wordsH(t, canGloss && P.gl)}</span>`).join(' ')}</p>${s.fin && s.en ? `<p class="pen">${esc(P.en[pi])}</p>` : ''}`).join('')}</div>`}
-  ${canGloss ? `<p class="note pnote">Tap any word to see what it means.</p>` : ''}<div class="pqs"><h2 class="sec"><span>${s.fin ? 'Your answers' : 'Questions'}</span></h2>${P.q.map(qBlock).join('')}</div></div>`;
+  lbody.innerHTML = `<div class="pass f${S.labFont}">${readingNav(s)}<div class="phead"><div><span class="pchip">${esc(P.g)}</span><span class="pchip">${passTag(s)}</span></div>${hid ? '<h2>Listen, then answer</h2>' : `<h2 class="ru${canGloss ? ' gl' : ''}">${wordsH(P.t, canGloss && P.gl)}</h2>`}${s.fin && s.en ? `<div class="pte">${esc(P.te)}</div>` : ''}</div>
+  ${s.fin && !s.own ? `<div class="panel pscore"><b>${best} of ${n}</b><div><span>best answers${s.secs && !s.ex ? ' · ' + fmtSec(s.secs) : ''}</span><div class="lsplit"><i class="ok" style="flex:${cnt[0]}"></i><i class="mid" style="flex:${cnt[1]}"></i><i class="no" style="flex:${cnt[2]}"></i><i class="x" style="flex:${cnt[3]}"></i></div><small>${[cnt[1] && cnt[1] + ' true but weaker', cnt[2] && cnt[2] + ' tempting', cnt[3] && cnt[3] + ' ruled out', blank && blank + ' not answered'].filter(Boolean).join(' · ') || 'Every choice was the best one'}</small></div></div>` : ''}
+  ${hid ? `${playerH()}<p class="note pnote">The text appears once you submit your answers.</p>` : `${s.fin && !s.ex ? playerH(true) : ''}<div class="ptext ru${canGloss ? ' gl' : ''}" id="ptext">${P.ru.map((p, pi) => `<p>${p.map((t, si) => `<span class="sn" data-s="${pi}.${si}">${wordsH(t, canGloss && glAt(P, pi, si))}</span>`).join(' ')}</p>${s.fin && s.en ? `<p class="pen">${esc(P.en[pi])}</p>` : ''}`).join('')}</div>`}
+  ${canGloss ? `<p class="note pnote">Tap any word to see what it means.</p>` : ''}${s.own ? '' : `<div class="pqs"><h2 class="sec"><span>${s.fin ? 'Your answers' : 'Questions'}</span></h2>${P.q.map(qBlock).join('')}</div>`}</div>`;
   passFoot(); spDraw();
 }
 function passFoot() {
-  const s = LS; if (s.ex) return exFoot(); const left = s.pick.filter(p => p == null).length; s.cleared = s.total - left; head();
+  const s = LS; if (s.ex) return exFoot(); if (s.own) { $('#lcount').textContent = ''; lfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="labOwn">Another text</button><button class="btn p" data-act="labQuit">Done</button></div>`; return; }
+  const left = s.pick.filter(p => p == null).length; s.cleared = s.total - left; head();
   lfoot.innerHTML = s.fin ? `<div class="frow"><button class="btn s" data-act="labEnTog">${s.en ? 'Hide English' : 'English'}</button><button class="btn s" data-act="labQuit">Done</button><button class="btn p" data-act="labNextPass">Next</button></div>`
     : `<div class="frow"><button class="btn p" data-act="labSubmit" id="lsub"${left ? ' disabled' : ''}>${left ? (left === s.total ? 'Answer the ' + s.total + ' questions' : left + ' more to answer') : 'Submit answers'}</button></div>`;
 }
 function submitPass() {
   const s = LS, P = s && s.P; if (!s || s.ex || s.fin || s.pick.some(p => p == null)) return; s.fin = true; clearInterval(s.clock); spHalt(); SP.part = false; SP.i = 0; s.secs = (Date.now() - s.t0) / 1000; s.last = Date.now();
-  s.roles = P.q.map((Q, qi) => s.ord[qi][s.pick[qi]]); const best = s.roles.filter(r => r === 0).length;
-  markSeen(s.f, P.id); setMiss(s.f, P.id, best < P.q.length); P.q.forEach((Q, qi) => recRead(Q[0], s.roles[qi], 'p', s.listen, Q[1], Q[2])); LB.pass[s.f + ':' + P.id] = [best, P.q.length, Date.now(), Math.round(s.secs)]; today()[6] += Math.min(1500, Math.round(s.secs)); if (S.labCount) logDay().t += Math.min(1500, Math.round(s.secs)); persist();
+  s.roles = P.q.map((Q, qi) => s.ord[qi][s.pick[qi]]); const best = s.roles.filter(r => r === 0).length, k = s.f + ':' + P.id, prev = LB.pass[k];
+  // A reread keeps the first score, which the ladder advice and the profile rest on; the reread's own score is kept beside it.
+  markSeen(s.f, P.id); setMiss(s.f, P.id, best < P.q.length); P.q.forEach((Q, qi) => recRead(Q[0], s.roles[qi], 'p', s.listen, Q[1], Q[2], !!prev)); LB.pass[k] = prev ? [prev[0], prev[1], Date.now(), prev[3], best] : [best, P.q.length, Date.now(), Math.round(s.secs)]; today()[6] += Math.min(1500, Math.round(s.secs)); if (S.labCount) logDay().t += Math.min(1500, Math.round(s.secs)); persist(); psDrop();
+  if (s.today && !s.today.done) { s.today.done = 1; s.today.res = `${best} of ${P.q.length} right`; if (META.td) META.td.updated = Date.now(); save(); }      // Today's step is done at Submit: closing the app now cannot ask for it again
   sfx('done'); hap('ok'); pulse(best / P.q.length > .5 ? 1 : -.4); if (best === P.q.length) confetti(120); $('#lcount').textContent = best + '/' + P.q.length;
   if (S.labAskEn === 'ask') { s.en = false; showPass(); lbody.scrollTop = 0; modal(`<div class="insig">${ic('book')}</div><h2>${best} of ${P.q.length} best answers</h2><p>${s.listen ? 'See what was said, with its English beside it? Comparing it with what you heard' : 'Read the passage in English now? Comparing it with what you understood'} shows exactly where a wrong answer came from.</p><button class="btn p full" data-act="labEnYes">Review it in English</button><button class="btn s full" style="margin-top:10px" data-act="labEnNo">Not now, show my answers</button>`); }
   else { s.en = S.labAskEn === 'always'; showPass(); lbody.scrollTop = 0; }
@@ -711,16 +927,27 @@ function nextPass() {
 }
 let glT = 0, GLW = null;
 const READ_DECK = 'From my reading';
-const hasWord = ru => { const k = plain(ru).toLowerCase(); return ST.custom.some(u => plain(u.ru).toLowerCase() === k); };
+// Saving a word never duplicates a course card or one of the learner's own, and keeps its stress: a gloss lemma takes it from the
+// dictionary tables, a word with no lemma keeps the passage's own spelling, in lower case unless it is a name inside the sentence.
+let COURSE = null, COURSE_N = -1;
+export function courseCard(ru) {
+  const n = Object.keys(CARDS).length; if (n !== COURSE_N) { COURSE = new Map(); COURSE_N = n; for (const c of Object.values(CARDS)) if (c.t === 'v' && !c.custom && !c.o && c.k !== 2) { const h = norm(headword(c.ru)); if (!COURSE.has(h)) COURSE.set(h, c); } }
+  return COURSE.get(norm(ru)) || null;
+}
+const hasWord = ru => { const k = norm(ru); return ST.custom.some(u => norm(headword(u.ru)) === k || norm(u.ru) === k); };
+const lemmaStressed = l => { const d = DICT_READY, k = plain(l).toLowerCase(), n = d && d.n && (d.n[k] || d.n[k.replace(/ё/g, 'е')]), a = d && d.a && (d.a[k] || d.a[k.replace(/ё/g, 'е')]); const v = D && D.verbs && D.verbs[k]; return (n && n[3] && n[3][0]) || (a && a[2] && a[2][0] && a[2][0][0]) || (v && v.i) || l; };
 function hideGloss() { const g = $('#lgl'); if (g) g.hidden = true; GLW = null; }
 lbody.addEventListener('scroll', hideGloss, { passive: true });
 lbody.addEventListener('click', e => {
-  const w = e.target.closest('.w'), s = LS; hideGloss(); if (!w || !s || s.mode !== 'deep' || !w.closest('.gl')) return;
-  const k = plain(w.textContent).toLowerCase().replace(/ё/g, 'е'), raw = s.P.gl[k]; $$('.w.on', lbody).forEach(x => x.classList.remove('on')); if (!raw) return;
-  const m = /^([а-яё -]+): (.*)$/i.exec(raw), g = $('#lgl'), r = w.getBoundingClientRect(), sn = w.closest('.sn'), at = sn && sn.dataset.s ? sn.dataset.s.split('.') : null;
-  const word = m ? m[1] : plain(w.textContent).toLowerCase(), mean = m ? m[2] : raw, have = hasWord(word);
-  g.innerHTML = `<b class="ru">${esc(word)}</b>${esc(mean)}<button class="glsave" data-act="labSave"${have ? ' disabled' : ''}>${have ? 'In my cards' : ic('plus') + 'My cards'}</button>`; g.hidden = false; w.classList.add('on');
-  GLW = { ru: word, en: mean, ex: at && s.P.ru[+at[0]] ? s.P.ru[+at[0]][+at[1]] || '' : '' };
+  const w = e.target.closest('.w'), s = LS; hideGloss(); if (!s || s.mode !== 'deep') return;
+  const sn0 = e.target.closest('.sn'); if (s.fin && !s.ex && sn0 && SP.list.length && !(w && w.dataset.g && w.closest('.gl'))) { const i = SP.keys.indexOf(sn0.dataset.s); if (i >= 0) spOnly([i]); return; }      // after answering, a sentence with no word to look up plays on its own
+  if (!w || !w.closest('.gl')) return;
+  const raw = w.dataset.g; $$('.w.on', lbody).forEach(x => x.classList.remove('on')); if (!raw) return;
+  const m = /^([а-яё́ -]+): (.*)$/i.exec(raw), g = $('#lgl'), r = w.getBoundingClientRect(), sn = w.closest('.sn'), at = sn && sn.dataset.s ? sn.dataset.s.split('.') : null, sent = at && s.P.ru[+at[0]] ? s.P.ru[+at[0]][+at[1]] || '' : '';
+  const ti = sn ? $$('.w', sn).indexOf(w) : -1, tok = (sent.match(WRE) || [])[ti] || w.textContent, surf = ti > 0 && /^[А-ЯЁ]/.test(tok) ? tok : tok.toLowerCase();
+  const word = m ? lemmaStressed(m[1].trim()) : surf, mean = m ? m[2] : raw, cc = courseCard(m ? m[1] : surf), have = !cc && hasWord(word);
+  g.innerHTML = `<b class="ru">${ruH(word)}</b>${esc(mean)}${cc ? `<span class="glsave in">In the course · ${esc(lname(cc.n))}</span>` : `<button class="glsave" data-act="labSave"${have ? ' disabled' : ''}>${have ? 'In my cards' : ic('plus') + 'My cards'}</button>`}`; g.hidden = false; w.classList.add('on');
+  GLW = { ru: word, en: mean, ex: sent };
   const gw = Math.min(innerWidth - 24, 300); g.style.maxWidth = gw + 'px'; const b = g.getBoundingClientRect(); g.style.left = clamp(r.left + r.width / 2 - b.width / 2, 12, innerWidth - b.width - 12) + 'px'; g.style.top = (r.top - b.height - 8 < 60 ? r.bottom + 8 : r.top - b.height - 8) + 'px';
   if (!s.fin) s.looked++; sfx('tap'); hap(); clearTimeout(glT); glT = setTimeout(() => { hideGloss(); w.classList.remove('on'); }, 8000);
 });
@@ -731,8 +958,8 @@ function finish() {
   const acc = tot ? Math.round((fill ? s.right : s.score) / tot * 100) : 0, C = 2 * Math.PI * 62; $('#lprog').style.width = '100%'; flushLab();
   let detail = '';
   if (fill) {
-    const tags = Object.values(s.byTag).sort((a, b) => a[1] / (a[1] + a[2]) - b[1] / (b[1] + b[2]));
-    detail = `${tags.length > 1 ? `<div class="missed"><h2 class="sec"><span>By grammar point</span></h2><div class="grp">${tags.map(t => `<div class="row"><span>${esc(t[0])}</span><b>${t[1]} / ${t[1] + t[2]}</b></div>`).join('')}</div></div>` : ''}${s.missed.size ? `<div class="missed"><h2 class="sec"><span>To go over again</span></h2><div class="grp">${[...s.missed.values()].map(x => `<div class="phr open"><div class="ru">${gapH(x.it, x.it[3], 'ok')}</div><button class="spk" data-act="say" data-say="${esc(fullText(x.it))}" data-tts="1" aria-label="Listen">${ic('speaker')}</button><div class="en">${esc(x.it[6])} · ${esc(x.tag[1])}</div></div>`).join('')}</div></div>` : ''}`;
+    const tags = Object.values(s.byTag).sort((a, b) => a[1] / (a[1] + a[2]) - b[1] / (b[1] + b[2])), early = s.opts.redo && !s.opts.due && S.labSched && Object.keys(LB.due).length;
+    detail = `${early ? `<p class="note">Going over them early does not move their return: each comes back on its own day to check it has stuck. ${esc(nextDue())}</p>` : ''}${tags.length > 1 ? `<div class="missed"><h2 class="sec"><span>By grammar point</span></h2><div class="grp">${tags.map(t => `<div class="row"><span>${esc(t[0])}</span><b>${t[1]} / ${t[1] + t[2]}</b></div>`).join('')}</div></div>` : ''}${s.missed.size ? `<div class="missed"><h2 class="sec"><span>To go over again</span></h2><div class="grp">${[...s.missed.values()].map(x => `<div class="phr open"><div class="ru">${gapH(x.it, x.it[3], 'ok')}</div><button class="spk" data-act="say" data-say="${esc(fullText(x.it))}" data-tts="1" aria-label="Listen">${ic('speaker')}</button><div class="en">${esc(x.it[6])} · ${esc(x.tag[1])}</div></div>`).join('')}</div></div>` : ''}`;
   } else {
     const c = [0, 1, 2, 3].map(r => s.ans.filter(a => a.role === r).length);
     detail = `<div class="missed"><div class="panel"><div class="lsplit"><i class="ok" style="flex:${c[0]}"></i><i class="mid" style="flex:${c[1]}"></i><i class="no" style="flex:${c[2]}"></i><i class="x" style="flex:${c[3]}"></i></div><div class="legend"><span><i style="background:var(--good)"></i>${c[0]} best</span><span><i style="background:var(--warn)"></i>${c[1]} true but weaker</span><span><i style="background:var(--bad)"></i>${c[2]} tempting</span><span><i style="background:var(--faint)"></i>${c[3]} ruled out</span></div></div>
@@ -746,7 +973,7 @@ function finish() {
 }
 function menu() {
   const s = LS; if (!s) return; const keys = s.ex ? [15, 10] : s.listen ? [18, 19, 12, 13, 15, 10] : s.hear ? [9, 10, 11, 18, 19] : { fill: [0, 2, 3, 4, 5, 6, 7, 17], quick: [9, 10, 11], deep: [12, 13, 14, 15, 10] }[s.mode], rows = labRows();
-  sheet(`${sheetHead('Options', 'Done')}<div class="grp">${keys.map(i => rows[i]).join('')}${tog('stress', 'Stress marks', 'Mark the stressed vowel')}${tog('sfx', 'Sound effects')}${tog('haptics', 'Haptic taps')}</div><div class="mod"></div><div class="frow"><button class="btn s danger" data-act="labEnd">${s.ex && !s.fin ? 'Leave the exam (answers are kept)' : 'End this round'}</button></div>`, () => { if (LS && !LS.fin && LS.redraw) LS.redraw(); });
+  sheet(`${sheetHead('Options', 'Done')}<div class="grp">${keys.map(i => rows[i]).join('')}${s.ex && !s.fin ? '' : tog('stress', 'Stress marks', 'Mark the stressed vowel')}${tog('sfx', 'Sound effects')}${tog('haptics', 'Haptic taps')}</div>${s.mode === 'deep' && !s.own ? `<div class="grp" style="margin-top:10px"><button class="row" data-act="labGuide"><span>Reading for the best answer</span>${ic('next')}</button></div>` : ''}<div class="mod"></div><div class="frow"><button class="btn s danger" data-act="labEnd">${s.ex && !s.fin ? 'Leave the exam (answers are kept)' : 'End this round'}</button></div>`, () => { if (LS && LS.redraw && (!LS.fin || (LS.mode === 'deep' && !(LS.ex && LS.ex.view === 'res')))) LS.redraw(); });
 }
 
 // ---------------------------------------------------------------- taps
@@ -757,31 +984,35 @@ export const LAB_ACT = {
   labPickAll() { const all = lessonKeys('s'); setS('labL', all.every(n => S.labL.includes(n)) ? [] : all); sfx('seg'); hap(); scopeSheet(true); },
   labGo(el) { const d = el.dataset, o = { only:d.only, ids:d.only?['s'+d.n+':'+d.only]:null, count:d.only?1:0, adaptive: !!d.adaptive, redo: !!d.redo, due: !!d.due, hear: !!d.hear, type:d.type, tag: d.tag || null, n: d.n ? +d.n : 0 }; return d.m === 'quick' ? startQuick(o) : startFill(o); },
   labRead(el) { fixSet(); const d = el.dataset; if (d.next) { const kind = d.kind === 'l' ? 'l' : 'p', fs = kind === 'l' ? [S.labLLevel] : S.labSrc === 'exam' ? [S.labLevel] : scopeLessons('p').map(String); for (const k of fs) { const u = (IX[kind][k] || []).find(p => !LB.pass[kind + k + ':' + p[0]]); if (u) return startDeep(kind + k, u[0], kind === 'p' && S.labHear); } return; } startDeep(d.f, d.id, d.f[0] === 'p' && S.labHear); },
+  labOwn() { if (LS && LS.own) LAB_ACT.labQuit(); ownSheet(); }, labOwnGo() { const t = $('#ownt'); startOwn(t ? t.value : ''); },
   labHear() { fixSet(); labIndex().then(() => hearSheet()); }, labExam() { fixSet(); labIndex().then(() => examSheet()); },
-  labExGo(el) { startExam(!!el.dataset.resume); },
+  labExGo(el) { startExam(!!el.dataset.resume); }, labExPast(el) { sfx('open'); exPast(+el.dataset.t); },
   labExDrop(el) { if (!el.dataset.armed) { el.dataset.armed = 1; el.textContent = 'Tap again to discard'; sfx('err'); hap('bad'); setTimeout(() => { if (el.isConnected) { delete el.dataset.armed; el.textContent = 'Discard it'; } }, 3500); return; } exDrop(); sfx('del'); examSheet(true); },
   labExPrev() { const s = LS; if (s && s.ex && s.ex.pi > 0) { sfx('tap'); exGo(s.ex.pi - 1); } }, labExNext() { const s = LS; if (s && s.ex && s.ex.pi + 1 < s.ex.parts.length) { sfx('tap'); exGo(s.ex.pi + 1); } },
   labExMap() { exMap(); }, labExJump(el) { closeSheets(); const s = LS; if (s && s.ex) exGo(clamp(+el.dataset.i | 0, 0, s.ex.parts.length - 1)); },
   labExEnd() { closeSheets(); exAsk(); }, labExDone() { exEnd(false); }, labExStay() { closeModal(); sfx('tap'); },
   labExRes() { if (LS && LS.ex && LS.fin) { sfx('tap'); showExRes(); } }, labExOpen(el) { const s = LS; if (s && s.ex && s.fin) { sfx('open'); s.ex.view = 'rev'; exGo(clamp(+el.dataset.i | 0, 0, s.ex.parts.length - 1)); } },
-  labPlay() { spToggle(); }, labPlayBack() { if (SP.i > 0 && (SP.on || SP.part)) { sfx('tap'); spJump(SP.i - 1); } },
+  labPlay() { spToggle(); }, labPlayBack() { if (SP.on || SP.part) { if (SP.i > 0) { sfx('tap'); spJump(SP.i - 1); } } else if (SP.plays && !spLimit() && SP.list.length) { sfx('tap'); spOnly([SP.list.length - 1]); } },
   labSpeed() { setS('labSlow', !S.labSlow); sfx(S.labSlow ? 'on' : 'off'); hap(); const b = $('#lpsp'); if (b) { b.textContent = S.labSlow ? '0.8×' : '1×'; b.setAttribute('aria-pressed', !!S.labSlow); } if (SP.on && !spLimit()) spJump(SP.i); },      // under a limit the new speed starts with the next sentence
-  labWipe(el) { if (!el.dataset.armed) { el.dataset.armed = 1; el.querySelector('small').textContent = 'Tap again to erase it'; sfx('err'); hap('bad'); setTimeout(() => { delete el.dataset.armed; }, 3500); return; } labReset(); closeSheets(); toast('Texts progress reset', '', 'check'); labHooks.refresh(); },
+  labWipe(el) { if (!el.dataset.armed) { const sm = el.querySelector('small'), was = sm.textContent; el.dataset.armed = 1; sm.textContent = 'Tap again to erase it'; sfx('err'); hap('bad'); setTimeout(() => { delete el.dataset.armed; sm.textContent = was; }, 3500); return; } labReset(); closeSheets(); toast('Texts progress reset', '', 'check'); labHooks.refresh(); },
   labQuit() {
     const s = LS; if (!s) return;
     if (s.ex && !s.fin) { if (!s.quitArmed) { s.quitArmed = true; toast('Leave the exam?', 'Tap × again. Your answers are kept and the clock stops', 'info'); sfx('err'); setTimeout(() => { if (LS === s) s.quitArmed = false; }, 3500); return; } exSave(); sfx('close'); return closeSes(); }
-    if (s.mode === 'deep' && !s.fin && s.pick.some(p => p != null) && !s.quitArmed) { s.quitArmed = true; toast('Leave this passage?', s.today ? 'Tap × again. Resume from Today' : 'Tap × again. Your answers will not be kept', 'info'); sfx('err'); setTimeout(() => { if (LS === s) s.quitArmed = false; }, 3500); return; }
+    if (s.mode === 'deep' && !s.fin && s.pick.some(p => p != null) && !s.quitArmed) { s.quitArmed = true; toast('Leave this passage?', s.today ? 'Tap × again. Resume from Today' : 'Tap × again. Your answers are kept: open it again to go on', 'info'); sfx('err'); setTimeout(() => { if (LS === s) s.quitArmed = false; }, 3500); return; }
+    if (s.mode === 'deep' && !s.fin) psSave();
     sfx('close'); if (!s.fin && s.mode !== 'deep' && s.right + s.wrong > 0) finish(); else closeSes();
   },
   labEnd() { closeSheets(); if (LS) LS.quitArmed = true; LAB_ACT.labQuit(); }, labMenu() { menu(); },
   labStress() { setS('stress', !S.stress); document.body.classList.toggle('stress-on', !!S.stress); $('#lStress').classList.toggle('on', !!S.stress); $('#qStress').classList.toggle('on', !!S.stress); sfx(S.stress ? 'on' : 'off'); hap(); },
   labPick(el) {
     const s = LS; if (!s || s.fin) return; const i = +el.dataset.i;
-    if (s.mode === 'fill') return fillDone(s.cur.opts[i], false); if (s.mode === 'quick') return quickPick(i);
-    const qi = +el.dataset.q; if (s.pick[qi] === i) return; s.pick[qi] = i; s.lastQuestion=qi; if (s.today) { if (META.td) META.td.updated=Date.now(); s.today.picks = s.pick.map((v,j)=>v == null ? null : s.ord[j][v]); save(); } s.struck[qi].delete(i); sfx('seg'); hap(); $$('#pq' + qi + ' .opt').forEach((b, k) => { b.classList.toggle('sel', k === i); b.setAttribute('aria-pressed', k === i); }); const ow = $$('#pq' + qi + ' .optw')[i]; ow.classList.remove('struck'); const xb = $('.xbtn', ow); xb && xb.setAttribute('aria-pressed', 'false'); passFoot(); exSave();
+    if (s.mode !== 'deep' && Date.now() - (s.shown || 0) < 350) return;      // a second tap that lands on the next item's choice
+    if (s.mode === 'fill') return fillDone(s.cur.opts[i], false); if (s.mode === 'quick') return quickSel(i);
+    const qi = +el.dataset.q; if (s.pick[qi] === i) return; if (s.listen && !s.ex && !SP.heard) { toast('Listen first', 'Tap play, then answer from what you heard', 'info'); sfx('err'); return; } s.pick[qi] = i; s.lastQuestion=qi; if (s.today) { if (META.td) META.td.updated=Date.now(); s.today.picks = s.pick.map((v,j)=>v == null ? null : s.ord[j][v]); save(); } s.struck[qi].delete(i); sfx('seg'); hap(); $$('#pq' + qi + ' .opt').forEach((b, k) => { b.classList.toggle('sel', k === i); b.setAttribute('aria-pressed', k === i); }); const ow = $$('#pq' + qi + ' .optw')[i]; ow.classList.remove('struck'); const xb = $('.xbtn', ow); xb && xb.setAttribute('aria-pressed', 'false'); passFoot(); exSave(); psSave();
     if (s.pick.every(p => p != null)) { const b = $('#lsub'); b && b.classList.add('ready'); }
   },
-  labStrike(el) { const s = LS; if (!s || s.fin || (s.cur && s.cur.done)) return; const i = +el.dataset.i, set = s.mode === 'deep' ? s.struck[+el.dataset.q] : s.cur.struck; if (s.mode === 'deep' && s.pick[+el.dataset.q] === i) return; set.has(i) ? set.delete(i) : set.add(i); el.closest('.optw').classList.toggle('struck', set.has(i)); el.setAttribute('aria-pressed', set.has(i)); sfx(set.has(i) ? 'untile' : 'tile'); hap(); },
+  labQCheck() { const s = LS, q = s && s.cur; if (s && s.mode === 'quick' && q && !q.done && q.sel != null) quickPick(q.sel); },
+  labStrike(el) { const s = LS; if (!s || s.fin || (s.cur && s.cur.done)) return; const i = +el.dataset.i, set = s.mode === 'deep' ? s.struck[+el.dataset.q] : s.cur.struck; if (s.mode === 'deep' && s.pick[+el.dataset.q] === i) return; if (s.mode === 'quick' && s.cur.sel === i) { s.cur.sel = null; el.closest('.optw').querySelector('.opt').classList.remove('sel'); lfoot.innerHTML = ''; } set.has(i) ? set.delete(i) : set.add(i); el.closest('.optw').classList.toggle('struck', set.has(i)); el.setAttribute('aria-pressed', set.has(i)); sfx(set.has(i) ? 'untile' : 'tile'); hap(); },
   labEmpty() { fillDone('—',false); },
   labCheck() { const i = $('#ltin'); i && fillDone(i.value, false); }, labSkip() { if (LS && LS.cur && Date.now() - (LS.cur.at || 0) < 400) return; fillDone('', true); },      // a second tap meant for Continue must not give up the next sentence
   labOver() { fillOverride(); },
@@ -790,7 +1021,8 @@ export const LAB_ACT = {
   labEn() { const e = $('#len'); if (e) { e.hidden = !e.hidden; sfx('flip'); } },
   labJump(el) {
     const s=LS;
-    let i=s.lastQuestion ?? Math.max(0,s.pick.findIndex(v=>v==null));
+    let i=s.lastQuestion ?? Math.max(0,s.pick.findIndex(v=>v==null)); if (!$('#pq'+i, lbody)) i=0;
+    const top=lbody.getBoundingClientRect().top, rd=$$('.sn',lbody).find(x=>x.getBoundingClientRect().bottom>top+4); if (rd && rd.getBoundingClientRect().top<lbody.getBoundingClientRect().bottom) s.readAt=rd.dataset.s;      // the Text chip comes back here
     if (el.dataset.errors) {
       const misses=el.dataset.errors.split(',').map(Number);
       i=misses[((s.missCursor??-1)+1)%misses.length];s.missCursor=misses.indexOf(i);
@@ -800,19 +1032,21 @@ export const LAB_ACT = {
   labTop() {
     const first=$$('.pq',lbody).findIndex(q=>q.getBoundingClientRect().bottom>lbody.getBoundingClientRect().top+60);
     if(first>=0 && $('.pqs',lbody)?.getBoundingClientRect().top<lbody.getBoundingClientRect().bottom) LS.lastQuestion=first;
-    lbody.scrollTo({ top: 0, behavior: 'smooth' }); sfx('tap'); },
+    const back = LS.readAt && $(`.sn[data-s="${LS.readAt}"]`, lbody);      // back to where the reading stopped, not to the top of a long text
+    back ? back.scrollIntoView({ block: 'start', behavior: S.focusMode || S.reduceMotion ? 'instant' : 'smooth' }) : lbody.scrollTo({ top: 0, behavior: 'smooth' }); sfx('tap'); },
   labSubmit() { submitPass(); },
   labEnYes() { closeModal(); if (!LS) return; LS.en = true; sfx('open'); showPass(); lbody.scrollTop = 0; }, labEnNo() { closeModal(); if (!LS) return; LS.en = false; sfx('tap'); showPass(); $('#pq'+Math.max(0,LS.roles.findIndex(r=>r!==0)))?.scrollIntoView({block:'start'}); },
-  labEnTog() { const s = LS; if (!s || !s.fin) return; s.en = !s.en; sfx('flip'); const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; },
+  labEnTog() { const s = LS; if (!s || !s.fin) return; s.en = !s.en; sfx('flip'); keepPlace(showPass); },
   labEv(el) { const s = LS; if (!s) return; s.lastQuestion=+el.dataset.q; const Q = s.P.q[+el.dataset.q]; $$('.sn.ev', lbody).forEach(x => x.classList.remove('ev')); let first = null; for (const [p, i] of Q[3]) { const n = $(`.sn[data-s="${p}.${i}"]`, lbody); if (n) { n.classList.add('ev'); first ??= n; } } if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' }); sfx('flip'); hap(); },
+  labEvSay(el) { const s = LS; if (!s || !s.fin) return; const Q = s.P.q[+el.dataset.q]; LAB_ACT.labEv(el); spOnly(Q[3].map(([p, i]) => SP.keys.indexOf(p + '.' + i)).filter(i => i >= 0)); },      // the sentences a question rests on, heard again
   labNextPass() { nextPass(); },
   labSave(el) {      // the word that was tapped becomes a card of the reader's own
     const g = GLW; if (!g || el.disabled) return;
-    let deck = ST.decks.find(d => d.name === READ_DECK); if (!deck) { deck = { id: Math.max(CUSTOM0, ...ST.decks.map(d => d.id)) + 1, name: READ_DECK }; ST.decks.push(deck); }
+    let deck = ST.decks.find(d => d.name === READ_DECK); if (!deck) { deck = { id: newDeckId(), name: READ_DECK }; ST.decks.push(deck); }
     const u = newCustom(g.ru, g.en, deck.id, g.ex); if (!u) { toast('That word could not be saved', '', 'info'); sfx('err'); return; }
     save(); el.disabled = true; el.textContent = 'In my cards'; sfx('good'); hap('ok'); toast('Saved to your cards', `In the deck «${READ_DECK}», with its sentence`, 'check'); clearTimeout(glT); glT = setTimeout(() => { hideGloss(); $$('.w.on', lbody).forEach(x => x.classList.remove('on')); }, 1600);
   },
-  labMore() { const s = LS; if (!s) return; const o = Object.assign({}, s.opts, { redo: false, today: false, only: null, ids: null, count: 0 }), m = s.mode; closeSes(); m === 'quick' ? startQuick(o) : startFill(o); },
+  labMore() { const s = LS; if (!s) return; const o = Object.assign({}, s.opts, { redo: false, due: false, today: false, only: null, ids: null, count: 0 }), m = s.mode; closeSes(); m === 'quick' ? startQuick(o) : startFill(o); },      // after the due round, More is an ordinary round
   labRedo() { const s = LS; if (!s) return; const xs = shuffle([...s.missed.values()]); closeSes(); openSes('fill', { q: xs.map(x => Object.assign({}, x, { again: false, tries: 0 })), total: xs.length, opts: { redo: true, adaptive: s.opts.adaptive }, redraw: () => { if (LS.cur && !LS.cur.done) showFill(true); } }); showFill(); },
 };
 labHooks.pass = () => LAB_ACT.labPass();
@@ -828,11 +1062,12 @@ export function labOnSet(k) {
 export async function grammarStats(lessons) { await labIndex(); return tagStats(lessons || lessonKeys('s')); }
 export const questionName = k => QTYPES[k] || 'Comprehension';
 export const labBusy = () => !!LS || STARTING;
+export const labTest = { draw, markSeen, setMiss, sameAns, nm, sents, flushLab, lb: () => LB, dict: d => { DICT_READY = d; FORMS = null; } };      // the inner pieces tools/test/texts.test.mjs checks
 // ---------------------------------------------------------------- for the Today session on the Study screen
 export async function labToday() {
   fixSet(); await labIndex(); if (!IX.ok) { IX = null; return null; }
   const sl = scopeLessons('s'), ql = scopeLessons('q'), next = (kind, keys) => { for (const k of keys) { const u = (IX[kind][k] || []).find(p => !LB.pass[kind + k + ':' + p[0]]); if (u) return { f: kind + k, id: u[0], words: u[5], nq: u[4] }; } return null; };
-  return { sent: sl.reduce((a, n) => a + sTotal(n), 0), due: dueKeys().length, weak: weakTags(sl).slice(0, 3).map(t => t.title), quick: ql.reduce((a, n) => a + (IX.q[n] || 0), 0), pass: next('p', [...scopeLessons('p').map(String), S.labLevel]), hear: next('l', [S.labLLevel, ...LVK]) };
+  return { sent: sl.reduce((a, n) => a + sTotal(n), 0), due: dueKeys().length, weak: weakTags(sl).slice(0, 3).map(t => t.title), quick: ql.reduce((a, n) => a + (IX.q[n] || 0), 0), pass: next('p', [...scopeLessons('p').map(String), S.labLevel]), hear: noRuVoice() ? null : next('l', [S.labLLevel, ...LVK]) };      // no listening step on a device that cannot speak Russian
 }
 export function labStart(kind, o = {}) {
   if (kind === 'fill') startFill({ count: o.n, today: o.step }); else if (kind === 'quick' || kind === 'hearq') startQuick({ count: o.n, hear: kind === 'hearq', today: o.step }); else if (kind === 'deep' || kind === 'hear') startDeep(o.f, o.id, kind === 'hear', o.step);
@@ -844,6 +1079,7 @@ document.addEventListener('keydown', e => {
     if (e.repeat) return e.preventDefault();      // a held key must not check an answer and skip past its feedback
     const b = e.target.closest && e.target.closest('button'); if (b && !b.classList.contains('opt') && b.dataset.act !== 'labCont') return;      // a focused button does its own job
     if (s.go && !s.fin) { e.preventDefault(); return LAB_ACT.labCont(); } if (inField && e.target.id === 'ltin') { e.preventDefault(); return LAB_ACT.labCheck(); }
+    if (s.mode === 'quick' && s.cur && !s.cur.done && s.cur.sel != null) { e.preventDefault(); return LAB_ACT.labQCheck(); }      // a selected quick-read choice is checked with Enter
   }
   if ((k === 'Enter' || k === ' ') && e.target.classList && e.target.classList.contains('w') && e.target.tabIndex === 0) { e.preventDefault(); return e.target.click(); }
   if (inField || !S.keys || e.metaKey || e.ctrlKey || e.altKey || s.fin || s.mode === 'deep' || !s.cur || s.cur.done) return;

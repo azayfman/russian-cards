@@ -9,26 +9,28 @@ R: Твой отец говорит по-немецки?
 r: [Твой отец|Твой папа|Ваш отец|Ваш папа] говорит по-немецки
 E: Does your father speak German?
 e: [Does|Can] your [father|dad] speak German
+e: Is your [father|dad] speaking German
 D: 1
 W: 4 23
 
 R: Моя подруга изучает испанский язык.
 r: [Моя подруга|Мой друг] [изучает|учит] испанский (язык)
 E: My friend is studying Spanish.
-e: My friend [is studying|studies|is learning|learns] Spanish
-e: My friend [is studying|studies] the Spanish language
+e: My [friend|girlfriend] [is studying|studies|is learning|learns] Spanish
+e: My [friend|girlfriend] [is studying|studies|is learning|learns] the Spanish language
 D: 1
 W: 9 11 40
 
 R: Эти курсанты хорошо говорят по-французски.
-r: Эти курсанты [хорошо говорят по-французски|говорят по-французски хорошо]
+r: Эти [курсанты|курсантки] [хорошо говорят по-французски|говорят по-французски хорошо]
 E: These cadets speak French well.
 e: These cadets speak [French well|good French]
+e: These cadets can speak French well
 D: 1
 W: 4 26 37
 
 R: Ты понимаешь по-испански?
-r: [Ты понимаешь|Вы понимаете] по-испански
+r: [Ты понимаешь|Вы понимаете] [по-испански|испанский (язык)]
 E: Do you understand Spanish?
 e: [Do|Can] you understand Spanish
 D: 1
@@ -50,12 +52,13 @@ D: 2
 W: 10 40 9
 
 R: Дома мы говорим по-испански, а в институте — по-русски.
-r: [Дома мы говорим|Мы дома говорим] по-испански [а|но] в институте [мы говорим|говорим|] по-русски
+r: [Дома мы говорим|Мы дома говорим|Мы говорим дома] по-испански [а|но] в институте [мы говорим|говорим|] по-русски
 r: Мы говорим по-испански дома [а|но] в институте [мы говорим|говорим|] по-русски
 E: At home we speak Spanish, and at the institute we speak Russian.
-e: {at home ; we speak Spanish} [and|but] at the institute [we speak|] Russian
-e: {at home ; we speak Spanish} while at the institute we speak Russian
-e: {at home ; we speak Spanish} [and|but|while] we speak Russian at the institute
+e: {at home ; we speak (in) Spanish} [and|but] at the institute [we speak (in)|] Russian
+e: {at home ; we speak (in) Spanish} while at the institute we speak (in) Russian
+e: {at home ; we speak (in) Spanish} [and|but|while] we speak (in) Russian at the institute
+e: We speak Spanish at home [and|but] Russian at the institute
 D: 2
 W: 4 22 25
 
@@ -64,7 +67,7 @@ r: Анна каждый день [учит|изучает] испанский (
 r: Анна [учит|изучает] испанский (язык) каждый день [поэтому|и поэтому|так что] (она) уже [хорошо говорит по-испански|говорит по-испански хорошо]
 r: Каждый день Анна [учит|изучает] испанский (язык) [поэтому|и поэтому|так что] (она) уже [хорошо говорит по-испански|говорит по-испански хорошо]
 E: Anna studies Spanish every day, so she already speaks it well.
-e: {Anna [studies|learns|is studying|is learning] Spanish ; every day} [so|and so|that is why|therefore] she [already speaks [Spanish|it] well|speaks [Spanish|it] well already|already speaks good Spanish]
+e: {Anna [studies|learns|is studying|is learning] [Spanish|the Spanish language] ; every day} [so|and so|that is why|and that is why|therefore] she [already speaks [Spanish|it] well|speaks [Spanish|it] well already|already speaks good Spanish|can already speak [Spanish|it] well]
 D: 3
 W: 35 11 40 37 4 22
 
@@ -80,25 +83,26 @@ D: 1
 W: 38 27
 
 R: Ты читаешь рассказ или статью?
-r: [Ты читаешь|Вы читаете] рассказ или статью
+r: [Ты читаешь|Вы читаете] [рассказ или статью|статью или рассказ]
 E: Are you reading a story or an article?
-e: Are you reading [a|the] story or [an|the] article
+e: Are you reading [a|the] [story|short story] or [an|the|] article
+e: Are you reading [an|the] article or [a|the|] [story|short story]
 D: 1
 W: 38 28 30
 
 R: Вы видите здесь ошибку?
-r: [Вы видите|Ты видишь] [здесь ошибку|ошибку здесь]
-r: [Вы здесь видите|Ты здесь видишь] ошибку
+r: [Вы видите|Ты видишь] [здесь ошибку|ошибку здесь|тут ошибку|ошибку тут]
+r: [Вы здесь видите|Ты здесь видишь|Вы тут видите|Ты тут видишь] ошибку
 E: Do you see a mistake here?
 e: [Do|Can] you see [a mistake|the mistake|an error|the error] here
 D: 1
 W: 1 19
 
 R: Студенты пишут предложения на доске.
-r: [Студенты|Студентки] пишут предложения на доске
-r: На доске [студенты|студентки] пишут предложения
+r: [Студенты|Студентки] пишут [предложения на доске|на доске предложения]
+r: [На доске студенты|На доске студентки|Студенты на доске|Студентки на доске] пишут предложения
 E: The students are writing sentences on the board.
-e: [The|] students [are writing|write] sentences on the [board|blackboard|chalkboard]
+e: [The|] students [are writing|write] [the|] sentences on the [board|blackboard|chalkboard]
 D: 1
 W: 20 27
 
@@ -110,34 +114,35 @@ D: 2
 W: 38 29
 
 R: Что сейчас пишут курсанты в классе?
-r: Что [сейчас пишут курсанты|курсанты сейчас пишут|сейчас курсанты пишут|пишут сейчас курсанты] [в классе|на уроке]
-r: Что [пишут курсанты|курсанты пишут] [в классе|на уроке] сейчас
+r: Что [сейчас пишут [курсанты|курсантки]|[курсанты|курсантки] сейчас пишут|сейчас [курсанты|курсантки] пишут|пишут сейчас [курсанты|курсантки]|[курсанты|курсантки] пишут сейчас] [в классе|на уроке]
+r: Что [пишут [курсанты|курсантки]|[курсанты|курсантки] пишут] [в классе|на уроке] сейчас
 E: What are the cadets writing in class now?
-e: What are the cadets writing [in class|in the classroom] [now|right now]
-e: What are the cadets writing [now|right now] [in class|in the classroom]
+e: What are the cadets writing [in class|in the classroom] [now|right now|at the moment]
+e: What are the cadets writing [now|right now|at the moment] [in class|in the classroom]
 D: 2
 W: 20
 
 R: Сейчас мы делаем упражнение на странице пять.
-r: {сейчас ; мы делаем упражнение на [странице [пять|5]|пятой странице]}
-r: Мы сейчас делаем упражнение на [странице [пять|5]|пятой странице]
+r: {сейчас ; мы делаем упражнение на [странице (номер) [пять|5]|пятой странице]}
+r: Мы сейчас делаем упражнение на [странице (номер) [пять|5]|пятой странице]
 E: Right now we are doing the exercise on page five.
-e: {[right now|now] ; we are doing [the|an] exercise on page five}
+e: {[right now|now|at the moment] ; we are doing [the|an] exercise on page five}
+e: We are now doing [the|an] exercise on page five
 D: 2
 W: 5 34 31
 
 R: Учите новые слова на странице шесть.
-r: [Учите|Учи|Выучите|Выучи] новые слова на [странице [шесть|6]|шестой странице]
+r: [Учите|Учи|Выучите|Выучи] новые слова на [странице (номер) [шесть|6]|шестой странице]
 E: Learn the new words on page six.
 e: [Learn|Study] [the|] new words on page six
 D: 2
 W: 35 31
 
 R: Преподаватель читает рассказ, а курсанты пишут диктант.
-r: [Преподаватель|Преподавательница|Учитель|Учительница] читает рассказ [а|и] курсанты пишут диктант
+r: [Преподаватель|Преподавательница|Учитель|Учительница] читает рассказ [а|и] [курсанты|курсантки] пишут диктант
 E: The teacher is reading a story, and the cadets are writing a dictation.
-e: The [teacher|instructor] is reading [a|the] story [and|while] the cadets are [writing|taking] [a|the|] dictation
-e: The [teacher|instructor] reads [a|the] story [and|while] the cadets [write|take] [a|the|] dictation
+e: The [teacher|instructor] is reading [a|the] [story|short story] [and|while] the cadets are [writing|taking] [a|the|] dictation
+e: The [teacher|instructor] reads [a|the] [story|short story] [and|while] the cadets [write|take] [a|the|] dictation
 D: 2
 W: 38 28 20
 
@@ -145,28 +150,32 @@ R: Когда я пишу по-русски, я часто делаю ошибк
 r: Когда (я) пишу по-русски (я) часто делаю ошибки
 r: Я часто делаю ошибки когда (я) пишу по-русски
 E: When I write in Russian, I often make mistakes.
-e: {when I write [in|] Russian ; I often make [mistakes|errors]}
+e: {when I [write|am writing] [in|] Russian ; I often make [mistakes|errors]}
+e: I often make [mistakes|errors] when writing [in|] Russian
 D: 3
 W: 20 25 5 19
 
 # v.ask | Asking about words | What does it mean, what is it in Russian, do you happen to know
 
 R: Как это по-русски?
-r: [Как это по-русски|Как по-русски это|Как это будет по-русски|Как это сказать по-русски|Как сказать это по-русски]
+r: [Как это по-русски|Как по-русски это|Как это будет по-русски|Как будет это по-русски|Как это сказать по-русски|Как сказать это по-русски]
 E: What is this in Russian?
-e: [What is|How do you say] [this|that] in Russian
-e: What is the Russian for [this|that]
+e: [What is|How do you say] [this|that|it] in Russian
+e: What is [this|that|it] called in Russian
+e: What is the Russian [for|word for] [this|that]
 D: 1
 W: 14
 
 R: Что значит это предложение?
 r: Что [значит|означает] это предложение
+r: Что это предложение [значит|означает]
 E: What does this sentence mean?
+e: What is the meaning of this sentence
 D: 1
 W: 39 27
 
 R: Как это слово по-испански?
-r: [Как это слово по-испански|Как по-испански это слово|Как будет это слово по-испански|Как это слово будет по-испански]
+r: [Как это слово по-испански|Как по-испански это слово|Как будет это слово по-испански|Как это слово будет по-испански|Как сказать это слово по-испански|Как это слово сказать по-испански]
 E: What is this word in Spanish?
 e: [What is|How do you say] this word in Spanish
 e: What is the Spanish for this word
@@ -176,8 +185,8 @@ W: 14 22
 R: Вы не знаете, где здесь библиотека?
 r: [Вы не знаете|Ты не знаешь|Вы знаете|Ты знаешь] где [здесь|тут|] библиотека
 E: Do you happen to know where the library is?
-e: Do you [happen to know|know] where [the|a] library is (around here)
-e: Do you [happen to know|know] where there is a library (around here)
+e: Do you [happen to know|know] where the library is (around here)
+e: Do you [happen to know|know] where [a library is|there is a library] around here
 D: 2
 W: 3 8
 
@@ -191,15 +200,18 @@ W: 24 4
 R: Ты не знаешь, как это по-французски?
 r: [Ты не знаешь|Вы не знаете|Ты знаешь|Вы знаете] [как это по-французски|как по-французски это|как это будет по-французски|как это сказать по-французски|как сказать это по-французски]
 E: Do you happen to know what this is in French?
-e: Do you [happen to know|know] [what this is|what that is|how to say this|how to say that|how you say this|how you say that] in French
+e: Do you [happen to know|know] [what this is|what that is|what it is|how to say this|how to say that|how to say it|how you say this|how you say that|how you say it] in French
+e: Do you [happen to know|know] what [this|that|it] is called in French
 e: Do you [happen to know|know] what the French [for this is|is for this|for that is|is for that]
 D: 2
 W: 3 14 26
 
 R: Кто знает, что значит предложение на доске?
 r: Кто знает что [значит|означает] предложение на доске
+r: Кто знает что предложение на доске [значит|означает]
 E: Who knows what the sentence on the board means?
 e: Who knows what the sentence on the [board|blackboard|chalkboard] means
+e: Who knows the meaning of the sentence on the [board|blackboard|chalkboard]
 D: 3
 W: 8 39 27
 
@@ -207,9 +219,11 @@ W: 8 39 27
 
 R: Кажется, я тебя знаю.
 r: [Кажется|Мне кажется] я [тебя знаю|знаю тебя|вас знаю|знаю вас]
+r: Я кажется [тебя знаю|знаю тебя|вас знаю|знаю вас]
+r: Я [тебя|вас] кажется знаю
 E: I think I know you.
 e: I think (that) I know you
-e: It seems (that) I know you
+e: It seems (to me) (that) I know you
 e: I seem to know you
 D: 1
 W: 33 8
@@ -238,9 +252,11 @@ D: 1
 W: 2
 
 R: Ирина здесь, но я её не вижу.
-r: Ирина [здесь|тут] но я [её не вижу|не вижу её]
+r: Ирина [здесь|тут] [но|а] я [её не вижу|не вижу её]
 E: Irina is here, but I don't see her.
 e: Irina is here but I [do not|can not] see her
+// the matcher reads the 's of a name as a possessive, so "Irina's here" needs its own line
+e: Irinas here but I [do not|can not] see her
 D: 2
 W: 7 1
 
@@ -256,7 +272,7 @@ r: Я [их часто вижу|часто их вижу|часто вижу и�
 r: В библиотеке я [их часто вижу|часто их вижу|часто вижу их]
 E: I often see them in the library.
 e: {I often see them ; [in|at] the library}
-e: I see them often [in|at] the library
+e: I see them [often [in|at] the library|[in|at] the library often]
 D: 2
 W: 12 1
 
@@ -276,10 +292,10 @@ D: 2
 W: 0 24 4 25
 
 R: Когда наш преподаватель говорит по-русски, курсанты его хорошо понимают.
-r: Когда [наш преподаватель|наш учитель] говорит по-русски курсанты [его хорошо понимают|хорошо его понимают|хорошо понимают его|понимают его хорошо]
-r: Курсанты хорошо понимают [нашего преподавателя|нашего учителя] когда он говорит по-русски
+r: Когда [наш преподаватель|наш учитель] говорит по-русски [курсанты|курсантки] [его хорошо понимают|хорошо его понимают|хорошо понимают его|понимают его хорошо]
+r: [Курсанты|Курсантки] хорошо понимают [нашего преподавателя|нашего учителя] когда он говорит по-русски
 E: When our teacher speaks Russian, the cadets understand him well.
-e: When our [teacher|instructor] speaks [in|] Russian [the|] cadets understand him well
+e: When our [teacher|instructor] [speaks|is speaking] [in|] Russian [the|] cadets understand him well
 e: [The|] cadets understand our [teacher|instructor] well when he speaks [in|] Russian
 D: 3
 W: 4 25 6 24 37
@@ -289,16 +305,17 @@ W: 4 25 6 24 37
 R: Не делай так!
 r: [Не делай так|Не делайте так|Так не делай|Так не делайте]
 E: Don't do it like that!
-e: Do not do it [like that|that way]
+e: Do not do it [like that|that way|like this|this way]
 e: Do not do that
 D: 1
 W: 5 32
 
 R: Почему вы так говорите?
 r: Почему [вы так говорите|ты так говоришь|вы говорите так|ты говоришь так]
+r: Почему [вы это говорите|ты это говоришь]
 E: Why do you say that?
 e: Why [do you say|are you saying] [that|so]
-e: Why [do you talk|are you talking] like that
+e: Why [do you talk|are you talking|do you speak|are you speaking] like that
 D: 1
 W: 32 4
 
@@ -324,17 +341,19 @@ R: Как обычно, вечером мы делаем домашнюю раб
 r: Как обычно [вечером мы делаем|мы вечером делаем] [домашнюю работу|уроки]
 r: [Вечером мы|Мы вечером] как обычно делаем [домашнюю работу|уроки]
 r: [Вечером мы делаем|Мы вечером делаем] [домашнюю работу|уроки] как обычно
+r: Мы как обычно вечером делаем [домашнюю работу|уроки]
+r: Как обычно мы делаем [домашнюю работу|уроки] вечером
 E: As usual, we do our homework in the evening.
-e: {as usual ; {in the evening ; we do [our|] homework}}
-e: In the evening as usual we do [our|] homework
+e: {as usual ; {in the [evening|evenings] ; we do [our|] homework}}
+e: In the [evening|evenings] as usual we do [our|] homework
 D: 2
 W: 13 5
 
 R: Олег хорошо читает по-немецки, но пишет плохо.
-r: Олег [хорошо читает по-немецки|читает по-немецки хорошо] [но|а] [пишет плохо|плохо пишет|пишет по-немецки плохо|плохо пишет по-немецки]
+r: Олег [хорошо читает по-немецки|читает по-немецки хорошо] [но|а] (он) [пишет плохо|плохо пишет|пишет по-немецки плохо|плохо пишет по-немецки]
 E: Oleg reads German well but writes it poorly.
-e: Oleg reads German well but [writes it|writes German|writes] [poorly|badly]
-e: Oleg reads German well but [does not write it|does not write German|does not write] well
+e: Oleg reads German well but [he|] [writes it|writes German|writes] [poorly|badly]
+e: Oleg reads German well but [he|] [does not write it|does not write German|does not write] well
 D: 2
 W: 37 38 23 20 21
 
@@ -350,41 +369,43 @@ W: 29
 R: Эта статья новая, а тот рассказ старый.
 r: Эта статья новая [а|но] тот рассказ старый
 E: This article is new, and that story is old.
-e: This article is new [and|but|while|whereas] that story is old
+e: This article is new [and|but|while|whereas] that [story|short story] is old
 D: 2
 W: 30 28
 
 R: Курсанты, читайте вторую статью на странице девять.
-r: Курсанты [читайте|прочитайте] вторую статью на [странице [девять|9]|девятой странице]
+r: [Курсанты|Курсантки] [читайте|прочитайте] вторую статью на [странице (номер) [девять|9]|девятой странице]
 E: Cadets, read the second article on page nine.
+e: Read the second article on page nine cadets
 D: 2
 W: 38 30 31
 
 R: Этот иностранный студент живёт в казарме и изучает русский язык.
 r: [Этот иностранный студент|Эта иностранная студентка] живёт в казарме и [изучает|учит] русский (язык)
 E: This foreign student lives in the barracks and is studying Russian.
-e: This foreign student lives in [the|a|] barracks and [is studying|studies|is learning|learns] Russian
+e: This foreign student [lives|is living] in [the|a|] barracks and [is studying|studies|is learning|learns] [Russian|the Russian language]
 D: 2
 W: 10 9 40
 
 R: Наш сосед жил в Берлине, поэтому он хорошо говорит по-немецки.
 r: Наш сосед жил в Берлине [поэтому|и поэтому|так что] (он) [хорошо говорит по-немецки|говорит по-немецки хорошо]
 E: Our neighbor lived in Berlin, so he speaks German well.
-e: Our neighbor [lived|used to live] in Berlin [so|and so|that is why|therefore|and that is why] he speaks [German well|good German]
+e: Our neighbor [lived|used to live|has lived] in Berlin [so|and so|that is why|therefore|and that is why] he [speaks German well|speaks good German|can speak German well]
 D: 3
 W: 4 23 37
 
 R: Мой друг Антон тоже изучает французский язык, но ещё плохо говорит по-французски.
-r: Мой друг Антон тоже [изучает|учит] французский (язык) но (он) [ещё плохо говорит по-французски|говорит по-французски ещё плохо|ещё говорит по-французски плохо]
+r: Мой друг Антон тоже [изучает|учит] французский (язык) но (он) [[ещё|всё ещё] плохо говорит по-французски|говорит по-французски [ещё|всё ещё] плохо|[ещё|всё ещё] говорит по-французски плохо]
 E: My friend Anton is also studying French, but he still speaks it poorly.
 e: My friend Anton [is also studying|also studies|is also learning|also learns] French but [he|] still speaks [it|French] [poorly|badly]
 e: My friend Anton [is studying|studies|is learning|learns] French [too|as well] but [he|] still speaks [it|French] [poorly|badly]
-e: My friend Anton [is also studying|also studies|is also learning|also learns] French but he [does not speak it|does not speak French] well yet
+e: My friend Anton [is also studying|also studies|is also learning|also learns] French but [he|] [does not speak [it|French] well yet|still does not speak [it|French] well]
+e: My friend Anton [is studying|studies|is learning|learns] French [too|as well] but [he|] [does not speak [it|French] well yet|still does not speak [it|French] well]
 D: 3
 W: 9 36 40 21 4 26
 
 R: Утром мы пишем диктант, а вечером читаем рассказы по-русски.
-r: [Утром мы пишем|Мы утром пишем] диктант [а|и] вечером (мы) читаем рассказы по-русски
+r: [Утром мы пишем диктант|Мы утром пишем диктант|Мы пишем диктант утром] [а|и] вечером (мы) [читаем рассказы по-русски|читаем по-русски рассказы]
 E: In the morning we write a dictation, and in the evening we read stories in Russian.
 e: {in the morning ; we [write|take] [a|] dictation} and {in the evening ; [we|] read stories in Russian}
 e: {in the morning ; we [write|take] [a|] dictation} while {in the evening ; we read stories in Russian}

@@ -146,4 +146,11 @@
 .exrow{gap:12px}.exrow>span{flex:none;width:44%}
 .exbar{position:relative;flex:1;height:10px;border-radius:10px;background:color-mix(in srgb,var(--mute) 24%,transparent);overflow:visible}
 .exbar i{display:block;height:100%;border-radius:10px;min-width:3px}.exbar i.ok{background:var(--good)}.exbar i.no{background:var(--warn)}
-.exbar u{position:absolute;left:70%;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55;border-radius:2px}
+.exbar u{position:absolute;left:66.7%;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55;border-radius:2px}
+.exbar i.mid{background:color-mix(in srgb,var(--good) 55%,var(--warn))}
+#lab.nost .st{font-weight:inherit;text-decoration:none;color:inherit}
+#lab .res u{text-decoration-color:var(--bad);text-decoration-thickness:2px;text-underline-offset:3px}
+#lab .res small .ru{font-size:inherit}
+#lgl .glsave.in{background:transparent;color:#cfc6b8;border:1px solid rgba(255,255,255,.25);pointer-events:none}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.cmp>div{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:var(--r2);background:var(--panel);border:1px solid var(--line);text-align:left;min-width:0}.cmp b{font-size:17px}.cmp small{color:var(--mute);font-size:13px}.cmp span.ru{font-size:14.5px;margin-top:4px}
+.ownt{display:block;width:100%;min-height:210px;padding:12px 14px;border-radius:var(--r2);border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 17px/1.5 var(--fr);resize:vertical}

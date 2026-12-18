@@ -14,6 +14,7 @@ r: Анна помогает [своему|] [старому|пожилому] �
 r: Анна помогает [своей|] [старой|пожилой] соседке
 E: Anna is helping her old neighbor.
 e: Anna [is helping|helps|is helping out|helps out] [her|the|an] [old|elderly] neighbor
+e: Anna [is helping|helps] [her|the|an] [old|elderly] neighbor out
 D: 1
 W: 38
 
@@ -45,7 +46,7 @@ R: Я позвонил другу, который недавно женился.
 r: Я [позвонил|позвонила|звонил|звонила] [своему|моему|одному|] другу, который [недавно женился|женился недавно]
 r: Я [позвонил|позвонила|звонил|звонила] [своей|моей|одной|] подруге, которая [недавно вышла замуж|вышла замуж недавно]
 E: I called a friend who recently got married.
-e: I [called|phoned] [a friend|my friend|a friend of mine] [who|that] [recently got married|got married recently|got married not long ago|recently married|married recently|was recently married|just recently got married|had recently gotten married|had recently got married|had recently married|had gotten married recently|has recently gotten married]
+e: I [called|phoned|called up] [a friend|my friend|a friend of mine] [who|that] [recently got married|got married recently|got married not long ago|recently married|married recently|was recently married|just recently got married|had recently gotten married|had recently got married|had recently married|had gotten married recently|has recently gotten married]
 D: 3
 W: 21 27 16
 
@@ -65,8 +66,8 @@ R: Спой маме песню!
 r: [Спой|Спойте] {[своей|] [маме|матери] ; песню}
 r: [Спой|Спойте] {для [своей|] [мамы|матери] ; песню}
 E: Sing Mom a song!
-e: Sing [your|] [mom|mother] [a|the] song
-e: Sing [a|the] song [to|for] [your|] [mom|mother]
+e: Sing [your|] [mom|mother|mommy] [a|the] song
+e: Sing [a|the] song [to|for] [your|] [mom|mother|mommy]
 D: 1
 W: 30 29
 
@@ -80,6 +81,7 @@ r: Что вы [своей|вашей|] жене [подарите|будете 
 E: What will you give your wife for her birthday?
 e: What [will you give|are you giving|are you going to give|will you get|are you getting|are you going to get|will you gift|are you gifting] your wife [for|on] her birthday
 e: What [will you give|are you giving|are you going to give] to your wife [for|on] her birthday
+e: What [will you give|are you giving|are you going to give|will you get|are you getting|are you going to get] your wife as a birthday [present|gift]
 D: 2
 W: 12 15
 
@@ -126,7 +128,7 @@ r: Что вы им на [их|] свадьбу [подарили|дарили]
 r: Что ты им на [их|] свадьбу [подарил|подарила|дарил|дарила]
 E: What did you give them for their wedding?
 e: What did you [give|get|gift] them for [their|the] wedding
-e: What did you [give|get] them as a wedding [gift|present]
+e: What did you [give|get] them [as|for] a wedding [gift|present]
 e: What did you give to them for [their|the] wedding
 D: 2
 W: 12 47
@@ -145,9 +147,9 @@ R: Бабушка часто пела нам русские песни.
 r: [Бабушка|Наша бабушка|Моя бабушка] [часто пела нам|часто нам пела|нам часто пела] русские песни
 r: [Бабушка|Наша бабушка|Моя бабушка] часто пела [для нас русские песни|русские песни для нас]
 E: Grandma often sang us Russian songs.
-e: [Grandma|Grandmother|Granny|My grandma|My grandmother|Our grandma|Our grandmother] [often sang|would often sing|often used to sing|used to often sing] us Russian songs
-e: [Grandma|Grandmother|Granny|My grandma|My grandmother|Our grandma|Our grandmother] [often sang|would often sing|often used to sing|used to often sing] Russian songs [to|for] us
-e: [Grandma|Grandmother|Granny|My grandma|My grandmother|Our grandma|Our grandmother] [sang|used to sing] [us Russian songs|Russian songs to us|Russian songs for us] often
+e: [Grandma|Grandmother|Granny|My grandma|My grandmother|Our grandma|Our grandmother] [often sang|frequently sang|would often sing|often used to sing|used to often sing] us Russian songs
+e: [Grandma|Grandmother|Granny|My grandma|My grandmother|Our grandma|Our grandmother] [often sang|frequently sang|would often sing|often used to sing|used to often sing] Russian songs [to|for] us
+e: [Grandma|Grandmother|Granny|My grandma|My grandmother|Our grandma|Our grandmother] [sang|used to sing] [us Russian songs|Russian songs to us|Russian songs for us] [often|frequently]
 D: 2
 W: 30 29
 
@@ -171,9 +173,10 @@ R: В субботу мы едем к дяде в деревню.
 r: {[В субботу|В эту субботу] ; мы [едем|поедем] {к [нашему|своему|] дяде ; в деревню}}
 r: Мы [в субботу|в эту субботу] [едем|поедем] {к [нашему|своему|] дяде ; в деревню}
 E: On Saturday we are going to see our uncle in the country.
-e: {[on|this|] Saturday ; we [are going|are driving|will go|will drive|are going to go|are traveling|go] [to [our|my] uncle's|to [our|my] uncle's place|to [our|my] uncle's house|to see [our|my] uncle|to visit [our|my] uncle|to [our|my] uncle] in the [country|countryside|village]}
-e: {[on|this|] Saturday ; we [are going|are driving|will go|will drive|are going to go|go] to the [country|countryside|village] [to see|to visit|to] [our|my] uncle}
+e: {[on|this|] Saturday ; we [are going|are driving|will go|will drive|are going to go|are traveling|go] [to [our|my] uncle's|to [our|my] uncle's place|to [our|my] uncle's house|to see [our|my] uncle|to visit [our|my] uncle] in the [country|countryside|village]}
+e: {[on|this|] Saturday ; we [are going|are driving|will go|will drive|are going to go|go] to the [country|countryside|village] [to see|to visit] [our|my] uncle}
 e: {[on|this|] Saturday ; we [are visiting|will visit|are going to visit] [our|my] uncle in the [country|countryside|village]}
+e: {[on|this|] Saturday ; we [are going to|will] go [see|visit] [our|my] uncle in the [country|countryside|village]}
 D: 2
 W: 23
 
@@ -225,11 +228,13 @@ r: Мы долго [гуляли|ходили|шли] по лесу
 r: Мы [гуляли|ходили|шли] по лесу долго
 r: Мы [долго гуляли в лесу|гуляли в лесу долго]
 E: We walked in the woods for a long time.
-e: We [walked|strolled|were walking|went walking|walked around] [in|through] the [woods|forest|wood] [for|] a long time
+e: We [walked|strolled|were walking|went walking] [in|through] the [woods|forest|wood] [for|] a long time
+e: We [walked|strolled|were walking] around in the [woods|forest|wood] [for|] a long time
 e: We [walked|strolled|were walking] around the [woods|forest|wood] [for|] a long time
 e: We [walked|strolled|were walking] for a long time [in|through|around] the [woods|forest|wood]
 e: We [took|went for|had] a long walk [in|through|around] the [woods|forest|wood]
 e: For a long time we [walked|strolled|were walking] [in|through|around] the [woods|forest|wood]
+e: We spent a long time walking [in|through|around] the [woods|forest|wood]
 D: 1
 W: 33
 
@@ -257,6 +262,9 @@ r: По этому старому мосту [машины|автомобили]
 r: По этому старому мосту не ездят [машины|автомобили]
 r: [Машины|Автомобили] не ездят через этот старый мост
 r: [Машины|Автомобили] по этому старому мосту не ездят
+r: Через этот старый мост [машины|автомобили] не ездят
+r: Через этот старый мост не ездят [машины|автомобили]
+r: [Машины|Автомобили] через этот старый мост не ездят
 E: Cars don't drive on this old bridge.
 e: [The|] cars do not [drive|go|travel] [on|across|over|along] this old bridge
 e: [The|] cars do not cross this old bridge
@@ -408,15 +416,16 @@ E: Why were you talking on the phone for so long?
 e: Why were you [talking on the phone|speaking on the phone|on the phone] [for so long|so long|for such a long time]
 e: Why did you [talk|speak] on the phone [for so long|so long|for such a long time]
 e: Why have you been [talking on the phone|speaking on the phone|on the phone] [for so long|so long|for such a long time]
+e: Why [were you talking|were you speaking|did you talk|did you speak|have you been talking|have you been speaking] [for so long|so long|for such a long time] on the phone
 D: 2
 W: 34
 
 R: Я долго жил в Москве, но это было давно.
 r: Я [долго [жил|жила] в Москве|[жил|жила] в Москве долго], но это было давно
 E: I lived in Moscow for a long time, but that was long ago.
-e: I lived in Moscow [for|] a long time, but [that|it|this] was [long ago|a long time ago]
-e: I lived for a long time in Moscow, but [that|it|this] was [long ago|a long time ago]
-e: For a long time I lived in Moscow, but [that|it|this] was [long ago|a long time ago]
+e: I lived in Moscow [for|] a long time, but [that|it|this] was [long ago|a long time ago|ages ago]
+e: I lived for a long time in Moscow, but [that|it|this] was [long ago|a long time ago|ages ago]
+e: For a long time I lived in Moscow, but [that|it|this] was [long ago|a long time ago|ages ago]
 D: 3
 W: 11
 

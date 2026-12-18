@@ -1,10 +1,10 @@
-# gov108 | Молиться кому, восхищаться чем, вера во что | {Молиться} + dative, {за} + accusative. {Восхищаться}, {интересоваться}, {увлекаться}, {наслаждаться}, {известен} + instrumental. {Вера в} + accusative. {В рамках}, {выставка}, {произведение}, {автор} + genitive. {Посвящён} + dative. {Снять фильм по} + dative.
+# gov108 | Молиться кому, восхищаться чем, вера во что | {Молиться} + dative, {за} + accusative. {Восхищаться}, {интересоваться}, {увлекаться}, {наслаждаться}, {известен} + instrumental. {Вера в} + accusative. {В рамках}, {выставка}, {произведение}, {автор} + genitive. {Посвящён} + dative. {Снять фильм по} + dative. {Смотреть на} + accusative, {ждать} + genitive of what is hoped for ({ждать вдохновения}). A few items need only the subject or a direct object ({играет роль}).
 Верующие молятся {Богу|Бог}. = Believers pray to God.
 Мать молится за {сына|сын}. = The mother prays for her son.
 Зрители восхищаются {игрой|игра} актёров. = The audience admire the actors' playing.
 Она восхищается русской {живописью|живопись}. = She admires Russian painting.
 Он интересуется {искусством|искусство}. = He is interested in art.
-Сестра увлекается {театром|театр}. = My sister is keen on the theater.
+Сестра увлекается {театром|театр}. = My sister is really into the theater.
 Мы наслаждались {музыкой|музыка} весь вечер. = We enjoyed the music all evening.
 Художник известен своими {пейзажами|пейзаж}. = The artist is known for his landscapes.
 Вера в {добро|добро} помогает жить. = Faith in good helps one to live.
@@ -26,7 +26,7 @@
 Нравственные ценности передаются от родителей к {детям|ребёнок}. = Moral values are handed down from parents to children.
 Художник изобразил на картине свою {мать|мать}. = The artist depicted his mother in the picture.
 Критики восхищаются {игрой|игра} молодого актёра. = The critics admire the young actor's playing.
-Моя сестра увлекается {живописью|живопись}. = My sister is keen on painting.
+Моя сестра увлекается {живописью|живопись}. = My sister is really into painting.
 Он интересуется {иконами|икона}. = He is interested in icons.
 Бабушка молится за {внуков~внука|внук}. = Grandmother prays for her grandchildren.
 Людям нужна вера в {будущее|будущее|будущего, будущему, будущим}. = People need faith in the future.
@@ -37,23 +37,23 @@
 Это картина {Репина|Репин|Репину, Репиным, Репине}. = This is a painting by Repin.
 Роман написан {Толсты'м|Толсто'й|Толсто'го, Толсто'му, Толсто'м}. = The novel was written by Tolstoy.
 Мы читали рассказы {Чехова|Чехов|Че'хову, Че'ховым, Че'хове}. = We read stories by Chekhov.
-Икона написана Андреем {Рублёвым|Рублёв|Рублёва, Рублёву, Рублёве}. = The icon was painted by Andrei Rublev.
+Икона написана Андре'ем {Рублёвым|Рублёв|Рублёва, Рублёву, Рублёве}. = The icon was painted by Andrei Rublev.
 Фильм снят {Тарковским|Тарковский|Тарко'вского, Тарко'вскому, Тарко'вском}. = The film was made by Tarkovsky.
-Музыка написана {Чайко'вским|Чайковский|Чайко'вского, Чайко'вскому, Чайко'вском}. = The music was written by Tchaikovsky.
-Мы говорили о {Достое'вском|Достоевский|Достое'вского, Достое'вскому, Достое'вским}. = We talked about Dostoevsky.
+Музыка написана {Чайко'вским|Чайко'вский|Чайко'вского, Чайко'вскому, Чайко'вском}. = The music was written by Tchaikovsky.
+Мы говорили о {Достое'вском|Достое'вский|Достое'вского, Достое'вскому, Достое'вским}. = We talked about Dostoevsky.
 Памятник {Пушкину|Пушкин|Пушкина, Пу'шкиным, Пу'шкине} стоит в центре Москвы. = The monument to Pushkin stands in the center of Moscow.
 Спектакль поставлен по пьесе {Гоголя|Гоголь|Гоголю, Гоголем, Гоголе}. = The production is based on a play by Gogol.
 Она восхищается {Пу'шкиным|Пушкин|Пушкина, Пушкину, Пу'шкине}. = She admires Pushkin.
-Выставка посвящена {Левитану|Левитан|Левита'на, Левита'ном, Левита'не}. = The exhibition is devoted to Levitan.
-Балет поставлен на музыку {Прокофьева|Прокофьев|Проко'фьеву, Проко'фьевым, Проко'фьеве}. = The ballet is set to music by Prokofiev.
+Выставка посвящена' {Левитану|Левита'н|Левита'на, Левита'ном, Левита'не}. = The exhibition is devoted to Levitan.
+Балет поставлен на музыку {Прокофьева|Проко'фьев|Проко'фьеву, Проко'фьевым, Проко'фьеве}. = The ballet is set to music by Prokofiev.
 Мы были в музее {Толсто'го|Толсто'й|Толсто'му, Толсты'м, Толсто'м}. = We visited the Tolstoy museum.
 Стихи {Ахматовой|Ахматова|Ахма'тову, Ахматова, Ахма'товым} знают все. = Everyone knows Akhmatova's poems.
 Режиссёр восхищается {Че'ховым|Чехов|Чехова, Че'хову, Че'хове}. = The director admires Chekhov.
 Мы читаем рассказы {Чехова|Чехов|Че'хову, Че'ховым, Че'хове}. = We are reading Chekhov's stories.
 Этот спектакль поставлен по {Гоголю|Гоголь|Гоголя, Гоголем, Гоголе}. = This play is staged after Gogol.
 В музее есть зал {Пушкина|Пушкин|Пушкину, Пу'шкиным, Пу'шкине}. = The museum has a Pushkin room.
-Она пишет книгу о {Чайко'вском|Чайковский|Чайко'вского, Чайко'вскому, Чайко'вским}. = She is writing a book about Tchaikovsky.
-Туристы восхищаются {Достое'вским|Достоевский|Достое'вского, Достое'вскому, Достое'вском}. = The tourists admire Dostoevsky.
+Она пишет книгу о {Чайко'вском|Чайко'вский|Чайко'вского, Чайко'вскому, Чайко'вским}. = She is writing a book about Tchaikovsky.
+Туристы восхищаются {Достое'вским|Достое'вский|Достое'вского, Достое'вскому, Достое'вском}. = The tourists admire Dostoevsky.
 Мы говорили о {Толсто'м|Толсто'й|Толсто'го, Толсто'му, Толсты'м}. = We talked about Tolstoy.
 
 # asp108 | Depicted once, or kept depicting | Perfective for one finished work or act: {изобразил}, {помолился}, {обрёл}, {снял}, {поставил}, {написал}, {сыграл}. Imperfective for a process or a habit.
@@ -64,7 +64,7 @@
 Только в монастыре он наконец {обрёл|обретать / обрести} покой. = Only in the monastery did he finally find peace.
 Режиссёр {снял|снимать / снять} этот фильм за три месяца. = The director shot this film in three months.
 Фильм {снимали|снимать / снять} два года. = The film was two years in the making.
-Театр {поставил|ставить / поставить} новый спектакль по Чехову. = The theater has staged a new production based on Chekhov.
+Театр {поставил|ставить / поставить} новый спектакль по Че'хову. = The theater has staged a new production based on Chekhov.
 Этот режиссёр всегда {ставил|ставить / поставить} классику. = This director always staged the classics.
 Художник {написал|писать / написать} этот пейзаж за один день. = The artist painted this landscape in a single day.
 Он десять лет {писал|писать / написать} одну картину. = He spent ten years painting one picture.
@@ -116,11 +116,11 @@
 Они {молятся|молиться} каждое утро. = They pray every morning.
 Я {сниму|снять} этот спектакль на камеру. = I will film this play.
 
-# part108 | Painted, staged, filmed | The long participle agrees with its noun: {картина, написанная художником}; {фильм, снятый по роману}. The short form is the predicate: {фильм снят}, {картина написана}.
+# part108 | Painted, staged, filmed | The long participle agrees with its noun: {картина, напи'санная художником}; {фильм, снятый по роману}. The short form is the predicate: {фильм снят}, {картина написана}.
 Картина, {напи'санная|написать|написа'вшая, напи'санный, напи'санную} художником в молодости, висит в музее. = The picture the artist painted in his youth hangs in a museum.
 Фильм, {снятый|снять|сня'вший, снятая, снятого} по роману, получил премию. = The film made from the novel won a prize.
 Спектакль, {поста'вленный|поставить|поста'вивший, поста'вленная, поста'вленного} молодым режиссёром, идёт третий год. = The production staged by the young director is in its third year.
-Икона, {изобража'ющая|изображать|изобража'ющий, изобража'ющую, изображённая} святого Николая, очень старая. = The icon depicting Saint Nicholas is very old.
+Икона, {изобража'ющая|изображать|изобража'ющий, изобража'ющую, изображённая} святого Никола'я, очень старая. = The icon depicting Saint Nicholas is very old.
 Храм, {разрушенный|разрушить|разру'шивший, разрушенная, разрушенного} в тридцатые годы, построили заново. = The church destroyed in the thirties was built anew.
 Зрители, {прише'дшие|прийти|прише'дших, прише'дшим, прише'дшая} на спектакль, долго аплодировали. = The spectators who had come to the performance applauded for a long time.
 Актёр, {играющий|играть|игра'ющая, игра'ющего, сыгранный} главную роль, заболел. = The actor playing the leading role has fallen ill.
@@ -132,7 +132,7 @@
 Спектакль {поставлен|поставить|поставлена, поста'влено, поставлены} по пьесе Чехова. = The production is based on a play by Chekhov.
 Выставка {открыта|открыть|открыт, открыто, открыты} до конца месяца. = The exhibition is open until the end of the month.
 Роль {сы'грана|сыграть|сыгран, сы'грано, сы'граны} прекрасно. = The role was played beautifully.
-Все билеты {проданы|продать|продан, продана', про'дано}. = All the tickets are sold.
+Все билеты {проданы|продать|продан, про'дана, про'дано}. = All the tickets are sold.
 Икона {укра'дена|украсть|укра'ден, укра'дено, укра'дены} из храма. = The icon has been stolen from the church.
 Здание театра {построено|построить|построен, построена, построены} в прошлом веке. = The theater building was put up in the last century.
 На картине {изображена'|изобразить|изображён, изображено', изображены'} мать художника. = The picture shows the artist's mother.
@@ -151,11 +151,11 @@
 Для него важна {духовная|духовный} жизнь. = The life of the spirit is important to him.
 Это {душевный|душевный} человек. = This is a warm-hearted person.
 Он {истинный|истинный} художник. = He is a true artist.
-Зрители получили {истинное|истинный} удовольствие. = The audience had real pleasure.
+Зрители получили {истинное|истинный} удовольствие. = The audience took real pleasure in it.
 В музее есть и иконы, и {светская|светский} живопись. = The museum has both icons and secular painting.
 Я люблю {художественную|художественный} литературу. = I love fiction.
 Вчера мы смотрели {художественный|художественный} фильм. = Yesterday we watched a feature film.
-Школа воспитывает {нравственные|нравственный} ценности. = School instils moral values.
+Школа воспитывает {нравственные|нравственный} ценности. = School instills moral values.
 В городе три {православных|православный} храма. = There are three Orthodox churches in the town.
 Он учится в {художественной|художественный} школе. = He studies at an art school.
 Она пела с {душевной|душевный} теплотой. = She sang with heartfelt warmth.
@@ -186,7 +186,7 @@
 Летом труппа будет на {гастролях|гастроли} в Сибири. = In summer the company will be on tour in Siberia.
 В этом {спектакле|спектакль} играет моя сестра. = My sister acts in this play.
 Газеты пишут о новой {постановке|постановка} этого режиссёра. = The papers are writing about this director's new production.
-Режиссёр рассказал о {сюжете|сюжет} фильма. = The director told about the plot of the film.
+Режиссёр рассказал о {сюжете|сюжет} фильма. = The director talked about the plot of the film.
 В его {творчестве|творчество} главное место занимает пейзаж. = In his work the landscape holds the chief place.
 
 # gp108 | Many works, many spectators: genitive plural | After {много}, {несколько}, {сколько}, {сотни} and numbers from five up: {произведений}, {выставок}, {спектаклей}, {зрителей}, {икон}, {шедевров}.
@@ -211,5 +211,5 @@
 В музее много {икон|икона}. = There are many icons in the museum.
 В труппе двадцать {актёров|актёр}. = There are twenty actors in the company.
 Этот режиссёр снял десять {фильмов|фильм}. = This director has made ten films.
-В Третьяковской галерее сотни {шедевров|шедевр}. = There are hundreds of masterpieces in the Tretyakov Gallery.
+В Третьяко'вской галерее сотни {шедевров|шедевр}. = There are hundreds of masterpieces in the Tretyakov Gallery.
 В этом сезоне театр показал шесть {постановок|постановка}. = This season the theater showed six productions.

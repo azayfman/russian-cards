@@ -3,15 +3,16 @@
 R: Они живут за чертой бедности.
 r: Они живут [за чертой|ниже черты] бедности
 E: They live below the poverty line.
-e: They [live|are living] [below|under] the poverty line
+e: They [live|are living] [below|under|beneath] the poverty line
 D: 1
 W: 16
 
 R: Прожиточный минимум опять вырос.
 r: Опять вырос прожиточный минимум
+r: Прожиточный минимум вырос опять
 E: The living wage has gone up again.
-e: The [living wage|subsistence minimum|subsistence level|minimum subsistence level|poverty line] [has gone up|went up|has risen|rose|has increased|increased|has grown|grew|has been raised|was raised] again
-e: [Once again|Again] the [living wage|subsistence minimum|subsistence level|minimum subsistence level|poverty line] [has gone up|went up|has risen|rose|has increased|increased|has grown|grew]
+e: The [living wage|minimum living wage|subsistence minimum|subsistence level|minimum subsistence level|poverty line] [has gone up|went up|has risen|rose|has increased|increased|has grown|grew|has been raised|was raised] [again|once again]
+e: [Once again|Again] the [living wage|minimum living wage|subsistence minimum|subsistence level|minimum subsistence level|poverty line] [has gone up|went up|has risen|rose|has increased|increased|has grown|grew]
 D: 1
 W: 47
 
@@ -21,6 +22,8 @@ r: Уязвимые слои общества первыми страдают
 E: Vulnerable segments of society are the first to suffer.
 e: [The|] vulnerable [segments|sections|groups|layers|strata|parts] of society [are the first to suffer|are the first ones to suffer|suffer first|are hit first|are the first to be hit|get hit first]
 e: Society's vulnerable [segments|sections|groups|layers|strata|parts] [are the first to suffer|are the first ones to suffer|suffer first|are hit first|are the first to be hit|get hit first]
+e: [The|] vulnerable social [groups|strata|segments] [are the first to suffer|are the first ones to suffer|suffer first|are hit first|are the first to be hit|get hit first]
+e: The first to suffer are [the|] vulnerable [segments|sections|groups|layers|strata|parts] of society
 D: 1
 W: 66 54 34
 
@@ -28,12 +31,12 @@ R: Разрыв между богатыми и бедными растёт.
 r: Разрыв между [богатыми и бедными|бедными и богатыми] (людьми) растёт
 r: Растёт разрыв между [богатыми и бедными|бедными и богатыми] (людьми)
 E: The gap between the rich and the poor is growing.
-e: The [gap|divide|disparity] between [the rich and the poor|the rich and poor|rich and poor|rich and poor people|rich people and poor people] [is growing|is widening|is increasing|is getting wider|is getting bigger|keeps growing|grows]
+e: The [gap|divide|disparity] between [the rich and the poor|the rich and poor|rich and poor|rich and poor people|rich people and poor people|the poor and the rich|the poor and rich|poor and rich|poor and rich people|poor people and rich people] [is growing|is widening|is increasing|is getting wider|is getting bigger|keeps growing|grows]
 D: 1
 W: 48
 
 R: Малоимущим семьям нужна помощь со стороны государства.
-r: Малоимущим семьям [нужна|необходима] помощь [со стороны государства|от государства|государства]
+r: Малоимущим семьям [нужна|необходима] [помощь со стороны государства|помощь от государства|помощь государства|государственная помощь]
 E: Low-income families need help from the state.
 e: [Low-income|Poor|Indigent] families need [help|assistance|support] from the [state|government]
 e: [Low-income|Poor|Indigent] families need [state|government] [help|assistance|support]
@@ -45,17 +48,19 @@ R: У обездоленных людей часто нет средств к с
 r: У обездоленных (людей) часто нет (никаких) средств к существованию
 r: Часто у обездоленных (людей) нет (никаких) средств к существованию
 E: Underprivileged people often have no means of subsistence.
-e: [Underprivileged|Destitute|Disadvantaged] people often [have no|lack|do not have|do not have any] [means of subsistence|means of support|means of livelihood]
-e: [The underprivileged|The destitute] often [have no|lack|do not have|do not have any] [means of subsistence|means of support|means of livelihood]
+e: [[Underprivileged|Destitute|Disadvantaged] people|The underprivileged|The destitute] [often|frequently] [have no|lack|lack the|do not have|do not have any|do not have the] [means of subsistence|means of support|means of livelihood]
+e: Often [[underprivileged|destitute|disadvantaged] people|the underprivileged|the destitute] [have no|lack|lack the|do not have|do not have any|do not have the] [means of subsistence|means of support|means of livelihood]
 D: 2
 W: 31 58
 
 R: Он был нищим, но думал, что просить помощи ниже его достоинства.
 r: Он был [нищим|нищий] но (он) думал что просить [помощи|о помощи] ниже [его|своего] достоинства
+r: Он был [нищим|нищий] но (он) думал что ниже [его|своего] достоинства просить [помощи|о помощи]
 E: He was destitute but thought that asking for help was beneath his dignity.
-e: He was [destitute|poverty-stricken|very poor|dirt poor|penniless|poor|a pauper|a beggar] but (he) [thought|felt|believed] (that) [asking for help|asking for any help] was beneath [his dignity|him]
-e: He was [destitute|poverty-stricken|very poor|dirt poor|penniless|poor|a pauper|a beggar] but (he) [thought|felt|believed] that to ask for help was beneath [his dignity|him]
-e: He was [destitute|poverty-stricken|very poor|dirt poor|penniless|poor|a pauper|a beggar] but (he) [thought|felt|believed] (that) it was beneath [his dignity|him] to ask for help
+e: He was [destitute|poverty-stricken|very poor|dirt poor|penniless|poor|a pauper|a beggar] but (he) [thought|felt|believed] (that) [asking for help|asking for any help] was [beneath his dignity|below his dignity|beneath him]
+e: He was [destitute|poverty-stricken|very poor|dirt poor|penniless|poor|a pauper|a beggar] but (he) [thought|felt|believed] that to ask for help was [beneath his dignity|below his dignity|beneath him]
+e: He was [destitute|poverty-stricken|very poor|dirt poor|penniless|poor|a pauper|a beggar] but (he) [thought|felt|believed] (that) it was [beneath his dignity|below his dignity|beneath him] to ask for help
+e: He was [destitute|poverty-stricken|very poor|dirt poor|penniless|poor|a pauper|a beggar] but (he) [thought|felt|believed] it [beneath his dignity|below his dignity|beneath him] to ask for help
 D: 3
 W: 30 28 15
 
@@ -71,6 +76,7 @@ W: 52
 
 R: Судьба этих детей зависит от нас.
 r: От нас зависит судьба этих детей
+r: Судьба этих детей от нас зависит
 E: The fate of these children depends on us.
 e: The [fate|destiny] of these [children|kids] depends on us
 e: These [children's|kids'] [fate|destiny] depends on us
@@ -80,8 +86,12 @@ W: 61
 R: Летом многие подростки остаются без надзора.
 r: {летом ; многие подростки остаются без надзора (взрослых)}
 r: Многие подростки летом остаются без надзора (взрослых)
+r: Летом без надзора (взрослых) остаются многие подростки
+r: {летом ; много подростков [остаётся|остаются] без надзора (взрослых)}
+r: Много подростков летом [остаётся|остаются] без надзора (взрослых)
+r: Летом без надзора (взрослых) остаётся много подростков
 E: In the summer, many teenagers are left unsupervised.
-e: {[in the summer|in summer|during the summer|in summertime|over the summer] ; [many|a lot of|lots of] [teenagers|teens|adolescents] [are left|remain|end up|go] [unsupervised|without supervision|without adult supervision|without any supervision]}
+e: {[in the summer|in summer|during the summer|during summer|in summertime|in the summertime|over the summer] ; [many|a lot of|lots of] [teenagers|teens|adolescents] [are left|remain|end up|go|stay] [unsupervised|without supervision|without adult supervision|without any supervision]}
 D: 2
 W: 26
 
@@ -89,31 +99,33 @@ R: Не все дети растут в благополучных семьях.
 r: Не каждый ребёнок растёт в благополучной семье
 E: Not all children grow up in stable families.
 e: Not all [children|kids] grow up in [stable|functional|well-functioning|safe|secure|trouble-free|untroubled|healthy|good] families
-e: Not every [child|kid] grows up in a [stable|functional|well-functioning|safe|secure|trouble-free|untroubled|healthy|good] family
+e: Not every [child|kid] grows up in [a stable|a functional|a well-functioning|a safe|a secure|a trouble-free|an untroubled|a healthy|a good] family
 D: 2
 W: 4
 
 R: Безнадзорные и беспризорные дети часто попадают в беду.
 r: [Безнадзорные и беспризорные|Беспризорные и безнадзорные] дети часто попадают в беду
+r: Часто [безнадзорные и беспризорные|беспризорные и безнадзорные] дети попадают в беду
 E: Neglected and homeless children often get into trouble.
-e: [Neglected|Unsupervised] and homeless [children|kids] [often get into trouble|often end up in trouble|often find themselves in trouble|frequently get into trouble|get into trouble often]
-e: Homeless and [neglected|unsupervised] [children|kids] [often get into trouble|often end up in trouble|often find themselves in trouble|frequently get into trouble|get into trouble often]
+e: [Neglected|Unsupervised] and homeless [children|kids] [often get into trouble|often get in trouble|often end up in trouble|often find themselves in trouble|frequently get into trouble|get into trouble often]
+e: Homeless and [neglected|unsupervised] [children|kids] [often get into trouble|often get in trouble|often end up in trouble|often find themselves in trouble|frequently get into trouble|get into trouble often]
 D: 2
 W: 0 3
 
 R: Воспитанники приюта ходят в местную школу.
 r: [Воспитанники приюта|Дети из приюта] [ходят в местную школу|учатся в местной школе]
 E: The children from the shelter go to the local school.
-e: The [children|kids|residents|youngsters] [from|of|at] the [shelter|orphanage] [go to|attend] [the|a] local school
-e: The [shelter's|orphanage's] [children|kids|residents] [go to|attend] [the|a] local school
+e: (The) [children|kids|residents|youngsters] [from|of|at] the [shelter|orphanage] [go to|attend] [the|a] local school
+e: The [shelter's|orphanage's|shelter|orphanage] [children|kids|residents] [go to|attend] [the|a] local school
 D: 2
 W: 8 46
 
 R: Лишение родительских прав — это наказание для родителей, а не для детей.
 r: Лишение родительских прав [это|] наказание для родителей а не (для) детей
+r: Лишение родительских прав [это|] наказание не для детей а для родителей
 E: Termination of parental rights is a punishment for the parents, not for the children.
-e: [The|] [termination|loss|deprivation|revocation] of parental rights is [a punishment|punishment|a penalty] for [the|] parents [not|and not] (for) [the|] children
-e: Losing parental rights is [a punishment|punishment|a penalty] for [the|] parents [not|and not] (for) [the|] children
+e: [The|] [termination|loss|deprivation|revocation] of parental rights is [a punishment|punishment|a penalty] for [the|] parents [not|and not|rather than] (for) [the|] children
+e: Losing parental rights is [a punishment|punishment|a penalty] for [the|] parents [not|and not|rather than] (for) [the|] children
 D: 2
 W: 21
 
@@ -129,6 +141,7 @@ W: 65 14
 R: Мальчик теперь живёт в приёмной семье.
 r: {[теперь|сейчас] ; мальчик живёт в приёмной семье}
 r: Мальчик [теперь|сейчас] живёт в приёмной семье
+r: Мальчик живёт [теперь|сейчас] в приёмной семье
 E: The boy now lives with a foster family.
 e: {now ; the boy [lives|is living] [with|in] [a foster|an adoptive] family}
 e: The boy [now lives|is now living] [with|in] [a foster|an adoptive] family
@@ -136,7 +149,7 @@ D: 1
 W: 45
 
 R: Воспитание детей — трудная работа.
-r: Воспитание детей [это|] [трудная|тяжёлая|нелёгкая] работа
+r: [Воспитание детей|Воспитывать детей] [это|] [трудная|тяжёлая|нелёгкая] работа
 E: Raising children is hard work.
 e: [Raising|Bringing up] [children|kids] is [hard|difficult|tough] work
 e: [Raising|Bringing up] [children|kids] is [a hard|a difficult|a tough|not an easy] job
@@ -156,14 +169,15 @@ D: 1
 W: 35
 
 R: Приёмным семьям предоставляют разные льготы.
-r: Приёмным семьям [предоставляют|предоставляются] разные льготы
-r: Разные льготы [предоставляют|предоставляются] приёмным семьям
+r: Приёмным семьям [предоставляют|предоставляются|дают] разные льготы
+r: Разные льготы [предоставляют|предоставляются|дают] приёмным семьям
+r: Приёмные семьи получают разные льготы
 E: Foster families are given various benefits.
-e: [Foster|Adoptive] families are [given|granted|offered|provided with] [various|different|all kinds of|all sorts of|a variety of] [benefits|privileges]
-e: [Foster|Adoptive] families [get|receive] [various|different|all kinds of|all sorts of|a variety of] [benefits|privileges]
+e: [Foster|Adoptive] families are [given|granted|offered|provided with] [various|various kinds of|different|all kinds of|all sorts of|a variety of] [benefits|privileges]
+e: [Foster|Adoptive] families [get|receive] [various|various kinds of|different|all kinds of|all sorts of|a variety of] [benefits|privileges]
 e: [Various|Different] [benefits|privileges] are [given|granted|offered|provided] to [foster|adoptive] families
-e: They [give|grant|offer] [foster|adoptive] families [various|different|all kinds of|all sorts of|a variety of] [benefits|privileges]
-e: They provide [foster|adoptive] families with [various|different|all kinds of|all sorts of|a variety of] [benefits|privileges]
+e: They [give|grant|offer] [foster|adoptive] families [various|various kinds of|different|all kinds of|all sorts of|a variety of] [benefits|privileges]
+e: They provide [foster|adoptive] families with [various|various kinds of|different|all kinds of|all sorts of|a variety of] [benefits|privileges]
 D: 2
 W: 45 22 41
 
@@ -171,8 +185,8 @@ R: Девочку из неблагополучной семьи удочери�
 r: Американцы удочерили девочку из неблагополучной семьи
 r: Девочка из неблагополучной семьи была удочерена американцами
 E: A girl from a dysfunctional family was adopted by Americans.
-e: [A|The] girl from a [dysfunctional|troubled|disadvantaged|problem] family was adopted by [Americans|an American family|an American couple|American parents]
-e: [Americans|An American family|An American couple] adopted [a|the] girl from a [dysfunctional|troubled|disadvantaged|problem] family
+e: [A|The] girl from a [dysfunctional|troubled|disadvantaged|problem] family [was|has been] adopted by [Americans|an American family|an American couple|American parents]
+e: [Americans|Some Americans|An American family|An American couple] adopted [a|the] girl from a [dysfunctional|troubled|disadvantaged|problem] family
 D: 2
 W: 27 64
 
@@ -186,7 +200,7 @@ W: 5 12
 
 R: Власти хотят остановить убыль населения.
 E: The authorities want to stop the population decline.
-e: [The authorities want|The government wants|The state wants] to [stop|halt] [the population decline|population decline|the decline in population|the decline in the population|the decline of the population|the decrease in population|the decrease in the population]
+e: [The authorities want|The government wants|The state wants] to [stop|halt] [the population decline|population decline|the decline in population|the decline in the population|the decline of the population|the decrease in population|the decrease in the population|population loss|the population loss|the drop in population|the drop in the population]
 e: [The authorities want|The government wants|The state wants] to stop the population from [declining|shrinking]
 D: 1
 W: 62
@@ -199,48 +213,55 @@ E: The last maternity hospital in our town was closed.
 e: The last maternity hospital in our [town|city] [was closed|has been closed|closed|has closed|was shut down|has been shut down|has shut down]
 e: {in our [town|city] ; they [closed|have closed|shut down|have shut down] the last maternity hospital}
 e: {in our [town|city] ; the last maternity hospital [was closed|has been closed|closed|has closed|was shut down|has been shut down|has shut down]}
+e: Our [town's|city's] last maternity hospital [was closed|has been closed|closed|has closed|was shut down|has been shut down|has shut down]
 D: 2
 W: 49
 
 R: Среди наших соседей есть выходцы из Казахстана.
 r: [Некоторые наши соседи|Некоторые из наших соседей] выходцы из Казахстана
 E: Some of our neighbors are immigrants from Kazakhstan.
-e: Some of our neighbors are [immigrants from Kazakhstan|from Kazakhstan|originally from Kazakhstan|natives of Kazakhstan|people from Kazakhstan]
-e: {among our neighbors ; there are [immigrants|people] from Kazakhstan}
+e: Some of our neighbors are [immigrants from Kazakhstan|emigrants from Kazakhstan|from Kazakhstan|originally from Kazakhstan|natives of Kazakhstan|people from Kazakhstan]
+e: Some of our neighbors [came|have come] from Kazakhstan
+e: {among our neighbors ; there are [immigrants|emigrants|people] from Kazakhstan}
+e: Among our neighbors are [immigrants|emigrants|people] from Kazakhstan
 D: 2
 W: 57 11
 
 R: Многие наши соотечественники уехали на ПМЖ за границу.
 r: [Многие наши соотечественники|Многие из наших соотечественников] [уехали|переехали] {[на ПМЖ|на постоянное место жительства] ; за [границу|рубеж]}
 E: Many of our compatriots have moved abroad permanently.
-e: Many of our [compatriots|fellow citizens|countrymen|fellow countrymen] [have moved|moved|have emigrated|emigrated|have gone|went|have relocated|relocated] abroad [permanently|for good|for permanent residence|to live permanently|to live for good]
+e: Many of our [compatriots|fellow citizens|countrymen|fellow countrymen] [have moved|moved|have emigrated|emigrated|have gone|went|have relocated|relocated] abroad [permanently|for good|for permanent residence|for permanent residency|to live permanently|to live there permanently|to live for good|to live there for good]
+e: Many of our [compatriots|fellow citizens|countrymen|fellow countrymen] [have permanently moved|permanently moved|have permanently emigrated|permanently emigrated|have permanently relocated|permanently relocated] abroad
 D: 2
 W: 56 38
 
 R: Иностранца выдворили из страны за нарушение закона.
 r: [Иностранца|Иностранку] выдворили из страны за нарушение закона
 r: [Иностранец был выдворен|Иностранка была выдворена] из страны за нарушение закона
+r: За нарушение закона [иностранца|иностранку] выдворили из страны
 E: The foreigner was expelled from the country for breaking the law.
-e: [The|A] foreigner was [expelled|deported|removed] from the country for [breaking|violating] the law
-e: They [expelled|deported] [the|a] foreigner from the country for [breaking|violating] the law
+e: [The|A] foreigner [was|has been] [expelled|deported|removed] from the country for [breaking the law|violating the law|a violation of the law|violation of the law]
+e: They [expelled|deported|have expelled|have deported] [the|a] foreigner from the country for [breaking the law|violating the law|a violation of the law|violation of the law]
 D: 2
 W: 10
 
 R: В новой стране они столкнулись со многими препятствиями.
 r: {в новой стране ; они [столкнулись|сталкивались] [со|с] многими препятствиями}
+r: Они в новой стране [столкнулись|сталкивались] [со|с] многими препятствиями
 E: In the new country they ran into many obstacles.
-e: {in [the|their] new country ; they [ran into|ran up against|encountered|faced|were faced with|were confronted with|came up against|came across|met with] [many|a lot of|lots of|numerous|plenty of] obstacles}
+e: {in [the|their] new country ; they [ran into|ran up against|encountered|faced|were faced with|were confronted with|came up against|came across|met with|have run into|have encountered|have faced|have been faced with|have come up against] [many|a lot of|lots of|numerous|plenty of] obstacles}
 D: 2
 W: 59 42
 
 R: В нашей области смертность уже много лет выше рождаемости.
-r: В нашей области [уже|] много лет смертность выше [рождаемости|чем рождаемость]
-r: [Уже|] много лет [в нашей области смертность|смертность в нашей области] выше [рождаемости|чем рождаемость]
-r: {в нашей области ; смертность [уже|] много лет выше [рождаемости|чем рождаемость]}
-r: Смертность в нашей области [уже|] много лет выше [рождаемости|чем рождаемость]
+r: В нашей области [уже|] много лет смертность [выше рождаемости|выше чем рождаемость|превышает рождаемость]
+r: [Уже|] много лет [в нашей области смертность|смертность в нашей области] [выше рождаемости|выше чем рождаемость|превышает рождаемость]
+r: {в нашей области ; смертность [уже|] много лет [выше рождаемости|выше чем рождаемость|превышает рождаемость]}
+r: Смертность в нашей области [уже|] много лет [выше рождаемости|выше чем рождаемость|превышает рождаемость]
 E: In our region the death rate has been higher than the birth rate for many years.
 e: {in our [region|province|oblast|area] ; for [many years|years] (now) ; the [death rate|mortality rate] has been higher than the birth rate}
 e: {in our [region|province|oblast|area] ; for [many years|years] (now) ; the [death rate|mortality rate] has [exceeded|been exceeding|outpaced] the birth rate}
+e: {for [many years|years] (now) ; the [death rate|mortality rate] in our [region|province|oblast|area] [has been higher than|has exceeded|has been exceeding|has outpaced] the birth rate}
 e: {for [many years|years] (now) ; our [region's|province's] [death rate|mortality rate] has been higher than [the|its] birth rate}
 D: 3
 W: 55 50
@@ -251,7 +272,7 @@ R: Её брат глухой с детства.
 r: Её брат [глухой|глух] с детства
 r: Её брат с детства [глухой|глух]
 E: Her brother has been deaf since childhood.
-e: Her brother has been [deaf|hearing impaired] since [childhood|he was a child|he was little|he was a kid|he was small]
+e: Her brother has been [deaf|hearing impaired] [since childhood|from childhood|since he was a child|since he was little|since he was a kid|since he was small|since he was a boy]
 D: 1
 W: 13
 
@@ -267,24 +288,30 @@ R: В общественных зданиях должны быть пандус
 r: [В общественных зданиях|У общественных зданий] должны быть пандусы
 E: Public buildings must have ramps.
 e: Public buildings [must|should|have to|need to|ought to] have ramps
+e: Public buildings are required to have ramps
 e: {in public buildings ; there [must|should|have to|need to|ought to] be ramps}
 D: 2
 W: 33 37
 
 R: Олег не может подняться по лестнице на коляске.
-r: Олег не может [подняться|подниматься] по лестнице [на коляске|в коляске]
-r: Олег не может [подняться|подниматься] [на коляске|в коляске] по лестнице
-r: Олег [на коляске|в коляске] не может [подняться|подниматься] по лестнице
+r: Олег не может [подняться|подниматься] по лестнице [на|в] (своей) коляске
+r: Олег не может [подняться|подниматься] [на|в] (своей) коляске по лестнице
+r: Олег не может [на|в] (своей) коляске [подняться|подниматься] по лестнице
+r: Олег [на|в] (своей) коляске не может [подняться|подниматься] по лестнице
 E: Oleg can't go up the stairs in his wheelchair.
-e: Oleg [cannot|is not able to|is unable to] [go up|get up|climb|make it up] the stairs in [his|a] wheelchair
+e: Oleg [cannot|is not able to|is unable to] [go up|get up|climb|make it up] (the) stairs in [his|a] wheelchair
+e: In [his|a] wheelchair Oleg [cannot|is not able to|is unable to] [go up|get up|climb|make it up] (the) stairs
 D: 2
 W: 19
 
 R: Колясочники обладают теми же правами, что и все.
 r: Колясочники обладают теми же правами что и [все|все другие|другие|другие люди]
 r: У колясочников (есть) те же права что и у [всех|всех других|других|других людей]
+r: Колясочники обладают такими же правами как и [все|все другие|другие|другие люди]
+r: У колясочников (есть) такие же права как и у [всех|всех других|других|других людей]
 E: Wheelchair users have the same rights as everyone else.
-e: Wheelchair users [have|possess|enjoy] the same rights as [everyone else|everybody else|everyone|everybody|anyone else|all other people|other people|all others]
+e: [Wheelchair users|People in wheelchairs] [have|possess|enjoy] the same rights as [everyone else|everybody else|everyone|everybody|anyone else|all other people|other people|all others]
+e: [Wheelchair users|People in wheelchairs] [have|enjoy] the same rights as [everyone else does|everybody else does|everyone does|everybody does|anyone else does|other people do|all other people do]
 D: 2
 W: 20 32 40
 
@@ -292,35 +319,40 @@ W: 20 32 40
 
 R: По моему мнению, он прав.
 r: {[по моему мнению|по-моему] ; он прав}
+r: Он [по моему мнению|по-моему] прав
 E: In my opinion, he's right.
-e: {[in my opinion|in my view|as I see it|to my mind] ; he is right}
+e: {[in my opinion|in my view|as I see it|to my mind] ; he is [right|correct]}
 D: 1
 W: 24
 
 R: Именно это я и хотел сказать.
 r: Именно это я (и) [хотел|хотела] сказать
 r: Я именно это (и) [хотел|хотела] сказать
-r: Это именно то что я [хотел|хотела] сказать
+r: Это [именно|как раз] то что я [хотел|хотела] сказать
+r: Как раз это я (и) [хотел|хотела] сказать
 E: That's exactly what I wanted to say.
-e: That is [exactly|precisely|just] what I [wanted to say|meant to say|meant|was trying to say]
+e: [That|This] is [exactly|precisely|just] what I [wanted to say|meant to say|meant|was trying to say]
+e: I [wanted|meant] to say [exactly|precisely|just] that
 D: 1
 W: 17
 
 R: Он даже не удостоил меня ответом.
-r: Он меня даже не удостоил ответом
+r: Он меня даже не удостоил [ответом|ответа]
+r: Он даже не удостоил меня ответа
+r: Он не удостоил меня даже [ответом|ответа]
 E: He didn't even dignify me with an answer.
-e: He did not even [dignify me with an answer|dignify me with a reply|dignify me with a response|deign to answer me|deign to answer|deign to reply|bother to answer me|bother to reply|honor me with an answer|honor me with a reply]
+e: He did not even [dignify me with an answer|dignify me with a reply|dignify me with a response|deign to answer me|deign to answer|deign to reply|deign to reply to me|deign to give me an answer|deign to give me a reply|bother to answer me|bother to reply|bother to reply to me|honor me with an answer|honor me with a reply]
 D: 2
 W: 63
 
 R: Если возникнут вопросы, звоните.
-r: Если (у вас) возникнут (какие-нибудь) вопросы [звоните|позвоните]
-r: Если (у тебя) возникнут (какие-нибудь) вопросы [звони|позвони]
-r: [Звоните|Позвоните] если (у вас) возникнут (какие-нибудь) вопросы
-r: [Звони|Позвони] если (у тебя) возникнут (какие-нибудь) вопросы
+r: Если (у вас) [возникнут|появятся] (какие-нибудь|какие-то) вопросы [звоните|позвоните]
+r: Если (у тебя) [возникнут|появятся] (какие-нибудь|какие-то) вопросы [звони|позвони]
+r: [Звоните|Позвоните] если (у вас) [возникнут|появятся] (какие-нибудь|какие-то) вопросы
+r: [Звони|Позвони] если (у тебя) [возникнут|появятся] (какие-нибудь|какие-то) вопросы
 E: If any questions come up, call.
-e: If [any questions come up|questions come up|any questions arise|questions arise|you have any questions] [call|call me|call us|give me a call|give us a call]
-e: [Call|Call me|Call us|Give me a call|Give us a call] if [any questions come up|questions come up|any questions arise|questions arise|you have any questions]
+e: If [any questions come up|questions come up|any questions arise|questions arise|you have any questions|you have questions|there are any questions] [call|call me|call us|give me a call|give us a call]
+e: [Call|Call me|Call us|Give me a call|Give us a call] if [any questions come up|questions come up|any questions arise|questions arise|you have any questions|you have questions|there are any questions]
 D: 2
 W: 6
 
@@ -329,17 +361,20 @@ r: {[на почве нищеты|из-за нищеты] ; растёт пре�
 r: Преступность растёт [на почве нищеты|из-за нищеты]
 r: [На почве нищеты|Из-за нищеты] преступность растёт
 E: Crime is growing because of poverty.
-e: [Crime|The crime rate] is [growing|rising|increasing|on the rise] [because of|due to|as a result of] poverty
-e: [Because of|Due to|As a result of] poverty [crime|the crime rate] is [growing|rising|increasing|on the rise]
-e: [Crime|The crime rate] [grows|rises|increases] [because of|due to] poverty
+e: [Crime|The crime rate] is [growing|rising|increasing|on the rise] [because of|due to|as a result of|on account of] poverty
+e: [Because of|Due to|As a result of|On account of] poverty [crime|the crime rate] is [growing|rising|increasing|on the rise]
+e: [Crime|The crime rate] [grows|rises|increases] [because of|due to|on account of] poverty
 e: Poverty is causing [crime|the crime rate] to [grow|rise|increase]
 D: 2
 W: 25 29
 
 R: Мы хотим привлечь к этой работе молодёжь.
-r: Мы хотим привлечь [к этой работе молодёжь|молодёжь к этой работе|к этой работе молодых людей|молодых людей к этой работе]
+r: Мы хотим [привлечь|привлекать] [к этой работе молодёжь|молодёжь к этой работе|к этой работе молодых людей|молодых людей к этой работе]
 E: We want to get young people involved in this work.
-e: We [want|would like] to [get young people involved in|involve young people in|attract young people to|bring young people into|draw young people into] this work
+e: We [want|would like] to get [young people|youth|the youth] involved in this work
+e: We [want|would like] to involve [young people|youth|the youth] in this work
+e: We [want|would like] to [attract|draw] [young people|youth|the youth] to this work
+e: We [want|would like] to [bring|draw] [young people|youth|the youth] into this work
 D: 2
 W: 43
 
@@ -347,16 +382,17 @@ R: Курсанты тоже привлекаются к этой работе.
 r: Курсанты [тоже|также] привлекаются к этой работе
 r: К этой работе [также привлекаются|привлекаются и|также привлекаются и] курсанты
 r: Курсантов [тоже|также] привлекают к этой работе
+r: И курсанты привлекаются к этой работе
 E: Cadets are also involved in this work.
-e: [The|] cadets are also [involved in|brought into|recruited for|drawn into] this work
+e: [The|] cadets [are also|too are] [involved in|brought into|recruited for|drawn into] this work
 e: [The|] cadets are [involved in|brought into|recruited for|drawn into] this work [too|as well]
 D: 2
 W: 44
 
 R: С одной стороны, жизнь в Москве дорогая, с другой стороны, там больше работы.
-r: С одной стороны [жизнь в Москве дорогая|в Москве дорого жить|жить в Москве дорого|жизнь в Москве дорого стоит] [а|] с другой (стороны) [там больше работы|работы там больше]
+r: С одной стороны [жизнь в Москве дорогая|в Москве дорого жить|жить в Москве дорого|жизнь в Москве дорого стоит] [а|но|] с другой (стороны) [там больше работы|работы там больше]
 E: On the one hand, life in Moscow is expensive; on the other hand, there's more work there.
-e: On (the) one hand [life in Moscow is expensive|living in Moscow is expensive|it is expensive to live in Moscow|Moscow is expensive to live in|Moscow is an expensive place to live] [but|] on the other (hand) [there is more work there|there are more jobs there]
+e: On (the) one hand [life in Moscow is expensive|life is expensive in Moscow|living in Moscow is expensive|it is expensive to live in Moscow|Moscow is expensive to live in|Moscow is an expensive place to live] [but|] on the other (hand) [there is more work there|there are more jobs there]
 D: 3
 W: 51
 
@@ -366,18 +402,20 @@ R: Институт предоставляет слепым студентам �
 r: Институт [предоставляет|даёт] [слепым студентам бесплатные ноутбуки|бесплатные ноутбуки слепым студентам]
 r: Институт бесплатно [предоставляет|даёт] [слепым студентам ноутбуки|ноутбуки слепым студентам]
 r: Слепым студентам институт [предоставляет|даёт] бесплатные ноутбуки
+r: Институт [предоставляет|даёт] [слепым студентам ноутбуки|ноутбуки слепым студентам] бесплатно
 E: The institute provides blind students with free laptops.
-e: The institute [provides|supplies] [blind|visually impaired] students with [free laptops|laptops free of charge|laptops for free]
-e: The institute [provides|gives|offers] free laptops to [blind|visually impaired] students
-e: The institute [provides|gives|offers] laptops to [blind|visually impaired] students [free of charge|for free]
+e: The institute [provides|is providing|supplies] [blind|visually impaired] students with [free laptops|laptops free of charge|laptops for free]
+e: The institute [provides|is providing|offers] free laptops [to|for] [blind|visually impaired] students
+e: The institute [gives|is giving] free laptops to [blind|visually impaired] students
+e: The institute [provides|is providing|gives|offers] laptops to [blind|visually impaired] students [free of charge|for free]
 e: The institute gives [blind|visually impaired] students [free laptops|laptops free of charge|laptops for free]
 D: 2
 W: 41 53
 
 R: Детей, оставшихся без попечения родителей, отправляют в интернаты.
-r: Детей [оставшихся|которые остались] без попечения родителей отправляют в интернаты
+r: Детей [оставшихся|которые остались] без попечения родителей [отправляют|посылают] в интернаты
 r: Дети [оставшиеся|которые остались] без попечения родителей отправляются в интернаты
-r: В интернаты отправляют детей [оставшихся|которые остались] без попечения родителей
+r: В интернаты [отправляют|посылают] детей [оставшихся|которые остались] без попечения родителей
 E: Children left without parental care are sent to boarding schools.
 e: [Children|Kids] [left|who are left|who have been left|who were left|who end up|who have ended up] without [parental care|the care of their parents|their parents' care] are sent to [boarding schools|residential schools|residential care homes|care homes|children's homes]
 e: They send [children|kids] [left|who are left|who have been left] without [parental care|the care of their parents|their parents' care] to [boarding schools|residential schools|residential care homes|care homes|children's homes]
@@ -386,27 +424,30 @@ W: 1 18
 
 R: Покинув детский дом, Иван пошёл служить в армию.
 r: Покинув [детский дом|приют] Иван [пошёл служить в армию|ушёл служить в армию|пошёл в армию|ушёл в армию]
-r: [После того как|Когда] Иван покинул [детский дом|приют] он [пошёл служить в армию|ушёл служить в армию|пошёл в армию|ушёл в армию]
+r: [После того как|Когда] Иван покинул [детский дом|приют] (он) [пошёл служить в армию|ушёл служить в армию|пошёл в армию|ушёл в армию]
 r: Иван [пошёл служить в армию|ушёл служить в армию|пошёл в армию|ушёл в армию] [покинув|после того как покинул|когда покинул] [детский дом|приют]
+r: Иван покинув [детский дом|приют] [пошёл служить в армию|ушёл служить в армию|пошёл в армию|ушёл в армию]
 E: After leaving the orphanage, Ivan joined the army.
-e: [After leaving|After he left|Having left|When he left|Upon leaving|On leaving] the orphanage Ivan [joined the army|went into the army|went to serve in the army|enlisted in the army|enlisted|joined up]
-e: Ivan [joined the army|went into the army|went to serve in the army|enlisted in the army|enlisted|joined up] [after leaving|after he left|when he left|upon leaving|on leaving] the orphanage
+e: [After leaving|After he left|Having left|When he left|Upon leaving|On leaving] the [orphanage|children's home] Ivan [joined the army|went into the army|went to serve in the army|enlisted in the army|enlisted|joined up]
+e: Ivan [joined the army|went into the army|went to serve in the army|enlisted in the army|enlisted|joined up] [after leaving|after he left|when he left|upon leaving|on leaving] the [orphanage|children's home]
+e: [After|When] Ivan left the [orphanage|children's home] he [joined the army|went into the army|went to serve in the army|enlisted in the army|enlisted|joined up]
+e: Ivan [after leaving|having left|upon leaving|on leaving] the [orphanage|children's home] [joined the army|went into the army|went to serve in the army|enlisted in the army|enlisted|joined up]
 D: 3
 W: 39 14
 
 R: Они усыновили двоих детей и воспитали их как своих.
 r: Они усыновили [двоих|двух|2] детей и [воспитали|воспитывали] их как [своих|своих детей|родных|родных детей|своих родных|своих родных детей]
 E: They adopted two children and raised them as their own.
-e: They adopted two [children|kids] and [raised them|brought them up] as their own (children|kids)
+e: They adopted two [children|kids] and [raised them|brought them up] [as|like] their own (children|kids)
 D: 3
 W: 65 9
 
 R: Опекун, с которым живёт Вера, — её дядя.
 r: Опекун [с которым|у которого] [живёт Вера|Вера живёт] [это|] её дядя
 E: The guardian Vera lives with is her uncle.
-e: The guardian [that|who|whom|] Vera lives with is her uncle
-e: The guardian with whom Vera lives is her uncle
-e: Vera's guardian [who|whom] she lives with is her uncle
+e: The guardian [that|who|whom|] Vera [lives|is living] with is her uncle
+e: The guardian with whom Vera [lives|is living] is her uncle
+e: Vera's guardian [who|whom] she [lives|is living] with is her uncle
 D: 3
 W: 36
 
@@ -414,9 +455,11 @@ R: Беспризорников в городе стало меньше, чем 
 r: [Беспризорников|Беспризорных детей] в городе [стало|теперь|сейчас] меньше чем (было) [десять|10] лет назад
 r: В городе [стало|теперь|сейчас] меньше [беспризорников|беспризорных детей] чем (было) [десять|10] лет назад
 r: В городе [беспризорников|беспризорных детей] [стало|теперь|сейчас] меньше чем (было) [десять|10] лет назад
+r: [Сейчас|Теперь] в городе меньше [беспризорников|беспризорных детей] чем (было) [десять|10] лет назад
 E: There are fewer homeless children in the city than ten years ago.
-e: There are (now) fewer [homeless children|street children|homeless kids|street kids] in the [city|town] than (there were) ten years ago
-e: In the [city|town] there are (now) fewer [homeless children|street children|homeless kids|street kids] than (there were) ten years ago
-e: The [city|town] (now) has fewer [homeless children|street children|homeless kids|street kids] than (it did) ten years ago
+e: There are (now) fewer [homeless children|street children|homeless kids|street kids] in the [city|town] than (there were) [ten years|a decade] ago
+e: There are fewer [homeless children|street children|homeless kids|street kids] in the [city|town] now than (there were) [ten years|a decade] ago
+e: In the [city|town] there are (now) fewer [homeless children|street children|homeless kids|street kids] than (there were) [ten years|a decade] ago
+e: The [city|town] (now) has fewer [homeless children|street children|homeless kids|street kids] than (it did) [ten years|a decade] ago
 D: 3
 W: 2

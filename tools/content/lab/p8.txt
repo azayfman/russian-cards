@@ -1,30 +1,30 @@
-@ Распродажа в магазине «Мода» | реклама | A sale at the Moda shop
+@ Распродажа в магазине «Мода» | реклама | A sale at the Moda store
 Магазин «Мода». Распродажа!
 В субботу и в воскресенье все рубашки стоят десять долларов. Галстуки — пять долларов. Брюки и костюмы сто'ят как обычно.
 В понедельник магазин не работает. Во вторник цены старые.
 Мы принимаем доллары и банковские карты. Добро пожаловать!
-= The Moda shop. A sale!
-= On Saturday and Sunday all shirts cost ten dollars. Ties are five dollars. Trousers and suits cost the same as usual.
-= On Monday the shop is closed. On Tuesday the prices are the old ones.
+= The Moda store. A sale!
+= On Saturday and Sunday all shirts cost ten dollars. Ties are five dollars. Pants and suits cost the same as usual.
+= On Monday the store is closed. On Tuesday prices are back to normal.
 = We accept dollars and bank cards. Welcome!
 * распродажа — sale; как обычно — as usual; цена — price; принимать — to accept; банковская карта — bank card; мода — fashion
 ? [detail] What is cheaper during the sale?
-+ Shirts and ties only. // Trousers and suits «стоят как обычно».
-~ Some of the clothes. // True, but the ad says which.
-- Everything in the shop. // Trousers and suits are not reduced.
-x Trousers and suits. // Those cost the usual price.
++ Shirts and ties only. // Pants and suits «стоят как обычно».
+~ Some of the clothes, for two days. // True, but the ad says which.
+- Everything in the store. // Pants and suits are not reduced.
+x Pants and suits. // Those cost the usual price.
 ^ все рубашки стоят десять долларов | Брюки и костюмы стоят как обычно
 ? [infer] A customer comes on Tuesday. What will a shirt cost him?
-+ The usual price: the sale is over. // «Во вторник цены старые».
-~ More than on the weekend. // True, but the ad says exactly: the old price.
++ The usual price. // «Во вторник цены старые»: the sale is over.
+~ More than it cost on Sunday. // True, but the ad says exactly: the old price.
 - Ten dollars. // That is the weekend price.
-x Nothing at all: the shop is closed on Tuesdays. // It is closed on Monday, not Tuesday.
+x Nothing at all: the store is closed on Tuesdays. // It is closed on Monday, not Tuesday.
 ^ Во вторник цены старые
-? [seq] On which days does the sale run?
-+ On Saturday and Sunday only. // First line of the offer; by Tuesday the prices are the old ones.
-~ For two days. // True, and the ad names them.
-- From Saturday right through to Tuesday. // On Monday the shop is closed, and on Tuesday prices are back to normal.
-x On Monday. // The shop is closed then.
+? [detail] On which days does the sale run?
++ Saturday and Sunday. // First line of the offer; by Tuesday the prices are the old ones.
+~ For two days of the week. // True, and the ad names them.
+- From Saturday right through to Tuesday. // On Monday the store is closed, and on Tuesday prices are back to normal.
+x On Monday. // The store is closed then.
 ^ В субботу и в воскресенье все рубашки стоят десять долларов
 ? [detail] How can a customer pay?
 + In dollars or by bank card. // «Мы принимаем доллары и банковские карты».

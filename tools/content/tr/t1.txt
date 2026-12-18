@@ -52,13 +52,14 @@ W: 23 18
 R: Да, Антон тут, а Вера дома.
 r: Да Антон [тут|здесь] а Вера дома
 E: Yes, Anton is here, and Vera is at home.
-e: Yes Anton is [here|over here] [and|but|while|whereas] Vera is [at home|home]
+e: Yes [Anton is|Anton's] [here|over here] [and|but|while|whereas] [Vera is|Vera's] [at home|home]
 D: 2
 W: 1 20 0 3
 
 # i.a | И or а | И joins things that go together, а sets one thing against another
 
 R: Окно и экран там.
+r: Окно и экран (вон) там
 E: The window and the screen are over there.
 e: The window and [the|] screen are [there|over there]
 D: 1
@@ -72,18 +73,21 @@ W: 14 10 0 15 16
 
 R: Борис матрос, и Олег матрос.
 r: Борис матрос и Олег (тоже) матрос
+r: Борис матрос (и) Олег тоже (матрос)
 E: Boris is a seaman, and Oleg is a seaman too.
 e: Boris is a [seaman|sailor] and Oleg is a [seaman|sailor] [too|as well|]
 e: Boris is a [seaman|sailor] and Oleg is also a [seaman|sailor]
 e: Boris is a [seaman|sailor] and so is Oleg
+e: Boris is a [seaman|sailor] and Oleg is [too|as well]
 D: 2
 W: 12 5
 
 R: Тут стол, а там стул и карта.
-r: [Тут|Здесь] стол а там стул и карта
+r: [Тут|Здесь] стол а (вон) там стул и карта
 E: There is a desk here, and a chair and a map over there.
 e: There is a [desk|table] [here|over here] and a chair and [a|] map [there|over there]
-e: There is a [desk|table] [here|over here] [and|while] there [is|are] a chair and [a|] map [there|over there]
+e: There is a [desk|table] [here|over here] [and|but|while|whereas] there [is|are] a chair and [a|] map [there|over there]
+e: There is a [desk|table] [here|over here] [and|but|while|whereas] over there [is|are|there is|there are] a chair and [a|] map
 e: [Here|Over here] is a [desk|table] and [there|over there] [is|are] a chair and [a|] map
 D: 2
 W: 20 17 0 19 18 5 6
@@ -120,12 +124,13 @@ W: 5 3
 R: Тут окно.
 r: [Тут|Здесь] (есть) окно
 E: There is a window here.
-e: There is a window [here|over here]
+e: There is a window [here|over here|in here]
 e: [Here|Over here] is a window
 D: 1
 W: 20 13
 
 R: Дом там.
+r: Дом (вон) там
 E: The house is over there.
 e: The house is [there|over there]
 D: 1
@@ -134,20 +139,21 @@ W: 2 19
 R: Тут урок?
 r: [Тут|Здесь] [урок|класс]
 E: Is there a class here?
-e: Is there a [class|lesson] [going on|] [here|over here]
-e: Is a [class|lesson] [going on|taking place] here
+e: Is there a [class|lesson] [going on|] [here|over here|in here]
+e: Is a [class|lesson] [going on|taking place] [here|in here]
 D: 1
 W: 20 21
 
 R: Это доска или экран?
 E: Is this a board or a screen?
-e: Is [this|that|it] a [board|whiteboard|blackboard] or a screen
+e: Is [this|that|it] a [board|whiteboard|blackboard] or [a|] screen
+e: Is [this|that|it] the [board|whiteboard|blackboard] or [the|] screen
 D: 1
 W: 23 4 22
 
 R: Это карта, а это стол.
 E: This is a map, and this is a desk.
-e: [This|That] is [a|the] map and [this|that] is [a|the] [desk|table]
+e: [This|That] is [a|the] map [and|but|while|whereas] [this|that] is [a|the] [desk|table]
 D: 1
 W: 23 6 0 17
 
@@ -159,10 +165,11 @@ D: 1
 W: 17 5 18 20
 
 R: Тут класс, а там комната.
-r: [Тут|Здесь] класс а там комната
+r: [Тут|Здесь] класс а (вон) там комната
 E: There is a classroom here, and a room over there.
 e: There is a [classroom|class] [here|over here] and a room [there|over there]
-e: There is a [classroom|class] [here|over here] [and|while] there is a room [there|over there]
+e: There is a [classroom|class] [here|over here] [and|but|while|whereas] there is a room [there|over there]
+e: There is a [classroom|class] [here|over here] [and|but|while|whereas] over there [is|there is] a room
 e: [Here|Over here] is a [classroom|class] and [there|over there] is a room
 D: 2
 W: 20 7 0 19 8
@@ -185,7 +192,7 @@ W: 10 20
 R: Вы солдат или матрос?
 r: [Ты|Вы] солдат или матрос
 E: Are you a soldier or a seaman?
-e: Are you a soldier or a [seaman|sailor]
+e: Are you a soldier or [a|] [seaman|sailor]
 D: 1
 W: 16 12
 
@@ -206,8 +213,8 @@ W: 1 15 11 0 14 12
 R: Кто тут солдат?
 r: Кто [тут|здесь] солдат
 E: Who here is a soldier?
-e: Who here is a soldier
-e: Who is a soldier [here|over here]
+e: Who here is [a|the] soldier
+e: Who is [a|the] soldier [here|over here]
 D: 1
 W: 9 20 16
 
@@ -228,19 +235,21 @@ W: 20 0 3
 R: Это плюс или минус?
 E: Is this a plus or a minus?
 e: Is [this|that|it] [a plus|a plus sign] or [a minus|a minus sign]
-e: Is [this|that|it] plus or minus
+e: Is [this|that|it] [plus or minus|a plus or minus|a plus or minus sign]
 D: 1
 W: 23
 
 R: Это экран, а окно там.
+r: Это экран а окно (вон) там
 E: This is a screen, and the window is over there.
-e: [This|That|It] is [a|the] screen and the window is [there|over there]
+e: [This|That|It] is [a|the] screen [and|but|while|whereas] the window is [there|over there]
 D: 2
 W: 23 22 0 13 19
 
 R: Танкист тут, а солдат и матрос там.
-r: Танкист [тут|здесь] а солдат и матрос там
+r: Танкист [тут|здесь] а солдат и матрос (вон) там
 E: The tanker is here, and the soldier and the seaman are over there.
 e: The [tanker|tankman|tank crewman] is [here|over here] [and|but|while|whereas] the soldier and [the|] [seaman|sailor] are [there|over there]
+e: The [tanker's|tankman's] [here|over here] [and|but|while|whereas] the soldier and [the|] [seaman|sailor] are [there|over there]
 D: 2
 W: 20 0 16 5 12 19

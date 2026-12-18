@@ -1,14 +1,14 @@
-# pa.pres | Present active participle: -ущий, -ющий, -ащий, -ящий | It means «who is doing» and replaces {который} + present. Take the {они}-form, drop {-т}, add {-щий}: {читают} → {читающий}, {живут} → {живущий}, {говорят} → {говорящий}. It agrees like an adjective.
+# pa.pres | Present active participle: -ущий, -ющий, -ащий, -ящий | It means «who is doing» and replaces {который} + present. Take the {они}-form, drop {-т}, add {-щий}: {читают} → {чита'ющий}, {живут} → {живущий}, {говорят} → {говорящий}. It agrees like an adjective.
 Человек, {чита'ющий|читать|чита'ющего, читаемый, прочитанный} газету, — мой брат. = The man reading the newspaper is my brother.
 Девушка, {рабо'тающая|работать|рабо'тающую, работающий, рабо'тающие} на почте, очень вежливая. = The girl who works at the post office is very polite.
 Люди, {живущие|жить|живущих, живущий, живущая} в этом доме, пользуются одной сетью. = The people living in this building use the same network.
 Студент, {говорящий|говорить|говорящего, ска'занный, говорящая} по-русски, помог нам. = A student who speaks Russian helped us.
-Почтальон, {несущий|нести|несущего, несо'мый, несущая} посылку, остановился у двери. = The postman carrying a package stopped at the door.
+Почтальон, {несущий|нести|несущего, несо'мый, несущая} посылку, остановился у двери. = The mail carrier carrying a package stopped at the door.
 Пользователи, {посеща'ющие|посещать|посеща'ющих, посеща'емые, посеща'ющий} этот сайт, оставляют отзывы. = Users who visit this site leave reviews.
 Компания, {предлага'ющая|предлагать|предлага'ющую, предлага'емая, предлага'ющий} доставку на дом, работает и ночью. = The company offering home delivery works at night too.
-Закон, {существующий|существовать|существующего, существующая, существующие} сейчас, уже старый. = The law that exists now is already old.
+Закон, {существующий|существовать|существующего, существующая, существующие} с 1990 года, давно устарел. = The law that has existed since 1990 is long out of date.
 Мальчик, {сидя'щий|сидеть|сидя'щего, сидя'щая, сидя'щие} у окна, скачивает игру. = The boy sitting by the window is downloading a game.
-Женщина, {стоя'щая|стоять|стоя'щую, стоя'щий, стоя'щие} в очереди, хочет отправить бандероль. = The woman standing in line wants to send a small package.
+Женщина, {стоя'щая|стоять|стоя'щую, стоя'щий, стоя'щие} в очереди, хочет отправить бандероль. = The woman standing in line wants to send a small parcel.
 Дети, {игра'ющие|играть|игра'ющих, играющий, игра'ющая} во дворе, не слышат нас. = The children playing in the yard can't hear us.
 Приложение, {позволя'ющее|позволять|позволя'ющего, позволя'ющий, позволя'ющая} сохранять фотографии, бесплатное. = The app that lets you save photographs is free.
 Сотрудник, {отвечающий|отвечать|отвечающего, отвечающая, отве'ченный} на вопросы, сейчас занят. = The employee who answers questions is busy now.
@@ -19,20 +19,20 @@
 Мы говорили с девушкой, {продаю'щей|продавать|продаю'щая, продаю'щую, про'данной} марки. = We spoke with the girl who sells stamps.
 Это письмо для студентов, {изуча'ющих|изучать|изуча'ющие, изуча'ющим, изу'ченных} русский язык. = This letter is for students studying Russian.
 Он написал отзыв о компании, {доставля'ющей|доставлять|доставля'ющая, доставля'ющую, доста'вленной} посылки. = He wrote a review of the company that delivers packages.
-В сети много людей, {ищущих|искать|ищущие, ищущим, ищущий} работу. = There are many people on the net looking for work.
+В сети' много людей, {ищущих|искать|ищущие, ищущим, ищущий} работу. = There are many people online looking for work.
 Подписчики, {чита'ющие|читать|чита'ющих, читаемые, прочитанные} ленту новостей каждый день, быстро узнают всё. = Subscribers who read the news feed every day learn everything quickly.
 Девушка, {отправля'ющая|отправлять|отправля'ющую, отправля'емая, отправленная} посылку, стоит у окна. = The girl sending a package is standing by the window.
 Я знаю человека, {создаю'щего|создавать|создаю'щий, создава'емого, со'зданного} это приложение. = I know the man who is creating this app.
 Пользователи, {скачивающие|скачивать|скачивающих, ска'чиваемые, ска'чанные} музыку бесплатно, нарушают закон. = Users who download music for free are breaking the law.
 Компания, {предлага'ющая|предлагать|предлага'ющую, предлага'емая, предло'женная} бесплатную доставку, получает больше заказов. = A company offering free delivery gets more orders.
 
-# pa.past | Past active participle: -вший, -ший | It means «who did» and replaces {который} + past. Take the past stem and add {-вший}: {читал} → {читавший}, {написал} → {написавший}. After a consonant: {-ший}: {принёс} → {принёсший}. Note {пришедший}.
+# pa.past | Past active participle: -вший, -ший | It means «who did» and replaces {который} + past. Take the past stem and add {-вший}: {читал} → {чита'вший}, {написал} → {написа'вший}. After a consonant: {-ший}: {принёс} → {принёсший}. Note {прише'дший}.
 Человек, {написа'вший|написать|написа'вшего, напи'санный, написа'вшая} это письмо, не указал адрес. = The person who wrote this letter gave no address.
 Студентка, {отпра'вившая|отправить|отпра'вившую, отправленная, отпра'вивший} посылку, забыла бланк. = The student who sent the package forgot the form.
 Пользователь, {оставивший|оставить|оста'вившего, оставленный, оста'вившая} этот отзыв, был недоволен. = The user who left this review was dissatisfied.
 Компания, {созда'вшая|создать|созда'вшую, со'зданная, созда'вший} это приложение, очень молодая. = The company that created this app is very young.
 Люди, {получи'вшие|получить|получи'вших, полученные, получи'вший} сообщение, должны ответить. = The people who received the message must answer.
-Почтальон, {принёсший|принести|принёсшего, принесённый, принёсшая} посылку, уже ушёл. = The postman who brought the package has already gone.
+Почтальон, {принёсший|принести|принёсшего, принесённый, принёсшая} посылку, уже ушёл. = The mail carrier who brought the package has already gone.
 Гость, {прише'дший|прийти|прише'дшего, прише'дшая, прише'дшие} первым, сидит у окна. = The guest who came first is sitting by the window.
 Мальчик, {скача'вший|скачать|скача'вшего, ска'чанный, скача'вшая} эту игру, теперь не спит. = The boy who downloaded this game now doesn't sleep.
 Женщина, {заказа'вшая|заказать|заказа'вшую, зака'занная, заказа'вший} доставку, ждёт дома. = The woman who ordered the delivery is waiting at home.
@@ -56,7 +56,7 @@
 Услуги, {предлага'емые|предлагать|предлага'ющие, предложи'вшие, предлага'емый} компанией, стоят дорого. = The services offered by the company are expensive.
 Письма, {получа'емые|получать|получа'ющие, получи'вшие, получа'емый} нами каждый день, мы читаем вечером. = The letters we receive every day we read in the evening.
 Товар, {доставля'емый|доставлять|доставля'ющий, доста'вивший, доставля'емая} курьером, стоит дороже. = Goods delivered by courier cost more.
-Данные, {сохраня'емые|сохранять|сохраня'ющие, сохрани'вшие, сохраня'емый} в сети, должны быть защищены. = Data stored on the network must be protected.
+Данные, {сохраня'емые|сохранять|сохраня'ющие, сохрани'вшие, сохраня'емый} в сети', должны быть защищены. = Data stored on the network must be protected.
 Реклама, {пока'зываемая|показывать|пока'зывающая, показа'вшая, пока'зываемый} детям, должна быть честной. = Advertising shown to children must be honest.
 Приложения, {создава'емые|создавать|создаю'щие, созда'вшие, создаваемый} этой компанией, очень удобные. = The apps created by this company are very convenient.
 Это {уважаемый|уважать|уважа'ющий, уважа'вший, уважаем} человек. = This is a respected man.
@@ -67,7 +67,7 @@
 Сообщения, {отправля'емые|отправлять|отправля'ющие, отпра'вившие, отправля'емых} ночью, приходят утром. = Messages sent at night arrive in the morning.
 Музыка, {ска'чиваемая|скачивать|скачивающая, скача'вшая, ска'чиваемую} с этого сайта, бесплатная. = The music downloaded from this site is free.
 
-# pp.past | Past passive participle: -нный, -тый | It means «which has been done» and is made from perfective verbs: {написать} → {написанный}, {отправить} → {отправленный}, {получить} → {полученный}, {открыть} → {открытый}.
+# pp.past | Past passive participle: -нный, -тый | It means «which has been done» and is made from perfective verbs: {написать} → {напи'санный}, {отправить} → {отправленный}, {получить} → {полу'ченный}, {открыть} → {открытый}.
 Письмо, {напи'санное|написать|написа'вшее, пишущее, напи'санный} вчера, лежит на столе. = The letter written yesterday is lying on the table.
 Посылка, {отправленная|отправить|отпра'вившая, отправля'ющая, отправленный} в понедельник, уже пришла. = The package sent on Monday has already arrived.
 Сообщение, {полу'ченное|получить|получи'вшее, получа'ющее, полу'ченный} утром, было очень важное. = The message received in the morning was very important.
@@ -98,13 +98,13 @@
 Товар, {зака'занный|заказать|заказа'вший, зака'зывающий, зака'занная} вчера, уже доставили. = The goods ordered yesterday have already been delivered.
 
 # sam | Сам, сама, само, сами | «Himself, herself, itself, themselves» agrees with the person or thing: {он сам}, {она сама}, {оно само}, {они сами}. | сам, сама, само, сами
-Я {сам} отправлю это письмо, — сказал отец. = "I will send this letter myself," said Father.
+— Я {сам} отправлю это письмо, — сказал отец. = "I will send this letter myself," said Father.
 Она {сама} создала этот сайт. = She created this site herself.
 Приложение обновляется {само}. = The app updates itself.
 Дети {сами} нашли ответ в интернете. = The children found the answer on the internet by themselves.
 Директор {сам} ответил на отзыв. = The director himself answered the review.
 Бабушка {сама} научилась пользоваться интернетом. = Grandmother learned to use the internet by herself.
-Письмо {само} не напишется. = The letter will not write itself.
+Письмо {само} не напи'шется. = The letter will not write itself.
 Мы {сами} выбрали этот тариф. = We chose this plan ourselves.
 Пользователь {сам} решает, какие данные сохранять. = The user himself decides which data to save.
 Ты {сама} заказала эту посылку, Анна? = Did you order this package yourself, Anna?
@@ -139,10 +139,10 @@
 Раньше мы {пользовались|пользоваться / воспользоваться} только почтой. = We used to use only the mail.
 Новый закон наконец {позволил|позволять / позволить} покупать товары за рубежом. = The new law finally made it possible to buy goods abroad.
 {Отправьте|отправлять / отправить} мне сообщение, когда приедете. = Send me a message when you arrive.
-Не {скачивайте|скачивать / скачать} файлы с этого сайта. = Don't download files from this site.
+Не {скачивайте|скачивать / скачать|скача'йте, ска'чиваете, скача'ть} файлы с этого сайта. = Don't download files from this site.
 {Сохраните|сохранять / сохранить|Сохраняйте, Сохраняете, Сохранишь} этот документ, а потом закройте программу. = Save this document, then close the program.
 {Выберите|выбирать / выбрать} язык. = Choose a language.
-Не {изменяйте|изменять / изменить} пароль каждый день. = Don't change the password every day.
+Не {изменяйте|изменять / изменить|измени'те, изменя'ете, измени'ть} пароль каждый день. = Don't change the password every day.
 Он {загрузил|загружать / загрузить} фотографии в социальную сеть. = He uploaded the photographs to the social network.
 Вчера он за пять минут {скачал|скачивать / скачать|скачивал, скачали, скачать} новый фильм. = Yesterday he downloaded a new film in five minutes.
 Раньше я каждый день {скачивал~скачивала|скачивать / скачать} музыку. = I used to download music every day.
@@ -184,7 +184,7 @@
 Ты {скачаешь|скачать|скачаю, скачает, скачаете} это приложение? = Will you download this app?
 Они {пользуются|пользоваться} этим поисковиком. = They use this search engine.
 
-# case34 | Пользоваться чем, доступ к чему | {Пользоваться} + instrumental. {Доступ к} + dative, {подключить к} + dative. {Подписка на} + accusative. {Отличаться от} and {в отличие от} + genitive. {Позволять} + dative.
+# case34 | Пользоваться чем, доступ к чему | {Пользоваться} + instrumental. {Доступ к} + dative, {подключить к} + dative. {Подписка на} + accusative. {Отличаться от} and {в отличие от} + genitive. {Позволять}, {мешать}, {предлагать} and {благодаря} + dative. {Спасибо за} + accusative, {отзыв о} + prepositional. A noun after another noun is genitive: {оплата заказа}, {количество пользователей}.
 Я пользуюсь {интернетом|интернет} каждый день. = I use the internet every day.
 Она пользуется {почтой|почта} редко. = She seldom uses the mail.
 Мы пользуемся одним {приложением|приложение}. = We use one app.
@@ -195,7 +195,7 @@
 У меня есть подписка на {газету|газета}. = I have a subscription to a newspaper.
 Сколько стоит подписка на этот {журнал|журнал}? = How much is a subscription to this magazine?
 Этот тариф отличается от {старого|старый}. = This plan differs from the old one.
-Посылка отличается от {бандероли|бандероль} весом. = A package differs from a small packet in weight.
+Посылка отличается от {бандероли|бандероль} весом. = A package differs from a small parcel in weight.
 В отличие от {брата|брат}, я не пользуюсь социальными сетями. = Unlike my brother, I do not use social networks.
 В отличие от {письма|письмо}, сообщение приходит сразу. = Unlike a letter, a message arrives at once.
 Закон не позволяет {компаниям|компания} продавать личные данные. = The law does not allow companies to sell personal data.

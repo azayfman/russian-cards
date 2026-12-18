@@ -90,7 +90,7 @@
 Бабушка не {работает|работать}. = Grandmother does not work.
 Мои родители {работают|работать} в поликлинике. = My parents work at a clinic.
 
-# etot | Этот, эта, это, эти | «This» agrees with its noun: {этот дом}, {эта аптека}, {это окно}, {эти дома}. | этот, эта, это, эти
+# etot | Этот, эта, это, эти | «This» agrees with its noun: {этот дом}, {эта аптека}, {это окно}, {эти дома'}. | этот, эта, это, эти
 {Этот} завод очень большой. = This factory is very big.
 {Эта} аптека работает ночью. = This pharmacy is open at night.
 {Это} окно не открывается. = This window does not open.
@@ -115,7 +115,7 @@
 {Это} утро было ясное. = This morning was clear.
 {Эта} поликлиника далеко. = This clinic is far away.
 
-# tot | Тот, та, то, те | «That» for something further away: {тот дом}, {та аптека}, {то окно}, {те дома}. | тот, та, то, те
+# tot | Тот, та, то, те | «That» for something further away: {тот дом}, {та аптека}, {то окно}, {те дома'}. | тот, та, то, те
 Этот дом новый, а {тот} старый. = This house is new, and that one is old.
 Эта улица большая, а {та} маленькая. = This street is big, and that one is small.
 Это окно открыто, а {то} закрыто. = This window is open, and that one is shut.
@@ -135,7 +135,7 @@
 Эта улица красивая, а {та} нет. = This street is beautiful, and that one is not.
 Эти люди живут в городе, а {те} в деревне. = These people live in town, and those in the village.
 
-# eto.etot | Это or этот | {Это} «this is, these are» never changes: {это дом}, {это аптека}, {это дома}. {Этот}, {эта}, {это}, {эти} «this…, these…» agree with the noun they stand before. | это, этот, эта, эти
+# eto.etot | Это or этот | {Это} «this is, these are» never changes: {это дом}, {это аптека}, {это дома'}. {Этот}, {эта}, {это}, {эти} «this…, these…» agree with the noun they stand before. | это, этот, эта, эти
 {Это} мой дедушка. = This is my grandfather.
 {Этот} дом — мой. = This house is mine.
 {Это} наша поликлиника. = This is our clinic.
@@ -156,12 +156,12 @@
 {Вечером}, после работы, я дома. = In the evening, after work, I am at home.
 Завтракаем мы {утром}. = We have breakfast in the morning.
 {Ночью|-|Днём, Вчера, Завтра} на улице темно. = At night it is dark outside.
-Ужинаем мы {вечером}. = We have supper in the evening.
-{Днём|-|Ночью, Вчера, Завтра} дети в школе. = During the day the children are at school.
+Ужинаем мы {вечером}. = We have dinner in the evening.
+{Днём|-|Ночью, Вчера, Позавчера} дети в школе. = During the day the children are at school.
 Этот завод работает и днём, и {ночью}, когда все спят. = This factory works both by day and at night, when everyone is asleep.
 Солнце встаёт {утром}. = The sun rises in the morning.
 {Вечером} мы смотрим телевизор и идём спать. = In the evening we watch television and go to bed.
-{Днём|-|Ночью, Вчера, Завтра} солнечно и тепло. = During the day it is sunny and warm.
+{Днём|-|Ночью, Вчера, Позавчера} солнечно и тепло. = During the day it is sunny and warm.
 
 # days | Позавчера, вчера, сегодня, завтра, послезавтра | Five days in a row: {позавчера}, {вчера}, {сегодня}, {завтра}, {послезавтра}. | позавчера, вчера, сегодня, завтра, послезавтра
 Сегодня вторник. {Вчера} был понедельник. = Today is Tuesday. Yesterday was Monday.
@@ -218,5 +218,5 @@
 Вы живёте в этом городе? — {Конечно}! Я здесь родился. = Do you live in this town? — Of course! I was born here.
 Она сейчас на работе? — {Наверное}. Обычно днём она работает. = Is she at work now? — Probably. She usually works during the day.
 {Кажется|-|Конечно}, завтра будет дождь, но я не знаю точно. = It looks as if it will rain tomorrow, but I don't know for sure.
-Ты будешь дома вечером? — {Конечно}, как всегда. = Will you be at home in the evening? — Of course, as always.
+Ты будешь дома вечером? — {Конечно~Наверное|-|Кажется}, как всегда. = Will you be at home in the evening? — Of course, as always.
 Я не знаю, где он живёт. {Наверное|-|Конечно}, далеко: он всегда опаздывает. = I don't know where he lives. Probably far away: he is always late.

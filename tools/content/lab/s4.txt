@@ -1,10 +1,10 @@
-# pl.irr | Plurals to learn by heart | {брат} → {братья}, {друг} → {друзья}, {сын} → {сыновья}, {муж} → {мужья}, {сестра} → {сёстры}, {жена} → {жёны}, {дочь} → {дочери}, {мать} → {матери}, {человек} → {люди}, {ребёнок} → {дети}.
+# pl.irr | Plurals to learn by heart | {брат} → {братья}, {друг} → {друзья}, {сын} → {сыновья}, {муж} → {мужья}, {сестра} → {сёстры}, {жена} → {жёны}, {дочь} → {дочери}, {мать} → {матери}, {человек} → {люди}, {ребёнок} → {дети}. A few regular ones are mixed in ({машины}, {словари}): tell them apart.
 Это мои {братья|брат|бра'ты, брата, брату}. = These are my brothers.
 Это мои {друзья|друг|дру'ги, друга, другу}. = These are my friends.
 Это наши {сыновья|сын|сынове'й, сына, сыну}. = These are our sons.
 Это их {мужья|муж|мужи', мужа, мужу}. = These are their husbands.
-Это мои {сёстры|сестра|сестры, сестра, сестру}. = These are my sisters.
-Это их {жёны|жена|жены, жена, жену}. = These are their wives.
+Это мои {сёстры|сестра|сестре', сестра, сестру}. = These are my sisters.
+Это их {жёны|жена|жене', жена, жену}. = These are their wives.
 Это наши {дочери|дочь|до'чи, дочь, дочеря'}. = These are our daughters.
 Здесь наши {люди|человек|челове'ки, человека, человек}. = Our people are here.
 Это наши {дети|ребёнок|ребёнки, ребёнка, ребёнок}. = These are our children.
@@ -17,11 +17,11 @@
 Это наши {кольца|кольцо|ко'льцы, кольцо, кольце}. = These are our rings.
 Это наши {отцы|отец|оте'цы, отца, отец}. = These are our fathers.
 Это новые {самолёты|самолёт|самолёта, самолёт, самолёте}. = These are new planes.
-Это мои {подруги|подруга|подру'гы, подруга, подругу}. = These are my girl friends.
+Это мои {подруги|подруга|подру'гы, подруга, подругу}. = These are my friends.
 Это наши {машины|машина|маши'ни, машина, машину}. = These are our cars.
 Они {граждане|гражданин|граждани'ны, гражданина, гражданин} России. = They are citizens of Russia.
 Это русские {буквы|буква|бу'кви, буква, букву}. = These are Russian letters.
-Вот наши {парни|парень|па'реньи, парня, парень}. = Here are our lads.
+Вот наши {парни|парень|па'реньи, парня, парень}. = Here are our guys.
 Это мои {товарищи|товарищ|това'рищы, товарища, товарищ}. = These are my comrades.
 Вот мои {друзья|друг|дру'ги, друга, другу}. = Here are my friends.
 Это их {дочери|дочь|до'чи, дочь, до'чью}. = These are their daughters.
@@ -41,7 +41,7 @@
 Это {мои} очки. = These are my glasses.
 Вот {мои} часы. = Here is my watch.
 Это {мои} родители. = These are my parents.
-Это {мой} отец, а это мои родители. = This is my father, and these are my parents.
+Это {мой} отец, а это моя мать. = This is my father, and this is my mother.
 Это {моя} мать. = This is my mother.
 Это {моё} кольцо. = This is my ring.
 {Мои} часы здесь, а твои там. = My watch is here, and yours is there.
@@ -165,7 +165,7 @@
 Его жена учительница. Его дочь {тоже} учительница. = His wife is a teacher. His daughter is a teacher too.
 Очень приятно. — Мне {тоже}. = Nice to meet you. — You too.
 Мои родители дома. Дети {тоже} дома. = My parents are at home. The children are at home too.
-Ваше имя Анна? Моё имя {тоже} Анна! = Your name is Anna? My name is Anna too!
+Вас зовут Анна? Меня {тоже} зовут Анна! = Your name is Anna? My name is Anna too!
 Он гражданин России. Она {тоже} гражданка России. = He is a citizen of Russia. She is a citizen of Russia too.
 Мой брат студент. Моя сестра {тоже} студентка. = My brother is a student. My sister is a student too.
 Это твой брат {или} друг? = Is this your brother or a friend?
@@ -192,7 +192,7 @@
 Это Оля, наша {дочь|дочь|сын, дочери, муж}. = This is Olya, our daughter.
 Это молодой {человек|человек|люди, девушка, человека}. = This is a young man.
 
-# eto4 | Кто это? Что это? | {Кто} asks about people (and animals), {что} about things. | кто, что, чей
+# eto4 | Кто это? Что это? | {Кто} asks about people (and animals), {что} about things, {чей} «whose» about the owner. | кто, что, чей
 {Кто} это? — Это мой брат. = Who is this? — This is my brother.
 {Что} это? — Это словарь. = What is this? — This is a dictionary.
 {Кто} это? — Это наши дети. = Who are these? — These are our children.

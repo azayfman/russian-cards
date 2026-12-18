@@ -6,14 +6,14 @@
 Мы с {сестрой|сестра} испекли пирог. = My sister and I baked a pie.
 Мы с {отцом|отец} пригласили соседей. = Father and I invited the neighbors.
 Мы с {тобой|ты} давно не виделись. = You and I haven't seen each other for a long time.
-Мы с {ним|он} вместе учились в школе. = He and I were at school together.
+Мы с {ним|он} вместе учились в школе. = He and I were in school together.
 Мы с {ней|она} встретились у входа в театр. = She and I met at the entrance to the theater.
 Мы с {вами|вы} уже знакомы? = Have you and I already met?
 Мы с {мужем|муж} приглашаем вас в гости. = My husband and I invite you to visit us.
 Мы с {бабушкой|бабушка} делали пирожки. = Grandmother and I were making pirozhki.
 Мы с {дочерью|дочь} купили торт и конфеты. = My daughter and I bought a cake and candy.
 Мы с {соседом|сосед} помогли гостям найти дорогу. = My neighbor and I helped the guests find the way.
-Мы с {ними|они} отмечали Новый год. = We saw in the New Year with them.
+Мы с {ними|они} отмечали Новый год. = We celebrated New Year's with them.
 Они с {женой|жена} пришли вовремя. = He and his wife came on time.
 Вы с {сестрой|сестра} очень похожи. = You and your sister are very much alike.
 Мы с {сыном|сын} повесили картину над диваном. = My son and I hung the picture above the sofa.
@@ -40,13 +40,13 @@
 Перед {праздником|праздник} мы убираем квартиру. = Before the holiday we clean the apartment.
 Ложка лежит рядом с {тарелкой|тарелка}. = The spoon is lying next to the plate.
 Под {мостом|мост|моста, мосту, мосте} плывёт лодка. = A boat is passing under the bridge.
-Перед {обедом|обед} надо мыть руки. = Before dinner you must wash your hands.
+Перед {обедом|обед} надо мыть руки. = Before lunch you must wash your hands.
 За {окном|окно} идёт снег. = It is snowing outside the window.
 Часы висят над {дверью|дверь}. = The clock hangs above the door.
 Аптека находится рядом с {магазином|магазин}. = The pharmacy is next to the store.
 Перед {школой|школа} растут деревья. = Trees grow in front of the school.
 Мяч лежит под {шкафом|шкаф}. = The ball is under the wardrobe.
-Мост висит над {рекой|река}. = The bridge hangs over the river.
+Над {рекой|река} висит туман. = Fog hangs over the river.
 За {лесом|лес} есть озеро. = Beyond the forest there is a lake.
 Он сидит между {отцом|отец} и матерью. = He is sitting between his father and mother.
 Перед {театром|театр} стоит памятник. = A monument stands in front of the theater.
@@ -96,7 +96,7 @@
 Дети уже сидят за {столом|стол}. = The children are already sitting at the table.
 Положи письмо под {книгу|книга}. = Put the letter under the book.
 Письмо лежит под {книгой|книга}. = The letter is under the book.
-Кошка убежала за {дверь|дверь}. = The cat ran off behind the door.
+Кошка убежала за {дверь|дверь}. = The cat ran out the door.
 Чемодан стоит за {дверью|дверь}. = The suitcase is standing behind the door.
 Мы поехали за {реку|река}, в соседнюю деревню. = We drove across the river to the next village.
 Наша дача находится за {рекой|река}. = Our dacha is across the river.
@@ -147,7 +147,7 @@
 Командир {вошёл|went in} в класс, и все встали. = The commander came into the classroom, and everyone stood up.
 Он {вышел|went out} из дома и закрыл дверь. = He went out of the house and closed the door.
 Врач уже {ушёл|left}: приходи'те завтра. = The doctor has already left: come tomorrow.
-Сын {пришёл|arrived} из школы и сел обедать. = My son came home from school and sat down to dinner.
+Сын {пришёл|arrived} из школы и сел обедать. = My son came home from school and sat down to lunch.
 Он {вошёл|went in} в комнату и включил свет. = He came into the room and turned on the light.
 Сосед {вышел|went out} из лифта на пятом этаже. = The neighbor got out of the elevator on the fifth floor.
 
@@ -182,7 +182,7 @@
 Ты {уйдёшь|уйти} рано? = Will you leave early?
 Она {уйдёт|уйти} с работы в пять. = She will leave work at five.
 Мы {уйдём|уйти}, когда закончится праздник. = We will leave when the party is over.
-Они {уйдут|уйти} после ужина. = They will leave after supper.
+Они {уйдут|уйти} после ужина. = They will leave after dinner.
 Я {войду|войти} первым. = I will go in first.
 Он {войдёт|войти} в комнату и удивится. = He will come into the room and be surprised.
 Я {выйду|выйти} из дома в восемь. = I will leave the house at eight.
@@ -201,7 +201,7 @@
 Мы {выходим|выходить} на следующей остановке. = We get off at the next stop.
 Я {вхожу|входить} в дом и снимаю обувь. = I come into the house and take off my shoes.
 
-# came.asp | Came once, or used to come | Perfective {прийти}, {уйти}, {войти}, {выйти} for one arrival or departure. Imperfective {приходить}, {уходить}, {входить}, {выходить} for a habit or a repeated action.
+# came.asp | Came once, or used to come | Perfective {прийти}, {уйти}, {войти}, {выйти} for one arrival or departure. Imperfective {приходить}, {уходить}, {входить}, {выходить} for a habit or a repeated action. Commands: imperfective to invite ({Приходите к нам!}, {Входите!}) and after {не} ({Не уходи!}); perfective for a one-off request ({Выйдите на минуту}).
 Он всегда {приходил|приходить / прийти} вовремя. = He always came on time.
 Вчера он {пришёл|приходить / прийти} очень поздно. = Yesterday he came very late.
 Каждый вечер она {уходила|уходить / уйти} гулять с собакой. = Every evening she went out to walk the dog.
@@ -209,13 +209,13 @@
 Гости обычно {приходили|приходить / прийти} к нам по субботам. = Guests usually came to us on Saturdays.
 В прошлую субботу гости {пришли|приходить / прийти} в шесть и ушли в десять. = Last Saturday the guests came at six and left at ten.
 Он {вошёл|входить / войти} в комнату и сел у окна. = He came into the room and sat down by the window.
-Когда учитель {входил|входить / войти} в класс, ученики всегда вставали. = Whenever the teacher came into the classroom, the pupils stood up.
+Когда учитель {входил|входить / войти} в класс, ученики всегда вставали. = Whenever the teacher came into the classroom, the students stood up.
 Она {вышла|выходить / выйти} из автобуса и пошла домой. = She got off the bus and walked home.
 Он редко {выходил|выходить / выйти} из дома зимой. = He seldom went out of the house in winter.
 Раньше отец {уходил|уходить / уйти} на работу в шесть утра. = Father used to leave for work at six in the morning.
 Мы {ушли|уходить / уйти}, потому что было уже поздно. = We left because it was already late.
 Ты {придёшь|приходить / прийти|приходил, придёте, пришла} завтра на праздник? = Will you come to the party tomorrow?
-Не {уходи|уходить / уйти}, посиди ещё немного. = Don't go, stay a little longer.
+Не {уходи|уходить / уйти|уйди', ухо'дишь, уйти'}, посиди ещё немного. = Don't go, stay a little longer.
 {Войдите|входить / войти|Войти, Войдёте, Вошли}, пожалуйста, и садитесь. = Come in, please, and sit down.
 Не {входите|входить / войти|входишь, войдите, входили}: там идёт экзамен. = Don't go in: an exam is in progress.
 {Приходите|приходить / прийти} к нам в гости в воскресенье! = Come and visit us on Sunday!
@@ -226,7 +226,7 @@
 # came.case | Войти в, выйти из, прийти к, уйти с | {Войти в} + accusative, {выйти из} + genitive, {прийти к} + dative (a person) or {в / на} + accusative (a place), {уйти из / с / от} + genitive.
 Она вошла в {комнату|комната}. = She came into the room.
 Он вышел из {дома|дом} рано утром. = He left the house early in the morning.
-Мы пришли к {бабушке|бабушка} на обед. = We came to Grandmother's for dinner.
+Мы пришли к {бабушке|бабушка} на обед. = We came to Grandmother's for lunch.
 Он ушёл с {работы|работа} в пять. = He left work at five.
 Гости вошли в {квартиру|квартира} и сняли пальто. = The guests came into the apartment and took off their coats.
 Курсанты вышли из {казармы|казарма}. = The cadets came out of the barracks.
@@ -253,13 +253,13 @@
 С Новым {годом|год}! = Happy New Year!
 Желаю вам {счастья|счастье}. = I wish you happiness.
 Желаем тебе {здоровья|здоровье}! = We wish you good health!
-Желаю вам {любви|любовь} и радости. = I wish you love and joy.
+Желаю вам {любви|любовь|любо'вь, любо'вью} и радости. = I wish you love and joy.
 Мы познакомились с {соседом|сосед} только вчера. = We got to know our neighbor only yesterday.
 Она встречается с {подругой|подруга} каждую субботу. = She meets her friend every Saturday.
 Я хочу познакомить тебя с {сестрой|сестра}. = I want to introduce you to my sister.
 Командир поздравил солдат с {победой|победа}. = The commander congratulated the soldiers on the victory.
-Поздравьте бабушку с {юбилеем|юбилей}. = Congratulate Grandmother on her anniversary.
-Желаю тебе {успеха|успех} на экзамене. = I wish you success in the exam.
+Поздравьте бабушку с {юбилеем|юбилей}. = Congratulate Grandmother on her milestone birthday.
+Желаю тебе {успеха|успех} на экзамене. = I wish you success on the exam.
 Мы встретились с {тренером|тренер} после игры. = We met with the coach after the game.
 Познакомьтесь с нашим новым {преподавателем|преподаватель}. = Meet our new teacher.
 Друзья поздравили его со {свадьбой|свадьба}. = His friends congratulated him on his wedding.
@@ -339,7 +339,7 @@
 Я {повторю|повторить} вопрос ещё раз. = I will repeat the question once more.
 Мы {повторяем|повторять} новые слова каждый вечер. = We review the new words every evening.
 
-# gosti | В гости, в гостях | Going to visit: {в гости} (к + dative). Being on a visit: {в гостях} (у + genitive). | в гости, в гостях, из гостей
+# gosti | В гости, в гостях | Going to visit: {в гости} (к + dative). Being on a visit: {в гостях} (у + genitive). Coming back: {из гостей}. | в гости, в гостях, из гостей
 Сегодня мы идём {в гости} к бабушке. = Today we are going to visit Grandmother.
 Вчера мы были {в гостях} у друга. = Yesterday we were visiting a friend.
 Приходите к нам {в гости}! = Come and visit us!
@@ -358,5 +358,5 @@
 В Китае едят {палочками|палочка|палочка, палочку, палочкой}. = In China people eat with chopsticks.
 Она накрыла стол белой {скатертью|скатерть}. = She covered the table with a white cloth.
 Он открыл бутылку {ножом|нож}. = He opened the bottle with a knife.
-Ребёнок ест кашу маленькой {ложкой|ложка}. = The child eats porridge with a small spoon.
+Ребёнок ест кашу маленькой {ложкой|ложка}. = The child eats hot cereal with a small spoon.
 Вытрите руки {салфеткой|салфетка}. = Wipe your hands with a napkin.

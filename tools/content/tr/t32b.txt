@@ -16,6 +16,7 @@ r: У Нины сестра [служит|] [в военно-воздушных 
 r: [Нинина сестра|Сестра у Нины] [служит|] [в военно-воздушных силах|в ВВС]
 E: Nina's sister serves in the Air Force.
 e: Nina's sister [serves|is serving|is] in the Air Force
+e: Nina's sister's [in|serving in] the Air Force
 D: 1
 W: 16
 
@@ -23,7 +24,7 @@ R: Вы служили в военно-морском флоте?
 r: [Вы служили|Ты служил|Ты служила] [в военно-морском флоте|в ВМФ|во флоте|на флоте]
 r: [Служили ли вы|Служил ли ты|Служила ли ты] [в военно-морском флоте|в ВМФ|во флоте|на флоте]
 E: Did you serve in the Navy?
-e: [Did you serve|Have you served|Were you] in the Navy
+e: [Did you serve|Have you served|Were you|Have you been] in the Navy
 D: 1
 W: 17
 
@@ -58,6 +59,7 @@ W: 18 20
 R: У России и США очень мощные вооружённые силы.
 r: У [России и [у|] [США|Америки]|[США|Америки] и [у|] России] [есть|] очень [мощные|сильные] вооружённые силы
 r: Вооружённые силы [России и [США|Америки]|[США|Америки] и России] очень [мощные|сильные]
+r: [Россия и [США|Америка]|[США|Америка] и Россия] имеют очень [мощные|сильные] вооружённые силы
 E: Russia and the U.S. have very powerful armed forces.
 e: [Russia and [the U.S.|the US|the USA|the United States|America]|[The U.S.|The US|The USA|The United States|America] and Russia] have very [powerful|strong|mighty] armed forces
 e: The armed forces of [Russia and [the U.S.|the US|the USA|the United States|America]|[the U.S.|the US|the USA|the United States|America] and Russia] are very [powerful|strong|mighty]
@@ -87,6 +89,9 @@ r: [На складе нет медикаментов|На складе меди
 E: There are no medical supplies at the depot.
 e: {[in|at] the [depot|warehouse|storehouse] ; there are [no|not any] medical supplies}
 e: The [depot|warehouse|storehouse] [has no|does not have any|does not have] medical supplies
+e: {[in|at] the [depot|warehouse|storehouse] ; there is [no|not any] medicine}
+e: {[in|at] the [depot|warehouse|storehouse] ; there are [no|not any] medicines}
+e: The [depot|warehouse|storehouse] [has no|does not have any] [medicine|medicines]
 D: 1
 W: 72 33
 
@@ -101,8 +106,8 @@ R: Кто водил вас по складу?
 r: Кто [водил вас|вас водил|водил тебя|тебя водил] по складу
 r: Кто {[показывал|показал] ; [вам|тебе]} склад
 E: Who showed you around the depot?
-e: Who [showed|took|walked|led] you around the [depot|warehouse|storehouse]
-e: Who gave you a tour of the [depot|warehouse|storehouse]
+e: Who [showed|took|walked|led|guided] you around the [depot|warehouse|storehouse]
+e: Who [gave you a tour|took you on a tour] of the [depot|warehouse|storehouse]
 e: Who showed you the [depot|warehouse|storehouse]
 D: 1
 W: 14 72
@@ -135,7 +140,8 @@ R: Всю ночь мы носили снаряды со склада к ору�
 r: {всю ночь ; мы носили снаряды [со склада|от склада] к орудиям}
 r: Мы всю ночь носили снаряды [со склада|от склада] к орудиям
 E: All night we carried shells from the depot to the guns.
-e: {[all night|all night long|the whole night] ; we [carried|were carrying|hauled|were hauling] [the|] [shells|projectiles|rounds] from the [depot|warehouse|storehouse] to the guns}
+e: {[all night|all night long|the whole night|the entire night] ; we [carried|were carrying|hauled|were hauling] [the|] [shells|projectiles|rounds] from the [depot|warehouse|storehouse] to the guns}
+e: We spent [all night|the whole night|the entire night] [carrying|hauling] [the|] [shells|projectiles|rounds] from the [depot|warehouse|storehouse] to the guns
 D: 3
 W: 39 73 72
 
@@ -210,6 +216,7 @@ r: Наш разведчик знает где [находится|] [склад
 r: Наш разведчик знает где у [противника|врага] склад
 E: Our scout knows where the enemy's depot is.
 e: Our [scout|recon scout|reconnaissance scout|intelligence officer|intel officer] knows where the [enemy's|enemy|adversary's|opponent's] [depot|warehouse|storehouse|supply depot] is [located|]
+e: Our [scout|recon scout|reconnaissance scout|intelligence officer|intel officer] knows the location of the [enemy's|enemy|adversary's|opponent's] [depot|warehouse|storehouse|supply depot]
 D: 3
 W: 64 72 61
 
@@ -256,7 +263,7 @@ W: 73 53 72 12
 R: Пуля попала в стену прямо над моей головой.
 r: Пуля попала в стену прямо над [моей|] головой
 E: The bullet hit the wall right above my head.
-e: [The|A] bullet [hit|struck] the wall [right|just|directly|] [above|over] my head
+e: [The|A] bullet [hit|struck] the wall [right|just|directly] [above|over] my head
 D: 2
 W: 62 53
 
@@ -274,8 +281,8 @@ R: Враг совсем близко!
 r: [Враг|Противник] [совсем|очень] близко
 r: [Враг|Противник] совсем рядом
 E: The enemy is very close!
-e: The [enemy|foe|adversary] is [very|really] [close|near]
-e: The [enemy's|foe's|adversary's] [very|really] [close|near]
+e: The [enemy|foe|adversary] is [very|really|quite] [close|near]
+e: The [enemy's|foe's|adversary's] [very|really|quite] [close|near]
 D: 1
 W: 22
 
@@ -291,7 +298,7 @@ W: 5 4
 R: Отступление было очень тяжёлым.
 r: Отступление было очень [тяжёлым|тяжёлое|трудным|трудное]
 E: The retreat was very hard.
-e: The retreat was very [hard|difficult|tough|rough]
+e: The retreat was [very|really] [hard|difficult|tough|rough]
 D: 1
 W: 45
 
@@ -299,6 +306,7 @@ R: Мой прадедушка воевал против Германии.
 r: [Мой|] [прадедушка|прадед] воевал [против Германии|с Германией]
 E: My great-grandfather fought against Germany.
 e: My [great-grandfather|great-grandpa] [fought|fought against|waged war against|was at war with|went to war against] Germany
+e: My [great-grandfather|great-grandpa] fought in the war against Germany
 D: 1
 W: 15
 
@@ -324,15 +332,15 @@ R: Рота весь день вела бой в деревне.
 r: {весь день ; рота вела [бой|бои] в деревне}
 r: Рота весь день вела [бой|бои] в деревне
 E: The company was fighting in the village all day.
-e: {[all day|all day long|the whole day|the entire day] ; [the|a] company [was fighting|fought|was in combat|was engaged in combat|was waging a battle|waged a battle|was conducting a battle|conducted a battle] in the village}
+e: {[all day|all day long|the whole day|the entire day] ; [the|a] company [was fighting|fought|was fighting a battle|fought a battle|was in combat|was engaged in combat|was waging a battle|waged a battle|was conducting a battle|conducted a battle] in the village}
 e: [The|A] company [was fighting|fought] [all day|all day long|the whole day|the entire day] in the village
 D: 2
 W: 9 4
 
 R: Три дня полк был в окружении, но не сдался.
-r: {[три|3] дня ; полк был [в окружении|окружён]} но [он|] не сдался
-r: Полк [три|3] дня был [в окружении|окружён] но [он|] не сдался
-r: Полк был [три|3] дня [в окружении|окружён] но [он|] не сдался
+r: {[три|3] дня ; полк был [в окружении|окружён]} но [он|] не [сдался|сдавался]
+r: Полк [три|3] дня был [в окружении|окружён] но [он|] не [сдался|сдавался]
+r: Полк был [три|3] дня [в окружении|окружён] но [он|] не [сдался|сдавался]
 E: For three days the regiment was encircled, but it did not surrender.
 e: {for three days ; the regiment was [encircled|surrounded|in encirclement]} but [it|] [did not surrender|did not give up|never surrendered|never gave up]
 D: 2
@@ -374,6 +382,7 @@ W: 77 65
 R: Как ваш брат попал в плен?
 r: Как [ваш|твой] брат попал в плен
 r: Как попал в плен [ваш|твой] брат
+r: Как [вашего|твоего] брата взяли в плен
 E: How did your brother get captured?
 e: How [did your brother get captured|was your brother captured|was your brother taken prisoner|did your brother get taken prisoner|did your brother become a prisoner|did your brother become a prisoner of war|did your brother become a POW|did your brother end up a prisoner|did your brother end up as a prisoner|did your brother end up in captivity|did your brother fall prisoner|did your brother fall into captivity|did your brother wind up a prisoner|did your brother end up being captured]
 D: 1
@@ -382,7 +391,7 @@ W: 54 48
 R: Сколько людей погибло на этой войне?
 r: Сколько [людей|человек] [погибло|умерло] [на этой войне|в этой войне]
 E: How many people died in this war?
-e: How many people [died|were killed|perished|have died|have been killed|lost their lives|fell] in [this|that] war
+e: How many people [died|were killed|perished|have died|have been killed|lost their lives|fell] [in|during] [this|that] war
 D: 2
 W: 51
 
@@ -399,6 +408,8 @@ r: Почему у нашей роты такие [большие|тяжёлые
 E: Why is our company suffering such heavy losses?
 e: Why is our company [suffering|taking|sustaining|having|incurring] such [heavy|big|great|large|serious] losses
 e: Why does our company [suffer|take|sustain|have|incur] such [heavy|big|great|large|serious] losses
+e: Why is our company [suffering|taking|sustaining|having|incurring] such [heavy|great|large|serious] casualties
+e: Why does our company [suffer|take|sustain|have|incur] such [heavy|great|large|serious] casualties
 D: 2
 W: 57 56
 
@@ -406,7 +417,8 @@ R: Каждый день мы теряем живую силу и технику
 r: {каждый день ; мы теряем [живую силу и технику|технику и живую силу|людей и технику|технику и людей]}
 r: Мы каждый день теряем [живую силу и технику|технику и живую силу|людей и технику|технику и людей]
 E: Every day we are losing personnel and equipment.
-e: {every day ; we [are losing|lose] [personnel and equipment|manpower and equipment|men and equipment|troops and equipment|equipment and personnel|equipment and manpower|equipment and men]}
+e: {[every day|each day] ; we [are losing|lose] [personnel|manpower|men|troops|people] and [equipment|machinery]}
+e: {[every day|each day] ; we [are losing|lose] [equipment|machinery] and [personnel|manpower|men|troops|people]}
 D: 2
 W: 74 25 75
 
@@ -414,7 +426,7 @@ R: Вчера разведчики взяли в плен лётчика.
 r: {вчера ; разведчики взяли [в плен лётчика|лётчика в плен|в плен пилота|пилота в плен]}
 r: Разведчики вчера взяли [в плен лётчика|лётчика в плен|в плен пилота|пилота в плен]
 E: Yesterday the scouts captured a pilot.
-e: {yesterday ; [the|] [scouts|recon scouts|reconnaissance scouts] [captured a pilot|took a pilot prisoner|took a pilot captive]}
+e: {yesterday ; [the|] [scouts|recon scouts|reconnaissance scouts] [captured [a|the] pilot|took [a|the] pilot prisoner|took [a|the] pilot captive]}
 D: 2
 W: 49 64
 
@@ -431,7 +443,7 @@ W: 65 7 76
 R: Солдаты противника бросили оружие и сдались в плен.
 r: [Солдаты противника|Солдаты врага|Вражеские солдаты] бросили [своё|] оружие и сдались [в плен|]
 E: The enemy soldiers threw down their weapons and surrendered.
-e: [The enemy|Enemy|The enemy's|The adversary's] soldiers [threw down|dropped|laid down|put down|threw away] their [weapons|arms|guns] and [surrendered|gave themselves up]
+e: [The enemy|Enemy|The enemy's|The adversary's] soldiers [threw down|dropped|laid down|put down|threw away] their [weapons|arms|guns] and [surrendered|gave themselves up|gave up]
 D: 2
 W: 61 70 69
 
@@ -453,16 +465,16 @@ D: 1
 W: 55
 
 R: Моя цель — стать офицером военно-морского флота.
-r: Моя цель стать [офицером военно-морского флота|офицером ВМФ|офицером флота|морским офицером]
+r: Моя цель [это|] стать [офицером военно-морского флота|офицером ВМФ|офицером флота|морским офицером]
 E: My goal is to become a Navy officer.
-e: My [goal|aim|objective] is to become [a Navy officer|an officer in the Navy|a naval officer]
+e: My [goal|aim|objective] is to [become|be] [a Navy officer|an officer in the Navy|a naval officer]
 D: 2
 W: 79 17
 
 R: Можно занять у тебя пятьсот рублей до пятницы?
 r: Можно [занять у тебя|у тебя занять|занять у вас|у вас занять] [пятьсот|500] рублей до пятницы
 r: Можно я займу у [тебя|вас] [пятьсот|500] рублей до пятницы
-r: [Можно мне|Могу я] [занять у тебя|у тебя занять|занять у вас|у вас занять] [пятьсот|500] рублей до пятницы
+r: [Можно мне|Могу я|Могу ли я] [занять у тебя|у тебя занять|занять у вас|у вас занять] [пятьсот|500] рублей до пятницы
 E: Can I borrow five hundred rubles from you until Friday?
 e: [Can|Could|May] I borrow five hundred [rubles|roubles] [from you|] [until|till] Friday
 e: [Can|Could|Will|Would] you lend me five hundred [rubles|roubles] [until|till] Friday
@@ -475,6 +487,7 @@ r: У солдат после боя совсем не [было|осталос�
 E: After the battle the soldiers had no strength left at all.
 e: {after the [battle|fight|fighting] ; the soldiers had no [strength|energy] [left|] at all}
 e: {after the [battle|fight|fighting] ; the soldiers did not have any [strength|energy] [left|] at all}
+e: {after the [battle|fight|fighting] ; the soldiers had absolutely no [strength|energy] [left|]}
 e: {after the [battle|fight|fighting] ; the soldiers were [completely|totally|utterly] exhausted}
 D: 2
 W: 4 71

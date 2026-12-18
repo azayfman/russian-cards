@@ -89,22 +89,24 @@ for (const [dir, picked, per] of [['ru', [L1], 10], ['en', [L1], 40], ['mix', [L
 // a round: a miss comes back at the end of the round and the next day; "I was right" is remembered
 tr.trReset(); Object.assign(S, { trScope: 'pick', trL: [L1], trSec: [], trD: [1, 2, 3], trN: 5, trDir: 'ru', typo: 'en' });
 await T.start({}); let s = T.state();
+const cont = () => { const c = T.state() && T.state().cur; if (c) c.t1 = 0; tr.TR_ACT.trCont(); };      // Continue, tapped a moment after the answer was marked
 ok(s && s.q.length === 5 && s.total === 5 && tr.trBusy(), 'a round of five starts');
 { const x = s.cur.x, key = x.n + x.dir + ':' + x.id, wrong = 'surely nobody would write this';
   ok(x.dir === 'r' && x.it && T.sideOf(x).lang === 'en', 'Russian is shown and English is typed');
   ok(T.judge(x, x.it[3]).ok && !T.judge(x, wrong).ok, 'the model answer is right and nonsense is not');
   T.mark(wrong, false); ok(s.cur.done && !s.cur.ok && s.wrong === 1, 'a wrong answer is marked wrong');
   eq(T.store().due[key], [T.dn() + 1, 0], 'a missed sentence is due the next day');
-  tr.TR_ACT.trCont(); ok(s.q.length === 6 && s.q[5].again && s.q[5].id === x.id && s.cleared === 0, 'and it comes back at the end of the round');
+  tr.TR_ACT.trCont(); ok(s.pos === 0 && s.cur.x === x && s.go, 'Continue right after Check (the second tap of a double tap) leaves the answer on screen');
+  cont(); ok(s.q.length === 6 && s.q[5].again && s.q[5].id === x.id && s.cleared === 0, 'and it comes back at the end of the round');
   const y = s.cur.x, ky = y.n + y.dir + ':' + y.id; T.mark('Surely nobody would write THIS!', false); ok(!s.cur.ok, 'the same nonsense is wrong for the next sentence too');
   T.override(); ok(s.cur.ok && s.right === 1 && s.wrong === 1 && !T.store().due[ky] && !s.missed.has(ky), '"I was right" counts the answer as correct and clears the miss');
   eq(T.store().ok.map(r => r.slice(0, 4)), [[y.n, 'r', y.id, 'Surely nobody would write THIS!']], 'the answer is kept');
-  tr.TR_ACT.trCont(); ok(s.q.length === 6 && s.cleared === 1, 'and the sentence does not come back');
+  cont(); ok(s.q.length === 6 && s.cleared === 1, 'and the sentence does not come back');
   ok(T.judge(y, wrong).ok && T.judge(y, wrong).mine && T.judge(y, 'surely, nobody would write this.').ok, 'a remembered answer is accepted afterwards, whatever its capitals and punctuation');
   ok(!T.judge(x, wrong).ok && !T.judge(Object.assign({}, y, { dir: 'e', cp: null }), wrong).ok, 'but only for that sentence and that direction');
   const saved = tr.trExport(); tr.trReset(); ok(!T.judge(y, wrong).ok, 'a reset forgets it'); tr.trImport(saved, true); ok(T.judge(y, wrong).ok, 'and a backup brings it back');
   tr.trImport(saved, false); eq(T.store().ok.length, 1, 'merging the same backup twice keeps one copy');
-  while (s.pos < s.q.length && !s.fin) { const c = s.cur.x; T.mark(c.dir === 'r' ? c.it[3] : plain(c.it[2]), false); ok(s.cur.ok, 'the model answer is accepted in a round'); tr.TR_ACT.trCont(); }
+  while (s.pos < s.q.length && !s.fin) { const c = s.cur.x; T.mark(c.dir === 'r' ? c.it[3] : plain(c.it[2]), false); ok(s.cur.ok, 'the model answer is accepted in a round'); cont(); }
   ok(s.fin && s.cleared === 5 && s.missed.size === 1, 'the round ends with one sentence to go over');
   eq(T.store().due[key], [T.dn() + 1, 0], 'right on the second try the same day still leaves it due tomorrow');
   tr.TR_ACT.trQuit(); ok(!T.state() && !tr.trBusy(), 'the round closes');
@@ -113,7 +115,7 @@ ok(s && s.q.length === 5 && s.total === 5 && tr.trBusy(), 'a round of five start
   T.schedRight(key); eq(due[key], [T.dn() + 3, 1], 'right on its day: back in three days'); T.schedRight(key); eq(due[key], [T.dn() + 3, 1], 'right before its day changes nothing');
   due[key] = [T.dn() - 2, 1]; T.schedRight(key); eq(due[key], [T.dn() + 7, 2], 'then in seven'); due[key] = [T.dn(), 2]; T.schedRight(key); ok(!due[key], 'then it is learned');
   due[key] = [T.dn(), 0]; const back = T.plan({ due: true }); ok(back.length === 1 && back[0].id === x.id && back[0].due, 'a round of due sentences holds it');
-  await T.start({ due: true }); s = T.state(); ok(s && s.q.length === 1 && s.q[0].id === x.id, 'and can be started'); T.mark(x.it[3], false); eq(T.store().due[key], [T.dn() + 3, 1], 'answered right there, it moves on'); tr.TR_ACT.trCont(); tr.TR_ACT.trQuit();
+  await T.start({ due: true }); s = T.state(); ok(s && s.q.length === 1 && s.q[0].id === x.id, 'and can be started'); T.mark(x.it[3], false); eq(T.store().due[key], [T.dn() + 3, 1], 'answered right there, it moves on'); cont(); tr.TR_ACT.trQuit();
 }
 // English → Russian, with a slip of a letter forgiven only where the setting says so
 { tr.trReset(); S.trDir = 'en'; await T.start({}); s = T.state(); const x = s.cur.x, ru = plain(x.it[2]);
@@ -153,6 +155,54 @@ ok(withW > 0, 'some sentences name their lesson words');
     for (const a of [w, slip, [...w, 'extra'], [...slip, 'and', 'more', 'and', 'more'], [...w, ...w.slice(0, 2)]]) { const s = a.join(' '); tried++; if (T.judge(x, s).ok === check(T.sideOf(x), s, { typo: true }).ok) same++; else ok(false, `judge and the matcher disagree on «${s}»`); }
   }
   ok(same === tried && tried > 50, `judge agrees with the matcher on ${same} of ${tried} answers`); S.typo = 'en'; }
+
+// damaged content does not stop the mode: a junk index is read as no sentences, a bad pattern is left out, a missing file leaves its sentences out
+{ for (const junk of [null, 7, 'x', [], { lessons: 3 }, { lessons: { 21: { secs: 'x' }, abc: {}, 22: { secs: [[1, 2], ['k', 'T', '', 1, [1, 0, 0], ['ab', 'cdef', 7]]] } } }]) eq(T.saneIndex(junk).total, 0, 'a damaged index is read as no sentences: ' + JSON.stringify(junk));
+  const part = T.saneIndex({ lessons: { 21: { secs: [['k', 'T', 'd', 2, [1, 1, 0], ['abcd', 'efgh', '']], ['bad']] }, 22: null } }); ok(part.ok && part.total === 2 && part.lessons[21].secs.length === 1, 'the sound part of a damaged index is kept');
+  const x = { n: 21, id: 'abcd', dir: 'r', it: ['abcd', 0, 'Я дома.', 'I am at home.', ['[broken'], ["[I am|I'm] (at) home", '(unclosed', 7], 1, '', []], cp: null };
+  ok(T.judge(x, 'I am home').ok && T.judge(x, "I'm at home").ok && !T.judge(x, 'unclosed').ok, 'a pattern that does not compile is left out, the others still count');
+  ok(T.judge({ ...x, dir: 'e', cp: null }, 'я дома').ok, 'and the sentence itself always counts');
+  eq((await T.resolve([{ n: L1, id: 'zz~z', dir: 'r' }, { n: 999, id: 'abcd', dir: 'e' }])).length, 0, 'sentences missing from the files are left out of a round'); }
+
+// "I was right" takes its button away, so one answer cannot be counted twice
+{ tr.trReset(); Object.assign(S, { trScope: 'pick', trL: [L1], trSec: [], trD: [1, 2, 3], trN: 5, trDir: 'ru' }); await T.start({}); const s2 = T.state(), foot = nodes.get('#trfoot'), was = foot.querySelector; let gone = 0;
+  foot.querySelector = sel => sel === '[data-act=trOver]' ? { remove() { gone++; } } : null;
+  T.mark('surely nobody would write this', false); T.override(); foot.querySelector = was; ok(gone === 1 && s2.cur.ok && s2.right === 1, '"I was right" removes its button');
+  tr.TR_ACT.trQuit(); tr.TR_ACT.trQuit(); ok(!T.state(), 'the round closes'); }
+
+// once a range is used up, a sentence missed today waits for its day: the rounds of the second lap are not all the same misses
+{ tr.trReset(); Object.assign(S, { trScope: 'pick', trL: [L1], trSec: [], trD: [1, 2, 3], trN: 10, trDir: 'ru' }); T.fixSet();
+  const pool = T.pool(); for (const x of pool) T.markSeen(L1 + 'r', x.id); for (const x of pool.slice(0, 10)) T.store().due[L1 + 'r:' + x.id] = [T.dn() + 1, 0];
+  const met = new Set(); for (let r = 0; r < 3; r++) for (const x of T.plan({})) { met.add(x.id); T.markSeen(x.n + x.dir, x.id); }
+  ok(met.size >= Math.min(pool.length, 30) - 5, `three rounds of a second lap hold ${met.size} different sentences of ${pool.length}`);
+  T.store().due[L1 + 'r:' + pool[0].id] = [T.dn(), 0]; ok(T.plan({}).some(x => x.id === pool[0].id), 'one whose day has come is in the next round'); tr.trReset(); }
+
+// lessons picked by hand keep the due sentences of other lessons out of an ordinary round
+{ tr.trReset(); const other = lessons.map(Number).find(n => n !== L1), id2 = FILES[other].items[0][0], cur = S.cur; T.store().due[other + 'r:' + id2] = [T.dn(), 0];
+  Object.assign(S, { trScope: 'pick', trL: [L1], trSec: [], trD: [1, 2, 3], trDir: 'ru', trN: 10 }); T.fixSet(); ok(!T.plan({}).some(x => x.n === other), 'a picked lesson keeps the due sentences of other lessons out');
+  ok(T.plan({ due: true }).some(x => x.n === other && x.id === id2), 'a round of due sentences still holds them');
+  Object.assign(S, { trScope: 'cur', cur: L1 }); T.fixSet(); ok(T.plan({}).some(x => x.n === other && x.id === id2), 'following the course, they come back in an ordinary round'); S.cur = cur; tr.trReset(); }
+
+// a quick double tap on Reset is one tap
+{ tr.trReset(); T.markSeen(L1 + 'r', FILES[L1].items[0][0]); const small = { textContent: 'old' }, el = { dataset: {}, querySelector: () => small };
+  tr.TR_ACT.trWipe(el); tr.TR_ACT.trWipe(el); ok(Object.keys(T.store().seen).length === 1, 'a quick double tap on Reset does not erase the progress');
+  el.dataset.armed = Date.now() - 1000; try { tr.TR_ACT.trWipe(el); } catch (e) { } ok(!Object.keys(T.store().seen).length, 'a second tap a moment later does'); }
+
+// an unchanged store is not written: an idle second tab, or a store this version cannot read, is not overwritten
+{ tr.trReset(); localStorage.setItem('rc3t', 'written by another tab'); T.flush(true); eq(localStorage.getItem('rc3t'), 'written by another tab', 'an unchanged store is not written when the page is hidden');
+  const id = FILES[L1].items[0][0]; T.markSeen(L1 + 'r', id); T.flush(true); eq((JSON.parse(localStorage.getItem('rc3t')).seen || {})[L1 + 'r'], id, 'a changed one is'); tr.trReset();
+  localStorage.setItem('rc3t', JSON.stringify({ v: 2, from: 'a newer version' })); const t2 = (await import('../../js/translate.js?newer')).trTest; eq(t2.store().seen, {}, 'a newer store is read as no progress');
+  t2.flush(true); eq(JSON.parse(localStorage.getItem('rc3t')).v, 2, 'and is left as it is'); localStorage.removeItem('rc3t'); }
+
+// a second copy in IndexedDB brings the progress back when localStorage alone was cleared
+{ const kv = new Map(), req = v => { const q = {}; setTimeout(() => { q.result = v; q.onsuccess && q.onsuccess(); }); return q; }, os = { get: k => req(kv.get(k)), put(v, k) { kv.set(k, v); return req(k); }, delete(k) { kv.delete(k); return req(); }, getAllKeys: () => req([...kv.keys()]) };
+  const txn = () => { const t = { objectStore: () => os }; setTimeout(() => t.oncomplete && t.oncomplete(), 1); return t; };
+  globalThis.indexedDB = { open() { const r = { result: { createObjectStore() { }, transaction: txn } }; setTimeout(() => { r.onupgradeneeded && r.onupgradeneeded(); r.onsuccess && r.onsuccess(); }); return r; } };
+  const tick = () => new Promise(r => setTimeout(r, 60)), id = FILES[L1].items[1][0];
+  tr.trReset(); T.markSeen(L1 + 'e', id); T.flush(true); await tick(); eq(kv.get('tr'), localStorage.getItem('rc3t'), 'the progress is copied to IndexedDB when the page is left');
+  localStorage.removeItem('rc3t'); const t3 = (await import('../../js/translate.js?cleared')).trTest; await tick(); await tick();
+  eq(t3.store().seen[L1 + 'e'], id, 'and comes back from there when localStorage was cleared'); ok(localStorage.getItem('rc3t') === kv.get('tr'), 'and is written back to localStorage');
+  globalThis.indexedDB = undefined; }
 
 console.log(fails ? `${fails} of ${n} checks failed` : `all ${n} checks passed: ${total} sentences in ${lessons.length} lessons, ${patterns} patterns`);
 process.exit(fails ? 1 : 0);

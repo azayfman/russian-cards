@@ -9,7 +9,7 @@
 = The first session is free. After that one club costs 1,500 rubles a month, and two clubs 2,500. You can sign up in room 5 from 10:00 to 18:00, except on Sunday. You need to bring a photograph of the child with you.
 * кружок — club, hobby group; рисование — drawing; шахматы — chess; занятие — session; записаться — to sign up; кабинет — room, office; танец — dance
 ? [detail] Which club meets only once a week, and when?
-+ Chess, on Saturdays at 11:00. // «Шахматы — только по субботам».
++ Chess, Saturdays at 11:00. // «Шахматы — только по субботам».
 ~ Chess. // True, but the day and the hour are given.
 - Dancing, on Fridays at half past five. // Dancing meets on Wednesdays as well.
 x Drawing. // Drawing meets on Tuesdays and Thursdays.
@@ -21,28 +21,28 @@ x Drawing. // Drawing meets on Tuesdays and Thursdays.
 x 1,500 rubles. // That is the price of one club.
 ^ а два кружка — 2500
 ? [detail] What does a parent need to do to sign a child up?
-+ Come to room 5 on any day but Sunday, with a photograph of the child. // The room, the days and the photograph are all named.
++ Come to room 5, not on Sunday, with a photo. // The room, the days and the photograph are all named.
 ~ Come to the House of Culture during the day. // True, but the notice is more exact.
-- Pay 1,500 rubles in room 5 before the first session, and bring a photograph. // The first session is free.
+- Pay 1,500 rubles first, in room 5. // The first session is free.
 x Come to room 5 on Sunday. // Sunday is the one day excluded.
 ^ Записаться можно в кабинете № 5 с 10:00 до 18:00, кроме воскресенья | С собой нужно взять фотографию ребёнка
 
 @ Записка на холодильнике | записка | A note on the fridge
 Серёжа! Я уехала к маме до воскресенья. Суп в синей кастрюле, его хватит на два дня. Котлеты в морозилке — их надо жарить, а не греть.
 Кота корми утром и вечером, но не давай ему молока: ветеринар запретил. Цветы на балконе поливай через день, а кактус не трогай вообще.
-В субботу в десять привезут новый диван. Старый обещал забрать сосед, позвони ему в пятницу. Целую, Таня
+В субботу в десять привезут новый диван. Старый обещал забрать сосед, позвони ему в пятницу. Целу'ю, Таня
 = Seryozha! I have gone to Mom's until Sunday. The soup is in the blue saucepan; there is enough for two days. The cutlets are in the freezer: they have to be fried, not just warmed up.
 = Feed the cat in the morning and in the evening, but do not give him milk: the vet has forbidden it. Water the flowers on the balcony every other day, and do not touch the cactus at all.
 = On Saturday at ten the new sofa will be delivered. Our neighbor has promised to take the old one; call him on Friday. Love, Tanya
-* кастрюля — saucepan; хватить — to be enough; морозилка — freezer; жарить — to fry; греть — to warm up; ветеринар — vet; запретить — to forbid; поливать — to water; через день — every other day; кактус — cactus; трогать — to touch; диван — sofa; забрать — to take away; котлета — cutlet, meat patty
+* кастрюля — saucepan; хватить — to be enough; морозилка — freezer; жарить — to fry; греть — to warm up; ветеринар — vet; запретить — to forbid; поливать — to water; через день — every other day; кактус — cactus; трогать — to touch; диван — sofa; забрать — to take away; котлета — cutlet, meat patty; целовать — to kiss (Целую — love, at the end of a note); синий — blue; его — it; их — them
 ? [detail] How should Seryozha look after the plants?
-+ Water the balcony flowers every other day and leave the cactus alone. // «Поливай через день, а кактус не трогай вообще».
++ Water the balcony flowers every other day; leave the cactus. // «Поливай через день, а кактус не трогай вообще».
 ~ Water the flowers on the balcony. // True, but how often, and the exception, are stated.
-- Water the flowers on the balcony and the cactus every other day until Sunday. // «Через день» is right for the flowers, but the cactus is not to be touched.
+- Water the flowers and the cactus every other day. // «Через день» is right for the flowers, but the cactus is not to be touched.
 x Water nothing until Tanya is back. // The balcony flowers are to be watered every other day.
 ^ Цветы на балконе поливай через день, а кактус не трогай вообще
 ? [cause] Why must the cat not have milk?
-+ The vet has forbidden it. // «Ветеринар запретил».
++ The vet said no. // «Ветеринар запретил».
 ~ It has been forbidden. // True, but the note says who forbade it.
 - There is no milk left in the house. // Nothing is said about there being none.
 x The cat is fed only in the evening. // He is to be fed morning and evening.
@@ -54,18 +54,24 @@ x The cat is fed only in the evening. // He is to be fed morning and evening.
 x Go to Tanya's mother's. // Tanya is the one who has gone; he stays at home.
 ^ Старый обещал забрать сосед, позвони ему в пятницу
 ? [detail] What is to be done with the cutlets?
-+ They must be fried, because they are not cooked yet. // «Их надо жарить, а не греть».
-~ They must be cooked. // True, but the note says how.
++ They must be fried, not just warmed. // «Их надо жарить, а не греть»: they are raw.
+~ They are in the freezer and must be cooked. // True, but the note says how: fried.
 - They must be fried, and there are enough for two days. // Two days is how long the soup will last.
 x They only need warming up. // «Жарить, а не греть».
 ^ Котлеты в морозилке — их надо жарить, а не греть
+? [vocab] What does «Целую» before her name mean?
++ Love (a warm way to sign off). // From целовать, «I kiss»: the usual close of a note to family.
+~ Goodbye. // True in a way, but «целую» is warmer: love.
+- The whole of it. // That would be a form of целый; here it is the verb целовать.
+x I'm sorry. // Nothing in the note is an apology.
+^ Целую, Таня
 
 @ Продаю велосипед | объявление | Bicycle for sale
 Продаю детский велосипед для ребёнка 5–7 лет. Цвет красный. Купили в прошлом году, ребёнок катался одно лето и вырос. Состояние отличное, только на раме есть небольшая царапина.
 Цена 6000 рублей, новый в магазине стоит 11 000. Шлем отдам бесплатно. Посмотреть можно в любой день после семи вечера по адресу: улица Мира, дом 3. Звоните, а не пишите — сообщения читаю редко. Олег
-= I am selling a child's bicycle for a child of 5 to 7. The color is red. We bought it last year; the child rode it for one summer and outgrew it. The condition is excellent, only there is a small scratch on the frame.
-= The price is 6,000 rubles; a new one costs 11,000 in the shop. I will give the helmet away free. You can view it on any day after seven in the evening at this address: 3 Mira Street. Call, do not write: I seldom read messages. Oleg
-* кататься — to ride; вырасти — to grow up (here: to outgrow it); состояние — condition; рама — frame; царапина — scratch; шлем — helmet; велосипед — bicycle
+= I am selling a child's bicycle for a child of 5 to 7. The color is red. We bought it last year; the child rode it for one summer and outgrew it. The condition is excellent, except for a small scratch on the frame.
+= The price is 6,000 rubles; a new one costs 11,000 in the store. I will give the helmet away free. You can see it any day after seven in the evening at this address: 3 Mira Street. Call, do not write: I seldom read messages. Oleg
+* кататься — to ride; вырасти — to grow up (here: to outgrow it); состояние — condition; рама — frame; царапина — scratch; шлем — helmet; велосипед — bicycle; стоить — to cost; магазин — store
 ? [cause] Why is the bicycle being sold?
 + The child has outgrown it after one summer. // «Катался одно лето и вырос».
 ~ The family no longer needs it. // True, but the ad says why.
@@ -74,15 +80,15 @@ x The child never rode it. // The child rode it for a whole summer.
 ^ ребёнок катался одно лето и вырос
 ? [detail] What does a buyer get for 6,000 rubles?
 + The bicycle and, free, a helmet. // «Шлем отдам бесплатно».
-~ A nearly new bicycle. // True, but something comes with it.
-- A new bicycle of the same kind from the shop. // A new one costs 11,000 in the shop.
+~ A bicycle the child rode for one summer. // True, but something comes with it.
+- A new bicycle of the same kind from the store. // A new one costs 11,000 in the store.
 x A helmet only. // The helmet is the free extra.
 ^ Шлем отдам бесплатно | Цена 6000 рублей
 ? [detail] How should a buyer get in touch with Oleg?
-+ By calling him, because he seldom reads messages. // «Звоните, а не пишите».
++ By phone: he seldom reads messages. // «Звоните, а не пишите».
 ~ Not by message. // True, but he says what to do instead.
 - By writing him a message on any day after seven in the evening. // After seven is when the bicycle can be seen; he asks people not to write.
-x By going to the shop. // The shop is mentioned only for its price.
+x By going to the store where it was bought. // The store is mentioned only for its price.
 ^ Звоните, а не пишите — сообщения читаю редко
 
 @ Приглашение | приглашение | An invitation
@@ -91,7 +97,7 @@ x By going to the shop. // The shop is mentioned only for its price.
 Возьми, пожалуйста, мяч: будем играть в футбол. Родители могут забрать тебя в четыре часа. Мама просит позвонить ей до четверга и сказать, придёшь ты или нет.
 Твой друг Дима
 = Dear Misha!
-= I invite you to my birthday. I am turning ten! The party will be on Saturday 18 May, though not at home but in the park by the lake. It starts at 12:00. If it rains, we will go to the Skazka café next to the park.
+= I invite you to my birthday. I am turning ten! The party will be on Saturday, May 18, though not at home but in the park by the lake. It starts at 12:00. If it rains, we will go to the Skazka café next to the park.
 = Please bring a ball: we are going to play soccer. Your parents can pick you up at four o'clock. Mom asks you to call her before Thursday and say whether you are coming or not.
 = Your friend Dima
 * исполняться — to turn (an age); праздник — party, celebration; озеро — lake; мяч — ball; забрать — to pick up; приглашать — to invite
@@ -102,7 +108,7 @@ x By going to the shop. // The shop is mentioned only for its price.
 x At Dima's home. // «Не дома».
 ^ не дома, а в парке у озера
 ? [num] How long will the party last?
-+ Four hours, from twelve until four. // It begins at 12:00 and parents pick the children up at four.
++ Four hours. // It begins at 12:00 and parents pick the children up at four.
 ~ Until four o'clock. // True, but with the start the length can be worked out.
 - Four hours, from four o'clock until eight. // Four is when the parents come; the party starts at twelve.
 x Until twelve. // Twelve is when it begins.
@@ -115,11 +121,11 @@ x To ask Dima to bring a ball. // Misha is the one asked to bring it.
 ^ позвонить ей до четверга и сказать, придёшь ты или нет
 
 @ Сообщение из клиники | сообщение | A message from the clinic
-Здравствуйте, Анна Павловна! Напоминаем: вы записаны к стоматологу Орлову на среду, 9 апреля, в 15:30. Пожалуйста, придите за десять минут до начала приёма и возьмите паспорт.
+Здравствуйте, Анна Павловна! Напоминаем: вы записаны к стоматологу Орлову на сре'ду, 9 апреля, в 15:30. Пожалуйста, придите за десять минут до начала приёма и возьмите паспорт.
 Обратите внимание: клиника переехала. Наш новый адрес — улица Лесная, 14, второй этаж. Если вы не можете прийти, сообщите нам об этом не позже вторника: позвоните или ответьте на это сообщение словом «НЕТ».
-= Hello, Anna Pavlovna! A reminder: you have an appointment with the dentist Dr. Orlov on Wednesday 9 April at 15:30. Please come ten minutes before your appointment and bring your passport.
+= Hello, Anna Pavlovna! A reminder: you have an appointment with the dentist Dr. Orlov on Wednesday, April 9, at 15:30. Please come ten minutes before your appointment and bring your passport.
 = Please note: the clinic has moved. Our new address is 14 Lesnaya Street, second floor. If you cannot come, let us know no later than Tuesday: call us or reply to this message with the word "НЕТ".
-* напоминать — to remind; записан — booked in; стоматолог — dentist; переехать — to move; сообщить — to let know; ответить — to reply; клиника — clinic; приём — appointment
+* напоминать — to remind; записан — booked in; стоматолог — dentist; переехать — to move; сообщить — to let know; ответить — to reply; клиника — clinic; приём — appointment; обратите внимание — please note; наш — our
 ? [num] By what time should Anna Pavlovna arrive?
 + By 15:20. // Ten minutes before 15:30.
 ~ A little before her appointment. // True, but how much earlier is said.
@@ -127,14 +133,14 @@ x To ask Dima to bring a ball. // Misha is the one asked to bring it.
 x By 15:40. // «За десять минут до» is before, not after.
 ^ придите за десять минут до начала | в 15:30
 ? [detail] What has changed at the clinic, and where is it now?
-+ Its address: it is now at 14 Lesnaya Street, on the second floor. // «Клиника переехала».
++ It has moved: 14 Lesnaya Street, second floor. // «Клиника переехала».
 ~ It has moved. // True, but where to is given.
 - Her dentist: from now on she will see Dr. Orlov, at the old address. // Orlov is simply the dentist she is booked with; no change of dentist is mentioned.
 x The day of her appointment. // The day is confirmed, not changed.
 ^ Наш новый адрес — улица Лесная, 14, второй этаж | клиника переехала
 ? [detail] What should she do if she cannot come?
-+ Tell the clinic by Tuesday, by telephone or by replying «НЕТ». // The last day and both ways are given.
-~ Let the clinic know beforehand. // True, but the message is more exact.
++ Tell them by Tuesday: call, or reply «НЕТ». // The last day and both ways are given.
+~ Let the clinic know before her Wednesday appointment. // True, but the message is more exact: by Tuesday.
 - Reply «НЕТ» on Wednesday morning. // Tuesday is the last day.
 x Simply not come. // The clinic asks to be told.
 ^ сообщите нам об этом не позже вторника: позвоните или ответьте на это сообщение словом «НЕТ»
@@ -142,49 +148,55 @@ x Simply not come. // The clinic asks to be told.
 @ Мы переехали! | объявление | We have moved!
 Уважаемые покупатели! Магазин «Всё для дома» с 1 марта работает по новому адресу: проспект Победы, 20. Это в пяти минутах ходьбы отсюда, напротив почты.
 В новом магазине больше места, и теперь у нас есть отдел товаров для сада. Часы работы пре'жние: с 9:00 до 20:00 без выходных. До конца марта всем покупателям дарим скидку 10% — просто покажите фотографию этого объявления на кассе.
-= Dear customers! From 1 March the shop "Everything for the Home" is at a new address: 20 Pobedy Avenue. It is five minutes' walk from here, opposite the post office.
-= The new shop has more room, and we now have a garden section. The opening hours are as before: 9:00 to 20:00, seven days a week. Until the end of March we give every customer a 10% discount: simply show a photograph of this notice at the checkout.
-* покупатель — customer; проспект — avenue; ходьба — walking; напротив — opposite; отдел — section; прежний — as before, former; товар — goods; без выходных — seven days a week; скидка — discount; касса — checkout
-? [detail] What is new about the shop, apart from its address?
-+ It has more room and a garden section. // «Больше места, и теперь у нас есть отдел товаров для сада».
+= Dear customers! From March 1 the store "Everything for the Home" is at a new address: 20 Pobedy Avenue. It is five minutes' walk from here, across from the post office.
+= The new store has more room, and we now have a garden section. The opening hours are as before: 9:00 to 20:00, seven days a week. Until the end of March we give every customer a 10% discount: simply show a photograph of this notice at the checkout.
+* покупатель — customer; проспект — avenue; ходьба — walking; напротив — opposite; отдел — section; прежний — as before, former; товар — goods; без выходных — seven days a week; скидка — discount; касса — checkout; магазин — store
+? [detail] What is new about the store, apart from its address?
++ More room, and a garden section. // «Больше места, и теперь у нас есть отдел товаров для сада».
 ~ It has more room. // True, but something has been added too.
 - It is bigger and stays open an hour longer. // The hours are «прежние».
 x Nothing but the address. // More room and a new section are named.
 ^ В новом магазине больше места, и теперь у нас есть отдел товаров для сада | Часы работы прежние
 ? [detail] How does a customer get the discount?
-+ By showing a photograph of this notice at the checkout before the end of March. // «Просто покажите фотографию этого объявления на кассе».
-~ By shopping there in March. // True, but something has to be shown.
-- By bringing this notice to the old address. // The discount is given at the checkout of the new shop, and a photograph is enough.
-x By coming on 1 March only. // The offer runs until the end of March.
++ Show a photo of this notice at the checkout. // «Просто покажите фотографию этого объявления на кассе».
+~ Shop there before the end of March. // True, but something has to be shown.
+- By bringing this notice to the old address. // The discount is given at the checkout of the new store, and a photograph is enough.
+x By coming on March 1 only. // The offer runs until the end of March.
 ^ просто покажите фотографию этого объявления на кассе | До конца марта всем покупателям дарим скидку 10%
 ? [infer] Where is this notice most likely hanging?
-+ On the door of the shop's old premises. // «В пяти минутах ходьбы отсюда» speaks to people who have come to the old place.
-~ Not far from the new shop. // True, five minutes away, but the notice addresses those who came to the old address.
-- Inside the new shop on Pobedy Avenue, at the checkout. // «Отсюда» shows that the notice is not at the new address.
++ On the door of the old store. // «В пяти минутах ходьбы отсюда» speaks to people who have come to the old place.
+~ Within five minutes of the new store. // True, but the notice addresses those who came to the old address.
+- Inside the new store on Pobedy Avenue, at the checkout. // «Отсюда» shows that the notice is not at the new address.
 x At the post office. // The post office is only a landmark opposite the new shop.
 ^ Это в пяти минутах ходьбы отсюда, напротив почты
+? [main] What is the notice mainly about?
++ The store's move to a new address. // Where it is now, how far, what is new, and a discount to bring customers along.
+~ A ten percent discount until the end of March. // True, but the discount is there to draw customers to the new address.
+- The store closing for good at the end of March. // It keeps working at a new address; only the discount ends in March.
+x A new post office opening on Pobedy Avenue. // The post office is only a landmark.
+^ Магазин «Всё для дома» с 1 марта работает по новому адресу
 
 @ Прачечная в общежитии | правила | The dormitory laundry
 Прачечная находится на первом этаже и открыта с 8:00 до 22:00. Стиральных машин три, поэтому запи'сывайтесь заранее в тетради у дежурного. Одна стирка — не больше двух часов.
 Порошок нужно приносить свой. Не оставляйте вещи в машине на ночь: утром их уберут в общую корзину. Если машина не работает, не чини'те её сами, а сообщите дежурному. Сушить бельё в комнатах запрещено, для этого есть сушилка в конце коридора.
 = The laundry is on the first floor and is open from 8:00 to 22:00. There are three washing machines, so sign up in advance in the notebook kept by the person on duty. One wash is no more than two hours.
 = You must bring your own washing powder. Do not leave things in a machine overnight: in the morning they will be put in the common basket. If a machine does not work, do not repair it yourself but tell the person on duty. Drying laundry in the rooms is forbidden; for that there is a drying room at the end of the corridor.
-* прачечная — laundry; общежитие — dormitory; стиральная машина — washing machine; заранее — in advance; тетрадь — notebook; дежурный — person on duty; стирка — a wash; порошок — washing powder; корзина — basket; чинить — to repair; сушить — to dry; бельё — laundry, linen; сушилка — drying room; коридор — corridor
+* прачечная — laundry; общежитие — dormitory; стиральная машина — washing machine; заранее — in advance; тетрадь — notebook; дежурный — person on duty; стирка — a wash; порошок — washing powder; корзина — basket; чинить — to repair; сушить — to dry; бельё — laundry, linen; сушилка — drying room; коридор — corridor; записываться — to sign up; её — it
 ? [cause] Why must residents sign up in advance?
-+ There are only three machines. // «Стиральных машин три, поэтому записывайтесь заранее».
++ There are only three. // «Стиральных машин три, поэтому записывайтесь заранее».
 ~ The machines are in demand. // True in effect, but the rule gives the reason: there are three.
 - The laundry is open only two hours a day. // Two hours is the limit for one wash.
 x The person on duty does the washing for everyone. // Residents wash their own things; the person on duty keeps the notebook.
 ^ Стиральных машин три, поэтому записывайтесь заранее
 ? [detail] What happens to things left in a machine overnight?
-+ In the morning they are moved to the common basket. // «Утром их уберут в общую корзину».
-~ They are taken out. // True, but when and where to is said.
++ They go to the common basket. // «Утром их уберут в общую корзину».
+~ They are taken out in the morning. // True, but where they go is said.
 - They are thrown away. // They are put in a basket, not thrown away.
 x They stay in the machine until their owner comes for them. // They are removed in the morning.
 ^ утром их уберут в общую корзину
 ? [detail] Where may laundry be dried?
-+ In the drying room at the end of the corridor, not in the rooms. // «Для этого есть сушилка в конце коридора».
-~ Not in the rooms. // True, but the rule also says where.
++ In the drying room down the corridor. // «Для этого есть сушилка в конце коридора».
+~ Anywhere but in the residents' own rooms. // True, but the rule also says where.
 - In the laundry, beside the machines. // The drying room is a separate place at the end of the corridor.
 x In one's own room. // «Сушить бельё в комнатах запрещено».
 ^ Сушить бельё в комнатах запрещено, для этого есть сушилка в конце коридора
@@ -195,31 +207,31 @@ x In one's own room. // «Сушить бельё в комнатах запре
 x Repair it. // «Не чините её сами».
 ^ не чините её сами, а сообщите дежурному
 
-@ Открытка из Сочи | открытка | A postcard from Sochi
+@ Открытка из Со'чи | открытка | A postcard from Sochi
 Привет, Наташа!
-Пишу тебе из Сочи. Мы здесь уже пятый день. Погода прекрасная, только вчера весь день шёл дождь, и мы ходили в дельфина'рий. Детям очень понравилось!
+Пишу тебе из Со'чи. Мы здесь уже пятый день. Погода прекрасная, только вчера весь день шёл дождь, и мы ходили в дельфина'рий. Детям очень понравилось!
 Море тёплое, купаемся утром и вечером, а днём слишком жарко. Гостиница маленькая, зато до пляжа всего три минуты. Домой возвращаемся в следующую пятницу. Привезу тебе чай, который растёт здесь в горах.
 Обнимаю, Вера
 = Hi, Natasha!
-= I am writing to you from Sochi. This is already our fifth day here. The weather is wonderful, only yesterday it rained all day, and we went to the dolphinarium. The children liked it very much!
-= The sea is warm; we bathe in the morning and in the evening, and in the daytime it is too hot. The hotel is small, but then it is only three minutes to the beach. We come home next Friday. I will bring you some tea, which grows here in the mountains.
+= I am writing to you from Sochi. This is already our fifth day here. The weather is wonderful, except that yesterday it rained all day, and we went to the dolphinarium. The children liked it very much!
+= The sea is warm; we swim in the morning and in the evening, and in the middle of the day it is too hot. The hotel is small, but then it is only three minutes to the beach. We come home next Friday. I will bring you some tea, which grows here in the mountains.
 = Hugs, Vera
-* открытка — postcard; дельфинарий — dolphinarium; купаться — to bathe; пляж — beach; возвращаться — to return; расти — to grow; гора — mountain; зато — but then, on the other hand
+* открытка — postcard; дельфинарий — dolphinarium; купаться — to swim; пляж — beach; возвращаться — to return; расти — to grow; гора — mountain; зато — but then, on the other hand; шёл дождь — it was raining
 ? [cause] Why did the family go to the dolphinarium?
 + It rained all that day. // «Вчера весь день шёл дождь, и мы ходили в дельфинарий».
 ~ The weather was bad that day. // True, but what kind of weather is said.
 - The children had asked to go. // The children liked it, but the reason given is the rain.
 x It was too hot on the beach. // Heat keeps them out of the sea at midday; the dolphinarium was for the rainy day.
 ^ вчера весь день шёл дождь, и мы ходили в дельфинарий
-? [detail] When does the family bathe?
-+ In the morning and in the evening, because the middle of the day is too hot. // «Утром и вечером, а днём слишком жарко».
-~ Twice a day. // True, but when and why is said.
+? [detail] When does the family swim?
++ Morning and evening, as midday is too hot. // «Утром и вечером, а днём слишком жарко».
+~ Twice a day, when it is not too hot. // True, but when and why is said.
 - All day long, since the sea is warm. // «Днём слишком жарко».
 x Only on rainy days. // On the rainy day they went to the dolphinarium.
 ^ купаемся утром и вечером, а днём слишком жарко
 ? [tone] What does Vera think of the hotel?
-+ It is small, but being so close to the beach makes up for that. // «Зато» sets the good against the bad.
-~ It is close to the beach. // True, but she weighs that against its size.
++ Small, but worth it for the beach. // «Зато» sets the good against the bad.
+~ It is three minutes from the beach. // True, but she weighs that against its size.
 - It is too small for a family, and she is unhappy with the choice. // «Зато» shows that on balance she is content.
 x It is large and far from the sea. // It is small and three minutes from the beach.
 ^ Гостиница маленькая, зато до пляжа всего три минуты
@@ -229,12 +241,12 @@ x It is large and far from the sea. // It is small and three minutes from the be
 Предлагаю встретиться в пятницу в то же время, в 17:00, или в субботу утром в 10:00. Напишите, пожалуйста, какой день вам удобнее. Пусть Катя пока повторяет вальс, а новую пьесу мы начнём вместе. За урок в четверг платить, конечно, не нужно.
 = Good evening! This is Elena Igorevna, the piano teacher. Unfortunately, on Thursday I will not be able to give Katya's lesson: I have been asked to play at the school concert.
 = I suggest meeting on Friday at the same time, 17:00, or on Saturday morning at 10:00. Please write and tell me which day suits you better. In the meantime let Katya go over the waltz, and the new piece we will begin together. There is, of course, no need to pay for Thursday's lesson.
-* преподаватель — teacher; фортепиано — piano; провести — to give, hold; концерт — concert; предлагать — to suggest; удобный — convenient; повторять — to go over, repeat; вальс — waltz; пьеса — piece
+* преподаватель — teacher; фортепиано — piano; провести — to give, hold; концерт — concert; предлагать — to suggest; удобный — convenient; повторять — to go over, repeat; вальс — waltz; пьеса — piece; переноситься — to be moved (to another time); в то же время — at the same time
 ? [cause] Why is Thursday's lesson off?
-+ The teacher has been asked to play at the school concert. // The reason follows the colon.
++ She has to play at the school concert. // The reason follows the colon.
 ~ The teacher is busy that day. // True, but with what is said.
 - Katya is playing at the school concert. // It is the teacher who plays.
-x The teacher has moved to another school and is giving up her pupils. // She remains Katya's teacher and offers new times.
+x The teacher has moved to another school and is giving up her students. // She remains Katya's teacher and offers new times.
 ^ меня попросили играть на школьном концерте
 ? [detail] What does the teacher want the family to do now?
 + Write and say whether Friday at 17:00 or Saturday at 10:00 suits them better. // «Напишите, пожалуйста, какой день вам удобнее».
@@ -249,16 +261,16 @@ x Pay for the lesson that was missed. // «Платить, конечно, не 
 x Nothing at all. // She is asked to go over the waltz.
 ^ Пусть Катя пока повторяет вальс, а новую пьесу мы начнём вместе
 
-@ Кинотеатр «Спутник»: суббота | афиша | The Sputnik cinema: Saturday
+@ Кинотеатр «Спутник»: суббота | афиша | The Sputnik movie theater: Saturday
 10:00 — мультфильм «Лесная школа». Для детей от 4 лет. Билет 150 рублей.
 13:30 и 18:00 — комедия «Отпуск в деревне». Билет 300 рублей, на дневной сеанс — 200.
 21:00 — фильм «Ночной поезд». Детям до 16 лет вход запрещён. Билет 350 рублей.
 Билеты продаются в кассе и на сайте. Купленные на сайте билеты нельзя вернуть. Касса открывается за час до первого сеанса.
 = 10:00: the cartoon "The Forest School". For children from 4. Ticket 150 rubles.
 = 13:30 and 18:00: the comedy "A Vacation in the Country". Ticket 300 rubles; for the afternoon showing, 200.
-= 21:00: the film "The Night Train". No admission for children under 16. Ticket 350 rubles.
+= 21:00: the movie "The Night Train". No admission for children under 16. Ticket 350 rubles.
 = Tickets are sold at the box office and on the website. Tickets bought on the website cannot be returned. The box office opens an hour before the first showing.
-* мультфильм — cartoon; комедия — comedy; сеанс — showing; вход — admission; запрещён — forbidden; касса — box office; сайт — website; вернуть — to return; дневной — afternoon, daytime
+* мультфильм — cartoon; комедия — comedy; сеанс — showing; вход — admission; запрещён — forbidden; касса — box office; сайт — website; вернуть — to return; дневной — afternoon, daytime; купленные — bought
 ? [num] How much is a ticket for the comedy at 13:30?
 + 200 rubles. // «На дневной сеанс — 200».
 ~ Less than in the evening. // True, but the price is stated.
@@ -272,14 +284,14 @@ x 150 rubles. // That is the price of the cartoon.
 x Only the film at 21:00. // That is the one showing a ten-year-old cannot attend.
 ^ Детям до 16 лет вход запрещён | Для детей от 4 лет
 ? [infer] What should someone do who may need to return a ticket?
-+ Buy it at the box office, not on the website. // «Купленные на сайте билеты нельзя вернуть».
++ Buy it at the box office. // «Купленные на сайте билеты нельзя вернуть».
 ~ Take care where the ticket is bought. // True, but the poster says where.
 - Buy it on the website an hour before the showing. // Website tickets are exactly the ones that cannot be returned.
 x Nothing can be done: no ticket can ever be returned. // Only tickets bought on the website are excluded.
 ^ Купленные на сайте билеты нельзя вернуть
 ? [num] When does the box office open on Saturday?
 + At 9:00. // An hour before the first showing, which is at 10:00.
-~ An hour before the first film. // True, but the clock time can be worked out.
+~ In the morning. // True, but the clock time can be worked out: an hour before the first showing.
 - At 10:00. // That is when the first showing begins.
 x At 21:00. // That is the last showing.
 ^ Касса открывается за час до первого сеанса

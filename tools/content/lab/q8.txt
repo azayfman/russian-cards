@@ -69,3 +69,21 @@ x A sports coat.
 - Pants, on Monday.
 x Boots, on Saturday.
 ! «В понедельник… во вторник… а в субботу — платье»: Saturday is the last day named.
+
+[num] — Сколько стоит этот галстук? — Одиннадцать долларов. — А тот, жёлтый? — Он дешёвый: семь долларов.
+= "How much is this tie?" "Eleven dollars." "And that one, the yellow one?" "It is cheap: seven dollars."
+? How much more does the first tie cost than the yellow one?
++ Four dollars.
+~ A few dollars.
+- Seven dollars.
+x Eighteen dollars.
+! Eleven minus seven is four. Seven is the yellow tie's own price, and eighteen the two together.
+
+[vocab] — Какого цвета ваше платье? — Голубого. — А туфли? — Туфли белые.
+= "What color is your dress?" "Light blue." "And the shoes?" "The shoes are white."
+? What color is the dress?
++ Light blue.
+~ Not white.
+- White.
+x Yellow.
+! «Какого цвета…? — Голубого»: the answer keeps the form of the question. White is the color of the shoes.

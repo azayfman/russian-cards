@@ -1,42 +1,42 @@
 @ Платный мост | местная политика | The toll bridge
-Городской совет Верхнереченска после четырёх часов спора проголосовал за то, чтобы сделать проезд по новому мосту платным. «За» высказались четырнадцать депутатов, «против» — одиннадцать.
+Городской совет Верхнере'ченска после четырёх часов спора проголосовал за то, чтобы сделать проезд по новому мосту платным. «За» высказались четырнадцать депутатов, «против» — одиннадцать.
 Сторонники решения напоминают, что мост построен в кредит и город будет расплачиваться за него двадцать лет. По их расчётам, плата в пятьдесят рублей позволит вернуть долг на шесть лет раньше и не повышать другие налоги.
-Противники указывают, что мост соединяет центр с районом, где живут в основном рабочие завода. «Платить будут те, кто ездит каждый день, то есть самые небогатые, — заявил депутат Олег Жданов. — А старый мост, бесплатный, закрыт на ремонт, и когда его откроют, никто не знает».
+Противники указывают, что мост соединяет центр с районом, где живут в основном рабочие завода. «Платить будут те, кто ездит каждый день, то есть самые небогатые, — заявил депутат Олег Жда'нов. — А старый мост, бесплатный, закрыт на ремонт, и когда его откроют, никто не знает».
 Мэр, поддержавший решение, пообещал, что жители заречного района получат скидку. Размер скидки и порядок её получения будут определены «в ближайшее время».
 Наблюдатели отмечают, что до выборов в совет остаётся восемь месяцев, а в заречном районе живёт треть избирателей города.
-= After four hours of argument the city council of Verkhnerechensk voted to make passage over the new bridge subject to a toll. Fourteen deputies spoke "for" and eleven "against".
+= After four hours of argument the city council of Verkhnerechensk voted to charge a toll on the new bridge. Fourteen council members voted for it and eleven against.
 = Supporters of the decision point out that the bridge was built on credit and that the city will be paying for it for twenty years. By their calculations a charge of fifty rubles will allow the debt to be repaid six years earlier without raising other taxes.
-= Opponents point out that the bridge links the center with a district inhabited mainly by factory workers. "Those who will pay are those who drive every day, that is, the least well-off," declared the deputy Oleg Zhdanov. "And the old bridge, the free one, is closed for repairs, and no one knows when it will be opened."
+= Opponents point out that the bridge links the center with a district inhabited mainly by factory workers. "Those who will pay are those who drive every day, that is, the least well-off," declared council member Oleg Zhdanov. "And the old bridge, the free one, is closed for repairs, and no one knows when it will be opened."
 = The mayor, who supported the decision, promised that residents of the district across the river would receive a discount. The size of the discount and the procedure for obtaining it will be determined "in the near future".
 = Observers note that eight months remain until the council elections, and that a third of the city's voters live in the district across the river.
-* городской совет — city council; проезд — passage; платный — subject to a charge; высказаться — to speak, declare oneself; сторонник — supporter; в кредит — on credit; расплачиваться — to pay off; расчёт — calculation; плата — charge; долг — debt; повышать — to raise; налог — tax; противник — opponent; соединять — to link; небогатый — not well-off; скидка — discount; размер — size; порядок — procedure; определён — determined; в ближайшее время — in the near future; наблюдатель — observer; выборы — elections; избиратель — voter; заречный — across the river
+* городской совет — city council; проезд — passage; платный — subject to a charge; высказаться — to speak, declare oneself; сторонник — supporter; в кредит — on credit; расплачиваться — to pay off; расчёт — calculation; плата — charge; долг — debt; повышать — to raise; налог — tax; противник — opponent; соединять — to link; небогатый — not well-off; скидка — discount; размер — size; порядок — procedure; определён — determined; в ближайшее время — in the near future; наблюдатель — observer; выборы — elections; избиратель — voter; заречный — across the river; депутат — council member; построен — was built; поддержавший — who supported; отмечать — to note
 ? [main] What is the report about?
-+ A narrowly passed toll that pits repaying the city's debt against the burden on daily commuters. // The vote, the two cases, and the political risk.
-~ A decision to charge for crossing a bridge. // True, but the report is about the argument around it.
++ A narrow vote for a toll: debt relief against commuters' costs. // The vote, the two cases, and the political risk.
+~ A decision to charge for crossing the new bridge. // True, but the report is about the argument around it.
 - The opening of a new free bridge. // The new bridge is to be tolled; the free one is closed.
 x The mayor's defeat in the city council. // The mayor's side won.
-^ «За» высказались четырнадцать депутатов, «против» — одиннадцать
+^ «За» высказались четырнадцать депутатов, «против» — одиннадцать | мост построен в кредит | Платить будут те, кто ездит каждый день
 ? [infer] Why do the observers mention the elections?
-+ To suggest that the toll may cost its supporters votes where a third of the electorate lives. // Eight months to elections; a third of voters in the affected district.
++ The toll may cost votes where a third of voters live. // Eight months to elections; a third of voters in the affected district.
 ~ To place the decision in its political setting. // True, but the two figures point to a specific risk.
 - To show that the elections have been postponed. // Nothing says so.
-x To show that the residents of the district have no right to vote in the city's elections at all. // They are a third of the voters.
+x To show the district's residents cannot vote in city elections. // They are a third of the voters.
 ^ до выборов в совет остаётся восемь месяцев, а в заречном районе живёт треть избирателей города
 ? [infer] How solid is the mayor's promise of a discount?
-+ Vague: neither its size nor how to get it has been fixed. // Both «будут определены „в ближайшее время“».
++ Vague: no size, no procedure yet. // Both «будут определены „в ближайшее время“».
 ~ It is a promise for the future. // True, but the text shows what exactly is missing.
 - Firm: the discount is fifty percent. // No figure is given.
 x Withdrawn. // It has just been made.
 ^ Размер скидки и порядок её получения будут определены «в ближайшее время»
 ? [cause] Why, according to Zhdanov, is the toll especially hard on the district across the river?
-+ Its residents cross daily and have no free alternative while the old bridge is shut. // Daily drivers, the least well-off, and the free bridge closed.
-~ Because they use the bridge most. // True, but he adds that they have no other way.
++ Daily crossings and no free bridge. // Daily drivers, the least well-off, and the free bridge closed.
+~ Because they use the new bridge most often. // True, but he adds that they have no other way.
 - Because they earn the most. // He calls them «самые небогатые».
-x Because the toll is charged only on those who live in the district beyond the bridge. // The toll is general; a discount is promised to them.
+x Because only that district pays the toll. // The toll is general; a discount is promised to them.
 ^ Платить будут те, кто ездит каждый день, то есть самые небогатые | старый мост, бесплатный, закрыт на ремонт
 ? [num] By the supporters' estimate, in how many years would the debt be paid off with the toll?
 + Fourteen. // Twenty years, less six.
 ~ Sooner than twenty. // True, but the figure can be worked out.
 - Six. // Six is the number of years saved.
-x Twenty. // That is without the toll.
+x Twenty, as before. // That is without the toll.
 ^ позволит вернуть долг на шесть лет раньше

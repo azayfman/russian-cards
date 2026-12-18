@@ -42,7 +42,7 @@
 Курсанты идут с {построения|построение}. = The cadets are coming from formation.
 Самолёт летит с {востока|восток} на запад. = The plane is flying from east to west.
 Друзья идут с {вечеринки|вечеринка}. = The friends are coming from a party.
-С {улицы|улица} слышна музыка. = Music can be heard from the street.
+С {улицы|улица} слышна' музыка. = Music can be heard from the street.
 Он только что с {самолёта|самолёт}. = He is just off the plane.
 С {запада|запад} идёт холодный ветер. = A cold wind is coming from the west.
 Мы пришли с {распродажи|распродажа}. = We came from the sale.
@@ -127,7 +127,7 @@
 Видишь остров? Давай поплывём {туда}! = See the island? Let's sail there!
 Брат служит на Урале. {Там} холодная зима. = My brother serves in the Urals. The winter is cold there.
 Не ходи {туда}: это опасно. = Don't go there: it is dangerous.
-Она поехала в деревню и пишет {оттуда|-|туда, сюда, куда} письма. = She went to the village and writes letters from there.
+Она поехала в деревню и пишет {оттуда|-|туда, отсюда, куда} письма. = She went to the village and writes letters from there.
 Это хорошая гостиница. Мы были {там} в прошлом году. = It is a good hotel. We were there last year.
 Командир в штабе. Я только что {оттуда}. = The commander is at headquarters. I have just come from there.
 
@@ -156,7 +156,7 @@
 Автобус стоит около {вокзала|вокзал}. = The bus is standing near the station.
 Мы живём около {озера|озеро}. = We live near the lake.
 Около {гостиницы|гостиница} есть хороший ресторан. = There is a good restaurant near the hotel.
-Он стоит около {кассы|касса}. = He is standing near the cash desk.
+Он стоит около {кассы|касса}. = He is standing near the cash register.
 Дети играют около {церкви|церковь}. = The children are playing near the church.
 Собака сидит у {стены|стена}. = The dog is sitting by the wall.
 У {выхода|выход} стоит полицейский. = A policeman is standing at the exit.
@@ -167,7 +167,7 @@
 Кот сидит у {шкафа|шкаф}. = The cat is sitting by the wardrobe.
 Мы отдыхали около {моря|море}. = We spent our vacation near the sea.
 Аптека находится около {рынка|рынок}. = The pharmacy is near the market.
-Сегодня я обедаю у {мамы|мама}. = Today I am having dinner at Mom's.
+Сегодня я обедаю у {мамы|мама}. = Today I am having lunch at Mom's.
 В отпуске он был у {брата|брат} в Со'чи. = On vacation he stayed with his brother in Sochi.
 Остановка около {почты|почта}. = The stop is near the post office.
 Давай встретимся у {входа|вход} в театр. = Let's meet at the entrance to the theater.
@@ -177,13 +177,13 @@
 Завтра я {пойду|пойти} в поликлинику. = Tomorrow I will go to the clinic.
 Куда ты {пойдёшь|пойти} после урока? = Where will you go after the lesson?
 Он {пойдёт|пойти} в отпуск в июле. = He will go on leave in July.
-Мы {пойдём|пойти} в кино в субботу. = We will go to the cinema on Saturday.
+Мы {пойдём|пойти} в кино в субботу. = We will go to the movies on Saturday.
 Вы {пойдёте|пойти} на концерт? = Will you go to the concert?
-Они {пойдут|пойти} на пляж после обеда. = They will go to the beach after dinner.
+Они {пойдут|пойти} на пляж после обеда. = They will go to the beach after lunch.
 Летом я {поеду|поехать} на юг. = In summer I will go south.
 Ты {поедешь|поехать} в командировку один? = Will you go on the business trip alone?
 Она {поедет|поехать} в Москву на поезде. = She will go to Moscow by train.
-Мы {поедем|поехать} на Байкал осенью. = We will go to Lake Baikal in the autumn.
+Мы {поедем|поехать} на Байкал осенью. = We will go to Lake Baikal in the fall.
 Когда вы {поедете|поехать} в отпуск? = When will you go on vacation?
 Они {поедут|поехать} на каникулы в деревню. = They will go to the village for the school break.
 Я {полечу|полететь} в Со'чи в пятницу. = I will fly to Sochi on Friday.
@@ -198,14 +198,14 @@
 Они {поплывут|поплыть} через озеро. = They will sail across the lake.
 Ты {поплывёшь|поплыть} с нами на остров? = Will you sail to the island with us?
 Вы {поплывёте|поплыть} на теплоходе или полетите? = Will you go by ship or fly?
-После обеда я {пойду|пойти} на почту. = After dinner I will go to the post office.
+После обеда я {пойду|пойти} на почту. = After lunch I will go to the post office.
 Весной он {поедет|поехать} в командировку на Урал. = In spring he will go on a business trip to the Urals.
 
 # poiti.past | Пошёл, поехала, полетели | In the past these verbs say that someone set off: {пошёл}, {пошла}, {пошли}; {поехал}; {полетел}; {поплыл}.
 Вчера Антон {пошёл|пойти} в магазин и купил хлеб. = Yesterday Anton went to the store and bought bread.
 Марина {пошла|пойти} в отпуск в мае. = Marina went on leave in May.
 Дети {пошли|пойти} гулять. = The children went for a walk.
-После обеда мы {пошли|пойти} на пляж. = After dinner we went to the beach.
+После обеда мы {пошли|пойти} на пляж. = After lunch we went to the beach.
 Он {поехал|поехать} в командировку на неделю. = He went on a business trip for a week.
 Она {поехала|поехать} на вокзал на такси. = She went to the station by taxi.
 Родители {поехали|поехать} в деревню. = My parents went to the village.
@@ -223,7 +223,7 @@
 Сестра {полетела|полететь} на каникулы в Петербург. = My sister flew to Petersburg for the break.
 Друзья {пошли|пойти} в кафе у вокзала. = The friends went to the café by the station.
 
-# po.while | For a while: посидеть, постоять, полежать | With {сидеть}, {стоять}, {лежать}, {висеть} the prefix {по-} means «for a little while»: {посидим немного}. For a long time, or as a habit, use the plain verb: {сидел весь день}.
+# po.while | For a while: посидеть, постоять, полежать | With {сидеть}, {стоять}, {лежать}, {висеть} the prefix {по-} means «for a little while»: {посидим немного}. In a chain of events a short stretch takes {по-}: {постояли минуту и пошли}. For a long time, or as a habit, use the plain verb: {сидел весь день}.
 Давай {посидим|сидеть / посидеть} немного в парке. = Let's sit in the park for a bit.
 Он {сидел|сидеть / посидеть} в библиотеке весь день. = He sat in the library all day.
 Я немного {полежу|лежать / полежать} и пойду работать. = I will lie down for a bit and then go to work.
@@ -233,7 +233,7 @@
 {Посиди|сидеть / посидеть} здесь минуту, я сейчас приду. = Sit here for a minute, I will be right back.
 Картина долго {висела|висеть / повисеть} в комнате бабушки. = The picture hung in Grandmother's room for a long time.
 Давайте {постоим|стоять / постоять} здесь немного и посмотрим на море. = Let's stand here a little and look at the sea.
-После обеда дедушка любит немного {полежать|лежать / полежать}. = After dinner Grandfather likes to lie down for a bit.
+После обеда дедушка любит немного {полежать|лежать / полежать}. = After lunch Grandfather likes to lie down for a bit.
 Она {посидела|сидеть / посидеть} пять минут и пошла на работу. = She sat for five minutes and went to work.
 Всё лето дети {сидели|сидеть / посидеть} дома. = The children stayed at home all summer.
 Я хочу немного {посидеть|сидеть / посидеть} у окна. = I want to sit by the window for a little.
@@ -249,11 +249,11 @@
 Она всегда {сидела|сидеть / посидеть} у окна. = She always sat by the window.
 Мы {полежали|лежать / полежать} немного на траве и пошли дальше. = We lay on the grass for a bit and walked on.
 
-# pos.sg | Лежит, стоит, висит or сидит | Flat things lie ({лежит}), upright things stand ({стоит}), things on a wall or a hook hang ({висит}), and people and animals sit ({сидит}). | лежит, стоит, висит, сидит
+# pos.sg | Лежит, стоит, висит or сидит | Flat things lie ({лежит}), upright things stand ({стоит}), things on a wall or a hook hang ({висит}). People and animals take the verb of their posture: usually {сидит}, but {солдат стоит}, {кот лежит}. | лежит, стоит, висит, сидит
 Книга {лежит} на столе. = The book is lying on the table.
 Картина {висит} на стене. = The picture is hanging on the wall.
 Ваза {стоит} на столе. = The vase is standing on the table.
-Кот {сидит} на диване и смотрит в окно. = The cat is sitting on the sofa looking out of the window.
+Кот {сидит~лежит} на диване и смотрит в окно. = The cat is sitting on the sofa looking out of the window.
 Письмо {лежит} в сумке. = The letter is in the bag.
 Карта {висит} в классе. = The map is hanging in the classroom.
 Шкаф {стоит} в углу. = The wardrobe stands in the corner.
@@ -266,17 +266,17 @@
 Телефон {лежит} на кресле. = The phone is lying on the armchair.
 Лампа {стоит} на столе у окна. = The lamp stands on the table by the window.
 Экран {висит} на стене. = The screen hangs on the wall.
-Ребёнок {сидит} на стуле и ест кашу. = The child is sitting on a chair eating porridge.
+Ребёнок {сидит} на стуле и ест кашу. = The child is sitting on a chair eating hot cereal.
 Ключ {лежит} в кармане. = The key is in the pocket.
 Стул {стоит} у окна. = The chair stands by the window.
 Бутылка {стоит|-|висит, стоят, висят} в холодильнике. = The bottle is standing in the fridge.
 
-# pos.pl | Лежат, стоят, висят or сидят | The same four verbs for several things: flat things {лежат}, upright things {стоят}, things on a wall {висят}, people and animals {сидят}. | лежат, стоят, висят, сидят
+# pos.pl | Лежат, стоят, висят or сидят | The same four verbs for several things: flat things {лежат}, upright things {стоят}, things on a wall {висят}. People and animals take the verb of their posture: usually {сидят}, but {солдаты стоят на построении}. | лежат, стоят, висят, сидят
 Ключи {лежат} на столе. = The keys are lying on the table.
 Часы {висят} на стене. = The clock hangs on the wall.
 Стулья {стоят} у стены. = The chairs stand by the wall.
 Дети {сидят} в классе. = The children are sitting in the classroom.
-Брюки {висят|-|висит, стоят, стоит} в шкафу. = The trousers are hanging in the wardrobe.
+Брюки {висят|-|висит, стоят, стоит} в шкафу. = The pants are hanging in the wardrobe.
 Журналы {лежат} на диване. = The magazines are lying on the sofa.
 Солдаты {стоят} на построении. = The soldiers are standing in formation.
 Картины {висят} в музее. = The paintings hang in the museum.
@@ -290,7 +290,7 @@
 Почему ты {сидишь|сидеть} дома? Погода прекрасная! = Why are you sitting at home? The weather is wonderful!
 Мы {сидим|сидеть} в кафе. = We are sitting in a café.
 Вы {сидите|сидеть} на моём месте. = You are sitting in my seat.
-Они {сидят|сидеть} в классе и пишут диктант. = They are sitting in class writing a dictation.
+Они {сидят|сидеть} в классе и пишут диктант. = They are sitting in class taking a dictation.
 Я {стою|стоять} на остановке уже полчаса. = I have been standing at the stop for half an hour.
 Ты {стоишь|стоять} у входа? Я тебя не вижу. = Are you standing at the entrance? I can't see you.
 Мы {стоим|стоять} в пробке. = We are stuck in a traffic jam.
@@ -334,7 +334,7 @@
 Через {минуту|минута} начнётся урок. = The lesson begins in a minute.
 Он был в отпуске всю {зиму|зима}. = He was on leave all winter.
 Всю {весну|весна} шёл дождь. = It rained all spring.
-Каждую {осень|осень} мы ездим в деревню. = Every autumn we go to the village.
+Каждую {осень|осень} мы ездим в деревню. = Every fall we go to the village.
 Она работала всю {ночь|ночь}. = She worked all night.
 Каждую {субботу|суббота} он ходит в бассейн. = Every Saturday he goes to the swimming pool.
 Каждую {сре'ду|среда} у нас физподготовка. = Every Wednesday we have PT.
@@ -375,17 +375,17 @@
 {Зимой|зима} здесь очень холодно. = It is very cold here in winter.
 {Летом|лето} мы ездим на море. = In summer we go to the sea.
 {Весной|весна} в лесу очень красиво. = The forest is very beautiful in spring.
-{Осенью|осень} часто идёт дождь. = It often rains in autumn.
+{Осенью|осень} часто идёт дождь. = It often rains in the fall.
 Мы поедем в отпуск {летом|лето}. = We will go on vacation in summer.
-В командировку он поедет {осенью|осень}. = He will go on the business trip in autumn.
+В командировку он поедет {осенью|осень}. = He will go on the business trip in the fall.
 Каникулы у детей будут {зимой|зима}. = The children's break will be in winter.
 Я люблю гулять в парке {весной|весна}. = I like walking in the park in spring.
 После {зимы|зима} будет весна. = After winter comes spring.
 До {лета|лето} ещё два месяца. = It is still two months until summer.
 Все любят {весну|весна}. = Everybody loves spring.
-С {весны|весна} до осени мы живём в деревне. = From spring to autumn we live in the village.
+С {весны|весна} до осени мы живём в деревне. = From spring to fall we live in the village.
 Бабушка любит {зиму|зима}: зимой вся семья дома. = Grandmother loves winter: in winter the whole family is at home.
-После {осени|осень} всегда зима. = After autumn there is always winter.
+После {осени|осень} всегда зима. = After fall there is always winter.
 
 # nado | Мне надо, тебе нужно | The person who needs to do something stands in the dative: {мне}, {тебе}, {вам}, {нам} + {надо} or {нужно} + infinitive.
 {Мне|я} надо купить билет на поезд. = I need to buy a train ticket.
@@ -404,12 +404,12 @@
 {Нам|мы} нужно найти гостиницу около вокзала. = We need to find a hotel near the station.
 Куда {вам|вы} надо? = Where do you need to go?
 {Мне|я} нужно сказать вам что-то важное. = I need to tell you something important.
-Мне надо {купить|купить} два билета. = I need to buy two tickets.
-Тебе нужно {отдохнуть|отдохнуть} после экзамена. = You need to rest after the exam.
-Нам надо {найти|найти} выход. = We need to find the exit.
-Вам нужно {пойти|пойти} в поликлинику. = You need to go to the clinic.
-Мне надо {поехать|поехать} в командировку. = I need to go on a business trip.
-Тебе надо {спросить|спросить} командира. = You need to ask the commander.
+{Мне|я} надо купить два билета. = I need to buy two tickets.
+{Тебе|ты} нужно отдохнуть после экзамена. = You need to rest after the exam.
+{Нам|мы} надо найти выход. = We need to find the exit.
+{Вам|вы} нужно пойти в поликлинику. = You need to go to the clinic.
+{Мне|я} надо поехать в командировку. = I need to go on a business trip.
+{Тебе|ты} надо спросить командира. = You need to ask the commander.
 
 # prav | Прав, права, правы | «To be right» agrees with the person: {он прав}, {она права'}, {они правы}; with polite {вы} always {правы}. | прав, права', правы
 Ты {прав}, Антон: это очень важно. = You are right, Anton: this is very important.
@@ -468,7 +468,7 @@
 Мы шли через {поле|поле} полтора часа. = We walked across the field for an hour and a half.
 
 # motion.pres | Еду, лечу, плыву, иду | {Ехать}: {е'ду}, {едешь}, {едут}. {Лететь}: {лечу}, {летишь}, {летят}. {Плыть}: {плыву}, {плывёшь}, {плывут}. {Идти}: {иду}, {идёшь}, {идут}.
-Я {еду|ехать} в отпуск на машине. = I am driving to my vacation.
+Я {еду|ехать} в отпуск на машине. = I am going on vacation by car.
 Ты {едешь|ехать} в отпуск на поезде? = Are you going on vacation by train?
 Она {едет|ехать} в командировку на поезде. = She is going on a business trip by train.
 Мы {едем|ехать} на юг. = We are heading south.
@@ -484,7 +484,7 @@
 Ты хорошо {плывёшь|плыть}! = You are swimming well!
 Корабль {плывёт|плыть} на север. = The ship is sailing north.
 Мы {плывём|плыть} на остров. = We are sailing to the island.
-Теплоходы {плывут|плыть} по Волге. = The ships sail along the Volga.
+Теплоходы {плывут|плыть} по Волге. = Ships are sailing along the Volga.
 Я {иду|идти} с работы домой. = I am walking home from work.
 Куда ты {идёшь|идти}? = Where are you going?
 Они {идут|идти} из школы. = They are coming from school.

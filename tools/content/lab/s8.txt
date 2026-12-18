@@ -59,7 +59,7 @@
 Что {делала|делать} твоя сестра вчера? = What was your sister doing yesterday?
 Что вы {делали|делать} в воскресенье? = What did you do on Sunday?
 Сергей {писал|писать} письмо. = Sergei was writing a letter.
-Ольга {писала|писать} диктант. = Olga was writing a dictation.
+Ольга {писала|писать} диктант. = Olga was taking a dictation.
 Студенты {писали|писать} упражнение. = The students were writing an exercise.
 Он не {знал|знать} это слово. = He did not know this word.
 Она не {знала|знать} мой адрес. = She did not know my address.
@@ -76,13 +76,13 @@
 Он не {понимал|понимать} вопрос. = He did not understand the question.
 Она хорошо {понимала|понимать} по-русски. = She understood Russian well.
 
-# acc.adj | Buy a new shirt: adjectives in the accusative | Feminine: {-ую} + {-у} ({новую рубашку}). Masculine things and neuters do not change ({новый костюм}, {новое пальто}). Plural things: {-ые / -ие} ({новые туфли}).
+# acc.adj | Buy a new shirt: adjectives in the accusative | Feminine: {-ую} + {-у} ({новую рубашку}), soft {-юю} ({синюю ручку}). Masculine things and neuters do not change ({новый костюм}, {новое пальто}). Plural things: {-ые / -ие} ({новые туфли}).
 Я хочу купить {новый костюм|новый костюм}. = I want to buy a new suit.
 Она купила {новое пальто|новое пальто|новый пальто, новую пальто, новые пальто}. = She bought a new overcoat.
 Он купил {новую рубашку|новая рубашка}. = He bought a new shirt.
 Мы купили {новые туфли|новые туфли}. = We bought new shoes.
 Я хочу купить {белую рубашку|белая рубашка}. = I want to buy a white shirt.
-Она носит {чёрные брюки|чёрные брюки}. = She wears black trousers.
+Она носит {чёрные брюки|чёрные брюки}. = She wears black pants.
 Покажите, пожалуйста, {красную юбку|красная юбка}. = Show me the red skirt, please.
 Он купил {синюю футболку|синяя футболка}. = He bought a blue T-shirt.
 Я вижу {серый пиджак|серый пиджак}. = I see a gray sports coat.
@@ -99,9 +99,9 @@
 Они купили {большую квартиру|большая квартира}. = They bought a big apartment.
 Покажите, пожалуйста, {серую шапку|серая шапка}. = Show me the gray hat, please.
 Я вижу {красивое платье|красивое платье}. = I see a beautiful dress.
-Она носит {белые кроссовки|белые кроссовки}. = She wears white sneakers.
+Она носит {белые кроссовки|белые кроссовки|бе'лую кроссо'вку, бе'лых кроссо'вок, бе'лыми кроссо'вками}. = She wears white sneakers.
 Мы видели {новый отдел|новый отдел}. = We saw the new department.
-Он купил {зелёный галстук|зелёный галстук}. = He bought a green tie.
+Он купил {зелёный галстук|зелёный галстук|зелёного га'лстука, зелёным га'лстуком, зелёном га'лстуке}. = He bought a green tie.
 Я читаю {интересную книгу|интересная книга}. = I am reading an interesting book.
 Она хочет купить {дорогие сапоги|дорогие сапоги}. = She wants to buy expensive boots.
 Дайте, пожалуйста, {синюю ручку|синяя ручка}. = A blue pen, please.
@@ -116,7 +116,7 @@
 Какого цвета галстук? — {Синий|синий}. = What color is the tie? — Blue.
 Какого цвета юбка? — {Красная|красный}. = What color is the skirt? — Red.
 Какого цвета платье? — {Белое|белый}. = What color is the dress? — White.
-Какого цвета брюки? — {Чёрные|чёрный}. = What color are the trousers? — Black.
+Какого цвета брюки? — {Чёрные|чёрный}. = What color are the pants? — Black.
 У меня {серый|серый} костюм. = I have a gray suit.
 У неё {жёлтая|жёлтый} футболка. = She has a yellow T-shirt.
 Это {зелёное|зелёный} пальто. = This is a green overcoat.
@@ -166,7 +166,7 @@
 {Старший|старший} брат купил костюм. = The elder brother bought a suit.
 У неё есть {младший|младший} брат. = She has a younger brother.
 
-# conj8 | Покупаю, продаю | {Покупать}: {покупаю}, {покупаешь}, {покупают}. {Продавать} loses {-ва-}: {продаю}, {продаёшь}, {продаёт}, {продаём}, {продаёте}, {продают}.
+# conj8 | Покупаю, продаю | {Покупать}: {покупаю}, {покупаешь}, {покупают}. {Продавать} loses {-ва-}: {продаю}, {продаёшь}, {продаёт}, {продаём}, {продаёте}, {продают}. {Хотеть} is mixed: {хочу}, {хочешь}, {хочет}, but {хотим}, {хотите}, {хотят}.
 Я {покупаю|покупать} одежду в этом магазине. = I buy clothes in this store.
 Где ты {покупаешь|покупать} обувь? = Where do you buy footwear?
 Она {покупает|покупать} новое платье. = She is buying a new dress.
@@ -188,14 +188,14 @@
 Они {продают|продавать} одежду и обувь. = They sell clothing and footwear.
 
 # pl.only | Брюки, туфли, сапоги: in the plural | Things worn in pairs are named in the plural ({брюки} has no singular at all), so adjectives and verbs with them are plural too: {новые брюки}, {брюки были}.
-Мои брюки {новые|новый}. = My trousers are new.
+Мои брюки {новые|новый}. = My pants are new.
 Эти туфли {дорогие|дорогой}. = These shoes are expensive.
 Твои сапоги {красивые|красивый}. = Your boots are beautiful.
 Его ботинки {старые|старый}. = His boots are old.
-Брюки {были|быть} слишком большие. = The trousers were too big.
+Брюки {были|быть} слишком большие. = The pants were too big.
 Туфли {были|быть} в отделе обуви. = The shoes were in the footwear department.
 Мои кроссовки {белые|белый}. = My sneakers are white.
-Эти брюки {серые|серый}. = These trousers are gray.
+Эти брюки {серые|серый}. = These pants are gray.
 Где {были|быть} мои сапоги? = Where were my boots?
 У неё {чёрные|чёрный} туфли. = She has black shoes.
 Ваши ботинки {коричневые|коричневый}? = Are your boots brown?
@@ -204,7 +204,7 @@
 Где мои {новые|новый} сапоги? = Where are my new boots?
 Мои новые кроссовки {синие|синий}. = My new sneakers are blue.
 
-# est8 | У вас есть…? | «To have» is {у} + genitive pronoun + {есть}, and the thing you have stays in the nominative: {у меня есть серый костюм}.
+# est8 | У вас есть…? | «To have» is {у} + genitive pronoun + {есть}, and the thing you have stays in the nominative: {у меня есть серый костюм}. After {у} the pronouns {его}, {её}, {их} take н-: {у него}, {у неё}, {у них}.
 У {вас|вы} есть серый костюм? = Do you have a gray suit?
 У {меня|я} есть новое пальто. = I have a new overcoat.
 У {нас|мы} есть разные размеры. = We have various sizes.
@@ -213,7 +213,7 @@
 У {них|они} есть большой магазин. = They have a big store.
 У {тебя|ты} есть тёплая одежда? = Do you have warm clothing?
 У вас есть {белая рубашка|белая рубашка}? = Do you have a white shirt?
-У меня есть {синие брюки|синие брюки}. = I have blue trousers.
+У меня есть {синие брюки|синие брюки}. = I have blue pants.
 У нас есть {красное платье|красное платье}. = We have a red dress.
 У него есть {старший брат|старший брат}. = He has an older brother.
 У неё есть {младшая сестра|младшая сестра}. = She has a younger sister.

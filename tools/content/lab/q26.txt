@@ -70,7 +70,7 @@ x A trip to the sea.
 x They saw a film after all.
 ! «В итоге» gives the outcome, and «лучший вечер за месяц» the judgement. The cinema and the park both fell through.
 
-[purpose] Объявление в клубе: «Шахматный турнир переносится на 15 мая. Те, кто уже записался, повторно записываться не нужно. Новые участники могут записаться до 10 мая».
+[purpose] Объявление в клубе: «Шахматный турнир переносится на 15 мая. Тем, кто уже записался, повторно записываться не нужно. Новые участники могут записаться до 10 мая».
 = A notice at the club: "The chess tournament is being moved to May 15. Those who have already signed up need not sign up again. New participants can sign up until May 10."
 ? Why does the notice mention those who have already signed up?
 + To tell them that their registration remains valid.

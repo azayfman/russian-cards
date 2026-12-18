@@ -4,10 +4,10 @@
 # v.clock | What time is it? | Asking the time and telling it: час, два часа, пять часов, утра, дня, вечера, ночи
 
 R: Ты не знаешь, который час?
-r: [Ты не знаешь|Вы не знаете|Ты знаешь|Вы знаете] который (сейчас) час
+r: [Ты не знаешь|Вы не знаете|Ты знаешь|Вы знаете|Не знаешь|Не знаете] который (сейчас) час
+r: [Ты не знаешь|Вы не знаете|Ты знаешь|Вы знаете|Не знаешь|Не знаете] сколько (сейчас) времени
 E: Do you know what time it is?
-e: Do you (happen to) know what time it is
-e: Do you know what the time is
+e: Do you (happen to) know [what time it is|what the time is|the time]
 D: 1
 W: 28
 
@@ -21,8 +21,8 @@ D: 1
 W: 31
 
 R: В Москве сейчас пять часов.
-r: {в Москве ; сейчас [пять|5] часов}
-r: Сейчас в Москве [пять|5] часов
+r: {в Москве ; сейчас [пять|5] (часов)}
+r: Сейчас в Москве [пять|5] (часов)
 E: It's five o'clock in Moscow now.
 e: It is (now) [five|five o'clock|5:00] in Moscow
 e: It is [five|five o'clock|5:00] [now|right now] in Moscow
@@ -38,27 +38,30 @@ r: (Сейчас) (ещё) только [два|2] часа [а|но|и] уже 
 E: It's only two o'clock, and it's already so hot!
 e: It is [only|just] [two|two o'clock|2:00] [and|but] it is already [so|this] hot
 e: It is [only|just] [two|two o'clock|2:00] [and|but] it is [so|this] hot already
+e: It is [only|just] [two|two o'clock|2:00] [and|but] already [so|this] hot
 D: 2
 W: 29 21
 
 R: Сейчас час дня, а я ещё не обедал.
-r: (Сейчас) час дня [а|но] я ещё не [обедал|обедала]
+r: (Сейчас) (1) час дня [а|но] я [ещё|до сих пор] не [обедал|обедала]
 E: It's one p.m., and I haven't had lunch yet.
 e: It is (now) [one|one o'clock|1:00] [p.m.|in the afternoon] [and|but] I have not [had|eaten] lunch yet
 e: It is (now) [one|one o'clock|1:00] [p.m.|in the afternoon] [and|but] I still have not [had|eaten] lunch
+e: It is (now) [one|one o'clock|1:00] [p.m.|in the afternoon] [and|but] I did not [have|eat] lunch yet
 D: 2
 W: 33
 
 R: Сейчас час ночи, а соседи опять играют на рояле.
-r: (Сейчас) час ночи [а|и] [соседи|наши соседи|мои соседи] опять играют на рояле
+r: (Сейчас) (1) час ночи [а|и|но] [соседи|наши соседи|мои соседи] опять играют на рояле
 E: It's one a.m., and the neighbors are playing the piano again.
-e: It is (now) [one|one o'clock|1:00] [a.m.|in the morning|at night] [and|but] [the|our|my] neighbors are playing the [piano|grand piano] again
-e: It is (now) [one|one o'clock|1:00] [a.m.|in the morning|at night] [and|but] [the|our|my] neighbors are again playing the [piano|grand piano]
+e: It is (now) [one|one o'clock|1:00] [a.m.|in the morning|at night] [and|but] [the|our|my] neighbors are playing [the piano|piano|the grand piano] again
+e: It is (now) [one|one o'clock|1:00] [a.m.|in the morning|at night] [and|but] [the|our|my] neighbors are again playing [the piano|piano|the grand piano]
 D: 2
 W: 34 42 23 24
 
 R: Когда в Монтерее шесть часов вечера, в Москве уже утро.
 r: Когда в Монтерее [шесть|6] (часов) вечера в Москве уже утро
+r: В Москве уже утро когда в Монтерее [шесть|6] (часов) вечера
 E: When it's six p.m. in Monterey, it's already morning in Moscow.
 e: When it is [six|six o'clock|6:00] [p.m.|in the evening] in Monterey [it is already morning in Moscow|it is morning in Moscow already|in Moscow it is already morning]
 e: It is already morning in Moscow when it is [six|six o'clock|6:00] [p.m.|in the evening] in Monterey
@@ -70,7 +73,7 @@ W: 32
 R: Во сколько ты обычно встаёшь?
 r: [Во сколько|В котором часу] [ты обычно встаёшь|вы обычно встаёте]
 E: What time do you usually get up?
-e: [What time|At what time] do you usually get up
+e: [What time|At what time] do you [usually|normally] get up
 D: 1
 W: 7
 
@@ -90,16 +93,18 @@ D: 1
 W: 60 35
 
 R: В субботу мы обедали в два часа.
-r: {в субботу ; мы обедали в [два|2] часа}
-r: Мы в субботу обедали в [два|2] часа
+r: {в субботу ; мы обедали в [два|2] (часа)}
+r: Мы в субботу обедали в [два|2] (часа)
+r: Мы обедали в субботу в [два|2] (часа)
 E: On Saturday we had lunch at two.
-e: {On Saturday ; we [had|ate] lunch at [two|two o'clock|2:00]}
-e: We [had|ate] lunch on Saturday at [two|two o'clock|2:00]
+e: {On Saturday ; we [had|ate] lunch at [two|two o'clock|2:00|two p.m.|2:00 p.m.|two in the afternoon]}
+e: We [had|ate] lunch on Saturday at [two|two o'clock|2:00|two p.m.|2:00 p.m.|two in the afternoon]
 D: 2
 W: 8
 
 R: Наш поезд в Москву в час ночи.
-r: [Наш поезд|У нас поезд] в Москву в час ночи
+r: [Наш поезд|У нас поезд] в Москву (идёт) в (1) час ночи
+r: Поезд в Москву у нас в (1) час ночи
 E: Our train to Moscow is at one a.m.
 e: Our train to Moscow [is|leaves|departs] at [one|one o'clock|1:00] [a.m.|in the morning|at night]
 e: We have a train to Moscow at [one|one o'clock|1:00] [a.m.|in the morning|at night]
@@ -108,14 +113,15 @@ W: 13
 
 R: Мы летим в Москву в шесть часов утра.
 r: {мы летим в Москву ; в [шесть|6] (часов) утра}
+r: Мы в [шесть|6] (часов) утра летим в Москву
 E: We're flying to Moscow at six a.m.
 e: {we [are flying|fly] to Moscow ; at [six|six o'clock|6:00] [a.m.|in the morning]}
 D: 2
 W: 10 35
 
 R: В воскресенье мы едем на озеро в час дня.
-r: {в воскресенье ; мы едем на озеро в час дня}
-r: [В воскресенье в час дня мы едем на озеро|Мы в воскресенье едем на озеро в час дня]
+r: {в воскресенье ; мы едем на озеро в (1) час дня}
+r: [В воскресенье в (1) час дня мы едем на озеро|Мы в воскресенье едем на озеро в (1) час дня|Мы едем на озеро в воскресенье в (1) час дня]
 E: On Sunday we're going to the lake at one p.m.
 e: {on Sunday ; we are [going|driving|heading] to the lake at [one|one o'clock|1:00] [p.m.|in the afternoon]}
 e: We are [going|driving|heading] to the lake on Sunday at [one|one o'clock|1:00] [p.m.|in the afternoon]
@@ -126,6 +132,7 @@ W: 12 40
 R: Каждую пятницу в шесть часов вечера мы играем в видеоигры.
 r: {каждую пятницу в [шесть|6] (часов) вечера ; мы играем в видеоигры}
 r: Каждую пятницу мы играем в видеоигры в [шесть|6] (часов) вечера
+r: Мы каждую пятницу в [шесть|6] (часов) вечера играем в видеоигры
 E: Every Friday at six p.m. we play video games.
 e: {[every Friday|on Fridays] at [six|six o'clock|6:00] [p.m.|in the evening] ; we play [video games|videogames]}
 e: [Every Friday|On Fridays] we play [video games|videogames] at [six|six o'clock|6:00] [p.m.|in the evening]
@@ -136,16 +143,16 @@ W: 11 23 25
 # v.food | Food and drink | What people eat and drink, and buying groceries
 
 R: Не пей холодную воду!
-r: [Не пей|Не пейте] холодную воду
+r: [Не пей|Не пейте] [холодную воду|холодной воды]
 E: Don't drink cold water!
 e: Do not drink (the) cold water
 D: 1
 W: 45 58 14
 
 R: Здесь очень вкусное мясо.
-r: [Здесь|Тут] очень вкусное мясо
-r: Мясо [здесь|тут] очень вкусное
-r: [Здесь|Тут] мясо очень вкусное
+r: [Здесь|Тут] очень [вкусное|хорошее] мясо
+r: Мясо [здесь|тут] очень [вкусное|хорошее]
+r: [Здесь|Тут] мясо очень [вкусное|хорошее]
 E: The meat here is very good.
 e: The meat here is very [good|tasty|delicious]
 e: The meat is very [good|tasty|delicious] here
@@ -156,14 +163,19 @@ W: 39
 
 R: Бабушка всегда пьёт чай в пять часов.
 r: [Бабушка|Моя бабушка|Наша бабушка] всегда [пьёт чай в [пять|5] часов|в [пять|5] часов пьёт чай]
+r: [Бабушка|Моя бабушка|Наша бабушка] в [пять|5] часов всегда пьёт чай
+r: В [пять|5] часов [бабушка|моя бабушка|наша бабушка] всегда пьёт чай
 E: Grandma always drinks tea at five o'clock.
-e: [Grandma|Grandmother|Granny|My grandmother|My grandma|Our grandmother|Our grandma] always [drinks|has] tea at [five|five o'clock|5:00]
+e: [Grandma|Grandmother|Granny|My grandmother|My grandma|Our grandmother|Our grandma] always [drinks|has] tea at [five|five o'clock|5:00|five p.m.|5:00 p.m.|five in the afternoon]
+e: At [five|five o'clock|5:00] [Grandma|Grandmother|Granny|my grandmother|my grandma|our grandmother|our grandma] always [drinks|has] tea
 D: 2
 W: 9 45 59
 
 R: Каждую субботу мы покупаем продукты на рынке.
 r: {каждую субботу ; мы покупаем продукты на рынке}
 r: Мы каждую субботу покупаем продукты на рынке
+r: [Каждую субботу мы|Мы каждую субботу] на рынке покупаем продукты
+r: Мы покупаем продукты каждую субботу на рынке
 E: Every Saturday we buy groceries at the market.
 e: {[every Saturday|on Saturdays] ; we [buy|get] (our) groceries at [the|a] market}
 e: {[every Saturday|on Saturdays] ; we do our grocery shopping at [the|a] market}
@@ -172,6 +184,7 @@ W: 50
 
 R: В магазине Анна купила хлеб, рыбу и сок.
 r: {в магазине ; Анна купила хлеб рыбу и сок}
+r: Анна [в магазине купила|купила в магазине] хлеб рыбу и сок
 E: At the store Anna bought bread, fish and juice.
 e: {[at|in] the [store|shop] ; Anna bought (some) bread (some) fish and (some) juice}
 D: 2
@@ -179,6 +192,7 @@ W: 56 51 52
 
 R: На пляже мы ели бутерброды и пили сок.
 r: {на пляже ; мы ели бутерброды и пили сок}
+r: Мы на пляже ели бутерброды и пили сок
 E: On the beach we ate sandwiches and drank juice.
 e: {[on|at] the beach ; we [ate (some) sandwiches and drank (some) juice|were eating sandwiches and drinking juice|had (some) sandwiches and (some) juice|ate (some) sandwiches and had (some) juice]}
 D: 2
@@ -186,6 +200,7 @@ W: 2 19 45 47 52
 
 R: Я не люблю овсяную кашу, а мой брат ест её каждое утро.
 r: Я не люблю [овсяную кашу|овсянку] [а|но] (мой) брат [ест её каждое утро|каждое утро её ест|каждое утро ест её]
+r: Мне не нравится [овсяная каша|овсянка] [а|но] (мой) брат [ест её каждое утро|каждое утро её ест|каждое утро ест её]
 E: I don't like oatmeal, but my brother eats it every morning.
 e: I [do not like|dislike] oatmeal [but|while|whereas] my brother [eats|has] it [every|each] morning
 D: 3
@@ -197,20 +212,23 @@ R: Этот теплоход плывёт на остров.
 r: Этот теплоход [плывёт|идёт] на остров
 E: This ship is sailing to the island.
 e: This [ship|motor ship|boat|vessel] is [sailing|going|heading] to the island
+e: This [ship|motor ship|boat|vessel] is [sailing|heading] for the island
 D: 1
 W: 54 46
 
 R: В субботу мы плавали на лодке.
-r: {в субботу ; мы плавали на лодке}
-r: Мы в субботу плавали на лодке
+r: {в субботу ; мы [плавали|катались] на лодке}
+r: Мы в субботу [плавали|катались] на лодке
+r: Мы [плавали|катались] в субботу на лодке
 E: On Saturday we went boating.
 e: {on Saturday ; we [went boating|went out in a boat|went out on a boat|went out on the boat|went for a boat ride|were out in a boat|were out on a boat]}
 D: 1
 W: 36 46
 
 R: Зимой я плаваю в бассейне, а летом в озере.
-r: [Зимой я плаваю|Я зимой плаваю|Я плаваю зимой] в бассейне [а|и] летом [в озере|на озере]
+r: [Зимой я плаваю|Я зимой плаваю|Я плаваю зимой] в бассейне а летом [в озере|на озере]
 r: [Зимой я плаваю|Я зимой плаваю] в бассейне [а|и] летом [я плаваю|плаваю] [в озере|на озере]
+r: Я плаваю в бассейне зимой а [в озере|на озере] летом
 E: In winter I swim in the pool, and in summer in the lake.
 e: In (the) winter I swim in [the|a] [pool|swimming pool] [and|but|while] in (the) summer (I swim) in [the|a] lake
 e: I swim in [the|a] [pool|swimming pool] in (the) winter and in [the|a] lake in (the) summer
@@ -219,17 +237,19 @@ W: 0 46 40
 
 R: Дети весь день играли на пляже.
 r: {весь день ; дети играли на пляже}
-r: Дети весь день играли на пляже
+r: Дети [весь день играли на пляже|играли весь день на пляже]
 E: The children played on the beach all day.
-e: {(the) [children|kids] [played|were playing] [on|at] the beach ; [all day|all day long|the whole day]}
+e: {(the) [children|kids] [played|were playing] [on|at] the beach ; [all day|all day long|the whole day|the entire day]}
+e: (The) [children|kids] [played|were playing] [all day|all day long|the whole day|the entire day] [on|at] the beach
 D: 2
 W: 6 23 47
 
 R: В озере вода тёплая, а в океане холодная.
-r: [В озере вода тёплая|Вода в озере тёплая|В озере тёплая вода] [а|но] [в океане холодная|в океане вода холодная|вода в океане холодная]
+r: [В озере вода тёплая|Вода в озере тёплая|В озере тёплая вода] [а|но] [в океане холодная|в океане она холодная|в океане вода холодная|вода в океане холодная]
 E: The water in the lake is warm, but in the ocean it's cold.
 e: [The water in the lake|The lake water] is warm [but|while|and] [in the ocean it is cold|the water in the ocean is cold|the ocean water is cold|it is cold in the ocean]
 e: In the lake the water is warm [but|while|and] in the ocean it is cold
+e: The water is warm in the lake [but|while|and] in the ocean it is cold
 D: 2
 W: 14 40 55 41 58
 
@@ -237,6 +257,8 @@ R: В Монтерее холодный океан, поэтому люди та
 r: [В Монтерее холодный океан|В Монтерее океан холодный|Океан в Монтерее холодный] поэтому [люди там редко плавают|там люди редко плавают|люди редко там плавают|там редко плавают]
 E: The ocean in Monterey is cold, so people rarely swim there.
 e: [The ocean in Monterey|In Monterey the ocean] is cold [so|and so|which is why|that is why] people [rarely|seldom] swim [there|in it]
+e: The ocean is cold in Monterey [so|and so|which is why|that is why] people [rarely|seldom] swim there
+e: Monterey has a cold ocean [so|and so|which is why|that is why] people [rarely|seldom] swim [there|in it]
 D: 3
 W: 41 58 46
 
@@ -260,7 +282,7 @@ D: 1
 W: 53
 
 R: Это было очень жаркое лето, и мы часто плавали в озере.
-r: [Это было очень жаркое лето|Лето было очень жаркое] и мы часто плавали [в озере|на озере]
+r: [Это было очень жаркое лето|Было очень жаркое лето|Лето было очень жаркое|Лето было очень жарким] и мы часто плавали [в озере|на озере]
 E: It was a very hot summer, and we often swam in the lake.
 e: [It|That] was a very hot summer [and|so] we often [swam|went swimming] in the lake
 e: The summer was very hot [and|so] we often [swam|went swimming] in the lake
@@ -268,8 +290,8 @@ D: 2
 W: 20 46 40
 
 R: Зимой в Москве везде снег.
-r: {зимой ; в Москве везде снег}
-r: В Москве зимой везде снег
+r: {зимой ; в Москве везде (лежит) снег}
+r: В Москве зимой везде (лежит) снег
 E: In winter there is snow everywhere in Moscow.
 e: {in (the) winter ; there is snow everywhere in Moscow}
 e: In Moscow there is snow everywhere in (the) winter
@@ -278,17 +300,17 @@ D: 2
 W: 4
 
 R: Вчера было очень жарко, и мы весь день были на пляже.
-r: Вчера было очень жарко и мы [весь день были на пляже|были на пляже весь день]
+r: Вчера было очень жарко и мы [весь день были на пляже|были на пляже весь день|были весь день на пляже]
 E: Yesterday it was very hot, and we were at the beach all day.
-e: [Yesterday it was very hot|It was very hot yesterday] [and|so] we were [at|on] the beach [all day|the whole day|all day long]
-e: [Yesterday it was very hot|It was very hot yesterday] [and|so] we spent [all day|the whole day] [at|on] the beach
+e: [Yesterday it was very hot|It was very hot yesterday] [and|so] we were [at|on] the beach [all day|the whole day|all day long|the entire day]
+e: [Yesterday it was very hot|It was very hot yesterday] [and|so] we spent [all day|the whole day|the entire day] [at|on] the beach
 D: 3
 W: 21 6 47
 
 # v.weekend | Weekends and free time | Days off, free time, tickets, bikes and games
 
 R: Где ты был в выходные?
-r: [Где ты был|Где ты была|Где вы были] в выходные (дни)
+r: [Где ты был|Где ты была|Где вы были] [в выходные (дни)|на выходных]
 E: Where were you on the weekend?
 e: Where were you [on the|over the|at the|this] weekend
 D: 1
@@ -297,6 +319,7 @@ W: 18
 R: Завтра у меня выходной.
 r: {завтра ; у меня выходной (день)}
 r: У меня завтра выходной (день)
+r: Завтра мой выходной (день)
 E: Tomorrow is my day off.
 e: Tomorrow is my day off
 e: {tomorrow ; I [have [a|the] day off|am off]}
@@ -306,22 +329,23 @@ D: 1
 W: 17
 
 R: Что вы делаете в свободное время?
-r: Что [вы делаете|ты делаешь] в свободное время
+r: Что [вы делаете|ты делаешь] в (своё) свободное время
 E: What do you do in your free time?
 e: What do you do [in|with] your [free|spare] time
 D: 1
 W: 16 15
 
 R: У тебя есть билет на игру?
-r: [У тебя|У вас] (есть) билет на игру
+r: [У тебя|У вас] есть билет на игру
+r: Есть у [тебя|вас] билет на игру
 E: Do you have a ticket to the game?
-e: Do you have a ticket [to|for] the game
-e: Have you got a ticket [to|for] the game
+e: Do you have a ticket [to|for] the [game|match]
+e: Have you got a ticket [to|for] the [game|match]
 D: 1
 W: 1 22
 
 R: Мой брат ездит на работу на велосипеде.
-r: (Мой) брат ездит [на работу на велосипеде|на велосипеде на работу]
+r: (Мой) брат [ездит на работу на (своём) велосипеде|ездит на (своём) велосипеде на работу|на работу ездит на (своём) велосипеде|на (своём) велосипеде ездит на работу]
 E: My brother rides his bike to work.
 e: My brother rides [his|a] [bike|bicycle] to work
 e: My brother takes his [bike|bicycle] to work
@@ -331,7 +355,8 @@ D: 2
 W: 5
 
 R: Мой сосед всё время играет в видеоигры.
-r: (Мой) сосед [всё время играет в видеоигры|играет в видеоигры всё время]
+r: (Мой) сосед [всё время играет в видеоигры|играет в видеоигры всё время|всегда играет в видеоигры]
+r: (Моя) соседка [всё время играет в видеоигры|играет в видеоигры всё время|всегда играет в видеоигры]
 E: My neighbor plays video games all the time.
 e: My [neighbor|roommate] [plays|is playing] [video games|videogames] all the time
 e: My [neighbor|roommate] [always plays|is always playing] [video games|videogames]
@@ -340,25 +365,26 @@ W: 15 6 23 25
 
 R: Утром мы плавали в озере, а потом отдыхали на пляже.
 r: [Утром мы|Мы утром] плавали [в озере|на озере] [а|и] потом (мы) отдыхали на пляже
+r: Мы плавали [в озере|на озере] утром [а|и] потом (мы) отдыхали на пляже
 E: In the morning we swam in the lake, and then we relaxed on the beach.
-e: In the morning we [swam|went swimming] in the lake [and then|and after that|then|and then we|and after that we|then we|after that we] [relaxed|rested] [on|at] the beach
-e: We [swam|went swimming] in the lake in the morning [and then|and after that|then|and then we|and after that we|then we|after that we] [relaxed|rested] [on|at] the beach
+e: In the morning we [swam|went swimming] in the lake [and then|and after that|then|and then we|and after that we|then we|after that we|and afterward|and afterward we|afterward we] [relaxed|rested] [on|at] the beach
+e: We [swam|went swimming] in the lake in the morning [and then|and after that|then|and then we|and after that we|then we|after that we|and afterward|and afterward we|afterward we] [relaxed|rested] [on|at] the beach
 D: 3
 W: 49 46 40 44 47
 
 # mix | Mixed review | This lesson's words with the past tense, motion verbs and the prepositional case
 
 R: Вы плавали в Чёрном море?
-r: [Ты плавал|Ты плавала|Вы плавали] в Чёрном море
+r: [Ты (когда-нибудь) плавал|Ты (когда-нибудь) плавала|Вы (когда-нибудь) плавали] в Чёрном море
 E: Have you swum in the Black Sea?
 e: [Have you (ever) swum|Did you (ever) swim|Have you ever gone swimming|Have you ever been swimming] in the Black Sea
 D: 1
 W: 46 38
 
 R: Извините, это моё место.
-r: [Извините|Извини|Простите] это моё место
+r: [Извините|Извини|Простите|Прости] (но) это моё место
 E: Excuse me, this is my seat.
-e: [Excuse me|Sorry|I am sorry] [this|that] is my [seat|place]
+e: [Excuse me|Sorry|I am sorry] (but) [this|that] is my [seat|place]
 D: 1
 W: 37
 
@@ -379,15 +405,18 @@ D: 2
 W: 48 42 47
 
 R: Я помню наш последний отдых на озере.
+r: Я помню наш [последний|прошлый] отдых [на озере|у озера]
 E: I remember our last vacation at the lake.
 e: I remember our last vacation [at|on|by] the lake
 D: 2
 W: 48 43 40
 
 R: Когда я жил в Монтерее, я каждые выходные плавал в океане.
-r: Когда [я жил в Монтерее я каждые выходные плавал|я жила в Монтерее я каждые выходные плавала] в океане
+r: Когда [я жил в Монтерее (я) каждые выходные плавал|я жила в Монтерее (я) каждые выходные плавала] в океане
 r: Когда [я жил в Монтерее каждые выходные я плавал|я жила в Монтерее каждые выходные я плавала] в океане
 r: Когда [я жил в Монтерее я плавал|я жила в Монтерее я плавала] в океане каждые выходные
+r: [Я каждые выходные плавал в океане когда (я) жил|Я каждые выходные плавала в океане когда (я) жила] в Монтерее
+r: [Я плавал в океане каждые выходные когда (я) жил|Я плавала в океане каждые выходные когда (я) жила] в Монтерее
 E: When I lived in Monterey, I swam in the ocean every weekend.
 e: When I [lived|was living|used to live] in Monterey I [swam|used to swim|would swim|went swimming|used to go swimming] in the ocean every weekend
 e: When I [lived|was living|used to live] in Monterey every weekend I [swam|used to swim|would swim|went swimming|used to go swimming] in the ocean
@@ -396,7 +425,8 @@ D: 3
 W: 18 46 41
 
 R: На остров мы плыли на теплоходе, а домой летели на вертолёте.
-r: [На остров мы плыли на теплоходе|Мы плыли на остров на теплоходе|Мы плыли на теплоходе на остров] [а|и] [домой летели на вертолёте|домой мы летели на вертолёте|летели домой на вертолёте|мы летели домой на вертолёте]
+r: [На остров мы плыли на теплоходе|Мы плыли на остров на теплоходе|Мы плыли на теплоходе на остров] а [домой летели на вертолёте|домой мы летели на вертолёте|летели домой на вертолёте]
+r: [На остров мы плыли на теплоходе|Мы плыли на остров на теплоходе|Мы плыли на теплоходе на остров] и [домой летели на вертолёте|домой мы летели на вертолёте|летели домой на вертолёте|мы летели домой на вертолёте]
 E: We sailed to the island on a ship and flew home by helicopter.
 e: We [sailed|went|traveled|got] to the island [on a ship|by ship|on a motor ship|by boat|on a boat] [and|but] (we) flew home [by helicopter|in a helicopter]
 e: We took a [ship|boat] to the island [and|but] (we) flew home [by helicopter|in a helicopter]

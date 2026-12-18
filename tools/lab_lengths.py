@@ -1,11 +1,13 @@
 """How often does the length of a choice give the answer away?
 
-A reader who notices that the best answer is usually the longest choice can score well without reading.
-This lists, for the passage and quick-read sources in tools/content/lab, how often the best answer (+) is
-the longest of the four and how often the weaker one (~) is the shortest. By chance each would be 25%.
+A reader who notices that the best answer is usually the longest choice, or the second longest, can score well
+without reading. This lists, for the passage and quick-read sources in tools/content/lab, where the best answer (+)
+falls when the four choices are ranked by length (1 the longest, 4 the shortest), how often + and the tempting - are
+the two longest, and how often the weaker ~ is the shortest. By chance each rank would be 25%, the two longest
+being + and - about 17%; "always pick the second longest" scores the share of + at rank 2.
 
-  python tools/lab_lengths.py                 the share for every file
-  python tools/lab_lengths.py px2.txt e1.txt  the questions of those files where + is the longest, with line numbers
+  python tools/lab_lengths.py                 the shares for every file
+  python tools/lab_lengths.py px2.txt e1.txt  the questions of those files where + is the longest or second longest, with line numbers
   python tools/lab_lengths.py --apply fixes.txt   rewrite choices: one per line, "file.txt:LINE | new choice text"
                                                   (the reason after // is kept unless the new text brings its own)
 """
@@ -24,11 +26,20 @@ def questions(path):
         elif t.startswith('@') or not t.strip(): cur = None if t.startswith('@') else cur
     return [q for q in out if len(q['c']) == 4]
 
+def rank(q, r):      # 1 for the longest choice; a tie counts against the role
+    L = {x: len(q['c'][x][1]) for x in ROLES}
+    return 1 + sum(1 for x in ROLES if x != r and L[x] > L[r])
 def share(qs):
     n = len(qs) or 1
-    best = sum(1 for q in qs if len(q['c']['+'][1]) >= max(len(c[1]) for c in q['c'].values()))
+    best = sum(1 for q in qs if rank(q, '+') == 1)
     weak = sum(1 for q in qs if len(q['c']['~'][1]) <= min(len(c[1]) for c in q['c'].values()))
     return best, weak, n
+def ranks(qs):
+    """[+ at rank 1, 2, 3, 4], + and - the two longest, ~ the shortest, number of questions"""
+    r = [0, 0, 0, 0]
+    for q in qs: r[min(rank(q, '+'), 4) - 1] += 1
+    top2 = sum(1 for q in qs if {x for x in ROLES if rank(q, x) <= 2} == {'+', '-'})
+    return r, top2, share(qs)[1], len(qs) or 1
 
 def main():
     args = sys.argv[1:]
@@ -56,17 +67,18 @@ def main():
             qs = questions(os.path.join(SRC, name)); skip = 0
             for q in qs:
                 L = {r: len(q['c'][r][1]) for r in ROLES}
-                if L['+'] < max(L.values()): continue
-                print(f"{name} {q['q']}")
+                if rank(q, '+') > 2: continue
+                print(f"{name} {q['q']}   (+ is the {'longest' if rank(q, '+') == 1 else 'second longest'})")
                 for r in ROLES: print(f"  {q['c'][r][0]} {r} ({L[r]}) {q['c'][r][1]}" + (f"  // {q['c'][r][2]}" if r != '+' else ''))
-            b, w, n = share(qs); print(f'-- {name}: + is the longest in {b} of {n}, ~ is the shortest in {w} of {n}\n')
+            r, t2, w, n = ranks(qs); print(f'-- {name}: + by length rank {r[0]}/{r[1]}/{r[2]}/{r[3]} of {n}, + and - the two longest in {t2}, ~ the shortest in {w}\n')
         return
-    tot = [0, 0, 0]
+    tot = [0, 0, 0, 0, 0, 0, 0]
+    line = lambda name, r, t2, w, n: print(f"{name:12} {n:4} questions   + at rank 1 {r[0] / n:4.0%}  2 {r[1] / n:4.0%}  3 {r[2] / n:4.0%}  4 {r[3] / n:4.0%}   +- the two longest {t2 / n:4.0%}   ~ shortest {w / n:4.0%}")
     for p in sorted(glob.glob(os.path.join(SRC, '*.txt'))):
         name = os.path.basename(p)
         if name[0] not in 'pleq': continue
-        b, w, n = share(questions(p)); tot = [tot[0] + b, tot[1] + w, tot[2] + n]
-        print(f'{name:12} {n:4} questions   + longest {b / n:5.0%}   ~ shortest {w / n:5.0%}')
-    print(f"{'all':12} {tot[2]:4} questions   + longest {tot[0] / tot[2]:5.0%}   ~ shortest {tot[1] / tot[2]:5.0%}")
+        r, t2, w, n = ranks(questions(p)); tot = [a + b for a, b in zip(tot, r + [t2, w, n])]
+        line(name, r, t2, w, n)
+    line('all', tot[:4], tot[4], tot[5], tot[6] or 1)
 
 main()
