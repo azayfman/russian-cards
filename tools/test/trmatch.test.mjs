@@ -15,6 +15,7 @@ eq(norm('en', 'I have one brother and two sisters'), ['i', 'have', '1', 'brother
 eq(norm('en', 'nineteen eighty-four'), ['19', '84'], 'two numbers side by side');
 eq(norm('en', '1,500 rubles at 7:30 p.m.'), ['1500', 'rubles', 'at', '7', '30', 'pm'], 'digits, time, a.m.');
 eq(norm('en', 'My favourite colour is grey'), ['my', 'favorite', 'color', 'is', 'gray'], 'British spelling');
+eq(norm('en', 'Five roubles and ten kopeks'), ['5', 'rubles', 'and', '10', 'kopecks'], 'rouble = ruble');
 eq(norm('en', '“Okay,” she said — it’s alright.'), ['ok', 'she', 'said', 'it', 'is', 'all', 'right'], 'typographic quotes');
 eq(norm('ru', 'Ещё по-ру́сски, пожа́луйста!'), ['еще', 'по', 'русски', 'пожалуйста'], 'ru: ё, stress, hyphen');
 eq(norm('ru', 'Кто-то — мой брат?'), ['кто', 'то', 'мой', 'брат'], 'ru dash');

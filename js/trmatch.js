@@ -23,6 +23,7 @@ const EN_SPELL = {
   realise: 'realize', realised: 'realized', realises: 'realizes', recognise: 'recognize', recognised: 'recognized', recognises: 'recognizes', apologise: 'apologize', apologised: 'apologized',
   analyse: 'analyze', analysed: 'analyzed', practise: 'practice', practised: 'practiced', practising: 'practicing', licence: 'license', defence: 'defense', offence: 'offense',
   tyre: 'tire', tyres: 'tires', pyjamas: 'pajamas', aeroplane: 'airplane', aeroplanes: 'airplanes', moustache: 'mustache', storey: 'story', ageing: 'aging', cheque: 'check', cheques: 'checks',
+  rouble: 'ruble', roubles: 'rubles', kopek: 'kopeck', kopeks: 'kopecks', copeck: 'kopeck', copecks: 'kopecks', tsar: 'czar', tsars: 'czars',
   learnt: 'learned', dreamt: 'dreamed', spelt: 'spelled', burnt: 'burned', towards: 'toward', afterwards: 'afterward', whilst: 'while', amongst: 'among',
 };
 const N1 = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
