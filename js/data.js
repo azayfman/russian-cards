@@ -13,6 +13,9 @@ export let DICT = null;
 export const PRON = ['я', 'ты', 'он / она', 'мы', 'вы', 'они'], PSAY = ['я', 'ты', 'он', 'мы', 'вы', 'они'];
 export const CUSTOM0 = 1000;            // lesson numbers from here up are the user's own decks
 export const THEM0 = 101;               // thematic units are lessons 101..109
+export const OR_N = 900;                // the lesson number every Dictionary word carries (js/orus.js): clear of lessons, thematic units and the user's decks
+export const SRC = { or: null };        // set by js/orus.js while Dictionary mode is on: its deck, queue and wrong choices stand in for the course's
+export const live = id => SRC.or ? SRC.or.has(id) : !!CARDS[id];      // a card of the deck being studied: in Dictionary mode its words only
 
 const getJSON = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
 
@@ -72,9 +75,9 @@ export const ALL_LESSONS = () => D.mods.flatMap(m => m[1]);
 export const REV = n => (D.lessons[n] || {}).rev;
 export const customDecks = () => [{ id: CUSTOM0, name: 'My cards' }, ...ST.decks];
 export const isCustom = n => n >= CUSTOM0;
-export const lessonLabel = n => isCustom(n) ? '★' : n >= THEM0 ? 'T' + (n - 100) : String(n);
-export const lessonShort = n => isCustom(n) ? 'mine' : n >= THEM0 ? 'T' + (n - 100) : 'L' + n;
-export function lessonName(n) { if (isCustom(n)) { const d = customDecks().find(d => d.id === n); return d ? d.name : 'My cards'; } return (D.lessons[n] || {}).en || 'Lesson ' + n; }
+export const lessonLabel = n => n === OR_N ? 'D' : isCustom(n) ? '★' : n >= THEM0 ? 'T' + (n - 100) : String(n);
+export const lessonShort = n => n === OR_N ? 'Dictionary' : isCustom(n) ? 'mine' : n >= THEM0 ? 'T' + (n - 100) : 'L' + n;
+export function lessonName(n) { if (n === OR_N) return 'Dictionary'; if (isCustom(n)) { const d = customDecks().find(d => d.id === n); return d ? d.name : 'My cards'; } return (D.lessons[n] || {}).en || 'Lesson ' + n; }
 export const lessonRu = n => (D.lessons[n] || {}).ru || '';
 export const modOf = n => D.mods.findIndex(m => m[1].includes(n));
 export const hasVocab = n => !!(byL[n] && byL[n].length);
@@ -82,6 +85,7 @@ export const hasVocab = n => !!(byL[n] && byL[n].length);
 // Cards of a selection. sel = {lessons, types, status, extras, subs}; anything left out falls back to the settings.
 export function deckCards(sel, opts = {}) {
   sel = sel || {};
+  if (SRC.or && !sel.lessons) return SRC.or.deck(sel, opts);      // Dictionary mode: "the deck" is the Dictionary's, unless lessons are named
   const lessons = sel.lessons || S.lessons, types = sel.types || S.types, extras = sel.extras ?? S.extras, subs = sel.subs ?? S.subs;
   const out = [], seen = new Set(), seenKey = new Map(), seenVerb = new Set();
   const add = c => { if (seen.has(c.id)) return; if (S.dedupe && c.t === 'v') { const p = seenKey.get(c.key); if (p && p === c.en) return; seenKey.set(c.key, c.en); } seen.add(c.id); out.push(c); };

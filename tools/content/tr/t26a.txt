@@ -1,0 +1,427 @@
+# cmp | The comparative | Comparing two things with чем: forms in -ее, лучше, богаче, чаще; гораздо, ещё, более; чем ..., тем ...
+
+R: Рыбалка лучше, чем охота.
+r: Рыбалка лучше [чем охота|охоты]
+E: Fishing is better than hunting.
+D: 1
+W: 50 34
+
+R: Иван гораздо богаче, чем я.
+r: Иван [гораздо|намного] богаче [чем я|меня]
+r: Иван [гораздо|намного] более богатый, чем я
+E: Ivan is much richer than I am.
+e: [Ivan is|Ivan's] [much|a lot|far] [richer|wealthier] than [I am|me|I]
+D: 1
+W: 21 13
+
+R: Летом мы общаемся чаще, чем зимой.
+r: {Летом ; мы общаемся чаще} чем зимой
+r: Летом мы чаще общаемся, чем зимой
+r: Мы [летом общаемся чаще|летом чаще общаемся|чаще общаемся летом] чем зимой
+r: {Летом ; мы проводим время вместе чаще} чем зимой
+r: [Летом мы|Мы летом] чаще проводим время вместе, чем зимой
+r: Мы чаще проводим время вместе летом, чем зимой
+E: In the summer we hang out more often than in the winter.
+e: {[in the|in|during the] summer ; we [hang out|talk|talk to each other|chat|socialize|communicate|keep in touch] more [often|frequently|]} than [we do|] [in the|in|during the] winter
+e: {[in the|in|during the] summer ; we are in touch more [often|frequently|]} than [we are|] [in the|in|during the] winter
+D: 2
+W: 32
+
+R: Я хочу найти более интересное увлечение.
+r: [Я хочу|Хочу|Мне хочется] найти [себе|] [более интересное увлечение|более интересное хобби|увлечение поинтереснее|хобби поинтереснее]
+E: I want to find a more interesting hobby.
+e: I [want|would like] to find a more interesting [hobby|pastime]
+e: I [want|would like] to find a [hobby|pastime] that is more interesting
+D: 2
+W: 65
+
+R: Моя соседка милая, но её дочь ещё милее.
+r: [Моя|] соседка милая, [но|а] [её|] [дочь|дочка] [ещё милее|ещё более милая]
+E: My neighbor is sweet, but her daughter is even sweeter.
+e: My [neighbor is|neighbor's] sweet, [but|and] her [daughter is|daughter's] even sweeter
+e: My [neighbor is|neighbor's] nice, [but|and] her [daughter is|daughter's] even nicer
+e: My [neighbor is|neighbor's] lovely, [but|and] her [daughter is|daughter's] even lovelier
+D: 2
+W: 60 28
+
+R: Чем больше я узнаю о Москве, тем больше мне хочется туда поехать.
+r: Чем больше [я|] узнаю [о Москве|про Москву], тем [больше|сильнее] [мне хочется|я хочу|хочу] [туда поехать|поехать туда|туда съездить|съездить туда]
+E: The more I learn about Moscow, the more I want to go there.
+e: The more I [learn|find out] about Moscow, the more I [want|would like] to [go|travel] there
+e: The more I [learn|find out] about Moscow, the more I feel like going there
+D: 3
+W: 67 8
+
+# cmp.gen | Older than me: comparative + genitive | The genitive alone instead of чем: смелее меня, лучше любого кино; на четыре года for the difference
+
+R: Моя сестра смелее меня.
+r: [Моя|] сестра [смелее|храбрее] [меня|чем я]
+r: [Моя|] сестра более [смелая|храбрая], чем я
+E: My sister is braver than me.
+e: My [sister is|sister's] [braver|bolder|more courageous|more daring|more brave] than [me|I am|I]
+D: 1
+W: 54
+
+R: Твой брат выше тебя?
+r: [Твой|] брат выше [тебя|чем ты]
+r: [Ваш|] брат выше [вас|чем вы]
+r: [Твой|] брат более высокий, чем ты
+r: [Ваш|] брат более высокий, чем вы
+E: Is your brother taller than you?
+e: Is your brother taller than [you|you are]
+D: 1
+
+R: Мой сосед по комнате старше меня на четыре года.
+r: [Мой сосед|Сосед|Моя соседка|Соседка] по комнате {старше меня ; на [четыре|4] года}
+r: [Мой сосед|Сосед|Моя соседка|Соседка] по комнате на [четыре|4] года старше, чем я
+r: [Мой сосед|Сосед|Моя соседка|Соседка] по комнате старше, чем я, на [четыре|4] года
+E: My roommate is four years older than me.
+e: My [roommate is|roommate's] four years older than [me|I am|I]
+e: My [roommate is|roommate's] older than [me|I am|I] by four years
+D: 2
+W: 61
+
+R: Прогулка по лесу лучше любого кино.
+r: Прогулка [по лесу|в лесу] лучше [любого кино|любого фильма|чем любое кино|чем любой фильм]
+E: A walk in the woods is better than any movie.
+e: [A walk|A stroll|A short hike|Walking|Taking a walk|Going for a walk] [in|through] the [woods|forest] is better than any [movie|film]
+D: 2
+W: 43
+
+R: Мне кажется, что охота гораздо опаснее рыбалки.
+r: Мне кажется, [что|] охота [гораздо|намного] опаснее [рыбалки|чем рыбалка]
+r: По-моему, охота [гораздо|намного] опаснее [рыбалки|чем рыбалка]
+r: [Мне кажется, [что|]|По-моему,] охота [гораздо|намного] более [опасна|опасная], чем рыбалка
+E: It seems to me that hunting is much more dangerous than fishing.
+e: [It seems to me|I think] [that|] hunting is [much|a lot|far] more dangerous than fishing
+e: In my opinion, hunting is [much|a lot|far] more dangerous than fishing
+e: To me, hunting seems [much|a lot|far] more dangerous than fishing
+e: Hunting seems to me [to be|] [much|a lot|far] more dangerous than fishing
+D: 3
+W: 34 50 21
+
+# sup | The superlative | Самый + adjective; лучше всех and больше всего; the bookish forms in -ейший
+
+R: Это самый богатый человек в городе.
+r: Это [самый богатый|богатейший] [человек|мужчина] в городе
+E: This is the richest man in town.
+e: [This|That|He] is the [richest|wealthiest] [man|person] in [town|the town|the city]
+D: 1
+W: 13
+
+R: Кто самый смелый солдат в роте?
+r: Кто [самый смелый|самый храбрый|смелейший] солдат в роте
+r: Кто в роте [самый смелый|самый храбрый|смелейший] солдат
+E: Who is the bravest soldier in the company?
+e: Who is the [bravest|boldest|most courageous|most daring|most brave] soldier in the company
+D: 1
+W: 54
+
+R: Мой дедушка ловит рыбу лучше всех.
+r: [Мой|] [дедушка|дед] [ловит рыбу|рыбачит] лучше всех [других|остальных|]
+r: [Мой|] [дедушка|дед] лучше всех [ловит рыбу|рыбачит]
+E: My grandfather fishes better than anyone.
+e: My [grandfather|grandpa|granddad] [fishes|catches fish] [better than anyone|better than anyone else|better than anybody|better than anybody else|better than everyone|better than everyone else|better than everybody|better than everybody else|better than all the others|best of all|the best|best]
+e: My [grandfather|grandpa|granddad] is [the best|best] at [fishing|catching fish]
+e: My [grandfather|grandpa|granddad] is better at [fishing|catching fish] than [anyone|anyone else|anybody|anybody else|everyone|everyone else|everybody|everybody else]
+D: 2
+W: 26
+
+R: Больше всего мне нравится ходить в походы.
+r: Больше всего [мне нравится|я люблю] ходить в [походы|поход]
+r: [Мне больше всего нравится|Я больше всего люблю] ходить в [походы|поход]
+r: [Мне нравится|Я люблю] больше всего ходить в [походы|поход]
+r: [Мне нравится|Я люблю] ходить в [походы|поход] больше всего
+r: Ходить в [походы|поход] [мне нравится|я люблю] больше всего
+E: Most of all I like going on long hikes.
+e: [Most of all|Best of all|More than anything|More than anything else|Above all] I [like|love|enjoy] [going on hikes|going for hikes|going on long hikes|going hiking|hiking|going camping|camping|going on camping trips|going trekking|trekking|going backpacking|backpacking]
+e: [Most of all|Best of all|More than anything|More than anything else|Above all] I [like|love] to [go on hikes|go for hikes|go on long hikes|go hiking|hike|go camping|go on camping trips|go trekking|go backpacking]
+e: I [like|love|enjoy] [going on hikes|going for hikes|going on long hikes|going hiking|hiking|going camping|camping|going on camping trips|going trekking|trekking|going backpacking|backpacking] [most of all|best of all|the most|most|the best|best|more than anything|more than anything else|above all]
+e: I [like|love] to [go on hikes|go for hikes|go on long hikes|go hiking|hike|go camping|go on camping trips|go trekking|go backpacking] [most of all|best of all|the most|most|the best|best|more than anything|more than anything else|above all]
+e: What I [like|love|enjoy] [most|the most|best|most of all] is [going on hikes|going for hikes|going hiking|hiking|going camping|camping|going on camping trips|going backpacking|backpacking]
+D: 2
+W: 31 39
+
+R: Вчера мы решили важнейший вопрос.
+r: {Вчера ; мы решили [важнейший вопрос|самый важный вопрос|самый главный вопрос|важнейшую проблему|самую важную проблему|самую главную проблему]}
+r: Мы вчера решили [важнейший вопрос|самый важный вопрос|самый главный вопрос|важнейшую проблему|самую важную проблему|самую главную проблему]
+E: Yesterday we solved the most important issue.
+e: {yesterday ; we solved [the most important|a most important|a very important|an extremely important] [issue|problem|question]}
+e: {yesterday ; we [resolved|settled] [the most important|a most important|a very important|an extremely important] [issue|problem|question|matter]}
+e: {yesterday ; we decided [the most important|a most important|a very important|an extremely important] [issue|question|matter]}
+D: 2
+W: 48 49
+
+# dat.pl | Dative plural: -ам, -ям | Nouns in -ам / -ям with their adjectives in -ым / -им after мешать, разрешать, показать, подарить, нравиться
+
+R: Мы не хотим мешать соседям.
+r: Мы не хотим [мешать|помешать] [нашим|своим|] соседям
+r: Нам не хочется мешать [нашим|своим|] соседям
+r: Мы не хотим беспокоить [наших|своих|] соседей
+E: We don't want to bother the neighbors.
+e: We do not want to [bother|disturb] [the|our] neighbors
+D: 1
+W: 27 60
+
+R: Преподаватель не разрешает курсантам говорить по-английски.
+r: [Преподаватель|Преподавательница|Учитель|Учительница] не [разрешает|позволяет] [курсантам|кадетам] [говорить|разговаривать] [по-английски|на английском|на английском языке]
+E: The teacher doesn't allow the cadets to speak English.
+e: [The|Our] [teacher|instructor] [does not allow|is not allowing|does not permit] [the|] [cadets|students] to [speak English|speak in English|talk in English]
+e: [The|Our] [teacher|instructor] [does not let|is not letting] [the|] [cadets|students] [speak English|speak in English|talk in English]
+D: 2
+W: 47
+
+R: Бабушка показала внукам старые монеты.
+r: [Моя|] бабушка показала [своим|] внукам [старые монеты|несколько старых монет]
+r: [Моя|] бабушка показала [старые монеты|несколько старых монет] [своим|] внукам
+E: Grandma showed her grandchildren some old coins.
+e: [Grandma|Grandmother|Granny|My grandma|My grandmother|Our grandma|Our grandmother|The grandmother] [showed|has shown] [her|the] [grandchildren|grandkids|grandsons] [some|the|her|] old coins
+e: [Grandma|Grandmother|Granny|My grandma|My grandmother|Our grandma|Our grandmother|The grandmother] [showed|has shown] [some|the|her|] old coins to [her|the] [grandchildren|grandkids|grandsons]
+D: 2
+W: 30
+
+R: Моим младшим сёстрам нравится собирать грибы.
+r: [Моим|] младшим сёстрам нравится собирать грибы
+r: [Мои|] младшие сёстры любят собирать грибы
+E: My younger sisters like picking mushrooms.
+e: My [younger|little] sisters [like|love|enjoy] [picking mushrooms|gathering mushrooms|collecting mushrooms|hunting for mushrooms|hunting mushrooms|mushroom picking|mushroom hunting|going mushroom picking|going mushroom hunting]
+e: My [younger|little] sisters [like|love] to [pick mushrooms|gather mushrooms|collect mushrooms|hunt for mushrooms|hunt mushrooms|go mushroom picking|go mushroom hunting]
+D: 2
+W: 31 55
+
+R: Мы решили подарить нашим русским друзьям книги о Монтерее.
+r: Мы решили [подарить|дать] [нашим|своим|] русским друзьям книги [о Монтерее|про Монтерей]
+r: Мы решили [подарить|дать] книги [о Монтерее|про Монтерей] [нашим|своим|] русским друзьям
+E: We decided to give our Russian friends books about Monterey.
+e: We [decided|have decided] to give our Russian friends [books|some books] [about|on] Monterey [as a gift|as gifts|as a present|as presents|]
+e: We [decided|have decided] to give [books|some books] [about|on] Monterey to our Russian friends [as a gift|as gifts|as a present|as presents|]
+e: We [decided|have decided] to gift our Russian friends [books|some books] [about|on] Monterey
+D: 3
+W: 48
+
+# po.pl | По вечерам, по субботам | A repeated time: по + dative plural of a day of the week or a time of day
+
+R: Что ты делаешь по вечерам?
+r: Что ты [делаешь по вечерам|по вечерам делаешь|делаешь вечерами]
+r: Что вы [делаете по вечерам|по вечерам делаете|делаете вечерами]
+r: Чем [ты занимаешься|вы занимаетесь] по вечерам
+E: What do you do in the evenings?
+e: What do you do [in the evenings|in the evening|evenings]
+D: 1
+W: 36
+
+R: По пятницам у нас собрание.
+r: {По пятницам ; у нас [бывает|] [собрание|встреча]}
+r: {По пятницам ; у нас [бывают|] [собрания|встречи]}
+r: У нас по пятницам [собрание|собрания|встреча|встречи|бывает собрание|бывают собрания]
+r: {Каждую пятницу ; у нас [бывает|] [собрание|встреча]}
+r: {[По пятницам|Каждую пятницу] ; мы проводим [собрание|собрания|встречу|встречи]}
+E: On Fridays we have a meeting.
+e: {[on Fridays|Fridays] ; we have [a meeting|meetings]}
+e: {every Friday ; we have a meeting}
+D: 1
+W: 36 57
+
+R: По ночам мой сосед по комнате играет в видеоигры.
+r: {[По ночам|Ночью|Ночами] ; [мой сосед|моя соседка] по комнате играет в [видеоигры|видео игры]}
+r: [Мой сосед|Моя соседка] по комнате [по ночам|ночью|ночами] играет в [видеоигры|видео игры]
+E: At night my roommate plays video games.
+e: {[at night|nights] ; my roommate plays [video games|videogames]}
+D: 2
+W: 36 61
+
+R: По понедельникам мне всегда хочется спать.
+r: По понедельникам [мне всегда хочется|я всегда хочу] спать
+r: [Мне всегда хочется|Я всегда хочу] спать по понедельникам
+r: [Мне по понедельникам всегда хочется|Я по понедельникам всегда хочу] спать
+E: On Mondays I always feel like sleeping.
+e: {[on Mondays|Mondays] ; I always [feel like sleeping|want to sleep|feel sleepy]}
+e: {[on Mondays|Mondays] ; I am always sleepy}
+D: 2
+W: 36 8
+
+R: Когда я был подростком, я по воскресеньям ездил с отцом на охоту.
+r: Когда я был подростком, {[по воскресеньям|каждое воскресенье] ; я [ездил|ходил] {[с отцом|с папой|с моим отцом|со своим отцом] ; на охоту}}
+r: Когда я был подростком, я [по воскресеньям|каждое воскресенье] [ездил|ходил] {[с отцом|с папой|с моим отцом|со своим отцом] ; на охоту}
+r: Когда я был подростком, я [ездил|ходил] по воскресеньям {[с отцом|с папой|с моим отцом|со своим отцом] ; на охоту}
+r: Когда я был подростком, {[по воскресеньям|каждое воскресенье] ; мы с [отцом|папой] [ездили|ходили] на охоту}
+r: Когда я был подростком, мы с [отцом|папой] [по воскресеньям|каждое воскресенье] [ездили|ходили] на охоту
+r: Когда я была подростком, {[по воскресеньям|каждое воскресенье] ; я [ездила|ходила] {[с отцом|с папой|с моим отцом|со своим отцом] ; на охоту}}
+r: Когда я была подростком, я [по воскресеньям|каждое воскресенье] [ездила|ходила] {[с отцом|с папой|с моим отцом|со своим отцом] ; на охоту}
+r: Когда я была подростком, я [ездила|ходила] по воскресеньям {[с отцом|с папой|с моим отцом|со своим отцом] ; на охоту}
+r: Когда я была подростком, {[по воскресеньям|каждое воскресенье] ; мы с [отцом|папой] [ездили|ходили] на охоту}
+r: Когда я была подростком, мы с [отцом|папой] [по воскресеньям|каждое воскресенье] [ездили|ходили] на охоту
+E: When I was a teenager, I went hunting with my father on Sundays.
+e: [When I was a [teenager|teen]|As a [teenager|teen]], I [went|used to go|would go] hunting {with my [father|dad] ; [on Sundays|every Sunday]}
+e: [When I was a [teenager|teen]|As a [teenager|teen]], [on Sundays|every Sunday] I [went|used to go|would go] hunting with my [father|dad]
+e: When I was a [teenager|teen], {[on Sundays|every Sunday] ; my [father|dad] and I [went|used to go|would go] hunting}
+e: I [went|used to go|would go] hunting {with my [father|dad] ; [on Sundays|every Sunday]} when I was a [teenager|teen]
+D: 3
+W: 37 35 36
+
+# nuzhen | Нужен, нужна, нужно, нужны | The short form agrees with the thing needed; необходим for what is essential; нужна была, нужна будет; нужно + infinitive
+
+R: Вам нужно это кольцо?
+r: [Вам|Тебе] нужно это кольцо
+r: Это кольцо [вам|тебе] нужно
+r: [Вам|Тебе] это кольцо нужно
+r: Нужно ли [вам|тебе] это кольцо
+E: Do you need this ring?
+e: Do you need [this|that] ring
+D: 1
+W: 6
+
+R: Мне не нужны твои деньги.
+r: Мне не нужны [твои|ваши] деньги
+r: [Твои|Ваши] деньги мне не нужны
+r: Мне [твои|ваши] деньги не нужны
+E: I don't need your money.
+D: 1
+W: 7
+
+R: Вода необходима каждому человеку.
+r: Вода необходима каждому [человеку|]
+r: Каждому [человеку|] необходима вода
+r: Вода необходима для каждого [человека|]
+E: Water is essential for every person.
+e: Water is [essential|necessary|vital|indispensable] [for|to] [every person|everyone|everybody|each person|every human|every human being]
+e: [Every person|Everyone|Everybody|Each person|Every human|Every human being] [needs|requires] water
+e: Water is needed by [every person|everyone|everybody|each person|every human|every human being]
+D: 2
+W: 1
+
+R: Для похода нам нужна будет лодка.
+r: {[Для похода|В поход] ; нам [нужна будет|будет нужна|понадобится] лодка}
+r: Нам [для похода|в поход] [нужна будет|будет нужна|понадобится] лодка
+E: We will need a boat for the camping trip.
+e: {for [the|our] [camping trip|hike|trip|trek|outing] ; we [will|are going to] need a [boat|rowboat|motorboat|canoe]}
+D: 2
+W: 5 38
+
+R: Мне нужно взять с собой тёплую одежду?
+r: Мне [нужно|надо|необходимо] [взять|брать] {с собой ; [тёплую одежду|тёплые вещи]}
+r: [Нужно|Надо|Необходимо] ли мне [взять|брать] {с собой ; [тёплую одежду|тёплые вещи]}
+E: Do I need to bring warm clothes along?
+e: Do I [need|have] to [bring|take] [some|] warm [clothes|clothing] [along|with me|along with me|]
+e: Do I [need|have] to [bring|take] along [some|] warm [clothes|clothing]
+D: 2
+W: 15
+
+R: Вчера мне нужна была машина, но её взял брат.
+r: {Вчера ; мне [нужна была|была нужна] машина}, [но|а] [её взял [мой|] брат|[мой|] брат её взял|[мой|] брат взял её]
+r: Мне вчера [нужна была|была нужна] машина, [но|а] [её взял [мой|] брат|[мой|] брат её взял|[мой|] брат взял её]
+r: {Вчера ; мне [нужен был|был нужен] автомобиль}, [но|а] [его взял [мой|] брат|[мой|] брат его взял|[мой|] брат взял его]
+E: Yesterday I needed the car, but my brother took it.
+e: {yesterday ; I needed [the|a|my] car}, but my brother [took|had taken] it
+e: {yesterday ; I needed [the|a|my] car}, but it [was|had been] taken by my brother
+D: 3
+W: 5 14
+
+# nuzhen.dat | Who needs it, who feels like it | The person stands in the dative: кому нужен, мне было скучно, сестре хочется, нам хотелось
+
+R: Кому нужен этот старый велосипед?
+r: Кому этот старый велосипед нужен
+E: Who needs this old bike?
+e: Who needs [this|that] old [bike|bicycle]
+D: 1
+W: 4
+
+R: Мне было скучно на собрании.
+r: {Мне было скучно ; [на собрании|на встрече]}
+r: Мне [на собрании|на встрече] было скучно
+r: {Я [скучал|скучала] ; [на собрании|на встрече]}
+E: I was bored at the meeting.
+e: {[at|in|during] the meeting ; I [was|felt] bored}
+e: It was boring for me [at|in|during] the meeting
+D: 1
+W: 57
+
+R: Моей сестре хочется торта.
+r: [Моей|] сестре хочется [немного|] торта
+r: [Моя|] сестра хочет [торта|торт|немного торта]
+E: My sister feels like some cake.
+e: My sister [feels like|is in the mood for|is craving] [some|] cake
+e: My sister [wants|would like] [some|a|] cake
+e: My sister feels like [having|eating] [some|] cake
+D: 1
+W: 9
+
+R: Нашему коту всегда хочется есть.
+r: [Нашему коту|Нашей кошке] всегда хочется [есть|кушать]
+r: [Наш кот|Наша кошка] всегда хочет [есть|кушать]
+r: Наш кот всегда [голоден|голодный]
+r: Наша кошка всегда [голодна|голодная]
+E: Our cat is always hungry.
+e: Our cat's always hungry
+e: Our cat always [wants to eat|feels like eating|wants food]
+D: 2
+W: 8
+
+R: Нам не хотелось уходить с вечеринки.
+r: Мы не хотели уходить с вечеринки
+E: We didn't feel like leaving the party.
+e: We did not [feel like leaving|want to leave] the party
+D: 2
+W: 10
+
+R: Отцу давно хотелось пойти на охоту, но у него не было времени.
+r: [Отцу|Папе|Моему отцу|Моему папе] [уже|] давно хотелось [пойти|поехать|сходить|съездить] на охоту, но [у него не было времени|времени у него не было]
+r: [Отец|Папа|Мой отец|Мой папа] [уже|] давно хотел [пойти|поехать|сходить|съездить] на охоту, но [у него не было времени|времени у него не было]
+E: My father had wanted to go hunting for a long time, but he had no time.
+e: [My father|My dad|Father|Dad] [had wanted|had been wanting|wanted] to go hunting for a long time, but he [had no time|did not have time|did not have the time|did not have any time]
+e: For a long time [my father|my dad|Father|Dad] [had wanted|had been wanting|wanted] to go hunting, but he [had no time|did not have time|did not have the time|did not have any time]
+e: [My father|My dad|Father|Dad] had long wanted to go hunting, but he [had no time|did not have time|did not have the time|did not have any time]
+D: 3
+W: 10 35
+
+# svoj | Свой: one's own | Свой points back to the subject of its own clause; in another clause, or for someone else's thing, it is его, её, их
+
+R: У нас теперь есть своя лодка.
+r: {[Теперь|Сейчас] ; у нас [есть|] [своя|собственная|своя собственная|наша собственная] лодка}
+r: У нас [теперь|сейчас] [есть|] [своя|собственная|своя собственная|наша собственная] лодка
+E: We have our own boat now.
+e: {now ; we have our own [boat|rowboat|motorboat|canoe]}
+e: {now ; we have a [boat|rowboat|motorboat|canoe] of our own}
+e: {now ; we have got our own [boat|rowboat|motorboat|canoe]}
+e: We now have [our own [boat|rowboat|motorboat|canoe]|a [boat|rowboat|motorboat|canoe] of our own]
+D: 1
+W: 53
+
+R: Возьми с собой свою собаку!
+r: [Возьми|Бери] {с собой ; [свою|твою|] собаку}
+r: [Возьмите|Берите] {с собой ; [свою|вашу|] собаку}
+E: Bring your dog along!
+e: Bring your [own|] dog [along|with you|along with you|]
+e: Take your [own|] dog [along|with you|along with you]
+e: [Bring|Take] along your [own|] dog
+D: 1
+W: 15 53
+
+R: Нина редко говорит о своей семье.
+r: Нина редко [говорит|рассказывает|разговаривает] [о своей семье|о семье|про свою семью]
+E: Nina rarely talks about her family.
+e: Nina [rarely|seldom] [talks|speaks] [about|of] her [own|] family
+D: 2
+W: 53
+
+R: Я всё свободное время трачу на своё увлечение.
+r: Я трачу всё [своё|моё|] свободное время на [своё|моё] [увлечение|хобби]
+r: Я всё [своё|моё|] свободное время трачу на [своё|моё] [увлечение|хобби]
+r: Всё [своё|моё|] свободное время я трачу на [своё|моё] [увлечение|хобби]
+E: I spend all my free time on my hobby.
+e: I spend all [my|of my] [free|spare|leisure] time on my hobby
+D: 2
+W: 62 53 65
+
+R: Борис не знает, где его ключи.
+r: Борис не знает, где [лежат|находятся] его ключи
+r: Борис не знает, где его ключи [лежат|находятся]
+E: Boris doesn't know where his keys are.
+D: 2
+
+R: Наш сосед рассказал нам о своём сыне, который увлекается охотой.
+r: [Наш|] сосед [рассказал нам|нам рассказал|рассказывал нам|нам рассказывал] [о своём сыне|про своего сына], который [увлекается|интересуется] охотой
+E: Our neighbor told us about his son, who is into hunting.
+e: Our neighbor [told|has told] us about his son, who [is into|is interested in|is keen on|is fond of|is passionate about] hunting
+D: 3
+W: 60 53 64 34

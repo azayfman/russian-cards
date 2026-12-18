@@ -1,0 +1,368 @@
+// Lesson 24, grammar: translation sentences, one section per grammar point of the lesson.
+
+# my.s | Мы с братом | С + instrumental where English says "and": мы с Верой, вы с Антоном, они с женой
+
+R: Мы с Верой только что пришли.
+r: [Мы с Верой|Вера и я] [только что пришли|пришли только что|только что приехали]
+E: Vera and I have just arrived.
+e: Vera and I [have just arrived|just arrived|have just come|just came|just got here|have just gotten here|have just got here]
+D: 1
+W: 63 53
+
+R: Вы с Антоном придёте на вечеринку?
+r: [Вы с Антоном|Ты и Антон|Вы и Антон] [придёте|приедете] на вечеринку
+E: Will you and Anton come to the party?
+e: Will [you and Anton|Anton and you] [come|be coming] to the party
+e: Are [you and Anton|Anton and you] [coming|going to come] to the party
+D: 1
+W: 53
+
+R: Они с женой пригласили нас в гости.
+r: [Они с женой|Он и его жена] [пригласили|приглашали] нас [в гости|к себе|к себе в гости|в гости к себе]
+E: He and his wife invited us over.
+e: He and his wife [invited|have invited] us [over|to their place|to visit them|to visit|to their house|to their home|to come over|over to their place]
+D: 2
+W: 51 52
+
+R: Мы с друзьями всегда отмечаем Рождество вместе.
+r: [Мы с друзьями|Мы с моими друзьями|Мои друзья и я|Я и мои друзья] всегда [отмечаем Рождество вместе|вместе отмечаем Рождество|празднуем Рождество вместе|вместе празднуем Рождество|встречаем Рождество вместе|вместе встречаем Рождество]
+E: My friends and I always celebrate Christmas together.
+e: My friends and I always [celebrate|observe] Christmas together
+D: 2
+W: 36
+
+R: Мы с мужем хотим пригласить вас с Борисом на ужин в субботу.
+r: [Мы с мужем|Мы с моим мужем|Мой муж и я] хотим пригласить [вас с Борисом|тебя с Борисом|вас и Бориса|тебя и Бориса] [на ужин в субботу|в субботу на ужин]
+E: My husband and I want to invite you and Boris to dinner on Saturday.
+e: My husband and I [want|would like] to invite you and Boris [to|for|over for] [dinner|supper] on Saturday
+D: 3
+W: 51
+
+# place.ins | Над, под, перед, за, между, рядом с + instrumental | Saying where something is with these prepositions and the instrumental
+
+R: Салфетки лежат под тарелками.
+r: Салфетки [лежат|находятся|] под тарелками
+E: The napkins are under the plates.
+e: The napkins [are|are lying|lie] [under|underneath|beneath] the plates
+D: 1
+W: 59 62 43
+
+R: Кто стоит за тобой?
+r: Кто стоит [за тобой|за вами|позади тебя|позади вас]
+r: Кто [за тобой|за вами] стоит
+E: Who is standing behind you?
+e: Who [is standing|stands] behind you
+D: 1
+W: 17
+
+R: Над озером летают птицы.
+r: Над озером [летают|летят] птицы
+r: Птицы [летают|летят] над озером
+E: Birds are flying over the lake.
+e: [Birds|The birds|Some birds] [are flying|fly] [over|above] the lake
+e: There are birds flying [over|above] the lake
+D: 1
+W: 33
+
+R: Перед экзаменом я повторяю все слова по порядку.
+r: {перед экзаменом ; я [повторяю все слова по порядку|по порядку повторяю все слова]}
+E: Before the exam I review all the words in order.
+e: {before [the exam|an exam|my exam|the test|a test|my test] ; I [review|am reviewing|go over|am going over|repeat|am repeating] all [the|of the|my] words [in order|in sequence|step by step|in sequential order]}
+D: 2
+W: 37 42 46
+
+R: На вечеринке я сидел между Верой и её мужем.
+r: {на вечеринке ; я [сидел|сидела] между Верой и её мужем}
+E: At the party I sat between Vera and her husband.
+e: {at the party ; I [sat|was sitting|was seated] between Vera and her husband}
+D: 2
+W: 29
+
+R: Девушка, которая сидит рядом с хозяйкой, только что пришла.
+r: Девушка которая сидит рядом с хозяйкой [только что пришла|пришла только что|только что приехала]
+E: The girl who is sitting next to the hostess has just arrived.
+e: The [girl|young woman|young lady] [who is|that is|] sitting [next to|beside] the hostess [has just arrived|just arrived|has just come|just came|just got here|has just gotten here]
+D: 3
+W: 55 69 63 53
+
+# kuda.gde | Under the table: there, or to there | За and под take the instrumental for a place and the accusative for a destination
+
+R: Положи сумку под стул.
+r: [Положи|Положите|Поставь|Поставьте] сумку под стул
+E: Put the bag under the chair.
+e: Put [the|your] [bag|purse|handbag] under the chair
+D: 1
+W: 25 43
+
+R: Дети побежали за дом.
+r: Дети [побежали|убежали] за дом
+E: The children ran behind the house.
+e: The [children|kids] [ran|have run|ran off] behind the house
+N: where to, not where
+D: 1
+W: 17
+
+R: Почему твои носки лежат за диваном?
+r: Почему [твои|ваши] носки [лежат|находятся|] за диваном
+E: Why are your socks behind the couch?
+e: Why are your socks [lying|] behind the [couch|sofa]
+D: 2
+W: 17
+
+R: Не клади грязную посуду под кровать!
+r: Не [клади|кладите|ставь|ставьте] грязную посуду под кровать
+E: Don't put dirty dishes under the bed!
+e: Do not put [the|your|] dirty [dishes|dishware|tableware] under the bed
+D: 2
+W: 25 49 43
+
+R: Собака сидела под столом, а когда вошли гости, побежала под кровать.
+r: Собака сидела под столом [а|но|и] [когда вошли гости|когда гости вошли] [она|] [побежала|убежала] под кровать
+E: The dog was sitting under the table, and when the guests came in, it ran under the bed.
+e: The dog [was sitting|sat] under the table [and|but] when the guests [came in|entered|walked in|came inside] [it|he|she] ran under the bed
+D: 3
+W: 43 9 12
+
+# put | Положить, поставить, повесить | Laying, standing and hanging things, and the case of the place they go to
+
+R: Положи ножи и вилки на стол.
+r: [Положи|Положите] {ножи и вилки ; на стол}
+E: Put the knives and forks on the table.
+e: [Put|Lay|Place|Set] [the|] knives and forks on the table
+D: 1
+W: 25 35 6
+
+R: Я повешу твою шубу в шкаф.
+r: Я повешу [твою|вашу] шубу в шкаф
+E: I'll hang your fur coat in the wardrobe.
+e: I [will|am going to] hang [up|] your fur coat in the [wardrobe|closet]
+e: I [will|am going to] hang your fur coat up in the [wardrobe|closet]
+D: 1
+W: 5
+
+R: Хозяйка поставила на стол чистые тарелки.
+r: Хозяйка поставила {на стол ; чистые тарелки}
+E: The hostess put clean plates on the table.
+e: The hostess [put|set|placed|has put|has set|has placed] [clean plates|the clean plates] on the table
+D: 2
+W: 60 62 69
+
+R: Бабушка кладёт пирожки на большую тарелку.
+r: [Бабушка|Моя бабушка] кладёт пирожки на большую тарелку
+E: Grandma is putting the pirozhki on a big plate.
+e: [Grandma|Grandmother|My grandma|My grandmother|The grandmother|Granny] [is putting|puts|is placing|places] [the|some|] pirozhki [on|onto] [a|the] [big|large] plate
+D: 2
+W: 25 41 62
+
+R: Давай повесим эту картину рядом с часами.
+r: [Давай|Давайте] повесим эту картину рядом с часами
+E: Let's hang this picture next to the clock.
+e: Let's [hang|hang up|put up] this [picture|painting] [next to|beside] the clock
+e: Let's hang this [picture|painting] up [next to|beside] the clock
+D: 2
+W: 5 55
+
+R: Сначала поставь тарелки, а потом положи рядом с ними ложки и салфетки.
+r: Сначала поставь тарелки [а потом|потом|а затем|затем] [положи {рядом с ними ; ложки и салфетки}|рядом с ними положи ложки и салфетки]
+r: Сначала поставьте тарелки [а потом|потом|а затем|затем] [положите {рядом с ними ; ложки и салфетки}|рядом с ними положите ложки и салфетки]
+E: First put out the plates, and then lay the spoons and napkins next to them.
+e: First [put out|set out|put down|set down|set|lay out] the plates [and then|then|and after that] [put|lay|place|set] the spoons and [the|] napkins [next to|beside] them
+e: First [put|set] the plates [out|down|on the table] [and then|then|and after that] [put|lay|place|set] the spoons and [the|] napkins [next to|beside] them
+D: 3
+W: 60 25 62 28 59 55
+
+# recip | Встретить or встретиться | Verbs in -ся for what people do with each other, and the same verbs without -ся
+
+R: Где вы познакомились?
+r: Где вы [познакомились|встретились]
+E: Where did you two meet?
+e: Where did you [two|both|] [meet|first meet|get acquainted|meet each other|get to know each other]
+D: 1
+W: 23
+
+R: Давайте встретимся завтра в шесть.
+r: [Давайте|Давай] [встретимся завтра|завтра встретимся] в [шесть|6] [часов|]
+E: Let's meet tomorrow at six.
+e: Let's [meet|meet up|get together] tomorrow at [6|6 o'clock|6:00]
+e: Let's [meet|meet up|get together] at [6|6 o'clock|6:00] tomorrow
+D: 1
+W: 8
+
+R: Вчера я встретилась с Иваном на рынке.
+r: {вчера ; я [встретилась с Иваном|встретился с Иваном|встретила Ивана|встретил Ивана] на рынке}
+r: Вчера на рынке я [встретилась с Иваном|встретился с Иваном|встретила Ивана|встретил Ивана]
+r: Я вчера [встретилась с Иваном|встретился с Иваном|встретила Ивана|встретил Ивана] на рынке
+E: Yesterday I ran into Ivan at the market.
+e: {yesterday ; I [ran into|met|bumped into|met with|met up with] Ivan [at|in] the [market|marketplace]}
+D: 2
+W: 8
+
+R: Ты давно встречаешься с Ириной?
+r: [Ты давно встречаешься|Вы давно встречаетесь|Давно ты встречаешься|Давно вы встречаетесь] с Ириной
+E: Have you been dating Irina long?
+e: Have you been [dating|seeing|going out with] Irina [long|for long|for a long time|a long time]
+D: 2
+W: 8
+
+R: Хозяйка знакомит гостей друг с другом.
+r: Хозяйка знакомит [гостей|своих гостей] друг с другом
+E: The hostess is introducing the guests to each other.
+e: The hostess [is introducing|introduces] [the|her] guests to [each other|one another]
+D: 2
+W: 22 69 12
+
+R: Мы с Олегом познакомились на вечеринке, когда отмечали Новый год.
+r: [Мы с Олегом|Олег и я] [познакомились|встретились] на вечеринке когда [мы|] [отмечали|встречали|праздновали] Новый год
+E: Oleg and I met at a party when we were celebrating New Year's.
+e: Oleg and I [met|first met|got acquainted|got to know each other|met each other] at [a|the] party [when|while] we [were celebrating|celebrated] [New Year's|New Year|the New Year|New Year's Eve]
+D: 3
+W: 23 36
+
+# names | Russian last names | Иванов, Иванова and Ивановы in the cases; a woman's foreign last name does not change
+
+R: Вы знаете Анну Иванову?
+r: [Вы знаете|Ты знаешь] Анну Иванову
+r: [Вы знакомы|Ты знаком|Ты знакома] с Анной Ивановой
+E: Do you know Anna Ivanova?
+e: Are you acquainted with Anna Ivanova
+D: 1
+
+R: Это подарок для Бориса Петрова.
+r: Это подарок [для Бориса Петрова|Борису Петрову]
+E: This is a gift for Boris Petrov.
+e: [This|It] is a [gift|present] for Boris Petrov
+D: 1
+
+R: Мы часто ходим в гости к Петровым.
+r: Мы часто [ходим в гости к Петровым|ходим к Петровым в гости|ходим к Петровым|бываем в гостях у Петровых|бываем у Петровых]
+E: We often go to visit the Petrovs.
+e: We often [visit the Petrovs|go to visit the Petrovs|go visit the Petrovs|go to see the Petrovs|go see the Petrovs|go over to the Petrovs'|go to the Petrovs'|go to the Petrovs' place|go to the Petrovs' house]
+D: 2
+W: 14
+
+R: Мы поздравили Веру Смирнову с днём рождения.
+r: Мы [поздравили|поздравляли] Веру Смирнову с днём рождения
+E: We wished Vera Smirnova a happy birthday.
+e: We [wished|have wished] Vera Smirnova [a|] happy birthday
+e: We [congratulated|have congratulated] Vera Smirnova on her birthday
+e: We wished [a|] happy birthday to Vera Smirnova
+D: 2
+W: 44 56
+
+R: Я только что видела Анну Смит и её мужа.
+r: Я только что [видела|видел|увидела|увидел] Анну Смит и её мужа
+E: I just saw Anna Smith and her husband.
+e: I [just saw|have just seen|just now saw] Anna Smith and her husband
+e: I saw Anna Smith and her husband just now
+D: 2
+W: 63
+
+R: Капитан Смит познакомился с Ириной Петровой, когда работал в Москве.
+r: Капитан Смит [познакомился с Ириной Петровой|встретил Ирину Петрову|встретился с Ириной Петровой] когда [он|] работал в Москве
+E: Captain Smith met Irina Petrova when he was working in Moscow.
+e: Captain Smith [met|first met|got acquainted with|got to know|became acquainted with] Irina Petrova [when|while] he [was working|worked] in Moscow
+D: 3
+W: 23
+
+# came.case | Войти в, выйти из, прийти к, уйти с | The preposition and case after each prefixed verb of motion
+
+R: Майор только что вошёл в штаб.
+r: Майор вошёл в штаб только что
+E: The major has just entered the headquarters.
+e: The major [has just entered|just entered|has just walked into|just walked into|has just gone into|just went into|has just come into|just came into] [the|] [headquarters|HQ]
+D: 1
+W: 9 63
+
+R: Приходите к нам в субботу!
+r: [Приходите|Приходи|Приезжайте|Приезжай] к нам [в гости|] в субботу
+r: В субботу [приходите|приходи|приезжайте|приезжай] к нам [в гости|]
+E: Come over to our place on Saturday!
+e: [Come|Come over] to [our place|our house|our home|see us|visit us] on Saturday
+e: Come [see|visit] us on Saturday
+e: [Come over|Come to us] on Saturday
+D: 1
+W: 53
+
+R: Хозяин вышел из комнаты и скоро придёт.
+r: Хозяин вышел из комнаты и [он|] скоро [придёт|вернётся]
+E: The host stepped out of the room and will be back soon.
+e: The [host|owner] [stepped out of|has stepped out of|walked out of|has walked out of|went out of|has gone out of|left|has left] the room [and|and he] will [be back soon|come back soon|come soon|return soon|be here soon|soon be back|soon come back|soon return]
+D: 2
+W: 10 68 53
+
+R: Гости вошли в дом и повесили куртки в шкаф.
+r: Гости вошли в дом и повесили [куртки|свои куртки] в шкаф
+E: The guests came into the house and hung their jackets in the wardrobe.
+e: The guests [came into|went into|walked into|entered|stepped into] the house and [hung|hung up] [their|the] [jackets|coats] in the [wardrobe|closet]
+e: The guests [came into|went into|walked into|entered|stepped into] the house and hung [their|the] [jackets|coats] up in the [wardrobe|closet]
+D: 2
+W: 9 5 12
+
+R: Она ушла с вечеринки в десять часов.
+r: Она [ушла|уехала] с вечеринки в [десять|10] [часов|]
+r: В [десять|10] [часов|] она [ушла|уехала] с вечеринки
+E: She left the party at ten o'clock.
+e: She left the party at [10|10 o'clock|10:00]
+e: At [10|10 o'clock|10:00] she left the party
+D: 2
+W: 67
+
+R: Мы пришли к Ивановым ровно в семь, а ушли от них в одиннадцать часов.
+r: Мы [пришли|приехали] к Ивановым ровно в [семь|7] [часов|] [а|и] [ушли|уехали] от них в [одиннадцать|11] [часов|]
+E: We came to the Ivanovs' at exactly seven and left their place at eleven o'clock.
+e: We [came to|arrived at|got to] the Ivanovs' [place|house|home|] [at exactly|at precisely|exactly at|precisely at] [7|7 o'clock] [and|but] left [their place|them|their house|their home|there|] at [11|11 o'clock]
+e: We [came to|arrived at|got to] the Ivanovs' [place|house|home|] at [7|7 o'clock] sharp [and|but] left [their place|them|their house|their home|there|] at [11|11 o'clock]
+D: 3
+W: 53 67 54
+
+# came.asp | Came once, or used to come | Perfective прийти and уйти for one arrival or departure, imperfective for repeated ones and the process
+
+R: Гости уже ушли.
+r: Гости уже [ушли|уехали]
+E: The guests have already left.
+e: The guests [have already left|already left|have left already|left already|have already gone|are already gone|have gone already]
+D: 1
+W: 67 12
+
+R: Когда придёт твой брат?
+r: Когда [придёт|приедет] [твой|ваш] брат
+r: Когда [твой|ваш] брат [придёт|приедет]
+E: When will your brother come?
+e: When [will your brother come|is your brother coming|will your brother arrive|will your brother get here|is your brother going to come|will your brother be here|is your brother arriving]
+D: 1
+W: 53
+
+R: Наш начальник никогда не приходит на встречи вовремя.
+r: Наш начальник никогда не [приходит|приезжает] {на встречи ; вовремя}
+E: Our boss never comes to meetings on time.
+e: Our [boss|supervisor|chief] never [comes to|gets to|arrives at|shows up to|shows up for|shows up at|arrives for] [meetings|the meetings] on time
+e: Our [boss|supervisor|chief] never [comes|arrives|shows up] on time [to|for] [meetings|the meetings]
+D: 2
+W: 53 7
+
+R: В прошлом году Олег часто приходил к нам в гости.
+r: {в прошлом году ; Олег часто [приходил к нам в гости|приходил в гости к нам|приходил к нам|ходил к нам в гости|бывал у нас в гостях|бывал у нас|приезжал к нам в гости|приезжал к нам]}
+E: Last year Oleg often came to visit us.
+e: {last year ; Oleg often [came to visit us|came to see us|visited us|came over|came to our place|came over to our place|came to our house]}
+e: Last year Oleg [came to visit us|came to see us|visited us|came over] [often|a lot]
+e: Last year Oleg [would often come|often used to come|used to often come] [to visit us|to see us|over]
+e: Last year Oleg used to come [to visit us|to see us|over] [often|a lot]
+D: 2
+W: 53 14
+
+R: Когда гости уходили, хозяйка дала им пирожки.
+r: Когда гости [уходили|уезжали] хозяйка дала им [пирожки|пирожков]
+r: Хозяйка дала гостям [пирожки|пирожков] когда они [уходили|уезжали]
+E: As the guests were leaving, the hostess gave them some pirozhki.
+e: [When|As|While] the guests were leaving the hostess gave them [pirozhki|some pirozhki]
+e: The hostess gave the guests [pirozhki|some pirozhki] [when|as|while] they were leaving
+D: 3
+W: 67 69 41 12
+
+R: Наш сосед всегда приходил домой в шесть, но вчера пришёл в девять.
+r: Наш сосед всегда приходил домой в [шесть|6] [часов|] [но|а] вчера [он|] пришёл [домой|] в [девять|9] [часов|]
+r: Наш сосед всегда приезжал домой в [шесть|6] [часов|] [но|а] вчера [он|] приехал [домой|] в [девять|9] [часов|]
+E: Our neighbor always came home at six, but yesterday he came at nine.
+e: Our neighbor [always came|always used to come|used to always come|would always come|always got] home at [6|6 o'clock] but yesterday he [came|came home|got home|arrived|got in|came in|came back|got back] at [9|9 o'clock]
+D: 3
+W: 53

@@ -9,6 +9,7 @@ import { isDue, reviewQueue, buildReview } from './srs.js';
 import { SES, startSession } from './session.js';
 import { celebQ } from './game.js';
 import { labToday, labStart, labBusy } from './lab.js';
+import { trBusy } from './translate.js';
 import { modal, closeModal, toast } from './ui.js';
 import { sfx, hap } from './audio.js';
 
@@ -51,6 +52,7 @@ export function todayCard() {
 const sResume = s => s.count || s.picks;
 function run() {
   const t = saved(), s = t && t.steps.find(x => !x.done); if (!s || SES || labBusy()) return;
+  if (trBusy()) return;      // a translation round is on screen
   const skip = why => { t.updated = Date.now(); s.done = 1; s.res = why; save(); todayHooks.refresh(); run(); };
   const left = remaining(s);
   if (left && !left.length) return skip(`${s.correct} of ${s.count} right`);
@@ -83,6 +85,7 @@ window.addEventListener('rc-closed', e => {
   const nx = t.steps.find(x => !x.done);
   const tick = () => {
     if (SES || labBusy()) return;      // “More” was tapped: carry on from the Study screen later
+    if (trBusy()) return;
     if (!$('#modal').hidden || celebQ.length) return setTimeout(tick, 400);      // a promotion or a streak comes first
     todayHooks.refresh(); if (!nx) return done(t);
     const what = nx.k === 'deep' || nx.k === 'hear' ? NAME[nx.k].toLowerCase() + '. ' + nx.sub : nx.sub;

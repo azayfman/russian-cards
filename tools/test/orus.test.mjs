@@ -1,0 +1,178 @@
+// Dictionary mode: the data adds up, a choice yields the right cards, the course is left exactly as it was, and a word
+// file that cannot be read does not break anything.   node tools/test/orus.test.mjs
+import './shim.mjs';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const nodes = new Map();
+const node = selector => {
+  if (!nodes.has(selector)) nodes.set(selector, { style: { setProperty() { } }, dataset: {}, hidden: true, classList: { add() { }, remove() { }, toggle() { }, contains() { return false; } }, addEventListener() { }, querySelector() { return null; }, querySelectorAll() { return []; }, focus() { }, blur() { }, setAttribute() { }, append() { }, remove() { }, prepend() { }, getBoundingClientRect() { return { width: 100, height: 100, top: 1, left: 1 }; } });
+  return nodes.get(selector);
+};
+document.querySelector = node; document.body.style = {}; document.createElement = () => node('tmp');
+Object.assign(globalThis, { innerWidth: 430, innerHeight: 932, matchMedia: () => ({ matches: false }), requestAnimationFrame() { }, cancelAnimationFrame() { } });
+globalThis.speechSynthesis = { getVoices: () => [], cancel() { }, addEventListener() { }, speak(u) { u.onend && u.onend(); } }; globalThis.SpeechSynthesisUtterance = class { };
+// every file the app asks for is noted; a test can make some of them fail
+const asked = [], disk = globalThis.fetch; let broken = () => false;
+globalThis.fetch = async u => { asked.push(u); if (broken(u)) throw new TypeError('Failed to fetch'); return disk(u); };
+const read = f => JSON.parse(readFileSync(new URL('../../data/or/' + f, import.meta.url), 'utf8'));
+const ms = f => { const t = performance.now(); f(); return performance.now() - t; };
+let checks = 0; const ok = (c, m) => { checks++; assert.ok(c, m); }, eq = (a, b, m) => { checks++; assert.deepEqual(a, b, m); };
+
+// ----- the data: the grid adds up to the files, every id is unique
+const IX = read('index.json'); let rows = [];
+IX.chunks.forEach(([file, lo, hi, n]) => { const j = read(file); eq([j.w.length, j.w[0][1], j.w[j.w.length - 1][1]], [n, lo, hi], file + ' holds what the index says'); eq([j.lo, j.hi], [lo, hi], file + ' range'); rows = rows.concat(j.w); });
+eq(rows.length, IX.total, 'the files hold every word of the index');
+ok(new Set(rows.map(r => r[0])).size === rows.length, 'every id is unique');
+ok(rows.every((r, i) => !i || rows[i - 1][1] < r[1]), 'words are in frequency order');
+ok(rows.every(r => Number.isInteger(r[0]) && typeof r[2] === 'string' && r[2] && typeof r[3] === 'string' && r[3] && IX.cats[r[4]] && IX.levels[r[5]]), 'every row is complete');
+const bandOf = rank => IX.bands.findIndex(b => rank >= b[2] && rank <= b[3]);
+const grid = IX.cats.map(() => IX.bands.map(() => IX.levels.map(() => 0))); for (const r of rows) grid[r[4]][bandOf(r[1])][r[5]]++;
+eq(grid, IX.grid, 'the grid counts the words of the files');
+eq(IX.cats.map(c => c[2]), IX.cats.map((c, i) => rows.filter(r => r[4] === i).length), 'category counts');
+eq(IX.bands.map(b => b[4]), IX.bands.map((b, i) => rows.filter(r => bandOf(r[1]) === i).length), 'band counts');
+eq(IX.levels.map(l => l[1]), IX.levels.map((l, i) => rows.filter(r => r[5] === i).length), 'level counts');
+
+const { S, ST, DEF } = await import('../../js/store.js');
+const { loadData, CARDS, deckCards, OR_N, SRC, live, lessonName, lessonShort, lessonLabel } = await import('../../js/data.js');
+const srs = await import('../../js/srs.js');
+const session = await import('../../js/session.js');
+const or = await import('../../js/orus.js');
+await loadData();
+Object.assign(S, { sfx: false, haptics: false, xp: false, confetti: false, celeb: false, fx: false, reduceMotion: true, quests: false, lessons: [18, 19], newPerDay: 20, srs: true, revAll: true });
+const ids = a => a.map(c => c.id), now = Date.now();
+const go = async v => { await or.OR_ACT.orSrc({ dataset: { v }, textContent: '' }); await or.orSettled(); };
+const choose = async (bands, cats, levels, skip) => { Object.assign(S, { orBands: bands, orCats: cats, orLevels: levels, orSkip: skip }); or.OR_ACT.orRetry(); await or.orSettled(); return deckCards(); };
+const ALLB = IX.bands.map(b => b[0]), ALLC = IX.cats.map(c => c[0]), ALLL = IX.levels.map(l => l[0]);
+
+// ----- Course mode: nothing of the Dictionary is read, and the deck is what it always was
+eq([S.src, S.orBands, S.orSkip], ['course', ['f1'], true], 'defaults: Course mode, Top 500, course words left out');
+ok(!S.orCats.includes('part') && S.orCats.length === IX.cats.length - 1 && S.orLevels.length === IX.levels.length, 'defaults: every kind but participles, every level');
+await or.orBoot();
+ok(!asked.some(u => u.includes('data/or/')), 'starting in Course mode loads no Dictionary file');
+const deck0 = ids(deckCards()), keys0 = Object.keys(CARDS).length, queue0 = ids(srs.reviewQueue().nw), courseKeys = new Set(Object.values(CARDS).filter(c => c.t === 'v').map(c => c.key));
+ok(deck0.length > 50 && !or.orOn(), 'the course deck is there');
+
+// ----- an index that cannot be read leaves the app in Course mode
+broken = u => u.includes('data/or/'); await go('or');
+ok(!or.orOn() && S.src === 'course' && !SRC.or, 'no dictionary on the device: still Course mode'); eq(ids(deckCards()), deck0, 'and the course deck is untouched');
+broken = () => false;
+
+// ----- Dictionary mode with the defaults
+S.status = 'starred'; await go('or');
+ok(or.orOn() && S.src === 'or' && S.status === 'all' && S.orSt === 'starred', 'Dictionary mode is on; the course\'s "only include" filter is put aside');
+eq(asked.filter(u => /data\/or\/w/.test(u)), ['data/or/w00.json'], 'Top 500 reads one word file');
+let deck = deckCards();
+ok(deck.length > 50 && deck.length < 500, 'Top 500 without the course\'s words: ' + deck.length);
+ok(deck.every(c => c.id === 'o:' + c.o[0] && c.t === 'v' && c.n === OR_N && c.o[1] <= 500 && c.ru === c.o[2] && c.alt === c.o[3]), 'Dictionary words are vocabulary cards of the pseudo-lesson');
+ok(deck.every((c, i) => !i || deck[i - 1].o[1] < c.o[1]), 'most common first');
+ok(deck.every(c => !courseKeys.has(c.key)), 'no word of the course is in it');
+eq(deckCards({ types: { v: false, c: true, f: false } }), [], 'there are no verb-table cards in the Dictionary');
+ok(deckCards({ lessons: [18], types: { v: true } }).every(c => c.n === 18), 'a named lesson is still the course\'s');
+eq([lessonName(OR_N), lessonShort(OR_N), lessonLabel(OR_N)], ['Dictionary', 'Dictionary', 'D'], 'the pseudo-lesson prints as Dictionary');
+eq(Object.keys(CARDS).length, keys0, 'the course\'s own cards are not added to');
+ok(CARDS[deck[0].id] === deck[0] && CARDS['v:18:' + 'x'] === undefined, 'a Dictionary id finds its card');
+
+// ----- the overlap switch
+deck = await choose(['f1'], S.orCats, ALLL, false);
+eq(deck.length, or.orCount(), 'with the switch off the deck is the whole choice'); eq(deck.length, 500, 'Top 500 is 500 words');
+ok(deck.some(c => courseKeys.has(c.key)), 'and it holds words of the course');
+const left = deck.filter(c => courseKeys.has(c.key)).length; deck = await choose(['f1'], S.orCats, ALLL, true);
+ok(500 - deck.length >= left && deck.every(c => !courseKeys.has(c.key)), 'with it on they are left out: ' + (500 - deck.length));
+
+// ----- a choice yields exactly its words
+const want = (bands, cats, levels) => rows.filter(r => bands.includes(IX.bands[bandOf(r[1])][0]) && cats.includes(IX.cats[r[4]][0]) && levels.includes(IX.levels[r[5]][0])).map(r => 'o:' + r[0]);
+for (const [b, c, l] of [[['f2'], ['noun'], ['B1', 'B2']], [['f1', 'f3'], ['verb', 'adv'], ALLL], [['f4'], ALLC, ['none']], [['f2'], [], ALLL], [[], ALLC, ALLL]]) {
+  deck = await choose(b, c, l, false); const w = want(b, c, l);
+  eq(ids(deck), w, 'choice ' + JSON.stringify([b, c, l])); eq(or.orCount(), w.length, 'and the index counts it without the files');
+}
+ok(!asked.some(u => /w0[3-9]|w1/.test(u)), 'only the files of the chosen bands were read');
+
+// ----- cards: the short meaning, the whole list, gender and aspect
+deck = await choose(['f1', 'f2'], S.orCats, ALLL, false);
+const by = w => deck.find(c => c.key === w), byt = by('быть'), otk = by('отказаться');
+eq([byt.id, byt.en, byt.pos], ['o:9', 'to be, to exist (there is, there are)', 'v'], 'быть');
+eq(or.gloss('in; to, into; on, at, in; per, a; in'), 'in, to, on, per', 'first wording of each sense, four at most, nothing twice');
+eq(or.gloss('what; that'), 'what, that'); eq(or.gloss('big, large'), 'big');
+ok(deck.every(c => c.en && c.en.length <= 150), 'every card has a short meaning');
+ok(by('способ').g === 'm' && by('способ').pos === 'n' && !byt.g, 'nouns carry their gender');
+const info = or.orCardInfo(otk).replace(/<[^>]+>/g, '');
+ok(/#602/.test(info) && /B2/.test(info) && /perfective/.test(info) && /отказываться/.test(info) && /to turn down/.test(info) && /OpenRussian/.test(info), 'the card sheet lists rank, level, aspect, partner and every meaning');
+
+// ----- the daily queue: new words most common first, started words from their records
+let q = srs.reviewQueue();
+eq(ids(q.nw), ids(deck.slice(0, 20)), 'twenty new words, the commonest first'); eq([q.learn.length, q.rev.length, q.newAll], [0, 0, deck.length], 'nothing started yet');
+S.newOrder = 'random'; eq(ids(srs.reviewQueue().nw), ids(deck.slice(0, 20)), 'whatever the course\'s order of new cards'); S.newOrder = 'book';
+const A = deck[0], B = deck[3];
+srs.applySrs(A.id, 3, now - 3600e3); srs.markKnown([B.id]); ST.cards[B.id].d = now - 864e5;
+q = srs.reviewQueue();
+ok(q.learn.includes(A) && q.rev.includes(B) && !q.nw.includes(A) && !q.nw.includes(B) && q.newAll === deck.length - 2, 'a started word is due from its record');
+eq(ids(srs.buildReview(5)).slice(0, 1), [A.id], 'the review starts with the word in learning');
+srs.patchCard(deck[5].id, { st: 1 }); eq(ids(srs.customQueue('starred')), [deck[5].id], 'custom study looks at Dictionary words');
+ok(live(A.id) && !live(deck0[0]) && srs.forecast(3)[0] === 2, 'statistics count Dictionary words only');
+// switched off, a started word still comes back for review while "keep reviewing" is on
+const d2 = await choose(['f2'], S.orCats, ALLL, false);
+q = srs.reviewQueue(); ok(!d2.includes(A) && q.learn.includes(A) && q.rev.includes(B) && q.nw[0] === d2[0], 'words switched off are still reviewed');
+S.revAll = false; q = srs.reviewQueue(); ok(!q.learn.includes(A) && !q.rev.includes(B), 'unless "keep reviewing" is off'); S.revAll = true;
+deck = await choose(['f1', 'f2'], S.orCats, ALLL, false);
+
+// ----- study modes on Dictionary words
+ok(session.startSession('learn'), 'multiple choice starts'); let s = session.SES;
+ok(s.q.length === S.sessionSize && s.q.every(c => c.n === OR_N), 'a round of Dictionary words');
+ok(s.pool.length >= 20 && s.pool.length <= 900 && s.pool.every(c => c.n === OR_N), 'wrong choices come from a few hundred Dictionary words: ' + s.pool.length);
+ok(s.cur.opts.length === S.mcN && new Set(s.cur.opts).size === S.mcN && s.cur.opts.includes(s.cur.ans), 'four different choices, one of them right');
+session.closeSession();
+ok(session.startSession('review') && session.SES.q[0] === A, 'the review opens on the Dictionary queue'); session.closeSession();
+Object.assign(S, { testRuEn: true, testEnRu: false, testListen: false, testMC: false, testTF: false });
+const typed = (card, text) => { session.startSession('test', [card]); const t = session.SES; node('#tin').value = text; session.checkWrite(false); clearTimeout(t.timer); const r = t.ans[0].ok; session.closeSession(); return r; };
+ok(typed(otk, 'to refuse') && typed(otk, 'to decline') && typed(otk, 'relinquish') && !typed(otk, 'to agree'), 'any meaning the word lists is right, another is not');
+ok(!typed(deckCards({ lessons: [18], types: { v: true } })[0], 'zzz'), 'course cards are checked as before');
+Object.assign(S, { testRuEn: false, testEnRu: true });
+ok(typed(otk, 'отказаться') && typed(otk, 'отказываться') && !typed(otk, 'закрыть'), 'the aspect partner is accepted for the Russian');
+Object.assign(S, { testRuEn: true, testListen: true });
+for (const m of ['cards', 'write', 'listen', 'match', 'blitz', 'test', 'auto', 'stress', 'spell', 'gender', 'speak', 'script']) { ok(session.startSession(m), m + ' starts on the Dictionary deck'); ok(session.SES.q.some(c => c.n === OR_N) || session.MODES[m].noCards, m + ' has Dictionary words'); session.closeSession(); }
+
+// ----- back to the course and again to the Dictionary: both decks and their progress are kept
+await go('course');
+ok(!or.orOn() && S.src === 'course' && S.status === 'starred' && !SRC.or, 'Course mode again, with its filter back'); S.status = 'all';
+eq(ids(deckCards()), deck0, 'the course deck is exactly what it was'); eq(Object.keys(CARDS).length, keys0, 'and so are its cards');
+ok(CARDS[A.id] === undefined && !live(A.id) && live(deck0[0]), 'the course does not see Dictionary words');
+eq(ids(srs.reviewQueue().nw), queue0, 'the course queue is what it was'); q = srs.reviewQueue();
+ok(!q.learn.some(c => c.n === OR_N) && !q.rev.some(c => c.n === OR_N), 'Dictionary reviews stay out of the course');
+ok(ST.cards[A.id].s === 1 && ST.cards[B.id].s === 2, 'Dictionary progress is kept while the course is on');
+const K = CARDS[deck0[0]]; srs.applySrs(K.id, 3, now - 3600e3);
+ok(srs.reviewQueue().learn.includes(K), 'a course card is studied');
+eq(or.orExport(), { v: 1, used: [0] }, 'a backup notes which word file holds started words');
+await go('or');
+eq(ids(deckCards()), ids(deck), 'the Dictionary deck is back'); q = srs.reviewQueue();
+ok(q.learn.includes(A) && q.rev.includes(B) && !q.learn.includes(K) && ST.cards[K.id].s === 1, 'with its progress, and the course\'s is kept');
+
+// ----- a word file that cannot be read
+broken = u => /w0[3-9]|w1/.test(u);
+deck = await choose(['f1', 'f2', 'f3', 'f4', 'f5'], ALLC, ALLL, false);      // Top 10,000 needs w00 to w03; the last one is not there
+eq([deck.length, or.orCount()], [5000, 10000], 'a file that fails leaves the words that did load');
+ok(srs.reviewQueue().nw.length === 20 && session.startSession('learn'), 'and studying goes on'); session.closeSession();
+or.orHome(); ok(/Top 10,000/.test(node('#v-home').innerHTML), 'the Study screen draws');
+broken = () => false; or.OR_ACT.orRetry(); await or.orSettled();
+eq(deckCards().length, 10000, 'trying again loads the rest');
+
+// ----- everything: all 89,863 words, and how long the screens take
+const t0 = performance.now(); deck = await choose(ALLB, ALLC, ALLL, false); const tLoad = performance.now() - t0;
+eq(deck.length, IX.total, 'every word is in the deck'); eq(new Set(ids(deck)).size, IX.total, 'once');
+eq(Object.keys(CARDS).length, keys0, 'the course\'s own cards are still not added to');
+or.orRows(); const stats = await import('../../js/stats.js');
+const time = {
+  'load and index every file': tLoad,
+  'deck after a change of choice': ms(() => { S.orSkip = true; deckCards(); }), 'deck again (cached)': ms(() => deckCards()),
+  'daily queue': ms(() => srs.reviewQueue()), 'Study screen': ms(() => or.orHome()), 'Cards tab': ms(() => or.orCards()), 'Progress tab': ms(() => stats.renderStats()),
+  'start a review': ms(() => session.startSession('review')), 'start multiple choice': (session.closeSession(), ms(() => session.startSession('learn'))), 'start match': (session.closeSession(), ms(() => session.startSession('match'))),
+  'start the stress trainer': (session.closeSession(), ms(() => session.startSession('stress'))),
+};
+session.closeSession();
+ok(/of 89863 cards studied|of 89,863 cards studied/.test(node('#v-stats').innerHTML) && /Whole dictionary/.test(node('#v-stats').innerHTML), 'the Progress tab counts the whole dictionary');
+ok(time['daily queue'] < 60 && time['Study screen'] < 120 && time['deck again (cached)'] < 5, 'the Study screen does not walk the deck: ' + JSON.stringify(time));
+S.orSkip = false; await go('course');
+eq(ids(deckCards()), deck0, 'with every word loaded, the course deck is still exactly what it was');
+eq(or.orExport().used, [0], 'used files are remembered');
+console.log(checks + ' checks passed');
+for (const k in time) console.log('  ' + (time[k].toFixed(1) + ' ms').padStart(10) + '  ' + k + ' (all ' + IX.total + ' words)');
+process.exit(0);

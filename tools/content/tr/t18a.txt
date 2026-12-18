@@ -1,0 +1,393 @@
+# num24 | Two, three, four | After 2, 3 and 4 (also 22, 704) the noun stands in the genitive singular
+
+R: У меня три шарфа.
+r: У меня [есть|] [три|3] шарфа
+E: I have three scarves.
+e: I [have|have got|own] three [scarves|scarfs]
+D: 1
+W: 49
+
+R: Вера продала две шубы.
+r: Вера продала [две|2] шубы
+E: Vera sold two fur coats.
+e: Vera [sold|has sold] two [fur coats|furs]
+D: 1
+W: 30 51
+
+R: Эти перчатки стоят семьсот четыре рубля.
+r: Эти перчатки стоят [семьсот четыре|704] рубля
+E: These gloves cost seven hundred and four rubles.
+e: These gloves [cost|are] 704 [rubles|roubles]
+D: 2
+W: 25 33
+
+R: В нашем взводе двадцать два солдата и три сержанта.
+r: [В нашем взводе|У нас во взводе] [двадцать два|22] солдата и [три|3] сержанта
+E: There are twenty-two soldiers and three sergeants in our platoon.
+e: {there are 22 soldiers and three sergeants ; in our platoon}
+e: Our platoon has 22 soldiers and three sergeants
+e: We have 22 soldiers and three sergeants in our platoon
+D: 2
+
+R: На распродаже Анна купила две куртки, три платья и четыре рубашки.
+r: {на распродаже ; Анна купила [две|2] куртки, [три|3] платья и [четыре|4] рубашки}
+r: Анна {купила ; на распродаже} [две|2] куртки, [три|3] платья и [четыре|4] рубашки
+E: At the sale Anna bought two jackets, three dresses and four shirts.
+e: {at [the|a] sale ; Anna bought two [jackets|windbreakers], three dresses and four shirts}
+D: 2
+W: 13
+
+# net | Нет + genitive | What you do not have, and who is not there, stands in the genitive after нет
+
+R: У них нет гаража.
+E: They don't have a garage.
+e: They [do not have|have not got] a garage
+e: They have no garage
+D: 1
+W: 45
+
+R: Ивана нет дома.
+r: Ивана [нет дома|дома нет]
+r: Иван не дома
+E: Ivan isn't home.
+e: [Ivan is|Ivan's] not [home|at home|in]
+D: 1
+
+R: У тебя нет карандаша?
+r: [Разве|] [у тебя|у вас] нет карандаша
+E: Don't you have a pencil?
+e: [Don't you have|Do you not have|You don't have|Haven't you got|Have you not got] [a|the] pencil
+D: 1
+W: 46
+
+R: Её сегодня нет на работе.
+r: {сегодня ; её нет на работе}
+r: Её нет сегодня на работе
+r: {сегодня ; она не на работе}
+r: Она сегодня не на работе
+E: She isn't at work today.
+e: {today ; she is not at work}
+D: 2
+
+R: В кармане куртки ничего нет.
+r: В кармане куртки [ничего нет|нет ничего]
+E: There is nothing in the jacket pocket.
+e: There [is nothing|is not anything] in [the|my] [jacket|jacket's] pocket
+e: There [is nothing|is not anything] in the pocket of [the|my] jacket
+e: The [jacket pocket|pocket of the jacket] is empty
+D: 2
+W: 11 13
+
+R: На рынке сегодня нет ни мяса, ни рыбы.
+r: {на рынке ; сегодня} нет ни мяса, ни рыбы
+r: {на рынке ; сегодня} нет [мяса и рыбы|мяса и нет рыбы]
+E: There is neither meat nor fish at the market today.
+e: {today ; there is [neither meat nor fish|no meat or fish|no meat and no fish|not any meat or fish] [at|in] the market}
+e: {today ; the market has [neither meat nor fish|no meat or fish|no meat and no fish]}
+e: {today ; the market [does not have|has not got] [meat or fish|any meat or fish|either meat or fish]}
+D: 2
+
+# netpast | Не было, не будет | Not having and not being there in the past and the future: не было, не будет + genitive
+
+R: У него не было билета.
+E: He didn't have a ticket.
+e: He did not have [a|the|his] ticket
+e: He had no ticket
+D: 1
+W: 43
+
+R: Меня не было на построении.
+r: Я не [был|была] на построении
+E: I wasn't at formation.
+e: I was not [at|in] [formation|the formation]
+D: 1
+
+R: В субботу нас не будет дома.
+r: {в субботу ; нас не будет дома}
+r: Нас в субботу не будет дома
+r: {в субботу ; мы не будем дома}
+r: Мы в субботу не будем дома
+E: We won't be home on Saturday.
+e: {on Saturday ; we [will not|are not going to] be [home|at home]}
+D: 2
+
+R: У Олега никогда не было дублёнки.
+E: Oleg has never had a sheepskin coat.
+e: Oleg [has never had|never had|has never owned|never owned] a [sheepskin coat|sheepskin|sheepskin jacket]
+D: 2
+W: 5
+
+R: Почему тебя вчера не было на физподготовке?
+r: Почему [тебя|вас] вчера не было на физподготовке
+r: Почему вчера [тебя|вас] не было на физподготовке
+r: Почему [тебя|вас] не было {вчера ; на физподготовке}
+r: Почему [ты вчера не был|ты вчера не была|вы вчера не были] на физподготовке
+r: Почему вчера [ты не был|ты не была|вы не были] на физподготовке
+r: Почему [ты не был|ты не была|вы не были] {вчера ; на физподготовке}
+E: Why weren't you at PT yesterday?
+e: Why [weren't you|were you not] [at|in] [PT|physical training] yesterday
+D: 2
+
+R: Если ты купишь эту шубу, у нас не будет денег.
+r: Если [ты купишь|вы купите] эту шубу, [у нас не будет денег|денег у нас не будет]
+r: У нас не будет денег, если [ты купишь|вы купите] эту шубу
+E: If you buy this fur coat, we won't have any money.
+e: If you buy this fur coat, we [will not have [any|] money|will have no money|will not have any money left|will have no money left]
+e: We [will not have [any|] money|will have no money] if you buy this fur coat
+D: 3
+W: 51 42
+
+# u | У + genitive: who has it | The owner stands in the genitive after у; есть, был, будет say when
+
+R: У Бориса модная кожаная сумка.
+r: У Бориса [есть|] модная кожаная сумка
+E: Boris has a fashionable leather bag.
+e: Boris [has|has got] a [fashionable|stylish|trendy] leather bag
+D: 1
+W: 17 40
+
+R: У кого есть тёплые носки?
+r: У кого [есть|] тёплые носки
+E: Who has warm socks?
+e: [Who has|Who has got|Who's got] [warm socks|any warm socks|some warm socks|a pair of warm socks]
+D: 1
+W: 22
+
+R: У тебя когда-нибудь была собака?
+r: [У тебя|У вас] когда-нибудь была собака
+r: [У тебя|У вас] была когда-нибудь собака
+E: Have you ever had a dog?
+e: [Have you ever had|Did you ever have|Have you ever owned] a dog
+D: 2
+W: 12
+
+R: У Ирины была собака, а теперь у неё кот.
+r: У Ирины [раньше|] была собака, [а|но] [теперь|сейчас] у неё [есть|] [кот|кошка]
+r: Раньше у Ирины была собака, [а|но] [теперь|сейчас] у неё [есть|] [кот|кошка]
+E: Irina used to have a dog, and now she has a cat.
+e: Irina [used to have|had|once had] a dog, [and|but] now [she has|she has got|she's got] a cat
+e: Irina [used to have|had|once had] a dog, [and|but] [she has|she has got|she's got] a cat now
+D: 2
+
+R: Когда у меня будут деньги, я куплю кожаную куртку.
+r: Когда у меня будут деньги, я куплю [себе|] кожаную куртку
+r: Я куплю [себе|] кожаную куртку, когда у меня будут деньги
+E: When I have money, I will buy a leather jacket.
+e: When I [have|get] [money|the money|some money], I [will|am going to] buy [a|myself a] leather jacket
+e: I [will|am going to] buy [a|myself a] leather jacket when I [have|get] [money|the money|some money]
+D: 3
+W: 13
+
+# asp.dur | How long, or done in how long | A length of time alone takes the imperfective; за + time takes the perfective
+
+R: Я отдыхал два дня.
+r: Я {[отдыхал|отдыхала] ; [два|2] дня}
+E: I rested for two days.
+e: I [rested|was resting|relaxed|was relaxing|was on vacation|vacationed] for two days
+e: I [rested|relaxed] two days
+D: 1
+W: 24
+
+R: Курсанты ответили на все вопросы за два часа.
+r: Курсанты ответили на все вопросы за [два|2] часа
+r: {Курсанты ; за [два|2] часа} ответили на все вопросы
+E: The cadets answered all the questions in two hours.
+e: {The cadets [answered|responded to] [all the|all of the|all] questions ; [in|within] two hours}
+e: It took the cadets two hours to [answer|respond to] [all the|all of the|all] questions
+D: 2
+W: 23
+
+R: Как долго ты делала покупки?
+r: [Как долго|Сколько времени] [ты делала|ты делал|вы делали] покупки
+E: How long were you shopping?
+e: [How long|For how long] [were you shopping|did you shop|were you out shopping]
+e: How [long|much time] did you spend shopping
+e: How long [were you shopping|did you shop] for
+D: 2
+W: 8 28
+
+R: Сержант отвечал на вопросы целый час.
+r: Сержант {отвечал на вопросы ; целый час}
+r: Целый час сержант отвечал на вопросы
+E: The sergeant answered questions for a whole hour.
+e: The sergeant [answered|was answering|responded to|was responding to] [questions|the questions] for [a whole|an entire|a full|the whole|the entire] hour
+e: The sergeant spent [a whole|an entire|a full|the whole|the entire] hour [answering|responding to] [questions|the questions]
+e: For [a whole|an entire|a full|the whole|the entire] hour the sergeant [answered|was answering] [questions|the questions]
+D: 2
+W: 23
+
+R: За сколько времени вы уберёте казарму?
+r: За сколько времени [вы уберёте|ты уберёшь] казарму
+E: How long will it take you to clean the barracks?
+e: [How long|How much time] [will it|is it going to] take [you|for you] to [clean|clean up|tidy|tidy up] the barracks
+e: How [long|much time] will you need to [clean|clean up|tidy|tidy up] the barracks
+e: How long will you take to [clean|clean up|tidy|tidy up] the barracks
+e: [How quickly|How fast|In how much time] will you [clean|clean up|tidy|tidy up] the barracks
+D: 2
+W: 7
+
+R: Я переводил письмо три часа, а Вера перевела его за час.
+r: Я {[переводил|переводила] письмо ; [три|3] часа}, [а|но] Вера перевела [его|] за [час|один час|1 час]
+E: I was translating the letter for three hours, but Vera translated it in an hour.
+e: I [was translating|translated] [the|a] letter for three hours, [but|and|while] Vera [translated it|did it] in [an hour|one hour]
+e: I spent three hours translating [the|a] letter, [but|and|while] Vera [translated it|did it] in [an hour|one hour]
+D: 3
+
+# asp.once | One result, or a process | Perfective for one sudden or finished action; imperfective for a habit, or after начать and закончить
+
+R: Я сразу всё понял.
+r: Я {сразу ; всё ; [понял|поняла]}
+r: Я сразу же всё [понял|поняла]
+E: I understood everything right away.
+e: I [understood|realized] [everything|it all] [right away|at once|immediately|straight away|instantly]
+e: I [immediately|instantly|at once] [understood|realized] [everything|it all]
+D: 1
+W: 29
+
+R: Анна наконец нашла работу.
+r: {Анна ; [наконец|наконец-то]} нашла работу
+r: Анна нашла наконец работу
+E: Anna finally found a job.
+e: Anna [finally|at last] found [a job|work]
+e: Anna has [finally|at last] found [a job|work]
+e: Anna [found|has found] [a job|work] at last
+e: [Finally|At last] Anna [found|has found] [a job|work]
+D: 1
+W: 20
+
+R: Преподаватель закончил говорить, и мы начали переводить статью.
+r: [Преподаватель закончил|Учитель закончил|Преподавательница закончила|Учительница закончила] говорить, и мы начали переводить статью
+E: The teacher finished speaking, and we began translating the article.
+e: The [teacher|instructor] [finished|was done] [speaking|talking], and we [began|started] [translating|to translate] [the|an] article
+D: 2
+
+R: Раньше Нина всегда носила шубу, а вчера купила куртку.
+r: [Раньше Нина|Нина раньше|Нина] всегда носила шубу, [а|но] вчера [она|] купила куртку
+E: Nina always used to wear a fur coat, but yesterday she bought a jacket.
+e: Nina [always used to wear|used to always wear|always wore] [a fur coat|fur coats], [[but|and] yesterday she bought a [jacket|windbreaker]|but she bought a [jacket|windbreaker] yesterday]
+e: [Before|In the past|Earlier|Previously] Nina always wore [a fur coat|fur coats], [[but|and] yesterday she bought a [jacket|windbreaker]|but she bought a [jacket|windbreaker] yesterday]
+e: Nina always wore [a fur coat|fur coats] [before|in the past], [[but|and] yesterday she bought a [jacket|windbreaker]|but she bought a [jacket|windbreaker] yesterday]
+D: 2
+W: 21 51 13
+
+R: Как только магазин откроется, я куплю хлеб и молоко.
+r: Как только [магазин откроется|откроется магазин], я куплю [хлеб и молоко|хлеба и молока]
+r: Я куплю [хлеб и молоко|хлеба и молока], как только [магазин откроется|откроется магазин]
+E: As soon as the store opens, I will buy bread and milk.
+e: As soon as the [store|shop] opens, I [will|am going to] buy [bread and milk|some bread and milk|some bread and some milk]
+e: I [will|am going to] buy [bread and milk|some bread and milk|some bread and some milk] as soon as the [store|shop] opens
+D: 3
+W: 10
+
+R: Как только Антон услышал вопрос, он сразу ответил.
+r: Как только Антон услышал вопрос, он [сразу ответил|сразу же ответил|ответил сразу|сразу ответил на него|сразу на него ответил]
+r: Антон [сразу ответил|сразу же ответил|ответил сразу], как только услышал вопрос
+E: As soon as Anton heard the question, he answered right away.
+e: As soon as Anton heard [the|a] question, he [answered|replied|responded|answered it] [right away|at once|immediately|straight away]
+e: As soon as Anton heard [the|a] question, he [immediately|at once] [answered|replied|responded|answered it]
+e: Anton [answered|replied|responded] [right away|at once|immediately|straight away] as soon as he heard [the|a] question
+e: Anton [immediately|at once] [answered|replied|responded] as soon as he heard [the|a] question
+D: 3
+W: 10 38 23
+
+# lets | Let's | Давай(те) + perfective мы-form for one action, + imperfective infinitive for a habit, не будем for "let's not"
+
+R: Давай найдём детский отдел.
+r: [Давай|Давайте] найдём детский отдел
+E: Let's find the children's department.
+e: Let's find [the|a] [children's|kids'] [department|section]
+D: 1
+W: 2 20 4
+
+R: Давайте отдохнём после работы.
+r: [Давайте|Давай] {отдохнём ; после работы}
+E: Let's rest after work.
+e: {Let's [rest|relax|take a rest|have a rest|get some rest] ; after work}
+D: 1
+W: 2 24
+
+R: Давай не будем просить скидку.
+r: [Давай|Давайте] не [будем|] просить [скидку|скидки]
+E: Let's not ask for a discount.
+e: Let's not [ask for|request] [a|the|any] discount
+D: 2
+W: 2 31
+
+R: Давай делать покупки каждую субботу.
+r: [Давай|Давайте] [будем|] {делать покупки ; [каждую субботу|по субботам]}
+E: Let's shop every Saturday.
+e: Let's [shop|go shopping|do the shopping|do our shopping] [every Saturday|on Saturdays]
+D: 2
+W: 2 28
+
+R: Давай спросим, сколько стоит эта сумка.
+r: [Давай|Давайте] спросим, сколько [стоит эта сумка|эта сумка стоит]
+E: Let's ask how much this bag costs.
+e: Let's ask how much this [bag|purse|handbag] [costs|is]
+e: Let's ask what this [bag|purse|handbag] costs
+e: Let's ask [the price of|about the price of] this [bag|purse|handbag]
+D: 2
+W: 2 39 35 40
+
+R: Давайте попросим Ирину показать, где находится рынок.
+r: [Давайте|Давай] попросим Ирину показать [нам|], где [находится рынок|рынок находится|рынок]
+E: Let's ask Irina to show us where the market is.
+e: Let's ask Irina to show [us|] where the market is [located|]
+D: 3
+W: 2 31 26
+
+# cmp | Better, worse, more, less | Лучше, хуже, больше, меньше + чем; намного makes the difference bigger
+
+R: Твои перчатки лучше, чем мои.
+r: [Твои|Ваши] перчатки лучше, чем мои
+r: [Твои|Ваши] перчатки лучше моих
+E: Your gloves are better than mine.
+e: Your gloves are better than [mine|my gloves]
+D: 1
+W: 14 25
+
+R: Я стреляю хуже, чем Антон.
+r: Я стреляю хуже Антона
+E: I shoot worse than Anton.
+e: I shoot worse than Anton [does|]
+e: I am shooting worse than Anton [is|]
+e: I am a worse shot than Anton [is|]
+e: I am worse at shooting than Anton [is|]
+D: 1
+W: 47
+
+R: Этот карман намного меньше, чем тот.
+r: Этот карман [намного|гораздо] меньше, чем тот
+r: Этот карман [намного|гораздо] меньше того
+E: This pocket is much smaller than that one.
+e: This pocket is [much|a lot|far] smaller than that [one|pocket]
+D: 2
+W: 11 19 15
+
+R: Летом я отдыхаю больше, чем зимой.
+r: Я летом отдыхаю больше, чем зимой
+r: Я отдыхаю летом больше, чем зимой
+r: Я отдыхаю больше летом, чем зимой
+E: In the summer I rest more than in the winter.
+e: In [the|] summer I [rest|relax] more than [I do|] in [the|] winter
+e: I [rest|relax] more in [the|] summer than [I do|] in [the|] winter
+e: In [the|] summer I get more rest than [I do|] in [the|] winter
+e: I get more rest in [the|] summer than [I do|] in [the|] winter
+D: 2
+W: 24 0
+
+R: Анна понимает по-русски лучше, чем говорит.
+r: Анна понимает [по-русски|русский|русский язык] лучше, чем говорит
+r: Анна лучше понимает [по-русски|русский|русский язык], чем говорит
+E: Anna understands Russian better than she speaks it.
+e: Anna understands Russian better than she [speaks it|speaks|can speak it|can speak]
+e: Anna is better at understanding Russian than [at|] speaking it
+D: 2
+W: 29 14
+
+R: Честно говоря, эта дублёнка намного хуже, чем твоя старая куртка.
+r: Честно говоря, эта дублёнка [намного|гораздо] хуже, чем [твоя|ваша] старая куртка
+E: To be honest, this sheepskin coat is much worse than your old jacket.
+e: [To be honest|Honestly|Frankly|Frankly speaking|Honestly speaking|To tell the truth|To be frank], this [sheepskin coat|sheepskin|sheepskin jacket] is [much|a lot|far] worse than your old [jacket|windbreaker]
+D: 3
+W: 5 19 47 13

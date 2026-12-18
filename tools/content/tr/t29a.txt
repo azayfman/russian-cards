@@ -1,0 +1,408 @@
+# ins.pl | Instrumental plural of nouns | Nouns in -ами, -ями and -ьми: with people, between and behind things, after интересоваться
+
+R: Она интересуется картинами.
+r: Её интересуют картины
+E: She is interested in paintings.
+e: She [is interested in|has an interest in|takes an interest in] [paintings|pictures]
+D: 1
+W: 19
+
+R: Ты уже познакомился с соседями?
+r: Ты уже [познакомился|познакомилась] [с|со своими] соседями
+r: Вы уже познакомились [с|со своими] соседями
+E: Have you met the neighbors yet?
+e: Have you already met [the|your] neighbors
+e: Have you met [the|your] neighbors [yet|already]
+e: Did you already meet [the|your] neighbors
+e: Did you meet [the|your] neighbors [yet|already]
+e: Have you already [gotten acquainted with|become acquainted with|gotten to know|got to know] [the|your] neighbors
+e: Have you [gotten acquainted with|become acquainted with|gotten to know|got to know] [the|your] neighbors [yet|already]
+D: 1
+W: 26.60
+
+R: Лестница находится между спальнями.
+r: Лестница [находится|расположена|] между спальнями
+E: The staircase is between the bedrooms.
+e: The [staircase|stairway] is [located|situated|] between the bedrooms
+e: The stairs are [located|situated|] between the bedrooms
+D: 1
+W: 32 64
+
+R: В гостиной стоит шкаф с книгами.
+r: В гостиной [стоит|есть|находится|] шкаф с книгами
+E: There is a cabinet with books in the living room.
+e: {there is a [cabinet|bookcase|wardrobe|cupboard] with books ; in the living room}
+e: A [cabinet|bookcase|wardrobe|cupboard] with books [stands|is] in the living room
+e: In the living room [stands|is] a [cabinet|bookcase|wardrobe|cupboard] with books
+e: The living room has a [cabinet|bookcase|wardrobe|cupboard] with books
+D: 2
+W: 7
+
+R: Мы отметили новоселье с друзьями и родственниками.
+r: Мы [отметили|отмечали|отпраздновали|праздновали] [наше|своё|] новоселье [с|вместе с] [друзьями и родственниками|родственниками и друзьями|друзьями и родными]
+E: We celebrated our housewarming with friends and relatives.
+e: We [celebrated|had] [our|the] [housewarming|house warming] [party|] with [our|] [friends and relatives|friends and family|relatives and friends|family and friends]
+D: 2
+W: 38
+
+R: Нина принимает гостей вместе с дочерьми.
+r: Нина принимает гостей [вместе|] [с дочерьми|с дочерями|со своими дочерьми|со своими дочерями]
+r: Нина [вместе|] [с дочерьми|с дочерями|со своими дочерьми|со своими дочерями] принимает гостей
+E: Nina is entertaining guests together with her daughters.
+e: Nina [is entertaining|entertains|is receiving|receives|is hosting|hosts] [guests|the guests|company] [together with|with|along with] her daughters
+e: Nina [is having|has] [guests|company] over [together with|with|along with] her daughters
+e: Nina and her daughters [are entertaining|entertain|are receiving|receive|are hosting|host] [guests|the guests|company] [together|]
+D: 2
+W: 51
+
+R: За деревьями стоит старый дом с красной крышей.
+r: За деревьями [стоит|находится|есть|] старый дом с красной крышей
+E: Behind the trees stands an old house with a red roof.
+e: [Behind|Beyond] the trees [stands|is|there is|there stands] an old house with a red roof
+e: There [is|stands] an old house with a red roof [behind|beyond] the trees
+e: An old house with a red roof [stands|is standing|is] [behind|beyond] the trees
+D: 2
+W: 30
+
+# ins.pl.adj | Instrumental plural of adjectives | Adjectives in -ыми, -ими and the forms этими, нашими, своими, такими, всеми
+
+R: Что случилось с этими креслами?
+r: Что [случилось|произошло] с этими креслами
+E: What happened to these armchairs?
+e: What [happened|has happened] [to|with] these [armchairs|chairs|recliners|easy chairs]
+D: 1
+W: 26
+
+R: Под нашими окнами находится детская площадка.
+r: Под нашими окнами [находится|расположена|есть|] детская площадка
+r: У нас под окнами [находится|расположена|есть|] детская площадка
+E: There is a playground under our windows.
+e: {there is a [playground|children's playground] ; [under|below|beneath] our windows}
+e: A [playground|children's playground] is [located|] [under|below|beneath] our windows
+e: [Under|Below|Beneath] our windows is a [playground|children's playground]
+D: 2
+W: 9
+
+R: Хозяйка познакомила нас со всеми своими гостями.
+r: Хозяйка познакомила нас со всеми [своими|] гостями
+E: The hostess introduced us to all her guests.
+e: The [hostess|host|landlady] [introduced us to|acquainted us with] [all her|all of her|all the|all of the] guests
+D: 2
+W: 24.69 24.12
+
+R: Хозяева гордятся своими старыми картинами.
+r: [Хозяева|Владельцы] гордятся [своими|] старыми картинами
+E: The owners are proud of their old paintings.
+e: The [owners|hosts|landlords] [are proud of|take pride in] their old [paintings|pictures]
+D: 2
+W: 19
+
+R: Потолки были высокими, а комнаты — просторными.
+r: Потолки были высокими, а комнаты просторными
+r: Потолки были высокими, [а|и] комнаты были просторными
+r: Потолки были высокие, а комнаты просторные
+r: Потолки были высокие, [а|и] комнаты были просторные
+E: The ceilings were high, and the rooms were spacious.
+e: The ceilings were [high|tall] and the rooms [were|] [spacious|roomy]
+D: 2
+W: 48 53
+
+R: Трудно жить в общежитии с такими шумными соседями.
+r: [Трудно|Тяжело|Сложно] жить в общежитии с такими шумными соседями
+r: С такими шумными соседями [трудно|тяжело|сложно] жить в общежитии
+r: В общежитии [трудно|тяжело|сложно] жить с такими шумными соседями
+E: It's hard to live in a dorm with such noisy neighbors.
+e: It is [hard|difficult|tough] [to live|living] in [a|the] [dorm|dormitory] with [such noisy|such loud] neighbors
+e: It is [hard|difficult|tough] [to live|living] in [a|the] [dorm|dormitory] with neighbors [this|that] [noisy|loud]
+e: Living in [a|the] [dorm|dormitory] with [such noisy|such loud] neighbors is [hard|difficult|tough]
+D: 3
+W: 39 76
+
+# they | Sentences with no "they" | A verb in the third person plural with no subject: people in general, or someone not named
+
+R: Ему не поверили.
+r: [Они|] ему не [поверили|верили]
+r: [Они|] не [поверили|верили] ему
+E: They didn't believe him.
+e: He was not believed
+e: People did not believe him
+D: 1
+W: 5
+
+R: Что тебе подарили на новоселье?
+r: Что [тебе|вам] подарили [на новоселье|к новоселью]
+r: Что [ты получил|ты получила|вы получили] [на новоселье|к новоселью]
+E: What were you given for your housewarming?
+e: What were you [given|gifted] for [your|the] [housewarming|house warming] [party|]
+e: What did you [get|receive] for [your|the] [housewarming|house warming] [party|]
+e: What did [they|people] give you for [your|the] [housewarming|house warming] [party|]
+e: What [did you get|did you receive|were you given] as a [housewarming|house warming] [gift|present]
+D: 1
+W: 38
+
+R: Говорят, что аренда здесь очень дорогая.
+r: [Они|] говорят, [что|] [аренда здесь|аренда тут|здесь аренда|тут аренда] очень дорогая
+r: [Они|] говорят, [что|] [здесь|тут] очень дорогая аренда
+E: They say that rent is very expensive here.
+e: [They say|People say|It is said] [that|] [rent|the rent] [here is very [expensive|high]|is very [expensive|high] here]
+e: [They say|People say|It is said] [that|] it is very expensive to rent here
+e: [Rent|The rent] [here is said to be very [expensive|high]|is said to be very [expensive|high] here]
+D: 2
+W: 0
+
+R: В этой гостинице запрещают курить.
+r: В этой гостинице [запрещают|запрещено|запрещается|нельзя|не разрешают] курить
+r: В этой гостинице курить [запрещено|запрещается|нельзя]
+r: Курить в этой гостинице [запрещено|запрещается|нельзя|запрещают|не разрешают]
+r: В этой гостинице не курят
+E: Smoking is prohibited in this hotel.
+e: {smoking is [prohibited|forbidden|not allowed|not permitted|banned] ; in this hotel}
+e: {they [prohibit|forbid|do not allow|do not permit|ban] smoking ; in this hotel}
+e: It is [prohibited|forbidden] to smoke in this hotel
+e: [You are|One is] not allowed to smoke in this hotel
+e: [No smoking is allowed|There is no smoking] in this hotel
+e: You [cannot|may not] smoke in this hotel
+e: This hotel [prohibits|forbids|does not allow|does not permit|bans] smoking
+D: 2
+W: 16
+
+R: На окраине города строят современные дома.
+r: На окраине города [строят|строятся] современные [дома|здания]
+r: Современные [дома|здания] [строят|строятся] на окраине города
+E: Modern houses are being built on the outskirts of the city.
+e: {[modern|contemporary] [houses|buildings|homes] [are being built|are built] ; on the [outskirts|edge] of [the city|town|the town]}
+e: {they [are building|build] [modern|contemporary] [houses|buildings|homes] ; on the [outskirts|edge] of [the city|town|the town]}
+D: 2
+W: 42 63
+
+R: Мне сказали, что эту квартиру уже сдали.
+r: Мне сказали, что [эту квартиру уже сдали|уже сдали эту квартиру|эту квартиру уже сняли|уже сняли эту квартиру|эта квартира уже сдана]
+E: I was told that this apartment has already been rented.
+e: [I was told|They told me|I have been told|Someone told me] [that|] this [apartment|flat] [has already been|had already been|was already|is already] [rented|rented out|leased]
+e: [I was told|They told me|I have been told|Someone told me] [that|] they [have already|had already|already] rented [out|] this [apartment|flat]
+e: [I was told|They told me|I have been told|Someone told me] [that|] they [have already|had already|already] rented this [apartment|flat] out
+e: [I was told|They told me|I have been told] [that|] [someone|somebody] [has already|had already|already] rented [out|] this [apartment|flat]
+D: 3
+W: 58
+
+# near | Возле, напротив, против, среди | Four prepositions that take the genitive: near, across from, against, among
+
+R: Кто живёт напротив вас?
+r: Кто живёт напротив [вас|тебя]
+E: Who lives across from you?
+e: Who lives [across from|opposite] you
+D: 1
+W: 37
+
+R: Я против этого договора.
+r: Я против этого [договора|контракта]
+E: I am against this contract.
+e: I am [against|opposed to] this [contract|agreement|lease]
+e: I oppose this [contract|agreement|lease]
+D: 1
+W: 54 10
+
+R: Мы сняли квартиру возле метро.
+r: Мы [сняли|снимали|арендовали] квартиру [возле|около|у|рядом с|недалеко от] метро
+E: We rented an apartment near the subway.
+e: We [rented|have rented|leased] [an apartment|a flat] [near|by|close to|next to] [the subway|the metro|the subway station|the metro station|a subway station|a metro station]
+D: 2
+W: 60 6
+
+R: Хозяйка была против вечеринок.
+r: Хозяйка [квартиры|] была против вечеринок
+E: The landlady was against parties.
+e: The [landlady|landlord|owner|hostess] was [against|opposed to] [parties|having parties|the parties]
+D: 2
+W: 54
+
+R: Среди моих друзей только Антон снимает отдельную квартиру.
+r: [Среди|Из] моих друзей только Антон [снимает|арендует] отдельную квартиру
+E: Among my friends, only Anton rents a separate apartment.
+e: [Among|Of|Out of] my friends only Anton [rents|is renting] [a separate apartment|his own apartment|an apartment of his own|a separate flat|his own flat|a flat of his own]
+e: [Among|Of|Out of] my friends Anton is the only one [who|that] [rents|is renting] [a separate apartment|his own apartment|an apartment of his own|a separate flat|his own flat|a flat of his own]
+e: Anton is the only one [of|among] my friends who [rents|is renting] [a separate apartment|his own apartment|an apartment of his own|a separate flat|his own flat|a flat of his own]
+D: 3
+W: 65 60 43
+
+# raspol | Расположен, расположена, расположено, расположены | "Is located" agrees with its subject in gender and number
+
+R: Где расположена ваша гостиница?
+r: Где [расположена|находится] [ваша|твоя] гостиница
+E: Where is your hotel located?
+e: Where is your hotel [located|situated|]
+D: 1
+W: 55
+
+R: Спальни расположены на втором этаже.
+r: Спальни [расположены|находятся|] на втором этаже
+E: The bedrooms are located on the second floor.
+e: The bedrooms are [located|situated|] on the [second|2nd] floor
+D: 1
+W: 64 56
+
+R: Кабинет командира расположен в конце коридора.
+r: Кабинет командира [расположен|находится|] в конце коридора
+E: The commander's office is located at the end of the hallway.
+e: The [commander's office|office of the commander|commanding officer's office] is [located|situated|] at the end of the [hallway|hall|corridor]
+D: 2
+W: 18 55 24
+
+R: Это озеро расположено среди гор.
+r: Это озеро [расположено|находится] среди гор
+E: This lake is located among the mountains.
+e: This lake is [located|situated|] [among|amid|amidst|in the midst of|in the middle of] [the|] mountains
+e: This lake [lies|sits] [among|amid|amidst|in the midst of|in the middle of] [the|] mountains
+D: 2
+W: 55 65
+
+# okna | Окна выходят на | What the windows face: окна выходят в or на + accusative
+
+R: Окна выходят на море?
+r: Выходят ли окна на море
+E: Do the windows face the sea?
+e: Do the windows [face|overlook|look out on|look out onto|look onto|look out at|look out over] the sea
+D: 1
+W: 41
+
+R: Куда выходят окна вашей спальни?
+r: [Куда|На что] выходят окна [вашей|твоей] спальни
+r: [Куда|На что] выходят окна в [вашей|твоей] спальне
+E: What do your bedroom windows face?
+e: What do [your bedroom windows|the windows of your bedroom|the windows in your bedroom] [face|overlook|look out on|look out onto|look onto|look out at|look out over]
+e: Where do [your bedroom windows|the windows of your bedroom|the windows in your bedroom] [face|look out]
+e: Which [way|direction] do [your bedroom windows|the windows of your bedroom|the windows in your bedroom] face
+D: 1
+W: 41 64
+
+R: Окна нашей гостиной выходят на шумную улицу.
+r: Окна [нашей гостиной|в нашей гостиной] выходят на шумную улицу
+r: Наши окна в гостиной выходят на шумную улицу
+r: У нас окна [гостиной|в гостиной] выходят на шумную улицу
+E: Our living room windows face a noisy street.
+e: [Our living room windows|The windows of our living room|The windows in our living room] [face|overlook|look out on|look out onto|look onto|look out at|look out over] [a|the] [noisy|loud] street
+D: 2
+W: 7 41 76
+
+R: В старой квартире окна выходили на лес.
+r: [В старой квартире окна|Окна в старой квартире|Окна старой квартиры] выходили [на|в] лес
+E: In the old apartment the windows faced the forest.
+e: {in [the|our|my] old [apartment|flat] ; the windows [faced|used to face|overlooked|used to overlook|looked out on|looked out onto|looked onto|looked out at|looked out over] the [forest|woods]}
+e: The windows [in|of] [the|our|my] old [apartment|flat] [faced|used to face|overlooked|used to overlook|looked out on|looked out onto|looked onto|looked out at|looked out over] the [forest|woods]
+D: 2
+W: 41
+
+R: Мы сняли эту квартиру, потому что её окна выходят во двор.
+r: Мы [сняли|арендовали] эту квартиру, [потому что|так как] [её окна|окна в ней|окна] выходят во двор
+E: We rented this apartment because its windows face the courtyard.
+e: We rented this [apartment|flat] [because|since] [its|the] windows [face|overlook|look out on|look out onto|look onto|look out at|look out over] the [courtyard|yard]
+D: 3
+W: 60 41
+
+# conj29 | Сниму, сдам, приму, арендую | Present and future forms of снимать / снять, сдавать / сдать, принять, арендовать and подписать
+
+R: Кому вы сдаёте комнату?
+r: Кому [вы сдаёте|ты сдаёшь] комнату
+E: Who do you rent the room to?
+e: [Who|Whom] [do you rent|are you renting] [the|your|a] room [out|] to
+e: [Who|Whom] [do you rent|are you renting] out [the|your|a] room to
+e: To whom [do you rent|are you renting] [the|your|a] room [out|]
+e: To whom [do you rent|are you renting] out [the|your|a] room
+D: 1
+W: 58
+
+R: Его не устраивает стоимость аренды.
+r: Его не устраивает [стоимость|цена] аренды
+r: [Стоимость|Цена] аренды [его не устраивает|не устраивает его]
+r: Ему не подходит [стоимость|цена] аренды
+r: [Стоимость|Цена] аренды ему не подходит
+E: The cost of rent doesn't suit him.
+e: The [cost|price] of [rent|the rent|renting] [does not suit him|does not work for him|is not acceptable to him|is not suitable for him|does not satisfy him]
+e: The rental [cost|price] [does not suit him|does not work for him|is not acceptable to him|is not suitable for him|does not satisfy him]
+e: He is not [happy|satisfied|okay|fine] with the [cost|price] of [rent|the rent|renting]
+e: He is not [happy|satisfied|okay|fine] with the rental [cost|price]
+D: 2
+W: 77 66 0
+
+R: Сколько лет вы арендуете это здание?
+r: Сколько лет [вы уже арендуете|вы арендуете|ты уже арендуешь|ты арендуешь|вы уже снимаете|вы снимаете|ты уже снимаешь|ты снимаешь] это здание
+E: How many years have you been renting this building?
+e: [How many years|For how many years] have you [been renting|rented|been leasing|leased] this building
+D: 2
+W: 1
+
+R: Я думаю, что ты сдашь этот экзамен.
+r: [Я|] думаю, [что|] [ты сдашь|вы сдадите] этот экзамен
+r: [По-моему|Мне кажется|Мне кажется, что] [ты сдашь|вы сдадите] этот экзамен
+E: I think you will pass this exam.
+e: I [think|believe] [that|] you [will|are going to] pass this [exam|test|examination]
+D: 2
+W: 59
+
+R: Сними куртку и повесь её в прихожей.
+r: [Сними куртку|Сними свою куртку] и повесь [её|] в прихожей
+r: [Снимите куртку|Снимите свою куртку] и повесьте [её|] в прихожей
+E: Take off your jacket and hang it in the entryway.
+e: [Take off your jacket|Take your jacket off|Take off the jacket|Take the jacket off|Remove your jacket] and hang it [up|] in the [entryway|entry|entry hall|entrance hall|front hall|hall|foyer|entrance]
+D: 2
+W: 60 52
+
+R: Сначала я приму ванну, а потом приготовлю ужин.
+r: [Сначала я|Я сначала|Сначала] приму ванну, [а|и|] потом [я|] [приготовлю|сделаю] ужин
+E: First I'll take a bath, and then I'll make dinner.
+e: First [I will|I am going to] [take|have] a bath [and then|then|and after that|and afterwards] [I will|I am going to|] [make|cook|fix|prepare] [dinner|supper]
+e: I will [first take a bath|take a bath first] [and then|then|and after that|and afterwards] [I will|] [make|cook|fix|prepare] [dinner|supper]
+D: 3
+W: 3
+
+R: Хозяева сдадут нам квартиру, если мы подпишем договор на год.
+r: Хозяева сдадут нам квартиру, если [мы|] подпишем [договор|договор аренды] на [год|один год]
+r: Если [мы|] подпишем [договор|договор аренды] на [год|один год], [хозяева|то хозяева] сдадут нам квартиру
+E: The owners will rent the apartment to us if we sign a one-year contract.
+e: {the [owners|landlords] will [rent|lease] [the apartment to us|us the apartment|the apartment out to us|the flat to us|us the flat|the flat out to us] ; if we sign a [one year|year long|yearlong] [contract|lease|agreement|rental agreement]}
+e: {the [owners|landlords] will [rent|lease] [the apartment to us|us the apartment|the apartment out to us|the flat to us|us the flat|the flat out to us] ; if we sign [a contract|a lease|an agreement|a rental agreement] for [a|one] year}
+D: 3
+W: 58 11
+
+# verit | Верить + dative | Believing a person or a thing: the dative after верить and поверить
+
+R: Почему ты мне не веришь?
+r: Почему [ты мне не веришь|ты не веришь мне|вы мне не верите|вы не верите мне]
+E: Why don't you believe me?
+e: Why don't you [believe|trust] me
+e: Why do you not [believe|trust] me
+D: 1
+W: 5
+
+R: Я не верю своим глазам!
+r: [Я|] не верю своим глазам
+r: [Я|] не могу поверить своим глазам
+E: I can't believe my eyes!
+e: I [can't|don't] believe my [own|] eyes
+D: 1
+W: 5
+
+R: Нельзя верить всем объявлениям.
+r: Нельзя верить [всем объявлениям|каждому объявлению|всей рекламе]
+r: [Всем объявлениям|Каждому объявлению|Всей рекламе] верить нельзя
+E: You can't believe all the ads.
+e: [You|One] [can't|shouldn't|mustn't] [believe|trust] [all the ads|all ads|all of the ads|every ad|all the advertisements|all advertisements|all of the advertisements|every advertisement|all the classified ads|all classified ads|every classified ad|all the announcements|every announcement]
+D: 2
+W: 5 40
+
+R: Мы поверили соседям и не проверили договор.
+r: Мы поверили [соседям|нашим соседям|своим соседям] и не проверили [договор|договора]
+r: Мы верили [соседям|нашим соседям|своим соседям] и не проверяли [договор|договора]
+E: We believed the neighbors and didn't check the contract.
+e: We [believed|trusted] [the|our] neighbors and did not [check|verify|look over|review] the [contract|agreement|lease]
+D: 2
+W: 5 10
+
+R: Я верю, что со временем ты устроишься на хорошую работу.
+r: Я верю, что {со временем ; [ты устроишься на хорошую работу|ты найдёшь хорошую работу|вы устроитесь на хорошую работу|вы найдёте хорошую работу]}
+r: Я верю, что [ты со временем устроишься на|ты со временем найдёшь|вы со временем устроитесь на|вы со временем найдёте] хорошую работу
+E: I believe that over time you will get a good job.
+e: I believe [that|] {[over time|in time|with time|eventually|as time goes by] ; you will [get|find|land] a good job}
+e: I believe [that|] you will [eventually|in time] [get|find|land] a good job
+D: 3
+W: 5 62 72

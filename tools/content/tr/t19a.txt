@@ -1,0 +1,383 @@
+# izsot | Из, с or от | "From": из for places you go into (в), с for places and events with на, от for people
+
+R: Анна едет с работы домой.
+r: Анна [едет|идёт] {с работы ; домой}
+E: Anna is going home from work.
+e: [Anna is|Anna's] [going|driving|riding|heading|headed|coming|traveling|on her way] home from work
+e: [Anna is|Anna's] [going|driving|riding|coming] from work home
+D: 1
+W: 41 6
+
+R: От кого этот подарок?
+E: Who is this present from?
+e: [Who|Whom] is this [present|gift] from
+e: From [whom|who] is this [present|gift]
+D: 1
+W: 27
+
+R: Откуда летит этот самолёт: из Москвы или с Аляски?
+r: Откуда [летит этот самолёт|этот самолёт летит] , из Москвы или с Аляски
+E: Where is this plane flying from: Moscow or Alaska?
+e: Where is this [plane|airplane|aircraft] [flying|coming|flying in] from [Moscow or Alaska|from Moscow or Alaska|from Moscow or from Alaska]
+e: From where is this [plane|airplane|aircraft] [flying|coming] [Moscow or Alaska|from Moscow or Alaska|from Moscow or from Alaska]
+D: 2
+W: 28 19 41
+
+R: Осенью птицы летят с севера на юг.
+r: {осенью ; птицы летят с севера на юг}
+r: Птицы осенью летят с севера на юг
+E: In the fall birds fly from north to south.
+e: {in [the|] [fall|autumn] ; [the|] birds [fly|are flying] [from north to south|from the north to the south]}
+D: 2
+W: 26 19 41 42 54
+
+R: Когда твой отец едет домой из командировки?
+r: Когда [твой|ваш] [отец|папа] едет {домой ; из командировки}
+E: When is your father coming home from his business trip?
+e: When is your [father|dad] [coming|going|returning|heading|coming back|traveling] home from [his business trip|the business trip|a business trip|his TDY|the TDY|TDY]
+e: [When does|When will] your [father|dad] [come|go|return|come back|head] home from [his business trip|the business trip|a business trip|his TDY|the TDY|TDY]
+D: 2
+W: 13 6
+
+R: Я иду не из магазина, а от соседа.
+r: Я [иду|еду] не из магазина , а от [моего|своего|] соседа
+E: I am coming not from the store but from my neighbor's.
+e: I am [coming|walking|coming back] not from the [store|shop] [but|but rather] from [my|the|a|our] [neighbor's|neighbor's place|neighbor's house|neighbor]
+e: I am not [coming|walking|coming back] from the [store|shop] [but|but rather] from [my|the|a|our] [neighbor's|neighbor's place|neighbor's house|neighbor]
+D: 2
+W: 27 10
+
+R: Сначала мы поедем из Монтерея на север, а оттуда полетим на северо-восток.
+r: [Сначала мы|Мы сначала] поедем {из Монтерея ; на север} , [а|и] оттуда [мы|] полетим на северо-восток
+E: First we will drive north from Monterey, and from there we will fly northeast.
+e: [First|At first|First of all] we will [drive|go|travel|ride|head] [north from Monterey|from Monterey north|from Monterey to the north|to the north from Monterey] [and|and then|then] [from there [we will|] fly [northeast|north-east|to the northeast|to the north-east]|[we will|] fly [northeast|north-east|to the northeast|to the north-east] from there]
+e: We will first [drive|go|travel|ride|head] [north from Monterey|from Monterey north|from Monterey to the north|to the north from Monterey] [and|and then|then] [from there [we will|] fly [northeast|north-east|to the northeast|to the north-east]|[we will|] fly [northeast|north-east|to the northeast|to the north-east] from there]
+D: 3
+W: 47 6 42 34 19 43
+
+# u.okolo | У and около + genitive | У for right beside a thing or at a person's place, около for somewhere near; both take the genitive
+
+R: Кто стоит у двери?
+r: Кто стоит [у|около] двери
+E: Who is standing by the door?
+e: Who is [standing|] [by|at|near|next to|beside] the door
+D: 1
+W: 52 48
+
+R: Вчера мы были у Анны.
+r: {вчера ; мы были у Анны (дома)}
+r: Мы вчера были у Анны (дома)
+E: Yesterday we were at Anna's.
+e: {yesterday ; we were at [Anna's|Anna's place|Anna's house|Anna's home]}
+e: {yesterday ; we [visited|were visiting] Anna}
+D: 1
+W: 52
+
+R: Девочка сидит около бабушки.
+r: Девочка сидит [около|возле] [своей|] бабушки
+r: Девочка сидит рядом [с бабушкой|со своей бабушкой]
+E: The girl is sitting near her grandmother.
+e: The [girl|little girl] [is sitting|sits|is seated] [near|next to|by|beside|close to] [her grandmother|her grandma|her granny|Grandmother|Grandma|the grandmother]
+e: The [girl's|little girl's] sitting [near|next to|by|beside|close to] [her grandmother|her grandma|her granny|Grandmother|Grandma|the grandmother]
+D: 1
+W: 24 45
+
+R: Твоя сумка лежит на полу около дивана.
+r: [Твоя|Ваша] сумка лежит {на полу ; [около|у] дивана}
+E: Your bag is lying on the floor near the couch.
+e: Your [bag|purse|handbag] [is lying|is|lies|is sitting] {on the floor ; [near|by|next to|beside|close to] the [couch|sofa]}
+e: Your [bag's|purse's|handbag's] [lying|sitting|] {on the floor ; [near|by|next to|beside|close to] the [couch|sofa]}
+D: 2
+W: 24 17
+
+R: Ты купил этот велосипед у соседа?
+r: [Ты купил|Ты купила|Ты покупал|Ты покупала] этот велосипед у [твоего|своего|] соседа
+r: [Вы купили|Вы покупали] этот велосипед у [вашего|своего|] соседа
+E: Did you buy this bicycle from your neighbor?
+e: [Did you buy|Have you bought] this [bicycle|bike] from [your|the|a|our] neighbor
+D: 2
+W: 52
+
+R: Зимой я жил у брата, а теперь живу в общежитии.
+r: {зимой ; я [жил|жила] у [моего|своего|] брата} , а [теперь|сейчас] [я|] живу в общежитии
+E: In the winter I lived at my brother's, and now I live in the dorm.
+e: {[in the winter|in winter|during the winter|over the winter] ; I [lived|stayed|was living|was staying] [at my brother's|at my brother's place|at my brother's house|with my brother]} [and|but] now I [live|am living] in [the|a] [dorm|dormitory]
+D: 3
+W: 9 52
+
+# poiti | Пойду, поеду, полечу, поплыву | The future of setting off: пойти, поехать, полететь, поплыть
+
+R: Я не пойду сегодня в спортзал.
+r: {сегодня ; я не [пойду|поеду] в спортзал}
+r: Я сегодня не [пойду|поеду] в спортзал
+r: Я не [пойду|поеду] сегодня в спортзал
+E: I will not go to the gym today.
+e: {today ; I [will not go|am not going|am not going to go|will not be going] to the gym}
+D: 1
+W: 10
+
+R: Весной Нина полетит в Москву.
+r: {весной ; Нина полетит в Москву}
+r: Нина весной полетит в Москву
+E: In the spring Nina will fly to Moscow.
+e: {[in the spring|in spring|this spring] ; [Nina will fly|Nina is going to fly|Nina is flying|Nina will be flying|Nina's flying|Nina's going to fly] to Moscow}
+D: 1
+W: 2 19
+
+R: Ты поедешь отсюда на вокзал на автобусе или на такси?
+r: [Ты поедешь|Вы поедете] {отсюда ; на вокзал} на автобусе или на такси
+r: Отсюда [ты поедешь|вы поедете] на вокзал на автобусе или на такси
+E: Will you go from here to the train station by bus or by taxi?
+e: [Will you go|Are you going|Are you going to go|Will you ride|Will you travel|Will you be going] {from here ; to the [station|train station|railroad station|railway station|terminal]} by bus or [by|] [taxi|cab]
+e: [Will you|Are you going to] take [a|the] bus or a [taxi|cab] {from here ; to the [station|train station|railroad station|railway station|terminal]}
+D: 2
+W: 6 33
+
+R: Зимой мои родители никуда не поедут.
+r: {зимой ; [мои|] родители никуда не поедут}
+r: [Мои|] родители зимой никуда не поедут
+E: In the winter my parents will not go anywhere.
+e: {[in the winter|in winter|this winter] ; my parents [will not go|are not going|are not going to go|will not be going|will not travel|are not traveling] anywhere}
+e: {[in the winter|in winter|this winter] ; my parents will go nowhere}
+D: 2
+W: 9 6
+
+R: Если будет прекрасная погода, мы поплывём на тот берег.
+r: {если [будет прекрасная погода|погода будет прекрасная|погода будет прекрасной] ; [мы|] поплывём на [тот|другой] берег}
+E: If the weather is beautiful, we will swim to the other shore.
+e: {if [[the weather is|the weather's] [beautiful|wonderful|great|lovely|excellent|gorgeous|splendid]|there is [beautiful|wonderful|great|lovely|excellent] weather|we have [beautiful|wonderful|great|lovely|excellent] weather] ; we will [swim|sail] [to|over to|across to] [the other shore|the other bank|the other side|that shore|that bank|the far shore|the opposite shore|the opposite bank]}
+D: 3
+W: 39 35
+
+R: По-моему, через год мы поедем в отпуск на Аляску.
+r: [По-моему|Я думаю , что] {через год ; мы [поедем|полетим] {в отпуск ; на Аляску}}
+r: [По-моему|Я думаю , что] мы через год [поедем|полетим] {в отпуск ; на Аляску}
+E: I think that in a year we will go to Alaska on vacation.
+e: [I think that|I think|In my opinion|To my mind] {[in a year|in one year|a year from now] ; we [will go|are going|will travel|will be going|are going to go] [to Alaska on vacation|on vacation to Alaska|on vacation in Alaska|to Alaska for vacation|to Alaska for our vacation|to Alaska for a vacation|to Alaska on leave|on leave to Alaska]}
+D: 3
+W: 37 53 6 32
+
+# poiti.past | Пошёл, поехала, полетели | The past of setting off: someone has left and is on the way or already there
+
+R: Иван уже пошёл домой.
+r: Иван уже [пошёл|поехал|ушёл|уехал] домой
+E: Ivan has already gone home.
+e: Ivan [has already gone|already went|has already headed|already headed|has already walked|already walked] home
+e: Ivan [has already left|already left] for home
+e: Ivan [has gone|went] home already
+e: Ivan's [already gone home|gone home already]
+D: 1
+W: 10
+
+R: Куда поехала Вера?
+r: Куда [поехала|пошла|уехала|ушла] Вера
+r: Куда Вера [поехала|пошла|уехала|ушла]
+E: Where has Vera gone?
+e: Where [has Vera gone|did Vera go|is Vera gone|did Vera drive|did Vera head|did Vera drive to|did Vera go to|has Vera gone to|did Vera drive off to|has Vera gone off to|did Vera go off to|did Vera leave for|has Vera left for]
+D: 1
+W: 6
+
+R: Мои соседи полетели в отпуск на юг.
+r: [Мои|] соседи [полетели|улетели] {в отпуск ; на юг}
+E: My neighbors flew south on vacation.
+e: My neighbors [flew|have flown|flew off|have flown off|flew away|have flown away] [south|to the south|down south] [on vacation|on their vacation|on a vacation|for vacation|for their vacation|for a vacation|on leave]
+e: My neighbors [flew|have flown|flew off|have flown off|flew away|have flown away] [on vacation|on their vacation|on leave|for vacation|for their vacation] [to the south|down south]
+D: 2
+W: 19 29 54
+
+R: Нины нет дома: она пошла на почту.
+r: [Нины нет дома|Нина не дома] , она [пошла|поехала|ушла|уехала] на почту
+E: Nina is not home: she has gone to the post office.
+e: [Nina is not|Nina's not] [home|at home|in] she [has gone|went|is gone|has walked|walked|has headed|headed] to the post office
+e: [Nina is not|Nina's not] [home|at home|in] she [has left|left] for the post office
+D: 2
+W: 10
+
+R: После урока курсанты пошли в столовую, а преподаватель поехал домой.
+r: После [урока|занятия|занятий|уроков] курсанты пошли (пешком) в столовую , а [преподаватель|учитель] поехал домой (на машине)
+E: After class the cadets walked to the mess hall, and the teacher drove home.
+e: After [class|the lesson|the class|classes] the [cadets|students] [walked|went|headed|went off|walked off] to the [mess hall|cafeteria|dining hall|dining facility|chow hall|DFAC] [and|but|while] the [teacher|instructor] [drove|went|rode|headed|drove off|left for] home
+D: 3
+W: 10 6
+
+# po.while | For a while: посидеть, постоять, полежать | По- with сидеть, стоять, лежать, висеть means "for a little while"
+
+R: Мне надо немного полежать.
+r: Мне [надо|нужно] [немного полежать|полежать немного|полежать]
+E: I need to lie down for a bit.
+e: I [need to|have to|must|have got to] [lie down|lie] [for a bit|for a little|for a little bit|for a while|for a little while|for a short while|a bit|a little|a little bit|a while|a little while]
+D: 1
+W: 22 18
+
+R: Мы немного постояли на берегу.
+r: Мы {немного ; постояли на берегу}
+r: Мы постояли [немного|] на берегу
+E: We stood on the shore for a little while.
+e: We stood {on the [shore|bank] ; [for a bit|for a little|for a little bit|for a while|for a little while|for a short while|for a short time|a bit|a little|a little bit|a while|a little while|briefly]}
+D: 1
+W: 49
+
+R: Если ты устал, полежи немного на диване.
+r: {если [ты устал|ты устала|устал|устала] ; полежи [немного на диване|на диване немного|на диване]}
+r: {если [вы устали|устали] ; полежите [немного на диване|на диване немного|на диване]}
+E: If you are tired, lie down on the couch for a bit.
+e: {if you are tired ; lie [down|] {on the [couch|sofa] ; [for a bit|for a little|for a little bit|for a while|for a little while|for a short while|a bit|a little|a little bit|a while|a little while]}}
+D: 2
+W: 18
+
+R: Борис постоял на остановке, а потом пошёл пешком.
+r: Борис [немного постоял на остановке|постоял немного на остановке|постоял на остановке немного|постоял на остановке] , [а потом|и потом|потом|и] пошёл пешком
+E: Boris stood at the bus stop for a while and then went on foot.
+e: Boris stood {at the [bus stop|stop] ; [for a while|for a bit|for a little|for a little while|for a little bit|for some time|for a short while|a while|a bit|a little|a little while|briefly]} [and then|then|and|and afterwards|and after that] [he|] [went on foot|walked|set off on foot|left on foot|started walking|went off on foot]
+e: Boris stood at the [bus stop|stop] [and then|then|and afterwards|and after that] [he|] [went on foot|walked|set off on foot|left on foot|started walking|went off on foot]
+D: 2
+W: 49 10
+
+R: Карта повисела в классе неделю, а теперь висит в штабе.
+r: Карта [[повисела|висела] в классе неделю|[повисела|висела] неделю в классе|неделю [повисела|висела] в классе] , а [теперь|сейчас] [она|] висит в штабе
+E: The map hung in the classroom for a week, and now it is hanging at headquarters.
+e: The map [hung|was hanging] {in the [classroom|class] ; for [a|one] week} [and|but] now [it|] [is hanging|hangs|is] [at|in] [headquarters|the headquarters|HQ]
+e: The map was in the [classroom|class] for [a|one] week [and|but] now [it|] [is hanging|hangs|is] [at|in] [headquarters|the headquarters|HQ]
+D: 2
+W: 4 3
+
+R: Я сидел в классе весь вечер, а Олег посидел там только час.
+r: Я {[сидел|сидела] в классе ; [весь|целый] вечер} , а Олег [посидел|сидел] там только [час|один час]
+E: I sat in the classroom all evening, and Oleg sat there for only an hour.
+e: I [sat|was sitting|was|stayed] in the [classroom|class] [all evening|the whole evening|all evening long|the entire evening] [and|but|while] Oleg [sat|was|stayed] there [for only an hour|only for an hour|only an hour|for just an hour|just an hour|for only one hour|just for an hour|for an hour only|only one hour]
+e: I [sat|was sitting|was|stayed] in the [classroom|class] [all evening|the whole evening|all evening long|the entire evening] [and|but|while] Oleg [only sat|just sat|only stayed|just stayed|was only|was just] there for [an|one] hour
+D: 3
+W: 45 46
+
+# pos.sg | Лежит, стоит, висит or сидит | Where things are: flat things lie, upright things stand, things on a wall or a hook hang, people and animals sit
+
+R: Наша собака лежит у входа.
+r: Наша собака лежит [у|около] входа
+E: Our dog is lying by the entrance.
+e: Our dog [is lying|lies|is] [by|at|near|next to|beside] the [entrance|entryway|entry]
+e: Our dog's [lying|] [by|at|near|next to|beside] the [entrance|entryway|entry]
+D: 1
+W: 17 52
+
+R: Чья шуба висит в шкафу?
+r: Чья [это|] шуба висит в шкафу
+E: Whose fur coat is hanging in the wardrobe?
+e: Whose fur coat [is hanging|hangs|is] in the [wardrobe|closet|cabinet]
+e: Whose fur coat is that hanging in the [wardrobe|closet|cabinet]
+D: 1
+W: 3
+
+R: Почему твой велосипед стоит на улице?
+r: Почему [твой|ваш] велосипед стоит на улице
+E: Why is your bicycle standing outside?
+e: Why is your [bicycle|bike] [standing|sitting|parked|] [outside|outdoors|in the street|on the street|out on the street|out in the street]
+D: 2
+W: 48
+
+R: Дедушка сидел в кресле и смотрел новости.
+r: [Дедушка|Мой дедушка] сидел в кресле и смотрел новости
+E: Grandpa was sitting in the armchair and watching the news.
+e: [Grandpa|Grandfather|My grandpa|My grandfather|Granddad|My granddad] was sitting in [the|an|his] [armchair|easy chair] [and watching|and was watching|watching] the news
+e: [Grandpa|Grandfather|My grandpa|My grandfather|Granddad|My granddad] sat in [the|an|his] [armchair|easy chair] [and watched|watching] the news
+D: 2
+W: 45
+
+R: Письмо от Нины лежит на столе в твоей комнате.
+r: Письмо от Нины лежит на столе [в твоей комнате|в вашей комнате|у тебя в комнате|у вас в комнате]
+E: The letter from Nina is lying on the table in your room.
+e: [The letter from Nina|Nina's letter] [is lying|is|lies|is sitting] on the [table|desk] in your room
+D: 2
+W: 17 27
+
+# time3 | На неделю, через неделю, or just неделю | How long it lasted (no preposition), how long you are going for (на), how soon (через)
+
+R: Мы летим на Аляску на месяц.
+r: Мы летим {на Аляску ; на [месяц|один месяц]}
+E: We are flying to Alaska for a month.
+e: We [are flying|fly] to Alaska for [a|one] month
+D: 1
+W: 19
+
+R: Я иду в отпуск через неделю.
+r: {я [иду|еду|ухожу] в отпуск ; через неделю}
+r: Я через неделю [иду|еду|ухожу] в отпуск
+E: I am going on leave in a week.
+e: {in [a|one] week ; I [am going on|go on|am taking|am starting|start] [leave|vacation|my leave|my vacation]}
+e: {in [a|one] week ; I [am taking|will take] a vacation}
+e: {in [a|one] week ; I will [go on|take|start] [leave|vacation|my leave|my vacation]}
+e: {[a|one] week from now ; I [am going on|am taking|am starting] [leave|vacation|my leave|my vacation]}
+D: 1
+W: 31 53
+
+R: Мой брат был в отпуске три недели.
+r: [Мой|] брат [был в отпуске [три|3] недели|[три|3] недели был в отпуске|отдыхал [три|3] недели|[три|3] недели отдыхал]
+E: My brother was on leave for three weeks.
+e: My brother was on [leave|vacation] (for) three weeks
+e: My brother spent three weeks on [leave|vacation]
+e: My brother [vacationed|was vacationing] for three weeks
+D: 2
+W: 30
+
+R: Как долго тебе нужно быть в командировке?
+r: [Как долго|Сколько времени|Сколько] [тебе|вам] [нужно|надо] быть в командировке
+E: How long do you need to be on your business trip?
+e: [How long|For how long] do you [need|have] to be [on your business trip|on the business trip|on a business trip|on TDY|on your TDY|TDY|away on business|on business|away on a business trip|away on your business trip]
+D: 2
+W: 23 14
+
+R: Через два дня мы поедем на озеро на всё лето.
+r: {через [два|2] дня ; мы поедем {на озеро ; на [всё|целое] лето}}
+r: Мы через [два|2] дня поедем {на озеро ; на [всё|целое] лето}
+E: In two days we will go to the lake for the whole summer.
+e: {[in two days|two days from now] ; we [will go|are going|will drive|are going to go|will be going|will travel|are driving|will head|are heading] to the lake for [the whole summer|the entire summer|all of the summer]}
+e: We [will go|are going|will drive|are going to go|will be going|will travel|are driving|will head|are heading] to the lake in two days for [the whole summer|the entire summer|all of the summer]
+D: 2
+W: 53 6 20
+
+R: Мы жили на западе год, а через месяц поедем на восток на два года.
+r: Мы [жили на западе [год|один год]|[год|один год] жили на западе|жили [год|один год] на западе] , а через месяц [мы|] поедем на восток на [два|2] года
+E: We lived in the west for a year, and in a month we will go east for two years.
+e: We lived [in the west for [a|one] year|for [a|one] year in the west|[a|one] year in the west|in the west [a|one] year|out west for [a|one] year] [and|but] [in [a|one] month|a month from now] we [will go|are going|will be going|will head|are heading|will travel] [east|to the east|back east|out east] for two years
+D: 3
+W: 7 53 6 5
+
+# poltora | Полтора or полторы | One and a half: полтора with masculine and neuter nouns, полторы with feminine ones, then the genitive singular
+
+R: Мы ехали полтора часа.
+r: Мы [ехали|ездили] полтора часа
+E: We drove for an hour and a half.
+e: We [drove|rode|traveled|were driving|were riding|were traveling|were on the road] (for) [an hour and a half|one and a half hours|1.5 hours|ninety minutes|an hour and thirty minutes]
+D: 1
+W: 36 6
+
+R: У нас есть только полторы бутылки воды.
+r: У нас [есть|] только полторы бутылки воды
+E: We have only a bottle and a half of water.
+e: We [only have|have only|have just|just have|have only got] [a bottle and a half|one and a half bottles|1.5 bottles] of water
+D: 2
+W: 36
+
+R: Мой отпуск закончится через полторы недели.
+r: {[Мой|] отпуск закончится ; через полторы недели}
+E: My leave will end in a week and a half.
+e: My [leave|vacation] [will end|ends|will be over|is over|will finish|finishes|is going to end] in [a week and a half|one and a half weeks|1.5 weeks]
+e: My [leave's|vacation's] over in [a week and a half|one and a half weeks|1.5 weeks]
+D: 2
+W: 36 29 53
+
+R: Мы живём в Монтерее уже полтора года.
+r: Мы живём в Монтерее [уже|] полтора года
+r: Мы [уже|] полтора года живём в Монтерее
+E: We have been living in Monterey for a year and a half.
+e: We have [been living|lived] in Monterey (for) [a year and a half|one and a half years|1.5 years|eighteen months] [already|now|]
+e: We have already [been living|lived] in Monterey (for) [a year and a half|one and a half years|1.5 years|eighteen months]
+D: 2
+W: 36
+
+R: Мы плыли на остров полтора часа, а были там полторы недели.
+r: Мы [плыли на остров полтора часа|полтора часа плыли на остров] , а [были там|там были|жили там|там жили] полторы недели
+E: We sailed to the island for an hour and a half, and stayed there for a week and a half.
+e: We [sailed|were sailing|swam|were swimming|traveled by boat|went by boat] to the island for [an hour and a half|one and a half hours|1.5 hours] [and|but] [we|] [were|stayed] there (for) [a week and a half|one and a half weeks|1.5 weeks]
+e: We [sailed|were sailing|swam|were swimming|traveled by boat|went by boat] to the island for [an hour and a half|one and a half hours|1.5 hours] [and|but] [we|] spent [a week and a half|one and a half weeks|1.5 weeks] there
+D: 3
+W: 36 35

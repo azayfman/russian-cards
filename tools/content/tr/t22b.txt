@@ -1,0 +1,364 @@
+// Lesson 22, vocabulary: family, character, celebrations. Every numbered word of the lesson is on a W: line.
+
+# v.relatives | Relatives | Grandchildren, cousins, nephews and nieces: saying who is who in the family
+
+R: Вера — моя двоюродная сестра.
+r: Вера [это|] моя [двоюродная сестра|кузина]
+E: Vera is my cousin.
+e: [Vera is|Vera's] [my cousin|a cousin of mine|my female cousin]
+D: 1
+W: 13
+
+R: Кто такие эти ребята?
+r: Кто [такие|] эти [ребята|парни]
+E: Who are these guys?
+e: Who are [these|those] [guys|kids|folks|fellows]
+D: 1
+W: 24 43
+
+R: Эта женщина — наша родственница.
+E: This woman is our relative.
+e: [This|That] woman is [our relative|a relative of ours|related to us|one of our relatives]
+D: 1
+W: 45
+
+R: Внуки часто звонят дедушке.
+r: Внуки часто звонят [дедушке|своему дедушке|деду|своему деду]
+E: The grandchildren often call their grandfather.
+e: [The|] [grandchildren|grandkids] [often|frequently] [call|phone] [their|] [grandfather|grandpa|granddad]
+e: [The|] [grandchildren|grandkids] [call|phone] [their|] [grandfather|grandpa|granddad] [often|frequently|a lot]
+D: 1
+W: 3 21
+
+R: У моей бабушки два внука и одна внучка.
+r: У моей бабушки [есть|] [два|2] внука и [одна|1] внучка
+E: My grandmother has two grandsons and one granddaughter.
+e: My [grandmother|grandma|granny] [has|has got] two grandsons and [one|a] granddaughter
+D: 2
+W: 2 4
+
+R: Когда мой племянник закончил училище, он начал работать на фабрике.
+r: Когда [мой|] племянник [закончил|окончил] училище он [начал|стал] работать [на фабрике|на заводе]
+r: [Мой|] племянник [начал|стал] работать [на фабрике|на заводе] когда [он|] [закончил|окончил] училище
+E: When my nephew finished vocational school, he started working at a factory.
+e: When my nephew [finished|graduated from|completed|had finished] [vocational school|a vocational school|the vocational school|trade school|a trade school|the trade school|the academy|technical school|vocational college] he [started|began] [working|to work|work] [at|in] [a|the] [factory|mill|plant]
+e: My nephew [started|began] [working|to work|work] [at|in] [a|the] [factory|mill|plant] when he [finished|graduated from|completed] [vocational school|a vocational school|the vocational school|trade school|a trade school|the trade school|the academy|technical school|vocational college]
+D: 3
+W: 31 59 60
+
+# v.married | Married or not | Женат, замужем, женаты, в разводе: who is married and who is divorced
+
+R: Её родители в разводе.
+r: Её родители [в разводе|разведены]
+E: Her parents are divorced.
+e: Her [parents|folks] are divorced
+D: 1
+W: 41
+
+R: Она не хочет развода.
+r: Она не хочет [развода|развод|разводиться|развестись]
+E: She doesn't want a divorce.
+e: She does not want [a|the] divorce
+e: She does not want to [get divorced|divorce|get a divorce]
+D: 1
+W: 40
+
+R: Анна и Борис женаты только год.
+r: Анна и Борис женаты [только|всего|лишь|всего лишь] [один|1|] год
+r: Анна и Борис [только|всего] год женаты
+E: Anna and Boris have been married for only a year.
+e: Anna and Boris have [only|just] been married [for|] [a|one] year
+e: Anna and Boris have been married [for|] [only|just] [a|one] year
+D: 2
+W: 19
+
+R: К сожалению, они недавно развелись.
+r: {к сожалению ; они [недавно развелись|развелись недавно]}
+r: Они к сожалению недавно развелись
+E: Unfortunately, they recently got divorced.
+e: {[unfortunately|sadly] ; they [recently got divorced|got divorced recently|recently divorced|divorced recently|have recently gotten divorced|have recently got divorced|have recently divorced|recently got a divorce|got a divorce recently|got divorced not long ago|were recently divorced]}
+D: 2
+W: 42 27
+
+R: Моя бывшая жена вышла замуж за моего друга.
+r: Моя бывшая жена вышла [замуж|] за моего друга
+E: My ex-wife married my friend.
+e: My [ex-wife|former wife] [married|got married to|has married|has gotten married to|wed] [my friend|a friend of mine]
+D: 2
+W: 0 5
+
+R: Мой старший брат женат, а младшая сестра ещё не замужем.
+r: Мой старший брат женат [а|но] [младшая|моя младшая] сестра [ещё не замужем|пока не замужем|пока ещё не замужем|ещё не вышла замуж]
+E: My older brother is married, but my younger sister isn't married yet.
+e: My [older|elder|big] [brother is|brother's] married [but|and|while] my [younger|little] sister [is not married yet|is not yet married|is still not married|still is not married|is still unmarried|has not gotten married yet|has not married yet]
+D: 3
+W: 17 6
+
+# v.wedding | A wedding | Bride and groom, getting married, and what you wish the couple
+
+R: Мои родители поженились в мае.
+r: {в мае ; мои родители поженились}
+E: My parents got married in May.
+e: {in May ; my parents [got married|married|were married]}
+D: 1
+W: 18
+
+R: Мой дядя женился на американке.
+E: My uncle married an American.
+e: My uncle [married|got married to|has married|wed] an American [woman|girl|lady|]
+D: 2
+W: 16
+
+R: На свадьбе были все наши родственники.
+r: На свадьбе были все наши [родственники|родные]
+r: Все наши [родственники|родные] были на свадьбе
+E: All our relatives were at the wedding.
+e: All [of|] our [relatives|relations] were at the wedding
+e: Our [relatives|relations] were all at the wedding
+D: 2
+W: 47 44
+
+R: Мы желаем вам любви и счастья!
+r: [Мы желаем|Желаем] [вам|тебе] любви и счастья
+E: We wish you love and happiness!
+D: 2
+W: 25 54
+
+R: Невеста была в белом платье, а жених — в чёрном костюме.
+r: Невеста была в белом платье а жених [был|] в чёрном костюме
+r: На невесте было белое платье а на женихе [был|] чёрный костюм
+E: The bride was in a white dress, and the groom was in a black suit.
+e: The bride was in a white dress [and|while|but] the [groom|bridegroom] [was in|wore|was wearing] a black suit
+e: The bride was in a white dress and the [groom|bridegroom] in a black suit
+e: The bride [wore|was wearing|had on] a white dress [and|while|but] the [groom|bridegroom] [wore|was wearing|had on|was in] a black suit
+e: The bride [wore|was wearing] a white dress and the [groom|bridegroom] a black suit
+D: 3
+W: 26 20
+
+# v.gifts | Birthdays and presents | Giving, helping, and the dative of the person who receives
+
+R: Чья это игрушка?
+r: Чья [это|эта] игрушка
+E: Whose toy is this?
+e: Whose toy is [this|that|it]
+e: Whose is [this|that] toy
+D: 1
+W: 22
+
+R: Когда у твоей сестры день рождения?
+r: Когда у [твоей|вашей] сестры день рождения
+r: Когда день рождения [у твоей|у вашей|твоей|вашей] сестры
+E: When is your sister's birthday?
+D: 1
+W: 15
+
+R: Кому ты купил эти цветы?
+r: [Кому|Для кого] [ты купил|ты купила|вы купили] эти цветы
+E: Who did you buy these flowers for?
+e: [Who|Whom] did you buy these flowers for
+e: For whom did you buy these flowers
+e: [Who|Whom] have you bought these flowers for
+D: 2
+W: 61
+
+R: Мама дала мне сто рублей на подарок.
+r: [Мама|Мать|Моя мама|Моя мать] дала мне [сто|100] рублей на подарок
+E: Mom gave me a hundred rubles for a present.
+e: [Mom|Mother|My mom|My mother] gave me a hundred [rubles|roubles] for [a|the] [present|gift]
+D: 2
+W: 10 37
+
+R: Старший брат помог мне найти работу.
+r: [Мой|] старший брат помог мне найти работу
+E: My older brother helped me find a job.
+e: My [older|elder|big] brother [helped|has helped] me [find|to find|get|to get] [a job|work|employment]
+D: 2
+W: 38
+
+R: Мы подарили нашему командиру на день рождения хорошие часы.
+r: Мы подарили [нашему|своему] командиру [на день рождения|на его день рождения|ко дню рождения|к его дню рождения] хорошие часы
+r: {[на день рождения|на его день рождения|ко дню рождения|к его дню рождения] ; мы подарили [нашему|своему] командиру хорошие часы}
+r: Мы подарили хорошие часы [нашему|своему] командиру [на день рождения|на его день рождения|ко дню рождения|к его дню рождения]
+E: We gave our commander a good watch for his birthday.
+e: {[for|on] his birthday ; we gave our [commander|commanding officer|CO] a [good|nice|fine] [watch|clock]}
+e: We gave a [good|nice|fine] [watch|clock] to our [commander|commanding officer|CO] [for|on] his birthday
+D: 3
+W: 12 15
+
+# v.character | What people are like | Adjectives of character, and getting angry
+
+R: У них счастливая семья.
+E: They have a happy family.
+e: They are a happy family
+e: Their family is [happy|a happy one]
+D: 1
+W: 53
+
+R: Мой отец — простой рабочий.
+r: [Мой отец|Мой папа] [простой|обычный] рабочий
+E: My father is an ordinary worker.
+e: My [father is|father's|dad is|dad's] [an ordinary|a simple|a plain|a regular|a common] [worker|working man|workman|laborer|labourer]
+D: 1
+W: 39
+
+R: Это скучная и глупая книга.
+E: This is a boring and stupid book.
+e: [This|It|That] is a [boring|dull] and [stupid|silly|dumb|foolish] book
+D: 1
+W: 50 7
+
+R: Его дочь — умная и весёлая девочка.
+r: Его дочь умная и весёлая [девочка|девушка]
+E: His daughter is a smart and cheerful girl.
+e: His [daughter is|daughter's] [a smart|a clever|a bright|an intelligent] and [cheerful|fun|merry|jolly|fun-loving] [girl|little girl]
+D: 2
+W: 58 1
+
+R: Почему этот официант такой сердитый и грубый?
+r: Почему этот официант [такой сердитый и грубый|так сердит и груб]
+E: Why is this waiter so angry and rude?
+e: Why is [this|that] waiter so [angry|mad|cross] and [rude|impolite]
+D: 2
+W: 48 9
+
+R: Наш командир строгий, но никогда не сердится.
+r: Наш командир [строгий|строг] но [он|] никогда не сердится
+E: Our commander is strict, but he never gets angry.
+e: Our [commander is|commander's|commanding officer is|CO is] [strict|stern] but [he|] never [gets angry|gets mad|becomes angry]
+e: Our [commander is|commander's|commanding officer is|CO is] [strict|stern] but [he|] is never [angry|mad]
+D: 2
+W: 52 49
+
+# v.fun | Songs, dances and laughter | Singing, dancing, smiling and laughing
+
+R: Это был наш первый танец.
+E: That was our first dance.
+e: [That|It|This] was our first dance
+D: 1
+W: 55
+
+R: У тебя очень приятный голос.
+r: У [тебя|вас] очень приятный голос
+r: [Твой|Ваш] голос очень приятный
+E: You have a very pleasant voice.
+e: You [have|have got] a very [pleasant|nice|lovely] voice
+e: Your voice is very [pleasant|nice|lovely]
+D: 1
+W: 8
+
+R: Когда дедушка смеётся, мы тоже улыбаемся.
+r: {когда [дедушка|дед] смеётся ; мы тоже улыбаемся}
+E: When Grandpa laughs, we smile too.
+e: {when [Grandpa|Grandfather|Granddad|our grandfather|our grandpa|my grandfather|my grandpa] [laughs|is laughing] ; we [smile too|also smile|smile as well|smile also]}
+D: 2
+W: 51 57
+
+R: Спой нам свою любимую песню!
+r: Спой [нам|для нас] [свою|твою] любимую песню
+r: Спойте [нам|для нас] [свою|вашу] любимую песню
+E: Sing us your favorite song!
+e: Sing your favorite song [for|to] us
+D: 2
+W: 30 29
+
+R: Я не умею петь, но люблю танцевать.
+r: Я не умею петь но [я|] люблю танцевать
+E: I don't know how to sing, but I love to dance.
+e: I [do not know how to sing|can't sing|am not able to sing] but [I|] [love|like] [to dance|dancing]
+D: 2
+W: 30 56
+
+# v.kpo | К and по | Going to see people, moving around a place, and by phone, radio and TV
+
+R: Собака бегает по саду.
+E: The dog is running around the garden.
+e: [The|A] [dog is running|dog's running|dog runs] [around|around in|about] the [garden|orchard]
+D: 1
+W: 33
+
+R: Мы каждый день разговариваем по телефону.
+r: {каждый день ; мы [разговариваем|говорим] по телефону}
+r: Мы каждый день [разговариваем|говорим] по телефону
+E: We talk on the phone every day.
+e: {[every day|each day|daily] ; we [talk|speak|chat] [on the phone|over the phone|by phone|on the telephone]}
+D: 2
+W: 34
+
+R: В воскресенье я пойду к двоюродному брату.
+r: {в воскресенье ; я [пойду|поеду] к [двоюродному брату|двоюродной сестре|моему двоюродному брату|моей двоюродной сестре|своему двоюродному брату|своей двоюродной сестре]}
+E: On Sunday I will go to my cousin's place.
+e: {on Sunday ; [I will go|I am going|I am going to go] [to my cousin's place|to my cousin's|to my cousin's house|to see my cousin|to visit my cousin|over to my cousin's]}
+e: {on Sunday ; [I will|I am going to] [visit|go see|go and see|go visit] my cousin}
+D: 2
+W: 23 14
+
+R: Мне нужно купить подарок к субботе.
+r: {[к субботе|до субботы] ; мне [нужно|надо] купить подарок}
+r: Мне [нужно|надо] [к субботе|до субботы] купить подарок
+r: [Я должен|Я должна] купить подарок [к субботе|до субботы]
+E: I need to buy a present by Saturday.
+e: {[by|before|for] Saturday ; I [need to|have to|must|have got to] buy a [present|gift]}
+D: 2
+W: 23 37
+
+R: Я слушаю новости по радио, а жена смотрит их по телевизору.
+r: Я слушаю новости по радио а [жена|моя жена] смотрит [их|новости] по телевизору
+E: I listen to the news on the radio, and my wife watches it on TV.
+e: I listen to the news on the radio [and|while|but|whereas] my wife watches [it|the news] on [TV|the TV]
+e: I am listening to the news on the radio [and|while|but|whereas] my [wife is|wife's] watching [it|the news] on [TV|the TV]
+D: 3
+W: 35 36
+
+# mix | Mixed review | This lesson's words with the grammar of earlier lessons: commands, let's, который, если, the past and the future
+
+R: Осторожно, чай очень горячий!
+r: [Осторожно|Будь осторожен|Будь осторожна|Будьте осторожны] чай очень горячий
+E: Careful, the tea is very hot!
+e: [Careful|Be careful|Watch out|Look out] [the tea is|the tea's] very hot
+D: 1
+W: 28
+
+R: Дети не дают бабушке отдыхать.
+r: Дети не дают бабушке [отдыхать|отдохнуть]
+E: The children don't let Grandma rest.
+e: The [children|kids] [do not let|are not letting|will not let] [Grandma|Grandmother|Granny|their grandmother|their grandma|the grandmother] [rest|relax|get any rest|have a rest]
+D: 2
+W: 10
+
+R: Я давно не видел свою племянницу.
+r: Я [уже|] давно не [видел|видела] [свою|мою|] племянницу
+E: I haven't seen my niece in a long time.
+e: I have not seen my niece [in|for] [a long time|a long while|ages]
+e: It has been a long time since I [saw|have seen|last saw] my niece
+D: 2
+W: 11 32
+
+R: Мой дедушка родился в маленькой деревне.
+r: Мой [дедушка|дед] родился в [маленькой|небольшой] деревне
+E: My grandfather was born in a small village.
+e: My [grandfather|grandpa|granddad] was born in a [small|little] village
+D: 2
+W: 46
+
+R: Ребята, давайте споём эту весёлую песню!
+r: Ребята [давайте|] споём эту весёлую песню
+E: Guys, let's sing this cheerful song!
+e: [Guys|Folks|Kids|You guys|Hey guys] let's sing [this|that] [cheerful|merry|fun|happy|jolly|lively] song
+D: 2
+W: 43 30 1 29
+
+R: Девушка, которая сейчас танцует, — моя внучка.
+r: [Девушка|Девочка] которая [сейчас танцует|танцует сейчас] [это|] моя внучка
+E: The girl who is dancing now is my granddaughter.
+e: The [girl|young woman|young lady] [who|that] is [dancing now|now dancing|dancing right now|dancing at the moment] is my granddaughter
+e: The [girl|young woman|young lady] dancing [now|right now] is my granddaughter
+D: 3
+W: 56 4
+
+R: Если ты мне позвонишь, я помогу тебе сделать домашнюю работу.
+r: {если [ты мне позвонишь|ты позвонишь мне] ; [я помогу тебе|я тебе помогу] [сделать|делать] [домашнюю работу|твою домашнюю работу|домашнее задание|твоё домашнее задание|уроки]}
+r: {если [вы мне позвоните|вы позвоните мне] ; [я помогу вам|я вам помогу] [сделать|делать] [домашнюю работу|вашу домашнюю работу|домашнее задание|ваше домашнее задание|уроки]}
+E: If you call me, I'll help you do your homework.
+e: {if you [call me|give me a call|phone me] ; I will help you [do|to do|with] [your|the] homework}
+D: 3
+W: 21 38

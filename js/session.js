@@ -2,6 +2,7 @@
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmtSec, wait, sayClean, DAYMS, dstart, dayAdd, NOTE } from './util.js';
 import { ST, S, META, save, flush, logDay, logReview, popLog, setS } from './store.js';
 import { D, CARDS, byL, deckCards, LESSONS, PRON, PSAY, ruOf, sayOf, tense, lessonShort, lessonName, isCustom, verbHome, posName, genderName, hasVocab } from './data.js';
+import { SRC } from './data.js';
 import { evidence, pairKey, track, undoTrack, skillFor, lemmaCard } from './learning.js';
 import { answerStep } from './checkpoint.js';
 import { matchStatus, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown } from './srs.js';
@@ -44,6 +45,7 @@ export function startSession(mode, cards, opts = {}) {
   // wrong choices should come from the words being studied: a lesson opened on its own brings its own pool
   if (cards && cards.length >= 6 && cards.some(c => CARDS[c.id])) { const ls = [...new Set(cards.map(c => c.n).filter(n => byL[n]))].slice(0, 12); SES.pool = [...new Set(cards.filter(c => CARDS[c.id]).concat(ls.flatMap(n => byL[n])))]; }
   if (SES.pool.length < 8) SES.pool = deckCards({ lessons: LESSONS(), types: { v: true, c: true, f: false } });
+  if (SRC.or) SES.pool = SRC.or.pool(SES.q, SES.pool);      // Dictionary words: wrong choices from words about as common (js/orus.js)
   META.tot.modes = Object.assign({}, META.tot.modes, { [mode === 'review' ? 'cards' : mode]: 1 });
   { const e = $('#ses'); e.style.height = e.style.top = e.style.bottom = ''; }
   $('#ses').hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#combo').hidden = true; updStressBtn(); actx();
@@ -362,7 +364,7 @@ export function checkTyped(val, ans, isRu, strict) {
 }
 // Other words the course gives for exactly the same English (как долго / сколько времени, надо / нужно): typing one of them is right.
 let SYN = null;
-export const synOf = c => { if (!c || !c.en) return []; if (!SYN) { SYN = new Map(); for (const x of Object.values(CARDS)) if (x.t === 'v') { const k = x.en.trim().toLowerCase(); SYN.has(k) ? SYN.get(k).push(x) : SYN.set(k, [x]); } } const me = plain(ruOf(c)); return (SYN.get(c.en.trim().toLowerCase()) || []).filter(x => x.id !== c.id && plain(ruOf(x)) !== me); };
+export const synOf = c => { if (!c || !c.en) return []; if (SRC.or && c.o) return SRC.or.syn(c); if (!SYN) { SYN = new Map(); for (const x of Object.values(CARDS)) if (x.t === 'v') { const k = x.en.trim().toLowerCase(); SYN.has(k) ? SYN.get(k).push(x) : SYN.set(k, [x]); } } const me = plain(ruOf(c)); return (SYN.get(c.en.trim().toLowerCase()) || []).filter(x => x.id !== c.id && plain(ruOf(x)) !== me); };
 const synCheck = (val, c, strict) => { for (const x of synOf(c)) { const t = checkTyped(val, ruOf(x), true, strict); if (t.ok) return { ok: true, almost: t.almost, syn: x }; } return null; };
 export const primary = (ans, isRu) => plain(ans).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').split(isRu ? /\s+\/\s+|;|\s+–\s+/ : /\s*[;\/,]\s*/)[0].replace(/\s+/g, ' ').trim();
 // Mark which letters of what was typed differ from the answer (longest common subsequence).
@@ -388,6 +390,7 @@ export function checkWrite(giveUp) {
   if (!giveUp && !val.trim()) { try { inp.focus(); } catch (e) { } return; }
   const test = s.mode === 'test'; let r = giveUp ? { ok: false } : checkTyped(val, q.ans, q.ruAns, q.kind === 'form' || q.kind === 'case' || test); q.done = true;      // an ending is the whole point of a form drill: no typo allowance
   if (!r.ok && !giveUp && q.ruAns && q.kind === 'v' && q.show === 'en') r = synCheck(val, q.card, test) || r;
+  if (!r.ok && !giveUp && !q.ruAns && q.kind === 'v' && q.card && q.card.alt && q.ans === q.card.en) r = checkTyped(val, q.card.alt, false, test);      // a Dictionary word: any meaning it lists is right, not only the short one on the card
   q.you = giveUp ? '' : val; q.almost = r.almost;
   if (test) { s.ans[s.pos] = { q, ok: r.ok, you: giveUp ? '' : val }; return afterAnswer(q, r.ok, { silent: true, typed: true }); }
   inp.classList.add(r.ok ? (r.almost ? 'al' : 'ok') : 'no'); inp.readOnly = true; const corr = q.ruAns ? ruH(q.ans) : esc(q.ans);

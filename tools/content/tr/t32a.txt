@@ -1,0 +1,402 @@
+// Lesson 32, grammar: verbs of motion (review), carrying / leading / transporting, set phrases, самый, же, aspect of the lesson's verbs
+
+# vm.rev | Verbs of motion: a review | Ходить or идти, летать or лететь; по- adds "for a while" (походить) or "set off" (пойти)
+
+R: Вчера мы ходили на полигон.
+r: {Вчера ; мы [ходили|ездили|пошли|поехали] на полигон}
+r: Мы вчера [ходили|ездили|пошли|поехали] на полигон
+E: Yesterday we went to the firing range.
+e: {yesterday ; we [went|walked] to the [firing range|range|shooting range|training ground|training area]}
+D: 1
+
+R: Завтра мы летим в Москву.
+r: {Завтра ; мы [летим|полетим] в Москву}
+r: Мы завтра [летим|полетим] в Москву
+E: We are flying to Moscow tomorrow.
+e: {tomorrow ; we [are flying|fly|will fly|are going to fly|will be flying] to Moscow}
+D: 1
+
+R: Он встал и пошёл к двери.
+r: Он [встал|поднялся] и [пошёл|подошёл] к двери
+E: He got up and went to the door.
+e: He [got up|stood up|stood|rose] and [went|walked|headed] [to|toward|over to] the door
+e: He [got up|stood up|stood|rose] and [headed|made|started|set off] for the door
+e: He [got up|stood up|stood|rose] and [started|set off|headed off] toward the door
+D: 2
+
+R: После обеда мы походили по городу.
+r: {После обеда ; мы [немного|] [походили|погуляли] по городу}
+r: Мы после обеда [немного|] [походили|погуляли] по городу
+E: After lunch we walked around town for a while.
+e: {after lunch ; we [walked|strolled|wandered] [around|about] [town|the town|the city] [for a while|for a little while|for a bit|for a little bit|a little|a bit|for some time|]}
+e: {after lunch ; we [took a walk|took a short walk|took a little walk|went for a walk|went for a short walk|went for a little walk] [around|through] [town|the town|the city]}
+D: 2
+
+R: Когда я шла в штаб, я встретила Антона.
+r: [Когда я шла в штаб, [я|] встретила Антона|Когда я шёл в штаб, [я|] встретил Антона]
+r: [Я встретила Антона, когда [я|] шла в штаб|Я встретил Антона, когда [я|] шёл в штаб]
+r: {по дороге в штаб ; [я встретила|я встретил] Антона}
+E: When I was walking to headquarters, I met Anton.
+e: [When|While|As] I was [walking|going|heading|headed] to [headquarters|the headquarters|HQ|the HQ], I [met|ran into|bumped into|encountered|came across] Anton
+e: I [met|ran into|bumped into|encountered|came across] Anton [when|while|as] I was [walking|going|heading|headed] to [headquarters|the headquarters|HQ|the HQ]
+e: [When|While|As] I was on my way to [headquarters|the headquarters|HQ|the HQ], I [met|ran into|bumped into|encountered|came across] Anton
+e: I [met|ran into|bumped into|encountered|came across] Anton [when|while|as] I was on my way to [headquarters|the headquarters|HQ|the HQ]
+e: {on [my|the] way to [headquarters|the headquarters|HQ|the HQ] ; I [met|ran into|bumped into|encountered|came across] Anton}
+e: {[while|when] [walking|going] to [headquarters|the headquarters|HQ|the HQ] ; I [met|ran into|bumped into|encountered|came across] Anton}
+e: {as I walked to [headquarters|the headquarters|HQ|the HQ] ; I [met|ran into|bumped into|encountered|came across] Anton}
+D: 3
+
+# carry.conj | Несу, веду, везу | The present of нести (in your hands), вести (leading, on foot) and везти (by vehicle): one way, right now
+
+R: Я несу эти книги в библиотеку.
+r: Я несу {эти книги ; в библиотеку}
+E: I am carrying these books to the library.
+e: I am [carrying|taking|bringing] [these|those] books to the library
+D: 1
+W: 38
+
+R: Куда ты ведёшь детей?
+r: Куда [ты ведёшь|вы ведёте|ты везёшь|вы везёте] [детей|своих детей]
+E: Where are you taking the children?
+e: Where are you [taking|leading|walking] [the|your] [children|kids] [to|]
+D: 1
+W: 8
+
+R: Автобус везёт нас в аэропорт.
+r: Автобус нас везёт в аэропорт
+E: The bus is taking us to the airport.
+e: [The|A] bus is [taking|driving|carrying|bringing|transporting] us to the airport
+D: 1
+W: 7
+
+R: Что вы несёте в этой сумке?
+r: Что [вы несёте|ты несёшь] в [этой|той] сумке
+E: What are you carrying in that bag?
+e: What are you carrying in [that|this] [bag|purse|handbag]
+D: 2
+W: 38
+
+R: Мы везём пленных в штаб на грузовике.
+r: Мы везём [пленных|военнопленных] {в штаб ; [на грузовике|в грузовике|грузовиком]}
+r: Мы на грузовике везём [пленных|военнопленных] в штаб
+E: We are taking the prisoners to headquarters by truck.
+e: We are [taking|driving|transporting|bringing|hauling|carrying] [the|] [prisoners|POWs|captives|prisoners of war] {to [headquarters|the headquarters|HQ|the HQ] ; [by truck|in a truck|in the truck|on a truck|by semi-truck|in a semi-truck|in a semi|by lorry|in a lorry]}
+D: 2
+W: 7 50
+
+# nosit | Нести or носить, вести or водить, везти or возить | Носить, водить, возить for a habit, a round trip or in general; also носить "wear" and водить "drive"
+
+R: Ты носишь очки?
+r: [Ты носишь|Вы носите] очки
+E: Do you wear glasses?
+e: Do you wear [glasses|eyeglasses|spectacles]
+D: 1
+W: 40
+
+R: Я всегда ношу с собой ключи от машины.
+r: Я всегда ношу {с собой ; [ключи от машины|ключи от автомобиля|свои ключи от машины|ключи от своей машины|ключи от моей машины]}
+r: Я всегда с собой ношу [ключи от машины|ключи от автомобиля|свои ключи от машины|ключи от своей машины|ключи от моей машины]
+E: I always carry my car keys with me.
+e: I always carry [my|the] [car keys|keys to the car|keys to my car|keys for the car|keys for my car] [with me|on me|around|around with me|]
+e: I always [have|keep] [my|the] [car keys|keys to the car|keys to my car] [with|on] me
+D: 2
+W: 39
+
+R: Каждое воскресенье Борис водит детей в бассейн.
+r: {[Каждое воскресенье|По воскресеньям] ; Борис [водит|возит] [своих|] детей в бассейн}
+r: Борис [каждое воскресенье|по воскресеньям] [водит|возит] [своих|] детей в бассейн
+E: Every Sunday Boris takes his children to the pool.
+e: {[every Sunday|on Sundays] ; Boris [takes|walks] [his|the] [children|kids] to the [pool|swimming pool]}
+D: 2
+W: 14
+
+R: Мой брат водит грузовик и возит мебель.
+r: [Мой|] брат водит грузовик и [возит|перевозит] мебель
+E: My brother drives a truck and hauls furniture.
+e: My brother drives a [truck|semi-truck|semi|lorry] and [hauls|transports|delivers|carries|moves] furniture
+D: 2
+W: 14 19
+
+R: В субботу мы возили гостей в Монтерей.
+r: {В субботу ; мы [возили|повезли|отвезли] [гостей|наших гостей|своих гостей] в Монтерей}
+r: Мы в субботу [возили|повезли|отвезли] [гостей|наших гостей|своих гостей] в Монтерей
+E: On Saturday we took our guests to Monterey.
+e: {[on Saturday|Saturday] ; we [took|drove] [our|the|] guests to Monterey}
+D: 2
+W: 19
+
+R: Раньше я возил детей в школу, а теперь они ходят пешком.
+r: [Раньше я|Я раньше] [возил|возила] [детей|своих детей] в школу, [а|но] [теперь|сейчас] они ходят [туда|в школу|] пешком
+E: I used to drive the kids to school, but now they walk.
+e: I used to [drive|take] [the|my] [kids|children] to school, [but|and] [now they [walk|go on foot|walk there]|they [walk|go on foot|walk there] now]
+e: [Before|Earlier|Previously|In the past] I [drove|took|used to drive|used to take] [the|my] [kids|children] to school, [but|and] [now they [walk|go on foot|walk there]|they [walk|go on foot|walk there] now]
+D: 3
+W: 19
+
+# carry.past | Нёс, вёл, вёз | The past of the one-way verbs (нёс, несла; вёл, вели; вёз, везли) and повёз for setting off
+
+R: Кто вёл машину?
+r: Кто вёл [машину|автомобиль]
+r: Кто [был|сидел] за рулём
+E: Who was driving the car?
+e: Who [was driving|drove] the [car|vehicle]
+e: Who was [driving|at the wheel|behind the wheel]
+D: 1
+W: 8
+
+R: Она несла ребёнка на руках.
+r: Она несла {ребёнка ; на руках}
+E: She was carrying the child in her arms.
+e: She [was carrying|carried] [the|a|her] [child|baby|kid] in her arms
+D: 1
+W: 38
+
+R: Куда вы везли эти снаряды?
+r: Куда [вы везли|ты вёз|ты везла|вы несли|ты нёс|ты несла] эти снаряды
+E: Where were you taking those shells?
+e: Where were you [taking|hauling|carrying|transporting|driving|bringing] [those|these] [shells|projectiles|rounds] [to|]
+D: 2
+W: 7 73
+
+R: Утром Олег повёз сына в больницу.
+r: {Утром ; Олег [повёз|отвёз|возил] [сына|своего сына] в [больницу|госпиталь]}
+r: Олег утром [повёз|отвёз|возил] [сына|своего сына] в [больницу|госпиталь]
+E: In the morning Oleg drove his son to the hospital.
+e: {[in the morning|this morning] ; Oleg [drove|took] his son to [the|a] hospital}
+D: 2
+W: 7
+
+R: Я упала, когда несла посуду на кухню.
+r: [Я упала, когда [я|] несла посуду [на|в] кухню|Я упал, когда [я|] нёс посуду [на|в] кухню]
+r: [Когда я несла посуду [на|в] кухню, [я|] упала|Когда я нёс посуду [на|в] кухню, [я|] упал]
+E: I fell when I was carrying dishes to the kitchen.
+e: I fell [down|over|] [when|while|as] I was [carrying|taking] [the|some|] [dishes|dishware|tableware] [to|into] the kitchen
+e: I fell [down|over|] while [carrying|taking] [the|some|] [dishes|dishware|tableware] [to|into] the kitchen
+e: [When|While|As] I was [carrying|taking] [the|some|] [dishes|dishware|tableware] [to|into] the kitchen, I fell [down|over|]
+e: While [carrying|taking] [the|some|] [dishes|dishware|tableware] [to|into] the kitchen, I fell [down|over|]
+D: 3
+W: 46 38
+
+R: Мы видели, как солдаты вели пленных через деревню.
+r: Мы [видели|увидели], как солдаты [вели|ведут] [пленных|военнопленных] [через деревню|по деревне]
+E: We saw the soldiers leading prisoners through the village.
+e: We saw [the|] soldiers [leading|taking|marching|walking|lead|take|march] [the|some|] [prisoners|POWs|captives|prisoners of war] through the village
+e: We saw how [the|] soldiers [led|were leading|took|were taking|marched|were marching] [the|some|] [prisoners|POWs|captives|prisoners of war] through the village
+D: 3
+W: 8 50
+
+# idiom | Вести бой, нести потери | Set phrases: вести себя, вести бой, вести огонь по, нести потери, носить форму, поставить задачу
+
+R: Веди себя хорошо в школе!
+r: {в школе ; [веди|ведите] себя хорошо}
+r: [Веди|Ведите] себя в школе хорошо
+E: Behave yourself at school!
+e: [Behave|Behave yourself|Behave yourselves|Behave well|Be good] [at|in] school
+D: 1
+W: 11
+
+R: Наш полк ведёт бой за мост.
+r: Наш полк [ведёт бой|сражается|бьётся] за мост
+E: Our regiment is fighting for the bridge.
+e: Our [regiment is|regiment's] [fighting|battling] [for|over] the bridge
+e: Our [regiment is|regiment's] [fighting|waging|conducting] a battle [for|over] the bridge
+e: Our [regiment is|regiment's] in [a battle|a fight|combat] [for|over] the bridge
+D: 2
+W: 9 4
+
+R: В этом бою мы понесли большие потери.
+r: {В [этом|том] бою ; мы понесли [большие|тяжёлые|крупные] потери}
+r: Мы в [этом|том] бою понесли [большие|тяжёлые|крупные] потери
+r: {В [этом|том] бою ; у нас были [большие|тяжёлые|крупные] потери}
+E: We suffered heavy losses in that battle.
+e: {in [that|this] [battle|fight] ; we [suffered|took|sustained|had|bore|incurred] [heavy|big|great|large|major|serious] losses}
+D: 2
+W: 57 56 4
+
+R: Наши миномёты вели огонь по складу противника.
+r: Наши миномёты [вели огонь|стреляли] по складу [противника|врага]
+r: Наши миномёты обстреливали склад [противника|врага]
+E: Our mortars were firing on the enemy's depot.
+e: Our mortars [were firing|fired|kept firing] [on|at|upon] the [enemy's|adversary's|opponent's] [depot|warehouse|storehouse|storage depot|supply depot]
+e: Our mortars [were firing|fired|kept firing] [on|at|upon] [the|an] enemy [depot|warehouse|storehouse|storage depot|supply depot]
+e: Our mortars [were conducting|conducted|were laying down|laid down] fire on the [enemy's|adversary's|opponent's] [depot|warehouse|storehouse|storage depot|supply depot]
+e: Our mortars [were conducting|conducted|were laying down|laid down] fire on [the|an] enemy [depot|warehouse|storehouse|storage depot|supply depot]
+e: Our mortars [were firing|fired] [on|at] the [depot|warehouse|storehouse] of the enemy
+D: 2
+W: 10 42 72 61
+
+R: Ты должен носить форму каждый день?
+r: [Ты должен|Ты должна|Вы должны] {носить форму ; каждый день}
+r: [Ты каждый день должен|Ты каждый день должна|Вы каждый день должны] носить форму
+r: [Тебе|Вам] [надо|нужно] {носить форму ; каждый день}
+E: Do you have to wear a uniform every day?
+e: [Do you have to|Must you|Do you need to|Are you required to|Are you supposed to|Have you got to] wear [a|your|the] uniform every day
+D: 2
+W: 40
+
+R: Генерал поставил перед полком задачу занять город.
+r: Генерал поставил {перед полком ; задачу} [занять|взять|захватить] город
+r: Генерал поставил полку задачу [занять|взять|захватить] город
+E: The general gave the regiment the task of taking the town.
+e: The general [gave|assigned|set] the regiment the [task|mission] of [taking|occupying|capturing|seizing] the [town|city]
+e: The general [gave|assigned|set] the regiment the [task|mission] to [take|occupy|capture|seize] the [town|city]
+e: The general tasked the regiment with [taking|occupying|capturing|seizing] the [town|city]
+e: The general [gave|assigned] the [task|mission] of [taking|occupying|capturing|seizing] the [town|city] to the regiment
+e: The general [set|put|placed] the [task|mission] of [taking|occupying|capturing|seizing] the [town|city] before the regiment
+e: The general [set|put|placed] before the regiment the [task|mission] of [taking|occupying|capturing|seizing] the [town|city]
+D: 3
+W: 27 26 28
+
+# samyj | Тот самый, в самом центре | Самый for "the most", "the very" and "right at": самая мощная, тот самый, на самом берегу, с самого начала
+
+R: Это самое главное.
+r: Это [самое|] главное
+r: Это самое важное
+r: Это важнее всего
+E: That is the most important thing.
+e: [That|This|It] is the most important [thing|part]
+e: [That|This|It] is the main thing
+D: 1
+W: 66
+
+R: Это самая мощная армия в мире.
+r: Это [самая мощная|самая сильная|мощнейшая|сильнейшая] армия [в мире|мира]
+E: This is the most powerful army in the world.
+e: [This|That|It] is the [most powerful|strongest|mightiest] [army|military] in the world
+e: [This|That|It] is the world's [most powerful|strongest|mightiest] [army|military]
+D: 1
+W: 35 66 0
+
+R: Наша позиция была на самом берегу реки.
+r: Наша позиция [была|находилась|была расположена] [на самом берегу реки|прямо на берегу реки|у самого берега реки]
+E: Our position was right on the bank of the river.
+e: Our position was [located|situated|] [right on the|on the very|right at the|at the very] [bank of the river|riverbank|river bank|shore of the river|edge of the river|river's edge]
+D: 2
+W: 52 66
+
+R: С самого начала я знал, что это ошибка.
+r: [С самого начала я знал|С самого начала я знала|Я с самого начала знал|Я с самого начала знала|Я знал с самого начала|Я знала с самого начала], что это [ошибка|была ошибка|было ошибкой]
+E: From the very beginning I knew that it was a mistake.
+e: {[from the very beginning|from the very start|right from the beginning|right from the start|from the very first] ; I knew [that|] [it|this|that] was [a mistake|an error]}
+e: I knew [from the very beginning|from the very start|right from the beginning|right from the start|from the very first] [that|] [it|this|that] was [a mistake|an error]
+D: 2
+W: 66
+
+R: Это тот самый лётчик, который сбил три самолёта.
+r: Это тот [же|] самый лётчик, [который|что] сбил [три|3] самолёта
+E: This is the very pilot who shot down three planes.
+e: [This|That|He] is [the very|the very same|the same|that very|that same] pilot [who|that] [shot down|downed] three [planes|airplanes|aircraft]
+e: [This|That|He] is [the very|the very same|the same|that very|that same] pilot [who|that] shot three [planes|airplanes|aircraft] down
+D: 3
+W: 66 67
+
+# zhe | Тот же, та же, те же | Же for "the same" (та же, там же, то же самое) and for emphasis (Мы же друзья!)
+
+R: Мы же друзья!
+r: [Мы же друзья|Мы ведь друзья|Ведь мы друзья|Ведь мы же друзья|Но мы же друзья|Мы же с тобой друзья|Мы же с вами друзья]
+r: В конце концов, мы [же|] друзья
+E: We are friends, after all!
+e: [After all, we are friends|But we are friends|We are friends, are we not|We are friends, you know|We are friends]
+D: 1
+
+R: Он сказал то же самое.
+r: Он [сказал|говорил] [то же самое|то же]
+E: He said the same thing.
+e: He said [the same thing|the same|the very same thing|exactly the same thing|the exact same thing]
+D: 1
+
+R: Ты же обещал!
+r: [Но|] [ты же|ты ведь] [обещал|обещала|пообещал|пообещала]
+r: [Но|] [вы же|вы ведь] [обещали|пообещали]
+r: [Но|Ведь|Но ведь] ты [обещал|обещала|пообещал|пообещала]
+r: [Но|Ведь|Но ведь] вы [обещали|пообещали]
+E: But you promised!
+e: [You promised, after all|After all, you promised|But you did promise|You did promise|You promised]
+D: 1
+
+R: У нас та же цель.
+r: У нас [та же|та же самая|такая же|одна|одна и та же] цель
+E: We have the same goal.
+e: We [have|have got|share] the same [goal|objective|aim|target|purpose]
+D: 1
+W: 79
+
+R: Мы живём в той же казарме.
+r: Мы живём в [той же|той же самой|одной|одной и той же] казарме
+E: We live in the same barracks.
+e: We [live|are living] in the [same|very same] barracks
+D: 1
+
+R: Завтра мы встретимся там же.
+r: {Завтра ; [мы|] [встретимся|встречаемся] [там же|на том же месте|в том же месте]}
+r: Мы завтра [встретимся|встречаемся] [там же|на том же месте|в том же месте]
+r: [Мы|] [встретимся|встречаемся] завтра [там же|на том же месте|в том же месте]
+E: Tomorrow we will meet in the same place.
+e: {tomorrow ; we [will meet|will meet up|are meeting|are meeting up|are going to meet|are going to meet up|meet|will be meeting] [in|at] the same [place|spot|location]}
+e: We [will meet|will meet up|are meeting|are meeting up|are going to meet|are going to meet up|meet|will be meeting] tomorrow [in|at] the same [place|spot|location]
+D: 2
+
+R: В ту же ночь противник начал отступление.
+r: [В ту же ночь|В ту же самую ночь|Той же ночью] [противник|враг] начал [отступление|отступать]
+r: [Противник|Враг] начал [отступление|отступать] [в ту же ночь|в ту же самую ночь|той же ночью]
+E: That same night the enemy began to retreat.
+e: {[that same night|the same night|that very night|on the same night|on that same night|on that very night] ; the [enemy|adversary] [began|started] [to retreat|retreating|a retreat|its retreat|the retreat|their retreat]}
+D: 2
+W: 61 45
+
+# asp32 | Blew up, fell, lost | The lesson's verbs: perfective for one finished event (выполнил, попала, погиб), for a warning (не упади) and for the future (перейдём, собьют)
+
+R: Ты выполнил приказ?
+r: [Ты выполнил|Ты выполнила|Вы выполнили] приказ
+E: Did you carry out the order?
+e: [Did you carry out|Have you carried out|Did you follow|Have you followed|Did you execute|Have you executed|Did you complete|Have you completed|Did you fulfill|Have you fulfilled|Did you obey|Have you obeyed] the [order|command]
+e: [Did you carry|Have you carried] the [order|command] out
+D: 1
+W: 23 58
+
+R: Осторожно, не упади!
+r: [Осторожно|Осторожнее], не [упади|упадите]
+r: [Будь осторожен|Будь осторожна], не упади
+r: Будьте осторожны, не упадите
+r: [Смотри, не упади|Смотрите, не упадите]
+E: Careful, don't fall!
+e: [Careful|Be careful|Watch out|Look out|Take care], do not fall [down|over|]
+e: [Be careful|Take care] not to fall [down|over|]
+D: 1
+W: 46
+
+R: Пуля попала ему в руку.
+r: Пуля попала [ему в руку|в его руку]
+E: The bullet hit him in the arm.
+e: [The|A] bullet [hit|struck] him in the [arm|hand]
+e: [The|A] bullet [hit|struck] his [arm|hand]
+D: 2
+W: 62 53
+
+R: Завтра утром мы перейдём в наступление.
+r: {Завтра утром ; мы [перейдём|переходим|пойдём|идём] в наступление}
+r: Мы завтра утром [перейдём|переходим|пойдём|идём] в наступление
+E: Tomorrow morning we will go on the offensive.
+e: {tomorrow morning ; we [will go|are going|go|are going to go|will be going] [on the offensive|over to the offensive|onto the offensive|on the attack|over to the attack]}
+e: {tomorrow morning ; we [will assume|will take|are assuming|are taking|assume|take|are going to assume|are going to take] the offensive}
+D: 2
+W: 37 36
+
+R: Он погиб на войне, когда ему было двадцать лет.
+r: [Он погиб|Он был убит|Его убили] на войне, когда ему было [двадцать|20] [лет|]
+r: [Он погиб|Он был убит|Его убили] на войне в [двадцать|20] лет
+r: Когда ему было [двадцать|20] [лет|], [он погиб|он был убит|его убили] на войне
+E: He was killed in the war when he was twenty.
+e: He [was killed|died|fell|perished] in [the|a] war when he was [twenty|twenty years old|twenty years of age]
+e: He [was killed|died|fell|perished] in [the|a] war at [the age of twenty|age twenty|twenty|twenty years old|twenty years of age]
+e: When he was [twenty|twenty years old|twenty years of age], he [was killed|died|fell|perished] in [the|a] war
+D: 3
+W: 51
+
+R: Если самолёт полетит над городом, зенитки его собьют.
+r: Если самолёт [полетит|будет лететь|пролетит|будет пролетать|будет летать] над городом, [то|] [зенитки|зенитные орудия] [его собьют|собьют его]
+E: If the plane flies over the town, the antiaircraft guns will shoot it down.
+e: If [the plane|the airplane|the aircraft|a plane|an airplane|an aircraft] flies [over|above] the [town|city], the [antiaircraft guns|anti-aircraft guns|AA guns|flak guns] will [shoot it down|down it|knock it down|bring it down]
+e: The [antiaircraft guns|anti-aircraft guns|AA guns|flak guns] will [shoot the [plane|airplane|aircraft] down|shoot down the [plane|airplane|aircraft]|down the [plane|airplane|aircraft]] if it flies [over|above] the [town|city]
+D: 3
+W: 67 32

@@ -11,6 +11,7 @@ import { THEMES, THEME_GROUPS, available, themeById } from './themes.js';
 import { sfx, hap } from './audio.js';
 import { todayCard } from './today.js';
 import { trHome } from './translate.js';
+import { orOn, orHome, orSwitch, orCustomSheet } from './orus.js';
 
 export let TAB = 'home';
 export const setTab = v => { TAB = v; };
@@ -26,6 +27,7 @@ export const wodState = () => WOD;
 
 // ---------------------------------------------------------------- Study
 export function renderHome() {
+  if (orOn()) return orHome();      // Dictionary mode has its own Study screen (js/orus.js)
   const el = $('#v-home'), L = logDay(), st = streak(), rk = rankOf(META.xp), R = RANKS[rk], nx = RANKS[rk + 1], q = reviewQueue(), due = q.learn.length + q.rev.length, nw = q.nw.length, tot = due + nw, deck = deckCards(), C = 2 * Math.PI * 42, h = new Date().getHours();
   const hello = h >= 4 && h < 12 ? 'До́брое у́тро!' : h >= 12 && h < 17 ? 'До́брый день!' : h >= 17 && h < 23 ? 'До́брый ве́чер!' : 'До́брой но́чи!';
   let hd, sub, cta;
@@ -53,6 +55,7 @@ export function renderHome() {
   ${quests.length && S.homeQuests ? `<h2 class="sec"><span>Today’s orders</span><span style="flex:none;text-transform:none;letter-spacing:0;font-weight:600">${quests.filter(x => x.done).length} of 3</span></h2><div class="panel">${quests.map(x => `<div class="quest${x.done ? ' done' : ''}"><i>${ic(x.done ? 'check' : x.icon)}</i><div><b>${esc(x.label)}</b><div class="bar"><i style="width:${x.prog / x.goal * 100}%"></i></div></div><em>${x.done ? '+30 XP' : x.prog + '/' + x.goal}</em></div>`).join('')}</div>` : ''}
   <div class="coach-links"><button class="chip" data-act="notebook">${ic('pencil')}Mistakes</button><button class="chip" data-act="confusions">${ic('swap')}Word pairs</button><button class="chip" data-act="examPrep">${ic('clip')}Exam prep</button></div>
   <h2 class="sec"><span>Your deck</span><button data-act="deck">Change</button></h2>
+  ${orSwitch()}
   <button class="panel deckrow" data-act="deck"><div><b>${S.lessons.length ? (rangeText(S.lessons) || '') + (S.lessons.some(isCustom) ? (rangeText(S.lessons) ? ' + ' : '') + 'My cards' : '') : 'No lessons chosen'}</b><small>${typeText()} · ${deck.length} cards${S.extras ? ' · with “come across” words' : ''}${S.status !== 'all' ? ' · ' + STATUS.find(x => x[0] === S.status)[1].toLowerCase() + ' only' : ''}</small></div>${ic('sliders')}</button>
   ${S.homeModes || S.homeTrainers ? `<h2 class="sec"><span>Practice</span><button data-act="custom">Custom study</button></h2>${S.homeModes && S.homeTrainers ? `<div class="seg" style="margin-bottom:10px"><button class="${S.homeTab !== 'drills' ? 'on' : ''}" data-act="homeTab" data-v="modes">Study modes</button><button class="${S.homeTab === 'drills' ? 'on' : ''}" data-act="homeTab" data-v="drills">Trainers</button></div>` : ''}
   ${S.homeModes && (S.homeTab !== 'drills' || !S.homeTrainers) ? `<div class="modes">${MODE_INFO.map(m => { let d = m[2]; if (m[0] === 'match' && META.best['m' + S.matchPairs] != null) d = 'Best ' + fmtSec(META.best['m' + S.matchPairs]); if (m[0] === 'blitz' && META.best['b' + S.blitzSec]) d = 'High score ' + META.best['b' + S.blitzSec]; return `<button class="mode" data-act="start" data-m="${m[0]}"><i>${ic(m[3])}</i><b>${m[1]}</b><small>${d}</small></button>`; }).join('')}</div>` : `<div class="modes three">${DRILLS.map(m => `<button class="mode" data-act="start" data-m="${m[0]}"><i>${ic(m[3])}</i><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div>`}` : ''}
@@ -143,6 +146,7 @@ export function deckUpd() { sheetUpdate(deckHtml()); }
 
 // ---------------------------------------------------------------- custom study
 export function customSheet() {
+  if (orOn()) return orCustomSheet();
   const n = k => customQueue(k).length, f = (a, d, o) => `<button class="row" data-act="cstudy" data-q="${a}"${o ? ` data-arg="${o}"` : ''}>`;
   sheet(`${sheetHead('Custom study')}<p class="note" style="margin:-6px 4px 12px">Extra sessions outside the daily queue. Answers here do not push due cards further away unless you get them wrong.</p>
   <div class="grp">

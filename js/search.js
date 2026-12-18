@@ -2,6 +2,7 @@ import { $, esc, ic, norm, plain } from './util.js';
 import { CARDS, loadGrammar, loadDict, loadSentences, searchCards, lessonLabel } from './data.js';
 import { labIndex } from './lab.js';
 import { sheet, sheetHead } from './ui.js';
+import { SRC } from './data.js';
 
 let loading;
 async function collect() {
@@ -54,6 +55,7 @@ export function openSearch() {
     const cards=[...found].sort((a,b)=>Number(norm(b.ru).startsWith(q))-Number(norm(a.ru).startsWith(q)));
     const groups=new Map();
     for(const [key,title] of [['v','Cards'],['c','Conjugations']]) groups.set(title,cards.filter(c=>c.t===key));
+    if (SRC.or) groups.set('Dictionary',SRC.or.find(q));      // Dictionary mode: its loaded words too (js/orus.js)
     if (idx) {
       const matches=idx.texts.filter(x=>x.key.includes(q));
       groups.set('Grammar',idx.grammar.filter(x=>x.key.includes(q)));

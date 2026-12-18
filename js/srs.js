@@ -7,6 +7,7 @@ import { clamp, rnd, shuffle, DAYMS, dstart, dkey, dayAdd, daysBetween, fmtDays 
 import { evidence, score } from './learning.js';
 import { ST, S, save, logDay } from './store.js';
 import { D, CARDS, byL, byKey, deckCards, LESSONS, customDecks } from './data.js';
+import { SRC, live } from './data.js';
 
 // ----- FSRS-5
 export const FSRS_W = [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898, 0.51655, 0.6621];
@@ -127,6 +128,7 @@ const studyable = c => !ST.cards[c.id]?.su;
 const startedTwin = c => S.dedupe && c.t === 'v' && (byKey[c.key] || []).some(x => x.id !== c.id && x.en === c.en && ST.cards[x.id]?.s);
 export function reviewQueue() {
   const now = Date.now(), L = logDay();
+  if (SRC.or) return SRC.or.queue(now, L);      // Dictionary mode builds the same queue from its own deck (js/orus.js)
   const sel = deckCards({ lessons: S.lessons, types: S.types, extras: S.extras }, { filter: studyable }), inSel = new Set(sel.map(c => c.id));
   let base = sel;
   if (S.revAll && S.srs && S.lessons.length) {     // cards started earlier in lessons outside the deck still come back when due
@@ -176,7 +178,7 @@ export function orderCards(a) {
 }
 // Custom study presets (the "filtered deck" of other apps).
 export function customQueue(kind, arg) {
-  const now = Date.now(), t0 = dstart(now), pool = deckCards({ lessons: LESSONS().concat(customDecks().map(d => d.id)), types: { v: true, c: true, f: true }, extras: true }, { filter: studyable });
+  const now = Date.now(), t0 = dstart(now), pool = SRC.or ? SRC.or.started() : deckCards({ lessons: LESSONS().concat(customDecks().map(d => d.id)), types: { v: true, c: true, f: true }, extras: true }, { filter: studyable });
   const st = c => ST.cards[c.id];
   if (kind === 'forgot') return pool.filter(c => { const s = st(c); return s && s.t >= dayAdd(t0, 1 - (arg || 1)) && (s.s === 3 || s.s === 1 && s.l > 0 || s.lg === 1); });
   if (kind === 'ahead') return pool.filter(c => { const s = st(c); return s && s.s === 2 && dstart(s.d) > t0 && dstart(s.d) <= dayAdd(t0, arg || 2); }).sort((a, b) => st(a).d - st(b).d);
@@ -190,6 +192,6 @@ export function customQueue(kind, arg) {
 // Reviews that fall due on each of the next n days (index 0 = today, including overdue and cards in learning).
 export function forecast(n = 14) {
   const t0 = dstart(), fc = Array(n).fill(0);
-  for (const id in ST.cards) { const s = ST.cards[id]; if (s.su || !s.s || !CARDS[id]) continue; if (s.s === 2) { const dd = daysBetween(t0, s.d); if (dd < n) fc[Math.max(0, dd)]++; } else fc[0]++; }
+  for (const id in ST.cards) { const s = ST.cards[id]; if (s.su || !s.s || !live(id)) continue; if (s.s === 2) { const dd = daysBetween(t0, s.d); if (dd < n) fc[Math.max(0, dd)]++; } else fc[0]++; }
   return fc;
 }

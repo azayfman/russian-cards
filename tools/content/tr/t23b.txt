@@ -1,0 +1,400 @@
+// Lesson 23, vocabulary: sports. Every numbered word of the lesson is practised (W: lines).
+
+# v.sports | Kinds of sports | Naming sports and saying which ones you do, like or follow
+
+R: Мои родители не занимаются спортом.
+r: [Мои|] родители не занимаются спортом
+E: My parents don't play sports.
+e: My parents do not [play|do] [any|] [sports|sport]
+e: My parents do not [work out|exercise|participate in sports|take part in sports]
+D: 1
+W: 14 51
+
+R: Какой твой любимый вид спорта?
+r: Какой [твой|ваш] любимый [вид спорта|спорт]
+r: Какой [у тебя|у вас] любимый [вид спорта|спорт]
+E: What is your favorite sport?
+e: [What|Which] is your favorite [sport|kind of sport|type of sport]
+e: [What|Which] [sport|kind of sport|type of sport] is your favorite
+D: 1
+W: 30 52
+
+R: Мой брат интересуется лёгкой атлетикой.
+r: [Мой|] брат интересуется лёгкой атлетикой
+r: [Моего брата|Брата] интересует лёгкая атлетика
+E: My brother is interested in track and field.
+e: My brother is [interested in|into] [track and field|athletics]
+D: 1
+W: 16 28
+
+R: Я люблю плавание больше, чем бег.
+r: Я [люблю плавание больше|больше люблю плавание], чем бег
+r: Мне [нравится плавание больше|больше нравится плавание|плавание нравится больше], чем бег
+r: Я [люблю плавать больше|больше люблю плавать], чем бегать
+r: Мне [нравится плавать больше|больше нравится плавать], чем бегать
+E: I like swimming more than running.
+e: I [like|love] swimming [more|better] than running
+e: I enjoy swimming more than running
+e: I prefer swimming [to|over] running
+D: 2
+W: 38 0
+
+R: Её муж раньше занимался тяжёлой атлетикой.
+r: {раньше ; её муж занимался тяжёлой атлетикой}
+E: Her husband used to do weightlifting.
+e: Her husband used to [do|practice] [weightlifting|weight lifting]
+e: Her husband used to be a [weightlifter|weight lifter]
+e: Her husband [did|practiced] [weightlifting|weight lifting] [before|in the past]
+D: 2
+W: 13 59
+
+R: Меня интересуют разные виды спорта, например бокс.
+r: Разные виды спорта интересуют меня, например бокс
+r: Я интересуюсь разными видами спорта, например боксом
+E: Different kinds of sports interest me, for example boxing.
+e: [Different|Various] [kinds of sports|kinds of sport|types of sports|types of sport|sports] interest me, [[for example|for instance|such as|like] boxing|boxing [for example|for instance]]
+e: I am interested in [different|various] [kinds of sports|kinds of sport|types of sports|types of sport|sports], [[for example|for instance|such as|like] boxing|boxing [for example|for instance]]
+D: 2
+W: 15 33 52
+
+# v.ride | Skates, skis and bikes | Кататься на ... and the gear for it, with уметь and без
+
+R: Я купил новые лыжи и коньки.
+r: Я [купил|купила] [себе|] новые лыжи и коньки
+E: I bought new skis and skates.
+e: I [bought|have bought] [myself|] new skis and [skates|ice skates]
+D: 1
+W: 29 27
+
+R: Дети катаются на роликах во дворе.
+r: {дети катаются на роликах ; во дворе}
+r: Дети во дворе катаются на роликах
+E: The kids are rollerblading in the yard.
+e: {[the|] [kids|children] [are rollerblading|are roller-skating|are rollerskating|are inline skating|rollerblade|roller-skate] ; in the [yard|courtyard]}
+e: {[the|] [kids|children] are [riding|skating on] [rollerblades|roller skates] ; in the [yard|courtyard]}
+D: 1
+W: 19 17
+
+R: Мой младший брат уже умеет кататься на лыжах.
+r: [Мой|] младший брат уже умеет кататься на лыжах
+E: My younger brother already knows how to ski.
+e: My [younger|little] brother [already knows how to ski|knows how to ski already|can already ski|already can ski|can ski already|is already able to ski]
+D: 2
+W: 60 20
+
+R: Не катайся на коньках без шапки!
+r: [Не катайся|Не катайтесь] на коньках без шапки
+E: Don't go ice-skating without a hat!
+e: Do not [go ice-skating|go skating|ice-skate|skate] without [a|your] [hat|cap]
+D: 2
+W: 1 18
+
+R: Мой сосед каждое утро катается на велосипеде.
+r: [Мой|] сосед каждое утро [катается|ездит] на велосипеде
+r: {каждое утро ; [мой|] сосед [катается|ездит] на велосипеде}
+E: My neighbor rides his bike every morning.
+e: {every morning ; my neighbor [rides|goes for a ride on] [his|a|the] [bike|bicycle]}
+e: {every morning ; my neighbor goes [for a bike ride|biking|cycling|bike riding]}
+e: {every morning ; my neighbor [cycles|bikes]}
+D: 2
+W: 22
+
+R: Моя жена хочет научиться кататься на сноуборде.
+r: [Моя|] жена хочет научиться кататься на сноуборде
+E: My wife wants to learn how to snowboard.
+e: My wife wants to learn [how to snowboard|to snowboard|snowboarding|how to ride a snowboard|to ride a snowboard]
+D: 2
+W: 21
+
+# v.train | Practice and the gym | Coaches, workouts, how often, and должен
+
+R: Мы тренируемся раз в день.
+r: Мы тренируемся [раз|один раз|1 раз] в день
+E: We practice once a day.
+e: We [practice|train|work out|are practicing|are training] [once a day|once per day|one time a day|one time per day|once daily]
+D: 1
+W: 57 43 42
+
+R: Это подарок для нашего тренера.
+r: Это подарок [для нашего тренера|нашему тренеру]
+E: This is a gift for our coach.
+e: [This|It] is a [gift|present] for our [coach|trainer]
+D: 1
+W: 8 56
+
+R: Я должна быть на тренировке в пять часов.
+r: Я [должна|должен] быть на тренировке в [пять часов|5 часов|пять|5]
+r: В [пять часов|5 часов|пять|5] я [должна|должен] быть на тренировке
+r: Мне [надо|нужно] быть на тренировке в [пять часов|5 часов|пять|5]
+E: I have to be at practice at five o'clock.
+e: {at [5 o'clock|5|5:00] ; I [have to|must|need to|have got to|am supposed to] be at [practice|training|the practice]}
+D: 2
+W: 10 58
+
+R: Я качаюсь в спортзале раз в неделю.
+r: {[раз|один раз|1 раз] в неделю ; я [качаюсь|качаю мышцы] в спортзале}
+r: Я [раз|один раз|1 раз] в неделю [качаюсь|качаю мышцы] в спортзале
+E: I lift weights at the gym once a week.
+e: {[once a week|once per week|one time a week] ; I [lift weights|work out|lift|do weight training|pump iron] [at|in] the gym}
+e: I [lift weights|work out|lift|do weight training|pump iron] [once a week|once per week|one time a week] [at|in] the gym
+D: 2
+W: 24 44 42
+
+R: Мой брат качает мышцы, потому что хочет быть сильным.
+r: [Мой|] брат [качает мышцы|качается], [потому что|так как] [он|] хочет [быть|стать] сильным
+E: My brother lifts weights because he wants to be strong.
+e: My brother [lifts weights|is lifting weights|works out|is working out|builds muscle|is building muscle|builds muscles|is building muscles|builds up his muscles|is building up his muscles|pumps up his muscles|is pumping up his muscles|pumps iron|is pumping iron] [because|since] he wants to be strong
+D: 2
+W: 23
+
+R: Раз в месяц я хожу в бассейн с сыном.
+r: {[раз|один раз|1 раз] в месяц ; я хожу в бассейн [с сыном|со своим сыном|с моим сыном]}
+r: {[раз|один раз|1 раз] в месяц ; я хожу [с сыном|со своим сыном|с моим сыном] в бассейн}
+r: Я [раз|один раз|1 раз] в месяц хожу в бассейн [с сыном|со своим сыном|с моим сыном]
+r: {[раз|один раз|1 раз] в месяц ; мы с сыном ходим в бассейн}
+E: Once a month I go to the pool with my son.
+e: {[once a month|once per month|one time a month] ; I go to the [pool|swimming pool] with my son}
+e: I go to the [pool|swimming pool] [once a month|once per month|one time a month] with my son
+e: {[once a month|once per month|one time a month] ; my son and I go to the [pool|swimming pool]}
+D: 2
+W: 45 46 42
+
+R: Тренер сказал, что завтра мы должны будем тренироваться без него.
+r: [Тренер|Наш тренер] сказал, что {завтра ; [мы должны будем|нам надо будет|нам нужно будет] тренироваться без него}
+r: [Тренер|Наш тренер] сказал, что мы завтра должны будем тренироваться без него
+E: The coach said that tomorrow we will have to practice without him.
+e: [The|Our] [coach|trainer] said [that|] {tomorrow ; we [will have to|would have to|have to|must|are going to have to] [practice|train|work out] without him}
+D: 3
+W: 10 1 56 57
+
+# v.compete | Teams and competitions | Winning, losing, the score, places and fans
+
+R: Какой сейчас счёт?
+r: Какой [сейчас счёт|счёт сейчас|теперь счёт]
+E: What is the score now?
+e: What is the score [now|right now|at the moment|]
+e: What is the current score
+D: 1
+W: 54
+
+R: Кто рассказал тебе эту новость?
+r: Кто [рассказал тебе|тебе рассказал|рассказал вам|вам рассказал|сказал тебе|тебе сказал|сказал вам|вам сказал] эту новость
+E: Who told you this news?
+e: Who told you [about|] [this news|the news|that news|this piece of news]
+D: 1
+W: 37
+
+R: Игра закончилась со счётом 2:2.
+r: [Игра закончилась|Матч закончился] со счётом [2:2|два два]
+E: The game ended with a score of 2 to 2.
+e: The [game|match] [ended|finished] [with a score of|with the score of|in a score of|at|] [2 to 2|2:2|2 all]
+e: The [game|match] [ended|finished] in a [2 to 2|2:2] [tie|draw]
+e: The [game|match] [ended|finished] with a [2 to 2|2:2] score
+D: 1
+W: 55 54
+
+R: В субботу мы проиграли самой слабой команде.
+r: {в субботу ; мы проиграли самой слабой команде}
+E: On Saturday we lost to the weakest team.
+e: {on Saturday ; we lost to the weakest team}
+e: We lost on Saturday to the weakest team
+D: 2
+W: 40 47 25
+
+R: Завтра мы едем на соревнования по плаванию.
+r: {завтра ; мы [едем|поедем|идём|пойдём] на [соревнования|соревнование] по плаванию}
+r: Мы завтра [едем|поедем|идём|пойдём] на [соревнования|соревнование] по плаванию
+E: Tomorrow we are going to a swimming competition.
+e: {tomorrow ; we [are going|will go|go|are traveling|will travel] to [a|the] [swimming competition|swim meet|swimming meet|competition in swimming]}
+e: {tomorrow ; we [are going|will go|go|are traveling|will travel] to [the|] swimming competitions}
+D: 2
+W: 50 38
+
+R: Болельщики долго отмечали победу.
+r: Болельщики [долго [отмечали|праздновали] победу|[отмечали|праздновали] победу долго]
+E: The fans celebrated the victory for a long time.
+e: {[for a long time|for a long while] ; [the|] fans [celebrated|were celebrating] [the|their] [victory|win]}
+e: [The|] fans [celebrated|were celebrating|kept celebrating] [the|their] [victory|win] [a long time|for a long time]
+e: [The|] fans spent a long time celebrating [the|their] [victory|win]
+D: 2
+W: 2 39
+
+R: Если мы выиграем у сборной России, мы займём первое место.
+r: Если мы [выиграем у сборной России|выиграем у российской сборной|победим сборную России], [то|] [мы|] займём первое место
+r: Мы займём первое место, если [мы|] [выиграем у сборной России|выиграем у российской сборной|победим сборную России]
+E: If we beat the Russian national team, we will take first place.
+e: If we [beat|win against|defeat] [the Russian national team|the Russian team|Russia's national team|the national team of Russia|Team Russia], [then|] we will [take|get|win|finish in|come in|be in] first place
+e: If we [beat|win against|defeat] [the Russian national team|the Russian team|Russia's national team|the national team of Russia|Team Russia], [then|] we will [come in|finish|place|be] first
+e: We will [take|get|win|finish in|come in|be in] first place if we [beat|win against|defeat] [the Russian national team|the Russian team|Russia's national team|the national team of Russia|Team Russia]
+e: We will [come in|finish|place|be] first if we [beat|win against|defeat] [the Russian national team|the Russian team|Russia's national team|the national team of Russia|Team Russia]
+D: 3
+W: 7 12 48
+
+# v.games | Board games | Chess and checkers, with мочь, всё равно and между прочим
+
+R: Мой дедушка хорошо играет в шашки.
+r: [Мой|] [дедушка|дед] хорошо играет в шашки
+E: My grandfather plays checkers well.
+e: My [grandfather|grandpa|granddad] [plays [checkers|draughts] well|is good at [checkers|draughts]|is a good [checkers|draughts] player]
+D: 1
+W: 62
+
+R: Шахматы — моя любимая настольная игра.
+r: Шахматы [это|] моя любимая настольная игра
+r: Моя любимая настольная игра [это|] шахматы
+E: Chess is my favorite board game.
+e: Chess is my favorite [board game|tabletop game]
+e: My favorite [board game|tabletop game] is chess
+D: 1
+W: 61 34 30
+
+R: Мне всё равно, кто выиграет.
+r: Мне всё равно, кто [выиграет|победит]
+E: I don't care who wins.
+e: [I do not care|I do not mind|It does not matter to me|It makes no difference to me|It is all the same to me] who [wins|will win|is going to win]
+D: 1
+W: 6 7
+
+R: Это единственная настольная игра, которая у нас есть.
+r: Это единственная настольная игра, которая [у нас есть|есть у нас]
+E: This is the only board game we have.
+e: [This|It|That] is the only [board game|tabletop game] [that|which|] we [have|have got]
+D: 2
+W: 11 34
+
+R: Сегодня я не смогу играть с вами в шахматы.
+r: {сегодня ; я не смогу [играть|поиграть|сыграть] [[с вами|с тобой] в шахматы|в шахматы [с вами|с тобой]]}
+r: Я сегодня не смогу [играть|поиграть|сыграть] [[с вами|с тобой] в шахматы|в шахматы [с вами|с тобой]]
+E: Today I won't be able to play chess with you.
+e: {today ; I [will not be able to|cannot|am not going to be able to|will be unable to] play chess with you}
+D: 2
+W: 32 61 46
+
+R: Я знаю, что проиграю, но всё равно хочу играть.
+r: Я знаю, что [я|] проиграю, но [я|] всё равно хочу [играть|сыграть|поиграть]
+E: I know that I will lose, but I want to play anyway.
+e: I know [that|] I [will|am going to] lose, but [I still|I nevertheless|still I] want to play
+e: I know [that|] I [will|am going to] lose, but I want to play [anyway|all the same|nonetheless|regardless]
+D: 2
+W: 5 40
+
+R: Между прочим, я уже два раза выиграл у отца в шахматы.
+r: Между прочим, я уже [два раза|2 раза|дважды] [выиграл|выиграла|выигрывал|выигрывала] [у [отца|папы|моего отца|своего отца] в шахматы|в шахматы у [отца|папы|моего отца|своего отца]]
+E: By the way, I have already beaten my father at chess twice.
+e: [By the way|As a matter of fact|Incidentally], I [have already beaten|have already defeated|have already won against|already beat|already defeated|already won against] my [father|dad] [[at|in] chess [twice|two times]|[twice|two times] [at|in] chess]
+e: [By the way|As a matter of fact|Incidentally], I have [beaten|defeated] my [father|dad] [at|in] chess [twice|two times] already
+e: [By the way|As a matter of fact|Incidentally], I have already won [twice|two times] against my [father|dad] [at|in] chess
+D: 3
+W: 31 7 61
+
+# v.time | Next, still and despite | Time and linking words, with бывать, стать and командовать
+
+R: Следующая тренировка будет в четверг.
+r: Следующая тренировка [будет|] в четверг
+E: The next practice will be on Thursday.
+e: [The|Our|] next [practice|training|training session|practice session|workout] [will be|is] [on|] Thursday
+D: 1
+W: 49 58
+
+R: Это наш будущий командир.
+E: This is our future commander.
+e: [This|That] is our future [commander|commanding officer|CO]
+D: 1
+W: 3
+
+R: Ты часто бываешь в спортзале?
+r: [Ты часто бываешь в спортзале|Вы часто бываете в спортзале|Ты часто ходишь в спортзал|Вы часто ходите в спортзал]
+E: Do you often go to the gym?
+e: Do you [[often|frequently] go to the gym|go to the gym [often|frequently|a lot]|[often|frequently] visit the gym|visit the gym [often|frequently]]
+e: Are you [often at the gym|at the gym often|at the gym a lot|often in the gym|in the gym often]
+D: 1
+W: 4
+
+R: Кто командует вашей ротой?
+r: Кто командует [вашей|твоей] ротой
+E: Who commands your company?
+e: Who [commands|is in command of|is commanding|is the commander of] your company
+e: Who is your [company commander|company's commander]
+N: an army company
+D: 1
+W: 26
+
+R: Мой дядя до сих пор занимается боксом.
+r: [Мой|] дядя [до сих пор|всё ещё|ещё] занимается боксом
+E: My uncle still does boxing.
+e: My uncle [still boxes|still does boxing|still practices boxing|is still boxing|is still doing boxing|is still into boxing]
+e: My uncle [boxes|does boxing|practices boxing] [to this day|even now]
+e: [To this day|Even now] my uncle [still|] [boxes|does boxing|practices boxing]
+D: 2
+W: 9 13
+
+R: Несмотря на холодную погоду, дети плавали в озере.
+r: {несмотря на холодную погоду ; дети плавали в озере}
+E: Despite the cold weather, the kids swam in the lake.
+e: {[despite|in spite of] [the|] cold weather ; [the|] [kids|children] [swam|were swimming|went swimming] in the lake}
+D: 2
+W: 35
+
+R: Через год она станет капитаном команды.
+r: {через год ; она станет капитаном команды}
+r: Она через год станет капитаном команды
+E: In a year she will become the team captain.
+e: {[in a year|a year from now|in one year] ; she will [become|be] [the team captain|team captain|the captain of the team|captain of the team|the team's captain]}
+D: 2
+W: 53 25
+
+R: Несмотря на то что он проиграл, болельщики его любят.
+r: {[несмотря на то, что|хотя] он проиграл ; болельщики [его любят|любят его]}
+E: Even though he lost, the fans love him.
+e: {[even though|although|though|in spite of the fact that|despite the fact that|despite the fact] he [lost|has lost] ; [the|his] fans [still|] love him}
+D: 3
+W: 36 40 2
+
+# mix | Mixed review | This lesson's words with grammar from earlier lessons
+
+R: У нас сегодня нет тренировки.
+r: {сегодня ; у нас нет тренировки}
+E: We don't have practice today.
+e: {today ; we [do not have|have no] [practice|training]}
+e: {today ; we do not have [a practice|any practice|any training|a training session|a workout]}
+e: {today ; there is no [practice|training]}
+D: 1
+W: 58
+
+R: Дай мне, пожалуйста, мои коньки.
+r: [Дай|Дайте] [мне|] , пожалуйста, мои коньки
+r: Пожалуйста, [дай|дайте] мне мои коньки
+r: [Дай|Дайте] мне мои коньки, пожалуйста
+E: Please give me my skates.
+e: {please ; [give|hand|pass] me my [skates|ice skates]}
+D: 1
+W: 27
+
+R: В прошлую субботу мы побывали у бабушки в деревне.
+r: {в прошлую субботу ; мы [побывали|были] у [нашей|моей|] бабушки в деревне}
+r: {в прошлую субботу ; мы ездили к [нашей|моей|] бабушке в деревню}
+E: Last Saturday we visited Grandma in the village.
+e: {last Saturday ; we [visited|went to visit|went to see] [Grandma|our grandmother|our grandma|my grandmother|my grandma|grandmother] in the [village|country|countryside]}
+D: 2
+W: 41 4
+
+R: Два года назад моя дочь занялась плаванием.
+r: {[два|2] года назад ; [моя|] дочь [занялась плаванием|начала заниматься плаванием|стала заниматься плаванием]}
+E: Two years ago my daughter took up swimming.
+e: {two years ago ; my daughter [took up swimming|took swimming up|started swimming|began swimming|got into swimming|started doing swimming]}
+D: 2
+W: 13 38
+
+R: Я позвонил тренеру и сказал, что не смогу быть на тренировке.
+r: [Я позвонил [тренеру|своему тренеру|моему тренеру] и сказал|Я позвонила [тренеру|своему тренеру|моему тренеру] и сказала] [ему|] , что [я|] не смогу [быть на тренировке|прийти на тренировку]
+E: I called the coach and said that I wouldn't be able to be at practice.
+e: I [called|phoned] [the|my] [coach|trainer] and [said|told him] [that|] I [would not be able to|will not be able to|could not|cannot] [be at|come to|make it to|attend|go to] [practice|training|the practice]
+D: 3
+W: 56 32 58
+
+R: Тренер, у которого мы тренировались в прошлом году, теперь работает со сборной.
+r: Тренер, [у которого|с которым] мы [тренировались в прошлом году|в прошлом году тренировались], [теперь|сейчас] работает со сборной
+E: The coach we trained with last year now works with the national team.
+e: The [coach|trainer] [we trained with|we practiced with|that we trained with|who we trained with|whom we trained with|with whom we trained|we trained under|who trained us|who coached us|that trained us|that coached us] last year [[now works|is now working] with the national team|[works|is working] with the national team now]
+D: 3
+W: 56 57 41 48 46

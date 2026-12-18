@@ -8,6 +8,8 @@ import { sheet, sheetUpdate, closeSheet, toast, sheetHead, confirmTap } from './
 import { SES, hooks, tinAttr } from './session.js';
 import { sfx, hap } from './audio.js';
 import { prepSentences } from './drills.js';
+import { OR_N } from './data.js';
+import { orOn, orCards, orCardInfo } from './orus.js';
 
 export const BR = { q: '', lesson: 'deck', status: 'all', type: 'all', sort: 'book', limit: 60 };
 const SORTS = [['book', 'Textbook order'], ['az', 'А → Я'], ['due', 'Due soonest'], ['hard', 'Most lapses'], ['recall', 'Weakest recall'], ['new', 'Recently studied']];
@@ -37,6 +39,7 @@ export function brRows() {
 }
 const selH = (id, v, opts) => `<select class="inp" id="${id}" aria-label="${id}">${opts.map(o => `<option value="${o[0]}"${String(v) === String(o[0]) ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
 export function renderCards() {
+  if (orOn()) return orCards();      // Dictionary mode lists its own words (js/orus.js)
   const el = $('#v-cards');
   el.innerHTML = `<div class="top"><h1 class="ru">Cards<small id="ccount"></small></h1><button class="ibtn" data-act="brBulk" aria-label="Actions for these cards">${ic('more')}</button><button class="ibtn on" data-act="addCard" aria-label="Add a card">${ic('plus')}</button></div>
   <div class="search">${ic('search')}<input class="inp" id="brq" type="search" placeholder="Search Russian, English or a verb form" value="${esc(BR.q)}" ${tinAttr}></div>
@@ -65,10 +68,11 @@ export async function openCard(id, keepScroll) {
   const html = () => {
     const nd = c.t === 'v' && c.lem && DICT ? DICT.n[c.lem] : null, ad = c.t === 'v' && c.lem && DICT && !nd ? DICT.a[c.lem] : null;
     const ex = hooks.exampleFor(c), verbs = c.t === 'v' ? (c.vs || []).filter(v => D.verbs[v]) : [];
-    return `${sheetHead((c.custom ? esc(lessonName(c.n)) : c.n >= THEM0 ? 'Thematic ' + (c.n - 100) : 'Lesson ' + c.n) + ' · ' + (c.k === 2 ? 'come across' : c.t === 'v' ? posName(c.pos) : 'verb'))}
+    return `${sheetHead((c.custom || c.n === OR_N ? esc(lessonName(c.n)) : c.n >= THEM0 ? 'Thematic ' + (c.n - 100) : 'Lesson ' + c.n) + ' · ' + (c.k === 2 ? 'come across' : c.t === 'v' ? posName(c.pos) : 'verb'))}
     <div class="panel" style="text-align:center;padding-top:22px"><div class="big ru" style="font-size:34px">${ruH(c.t === 'f' ? PRON[c.i] + ' ' + c.f : ruOf(c))}</div><div style="font:500 17px/1.35 var(--fb);color:var(--mute);margin-top:8px">${esc(c.en)}${c.t !== 'v' ? ' · ' + (c.vb.a === 'pf' ? 'perfective' : 'imperfective') : ''}</div>
      <div class="quick" style="justify-content:center;margin-top:14px"><button class="chip" data-act="say" data-say="${esc(say)}" data-force="1">${ic('speaker')}Listen</button><button class="chip" data-act="say" data-say="${esc(say)}" data-force="1" data-rate=".6">Slowly</button>${native ? `<button class="chip" data-act="say" data-say="${esc(say)}" data-force="1" data-tts="1">Device voice</button>` : ''}</div>
      <p class="note" style="margin-top:10px">${native ? 'Recorded by a native speaker' : 'Spoken by the device voice'}${c.seen && c.seen.length ? ' · came up in ' + c.seen.map(lessonShort).join(', ') : ''}</p></div>
+    ${c.n === OR_N ? orCardInfo(c) : ''}
     ${c.t !== 'v' ? `<div class="mod">Forms</div><div class="panel">${verbTable(c.vb)}</div>` : ''}
     ${verbs.map(v => `<div class="mod"><span class="ru" style="text-transform:none;letter-spacing:0;font-size:15px">${ruH(D.verbs[v].i)}</span><button data-act="card" data-id="c:${esc(v)}">Open</button></div><div class="panel">${verbTable(D.verbs[v])}</div>`).join('')}
     ${nd ? `<div class="mod">Declension</div><div class="panel">${nounTable(nd)}</div>` : ''}${ad ? `<div class="mod">Forms</div><div class="panel" style="overflow-x:auto">${adjTable(ad)}</div>` : ''}

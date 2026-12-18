@@ -1,1 +1,8 @@
 /* Dictionary mode (js/orus.js) */
+.orsrc{margin:0 0 10px}
+.orchip{white-space:normal;text-align:left;line-height:1.2}
+.orchip small{font:500 12.5px var(--fb);opacity:.72;white-space:nowrap}
+.ortotal button{color:var(--acc);font-weight:600;padding:2px 0}
+.orsenses{margin:0;padding-left:22px;display:grid;gap:6px;font-size:15.5px;line-height:1.4}
+.orpart{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:17px;font-weight:600}
+.orpart .vlink{color:var(--ink);border-color:var(--line2);font-size:15.5px}

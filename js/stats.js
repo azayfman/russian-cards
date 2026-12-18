@@ -4,6 +4,8 @@ import { ST, S, META, logDay, readLog } from './store.js';
 import { D, CARDS, byL, deckCards, LESSONS, lessonName, lessonLabel, lessonShort, isCustom } from './data.js';
 import { counts, stat, forecast, recallNow } from './srs.js';
 import { streak, rankOf, RANKS, insignia, ACH } from './game.js';
+import { SRC, live } from './data.js';
+import { orBandRows } from './orus.js';
 
 const bar4 = (c, t) => `<div class="stack4"><i style="width:${c.mature / t * 100}%;background:var(--good)"></i><i style="width:${c.young / t * 100}%;background:var(--young)"></i><i style="width:${c.learning / t * 100}%;background:var(--learn)"></i></div>`;
 const bars = (vals, labels, o = {}) => { const mx = Math.max(1, ...vals); return `<div class="bars" style="height:${o.h || 110}px">${vals.map((n, i) => `<div>${o.nums === false ? '' : `<b>${n || ''}</b>`}<i class="${o.alt ? 'alt' : ''}" style="height:${n / mx * 78}%"></i>${labels[i] ?? ''}</div>`).join('')}</div>`; };
@@ -15,18 +17,18 @@ function lineChart(pts, o = {}) {           // pts: [y...] 0..1
 export function renderStats() {
   const el = $('#v-stats'), L = logDay(), st = streak(), rk = rankOf(META.xp), R = RANKS[rk], days = Object.keys(META.log).sort(), now = Date.now();
   let tn = 0, tc = 0, tt = 0; for (const k of days) { tn += META.log[k].n; tc += META.log[k].c; tt += META.log[k].t || 0; }
-  const all = Object.values(CARDS).filter(c => c.t !== 'f' || ST.cards[c.id]?.s), o = counts(all), T = all.length, deck = deckCards(), od = counts(deck);
+  const all = SRC.or ? SRC.or.all() : Object.values(CARDS).filter(c => c.t !== 'f' || ST.cards[c.id]?.s), o = counts(all), T = SRC.or ? SRC.or.total() : all.length, deck = deckCards(), od = counts(deck);
   const W = 17, t0 = dstart(now), dow = (new Date(t0 + 1e3).getDay() + 6) % 7, first = dayAdd(t0, -(dow + (W - 1) * 7)); let heat = '';
   for (let i = 0; i < W * 7; i++) { const d = dayAdd(first, i), k = dk(d), n = (META.log[k] || {}).n || 0; heat += d > t0 ? '<i style="visibility:hidden"></i>' : `<i class="${n ? 'h' + (n >= S.goal * 1.5 ? 4 : n >= S.goal ? 3 : n >= S.goal / 2 ? 2 : 1) : META.frozen[k] ? 'fz' : ''}${d === t0 ? ' today' : ''}" title="${k}: ${n}"></i>`; }
   const fc = forecast(14), dn = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
   const last = n => [...Array(n)].map((_, i) => META.log[dk(dayAdd(t0, -(n - 1 - i)))] || { n: 0, c: 0, t: 0, xp: 0, nw: 0 });
   const w7 = last(7), n7 = w7.reduce((a, x) => a + x.n, 0), c7 = w7.reduce((a, x) => a + x.c, 0), d30 = last(30);
-  const hard = Object.keys(ST.cards).filter(id => ST.cards[id].l > 0 && CARDS[id]).sort((a, b) => ST.cards[b].l - ST.cards[a].l).slice(0, 8);
-  const lrows = LESSONS().filter(n => !isCustom(n)).map(n => { const cs = byL[n] || [], c = counts(cs); return c.new === cs.length ? '' : `<div class="lprow"><b>${lessonLabel(n)}</b><div>${esc(lessonName(n))}<div class="seg3"><i class="m" style="width:${c.mature / cs.length * 100}%"></i><i class="y" style="width:${c.young / cs.length * 100}%"></i><i class="l" style="width:${c.learning / cs.length * 100}%"></i></div></div><small>${Math.round((c.mature + c.young) / cs.length * 100)}%</small></div>`; }).join('');
+  const hard = Object.keys(ST.cards).filter(id => ST.cards[id].l > 0 && live(id)).sort((a, b) => ST.cards[b].l - ST.cards[a].l).slice(0, 8);
+  const lrows = SRC.or ? orBandRows() : LESSONS().filter(n => !isCustom(n)).map(n => { const cs = byL[n] || [], c = counts(cs); return c.new === cs.length ? '' : `<div class="lprow"><b>${lessonLabel(n)}</b><div>${esc(lessonName(n))}<div class="seg3"><i class="m" style="width:${c.mature / cs.length * 100}%"></i><i class="y" style="width:${c.young / cs.length * 100}%"></i><i class="l" style="width:${c.learning / cs.length * 100}%"></i></div></div><small>${Math.round((c.mature + c.young) / cs.length * 100)}%</small></div>`; }).join('');
   const recs = [['Best streak', (META.best.streak || st) + ' days'], ['Best run', (META.best.combo || 0) + ' in a row'], ['Streak freezes held', String(META.freezes || 0)], ...Object.keys(META.best).filter(k => /^m\d+$/.test(k)).map(k => ['Match · ' + k.slice(1) + ' pairs', fmtSec(META.best[k])]), ...Object.keys(META.best).filter(k => /^b\d+$/.test(k)).map(k => ['Blitz · ' + k.slice(1) + ' s', META.best[k] + ' points'])];
   // interval histogram and difficulty
   const ib = [0, 0, 0, 0, 0, 0, 0], il = ['1d', '2–3', '4–7', '8–21', '22–60', '61–180', '180+']; let sS = 0, nS = 0, rSum = 0, rN = 0;
-  for (const id in ST.cards) { const s = ST.cards[id]; if (s.s !== 2 || !s.r || s.su || !CARDS[id]) continue; const i = s.i; ib[i <= 1 ? 0 : i <= 3 ? 1 : i <= 7 ? 2 : i <= 21 ? 3 : i <= 60 ? 4 : i <= 180 ? 5 : 6]++; if (s.S) { sS += s.S; nS++; } const r = recallNow(id); if (r != null) { rSum += r; rN++; } }
+  for (const id in ST.cards) { const s = ST.cards[id]; if (s.s !== 2 || !s.r || s.su || !live(id)) continue; const i = s.i; ib[i <= 1 ? 0 : i <= 3 ? 1 : i <= 7 ? 2 : i <= 21 ? 3 : i <= 60 ? 4 : i <= 180 ? 5 : 6]++; if (s.S) { sS += s.S; nS++; } const r = recallNow(id); if (r != null) { rSum += r; rN++; } }
   const tests = Object.keys(META.lessonTests).map(Number).sort((a, b) => a - b);
   el.innerHTML = `<div class="top"><h1 class="ru">Progress<small>${fmtN(tn)} answers · ${fmtMin(tt)} studied</small></h1></div>
   <button class="panel deckrow" data-act="notebook"><div><b>Mistake notebook</b><small>Review missed answers and practice weak skills</small></div>${ic('next')}</button>
@@ -41,7 +43,7 @@ export function renderStats() {
   <h2 class="sec"><span>Hours of the day</span></h2><div class="panel" id="st-hr"><p class="note" style="margin:0">Loading…</p></div>
   <h2 class="sec"><span>Intervals</span></h2><div class="panel">${bars(ib, il)}<p class="note">How far apart your review cards are spaced.</p></div>
   <h2 class="sec"><span>My deck</span></h2><div class="panel">${bar4(od, Math.max(1, deck.length))}<div class="legend"><span><i style="background:var(--good)"></i>${od.mature} mastered</span><span><i style="background:var(--young)"></i>${od.young} young</span><span><i style="background:var(--learn)"></i>${od.learning} learning</span><span><i style="background:color-mix(in srgb,var(--ink) 22%,transparent)"></i>${od.new} new${od.prior ? ` · ${od.prior} previously known` : ''}</span></div></div>
-  <h2 class="sec"><span>Whole course</span></h2><div class="panel">${bar4(o, Math.max(1, T))}<div class="legend"><span>${o.mature + o.young + o.learning} of ${T} cards studied${o.prior ? ` · ${o.prior} marked as previously known` : ''}</span></div>${lrows ? `<div class="lp" style="margin-top:14px">${lrows}</div>` : ''}</div>
+  <h2 class="sec"><span>${SRC.or ? 'Whole dictionary' : 'Whole course'}</span></h2><div class="panel">${bar4(o, Math.max(1, T))}<div class="legend"><span>${o.mature + o.young + o.learning} of ${T} cards studied${o.prior ? ` · ${o.prior} marked as previously known` : ''}</span></div>${lrows ? `<div class="lp" style="margin-top:14px">${lrows}</div>` : ''}</div>
   ${tests.length ? `<h2 class="sec"><span>Class tests</span></h2><div class="grp">${tests.map(n => { const t = META.lessonTests[n]; return `<button class="row" data-act="lessonHub" data-n="${n}"><span>${lessonShort(n)} · ${esc(lessonName(n))}<small>${t.n} attempt${t.n > 1 ? 's' : ''} · last ${t.last}%</small></span><b>${t.best}%</b></button>`; }).join('')}</div>` : ''}
   ${hard.length ? `<h2 class="sec"><span>Trickiest cards</span><button data-act="cstudy" data-q="leech">Study them</button></h2><div class="grp">${hard.map(id => { const c = CARDS[id]; return `<button class="crow" data-act="card" data-id="${esc(id)}"><i class="dot ${stat(id)}"></i><span><b class="ru">${ruH(c.ru)}</b><small>${esc(c.en)}</small></span><span class="tg">${ST.cards[id].l} lapses</span></button>`; }).join('')}</div>` : ''}
   <h2 class="sec"><span>Records</span></h2><div class="grp">${recs.map(r => `<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
