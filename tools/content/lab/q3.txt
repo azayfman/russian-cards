@@ -12,7 +12,7 @@ x The hospital.
 ? Whose books are these?
 + They belong to other people, "them".
 ~ Not the speaker's.
-- The speaker's.
+- The speaker's own, bought for the course.
 x Nobody's.
 ! «Не мои» and then «их книги»: the speaker's own books are at home.
 

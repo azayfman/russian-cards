@@ -3,7 +3,7 @@
 ? What does the second sentence suggest?
 + Many came to photograph themselves in front of the paintings, not to look at them.
 ~ The visitors paid little attention to the paintings.
-- The paintings were hung on the wrong walls.
+- The paintings were hung on the wrong walls, and visitors could not see them properly.
 x Hardly anyone visited the exhibition.
 ! Backs to the pictures in photographs means posing in front of them. The attendance itself was huge.
 
@@ -21,7 +21,7 @@ x The leading actor fell ill.
 ? What is the critic's attitude to the production?
 + Mocking: the director takes liberties the author would never have allowed.
 ~ Disapproving.
-- Admiring of the director's honesty.
+- Admiring of the director's honesty and of his respect for the author's text.
 x Indifferent.
 ! «К счастью, возразить не может» pretends to be relieved on the director's behalf; the irony lies in whose luck it is.
 
@@ -39,7 +39,7 @@ x Move to Siberia for good.
 ? How long was spent looking for money?
 + Three and a half years.
 ~ Most of the four years.
-- Half a year.
+- Half a year, and no more than that.
 x Four years.
 ! Four years less half a year of shooting leaves three and a half. Half a year is the shooting.
 
@@ -49,7 +49,7 @@ x Four years.
 + The real change is in what is read and for how long at a stretch, not in whether people read.
 ~ Young people still read.
 - Young people have stopped reading.
-x Reading from a screen is better than reading books.
+x Reading from a screen is in every way better for the mind than reading printed books ever was.
 ! «На самом деле» rejects the common claim, and the last sentence restates the question in its proper form.
 
 [detail] Вход в музей в первое воскресенье месяца бесплатный. Экскурсия с гидом оплачивается отдельно в любой день.
@@ -66,6 +66,6 @@ x The full price for admission.
 ? What does the contrast show?
 + Recognition came to him only after his death.
 ~ His fame today is far greater than it was.
-- He was famous and wealthy in his lifetime.
+- He was famous and wealthy during his lifetime.
 x His brother founded the museum.
 ! One sale, and that to a brother, against a museum with a queue: fame arrived too late for him to see it.

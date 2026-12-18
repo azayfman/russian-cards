@@ -11,14 +11,14 @@
 ? [seq] What happens between reveille and breakfast?
 + PT first, then washing and tidying the barracks. // The semicolon and «потом» give the order: PT, then washing and tidying, then the mess hall.
 ~ The cadets do their exercises. // True, but two more things happen before breakfast.
-- They wash first and then do PT. // The order is the other way round.
+- They wash and dress first, and only then do their PT. // The order is the other way round.
 x Classes begin. // Classes begin at eight, after breakfast.
 ^ До завтрака у нас физподготовка; потом мы умываемся, убираем казарму
 ? [detail] How did the translation go?
 + It was hard, and he finished it only after the break. // «Статья была трудная, и я закончил её только после перерыва.»
 ~ He found the article difficult. // True, but the text also says how it ended.
 - He did not manage to finish it. // «Закончил» is perfective: he did finish, only late.
-x He finished it before anyone else. // «Только после перерыва» says the opposite.
+x He finished it long before anyone else in the group did. // «Только после перерыва» says the opposite.
 ^ я закончил её только после перерыва
 ? [infer] What does the sergeant's remark say about Denis's shooting?
 + It is getting better but is not yet as good as Oleg's. // Two comparisons: better than a month ago, worse than Oleg.
@@ -35,7 +35,7 @@ x He falls asleep as soon as the lights go out. // «Ещё долго дума�
 ? [detail] How do the two friends spend their free time?
 + Oleg writes home and Denis learns vocabulary. // Each is named with his own activity.
 ~ Each of them does something of his own. // True, but the text says what.
-- Both of them write letters home. // Only Oleg writes; Denis only thinks of home later.
+- Both of them sit down together and write letters home. // Only Oleg writes; Denis only thinks of home later.
 x They watch a film. // No film is mentioned.
 ^ Олег пишет письма домой, а я учу новые слова
 
@@ -53,7 +53,7 @@ x They watch a film. // No film is mentioned.
 + A tour of the institute led by the cadets. // «После встречи курсанты покажут гостям казарму, классы, библиотеку и спортзал.»
 ~ The guests look around. // True, but the text says who shows them and what.
 - Dinner in the mess hall. // Dinner is at one, after the tour.
-x The trip to the training ground. // That comes after dinner.
+x The long trip to the training ground by bus. // That comes after dinner.
 ^ После встречи курсанты покажут гостям казарму
 ? [detail] Who may go to the training ground?
 + Anyone with a passport, and those under sixteen only with a parent as well. // The last sentence sets two conditions.
@@ -64,14 +64,14 @@ x Only the cadets. // The guests are taken there by bus.
 ? [infer] A fifteen-year-old comes alone, with his passport. What can he do?
 + Everything at the institute itself, but not the trip to the training ground. // The limits apply to the range only; he meets one condition and fails the other.
 ~ Not everything on the programme. // True, but the text lets you say exactly what he misses.
-- Nothing: he will not be let in without his parents. // Parents are required only for the range.
+- Nothing at all: he will not be let into the school without one of his parents. // Parents are required only for the range.
 x Go to the range, since he has a passport. // Under sixteen, a passport is not enough.
 ^ на полигон можно только с паспортом, а школьникам до шестнадцати лет — только с родителями
 ? [purpose] What is the open day for?
 + To show pupils and their parents what studying at the institute is like. // Pupils and parents are invited and shown classrooms, barracks, shooting.
 ~ To let visitors see the institute. // True, but it leaves out who is invited and why.
 - To enrol new cadets on the spot. // Nothing is said about enrolling anyone that day.
-x To celebrate the cadets' graduation. // The cadets are the hosts, not the ones celebrated.
+x To celebrate the cadets' graduation with their families and their teachers. // The cadets are the hosts, not the ones celebrated.
 ^ Мы ждём школьников и их родителей | курсанты покажут гостям казарму, классы, библиотеку и спортзал
 ? [num] How long does the open day last?
 + Six hours, from ten to four. // The doors open at ten and the day ends at four.
@@ -105,13 +105,13 @@ x At ten. // Ten is when everyone is asleep.
 ? [tone] What is the point of the last paragraph?
 + A wry contrast: newcomers suffer from the routine, old hands from its absence. // Reveille for the new, an empty Sunday for the old.
 ~ Different soldiers find different things hard. // True, and the humour lies in what the old soldiers name.
-- Everyone agrees that classes are the hardest part. // Neither group names the classes.
+- That everyone, new and old, agrees that the classes are the hardest part of all. // Neither group names the classes.
 x The old soldiers love Sundays. // They call Sunday the hardest.
 ^ самое трудное — не занятия, а подъём | самое трудное — это воскресенье, когда нечего делать
 ? [detail] What happens on Saturday afternoon?
 + The bathhouse and the cleaning of the barracks. // «После обеда — баня и уборка казармы».
 ~ No classes. // True, and the text says what there is instead.
-- Classes, as on other days. // On Saturday they end at one.
+- Classes until the evening, as on the other days. // On Saturday they end at one.
 x A trip into town. // That is possible on Sunday.
 ^ После обеда — баня и уборка казармы
 ? [detail] How long is the free time on a weekday evening?

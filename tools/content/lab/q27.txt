@@ -12,7 +12,7 @@ x Lightning.
 ? What was the temperature in February?
 + About fifteen degrees below zero.
 ~ Still below freezing.
-- Thirty-five degrees below zero.
+- Thirty-five degrees below zero, as usual.
 x Ten degrees above zero.
 ! Ten degrees warmer than minus twenty-five is minus fifteen. Minus thirty-five subtracts where it should add; «на десять градусов теплее» is a difference, not the temperature.
 
@@ -21,7 +21,7 @@ x Ten degrees above zero.
 ? What does the father's remark express?
 + A joke at the forecasters' expense: they are wrong all the time.
 ~ Annoyance at the wrong forecast.
-- Praise: they make only one mistake.
+- Praise: in his view they make only one small mistake in a whole year.
 x Surprise that it rained.
 ! «Всего один раз» sounds like praise until «но каждый день» turns it over. He is annoyed, but he says it as a joke.
 
@@ -40,7 +40,7 @@ x In hospital.
 + Darkness, then wind, then rain; the lightning came when they were already inside.
 ~ It grew dark before the rain began.
 - Rain, then wind, then darkness.
-x The lightning came first and the darkness last.
+x The lightning came first, then the rain and the wind, and the darkness last of all.
 ! «Сначала… потом… и только после этого» fixes the order, and «уже из окна» places the lightning last.
 
 [main] Большинство стихийных бедствий нельзя остановить. Но к ним можно подготовиться: знать, куда идти, что взять с собой и кому звонить. Те, кто готов, страдают гораздо меньше.
@@ -48,7 +48,7 @@ x The lightning came first and the darkness last.
 ? What is the main idea?
 + Disasters cannot be prevented, but preparation greatly reduces the harm.
 ~ People should prepare for disasters.
-- Most disasters can be stopped if people are ready.
+- Most disasters can be stopped altogether if people are ready for them in time.
 x Nothing can be done about natural disasters.
 ! The first sentence denies prevention; «но» introduces what can be done; the last sentence gives the reason to do it.
 
@@ -67,7 +67,7 @@ x There was more clean water than needed.
 + It rained, as Grandmother's old sign had said and the phone had denied.
 ~ Grandmother turned out to be right.
 - The phone's forecast proved correct.
-x Neither of them was right: it snowed.
+x Neither of them was right: an hour later it began to snow heavily instead.
 ! Washing taken in and a run for an umbrella mean rain. Her calm against his running shows who had expected it.
 
 [ref] Землетрясение произошло ночью. Оно было несильным, но в старой школе появились трещины, и её закрыли. Детей пока возят в соседний город.
@@ -75,7 +75,7 @@ x Neither of them was right: it snowed.
 ? What was closed?
 + The old school, because cracks had appeared in it.
 ~ A building damaged by the earthquake.
-- The road to the neighbouring town.
+- The road to the neighbouring town, after the flood.
 x The whole town.
 ! «Её» is feminine and points back to «школе». The road is in use: the children travel along it.
 
@@ -93,7 +93,7 @@ x To raise money through fines.
 ? What is the speaker's tone?
 + A wry complaint: everything came at the wrong time.
 ~ Dissatisfied.
-- Delighted with the August heat.
+- Delighted with the heat that came at last in August.
 x A neutral weather report.
 ! «Лучше не вспоминать» sets the tone, and the punchline about August turns the complaint into a rueful joke.
 
@@ -103,5 +103,5 @@ x A neutral weather report.
 + Bread will probably get dearer in the autumn, because far less wheat will be harvested.
 ~ The drought will make itself felt in food prices.
 - Bread prices have already doubled.
-x The wheat harvest will be twice the usual size.
+x The wheat harvest will be twice the usual size, and so bread will get cheaper in the autumn.
 ! «В два раза меньше» is half, not double, and it refers to the harvest. The price rise is a forecast: «скорее всего, вырастут».

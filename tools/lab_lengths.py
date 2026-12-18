@@ -46,7 +46,7 @@ def main():
                 old = src[ln - 1]
                 if old[:2] not in ('+ ', '~ ', '- ', 'x '): sys.exit(f'{name}:{ln} is not a choice: {old[:50]}')
                 a, sep, w = old[2:].partition('//')
-                if '//' not in new: new = new + ' // ' + w.strip()
+                if sep and '//' not in new: new = new + ' // ' + w.strip()
                 src[ln - 1] = old[:2] + new
             io.open(p, 'w', encoding='utf-8', newline='\n').write('\n'.join(src))
             print(name, len(lines), 'choices rewritten')
@@ -64,7 +64,7 @@ def main():
     tot = [0, 0, 0]
     for p in sorted(glob.glob(os.path.join(SRC, '*.txt'))):
         name = os.path.basename(p)
-        if name[0] not in 'ple': continue
+        if name[0] not in 'pleq': continue
         b, w, n = share(questions(p)); tot = [tot[0] + b, tot[1] + w, tot[2] + n]
         print(f'{name:12} {n:4} questions   + longest {b / n:5.0%}   ~ shortest {w / n:5.0%}')
     print(f"{'all':12} {tot[2]:4} questions   + longest {tot[0] / tot[2]:5.0%}   ~ shortest {tot[1] / tot[2]:5.0%}")

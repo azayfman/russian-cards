@@ -16,7 +16,7 @@ x He writes well and speaks badly. // The other way round.
 + Differently: one learns words, the other reads magazines. // «Я учу слова… Том не учит слова: он читает русские журналы».
 ~ Each in his own way. // True, but the text names the two ways.
 - Both learn words. // Tom does not.
-x Neither does anything at home. // Both study.
+x Neither of them does any work at home; they study only in class. // Both study.
 ^ Том не учит слова: он читает русские журналы
 ? [infer] What does the teacher think of their methods?
 + She approves of both. // «Мы оба делаем правильно».

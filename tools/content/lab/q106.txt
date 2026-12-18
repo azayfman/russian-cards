@@ -30,7 +30,7 @@ x None at all.
 ? What is the tone of the passage?
 + Ironic: machines taught and examined each other while the human learned nothing.
 ~ Critical of how the technology is used.
-- Admiring of the technology's efficiency.
+- Admiring of the efficiency of a technology that saves both students and teachers time.
 x Neutral: a report on a new method.
 ! «Оба получили „отлично“» is the joke, and the dry last sentence delivers the criticism.
 
@@ -57,7 +57,7 @@ x Scientists make discoveries in a single moment.
 ? What is said about the patient's stay?
 + There is none: he goes home on the day of the operation.
 ~ It is very short.
-- He stays in hospital for twenty days.
+- He stays in hospital for twenty days after the operation is over.
 x He stays overnight.
 ! «В тот же день пациент уходит домой». Twenty is the length of the operation in minutes.
 
@@ -66,6 +66,6 @@ x He stays overnight.
 ? What is wrong with the journalists' version?
 + It turns a link between two figures for whole countries into a cause acting on each person.
 ~ It claims more than the scientists found.
-- It misreports how much chocolate is eaten.
+- It misreports how much chocolate is actually eaten in each of the countries that were compared.
 x It says chocolate is harmful.
 ! The scientists saw two things going together across countries; the headline claims one causes the other in individuals.

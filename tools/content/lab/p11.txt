@@ -11,7 +11,7 @@
 ? [infer] What does Sasha do when asked about the hospital?
 + He gives a short answer and changes the subject to his dog. // «Как всегда» — и рассказывает о своей собаке.
 ~ He avoids the subject. // True, but the text shows how.
-- He tells long stories about his patients. // He does not like talking about work.
+- He tells long and funny stories about his patients and the doctors. // He does not like talking about work.
 x He gets angry. // He is «очень добрый» and simply changes the subject.
 ^ он отвечает: «Как всегда» — и рассказывает о своей собаке
 ? [cause] Why do they not walk far?
@@ -23,7 +23,7 @@ x The narrator does not like walking. // Nothing suggests it.
 ? [infer] Why does the narrator think Sasha is a good doctor?
 + Because he listens well, even to dull things. // «Он умеет слушать. Даже когда я рассказываю о бухгалтерии».
 ~ Because of the kind of person he is. // True, but the text names the quality: he listens.
-- Because he talks a lot about medicine. // He avoids talking about work.
+- Because he talks a great deal about medicine at home. // He avoids talking about work.
 x Because he works on Saturdays. // On Saturdays he goes for a walk.
 ^ Он умеет слушать
 ? [tone] What is the tone of Sasha's remark about who is taking the walk?

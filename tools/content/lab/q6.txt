@@ -3,7 +3,7 @@
 ? Where was Grandmother first?
 + At the pharmacy, two days ago.
 ~ Somewhere outside the house.
-- At the clinic.
+- At the clinic, to see her doctor.
 x At home.
 ! «Позавчера» is earlier than «вчера»: the pharmacy came before the clinic.
 
@@ -21,7 +21,7 @@ x He does not work.
 ? What do we learn about where the uncle lives?
 + He lives near the factory where he works.
 ~ He does not have far to go.
-- He lives far from the factory.
+- He lives a long way from the factory he works at.
 x He lives in another town.
 ! «Недалеко» and «близко» say the same thing twice: home and factory are near each other.
 
@@ -30,6 +30,6 @@ x He lives in another town.
 ? How sure is the second speaker about Dad?
 + Not sure: it is likely that he will be working.
 ~ There is some doubt.
-- Certain that he will be at home.
+- Quite certain that he will be at home all evening.
 x Certain that he will be working.
 ! «Наверное» means probably. «Кажется» likewise softens the first answer.

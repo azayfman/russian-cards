@@ -31,7 +31,7 @@ x Because the rent had gone up.
 + The hosts want the room to be for conversation.
 ~ It is the hosts' own choice.
 - There is no space for one.
-x The television is being repaired.
+x The television is away being repaired this week.
 ! The colon introduces the reason: guests come to talk. Nothing is said about space or repairs.
 
 [seq] Сначала мы покрасили стены, потом положили новый пол и только после этого привезли мебель. Соседи советовали сделать наоборот, и хорошо, что мы их не послушали.
@@ -40,7 +40,7 @@ x The television is being repaired.
 + Brought in the furniture, once the walls and floor were finished.
 ~ Furnished the apartment.
 - Painted the walls.
-x Laid the new floor.
+x Laid the new floor, after the furniture had been brought in and arranged.
 ! «Только после этого привезли мебель». The neighbours' advice was the reverse order, and it was not followed.
 
 [tone] Сосед сверху делает ремонт уже третий год. Я знаю его расписание лучше, чем своё: в восемь утра он начинает, в девять вечера заканчивает. По воскресеньям он отдыхает, и я не могу уснуть от тишины.
@@ -66,7 +66,7 @@ x The window.
 ? What does the landlady's reaction show?
 + She has decided to overlook the breach of the agreement.
 ~ She likes the cat.
-- She is about to end the tenancy.
+- She is about to end the tenancy and look for other tenants.
 x She did not notice the cat.
 ! «Сказала только» stresses what she did not say: nothing about the agreement. Liking the cat is true, but the point is the rule she lets pass.
 
@@ -75,7 +75,7 @@ x She did not notice the cat.
 ? What does «сдаём» mean here?
 + We let it: the students pay us to live there.
 ~ Other people live in it.
-- We rent it: we pay the students.
+- We rent it ourselves: we pay the students for it.
 x We have sold it.
 ! «Снимать» is to rent from someone; «сдавать» is to let to someone. The apartment is «свою», so the family owns it.
 
@@ -93,7 +93,7 @@ x Young families are moving back to the centre.
 ? Why was this note written?
 + To warn the neighbours about the noise beforehand and stay on good terms with them.
 ~ To announce a party.
-- To complain about the neighbours' noise.
+- To complain to the neighbours about the noise that comes from their apartment at night.
 x To sell apartment 45.
 ! The time limit, the offer to ring and the invitation all aim at one thing: no quarrel on Saturday night.
 
@@ -103,5 +103,5 @@ x To sell apartment 45.
 + She values being known by the people around her more than the comfort of a lift.
 ~ She is attached to her old home.
 - She is afraid of lifts.
-x She cannot afford a new apartment.
+x She cannot afford a new apartment and has been unable to borrow the money for one.
 ! Her second sentence turns from the stairs to people: «кто будет знать меня?» Fear of lifts and money are not mentioned.

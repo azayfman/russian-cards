@@ -13,7 +13,7 @@ x They do their morning exercises.
 + On a day of classes they cannot reach the shop before it closes.
 ~ The shop's hours are inconvenient for them.
 - The shop does not serve cadets.
-x They have half an hour to shop after class.
+x They have a free half hour after class, which is enough to get to the shop.
 ! The shop shuts thirty minutes before classes end. The half hour runs the wrong way. Nothing says cadets are not served.
 
 [num] В роте четыре взвода, а в каждом взводе три отделения по десять человек.
@@ -39,7 +39,7 @@ x The shooting had been planned to end before dinner.
 ? Who shoots better than many others?
 + Private Belov, the newcomer who is being taught.
 ~ One of the two men named.
-- Sergeant Orlov, the instructor.
+- Sergeant Orlov, the instructor who is teaching him.
 x Neither: both are beginners.
 ! «Служит только третий месяц» cannot describe a sergeant who instructs others, so «он» is the private. Meaning, not grammar, settles it.
 
@@ -66,7 +66,7 @@ x He is glad to have a long talk.
 ? What is the point of this text?
 + Service is a family tradition, though each man chose a different branch.
 ~ The speaker's family includes a sailor, a pilot and an infantryman.
-- The speaker wants to be a pilot like his father.
+- The speaker wants to be a pilot like his father and his grandfather before him.
 x The speaker is the first in his family to serve.
 ! The last sentence states the point; the list before it is its evidence. He will be a translator, not a pilot.
 
@@ -84,7 +84,7 @@ x Costs.
 ? What can be concluded?
 + Smirnov's absence was known to the commander and accepted.
 ~ Smirnov missed the beginning of the class.
-- Smirnov will be punished for being late.
+- Smirnov will certainly be punished for coming late to formation.
 x Smirnov was in class from the start.
 ! «Знает об этом» means the absence was no surprise. Punishment is nowhere suggested.
 
@@ -102,7 +102,7 @@ x To say that the bridge will be closed.
 ? When can a soldier get his weapon?
 + From nine o'clock, once formation is over.
 ~ Not as soon as the storeroom opens.
-- From eight, when the storeroom opens.
+- From eight o'clock, when the storeroom opens.
 x Only before formation.
 ! «Открывает в восемь» and «выдаёт только с девяти» are two different times; the «но» between them is the trap.
 
@@ -111,7 +111,7 @@ x Only before formation.
 ? Why does the mother conclude that her son is having a hard time?
 + She knows he writes that everything is fine precisely when it is not.
 ~ She does not take the letter at its word.
-- The letter says that the food is bad.
+- The letter says plainly that the food is bad and that the days are far too long.
 x The sergeant wrote to her.
 ! Every line of the letter is good news, and «значит» draws the opposite conclusion: she reads the reassurance itself as the sign.
 
@@ -156,7 +156,7 @@ x Lunch.
 ? What is the captain doing in his reply?
 + Turning the excuse round: the fault is the soldier's, not the bus's.
 ~ Rejecting the excuse.
-- Agreeing that the bus was to blame.
+- Agreeing that the bus was to blame and letting the whole matter drop at once.
 x Asking where the bus went.
 ! He repeats «автобус ушёл» and adds «вовремя», then names the real cause with «это вы».
 
@@ -174,7 +174,7 @@ x Both of them.
 ? What does «уходить не собирается» mean?
 + He has no plans to leave the service.
 ~ He is staying for now.
-- He is not allowed to leave.
+- He is not allowed to leave the service.
 x He is leaving soon.
 ! «Собираться» with an infinitive is to intend; the negative says he has no such intention. Nothing says he is forbidden.
 
@@ -193,5 +193,5 @@ x Soldiers do whatever they feel like.
 + They are getting ready for the general's visit.
 ~ An inspection is expected.
 - The tanks are broken.
-x There is firing on the range today.
+x There is firing on the range today, and the tanks are needed.
 ! The last sentence is placed there to explain the first: no firing, a day of washing, a general tomorrow.

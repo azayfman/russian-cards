@@ -49,5 +49,5 @@ x She lives next door to her work.
 + On the bank with the new houses, across the river from the old town.
 ~ On one of the two banks.
 - In the old town.
-x Far from the river.
+x Far from the river, on the same side as the old town and the station.
 ! «На другом — новые дома и аэропорт»: the airport shares a bank with the new houses.

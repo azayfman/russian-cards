@@ -13,13 +13,13 @@
 ? [detail] How can Sasha tell the right building from its twin?
 + By the old tree standing in front of it. // «Наш — тот, перед которым стоит старое дерево.»
 ~ By something that stands outside it. // True, but the note says what.
-- By the playground in front of it. // The playground is between the two buildings, so it marks neither.
+- By the children's playground right in front of it. // The playground is between the two buildings, so it marks neither.
 x By the store next to it. // The store comes earlier on the way.
 ^ наш — тот, перед которым стоит старое дерево
 ? [infer] Why should he keep away from number 36?
 + It is the flat below theirs, and a cross neighbour lives there. // «Под нами» and «сердитая соседка».
 ~ It is the wrong flat. // True, but the note says where it is and who is in it.
-- It is one floor above theirs. // It is below: «под нами».
+- It is one floor above theirs, and the owners do not like to be disturbed. // It is below: «под нами».
 x Nobody lives there. // A neighbour does.
 ^ Номер 36, который под нами, — это не мы
 ? [seq] What does he do just after passing the store?
@@ -54,7 +54,7 @@ x Anything at all. // Only the cake is ruled out.
 ? [seq] What do people do at the table before midnight?
 + They "see off" the old year, from about ten o'clock. // «Садятся часов в десять вечера — сначала „провожают“ старый год.»
 ~ They sit and eat. // True, but the text gives the occasion a name and a time.
-- They wish each other happiness. // That happens at midnight itself.
+- They wish each other happiness and open the champagne. // That happens at midnight itself.
 x They open their presents. // Presents are only said to lie under the tree.
 ^ сначала «провожают» старый год
 ? [detail] When exactly do people exchange good wishes?
@@ -66,13 +66,13 @@ x On the morning of the first. // By then everyone is asleep.
 ? [cause] Why are the towns empty on the first of January?
 + People went to bed towards morning and are still asleep. // The colon gives the reason: «вся страна спит».
 ~ People are staying at home. // True, but the text says what they are doing there.
-- People have gone away for the holidays. // No one is said to leave town.
+- People have gone away to the country for the long holidays. // No one is said to leave town.
 x Everyone is at work. // The country is asleep.
 ^ Спать ложатся под утро | вся страна спит
 ? [main] What is the text mainly about?
 + How Russians see in the New Year, step by step. // After the first sentence, every paragraph follows the order of the celebration.
 ~ The best-loved holiday in Russia. // True, but that is only the opening statement.
-- Why New Year matters more than other holidays. // No reasons and no other holidays are given.
+- Why New Year matters more than all the other holidays. // No reasons and no other holidays are given.
 x How to cook the New Year dishes. // The dishes are listed, not explained.
 ^ Перед праздником в каждом доме ставят ёлку | За стол садятся часов в десять вечера | После полуночи многие выходят на улицу
 ? [infer] What does «спать ложатся под утро» suggest about the night?

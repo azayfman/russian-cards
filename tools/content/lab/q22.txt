@@ -12,7 +12,7 @@ x The grandmother.
 ? What is the mother asking about?
 + When her younger son will finally get married.
 ~ When there will be a wedding in the family.
-- When Oleg will have children.
+- When Oleg and his wife will at last have children.
 x When Oleg will get divorced.
 ! «Его» follows «младший брат… холостяк», and «до сих пор» shows that this is what she is waiting for. Oleg is already married; children are not mentioned.
 
@@ -39,7 +39,7 @@ x Because he bought the wrong cake.
 ? What is implied about Uncle Kolya's singing?
 + It is a family tradition that nobody actually enjoys.
 ~ He sings at every wedding.
-- The family is trying to stop him from singing.
+- The whole family is trying to stop him from singing at all.
 x The guests stay late to hear him.
 ! «Какая же свадьба без…» accepts him as tradition; the last sentence, with «правда», quietly admits the effect on the guests. Nobody is stopping him.
 
@@ -49,7 +49,7 @@ x The guests stay late to hear him.
 + The children swapped: the girl took the ball and the boy the doll.
 ~ The children did not play with their own presents.
 - The aunt gave the ball to the girl by mistake.
-x Each child played with the toy he or she was given.
+x Each child played happily with the very toy that he or she had been given.
 ! The first sentence says who got what; «но через час» shows the exchange. The aunt made no mistake: the children did the swapping.
 
 [seq] Они познакомились в мае, в сентябре поженились, а через год у них родилась дочь.
@@ -66,7 +66,7 @@ x Before the wedding.
 ? What do we learn about the speaker?
 + He is a man, and unmarried.
 ~ The speaker is not married.
-- She is an unmarried woman.
+- She is a woman who has never married.
 x He got married long ago.
 ! «Женат» is said only of a man; a woman is «замужем». So the form of the word gives the speaker's sex as well.
 
@@ -75,7 +75,7 @@ x He got married long ago.
 ? What is the main idea?
 + In this family a birthday is a serious occasion with rules that everyone keeps.
 ~ Birthdays matter a great deal in this family.
-- Everyone in the family has to travel home for each birthday.
+- Everyone in the family has to travel home for every single birthday of the year.
 x The family pays little attention to birthdays.
 ! The first sentence states the idea and the rest lists the rules. Calling is required; travelling home is not.
 
@@ -93,7 +93,7 @@ x He has never liked ties.
 ? What is this text?
 + A birthday greeting from her neighbours, with their wishes for her.
 ~ A greeting card.
-- An invitation to a birthday party.
+- An invitation from the neighbours to a birthday party at their home.
 x A letter from her grandchildren.
 ! «Поздравляем» and «желаем» make it a greeting; the signature says who sends it. No one is invited anywhere.
 
@@ -102,7 +102,7 @@ x A letter from her grandchildren.
 ? Why was the wedding held at home?
 + So that the ninety-year-old grandmother could be there.
 ~ For the sake of an elderly relative.
-- Because a restaurant would have cost too much.
+- Because a restaurant would have cost the family too much.
 x Because the grandmother refused to come.
 ! The reason follows the colon. Money is not mentioned, and the grandmother's difficulty is in travelling, not in willingness.
 
@@ -129,7 +129,7 @@ x One.
 ? How does the father explain his strictness?
 + It is how he was raised himself.
 ~ It comes from his own childhood.
-- He does not love his children.
+- He does not really love his children.
 x He is not strict at all.
 ! «Не потому, что не любит нас» removes one explanation; his own words supply the other.
 
@@ -147,7 +147,7 @@ x The watch.
 ? What does the husband's answer amount to?
 + An admission, half as a joke: he remembers it, a day too late.
 ~ He did forget it on the day.
-- A proof that he did not forget.
+- A proof that he did not forget the date this year, and never has.
 x A denial that they are married.
 ! «Я помню» sounds like a defence, but «она была вчера» gives him away.
 
@@ -166,7 +166,7 @@ x The grandfather's own.
 + Stubborn: he will not change his mind.
 ~ Hard to argue with.
 - Clever.
-x Easily persuaded.
+x Easily persuaded by anyone who argues with him.
 ! The colon explains the word: once he has decided, argument is useless.
 
 [main] Говорят, что характер не меняется. Но моя бабушка в семьдесят лет научилась водить машину, а в семьдесят пять — извиняться. Второе, по её словам, было труднее.

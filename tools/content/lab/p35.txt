@@ -15,14 +15,14 @@
 ? [purpose] What two things does the passenger want from the airline?
 + To be told where his suitcase is, and to be repaid what he spent because of its loss. // «Во-первых… во-вторых…»
 ~ Information and money. // True, but the letter says which information and what money.
-- A refund of his ticket and a new suitcase. // Neither is asked for.
+- A full refund of the price of his ticket and a new suitcase in place of the lost one. // Neither is asked for.
 x An apology and nothing more. // He asks for facts and for reimbursement.
 ^ во-первых, сообщить, где находится мой багаж, и, во-вторых, возместить мои расходы
 ? [infer] Why does he put «ищут» in quotation marks?
 + He doubts that anyone is really looking: it is all he has been told for days. // Two days were promised; it is the sixth.
 ~ He is quoting what he is told on the phone. // True, but the marks also show what he thinks of the answer.
 - The airline has found the suitcase. // It has not been found.
-x The word is a technical term of the airline's. // It is an ordinary word, quoted with distrust.
+x The word is a technical term that the airline uses in all its official letters. // It is an ordinary word, quoted with distrust.
 ^ Сегодня шестой день | На мои звонки отвечают, что багаж «ищут»
 ? [cause] Why did he have to spend nine thousand roubles?
 + His clothes were in the lost suitcase, and he had come for a conference. // «Самое необходимое мне пришлось купить».
@@ -64,14 +64,14 @@ x The planned cities were a disappointment. // He says only that he remembers th
 ? [vocab] What does «молчала так, что лучше бы кричала» convey?
 + Her silence was harder to bear than shouting would have been. // «Лучше бы» expresses his wish for the lesser evil.
 ~ She was very angry. // True, but the phrase says how the anger showed.
-- She shouted at him in front of the children. // She was silent.
+- She shouted at him in front of the children the whole way home. // She was silent.
 x She did not mind the delay. // The silence was a heavy one.
 ^ Жена молчала так, что лучше бы кричала
 ? [infer] What does «впервые за неделю смеялась» suggest about the holiday before that day?
 + The carefully planned week had been tense or tiring for her. // The laugh is marked as the first in a week.
 ~ She had not been enjoying herself much. // True, but the contrast with the plans is the hint.
 - She had been ill all week. // No illness is mentioned.
-x She had laughed every day until then. // «Впервые за неделю».
+x She had laughed every day until then, and this was nothing new. // «Впервые за неделю».
 ^ жена впервые за неделю смеялась
 ? [detail] How did they choose where to go?
 + They did not: they boarded the first bus without checking its destination. // «Даже не посмотрев, куда он идёт».
@@ -83,5 +83,5 @@ x The café owner invited them. // They met him only after arriving.
 + Simple unplanned things: a market, a harbour, fried fish, cats, laughter. // It had no museums or sights at all.
 ~ Its atmosphere. // True, but the text lists what the atmosphere was made of.
 - Its famous museums. // «Ни музеев, ни достопримечательностей».
-x A long talk with the café owner. // They shared no language.
+x A long and friendly talk with the café owner about the history of the town. // They shared no language.
 ^ Там не оказалось ни музеев, ни достопримечательностей — только рынок, старый порт и кафе

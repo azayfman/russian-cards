@@ -21,7 +21,7 @@ x He is pleased with both the result and the play.
 ? Who trains more often in all?
 + Dima: he runs every day and swims once a week as well.
 ~ Dima, because of his running.
-- Olya, because she swims four times a week.
+- Olya, because she goes swimming four times every single week.
 x They train equally often.
 ! «Только раз в неделю» is about swimming alone; «зато каждый день бегает» changes the total. Olya leads only in the pool.
 
@@ -30,7 +30,7 @@ x They train equally often.
 ? Why did the match start late?
 + The national team's bus was held up in a traffic jam.
 ~ One of the teams arrived late.
-- The stadium was not ready in time.
+- The stadium itself was not ready for the players in time.
 x The fans were late.
 ! The colon gives the cause. The second choice is true but does not say why the team was late.
 
@@ -48,7 +48,7 @@ x He does not feel like skating.
 ? What did Igor do thirteen years after taking up boxing?
 + He became a coach at the school where he had started.
 ~ He began working as a coach.
-- He became city champion.
+- He became champion of the city, and then of the whole region.
 x He gave up sport.
 ! Twelve plus thirteen is twenty-five. The championship came six years after he began.
 
@@ -58,7 +58,7 @@ x He gave up sport.
 + With rueful humour, finding a lesson in a heavy loss.
 ~ He tries to see something useful in it.
 - He is angry with the team.
-x He thinks they played well.
+x He thinks they played well and were only unlucky this time.
 ! «Ну что ж, зато…» accepts the bad news and turns it into a joke at their own expense. There is no anger, and no claim that they played well.
 
 [ref] Лена и Катя играли в финале. Она выиграла первую партию, но потом устала, и чемпионкой стала Катя.
@@ -75,7 +75,7 @@ x Neither of them.
 ? What is the main point?
 + At seventy a former athlete still plays and credits sport for his health.
 ~ Viktor Ivanovich still plays hockey.
-- Viktor Ivanovich is still a professional athlete.
+- Viktor Ivanovich is still a professional athlete and still competes at seventy.
 x He gave up sport on his doctor's advice.
 ! «Раньше… теперь… до сих пор» carries the point: age has not stopped him, and he explains why. «Был» puts his career in the past.
 
@@ -93,7 +93,7 @@ x Our team has qualified.
 ? What is this text for?
 + To draw children into the club, with a free first class as an inducement.
 ~ To announce the club's classes for children.
-- To announce a competition for children.
+- To announce a competition for children, with prizes for all of the winners.
 x To say that all the classes are free.
 ! «Приглашает» is the purpose; the free first class is the hook. Only the first class is free.
 
@@ -120,7 +120,7 @@ x Seven.
 ? What did the coach's silence mean?
 + He was dissatisfied with how they played, win or no win.
 ~ He was not in a good mood.
-- He was too happy to speak.
+- He was too happy and too proud of them to say a single word.
 x The team had lost.
 ! «Но» sets his silence against the victory, and the players read it as extra work to come.
 
@@ -130,7 +130,7 @@ x The team had lost.
 + Because of a quarrel with her coach.
 ~ For a personal reason.
 - Because of an injury.
-x Because the race was cancelled.
+x Because the race itself was cancelled.
 ! «Не из-за травмы» removes the expected reason; the colon gives the real one.
 
 [detail] Бассейн открыт для всех с шести до восьми утра и с семи до десяти вечера. Днём там тренируется сборная.
@@ -174,6 +174,6 @@ x The match was abandoned.
 ? What is the coaches' advice?
 + Regular short exercise beats rare long sessions.
 ~ Exercise should be regular.
-- Train for two hours at a time.
+- Train for two hours at a time, but only once a week.
 x Start on the first of January.
 ! «Лучше… чем…» compares the two and chooses the daily twenty minutes.

@@ -13,14 +13,14 @@
 ? [main] What question does the story raise?
 + Whether we value a painting for itself or for the name attached to it. // The picture is unchanged; «изменились только мы».
 ~ How a painting's value depends on who painted it. // True, but the director turns it into a question about the viewers.
-- How to protect museums from forgers. // The false signature is the occasion, not the subject.
+- How museums can best be protected from forgers and their false signatures. // The false signature is the occasion, not the subject.
 x Whether the museum should be closed. // Visitors have increased.
 ^ Сама она не изменилась ни на один мазок | каждый должен сам решить, хороша ли она
 ? [infer] Why did the director first think of announcing nothing?
 + The discovery destroyed the picture's market value and, he feared, its drawing power. // Its insured value fell twentyfold, and tourists had come for the famous name.
 ~ He feared the consequences for the museum. // True, but the text shows which.
 - He doubted the restorers' finding. // Nothing suggests doubt.
-x He wanted to sell the picture quietly. // No sale is mentioned.
+x He wanted to sell the picture quietly to a private collector before the truth came out. // No sale is mentioned.
 ^ Страховая стоимость полотна упала в двадцать раз
 ? [infer] What is ironic about the rise in visitors?
 + The painting lost its famous name and its price, yet gained an audience. // «Посетителей стало больше, чем когда-либо».
@@ -32,11 +32,11 @@ x People came to see Lugov's other works. // They come for this picture.
 + A dealer probably added it to raise the price. // «Вероятно, её добавил торговец, чтобы продать картину дороже».
 ~ Someone added it later. // True, but the text names the likely person and motive.
 - Lugov signed his pupil's work himself. // The text says the signature appeared later and points to a dealer.
-x Naidyonova signed with her teacher's name. // Her own signature lay underneath.
+x Naidyonova herself signed it with her teacher's name. // Her own signature lay underneath.
 ^ вероятно, её добавил торговец, чтобы продать картину дороже
 ? [detail] What is known about Vera Naidyonova?
 + Very little: she was Lugov's pupil and died at twenty-six. // «Известно только то, что…»
 ~ She was a painter who died young. // True, but the text stresses how little is known.
-- She was a famous landscape painter. // The famous one was her teacher.
+- She was a famous landscape painter, well known in her own lifetime. // The famous one was her teacher.
 x She was a dealer in paintings. // The dealer is a different, unnamed person.
 ^ о которой известно только то, что она умерла в двадцать шесть лет

@@ -13,7 +13,7 @@
 ? [infer] How firm is the promise to restore power within a day?
 + Conditional: it holds only if the expected downpour does not interfere. // «Если позволит погода», and a new downpour is forecast.
 ~ It is a promise, not a certainty. // True, but the report names the condition.
-- Firm: power will be back by Wednesday morning. // «Если позволит погода» makes it conditional.
+- Firm: the power will be back in every house by Wednesday morning at the latest. // «Если позволит погода» makes it conditional.
 x There is no promise at all. // «Обещают в течение суток».
 ^ Восстановить его обещают в течение суток, если позволит погода
 ? [detail] What is known about the fisherman?
@@ -56,13 +56,13 @@ x Driving is forbidden under the state of emergency. // The closure is explained
 ? [main] What is the sketch about?
 + How a burned-out street survived the winter by building a few houses together and sharing them. // The carpenter's plan and its result.
 ~ How a settlement rebuilt after a fire. // True, but the point is the way it was done.
-- How the state rebuilt forty houses before winter. // The money was not enough, and eleven houses stood by December.
+- How the state quickly rebuilt all forty houses of the village before the winter frosts arrived. // The money was not enough, and eleven houses stood by December.
 x How a carpenter built his own house first. // His was thirty-eighth on the list.
 ^ А десять — построим, если строить вместе | К декабрю стояло одиннадцать домов
 ? [cause] Why was the state's money not enough?
 + Material prices had nearly doubled that summer. // «Если бы цены на материалы не выросли… почти вдвое».
 ~ Building had become more expensive. // True, but the text says by how much and when.
-- The state paid out very little. // It would have been enough for a small house at the old prices.
+- The state paid out very little money to each family. // It would have been enough for a small house at the old prices.
 x The money was stolen. // No theft is mentioned.
 ^ если бы цены на материалы не выросли в то же лето почти вдвое
 ? [infer] What does the place of Fyodor Ilyich's own house on the list show?
@@ -75,11 +75,11 @@ x His house was built first, as a reward. // It was thirty-eighth.
 + By need: families with small children and old people first. // «Сначала тем, у кого малые дети и старики».
 ~ By agreement at the street meeting. // True, but the question is what was agreed.
 - By who had paid the most. // Money did not decide the order.
-x By the order in which the houses had burned. // His burned among the first and was rebuilt among the last.
+x By the order in which the houses had burned down in the fire. // His burned among the first and was rebuilt among the last.
 ^ Сначала тем, у кого малые дети и старики
 ? [tone] What does the neighbour's closing remark express?
 + That the hardship brought something good: the street grew close. // «Тесно было… Зато…»
 ~ That the winter was hard. // True, but «зато» turns to what was gained.
-- Bitterness at having had to share. // «Зато» introduces a gain, not a grievance.
+- Bitterness at having had to share his house with others all winter. // «Зато» introduces a gain, not a grievance.
 x Indifference. // She speaks with warmth.
 ^ Зато за ту зиму мы узнали друг друга лучше, чем за двадцать лет

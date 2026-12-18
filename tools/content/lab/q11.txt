@@ -13,7 +13,7 @@ x They work together.
 + Only the speaker is a student; the other has a job.
 ~ They are not both students.
 - Both are students.
-x Neither is a student.
+x Neither of them is a student: both have jobs in the city.
 ! «Нет» denies «оба»; the next sentence divides them.
 
 [infer] Мой друг всегда думает о работе, даже когда гуляет. Его жена говорит: «Ты гуляешь в парке, а твоя голова в офисе».
@@ -21,7 +21,7 @@ x Neither is a student.
 ? What does the wife mean?
 + Even on a walk his thoughts stay at work.
 ~ He thinks about work too much.
-- He walks in the park instead of working.
+- He walks in the park instead of going to work.
 x He has left something at the office.
 ! «Твоя голова в офисе» is a figure of speech for his thoughts; the first sentence says the same thing plainly.
 
@@ -39,7 +39,7 @@ x Neither of them goes to the gym.
 ? What does the speaker say about this friendship?
 + Distance has reduced their talks but not their closeness.
 ~ They are still friends.
-- They have stopped being friends.
+- They have stopped being friends since one of them moved away.
 x They talk every day.
 ! «Редко» is explained by the distance, and «но» adds that the bond remains.
 
@@ -48,6 +48,6 @@ x They talk every day.
 ? What do the two friends do together?
 + Go for walks and talk about their work.
 ~ Spend time together.
-- Work in the same office.
+- Work side by side in the very same office.
 x Play sport.
 ! «Гуляют вместе и разговаривают о работе». Their jobs are different, so they do not work together.

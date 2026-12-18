@@ -4,7 +4,7 @@
 + By plane from Moscow, after three days there.
 ~ By plane.
 - By ship from Moscow.
-x By train from Crimea.
+x By train from Crimea, after three days spent there.
 ! «Оттуда» points back to Moscow and «полетим» means flying. The ship comes later, from Sochi on to Crimea. "By plane" is true but leaves out where from and when.
 
 [infer] — Ты откуда? — От врача. — А куда? — В аптеку, а потом домой: мне надо полежать.
@@ -12,7 +12,7 @@ x By train from Crimea.
 ? What do we learn about the second speaker?
 + He has seen a doctor and will stop at the pharmacy before resting at home.
 ~ He is on his way to the pharmacy.
-- He will go back to the doctor after the pharmacy.
+- He will go back to see the doctor again after he has been to the pharmacy.
 x He works at a pharmacy.
 ! «От врача» is where he has been, «в аптеку, а потом домой» is the order of what comes next. The second choice is true but covers one step of three.
 
@@ -39,7 +39,7 @@ x She loves the summer heat of the south.
 ? What is the drawback of the hotel "Yug"?
 + The town centre is an hour and a half away by bus.
 ~ It is not in the centre of town.
-- It is far from both the sea and the station.
+- It is a long way from both the sea and the railway station.
 x It is a long way from the sea.
 ! «Стоит у моря» is its advantage; the «но» that follows gives the price of that: the long bus ride. Far from the sea is the other hotel.
 
@@ -48,7 +48,7 @@ x It is a long way from the sea.
 ? How does the second speaker answer the complaint?
 + He comforts her by pointing to the vacation ahead.
 ~ He takes the trip calmly.
-- He promises there will be no more business trips.
+- He promises that there will be no more business trips.
 x He is as upset about the trip as she is.
 ! «Ничего, зато…» brushes the bad news aside and offers something good in its place. He promises a vacation, not an end to the trips.
 
@@ -85,7 +85,7 @@ x Working in the café.
 + He travels the whole year round and is seldom at home.
 ~ He goes somewhere different in each season.
 - He travels only when he is on vacation.
-x He likes to spend his free time at home.
+x He likes to spend all of his free time quietly at home.
 ! The list of seasons leads up to the last sentence, which states the point. The second choice is the list without its conclusion. Vacation is not mentioned.
 
 [purpose] Уважаемые пассажиры! Поезд из Казани будет не в десять часов, а в одиннадцать тридцать. Выход в город — через второй этаж вокзала.
@@ -93,7 +93,7 @@ x He likes to spend his free time at home.
 ? Why was this announcement made?
 + To say that the Kazan train is late and to show the way out of the station.
 ~ To give the new arrival time of a train.
-- To say that the train to Kazan leaves at half past eleven.
+- To tell passengers that the train to Kazan leaves on time at half past eleven.
 x To say that the train from Kazan has been cancelled.
 ! Two pieces of information: «не в десять, а в одиннадцать тридцать» and «выход в город». The train is «из Казани», arriving, not leaving for Kazan.
 
@@ -120,7 +120,7 @@ x They missed their plane.
 ? What does the last sentence show?
 + In spite of everything being fine, she misses home.
 ~ She has been there for at least three days.
-- She dislikes the neighbours and the weather.
+- She dislikes the neighbours, the food and the weather.
 x She wants to stay there longer.
 ! «Только вот» turns against the praise before it. Nothing is wrong with the place; she simply wants to be home.
 
@@ -129,7 +129,7 @@ x She wants to stay there longer.
 ? Where will the group end up?
 + At a bridge, east of the place where they reach the river.
 ~ Somewhere to the east.
-- At the river, two hours to the north.
+- At the river itself, after about two hours' walk to the north.
 x Back where they started.
 ! North to the river comes first; then «на восток»; the bridge is the end point. The river is only the turning place.
 
@@ -157,7 +157,7 @@ x The speaker did not go on holiday.
 + The forest road is too narrow for a car.
 ~ The road is not suitable.
 - They have no car.
-x The lake is very close.
+x The lake is so close that a car is not needed.
 ! The colon introduces the reason. They chose bicycles over the car, so a car existed.
 
 [detail] Автобус от вокзала до гостиницы идёт сорок минут, а пешком через парк можно дойти за пятнадцать.
@@ -174,7 +174,7 @@ x They take the same time.
 ? How did they travel to the mountains?
 + By train, from Sochi.
 ~ Over land.
-- By plane.
+- By plane, straight from Sochi.
 x By bus.
 ! The plane took them to Sochi, the train «оттуда… в горы», and the bus brought them home.
 
@@ -201,7 +201,7 @@ x The newspaper.
 ? What does «успели увидеть очень много» tell us?
 + In spite of the short time they got to see a lot.
 ~ They saw many things.
-- They did not have time to see anything.
+- They did not have time to see anything at all there.
 x They stayed for a long time.
 ! «Успеть» is to manage in the time available; «но» sets it against «недолго».
 
@@ -211,7 +211,7 @@ x They stayed for a long time.
 + People rest in different ways, and each way is a real rest.
 ~ People spend their holidays differently.
 - Lying by the sea is the only real rest.
-x Seeing five cities in two weeks is not a holiday.
+x Seeing five cities in two weeks cannot really be called a holiday.
 ! «Отдыхают и те и другие» grants both; «просто по-разному» names the difference without ranking them.
 
 [detail] Уважаемые гости! Завтрак с семи до десяти в ресторане на первом этаже. Ключ от номера, пожалуйста, оставляйте у администратора, когда уходите.

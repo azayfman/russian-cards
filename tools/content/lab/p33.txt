@@ -11,13 +11,13 @@
 ? [main] What is the report about?
 + A false alarm that stopped the city centre, and the police's defence of the response. // The harmless bag, the public anger, and «лучше сто раз приехать зря».
 ~ An unattended bag that turned out to be harmless. // True, but the report gives equal space to the argument about the reaction.
-- A bomb found at the railway station. // The bag held sports kit.
+- A bomb that was found in a bag at the railway station and made safe by police specialists. // The bag held sports kit.
 x A student fined for causing panic. // The police say they will not fine him.
 ^ в сумке были только спортивная форма и кроссовки | Нам лучше сто раз приехать зря, чем один раз не приехать
 ? [infer] How do the police regard the pensioner's call?
 + As exactly what people should do, even though nothing dangerous was found. // «Женщина всё сделала правильно».
 ~ With approval. // True, but the point is that they approve in spite of the false alarm.
-- As an overreaction that wasted their time. // That is the view of some people online, not of the police.
+- As an overreaction that wasted their time and should not be repeated by others. // That is the view of some people online, not of the police.
 x As a prank. // She is praised.
 ^ Женщина всё сделала правильно
 ? [tone] What is the tone of the spokesman's last remark about the train?
@@ -30,7 +30,7 @@ x Sorry for the student and apologetic. // The police apologise for nothing.
 + One person's forgetfulness made thousands late for work. // «Из-за чужой забывчивости тысячи людей опоздали на работу».
 ~ Because of the disruption. // True, but they name whom they blame.
 - Because the police arrived too late. // The square was closed within ten minutes.
-x Because the pensioner touched the bag. // She did not touch it.
+x Because the pensioner picked the bag up and looked inside. // She did not touch it.
 ^ из-за чужой забывчивости тысячи людей опоздали на работу
 ? [seq] What happened within ten minutes of the call?
 + The square was closed and the station's passengers were led out by the emergency exit. // «Через десять минут…»
@@ -62,7 +62,7 @@ x To end every incident as fast as possible. // He asks his superiors for more t
 ? [cause] Why does he not lie to the people he negotiates with?
 + A broken promise would destroy the trust his whole work rests on. // «Не потому, что это плохо, а потому, что это не работает».
 ~ Because lying does not work. // True, but he explains why: trust is all he has.
-- Because he considers lying immoral. // He sets the moral reason aside explicitly.
+- Because he considers lying immoral, whatever the circumstances may be. // He sets the moral reason aside explicitly.
 x Because his superiors forbid it. // His superiors appear only as people who want speed.
 ^ Не потому, что это плохо, а потому, что это не работает
 ? [infer] What does he mean by «давно никто не давал закончить фразу»?
@@ -80,6 +80,6 @@ x Because the superiors work in one-hour shifts. // Nothing of the kind is said.
 ? [detail] What example does he give of keeping a promise?
 + If he has promised water, it must arrive within five minutes. // His own example.
 ~ He delivers what he promises quickly. // True, but the example is specific.
-- He promises to let the person go free. // He says he does not promise what he cannot give.
+- He promises to let the person go free if the hostages are released. // He says he does not promise what he cannot give.
 x He promises a plane within six hours. // Six hours is when people tire.
 ^ Если я пообещал воду, вода должна быть через пять минут

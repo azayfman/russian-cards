@@ -4,7 +4,7 @@
 + Yes: together they cost exactly twenty dollars.
 ~ Yes, he has enough.
 - No: he needs two dollars more.
-x No: he can afford only the tie.
+x No: with twenty dollars he can afford only the tie.
 ! Twelve plus eight is twenty, which is what he has, with nothing left over.
 
 [cause] — У вас есть коричневые ботинки? — Нет, только чёрные. — Спасибо, чёрные у меня уже есть.

@@ -12,7 +12,7 @@
 + In his eyes, which are brown like his mother's. // «Только глаза у меня мамины — карие»: the one exception to the likeness.
 ~ In one feature of his face. // True, but the text names the feature.
 - In his hair, which is dark. // Dark hair is the grandfather's; nothing says the narrator's differs.
-x In everything: they are not alike. // The grandmother says he is very like him.
+x In everything: the two of them are not at all alike. // The grandmother says he is very like him.
 ^ только глаза у меня мамины — карие
 ? [num] How old was the grandfather when his father came home in 1945?
 + About fifteen. // He was born in May 1930.
@@ -29,13 +29,13 @@ x He remembered life before the war best of all. // That is what he remembered p
 ? [ref] What is «этот мост» in the last sentence?
 + The bridge in the centre of town that the grandfather built. // It points back to the bridge of the paragraph before.
 ~ A bridge in the narrator's town. // True, but it is one particular bridge, and the text says whose work it is.
-- A bridge near Kazan, where the grandfather was born. // Kazan is where he was born; the bridge is «в центре нашего города».
+- A bridge near Kazan, in the town where the grandfather was born. // Kazan is where he was born; the bridge is «в центре нашего города».
 x The bridge in the old photograph. // The photograph shows the grandfather, not a bridge.
 ^ Мост, который стоит в центре нашего города, тоже построил он
 ? [tone] What is the feeling of the last paragraph?
 + Quiet remembrance: he is gone, yet the bridge keeps him near. // The fact of his death is followed by «но» and by what still calls him to mind.
 ~ Sadness that the grandfather has died. // True, but the paragraph does not stop at the loss.
-- Pride in the narrator's own work on the bridge. // The grandfather built it; the narrator only crosses it.
+- Pride in the narrator's own part in the building of the bridge. // The grandfather built it; the narrator only crosses it.
 x Indifference. // «Всегда вспоминаю его» is the opposite.
 ^ когда я иду через этот мост, я всегда вспоминаю его
 
@@ -62,14 +62,14 @@ x At home. // He has not come back.
 ? [detail] Which feature marks him out most surely?
 + The missing finger on his left hand. // It is the one detail that cannot be shared by many people or changed.
 ~ Something about his hands. // True, but the notice says exactly what.
-- His grey coat and dark hat. // Clothes are common and can be taken off.
+- The grey coat and the dark hat he was wearing. // Clothes are common and can be taken off.
 x His red beard. // No beard is mentioned.
 ^ На левой руке нет одного пальца
 ? [cause] Why might he be unable to find his way home?
 + He sometimes forgets his own address. // The notice says so directly.
 ~ His memory fails him. // True, but the text says what it is that he forgets.
 - He does not hear well. // True of him, but poor hearing is not what keeps a man from finding his home.
-x He does not know the town. // Nothing suggests that; he lives there.
+x He does not know the town at all yet. // Nothing suggests that; he lives there.
 ^ иногда забывает свой адрес
 ? [infer] What would be a good way to begin talking to him?
 + Ask him about his service in the navy. // It is what he always remembers and likes to talk about.
@@ -81,5 +81,5 @@ x Speak to him very quietly. // He is hard of hearing.
 + At the station at about ten in the morning. // «На вокзале около десяти часов утра».
 ~ At the station, in the morning. // True, but the hour is given.
 - At the port at ten in the morning. // The port is where he wanted to go.
-x At home on the evening of the twelfth. // He left home that day and did not return.
+x At home, late on the evening of the twelfth. // He left home that day and did not return.
 ^ его видели на вокзале около десяти часов утра

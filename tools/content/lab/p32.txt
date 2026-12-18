@@ -17,7 +17,7 @@
 ? [infer] What do the details reveal that Sasha does not say outright?
 + Service is harder than his cheerful opening admits. // Sore feet, a night in the forest, a request for warm socks and hand cream.
 ~ He needs some things from home. // True, but the requests also tell us about his conditions.
-- He is thriving and enjoys every day. // He is counting the days until discharge.
+- He is thriving there and enjoys every day of his service. // He is counting the days until discharge.
 x He is seriously ill. // Nothing points to illness.
 ^ Ноги уже почти не болят | Пришли, пожалуйста, тёплые носки
 ? [infer] Why does he ask about his grandmother?
@@ -36,12 +36,12 @@ x He doubts the number is right. // He states it exactly.
 + A twenty-kilometre march with full kit and a night in the forest. // Both in one sentence.
 ~ A long march. // True, but the text gives the distance and the night outdoors.
 - Twenty days in the forest. // Twenty is the number of kilometres.
-x A river crossing under fire. // Nothing of the kind is mentioned.
+x A river crossing under fire, at night and without boats or bridges. // Nothing of the kind is mentioned.
 ^ Мы шли с полным снаряжением двадцать километров и ночевали в лесу
 ? [infer] What does the remark about Vitya show?
 + Both of them miss home: it is the only thing they talk about. // «Говорим только о доме».
 ~ He has a friend from home nearby. // True, but what they talk about is the telling part.
-- They have quarrelled and rarely meet. // They meet rarely because they are in different companies.
+- They have quarrelled badly and now rarely want to see each other. // They meet rarely because they are in different companies.
 x Vitya is his sergeant. // Vitya serves in the next company.
 ^ когда видимся, говорим только о доме
 
@@ -65,12 +65,12 @@ x A complete success with no problems. // The second task ran into difficulties.
 + Poor communications between navy and ground forces, more than the weather. // «Именно плохая связь, а не шторм».
 ~ A problem inside the forces. // True, but they name it.
 - The storm. // That is the explanation they reject.
-x The strength of the "enemy". // The "enemy" is not blamed by anyone.
+x The unexpected strength of the "enemy" forces on the first day of the exercise. // The "enemy" is not blamed by anyone.
 ^ именно плохая связь, а не шторм, была главной причиной задержки
 ? [infer] How should the minister's words «требует внимания» be read?
 + As a restrained official admission that there is a real problem. // He attaches it to praise with «однако».
 ~ As a mild criticism. // True, but in an official's mouth it concedes more than it says.
-- As praise for the signals troops. // «Однако» marks it as a reservation.
+- As high praise for the signals troops and for their commanders alike. // «Однако» marks it as a reservation.
 x As a denial of any problem. // He raises the matter himself.
 ^ связь между флотом и сухопутными войсками «требует внимания»
 ? [seq] How did the two tasks go?
@@ -83,5 +83,5 @@ x Neither was completed. // The first was completed early; the second is called 
 + A storm kept them from approaching the shore. // «Из-за шторма корабли не смогли подойти к берегу».
 ~ The weather prevented it. // True, but the report says how.
 - The "enemy" sank them. // No ships were lost.
-x There were no ships in the exercise. // Ships took part and could not approach.
+x There were no ships at all taking part in the exercise. // Ships took part and could not approach.
 ^ из-за шторма корабли не смогли подойти к берегу

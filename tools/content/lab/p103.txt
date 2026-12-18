@@ -11,14 +11,14 @@
 ? [main] What is the overview's conclusion about the dispute?
 + Neither side can profit from the gas without the other, so agreement is the only outcome that pays. // One has the technology, the other the port.
 ~ The two countries depend on each other. // True, but the overview draws a conclusion from that.
-- Ladonia is legally in the right. // Lawyers see strong points on both sides.
+- Ladonia is legally in the right, and the other side will sooner or later have to accept the old border. // Lawyers see strong points on both sides.
 x The dispute will lead to war. // The text points to agreement as the profitable outcome.
 ^ каждая сторона владеет половиной ключа | делает его единственным выгодным исходом
 ? [cause] Why did a border accepted for a hundred years become disputed?
 + Gas was found under the strait, so the line now decides who owns it. // Before that, «кроме рыбы, делить было нечего».
 ~ The value of the strait changed. // True, but the text says what changed it.
 - Meria moved the border. // Meria defends the old border.
-x The strait became wider. // Its width has not changed.
+x The strait itself became much wider after the river changed its course. // Its width has not changed.
 ^ на дне пролива, ближе к мерийскому берегу, обнаружили крупное месторождение газа
 ? [infer] Why does Ladonia propose the deepest part as the border?
 + That line would put most of the gas field on its side. // «В этом случае большая часть месторождения оказывается на её стороне».
@@ -30,11 +30,11 @@ x Because the deepest part is exactly in the middle. // If it were, the proposal
 + Each has something the other needs in order to profit from the gas. // Ladonia can extract; Meria has the port.
 ~ Neither side can manage alone. // True, and the text says what each one lacks.
 - The field is divided exactly in half. // The division of the field is what they dispute.
-x Each side has a key to the other's port. // The key is a figure of speech.
+x Each side literally holds a key to the gates of the other side's port. // The key is a figure of speech.
 ^ Добывать газ со дна пролива технически может только ладонская компания, а ближайший порт, способный принять этот газ, находится в Мерии
 ? [infer] How certain is the author that the sides will agree?
 + Not certain: agreement is the rational outcome, but nothing guarantees it. // «Это не гарантирует согласия, но…»
 ~ Hopeful. // True, but the author marks the limit of that hope.
 - Certain: an agreement has been signed. // No agreement is reported.
-x Convinced that agreement is impossible. // It is called the only profitable outcome.
+x Convinced that no agreement is possible while the present leaders are in power. // It is called the only profitable outcome.
 ^ Это не гарантирует согласия

@@ -21,7 +21,7 @@ x They are planning to divorce.
 ? Why do they not register their marriage?
 + They both think the formality would add nothing.
 ~ They see no need for it.
-- They doubt each other's feelings.
+- They doubt each other's feelings and are waiting to be sure.
 x The registration fee is too high.
 ! «Не потому, что не уверены» removes doubt as the reason; «просто» gives their actual view.
 
@@ -30,7 +30,7 @@ x The registration fee is too high.
 ? How does the narrator take the remark?
 + With wry uncertainty: it can be read as praise or as criticism.
 ~ She is not sure what was meant.
-- As a clear compliment.
+- As a clear compliment, for which she thanks the speaker very warmly.
 x As an open insult.
 ! «Такого никогда не ел» can mean new and good, or strange and wrong. Her last sentence shows she sees both readings.
 
@@ -48,7 +48,7 @@ x She went back to university.
 ? How do young couples themselves see the marriage contract?
 + As a way of preventing future quarrels about money.
 ~ As something useful and not a sign of distrust.
-- As proof that they do not trust each other.
+- As proof that the two of them do not trust each other.
 x As a requirement of the law.
 ! «Объясняют иначе» sets their view against the older generation's, and the colon gives it.
 
@@ -66,6 +66,6 @@ x After three hundred and fifty days.
 ? What does she mean?
 + The fine gesture will not wipe out the lateness; she will keep both in mind.
 ~ She will not forget that he was late.
-- She has forgiven the lateness because of the book.
+- She has forgiven the lateness completely because of the book he brought her.
 x She has decided to call off the wedding.
 ! «Запомнит оба» refuses the trade: one does not cancel the other. Nothing is said about cancelling.

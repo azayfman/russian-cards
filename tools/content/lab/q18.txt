@@ -13,7 +13,7 @@ x The store does not sell jackets at all.
 + It is gone because someone bought the last one.
 ~ The store used to have it.
 - It will be in the store again soon.
-x The store never had this bag in black.
+x The store has never had this bag in black at any time.
 ! «Была ещё чёрная, но её купили» gives both facts: it existed and it was sold. "Used to have it" is true but drops the reason. Nothing is said about new stock.
 
 [num] Шарф стоит пятьсот рублей, а перчатки — на двести рублей больше. У Марины только шестьсот рублей.
@@ -21,7 +21,7 @@ x The store never had this bag in black.
 ? What can Marina afford?
 + Only the scarf, with a hundred rubles to spare.
 ~ The scarf.
-- Either one of the two, but not both.
+- Either one of the two things, but not both together.
 x The gloves, but not the scarf.
 ! The gloves cost 500 + 200 = 700, more than her 600. So it is the scarf alone, and 100 is left. "The scarf" is true but says less; "either one" fails because the gloves are out of reach.
 
@@ -48,7 +48,7 @@ x It was not warm enough.
 ? How does the second speaker react to the price?
 + With irony: to him the price is absurdly high.
 ~ He thinks the coat is expensive.
-- He is angry that she wants to buy the coat.
+- He is angry that she wants to buy such an expensive coat.
 x He agrees that it is a bargain.
 ! He repeats «всего» as a question and compares the coat to his car: that is irony, not anger, and nothing shows she means to buy it. "Expensive" is true but misses how he says it.
 
@@ -66,7 +66,7 @@ x He thought for a long time and left.
 ? Who gets the magazines?
 + The younger sister, the one still at school.
 ~ One of Nina's sisters.
-- The older sister, who lives in Moscow.
+- The older sister, the one who lives in Moscow.
 x Nina buys them for herself.
 ! «Ей» points back to «младшая», the subject of the same sentence. "One of her sisters" is true and useless.
 
@@ -121,7 +121,7 @@ x Neither of them finished the book.
 + Sergei will be in later today, but Marina will not come at all.
 ~ Neither of them is there right now.
 - Both of them will be back after lunch.
-x Sergei and Marina no longer work there.
+x Neither Sergei nor Marina works there any longer, so nobody can help him.
 ! «Его нет» is about now; «будет после обеда» promises his return. «Её сегодня не будет» rules Marina out for the whole day. The second choice is true but misses the difference between them.
 
 [cause] Мы хотели пообедать в кафе в торговом центре, но там не было свободного места. Поэтому мы купили бутерброды и пообедали в парке.
@@ -147,7 +147,7 @@ x One.
 ? What does the customer learn from the last reply?
 + The price will go no lower: twenty thousand is the reduced price.
 ~ There is a discount on the coat.
-- The coat can be had for less than twenty thousand.
+- The coat can still be had for a little less than twenty thousand if she asks.
 x The coat is not for sale.
 ! «Это уже со скидкой»: «уже» means the discount has been counted in.
 
@@ -174,7 +174,7 @@ x At eight in the morning.
 ? What does the last sentence tell us?
 + The bag took her almost no time, unlike the dress and the shoes.
 ~ She chose the bag quickly.
-- She spent three hours choosing the bag.
+- She spent three hours choosing the bag and bought the dress at once.
 x She did not buy a bag.
 ! «За пять минут» stands against two hours and one hour; three hours is the dress and the shoes together.
 
@@ -183,7 +183,7 @@ x She did not buy a bag.
 ? What does the answer really mean?
 + The speaker does not like the suit and avoids saying so.
 ~ The speaker gives no direct answer.
-- The speaker likes the suit very much.
+- The speaker likes the suit very much and says so quite openly.
 x The speaker has not seen the suit.
 ! A plain «да» would have been easy. Turning the question back to the owner is a polite no.
 
@@ -201,7 +201,7 @@ x Viktor himself.
 ? What is wrong with the two pairs?
 + One pair is too small and the other too big.
 ~ Neither pair fits.
-- Both pairs are too expensive.
+- Both pairs are much too expensive for her to buy.
 x Both pairs are too small.
 ! «Малы» is too small and «велики» too big; price is not mentioned.
 
@@ -211,7 +211,7 @@ x Both pairs are too small.
 + Try clothes on in a shop and then buy them more cheaply online.
 ~ Use both the shop and the internet.
 - Buy only in shops.
-x Buy online without ever trying anything on.
+x Buy everything online without ever trying anything on in a shop first.
 ! «Поэтому» joins the two halves: the shop for trying on, the internet for the price.
 
 [infer] Муж сказал, что идёт в магазин на пять минут, только за хлебом. Вернулся он через два часа с новой удочкой. Хлеба он не купил.

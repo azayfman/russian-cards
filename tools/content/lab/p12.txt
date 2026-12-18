@@ -13,7 +13,7 @@
 ? [infer] What is the trade-off between the two ways of getting there?
 + The bus goes door to door but is slow; the metro is quick but leaves a ten-minute walk. // Both are described in the third paragraph.
 ~ Each has an advantage and a drawback. // True, but the note says which.
-- The bus is quicker and stops nearer. // The bus is slow because of traffic jams.
+- The bus is both quicker and cheaper than the metro, and it stops right outside the museum. // The bus is slow because of traffic jams.
 x The metro stops at the museum door. // There is a ten-minute walk from the station.
 ^ Автобус идёт от гостиницы до музея, но едет долго | На метро быстрее, но от станции нужно идти пешком десять минут
 ? [cause] Why is Oleg not travelling with Tom?
@@ -25,7 +25,7 @@ x He has no ticket. // He has already bought the tickets.
 ? [detail] How will Tom recognise the museum?
 + It is a big white building opposite the park. // Last sentence of the third paragraph.
 ~ By its appearance and position. // True, but the note describes both.
-- It is a small building in the park. // It is big and stands opposite the park.
+- It is a small building in the middle of the park. // It is big and stands opposite the park.
 x It is next to the hotel. // It is a bus or metro ride away.
 ^ Музей — большое белое здание напротив парка
 ? [seq] What is the plan for meeting?

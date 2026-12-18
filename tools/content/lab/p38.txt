@@ -13,14 +13,14 @@
 ? [infer] Which detail should have exposed the fraud, by the bank's own account?
 + The demand to keep the call secret even from the bank's own staff. // A real employee «никогда не попросит скрыть разговор от коллег».
 ~ The caller's request for secrecy. // True, but the telling part is secrecy from the bank itself.
-- The caller's knowledge of her name. // That made him more convincing, not less.
+- The caller's knowledge of her name, which a real bank employee would not have had. // That made him more convincing, not less.
 x The time of the call. // A morning call is not suspicious in itself.
 ^ звонивший просил никому не рассказывать о разговоре, «даже сотрудникам банка в отделении»
 ? [cause] Why did the woman transfer the money?
 + She believed she was moving it out of a thief's reach. // «Поверив, что спасает собственные сбережения».
 ~ She trusted the caller. // True, but the text says what she thought she was doing.
 - The caller threatened her. // He frightened her about a theft; he did not threaten her.
-x Her daughter advised her to. // The daughter learned of it afterwards.
+x Her daughter advised her to do exactly that over the telephone. // The daughter learned of it afterwards.
 ^ поверив, что спасает собственные сбережения
 ? [infer] Why is the caller's knowledge of her name and card digits significant?
 + It points to a leak of personal data, which the investigation has still to trace. // «Откуда у него эти данные, выясняется».
@@ -31,14 +31,14 @@ x It shows the woman had told him herself. // He knew it before she said anythin
 ? [seq] When did she realise what had happened?
 + Only after she had got home and spoken to her daughter. // «Только тогда всё стало ясно».
 ~ After the money was gone. // True, but the text names the moment.
-- At the cash machine, before transferring the money. // She was uneasy, but she transferred it.
+- At the cash machine, just before she transferred the money. // She was uneasy, but she transferred it.
 x During the call itself. // She went straight to the cash machine.
 ^ она позвонила дочери, и только тогда всё стало ясно
 ? [detail] How far has the investigation got?
 + A case is open, but there are no suspects yet. // «Подозреваемых пока нет».
 ~ It has begun. // True, but the text states what is lacking.
 - The caller has been arrested. // There are no suspects.
-x The police refused to open a case. // A case was opened under the fraud article.
+x The police refused to open a criminal case at all. // A case was opened under the fraud article.
 ^ В полиции возбуждено уголовное дело по статье «Мошенничество» | Подозреваемых пока нет
 
 @ Дело кассира | судебный репортаж | The cashier's case
@@ -63,7 +63,7 @@ x He was sent to prison for three years. // That is what the prosecutor asked fo
 + It does not excuse the crime, but it may lawfully soften the punishment. // «Не отменяет самого преступления, но закон позволяет учитывать».
 ~ She takes it into account. // True, but she also says what it cannot do.
 - It cancels the crime. // «Не отменяет».
-x It is irrelevant to the sentence. // The law allows it to be considered.
+x It is irrelevant to the sentence and may not be mentioned in court at all. // The law allows it to be considered.
 ^ причина преступления не отменяет самого преступления, но закон позволяет учитывать и её
 ? [num] How much does Kopylov still have to repay?
 + A hundred and twenty thousand roubles. // He stole 240 thousand and has returned half.
@@ -74,7 +74,7 @@ x Nothing: the car covered everything. // The car covered half.
 ? [infer] Which facts counted in his favour?
 + A full confession, proof of where the money went, and repayment already begun. // Guilt admitted, hospital documents, half returned.
 ~ His conduct after arrest. // True, but the report lists the particulars, and the motive counted too.
-- The shop owner's request for leniency. // The owner declined to comment.
+- The shop owner's request for leniency, which was read out at the hearing itself. // The owner declined to comment.
 x The small size of the sum. // The sum is not called small; only the separate withdrawals were.
 ^ Обвиняемый признал вину полностью | Адвокат представил документы из больницы
 ? [detail] How was the theft discovered?

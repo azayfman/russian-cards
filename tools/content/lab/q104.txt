@@ -3,7 +3,7 @@
 ? Why did the fish die?
 + The heat left the water without enough oxygen.
 ~ Because of a natural cause.
-- The factory polluted the river.
+- The factory upstream polluted the river with its waste.
 x Poachers poisoned the water.
 ! «Не из-за завода, как сначала писали» corrects the first reports; the colon then explains how heat kills fish.
 
@@ -30,7 +30,7 @@ x The newspapers refused to print the company's news.
 ? What is the writer's attitude?
 + Pointed irony: ordinary people are asked to save water while the big polluter is left alone.
 ~ Mild dissatisfaction.
-- Full agreement with the request, and nothing more.
+- Full agreement with the request, which the writer says he has already begun to carry out at home.
 x Refusal to save water.
 ! «Это правильно» concedes the request; «хотелось бы только» turns to who is not being asked.
 
@@ -39,7 +39,7 @@ x Refusal to save water.
 ? What is said about the species?
 + It may die out: very few birds are left.
 ~ It has become rare.
-- It has already died out.
+- It has already died out completely in the wild.
 x Its numbers are growing.
 ! «Под угрозой исчезновения» is a threat, not a fact accomplished: under a hundred pairs still live.
 
@@ -57,7 +57,7 @@ x Electric cars pollute cities more than ordinary cars.
 ? What may a tourist do in the reserve?
 + Walk one of three set routes, accompanied by a staff member.
 ~ Visit it under supervision.
-- Walk anywhere, as long as he does not hunt.
+- Walk anywhere he likes, as long as he does not hunt or fish there.
 x Pick mushrooms along the routes.
 ! «Только… и только…» sets two limits at once: the routes and the escort. Mushroom-picking is banned outright.
 
@@ -66,6 +66,6 @@ x Pick mushrooms along the routes.
 ? What does the sign show?
 + How far the ice has retreated since 1990: its old edge is now grassland.
 ~ That the glacier has shrunk.
-- That the glacier has advanced over the meadow.
+- That the glacier has advanced right over the meadow since the sign was put up.
 x That the sign was put in the wrong place.
 ! The sign marked the edge in 1990 and has not moved; the ice has, by half an hour's walk.

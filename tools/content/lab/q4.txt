@@ -22,7 +22,7 @@ x The speaker.
 + It is new, and it belongs to the speaker's friend.
 ~ It is not the speaker's.
 - It is the speaker's old car.
-x It belongs to the person asking.
+x It is old, and it belongs to the person who is asking.
 ! «Нет» rejects ownership; the next two sentences contrast the old car with this new one.
 
 [num] У Анны два брата и сестра. Братья — студенты, сестра — доктор.

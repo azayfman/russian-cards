@@ -13,13 +13,13 @@
 ? [main] How do the researchers explain the different answers of husbands and wives?
 + Each counts the work they notice, and much of the wives' work is seen only when it is left undone. // «Каждый честно считает своё… часть работы невидима».
 ~ Husbands and wives see the division of work differently. // True, but the study explains why.
-- Husbands lie about how much they do. // The researchers reject this explicitly.
+- Husbands simply lie to the researchers about how much of the housework they really do in an ordinary week. // The researchers reject this explicitly.
 x Wives do all the housework. // Husbands «действительно делают немало».
 ^ Проблема не в лени, а в том, что часть работы невидима
 ? [infer] Why did quarrels fall in the couples that kept records?
 + Writing it down made each partner's work visible to the other. // The quarrels fell although «самих дел… меньше не стало».
 ~ Keeping records changed how they saw things. // True, but the text shows what became visible.
-- The husbands took over half the work. // The amount and division of work are not said to have changed.
+- The husbands in those couples took over exactly half of the work in the home. // The amount and division of work are not said to have changed.
 x They had less housework that month. // The text says the work did not shrink.
 ^ Они попросили пары неделю записывать, кто что делал | часть работы невидима | Самих дел при этом меньше не стало
 ? [detail] Which kind of work do husbands tend to do, according to the records?
@@ -38,5 +38,5 @@ x Seventy percent. // That is roughly the share of wives who did not say so.
 + Fair to both sides: no one is accused, and the cause is sought in how work is seen. // «Каждый честно считает своё».
 ~ Understanding. // True, but the fairness to both sides is the point.
 - Critical of lazy husbands. // «Проблема не в лени».
-x Critical of wives who complain. // No one is blamed.
+x Critical of the wives, who complain too much and notice too little of what is done for them. // No one is blamed.
 ^ Каждый честно считает своё

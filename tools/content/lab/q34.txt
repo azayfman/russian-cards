@@ -3,7 +3,7 @@
 ? Why did the parcel take so long?
 + The house number in the address had its digits the wrong way round.
 ~ There was a mistake in the address.
-- The post office lost it for two weeks.
+- The post office lost it and could not find it again for two whole weeks.
 x It was sent on the wrong day.
 ! The explanation after the colon is exact: 51 in place of 15. The post office is explaining, not confessing.
 
@@ -12,7 +12,7 @@ x It was sent on the wrong day.
 ? What unexpected thing happened?
 + Her posts about the garden made her more popular online than her grandchildren.
 ~ She began to write on the page herself.
-- Her grandchildren stopped posting photographs.
+- Her grandchildren stopped posting photographs as soon as she began to post her own.
 x She closed the page after a month.
 ! She joined to look, not to write, yet «больше подписчиков, чем у них». The reason follows the colon.
 
@@ -40,7 +40,7 @@ x Too many visitors at once.
 + Ironic: the app ate the time it promised to save.
 ~ Dissatisfied with the app.
 - Grateful for the time saved.
-x Neutral: it is a count of notifications.
+x Neutral: it is simply a count of the day's notifications.
 ! «Конечно, сэкономил — на всём остальном» turns the slogan against the app: time was taken from everything else.
 
 [vocab] Пользователь, оставивший отзыв, утверждает, что товар не соответствует описанию.
@@ -49,7 +49,7 @@ x Neutral: it is a count of notifications.
 + What arrived is not what the description promised.
 ~ He is unhappy with the item.
 - The item arrived late.
-x The description was too long.
+x The description of the thing was much too long to read.
 ! «Не соответствует описанию» means it does not correspond to the description. Nothing is said about delivery.
 
 [seq] Сначала нужно создать пароль, потом подтвердить адрес электронной почты. Только после этого можно загружать фотографии.
@@ -66,7 +66,7 @@ x Before confirming the e-mail address.
 ? What is the main point?
 + Faster technology has not made people any quicker to answer.
 ~ Communication has changed.
-- People reply faster than ever before.
+- People now reply to letters faster than they ever did before.
 x Letters are better than messages.
 ! The last sentence states it outright, after the two contrasting pictures. No preference for letters is expressed.
 
@@ -75,7 +75,7 @@ x Letters are better than messages.
 ? What does the small print show?
 + The promise of protection does not stop the company itself from handing the data to advertisers.
 ~ The promise is weaker than it sounds.
-- The data are never shown to anyone.
+- The data are never shown to anyone at all, inside the company or outside it, whatever happens.
 x The company has been hacked.
 ! «Может передавать данные третьим лицам» sits beside «надёжно защищены». Protection from outsiders is one thing; the company's own use is another.
 
@@ -94,7 +94,7 @@ x That the parcel has been sent back.
 + To the sender, whose address was the only one on the envelope.
 ~ To the person who had posted it.
 - To the recipient.
-x To the post office, for good.
+x To the post office, where it has stayed ever since and will stay for good.
 ! «К нему» points to «отправитель»: the post had no other address to use.
 
 [infer] Сын научил отца пользоваться видеосвязью. Теперь отец звонит ему каждый вечер, чтобы показать, что выросло в саду. Сын говорит, что немного жалеет.
@@ -102,6 +102,6 @@ x To the post office, for good.
 ? What is the son "a little sorry" about?
 + Having taught his father, now that the calls come every single evening; he says it as a joke.
 ~ The number of calls he now gets.
-- His father's failure to learn video calling.
+- His father's failure to learn video calling, in spite of all the lessons he was given.
 x Not having a garden of his own.
 ! The regret follows the nightly calls about the garden. «Немного» shows it is affectionate, not a real complaint.

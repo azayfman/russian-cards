@@ -22,7 +22,7 @@ x Fifteen.
 + The doctor gave her hardly any attention.
 ~ Her visit to the doctor.
 - Her heart is troubling her.
-x The doctor prescribed the wrong medicine.
+x The doctor prescribed her the wrong medicine.
 ! «Не на сердце, а на то, что…» moves the complaint from her health to the doctor's manner.
 
 [detail] Больничный лист дали на пять дней. Если температура не упадёт, нужно прийти к врачу ещё раз; если упадёт — можно выходить на работу без визита.
@@ -30,7 +30,7 @@ x The doctor prescribed the wrong medicine.
 ? In which case must the patient see the doctor again?
 + Only if the fever has not gone by the end of the five days.
 ~ If he is still unwell.
-- In any case, before returning to work.
+- In any case, on the day before the patient goes back to work.
 x Only if he wants a longer sick note.
 ! The second visit is tied to «если температура не упадёт»; otherwise he returns to work «без визита».
 
@@ -67,7 +67,7 @@ x His condition got worse.
 + Seeing medicine from the inside has made her unwilling to be a patient.
 ~ She avoids doctors.
 - She is never ill.
-x She thinks all doctors are incompetent.
+x She thinks that all doctors are incompetent and that medicine is of no use.
 ! «Слишком хорошо знаю» is said with irony: her knowledge, not her health, keeps her away. She does not say doctors are bad.
 
 [main] Врачи советуют одно и то же: больше двигаться, меньше есть сладкого, спать восемь часов. Все это знают. Трудность не в том, чтобы узнать, а в том, чтобы делать.
@@ -76,7 +76,7 @@ x She thinks all doctors are incompetent.
 + People already know how to live healthily; the hard part is acting on it.
 ~ A healthy way of life is hard to keep up.
 - Doctors cannot agree about what is healthy.
-x Most people do not know what doctors advise.
+x Most people simply do not know what doctors advise them to do for a healthy life.
 ! «Все это знают» removes ignorance as the problem, and the last sentence names the real one.
 
 [infer] Мать привела к врачу сына с кашлем. Врач осмотрел мальчика и сказал, что он здоров, а кашляет потому, что дома курят. «Лечить нужно не его», — добавил врач.
@@ -93,7 +93,7 @@ x The mother has the same illness as her son.
 ? Someone gives blood on Monday morning. When can he collect the result?
 + On Tuesday, from two in the afternoon.
 ~ On the following day.
-- On Monday after two.
+- On Monday afternoon, at any time after two o'clock.
 x On Tuesday morning.
 ! «На следующий день после 14:00» means the next day and not before two. Monday afternoon and Tuesday morning are both too early.
 
@@ -103,5 +103,5 @@ x On Tuesday morning.
 + There were not enough healthy teachers to run them.
 ~ Because of the flu.
 - Because too many children were ill.
-x Because the flu came late this year.
+x Because the flu came much later than usual this year.
 ! «Не потому, что болело много детей, а потому, что…» rejects the expected reason and gives the real one.

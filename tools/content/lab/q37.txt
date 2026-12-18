@@ -30,7 +30,7 @@ x The whole region.
 ? What made the flood heavier than usual?
 + A great deal of winter snow melting all at once.
 ~ The way spring arrived.
-- Heavy spring rains.
+- Heavy spring rains that went on for more than a week.
 x A broken dam.
 ! Rain is ruled out twice over. «Много снега» and «весна пришла резко» together give the cause.
 
@@ -40,7 +40,7 @@ x A broken dam.
 + The drivers knew of the warning and gambled on getting through before the blizzard.
 ~ The drivers did not act on the warning.
 - Nobody had warned the drivers.
-x The highway had been closed the day before.
+x The highway had been closed to all traffic the day before, and nobody had told the drivers.
 ! «Тем не менее» sets their decision against the warning, and «решили, что успеют проскочить» names the gamble.
 
 [seq] Толчок произошёл в половине третьего ночи. Через двадцать минут спасатели уже были в городе, а к утру поставили палатки для тех, кто остался без крова.
@@ -57,7 +57,7 @@ x In the morning.
 ? What is the writer's tone?
 + Sarcastic: the mayor's "hours" have become days.
 ~ Annoyed.
-- Grateful for the quick clean-up.
+- Grateful to the mayor for the quick clean-up of the town.
 x Worried about the next downpour.
 ! The plain facts, Monday then Thursday and the boots, are laid beside the quotation and left to speak.
 
@@ -75,7 +75,7 @@ x They were left without food.
 ? What is the main point?
 + The lesson is admitted every time and ignored every time.
 ~ People keep building too close to the river.
-- Houses near rivers are now forbidden.
+- Building houses near rivers has now been forbidden by law.
 x Floods no longer do any damage.
 ! «Одно и то же» and «на том же месте» show a cycle: the words repeat, and so does the mistake.
 
@@ -102,6 +102,6 @@ x They open two hours later.
 ? Why did the repair take so long?
 + Fallen trees kept the crews from reaching the line.
 ~ The crews could not get to work at once.
-- The line was too badly damaged to mend in a day.
+- The line was too badly damaged to be mended in a single day.
 x The crews had no equipment.
 ! «Можно было починить и за день, но…» says the repair itself was short; the access was the obstacle.

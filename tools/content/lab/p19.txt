@@ -20,7 +20,7 @@ x There were no flights to Sochi. // They could have flown; it was a question of
 + She counts it as an advantage: it is quiet and the beach is close. // «По-моему, это даже лучше» and the two reasons after the colon.
 ~ She does not mind it. // True, but she goes further: she says it is better.
 - She is annoyed that the centre is hard to reach. // No complaint is made; she praises the place.
-x She would like the hotel to be further from the sea. // The short walk to the beach is one of the things she likes.
+x She would like the hotel to be much further away from the sea and the noise. // The short walk to the beach is one of the things she likes.
 ^ По-моему, это даже лучше
 ? [seq] Which outing is behind them, and which is still to come?
 + The trip on the ship is behind them; the mountains come tomorrow. // «Вчера мы плавали на теплоходе, а завтра поедем в горы.»
@@ -31,7 +31,7 @@ x They have not left the hotel yet. // They swim, lie on the beach and have been
 ? [infer] What makes Lena write «Отдыхать всегда мало!»?
 + The vacation ends in four days, and right after it Oleg leaves on a business trip. // Both facts stand in the sentence just before the exclamation.
 ~ The vacation is nearly over. // True, but it leaves out Oleg's trip, which is half of her complaint.
-- They have had only four days of vacation. // Four days is what is left; they have been there a week and a half.
+- They have had only four days of vacation so far, and it has rained on all of them. // Four days is what is left; they have been there a week and a half.
 x Oleg has to work during the vacation. // His trip begins on Monday, after they go home.
 ^ через четыре дня нам надо ехать домой
 ? [num] About how long will their stay in Sochi be in all?
@@ -61,12 +61,12 @@ x At five in the evening. // Five is when the stay on the island ends.
 + They can still go, but three hours later, and they lose much of the day. // The next ship goes «только через три часа».
 ~ They have to wait for the next ship. // True, but the notice says how long, and that is the warning.
 - They cannot get to the island that day. // There is a later ship.
-x They can take another ship half an hour later. // The wait is three hours.
+x They can simply take another ship from the same pier just half an hour later. // The wait is three hours.
 ^ следующий теплоход пойдёт только через три часа
 ? [detail] What has to be done today?
 + Pay five hundred rubles for lunch at the entrance to the hotel restaurant. // Sum, purpose and place are all in the last paragraph.
 ~ Pay for lunch. // True, but it leaves out how much and where.
-- Buy a ticket for the ship at the pier. // No ticket is mentioned; the money is for lunch.
+- Buy a ticket for the ship at the pier and hand it to the guide before evening. // No ticket is mentioned; the money is for lunch.
 x Have lunch in the hotel restaurant. // The restaurant entrance is where one pays; lunch is on the island.
 ^ платить надо сегодня у входа в ресторан гостиницы
 ? [cause] Why is a warm jacket advised?
@@ -79,7 +79,7 @@ x The trip takes place in winter. // «Даже летом» shows it is summer.
 + A two-kilometre walk through the forest to an old church. // «Сначала пойдём пешком через лес к старой церкви».
 ~ A walk. // True, but the text gives where to, how far and by what way.
 - Free time on the beach. // The beach comes after lunch.
-x A ride around the island by ship. // Nothing of the kind is planned.
+x A ride right around the island by ship, with a stop to swim. // Nothing of the kind is planned.
 ^ Сначала пойдём пешком через лес к старой церкви
 
 @ Три дня в горах | дневник | Three days in the mountains
@@ -93,7 +93,7 @@ x A ride around the island by ship. // Nothing of the kind is planned.
 ? [main] How does Igor's opinion of the trip change?
 + From regretting that they came to wanting to come back. // «Зря мы сюда поехали» on day one; asking about August on day three.
 ~ He comes to like the place. // True, and the diary shows both ends of the change.
-- He goes on complaining to the end. // On day three he has stopped.
+- He goes on complaining to the very end of the third day. // On day three he has stopped.
 x He liked it from the first day. // On day one he thought the trip a mistake.
 ^ Игорь говорит, что зря мы сюда поехали | спрашивает у хозяйки, свободен ли наш номер в августе
 ? [infer] What is the «другая причина» for their silence on the way down?

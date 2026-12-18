@@ -18,7 +18,7 @@ x The waitress forgot the order. // She explains the delay; nothing was forgotte
 + Only the appetizer and the water. // The last paragraph says so in these words.
 ~ Less than they had ordered. // True, but the text names the items.
 - Everything except the dessert. // The fish was taken off the bill as well.
-x Nothing: the whole meal was free. // They did pay for two things.
+x Nothing: the whole meal was on the house. // They did pay for two things.
 ^ Мы заплатили только за закуску и воду
 ? [infer] What does «но не в субботу» tell us?
 + The visit was on a Saturday, and the writer connects the poor service with that day. // The only reason to rule out Saturday is yesterday's experience.
@@ -52,7 +52,7 @@ x As soon as they arrived. // At the start they met the waitress.
 ? [seq] What is mixed first?
 + The eggs, the salt and the sugar. // «Сначала смешайте яйца, соль и сахар.»
 ~ The eggs. // True, but two more things go in with them.
-- The milk and the flour. // Those come afterwards.
+- The milk and the flour, with a spoon. // Those come afterwards.
 x The oil. // The oil goes in last.
 ^ Сначала смешайте яйца, соль и сахар
 ? [detail] How is the flour to be added?
@@ -70,7 +70,7 @@ x The frying pan is small. // The size of the pan is not mentioned.
 ? [detail] What has to happen before the cooking begins?
 + The batter has to stand for half an hour. // «Тесто должно постоять полчаса.»
 ~ The batter has to be finished. // True, but there is one more step after mixing.
-- The batter has to stand overnight. // Half an hour, not a night.
+- The batter has to stand in the cold overnight. // Half an hour, not a night.
 x The frying pan has to cool. // The pan must be hot.
 ^ Тесто должно постоять полчаса
 ? [purpose] What does the last paragraph advise?
@@ -104,7 +104,7 @@ x Nothing in its place. // A substitute is named.
 + Olya's mother brought some from the country the day before. // «Мама вчера привезла из деревни».
 ~ There are already vegetables at home. // True, and the note says where they came from.
 - The guests will bring them. // The guests bring the wine.
-x Nobody in the family eats vegetables. // They have a fresh supply.
+x Nobody in the family eats vegetables, so they are never bought. // They have a fresh supply.
 ^ Овощи не покупай: мама вчера привезла из деревни
 ? [infer] What is the most important item, to judge by the note?
 + The cake: it is mentioned twice, and nothing else is insisted on so firmly. // «И не забудь торт!» and «торт должен быть».

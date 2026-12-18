@@ -20,7 +20,7 @@ x The scheme has been abandoned. // More machines are promised.
 + The machines are far away, so many never claim their deposit back. // «Многие не везут и просто теряют свои пять рублей».
 ~ Returning bottles is harder for them. // True, but the text says what that costs them.
 - Drinks cost more in their shops. // The deposit is the same five roubles everywhere.
-x They are fined for not returning bottles. // They lose the deposit; no fine is mentioned.
+x They are fined by the town every month for not returning their empty bottles. // They lose the deposit; no fine is mentioned.
 ^ Автоматы стоят только в крупных магазинах, и жителям окраин приходится везти бутылки через весь город
 ? [infer] Why do ecologists value the pensioners and schoolchildren?
 + They pick up scattered litter that ordinary collection misses. // «Тот мусор, который труднее всего собрать, — брошенный в парках и на пляжах».
@@ -37,6 +37,6 @@ x Twofold. // Doubling refers to the promised number of machines.
 ? [detail] How does the deposit work?
 + The buyer pays five roubles extra and gets them back on returning the empty bottle. // First paragraph.
 ~ People get money when they return a bottle. // True, but it is their own deposit coming back, which the text spells out.
-- The town pays five roubles for any bottle found. // The money returned is the deposit paid at purchase.
+- The town pays five roubles for any bottle that a person finds and brings to a machine. // The money returned is the deposit paid at purchase.
 x Bottles cost five roubles less if brought back. // The price rises by five roubles at purchase.
 ^ Покупая напиток, человек платит на пять рублей больше; вернув пустую бутылку в автомат, он получает эти деньги обратно

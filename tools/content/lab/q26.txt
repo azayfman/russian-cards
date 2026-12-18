@@ -12,7 +12,7 @@ x He takes his children fishing every weekend.
 ? How many stamps did Marina get by her own efforts?
 + One thousand five hundred.
 ~ More than a thousand.
-- Three thousand.
+- Three thousand, all of them.
 x Twenty.
 ! Half of three thousand came from Grandfather, so the other half, 1,500, is hers. Three thousand is the whole collection; twenty is the number of years.
 
@@ -22,7 +22,7 @@ x Twenty.
 + He was bored with a computer for an opponent.
 ~ He wanted a different kind of game.
 - He kept losing.
-x He gave up chess altogether.
+x He gave up chess altogether and took up another game.
 ! «Не потому, что проигрывал, а потому, что…» rejects losing as the reason. He still plays, now at a club.
 
 [tone] — Ты опять весь вечер в телефоне! — Это не телефон, это книга. — Да? И как называется книга, в которой каждые две минуты приходят сообщения?
@@ -49,7 +49,7 @@ x Dance shoes for everyone who comes.
 + Today's children are kept amused by others and never learn to occupy themselves.
 ~ Childhood today is not what it was.
 - Today's children have too few toys.
-x Today's children have too much free time.
+x Today's children have far too much free time and far too few lessons to fill it with.
 ! The contrast is «сами придумывали» against «вас… кто-то развлекает». Fewer toys and more free time describe his own childhood.
 
 [ref] Аня увлекается фотографией, а её сестра Вика — музыкой. На день рождения родители подарили Ане то, о чём она давно мечтала, и она сразу поехала снимать закат.
@@ -57,7 +57,7 @@ x Today's children have too much free time.
 ? What was the present, most probably?
 + Something for taking photographs, such as a camera or a lens.
 ~ Something connected with her hobby.
-- A musical instrument.
+- A musical instrument, such as a guitar, with a book of songs to go with it.
 x A trip to the sea.
 ! The present went to Anya, the photographer, and she at once «поехала снимать». Music is Vika's interest.
 
@@ -76,7 +76,7 @@ x They saw a film after all.
 + To tell them that their registration remains valid.
 ~ To keep them informed about the change.
 - To ask them to register a second time.
-x To tell them the tournament is cancelled.
+x To tell them that the tournament has been cancelled.
 ! «Записываться снова не должны» removes a worry the new date might cause. The tournament is moved, not cancelled.
 
 [vocab] Я купил гитару, заплатил за десять уроков и через месяц понял, что у меня нет слуха. Деньги потрачены зря, зато теперь я знаю, что музыка — это не моё.
@@ -94,7 +94,7 @@ x Wisely.
 + Most young people would like to be online less but see nothing to replace it.
 ~ Young people are not content with the time they spend online.
 - Young people spend five hours a day online.
-x Young people want to spend more time online.
+x Most young people would like to spend even more time online than they do at present.
 ! «Интересно, однако, другое» pushes the five hours into the background and points to what follows. The second half, «не знают, чем его занять», is part of the finding.
 
 [infer] Мама разрешила Пете завести собаку при одном условии: гулять с ней он будет сам, в любую погоду. Сегодня утром шёл сильный дождь. Гуляла с собакой мама.

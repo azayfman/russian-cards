@@ -12,7 +12,7 @@ x Thirty percent.
 ? Why does the island matter?
 + Owning it brings rights to the gas under the surrounding sea.
 ~ It has value beyond its size.
-- Its birds are rare and valuable.
+- Its birds are rare and valuable, and scientists from both countries study them.
 x It has a large population.
 ! «Но» turns from the worthless island to what comes with it: the sea, and the gas beneath it.
 
@@ -21,7 +21,7 @@ x It has a large population.
 ? Why does the port stay free of ice?
 + A warm current from the Atlantic reaches it.
 ~ The sea there is warmer than expected.
-- It lies south of the Arctic Circle.
+- It lies a long way south of the Arctic Circle.
 x Icebreakers keep it open.
 ! «Причина — тёплое течение». It is beyond the Arctic Circle, so its position cannot be the explanation.
 
@@ -49,7 +49,7 @@ x Neutral: a fact about maps.
 + The river runs through the city and separates its two halves.
 ~ The city lies on both banks.
 - The river flows around the city.
-x The city shares the river with a neighbouring city.
+x The city shares the river fairly with a neighbouring city downstream.
 ! «Делит… на две части» is to divide in two; the colon then names the halves.
 
 [main] Принято думать, что страна, богатая недрами, обязательно богата. История показывает другое: там, где экономика живёт одной добычей сырья, остальные отрасли развиваются медленнее. Нефть можно продать один раз, а знания — много раз.
@@ -57,7 +57,7 @@ x The city shares the river with a neighbouring city.
 ? What is the main point?
 + Natural resources do not guarantee prosperity and can hold back the rest of the economy.
 ~ Resource wealth is not everything.
-- A country with rich resources is always rich.
+- A country with rich natural resources is always rich, whatever its government does with them.
 x Countries should stop extracting oil.
 ! «Принято думать… История показывает другое» overturns the common view. No call to stop extraction is made.
 

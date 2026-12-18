@@ -20,7 +20,7 @@ x Farmers are richer than ever. // Many say they cannot remember so hard a year.
 + The public elevators are full and they have no storage of their own. // «Рассчитаны на средний урожай и уже заполнены».
 ~ They have nowhere to keep the grain. // True, but the text explains why.
 - Grain spoils within a month. // Spoilage is not mentioned.
-x The government forbids them to wait. // No ban is mentioned.
+x The government forbids them to keep grain and wait for a better price. // No ban is mentioned.
 ^ областные элеваторы рассчитаны на средний урожай и уже заполнены
 ? [infer] Who gains from the situation, and why?
 + Large farms, which can store their grain and afford to wait for a better price. // They have «и склады, и деньги, чтобы ждать».
@@ -32,11 +32,11 @@ x Nobody. // «В выигрыше оказались крупные хозяй�
 + Dryly critical: it is the right measure at the wrong time. // «Была бы полезнее в прошлом году».
 ~ Sceptical. // True, but they do not question the measure, only its timing.
 - Grateful. // Their remark is a criticism.
-x Opposed to building storage at all. // They imply it should have been built earlier.
+x Opposed to building any storage at all, now or in the future. // They imply it should have been built earlier.
 ^ эта помощь была бы полезнее в прошлом году
 ? [infer] What do small farmers mean when they fear selling «уже не зерно, а землю»?
 + That a few more such years will ruin them and force them out of farming. // Selling land is the end of a farm.
 ~ That they may lose their farms. // True, and the phrase shows how they imagine it.
-- That land prices are rising and they hope to profit. // «Опасаются» is fear, not hope.
+- That land prices are rising and they hope to profit by selling their fields. // «Опасаются» is fear, not hope.
 x That they plan to grow something other than grain. // Selling the land is not a change of crop.
 ^ Мелкие фермеры опасаются, что через год-два им придётся продавать уже не зерно, а землю

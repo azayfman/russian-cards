@@ -11,14 +11,14 @@
 ? [cause] Why was the wedding held at the grandmother's?
 + She has the biggest house and the biggest garden. // The reason follows the colon in the second paragraph.
 ~ There was enough room there for everyone. // True, but the text says why there was room.
-- As the oldest in the family, she insisted on it. // Her wishes are not mentioned.
+- As the oldest in the family, she had insisted on it. // Her wishes are not mentioned.
 x The young couple live in her house. // Nothing says where they live.
 ^ у неё самый большой дом и самый большой сад
 ? [seq] What went wrong first?
 + The groom had left the rings at home. // «Сначала… Жених забыл кольца… Потом начался дождь.»
 ~ Something happened before the rain. // True, but the text says what.
 - It began to rain. // The rain came second: «потом».
-x The guests arrived late. // No one is said to be late.
+x The guests arrived more than an hour late. // No one is said to be late.
 ^ Жених забыл кольца дома
 ? [tone] How did the guests take the rain?
 + With good humour, once Uncle Misha called it a lucky sign. // They carried the tables in and laughed at his words.
@@ -35,7 +35,7 @@ x She doubts that the marriage will last. // «Желаю и вам стольк
 ? [infer] How long have Kostya and Vera known each other?
 + All their lives, though they decided to marry only after his army service. // «С детства» and «только в прошлом году» are two different facts.
 ~ For a long time. // True, but the text is more exact.
-- Since last year, when Kostya came back from the army. // Last year is when they decided to marry.
+- Only since last year, when Kostya came back from the army and they first met. // Last year is when they decided to marry.
 x Since the wedding day. // They grew up in the same village.
 ^ Они знают друг друга с детства
 
@@ -58,7 +58,7 @@ x Her cousin. // The cousins are Petya and Masha, Ira's children.
 ? [num] How many grandchildren come to the village each summer?
 + Three: Tanya, Petya and Masha. // «Все внуки»: the daughter's child and the son's two; Olya has none yet.
 ~ All of them. // True, but you can count them.
-- Two: Petya and Masha. // Tanya is a grandchild too.
+- Two: Petya and Masha, as every year. // Tanya is a grandchild too.
 x Four. // Only three grandchildren are named.
 ^ Каждое лето все внуки приезжают к ним
 ? [cause] Why does Tanya say «ты» to Aunt Olya?
@@ -77,5 +77,5 @@ x He comes from a large family himself. // The opposite.
 + In his height, and in his temper when he is hungry. // «Такой же высокий и такой же сердитый, когда голодный».
 ~ In looks and in character. // True, but the grandmother names two exact things.
 - In his love of village life. // That is not mentioned.
-x In nothing: they are quite different. // The grandmother says he is very like him.
+x In nothing: the two of them are quite different people. // The grandmother says he is very like him.
 ^ такой же высокий и такой же сердитый, когда голодный

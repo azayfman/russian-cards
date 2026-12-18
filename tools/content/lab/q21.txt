@@ -4,7 +4,7 @@
 + The scar on his left cheek.
 ~ His short dark hair.
 - His moustache.
-x His great height.
+x His great height and broad shoulders.
 ! Medium height and short dark hair fit thousands of men; a scar on one cheek does not. He has no moustache, and he is not tall.
 
 [num] Олегу двадцать четыре года. Его сестра Вера на три года старше, а брат Миша на пять лет младше Веры.
@@ -22,7 +22,7 @@ x Twenty-nine.
 + Igor's brother, the one not seen for ten years.
 ~ One of the two men he met.
 - Igor.
-x The speaker himself.
+x The speaker himself, as everyone keeps telling him.
 ! «Которого» is tied to «брата», and «не изменился» is something you say of a person after a long gap. Both point to the brother.
 
 [cause] Бабушка плохо помнит, что было вчера, но прекрасно помнит войну. Врач говорит, что в её возрасте это нормально.
@@ -40,7 +40,7 @@ x She has forgotten the war.
 + With gentle irony: she thanks him and shows it is not quite true.
 ~ She does not fully agree with him.
 - She is offended by what he said.
-x She agrees that she looks just the same.
+x She agrees gladly that she looks just the same as she did ten years ago.
 ! «Спасибо, но…» accepts the kindness and corrects the fact in one breath. Nothing suggests offence.
 
 [seq] Когда Нина закончила школу, ей было семнадцать. Через год она встретила Андрея, а ещё через два года у них родился сын.
@@ -58,7 +58,7 @@ x Seventeen.
 + They look the same but differ sharply in memory.
 ~ They are very much alike in looks.
 - They are alike in everything.
-x They do not look like each other at all.
+x They do not look like each other at all, and nobody mixes them up.
 ! The «но» in the middle turns the text: likeness first, then the one big difference. Stopping at the likeness gives half of it.
 
 [vocab] На фотографии дедушка выглядит очень молодо: ему там только двадцать лет.
@@ -84,7 +84,7 @@ x His wife's vacation begins first.
 ? What is this text for?
 + To get the public's help in finding a man, by giving his description.
 ~ To describe a man the police are looking for.
-- To warn people that the man is dangerous.
+- To warn people that the man is dangerous and should not be approached.
 x To report that the man has been caught.
 ! The description serves the request in the last sentence: «позвоните». Danger is not mentioned, and «ищет» means he has not been found.
 
@@ -93,7 +93,7 @@ x To report that the man has been caught.
 ? What happened after the war?
 + The city was rebuilt over twenty years.
 ~ Building went on in the city.
-- The city was built for the first time.
+- The city was built there for the very first time.
 x The city was left in ruins.
 ! «Строили снова» means building again, and «двадцать лет» gives how long it took. The first building was in 1703.
 
@@ -120,7 +120,7 @@ x Nothing: she takes after her mother in everything.
 ? What does the last speaker conclude?
 + The witness's description contains nothing that could identify anyone.
 ~ The description is of little use.
-- The man was of average height and build, which is helpful.
+- The man was of average height and build, which is a helpful description.
 x The witness is lying.
 ! Every part of the description is a negation. «То есть» draws the conclusion: nothing was actually remembered.
 
@@ -147,7 +147,7 @@ x He does not need glasses at all.
 ? What is the tone of the exchange?
 + Dry humour: an unflattering answer is met with a joke.
 ~ Light-hearted.
-- Offended and angry.
+- Offended and angry: neither of the two is joking at all.
 x Complimentary.
 ! «Спасибо» thanks him for nothing, and the correction, two nights and not three, accepts the insult with a smile.
 
@@ -175,5 +175,5 @@ x Everyone.
 + First impressions form in moments and are often mistaken.
 ~ We judge people quickly by their appearance.
 - A first impression is always right.
-x It takes years to form an impression of someone.
+x It takes many years to form a true impression of another person.
 ! The quotation marks round «знаем» already cast doubt, and the last sentence says so outright.

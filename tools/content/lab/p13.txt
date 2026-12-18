@@ -11,14 +11,14 @@
 ? [tone] What is the tone of the last sentence?
 + Humorous: his "day off" is so busy that work looks like a rest. // «В понедельник на работе я наконец отдохну».
 ~ Tired. // True, but he says it as a joke.
-- Serious: he prefers work to his family. // The whole account is affectionate.
+- Serious: he prefers his work to the time he spends with the family. // The whole account is affectionate.
 x Angry at having to work on Monday. // He looks forward to Monday, jokingly.
 ^ в понедельник на работе я наконец отдохну
 ? [cause] Why does he go to the pool at eight?
 + It has just opened and is empty. // «В это время там никого нет».
 ~ He likes swimming early. // True, but the text says what is good about that hour.
 - He has to be at work by ten. // He does not work on Sunday.
-x His children swim at that time. // They are still asleep at ten.
+x His children swim there at that time. // They are still asleep at ten.
 ^ он открывается в восемь, и в это время там никого нет
 ? [infer] How does the family settle three different wishes in the park?
 + Everyone gets a turn: football, then the cinema, while the wife rests in a café. // The sentence beginning «Поэтому».
@@ -30,5 +30,5 @@ x They go home. // They do all three things.
 + The quiet hour at home with coffee and a book while the others sleep. // «Это мой самый любимый час».
 ~ The morning. // True, but he singles out one hour of it.
 - The swim. // He enjoys it, but calls another hour his favourite.
-x The cinema. // The cinema is his daughter's wish.
+x The trip to the cinema in the evening, which his daughter has asked for all week. // The cinema is his daughter's wish.
 ^ Я пью кофе и читаю, и это мой самый любимый час

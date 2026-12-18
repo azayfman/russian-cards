@@ -3,7 +3,7 @@
 ? What is the authorities' position?
 + They are setting the demands aside and trying first to get some hostages out.
 ~ They are willing to negotiate.
-- They have agreed to provide the plane.
+- They have agreed to provide the plane and are already getting it ready for take-off.
 x They have refused all contact.
 ! «Только освобождение женщин и детей» narrows the talks to one subject and passes over the plane and the money in silence.
 
@@ -12,7 +12,7 @@ x They have refused all contact.
 ? What is known about who was behind the explosion?
 + Nothing yet: nobody has claimed it.
 ~ It is still unclear.
-- A group has claimed responsibility.
+- A group has already claimed responsibility.
 x Seven people have been arrested.
 ! «Пока никто на себя не взял» says no claim has been made so far. Seven is the number of injured.
 
@@ -39,7 +39,7 @@ x Fifteen.
 ? What does «тревога оказалась ложной» tell us?
 + No bomb was found: the warning was untrue.
 ~ The children were in no danger after all.
-- The bomb was found and made safe.
+- The bomb was found in time and made safe by specialists.
 x The alarm system was broken.
 ! «Ложный» is false. The building was checked, and the warning turned out to have nothing behind it.
 
@@ -58,7 +58,7 @@ x The arrival of the police.
 + Resolute: the fear is admitted and deliberately overruled.
 ~ Brave.
 - Carefree: the speaker feels no fear.
-x Resigned: the speaker has given up flying.
+x Resigned: the speaker has given up flying altogether out of fear.
 ! «Боюсь» is said plainly, and «поэтому завтра лечу» is the decision taken in spite of it.
 
 [infer] Представитель полиции сказал, что «ситуация под контролем». Однако жителей соседних домов попросили не подходить к окнам.
@@ -75,7 +75,7 @@ x The residents have been evacuated.
 ? What is the main point?
 + Most attacks are stopped quietly beforehand by ordinary watchfulness, and so go unreported.
 ~ Fighting terrorism involves more than special operations.
-- Special operations are the main way of fighting terrorism.
+- Special operations with weapons and helicopters are the main way of fighting terrorism.
 x Newspapers exaggerate the terrorist threat.
 ! «Не только… Гораздо чаще…» shifts the weight to prevention, and the last sentence explains why we hear little of it.
 
@@ -94,7 +94,7 @@ x Leave the train at once.
 + The journalist, the only one of the two who was free.
 ~ One of the two men who had been held.
 - The cameraman.
-x A spokesman for the militants.
+x A spokesman for the militants, who read out their demands.
 ! Only the released man could appear on television that evening; the cameraman was still being held.
 
 [cause] Рейс задержали на три часа. Позже выяснилось, что один из пассажиров пошутил о бомбе в своём чемодане. Шутка стоила ему штрафа, а остальным — пересадки.

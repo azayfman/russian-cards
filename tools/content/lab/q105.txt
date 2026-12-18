@@ -13,7 +13,7 @@ x The minister kept his post.
 + No: a hundred and fifty is exactly half, and more than half is required.
 ~ No: there were not enough votes.
 - Yes: half of the deputies supported it.
-x Yes: a hundred and fifty is a majority of those present.
+x Yes: a hundred and fifty votes is a clear majority of those who were present.
 ! «Больше половины всех голосов» of three hundred means at least 151. The rule counts all deputies, not those present.
 
 [cause] Посла отозвали не из-за самого инцидента, а из-за того, что соседняя страна отказалась принести извинения.
@@ -22,7 +22,7 @@ x Yes: a hundred and fifty is a majority of those present.
 + The other country's refusal to apologise for the incident.
 ~ The other country's reaction.
 - The incident itself.
-x A request by the ambassador.
+x A request by the ambassador himself to be allowed to go home.
 ! «Не из-за самого инцидента, а из-за того, что…» separates the event from the response to it.
 
 [tone] Обе стороны назвали переговоры «конструктивными». На дипломатическом языке это обычно значит, что договориться не удалось, но дверью никто не хлопнул.
@@ -39,7 +39,7 @@ x Angry at the diplomats.
 ? What does «взаимном» add?
 + Both countries will reduce their armaments, each in step with the other.
 ~ The reduction concerns more than one country.
-- Only one country will reduce its armaments.
+- Only one of the two countries will reduce its armaments, and the other will watch.
 x The reduction is temporary.
 ! «Взаимный» is mutual: the obligation falls on both sides.
 
@@ -48,7 +48,7 @@ x The reduction is temporary.
 ? How did the strike end?
 + With a rise between the two positions, which each side presented as its own victory.
 ~ With a compromise on pay.
-- With the union getting everything it demanded.
+- With the union getting everything it had demanded, and the management nothing at all.
 x With no rise at all.
 ! Twelve lies between five and twenty, and the last sentence adds how both sides described the result.
 
@@ -67,5 +67,5 @@ x Rejected by the second parliament.
 + Poorly: sixty percent of thirty is less than a fifth of all voters.
 ~ It is an exaggeration.
 - Well: he received sixty percent.
-x It cannot be judged from the figures.
+x It cannot be judged from the figures given, since they say nothing about turnout.
 ! Sixty percent of a thirty-percent turnout is eighteen percent of the electorate. He won the vote, not the majority of the people.

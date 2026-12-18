@@ -9,14 +9,14 @@
 ? [infer] Which review tells a buyer most about the kettle, and why?
 + The third: it covers half a year of use, with strengths, faults and how the shop behaved. // «Пользуюсь полгода», and both sides are weighed.
 ~ The third, because it is the most detailed. // True, but its value lies in the length of use and its balance.
-- The first, because it gives the highest mark. // It was written on the day the kettle arrived.
+- The first, because it gives the kettle the highest mark and praises everything about it warmly. // It was written on the day the kettle arrived.
 x The second, because it is the angriest. // Anger is not information, though its facts matter.
 ^ Пользуюсь полгода
 ? [infer] What weakness do two of the reviews agree on?
 + The switch fails after some weeks or months of use. // Irina's stopped switching off; Sergei's button broke «тоже».
 ~ The kettle is not reliable. // True, but both name the same part.
 - Delivery is slow. // Two reviewers say it came quickly.
-x The kettle looks ugly. // Two reviewers praise its looks.
+x The kettle looks ugly and cheap on the kitchen table. // Two reviewers praise its looks.
 ^ через три недели он перестал выключаться сам | кнопка у меня тоже сломалась
 ? [infer] Why should Maksim's five stars be treated with caution?
 + He had owned the kettle for less than a day when he wrote. // «Заказал вчера, получил сегодня».
@@ -27,7 +27,7 @@ x He says the kettle broke. // He reports no fault.
 ? [infer] What do the reviews together suggest about the shop's service?
 + It does replace faulty goods, but slowly, so Irina may yet get an answer. // Sergei waited a month for a replacement; Irina has waited ten days for a reply.
 ~ It is slow. // True, but Sergei's case shows that it does act in the end.
-- It never answers customers. // Sergei's kettle was replaced «без вопросов».
+- It never answers its customers' letters and refuses to replace anything at all. // Sergei's kettle was replaced «без вопросов».
 x It is fast and helpful. // A month's wait and ten days of silence say otherwise.
 ^ Магазин заменил чайник без вопросов, правда, ждать пришлось месяц
 ? [tone] How would you sum up Sergei's verdict?

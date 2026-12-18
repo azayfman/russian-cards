@@ -3,7 +3,7 @@
 ? What do we learn about the book?
 + He spent the evening on it and still has not finished it.
 ~ He is in the middle of it.
-- He finished it yesterday.
+- He finished it yesterday evening and has started another one.
 x He has not opened it yet.
 ! «Читал» is the process, «не прочитал» the missing result; «завтра буду читать снова» confirms there is more to read.
 
@@ -31,7 +31,7 @@ x In Kyiv.
 + It is Sunday, so there is no need to get up early.
 ~ Today is not an ordinary day.
 - He was ill.
-x He always gets up at nine.
+x He always gets up at nine, on weekdays and at weekends.
 ! The colon gives the reason. «Обычно… в семь» shows nine is the exception.
 
 [infer] — Ты сделал уроки? — Я делал их два часа. — Это не ответ.
@@ -40,7 +40,7 @@ x He always gets up at nine.
 + It says how long he worked, not whether the work is finished.
 ~ It avoids the question.
 - It is a lie.
-x It is too long.
+x It is far too long, and the question needed only one word in reply.
 ! The question uses «сделал», a result; the reply uses «делал», a process. Two hours of doing is not the same as done.
 
 [infer] Анна переводит письмо уже час. Если она переведёт его до обеда, мы пошлём его сегодня.

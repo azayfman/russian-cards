@@ -31,7 +31,7 @@ x She is not at the institute.
 + The teacher speaks too fast for them.
 ~ The lesson is difficult for them.
 - They are not listening.
-x The teacher speaks too quietly.
+x The teacher speaks far too quietly for them.
 ! They listen «внимательно», so attention is not the problem; the first sentence gives the cause.
 
 [infer] Я знаю, что он изучает иностранный язык. Но я не знаю, какой.

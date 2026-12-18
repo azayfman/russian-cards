@@ -30,7 +30,7 @@ x There were no wounded to collect.
 ? What does Grandfather's answer imply?
 + Those who really saw war do not talk about it, and his own silence follows from what he saw.
 ~ He does not like talking about the war.
-- He saw very little of the war.
+- He saw very little of the war himself, which is why he has so few stories to tell about it.
 x He has forgotten the war.
 ! The saying sets talkers against witnesses. Since he is silent, he places himself among those who saw much.
 
@@ -40,7 +40,7 @@ x He has forgotten the war.
 + After three days of observation had shown when the convoys passed.
 ~ After the scouts had finished their work.
 - Before the scouts were sent out.
-x As soon as the first convoy appeared.
+x At once, as soon as the very first convoy appeared on the road below.
 ! «Сначала… Только потом, когда стало ясно…» makes the order depend on what the watching revealed.
 
 [tone] Сержант посмотрел на мою кровать и сказал: «Отлично. Если бы я хотел, чтобы кровать выглядела как после боя, я бы попросил именно вас».
@@ -57,7 +57,7 @@ x He wants all beds to look like this one.
 ? What does «отвели в тыл» mean?
 + Moved back behind the lines, away from the fighting.
 ~ Sent somewhere to rest.
-- Sent forward to the front line.
+- Sent forward to the front line to join in the fighting.
 x Sent home for good.
 ! «Тыл» is the rear. The rest is the purpose of the move; two days show it was temporary.
 
@@ -66,7 +66,7 @@ x Sent home for good.
 ? What is the main point?
 + An army's ability to fight depends on the supply effort behind each soldier.
 ~ An army needs more than weapons.
-- An army needs more fighting soldiers.
+- An army needs more fighting soldiers and fewer drivers, cooks and mechanics.
 x Weapons do not matter in modern war.
 ! The second sentence explains the first, and the last one gives the proof: three days without supply.
 
@@ -84,7 +84,7 @@ x The real enemy captured the headquarters.
 ? What is the purpose of the order?
 + To keep the units from being drawn into a fight while they go on watching the enemy.
 ~ To hold the present positions.
-- To prepare an attack for six o'clock.
+- To prepare all the units for an attack that is to begin at six o'clock in the morning.
 x To begin a withdrawal.
 ! «Огонь не открывать, даже если…» forbids even a reply to fire, and «докладывать» keeps the watch going. Nothing speaks of attack or withdrawal.
 
@@ -93,7 +93,7 @@ x To begin a withdrawal.
 ? What did the pilot do after landing?
 + Walked east for two days until he reached his own troops.
 ~ Made his way back on foot.
-- Waited in the forest for a helicopter.
+- Waited in the forest for two days until a helicopter finally came.
 x Surrendered to the enemy.
 ! «Шёл на восток, пока не встретил своих»: direction, time and result are all given.
 

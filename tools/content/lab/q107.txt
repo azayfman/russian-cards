@@ -12,7 +12,7 @@ x The hackers failed to get in.
 ? Why is the son not serving?
 + He has a deferment because he is a student.
 ~ He has a lawful reason.
-- The doctors found him unfit.
+- The doctors examined him and found him unfit.
 x He is evading service.
 ! «Не из-за здоровья: врачи признали его годным» removes the medical reason; the deferment is lawful.
 
@@ -30,7 +30,7 @@ x Twelve months.
 ? What is the point of the last sentence?
 + Rules too strict to follow end by defeating their own purpose.
 ~ The staff do not follow the instructions.
-- The staff are well trained in security.
+- The staff are well trained in security and follow every single rule.
 x The instructions do not go far enough.
 ! The slip of paper under the keyboard is the direct result of «не записывать»: the stricter the rule, the worse the practice.
 
@@ -49,7 +49,7 @@ x Refusing to carry out an order.
 + Technical protection fails when a single person is tricked.
 ~ People are the weak point of security.
 - Ciphers can never be made reliable.
-x Employees should not read their mail.
+x Employees should not read their mail at work at all, for safety's sake.
 ! The first sentence states the thesis; the second concedes that ciphers can be strong and shows how one click undoes them.
 
 [detail] Призывники проходят медицинскую комиссию в военкомате. Тех, кто признан годным, отправляют в части; остальные получают отсрочку или освобождение.
@@ -57,7 +57,7 @@ x Employees should not read their mail.
 ? What happens to draftees who are not found fit?
 + They are deferred or exempted from service.
 ~ They are not sent to units.
-- They are sent to units for lighter duties.
+- They are sent to other units for lighter duties.
 x They are fined.
 ! «Остальные получают отсрочку или освобождение»: two possible outcomes, neither of which is service.
 

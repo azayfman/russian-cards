@@ -4,7 +4,7 @@
 + One driver, busy with his phone, went through a red light.
 ~ One of the drivers was not paying attention.
 - Both drivers were going too fast.
-x The traffic light was out of order.
+x The traffic light at the crossroads was out of order that morning.
 ! «Не из-за скорости» removes speed, and the next sentence gives the real cause. The light worked: it was red and he missed it.
 
 [num] До дачи сто восемьдесят километров. Обычно мы едем два часа, но в пятницу вечером из-за пробок дорога занимает в два раза больше.
@@ -21,7 +21,7 @@ x One hour.
 ? What follows from the inspector's answer?
 + The driver may not drive on; the car stays where it is until the licence is produced.
 ~ The driver is in trouble for having no licence with him.
-- The inspector lets him drive home to fetch the licence.
+- The inspector lets him drive home to fetch the licence, as long as he comes straight back.
 x The driver found the licence in the end.
 ! «Машина пока останется здесь» forbids driving on. «Пока» makes it temporary, not a confiscation.
 
@@ -48,7 +48,7 @@ x The arrival of the tow truck.
 ? What does the last remark express?
 + Ironic disbelief: the same excuse has been used before.
 ~ Doubt.
-- Surprise at an unlucky coincidence.
+- Surprise at an unlucky coincidence that could happen to anyone.
 x Sympathy for the driver.
 ! «Странно» is said with a straight face, but repeating «тоже… и тоже» shows that the speaker takes the excuse for an invention.
 
@@ -66,7 +66,7 @@ x It has been sold.
 ? What is the mother's point?
 + His anxiety, taken seriously, would be a doubt about his own teaching.
 ~ He worries more than he needs to.
-- She herself does not trust their daughter's driving.
+- She herself does not trust their daughter's driving and shares his worry.
 x The father should stop lending the car.
 ! The question «ей или себе?» turns his worry back on him: he was the teacher. She is teasing, not sharing the fear.
 
@@ -93,7 +93,7 @@ x Nobody.
 ? What is the notice for?
 + To tell drivers and bus passengers how to get round a ten-day closure.
 ~ To announce road repairs.
-- To announce that Lesnaya Street is closed for good.
+- To announce that Lesnaya Street is being closed to all traffic for good.
 x To introduce two new permanent bus routes.
 ! Dates, a diversion and «временно» all mark the change as short-lived, and both drivers and bus users are told what to do.
 
@@ -102,6 +102,6 @@ x To introduce two new permanent bus routes.
 ? What does the wife expect?
 + That his zeal will pass and the new car will be neglected like the last.
 ~ That he will not keep washing it for long.
-- That the car will soon break down.
+- That the new car will soon break down, like the old one, and need repairing.
 x That he will sell the new car.
 ! «Старой» in quotation marks means «treated as the old one was»: unwashed. She is speaking of his habits, not of the car's condition.

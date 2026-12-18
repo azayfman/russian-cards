@@ -4,7 +4,7 @@
 + In his view the fish is not good today and the meat is the safer choice.
 ~ He recommends the meat.
 - The restaurant has run out of fish.
-x The meat is not worth ordering today.
+x The meat is not worth ordering today, and the fish is the only dish to have.
 ! He tells them not to order the fish, so it is on the menu; he simply warns against it. «Лучше» sets the meat above it. "He recommends the meat" is true but misses the warning.
 
 [cause] Марина начала готовить ужин в пять часов, но приготовила его только в восемь: в шесть позвонила подруга, и они говорили полтора часа.
@@ -30,7 +30,7 @@ x 1,100 rubles.
 ? When does the soup come?
 + After the appetizer and before the fish or meat.
 ~ Before dessert.
-- At the very beginning of the meal.
+- At the very beginning of the meal, before anything else.
 x Together with the tea.
 ! The order is закуска, первое (суп), второе, десерт. The soup is called «первое» but the appetizer comes ahead of it.
 
@@ -39,7 +39,7 @@ x Together with the tea.
 ? Why does the speaker have no cheese?
 + The store's price was too high and he had no time to go to the market.
 ~ He did not want to pay what the store was asking.
-- The market had already sold out of cheese.
+- The market had already sold out of cheese by the time he finally got there.
 x He left the cheese behind in the store.
 ! Two reasons follow the colon, one for each place. The second choice gives only the first of them.
 
@@ -66,7 +66,7 @@ x The soup needed more salt.
 ? What is Lena to get at the market?
 + The butter, if the store has none.
 ~ Something from the shopping list.
-- Everything on the list.
+- Everything on the list, from the top.
 x The money.
 ! «Его» points back to «масла» in the same sentence. The market is only the fallback for that one item; everything else comes from the store.
 
@@ -75,7 +75,7 @@ x The money.
 ? What is this text about?
 + When and how Russians usually have their main meals.
 ~ What a Russian dinner consists of.
-- Why Russians eat more at midday than in the evening.
+- Why Russians eat more at midday than they do in the evening.
 x How to cook a Russian dinner.
 ! It gives times and habits for both dinner and supper. The make-up of dinner is one sentence of three. No reasons are given, so "why" goes beyond the text.
 
@@ -94,7 +94,7 @@ x Because the price has gone up by twenty rubles.
 + The article is done; the story is still in progress.
 ~ She has finished one of the two.
 - Both were finished by Friday.
-x She has not begun the story yet.
+x She has not begun the story yet, and the article is half done.
 ! «Закончила» goes with the article. For the story: «начала» and «ещё не закончила».
 
 [purpose] Мама пишет: «Саша, я буду поздно. Суп на плите, только разогрей. Хлеба нет — купи, деньги на столе. И не ешь мороженое до ужина!»
@@ -103,7 +103,7 @@ x She has not begun the story yet.
 + To tell Sasha how to manage supper alone: heat the soup and buy bread.
 ~ To tell Sasha that his mother will be late.
 - To ask Sasha to cook soup for supper.
-x To let Sasha have ice cream instead of supper.
+x To let Sasha have ice cream instead of supper while his parents are out.
 ! Her being late is the reason for the note; the instructions are its purpose. The soup is already made: «только разогрей».
 
 [num] Килограмм яблок стоит сто рублей. Анна купила полтора килограмма и дала продавцу двести рублей.
@@ -129,7 +129,7 @@ x There is neither tea nor coffee.
 ? Why does Grandmother avoid restaurants?
 + She thinks home cooking tastes better.
 ~ She prefers eating at home.
-- Restaurants cost too much.
+- Restaurants cost too much for a pensioner.
 x She cannot walk far.
 ! «Не потому, что там дорого» removes the money reason; her own reason follows.
 
@@ -139,7 +139,7 @@ x She cannot walk far.
 + Soon after four, when the second delivery arrives.
 ~ In the afternoon, not in the evening.
 - At seven in the evening.
-x At any time: there is always bread.
+x At any time he likes: there is always fresh bread there.
 ! The afternoon delivery is at four, and «к вечеру его уже нет».
 
 [seq] Сначала нужно помыть овощи, потом порезать их и только после этого добавить соль и масло.
@@ -174,7 +174,7 @@ x Nothing: everything went into the refrigerator.
 ? What should be bought?
 + Some cheese and bread, but no milk.
 ~ A couple of things for the house.
-- Milk and cheese.
+- Milk and cheese, but no bread this time.
 x Only milk.
 ! «Не покупай молоко» forbids the milk; «купи лучше» names what is wanted instead.
 
@@ -183,7 +183,7 @@ x Only milk.
 ? What is the point of the comparison?
 + Weekly shopping saves time but costs more than daily shopping did.
 ~ People shop differently now.
-- Weekly shopping saves both time and money.
+- Shopping once a week saves both time and money compared with shopping daily.
 x People have stopped buying bread and milk.
 ! The last sentence weighs the two: «времени… меньше, а денег — больше».
 

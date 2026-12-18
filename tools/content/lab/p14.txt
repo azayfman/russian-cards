@@ -17,7 +17,7 @@ x His family got up at six too. // They get up at eight.
 ? [cause] Why does he get up at six?
 + The house is quiet then, and he can work before the family wakes. // «Потому что утром в доме тихо».
 ~ To work in the morning. // True, but the text says why the morning.
-- His wife leaves for work at six. // The family gets up at eight.
+- His wife leaves for work at six, and he drives her to the station first. // The family gets up at eight.
 x He has to travel to an office. // He works at home.
 ^ Я встаю в шесть, потому что утром в доме тихо
 ? [detail] What does he do in the afternoon?
@@ -35,6 +35,6 @@ x One day. // He finished it yesterday; he did not do it in a day.
 ? [tone] What is the tone of «их всегда больше, чем я думал»?
 + Rueful self-knowledge: every day he finds more mistakes than he expected. // «Всегда» makes it a rule about himself.
 ~ Honest. // True, and lightly self-mocking too.
-- Proud of how few mistakes he makes. // He finds more, not fewer.
+- Proud of how few mistakes he makes now compared with the beginning of the course. // He finds more, not fewer.
 x Angry at his editor. // No editor is mentioned.
 ^ Их всегда больше, чем я думал

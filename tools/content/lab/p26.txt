@@ -12,13 +12,13 @@
 + For the sake of a half hour that belongs to him, whatever the result on paper. // «Не важно, что получается на бумаге. Мне хочется, чтобы эти полчаса были моими».
 ~ Because he enjoys it. // True, but he says exactly what he values in it.
 - Because he has become good at it. // «Рисую я по-прежнему плохо».
-x Because his daughter needs drawings for school. // She needed a sketchbook; his drawing is for himself.
+x Because his daughter needs a new drawing from him for school every single week. // She needed a sketchbook; his drawing is for himself.
 ^ Мне хочется, чтобы эти полчаса были моими
 ? [cause] How did he come to start?
 + By accident: buying a sketchbook for his daughter, he took one for himself. // «Всё изменил случай».
 ~ Because of a visit to a shop. // True, but the text says what happened there.
 - His wife gave him a sketchbook. // He bought it himself; his wife laughed at the results.
-x He had taken lessons as a child. // He thought childhood was the time to learn, and he had missed it.
+x He had taken lessons as a child and decided, years later, to pick them up again. // He thought childhood was the time to learn, and he had missed it.
 ^ в магазине я зачем-то купил второй — себе
 ? [tone] How did his wife react to the first drawings?
 + With laughter that was gentler than he had feared. // «Смеялась, но добрее, чем я ожидал».
@@ -29,13 +29,13 @@ x She admired them. // The drawings were «ужасные».
 ? [detail] What unexpected effects does he mention?
 + The family watches less television, and he sleeps better. // Both are in one sentence.
 ~ His evenings have changed. // True, but he names the changes.
-- He sleeps worse because he draws late. // «Стал лучше спать».
+- He sleeps much worse now because he draws late into the night. // «Стал лучше спать».
 x He has given up television entirely. // «Гораздо меньше» is not none at all.
 ^ Телевизор мы стали смотреть гораздо меньше, и, как ни странно, я стал лучше спать
 ? [infer] What does the last paragraph show?
 + His skill is still poor, and the family takes it with affection. // The horse came out as a dog and was hung up all the same.
 ~ He has not learned to draw horses. // True, but the refrigerator shows how the family feels.
-- His daughter is disappointed in him. // The drawing is put on display.
+- His daughter is disappointed in him and has hidden the drawing away. // The drawing is put on display.
 x He has become a good artist. // A horse came out as a dog.
 ^ Получилась собака | Мы повесили её на холодильник
 
@@ -67,7 +67,7 @@ x She is offended by his tone. // «Простите» is polite; her point is p
 + Making videos about their town for an audience of his own. // «Делает видео о нашем городе, и у него уже двести подписчиков».
 ~ Something creative. // True, but the text says what.
 - Learning to program. // That was Nina's son.
-x Playing games all day. // No games are mentioned.
+x Playing computer games all day long instead of doing his homework. // No games are mentioned.
 ^ он делает видео о нашем городе
 ? [main] How do the three answers differ?
 + One forbids, one says to find out first, one would redirect the boy to paid work. // Take the computer away; ask what he does; let him get a job.
@@ -78,6 +78,6 @@ x All three say to leave the boy alone. // None says that.
 ? [tone] What does Olga's last sentence show?
 + Her worry has turned into interest: she now wants to learn from her son. // «Теперь прошу его научить меня».
 ~ She is no longer worried. // True, but she has gone further than calm.
-- She means to check and control his videos. // She asks to be taught, not to supervise.
+- She means to check and control every single video that he makes from now on. // She asks to be taught, not to supervise.
 x She is still angry with him. // Nothing in her reply is angry.
 ^ Теперь прошу его научить меня

@@ -18,12 +18,12 @@ x Trousers and suits. // Those cost the usual price.
 + The usual price: the sale is over. // «Во вторник цены старые».
 ~ More than at the weekend. // True, but the advert says exactly: the old price.
 - Ten dollars. // That is the weekend price.
-x Nothing: the shop is closed. // It is closed on Monday, not Tuesday.
+x Nothing at all: the shop is closed on Tuesdays. // It is closed on Monday, not Tuesday.
 ^ Во вторник цены старые
 ? [seq] On which days does the sale run?
 + On Saturday and Sunday only. // First line of the offer; by Tuesday the prices are the old ones.
 ~ For two days. // True, and the advert names them.
-- From Saturday to Tuesday. // On Monday the shop is closed, and on Tuesday prices are back to normal.
+- From Saturday right through to Tuesday. // On Monday the shop is closed, and on Tuesday prices are back to normal.
 x On Monday. // The shop is closed then.
 ^ В субботу и в воскресенье все рубашки стоят десять долларов
 ? [detail] How can a customer pay?

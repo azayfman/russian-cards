@@ -17,7 +17,7 @@ x Their mother already had new gloves. // She has worn the same old pair for fiv
 ? [infer] What became of the brother's objection to the scarf?
 + It was answered: the scarf Mum owns is old and is not in the colour she loves. // The narrator agrees she has one («Есть…») and then gives two reasons why a new one still makes sense.
 ~ He pointed out that their mother already has a scarf. // He did, but the choice stops before the reply that settled the matter.
-- He did not want to spend the money on a scarf. // His point was that she has one already. Money is not his argument.
+- He did not want to spend the money on a scarf, and in the end they did not buy one. // His point was that she has one already. Money is not his argument.
 x He wanted to buy a cake instead. // The cake was bought with what was left, after the scarf.
 ^ серый и старый
 ? [num] How much money was left for the cake?
@@ -64,13 +64,13 @@ x She pays less than she would have on Friday. // The opposite: Friday was the l
 ? [purpose] Why does the notice mention Saturday and Sunday?
 + To warn that the lower prices end before the weekend. // «Внимание» introduces a limit on the offer.
 ~ To say what prices will be at the weekend. // True, but it misses that this is a warning attached to the sale.
-- To say that the store is closed at the weekend. // Prices «будут обычные»: the store is open.
+- To say that the store is closed at the weekend for stocktaking. // Prices «будут обычные»: the store is open.
 x To announce an extra weekend discount. // The weekend has no discount at all.
 ^ Внимание: в субботу и воскресенье цены будут обычные
 ? [detail] What does a customer in the children's department get?
 + A gift of children's gloves, but no reduction in price. // Both halves are in the same sentence.
 ~ A gift. // True, and incomplete: the notice says what the gift is and what is not offered.
-- Children's gloves at a reduced price. // The gloves are free; nothing there is reduced.
+- Children's gloves at a reduced price, two pairs for the price of one. // The gloves are free; nothing there is reduced.
 x Twenty percent off. // That is the women's department.
 ^ В детском отделе скидки нет
 
@@ -97,7 +97,7 @@ x Nothing at all. // An exchange is allowed.
 ? [infer] A customer has lost her receipt but paid by card. Can she return a dress bought five days ago?
 + Yes: the bank's payment message replaces the receipt. // «Этого достаточно».
 ~ Yes, if she can prove the purchase. // True, and the rules say what counts as proof.
-- No: without a receipt nothing is accepted. // The last paragraph makes an exception.
+- No: without a receipt nothing is accepted in any circumstances. // The last paragraph makes an exception.
 x No: five days is too late. // The limit is fourteen days.
 ^ Покажите сообщение от банка об оплате — этого достаточно
 ? [detail] Which things can never be returned?
@@ -109,7 +109,7 @@ x Jackets and coats. // Nothing forbids returning them.
 ? [detail] How quickly is the money returned?
 + At once for cash, within three days for a card payment. // Fourth paragraph.
 ~ It depends on how you paid. // True, and both cases are stated.
-- Within fourteen days in every case. // Fourteen days is the time allowed for the return itself.
+- Within fourteen days in every case, whatever the way of payment. // Fourteen days is the time allowed for the return itself.
 x Money is never returned. // It is, unless the discount was above fifty percent.
 ^ Если вы платили картой, деньги вернутся на карту в течение трёх дней | Если наличными — получите их сразу
 ? [infer] Why would shoes be refused although they were bought only yesterday?

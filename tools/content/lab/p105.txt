@@ -20,7 +20,7 @@ x The mayor's defeat in the city council. // The mayor's side won.
 + To suggest that the toll may cost its supporters votes where a third of the electorate lives. // Eight months to elections; a third of voters in the affected district.
 ~ To place the decision in its political setting. // True, but the two figures point to a specific risk.
 - To show that the elections have been postponed. // Nothing says so.
-x To show that residents of the district cannot vote. // They are a third of the voters.
+x To show that the residents of the district have no right to vote in the city's elections at all. // They are a third of the voters.
 ^ до выборов в совет остаётся восемь месяцев, а в заречном районе живёт треть избирателей города
 ? [infer] How solid is the mayor's promise of a discount?
 + Vague: neither its size nor how to get it has been fixed. // Both «будут определены „в ближайшее время“».
@@ -32,7 +32,7 @@ x Withdrawn. // It has just been made.
 + Its residents cross daily and have no free alternative while the old bridge is shut. // Daily drivers, the least well-off, and the free bridge closed.
 ~ Because they use the bridge most. // True, but he adds that they have no other way.
 - Because they earn the most. // He calls them «самые небогатые».
-x Because the toll is charged only on them. // The toll is general; a discount is promised to them.
+x Because the toll is charged only on those who live in the district beyond the bridge. // The toll is general; a discount is promised to them.
 ^ Платить будут те, кто ездит каждый день, то есть самые небогатые | старый мост, бесплатный, закрыт на ремонт
 ? [num] By the supporters' estimate, in how many years would the debt be paid off with the toll?
 + Fourteen. // Twenty years, less six.

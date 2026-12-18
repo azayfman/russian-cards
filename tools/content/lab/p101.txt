@@ -13,13 +13,13 @@
 ? [main] What did the experiment show?
 + Facilities that meet the standards on paper can still be unusable in practice. // «Формально всё есть»; the ramp too steep, the door that cannot be opened.
 ~ The city is hard for wheelchair users to get around. // True, but the report's point is the gap between compliance and use.
-- The city has no ramps or low-floor buses. // It has both; that is the irony.
+- The city has neither ramps nor low-floor buses, so a wheelchair user cannot move at all. // It has both; that is the irony.
 x The city is fully accessible. // A twenty-minute journey took three hours.
 ^ Формально всё есть | Но никто из этих людей, видимо, не пробовал им пользоваться
 ? [infer] What was wrong at the clinic?
 + A good ramp led to a door that a person in a wheelchair cannot open alone. // The door opens towards you; one hand cannot hold it while the other wheels.
 ~ The entrance was not thought through. // True, but the text says exactly where it fails.
-- The ramp was too steep. // That was the ramp at his own building; the clinic's ramp was good.
+- The ramp at the entrance was too steep for him to get up without help from a passer-by. // That was the ramp at his own building; the clinic's ramp was good.
 x The clinic was closed. // He reached the door.
 ^ В поликлинике пандус был хороший, но за ним шла дверь, которая открывается на себя
 ? [infer] How does the reply from the mayor's office relate to Somov's finding?
@@ -31,7 +31,7 @@ x It promises to rebuild the ramps. // No promise is made.
 ? [purpose] What is the aim of the association's proposal?
 + To have buildings tested by someone who will actually use the access before they are approved. // A person in a wheelchair on the approving commission.
 ~ To improve the approval of buildings. // True, but the proposal is specific about how.
-- To give wheelchair users jobs in the mayor's office. // The point is the test, not employment.
+- To give wheelchair users paid jobs in the mayor's office, where they will advise on new buildings. // The point is the test, not employment.
 x To close buildings that have steep ramps. // Nothing about closing is proposed.
 ^ включать в комиссию, которая принимает здание, хотя бы одного человека на коляске
 ? [num] How much longer did the journey take him than it takes a pedestrian?

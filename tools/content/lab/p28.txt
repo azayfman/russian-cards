@@ -11,14 +11,14 @@
 ? [infer] Whose account does the pedestrian's testimony support?
 + The car driver's, indirectly: if the pedestrian had red, traffic on Mira Street had green. // The text draws this conclusion itself after «а значит».
 ~ The car driver's. // True, but the support is an inference from the pedestrian's own light.
-- The motorcyclist's: the pedestrian saw a green light. // The pedestrian saw red for himself.
+- The motorcyclist's, since the pedestrian says that he himself saw a green light at the time. // The pedestrian saw red for himself.
 x Neither: the pedestrian saw only the impact. // That was the saleswoman.
 ^ помнит, что для него горел красный, — а значит, зелёный был для машин на улице Мира
 ? [purpose] Why are the police looking for dashboard cameras?
 + The two drivers contradict each other, and the witnesses do not settle it for certain. // One witness saw only the impact; the other's evidence is indirect.
 ~ They need more evidence. // True, but the text shows why what they have is not enough.
 - They suspect the traffic light was faulty. // The light «работает нормально».
-x They want to fine drivers who passed the crossroads. // They are asking for help, not threatening.
+x They want to fine all the drivers who passed through the crossroads without stopping to help. // They are asking for help, not threatening.
 ^ Водитель утверждает, что ехал на зелёный свет | Мотоциклист говорит обратное
 ? [detail] What did the saleswoman see?
 + Only the moment of the collision, not what led up to it. // «Видела только сам удар».
@@ -30,7 +30,7 @@ x Nothing: she was inside the kiosk. // She saw the impact.
 + To rule out a fault that could have shown green to both. // With a sound light, one of the two accounts must be wrong.
 ~ To give the full facts. // True, but this fact has a job: it leaves only human error.
 - To blame the motorcyclist. // The report blames no one.
-x To show the light had just been repaired. // No repair is mentioned.
+x To show that the traffic light had only just been repaired. // No repair is mentioned.
 ^ Светофор на этом перекрёстке работает нормально
 ? [detail] Who was hurt, and how?
 + The motorcyclist, in the leg. // «С травмой ноги».
@@ -53,7 +53,7 @@ x The pedestrian at the crossing. // He was a witness only.
 + They showed her how dependent she would stay, and that decided her. // «Я же тебя везде вожу»; «именно после этих слов я поняла, что сдам».
 ~ They made her more determined. // True, but the reason lies in what he said about driving her everywhere.
 - They calmed her nerves. // They were a suggestion to give up.
-x He promised to help her prepare. // He suggested not taking the test.
+x He promised that he would help her prepare for it every evening after work. // He suggested not taking the test.
 ^ Но именно после этих слов я поняла, что сдам
 ? [cause] Why did she fail the second time?
 + She braked too sharply when a dog ran out. // «Так тормозить тоже нельзя».
@@ -64,7 +64,7 @@ x She forgot the handbrake. // That was the first attempt.
 ? [tone] What does the last paragraph suggest about her husband?
 + He is uneasy as a passenger but accepts the new order of things. // He sits silent and says he is getting used to it.
 ~ He lets her drive. // True, but his silence and his remark say more.
-- He is angry and refuses to ride with her. // He sits beside her.
+- He is still angry and refuses to ride in the car when she drives. // He sits beside her.
 x He still does all the driving. // She drives herself.
 ^ Муж сидит рядом и молчит | Говорит, что привыкает
 ? [num] How far does she drive on a Saturday visit, there and back?
@@ -77,5 +77,5 @@ x Forty-six kilometres. // Forty-six is her age.
 + She tried to drive off with the handbrake on. // «Забыла снять машину с ручного тормоза».
 ~ She made a mistake at the very start. // True, but the text names it.
 - She drove into the gate. // She never reached the gate.
-x The instructor shouted at her. // He only sighed.
+x The instructor shouted at her the whole way round. // He only sighed.
 ^ забыла снять машину с ручного тормоза

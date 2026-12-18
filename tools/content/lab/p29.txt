@@ -22,7 +22,7 @@ x To show that the whole apartment is falling apart. // He lists only two faults
 + The landlord sends a workman this month, or the tenants hire one and take the cost off the next rent. // «Либо… либо…»
 ~ Either the landlord arranges the repair or the tenants do. // True, but the deadline and the deduction are essential.
 - The landlord repairs the roof, or the tenants move out. // Moving out is not mentioned.
-x The tenants repair the roof themselves or pay less rent for ever. // They cannot do it themselves; the deduction is one month's and equals the cost.
+x The tenants repair the roof themselves at their own cost, or they pay a lower rent for as long as they stay. // They cannot do it themselves; the deduction is one month's and equals the cost.
 ^ Либо Вы присылаете мастера до конца месяца, либо мы находим его сами, а стоимость работы вычитаем из платы за следующий месяц
 ? [tone] How would you describe the tone of the letter?
 + Polite but firm: it states facts, cites the agreement and sets terms. // Respectful address, then «по договору» and two options with a deadline.
@@ -40,7 +40,7 @@ x He does not have the landlord's number. // He has been calling it.
 + It is in the children's room and grows with every rain. // «В детской… и оно становится больше».
 ~ The damage is getting worse. // True, but the place matters too.
 - The ceiling has already fallen in. // There is a wet patch, no collapse.
-x The neighbours below are complaining. // No neighbours are mentioned.
+x The neighbours on the floor below are already complaining. // No neighbours are mentioned.
 ^ после каждого дождя в детской на потолке появляется мокрое пятно, и оно становится больше
 
 @ Три квартиры | рассказ | Three apartments
@@ -58,7 +58,7 @@ x The neighbours below are complaining. // No neighbours are mentioned.
 ? [infer] Which apartment did they take, and what decided it?
 + The third: it made the daily trip to kindergarten and work easy. // «С марта живём на первом этаже»; the deciding question was who takes the daughter each morning.
 ~ The third, the one his wife preferred. // True, but the question also asks what decided it.
-- The second, because it was new and cheap. // That was the husband's wish, and it lost.
+- The second, because it was new, cheap and close to the husband's work. // That was the husband's wish, and it lost.
 x The first, for its view of the river. // It was too expensive.
 ^ С марта живём на первом этаже | кто будет каждое утро вести дочку в сад
 ? [cause] Why was the second apartment rejected?
@@ -71,7 +71,7 @@ x It was dark and old. // It was new and light.
 + The wife, whose work is ten minutes' walk away. // Her wish won, and her workplace and the kindergarten are both close.
 ~ One of the parents, on foot. // True, but the details point to which.
 - The husband, by car. // They have no car.
-x A grandmother who lives next door. // No grandmother is mentioned.
+x A grandmother who lives in the house right next door. // No grandmother is mentioned.
 ^ до работы жены десять минут пешком, а детский сад — в соседнем доме
 ? [tone] What does the last sentence add?
 + A good-humoured admission that the place has faults and that the loser of the argument has accepted the job of fixing one. // «Кухню обещаю отремонтировать к лету».

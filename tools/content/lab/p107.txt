@@ -12,13 +12,13 @@
 + An experienced employee's doubt, based on knowing how the director really behaves. // «Не программа, а привычка одного человека сомневаться».
 ~ The accountant's caution. // True, but the text says what the caution rested on.
 - The firm's security software. // «Защитила фирму не программа».
-x The director, who telephoned to cancel the transfer. // His phone was off; he knew nothing.
+x The director, who telephoned the bank from the airport just in time to cancel the transfer. // His phone was off; he knew nothing.
 ^ Защитила фирму не программа, а привычка одного человека сомневаться
 ? [infer] Why had the swindlers read the firm's mail for a month?
 + To imitate the director's style closely enough to be believed. // Signature, typeface and his opening word were «скопированы точно».
 ~ To prepare the fraud. // True, but the text shows what the preparation achieved.
 - To learn the accountant's password. // They had a manager's password.
-x To find out the director's home address. // Nothing of the kind is said.
+x To find out the director's home address and his telephone number. // Nothing of the kind is said.
 ^ Подпись, шрифт и даже привычка директора начинать письма словом «Коллеги» были скопированы точно
 ? [infer] Why did they send the letter on a Friday afternoon?
 + The boss could not be reached and the employee was in a hurry: little chance to check. // «Время было выбрано неслучайно».
@@ -29,12 +29,12 @@ x Because the director had asked for Friday. // The director did not write the l
 ? [vocab] Why is «распоряжение» in quotation marks?
 + Because the instruction was a fake: it did not come from the director. // She "disobeyed" an order that was never his.
 ~ Because the word is not meant literally. // True, and the text shows why: the director never wrote it.
-- Because the word is being quoted from a law. // It is quoted from nothing; the marks express doubt.
+- Because the word is being quoted exactly from the text of a law on banking. // It is quoted from nothing; the marks express doubt.
 x Because the director later withdrew it. // He never gave it.
 ^ и нарушила тем самым прямое «распоряжение»
 ? [detail] What rule did the firm adopt afterwards?
 + Large transfers must be confirmed by voice. // «Любой перевод крупнее ста тысяч подтверждается там только голосом».
 ~ Transfers are now checked more carefully. // True, but the text says how and from what sum.
-- All transfers are forbidden on Fridays. // No such rule is mentioned.
+- All transfers of money are now forbidden on Fridays. // No such rule is mentioned.
 x Only the director may make transfers. // The rule concerns confirmation, not who transfers.
 ^ С тех пор любой перевод крупнее ста тысяч подтверждается там только голосом

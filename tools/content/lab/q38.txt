@@ -4,7 +4,7 @@
 + His account is false: the recording shows him stealing the wallet.
 ~ His account does not fit the evidence.
 - He did find the wallet in the street.
-x The camera recorded a different person.
+x The camera recorded a different person, so his account may well be true.
 ! «Однако» sets the recording against his claim. «Достаёт его из чужой сумки» is theft, and it is he who is shown.
 
 [detail] Суд приговорил мошенника к четырём годам лишения свободы. Его соучастница получила два года условно.
@@ -21,7 +21,7 @@ x Four years in prison.
 ? What led to the crime being solved?
 + A shop receipt the thief dropped at the scene.
 ~ A piece of evidence left behind.
-- The testimony of witnesses.
+- The testimony of witnesses who saw him leave the shop.
 x A confession by the thief.
 ! «Не благодаря свидетелям… а благодаря чеку»: there were no witnesses at all, and no confession is mentioned.
 
@@ -40,7 +40,7 @@ x Five.
 + Two days later, when he turned up at his mother's home.
 ~ Some time after the first.
 - At once, at the scene.
-x He gave himself up at the police station.
+x He gave himself up at the police station two days later.
 ! «Сразу» belongs to the first robber. The second was taken «через два дня, когда он пришёл к матери».
 
 [tone] Адвокат сказал, что его клиент «случайно оказался» в чужой квартире в три часа ночи с инструментами в руках. Судья попросил повторить это ещё раз, медленно.
@@ -58,7 +58,7 @@ x He agrees with the lawyer.
 + The police have announced that they are looking for him.
 ~ The police want to find him.
 - He has been arrested.
-x He has been declared innocent.
+x He has been declared innocent, and the search for him has ended.
 ! «Розыск» is a search for a person. The photographs at the stations show he has not been caught.
 
 [main] Мошенники редко обманывают глупых людей. Гораздо чаще их жертвами становятся умные, но уставшие, испуганные или спешащие. Обман рассчитан не на ум, а на состояние.
@@ -67,7 +67,7 @@ x He has been declared innocent.
 + Fraud works by catching people in a vulnerable state, not by outwitting the unintelligent.
 ~ Clever people too fall victim to swindlers.
 - Only stupid people fall for swindlers.
-x Swindlers avoid tired and frightened people.
+x Swindlers avoid people who are tired or frightened, because such people are careful with money.
 ! The last sentence states the thesis: «не на ум, а на состояние».
 
 [infer] Свидетель сказал, что видел лицо преступника «совершенно ясно». Было два часа ночи, фонарь не горел, а свидетель стоял на другой стороне улицы.
@@ -84,7 +84,7 @@ x He was not at the scene at all.
 ? What is the warning for?
 + To protect people from telephone fraud by telling them how to recognise it and what to do.
 ~ To warn about swindlers.
-- To tell people to change their passwords.
+- To tell people to change the passwords of their bank accounts at once, before it is too late.
 x To announce a new banking rule.
 ! It gives a sign, a request for the password by phone, and an action, hanging up. It is a warning, not a rule for banks.
 
@@ -102,6 +102,6 @@ x The investigator.
 ? Why was the thief not imprisoned?
 + His age, his clean record and his voluntary return of the goods all counted for him.
 ~ The court was lenient with him.
-- The stolen goods were never found.
+- The stolen goods were never found, so nothing could be proved against him at the trial.
 x The court found him not guilty.
 ! Three reasons follow the colon. He is still called «вора», so he was not acquitted.

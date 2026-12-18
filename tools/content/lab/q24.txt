@@ -12,7 +12,7 @@ x Inside the apartment.
 ? When is the pie served?
 + Last, after the hot dish, when everyone is already full.
 ~ At the end of the meal.
-- Together with the hot dish.
+- Together with the hot dish, right at the start of the meal.
 x Before the appetizers.
 ! Three stages in order; the pie belongs to the third, and the joke is that by then no one has room.
 
@@ -21,7 +21,7 @@ x Before the appetizers.
 ? What is happening?
 + The guests are leaving early and politely give their reason.
 ~ The guests have to get up early.
-- The guests did not enjoy the evening.
+- The guests did not enjoy the evening and are saying so openly.
 x The hosts want the guests to go.
 ! The host protests («уже?», «ещё только»); the guests praise the evening and explain. Nothing suggests they were unhappy.
 
@@ -66,7 +66,7 @@ x Olya married Nina's husband.
 ? What does «по порядку» ask for?
 + The events one after another, in the order they happened.
 ~ A detailed account.
-- A neat, tidy account.
+- A neat and tidy account, written out carefully without mistakes.
 x A short account.
 ! The questions after the colon explain it: first, then next. «Порядок» can also mean tidiness, but not in this phrase.
 
@@ -93,7 +93,7 @@ x A third photograph has been added.
 ? What is this note for?
 + To warn the neighbours about a noisy party and soften it with an invitation.
 ~ To tell the neighbours about Saturday's party.
-- To invite the neighbours as the main guests of the party.
+- To invite the neighbours to come to the party as its main and most welcome guests.
 x To complain about noisy neighbours.
 ! The guests are already invited; the neighbours are told about the music and the hour it stops. The invitation comes only «если будет слишком громко».
 
@@ -112,7 +112,7 @@ x They are away, and the grandmother went for bread.
 + The guest wants to leave, and the hostess keeps trying to make him stay.
 ~ The guest is in a hurry.
 - The guest is very thirsty.
-x The hostess wants the guest to go.
+x The hostess wants the guest to go, and the guest keeps finding reasons to stay.
 ! Each offer of tea is answered by a look at the watch: one pulls towards staying, the other towards the door.
 
 [num] Мы купили торт на двенадцать кусков. Гостей было восемь, и каждый съел по одному. Утром в холодильнике не было ни куска.
@@ -138,7 +138,7 @@ x The hosts do not like flowers.
 ? What should the guests be prepared for?
 + Climbing to the fifth floor on foot.
 ~ A lift that is out of order.
-- A long wait for the lift.
+- A long wait for the lift on the ground floor.
 x A ground-floor apartment.
 ! «Пятый этаж» and «лифт не работает» together mean stairs; the view is offered as consolation.
 
@@ -165,7 +165,7 @@ x Four hours.
 ? What does «чувствуйте себя как дома» mean?
 + Be at ease here, as you would be in your own home.
 ~ You are welcome.
-- Go back to your own home.
+- Go back to your own home, where you will feel better.
 x Tell me how you feel.
 ! It is the set phrase of a host welcoming guests; the invitations before it point the same way.
 
@@ -174,6 +174,6 @@ x Tell me how you feel.
 ? What is the point of this description?
 + Politeness makes guests and hosts say the opposite of what they mean, and both sides know it.
 ~ Visits last longer than planned.
-- Hosts sincerely want their guests to stay until midnight.
+- Hosts sincerely want their guests to stay until midnight, and the guests sincerely want to leave.
 x Guests always leave after one minute.
 ! «На минутку» against midnight, «ещё рано» against «хотят спать», and then «все всё понимают».

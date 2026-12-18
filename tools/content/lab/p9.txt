@@ -16,13 +16,13 @@
 + It makes him use Russian at home as well as in class. // «И это хорошо: дома я тоже слушаю и говорю по-русски».
 ~ It helps his Russian. // True, but the text says how.
 - He does not like speaking English. // Nothing suggests that.
-x The family is teaching him English. // They speak no English.
+x The family is teaching him English at home in the evenings. // They speak no English.
 ^ Они не говорят по-английски, и это хорошо
 ? [detail] How has Sam's understanding changed?
 + From little at first to almost everything now. // «Сначала… мало, а сейчас… почти всё».
 ~ It has improved. // True, but the text gives both ends.
 - He still understands little. // That was at first.
-x He understood everything from the start. // He began by understanding little.
+x He understood everything from the very first day. // He began by understanding little.
 ^ Сначала я понимал мало, а сейчас уже понимаю почти всё
 ? [infer] What does the teacher think of the students' slow answers?
 + He is not worried: it is normal at this stage. // «Он говорит, что это нормально».
@@ -33,6 +33,6 @@ x He does not ask questions. // He asks very fast.
 ? [detail] Who is in Sam's group?
 + Americans, English people and a single Frenchman. // Third sentence.
 ~ Students from several countries. // True, but they are named.
-- Only Americans. // There are English people and a Frenchman too.
+- Only Americans, all of them from the same university. // There are English people and a Frenchman too.
 x Russians. // The Russians are his host family and his teacher.
 ^ В нашей группе американцы, англичане и один француз

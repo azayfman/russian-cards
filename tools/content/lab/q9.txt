@@ -12,7 +12,7 @@ x Both languages equally.
 ? How does the cadet answer?
 + Without mistakes, though not quickly.
 ~ Slowly.
-- Quickly, with mistakes.
+- Quickly, but with a good many mistakes.
 x He does not answer.
 ! «Медленно, но правильно»: «но» puts the weight on «правильно».
 
@@ -22,7 +22,7 @@ x He does not answer.
 + He is a smoker who does not smoke at home.
 ~ He smokes.
 - He does not smoke.
-x He smokes only at home.
+x He smokes only at home, never anywhere else.
 ! «Он курит, но не дома»: the answer has two parts, and the second limits the first.
 
 [cause] Анна идёт в библиотеку. Она там в первый раз, поэтому спрашивает, где вход.
@@ -40,7 +40,7 @@ x The library is closed.
 + He has nothing to say about a film he does not know.
 ~ He is only listening.
 - He does not like the film.
-x He does not understand Russian.
+x He does not understand Russian well enough to join in.
 ! The colon introduces the reason. He listens, so language is not the trouble.
 
 [infer] Том — англичанин, а Мария — испанка. Они оба изучают русский язык и вместе говорят только по-русски: Том не знает испанский, а Мария — английский.
@@ -48,6 +48,6 @@ x He does not understand Russian.
 ? Why do Tom and Maria speak Russian to each other?
 + It is the only language they have in common.
 ~ Neither knows the other's language.
-- Their teacher forbids other languages.
+- Their teacher forbids them to use other languages.
 x They are both Russian.
 ! Tom has no Spanish and Maria no English, which leaves the one language both are learning.

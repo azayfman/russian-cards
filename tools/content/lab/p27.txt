@@ -12,12 +12,12 @@
 + They trusted that their street stood too high for the water to reach. // «Наша улица высоко, до нас не дойдёт. Поэтому вещи никто не собирал».
 ~ They did not take the warnings seriously. // True, but the text gives their reason.
 - Nobody had told them the river was rising. // The radio had spoken of it for two days.
-x The flood came in the daytime, while they were at work. // It came at night.
+x The flood came in the middle of the day, while most of them were away at work. // It came at night.
 ^ наша улица высоко, до нас не дойдёт
 ? [infer] What does the last sentence tell us?
 + The street is grateful to the dog whose barking woke people in time. // The dog raised the alarm; now everyone feeds it.
 ~ The neighbours look after the dog now. // True, but the story shows why.
-- The dog's owner moved away after the flood. // Nothing says the neighbour left.
+- The dog's owner moved away from the village for good soon after the flood. // Nothing says the neighbour left.
 x The dog was lost in the flood. // It is fed «с тех пор».
 ^ А собаку соседа с тех пор кормит вся улица
 ? [seq] What did the family do in the first ten minutes?
@@ -30,7 +30,7 @@ x Waited on the porch for help. // They left at once.
 + Their garden almost gone: only a few trees remained. // «От нашего сада осталось только несколько деревьев».
 ~ Serious damage. // True, but the text says to what.
 - Their house washed away. // The house was later repaired, so it stood.
-x Everything as it had been. // The garden was destroyed.
+x Everything exactly as it had been the evening before. // The garden was destroyed.
 ^ от нашего сада осталось только несколько деревьев
 ? [infer] How many people had reached the school before this family?
 + About a hundred. // «Человек сто»: the number after the noun means «about».
@@ -59,7 +59,7 @@ x Only the junior classes stay at home. // That happens only below minus fifty-t
 + A stopped engine cannot be started again in such cold. // «До весны он уже не заведётся».
 ~ Because of the cold. // True, but the text says what the cold would do.
 - To keep the garages warm. // Garages are not mentioned.
-x Because petrol is cheap there. // The price of petrol is not mentioned.
+x Because petrol is so cheap there that nobody counts it. // The price of petrol is not mentioned.
 ^ если мотор остановится, до весны он уже не заведётся
 ? [infer] Which season do the villagers prefer, and why?
 + Winter: it is clean, quiet and beautiful, while summer brings mosquitoes and mud. // Summer is what they «любят меньше всего».
