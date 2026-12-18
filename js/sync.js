@@ -100,6 +100,10 @@ export function syncSheet(merge) {
   field.oninput=label;label();
   run.onclick=async()=>{
     if (busy) return;
+    if (navigator.onLine===false) {
+      result.textContent='You’re offline. Your progress stays on this device. Reconnect when you want to sync.';
+      return;
+    }
     busy=true;run.disabled=true;result.textContent='Syncing…';
     try {
       let device=localStorage.getItem('rc-sync-device');

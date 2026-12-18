@@ -154,7 +154,14 @@ let VOICES = []; const loadVoices = () => { try { VOICES = speechSynthesis.getVo
 export const hasSynth = 'speechSynthesis' in window;
 try { loadVoices(); speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { }
 export const ruVoices = () => { if (!VOICES.length) loadVoices(); return VOICES.filter(v => /^ru/i.test(v.lang)); };
-const ruVoice = () => VOICES.find(v => v.name === S.voice) || ruVoices().find(v => /enhanced|premium|milena|siri/i.test(v.name)) || ruVoices()[0];
+const usableVoices = voices => {
+  const local = voices.filter(v => v.localService);
+  return navigator.onLine===false && local.length ? local : voices;
+};
+const ruVoice = () => {
+  const voices=usableVoices(ruVoices());
+  return voices.find(v=>v.name===S.voice) || voices.find(v=>/enhanced|premium|milena|siri/i.test(v.name)) || voices[0];
+};
 export const noRuVoice = () => !hasSynth || (VOICES.length > 0 && !ruVoices().length);
 const bufCache = new Map(); let curSrc = null, curEl = null, speakTok = 0;
 async function getBuf(url) {
@@ -191,7 +198,8 @@ function tts(t, lang, o) {
     try {
       const s = speechSynthesis; if (s.speaking || s.pending) s.cancel(); if (!VOICES.length) loadVoices();
       const u = new SpeechSynthesisUtterance(t); u.lang = lang; const isRu = lang.startsWith('ru');
-      const v = isRu ? ruVoice() : VOICES.find(v => /^en[-_]US/i.test(v.lang) && v.default) || VOICES.find(v => /^en[-_]US/i.test(v.lang)) || VOICES.find(v => /^en/i.test(v.lang));
+      const en = isRu ? [] : usableVoices(VOICES.filter(v=>/^en/i.test(v.lang)));
+      const v = isRu ? ruVoice() : en.find(v=>v.default) || en.find(v=>/^en[-_]US/i.test(v.lang)) || en[0];
       if (v) u.voice = v; u.rate = clamp((o.rate || 1) * S.rate, .4, 1.6); if (o.pitch) u.pitch = clamp(o.pitch, .5, 2); u.onstart = () => o.onstart && o.onstart(); u.onend = u.onerror = () => { if (curUtt === u) curUtt = null; res(); }; curUtt = u; s.speak(u); setTimeout(res, o.max || 12000);
     } catch (e) { res(); }
   });

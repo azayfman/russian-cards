@@ -42,7 +42,26 @@ function showTab(v) {
   setTab(v); for (const k of TABS) $('#v-' + k).hidden = k !== v; $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('.tabbar').style.setProperty('--ti', TABS.indexOf(v));
   window.scrollTo(0, 0); const el = $('#v-' + v); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; refreshView(); if (v === 'set') offlineRow();
 }
-async function offlineRow() { const a = $('#offl'), b = $('#offl2'); if (!a) return; try { const s = await offlineStatus(); if (!$('#offl')) return; $('#offl').firstChild.textContent = s.total ? (s.done >= s.total ? 'Everything is saved for offline use' : `${s.done} of ${s.total} files saved for offline use`) : 'Offline copy is not active in this browser'; $('#offl2').textContent = s.total ? `${(s.bytes / 1048576).toFixed(0)} MB of paintings, recordings and app files.` : 'Open the app from the Home Screen icon to keep a copy on the phone.'; } catch (e) { } }
+async function offlineRow() {
+  const a = $('#offl'), b = $('#offl2');
+  if (!a || !b) return;
+  try {
+    const s = await offlineStatus();
+    if (!a.isConnected) return;
+    a.firstChild.textContent = s.ready ? 'Everything is saved for offline use'
+      : !s.total ? 'Offline copy is not active in this browser'
+      : !s.coreReady ? 'Waiting for the offline course'
+      : `${s.done} of ${s.total} files saved for offline use`;
+    b.textContent = s.coreReady
+      ? `${(s.bytes/1048576).toFixed(0)} MB including paintings and recordings. For offline dictation and listening, install a Russian voice on this device.`
+      : 'Keep the app open online until the course is saved. If needed, reopen the app and try again.';
+  } catch { a.firstChild.textContent = 'Could not verify the offline copy'; }
+}
+window.addEventListener('rc-offline-status',offlineRow);
+window.addEventListener('rc-offline-progress',e=>{
+  const a=$('#offl');
+  if (a) a.firstChild.textContent = `Saving paintings and recordings · ${e.detail.done} of ${e.detail.total}`;
+});
 
 // ----- data moves
 async function doExport(text, filename, title) {
@@ -214,7 +233,22 @@ const ACT = {
   resetDeck(el) { confirmTap(el, () => { resetCards(deckCards().map(c => c.id)); toast('Deck progress reset'); refreshView(); }); },
   resetAll(el) { confirmTap(el, async () => { ST.cards = {}; resetMeta(); await clearLog(); labReset(); save('both'); toast('All progress reset'); refreshView(); }); },
   resetSet(el) { confirmTap(el, () => { resetSettings(['lessons', 'types', 'cur', 'seen', 'lastBackup', 'exams']); applyTheme(true); applySettings(); refreshView(); refreshSection(); toast('Settings restored'); }); },
-  async offline(el) { const sm = el.querySelector('small'); if (el.dataset.busy) return; el.dataset.busy = 1; try { const r = await downloadAll((d, t) => { if (sm) sm.textContent = `Saving ${d} of ${t}…`; }); toast(r.failed ? 'Some files could not be saved' : 'Everything is saved', r.failed ? r.failed + ' will be retried next time you are online' : 'The app is complete without a connection', r.failed ? 'info' : 'check'); if (!r.failed) sfx('done'); } catch (e) { toast('Could not save for offline use', 'Check the connection and try again', 'info'); } delete el.dataset.busy; if (refreshSection() || TAB === 'set') offlineRow(); },
+  async offline(el) {
+    if (el.disabled) return;
+    el.disabled=true;
+    try {
+      const r = await downloadAll(), status = await offlineStatus();
+      if (status.ready && !r.failed) {
+        toast('Everything is saved','Study offline on this device','check');
+        sfx('done');
+      } else if (!status.coreReady) {
+        toast('Offline course is not ready','Reopen the app online to finish saving it','info');
+      } else {
+        toast('Course saved',`${Math.max(r.failed,status.total-status.done)} media files left. Reconnect to finish downloading.`,'info');
+      }
+    } catch { toast('Could not save for offline use','Check the connection and try again','info'); }
+    finally { el.disabled=false; offlineRow(); }
+  },
   reminder() { sheet(`${sheetHead('Daily reminder')}<p class="note" style="margin:-6px 4px 12px">Web apps on iPhone cannot schedule their own notifications without a server, so this adds a repeating event with an alert to your Calendar instead. Delete the event there to stop it.</p><div class="grp"><div class="row"><span>Remind me at</span><input class="inp" type="time" id="remt" value="${esc(S.remindAt || '19:00')}" style="max-width:140px"></div></div><button class="btn p full" style="margin-top:14px" data-act="reminderGo">Add to Calendar</button>`, null, { push: sheetOpen() }); },
   reminderGo() { const t = $('#remt').value || '19:00'; setS('remindAt', t); closeSheet(); doExport(reminderFile(), 'russian-reminder.ics', 'Daily reminder'); },
   reboot() { location.reload(); },

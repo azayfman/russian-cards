@@ -8,6 +8,12 @@ This page is the repository, where the code is kept. The app itself is at the ad
 
 **To install on an iPhone:** open that address in Safari (not this repository page), open the Share menu, then choose *Add to Home Screen* and leave *Open as Web App* switched on. Adding this repository page instead only puts a link to GitHub on the Home Screen.
 
+## Studying offline
+
+Open the installed app while connected and go to *Settings → Offline and data*. Select *Download everything now* and wait for **Everything is saved for offline use**. This checks the current course files, paintings and recordings. If the download stops, reconnect and run it again to save the remaining files.
+
+Cards, search, examples, adaptive practice, the mistake notebook, exams, progress and local backups work offline. For sentences and words without a recording, install a Russian voice on the device and test it offline in *Settings → Voice*. Optional device sync needs a connection. After an update, open the app online and check the offline status again before travelling.
+
 ## What is in it
 
 - **The whole course.** The official vocabulary of lessons 1–38 and the nine thematic units (about 2,400 entries), plus the "words you have come across" lists as a separate set that is off by default. Conjugation tables for about 680 verbs and declension tables for about 1,300 nouns and adjectives.

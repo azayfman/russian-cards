@@ -10,6 +10,12 @@ Object.assign(globalThis,{innerWidth:390,innerHeight:844,matchMedia:()=>({matche
 const {S, ST, META} = await import('../../js/store.js');
 const {loadData, CARDS, byL} = await import('../../js/data.js');
 const {norm} = await import('../../js/util.js');
+let voiceUsed;
+globalThis.speechSynthesis={
+  getVoices:()=>[{lang:'ru-RU',name:'Remote',localService:false},{lang:'ru-RU',name:'Installed',localService:true}],
+  cancel(){},addEventListener(){},speak(utterance){voiceUsed=utterance.voice;utterance.onend();}
+};
+globalThis.SpeechSynthesisUtterance=class {};
 const session = await import('../../js/session.js');
 await loadData();
 Object.assign(S,{sfx:false,haptics:false,xp:false,confetti:false,celeb:false,fx:false,reduceMotion:true,testEnRu:false,testListen:false});
@@ -74,7 +80,7 @@ const {evidence, track, undoTrack, weaknesses, skillFor, mergeEvidence}=await im
 const {stage, moveStage, explain, sentenceKey}=await import('../../js/adaptive.js');
 const {prepPlan, duePractice}=await import('../../js/coach.js');
 const {contrasts,pairQueue}=await import('../../js/contrast.js');
-const {exchange,seal,unseal}=await import('../../js/sync.js');
+const {exchange,seal,unseal,syncSheet}=await import('../../js/sync.js');
 const {labImport,labExport,LAB_ACT}=await import('../../js/lab.js');
 const {mergeExamDates,setExamDate}=await import('../../js/store.js');
 setExamDate(18,'2030-01-03',1);
@@ -133,6 +139,21 @@ LAB_ACT.labCheck();
 assert.equal(stage(key)[1],1);
 assert.equal(labExport().tag[key][0],1);
 console.log('Adaptive sentence accepted a complete course translation.');
+const {speak}=await import('../../js/audio.js');
+S.voice='Remote';
+navigator.onLine=true;
+await speak('Как дела?',{tts:true,force:true});
+assert.equal(voiceUsed.name,'Remote');
+navigator.onLine=false;
+await speak('Как дела?',{tts:true,force:true});
+assert.equal(voiceUsed.name,'Installed');
+node('#syncId').value='';
+syncSheet(()=>assert.fail('No remote data while offline'));
+await node('#runSync').onclick();
+assert.match(node('#syncResult').textContent,/offline/);
+assert.equal(localStorage.getItem('rc-sync-device'),null);
+navigator.onLine=true;
+console.log('Offline voice selection and sync guard passed.');
 const token='test-session',pass='for local tests only',alice='1234567890abcdef',bob='abcdef0123456789';
 const sample={v:3,meta:{note:'local example'},cards:{abc:{s:2}},lab:{v:1}};
 const encrypted=await seal(sample,pass);
