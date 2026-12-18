@@ -1,71 +1,160 @@
-// Offline copy: the service worker keeps the app itself; this module fills in paintings and recordings in the background.
+// The active worker pins the course and its manifest to the same release.
+// Always read through it again after a resume or an update.
 const ASSETS = 'rc-assets-v1';
-let MAN = null;
-async function manifest() { if (!MAN) MAN = await fetch('data/assets.json').then(r => r.json()).catch(() => null); return MAN; }
 const dev = () => /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]sw=1/.test(location.search);
+const supported = () => 'serviceWorker' in navigator && 'caches' in window && !dev();
+async function manifest() {
+  const r = await fetch('data/assets.json');
+  if (!r.ok) throw Error('Offline file list unavailable');
+  return r.json();
+}
+const notify = () => window.dispatchEvent(new CustomEvent('rc-offline-status'));
 
 export function registerSW(toast) {
-  if (!('serviceWorker' in navigator) || dev()) return;
-  const had = !!navigator.serviceWorker.controller; let pending = false;
-  navigator.serviceWorker.register('sw.js').then(reg => { const check = () => reg.update().catch(() => { }); setInterval(check, 3600e3); document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); }); }).catch(() => { });
-  navigator.serviceWorker.addEventListener('controllerchange', () => { MAN = null; window.dispatchEvent(new CustomEvent('rc-offline-status')); if (!had || pending) return; pending = true; toast && toast('Update ready', 'It will load the next time you open the app', 'download'); });
-  // reload into the new version when the app comes back to the foreground and nothing is in progress
-  document.addEventListener('visibilitychange', () => { if (pending && !document.hidden && ['ses', 'lab', 'sheet', 'modal'].every(id => document.getElementById(id).hidden)) location.reload(); });
-  const start = () => { if (navigator.onLine && !(navigator.connection && navigator.connection.saveData)) downloadAll().catch(() => { }); };
-  if (navigator.serviceWorker.controller) setTimeout(start, 6000); else navigator.serviceWorker.ready.then(() => setTimeout(start, 8000));
-  window.addEventListener('online', () => setTimeout(start, 3000));
+  if (!supported()) return;
+  const sw = navigator.serviceWorker, had = !!sw.controller;
+  let registration, checking, pending = false, retry;
+  function sync(allowRetry = true) {
+    if (!sw.controller || navigator.onLine === false) return;
+    clearTimeout(retry);
+    // A reconnect or worker switch during a download needs one more pass.
+    if (running) queued = true;
+    const later = () => {
+      if (allowRetry && navigator.onLine !== false && !document.hidden) {
+        clearTimeout(retry);
+        retry = setTimeout(() => sync(false), 30000);
+      }
+    };
+    downloadAll().then(result => { if (result.failed || result.courseFailed) later(); }, later);
+  }
+  function check() {
+    if (navigator.onLine === false) return;
+    sync();
+    if (checking) return;
+    checking = (async () => {
+      registration ||= await sw.register('sw.js', {updateViaCache:'none'});
+      if (registration.active && !registration.installing) await registration.update();
+    })().catch(() => { registration = null; }).finally(() => { checking = null; });
+  }
+  sw.addEventListener('controllerchange', () => {
+    notify();
+    sync();
+    if (!had || pending) return;
+    pending = true;
+    toast?.('Update ready', 'It will load the next time you open the app', 'download');
+  });
+  // An installed app may resume without loading a new document. Don't reload
+  // a study session, exam or open dialog to apply an update.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    if (pending && ['ses','lab','sheet','modal'].every(id => document.getElementById(id).hidden)) {
+      location.reload();
+      return;
+    }
+    check();
+  });
+  window.addEventListener('pageshow', e => { if (e.persisted) check(); });
+  window.addEventListener('online', check);
+  setInterval(() => { if (!document.hidden) check(); }, 3600e3);
+  check();
 }
-// Only the active build and the shared media cache can serve this copy offline.
-// A partial install, stale cache or absent worker must never count as ready.
-const paths = async name => {
-  if (!await caches.has(name)) return new Set();
-  return new Set((await (await caches.open(name)).keys()).map(r=>new URL(r.url).pathname));
-};
+
+const path = file => new URL(file, location.href).pathname;
+const paths = async cache => new Set((await cache.keys()).map(r => new URL(r.url).pathname));
+async function inventory(cache, m) {
+  const saved = await paths(cache);
+  const hashes = await cache.match('__hashes').then(r => r ? r.json() : {}).catch(() => ({}));
+  const todo = m.lazy.filter(f => !saved.has(path(f)) || hashes[f] !== m.hashes[f]);
+  return {saved, hashes, todo};
+}
 export async function offlineStatus() {
-  const enabled = 'caches' in window && 'serviceWorker' in navigator && !dev();
-  const m = enabled && await manifest();
-  if (!m) return { total:0, done:0, bytes:0, ready:false };
-  const [core, media] = await Promise.all([paths('rc-core-' + m.ver), paths(ASSETS)]);
-  const count = (files, saved) => files.filter(f=>saved.has(new URL(f, location.href).pathname)).length;
+  const m = supported() && await manifest().catch(() => null);
+  if (!m) return {total:0, done:0, bytes:0, ready:false};
+  const name = 'rc-core-' + m.ver;
   const files = [...m.core, 'data/assets.json'];
-  const coreDone = count(files, core), mediaDone = count(m.lazy, media);
-  const coreReady = !!navigator.serviceWorker.controller && coreDone===files.length;
-  return { total:files.length+m.lazy.length, done:coreDone+mediaDone, bytes:m.bytes,
-    coreReady, ready:coreReady && mediaDone===m.lazy.length };
+  const core = await caches.has(name) ? await paths(await caches.open(name)) : new Set();
+  const coreDone = files.filter(f => core.has(path(f))).length;
+  const coreReady = !!navigator.serviceWorker.controller && coreDone === files.length;
+  const {todo} = await inventory(await caches.open(ASSETS), m);
+  return {total:files.length + m.lazy.length, done:coreDone + m.lazy.length - todo.length,
+    bytes:m.bytes, coreReady, ready:coreReady && !todo.length};
 }
-let running = null;
-// Both the Settings view and a manual download can join a background save.
+
+// Older installs have no recording fingerprints. Verify their saved bytes
+// locally once so upgrading doesn't transfer the entire library again.
+async function matches(response, expected) {
+  if (!response || response.status !== 200) return false;
+  const hash = await crypto.subtle.digest('SHA-256', await response.arrayBuffer());
+  return Array.from(new Uint8Array(hash, 0, 8), b => b.toString(16).padStart(2,'0')).join('') === expected;
+}
+async function saveFile(cache, file, hash) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30000);
+  try {
+    const res = await fetch(file, {cache:'no-store', signal:controller.signal});
+    if (!await matches(res.clone(), hash)) throw Error('Incomplete download');
+    await cache.put(file, res);
+  } finally { clearTimeout(timeout); }
+}
+
+// A browser can evict an individual course file without changing the worker.
+// Check for gaps even on days when there is no new release.
+async function repairCourse(m, controller) {
+  if (!controller || !m.coreHashes || navigator.onLine === false) return;
+  const name = 'rc-core-' + m.ver;
+  if (!await caches.has(name)) return;
+  const cache = await caches.open(name);
+  const saved = await paths(cache);
+  for (const [file, hash] of Object.entries(m.coreHashes)) {
+    if (controller !== navigator.serviceWorker.controller || navigator.onLine === false) return;
+    if (!saved.has(path(file))) await saveFile(cache, file, hash);
+  }
+  if (!saved.has(path('./'))) await cache.put('./', await cache.match('index.html'));
+}
+
+async function downloadPass() {
+  const controller = navigator.serviceWorker.controller;
+  const m = await manifest();
+  let courseFailed = false;
+  try { await repairCourse(m, controller); } catch { courseFailed = true; }
+  const cache = await caches.open(ASSETS);
+  const {saved, hashes, todo} = await inventory(cache, m);
+  const total = m.lazy.length;
+  let done = total - todo.length, i = 0;
+  const progress = () => window.dispatchEvent(new CustomEvent('rc-offline-progress', {detail:{done,total}}));
+  async function worker() {
+    while (i < todo.length && navigator.onLine !== false && controller === navigator.serviceWorker.controller) {
+      const f = todo[i++], expected = m.hashes[f];
+      try {
+        if (!saved.has(path(f)) || !await matches(await cache.match(f), expected)) {
+          await saveFile(cache, f, expected);
+        }
+        hashes[f] = expected;
+        done++;
+        if (done % 10 === 0) progress();
+      } catch { /* Keep the previous file and retry only unfinished work. */ }
+    }
+  }
+  if (todo.length) {
+    progress();
+    await Promise.all(Array.from({length:4}, worker));
+    await cache.put('__hashes', new Response(JSON.stringify(hashes), {headers:{'Content-Type':'application/json'}}));
+  }
+  return {done, failed:total - done, total, courseFailed};
+}
+
+// Settings and all automatic triggers share one set of downloads.
+let running = null, queued = false;
 export function downloadAll() {
   if (running) return running;
   running = (async () => {
-    const m = await manifest();
-    if (!m || !('caches' in window) || !('serviceWorker' in navigator) || dev()) throw Error('Offline cache unavailable');
-    const cache = await caches.open(ASSETS), base = new URL('.', location.href).pathname, have = new Set((await cache.keys()).map(r => new URL(r.url).pathname));
-    // a painting or recording whose file changed gets fetched again
-    const old = await cache.match('__hashes').then(r => r ? r.json() : {}).catch(() => ({})), hashes = m.hashes || {};
-    const todo = m.lazy.filter(f => !have.has(base + f) || (hashes[f] && old[f] && old[f] !== hashes[f]));
-    let done = m.lazy.length - todo.length, failed = 0, i = 0; const total = m.lazy.length;
-    const progress = () => window.dispatchEvent(new CustomEvent('rc-offline-progress', { detail:{done,total} }));
-    const worker = async () => {
-      while (i < todo.length && navigator.onLine!==false) {
-        const f = todo[i++];
-        try {
-          const r = await fetch(f, {cache:'no-cache'});
-          if (!r.ok) throw Error('Download failed');
-          await cache.put(f,r);
-          done++;
-        } catch { failed++; }
-        if ((done+failed)%10===0) progress();
-      }
-    };
-    if (todo.length) progress();
-    await Promise.all([worker(), worker(), worker(), worker()]);
-    failed = total-done;
-    if (!failed) await cache.put('__hashes', new Response(JSON.stringify(hashes), { headers: { 'content-type': 'application/json' } }));
-    return { done, failed, total };
-  })().finally(() => {
-    running = null;
-    window.dispatchEvent(new CustomEvent('rc-offline-status'));
-  });
+    if (!supported()) throw Error('Offline cache unavailable');
+    let result;
+    do {
+      queued = false;
+      result = await downloadPass();
+    } while (queued && navigator.onLine !== false);
+    return result;
+  })().finally(() => { running = null; notify(); });
   return running;
 }

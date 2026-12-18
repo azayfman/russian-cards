@@ -11,47 +11,59 @@ class LocalRequest extends Request {
   constructor(path, opts) { super(new URL(path, url), opts); }
 }
 const key = request => new URL(request.url || request, url).pathname;
-const cache = {
-  async addAll(requests) {
-    for (const request of requests) {
-      assert.equal(request.cache, 'reload');
-      assert.ok(key(request).startsWith(url.pathname));
-      entries.set(key(request), read(key(request).slice(url.pathname.length) || 'index.html'));
+function fileCache(files) {
+  return {
+    async keys() { return [...files.keys()].map(path => new LocalRequest(path)); },
+    async put(path, response) {
+      files.set(key(path), Buffer.from(await response.arrayBuffer()));
+    },
+    async match(path) {
+      const bytes = files.get(key(path));
+      return bytes ? new Response(bytes) : undefined;
     }
-  },
-  async match(request) {
-    const bytes = entries.get(key(request));
-    return bytes ? new Response(bytes) : undefined;
-  }
-};
-const mediaFiles = new Map();
-const keys = files => [...files.keys()].map(path => new LocalRequest(path));
-cache.keys = async () => keys(entries);
-const media = {
-  keys: async () => keys(mediaFiles),
-  async put(path, response) {
-    mediaFiles.set(key(path), Buffer.from(await response.arrayBuffer()));
-  },
-  async match(path) {
-    const bytes = mediaFiles.get(key(path));
-    return bytes ? new Response(bytes) : undefined;
-  }
-};
-const store = new Map([['rc-assets-v1',media],['rc-core-' + manifest.ver,cache]]);
+  };
+}
+const mediaFiles = new Map(), media = fileCache(mediaFiles);
+const previous = new Map([
+  [key('js/main.js'), Buffer.from('old build')],
+  [key('css/gallery.css'), read('css/gallery.css')]
+]);
+const store = new Map([['rc-assets-v1',media],['rc-core-' + manifest.ver,fileCache(entries)],
+  ['rc-core-stale',fileCache(previous)]]);
 const caches = {
   open: async name => store.get(name),
   has: async name => store.has(name),
-  delete: async name => removed.push(name),
-  keys: async () => ['rc-core-stale',...store.keys(),'other-app']
+  delete: async name => { removed.push(name); store.delete(name); },
+  keys: async () => [...store.keys(),'other-app']
 };
-let active = false, removed = [];
+const coreDownloads = [];
+let active = false, installed = false, incomplete = true, removed = [];
 runInNewContext(read('sw.js').toString(), {
-  self: { addEventListener: (k, handler) => listeners[k] = handler, skipWaiting() {}, clients: { claim() { active = true; } } },
-  location: url, URL, Request: LocalRequest, Response,
-  setTimeout: fn => fn(), fetch: async () => { throw Error('offline'); },
-  caches
+  self: { addEventListener: (k, handler) => listeners[k] = handler,
+    skipWaiting() { installed = true; }, clients: { claim() { active = true; } } },
+  location: url, URL, Request: LocalRequest, Response, crypto, caches,
+  fetch: async request => {
+    if (active) throw Error('offline');
+    assert.equal(request.cache,'reload');
+    assert.ok(key(request).startsWith(url.pathname));
+    const path = key(request).slice(url.pathname.length);
+    if (incomplete) return new Response('old release');
+    coreDownloads.push(path);
+    return new Response(read(path));
+  }
 });
-for (const name of ['install','activate']) await new Promise(resolve => listeners[name]({waitUntil:resolve}));
+const send = name => new Promise(resolve => listeners[name]({waitUntil:resolve}));
+await assert.rejects(send('install'), /Incomplete release/);
+assert.equal(installed,false);
+assert.ok(store.has('rc-core-stale'));
+assert.equal(previous.get(key('js/main.js')).toString(), 'old build');
+incomplete = false;
+await send('install');
+assert.ok(installed);
+assert.ok(coreDownloads.includes('js/main.js'));
+assert.ok(!coreDownloads.includes('css/gallery.css'), 'reuse unchanged course files');
+assert.equal(coreDownloads.length, manifest.core.length - 1);
+await send('activate');
 assert.ok(active);
 assert.deepEqual(removed,['rc-core-stale']);
 const get = (path, options) => {
@@ -74,21 +86,23 @@ console.log('Offline worker returned all '+entries.size+' core files and bypasse
 
 // Run the app's downloader too. Interrupt a recording, resume, then disconnect.
 const recording = manifest.lazy.find(f => f.endsWith('.mp3'));
-let interrupt = true;
+let interrupt = true, truncated = false;
 const downloads = [], progress = [];
 const client = { onLine:true, serviceWorker:{ controller:{} } };
 Object.defineProperty(globalThis,'navigator',{value:client,configurable:true});
 Object.assign(globalThis, {
   window:globalThis, location:url, caches,
   dispatchEvent: evt => { if (evt.type==='rc-offline-progress') progress.push(evt.detail.done); },
-  fetch: async path => {
+  fetch: async (path, opts) => {
     if (path==='data/assets.json') return get(path);
+    assert.equal(opts.cache,'no-store');
     downloads.push(path);
+    if (truncated && path===recording) return new Response('incomplete');
     if (!client.onLine || (interrupt && path===recording)) throw Error('offline');
     return new Response(read(path));
   }
 });
-const { offlineStatus, downloadAll } = await import('../../js/offline.js');
+const { offlineStatus, downloadAll, registerSW } = await import('../../js/offline.js');
 assert.equal((await offlineStatus()).coreReady,true);
 assert.equal((await offlineStatus()).ready,false);
 const running = downloadAll();
@@ -122,3 +136,88 @@ client.serviceWorker.controller={};
 entries.delete(key('data/examples.json'));
 assert.equal((await offlineStatus()).ready,false);
 console.log('Verified '+manifest.lazy.length+' cached media files, audio ranges, download recovery and incomplete-copy warnings.');
+
+// Exercise the automatic triggers without touching a download button.
+const sw = client.serviceWorker, events = {};
+const listen = (key, handler) => { events[key] = handler; };
+let updates = 0, alerts = 0, completed;
+const reg = { active:{}, async update() { updates++; } };
+sw.addEventListener = listen;
+sw.register = async (path, opts) => {
+  assert.equal(path,'sw.js');
+  assert.equal(opts.updateViaCache,'none');
+  return reg;
+};
+client.connection = {saveData:true};
+Object.assign(globalThis, {
+  addEventListener: listen,
+  document:{hidden:false, addEventListener:listen, getElementById:id => ({hidden:id!=='ses'})},
+  setInterval() {},
+  dispatchEvent: evt => { if (evt.type==='rc-offline-status') completed?.(); }
+});
+async function automatic(trigger) {
+  downloads.length = 0;
+  // The controllerchange handler also announces the new version before it starts.
+  const finished = new Promise(resolve => { completed = resolve; });
+  trigger();
+  await finished;
+  completed = null;
+  await new Promise(resolve => setImmediate(resolve));
+}
+client.onLine = true;
+const painting = manifest.lazy.find(f => f.endsWith('/bg.webp'));
+mediaFiles.delete(key(painting));
+const oldHashes = JSON.parse(mediaFiles.get(key('__hashes')));
+delete oldHashes[recording]; // Legacy recording already on disk.
+mediaFiles.set(key('__hashes'),Buffer.from(JSON.stringify(oldHashes)));
+await automatic(() => registerSW(() => { alerts++; }));
+assert.deepEqual(downloads,['data/examples.json',painting]);
+assert.equal(updates,1);
+assert.equal((await offlineStatus()).ready,true);
+
+const oldRecording = Buffer.from('previous recording');
+mediaFiles.set(key(recording),oldRecording);
+oldHashes[recording] = 'old hash';
+mediaFiles.set(key('__hashes'),Buffer.from(JSON.stringify(oldHashes)));
+assert.equal((await offlineStatus()).ready,false);
+assert.equal(get(recording,{cache:'no-store'}),undefined, 'update requests must bypass stale responses');
+truncated = true;
+await automatic(events.visibilitychange);
+assert.deepEqual(downloads,[recording]);
+assert.deepEqual(mediaFiles.get(key(recording)),oldRecording);
+assert.equal((await offlineStatus()).ready,false);
+truncated = false;
+await automatic(events.online);
+assert.deepEqual(downloads,[recording]);
+assert.deepEqual(mediaFiles.get(key(recording)),read(recording));
+assert.equal((await offlineStatus()).ready,true);
+await automatic(() => events.pageshow({persisted:true}));
+assert.deepEqual(downloads,[], 'unchanged files should not be downloaded again');
+
+// Switch releases mid-download. The outstanding pass must revisit the new
+// manifest, and updated media must not wait for another launch.
+const more = manifest.lazy.find(f => f.endsWith('.mp3') && f!==recording);
+mediaFiles.delete(key(painting));
+const firstFetch = globalThis.fetch;
+let release;
+const blocked = new Promise(resolve => { release = resolve; });
+let started;
+const downloading = new Promise(resolve => { started = resolve; });
+globalThis.fetch = async (file,opts) => {
+  if (file===painting) { started(); await blocked; }
+  return firstFetch(file,opts);
+};
+downloads.length=0;
+events.online();
+await downloading;
+mediaFiles.delete(key(more));
+sw.controller = {};
+events.controllerchange();
+release();
+await downloadAll();
+assert.deepEqual(downloads,[painting,more]);
+assert.equal(alerts,1);
+assert.ok((await offlineStatus()).ready);
+await automatic(events.visibilitychange); // open study session blocks a reload
+assert.deepEqual(downloads,[]);
+console.log('Automatic launch, resume, reconnection, file replacement and mid-download updates passed.');

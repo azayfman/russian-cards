@@ -87,7 +87,7 @@ export const SECTIONS = () => [
   ['Hands-free', 'auto', () => [st('hfFront', 'Pause before the answer'), st('hfBack', 'Pause on the answer'), st('hfRepeat', 'Say each Russian word'), tog('hfEn', 'Read the English aloud too'), tog('hfLoop', 'Loop the deck')]],
   ['Offline and data', 'cloud', () => [
     `<div class="row"><i class="lead">${ic('cloud')}</i><span id="offl">Checking offline copy…<small id="offl2">The app keeps a full copy of itself on this phone.</small></span></div>`,
-    act('offline', 'Download everything now', 'Paintings and recordings, so nothing is missing without a signal', { icon: 'download' }),
+    act('offline', 'Save missing files now', 'The app automatically checks for updates when you open it online.', { icon: 'download' }),
     info('Saved on this device', (S.lastBackup ? 'Last backup ' + new Date(S.lastBackup).toLocaleDateString() : 'No backup yet') + '. Study data stays here unless you export or sync it. Save a backup before removing the app or clearing browser data.', 'shield'),
     act('syncDevices', 'Sync devices', 'Merge encrypted progress through a secret GitHub Gist', {icon:'swap'}),
     act('export', 'Export a backup', 'Everything: progress, settings, review history and your own cards', { icon: 'upload' }), act('import', 'Import a backup', '', { icon: 'download' }), st('backupDays', 'Remind me to back up every', '0 turns the reminder off'),

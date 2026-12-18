@@ -10,9 +10,11 @@ This page is the repository, where the code is kept. The app itself is at the ad
 
 ## Studying offline
 
-Open the installed app while connected and go to *Settings → Offline and data*. Select *Download everything now* and wait for **Everything is saved for offline use**. This checks the current course files, paintings and recordings. If the download stops, reconnect and run it again to save the remaining files.
+Open the installed app while connected. It saves the course, paintings and recordings automatically, including on mobile data. After the first download, the app checks for new or changed files each time you open it, return to it or reconnect. It can verify older recordings on the device without downloading them again. You can study during the update. New app versions take effect when you reopen the app.
 
-Cards, search, examples, adaptive practice, the mistake notebook, exams, progress and local backups work offline. For sentences and words without a recording, install a Russian voice on the device and test it offline in *Settings → Voice*. Optional device sync needs a connection. After an update, open the app online and check the offline status again before travelling.
+Before a trip, check *Settings → Offline and data* for **Everything is saved for offline use**. Keep the app open until the first download finishes. Interrupted downloads resume automatically. *Save missing files now* is an optional retry.
+
+Cards, search, examples, adaptive practice, the mistake notebook, exams, progress and local backups work offline. For sentences and words without a recording, install a Russian voice on the device and test it offline in *Settings → Voice*. Optional device sync needs a connection.
 
 ## What is in it
 
@@ -58,7 +60,7 @@ If a sync is interrupted, retry it. Local progress already merged stays on the d
 
 There is no build step for the app itself: it is plain HTML, CSS and JavaScript modules.
 
-After changing any file, run `python tools/build_site.py`. It stamps a version and links sentence examples in `data/examples.json` and rewrites `sw.js` and `data/assets.json`, which is what tells installed copies to update.
+After changing any file, run `python tools/build_site.py`. It links examples in `data/examples.json`, fingerprints the course and media files, and regenerates `sw.js` and `data/assets.json`. Commit both generated files with each update, including changes limited to recordings or paintings.
 
 The other scripts in `tools/` rebuild the data from its sources and are only needed when the content changes:
 

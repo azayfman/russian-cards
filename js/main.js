@@ -56,7 +56,7 @@ async function offlineRow() {
       : `${s.done} of ${s.total} files saved for offline use`;
     b.textContent = s.coreReady
       ? `${(s.bytes/1048576).toFixed(0)} MB including paintings and recordings. For offline dictation and listening, install a Russian voice on this device.`
-      : 'Keep the app open online until the course is saved. If needed, reopen the app and try again.';
+      : 'Keep the app open online. Downloads resume automatically when you reconnect.';
   } catch { a.firstChild.textContent = 'Could not verify the offline copy'; }
 }
 window.addEventListener('rc-offline-status',offlineRow);
@@ -321,6 +321,7 @@ window.addEventListener('rc-storage-full', () => toast('Storage is full', 'Expor
 // ----- boot
 async function boot() {
   initFx($('#bg'));
+  registerSW(toast);
   try { const a = await fetch('data/assets.json').then(r => r.ok ? r.json() : null).catch(() => null); if (a && a.themes) setAvail(a.themes); if (a && a.ver) window.__VER = a.ver; } catch (e) { }
   if (navigator.serviceWorker && navigator.serviceWorker.controller) fetch('__ver').then(r => r.ok ? r.text() : '').then(v => { if (/^\d{4}\.\d/.test(v)) window.__VER = v; }).catch(() => { });
   if (await restoreIfEmpty()) { location.reload(); return; }
@@ -332,7 +333,6 @@ async function boot() {
   if (!S.seen && !Object.keys(ST.cards).length) welcome(); else { if (!S.seen) setS('seen', 1); if (celebQ.length) setTimeout(showCeleb, 600); }
   if (S.fxTilt) enableTilt(true).then(ok => { if (ok) return; let tries = 0; const again = () => { if (!S.fxTilt || ++tries > 3) return document.removeEventListener('click', again); enableTilt(true).then(ok2 => { if (ok2) document.removeEventListener('click', again); }); }; document.addEventListener('click', again); });
   if (S.backupDays > 0 && Object.keys(ST.cards).length > 30 && Date.now() - (S.lastBackup || META.created || Date.now()) > S.backupDays * DAYMS && S.backupNag !== dkey()) { setS('backupNag', dkey()); setTimeout(() => toast('Time for a backup', 'Settings → Offline and data → Export a backup', 'shield'), 2500); }
-  registerSW(toast);
   // A home-screen app is rarely restarted: it comes back from the background, often on a new day. Bring the screen up to date then.
   let day = dkey(), away = 0;
   document.addEventListener('visibilitychange', () => {
