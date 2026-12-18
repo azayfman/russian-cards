@@ -2,6 +2,7 @@ import './shim.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { S, flush } from '../../js/store.js';
+import { collection } from '../../js/collection.js';
 import { THEMES, setAvail, palette } from '../../js/themes.js';
 import { findWorks, works, galleryWorks, toggleFavorite, favorites, rotationLabel, pickTheme } from '../../js/paintings.js';
 
@@ -11,7 +12,7 @@ assert.ok(THEMES.length >= 253);
 assert.equal(new Set(ids(THEMES)).size, THEMES.length);
 assert.deepEqual(ids(galleryWorks()), ids(THEMES));
 assert.deepEqual(ids(works).sort(), [...manifest.themes].sort());
-for (const path of ['css/gallery.css', 'js/gallery.js', 'js/paintings.js', 'js/collection.js', 'js/inspiraggio.js', 'js/offline-ui.js']) {
+for (const path of ['css/gallery.css', 'js/gallery.js', 'js/paintings.js', 'js/collection.js', 'js/offline-ui.js']) {
   assert.ok(manifest.core.includes(path), path);
 }
 for (const t of works) {
@@ -36,16 +37,14 @@ assert.deepEqual(ids(findWorks(works, monet)), ['impression-sunrise', 'woman-par
 assert.deepEqual(findWorks(works, { ...monet, style: 'Baroque' }), []);
 assert.equal(findWorks(works, { sort: 'old' })[0].id, 'pantocrator');
 assert.equal(findWorks(works, { sort: 'new' })[0].id, 'american-gothic');
-const series = findWorks(works, {series:'Inspiraggio'});
-assert.equal(series.length, 151);
-assert.deepEqual(search('Inspiraggio'), ids(series));
-assert.ok(search('Inspiraggio Босх').includes('delights'));
-assert.deepEqual(ids(findWorks(works, {series:'Inspiraggio', artist:'Ivan Shishkin'})), ['oak-grove']);
+assert.ok(search('Босх').includes('delights'));
+assert.ok(ids(findWorks(works, {artist:'Ivan Shishkin'})).includes('oak-grove'));
 assert.ok(search('Падший ангел').includes('fallen-angel'));
 const sources = readFileSync(new URL('../../themes/SOURCES.md', import.meta.url), 'utf8');
-for (const t of series) {
-  const ref = sources.split('\n').find(row => row.startsWith('| [') && row.includes('](' + t.id + '/bg.webp)'));
-  assert.ok(ref?.includes('commons.wikimedia.org/wiki/File') && ref.includes('youtube.com/watch?v='), t.id);
+const credits = sources.split('\n');
+for (const t of collection) {
+  const ref = credits.find(row => row.startsWith('| [') && row.includes('](' + t.id + '/bg.webp)'));
+  assert.ok(ref?.includes('commons.wikimedia.org/wiki/File'), t.id);
 }
 
 assert.deepEqual(favorites(), []);
