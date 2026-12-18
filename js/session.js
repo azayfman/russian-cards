@@ -97,7 +97,7 @@ export function record(card, g, o = {}) {
   const topic = ['cases','agree'].includes(s.mode) ? s.mode+'|'+q.label : MODES[s.mode].drill ? s.mode : null;
   s.hist.at(-1).tracking = track(target,skill,g>1 && !q.hints && !q.almost,{topic, test:s.mode==='test', other:q.other || other, you:attempt, expected:q.ans || (ru ? card.ru : card.en), context:q.label || s.mode});
   answerStep(s.opts.today, card.id, g > 1);
-  const first = L.n === 0; L.n++; if (g > 1) L.c++; if (applied) { if (wasNew) L.nw++; else if (prev.s === 2) L.rv++; }
+  const first = L.n === 0; L.n++; if (g > 1) L.c++; if (applied) { if (card.lex) { if (wasNew) L.lnw = (L.lnw || 0) + 1; else if (prev.s === 2) L.lrv = (L.lrv || 0) + 1; } else if (wasNew) L.nw++; else if (prev.s === 2) L.rv++; }
   L.t += Math.min(60, Math.round((now - s.last) / 1000)); s.last = now;
   if (real) logReview([now, card.id, g, prev ? prev.s || 0 : 0, applied && ST.cards[card.id].s === 2 ? ST.cards[card.id].i : 0, ms, s.mode, prev ? prev.i || 0 : 0]);
   META.tot.n = (META.tot.n || 0) + 1; const h = new Date().getHours(); if (h >= 22 || h < 4) META.tot.night = 1; if (h >= 4 && h < 7) META.tot.early = 1;

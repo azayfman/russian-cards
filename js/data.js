@@ -13,6 +13,7 @@ export let DICT = null;
 export const PRON = ['я', 'ты', 'он / она', 'мы', 'вы', 'они'], PSAY = ['я', 'ты', 'он', 'мы', 'вы', 'они'];
 export const CUSTOM0 = 1000;            // lesson numbers from here up are the user's own decks
 export const THEM0 = 101;               // thematic units are lessons 101..109
+export const LEXN = 900;                // every card of the OpenRussian dictionary (the Words tab) carries this lesson number
 
 const getJSON = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
 
@@ -72,9 +73,9 @@ export const ALL_LESSONS = () => D.mods.flatMap(m => m[1]);
 export const REV = n => (D.lessons[n] || {}).rev;
 export const customDecks = () => [{ id: CUSTOM0, name: 'My cards' }, ...ST.decks];
 export const isCustom = n => n >= CUSTOM0;
-export const lessonLabel = n => isCustom(n) ? '★' : n >= THEM0 ? 'T' + (n - 100) : String(n);
-export const lessonShort = n => isCustom(n) ? 'mine' : n >= THEM0 ? 'T' + (n - 100) : 'L' + n;
-export function lessonName(n) { if (isCustom(n)) { const d = customDecks().find(d => d.id === n); return d ? d.name : 'My cards'; } return (D.lessons[n] || {}).en || 'Lesson ' + n; }
+export const lessonLabel = n => isCustom(n) ? '★' : n === LEXN ? 'OR' : n >= THEM0 ? 'T' + (n - 100) : String(n);
+export const lessonShort = n => isCustom(n) ? 'mine' : n === LEXN ? 'dict' : n >= THEM0 ? 'T' + (n - 100) : 'L' + n;
+export function lessonName(n) { if (n === LEXN) return 'Dictionary'; if (isCustom(n)) { const d = customDecks().find(d => d.id === n); return d ? d.name : 'My cards'; } return (D.lessons[n] || {}).en || 'Lesson ' + n; }
 export const lessonRu = n => (D.lessons[n] || {}).ru || '';
 export const modOf = n => D.mods.findIndex(m => m[1].includes(n));
 export const hasVocab = n => !!(byL[n] && byL[n].length);

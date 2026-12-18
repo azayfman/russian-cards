@@ -25,8 +25,11 @@ import { COACH_ACT } from './coach.js';
 import { mergeStages } from './adaptive.js';
 import { mergeEvidence } from './learning.js';
 import { TODAY_ACT, todayHooks } from './today.js';
+import { renderLex, LEX_ACT, lexHooks, lexBusy } from './lexui.js';
+import { TR_ACT, trHooks, trBusy } from './translate.js';
 
-VIEWS.cards = renderCards; VIEWS.stats = renderStats; VIEWS.set = renderSettings; VIEWS.lab = renderLab;
+VIEWS.cards = renderCards; VIEWS.stats = renderStats; VIEWS.set = renderSettings; VIEWS.lab = renderLab; VIEWS.lex = renderLex;
+lexHooks.refresh = refreshView; lexHooks.tab = () => TAB; trHooks.refresh = refreshView; trHooks.tab = () => TAB;
 labHooks.refresh = refreshView; labHooks.tab = () => TAB;
 hooks.refresh = refreshView; hooks.openCard = openCard; hooks.openDeck = openDeck;
 // Run the same session again: the same cards (rebuilt when the session knows how), freshly shuffled for the quiz modes.
@@ -37,7 +40,7 @@ hooks.restart = () => { const s = SES; if (s) rerun(s); };
 const MODE_KEYS = { numbers: ['numKind', 'numMax', 'drillN'], cases: ['caseMode', 'caseSet', 'drillN'], agree: ['caseMode', 'caseSet', 'drillN'], past: ['caseMode', 'drillN'], match: ['matchPairs'], blitz: ['blitzSec'], learn: ['mcN', 'mcSame'], listen: ['listenBy', 'mcN'], write: ['typeDir', 'kbd'], test: ['testN'], stress: ['drillN'], spell: ['drillN', 'kbd'], gender: ['drillN'], pairs: ['drillN'], cloze: ['drillN'], build: ['drillN'], dictation: ['drillN', 'rate'], speak: ['drillN'], alphabet: ['drillN'], script: ['mcN', 'drillN'], auto: ['hfFront', 'hfBack', 'hfRepeat', 'hfEn', 'hfLoop'], review: ['typeInReview', 'revealFirst', 'fourBtn'], cards: ['typeInReview', 'revealFirst', 'fourBtn'] };
 hooks.modeOptions = mode => { const keys = MODE_KEYS[mode]; if (!keys) return ''; const all = SECTIONS().flatMap(g => g[2]().filter(Boolean)); return keys.map(k => all.find(r => r.includes(`data-k="${k}"`)) || '').join(''); };
 const RESTART_KEYS = new Set(['numKind', 'numMax', 'drillN', 'caseMode', 'caseSet', 'matchPairs', 'blitzSec', 'mcN', 'mcSame', 'listenBy', 'typeDir', 'kbd', 'testN', 'typeInReview', 'revealFirst', 'fourBtn']);
-const TABS = ['home', 'course', 'lab', 'cards', 'stats', 'set'];
+const TABS = ['home', 'course', 'lab', 'lex', 'cards', 'stats', 'set'];
 function showTab(v) {
   setTab(v); for (const k of TABS) $('#v-' + k).hidden = k !== v; $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('.tabbar').style.setProperty('--ti', TABS.indexOf(v));
   window.scrollTo(0, 0); const el = $('#v-' + v); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; refreshView(); if (v === 'set') offlineRow();
@@ -255,7 +258,7 @@ const ACT = {
   wtog(el) { el.classList.toggle('on'); sfx(el.classList.contains('on') ? 'on' : 'off'); hap(); },
   wgo() { const know = $('#wknow').classList.contains('on'); S.cur = +$('#wcur').value || S.cur; S.lessons = [S.cur]; S.types.c = $('#wverb').classList.contains('on'); S.ambience = $('#wamb').classList.contains('on'); if (know) markKnown(earlier(), true); S.seen = 1; save('both'); closeSheet(); sfx('done'); confetti(70); ambience(); },
 };
-Object.assign(ACT, CONTRAST_ACT, COACH_ACT, LAB_ACT, ICON_ACT, TODAY_ACT);
+Object.assign(ACT, CONTRAST_ACT, COACH_ACT, LAB_ACT, ICON_ACT, TODAY_ACT, LEX_ACT, TR_ACT);
 // Refresh once when a learning step becomes due, even if Study stays open.
 let dueTimer;
 window.addEventListener('rc-next-due', e => {

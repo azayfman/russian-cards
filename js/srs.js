@@ -130,7 +130,7 @@ export function reviewQueue() {
   const sel = deckCards({ lessons: S.lessons, types: S.types, extras: S.extras }, { filter: studyable }), inSel = new Set(sel.map(c => c.id));
   let base = sel;
   if (S.revAll && S.srs && S.lessons.length) {     // cards started earlier in lessons outside the deck still come back when due
-    const rest = []; for (const id in ST.cards) { const s = ST.cards[id], c = CARDS[id]; if (!c || !s.s || s.su || inSel.has(id) || !S.types[c.t] || (c.k === 2 && !S.extras) || (c.k === 1 && !S.subs)) continue; rest.push(c); }
+    const rest = []; for (const id in ST.cards) { const s = ST.cards[id], c = CARDS[id]; if (!c || c.lex || !s.s || s.su || inSel.has(id) || !S.types[c.t] || (c.k === 2 && !S.extras) || (c.k === 1 && !S.subs)) continue; rest.push(c); }
     base = sel.concat(rest);
   }
   let nextDue = Infinity;
