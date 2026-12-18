@@ -7,11 +7,11 @@ import { findWorks, works, galleryWorks, toggleFavorite, favorites, rotationLabe
 
 const manifest = JSON.parse(readFileSync(new URL('../../data/assets.json', import.meta.url)));
 const ids = pool => pool.map(t => t.id);
-assert.ok(THEMES.length >= 102);
+assert.ok(THEMES.length >= 253);
 assert.equal(new Set(ids(THEMES)).size, THEMES.length);
 assert.deepEqual(ids(galleryWorks()), ids(THEMES));
 assert.deepEqual(ids(works).sort(), [...manifest.themes].sort());
-for (const path of ['css/gallery.css', 'js/gallery.js', 'js/paintings.js', 'js/collection.js']) {
+for (const path of ['css/gallery.css', 'js/gallery.js', 'js/paintings.js', 'js/collection.js', 'js/inspiraggio.js', 'js/offline-ui.js']) {
   assert.ok(manifest.core.includes(path), path);
 }
 for (const t of works) {
@@ -34,8 +34,19 @@ assert.ok(search('Куинджи').includes('dnieper'));
 const monet = { style: 'Impressionism', artist: 'Claude Monet', century: '19th century' };
 assert.deepEqual(ids(findWorks(works, monet)), ['impression-sunrise', 'woman-parasol']);
 assert.deepEqual(findWorks(works, { ...monet, style: 'Baroque' }), []);
-assert.equal(findWorks(works, { sort: 'old' })[0].id, 'lamentation');
-assert.equal(findWorks(works, { sort: 'new' })[0].id, 'maslenitsa');
+assert.equal(findWorks(works, { sort: 'old' })[0].id, 'pantocrator');
+assert.equal(findWorks(works, { sort: 'new' })[0].id, 'american-gothic');
+const series = findWorks(works, {series:'Inspiraggio'});
+assert.equal(series.length, 151);
+assert.deepEqual(search('Inspiraggio'), ids(series));
+assert.ok(search('Inspiraggio Босх').includes('delights'));
+assert.deepEqual(ids(findWorks(works, {series:'Inspiraggio', artist:'Ivan Shishkin'})), ['oak-grove']);
+assert.ok(search('Падший ангел').includes('fallen-angel'));
+const sources = readFileSync(new URL('../../themes/SOURCES.md', import.meta.url), 'utf8');
+for (const t of series) {
+  const ref = sources.split('\n').find(row => row.startsWith('| [') && row.includes('](' + t.id + '/bg.webp)'));
+  assert.ok(ref?.includes('commons.wikimedia.org/wiki/File') && ref.includes('youtube.com/watch?v='), t.id);
+}
 
 assert.deepEqual(favorites(), []);
 assert.equal(rotationLabel(), 'All paintings');

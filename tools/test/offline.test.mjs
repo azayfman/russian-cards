@@ -36,11 +36,14 @@ const caches = {
   delete: async name => { removed.push(name); store.delete(name); },
   keys: async () => [...store.keys(),'other-app']
 };
-const coreDownloads = [];
+const coreDownloads = [], installProgress = [];
 let active = false, installed = false, incomplete = true, removed = [];
 runInNewContext(read('sw.js').toString(), {
   self: { addEventListener: (k, handler) => listeners[k] = handler,
-    skipWaiting() { installed = true; }, clients: { claim() { active = true; } } },
+    skipWaiting() { installed = true; }, registration:{scope:url.href}, clients: {
+      async matchAll() { return [{url:url.href, postMessage:m => installProgress.push(m)}]; },
+      claim() { active = true; }
+    } },
   location: url, URL, Request: LocalRequest, Response, crypto, caches,
   fetch: async request => {
     if (active) throw Error('offline');
@@ -60,6 +63,8 @@ assert.equal(previous.get(key('js/main.js')).toString(), 'old build');
 incomplete = false;
 await send('install');
 assert.ok(installed);
+assert.equal(installProgress[0].done,0);
+assert.equal(installProgress.at(-1).done,installProgress.at(-1).total);
 assert.ok(coreDownloads.includes('js/main.js'));
 assert.ok(!coreDownloads.includes('css/gallery.css'), 'reuse unchanged course files');
 assert.equal(coreDownloads.length, manifest.core.length - 1);
@@ -221,3 +226,20 @@ assert.ok((await offlineStatus()).ready);
 await automatic(events.visibilitychange); // open study session blocks a reload
 assert.deepEqual(downloads,[]);
 console.log('Automatic launch, resume, reconnection, file replacement and mid-download updates passed.');
+
+// While an update is in flight the previous release may still be complete.
+const {indicator} = await import('../../js/offline-ui.js');
+const complete = {total:12, ready:true};
+const partialCopy = {total:12, ready:false};
+const download = {done:1, total:2};
+assert.equal(indicator(null, null, true).state, 'checking');
+assert.equal(indicator(complete, null, false).text, 'Ready offline');
+assert.equal(indicator(complete, download, true).text, 'Downloading');
+assert.equal(indicator(complete, download, true).percent, 50);
+assert.equal(indicator(complete, {...download, phase:'course'}, true).text, 'Saving app');
+assert.equal(indicator(partialCopy, {done:2, total:2}, true).percent, 99);
+assert.equal(indicator(complete, download, false).text, 'Download paused');
+assert.equal(indicator(partialCopy, null, false).text, 'Download paused');
+assert.equal(indicator(partialCopy, null, true).text, 'Offline copy pending');
+assert.equal(indicator({total:0}, null, true).text, 'Offline unavailable');
+console.log('Home offline indicator states and progress passed.');

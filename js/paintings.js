@@ -26,6 +26,16 @@ const subjects = {
   'last-day-pompeii':'volcano history', apotheosis:'battle skulls war'
 };
 const aliases = {
+  Caravaggio:'Караваджо Michelangelo Merisi da Caravaggio Italian',
+  'Hieronymus Bosch':'Иероним Босх Dutch Netherlandish', 'Franz von Stuck':'Франц фон Штук Stuck German',
+  'Francisco Goya':'Франсиско Гойя Spanish', 'Edvard Munch':'Эдвард Мунк Norwegian',
+  'William-Adolphe Bouguereau':'Вильям Адольф Бугро French', 'Alexandre Cabanel':'Александр Кабанель French',
+  'Nikolai Ge':'Николай Ге Nikolay Ghe Russian', 'John Atkinson Grimshaw':'Джон Эткинсон Гримшоу English',
+  'Gustave Doré':'Гюстав Доре French', 'William Blake':'Уильям Блейк English',
+  Michelangelo:'Микеланджело Буонарроти Italian', 'Sandro Botticelli':'Сандро Боттичелли Italian',
+  'Jan van Eyck':'Ян ван Эйк Flemish',
+  'John Everett Millais':'Джон Эверетт Милле British', 'Hugo Simberg':'Хуго Симберг Finnish',
+  'Arnold Böcklin':'Арнольд Бёклин Bocklin Boecklin Swiss', 'Gustave Courbet':'Гюстав Курбе French',
   'Jan Matejko':'Ян Матейко Станчик Stańczyk Poland Polish history',
   'John Martin':'Джон Мартин English British', 'Ivan Aivazovsky':'Иван Айвазовский Aivazovski seascape',
   'Ivan Shishkin and Konstantin Savitsky':'Иван Шишкин Константин Савицкий',
@@ -50,12 +60,12 @@ export const fold = text => String(text).toLowerCase().replace(/ё/g,'е').repla
 export const works = THEMES.map(t=>{
   const artist=t.artist.replace(/^after /,'');
   const style=t.style || styles[t.id] || (t.group==='Matejko'?'Historicism':'Romanticism');
-  const year=Number(t.year.match(/\d{4}/)?.[0]) || (artist==='Jan Matejko'?1862:1841);
+  const year=Number(t.year.match(/\d{3,4}/)?.[0]) || (t.id==='isleworth'?1500:t.id==='argus'?1880:artist==='Jan Matejko'?1862:1841);
   const century=Math.ceil(year/100)+'th century';
   const era=year<1400?'Medieval Middle Ages':year<1600?'Renaissance':year<1700?'Baroque':
     year<1800?'18th century':year<1860?'19th century':'Modern art';
   const text=fold([t.name,t.artist,t.year,year,style,century,Math.floor(year/100)*100+'s',
-    Math.floor(year/10)*10+'s',era,t.group,t.where,t.tags,t.note,aliases[artist],subjects[t.id],
+    Math.floor(year/10)*10+'s',era,t.group,t.series,t.where,t.tags,t.note,aliases[artist],subjects[t.id],
     artist==='John Martin' && t.id.startsWith('pandemonium')?'Pandemonium':'',
     t.artist!==artist?'remix reworking variation':''].join(' '));
   return {...t,style,artistKey:artist,yearNumber:year,century,text};
@@ -101,10 +111,10 @@ export function pickTheme(settings=S,pool=available(),day=dkey()) {
   if (settings===S && (before!==S.theme || S.themeRotate==='open')) save();
 }
 
-export function findWorks(pool,{query='',artist='',style='',century='',sort='',liked=false}={}) {
+export function findWorks(pool,{query='',artist='',style='',century='',sort='',liked=false,series=''}={}) {
   const tokens=fold(query).split(' ').filter(Boolean);
   const list=(liked?favorites(S,pool):pool).filter(t=>
-    (!artist || t.artistKey===artist) && (!style || t.style===style) &&
+    (!series || t.series===series) && (!artist || t.artistKey===artist) && (!style || t.style===style) &&
     (!century || t.century===century) && tokens.every(word=>t.text.includes(word)));
   if (sort==='title') list.sort((a,b)=>a.name.localeCompare(b.name));
   if (sort==='artist') list.sort((a,b)=>a.artistKey.localeCompare(b.artistKey)||a.yearNumber-b.yearNumber);

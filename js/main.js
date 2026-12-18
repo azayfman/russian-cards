@@ -18,6 +18,7 @@ import { pickTheme } from './paintings.js';
 import { themeSheet, artSheet, markActiveTheme, GALLERY_ACT } from './gallery.js';
 import { initFx, enableTilt } from './fx.js';
 import { offlineStatus, downloadAll, registerSW } from './offline.js';
+import { offlineRow } from './offline-ui.js';
 import { LAB_ACT, renderLab, labHooks, labOnSet, labBusy, labExport, labImport, labReset } from './lab.js';
 import { ICON_ACT, iconApply, iconExport, iconImport, iconClear, iconRestore } from './appicon.js';
 import { syncSheet } from './sync.js';
@@ -44,27 +45,6 @@ function showTab(v) {
   setTab(v); for (const k of TABS) $('#v-' + k).hidden = k !== v; $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('.tabbar').style.setProperty('--ti', TABS.indexOf(v));
   window.scrollTo(0, 0); const el = $('#v-' + v); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; refreshView(); if (v === 'set') offlineRow();
 }
-async function offlineRow() {
-  const a = $('#offl'), b = $('#offl2');
-  if (!a || !b) return;
-  try {
-    const s = await offlineStatus();
-    if (!a.isConnected) return;
-    a.firstChild.textContent = s.ready ? 'Everything is saved for offline use'
-      : !s.total ? 'Offline copy is not active in this browser'
-      : !s.coreReady ? 'Waiting for the offline course'
-      : `${s.done} of ${s.total} files saved for offline use`;
-    b.textContent = s.coreReady
-      ? `${(s.bytes/1048576).toFixed(0)} MB including paintings and recordings. For offline dictation and listening, install a Russian voice on this device.`
-      : 'Keep the app open online. Downloads resume automatically when you reconnect.';
-  } catch { a.firstChild.textContent = 'Could not verify the offline copy'; }
-}
-window.addEventListener('rc-offline-status',offlineRow);
-window.addEventListener('rc-offline-progress',e=>{
-  const a=$('#offl');
-  if (a) a.firstChild.textContent = `Saving paintings and recordings · ${e.detail.done} of ${e.detail.total}`;
-});
-
 // ----- data moves
 async function doExport(text, filename, title) {
   const bk = /backup/.test(filename);
@@ -329,7 +309,7 @@ async function boot() {
   try { await loadData(); } catch (e) { $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
   if (!LESSONS().includes(S.cur)) S.cur = 18; S.lessons = S.lessons.filter(n => byL[n] || isCustom(n));
   const used = useFreezes(); if (used) celebQ.push({ froze: used, st: streak() });
-  showTab('home'); prepSentences().catch(() => { });
+  showTab('home'); offlineRow(); prepSentences().catch(() => { });
   if (!S.seen && !Object.keys(ST.cards).length) welcome(); else { if (!S.seen) setS('seen', 1); if (celebQ.length) setTimeout(showCeleb, 600); }
   if (S.fxTilt) enableTilt(true).then(ok => { if (ok) return; let tries = 0; const again = () => { if (!S.fxTilt || ++tries > 3) return document.removeEventListener('click', again); enableTilt(true).then(ok2 => { if (ok2) document.removeEventListener('click', again); }); }; document.addEventListener('click', again); });
   if (S.backupDays > 0 && Object.keys(ST.cards).length > 30 && Date.now() - (S.lastBackup || META.created || Date.now()) > S.backupDays * DAYMS && S.backupNag !== dkey()) { setS('backupNag', dkey()); setTimeout(() => toast('Time for a backup', 'Settings → Offline and data → Export a backup', 'shield'), 2500); }

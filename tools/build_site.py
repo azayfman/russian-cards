@@ -73,13 +73,24 @@ async function install() {
   const previous = (await caches.keys()).find(k => k.startsWith('rc-core-') && k !== CORE);
   const source = previous && await caches.open(previous);
   const files = Object.entries(m.coreHashes);
-  let index = 0;
+  let index = 0, done = 0;
+  const windows = await self.clients.matchAll({type:'window', includeUncontrolled:true});
+  function progress() {
+    for (const page of windows) {
+      if (page.url.startsWith(self.registration.scope)) {
+        page.postMessage({type:'rc-course', done, total:files.length});
+      }
+    }
+  }
+  progress();
   async function copy() {
     while (index < files.length) {
       const [path, hash] = files[index++];
-      if (await matches(await target.match(path), hash)) continue;
-      const saved = source && await source.match(path);
-      await target.put(path, await matches(saved, hash) ? saved : await fresh(path, hash));
+      if (!await matches(await target.match(path), hash)) {
+        const saved = source && await source.match(path);
+        await target.put(path, await matches(saved, hash) ? saved : await fresh(path, hash));
+      }
+      if (++done % 5 === 0 || done === files.length) progress();
     }
   }
   await Promise.all(Array.from({length:6}, copy));

@@ -1,3 +1,5 @@
+import { inspiraggio } from './inspiraggio.js';
+
 // These profiles share the existing motion, audio and contrast controls.
 // Background, accent, secondary color, sounds, ambience, particles.
 const profiles = {
@@ -80,13 +82,18 @@ const paintings = [
   ["basket-apples","The Basket of Apples","Paul Cézanne","c. 1893","Post-Impressionism","ochre",0.49,"Корзина яблок. Try following the edge of the table across the folds of white cloth.","still life fruit apples"]
 ];
 
-export const collection = paintings.map(([id,name,artist,year,style,profile,focus,note,tags])=>{
+function makeTheme([id,name,artist,year,style,profile,focus,note,tags], series = '') {
   const [bg,acc,acc2,sound,amb,p] = profiles[profile];
   const fx = {p, pn:28, pc:[acc,'#f9e9cb'], glow:.15};
   if (profile==='mist'||profile==='dawn') fx.fog=[.11,acc];
   if (profile==='umber'||profile==='gold') fx.flick=.2;
-  if (['view-delft','rhone','temeraire','impression-sunrise','sierra'].includes(id)) fx.water=[.68,1,.27];
+  if (['view-delft','rhone','temeraire','impression-sunrise','sierra','genoese','wave','dresden','isle-dead'].includes(id)) fx.water=[.68,1,.27];
   const medium = style==='Ukiyo-e'?'Woodblock print':style==='Rinpa'?'Folding screens':'';
-  return {id,name,artist,year,style,group:style,where:medium,note,tags,focus,pan:.44,tone:'dark',
+  return {id,name,artist,year,style,group:style,series,where:medium,note,tags,focus,pan:.44,tone:'dark',
     card:['night','mist','blue'].includes(profile)?'glass':'parchment',bg,acc,acc2,sound,amb,fx};
-});
+}
+
+export const collection = [
+  ...paintings.map(row => makeTheme(row)),
+  ...inspiraggio.map(row => makeTheme(row, 'Inspiraggio'))
+];

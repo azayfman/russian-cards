@@ -4,12 +4,18 @@ import { sheet, sheetHead, currentTheme } from './ui.js';
 import { favorites, findWorks, galleryWorks, toggleFavorite, rotationLabel, works } from './paintings.js';
 import { hap, sfx } from './audio.js';
 
-const initial=()=>({query:'',liked:false,style:'',artist:'',century:'',sort:'',filters:false});
+const initial=()=>({query:'',liked:false,series:'',style:'',artist:'',century:'',sort:'',filters:false});
 let state=initial(), pool=[];
 const switches=['artist','style','century','sort'];
 const featured=['stanczyk','starry-night','great-wave','mona-lisa','ninth-wave','pearl-earring','wanderer','impression-sunrise','the-kiss','pine-forest','night-watch','dnieper','peaches','hunters','pandemonium','almond'];
 const label = t => t.artist+(t.year?' · '+t.year:'');
-const portraitTop={'mona-lisa':8,'pearl-earring':25,ermine:10,'straw-hat':12,cavalier:18,
+const portraitTop={
+  'world-light':12,salvator:22,flagellation:20,'death-girl':40,fiddle:21,unicorn:12,musician:16,
+  scream:52,pieta:17,napoleon:28,magdalene:22,cyclops:19,duchess:22,judith:36,'american-gothic':25,
+  durer:17,ginevra:15,ferronniere:17,medusa:35,vertumnus:18,'prado-lisa':15,isleworth:16,pantocrator:22,
+  'young-rembrandt':22,'bat-woman':26,nightmare:38,saturn:18,'young-faun':16,'hell-portrait':25,
+  'jane-grey':39,venus:30,goliath:17,maiden:45,legions:29,ventura:17,drawing:24,
+  lucifer:28,acrobats:31,apparition:40,mocking:18,'sistine-judgment':30,'isle-dead':53,'mona-lisa':8,'pearl-earring':25,ermine:10,'straw-hat':12,cavalier:18,
   adele:12,'the-kiss':20,'girl-reading':26,'unknown-woman':18,peaches:20,'woman-parasol':28,
   'christ-desert':26, 'prodigal-son':20, 'swan-princess':20, 'grey-wolf':30};
 const image = t => `<img loading="lazy" decoding="async" alt="" src="themes/${t.id}/thumb.webp" style="object-position:${t.focus*100}% ${portraitTop[t.id]??50}%">`;
@@ -50,8 +56,10 @@ function resetScroll() {
 function updateHeader() {
   const n=favorites().length;
   $('#favorite-total').textContent=n;
+  $('#gallery-liked').setAttribute('aria-label','Favorites '+n);
   $('#rotation-source').textContent=n?'From '+rotationLabel():'All paintings';
-  $('#gallery-all').setAttribute('aria-pressed',!state.liked);
+  $('#gallery-all').setAttribute('aria-pressed',!state.liked && !state.series);
+  $('#gallery-series').setAttribute('aria-pressed',!!state.series);
   $('#gallery-liked').setAttribute('aria-pressed',state.liked);
   const count=switches.filter(key=>state[key]).length;
   const f=$('#art-filters');
@@ -69,7 +77,7 @@ function renderResults(reset=true) {
   wall.classList.toggle('art-list',S.galleryView==='list');
   const filtered=state.query || switches.some(k=>state[k]);
   const empty=state.liked && !saved.size;
-  $('#art-result-count').textContent=filtered?results.length+' of '+(state.liked?saved.size:pool.length)+' works':'';
+  $('#art-result-count').textContent=filtered?results.length+' of '+(state.liked?saved.size:state.series?pool.filter(t=>t.series===state.series).length:pool.length)+' works':'';
   $('#art-summary').hidden=!filtered;
   wall.innerHTML=results.map(t=>card(t,saved)).join('') ||
     `<div class="art-empty">${ic(empty?'heart':'search')}<b>${empty?'No favorites yet':'No paintings found'}</b>
@@ -96,7 +104,8 @@ export function themeSheet(onClose) {
       <div class="search">${ic('search')}<input id="gallery-search" class="inp" type="search" autocomplete="off" placeholder="Title, artist, style, era…" aria-label="Search paintings"></div>
       <div class="art-toolbar">
         <button id="gallery-all" data-act="galleryTab">All ${pool.length}</button>
-        <button id="gallery-liked" data-act="galleryTab">${ic('heart')}Favorites <span id="favorite-total"></span></button>
+        <button id="gallery-series" data-act="galleryTab">Inspiraggio</button>
+        <button id="gallery-liked" data-act="galleryTab">${ic('heart')}<span class="liked-caption">Favorites</span> <span id="favorite-total"></span></button>
         <button id="art-filters" data-act="galleryFilter" aria-controls="gallery-controls" aria-label="Filters and sorting">${ic('sliders')}<span id="filter-count"></span></button>
         <button id="gallery-layout" data-act="galleryLayout"></button>
       </div>
@@ -110,12 +119,16 @@ export function themeSheet(onClose) {
   </div>`,onClose,{push:!$('#sheet').hidden});
   renderResults();
 }
+const credit = {
+  maiden: 'Photograph by Rama, Musée d’Orsay. WebP, preview and depth adaptations under CC BY-SA 2.0 France.',
+  chloroform: 'Wellcome Collection, V0017053. WebP, preview and depth adaptations under CC BY 4.0.'
+};
 export function artSheet() {
   const t=works.find(x=>x.id===currentTheme().id);
   sheet(`${sheetHead('The painting')}<div class="artview" id="artview"><img src="themes/${t.id}/bg.webp" alt="${esc(t.name)} by ${esc(t.artist)}"></div>
     <div class="artcap"><div class="art-title"><b>${esc(t.name)}</b>${heart(t,favorites().some(f=>f.id===t.id))}</div>
-    ${esc(label(t))}<div class="art-facts">${esc([t.style,t.where].filter(Boolean).join(' · '))}</div>
-    <p>${esc(t.note)}</p><small>Swipe to look around. The original work is in the public domain.</small></div>`,null,{push:true});
+    ${esc(label(t))}<div class="art-facts">${esc([t.style,t.where,t.series].filter(Boolean).join(' · '))}</div>
+    <p>${esc(t.note)}</p><small>Swipe to look around. ${esc(credit[t.id] || 'The original work is in the public domain.')}</small></div>`,null,{push:true});
   const go=()=>{const v=$('#artview');if (v) v.scrollLeft=(v.scrollWidth-v.clientWidth)*t.focus;};
   requestAnimationFrame(go);
   $('#artview img').addEventListener('load',go);
@@ -140,12 +153,16 @@ document.addEventListener('change',e=>{
   renderResults();
 });
 export const GALLERY_ACT={
-  galleryTab(el){state.liked=el.id==='gallery-liked';renderResults();},
+  galleryTab(el){
+    state.liked=el.id==='gallery-liked';
+    state.series=el.id==='gallery-series'?'Inspiraggio':'';
+    renderResults();
+  },
   galleryFilter(){state.filters=!state.filters;updateHeader();resetScroll();},
   galleryLayout(){setS('galleryView',S.galleryView==='list'?'grid':'list');renderResults();},
   galleryClear(){
     const liked=state.liked && favorites().length>0;
-    state={...initial(),liked};
+    state={...initial(),liked,series:state.series};
     $('#gallery-search').value='';
     for (const el of $$('[data-art-filter]')) el.value='';
     renderResults();

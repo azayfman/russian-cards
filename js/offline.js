@@ -36,7 +36,25 @@ export function registerSW(toast) {
       if (registration.active && !registration.installing) await registration.update();
     })().catch(() => { registration = null; }).finally(() => { checking = null; });
   }
+  // A new worker stages the course before it can control this page.
+  let installer;
+  const course = detail => window.dispatchEvent(new CustomEvent('rc-course-progress', {detail}));
+  sw.addEventListener('message', e => {
+    if (e.data?.type !== 'rc-course' || e.source?.state !== 'installing') return;
+    if (installer !== e.source) {
+      installer = e.source;
+      installer.addEventListener('statechange', () => {
+        if (installer === e.source && ['redundant','activated'].includes(installer.state)) {
+          installer = null;
+          course(null);
+        }
+      });
+    }
+    course({phase:'course',done:e.data.done,total:e.data.total});
+  });
   sw.addEventListener('controllerchange', () => {
+    installer = null;
+    course(null);
     notify();
     sync();
     if (!had || pending) return;
@@ -120,8 +138,9 @@ async function downloadPass() {
   const cache = await caches.open(ASSETS);
   const {saved, hashes, todo} = await inventory(cache, m);
   const total = m.lazy.length;
-  let done = total - todo.length, i = 0;
-  const progress = () => window.dispatchEvent(new CustomEvent('rc-offline-progress', {detail:{done,total}}));
+  const start = total - todo.length;
+  let done = start, i = 0;
+  const progress = () => window.dispatchEvent(new CustomEvent('rc-offline-progress', {detail:{done,total,start}}));
   async function worker() {
     while (i < todo.length && navigator.onLine !== false && controller === navigator.serviceWorker.controller) {
       const f = todo[i++], expected = m.hashes[f];
@@ -131,7 +150,7 @@ async function downloadPass() {
         }
         hashes[f] = expected;
         done++;
-        if (done % 10 === 0) progress();
+        if ((done - start) % Math.max(1, Math.floor(todo.length / 100)) === 0) progress();
       } catch { /* Keep the previous file and retry only unfinished work. */ }
     }
   }
