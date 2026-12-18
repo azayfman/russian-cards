@@ -40,7 +40,7 @@ x At Uncle Kolya's, and back on Saturday morning. // Saturday is when the uncle 
 = On Thursday 14 March, from 9:00 to 17:00, there will be no hot water in our building. The cold water will be turned off for one hour only, from 13:00 to 14:00. The reason is the repair of pipes in the basement.
 = Please draw drinking water in advance. The elevator is working as usual that day. If the work finishes earlier, the water will be turned on at once.
 = The management company
-* жилец — resident, tenant; отключить — to turn off, cut off; причина — reason; ремонт — repair; труба — pipe; подвал — basement; заранее — in advance; набрать воду — to fill up with water; питьё — drinking; лифт — lift, elevator; как обычно — as usual; включить — to turn on; управляющая компания — building management company; уважаемый — dear, respected
+* жилец — resident, tenant; отключить — to turn off, cut off; причина — reason; ремонт — repair; труба — pipe; подвал — basement; заранее — in advance; набрать воду — to fill up with water; питьё — drinking; лифт — elevator; как обычно — as usual; включить — to turn on; управляющая компания — building management company; уважаемый — dear, respected
 ? [detail] During which hours will the building have no water at all?
 + From one to two in the afternoon. // Only in that hour are both hot and cold off: «холодную воду отключат только на один час».
 ~ For a short time in the middle of the day. // True, but the notice gives the exact hour.
@@ -78,7 +78,7 @@ x It is being repaired together with the pipes. // Only pipes are being repaired
 Если вы его видели, позвоните, пожалуйста, в любое время. Нашедшему — вознаграждение. Очень ждём: дочка плачет каждый вечер.
 Семья Орловых, телефон 555-01-42
 = Lost cat!
-= On 15 May a gray cat called Dym went missing in the yard of building 8 on Sadovaya Street. He is three years old. He has a red collar round his neck, and the tip of his left ear is missing. He is a house cat and is not afraid of people, but he will not let strangers pick him up.
+= On 15 May a gray cat called Dym went missing in the yard of building 8 on Sadovaya Street. He is three years old. He has a red collar around his neck, and the tip of his left ear is missing. He is a house cat and is not afraid of people, but he will not let strangers pick him up.
 = If you have seen him, please call at any time. There is a reward for the finder. We are waiting anxiously: our daughter cries every evening.
 = The Orlov family, telephone 555-01-42
 * пропасть — to go missing; двор — yard; серый — gray; кличка — (pet's) name; шея — neck; ошейник — collar; ухо — ear; кончик — tip; домашний — domestic, house (pet); бояться — to be afraid of; чужой — someone else's, a stranger's; нашедшему — to the finder; вознаграждение — reward; плакать — to cry; дым — smoke
@@ -163,7 +163,7 @@ x None. // The first two days of January are days off.
 = Please buy me some still water. Don't get popcorn: I'm on a diet. I'll pay you back when we meet.
 * планы меняются — plans are changing; успевать — to make it, be in time; начальник — boss; отчёт — report; кинотеатр — cinema; зал — auditorium, hall; переслать — to forward; реклама — advertisements; газ — gas, fizz; попкорн — popcorn; диета — diet; отдать — to give back; при встрече — when we meet
 ? [infer] When does the writer expect to reach her seat?
-+ After 18:40 but before the film itself begins. // The ten minutes of adverts are why she says «я успею».
++ After 18:40 but before the film itself begins. // The ten minutes of ads are why she says «я успею».
 ~ A little late. // True, but she explains why being late will not matter.
 - By six, as first planned. // «Я не успеваю к шести».
 x After the film is over. // She says she will make it.
@@ -193,37 +193,37 @@ x The cinema tickets. // The writer already has them.
 x She will wait at the entrance until the writer arrives. // They are to meet inside.
 ^ Билеты у меня в телефоне, я перешлю тебе твой
 
-@ Сдаётся квартира | объявление | Apartment to let
+@ Сдаётся квартира | объявление | Apartment for rent
 Сдаётся двухкомнатная квартира на третьем этаже пятиэтажного дома. Лифта нет. До метро десять минут пешком.
 В квартире есть холодильник, стиральная машина и новая плита. Мебель только на кухне и в одной комнате. Окна выходят во двор, поэтому тихо.
 Цена — 40 тысяч рублей в месяц плюс счёт за электричество. Вода и отопление входят в цену. Сдаём на длительный срок, семье без животных. Студентов просим не беспокоить.
 Звонить после 19:00, спросить Ирину.
-= A two-room apartment is to let on the third floor of a five-story building. There is no elevator. The metro is ten minutes' walk away.
+= A two-room apartment is for rent on the third floor of a five-story building. There is no elevator. The metro is ten minutes' walk away.
 = The apartment has a refrigerator, a washing machine and a new stove. There is furniture only in the kitchen and in one room. The windows look onto the yard, so it is quiet.
-= The price is 40 thousand rubles a month plus the electricity bill. Water and heating are included in the price. We are letting for a long term, to a family without pets. Students need not apply.
+= The price is 40 thousand rubles a month plus the electricity bill. Water and heating are included in the price. We are renting it out long-term, to a family without pets. Students need not apply.
 = Call after 19:00 and ask for Irina.
-* сдаваться — to be let; двухкомнатный — two-room; этаж — floor, story; пятиэтажный — five-story; лифт — lift; пешком — on foot; холодильник — refrigerator; стиральная машина — washing machine; плита — stove; мебель — furniture; выходить во двор — to look onto the yard; счёт — bill; электричество — electricity; отопление — heating; входить в цену — to be included in the price; длительный срок — long term; животное — animal, pet; беспокоить — to bother
+* сдаваться — to be for rent; двухкомнатный — two-room; этаж — floor, story; пятиэтажный — five-story; лифт — elevator; пешком — on foot; холодильник — refrigerator; стиральная машина — washing machine; плита — stove; мебель — furniture; выходить во двор — to look onto the yard; счёт — bill; электричество — electricity; отопление — heating; входить в цену — to be included in the price; длительный срок — long term; животное — animal, pet; беспокоить — to bother
 ? [num] What will a tenant pay each month?
 + Forty thousand rubles and, on top of that, the electricity used. // «Плюс счёт за электричество»; water and heating are already inside the forty.
-~ At least forty thousand rubles. // True, but the advert says exactly what is added.
+~ At least forty thousand rubles. // True, but the ad says exactly what is added.
 - Forty thousand rubles, plus water, heating and electricity on top. // Water and heating «входят в цену».
 x Forty thousand rubles for everything. // Electricity is charged separately.
 ^ Цена — 40 тысяч рублей в месяц плюс счёт за электричество | Вода и отопление входят в цену
 ? [infer] Who is the most suitable tenant?
 + A couple with a child who plan to stay for several years. // A family, long term, no pets.
-~ A family. // True, but the advert adds two more conditions: long term and no animals.
+~ A family. // True, but the ad adds two more conditions: long term and no animals.
 - A family with a small dog who need a place for a year or more. // «Без животных» rules them out.
 x Two students for the academic year. // «Студентов просим не беспокоить».
 ^ Сдаём на длительный срок, семье без животных
 ? [detail] How is the apartment furnished?
 + Partly: the kitchen and one of the two rooms. // «Только на кухне и в одной комнате».
-~ There is some furniture. // True, but the advert says where.
+~ There is some furniture. // True, but the ad says where.
 - Fully, with new furniture in every one of the rooms. // Only the stove is called new, and one room is empty.
 x Not at all. // The kitchen and one room are furnished.
 ^ Мебель только на кухне и в одной комнате
 ? [cause] Why is the apartment quiet?
 + Its windows face the yard, not the street. // «Поэтому» links the two.
-~ Because of where its windows look. // True, but vaguer than the advert.
+~ Because of where its windows look. // True, but vaguer than the ad.
 - Because it is on the top floor. // It is on the third floor of five.
 x Because it is a long way from the metro and the road. // The metro is ten minutes away, and that is not given as the reason.
 ^ Окна выходят во двор, поэтому тихо
@@ -264,27 +264,27 @@ x Book a table in advance. // Booking is advised for another reason.
 ^ в день рождения мы дарим его бесплатно — покажите паспорт
 ? [cause] Why does the café advise booking?
 + It is crowded at lunchtime. // «В обед у нас много гостей».
-~ So as to be sure of a table. // True, but the advert gives the reason behind it.
+~ So as to be sure of a table. // True, but the ad gives the reason behind it.
 - Because the lunch is served only by reservation. // Booking is «лучше», not required.
 x Because the café is closed on weekends. // On weekends the ordinary menu applies.
 ^ в обед у нас много гостей
 ? [detail] What happens at the café on a Sunday?
 + It is open, but only with the ordinary menu. // «Бизнес-ланча нет, работает обычное меню».
-~ There is no business lunch. // True, but the advert adds what there is instead.
+~ There is no business lunch. // True, but the ad adds what there is instead.
 - It is closed. // The ordinary menu «работает».
 x It serves only fish. // That is Friday.
 ^ По субботам и воскресеньям бизнес-ланча нет, работает обычное меню
 
-@ Экскурсия для шестых классов | объявление | An excursion for the sixth forms
+@ Экскурсия для шестых классов | объявление | An excursion for the sixth-graders
 Внимание, шестые классы!
 В субботу, 12 октября, состоится экскурсия в Музей космонавтики. Автобус отходит от школы в 8:30 и ждать никого не будет. Вернёмся примерно к трём часам дня.
 Стоимость — 600 рублей: это автобус и билет в музей. Обед не входит, возьмите с собой бутерброды и воду. Деньги и письменное согласие родителей нужно сдать классному руководителю до среды.
 Без согласия родителей на экскурсию не берём, даже если деньги сданы. Одевайтесь тепло: часть экскурсии проходит на улице.
-= Attention, sixth forms!
+= Attention, sixth-graders!
 = On Saturday 12 October there will be an excursion to the Museum of Cosmonautics. The bus leaves from the school at 8:30 and will not wait for anyone. We will be back at about three in the afternoon.
-= The cost is 600 rubles: that is the bus and the museum ticket. Lunch is not included; bring sandwiches and water. Money and written parental consent must be handed to the form teacher by Wednesday.
+= The cost is 600 rubles: that is the bus and the museum ticket. Lunch is not included; bring sandwiches and water. Money and written parental consent must be handed to the homeroom teacher by Wednesday.
 = Without parental consent we do not take anyone on the excursion, even if the money has been paid. Dress warmly: part of the excursion takes place outdoors.
-* внимание — attention; состояться — to take place; экскурсия — excursion; космонавтика — cosmonautics, space travel; отходить — to depart; примерно — approximately; стоимость — cost; бутерброд — sandwich; письменный — written; согласие — consent; сдать — to hand in; классный руководитель — form teacher; одеваться — to dress; проходить — to take place
+* внимание — attention; состояться — to take place; экскурсия — excursion; космонавтика — cosmonautics, space travel; отходить — to depart; примерно — approximately; стоимость — cost; бутерброд — sandwich; письменный — written; согласие — consent; сдать — to hand in; классный руководитель — homeroom teacher; одеваться — to dress; проходить — to take place
 ? [infer] A pupil hands in 600 rubles on Tuesday but brings no note from home. What happens?
 + He stays behind: money alone is not enough. // «Без согласия родителей на экскурсию не берём, даже если деньги сданы».
 ~ He has a problem. // True, but the notice states the outcome plainly.
@@ -310,7 +310,7 @@ x He can join the group at three o'clock. // Three o'clock is when the group ret
 x Because the museum is closed and the tour is all outside. // Only «часть» is outdoors.
 ^ часть экскурсии проходит на улице
 ? [seq] By when, and to whom, must everything be handed in?
-+ To the form teacher, by Wednesday. // «Классному руководителю до среды».
++ To the homeroom teacher, by Wednesday. // «Классному руководителю до среды».
 ~ To a teacher, before the trip. // True, but the day and the person are named.
 - To the bus driver, on Saturday morning. // Nothing is handed in on the day.
 x To the museum, by 12 October. // The school collects the money, not the museum.
@@ -392,13 +392,13 @@ x To the bench by the fountain. // That is merely where it was found.
 ? [detail] How can the phone be recognized?
 + Black, in a blue case, with a crack in the top right corner of the screen. // All three marks are given.
 ~ By its color and its case. // True, but the crack is the most particular mark.
-- Blue, in a black case. // The colors are the other way round.
+- Blue, in a black case. // The colors are the other way around.
 x By the owner's name on the back. // No name is mentioned.
 ^ найден чёрный телефон в синем чехле | Экран немного разбит в правом верхнем углу
 ? [detail] When is the café open?
 + Daily, from ten in the morning until ten at night. // «Каждый день с десяти до десяти».
 ~ Every day. // True, and the hours are given too.
-- Only on Sunday evenings, which is when the phone was found. // Sunday evening is when the phone was found.
+- Only on Sunday evenings, which is when the phone was found. // The café is open every day from ten to ten; Sunday evening is only when the phone was found.
 x From ten to two. // The hours are ten to ten.
 ^ Мы работаем каждый день с десяти до десяти
 
@@ -415,7 +415,7 @@ x From ten to two. // The hours are ten to ten.
 = Please put the mail on the table in the hallway. If the internet repairman comes, let him in, but do not leave him alone in the apartment.
 = Afterwards keep the key until we arrive. We will bring you a present from the sea!
 = Lena and Igor
-* согласиться — to agree; уезжать — to leave; поливать — to water; через день — every other day; раз в неделю — once a week; кормить — to feed; почта — post, mail; прихожая — hallway; мастер — repairman; пустить — to let in; оставлять — to leave; приезд — arrival
+* согласиться — to agree; уезжать — to leave; поливать — to water; через день — every other day; раз в неделю — once a week; кормить — to feed; почта — mail; прихожая — hallway; мастер — repairman; пустить — to let in; оставлять — to leave; приезд — arrival
 ? [detail] How often should the big plant in the room be watered?
 + Once a week, because too much water harms it. // «Только раз в неделю: он не любит много воды».
 ~ Less often than the kitchen flowers. // True, but the note gives the exact rhythm.
@@ -455,10 +455,10 @@ x On a business trip to another country. // Nothing suggests work or abroad.
 Совет дома
 = Dear residents of building No. 12!
 = On Wednesday 20 April at 19:00 a meeting will be held in the yard by the first entrance. If it rains, the meeting will take place in the basement.
-= Items: repair of the roof, a new playground, the charge for cleaning. We shall vote on each item.
-= A decision counts as adopted if more than half of the residents come. Last time too few people came, and the meeting had to be canceled. Please come! If you cannot, pass your vote to a neighbor: the form is in your letterbox.
+= Items: repair of the roof, a new playground, the charge for cleaning. We will vote on each item.
+= A decision counts as adopted if more than half of the residents come. Last time too few people came, and the meeting had to be canceled. Please come! If you cannot, pass your vote to a neighbor: the form is in your mailbox.
 = The house council
-* жилец — resident; подъезд — entrance; состояться — to be held; подвал — basement; крыша — roof; детская площадка — playground; плата — charge; уборка — cleaning; голосовать — to vote; принят — adopted; отменить — to cancel; передать голос — to pass on one's vote; бланк — form; почтовый ящик — letterbox; совет — council
+* жилец — resident; подъезд — entrance; состояться — to be held; подвал — basement; крыша — roof; детская площадка — playground; плата — charge; уборка — cleaning; голосовать — to vote; принят — adopted; отменить — to cancel; передать голос — to pass on one's vote; бланк — form; почтовый ящик — mailbox; совет — council
 ? [cause] Why does the council urge people so strongly to come?
 + Without more than half of the residents no decision is valid, and last time the meeting failed for that reason. // Both facts are in the fourth paragraph.
 ~ Because attendance was poor last time. // True, but the rule about half the residents is what makes it matter.
@@ -466,7 +466,7 @@ x On a business trip to another country. // Nothing suggests work or abroad.
 x Because those who stay away will be fined. // No fine is mentioned.
 ^ Решение считается принятым, если придёт больше половины жильцов | В прошлый раз пришло слишком мало людей
 ? [detail] What can a resident do who is unable to attend?
-+ Give his vote to a neighbor, using the form in the letterbox. // «Передайте свой голос соседу».
++ Give his vote to a neighbor, using the form in the mailbox. // «Передайте свой голос соседу».
 ~ Take part through someone else. // True, but the notice says how.
 - Vote by telephone. // No telephone vote is offered.
 x Nothing: his vote is lost. // The vote can be passed on.
@@ -510,13 +510,13 @@ x 24,000 rubles. // She is entitled to a discount.
 ^ студентам и пенсионерам — 10 процентов | Скидки не складываются
 ? [purpose] What is the test before the course for?
 + To place each learner in a group of the right level. // «Чтобы мы знали, в какую группу вас записать».
-~ To find out how much English a person knows. // True, and the advert says what that knowledge is used for.
+~ To find out how much English a person knows. // True, and the ad says what that knowledge is used for.
 - To decide who is admitted to the school and who is not. // Nobody is turned away; the test only sorts.
 x To award a certificate. // No certificate is mentioned.
 ^ нужно пройти короткий тест, чтобы мы знали, в какую группу вас записать
 ? [infer] How can someone try the school without risk?
 + By attending the first class, which costs nothing. // «Первое занятие — бесплатное: приходите, посмотрите и решайте».
-~ By coming to see a class. // True, and the advert adds that it is free.
+~ By coming to see a class. // True, and the ad adds that it is free.
 - By paying for one month only. // The course is sold as a whole.
 x By taking the test. // The test places you; it shows you nothing of the teaching.
 ^ Первое занятие — бесплатное
@@ -576,18 +576,18 @@ x The washing machine itself. // It is the order.
 x Until Tuesday at 14:00. // That is when the delivery window opens.
 ^ Изменить время доставки можно сегодня до 20:00
 
-@ Магазин закрыт на учёт | объявление | Shop closed for stocktaking
+@ Магазин закрыт на учёт | объявление | Shop closed for inventory
 Уважаемые покупатели!
 В понедельник, 3 марта, наш магазин закрыт на учёт. Во вторник мы откроемся на час позже обычного — в десять.
 Хлеб и молоко в понедельник можно купить в нашем киоске у входа: он работает с семи до двенадцати.
 Заказы, сделанные по телефону до воскресенья, мы привезём в понедельник, как обычно. Новые заказы в понедельник не принимаются.
 Со среды магазин работает по-старому: с девяти до девяти, в воскресенье — до шести.
 = Dear customers!
-= On Monday 3 March our shop is closed for stocktaking. On Tuesday we shall open an hour later than usual, at ten.
+= On Monday 3 March our shop is closed for inventory. On Tuesday we shall open an hour later than usual, at ten.
 = Bread and milk can be bought on Monday at our kiosk by the entrance: it is open from seven to twelve.
 = Orders placed by telephone before Sunday will be delivered on Monday as usual. New orders are not accepted on Monday.
 = From Wednesday the shop works as before: from nine to nine, and on Sunday until six.
-* покупатель — customer; учёт — stocktaking; обычный — usual; киоск — kiosk; вход — entrance; заказ — order; сделанный — placed, made; принимать — to accept; по-старому — as before
+* покупатель — customer; учёт — inventory count; обычный — usual; киоск — kiosk; вход — entrance; заказ — order; сделанный — placed, made; принимать — to accept; по-старому — as before
 ? [infer] At what time does the shop usually open?
 + At nine. // On Tuesday it opens «на час позже обычного — в десять», and from Wednesday «с девяти».
 ~ Earlier than ten. // True, and the notice lets us say exactly when.

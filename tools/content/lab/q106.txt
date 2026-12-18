@@ -53,7 +53,7 @@ x Scientists make discoveries in a single moment.
 ! «Редко… Гораздо чаще…» replaces the popular picture with the usual one: doubt first, then years of checking.
 
 [detail] Операцию делают под местным наркозом. Она длится двадцать минут, и в тот же день пациент уходит домой.
-= The operation is done under local anaesthetic. It lasts twenty minutes, and the patient goes home the same day.
+= The operation is done under local anesthetic. It lasts twenty minutes, and the patient goes home the same day.
 ? What is said about the patient's stay?
 + There is none: he goes home on the day of the operation.
 ~ It is very short.

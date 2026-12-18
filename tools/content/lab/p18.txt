@@ -64,7 +64,7 @@ x She pays less than she would have on Friday. // The opposite: Friday was the l
 ? [purpose] Why does the notice mention Saturday and Sunday?
 + To warn that the lower prices end before the weekend. // «Внимание» introduces a limit on the offer.
 ~ To say what prices will be on the weekend. // True, but it misses that this is a warning attached to the sale.
-- To say that the store is closed on the weekend for stocktaking. // Prices «будут обычные»: the store is open.
+- To say that the store is closed on the weekend for inventory. // Prices «будут обычные»: the store is open.
 x To announce an extra weekend discount. // The weekend has no discount at all.
 ^ Внимание: в субботу и воскресенье цены будут обычные
 ? [detail] What does a customer in the children's department get?

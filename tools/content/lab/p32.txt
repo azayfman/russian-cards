@@ -8,12 +8,12 @@
 Твой Саша
 = Hello, Mom!
 = Everything is fine with me, do not worry. The food is all right; I have even put on two kilograms. Our sergeant is strict but fair.
-= Last week there was an exercise. We marched twenty kilometers with full kit and spent the night in the forest. It was not as cold as I had thought. My feet have almost stopped hurting.
+= Last week there was an exercise. We marched twenty kilometers with full gear and spent the night in the forest. It was not as cold as I had thought. My feet have almost stopped hurting.
 = Please send warm socks, five pairs or so, and hand cream. And write how Grandma is: in your last letter you said nothing about her, and I noticed.
 = Vitya from our entrance is serving in the next company. We seldom see each other, but when we do, we talk only about home.
 = A hundred and twelve days until the discharge order. I am counting.
 = Your Sasha
-* волноваться — to worry; поправиться — to put on weight; строгий — strict; справедливый — fair; учения — exercise; снаряжение — kit, equipment; ночевать — to spend the night; носки — socks; пара — pair; крем — cream; заметить — to notice; подъезд — entrance (of an apartment block); рота — company; видеться — to see each other; приказ — order; считать — to count
+* волноваться — to worry; поправиться — to put on weight; строгий — strict; справедливый — fair; учения — exercise; снаряжение — gear, equipment; ночевать — to spend the night; носки — socks; пара — pair; крем — cream; заметить — to notice; подъезд — entrance (of an apartment block); рота — company; видеться — to see each other; приказ — order; считать — to count
 ? [infer] What do the details reveal that Sasha does not say outright?
 + Service is harder than his cheerful opening admits. // Sore feet, a night in the forest, a request for warm socks and hand cream.
 ~ He needs some things from home. // True, but the requests also tell us about his conditions.
@@ -33,7 +33,7 @@ x He wants his grandmother to send the socks. // The request goes to his mother.
 x He doubts the number is right. // He states it exactly.
 ^ До приказа сто двенадцать дней
 ? [detail] What did the exercise involve?
-+ A twenty-kilometer march with full kit and a night in the forest. // Both in one sentence.
++ A twenty-kilometer march with full gear and a night in the forest. // Both in one sentence.
 ~ A long march. // True, but the text gives the distance and the night outdoors.
 - Twenty days in the forest. // Twenty is the number of kilometers.
 x A river crossing under fire, at night and without boats or bridges. // Nothing of the kind is mentioned.

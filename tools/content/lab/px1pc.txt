@@ -3,10 +3,10 @@
 @ Памятка для туристов | памятка | Advice for hikers
 Перед походом в горы зарегистрируйтесь у спасателей: это бесплатно и занимает пять минут. Сообщите, по какому маршруту вы идёте и когда плани'руете вернуться. Если вы не вернётесь вовремя, вас начнут искать.
 Погода в горах меняется быстро. Даже летом берите с собой тёплую одежду, дождевик и запас воды. Телефон работает не везде, поэтому не рассчитывайте только на него: возьмите бумажную карту.
-Не ходите в одиночку и не сходите с тропы. Если вы заблудились, оставайтесь на месте — так вас найдут быстрее. Вернувшись, обязательно сообщите спасателям, что вы вернулись, иначе они отправятся вас искать.
+Не ходите в одиночку и не сходите с тропы. Если вы заблудились, оставайтесь на месте — так вас найдут быстрее. После похода обязательно сообщите спасателям, что вы вернулись, иначе они отправятся вас искать.
 = Before a hike in the mountains, register with the rescue service: it is free and takes five minutes. Say which route you are taking and when you plan to return. If you do not return on time, a search for you will begin.
 = The weather in the mountains changes quickly. Even in summer take warm clothing, a raincoat and a supply of water with you. The telephone does not work everywhere, so do not count on it alone: take a paper map.
-= Do not go alone and do not leave the path. If you have lost your way, stay where you are: that way you will be found sooner. Once back, be sure to tell the rescuers that you have returned, otherwise they will set out to look for you.
+= Do not go alone and do not leave the path. If you have lost your way, stay where you are: that way you will be found sooner. After the hike, be sure to tell the rescuers that you have returned, otherwise they will set out to look for you.
 * поход — hike; зарегистрироваться — to register; спасатель — rescuer; маршрут — route; вовремя — on time; дождевик — raincoat; запас — supply; рассчитывать — to count on; в одиночку — alone, on one's own; тропа — path; заблудиться — to lose one's way; иначе — otherwise; сходить — to leave, step off
 ? [purpose] Why should hikers register before setting out?
 + So that a search begins if they do not come back on time. // «Если вы не вернётесь вовремя, вас начнут искать».
@@ -75,9 +75,9 @@ x Nothing happens. // The member is kept off the stage at the concert.
 = Dear neighbors!
 = We have bought apartment 47 and from Monday we are beginning renovation work in it. We understand that this is an inconvenience for everyone, and we want to tell you about our plans in advance.
 = The noisiest work will take the first two weeks. The workmen will come on weekdays from ten in the morning and finish no later than five. From one to three, when small children are asleep, they will make no noise. On weekends and on holidays there is no work at all.
-= We will remove the building trash ourselves; the freight elevator will be in use only early in the morning. If something bothers you, please do not put up with it but call us at once. Our number is on the door of the apartment.
+= We will haul away the construction debris ourselves; the freight elevator will be in use only early in the morning. If something bothers you, please do not put up with it but call us at once. Our number is on the door of the apartment.
 = Thank you in advance for your patience. Marina and Oleg
-* ремонт — renovation; неудобство — inconvenience; заранее — in advance; шумный — noisy; рабочий — workman; будни — weekdays; шуметь — to make noise; строительный — building; мусор — trash; вывозить — to remove; мешать — to bother; терпеть — to put up with; терпение — patience; благодарить — to thank; грузовой — freight (elevator)
+* ремонт — renovation; неудобство — inconvenience; заранее — in advance; шумный — noisy; рабочий — workman; будни — weekdays; шуметь — to make noise; строительный — building; мусор — trash, debris; вывозить — to remove; мешать — to bother; терпеть — to put up with; терпение — patience; благодарить — to thank; грузовой — freight (elevator)
 ? [purpose] Why have Marina and Oleg written this letter?
 + To warn the neighbors about the renovation and show how they will keep the disturbance down. // «Хотим заранее рассказать о наших планах», and the plans are all limits on noise.
 ~ To tell the neighbors about their renovation. // True, but the letter is mostly about sparing them.
@@ -91,8 +91,8 @@ x To complain about noise from apartment 47. // Apartment 47 is their own.
 x All day, because the work is done on weekends. // On weekends there is no work at all.
 ^ с десяти утра и заканчивать не позже пяти | С часу до трёх, когда спят маленькие дети, шуметь не будут
 ? [detail] What will the neighbors be spared?
-+ Work on weekends and on holidays, and builders' trash left in the building. // Both are promised.
-~ Noise on their days off. // True, but the trash is promised too.
++ Work on weekends and on holidays, and construction debris left in the building. // Both are promised.
+~ Noise on their days off. // True, but they are spared the construction debris too.
 - Any noise at all once the first two weeks of the work have passed, since the rest is done in silence. // Only the noisiest work ends then.
 x Workmen on weekdays. // Weekdays are when the work is done.
 ^ В выходные и праздники работ нет совсем | Строительный мусор мы будем вывозить сами
@@ -187,7 +187,7 @@ x None at all. // Concert tickets are left.
 + That six hundred tickets were sold, where about a hundred people usually come on a Saturday. // Her own comparison.
 ~ That so many people wanted to come. // True, but she gives the figures.
 - That only a hundred people bought tickets. // A hundred is the usual Saturday attendance.
-x That the tickets proved too dear to sell. // They sold out in three days.
+x That the tickets proved too expensive to sell. // They sold out in three days.
 ^ Обычно в субботу к нам приходит человек сто, а тут продано уже шестьсот билетов
 ? [detail] On what does the future of such nights depend?
 + On whether this Saturday's evening goes well. // «Если вечер пройдёт удачно».

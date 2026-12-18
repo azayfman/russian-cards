@@ -10,7 +10,7 @@
 + He speaks well and writes badly. // «Я говорю хорошо, но пишу плохо».
 ~ He is better at some things than at others. // True, but the text says which.
 - He understands everything but speaks badly. // That is Tom.
-x He writes well and speaks badly. // The other way round.
+x He writes well and speaks badly. // The other way around.
 ^ А я говорю хорошо, но пишу плохо
 ? [infer] How do the two friends study at home?
 + Differently: one learns words, the other reads magazines. // «Я учу слова… Том не учит слова: он читает русские журналы».

@@ -5,13 +5,13 @@
 Занятия закончились в пять. После ужина у нас свободное время: Олег пишет письма домой, а я учу новые слова. Отбой в десять. В казарме темно и тихо, но я ещё долго думаю о доме.
 = My name is Denis, I am a cadet at a military institute. My day begins at six o'clock: reveille! Before breakfast we have PT; then we wash, tidy the barracks and go to the mess hall.
 = At eight classes begin. Today we have Russian and shooting. In the Russian lesson we translated an article about the navy. The article was difficult, and I finished it only after the break.
-= After dinner our platoon was at the range. We fired assault rifles. The sergeant said that I shoot better than a month ago, but still worse than my neighbor Oleg.
+= After lunch our platoon was at the range. We fired assault rifles. The sergeant said that I shoot better than a month ago, but still worse than my neighbor Oleg.
 = Classes ended at five. After supper we have free time: Oleg writes letters home, and I learn new words. Lights out is at ten. The barracks are dark and quiet, but I go on thinking about home for a long time.
 * тихо — quiet; ещё — still; сосед — neighbor (here: the man in the next bunk)
 ? [seq] What happens between reveille and breakfast?
 + PT first, then washing and tidying the barracks. // The semicolon and «потом» give the order: PT, then washing and tidying, then the mess hall.
 ~ The cadets do their exercises. // True, but two more things happen before breakfast.
-- They wash and dress first, and only then do their PT. // The order is the other way round.
+- They wash and dress first, and only then do their PT. // The order is the other way around.
 x Classes begin. // Classes begin at eight, after breakfast.
 ^ До завтрака у нас физподготовка; потом мы умываемся, убираем казарму
 ? [detail] How did the translation go?
@@ -46,14 +46,14 @@ x They watch a film. // No film is mentioned.
 День открытых дверей заканчивается в четыре часа. Внимание: на полигон можно только с паспортом, а школьникам до шестнадцати лет — только с родителями.
 = On the thirtieth of September our institute holds an open day. We are expecting school pupils and their parents.
 = The doors of the institute open at ten o'clock. At eleven a meeting with the head of the institute and the teachers begins. After the meeting the cadets will show the guests the barracks, the classrooms, the library and the gym.
-= At one there is dinner in the institute mess hall (free of charge). After dinner the guests will go to the training ground by bus. There they will be able to watch the cadets shoot and even sit in a real helicopter.
+= At one there is lunch in the institute mess hall (free of charge). After lunch the guests will go to the training ground by bus. There they will be able to watch the cadets shoot and even sit in a real helicopter.
 = The open day ends at four o'clock. Note: the training ground may be visited only with a passport, and by pupils under sixteen only with their parents.
 * день открытых дверей — open day; гость — guest; паспорт — passport; ждать — to expect; даже — even; школьник — school pupil
 ? [seq] What comes straight after the meeting with the head of the institute?
 + A tour of the institute led by the cadets. // «После встречи курсанты покажут гостям казарму, классы, библиотеку и спортзал.»
 ~ The guests look around. // True, but the text says who shows them and what.
-- Dinner in the mess hall. // Dinner is at one, after the tour.
-x The long trip to the training ground by bus. // That comes after dinner.
+- Lunch in the mess hall. // Lunch is at one, after the tour.
+x The long trip to the training ground by bus. // That comes after lunch.
 ^ После встречи курсанты покажут гостям казарму
 ? [detail] Who may go to the training ground?
 + Anyone with a passport, and those under sixteen only with a parent as well. // The last sentence sets two conditions.
@@ -64,7 +64,7 @@ x Only the cadets. // The guests are taken there by bus.
 ? [infer] A fifteen-year-old comes alone, with his passport. What can he do?
 + Everything at the institute itself, but not the trip to the training ground. // The limits apply to the range only; he meets one condition and fails the other.
 ~ Not everything on the program. // True, but the text lets you say exactly what he misses.
-- Nothing at all: he will not be let into the school without one of his parents. // Parents are required only for the range.
+- Nothing at all: he will not be let into the institute without one of his parents. // Parents are required only for the range.
 x Go to the range, since he has a passport. // Under sixteen, a passport is not enough.
 ^ на полигон можно только с паспортом, а школьникам до шестнадцати лет — только с родителями
 ? [purpose] What is the open day for?
@@ -77,7 +77,7 @@ x To celebrate the cadets' graduation with their families and their teachers. //
 + Six hours, from ten to four. // The doors open at ten and the day ends at four.
 ~ Most of the day. // True, but both times are given.
 - Five hours, from eleven to four. // Eleven is when the meeting starts, not when the doors open.
-x Until one o'clock. // One o'clock is dinner.
+x Until one o'clock. // One o'clock is lunch.
 ^ Двери института открываются в десять часов | заканчивается в четыре часа
 
 @ Распорядок дня | расписание | The daily routine

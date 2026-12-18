@@ -16,12 +16,12 @@ x By 13:00. // That is when the kindergarten closes.
 ^ старшая — в 11:30 | Просим приходить за пятнадцать минут до начала
 ? [detail] What is the rule about photographs?
 + They are allowed, but without flash, which frightens the little ones. // «Разрешается, но… без вспышки: малыши её боятся».
-~ They are allowed, on one condition. // True, but there is a condition.
+~ They are allowed, on one condition. // True, but the notice says what the condition is: no flash.
 - They are forbidden, because the children are afraid. // Only the flash is ruled out.
 x They are allowed only with flash, because the hall is dark and the pictures would not come out. // The flash is the one thing ruled out.
 ^ Фотографировать разрешается, но, пожалуйста, без вспышки: малыши её боятся
 ? [infer] What should a working parent plan for that Friday?
-+ To collect the child by 13:00, because the kindergarten closes early. // «В этот день сад работает до 13:00».
++ To pick the child up by 13:00, because the kindergarten closes early. // «В этот день сад работает до 13:00».
 ~ To take the child home after the party. // True, that is allowed, but the early closing is what cannot be missed.
 - To leave the child there until the evening, as on any other working day of the week. // On that day it is open only until 13:00.
 x To bring the costume on Friday morning. // Costumes are due by Wednesday.
@@ -90,13 +90,13 @@ x The contract allows payment by the tenth. // It says by the fifth.
 Не всё получилось сразу. Пятиклассники посадили клубнику, но её съели птицы. Седьмой класс так часто поливал огурцы, что они погибли. Зато у третьеклассников выросло столько редиски, что её хватило на салат для всей школьной столовой.
 Летом за огородом по очереди следят семьи учеников. Осенью школа хочет устроить ярмарку, а на вырученные деньги купить теплицу, чтобы работать и зимой.
 = This spring a vegetable garden appeared in the yard of School No. 8. It was thought up by the biology teacher, Vera Nikolayevna: she had noticed that many city children do not know how a carrot grows. Each class was given its own bed and decided for itself what to plant in it.
-= Not everything worked at once. The fifth-graders planted strawberries, but the birds ate them. The seventh grade watered its cucumbers so often that they died. The third-graders, on the other hand, grew so many radishes that there were enough for a salad for the whole school canteen.
-= In summer the pupils' families take turns looking after the garden. In autumn the school wants to hold a fair and with the money raised buy a greenhouse, so as to work in winter too.
+= Not everything worked at once. The fifth-graders planted strawberries, but the birds ate them. The seventh grade watered its cucumbers so often that they died. The third-graders, on the other hand, grew so many radishes that there were enough for a salad for the whole school cafeteria.
+= In summer the students' families take turns looking after the garden. In autumn the school wants to hold a fair and with the money raised buy a greenhouse, so as to work in winter too.
 * огород — vegetable garden; двор — yard; придумать — to think up; заметить — to notice; морковь — carrot; грядка — bed; сажать — to plant; клубника — strawberries; поливать — to water; огурец — cucumber; погибнуть — to die; редиска — radish; хватить — to be enough; очередь — turn; ярмарка — fair; вырученный — raised (of money); теплица — greenhouse
 ? [cause] Why did the teacher start the garden?
 + She had noticed that many city children do not know how vegetables grow. // «Не знают, как растёт морковь».
 ~ She wanted the children to learn about plants. // True, but the report says what she had noticed.
-- The school canteen needed vegetables. // The radish salad was a result, not the reason.
+- The school cafeteria needed vegetables. // The radish salad was a result, not the reason.
 x The city children already knew how to grow vegetables and wanted somewhere to do it. // What she noticed was that they did not.
 ^ она заметила, что многие городские дети не знают, как растёт морковь
 ? [detail] What went wrong for the seventh grade?
@@ -108,7 +108,7 @@ x Nothing: they grew the most of all. // The biggest harvest was the third-grade
 ? [purpose] What is the autumn fair for?
 + To raise money for a greenhouse, so that the garden can go on in winter. // «Купить теплицу, чтобы работать и зимой».
 ~ To raise money for the garden. // True, but what it will buy, and why, is said.
-- To sell the garden's vegetables to the school canteen and to the pupils' families. // The canteen was simply given the radishes; the fair is to raise money.
+- To sell the garden's vegetables to the school cafeteria and to the students' families. // The cafeteria was simply given the radishes; the fair is to raise money.
 x To close the garden down for the winter. // The aim is to keep working in winter.
 ^ на вырученные деньги купить теплицу, чтобы работать и зимой
 
@@ -123,7 +123,7 @@ x To close the garden down for the winter. // The aim is to keep working in wint
 ? [detail] How did the search begin?
 + A neighbor raised the alarm when she saw no light in the couple's house that evening. // «Тревогу подняла соседка».
 ~ A neighbor noticed that something was wrong. // True, but what she noticed, and what she did, is said.
-- The couple called for help from the forest. // They had no telephone with them.
+- The couple phoned for help from the forest. // They had no telephone with them.
 x Rescuers flying over the forest in a helicopter happened to see the smoke of the couple's fire. // The helicopter did not find them, and the search began with the neighbor.
 ^ Тревогу подняла соседка, заметившая вечером, что в их доме не горит свет
 ? [detail] What actually led the searchers to the couple?
@@ -218,15 +218,15 @@ x They have already admitted the problem. // Whether they are ready to is left a
 Психологи давно описа'ли этот эффект. Если человек знает, что информация где-то сохранена, он запоминает её хуже — зачем держать в голове то, что лежит в кармане? Снимок работает как расписка: событие сдано на хранение, и память считает себя свободной. Беда в том, что с этой распиской потом почти никто не приходит. Тысячи кадров, сделанных за год, не пересматривает даже их автор.
 Можно возразить, что так было всегда: семейные альбомы тоже пылились на полках. Но альбом был тонким. Плёнка стоила денег, и, прежде чем нажать на кнопку, приходилось решать, достойно ли мгновение одного из тридцати шести кадров. Этот вопрос, заданный себе, и был работой памяти. Теперь кадры бесплатны, вопрос отпал — а вместе с ним и то усилие, ради которого, как выясняется, всё и затевалось.
 Я не призываю оставлять телефон дома; это было бы позой. Достаточно заметить, что съёмка и присутствие — занятия разные и что одно легко принять за другое. Тот, кто снимает первый шаг своего ребёнка, получит прекрасное видео. Вопрос лишь в том, кто из них двоих — он сам или его телефон — действительно видел, как это произошло.
-= At a concert, in a museum, at a school performance the same picture repeats itself: people watch what is happening through the screen of a telephone. It is commonly held that they are afraid of forgetting. It seems to me that things stand exactly the other way round: they are permitting themselves not to remember.
+= At a concert, in a museum, at a school performance the same picture repeats itself: people watch what is happening through the screen of a telephone. It is commonly held that they are afraid of forgetting. It seems to me that things stand exactly the other way around: they are permitting themselves not to remember.
 = Psychologists described this effect long ago. If a person knows that information is stored somewhere, he remembers it worse: why keep in one's head what lies in one's pocket? A snapshot works like a receipt: the event has been handed in for safekeeping, and memory considers itself free. The trouble is that almost nobody comes back with the receipt. The thousands of frames taken in a year are not looked through again even by their author.
 = It may be objected that it was always so: family albums gathered dust on shelves too. But an album was thin. Film cost money, and before pressing the button one had to decide whether the moment was worthy of one of thirty-six frames. That question, put to oneself, was the work of memory. Now frames are free, the question has dropped away, and with it the effort for the sake of which, it turns out, the whole thing was undertaken.
 = I am not calling for the telephone to be left at home; that would be a pose. It is enough to notice that filming and being present are different occupations and that one is easily taken for the other. Someone who films his child's first step will get a splendid video. The only question is which of the two, he himself or his telephone, really saw how it happened.
-* утренник — children's performance; происходящее — what is happening; принято — it is customary; наоборот — the other way round; запоминать — to commit to memory; сохранена — stored; снимок — snapshot; расписка — signed receipt for something handed over, claim slip; сдать на хранение — to hand in for safekeeping; кадр — frame, shot; пересматривать — to look through again; возразить — to object; пылиться — to gather dust; плёнка — film; достойный — worthy; мгновение — moment; усилие — effort; затеваться — to be undertaken; призывать — to call for; поза — pose; съёмка — filming; присутствие — being present; отпасть — to drop away; экран — screen; психолог — psychologist
+* утренник — children's performance; происходящее — what is happening; принято — it is customary; наоборот — the other way around; запоминать — to commit to memory; сохранена — stored; снимок — snapshot; расписка — signed receipt for something handed over, claim slip; сдать на хранение — to hand in for safekeeping; кадр — frame, shot; пересматривать — to look through again; возразить — to object; пылиться — to gather dust; плёнка — film; достойный — worthy; мгновение — moment; усилие — effort; затеваться — to be undertaken; призывать — to call for; поза — pose; съёмка — filming; присутствие — being present; отпасть — to drop away; экран — screen; психолог — psychologist
 ? [main] What is the essay's central claim?
 + Taking pictures does not so much preserve an experience as excuse us from taking it in and remembering it. // «Они разрешают себе не запоминать».
 ~ People photograph too much and look too little. // True, but the essay explains what the photographing does to memory.
-- People photograph everything because they are afraid of forgetting it, and the thousands of pictures do in fact keep the memory safe. // That is the accepted view which the author turns round.
+- People photograph everything because they are afraid of forgetting it, and the thousands of pictures do in fact keep the memory safe. // That is the accepted view which the author turns around.
 x A photograph helps us to remember an event better. // What is known to be stored is remembered worse.
 ^ они разрешают себе не запоминать | Снимок работает как расписка
 ? [vocab] What does the comparison of a snapshot with «расписка» convey?

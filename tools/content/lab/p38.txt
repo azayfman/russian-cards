@@ -5,15 +5,15 @@
 В полиции возбуждено уголовное дело по статье «Мошенничество». Подозреваемых пока нет. Следователь отмечает, что звонивший знал имя женщины и последние цифры её карты; откуда у него эти данные, выясняется.
 Банк напоминает: «защищённых счетов» не существует, а настоящий сотрудник никогда не попросит скрыть разговор от коллег.
 = A pensioner from the Zarechny district transferred four hundred thousand rubles to swindlers, believing that she was rescuing her own savings.
-= On Wednesday morning she was telephoned by a man who gave himself out to be an employee of the bank's security service. He informed her that someone was at that very moment trying to steal money from her account, and proposed that she urgently transfer it to a "protected account". Having put the phone down, the woman went to a cash machine.
+= On Wednesday morning she was telephoned by a man who gave himself out to be an employee of the bank's security service. He informed her that someone was at that very moment trying to steal money from her account, and proposed that she urgently transfer it to a "protected account". Having put the phone down, the woman went to an ATM.
 = Only one thing put her on her guard: the caller asked her to tell no one about the conversation, "not even the bank staff at the branch". Nevertheless she transferred the money. Having returned home, she rang her daughter, and only then did everything become clear.
 = The police have opened a criminal case under the article "Fraud". There are no suspects as yet. The investigator notes that the caller knew the woman's name and the last digits of her card; where he got these data is being established.
 = The bank reminds people: "protected accounts" do not exist, and a real employee will never ask you to conceal a conversation from colleagues.
-* перевести — to transfer; мошенник — swindler; сбережения — savings; назвавшийся — who called himself; служба безопасности — security service; счёт — account; срочно — urgently; защищённый — protected; банкомат — cash machine; насторожить — to put on guard; звонивший — the caller; отделение — branch; возбуждено уголовное дело — a criminal case has been opened; мошенничество — fraud; подозреваемый — suspect; следователь — investigator; цифра — digit; выясняться — to be established; напоминать — to remind; скрыть — to conceal
+* перевести — to transfer; мошенник — swindler; сбережения — savings; назвавшийся — who called himself; служба безопасности — security service; счёт — account; срочно — urgently; защищённый — protected; банкомат — ATM; насторожить — to put on guard; звонивший — the caller; отделение — branch; возбуждено уголовное дело — a criminal case has been opened; мошенничество — fraud; подозреваемый — suspect; следователь — investigator; цифра — digit; выясняться — to be established; напоминать — to remind; скрыть — to conceal
 ? [infer] Which detail should have exposed the fraud, by the bank's own account?
 + The demand to keep the call secret even from the bank's own staff. // A real employee «никогда не попросит скрыть разговор от коллег».
 ~ The caller's request for secrecy. // True, but the telling part is secrecy from the bank itself.
-- The caller's knowledge of her name, which a real bank employee would not have had. // That made him more convincing, not less.
+- The caller's knowledge of her name and of the last digits of her card. // That made him more convincing, not less.
 x The time of the call. // A morning call is not suspicious in itself.
 ^ звонивший просил никому не рассказывать о разговоре, «даже сотрудникам банка в отделении»
 ? [cause] Why did the woman transfer the money?
@@ -31,8 +31,8 @@ x It shows the woman had told him herself. // He knew it before she said anythin
 ? [seq] When did she realize what had happened?
 + Only after she had got home and spoken to her daughter. // «Только тогда всё стало ясно».
 ~ After the money was gone. // True, but the text names the moment.
-- At the cash machine, just before she transferred the money. // She was uneasy, but she transferred it.
-x During the call itself. // She went straight to the cash machine.
+- At the ATM, just before she transferred the money. // She was uneasy, but she transferred it.
+x During the call itself. // She went straight to the ATM.
 ^ она позвонила дочери, и только тогда всё стало ясно
 ? [detail] How far has the investigation got?
 + A case is open, but there are no suspects yet. // «Подозреваемых пока нет».

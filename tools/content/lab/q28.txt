@@ -26,7 +26,7 @@ x The driver found the license in the end.
 ! «Машина пока останется здесь» forbids driving on. «Пока» makes it temporary, not a confiscation.
 
 [detail] В аренду сдаётся внедорожник. Цена — три тысячи рублей в сутки, бензин не входит. Машину нужно вернуть с полным баком; за каждый час опоздания — пятьсот рублей.
-= An off-road vehicle is for hire. The price is three thousand rubles a day, gas not included. The car must be returned with a full tank; for each hour of lateness, five hundred rubles.
+= An off-road vehicle is for rent. The price is three thousand rubles a day, gas not included. The car must be returned with a full tank; for each hour of lateness, five hundred rubles.
 ? What will a customer pay on top of the daily rate?
 + The gas, and five hundred rubles for every hour the car is late back.
 ~ The cost of the gas.
@@ -89,13 +89,13 @@ x Nobody.
 ! «Водитель грузовика не пострадал, а из автобуса двух человек увезли в больницу»: the contrast is between the truck and the bus.
 
 [purpose] Уважаемые водители! С 1 по 10 августа улица Лесная закрыта на ремонт. Объезд — по улице Садовой. Автобусы № 3 и № 7 временно идут по другому маршруту.
-= Dear drivers! From 1 to 10 August Lesnaya Street is closed for repairs. The diversion is along Sadovaya Street. Buses No. 3 and No. 7 are temporarily following another route.
+= Dear drivers! From 1 to 10 August Lesnaya Street is closed for repairs. The detour is along Sadovaya Street. Buses No. 3 and No. 7 are temporarily following another route.
 ? What is the notice for?
-+ To tell drivers and bus passengers how to get round a ten-day closure.
++ To tell drivers and bus passengers how to get around a ten-day closure.
 ~ To announce road repairs.
 - To announce that Lesnaya Street is being closed to all traffic for good.
 x To introduce two new permanent bus routes.
-! Dates, a diversion and «временно» all mark the change as short-lived, and both drivers and bus users are told what to do.
+! Dates, a detour and «временно» all mark the change as short-lived, and both drivers and bus users are told what to do.
 
 [infer] Сосед купил новую машину и каждое утро моет её во дворе. Свою старую он за десять лет не помыл ни разу. Жена говорит, что скоро и эта станет «старой».
 = Our neighbor has bought a new car and washes it in the yard every morning. His old one he did not wash once in ten years. His wife says that soon this one too will become "old".

@@ -77,5 +77,5 @@ x Forty-six kilometers. // Forty-six is her age.
 + She tried to drive off with the handbrake on. // «Забыла снять машину с ручного тормоза».
 ~ She made a mistake at the very start. // True, but the text names it.
 - She drove into the gate. // She never reached the gate.
-x The instructor shouted at her the whole way round. // He only sighed.
+x The instructor shouted at her from the first minute to the last. // He only sighed.
 ^ забыла снять машину с ручного тормоза

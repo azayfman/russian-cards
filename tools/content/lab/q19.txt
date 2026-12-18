@@ -82,7 +82,7 @@ x Working in the café.
 [main] Зимой Олег ездит в горы, весной — на Байкал, летом плавает на лодке по Волге, а осенью летает на юг, на море. Дома он бывает редко.
 = In winter Oleg goes to the mountains, in spring to Lake Baikal, in summer he sails a boat on the Volga, and in autumn he flies south to the sea. He is seldom at home.
 ? What is the main point about Oleg?
-+ He travels the whole year round and is seldom at home.
++ He travels the whole year around and is seldom at home.
 ~ He goes somewhere different in each season.
 - He travels only when he is on vacation.
 x He likes to spend all of his free time quietly at home.

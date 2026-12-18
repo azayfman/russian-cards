@@ -75,7 +75,7 @@ x Neither of them was right: an hour later it began to snow heavily instead.
 ? What was closed?
 + The old school, because cracks had appeared in it.
 ~ A building damaged by the earthquake.
-- The road to the neighboring town, after the flood.
+- The road to the neighboring town, after the earthquake.
 x The whole town.
 ! «Её» is feminine and points back to «школе». The road is in use: the children travel along it.
 
@@ -100,7 +100,7 @@ x A neutral weather report.
 [infer] Засуха продолжается третий месяц. Фермеры говорят, что урожай пшеницы будет в два раза меньше обычного, и цены на хлеб, скорее всего, вырастут уже осенью.
 = The drought has gone on for a third month. Farmers say the wheat harvest will be half the usual size, and bread prices will most probably rise as early as the autumn.
 ? What is expected to happen?
-+ Bread will probably get dearer in the autumn, because far less wheat will be harvested.
++ Bread will probably get more expensive in the autumn, because far less wheat will be harvested.
 ~ The drought will make itself felt in food prices.
 - Bread prices have already doubled.
 x The wheat harvest will be twice the usual size, and so bread will get cheaper in the autumn.

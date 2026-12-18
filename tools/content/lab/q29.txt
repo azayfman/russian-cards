@@ -14,7 +14,7 @@ x Forty-five thousand rubles.
 ~ It did not describe the apartment accurately.
 - It was accurate: the apartment is cozy and near the metro.
 x It hid the fact that the apartment had no kitchen.
-! The quotation marks round «рядом» and «уютная» set the advert's words against the facts. No kitchen is mentioned.
+! The quotation marks around «рядом» and «уютная» set the ad's words against the facts. No kitchen is mentioned.
 
 [cause] Мы переехали не потому, что старая квартира была плохая. Просто сын пошёл в школу, а до школы нужно было ехать через весь город.
 = We moved not because the old apartment was bad. It was simply that our son started school, and the school was right across town.
@@ -35,7 +35,7 @@ x The television is away being repaired this week.
 ! The colon introduces the reason: guests come to talk. Nothing is said about space or repairs.
 
 [seq] Сначала мы покрасили стены, потом положили новый пол и только после этого привезли мебель. Соседи советовали сделать наоборот, и хорошо, что мы их не послушали.
-= First we painted the walls, then laid a new floor, and only after that brought the furniture. The neighbors advised doing it the other way round, and it is a good thing we did not listen to them.
+= First we painted the walls, then laid a new floor, and only after that brought the furniture. The neighbors advised doing it the other way around, and it is a good thing we did not listen to them.
 ? What did they do last?
 + Brought in the furniture, once the walls and floor were finished.
 ~ Furnished the apartment.
@@ -62,11 +62,11 @@ x The window.
 ! «Она… тяжёлой» is feminine, like «картина»; «ковёр» is masculine and is already on the wall.
 
 [infer] Договор аренды запрещает держать животных. Хозяйка пришла без предупреждения, увидела на диване кошку и сказала только: «Какая красивая. Как её зовут?»
-= The tenancy agreement forbids keeping animals. The landlady came without warning, saw a cat on the sofa and said only: "What a beauty. What is her name?"
+= The rental agreement forbids keeping animals. The landlady came without warning, saw a cat on the sofa and said only: "What a beauty. What is her name?"
 ? What does the landlady's reaction show?
 + She has decided to overlook the breach of the agreement.
 ~ She likes the cat.
-- She is about to end the tenancy and look for other tenants.
+- She is about to end the rental agreement and look for other tenants.
 x She did not notice the cat.
 ! «Сказала только» stresses what she did not say: nothing about the agreement. Liking the cat is true, but the point is the rule she lets pass.
 

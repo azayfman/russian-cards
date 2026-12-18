@@ -49,7 +49,7 @@
 Климат пустыни {суше|сухой|сухее, сушее, сухой}, чем климат тайги. = The climate of the desert is drier than that of the taiga.
 Летом на юге {жарче|жаркий|жаркее, жарчее, жарее}, чем на севере. = In summer it is hotter in the south than in the north.
 Вода в Байкале {чище|чистый|чистее, чищее, чистше}, чем в Волге. = The water in Baikal is cleaner than in the Volga.
-Золото {дороже|дорогой|дорогее, дорожее, дорогше} железа. = Gold is dearer than iron.
+Золото {дороже|дорогой|дорогее, дорожее, дорогше} железа. = Gold is more expensive than iron.
 Уголь {дешевле|дешёвый|дешёвее, дешевее, дешёвше} нефти. = Coal is cheaper than oil.
 Урал {ниже|низкий|низее, низже, низший} Кавказа. = The Urals are lower than the Caucasus.
 Алмаз {твёрже|твёрдый|твёрдее, твердее, твёрдже} железа. = Diamond is harder than iron.
@@ -59,7 +59,7 @@
 Енисей {шире|широкий|ширее, широкее, ширей} Оки'. = The Yenisei is wider than the Oka.
 В пустыне днём {жарче|жаркий|жаркее, жарее, жарчее}, чем ночью. = In the desert it is hotter by day than by night.
 Путь по реке {короче|короткий|короткее, корочее, коротее}, чем по суше. = The way by river is shorter than by land.
-Газ {дороже|дорогой|дорогее, дорожее, дорогей} угля. = Gas is dearer than coal.
+Газ {дороже|дорогой|дорогее, дорожее, дорогей} угля. = Gas is more expensive than coal.
 
 # comp.gen | Than: the genitive | After a comparative the thing compared stands in the genitive, with no {чем}: {Лена длиннее Волги}.
 Обь длиннее {Волги|Волга}. = The Ob is longer than the Volga.
@@ -68,16 +68,16 @@
 Сахалин больше {Крыма|Крым}. = Sakhalin is bigger than Crimea.
 Россия больше {Китая|Китай}. = Russia is bigger than China.
 Байкал глубже любого другого {озера|озеро}. = Baikal is deeper than any other lake.
-Нефть дороже {газа|газ}. = Oil is dearer than gas.
+Нефть дороже {газа|газ}. = Oil is more expensive than gas.
 Золото тяжелее {железа|железо}. = Gold is heavier than iron.
 Суша меньше {океана|океан}. = The land is smaller than the ocean.
 Материк больше {острова|остров}. = A continent is bigger than an island.
 Пролив у'же {моря|море}. = A strait is narrower than a sea.
 Сибирь холоднее {Европы|Европа}. = Siberia is colder than Europe.
 Эльбрус выше всех {гор|гора} Европы. = Elbrus is higher than all the mountains of Europe.
-Алмаз дороже {золота|золото}. = Diamond is dearer than gold.
+Алмаз дороже {золота|золото}. = Diamond is more expensive than gold.
 Сталь твёрже {золота|золото}. = Steel is harder than gold.
-Нефть дороже {угля|уголь}. = Oil is dearer than coal.
+Нефть дороже {угля|уголь}. = Oil is more expensive than coal.
 Африка жарче {Европы|Европа}. = Africa is hotter than Europe.
 Ледник старше любого {города|город} на Земле. = The glacier is older than any city on Earth.
 Якутск холоднее {Москвы|Москва}. = Yakutsk is colder than Moscow.

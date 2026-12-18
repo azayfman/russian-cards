@@ -11,7 +11,7 @@
 ? [infer] What is known about the cause of the fire?
 + Nothing final: wiring is suspected, but arson is a live possibility because of earlier threats. // «Могла стать» and «не исключают и поджог» are both hedged.
 ~ It is still under investigation. // True, but the report names the two versions and why the second exists.
-- Faulty wiring caused it, as the fire service has now firmly established after examining the building. // «Могла стать» is a possibility, not a finding.
+- Faulty wiring caused it, as investigators have now firmly established after examining the building. // «Могла стать» is a possibility, not a finding.
 x The watchman started it. // He only reported a bang and the fire.
 ^ Причиной пожара могла стать неисправная электропроводка, однако следователи не исключают и поджог
 ? [cause] Why were the residents of the nearby house moved?
@@ -47,7 +47,7 @@ x It is false: forty people were injured. // Forty is the number moved to safety
 = In the village of Sosnovka the school is being closed this spring. Eleven pupils and four teachers remain in it. From September the children will be bussed to the district center: forty kilometers each way.
 = The district administration explains the decision simply: the building is expensive to maintain, and there have been no physics or English teachers in Sosnovka for three years now. "In a big school the children will get what we cannot give them here," says the deputy head of the district.
 = The parents agree that there are not enough teachers, but they fear something else. "In winter the road gets so snowed up that the bus does not run for weeks," says Vera Kuznetsova, the mother of two schoolchildren. "And then, where there is no school, the young leave. In five years only old people will be left here."
-= The head of the school, who has worked in it for thirty years, declined to comment. On the last day of school she rang the school bell herself.
+= The school's principal, who has worked there for thirty years, declined to comment. On the last day of school she rang the school bell herself.
 * возить — to transport; районный центр — district center; в одну сторону — one way; администрация — administration; объяснять — to explain; содержать — to maintain; физика — physics; заместитель главы — deputy head; заносить — to cover with snow; неделями — for weeks on end; оттуда — from there; старик — old man; проработавшая — who has worked; комментарий — comment; отказаться — to decline; учебный — school (adj.); колокол — bell; сосновка — (village name, from «сосна», pine)
 ? [main] What is the central conflict in the report?
 + Officials see better schooling elsewhere; parents see a dangerous road and a dying village. // The parents grant the point about teachers but «боятся другого».
@@ -80,18 +80,18 @@ x She has already taken a job in the district center. // Nothing is said of her 
 x There is no bus at all. // A bus is planned from September.
 ^ Зимой дорогу заносит так, что автобус не ходит неделями
 
-@ Почему дорожает хлеб | экономика | Why bread is getting dearer
+@ Почему дорожает хлеб | экономика | Why bread is getting more expensive
 За последние три месяца хлеб в регионе подорожал в среднем на девять процентов. Пекарни объясняют это не ценой муки, как можно было бы подумать: урожай пшеницы в этом году был хорошим, и мука даже немного подешевела.
 Главная причина — электричество и перевозки. Тарифы для предприятий с июля выросли, а хлеб, в отличие от многих товаров, нельзя привезти один раз в неделю: его развозят по магазинам каждое утро. Кроме того, небольшим пекарням не хватает работников, и им приходится повышать зарплаты.
 Крупные хлебозаводы пока держат цены на самые простые сорта, потому что получают помощь из областного бюджета. Но, по словам экономиста Ильи Громова, эта помощь рассчитана только до конца года. «Если её не продлят, в январе подорожает и самый дешёвый хлеб», — считает он.
 = Over the past three months bread in the region has gone up by nine percent on average. The bakeries explain this not by the price of flour, as one might think: the wheat harvest was good this year, and flour has even become a little cheaper.
-= The main cause is electricity and transport. Tariffs for businesses rose in July, and bread, unlike many goods, cannot be delivered once a week: it is taken round to the shops every morning. In addition, small bakeries are short of workers and have to raise wages.
+= The main cause is electricity and transport. Tariffs for businesses rose in July, and bread, unlike many goods, cannot be delivered once a week: it is taken around to the shops every morning. In addition, small bakeries are short of workers and have to raise wages.
 = The big bread factories are for now holding prices on the plainest kinds, because they receive assistance from the regional budget. But according to the economist Ilya Gromov, this assistance is planned only until the end of the year. "If it is not extended, in January even the cheapest bread will go up," he believes.
 * подорожать — to go up in price; в среднем — on average; пекарня — bakery; мука — flour; урожай — harvest; пшеница — wheat; подешеветь — to get cheaper; перевозка — transport, haulage; тариф — tariff; предприятие — business, enterprise; в отличие от — unlike; развозить — to deliver around; не хватать — to be short of; работник — worker; повышать — to raise; зарплата — wages; хлебозавод — bread factory; сорт — kind, variety; бюджет — budget; рассчитан — planned, designed; продлить — to extend
 ? [main] What explains the rise in bread prices?
 + Costlier power, daily deliveries and labor, not the price of flour. // The text denies the flour explanation and names the three real ones.
 ~ Higher production and delivery costs. // True, but it omits the point the text opens with: flour is not to blame.
-- A poor wheat harvest that made flour dear, together with the end of budget aid. // The harvest was good and flour got cheaper.
+- A poor wheat harvest that made flour expensive, together with the end of budget aid. // The harvest was good and flour got cheaper.
 x The end of budget assistance. // The assistance is still being paid; its end is a future risk.
 ^ Пекарни объясняют это не ценой муки | Главная причина — электричество и перевозки
 ? [cause] Why does transport weigh more on bread than on many other goods?
@@ -154,7 +154,7 @@ x He was dismissed from the hospital after half a year and had nowhere else to g
 ? [vocab] What does «мы приезжаем в чужую беду с одним чемоданом» convey?
 + How little a crew brings against how much is hoped of it. // It follows «мы не волшебники».
 ~ That paramedics carry only a limited amount of equipment with them. // True literally, but the sentence is about the gap between hope and means.
-- That paramedics travel a great deal. // The case is medical kit, not luggage.
+- That paramedics travel a great deal. // The case is a medical bag, not luggage.
 x That paramedics are indifferent to strangers. // The whole interview shows the opposite.
 ^ А мы не волшебники
 ? [detail] What does he say a newcomer gets used to within a year?
@@ -259,7 +259,7 @@ x He started the full marathon but was taken to the hospital before the halfway 
 = The transport ministry says that in half a year it will count the passengers and, if there prove to be enough of them, will add a late service.
 * электричка — suburban electric train; пригородный — suburban; движение — traffic, service; перевозчик — operator, carrier; заявить — to declare; убытки — losses; согласиться — to agree; оплачивать — to pay for; расходы — costs; прежний — former; расписание — schedule; пара — pair; пустить — to put into service; треть — a third; маршрутка — minibus; оговорка — reservation; тут и думать нечего — there is nothing to think about; смена — shift; посчитать — to count; достаточно — enough; добавить — to add; рейс — service, run
 ? [main] What is the report's main point?
-+ The line reopens thanks to public money, but with half the trains and dearer tickets. // «Но не все»: three pairs instead of six, a third dearer.
++ The line reopens thanks to public money, but with half the trains and more expensive tickets. // «Но не все»: three pairs instead of six, a third more expensive.
 ~ Suburban trains are returning to Ozyorsk. // True, but the limits are half the story.
 - The trains return exactly as they were two years ago, with the old schedule and the old fares. // «Прежнего расписания не будет».
 x The line is being closed for good. // It is reopening.
@@ -422,10 +422,10 @@ x The old projector in the foyer. // It was put there later.
 Студенты приспосабливаются по-разному. Одни снимают квартиру втроём или вчетвером, другие селятся в пригороде и тратят на дорогу по два часа в день. Растёт и число тех, кто работает по вечерам: по данным опроса, таких уже больше половины. Преподаватели замечают, что на утренних лекциях стало больше спящих.
 Университет планирует построить новое общежитие на две тысячи мест, но не раньше чем через три года. Городские власти обсуждают другую меру — налоговые льготы для тех, кто сдаёт жильё студентам дешевле рынка. Экономисты сомневаются: льготу получить легко, а проверить настоящую цену аренды почти невозможно.
 = Before the start of the academic year, rents in university towns rose by fifteen percent on average. A room in Privolzhsk now costs about eighteen thousand rubles a month: that is more than a student grant and half the average salary of a young specialist.
-= Estate agents explain the rise simply: there are more and more incoming students, and no more places in the dormitories. Twelve thousand students from other towns study at Privolzhsk University, and the dormitories are designed for five thousand.
+= Real estate agents explain the rise simply: there are more and more incoming students, and no more places in the dormitories. Twelve thousand students from other towns study at Privolzhsk University, and the dormitories are designed for five thousand.
 = Students adapt in various ways. Some rent an apartment in threes or fours; others settle in the suburbs and spend two hours a day traveling. The number of those who work in the evenings is growing too: according to a survey, they are already more than half. Lecturers notice that there are more sleepers at morning lectures.
 = The university plans to build a new dormitory for two thousand, but not sooner than in three years. The city authorities are discussing another measure: tax concessions for those who let accommodation to students below the market price. Economists have their doubts: the concession is easy to obtain, and checking the real rent is almost impossible.
-* съёмное жильё — rented accommodation; в среднем — on average; стипендия — student grant; риелтор — estate agent; приезжий — incoming, from elsewhere; общежитие — dormitory; прибавляться — to increase; иногородний — from another town; рассчитан — designed for; приспосабливаться — to adapt; селиться — to settle; пригород — suburb; опрос — survey; лекция — lecture; налоговая льгота — tax concession; рынок — market; сомневаться — to doubt; аренда — rent
+* съёмное жильё — rented accommodation; в среднем — on average; стипендия — student grant; риелтор — real estate agent; приезжий — incoming, from elsewhere; общежитие — dormitory; прибавляться — to increase; иногородний — from another town; рассчитан — designed for; приспосабливаться — to adapt; селиться — to settle; пригород — suburb; опрос — survey; лекция — lecture; налоговая льгота — tax concession; рынок — market; сомневаться — to doubt; аренда — rent
 ? [main] What is the root of the problem, according to the article?
 + Far more students come from other towns than the dormitories can house. // Twelve thousand against five thousand places.
 ~ A shortage of student housing. // True, and the article gives its size.

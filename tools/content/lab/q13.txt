@@ -8,12 +8,12 @@ x They want to eat first.
 ! «Потому что сначала хотим купить билеты». The film is at seven.
 
 [tone] В субботу Иван играет в футбол, а в воскресенье отдыхает дома. Его жена говорит, что в воскресенье он отдыхает от субботы.
-= On Saturday Ivan plays football, and on Sunday he rests at home. His wife says that on Sunday he is resting from Saturday.
+= On Saturday Ivan plays soccer, and on Sunday he rests at home. His wife says that on Sunday he is resting from Saturday.
 ? What is the wife's remark?
 + A joke: his day of sport tires him so much that he needs a day to recover.
 ~ A comment on his weekend.
 - A complaint that he never rests.
-x Praise for his football.
+x Praise for his soccer.
 ! «Отдыхает от субботы» treats the day of leisure as hard work that calls for rest.
 
 [detail] Мой брат часто летает в Москву. Но сегодня он не летит: он едет на поезде.
@@ -30,7 +30,7 @@ x He is not traveling anywhere today.
 ? What is Grandmother doing?
 + Having tea in the café while keeping an eye on the children.
 ~ Sitting in the café.
-- Swimming in the pool with the children while the others have tea.
+- Swimming in the pool with the children instead of having tea.
 x Resting at home.
 ! Two verbs for her: «пьёт чай» and «смотрит на них». The children are the swimmers.
 
@@ -49,5 +49,5 @@ x He does not drink coffee.
 + That they will be late: only half an hour is left and Masha has not set out.
 ~ That time is short.
 - That they have no tickets.
-x That the performance starts at half past four and they have come much too early.
+x That the performance began at half past four and they have already missed the start.
 ! «Половина пятого» is 4:30, half an hour before five, and «ещё дома» is the problem.

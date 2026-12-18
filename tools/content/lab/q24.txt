@@ -12,7 +12,7 @@ x Inside the apartment.
 ? When is the pie served?
 + Last, after the hot dish, when everyone is already full.
 ~ At the end of the meal.
-- Together with the hot dish, right at the start of the meal.
+- Together with the hot dish, in the middle of the meal.
 x Before the appetizers.
 ! Three stages in order; the pie belongs to the third, and the joke is that by then no one has room.
 
@@ -139,7 +139,7 @@ x The hosts do not like flowers.
 + Climbing to the fifth floor on foot.
 ~ An elevator that is out of order.
 - A long wait for the elevator on the first floor.
-x A ground-floor apartment.
+x A first-floor apartment.
 ! «Пятый этаж» and «лифт не работает» together mean stairs; the view is offered as consolation.
 
 [tone] — Спасибо, всё было очень вкусно! Особенно хлеб. — Хлеб я купила в магазине.
@@ -152,7 +152,7 @@ x The guest disliked the bread.
 ! «Особенно хлеб» was meant kindly; her reply shows that everything she actually cooked came second.
 
 [seq] Гости пришли в шесть, сели за стол в семь, а в девять начали петь. Соседи постучали в стену в одиннадцать.
-= The guests arrived at six, sat down to table at seven, and at nine began to sing. The neighbors knocked on the wall at eleven.
+= The guests arrived at six, sat down at the table at seven, and at nine began to sing. The neighbors knocked on the wall at eleven.
 ? How long had the singing gone on when the neighbors knocked?
 + Two hours.
 ~ Quite a while.

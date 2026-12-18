@@ -97,7 +97,7 @@ x Nothing: everything at the festival is free. // The rink is charged for this y
 ^ вход на большой каток в этом году платный | для детей до семи лет — бесплатно
 ? [cause] Why might the festival close early?
 + The ice will not survive if the temperature rises above zero. // «Если температура поднимется выше нуля»; last year's thaw is the example.
-~ Because of the weather, which nobody can order. // True, but the report says what kind of weather.
+~ Because of the weather, which nobody can control. // True, but the report says what kind of weather.
 - Too few visitors came last year. // Last year it closed early because of a thaw; visitor numbers are not mentioned.
 x The sculptors leave after nine days. // Nine days is how long the festival ran last year.
 ^ если температура поднимется выше нуля, фестиваль закроют раньше, чем планировалось

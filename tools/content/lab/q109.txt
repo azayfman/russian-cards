@@ -18,7 +18,7 @@ x The insurance is optional.
 
 [cause] Цены на хлеб выросли, хотя урожай пшеницы был рекордным. Дело в том, что большую часть зерна оказалось выгоднее продать за рубеж.
 = Bread prices rose, although the wheat harvest was a record one. The point is that it proved more profitable to sell most of the grain abroad.
-? Why did bread become dearer in spite of a record harvest?
+? Why did bread become more expensive in spite of a record harvest?
 + Most of the grain was exported, where it fetched a better price.
 ~ Less grain stayed in the country than the harvest suggests.
 - The harvest was poor, and there was not enough grain for the mills.

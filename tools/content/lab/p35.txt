@@ -64,7 +64,7 @@ x The planned cities were a disappointment. // He says only that he remembers th
 ? [vocab] What does «молчала так, что лучше бы кричала» convey?
 + Her silence was harder to bear than shouting would have been. // «Лучше бы» expresses his wish for the lesser evil.
 ~ She was very angry. // True, but the phrase says how the anger showed.
-- She shouted at him in front of the children the whole way home. // She was silent.
+- She shouted at him in front of the children, right there in the airport. // She was silent.
 x She did not mind the delay. // The silence was a heavy one.
 ^ Жена молчала так, что лучше бы кричала
 ? [infer] What does «впервые за неделю смеялась» suggest about the vacation before that day?

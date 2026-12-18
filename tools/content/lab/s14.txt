@@ -118,7 +118,7 @@
 Что ты {смотришь|смотреть}? = What are you watching?
 Он {смотрит|смотреть} новости. = He is watching the news.
 Мы {смотрим|смотреть} фильм. = We are watching a film.
-Вы {смотрите|смотреть} футбол? = Do you watch football?
+Вы {смотрите|смотреть} футбол? = Do you watch soccer?
 Они {смотрят|смотреть} на карту. = They are looking at the map.
 Я {слышу|слышать} музыку. = I can hear music.
 Ты {слышишь|слышать} меня? = Can you hear me?
@@ -241,7 +241,7 @@
 Дедушка смотрит {—} новости каждый вечер. = Grandfather watches the news every evening.
 Туристы смотрят {на} море. = The tourists are looking at the sea.
 Курсанты смотрят {на} карту. = The cadets are looking at the map.
-В субботу мы смотрели {—} футбол. = On Saturday we watched football.
+В субботу мы смотрели {—} футбол. = On Saturday we watched soccer.
 Посмотри {на} эту фотографию! = Look at this photograph!
 Дети смотрят {—} мультфильмы. = The children are watching cartoons.
 Она смотрит {на} улицу. = She is looking out at the street.

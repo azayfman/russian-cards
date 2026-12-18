@@ -41,6 +41,8 @@ A letter after the number only splits a long file: s18.txt, s18b.txt.
       ^ words quoted from the passage that hold the answer | a second quote
 
 Question types: main detail infer cause purpose tone vocab seq ref num.
+The English is American (apartment, elevator, schedule, color), like the course's own word lists.
+After adding questions run tools/lab_lengths.py: the best answer should be the longest choice about one time in four, not most of the time.
 An apostrophe after a vowel sets the stress by hand where the dictionary cannot decide.
 Set LAB_HOMO=<file> to list every stress mark that was chosen between two readings (стои́т / сто́ит, воды́ / во́ды),
 with its sentence, and <file>.pruned for the choices that were dropped.

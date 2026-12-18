@@ -206,7 +206,7 @@
 Количество {пользователей|пользователь} растёт. = The number of users is growing.
 У нас нет ограничений на {количество|количество} сообщений. = We have no limits on the number of messages.
 Спасибо за {поддержку|поддержка}! = Thank you for your support!
-Я получил посылку в почтовом {отделении|отделение}. = I collected the package at the post office branch.
+Я получил посылку в почтовом {отделении|отделение}. = I picked up the package at the post office branch.
 Реклама мешает {общению|общение}. = Advertising gets in the way of communication.
 Мы предложили {клиенту|клиент} бесплатную доставку. = We offered the customer free delivery.
 Благодаря {сети|сеть} мы общаемся каждый день. = Thanks to the network we are in touch every day.

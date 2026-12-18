@@ -109,7 +109,7 @@
 Эти улицы {обе} идут к площади. = These streets both lead to the square.
 Мои друзья Антон и Сергей {оба} врачи. = My friends Anton and Sergei are both doctors.
 Мама и бабушка {обе} дома. = Mom and Grandmother are both at home.
-Мы с братом {оба} любим футбол. = My brother and I both love football.
+Мы с братом {оба} любим футбол. = My brother and I both love soccer.
 Анна и Мария {обе} говорят по-русски. = Anna and Maria both speak Russian.
 {Оба} окна открыты. = Both windows are open.
 {Обе} двери закрыты. = Both doors are shut.

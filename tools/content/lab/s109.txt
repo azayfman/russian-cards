@@ -179,7 +179,7 @@
 У меня нет {наличных|наличный} денег. = I have no cash on me.
 Страна переживает {экономический|экономический} кризис. = The country is going through an economic crisis.
 Компания опубликовала {годовой|годовой} отчёт. = The company has published its annual report.
-В {крупных|крупный} городах недвижимость дороже. = Property is dearer in the big cities.
+В {крупных|крупный} городах недвижимость дороже. = Property is more expensive in the big cities.
 Государство помогает {мелким|мелкий} предпринимателям. = The state helps small entrepreneurs.
 Кредит дали под {высокий|высокий} процент. = The loan was granted at a high rate of interest.
 Вклад с {низкой|низкий} ставкой невыгоден. = A deposit with a low rate is not worth having.

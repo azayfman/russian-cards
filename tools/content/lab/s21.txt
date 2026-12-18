@@ -355,6 +355,6 @@
 Позади {церкви|церковь} находится старый парк. = Behind the church there is an old park.
 Впереди {машины|машина} бежала собака. = A dog was running ahead of the car.
 Туристы стояли вокруг {памятника|памятник}. = The tourists stood around the monument.
-Позади {казармы|казарма} курсанты играют в футбол. = Behind the barracks the cadets are playing football.
-Вокруг {головы|голова} у неё был шарф. = She had a scarf round her head.
+Позади {казармы|казарма} курсанты играют в футбол. = Behind the barracks the cadets are playing soccer.
+Вокруг {головы|голова} у неё был шарф. = She had a scarf around her head.
 Впереди {колонны|колонна} шёл старшина. = The first sergeant walked at the head of the column.

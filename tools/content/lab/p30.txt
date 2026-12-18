@@ -7,9 +7,9 @@
 = Your operation is scheduled for Wednesday at 9:00.
 = On Tuesday have supper no later than 19:00; the supper should be light. After midnight you may neither eat nor drink, not even water. If you regularly take blood-pressure medicine, take it in the morning as usual with one sip of water: this is the only exception.
 = On Wednesday arrive by 7:30. Bring your passport and your test results with you. Leave jewelry and watches at home.
-= After the operation you will spend one night in the hospital. An adult relative or friend must collect you: you may not drive for a full twenty-four hours.
+= After the operation you will spend one night in the hospital. An adult relative or friend must pick you up: you may not drive for a full twenty-four hours.
 = If on the day before you develop a temperature or a cough, call us: the operation may have to be postponed.
-* назначена — scheduled; поужинать — to have supper; лёгкий — light; полночь — midnight; постоянно — regularly; давление — blood pressure; запить — to wash down; глоток — sip; исключение — exception; украшение — jewelry; забрать — to collect; взрослый — adult; садиться за руль — to get behind the wheel; сутки — twenty-four hours; накануне — the day before; возможно — possibly; перенести — to postpone
+* назначена — scheduled; поужинать — to have supper; лёгкий — light; полночь — midnight; постоянно — regularly; давление — blood pressure; запить — to wash down; глоток — sip; исключение — exception; украшение — jewelry; забрать — to pick up; взрослый — adult; садиться за руль — to get behind the wheel; сутки — twenty-four hours; накануне — the day before; возможно — possibly; перенести — to postpone
 ? [infer] A patient takes blood-pressure tablets every day. What may he swallow on Wednesday morning?
 + His usual tablets with a single sip of water, and nothing else. // «Это единственное исключение».
 ~ His usual tablets. // True, but the leaflet also limits the water.
@@ -72,7 +72,7 @@ x Because giving up at once is too dangerous after twenty years of smoking. // N
 ? [infer] What is the point of the last two sentences?
 + Wanting a cigarette no longer threatens him: a wish need not be acted on. // «Они просто этого не делают».
 ~ He still has cravings. // True, but the point is that they have lost their power.
-- He fully expects that he will start smoking again as soon as the year is over. // He places himself among those who «этого не делают».
+- He fully expects that he will start smoking again before the next year is over. // He places himself among those who «этого не делают».
 x Non-smokers secretly smoke too. // They want things and do not do them.
 ^ Но некурящим людям тоже иногда чего-то хочется
 ? [detail] What did the doctor not do, which the narrator thinks mattered?

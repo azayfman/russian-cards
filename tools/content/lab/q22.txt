@@ -44,7 +44,7 @@ x The guests stay late to hear him.
 ! «Какая же свадьба без…» accepts him as tradition; the last sentence, with «правда», quietly admits the effect on the guests. Nobody is stopping him.
 
 [detail] Своей племяннице тётя Вера подарила куклу, а племяннику — мяч. Но через час девочка играла в футбол, а мальчик сидел с куклой.
-= Aunt Vera gave her niece a doll and her nephew a ball. But an hour later the girl was playing football and the boy was sitting with the doll.
+= Aunt Vera gave her niece a doll and her nephew a ball. But an hour later the girl was playing soccer and the boy was sitting with the doll.
 ? What became of the presents?
 + The children swapped: the girl took the ball and the boy the doll.
 ~ The children did not play with their own presents.
@@ -80,10 +80,10 @@ x The family pays little attention to birthdays.
 ! The first sentence states the idea and the rest lists the rules. Calling is required; traveling home is not.
 
 [infer] — Что подарить папе? Галстук у него есть, часы тоже. — Подари ему билет на футбол: он давно говорит, что хочет пойти на стадион.
-= "What shall I give Dad? He has a tie, and a watch too." "Give him a football ticket: he has been saying for a long time that he wants to go to the stadium."
+= "What shall I give Dad? He has a tie, and a watch too." "Give him a soccer ticket: he has been saying for a long time that he wants to go to the stadium."
 ? Why is the ticket suggested?
 + It is something he wants and does not already have.
-~ He likes football.
+~ He likes soccer.
 - He has neither a tie nor a watch.
 x He has never liked ties.
 ! The first speaker rules out what he already owns; the second names a wish he has voiced for a long time.

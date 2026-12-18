@@ -2,7 +2,7 @@
 Мой брат занимается {спортом|спорт} каждый день. = My brother does sport every day.
 Он хочет стать {тренером|тренер}. = He wants to become a coach.
 Я иду на стадион с {другом|друг}. = I am going to the stadium with a friend.
-Мы занимаемся {футболом|футбол} три раза в неделю. = We play football three times a week.
+Мы занимаемся {футболом|футбол} три раза в неделю. = We play soccer three times a week.
 Сын интересуется {боксом|бокс}. = My son is interested in boxing.
 Она занимается {плаванием|плавание} с детства. = She has been swimming since childhood.
 Утром я занимаюсь {бегом|бег}. = In the morning I go running.
@@ -194,7 +194,7 @@
 Вы {занимаетесь|заниматься} плаванием? = Do you swim?
 Они {занимаются|заниматься} лёгкой атлетикой. = They do track and field.
 Я {интересуюсь|интересоваться} историей спорта. = I am interested in the history of sport.
-Ты {интересуешься|интересоваться} футболом? = Are you interested in football?
+Ты {интересуешься|интересоваться} футболом? = Are you interested in soccer?
 Она {интересуется|интересоваться} только хоккеем. = She is interested only in hockey.
 Чем вы {интересуетесь|интересоваться}? = What are you interested in?
 Мои дети {интересуются|интересоваться} музыкой. = My children are interested in music.
@@ -246,12 +246,12 @@
 В школе он не {мог|мочь / смочь} бегать так быстро. = At school he couldn't run so fast.
 Она {стала|становиться / стать} тренером в прошлом году. = She became a coach last year.
 Эта игра {заинтересовала|интересовать / заинтересовать|заинтересовал, заинтересовали, заинтересует} всех болельщиков. = This game caught the interest of all the fans.
-Его всегда {интересовал|интересовать / заинтересовать} только футбол. = Only football ever interested him.
+Его всегда {интересовал|интересовать / заинтересовать} только футбол. = Only soccer ever interested him.
 
 # raz | Раз, раза | After 1: {раз}. After 2, 3, 4: {раза}. After 5 and more, and after {много}, {сколько}: {раз}. | раз, раза, разы
 Сестра ходит в бассейн три {раза} в неделю. = My sister goes to the pool three times a week.
 Он бегает один {раз} в день. = He runs once a day.
-Мы играем в футбол два {раза} в месяц. = We play football twice a month.
+Мы играем в футбол два {раза} в месяц. = We play soccer twice a month.
 Она была на этом стадионе пять {раз}. = She has been to this stadium five times.
 Сколько {раз} в неделю ты занимаешься спортом? = How many times a week do you do sport?
 Наша команда выиграла четыре {раза}. = Our team won four times.
@@ -305,7 +305,7 @@
 Этот подарок для нашей {команды|команда}. = This present is for our team.
 Без {победы|победа} мы не поедем на чемпионат. = Without a win we will not go to the championship.
 Бег полезен для {здоровья|здоровье}. = Running is good for your health.
-Нельзя играть в футбол без {мяча|мяч}. = You can't play football without a ball.
+Нельзя играть в футбол без {мяча|мяч}. = You can't play soccer without a ball.
 Это место для {судьи|судья}. = This seat is for the referee.
 Без {спорта|спорт} жизнь скучная. = Life without sport is dull.
 Эти лыжи для {сына|сын}. = These skis are for my son.
@@ -315,7 +315,7 @@
 Мы не можем начать без {врача|врач}. = We can't begin without a doctor.
 Для {меня|я} спорт — это жизнь. = For me sport is life.
 Без {тебя|ты} мы проиграем. = Without you we will lose.
-Он не может жить без {футбола|футбол}. = He can't live without football.
+Он не может жить без {футбола|футбол}. = He can't live without soccer.
 Это тренировка для {вратаря|вратарь}. = This is training for the goalkeeper.
 
 # samyj | Самый, самая, самое, самые | «The most» agrees with the noun, like the adjective after it: {самый сильный игрок}, {самая быстрая команда}, {самое важное соревнование}, {самые известные спортсмены}. | самый, самая, самое, самые
@@ -323,7 +323,7 @@
 Это {самая} быстрая спортсменка в мире. = She is the fastest athlete in the world.
 Это {самое} важное соревнование года. = This is the most important competition of the year.
 Здесь тренируются {самые} известные спортсмены страны. = The best-known athletes in the country train here.
-Футбол — {самый} популярный вид спорта. = Football is the most popular sport.
+Футбол — {самый} популярный вид спорта. = Soccer is the most popular sport.
 Это была {самая} трудная игра. = That was the hardest game.
 Наш стадион — {самое} большое здание в городе. = Our stadium is the biggest building in town.
 Они {самые} молодые чемпионы в истории. = They are the youngest champions in history.

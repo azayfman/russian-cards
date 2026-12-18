@@ -68,7 +68,7 @@ x They only need warming up. // «Жарить, а не греть».
 * кататься — to ride; вырасти — to grow up (here: to outgrow it); состояние — condition; рама — frame; царапина — scratch; шлем — helmet; велосипед — bicycle
 ? [cause] Why is the bicycle being sold?
 + The child has outgrown it after one summer. // «Катался одно лето и вырос».
-~ The family no longer needs it. // True, but the advert says why.
+~ The family no longer needs it. // True, but the ad says why.
 - It has a scratch on the frame. // The scratch is a small flaw the seller admits to, not the reason for selling.
 x The child never rode it. // The child rode it for a whole summer.
 ^ ребёнок катался одно лето и вырос
@@ -92,9 +92,9 @@ x By going to the shop. // The shop is mentioned only for its price.
 Твой друг Дима
 = Dear Misha!
 = I invite you to my birthday. I am turning ten! The party will be on Saturday 18 May, though not at home but in the park by the lake. It starts at 12:00. If it rains, we will go to the Skazka café next to the park.
-= Please bring a ball: we are going to play football. Your parents can collect you at four o'clock. Mom asks you to call her before Thursday and say whether you are coming or not.
+= Please bring a ball: we are going to play soccer. Your parents can pick you up at four o'clock. Mom asks you to call her before Thursday and say whether you are coming or not.
 = Your friend Dima
-* исполняться — to turn (an age); праздник — party, celebration; озеро — lake; мяч — ball; забрать — to collect; приглашать — to invite
+* исполняться — to turn (an age); праздник — party, celebration; озеро — lake; мяч — ball; забрать — to pick up; приглашать — to invite
 ? [detail] Where will the party be if the weather is good?
 + In the park by the lake. // «Не дома, а в парке у озера».
 ~ Out of doors. // True, but the place is named.
@@ -102,7 +102,7 @@ x By going to the shop. // The shop is mentioned only for its price.
 x At Dima's home. // «Не дома».
 ^ не дома, а в парке у озера
 ? [num] How long will the party last?
-+ Four hours, from twelve until four. // It begins at 12:00 and parents collect the children at four.
++ Four hours, from twelve until four. // It begins at 12:00 and parents pick the children up at four.
 ~ Until four o'clock. // True, but with the start the length can be worked out.
 - Four hours, from four o'clock until eight. // Four is when the parents come; the party starts at twelve.
 x Until twelve. // Twelve is when it begins.
@@ -255,7 +255,7 @@ x Nothing at all. // She is asked to go over the waltz.
 21:00 — фильм «Ночной поезд». Детям до 16 лет вход запрещён. Билет 350 рублей.
 Билеты продаются в кассе и на сайте. Купленные на сайте билеты нельзя вернуть. Касса открывается за час до первого сеанса.
 = 10:00: the cartoon "The Forest School". For children from 4. Ticket 150 rubles.
-= 13:30 and 18:00: the comedy "A Holiday in the Country". Ticket 300 rubles; for the afternoon showing, 200.
+= 13:30 and 18:00: the comedy "A Vacation in the Country". Ticket 300 rubles; for the afternoon showing, 200.
 = 21:00: the film "The Night Train". No admission for children under 16. Ticket 350 rubles.
 = Tickets are sold at the box office and on the website. Tickets bought on the website cannot be returned. The box office opens an hour before the first showing.
 * мультфильм — cartoon; комедия — comedy; сеанс — showing; вход — admission; запрещён — forbidden; касса — box office; сайт — website; вернуть — to return; дневной — afternoon, daytime

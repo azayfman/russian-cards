@@ -59,7 +59,7 @@ x Only the junior classes stay at home. // That happens only below minus fifty-t
 + A stopped engine cannot be started again in such cold. // «До весны он уже не заведётся».
 ~ Because of the cold. // True, but the text says what the cold would do.
 - To keep the garages warm. // Garages are not mentioned.
-x Because gas is so cheap there that nobody counts it. // The price of gas is not mentioned.
+x Because gasoline is so cheap there that nobody bothers to save it. // The price of gasoline is not mentioned.
 ^ если мотор остановится, до весны он уже не заведётся
 ? [infer] Which season do the villagers prefer, and why?
 + Winter: it is clean, quiet and beautiful, while summer brings mosquitoes and mud. // Summer is what they «любят меньше всего».

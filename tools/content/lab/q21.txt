@@ -40,7 +40,7 @@ x She has forgotten the war.
 + With gentle irony: she thanks him and shows it is not quite true.
 ~ She does not fully agree with him.
 - She is offended by what he said.
-x She agrees gladly that she looks just the same as she did ten years ago.
+x She agrees gladly that she looks just the same as she did twenty years ago.
 ! «Спасибо, но…» accepts the kindness and corrects the fact in one breath. Nothing suggests offense.
 
 [seq] Когда Нина закончила школу, ей было семнадцать. Через год она встретила Андрея, а ещё через два года у них родился сын.
@@ -176,4 +176,4 @@ x Everyone.
 ~ We judge people quickly by their appearance.
 - A first impression is always right.
 x It takes many years to form a true impression of another person.
-! The quotation marks round «знаем» already cast doubt, and the last sentence says so outright.
+! The quotation marks around «знаем» already cast doubt, and the last sentence says so outright.

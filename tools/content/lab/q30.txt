@@ -90,7 +90,7 @@ x The mother has the same illness as her son.
 
 [detail] Объявление в поликлинике: «Анализ крови сдают утром, до еды. Воду пить можно. Результат будет готов на следующий день после 14:00».
 = A notice at the clinic: "Blood tests are done in the morning, before eating. Water may be drunk. The result will be ready the following day after 14:00."
-? Someone gives blood on Monday morning. When can he collect the result?
+? Someone gives blood on Monday morning. When can he pick up the result?
 + On Tuesday, from two in the afternoon.
 ~ On the following day.
 - On Monday afternoon, at any time after two o'clock.

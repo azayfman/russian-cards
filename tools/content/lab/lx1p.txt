@@ -11,10 +11,10 @@
 x Nobody: it is closed to everyone. // A path is left for pedestrians.
 ^ Пешеходы смогут, как и раньше, переходить по мосту
 ? [cause] Why will the bus journey be longer?
-+ The buses have to go round by the South Bridge. // «Пойдут по другой дороге, через Южный мост. Поэтому поездка станет длиннее».
++ The buses have to go around by the South Bridge. // «Пойдут по другой дороге, через Южный мост. Поэтому поездка станет длиннее».
 ~ Because of the repairs. // True, but the direct cause is the detour.
 - The buses will cross the bridge slowly because of the works. // They will not cross it at all.
-x The buses will not run until the end of August. // They run, by another road.
+x The buses will stop running until the end of August. // They keep running, by another road.
 ^ пойдут по другой дороге, через Южный мост | Поэтому поездка станет длиннее
 ? [infer] Why does the mayor mention thirty years?
 + To show that the repair can no longer be put off. // «Не ремонтировали тридцать лет и ждать больше нельзя».
@@ -196,7 +196,7 @@ x To stop flying and travel by train. // He still talks about what he does at th
 = "And could I stay in it for the first night and then move into mine?"
 = "You could, but then on the morning of the fifth the room has to be vacated by twelve, and yours will be ready only by two."
 = "No problem, I will leave my things with you and go for a walk around the city."
-* заказать — to book; балкон — balcony; освободить — to vacate; готовый — ready; номер — hotel room; свободный — free, vacant; поселиться — to move in, put up
+* заказать — to book; балкон — balcony; освободить — to vacate; готовый — ready; номер — hotel room; свободный — free, vacant; поселиться — to move in, to check in (to a room)
 ? [detail] What does Mr. Sokolov want to change?
 + He wants to arrive a day earlier, on the fourth of May. // «Я хотел бы приехать на день раньше».
 ~ The dates of his stay. // True, but only the start moves, and by one day.

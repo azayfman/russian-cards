@@ -19,7 +19,7 @@ x She is already sitting in the café and waiting for Katya. // The café is whe
 ? [infer] What should Katya do if Olya is not there at half past seven?
 + Sit down in the café and order Olya a green tea. // «Если опоздаю, закажи мне, пожалуйста, зелёный чай» assumes Katya is already at a table.
 ~ Wait for her. // True, but Olya also asks for something specific.
-- Go to the ticket office and collect the tickets for both of them. // Olya says there is no need to go to the ticket office.
+- Go to the ticket office and pick up the tickets for both of them. // Olya says there is no need to go to the ticket office.
 x Go into the cinema without her. // The tickets are with Olya.
 ^ Если опоздаю, закажи мне, пожалуйста, зелёный чай
 
@@ -200,7 +200,7 @@ x Call one-oh-three. // That number is only for urgent help.
 + From eight in the morning until seven in the evening. // «С понедельника по пятницу с восьми утра до семи вечера».
 ~ For most of the day. // True, but the hours are stated.
 - From eight until two. // Two o'clock is the Saturday closing time.
-x Round the clock. // Only the website is available at any time.
+x Around the clock. // Only the website is available at any time.
 ^ с понедельника по пятницу с восьми утра до семи вечера
 ? [purpose] What is the number one-oh-three for?
 + For people who need urgent help. // «Если вам нужна срочная помощь».

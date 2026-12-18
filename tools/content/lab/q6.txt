@@ -30,6 +30,6 @@ x He lives in another town.
 ? How sure is the second speaker about Dad?
 + Not sure: it is likely that he will be working.
 ~ There is some doubt.
-- Quite certain that he will be at home all evening.
+- Quite certain that he will be at home all day.
 x Certain that he will be working.
 ! «Наверное» means probably. «Кажется» likewise softens the first answer.

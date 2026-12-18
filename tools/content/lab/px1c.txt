@@ -6,8 +6,8 @@
 Гулять идите во двор, а не в парк: там сейчас ремонт. В пять придёт бабушка и заберёт Машу. Мой номер телефона — на столе, но с двух до трёх я на совещании и ответить не смогу.
 = Olya, hello! Thank you for agreeing to come.
 = Masha has lunch at one: the soup and fish are in the fridge. Candy is allowed only after lunch, and no more than one piece. After eating she sleeps until three. If she does not want to sleep, let her simply lie down with a book.
-= For a walk, go to the courtyard and not to the park: there are repair works there at the moment. At five Grandma will come and collect Masha. My phone number is on the table, but from two to three I am in a meeting and will not be able to answer.
-* няня — babysitter, nanny; согласиться — to agree; сладкое — sweets, candy; конфета — a piece of candy; полежать — to lie for a while; двор — courtyard; ремонт — repair works; забрать — to collect; совещание — meeting
+= For a walk, go to the courtyard and not to the park: there are repair works there at the moment. At five Grandma will come and pick Masha up. My phone number is on the table, but from two to three I am in a meeting and will not be able to answer.
+* няня — babysitter, nanny; согласиться — to agree; сладкое — sweets, candy; конфета — a piece of candy; полежать — to lie for a while; двор — courtyard; ремонт — repair works; забрать — to pick up; совещание — meeting
 ? [detail] What is the rule about candy?
 + One piece of candy at most, and only after lunch. // «Только после обеда и не больше одной конфеты».
 ~ Only a little. // True, but when and how many is said.
@@ -46,7 +46,7 @@ x Lunch at one, and straight after it Grandma takes her home for the rest of the
 x Online only. // Lessons at her home are offered too.
 ^ Занятия у меня дома или онлайн | К ученикам домой не езжу
 ? [detail] How can a family pay less?
-+ By choosing online lessons, or by paying for a month at once, which makes every fifth lesson free. // Both ways are in the advert.
++ By choosing online lessons, or by paying for a month at once, which makes every fifth lesson free. // Both ways are in the ad.
 ~ By choosing online lessons. // True, but there is a second saving.
 - By taking the lessons on Saturday. // Saturday is only a time when she is free.
 x In no way: a lesson always costs 800 rubles. // Online it costs 600.
@@ -114,7 +114,7 @@ x Leave it at home and bring only its passport. // The animal itself must come.
 Ирина, 35-я квартира: То есть до четверга ходим пешком?
 Павел, 30-я квартира: Нет, второй лифт, грузовой, включат уже сегодня вечером. Но он останавливается только на чётных этажах.
 Ирина, 35-я квартира: Мне на девятый. Ну что ж, один этаж пройду пешком.
-= Irina, apartment 35: Neighbors, the elevator is not working again! Has anyone rung the management company?
+= Irina, apartment 35: Neighbors, the elevator is not working again! Has anyone called the management company?
 = Pavel, apartment 30: I called this morning. The repairman will come today after two. They said a new part is needed, and it will be delivered only on Thursday.
 = Irina, apartment 35: So until Thursday we walk?
 = Pavel, apartment 30: No, the second elevator, the freight elevator, will be switched on this evening. But it stops only on the even-numbered floors.
@@ -168,25 +168,25 @@ x 90 rubles. // That is the full fare.
 Уважаемые посетители! С понедельника посылки выдают в окне № 4, а не в окне № 1. В окне № 1 теперь можно только отправить письмо или купить марки.
 Чтобы получить посылку, нужен паспорт и код из сообщения, которое пришло на ваш телефон. Посылка хранится на почте пятнадцать дней. После этого её отправляют обратно. Получить посылку за другого человека можно только по доверенности.
 = Dear visitors! From Monday packages are given out at window 4, not at window 1. At window 1 you can now only send a letter or buy stamps.
-= To collect a package you need your passport and the code from the message that came to your telephone. A package is kept at the post office for fifteen days. After that it is sent back. Collecting a package for another person is possible only with a letter of authority.
+= To pick up a package you need your passport and the code from the message that came to your telephone. A package is kept at the post office for fifteen days. After that it is sent back. Collecting a package for another person is possible only with a letter of authority.
 * посетитель — visitor; посылка — package; выдавать — to give out; окно — window, counter; марка — stamp; код — code; храниться — to be kept; обратно — back; доверенность — letter of authority
-? [detail] Where does one go now to collect a package?
+? [detail] Where does one go now to pick up a package?
 + To window 4. // «Посылки выдают в окне № 4, а не в окне № 1».
 ~ To a different window from before. // True, but its number is given.
 - To window 1, where packages and stamps are now handled together. // Window 1 is now only for letters and stamps.
 x Nowhere: packages are no longer given out here. // They are given out at window 4.
 ^ посылки выдают в окне № 4, а не в окне № 1
-? [detail] What is needed to collect one's own package?
+? [detail] What is needed to pick up one's own package?
 + A passport and the code from the message on one's telephone. // «Нужен паспорт и код из сообщения».
 ~ A document. // True, but a code is needed too.
-- A passport and a letter of authority signed by the person who sent it. // The letter is needed only when collecting for someone else.
+- A passport and a letter of authority signed by the person who sent it. // The letter is needed only when picking up for someone else.
 x Stamps. // Stamps are simply sold at window 1.
 ^ нужен паспорт и код из сообщения, которое пришло на ваш телефон
 ? [infer] What has happened to a package that nobody has come for in three weeks?
 + It has been sent back. // It is kept for fifteen days and then returned.
 ~ It is no longer at the post office. // True, but the notice says where it went.
 - It is still waiting at window 4. // A package is kept only fifteen days.
-x It has been given to a neighbor. // Without a letter of authority nobody else can collect it.
+x It has been given to a neighbor. // Without a letter of authority nobody else can pick it up.
 ^ Посылка хранится на почте пятнадцать дней | После этого её отправляют обратно
 
 @ Гостям нашей дачи | памятка | For guests at our dacha
@@ -220,12 +220,12 @@ x In no way: the house has no heating. // There are electric heaters.
 x To ask the guests to feed it. // Nothing is asked of them.
 ^ он громко лает, но не кусается
 
-@ Школьная столовая: новые правила | объявление | The school canteen: new rules
+@ Школьная столовая: новые правила | объявление | The school cafeteria: new rules
 С понедельника столовая работает по-новому. Завтрак для младших классов — после первого урока, для старших — после второго. Обед у всех с 12:30 до 14:00.
 Платить наличными больше нельзя: еда оплачивается школьной картой. Пополнить карту родители могут на сайте школы. Если на карте нет денег, ребёнка всё равно накормят, а родителям придёт сообщение. Приносить еду из дома можно, но есть её нужно в столовой, а не в классе.
-= From Monday the canteen works in a new way. Breakfast for the lower grades is after the first lesson; for the upper grades, after the second. Lunch for everyone is from 12:30 to 14:00.
-= It is no longer possible to pay in cash: food is paid for with the school card. Parents can top up the card on the school's website. If there is no money on the card, the child will be fed all the same, and the parents will receive a message. Food may be brought from home, but it must be eaten in the canteen, not in the classroom.
-* столовая — canteen; младший — junior; старший — senior; наличные — cash; оплачиваться — to be paid for; пополнить — to top up; накормить — to feed; сообщение — message; сайт — website
+= From Monday the cafeteria works in a new way. Breakfast for the lower grades is after the first lesson; for the upper grades, after the second. Lunch for everyone is from 12:30 to 14:00.
+= It is no longer possible to pay in cash: food is paid for with the school card. Parents can top up the card on the school's website. If there is no money on the card, the child will be fed all the same, and the parents will receive a message. Food may be brought from home, but it must be eaten in the cafeteria, not in the classroom.
+* столовая — cafeteria; младший — junior; старший — senior; наличные — cash; оплачиваться — to be paid for; пополнить — to top up; накормить — to feed; сообщение — message; сайт — website
 ? [detail] How is food paid for now?
 + With the school card, which parents top up on the school's website. // «Еда оплачивается школьной картой».
 ~ Without cash. // True, but the notice says how instead.
@@ -249,8 +249,8 @@ x At 12:30. // That is when lunch begins.
 Здравствуйте, Виктор! Ваша машина готова. Мы поменяли масло и две передние шины, как вы просили. Задние шины менять пока не нужно, они в хорошем состоянии.
 Мастер заметил, что левая фара светит слабо. Лампа стоит 400 рублей, поменять её можно за пять минут, когда вы приедете. Общая сумма без лампы — 9200 рублей. Забрать машину можно сегодня до восьми или завтра с девяти. В воскресенье мы не работаем.
 = Hello, Viktor! Your car is ready. We have changed the oil and the two front tires, as you asked. The rear tires do not need changing for now; they are in good condition.
-= The mechanic noticed that the left headlamp shines weakly. A bulb costs 400 rubles, and it can be changed in five minutes when you come. The total without the bulb is 9,200 rubles. You can collect the car today until eight or tomorrow from nine. On Sunday we are closed.
-* автосервис — garage, car repair shop; масло — oil; передний — front; задний — rear; шина — tire; состояние — condition; мастер — mechanic; заметить — to notice; фара — headlamp; лампа — bulb; сумма — total, sum; забрать — to collect
+= The mechanic noticed that the left headlamp shines weakly. A bulb costs 400 rubles, and it can be changed in five minutes when you come. The total without the bulb is 9,200 rubles. You can pick up the car today until eight or tomorrow from nine. On Sunday we are closed.
+* автосервис — garage, car repair shop; масло — oil; передний — front; задний — rear; шина — tire; состояние — condition; мастер — mechanic; заметить — to notice; фара — headlamp; лампа — bulb; сумма — total, sum; забрать — to pick up
 ? [detail] What work has been done on the car?
 + The oil and the two front tires have been changed. // «Мы поменяли масло и две передние шины».
 ~ What Viktor asked for. // True, but the message says what that was.
@@ -263,7 +263,7 @@ x None yet: the car is not ready. // «Ваша машина готова».
 - 9,200 rubles. // That is the total «без лампы».
 x 400 rubles. // That is the bulb alone.
 ^ Общая сумма без лампы — 9200 рублей | Лампа стоит 400 рублей
-? [detail] When can he collect the car?
+? [detail] When can he pick up the car?
 + Today before eight, or tomorrow from nine. // «Сегодня до восьми или завтра с девяти».
 ~ Today or tomorrow. // True, but the hours are given.
 - On Sunday from nine, when the garage is quiet. // On Sunday the garage is closed.

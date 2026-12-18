@@ -44,7 +44,7 @@
 Ты умнее {брата|брат}. = You are cleverer than your brother.
 Эта девочка младше {сестры|сестра}. = This girl is younger than her sister.
 Он сильнее {тебя|ты}. = He is stronger than you.
-Здоровье дороже {золота|золото}. = Health is dearer than gold.
+Здоровье дороже {золота|золото}. = Health is more expensive than gold.
 Собака быстрее {человека|человек}. = A dog is faster than a man.
 Наша команда лучше {вас|вы}. = Our team is better than you.
 Они богаче {нас|мы}. = They are richer than us.
@@ -267,7 +267,7 @@
 Она увлекается {спортом|спорт}. = She is keen on sport.
 Отец увлекается {охотой|охота}. = Father is keen on hunting.
 Моя жена увлекается {фотографией|фотография}. = My wife is keen on photography.
-Сын увлекается {футболом|футбол}. = My son is keen on football.
+Сын увлекается {футболом|футбол}. = My son is keen on soccer.
 Молодёжь увлекается {интернетом|интернет}. = Young people are absorbed in the internet.
 Он увлекается {историей|история}. = He is keen on history.
 Она увлеклась {театром|театр}. = She became keen on the theater.

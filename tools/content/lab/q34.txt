@@ -1,7 +1,7 @@
 [cause] Посылку отправили в понедельник, а пришла она только через две недели. На почте объяснили, что адрес был написан неправильно: вместо дома 15 — дом 51.
 = The package was sent on Monday but arrived only two weeks later. At the post office they explained that the address had been written wrongly: house 51 instead of house 15.
 ? Why did the package take so long?
-+ The house number in the address had its digits the wrong way round.
++ The house number in the address had its digits the wrong way around.
 ~ There was a mistake in the address.
 - The post office lost it and could not find it again for two whole weeks.
 x It was sent on the wrong day.
@@ -40,7 +40,7 @@ x Too many visitors at once.
 + Ironic: the app ate the time it promised to save.
 ~ Dissatisfied with the app.
 - Grateful for the time saved.
-x Neutral: it is simply a count of the day's notifications.
+x Neutral: it is simply a count of the week's notifications.
 ! «Конечно, сэкономил — на всём остальном» turns the slogan against the app: time was taken from everything else.
 
 [vocab] Пользователь, оставивший отзыв, утверждает, что товар не соответствует описанию.
@@ -49,7 +49,7 @@ x Neutral: it is simply a count of the day's notifications.
 + What arrived is not what the description promised.
 ~ He is unhappy with the item.
 - The item arrived late.
-x The description of the thing was much too long to read.
+x The description of the item was much too long to read.
 ! «Не соответствует описанию» means it does not correspond to the description. Nothing is said about delivery.
 
 [seq] Сначала нужно создать пароль, потом подтвердить адрес электронной почты. Только после этого можно загружать фотографии.
@@ -80,9 +80,9 @@ x The company has been hacked.
 ! «Может передавать данные третьим лицам» sits beside «надёжно защищены». Protection from outsiders is one thing; the company's own use is another.
 
 [purpose] Уважаемый клиент! Ваша посылка ждёт вас в отделении № 12. Срок хранения — семь дней. При получении нужен паспорт.
-= Dear customer! Your package is waiting for you at branch No. 12. It will be kept for seven days. A passport is needed to collect it.
+= Dear customer! Your package is waiting for you at branch No. 12. It will be kept for seven days. A passport is needed to pick it up.
 ? What does the customer need to know from this message?
-+ Where to collect the package, within what time, and what document to bring.
++ Where to pick up the package, within what time, and what document to bring.
 ~ That a package has arrived.
 - That the package will be delivered to his home in seven days.
 x That the package has been sent back.
@@ -92,7 +92,7 @@ x That the package has been sent back.
 = The sender wrote only his own address on the envelope and forgot the recipient's address. Three days later the letter came back to him.
 ? To whom did the letter come back?
 + To the sender, whose address was the only one on the envelope.
-~ To the person who had posted it.
+~ To the person who had mailed it.
 - To the recipient.
 x To the post office, where it has stayed ever since and will stay for good.
 ! «К нему» points to «отправитель»: the post office had no other address to use.

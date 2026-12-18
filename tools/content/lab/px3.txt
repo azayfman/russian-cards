@@ -56,7 +56,7 @@ x Productivity and busyness move in opposite directions. // The essay says they 
 x Readers who complain do not understand statistics. // The author says both sides are right.
 ^ Беда не в цифре, а в том, что по ней принимают решения | недоверие к одной цифре легко переносится на все остальные
 ? [purpose] What is the function of the billionaire example?
-+ To show how one extreme income elevators the mean while changing nobody else's situation. // «Ни один учитель не станет богаче».
++ To show how one extreme income raises the mean while changing nobody else's situation. // «Ни один учитель не станет богаче».
 ~ To explain how an average is calculated. // True, but the example targets one property of it.
 - To criticize the wealth of billionaires, whose incomes are thousands of times a teacher's. // The example is arithmetical, not moral.
 x To show that teachers are badly paid. // Their pay is not the subject; the arithmetic is.
@@ -71,7 +71,7 @@ x The statisticians do not know about the median. // They «прекрасно �
 + Dry irony about a figure that is technically public and practically buried. // «Её тоже публикуют, но…»
 ~ Critical of how the median is presented. // True, but the criticism takes the form of irony.
 - Approving: the office is thorough. // «Но» turns the remark against the office.
-x Angry and accusing: the office is charged with hiding the truth from the public. // The author has just declined to accuse.
+x Angry and accusing: the office is charged with hiding the truth from the public. // The very next sentences decline to accuse: «Было бы легко обвинить… дело проще и хуже».
 ^ Её тоже публикуют, но мелким шрифтом и на двадцатой странице
 ? [infer] Who is the «человек, которого не существует»?
 + The citizen who earns the mean wage, on whom rules are modeled though hardly anyone earns it. // Benefits and fines are calculated «от средней зарплаты».
@@ -130,7 +130,7 @@ x To agree fully that the question is closed. // «И всё же» reopens it.
 = The usual plot requires that a culprit be named, and there are candidates enough. But I want to speak of something else. For twenty years the house stood empty, and all those years the same people walked past it who on the day of the demolition brought flowers to the fence. I was among them. We loved this house the way one loves a distant relative: sincerely, but not so much as to pay for his treatment.
 = The town, we are told, must develop, and that is true. People need somewhere to live, and an apartment with an elevator is better than a ruin with stucco moldings. But development has a property that is rarely spoken of: it is irreversible in one direction only. A parking lot can be built ten years from now as well. A house of the year eighteen eighty can never be built again: one can only manufacture a copy of it, which will remember no more than a photograph does.
 = I do not know what should have been done with Borodin's house. I know only that we ask the question "demolish or preserve" too late: when there is already nothing to preserve, and only one answer remains. The real choice is made earlier and more quietly: in the year when the roof began to leak and the town decided that it could wait.
-* снести — to demolish; купец — merchant; простоять — to stand (for a time); крыша — roof; защитник — defender; старина — the old days, heritage; пикет — picket; застройщик — developer; разрешение — permit; жилой комплекс — residential complex; подземный — underground; сюжет — plot; виноватый — culprit; снос — demolition; забор — fence; дальний родственник — distant relative; искренне — sincerely; лечение — treatment; развиваться — to develop; развалина — ruin; лепнина — stucco moulding; свойство — property; необратимый — irreversible; изготовить — to manufacture; копия — copy; поступить — to act, deal with; сохранять — to preserve; выбор — choice; протечь — to leak
+* снести — to demolish; купец — merchant; простоять — to stand (for a time); крыша — roof; защитник — defender; старина — the old days, heritage; пикет — picket; застройщик — developer; разрешение — permit; жилой комплекс — residential complex; подземный — underground; сюжет — plot; виноватый — culprit; снос — demolition; забор — fence; дальний родственник — distant relative; искренне — sincerely; лечение — treatment; развиваться — to develop; развалина — ruin; лепнина — stucco molding; свойство — property; необратимый — irreversible; изготовить — to manufacture; копия — copy; поступить — to act, deal with; сохранять — to preserve; выбор — choice; протечь — to leak
 ? [main] What is the column's main point?
 + Old buildings are lost not on the day of demolition but through years of neglect in which the public shares. // «Настоящий выбор делается раньше и тише».
 ~ The demolition of the Borodin house was a loss for the town. // True, but the author is concerned with when and by whom the loss was really decided.
@@ -173,7 +173,7 @@ x He accepts it without reservation. // «Но» introduces the reservation.
 = From this, in my view, there follows not the appeal "trust the experts"; it has long been repeated, and without success. Something more modest follows. It is worth being on one's guard every time the answer to a complicated question sounds too smooth. Smoothness is a property of speech, not of truth. Truth, as a rule, comes with reservations, and the more of them there are, the likelier it is that the speaker really looked.
 * принято считать — it is commonly held; обесценить — to devalue; обратное — the opposite; сведения — information; хранить — to keep; бесконечно — infinitely; шум — noise; определение — definition; невидимый — invisible; отбрасывать — to discard; диагноз — diagnosis; со стороны — from outside; уверенно — confidently; сомнение — doubt; новичок — beginner; публика — the public; вынужденный — forced; внешний признак — outward sign; подписчик — follower; глупость — stupidity; диплом — diploma; ролик — video clip; обстоятельство — circumstance; проигрывать — to lose; призыв — appeal; скромный — modest; насторожиться — to be on one's guard; гладко — smoothly; гладкость — smoothness; истина — truth; оговорка — reservation; вероятно — likely
 ? [main] What is the author's central claim?
-+ Abundant facts make judgement more valuable but harder to recognize, so too smooth an answer should arouse suspicion. // Diagnosis in paragraphs one to three; the modest rule in the last.
++ Abundant facts make judgment more valuable but harder to recognize, so too smooth an answer should arouse suspicion. // Diagnosis in paragraphs one to three; the modest rule in the last.
 ~ Expertise matters more, not less, in the age of the internet. // True, but it omits the problem of recognizing it and the author's advice.
 - The internet has made experts unnecessary. // That is the common view the author reverses.
 x People should simply trust experts. // The author sets that appeal aside as repeated «без успеха».

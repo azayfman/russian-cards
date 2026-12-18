@@ -47,7 +47,7 @@ The other scripts in `tools/` rebuild the data from its sources and are only nee
 | `build_course.py` | Cleans them, checks stress against the dictionary, adds verb and noun tables → `data/course.json`, `data/dict.json` |
 | `build_content.py` | Adds stress marks to `tools/content/*.txt` → `data/sentences.json`, `data/grammar.json` |
 | `build_lab.py` | Builds the Texts section from `tools/content/lab/*.txt` → `data/lab/`. Checks every gap answer against the declension and conjugation tables, makes the wrong choices, adds stress marks, and reports unknown words, repeated sentences and evidence quotes that are not in their passage. The file formats are described at the top of the script |
-| `lab_vocab.py`, `lab_dups.py` | Helpers for writing that content: a lesson's vocabulary, and the repeated sentences the builder reports |
+| `lab_vocab.py`, `lab_dups.py`, `lab_lengths.py` | Helpers for writing that content: a lesson's vocabulary, the repeated sentences the builder reports, and how often the length of a choice gives the best answer away |
 | `fetch_audio.py`, `polite_get.py` | Finds, downloads and encodes the recordings → `audio/`, `data/audio.json` |
 | `build_themes.py` | Turns a painting into a theme: image, depth map, thumbnail |
 | `build_splash.py` | Draws the iPhone launch images in `splash/` |

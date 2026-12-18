@@ -55,7 +55,7 @@ x Her own victories as an athlete, which she lists one by one. // Her own career
 Учитель физкультуры сказал, что следующий турнир будет весной и что играть смогут не только ученики, но и учителя'.
 = On Saturday the table tennis tournament at our school came to an end. Six classes played, each against each.
 = First place went to class 10A: it won all five of its matches. Second place went to 9B, which lost only to the champion. Third place was taken by the eighth-graders: three wins and two defeats.
-= The most interesting match was the one between 10A and 9B. The ninth-graders were leading two–nil, but then they tired and lost two–three.
+= The most interesting match was the one between 10A and 9B. The ninth-graders were leading two–nothing, but then they tired and lost two–three.
 = The best player of the tournament was Lena Orlova of 9B. She won all her games, even against the champions' captain.
 = The PE teacher said that the next tournament will be in spring and that not only pupils but teachers too will be able to play.
 * поражение — defeat; физкультура — physical education; восьмиклассник — eighth-grader; девятиклассник — ninth-grader; ноль — nil, zero; ученик — pupil
@@ -72,16 +72,16 @@ x Three. // Three wins is the eighth-graders' record.
 x She is one of the teachers. // Teachers will play only in the next tournament.
 ^ Она выиграла все свои игры, даже у капитана чемпионов
 ? [seq] How did the key match go?
-+ The ninth-graders led two–nil, then tired and lost two–three. // The third paragraph gives the turn in these words.
++ The ninth-graders led two–nothing, then tired and lost two–three. // The third paragraph gives the turn in these words.
 ~ The ninth-graders were ahead at first. // True, but it stops before the ending.
-- The tenth-graders led from start to finish and never looked troubled. // They were two–nil down.
+- The tenth-graders led from start to finish and never looked troubled. // They were two–nothing down.
 x It ended in a draw. // 10A won three–two.
 ^ Девятиклассники выигрывали два — ноль, но потом устали и проиграли
 ? [detail] What will be new about the next tournament?
 + It will be held in spring, and teachers will be allowed to play. // Both points are in the last sentence.
 ~ More people will be able to take part. // True, but the text says who.
 - It will be for teachers only. // «Не только ученики, но и учителя»: both.
-x It will be a football tournament, held outdoors on the school field. // The sport is not said to change.
+x It will be a soccer tournament, held outdoors on the school field. // The sport is not said to change.
 ^ играть смогут не только ученики, но и учителя
 ? [num] How many matches did each class play?
 + Five: one against each of the other five classes. // Six classes, «каждый с каждым».

@@ -8,7 +8,7 @@ x They do their morning exercises.
 ! «Потом» places washing and tidying after PT, and breakfast is last. Formation is not in this text at all.
 
 [infer] Магазин в части открывается после обеда и закрывается в шесть, а занятия у курсантов заканчиваются в шесть тридцать.
-= The shop at the unit opens after dinner and closes at six, and the cadets' classes end at six thirty.
+= The shop at the unit opens after lunch and closes at six, and the cadets' classes end at six thirty.
 ? What follows for the cadets?
 + On a day of classes they cannot reach the shop before it closes.
 ~ The shop's hours are inconvenient for them.
@@ -26,13 +26,13 @@ x 12.
 ! Four platoons times three squads times ten men is 120. Thirty is one platoon; twelve is the number of squads, not of men.
 
 [cause] Стрельбу сегодня закончили рано: после обеда начался сильный дождь, и на полигоне стало темно.
-= The shooting was ended early today: after dinner heavy rain began and it grew dark on the range.
+= The shooting was ended early today: after lunch heavy rain began and it grew dark on the range.
 ? Why did the shooting end early?
 + Heavy rain set in and the range grew dark.
 ~ The weather turned bad.
 - It grew dark because evening had come.
-x The shooting had been planned to end before dinner.
-! The colon introduces two linked causes, rain and darkness. The darkness came with the rain after dinner, not with the evening.
+x The shooting had been planned to end before lunch.
+! The colon introduces two linked causes, rain and darkness. The darkness came with the rain after lunch, not with the evening.
 
 [ref] Сержант Орлов учит рядового Белова стрелять из пулемёта. Он служит только третий месяц, но уже стреляет лучше, чем многие.
 = Sergeant Orlov is teaching Private Belov to fire a machine gun. He is only in his third month of service, but he already shoots better than many.
@@ -84,7 +84,7 @@ x Costs.
 ? What can be concluded?
 + Smirnov's absence was known to the commander and accepted.
 ~ Smirnov missed the beginning of the class.
-- Smirnov will certainly be punished for coming late to formation.
+- Smirnov will certainly be punished for coming late to class.
 x Smirnov was in class from the start.
 ! «Знает об этом» means the absence was no surprise. Punishment is nowhere suggested.
 
@@ -154,7 +154,7 @@ x Lunch.
 [tone] — Рядовой Иванов, почему вы опоздали? — Автобус ушёл, товарищ капитан. — Автобус ушёл вовремя. Это вы пришли поздно.
 = "Private Ivanov, why are you late?" "The bus left, Comrade Captain." "The bus left on time. It is you who came late."
 ? What is the captain doing in his reply?
-+ Turning the excuse round: the fault is the soldier's, not the bus's.
++ Turning the excuse around: the fault is the soldier's, not the bus's.
 ~ Rejecting the excuse.
 - Agreeing that the bus was to blame and letting the whole matter drop at once.
 x Asking where the bus went.

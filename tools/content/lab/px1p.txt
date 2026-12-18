@@ -54,7 +54,7 @@ x He has a room to himself. // Three share the room.
 ? [main] What is the report mainly about?
 + A temporary change to one bus route and who gains and loses by it. // Route, duration and two reactions make up the whole text.
 ~ A change to the route of bus No. 12. // True, but it leaves out that the change is temporary and affects people differently.
-- The closure of bus No. 12 for the whole summer because of roadworks. // The bus keeps running, on another street.
+- The closure of bus No. 12 for the whole summer because of the bridge repairs. // The bus keeps running, on another street.
 x The building of a new hospital. // The hospital is only a new stop.
 ^ С понедельника автобус № 12 меняет маршрут | Осенью, как обещают в городской администрации, двенадцатый вернётся на старый маршрут
 ? [infer] How certain is the return to the old route in the autumn?
@@ -169,9 +169,9 @@ x Visits her native village. // The village is only where she was born.
 Один сеанс длится сорок пять минут. Если вы опоздали, время сеанса не продлевается. Опоздавших больше чем на пятнадцать минут в воду не пускают, деньги при этом не возвращаются.
 = The pool is open daily from 7:00 to 22:00. The last session begins at 21:00.
 = A medical certificate is needed to use the pool. The certificate is valid for six months. Children under seven do not need a certificate, but they swim only together with an adult.
-= Before the session a shower is compulsory. You may enter the water only in a cap. A cap and a towel can be hired; a swimming costume cannot.
+= Before the session a shower is compulsory. You may enter the water only in a cap. A cap and a towel can be rented; a swimsuit cannot.
 = One session lasts forty-five minutes. If you are late, the session is not extended. Those who are more than fifteen minutes late are not allowed into the water, and the money is not refunded.
-* бассейн — swimming pool; ежедневно — daily; сеанс — session; посещение — visit, attendance; справка — certificate; действовать — to be valid; плавать — to swim; взрослый — adult; обязательно — compulsory; душ — shower; шапочка — (swimming) cap; полотенце — towel; напрокат — for hire; купальный костюм — swimming costume; длиться — to last; опоздать — to be late; продлевается — is extended; пускать — to let in; возвращаться — to be returned
+* бассейн — swimming pool; ежедневно — daily; сеанс — session; посещение — visit, attendance; справка — certificate; действовать — to be valid; плавать — to swim; взрослый — adult; обязательно — compulsory; душ — shower; шапочка — (swimming) cap; полотенце — towel; напрокат — for rent; купальный костюм — swimsuit; длиться — to last; опоздать — to be late; продлевается — is extended; пускать — to let in; возвращаться — to be returned
 ? [infer] A swimmer arrives ten minutes after his session has begun. What happens?
 + He may swim, but only for the thirty-five minutes that remain. // He is under the fifteen-minute limit, and «время сеанса не продлевается».
 ~ He is let in. // True, but the rules also say what he loses.
@@ -179,10 +179,10 @@ x Visits her native village. // The village is only where she was born.
 x He swims the full forty-five minutes, finishing ten minutes later. // Sessions are not extended.
 ^ Если вы опоздали, время сеанса не продлевается | Опоздавших больше чем на пятнадцать минут в воду не пускают
 ? [detail] What must a visitor bring from home, because the pool cannot supply it?
-+ A swimming costume. // «Купальный костюм — нельзя» (взять напрокат).
++ A swimsuit. // «Купальный костюм — нельзя» (взять напрокат).
 ~ Something to swim in. // True, but the rules name the item.
-- A cap and a towel. // Those can be hired.
-x Nothing: everything can be hired. // The costume cannot.
+- A cap and a towel. // Those can be rented.
+x Nothing: everything can be rented. // The swimsuit cannot.
 ^ Шапочку и полотенце можно взять напрокат, купальный костюм — нельзя
 ? [detail] What rule applies to a five-year-old?
 + No certificate is needed, but an adult must be in the water with the child. // Both halves are in one sentence.
@@ -251,9 +251,9 @@ x Come in, the door is here. // No door is involved; the phrase is figurative.
 «Лет через десять здесь будет настоящий лес, — сказал архитектор. — Парк строят не для себя, а для детей».
 = On Saturday the Zavodskoy park opened on the site of a former factory. More than three thousand people came to the opening.
 = The factory was closed twelve years ago, and all that time the grounds stood empty. At first there was a plan to build a shopping center here, but the residents of the district collected signatures against it. Then the mayor's office announced a competition, and the park project won.
-= Of the factory, the brick chimney and one workshop have been kept: it now houses a café and a skating rink that will be open all year round. The trees are small as yet, and they give almost no shade.
+= Of the factory, the brick chimney and one workshop have been kept: it now houses a café and a skating rink that will be open all year around. The trees are small as yet, and they give almost no shade.
 = "In ten years or so there will be a real forest here," said the architect. "A park is built not for oneself but for the children."
-* бывший — former; завод — factory; открытие — opening; территория — grounds; пустой — empty; торговый центр — shopping center; подпись — signature; мэрия — mayor's office; конкурс — competition; победить — to win; проект — project; кирпичный — brick; труба — chimney; цех — workshop; каток — skating rink; круглый год — all year round; тень — shade; настоящий — real; архитектор — architect
+* бывший — former; завод — factory; открытие — opening; территория — grounds; пустой — empty; торговый центр — shopping center; подпись — signature; мэрия — mayor's office; конкурс — competition; победить — to win; проект — project; кирпичный — brick; труба — chimney; цех — workshop; каток — skating rink; круглый год — all year around; тень — shade; настоящий — real; архитектор — architect
 ? [cause] Why is there a park on the site and not a shopping center?
 + Residents petitioned against the shopping center, and a competition then chose the park. // Two steps: «собрали подписи против», then «победил проект парка».
 ~ Because the residents objected. // True, but it leaves out the competition that actually chose the park.
@@ -294,7 +294,7 @@ x Three years. // Three thousand is the number of visitors.
 = In the night I was woken by a noise. My neighbor was sitting on the floor, and the suitcase was open. I thought the worst and was about to call the conductor. But at that moment a small gray head appeared out of the suitcase.
 = "Quiet," said my neighbor. "This is Musya. Animals are not allowed in this car, and I could not leave her alone: I am eighty, she is fifteen. We do not know how to be without each other."
 = I said nothing to the conductor. And in the morning I gave Musya my sausage.
-* случиться — to happen; купе — compartment; пожилой — elderly; чемодан — suitcase; проснуться — to wake up; шум — noise; пол — floor; позвать — to call; проводник — conductor; показаться — to appear; тише — quiet!; животное — animal; вагон — carriage; оставить — to leave; уметь — to know how; колбаса — sausage
+* случиться — to happen; купе — compartment; пожилой — elderly; чемодан — suitcase; проснуться — to wake up; шум — noise; пол — floor; позвать — to call; проводник — conductor; показаться — to appear; тише — quiet!; животное — animal; вагон — (train) car; оставить — to leave; уметь — to know how; колбаса — sausage
 ? [infer] What was in the suitcase?
 + The old man's cat, carried in secret. // A small gray head, a pet's name, fifteen years old, and animals are forbidden in the car.
 ~ A pet. // True, but the details let us say more: it was hidden because of the rule.
@@ -463,10 +463,10 @@ x Fifteen. // That would be five days.
 Записаться нужно до 1 июня. 5 июня для всех записавшихся пройдёт обязательная встреча; кто на неё не придёт, работать на празднике не сможет.
 = City Day: volunteers wanted!
 = On 12 June our city celebrates its birthday. The organizing committee is looking for a hundred volunteers aged sixteen and over. No experience is needed; those who are not yet eighteen need the written consent of their parents.
-= What to do: meet guests at the railway station, help elderly people find their seats at the concert, hand out water and maps of the city. Volunteers who know a foreign language will work with guests from the twin towns.
+= What to do: meet guests at the railway station, help elderly people find their seats at the concert, hand out water and maps of the city. Volunteers who know a foreign language will work with guests from the sister cities.
 = The working day is six hours, in one of two shifts: from nine to three or from three to nine. Everyone gets a T-shirt, lunch and a ticket to the evening concert. We do not pay money.
 = You need to sign up before 1 June. On 5 June there will be a compulsory meeting for all who have signed up; anyone who does not come to it will not be able to work at the celebration.
-* волонтёр — volunteer; отмечать — to celebrate; оргкомитет — organizing committee; опыт — experience; письменное согласие — written consent; пожилой — elderly; раздавать — to hand out; побратимов — (of the) twin towns; смена — shift; футболка — T-shirt; записаться — to sign up; обязательный — compulsory; встреча — meeting
+* волонтёр — volunteer; отмечать — to celebrate; оргкомитет — organizing committee; опыт — experience; письменное согласие — written consent; пожилой — elderly; раздавать — to hand out; побратимов — (of the) sister cities; смена — shift; футболка — T-shirt; записаться — to sign up; обязательный — compulsory; встреча — meeting
 ? [infer] A seventeen-year-old signs up on 30 May with her parents' consent but misses the meeting on 5 June. Can she volunteer?
 + No: the meeting is a condition for everyone. // «Кто на неё не придёт, работать на празднике не сможет».
 ~ She will have a problem with the organizers. // True, but the notice states the outcome outright.
@@ -479,7 +479,7 @@ x No: she is too young. // The minimum age is sixteen.
 - A small payment for each day and a T-shirt to keep. // No money is paid.
 x Nothing at all. // Three things are given.
 ^ Каждому — футболка, обед и билет на вечерний концерт | Денег мы не платим
-? [infer] Which volunteers will work with guests from the twin towns?
+? [infer] Which volunteers will work with guests from the sister cities?
 + Those who know a foreign language. // «Волонтёры, знающие иностранный язык».
 ~ Those with a suitable skill. // True, and the notice names the skill.
 - Those over eighteen. // Age is not the criterion for this work.

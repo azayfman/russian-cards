@@ -65,7 +65,7 @@
 Мы {плывём|плыть} на теплоходе. = We are traveling by ship.
 Я {плаваю|плавать} каждый день. = I swim every day.
 Они {плавают|плавать} в бассейне по субботам. = They swim in the pool on Saturdays.
-Я {играю|играть} в футбол. = I play football.
+Я {играю|играть} в футбол. = I play soccer.
 Ты {играешь|играть} на гитаре? = Do you play the guitar?
 Он {играет|играть} в шахматы. = He plays chess.
 Мы {играем|играть} в волейбол на пляже. = We play volleyball on the beach.
@@ -149,7 +149,7 @@
 Поезд будет очень поздно, в час {ночи}. = The train will come very late, at one in the night.
 
 # igrat | Играть в or играть на | A game or a sport: {играть в} + accusative ({в футбол}, {в шахматы}). A musical instrument: {играть на} + prepositional ({на гитаре}). | в, на, с
-Мой брат играет {в} футбол. = My brother plays football.
+Мой брат играет {в} футбол. = My brother plays soccer.
 Сестра играет {на} гитаре. = My sister plays the guitar.
 Мы играем {в} шахматы каждый вечер. = We play chess every evening.
 Она хорошо играет {на} пианино. = She plays the piano well.
@@ -176,7 +176,7 @@
 {Всё} мясо уже на столе. = All the meat is already on the table.
 {Все} билеты уже проданы. = All the tickets are already sold.
 {Весь} хлеб съели. = All the bread has been eaten.
-{Вся} наша рота играет в футбол. = Our whole company plays football.
+{Вся} наша рота играет в футбол. = Our whole company plays soccer.
 {Всё} время он думает об отдыхе. = He thinks about his vacation all the time.
 {Все} места в бассейне заняты. = All the places in the pool are taken.
 {Весь} пляж был свободен. = The whole beach was empty.

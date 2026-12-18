@@ -5,13 +5,13 @@
 В социальных сетях многие возмущаются: из-за чужой забывчивости тысячи людей опоздали на работу. В полиции отвечают спокойно. «Нам лучше сто раз приехать зря, чем один раз не приехать, — сказал представитель управления. — Женщина всё сделала правильно. Штрафовать студента мы не будем, но поезд он, кажется, всё-таки пропустил».
 = Yesterday afternoon the city center was left without transport for two hours. The cause was a sports bag that someone had left at the stop by the railway station.
 = The bag was noticed by a pensioner who was waiting for a bus. She did not touch it and telephoned the police. Ten minutes later the square was closed, and the passengers in the station were led out through the emergency exit.
-= Specialists established that the bag contained only sports kit and trainers. The owner turned up of his own accord: a student had forgotten it because he was late for a train.
+= Specialists established that the bag contained only sports clothes and sneakers. The owner turned up of his own accord: a student had forgotten it because he was late for a train.
 = On social media many are indignant: because of someone's forgetfulness thousands of people were late for work. The police answer calmly. "Better for us to come a hundred times for nothing than to fail to come once," said a spokesman for the department. "The woman did everything right. We are not going to fine the student, but he seems to have missed his train all the same."
-* остановка — stop; вокзал — railway station; пенсионерка — (female) pensioner; ожидавшая — who was waiting; трогать — to touch; площадь — square; запасной выход — emergency exit; специалист — specialist; установить — to establish; спортивная форма — sports kit; кроссовки — trainers; хозяин — owner; найтись — to turn up; возмущаться — to be indignant; забывчивость — forgetfulness; зря — for nothing; представитель — spokesman; управление — department; штрафовать — to fine; пропустить — to miss
+* остановка — stop; вокзал — railway station; пенсионерка — (female) pensioner; ожидавшая — who was waiting; трогать — to touch; площадь — square; запасной выход — emergency exit; специалист — specialist; установить — to establish; спортивная форма — sports clothes; кроссовки — sneakers; хозяин — owner; найтись — to turn up; возмущаться — to be indignant; забывчивость — forgetfulness; зря — for nothing; представитель — spokesman; управление — department; штрафовать — to fine; пропустить — to miss
 ? [main] What is the report about?
 + A false alarm that stopped the city center, and the police's defense of the response. // The harmless bag, the public anger, and «лучше сто раз приехать зря».
 ~ An unattended bag that turned out to be harmless. // True, but the report gives equal space to the argument about the reaction.
-- A bomb that was found in a bag at the railway station and made safe by police specialists. // The bag held sports kit.
+- A bomb that was found in a bag at the railway station and made safe by police specialists. // The bag held sports clothes.
 x A student fined for causing panic. // The police say they will not fine him.
 ^ в сумке были только спортивная форма и кроссовки | Нам лучше сто раз приехать зря, чем один раз не приехать
 ? [infer] How do the police regard the pensioner's call?

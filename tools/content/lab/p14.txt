@@ -35,6 +35,6 @@ x One day. // He finished it yesterday; he did not do it in a day.
 ? [tone] What is the tone of «их всегда больше, чем я думал»?
 + Rueful self-knowledge: every day he finds more mistakes than he expected. // «Всегда» makes it a rule about himself.
 ~ Honest. // True, and lightly self-mocking too.
-- Proud of how few mistakes he makes now compared with the beginning of the course. // He finds more, not fewer.
+- Proud of how few mistakes he makes now compared with when he first began translating. // He finds more, not fewer.
 x Angry at his editor. // No editor is mentioned.
 ^ Их всегда больше, чем я думал

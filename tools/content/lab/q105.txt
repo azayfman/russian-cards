@@ -5,7 +5,7 @@
 ~ The minister left his post two days after denying he would.
 - The minister changed his mind and chose to leave.
 x The minister kept his post.
-! The quotation marks round «принял его отставку» signal a formula. Two days after a firm denial, a free choice is unlikely.
+! The quotation marks around «принял его отставку» signal a formula. Two days after a firm denial, a free choice is unlikely.
 
 [num] В парламенте триста депутатов. Чтобы принять закон, нужно больше половины всех голосов. За закон проголосовали сто пятьдесят человек.
 = There are three hundred deputies in parliament. To pass a law, more than half of all the votes are needed. A hundred and fifty people voted for the law.

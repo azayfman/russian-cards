@@ -11,14 +11,14 @@
 ? [main] What is the overview's conclusion about the dispute?
 + Neither side can profit from the gas without the other, so agreement is the only outcome that pays. // One has the technology, the other the port.
 ~ The two countries depend on each other. // True, but the overview draws a conclusion from that.
-- Ladonia is legally in the right, and the other side will sooner or later have to accept the old border. // Lawyers see strong points on both sides.
+- Ladonia is legally in the right, and the other side will sooner or later have to accept the new border. // Lawyers see strong points on both sides.
 x The dispute will lead to war. // The text points to agreement as the profitable outcome.
 ^ каждая сторона владеет половиной ключа | делает его единственным выгодным исходом
 ? [cause] Why did a border accepted for a hundred years become disputed?
 + Gas was found under the strait, so the line now decides who owns it. // Before that, «кроме рыбы, делить было нечего».
 ~ The value of the strait changed. // True, but the text says what changed it.
 - Meria moved the border. // Meria defends the old border.
-x The strait itself became much wider after the river changed its course. // Its width has not changed.
+x The strait itself has become much wider over the last hundred years. // Its width has not changed.
 ^ на дне пролива, ближе к мерийскому берегу, обнаружили крупное месторождение газа
 ? [infer] Why does Ladonia propose the deepest part as the border?
 + That line would put most of the gas field on its side. // «В этом случае большая часть месторождения оказывается на её стороне».

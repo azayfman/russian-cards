@@ -17,7 +17,7 @@ x Remote work is good for everyone concerned. // That is the first impression th
 ? [infer] According to the column, what chiefly decides whether an employee likes working at home?
 + Living conditions and stage of life, more than the job itself. // The satisfied have a separate room and grown children; the young share apartments and work in the kitchen.
 ~ Whether there is a quiet place to work. // True, but the text also points to age and experience.
-- The length of the journey to the office, which differs greatly from one employee to another. // The saved journey is the same for all and does not explain the difference.
+- The length of the commute to the office, which differs greatly from one employee to another. // The column treats the saved commute as a gain for everyone; it is not what separates the satisfied from the rest.
 x The employer's saving on rent. // That concerns the employer, not the employee's satisfaction.
 ^ довольны прежде всего те, у кого есть отдельная комната и взрослые дети
 ? [infer] Why does the author mention the coffee machine?
@@ -46,7 +46,7 @@ x They are not allowed to work remotely. // They do work remotely; that is the d
 Получается, что миллион решает ту задачу, которую легко измерить, — привезти врача. Удержать его могут только дорога, школа и томограф, а это уже совсем другие деньги и совсем другие министерства. Авторы исследования осторожно замечают, что программу стоит не отменять, а перестать считать её достаточной.
 = Ten years ago the state began paying young doctors a million rubles for moving to a village or a small town. There is one condition: to work there for five years. At the time the program was called a solution to the staffing problem. Today its results are judged with more reserve.
 = At first sight the figures impress: over ten years tens of thousands of medical staff came to the provinces. But a study carried out in four regions showed that a year after the contract ends fewer than a third of the participants remain in place. The rest return to the big cities, as a rule already with a family and with experience that is valued there.
-= Why do they leave? The doctors themselves mention salary least often. More often they speak of other things: the district hospital has no equipment for treating patients the way they were taught; there is no one to ask for advice in a difficult case; a wife or husband has nowhere to work, and the children have nowhere to study after the ninth year.
+= Why do they leave? The doctors themselves mention salary least often. More often they speak of other things: the district hospital has no equipment for treating patients the way they were taught; there is no one to ask for advice in a difficult case; a wife or husband has nowhere to work, and the children have nowhere to study after ninth grade.
 = It turns out that the million solves the task that is easy to measure: bringing a doctor in. Only a road, a school and a scanner can keep him there, and that is quite different money and quite different ministries. The authors of the study cautiously note that the program should not be abolished; rather, people should stop considering it sufficient.
 * переезд — move, relocation; условие — condition; отработать — to work (a set term); кадровый — staffing; сдержанно — with reserve; на первый взгляд — at first sight; впечатлять — to impress; провинция — the provinces; исследование — study; контракт — contract; треть — a third; как правило — as a rule; цениться — to be valued; оборудование — equipment; лечить — to treat; совет — advice; случай — case; измерить — to measure; удержать — to keep, retain; томограф — scanner; осторожно — cautiously; отменять — to abolish; достаточный — sufficient
 ? [main] What is the article's assessment of the program?
@@ -86,12 +86,12 @@ x With enthusiasm for the program's success. // The reserve of the whole article
 Отсюда следует неудобный вывод. Запретив самокаты, город вернёт пешеходам тротуар, но не решит ту задачу, которую они решали. Часть людей снова сядет за руль, и пробок станет больше.
 Есть города, которые пошли другим путём: ограничили скорость, выделили полосы, обязали компании автоматически замедлять самокаты в людных местах. Травм там стало меньше, хотя и не так резко, как после запрета.
 Самокат, в сущности, работает как зеркало: он показывает, где городу не хватает транспорта. Разбить зеркало можно. Только лицо от этого не изменится.
-= In a single summer electric scooters turned from an amusement into a city problem. The number of injuries has tripled, pedestrians demand that scooters be removed from the sidewalks, and several cities have already introduced a complete ban on hiring them in the center.
-= A ban is an understandable and quick solution. But it is worth looking at who takes a scooter and why. According to the hire companies, the average trip lasts eleven minutes and begins at a metro station. This is not a pleasure ride; it is the "last kilometer": the way from the metro to home or office, for which the bus is too infrequent and a taxi too expensive. In other words, the scooter has filled a gap left by city transport.
+= In a single summer electric scooters turned from an amusement into a city problem. The number of injuries has tripled, pedestrians demand that scooters be removed from the sidewalks, and several cities have already introduced a complete ban on renting them in the center.
+= A ban is an understandable and quick solution. But it is worth looking at who takes a scooter and why. According to the rental companies, the average trip lasts eleven minutes and begins at a metro station. This is not a pleasure ride; it is the "last kilometer": the way from the metro to home or office, for which the bus is too infrequent and a taxi too expensive. In other words, the scooter has filled a gap left by city transport.
 = An awkward conclusion follows from this. By banning scooters a city will give the sidewalk back to pedestrians but will not solve the problem that the scooters were solving. Some people will get behind the wheel again, and there will be more traffic jams.
 = There are cities that have taken another path: they limited speed, marked out lanes, and obliged the companies to slow scooters automatically in crowded places. Injuries there have fallen, though not as sharply as after a ban.
 = The scooter, in essence, works like a mirror: it shows where the city lacks transport. You can break the mirror. Only the face will not change because of that.
-* электросамокат — electric scooter; превратиться — to turn into; развлечение — amusement; травма — injury; втрое — threefold; пешеход — pedestrian; тротуар — sidewalk; запрет — ban; прокат — hire; поездка — trip; прогулка — pleasure ride, stroll; иначе говоря — in other words; заполнить — to fill; пустота — gap, emptiness; вывод — conclusion; сесть за руль — to get behind the wheel; пробка — traffic jam; ограничить — to limit; выделить полосу — to mark out a lane; обязать — to oblige; замедлять — to slow down; людный — crowded; резко — sharply; в сущности — in essence; зеркало — mirror; разбить — to break; не хватать — to be lacking
+* электросамокат — electric scooter; превратиться — to turn into; развлечение — amusement; травма — injury; втрое — threefold; пешеход — pedestrian; тротуар — sidewalk; запрет — ban; прокат — rental; поездка — trip; прогулка — pleasure ride, stroll; иначе говоря — in other words; заполнить — to fill; пустота — gap, emptiness; вывод — conclusion; сесть за руль — to get behind the wheel; пробка — traffic jam; ограничить — to limit; выделить полосу — to mark out a lane; обязать — to oblige; замедлять — to slow down; людный — crowded; резко — sharply; в сущности — in essence; зеркало — mirror; разбить — to break; не хватать — to be lacking
 ? [main] What is the author's position on banning scooters?
 + A ban treats the symptom: it frees the sidewalks but leaves the transport gap that made scooters necessary. // «Не решит ту задачу, которую они решали».
 ~ A ban is not the best solution. // True, but the author explains what it fails to solve.
@@ -102,7 +102,7 @@ x A ban is the only responsible answer. // The author calls its consequences «�
 + To show that scooters are used as transport for a short necessary leg, not for fun. // «Это не прогулка, это „последний километр“».
 ~ To describe how people use scooters. // True, but the figure is there to prove a point about why.
 - To show that the trips are too short to cause accidents. // Injuries are acknowledged at the start.
-x To show that hire companies earn little. // Their income is not discussed.
+x To show that rental companies earn little. // Their income is not discussed.
 ^ Это не прогулка, это «последний километр»
 ? [vocab] What does the closing image of the mirror mean?
 + Banning scooters removes the evidence of a transport shortage, not the shortage. // «Разбить зеркало можно. Только лицо от этого не изменится».
@@ -118,7 +118,7 @@ x As having failed. // Injuries fell there.
 ^ Травм там стало меньше, хотя и не так резко, как после запрета
 ? [cause] According to the text, why might traffic jams grow after a ban?
 + Some former scooter users would go back to their cars. // «Часть людей снова сядет за руль».
-~ Because people would still need some other way to get about. // True, but the text says which way.
+~ Because people would still need some other way to get around. // True, but the text says which way.
 - Because scooters would move onto the roads. // After a ban they are gone, not moved.
 x Because buses would be withdrawn. // Nothing is said about withdrawing buses.
 ^ Часть людей снова сядет за руль, и пробок станет больше
@@ -147,7 +147,7 @@ x The treatment works will never be built. // They are promised by the end of th
 ^ уже через два года | Новые очистные сооружения обещаны только к концу десятилетия | очищать воду будут по-прежнему старые сооружения
 ? [infer] How do the scientists assess the lake's present state?
 + Still within its limits, but visibly under strain and with no guarantee for the future. // «Пока справляется, но запас прочности не бесконечен».
-~ Worsening from one season to the next. // True, but they also say it is coping for now.
+~ Worsening, at least along the southern shore. // True, but they also say it is coping for now.
 - Already beyond any hope of recovery. // «Пока справляется».
 x Healthy and unchanged, whatever the local people may say about the color of the water. // The water is turbid and new algae cover dozens of hectares.
 ^ озеро пока справляется, но запас прочности не бесконечен
@@ -170,7 +170,7 @@ x Fishing in the lake was banned. // A factory closed; no ban is mentioned.
 Проблема была бы меньше, если бы старые способы остались. Но окна в учреждениях закрываются именно потому, что «все уже перешли в онлайн». Возникает замкнутый круг: чем удобнее система для большинства, тем труднее жить меньшинству.
 На практике выход находят сами люди: за бабушку справку заказывает внучка, за соседа — сосед. Это работает, но означает, что пожилой человек отдаёт другому свои пароли и вместе с ними — самостоятельность.
 Никто не предлагает возвращать очереди. Речь о другом: систему стоит оценивать не только по скорости, но и по тому, кого она оставляет за дверью.
-= The transfer of public services into electronic form is generally considered a success story. A certificate for which people used to line for half a day is now obtained in a few minutes without leaving home. There are fewer officials, and fewer mistakes too.
+= The transfer of public services into electronic form is generally considered a success story. A certificate for which people used to stand in line for half a day is now obtained in a few minutes without leaving home. There are fewer officials, and fewer mistakes too.
 = However, this success is measured by those who use the services. Those who do not use them are invisible to the statistics. And meanwhile, according to a recent survey, every fifth resident of the country over sixty-five has never once logged in to the portal. Some do not trust the internet, others have no smartphone, and others still simply find it hard to make sense of a menu that changes every year.
 = The problem would be smaller if the old ways had remained. But the counters in offices are closing precisely because "everyone has already moved online". A vicious circle arises: the more convenient the system is for the majority, the harder life is for the minority.
 = In practice people find the way out themselves: a granddaughter orders the certificate for her grandmother, one neighbor for another. This works, but it means that an elderly person hands over his passwords to someone else and, along with them, his independence.

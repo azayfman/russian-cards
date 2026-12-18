@@ -130,7 +130,7 @@
 {Можно} посмотреть вашу книгу? — Конечно. = May I look at your book? — Of course.
 На уроке русского языка {нельзя} говорить по-английски. = In the Russian lesson you may not speak English.
 Сейчас перерыв, {можно} отдыхать. = It is break time now; you may rest.
-В классе {нельзя} есть, а в столовой можно. = You may not eat in the classroom, but in the canteen you may.
+В классе {нельзя} есть, а в столовой можно. = You may not eat in the classroom, but in the cafeteria you may.
 {Можно} я отвечу на этот вопрос? = May I answer this question?
 Детям {нельзя} курить. = Children must not smoke.
 Здесь {можно} говорить по-русски: все понимают. = You can speak Russian here: everyone understands.

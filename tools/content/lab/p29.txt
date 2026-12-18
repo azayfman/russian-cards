@@ -53,7 +53,7 @@ x The neighbors on the floor below are already complaining. // No neighbors are 
 = The first was right in the center, with high ceilings and a view of the river. But it cost so much that very little would have been left for food.
 = The second was new, light and inexpensive. Unfortunately, from there it is forty minutes by bus to the nearest metro station, and we have no car.
 = The third we did not like at first: first floor, an old kitchen, windows onto the yard. On the other hand, it is ten minutes' walk to my wife's work, and the kindergarten is in the next building.
-= We argued for a long time. I wanted the second, my wife the third. In the end it was not price or beauty that decided it but a simple thing: who would take our daughter to kindergarten every morning. Since March we have been living on the ground floor. I promise to do up the kitchen by summer.
+= We argued for a long time. I wanted the second, my wife the third. In the end it was not price or beauty that decided it but a simple thing: who would take our daughter to kindergarten every morning. Since March we have been living on the first floor. I promise to do up the kitchen by summer.
 * потолок — ceiling; вид — view; светлый — light; к сожалению — unfortunately; ближайший — nearest; оттуда — from there; двор — yard; зато — on the other hand; детский сад — kindergarten; спорить — to argue; в итоге — in the end; вести — to take (on foot); обещать — to promise; отремонтировать — to do up, repair
 ? [infer] Which apartment did they take, and what decided it?
 + The third: it made the daily trip to kindergarten and work easy. // «С марта живём на первом этаже»; the deciding question was who takes the daughter each morning.

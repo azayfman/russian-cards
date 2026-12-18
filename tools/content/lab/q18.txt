@@ -152,10 +152,10 @@ x The coat is not for sale.
 ! «Это уже со скидкой»: «уже» means the discount has been counted in.
 
 [cause] У Олега нет новой куртки не потому, что нет денег. У него нет времени ходить по магазинам.
-= Oleg has no new jacket, and not because he has no money. He has no time to go round the shops.
+= Oleg has no new jacket, and not because he has no money. He has no time to go around the shops.
 ? Why has Oleg not bought a new jacket?
 + He has no time for shopping.
-~ He has not got round to it.
+~ He has not got around to it.
 - He has no money.
 x He does not need a jacket.
 ! «Не потому, что нет денег» removes money; the second sentence names what he lacks.
@@ -206,7 +206,7 @@ x Both pairs are too small.
 ! «Малы» is too small and «велики» too big; price is not mentioned.
 
 [main] В интернете одежда стоит дешевле, но её нельзя примерить. В магазине примерить можно, но там дороже. Поэтому многие сначала идут в магазин, а покупают потом в интернете.
-= Clothes cost less on the internet, but they cannot be tried on. In a shop they can be tried on, but it is dearer there. So many people go to the shop first and then buy on the internet.
+= Clothes cost less on the internet, but they cannot be tried on. In a shop they can be tried on, but it is more expensive there. So many people go to the shop first and then buy on the internet.
 ? What do many shoppers do, according to the text?
 + Try clothes on in a shop and then buy them more cheaply online.
 ~ Use both the shop and the internet.

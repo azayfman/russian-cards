@@ -25,7 +25,7 @@ x She would like the hotel to be much further away from the sea and the noise. /
 ? [seq] Which outing is behind them, and which is still to come?
 + The trip on the ship is behind them; the mountains come tomorrow. // «Вчера мы плавали на теплоходе, а завтра поедем в горы.»
 ~ They have been out on the water. // True, but the question asks about both outings.
-- They went to the mountains yesterday and will go on a ship tomorrow. // The two are the other way round.
+- They went to the mountains yesterday and will go on a ship tomorrow. // The two are the other way around.
 x They have not left the hotel yet. // They swim, lie on the beach and have been on a ship.
 ^ Вчера мы плавали на теплоходе, а завтра поедем в горы
 ? [infer] What makes Lena write «Отдыхать всегда мало!»?

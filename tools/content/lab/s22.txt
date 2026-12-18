@@ -122,7 +122,7 @@
 Я слышал эту песню по {радио|радио|радиу, радии, радием}. = I heard this song on the radio.
 Корабль плыл по {морю|море} три дня. = The ship sailed on the sea for three days.
 Он ходит по {квартире|квартира} и поёт. = He walks around the apartment singing.
-Курсанты бегут по {стадиону|стадион}. = The cadets are running round the stadium.
+Курсанты бегут по {стадиону|стадион}. = The cadets are running around the stadium.
 Мы шли по {площади|площадь} к вокзалу. = We walked across the square to the station.
 Экзамен по {русскому языку|русский язык} будет в пятницу. = The Russian exam will be on Friday.
 У нас сегодня урок по {истории|история}. = Today we have a history lesson.

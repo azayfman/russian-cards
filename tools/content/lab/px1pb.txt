@@ -8,8 +8,8 @@
 Твой внук Саша
 = Hello, Grandma!
 = I am writing to you from sports camp. This is already my second week here. At first I was bored, because I did not know anyone, but now I have two friends, Timur and Lyova. We share a room.
-= We get up at seven, and that is the hardest thing. Before lunch there is training; after lunch, the lake or the forest. The food is good, only I am sick of porridge every morning. Yesterday our team beat the older boys at football, and the coach said that I am good in goal.
-= I come home on the twentieth. To be honest, I no longer feel like leaving. Give my love to Grandad and tell him I have not lost the fishing rod.
+= We get up at seven, and that is the hardest thing. Before lunch there is training; after lunch, the lake or the forest. The food is good, only I am sick of porridge every morning. Yesterday our team beat the older boys at soccer, and the coach said that I am good in goal.
+= I come home on the twentieth. To be honest, I no longer feel like leaving. Give my love to Grandpa and tell him I have not lost the fishing rod.
 = Your grandson Sasha
 * лагерь — camp; скучно — bored; тренировка — training; каша — porridge; надоесть — to become tiresome; команда — team; выиграть — to win; тренер — coach; ворота — goal; честно — honestly; привет — greetings, regards; удочка — fishing rod; внук — grandson; кормить — to feed
 ? [tone] How does Sasha feel about the camp now?
@@ -28,37 +28,37 @@ x He had to get up at seven. // That is what he finds hardest, not what bored hi
 + Getting up at seven, and porridge every morning. // «Это самое трудное»; «каша каждое утро мне надоела».
 ~ The early mornings. // True, but he names a second thing.
 - The food, which is bad. // «Кормят хорошо»; only the daily porridge has tired him.
-x Playing football against the older boys, who beat his team. // His team won, and the coach praised him.
+x Playing soccer against the older boys, who beat his team. // His team won, and the coach praised him.
 ^ Встаём мы в семь, и это самое трудное | только каша каждое утро мне надоела
 ? [infer] What can we tell about the fishing rod?
 + His grandfather cares about it and feared that Sasha might lose it. // Otherwise there would be no need to report that it is not lost.
-~ Sasha took a fishing rod to camp. // True, but the message to Grandad says more.
-- Grandad asked Sasha to bring him a fishing rod from camp. // The message is that the rod is not lost; nothing is being brought.
+~ Sasha took a fishing rod to camp. // True, but the message to Grandpa says more.
+- Grandpa asked Sasha to bring him a fishing rod from camp. // The message is that the rod is not lost; nothing is being brought.
 x Sasha has lost it. // «Удочку я не потерял».
 ^ скажи, что удочку я не потерял
 
-@ Столовая, в которую стоит очередь | студенческая газета | The canteen with a line
+@ Столовая, в которую стоит очередь | студенческая газета | The cafeteria with a line
 В главном корпусе университета после ремонта открылась столовая. Раньше студенты ходили обедать в кафе через дорогу: дорого, зато быстро. Теперь всё наоборот: дёшево, зато медленно. Обед из трёх блюд в новой столовой стоит двести рублей — вдвое меньше, чем в кафе, но в очереди приходится стоять минут двадцать.
 Директор столовой Нина Сергеевна объясняет, что касс пока только две, а студентов приходит больше, чем ожидали. К ноябрю обещают поставить ещё две кассы и открыть отдельное окно для тех, кто берёт только кофе и булочку. А пока она советует приходить не в час дня, когда заканчиваются лекции, а на полчаса раньше или позже.
-= After repairs a canteen has opened in the university's main building. Students used to go for lunch to the café across the road: dear, but quick. Now it is the other way round: cheap, but slow. A three-course lunch in the new canteen costs two hundred rubles, half as much as in the café, but one has to stand in line for about twenty minutes.
-= The canteen's director, Nina Sergeyevna, explains that so far there are only two cash registers, and more students come than was expected. By November they promise to put in two more registers and open a separate window for those who take only a coffee and a bun. Meanwhile she advises coming not at one o'clock, when lectures end, but half an hour earlier or later.
-* корпус — building (of an institution); ремонт — repairs; наоборот — the other way round; блюдо — course, dish; вдвое — twofold (вдвое меньше: half as much); очередь — line; касса — cash register; ожидать — to expect; отдельный — separate; булочка — bun; лекция — lecture; зато — but then; столовая — canteen
+= After repairs a cafeteria has opened in the university's main building. Students used to go for lunch to the café across the road: expensive, but quick. Now it is the other way around: cheap, but slow. A three-course lunch in the new cafeteria costs two hundred rubles, half as much as in the café, but one has to stand in line for about twenty minutes.
+= The cafeteria's director, Nina Sergeyevna, explains that so far there are only two cash registers, and more students come than was expected. By November they promise to put in two more registers and open a separate window for those who take only a coffee and a bun. Meanwhile she advises coming not at one o'clock, when lectures end, but half an hour earlier or later.
+* корпус — building (of an institution); ремонт — repairs; наоборот — the other way around; блюдо — course, dish; вдвое — twofold (вдвое меньше: half as much); очередь — line; касса — cash register; ожидать — to expect; отдельный — separate; булочка — bun; лекция — lecture; зато — but then; столовая — cafeteria
 ? [main] What is the article about?
-+ A new university canteen that is cheap but, for the present, slow. // Half the café's price, and twenty minutes in line.
-~ A new canteen at the university. // True, but the article is about its price and its line.
-- A café across the road that has lost its customers because it was too dear. // The café is only what the canteen is compared with.
-x The closing of the university canteen for repairs. // It has opened after repairs.
++ A new university cafeteria that is cheap but, for the present, slow. // Half the café's price, and twenty minutes in line.
+~ A new cafeteria at the university. // True, but the article is about its price and its line.
+- A café across the road that has lost its customers because it was too expensive. // The café is only what the cafeteria is compared with.
+x The closing of the university cafeteria for repairs. // It has opened after repairs.
 ^ вдвое меньше, чем в кафе, но в очереди приходится стоять минут двадцать
 ? [cause] Why is the line so long?
 + There are only two cash registers, and more students come than was expected. // The director's explanation.
-~ The canteen was not ready for so many people. // True, but she says what is lacking.
+~ The cafeteria was not ready for so many people. // True, but she says what is lacking.
 - Every student orders three courses. // The three-course lunch is only the example of the price.
 x Few students want to eat there. // More come than was expected.
 ^ касс пока только две, а студентов приходит больше, чем ожидали
 ? [detail] What is promised by November?
 + Two more registers and a separate window for coffee and buns. // «Поставить ещё две кассы и открыть отдельное окно».
 ~ Measures to shorten the line. // True, but the article names them.
-- A second canteen across the road, to take half of the students. // Across the road is the café; nothing new is planned there.
+- A second cafeteria across the road, to take half of the students. // Across the road is the café; nothing new is planned there.
 x Nothing: the line is there to stay. // Two more registers and a separate window are promised.
 ^ К ноябрю обещают поставить ещё две кассы и открыть отдельное окно
 ? [detail] What is the director's advice for now?
