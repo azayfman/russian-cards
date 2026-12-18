@@ -2,49 +2,78 @@
 // A row is [correct, attempts, last attempt, last miss, run, next practice, test hits, test attempts].
 import { META, ST, save } from './store.js';
 import { CARDS, byL } from './data.js';
-import { norm, headword, DAYMS } from './util.js';
+import { norm, headword, dayAdd } from './util.js';
 
 export const skills = { read:'Recognition', write:'Production', listen:'Listening', use:'Application' };
 export const evidence = () => META.evidence ??= { cards:{}, topics:{}, pairs:{}, misses:[] };
 const fresh = () => [0,0,0,0,0,0,0,0];
-const update = (old, good, at, test) => {
-  const row = old ? [...old] : fresh();
+// The run that clears a weakness counts spaced successes only: one once the row is due (10 minutes after a miss, then a study day, two, four later),
+// so three right answers within minutes no longer clear a word. weak: an answer that shows little counts as an attempt, never toward the run.
+const update = (old, good, at, test, weak) => {
+  const row = old ? [...old] : fresh(), counts = good && !weak && (!old || old[5] <= at);
   row[0] += +good; row[1]++; row[2] = at;
-  if (!good) row[3] = at;
-  row[4] = good ? row[4]+1 : 0;
-  row[5] = at + (good ? DAYMS * Math.min(30, 2 ** (row[4]-1)) : 600000);
+  if (!good) { row[3] = at; row[4] = 0; row[5] = at + 600000; }
+  else if (counts) { row[4]++; row[5] = dayAdd(at, Math.min(30, 2 ** (row[4]-1))); }
   if (test) { row[6] += +good; row[7]++; }
   return row;
 };
+// A 50/50 Blitz tap and a Match pair that elimination can find.
+const WEAK = new Set(['Blitz','Match']);
+// Which skill an answer shows about the word. null: the answer is about its stress, gender or spelling tiles, a self-graded recording, or a sentence's word order.
+// Those stay under their trainer's topic (Weak spots) and in Recent misses, not in the word's skill rows.
 export function skillFor(s, c) {
   const q = s.cur || {};
   if (s.opts?.skill && (s.opts.skill!=='use' || q.kind==='case')) return s.opts.skill;
   if (s.mode==='contrast') return 'use';
-  if (s.mode==='listen' || s.mode==='dictation' || q.sec==='listen') return 'listen';
-  if (['spell','speak'].includes(s.mode)) return 'write';
-  if (c.t!=='v' || ['gender','stress','cases','agree','past','pairs','cloze','build','numbers'].includes(s.mode)) return 'use';
-  if (s.mode==='cards' || s.mode==='review') return s.ruSide==='back' ? 'write' : 'read';
+  if (['stress','gender','spell','speak','build','dictation','alphabet'].includes(s.mode)) return null;
+  if (s.mode==='listen' || q.sec==='listen') return 'listen';
+  if (c.t!=='v' || ['cases','agree','past','pairs','cloze','numbers'].includes(s.mode)) return 'use';
+  // A flip the learner grades shows recognition, whichever side is in front; only a typed and checked Russian answer shows production.
+  if (s.mode==='cards' || s.mode==='review') return s.ruSide==='back' && s.typedRes ? 'write' : 'read';
   return q.ruAns && !q.opts ? 'write' : 'read';
 }
-export const lemmaCard = (n, lemma) => lemma && byL[n]?.find(c=>norm(headword(c.ru))===norm(lemma));
+// The card for a sentence's base form: the item's own lesson first, then the nearest earlier lesson, then the nearest later one.
+let LEM = null, LEMN = -1;
+export function lemmaCard(n, lemma) {
+  if (!lemma) return null;
+  const key = norm(lemma), own = byL[n]?.find(c=>norm(headword(c.ru))===key); if (own) return own;
+  const size = Object.keys(CARDS).length;
+  if (!LEM || LEMN !== size) { LEM = new Map(); LEMN = size; for (const list of Object.values(byL)) for (const c of list) if (c.ru) { const k = norm(headword(c.ru)); LEM.has(k) ? LEM.get(k).push(c) : LEM.set(k,[c]); } }
+  const far = c => c.n <= n ? n - c.n : 1000 + c.n - n;
+  return (LEM.get(key) || []).filter(c=>CARDS[c.id]).sort((a,b)=>far(a)-far(b))[0] || null;
+}
 export const pairKey = (a,b) => JSON.stringify([a,b].sort());
+// A word pair is [mix-ups, last mix-up, clean run, next practice]. Three spaced clean answers in a pair round retire it; a new mix-up brings it back.
+// One-off slips fade after 30 days, and the store keeps at most 200 pairs.
+function prunePairs(pairs, at) {
+  for (const [k,r] of Object.entries(pairs)) if (r[0] < 2 && at - r[1] > 30*864e5) delete pairs[k];
+  const keys = Object.keys(pairs); if (keys.length <= 200) return;
+  keys.sort((a,b)=>pairs[b][0]-pairs[a][0] || pairs[b][1]-pairs[a][1]).slice(200).forEach(k=>delete pairs[k]);
+}
 export function track(c, skill, ok, {topic, test, other, you, expected, context} = {}) {
-  const db = evidence(), id = c && CARDS[c.id] ? c.id : null, at = Date.now();
-  const previous = { id, skill, topic, card:id && db.cards[id]?.[skill], group:topic && db.topics[topic] };
-  if (id) {
+  const db = evidence(), id = c && CARDS[c.id] ? c.id : null, at = Date.now(), weak = WEAK.has(context);
+  const previous = { id:skill ? id : null, skill, topic, card:skill && id && db.cards[id]?.[skill], group:topic && db.topics[topic] };
+  if (id && skill) {
     const row = db.cards[id] ??= {};
-    row[skill] = update(row[skill],ok,at,test);
+    row[skill] = update(row[skill],ok,at,test,weak);
   }
-  if (topic) db.topics[topic] = update(db.topics[topic],ok,at,test);
+  if (topic) db.topics[topic] = update(db.topics[topic],ok,at,test,weak);
+  const pair = id && other && CARDS[other.id] && other.id!==id && c.t==='v' && other.t==='v' ? pairKey(id,other.id) : null;
   if (!ok) {
     const entry = { at, id, skill, topic, you:String(you || '').slice(0,160), expected:String(expected || '').slice(0,160), context:String(context || '').slice(0,180) };
     previous.misses = db.misses;
     db.misses = [entry,...db.misses].slice(0,100);
-    if (id && other && CARDS[other.id] && other.id!==id && c.t==='v' && other.t==='v') {
-      const key=pairKey(id,other.id);
-      previous.pair=key; previous.pairValue=db.pairs[key];
-      db.pairs[key] = [(db.pairs[key]?.[0] || 0)+1,at];
+    // The words missed under each topic, newest first, so a weak-spot round finds them after the shared log has moved on.
+    if (id && topic) { const t = db.tids ??= {}; previous.tids = [topic,t[topic]]; t[topic] = [id,...(t[topic] || []).filter(x=>x!==id)].slice(0,30); }
+    if (pair) {
+      previous.pair=pair; previous.pairValue=db.pairs[pair];
+      db.pairs[pair] = [(db.pairs[pair]?.[0] || 0)+1,at,0,at+600000];
+      prunePairs(db.pairs,at);
     }
+  } else if (pair && db.pairs[pair] && !weak && (db.pairs[pair][3] || 0) <= at) {
+    const r = db.pairs[pair], run = (r[2] || 0)+1;
+    previous.pair=pair; previous.pairValue=r;
+    if (run >= 3) delete db.pairs[pair]; else db.pairs[pair] = [r[0],r[1],run,dayAdd(at,2 ** (run-1))];
   }
   save();
   return previous;
@@ -59,6 +88,7 @@ export function undoTrack(p) {
   }
   if (p.topic) restore(db.topics,p.topic,p.group);
   if (p.pair) restore(db.pairs,p.pair,p.pairValue);
+  if (p.tids) restore(db.tids ??= {},p.tids[0],p.tids[1]);
   if (p.misses) db.misses=p.misses;
   save();
 }
@@ -87,5 +117,6 @@ export function mergeEvidence(j) {
   for (const [id,rows] of Object.entries(j.cards || {})) if (Object.hasOwn(CARDS,id)) mergeRows(db.cards[id]??={},rows);
   mergeRows(db.topics,j.topics);
   for (const [k,r] of Object.entries(j.pairs || {})) if (k.startsWith('[') && Array.isArray(r) && r.every(Number.isFinite) && r[0]>(db.pairs[k]?.[0]||0)) db.pairs[k]=r;
+  for (const [k,ids] of Object.entries(j.tids || {})) if (!(k in Object.prototype) && Array.isArray(ids)) { const t = db.tids ??= {}; t[k] = [...new Set([...(t[k] || []),...ids.filter(id=>typeof id==='string' && Object.hasOwn(CARDS,id))])].slice(0,30); }
   if (Array.isArray(j.misses)) db.misses=[...new Map([...db.misses,...j.misses].filter(m=>Number.isFinite(m?.at)).map(m=>[m.at+'|'+m.id+'|'+m.topic+'|'+m.context,m])).values()].sort((a,b)=>b.at-a.at).slice(0,100);
 }

@@ -1,77 +1,146 @@
-import { $, esc, ic, norm, plain } from './util.js';
-import { CARDS, loadGrammar, loadDict, loadSentences, searchCards, lessonLabel } from './data.js';
+// Search the whole course: cards and the forms of their words, lessons, grammar notes, example sentences and readings.
+import { $, esc, ic, norm, plain, ruH } from './util.js';
+import { ST } from './store.js';
+import { D, CARDS, loadGrammar, loadDict, loadSentences, lessonLabel, lessonShort, lessonName, lessonRu, ALL_LESSONS, isCustom, THEM0, SRC } from './data.js';
 import { labIndex } from './lab.js';
-import { sheet, sheetHead } from './ui.js';
-import { SRC } from './data.js';
+import { sheet, sheetHead, SACT } from './ui.js';
+import { lessonHub } from './views.js';
 
-let loading;
-async function collect() {
-  const [g, index, dict, sentences]=await Promise.all([loadGrammar(),labIndex(),loadDict(),loadSentences()]);
-  const texts=[], grammar=[], forms=new Map();
-  let missing=0;
-  for (const c of Object.values(CARDS)) {
-    const d=c.lem && (dict.n[c.lem] || dict.a[c.lem]);
-    if (d) forms.set(c.id,norm(d.flat(4).join(' ')));
-  }
-  for (const [n,x] of Object.entries(g.lessons||{})) grammar.push({attr:'data-act="grammar" data-n="'+(+n)+'"',title:x.title,body:x.body});
-  for (const x of g.ref||[]) grammar.push({attr:'data-act="gref" data-id="'+esc(x.id)+'"',title:x.title,body:x.body});
-  for (const [n,rows] of Object.entries(sentences)) for (const [ru,en] of rows) texts.push({title:ru.replace(/[{}]/g,''),body:en,attr:'data-act="phrases" data-n="'+(+n)+'"'});
-  const keys=['s','q','p'].flatMap(kind=>Object.keys(index[kind]).map(k=>kind+k));
-  // Never index the reserved exam forms.
-  async function worker(){
+// Query and text alike: no stress marks, ё as е, curly quotes straight, hyphens and other punctuation as spaces, one space between words.
+export const skey = s => norm(s).replace(/[’‘ʼ`´]/g, "'").replace(/[^\p{L}\p{N}'\s]+/gu, ' ').replace(/(^|\s)'+|'+(?=\s|$)/g, '$1').replace(/\s+/g, ' ').trim();
+// How well the words of a query match a text: every word must appear. A whole word counts most, the start of a word next; a word of one or two letters must start a word.
+export function wordScore(key, words) {
+  const k = ' ' + key + ' '; let sc = 0;
+  for (const w of words) { if (k.includes(' ' + w + ' ')) sc += 3; else if (k.includes(' ' + w)) sc += 2; else if (w.length > 2 && key.includes(w)) sc += 1; else return 0; }
+  return sc;
+}
+// A Latin query typed for Russian: the Russian keyboard layout pressed on an English one, or a transliteration.
+const QW = "qwertyuiop[]asdfghjkl;'zxcvbnm,.`", JC = 'йцукенгшщзхъфывапролджэячсмитьбюё';
+export const fromLayout = q => [...q].map(ch => { const i = QW.indexOf(ch); return i < 0 ? ch : JC[i]; }).join('');
+const TR = [['shch', 'щ'], ['sch', 'щ'], ['zh', 'ж'], ['kh', 'х'], ['ch', 'ч'], ['sh', 'ш'], ['ts', 'ц'], ['yu', 'ю'], ['ya', 'я'], ['yo', 'ё'], ['ye', 'е'], ['iy', 'ий'], ['yy', 'ый'], ['a', 'а'], ['b', 'б'], ['v', 'в'], ['g', 'г'], ['d', 'д'], ['e', 'е'], ['z', 'з'], ['i', 'и'], ['j', 'й'], ['k', 'к'], ['l', 'л'], ['m', 'м'], ['n', 'н'], ['o', 'о'], ['p', 'п'], ['r', 'р'], ['s', 'с'], ['t', 'т'], ['u', 'у'], ['f', 'ф'], ['h', 'х'], ['c', 'ц'], ['w', 'в'], ['x', 'кс'], ['q', 'к'], ["'", 'ь']];
+export function translit(q) { let out = '', i = 0; outer: while (i < q.length) { for (const [a, b] of TR) if (q.startsWith(a, i)) { out += b; i += a.length; continue outer; } out += q[i] === 'y' ? (/[аеёиоуыэюя]$/.test(out) ? 'й' : 'ы') : q[i]; i++; } return out; }
+
+// ----- the index, built once per launch: dictionary forms and grammar first, the Texts files after
+const CN = ['nom.', 'gen.', 'dat.', 'acc.', 'inst.', 'prep.'], GN = ['m.', 'f.', 'n.', 'pl.'], PN = ['я', 'ты', 'он / она', 'мы', 'вы', 'они'], PA = ['past m.', 'past f.', 'past n.', 'past pl.'];
+const isRu = x => typeof x === 'string' && /[а-яё]/i.test(x);
+// Every form of a word with what it is: [form, label]. Only the Russian strings of a dictionary row; its gender letter and flags are not text.
+export function formsOf(c, dict) {
+  const out = [], add = (f, l) => { if (!isRu(f)) return; for (const p of plain(f).split(/\s*[,/]\s*/)) { const k = skey(p); if (!k) continue; const o = out.find(x => x[0] === k); if (o) { if (!o[1].includes(l)) o[1] += ', ' + l; } else out.push([k, l]); } };
+  if (c.t === 'c' && c.vb) { c.vb.np.forEach((f, i) => add(f, PN[i] + ', ' + (c.inf === 'быть' || c.vb.a === 'pf' ? 'future' : 'present'))); (c.vb.pa || []).forEach((f, i) => add(f, PA[i])); return out; }
+  const n = c.lem && dict.n[c.lem], a = c.lem && dict.a[c.lem];
+  if (n && c.pos !== 'a') { n[3].forEach((f, i) => add(f, CN[i] + ' sg.')); n[4].forEach((f, i) => add(f, CN[i] + ' pl.')); }
+  if (a && (c.pos === 'a' || !n)) { (a[2] || []).forEach((col, g) => (col || []).forEach((f, i) => add(f, GN[g] + ' ' + CN[i]))); (a[1] || []).forEach(f => add(f, 'short form')); add(a[0], 'comparative'); }
+  return out;
+}
+let loading, idx = null;
+async function collect(partial) {
+  const [g, dict, sentences] = await Promise.all([loadGrammar(), loadDict(), loadSentences()]);
+  const texts = [], grammar = [], forms = new Map();
+  for (const c of Object.values(CARDS)) if (c.t !== 'f') { const f = formsOf(c, dict); if (f.length) forms.set(c.id, f); }
+  for (const [n, x] of Object.entries(g.lessons || {})) grammar.push({ attr: 'data-act="grammar" data-n="' + (+n) + '"', title: x.title, body: x.body });
+  for (const x of g.ref || []) grammar.push({ attr: 'data-act="gref" data-id="' + esc(x.id) + '"', title: x.title, body: x.body });
+  for (const [n, rows] of Object.entries(sentences)) for (const [ru, en] of rows) texts.push({ ru: true, title: ru.replace(/[{}]/g, ''), body: en, en, n: +n, go: 'data-act="phrases" data-n="' + (+n) + '"', goLabel: 'All phrases of this lesson' });
+  const lessons = ALL_LESSONS().filter(n => !isCustom(n) && D.lessons[n]).map(n => ({ n, title: (n >= THEM0 ? 'Thematic unit ' + (n - 100) : 'Lesson ' + n) + ' · ' + lessonName(n), body: lessonRu(n), extra: n >= THEM0 ? 'thematic unit ' + (n - 100) + ' t' + (n - 100) : 'lesson ' + n + ' l' + n }));
+  const keyed = a => { for (const x of a) x.key = skey(x.title + ' ' + x.body + ' ' + (x.extra || '')); return a; };
+  keyed(grammar); keyed(lessons); keyed(texts);
+  idx = { forms, grammar, lessons, texts, missing: 0, done: false }; partial();      // forms, grammar and phrases can be searched now
+  const index = await labIndex(), keys = ['s', 'q', 'p'].flatMap(kind => Object.keys(index[kind] || {}).map(k => kind + k)), lab = [];
+  async function worker() {
     while (keys.length) {
-      const f=keys.shift();
+      const f = keys.shift();
       try {
-        const d=await fetch('data/lab/'+f+'.json').then(r=>r.json());
+        const d = await fetch('data/lab/' + f + '.json').then(r => r.json());
         for (const item of d.items) {
-          if (f[0]==='p') texts.push({pass:true,title:item.t,body:[item.te,...item.ru.flat(),...item.en.flat()].join(' '),attr:`data-act="labRead" data-f="${esc(f)}" data-id="${esc(item.id)}"`});
-          else {
-            const quick=f[0]==='q';
-            const title=quick?item[2]:item[2].replace('{}',item[3]==='—'?'':item[3]);
-            texts.push({pass:quick,title,body:quick?item[4]:item[6],attr:`data-act="labGo" data-m="${quick?'quick':'fill'}" data-n="${+d.n}" data-only="${esc(item[0])}"`});
-          }
+          if (f[0] === 'p') lab.push({ pass: true, title: item.t, body: [item.te, ...item.ru.flat(), ...item.en.flat()].join(' '), attr: `data-act="labRead" data-f="${esc(f)}" data-id="${esc(item.id)}"` });
+          else if (f[0] === 'q') lab.push({ pass: true, ru: true, title: item[2], body: item[3] + ' ' + item[4], en: item[3], ask: item[4], n: +d.n, go: `data-act="labGo" data-m="quick" data-n="${+d.n}" data-only="${esc(item[0])}"`, goLabel: 'Answer its question' });
+          else lab.push({ ru: true, title: item[2].replace('{}', item[3] === '—' ? '' : item[3]), body: item[6], en: item[6], n: +d.n, go: `data-act="labGo" data-m="fill" data-n="${+d.n}" data-only="${esc(item[0])}"`, goLabel: 'Practise this sentence' });
         }
-      } catch { missing++; }
+      } catch { idx.missing++; }
     }
   }
-  await Promise.all(Array.from({length:5},worker));
-  for(const x of [...texts,...grammar]) x.key=norm(x.title+' '+x.body).replace(/[{}*]/g,'');
-  return {forms,grammar,texts,missing};
+  await Promise.all(Array.from({ length: 5 }, worker));
+  idx.texts = texts.concat(keyed(lab)); idx.done = true;
+  return idx;
 }
-const snippet = (body,key) => {
-  const s=plain(body).replace(/[{}*#|]/g,'').replace(/\s+/g,' ').trim(), start=Math.max(0,norm(s).indexOf(key)-40);
-  return (start?'…':'')+s.slice(start,start+138)+(s.length>start+138?'…':'');
-};
-const item = (attr,title,detail) => `<button class="row" ${attr}><span>${esc(title)}<small>${esc(detail)}</small></span>${ic('next')}</button>`;
+
+// ----- the sheet. Its state lives here, so it survives a card or a note opened on top of it and a second visit.
+let Q = '', LIM = {}, ROWS = [], timer;
+const MK = 'style="background:color-mix(in srgb,var(--acc) 34%,transparent);color:inherit;border-radius:3px;padding:0 1px"';
+const RX = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Text as HTML with the query's words marked; Russian keeps its stress marks the way the rest of the app shows them.
+export function hl(text, words, ru) {
+  text = String(text ?? ''); const pats = words.filter(w => w.length > 1 || words.length === 1).map(w => [...w].map(ch => (ch === 'е' ? '[её]' : RX(ch)) + '\u0301?').join(''));
+  const parts = pats.length ? text.split(new RegExp('(' + pats.join('|') + ')', 'iu')) : [text];
+  const h = parts.map((p, i) => { let x = esc(p); if (ru) x = x.replace(/([а-яёА-ЯЁ])\u0301/g, '<span class="st">$1</span>').replace(/\u0301/g, ''); return i % 2 ? `<mark ${MK}>${x}</mark>` : x; }).join('');
+  return ru ? '<span class="ruw">' + h + '</span>' : h;
+}
+// A short piece of a long text around the first word found.
+export function snippet(body, words, ru) {
+  const s = String(body ?? '').replace(/\s*\|\s*/g, ' · ').replace(/-{3,}|[{}*#]/g, '').replace(/\s+/g, ' ').replace(/^( · )+|( · )+$/g, '').trim();
+  const map = []; for (let i = 0; i < s.length; i++) if (s[i] !== '\u0301') map.push(i);
+  const low = norm(s).replace(/[’‘ʼ`´]/g, "'"), w = words.slice().sort((a, b) => b.length - a.length)[0] || '';
+  const at = Math.max(0, low.indexOf(w)), from = Math.max(0, at - 40), a = map[from] ?? 0, b = map[from + 138] ?? s.length;
+  return (from ? '…' : '') + hl(s.slice(a, b), words, ru) + (b < s.length ? '…' : '');
+}
+const keyOf = new WeakMap();
+const cardKey = c => { let k = keyOf.get(c); if (k == null) { k = skey(c.ru + ' ' + c.en + (c.t !== 'v' && c.vb ? ' ' + [...c.vb.np, ...c.vb.pa].filter(Boolean).join(' ') : '') + (c.ex ? ' ' + c.ex + ' ' + (c.exEn || '') : '')); keyOf.set(c, k); } return k; };
+// Cards whose words, verb forms, example or the learner's own note hold every word of the query; a dictionary form found says which form it is.
+function findCards(words) {
+  const out = [], one = words.length === 1 ? words[0] : null;
+  for (const c of Object.values(CARDS)) {
+    if (c.t === 'f') continue; const no = ST.cards[c.id]?.no, key = cardKey(c) + (no ? ' ' + skey(no) : '');
+    let sc = wordScore(key, words), form = null;
+    if (!sc && idx && idx.forms.has(c.id)) { const fs = idx.forms.get(c.id); let ok = true; for (const w of words) { const f = fs.find(x => x[0] === w) || (w.length > 2 && fs.find(x => x[0].startsWith(w))); if (f) { if (f[0] === w && w === one) form = f; } else if (!wordScore(key, [w])) { ok = false; break; } } if (ok) sc = 1.5; }
+    if (!sc) continue; if (skey(c.ru).startsWith(words[0])) sc += 4;
+    out.push({ c, sc, form });
+  }
+  return out.sort((a, b) => b.sc - a.sc);
+}
+const rank = (list, words) => list.map(x => [x, wordScore(x.key, words)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+function groupsFor(words, q) {
+  const cards = findCards(words), G = [['Cards', cards.filter(x => x.c.t !== 'c')], ['Conjugations', cards.filter(x => x.c.t === 'c')]];
+  if (SRC.or) G.push(['Dictionary', SRC.or.find(q)]);      // Dictionary mode: its loaded words too (js/orus.js)
+  if (idx) { const t = rank(idx.texts, words); G.push(['Lessons', rank(idx.lessons, words)], ['Grammar', rank(idx.grammar, words)], ['Examples', t.filter(x => !x.pass)], ['Reading', t.filter(x => x.pass)]); }
+  return G;
+}
+const row = (attr, title, detail) => `<button class="row" ${attr}><span>${title}<small>${detail}</small></span>${ic('next')}</button>`;
+function rowHtml(x, words) {
+  if (x.c) { const c = x.c; return row(`data-act="card" data-id="${esc(c.id)}"`, `<span class="ru">${ruH(c.ru)}</span>`, esc(lessonShort(c.n) + ' · ' + c.en) + (x.form ? ` · <b>${hl(x.form[0], words, true)}</b>: ${esc(x.form[1])}` : '')); }
+  if (x.extra) return row(`data-sact="shub" data-n="${x.n}"`, hl(x.title, words), `<span class="ru">${esc(x.body)}</span>`);
+  if (x.go) { ROWS.push(x); return row(`data-sact="sprev" data-i="${ROWS.length - 1}"`, `<span class="ru">${hl(x.title, words, true)}</span>`, snippet(x.en || x.body, words) + (x.n ? ' · ' + esc(lessonShort(x.n)) : '')); }
+  const ru = x.ru || x.pass || isRu(x.title); return row(x.attr, ru ? `<span class="ru">${hl(x.title, words, true)}</span>` : hl(x.title, words), snippet(x.body, words, x.pass));
+}
+const NAMES = { Cards: ['card', 'cards'], Conjugations: ['verb table', 'verb tables'], Dictionary: ['dictionary word', 'dictionary words'], Lessons: ['lesson', 'lessons'], Grammar: ['grammar note', 'grammar notes'], Examples: ['example', 'examples'], Reading: ['reading', 'readings'] };
+function render() {
+  const out = $('#searchHits'), status = $('#searchStatus'); if (!out) return;
+  let words = skey(Q).split(' ').filter(Boolean), q = norm(Q).trim(), alt = '';
+  if (!words.length) { out.innerHTML = '<p class="note">Search words and their forms, lessons, grammar, examples and readings. Stress marks are optional.</p>'; if (status) status.textContent = ''; return; }
+  let G = groupsFor(words, q);
+  if (!/[а-яё]/.test(words.join('')) && G.every(g => !g[1].length)) for (const t of [fromLayout(Q.toLowerCase()), translit(Q.toLowerCase())]) { const w2 = skey(t).split(' ').filter(Boolean); if (!/[а-яё]/.test(t)) continue; const g2 = groupsFor(w2, norm(t)); if (g2.some(g => g[1].length)) { G = g2; words = w2; alt = t; break; } }
+  ROWS = []; let html = alt ? `<p class="note">Nothing for “${esc(Q)}”. Showing results for <b class="ru">${esc(alt)}</b>.</p>` : '';
+  for (const [name, list] of G) {
+    if (!list.length) continue; const lim = LIM[name] || 6;
+    html += `<div class="mod" role="heading" aria-level="3">${name} · ${list.length}</div><div class="grp">${list.slice(0, lim).map(x => rowHtml(x, words)).join('')}</div>${list.length > lim ? `<button class="btn s sm" style="margin:8px 0 4px" data-sact="sgrp" data-g="${name}">Show all ${list.length} ${NAMES[name] ? NAMES[name][1] : ''}</button>` : ''}`;
+  }
+  const found = G.filter(g => g[1].length);
+  out.innerHTML = html + (!idx ? '<p class="note">Checking forms, grammar and texts…</p>' : (found.length ? '' : '<p class="note">No matches found. Check the spelling, or try the word’s dictionary form or its English.</p>') + (!idx.done ? '<p class="note">Still reading the Texts…</p>' : '') + (idx.missing ? '<p class="note">Some texts are unavailable offline.</p>' : ''));
+  if (status) status.textContent = found.length ? found.map(([n, l]) => l.length + ' ' + (NAMES[n] ? NAMES[n][l.length === 1 ? 0 : 1] : n)).join(', ') : idx ? 'No matches' : '';
+}
+function preview(x) {
+  sheet(`${sheetHead(x.pass ? 'Quick read' : 'Example')}<div class="panel" style="padding-top:18px"><div class="ru" style="font:600 20px/1.4 var(--fr)">${ruH(x.title)}</div>${x.en ? `<div style="color:var(--mute);margin-top:6px">${esc(x.en)}</div>` : ''}${x.ask ? `<p class="note" style="margin-top:10px">Question: ${esc(x.ask)}</p>` : ''}
+  <div class="quick" style="margin-top:12px"><button class="chip" data-act="say" data-say="${esc(x.title)}" data-force="1">${ic('speaker')}Listen</button></div><p class="note" style="margin-top:10px">${x.n ? esc(lessonShort(x.n) + ' · ' + lessonName(x.n)) : ''}</p></div>
+  <button class="btn p full" style="margin-top:14px" ${x.go}>${esc(x.goLabel)}</button>`, null, { push: true });
+}
 export function openSearch() {
-  sheet(sheetHead('Search the course')+`<div class="search">${ic('search')}<input class="inp" id="allSearch" type="search" placeholder="Russian or English" autocomplete="off" aria-label="Search the course"></div><div id="searchHits" aria-live="polite"></div>`);
-  const input=$('#allSearch'), out=$('#searchHits');
-  let idx, timer, limit=6;
-  function render(){
-    const q=norm(input.value).trim();
-    if (!q) {out.innerHTML='<p class="note">Search words, forms, grammar, examples and readings. Stress marks are optional.</p>';return;}
-    const pool=Object.values(CARDS).filter(c=>c.t!=='f');
-    const found=new Set(searchCards(q,pool)); if(idx) for(const c of pool) if(idx.forms.get(c.id)?.includes(q)) found.add(c);
-    const cards=[...found].sort((a,b)=>Number(norm(b.ru).startsWith(q))-Number(norm(a.ru).startsWith(q)));
-    const groups=new Map();
-    for(const [key,title] of [['v','Cards'],['c','Conjugations']]) groups.set(title,cards.filter(c=>c.t===key));
-    if (SRC.or) groups.set('Dictionary',SRC.or.find(q));      // Dictionary mode: its loaded words too (js/orus.js)
-    if (idx) {
-      const matches=idx.texts.filter(x=>x.key.includes(q));
-      groups.set('Grammar',idx.grammar.filter(x=>x.key.includes(q)));
-      groups.set('Examples',matches.filter(x=>!x.pass));
-      groups.set('Reading',matches.filter(x=>x.pass));
-    }
-    let html='',more=false;
-    for(const [name,list] of groups) {
-      if (!list.length) continue;
-      if(list.length>limit) more=true;
-      html+=`<div class="mod">${name} · ${list.length}</div><div class="grp">${list.slice(0,limit).map(x=>x.attr?item(x.attr,x.title,snippet(x.body,q)):item('data-act="card" data-id="'+esc(x.id)+'"',x.ru,lessonLabel(x.n)+' · '+x.en)).join('')}</div>`;
-    }
-    out.innerHTML=html+(idx?(html?'':'<p class="note">No matches found.</p>')+(idx.missing?'<p class="note">Some texts are unavailable offline.</p>':''):'<p class="note">Checking texts and forms…</p>')+(more?'<button class="btn s full" id="showHits">More results</button>':'');
-    if(more) $('#showHits').onclick=()=>{limit+=20;render();};
-  }
-  input.oninput=()=>{clearTimeout(timer);limit=6;timer=setTimeout(()=>{if(input.isConnected)render();},120);};
-  input.focus(); render();
-  (loading??=collect()).then(data=>{idx=data;if (data.missing) loading=null; if(input.isConnected) render();}).catch(()=>{loading=null; if(input.isConnected) out.append('Some course material is unavailable.');});
+  sheet(sheetHead('Search the course') + `<div class="search">${ic('search')}<input class="inp" id="allSearch" type="search" placeholder="Russian or English" value="${esc(Q)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search the course"></div><p class="note" id="searchStatus" role="status" aria-live="polite" style="margin:6px 4px 0;min-height:1em"></p><div id="searchHits"></div>`);
+  const input = $('#allSearch'); input.focus(); if (Q) input.select(); render();
+  (loading ??= collect(render)).then(d => { if (d.missing) loading = null; render(); }).catch(() => { loading = null; const o = $('#searchHits'); if (o) o.insertAdjacentHTML('beforeend', '<p class="note">Some course material is unavailable.</p>'); });
 }
+// Handled here for the whole document, so the sheet keeps working after it comes back from the stack as markup.
+document.addEventListener('input', e => { if (e.target.id !== 'allSearch') return; Q = e.target.value; LIM = {}; clearTimeout(timer); timer = setTimeout(render, 120); });
+document.addEventListener('keydown', e => { if (e.target.id === 'allSearch' && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
+Object.assign(SACT, {
+  sgrp(el) { LIM[el.dataset.g] = 1e9; const y = $('#sp').scrollTop; render(); $('#sp').scrollTop = y; },
+  sprev(el) { const x = ROWS[+el.dataset.i]; if (x) preview(x); },
+  shub(el) { lessonHub(+el.dataset.n, { push: true }); },
+});

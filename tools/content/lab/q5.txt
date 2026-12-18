@@ -3,7 +3,7 @@
 ? What is said about the speaker's own room?
 + It is small, but the speaker finds it beautiful.
 ~ It is one of three rooms.
-- It is big and light.
+- It is big and light, like the whole apartment.
 x It is ugly.
 ! «Большая и светлая» describes the apartment; the room is «маленькая, но красивая».
 
@@ -25,11 +25,47 @@ x In a place where it is snowing hard, not far from Moscow.
 x The room.
 ! «Он новый, а диван старый»: the sofa is named as the old one, so «он» is the table.
 
-[num] Наша квартира на восьмом этаже. Квартира брата — на два этажа ниже.
-= Our apartment is on the eighth floor. My brother's apartment is two floors lower.
-? On which floor does the brother live?
-+ The sixth.
-~ Below the speaker.
-- The tenth.
-x The eighth.
-! Eight minus two is six. Ten adds where it should subtract.
+[num] Наша квартира на восьмом этаже. Мой брат тоже тут: его квартира — на шестом.
+= Our apartment is on the eighth floor. My brother is here too: his apartment is on the sixth.
+? How many floors apart are the two apartments?
++ Two.
+~ A few floors.
+- Six.
+x None: they are on the same floor.
+! Eight minus six is two. Six is the brother's floor, not the distance between them.
+
+[detail] В нашей квартире две комнаты. Первая комната большая, там диван и полка. Вторая — маленькая: там только стол и стул.
+= There are two rooms in our apartment. The first room is big; there is a couch and a shelf there. The second is small: there are only a table and a chair.
+? What is in the small room?
++ Only a table and a chair.
+~ Some furniture.
+- A couch and a shelf.
+x Nothing at all.
+! «Вторая — маленькая: там только стол и стул». The couch and the shelf are in the first, big room.
+
+[vocab] Мальчик уже дома, а девочка ещё в школе.
+= The boy is already at home, and the girl is still at school.
+? What do «уже» and «ещё» tell us?
++ The boy has come home, and the girl has not yet.
+~ The children are in different places.
+- Both children are already at home.
+x Both children are still at school.
+! «Уже дома»: he is home by now. «Ещё в школе»: she is still there.
+
+[ref] — Где мой новый синий журнал? — Он на полке. — А старый? — Старый — на диване.
+= "Where is my new blue magazine?" "It is on the shelf." "And the old one?" "The old one is on the couch."
+? Where is the old magazine?
++ On the couch.
+~ Not on the shelf.
+- On the shelf.
+x Out in the yard.
+! «Он на полке» is the new blue one; «старый — на диване».
+
+[detail] Это мой двор. Тут новая белая машина и старая чёрная машина. Белая — моя, а чёрная — не моя.
+= This is my yard. Here are a new white car and an old black car. The white one is mine, and the black one is not mine.
+? Which car is the speaker's?
++ The new white one.
+~ A car in the yard.
+- The old black one.
+x Neither of them.
+! «Белая — моя», and the white car is the new one. «Чёрная — не моя».

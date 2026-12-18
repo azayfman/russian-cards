@@ -9,7 +9,8 @@ r: Мы [ходили|ездили] вчера на полигон
 r: {Вчера ; мы были на полигоне}
 r: Мы [вчера были|были вчера] на полигоне
 E: Yesterday we went to the firing range.
-e: {yesterday ; we [went|walked] to the [firing range|range|shooting range|training ground|training area]}
+e: {yesterday ; we [went|walked] to [the|a] [firing range|range|shooting range|training ground|training area]}
+e: {yesterday ; we were at [the|a] [firing range|range|shooting range|training ground|training area]}
 D: 1
 
 R: Завтра мы летим в Москву.
@@ -62,6 +63,8 @@ W: 38
 
 R: Куда ты ведёшь детей?
 r: Куда [ты ведёшь|вы ведёте|ты везёшь|вы везёте] [детей|своих детей]
+r: [Ты куда ведёшь|Вы куда ведёте|Ты куда везёшь|Вы куда везёте] [детей|своих детей]
+r: Куда [ты детей ведёшь|вы детей ведёте|ты детей везёшь|вы детей везёте]
 E: Where are you taking the children?
 e: Where are you [taking|leading|walking] [the|your] [children|kids] [to|]
 D: 1
@@ -82,7 +85,7 @@ D: 2
 W: 38
 
 R: Мы везём пленных в штаб на грузовике.
-r: Мы везём [пленных|военнопленных] {в штаб ; [на грузовике|в грузовике|грузовиком]}
+r: Мы везём {[пленных|военнопленных] ; в штаб ; [на грузовике|в грузовике|грузовиком]}
 r: Мы на грузовике везём [пленных|военнопленных] в штаб
 E: We are taking the prisoners to headquarters by truck.
 e: We are [taking|driving|transporting|bringing|hauling|carrying] [the|] [prisoners|POWs|captives|prisoners of war] {to [headquarters|the headquarters|HQ|the HQ] ; [by truck|in a truck|in the truck|on a truck|by semi-truck|in a semi-truck|in a semi|by lorry|in a lorry]}
@@ -104,6 +107,7 @@ r: Я всегда [с собой|при себе] ношу [ключи от м�
 E: I always carry my car keys with me.
 e: I always carry [my|the] [car keys|keys to the car|keys to my car|keys for the car|keys for my car] [with me|on me|around|around with me|]
 e: I always [have|keep] [my|the] [car keys|keys to the car|keys to my car] [with|on] me
+e: I always carry around [my|the] [car keys|keys to the car|keys to my car]
 D: 2
 W: 39
 
@@ -131,10 +135,10 @@ D: 2
 W: 19
 
 R: Раньше я возил детей в школу, а теперь они ходят пешком.
-r: [Раньше я|Я раньше] [возил|возила|отвозил|отвозила] [детей|своих детей] в школу, [а|но] [теперь|сейчас] они ходят [туда|в школу|] пешком
+r: [Раньше я|Я раньше] [возил|возила|отвозил|отвозила] [детей|своих детей] в школу, [а|но] [теперь|сейчас] [они|] ходят [туда|в школу|] пешком
 E: I used to drive the kids to school, but now they walk.
-e: I used to [drive|take] [the|my] [kids|children] to school, [but|and] [now they [walk|go on foot|walk there]|they [walk|go on foot|walk there] now]
-e: [Before|Earlier|Previously|In the past] I [drove|took|used to drive|used to take] [the|my] [kids|children] to school, [but|and] [now they [walk|go on foot|walk there]|they [walk|go on foot|walk there] now]
+e: I used to [drive|take] [the|my] [kids|children] to school [by car|], [but|and] [now they [walk|go on foot|walk there|walk to school]|they [walk|go on foot|walk there|walk to school] now]
+e: [Before|Previously|In the past] I [drove|took|used to drive|used to take] [the|my] [kids|children] to school [by car|], [but|and] [now they [walk|go on foot|walk there|walk to school]|they [walk|go on foot|walk there|walk to school] now]
 D: 3
 W: 19
 
@@ -143,6 +147,7 @@ W: 19
 R: Кто вёл машину?
 r: Кто вёл [машину|автомобиль]
 r: Кто [был|сидел] за рулём
+r: Кто управлял [машиной|автомобилем]
 E: Who was driving the car?
 e: Who [was driving|drove] the [car|vehicle]
 e: Who was [driving|at the wheel|behind the wheel]

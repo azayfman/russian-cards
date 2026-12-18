@@ -2,6 +2,7 @@
 
 R: У меня нет второго ключа.
 r: Второго ключа у меня нет
+r: У меня второго ключа нет
 E: I don't have a second key.
 e: I [do not have|have not got] [a|the] second key
 e: I have no second key
@@ -64,7 +65,7 @@ W: 41 60
 
 R: Он из очень известной семьи.
 E: He is from a very well-known family.
-e: He [is|comes] from a very [well-known|famous|prominent] family
+e: He [is|comes] from a [very|really] [well-known|famous|prominent] family
 D: 1
 W: 24
 
@@ -98,6 +99,7 @@ r: [Два|2] сержанта бегут [впереди [третьей|3-й] 
 E: Two sergeants are running ahead of the third company.
 e: {Two sergeants are [running|jogging] ; [ahead of|in front of] (the) [third|3rd] company}
 e: There are two sergeants [running|jogging] [ahead of|in front of] (the) [third|3rd] company
+e: Two sergeants [run|jog] [ahead of|in front of] (the) [third|3rd] company
 D: 2
 W: 9 1
 
@@ -108,14 +110,14 @@ r: Какое число сегодня
 r: Сегодня какое число
 E: What is the date today?
 e: What is [the date today|today's date|the date]
-e: What date is it (today)
+e: What date is [it (today)|today]
 D: 1
 W: 26 69
 
 R: Сегодня двадцать третье февраля.
 r: Сегодня [двадцать третье|23|23-е] февраля
 E: Today is February 23rd.
-e: [Today is|It is|Today it is|Today's date is] [February [23|23rd|twenty-third]|February the [23rd|twenty-third]|the [23rd|twenty-third] of February|23 February|23rd February]
+e: [Today is|Today's|It is|Today it is|Today's date is] [February [23|23rd|twenty-third]|February the [23rd|twenty-third]|the [23rd|twenty-third] of February|23 February|23rd February]
 e: It is [February [23|23rd|twenty-third]|February the [23rd|twenty-third]|the [23rd|twenty-third] of February] today
 D: 1
 
@@ -137,6 +139,7 @@ E: What date is your birthday?
 e: [What|Which] [date|day] is your birthday (on)
 e: On [what|which] [date|day] is your birthday
 e: What is the date of your birthday
+e: When is your birthday
 D: 2
 W: 69
 
@@ -149,8 +152,8 @@ e: {We [are flying|fly|will fly|will be flying|are going to fly] to Moscow ; (on
 D: 2
 
 R: Командир сказал, что учения начнутся двадцатого сентября.
-r: Командир сказал, что учения [начнутся|начинаются] [двадцатого|20|20-го] сентября
-r: Командир сказал, что [двадцатого|20|20-го] сентября [начнутся|начинаются] учения
+r: Командир [сказал|говорил], что учения [начнутся|начинаются] [двадцатого|20|20-го] сентября
+r: Командир [сказал|говорил], что [двадцатого|20|20-го] сентября [начнутся|начинаются] учения
 E: The commander said that the exercises will begin on September 20th.
 e: The [commander|commanding officer|CO] said (that) [(the) [exercises|military exercises|maneuvers] [will begin|would begin|will start|would start|begin|start]|the [exercise|military exercise] [will begin|would begin|will start|would start|begins|starts]] (on) [September [20|20th|twentieth]|September the [20th|twentieth]|the [20th|twentieth] of September|20 September|20th September]
 D: 3
@@ -235,7 +238,7 @@ W: 34 29 41
 R: Солдаты, которые строили этот мост, жили в нашей деревне.
 r: (Те) солдаты, которые [строили|построили] этот мост, жили [в нашей деревне|у нас в деревне]
 E: The soldiers who built this bridge lived in our village.
-e: The soldiers [who|that] [built|were building] [this|that] bridge [lived|were living] in our village
+e: The soldiers [who|that] [built|were building] [this|that] bridge [lived|were living|used to live] in our village
 D: 3
 W: 29 60
 
@@ -258,7 +261,7 @@ W: 29 28
 R: Это лейтенант, которого я встретил в аэропорту.
 r: Это (тот) лейтенант, которого я [встретил|встретила|встречал|встречала] в аэропорту
 E: This is the lieutenant I met at the airport.
-e: [This|That|He] is the lieutenant [that|who|whom|] I [met|ran into|encountered|picked up] [at|in] the airport
+e: [This|That|He] is [the|a] lieutenant [that|who|whom|] I [met|ran into|encountered|picked up] [at|in] the airport
 D: 2
 W: 29 11
 
@@ -326,7 +329,7 @@ R: Как только я вспомню его фамилию, я тебе по
 r: Как только (я) вспомню его фамилию, [я [тебе|вам] позвоню|(я) позвоню [тебе|вам]]
 r: [Я [тебе|вам] позвоню|Я позвоню [тебе|вам]|Позвоню [тебе|вам]], как только (я) вспомню его фамилию
 E: As soon as I remember his last name, I will call you.
-e: {As soon as I [remember|recall] his [last name|surname|family name] ; I will [call you|phone you|give you a call]}
+e: {As soon as I [remember|recall] his [last name|surname|family name] ; I [will|am going to] [call you|phone you|give you a call]}
 D: 3
 W: 10
 
@@ -397,5 +400,7 @@ r: {Они [познакомились|встретились] друг с др�
 E: They met each other when they were studying at the institute.
 e: {They met (each other|one another) ; [when|while] they [were studying at|studied at|were students at|were at|attended|were attending] [the institute|an institute|the college|college]}
 e: {They met (each other|one another) ; [when|while] they [were studying|studied|were students|were] in college}
+e: {They met (each other|one another) ; [when|while] [studying at|attending] [the institute|an institute|the college|college]}
+e: {They met (each other|one another) ; [when|while] [studying in|in] college}
 D: 3
 W: 18 11

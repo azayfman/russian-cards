@@ -1,4 +1,4 @@
-[main] За десять лет число детей в детских домах сократилось вдвое. Причина не в том, что сирот стало меньше: просто всё больше детей попадают не в учреждения, а в приёмные семьи.
+[cause] За десять лет число детей в детских домах сократилось вдвое. Причина не в том, что сирот стало меньше: просто всё больше детей попадают не в учреждения, а в приёмные семьи.
 = In ten years the number of children in orphanages has halved. The reason is not that there are fewer orphans: it is simply that more and more children go not to institutions but to foster families.
 ? What explains the fall in the number of children in orphanages?
 + More orphans are being placed in foster families instead of institutions.
@@ -25,23 +25,23 @@ x No: only families with five or more members count.
 x The elevator is out of order.
 ! «Но» cancels the list before it: three steps in front of a ramp defeat its purpose.
 
-[cause] Молодые уезжают из посёлка не потому, что там нет работы: работа как раз есть. Уезжают, потому что детям негде учиться, а вечером некуда пойти.
-= The young leave the settlement not because there is no work there: there is work, as it happens. They leave because the children have nowhere to study and there is nowhere to go in the evening.
-? Why do young people leave the settlement?
-+ There are no schools for their children and nothing to do in the evenings.
+[cause] В посёлке есть работа, но нет ни школы, ни клуба: детям негде учиться, а вечером некуда пойти. Из-за этого молодые семьи уезжают в город.
+= There is work in the settlement, but there is neither a school nor a club: the children have nowhere to study, and there is nowhere to go in the evening. Because of this, young families move to the city.
+? Why do young families leave the settlement?
++ There is no school and nowhere to go in the evenings.
 ~ Life there does not offer what they need.
-- There are no jobs.
-x Housing in the settlement is too expensive for a young family to buy or even to rent.
-! «Работа как раз есть» denies the usual explanation; the two real reasons follow «потому что».
+- The work in the settlement does not pay enough.
+x Housing there is too expensive for a young family to buy or even to rent.
+! «Из-за этого» points back to the school and the evenings. There is work; its pay is never mentioned.
 
-[tone] Чиновник сказал, что пенсионеры «вполне могут прожить» на эту сумму. Интересно было бы посмотреть, как он попробует сам — хотя бы месяц.
-= The official said that pensioners "can perfectly well live" on this sum. It would be interesting to see him try it himself, if only for a month.
-? What is the writer's attitude to the official's statement?
-+ Sarcastic: the writer does not believe it and challenges him to live on that sum.
-~ Disagreement.
-- Genuine curiosity about an experiment that the official has offered to carry out himself.
-x Agreement.
-! «Интересно было бы посмотреть» is not curiosity but a challenge, sharpened by «хотя бы месяц».
+[tone] В нашем доме третий месяц не работает лифт. На девятом этаже живёт женщина с ребёнком-инвалидом, и всё это время они не выходят на улицу. На наши письма управляющая компания не отвечает. Сколько это может продолжаться?
+= The elevator in our building has not worked for three months. On the ninth floor lives a woman with a disabled child, and all this time they have not gone outside. The management company does not answer our letters. How long can this go on?
+? What is the writer's tone?
++ Indignant: people are suffering and nobody acts.
+~ Unhappy.
+- Ironic: the writer makes a joke of the broken elevator.
+x Calm and patient.
+! The facts are given plainly, and the closing question is a protest, not a joke.
 
 [vocab] Суд лишил её родительских прав, и опекуном мальчика стала бабушка.
 = The court stripped her of her parental rights, and the boy's grandmother became his guardian.
@@ -52,11 +52,11 @@ x Agreement.
 x She lost her rights too.
 ! «Опекун» is a guardian appointed in place of the parents; it is not adoption, which would be «усыновила».
 
-[detail] Льготы положены семьям, в которых трое и более детей, а также семьям, воспитывающим ребёнка-инвалида, независимо от числа детей.
+[detail] Льготы положены семьям, в которых трое и более детей, а также семьям, воспи'тывающим ребёнка-инвалида, независимо от числа детей.
 = Benefits are due to families with three or more children, and also to families raising a disabled child, regardless of the number of children.
 ? Does a family with one child, who is disabled, receive the benefits?
 + Yes: for such families the number of children does not matter.
-~ Yes, as a family in need.
+~ Yes: the text names two kinds of family.
 - No: at least three children are required, whatever their state of health.
 x No: the benefits are for orphans only.
 ! «А также… независимо от числа детей» adds a second group for which the three-child rule does not apply.

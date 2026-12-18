@@ -11,34 +11,34 @@
 = The bank reminds people: "protected accounts" do not exist, and a real employee will never ask you to conceal a conversation from colleagues.
 * перевести — to transfer; мошенник — swindler; сбережения — savings; назвавшийся — who called himself; служба безопасности — security service; счёт — account; срочно — urgently; защищённый — protected; банкомат — ATM; насторожить — to put on guard; звонивший — the caller; отделение — branch; возбуждено уголовное дело — a criminal case has been opened; мошенничество — fraud; подозреваемый — suspect; следователь — investigator; цифра — digit; выясняться — to be established; напоминать — to remind; скрыть — to conceal
 ? [infer] Which detail should have exposed the fraud, by the bank's own account?
-+ The demand to keep the call secret even from the bank's own staff. // A real employee «никогда не попросит скрыть разговор от коллег».
-~ The caller's request for secrecy. // True, but the telling part is secrecy from the bank itself.
-- The caller's knowledge of her name and of the last digits of her card. // That made him more convincing, not less.
++ Secrecy even from the bank's own staff. // A real employee «никогда не попросит скрыть разговор от коллег».
+~ His asking her to tell no one about the call. // True, but the telling part is secrecy from the bank itself.
+- His knowing her name and card digits. // That made him more convincing, not less.
 x The time of the call. // A morning call is not suspicious in itself.
-^ звонивший просил никому не рассказывать о разговоре, «даже сотрудникам банка в отделении»
+^ звонивший просил никому не рассказывать о разговоре, «даже сотрудникам банка в отделении» | настоящий сотрудник никогда не попросит скрыть разговор от коллег
 ? [cause] Why did the woman transfer the money?
-+ She believed she was moving it out of a thief's reach. // «Поверив, что спасает собственные сбережения».
-~ She trusted the caller. // True, but the text says what she thought she was doing.
++ She thought her savings were in danger. // «Поверив, что спасает собственные сбережения».
+~ The caller told her to move it urgently. // True, but the text says what she believed she was doing: saving her money.
 - The caller threatened her. // He frightened her about a theft; he did not threaten her.
-x Her daughter advised her to do exactly that over the telephone. // The daughter learned of it afterwards.
+x Her daughter advised her to do it. // The daughter learned of it afterward.
 ^ поверив, что спасает собственные сбережения
 ? [infer] Why is the caller's knowledge of her name and card digits significant?
-+ It points to a leak of personal data, which the investigation has still to trace. // «Откуда у него эти данные, выясняется».
++ It points to a leak the police must trace. // «Откуда у него эти данные, выясняется».
 ~ It explains why she believed him. // True, but the investigator's interest is in where the data came from.
-- It proves that a bank employee made the call. // The source is still unknown.
-x It shows the woman had told him herself. // He knew it before she said anything.
+- It proves a bank employee made the call. // The source is still unknown.
+x It shows she had told him herself. // He knew it before she said anything.
 ^ звонивший знал имя женщины и последние цифры её карты
 ? [seq] When did she realize what had happened?
-+ Only after she had got home and spoken to her daughter. // «Только тогда всё стало ясно».
-~ After the money was gone. // True, but the text names the moment.
-- At the ATM, just before she transferred the money. // She was uneasy, but she transferred it.
++ After she called her daughter. // «Только тогда всё стало ясно».
+~ Once she was back home that day. // True, but the moment came when she called her daughter.
+- At the ATM, before the transfer. // She was uneasy, but she transferred the money.
 x During the call itself. // She went straight to the ATM.
 ^ она позвонила дочери, и только тогда всё стало ясно
-? [detail] How far has the investigation got?
-+ A case is open, but there are no suspects yet. // «Подозреваемых пока нет».
-~ It has begun. // True, but the text states what is lacking.
-- The caller has been arrested. // There are no suspects.
-x The police refused to open a criminal case at all. // A case was opened under the fraud article.
+? [detail] Where does the investigation stand?
++ A case is open; no suspects yet. // «Подозреваемых пока нет».
+~ Police are trying to find out where he got her data. // True, but that is one line of inquiry; the main point is that there are no suspects.
+- A case is open, and the bank is under investigation. // The inquiry is into where the caller got her data, not into the bank.
+x The police refused to open a case. // A case was opened under the fraud article.
 ^ В полиции возбуждено уголовное дело по статье «Мошенничество» | Подозреваемых пока нет
 
 @ Дело кассира | судебный репортаж | The cashier's case
@@ -54,32 +54,32 @@ x The police refused to open a criminal case at all. // A case was opened under 
 = The owner of the shop declined to comment.
 * приговор — sentence; бывший — former; кассир — cashier; признать виновным — to find guilty; кража — theft; установить — to establish; следствие — investigation; на протяжении — over the course of; касса — till; сумма — sum; исправлять — to alter; запись — entry; журнал — ledger; недостача — shortfall; проверка — audit; обвиняемый — the accused; лечение — treatment; прощение — forgiveness; представить — to present; прокурор — prosecutor; условно — suspended; обязать — to oblige; отменять — to cancel; учитывать — to take into account; поведение — conduct; задержание — arrest; владелец — owner
 ? [main] What was the outcome of the trial?
-+ Guilty of theft, but spared prison: a suspended sentence with a duty to repay the rest. // «Два года условно, обязав… вернуть остальные деньги».
-~ He was found guilty and sentenced. // True, but the kind of sentence is the news.
++ Guilty, but no prison: a suspended sentence. // «Два года условно, обязав… вернуть остальные деньги».
+~ He was found guilty of stealing 240,000 rubles. // True, but the kind of sentence is the news.
 - He was acquitted because of his mother's illness. // He was found guilty.
 x He was sent to prison for three years. // That is what the prosecutor asked for.
 ^ Суд назначил два года условно, обязав Копылова вернуть остальные деньги в течение года
 ? [infer] How does the judge weigh the reason for the theft?
-+ It does not excuse the crime, but it may lawfully soften the punishment. // «Не отменяет самого преступления, но закон позволяет учитывать».
-~ She takes it into account. // True, but she also says what it cannot do.
-- It cancels the crime. // «Не отменяет».
-x It is irrelevant to the sentence and may not be mentioned in court at all. // The law allows it to be considered.
++ No excuse, but it may soften the sentence. // «Не отменяет самого преступления, но закон позволяет учитывать».
+~ She says the law lets her take it into account. // True, but she also says what it cannot do.
+- It excuses the crime, since it was for his mother. // «Не отменяет»: the reason does not cancel the crime.
+x It may not be mentioned in court. // The law allows it to be considered.
 ^ причина преступления не отменяет самого преступления, но закон позволяет учитывать и её
 ? [num] How much does Kopylov still have to repay?
-+ A hundred and twenty thousand rubles. // He stole 240 thousand and has returned half.
++ 120,000 rubles. // He stole 240,000 and has returned half.
 ~ Half of what he took. // True, but the sum can be stated.
-- Two hundred and forty thousand rubles. // That is the whole sum, half of which is already repaid.
-x Nothing: the car covered everything. // The car covered half.
+- 240,000 rubles. // That is the whole sum, half of which is already repaid.
+x Nothing: the car covered it all. // The car covered half.
 ^ половину суммы Копылов уже вернул, продав автомобиль
 ? [infer] Which facts counted in his favor?
-+ A full confession, proof of where the money went, and repayment already begun. // Guilt admitted, hospital documents, half returned.
-~ His conduct after arrest. // True, but the report lists the particulars, and the motive counted too.
-- The shop owner's request for leniency, which was read out at the hearing itself. // The owner declined to comment.
++ Confession, proof of the motive, half repaid. // Guilt admitted, hospital documents, half returned.
+~ That he sold his car to return half the money. // True, but that is one of three; the confession and the hospital documents counted too.
+- The store owner's request for leniency. // The owner declined to comment.
 x The small size of the sum. // The sum is not called small; only the separate withdrawals were.
 ^ Обвиняемый признал вину полностью | Адвокат представил документы из больницы
 ? [detail] How was the theft discovered?
-+ By chance, in the course of an audit. // «Случайно, во время проверки».
++ By chance, during an audit. // «Случайно, во время проверки».
 ~ During a check of the accounts. // True, but the text adds that it was accidental.
-- A colleague reported him. // No report by a colleague is mentioned.
+- A colleague reported him to the owner. // No report by a colleague is mentioned.
 x He confessed before anyone noticed. // He admitted guilt after the shortfall was found.
 ^ Обнаружили недостачу случайно, во время проверки

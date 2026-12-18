@@ -117,7 +117,7 @@
 Вчера в магазине не было {молока|молоко}. = There was no milk in the store yesterday.
 Завтра не будет {урока|урок}. = There will be no lesson tomorrow.
 В субботу не будет {экзамена|экзамен}. = There will be no exam on Saturday.
-В понедельник у нас не будет {физподготовки|физподготовка|физподготовка, физподготовку, физподготовке}. = We won't have PT on Monday.
+В понедельник у нас не будет {физподготовки|физподготовка|физподготовка, физподготовку, физподгото'вке}. = We won't have PT on Monday.
 Вчера на уроке не было {преподавателя|преподаватель}. = The teacher wasn't at the lesson yesterday.
 Раньше в этом городе не было {аэропорта|аэропорт}. = There used to be no airport in this town.
 У бабушки никогда не было {шубы|шуба}. = Grandmother never had a fur coat.
@@ -290,7 +290,7 @@
 Этот шарф намного {хуже|плохой}, чем тот. = This scarf is much worse than that one.
 Москва намного {больше|большой}, чем наш город. = Moscow is much bigger than our town.
 Новый торговый центр {больше|большой}, чем старый рынок. = The new shopping center is bigger than the old market.
-По-моему, кожаная куртка {лучше|хороший}, чем дублёнка. = I think a leather jacket is better than a sheepskin coat.
+По-мо'ему, кожаная куртка {лучше|хороший}, чем дублёнка. = I think a leather jacket is better than a sheepskin coat.
 Детский отдел {меньше|маленький}, чем женский. = The children's department is smaller than the women's.
 Сегодня погода {хуже|плохой}, чем вчера. = Today the weather is worse than yesterday.
 Сегодня в магазине покупателей {больше|много|много, большой, большие}, чем вчера. = There are more customers in the store today than yesterday.

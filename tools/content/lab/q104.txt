@@ -25,14 +25,14 @@ x A thousand tons.
 x The newspapers refused to print the company's news.
 ! A thousand trees against a hundred hectares, loud about one and silent about the other: the contrast is the point.
 
-[tone] Нас просят беречь воду и закрывать кран, когда мы чистим зубы. Это правильно. Хотелось бы только, чтобы завод на нашей реке тоже получил такое письмо.
-= We are asked to save water and turn off the faucet while we brush our teeth. That is right. One would only like the factory on our river to receive such a letter too.
-? What is the writer's attitude?
-+ Pointed irony: ordinary people are asked to save water while the big polluter is left alone.
-~ Mild dissatisfaction.
-- Full agreement with the request, which the writer says he has already begun to carry out at home.
-x Refusal to save water.
-! «Это правильно» concedes the request; «хотелось бы только» turns to who is not being asked.
+[tone] Двадцать лет назад в нашей реке нельзя было купаться. Школьники каждое лето чистили берега, писали письма, ходили на завод. Вчера мы впервые увидели в реке форель.
+= Twenty years ago it was not safe to swim in our river. Every summer schoolchildren cleaned its banks, wrote letters and went to the factory. Yesterday we saw trout in the river for the first time.
+? What is the writer's tone?
++ Quiet pride: years of work have brought the river back.
+~ Pleased.
+- Ironic: a single fish after twenty years of effort.
+x Worried about the state of the river.
+! The last sentence is the reward for the twenty years before it: trout live only in clean water. Nothing is mocked.
 
 [vocab] Этот вид птиц находится под угрозой исчезновения: в природе осталось меньше ста пар.
 = This species of bird is under threat of extinction: fewer than a hundred pairs remain in the wild.
@@ -43,7 +43,7 @@ x Refusal to save water.
 x Its numbers are growing.
 ! «Под угрозой исчезновения» is a threat, not a fact accomplished: under a hundred pairs still live.
 
-[main] Электромобиль не выбрасывает выхлопных газов. Но электричество для него часто получают, сжигая уголь. Загрязнение не исчезает — оно переезжает из города на электростанцию.
+[main] Электромобиль не выбрасывает выхлопных газов. Но электричество для него часто получают, сжига'я уголь. Загрязнение не исчезает — оно переезжает из города на электростанцию.
 = An electric car emits no exhaust gases. But the electricity for it is often obtained by burning coal. The pollution does not disappear: it moves from the city to the power station.
 ? What is the main point?
 + Electric cars can shift pollution to another place without removing it.
@@ -61,8 +61,8 @@ x Electric cars pollute cities more than ordinary cars.
 x Pick mushrooms along the routes.
 ! «Только… и только…» sets two limits at once: the routes and the escort. Mushroom-picking is banned outright.
 
-[infer] Ледник отступает на двадцать метров в год. Табличка «Край ледника, 1990 год» стоит теперь посреди луга, и до льда от неё идти полчаса.
-= The glacier is retreating by twenty meters a year. The sign "Edge of the glacier, 1990" now stands in the middle of a meadow, and from it the ice is half an hour's walk away.
+[infer] Ледник отступает на пятьдесят метров в год. Табличка «Край ледника, 1990 год» стоит теперь посреди луга, и до льда от неё идти полчаса'.
+= The glacier is retreating by fifty meters a year. The sign "Edge of the glacier, 1990" now stands in the middle of a meadow, and from it the ice is half an hour's walk away.
 ? What does the sign show?
 + How far the ice has retreated since 1990: its old edge is now grassland.
 ~ That the glacier has shrunk.

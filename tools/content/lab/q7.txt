@@ -12,7 +12,7 @@ x English.
 ? What is this person's English like?
 + Good for reading and understanding, weak in speaking.
 ~ Uneven.
-- Good in every respect.
+- Good in every respect, speaking included.
 x Non-existent.
 ! Three skills, three answers: understands, speaks badly, reads well.
 
@@ -29,7 +29,7 @@ x She is not at the institute.
 = The teacher speaks fast. The students listen attentively but do not understand everything.
 ? Why do the students not understand everything?
 + The teacher speaks too fast for them.
-~ The lesson is difficult for them.
+~ Something in the way the teacher speaks.
 - They are not listening.
 x The teacher speaks far too quietly for them.
 ! They listen «внимательно», so attention is not the problem; the first sentence gives the cause.
@@ -47,7 +47,25 @@ x Who he is.
 = Ivan is reading a magazine, and Oleg is writing a letter. He is writing in English.
 ? Who is writing in English?
 + Oleg.
-~ One of the two.
+~ A man.
 - Ivan.
 x Both.
 ! The one who «пишет» is Oleg; Ivan is reading.
+
+[detail] Мой сосед — француз. По-русски он говорит хорошо, а пишет плохо: он делает ошибки в каждом предложении.
+= My neighbor is French. He speaks Russian well but writes it badly: he makes mistakes in every sentence.
+? What is the neighbor's Russian like?
++ Good when he speaks, poor when he writes.
+~ Not equally good in everything.
+- Poor in speaking and in writing alike.
+x Perfect.
+! «Говорит хорошо, а пишет плохо», and the colon gives the evidence for «плохо».
+
+[cause] Преподаватель спрашивает: «Что значит это слово?» Курсанты не отвечают. Тогда он пишет слово по-английски.
+= The teacher asks: "What does this word mean?" The cadets do not answer. Then he writes the word in English.
+? Why does the teacher write the word in English?
++ The cadets do not know its meaning.
+~ Something about the word is unclear to them.
+- The teacher does not know the Russian word.
+x The cadets asked him to.
+! Silence after «Что значит это слово?» shows that they do not know it, and the English gives the meaning.

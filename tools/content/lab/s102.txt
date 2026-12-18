@@ -85,9 +85,9 @@
 Раньше они часто {ссорились|ссориться / поссориться}. = They used to quarrel often.
 Утром молодожёны {помирились|мириться / помириться}. = In the morning the newlyweds made up.
 Сестра {вышла|выходить / выйти} замуж в двадцать пять лет. = My sister married at twenty-five.
-Не {обманывайте|обманывать / обмануть} друг друга. = Do not deceive one another.
-{Позаботьтесь|заботиться / позаботиться} о бабушке, пока нас нет. = Look after Grandmother while we are away.
-Не {влюбляйся|влюбляться / влюбиться} в женатого человека. = Don't fall in love with a married man.
+Не {обманывайте|обманывать / обмануть|обманываете, обманите, обмануть} друг друга. = Do not deceive one another.
+{Позаботьтесь~Заботьтесь|заботиться / позаботиться} о бабушке, пока нас нет. = Look after Grandmother while we are away.
+Не {влюбляйся~влюбись|влюбляться / влюбиться|влюбляешься, влюбишься, влюблялась} в женатого человека. = Don't fall in love with a married man.
 Он решил {посвятить|посвящать / посвятить} жизнь науке. = He decided to devote his life to science.
 Они решили {заключить|заключать / заключить} брак в июне. = They decided to register their marriage in June.
 Каждую весну в городе {заключали|заключать / заключить} сотни браков. = Every spring hundreds of marriages were registered in the town.

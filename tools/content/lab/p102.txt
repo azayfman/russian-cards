@@ -11,32 +11,32 @@
 = Curiously, in the couples that kept records for a week the number of quarrels over housework fell by a third during the following month. The amount of housework itself did not become any smaller.
 * социолог — sociologist; опросить — to survey; пара — couple; домашняя работа — housework; поровну — in equal shares; исследователь — researcher; супруг — spouse; записывать — to record; немало — a good deal; бросаться в глаза — to catch the eye; ремонт — repairs; замечать — to notice; стирка — laundry; расписание — schedule; честно — honestly; лень — laziness; невидимый — invisible; любопытно — curiously; вести записи — to keep records; ссора — quarrel; сократиться — to fall, shrink; треть — a third
 ? [main] How do the researchers explain the different answers of husbands and wives?
-+ Each counts the work they notice, and much of the wives' work is seen only when it is left undone. // «Каждый честно считает своё… часть работы невидима».
-~ Husbands and wives see the division of work differently. // True, but the study explains why.
-- Husbands simply lie to the researchers about how much of the housework they really do in an ordinary week. // The researchers reject this explicitly.
++ Each counts what they see, and much work is invisible. // «Каждый честно считает своё… часть работы невидима».
+~ Husbands do the work that catches the eye. // True, but that is half the explanation; the wives' work is seen only when it is left undone.
+- Husbands lie about how much they do. // The researchers reject this explicitly.
 x Wives do all the housework. // Husbands «действительно делают немало».
 ^ Проблема не в лени, а в том, что часть работы невидима
 ? [infer] Why did quarrels fall in the couples that kept records?
-+ Writing it down made each partner's work visible to the other. // The quarrels fell although «самих дел… меньше не стало».
-~ Keeping records changed how they saw things. // True, but the text shows what became visible.
-- The husbands in those couples took over exactly half of the work in the home. // The amount and division of work are not said to have changed.
++ The records made hidden work visible. // The quarrels fell although «самих дел… меньше не стало».
+~ They wrote down who did what for a week. // True, but that is what they did, not why it helped.
+- The husbands took on more of the work. // The division of work is not said to have changed.
 x They had less housework that month. // The text says the work did not shrink.
 ^ Они попросили пары неделю записывать, кто что делал | часть работы невидима | Самих дел при этом меньше не стало
 ? [detail] Which kind of work do husbands tend to do, according to the records?
-+ Tasks that are noticed at once: repairs, shopping, the car. // «Ту работу, которая бросается в глаза».
-~ Occasional, visible jobs. // True, but the text lists them.
++ Work that catches the eye, like repairs. // «Ту работу, которая бросается в глаза».
+~ A good deal of work, as the records showed. // True, but it does not say which kind.
 - The dishes and the laundry. // Those are named as the wives' work.
-x None at all. // They do «немало».
+x Very little of any kind. // They do «немало».
 ^ ту работу, которая бросается в глаза: ремонт, покупки, машина
 ? [num] What share of the wives said the housework was divided equally?
 + Thirty percent. // «Среди жён так ответили только тридцать процентов».
-~ A minority. // True, but the figure is given.
+~ Half as many as the husbands. // True, but the question asks for the figure.
 - Sixty percent. // That is the husbands' figure.
-x Seventy percent. // That is roughly the share of wives who did not say so.
+x Seventy percent. // That is the share of wives who did not say so.
 ^ Среди жён так ответили только тридцать процентов
 ? [tone] What is the study author's attitude to the couples?
-+ Fair to both sides: no one is accused, and the cause is sought in how work is seen. // «Каждый честно считает своё».
-~ Understanding. // True, but the fairness to both sides is the point.
++ Fair to both sides. // «Каждый честно считает своё»: no one is accused, and the cause is sought in how work is seen.
+~ Understanding toward the husbands. // True, but she is just as fair to the wives.
 - Critical of lazy husbands. // «Проблема не в лени».
-x Critical of the wives, who complain too much and notice too little of what is done for them. // No one is blamed.
+x Critical of wives who complain too much. // No one is blamed.
 ^ Каждый честно считает своё

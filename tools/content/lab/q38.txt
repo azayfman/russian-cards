@@ -1,9 +1,9 @@
 [infer] Задержанный утверждает, что нашёл кошелёк на улице. Однако камера в магазине показывает, как он достаёт его из чужой сумки.
-= The detained man maintains that he found the wallet in the street. However, the camera in the shop shows him taking it out of someone else's bag.
+= The detained man maintains that he found the wallet on the street. However, the camera in the store shows him taking it out of someone else's bag.
 ? What follows from the second sentence?
 + His account is false: the recording shows him stealing the wallet.
 ~ His account does not fit the evidence.
-- He did find the wallet in the street.
+- He did find the wallet on the street.
 x The camera recorded a different person, so his account may well be true.
 ! «Однако» sets the recording against his claim. «Достаёт его из чужой сумки» is theft, and it is he who is shown.
 
@@ -17,22 +17,22 @@ x Four years in prison.
 ! «Условно» makes the sentence suspended. Four years in prison is the swindler's punishment.
 
 [cause] Преступление раскрыли не благодаря свидетелям — их не было, — а благодаря чеку из магазина, который вор уронил в квартире.
-= The crime was solved not thanks to witnesses (there were none) but thanks to a shop receipt that the thief dropped in the apartment.
+= The crime was solved not thanks to witnesses (there were none) but thanks to a store receipt that the thief dropped in the apartment.
 ? What led to the crime being solved?
-+ A shop receipt the thief dropped at the scene.
++ A store receipt the thief dropped at the scene.
 ~ A piece of evidence left behind.
-- The testimony of witnesses who saw him leave the shop.
+- The testimony of witnesses who saw him leave the store.
 x A confession by the thief.
 ! «Не благодаря свидетелям… а благодаря чеку»: there were no witnesses at all, and no confession is mentioned.
 
-[num] Из музея украли пять картин. Три нашли через неделю в гараже, ещё одну вернул неизвестный. Судьба последней неизвестна.
-= Five paintings were stolen from the museum. Three were found a week later in a garage, and one more was returned by an unknown person. The fate of the last is unknown.
+[num] Из музея украли пять картин. Три нашли через неделю в гараже, ещё одну кто-то подбросил к дверям музея. Где последняя, до сих пор не знают.
+= Five paintings were stolen from the museum. Three were found a week later in a garage, and someone left one more at the museum door. Where the last one is, nobody knows yet.
 ? How many paintings are still missing?
 + One.
 ~ Fewer than were recovered.
 - Two.
 x Five.
-! Three found plus one returned makes four of the five. «Последней» is singular: one remains.
+! Three found plus one left at the door makes four of the five. «Последняя» is singular: one remains.
 
 [seq] Увидев полицию, грабители бросили сумки и побежали. Одного задержали сразу, второго — через два дня, когда он пришёл к матери.
 = On seeing the police, the robbers dropped the bags and ran. One was detained at once, the other two days later, when he came to his mother's.
@@ -53,7 +53,7 @@ x He agrees with the lawyer.
 ! Asking for it «ещё раз, медленно» is not a hearing problem: said slowly, the excuse collapses.
 
 [vocab] Подозреваемого объявили в розыск: его фотографии висят на всех вокзалах.
-= The suspect has been put on the wanted list: his photographs hang in all the railway stations.
+= The suspect has been put on the wanted list: his photographs hang in all the train stations.
 ? What does «объявили в розыск» mean?
 + The police have announced that they are looking for him.
 ~ The police want to find him.
@@ -61,11 +61,11 @@ x He agrees with the lawyer.
 x He has been declared innocent, and the search for him has ended.
 ! «Розыск» is a search for a person. The photographs at the stations show he has not been caught.
 
-[main] Мошенники редко обманывают глупых людей. Гораздо чаще их жертвами становятся умные, но уставшие, испуганные или спешащие. Обман рассчитан не на ум, а на состояние.
-= Swindlers rarely deceive stupid people. Far more often their victims are clever people who are tired, frightened or in a hurry. The deception is aimed not at the mind but at the state a person is in.
+[main] Мошенники редко обманывают глупых людей. Гораздо чаще их жертвами становятся умные, но уста'вшие, испуганные или спеша'щие. Обман рассчитан не на ум, а на состояние.
+= Swindlers rarely deceive stupid people. Far more often their victims are smart people who are tired, frightened or in a hurry. The deception is aimed not at the mind but at the state a person is in.
 ? What is the main point?
 + Fraud works by catching people in a vulnerable state, not by outwitting the unintelligent.
-~ Clever people too fall victim to swindlers.
+~ Smart people too fall victim to swindlers.
 - Only stupid people fall for swindlers.
 x Swindlers avoid people who are tired or frightened, because such people are careful with money.
 ! The last sentence states the thesis: «не на ум, а на состояние».
@@ -88,20 +88,20 @@ x He was not at the scene at all.
 x To announce a new banking rule.
 ! It gives a sign, a request for the password by phone, and an action, hanging up. It is a warning, not a rule for banks.
 
-[ref] Следователь допросил соседа потерпевшего. Он сказал, что в ту ночь ничего не слышал.
+[ref] Следователь допросил соседа потерпе'вшего. Он сказал, что в ту ночь ничего не слышал.
 = The investigator questioned the victim's neighbor. He said that he heard nothing that night.
 ? Who heard nothing?
 + The neighbor.
-~ The person being questioned.
+~ Someone other than the investigator.
 - The victim.
 x The investigator.
 ! The one questioned is the one who answers: «он сказал» continues from «соседа».
 
-[cause] Вора не посадили в тюрьму: ему шестнадцать лет, это его первое преступление, и украденное он вернул сам.
+[cause] Вора не посадили в тюрьму: ему шестнадцать лет, это его первое преступление, и укра'денное он вернул сам.
 = The thief was not sent to prison: he is sixteen, it is his first offense, and he returned what he had stolen himself.
 ? Why was the thief not imprisoned?
 + His age, his clean record and his voluntary return of the goods all counted for him.
 ~ The court was lenient with him.
 - The stolen goods were never found, so nothing could be proved against him at the trial.
 x The court found him not guilty.
-! Three reasons follow the colon. He is still called «вора», so he was not acquitted.
+! Three reasons follow the colon. Age, a first offense and returning the goods are reasons for leniency, not for acquittal.

@@ -1,5 +1,5 @@
 @ Разговор с тренером | интервью | A talk with a coach
-— Анна Сергеевна, вы двадцать лет тренируете детей. С чего начинается спорт?
+— Анна Сергеевна, вы тридцать лет тренируете детей. С чего начинается спорт?
 — С интереса. Если ребёнку скучно, он не будет заниматься, даже если родители очень хотят. Я всегда говорю родителям: не спрашивайте сына, выиграл ли он. Спросите, было ли ему интересно.
 — Но спорт — это победы.
 — Спорт — это прежде всего работа. Победы приходят к тем, кто умеет проигрывать. Мой лучший ученик первые два года проигрывал всем. Сейчас он в сборной страны.
@@ -7,7 +7,7 @@
 — Маленький — два-три раза, и не больше часа. Многие родители думают: чем больше, тем лучше. На самом деле в десять лет ребёнок должен ещё успевать играть во дворе и читать книги.
 — Чем вы гордитесь?
 — Не чемпионами. Я горжусь тем, что мои бывшие ученики до сих пор занимаются спортом, хотя им уже за сорок.
-= "Anna Sergeyevna, you have been coaching children for twenty years. Where does sport begin?"
+= "Anna Sergeyevna, you have been coaching children for thirty years. Where does sport begin?"
 = "With interest. If a child is bored, he will not keep at it, even if his parents want it very much. I always say to parents: don't ask your son whether he won. Ask whether he found it interesting."
 = "But sport means victories."
 = "Sport is above all work. Victories come to those who know how to lose. My best pupil lost to everyone for his first two years. Now he is on the national team."

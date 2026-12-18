@@ -1,14 +1,15 @@
 # Example sentences, written for this app (not taken from the textbook). One per line:
 #   lesson | Russian, the word to blank out in {braces} | English | headword of the card it illustrates (optional)
+#   ... | other natural orders of the same words, one per field (optional; the Word order trainer accepts them)
 # Stress marks are added by tools/build_content.py; write an apostrophe after a vowel to force a stress (сло'во).
 1 | Это {карта}. | This is a map. | карта
-1 | {Кто} это? Это курсант. | Who is this? It is a cadet. | кто
-1 | Стол тут, а {стул} там. | The table is here, and the chair is over there. | стул
+1 | {Кто} это? Это курсант. | Who is this? It is a cadet. | кто | Это кто? Это курсант.
+1 | Стол тут, а {стул} там. | The table is here, and the chair is over there. | стул | Тут стол, а там стул.
 1 | Это {окно}, а это доска. | This is a window, and this is a blackboard. | окно
 1 | Он {солдат}, а она курсантка. | He is a soldier, and she is a cadet. | солдат
-1 | Это класс? Да, это {класс}. | Is this a classroom? Yes, it is a classroom. | класс
+1 | Там {класс}, а тут комната. | The classroom is over there, and the room is here. | класс | Класс там, а комната тут.
 1 | Она {до'ма}. | She is at home. | дома
-1 | Это {комната}, а там экран. | This is a room, and over there is a screen. | комната
+1 | Это {комната}, а там экран. | This is a room, and over there is a screen. | комната | Это комната, а экран там.
 2 | Это мой {учебник}, а это твоя ручка. | This is my textbook, and this is your pen. | учебник
 2 | Где ваша {книга}? Она там. | Where is your book? It is over there. | книга
 2 | Мой командир — {капитан}. | My commander is a captain. | капитан
@@ -16,79 +17,79 @@
 2 | Она не студентка, она {медсестра}. | She is not a college student; she is a nurse. | медсестра
 2 | Вы инженер? Нет, я {лётчик}. | Are you an engineer? No, I am a pilot. | лётчик
 2 | Где наш {ключ}? | Where is our key? | ключ
-2 | Это твой {карандаш} или мой? | Is this your pencil or mine? | карандаш
-2 | Что это? Это наша {казарма}. | What is this? It is our barracks. | казарма
-3 | Скажите, пожалуйста, где {почта}? | Tell me, please, where is the post office? | почта
-3 | {Библиотека} слева, а школа справа. | The library is on the left, and the school is on the right. | библиотека
+2 | Это твой {карандаш} или мой? | Is this your pencil or mine? | карандаш | Это карандаш твой или мой?
+2 | Что это? Это наша {казарма}. | What is this? It is our barracks. | казарма | Это что? Это наша казарма.
+3 | Скажите, пожалуйста, где {почта}? | Tell me, please, where is the post office? | почта | Пожалуйста, скажите, где почта? | Скажите, где почта, пожалуйста?
+3 | {Библиотека} слева, а школа справа. | The library is on the left, and the school is on the right. | библиотека | Слева библиотека, а справа школа.
 3 | Это его {улица}, а это её дом. | This is his street, and this is her house. | улица
 3 | Больница {рядом}. | The hospital is nearby. | рядом
-3 | Кинотеатр {прямо}, а театр справа. | The movie theater is straight ahead, and the theater is on the right. | прямо
-3 | Чей это {номер}? Это их номер. | Whose number is this? It is their number. | номер
-3 | Здесь {штаб}, а там госпиталь. | The headquarters is here, and the military hospital is over there. | штаб
+3 | Кинотеатр {прямо}, а театр справа. | The movie theater is straight ahead, and the theater is on the right. | прямо | Прямо кинотеатр, а справа театр.
+3 | Чей это {номер}? Это их. | Whose number is this? It is theirs. | номер | Это чей номер? Это их.
+3 | Здесь {штаб}, а там госпиталь. | The headquarters is here, and the military hospital is over there. | штаб | Штаб здесь, а госпиталь там.
 3 | Это наши {учителя'}. | These are our teachers. | учитель
 3 | Привет! Где твои книги? {Здесь}. | Hi! Where are your books? Here. | здесь
-3 | Это {школа}, а рядом клуб. | This is a school, and next to it is a club. | школа
+3 | Это {школа}, а рядом клуб. | This is a school, and next to it is a club. | школа | Это школа, а клуб рядом.
 4 | Это моя {семья}: мама, папа, брат и я. | This is my family: Mom, Dad, my brother and me. | семья
-4 | Познакомьтесь, пожалуйста, это мой {друг}. | Please meet my friend. | друг
+4 | Познакомьтесь, пожалуйста, это мой {друг}. | Please meet my friend. | друг | Пожалуйста, познакомьтесь, это мой друг.
 4 | Мой отец — инженер, а {мать} — доктор. | My father is an engineer, and my mother is a doctor. | мать
 4 | Где мои {очки}? | Where are my glasses? | очки
 4 | Это твоя сестра? Нет, это моя {жена}. | Is this your sister? No, this is my wife. | жена
 4 | Его {сын} — студент, а дочь — медсестра. | His son is a college student, and his daughter is a nurse. | сын
-4 | Чьи это {деньги}? | Whose money is this? | деньги
+4 | Чьи это {деньги}? | Whose money is this? | деньги | Это чьи деньги?
 4 | Это не самолёт, это просто {машина}. | It is not an airplane; it is just a car. | машина
 4 | Доброе утро! Это ваше {письмо}. | Good morning! This is your letter. | письмо
 4 | Их {родители} тоже тут. | Their parents are here too. | родители
-5 | Сегодня очень хорошая {погода}. | The weather is very nice today. | погода
+5 | Сегодня очень хорошая {погода}. | The weather is very nice today. | погода | Погода сегодня очень хорошая. | Сегодня погода очень хорошая.
 5 | Наша квартира большая и {красивая}. | Our apartment is big and beautiful. | красивый
 5 | На улице {дождь} и ветер. | It is rainy and windy outside. | дождь
-5 | Какой это магазин? Это {новый} магазин. | What kind of store is this? It is a new store. | новый
+5 | Какой это магазин? Это {новый} магазин. | What kind of store is this? It is a new store. | новый | Это какой магазин? Это новый магазин.
 5 | Мой диван старый, но {хороший}. | My couch is old but good. | хороший
-5 | Сегодня {туман}. Как обычно. | It is foggy today. As usual. | туман
+5 | Сегодня {туман}. Как обычно. | It is foggy today. As usual. | туман | Как обычно, сегодня туман.
 5 | Это мальчик, а это {девочка}. | This is a boy, and this is a girl. | девочка
 5 | Его машина {синяя}, а моя белая. | His car is blue, and mine is white. | синий
 5 | Где книга? Она на {по'лке}. | Where is the book? It is on the shelf. | полка
 5 | Это уже {третий} урок. | This is already the third lesson. | третий
-5 | Как дела'? Спасибо, {неплохо}. | How are things? Not bad, thanks. | неплохо
+5 | Как дела'? Спасибо, {неплохо}. | How are things? Not bad, thanks. | неплохо | Как дела? Неплохо, спасибо.
 6 | Мой дедушка {живёт} в деревне. | My grandfather lives in the countryside. | жить
-6 | Вчера я был до'ма, а сегодня я на {работе}. | Yesterday I was at home, and today I am at work. | работа
+6 | Вчера я был до'ма, а сегодня я на {работе}. | Yesterday I was at home, and today I am at work. | работа | Я вчера был дома, а сегодня я на работе.
 6 | Моя тётя {работает} в аптеке. | My aunt works at a pharmacy. | работать
-6 | Утром она в поликлинике, а {вечером} до'ма. | In the morning she is at the clinic, and in the evening at home. | вечером
+6 | Утром она в поликлинике, а {вечером} до'ма. | In the morning she is at the clinic, and in the evening at home. | вечером | Она утром в поликлинике, а вечером дома.
 6 | Завод {далеко'}, а аптека близко. | The factory is far away, and the pharmacy is close. | далеко
-6 | Когда ты был в городе? {Позавчера}. | When were you in the city? The day before yesterday. | позавчера
-6 | {Кажется}, это правда. | It seems that is true. | кажется
-6 | Все были до'ма {ночью}. | Everyone was at home at night. | ночью
+6 | Когда ты был в городе? {Позавчера}. | When were you in the city? The day before yesterday. | позавчера | Ты когда был в городе? Позавчера.
+6 | {Кажется}, это правда. | It seems that is true. | кажется | Это, кажется, правда. | Это правда, кажется.
+6 | Все были до'ма {ночью}. | Everyone was at home at night. | ночью | Ночью все были дома. | Все ночью были дома.
 6 | Этот город большой, а {тот} маленький. | This city is big, and that one is small. | тот
-6 | {Завтра} я до'ма. | Tomorrow I am at home. | завтра
+6 | {Завтра} я до'ма. | Tomorrow I am at home. | завтра | Я завтра дома. | Я дома завтра.
 7 | Я {изучаю} русский язык. | I am studying Russian. | изучать
 7 | Вы {говорите} по-русски? | Do you speak Russian? | говорить
-7 | Он хорошо {читает} по-немецки. | He reads German well. | читать
+7 | Он хорошо {читает} по-немецки. | He reads German well. | читать | Он читает по-немецки хорошо. | По-немецки он читает хорошо.
 7 | Мы {пишем} упражнение. | We are writing an exercise. | писать
-7 | Я не {понимаю} это предложение. | I do not understand this sentence. | понимать
-7 | Ты {знаешь} это слово? | Do you know this word? | знать
+7 | Я не {понимаю} это предложение. | I do not understand this sentence. | понимать | Это предложение я не понимаю.
+7 | Ты {знаешь} это слово? | Do you know this word? | знать | Это слово ты знаешь?
 7 | Она {учит} новые слова'. | She is learning new words. | учить
 7 | Я вижу {ошибку}. | I see a mistake. | ошибка
-7 | Что вы {делаете} вечером? | What do you do in the evening? | делать
+7 | Что вы {делаете} вечером? | What do you do in the evening? | делать | Что вы вечером делаете?
 7 | Это хорошая {статья}. | This is a good article. | статья
 7 | Это первая {страница}. | This is the first page. | страница
 8 | Я хочу купить белую {рубашку}. | I want to buy a white shirt. | рубашка
-8 | Какого цве'та ваше {пальто}? | What color is your coat? | пальто
-8 | В субботу она купила красивое {платье}. | On Saturday she bought a beautiful dress. | платье
-8 | У вас есть чёрные {туфли}? | Do you have black dress shoes? | туфли
+8 | Какого цве'та ваше {пальто}? | What color is your coat? | пальто | Ваше пальто какого цвета?
+8 | В субботу она купила красивое {платье}. | On Saturday she bought a beautiful dress. | платье | Она в субботу купила красивое платье. | Она купила красивое платье в субботу.
+8 | У вас есть чёрные {туфли}? | Do you have black dress shoes? | туфли | Чёрные туфли у вас есть?
 8 | Эти ботинки очень {дороги'е}. | These boots are very expensive. | дорогой
-8 | Покажите, пожалуйста, этот серый {костюм}. | Please show me this gray suit. | костюм
+8 | Покажите, пожалуйста, этот серый {костюм}. | Please show me this gray suit. | костюм | Пожалуйста, покажите этот серый костюм. | Покажите этот серый костюм, пожалуйста.
 8 | Мой {младший} брат купил зелёную шапку. | My younger brother bought a green hat. | младший
 8 | В этом магазине продают одежду и {обувь}. | This store sells clothing and footwear. | обувь
 8 | У меня есть синие брюки и {жёлтая} футболка. | I have blue pants and a yellow T-shirt. | жёлтый
-8 | В {понедельник} я был в магазине. | On Monday I was at the store. | понедельник
-8 | Какой у вас {размер}? | What is your size? | размер
-9 | Куда ты {идёшь}? Я иду домой. | Where are you going? I am going home. | идти
-9 | Здесь {нельзя} курить. | Smoking is not allowed here. | нельзя
+8 | В {понедельник} я был в магазине. | On Monday I was at the store. | понедельник | Я в понедельник был в магазине. | Я был в магазине в понедельник.
+8 | Какой у вас {размер}? | What is your size? | размер | У вас какой размер?
+9 | Куда ты {идёшь}? Я иду домой. | Where are you going? I am going home. | идти | Ты куда идёшь? Я иду домой. | Куда ты идёшь? Я домой иду. | Ты куда идёшь? Я домой иду.
+9 | Здесь {нельзя} курить. | Smoking is not allowed here. | нельзя | Курить здесь нельзя. | Здесь курить нельзя.
 9 | {Можно} задать вопрос? | May I ask a question? | можно
-9 | Он говорит очень {быстро}. | He speaks very fast. | быстро
+9 | Он говорит очень {быстро}. | He speaks very fast. | быстро | Он очень быстро говорит.
 9 | Это трудный {экзамен}. | This is a difficult exam. | экзамен
 9 | Она {отвечает} на вопрос. | She is answering the question. | отвечать
-9 | Я слушаю, но понимаю {ма'ло}. | I listen, but I understand little. | мало
-9 | {Почему} ты не слушаешь? | Why are you not listening? | почему
+9 | Я слушаю, но понимаю {ма'ло}. | I listen, but I understand little. | мало | Я слушаю, но мало понимаю.
+9 | {Почему} ты не слушаешь? | Why are you not listening? | почему | Ты почему не слушаешь?
 9 | Мой друг — {немец}, а его жена — француженка. | My friend is German, and his wife is French. | немец
 9 | Мы идём {туда}, а они идут сюда. | We are going there, and they are coming here. | туда
 9 | Русский язык не {лёгкий}, но интересный. | Russian is not easy, but it is interesting. | лёгкий
@@ -96,186 +97,186 @@
 11 | Я {люблю} читать книги. | I love reading books. | любить
 11 | О чём ты {думаешь}? | What are you thinking about? | думать
 11 | Мой близкий друг — {врач}. | My close friend is a physician. | врач
-11 | Мы оба {всегда} работаем утром. | We both always work in the morning. | всегда
-11 | Он {редко} ходит в библиотеку. | He rarely goes to the library. | редко
-11 | Она {рассказывает} о семье. | She is telling about her family. | рассказывать
-11 | К сожалению, уже {поздно}. | Unfortunately, it is already late. | поздно
+11 | Мы оба {всегда} работаем утром. | We both always work in the morning. | всегда | Мы оба всегда утром работаем. | Утром мы оба всегда работаем.
+11 | Он {редко} ходит в библиотеку. | He rarely goes to the library. | редко | В библиотеку он ходит редко.
+11 | Она {рассказывает} о семье. | She is talking about her family. | рассказывать
+11 | К сожалению, уже {поздно}. | Unfortunately, it is already late. | поздно | Уже поздно, к сожалению.
 11 | Эта {гостиница} очень хорошая. | This hotel is very good. | гостиница
-11 | Мы {вместе} изучаем русский язык. | We study Russian together. | вместе
+11 | Мы {вместе} изучаем русский язык. | We study Russian together. | вместе | Мы изучаем русский язык вместе.
 11 | Он такой {добрый} человек! | He is such a kind person! | добрый
-11 | Мы {иногда} разговариваем по-русски. | We sometimes talk in Russian. | иногда
-12 | Я е'ду на работу на {автобусе}. | I am riding to work by bus. | автобус
+11 | Мы {иногда} разговариваем по-русски. | We sometimes talk in Russian. | иногда | Иногда мы разговариваем по-русски.
+12 | Я е'ду на работу на {автобусе}. | I am riding to work by bus. | автобус | Я еду на автобусе на работу. | На работу я еду на автобусе.
 12 | Где находится {вокзал}? | Where is the train station? | вокзал
 12 | Мы {хотим} жить в этом районе. | We want to live in this district. | хотеть
-12 | Я {никогда} не был в этом городе. | I have never been to this city. | никогда
-12 | Сегодня он {никуда} не едет. | Today he is not going anywhere. | никуда
+12 | Я {никогда} не был в этом городе. | I have never been to this city. | никогда | Я в этом городе никогда не был. | В этом городе я никогда не был.
+12 | Сегодня он {никуда} не едет. | Today he is not going anywhere. | никуда | Он сегодня никуда не едет.
 12 | Остановка автобуса на {углу'}. | The bus stop is on the corner. | угол
 12 | Вы не знаете, как попасть на {рынок}? | Do you know how to get to the market? | рынок
 12 | Я не {могу'} читать по-немецки. | I cannot read German. | мочь
-12 | {Поезд} идёт очень быстро. | The train is going very fast. | поезд
+12 | {Поезд} идёт очень быстро. | The train is going very fast. | поезд | Поезд очень быстро идёт.
 12 | Этот {мост} очень старый. | This bridge is very old. | мост
 12 | Идите прямо, а потом {налево}. | Go straight, and then to the left. | налево
 12 | Рядом есть большой {лес} и река. | Nearby there is a big forest and a river. | лес
-13 | В выходные мы {отдыхаем} на море. | On weekends we relax at the seaside. | отдыхать
-13 | Дети {играют} во дворе. | The children are playing in the yard. | играть
+13 | В выходные мы {отдыхаем} на море. | On weekends we relax at the seaside. | отдыхать | Мы в выходные отдыхаем на море. | Мы отдыхаем на море в выходные.
+13 | Дети {играют} во дворе. | The children are playing in the yard. | играть | Во дворе играют дети.
 13 | Сейчас два {часа'}. | It is two o'clock now. | час
 13 | Я хочу {пить}. | I am thirsty. | пить
-13 | Утром я ем {кашу} и пью чай. | In the morning I eat porridge and drink tea. | каша
-13 | Летом здесь очень {жарко}. | It is very hot here in the summer. | жарко
-13 | У тебя есть {билет} на поезд? | Do you have a train ticket? | билет
-13 | Мы плаваем в {бассейне} в субботу. | We swim in the pool on Saturday. | бассейн
-13 | Вода в озере {холодная}. | The water in the lake is cold. | холодный
-13 | В свободное {время} я читаю. | In my free time I read. | время
+13 | Утром я ем {кашу} и пью чай. | In the morning I eat porridge and drink tea. | каша | Я утром ем кашу и пью чай.
+13 | Летом здесь очень {жарко}. | It is very hot here in the summer. | жарко | Здесь летом очень жарко. | Здесь очень жарко летом.
+13 | У тебя есть {билет} на поезд? | Do you have a train ticket? | билет | Билет на поезд у тебя есть?
+13 | Мы плаваем в {бассейне} в субботу. | We swim in the pool on Saturday. | бассейн | В субботу мы плаваем в бассейне. | Мы в субботу плаваем в бассейне.
+13 | Вода в озере {холодная}. | The water in the lake is cold. | холодный | В озере вода холодная.
+13 | В свободное {время} я читаю. | In my free time I read. | время | Я читаю в свободное время. | Я в свободное время читаю.
 13 | Самолёт {летит} в Москву. | The plane is flying to Moscow. | летать
 13 | Я купил хлеб, рыбу и {мясо}. | I bought bread, fish and meat. | мясо
-14 | Обычно я {встаю} в шесть часов утра'. | I usually get up at six in the morning. | вставать
-14 | Вчера она {приготовила} хороший ужин. | Yesterday she made a good dinner. | готовить
-14 | Завтра я {буду} работать весь день. | Tomorrow I will be working all day. | быть
+14 | Обычно я {встаю} в шесть часов утра'. | I usually get up at six in the morning. | вставать | Я обычно встаю в шесть часов утра.
+14 | Вчера она {приготовила} хороший ужин. | Yesterday she made a good dinner. | готовить | Она вчера приготовила хороший ужин.
+14 | Завтра я {буду} работать весь день. | Tomorrow I will be working all day. | быть | Я завтра буду работать весь день. | Завтра я весь день буду работать.
 14 | Мы {обедаем} в столовой. | We have lunch in the cafeteria. | обедать
-14 | Вечером мы {смотрим} кино. | In the evening we watch a movie. | смотреть
-14 | В {январе} здесь холодно. | It is cold here in January. | январь
-14 | Он уже {сделал} домашнюю работу. | He has already done his homework. | делать
-14 | {Если} будет дождь, я буду до'ма. | If it rains, I will be at home. | если
+14 | Вечером мы {смотрим} кино. | In the evening we watch a movie. | смотреть | Мы вечером смотрим кино. | Мы смотрим кино вечером.
+14 | В {январе} здесь холодно. | It is cold here in January. | январь | Здесь холодно в январе. | Здесь в январе холодно.
+14 | Он уже {сделал} домашнюю работу. | He has already done his homework. | делать | Домашнюю работу он уже сделал.
+14 | {Если} будет дождь, я буду до'ма. | If it rains, I will be at home. | если | Я буду дома, если будет дождь.
 14 | Я хочу {спать}. | I want to sleep. | спать
 14 | Москва — {столица} России. | Moscow is the capital of Russia. | столица
 14 | Наша квартира на третьем {этаже}. | Our apartment is on the third floor. | этаж
-14 | На {завтрак} я ем кашу. | For breakfast I eat porridge. | завтрак
+14 | На {завтрак} я ем кашу. | For breakfast I eat porridge. | завтрак | Я ем кашу на завтрак. | Я на завтрак ем кашу.
 16 | Мой брат {служит} в армии. | My brother serves in the army. | служить
-16 | Занятия {начинаются} в восемь часов. | Classes begin at eight o'clock. | начинаться
-16 | Утром солдаты {умываются} и идут на построение. | In the morning the soldiers wash up and go to formation. | умываться
-16 | После {службы} он хочет учиться в институте. | After his service he wants to study at an institute. | служба
-16 | Магазин {закрывается} в девять часов. | The store closes at nine o'clock. | закрываться
+16 | Занятия {начинаются} в восемь часов. | Classes begin at eight o'clock. | начинаться | В восемь часов начинаются занятия.
+16 | Утром солдаты {умываются} и идут на построение. | In the morning the soldiers wash up and go to formation. | умываться | Солдаты утром умываются и идут на построение.
+16 | После {службы} он хочет учиться в институте. | After his service he wants to study at an institute. | служба | Он хочет учиться в институте после службы. | Он после службы хочет учиться в институте.
+16 | Магазин {закрывается} в девять часов. | The store closes at nine o'clock. | закрываться | В девять часов магазин закрывается.
 16 | Это {винтовка}, а это автомат. | This is a rifle, and this is an assault rifle. | винтовка
 16 | Мой отец — {моряк}. | My father is a sailor. | моряк
 16 | В нашем взводе {тридцать} солдат. | There are thirty soldiers in our platoon. | тридцать
-16 | Наш {полк} стои'т в этом городе. | Our regiment is stationed in this city. | полк
+16 | Наш {полк} стои'т в этом городе. | Our regiment is stationed in this city. | полк | В этом городе стоит наш полк.
 16 | Сержант {учит} нас стрелять. | The sergeant is teaching us to shoot. | учить
-16 | Он из Москвы, а я {из} Киева. | He is from Moscow, and I am from Kyiv. | из
+16 | Наш командир {из} Москвы. | Our commander is from Moscow. | из
 16 | Вертолёт летит на {полигон}. | The helicopter is flying to the training ground. | полигон
-17 | Будьте добры', стакан {молока'}. | A glass of milk, please. | молоко
+17 | Будьте добры', стакан {молока'}. | A glass of milk, please. | молоко | Стакан молока, будьте добры.
 17 | Я хочу {заказать} горячее и десерт. | I want to order a hot entrée and dessert. | заказывать
 17 | Этот сыр очень {вкусный}. | This cheese is very tasty. | вкусный
 17 | Сколько с меня? Двести {рублей}. | How much do I owe? Two hundred rubles. | рубль
-17 | Купи, пожалуйста, {бутылку} воды'. | Please buy a bottle of water. | бутылка
+17 | Купи, пожалуйста, {бутылку} воды'. | Please buy a bottle of water. | бутылка | Пожалуйста, купи бутылку воды. | Купи бутылку воды, пожалуйста.
 17 | Картошка слишком {солёная}. | The potatoes are too salty. | солёный
 17 | Я не ем мясо, но я люблю {овощи}. | I don't eat meat, but I love vegetables. | овощ
 17 | Мы уже {заплатили}. | We have already paid. | платить
-17 | Мне, пожалуйста, {пачку} чая. | A pack of tea for me, please. | пачка
-17 | На второе у нас рыба и {картофель}. | For the main course we have fish and potatoes. | картофель
+17 | Мне, пожалуйста, {пачку} чая. | A pack of tea for me, please. | пачка | Мне пачку чая, пожалуйста. | Пожалуйста, мне пачку чая.
+17 | На второе у нас рыба и {картофель}. | For the main course we have fish and potatoes. | картофель | У нас на второе рыба и картофель.
 17 | Он {сказал}, что скоро будет до'ма. | He said he would be home soon. | говорить
-17 | {Наконец} ты здесь! | At last you are here! | наконец
-18 | Сколько сто'ит эта {куртка}? | How much does this jacket cost? | куртка
-18 | У меня нет {сумки}. | I don't have a bag. | сумка
+17 | {Наконец} ты здесь! | At last you are here! | наконец | Ты наконец здесь!
+18 | Сколько сто'ит эта {куртка}? | How much does this jacket cost? | куртка | Эта куртка сколько стоит?
+18 | У меня нет {сумки}. | I don't have a bag. | сумка | Сумки у меня нет.
 18 | Давай купим этот {шарф}! | Let's buy this scarf! | шарф
 18 | Эта шуба {лучше}, чем та. | This fur coat is better than that one. | лучше
-18 | Я {нашёл} ключи в кармане. | I found the keys in my pocket. | находить
-18 | Зимой она {носит} тёплую дублёнку. | In winter she wears a warm sheepskin coat. | носить
-18 | Покажите, пожалуйста, эти {перчатки}. | Please show me these gloves. | перчатки
+18 | Я {нашёл} ключи в кармане. | I found the keys in my pocket. | находить | Я нашёл в кармане ключи. | В кармане я нашёл ключи.
+18 | Зимой она {носит} тёплую дублёнку. | In winter she wears a warm sheepskin coat. | носить | Она зимой носит тёплую дублёнку. | Она носит тёплую дублёнку зимой.
+18 | Покажите, пожалуйста, эти {перчатки}. | Please show me these gloves. | перчатки | Пожалуйста, покажите эти перчатки. | Покажите эти перчатки, пожалуйста.
 18 | Он {спросил}, где находится мужской отдел. | He asked where the men's department was. | спрашивать
-18 | Мы сделали все {покупки} за два часа'. | We did all the shopping in two hours. | покупка
+18 | Мы сделали все {покупки} за два часа'. | We did all the shopping in two hours. | покупка | За два часа мы сделали все покупки. | Мы за два часа сделали все покупки.
 18 | У него есть два {кармана}. | He has two pockets. | карман
 18 | Эти носки сто'ят {пятьсот} рублей. | These socks cost five hundred rubles. | пятьсот
 18 | Цена {намного} меньше, чем вчера. | The price is much lower than yesterday. | намного
 18 | Ты {понял} вопрос? | Did you understand the question? | понимать
 18 | Какая {цена}? | What is the price? | цена
 18 | Это очень {модная} сумка. | This is a very fashionable bag. | модный
-18 | В этом магазине нет детской {одежды}. | This store has no children's clothing. | одежда
-19 | Летом мы {поедем} на море. | In the summer we will go to the sea. | ехать
-19 | Через неделю я иду в {отпуск}. | In a week I am going on leave. | отпуск
-19 | {Откуда} вы? Я из Калифорнии. | Where are you from? I am from California. | откуда
-19 | Картина {висит} на стене. | The painting hangs on the wall. | висеть
-19 | Наш дом стои'т {около} реки'. | Our house stands near the river. | около
+18 | В этом магазине нет детской {одежды}. | This store has no children's clothing. | одежда | Детской одежды в этом магазине нет.
+19 | Летом мы {поедем} на море. | In the summer we will go to the sea. | ехать | Мы летом поедем на море. | Мы поедем на море летом.
+19 | Через неделю я иду в {отпуск}. | In a week I am going on leave. | отпуск | Я через неделю иду в отпуск. | Я иду в отпуск через неделю.
+19 | {Откуда} вы? Я из Калифорнии. | Where are you from? I am from California. | откуда | Вы откуда? Я из Калифорнии.
+19 | Картина {висит} на стене. | The painting hangs on the wall. | висеть | На стене висит картина.
+19 | Наш дом стои'т {около} реки'. | Our house stands near the river. | около | Около реки стоит наш дом.
 19 | Мне надо {пойти} в магазин. | I need to go to the store. | идти
-19 | {Зимой} здесь холодно, а летом жарко. | In winter it is cold here, and in summer it is hot. | зимой
-19 | Мой брат сейчас в {командировке}. | My brother is on a business trip now. | командировка
-19 | Книга {лежит} на столе. | The book is lying on the table. | лежать
+19 | {Зимой} здесь холодно, а летом жарко. | In winter it is cold here, and in summer it is hot. | зимой | Здесь зимой холодно, а летом жарко.
+19 | Мой брат сейчас в {командировке}. | My brother is on a business trip now. | командировка | Сейчас мой брат в командировке.
+19 | Книга {лежит} на столе. | The book is lying on the table. | лежать | На столе лежит книга.
 19 | Эта сумка очень {тяжёлая}. | This bag is very heavy. | тяжёлый
 19 | Они живут на {севере} страны'. | They live in the north of the country. | север
-19 | Мы {сидели} в кафе полтора часа'. | We sat in a café for an hour and a half. | сидеть
+19 | Мы {сидели} в кафе полтора часа'. | We sat in a café for an hour and a half. | сидеть | Мы полтора часа сидели в кафе. | Мы сидели полтора часа в кафе.
 19 | Письмо от брата шло {с} се'вера две недели. | The letter from my brother took two weeks to come from the north. | с
 21 | Как он {выглядит}? | What does he look like? | выглядеть
 21 | У неё длинные светлые {волосы}. | She has long blond hair. | волосы
 21 | Мой дедушка {высокого} ро'ста. | My grandfather is tall. | высокий
 21 | Это человек, {который} работает в нашем институте. | This is the man who works at our institute. | который
-21 | Я не {помню} его имя. | I don't remember his name. | помнить
+21 | Я не {помню} его имя. | I don't remember his name. | помнить | Его имя я не помню.
 21 | У него карие {глаза'} и тёмные волосы. | He has brown eyes and dark hair. | глаз
 21 | Она очень {похожа} на мать. | She looks a lot like her mother. | похож
-21 | Вчера я {встретил} известного учёного. | Yesterday I met a well-known scientist. | встречать
-21 | Какое сегодня {число}? | What is the date today? | число
-21 | Я всегда {забываю} его фамилию. | I always forget his last name. | забывать
+21 | Вчера я {встретил} известного учёного. | Yesterday I met a well-known scientist. | встречать | Я вчера встретил известного учёного.
+21 | Какое сегодня {число}? | What is the date today? | число | Сегодня какое число?
+21 | Я всегда {забываю} его фамилию. | I always forget his last name. | забывать | Его фамилию я всегда забываю.
 21 | У этого мужчины седая {борода}. | This man has a gray beard. | борода
 21 | Они {строят} новый мост. | They are building a new bridge. | строить
-21 | Он {бегает} каждое утро. | He runs every morning. | бегать
-22 | Я хочу {подарить} маме цветы. | I want to give my mom flowers. | дарить
-22 | Вечером я {позвоню} брату. | In the evening I will call my brother. | звонить
-22 | Они {поженились} год назад. | They got married a year ago. | жениться
-22 | {Помоги} мне, пожалуйста. | Please help me. | помогать
-22 | На {свадьбе} все пели и танцевали. | At the wedding everyone sang and danced. | свадьба
+21 | Он {бегает} каждое утро. | He runs every morning. | бегать | Каждое утро он бегает.
+22 | Я хочу {подарить} маме цветы. | I want to give my mom flowers. | дарить | Я хочу подарить цветы маме.
+22 | Вечером я {позвоню} брату. | In the evening I will call my brother. | звонить | Я вечером позвоню брату. | Я позвоню брату вечером.
+22 | Они {поженились} год назад. | They got married a year ago. | жениться | Год назад они поженились.
+22 | {Помоги} мне, пожалуйста. | Please help me. | помогать | Пожалуйста, помоги мне.
+22 | На {свадьбе} все пели и танцевали. | At the wedding everyone sang and danced. | свадьба | Все пели и танцевали на свадьбе. | Все на свадьбе пели и танцевали.
 22 | У него очень {строгий} отец. | He has a very strict father. | строгий
-22 | Почему ты {смеёшься}? | Why are you laughing? | смеяться
+22 | Почему ты {смеёшься}? | Why are you laughing? | смеяться | Ты почему смеёшься?
 22 | Мой {племянник} родился в июле. | My nephew was born in July. | племянник
 22 | Это {подарок} на день рождения. | This is a birthday present. | подарок
 22 | Она всегда {улыбается}. | She is always smiling. | улыбаться
-22 | Сегодня мы идём {к} бабушке. | Today we are going to Grandma's. | к
-22 | Он {давно} живёт в этом городе. | He has lived in this city for a long time. | давно
-22 | {Дай} мне, пожалуйста, эту книгу. | Please give me this book. | давать
-23 | Я занимаюсь {спортом} три раза в неделю. | I work out three times a week. | спорт
+22 | Сегодня мы идём {к} бабушке. | Today we are going to Grandma's. | к | Мы сегодня идём к бабушке.
+22 | Он {давно} живёт в этом городе. | He has lived in this city for a long time. | давно | Он живёт в этом городе давно. | В этом городе он живёт давно.
+22 | {Дай} мне, пожалуйста, эту книгу. | Please give me this book. | давать | Пожалуйста, дай мне эту книгу. | Дай мне эту книгу, пожалуйста.
+23 | Я занимаюсь {спортом} три раза в неделю. | I work out three times a week. | спорт | Три раза в неделю я занимаюсь спортом.
 23 | Он {интересуется} шахматами. | He is interested in chess. | интересоваться
 23 | Наша команда {выиграла} со счётом два — один. | Our team won two to one. | выигрывать
 23 | Ты {умеешь} кататься на лыжах? | Do you know how to ski? | уметь
 23 | Я {должен} много тренироваться. | I have to train a lot. | должен
 23 | Он хочет {стать} тренером. | He wants to become a coach. | становиться
-23 | Зимой мы катаемся на {коньках}. | In winter we go ice skating. | коньки
+23 | Зимой мы катаемся на {коньках}. | In winter we go ice skating. | коньки | Мы зимой катаемся на коньках.
 23 | Мой {любимый} вид спорта — плавание. | My favorite sport is swimming. | любимый
-23 | К сожалению, наша сборная {проиграла}. | Unfortunately, our national team lost. | проигрывать
-23 | Я не могу' жить {без} спорта. | I cannot live without sports. | без
+23 | К сожалению, наша сборная {проиграла}. | Unfortunately, our national team lost. | проигрывать | Наша сборная, к сожалению, проиграла. | Наша сборная проиграла, к сожалению.
+23 | Я не могу' жить {без} спорта. | I cannot live without sports. | без | Без спорта я не могу жить.
 23 | Это была трудная {победа}. | It was a hard victory. | победа
-23 | {Например}, я бегаю каждый день. | For example, I run every day. | например
-23 | В следующем году' будут большие {соревнования}. | Next year there will be big competitions. | соревнование
-24 | Мы {пригласили} друзей в гости. | We invited friends over. | приглашать
+23 | {Например}, я бегаю каждый день. | For example, I run every day. | например | Например, я каждый день бегаю.
+23 | В следующем году' будут большие {соревнования}. | Next year there will be big competitions. | соревнование | Большие соревнования будут в следующем году.
+24 | Мы {пригласили} друзей в гости. | We invited friends over. | приглашать | Мы пригласили в гости друзей.
 24 | Гости {пришли} ровно в семь часов. | The guests arrived at exactly seven o'clock. | приходить
-24 | Положи вилку и {нож} на стол. | Put the fork and knife on the table. | нож
+24 | Положи вилку и {нож} на стол. | Put the fork and knife on the table. | нож | Положи на стол вилку и нож.
 24 | Поздравляю тебя с {праздником}! | Happy holiday to you! | праздник
-24 | Хозяйка {поставила} пирог на стол. | The hostess put the pie on the table. | ставить
-24 | Мы {познакомились} в прошлом году'. | We met last year. | знакомиться
-24 | Картина висит {над} диваном. | The painting hangs above the couch. | над
-24 | Он {ушёл} домой очень поздно. | He left for home very late. | уходить
+24 | Хозяйка {поставила} пирог на стол. | The hostess put the pie on the table. | ставить | Хозяйка поставила на стол пирог.
+24 | Мы {познакомились} в прошлом году'. | We met last year. | знакомиться | В прошлом году мы познакомились.
+24 | Картина висит {над} диваном. | The painting hangs above the couch. | над | Над диваном висит картина.
+24 | Он {ушёл} домой очень поздно. | He left for home very late. | уходить | Он очень поздно ушёл домой.
 24 | Желаю вам {здоровья} и счастья! | I wish you health and happiness! | здоровье
-24 | Мы часто {встречаемся} с друзьями. | We often get together with friends. | встречаться
-24 | На столе стоя'т {тарелки} и стаканы. | There are plates and glasses on the table. | тарелка
+24 | Мы часто {встречаемся} с друзьями. | We often get together with friends. | встречаться | Мы с друзьями часто встречаемся.
+24 | На столе стоя'т {тарелки} и стаканы. | There are plates and glasses on the table. | тарелка | Тарелки и стаканы стоят на столе.
 24 | Он {вошёл} в комнату и сказал: «С Новым годом!» | He came into the room and said, "Happy New Year!" | входить
 24 | Всё в {порядке}. | Everything is in order. | порядок
-26 | В свободное время я {собираю} монеты. | In my free time I collect coins. | собирать
-26 | Летом мы часто ходим в {поход}. | In summer we often go hiking. | поход
+26 | В свободное время я {собираю} монеты. | In my free time I collect coins. | собирать | Я собираю монеты в свободное время. | Я в свободное время собираю монеты.
+26 | Летом мы часто ходим в {поход}. | In summer we often go hiking. | поход | Мы летом часто ходим в поход.
 26 | Он {увлекается} фотографией. | He is into photography. | увлекаться
-26 | Этот фильм мне очень {понравился}. | I really liked this film. | нравиться
-26 | Не {мешай} мне, пожалуйста. | Please don't bother me. | мешать
+26 | Этот фильм мне очень {понравился}. | I really liked this film. | нравиться | Мне очень понравился этот фильм.
+26 | Не {мешай} мне, пожалуйста. | Please don't bother me. | мешать | Пожалуйста, не мешай мне.
 26 | Родители не {разрешают} ему играть ночью. | His parents don't allow him to play at night. | разрешать
-26 | Мы хорошо {провели} время на рыбалке. | We had a good time fishing. | проводить
-26 | Я {узнал} эту новость вчера. | I found out this news yesterday. | узнавать
+26 | Мы хорошо {провели} время на рыбалке. | We had a good time fishing. | проводить | На рыбалке мы хорошо провели время.
+26 | Я {узнал} эту новость вчера. | I found out this news yesterday. | узнавать | Вчера я узнал эту новость. | Я вчера узнал эту новость.
 26 | Она любит {свою} работу. | She loves her job. | свой
 26 | Этот дом {гораздо} больше, чем наш. | This house is much bigger than ours. | гораздо
-26 | Я {зря} потратил деньги. | I wasted my money. | зря
+26 | Я {зря} потратил деньги. | I wasted my money. | зря | Я потратил деньги зря.
 26 | Мы {решили} поехать на охоту. | We decided to go hunting. | решать
-27 | Из-за {наводнения} люди не могли жить в своих домах. | Because of the flood people could not live in their homes. | наводнение
+27 | Из-за {наводнения} люди не могли жить в своих домах. | Because of the flood people could not live in their homes. | наводнение | Люди не могли жить в своих домах из-за наводнения.
 27 | Завтра будет {гроза}. | There will be a thunderstorm tomorrow. | гроза
-27 | В этом лесу' живёт много {зверей}. | Many wild animals live in this forest. | зверь
-27 | Благодаря {помощи} соседей мы всё сделали быстро. | Thanks to the neighbors' help we did everything quickly. | помощь
+27 | В этом лесу' живёт много {зверей}. | Many wild animals live in this forest. | зверь | Много зверей живёт в этом лесу.
+27 | Благодаря {помощи} соседей мы всё сделали быстро. | Thanks to the neighbors' help we did everything quickly. | помощь | Благодаря помощи соседей мы быстро всё сделали.
 27 | Ночью был сильный {мороз}. | There was a hard frost at night. | мороз
-27 | Дети {растут} очень быстро. | Children grow very quickly. | расти
+27 | Дети {растут} очень быстро. | Children grow very quickly. | расти | Дети очень быстро растут.
 27 | Я {получил} несколько писем. | I received several letters. | получать
 27 | Не {беспокойся}, всё будет хорошо. | Don't worry, everything will be fine. | беспокоиться
-27 | Он {обещал} позвонить вечером. | He promised to call in the evening. | обещать
-27 | Пожар начался {внезапно}. | The fire started suddenly. | внезапно
+27 | Он {обещал} позвонить вечером. | He promised to call in the evening. | обещать | Он обещал вечером позвонить.
+27 | Пожар начался {внезапно}. | The fire started suddenly. | внезапно | Внезапно начался пожар.
 27 | На небе не было ни одного {о'блака}. | There was not a single cloud in the sky. | облако
 27 | Учитель {объяснил} нам новое правило. | The teacher explained the new rule to us. | объяснять
-28 | На перекрёстке {поверните} направо. | Turn right at the intersection. | поворачивать
-28 | Вчера на шоссе произошла {авария}. | Yesterday there was a crash on the highway. | авария
-28 | Он {опоздал} на работу из-за пробки. | He was late for work because of a traffic jam. | опаздывать
+28 | На перекрёстке {поверните} направо. | Turn right at the intersection. | поворачивать | Поверните направо на перекрёстке.
+28 | Вчера на шоссе произошла {авария}. | Yesterday there was a crash on the highway. | авария | На шоссе вчера произошла авария.
+28 | Он {опоздал} на работу из-за пробки. | He was late for work because of a traffic jam. | опаздывать | Из-за пробки он опоздал на работу.
 28 | Он {сломал} руку. | He broke his arm. | ломать
-28 | Нужно {проверить} масло. | The oil needs to be checked. | проверять
-28 | Нас {остановили} около светофора. | They stopped us near the traffic light. | останавливать
-28 | Какая здесь максимальная {скорость}? | What is the speed limit here? | скорость
+28 | Нужно {проверить} масло. | The oil needs to be checked. | проверять | Масло нужно проверить.
+28 | Нас {остановили} около светофора. | They stopped us near the traffic light. | останавливать | Около светофора нас остановили.
+28 | Какая здесь максимальная {скорость}? | What is the speed limit here? | скорость | Какая максимальная скорость здесь?
 28 | {Садитесь} в машину! | Get in the car! | садиться
 28 | Что {случилось}? | What happened? | случаться
 28 | Это очень {опасный} поворот. | This is a very dangerous turn. | опасный
@@ -284,18 +285,18 @@
 29 | Мы {снимаем} квартиру в центре го'рода. | We rent an apartment downtown. | снимать
 29 | В гостиной стоя'т диван и два {кресла}. | In the living room there are a couch and two armchairs. | кресло
 29 | О'кна {спальни} выходят во двор. | The bedroom windows face the courtyard. | спальня
-29 | Они {сдают} комнату студентам. | They rent out a room to students. | сдавать
-29 | На стене висит большое {зеркало}. | A large mirror hangs on the wall. | зеркало
+29 | Они {сдают} комнату студентам. | They rent out a room to students. | сдавать | Они сдают студентам комнату.
+29 | На стене висит большое {зеркало}. | A large mirror hangs on the wall. | зеркало | Большое зеркало висит на стене.
 29 | Эта квартира маленькая, но очень {уютная}. | This apartment is small but very cozy. | уютный
 29 | Мы живём на {окраине} го'рода. | We live on the outskirts of the city. | окраина
-29 | Я не {верю} этому объявлению. | I don't believe this ad. | верить
-29 | В субботу у нас {новоселье}. | We are having a housewarming on Saturday. | новоселье
-29 | Здесь {запрещают} курить. | Smoking is prohibited here. | запрещать
-29 | {Холодильник} стои'т на кухне. | The fridge is in the kitchen. | холодильник
-29 | Между окнами стои'т письменный {стол}. | Between the windows there is a desk. | стол
+29 | Я не {верю} этому объявлению. | I don't believe this ad. | верить | Этому объявлению я не верю.
+29 | В субботу у нас {новоселье}. | We are having a housewarming on Saturday. | новоселье | У нас в субботу новоселье. | У нас новоселье в субботу.
+29 | Здесь {запрещают} курить. | Smoking is prohibited here. | запрещать | Курить здесь запрещают.
+29 | {Холодильник} стои'т на кухне. | The fridge is in the kitchen. | холодильник | На кухне стоит холодильник.
+29 | Между окнами стои'т письменный {стол}. | Between the windows there is a desk. | стол | Письменный стол стоит между окнами.
 30 | Как вы себя {чувствуете}? | How are you feeling? | чувствовать
 30 | У меня {болит} горло. | My throat hurts. | болеть
-30 | Вам нужно принимать это {лекарство} три раза в день. | You need to take this medicine three times a day. | лекарство
+30 | Вам нужно принимать это {лекарство} три раза в день. | You need to take this medicine three times a day. | лекарство | Это лекарство вам нужно принимать три раза в день.
 30 | Он {заболел} гриппом. | He came down with the flu. | болеть
 30 | Я очень {устал}. | I am very tired. | уставать
 30 | У неё высокая {температура} и кашель. | She has a high fever and a cough. | температура
@@ -303,16 +304,16 @@
 30 | Не {волнуйтесь}, это не опасно. | Don't worry, it is not dangerous. | волноваться
 30 | Она {жалуется} на боль в спине. | She complains of back pain. | жаловаться
 30 | Курить — {вредная} привычка. | Smoking is a harmful habit. | вредный
-30 | Я хочу записаться на {приём} к врачу. | I want to make a doctor's appointment. | приём
-30 | Он быстро {выздоровел}. | He recovered quickly. | выздоравливать
+30 | Я хочу записаться на {приём} к врачу. | I want to make a doctor's appointment. | приём | Я хочу записаться к врачу на приём.
+30 | Он быстро {выздоровел}. | He recovered quickly. | выздоравливать | Он выздоровел быстро.
 32 | Противник открыл {огонь}. | The enemy opened fire. | огонь
-32 | Наши войска {заняли} оборону около реки'. | Our troops took up a defensive position near the river. | занимать
+32 | Наши войска {заняли} оборону около реки'. | Our troops took up a defensive position near the river. | занимать | Около реки наши войска заняли оборону.
 32 | Командир {приказал} начать наступление. | The commander ordered the offensive to begin. | приказывать
 32 | Разведка получила важные {сведения}. | Reconnaissance obtained important information. | сведения
-32 | Солдаты {несут} боеприпасы на склад. | The soldiers are carrying ammunition to the depot. | нести
+32 | Солдаты {несут} боеприпасы на склад. | The soldiers are carrying ammunition to the depot. | нести | Солдаты несут на склад боеприпасы.
 32 | Взвод {выполнил} задачу. | The platoon accomplished the mission. | выполнять
 32 | Зенитка {сбила} самолёт противника. | The antiaircraft gun shot down the enemy plane. | сбивать
-32 | В этом бою' полк понёс большие {потери}. | In this battle the regiment suffered heavy losses. | потеря
+32 | В этом бою' полк понёс большие {потери}. | In this battle the regiment suffered heavy losses. | потеря | Полк понёс большие потери в этом бою. | Полк в этом бою понёс большие потери.
 32 | Он {попал} в плен. | He was taken prisoner. | попадать
 32 | Грузовик {везёт} продовольствие и медикаменты. | The truck is carrying food and medical supplies. | везти
 32 | Это самая {мощная} техника в армии. | This is the most powerful equipment in the army. | мощный
@@ -320,52 +321,52 @@
 32 | Наша {цель} — уничтожить склад противника. | Our objective is to destroy the enemy's depot. | цель
 33 | Боевики {захватили} здание и взяли заложников. | The militants seized the building and took hostages. | захватывать
 33 | Полиция смогла {предотвратить} нападение. | The police were able to prevent the attack. | предотвращать
-33 | От взрыва {пострадали} десять человек. | Ten people were injured in the explosion. | страдать
+33 | От взрыва {пострадали} десять человек. | Ten people were injured in the explosion. | страдать | Десять человек пострадали от взрыва.
 33 | Никто не взял на себя {ответственность} за нападение. | No one claimed responsibility for the attack. | ответственность
 33 | Власти {отказались} вести переговоры. | The authorities refused to negotiate. | отказываться
 33 | Врачи {спасли} всех пострадавших. | The doctors saved all the injured. | спасать
 33 | Боевики {требуют} деньги и самолёт. | The militants are demanding money and a plane. | требовать
-33 | В учениях {участвовали} войска трёх стран. | Troops from three countries took part in the exercises. | участвовать
+33 | В учениях {участвовали} войска трёх стран. | Troops from three countries took part in the exercises. | участвовать | Войска трёх стран участвовали в учениях.
 33 | Я {боюсь} летать на самолёте. | I am afraid of flying. | бояться
 33 | Армия должна {защищать} границу. | The army must defend the border. | защищать
 33 | Что здесь {произошло}? | What happened here? | происходить
 33 | Операция {удалась}. | The operation succeeded. | удаваться
-34 | Я хочу {отправить} посылку в Москву. | I want to send a package to Moscow. | отправлять
-34 | Это приложение можно {скачать} бесплатно. | This app can be downloaded for free. | скачивать
+34 | Я хочу {отправить} посылку в Москву. | I want to send a package to Moscow. | отправлять | Я хочу отправить в Москву посылку.
+34 | Это приложение можно {скачать} бесплатно. | This app can be downloaded for free. | скачивать | Это приложение можно бесплатно скачать.
 34 | Вы {пользуетесь} социальными сетями? | Do you use social networks? | пользоваться
 34 | Не забудьте {сохранить} файл. | Don't forget to save the file. | сохранять
-34 | У меня нет {доступа} к интернету. | I have no internet access. | доступ
-34 | Я получил от него {сообщение}. | I got a message from him. | сообщение
-34 | Этот сайт {посещают} миллионы пользователей. | Millions of users visit this site. | посещать
+34 | У меня нет {доступа} к интернету. | I have no internet access. | доступ | Доступа к интернету у меня нет.
+34 | Я получил от него {сообщение}. | I got a message from him. | сообщение | Я получил сообщение от него.
+34 | Этот сайт {посещают} миллионы пользователей. | Millions of users visit this site. | посещать | Миллионы пользователей посещают этот сайт.
 34 | Она {создала'} новый канал. | She created a new channel. | создавать
 34 | Мне нужно {обновить} приложение. | I need to update the app. | обновлять
 34 | Сколько сто'ит {доставка}? | How much is delivery? | доставка
-34 | Здесь есть {беспроводной} интернет? | Is there wireless internet here? | беспроводной
+34 | Здесь есть {беспроводной} интернет? | Is there wireless internet here? | беспроводной | Беспроводной интернет здесь есть? | Есть здесь беспроводной интернет?
 34 | {Выберите} язык. | Choose a language. | выбирать
 35 | Наш рейс {задерживается} на два часа'. | Our flight is delayed by two hours. | задерживаться
 35 | Мы {забронировали} номер в отеле. | We booked a hotel room. | бронировать
 35 | Я {предпочитаю} курицу, а не свинину. | I prefer chicken to pork. | предпочитать
-35 | Официант, {меню}, пожалуйста! | Waiter, the menu, please! | меню
+35 | Официант, {меню}, пожалуйста! | Waiter, the menu, please! | меню | Официант, пожалуйста, меню!
 35 | Где можно {перекусить}? | Where can we grab a bite? | перекусывать
 35 | Когда вы {возвращаетесь} домой? | When are you returning home? | возвращаться
-35 | Мы оставили официанту {чаевые}. | We left the waiter a tip. | чаевые
-35 | {Подождите} меня, пожалуйста. | Please wait for me. | ждать
+35 | Мы оставили официанту {чаевые}. | We left the waiter a tip. | чаевые | Мы оставили чаевые официанту.
+35 | {Подождите} меня, пожалуйста. | Please wait for me. | ждать | Пожалуйста, подождите меня.
 35 | Вы должны сдать {багаж}. | You have to check your luggage. | багаж
 35 | Я советую вам {попробовать} это блюдо. | I advise you to try this dish. | пробовать
-35 | Мы лю'бим {путешествовать} летом. | We love to travel in the summer. | путешествовать
-35 | Рейс {отменили} из-за погоды. | The flight was canceled because of the weather. | отменять
-37 | Спасатели {потушили} пожар через три часа'. | The rescuers put out the fire in three hours. | тушить
+35 | Мы лю'бим {путешествовать} летом. | We love to travel in the summer. | путешествовать | Летом мы любим путешествовать. | Мы летом любим путешествовать.
+35 | Рейс {отменили} из-за погоды. | The flight was canceled because of the weather. | отменять | Из-за погоды рейс отменили. | Из-за погоды отменили рейс.
+37 | Спасатели {потушили} пожар через три часа'. | The rescuers put out the fire in three hours. | тушить | Через три часа спасатели потушили пожар.
 37 | Ураган {разрушил} десятки домов. | The hurricane destroyed dozens of homes. | разрушать
 37 | Синоптики {предупреждают} о сильном снегопаде. | Forecasters are warning of heavy snowfall. | предупреждать
 37 | В области {объявили} режим ЧС. | A state of emergency has been declared in the region. | объявлять
-37 | Без электроснабжения {остались} три населённых пункта. | Three communities were left without power. | оставаться
+37 | Без электроснабжения {остались} три населённых пункта. | Three communities were left without power. | оставаться | Три населённых пункта остались без электроснабжения.
 37 | Уровень воды' в реке {поднялся} на два метра. | The water level in the river rose two meters. | подниматься
-37 | По предварительным данным, {ущерб} составил миллион рублей. | According to preliminary data, the damage came to one million rubles. | ущерб
-37 | На город {обрушился} сильный ливень. | A heavy downpour hit the city. | обрушиваться
-37 | Огонь быстро {распространяется}. | The fire is spreading quickly. | распространяться
+37 | По предварительным данным, {ущерб} составил миллион рублей. | According to preliminary data, the damage came to one million rubles. | ущерб | Ущерб, по предварительным данным, составил миллион рублей.
+37 | На город {обрушился} сильный ливень. | A heavy downpour hit the city. | обрушиваться | Сильный ливень обрушился на город.
+37 | Огонь быстро {распространяется}. | The fire is spreading quickly. | распространяться | Огонь распространяется быстро.
 37 | Идёт {эвакуация} жителей. | Residents are being evacuated. | эвакуация
 37 | Спасательная операция продолжается круглые {сутки}. | The rescue operation continues around the clock. | сутки
-37 | МЧС {сообщает}, что пострадавших нет. | The Emergency Ministry reports that there are no casualties. | сообщать
+37 | МЧС {сообщает}, что пострадавших нет. | The Emergency Ministry reports that there are no casualties. | сообщать | МЧС сообщает, что нет пострадавших.
 38 | Полиция {задержала} подозрева'емого. | The police detained the suspect. | задерживать
 38 | Суд вынес {приговор}. | The court handed down its verdict. | приговор
 38 | Его {обвиняют} в краже. | He is accused of theft. | обвинять
@@ -374,16 +375,16 @@
 38 | Следователь {доказал} его вину. | The investigator proved his guilt. | доказывать
 38 | Он {совершил} тяжкое преступление. | He committed a serious crime. | совершать
 38 | Неизвестные {ограбили} банк. | Unknown persons robbed a bank. | грабить
-38 | У него {украли} телефон. | His phone was stolen. | красть
+38 | У него {украли} телефон. | His phone was stolen. | красть | Телефон у него украли.
 38 | Она должна заплатить {штраф}. | She has to pay a fine. | штраф
 38 | Он {признал} свою вину. | He admitted his guilt. | признавать
-38 | Его {арестовали} вчера вечером. | He was arrested last night. | арестовывать
+38 | Его {арестовали} вчера вечером. | He was arrested last night. | арестовывать | Вчера вечером его арестовали.
 38 | Идёт {расследование}. | An investigation is under way. | расследование
-101 | В этом городе открыли новый {приют} для бездомных. | A new shelter for the homeless has opened in this city. | приют
+101 | В этом городе открыли новый {приют} для бездомных. | A new shelter for the homeless has opened in this city. | приют | Новый приют для бездомных открыли в этом городе.
 101 | {Нищета} остаётся серьёзной проблемой. | Poverty remains a serious problem. | нищета
-101 | Государство {предоставляет} льготы малоимущим семьям. | The state provides benefits to low-income families. | предоставлять
+101 | Государство {предоставляет} льготы малоимущим семьям. | The state provides benefits to low-income families. | предоставлять | Государство предоставляет малоимущим семьям льготы.
 101 | Они решили {усыновить} ребёнка из детского до'ма. | They decided to adopt a child from an orphanage. | усыновлять
-101 | В стране падает {рождаемость}. | The birth rate in the country is falling. | рождаемость
+101 | В стране падает {рождаемость}. | The birth rate in the country is falling. | рождаемость | Рождаемость в стране падает.
 101 | У каждого человека есть {право} на образование. | Every person has the right to an education. | право
 101 | {Общество} должно помогать уязвимым людям. | Society must help vulnerable people. | общество
 101 | Он {столкнулся} с серьёзным препятствием. | He ran into a serious obstacle. | сталкиваться
@@ -398,8 +399,8 @@
 102 | Трудно {совмещать} работу и семью. | It is hard to combine work and family. | совмещать
 102 | Он никогда не {обманывал} свою жену. | He never deceived his wife. | обманывать
 103 | Россия {граничит} с Кита'ем. | Russia borders China. | граничить
-103 | В Сиби'ри {добывают} нефть и газ. | Oil and gas are extracted in Siberia. | добывать
-103 | Зимой озеро {замерзает}. | In winter the lake freezes. | замерзать
+103 | В Сиби'ри {добывают} нефть и газ. | Oil and gas are extracted in Siberia. | добывать | Нефть и газ добывают в Сибири.
+103 | Зимой озеро {замерзает}. | In winter the lake freezes. | замерзать | Озеро замерзает зимой. | Озеро зимой замерзает.
 103 | Россию {омывают} три океана. | Russia is washed by three oceans. | омывать
 103 | В стране одиннадцать часовы'х {поясов}. | The country has eleven time zones. | пояс
 103 | {Расстояние} между городами — тысяча киломе'тров. | The distance between the cities is a thousand kilometers. | расстояние
@@ -409,18 +410,18 @@
 103 | Здесь нашли большое {месторождение} золота. | A large gold deposit was found here. | месторождение
 104 | Заводы {загрязняют} воздух и воду. | Factories pollute the air and water. | загрязнять
 104 | Нужно {беречь} природу. | We must protect nature. | беречь
-104 | Многие животные {исчезают} из-за вырубки лесов. | Many animals are disappearing because of deforestation. | исчезать
+104 | Многие животные {исчезают} из-за вырубки лесов. | Many animals are disappearing because of deforestation. | исчезать | Из-за вырубки лесов многие животные исчезают.
 104 | Этот {мусор} можно переработать. | This garbage can be recycled. | мусор
 104 | Деревья дают нам {кислород}. | Trees give us oxygen. | кислород
-104 | Весной снег {тает}. | In spring the snow melts. | таять
-104 | В этом {заповеднике} живут редкие птицы. | Rare birds live in this nature reserve. | заповедник
+104 | Весной снег {тает}. | In spring the snow melts. | таять | Снег тает весной. | Снег весной тает.
+104 | В этом {заповеднике} живут редкие птицы. | Rare birds live in this nature reserve. | заповедник | Редкие птицы живут в этом заповеднике.
 104 | Глобальное {потепление} — серьёзная проблема. | Global warming is a serious problem.
-104 | Здесь трудно {дышать}. | It is hard to breathe here. | дышать
+104 | Здесь трудно {дышать}. | It is hard to breathe here. | дышать | Дышать здесь трудно.
 104 | Эти грибы {ядовитые}. | These mushrooms are poisonous. | ядовитый
 105 | Граждане {голосуют} за нового президента. | Citizens are voting for a new president. | голосовать
 105 | Министр ушёл в {отставку}. | The minister resigned. | отставка
 105 | {Посол} встретился с президентом. | The ambassador met with the president. | посол
-105 | Страна получила {независимость} в девяносто первом году'. | The country gained independence in ninety-one. | независимость
+105 | Страна получила {независимость} в девяносто первом году'. | The country gained independence in ninety-one. | независимость | В девяносто первом году страна получила независимость.
 105 | Рабочие объявили {забастовку}. | The workers declared a strike. | забастовка
 105 | Две страны' заключили {союз}. | The two countries formed an alliance. | союз
 105 | Парламент {рассматривает} новый закон. | Parliament is considering a new law. | рассматривать
@@ -432,12 +433,12 @@
 106 | Больнице нужно новое {оборудование}. | The hospital needs new equipment. | оборудование
 106 | Курение {отрицательно} влияет на здоровье. | Smoking affects health adversely. | отрицательно
 106 | Здоровый {образ} жизни очень важен. | A healthy lifestyle is very important.
-106 | Она хорошо {справляется} с этой работой. | She copes well with this job. | справляться
+106 | Она хорошо {справляется} с этой работой. | She copes well with this job. | справляться | С этой работой она хорошо справляется.
 106 | {Исследование} продолжалось пять лет. | The study lasted five years. | исследование
 106 | Люди давно мечтают об освоении {Луны'}. | People have long dreamed of exploring the Moon. | луна
 106 | Ему сделали сложную {операцию}. | He had a complicated operation. | операция
 107 | Хакеры {взломали} сайт банка. | Hackers broke into the bank's website. | взламывать
-107 | Весной начинается новый {призыв}. | A new draft begins in the spring. | призыв
+107 | Весной начинается новый {призыв}. | A new draft begins in the spring. | призыв | Новый призыв начинается весной.
 107 | {Новобранцы} учат устав. | The recruits are learning the regulations. | новобранец
 107 | Он получил {отсрочку} от армии. | He received a deferment from the army. | отсрочка
 107 | Его пытались {завербовать}. | They tried to recruit him. | вербовать
@@ -446,21 +447,21 @@
 107 | {Шпион} передавал секретные документы. | The spy was passing on secret documents. | шпион
 107 | За ним вели {наблюдение}. | He was kept under surveillance. | наблюдение
 107 | Он совершил {подвиг}. | He performed a heroic deed. | подвиг
-108 | В музее открылась новая {выставка}. | A new exhibition has opened at the museum. | выставка
+108 | В музее открылась новая {выставка}. | A new exhibition has opened at the museum. | выставка | Новая выставка открылась в музее.
 108 | Этот {художник} пишет пейзажи. | This artist paints landscapes. | художник
-108 | {Зрители} долго аплодировали. | The audience applauded for a long time. | зритель
+108 | {Зрители} долго аплодировали. | The audience applauded for a long time. | зритель | Зрители аплодировали долго.
 108 | Фильм {сняли} в Петербурге. | The film was shot in St Petersburg. | снимать
 108 | Эта картина — настоящий {шедевр}. | This painting is a true masterpiece. | шедевр
 108 | Театр уехал на {гастроли}. | The theater company has gone on tour. | гастроли
 108 | В этом {храме} много старых икон. | There are many old icons in this church. | храм
-108 | Мне очень понравился {спектакль}. | I liked the play very much. | спектакль
-108 | {Режиссёр} работал над фильмом три года. | The director worked on the film for three years. | режиссёр
+108 | Мне очень понравился {спектакль}. | I liked the play very much. | спектакль | Спектакль мне очень понравился.
+108 | {Режиссёр} работал над фильмом три года. | The director worked on the film for three years. | режиссёр | Режиссёр три года работал над фильмом.
 108 | Она любит современное {искусство}. | She loves modern art. | искусство
 109 | Банк повысил {ставку} по кредитам. | The bank raised its lending rate. | ставка
 109 | Они взяли {ипотеку} на двадцать лет. | They took out a twenty-year mortgage. | ипотека
 109 | Компания получила большую {прибыль}. | The company made a large profit. | прибыль
 109 | Он {вложил} деньги в недвижимость. | He invested money in real estate. | вкладывать
-109 | В этом году' хороший {урожай} пшеницы. | The wheat harvest is good this year. | урожай
+109 | В этом году' хороший {урожай} пшеницы. | The wheat harvest is good this year. | урожай | Урожай пшеницы в этом году хороший.
 109 | Здесь можно платить только {наличными}. | You can pay only in cash here. | наличные
 109 | Она {копит} деньги на машину. | She is saving money for a car. | копить
 109 | Завод {производит} автомобили. | The plant manufactures cars. | производить

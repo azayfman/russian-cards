@@ -1,5 +1,5 @@
 [infer] Вчера я читал эту книгу весь вечер, но не прочитал её. Завтра буду читать снова.
-= Yesterday I read this book all evening, but did not finish it. Tomorrow I shall read again.
+= Yesterday I read this book all evening, but did not finish it. Tomorrow I will keep reading.
 ? What do we learn about the book?
 + He spent the evening on it and still has not finished it.
 ~ He is in the middle of it.
@@ -11,7 +11,7 @@ x He has not opened it yet.
 = Mom has already made the soup, and Dad is still making the salad.
 ? What is ready?
 + The soup.
-~ One of the two dishes.
+~ Part of the meal.
 - The salad.
 x Both dishes.
 ! «Уже приготовила» is finished; «ещё готовит» is still going on.
@@ -51,3 +51,21 @@ x It is far too long, and the question needed only one word in reply.
 - On Anna starting the translation.
 x On nothing: it has already been sent.
 ! «Если она переведёт его до обеда» is the condition. She has started, «переводит… уже час», but has not finished.
+
+[vocab] Вчера я писал письмо весь вечер. Сегодня утром я его написал.
+= Yesterday I was writing a letter all evening. This morning I finished it.
+? What do «писал» and «написал» tell us?
++ Yesterday he worked on it; this morning he finished it.
+~ The letter took him more than one sitting.
+- He wrote the whole letter yesterday evening.
+x He has not started the letter.
+! «Писал весь вечер» is the process; «написал» is the finished result, this morning.
+
+[seq] В мае Анна будет работать, в июне — отдыхать, а в июле — переводить книгу.
+= In May Anna will be working, in June resting, and in July translating a book.
+? What will Anna do in June?
++ Rest.
+~ Not work.
+- Translate a book.
+x Work.
+! «В июне — отдыхать». Work comes in May and the translation in July.

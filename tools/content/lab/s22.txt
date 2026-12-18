@@ -119,7 +119,7 @@
 Туристы ходят по {музею|музей}. = The tourists are walking around the museum.
 Кот ходит по {комнате|комната}. = The cat is walking around the room.
 Мы долго ездили по {стране|страна}. = We traveled around the country for a long time.
-Я слышал эту песню по {радио|радио|радиу, радии, радием}. = I heard this song on the radio.
+Я слышал эту песню по {радио|радио|ра'диу, радии, радием}. = I heard this song on the radio.
 Корабль плыл по {морю|море} три дня. = The ship sailed on the sea for three days.
 Он ходит по {квартире|квартира} и поёт. = He walks around the apartment singing.
 Курсанты бегут по {стадиону|стадион}. = The cadets are running around the stadium.
@@ -210,11 +210,11 @@
 Он {женится|жениться} в мае. = He is getting married in May.
 
 # asp22 | Called once, or used to call | Perfective for one finished event: {позвонил}, {подарил}, {помог}, {засмеялся}, {улыбнулся}. Imperfective for a habit or something that went on: {часто звонил}, {всегда дарил}, {долго смеялся}.
-Вчера брат {позвонил|звонить / позвонить} мне в десять часов. = Yesterday my brother called me at ten o'clock.
+Вчера брат наконец {позвонил|звонить / позвонить} мне в десять часов. = Yesterday my brother finally called me at ten o'clock.
 Раньше он {звонил|звонить / позвонить} мне каждый день. = He used to call me every day.
-На свадьбу мы {подарили|дарить / подарить} им картину. = For the wedding we gave them a painting.
+На свадьбу мы {подарили~дарили|дарить / подарить} им картину. = For the wedding we gave them a painting.
 Отец всегда {дарил|дарить / подарить} маме цветы. = Father always gave Mom flowers.
-Сосед {помог|помогать / помочь} мне открыть дверь. = A neighbor helped me open the door.
+Сосед {помог|помогать / помочь} мне открыть дверь, и я вошёл в квартиру. = A neighbor helped me open the door, and I went into the apartment.
 В школе старший брат часто {помогал|помогать / помочь} мне. = At school my older brother often helped me.
 Она {дала|давать / дать} мне свой адрес и ушла. = She gave me her address and left.
 Каждое утро мама {давала|давать / дать} нам деньги на обед. = Every morning Mom gave us money for dinner.
@@ -226,13 +226,13 @@
 Она всегда {улыбалась|улыбаться / улыбнуться}, когда видела нас. = She always smiled when she saw us.
 Отец {рассердился|сердиться / рассердиться}, когда увидел счёт. = Father got angry when he saw the bill.
 В детстве он часто {сердился|сердиться / рассердиться} на младшего брата. = As a child he was often angry with his younger brother.
-Они {поженились|жениться / пожениться} в прошлом году. = They got married last year.
+Они {поженились~женились|жениться / пожениться} в прошлом году. = They got married last year.
 Жених и невеста {станцевали|танцевать / станцевать} вальс, и все сели за стол. = The bride and groom danced a waltz, and everyone sat down at the table.
 На вечеринке они {танцевали|танцевать / станцевать} до утра. = At the party they danced until morning.
 Через год они {развелись|разводиться / развестись}. = A year later they divorced.
 Мой сын {родился|рождаться / родиться} пятого мая. = My son was born on the fifth of May.
 Я обязательно {позвоню|звонить / позвонить} вам завтра. = I will definitely call you tomorrow.
-{Позвони|звонить / позвонить} мне, когда приедешь. = Call me when you arrive.
+{Позвони~Звони|звонить / позвонить} мне, когда приедешь. = Call me when you arrive.
 Не {звони|звонить / позвонить} мне на работу. = Don't call me at work.
 {Помоги|помогать / помочь} мне, пожалуйста: сумка тяжёлая. = Help me, please: the bag is heavy.
 {Дай|давать / дать} мне, пожалуйста, ручку. = Give me a pen, please.
@@ -310,7 +310,7 @@
 Какая {весёлая|весёлый} свадьба! = What a merry wedding!
 Наш старшина {строгий|строгий}, но добрый. = Our first sergeant is strict but kind.
 У неё {строгая|строгий} мать. = She has a strict mother.
-Жених и невеста очень {счастливые|счастливый}. = The bride and groom are very happy.
+Жених и невеста очень {счастливые~счастливы|счастливый}. = The bride and groom are very happy.
 Это был {счастливый|счастливый} день. = It was a happy day.
 Почему ты сегодня такой {сердитый|сердитый}? = Why are you so cross today?
 У нашей соседки {грубый|грубый} голос. = Our neighbor has a rough voice.

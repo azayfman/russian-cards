@@ -43,14 +43,14 @@ x He has forgotten the war.
 x At once, as soon as the very first convoy appeared on the road below.
 ! «Сначала… Только потом, когда стало ясно…» makes the order depend on what the watching revealed.
 
-[tone] Сержант посмотрел на мою кровать и сказал: «Отлично. Если бы я хотел, чтобы кровать выглядела как после боя, я бы попросил именно вас».
-= The sergeant looked at my bed and said: "Excellent. If I wanted a bed to look as if it had been through a battle, I would ask you and no one else."
-? What does the sergeant think of the bed?
-+ It is badly made, and he says so with sarcasm.
-~ He is not satisfied with it.
-- He is impressed: it is made excellently.
-x He wants all beds to look like this one.
-! «Отлично» is undone by what follows: a bed «как после боя» is a mess. The praise is mock praise.
+[tone] Командир роты написал матери рядового Смирнова: «Ваш сын под огнём вынес двух раненых товарищей. Таких солдат я встречал за свою службу немного».
+= The company commander wrote to Private Smirnov's mother: "Under fire your son carried out two wounded comrades. I have not met many soldiers like him in all my service."
+? What is the commander's attitude to Private Smirnov?
++ Deep respect for his courage.
+~ Approval.
+- Polite praise, written only to comfort the mother after bad news.
+x Disappointment.
+! The deed is told plainly, and «таких солдат… немного» sets Smirnov apart. No bad news is mentioned: the letter tells her what her son did.
 
 [vocab] После трёх суток боёв полк отвели в тыл. Солдатам дали два дня, чтобы выспаться и помыться.
 = After three days and nights of fighting the regiment was pulled back to the rear. The soldiers were given two days to catch up on sleep and wash.
@@ -61,12 +61,12 @@ x He wants all beds to look like this one.
 x Sent home for good.
 ! «Тыл» is the rear. The rest is the purpose of the move; two days show it was temporary.
 
-[main] Армия — это не только оружие. На одного солдата, который воюет, работают несколько человек: они везут ему еду, топливо и боеприпасы. Без них он воюет три дня.
-= An army is not only weapons. For each soldier who fights, several people are working: they bring him food, fuel and ammunition. Without them he fights for three days.
+[main] Армия — это не только оружие. На одного солдата, который воюет, работают несколько человек: они везут ему еду, топливо и боеприпасы. Без них он провоюет не больше трёх дней.
+= An army is not only weapons. For each soldier who fights, several people are working: they bring him food, fuel and ammunition. Without them he can fight for three days at most.
 ? What is the main point?
 + An army's ability to fight depends on the supply effort behind each soldier.
 ~ An army needs more than weapons.
-- An army needs more fighting soldiers and fewer drivers, cooks and mechanics.
+- Several people bring food, fuel and ammunition to each soldier who fights.
 x Weapons do not matter in modern war.
 ! The second sentence explains the first, and the last one gives the proof: three days without supply.
 

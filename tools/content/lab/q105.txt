@@ -1,4 +1,4 @@
-[infer] В понедельник министр заявил, что не собирается уходить в отставку. В среду президент «принял его отставку».
+[infer] В понедельник министр заявил, что не собирается уходить в отставку. В сре'ду президент «принял его отставку».
 = On Monday the minister stated that he had no intention of resigning. On Wednesday the president "accepted his resignation".
 ? What most probably happened?
 + The minister was removed, and the official wording presented it as his own decision.
@@ -25,14 +25,14 @@ x Yes: a hundred and fifty votes is a clear majority of those who were present.
 x A request by the ambassador himself to be allowed to go home.
 ! «Не из-за самого инцидента, а из-за того, что…» separates the event from the response to it.
 
-[tone] Обе стороны назвали переговоры «конструктивными». На дипломатическом языке это обычно значит, что договориться не удалось, но дверью никто не хлопнул.
-= Both sides called the talks "constructive". In the language of diplomacy this usually means that no agreement was reached, but nobody slammed the door.
-? What is the writer's tone?
-+ Wry: the polite formula is decoded as a failure to agree.
-~ Skeptical.
-- Enthusiastic about the progress made.
-x Angry at the diplomats.
-! «На дипломатическом языке это обычно значит» translates the word into its real, smaller meaning.
+[tone] После десяти лет вражды министры двух стран впервые пожали друг другу руки. В зале никто не задал ни одного вопроса: журналисты встали и аплодировали.
+= After ten years of hostility the ministers of the two countries shook hands for the first time. No one in the hall asked a single question: the journalists stood up and applauded.
+? What was the mood in the hall?
++ Moved: people felt they were seeing a historic moment.
+~ Positive.
+- Skeptical: the journalists did not believe in the handshake.
+x Bored.
+! Journalists who stop asking questions and stand to applaud are moved. Nothing suggests doubt.
 
 [vocab] Страны договорились о взаимном сокращении вооружений.
 = The countries agreed on a mutual reduction of armaments.
@@ -53,13 +53,13 @@ x With no rise at all.
 ! Twelve lies between five and twenty, and the last sentence adds how both sides described the result.
 
 [detail] Договор вступит в силу после того, как его одобрят парламенты обеих стран. Парламент первой сделал это вчера; во второй голосование назначено на осень.
-= The treaty will come into force after it has been approved by the parliaments of both countries. The parliament of the first did so yesterday; in the second the vote is set for the autumn.
+= The treaty will come into force after it has been approved by the parliaments of both countries. The parliament of the first did so yesterday; in the second the vote is set for the fall.
 ? What is the treaty's present status?
 + Not yet in force: it still awaits the second parliament's vote.
 ~ Half-way to coming into force.
 - In force since yesterday.
 x Rejected by the second parliament.
-! Both parliaments must approve. One has; the other votes in the autumn.
+! Both parliaments must approve. One has; the other votes in the fall.
 
 [infer] На выборы пришло тридцать процентов избирателей. Победитель получил шестьдесят процентов голосов и сказал, что его поддерживает большинство народа.
 = Thirty percent of the voters came to the elections. The winner received sixty percent of the votes and said that he is supported by the majority of the people.

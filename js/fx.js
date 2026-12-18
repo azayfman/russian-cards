@@ -39,12 +39,13 @@ void main(){
  c=mix(c,uFogCol,clamp(fg*2.4*uFog*uInt*(.35+.65*(1.-abs(d-.45)*1.6)),0.,.6));
  // light rays from a point
  if(uRays.z>0.){vec2 dr=uv-uRays.xy;float a=atan(dr.y,dr.x);float ry=pow(clamp(ns(vec2(a*3.2+uT*.04,1.))*.62+ns(vec2(a*8.-uT*.025,4.))*.45,0.,1.),1.7);ry*=exp(-length(dr)*2.6)*smoothstep(0.,.12,length(dr));c+=vec3(1.,.93,.78)*ry*uRays.z*.34*uInt*(1.-d*.6);}
+ // monochrome paintings lose their colour before the flash and the reaction are added, so those still show
+ c=mix(c,vec3(dot(c,vec3(.2126,.7152,.0722))),uMono);
  // lightning: the far sky lights up, nearer layers stay in silhouette
  float sky=pow(1.-d,1.6);
  c+=vec3(.82,.88,1.)*uFlash*(sky*(.55+.6*exp(-abs(uv.x-uFlashX)*3.))+.06);
  // reaction to answers
  c*=1.+max(uPulse,0.)*.28;c=mix(c,vec3(l)*vec3(1.,.72,.68),clamp(-uPulse,0.,1.)*.55);
- c=mix(c,vec3(l),uMono);
  c=mix(c,c*uGrade*2.,.18*step(.001,dot(uGrade,vec3(1.))));
  c*=1.+uWarm*vec3(.06,.0,-.06);
  float vg=length((v-.5)*vec2(.9,1.05));c*=1.-uVig*smoothstep(.35,.95,vg)*.75;
@@ -62,7 +63,12 @@ const PFS = `precision mediump float;varying vec4 c;varying float r,k;void main(
 
 const MAXP = 260, STRIDE = 9;
 const st = { gl: null, cv: null, ok: false, prog: null, pprog: null, u: {}, pu: {}, tex: null, dtex: null, img: [1, 1], theme: null, raf: 0, last: 0, t: 0, dpr: 1, scale: .75, w: 0, h: 0,
-  par: [0, 0], parT: [0, 0], tilt: [0, 0], flash: 0, flashX: .5, flashQ: [], pulse: 0, tap: [.5, .5], tapT: -9, ps: [], buf: null, vbuf: null, slow: 0, frames: 0, visible: true, sesDim: 0, listeners: {} };
+  par: [0, 0], parT: [0, 0], tilt: [0, 0], flash: 0, flashX: .5, flashQ: [], pulse: 0, tap: [.5, .5], tapT: -9, ps: [], buf: null, vbuf: null, slow: 0, frames: 0, visible: true, sesDim: 0, listeners: {},
+  boltAt: -9e9, texFor: null, stillFor: null, failed: false, prev: 0, ivMin: 16.7, ivCur: 1e9, ivN: 0, gov: '' };
+// Reduce motion: the app's own switch, Focus mode, or the phone's setting. The painting then holds still and nothing flashes.
+const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+export const rmNow = () => !!(S.reduceMotion || S.focusMode || (mq && mq.matches));
+const body = () => document.body.classList;
 const hexv = h => { h = (h || '#000').replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255); };
 function sh(gl, type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
 function program(gl, vs, fs) { const p = gl.createProgram(); gl.attachShader(p, sh(gl, gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl, gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; }
@@ -80,13 +86,18 @@ export function initFx(canvas) {
     st.buf = gl.createBuffer(); st.parr = new Float32Array(MAXP * STRIDE);
     gl.bindBuffer(gl.ARRAY_BUFFER, st.buf); gl.bufferData(gl.ARRAY_BUFFER, st.parr.byteLength, gl.DYNAMIC_DRAW);
     if (!st.ctxWired) { st.ctxWired = true;
-      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); st.ok = false; cancelAnimationFrame(st.raf); st.raf = 0; });
+      // lost: show the still painting until the context comes back (setTheme fades back to the canvas then)
+      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); st.ok = false; stop(); canvas.classList.remove('on'); st.tex = st.dtex = null; showStill(); });
       canvas.addEventListener('webglcontextrestored', () => { st.gl = null; st.tex = st.dtex = null; initFx(canvas); if (st.theme) setTheme(st.theme, true); }); }
     st.ok = true;
   } catch (e) { st.ok = false; st.gl = null; }
   resize(); if (st.wired) return st.ok; st.wired = true;          // listeners are attached once, even if the GL context is rebuilt
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', () => { st.visible = !document.hidden; kick(); });
+  if (mq) { const ch = () => { applyParams(); kick(); }; mq.addEventListener ? mq.addEventListener('change', ch) : mq.addListener && mq.addListener(ch); }
+  // a session opening or closing decides whether the painting can be seen; the loop rests while it cannot
+  if (typeof MutationObserver === 'function') new MutationObserver(() => kick()).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('online', () => { if (st.failed && st.theme) setTheme(st.theme, true); });       // a painting that could not load offline
   window.addEventListener('pointermove', e => { if (!S.fxParallax) return; st.parT[0] = (e.clientX / innerWidth - .5) * -1; st.parT[1] = (e.clientY / innerHeight - .5) * -1; }, { passive: true });
   const rest = e => { if (e.pointerType !== 'mouse') st.parT[0] = st.parT[1] = 0; };          // let go: the view settles back
   window.addEventListener('pointerup', rest, { passive: true }); window.addEventListener('pointercancel', rest, { passive: true });
@@ -104,20 +115,41 @@ export async function setTheme(theme, force) {
   const tok = ++loadTok; const still = document.getElementById('bgimg'); const dir = 'themes/' + theme.id + '/';
   st.cv.classList.remove('on');
   if (still) { still.style.backgroundImage = `url(${dir}thumb.webp)`; still.style.backgroundPosition = (theme.focus * 100) + '% 50%'; still.classList.add('on'); }
-  st.theme = theme; st.ps.length = 0; st.flashQ.length = 0; st.flash = 0;
-  if (!st.ok || !S.fx || S.focusMode) { if (still) { loadImg(dir + 'bg.webp').then(() => { if (tok === loadTok) still.style.backgroundImage = `url(${dir}bg.webp)`; }).catch(() => { }); } stop(); return; }
+  st.theme = theme; st.ps.length = 0; st.flashQ.length = 0; st.flash = 0; st.stillFor = null; st.failed = false; st.loading = null;
+  if (!st.ok || !S.fx || S.focusMode) { showStill(); stop(); return; }
+  st.loading = theme.id;
   try {
     const [img, dep] = await Promise.all([loadImg(dir + 'bg.webp'), loadImg(dir + 'depth.webp')]);
-    if (tok !== loadTok) return;
+    if (tok !== loadTok) return; st.loading = null;
     const gl = st.gl; const max = gl.getParameter(gl.MAX_TEXTURE_SIZE);
     let src = img; if (Math.max(img.width, img.height) > max) { const k = max / Math.max(img.width, img.height), c = document.createElement('canvas'); c.width = Math.floor(img.width * k); c.height = Math.floor(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); src = c; }
     if (st.tex) gl.deleteTexture(st.tex); if (st.dtex) gl.deleteTexture(st.dtex);
-    st.tex = texture(gl, src); st.dtex = texture(gl, dep); st.img = [img.width, img.height];
-    applyParams(); seedParticles(); st.cv.classList.add('on'); kick();
-    setTimeout(() => { if (tok === loadTok && still && st.ok && S.fx && !S.focusMode) still.classList.remove('on'); }, 950);
-  } catch (e) { if (still) still.style.backgroundImage = `url(${dir}bg.webp)`; }
+    st.tex = texture(gl, src); st.dtex = texture(gl, dep); st.img = [img.width, img.height]; st.texFor = theme.id;
+    applyParams(); seedParticles();
+  } catch (e) {
+    // not saved for offline yet, or a file is missing: the thumbnail stays, the old painting is let go, and the
+    // painting is tried again when the connection returns
+    if (tok !== loadTok) return; st.loading = null; stop(); st.cv.classList.remove('on'); dropTex(); st.failed = true; showStill();
+  }
 }
-export function applyParams() { st.fx = (st.theme && st.theme.fx) || {}; if (!S.fx || S.focusMode) { stop(); const s = document.getElementById('bgimg'); if (s && st.theme) { s.style.backgroundImage = `url(themes/${st.theme.id}/bg.webp)`; s.classList.add('on'); } st.cv.classList.remove('on'); } else if (st.ok && st.tex) { st.cv.classList.add('on'); seedParticles(true); kick(); } }
+function dropTex() { const gl = st.gl; try { if (gl && st.tex) gl.deleteTexture(st.tex); if (gl && st.dtex) gl.deleteTexture(st.dtex); } catch (e) { } st.tex = st.dtex = null; st.texFor = null; }
+// The still painting: the thumbnail stays until the full image has loaded, so a slow or missing file never leaves a flat colour.
+function showStill() {
+  const s = document.getElementById('bgimg'); if (!s || !st.theme) return; s.classList.add('on');
+  const id = st.theme.id, src = `themes/${id}/bg.webp`; if (st.stillFor === id) return;
+  loadImg(src).then(() => { if (st.theme && st.theme.id === id) { s.style.backgroundImage = `url(${src})`; st.stillFor = id; } }).catch(() => { });
+}
+let stillT = 0;
+export function applyParams() {
+  st.fx = (st.theme && st.theme.fx) || {};
+  const gov = (S.fxFps || 60) + '/' + S.fxQuality; if (gov !== st.gov) { st.gov = gov; st.autoScale = 0; st.frames = st.slow = 0; }      // a new limit or quality starts the auto quality afresh
+  if (!S.fx || S.focusMode) { stop(); clearTimeout(stillT); showStill(); st.cv.classList.remove('on'); return; }
+  if (!st.ok || !st.theme) return;
+  if (!st.tex || st.texFor !== st.theme.id) { if (!st.failed && st.loading !== st.theme.id) setTheme(st.theme, true); return; }      // turned on after starting with it off: load it now
+  const was = st.cv.classList.contains('on'); st.cv.classList.add('on'); seedParticles(true); kick();
+  // the still fades out once the canvas has faded in over it (both sit at the same depth, the still on top)
+  if (!was) { clearTimeout(stillT); stillT = setTimeout(() => { const s = document.getElementById('bgimg'); if (s && st.ok && S.fx && !S.focusMode && st.cv.classList.contains('on')) s.classList.remove('on'); }, 950); }
+}
 function resize() {
   const cv = st.cv; if (!cv) return; const q = S.fxQuality, dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   st.scale = q === 'low' ? .45 : q === 'med' ? .65 : q === 'high' ? .9 : st.autoScale || .7;
@@ -129,6 +161,9 @@ function resize() {
 export const fxResize = resize;
 function stop() { cancelAnimationFrame(st.raf); st.raf = 0; }
 function kick() { if (!st.ok || S.focusMode || !S.fx || !st.tex || !st.visible) { stop(); return; } if (!st.raf) { st.last = 0; st.raf = requestAnimationFrame(frame); } }
+// The loop runs only while the painting can be seen and moves. Under reduce motion, behind an opaque session or with the canvas
+// faded out it draws one frame and rests; kick() draws again when something changes.
+const live = () => !rmNow() && st.cv.classList.contains('on') && !(body().contains('in-session') && body().contains('focus'));
 export const fxKick = kick;
 
 // ----- particles
@@ -161,7 +196,7 @@ function seedParticles(keep) {
 }
 // A short burst of light at a screen point (0..1), used when answers land and when the screen is tapped.
 export function burst(x, y, n = 12, cols, o = {}) {
-  if (!st.ok || S.focusMode || !S.fx || !S.fxParticles) return; const cs = (cols || (st.fx.pc) || ['#ffe2aa']).map(hexv);
+  if (!st.ok || rmNow() || !S.fx || !S.fxParticles) return; const cs = (cols || (st.fx.pc) || ['#ffe2aa']).map(hexv);
   for (let i = 0; i < n && st.ps.length < MAXP; i++) {
     const a = Math.random() * 6.28, sp = (o.speed || .22) * (.3 + Math.random());
     st.ps.push({ burst: 1, x, y, vx: Math.cos(a) * sp * (st.h / st.w), vy: Math.sin(a) * sp - (o.up || .05), g: o.g ?? .25, wob: 0, vr: (Math.random() - .5) * 6, rot: Math.random() * 6.28, age: 0, life: (o.life || .9) * (.6 + Math.random() * .6), size: lerp(o.size ? o.size[0] : 4, o.size ? o.size[1] : 11, Math.random()), ph: 0, col: cs[rnd(cs.length)],
@@ -169,9 +204,16 @@ export function burst(x, y, n = 12, cols, o = {}) {
   }
   kick();
 }
-export function pulse(v) { st.pulse = v; kick(); }
-export function tapRipple(x, y) { if (!S.fxTouch || !st.ok) return; st.tap = [x, y]; st.tapT = st.t; }
-export function lightning(x) { st.flashQ.push({ t: st.t, x: x ?? Math.random(), n: 2 + rnd(3) }); }
+export function pulse(v) { if (rmNow()) return; st.pulse = v; kick(); }
+export function tapRipple(x, y) { if (!S.fxTouch || !st.ok || rmNow()) return; st.tap = [x, y]; st.tapT = st.t; }
+// One soft swell of light per bolt, at most one bolt every 3 s, and none at all under reduce motion. The old bolt was a
+// strobe of up to four full-screen flashes in under half a second (above the three-flashes-a-second limit for photosensitivity).
+export function lightning(x) {
+  if (rmNow() || !S.fxLight) return; const now = Date.now(); if (now - st.boltAt < 3000) return; st.boltAt = now;
+  st.flashQ.push({ t: st.t, x: x ?? Math.random() }); kick();
+}
+const BOLT_RISE = .12, BOLT_FALL = .38, BOLT_MAX = .14;          // seconds up, seconds down, light added at the brightest
+const boltAt = a => a < BOLT_RISE ? a / BOLT_RISE : Math.max(0, 1 - (a - BOLT_RISE) / BOLT_FALL) ** 2;
 export function setTilt(x, y) { st.tilt[0] = clamp(x, -1, 1); st.tilt[1] = clamp(y, -1, 1); }
 export function onFx(ev, fn) { (st.listeners[ev] ??= []).push(fn); }
 const emit = (ev, a) => (st.listeners[ev] || []).forEach(f => { try { f(a); } catch (e) { } });

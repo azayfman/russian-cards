@@ -100,6 +100,7 @@ export function record(card, g, o = {}) {
   s.hist.at(-1).tracking = track(target,skill,g>1 && !q.hints && !q.almost,{topic, test:s.mode==='test', other:q.other || other, you:attempt, expected:q.ans || (ru ? card.ru : card.en), context:q.label || s.mode});
   answerStep(s.opts.today, card.id, g > 1);
   const first = L.n === 0; L.n++; if (g > 1) L.c++; if (applied) { if (wasNew) L.nw++; else if (prev.s === 2) L.rv++; }
+  if (applied && card.o) { if (wasNew) L.onw = (+L.onw || 0) + 1; else if (prev.s === 2) L.orv = (+L.orv || 0) + 1; }      // Dictionary words are also counted apart: each deck keeps its own daily limits (js/orus.js)
   L.t += Math.min(60, Math.round((now - s.last) / 1000)); s.last = now;
   if (real) logReview([now, card.id, g, prev ? prev.s || 0 : 0, applied && ST.cards[card.id].s === 2 ? ST.cards[card.id].i : 0, ms, s.mode, prev ? prev.i || 0 : 0]);
   META.tot.n = (META.tot.n || 0) + 1; const h = new Date().getHours(); if (h >= 22 || h < 4) META.tot.night = 1; if (h >= 4 && h < 7) META.tot.early = 1;
@@ -322,28 +323,128 @@ export const optsHtml = q => `<div class="opts">${q.opts.map((o, i) => `<button 
 MODES.learn = { show(c) { const s = SES, q = s.cur = makeQ(c, 'mc', s.opts.direction); q.opts = mcOptions(q, S.mcN); sbody.innerHTML = qCard(q) + optsHtml(q); sfoot.innerHTML = ''; if (S.autoSpeak && q.show === 'ru') speak(q.say); } };
 
 // ----- typing
-export function normA(s, isRu, keepPar) {
+// English is compared in one spelling: '18' and 'eighteen', '7th' and 'seventh', 'what's' and 'what is', 'O.K.' and 'OK', 'smth.' and 'something'.
+const EN_N = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), EN_T = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const EN_O = { first: 1, second: 2, third: 3, fifth: 5, eighth: 8, ninth: 9, twelfth: 12 }, ordS = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const enNum = w => { w = w.toLowerCase(); if (EN_O[w]) return ordS(EN_O[w]); if (w.endsWith('ieth') && EN_T[w.slice(0, -4) + 'y']) return ordS(EN_T[w.slice(0, -4) + 'y']); if (w.endsWith('th') && EN_N.includes(w.slice(0, -2))) return ordS(EN_N.indexOf(w.slice(0, -2))); const i = EN_N.indexOf(w); return i >= 0 ? String(i) : EN_T[w] != null ? String(EN_T[w]) : w === 'hundred' ? '100' : w === 'thousand' ? '1000' : null; };
+const EN_CONTR = [[/\b(can)['’]?t\b|\b(can)not\b/gi, 'can not'], [/\bwon['’]?t\b/gi, 'will not'], [/\b(do|does|did|is|are|was|were|could|would|should|have|has|had|must|need)n['’]?t\b/gi, '$1 not'], [/\b(\w+)n['’]t\b/gi, '$1 not'],
+  [/\bi['’]?m\b/gi, 'i am'], [/\b(you|we|they)['’]re\b|\b(you|they)re\b/gi, (m, a, b) => (a || b) + ' are'], [/\b(it|that|what|he|she|there|here|who|where|how)['’]s\b|\b(that|what|there|here|where)s\b/gi, (m, a, b) => (a || b) + ' is'], [/\blet['’]s\b/gi, 'let us'],
+  [/\b(\w+)['’]ve\b/gi, '$1 have'], [/\b(\w+)['’]ll\b/gi, '$1 will'], [/\b(i|you|he|she|we|they)['’]d\b/gi, '$1 would'], [/\b(smth|sth)\b\.?/gi, 'something'], [/\b(smb|smbd|sb)\b\.?/gi, 'somebody'], [/\bokay\b/gi, 'ok']];
+const enNorm = s => { for (const [re, to] of EN_CONTR) s = s.replace(re, to); return s.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-](one|two|three|four|five|six|seven|eight|nine|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth)\b/gi, (m, t, u) => { const a = EN_T[t.toLowerCase()], b = enNum(u); return /\D/.test(b) ? ordS(a + parseInt(b)) : String(a + +b); }).replace(/\b[a-z]+\b/gi, w => enNum(w) ?? w); };
+// keepYo: compare ё as written (a class test asks for the spelling)
+export function normA(s, isRu, keepPar, keepYo) {
   s = plain(s); if (S.ignoreCase) s = s.toLowerCase(); s = keepPar ? s.replace(/[()\[\]]/g, ' ') : s.replace(/\([^)]*\)|\[[^\]]*\]/g, ' '); if (isRu) s = s.replace(NOTE, ' ');
-  if (S.ignorePunct) s = s.replace(/[.,!?…:;«»"“”'’—–]/g, ' ').replace(/\s-\s/g, ' '); if (isRu && S.yoEqual) s = s.replace(/ё/g, 'е').replace(/Ё/g, 'Е');
+  s = s.replace(/(^|[^\p{L}])((?:\p{L}\.){2,})/gu, (m, a, b) => a + b.replace(/\./g, '')); if (!isRu) s = enNorm(s);      // U.S.A., Ф.И.О.
+  if (S.ignorePunct) s = s.replace(/[.,!?…:;«»"“”'’—–]/g, ' ').replace(/\s-\s/g, ' '); if (isRu && S.yoEqual && !keepYo) s = s.replace(/ё/g, 'е').replace(/Ё/g, 'Е');
   s = s.replace(/\s+/g, ' ').trim(); if (!isRu) s = s.replace(/^(to|a|an|the) /i, ''); return s;
 }
-export function alts(ans, isRu) {
-  const a = new Set([normA(ans, isRu), normA(ans, isRu, true)]), np = ans.replace(/\([^)]*\)|\[[^\]]*\]/g, ' ');
-  const add = p => { const n = normA(p, isRu); n && a.add(n); const m = normA(p, isRu, true); m && a.add(m); };
-  ans.split(/\s*\/\s*|\s*;\s*|\s+–\s+/).forEach(add); np.split(/\s*\/\s*|\s*;\s*|\s+–\s+/).forEach(add);
-  if (isRu) {
-    // Pronoun alternatives are substitutions, not parenthetical notes.
-    plain(ans).replace(/(тебя|тебе|ты|твой)\s*\((вас|вам|вы|ваш)\)/gi, (m, informal, formal) => { add(plain(ans).replace(m, formal)); return m; });
-  }
-  if (isRu) { const t = np.split(/[,?]\s*/).map(x => x.trim()).filter(Boolean); if (t.length > 1 && t.every(x => !/\s/.test(x) && x[0].toLowerCase() === t[0][0].toLowerCase())) t.forEach(add); }
-  else np.split(/\s*[,;\/]\s*/).forEach(add);
-  a.delete(''); return [...a];
+// The course writes several answers in one entry. forms() spells out every answer it stands for:
+//   «краси́вый, -ая, -ое, -ые» the word and its endings · «брать / взять в плен» a slash between the words that differ, the rest shared ·
+//   «Извини́(те)!» an optional ending · «в (во)», «Вам (тебе́) та́кже», «2 (два) часа́» a word said in place of the one before ·
+//   «(Э́то) пра́вда.» an optional word · «вое́нно-возду́шные си́лы (ВВС)» an abbreviation · «кру́глые су́тки (= круглосу́точно)» an equivalent.
+// English: «country(side)», «he / it has», «(This is / That is) true.», «1) Excuse me! Pardon me!; 2) Sorry!». The first form is the plain headword.
+const PRONS = new Set('я меня мне мной ты тебя тебе тобой он его ему им нем него нему ним она ее ей ею нее ней оно мы нас нам нами вы вас вам вами они их ими них мой моя мое мои твой твоя твое твои ваш ваша ваше ваши наш наша наше наши i me my you your he him his she her it its we us our they them their'.split(' '));
+const NUMW = /^(\d+|один|одна|одно|два|две|три|четыре|пять|шесть|семь|восемь|девять|десять|\S+дцать|сорок|девяносто|сто|\S+сти|\S+ста|\S+сот)$/, INF = /(ть|ти|чь)(ся|сь)?$/, ADJ = /(ый|ий|ой|ая|яя|ое|ее|ые|ие)$/;
+const lw = w => norm(String(w).replace(/\([^)]*\)|\[[^\]]*\]/g, '')).replace(/[^\p{L}\d]/gu, ''), cpre = (a, b) => { let k = 0; while (k < a.length && a[k] === b[k]) k++; return k; };
+const abbr = w => { const t = plain(w).replace(/[.\s\/]/g, ''); return t.length >= 2 && t.length <= 6 && /^[A-ZА-ЯЁ]+$/.test(t) ? t.toLowerCase() : ''; };
+// x said in place of w: «в / во», «вам / тебе», «2 / два», «брать / взять», «жаль / жалко», «смертник / террорист-смертник»; not «Как (ваш)», «Покажите (пожалуйста)».
+const swaps = (w, x) => { w = lw(w); x = lw(x); if (!w || !x || w === x) return false; if ((PRONS.has(w) && PRONS.has(x)) || (NUMW.test(w) && NUMW.test(x)) || (INF.test(w) && INF.test(x))) return true; const k = cpre(w, x); return k >= 3 || (k >= 1 && Math.abs(w.length - x.length) <= 1) || (w.length >= 3 && x.includes(w)); };
+const stem = (x, ws) => { x = lw(x); return x.length >= 4 && ws.some(w => { w = lw(w); return (w.length >= 3 && x.includes(w)) || cpre(x, w) >= 4; }); };
+// Split outside brackets only.
+function splitTop(s, re) {
+  const out = []; let d = 0, last = 0; const dep = []; for (let i = 0; i < s.length; i++) { if ('(['.includes(s[i])) d++; dep[i] = d; if (')]'.includes(s[i]) && d) d--; }
+  re.lastIndex = 0; let m; while ((m = re.exec(s))) { if (!m[0].length) { re.lastIndex++; continue; } if (!dep[m.index]) { out.push(s.slice(last, m.index)); last = m.index + m[0].length; } }
+  out.push(s.slice(last)); return out;
 }
-function lev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const m = a.length, n = b.length; let p = Array.from({ length: n + 1 }, (_, i) => i); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+// Words and bracketed groups; sp: a space before it.
+function toks(s) {
+  const out = []; let i = 0, sp = true;
+  while (i < s.length) {
+    const ch = s[i]; if (/\s/.test(ch)) { sp = true; i++; continue; }
+    if (ch === '(' || ch === '[') { const cl = ch === '(' ? ')' : ']'; let d = 0, j = i; for (; j < s.length; j++) { if (s[j] === ch) d++; else if (s[j] === cl && !--d) break; } out.push({ g: s.slice(i + 1, j), sp }); i = j + 1; sp = false; continue; }
+    let j = i; while (j < s.length && !/[\s(\[]/.test(s[j])) j++; out.push({ w: s.slice(i, j), sp }); i = j; sp = false;
+  }
+  return out;
+}
+const hasW = x => /[\p{L}\d]/u.test(x.replace(/\([^)]*\)|\[[^\]]*\]/g, ''));
+const units = p => { const out = []; for (const x of splitTop(p, /\s+/g).filter(Boolean)) { if (out.length && !hasW(x)) out[out.length - 1] += ' ' + x; else out.push(x); } return out; };      // a group goes with the word before it; one at the start is a word of its own
+// «брать / взять в плен»: the words either side of the slash are the choice, the rest is shared. Sides of a sentence each («Осторо́жно! / Бу́дьте осторо́жны!»),
+// a side that is a whole other word for the thing («овся́ная ка́ша / овся́нка»), or sides of the same length stay whole answers.
+function sides(s, isRu) {
+  const P = splitTop(s, /\s*\/\s*|\s+[–-]\s+/g).map(p => p.trim()).filter(Boolean); if (P.length < 2) return P;
+  const U = P.map(units); if (U.every(u => u.length === U[0].length) || P.slice(0, -1).some(p => /[.!?…]$/.test(p))) return P;
+  const head = U[0].slice(0, -1), tail = U[U.length - 1].slice(1), slot = [U[0][U[0].length - 1], ...U.slice(1, -1).map(u => u.join(' ')), U[U.length - 1][0]];
+  if (slot.some(x => stem(x, head.concat(tail))) || (isRu && new Set(slot.map(x => ADJ.test(lw(x)))).size > 1)) return P;
+  return slot.map(x => [...head, x, ...tail].join(' '));
+}
+// Spell out the bracketed groups of one answer.
+function expand(s, isRu) {
+  const T = toks(s), whole = []; let V = [[]];
+  const lastW = v => { for (let i = v.length - 1; i >= 0; i--) if (hasW(v[i][0])) return i; return -1; };
+  for (let k = 0; k < T.length; k++) {
+    const t = T[k]; if (t.w != null) { V = V.map(v => v.concat([[t.w, t.sp]])); continue; }
+    const g = t.g.trim(), nx = T[k + 1]; if (!g || /^[-–]/.test(g)) continue;      // «(-а)»: a genitive ending, not an answer
+    if (/^=/.test(g)) { whole.push(g.slice(1).trim()); continue; }
+    if (!t.sp && V.some(v => v.length && /\p{L}$/u.test(v[v.length - 1][0]))) { V = V.flatMap(v => { const i = v.length - 1; return i < 0 ? [v] : [v, v.slice(0, i).concat([[v[i][0] + g, v[i][1]]])]; }); continue; }      // «Извини́(те)», «country(side)»
+    if (nx && nx.w != null && !nx.sp && /^\p{L}/u.test(nx.w)) { V = V.flatMap(v => [v.concat([[nx.w, t.sp]]), v.concat([[g + nx.w, t.sp]])]); k++; continue; }      // «(авто)запра́вка»
+    const items = g.split(/\s*[,\/;]\s*|\s+[–-]\s+|\s+or\s+|\s*(?:…|\.\.\.)\s*/).map(x => x.trim()).filter(x => hasW(x) && !/^(etc|и т\.? ?д)\.?$/i.test(x)), ab = abbr(g);
+    V = V.flatMap(v => {
+      const out = [v], i = lastW(v), w = i >= 0 ? v[i][0] : '';
+      if (ab) {      // «вое́нно-возду́шные си́лы (ВВС)» stands for the words before it, «бронетранспортёр (БТР)» for the whole
+        let n = 0, j = v.length; while (j > 0 && n < ab.length) { j--; n += v[j][0].split('-').filter(hasW).length; }
+        const ini = v.slice(j).map(x => x[0]).join(' ').split(/[\s-]+/).filter(hasW).map(x => lw(x)[0]).join('');
+        if (n === ab.length && ini === ab) out.push(v.slice(0, j).concat([[g, j < v.length ? v[j][1] : true]])); else whole.push(g); return out;
+      }
+      if (i >= 0 && abbr(w)) { out.push(v.slice(0, i).concat([[g, v[i][1]]], v.slice(i + 1))); return out; }      // «ЧП (чрезвыча́йное происше́ствие)»
+      const sw = x => { if (isRu) return i >= 0 && swaps(w, x) ? v.slice(0, i).concat([[x, v[i][1]]], v.slice(i + 1)) : null;
+        const xs = x.split(' '), n = xs.length, ws = v.slice(-n).map(y => lw(y[0])); if (n > 3 || v.length < n || ws.some((y, j) => !y)) return null;      // English: «He is (she is / I am)», «2 (3, 4) years», «his (her)»
+        const rel = (a, b) => (PRONS.has(a) && PRONS.has(b)) || (/^\d+$/.test(a) && /^\d+$/.test(enNorm(b)));
+        return xs.every((y, j) => { const a = ws[j], b = lw(y); return a === b || rel(a, b) || (['is', 'am', 'are', 'was', 'were', 'do', 'does'].includes(a) && ['is', 'am', 'are', 'was', 'were', 'do', 'does'].includes(b)); }) && xs.some((y, j) => rel(ws[j], lw(y))) ? v.slice(0, v.length - n).concat([[x, v[v.length - n][1]]]) : null; };
+      const sub = items.length ? items.map(sw) : [];
+      if (sub.length && sub.every(Boolean)) { if (items.length === 1 && lw(w).length >= 3 && lw(g).includes(lw(w))) whole.push(g); return out.concat(sub); }      // «социа́льная сеть (со́цсе́ть)» stands for the whole
+      out.push(v.concat([[g, true]])); if (items.length > 1) for (const x of items) out.push(v.concat([[x, true]]));
+      if (items.length === 1 && stem(g, v.map(y => y[0]))) whole.push(g);      // «зени́тка (зени́тное ору́дие)»
+      return out;
+    });
+    if (V.length > 64) V = V.slice(0, 64);
+  }
+  return V.map(v => v.map((x, i) => (i && x[1] ? ' ' : '') + x[0]).join('')).concat(whole);
+}
+const SENT = /(?<=[!?…]|\p{L}{3}\.)\s+(?=[A-ZА-ЯЁ«"])/gu;
+const FORMS = new Map();
+export function forms(ans, isRu) {
+  const key = (isRu ? 'r' : 'e') + ans; if (FORMS.has(key)) return FORMS.get(key);
+  let s = plain(ans).replace(/\s+/g, ' ').trim();
+  if (isRu) s = s.replace(/\s*(\([^()]*(?:\([^()]*\)[^()]*)*\)|\[[^\]]*\])/g, m => /[A-Za-z]/.test(m) ? ' ' : m).replace(NOTE, m => /[A-Za-z]/.test(m) ? ' ' : m).replace(/(^|\s)[+=](?=\s|$)/g, ' ');      // labels: «(m.)», «+ Gen.»
+  s = s.replace(/(^|;\s*)\d\)\s*/g, '$1').replace(/\s+/g, ' ').trim();      // sense numbers «1) … ; 2) …»
+  const out = [];
+  for (let g of splitTop(s, /\s*;\s*/g)) {
+    g = g.trim(); if (!g) continue; const cs = splitTop(g, /\s*,\s*/g).map(x => x.trim()).filter(Boolean); let ps = [g];
+    if (isRu && cs.length > 1 && /^[а-яё-]+$/i.test(cs[0]) && cs.slice(1).every(x => /^-?[а-яё]{1,3}$/i.test(x))) ps = [cs[0], ...cs.slice(1).map(e => cs[0].slice(0, -2) + e.replace(/^-/, ''))];      // «но́вый, -ая, -ое, -ые»
+    else if (isRu) { if (cs.length > 1 && cs.every(x => units(x).length === 1 && lw(x)[0] === lw(cs[0])[0])) ps = cs; }      // «мой, моя́, моё»
+    else if (!/^[A-Z(].*[.!?…]$/.test(g)) ps = cs;      // an English list, but not the commas of a sentence («To you, too.»)
+    for (const p of ps) for (const t of splitTop(p, SENT)) for (const o of isRu ? [t] : splitTop(t, /\s+or\s+/g)) for (const x of sides(o.trim(), isRu)) out.push(...expand(x, isRu));
+  }
+  if (!isRu) for (const f of out.slice()) { const b = f.replace(/\s*\b(smth|smb|smbd|sth|sb|something|somebody|someone)\b\.?/gi, ''); if (b !== f) out.push(b); }      // 'to lay smth.' → 'to lay'
+  const r = [...new Set(out.map(x => x.replace(/\s+([,.!?…;:])/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,;:–+-]+|[\s,;:–+-]+$/g, '').trim()).filter(hasW))];
+  if (FORMS.size > 20000) FORMS.clear(); FORMS.set(key, r); return r;
+}
+export function alts(ans, isRu) { const a = new Set([normA(ans, isRu), normA(ans, isRu, true)]); for (const f of forms(ans, isRu)) a.add(normA(f, isRu)); a.delete(''); return [...a]; }
+// Edit distance; a swap of two neighbouring letters counts as one slip. cap: give up beyond this many.
+function lev(a, b, cap = 2) { if (Math.abs(a.length - b.length) > cap) return 9; const m = a.length, n = b.length; let q = null, p = Array.from({ length: n + 1 }, (_, i) => i); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (q && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], q[j - 2] + 1); } q = p; p = c; } return p[n]; }
+// The accepted form closest to what was typed: what 'You wrote' compares against, and what a hint continues.
+export function closest(val, ans, isRu) { const v = normA(val, isRu), F = forms(ans, isRu); let best = F[0] || plain(ans), d = 1e9; if (v) for (const f of F) { const e = lev(v, normA(f, isRu), 1e9); if (e < d) { d = e; best = f; } } return best; }
+// Several accepted answers typed together: «е́здить/е́хать», «отвечать, ответить», «house home».
+function together(val, set, isRu) {
+  const parts = val.split(/\s*[\/,;]\s*|\s+[–-]\s+/).map(x => normA(x, isRu)).filter(Boolean); if (parts.length > 1 && parts.every(x => set.has(x))) return true;
+  const w = normA(val, isRu).split(' '), n = w.length; if (n < 2 || n > 12) return false; const best = Array(n + 1).fill(0); best[0] = 1;      // fewest pieces that cover the words, +1
+  for (let i = 1; i <= n; i++) for (let j = 0; j < i; j++) if (best[j] && set.has(w.slice(j, i).join(' ')) && (!best[i] || best[j] + 1 < best[i])) best[i] = best[j] + 1;
+  return best[n] > 2;
+}
 // A valid answer to another card must never win by edit distance.
 let knownWords, wordKey;
 function otherAnswer(v, ru) {
-  const key = [S.ignoreCase, S.ignorePunct, S.yoEqual, ST.custom.length].join();
+  const key = [S.ignoreCase, S.ignorePunct, S.yoEqual, ST.custom.length, Object.keys(CARDS).length].join();
   if (!knownWords || wordKey !== key) {
     knownWords = [new Map(), new Map()]; wordKey = key;
     const index = (side, word, c) => {
@@ -358,15 +459,21 @@ function otherAnswer(v, ru) {
   return knownWords[+!!ru].get(v);
 }
 export function checkTyped(val, ans, isRu, strict) {
-  const v = normA(val, isRu), A = alts(ans, isRu); if (A.includes(v)) return { ok: true };
-  if (!strict && (S.typo === 'all' || (S.typo === 'en' && !isRu))) for (const a of A) { const lim = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0, d = lim ? lev(v, a) : 9; if (d > 0 && d <= lim && !otherAnswer(v, isRu)) return { ok: true, almost: true }; }
+  const v = normA(val, isRu), A = alts(ans, isRu), set = new Set(A);
+  if (set.has(v)) return strict && isRu && S.yoEqual && /ё/i.test(val) && !yoRight(val, ans) ? { ok: false } : { ok: true };
+  if (together(val, set, isRu)) return { ok: true };
+  // a slip of a letter or two, but not another word: a plural ('expenses'), or the answer to another card ('sixty' for 'sixth')
+  if (!strict && (S.typo === 'all' || (S.typo === 'en' && !isRu))) for (const a of A) { const lim = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0, d = lim ? lev(v, a) : 9; if (d > 0 && d <= lim && !(!isRu && (a + 's' === v || v + 's' === a || a + 'es' === v)) && !otherAnswer(v, isRu)) return { ok: true, almost: true }; }
   return { ok: false };
 }
+// 'Spelling counts': е may stand for ё, as Russian print does, but ё may not stand for е (всё for все).
+const yoRight = (val, ans) => { const y = normA(val, true, false, true); return [ans, ...forms(ans, true)].some(f => { const a = normA(f, true, false, true); return a.length === y.length && [...y].every((ch, i) => ch === a[i] || (ch === 'е' && a[i] === 'ё')); }); };
 // Other words the course gives for exactly the same English (как долго / сколько времени, надо / нужно): typing one of them is right.
 let SYN = null;
 export const synOf = c => { if (!c || !c.en) return []; if (SRC.or && c.o) return SRC.or.syn(c); if (!SYN) { SYN = new Map(); for (const x of Object.values(CARDS)) if (x.t === 'v') { const k = x.en.trim().toLowerCase(); SYN.has(k) ? SYN.get(k).push(x) : SYN.set(k, [x]); } } const me = plain(ruOf(c)); return (SYN.get(c.en.trim().toLowerCase()) || []).filter(x => x.id !== c.id && plain(ruOf(x)) !== me); };
 const synCheck = (val, c, strict) => { for (const x of synOf(c)) { const t = checkTyped(val, ruOf(x), true, strict); if (t.ok) return { ok: true, almost: t.almost, syn: x }; } return null; };
-export const primary = (ans, isRu) => plain(ans).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').split(isRu ? /\s+\/\s+|;|\s+–\s+/ : /\s*[;\/,]\s*/)[0].replace(/\s+/g, ' ').trim();
+// The plain first answer of an entry: no labels, no ending list, no brackets («до + Gen.» → до, «но́вый, -ая» → новый).
+export const primary = (ans, isRu) => forms(ans, isRu)[0] || plain(ans).trim();
 // Mark which letters of what was typed differ from the answer (longest common subsequence).
 export function diffHtml(you, ans) {
   const a = [...you], b = [...ans]; if (a.length > 70 || b.length > 70) return esc(you); const m = a.length, n = b.length, L = Array.from({ length: m + 1 }, () => new Uint8Array(n + 1));

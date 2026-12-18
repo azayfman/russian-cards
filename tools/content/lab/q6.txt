@@ -12,7 +12,7 @@ x At home.
 ? Why is Grandfather probably at home only in the evening?
 + He spends the day working in a town that is far from his village.
 ~ He works during the day.
-- He lives in the town.
+- He lives in the town, so he is seldom in the village.
 x He does not work.
 ! He lives in the country, works in a distant town, and so is away all day; «наверное» marks it as the speaker's guess.
 
@@ -30,6 +30,42 @@ x He lives in another town.
 ? How sure is the second speaker about Dad?
 + Not sure: it is likely that he will be working.
 ~ There is some doubt.
-- Quite certain that he will be at home all day.
-x Certain that he will be working.
+- Certain that he will be working.
+x Quite certain that he will be at home all day.
 ! «Наверное» means probably. «Кажется» likewise softens the first answer.
+
+[seq] Утром тётя была на работе, днём — в аптеке, а вечером — дома.
+= In the morning my aunt was at work, during the day at the pharmacy, and in the evening at home.
+? Where was the aunt in the afternoon?
++ At the pharmacy.
+~ Not at home.
+- At work.
+x At the clinic.
+! «Днём — в аптеке». Work was the morning, and home the evening.
+
+[detail] Мы живём в городе, а бабушка и дедушка — в деревне. Деревня недалеко.
+= We live in the city, and Grandma and Grandpa live in the country. The village is not far away.
+? What do we learn about the grandparents?
++ They live in a village not far from the city.
+~ They do not live with the speaker.
+- They live in the city, far away.
+x They live with the speaker in the city.
+! «Бабушка и дедушка — в деревне», and «деревня недалеко».
+
+[ref] Этот дом новый, а тот — старый. В этом доме живёт дядя, а в том — тётя.
+= This house is new, and that one is old. My uncle lives in this house, and my aunt in that one.
+? Who lives in the old house?
++ The aunt.
+~ A relative of the speaker.
+- The uncle.
+x Nobody.
+! «Тот» is the old house, and «в том» lives the aunt. «Этот», the new one, is the uncle's.
+
+[infer] Дедушка работает ночью, а днём он дома. Сейчас день.
+= Grandfather works at night, and during the day he is at home. It is daytime now.
+? Where is Grandfather now, most probably?
++ At home.
+~ Not at work.
+- At work, as every day.
+x At the pharmacy.
+! He works «ночью» and is at home «днём», and «сейчас день».

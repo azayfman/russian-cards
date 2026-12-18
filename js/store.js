@@ -1,7 +1,7 @@
 // Settings, progress and persistence. Everything lives on the device:
 // localStorage holds settings and card schedules (read synchronously at start),
 // IndexedDB holds the review log and a second copy of the whole state.
-import { clone, dkey, debounce } from './util.js';
+import { clone, dkey, DAYMS } from './util.js';
 
 export const DEF = {
   // deck
@@ -34,18 +34,90 @@ export const DEF = {
   labScope: 'cur', labCur: 0, labL: [], labN: 20, labInput: 'choose', labEn: 'always', labHint: true, labRule: 'wrong', labTagFirst: false, labRetry: true, labSay: false, labCount: true,
   labQN: 10, labQFeed: 'each', labStrike: true, labHalf: false, labGloss: 'after', labAskEn: 'ask', labTimer: false, labFont: 1, labSrc: 'lesson', labLevel: 'x1', labLLevel: 'x1', labPlays: 0, labSlow: false, labHear: false, labSched: true, labExamMin: 60,
   // dictionary mode (js/orus.js)
-  src: 'course', orBands: ['f1'], orCats: ['noun', 'verb', 'adj', 'adv', 'pron', 'prep', 'num', 'phrase', 'other'], orLevels: ['none', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'], orSkip: true, orUsed: [], orSt: '', orRev: true,
+  src: 'course', orBands: ['f1'], orCats: ['noun', 'verb', 'adj', 'adv', 'pron', 'prep', 'num', 'phrase', 'other'], orLevels: ['none', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'], orSkip: true, orUsed: [], orGone: [], orSt: '', orRev: true,
   // translation mode (js/translate.js)
   trDir: 'mix', trScope: 'cur', trL: [], trSec: [], trD: [1, 2, 3], trN: 10, trRule: 'always',
   // data
   backupDays: 7,
 };
 
-const LS = 'rc3', LSC = 'rc3c';
+const LS = 'rc3', LSC = 'rc3c', LSAT = 'rc3at';      // rc3at: when localStorage last held everything (both keys written)
 export const ST = { v: 3, set: {}, cards: {}, meta: {}, custom: [], del: [], decks: [] };
+// META fields and who writes them: xp, ach, log, best, tot, quests, freezes, frozen, lastFreezeDay (game.js, session.js), seenTips (session.js),
+// lessonTests (session.js), created, examUpdates, resetAt (store.js, main.js), cursor (session.js), evidence (learning.js), stages (adaptive.js), td (today.js).
 const META0 = () => ({ xp: 0, ach: {}, log: {}, best: {}, tot: {}, quests: {}, freezes: 0, frozen: {}, seenTips: {}, lessonTests: {}, created: Date.now() });
 
 function readLS(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+function rawLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+// ----- what saved settings and progress may hold
+// A value of the wrong kind, or a choice this version does not offer, falls back to its default: a damaged or hand-made
+// backup must neither stop the app from starting nor put markup on the screen (several of these values reach class names and markup).
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+const num = x => typeof x === 'number' && isFinite(x);
+const DAY = /^\d{4}-\d\d-\d\d$/, SAFE = /^[\w .:+,-]{0,80}$/;
+export const keysOf = o => Object.keys(o).filter(k => k !== '__proto__' && k !== 'constructor' && k !== 'prototype');      // never a key that reaches a prototype
+const nums = o => { const r = {}; if (isObj(o)) for (const k of keysOf(o)) if (num(o[k])) r[k] = o[k]; return r; };
+const STATUSES = ['all', 'new', 'learning', 'due', 'mastered', 'prior', 'starred', 'hard', 'flagged', 'noted'];      // srs.js STATUS
+export const CHOICES = {
+  status: STATUSES, orSt: ['', ...STATUSES], themeRotate: ['off', 'daily', 'open'], galleryView: ['grid', 'list'], cardStyle: ['theme', 'parchment', 'glass', 'ink', 'plain'], ruFont: ['serif', 'sans', 'rubik', 'hand'],
+  uiDensity: ['cozy', 'compact'], flipAnim: ['flip', 'fade', 'slide', 'none'], homeTab: ['modes', 'drills'], fxQuality: ['auto', 'low', 'med', 'high'], dir: ['ru', 'en', 'mix'], order: ['shuffle', 'book', 'hard', 'due', 'weak'],
+  algo: ['fsrs', 'sm2'], leechAct: ['tag', 'suspend'], newOrder: ['book', 'random'], mixNew: ['mixed', 'newFirst', 'revFirst'], revOrder: ['due', 'random', 'hard'], typeDir: ['en', 'ru', 'follow'], typo: ['off', 'en', 'all'],
+  listenBy: ['choose', 'type'], caseMode: ['choose', 'type'], caseSet: ['auto', 'all'], labScope: ['cur', 'upto', 'pick'], labInput: ['choose', 'type', 'mix', 'adaptive'], labEn: ['always', 'after', 'never'],
+  labRule: ['wrong', 'always', 'never'], labQFeed: ['each', 'end'], labGloss: ['never', 'after', 'always'], labAskEn: ['ask', 'always', 'never'], labSrc: ['lesson', 'exam'], src: ['course', 'or'], trDir: ['ru', 'en', 'mix'], trScope: ['cur', 'upto', 'pick'],
+};
+export function saneSet(set) {
+  const o = {}; if (!isObj(set)) return o;
+  for (const k of keysOf(set)) {
+    const v = set[k], d = DEF[k];
+    if (!(k in DEF)) { if (k === 'remindAt' ? /^\d\d:\d\d$/.test(v) : k === 'backupNag' || k === 'themePickDay' ? DAY.test(v) : typeof v === 'boolean' || num(v) || (typeof v === 'string' && SAFE.test(v))) o[k] = v; continue; }
+    if (Array.isArray(d)) { if (Array.isArray(v)) o[k] = v.filter(x => typeof d[0] === 'string' ? typeof x === 'string' && SAFE.test(x) : d.length ? num(x) : num(x) || (typeof x === 'string' && SAFE.test(x))); continue; }
+    if (isObj(d)) {
+      if (k === 'types' && isObj(v)) { o.types = {}; for (const t in DEF.types) o.types[t] = typeof v[t] === 'boolean' ? v[t] : DEF.types[t]; }
+      else if (k === 'exams' && isObj(v)) { o.exams = {}; for (const n of keysOf(v)) if (/^\d+$/.test(n) && typeof v[n] === 'string' && DAY.test(v[n])) o.exams[n] = v[n]; }
+      continue;
+    }
+    if (typeof v !== typeof d) continue;
+    if (typeof v === 'number' ? isFinite(v) : typeof v !== 'string' || (CHOICES[k] ? CHOICES[k].includes(v) : k === 'voice' ? v.length <= 200 : SAFE.test(v))) o[k] = v;
+  }
+  return o;
+}
+const QUESTS = ['answers', 'row', 'new', 'minutes', 'typed', 'listen', 'accuracy', 'review', 'drill', 'match', 'forms', 'mature'];      // the quest ids game.js knows
+// own: this device's saved copy (fields other modules add are kept as they are). Otherwise a backup: known fields only, and
+// evidence and stages are left to their own merges (learning.js, adaptive.js).
+export function saneMeta(m, own) {
+  const o = {}; if (!isObj(m)) return o;
+  if (own) for (const k of keysOf(m)) o[k] = m[k];
+  else delete o.td;
+  for (const k of ['xp', 'freezes', 'created', 'resetAt']) { delete o[k]; if (num(m[k]) && m[k] >= 0) o[k] = m[k]; }
+  for (const k of ['ach', 'best', 'seenTips', 'cursor', 'examUpdates']) { delete o[k]; if (isObj(m[k])) o[k] = nums(m[k]); }
+  delete o.log; if (isObj(m.log)) { o.log = {}; for (const d of keysOf(m.log)) if (DAY.test(d) && isObj(m.log[d])) { const L = nums(m.log[d]); for (const f of ['n', 'c', 'xp', 't', 'nw', 'rv']) L[f] ??= 0; o.log[d] = L; } }
+  delete o.frozen; if (isObj(m.frozen)) { o.frozen = {}; for (const d of keysOf(m.frozen)) if (DAY.test(d)) o.frozen[d] = 1; }
+  delete o.lastFreezeDay; if (typeof m.lastFreezeDay === 'string' && DAY.test(m.lastFreezeDay)) o.lastFreezeDay = m.lastFreezeDay;
+  delete o.tot; if (isObj(m.tot)) { o.tot = {}; for (const k of keysOf(m.tot)) { const v = m.tot[k]; if (num(v)) o.tot[k] = v; else if (isObj(v)) o.tot[k] = nums(v); } }
+  delete o.lessonTests; if (isObj(m.lessonTests)) { o.lessonTests = {}; for (const n of keysOf(m.lessonTests)) { const T = nums(m.lessonTests[n]); if (/^\d+$/.test(n) && num(T.best)) o.lessonTests[n] = T; } }
+  delete o.quests; if (isObj(m.quests)) {
+    o.quests = {};
+    for (const d of keysOf(m.quests)) {
+      const q = m.quests[d]; if (!DAY.test(d) || !isObj(q) || !Array.isArray(q.ids)) continue;
+      const ids = q.ids.filter(x => Array.isArray(x) && QUESTS.includes(x[0]) && num(x[1]) && x[1] > 0).map(x => [x[0], x[1]]); if (!ids.length) continue;
+      const prog = {}, done = {}; for (const [id, v] of Object.entries(nums(q.prog))) if (QUESTS.includes(id)) prog[id] = v;
+      if (isObj(q.done)) for (const id of keysOf(q.done)) if (QUESTS.includes(id) && q.done[id]) done[id] = 1;
+      o.quests[d] = { ids, prog, done };
+    }
+  }
+  if (!own) for (const k of ['evidence', 'stages']) delete o[k];
+  else for (const k of ['evidence', 'stages', 'td']) if (k in o && !isObj(o[k])) delete o[k];
+  return o;
+}
+// A custom card as the app makes them (browse.js newCustom): an id of its own kind, the two sides, and a deck number of its own range.
+export function saneCustom(u) {
+  if (!isObj(u) || typeof u.id !== 'string' || !/^u:[\w-]{1,40}$/.test(u.id) || typeof u.ru !== 'string' || typeof u.en !== 'string' || !u.ru.trim() || !u.en.trim()) return null;
+  const o = { id: u.id, ru: u.ru.slice(0, 500), en: u.en.slice(0, 500), deck: Number.isInteger(u.deck) && u.deck >= 1000 && u.deck < 900000 ? u.deck : 1000 };
+  if (typeof u.ex === 'string' && u.ex) o.ex = u.ex.slice(0, 1000); if (typeof u.exEn === 'string' && u.exEn) o.exEn = u.exEn.slice(0, 1000); if (num(u.modified)) o.modified = u.modified;
+  return o;
+}
+export const saneDeck = d => isObj(d) && Number.isInteger(d.id) && d.id >= 1001 && d.id < 900000 && typeof d.name === 'string' && d.name.trim() ? { id: d.id, name: d.name.slice(0, 80) } : null;
 // The first version of this app kept its data under another key, with the same card ids. If that is all this device has,
 // its progress is carried over once; the old copy is left where it is.
 let fromV2 = false;
@@ -62,53 +134,104 @@ function adoptV2() {
 // Flashcards as of version 2: Russian on one side, English on the other, tap to turn, swipe to answer, Back to redo.
 // Settings saved before that (or brought in with an old backup) are moved to it once; every one can be changed back.
 export function plainCards(set) { Object.assign(set, { dir: 'ru', tapFlip: true, swipe: true, undo: true, introNew: false, fourBtn: false, revealFirst: false, cardExtras: false, fcV: 2 }); return set; }
-(function load() {
-  const j = readLS(LS), c = readLS(LSC);
-  if (j && j.v === 3) { Object.assign(ST, j); }
-  if (c && typeof c === 'object') ST.cards = c;
-  else if (!j) fromV2 = adoptV2();
-  const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+// Saved progress that could not be read ('damaged'), or that a later version of the app wrote ('newer'), is never written over
+// until restoreNewer() has looked for a good copy and set the unreadable text aside.
+let loadIssue = null;
+// Fill a state object from saved data in place: S and META stay the same objects that every module imported.
+function fill(j, c) {
+  if (isObj(j)) for (const k of ['set', 'meta', 'custom', 'del', 'decks', 'cards']) if (k in j) ST[k] = j[k];
+  if (isObj(c)) ST.cards = c;
   if (!isObj(ST.cards)) ST.cards = {}; if (!isObj(ST.set)) ST.set = {}; if (!isObj(ST.meta)) ST.meta = {};      // damaged storage must not stop the app from starting
-  for (const id in ST.cards) if (!saneCard(ST.cards[id])) delete ST.cards[id];
-  const oldCards = !!(ST.set && typeof ST.set === 'object' && Object.keys(ST.set).length && !(ST.set.fcV >= 2));
-  ST.set = Object.assign(clone(DEF), ST.set); if (oldCards) plainCards(ST.set);
-  ST.set.types = Object.assign({}, DEF.types, ST.set.types);
-  ST.meta = Object.assign(META0(), ST.meta); { const m0 = META0(); for (const k in m0) if (isObj(m0[k]) && !isObj(ST.meta[k])) ST.meta[k] = m0[k]; }
+  const oldCards = !!(Object.keys(ST.set).length && !(ST.set.fcV >= 2));
+  const set = Object.assign(clone(DEF), saneSet(ST.set)); if (oldCards) plainCards(set);
+  if (!set.lessons.length && Array.isArray(ST.set.lessons) && ST.set.lessons.length) set.lessons = DEF.lessons.slice();
+  const meta = Object.assign(META0(), saneMeta(ST.meta, true));
+  // Clocks can be wrong: a review "in the future" would hide a card for years, and a learning card with no due time would never come back.
+  const now = Date.now(), far = now + ((+set.maxIvl || 365) + 31) * DAYMS;
+  for (const id of keysOf(ST.cards)) {
+    const r = saneCard(ST.cards[id]); if (!r) { delete ST.cards[id]; continue; }
+    if (r.t > now) r.t = now; if (r.m > now) r.m = now; if (r.s === 2 && r.d > far) r.d = far; if ((r.s === 1 || r.s === 3) && !(r.d >= 0)) r.d = now;
+  }
   for (const k of ['custom', 'del', 'decks']) if (!Array.isArray(ST[k])) ST[k] = [];
+  ST.custom = ST.custom.filter(u => isObj(u) && typeof u.id === 'string' && typeof u.ru === 'string' && typeof u.en === 'string');
+  ST.del = ST.del.filter(x => typeof x === 'string'); ST.decks = ST.decks.filter(d => isObj(d) && num(d.id) && typeof d.name === 'string');
+  return { set, meta };
+}
+(function load() {
+  const raw = rawLS(LS), rawC = rawLS(LSC), j = readLS(LS), c = readLS(LSC);
+  if (raw && !isObj(j)) loadIssue = 'damaged'; else if (j && j.v > 3) loadIssue = 'newer'; else if (j && j.v !== 3) loadIssue = 'damaged';
+  if (rawC && !isObj(c)) loadIssue ||= 'damaged';
+  if (j && j.v === 3 && !rawC && !isObj(j.cards) && Object.keys(isObj(j.meta) && isObj(j.meta.log) ? j.meta.log : {}).length) loadIssue ||= 'damaged';      // studied, yet no card schedules
+  if (!raw && !rawC) fromV2 = adoptV2();
+  const { set, meta } = fill(j && j.v === 3 ? j : null, c);
+  ST.set = set; ST.meta = meta;
 })();
 export const S = ST.set, META = ST.meta;
+export const storageIssue = () => loadIssue;
 
 // ----- IndexedDB (review log + mirror)
+// A request that never answers (an old WebKit fault) must not hang start-up, export or sync: each gives up after a few seconds.
+// A connection the system drops ("Connection to Indexed Database server lost") is opened afresh, once, at the next request.
 let dbp = null;
+const timed = (p, v, ms = 3000) => Promise.race([p, new Promise(r => setTimeout(() => r(v), ms))]);
 function db() {
   if (dbp) return dbp;
-  dbp = new Promise((res, rej) => {
+  const p = dbp = timed(new Promise((res, rej) => {
     try {
       const r = indexedDB.open('russian-cards', 1);
       r.onupgradeneeded = () => { r.result.createObjectStore('kv'); };
-      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+      r.onsuccess = () => { const d = r.result; d.onclose = () => { if (dbp === p) dbp = null; }; res(d); }; r.onerror = () => rej(r.error);
     } catch (e) { rej(e); }
-  }).catch(() => null);
-  return dbp;
+  }).catch(() => null), null);
+  p.then(d => { if (!d && dbp === p) dbp = null; });
+  return p;
 }
-export async function idbGet(k) { const d = await db(); if (!d) return undefined; return new Promise(res => { try { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); } catch (e) { res(undefined); } }); }
-export async function idbSet(k, v) { const d = await db(); if (!d) return false; return new Promise(res => { try { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(true); t.onerror = t.onabort = () => res(false); } catch (e) { res(false); } }); }
-export async function idbKeys(prefix) { const d = await db(); if (!d) return []; return new Promise(res => { try { const q = d.transaction('kv').objectStore('kv').getAllKeys(); q.onsuccess = () => res((q.result || []).filter(k => String(k).startsWith(prefix))); q.onerror = () => res([]); } catch (e) { res([]); } }); }
-export async function idbDel(k) { const d = await db(); if (!d) return; return new Promise(res => { try { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').delete(k); t.oncomplete = t.onerror = () => res(); } catch (e) { res(); } }); }
+async function tx(run, fail) {
+  for (let i = 0; i < 2; i++) {
+    const d = await db(); if (!d) return fail;
+    try { return await timed(new Promise((res, rej) => { try { run(d, res); } catch (e) { rej(e); } }), fail, 10000); } catch (e) { dbp = null; }
+  }
+  return fail;
+}
+export const idbGet = k => tx((d, res) => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); }, undefined);
+export const idbSet = (k, v) => tx((d, res) => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(true); t.onerror = t.onabort = () => res(false); }, false);
+export const idbKeys = prefix => tx((d, res) => { const q = d.transaction('kv').objectStore('kv').getAllKeys(); q.onsuccess = () => res((q.result || []).filter(k => String(k).startsWith(prefix))); q.onerror = () => res([]); }, []);
+export const idbDel = k => tx((d, res) => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').delete(k); t.oncomplete = () => res(true); t.onerror = t.onabort = () => res(false); }, false);
 
 // ----- saving
-let cardsDirty = false, mainDirty = false, saveT = 0, quotaWarned = false;
-export function save(what) { if (what === 'cards') cardsDirty = true; else if (what === 'both') cardsDirty = mainDirty = true; else mainDirty = true; clearTimeout(saveT); saveT = setTimeout(flush, 350); }
+// localStorage holds everything as of the time in rc3at. A write the browser refuses (the storage limit) leaves the change marked
+// unsaved, to be tried again, and puts the whole state into IndexedDB at once, stamped with the time of the change it holds,
+// so the next start takes that copy (restoreNewer). Nothing is written before restoreNewer has looked: that could bury a newer copy.
+let cardsDirty = false, mainDirty = false, saveT = 0, retryT = 0, chg = 0, failing = false;
+let ready = typeof indexedDB === 'undefined' && !loadIssue;
+setTimeout(() => { if (!ready && !loadIssue) { ready = true; flush(); } }, 15000);      // start-up never got that far: save as before
+function storageEvent(ok) { if (ok === !failing) return; failing = !ok; window.dispatchEvent(new CustomEvent(ok ? 'rc-storage-ok' : 'rc-storage-full')); }
+export const storageFailing = () => failing;
+export function save(what) { if (what === 'cards') cardsDirty = true; else if (what === 'both') cardsDirty = mainDirty = true; else mainDirty = true; chg = Date.now(); clearTimeout(saveT); saveT = setTimeout(flush, 350); }
 export function flush() {
   clearTimeout(saveT);
-  try {
-    if (mainDirty) { const { cards, ...rest } = ST; localStorage.setItem(LS, JSON.stringify(rest)); }
-    if (cardsDirty) localStorage.setItem(LSC, JSON.stringify(ST.cards));
-  } catch (e) { if (!quotaWarned) { quotaWarned = true; window.dispatchEvent(new CustomEvent('rc-storage-full')); } }
-  if (mainDirty || cardsDirty) mirror();
-  mainDirty = cardsDirty = false; flushLog();
+  if (!ready) { if (mainDirty || cardsDirty) saveT = setTimeout(flush, 1000); return; }
+  const dirty = mainDirty || cardsDirty; let ok = true;
+  if (cardsDirty) try { localStorage.setItem(LSC, JSON.stringify(ST.cards)); cardsDirty = false; } catch (e) { ok = false; }
+  if (mainDirty) try { const { cards, ...rest } = ST; localStorage.setItem(LS, JSON.stringify(rest)); mainDirty = false; } catch (e) { ok = false; }
+  if (dirty && ok) try { localStorage.setItem(LSAT, String(chg)); } catch (e) { ok = false; }
+  if (dirty) {
+    if (ok) mirror(); else { mirrorNow(); clearTimeout(retryT); retryT = setTimeout(() => { if (mainDirty || cardsDirty) flush(); }, 30000); }
+    storageEvent(ok);
+  }
+  flushLog();
 }
-const mirror = debounce(() => { idbSet('state', JSON.stringify(ST)); }, 4000);
+// The second copy in IndexedDB: the whole state, the parts other modules register here (Texts and Translation progress) and the
+// time of the change it holds. Written once saving pauses for 4 s (at most 20 s behind), at once after a refused write, and on hide.
+export const MIRROR = {};
+let mirrorT = 0, mirrorFirst = 0, mirrored = -1;
+export function mirrorNow() {
+  clearTimeout(mirrorT); mirrorFirst = 0; if (!ready) return Promise.resolve(false);
+  let s; try { const parts = {}; for (const k in MIRROR) try { parts[k] = MIRROR[k](); } catch (e) { } s = JSON.stringify({ ...ST, at: chg, parts }); } catch (e) { return Promise.resolve(false); }
+  const at = mirrored = chg; return idbSet('state', s).then(ok => { if (!ok && mirrored === at) mirrored = -1; return ok; });
+}
+function mirror() { const now = Date.now(); mirrorFirst ||= now; clearTimeout(mirrorT); mirrorT = setTimeout(mirrorNow, now - mirrorFirst > 16000 ? 0 : 4000); }
+const onHide = () => { flush(); if (chg && chg !== mirrored) mirrorNow(); };
 export function setExamDate(n, date, at = Date.now()) {
   if (date) S.exams[n] = date; else delete S.exams[n];
   (META.examUpdates ??= {})[n] = at;
@@ -123,13 +246,33 @@ export function mergeExamDates(exams, updated) {
   }
 }
 export function setS(k, v) { S[k] = v; save(); }
-// If localStorage was wiped but IndexedDB survived, bring the state back.
-export async function restoreIfEmpty() {
-  if (localStorage.getItem(LS)) return false;
-  const s = await idbGet('state'); if (!s) return false;
-  try { const j = JSON.parse(s); if (j && j.v === 3 && j.cards && Object.keys(j.cards).length) { localStorage.setItem(LS, JSON.stringify({ ...j, cards: undefined })); localStorage.setItem(LSC, JSON.stringify(j.cards)); return true; } } catch (e) { }
-  return false;
+// Take a saved state into memory in place (S and META stay the objects every module holds).
+function adoptState(j) {
+  const S0 = ST.set, M0 = ST.meta, { set, meta } = fill(j);
+  ST.set = S0; ST.meta = M0;
+  for (const k in S0) delete S0[k]; Object.assign(S0, set);
+  for (const k in M0) delete M0[k]; Object.assign(M0, meta);
 }
+// Start-up: take the IndexedDB copy when localStorage lost the state, could not be read, or holds an older state than the copy
+// (a write the browser refused). Saved text that could not be read and has no good copy is kept in IndexedDB before anything is
+// written over it. Returns { how: 'empty' | 'damaged' | 'newer' | null, issue, parts } (parts: what main.js merges back).
+export async function restoreNewer() {
+  let out = { how: null, issue: loadIssue, parts: null };
+  if (loadIssue === 'newer') return out;      // a later version of the app wrote this: nothing is written until the update arrives
+  try {
+    const lsAt = +rawLS(LSAT) || 0, empty = !rawLS(LS) && !rawLS(LSC); let j = null;
+    const s = await idbGet('state'); if (typeof s === 'string') try { j = JSON.parse(s); } catch (e) { }
+    const good = isObj(j) && j.v === 3 && isObj(j.cards) && isObj(j.meta) && (Object.keys(j.cards).length > 0 || Object.keys(isObj(j.meta.log) ? j.meta.log : {}).length > 0);
+    const how = !good ? null : empty ? 'empty' : loadIssue === 'damaged' ? 'damaged' : num(j.at) && j.at > lsAt ? 'newer' : null;
+    if (how) { adoptState(j); chg = Math.max(Date.now(), num(j.at) ? j.at : 0); mainDirty = cardsDirty = true; }
+    else if (loadIssue === 'damaged') await idbSet('bad:' + Date.now(), JSON.stringify({ rc3: rawLS(LS), rc3c: rawLS(LSC) }));
+    out = { how, issue: loadIssue, parts: how && isObj(j.parts) ? j.parts : null };
+  } catch (e) { }
+  loadIssue = null; ready = true; if (mainDirty || cardsDirty) flush();
+  return out;
+}
+// Characters each saved key takes (localStorage counts about two bytes a character; Safari allows about 5 MB in all).
+export function storageUse() { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^rc/.test(k)) o[k] = (localStorage.getItem(k) || '').length; } } catch (e) { } return o; }
 
 // ----- review log: one IndexedDB entry per study day, rows of [time, cardId, grade, stateBefore, intervalAfter(days), answerMs, mode]
 const logBuf = {}; let logLoaded = {};
@@ -144,7 +287,9 @@ async function writeLog() {
   for (const k of Object.keys(logBuf)) {
     const add = logBuf[k]; delete logBuf[k]; if (!add.length) continue;
     const cur = logLoaded[k] || (await idbGet('log:' + k)) || [];
-    const all = cur.concat(add); logLoaded[k] = all; await idbSet('log:' + k, all);
+    const all = cur.concat(add);
+    // A refused write keeps the rows for the next try rather than dropping them.
+    if (await idbSet('log:' + k, all)) logLoaded[k] = all; else { (logBuf[k] ??= []).unshift(...add); storageEvent(false); return; }
   }
 }
 export async function readLog(days) {
@@ -156,18 +301,37 @@ export async function readLog(days) {
 export function popLog(id) { const k = dkey(); const b = logBuf[k]; if (b && b.length && b[b.length - 1][1] === id) { b.pop(); return; } const l = logLoaded[k]; if (l && l.length && l[l.length - 1][1] === id) { l.pop(); idbSet('log:' + k, l); } }
 export async function clearLog() { await flushLog(); for (const k of await idbKeys('log:')) await idbDel(k); logLoaded = {}; for (const k in logBuf) delete logBuf[k]; }
 // A card record as the app expects it: numbers where numbers belong, known flags only. Null for anything that is not a record.
+// ft holds when each note, star, flag or suspension was last set (srs.js patchCard); rs when the schedule was last reset.
 export function saneCard(r) {
   if (!r || typeof r !== 'object' || Array.isArray(r) || typeof r.s !== 'number' || !isFinite(r.s)) return null;
-  for (const k of ['d', 'i', 'e', 'r', 'l', 'p', 't', 'm', 'S', 'D', 'lg']) if (k in r && (typeof r[k] !== 'number' || !isFinite(r[k]))) delete r[k];
-  if (r.fl != null && ![1, 2, 3, 4].includes(r.fl)) delete r.fl; if (r.no != null && typeof r.no !== 'string') delete r.no; return r;
+  for (const k of ['d', 'i', 'e', 'r', 'l', 'p', 't', 'm', 'S', 'D', 'lg', 'rs']) if (k in r && (typeof r[k] !== 'number' || !isFinite(r[k]))) delete r[k];
+  if (r.fl != null && ![1, 2, 3, 4].includes(r.fl)) delete r.fl; if (r.no != null && typeof r.no !== 'string') delete r.no;
+  for (const k of ['st', 'su', 'le']) if (k in r && r[k] !== 1) { if (r[k]) r[k] = 1; else delete r[k]; }
+  if ('ft' in r) { const f = nums(r.ft); if (Object.keys(f).length) r.ft = f; else delete r.ft; }
+  for (const k of keysOf(r)) if (r[k] && typeof r[k] === 'object' && k !== 'ft') delete r[k];
+  return r;
 }
-export async function importLog(rows) { await flushLog(); const by = {}; for (const r of rows || []) if (Array.isArray(r) && typeof r[0] === 'number') (by[dkey(r[0])] ??= []).push(r); for (const k in by) { const cur = (await idbGet('log:' + k)) || []; const seen = new Set(cur.map(r => r[0] + '|' + r[1])); const all = cur.concat(by[k].filter(r => !seen.has(r[0] + '|' + r[1]))).sort((a, b) => a[0] - b[0]); logLoaded[k] = all; await idbSet('log:' + k, all); } }
+// A review-log row: a time, a card id and a few numbers or short strings.
+const saneRow = r => Array.isArray(r) && r.length <= 12 && num(r[0]) && typeof r[1] === 'string' && r[1].length <= 300 && r.every(x => x == null || num(x) || (typeof x === 'string' && x.length <= 300));
+export async function importLog(rows, after = 0) {
+  await flushLog(); const by = {}; for (const r of Array.isArray(rows) ? rows : []) if (saneRow(r) && r[0] >= after) (by[dkey(r[0])] ??= []).push(r);
+  for (const k in by) {
+    const cur = logLoaded[k] || (await idbGet('log:' + k)) || [], seen = new Set(cur.map(r => r[0] + '|' + r[1])), add = by[k].filter(r => !seen.has(r[0] + '|' + r[1]));
+    if (!add.length) continue;      // nothing new for that day: no write
+    const all = cur.concat(add).sort((a, b) => a[0] - b[0]); if (await idbSet('log:' + k, all)) logLoaded[k] = all;
+  }
+}
+// Drop the rows from before a time (a reset of all progress on another device, brought in by sync).
+export async function trimLog(before) { await flushLog(); for (const key of await idbKeys('log:')) { const k = key.slice(4), rows = logLoaded[k] || (await idbGet(key)) || [], keep = rows.filter(r => r[0] >= before); if (keep.length === rows.length) continue; if (keep.length) { if (await idbSet(key, keep)) logLoaded[k] = keep; } else { await idbDel(key); delete logLoaded[k]; } } }
 
 export function resetSettings(keep) { const k = {}; for (const x of keep || []) k[x] = S[x]; for (const x in S) delete S[x]; Object.assign(S, clone(DEF), k); save(); }
 export function resetMeta() { const m = META0(); for (const k in META) delete META[k]; Object.assign(META, m); save(); }
 export const logDay = (k = dkey()) => META.log[k] ??= { n: 0, c: 0, xp: 0, t: 0, nw: 0, rv: 0 };
 
 if (fromV2) setTimeout(() => { try { save('both'); flush(); } catch (e) { } }, 0);
-window.addEventListener('pagehide', flush);
-document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
-try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { }
+window.addEventListener('pagehide', onHide);
+document.addEventListener('visibilitychange', () => { if (document.hidden) onHide(); });
+// Ask that the browser keep this site's storage; main.js asks again from a tap, where Safari is more willing, and shows the answer.
+export const persisted = () => { try { return navigator.storage && navigator.storage.persisted ? navigator.storage.persisted() : Promise.resolve(false); } catch (e) { return Promise.resolve(false); } };
+export const persist = () => { try { return navigator.storage && navigator.storage.persist ? navigator.storage.persist() : Promise.resolve(false); } catch (e) { return Promise.resolve(false); } };
+persist();

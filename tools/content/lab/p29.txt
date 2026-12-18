@@ -1,12 +1,12 @@
-@ Письмо хозяину квартиры | деловое письмо | A letter to the landlord
+@ Письмо хозяину дома | деловое письмо | A letter to the landlord
 Уважаемый Сергей Иванович!
-Мы снимаем у Вас квартиру уже год и всегда платим вовремя. Пишу, потому что по телефону Вы не отвечаете.
+Мы снимаем у Вас дом уже год и всегда платим вовремя. Пишу, потому что по телефону Вы не отвечаете.
 Месяц назад в ванной сломался кран. Мы поставили новый за свой счёт и ничего у Вас не просили. Но теперь течёт крыша: после каждого дождя в детской на потолке появляется мокрое пятно, и оно становится больше.
 Это уже не мелкий ремонт, и сделать его сами мы не можем. По договору за крышу отвечает хозяин.
 Предлагаю два варианта. Либо Вы присылаете мастера до конца месяца, либо мы находим его сами, а стоимость работы вычитаем из платы за следующий месяц. Чек, конечно, пришлём.
 С уважением, Антон Белов
 = Dear Sergei Ivanovich,
-= We have been renting your apartment for a year now and always pay on time. I am writing because you do not answer the telephone.
+= We have been renting your house for a year now and always pay on time. I am writing because you do not answer the telephone.
 = A month ago the faucet in the bathroom broke. We fitted a new one at our own expense and asked you for nothing. But now the roof is leaking: after every rain a wet patch appears on the ceiling in the children's room, and it is getting bigger.
 = This is no longer a minor repair, and we cannot do it ourselves. Under the agreement the landlord is responsible for the roof.
 = I propose two options. Either you send a workman before the end of the month, or we find one ourselves and deduct the cost of the work from next month's rent. We will, of course, send the receipt.
@@ -16,7 +16,7 @@
 + To show that the tenants are reasonable and do not complain over trifles, so the roof is a different matter. // «Ничего у Вас не просили. Но теперь…»
 ~ To remind the landlord of an earlier repair. // True, but the reminder serves the request that follows.
 - To ask for the money for the faucet back. // He stresses that they asked for nothing.
-x To show that the whole apartment is falling apart. // He lists only two faults and calls the first minor.
+x To show that the whole house is falling apart. // He lists only two faults and calls the first minor.
 ^ Мы поставили новый за свой счёт и ничего у Вас не просили
 ? [detail] What are the two options he proposes?
 + The landlord sends a workman this month, or the tenants hire one and take the cost off the next rent. // «Либо… либо…»

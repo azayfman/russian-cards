@@ -11,10 +11,10 @@
 Корабль {везёт} боеприпасы. = The ship is carrying ammunition.
 Курсант в руке {несёт} приказ командиру. = The cadet is carrying the order to the commander in his hand.
 Вертолёт {везёт} раненых в госпиталь. = The helicopter is taking the wounded to the hospital.
-Проводник {ведёт} группу через лес. = The guide is leading the group through the forest.
+Проводник {ведёт} группу по узкой тропинке через лес. = The guide is leading the group along a narrow path through the forest.
 Солдат {несёт} снаряд к орудию. = The soldier is carrying a shell to the gun.
 Бронетранспортёр {везёт} пехоту к позиции. = The armored carrier is taking infantry to the position.
-Офицер {ведёт} разведчиков в тыл противника. = The officer is leading the scouts behind enemy lines.
+Ночью офицер пешком {ведёт} разведчиков в тыл противника. = At night the officer is leading the scouts on foot behind enemy lines.
 
 # carry.pl | Несут, ведут or везут | The same three verbs for several: {несут} in their hands, {ведут} on foot, {везут} by vehicle. | несут, ведут, везут
 Солдаты на плечах {несут} боеприпасы на позицию. = The soldiers are carrying ammunition to the position on their shoulders.
@@ -156,7 +156,7 @@
 В бою полк {потерял|терять / потерять} сто человек. = In the battle the regiment lost a hundred men.
 Армия {теряла|терять / потерять} технику каждый день. = The army was losing equipment every day.
 Артиллерия {уничтожила|уничтожать / уничтожить} склад. = The artillery destroyed the depot.
-Наши войска {заняли|занимать / занять} город. = Our troops took the town.
+За два дня наши войска {заняли|занимать / занять} город. = In two days our troops took the town.
 Солдат {попал|попадать / попасть} в плен. = The soldier was taken prisoner.
 Мы никогда не {сдадимся|сдаваться / сдаться|сдамся, сдадутся, сдаться}! = We will never surrender!
 Не {теряйте|терять / потерять} времени! = Don't waste time!
@@ -164,7 +164,7 @@
 Не {сдавайтесь|сдаваться / сдаться}, помощь идёт! = Don't give up, help is coming!
 Противник {перешёл|переходить / перейти} в наступление на рассвете. = The enemy went on the offensive at dawn.
 Он {упал|падать / упасть} и больше не встал. = He fell and did not get up again.
-Взвод {занял|занимать / занять} оборону у моста. = The platoon took up a defensive position at the bridge.
+Взвод {занял|занимать / занять} оборону у моста за пять минут. = The platoon took up a defensive position at the bridge in five minutes.
 
 # conj32 | Выполню, упаду, потеряю | Perfective futures: {выполню}, {упаду}, {попаду}, {прикажу}, {собью}, {потеряю}, {уничтожу}, {взорву}, {займу}. {Погибнуть}: {погибнет}. {Сдаться}: {сдамся}, {сдастся}.
 Я {выполню|выполнить} приказ. = I will carry out the order.
@@ -215,7 +215,7 @@
 Самолёт упал за {рекой|река}. = The plane came down beyond the river.
 
 # gp.mil | Genitive plural of military words | {войска} → {войск}, {бой} → {боёв}, {сведения} → {сведений}, {потеря} → {потерь}, {сила} → {сил}, {снаряд} → {снарядов}, {пуля} → {пуль}.
-В городе много {войск|войска|войсков, войска, войскам}. = There are many troops in the town.
+В городе много {войск|войска|войско'в, войска, войскам}. = There are many troops in the town.
 После тяжёлых {боёв|бой} полк отошёл в тыл. = After heavy fighting the regiment withdrew to the rear.
 У нас нет {сведений|сведения|сведения, сведениям, сведениях} о противнике. = We have no information about the enemy.
 Полк вышел из боя без {потерь|потеря}. = The regiment came out of the battle without losses.
@@ -224,7 +224,7 @@
 У него осталось пять {пуль|пуля}. = He has five bullets left.
 В районе несколько {складов|склад}. = There are several depots in the district.
 Мы получили несколько {приказов|приказ}. = We received several orders.
-В бою погибло много {солдат|солдат|солдатов, солдаты, солдатам}. = Many soldiers were killed in the battle.
+В бою погибло много {солдат|солдат|солда'тов, солдаты, солдатам}. = Many soldiers were killed in the battle.
 У нас десять {раненых|раненый|раненые, раненым, раненый}. = We have ten wounded.
 Взяли в плен двадцать {офицеров|офицер}. = Twenty officers were captured.
 Сколько {самолётов|самолёт} сбили зенитки? = How many planes did the anti-aircraft guns shoot down?

@@ -11,7 +11,7 @@ x They have refused all contact.
 = Seven people were hurt in the explosion at the shopping center. No one was killed. So far no one has claimed responsibility for the explosion.
 ? What is known about who was behind the explosion?
 + Nothing yet: nobody has claimed it.
-~ It is still unclear.
+~ The report names no one.
 - A group has already claimed responsibility.
 x Seven people have been arrested.
 ! «Пока никто на себя не взял» says no claim has been made so far. Seven is the number of injured.
@@ -53,7 +53,7 @@ x The arrival of the police.
 ! «Только после того, как внутри раздался выстрел» names the trigger. The text does not say the talks had failed.
 
 [tone] — Вы боитесь летать после всего этого? — Боюсь. Но ещё больше я боюсь, что из-за страха перестану жить так, как хочу. Поэтому завтра лечу.
-= "Are you afraid to fly after all this?" "I am. But I am even more afraid that out of fear I shall stop living the way I want. So I am flying tomorrow."
+= "Are you afraid to fly after all this?" "I am. But I am even more afraid that out of fear I will stop living the way I want. So I am flying tomorrow."
 ? How would you describe the speaker's attitude?
 + Resolute: the fear is admitted and deliberately overruled.
 ~ Brave.
@@ -61,7 +61,7 @@ x The arrival of the police.
 x Resigned: the speaker has given up flying altogether out of fear.
 ! «Боюсь» is said plainly, and «поэтому завтра лечу» is the decision taken in spite of it.
 
-[infer] Представитель полиции сказал, что «ситуация под контролем». Однако жителей соседних домов попросили не подходить к окнам.
+[infer] Представитель полиции сказал, что «ситуация под контро'лем». Однако жителей соседних домов попросили не подходить к окнам.
 = A police spokesman said that "the situation is under control". However, residents of the neighboring houses were asked not to go near their windows.
 ? What does the second sentence suggest?
 + The danger is not over, whatever the reassuring formula says.
@@ -84,7 +84,7 @@ x Newspapers exaggerate the terrorist threat.
 ? What does the announcement ask passengers to do?
 + Leave an unattended object alone and report it.
 ~ Be watchful.
-- Hand unattended things in at the lost property office.
+- Hand unattended things in at the lost and found.
 x Leave the train at once.
 ! Two instructions: «не трогайте» and «сообщите». Handing an object in would mean touching it.
 
@@ -92,7 +92,7 @@ x Leave the train at once.
 = The militants released the journalist but kept his cameraman. That evening he said on television that they had been treated well.
 ? Who spoke on television?
 + The journalist, the only one of the two who was free.
-~ One of the two men who had been held.
+~ A man who had been held.
 - The cameraman.
 x A spokesman for the militants, who read out their demands.
 ! Only the released man could appear on television that evening; the cameraman was still being held.

@@ -17,7 +17,7 @@
 Между {домами|дом} есть детская площадка. = Between the buildings there is a playground.
 Она разговаривает с {гостями|гость} в гостиной. = She is talking with the guests in the living room.
 Квартира с {балконами|балкон} стоит дороже. = An apartment with balconies costs more.
-Мы встретились с {хозяевами|хозяин|хозяинами, хозяева, хозяев} квартиры. = We met the owners of the apartment.
+Мы встретились с {хозяевами|хозяин|хозя'инами, хозяева, хозяев} квартиры. = We met the owners of the apartment.
 Дом окружён {деревьями|дерево}. = The house is surrounded by trees.
 Он работает с {документами|документ}. = He works with documents.
 Перед {окнами|окно} растут цветы. = Flowers grow in front of the windows.
@@ -118,9 +118,9 @@
 Магазины {расположены} на первом этаже. = The stores are located on the first floor.
 
 # rooms | In the living room, in the bathroom | Room names that look like adjectives decline like adjectives: {в гостиной}, {в ванной}, {в прихожей}. The others are ordinary nouns: {в спальне}, {на кухне}, {в коридоре}.
-Гости сидят в {гостиной|гостиная|гостиная, гостиную, гостине}. = The guests are sitting in the living room.
+Гости сидят в {гостиной|гостиная|гостиная, гостиную, гости'не}. = The guests are sitting in the living room.
 Зеркало висит в {ванной|ванная|ванная, ванную, ванне}. = The mirror hangs in the bathroom.
-Пальто висит в {прихожей|прихожая|прихожая, прихожую, прихоже}. = The coat hangs in the entryway.
+Пальто висит в {прихожей|прихожая|прихожая, прихожую, прихо'же}. = The coat hangs in the entryway.
 Кровать стоит в {спальне|спальня}. = The bed is in the bedroom.
 Мама готовит на {кухне|кухня}. = Mom is cooking in the kitchen.
 Отец работает в {кабинете|кабинет}. = Father is working in the study.
@@ -149,7 +149,7 @@
 Раньше они {сдавали|сдавать / сдать} дом туристам каждое лето. = They used to let the house to tourists every summer.
 Он {принял|принимать / принять} душ и пошёл спать. = He took a shower and went to bed.
 По субботам они {принимали|принимать / принять} гостей. = On Saturdays they entertained guests.
-Хозяин {запретил|запрещать / запретить} курить в квартире. = The landlord forbade smoking in the apartment.
+Новый хозяин сразу {запретил|запрещать / запретить} курить в квартире. = The new landlord at once forbade smoking in the apartment.
 Родители всегда {запрещали|запрещать / запретить} нам шуметь вечером. = Our parents always forbade us to make noise in the evening.
 Я не сразу {поверил~поверила|верить / поверить}, что это наша квартира. = I did not believe at once that this was our apartment.
 Она всегда {верила|верить / поверить} людям. = She always trusted people.
@@ -159,8 +159,7 @@
 Он три раза {сдавал|сдавать / сдать} этот экзамен. = He took this exam three times.
 Он вошёл и {снял|снимать / снять} пальто. = He came in and took off his coat.
 Брат {устроился|устраиваться / устроиться} на работу в банк. = My brother got a job at a bank.
-Мы {подписали|подписывать / подписать} договор вчера. = We signed the contract yesterday.
-Они {арендовали|арендовать / арендовать|арендуют, арендовать, арендует} дом на всё лето. = They rented a house for the whole summer.
+Мы {подписали|подписывать / подписать} договор вчера и сразу получили ключи. = We signed the contract yesterday and got the keys at once.
 {Снимите|снимать / снять|Снять, Снимете, Сняли} обувь, пожалуйста. = Take off your shoes, please.
 Не {снимайте|снимать / снять} куртку: здесь холодно. = Don't take off your jacket: it is cold in here.
 {Примите|принимать / принять|Принять, Примете, Приняли} это лекарство после еды. = Take this medicine after food.
@@ -193,6 +192,7 @@
 Они {арендуют|арендовать} дом у моря. = They rent a house by the sea.
 Хозяин {запретит|запретить} держать собаку. = The landlord will forbid keeping a dog.
 Нас {устраивает|устраивать} эта цена. = This price suits us.
+Они {арендовали|арендовать|арендую, арендуешь, арендовать} дом на всё лето. = They rented a house for the whole summer.
 
 # adj29 | Уютный, просторный, круглый | The adjective agrees: {уютный дом}, {уютная квартира}, {уютное кресло}, {уютные комнаты}. {Мебель} is feminine: {современная мебель}.
 У них очень {уютная|уютный} квартира. = They have a very cozy apartment.

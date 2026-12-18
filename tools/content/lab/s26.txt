@@ -20,7 +20,7 @@
 На юге {теплее|тёплый}, чем на севере. = It is warmer in the south than in the north.
 В горах {холоднее|холодный}, чем в городе. = It is colder in the mountains than in town.
 Говорите, пожалуйста, {громче|громкий}. = Speak louder, please.
-Говорите {тише|тихий}: ребёнок спит. = Speak more quietly: the child is asleep.
+Говорите {тише|тихий|тихий, тихая, тихое}: ребёнок спит. = Speak more quietly: the child is asleep.
 Теперь мы встречаемся {чаще|частый}, чем раньше. = Now we meet more often than before.
 Он звонит всё {реже|редкий}. = He calls less and less often.
 Приходи {раньше|ранний}, в шесть часов. = Come earlier, at six o'clock.
@@ -40,7 +40,7 @@
 Мой брат старше {меня|я}. = My brother is older than me.
 Она моложе {мужа|муж}. = She is younger than her husband.
 Сын уже выше {отца|отец}. = The son is already taller than his father.
-Москва больше {Казани|Казань|Казань, Казанью, Казанях}. = Moscow is bigger than Kazan.
+Москва больше {Казани|Казань|Казань, Казанью, Каза'нях}. = Moscow is bigger than Kazan.
 Ты умнее {брата|брат}. = You are cleverer than your brother.
 Эта девочка младше {сестры|сестра}. = This girl is younger than her sister.
 Он сильнее {тебя|ты}. = He is stronger than you.
@@ -237,25 +237,25 @@
 Он каждый день {узнавал|узнавать / узнать} что-то новое. = Every day he learned something new.
 Вдруг на дороге {появилась|появляться / появиться} машина. = Suddenly a car appeared on the road.
 По вечерам здесь часто {появлялись|появляться / появиться} туристы. = Tourists often turned up here in the evenings.
-Отпуск мы {провели|проводить / провести} в горах. = We spent our vacation in the mountains.
+Отпуск мы {провели|проводить / провести} в горах и вернулись загорелыми. = We spent our vacation in the mountains and came back tanned.
 Раньше они {проводили|проводить / провести} каждое лето на море. = They used to spend every summer at the sea.
 Отец {разрешил|разрешать / разрешить} сыну взять машину. = The father let his son take the car.
 Мать никогда не {разрешала|разрешать / разрешить} детям гулять ночью. = Their mother never let the children go out at night.
-После перерыва он {продолжил|продолжать / продолжить} рассказ. = After the break he went on with his story.
+После перерыва он {продолжил~продолжал|продолжать / продолжить} рассказ. = After the break he went on with his story.
 Дождь {продолжался|продолжаться / продолжиться} весь день. = The rain went on all day.
 Вчера мы посмотрели новый фильм, и он нам очень {понравился|нравиться / понравиться}. = Yesterday we watched a new film, and we liked it very much.
 В школе ему {нравилась|нравиться / понравиться} история. = At school he liked history.
 В двадцать лет он {увлёкся|увлекаться / увлечься} фотографией и с тех пор не расстаётся с камерой. = At twenty he took up photography, and since then he has never been without a camera.
 В молодости она {увлекалась|увлекаться / увлечься} танцами. = In her youth she was keen on dancing.
-Турист {сфотографировал|фотографировать / сфотографировать} церковь и пошёл дальше. = The tourist took a photograph of the church and walked on.
-Музыка {помешала|мешать / помешать} мне, и я не закончил работу вовремя. = The music got in my way, and I did not finish the work on time.
+Турист {сфотографи'ровал|фотографировать / сфотографировать|фотографировал, фотографировали, сфотографи'ровали} церковь и пошёл дальше. = The tourist took a photograph of the church and walked on.
+Музыка {помешала~мешала|мешать / помешать} мне, и я не закончил работу вовремя. = The music got in my way, and I did not finish the work on time.
 
 # vmesto | Вместо + genitive | {Вместо} «instead of» takes the genitive: {вместо чая}, {вместо брата}.
 Вместо {чая|чай} он пьёт сок. = Instead of tea he drinks juice.
 На охоту вместо {отца|отец} поехал дядя. = Instead of Father, my uncle went hunting.
 Вместо {прогулки|прогулка} мы пошли в кино. = Instead of a walk we went to the cinema.
 Вместо {отдыха|отдых} он работал все выходные. = Instead of resting he worked all weekend.
-Она взяла куртку вместо {пальто|пальто|пальта, пальту, пальтом}. = She took a jacket instead of a coat.
+Она взяла куртку вместо {пальто|пальто|пальта', пальту', пальто'м}. = She took a jacket instead of a coat.
 Вместо {урока|урок} у нас была экскурсия. = Instead of a lesson we had an excursion.
 Он купил рыбу вместо {мяса|мясо}. = He bought fish instead of meat.
 Вместо {меня|я} пошёл брат. = My brother went instead of me.

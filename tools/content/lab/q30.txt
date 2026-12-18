@@ -25,14 +25,14 @@ x Fifteen.
 x The doctor prescribed her the wrong medicine.
 ! «Не на сердце, а на то, что…» moves the complaint from her health to the doctor's manner.
 
-[detail] Больничный лист дали на пять дней. Если температура не упадёт, нужно прийти к врачу ещё раз; если упадёт — можно выходить на работу без визита.
-= The sick note was given for five days. If the temperature does not come down, another visit to the doctor is needed; if it does, one may go back to work without a visit.
-? In which case must the patient see the doctor again?
-+ Only if the fever has not gone by the end of the five days.
-~ If he is still unwell.
-- In any case, on the day before the patient goes back to work.
-x Only if he wants a longer sick note.
-! The second visit is tied to «если температура не упадёт»; otherwise he returns to work «без визита».
+[detail] Больничный дали на пять дней. В пятницу нужно прийти к врачу: если температура упала, он закроет больничный, если нет — продлит.
+= The sick note was given for five days. On Friday the patient must come back to the doctor: if the fever has come down, the doctor will close the sick note; if not, he will extend it.
+? What happens on Friday if the fever has not come down?
++ The doctor extends the sick note.
+~ The patient sees the doctor again.
+- The doctor closes the sick note.
+x The patient goes back to work without a visit.
+! «Если нет — продлит»: with the fever still there, the note is extended. Closing it is for the other case, and the Friday visit happens either way.
 
 [tone] — Доктор, я буду жить? — Будете. Но курить бросите сегодня. — А если не брошу? — Тогда задайте мне первый вопрос ещё раз через год.
 = "Doctor, will I live?" "You will. But you are giving up smoking today." "And if I don't?" "Then ask me your first question again in a year."
@@ -75,7 +75,7 @@ x She thinks that all doctors are incompetent and that medicine is of no use.
 ? What is the main point?
 + People already know how to live healthily; the hard part is acting on it.
 ~ A healthy way of life is hard to keep up.
-- Doctors cannot agree about what is healthy.
+- Doctors advise moving more, eating fewer sweets and sleeping eight hours.
 x Most people simply do not know what doctors advise them to do for a healthy life.
 ! «Все это знают» removes ignorance as the problem, and the last sentence names the real one.
 

@@ -56,7 +56,7 @@ x She is annoyed that he eats so much.
 = Nina introduced Olya to her brother. A year later she married him.
 ? Who married whom?
 + Olya married Nina's brother.
-~ One of the two women got married a year later.
+~ There was a wedding a year later.
 - Nina married him.
 x Olya married Nina's husband.
 ! «Он» is Nina's brother, so «она» cannot be Nina. Sense, not grammar, picks Olya.
@@ -77,7 +77,7 @@ x A short account.
 ~ Russians bring flowers, candy or cake when they visit.
 - Guests must bring expensive presents.
 x Russians do not like to have visitors.
-! The first and last sentences state the rule; the middle gives examples. «Небольшой» rules out expensive.
+! The first sentence states the rule; the second gives examples. «Небольшой» rules out expensive.
 
 [infer] Над диваном висело три фотографии, а теперь две. Между ними — светлое место на стене.
 = Three photographs used to hang above the sofa, and now there are two. Between them is a pale patch on the wall.
@@ -120,20 +120,20 @@ x The hostess wants the guest to go, and the guest keeps finding reasons to stay
 ? How many pieces were left when the guests had each had theirs?
 + Four.
 ~ A few.
-- Eight.
-x None.
+- None.
+x Eight.
 ! Twelve less the eight that the guests ate leaves four. By morning those four had gone as well, which is the joke: someone in the house finished them.
 
-[cause] Мы пришли в гости без цветов не потому, что забыли. Все магазины были уже закрыты.
-= We came visiting without flowers, and not because we forgot. All the shops were already closed.
+[cause] Все магазины были уже закрыты, так что в гости мы пришли без цветов.
+= All the stores were already closed, so we came visiting without flowers.
 ? Why did they bring no flowers?
-+ The shops had closed.
++ The stores had already closed.
 ~ They could not buy any.
-- They forgot.
+- They had forgotten about them.
 x The hosts do not like flowers.
-! «Не потому, что забыли» removes forgetfulness; the next sentence gives the reason.
+! «Так что» makes the closed stores the reason. Nothing suggests they forgot.
 
-[detail] Приходите к семи. Дом пятнадцать, третий подъезд, пятый этаж. Лифт не работает, зато вид из окна прекрасный.
+[infer] Приходите к семи. Дом пятнадцать, третий подъезд, пятый этаж. Лифт не работает, зато вид из окна прекрасный.
 = Come at seven. Building fifteen, third entrance, fifth floor. The elevator is not working, but the view from the window is splendid.
 ? What should the guests be prepared for?
 + Climbing to the fifth floor on foot.
@@ -143,7 +143,7 @@ x A first-floor apartment.
 ! «Пятый этаж» and «лифт не работает» together mean stairs; the view is offered as consolation.
 
 [tone] — Спасибо, всё было очень вкусно! Особенно хлеб. — Хлеб я купила в магазине.
-= "Thank you, everything was delicious! Especially the bread." "I bought the bread in a shop."
+= "Thank you, everything was delicious! Especially the bread." "I bought the bread in a store."
 ? Why is the exchange awkward?
 + The guest singled out for praise the one thing the hostess had not made.
 ~ The compliment missed its mark.

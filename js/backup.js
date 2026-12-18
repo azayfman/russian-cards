@@ -1,0 +1,183 @@
+// Backups and sync: checking a file before anything in it is used, merging it record by record, and the copy kept before a
+// step that replaces or erases progress (so it can be undone). No screen code here: main.js and sync.js ask and report.
+import { dkey, clone } from './util.js';
+import { ST, S, META, DEF, save, flush, saneSet, saneMeta, saneCard, saneCustom, saneDeck, keysOf, clearLog, importLog, trimLog, readLog, resetMeta, plainCards, mergeExamDates, idbGet, idbSet } from './store.js';
+import { D, CARDS, addCustom, removeCustom } from './data.js';
+import { resetCards } from './srs.js';
+import { mergeEvidence } from './learning.js';
+import { mergeStages } from './adaptive.js';
+import { labImport, labReset, labExport } from './lab.js';
+import { trImport, trReset, trExport } from './translate.js';
+import { orImport, orReset, orExport } from './orus.js';
+import { iconImport, iconClear, iconExport } from './appicon.js';
+import { THEMES } from './themes.js';
+
+const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+const num = x => typeof x === 'number' && isFinite(x);
+
+// ----- reading a file
+// { j } for a backup this app can use, or { error: 'json' | 'kind' | 'newer' }.
+export function parseBackup(txt) {
+  let j; try { j = typeof txt === 'string' ? JSON.parse(txt) : txt; } catch (e) { return { error: 'json' }; }
+  if (!obj(j) || !obj(j.cards)) return { error: 'kind' };
+  if (num(j.v) && j.v > 3) return { error: 'newer' };
+  if (j.v !== 3 && j.v !== 2) return { error: 'kind' };
+  return { j: cleanBackup(j) };
+}
+// Only what this app writes, each value of the kind it expects. Strings that reach the screen are checked here or escaped where drawn.
+export function cleanBackup(j) {
+  const now = Date.now(), m = obj(j.meta) ? j.meta : {}, o = { v: 3, cards: {}, custom: [], decks: [], del: [] };
+  for (const id of keysOf(j.cards)) { if (id.length > 200) continue; const r = saneCard(clone(j.cards[id])); if (!r) continue; if (r.m > now) r.m = now; if (r.t > now) r.t = now; o.cards[id] = r; }
+  o.set = obj(j.set) ? saneSet(j.set) : null;
+  o.meta = saneMeta(m, false);
+  if (obj(m.evidence)) o.evidence = m.evidence;      // learning.js mergeEvidence checks each row
+  if (obj(m.stages)) o.stages = m.stages;            // adaptive.js mergeStages checks each row
+  if (obj(m.td)) o.td = m.td;                        // today.js checks the plan before it uses it
+  for (const u of Array.isArray(j.custom) ? j.custom : []) { const c = saneCustom(u); if (c && !o.custom.some(x => x.id === c.id)) o.custom.push(c); }
+  for (const d of Array.isArray(j.decks) ? j.decks : []) { const c = saneDeck(d); if (c && !o.decks.some(x => x.id === c.id)) o.decks.push(c); }
+  o.del = (Array.isArray(j.del) ? j.del : []).filter(x => typeof x === 'string' && /^u:/.test(x));
+  o.exams = (o.set && o.set.exams) || saneSet({ exams: j.exams }).exams || {};
+  if (Array.isArray(j.revlog)) o.revlog = j.revlog;   // store.js importLog checks each row
+  for (const k of ['lab', 'tr', 'or']) if (obj(j[k])) o[k] = j[k];      // each module checks its own
+  if (typeof j.icon === 'string' || j.icon === null) o.icon = j.icon;  // appicon.js accepts only a PNG data URL
+  if (typeof j.exported === 'string' && !isNaN(Date.parse(j.exported))) o.exported = j.exported;
+  return o;
+}
+// What a backup holds, and what this device holds, for the confirmation.
+export function describe(j) {
+  const cards = Object.values(j.cards || {}).filter(r => r.s > 0).length, days = Object.keys(j.meta?.log || {}).filter(k => j.meta.log[k].n > 0).length;
+  return { cards, custom: (j.custom || []).length, days, reviews: Array.isArray(j.revlog) ? j.revlog.length : null, xp: j.meta?.xp || 0, exported: j.exported ? new Date(j.exported) : null };
+}
+export const describeHere = () => describe({ cards: ST.cards, custom: ST.custom, meta: META });
+export const hasProgress = () => Object.values(ST.cards).some(r => r.s > 0 || r.no || r.st) || ST.custom.length > 0 || META.xp > 0;
+
+// ----- one card from two devices
+const SCHED = ['s', 'd', 'i', 'e', 'r', 'l', 'p', 'S', 'D', 't', 'lg', 'le', 'rs'], NOTES = ['no', 'st', 'fl', 'su'];
+// How much a record's schedule counts, and when it was made. Reviews and resets are real ([2, time]); "mark as known" and a
+// card moved by hand without a review are guesses ([1, time]); a record that only carries a note or a star has no schedule ([0]).
+const weight = c => c.r > 0 ? [2, Math.max(c.t || c.m || 0, c.rs || 0)] : c.rs ? [2, c.rs] : c.s ? [1, c.t || c.m || 0] : [0, 0];
+function schedFirst(a, b) {
+  const x = weight(a), y = weight(b);
+  if (x[0] !== y[0]) return x[0] > y[0];
+  if (x[1] !== y[1]) return x[1] > y[1];
+  if ((a.r || 0) !== (b.r || 0)) return (a.r || 0) > (b.r || 0);
+  return (a.m || 0) >= (b.m || 0);
+}
+// The schedule comes whole from the record whose schedule counts more (a real review beats "mark as known" whatever the dates);
+// each note, star, flag and suspension comes from the side that set it last (ft), so a note typed on one device and a review
+// done on the other both survive. Records from before ft existed keep a note or flag that only one side has.
+export function mergeCard(a, b) {
+  const first = schedFirst(a, b) ? a : b, out = {};
+  for (const k in first) if (!NOTES.includes(k) && k !== 'ft' && k !== 'm') out[k] = first[k];
+  for (const k of SCHED) if (!(k in first)) delete out[k];
+  const ft = {};
+  for (const f of NOTES) {
+    const fa = a.ft?.[f], fb = b.ft?.[f];
+    let src;
+    if (fa == null && fb == null) src = a[f] == null ? b : b[f] == null ? a : (a.m || 0) >= (b.m || 0) ? a : b;
+    else src = (fa ?? (a[f] != null ? a.m || 0 : -1)) >= (fb ?? (b[f] != null ? b.m || 0 : -1)) ? a : b;
+    if (src[f] != null) out[f] = src[f];
+    const t = Math.max(fa ?? -1, fb ?? -1); if (t >= 0) ft[f] = t;
+  }
+  if (Object.keys(ft).length) out.ft = ft;
+  out.m = Math.max(a.m || 0, b.m || 0);
+  return out;
+}
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const when = c => weight(c)[1];
+
+// ----- merging a whole backup or another device's state
+// replace: this device ends up holding the backup and nothing else. Otherwise records are merged one by one.
+// A "Reset all progress" on any device (META.resetAt) wins over everything older: older records, days and counters from a
+// device that has not seen the reset are left out, and a reset seen for the first time is applied here too.
+// Returns what changed, for the message.
+export async function mergeInto(j, { replace = false } = {}) {
+  const out = { cards: 0, custom: 0, decks: 0, removed: 0, reset: false };
+  const m = j.meta || {}, localReset = replace ? 0 : META.resetAt || 0, remoteReset = m.resetAt || 0;
+  if (replace) {
+    ST.cards = {}; for (const u of ST.custom) removeCustom(u.id); ST.custom.length = 0; ST.decks.length = 0; ST.del = [];
+    resetMeta(); Object.assign(META, clone(m)); await clearLog();
+  } else if (remoteReset > localReset) { await resetHere(remoteReset); out.reset = true; }
+  const R = Math.max(localReset, remoteReset), stale = !replace && remoteReset < R;      // stale: the other side has not seen the latest reset
+  for (const id in j.cards) {
+    let r = j.cards[id]; const l = ST.cards[id];
+    if (stale && when(r) < R) { const x = { s: 0, m: r.m }; for (const f of NOTES) if (r[f] != null) x[f] = r[f]; if (r.ft) x.ft = r.ft; r = x; }      // keep its notes, not its old schedule
+    const next = l ? mergeCard(l, r) : r;
+    if (!l || !same(l, next)) { ST.cards[id] = next; out.cards++; }
+  }
+  if (!stale) mergeCounters(m, replace);
+  else for (const k in m.log || {}) if (k >= dkey(R) && (!META.log[k] || m.log[k].n > META.log[k].n)) META.log[k] = m.log[k];
+  if (replace && j.set) {
+    const set = j.set; for (const k in S) delete S[k]; Object.assign(S, clone(DEF), set); S.types = Object.assign({}, DEF.types, set.types); if (!(set.fcV >= 2)) plainCards(S);
+    if (!THEMES.some(t => t.id === S.theme)) S.theme = DEF.theme;
+    S.lastBackup = j.exported ? Math.min(Date.now(), Date.parse(j.exported)) : Date.now();      // this device now holds what the file holds
+  }
+  if (!replace) mergeExamDates(j.exams, m.examUpdates);
+  if (j.td && j.td.d === dkey() && (!META.td || META.td.d !== dkey() || (j.td.updated || 0) > (META.td.updated || 0))) META.td = j.td;
+  // Own decks: every device numbers its first deck 1001, so a number taken here by a deck of another name gets the deck of
+  // that name here, or a new number, and the incoming cards follow it.
+  const deckMap = new Map();
+  for (const d of j.decks || []) {
+    const here = ST.decks.find(x => x.id === d.id), byName = ST.decks.find(x => x.name === d.name);
+    if (here && here.name === d.name) continue;
+    if (byName) { deckMap.set(d.id, byName.id); continue; }
+    if (!here) { ST.decks.push({ ...d }); out.decks++; continue; }
+    const id = Math.max(1000, ...ST.decks.map(x => x.id)) + 1; ST.decks.push({ id, name: d.name }); deckMap.set(d.id, id); out.decks++;
+  }
+  const del = new Set([...(ST.del || []), ...(j.del || [])]); ST.del = [...del];
+  for (const u of ST.custom.slice()) if (del.has(u.id)) { removeCustom(u.id); ST.custom.splice(ST.custom.indexOf(u), 1); delete ST.cards[u.id]; out.removed++; }
+  for (const c of j.custom || []) {
+    const u = { ...c, deck: deckMap.get(c.deck) ?? c.deck }, prev = ST.custom.find(x => x.id === u.id);
+    if (del.has(u.id)) continue;
+    if (!prev) { ST.custom.push(u); if (D && !CARDS[u.id]) addCustom(u); if (!replace && !S.lessons.includes(u.deck)) S.lessons.push(u.deck); out.custom++; }
+    else if ((u.modified || 0) > (prev.modified || 0)) { removeCustom(u.id); Object.assign(prev, u); if (D) addCustom(prev); }
+  }
+  if (j.revlog) await importLog(j.revlog, stale ? R : 0);
+  if (replace) delete META.evidence;
+  if (!stale) { mergeEvidence(j.evidence); mergeStages(j.stages); }
+  if (!stale) {
+    if (j.lab) labImport(j.lab, replace); else if (replace) labReset();
+    if (j.tr) trImport(j.tr, replace); else if (replace) trReset();
+  }
+  if (j.or) orImport(j.or, replace); else if (replace) orReset();
+  if (typeof j.icon === 'string') await iconImport(j.icon, !replace); else if (replace && j.icon === null) iconClear();      // the app icon travels with a backup; merging keeps an icon this device already has
+  save('both'); flush();
+  return out;
+}
+// Counters cannot be split by device, so two devices' totals keep the larger (Sync says so); a whole backup brings its own.
+function mergeCounters(m, replace) {
+  for (const k of ['ach', 'log', 'best', 'tot', 'quests', 'frozen', 'seenTips', 'lessonTests']) if (!obj(META[k])) META[k] = {};
+  if (replace) return;
+  META.xp = Math.max(META.xp || 0, m.xp || 0);
+  for (const k in m.ach || {}) META.ach[k] = Math.min(META.ach[k] || 9e15, m.ach[k]);
+  for (const k in m.log || {}) { const a = META.log[k], b = m.log[k]; if (!a || b.n > (a.n || 0)) META.log[k] = b; }
+  for (const k in m.best || {}) { const a = META.best[k], b = m.best[k]; META.best[k] = a == null ? b : /^m\d/.test(k) ? Math.min(a, b) : Math.max(a, b); }
+  for (const k in m.tot || {}) { const a = META.tot[k], b = m.tot[k]; if (typeof b === 'number') META.tot[k] = Math.max(typeof a === 'number' ? a : 0, b); else META.tot[k] = Object.assign({}, b, obj(a) ? a : null); }
+  Object.assign(META.frozen, m.frozen || {});
+  for (const [id, test] of Object.entries(m.lessonTests || {})) { const prev = META.lessonTests[id]; META.lessonTests[id] = { ...(!prev || (test.at || 0) > (prev.at || 0) ? test : prev), best: Math.max(test.best, prev?.best || 0) }; }
+  META.freezes = Math.max(META.freezes || 0, m.freezes || 0);
+}
+// Apply a reset of all progress made on another device: every schedule from before it goes, notes and stars stay.
+async function resetHere(at) {
+  const ids = Object.keys(ST.cards).filter(id => { const w = weight(ST.cards[id]); return w[0] > 0 && w[1] < at; });
+  resetCards(ids); for (const id of ids) ST.cards[id].rs = at;      // the time of that reset, not now: reviews made there since must still win
+  const keep = {}; for (const k in META.log) if (k >= dkey(at)) keep[k] = META.log[k];
+  const exams = META.examUpdates; resetMeta(); META.log = keep; if (exams) META.examUpdates = exams; META.resetAt = at;
+  await trimLog(at); labReset(); trReset(); orReset();
+}
+
+// ----- the copy kept before a destructive step
+export async function fullState() {
+  let revlog = []; try { revlog = await readLog(); } catch (e) { }
+  return { ...ST, revlog, lab: labExport(), tr: trExport(), or: orExport(), icon: iconExport(), exported: new Date().toISOString() };
+}
+// Kept in IndexedDB under 'undo': what to call it, when, and the whole state as a backup would hold it.
+export async function keepUndo(label) { const data = await fullState(); return idbSet('undo', JSON.stringify({ label, at: Date.now(), data })); }
+export async function readUndo() { try { const u = JSON.parse(await idbGet('undo') || 'null'); return obj(u) && obj(u.data) && num(u.at) ? u : null; } catch (e) { return null; } }
+export async function undoLast() { const u = await readUndo(); if (!u) return null; const p = parseBackup(u.data); if (!p.j) return null; await mergeInto(p.j, { replace: true }); return u; }
+// "Reset all progress": schedules, counters, the review log and Texts progress go; notes, stars, flags and suspensions stay.
+// The time is kept (META.resetAt) so that a sync does not bring the old progress back from another device.
+export async function resetAllProgress() {
+  const now = Date.now(); resetCards(Object.keys(ST.cards));
+  resetMeta(); META.resetAt = now; await clearLog(); labReset(); trReset(); orReset(); save('both'); flush();
+}

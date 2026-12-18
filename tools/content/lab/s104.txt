@@ -62,7 +62,7 @@
 Здесь десять лет {вырубали|вырубать / вырубить} тайгу. = The taiga was felled here for ten years.
 Озеро {исчезло|исчезать / исчезнуть} за один год. = The lake vanished in a single year.
 Каждый год {исчезали|исчезать / исчезнуть} десятки видов. = Every year dozens of species disappeared.
-Отходы завода {отравили|отравлять / отравить} воду в реке. = The factory's waste poisoned the water in the river.
+Отходы завода {отравили|отравлять / отравить} воду в реке, и вся рыба погибла. = The factory's waste poisoned the water in the river, and all the fish died.
 Город наконец {очистил|очищать / очистить} парк от мусора. = The town has finally cleared the park of trash.
 За год завод {переработал|перерабатывать / переработать} тысячу тонн мусора. = In a year the plant recycled a thousand tons of trash.
 Раньше мусор не {перерабатывали|перерабатывать / переработать}, а только сжигали. = Trash used not to be recycled, only burned.
@@ -70,9 +70,9 @@
 Вчера сосед собрал старые листья и {сжёг|сжигать / сжечь} их. = Yesterday our neighbor gathered up the old leaves and burned them.
 Каждую осень в деревне {сжигали|сжигать / сжечь} листья. = Every autumn leaves were burned in the village.
 За неделю снег {растаял|таять / растаять}. = Within a week the snow had melted.
-Весной лёд на реке медленно {таял|таять / растаять}. = In spring the ice on the river slowly melted.
+Весь апрель лёд на реке медленно {таял|таять / растаять}. = All through April the ice on the river slowly melted.
 Ночью снег {покрыл|покрывать / покрыть} всю землю. = In the night snow covered all the ground.
-Не {выбрасывайте|выбрасывать / выбросить} батарейки в мусор. = Don't throw batteries in the trash.
+Не {выбрасывайте|выбрасывать / выбросить|выбрасываете, выбросите, выбросить} батарейки в мусор. = Don't throw batteries in the trash.
 Нам удалось {сберечь|беречь / сберечь} этот лес от вырубки. = We managed to save this forest from felling.
 {Очистите|очищать / очистить} берег от мусора до вечера. = Clear the shore of trash by evening.
 За десять лет компания {вырубила|вырубать / вырубить} весь лес вокруг деревни. = In ten years the company cut down all the forest around the village.
@@ -116,13 +116,13 @@
 Завод {очистит|очистить} воду до конца года. = The plant will purify the water by the end of the year.
 
 # past104 | Исчез, вымер, сжёг, берёг | Some verbs lose {-л} in the masculine past: {исчезнуть} → {исчез}, {исчезла}; {вымереть} → {вымер}, {вымерла}; {сжечь} → {сжёг}, {сожгла}; {беречь} → {берёг}, {берегла}; {подвергнуть} → {подверг}, {подвергла}.
-Лес у деревни {исчез|исчезнуть|исчезнул, исчезла, исчезли}. = The forest by the village has disappeared.
+Лес у деревни {исчез|исчезнуть|исче'знул, исчезла, исчезли}. = The forest by the village has disappeared.
 Река {исчезла|исчезнуть|исчез, исчезло, исчезнула}. = The river has disappeared.
 Многие виды птиц {исчезли|исчезнуть|исчез, исчезла, исчезнули}. = Many species of birds have disappeared.
-Этот вид {вымер|вымереть|вымерл, вымерла, вымерли} сто лет назад. = This species died out a hundred years ago.
+Этот вид {вымер|вымереть|вы'мерл, вымерла, вымерли} сто лет назад. = This species died out a hundred years ago.
 Эта птица {вымерла|вымереть|вымер, вымерло, вымерли}. = This bird has died out.
 Мамонты {вымерли|вымереть|вымер, вымерла, вымерло} десять тысяч лет назад. = The mammoths died out ten thousand years ago.
-Дед всегда {берёг|беречь|берегл, берегла, берегли} лес. = Grandfather always took care of the forest.
+Дед всегда {берёг|беречь|бере'гл, берегла, берегли} лес. = Grandfather always took care of the forest.
 Бабушка {берегла|беречь|берёг, берегло, берегли} каждую каплю воды. = Grandmother saved every drop of water.
 Сторож {сжёг|сжечь|сжегл, сожгла, сожгли} мусор во дворе. = The watchman burned the trash in the yard.
 Она {сожгла|сжечь|сжёг, сожгло, сожгли} старые письма. = She burned the old letters.
@@ -131,54 +131,54 @@
 Компания {подвергла|подвергнуть|подверг, подвергло, подвергли} рабочих риску. = The company exposed its workers to risk.
 Старый ледник {растаял|растаять|растаяла, растаяло, растаяли} полностью. = The old glacier has melted completely.
 Озеро {замёрзло|замёрзнуть|замёрз, замёрзла, замёрзли} в ноябре. = The lake froze in November.
-Тигр {исчез|исчезнуть|исчезнул, исчезла, исчезло} в лесу. = The tiger vanished into the forest.
-Этот вид рыб {вымер|вымереть|вымерл, вымерла, вымерли} много лет назад. = This species of fish died out many years ago.
+Тигр {исчез|исчезнуть|исче'знул, исчезла, исчезло} в лесу. = The tiger vanished into the forest.
+Этот вид рыб {вымер|вымереть|вы'мерл, вымерла, вымерли} много лет назад. = This species of fish died out many years ago.
 Старик {сжёг|сжечь|сжёгл, сожгла, сожгли} сухие листья в саду. = The old man burned the dry leaves in the garden.
 Она всегда {берегла|беречь|берёг, берегли, берегло} природу. = She always took care of nature.
 
 # pass104 | Passive with -ся | An imperfective verb with {-ся} can mean «is being done»: the thing acted on becomes the subject, and the doer, if named, stands in the instrumental: {вода очищается}, {природа охраняется законом}.
 Вода {очищается|очищать|очищает, очищаются, очищают} на специальной станции. = The water is purified at a special plant.
 Почва {отравляется|отравлять|отравляет, отравляются, отравляют} ядами. = The soil is being poisoned by toxins.
-Тайга {вырубается|вырубать|вырубает, вырубаются, вырубают} слишком быстро. = The taiga is being felled too fast.
-Река {загрязняется|загрязнять|загрязняет, загрязняются, загрязняют} отходами завода. = The river is being polluted by the factory's waste.
-Природа {охраняется|охранять|охраняет, охраняются, охраняют} законом. = Nature is protected by law.
-Нефть {добывается|добывать|добывает, добываются, добывают} на дне моря. = Oil is extracted from the seabed.
+Тайга {выруба'ется|вырубать|вырубает, выруба'ются, вырубают} слишком быстро. = The taiga is being felled too fast.
+Река {загрязня'ется|загрязнять|загрязняет, загрязня'ются, загрязняют} отходами завода. = The river is being polluted by the factory's waste.
+Природа {охраня'ется|охранять|охраняет, охраня'ются, охраняют} законом. = Nature is protected by law.
+Нефть {добыва'ется|добывать|добывает, добыва'ются, добывают} на дне моря. = Oil is extracted from the seabed.
 Эта проблема {обсуждается|обсуждать|обсуждает, обсуждаются, обсуждают} уже много лет. = This problem has been under discussion for many years.
 Планета {покрывается|покрывать|покрывает, покрываются, покрывают} мусором. = The planet is being covered in trash.
 Бумага {перерабатывается|перерабатывать|перерабатывает, перерабатываются, перерабатывают} несколько раз. = Paper is recycled several times.
-Энергия солнца {используется|использовать|использует, используются, используют} всё чаще. = Solar energy is used more and more often.
-Редкие животные {охраняются|охранять|охраняют, охраняется, охраняли} государством. = Rare animals are protected by the state.
-Реки {загрязняются|загрязнять|загрязняют, загрязняется, загрязняли} заводами. = The rivers are being polluted by factories.
+Энергия солнца {испо'льзуется|использовать|использует, испо'льзуются, используют} всё чаще. = Solar energy is used more and more often.
+Редкие животные {охраня'ются|охранять|охраняют, охраня'ется, охраняли} государством. = Rare animals are protected by the state.
+Реки {загрязня'ются|загрязнять|загрязняют, загрязня'ется, загрязняли} заводами. = The rivers are being polluted by factories.
 Заповедники {создаются|создавать|создают, создаётся, создавали} государством. = Nature reserves are created by the state.
 Леса {уничтожаются|уничтожать|уничтожают, уничтожается, уничтожали} пожарами. = The forests are being destroyed by fires.
 Мусор {сжигается|сжигать|сжигает, сжигаются, сжигаемся} на специальном заводе. = The trash is burned at a special plant.
 Старые газеты {перерабатываются|перерабатывать|перерабатывает, перерабатывается, перерабатываемся} в новую бумагу. = Old newspapers are recycled into new paper.
-Лес {вырубается|вырубать|вырубает, вырубаются, вырубаемся} очень быстро. = The forest is being cut down very fast.
+Лес {выруба'ется|вырубать|вырубает, выруба'ются, выруба'емся} очень быстро. = The forest is being cut down very fast.
 
 # part104 | Polluted, vanishing, recycled | A participle agrees with its noun like an adjective: {загрязнённым воздухом}, {вымирающих животных}. The short form is the predicate: {река загрязнена}, {лес вырублен}.
-Мы дышим {загрязнённым|загрязнить|загрязнённый, загрязнённого, загрязнившим} воздухом. = We breathe polluted air.
+Мы дышим {загрязнённым|загрязнить|загрязнённый, загрязнённого, загрязни'вшим} воздухом. = We breathe polluted air.
 Учёные спасают {вымирающих|вымирать|вымирающие, вымирающим, вымирающими} животных. = Scientists are saving endangered animals.
 В Красную книгу внесены {исчезающие|исчезать|исчезающих, исчезающим, исчезающими} виды. = Vanishing species are entered in the Red Book.
-Из {переработанных|переработать|переработанные, переработанным, переработавших} отходов делают бумагу. = Paper is made from recycled waste.
-Нельзя пить {отравленную|отравить|отравленная, отравленной, отравившую} воду. = You must not drink poisoned water.
-На месте {вырубленного|вырубить|вырубленный, вырубленному, вырубившего} леса посадили новые деревья. = New trees were planted where the forest had been felled.
+Из {перерабо'танных|переработать|перерабо'танные, перерабо'танным, перерабо'тавших} отходов делают бумагу. = Paper is made from recycled waste.
+Нельзя пить {отравленную|отравить|отравленная, отравленной, отрави'вшую} воду. = You must not drink poisoned water.
+На месте {вы'рубленного|вырубить|вырубленный, вы'рубленному, вы'рубившего} леса посадили новые деревья. = New trees were planted where the forest had been felled.
 {Тающие|таять|тающих, тающим, тающими} ледники поднимают уровень океана. = Melting glaciers are raising the level of the ocean.
-Газы, {выбрасываемые|выбрасывать|выбрасывающие, выбрасываемых, выбрасываемым} заводами, отравляют воздух. = The gases emitted by factories poison the air.
-Завод, {загрязняющий|загрязнять|загрязняющая, загрязняющего, загрязнённый} реку, закрыли. = The factory polluting the river was closed.
+Газы, {выбра'сываемые|выбрасывать|выбра'сывающие, выбра'сываемых, выбра'сываемым} заводами, отравляют воздух. = The gases emitted by factories poison the air.
+Завод, {загрязня'ющий|загрязнять|загрязня'ющая, загрязня'ющего, загрязнённый} реку, закрыли. = The factory polluting the river was closed.
 Лес, {сожжённый|сжечь|сожжённая, сожжённого, сжёгший} пожаром, растёт заново. = The forest burned by the fire is growing again.
-Река {загрязнена|загрязнить|загрязнён, загрязнено, загрязнены} отходами. = The river is polluted with waste.
-Лес у деревни {вырублен|вырубить|вырублена, вырублено, вырублены}. = The forest by the village has been felled.
+Река {загрязнена'|загрязнить|загрязнён, загрязнено', загрязнены'} отходами. = The river is polluted with waste.
+Лес у деревни {вы'рублен|вырубить|вы'рублена, вы'рублено, вы'рублены}. = The forest by the village has been felled.
 Вода в озере {отравлена|отравить|отравлен, отравлено, отравлены}. = The water in the lake is poisoned.
 Земля {покрыта|покрыть|покрыт, покрыто, покрыты} снегом. = The ground is covered with snow.
-Мусор {сожжён|сжечь|сожжена, сожжено, сожжены}. = The trash has been burned.
-Отходы {переработаны|переработать|переработан, переработана, переработано}. = The waste has been recycled.
-Воздух {очищен|очистить|очищена, очищено, очищены} от пыли. = The air has been cleaned of dust.
-Берега {очищены|очистить|очищен, очищена, очищено} от мусора. = The banks have been cleared of trash.
+Мусор {сожжён|сжечь|сожжена', сожжено', сожжены'}. = The trash has been burned.
+Отходы {перерабо'таны|переработать|перерабо'тан, перерабо'тана, перерабо'тано}. = The waste has been recycled.
+Воздух {очи'щен|очистить|очи'щена, очи'щено, очи'щены} от пыли. = The air has been cleaned of dust.
+Берега {очи'щены|очистить|очи'щен, очи'щена, очи'щено} от мусора. = The banks have been cleared of trash.
 Промысел {запрещён|запретить|запрещена, запрещено, запрещены} во всём заповеднике. = Hunting and fishing are forbidden throughout the reserve.
-Эти животные {спасены|спасти|спасён, спасена, спасено}. = These animals have been saved.
-Рыба, {отравленная|отравить|отравленный, отравленную, отравившая} отходами, опасна для людей. = Fish poisoned by waste is dangerous for people.
-Мы видели лес, {вырубленный|вырубить|вырубленного, вырубленному, вырубивший} браконьерами. = We saw a forest cut down by poachers.
-Птицы возвращаются на {очищенное|очистить|очищенный, очищенного, очистившее} озеро. = The birds are returning to the cleaned lake.
+Эти животные {спасены'|спасти|спасён, спасена', спасено'}. = These animals have been saved.
+Рыба, {отравленная|отравить|отравленный, отравленную, отрави'вшая} отходами, опасна для людей. = Fish poisoned by waste is dangerous for people.
+Мы видели лес, {вырубленный|вырубить|вы'рубленного, вы'рубленному, вы'рубивший} браконьерами. = We saw a forest cut down by poachers.
+Птицы возвращаются на {очи'щенное|очистить|очи'щенный, очи'щенного, очи'стившее} озеро. = The birds are returning to the cleaned lake.
 
 # adj104 | Ядовитый, естественный, бытовой | The adjective takes the gender, number and case of its noun.
 Это {искусственное|искусственный} озеро. = This is an artificial lake.

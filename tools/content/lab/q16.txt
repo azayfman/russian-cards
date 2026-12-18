@@ -2,19 +2,19 @@
 = Reveille at the unit is at six o'clock. First comes PT, then the soldiers wash and tidy the barracks. Breakfast begins at seven thirty.
 ? What do the soldiers do between PT and breakfast?
 + They wash and tidy the barracks.
-~ They get themselves ready for breakfast.
+~ They are busy in the barracks.
 - They have formation and then wash.
 x They do their morning exercises.
 ! «Потом» places washing and tidying after PT, and breakfast is last. Formation is not in this text at all.
 
 [infer] Магазин в части открывается после обеда и закрывается в шесть, а занятия у курсантов заканчиваются в шесть тридцать.
-= The shop at the unit opens after lunch and closes at six, and the cadets' classes end at six thirty.
+= The store at the unit opens after lunch and closes at six, and the cadets' classes end at six thirty.
 ? What follows for the cadets?
-+ On a day of classes they cannot reach the shop before it closes.
-~ The shop's hours are inconvenient for them.
-- The shop does not serve cadets.
-x They have a free half hour after class, which is enough to get to the shop.
-! The shop shuts thirty minutes before classes end. The half hour runs the wrong way. Nothing says cadets are not served.
++ On a day of classes they cannot reach the store before it closes.
+~ The store's hours are inconvenient for them.
+- The store does not serve cadets.
+x They have a free half hour after class, which is enough to get to the store.
+! The store shuts thirty minutes before classes end. The half hour runs the wrong way. Nothing says cadets are not served.
 
 [num] В роте четыре взвода, а в каждом взводе три отделения по десять человек.
 = There are four platoons in the company, and in each platoon three squads of ten men.
@@ -38,7 +38,7 @@ x The shooting had been planned to end before lunch.
 = Sergeant Orlov is teaching Private Belov to fire a machine gun. He is only in his third month of service, but he already shoots better than many.
 ? Who shoots better than many others?
 + Private Belov, the newcomer who is being taught.
-~ One of the two men named.
+~ A soldier.
 - Sergeant Orlov, the instructor who is teaching him.
 x Neither: both are beginners.
 ! «Служит только третий месяц» cannot describe a sergeant who instructs others, so «он» is the private. Meaning, not grammar, settles it.
@@ -93,7 +93,7 @@ x Smirnov was in class from the start.
 ? What is this notice for?
 + To warn that the forest road is closed during Friday's shooting and to name the other route.
 ~ To announce shooting practice on Friday.
-- To forbid all trips to town on Friday.
+- To forbid all trips to town on Friday while the firing goes on.
 x To say that the bridge will be closed.
 ! The shooting is the reason; the closed road and the bridge route are what readers need to act on. Trips to town remain possible.
 
@@ -115,14 +115,14 @@ x Only before formation.
 x The sergeant wrote to her.
 ! Every line of the letter is good news, and «значит» draws the opposite conclusion: she reads the reassurance itself as the sign.
 
-[num] Служба начинается в шесть утра и заканчивается в десять вечера. Днём у солдат два часа свободного времени.
-= Duty begins at six in the morning and ends at ten in the evening. During the day the soldiers have two hours of free time.
-? How many hours a day are the soldiers on duty?
+[num] Подъём в шесть утра, отбой в десять вечера. Днём у солдат два часа свободного времени.
+= Reveille is at six in the morning, lights-out at ten in the evening. During the day the soldiers have two hours of free time.
+? Between reveille and lights-out, how many hours are not free time?
 + Fourteen.
 ~ Most of the day.
 - Sixteen.
 x Ten.
-! From six to ten in the evening is sixteen hours; two free hours leave fourteen.
+! From six in the morning to ten at night is sixteen hours; two free hours leave fourteen.
 
 [cause] Лейтенант Соколов не поехал в отпуск не потому, что не хотел. Просто в роте не было другого офицера.
 = Lieutenant Sokolov did not go on leave, and not because he did not want to. There was simply no other officer in the company.
@@ -164,7 +164,7 @@ x Asking where the bus went.
 = The captain gave the sergeant a map and said that he must return it in the evening.
 ? Who must return the map?
 + The sergeant.
-~ The man who received it.
+~ Someone in the army.
 - The captain.
 x Both of them.
 ! «Тот» points to the person mentioned second, the sergeant; the captain is the one who lent it.
@@ -183,7 +183,7 @@ x He is leaving soon.
 ? What is the main idea?
 + What the army chiefly teaches is discipline and responsibility, more than weapons.
 ~ The army teaches many things besides shooting.
-- The army teaches only how to shoot.
+- The army teaches only how to shoot, and it teaches that well.
 x Soldiers do whatever they feel like.
 ! «Не только стрелять» opens the list, and «это и есть главное» ranks it above shooting.
 
@@ -191,7 +191,7 @@ x Soldiers do whatever they feel like.
 = It is quiet on the range today: the tanks are standing in the vehicle park, and the soldiers have been washing them since early morning. The general arrives tomorrow.
 ? Why are the soldiers washing the tanks?
 + They are getting ready for the general's visit.
-~ An inspection is expected.
+~ Someone is coming.
 - The tanks are broken.
 x There is firing on the range today, and the tanks are needed.
 ! The last sentence is placed there to explain the first: no firing, a day of washing, a general tomorrow.

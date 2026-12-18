@@ -1,4 +1,4 @@
-[seq] Сначала мы поедем на поезде в Москву и будем там три дня. Оттуда мы полетим в Сочи, а из Сочи поплывём на теплоходе в Крым.
+[seq] Сначала мы поедем на поезде в Москву и будем там три дня. Оттуда мы полетим в Со'чи, а из Со'чи поплывём на теплоходе в Крым.
 = First we will go by train to Moscow and spend three days there. From there we will fly to Sochi, and from Sochi we will sail to Crimea by ship.
 ? How will the travelers reach Sochi?
 + By plane from Moscow, after three days there.
@@ -14,7 +14,7 @@ x By train from Crimea, after three days spent there.
 ~ He is on his way to the pharmacy.
 - He will go back to see the doctor again after he has been to the pharmacy.
 x He works at a pharmacy.
-! «От врача» is where he has been, «в аптеку, а потом домой» is the order of what comes next. The second choice is true but covers one step of three.
+! «От врача» is where he has been, «в аптеку, а потом домой» is the order of what comes next. "On his way to the pharmacy" is true but covers one step of three.
 
 [num] Отпуск у Игоря — четыре недели. Полторы недели он был у родителей в деревне, а оттуда поехал на море.
 = Igor has four weeks of leave. He spent a week and a half with his parents in the village, and from there he went to the sea.
@@ -25,21 +25,21 @@ x He works at a pharmacy.
 x Four weeks.
 ! Four weeks minus one and a half leaves two and a half. A week and a half is the time in the village, not at the sea.
 
-[cause] Летом на юге слишком жарко, а зимой на севере слишком холодно. Поэтому Вера Ивановна ездит в отпуск только осенью.
-= In summer it is too hot in the south, and in winter it is too cold in the north. That is why Vera Ivanovna goes on vacation only in autumn.
-? Why does Vera Ivanovna take her vacation in autumn?
-+ She finds the southern summer and the northern winter equally hard to bear.
+[cause] Летом слишком жарко, зимой слишком холодно, а весной у неё много работы. Поэтому Вера Ивановна ездит в отпуск только осенью.
+= In summer it is too hot, in winter too cold, and in spring she has a lot of work. That is why Vera Ivanovna goes on vacation only in the fall.
+? Why does Vera Ivanovna take her vacation in the fall?
++ Every other season has something against it.
 ~ She does not like great heat.
-- Autumn is the cheapest season for traveling.
+- Fall is the cheapest season for traveling.
 x She loves the summer heat of the south.
-! «Поэтому» ties her choice to both reasons in the first sentence. Heat alone is half of it. Cost is never mentioned.
+! «Поэтому» ties her choice to all three reasons before it. Heat alone is one of them. Cost is never mentioned.
 
 [detail] Гостиница «Север» находится у вокзала, но далеко от моря. Гостиница «Юг» стоит у моря, но от неё до центра города полтора часа на автобусе.
 = The hotel "Sever" is by the station but far from the sea. The hotel "Yug" stands by the sea, but from it to the town center is an hour and a half by bus.
 ? What is the drawback of the hotel "Yug"?
 + The town center is an hour and a half away by bus.
 ~ It is not in the center of town.
-- It is a long way from both the sea and the railway station.
+- It is a long way from both the sea and the train station.
 x It is a long way from the sea.
 ! «Стоит у моря» is its advantage; the «но» that follows gives the price of that: the long bus ride. Far from the sea is the other hotel.
 
@@ -56,16 +56,16 @@ x He is as upset about the trip as she is.
 = The picture hangs above the sofa, and the clock by the door. Grandmother says that Grandfather bought it, and that the neighbors gave them as a present.
 ? What did the neighbors give?
 + The clock by the door.
-~ One of the two things hanging in the room.
+~ A present for the home.
 - The picture above the sofa.
 x The sofa.
 ! «Её» is feminine singular, so it is the picture; «их» is plural, and «часы» is always plural. Grammar alone tells which is which.
 
-[infer] Вход в музей — с улицы Мира, а выход — на площадь. Туристы стоят у выхода уже полчаса и не понимают, почему дверь закрыта.
+[infer] Вход в музей — с улицы Мира, а выход — на площадь. Туристы стоят у выхода уже полчаса' и не понимают, почему дверь закрыта.
 = The entrance to the museum is from Mira Street, and the exit is onto the square. The tourists have been standing at the exit for half an hour and do not understand why the door is shut.
 ? What are the tourists doing wrong?
 + They are waiting at the exit when the way in is on Mira Street.
-~ They are standing at the wrong door.
+~ They are waiting outside the museum.
 - They came at a time when the museum is closed.
 x They are waiting at the entrance on Mira Street.
 ! The first sentence separates «вход» and «выход»; the second puts the tourists at the «выход». Nothing says the museum is closed, only that this door is.
@@ -80,13 +80,13 @@ x Working in the café.
 ! The prefix «по-» on «сидеть» means "for a little while", and «недолго» confirms it. They will go to the café, but that is not what the prefix adds.
 
 [main] Зимой Олег ездит в горы, весной — на Байкал, летом плавает на лодке по Волге, а осенью летает на юг, на море. Дома он бывает редко.
-= In winter Oleg goes to the mountains, in spring to Lake Baikal, in summer he sails a boat on the Volga, and in autumn he flies south to the sea. He is seldom at home.
+= In winter Oleg goes to the mountains, in spring to Lake Baikal, in summer he sails a boat on the Volga, and in the fall he flies south to the sea. He is seldom at home.
 ? What is the main point about Oleg?
 + He travels the whole year around and is seldom at home.
 ~ He goes somewhere different in each season.
 - He travels only when he is on vacation.
 x He likes to spend all of his free time quietly at home.
-! The list of seasons leads up to the last sentence, which states the point. The second choice is the list without its conclusion. Vacation is not mentioned.
+! The list of seasons leads up to the last sentence, which states the point. "Somewhere different in each season" is the list without its conclusion. Vacation is not mentioned.
 
 [purpose] Уважаемые пассажиры! Поезд из Казани будет не в десять часов, а в одиннадцать тридцать. Выход в город — через второй этаж вокзала.
 = Dear passengers! The train from Kazan will arrive not at ten o'clock but at eleven thirty. The exit to the city is through the second floor of the station.
@@ -169,14 +169,14 @@ x The lake is so close that a car is not needed.
 x They take the same time.
 ! Fifteen minutes on foot against forty by bus.
 
-[seq] Из Москвы мы полетели в Сочи, оттуда поехали на поезде в горы, а домой вернулись на автобусе.
-= From Moscow we flew to Sochi, from there we went by train to the mountains, and we came home by bus.
-? How did they travel to the mountains?
-+ By train, from Sochi.
-~ Over land.
-- By plane, straight from Sochi.
-x By bus.
-! The plane took them to Sochi, the train «оттуда… в горы», and the bus brought them home.
+[detail] Мы заказали номер с видом на море, но окна выходили на стоянку. Администратор извинился и на следующий день дал нам номер на десятом этаже, с балконом и видом на море.
+= We had booked a room with a sea view, but the windows looked out on the parking lot. The manager apologized and the next day gave us a room on the tenth floor, with a balcony and a view of the sea.
+? What did the hotel do about the mistake?
++ It moved them the next day to a sea-view room with a balcony.
+~ The manager said he was sorry.
+- It gave them their money back for the first night.
+x Nothing: they stayed in the first room.
+! «На следующий день дал нам номер… с видом на море» puts it right. An apology came first; money is never mentioned.
 
 [infer] На фотографии из отпуска папа стоит у моря в костюме и с телефоном. Мама говорит, что он и там работал.
 = In the vacation photograph Dad is standing by the sea in a suit, with a telephone. Mom says that he worked there too.
@@ -191,7 +191,7 @@ x He did not go on vacation at all.
 = The letter from Grandmother is lying on the table, and the postcard from a friend is hanging on the wall. Mom read it in the morning.
 ? What did Mom read in the morning?
 + The letter from Grandmother.
-~ One of the two things that came by mail.
+~ Something that was sent to them.
 - The postcard from a friend.
 x The newspaper.
 ! «Его» is neuter, like «письмо»; «открытка» is feminine and would be «её».

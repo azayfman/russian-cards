@@ -39,7 +39,7 @@
 Деревня находится за {горой|гора}. = The village lies beyond the mountain.
 Перед {праздником|праздник} мы убираем квартиру. = Before the holiday we clean the apartment.
 Ложка лежит рядом с {тарелкой|тарелка}. = The spoon is lying next to the plate.
-Под {мостом|мост} плывёт лодка. = A boat is passing under the bridge.
+Под {мостом|мост|моста, мосту, мосте} плывёт лодка. = A boat is passing under the bridge.
 Перед {обедом|обед} надо мыть руки. = Before dinner you must wash your hands.
 За {окном|окно} идёт снег. = It is snowing outside the window.
 Часы висят над {дверью|дверь}. = The clock hangs above the door.
@@ -80,7 +80,7 @@
 Деревня находится {за|beyond} рекой, на другом берегу. = The village is beyond the river, on the other bank.
 Перерыв {между|between} уроками — десять минут. = The break between lessons is ten minutes.
 Зеркало висит {над|above} раковиной. = The mirror hangs above the sink.
-Собака спит {под} столом и ждёт колбасу. = The dog sleeps under the table and waits for sausage.
+Собака спит {под|under} столом и ждёт колбасу. = The dog sleeps under the table and waits for sausage.
 
 # kuda.gde | Under the table: there, or to there | Where something is: {за} and {под} + instrumental ({лежит под столом}). Where it is being moved to: {за} and {под} + accusative ({положи под стол}).
 Положи сумку под {стол|стол}. = Put the bag under the table.
@@ -107,7 +107,7 @@
 Вазу надо {поставить} на стол. = The vase should be put on the table.
 Письмо надо {положить} на стол. = The letter should be put on the table.
 Пальто надо {повесить} в шкаф. = The coat should be hung in the wardrobe.
-Куда {положить} ключи? = Where shall I put the keys?
+Куда {положить} паспорт? = Where shall I put the passport?
 Картину можно {повесить} над диваном. = The picture can be hung above the sofa.
 Кресло надо {поставить} в угол. = The armchair should be put in the corner.
 Письмо можно {положить} в сумку. = The letter can be put in the bag.
@@ -207,17 +207,17 @@
 Каждый вечер она {уходила|уходить / уйти} гулять с собакой. = Every evening she went out to walk the dog.
 Сегодня она {ушла|уходить / уйти} с работы в три часа. = Today she left work at three o'clock.
 Гости обычно {приходили|приходить / прийти} к нам по субботам. = Guests usually came to us on Saturdays.
-В прошлую субботу гости {пришли|приходить / прийти} в шесть. = Last Saturday the guests came at six.
+В прошлую субботу гости {пришли|приходить / прийти} в шесть и ушли в десять. = Last Saturday the guests came at six and left at ten.
 Он {вошёл|входить / войти} в комнату и сел у окна. = He came into the room and sat down by the window.
 Когда учитель {входил|входить / войти} в класс, ученики всегда вставали. = Whenever the teacher came into the classroom, the pupils stood up.
 Она {вышла|выходить / выйти} из автобуса и пошла домой. = She got off the bus and walked home.
 Он редко {выходил|выходить / выйти} из дома зимой. = He seldom went out of the house in winter.
 Раньше отец {уходил|уходить / уйти} на работу в шесть утра. = Father used to leave for work at six in the morning.
 Мы {ушли|уходить / уйти}, потому что было уже поздно. = We left because it was already late.
-Ты {придёшь|приходить / прийти} завтра на праздник? = Will you come to the party tomorrow?
+Ты {придёшь|приходить / прийти|приходил, придёте, пришла} завтра на праздник? = Will you come to the party tomorrow?
 Не {уходи|уходить / уйти}, посиди ещё немного. = Don't go, stay a little longer.
 {Войдите|входить / войти|Войти, Войдёте, Вошли}, пожалуйста, и садитесь. = Come in, please, and sit down.
-Не {входите|входить / войти}: там идёт экзамен. = Don't go in: an exam is in progress.
+Не {входите|входить / войти|входишь, войдите, входили}: там идёт экзамен. = Don't go in: an exam is in progress.
 {Приходите|приходить / прийти} к нам в гости в воскресенье! = Come and visit us on Sunday!
 Врач сказал: «{Выйдите|выходить / выйти} из комнаты на минуту». = The doctor said: "Step out of the room for a minute."
 Бабушка часто {приходила|приходить / прийти} к нам с пирогами. = Grandmother often came to us with pies.
@@ -289,23 +289,23 @@
 Мы {познакомимся|познакомить / познакомиться} с новым командиром завтра. = We will meet the new commander tomorrow.
 Я {познакомлю|познакомить / познакомиться} вас с моими родителями. = I will introduce you to my parents.
 
-# names | Russian last names | Names in -ов, -ев, -ин go like nouns, except: masculine instrumental {-ым} ({с Ивановым}); feminine {-ой} in the genitive, dative, instrumental and prepositional, {-у} in the accusative ({у Ивановой}, {вижу Иванову}).
-Я говорил с {Ивановым|Иванов|Ивановом, Иванова, Иванову}. = I spoke with Ivanov.
-У {Петрова|Петров|Петров, Петрову, Петровым} есть машина. = Petrov has a car.
-Мы были в гостях у Анны {Смирновой|Смирнова|Смирнова, Смирнову, Смирнове}. = We were visiting Anna Smirnova.
-Это письмо от {Кузнецова|Кузнецов|Кузнецов, Кузнецову, Кузнецовым}. = This letter is from Kuznetsov.
-Я знаю Ольгу {Петрову|Петрова|Петрова, Петровой, Петрове}. = I know Olga Petrova.
-Позвоните капитану {Соколову|Соколов|Соколов, Соколова, Соколовым}. = Call Captain Sokolov.
-Мы познакомились с Мариной {Ивановой|Иванова|Иванова, Иванову, Иванове}. = We met Marina Ivanova.
-Вы видели сержанта {Попова|Попов|Попов, Попову, Поповым}? = Have you seen Sergeant Popov?
-Мы говорили о лейтенанте {Смирнове|Смирнов|Смирнов, Смирнова, Смирновым}. = We were talking about Lieutenant Smirnov.
-Командир доволен рядовым {Волковым|Волков|Волковом, Волкова, Волкову}. = The commander is pleased with Private Volkov.
-Передайте это Елене {Кузнецовой|Кузнецова|Кузнецова, Кузнецову, Кузнецове}. = Pass this to Elena Kuznetsova.
-Это кабинет доктора {Морозова|Морозов|Морозов, Морозову, Морозовым}. = This is Doctor Morozov's office.
-Я учился вместе с Олегом {Петровым|Петров|Петровом, Петрова, Петрову}. = I studied together with Oleg Petrov.
-Мы пригласили в гости семью {Ивановых|Ивановы|Ивановы, Ивановым, Ивановов}. = We invited the Ivanov family to visit.
-Он женился на Ирине {Соколовой|Соколова|Соколова, Соколову, Соколове}. = He married Irina Sokolova.
-Дайте, пожалуйста, слово господину {Орлову|Орлов|Орлов, Орлова, Орловым}. = Please give the floor to Mr. Orlov.
+# names | Russian last names | Names in -ов, -ев, -ин go like nouns, except: masculine instrumental {-ым} ({с Ивано'вым}); feminine {-ой} in the genitive, dative, instrumental and prepositional, {-у} in the accusative ({у Ивано'вой}, {вижу Ивано'ву}). The plural goes like an adjective: {Ивано'вы}, {у Ивано'вых}, {с Ивано'выми}.
+Я говорил с {Ивано'вым|Иванов|Ивано'вом, Иванова, Иванову}. = I spoke with Ivanov.
+У {Петрова|Петров|Петров, Петрову, Петро'вым} есть машина. = Petrov has a car.
+Мы были в гостях у Анны {Смирновой|Смирнова|Смирнова, Смирно'ву, Смирно'ве}. = We were visiting Anna Smirnova.
+Это письмо от {Кузнецова|Кузнецов|Кузнецов, Кузнецо'ву, Кузнецо'вым}. = This letter is from Kuznetsov.
+Я знаю Ольгу {Петрову|Петрова|Петрова, Петровой, Петро'ве}. = I know Olga Petrova.
+Позвоните капитану {Соколо'ву|Соколо'в|Соколо'в, Соколова, Соколо'вым}. = Call Captain Sokolov.
+Мы познакомились с Мариной {Ивановой|Иванова|Иванова, Иванову, Ивано'ве}. = We met Marina Ivanova.
+Вы видели сержанта {Попо'ва|Попов|Попов, Попо'ву, Попо'вым}? = Have you seen Sergeant Popov?
+Мы говорили о лейтенанте {Смирно'ве|Смирнов|Смирнов, Смирнова, Смирно'вым}. = We were talking about Lieutenant Smirnov.
+Командир доволен рядовым {Волко'вым|Волко'в|Волко'вом, Волко'ва, Волко'ву}. = The commander is pleased with Private Volkov.
+Передайте это Еле'не {Кузнецо'вой|Кузнецова|Кузнецова, Кузнецо'ву, Кузнецо'ве}. = Pass this to Elena Kuznetsova.
+Это кабинет доктора {Морозова|Морозов|Морозов, Моро'зову, Моро'зовым}. = This is Doctor Morozov's office.
+Я учился вместе с Олегом {Петро'вым|Петров|Петро'вом, Петрова, Петрову}. = I studied together with Oleg Petrov.
+Мы пригласили в гости семью {Ивановых|Ивано'вы|Ивано'вы, Ивано'вым, Ивано'вов}. = We invited the Ivanov family to visit.
+Он женился на Ири'не {Соколо'вой|Соколова|Соколова, Соколо'ву, Соколо'ве}. = He married Irina Sokolova.
+Дайте, пожалуйста, слово господину {Орло'ву|Орлов|Орлов, Орло'ва, Орло'вым}. = Please give the floor to Mr. Orlov.
 
 # conj24 | Кладу, положу, ставлю, повешу | {Класть}: {кладу}, {кладёшь}. {Положить}: {положу}, {положишь}. {Ставить}: {ставлю}, {ставишь}. {Повесить}: {повешу}, {повесишь}. {Пригласить}: {приглашу}. {Поздравить}: {поздравлю}.
 Я всегда {кладу|класть} ключи в карман. = I always put my keys in my pocket.

@@ -407,13 +407,13 @@ x From ten to two. // The hours are ten to ten.
 Спасибо, что согласились помочь. Мы уезжаем в пятницу и вернёмся через две недели, в субботу.
 Цветы на кухне нужно поливать через день, а большой цветок в комнате — только раз в неделю: он не любит много воды. Кота кормить не надо, мы берём его с собой.
 Почту, пожалуйста, кладите на стол в прихожей. Если придёт мастер по интернету, пустите его, но одного в квартире не оставляйте.
-Ключ потом оставьте себе до нашего приезда. Мы привезём вам подарок с моря!
+Ключ, пожалуйста, оставьте у себя до нашего приезда. Мы привезём вам подарок с моря!
 Лена и Игорь
 = Dear Nina Ivanovna,
 = Thank you for agreeing to help. We leave on Friday and will be back in two weeks, on a Saturday.
 = The flowers in the kitchen need watering every other day, but the big plant in the room only once a week: it does not like much water. The cat does not need feeding; we are taking him with us.
 = Please put the mail on the table in the hallway. If the internet repairman comes, let him in, but do not leave him alone in the apartment.
-= Afterwards keep the key until we arrive. We will bring you a present from the sea!
+= Please keep the key until we get back. We will bring you a present from the sea!
 = Lena and Igor
 * согласиться — to agree; уезжать — to leave; поливать — to water; через день — every other day; раз в неделю — once a week; кормить — to feed; почта — mail; прихожая — hallway; мастер — repairman; пустить — to let in; оставлять — to leave; приезд — arrival
 ? [detail] How often should the big plant in the room be watered?
@@ -439,7 +439,7 @@ x The cat does not live there any more. // He is simply traveling with them.
 ~ It stays with the neighbor. // True, and the note says until when.
 - She leaves it on the hallway table with the mail. // The table is for the mail.
 x She gives it to the repairman. // He must not even be left alone.
-^ Ключ потом оставьте себе до нашего приезда
+^ Ключ, пожалуйста, оставьте у себя до нашего приезда
 ? [infer] Where is the family going?
 + To the seaside, for two weeks. // The present will be «с моря», and they return in two weeks.
 ~ On vacation. // True, but the note lets us say where and for how long.
@@ -451,20 +451,20 @@ x On a business trip to another country. // Nothing suggests work or abroad.
 Уважаемые жильцы дома № 12!
 В среду, 20 апреля, в 19:00 во дворе у первого подъезда состоится собрание. Если пойдёт дождь, собрание пройдёт в подвале.
 Вопросы: ремонт крыши, новая детская площадка, плата за уборку. По каждому вопросу будем голосовать.
-Решение считается принятым, если придёт больше половины жильцов. В прошлый раз пришло слишком мало людей, и собрание пришлось отменить. Пожалуйста, приходите! Если вы не можете, передайте свой голос соседу — бланк лежит в почтовом ящике.
+Решения можно принять, только если придёт больше половины жильцов. В прошлый раз пришло слишком мало людей, и собрание пришлось отменить. Пожалуйста, приходите! Если вы не можете, передайте свой голос соседу — бланк лежит в почтовом ящике.
 Совет дома
 = Dear residents of building No. 12!
-= On Wednesday 20 April at 19:00 a meeting will be held in the yard by the first entrance. If it rains, the meeting will take place in the basement.
-= Items: repair of the roof, a new playground, the charge for cleaning. We will vote on each item.
-= A decision counts as adopted if more than half of the residents come. Last time too few people came, and the meeting had to be canceled. Please come! If you cannot, pass your vote to a neighbor: the form is in your mailbox.
-= The house council
-* жилец — resident; подъезд — entrance; состояться — to be held; подвал — basement; крыша — roof; детская площадка — playground; плата — charge; уборка — cleaning; голосовать — to vote; принят — adopted; отменить — to cancel; передать голос — to pass on one's vote; бланк — form; почтовый ящик — mailbox; совет — council
+= On Wednesday, April 20, at 7:00 p.m. a meeting will be held in the yard by the first entrance. If it rains, the meeting will take place in the basement.
+= Agenda: roof repair, a new playground, the cleaning fee. We will vote on each item.
+= Decisions can be made only if more than half of the residents come. Last time too few people came, and the meeting had to be canceled. Please come! If you cannot, pass your vote to a neighbor: the form is in your mailbox.
+= The building council
+* жилец — resident; подъезд — entrance; состояться — to be held; подвал — basement; крыша — roof; детская площадка — playground; плата — charge; уборка — cleaning; голосовать — to vote; принять решение — to make a decision; отменить — to cancel; передать голос — to pass on one's vote; бланк — form; почтовый ящик — mailbox; совет — council
 ? [cause] Why does the council urge people so strongly to come?
 + Without more than half of the residents no decision is valid, and last time the meeting failed for that reason. // Both facts are in the fourth paragraph.
 ~ Because attendance was poor last time. // True, but the rule about half the residents is what makes it matter.
 - Because the roof repair has already been decided. // It is still to be voted on.
 x Because those who stay away will be fined. // No fine is mentioned.
-^ Решение считается принятым, если придёт больше половины жильцов | В прошлый раз пришло слишком мало людей
+^ Решения можно принять, только если придёт больше половины жильцов | В прошлый раз пришло слишком мало людей
 ? [detail] What can a resident do who is unable to attend?
 + Give his vote to a neighbor, using the form in the mailbox. // «Передайте свой голос соседу».
 ~ Take part through someone else. // True, but the notice says how.

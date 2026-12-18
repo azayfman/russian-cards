@@ -44,14 +44,14 @@
 В {разных странах|разные страны} лечат по-разному. = In different countries people are treated differently.
 Мы читали о {здоровых людях|здоровые люди}, которые не болеют никогда. = We read about healthy people who are never ill.
 
-# zdorov | Здоров, здорова, здоровы | The short form «well» agrees with the person: {он здоров}, {она здорова}, {они здоровы}. Polite {вы} takes {здоровы}. | здоров, здорова, здоровы
-Сын уже {здоров} и ходит в школу. = Our son is well again and goes to school.
-Дочь {здорова}, температуры нет. = Our daughter is well; she has no temperature.
-Дети {здоровы}, слава Богу. = The children are well, thank God.
-Вы совершенно {здоровы}, сказал врач Анне. = "You are perfectly healthy," the doctor said to Anna.
-Мой дедушка {здоров}, хотя ему девяносто лет. = My grandfather is in good health, though he is ninety.
-Бабушка {здорова} и много гуляет. = Grandmother is well and walks a lot.
-Будьте {здоровы}! = Bless you!
+# zdorov | Здоров, здорова, здоровы | The short form «well» agrees with the person: {он здоров}, {она здоро'ва}, {они здоро'вы}. Polite {вы} takes {здоро'вы}. | здоро'в, здоро'ва, здоро'вы
+Сын уже {здоро'в} и ходит в школу. = Our son is well again and goes to school.
+Дочь {здоро'ва}, температуры нет. = Our daughter is well; she has no temperature.
+Дети {здоро'вы}, слава Богу. = The children are well, thank God.
+Вы совершенно {здоро'вы}, сказал врач Анне. = "You are perfectly healthy," the doctor said to Anna.
+Мой дедушка {здоро'в}, хотя ему девяносто лет. = My grandfather is in good health, though he is ninety.
+Бабушка {здоро'ва} и много гуляет. = Grandmother is well and walks a lot.
+Будьте {здоро'вы}! = Bless you!
 
 # bolen | Болен, больна, больны | The short form «ill»: {он болен}, {она больна}, {они больны}. | болен, больна, больны
 Мой брат {болен}: у него грипп. = My brother is ill: he has flu.
@@ -152,9 +152,9 @@
 Пусть он {бросит|бросить} курить. = Let him give up smoking.
 Пусть они {придут|прийти} на приём в пятницу. = Have them come to the appointment on Friday.
 Пусть больная {отдыхает|отдыхать}. = Let the patient rest.
-Пусть он {запишется|записаться} на приём. = Have him make an appointment.
+Пусть он {запи'шется|записаться|запи'шетесь, запишу'сь, запи'шемся} на приём. = Have him make an appointment.
 Пусть {будет|быть|будут, было, были} так. = So be it.
-Пусть все {будут|быть|будет, было, были} здоровы! = May everyone be well!
+Пусть все {будут|быть|будет, было, были} здоро'вы! = May everyone be well!
 
 # conj30 | Болею, чувствую, ложусь, лягу | {Болеть}: {болею}, {болеешь}. {Чувствовать}: {чувствую}, {чувствуешь}. {Ложиться}: {ложусь}, {ложишься}. {Лечь}: {лягу}, {ляжешь}, {лягут}. {Мыть}: {мою}, {моешь}. {Уставать}: {устаю}, {устаёшь}.
 Я редко {болею|болеть}. = I am seldom ill.
@@ -191,7 +191,7 @@
 Врач {лечит|лечить} детей. = The doctor treats children.
 Я {лечусь|лечиться} у этого врача. = I am being treated by this doctor.
 Если не лечиться, можно {умереть|умереть|умирать, умрёт, умер}. = Without treatment you can die.
-Я {запишусь|записаться} на приём завтра. = I will make an appointment tomorrow.
+Я {запишу'сь|записаться|запи'шутся, запи'шешься, запи'шетесь} на приём завтра. = I will make an appointment tomorrow.
 Она {выпишет|выписать} вам рецепт. = She will write you a prescription.
 
 # asp30 | Fell ill, or was ill | Perfective for the moment something happens or is finished: {заболел}, {лёг}, {принял}, {вызвал}, {вылечил}, {бросил}, {выздоровел}. Imperfective for a state, a habit or a process: {болел}, {ложился}, {принимал}, {лечил}.
@@ -201,7 +201,7 @@
 Раньше он всегда {ложился|ложиться / лечь} поздно. = He always used to go to bed late.
 Она {приняла|принимать / принять} лекарство и легла. = She took the medicine and lay down.
 Он {принимал|принимать / принять} это лекарство целый месяц. = He took this medicine for a whole month.
-Мать {вызвала|вызывать / вызвать} скорую помощь. = The mother called an ambulance.
+Мать {вызвала|вызывать / вызвать} скорую помощь, и через десять минут приехал врач. = The mother called an ambulance, and ten minutes later a doctor arrived.
 Раньше врача {вызывали|вызывать / вызвать} на дом. = Doctors used to be called to the home.
 Врач {вылечил|лечить / вылечить} больного за неделю. = The doctor cured the patient in a week.
 Его долго {лечили|лечить / вылечить}, но ему не стало лучше. = He was treated for a long time, but he did not get better.
@@ -216,7 +216,7 @@
 Сосед {умер|умирать / умереть} в прошлом году. = Our neighbor died last year.
 Медсестра {измерила|измерять / измерить} температуру: тридцать восемь. = The nurse took the temperature: thirty-eight.
 Каждое утро медсестра {измеряла|измерять / измерить} больным давление. = Every morning the nurse took the patients' blood pressure.
-Больной {пожаловался|жаловаться / пожаловаться} на боль в горле, и врач выписал ему лекарство. = The patient complained of a sore throat, and the doctor prescribed him a medicine.
+Больной {пожаловался~жаловался|жаловаться / пожаловаться} на боль в горле, и врач выписал ему лекарство. = The patient complained of a sore throat, and the doctor prescribed him a medicine.
 Она никогда ни на что не {жаловалась|жаловаться / пожаловаться}. = She never complained of anything.
 Дети {помыли|мыть / помыть} руки и сели за стол. = The children washed their hands and sat down at the table.
 Он {заразился|заражаться / заразиться} гриппом на работе. = He caught flu at work.

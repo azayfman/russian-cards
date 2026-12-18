@@ -25,15 +25,16 @@ R: В нашем взводе двадцать два солдата и три �
 r: [В нашем взводе|У нас во взводе] [есть|] [двадцать два|22] солдата и [три|3] сержанта
 E: There are twenty-two soldiers and three sergeants in our platoon.
 e: {there are 22 soldiers and three sergeants ; in our platoon}
-e: Our platoon has 22 soldiers and three sergeants
-e: We have 22 soldiers and three sergeants in our platoon
+e: Our platoon [has|has got] 22 soldiers and three sergeants
+e: {we have 22 soldiers and three sergeants ; in our platoon}
 D: 2
 
 R: На распродаже Анна купила две куртки, три платья и четыре рубашки.
-r: {на распродаже ; Анна купила [две|2] куртки, [три|3] платья и [четыре|4] рубашки}
-r: Анна {купила ; на распродаже} [две|2] куртки, [три|3] платья и [четыре|4] рубашки
+r: {на распродаже ; Анна купила [[две|2] куртки|[два|2] пиджака], [три|3] платья и [четыре|4] рубашки}
+r: Анна {купила ; на распродаже} [[две|2] куртки|[два|2] пиджака], [три|3] платья и [четыре|4] рубашки
 E: At the sale Anna bought two jackets, three dresses and four shirts.
 e: {at [the|a] sale ; Anna bought two [jackets|windbreakers], three dresses and four shirts}
+e: Anna bought two [jackets|windbreakers], three dresses and four shirts on sale
 D: 2
 W: 13
 
@@ -48,6 +49,7 @@ W: 45
 
 R: Ивана нет дома.
 r: Ивана [нет дома|дома нет]
+r: Дома Ивана нет
 r: Иван не дома
 E: Ivan isn't home.
 e: [Ivan is|Ivan's] not [home|at home|in]
@@ -57,6 +59,7 @@ R: У тебя нет карандаша?
 r: [Разве|] [у тебя|у вас] нет карандаша
 E: Don't you have a pencil?
 e: [Don't you have|Do you not have|You don't have|Haven't you got|Have you not got] [a|the] pencil
+e: You have no pencil
 D: 1
 W: 46
 
@@ -71,11 +74,11 @@ e: {today ; she is not at work}
 D: 2
 
 R: В кармане куртки ничего нет.
-r: В кармане куртки [ничего нет|нет ничего]
+r: В кармане [куртки|пиджака] [ничего нет|нет ничего]
 E: There is nothing in the jacket pocket.
 e: There [is nothing|is not anything] in [the|my] [jacket|jacket's] pocket
 e: There [is nothing|is not anything] in the pocket of [the|my] jacket
-e: The [jacket pocket|pocket of the jacket] is empty
+e: The [jacket pocket|jacket's pocket|pocket of the jacket] is empty
 D: 2
 W: 11 13
 
@@ -83,7 +86,7 @@ R: На рынке сегодня нет ни мяса, ни рыбы.
 r: {на рынке ; сегодня} нет ни мяса, ни рыбы
 r: {на рынке ; сегодня} нет [мяса и рыбы|мяса и нет рыбы]
 E: There is neither meat nor fish at the market today.
-e: {today ; there is [neither meat nor fish|no meat or fish|no meat and no fish|not any meat or fish] [at|in] the market}
+e: {today ; there is [neither meat nor fish|no meat or fish|no meat and no fish|not any meat or fish|not meat or fish] [at|in] the market}
 e: {today ; the market has [neither meat nor fish|no meat or fish|no meat and no fish]}
 e: {today ; the market [does not have|has not got] [meat or fish|any meat or fish|either meat or fish]}
 D: 2
@@ -100,6 +103,7 @@ W: 43
 R: Меня не было на построении.
 r: Я не [был|была] на построении
 r: Меня на построении не было
+r: На построении меня не было
 r: Я на построении не [был|была]
 E: I wasn't at formation.
 e: I was not [at|in] [formation|the formation]
@@ -113,7 +117,7 @@ r: Мы в субботу не будем дома
 r: [В субботу нас|Нас в субботу] дома не будет
 r: [В субботу мы|Мы в субботу] дома не будем
 E: We won't be home on Saturday.
-e: {on Saturday ; we [will not|are not going to] be [home|at home]}
+e: {[on|] Saturday ; we [will not|are not going to] be [home|at home]}
 D: 2
 
 R: У Олега никогда не было дублёнки.
@@ -137,8 +141,8 @@ R: Если ты купишь эту шубу, у нас не будет ден�
 r: Если [ты купишь|вы купите] эту шубу, [то|] [у нас не будет денег|денег у нас не будет]
 r: У нас не будет денег, если [ты купишь|вы купите] эту шубу
 E: If you buy this fur coat, we won't have any money.
-e: If you buy this fur coat, we [will not have [any|] money|will have no money|will not have any money left|will have no money left]
-e: We [will not have [any|] money|will have no money] if you buy this fur coat
+e: If you buy this fur coat, we [will not have [any|] money|will have no money|will not have any money left|will have no money left|are not going to have [any|] money|are not going to have any money left]
+e: We [will not have [any|] money|will have no money|will not have any money left|will have no money left|are not going to have [any|] money] if you buy this fur coat
 D: 3
 W: 51 42
 
@@ -162,24 +166,26 @@ R: У тебя когда-нибудь была собака?
 r: [У тебя|У вас] когда-нибудь была собака
 r: [У тебя|У вас] была когда-нибудь собака
 E: Have you ever had a dog?
-e: [Have you ever had|Did you ever have|Have you ever owned] a dog
+e: [Have you ever had|Did you ever have|Have you ever owned|Did you ever own] a dog
 D: 2
 W: 12
 
 R: У Ирины была собака, а теперь у неё кот.
 r: У Ирины [раньше|] была собака, [а|но] [теперь|сейчас] у неё [есть|] [кот|кошка]
 r: Раньше у Ирины была собака, [а|но] [теперь|сейчас] у неё [есть|] [кот|кошка]
+r: [У Ирины [раньше|]|Раньше у Ирины] была собака, а [теперь|сейчас] [кот|кошка]
 E: Irina used to have a dog, and now she has a cat.
 e: Irina [used to have|had|once had] a dog, [and|but] now [she has|she has got|she's got] a cat
 e: Irina [used to have|had|once had] a dog, [and|but] [she has|she has got|she's got] a cat now
+e: Irina [used to have|had|once had] a dog, [and|but] now [has|has got] a cat
 D: 2
 
 R: Когда у меня будут деньги, я куплю кожаную куртку.
-r: Когда у меня будут деньги, я куплю [себе|] кожаную куртку
-r: Я куплю [себе|] кожаную куртку, когда у меня будут деньги
+r: Когда у меня будут деньги, я куплю [себе|] [кожаную куртку|кожаный пиджак]
+r: Я куплю [себе|] [кожаную куртку|кожаный пиджак], когда у меня будут деньги
 E: When I have money, I will buy a leather jacket.
-e: When I [have|get] [money|the money|some money], I [will|am going to] buy [a|myself a] leather jacket
-e: I [will|am going to] buy [a|myself a] leather jacket when I [have|get] [money|the money|some money]
+e: [When|Once] I [have|get] [money|the money|some money], I [will|am going to] buy [a|myself a] leather jacket
+e: I [will|am going to] buy [a|myself a] leather jacket [when|once] I [have|get] [money|the money|some money]
 D: 3
 W: 13
 
@@ -190,12 +196,14 @@ r: Я {[отдыхал|отдыхала] ; [два|2] дня}
 E: I rested for two days.
 e: I [rested|was resting|relaxed|was relaxing|was on vacation|vacationed] for two days
 e: I [rested|relaxed] two days
+e: For two days I [rested|was resting|relaxed|was relaxing|was on vacation|vacationed]
 D: 1
 W: 24
 
 R: Курсанты ответили на все вопросы за два часа.
 r: Курсанты ответили на все вопросы за [два|2] часа
 r: {Курсанты ; за [два|2] часа} ответили на все вопросы
+r: Курсанты ответили за [два|2] часа на все вопросы
 E: The cadets answered all the questions in two hours.
 e: {The cadets [answered|responded to] [all the|all of the|all] questions ; [in|within] two hours}
 e: It took the cadets two hours to [answer|respond to] [all the|all of the|all] questions
@@ -214,6 +222,7 @@ W: 8 28
 R: Сержант отвечал на вопросы целый час.
 r: Сержант {отвечал на вопросы ; целый час}
 r: Целый час сержант отвечал на вопросы
+r: Сержант отвечал целый час на вопросы
 E: The sergeant answered questions for a whole hour.
 e: The sergeant [answered|was answering|responded to|was responding to] [questions|the questions] for [a whole|an entire|a full|the whole|the entire] hour
 e: The sergeant spent [a whole|an entire|a full|the whole|the entire] hour [answering|responding to] [questions|the questions]
@@ -238,6 +247,7 @@ r: Я {[переводил|переводила] письмо ; [три|3] ча�
 E: I was translating the letter for three hours, but Vera translated it in an hour.
 e: I [was translating|translated] [the|a] letter for three hours, [but|and|while] Vera [translated it|did it] in [an hour|one hour]
 e: I spent three hours translating [the|a] letter, [but|and|while] Vera [translated it|did it] in [an hour|one hour]
+e: For three hours I [was translating|translated] [the|a] letter, [but|and|while] Vera [translated it|did it] in [an hour|one hour]
 D: 3
 
 # asp.once | One result, or a process | Perfective for one sudden or finished action; imperfective for a habit, or after начать and закончить
@@ -263,17 +273,17 @@ D: 1
 W: 20
 
 R: Преподаватель закончил говорить, и мы начали переводить статью.
-r: [Преподаватель закончил|Учитель закончил|Преподавательница закончила|Учительница закончила] говорить, и мы начали переводить статью
+r: [Преподаватель закончил|Учитель закончил|Преподавательница закончила|Учительница закончила] говорить, [и|а] мы начали переводить статью
 E: The teacher finished speaking, and we began translating the article.
 e: The [teacher|instructor] [finished|was done] [speaking|talking], and we [began|started] [translating|to translate] [the|an] article
 D: 2
 
 R: Раньше Нина всегда носила шубу, а вчера купила куртку.
-r: [Раньше Нина|Нина раньше|Нина] всегда носила шубу, [а|но] вчера [она|] купила куртку
+r: [Раньше Нина|Нина раньше|Нина] всегда носила шубу, [а|но] вчера [она|] купила [себе|] [куртку|пиджак]
 E: Nina always used to wear a fur coat, but yesterday she bought a jacket.
-e: Nina [always used to wear|used to always wear|always wore] [a fur coat|fur coats], [[but|and] yesterday she bought a [jacket|windbreaker]|but she bought a [jacket|windbreaker] yesterday]
-e: [Before|In the past|Earlier|Previously] Nina always wore [a fur coat|fur coats], [[but|and] yesterday she bought a [jacket|windbreaker]|but she bought a [jacket|windbreaker] yesterday]
-e: Nina always wore [a fur coat|fur coats] [before|in the past], [[but|and] yesterday she bought a [jacket|windbreaker]|but she bought a [jacket|windbreaker] yesterday]
+e: Nina [always used to wear|used to always wear|always wore|had always worn] [a fur coat|fur coats], [[but|and] yesterday she bought [herself|] a [jacket|windbreaker]|but she bought [herself|] a [jacket|windbreaker] yesterday]
+e: [Before|In the past|Earlier|Previously] Nina always wore [a fur coat|fur coats], [[but|and] yesterday she bought [herself|] a [jacket|windbreaker]|but she bought [herself|] a [jacket|windbreaker] yesterday]
+e: Nina always wore [a fur coat|fur coats] [before|in the past], [[but|and] yesterday she bought [herself|] a [jacket|windbreaker]|but she bought [herself|] a [jacket|windbreaker] yesterday]
 D: 2
 W: 21 51 13
 
@@ -307,7 +317,8 @@ D: 1
 W: 2 20 4
 
 R: Давайте отдохнём после работы.
-r: [Давайте|Давай] {отдохнём ; после работы}
+r: [Давайте|Давай] {[отдохнём|отдыхать] ; после работы}
+r: После работы [давайте|давай] [отдохнём|отдыхать]
 E: Let's rest after work.
 e: {Let's [rest|relax|take a rest|have a rest|get some rest] ; after work}
 D: 1
@@ -361,7 +372,7 @@ r: Я стреляю хуже, чем [стреляет Антон|Антон с
 E: I shoot worse than Anton.
 e: I shoot worse than Anton [does|]
 e: I am shooting worse than Anton [is|]
-e: I am a worse shot than Anton [is|]
+e: I am a worse [shot|shooter] than Anton [is|]
 e: I am worse at shooting than Anton [is|]
 D: 1
 W: 47
@@ -389,9 +400,9 @@ D: 2
 W: 24 0
 
 R: Анна понимает по-русски лучше, чем говорит.
-r: Анна понимает [по-русски|русский|русский язык] лучше, чем говорит
-r: Анна лучше понимает [по-русски|русский|русский язык], чем говорит
-r: Анна [понимает русский [язык|] лучше|лучше понимает русский [язык|]], чем говорит на нём
+r: Анна понимает [по-русски|русский|русский язык] лучше, чем [она|] говорит
+r: Анна лучше понимает [по-русски|русский|русский язык], чем [она|] говорит
+r: Анна [понимает русский [язык|] лучше|лучше понимает русский [язык|]], чем [она|] говорит на нём
 E: Anna understands Russian better than she speaks it.
 e: Anna understands Russian better than she [speaks it|speaks|can speak it|can speak]
 e: Anna is better at understanding Russian than [at|] speaking it
@@ -401,7 +412,10 @@ W: 29 14
 R: Честно говоря, эта дублёнка намного хуже, чем твоя старая куртка.
 r: Честно говоря, эта дублёнка [намного|гораздо] хуже, чем [твоя|ваша] старая куртка
 r: Честно говоря, эта дублёнка [намного|гораздо] хуже [твоей|вашей] старой куртки
+r: Честно говоря, эта дублёнка [намного|гораздо] хуже, чем [твой|ваш] старый пиджак
+r: Честно говоря, эта дублёнка [намного|гораздо] хуже [твоего|вашего] старого пиджака
 E: To be honest, this sheepskin coat is much worse than your old jacket.
 e: [To be honest|Honestly|Frankly|Frankly speaking|Honestly speaking|To tell the truth|To be frank], this [sheepskin coat|sheepskin|sheepskin jacket] is [much|a lot|far] worse than your old [jacket|windbreaker]
+e: This [sheepskin coat|sheepskin|sheepskin jacket] is [much|a lot|far] worse than your old [jacket|windbreaker], [to be honest|honestly|frankly|to tell the truth|to be frank]
 D: 3
 W: 5 19 47 13

@@ -3,7 +3,7 @@
 ? Why are Anna and Nina good friends?
 + They suit each other: one talks and the other listens.
 ~ They get on well together.
-- They both love to talk.
+- They both love to talk, and they talk to each other for hours.
 x They work together.
 ! «Поэтому» makes the friendship follow from the first sentence. Only Anna is the talker.
 
@@ -51,3 +51,21 @@ x They talk every day.
 - Work side by side in the very same office.
 x Play sport.
 ! «Гуляют вместе и разговаривают о работе». Their jobs are different, so they do not work together.
+
+[detail] Олег и я оба любим футбол. Я играю в футбол каждую субботу, а он только смотрит.
+= Oleg and I both love soccer. I play soccer every Saturday, and he only watches.
+? What do the speaker and Oleg have in common?
++ They both love soccer.
+~ A sport.
+- They both play soccer every Saturday.
+x Neither of them likes soccer.
+! «Оба любим футбол», but only the speaker plays; Oleg «только смотрит».
+
+[infer] Иван каждый день ходит в гостиницу «Москва», но живёт он не там. Он знает там всех, и все знают его.
+= Every day Ivan goes to the Moskva Hotel, but he does not live there. He knows everybody there, and everybody knows him.
+? What is Ivan's link to the hotel, most probably?
++ He works there.
+~ He is there often.
+- He lives at the hotel.
+x He has never been there.
+! He goes every day, does not live there and knows everyone: most probably he works there.

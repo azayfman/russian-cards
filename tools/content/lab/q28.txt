@@ -64,13 +64,13 @@ x It has been sold.
 [infer] Дочь получила права месяц назад. Отец даёт ей машину, но каждый раз стоит у окна, пока она не вернётся. Мать говорит: «Ты сам учил её водить. Кому ты не доверяешь — ей или себе?»
 = Their daughter got her license a month ago. Her father lends her the car, but every time he stands at the window until she comes back. Her mother says: "You taught her to drive yourself. Whom don't you trust: her or yourself?"
 ? What is the mother's point?
-+ His anxiety, taken seriously, would be a doubt about his own teaching.
-~ He worries more than he needs to.
++ If he does not trust her driving, he doubts his own teaching.
+~ He watches from the window while she drives.
 - She herself does not trust their daughter's driving and shares his worry.
 x The father should stop lending the car.
 ! The question «ей или себе?» turns his worry back on him: he was the teacher. She is teasing, not sharing the fear.
 
-[main] Камеры на дорогах многие считают способом собирать деньги. Однако там, где их поставили, число аварий за год стало меньше на треть. Водители не стали лучше — они просто осторожнее там, где на них смотрят.
+[main] Камеры на дорогах многие считают способом собирать деньги. Однако там, где их поставили, число аварий за год стало меньше на треть. Водители не стали лучше — они просто осторо'жнее там, где на них смотрят.
 = Many people regard road cameras as a way of collecting money. However, where they have been installed the number of accidents fell by a third within a year. Drivers have not become better: they are simply more careful where they are being watched.
 ? What is the main point?
 + Whatever people think of the fines, cameras cut accidents by making drivers careful where they are watched.
@@ -89,7 +89,7 @@ x Nobody.
 ! «Водитель грузовика не пострадал, а из автобуса двух человек увезли в больницу»: the contrast is between the truck and the bus.
 
 [purpose] Уважаемые водители! С 1 по 10 августа улица Лесная закрыта на ремонт. Объезд — по улице Садовой. Автобусы № 3 и № 7 временно идут по другому маршруту.
-= Dear drivers! From 1 to 10 August Lesnaya Street is closed for repairs. The detour is along Sadovaya Street. Buses No. 3 and No. 7 are temporarily following another route.
+= Dear drivers! From August 1 to 10 Lesnaya Street is closed for repairs. The detour is along Sadovaya Street. Buses No. 3 and No. 7 are temporarily following another route.
 ? What is the notice for?
 + To tell drivers and bus passengers how to get around a ten-day closure.
 ~ To announce road repairs.

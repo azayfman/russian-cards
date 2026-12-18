@@ -1,4 +1,4 @@
-[num] Поезд должен был прийти без четверти восемь, но опоздал на полчаса.
+[num] Поезд должен был прийти без четверти восемь, но опоздал на полчаса'.
 = The train was due to arrive at a quarter to eight but was half an hour late.
 ? When did the train arrive?
 + At a quarter past eight.
@@ -9,7 +9,7 @@ x At a quarter to nine.
 
 [num] Спасатели работали трое суток без отдыха. Из-под снега достали пятерых туристов; ещё двоих продолжают искать.
 = The rescuers worked for three days and nights without rest. Five tourists were brought out from under the snow; two more are still being searched for.
-? How many tourists were caught by the avalanche?
+? How many tourists were buried in the snow?
 + Seven.
 ~ More than five.
 - Five.
@@ -25,14 +25,14 @@ x Three.
 x The whole region.
 ! Two hundred is the number of damaged houses; the power cut is counted in settlements, six of them.
 
-[cause] Паводок в этом году был сильнее обычного не из-за дождей: их почти не было. Просто зимой выпало много снега, а весна пришла резко.
-= The spring flood this year was heavier than usual not because of rain: there was hardly any. It was simply that much snow fell in winter, and spring came abruptly.
+[cause] Зимой выпало очень много снега, а весна пришла резко: за неделю стало тепло, как летом. Поэтому паводок был сильнее обычного, хотя дождей почти не было.
+= In winter a great deal of snow fell, and spring came suddenly: within a week it was as warm as summer. That is why the flood was heavier than usual, although there was hardly any rain.
 ? What made the flood heavier than usual?
 + A great deal of winter snow melting all at once.
 ~ The way spring arrived.
-- Heavy spring rains that went on for more than a week.
+- A whole week of warm spring rain.
 x A broken dam.
-! Rain is ruled out twice over. «Много снега» and «весна пришла резко» together give the cause.
+! «Поэтому» sums up the snow and the sudden warmth before it. «Дождей почти не было» rules out rain.
 
 [infer] Синоптики предупреждали о метели ещё накануне. Тем не менее утром на трассе стояли сотни машин: водители решили, что успеют проскочить.
 = The forecasters had warned of the blizzard the day before. Nevertheless, in the morning hundreds of cars were standing on the highway: the drivers had decided they would manage to slip through.
@@ -43,7 +43,7 @@ x A broken dam.
 x The highway had been closed to all traffic the day before, and nobody had told the drivers.
 ! «Тем не менее» sets their decision against the warning, and «решили, что успеют проскочить» names the gamble.
 
-[seq] Толчок произошёл в половине третьего ночи. Через двадцать минут спасатели уже были в городе, а к утру поставили палатки для тех, кто остался без крова.
+[seq] Толчок произошёл в половине третьего ночи. Через двадцать минут спасатели уже были в городе, а к утру' поставили палатки для тех, кто остался без крова.
 = The tremor occurred at half past two in the night. Twenty minutes later the rescuers were already in the town, and by morning they had put up tents for those left homeless.
 ? When did the rescuers reach the town?
 + At ten to three in the night.
@@ -52,17 +52,17 @@ x The highway had been closed to all traffic the day before, and nobody had told
 x In the morning.
 ! «Половина третьего» is 2:30; twenty minutes later is 2:50. The morning is when the tents were ready.
 
-[tone] Мэр сказал, что последствия ливня «будут ликвидированы в ближайшие часы». Это было в понедельник. Сегодня четверг, и я всё ещё хожу на работу в резиновых сапогах.
-= The mayor said that the consequences of the downpour "will be cleared up within the next few hours". That was on Monday. Today is Thursday, and I am still going to work in rubber boots.
+[tone] Когда вода поднялась до второго этажа, соседи, которых мы раньше почти не знали, всю ночь на лодках вывози'ли людей. Я никогда не забуду эту ночь и этих людей.
+= When the water rose to the second floor, neighbors we had hardly known before spent the whole night taking people out by boat. I will never forget that night or those people.
 ? What is the writer's tone?
-+ Sarcastic: the mayor's "hours" have become days.
-~ Annoyed.
-- Grateful to the mayor for the quick clean-up of the town.
-x Worried about the next downpour.
-! The plain facts, Monday then Thursday and the boots, are laid beside the quotation and left to speak.
++ Moved and grateful.
+~ Warm.
+- Bitter: the neighbors came only when it was almost too late.
+x Indifferent.
+! «Никогда не забуду… этих людей» is gratitude, and a night of work by near strangers is its reason. Nothing says the help came late.
 
 [vocab] Сотни людей остались без крова, и их разместили в школах и спортивных залах.
-= Hundreds of people were left without shelter, and they were housed in schools and sports halls.
+= Hundreds of people were left without shelter, and they were housed in schools and gyms.
 ? What does «остались без крова» mean?
 + They lost their homes.
 ~ They had nowhere to spend the night.
@@ -89,7 +89,7 @@ x The four meet once a month.
 ! «Все четверо» repeats the number from the first sentence: nobody was lost. The meetings are yearly.
 
 [detail] Внимание! В связи со штормовым предупреждением занятия в школах 15 ноября отменяются. Детские сады работают в обычном режиме. Просим без необходимости не выходить на улицу.
-= Attention! In connection with the storm warning, school classes on 15 November are canceled. Kindergartens are working as usual. Please do not go outside unless necessary.
+= Attention! In connection with the storm warning, school classes on November 15 are canceled. Kindergartens are working as usual. Please do not go outside unless necessary.
 ? What does the notice say about kindergartens?
 + They are open as on any other day.
 ~ They are not affected by the cancellation.

@@ -18,25 +18,200 @@ def files(d, exts):
 def sha(path):
     return hashlib.sha256(open(path, 'rb').read()).hexdigest()[:16]
 
-# Compact link from a lesson + dictionary form to an attested sentence.
-# Keep a separate index so trainer pools and the order of existing examples stay stable.
-def normal(word):
-    return word.replace('́', '').lower().replace('ё', 'е')
+# ----- examples: one attested sentence for each vocabulary card (data/examples.json) ---------------------------
+# js/drills.js hooks.exampleFor looks a card up as "<card lesson>:<headword>" (headAcc; the whole entry for a phrase),
+# and only when data/sentences.json has nothing under that headword. So each key here is a card's own lookup key.
+# A card takes a sentence that holds a form of its own word: from its lesson's drills (data/lab/s*.json) or Phrases
+# (data/sentences.json) first, else from the nearest earlier lesson, never from a later one. A form counts when the
+# tables give it (dict.json, the verb tables) or when a drill answer is filed under that word; matching is by lemma,
+# not by the drill's hint, so pair entries ("убива́ть / уби́ть"), phrases and either member of a pair all find theirs.
+ACU = '\u0301'
+RUW = '[а-яёА-ЯЁ' + ACU + '-]+'
+def normal(word): return word.replace(ACU, '').lower().replace('ё', 'е')
+def low(word): return word.replace(ACU, '').lower()
+def vowels(word): return len(re.findall('[аеёиоуыэюя]', word.lower()))
+def sk(word):                       # lower case with its stress; a word of one vowel carries none
+    w = word.lower().strip('-'); return w.replace(ACU, '') if vowels(w) < 2 else w
+def head_acc(ru):                   # js/drills.js headAcc
+    s = re.sub(r'\([^)]*\)|\[[^\]]*\]', ' ', ru); s = re.sub(r'\+\s*[A-Za-z.]+', ' ', s)
+    s = re.split(r'\s*(?:/|,|;|–| - )\s*', s)[0]; s = re.sub(r'[A-Za-z.!?…:«»"]+', ' ', s); s = re.sub(r'\s+', ' ', s).strip()
+    return s if re.fullmatch(RUW, s) else ''
+def card_parts(ru):
+    """The alternatives of an entry ("де́лать / сде́лать", "мой, моя́, моё"), each a list of [word, gap]: how many other
+    words a sentence may put after it. A note, a number or "…" holds a place (у (+ Gen.) температу́ра, в 5 часо́в);
+    otherwise one word may come between (сдава́л э́тот экза́мен), none after a preposition. "-ая" ending lists are dropped;
+    a one-word alternative to a phrase replaces its last word ("ей нра́вится / нра́вятся", "по предвари́тельным оце́нкам / да́нным");
+    ", что" goes on the phrase ("несмотря́ на то, что…")."""
+    s = re.sub(r'\([^)]*\)|\[[^\]]*\]|\+\s*[A-Za-z.]+|[A-Za-z]+\.?\s*\+|\d+|…|\.\.\.', ' § ', ru)
+    s = re.sub(r',\s*(?=(?:что|чтобы|как|когда|если|где|куда)\b)', ' ', s, flags=re.I)
+    parts = []
+    for p in re.split(r'\s*(?:/|,|;|–| - )\s*', s):
+        words = []
+        for t in re.findall(RUW + '|§', p):
+            if t == '§':
+                if words: words[-1][1] = 2
+            elif t.strip('-') and not t.startswith('-'): words.append([t, 0 if low(t) in PREPS else 1])
+        if len(words) == 1 and parts and len(parts[-1]) > 1: words = [list(w) for w in parts[-1][:-1]] + words
+        if words: parts.append(words)
+    return parts
+ADJ = ('ый', 'ий', 'ой', 'ая', 'яя', 'ое', 'ее', 'ые', 'ие')
+def guess(word, pos):               # endings for a word the tables lack (государственный, страх, почтовое in a phrase); plain spellings
+    w = low(word); b = w[:-2]
+    if w.endswith(ADJ) and pos != 'n':
+        return {b + e for e in ('ый', 'ий', 'ой', 'ого', 'его', 'ому', 'ему', 'ым', 'им', 'ом', 'ем', 'ая', 'яя', 'ую', 'юю', 'ое', 'ее', 'ые', 'ие', 'ых', 'их', 'ыми', 'ими')}
+    if pos not in ('n', None) or len(w) < 4: return set()
+    if w.endswith(('а', 'я')): return {w[:-1] + e for e in ('а', 'я', 'ы', 'и', 'е', 'у', 'ю', 'ой', 'ей', 'ам', 'ям', 'ами', 'ями', 'ах', 'ях', '')}
+    if w.endswith(('о', 'е')): return {w[:-1] + e for e in ('о', 'е', 'а', 'я', 'у', 'ю', 'ом', 'ем', 'и', 'ам', 'ям', 'ами', 'ями', 'ах', 'ях', '', 'й')}
+    if w.endswith(('ь', 'й')): return {w[:-1] + e for e in ('ь', 'й', 'я', 'и', 'ю', 'ем', 'ём', 'ью', 'е', 'ей', 'ев', 'ям', 'ями', 'ях')}
+    if re.search('[бвгджзклмнпрстфхцчшщ]$', w): return {w + e for e in ('', 'а', 'у', 'ом', 'ем', 'е', 'ы', 'и', 'ов', 'ей', 'ам', 'ами', 'ах')}
+    return set()
+PREPS = {'в', 'во', 'на', 'с', 'со', 'к', 'ко', 'у', 'о', 'об', 'от', 'из', 'за', 'по', 'до', 'для', 'без', 'при', 'про', 'под', 'над', 'перед', 'через', 'между', 'после', 'возле', 'около', 'вокруг', 'среди', 'против'}
 
-examples = {}
-for name in files('data/lab', ('.json',)):
-    if not re.search(r'/s\d+\.json$', name): continue
-    with open(name, encoding='utf-8') as source:
-        lesson = json.load(source)
-    for item in lesson['items']:
-        _, tag, text, answer, lemma, _, en = item[:7]
-        if not lemma or not en or answer == '—' or '{}' not in text: continue
-        key = str(lesson['n']) + ':' + normal(lemma)
-        example = [text.replace('{}', answer), en, answer, item[0], lesson['tags'][tag][0]]
-        if key not in examples or len(example[0]) < len(examples[key][0]):
-            examples[key] = example
+def build_examples():
+    course = json.load(io.open('data/course.json', encoding='utf-8')); dic = json.load(io.open('data/dict.json', encoding='utf-8'))
+    # the cards, as js/data.js makes them: official words, then "come across" words that are not official anywhere
+    cards, official = [], {}
+    for n in sorted(course['vocab'], key=int):
+        for r in course['vocab'][n]:
+            c = {'n': int(n), 'ru': r[0], 'x': (r[4] if len(r) > 4 else None) or {}, 'k': r[2] or 0, 'pos': r[3]}; cards.append(c); official.setdefault(normal(r[0]), c)
+    for n in sorted(course.get('extra') or {}, key=int):
+        for r in course['extra'][n]:
+            if normal(r[0]) not in official: official[normal(r[0])] = c = {'n': int(n), 'ru': r[0], 'x': (r[4] if len(r) > 4 else None) or {}, 'k': 2, 'pos': r[3]}; cards.append(c)
+    for c in cards: c['key'] = normal(head_acc(c['ru']) or c['ru']); c['parts'] = card_parts(c['ru'])
+    # every form of a word, by lemma: the noun and adjective tables (not the neuter short form or the comparative, which
+    # are the adverbs тепло́, бы́стро), the verb tables, and each one-word headword as a form of itself
+    table = {}
+    def add(lem, cells, into=table):
+        into.setdefault(lem, set()).update(sk(w) for cell in cells if cell for w in re.findall(RUW, cell) if w.strip('-'))
+    for lem, r in dic['n'].items(): add(lem, (r[3] or []) + (r[4] or []))
+    for lem, r in dic['a'].items(): add(lem, [r[1][0], r[1][1], r[1][3]] + [f for g in r[2] for f in g])
+    also = {}                       # the left-out forms still tell a homograph: су́ше is also сухо́й
+    for lem, r in dic['a'].items(): add(lem, [r[0], r[1][2]], also)
+    for inf, v in course['verbs'].items(): add(normal(inf), [v['i']] + v['np'] + v['pa'] + v['im'])
+    for c in cards:
+        for p in c['parts']:
+            if len(p) == 1: add(normal(p[0][0]), [p[0][0]])
+    owner = {}                      # spelling -> the lemmas whose tables hold it
+    for lem, fs in list(table.items()) + list(also.items()):
+        for f in fs: owner.setdefault(f, set()).add(lem)
+    variants = {}                   # spelling without stress -> its stressed spellings: more than one is a homograph (до́ма / дома́)
+    for f in owner: variants.setdefault(low(f), set()).add(f)
+    # the sentences: drill items with the gap filled in, and the Phrases
+    sents = []
+    for name in files('data/lab', ('.json',)):
+        if not re.search(r'/s\d+\.json$', name): continue
+        lesson = json.load(io.open(name, encoding='utf-8'))
+        for it in lesson['items']:
+            text, answer, hint, en = it[2], it[3], it[4], it[6]
+            if not en or answer == '—' or '{}' not in text: continue
+            at = text.index('{}')
+            sents.append({'n': lesson['n'], 'ru': text.replace('{}', answer, 1), 'en': en, 'gap': (at, at + len(answer)), 'hint': hint, 'ans': answer,
+                          'tag': lesson['tags'][it[1]][0]})
+    sidx = set()                    # headwords js/drills.js finds in data/sentences.json before it looks here
+    for n, rows in json.load(io.open('data/sentences.json', encoding='utf-8')).items():
+        for r in rows:
+            m = re.search(r'\{([^}]+)\}', r[0])
+            if len(r) > 2 and r[2] or m: sidx.add(normal(r[2] if len(r) > 2 and r[2] else m.group(1)))
+            at = m.start() if m else 0
+            sents.append({'n': int(n), 'ru': r[0].replace('{', '').replace('}', ''), 'en': r[1], 'gap': (at, at + len(m.group(1))) if m else (0, 0), 'tag': ''})
+    # a drill answer is a form of the word its hint names, unless it belongs to another word (по-испа́нски -> испа́нский язы́к,
+    # англича́нин -> англича́нка, тёплый -> тепло́); for a pair hint, of the member it resembles most
+    attested = {}
+    for s in sents:
+        hint = s.get('hint') or ''
+        if not hint or re.search('[A-Za-z0-9←→]', hint) or not re.fullmatch(RUW, s['ans']): continue
+        a = sk(s['ans']); lems = [normal(h) for h in re.split(r'\s*/\s*', hint) if re.fullmatch(RUW, h.strip())]
+        if not lems or any(a in table.get(l, ()) for l in lems): continue
+        if owner.get(a) or any(l in dic['n'] or l in dic['a'] for l in lems): continue
+        share = lambda l: len(os.path.commonprefix([l, normal(a)]))
+        best = max(share(l) for l in lems)
+        if best >= min(3, len(normal(a))):
+            for l in lems:
+                if share(l) == best: attested.setdefault(l, set()).add(a)
+    first = {}                      # spelling -> the first lesson that teaches it
+    for c in cards:
+        if c['k'] == 2: continue
+        for p in c['parts']:
+            for w in p:
+                for f in table.get(normal(w[0]), {sk(w[0])}): first[low(f)] = min(first.get(low(f), 99999), c['n'])
+    heads = {sk(p[0][0]) for c in cards for p in c['parts'] if len(p) == 1}
+    # an index of the sentences by spelling, stressed and plain
+    by_sk, by_low = {}, {}
+    for i, s in enumerate(sents):
+        s['tok'] = [(m.start(), m.end(), m.group()) for m in re.finditer(RUW, s['ru']) if m.group().strip('-')]
+        for _, _, t in s['tok']: by_sk.setdefault(sk(t), set()).add(i); by_low.setdefault(low(t), set()).add(i)
+
+    def forms_of(c, word, phrase):
+        """The spellings that count as this word: its lemma's forms. In a phrase only a dictionary form inflects (сдава́ть
+        экза́мен, почто́вое отделе́ние); a form such as мо́жет in «мо́жет быть» must stand as written."""
+        lems = {normal(word)} | ({c['x']['l']} if not phrase and len(c['parts']) == 1 and c['x'].get('l') else set())
+        adj = phrase and low(word).endswith(ADJ) and not any(l in table for l in lems)
+        if adj: lems |= {l for l in owner.get(sk(word), ()) if l in dic['a']}
+        strong = {sk(word)}.union(*(table.get(l, set()) for l in lems)); weak = set().union(*(attested.get(l, set()) for l in lems)) - strong
+        if len(strong) == 1 and not weak and (adj or not phrase and c['pos'] in ('n', 'a')): weak = guess(word, 'a' if phrase else c['pos']) - {low(word)}
+        return strong, weak
+    def hit(tok, strong, weak):     # 3 table form with its stress, 2 the same without a mark (or with a wrong one), 1 a drill answer or a guess
+        t = sk(tok); lt = low(tok)
+        if t in strong: return 3
+        if t in weak or lt in weak and not owner.get(t) and len(variants.get(lt, ())) < 2: return 1
+        for f in strong:
+            if low(f) == lt and len(variants.get(lt, ())) < 2: return 2
+        return 0
+    def candidates(forms):
+        strong, weak = forms; out = set()
+        for f in strong | weak:
+            out |= by_sk.get(f, set())
+            if len(variants.get(low(f), ())) < 2: out |= by_low.get(low(f), set())
+        return out
+
+    examples, used, report = {}, {}, {}
+    for c in cards:
+        n, k = c['n'], c['key']; ek = str(n) + ':' + k
+        if ek in examples or k in sidx or not c['parts']: continue
+        own = {sk(w) for p in c['parts'] for w, _ in p}
+        lems_all = {normal(w) for p in c['parts'] for w, _ in p} | {normal(v) for v in c['x'].get('v') or []} | ({c['x']['l']} if c['x'].get('l') else set())
+        preps = {w for w in re.findall(r'([а-яё]+)\s*\+', c['ru'].lower()) if w in PREPS} - own      # отлича́ться (от + Gen.)
+        best = None
+        for p in c['parts']:
+            fs = [forms_of(c, w, len(p) > 1) for w, _ in p]
+            pool = set.intersection(*(candidates(f) for f in fs))
+            for i in pool:
+                s = sents[i]
+                if s['n'] > n: continue
+                toks = s['tok']; hits = [[hit(t, *f) for _, _, t in toks] for f in fs]
+                def place(w, j0, picks):    # every in-order placement of the words, each within its gap of the one before
+                    if w == len(fs): yield picks; return
+                    for j in (range(len(toks)) if not w else range(j0 + 1, min(len(toks), j0 + 2 + p[w - 1][1]))):
+                        if hits[w][j]: yield from place(w + 1, j, picks + [j])
+                inside = lambda js: toks[js[0]][0] < s['gap'][1] and toks[js[-1]][1] > s['gap'][0]
+                js = max(place(0, -1, []), key=lambda js: (min(hits[w][j] for w, j in enumerate(js)) + 4 * inside(js), -js[0]), default=None)
+                if js:
+                    target = s['ru'][toks[js[0]][0]:toks[js[-1]][1]] if js[-1] - js[0] == len(js) - 1 else ''
+                    score = min(hits[w][j] for w, j in enumerate(js)) + 4 * inside(js)
+                    score += 1 if all(sk(toks[j][2]) in own for j in js) else 0
+                    score -= 2 if len(p) == 1 and sk(toks[js[0]][2]) in heads - own else 0      # о́сенью is a card of its own
+                    score -= 1 if len(p) == 1 and owner.get(sk(toks[js[0]][2]), set()) - lems_all else 0   # су́ше: also сухо́й
+                    size = len(toks); score -= 2 if size <= 3 else 1 if size == 4 else max(0, size - 12) / 2   # «Ты танцу́ешь?» says little
+                    score -= 1 if s['tag'].startswith('gp') else 0                              # counting frames: «шесть военкома́тов»
+                    score -= min(3, sum(0.5 for _, _, t in toks if ACU not in t and 'ё' not in t.lower() and vowels(t) > 1))
+                    score -= min(3, sum(1 for _, _, t in toks if first.get(low(t), 0) > n and sk(t) not in own))
+                    score += 1 if preps and preps & {low(t) for _, _, t in toks} else 0
+                    score -= 1.5 * used.get((n, i), 0)
+                    rank = (s['n'] != n, -score, n - s['n'], i)
+                    if best is None or rank < best[0]: best = (rank, i, target)
+        if best:
+            _, i, target = best; s = sents[i]; used[(n, i)] = used.get((n, i), 0) + 1
+            examples[ek] = [s['ru'], s['en'], target] if target else [s['ru'], s['en']]
+    for c in cards:                 # official cards per lesson: how many have an example here or in Phrases
+        if c['k'] != 2: r = report.setdefault(c['n'], [0, 0]); r[0] += 1; r[1] += c['key'] in sidx or str(c['n']) + ':' + c['key'] in examples
+    return examples, report
+
+examples, ex_report = build_examples()
 with open('data/examples.json', 'w', encoding='utf-8') as out:
     json.dump(examples, out, ensure_ascii=False, separators=(',', ':'))
+print('examples: %d of %d official cards have one (%d from here); per lesson: %s' % (sum(r[1] for r in ex_report.values()),
+      sum(r[0] for r in ex_report.values()), len(examples), ' '.join('L%d %d/%d' % (n, r[1], r[0]) for n, r in sorted(ex_report.items()))))
+# ----- end of examples
 
 core = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']
 core += files('splash', ('.jpg',))

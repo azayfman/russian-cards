@@ -146,8 +146,8 @@
 В {октябре|октябрь} я был в Москве. = In October I was in Moscow.
 В {ноябре|ноябрь} рано темнеет. = In November it gets dark early.
 В {декабре|декабрь} у меня день рождения. = My birthday is in December.
-В этом {году|год|год, года, годе} мы изучаем русский язык. = This year we are studying Russian.
-В прошлом {году|год|год, года, годе} я жил в Техасе. = Last year I lived in Texas.
+В этом {году|год|год, года, го'де} мы изучаем русский язык. = This year we are studying Russian.
+В прошлом {году|год|год, года, го'де} я жил в Техасе. = Last year I lived in Texas.
 В этом {месяце|месяц} у нас много работы. = This month we have a lot of work.
 В прошлом {месяце|месяц} мы были на море. = Last month we were at the sea.
 На этой {неделе|неделя} у нас нет физподготовки. = This week we have no PT.
@@ -155,7 +155,7 @@
 Мой брат родился в {марте|март}. = My brother was born in March.
 В {июле|июль} дети не ходят в школу. = In July the children don't go to school.
 В {сентябре|сентябрь} ещё тепло. = In September it is still warm.
-Мы были в Сочи в {августе|август}. = We were in Sochi in August.
+Мы были в Со'чи в {августе|август}. = We were in Sochi in August.
 В {январе|январь} в России большой праздник. = In January there is a big holiday in Russia.
 Что вы делали в {декабре|декабрь}? = What did you do in December?
 В {феврале|февраль} только двадцать восемь дней. = February has only twenty-eight days.
@@ -262,7 +262,7 @@
 Мы были в {Москве|Москва} в мае. = We were in Moscow in May.
 Она готовит обед на {кухне|кухня}. = She is cooking dinner in the kitchen.
 Дети спят в своей {комнате|комната}. = The children are asleep in their room.
-Курсанты сейчас на {физподготовке|физподготовка|физподготовка, физподготовку, физподготовки}. = The cadets are at PT now.
+Курсанты сейчас на {физподгото'вке|физподготовка|физподготовка, физподготовку, физподготовки}. = The cadets are at PT now.
 Я слышал об этом на {работе|работа}. = I heard about it at work.
 В этой {стране|страна} всегда тепло. = It is always warm in this country.
 Они ужинают в {гостинице|гостиница}. = They are having supper at the hotel.

@@ -4,9 +4,10 @@ R: Какое у тебя увлечение?
 r: Какое у [тебя|вас] [увлечение|хобби]
 r: Какое [твоё|ваше] [увлечение|хобби]
 r: Какое [увлечение|хобби] у [тебя|вас]
+r: Чем [ты увлекаешься|вы увлекаетесь]
 E: What is your hobby?
 e: What is your [hobby|pastime|interest]
-e: What hobby do you have
+e: What [hobby|kind of hobby] [do you have|have you got]
 D: 1
 W: 65
 
@@ -14,6 +15,7 @@ R: Вы увлекаетесь шахматами?
 r: [Вы увлекаетесь|Ты увлекаешься|Вы интересуетесь|Ты интересуешься] шахматами
 E: Are you into chess?
 e: Are you [into|interested in|keen on|fond of] chess
+e: Do you have an interest in chess
 D: 1
 W: 64
 
@@ -34,7 +36,7 @@ W: 25 30
 
 R: У нас с женой общее увлечение.
 r: У [нас|меня] с [женой|моей женой] (есть) общее [увлечение|хобби]
-r: У меня и [моей|] жены (есть) общее [увлечение|хобби]
+r: У меня и [у|] [моей|] жены (есть) общее [увлечение|хобби]
 r: У [моей|] жены и [у|] меня (есть) общее [увлечение|хобби]
 E: My wife and I have a common hobby.
 e: My wife and I have a [common|shared|mutual] [hobby|interest]
@@ -50,6 +52,8 @@ R: Ты ездишь на охоту?
 r: [Ты ездишь|Ты ходишь|Вы ездите|Вы ходите] на охоту
 E: Do you go hunting?
 e: Do you hunt
+e: Do you ever go hunting
+e: Do you go on hunting trips
 D: 1
 W: 34 35
 
@@ -57,7 +61,7 @@ R: Мы ездили на рыбалку и поймали много рыбы.
 r: Мы [ездили|ходили|поехали|пошли] на рыбалку и (мы) поймали много рыбы
 r: Мы были на рыбалке и (мы) поймали много рыбы
 E: We went fishing and caught a lot of fish.
-e: We went fishing and (we) caught [a lot of|lots of|many] fish
+e: We [went fishing|went on a fishing trip] and (we) caught [a lot of|lots of|many|plenty of] fish
 D: 2
 W: 50 51 26
 
@@ -67,18 +71,21 @@ r: {в прошлом году ; мы [ходили|ездили] в поход 
 r: Мы в прошлом году [ходили|пошли|ездили|поехали] [в поход в горы|в горы в поход]
 r: Мы в прошлом году [[ходили|ездили] в поход в горах|были в походе в горах]
 r: {в прошлом году ; мы были в походе в горах}
+r: {в прошлом году ; мы [ходили|пошли|ездили|поехали] в поход по горам}
+r: Мы в прошлом году [ходили|пошли|ездили|поехали] в поход по горам
 E: Last year we went on a hike in the mountains.
 e: {last year ; we went [on|for] a [hike|long hike|trek] [in|to|into] the mountains}
 e: {last year ; we went on a [camping trip|hiking trip] [in|to|into] the mountains}
-e: {last year ; we [went hiking|went trekking|went camping|went backpacking|hiked|trekked|camped] in the mountains}
+e: {last year ; we [went hiking|went trekking|went camping|went backpacking|hiked|trekked|camped|took a hike] in the mountains}
 D: 2
 W: 38 39
 
 R: Вместо рыбалки мы пошли на прогулку.
 r: {вместо рыбалки ; мы [пошли на прогулку|ходили на прогулку|пошли гулять|ходили гулять|пошли погулять|ходили погулять|погуляли|гуляли]}
 r: Мы вместо рыбалки [пошли на прогулку|ходили на прогулку|пошли гулять|ходили гулять|пошли погулять|ходили погулять|погуляли|гуляли]
+r: {вместо того чтобы [пойти на рыбалку|ловить рыбу] ; мы [пошли на прогулку|ходили на прогулку|пошли гулять|ходили гулять|пошли погулять|ходили погулять|погуляли]}
 E: Instead of fishing, we went for a walk.
-e: {instead of [fishing|going fishing|the fishing trip|a fishing trip] ; we [went [for|on] a [walk|stroll|hike|short hike]|took a walk|went walking]}
+e: {instead of [fishing|going fishing|the fishing trip|a fishing trip] ; we [went [for|on] a [walk|stroll|hike|short hike]|went out for a [walk|stroll]|took a walk|went walking]}
 D: 2
 W: 17 50 43 44
 
@@ -87,7 +94,7 @@ r: [Девочки|Девушки] собирали {цветы ; [в|на] по
 r: [В|На] поле [девочки|девушки] собирали цветы
 r: [Девочки|Девушки] [в|на] поле собирали цветы
 E: The girls were picking flowers in the field.
-e: [The girls|Girls] [were picking|picked|were gathering|gathered] flowers in [the|a] field
+e: {[The girls|Girls] [were picking|picked|were gathering|gathered|were collecting|collected] flowers ; in [the|a] field}
 D: 2
 W: 55
 
@@ -98,7 +105,7 @@ r: Мы проводим {много времени ; вместе}
 r: Мы много времени проводим вместе
 r: Мы вместе проводим много времени
 E: We spend a lot of time together.
-e: We [spend|are spending] [a lot of|lots of|much|a great deal of] time together
+e: We [spend|are spending] [a lot of|lots of|much|a great deal of] time [together|with each other]
 D: 1
 W: 41
 
@@ -112,6 +119,7 @@ r: Не [надо|нужно] [тратить|терять] зря [время|�
 r: Не [надо|нужно] терять время
 E: Don't waste time!
 e: Do not waste [your|] time
+e: Stop wasting [your|] time
 D: 1
 W: 63 24
 
@@ -123,13 +131,16 @@ r: [Сколько времени|Как долго|Сколько] встреч
 E: How long did the meeting last?
 e: How long did the meeting [last|go on|go on for|continue|take|run]
 e: How long was the meeting
+e: How much time did the meeting take
 D: 1
 W: 46 57
 
 R: Вы хорошо провели время в Москве?
 r: {в Москве ; [Вы хорошо провели|Вы хорошо проводили|Ты хорошо провёл|Ты хорошо проводил|Ты хорошо провела|Ты хорошо проводила] время}
+r: Хорошо [провели|провёл|провела] время в Москве
 E: Did you have a good time in Moscow?
 e: [Did you have|Have you had] [a good time|a nice time|fun] in Moscow
+e: Did you enjoy your time in Moscow
 D: 2
 W: 42 41
 
@@ -161,7 +172,7 @@ R: По средам мы собираемся у Антона.
 r: {[по средам|каждую среду] ; мы [собираемся|собираемся вместе|встречаемся] [у Антона (дома)|дома у Антона]}
 r: Мы [по средам|каждую среду] [собираемся|собираемся вместе|встречаемся] [у Антона (дома)|дома у Антона]
 E: On Wednesdays we get together at Anton's place.
-e: {[on Wednesdays|every Wednesday] ; we [get together|gather|meet|meet up] at [Anton's|Anton's place|Anton's house|Anton's home]}
+e: {[on Wednesdays|every Wednesday] ; we [get together|gather|meet|meet up] at [Anton's|Anton's place|Anton's house|Anton's home|Anton's apartment]}
 D: 2
 W: 36 56
 
@@ -188,8 +199,8 @@ r: Какой милый ребёнок у [ваших|твоих] соседе�
 r: Какой у [ваших|твоих] соседей милый ребёнок
 r: У [ваших|твоих] соседей такой милый ребёнок
 E: What a sweet child your neighbors have!
-e: What a [sweet|nice|lovely|cute] [child|kid] your neighbors have
-e: Your neighbors have such a [sweet|nice|lovely|cute] [child|kid]
+e: What a [sweet|nice|lovely|cute] [child|kid|baby] your neighbors have
+e: Your neighbors have such a [sweet|nice|lovely|cute] [child|kid|baby]
 D: 2
 W: 28 60
 
@@ -299,7 +310,7 @@ r: [Мне не хочется есть|Есть мне не хочется], [�
 r: Я не хочу есть, [но|а] (я) очень хочу [сока|соку|выпить сока|выпить соку]
 E: I don't feel like eating, but I really feel like some juice.
 e: I [do not feel like eating|do not want to eat|am not hungry] but I [really feel like|really want|would really like|really would like|would love|very much want] [some|] juice
-e: I [do not feel like eating|do not want to eat|am not hungry] but I really feel like [having|drinking] [some|] juice
+e: I [do not feel like eating|do not want to eat|am not hungry] but I [really feel like having|really feel like drinking|really want to drink|would really like to drink|would love to drink] [some|] juice
 e: I [do not feel like eating|do not want to eat|am not hungry] but I [want|would like] [some|] juice very much
 D: 2
 W: 8 9
@@ -310,7 +321,7 @@ r: Мне после тренировки [хотелось|захотелось
 r: {после тренировки ; я [хотел|хотела|захотел|захотела] (выпить) холодной воды}
 r: Я после тренировки [хотел|хотела|захотел|захотела] (выпить) холодной воды
 E: After practice I felt like some cold water.
-e: {[after [the|my] [workout|training|practice|training session]|after a [workout|practice|training session]|after [training|practice]] ; I [felt like|wanted|felt like having|felt like drinking] [some|] cold water}
+e: {[after [the|my] [workout|training|practice|training session]|after a [workout|practice|training session]|after [training|practice]] ; I [felt like|wanted|felt like having|felt like drinking|wanted to drink] [some|] cold water}
 D: 2
 W: 11
 
@@ -351,8 +362,10 @@ R: Мы должны решить этот вопрос сегодня.
 r: {[Мы должны|Нам надо|Нам нужно|Нам необходимо] решить [этот вопрос|эту проблему] ; сегодня}
 r: [Мы должны|Нам надо|Нам нужно|Нам необходимо] сегодня решить [этот вопрос|эту проблему]
 r: [Мы сегодня должны|Нам сегодня надо|Нам сегодня нужно|Нам сегодня необходимо] решить [этот вопрос|эту проблему]
+r: [Этот вопрос|Эту проблему] [мы должны|нам надо|нам нужно|нам необходимо] решить сегодня
 E: We must solve this issue today.
-e: {we [must|have to|need to|have got to|should] [solve|resolve] this [issue|problem|question|matter] ; today}
+e: {we [must|have to|need to|have got to|should] solve this [issue|problem|question] ; today}
+e: {we [must|have to|need to|have got to|should] resolve this [issue|problem|question|matter] ; today}
 e: {we [must|have to|need to|have got to|should] [settle|decide] this [issue|question|matter] ; today}
 D: 2
 W: 48 49
@@ -380,7 +393,7 @@ r: Я [совсем|совершенно|полностью] [забыл|заб�
 E: I completely forgot about the meeting!
 e: I [completely|totally|entirely] forgot (about) the meeting
 e: I forgot (about) the meeting [completely|totally|entirely]
-e: I have [completely|totally|entirely] forgotten (about) the meeting
+e: I [have|had] [completely|totally|entirely] forgotten (about) the meeting
 e: I forgot all about the meeting
 D: 1
 W: 58 57
@@ -388,10 +401,12 @@ W: 58 57
 R: Я не совсем понял ваш вопрос.
 r: Я [не совсем|не вполне|не очень] [понял|поняла] [ваш|твой] вопрос
 r: Я [ваш|твой] вопрос [не совсем|не вполне|не очень] [понял|поняла]
+r: [Не совсем|Не вполне] [понял|поняла] [ваш|твой] вопрос
 E: I didn't quite understand your question.
 e: I did not [quite|really|fully|completely|entirely|exactly|totally] [understand|get] your question
 e: I have not [quite|really|fully|completely|entirely] understood your question
 e: I did not [understand|get] your question [completely|fully|entirely]
+e: I do not [quite|fully|completely|entirely] understand your question
 D: 2
 W: 59
 
@@ -459,8 +474,10 @@ W: 37 64
 
 R: Я только что узнал, что Вера решила выйти замуж.
 r: Я только что [узнал|узнала], что Вера решила выйти замуж
+r: Только что я [узнал|узнала], что Вера решила выйти замуж
 E: I just found out that Vera has decided to get married.
-e: I [just found out|have just found out|just now found out|only just found out|just learned|have just learned|just heard|have just heard] [that|] Vera [has decided|decided|had decided] to [get married|marry]
+e: I [just found out|just now found out|only just found out|just learned|just heard] [that|] Vera [has decided|decided|had decided] to [get married|marry]
+e: I [have just found out|have just learned|have just heard] [that|] Vera [has decided|decided] to [get married|marry]
 D: 3
 W: 67 48
 

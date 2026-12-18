@@ -13,7 +13,7 @@
 Это произведение {искусства|искусство}. = This is a work of art.
 Кто автор этой {постановки|постановка}? = Who is the author of this production?
 Фильм посвящён {художнику|художник}. = The film is devoted to an artist.
-Режиссёр снял фильм по {роману|роман} Толстого. = The director made a film from Tolstoy's novel.
+Режиссёр снял фильм по {роману|роман} Толсто'го. = The director made a film from Tolstoy's novel.
 Труппа уехала на {гастроли|гастроли|гастролях, гастролей, гастролям} в Сибирь. = The company has gone on tour to Siberia.
 Она играет главную {роль|роль} в новом спектакле. = She plays the leading role in the new production.
 Зрители смотрели на {сцену|сцена} с восхищением. = The audience watched the stage with admiration.
@@ -33,35 +33,35 @@
 Режиссёр восхищается {талантом|талант} молодой актрисы. = The director admires the young actress's talent.
 Туристы интересуются {храмами~храмом|храм} старого города. = Tourists are interested in the churches of the old town.
 
-# names108 | Surnames decline | A surname takes the case of its place in the sentence. {-ов}, {-ин}: {картина Репина}, {написана Репиным}, {памятник Пушкину}. {-ский}, {-ой} go like adjectives: {роман Толстого}, {о Достоевском}.
+# names108 | Surnames decline | A surname takes the case of its place in the sentence. {-ов}, {-ин}: {картина Репина}, {написана Репиным}, {памятник Пушкину}. {-ский}, {-ой} go like adjectives: {роман Толсто'го}, {о Достое'вском}.
 Это картина {Репина|Репин|Репину, Репиным, Репине}. = This is a painting by Repin.
-Роман написан {Толстым|Толстой|Толстого, Толстому, Толстом}. = The novel was written by Tolstoy.
-Мы читали рассказы {Чехова|Чехов|Чехову, Чеховым, Чехове}. = We read stories by Chekhov.
+Роман написан {Толсты'м|Толсто'й|Толсто'го, Толсто'му, Толсто'м}. = The novel was written by Tolstoy.
+Мы читали рассказы {Чехова|Чехов|Че'хову, Че'ховым, Че'хове}. = We read stories by Chekhov.
 Икона написана Андреем {Рублёвым|Рублёв|Рублёва, Рублёву, Рублёве}. = The icon was painted by Andrei Rublev.
-Фильм снят {Тарковским|Тарковский|Тарковского, Тарковскому, Тарковском}. = The film was made by Tarkovsky.
-Музыка написана {Чайковским|Чайковский|Чайковского, Чайковскому, Чайковском}. = The music was written by Tchaikovsky.
-Мы говорили о {Достоевском|Достоевский|Достоевского, Достоевскому, Достоевским}. = We talked about Dostoevsky.
-Памятник {Пушкину|Пушкин|Пушкина, Пушкиным, Пушкине} стоит в центре Москвы. = The monument to Pushkin stands in the center of Moscow.
+Фильм снят {Тарковским|Тарковский|Тарко'вского, Тарко'вскому, Тарко'вском}. = The film was made by Tarkovsky.
+Музыка написана {Чайко'вским|Чайковский|Чайко'вского, Чайко'вскому, Чайко'вском}. = The music was written by Tchaikovsky.
+Мы говорили о {Достое'вском|Достоевский|Достое'вского, Достое'вскому, Достое'вским}. = We talked about Dostoevsky.
+Памятник {Пушкину|Пушкин|Пушкина, Пу'шкиным, Пу'шкине} стоит в центре Москвы. = The monument to Pushkin stands in the center of Moscow.
 Спектакль поставлен по пьесе {Гоголя|Гоголь|Гоголю, Гоголем, Гоголе}. = The production is based on a play by Gogol.
-Она восхищается {Пушкиным|Пушкин|Пушкина, Пушкину, Пушкине}. = She admires Pushkin.
-Выставка посвящена {Левитану|Левитан|Левитана, Левитаном, Левитане}. = The exhibition is devoted to Levitan.
-Балет поставлен на музыку {Прокофьева|Прокофьев|Прокофьеву, Прокофьевым, Прокофьеве}. = The ballet is set to music by Prokofiev.
-Мы были в музее {Толстого|Толстой|Толстому, Толстым, Толстом}. = We visited the Tolstoy museum.
-Стихи {Ахматовой|Ахматова|Ахматову, Ахматова, Ахматовым} знают все. = Everyone knows Akhmatova's poems.
-Режиссёр восхищается {Чеховым|Чехов|Чехова, Чехову, Чехове}. = The director admires Chekhov.
-Мы читаем рассказы {Чехова|Чехов|Чехову, Чеховым, Чехове}. = We are reading Chekhov's stories.
+Она восхищается {Пу'шкиным|Пушкин|Пушкина, Пушкину, Пу'шкине}. = She admires Pushkin.
+Выставка посвящена {Левитану|Левитан|Левита'на, Левита'ном, Левита'не}. = The exhibition is devoted to Levitan.
+Балет поставлен на музыку {Прокофьева|Прокофьев|Проко'фьеву, Проко'фьевым, Проко'фьеве}. = The ballet is set to music by Prokofiev.
+Мы были в музее {Толсто'го|Толсто'й|Толсто'му, Толсты'м, Толсто'м}. = We visited the Tolstoy museum.
+Стихи {Ахматовой|Ахматова|Ахма'тову, Ахматова, Ахма'товым} знают все. = Everyone knows Akhmatova's poems.
+Режиссёр восхищается {Че'ховым|Чехов|Чехова, Че'хову, Че'хове}. = The director admires Chekhov.
+Мы читаем рассказы {Чехова|Чехов|Че'хову, Че'ховым, Че'хове}. = We are reading Chekhov's stories.
 Этот спектакль поставлен по {Гоголю|Гоголь|Гоголя, Гоголем, Гоголе}. = This play is staged after Gogol.
-В музее есть зал {Пушкина|Пушкин|Пушкину, Пушкиным, Пушкине}. = The museum has a Pushkin room.
-Она пишет книгу о {Чайковском|Чайковский|Чайковского, Чайковскому, Чайковским}. = She is writing a book about Tchaikovsky.
-Туристы восхищаются {Достоевским|Достоевский|Достоевского, Достоевскому, Достоевском}. = The tourists admire Dostoevsky.
-Мы говорили о {Толстом|Толстой|Толстого, Толстому, Толстым}. = We talked about Tolstoy.
+В музее есть зал {Пушкина|Пушкин|Пушкину, Пу'шкиным, Пу'шкине}. = The museum has a Pushkin room.
+Она пишет книгу о {Чайко'вском|Чайковский|Чайко'вского, Чайко'вскому, Чайко'вским}. = She is writing a book about Tchaikovsky.
+Туристы восхищаются {Достое'вским|Достоевский|Достое'вского, Достое'вскому, Достое'вском}. = The tourists admire Dostoevsky.
+Мы говорили о {Толсто'м|Толсто'й|Толсто'го, Толсто'му, Толсты'м}. = We talked about Tolstoy.
 
 # asp108 | Depicted once, or kept depicting | Perfective for one finished work or act: {изобразил}, {помолился}, {обрёл}, {снял}, {поставил}, {написал}, {сыграл}. Imperfective for a process or a habit.
 Художник {изобразил|изображать / изобразить} на картине бурное море. = The artist depicted a stormy sea in the picture.
 Он всю жизнь {изображал|изображать / изобразить} простых людей. = All his life he depicted ordinary people.
 Перед дорогой бабушка {помолилась|молиться / помолиться}, и мы поехали. = Before the journey Grandmother said a prayer, and we set off.
 Она каждый вечер {молилась|молиться / помолиться} за детей. = Every evening she prayed for her children.
-В монастыре он {обрёл|обретать / обрести} покой. = In the monastery he found peace.
+Только в монастыре он наконец {обрёл|обретать / обрести} покой. = Only in the monastery did he finally find peace.
 Режиссёр {снял|снимать / снять} этот фильм за три месяца. = The director shot this film in three months.
 Фильм {снимали|снимать / снять} два года. = The film was two years in the making.
 Театр {поставил|ставить / поставить} новый спектакль по Чехову. = The theater has staged a new production based on Chekhov.
@@ -75,7 +75,7 @@
 Природа всегда {вдохновляла|вдохновлять / вдохновить} поэтов. = Nature has always inspired poets.
 За месяц труппа {выступила|выступать / выступить} в десяти городах. = In a month the company performed in ten towns.
 Летом труппа обычно {выступала|выступать / выступить} на юге. = In summer the company usually performed in the south.
-{Снимите|снимать / снять} фильм о нашем городе! = Make a film about our town!
+{Снимите~Снимайте|снимать / снять|Снимаете, Снимете, Сняли} фильм о нашем городе! = Make a film about our town!
 Художнику удалось {изобразить|изображать / изобразить} душу народа. = The artist managed to portray the soul of the people.
 Перед операцией мать долго {молилась|молиться / помолиться} в храме. = Before the operation the mother prayed in church for a long time.
 Он {помолился|молиться / помолиться} и лёг спать. = He said a prayer and went to bed.
@@ -117,33 +117,33 @@
 Я {сниму|снять} этот спектакль на камеру. = I will film this play.
 
 # part108 | Painted, staged, filmed | The long participle agrees with its noun: {картина, написанная художником}; {фильм, снятый по роману}. The short form is the predicate: {фильм снят}, {картина написана}.
-Картина, {написанная|написать|написавшая, написанный, написанную} художником в молодости, висит в музее. = The picture the artist painted in his youth hangs in a museum.
-Фильм, {снятый|снять|снявший, снятая, снятого} по роману, получил премию. = The film made from the novel won a prize.
-Спектакль, {поставленный|поставить|поставивший, поставленная, поставленного} молодым режиссёром, идёт третий год. = The production staged by the young director is in its third year.
-Икона, {изображающая|изображать|изображающий, изображающую, изображённая} святого Николая, очень старая. = The icon depicting Saint Nicholas is very old.
-Храм, {разрушенный|разрушить|разрушивший, разрушенная, разрушенного} в тридцатые годы, построили заново. = The church destroyed in the thirties was built anew.
-Зрители, {пришедшие|прийти|пришедших, пришедшим, пришедшая} на спектакль, долго аплодировали. = The spectators who had come to the performance applauded for a long time.
-Актёр, {играющий|играть|играющая, играющего, сыгранный} главную роль, заболел. = The actor playing the leading role has fallen ill.
-Мы видели произведения, {созданные|создать|создавшие, созданных, созданным} в прошлом веке. = We saw works created in the last century.
-В храме много верующих, {молящихся|молиться|молящиеся, молящимся, молящимися} перед иконой. = In the church there are many believers praying before the icon.
-Мы говорили о режиссёре, {снявшем|снять|снявший, снявшего, снятом} этот фильм. = We talked about the director who made this film.
+Картина, {напи'санная|написать|написа'вшая, напи'санный, напи'санную} художником в молодости, висит в музее. = The picture the artist painted in his youth hangs in a museum.
+Фильм, {снятый|снять|сня'вший, снятая, снятого} по роману, получил премию. = The film made from the novel won a prize.
+Спектакль, {поста'вленный|поставить|поста'вивший, поста'вленная, поста'вленного} молодым режиссёром, идёт третий год. = The production staged by the young director is in its third year.
+Икона, {изобража'ющая|изображать|изобража'ющий, изобража'ющую, изображённая} святого Николая, очень старая. = The icon depicting Saint Nicholas is very old.
+Храм, {разрушенный|разрушить|разру'шивший, разрушенная, разрушенного} в тридцатые годы, построили заново. = The church destroyed in the thirties was built anew.
+Зрители, {прише'дшие|прийти|прише'дших, прише'дшим, прише'дшая} на спектакль, долго аплодировали. = The spectators who had come to the performance applauded for a long time.
+Актёр, {играющий|играть|игра'ющая, игра'ющего, сыгранный} главную роль, заболел. = The actor playing the leading role has fallen ill.
+Мы видели произведения, {со'зданные|создать|созда'вшие, со'зданных, со'зданным} в прошлом веке. = We saw works created in the last century.
+В храме много верующих, {моля'щихся|молиться|моля'щиеся, моля'щимся, моля'щимися} перед иконой. = In the church there are many believers praying before the icon.
+Мы говорили о режиссёре, {сня'вшем|снять|сня'вший, сня'вшего, снятом} этот фильм. = We talked about the director who made this film.
 Фильм {снят|снять|снята, снято, сняты} в Сибири. = The film was shot in Siberia.
 Картина {написана|написать|написан, написано, написаны} в 1880 году. = The picture was painted in 1880.
-Спектакль {поставлен|поставить|поставлена, поставлено, поставлены} по пьесе Чехова. = The production is based on a play by Chekhov.
+Спектакль {поставлен|поставить|поставлена, поста'влено, поставлены} по пьесе Чехова. = The production is based on a play by Chekhov.
 Выставка {открыта|открыть|открыт, открыто, открыты} до конца месяца. = The exhibition is open until the end of the month.
-Роль {сыграна|сыграть|сыгран, сыграно, сыграны} прекрасно. = The role was played beautifully.
-Все билеты {проданы|продать|продан, продана, продано}. = All the tickets are sold.
-Икона {украдена|украсть|украден, украдено, украдены} из храма. = The icon has been stolen from the church.
+Роль {сы'грана|сыграть|сыгран, сы'грано, сы'граны} прекрасно. = The role was played beautifully.
+Все билеты {проданы|продать|продан, продана', про'дано}. = All the tickets are sold.
+Икона {укра'дена|украсть|укра'ден, укра'дено, укра'дены} из храма. = The icon has been stolen from the church.
 Здание театра {построено|построить|построен, построена, построены} в прошлом веке. = The theater building was put up in the last century.
-На картине {изображена|изобразить|изображён, изображено, изображены} мать художника. = The picture shows the artist's mother.
-Зрители {восхищены|восхитить|восхищён, восхищена, восхищено} игрой труппы. = The audience are delighted with the company's playing.
-Спектакль, {поставленный|поставить|поставленного, поставленная, поставивший} молодым режиссёром, идёт уже год. = The play staged by a young director has been running for a year.
-Мы видели икону, {написанную|написать|написанная, написанной, написавшую} в двенадцатом веке. = We saw an icon painted in the twelfth century.
-Зрители, {пришедшие|прийти|пришедших, пришедшим, пришедший} на премьеру, долго аплодировали. = The spectators who came to the première applauded for a long time.
-В театре, {открытом|открыть|открытый, открытого, открывшем} сто лет назад, идёт ремонт. = The theater opened a hundred years ago is under repair.
-Художник, {изобразивший|изобразить|изобразившего, изобразившему, изображённый} эту битву, сам был солдатом. = The artist who depicted this battle was himself a soldier.
-Актриса, {играющая|играть|играющую, играющей, игравший} главную роль, очень молода. = The actress playing the lead is very young.
-Пейзажи, {изображённые|изобразить|изображённых, изображённым, изобразившие} на этих картинах, я видел в детстве. = The landscapes depicted in these pictures I saw in my childhood.
+На картине {изображена'|изобразить|изображён, изображено', изображены'} мать художника. = The picture shows the artist's mother.
+Зрители {восхищены'|восхитить|восхищён, восхищена', восхищено'} игрой труппы. = The audience are delighted with the company's playing.
+Спектакль, {поста'вленный|поставить|поста'вленного, поста'вленная, поста'вивший} молодым режиссёром, идёт уже год. = The play staged by a young director has been running for a year.
+Мы видели икону, {напи'санную|написать|напи'санная, напи'санной, написа'вшую} в двенадцатом веке. = We saw an icon painted in the twelfth century.
+Зрители, {прише'дшие|прийти|прише'дших, прише'дшим, прише'дший} на премьеру, долго аплодировали. = The spectators who came to the première applauded for a long time.
+В театре, {открытом|открыть|открытый, открытого, откры'вшем} сто лет назад, идёт ремонт. = The theater opened a hundred years ago is under repair.
+Художник, {изобрази'вший|изобразить|изобрази'вшего, изобрази'вшему, изображённый} эту битву, сам был солдатом. = The artist who depicted this battle was himself a soldier.
+Актриса, {игра'ющая|играть|игра'ющую, игра'ющей, игра'вший} главную роль, очень молода. = The actress playing the lead is very young.
+Пейзажи, {изображённые|изобразить|изображённых, изображённым, изобрази'вшие} на этих картинах, я видел в детстве. = The landscapes depicted in these pictures I saw in my childhood.
 
 # adj108 | Вечный, духовный, истинный | The adjective takes the gender, number and case of its noun.
 Любовь — {вечная|вечный} тема искусства. = Love is an eternal theme of art.

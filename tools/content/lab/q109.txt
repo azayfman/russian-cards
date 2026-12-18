@@ -16,7 +16,7 @@ x It grew by twenty-two percent, exactly as the bank had promised.
 x The insurance is optional.
 ! «Обязательна» makes the insurance part of the price. Zero percent interest plus fifteen percent insurance is a paid loan.
 
-[cause] Цены на хлеб выросли, хотя урожай пшеницы был рекордным. Дело в том, что большую часть зерна оказалось выгоднее продать за рубеж.
+[cause] Цены на хлеб выросли, хотя урожай пшеницы был рекордным. Дело в том, что большую часть зерна оказалось вы'годнее продать за рубеж.
 = Bread prices rose, although the wheat harvest was a record one. The point is that it proved more profitable to sell most of the grain abroad.
 ? Why did bread become more expensive in spite of a record harvest?
 + Most of the grain was exported, where it fetched a better price.
@@ -25,7 +25,7 @@ x The insurance is optional.
 x Bakeries closed down.
 ! «Хотя» concedes the harvest; «дело в том, что» gives the reason: the grain went abroad.
 
-[tone] Консультант обещал, что вложения «удвоятся за год». Удвоились, правда, только его комиссионные.
+[tone] Консультант обещал, что вложения «удво'ятся за год». Удвоились, правда, только его комиссионные.
 = The consultant promised that the investments "would double in a year". What doubled, admittedly, was only his commission.
 ? What is the tone of the second sentence?
 + Bitterly ironic: the only one who profited was the consultant.
@@ -49,7 +49,7 @@ x They paid the full price in cash.
 + Wages can rise and life still get harder if prices rise faster.
 ~ Rising wages do not tell the whole story.
 - People complain without reason.
-x Wages have fallen by four percent, and so life has become harder.
+x Wages fell, and prices fell faster.
 ! «Противоречия нет» announces the explanation, and the two figures supply it. Wages rose; they simply rose less than prices.
 
 [cause] Акции компании упали на десять процентов сразу после того, как она сообщила о прибыли. Прибыль была, но меньше, чем ожидали инвесторы.
@@ -61,11 +61,11 @@ x Wages have fallen by four percent, and so life has become harder.
 x The company announced no results at all, which frightened investors.
 ! «Прибыль была, но меньше, чем ожидали»: the market reacted to the gap between hope and result, not to a loss.
 
-[infer] Сосед пять лет копил на машину. Когда он накопил нужную сумму, машина стоила уже в полтора раза дороже.
-= Our neighbor saved for a car for five years. When he had saved up the necessary sum, the car already cost one and a half times as much.
-? What does the story show?
-+ Prices rose faster than he could save, so the goal moved away from him.
-~ His savings were no longer enough.
-- He bought the car as planned.
-x The car had become cheaper.
-! «Нужную сумму» was the old price; by then the new price was half as much again.
+[infer] Год назад доллар стоил девяносто рублей, теперь — сто. Ноутбук, который привозят из-за границы, за это время подорожал, хотя в долларах его цена не изменилась.
+= A year ago a dollar cost ninety rubles; now it costs a hundred. A laptop imported from abroad has become more expensive over that time, although its price in dollars has not changed.
+? What does the text suggest?
++ The ruble's fall alone made the imported laptop cost more.
+~ Imported goods now cost more in rubles.
+- The maker raised the laptop's price.
+x The laptop now costs less.
+! «В долларах его цена не изменилась» rules out the maker; the change from ninety rubles to a hundred explains the rise.

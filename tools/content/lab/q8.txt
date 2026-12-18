@@ -2,7 +2,7 @@
 = The shirt costs twelve dollars, and the tie eight. Ivan has twenty dollars.
 ? Can Ivan buy both things?
 + Yes: together they cost exactly twenty dollars.
-~ Yes, he has enough.
+~ He has more than either thing costs.
 - No: he needs two dollars more.
 x No: with twenty dollars he can afford only the tie.
 ! Twelve plus eight is twenty, which is what he has, with nothing left over.
@@ -10,15 +10,15 @@ x No: with twenty dollars he can afford only the tie.
 [cause] — У вас есть коричневые ботинки? — Нет, только чёрные. — Спасибо, чёрные у меня уже есть.
 = "Do you have brown boots?" "No, only black ones." "Thank you, I already have black ones."
 ? Why does the customer not buy anything?
-+ He wants brown boots, and the shop has only black, which he owns already.
-~ The shop does not have what he wants.
-- The boots are too expensive.
-x The shop has no boots at all.
-! The shop has black ones only; his last line explains why those are no use to him. Price is never mentioned.
++ He wants brown boots, and the store has only black, which he owns already.
+~ The store does not have what he wants.
+- The black boots are too expensive for him.
+x The store has no boots at all.
+! The store has black ones only; his last line explains why those are no use to him. Price is never mentioned.
 
-[detail] Магазин работает во вторник, в среду и в четверг. В понедельник и в воскресенье он закрыт.
-= The shop is open on Tuesday, Wednesday and Thursday. On Monday and on Sunday it is closed.
-? On which days is the shop said to be closed?
+[detail] Магазин работает во вторник, в сре'ду и в четверг. В понедельник и в воскресенье он закрыт.
+= The store is open on Tuesday, Wednesday and Thursday. On Monday and on Sunday it is closed.
+? On which days is the store said to be closed?
 + On Monday and on Sunday.
 ~ On two days of the week.
 - On Tuesday and on Thursday.
@@ -31,7 +31,7 @@ x On Wednesday.
 + It costs too much.
 ~ She has chosen another one.
 - It is not beautiful.
-x The shop does not have it.
+x The store does not have it.
 ! «Тоже красивое, но очень дорогое»: she likes it, and the price decides.
 
 [infer] — Сколько стоят эти брюки? — Пятнадцать долларов. — А те? — Те сто'ят десять, но они очень большие.
@@ -47,7 +47,25 @@ x They are an ugly color.
 = This is my sweater, and this is your jacket. It is new and fashionable.
 ? What is new and fashionable?
 + The jacket.
-~ One of the two pieces of clothing.
+~ Something to wear.
 - The sweater.
 x Both.
 ! «Она новая» is feminine, like «куртка»; «свитер» is masculine.
+
+[detail] — Покажите, пожалуйста, это пальто. — Зелёное? — Нет, коричневое. — Пожалуйста. Оно стоит двадцать долларов.
+= "Show me that overcoat, please." "The green one?" "No, the brown one." "Here you are. It costs twenty dollars."
+? Which coat does the customer want to see?
++ The brown one.
+~ An overcoat.
+- The green one.
+x A sports coat.
+! «Зелёное? — Нет, коричневое». The coat is a «пальто», not a «пиджак».
+
+[seq] В понедельник Анна купила брюки, во вторник — ботинки, а в субботу — платье.
+= On Monday Anna bought pants, on Tuesday boots, and on Saturday a dress.
+? What did Anna buy last?
++ A dress, on Saturday.
+~ Something to wear.
+- Pants, on Monday.
+x Boots, on Saturday.
+! «В понедельник… во вторник… а в субботу — платье»: Saturday is the last day named.

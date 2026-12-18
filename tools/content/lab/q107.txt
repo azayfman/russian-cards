@@ -25,14 +25,14 @@ x He is evading service.
 x Twelve months.
 ! From November to July is eight months served; twelve minus eight leaves four.
 
-[tone] В инструкции сказано: «Пароль должен содержать не менее двенадцати знаков. Менять каждый месяц. Не записывать». Половина офиса хранит его на бумажке под клавиатурой.
+[main] В инструкции сказано: «Пароль должен содержать не менее двенадцати знаков. Менять каждый месяц. Не записывать». Половина офиса хранит его на бумажке под клавиатурой.
 = The instructions say: "The password must contain no fewer than twelve characters. Change every month. Do not write down." Half the office keeps it on a slip of paper under the keyboard.
 ? What is the point of the last sentence?
 + Rules too strict to follow end by defeating their own purpose.
 ~ The staff do not follow the instructions.
 - The staff are well trained in security and follow every single rule.
 x The instructions do not go far enough.
-! The slip of paper under the keyboard is the direct result of «не записывать»: the stricter the rule, the worse the practice.
+! Rules nobody can remember (twelve characters, changed every month) get written down, breaking «не записывать»: the stricter the rule, the worse the practice.
 
 [vocab] Офицера обвиняют в разглашении государственной тайны.
 = The officer is accused of disclosing a state secret.
@@ -47,19 +47,19 @@ x Refusing to carry out an order.
 = The weakest point of any security system is the human being. A cipher can be made reliable, but one employee who opens a letter from "the boss" and clicks on a link is enough.
 ? What is the main point?
 + Technical protection fails when a single person is tricked.
-~ People are the weak point of security.
+~ Ciphers can be made reliable.
 - Ciphers can never be made reliable.
 x Employees should not read their mail at work at all, for safety's sake.
 ! The first sentence states the thesis; the second concedes that ciphers can be strong and shows how one click undoes them.
 
-[detail] Призывники проходят медицинскую комиссию в военкомате. Тех, кто признан годным, отправляют в части; остальные получают отсрочку или освобождение.
-= Draftees go before a medical board at the conscription office. Those found fit are sent to units; the rest receive a deferment or an exemption.
-? What happens to draftees who are not found fit?
-+ They are deferred or exempted from service.
-~ They are not sent to units.
-- They are sent to other units for lighter duties.
-x They are fined.
-! «Остальные получают отсрочку или освобождение»: two possible outcomes, neither of which is service.
+[detail] Мошенники звонят от имени банка и просят назвать код из СМС, «чтобы защитить ваш счёт». Банк никогда не просит этот код: тот, кто его спрашивает, — не банк.
+= Swindlers call in the bank's name and ask for the code from a text message, "to protect your account". The bank never asks for this code: whoever asks for it is not the bank.
+? According to the text, how can you tell that the call is not from the bank?
++ The caller asks for the code from the text message.
+~ Something in the request gives it away.
+- The caller says the account is in danger.
+x The call comes at night.
+! «Банк никогда не просит этот код»: asking for it is the sign. Talk of protecting the account is what the swindlers say, and the time of the call is never mentioned.
 
 [infer] Агент двадцать лет прожил под чужим именем. Когда его раскрыли, соседи сказали журналистам: «Тихий человек. Всегда здоровался».
 = The agent lived for twenty years under an assumed name. When he was exposed, the neighbors told journalists: "A quiet man. He always said hello."

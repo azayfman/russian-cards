@@ -1,4 +1,4 @@
-[detail] Анна хотела купить зимнюю куртку, но в магазине были только шубы и дублёнки. Продавец сказал, что куртки будут в понедельник.
+[cause] Анна хотела купить зимнюю куртку, но в магазине были только шубы и дублёнки. Продавец сказал, что куртки будут в понедельник.
 = Anna wanted to buy a winter jacket, but the store had only fur coats and sheepskin coats. The salesman said the jackets would be in on Monday.
 ? Why did Anna leave without a jacket?
 + The store had no jackets in stock that day.
@@ -20,10 +20,10 @@ x The store has never had this bag in black at any time.
 = The scarf costs five hundred rubles, and the gloves two hundred rubles more. Marina has only six hundred rubles.
 ? What can Marina afford?
 + Only the scarf, with a hundred rubles to spare.
-~ The scarf.
+~ Something under six hundred rubles.
 - Either one of the two things, but not both together.
 x The gloves, but not the scarf.
-! The gloves cost 500 + 200 = 700, more than her 600. So it is the scarf alone, and 100 is left. "The scarf" is true but says less; "either one" fails because the gloves are out of reach.
+! The gloves cost 500 + 200 = 700, more than her 600. So it is the scarf alone, and 100 is left. "Something under six hundred rubles" is true but does not say what; "either one" fails because the gloves are out of reach.
 
 [main] Раньше мой брат покупал одежду только на рынке: там всё стоит меньше. Теперь он работает в банке, носит костюм и галстук и делает покупки в дорогих магазинах.
 = My brother used to buy clothes only at the market: everything costs less there. Now he works in a bank, wears a suit and tie and shops in expensive stores.
@@ -41,7 +41,7 @@ x The brother still buys his clothes at the market.
 ~ There was a problem that had nothing to do with its look or its warmth.
 - It was a good coat, but it cost too much.
 x It was not warm enough.
-! Everything before «но» is praise, including the price; the reason comes after it: no size. The second choice is true but never names the problem.
+! Everything before «но» is praise, including the price; the reason comes after it: no size. "A problem that had nothing to do with its look" is true but never names it.
 
 [tone] — Смотри, какая шуба! Всего девятьсот тысяч! — «Всего»? Честно говоря, моя машина стоит меньше.
 = "Look, what a fur coat! Only nine hundred thousand!" "'Only'? Frankly, my car costs less."
@@ -65,7 +65,7 @@ x He thought for a long time and left.
 = Nina has two sisters. The older one lives in Moscow, and the younger one is still at school. The younger one loves fashion, and Nina often buys her magazines.
 ? Who gets the magazines?
 + The younger sister, the one still at school.
-~ One of Nina's sisters.
+~ A member of Nina's family.
 - The older sister, the one who lives in Moscow.
 x Nina buys them for herself.
 ! «Ей» points back to «младшая», the subject of the same sentence. "One of her sisters" is true and useless.
@@ -86,7 +86,7 @@ x The jacket is a little too big.
 ~ To tell people that winter coats cost less.
 - To announce that winter clothing is now cheaper for good.
 x To tell customers the store is closed on the weekend.
-! «Только в субботу и воскресенье» limits the offer to two days, which is the whole point of the notice. The second choice is true but leaves out the time limit; the third contradicts it.
+! «Только в субботу и воскресенье» limits the offer to two days, which is the whole point of the notice. "Winter coats cost less" is true but leaves out the time limit; "cheaper for good" contradicts it.
 
 [infer] Марина носит эту дублёнку уже восемь лет. Подруги говорят, что это не модно, а она отвечает: «Зато тепло».
 = Marina has been wearing this sheepskin coat for eight years. Her friends say it is not fashionable, and she answers: "But it is warm."
@@ -104,7 +104,7 @@ x She plans to buy a new, fashionable coat.
 ~ On the same floor as the men's department.
 - On the second floor only.
 x On the first floor, next to the children's things.
-! «На втором и на третьем» names two floors. The third floor is shared with the men's department, so the second choice is true but gives only half of the answer.
+! «На втором и на третьем» names two floors. The third floor is shared with the men's department, so "the same floor as the men's department" is true but gives only half of the answer.
 
 [detail] Виктор читал книгу всю неделю, но не прочитал. Анна прочитала её за два дня.
 = Viktor was reading the book all week but did not finish it. Anna read it in two days.
@@ -113,7 +113,7 @@ x On the first floor, next to the children's things.
 ~ Anna spent less time on the book than Viktor.
 - Viktor needed a week to finish the book.
 x Neither of them finished the book.
-! «Читал» is the process; «не прочитал» says there was no result. «Прочитала за два дня» is a finished result. The third choice turns Viktor's week of reading into a finished book.
+! «Читал» is the process; «не прочитал» says there was no result. «Прочитала за два дня» is a finished result. "Viktor needed a week to finish" turns his week of reading into a finished book.
 
 [infer] — Можно Сергея? — Его нет, он будет после обеда. — А Марина? — Её сегодня не будет.
 = "May I speak to Sergei?" "He is not here, he will be in after lunch." "And Marina?" "She will not be in today."
@@ -122,7 +122,7 @@ x Neither of them finished the book.
 ~ Neither of them is there right now.
 - Both of them will be back after lunch.
 x Neither Sergei nor Marina works there any longer, so nobody can help him.
-! «Его нет» is about now; «будет после обеда» promises his return. «Её сегодня не будет» rules Marina out for the whole day. The second choice is true but misses the difference between them.
+! «Его нет» is about now; «будет после обеда» promises his return. «Её сегодня не будет» rules Marina out for the whole day. "Neither of them is there right now" is true but misses the difference between them.
 
 [cause] Мы хотели пообедать в кафе в торговом центре, но там не было свободного места. Поэтому мы купили бутерброды и пообедали в парке.
 = We wanted to have lunch in the café in the shopping center, but there was no free seat there. So we bought sandwiches and had lunch in the park.
@@ -134,7 +134,7 @@ x They had wanted to eat in the park from the start.
 ! «Не было свободного места» is the cause and «поэтому» marks the result. The café was open, only full.
 
 [num] В магазине три этажа. На первом продают обувь, на втором — одежду, а на третьем — кафе. Мы купили ботинки и пошли пить кофе.
-= The shop has three floors. On the first they sell footwear, on the second clothes, and on the third there is a café. We bought boots and went for coffee.
+= The store has three floors. On the first they sell footwear, on the second clothes, and on the third there is a café. We bought boots and went for coffee.
 ? How many floors did they go up after buying the boots?
 + Two.
 ~ More than one.
@@ -152,17 +152,17 @@ x The coat is not for sale.
 ! «Это уже со скидкой»: «уже» means the discount has been counted in.
 
 [cause] У Олега нет новой куртки не потому, что нет денег. У него нет времени ходить по магазинам.
-= Oleg has no new jacket, and not because he has no money. He has no time to go around the shops.
+= Oleg has no new jacket, and not because he has no money. He has no time to go shopping.
 ? Why has Oleg not bought a new jacket?
 + He has no time for shopping.
-~ He has not got around to it.
+~ He hasn't gotten around to it.
 - He has no money.
 x He does not need a jacket.
 ! «Не потому, что нет денег» removes money; the second sentence names what he lacks.
 
 [detail] Магазин работает с десяти до девяти без обеда. В воскресенье он закрывается на два часа раньше.
-= The shop is open from ten to nine with no lunch break. On Sunday it closes two hours earlier.
-? When does the shop close on Sunday?
+= The store is open from ten to nine with no lunch break. On Sunday it closes two hours earlier.
+? When does the store close on Sunday?
 + At seven in the evening.
 ~ Earlier than on other days.
 - At nine in the evening.
@@ -188,10 +188,10 @@ x The speaker has not seen the suit.
 ! A plain «да» would have been easy. Turning the question back to the owner is a polite no.
 
 [ref] У Виктора два брата. У старшего три магазина, а у младшего нет ни одного: он врач.
-= Viktor has two brothers. The elder has three shops, and the younger has not a single one: he is a doctor.
+= Viktor has two brothers. The elder has three stores, and the younger has not a single one: he is a doctor.
 ? Who is the doctor?
 + Viktor's younger brother.
-~ One of Viktor's brothers.
+~ A relative of Viktor's.
 - Viktor's elder brother.
 x Viktor himself.
 ! «Он врач» follows the colon after «у младшего нет ни одного» and explains it.
@@ -206,19 +206,19 @@ x Both pairs are too small.
 ! «Малы» is too small and «велики» too big; price is not mentioned.
 
 [main] В интернете одежда стоит дешевле, но её нельзя примерить. В магазине примерить можно, но там дороже. Поэтому многие сначала идут в магазин, а покупают потом в интернете.
-= Clothes cost less on the internet, but they cannot be tried on. In a shop they can be tried on, but it is more expensive there. So many people go to the shop first and then buy on the internet.
+= Clothes cost less on the internet, but they cannot be tried on. In a store they can be tried on, but it is more expensive there. So many people go to the store first and then buy on the internet.
 ? What do many shoppers do, according to the text?
-+ Try clothes on in a shop and then buy them more cheaply online.
-~ Use both the shop and the internet.
-- Buy only in shops.
-x Buy everything online without ever trying anything on in a shop first.
-! «Поэтому» joins the two halves: the shop for trying on, the internet for the price.
++ Try clothes on in a store and then buy them more cheaply online.
+~ Use both the store and the internet.
+- Buy only in stores.
+x Buy everything online without ever trying anything on in a store first.
+! «Поэтому» joins the two halves: the store for trying on, the internet for the price.
 
 [infer] Муж сказал, что идёт в магазин на пять минут, только за хлебом. Вернулся он через два часа с новой удочкой. Хлеба он не купил.
-= My husband said that he was going to the shop for five minutes, just for bread. He came back two hours later with a new fishing rod. He did not buy any bread.
+= My husband said that he was going to the store for five minutes, just for bread. He came back two hours later with a new fishing rod. He did not buy any bread.
 ? What happened?
-+ He was distracted by something he wanted more and forgot what he had gone for.
++ Something he wanted more made him forget the bread.
 ~ He did not do what he had said.
-- The shop had no bread.
+- The store had no bread, so he bought something else.
 x He was gone five minutes.
 ! Five minutes became two hours and bread became a fishing rod; nothing says the bread had run out.

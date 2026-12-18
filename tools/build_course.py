@@ -165,12 +165,24 @@ def strip_notes(ru):
     s = re.sub(r'\+\s*(?:Acc|Gen|Dat|Prep|Instr?|Inst|Nom|Inf|inf|infinitive)\.?', ' ', s)
     s = re.sub(r'\b(?:Acc|Gen|Dat|Prep|Instr?|Nom)\.\s*\+', ' ', s)
     return re.sub(r'\s+', ' ', s).strip(' .!?…,;:-–')
+PREP = r'(?:в|во|на|с|со|за|от|из|для|к|о|об|по|у|про|против|перед|между|над|под|через|без)'
+_NUM = r'(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion)'
+NUMW = r'(?:a |one )?' + _NUM + r'(?:[\s-]+(?:and )?' + _NUM + r')*(?:,\s*[\d\s]+)?'
+def verb_split(ru, low=True):
+    """The parts of a verb entry, with what follows a ';' or ',' (more government) and a trailing preposition cut off:
+    'применять / применить для + Gen.' -> ['применять', 'применить']; 'внедряться / внедриться в + Acc.; на + Acc.' likewise."""
+    s = re.split(r'\s*[;,]\s*', strip_notes(ru).lower() if low else strip_notes(ru))[0]
+    parts = [re.sub(r'(?:\s+' + PREP + r')+$', '', p.strip()) for p in re.split(r'\s*(?:/|–| - )\s*', s) if p.strip()]
+    return [p for p in parts if p]
 def verb_parts(ru):
-    """Infinitives of a pure verb entry ('делать / сделать', 'ходить – идти / пойти'), else []."""
-    s = strip_notes(ru).lower()
-    parts = [p.strip() for p in re.split(r'\s*(?:/|–| - )\s*', s) if p.strip()]
+    """Infinitives of a pure verb entry ('делать / сделать', 'ходить – идти / пойти', 'встречаться с / встретиться с'), else []."""
+    parts = verb_split(ru)
     if parts and all(INF.match(p) for p in parts): return parts
     return []
+def phrase_verbs(ru):
+    """Infinitives that open each part of a phrase entry ('сажать / посадить в тюрьму', 'предъявлять / предъявить обвинение'), else []."""
+    firsts = [p.split()[0] for p in verb_split(ru)]
+    return firsts if firsts and all(INF.match(f) for f in firsts) and len(set(firsts)) == len(firsts) else []
 def or_pick(table, word):
     """Dictionary row for a headword; prefer the row whose stress matches the book."""
     rows = LEM[table].get(orlib.key(word))
@@ -185,15 +197,26 @@ def head(ru):
     return s
 DICT_N, DICT_A = {}, {}
 CASES = ['nom', 'gen', 'dat', 'acc', 'inst', 'prep']
-def one(s): return orlib.acc((s or '').split(',')[0].split(';')[0].strip())
+def mono(f): return f.replace(A, '') if f and orlib.nvow(f) == 1 else f      # a word of one syllable carries no stress mark
+def one(s):
+    """The first form of a dictionary cell. Variants are split on , ; // / and spaces; OpenRussian's markup is dropped:
+    a backtick (secondary stress) and a form starred as hypothetical («*све́ты»), which counts as no form."""
+    s = re.split(r'\s*(?://|[,;/])\s*|\s+', (s or '').replace('`', '').strip())[0]
+    return '' if s.startswith('*') else mono(orlib.acc(s))
+def starred(s): return (s or '').strip().startswith('*')
 def tag(e):
     ru, en = e['ru'], e['en']
     vp = verb_parts(ru)
     if vp and (re.search(r'(?:^|[:;(]\s*)to [a-z(]', en.lower()) or '(verb' in en): e['pos'] = 'v'; e['verbs'] = vp; return
     h = head(ru)
-    if re.fullmatch(r'[\d\s,.–-]+(?:st|nd|rd|th)?', en) or re.fullmatch(r'\d+(?:st|nd|rd|th)', en): e['pos'] = '#'
-    if ' ' in h or not re.fullmatch(r'[а-яёА-ЯЁ́-]+', h):
-        e.setdefault('pos', 'p'); return
+    if re.fullmatch(r'[\d\s,.–-]+', en) or re.fullmatch(NUMW, en.lower()):      # a cardinal: no gender, and no noun table unless it declines like a noun
+        e['pos'] = '#'
+        if orlib.key(head(ru)) not in ('нуль', 'ноль', 'тысяча', 'миллион', 'миллиард'): return
+    pv = phrase_verbs(ru)
+    if ' ' in h or not re.fullmatch(r'[а-яёА-ЯЁ́-]+', h) or h.endswith('-'):
+        e.setdefault('pos', 'o' if h.endswith('-') else 'p')      # «пол-» (half) is a prefix, not the noun «пол»
+        if len(pv) > 1 and ' ' in h and all(or_pick('verbs', v) for v in pv): e['verbs'] = pv; e['vph'] = 1      # «сдава́ть экза́мен / сдать экза́мен»: both verbs get a table
+        return
     # A word the dictionary lists both as an adjective and as a noun (зелёный, русский, больной) is the adjective,
     # unless the entry itself says it names a person or thing.
     adj_too = re.search(r'(ый|ий|ой)$', orlib.key(h)) and or_pick('adjectives', h)
@@ -213,7 +236,10 @@ def tag(e):
         if any(any(x) for x in decl):
             DICT_A[k] = [one(r['comparative']), [one(r['short_' + g]) for g in ('m', 'f', 'n', 'pl')], decl]
         return
-    if h.lower() not in ('пусть',) and or_pick('verbs', h): e.setdefault('pos', 'v'); e['verbs'] = [h.lower()]; return
+    if h.lower() not in ('пусть',) and or_pick('verbs', h):
+        e.setdefault('pos', 'v'); e['verbs'] = [h.lower()]
+        if len(pv) > 1 and pv[0] == h.lower() and all(or_pick('verbs', v) for v in pv): e['verbs'] = pv; e['vph'] = 1      # «сажа́ть / посади́ть в тюрьму́»: the perfective too
+        return
     e.setdefault('pos', 'o')
 for n in VOC:
     for kind in ('v', 'x'):
@@ -247,31 +273,38 @@ def or_verb(inf_acc):
 def split_en(en, n):
     parts = [p.strip() for p in en.split(' / ')]
     return parts if len(parts) == n else [en] * n
-for n in sorted(VOC):
-    for kind in ('v', 'x'):
+VPH = set()                          # verbs met only in a phrase («сажа́ть / посади́ть в тюрьму́»): the phrase's gloss is not the verb's
+for phrase in (False, True):          # plain verb entries first, so a verb they name keeps their gloss
+    for n in sorted(VOC):
+        for kind in ('v', 'x'):
+            for e in VOC[n][kind]:
+                vs = e.get('verbs')
+                if not vs or bool(e.get('vph')) != phrase: continue
+                accs = [p.split()[0] for p in verb_split(e['ru'], False)]
+                ens = split_en(e['en'], len(vs))
+                for i, inf in enumerate(vs):
+                    k = orlib.bare(inf)
+                    if k in VB or any(m[1] == inf for m in missing): continue
+                    o = old['vb'].get(k)
+                    v = dict(MANUAL[k]) if k in MANUAL else or_verb(accs[i] if i < len(accs) else inf)
+                    if o:
+                        o = dict(o)
+                        for kk in ('np', 'pa', 'im'):
+                            o[kk] = [x.replace('ё' + A, 'ё') if x else x for x in o.get(kk, [])]
+                        o['i'] = o['i'].replace('ё' + A, 'ё'); VB[k] = o
+                    elif v:
+                        v.setdefault('en', ens[i]); VB[k] = v
+                        if phrase: VPH.add(k)
+                    else:
+                        missing.append((n, inf, e['ru']))
+# a verb's home is the first lesson whose official list names it; a verb named only in "come across" lists is homed there (vx)
+VX = {}
+for kind, L in (('v', VL), ('x', VX)):
+    for n in sorted(VOC):
         for e in VOC[n][kind]:
-            vs = e.get('verbs')
-            if not vs: continue
-            s = strip_notes(e['ru']); accs = [p.strip() for p in re.split(r'\s*(?:/|–| - )\s*', s) if p.strip()]
-            ens = split_en(e['en'], len(vs))
-            for i, inf in enumerate(vs):
+            for inf in e.get('verbs') or []:
                 k = orlib.bare(inf)
-                if kind == 'v': VL.setdefault(n, [])
-                if k in VB:
-                    if kind == 'v' and k not in VL[n] and not any(k in VL[m] for m in VL if m < n): VL[n].append(k)
-                    continue
-                o = old['vb'].get(k)
-                v = dict(MANUAL[k]) if k in MANUAL else or_verb(accs[i] if i < len(accs) else inf)
-                if o:
-                    o = dict(o)
-                    for kk in ('np', 'pa', 'im'):
-                        o[kk] = [x.replace('ё' + A, 'ё') if x else x for x in o.get(kk, [])]
-                    o['i'] = o['i'].replace('ё' + A, 'ё'); VB[k] = o
-                elif v:
-                    v['en'] = ens[i]; VB[k] = v
-                else:
-                    missing.append((n, inf, e['ru'])); continue
-                if kind == 'v': VL[n].append(k)
+                if k in VB and not any(k in ks for ks in list(VL.values()) + list(VX.values())): L.setdefault(n, []).append(k)
 # partners that exist as verbs in the course
 for k, v in VB.items():
     if v.get('p') and v['p'] not in VB: v.pop('p')
@@ -328,7 +361,7 @@ def row(e, kind):
 course = {'v': 3, 'built': datetime.date.today().isoformat(), 'mods': MODS, 'lessons': LESS,
           'vocab': {n: [row(e, 0) for e in VOC[n]['v']] for n in sorted(VOC)},
           'extra': {n: [row(e, 2) for e in VOC[n]['x']] for n in sorted(VOC) if VOC[n]['x']},
-          'verbs': VB, 'vl': {n: VL[n] for n in sorted(VL) if VL[n]}}
+          'verbs': VB, 'vl': {n: VL[n] for n in sorted(VL) if VL[n]}, 'vx': {n: VX[n] for n in sorted(VX)}}
 os.makedirs(REPO + '/data', exist_ok=True)
 json.dump(course, io.open(REPO + '/data/course.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 used_n = {e['lem'] for n in VOC for k in ('v', 'x') for e in VOC[n][k] if e.get('pos') in ('n', '#') and e.get('lem') in DICT_N}
@@ -348,3 +381,4 @@ if 'pos' in REPORT:
         for e in VOC[n]['v']:
             if e.get('pos') == 'o': print('  other L%s:' % n, e['ru'], '=', e['en'])
 if 'fills' in REPORT: print(sorted(set(fills)))
+if 'vph' in REPORT: print(sorted((k, VB[k]['en']) for k in VPH))

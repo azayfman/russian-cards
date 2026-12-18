@@ -92,11 +92,11 @@
 Они десять лет {копили|копить / накопить} на дом. = They saved for a house for ten years.
 Фермер {поставил|поставлять / поставить} магазину тонну овощей. = The farmer supplied the shop with a ton of vegetables.
 Раньше завод {поставлял|поставлять / поставить} машины за рубеж. = The factory used to supply machines abroad.
-В прошлом году завод {произвёл|производить / произвести} десять тысяч тракторов. = Last year the factory produced ten thousand tractors.
+За прошлый год завод {произвёл|производить / произвести} десять тысяч тракторов. = Over the past year the factory turned out ten thousand tractors.
 Этот завод сто лет {производил|производить / произвести} автомобили. = This factory made cars for a hundred years.
 Семья {взяла|брать / взять} ипотеку на двадцать лет. = The family took out a mortgage for twenty years.
 Он часто {брал|брать / взять} деньги в долг. = He often borrowed money.
-Мы {заплатили|платить / заплатить} наличными. = We paid in cash.
+Мы {заплатили~платили|платить / заплатить} наличными. = We paid in cash.
 За год цены {выросли|расти / вырасти} на десять процентов. = Over the year prices rose by ten percent.
 Цены {росли|расти / вырасти} каждый месяц. = Prices went up every month.
 Банк {снизил|снижать / снизить} ставку по ипотеке. = The bank lowered its mortgage rate.
@@ -106,7 +106,7 @@
 Он всегда {тратил|тратить / потратить} больше, чем зарабатывал. = He always spent more than he earned.
 В этом году фермеры {собрали|собирать / собрать} хороший урожай. = This year the farmers gathered a good harvest.
 Не {берите|брать / взять} кредит, если не можете его вернуть. = Do not take out a loan if you cannot repay it.
-{Вложите|вкладывать / вложить} деньги в недвижимость. = Put your money into real estate.
+{Вложите~Вкладывайте|вкладывать / вложить|Вкладываете, Вложишь, Вкладывали} деньги в недвижимость. = Put your money into real estate.
 Банку удалось {повысить|повышать / повысить} прибыль. = The bank managed to raise its profit.
 За пять лет семья {накопила|копить / накопить} на квартиру. = In five years the family saved up for an apartment.
 Они долго {копили|копить / накопить} деньги на дом. = They saved money for a house for a long time.
@@ -131,7 +131,7 @@
 Мы {заплатим|заплатить} завтра. = We will pay tomorrow.
 Прибыль {растёт|расти} третий год. = Profit has been growing for three years.
 Цены {растут|расти} быстрее, чем зарплаты. = Prices are rising faster than wages.
-В прошлом году объём сделок {рос|расти|рости, росла, росли} медленно. = Last year the volume of deals grew slowly.
+В прошлом году объём сделок {рос|расти|рости', росла, росли} медленно. = Last year the volume of deals grew slowly.
 Ставка {росла|расти|рос, росло, росли} два года. = The rate rose for two years.
 Я {возьму|взять} кредит в другом банке. = I will take out a loan at another bank.
 Банк {снизит|снизить} ставку. = The bank will lower the rate.
@@ -148,29 +148,29 @@
 Они {вкладывают|вкладывать} прибыль в новое оборудование. = They put their profit into new equipment.
 
 # part109 | Produced, invested, concluded | The long participle agrees with its noun: {товары, произведённые в России}; {деньги, вложенные в акции}. The short form is the predicate: {сделка заключена}, {урожай собран}.
-Товары, {произведённые|произвести|произведшие, произведённых, произведённым} в России, продают в сорока странах. = Goods made in Russia are sold in forty countries.
-Деньги, {вложенные|вложить|вложившие, вложенных, вложенным} в акции, принесли прибыль. = The money invested in shares brought a profit.
-Зерно, {поставляемое|поставлять|поставляющее, поставляемый, поставляемого} за рубеж, проверяют дважды. = Grain supplied abroad is checked twice.
+Товары, {произведённые|произвести|произве'дшие, произведённых, произведённым} в России, продают в сорока странах. = Goods made in Russia are sold in forty countries.
+Деньги, {вло'женные|вложить|вложи'вшие, вло'женных, вло'женным} в акции, принесли прибыль. = The money invested in shares brought a profit.
+Зерно, {поставля'емое|поставлять|поставля'ющее, поставля'емый, поставля'емого} за рубеж, проверяют дважды. = Grain supplied abroad is checked twice.
 Компания, {производящая|производить|производящий, производящую, произведённая} автомобили, открыла новый завод. = The company that makes cars has opened a new factory.
-Кредит, {взятый|взять|взявший, взятая, взятого} в банке, нужно вернуть за пять лет. = The loan taken out at the bank must be repaid in five years.
-Сбережения, {накопленные|накопить|накопившие, накопленных, накопленным} за десять лет, лежат в банке. = The savings built up over ten years are in the bank.
-Сделка, {заключённая|заключить|заключившая, заключённый, заключённую} вчера, выгодна обеим сторонам. = The deal concluded yesterday is good for both sides.
-Предприниматель, {вложивший|вложить|вложившая, вложившего, вложенный} деньги в завод, не ошибся. = The entrepreneur who put money into the factory was not mistaken.
-Мы говорили о фермерах, {собравших|собрать|собравшие, собравшим, собранных} рекордный урожай. = We spoke of the farmers who had gathered a record harvest.
-Банк помогает семьям, {взявшим|взять|взявшие, взявших, взятым} ипотеку. = The bank helps families that have taken out a mortgage.
+Кредит, {взя'тый|взять|взя'вший, взя'тая, взя'того} в банке, нужно вернуть за пять лет. = The loan taken out at the bank must be repaid in five years.
+Сбережения, {нако'пленные|накопить|накопи'вшие, нако'пленных, нако'пленным} за десять лет, лежат в банке. = The savings built up over ten years are in the bank.
+Сделка, {заключённая|заключить|заключи'вшая, заключённый, заключённую} вчера, выгодна обеим сторонам. = The deal concluded yesterday is good for both sides.
+Предприниматель, {вложи'вший|вложить|вложи'вшая, вложи'вшего, вло'женный} деньги в завод, не ошибся. = The entrepreneur who put money into the factory was not mistaken.
+Мы говорили о фермерах, {собра'вших|собрать|собра'вшие, собра'вшим, собранных} рекордный урожай. = We spoke of the farmers who had gathered a record harvest.
+Банк помогает семьям, {взя'вшим|взять|взя'вшие, взя'вших, взя'тым} ипотеку. = The bank helps families that have taken out a mortgage.
 Сделка {заключена|заключить|заключён, заключено, заключены}. = The deal has been concluded.
-Кредит {выплачен|выплатить|выплачена, выплачено, выплачены} полностью. = The loan has been paid off in full.
-Урожай {собран|собрать|собрана, собрано, собраны} вовремя. = The harvest has been gathered on time.
-Деньги {вложены|вложить|вложен, вложена, вложено} в недвижимость. = The money has been put into real estate.
-Товар {поставлен|поставить|поставлена, поставлено, поставлены} в срок. = The goods were delivered on time.
-Акции {проданы|продать|продан, продана, продано} с прибылью. = The shares were sold at a profit.
+Кредит {вы'плачен|выплатить|вы'плачена, вы'плачено, вы'плачены} полностью. = The loan has been paid off in full.
+Урожай {собран|собрать|собрана', со'брано, со'браны} вовремя. = The harvest has been gathered on time.
+Деньги {вло'жены|вложить|вло'жен, вло'жена, вло'жено} в недвижимость. = The money has been put into real estate.
+Товар {поставлен|поставить|поставлена, поста'влено, поставлены} в срок. = The goods were delivered on time.
+Акции {проданы|продать|продан, продана', про'дано} с прибылью. = The shares were sold at a profit.
 Ставка {снижена|снизить|снижен, снижено, снижены} до семи процентов. = The rate has been lowered to seven percent.
-Цены {повышены|повысить|повышен, повышена, повышено} на десять процентов. = Prices have been raised by ten percent.
-Зерно, {поставленное|поставить|поставленный, поставленного, поставившее} в прошлом месяце, уже продано. = The grain delivered last month has already been sold.
-Сделка, {заключённая|заключить|заключённый, заключённую, заключившая} вчера, принесёт прибыль. = The deal concluded yesterday will bring a profit.
-Мы говорим о деньгах, {накопленных|накопить|накопленные, накопленным, накопившие} за десять лет. = We are talking about the money saved up over ten years.
-Предприниматель, {вложивший|вложить|вложившего, вложившему, вложенный} деньги в землю, не ошибся. = The entrepreneur who put his money into land was not mistaken.
-Пшеница, {произведённая|произвести|произведённый, произведённую, произведшая} в этом году, идёт на экспорт. = The wheat produced this year goes for export.
+Цены {повы'шены|повысить|повышен, повы'шена, повы'шено} на десять процентов. = Prices have been raised by ten percent.
+Зерно, {поста'вленное|поставить|поста'вленный, поста'вленного, поста'вившее} в прошлом месяце, уже продано. = The grain delivered last month has already been sold.
+Сделка, {заключённая|заключить|заключённый, заключённую, заключи'вшая} вчера, принесёт прибыль. = The deal concluded yesterday will bring a profit.
+Мы говорим о деньгах, {нако'пленных|накопить|нако'пленные, нако'пленным, накопи'вшие} за десять лет. = We are talking about the money saved up over ten years.
+Предприниматель, {вложи'вший|вложить|вложи'вшего, вложи'вшему, вло'женный} деньги в землю, не ошибся. = The entrepreneur who put his money into land was not mistaken.
+Пшеница, {произведённая|произвести|произведённый, произведённую, произве'дшая} в этом году, идёт на экспорт. = The wheat produced this year goes for export.
 
 # adj109 | Выгодный, сельский, наличный | The adjective takes the gender, number and case of its noun.
 Это очень {выгодное|выгодный} предложение. = This is a very advantageous offer.

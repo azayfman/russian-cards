@@ -19,7 +19,7 @@
 До моря сто {километров|километр}. = It is a hundred kilometers to the sea.
 В городе нет {театров|театр}. = There are no theaters in the town.
 У нас нет {прогнозов|прогноз} на завтра. = We have no forecasts for tomorrow.
-В роте сто {солдат|солдат|солдатов, солдаты, солдатам}. = There are a hundred soldiers in the company.
+В роте сто {солдат|солдат|солда'тов, солдаты, солдатам}. = There are a hundred soldiers in the company.
 На столе пять {стаканов|стакан}. = There are five glasses on the table.
 В лесу много {грибов|гриб}. = There are many mushrooms in the forest.
 У неё много {вопросов|вопрос}. = She has many questions.
@@ -96,7 +96,7 @@
 Сколько {градусов|градус} сегодня? = How many degrees is it today?
 Большинство {людей|человек} любит лето. = Most people love summer.
 В горах зимой очень много {снега|снег}. = In the mountains there is a great deal of snow in winter.
-В этом году мало {осадков|осадки}. = There is little precipitation this year.
+В этом году мало {оса'дков|осадки}. = There is little precipitation this year.
 На небе столько {звёзд|звезда}! = There are so many stars in the sky!
 Большинство {жителей|житель} уже получило помощь. = Most of the residents have already received help.
 В реке мало {воды|вода}: была засуха. = There is little water in the river: there was a drought.
@@ -154,7 +154,7 @@
 Она любит {своих детей|свои дети}. = She loves her children.
 Мы искали {грибы|гриб} в лесу. = We were looking for mushrooms in the forest.
 Врачи лечат {людей|человек}. = Doctors treat people.
-Командир собрал {солдат|солдат|солдаты, солдатов, солдатам}. = The commander assembled the soldiers.
+Командир собрал {солдат|солдат|солдаты, солда'тов, солдатам}. = The commander assembled the soldiers.
 Я знаю {ваших братьев|ваши братья}. = I know your brothers.
 Мы видели {яркие звёзды|яркие звёзды}. = We saw bright stars.
 Он любит {домашних животных|домашние животные|домашние животные, домашним животным, домашними животными}. = He loves pets.
@@ -273,16 +273,16 @@
 Дождь то шёл, то {переставал|переставать / перестать}. = The rain kept starting and stopping.
 За лето сын очень {вырос|расти / вырасти}. = Over the summer our son grew a great deal.
 В этом саду раньше {росли|расти / вырасти} яблони. = Apple trees used to grow in this garden.
-Он {пообещал|обещать / пообещать|пообещала, пообещали, пообещать} прийти и пришёл. = He promised to come, and he came.
+Он {пообещал~обещал|обещать / пообещать|пообещала, пообещали, пообещать} прийти и пришёл. = He promised to come, and he came.
 Она много раз {обещала|обещать / пообещать}, но не приходила. = She promised many times but never came.
 Преподаватель {объяснил|объяснять / объяснить} правило, и все поняли. = The teacher explained the rule, and everyone understood.
 Он долго {объяснял|объяснять / объяснить}, но я ничего не понял. = He explained for a long time, but I understood nothing.
 Весь день спасатели {искали|искать / найти} людей. = The rescuers searched for people all day.
-Вечером спасатели {нашли|искать / найти} всех. = In the evening the rescuers found everyone.
+Только вечером спасатели {нашли|искать / найти} всех. = Only in the evening did the rescuers find everyone.
 Вчера он {получил|получать / получить} травму. = Yesterday he was injured.
 Как только дождь {перестал|переставать / перестать}, мы пошли гулять. = As soon as the rain stopped, we went for a walk.
 За десять лет здесь {выросло|расти / вырасти} большое дерево. = In ten years a big tree has grown up here.
-Он {вырос|расти / вырасти|выросла, выросли, вырасти} в маленьком посёлке. = He grew up in a small settlement.
+Он {вырос~рос|расти / вырасти|выросла, выросли, вырасти} в маленьком посёлке. = He grew up in a small settlement.
 
 # link | Чтобы, так как, пока не | {Чтобы} + infinitive: in order to. {Так как}: since, because. {Пока не}: until. | чтобы, так как, пока не
 Мы пошли в лес, {чтобы} собрать травы. = We went to the forest to gather herbs.

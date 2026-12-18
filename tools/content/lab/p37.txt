@@ -11,16 +11,16 @@
 = The extent of the damage has not yet been determined.
 * сводка — situation report; накануне — the day before; обрушиться — to strike; превышать — to exceed; предварительный — preliminary; пострадать — to be hurt; рыбак — fisherman; вышедший — who went out; числиться — to be listed; пропавший без вести — missing; вертолёт — helicopter; повреждён — damaged; сорвать — to tear off; электроснабжение — power supply; населённый пункт — settlement; в течение суток — within twenty-four hours; позволить — to permit; ливень — downpour; трасса — highway; режим чрезвычайной ситуации — state of emergency; горячая линия — hotline; пункт временного размещения — temporary accommodation center; ущерб — damage; определён — determined
 ? [infer] How firm is the promise to restore power within a day?
-+ Conditional: it holds only if the expected downpour does not interfere. // «Если позволит погода», and a new downpour is forecast.
-~ It is a promise, not a certainty. // True, but the report names the condition.
-- Firm: the power will be back in every house by Wednesday morning at the latest. // «Если позволит погода» makes it conditional.
-x There is no promise at all. // «Обещают в течение суток».
++ It depends on the weather. // «Если позволит погода», and a new downpour is forecast.
+~ Power is to be back within twenty-four hours. // True, but it leaves out the condition that makes the promise shaky.
+- It depends on clearing the fallen trees. // The condition is the weather; the trees block the highway.
+x There is no promise. // «Обещают в течение суток».
 ^ Восстановить его обещают в течение суток, если позволит погода
 ? [detail] What is known about the fisherman?
-+ He went out on the lake before the storm and has not been found; a helicopter is searching. // «Числится пропавшим без вести».
-~ He is missing. // True, but the report adds when he left and how he is being sought.
-- He was killed in the hurricane. // «Погибших нет»; he is listed as missing.
-x He is one of the two people in the hospital. // He is counted separately.
++ He is missing, and a helicopter is searching. // «Числится пропавшим без вести; его ищут с вертолёта».
+~ He went out on the lake on Monday afternoon. // True, but it leaves out what matters now: he has not been found.
+- He went out on the lake during the storm. // He went out on Monday afternoon; the hurricane struck that evening.
+x He was killed in the hurricane. // «Погибших нет»; he is listed as missing.
 ^ Один человек, рыбак, вышедший на озеро в понедельник днём, числится пропавшим без вести
 ? [num] How many of the injured did not need to stay in the hospital?
 + Nine. // Eleven hurt, two of them in the hospital.
@@ -29,16 +29,16 @@ x He is one of the two people in the hospital. // He is counted separately.
 x Two. // Those are the ones in the hospital.
 ^ пострадали одиннадцать человек, двое из них находятся в больнице
 ? [infer] Why should the casualty figures be treated as provisional?
-+ They are a first count as of eight in the morning, and a man is still missing. // «По предварительным данным на 8:00».
-~ The report calls them preliminary. // True, and the missing fisherman shows what could change.
++ They are only a first count, made at 8:00. // «По предварительным данным на 8:00».
+~ The report says the size of the damage is not yet known. // True, but that is about the damage; the casualty figures are the ones called «предварительным».
 - The authorities are hiding the real figures. // Nothing suggests concealment.
 x The hurricane has not yet reached the district. // It struck the evening before.
 ^ По предварительным данным на 8:00
 ? [cause] Why can people not drive to the regional center?
 + Fallen trees have blocked the highway. // «Закрыто из-за упавших деревьев».
-~ The highway is closed. // True, but the report gives the reason.
-- The highway is flooded. // Trees, not water, are named.
-x Driving is forbidden under the state of emergency. // The closure is explained by the trees.
+~ A state of emergency is in force. // True, but the closure is explained by the trees.
+- Fallen power lines block the highway. // Power is out, but the report names trees on the highway.
+x The highway was washed away by the downpour. // The downpour is only expected later in the day.
 ^ Движение по трассе на областной центр закрыто из-за упавших деревьев
 
 @ Улица после огня | очерк | The street after the fire
@@ -54,32 +54,32 @@ x Driving is forbidden under the state of emergency. // The closure is explained
 = "It was cramped," a neighbor recalls. "But in that winter we got to know each other better than in twenty years."
 * уничтожить — to destroy; вывезти — to get out, evacuate; некуда — nowhere (to go); выплатить — to pay out; строительство — building; хватить — to be enough; материал — material; вдвое — twofold; собрание — meeting; плотник — carpenter; собственный — own; сгореть — to burn down; перезимовать — to spend the winter; список — list; достроить — to finish building; тесно — cramped; вспоминать — to recall
 ? [main] What is the sketch about?
-+ How a burned-out street survived the winter by building a few houses together and sharing them. // The carpenter's plan and its result.
-~ How a settlement rebuilt after a fire. // True, but the point is the way it was done.
-- How the state quickly rebuilt all forty houses of the village before the winter frosts arrived. // The money was not enough, and eleven houses stood by December.
++ How neighbors built houses together and shared them. // The carpenter's plan and its result.
+~ How a fire destroyed forty houses in one hour. // True, but that is only how the sketch begins.
+- How the state rebuilt the village before winter. // The money was not enough, and eleven houses stood by December.
 x How a carpenter built his own house first. // His was thirty-eighth on the list.
 ^ А десять — построим, если строить вместе | К декабрю стояло одиннадцать домов
 ? [cause] Why was the state's money not enough?
-+ Material prices had nearly doubled that summer. // «Если бы цены на материалы не выросли… почти вдвое».
-~ Building had become more expensive. // True, but the text says by how much and when.
-- The state paid out very little money to each family. // It would have been enough for a small house at the old prices.
++ Material prices nearly doubled. // «Если бы цены на материалы не выросли… почти вдвое».
+~ Building costs went up that summer. // True, but the text says what rose and by how much.
+- The state paid each family very little. // It would have been enough for a small house at the old prices.
 x The money was stolen. // No theft is mentioned.
 ^ если бы цены на материалы не выросли в то же лето почти вдвое
 ? [infer] What does the place of Fyodor Ilyich's own house on the list show?
-+ He put himself near the very end, though he proposed and led the work. // Thirty-eighth of forty, finished a year later.
-~ He was not among the first to be rehoused. // True, but the number shows how far back he stood.
-- He had no family and needed no house. // Nothing is said of his family.
++ He put the others first. // Thirty-eighth of forty, though the plan was his.
+~ His house was finished a year later, in September. // True, but that is the fact; the question asks what it shows about him.
+- He had no family and needed no house. // Nothing is said of his family, and his house was built in the end.
 x His house was built first, as a reward. // It was thirty-eighth.
 ^ Дом Фёдора Ильича в списке был тридцать восьмым
 ? [infer] On what principle was the order of building decided?
-+ By need: families with small children and old people first. // «Сначала тем, у кого малые дети и старики».
-~ By agreement at the street meeting. // True, but the question is what was agreed.
-- By who had paid the most. // Money did not decide the order.
-x By the order in which the houses had burned down in the fire. // His burned among the first and was rebuilt among the last.
++ By need: children and old people first. // «Сначала тем, у кого малые дети и старики».
+~ By a plan put forward at the street meeting. // True, but the question is what the plan said.
+- By need: the largest families first. // Need, yes, but he names small children and old people, not family size.
+x By the order in which the houses burned. // His burned among the first and was rebuilt among the last.
 ^ Сначала тем, у кого малые дети и старики
 ? [tone] What does the neighbor's closing remark express?
-+ That the hardship brought something good: the street grew close. // «Тесно было… Зато…»
-~ That the winter was hard. // True, but «зато» turns to what was gained.
-- Bitterness at having had to share a house with other families all winter. // «Зато» introduces a gain, not a grievance.
++ Hardship that brought them closer. // «Тесно было… Зато…»
+~ That it was cramped. // True, but «зато» turns to what was gained.
+- Bitterness at sharing a house all winter. // «Зато» introduces a gain, not a grievance.
 x Indifference. // She speaks with warmth.
 ^ Зато за ту зиму мы узнали друг друга лучше, чем за двадцать лет

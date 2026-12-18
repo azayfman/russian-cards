@@ -1,4 +1,4 @@
-[infer] На выставку пришло сто тысяч человек. Судя по фотографиям в сети, большинство из них стояли к картинам спиной.
+[infer] На выставку пришло сто тысяч человек. Судя по фотографиям в сети', большинство из них стояли к картинам спиной.
 = A hundred thousand people came to the exhibition. Judging by the photographs online, most of them stood with their backs to the pictures.
 ? What does the second sentence suggest?
 + Many came to photograph themselves in front of the paintings, not to look at them.
@@ -7,16 +7,16 @@
 x Hardly anyone visited the exhibition.
 ! Backs to the pictures in photographs means posing in front of them. The attendance itself was huge.
 
-[cause] Спектакль сняли с репертуара не из-за плохих отзывов: критики его хвалили. Просто билеты продавались слишком плохо.
-= The production was taken off not because of bad reviews: the critics praised it. The tickets simply sold too poorly.
+[cause] Критики хвалили спектакль, а актёров вызывали на сцену по пять раз. Но зал каждый вечер был наполовину пуст, поэтому театр снял спектакль с репертуара.
+= The critics praised the production, and the actors were called back to the stage five times. But every evening the hall was half empty, so the theater took the production off.
 ? Why was the production taken off?
-+ Too few people bought tickets.
-~ For commercial reasons.
-- The critics gave it bad reviews.
++ Too few people came to see it.
+~ For reasons that had nothing to do with its quality.
+- The people who did come did not like it.
 x The leading actor fell ill.
-! «Не из-за плохих отзывов: критики его хвалили» rules out the reviews; «просто» gives the box-office reason.
+! «Поэтому» ties the decision to the half-empty hall. The critics praised it, and those who came applauded.
 
-[tone] Режиссёр объяснил, что в его постановке «Трёх сестёр» сестёр пять, потому что «так честнее». Чехов, к счастью, возразить не может.
+[tone] Режиссёр объяснил, что в его постановке «Трёх сестёр» сестёр пять, потому что «так честне'е». Чехов, к счастью, возразить не может.
 = The director explained that in his production of "Three Sisters" there are five sisters, because "it is more honest that way". Chekhov, fortunately, cannot object.
 ? What is the critic's attitude to the production?
 + Mocking: the director takes liberties the author would never have allowed.
@@ -43,8 +43,8 @@ x Move to Siberia for good.
 x Four years.
 ! Four years less half a year of shooting leaves three and a half. Half a year is the shooting.
 
-[main] Говорят, что молодёжь перестала читать. На самом деле она читает больше, чем когда-либо, только не книги, а экран. Вопрос не в том, читают ли, а в том, что именно и как долго без перерыва.
-= It is said that young people have stopped reading. In fact they read more than ever, only not books but a screen. The question is not whether they read, but what exactly and for how long without a break.
+[main] Говорят, что молодёжь перестала читать. На самом деле она читает больше, чем когда-либо, только не книги, а тексты на экране. Вопрос не в том, читают ли, а в том, что именно и как долго без перерыва.
+= It is said that young people have stopped reading. In fact they read more than ever, only not books but texts on a screen. The question is not whether they read, but what exactly and for how long without a break.
 ? What is the main point?
 + The real change is in what is read and for how long at a stretch, not in whether people read.
 ~ Young people still read.

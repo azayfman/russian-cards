@@ -1,4 +1,4 @@
-[infer] — Здравствуйте! Как вас зовут? — Меня зовут Анна. — Вы доктор? — Нет, я медсестра. Доктор — Иван.
+[detail] — Здравствуйте! Как вас зовут? — Меня зовут Анна. — Вы доктор? — Нет, я медсестра. Доктор — Иван.
 = "Hello! What is your name?" "My name is Anna." "Are you a doctor?" "No, I am a nurse. The doctor is Ivan."
 ? Who is the doctor?
 + Ivan.
@@ -29,7 +29,43 @@ x He is a doctor.
 = "Is this your newspaper or your magazine?" "This is the magazine. The newspaper is over there."
 ? What is the thing they are looking at?
 + A magazine.
-~ One of the two things asked about.
+~ Something to read.
 - A newspaper.
 x A book.
 ! «Это журнал» answers the either-or question; the newspaper is «там».
+
+[detail] — Как ваша фамилия? — Смирнов. — Какое ваше звание? — Сержант. — А это ваш командир? — Да, это лейтенант Козлов.
+= "What is your last name?" "Smirnov." "What is your rank?" "Sergeant." "And is this your commander?" "Yes, this is Lieutenant Kozlov."
+? What is Smirnov's rank?
++ Sergeant.
+~ Lower than his commander's.
+- Lieutenant.
+x Private.
+! «Какое ваше звание? — Сержант». Lieutenant is the rank of his commander, Kozlov.
+
+[detail] — Это ваш учебник? — Нет, это не мой учебник. Мой тут. — А это? — Это мой карандаш.
+= "Is this your textbook?" "No, this is not my textbook. Mine is here." "And this?" "This is my pencil."
+? What does the speaker say is his?
++ The textbook here, and the pencil.
+~ A pencil.
+- The textbook he is asked about first.
+x Nothing at all.
+! «Это не мой учебник. Мой тут» and «Это мой карандаш»: two things are his, but not the first textbook.
+
+[infer] — Ты студент? — Нет, я не студент. Я морпех. — А где твой институт? — Мой институт? Это казарма.
+= "Are you a student?" "No, I am not a student. I am a marine." "And where is your institute?" "My institute? It's the barracks."
+? What does the marine mean by his last answer?
++ The barracks are where he learns now.
+~ He is not at an institute.
+- He studies at an institute next to the barracks.
+x He is a student at a military institute.
+! He has just said «я не студент… я морпех». Calling the barracks «мой институт» makes them his school.
+
+[detail] — Где мой ключ и моя папка? — Ключ тут, а папка там. — А мой журнал? — Журнал тоже там.
+= "Where are my key and my folder?" "The key is here, and the folder is over there." "And my magazine?" "The magazine is over there too."
+? What is over there?
++ The folder and the magazine.
+~ The folder.
+- The key.
+x All three things.
+! «Ключ тут» keeps the key here; «папка там» and «журнал тоже там» put the other two over there.

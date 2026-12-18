@@ -75,11 +75,11 @@ x She wants to order more sushi.
 ? What is the main point?
 + Both ways of traveling work on their own; the trouble starts when they are combined.
 ~ People travel in different ways.
-- Planning every hour is the only way to see a place.
+- Some travelers plan every hour and see the whole guidebook.
 x Travelers who plan nothing see nothing.
 ! Each type is given its own reward, and the last clause supplies the twist.
 
-[purpose] Уважаемые пассажиры! Посадка на рейс 245 до Сочи будет проходить через выход № 7 вместо выхода № 3. Просим пройти к новому выходу.
+[purpose] Уважаемые пассажиры! Посадка на рейс 245 до Со'чи будет проходить через выход № 7 вместо выхода № 3. Просим пройти к новому выходу.
 = Dear passengers! Boarding for flight 245 to Sochi will take place through gate 7 instead of gate 3. Please proceed to the new gate.
 ? What is the announcement for?
 + To send passengers of one flight to a different gate.
@@ -92,7 +92,7 @@ x To announce a new flight to Sochi.
 = The waiter brought the soup and the fish. It was cold, and we asked for it to be warmed up.
 ? What was cold?
 + The fish.
-~ One of the two dishes.
+~ Something the waiter brought.
 - The soup.
 x Both dishes.
 ! «Она… холодная» is feminine and can refer only to «рыба»; «суп» is masculine.

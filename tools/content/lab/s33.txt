@@ -1,12 +1,12 @@
 # bring | Принёс, привёл or привёз | {Принести}: to bring in your hands. {Привести}: to bring a person along, on foot. {Привезти}: to bring by vehicle. | принёс, привёл, привёз
 Солдат {принёс} командиру карту. = The soldier brought the commander a map.
-Сержант {привёл} заложников в безопасное место. = The sergeant brought the hostages to a safe place.
+Сержант пешком {привёл} заложников в безопасное место. = The sergeant led the hostages on foot to a safe place.
 Грузовик {привёз} продовольствие. = The truck brought provisions.
 Курсант взял пакет в руки и {принёс} его командиру. = The cadet took the packet in his hands and brought it to the commander.
-Офицер {привёл} пленного на допрос. = The officer brought the prisoner in for questioning.
+Офицер {привёл} пленного на допрос в соседнюю комнату. = The officer brought the prisoner into the next room for questioning.
 Вертолёт {привёз} пострадавших в больницу. = The helicopter brought the injured to the hospital.
 Официант {принёс} счёт. = The waiter brought the bill.
-Отец {привёл} сына в школу. = The father brought his son to school.
+Отец за руку {привёл} сына в школу. = The father took his son to school by the hand.
 Поезд {привёз} участников учений. = The train brought the participants in the exercises.
 Сотрудник полиции {принёс} документы из соседнего кабинета. = The police officer brought the documents from the next office.
 Проводник {привёл} группу к границе. = The guide brought the group to the border.
@@ -18,10 +18,10 @@
 
 # bring.f | Принесла, привела or привезла | The same three verbs for a woman or a feminine noun. | принесла, привела, привезла
 Медсестра {принесла} лекарство. = The nurse brought the medicine.
-Мать {привела} детей к врачу. = The mother brought the children to the doctor.
+Мать пешком {привела} детей к врачу. = The mother walked the children to the doctor.
 Машина {привезла} раненых. = The vehicle brought the wounded.
 Официантка {принесла} воду. = The waitress brought water.
-Учительница {привела} класс в музей. = The teacher brought the class to the museum.
+Учительница пешком {привела} класс в музей. = The teacher walked the class to the museum.
 Скорая помощь {привезла} пострадавшего. = The ambulance brought the injured man.
 Она пришла в гости и {принесла} с собой фотографии. = She came to visit and brought photographs with her.
 Сестра {привезла} из отпуска сувениры. = My sister brought souvenirs back from her vacation.
@@ -29,7 +29,7 @@
 # bring.asp | Brought once, or used to bring | Perfective {принести}, {привести}, {привезти}, {унести}, {увезти} for one delivery. Imperfective {приносить}, {приводить}, {привозить}, {уносить}, {увозить} for a habit or a repeated action.
 Вчера почтальон {принёс|приносить / принести} письмо от брата. = Yesterday the postman brought a letter from my brother.
 Почтальон {приносил|приносить / принести} письма каждое утро. = The postman brought letters every morning.
-Отец {привёз|привозить / привезти} детям подарки из командировки. = Father brought the children presents from his business trip.
+Отец {привёз|привозить / привезти} детям подарки из командировки, и дети очень обрадовались. = Father brought the children presents from his business trip, and they were very pleased.
 Из каждой командировки отец {привозил|привозить / привезти} подарки. = Father brought presents from every business trip.
 Она {привела|приводить / привести} подругу на праздник. = She brought a friend to the party.
 Она часто {приводила|приводить / привести} подруг домой. = She often brought friends home.
@@ -46,7 +46,7 @@
 Кто {привёл|приводить / привести} сюда этих людей? = Who brought these people here?
 Сотрудники полиции {увели|уводить / увести} террориста. = The police officers led the terrorist away.
 Ветер {унёс|уносить / унести} мою шапку. = The wind carried my hat away.
-Туристов {вывезли|вывозить / вывезти} из опасного района. = The tourists were taken out of the dangerous area.
+За час туристов {вывезли|вывозить / вывезти} из опасного района. = Within an hour the tourists were taken out of the dangerous area.
 
 # bring.conj | Принесу, приведу, привезу | Future: {принесу}, {принесёшь}; {приведу}, {приведёшь}; {привезу}, {привезёшь}. Present: {приношу}, {привожу}. Past: {принёс}, {принесла}; {привёл}, {привела}; {привёз}, {привезла}.
 Я {принесу|принести} тебе чай. = I will bring you some tea.
@@ -138,7 +138,7 @@
 Армия защищает страну от {врага|враг}. = The army defends the country from the enemy.
 Нужно защитить людей от {опасности|опасность}. = People must be protected from danger.
 Он отказался от {помощи|помощь}. = He refused help.
-Власти отказались от {переговоров|переговоры|переговоры, переговорам, переговорах}. = The authorities refused talks.
+Власти отказались от {переговоров|переговоры|переговоры, перегово'рам, переговорах}. = The authorities refused talks.
 Жители страдают от {холода|холод}. = The residents are suffering from the cold.
 Город сильно пострадал от {взрыва|взрыв}. = The town suffered badly from the explosion.
 Я не боюсь {ответственности|ответственность}. = I am not afraid of responsibility.
@@ -158,7 +158,7 @@
 Четыре года они {защищали|защищать / защитить} эту границу. = For four years they defended this border.
 Ночью противник {напал|нападать / напасть} на склад. = In the night the enemy attacked the depot.
 Боевики часто {нападали|нападать / напасть} на этот район. = The militants often attacked this district.
-Он {отказался|отказываться / отказаться} отвечать на вопросы. = He refused to answer questions.
+Он {отказался~отказывался|отказываться / отказаться} отвечать на вопросы. = He refused to answer questions.
 Раньше она никогда не {отказывалась|отказываться / отказаться} от помощи. = She had never refused help before.
 Полиция {предотвратила|предотвращать / предотвратить} взрыв. = The police prevented an explosion.
 Взрыв {произошёл|происходить / произойти} в шесть часов утра. = The explosion occurred at six in the morning.
@@ -167,18 +167,18 @@
 Всю ночь спасатели {спасали|спасать / спасти} людей. = All night the rescuers were saving people.
 При взрыве {пострадали|страдать / пострадать} пять человек. = Five people were hurt in the explosion.
 Он много лет {страдал|страдать / пострадать} от этой болезни. = He suffered from this illness for many years.
-Вчера в десять утра террористы {потребовали|требовать / потребовать} самолёт. = Yesterday at ten in the morning the terrorists demanded a plane.
+Вчера в десять утра террористы {потребовали~требовали|требовать / потребовать} самолёт. = Yesterday at ten in the morning the terrorists demanded a plane.
 Они каждый день {требовали|требовать / потребовать} новых переговоров. = Every day they demanded new talks.
 Террорист {убил|убивать / убить} двух заложников. = The terrorist killed two hostages.
 Нам {удалось|удаваться / удаться} спасти всех. = We managed to save everyone.
 Ему никогда не {удавалось|удаваться / удаться} прийти вовремя. = He never managed to come on time.
-Эксперты {оценили|оценивать / оценить} ситуацию как опасную. = The experts assessed the situation as dangerous.
+Эксперты {оценили~оценивали|оценивать / оценить} ситуацию как опасную. = The experts assessed the situation as dangerous.
 Нападение {произошло|происходить / произойти} у самой границы. = The attack took place right on the border.
 Что сейчас {происходит|происходить / произойти} в городе? = What is happening in the town right now?
 Не {отказывайтесь|отказываться / отказаться} от помощи. = Do not refuse help.
 {Спасите|спасать / спасти} нас! = Save us!
 Никто не {пострадал|страдать / пострадать}. = No one was hurt.
-Власти {отказались|отказываться / отказаться} выполнять требования. = The authorities refused to meet the demands.
+Власти {отказались~отказывались|отказываться / отказаться} выполнять требования. = The authorities refused to meet the demands.
 
 # conj33 | Борюсь, боюсь, спасу | {Бороться}: {борюсь}, {борешься}, {борются}. {Бояться}: {боюсь}, {боишься}, {боятся}. {Спасти}: {спасу}, {спасёшь}. {Требовать}: {требую}. {Участвовать}: {участвую}. {Действовать}: {действую}.
 Я {борюсь|бороться} за свою страну. = I am fighting for my country.
@@ -217,7 +217,7 @@
 Кто взял на себя ответственность за {взрыв|взрыв}? = Who claimed responsibility for the explosion?
 Идёт подготовка к {учениям|учения|учения, учений, учениях}. = Preparations for the exercises are under way.
 Подготовка к {операции|операция} заняла месяц. = Preparation for the operation took a month.
-Он принял участие в {переговорах|переговоры|переговоры, переговоров, переговорам}. = He took part in the talks.
+Он принял участие в {переговорах|переговоры|переговоры, переговоров, перегово'рам}. = He took part in the talks.
 Мы участвовали в совместных {учениях|учения|учения, учений, учениям}. = We took part in joint exercises.
 При {взрыве|взрыв} пострадали люди. = People were hurt in the explosion.
 При {нападении|нападение} погибли три человека. = Three people were killed in the attack.
@@ -230,7 +230,7 @@
 Он дал оценку {действиям|действие} полиции. = He gave his assessment of the police's actions.
 Власти начали переговоры с {боевиками|боевик}. = The authorities began talks with the militants.
 Он отказался от {участия|участие} в операции. = He declined to take part in the operation.
-Страна вышла из {переговоров|переговоры|переговоры, переговорам, переговорах}. = The country withdrew from the talks.
+Страна вышла из {переговоров|переговоры|переговоры, перегово'рам, переговорах}. = The country withdrew from the talks.
 Они перешли через {границу|граница} ночью. = They crossed the border at night.
 Сотрудники полиции прибыли на {место|место} происшествия. = Police officers arrived at the scene of the incident.
 

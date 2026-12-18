@@ -45,7 +45,7 @@
 Летом дети весь день играют на {улице|улица}. = In summer the children play outside all day.
 Я иду в {комнату|комната}. = I am going into the room.
 Она сейчас в {комнате|комната}. = She is in the room now.
-Они идут в {кино|кино|кине, кина, кину}. = They are going to the cinema.
+Они идут в {кино|кино|кине', кина, кину}. = They are going to the cinema.
 Офицеры идут в {штаб|штаб}. = The officers are going to headquarters.
 Офицеры сейчас в {штабе|штаб}. = The officers are at headquarters now.
 Она идёт на {урок|урок}. = She is going to the lesson.
@@ -217,7 +217,7 @@
 Студент отвечает на {вопрос|вопрос}. = The student is answering the question.
 Я слушаю {музыку|музыка}. = I am listening to music.
 Мы отвечаем на {письмо|письмо}. = We are answering the letter.
-Она слушает {радио|радио|радиу, радием, радии}. = She is listening to the radio.
+Она слушает {радио|радио|ра'диу, радием, радии}. = She is listening to the radio.
 Курсанты слушают {лекцию|лекция}. = The cadets are listening to a lecture.
 Он отвечает на {записку|записка}. = He is answering the note.
 Мы слушаем {песню|песня}. = We are listening to a song.

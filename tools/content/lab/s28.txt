@@ -21,7 +21,7 @@
 Она {отошла} от окна и села за стол. = She moved away from the window and sat down at the table.
 Девушка {перешла} улицу и вошла в банк. = The girl crossed the street and went into the bank.
 Она {прошла} мимо меня и не поздоровалась. = She walked past me without saying hello.
-После работы она {зашла} в магазин за хлебом. = After work she dropped into the store for bread.
+После работы она {зашла|-|прошла, перешла, дошла} в магазин за хлебом. = After work she dropped into the store for bread.
 Она {дошла} до остановки за пять минут. = She got to the stop in five minutes.
 Учительница {вошла|-|отошла, подошла, дошла} в класс. = The teacher came into the classroom.
 Она {вышла} из автобуса на площади. = She got off the bus at the square.
@@ -106,8 +106,8 @@
 Она приехала в {Москву|Москва} вчера. = She arrived in Moscow yesterday.
 Он пришёл к {врачу|врач} с травмой. = He came to the doctor with an injury.
 
-# pref.asp | Arrived once, or used to arrive | With a prefix the one-way verb is perfective ({приехать}, {прийти}); the round-trip verb is its imperfective ({приезжать}, {приходить}).
-Вчера брат {приехал|приезжать / приехать} из Казани. = Yesterday my brother arrived from Kazan.
+# pref.asp | Arrived once, or used to arrive | With a prefix the one-way verb is perfective ({приехать}, {прийти}); the round-trip verb is its imperfective ({приезжать}, {приходить}). Commands: perfective for one specific instruction ({Перейдите улицу}); imperfective to invite ({Заходите к нам!}) and after {не} ({Не переходи дорогу}).
+Вчера брат {приехал|приезжать / приехать} из Казани и теперь живёт у нас. = Yesterday my brother arrived from Kazan and is now staying with us.
 Каждое лето брат {приезжал|приезжать / приехать} к нам в гости. = Every summer my brother came to visit us.
 Он {уехал|уезжать / уехать} в командировку вчера вечером. = He left on a business trip yesterday evening.
 Раньше он часто {уезжал|уезжать / уехать} в командировки. = He often used to go away on business.
@@ -116,17 +116,17 @@
 По дороге домой он {зашёл|заходить / зайти} в магазин и купил хлеб. = On the way home he dropped into the store and bought bread.
 По дороге домой он всегда {заходил|заходить / зайти} в магазин. = On the way home he always dropped into the store.
 Автобус {подъехал|подъезжать / подъехать} к остановке, и мы сели. = The bus pulled up to the stop, and we got on.
-Когда автобус {подъезжал|подъезжать / подъехать} к остановке, я увидел брата. = As the bus was approaching the stop, I saw my brother.
-Мы {проехали|проезжать / проехать} мимо заправки и остановились. = We drove past the gas station and stopped.
+Когда автобус ещё только {подъезжал|подъезжать / подъехать} к остановке, я увидел брата. = When the bus was only just approaching the stop, I saw my brother.
+Мы {проехали|проезжать / проехать} мимо заправки и только потом заметили, что бензина мало. = We drove past the gas station and only then noticed we were low on gas.
 Каждое утро мы {проезжали|проезжать / проехать} мимо этой церкви. = Every morning we drove past this church.
 Сегодня он {вышел|выходить / выйти} из дома в семь и уже в восемь был на работе. = Today he left the house at seven and was at work by eight.
 Обычно он {выходил|выходить / выйти} из дома в семь. = He usually left the house at seven.
 Она {дошла|доходить / дойти} до вокзала за десять минут. = She got to the station in ten minutes.
 Он {подошёл|подходить / подойти} к машине, открыл дверь и сел за руль. = He walked up to the car, opened the door and got behind the wheel.
 Я обязательно {приеду|приезжать / приехать} к тебе, когда закончу работу. = I will certainly come to see you when I finish work.
-Он всегда {приезжает|приезжать / приехать} вовремя. = He always arrives on time.
+Он всегда {приезжает|приезжать / приехать|приезжают, приехал, приедут} вовремя. = He always arrives on time.
 Не {переходи|переходить / перейти} дорогу на красный свет! = Don't cross the road on a red light!
-{Перейдите|переходить / перейти} улицу и поверните направо. = Cross the street and turn right.
+{Перейдите~Переходите|переходить / перейти} улицу и поверните направо. = Cross the street and turn right.
 Ты уже {уезжаешь|уезжать / уехать}? Посиди ещё немного! = Are you leaving already? Stay a little longer!
 Они {уехали|уезжать / уехать} час назад. = They left an hour ago.
 {Заходите|заходить / зайти} к нам, когда будете в городе! = Drop in on us when you are in town!
@@ -176,7 +176,7 @@
 
 # vodit | Водить or вести машину | {Вести} is driving now, in one direction. {Водить} is driving in general, as a skill or habit.
 Мой отец {водит|водить / вести} машину тридцать лет. = My father has been driving for thirty years.
-Сейчас машину {ведёт|водить / вести} мой брат. = My brother is driving the car right now.
+Смотри, машину сейчас {ведёт|водить / вести} мой брат. = Look, my brother is driving the car right now.
 Ты {водишь|водить / вести} машину? — Да, у меня есть права'. = Do you drive? — Yes, I have a license.
 Посмотри, кто сейчас {ведёт|водить / вести} этот автобус! = Look who is driving this bus right now!
 Я {вожу|водить / вести} машину с восемнадцати лет. = I have been driving since I was eighteen.
@@ -184,11 +184,11 @@
 Она хорошо {водит|водить / вести}. = She drives well.
 Когда он {вёл|водить / вести} машину домой, пошёл снег. = When he was driving the car home, it began to snow.
 Раньше он {водил|водить / вести} грузовик. = He used to drive a truck.
-Нельзя {водить|водить / вести} машину в нетрезвом виде. = You must not drive under the influence.
+Нельзя {водить~вести|водить / вести} машину в нетрезвом виде. = You must not drive under the influence.
 Они {водят|водить / вести} детей в школу каждый день. = They take the children to school every day.
 Куда ты {ведёшь|водить / вести} нас? = Where are you taking us?
 
-# drive | Сломалась, остановился, повернул | Perfective for one event: {сломалась}, {остановился}, {повернул}, {проверил}, {опоздал}, {сел}. Imperfective for something repeated or in progress: {часто ломалась}, {останавливался}, {проверял}.
+# drive | Сломалась, остановился, повернул | Perfective for one event: {сломалась}, {остановился}, {повернул}, {проверил}, {опоздал}, {сел}. Imperfective for something repeated or in progress: {часто ломалась}, {останавливался}, {проверял}. Commands: perfective for one specific instruction ({Остановите машину}); imperfective to invite or hurry someone ({Садитесь, поехали!}) and after {не} ({Не останавливайтесь}).
 Вчера моя машина {сломалась|ломаться / сломаться}. = Yesterday my car broke down.
 Старая машина часто {ломалась|ломаться / сломаться}. = The old car often broke down.
 Автобус {остановился|останавливаться / остановиться} у светофора. = The bus stopped at the traffic light.
@@ -208,11 +208,11 @@
 Мы {заправили|заправлять / заправить} машину и поехали дальше. = We filled up the car and drove on.
 Грузовик {столкнулся|сталкиваться / столкнуться} с автобусом. = A truck collided with a bus.
 Водитель не {справился|справляться / справиться} с управлением. = The driver lost control of the vehicle.
-Автомобиль {врезался|вреза'ться / вре'заться|врезались, врезалась, врезаться} в дерево. = The car crashed into a tree.
+Автомобиль {врезался|вре'заться|врезались, врезалась, врезаться} в дерево. = The car crashed into a tree.
 {Остановите|останавливать / остановить} машину, пожалуйста! = Stop the car, please!
 Не {останавливайтесь|останавливаться / остановиться} на мосту. = Don't stop on the bridge.
-{Поверните|поворачивать / повернуть} налево у светофора. = Turn left at the traffic light.
-{Проверьте|проверять / проверить} бензин перед поездкой. = Check the gas before the trip.
+{Поверните~Поворачивайте|поворачивать / повернуть} налево у светофора. = Turn left at the traffic light.
+{Проверьте~Проверяйте|проверять / проверить} бензин перед поездкой. = Check the gas before the trip.
 {Садитесь|садиться / сесть} в машину, поехали! = Get into the car, let's go!
 Я {сяду|сесть} за руль, а ты отдохни. = I will take the wheel, and you rest.
 Механик {проверит|проверить} машину завтра. = The mechanic will check the car tomorrow.

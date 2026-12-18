@@ -41,3 +41,18 @@ def load(d):
     data = {'forms': forms, 'lemma': lemma}
     pickle.dump(data, open(cache, 'wb'))
     return data
+def ranked(d):
+    """OpenRussian's ranked word list, saved by fetch_or_api.py in <d>/api/pages: key -> [(rank, pos, accented, [short senses])].
+    Empty when the folder has no such pages (the builders then fall back to the CSV tables)."""
+    api = os.path.join(d, 'api', 'pages'); cache = os.path.join(d, 'api', 'ranked.pickle')
+    if not os.path.isdir(api): return {}
+    import glob, json
+    files = sorted(glob.glob(os.path.join(api, '*.json')))
+    if os.path.exists(cache) and os.path.getmtime(cache) >= max(os.path.getmtime(f) for f in files): return pickle.load(open(cache, 'rb'))
+    out = {}
+    for f in files:
+        for e in json.load(io.open(f, encoding='utf-8'))['result']['entries']:
+            tr = [' '.join(t.split()) for t in (e.get('majorTranslations') or e.get('translations') or []) if t and t.strip()]
+            if e.get('bare') and tr: out.setdefault(key(e['bare']), []).append((e['rank'], e.get('pos') or 'other', acc(e.get('accented') or e['bare']), tr))
+    pickle.dump(out, open(cache, 'wb'))
+    return out

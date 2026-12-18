@@ -32,7 +32,7 @@ x They train equally often.
 ~ One of the teams arrived late.
 - The stadium itself was not ready for the players in time.
 x The fans were late.
-! The colon gives the cause. The second choice is true but does not say why the team was late.
+! The colon gives the cause. "One of the teams arrived late" is true but does not say why.
 
 [vocab] Он умеет кататься на коньках, но сегодня не может: лёд ещё слишком тонкий.
 = He knows how to skate, but today he can't: the ice is still too thin.
@@ -65,7 +65,7 @@ x He thinks they played well and were only unlucky this time.
 = Lena and Katya played in the final. She won the first game but then tired, and Katya became champion.
 ? Who won the first game?
 + Lena, who then tired and lost the match.
-~ One of the two finalists.
+~ A player in the final.
 - Katya, who went on to become champion.
 x Neither of them.
 ! The sentence sets «она» against «Катя»: she won the first game, yet Katya became champion. So «она» is the other one, Lena.
@@ -115,14 +115,14 @@ x He failed his exams.
 x Seven.
 ! Twenty less the eight who finished up to and including Oleg leaves twelve. Seven finished ahead of him.
 
-[infer] Команда выиграла, но тренер после матча ушёл, не сказав ни слова. Игроки поняли, что завтра тренировка начнётся на час раньше.
-= The team won, but after the match the coach left without saying a word. The players understood that tomorrow's training would start an hour earlier.
-? What did the coach's silence mean?
-+ He was dissatisfied with how they played, win or no win.
-~ He was not in a good mood.
-- He was too happy and too proud of them to say a single word.
-x The team had lost.
-! «Но» sets his silence against the victory, and the players read it as extra work to come.
+[cause] Наша команда проиграла 1:2, но болельщики после матча долго аплодировали. Это была первая игра молодой команды против чемпиона, и до последней минуты никто не знал, кто выиграет.
+= Our team lost 1:2, but after the match the fans applauded for a long time. It was the young team's first game against the champion, and until the last minute nobody knew who would win.
+? Why did the fans applaud after a defeat?
++ The young team held the champion level almost to the end.
+~ They liked how their team played.
+- They thought the referee had been unfair to their team.
+x Their team had won.
+! A narrow defeat by the champion, undecided «до последней минуты», is worth applauding. Nothing is said about the referee.
 
 [cause] Чемпионка не вышла на старт не из-за травмы: накануне она поссорилась с тренером.
 = The champion did not come to the start, and not because of an injury: the day before she had quarreled with her coach.
@@ -135,12 +135,12 @@ x Because the race itself was canceled.
 
 [detail] Бассейн открыт для всех с шести до восьми утра и с семи до десяти вечера. Днём там тренируется сборная.
 = The pool is open to everyone from six to eight in the morning and from seven to ten in the evening. During the day the national team trains there.
-? When can an ordinary swimmer not use the pool?
-+ During the day, between eight in the morning and seven in the evening.
-~ When the national team is training.
-- From six to eight in the morning.
-x Never: it is always open to everyone.
-! The public hours are early morning and evening; the hours between belong to the team.
+? When does the national team train?
++ Between eight in the morning and seven in the evening.
+~ In the daytime.
+- Early in the morning, before the public comes.
+x From seven to ten in the evening, with everyone else.
+! «Днём» is the team's time: the public has the early morning and the evening, and the hours between belong to the team.
 
 [tone] — Я бегаю каждое утро. — Правда? Я ни разу тебя не видел. — Я бегаю на работу. Опаздываю.
 = "I run every morning." "Really? I have never once seen you." "I run to work. I am late."
@@ -164,7 +164,7 @@ x 0:2 to the opponents.
 = The match ended in a draw: 1:1.
 ? What does «вничью» mean?
 + Neither side won.
-~ The score was level.
+~ Both teams scored.
 - Our side won.
 x The match was abandoned.
 ! «Вничью» is a draw, and the equal score after the colon shows it.

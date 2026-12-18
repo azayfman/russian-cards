@@ -122,29 +122,29 @@
 Летом он будет {работать|работать / поработать} в магазине отца. = In summer he will work in his father's store.
 Я не буду {платить|платить / заплатить} за эту вещь так много. = I am not going to pay so much for this thing.
 
-# stoit | Сколько стоит, сколько стоят | One thing {стоит}; several things, and words that are always plural ({брюки}, {часы}, {перчатки}, {очки}), {стоят}.
-Сколько {стоит|стоить} эта куртка? = How much does this jacket cost?
-Сколько {стоят|стоить} эти перчатки? = How much do these gloves cost?
-Сколько {стоит|стоить} этот шарф? = How much does this scarf cost?
-Сколько {стоят|стоить} чёрные брюки? = How much do the black trousers cost?
-Сколько {стоит|стоить} женская шуба? = How much does a woman's fur coat cost?
-Сколько {стоят|стоить} детские носки? = How much do children's socks cost?
-Эта сумка {стоит|стоить} восемьсот рублей. = This bag costs eight hundred rubles.
-Эти сапоги {стоят|стоить} девятьсот рублей. = These boots cost nine hundred rubles.
-Дублёнка {стоит|стоить} намного больше, чем куртка. = A sheepskin coat costs much more than a jacket.
-Сколько {стоят|стоить} эти часы? = How much does this watch cost?
-Сколько {стоят|стоить} такие очки? = How much do glasses like these cost?
-Билет в кино {стоит|стоить} пятьсот рублей. = A cinema ticket costs five hundred rubles.
-Туфли {стоят|стоить} семьсот рублей. = The shoes cost seven hundred rubles.
-Сколько {стоит|стоить} это платье? = How much does this dress cost?
-Сколько {стоит|стоить} мужской костюм? = How much does a man's suit cost?
-Продукты {стоят|стоить} дорого. = Groceries are expensive.
-Сколько {стоят|стоить} кроссовки в этом магазине? = How much do sneakers cost in this store?
-Модная одежда {стоит|стоить} дорого. = Fashionable clothing is expensive.
-Сколько {стоят|стоить} два билета? = How much do two tickets cost?
-Обувь {стоит|стоить} здесь недорого. = Footwear is inexpensive here.
-Эти шарфы {стоят|стоить} шестьсот рублей. = These scarves cost six hundred rubles.
-Кожаная куртка {стоит|стоить} больше, чем пальто. = A leather jacket costs more than an overcoat.
+# stoit | Сколько стоит, сколько стоят | One thing {сто'ит}; several things, including words that are always plural ({брюки}, {часы}, {очки}), {сто'ят}.
+Сколько {стоит|стоить|сто'ят, сто'ишь, сто'ите} эта куртка? = How much does this jacket cost?
+Сколько {стоят|стоить|сто'ит, сто'ишь, сто'ю} эти перчатки? = How much do these gloves cost?
+Сколько {стоит|стоить|сто'ят, сто'ите, сто'ишь} этот шарф? = How much does this scarf cost?
+Сколько {стоят|стоить|сто'ит, сто'им, сто'ите} чёрные брюки? = How much do the black trousers cost?
+Сколько {стоит|стоить|сто'ят, сто'им, сто'ю} женская шуба? = How much does a woman's fur coat cost?
+Сколько {стоят|стоить|сто'ит, сто'ите, сто'им} детские носки? = How much do children's socks cost?
+Эта сумка {стоит|стоить|сто'ят, сто'ишь, сто'ите} восемьсот рублей. = This bag costs eight hundred rubles.
+Эти сапоги {стоят|стоить|сто'ит, сто'ишь, сто'ю} девятьсот рублей. = These boots cost nine hundred rubles.
+Дублёнка {стоит|стоить|сто'ят, сто'ите, сто'ишь} намного больше, чем куртка. = A sheepskin coat costs much more than a jacket.
+Сколько {стоят|стоить|сто'ит, сто'им, сто'ите} эти часы? = How much does this watch cost?
+Сколько {стоят|стоить|сто'ит, сто'ишь, сто'ю} такие очки? = How much do glasses like these cost?
+Билет в кино {стоит|стоить|сто'ят, сто'ите, сто'ишь} пятьсот рублей. = A cinema ticket costs five hundred rubles.
+Туфли {стоят|стоить|сто'ит, сто'им, сто'ите} семьсот рублей. = The shoes cost seven hundred rubles.
+Сколько {стоит|стоить|сто'ят, сто'им, сто'ю} это платье? = How much does this dress cost?
+Сколько {стоит|стоить|сто'ят, сто'ите, сто'ишь} мужской костюм? = How much does a man's suit cost?
+Продукты {стоят|стоить|сто'ит, сто'им, сто'ите} дорого. = Groceries are expensive.
+Сколько {стоят|стоить|сто'ит, сто'ишь, сто'ю} кроссовки в этом магазине? = How much do sneakers cost in this store?
+Модная одежда {стоит|стоить|сто'ят, сто'ите, сто'ишь} дорого. = Fashionable clothing is expensive.
+Сколько {стоят|стоить|сто'ит, сто'им, сто'ите} два билета? = How much do two tickets cost?
+Обувь {стоит|стоить|сто'ят, сто'им, сто'ю} здесь недорого. = Footwear is inexpensive here.
+Эти шарфы {стоят|стоить|сто'ит, сто'ите, сто'им} шестьсот рублей. = These scarves cost six hundred rubles.
+Кожаная куртка {стоит|стоить|сто'ят, сто'ишь, сто'ите} больше, чем пальто. = A leather jacket costs more than an overcoat.
 
 # skolko | Сколько, много, мало + genitive | Words of quantity take the genitive: {сколько времени}, {много работы}, {мало денег}, {немного сыра}.
 Сколько {времени|время} вы были в Москве? = How long were you in Moscow?

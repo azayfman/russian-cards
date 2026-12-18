@@ -242,10 +242,10 @@
 После школы он {занялся|заниматься / заняться} боксом и уже через год стал чемпионом. = After school he took up boxing and within a year was a champion.
 В институте она пять лет {занималась|заниматься / заняться} плаванием. = At the institute she did swimming for five years.
 Мы наконец {выиграли|выигрывать / выиграть} турнир! = We finally won the tournament!
-Он долго болел и не {смог|мочь / смочь|смогла, смогли, сможет} поехать на соревнования. = He was ill for a long time and was not able to go to the competition.
+Он долго болел и не {смог|мочь / смочь|смогла, смогли, сможешь} поехать на соревнования. = He was ill for a long time and was not able to go to the competition.
 В школе он не {мог|мочь / смочь} бегать так быстро. = At school he couldn't run so fast.
 Она {стала|становиться / стать} тренером в прошлом году. = She became a coach last year.
-Эта игра {заинтересовала|интересовать / заинтересовать|заинтересовал, заинтересовали, заинтересует} всех болельщиков. = This game caught the interest of all the fans.
+Эта игра {заинтересовала|интересовать / заинтересовать|заинтересовал, заинтересовали, заинтересуют} всех болельщиков. = This game caught the interest of all the fans.
 Его всегда {интересовал|интересовать / заинтересовать} только футбол. = Only soccer ever interested him.
 
 # raz | Раз, раза | After 1: {раз}. After 2, 3, 4: {раза}. After 5 and more, and after {много}, {сколько}: {раз}. | раз, раза, разы
@@ -346,10 +346,10 @@
 
 # kat.na | Кататься на | You ride {на} something in the prepositional: {на велосипеде}, {на лодке}, {на сноуборде}.
 Летом мы катаемся на {велосипеде|велосипед}. = In summer we ride a bicycle.
-Он катается на {сноуборде|сноуборд|сноуборд, сноуборда, сноубордом}. = He snowboards.
+Он катается на {сноуборде|сноубо'рд|сноубо'рд, сноубо'рда, сноубо'рдом}. = He snowboards.
 Дети катаются на {лодке|лодка} по озеру. = The children are boating on the lake.
 Она любит кататься на {машине|машина} по городу. = She likes driving around town.
 Мой сын катается на {мотоцикле|мотоцикл}. = My son rides a motorcycle.
 Зимой дети катаются на {горке|горка}. = In winter the children go sledging on the hill.
 Мы катались на {теплоходе|теплоход} по Волге. = We went for a trip on a ship down the Volga.
-Девочка катается на {лошади|лошадь}. = The little girl is riding a horse.
+Девочка катается на {лошади|лошадь|ло'шадью, лошадь, лошадя'м}. = The little girl is riding a horse.

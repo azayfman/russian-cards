@@ -22,7 +22,7 @@
 Каждое утро дети {ездят|ездить / ехать} в школу на троллейбусе. = Every morning the children go to school by trolleybus.
 Мы сейчас {едем|ездить / ехать} по мосту. = We are driving over the bridge now.
 
-# conj12 | Езжу, еду, хочу, могу | {Ездить}: {езжу}, {ездишь}. {Ехать}: {еду}, {едешь}. {Хотеть}: {хочу}, {хочешь}, {хочет}, {хотим}, {хотите}, {хотят}. {Мочь}: {могу}, {можешь}, {может}, {можем}, {можете}, {могут}.
+# conj12 | Езжу, еду, хочу, могу | {Ездить}: {езжу}, {ездишь}. {Ехать}: {е'ду}, {едешь}. {Хотеть}: {хочу}, {хочешь}, {хочет}, {хотим}, {хотите}, {хотят}. {Мочь}: {могу}, {можешь}, {может}, {можем}, {можете}, {могут}.
 Я {езжу|ездить} на работу на метро. = I go to work by subway.
 Ты {ездишь|ездить} на велосипеде? = Do you ride a bicycle?
 Он {ездит|ездить} на машине. = He drives a car.
@@ -74,14 +74,14 @@
 Мы ехали на {последнем автобусе|последний автобус}. = We rode on the last bus.
 Солдаты едут на {грузовике|грузовик} в порт. = The soldiers are riding to the port in a truck.
 Вы едете на {машине|машина} или идёте пешком? = Are you driving or walking?
-Мы летели в Сочи на {большом самолёте|большой самолёт}. = We flew to Sochi on a big plane.
+Мы летели в Со'чи на {большом самолёте|большой самолёт}. = We flew to Sochi on a big plane.
 
 # loc.u | В лесу, на мосту, в аэропорту | A few short masculine nouns take stressed {-у} after {в} and {на} when they name a place: {в лесу}, {в саду}, {на мосту}, {в порту}, {в аэропорту}, {на берегу}, {в углу}, {на полу}, {в шкафу}.
 Мы гуляли в {лесу|лес|лесе, леса, лес}. = We walked in the forest.
 Дети играют в {саду|сад|саде, сада, сад}. = The children are playing in the garden.
 Машина стоит на {мосту|мост|мосте, моста, мост}. = The car is standing on the bridge.
 Корабль стоит в {порту|порт|порте, порта, порт}. = The ship is in port.
-Мы уже в {аэропорту|аэропорт|аэропорте, аэропорта, аэропорт}. = We are already at the airport.
+Мы уже в {аэропорту|аэропорт|аэропо'рте, аэропорта, аэропорт}. = We are already at the airport.
 Дом стоит на {берегу|берег|береге, берега, берег} реки. = The house stands on the bank of the river.
 Стол стоит в {углу|угол|угле, угла, угол}. = The table stands in the corner.
 Аптека находится на {углу|угол|угле, угла, угол}. = The pharmacy is on the corner.
@@ -91,7 +91,7 @@
 В нашем {саду|сад|саде, сада, сад} много цветов. = There are many flowers in our garden.
 Туристы стоят на {мосту|мост|мосте, моста, мост} и смотрят на реку. = The tourists are standing on the bridge looking at the river.
 Он работает в {порту|порт|порте, порта, порт}. = He works at the port.
-Мы встретились в {аэропорту|аэропорт|аэропорте, аэропорта, аэропорт}. = We met at the airport.
+Мы встретились в {аэропорту|аэропорт|аэропо'рте, аэропорта, аэропорт}. = We met at the airport.
 Летом мы отдыхали на {берегу|берег|береге, берега, берег} моря. = In summer we vacationed on the seashore.
 Кот сидит в {углу|угол|угле, угла, угол} и не выходит. = The cat is sitting in the corner and won't come out.
 Магазин находится на {углу|угол|угле, угла, угол} улицы. = The store is on the corner of the street.
@@ -126,9 +126,9 @@
 В аэропорту нас {никто} не встретил. = No one met us at the airport.
 Я {нигде} не видел такой красивой церкви. = Nowhere have I seen such a beautiful church.
 Не ходи {никуда}, жди меня здесь. = Don't go anywhere, wait for me here.
-Здесь {никого|никто|никто, никому, никем} нет. = There is no one here.
-Я {никого|никто|никто, никому, никем} не знаю в этом городе. = I don't know anyone in this town.
-Мы {никого|никто|никто, никому, никем} не видели на улице. = We saw no one in the street.
+Здесь {никого|никто|никто, никому, нике'м} нет. = There is no one here.
+Я {никого|никто|никто, никому, нике'м} не знаю в этом городе. = I don't know anyone in this town.
+Мы {никого|никто|никто, никому, нике'м} не видели на улице. = We saw no one in the street.
 
 # kuda | Where to: в and на + accusative | Going somewhere takes {в} or {на} + accusative: {в город}, {в церковь}, {на вокзал}, {на остановку}, {на реку}.
 Я еду в {город|город}. = I am going to town.

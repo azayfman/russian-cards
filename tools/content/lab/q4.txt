@@ -1,35 +1,71 @@
 [detail] Это Иван. Это его жена Анна и их дочь Маша. Сын не здесь: он дома.
 = This is Ivan. This is his wife Anna and their daughter Masha. The son is not here: he is at home.
-? Who is not in the picture?
+? Who is not here?
 + The son.
-~ One of the children.
+~ Someone in Ivan's family.
 - The daughter.
 x The wife.
-! «Сын не здесь: он дома». The wife and daughter are both shown.
+! «Сын не здесь: он дома». The wife and daughter are both here.
 
 [ref] — Доброе утро! Это ваш сын? — Нет, это мой брат. Мой сын — школьник, а брат уже инженер.
 = "Good morning! Is this your son?" "No, this is my brother. My son is a schoolboy, and my brother is already an engineer."
 ? Who is the engineer?
 + The speaker's brother.
-~ The man they are looking at.
+~ A member of the speaker's family.
 - The speaker's son.
 x The speaker.
 ! «Это мой брат… брат уже инженер». The son is still at school.
 
-[infer] — Это ваша машина? — Нет. Моя машина старая. Это машина друга: она новая.
-= "Is this your car?" "No. My car is old. This is a friend's car: it is new."
+[infer] — Это ваша машина? — Нет. Моя машина старая. Это мой друг Олег, а это его машина: она новая.
+= "Is this your car?" "No. My car is old. This is my friend Oleg, and this is his car: it is new."
 ? What do we learn about this car?
-+ It is new, and it belongs to the speaker's friend.
++ It is new, and it belongs to Oleg, the speaker's friend.
 ~ It is not the speaker's.
 - It is the speaker's old car.
 x It is old, and it belongs to the person who is asking.
-! «Нет» rejects ownership; the next two sentences contrast the old car with this new one.
+! «Нет» rejects ownership; «его машина» gives the car to Oleg, and «она новая» sets it against the speaker's old one.
 
-[num] У Анны два брата и сестра. Братья — студенты, сестра — доктор.
-= Anna has two brothers and a sister. The brothers are students; the sister is a doctor.
+[num] Это Анна. Это её братья, Иван и Олег, а это её сестра Нина. Иван и Олег — студенты, а Нина — доктор.
+= This is Anna. These are her brothers, Ivan and Oleg, and this is her sister Nina. Ivan and Oleg are students, and Nina is a doctor.
 ? How many students are there among Anna's brothers and sister?
 + Two.
 ~ More than one.
 - Three.
 x One.
-! Only the two brothers are students; the sister is a doctor.
+! Only the two brothers, Ivan and Oleg, are students; Nina is a doctor.
+
+[detail] — Познакомьтесь, пожалуйста: это моя жена Ольга. — Очень приятно. А это ваши дети? — Да, это наш сын и наша дочь.
+= "Let me introduce you: this is my wife Olga." "Nice to meet you. And are these your children?" "Yes, this is our son and our daughter."
+? Who are the children?
++ The son and daughter of the speaker and Olga.
+~ Members of the speaker's family.
+- Olga's brother and sister.
+x Friends of the family.
+! «Это наш сын и наша дочь»: «наш» joins the speaker and his wife.
+
+[ref] — Это твой муж? — Нет, это мой брат. Мой муж — тоже Иван, но он сейчас дома.
+= "Is this your husband?" "No, this is my brother. My husband is Ivan too, but he is at home now."
+? Who is at home?
++ The speaker's husband.
+~ A man named Ivan.
+- The speaker's brother.
+x The speaker herself.
+! «Мой муж… он сейчас дома». The brother is the one in front of them; «тоже Иван» says both men are called Ivan.
+
+[vocab] Это господин Смит, а это госпожа Смит. Они муж и жена.
+= This is Mr. Smith, and this is Mrs. Smith. They are husband and wife.
+? What are «господин» and «госпожа»?
++ Mr. and Mrs.: polite titles for a man and a woman.
+~ Polite titles.
+- First names.
+x Military ranks.
+! «Господин» is Mr. and «госпожа» Mrs.; the second sentence says the two are husband and wife.
+
+[detail] Это моя семья: папа, мама, брат и я. Мама — доктор, папа — лётчик, а брат — студент. Я тоже студентка.
+= This is my family: Dad, Mom, my brother and me. Mom is a doctor, Dad is a pilot, and my brother is a student. I am a student too.
+? Who in the family are students?
++ The brother and the speaker.
+~ Not the parents.
+- Only the brother.
+x The mother and father.
+! «Брат — студент» and «я тоже студентка»: «тоже» adds the speaker, and «студентка» shows she is a woman.

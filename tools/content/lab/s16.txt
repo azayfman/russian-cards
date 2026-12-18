@@ -140,7 +140,7 @@
 Солдаты стреляли до {утра|утро}. = The soldiers were firing until morning.
 Магазин закрыт до {понедельника|понедельник}. = The store is closed until Monday.
 Я буду здесь до {пятницы|пятница}. = I will be here until Friday.
-Занятий нет до {среды|среда}. = There are no classes until Wednesday.
+Занятий нет до {среды|среда|среде, среда, сре'ду}. = There are no classes until Wednesday.
 Он будет в части до {субботы|суббота}. = He will be at the unit until Saturday.
 Мы отдыхаем до {воскресенья|воскресенье}. = We are off until Sunday.
 Подождите до {вторника|вторник}. = Wait until Tuesday.
@@ -186,7 +186,7 @@
 Они стреляли из {орудия|орудие} всю ночь. = They fired the gun all night.
 Взвод учится стрелять из {миномёта|миномёт}. = The platoon is learning to fire a mortar.
 Моряк приехал из {порта|порт}. = The sailor came from the port.
-Этот прапорщик из {Казани|Казань|Казань, Казанью, Казаням}. = This warrant officer is from Kazan.
+Этот прапорщик из {Казани|Казань|Казань, Казанью, Каза'ням}. = This warrant officer is from Kazan.
 Мой друг из {деревни|деревня}. = My friend is from a village.
 Она взяла книгу из {библиотеки|библиотека}. = She took a book from the library.
 Мы приехали из {города|город} в субботу. = We arrived from the city on Saturday.
@@ -276,8 +276,8 @@
 Каждый день служба {заканчивалась|заканчиваться / закончиться} в шесть. = Every day duty ended at six.
 Учения уже {закончились|заканчиваться / закончиться}. = The exercises are already over.
 Библиотека обычно {закрывалась|закрываться / закрыться} в семь. = The library usually closed at seven.
-Библиотека сегодня {закрылась|закрываться / закрыться} в три часа. = The library closed at three o'clock today.
-Он {открыл|открывать / открыть} окно, потому что было жарко. = He opened the window because it was hot.
+Библиотека сегодня {закрылась~закрывалась|закрываться / закрыться} в три часа. = The library closed at three o'clock today.
+Он {открыл~открывал|открывать / открыть} окно, потому что было жарко. = He opened the window because it was hot.
 Мы ещё не {закончили|заканчивать / закончить} упражнение. = We have not finished the exercise yet.
 
 # acc.obj | Open it, close it, begin it: accusative | These verbs without {-ся} take a direct object in the accusative: {открыть дверь}, {закрыть книгу}, {начать службу}, {убирать казарму}.

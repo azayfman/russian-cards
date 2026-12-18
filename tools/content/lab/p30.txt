@@ -11,9 +11,9 @@
 = If on the day before you develop a temperature or a cough, call us: the operation may have to be postponed.
 * назначена — scheduled; поужинать — to have supper; лёгкий — light; полночь — midnight; постоянно — regularly; давление — blood pressure; запить — to wash down; глоток — sip; исключение — exception; украшение — jewelry; забрать — to pick up; взрослый — adult; садиться за руль — to get behind the wheel; сутки — twenty-four hours; накануне — the day before; возможно — possibly; перенести — to postpone
 ? [infer] A patient takes blood-pressure tablets every day. What may he swallow on Wednesday morning?
-+ His usual tablets with a single sip of water, and nothing else. // «Это единственное исключение».
-~ His usual tablets. // True, but the leaflet also limits the water.
-- His tablets with a glass of water and a light breakfast at home. // After midnight there is no food and no water beyond the one sip.
++ His usual tablets with one sip of water. // «Это единственное исключение».
+~ The tablets he takes every morning. // True, but the leaflet also allows one sip of water to wash them down.
+- His tablets and a glass of water. // After midnight there is no water beyond the one sip.
 x Nothing at all, not even the tablets. // The tablets are the stated exception.
 ^ примите их утром как обычно и запейте одним глотком воды — это единственное исключение
 ? [infer] On which day can the patient expect to go home?
@@ -23,22 +23,22 @@ x Nothing at all, not even the tablets. // The tablets are the stated exception.
 x On Friday. // Only one night is mentioned.
 ^ Ваша операция назначена на среду | После операции вы проведёте в больнице одну ночь
 ? [cause] Why must someone else take the patient home?
-+ The patient is forbidden to drive for twenty-four hours. // Given after the colon.
-~ For safety. // True, but the leaflet gives the specific rule.
-- The hospital has no parking lot. // Parking is not mentioned.
-x The patient will be unable to walk for the rest of the day. // Only driving is forbidden.
++ He may not drive for a full day. // Given after the colon: «садиться за руль нельзя целые сутки».
+~ He will have spent a night in the hospital after an operation. // True, but the leaflet gives the actual rule: no driving for twenty-four hours.
+- He may not drive or take a bus for a day. // Only driving is forbidden; buses are not mentioned.
+x He will not be able to walk yet. // Only driving is forbidden.
 ^ садиться за руль нельзя целые сутки
 ? [seq] How long before the operation should the patient arrive?
 + An hour and a half. // Arrival by 7:30, operation at 9:00.
-~ Well in advance. // True, but the times are given.
+~ Early on Wednesday morning. // True, but it does not say how long before: 7:30 against 9:00.
 - Half an hour. // That would be 8:30.
-x The evening before. // The patient comes on Wednesday morning.
+x The evening before, on Tuesday. // The patient comes on Wednesday morning.
 ^ В среду приезжайте к 7:30
 ? [infer] What should a patient do who starts coughing on Tuesday?
-+ Phone the hospital, since the operation may be put off. // «Позвоните нам: операцию, возможно, придётся перенести».
-~ Let the hospital know. // True, but the leaflet says why.
-- Come as planned and tell the surgeon on Wednesday morning. // The call must be made the day before.
-x Take cough medicine after midnight. // Nothing may be taken after midnight except blood-pressure tablets.
++ Call the hospital. // «Позвоните нам: операцию, возможно, придётся перенести».
+~ Expect that the operation may have to be moved. // True, but it leaves out what he must do: call.
+- Call the hospital to cancel the operation. // The operation may be postponed, not canceled, and the hospital decides.
+x Come as planned and tell the surgeon on Wednesday. // He must call the day before.
 ^ Если накануне у вас поднялась температура или начался кашель, позвоните нам
 
 @ Другое слово | личная история | Another word
@@ -52,32 +52,32 @@ x Take cough medicine after midnight. // Nothing may be taken after midnight exc
 = A year has passed. I still sometimes feel like a cigarette, usually after coffee. But non-smokers too sometimes feel like something. They simply do not do it.
 * бросать — to give up; хватать — to be enough, to last; измерить — to measure; анализ — test; удивиться — to be surprised; объяснить — to explain; некурящий — non-smoker; сигарета — cigarette; пройти — to pass; пугать — to frighten; по-прежнему — still, as before
 ? [main] What, in the narrator's view, finally worked?
-+ Being told to see himself as a non-smoker instead of a smoker who is abstaining. // «Он просто дал мне другое слово».
-~ His doctor's advice. // True, but the story says what was special about it.
-- Being frightened by the long list of illnesses that the doctor read out to him one by one. // The doctor did not do that.
++ A new way of seeing himself: as a non-smoker. // «Он просто дал мне другое слово».
+~ What a doctor told him last year. // True, but the story says what was special about it: another word for himself.
+- The doctor's advice to stop trying to quit. // He did say «бросать курить вам не надо», but he meant that the narrator no longer smokes.
 x A new medicine. // No medicine is mentioned.
 ^ Он просто дал мне другое слово
 ? [vocab] What does «меня хватало на месяц» mean?
-+ He held out for a month each time and then started again. // Six attempts, each lasting a month.
-~ He did not last long. // True, but the phrase gives the length.
-- He smoked one packet a month. // The phrase is about his endurance, not about quantity.
++ Each attempt lasted about a month. // Six attempts, each lasting a month.
+~ He kept going back to smoking after a while. // True, but the phrase gives the length: a month.
+- He smoked one pack a month. // The phrase is about how long he held out, not about how much he smoked.
 x He needed a month to prepare for each attempt. // The month is how long each attempt lasted.
 ^ бросал шесть раз
 ? [infer] Why did the doctor say «бросать курить вам не надо»?
-+ To change the way the patient described himself, not to permit smoking. // He goes on: «вы просто больше не курите».
-~ Not in order to let him go on smoking. // True, but it leaves out what the doctor was aiming at.
++ To change how the narrator saw himself. // He goes on: «вы просто больше не курите».
+~ He did not mean that the narrator could keep smoking. // True, but it says only what he did not mean, not what he was aiming at.
 - Because the tests showed smoking had not harmed him. // The doctor still wants him not to smoke.
-x Because giving up at once is too dangerous after twenty years of smoking. // Nothing of the kind is said.
+x Because quitting at once is too dangerous after twenty years. // Nothing of the kind is said.
 ^ А вы просто больше не курите
 ? [infer] What is the point of the last two sentences?
-+ Wanting a cigarette no longer threatens him: a wish need not be acted on. // «Они просто этого не делают».
-~ He still has cravings. // True, but the point is that they have lost their power.
-- He fully expects that he will start smoking again before the next year is over. // He places himself among those who «этого не делают».
++ Wanting a cigarette doesn't make him a smoker. // «Они просто этого не делают».
+~ He still feels like smoking after coffee. // True, but that is the sentence before; the point is that he does not act on it.
+- He expects to start smoking again within a year. // He places himself among those who «этого не делают».
 x Non-smokers secretly smoke too. // They want things and do not do them.
 ^ Но некурящим людям тоже иногда чего-то хочется
 ? [detail] What did the doctor not do, which the narrator thinks mattered?
-+ He did not try to scare him with diseases. // «Он не пугал меня болезнями: о них я знал и сам».
-~ He did not lecture him. // True, but the text names what he left out.
-- He did not examine him. // He took his blood pressure and looked at the tests.
-x He did not speak to him at all. // The doctor's words are the center of the story.
++ He didn't scare him with illnesses. // «Он не пугал меня болезнями: о них я знал и сам».
+~ He didn't tell him things he already knew. // True, but vaguer: the text names what those things were, illnesses.
+- He didn't examine him. // He took his blood pressure and looked at the tests.
+x He didn't explain what he meant. // «Бросают те, кто хочет вернуться, — объяснил он».
 ^ он не пугал меня болезнями

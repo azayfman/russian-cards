@@ -34,10 +34,10 @@ x Forty-five.
 x Because he bought the wrong cake.
 ! «Не потому, что… а потому, что…» rejects the first reason and gives the second. The forgotten cake is the cause the sentence rules out.
 
-[tone] — Дядя Коля опять будет петь? — Конечно. Какая же свадьба без дяди Коли! Гости, правда, каждый раз уходят немного раньше.
+[tone] — Дядя Коля опять будет петь? — Конечно. Какая же свадьба без дяди Ко'ли! Гости, правда, каждый раз уходят немного раньше.
 = "Is Uncle Kolya going to sing again?" "Of course. What is a wedding without Uncle Kolya! The guests, it's true, leave a little earlier each time."
 ? What is implied about Uncle Kolya's singing?
-+ It is a family tradition that nobody actually enjoys.
++ It is a family tradition that the guests do not enjoy.
 ~ He sings at every wedding.
 - The whole family is trying to stop him from singing at all.
 x The guests stay late to hear him.
@@ -80,7 +80,7 @@ x The family pays little attention to birthdays.
 ! The first sentence states the idea and the rest lists the rules. Calling is required; traveling home is not.
 
 [infer] — Что подарить папе? Галстук у него есть, часы тоже. — Подари ему билет на футбол: он давно говорит, что хочет пойти на стадион.
-= "What shall I give Dad? He has a tie, and a watch too." "Give him a soccer ticket: he has been saying for a long time that he wants to go to the stadium."
+= "What should I give Dad? He has a tie, and a watch too." "Give him a soccer ticket: he has been saying for a long time that he wants to go to the stadium."
 ? Why is the ticket suggested?
 + It is something he wants and does not already have.
 ~ He likes soccer.
@@ -124,20 +124,20 @@ x She tells him every day how good he is.
 x One.
 ! Five children with two each make ten grandchildren. One is the great-grandchild.
 
-[cause] Отец у нас строгий, но не потому, что не любит нас. Он говорит, что его самого воспитывали так же.
-= Our father is strict, but not because he does not love us. He says that he himself was brought up the same way.
-? How does the father explain his strictness?
-+ It is how he was raised himself.
+[cause] Отец у нас строгий: его самого воспитывали так же, и он уверен, что это правильно. А любит он нас очень.
+= Our father is strict: he himself was brought up the same way, and he is sure that it is right. And he loves us very much.
+? How does the father come to be strict?
++ He was raised that way and believes in it.
 ~ It comes from his own childhood.
-- He does not really love his children.
+- He wants his children to grow up differently from him.
 x He is not strict at all.
-! «Не потому, что не любит нас» removes one explanation; his own words supply the other.
+! The colon gives the reason: his own upbringing and his belief in it. «А любит он нас очень» rules out coldness.
 
 [detail] На юбилей дедушке подарили часы, удочку и собаку. Больше всего он обрадовался собаке, хотя просил удочку.
-= For his anniversary Grandfather was given a watch, a fishing rod and a dog. He was most pleased with the dog, although he had asked for the rod.
+= For his milestone birthday Grandfather was given a watch, a fishing rod and a dog. He was most pleased with the dog, although he had asked for the rod.
 ? Which present pleased Grandfather most?
 + The dog, which he had not asked for.
-~ One of the three presents, and not the one he expected.
+~ A present he had not asked for.
 - The fishing rod.
 x The watch.
 ! «Больше всего он обрадовался собаке, хотя просил удочку».
@@ -151,11 +151,11 @@ x The watch.
 x A denial that they are married.
 ! «Я помню» sounds like a defense, but «она была вчера» gives him away.
 
-[seq] Сначала юбиляра поздравляли дети, потом внуки, а последним слово взял его старый друг. Его речь была самой короткой и самой лучшей.
+[ref] Сначала юбиляра поздравляли дети, потом внуки, а последним слово взял его старый друг. Его речь была самой короткой и самой лучшей.
 = First the children congratulated the hero of the day, then the grandchildren, and last of all his old friend took the floor. His speech was the shortest and the best.
 ? Whose speech was the best?
 + The old friend's, who spoke last.
-~ The last speaker's.
+~ A guest's, not a relative's.
 - The children's.
 x The grandfather's own.
 ! «Последним слово взял его старый друг. Его речь…»: the second «его» continues from the friend.

@@ -76,6 +76,7 @@ for ln, line in enumerate(io.open('tools/content/sentences.txt', encoding='utf-8
     if len(p) < 3: print('bad line', ln, line); continue
     ru = stress(p[1], f'sentences:{ln}'); row = [ru, p[2]]
     if len(p) > 3 and p[3]: row.append(key(p[3]))
+    if len(p) > 4: row += [''] * (3 - len(row)) + [[acc(x) for x in p[4:] if x]]      # other natural word orders: the Word order trainer accepts them
     sent.setdefault(p[0], []).append(row); n_s += 1
 json.dump(sent, io.open('data/sentences.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 

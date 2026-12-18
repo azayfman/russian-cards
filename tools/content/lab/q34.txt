@@ -7,7 +7,7 @@
 x It was sent on the wrong day.
 ! The explanation after the colon is exact: 51 in place of 15. The post office is explaining, not confessing.
 
-[infer] Бабушка завела страницу в соцсети, чтобы видеть фотографии внуков. Через месяц у неё было больше подписчиков, чем у них: она пишет о своём огороде.
+[infer] Бабушка завела' страницу в соцсети', чтобы видеть фотографии внуков. Через месяц у неё было больше подписчиков, чем у них: она пишет о своём огороде.
 = Grandmother set up a page on a social network in order to see her grandchildren's photographs. A month later she had more followers than they did: she writes about her vegetable garden.
 ? What unexpected thing happened?
 + Her posts about the garden made her more popular online than her grandchildren.
@@ -25,7 +25,7 @@ x She closed the page after a month.
 x Three thousand three hundred rubles.
 ! The order is below three thousand, so delivery is charged: 2,800 + 300. Free delivery would have needed another two hundred rubles of goods.
 
-[cause] Сайт не работал весь день. Компания сообщила, что причина — не хакеры, как писали в сети, а обычное обновление, которое пошло не так.
+[cause] Сайт не работал весь день. Компания сообщила, что причина — не хакеры, как писали в сети', а обычное обновление, которое пошло не так.
 = The site was down all day. The company reported that the cause was not hackers, as people were writing online, but an ordinary update that went wrong.
 ? What caused the outage, according to the company?
 + A routine update that failed.
@@ -34,14 +34,14 @@ x Three thousand three hundred rubles.
 x Too many visitors at once.
 ! «Не хакеры… а обычное обновление, которое пошло не так». The hackers are the rumor the company denies.
 
-[tone] Приложение обещает «сэкономить ваше время». За первую неделю оно прислало мне сто двадцать уведомлений. Время я, конечно, сэкономил — на всём остальном.
-= The app promises to "save your time". In its first week it sent me a hundred and twenty notifications. I did save time, of course: on everything else.
-? What is the writer's tone?
-+ Ironic: the app ate the time it promised to save.
-~ Dissatisfied with the app.
-- Grateful for the time saved.
-x Neutral: it is simply a count of the week's notifications.
-! «Конечно, сэкономил — на всём остальном» turns the slogan against the app: time was taken from everything else.
+[tone] Сын сказал, что у него в соцсетя'х триста друзей. Я спросил, сколько из них придут к нему, если он заболеет. Он долго молчал, а потом сказал: «Наверное, двое».
+= My son said that he has three hundred friends on social media. I asked how many of them would come to see him if he fell ill. He was silent for a long time, and then said: "Probably two."
+? What is the father's attitude?
++ Concern: online contacts are not the same as friends.
+~ Doubt.
+- Mockery: he laughs at his son's three hundred friends.
+x Pride in how popular his son is.
+! The question is asked gently, and the long silence does the work. Nothing suggests a joke at the son's expense.
 
 [vocab] Пользователь, оставивший отзыв, утверждает, что товар не соответствует описанию.
 = The user who left the review maintains that the item does not match its description.
@@ -66,7 +66,7 @@ x Before confirming the e-mail address.
 ? What is the main point?
 + Faster technology has not made people any quicker to answer.
 ~ Communication has changed.
-- People now reply to letters faster than they ever did before.
+- Messages now arrive in a second instead of a week.
 x Letters are better than messages.
 ! The last sentence states it outright, after the two contrasting pictures. No preference for letters is expressed.
 

@@ -6,13 +6,14 @@ R: Мой брат служит в армии.
 r: [Мой|] брат [служит|] в армии
 E: My brother serves in the army.
 e: My brother [serves|is serving|is] in the [army|military]
+e: My brother's [in|serving in] the [army|military]
 D: 1
 W: 0
 
 R: Сестра Нины служит в военно-воздушных силах.
-r: Сестра Нины служит [в военно-воздушных силах|в ВВС]
-r: У Нины сестра служит [в военно-воздушных силах|в ВВС]
-r: [Нинина сестра|Сестра у Нины] служит [в военно-воздушных силах|в ВВС]
+r: Сестра Нины [служит|] [в военно-воздушных силах|в ВВС]
+r: У Нины сестра [служит|] [в военно-воздушных силах|в ВВС]
+r: [Нинина сестра|Сестра у Нины] [служит|] [в военно-воздушных силах|в ВВС]
 E: Nina's sister serves in the Air Force.
 e: Nina's sister [serves|is serving|is] in the Air Force
 D: 1
@@ -20,6 +21,7 @@ W: 16
 
 R: Вы служили в военно-морском флоте?
 r: [Вы служили|Ты служил|Ты служила] [в военно-морском флоте|в ВМФ|во флоте|на флоте]
+r: [Служили ли вы|Служил ли ты|Служила ли ты] [в военно-морском флоте|в ВМФ|во флоте|на флоте]
 E: Did you serve in the Navy?
 e: [Did you serve|Have you served|Were you] in the Navy
 D: 1
@@ -29,9 +31,10 @@ R: Отец Ивана служил в морской пехоте.
 r: [Отец|Папа] Ивана служил в морской пехоте
 r: У Ивана [отец|папа] служил в морской пехоте
 r: [Отец|Папа] у Ивана служил в морской пехоте
+r: [Отец|Папа] Ивана [был|служил] морпехом
 E: Ivan's father served in the Marine Corps.
 e: Ivan's [father|dad] [served|was] in the [Marine Corps|Marines]
-e: Ivan's [father|dad] was a Marine
+e: Ivan's [father|dad] [was|served as] a Marine
 D: 1
 W: 34
 
@@ -39,8 +42,9 @@ R: На службе Анна не носит кольцо.
 r: {на службе ; Анна не носит [кольцо|кольца]}
 r: Анна на службе не носит [кольцо|кольца]
 r: [На службе Анна|Анна на службе] [кольцо|кольца] не носит
+r: Анна не носит на службе [кольцо|кольца]
 E: Anna doesn't wear a ring on duty.
-e: {[on duty|at work|while on duty|while at work|when she is on duty|when she is at work] ; Anna does not wear [a|her] ring}
+e: {[on duty|at work|while on duty|while at work|when on duty|when at work|when she is on duty|when she is at work|while she is on duty|while she is at work] ; Anna does not wear [a|her] ring}
 D: 1
 W: 40
 
@@ -64,7 +68,8 @@ W: 21 35
 R: Дедушка служил в пехоте, а его брат — в артиллерии.
 r: [Мой|] [дедушка|дед] служил в пехоте а его брат [служил|] в артиллерии
 E: My grandfather served in the infantry, and his brother in the artillery.
-e: [My grandfather|My grandpa|Grandpa|Grandfather] served in the infantry [and|while|but] his brother [served|was|] in the artillery
+e: [My grandfather|My grandpa|Grandpa|Grandfather] [served|was] in the infantry [and|while|but] his brother [served|was] in the artillery
+e: [My grandfather|My grandpa|Grandpa|Grandfather] [served|was] in the infantry and his brother in the artillery
 D: 2
 W: 47 1
 
@@ -80,7 +85,7 @@ W: 38 3
 R: На складе нет медикаментов.
 r: [На складе нет медикаментов|На складе медикаментов нет|Медикаментов на складе нет]
 E: There are no medical supplies at the depot.
-e: There are [no|not any] medical supplies [in|at] the [depot|warehouse|storehouse]
+e: {[in|at] the [depot|warehouse|storehouse] ; there are [no|not any] medical supplies}
 e: The [depot|warehouse|storehouse] [has no|does not have any|does not have] medical supplies
 D: 1
 W: 72 33
@@ -98,6 +103,7 @@ r: Кто {[показывал|показал] ; [вам|тебе]} склад
 E: Who showed you around the depot?
 e: Who [showed|took|walked|led] you around the [depot|warehouse|storehouse]
 e: Who gave you a tour of the [depot|warehouse|storehouse]
+e: Who showed you the [depot|warehouse|storehouse]
 D: 1
 W: 14 72
 
@@ -112,7 +118,7 @@ R: Каждую неделю этот вертолёт возит продово
 r: {каждую неделю ; этот вертолёт возит [продовольствие на остров|на остров продовольствие|продукты на остров|на остров продукты]}
 r: Этот вертолёт каждую неделю возит [продовольствие на остров|на остров продовольствие|продукты на остров|на остров продукты]
 E: Every week this helicopter takes provisions to the island.
-e: {every week ; [this|that] helicopter [takes|carries|transports|brings|flies|delivers|hauls] [provisions|rations|food|food supplies] to the island}
+e: {[every week|each week] ; [this|that] helicopter [takes|carries|transports|brings|flies|delivers|hauls] [provisions|rations|food|food supplies] to the island}
 D: 2
 W: 19 60
 
@@ -120,7 +126,8 @@ R: Мы три дня везли технику через горы.
 r: {[три|3] дня ; мы везли технику через горы}
 r: Мы [три|3] дня везли технику через горы
 E: For three days we were hauling the equipment across the mountains.
-e: {for three days ; we [were hauling|hauled|were transporting|transported|were moving|moved|were taking|took|were carrying|carried|were driving|drove] [the|] equipment [across|through|over] the mountains}
+e: {for three days ; we [were hauling|hauled|were transporting|transported|were moving|moved|were taking|took|were carrying|carried] [the|] equipment [across|through|over] the mountains}
+e: We spent three days [hauling|transporting|moving|taking|carrying] [the|] equipment [across|through|over] the mountains
 D: 2
 W: 7 75
 
@@ -147,16 +154,17 @@ r: Какие сведения [есть|] у разведки
 r: Какие у разведки [есть|] сведения
 r: Какая информация [есть|] у разведки
 r: Какая у разведки [есть|] информация
+r: [Какие сведения|Какая информация] у разведки есть
 E: What information does intelligence have?
-e: What [information|intel|findings] does [intelligence|reconnaissance|recon] have
+e: What [information|info|intel|findings] does [intelligence|reconnaissance|recon] have
 D: 1
 W: 63 68
 
 R: Дети, почему вы так плохо ведёте себя?
 r: [Дети|Ребята] почему вы [так плохо ведёте себя|ведёте себя так плохо|так плохо себя ведёте|себя так плохо ведёте]
 E: Kids, why are you behaving so badly?
-e: [Kids|Children] why are you [behaving|acting] so badly
-e: [Kids|Children] why do you [behave|act] so badly
+e: [Kids|Children] why are you [behaving|acting] so [badly|poorly]
+e: [Kids|Children] why do you [behave|act] so [badly|poorly]
 e: [Kids|Children] why are you being so bad
 D: 1
 W: 11
@@ -173,8 +181,9 @@ R: Командир поставил перед нами трудную зада
 r: Командир поставил {перед нами ; [трудную|тяжёлую|сложную] задачу}
 r: Командир [поставил|дал] нам [трудную|тяжёлую|сложную] задачу
 E: The commander gave us a difficult task.
-e: The [commander|commanding officer] [gave|assigned|set] us a [difficult|hard|tough] [task|mission]
-e: The [commander|commanding officer] [gave|assigned] a [difficult|hard|tough] [task|mission] to us
+e: The [commander|commanding officer] [gave|assigned|set] us a [difficult|hard|tough] [task|mission|assignment]
+e: The [commander|commanding officer] has [given|assigned|set] us a [difficult|hard|tough] [task|mission|assignment]
+e: The [commander|commanding officer] [gave|assigned] a [difficult|hard|tough] [task|mission|assignment] to us
 e: The [commander|commanding officer] set a [difficult|hard|tough] [task|mission] [for|before] us
 D: 2
 W: 27 26
@@ -182,17 +191,17 @@ W: 27 26
 R: Кто приказал взорвать мост?
 r: Кто [приказал|дал приказ|отдал приказ] взорвать мост
 E: Who gave the order to blow up the bridge?
-e: Who gave the order to blow [up the bridge|the bridge up]
-e: Who [ordered|told] [them|you|us] to blow [up the bridge|the bridge up]
+e: Who gave [the order|the orders|orders|the command] to blow [up the bridge|the bridge up|the bridge]
+e: Who [ordered|told] [them|you|us] to blow [up the bridge|the bridge up|the bridge]
 e: Who ordered the bridge [blown up|to be blown up]
 D: 2
 W: 59 13
 
 R: Капитан приказал нам занять позицию на горе.
-r: Капитан [приказал нам|дал нам приказ|отдал нам приказ] занять позицию [на горе|на холме]
+r: Капитан [приказал нам|нам приказал|дал нам приказ|отдал нам приказ] занять позицию [на горе|на холме]
 E: The captain ordered us to take up a position on the hill.
-e: The captain [ordered|told|commanded] us to [take up|occupy|take] a position on the [hill|mountain]
-e: The captain gave us [an|the] order to [take up|occupy|take] a position on the [hill|mountain]
+e: The captain [ordered|told|commanded] us to [take up a position|take up position|occupy a position|take a position] on the [hill|mountain]
+e: The captain gave us [an|the] order to [take up a position|take up position|occupy a position|take a position] on the [hill|mountain]
 D: 2
 W: 59 30 52
 
@@ -209,14 +218,14 @@ W: 64 72 61
 R: Кто открыл огонь первым?
 r: Кто [открыл огонь [первым|первый]|[первым|первый] открыл огонь]
 E: Who opened fire first?
-e: Who [opened fire first|first opened fire|was the first to open fire|fired first]
+e: Who [opened fire first|first opened fire|was the first to open fire|was first to open fire|fired first]
 D: 1
 W: 43 42
 
 R: Ты попал в цель?
 r: [Ты попал|Ты попала|Вы попали] в цель
 E: Did you hit the target?
-e: [Did you hit|Have you hit] the target
+e: [Did you hit|Have you hit] [the|your] target
 D: 1
 W: 53 79
 
@@ -233,6 +242,7 @@ R: Мы сбили два вертолёта, но потеряли самолё
 r: Мы сбили [два|2] вертолёта но [мы|] потеряли [один|] самолёт
 E: We shot down two helicopters but lost a plane.
 e: We [shot down two helicopters|shot two helicopters down|downed two helicopters] [but|yet|but we|yet we] lost [a plane|an airplane|an aircraft|one plane|one airplane|one aircraft]
+e: We have [shot down two helicopters|shot two helicopters down|downed two helicopters] but [have|we have] lost [a plane|an airplane|an aircraft|one plane|one airplane|one aircraft]
 D: 2
 W: 67 74
 
@@ -265,6 +275,7 @@ r: [Враг|Противник] [совсем|очень] близко
 r: [Враг|Противник] совсем рядом
 E: The enemy is very close!
 e: The [enemy|foe|adversary] is [very|really] [close|near]
+e: The [enemy's|foe's|adversary's] [very|really] [close|near]
 D: 1
 W: 22
 
@@ -296,6 +307,7 @@ r: {на севере ; наши войска [перешли|пошли] в н�
 r: Наши войска на севере [перешли|пошли] в наступление
 E: Our troops went on the offensive in the north.
 e: {in the north ; our [troops|forces] [went on the offensive|went over to the offensive|took the offensive|assumed the offensive|launched an offensive|went on the attack]}
+e: {in the north ; our [troops|forces] have [gone on the offensive|gone over to the offensive|taken the offensive|assumed the offensive|launched an offensive|gone on the attack]}
 D: 2
 W: 20 37 36
 
@@ -320,6 +332,7 @@ W: 9 4
 R: Три дня полк был в окружении, но не сдался.
 r: {[три|3] дня ; полк был [в окружении|окружён]} но [он|] не сдался
 r: Полк [три|3] дня был [в окружении|окружён] но [он|] не сдался
+r: Полк был [три|3] дня [в окружении|окружён] но [он|] не сдался
 E: For three days the regiment was encircled, but it did not surrender.
 e: {for three days ; the regiment was [encircled|surrounded|in encirclement]} but [it|] [did not surrender|did not give up|never surrendered|never gave up]
 D: 2
@@ -328,7 +341,7 @@ W: 44 69
 R: Противник открыл огонь по нашим позициям, когда мы обедали.
 r: {[противник|враг] открыл огонь по нашим позициям ; [когда|пока] мы обедали}
 E: The enemy opened fire on our positions while we were having lunch.
-e: {the [enemy|adversary|opponent] opened fire [on|at|upon] our positions ; [while|when|as] we were [having lunch|eating lunch|at lunch]}
+e: {the [enemy|adversary|opponent] opened fire [on|at|upon] our positions ; [while|when|as] we [were having lunch|were eating lunch|were at lunch|had lunch|ate lunch]}
 D: 3
 W: 61 43 52
 
@@ -354,7 +367,7 @@ R: Сколько убитых и раненых?
 r: Сколько [убитых и раненых|раненых и убитых]
 E: How many killed and wounded are there?
 e: How many [killed and wounded|dead and wounded|wounded and killed|wounded and dead] [are there|do we have|]
-e: How many [people|men|soldiers] [were|have been] [killed and wounded|wounded and killed]
+e: How many [people|men|soldiers|] [were|have been] [killed and wounded|wounded and killed]
 D: 1
 W: 77 65
 
@@ -362,7 +375,7 @@ R: Как ваш брат попал в плен?
 r: Как [ваш|твой] брат попал в плен
 r: Как попал в плен [ваш|твой] брат
 E: How did your brother get captured?
-e: How [did your brother get captured|was your brother captured|was your brother taken prisoner|did your brother get taken prisoner|did your brother become a prisoner|did your brother end up a prisoner|did your brother end up as a prisoner|did your brother end up in captivity|did your brother fall prisoner|did your brother wind up a prisoner|did your brother end up being captured]
+e: How [did your brother get captured|was your brother captured|was your brother taken prisoner|did your brother get taken prisoner|did your brother become a prisoner|did your brother become a prisoner of war|did your brother become a POW|did your brother end up a prisoner|did your brother end up as a prisoner|did your brother end up in captivity|did your brother fall prisoner|did your brother fall into captivity|did your brother wind up a prisoner|did your brother end up being captured]
 D: 1
 W: 54 48
 
@@ -376,7 +389,7 @@ W: 51
 R: Самолёт упал в озеро недалеко от города.
 r: {недалеко от города ; самолёт упал в озеро}
 E: The plane fell into a lake not far from the town.
-e: [The plane|A plane|The airplane|An airplane|The aircraft|An aircraft] [fell into|crashed into|crashed in|went down in|went down into|came down in] [a|the] lake [not far from|near|close to] [the town|town|the city]
+e: {[not far from|near|close to] [the town|town|the city] ; [the plane|a plane|the airplane|an airplane|the aircraft|an aircraft] [fell into|crashed into|crashed in|went down in|went down into|came down in] [a|the] lake}
 D: 2
 W: 46
 

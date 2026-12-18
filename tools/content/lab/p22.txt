@@ -40,12 +40,12 @@ x Since the wedding day. // They grew up in the same village.
 ^ Они знают друг друга с детства
 
 @ Наша большая семья | рассказ | Our big family
-Меня зовут Таня. У моей мамы есть брат, дядя Саша, и сестра, тётя Оля. Дядя Саша женат, его жену зовут Ира. У них двое детей: Петя и Маша. Они мои двоюродные брат и сестра.
-Тётя Оля не замужем, но у неё есть жених Андрей. Свадьба будет летом. Тётя Оля моложе мамы на десять лет, и я часто говорю ей «ты», как подруге.
+Меня зовут Таня, я у родителей одна. У моей мамы есть брат, дядя Саша, и сестра, тётя Оля. Дядя Саша женат, его жену зовут Ира. У них двое детей: Петя и Маша. Они мои двоюродные брат и сестра.
+Тётя Оля не замужем, но у неё есть жених Андрей. Свадьба будет летом. Тётя Оля моложе мамы на десять лет, и я зову её просто Оля, без «тёти», как подругу.
 Бабушка и дедушка — мамины родители — живут в деревне. Каждое лето все внуки приезжают к ним. Бабушка говорит, что Петя очень похож на дедушку: такой же высокий и такой же сердитый, когда голодный.
 У папы братьев и сестёр нет. Он говорит, что поэтому так любит большие праздники в маминой семье.
-= My name is Tanya. My mother has a brother, Uncle Sasha, and a sister, Aunt Olya. Uncle Sasha is married; his wife's name is Ira. They have two children, Petya and Masha. They are my cousins.
-= Aunt Olya is not married, but she has a fiancé, Andrei. The wedding will be in the summer. Aunt Olya is ten years younger than Mom, and I often call her "ty", as I would a friend.
+= My name is Tanya, and I am an only child. My mother has a brother, Uncle Sasha, and a sister, Aunt Olya. Uncle Sasha is married; his wife's name is Ira. They have two children, Petya and Masha. They are my cousins.
+= Aunt Olya is not married, but she has a fiancé, Andrei. The wedding will be in the summer. Aunt Olya is ten years younger than Mom, and I call her just Olya, without the "Aunt", as I would a friend.
 = Grandmother and Grandfather, Mom's parents, live in a village. Every summer all the grandchildren come to stay with them. Grandmother says that Petya is very like Grandfather: just as tall and just as cross when he is hungry.
 = Dad has no brothers or sisters. He says that is why he so loves the big holidays in Mom's family.
 * моложе — younger; мамин — Mom's; голодный — hungry; двое — two (of people)
@@ -61,7 +61,7 @@ x Her cousin. // The cousins are Petya and Masha, Ira's children.
 - Two: Petya and Masha, as every year. // Tanya is a grandchild too.
 x Four. // Only three grandchildren are named.
 ^ Каждое лето все внуки приезжают к ним
-? [cause] Why does Tanya say «ты» to Aunt Olya?
+? [cause] Why does Tanya call her aunt just Olya?
 + The aunt is ten years younger than Tanya's mother, so she feels more like a friend. // The two facts are joined by «и»: the age gap, then «как подруге».
 ~ They are on friendly terms. // True, but the text gives the reason for it.
 - Because Aunt Olya is not married. // Her being single is mentioned, but not as the reason.

@@ -1,50 +1,50 @@
 # short | Short passive participle: отменён, отменена, отменены | The short form is the predicate of a passive sentence and agrees with its subject: {рейс отменён}, {посадка отменена}, {место забронировано}, {билеты куплены}.
-Рейс {отменён|отменить|отменена, отменено, отменены} из-за тумана. = The flight is canceled because of fog.
-Посадка {отменена|отменить|отменён, отменено, отменены}. = Boarding is canceled.
-Место {забронировано|забронировать|забронирован, забронирована, забронированы}. = The seat is reserved.
-Билеты уже {куплены|купить|куплен, куплена, куплено}. = The tickets have already been bought.
-Номер {забронирован|забронировать|забронирована, забронировано, забронированы} на три дня. = The room is booked for three days.
+Рейс {отменён|отменить|отменена', отменено', отменены'} из-за тумана. = The flight is canceled because of fog.
+Посадка {отменена'|отменить|отменён, отменено', отменены'}. = Boarding is canceled.
+Место {заброни'ровано|забронировать|забронирован, забронирована, заброни'рованы}. = The seat is reserved.
+Билеты уже {куплены|купить|куплен, куплена, ку'плено}. = The tickets have already been bought.
+Номер {забронирован|забронировать|забронирована, заброни'ровано, заброни'рованы} на три дня. = The room is booked for three days.
 Гостиница {построена|построить|построен, построено, построены} в прошлом году. = The hotel was built last year.
 Этот отель {построен|построить|построена, построено, построены} у самого моря. = This hotel is built right by the sea.
-Багаж {сдан|сдать|сдана, сдано, сданы}, можно идти на посадку. = The luggage is checked in; we can go to boarding.
-Чемоданы {сданы|сдать|сдан, сдана, сдано} в багаж. = The suitcases have been checked in.
+Багаж {сдан|сдать|сдана', сдано', сданы}, можно идти на посадку. = The luggage is checked in; we can go to boarding.
+Чемоданы {сданы|сдать|сдан, сдана', сдано'} в багаж. = The suitcases have been checked in.
 Музей сегодня {закрыт|закрыть|закрыта, закрыто, закрыты}. = The museum is closed today.
 Таможня {закрыта|закрыть|закрыт, закрыто, закрыты} до утра. = Customs is closed until morning.
 Кафе {открыто|открыть|открыт, открыта, открыты} до полуночи. = The café is open until midnight.
 Все рестораны {открыты|открыть|открыт, открыта, открыто}. = All the restaurants are open.
-Рейс {задержан|задержать|задержана, задержано, задержаны} на два часа. = The flight is delayed by two hours.
-Посадка {задержана|задержать|задержан, задержано, задержаны}. = Boarding is delayed.
-Маршрут {изменён|изменить|изменена, изменено, изменены}. = The route has been changed.
-Обед {заказан|заказать|заказана, заказано, заказаны} на два часа. = Lunch is ordered for two o'clock.
-Экскурсия {заказана|заказать|заказан, заказано, заказаны} на завтра. = The excursion is booked for tomorrow.
-Блюдо {приготовлено|приготовить|приготовлен, приготовлена, приготовлены} из баранины. = The dish is made of lamb.
+Рейс {задержан|задержать|задержана, заде'ржано, задержаны} на два часа. = The flight is delayed by two hours.
+Посадка {задержана|задержать|задержан, заде'ржано, задержаны}. = Boarding is delayed.
+Маршрут {изменён|изменить|изменена', изменено', изменены'}. = The route has been changed.
+Обед {заказан|заказать|заказана, зака'зано, заказаны} на два часа. = Lunch is ordered for two o'clock.
+Экскурсия {заказана|заказать|заказан, зака'зано, заказаны} на завтра. = The excursion is booked for tomorrow.
+Блюдо {пригото'влено|приготовить|пригото'влен, пригото'влена, пригото'влены} из баранины. = The dish is made of lamb.
 Все места {заняты|занять|занят, занята, занято}. = All the seats are taken.
 Этот столик {занят|занять|занята, занято, заняты}. = This table is taken.
 Счёт {оплачен|оплатить|оплачена, оплачено, оплачены}. = The bill is paid.
 Поездка {оплачена|оплатить|оплачен, оплачено, оплачены} туроператором. = The trip has been paid for by the tour operator.
 Письмо {написано|написать|написан, написана, написаны} по-русски. = The letter is written in Russian.
-Документы {проверены|проверить|проверен, проверена, проверено} на таможне. = The documents have been checked at customs.
-Багаж {потерян|потерять|потеряна, потеряно, потеряны}. = The luggage is lost.
+Документы {проверены|проверить|проверен, прове'рена, прове'рено} на таможне. = The documents have been checked at customs.
+Багаж {потерян|потерять|потеряна, поте'ряно, потеряны}. = The luggage is lost.
 Этот курорт {открыт|открыть|открыта, открыто, открыты} весь год. = This resort is open all year.
 Курица {зажарена|зажарить|зажарен, зажарено, зажарены} в масле. = The chicken is fried in oil.
 Чаевые {оставлены|оставить|оставлен, оставлена, оставлено} на столе. = The tip has been left on the table.
 Дорога {закрыта|закрыть|закрыт, закрыто, закрыты} на ремонт. = The road is closed for repairs.
-Рейсы {отменены|отменить|отменён, отменена, отменено} до вечера. = Flights are canceled until the evening.
+Рейсы {отменены'|отменить|отменён, отменена', отменено'} до вечера. = Flights are canceled until the evening.
 Всё {сделано|сделать|сделан, сделана, сделаны} вовремя. = Everything has been done on time.
 Город {основан|основать|основана, основано, основаны} в 1703 году. = The city was founded in 1703.
-Обслуживание {включено|включить|включён, включена, включены} в счёт. = Service is included in the bill.
-Самолёт {задержан|задержать|задержана, задержано, задержаны} по технической причине. = The plane is delayed for a technical reason.
-Туристы {размещены|разместить|размещён, размещена, размещено} в лучшем отеле. = The tourists have been put up in the best hotel.
-Завтрак {включён|включить|включена, включено, включены} в стоимость номера. = Breakfast is included in the price of the room.
-Виза {получена|получить|получен, получено, получены}. = The visa has been obtained.
+Обслуживание {включено|включить|включён, включена', включены} в счёт. = Service is included in the bill.
+Самолёт {задержан|задержать|задержана, заде'ржано, задержаны} по технической причине. = The plane is delayed for a technical reason.
+Туристы {размещены'|разместить|размещён, размещена', размещено'} в лучшем отеле. = The tourists have been put up in the best hotel.
+Завтрак {включён|включить|включена', включено, включены} в стоимость номера. = Breakfast is included in the price of the room.
+Виза {получена|получить|получен, полу'чено, получены}. = The visa has been obtained.
 Вход {запрещён|запретить|запрещена, запрещено, запрещены}. = No entry.
 Курить {запрещено|запретить|запрещён, запрещена, запрещены}. = Smoking is forbidden.
 
 # short.long | Short or long | The short form is the predicate: {рейс отменён}. The long form stands with a noun, like an adjective: {отменённый рейс}.
 Рейс {отменён|отменить|отменённый, отменённого, отменил}. = The flight is canceled.
 Пассажиры {отменённого|отменить|отменён, отменённый, отменили} рейса ждут в зале. = The passengers of the canceled flight are waiting in the hall.
-Номер {забронирован|забронировать|забронированный, забронированном, забронировал}. = The room is booked.
-Мы живём в {забронированном|забронировать|забронирован, забронированный, забронировали} заранее номере. = We are staying in a room booked in advance.
+Номер {забронирован|забронировать|заброни'рованный, заброни'рованном, забронировал}. = The room is booked.
+Мы живём в {заброни'рованном|забронировать|забронирован, заброни'рованный, забронировали} заранее номере. = We are staying in a room booked in advance.
 Музей {закрыт|закрыть|закрытый, закрытого, закрыл}. = The museum is closed.
 Туристы стоят у {закрытого|закрыть|закрыт, закрытый, закрыли} музея. = The tourists are standing at the closed museum.
 Обед {оплачен|оплатить|оплаченный, оплаченного, оплатил}. = The lunch is paid for.
@@ -52,11 +52,11 @@
 Один чемодан {потерян|потерять|потерянный, потерянного, потерял}. = One suitcase is lost.
 Мы ищем {потерянный|потерять|потерян, потеряна, потеряли} багаж. = We are looking for the lost luggage.
 Курица {зажарена|зажарить|зажаренная, зажаренную, зажарила}. = The chicken is fried.
-Я не ем {жареную|жареный|жарена, жареная, жарила} курицу. = I don't eat fried chicken.
+Я не ем {жареную|жареный|жа'рена, жареная, жарила} курицу. = I don't eat fried chicken.
 Рейс {задержан|задержать|задержанный, задержанного, задержал}. = The flight is delayed.
 Пассажиры {задержанного|задержать|задержан, задержанный, задержали} рейса получили бесплатное питание. = The passengers of the delayed flight were given free meals.
-Дом {построен|построить|построенный, построенного, построил} у моря. = The house is built by the sea.
-Мы остановились в доме, {построенном|построить|построен, построенный, построили} у моря. = We stayed in a house built by the sea.
+Дом {построен|построить|постро'енный, постро'енного, построил} у моря. = The house is built by the sea.
+Мы остановились в доме, {построенном|построить|построен, постро'енный, построили} у моря. = We stayed in a house built by the sea.
 
 # agent | By whom: instrumental | In a passive sentence the doer stands in the instrumental: {построен рабочими}, {написано братом}.
 Отель построен известным {архитектором|архитектор}. = The hotel was built by a well-known architect.
@@ -67,7 +67,7 @@
 Документы проверены {таможенником|таможенник}. = The documents were checked by a customs officer.
 Номер забронирован моей {женой|жена}. = The room was booked by my wife.
 Эта книга написана русским {путешественником|путешественник}. = This book was written by a Russian traveler.
-Город основан {Петром|Пётр|Пётр, Петра, Петру} Первым. = The city was founded by Peter the Great.
+Город основан {Петро'м|Пётр|Пётр, Петра', Петру'} Первым. = The city was founded by Peter the Great.
 Счёт оплачен {отцом|отец}. = The bill was paid by Father.
 Багаж потерян {авиакомпанией|авиакомпания} во время пересадки. = The luggage was lost by the airline during the transfer.
 Экскурсия заказана нашими {туристами|турист} заранее. = The excursion was ordered by our tourists in advance.
@@ -104,10 +104,10 @@
 Гид рассказал о {трёх|три} главных достопримечательностях. = The guide spoke about the three main sights.
 Чаевые — около {десяти|десять} процентов. = The tip is about ten percent.
 
-# asp35 | Booked, came back, tried | Perfective for one finished action: {забронировал}, {вернулся}, {добрался}, {подождал}, {отменил}, {попробовал}, {посоветовал}. Imperfective for a habit or a process.
+# asp35 | Booked, came back, tried | Perfective for one finished action: {забронировал}, {вернулся}, {добрался}, {подождал}, {отменил}, {попробовал}, {посоветовал}. Imperfective for a habit or a process, and also simply to say that something happened at some time ({Вы пробовали баранину?}). Commands: perfective for one request ({Забронируйте}), imperfective after {не} ({Не ждите}) and for an invitation ({Пробуйте!}).
 Вчера я {забронировал~забронировала|бронировать / забронировать} номер в отеле. = Yesterday I booked a room in the hotel.
 Мы всегда {бронировали|бронировать / забронировать} билеты заранее. = We always booked tickets in advance.
-Туристы {вернулись|возвращаться / вернуться} в отель в десять вечера. = The tourists returned to the hotel at ten in the evening.
+Туристы {вернулись|возвращаться / вернуться} в отель в десять вечера и сразу легли спать. = The tourists returned to the hotel at ten in the evening and went straight to bed.
 Каждый год он {возвращался|возвращаться / вернуться} на этот остров. = Every year he came back to this island.
 Мы {добрались|добираться / добраться} до курорта за шесть часов. = We reached the resort in six hours.
 Раньше туда {добирались|добираться / добраться} только на лодке. = People used to get there only by boat.
@@ -118,17 +118,17 @@
 Вчера в этом ресторане нас {обслужили|обслуживать / обслужить} за десять минут. = Yesterday in this restaurant we were served in ten minutes.
 Авиакомпания {отменила|отменять / отменить} все рейсы. = The airline canceled all flights.
 Утром группа {отправилась|отправляться / отправиться} в горы. = In the morning the group set off for the mountains.
-Мы {перекусили|перекусывать / перекусить} в кафе у вокзала. = We had a bite to eat in a café by the station.
-В Грузии мы впервые {попробовали|пробовать / попробовать} баранину. = In Georgia we tried lamb for the first time.
+Мы {перекусили|перекусывать / перекусить} в кафе у вокзала и пошли на поезд. = We had a bite to eat in a café by the station and went to our train.
+В Грузии мы впервые {попробовали~пробовали|пробовать / попробовать} баранину. = In Georgia we tried lamb for the first time.
 Весь отпуск он каждый день {пробовал|пробовать / попробовать} новые блюда местной кухни. = All through the vacation he tried new dishes of the local cuisine every day.
 Гид {посоветовал|советовать / посоветовать} нам этот ресторан, и мы сразу туда пошли. = The guide recommended this restaurant to us, and we went there at once.
 Друзья всегда {советовали|советовать / посоветовать} нам ехать на юг. = Our friends always advised us to go south.
-Мы {оставили|оставлять / оставить} официанту чаевые. = We left the waiter a tip.
+Мы {оставили|оставлять / оставить} официанту чаевые и ушли. = We left the waiter a tip and went out.
 Завтра я {постараюсь|стараться / постараться} вернуться вовремя. = Tomorrow I will try to be back on time.
-В этот раз мы {остановились|останавливаться / остановиться} в маленьком отеле. = This time we stayed at a small hotel.
+В этот раз мы {остановились~останавливались|останавливаться / остановиться} в маленьком отеле. = This time we stayed at a small hotel.
 Обычно они {останавливались|останавливаться / остановиться} у друзей. = They usually stayed with friends.
 Не {ждите|ждать / подождать} меня, идите на посадку. = Don't wait for me; go to boarding.
-{Попробуйте|пробовать / попробовать} это блюдо! = Try this dish!
+{Попробуйте~Пробуйте|пробовать / попробовать} это блюдо! = Try this dish!
 {Забронируйте|бронировать / забронировать} столик на семь часов. = Book a table for seven o'clock.
 В этот раз он {предпочёл|предпочитать / предпочесть} лететь, а не ехать на поезде. = This time he preferred to fly rather than go by train.
 
@@ -177,14 +177,14 @@
 Этот препарат сделан {за рубежом}. = This medicine is made abroad.
 
 # put | Путь: a noun of its own | {Путь} is masculine but declines unusually: genitive, dative and prepositional {пути}, instrumental {путём}.
-Мы уже в {пути|путь|путе, путю, путь}. = We are already on our way.
-На обратном {пути|путь|путе, путю, путь} мы зашли в кафе. = On the way back we dropped into a café.
-Счастливого {пути|путь|путя, путю, путь}! = Have a good trip!
-Мы шли этим {путём|путь|путью, путем, путь} два дня. = We went this way for two days.
-По {пути|путь|путю, путе, путь} в аэропорт мы попали в пробку. = On the way to the airport we got stuck in traffic.
-Это самый короткий {путь|путь|пути, путём, путю} к морю. = This is the shortest way to the sea.
-В {пути|путь|путе, путю, путь} мы были шесть часов. = We were on the road for six hours.
-До конца {пути|путь|путя, путю, путь} осталось сто километров. = A hundred kilometers remain to the end of the journey.
+Мы уже в {пути|путь|путе', путю', путь}. = We are already on our way.
+На обратном {пути|путь|путе', путю', путь} мы зашли в кафе. = On the way back we dropped into a café.
+Счастливого {пути|путь|путя', путю', путь}! = Have a good trip!
+Мы шли этим {путём|путь|путью', путем, путь} два дня. = We went this way for two days.
+По {пути|путь|путю', путе', путь} в аэропорт мы попали в пробку. = On the way to the airport we got stuck in traffic.
+Это самый короткий {путь|путь|пути, путём, путю'} к морю. = This is the shortest way to the sea.
+В {пути|путь|путе', путю', путь} мы были шесть часов. = We were on the road for six hours.
+До конца {пути|путь|путя', путю', путь} осталось сто километров. = A hundred kilometers remain to the end of the journey.
 
 # case35 | Считаться чем, советовать кому, ждать кого | {Считаться} + instrumental. {Советовать} + dative. {Ждать} + accusative of a person: {ждать брата}, {ждать сестру}.
 Этот ресторан считается лучшим {рестораном|ресторан} в городе. = This restaurant is considered the best restaurant in town.
@@ -215,7 +215,7 @@
 # food.adj | Жареный, жирный, голодный | The adjective agrees with its noun. {Курица}, {говядина}, {свинина}, {баранина}, {пища} are feminine; {блюдо}, {меню}, {питание} are neuter.
 Я заказал {жареную|жареный|жареная, жареный, жареное} курицу. = I ordered fried chicken.
 Это слишком {жирная|жирный} свинина. = This pork is too fatty.
-Возьмите {нежирную|нежирный|нежирная, нежирный, нежирное} говядину. = Take lean beef.
+Возьмите {нежи'рную|нежирный|нежи'рная, нежирный, нежи'рное} говядину. = Take lean beef.
 После прогулки все были {голодные|голодный}. = After the walk everyone was hungry.
 Здесь очень вкусная {жареная|жареный} рыба. = The fried fish here is very tasty.
 Это {лишний|лишний} чемодан: возьмём только два. = That is one suitcase too many: we will take only two.

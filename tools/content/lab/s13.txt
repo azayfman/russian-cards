@@ -4,7 +4,7 @@
 Смотри, самолёт {летит|летать / лететь} на север! = Look, the plane is flying north!
 Птицы целый день {летают|летать / лететь} над озером. = Birds fly about over the lake all day.
 Каждое лето мы {летаем|летать / лететь} на море. = Every summer we fly to the sea.
-Куда ты {летишь|летать / лететь}? — В Сочи, на неделю. = Where are you flying to? — To Sochi, for a week.
+Куда ты {летишь|летать / лететь}? — В Со'чи, на неделю. = Where are you flying to? — To Sochi, for a week.
 Этот лётчик {летает|летать / лететь} уже двадцать лет. = This pilot has been flying for twenty years.
 Я {лечу|летать / лететь} домой сегодня вечером. = I am flying home this evening.
 Вертолёты {летают|летать / лететь} здесь каждый день. = Helicopters fly here every day.
@@ -12,7 +12,7 @@
 Вы часто {летаете|летать / лететь}? — Раз в месяц. = Do you fly often? — Once a month.
 Куда {летят|летать / лететь} эти птицы? — На юг. = Where are these birds flying? — South.
 Зимой она {летала|летать / лететь} в Америку и обратно. = In winter she flew to America and back.
-Когда мы {летели|летать / лететь} в Сочи, я спал. = While we were flying to Sochi, I slept.
+Когда мы {летели|летать / лететь} в Со'чи, я спал. = While we were flying to Sochi, I slept.
 Я не люблю {летать|летать / лететь}: я люблю поезда. = I don't like flying: I like trains.
 В детстве он мечтал {летать|летать / лететь}. = As a child he dreamed of flying.
 Мы {летим|летать / лететь} над океаном. = We are flying over the ocean.
@@ -118,7 +118,7 @@
 Он живёт в {соседнем доме|соседний дом}. = He lives in the house next door.
 Я учусь в {военном институте|военный институт}. = I study at a military institute.
 
-# chas | Час, часа, часов | After 1: {час}. After 2, 3, 4: {часа}. After 5–20: {часов}. | час, часа, часов
+# chas | Час, часа, часов | After 1: {час}. After 2, 3, 4: {часа'}. After 5–20: {часов}. | час, часа', часов
 Сейчас два {часа}. = It is two o'clock now.
 Сейчас пять {часов}. = It is five o'clock now.
 Сейчас один {час}. = It is one o'clock now.

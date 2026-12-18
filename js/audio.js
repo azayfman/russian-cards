@@ -1,8 +1,8 @@
 // Sound: synthesised interface sounds (one pack per family of themes), ambient soundscapes,
 // native-speaker recordings with the device voice as fallback, and haptic taps.
 import { S } from './store.js';
-import { clamp, rnd, sayClean, $ } from './util.js';
-import { audioFor } from './data.js';
+import { clamp, rnd, sayClean, recKeys, wait, $ } from './util.js';
+import * as DATA from './data.js';
 
 let AC = null, out = null, sfxBus = null, ambBus = null, revBus = null, speechBus = null, noiseBuf = null, brownBuf = null;
 export function actx() {
@@ -19,14 +19,28 @@ export function actx() {
       const n = AC.sampleRate * 2; noiseBuf = AC.createBuffer(1, n, AC.sampleRate); brownBuf = AC.createBuffer(1, n, AC.sampleRate);
       const a = noiseBuf.getChannelData(0), b = brownBuf.getChannelData(0); let last = 0;
       for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; a[i] = w; last = (last + .02 * w) / 1.02; b[i] = last * 3.5; }
+      // iOS stops the context for a call, Siri or another app's audio: take it back when the app is in front and wants sound
+      AC.onstatechange = () => { if (AC.state !== 'running' && AC.state !== 'closed' && !document.hidden && !parked && wantsCtx()) AC.resume().catch(() => { }); };
       applySession();
     }
-    if (AC.state !== 'running') AC.resume().catch(() => { });
+    parked = false; if (AC.state !== 'running') AC.resume().catch(() => { });
     return AC;
   } catch (e) { return null; }
 }
-export function applySession() { try { if (navigator.audioSession) navigator.audioSession.type = S.playSilent ? 'playback' : 'ambient'; } catch (e) { } }
+// Interface sounds and soundscapes keep the context open; speech opens it only while it plays.
+const wantsCtx = () => !S.focusMode && !!S.sfx;
+let parked = false, idleT = 0;
+function park() { clearTimeout(idleT); if (AC && AC.state === 'running') { parked = true; AC.suspend().catch(() => { }); } }
+// With every interface sound off, the context (and the 'playback' audio session that pauses other apps' music) is let go
+// a few seconds after the last word was spoken. Never during a session: a resume outside a tap may be refused there.
+function idle() { clearTimeout(idleT); idleT = setTimeout(() => { if (!wantsCtx() && !AMB.kind && !document.body.classList.contains('in-session')) park(); }, 5000); }
+export function applySession() {
+  try { if (navigator.audioSession) navigator.audioSession.type = S.playSilent && (wantsCtx() || S.tts) ? 'playback' : 'ambient'; } catch (e) { }
+  if (!wantsCtx()) idle();
+}
 export const audioReady = () => !!AC && AC.state === 'running';
+// The context is running, or it starts within a moment. A context iOS left interrupted may never answer resume().
+async function running() { const a = actx(); if (!a) return false; if (a.state !== 'running') await Promise.race([a.resume().catch(() => { }), wait(350)]); return a.state === 'running'; }
 
 // ----- primitives. t is seconds from now.
 const V = () => S.vol * .9;
@@ -69,6 +83,11 @@ const PACKS = {
   typewriter: { name: 'Typewriter (mechanical)', root: 1046.5, scale: PENTA, note: (f, t, v, d) => bell(f * 2, t, v * .45, d, .3), low: (f, t, v, d) => { noise(t, .06, { vol: v * 1.1, f: 300, type: 'lowpass' }); tone(120, t, .09, { vol: v, slide: 70 }); }, tap: (t, v, k = 1) => { noise(t, .018, { vol: v * .9, f: 2800 * k, q: 2 }); tone(180, t, .03, { vol: v * .4 }); }, tex: (t, v, d) => { for (let i = 0; i < 5; i++) noise(t + i * .03, .015, { vol: v * .5, f: 2400 + i * 300, q: 2 }); } },
 };
 export const SOUND_PACKS = Object.keys(PACKS).map(k => [k, PACKS[k].name]);
+// Several packs voice a miss in the sub-bass alone (37-126 Hz), which a phone's own speaker hardly plays. A short falling
+// triangle an octave up gives those misses a body between 300 and 1,500 Hz, kept below the level of the 'good' chime.
+const MID = { crypt: .55, storm: .5, icon: .45, celestial: .4, winter: .4, ember: .4, steppe: .35, sea: .35, bronze: .3, forest: .3, crystal: .3, typewriter: .25, court: .15 };
+for (const k in PACKS) PACKS[k].mid = MID[k] || 0;
+const low = (p, f, t, v, d) => { p.low(f, t, v, d); if (p.mid) tone(f * 2, t, Math.min(d, .24), { type: 'triangle', vol: v * p.mid, slide: f * 1.6, slideT: .2, rev: .2 }); };
 let themePack = 'court';
 export const setThemePack = k => { themePack = PACKS[k] ? k : 'court'; };
 const pack = () => PACKS[S.soundPack === 'theme' ? themePack : S.soundPack] || PACKS.court;
@@ -83,13 +102,14 @@ const EV = {
   open: p => { p.tex(0, .5, .09); p.note(semi(p.root, 4), .03, .2, .18); }, close: p => p.tex(0, .4, .07),
   theme: p => { p.tex(0, .9, .28); [0, 4, 7].forEach((s, i) => p.note(semi(p.root, s), .05 + i * .07, .4, .5)); },
   flip: p => p.tex(0, .8, .1), swipe: p => p.tex(0, .5, .07),
-  good: (p, c = 0) => { const s = p.scale[Math.min(c, p.scale.length - 1)]; p.note(semi(p.root, s), 0, .8, .32); p.note(semi(p.root, s + 7), .075, .5, .36); },
+  // a run climbs one octave, then moves among the top three steps: a long streak is not one shrill note over and over
+  good: (p, c = 0) => { const s = p.scale[c < 6 ? c : 3 + c % 3]; p.note(semi(p.root, s), 0, .8, .32); p.note(semi(p.root, s + 7), .075, .5, .36); },
   easy: p => [4, 7, 12].forEach((s, i) => p.note(semi(p.root, s), i * .065, .7, .34)),
-  hard: p => p.low(semi(p.root, -5), 0, .8, .3), again: p => { p.low(semi(p.root, -9), 0, 1, .34); p.low(semi(p.root, -12), .09, .7, .3); },
-  wrong: p => { p.low(semi(p.root, -8), 0, 1, .26); p.low(semi(p.root, -13), .1, 1, .4); },
+  hard: p => low(p, semi(p.root, -5), 0, .8, .3), again: p => { low(p, semi(p.root, -9), 0, 1, .34); low(p, semi(p.root, -12), .09, .7, .3); },
+  wrong: p => { low(p, semi(p.root, -8), 0, 1, .26); low(p, semi(p.root, -13), .1, 1, .4); },
   pop: p => { p.tap(0, .9, 1.4); p.note(semi(p.root, 12), .01, .5, .22); }, tick: p => p.tap(0, .7, 1.5), key: p => p.tap(0, .55, 1.45), del: p => p.tap(0, .5, .7),
   tile: p => { p.tap(0, .8, 1.2); p.note(semi(p.root, 5), .005, .3, .12); }, untile: p => p.tap(0, .6, .85),
-  star: p => [7, 12].forEach((s, i) => p.note(semi(p.root, s), i * .06, .5, .3)), err: p => { p.low(semi(p.root, -14), 0, .7, .18); p.tap(0, .6, .6); },
+  star: p => [7, 12].forEach((s, i) => p.note(semi(p.root, s), i * .06, .5, .3)), err: p => { low(p, semi(p.root, -14), 0, .7, .18); p.tap(0, .6, .6); },
   start: p => { p.tex(0, .8, .22); [0, 7].forEach((s, i) => p.note(semi(p.root, s), .04 + i * .09, .55, .4)); },
   combo: p => [7, 9, 12, 16, 12, 16].forEach((s, i) => p.note(semi(p.root, s), i * .055, .5, .22)),
   quest: p => [0, 4, 7, 12].forEach((s, i) => p.note(semi(p.root, s), i * .08, .6, .36)),
@@ -144,9 +164,13 @@ function stopAmb(fast) {
   if (AC && ambBus) { ambBus.gain.cancelScheduledValues(AC.currentTime); ambBus.gain.setTargetAtTime(0, AC.currentTime, fast ? .05 : .3); }
   setTimeout(() => ns.forEach(n => { try { n.stop && n.stop(); } catch (e) { } try { n.disconnect(); } catch (e) { } }), fast ? 180 : 900);
 }
-document.addEventListener('visibilitychange', () => { ambience(); if (document.hidden) stopSpeak(); });
-// The first touch unlocks audio on iOS; start anything that was waiting for it.
-function unlock() { const a = actx(); if (a && a.state !== 'running') a.resume().then(() => ambience()).catch(() => { }); else ambience(); }
+// Hidden: the soundscape fades out, then the context is let go so the phone's audio is free. Back in front: resumed if sound is on.
+document.addEventListener('visibilitychange', () => {
+  ambience(); if (document.hidden) { stopSpeak(); clearTimeout(idleT); idleT = setTimeout(() => { if (document.hidden) park(); }, 400); }
+  else if (AC && AC.state !== 'running' && wantsCtx()) { parked = false; AC.resume().then(() => ambience()).catch(() => { }); }
+});
+// The first touch unlocks audio on iOS; start anything that was waiting for it. With every interface sound off, a touch opens nothing.
+function unlock() { if (!wantsCtx()) return; const a = actx(); if (a && a.state !== 'running') a.resume().then(() => ambience()).catch(() => { }); else ambience(); }
 ['pointerdown', 'keydown', 'touchend'].forEach(ev => window.addEventListener(ev, unlock, { passive: true, capture: true }));
 
 // ----- speech
@@ -158,9 +182,11 @@ const usableVoices = voices => {
   const local = voices.filter(v => v.localService);
   return navigator.onLine===false && local.length ? local : voices;
 };
+// Automatic picks the best voice installed: Premium, then Enhanced, then on the device, then Russian from Russia.
+const voiceRank = v => { const id = v.name + ' ' + (v.voiceURI || ''); return (/premium/i.test(id) ? 0 : /enhanced|siri/i.test(id) ? 4 : 8) + (v.localService ? 0 : 2) + (/^ru[-_]RU/i.test(v.lang) ? 0 : 1); };
 const ruVoice = () => {
   const voices=usableVoices(ruVoices());
-  return voices.find(v=>v.name===S.voice) || voices.find(v=>/enhanced|premium|milena|siri/i.test(v.name)) || voices[0];
+  return voices.find(v=>v.name===S.voice) || voices.find(v=>v.voiceURI===S.voice) || voices.slice().sort((a,b)=>voiceRank(a)-voiceRank(b))[0];
 };
 export const noRuVoice = () => !hasSynth || (VOICES.length > 0 && !ruVoices().length);
 const bufCache = new Map(); let curSrc = null, curEl = null, speakTok = 0;
@@ -170,26 +196,43 @@ async function getBuf(url) {
   bufCache.set(url, p); if (bufCache.size > 120) bufCache.delete(bufCache.keys().next().value);
   try { return await p; } catch (e) { bufCache.delete(url); throw e; }
 }
-export const hasNative = text => !!audioFor(text);
+// The recordings that say a text: the whole entry, or each form of a pair in turn. null: the device voice says it.
+const recUrls = text => { const w = DATA.AUDIO.w, ks = recKeys(text, k => !!w[k]); return ks && ks.map(k => 'audio/w/' + w[k][0] + '.mp3'); };
+export const hasNative = text => !!recUrls(text);
+// English is read as written: only the brackets go. The Russian cleaner would cut 'only', 'case' and 'sing' as grammar labels.
+const sayEn = t => String(t ?? '').replace(/\u0301/g, '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/…|\.\.\./g, ', ').replace(/\s*\/\s*/g, ', ')
+  .replace(/\s+/g, ' ').replace(/\s+([,.!?;:])/g, '$1').replace(/([,;:])(?:\s*[,;:])+/g, '$1').replace(/^[\s,;:]+|[\s,;:]+$/g, '').trim();
 // Speak Russian (or English) text. Resolves when the audio ends. o: {force, lang, rate, pitch, tts (skip recordings), onstart, max (ms to wait for a long text)}
 export function speak(text, o = {}) {
-  if (!S.tts && !o.force) return Promise.resolve(); const t = sayClean(text); if (!t) return Promise.resolve();
-  const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru'), tok = ++speakTok; stopSpeak(true);
-  const url = isRu && S.native && !o.tts ? audioFor(t) : null;
-  if (url && actx()) {
-    const rate = o.rate || 1;
+  if (!S.tts && !o.force) return Promise.resolve();
+  const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru'), t = isRu ? sayClean(text) : sayEn(text); if (!t) return Promise.resolve();
+  const tok = ++speakTok; stopSpeak(true);
+  const urls = isRu && S.native && !o.tts ? recUrls(text) : null;
+  if (urls && actx()) {
+    let started = false; const os = { ...o, onstart: () => { if (!started) { started = true; o.onstart && o.onstart(); } } };
     return (async () => {
-      try {
-        if (rate !== 1) {           // slowed playback keeps its pitch through an <audio> element
-          await new Promise((res, rej) => { const el = new Audio(url); curEl = el; el.playbackRate = rate; try { el.preservesPitch = true; el.webkitPreservesPitch = true; } catch (e) { } el.onended = res; el.onerror = rej; o.onstart && o.onstart(); el.play().catch(rej); setTimeout(res, 9000); });
-          return;
-        }
-        const buf = await getBuf(url); if (tok !== speakTok) return;
-        await new Promise(res => { const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = buf; g.gain.value = 1.15; s.connect(g).connect(speechBus); curSrc = s; s.onended = res; o.onstart && o.onstart(); s.start(); setTimeout(res, (buf.duration + .5) * 1000); });
-      } catch (e) { if (tok === speakTok) await tts(t, lang, o); }
+      try { for (let i = 0; i < urls.length && tok === speakTok; i++) { if (i) await wait(280); if (tok === speakTok) await playRec(urls[i], os, tok); } }       // a pair: a breath between the forms
+      catch (e) { if (tok === speakTok) await tts(t, lang, o); }
+      if (!wantsCtx()) idle();
     })();
   }
   return tts(t, lang, o);
+}
+// One recording. Through the audio graph when the context runs; through an <audio> element when it is slowed (that keeps the
+// pitch) or when the context is stuck (iOS leaves it interrupted after a call or Siri, and then a recording would play silently).
+async function playRec(url, o, tok) {
+  const rate = o.rate || 1;
+  if (rate === 1 && await running()) {
+    const buf = await getBuf(url); if (tok !== speakTok) return;
+    const ok = await new Promise(res => {
+      const s = AC.createBufferSource(), g = AC.createGain(), t0 = AC.currentTime; s.buffer = buf; g.gain.value = 1.15; s.connect(g).connect(speechBus); curSrc = s; s.onended = () => res(true); o.onstart(); s.start();
+      setTimeout(() => { if (curSrc === s && AC.currentTime === t0) { s.onended = null; try { s.stop(); } catch (e) { } res(false); } }, 450);     // the clock never moved: nothing was heard
+      setTimeout(() => res(true), (buf.duration + .5) * 1000);
+    });
+    if (ok || tok !== speakTok) return;
+  }
+  if (tok !== speakTok) return;
+  await new Promise((res, rej) => { const el = new Audio(url); curEl = el; el.playbackRate = rate; try { el.preservesPitch = true; el.webkitPreservesPitch = true; } catch (e) { } el.onended = res; el.onerror = rej; o.onstart(); el.play().catch(rej); setTimeout(res, 9000 / Math.min(1, rate)); });
 }
 let curUtt = null;      // Safari drops the end event of an utterance nothing refers to
 function tts(t, lang, o) {
@@ -215,7 +258,10 @@ export function hap(k = 'light') {
   if (!S.haptics) return;
   try {
     if (navigator.vibrate) { if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return; navigator.vibrate(k === 'light' ? 8 : k === 'ok' ? [10, 40, 14] : k === 'bad' ? [28, 40, 28] : k === 'heavy' ? 24 : 14); return; }
-    const l = $('#hapl'); if (!l) return; const n = k === 'light' ? 1 : k === 'ok' ? 2 : k === 'bad' ? 3 : 1;
-    for (let i = 0; i < n; i++) setTimeout(() => l.click(), i * 85);
+    const l = $('#hapl'), inp = l && l.querySelector('input'); if (!inp) return; const n = k === 'light' ? 1 : k === 'ok' ? 2 : k === 'bad' ? 3 : 1;
+    if (!l.dataset.quiet) { l.dataset.quiet = 1; l.addEventListener('click', e => e.stopPropagation()); }      // the app's own click handlers never see these
+    // the switch must not keep the focus, or keyboard grading and the typing field stop working after the first tick
+    const tick = () => { const a = document.activeElement; l.click(); if (document.activeElement === inp) { if (a && a !== inp && a !== document.body && a.focus) a.focus({ preventScroll: true }); else inp.blur(); } };
+    tick(); for (let i = 1; i < n; i++) setTimeout(tick, i * 85);      // the first tick inside the tap itself
   } catch (e) { }
 }

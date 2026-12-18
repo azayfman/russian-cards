@@ -12,7 +12,7 @@ x They want to eat first.
 ? What is the wife's remark?
 + A joke: his day of sport tires him so much that he needs a day to recover.
 ~ A comment on his weekend.
-- A complaint that he never rests.
+- A complaint that he never rests, not even on a Sunday.
 x Praise for his soccer.
 ! «Отдыхает от субботы» treats the day of leisure as hard work that calls for rest.
 
@@ -39,7 +39,7 @@ x Resting at home.
 ? What do we learn about the person who asked first?
 + He skips lunch and lives on coffee through the day.
 ~ He has no lunch hour.
-- He has lunch at one.
+- He has lunch at one, like the other speaker.
 x He does not drink coffee.
 ! «Я не обедаю» answers the question, and the next sentence says what he has instead.
 
@@ -51,3 +51,21 @@ x He does not drink coffee.
 - That they have no tickets.
 x That the performance began at half past four and they have already missed the start.
 ! «Половина пятого» is 4:30, half an hour before five, and «ещё дома» is the problem.
+
+[num] Поезд в Москву идёт пять часов. Мы едем утром, в восемь.
+= The train to Moscow takes five hours. We are leaving in the morning, at eight.
+? When will they be in Moscow?
++ At one in the afternoon.
+~ In the afternoon.
+- At five.
+x At eight in the evening.
+! Eight plus five hours is one o'clock in the afternoon. Five is the length of the trip.
+
+[detail] В выходные Олег летает на вертолёте, а его жена плавает в бассейне.
+= On weekends Oleg flies a helicopter, and his wife swims in the pool.
+? What does Oleg's wife do on weekends?
++ She swims in the pool.
+~ Something sporty.
+- She flies a helicopter.
+x She stays at home.
+! «Его жена плавает в бассейне»; the helicopter is Oleg's.

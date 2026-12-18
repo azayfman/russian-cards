@@ -284,9 +284,11 @@ function openSes(extra) {
   ui(); stopSpeak(); TS = Object.assign({ pos: 0, cleared: 0, total: 0, right: 0, wrong: 0, combo: 0, best: 0, xp: 0, t0: Date.now(), last: Date.now(), missed: new Map(), wrongIds: new Set(), fin: false, opts: {} }, extra);
   root.style.height = root.style.top = root.style.bottom = ''; root.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#trStress').classList.toggle('on', !!S.stress); actx(); sfx('start'); fit();
 }
-function closeSes() {
+// next: another round follows at once ("Again", "Missed only"). A streak earned in this one is then shown when that one ends:
+// shown now, it would cover the new round and take the keys meant for its first answer.
+function closeSes(next) {
   const s = TS; if (!s) return; stopSpeak(); if (s.firstToday) { const n = streak(); n && celebQ.unshift({ streak: n, freeze: grantFreeze(n) }); }
-  TS = null; root.hidden = true; root.style.height = root.style.top = root.style.bottom = ''; document.body.classList.remove('in-session'); document.body.style.overflow = ''; body.innerHTML = ''; foot.innerHTML = ''; flush(); trHooks.refresh(); if (celebQ.length) setTimeout(showCeleb, 300);
+  TS = null; root.hidden = true; root.style.height = root.style.top = root.style.bottom = ''; document.body.classList.remove('in-session'); document.body.style.overflow = ''; body.innerHTML = ''; foot.innerHTML = ''; flush(); trHooks.refresh(); if (celebQ.length && !next) setTimeout(showCeleb, 300);
 }
 function head() { const s = TS; if (!s) return; $('#trprog').style.width = clamp(s.cleared / Math.max(1, s.total) * 100, 0, 100) + '%'; $('#trcount').textContent = s.cleared + '/' + s.total; }
 // Count one answer: the round's score, and (unless Texts is kept apart from the cards) the day's goal, streak and XP, as a sentence drill does.
@@ -310,7 +312,7 @@ function mark(val, giveUp) {
   const s = TS, q = s && s.cur; if (!q || q.done || s.fin) return; const x = q.x, it = x.it, ru = x.dir === 'r', lang = langOf(x.dir), f = x.n + x.dir, key = f + ':' + x.id;
   val = String(val || '').replace(/\s+/g, ' ').trim();
   if (!giveUp && !words(lang, val).length) { try { $('#trin').focus(); } catch (e) { } return; }
-  const res = giveUp ? { ok: false, best: '' } : judge(x, val), ok = q.ok = !!res.ok; q.done = true; q.val = val; q.gaveUp = !!giveUp;
+  const res = giveUp ? { ok: false, best: '' } : judge(x, val), ok = q.ok = !!res.ok; q.done = true; q.val = val; q.gaveUp = !!giveUp; q.t1 = Date.now();
   markSeen(f, x.id); (TP.n[f] ??= [0, 0])[ok ? 0 : 1]++;
   q.prevDue = TP.due[key] ? TP.due[key].slice() : null; q.wasWrong = s.wrongIds.has(key);
   if (!ok) { s.wrongIds.add(key); s.missed.set(key, Object.assign({}, x, { you: giveUp ? '' : val })); TP.due[key] = [dn() + IVL[0], 0]; } else if (!q.wasWrong) schedRight(key);
@@ -342,7 +344,7 @@ function override() {
   if (q.wasWrong) { if (q.prevDue) TP.due[key] = q.prevDue; }      // it was missed earlier in this round: that miss stands
   else { s.missed.delete(key); s.wrongIds.delete(key); if (q.prevDue) TP.due[key] = q.prevDue; else delete TP.due[key]; schedRight(key); }
   addOk(x, q.val); if (S.labCount !== false) { logDay().c++; save(); } persist();
-  const r = $('#trres'); if (r) { r.className = 'res ok'; r.innerHTML = '<b>Counted as correct</b><small>This answer will be accepted for this sentence from now on.</small>'; } const o = $('[data-act=trOver]', foot); o && o.remove(); sfx('good'); hap('ok');
+  const r = $('#trres'), ru = x.dir === 'e'; if (r) { r.className = 'res ok'; r.innerHTML = `<b>Counted as correct</b><span class="ans${ru ? ' ru' : ''}">${ru ? ruH(q.val) : esc(q.val)}</span><small>This answer will be accepted for this sentence from now on.</small><small>Model answer: ${ru ? ruH(x.it[2]) : esc(x.it[3])}</small>`; }      // the answer that now counts stays in view const o = $('[data-act=trOver]', foot); o && o.remove(); sfx('good'); hap('ok');
 }
 const missRow = x => `<div class="phr open trmiss"><div class="ru">${ruH(x.it[2])}</div><button class="spk" data-act="trSay" data-say="${esc(x.it[2])}" aria-label="Listen">${ic('speaker')}</button><div class="en">${esc(x.it[3])}<small>${DSHORT[x.dir]}${x.you ? ' · you wrote: ' + esc(x.you) : ''}</small></div></div>`;
 function finish() {
@@ -455,7 +457,7 @@ Object.assign(TR_ACT, {
   // in a round
   trCheck() { const i = $('#trin'); i && mark(i.value, false); },
   trSkip() { if (TS && TS.cur && Date.now() - TS.cur.at < 400) return; mark('', true); },      // a second tap meant for Continue must not give up the next sentence
-  trCont() { const s = TS; if (s && s.go) { const g = s.go; s.go = null; sfx('tap'); g(); } },
+  trCont() { const s = TS; if (s && s.go && !(Date.now() - s.cur.t1 < 350)) { const g = s.go; s.go = null; sfx('tap'); g(); } },      // the second tap of a double tap on Check or I don’t know must not skip the answer
   trOver() { override(); },
   trSay(el) { const t = (el && el.dataset.say) || (TS && TS.cur && TS.cur.x.it[2]); if (t) speak(t, { force: true, tts: true }); hap(); },
   trKb(el) { const inp = $('#trin'), k = el.dataset.k; if (!inp || !TS || !TS.cur || TS.cur.done) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else if (inp.value.length < 400) { inp.value += k; sfx('key'); } grow(inp); hap(); },      // a value set by code fires no input event, so the field is grown here
@@ -463,8 +465,8 @@ Object.assign(TR_ACT, {
   trMenu() { menu(); },
   trQuit() { const s = TS; if (!s) return; sfx('close'); if (!s.fin && s.right + s.wrong > 0) finish(); else closeSes(); },
   trEnd() { closeSheets(); TR_ACT.trQuit(); },
-  trMore() { const s = TS; if (!s) return; closeSes(); start({}); },
-  trRedo() { const s = TS; if (!s || !s.missed.size) return; const xs = shuffle([...s.missed.values()]).map(x => Object.assign({}, x, { again: false, due: false })); closeSes(); openSes({ q: xs, total: xs.length, opts: { redo: true } }); show(); },
+  trMore() { const s = TS; if (!s) return; closeSes(true); return start({}).then(() => { if (!TS && celebQ.length) setTimeout(showCeleb, 300); }); },      // no new round: the streak is shown now
+  trRedo() { const s = TS; if (!s || !s.missed.size) return; const xs = shuffle([...s.missed.values()]).map(x => Object.assign({}, x, { again: false, due: false })); closeSes(true); openSes({ q: xs, total: xs.length, opts: { redo: true } }); show(); },
 });
 document.addEventListener('keydown', e => {
   const s = TS; if (!s || sheetOpen() || !$('#modal').hidden) return; const k = e.key;

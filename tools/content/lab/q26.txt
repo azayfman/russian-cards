@@ -52,7 +52,7 @@ x Dance shoes for everyone who comes.
 x Today's children have far too much free time and far too few lessons to fill it with.
 ! The contrast is «сами придумывали» against «вас… кто-то развлекает». Fewer toys and more free time describe his own childhood.
 
-[ref] Аня увлекается фотографией, а её сестра Вика — музыкой. На день рождения родители подарили Ане то, о чём она давно мечтала, и она сразу поехала снимать закат.
+[ref] Аня увлекается фотографией, а её сестра Вика — музыкой. На день рождения родители подарили А'не то, о чём она давно мечтала, и она сразу поехала снимать закат.
 = Anya is keen on photography, and her sister Vika on music. For her birthday her parents gave Anya what she had long dreamed of, and she went straight off to shoot the sunset.
 ? What was the present, most probably?
 + Something for taking photographs, such as a camera or a lens.
@@ -70,16 +70,16 @@ x A trip to the sea.
 x They saw a film after all.
 ! «В итоге» gives the outcome, and «лучший вечер за месяц» the judgement. The cinema and the park both fell through.
 
-[purpose] Объявление в клубе: «Шахматный турнир переносится на 15 мая. Те, кто уже записался, записываться снова не должны. Новые участники могут записаться до 10 мая».
-= A notice at the club: "The chess tournament is being moved to 15 May. Those who have already signed up need not sign up again. New participants can sign up until 10 May."
+[purpose] Объявление в клубе: «Шахматный турнир переносится на 15 мая. Те, кто уже записался, повторно записываться не нужно. Новые участники могут записаться до 10 мая».
+= A notice at the club: "The chess tournament is being moved to May 15. Those who have already signed up need not sign up again. New participants can sign up until May 10."
 ? Why does the notice mention those who have already signed up?
 + To tell them that their registration remains valid.
 ~ To keep them informed about the change.
 - To ask them to register a second time.
 x To tell them that the tournament has been canceled.
-! «Записываться снова не должны» removes a worry the new date might cause. The tournament is moved, not canceled.
+! «Повторно записываться не нужно» removes a worry the new date might cause. The tournament is moved, not canceled.
 
-[vocab] Я купил гитару, заплатил за десять уроков и через месяц понял, что у меня нет слуха. Деньги потрачены зря, зато теперь я знаю, что музыка — это не моё.
+[vocab] Я купил гитару, заплатил за десять уроков и через месяц понял, что у меня нет слуха. Деньги потра'чены зря, зато теперь я знаю, что музыка — это не моё.
 = I bought a guitar, paid for ten lessons and a month later realized that I have no ear for music. The money was spent for nothing, but at least I now know that music is not for me.
 ? What does «зря» mean here?
 + In vain: the spending brought no result.
@@ -88,7 +88,7 @@ x To tell them that the tournament has been canceled.
 x Wisely.
 ! «Зря» says the money achieved nothing. «Зато» then offers a small consolation, which shows that the first clause is a loss.
 
-[main] Опрос показал, что молодёжь проводит в интернете в среднем пять часов в день. Интересно, однако, другое: большинство опрошенных хотели бы проводить там меньше времени, но не знают, чем его занять.
+[main] Опрос показал, что молодёжь проводит в интернете в среднем пять часов в день. Интересно, однако, другое: большинство опро'шенных хотели бы проводить там меньше времени, но не знают, чем его занять.
 = A survey showed that young people spend on average five hours a day on the internet. Something else, however, is interesting: most of those questioned would like to spend less time there but do not know what to fill it with.
 ? What does the text present as the notable finding?
 + Most young people would like to be online less but see nothing to replace it.

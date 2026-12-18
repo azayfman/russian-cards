@@ -13,7 +13,7 @@ W: 13
 R: Кто такие эти ребята?
 r: Кто [такие|] эти [ребята|парни]
 E: Who are these guys?
-e: Who are [these|those] [guys|kids|folks|fellows]
+e: Who are [these|those] [guys|kids|folks|fellows|boys]
 D: 1
 W: 24 43
 
@@ -33,20 +33,21 @@ D: 1
 W: 3 21
 
 R: У моей бабушки два внука и одна внучка.
-r: У [моей|] бабушки [есть|] [ [два|2] внука|двое внуков ] и [одна|1] внучка
+r: У [моей|] бабушки [есть|] [ [два|2] внука|двое внуков ] и [одна|1|] внучка
 E: My grandmother has two grandsons and one granddaughter.
 e: My [grandmother|grandma|granny] [has|has got] two grandsons and [one|a] granddaughter
 D: 2
 W: 2 4
 
 R: Когда мой племянник закончил училище, он начал работать на фабрике.
-r: Когда [мой|] племянник [закончил|окончил] училище он [начал|стал] работать [на фабрике|на заводе]
+r: Когда [мой|] племянник [закончил|окончил] училище [он|] [начал|стал] работать [на фабрике|на заводе]
 r: [Мой|] племянник [начал|стал] работать [на фабрике|на заводе] когда [он|] [закончил|окончил] училище
-r: Когда [мой|] племянник [закончил|окончил] училище он пошёл работать [на фабрику|на завод]
+r: Когда [мой|] племянник [закончил|окончил] училище [он|] пошёл работать [на фабрику|на завод]
 r: [Мой|] племянник пошёл работать [на фабрику|на завод] когда [он|] [закончил|окончил] училище
+r: [Мой|] племянник когда [закончил|окончил] училище [ [начал|стал] работать [на фабрике|на заводе]|пошёл работать [на фабрику|на завод] ]
 E: When my nephew finished vocational school, he started working at a factory.
-e: When my nephew [finished|graduated from|completed|had finished] [vocational school|a vocational school|the vocational school|trade school|a trade school|the trade school|the academy|technical school|vocational college] he [started|began] [working|to work|work] [at|in] [a|the] [factory|mill|plant]
-e: My nephew [started|began] [working|to work|work] [at|in] [a|the] [factory|mill|plant] when he [finished|graduated from|completed] [vocational school|a vocational school|the vocational school|trade school|a trade school|the trade school|the academy|technical school|vocational college]
+e: [When|After] my nephew [finished|graduated from|completed|had finished] [vocational school|a vocational school|the vocational school|trade school|a trade school|the trade school|the academy|technical school|vocational college] he [ [started|began] [working|to work|work]|went to work ] [at|in] [a|the] [factory|mill|plant]
+e: My nephew [ [started|began] [working|to work|work]|went to work ] [at|in] [a|the] [factory|mill|plant] [when|after] he [finished|graduated from|completed|had finished] [vocational school|a vocational school|the vocational school|trade school|a trade school|the trade school|the academy|technical school|vocational college]
 D: 3
 W: 31 59 60
 
@@ -73,6 +74,7 @@ r: Анна и Борис [только|всего] год женаты
 E: Anna and Boris have been married for only a year.
 e: Anna and Boris have [only|just] been married [for|] [a|one] year
 e: Anna and Boris have been married [for|] [only|just] [a|one] year
+e: Anna and Boris have been married [only|just] for [a|one] year
 D: 2
 W: 19
 
@@ -80,8 +82,10 @@ R: К сожалению, они недавно развелись.
 r: {к сожалению ; они [недавно развелись|развелись недавно]}
 r: {к сожалению ; недавно они развелись}
 r: Они к сожалению недавно развелись
+r: [Недавно они|Они недавно] к сожалению развелись
 E: Unfortunately, they recently got divorced.
 e: {[unfortunately|sadly] ; they [recently got divorced|got divorced recently|recently divorced|divorced recently|have recently gotten divorced|have recently got divorced|have recently divorced|recently got a divorce|got a divorce recently|got divorced not long ago|were recently divorced]}
+e: {[unfortunately|sadly] ; they [have gotten divorced recently|have got divorced recently|have divorced recently|divorced not long ago|were divorced recently]}
 D: 2
 W: 42 27
 
@@ -95,7 +99,8 @@ W: 0 5
 R: Мой старший брат женат, а младшая сестра ещё не замужем.
 r: [Мой|] старший брат женат [а|но] [младшая|моя младшая] сестра [ещё не замужем|пока не замужем|пока ещё не замужем|ещё не вышла замуж|пока не вышла замуж|пока ещё не вышла замуж]
 E: My older brother is married, but my younger sister isn't married yet.
-e: My [older|elder|big] [brother is|brother's] married [but|and|while] my [younger|little] sister [is not married yet|is not yet married|is still not married|still is not married|is still unmarried|has not gotten married yet|has not married yet]
+e: My [older|elder|big] [brother is|brother's] married [but|and|while] my [younger|little] sister [is not married yet|is not yet married|is still not married|still is not married|is still unmarried|is still single|has not gotten married yet|has not married yet]
+e: My [older|elder|big] [brother is|brother's] married [but|and|while] my [younger|little] sister's [not married yet|not yet married|still not married|still unmarried|still single]
 D: 3
 W: 17 6
 
@@ -105,7 +110,7 @@ R: Мои родители поженились в мае.
 r: {в мае ; [мои|] родители поженились}
 r: [Мои|] родители в мае поженились
 E: My parents got married in May.
-e: {in May ; my parents [got married|married|were married]}
+e: {in May ; my [parents|folks] [got married|married|were married]}
 D: 1
 W: 18
 
@@ -129,6 +134,7 @@ R: Мы желаем вам любви и счастья!
 r: [Мы желаем|Желаем] [вам|тебе] [любви и счастья|счастья и любви]
 r: Мы [вам|тебе] желаем [любви и счастья|счастья и любви]
 E: We wish you love and happiness!
+e: We wish you happiness and love
 D: 2
 W: 25 54
 
@@ -165,7 +171,7 @@ R: Кому ты купил эти цветы?
 r: [Кому|Для кого] [ты купил|ты купила|вы купили] эти цветы
 r: [Кому|Для кого] [ты эти цветы купил|ты эти цветы купила|вы эти цветы купили]
 E: Who did you buy these flowers for?
-e: [Who|Whom] did you buy these flowers for
+e: [Who|Whom] did you [buy|get] these flowers for
 e: For whom did you buy these flowers
 e: [Who|Whom] have you bought these flowers for
 D: 2
@@ -189,16 +195,20 @@ R: Мы подарили нашему командиру на день рожд�
 r: Мы подарили [нашему|своему|] командиру [на день рождения|на его день рождения|ко дню рождения|к его дню рождения] хорошие часы
 r: {[на день рождения|на его день рождения|ко дню рождения|к его дню рождения] ; мы подарили [нашему|своему|] командиру хорошие часы}
 r: Мы подарили хорошие часы [нашему|своему|] командиру [на день рождения|на его день рождения|ко дню рождения|к его дню рождения]
+r: Мы [на день рождения|на его день рождения|ко дню рождения|к его дню рождения] подарили [нашему|своему|] командиру хорошие часы
 E: We gave our commander a good watch for his birthday.
-e: {[for|on] his birthday ; we gave our [commander|commanding officer|CO] a [good|nice|fine] [watch|clock]}
-e: We gave a [good|nice|fine] [watch|clock] to our [commander|commanding officer|CO] [for|on] his birthday
+e: {[ [for|on] his birthday|as a birthday [present|gift] ] ; we gave our [commander|commanding officer|CO] a [good|nice|fine] [watch|clock]}
+e: We gave a [good|nice|fine] [watch|clock] to our [commander|commanding officer|CO] [ [for|on] his birthday|as a birthday [present|gift] ]
 D: 3
 W: 12 15
 
 # v.character | What people are like | Adjectives of character, and getting angry
 
 R: У них счастливая семья.
+r: Они счастливая семья
+r: Их семья [счастливая|счастлива]
 E: They have a happy family.
+e: They have got a happy family
 e: They are a happy family
 e: Their family is [happy|a happy one]
 D: 1
@@ -212,8 +222,10 @@ D: 1
 W: 39
 
 R: Это скучная и глупая книга.
+r: Эта книга скучная и глупая
 E: This is a boring and stupid book.
 e: [This|It|That] is a [boring|dull] and [stupid|silly|dumb|foolish] book
+e: This book is [boring|dull] and [stupid|silly|dumb|foolish]
 D: 1
 W: 50 7
 
@@ -258,7 +270,7 @@ D: 1
 W: 8
 
 R: Когда дедушка смеётся, мы тоже улыбаемся.
-r: {когда [дедушка|дед] смеётся ; мы тоже улыбаемся}
+r: {когда [дедушка|дед|наш дедушка|наш дед|мой дедушка|мой дед] смеётся ; мы тоже улыбаемся}
 E: When Grandpa laughs, we smile too.
 e: {when [Grandpa|Grandfather|Granddad|our grandfather|our grandpa|my grandfather|my grandpa] [laughs|is laughing] ; we [smile too|also smile|smile as well|smile also]}
 D: 2
@@ -274,6 +286,7 @@ W: 30 29
 
 R: Я не умею петь, но люблю танцевать.
 r: Я [не умею петь|петь не умею] но [я|] люблю танцевать
+r: Петь я не умею но [я|] люблю танцевать
 E: I don't know how to sing, but I love to dance.
 e: I [do not know how to sing|can't sing|am not able to sing] but [I|] [love|like] [to dance|dancing]
 D: 2
@@ -343,7 +356,7 @@ r: Я [уже|] давно не [видел|видела] [свою племян
 r: Я [свою|мою|] племянницу [уже|] давно не [видел|видела]
 E: I haven't seen my niece in a long time.
 e: I have not seen my niece [in|for] [a long time|a long while|ages]
-e: It has been a long time since I [saw|have seen|last saw] my niece
+e: [It has|It's] been a long time since I [saw|have seen|last saw] my niece
 D: 2
 W: 11 32
 
@@ -358,6 +371,7 @@ R: Ребята, давайте споём эту весёлую песню!
 r: {ребята ; [давайте|] споём эту весёлую песню}
 E: Guys, let's sing this cheerful song!
 e: [Guys|Folks|Kids|You guys|Hey guys] let's sing [this|that] [cheerful|merry|fun|happy|jolly|lively] song
+e: Let's sing [this|that] [cheerful|merry|fun|happy|jolly|lively] song [guys|folks|kids|you guys]
 D: 2
 W: 43 30 1 29
 
@@ -372,6 +386,8 @@ W: 56 4
 R: Если ты мне позвонишь, я помогу тебе сделать домашнюю работу.
 r: {если [ты|] [мне позвонишь|позвонишь мне] ; [я помогу тебе|я тебе помогу] [сделать|делать] [домашнюю работу|твою домашнюю работу|домашнее задание|твоё домашнее задание|уроки]}
 r: {если [вы|] [мне позвоните|позвоните мне] ; [я помогу вам|я вам помогу] [сделать|делать] [домашнюю работу|вашу домашнюю работу|домашнее задание|ваше домашнее задание|уроки]}
+r: {если [ты|] [мне позвонишь|позвонишь мне] ; [я помогу тебе|я тебе помогу] с [домашней работой|твоей домашней работой|домашним заданием|твоим домашним заданием|уроками]}
+r: {если [вы|] [мне позвоните|позвоните мне] ; [я помогу вам|я вам помогу] с [домашней работой|вашей домашней работой|домашним заданием|вашим домашним заданием|уроками]}
 E: If you call me, I'll help you do your homework.
 e: {if you [call me|give me a call|phone me] ; I will help you [do|to do|with] [your|the] homework}
 D: 3

@@ -4,8 +4,8 @@ R: Дай брату словарь.
 r: [Дай|Дайте] {[своему|] брату ; словарь}
 r: [Дай твоему брату словарь|Дайте вашему брату словарь|Дай словарь твоему брату|Дайте словарь вашему брату]
 E: Give your brother the dictionary.
-e: Give [your|my] brother [the|a] dictionary
-e: Give [the|a] dictionary to [your|my] brother
+e: [Give|Hand] [your|my] brother [the|a] dictionary
+e: [Give|Hand] [the|a] dictionary to [your|my] brother
 D: 1
 W: 10
 
@@ -13,7 +13,7 @@ R: Анна помогает старому соседу.
 r: Анна помогает [своему|] [старому|пожилому] соседу
 r: Анна помогает [своей|] [старой|пожилой] соседке
 E: Anna is helping her old neighbor.
-e: Anna [is helping|helps] [her|the|an] [old|elderly] neighbor
+e: Anna [is helping|helps|is helping out|helps out] [her|the|an] [old|elderly] neighbor
 D: 1
 W: 38
 
@@ -24,6 +24,9 @@ E: We gave Grandpa a new watch.
 e: We gave [our|my|] [grandpa|grandfather|granddad|grandad] a new [watch|clock] [as a gift|as a present|]
 e: We gifted [our|my|] [grandpa|grandfather|granddad|grandad] a new [watch|clock]
 e: We gave a new [watch|clock] to [our|my|] [grandpa|grandfather|granddad|grandad] [as a gift|as a present|]
+e: We [got|have given] [our|my|] [grandpa|grandfather|granddad|grandad] a new [watch|clock]
+e: We got a new [watch|clock] for [our|my|] [grandpa|grandfather|granddad|grandad]
+e: We presented [our|my|] [grandpa|grandfather|granddad|grandad] with a new [watch|clock]
 D: 2
 W: 12
 
@@ -34,6 +37,7 @@ E: I often write letters to my cousin.
 e: I [often|frequently] write letters to my [male|] cousin
 e: I [often|frequently] write my [male|] cousin letters
 e: I write letters to my [male|] cousin [often|frequently]
+e: I write my [male|] cousin letters [often|frequently]
 D: 2
 W: 14
 
@@ -41,7 +45,7 @@ R: Я позвонил другу, который недавно женился.
 r: Я [позвонил|позвонила|звонил|звонила] [своему|моему|одному|] другу, который [недавно женился|женился недавно]
 r: Я [позвонил|позвонила|звонил|звонила] [своей|моей|одной|] подруге, которая [недавно вышла замуж|вышла замуж недавно]
 E: I called a friend who recently got married.
-e: I [called|phoned] [a friend|my friend|a friend of mine] who [recently got married|got married recently|got married not long ago|recently married|just recently got married|had recently gotten married|had recently got married|had recently married|had gotten married recently|has recently gotten married]
+e: I [called|phoned] [a friend|my friend|a friend of mine] [who|that] [recently got married|got married recently|got married not long ago|recently married|married recently|was recently married|just recently got married|had recently gotten married|had recently got married|had recently married|had gotten married recently|has recently gotten married]
 D: 3
 W: 21 27 16
 
@@ -51,8 +55,9 @@ R: Нина часто звонит племяннице.
 r: Нина часто звонит [своей|] племяннице
 r: Нина звонит [своей|] племяннице часто
 E: Nina often calls her niece.
-e: Nina [often|frequently] [calls|phones] her niece
-e: Nina [calls|phones] her niece [often|frequently|a lot]
+e: Nina [often|frequently] [calls|phones|calls up] her niece
+e: Nina [calls|phones|calls up] her niece [often|frequently|a lot]
+e: Nina [often|frequently] gives her niece a call
 D: 1
 W: 21 32
 
@@ -83,6 +88,7 @@ r: Олег редко пишет [своей|] бывшей жене
 r: Олег пишет [своей|] бывшей жене редко
 E: Oleg rarely writes to his ex-wife.
 e: Oleg [rarely|seldom|hardly ever] writes [to|] his [ex-wife|former wife]
+e: Oleg writes [to|] his [ex-wife|former wife] rarely
 D: 2
 W: 0
 
@@ -90,7 +96,7 @@ R: Скажи невесте, что мы поможем её матери.
 r: [Скажи|Скажите] невесте, что мы [поможем|будем помогать] её [матери|маме]
 r: [Скажи|Скажите] невесте, что мы её [матери|маме] [поможем|будем помогать]
 E: Tell the bride that we will help her mother.
-e: Tell the [bride|fiancée|fiancee] [that|] [we will|we are going to|we shall] help her [mother|mom]
+e: Tell [the|your] [bride|fiancée|fiancee|bride-to-be] [that|] [we will|we are going to|we shall] help her [mother|mom]
 D: 3
 W: 26 38
 
@@ -120,7 +126,8 @@ r: Что вы им на [их|] свадьбу [подарили|дарили]
 r: Что ты им на [их|] свадьбу [подарил|подарила|дарил|дарила]
 E: What did you give them for their wedding?
 e: What did you [give|get|gift] them for [their|the] wedding
-e: What did you give them as a wedding [gift|present]
+e: What did you [give|get] them as a wedding [gift|present]
+e: What did you give to them for [their|the] wedding
 D: 2
 W: 12 47
 
@@ -130,7 +137,7 @@ r: Кто [вам помогает|помогает вам] делать [[ва�
 r: Кто [тебе помогает|помогает тебе|вам помогает|помогает вам] с [домашней работой|уроками|домашним заданием]
 E: Who helps you do your homework?
 e: Who [helps|is helping] you [do|to do|with] [your|the] homework
-e: Who [helps|is helping] you [do|with] homework
+e: Who [helps|is helping] you [do|to do|with] homework
 D: 2
 W: 38
 
@@ -145,9 +152,9 @@ D: 2
 W: 30 29
 
 R: Я дал ей совет, но она только засмеялась.
-r: Я [[дал|дала] ей|ей [дал|дала]] совет, [но|а] она [только|просто] [засмеялась|рассмеялась|смеялась]
+r: Я [[дал|дала] ей|ей [дал|дала]] совет, [но|а] она [только|просто|лишь] [засмеялась|рассмеялась|смеялась]
 E: I gave her some advice, but she just laughed.
-e: I gave her [some|a piece of|] advice, but she [just|only|simply] [laughed|started laughing|started to laugh|began laughing|began to laugh|burst out laughing]
+e: I gave her [some|a piece of|] advice, but she [just|only|simply|merely] [laughed|started laughing|started to laugh|began laughing|began to laugh|burst out laughing]
 D: 3
 W: 10 51
 
@@ -161,11 +168,12 @@ D: 1
 W: 23
 
 R: В субботу мы едем к дяде в деревню.
-r: {[В субботу|В эту субботу] ; мы [едем|поедем] {к [нашему|своему|моему|] дяде ; в деревню}}
-r: Мы [в субботу|в эту субботу] [едем|поедем] {к [нашему|своему|моему|] дяде ; в деревню}
+r: {[В субботу|В эту субботу] ; мы [едем|поедем] {к [нашему|своему|] дяде ; в деревню}}
+r: Мы [в субботу|в эту субботу] [едем|поедем] {к [нашему|своему|] дяде ; в деревню}
 E: On Saturday we are going to see our uncle in the country.
-e: {[on|this] Saturday ; we [are going|are driving|will go|will drive|are going to go|are traveling|go] [to [our|my] uncle's|to [our|my] uncle's place|to [our|my] uncle's house|to see [our|my] uncle|to visit [our|my] uncle|to [our|my] uncle] in the [country|countryside|village]}
-e: {[on|this] Saturday ; we [are going|are driving|will go|will drive|are going to go|go] to the [country|countryside|village] [to see|to visit|to] [our|my] uncle}
+e: {[on|this|] Saturday ; we [are going|are driving|will go|will drive|are going to go|are traveling|go] [to [our|my] uncle's|to [our|my] uncle's place|to [our|my] uncle's house|to see [our|my] uncle|to visit [our|my] uncle|to [our|my] uncle] in the [country|countryside|village]}
+e: {[on|this|] Saturday ; we [are going|are driving|will go|will drive|are going to go|go] to the [country|countryside|village] [to see|to visit|to] [our|my] uncle}
+e: {[on|this|] Saturday ; we [are visiting|will visit|are going to visit] [our|my] uncle in the [country|countryside|village]}
 D: 2
 W: 23
 
@@ -173,7 +181,8 @@ R: Ребята, давайте пойдём к нему после урока!
 r: [Ребята|Парни], {[давайте пойдём|давайте поедем|давайте сходим|пойдём|поедем|сходим|пойдёмте] к нему ; после [урока|уроков|занятия|занятий]}
 r: [Ребята|Парни], давайте после [урока|уроков|занятия|занятий] [пойдём|поедем|сходим] к нему
 E: Guys, let's go see him after class!
-e: [Guys|Hey guys|Folks|Kids], {let's [go see him|go to see him|go and see him|go visit him|visit him|go to his place|go over to his place|go to him] ; after [class|the class|the lesson|classes|the lessons]}
+e: [Guys|Hey guys|Folks|Kids], {let's [go see him|go to see him|go and see him|go visit him|go and visit him|visit him|go to his place|go over to his place|go to him] ; after [class|the class|the lesson|classes|the lessons]}
+e: {let's [go see him|go to see him|go and see him|go visit him|go and visit him|visit him|go to his place|go over to his place|go to him] ; after [class|the class|the lesson|classes|the lessons]} [guys|folks|kids]
 D: 2
 W: 43 23
 
@@ -181,9 +190,10 @@ R: Мы закончим эту работу к среде.
 r: {Мы [закончим|сделаем] эту работу ; [к среде|до среды]}
 r: Мы [к среде|до среды] [закончим|сделаем] эту работу
 r: Эту работу мы {[закончим|сделаем] ; [к среде|до среды]}
+r: Мы [закончим|сделаем] [к среде|до среды] эту работу
 E: We will finish this work by Wednesday.
-e: {We [will finish|are going to finish|will complete|will be done with|will have finished|shall finish] this [work|job] ; by Wednesday}
-e: {We will [get|have] this [work|job] [done|finished] ; by Wednesday}
+e: {We [will finish|are going to finish|will complete|will be done with|will be finished with|will have finished|shall finish] this [work|job] ; by Wednesday}
+e: {We [will|are going to] [get|have] this [work|job] [done|finished] ; by Wednesday}
 D: 2
 W: 23
 
@@ -191,8 +201,8 @@ R: Я не знаю, к какому врачу мне надо идти.
 r: [Я не знаю|Не знаю], к какому [врачу|доктору] [мне надо|мне нужно|надо|нужно|я должен|я должна] [идти|пойти|обратиться]
 r: [Я не знаю|Не знаю], к какому [врачу|доктору] [мне|] [идти|обратиться]
 E: I don't know which doctor I need to go to.
-e: I do not know [which|what] doctor I [need to|have to|should|must|ought to] [go to|see|visit]
-e: I do not know [which|what] doctor to [go to|see|visit]
+e: I do not know [which|what] doctor I [need to|have to|should|must|ought to] [go to|see|visit|go see|go and see]
+e: I do not know [which|what] doctor to [go to|see|visit|go see|go and see]
 e: I do not know to which doctor I [need to|have to|should|must] go
 D: 3
 W: 23
@@ -218,7 +228,8 @@ E: We walked in the woods for a long time.
 e: We [walked|strolled|were walking|went walking|walked around] [in|through] the [woods|forest|wood] [for|] a long time
 e: We [walked|strolled|were walking] around the [woods|forest|wood] [for|] a long time
 e: We [walked|strolled|were walking] for a long time [in|through|around] the [woods|forest|wood]
-e: We took a long walk [in|through|around] the [woods|forest|wood]
+e: We [took|went for|had] a long walk [in|through|around] the [woods|forest|wood]
+e: For a long time we [walked|strolled|were walking] [in|through|around] the [woods|forest|wood]
 D: 1
 W: 33
 
@@ -226,7 +237,7 @@ R: Не говорите по телефону на уроке!
 r: {Не [говорите|говори|разговаривайте|разговаривай] по телефону ; [на уроке|на уроках|на занятии|на занятиях|в классе|во время урока|во время занятия|во время занятий]}
 r: Не [говорите|говори|разговаривайте|разговаривай] [на уроке|на уроках|на занятии|на занятиях|в классе|во время урока|во время занятия|во время занятий] по телефону
 E: Don't talk on the phone in class!
-e: {Do not [talk|speak] on [the|your] [phone|telephone] ; [in class|during class|during the lesson|in the lesson|during the class|in the class]}
+e: {Do not [talk|speak] on [the phone|the telephone|your phone|your telephone|your phones] ; [in class|during class|during the lesson|in the lesson|during the class|in the class|during lessons]}
 D: 2
 W: 34
 
@@ -245,17 +256,19 @@ r: [Машины|Автомобили] не ездят по этому стар�
 r: По этому старому мосту [машины|автомобили] не ездят
 r: По этому старому мосту не ездят [машины|автомобили]
 r: [Машины|Автомобили] не ездят через этот старый мост
+r: [Машины|Автомобили] по этому старому мосту не ездят
 E: Cars don't drive on this old bridge.
 e: [The|] cars do not [drive|go|travel] [on|across|over|along] this old bridge
 e: [The|] cars do not cross this old bridge
+e: No cars [drive|go] [on|across|over] this old bridge
 D: 2
 W: 33
 
 R: Анна любит гулять по городу, в котором она родилась.
-r: [Анна любит|Анне нравится] [гулять|ходить] по городу, [в котором|где] [она|] родилась
-r: [Анна любит|Анне нравится] гулять в городе, [в котором|где] [она|] родилась
+r: [Анна любит|Анна очень любит|Анне нравится|Анне очень нравится] [гулять|ходить] по городу, [в котором|где] [она|] родилась
+r: [Анна любит|Анна очень любит|Анне нравится|Анне очень нравится] гулять в городе, [в котором|где] [она|] родилась
 E: Anna loves to walk around the city where she was born.
-e: Anna [loves|likes] [to walk|walking|to stroll|strolling|to take walks|taking walks|to go for walks|going for walks] [around|through|about|around in|in] the [city|town] [where she was born|in which she was born|she was born in|that she was born in]
+e: Anna [loves|likes] [to walk|walking|to stroll|strolling|to take walks|taking walks|to go for walks|going for walks] [around|through|about|around in|in] the [city|town] [where she was born|in which she was born|she was born in|that she was born in|which she was born in]
 D: 3
 W: 33 46
 
@@ -281,7 +294,7 @@ R: Жениху нужно купить новый костюм.
 r: Жениху [нужно|надо] купить [себе|] новый костюм
 r: Жених должен купить [себе|] новый костюм
 E: The groom needs to buy a new suit.
-e: The [groom|bridegroom|fiancé|fiance] [needs to|has to|must] buy a new suit
+e: The [groom|bridegroom|fiancé|fiance] [needs to|has to|must] buy [himself|] a new suit
 D: 2
 W: 20
 
@@ -374,6 +387,7 @@ R: Они недавно развелись.
 r: [Они недавно развелись|Они развелись недавно|Недавно они развелись]
 E: They recently got divorced.
 e: They [recently got divorced|got divorced recently|recently divorced|divorced recently|got divorced not long ago|divorced not long ago|were recently divorced|were divorced recently|recently got a divorce|got a divorce recently|have recently divorced|have recently gotten divorced|have recently got divorced]
+e: Recently they [got divorced|divorced|got a divorce]
 D: 1
 W: 27 42
 
@@ -393,6 +407,7 @@ r: Почему [ты так долго по телефону [говорил|г
 E: Why were you talking on the phone for so long?
 e: Why were you [talking on the phone|speaking on the phone|on the phone] [for so long|so long|for such a long time]
 e: Why did you [talk|speak] on the phone [for so long|so long|for such a long time]
+e: Why have you been [talking on the phone|speaking on the phone|on the phone] [for so long|so long|for such a long time]
 D: 2
 W: 34
 
@@ -401,6 +416,7 @@ r: Я [долго [жил|жила] в Москве|[жил|жила] в Мос�
 E: I lived in Moscow for a long time, but that was long ago.
 e: I lived in Moscow [for|] a long time, but [that|it|this] was [long ago|a long time ago]
 e: I lived for a long time in Moscow, but [that|it|this] was [long ago|a long time ago]
+e: For a long time I lived in Moscow, but [that|it|this] was [long ago|a long time ago]
 D: 3
 W: 11
 
@@ -413,5 +429,6 @@ e: My nephew recently [finished|graduated from|graduated|completed] [vocational 
 e: My nephew has recently [finished|graduated from|completed] [vocational school|the vocational school|a vocational school|trade school|technical school|the academy|an academy] and [now works|is now working|now he works|he now works] [at|in] [a|the] [factory|plant]
 e: My nephew [finished|graduated from|graduated|completed] [vocational school|the vocational school|a vocational school|trade school|technical school|the academy|an academy] [recently|not long ago] and [now works|is now working|now he works|he now works] [at|in] [a|the] [factory|plant]
 e: My nephew recently [finished|graduated from|graduated|completed] [vocational school|the vocational school|a vocational school|trade school|technical school|the academy|an academy] and [works|is working] [at|in] [a|the] [factory|plant] now
+e: Recently my nephew [finished|graduated from|graduated|completed] [vocational school|the vocational school|a vocational school|trade school|technical school|the academy|an academy] and [now works|is now working|now he works|he now works] [at|in] [a|the] [factory|plant]
 D: 3
 W: 31 27 59

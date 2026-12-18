@@ -2,7 +2,7 @@
 = "Is this a map?" "No, this is not a map. This is a screen. The map is over there."
 ? Where is the map?
 + Over there, away from the speakers.
-~ Not where the speakers are pointing.
+~ Not here.
 - Right here: it is the thing they are looking at.
 x There is no map.
 ! «Это не карта» rejects the thing in front of them; «карта там» places the map further away.
@@ -11,7 +11,7 @@ x There is no map.
 = This is Cadet Ivanov, and this is Cadet Petrova. She is here, and he is at home.
 ? Who is at home?
 + Cadet Ivanov.
-~ One of the two cadets.
+~ A cadet.
 - Cadet Petrova.
 x Both cadets.
 ! «Он» can only be «курсант Иванов»; «она», Petrova, is «тут».
@@ -25,11 +25,47 @@ x Both cadets.
 x The board.
 ! «А карта там» sets the map apart from everything listed as «тут».
 
-[infer] — Матрос дома? — Нет, он тут. — А солдат? — Солдат дома.
+[ref] — Матрос дома? — Нет, он тут. — А солдат? — Солдат дома.
 = "Is the seaman at home?" "No, he is here." "And the soldier?" "The soldier is at home."
 ? Who is here with the speakers?
 + The seaman.
-~ One of the two men.
+~ A man in uniform.
 - The soldier.
 x Neither of them.
 ! The answer «Нет, он тут» is about the seaman; the soldier is the one at home.
+
+[ref] — Кто это? — Это курсантка Нина. — А кто там? — Там матрос Олег.
+= "Who is this?" "This is Cadet Nina." "And who is over there?" "Over there is Seaman Oleg."
+? Who is over there?
++ Seaman Oleg.
+~ A man in the navy.
+- Cadet Nina.
+x Nobody is there.
+! «Там матрос Олег» answers «А кто там?». Nina is «это», the one right here.
+
+[detail] Это комната. Тут стол, стул и окно. А доска и экран там: там класс.
+= This is a room. Here are a table, a chair and a window. But the board and the screen are over there: the classroom is over there.
+? Where is the screen?
++ In the classroom, over there.
+~ Not in this room.
+- Here, in the room with the table.
+x There is no screen at all.
+! «А доска и экран там: там класс» puts the screen with the board, in the classroom.
+
+[ref] Это солдат, а это танкист. Он тут, а солдат там.
+= This is a soldier, and this is a tank crewman. He is here, and the soldier is over there.
+? Who is here?
++ The tank crewman.
+~ Someone in the army.
+- The soldier.
+x Both of them.
+! «Солдат там», so «он», the one «тут», is the tank crewman.
+
+[vocab] — Курсантка Петрова тут? — Да. — А курсант Петров? — Нет, он дома.
+= "Is Cadet Petrova here?" "Yes." "And Cadet Petrov?" "No, he is at home."
+? What does «дома» mean here?
++ At home.
+~ Not here.
+- Here, in the room.
+x In the classroom.
+! «Дома» is where Petrov is. Petrova is the one who is «тут».

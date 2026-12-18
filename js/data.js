@@ -1,5 +1,5 @@
 // Course data: lessons, vocabulary, verbs, the dictionary tables and the recording index.
-import { plain, norm, headword, sayClean } from './util.js';
+import { plain, norm, headword, sayClean, recKeys } from './util.js';
 import { ST, S } from './store.js';
 
 export let D = null;                    // raw course.json
@@ -113,7 +113,7 @@ export const genderName = g => ({ m: 'masculine', f: 'feminine', n: 'neuter' }[g
 
 // ----- recordings
 export function audioFor(text) {
-  const k = norm(sayClean(text)); const a = AUDIO.w[k];
+  const k = (recKeys(text, k => !!AUDIO.w[k]) || [])[0]; const a = k && AUDIO.w[k];      // the first form's recording when a pair is played form by form
   return a ? 'audio/w/' + a[0] + '.mp3' : null;
 }
 export const audioCount = () => Object.keys(AUDIO.w).length;

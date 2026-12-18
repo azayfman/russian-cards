@@ -9,21 +9,23 @@ e: You [cannot|may not|must not|are not allowed to|are not permitted to] smoke i
 e: [One|People] [cannot|may not|must not] smoke in [the|] hospitals
 e: [Smoking is not allowed|Smoking is not permitted|Smoking is prohibited|Smoking is forbidden|There is no smoking|No smoking] in [the|] hospitals
 e: In [the|] hospitals [you cannot smoke|you may not smoke|smoking is not allowed|smoking is not permitted|smoking is prohibited|smoking is forbidden]
-e: It is [forbidden|prohibited|not permitted|not allowed] to smoke in [the|] hospitals
+e: Smoking in [the|] hospitals is [not allowed|not permitted|prohibited|forbidden]
+e: It is [forbidden|prohibited|not permitted] to smoke in [the|] hospitals
 D: 1
 
 R: Врач рассказал нам об анализах.
 r: [Врач|Доктор] [рассказал нам|нам рассказал|рассказывал нам|нам рассказывал|сказал нам|нам сказал] [об анализах|про анализы]
 r: [Врач|Доктор] [рассказала нам|нам рассказала|рассказывала нам|нам рассказывала|сказала нам|нам сказала] [об анализах|про анализы]
 E: The doctor told us about the lab tests.
-e: [The|A] [doctor|physician] [told us|talked to us|spoke to us] about [the|] [lab tests|tests|lab work|lab results|test results]
+e: [The|A] [doctor|physician] [told us|talked to us|spoke to us] about [the|our|] [lab tests|tests|lab work|lab results|test results]
 D: 1
 W: 8
 
 R: Бабушка всегда волнуется о внуках.
 r: [Бабушка|Моя бабушка|Наша бабушка] [всегда|всё время] [волнуется|беспокоится] [о внуках|о своих внуках|за внуков|за своих внуков]
 E: Grandma always worries about her grandchildren.
-e: [Grandma|Grandmother|Granny|My grandma|My grandmother|Our grandma|Our grandmother] [always worries|is always worried|is always worrying] about [her|the] [grandchildren|grandkids|grandsons]
+e: [Grandma|Grandmother|Granny|My grandma|My grandmother|Our grandma|Our grandmother|The grandmother] [always worries|is always worried|is always worrying|is always anxious] about [her|the] [grandchildren|grandkids|grandsons]
+e: [Grandma's|Granny's] always [worried|worrying|anxious] about [her|the] [grandchildren|grandkids|grandsons]
 D: 2
 W: 17
 
@@ -32,8 +34,8 @@ r: {Зимой ; в [поликлиниках|клиниках] [бывает|] 
 r: В [поликлиниках|клиниках] зимой [бывает|] много [больных|пациентов]
 r: Зимой [бывает|] много [больных|пациентов] в [поликлиниках|клиниках]
 E: In the winter there are a lot of patients at the clinics.
-e: {[in the winter|in winter|during the winter] ; there are [a lot of|many|lots of] [patients|sick people] [at|in] [the|] [clinics|outpatient clinics|polyclinics]}
-e: {[in the winter|in winter|during the winter] ; [the|] [clinics|outpatient clinics|polyclinics] have [a lot of|many|lots of] [patients|sick people]}
+e: {[in the winter|in winter|during the winter|in the wintertime|in wintertime] ; there are [a lot of|many|lots of] [patients|sick people] [at|in] [the|] [clinics|outpatient clinics|polyclinics]}
+e: {[in the winter|in winter|during the winter|in the wintertime|in wintertime] ; [the|] [clinics|outpatient clinics|polyclinics] have [a lot of|many|lots of] [patients|sick people]}
 D: 2
 W: 14
 
@@ -41,17 +43,19 @@ R: В письмах он не жаловался на здоровье.
 r: {[В письмах|В своих письмах] ; он не жаловался на [здоровье|своё здоровье]}
 r: Он [в письмах|в своих письмах] не жаловался на [здоровье|своё здоровье]
 r: Он не жаловался [в письмах|в своих письмах] на [здоровье|своё здоровье]
+r: [В письмах|В своих письмах] он на [здоровье|своё здоровье] не жаловался
+r: Он [в письмах|в своих письмах] на [здоровье|своё здоровье] не жаловался
 E: In his letters he didn't complain about his health.
-e: {in [his|the|] letters ; he [did not complain|was not complaining] about his health}
+e: {in [his|the|] letters ; he [did not complain|was not complaining|has not complained] about his health}
 D: 2
 W: 29
 
 R: Мы весь день стояли в очередях, потому что всем нужны были справки.
 r: [Мы [весь|целый] день [стояли|простояли] в очередях|[Весь|Целый] день мы [стояли|простояли] в очередях|Мы [стояли|простояли] в очередях [весь|целый] день|Мы [стояли|простояли] [весь|целый] день в очередях], [потому что|так как] [всем [нужны были справки|были нужны справки|нужна была справка|была нужна справка|нужны были больничные [листы|]|были нужны больничные [листы|]|нужен был больничный [лист|]|был нужен больничный [лист|]]|каждому [нужна была справка|была нужна справка|нужен был больничный [лист|]|был нужен больничный [лист|]]]
 E: We stood in lines all day because everyone needed a doctor's note.
-e: We [stood|were standing|waited|were waiting] in [lines|line] [all day|the whole day|all day long] [because|since|as] [everyone|everybody] needed [a doctor's note|doctor's notes|a note from the doctor|a note from a doctor|a medical certificate|medical certificates]
-e: We spent [all day|the whole day] [standing|waiting] in [lines|line] [because|since|as] [everyone|everybody] needed [a doctor's note|doctor's notes|a note from the doctor|a note from a doctor|a medical certificate|medical certificates]
-e: [All day|The whole day] we [stood|were standing|waited|were waiting] in [lines|line] [because|since|as] [everyone|everybody] needed [a doctor's note|doctor's notes|a note from the doctor|a note from a doctor|a medical certificate|medical certificates]
+e: We [stood|were standing|waited|were waiting] in [lines|line] [all day|the whole day|all day long|the entire day] [because|since|as] [everyone|everybody] needed [a doctor's note|doctor's notes|a note from the doctor|a note from a doctor|a medical certificate|medical certificates]
+e: We spent [all day|the whole day|the entire day] [standing|waiting] in [lines|line] [because|since|as] [everyone|everybody] needed [a doctor's note|doctor's notes|a note from the doctor|a note from a doctor|a medical certificate|medical certificates]
+e: [All day|The whole day|The entire day] we [stood|were standing|waited|were waiting] in [lines|line] [because|since|as] [everyone|everybody] needed [a doctor's note|doctor's notes|a note from the doctor|a note from a doctor|a medical certificate|medical certificates]
 D: 3
 W: 62 77
 
@@ -63,7 +67,7 @@ r: [Вы о каких [лекарствах|препаратах] говори�
 r: Про какие [лекарства|препараты] [вы говорите|ты говоришь]
 E: Which medications are you talking about?
 e: [Which|What] [medications|medicines|drugs|meds] are you [talking|speaking] about
-e: [What kind of|What kinds of|What sort of] [medications|medicines|drugs|medicine] are you [talking|speaking] about
+e: [What kind of|What kinds of|What sort of|What sorts of] [medications|medicines|drugs|medicine] are you [talking|speaking] about
 e: About [which|what] [medications|medicines|drugs] are you [talking|speaking]
 D: 1
 W: 48
@@ -95,6 +99,8 @@ E: She talks about her illnesses all the time.
 e: She [talks|is talking] about her [illnesses|ailments|diseases|sicknesses] [all the time|constantly|the whole time]
 e: She is [always|constantly] talking about her [illnesses|ailments|diseases|sicknesses]
 e: She [always|constantly] talks about her [illnesses|ailments|diseases|sicknesses]
+e: She keeps talking about her [illnesses|ailments|diseases|sicknesses]
+e: She talks [all the time|constantly] about her [illnesses|ailments|diseases|sicknesses]
 D: 2
 W: 9
 
@@ -104,9 +110,9 @@ r: Дети в [детских садах|детсадах] часто [зара
 r: {В [детских садах|детсадах] ; дети часто заражаются друг от друга}
 r: Дети в [детских садах|детсадах] часто заражаются друг от друга
 E: In kindergartens, children often infect each other.
-e: {in [kindergartens|daycares|daycare centers|preschools|nursery schools] ; [children|kids] often infect [each other|one another]}
-e: [Children|Kids] in [kindergartens|daycares|daycare centers|preschools|nursery schools] often infect [each other|one another]
-e: {in [kindergartens|daycares|daycare centers|preschools|nursery schools] ; [children|kids] often [get each other sick|make each other sick|catch things from each other|catch illnesses from each other]}
+e: {[in|at] [kindergartens|daycares|daycare centers|preschools|nursery schools] ; [children|kids] often infect [each other|one another]}
+e: [Children|Kids] [in|at] [kindergartens|daycares|daycare centers|preschools|nursery schools] often infect [each other|one another]
+e: {[in|at] [kindergartens|daycares|daycare centers|preschools|nursery schools] ; [children|kids] often [get each other sick|make each other sick|catch things from each other|catch illnesses from each other]}
 e: {[in|at] [kindergarten|daycare|preschool] ; [children|kids] often infect [each other|one another]}
 e: [Children|Kids] [in|at] [kindergarten|daycare|preschool] often infect [each other|one another]
 D: 2
@@ -138,7 +144,7 @@ R: Антон сегодня болен.
 r: {сегодня ; Антон [болен|болеет]}
 r: Антон сегодня болеет
 E: Anton is sick today.
-e: {today ; Anton is [sick|ill|unwell]}
+e: {today ; [Anton is|Anton's] [sick|ill|unwell]}
 D: 1
 W: 13
 
@@ -154,6 +160,8 @@ r: Вера [была больна|болела], [но|а] [теперь она
 E: Vera was sick, but now she is well.
 e: Vera was [sick|ill], but [now she is|she is now] [well|healthy|fine]
 e: Vera was [sick|ill], but she is [well|healthy|fine] now
+e: Vera was [sick|ill], but is now [well|healthy|fine]
+e: Vera was [sick|ill], but is [well|healthy|fine] now
 D: 2
 W: 13 36
 
@@ -197,8 +205,8 @@ R: Командир занят: у него сейчас собрание.
 r: Командир занят: [у него сейчас [собрание|встреча|совещание]|сейчас у него [собрание|встреча|совещание]|у него [собрание|встреча|совещание] сейчас|он сейчас на [собрании|встрече|совещании]|сейчас он на [собрании|встрече|совещании]]
 r: Командир сейчас занят: [у него [собрание|встреча|совещание]|он на [собрании|встрече|совещании]]
 E: The commander is busy: he has a meeting right now.
-e: The [commander|CO|commanding officer] is busy: he [has a meeting|is in a meeting|is having a meeting] [right now|now|at the moment]
-e: The [commander|CO|commanding officer] is busy: [right now|now|at the moment] he [has a meeting|is in a meeting|is having a meeting]
+e: [The commander is|The commander's|The CO is|The commanding officer is] busy: he [has a meeting|is in a meeting|is having a meeting|is at a meeting] [right now|now|at the moment]
+e: [The commander is|The commander's|The CO is|The commanding officer is] busy: [right now|now|at the moment] he [has a meeting|is in a meeting|is having a meeting|is at a meeting]
 D: 2
 W: 33
 
@@ -215,6 +223,7 @@ R: Солдаты не были готовы к такой жаре.
 r: Солдаты [не были готовы|были не готовы] к такой [жаре|жаркой погоде]
 E: The soldiers were not ready for such heat.
 e: [The soldiers|Soldiers] were not [ready|prepared] for [such heat|heat like that|heat like this|that kind of heat|this kind of heat|such hot weather]
+e: [The soldiers|Soldiers] were unprepared for [such heat|heat like that|heat like this|that kind of heat|this kind of heat|such hot weather]
 D: 2
 W: 26
 
@@ -261,8 +270,8 @@ R: Мои родители будут довольны, если я сдам э�
 r: [Мои родители|Родители] будут [довольны|рады], если я сдам этот экзамен
 r: Если я сдам этот экзамен, [мои родители|родители] будут [довольны|рады]
 E: My parents will be pleased if I pass this exam.
-e: My parents will be [pleased|happy|satisfied|glad|content] if I pass this [exam|test]
-e: If I pass this [exam|test], my parents will be [pleased|happy|satisfied|glad|content]
+e: My parents [will be|are going to be] [pleased|happy|satisfied|glad|content] if I pass [this|that] [exam|test]
+e: If I pass [this|that] [exam|test], my parents [will be|are going to be] [pleased|happy|satisfied|glad|content]
 D: 3
 W: 28
 
@@ -293,8 +302,9 @@ R: Меня тошнит от этого лекарства.
 r: {Меня тошнит ; от этого [лекарства|препарата]}
 E: This medicine makes me nauseous.
 e: This [medicine|medication|drug] [makes|is making] me [nauseous|sick|nauseated|queasy|feel nauseous|feel sick|feel nauseated|feel queasy|sick to my stomach|feel sick to my stomach]
-e: I [feel|get|am|am feeling|am getting] [nauseous|sick|nauseated|queasy|sick to my stomach] [from|because of] this [medicine|medication|drug]
-e: This [medicine|medication|drug] nauseates me
+e: I [feel|get|am feeling|am getting] [nauseous|sick|nauseated|queasy|sick to my stomach] [from|because of] this [medicine|medication|drug]
+e: I am [nauseous|nauseated|queasy|sick to my stomach] [from|because of] this [medicine|medication|drug]
+e: This [medicine|medication|drug] [nauseates me|gives me nausea]
 D: 2
 W: 81 48
 
@@ -305,8 +315,8 @@ r: Солдат на полигоне [почувствовал себя пло�
 r: {Солдат начал [плохо себя чувствовать|чувствовать себя плохо] ; на полигоне}
 r: Солдат на полигоне начал [плохо себя чувствовать|чувствовать себя плохо]
 E: The soldier started feeling sick at the range.
-e: {[The|A] soldier [started feeling|started to feel|began feeling|began to feel|felt] [sick|ill|unwell|bad] ; [at|on] the [range|firing range|shooting range|training ground|training area]}
-e: {[The|A] soldier [got|became|fell] [sick|ill] ; [at|on] the [range|firing range|shooting range|training ground|training area]}
+e: {[The|A] soldier [started feeling|started to feel|began feeling|began to feel|felt] [sick|ill|unwell|bad] ; [[at|on] the [range|firing range|shooting range|training ground]|[at|in] the training area]}
+e: {[The|A] soldier [got|became|fell] [sick|ill] ; [[at|on] the [range|firing range|shooting range|training ground]|[at|in] the training area]}
 D: 2
 
 R: После ужина всех курсантов затошнило.
@@ -314,12 +324,13 @@ r: {После ужина ; всех курсантов [затошнило|на
 r: Всех курсантов после ужина [затошнило|начало тошнить|стало тошнить]
 E: After dinner all the cadets started feeling nauseous.
 e: {after [dinner|supper] ; [all the|all of the|all] [cadets|students] [started|began] [feeling|to feel] [nauseous|sick|nauseated|queasy|sick to their stomachs]}
-e: {after [dinner|supper] ; [all the|all of the|all] [cadets|students] [got|became|felt] [nauseous|sick|nauseated|queasy]}
+e: {after [dinner|supper] ; [all the|all of the|all] [cadets|students] [got|became|felt] [nauseous|sick|nauseated|queasy|sick to their stomachs]}
 D: 2
 W: 83
 
 R: Когда у меня высокая температура, меня всегда знобит.
 r: {Когда у меня высокая температура ; меня всегда знобит}
+r: Всегда, когда у меня высокая температура, меня знобит
 E: When I have a high fever, I always get the chills.
 e: {when I [have|run|am running] a high [fever|temperature] ; I [always get the chills|always get chills|always have the chills|always have chills|always get the shivers|always shiver|am always shivering]}
 D: 3
@@ -414,18 +425,22 @@ W: 70 10
 R: Если ему не нравится эта работа, пусть ищет другую.
 r: Если [ему не нравится эта работа|ему эта работа не нравится|эта работа ему не нравится], [пусть|пускай] [он|] [ищет|поищет] [другую|другую работу|себе другую|себе другую работу]
 r: [Пусть|Пускай] [он|] [ищет|поищет] [другую работу|себе другую работу], если ему не нравится эта
+r: Если он не любит эту работу, [пусть|пускай] [он|] [ищет|поищет] [другую|другую работу|себе другую|себе другую работу]
 E: If he doesn't like this job, let him look for another one.
-e: If he does not like this job, [let|have] him [look for|find|go find|go look for|search for] [another one|another job|a different one|a different job|another]
-e: If he does not like this job, he can [look for|find|go find|go look for] [another one|another job|a different one|a different job]
+e: If he does not like [this|that] job, [let|have] him [look for|find|go find|go look for|search for] [another one|another job|a different one|a different job|another]
+e: If he does not like [this|that] job, he [can|should] [look for|find|go find|go look for] [another one|another job|a different one|a different job]
 e: [Let|Have] him [look for|find|go find|go look for] [another job|a different job] if he does not like this one
+e: [Let|Have] him [look for|find|go find|go look for] [another one|another job|a different one|a different job] if he does not like [this|that] job
 D: 3
 W: 70
 
 R: Пусть Нина ляжет на диван, если у неё болит спина.
 r: [Пусть|Пускай] Нина [ляжет на диван|ложится на диван|приляжет на диван|полежит на диване], если у неё [болит спина|спина болит]
 r: Если у Нины [болит спина|спина болит], [пусть|пускай] [она|] [ляжет на диван|ложится на диван|приляжет на диван|полежит на диване]
+r: Если у неё [болит спина|спина болит], [пусть|пускай] Нина [ляжет на диван|ложится на диван|приляжет на диван|полежит на диване]
 E: Have Nina lie down on the couch if her back hurts.
 e: [Have|Let] Nina [lie down|lie] on the [couch|sofa] if [her back hurts|her back is hurting|her back aches|her back is sore|her back is bothering her|she has a backache|she has back pain|she has a sore back]
 e: If [Nina's back hurts|Nina's back is hurting|Nina's back aches|Nina's back is sore|Nina's back is bothering her|Nina has a backache|Nina has back pain|Nina has a sore back], [have|let] her [lie down|lie] on the [couch|sofa]
+e: If [her back hurts|her back is hurting|her back aches|her back is sore|her back is bothering her|she has a backache|she has back pain|she has a sore back], [have|let] Nina [lie down|lie] on the [couch|sofa]
 D: 3
 W: 70 53 76

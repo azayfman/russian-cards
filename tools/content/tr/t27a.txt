@@ -9,11 +9,13 @@ r: (Никаких) облаков [на|в] небе сегодня нет
 E: There are no clouds in the sky today.
 e: {today ; there are [no|not any] clouds in the sky}
 e: {today ; the sky has no clouds}
+e: {today ; there is not a cloud in the sky}
 D: 1
 W: 42 39
 
 R: У моего начальника пять помощников.
 r: У [моего начальника|моей начальницы] [есть|] [пять|5] [помощников|помощниц]
+r: У [моего начальника|моей начальницы] [есть|] пятеро помощников
 E: My supervisor has five assistants.
 e: My [supervisor|boss|chief|manager] [has|has got] five [assistants|helpers|aides]
 D: 1
@@ -59,7 +61,7 @@ R: Благодаря помощи наших братьев мы построи
 r: {благодаря помощи [наших|своих|] братьев ; мы построили дом за [шесть месяцев|6 месяцев|полгода]}
 r: {благодаря помощи [наших|своих|] братьев ; мы за [шесть месяцев|6 месяцев|полгода] построили дом}
 E: Thanks to our brothers' help, we built the house in six months.
-e: {thanks to [our brothers' help|the help of our brothers|help from our brothers|our brothers' assistance|the assistance of our brothers] ; we built [the|a|our] [house|home] in [six months|half a year]}
+e: {thanks to [our brothers' help|the help of our brothers|help from our brothers|our brothers' assistance|the assistance of our brothers] ; we built [the|a|our] [house|home] [in|within] [six months|half a year]}
 D: 3
 W: 6 53
 
@@ -72,12 +74,14 @@ e: Our neighbors [have|have got] six [children|kids]
 D: 1
 
 R: В этом лесу нет опасных зверей.
-r: В этом лесу нет (никаких) опасных [зверей|животных|диких зверей|диких животных]
-r: (Никаких) опасных [зверей|животных|диких зверей|диких животных] в этом лесу нет
-r: В этом лесу (никаких) опасных [зверей|животных|диких зверей|диких животных] нет
+r: В этом лесу нет (никаких) опасных [зверей|диких зверей|диких животных]
+r: (Никаких) опасных [зверей|диких зверей|диких животных] в этом лесу нет
+r: В этом лесу (никаких) опасных [зверей|диких зверей|диких животных] нет
+r: Нет (никаких) опасных [зверей|диких зверей|диких животных] в этом лесу
 E: There are no dangerous wild animals in this forest.
-e: {in [this forest|these woods] ; there are [no|not any] dangerous [wild animals|animals|beasts]}
-e: [This forest has|These woods have] no dangerous [wild animals|animals|beasts]
+e: {in [this forest|these woods] ; there are [no|not any] dangerous [wild animals|animals|beasts|wild beasts]}
+e: [This forest has|These woods have] no dangerous [wild animals|animals|beasts|wild beasts]
+e: [This forest does|These woods do] not have any dangerous [wild animals|animals|beasts|wild beasts]
 D: 1
 W: 24
 
@@ -85,8 +89,9 @@ R: Снег не переставал пять дней и пять ночей.
 r: {снег [не переставал|не переставал идти|не прекращался] ; [пять|5] дней и [пять|5] ночей}
 r: Снег [пять|5] дней и [пять|5] ночей [не переставал|не переставал идти|не прекращался]
 E: The snow didn't stop for five days and five nights.
-e: {for five days and five nights ; the snow [did not stop|did not let up|did not stop falling]}
-e: {for five days and five nights ; it did not stop snowing}
+e: {for five days and [five|] nights ; the snow [did not stop|did not let up|did not stop falling]}
+e: {for five days and [five|] nights ; it did not stop snowing}
+e: {for five days and [five|] nights ; [it kept snowing|the snow kept falling|it snowed [nonstop|non stop|without stopping]]}
 D: 2
 W: 48
 
@@ -96,7 +101,7 @@ r: В [селе|деревне] у большинства жителей ест�
 E: Most of the village's residents have pets.
 e: [Most|Most of the|The majority of|The majority of the] [residents|inhabitants] [of|in] the [village|small town|rural town|small rural town] have [pets|domestic animals|farm animals]
 e: [Most|The majority] of the [village's|small town's|rural town's] [residents|inhabitants] have [pets|domestic animals|farm animals]
-e: [Most|The majority of] village [residents|inhabitants] have [pets|domestic animals|farm animals]
+e: [Most|Most of the|The majority of|The majority of the] village [residents|inhabitants] have [pets|domestic animals|farm animals]
 e: [Most|Most of the|The majority of|The majority of the] villagers have [pets|domestic animals|farm animals]
 e: Most [of the|] people in the village have [pets|domestic animals|farm animals]
 D: 2
@@ -138,8 +143,8 @@ W: 23 39
 R: Бабушка собирает много разных трав.
 r: [Моя|] бабушка собирает много [разных|различных] трав
 E: Grandma gathers many different herbs.
-e: [Grandma|My grandma|Grandmother|My grandmother|Granny|My granny] [gathers|collects|picks|is gathering|is collecting|is picking] [many|a lot of|lots of] [different|various] [herbs|grasses]
-e: [Grandma|My grandma|Grandmother|My grandmother|Granny|My granny] [gathers|collects|picks|is gathering|is collecting|is picking] many [different kinds|kinds|different types|types] of [herbs|grasses]
+e: [Grandma|My grandma|Grandmother|My grandmother|Granny|My granny] [gathers|collects|picks|is gathering|is collecting|is picking] [many|a lot of|lots of] [different|various] [herbs|grasses|medicinal herbs]
+e: [Grandma|My grandma|Grandmother|My grandmother|Granny|My granny] [gathers|collects|picks|is gathering|is collecting|is picking] [many [different kinds|kinds|different types|types]|[a lot of|lots of] different [kinds|types]] of [herbs|grasses|medicinal herbs]
 D: 1
 W: 74
 
@@ -151,6 +156,7 @@ r: [Летом гроз [здесь|тут]|[Здесь|Тут] летом гр�
 E: There are almost no thunderstorms here in the summer.
 e: There are [almost no|hardly any|practically no] thunderstorms {here ; in [the|] summer}
 e: In [the|] summer there are [almost no|hardly any|practically no] thunderstorms here
+e: Here in [the|] summer there are [almost no|hardly any|practically no] thunderstorms
 e: There are almost never [any|] thunderstorms {here ; in [the|] summer}
 e: In [the|] summer there are almost never [any|] thunderstorms here
 e: {in [the|] summer ; we [get|have] [almost no|hardly any|practically no] thunderstorms here}
@@ -163,7 +169,7 @@ R: После наводнений и землетрясений людям не
 r: {после наводнений и землетрясений ; людям [необходима|нужна] помощь}
 r: {после наводнений и землетрясений ; люди нуждаются в помощи}
 E: After floods and earthquakes, people need help.
-e: {after floods and earthquakes ; people [need|require|are in need of] [help|aid|assistance]}
+e: {after [the|] floods and earthquakes ; people [need|require|are in need of] [help|aid|assistance]}
 D: 2
 W: 36 25 53
 
@@ -199,7 +205,7 @@ W: 47
 R: Это один из самых тихих посёлков в нашем районе.
 r: Это один из самых тихих [посёлков|маленьких городов|городков] [в нашем районе|нашего района|у нас в районе]
 E: This is one of the quietest small towns in our area.
-e: [This|It] is one of the [quietest|most quiet] [small towns|towns|villages|settlements] in our [area|district|region|neighborhood]
+e: [This|It] is one of the [quietest|most quiet] [small towns|towns|villages|settlements] in our [area|district|region]
 D: 2
 W: 72 55
 
@@ -214,9 +220,9 @@ R: В селе, где выросла моя мама, не было высок�
 r: В (том) селе, [где|в котором] [[выросла|росла] [моя мама|моя мать|мама]|[моя мама|моя мать|мама] [выросла|росла]], [не было высоких [зданий|домов]|высоких [зданий|домов] не было]
 r: В (той) деревне, [где|в которой] [[выросла|росла] [моя мама|моя мать|мама]|[моя мама|моя мать|мама] [выросла|росла]], [не было высоких [зданий|домов]|высоких [зданий|домов] не было]
 E: In the village where my mom grew up, there were no tall buildings.
-e: In the [village|small town|rural town|small rural town] [where|in which] my [mom|mother] grew up, there were [no|not any] [tall|high] buildings
-e: There were [no|not any] [tall|high] buildings in the [village|small town|rural town|small rural town] [where|in which] my [mom|mother] grew up
-e: The [village|small town|rural town|small rural town] [where|in which] my [mom|mother] grew up had no [tall|high] buildings
+e: In the [village|small town|rural town|small rural town] [[where|in which] my [mom|mother] grew up|my [mom|mother] grew up in], there were [no|not any] [tall|high] buildings
+e: There were [no|not any] [tall|high] buildings in the [village|small town|rural town|small rural town] [[where|in which] my [mom|mother] grew up|my [mom|mother] grew up in]
+e: The [village|small town|rural town|small rural town] [[where|in which] my [mom|mother] grew up|my [mom|mother] grew up in] [had no|did not have any] [tall|high] buildings
 D: 3
 W: 66 65
 
@@ -254,6 +260,7 @@ r: Без солнца большинство растений [не может 
 r: Большинство растений без солнца [не может жить|не могут жить|жить не может|жить не могут]
 E: Most plants cannot live without the sun.
 e: [Most|Most of the|The majority of] plants [cannot|are not able to|are unable to] live without [the sun|sun|sunlight]
+e: Without [the sun|sun|sunlight] [most|most of the|the majority of] plants [cannot|are not able to|are unable to] live
 D: 2
 W: 7 64 67
 
@@ -262,7 +269,8 @@ r: Я не [знала|знал], что в этом лесу [живёт|жив
 r: Я не [знала|знал], что [столько|так много] птиц [живёт|живут] в этом лесу
 E: I didn't know that so many birds live in this forest.
 e: I did not know [that|] [so many|this many] birds [live|lived|are living|were living] in [this forest|these woods]
-e: I did not know [that|] there [are|were] [so many|this many] birds living in [this forest|these woods]
+e: I did not know [that|] there [are|were] [so many|this many] birds (living) in [this forest|these woods]
+e: I did not know [that|] [this forest [has|had]|these woods [have|had]] [so many|this many] birds
 D: 3
 W: 69 63
 
@@ -304,7 +312,7 @@ R: В лесу мы видели больших птиц и красивые р�
 r: {в лесу ; мы [видели|увидели] [больших|крупных] птиц и красивые растения}
 r: Мы {в лесу ; [видели|увидели]} [больших|крупных] птиц и красивые растения
 E: In the forest we saw big birds and beautiful plants.
-e: {in the [forest|woods] ; we saw [big|large] birds and [beautiful|pretty|lovely] plants}
+e: {in the [forest|woods] ; we saw (some) [big|large] birds and [beautiful|pretty|lovely] plants}
 D: 2
 W: 63 64
 
@@ -315,6 +323,7 @@ r: [Я хочу|Мне хочется] найти тех, кто [оказал �
 E: I want to find the people who provided assistance to my parents.
 e: I want to find [the|] people [who|that] [provided assistance to|rendered aid to|rendered assistance to|provided aid to|provided help to|gave assistance to|gave aid to|gave help to|helped|assisted|aided] my parents
 e: I want to find [the|] people [who|that] [gave|provided|rendered] my parents [assistance|aid|help]
+e: I want to find [the|] people [who|that] provided my parents with [assistance|aid|help]
 D: 3
 W: 45
 
@@ -323,14 +332,15 @@ W: 45
 R: Из-за жары я не могу спать.
 r: {из-за жары ; [я|] не могу спать}
 r: Я из-за жары не могу спать
+r: [Из-за жары я|Я из-за жары] спать не могу
 E: I can't sleep because of the heat.
 e: {[because of|due to] the [heat|hot weather] ; I [cannot|am not able to|am unable to] sleep}
 D: 1
 W: 28 18
 
 R: Благодаря своей начальнице Анна любит свою работу.
-r: {благодаря [своей начальнице|своему начальнику] ; Анна любит [свою|] работу}
-r: Анна благодаря [своей начальнице|своему начальнику] любит [свою|] работу
+r: {благодаря [своей начальнице|своему начальнику|начальнице|начальнику] ; Анна любит [свою|] работу}
+r: Анна благодаря [своей начальнице|своему начальнику|начальнице|начальнику] любит [свою|] работу
 E: Thanks to her supervisor, Anna loves her job.
 e: {thanks to her [supervisor|boss|chief|manager] ; Anna [loves|likes] her [job|work]}
 D: 2
@@ -340,7 +350,8 @@ R: Из-за сильных холодов дети не ходят в школ�
 r: {из-за [сильных холодов|сильного холода|сильных морозов|сильного мороза] ; дети [не ходят|не идут] в школу}
 r: Дети из-за [сильных холодов|сильного холода|сильных морозов|сильного мороза] [не ходят|не идут] в школу
 E: Because of the severe cold, the children aren't going to school.
-e: {[because of|due to] the [severe|bitter|extreme|intense|harsh|strong] [cold|cold weather|cold spell] ; [the children|the kids|children|kids] [are not going|do not go] to school}
+e: {[because of|due to] the [severe|bitter|extreme|intense|harsh] [cold|cold weather|cold spell] ; [the children|the kids|children|kids] [are not going|do not go] to school}
+e: {[because of|due to] the [severe|bitter|extreme|intense|harsh] [cold|cold weather|cold spell] ; [the children|the kids|children|kids] [are not attending|do not attend] school}
 D: 2
 W: 28 76
 
@@ -383,6 +394,7 @@ E: Last year the school didn't have enough teachers.
 e: {last year ; the school did not have enough teachers}
 e: {last year ; there were not enough teachers [at|in] the school}
 e: {last year ; the school [was short of|was short on|lacked] teachers}
+e: {last year ; the school had [too few teachers|a shortage of teachers|a teacher shortage]}
 D: 2
 W: 2
 
@@ -390,8 +402,9 @@ R: Нам хватит продуктов на неделю?
 r: [Нам|У нас] хватит {[продуктов|еды] ; на неделю}
 r: Хватит (ли) [нам|у нас] {[продуктов|еды] ; на неделю}
 r: {[Продуктов|Еды] ; нам} хватит на неделю
+r: [Нам|У нас] на неделю хватит [продуктов|еды]
 E: Will we have enough food for a week?
-e: [Will we have|Are we going to have] enough [food|groceries] for [a|the] week
+e: [Will we have|Are we going to have] enough [food|groceries] for [a|the|one] week
 e: Will we have enough [food|groceries] to last [us|] [a|the] week
 e: Will [the|our] [food|groceries] last us [a|the] week
 e: Will the [food|groceries] be enough for us for [a|the] week
@@ -415,8 +428,8 @@ R: Нам не хватило времени, чтобы посмотреть в
 r: [Нам|У нас] [не хватило|не хватало] времени, [чтобы|на то, чтобы|] [посмотреть|увидеть] весь город
 r: У нас не было достаточно времени, [чтобы|] [посмотреть|увидеть] весь город
 E: We didn't have enough time to see the whole city.
-e: We did not have enough time to [see|look around|look at] [the whole|the entire|all of the|all the] [city|town]
-e: There was not enough time for us to [see|look around|look at] [the whole|the entire|all of the|all the] [city|town]
+e: We did not have enough time to [see [the whole|the entire|all of the|all the]|look around [the whole|the entire]] [city|town]
+e: There was not enough time for us to [see [the whole|the entire|all of the|all the]|look around [the whole|the entire]] [city|town]
 D: 2
 W: 2 78
 

@@ -84,7 +84,8 @@ export function applySrs(id, g, now = Date.now()) {
   if (prev) for (const k of ['st', 'su', 'no', 'le', 'fl']) if (prev[k] && c[k] == null) c[k] = prev[k];
   c.m = now; c.lg = g; ST.cards[id] = c; save('cards'); return c;
 }
-export function patchCard(id, p) { const c = ST.cards[id] || blank(); Object.assign(c, p, { m: Date.now() }); for (const k in c) if (c[k] === null) delete c[k]; ST.cards[id] = c; save('cards'); return c; }
+// ft keeps when each of these fields was last set, so a merge can keep a note typed on one device and a review done on another.
+export function patchCard(id, p) { const c = ST.cards[id] || blank(), now = Date.now(); Object.assign(c, p, { m: now }); c.ft = Object.assign({}, c.ft); for (const k in p) c.ft[k] = now; for (const k in c) if (c[k] === null) delete c[k]; ST.cards[id] = c; save('cards'); return c; }
 export function markKnown(ids, stagger) {
   const now = Date.now();
   for (const id of ids) {
@@ -93,7 +94,7 @@ export function markKnown(ids, stagger) {
   }
   save('cards');
 }
-export function resetCards(ids) { for (const id of ids) { const o = ST.cards[id]; if (!o) continue; const k = Object.assign(blank(), { m: Date.now() }); for (const f of ['st', 'no', 'fl']) if (o[f]) k[f] = o[f]; ST.cards[id] = k; } save('cards'); }
+export function resetCards(ids) { const now = Date.now(); for (const id of ids) { const o = ST.cards[id]; if (!o) continue; const k = Object.assign(blank(), { m: now, rs: now }); for (const f of ['st', 'no', 'fl', 'su', 'ft']) if (o[f]) k[f] = o[f]; ST.cards[id] = k; } save('cards'); }      // rs: a reset a merge must not undo
 export function reschedule(id, days) { const now = Date.now(), o = ST.cards[id] || blank(); ST.cards[id] = Object.assign(o, { s: 2, p: 0, i: Math.max(1, o.i || days), d: dayAdd(now, days), m: now, S: o.S || days, D: o.D || 5 }); save('cards'); }
 
 // ----- status
@@ -151,7 +152,7 @@ export function reviewQueue() {
   if (S.revOrder === 'random') rev.splice(0, rev.length, ...shuffle(rev));
   else if (S.revOrder === 'hard') rev.sort((a, b) => hardness(b) - hardness(a));
   else rev.sort((a, b) => ST.cards[a.id].d - ST.cards[b.id].d);
-  const revCap = S.srs ? Math.max(0, S.revPerDay - L.rv) : 1e9, newCap = S.srs ? Math.max(0, S.newPerDay + (L.xn || 0) - L.nw) : 1e9;
+  const revCap = S.srs ? Math.max(0, S.revPerDay - (L.rv - (+L.orv || 0))) : 1e9, newCap = S.srs ? Math.max(0, S.newPerDay + (L.xn || 0) - (L.nw - (+L.onw || 0))) : 1e9;      // Dictionary words do not use up the course's daily limits
   return { learn, nextDue, rev: rev.slice(0, revCap), nw: (S.newOrder === 'random' ? shuffle(nw) : nw).slice(0, newCap), revAll: rev.length, newAll: nw.length };
 }
 // One lesson's own session: what is in learning or due there, then a day's worth of its new words. The deck is left alone.

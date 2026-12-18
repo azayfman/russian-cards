@@ -1,26 +1,38 @@
-import { $, esc, ruH, ic, shuffle, plain } from './util.js';
-import { S, ST, META, setExamDate } from './store.js';
+import { $, esc, ruH, ic, shuffle, plain, dkey } from './util.js';
+import { S, ST, META, setExamDate, logDay } from './store.js';
 import { CARDS, byL, ALL_LESSONS, REV, deckCards, lessonLabel, lessonName } from './data.js';
 import { skills, evidence, score, skillSummary, weaknesses } from './learning.js';
 import { sheet, sheetHead, closeSheets, toast } from './ui.js';
-import { grammarStats, questionName, LAB_ACT } from './lab.js';
+import { grammarStats, questionName } from './lab.js';
 import { DRILLS, prepDrill } from './drills.js';
-import { SES, MODES, startSession, hooks, showType, qCard } from './session.js';
-import { readiness, weakFirst } from './srs.js';
+import { SES, MODES, MODE_INFO, startSession, hooks, showType, qCard } from './session.js';
+import { readiness, weakFirst, recallNow } from './srs.js';
 
 const all = () => Object.values(byL).flat().filter(c=>!ST.cards[c.id]?.su);
+const free = () => deckCards({types:{v:true,c:true,f:false}}).filter(c=>!ST.cards[c.id]?.su);
 const pct = row => row?.[1] ? Math.round(100*score(row))+'%' : '—';
-const row = (attrs, title, sub, badge='') => `<button class="row" ${attrs}><span>${esc(title)}<small>${esc(sub)}</small></span><b>${esc(badge)}</b>${ic('next')}</button>`;
+const rowH = (attrs, titleH, sub, badge='') => `<button class="row" ${attrs}><span>${titleH}<small>${esc(sub)}</small></span><b>${esc(badge)}</b>${ic('next')}</button>`;
+const row = (attrs, title, sub, badge='') => rowH(attrs,esc(title),sub,badge);
 const drillNames = Object.fromEntries(DRILLS.map(x=>x.slice(0,2)));
+// The run that clears a weakness (learning.js): three unaided successes, each on a later practice day.
+const CLEAR = 3;
 export function skillPanel(c) {
   const rows = evidence().cards[c.id];
   if (!rows) return '';
-  const tested = Object.keys(skills).filter(k=>rows[k]?.[4]>=2);
+  const tested = Object.keys(skills).filter(k=>rows[k]?.[4]>=CLEAR);
   return `<div class="mod">Skills · ${tested.length} of 4 consistent</div><div class="grp">${Object.entries(skills).map(([k,name])=>{
-    const r=rows[k], text = r ? r[0]+' of '+r[1]+' unaided'+(r[4]>=2?' · consistent':'') : 'No attempts yet';
+    const r=rows[k], text = r ? r[0]+' of '+r[1]+' unaided'+(r[4]>=CLEAR?' · consistent':'') : 'No attempts yet';
     return row('data-act="practiceSkill" data-k="'+k+'" data-id="'+esc(c.id)+'"',name,text,pct(r));
-  }).join('')}</div><p class="note">Two unaided successes in a row count as consistent.</p>`;
+  }).join('')}</div><p class="note">Three unaided successes on different days count as consistent.</p>`;
 }
+// Where a word stands whole in a sentence, so the gap never cuts into a longer word («Э́_____ го́род» for тот). -1 if it is not there.
+const LET = /[\p{L}\p{M}]/u;
+export function wordAt(text, word) {
+  if (!text || !word) return -1;
+  for (let i = text.indexOf(word); i >= 0; i = text.indexOf(word,i+1)) if (!LET.test(text[i-1] || ' ') && !LET.test(text[i+word.length] || ' ')) return i;
+  return -1;
+}
+const gapOf = c => { const ex=hooks.exampleFor(c), at=wordAt(ex?.[0],ex?.[2]); return at<0 ? null : {ex,at}; };
 function topicButton(key,r) {
   const [m,kind] = key.split('|');
   const sub=r[0]+' of '+r[1]+' right · Practice this weakness';
@@ -29,25 +41,39 @@ function topicButton(key,r) {
   return row(`data-act="practiceTopic" data-key="${esc(key)}"`,drillNames[m]+(kind?' · '+kind:''),sub,pct(r));
 }
 const grammarRow = t => row(`data-act="labGo" data-m="fill" data-n="${+t.n}" data-tag="${esc(t.key)}"`,t.title,'Lesson '+lessonLabel(t.n)+' · '+t.wrong+' missed · Practice this weakness',pct([t.right,t.right+t.wrong]));
-export async function notebook() {
-  const db=evidence(), cards=all();
+// The grammar notes behind missed points, one tap away.
+const notesLinks = ns => ns.length ? `<div class="coach-links">${ns.slice(0,4).map(n=>`<button class="chip" data-act="grammar" data-n="${+n}">${ic('book')}Lesson ${esc(lessonLabel(n))} notes</button>`).join('')}</div>` : '';
+const when = at => { const k=dkey(at); return k===dkey() ? 'today' : k===dkey(Date.now()-864e5) ? 'yesterday' : new Date(at).toLocaleDateString('en-US',{month:'short',day:'numeric'}); };
+const MODE_NAME = Object.assign(Object.fromEntries(MODE_INFO.map(x=>[x[0],x[1]])),drillNames,{review:'Flashcards',context:'Complete the sentence',contrast:'Word pairs'});
+const SPOTS = 8;      // weak spots shown before “Show all”
+// One row per word or exercise: the newest miss, how often it happened, the skill and the day, and whether it has been cleared since.
+function missRow(m, n, db) {
+  const c=CARDS[m.id], r=c && m.skill ? db.cards[c.id]?.[m.skill] : m.topic ? db.topics[m.topic] : null, ctx=MODE_NAME[m.context] || m.context;
+  const msg=[skills[m.skill], ctx!==skills[m.skill] && ctx, m.you && 'You answered “'+m.you+'”', m.expected && 'Answer · '+m.expected, when(m.at)+(n>1?' · '+n+' times':''), r?.[4]>=CLEAR && r[2]>m.at && 'cleared since'].filter(Boolean).join(' · ');
+  if (c) return rowH('data-act="card" data-id="'+esc(c.id)+'"',ruH(c.ru),msg);
+  const title=skills[m.skill] || 'Exercise', [cat,k,tag]=String(m.topic).split('|');
+  const attr=cat==='grammar'?`data-act="labGo" data-m="fill" data-n="${+k}" data-tag="${esc(tag)}"`:['ear','text'].includes(cat)?`data-act="labGo" data-m="quick" data-type="${esc(k)}" ${cat==='ear'?'data-hear="1"':''}`:drillNames[cat]?'data-act="practiceTopic" data-key="'+esc(m.topic)+'"':'';
+  // Nothing to open (a pair word with no card of its own, a deleted card): plain text, not a button that does nothing.
+  return attr ? row(attr,title,msg) : `<div class="row"><span>${esc(title)}<small>${esc(msg)}</small></span></div>`;
+}
+export async function notebook(el) {
+  const db=evidence(), cards=all(), full=!!el?.dataset?.all;
   const grammar=await grammarStats();
-  const topics=Object.entries(db.topics).filter(([key,r])=>!key.startsWith('grammar|')&&r[1]>r[0]&&r[4]<3).sort((a,b)=>score(a[1])-score(b[1]));
-  const groups=grammar.filter(t=>t.wrong && (db.topics['grammar|'+t.n+'|'+t.key]?.[4] || 0)<3).sort((a,b)=>a.right/(a.right+a.wrong)-b.right/(b.right+b.wrong));
-  const mistakes=db.misses.slice(0,30).map(m=>{
-    const c=CARDS[m.id], msg=[m.context, m.you && 'You answered “'+m.you+'”', m.expected && 'Answer · '+m.expected].filter(Boolean).join(' · ');
-    const title=c?plain(c.ru):skills[m.skill] || 'Exercise';
-    if (c) return row('data-act="card" data-id="'+esc(c.id)+'"',title,msg);
-    const [cat,n,tag]=String(m.topic).split('|');
-    const attr=cat==='grammar'?`data-act="labGo" data-m="fill" data-n="${+n}" data-tag="${esc(tag)}"`:['ear','text'].includes(cat)?`data-act="labGo" data-m="quick" data-type="${+n}" ${cat==='ear'?'data-hear="1"':''}`:'data-act="practiceTopic" data-key="'+esc(m.topic)+'"';
-    return row(attr,title,msg);
-  }).join('');
-  sheet(sheetHead('Mistake notebook')+`<p class="note">Tap a skill for a short round. Missed words stay in the rotation until three unaided successes. Each skill has its own practice schedule.</p>
+  const topics=Object.entries(db.topics).filter(([key,r])=>!key.startsWith('grammar|')&&r[1]>r[0]&&r[4]<CLEAR);
+  const groups=grammar.filter(t=>t.wrong && (db.topics['grammar|'+t.n+'|'+t.key]?.[4] || 0)<CLEAR);
+  // All weak spots in one list, the latest misses first, so what needs attention now is on top. The rest wait behind “Show all”.
+  const spots=[...topics.map(([k,r])=>({at:r[3],s:score(r),h:topicButton(k,r)})),...groups.map(t=>({at:db.topics['grammar|'+t.n+'|'+t.key]?.[3] || 0,s:t.right/(t.right+t.wrong),h:grammarRow(t),n:t.n}))]
+    .filter(x=>x.h).sort((a,b)=>b.at-a.at || a.s-b.s), shown=full ? spots : spots.slice(0,SPOTS);
+  const seen=new Map(); for (const m of db.misses) { const k=m.id || (m.topic+'|'+m.context); const g=seen.get(k); g ? g.n++ : seen.set(k,{m,n:1}); }
+  const mistakes=[...seen.values()].slice(0,30).map(({m,n})=>missRow(m,n,db)).join('');
+  sheet(sheetHead('Mistake notebook')+`<p class="note">Tap a skill for a short round. A missed word stays here until it is right, unaided, on three different days.</p>
+    <p class="note">Recognition: knowing the meaning. Production: typing the Russian. Listening: knowing it by ear. Application: using it in a sentence or in the right form.</p>
     <div class="mod">Vocabulary</div><div class="grp">${Object.entries(skills).map(([k,name])=>{
-      const r=skillSummary(cards,k), weak=weaknesses(k,cards);
-      return row(`data-act="practiceSkill" data-k="${k}"`,name,weak.length ? weak.length+' to revisit · '+weaknesses(k,cards,true).length+' due' : 'Practice from your deck',pct(r));
+      const r=skillSummary(cards,k), weak=weaknesses(k,cards), words=weak.slice(0,3).map(c=>plain(c.ru).replace(/\s*\(.*$/,'')).join(', ')+(weak.length>3?'…':'');
+      return row(`data-act="practiceSkill" data-k="${k}"`,name,weak.length ? weak.length+' to revisit · '+weaknesses(k,cards,true).length+' due · '+words : 'Practice from your deck',pct(r));
     }).join('')}${row('data-act="confusions"','Words I confuse','Practice pairs in context')}</div>
-    <div class="mod">Weak spots</div><div class="grp">${topics.map(([k,r])=>topicButton(k,r)).join('')+groups.map(grammarRow).join('')||'<p class="note">Miss a trainer or sentence question to add a focused round here.</p>'}</div>
+    <div class="mod">Weak spots</div><div class="grp">${shown.map(x=>x.h).join('')||'<p class="note">Miss a trainer or sentence question to add a focused round here.</p>'}${spots.length>shown.length?row('data-act="notebook" data-all="1"','Show all '+spots.length+' weak spots','The latest misses are listed first'):''}</div>
+    ${notesLinks([...new Set(shown.filter(x=>x.n!=null).map(x=>x.n))])}
     <div class="mod">Recent misses</div><div class="grp">${mistakes||'<p class="note">Your next mistakes will appear here.</p>'}</div>`);
 }
 export const modeForSkill = {read:'learn',write:'write',listen:'listen',use:'context'};
@@ -59,90 +85,149 @@ export function targeted(skill,cards,opts={}) {
 MODES.context = {
   noSrs:true,
   show(c) {
-    const ex=hooks.exampleFor(c), target=ex?.[2];
-    if (!target || !ex[0].includes(target)) return MODES.write.show(c);
+    const g=gapOf(c);
+    if (!g) return MODES.write.show(c);
+    const {ex,at}=g, target=ex[2];
     const q=SES.cur={kind:'case',base:c,ruAns:true,ans:target,label:'Complete the sentence',say:ex[0],
-      promptHtml:`<div class="q-main ru sm">${ruH(ex[0].replace(target,'_____'))}</div><div class="q-sub">${esc(ex[1])}</div>`};
+      promptHtml:`<div class="q-main ru sm">${ruH(ex[0].slice(0,at)+'_____'+ex[0].slice(at+target.length))}</div><div class="q-sub">${esc(ex[1])}</div>`};
     showType(q,qCard(q));
   }
 };
 export function duePractice(limit) {
   const cards=deckCards({types:{v:true}});
-  const choices=Object.keys(skills).map(k=>[k,weaknesses(k,cards,true).filter(c=>k!=='use'||hooks.exampleFor(c)?.[2])]).sort((a,b)=>b[1].length-a[1].length);
+  const choices=Object.keys(skills).map(k=>[k,weaknesses(k,cards,true).filter(c=>k!=='use'||gapOf(c))]).sort((a,b)=>b[1].length-a[1].length);
   const [skill,items]=choices[0];
   return items.length ? {skill,items:items.slice(0,limit)} : null;
 }
 const lessonCards = n=>deckCards({lessons:REV(n)||[n],types:{v:true},extras:false}).filter(c=>!ST.cards[c.id]?.su);
-export function prepPlan(n) {
+const daysTo = date => date ? Math.round((new Date(date+'T00:00:00')-new Date().setHours(0,0,0,0))/86400000) : null;
+// The nearest test date still ahead, within `within` days: {n, days}.
+export function soonExam(within=7) {
+  const out=Object.keys(S.exams||{}).map(Number).filter(n=>REV(n)||byL[n]).map(n=>({n,days:daysTo(S.exams[n])})).filter(x=>x.days>=0 && x.days<=within).sort((a,b)=>a.days-b.days);
+  return out[0] || null;
+}
+// Words to type from English for Today: ones the learner already recognizes (in review, or picked right in practice) whose Russian has not been typed right on three days.
+// A test within a week narrows the pick to that test's words. Missed and due ones come first, then never typed.
+export function productionWords(limit, skip=new Set()) {
+  const ex=soonExam(7), cs=ex ? lessonCards(ex.n) : deckCards({types:{v:true}}).filter(c=>!ST.cards[c.id]?.su), db=evidence().cards, now=Date.now();
+  const known=c=>{ const st=ST.cards[c.id], r=db[c.id]?.read; return (st?.s===2 && st.r>0) || (r && r[4]>=1 && score(r)>=.65); };
+  const rank=c=>{ const w=db[c.id]?.write; return !w ? 1 : w[3] ? 0 : 2; };
+  const items=shuffle(cs.filter(c=>{ const w=db[c.id]?.write; return c.t==='v' && !skip.has(c.id) && known(c) && (!w || (w[4]<CLEAR && w[5]<=now)); })).sort((a,b)=>rank(a)-rank(b)).slice(0,limit);
+  return {items, exam:ex};
+}
+export function prepPlan(n, days=null) {
   const cs=lessonCards(n), db=evidence().cards, data=c=>db[c.id]||{};
   const untested=cs.filter(c=>!Object.values(data(c)).some(r=>r[7]>0));
+  // Never studied: no schedule and no answer yet. They are learned first; the graded mini-test takes only words already met.
+  const fresh=untested.filter(c=>!ST.cards[c.id]?.s && !Object.keys(data(c)).length), met=untested.filter(c=>!fresh.includes(c));
   const writing=cs.filter(c=>score(data(c).read)>=.65 && (!data(c).write || score(data(c).write)<.8 || data(c).write[4]===0));
   const listen=weaknesses('listen',cs), missed=weaknesses('write',cs);
-  const newTest=weakFirst(untested).slice(0,12);
-  const spell=[...new Set([...missed,...writing])].slice(0,12);
+  // With the date known, a day's share of what is left, so the rounds grow as the test comes closer.
+  const left=fresh.length+met.length+new Set([...missed,...writing]).size, quota=days>0 ? Math.ceil(left/days) : days===0 ? left : 0, per=Math.min(30,Math.max(12,quota));
+  const newTest=weakFirst(met).slice(0,per);
+  const spell=[...new Set([...missed,...writing])].slice(0,per);
+  const studied=cs.filter(c=>ST.cards[c.id]?.s);
   const size=Math.min(cs.length, S.testN);
-  return {cs,newTest,spell,listen:listen.slice(0,12),size,untested:untested.length};
+  return {cs,newTest,spell,listen:listen.slice(0,per),size,untested:untested.length,fresh,studied,quota,left};
 }
 const nextExam=()=>Object.keys(S.exams||{}).map(Number).filter(n=>new Date(S.exams[n]+'T23:59:59')>=new Date() && (REV(n)||byL[n])).sort((a,b)=>S.exams[a].localeCompare(S.exams[b]))[0]||S.cur;
-export async function examSheet(n=nextExam()) {
-  const plan=prepPlan(n), {cs,size}=plan;
-  const tags=(await grammarStats(REV(n)||[n])).filter(t=>t.wrong>0).sort((a,b)=>a.right/(a.right+a.wrong)-b.right/(b.right+b.wrong));
-  const last=META.lessonTests[n], date=S.exams[n]||'';
-  const days=date?Math.round((new Date(date+'T00:00:00')-new Date().setHours(0,0,0,0))/86400000):null;
-  const when=days==null?'Set your test day':days<0?'Test date passed':days===0?'Test today':days===1?'Test tomorrow':days+' days left';
+// What the readiness figure is made of, as plain facts: recall now, unaided skill answers, test answers.
+function parts(cs) {
+  const db=evidence().cards; let mem=0, memN=0, ok=0, tries=0, hits=0, tests=0, tested=0;
+  for (const c of cs) {
+    const st=ST.cards[c.id]; if (st?.s===2 && st.r) { mem+=recallNow(c.id) ?? .9; memN++; }
+    let t=0; for (const r of Object.values(db[c.id] || {})) { ok+=r[0]; tries+=r[1]; hits+=r[6]; tests+=r[7]; t+=r[7]; } if (t) tested++;
+  }
+  const p=(a,b)=>b ? Math.round(100*a/b)+'%' : '—';
+  return [['Recall now',p(mem,memN),memN+' of '+cs.length+' words in review'],['Skill answers',p(ok,tries),tries+' unaided answers'],['Test answers',p(hits,tests),tested+' of '+cs.length+' words in a test']];
+}
+const whenText = days => days==null?'Set your test day':days<0?'Test date passed':days===0?'Test today':days===1?'Test tomorrow':days+' days left';
+function planRows(n, plan, days, tags) {
   const button=(mode,label,detail)=>row(`data-act="prepRound" data-m="${mode}" data-n="${n}"`,label,detail);
   const words=cs=>cs.length+(cs.length===1?' word':' words');
-  const test=button('final','Timed practice test',size+' questions · '+Math.max(1,Math.ceil(size*.5))+' min · all three sections');
-  sheet(sheetHead('DLI exam prep')+`<div class="grp"><label class="row"><span>Lesson</span><select class="inp" id="prepLesson">${ALL_LESSONS().filter(k=>byL[k]||REV(k)).map(k=>`<option value="${k}"${n===k?' selected':''}>${lessonLabel(k)} · ${esc(lessonName(k))}</option>`).join('')}</select></label>
-    <label class="row"><span>${when}</span><input class="inp" type="date" id="prepDate" value="${esc(date)}"></label></div>
+  const allow=Math.max(0,S.newPerDay+(logDay().xn || 0)-logDay().nw), learnN=Math.min(12,plan.fresh.length);
+  const r={
+    test:button('final','Timed practice test',plan.size+' questions · '+Math.max(1,Math.ceil(plan.size*.5))+' min · all three sections'),
+    learn:learnN?button('learn','New words',words(plan.fresh)+' never studied · flashcards for '+learnN+(allow<learnN?' · practice only, today’s new-word limit is reached':'')):'',
+    newTest:plan.newTest.length?button('newTest','Not yet tested',words(plan.newTest)+' you have met · graded mini-test'):'',
+    spell:plan.spell.length?button('spell','Recall and spelling',words(plan.spell)+' · type the Russian'):'',
+    listen:plan.listen.length?button('listen','Listening mistakes',words(plan.listen)+' · identify the meaning'):'',
+    grammar:tags.slice(0,3).map(grammarRow).join(''),
+    cram:plan.studied.length?button('cram','Review weakest words',Math.min(30,plan.studied.length)+' studied words · the lowest recall first'):'',
+  };
+  // In the last two days, production and the timed test come first.
+  const order=days!==null && days>=0 && days<=2 ? ['test','spell','newTest','listen','grammar','learn','cram'] : ['learn','newTest','spell','listen','grammar','cram','test'];
+  return order.map(k=>r[k]).join('');
+}
+export async function examSheet(n=nextExam()) {
+  const date=S.exams[n]||'', days=daysTo(date), plan=prepPlan(n,days), {cs}=plan;
+  const tags=(await grammarStats(REV(n)||[n])).filter(t=>t.wrong>0).sort((a,b)=>a.right/(a.right+a.wrong)-b.right/(b.right+b.wrong));
+  const last=META.lessonTests[n], today=new Date(), min=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  const quota=p=>p.quota && p.left ? `<p class="note">About ${p.quota} word${p.quota===1?'':'s'} a day to cover the ${p.left} not yet ready before the test.</p>` : '';
+  sheet(sheetHead('Exam prep')+`<div class="grp"><label class="row"><span>Lesson</span><select class="inp" id="prepLesson">${ALL_LESSONS().filter(k=>byL[k]||REV(k)).map(k=>`<option value="${k}"${n===k?' selected':''}>${lessonLabel(k)} · ${esc(lessonName(k))}</option>`).join('')}</select></label>
+    <label class="row"><span id="prepWhen">${whenText(days)}</span><input class="inp" type="date" id="prepDate" aria-label="Test date" min="${min}" value="${esc(date)}"></label>
+    <button class="row" data-act="prepClear" data-n="${n}" id="prepClear"${date?'':' hidden'}><span>Clear the test date</span></button></div>
     <div class="mod">Readiness estimate</div><div class="panel"><div class="prep-score">${Math.round(readiness(cs)*100)}%</div>
-    <p>${plan.untested} of ${cs.length} words untested${last?' · Last test '+last.last+'%':''}</p>
-    <p class="note">40% scheduled recall, 30% unaided skill accuracy and 30% test accuracy. Untried words contribute zero. Use this estimate to plan practice.</p></div>
-    <div class="mod">Your plan</div><div class="grp">${days!==null && days>=0 && days<=1?test:''}
-    ${plan.newTest.length?button('newTest','Untested vocabulary',words(plan.newTest)+' · graded mini-test'):''}
-    ${plan.spell.length?button('spell','Recall and spelling',words(plan.spell)+' · type the Russian'):''}
-    ${plan.listen.length?button('listen','Listening mistakes',words(plan.listen)+' · identify the meaning'):''}
-    ${tags.slice(0,3).map(grammarRow).join('')}
-    ${button('cram','Review weakest words','Start with the lowest recall estimates')}
-    ${days!==null && days>=0 && days<=1?'':test}</div>
+    <p>${plan.untested} of ${cs.length} words not yet in a test${last?' · Last test '+last.last+'%':''}</p>
+    ${parts(cs).map(([k,v,sub])=>`<p class="note"><b>${k} ${v}</b> · ${sub}</p>`).join('')}
+    <p class="note">The estimate weighs recall 40%, skill answers 30% and test answers 30%. Untried words count as zero.</p><div id="prepQuota">${quota(plan)}</div></div>
+    <div class="mod">Your plan</div><div class="grp" id="prepPlan">${planRows(n,plan,days,tags)}</div>${notesLinks(tags.length?[...new Set(REV(n)||[n])]:[])}
     <button class="btn s full" style="margin-top:14px" data-act="labExam">Mock reading exam</button>`,()=>hooks.refresh());
   $('#prepLesson').onchange=e=>examSheet(+e.target.value);
-  $('#prepDate').onchange=e=>{setExamDate(n,e.target.value);examSheet(n);};
+  // A new date updates the countdown and the plan in place: the input stays put, so an open date picker is not pulled from under the finger.
+  const redraw=v=>{ const d=daysTo(v), p=prepPlan(n,d); $('#prepWhen').textContent=whenText(d); $('#prepPlan').innerHTML=planRows(n,p,d,tags); $('#prepQuota').innerHTML=quota(p); $('#prepClear').hidden=!v; };
+  $('#prepDate').onchange=e=>{ setExamDate(n,e.target.value); redraw(e.target.value); };
+  clearDate=()=>{ setExamDate(n,''); $('#prepDate').value=''; redraw(''); toast('Test date cleared','','check'); };
+}
+let clearDate=()=>{};
+// Application needs a sentence with the word in it. A word with none goes to the trainer that uses it (cases for nouns, agreement for adjectives, the table for verbs), never to an unrelated lesson drill.
+function practiceUse(words) {
+  if (!words.length) words=shuffle(free().filter(c=>c.t==='v' && gapOf(c)));
+  const ctx=words.filter(c=>c.t==='v' && gapOf(c));
+  if (ctx.length) return targeted('use',ctx.slice(0,12));
+  if (!words.length) return toast('No cards ready', 'Choose a deck to practice', 'info');
+  const verbs=words.filter(c=>c.t==='c'), nouns=words.filter(c=>c.pos==='n'), adjs=words.filter(c=>c.pos==='a');
+  const [mode,list]=verbs.length?['write',verbs]:nouns.length && nouns.length>=adjs.length?['cases',nouns]:adjs.length?['agree',adjs]:[null,words];
+  closeSheets();
+  if (!mode) return targeted('write',words.slice(0,12));
+  prepDrill(mode).then(()=>{ const fit=list.filter(c=>!MODES[mode].filter || MODES[mode].filter(c)); fit.length ? startSession(mode,fit.slice(0,12)) : targeted('write',words.filter(c=>c.t==='v').slice(0,12)); });
 }
 export const COACH_ACT={
   examPrep(el){examSheet(+el.dataset.n||nextExam());},
+  prepClear(){ clearDate(); },
   prepRound(el){
-    const n=+el.dataset.n, m=el.dataset.m, plan=prepPlan(n);
+    const n=+el.dataset.n, m=el.dataset.m, plan=prepPlan(n,daysTo(S.exams[n]));
     closeSheets();
     if (m==='final'||m==='newTest') {
       const full=m==='final';
       return startSession('test',full?plan.cs:plan.newTest,{lesson:full?n:null, exam:true, n:full?plan.size:plan.newTest.length, minutes:full?Math.max(1,Math.ceil(plan.size*.5)):0});
     }
-    if (m==='cram') return startSession('cards',weakFirst(plan.cs).slice(0,30),{lesson:n});
+    // Studied words only, so cramming never starts dozens of new words past the day's limit. New words have their own row, within the limit.
+    if (m==='cram') return startSession('cards',weakFirst(plan.studied).slice(0,30),{lesson:n});
+    if (m==='learn') { const L=logDay(), allow=Math.max(0,S.newPerDay+(L.xn || 0)-L.nw), q=plan.fresh.slice(0,12); return startSession('cards',q,{lesson:n,noSrs:allow<q.length}); }
     targeted(m==='spell'?'write':'listen',plan[m]);
   },
   notebook,
   practiceSkill(el) {
-    const {k,id}=el.dataset, own=CARDS[id], weak=weaknesses(k,all()), pool=own?[own]:weak.length?weak:shuffle(deckCards({types:{v:true}}).filter(c=>!ST.cards[c.id]?.su));
-    const cards=k==='use'?pool.filter(c=>hooks.exampleFor(c)?.[2]):pool;
-    if (k==='use'&&!cards.length) {
-      const mode=own?.t==='c'?'write':own?.pos==='n'?'cases':own?.pos==='a'?'agree':'';
-      if (mode) { closeSheets(); return prepDrill(mode).then(()=>startSession(mode,[own])); }
-      const n=own?.n || S.cur; closeSheets(); return LAB_ACT.labGo({dataset:{n,m:'fill'}});
-    }
-    targeted(k,cards.slice(0,12));
+    const {k,id}=el.dataset, own=CARDS[id], weak=weaknesses(k,all());
+    if (k==='use') return practiceUse(own ? [own] : weak);
+    targeted(k,(own?[own]:weak.length?weak:shuffle(free().filter(c=>c.t==='v'))).slice(0,12));
   },
   async practiceTopic(el) {
     const key=el.dataset.key,[m,kind]=key.split('|');
     if (!drillNames[m]) return;
-    const misses=evidence().misses.filter(x=>x.topic===key).map(x=>CARDS[x.id]).filter(c=>c&&!ST.cards[c.id]?.su);
+    // The words missed under this topic come first (kept per topic, so they outlast the shared log), then others the trainer takes from the deck.
+    const db=evidence(), ids=[...(db.tids?.[key] || []),...db.misses.filter(x=>x.topic===key).map(x=>x.id)];
+    const misses=[...new Set(ids)].map(id=>CARDS[id]).filter(c=>c&&!ST.cards[c.id]?.su);
     await prepDrill(m);
     const opts={};
     if (kind && (m==='cases'||m==='agree')) {
       const [label,number]=kind.split(' ');
       opts.caseOnly=[number==='plural'?'pl':'sg',['Nominative','Genitive','Dative','Accusative','Instrumental','Prepositional'].indexOf(label)];
     }
+    const fits=c=>!MODES[m].filter || MODES[m].filter(c), mine=misses.filter(fits).slice(0,15);
+    const pad=mine.length && mine.length<8 ? shuffle(free().filter(c=>fits(c) && !mine.includes(c))).slice(0,8-mine.length) : [];
     closeSheets();
-    startSession(m,!MODES[m].noCards && misses.length ? [...new Set(misses)].slice(0,15):null, opts);
+    startSession(m,!MODES[m].noCards && mine.length ? [...mine,...pad]:null, opts);
   },
 };

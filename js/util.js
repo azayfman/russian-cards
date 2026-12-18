@@ -37,19 +37,49 @@ export const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 
 // Grammar labels the word lists attach to Russian entries ("+ Acc.", "Dat. +", "imperf. only"). They are not part of the word.
 export const NOTE = /\+?\s*\b(?:Acc|Gen|Dat|Prep|Instr?|Inst|Nom|infinitive|Inf|comparative|adj|adv|pl|sing|imperf|impf|perf|only|case)\b\.?\s*\+?/gi;
-// Russian text as HTML: the stressed vowel is wrapped so CSS can mark it; grammar notes are dimmed.
+// Russian text as HTML: the stressed vowel is wrapped so CSS can mark it; grammar notes are dimmed. lang="ru" lets VoiceOver
+// and Speak Screen read it with a Russian voice. A bracket is one note: the labels inside it are not wrapped a second time, or
+// '(чем + Nom.)' would shrink twice. Letters in brackets right after a word are an optional ending («Извини́(те)», «рад(а)»), not a note.
 export function ruH(s) {
-  const h = esc(String(s ?? '')).replace(/([а-яёА-ЯЁ\u0301]) +([,;])/g, '$1$2')      // the word lists have a stray space before a comma here and there
-    .replace(/\(([^)]*)\)/g, '<span class="gn">($1)</span>')
-    .replace(/\[([^\]]*)\]/g, '<span class="gn">[$1]</span>')
-    .replace(NOTE, m => /[A-Za-z]/.test(m) ? '<span class="gn">' + m + '</span>' : m);
-  return '<span class="ruw">' + h.replace(/([а-яёА-ЯЁ])́/g, '<span class="st">$1</span>').replace(/́/g, '') + '</span>';
+  const h = esc(String(s ?? '').normalize('NFC')).replace(/([а-яёА-ЯЁ\u0301]) +([,;])/g, '$1$2')      // the word lists have a stray space before a comma here and there
+    .replace(/\([^)]*\)|\[[^\]]*\]|[^([]+/g, (m, at, str) => m[0] !== '(' && m[0] !== '[' ? m.replace(NOTE, n => /[A-Za-z]/.test(n) ? '<span class="gn">' + n + '</span>' : n)
+      : m[0] === '(' && /[а-яё\u0301]$/i.test(str.slice(0, at)) && /^\([а-яё\u0301]{1,4}\)$/i.test(m) ? m : '<span class="gn">' + m + '</span>');
+  return '<span class="ruw" lang="ru">' + h.replace(/([аеёиоуыэюяАЕЁИОУЫЭЮЯ])\u0301/g, '<span class="st">$1</span>').replace(/\u0301/g, '') + '</span>';
 }
-// Text to hand to a voice: no stress marks, no notes in brackets, no case labels.
-export const sayClean = t => plain(t).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(NOTE, ' ')
-  .replace(/…|\.\.\./g, ' ').replace(/\s*[\/–]\s*/g, ', ').replace(/\s+-\s+/g, ', ').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '').trim();
+// Text to hand to a voice: no stress marks, no notes in brackets, no case labels, no ending lists («бе́лый, -ая, -ое, -ые»),
+// and no comma or question mark left stranded where a note was cut out. An ellipsis is a pause.
+const unNote = t => String(t ?? '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(NOTE, ' ')
+  .replace(/,\s*-[а-яё\u0301]+(?:\s*,\s*-?[а-яё\u0301]{1,3})*(?=\s*(?:[,;]|$))/gi, ' ')
+  .replace(/…|\.\.\./g, ', ').replace(/\s*[\/–]\s*/g, ', ').replace(/\s+-\s+/g, ', ')
+  .replace(/\s+/g, ' ').replace(/\s+([,.!?;:])/g, '$1').replace(/([,;:])(?:\s*[,;:])+/g, '$1').replace(/[,;:]+([.!?])/g, '$1').replace(/^[\s,;:]+|[\s,;:]+$/g, '').trim();
+export const sayClean = t => unNote(plain(t));
 // The first clean word of a card's Russian side (used to find its recording and dictionary entry).
-export const headword = ru => plain(ru).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/\+\s*[A-Za-z.]+/g, ' ').split(/\s*(?:\/|,|;|–| - )\s*/)[0].replace(/[A-Za-z.]+/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,!?…:;«»"-]+|[\s.,!?…:;«»"-]+$/g, '');
+export const headword = ru => plain(ru).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/\+\s*[A-Za-z.]+/g, ' ').split(/\s*(?:\/|,|;|–| - )\s*/)[0].replace(/[A-Za-z.]+/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,!?…:;«»"+-]+|[\s.,!?…:;«»"+-]+$/g, '');
+
+// ----- recordings. A recording is found by the words said: lower case, no stress marks, ё as е, no punctuation.
+const edge = s => String(s).toLowerCase().replace(/[«»"„“”!?.…:;,]+/g, ' ').replace(/^[\s—–-]+|[\s—–-]+$/g, '').replace(/\s+/g, ' ').trim();
+export const sayKey = s => norm(edge(s));
+// Recordings of a word the course also has with another stress or with ё, as the speaker says it. A card marked otherwise
+// («всё», «берёг», «се́ло», the case form «дома́») goes to the device voice instead of a recording of the other word.
+const REC_SAYS = new Map(('все бе́рег село́ нача́ло до́ма дорого́й по́лка бы́ла ви́на по́ра до́лжно сча́стливо вре́заться ва́нна во-пе́рвых войска́ движе́ние де́йствие ' +
+  'до́ктор е́хать зазноби́ть знако́мый институ́т ка́ша коне́чно ку́рица ло́жка ме́жду морко́вь не́сколько носи́ть обе́д о́коло опя́ть о́чередь пиро́г писа́ть по́здно ' +
+  'по́мощь по́чта привле́чь пу́ля рабо́та ру́чка ско́рость со́лнечный сре́дний столи́ца у́тро хозя́ин').split(' ').map(w => [norm(w), w]));
+const stressAt = w => { const a = w.indexOf(ACU); if (a > 0) return plain(w.slice(0, a)).length - 1; const y = w.indexOf('ё'); if (y >= 0) return plain(w.slice(0, y)).length; const p = plain(w); return vowelCount(p) === 1 ? [...p].findIndex(isVowel) : -1; };
+export function recClash(said, key) {
+  const rec = REC_SAYS.get(key); if (!rec) return false;
+  const m = edge(said), pm = plain(m), pr = plain(rec);
+  for (let i = 0; i < pm.length; i++) if (pm[i] === 'ё' && pr[i] === 'е') return true;
+  const a = stressAt(m), b = stressAt(rec); return a >= 0 && b >= 0 && a !== b;
+}
+// The recordings that say a card's text: the whole of it, or else each of its forms in turn («де́лать / сде́лать», «мой, моя́, моё»)
+// when every form has one. null means the device voice says it. has(key) tells whether a recording exists.
+export function recKeys(text, has) {
+  const s = unNote(String(text ?? '').normalize('NFC')); if (!s) return null;
+  const one = w => { const k = sayKey(w); return k && has(k) && !recClash(w, k) ? k : null; };
+  const whole = one(s); if (whole) return [whole];
+  const parts = s.split(/\s*[,;]\s*/).filter(p => sayKey(p)); if (parts.length < 2) return null;
+  const ks = parts.map(one); return ks.every(Boolean) ? ks : null;
+}
 
 // ----- icons (24×24 stroke paths)
 const IP = {

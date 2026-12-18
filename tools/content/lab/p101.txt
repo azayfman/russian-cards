@@ -11,27 +11,27 @@
 = The journalist went back by taxi. A journey that takes a pedestrian twenty minutes cost him three hours.
 * инвалидная коляска — wheelchair; доступен — accessible; колясочник — wheelchair user; маршрут — route; пандус — ramp; крутой — steep; прохожий — passer-by; по счёту — in order, in number; на себя — towards oneself; формально — formally; принять — to approve, accept; видимо — evidently; мэрия — mayor's office; объект — facility; соответствовать нормам — to comply with the standards; общественная организация — association, NGO; комиссия — commission; пешеход — pedestrian; отнять — to take (time)
 ? [main] What did the experiment show?
-+ Facilities that meet the standards on paper can still be unusable in practice. // «Формально всё есть»; the ramp too steep, the door that cannot be opened.
++ Standards met on paper aren't enough. // «Формально всё есть»; the ramp too steep, the door that cannot be opened.
 ~ The city is hard for wheelchair users to get around. // True, but the report's point is the gap between compliance and use.
-- The city has neither ramps nor low-floor buses, so a wheelchair user cannot move at all. // It has both; that is the irony.
+- The city's ramps are all too steep to use. // The clinic's ramp was a good one; the trouble there was the door.
 x The city is fully accessible. // A twenty-minute journey took three hours.
 ^ Формально всё есть | Но никто из этих людей, видимо, не пробовал им пользоваться
-? [infer] What was wrong at the clinic?
-+ A good ramp led to a door that a person in a wheelchair cannot open alone. // The door opens towards you; one hand cannot hold it while the other wheels.
+? [detail] What was wrong at the clinic?
++ A door he couldn't open alone. // The door opens toward you; one hand cannot hold it while the other wheels.
 ~ The entrance was not thought through. // True, but the text says exactly where it fails.
-- The ramp at the entrance was too steep for him to get up without help from a passer-by. // That was the ramp at his own building; the clinic's ramp was good.
+- The ramp was too steep to climb alone. // That was the ramp at his own building; the clinic's ramp was good.
 x The clinic was closed. // He reached the door.
 ^ В поликлинике пандус был хороший, но за ним шла дверь, которая открывается на себя
 ? [infer] How does the reply from the mayor's office relate to Somov's finding?
-+ It confirms it without meaning to: the standards are met, and that is exactly the problem he describes. // «Все объекты соответствуют нормам» against «формально всё есть».
++ It proves his point. // «Все объекты соответствуют нормам» against «формально всё есть»: meeting the standards is exactly the problem he describes.
 ~ It does not answer his criticism. // True, but it also illustrates the formal approach he criticizes.
-- It disproves it. // Compliance with standards is not in dispute.
+- It disproves it, since the standards are met. // He never said they were not met; compliance on paper is his complaint.
 x It promises to rebuild the ramps. // No promise is made.
 ^ В мэрии ответили, что все объекты соответствуют нормам
 ? [purpose] What is the aim of the association's proposal?
-+ To have buildings tested by someone who will actually use the access before they are approved. // A person in a wheelchair on the approving commission.
-~ To improve the approval of buildings. // True, but the proposal is specific about how.
-- To give wheelchair users paid jobs in the mayor's office, where they will advise on new buildings. // The point is the test, not employment.
++ To have buildings tested by a real user before approval. // A person in a wheelchair on the approving commission.
+~ To include a wheelchair user on the commission that approves buildings. // True, but that is what is proposed, not what it is for: a real test before approval.
+- To give wheelchair users jobs in the mayor's office. // The point is the test, not employment.
 x To close buildings that have steep ramps. // Nothing about closing is proposed.
 ^ включать в комиссию, которая принимает здание, хотя бы одного человека на коляске
 ? [num] How much longer did the journey take him than it takes a pedestrian?

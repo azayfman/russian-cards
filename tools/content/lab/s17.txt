@@ -26,7 +26,7 @@
 
 # inf.once | One result you want: perfective | When you want, need or are able to get one thing done, once, the infinitive is perfective: {хочу купить хлеб}, {надо заплатить}. For something regular or repeated, imperfective: {хочу каждый день покупать}.
 Я хочу {купить|покупать / купить} хлеб и молоко. = I want to buy bread and milk.
-Мне надо сейчас {заплатить|платить / заплатить} за обед. = I need to pay for dinner now.
+Мне надо {заплатить|платить / заплатить} за обед и вернуться на работу. = I need to pay for lunch and go back to work.
 Сегодня на ужин я хочу {заказать|заказывать / заказать} пиццу. = Today I want to order a pizza for supper.
 Можно {сказать|говорить / сказать} одно слово? = May I say one word?
 Ты можешь {перевести|переводить / перевести} это предложение? = Can you translate this sentence?
@@ -37,12 +37,12 @@
 Я хочу каждый день {покупать|покупать / купить} свежий хлеб. = I want to buy fresh bread every day.
 Вам надо всегда {платить|платить / заплатить} в кассе. = You must always pay at the cash desk.
 Она хочет часто {готовить|готовить / приготовить} рыбу. = She wants to cook fish often.
-Сегодня я должен {написать|писать / написать} письмо брату. = Today I have to write a letter to my brother.
+Сегодня я должен {написать|писать / написать} письмо брату и отправить его. = Today I have to write a letter to my brother and send it.
 Тебе надо {прочитать|читать / прочитать} этот рассказ до завтра. = You need to read this story by tomorrow.
 Можно {посмотреть|смотреть / посмотреть} ваш список? = May I have a look at your list?
 Я не могу {открыть|открывать / открыть} эту бутылку. = I can't open this bottle.
 Вы можете {закрыть|закрывать / закрыть} окно? = Can you close the window?
-Мне надо {позвонить|звонить / позвонить} домой прямо сейчас. = I need to call home right now.
+Мне надо {позвонить|звонить / позвонить} домой и сказать, что я опоздаю. = I need to call home and say that I will be late.
 Она хочет каждое утро {пить|пить / выпить} свежий сок. = She wants to drink fresh juice every morning.
 Мы хотим {выпить|пить / выпить} чашку чая и пойти домой. = We want to drink a cup of tea and go home.
 Он хочет {съесть|есть / съесть} целый торт! = He wants to eat a whole cake!
@@ -60,19 +60,19 @@
 {Купи|покупать / купить} молоко и хлеб, пожалуйста. = Buy milk and bread, please.
 {Заплати|платить / заплатить} за обед, а я заплачу за кино. = You pay for dinner, and I will pay for the cinema.
 {Переведи|переводить / перевести} это слово, пожалуйста. = Translate this word, please.
-{Расскажи|рассказывать / рассказать} о своей семье. = Tell us about your family.
+{Расскажи~Рассказывай|рассказывать / рассказать} о своей семье. = Tell us about your family.
 {Закажи|заказывать / заказать} пиццу на ужин. = Order a pizza for supper.
 {Покажите|показывать / показать}, пожалуйста, этот торт. = Show me this cake, please.
 {Сделай|делать / сделать} чай, пожалуйста. = Make some tea, please.
 {Приготовь|готовить / приготовить|Приготовить, Приготовишь, Приготовил} ужин сегодня ты. = You make supper today.
 {Напиши|писать / написать} список продуктов. = Write a shopping list.
 {Прочитайте|читать / прочитать|Прочитать, Прочитаете, Прочитали} это предложение ещё раз. = Read this sentence once more.
-{Позвони|звонить / позвонить} мне вечером. = Call me this evening.
+{Позвони~Звони|звонить / позвонить} мне вечером. = Call me this evening.
 {Открой|открывать / открыть} окно: здесь жарко. = Open the window: it is hot in here.
 {Закройте|закрывать / закрыть} дверь, пожалуйста. = Close the door, please.
 {Посмотри|смотреть / посмотреть|Посмотреть, Посмотришь, Посмотрел}, сколько стоит этот сыр. = Look how much this cheese costs.
 {Спроси|спрашивать / спросить} официанта, есть ли у них рыба. = Ask the waiter whether they have fish.
-{Ответьте|отвечать / ответить} на вопрос, пожалуйста. = Answer the question, please.
+{Ответьте~Отвечайте|отвечать / ответить} на вопрос, пожалуйста. = Answer the question, please.
 {Возьми|брать / взять|Взять, Возьмёшь, Взял} ещё кусок пирога. = Take another piece of pie.
 {Выпей|пить / выпить} стакан воды. = Drink a glass of water.
 {Съешь|есть / съесть} бутерброд перед уроком. = Eat a sandwich before class.
@@ -82,27 +82,27 @@
 {Переведите|переводить / перевести} этот рассказ до пятницы. = Translate this story by Friday.
 
 # imp.dont | Don't: imperfective command | «Don't do it» is said with {не} + the imperfective: {не покупай}, {не говори}, {не плати}.
-Не {покупай|покупать / купить} эту рыбу: она несвежая. = Don't buy this fish: it is not fresh.
-Не {говори|говорить / сказать} так громко. = Don't speak so loudly.
-Не {заказывайте|заказывать / заказать} суп: он холодный. = Don't order the soup: it is cold.
-Не {плати|платить / заплатить}: сегодня плачу я. = Don't pay: today I am paying.
-Не {рассказывай|рассказывать / рассказать} маме о подарке. = Don't tell Mom about the present.
-Не {переводи|переводить / перевести} каждое слово. = Don't translate every word.
-Не {открывай|открывать / открыть} окно: на улице холодно. = Don't open the window: it is cold outside.
-Не {закрывайте|закрывать / закрыть} дверь, пожалуйста. = Don't close the door, please.
-Не {делай|делать / сделать} так больше. = Don't do that again.
-Не {смотри|смотреть / посмотреть} на цену: это подарок. = Don't look at the price: it is a present.
-Не {читай|читать / прочитать} за столом. = Don't read at the table.
-Не {пишите|писать / написать} в учебнике. = Don't write in the textbook.
-Не {пей|пить / выпить} холодную воду. = Don't drink cold water.
-Не {ешь|есть / съесть} так быстро. = Don't eat so fast.
-Не {бери|брать / взять} мой стакан. = Don't take my glass.
-Не {спрашивай|спрашивать / спросить} меня об этом. = Don't ask me about that.
-Не {звони|звонить / позвонить} после десяти часов. = Don't call after ten o'clock.
-Не {отвечайте|отвечать / ответить} по-английски. = Don't answer in English.
-Не {убирай|убирать / убрать} со стола: мы ещё едим. = Don't clear the table: we are still eating.
-Не {готовь|готовить / приготовить} сегодня: пойдём в кафе. = Don't cook today: let's go to a café.
-Не {покупайте|покупать / купить} продукты в этом магазине. = Don't buy groceries in this store.
+Не {покупай|покупать / купить|купи, покупаешь, купить} эту рыбу: она несвежая. = Don't buy this fish: it is not fresh.
+Не {говори|говорить / сказать|скажи, говоришь, сказать} так громко. = Don't speak so loudly.
+Не {заказывайте|заказывать / заказать|закажите, заказываете, заказать} суп: он холодный. = Don't order the soup: it is cold.
+Не {плати|платить / заплатить|заплати, платишь, заплатить}: сегодня плачу я. = Don't pay: today I am paying.
+Не {рассказывай|рассказывать / рассказать|расскажи, рассказываешь, рассказать} маме о подарке. = Don't tell Mom about the present.
+Не {переводи|переводить / перевести|переведи, переводишь, перевести} каждое слово. = Don't translate every word.
+Не {открывай|открывать / открыть|открой, открываешь, открыть} окно: на улице холодно. = Don't open the window: it is cold outside.
+Не {закрывайте|закрывать / закрыть|закройте, закрываете, закрыть} дверь, пожалуйста. = Don't close the door, please.
+Не {делай|делать / сделать|сделай, делаешь, сделать} так больше. = Don't do that again.
+Не {смотри|смотреть / посмотреть|посмотри, смотришь, посмотреть} на цену: это подарок. = Don't look at the price: it is a present.
+Не {читай|читать / прочитать|прочитай, читаешь, прочитать} за столом. = Don't read at the table.
+Не {пишите|писать / написать|напишите, пишете, написать} в учебнике. = Don't write in the textbook.
+Не {пей|пить / выпить|выпей, пьёшь, выпить} холодную воду. = Don't drink cold water.
+Не {ешь|есть / съесть|съешь, ел, съесть} так быстро. = Don't eat so fast.
+Не {бери|брать / взять|возьми, берёшь, взять} мой стакан. = Don't take my glass.
+Не {спрашивай|спрашивать / спросить|спроси, спрашиваешь, спросить} меня об этом. = Don't ask me about that.
+Не {звони|звонить / позвонить|позвони, звонишь, позвонить} после десяти часов. = Don't call after ten o'clock.
+Не {отвечайте|отвечать / ответить|ответьте, отвечаете, ответить} по-английски. = Don't answer in English.
+Не {убирай|убирать / убрать|убери, убираешь, убрать} со стола: мы ещё едим. = Don't clear the table: we are still eating.
+Не {готовь|готовить / приготовить|приготовь, готовишь, приготовить} сегодня: пойдём в кафе. = Don't cook today: let's go to a café.
+Не {покупайте|покупать / купить|купи'те, покупаете, купить} продукты в этом магазине. = Don't buy groceries in this store.
 Не {говорите|говорить / сказать} ему, сколько это стоит. = Don't tell him how much it costs.
 
 # imp.form | The form of the command | To one friend: {скажи}, {купи}, {дай}. To several people, or politely: add {-те}: {скажите}, {купите}, {дайте}.

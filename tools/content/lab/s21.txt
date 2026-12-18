@@ -210,8 +210,8 @@
 Этот город похож на {деревню|деревня}. = This town looks like a village.
 Он похож на {учёного|учёный}. = He looks like a scientist.
 
-# when.asp | Aspect in «когда» and «пока» clauses | Two imperfectives: the actions went on at the same time ({когда он читал, она спала}). Two perfectives: one followed the other ({когда он прочитал книгу, он лёг спать}). After {пока} «while», imperfective.
-Когда Антон {читал|читать / прочитать} газету, Анна спала. = While Anton was reading the newspaper, Anna was asleep.
+# when.asp | Aspect in «когда» and «пока» clauses | Two imperfectives: the actions went on at the same time ({когда он читал, она спала}). Two perfectives: one followed the other ({когда он прочитал книгу, он лёг спать}). One of each: something happened while the other was going on ({когда мы ужинали, позвонил отец}). After {пока} «while», imperfective.
+Всё время, пока Антон {читал|читать / прочитать} газету, Анна спала. = All the while Anton was reading the newspaper, Anna was asleep.
 Когда Антон {прочитал|читать / прочитать} газету, он пошёл на работу. = When Anton had read the newspaper, he went to work.
 Пока мама {готовила|готовить / приготовить} обед, дети играли во дворе. = While Mom was cooking dinner, the children played in the yard.
 Когда мама {приготовила|готовить / приготовить} обед, все сели за стол. = When Mom had made dinner, everyone sat down at the table.
@@ -223,17 +223,16 @@
 Когда она {вспомнила|вспоминать / вспомнить} его имя, было уже поздно. = When she remembered his name, it was already too late.
 Пока рабочие {строили|строить / построить} мост, мы ездили через лес. = While the workers were building the bridge, we drove through the forest.
 Когда рабочие {построили|строить / построить} мост, дорога стала короче. = When the workers had built the bridge, the road became shorter.
-Когда дети {завтракали|завтракать / позавтракать}, мама читала газету. = While the children were having breakfast, Mom read the newspaper.
+Пока дети {завтракали|завтракать / позавтракать}, мама читала газету. = While the children were having breakfast, Mom read the newspaper.
 Когда дети {позавтракали|завтракать / позавтракать}, они пошли в школу. = When the children had had breakfast, they went to school.
 Пока курсанты {убирали|убирать / убрать} казарму, сержант стоял у двери. = While the cadets were cleaning the barracks, the sergeant stood at the door.
 Когда курсанты {убрали|убирать / убрать} казарму, они пошли на завтрак. = When the cadets had cleaned the barracks, they went to breakfast.
 Когда брат {учился|учиться / научиться} в институте, он жил в общежитии. = When my brother studied at the institute, he lived in a dormitory.
-Сын {научился|учиться / научиться} читать за одно лето. = My son learned to read in one summer.
 Пока мы {отдыхали|отдыхать / отдохнуть} на море, соседи смотрели за нашей собакой. = While we were on vacation at the sea, the neighbors looked after our dog.
 Когда мы {отдохнули|отдыхать / отдохнуть}, мы пошли дальше. = When we had rested, we walked on.
 
 # asp21 | Remember, forget, meet, build: one time or many | Perfective for one finished event: {вспомнил}, {забыл}, {встретил}, {построил}. Imperfective for something repeated, habitual or in progress: {часто вспоминал}, {всегда забывал}, {встречал каждый день}, {долго строил}.
-Вчера Олег {встретил|встречать / встретить} старого друга. = Yesterday Oleg met an old friend.
+Вчера Олег случайно {встретил|встречать / встретить} старого друга. = Yesterday Oleg ran into an old friend by chance.
 Каждое утро она {встречала|встречать / встретить} соседа у лифта. = Every morning she met her neighbor at the elevator.
 Он вдруг {вспомнил|вспоминать / вспомнить}, что забыл ключи дома. = He suddenly remembered that he had left his keys at home.
 Дедушка часто {вспоминал|вспоминать / вспомнить} войну. = Grandfather often recalled the war.
@@ -249,10 +248,11 @@
 Сосед {построил|строить / построить} дом и продал его. = The neighbor built a house and sold it.
 Они долго {строили|строить / построить} новую школу. = They spent a long time building the new school.
 Я никогда не {забуду|забывать / забыть} этот день. = I will never forget this day.
-Не {забудь|забывать / забыть|забыть, забудешь, забыл} паспорт! = Don't forget your passport!
+Не {забудь|забывать / забыть|забываешь, забудешь, забыл} паспорт! = Don't forget your passport!
 Не {забывайте|забывать / забыть|забывать, забываете, забывали} нас, пишите! = Don't forget us, write!
 Ты {вспомнишь|вспоминать / вспомнить} меня, когда увидишь эту фотографию. = You will remember me when you see this photograph.
-Завтра я {встречу|встречать / встретить|встретила, встретить, встретишь} сестру на вокзале. = Tomorrow I will meet my sister at the station.
+Завтра я {встречу~встречаю|встречать / встретить|встретила, встретить, встретишь} сестру на вокзале. = Tomorrow I will meet my sister at the station.
+Сын {научился|учиться / научиться} читать за одно лето. = My son learned to read in one summer.
 
 # conj21 | Бегу, выгляжу, забуду, встречу | {Бежать}: {бегу}, {бежишь}, {бегут}. {Выглядеть}: {выгляжу}, {выглядишь}. {Забыть}: {забуду}. {Встретить}: {встречу}, {встретишь}. {Помнить}: {помню}. {Строить}: {строю}.
 Я {бегу|бежать} на автобус. = I am running for the bus.
@@ -299,7 +299,7 @@
 Солдаты {бегут|бегать / бежать} к казарме. = The soldiers are running towards the barracks.
 Моя сестра {бегает|бегать / бежать} каждый вечер. = My sister goes running every evening.
 Куда вы {бежите|бегать / бежать}? Урок уже закончился. = Where are you running to? The lesson is already over.
-Собака {бегает|бегать / бежать} вокруг дома. = The dog is running around the house.
+Собака целый день {бегает|бегать / бежать} вокруг дома. = The dog runs around the house all day.
 Я опаздываю и {бегу|бегать / бежать} на вокзал. = I am late and am running to the station.
 Зимой мы {бегаем|бегать / бежать} в спортзале. = In winter we run in the gym.
 Вон {бегут|бегать / бежать} наши курсанты: они опаздывают на построение. = There go our cadets, running: they are late for formation.
@@ -330,15 +330,15 @@
 Это наша {средняя|средний} дочь. = This is our middle daughter.
 
 # body | Глаза, уши, плечи: irregular plurals | {глаз} → {глаза}, {ухо} → {уши}, {плечо} → {плечи}, {рука} → {руки}, {нога} → {ноги}, {лицо} → {лица}.
-У неё большие голубые {глаза|глаз|глазы, глаз, глазов}. = She has big blue eyes.
+У неё большие голубые {глаза|глаз|глазы', глаз, глазо'в}. = She has big blue eyes.
 У зайца длинные {уши|ухо|ухи, уха, ухо}. = A hare has long ears.
 У него широкие {плечи|плечо|плеча, плечо, плечу}. = He has broad shoulders.
 У ребёнка маленькие {руки|рука|рука, руку, руке}. = The child has small hands.
 У неё длинные {ноги|нога|нога, ногу, ноге}. = She has long legs.
-Я помню их {лица|лицо|лицо, лицы, лице}. = I remember their faces.
+Я помню их {лица|лицо|лицо, ли'цы, лице}. = I remember their faces.
 У мальчика чёрные {волосы|волос|волоса, волосу, волос}. = The boy has black hair.
 У этого мужчины большие {усы|ус|ус, уса, усу}. = This man has a big mustache.
-Закройте {глаза|глаз|глазы, глазу, глазом}. = Close your eyes.
+Закройте {глаза|глаз|глазы', глазу, глазом}. = Close your eyes.
 У меня болят {уши|ухо|ухи, уха, ухо}. = My ears hurt.
 
 # vokrug | Вокруг, впереди, позади + genitive | These three prepositions take the genitive: {вокруг дома}, {впереди колонны}, {позади казармы}.

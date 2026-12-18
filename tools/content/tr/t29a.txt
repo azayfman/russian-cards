@@ -13,6 +13,7 @@ r: Ты уже [познакомился|познакомилась] [с|со с
 r: Вы уже познакомились [с|со своими] соседями
 r: [Ты [с|со своими] соседями уже [познакомился|познакомилась]|Вы [с|со своими] соседями уже познакомились]
 r: [С|Со своими] соседями [ты уже [познакомился|познакомилась]|вы уже познакомились]
+r: Уже [познакомился|познакомилась|познакомились] [с|со своими] соседями
 E: Have you met the neighbors yet?
 e: Have you already met [the|your] neighbors
 e: Have you met [the|your] neighbors [yet|already]
@@ -20,6 +21,8 @@ e: Did you already meet [the|your] neighbors
 e: Did you meet [the|your] neighbors [yet|already]
 e: Have you already [gotten acquainted with|become acquainted with|gotten to know|got to know] [the|your] neighbors
 e: Have you [gotten acquainted with|become acquainted with|gotten to know|got to know] [the|your] neighbors [yet|already]
+e: Did you already [get acquainted with|get to know] [the|your] neighbors
+e: Did you [get acquainted with|get to know] [the|your] neighbors [yet|already]
 D: 1
 W: 26.60
 
@@ -42,12 +45,13 @@ D: 2
 W: 7
 
 R: Мы отметили новоселье с друзьями и родственниками.
-r: Мы [отметили|отмечали|отпраздновали|праздновали] [наше|своё|] новоселье [с|вместе с|с нашими|со своими|вместе с нашими|вместе со своими] [друзьями и родственниками|родственниками и друзьями|друзьями и родными|родными и друзьями]
-r: [Наше|Своё|] новоселье мы [отметили|отмечали|отпраздновали|праздновали] [с|вместе с|с нашими|со своими|вместе с нашими|вместе со своими] [друзьями и родственниками|родственниками и друзьями|друзьями и родными|родными и друзьями]
-r: [С|Вместе с|С нашими|Со своими|Вместе с нашими|Вместе со своими] [друзьями и родственниками|родственниками и друзьями|друзьями и родными|родными и друзьями] мы [отметили|отмечали|отпраздновали|праздновали] [наше|своё|] новоселье
-r: Мы [с|вместе с] [друзьями и родственниками|родственниками и друзьями|друзьями и родными|родными и друзьями] [отметили|отмечали|отпраздновали|праздновали] [наше|своё|] новоселье
+r: Мы [отметили|отмечали|отпраздновали|праздновали] [наше|своё|] новоселье [с|вместе с|с нашими|со своими|вместе с нашими|вместе со своими] [друзьями и родственниками|родственниками и друзьями|друзьями и родными|родными и друзьями|друзьями и с родственниками|друзьями и с родными]
+r: [Наше|Своё|] новоселье мы [отметили|отмечали|отпраздновали|праздновали] [с|вместе с|с нашими|со своими|вместе с нашими|вместе со своими] [друзьями и родственниками|родственниками и друзьями|друзьями и родными|родными и друзьями|друзьями и с родственниками|друзьями и с родными]
+r: [С|Вместе с|С нашими|Со своими|Вместе с нашими|Вместе со своими] [друзьями и родственниками|родственниками и друзьями|друзьями и родными|родными и друзьями|друзьями и с родственниками|друзьями и с родными] мы [отметили|отмечали|отпраздновали|праздновали] [наше|своё|] новоселье
+r: Мы [с|вместе с] [друзьями и родственниками|родственниками и друзьями|друзьями и родными|родными и друзьями|друзьями и с родственниками|друзьями и с родными] [отметили|отмечали|отпраздновали|праздновали] [наше|своё|] новоселье
 E: We celebrated our housewarming with friends and relatives.
-e: We [celebrated|had] [our|the] [housewarming|house warming] [party|] with [our|] [friends and relatives|friends and family|relatives and friends|family and friends]
+e: We [celebrated|had] [our|the] [housewarming|house warming] [party|] [with|together with] [our|] [friends and relatives|friends and family|relatives and friends|family and friends]
+e: We had a [housewarming|house warming] party [with|together with] [our|] [friends and relatives|friends and family|relatives and friends|family and friends]
 D: 2
 W: 38
 
@@ -55,9 +59,12 @@ R: Нина принимает гостей вместе с дочерьми.
 r: Нина принимает гостей [вместе|] [с дочерьми|с дочерями|со своими дочерьми|со своими дочерями]
 r: Нина [вместе|] [с дочерьми|с дочерями|со своими дочерьми|со своими дочерями] принимает гостей
 E: Nina is entertaining guests together with her daughters.
-e: Nina [is entertaining|entertains|is receiving|receives|is hosting|hosts] [guests|the guests|company] [together with|with|along with] her daughters
+e: Nina [is entertaining|entertains|is receiving|receives] [guests|the guests|company] [together with|with|along with] her daughters
+e: Nina [is hosting|hosts] [guests|the guests] [together with|with|along with] her daughters
 e: Nina [is having|has] [guests|company] over [together with|with|along with] her daughters
-e: Nina and her daughters [are entertaining|entertain|are receiving|receive|are hosting|host] [guests|the guests|company] [together|]
+e: Nina and her daughters [are entertaining|entertain|are receiving|receive] [guests|the guests|company] [together|]
+e: Nina and her daughters [are hosting|host] [guests|the guests] [together|]
+e: Nina [together with|along with] her daughters [is entertaining|entertains|is receiving|receives|is hosting|hosts] [guests|the guests]
 D: 2
 W: 51
 
@@ -105,11 +112,11 @@ D: 2
 W: 19
 
 R: Потолки были высокими, а комнаты — просторными.
-r: Потолки были высокими, а комнаты просторными
+r: Потолки были высокими, [а|и] комнаты просторными
 r: Потолки были высокими, [а|и] комнаты были просторными
-r: Потолки были высокие, а комнаты просторные
+r: Потолки были высокие, [а|и] комнаты просторные
 r: Потолки были высокие, [а|и] комнаты были просторные
-r: Потолки были высоки, а комнаты просторны
+r: Потолки были высоки, [а|и] комнаты просторны
 r: Потолки были высоки, [а|и] комнаты были просторны
 E: The ceilings were high, and the rooms were spacious.
 e: The ceilings were [high|tall] and the rooms [were|] [spacious|roomy]
@@ -121,6 +128,7 @@ r: [Трудно|Тяжело|Сложно] жить в общежитии с т
 r: С такими шумными соседями [трудно|тяжело|сложно] жить в общежитии
 r: В общежитии [трудно|тяжело|сложно] жить с такими шумными соседями
 r: Жить в общежитии с такими шумными соседями [трудно|тяжело|сложно]
+r: В общежитии с такими шумными соседями жить [трудно|тяжело|сложно]
 E: It's hard to live in a dorm with such noisy neighbors.
 e: It is [hard|difficult|tough] [to live|living] in [a|the] [dorm|dormitory] with [such noisy|such loud] neighbors
 e: It is [hard|difficult|tough] [to live|living] in [a|the] [dorm|dormitory] with neighbors [this|that] [noisy|loud]
@@ -146,9 +154,9 @@ r: Что [тебе|вам] [на новоселье|к новоселью] по
 r: Что [тебе подарили на твоё|вам подарили на ваше] новоселье
 r: Что [ты получил|ты получила|вы получили] [на новоселье|к новоселью]
 E: What were you given for your housewarming?
-e: What were you [given|gifted] for [your|the] [housewarming|house warming] [party|]
-e: What did you [get|receive] for [your|the] [housewarming|house warming] [party|]
-e: What did [they|people] give you for [your|the] [housewarming|house warming] [party|]
+e: What were you [given|gifted] [for|at] [your|the] [housewarming|house warming] [party|]
+e: What did you [get|receive] [for|at] [your|the] [housewarming|house warming] [party|]
+e: What did [they|people] give you [for|at] [your|the] [housewarming|house warming] [party|]
 e: What [did you get|did you receive|were you given] as a [housewarming|house warming] [gift|present]
 D: 1
 W: 38
@@ -158,7 +166,7 @@ r: [Они|] говорят, [что|] [аренда здесь|аренда т�
 r: [Они|] говорят, [что|] [здесь|тут] очень дорогая аренда
 E: They say that rent is very expensive here.
 e: [They say|People say|It is said] [that|] [rent|the rent] [here is very [expensive|high]|is very [expensive|high] here]
-e: [They say|People say|It is said] [that|] it is very expensive to rent here
+e: [They say|People say|It is said] [that|] [it is very expensive to rent here|renting here is very expensive|renting is very expensive here]
 e: [Rent|The rent] [here is said to be very [expensive|high]|is said to be very [expensive|high] here]
 D: 2
 W: 0
@@ -167,6 +175,7 @@ R: В этой гостинице запрещают курить.
 r: В этой гостинице [запрещают|запрещено|запрещается|нельзя|не разрешают] курить
 r: В этой гостинице курить [запрещено|запрещается|нельзя|запрещают]
 r: [В этой гостинице курение|Курение в этой гостинице] запрещено
+r: В этой гостинице запрещено курение
 r: Курить в этой гостинице [запрещено|запрещается|нельзя|запрещают|не разрешают]
 r: В этой гостинице не курят
 E: Smoking is prohibited in this hotel.
@@ -184,8 +193,8 @@ R: На окраине города строят современные дома
 r: На [окраине|окраинах] города [строят|строятся] современные [дома|здания]
 r: Современные [дома|здания] [строят|строятся] на [окраине|окраинах] города
 E: Modern houses are being built on the outskirts of the city.
-e: {[modern|contemporary] [houses|buildings|homes] [are being built|are built] ; on the [outskirts|edge] of [the city|town|the town]}
-e: {they [are building|build] [modern|contemporary] [houses|buildings|homes] ; on the [outskirts|edge] of [the city|town|the town]}
+e: {[modern|contemporary] [houses|buildings|homes] [are being built|are built] ; [[on|in] the outskirts of [the city|town|the town]|on the edge of [the city|town|the town]|[on|in] the [city|town] outskirts]}
+e: {they [are building|build] [modern|contemporary] [houses|buildings|homes] ; [[on|in] the outskirts of [the city|town|the town]|on the edge of [the city|town|the town]|[on|in] the [city|town] outskirts]}
 D: 2
 W: 42 63
 
@@ -197,6 +206,7 @@ e: [I was told|They told me|I have been told|Someone told me] [that|] this [apar
 e: [I was told|They told me|I have been told|Someone told me] [that|] they [have already|had already|already] rented [out|] this [apartment|flat]
 e: [I was told|They told me|I have been told|Someone told me] [that|] they [have already|had already|already] rented this [apartment|flat] out
 e: [I was told|They told me|I have been told] [that|] [someone|somebody] [has already|had already|already] rented [out|] this [apartment|flat]
+e: [I was told|They told me|I have been told|Someone told me] [that|] this [apartment|flat] [has been|had been|was|is] [rented|rented out|leased] already
 D: 3
 W: 58
 
@@ -205,7 +215,7 @@ W: 58
 R: Кто живёт напротив вас?
 r: Кто живёт напротив [вас|тебя]
 E: Who lives across from you?
-e: Who lives [across from|opposite] you
+e: Who [lives|is living] [across from|opposite] you
 D: 1
 W: 37
 
@@ -240,7 +250,8 @@ r: Только Антон [среди|из] моих друзей [снимае
 E: Among my friends, only Anton rents a separate apartment.
 e: [Among|Of|Out of] my friends only Anton [rents|is renting] [a separate apartment|his own apartment|an apartment of his own|a separate flat|his own flat|a flat of his own]
 e: [Among|Of|Out of] my friends Anton is the only one [who|that] [rents|is renting] [a separate apartment|his own apartment|an apartment of his own|a separate flat|his own flat|a flat of his own]
-e: Anton is the only one [of|among] my friends who [rents|is renting] [a separate apartment|his own apartment|an apartment of his own|a separate flat|his own flat|a flat of his own]
+e: Anton is the only one [of|among] my friends [who|that] [rents|is renting] [a separate apartment|his own apartment|an apartment of his own|a separate flat|his own flat|a flat of his own]
+e: Only Anton among my friends [rents|is renting] [a separate apartment|his own apartment|an apartment of his own|a separate flat|his own flat|a flat of his own]
 D: 3
 W: 65 60 43
 
@@ -248,6 +259,7 @@ W: 65 60 43
 
 R: Где расположена ваша гостиница?
 r: Где [расположена|находится|] [ваша|твоя] гостиница
+r: Где [ваша|твоя] гостиница [расположена|находится]
 E: Where is your hotel located?
 e: Where is your hotel [located|situated|]
 D: 1
@@ -270,8 +282,8 @@ W: 18 55 24
 R: Это озеро расположено среди гор.
 r: Это озеро [расположено|находится|] среди гор
 E: This lake is located among the mountains.
-e: This lake is [located|situated|] [among|amid|amidst|in the midst of|in the middle of] [the|] mountains
-e: This lake [lies|sits] [among|amid|amidst|in the midst of|in the middle of] [the|] mountains
+e: This lake [is located|is situated|is|lies|sits] [among|amid|amidst] [the|] mountains
+e: This lake [is located|is situated|is|lies|sits] [in the midst of|in the middle of] the mountains
 D: 2
 W: 55 65
 
@@ -289,7 +301,7 @@ r: [Куда|На что] выходят окна [вашей|твоей] спа
 r: [Куда|На что] выходят окна в [вашей|твоей] спальне
 E: What do your bedroom windows face?
 e: What do [your bedroom windows|the windows of your bedroom|the windows in your bedroom] [face|overlook|look out on|look out onto|look onto|look out at|look out over]
-e: Where do [your bedroom windows|the windows of your bedroom|the windows in your bedroom] [face|look out]
+e: Where do [your bedroom windows|the windows of your bedroom|the windows in your bedroom] face
 e: Which [way|direction] do [your bedroom windows|the windows of your bedroom|the windows in your bedroom] face
 D: 1
 W: 41 64
@@ -305,17 +317,18 @@ D: 2
 W: 7 41 76
 
 R: В старой квартире окна выходили на лес.
-r: [В старой квартире окна|Окна в старой квартире|Окна старой квартиры] выходили [на|в] лес
+r: [В старой квартире окна|Окна в старой квартире|Окна старой квартиры] выходили на лес
 E: In the old apartment the windows faced the forest.
-e: {in [the|our|my] old [apartment|flat] ; the windows [faced|used to face|overlooked|used to overlook|looked out on|looked out onto|looked onto|looked out at|looked out over] the [forest|woods]}
-e: The windows [in|of] [the|our|my] old [apartment|flat] [faced|used to face|overlooked|used to overlook|looked out on|looked out onto|looked onto|looked out at|looked out over] the [forest|woods]
+e: {in [the|our|my] old [apartment|flat] ; the windows [faced|used to face|overlooked|used to overlook|looked out on|looked out onto|looked onto|looked out at|looked out over] [the forest|the woods|a forest]}
+e: The windows [in|of] [the|our|my] old [apartment|flat] [faced|used to face|overlooked|used to overlook|looked out on|looked out onto|looked onto|looked out at|looked out over] [the forest|the woods|a forest]
 D: 2
 W: 41
 
 R: Мы сняли эту квартиру, потому что её окна выходят во двор.
-r: Мы [сняли|арендовали] эту квартиру, [потому что|так как] [её окна|окна в ней|окна у неё|окна] выходят во двор
+r: Мы [сняли|арендовали] эту квартиру, [потому что|так как] [её окна|окна в ней|окна у неё|окна|у неё окна|в ней окна] выходят во двор
 E: We rented this apartment because its windows face the courtyard.
 e: We rented this [apartment|flat] [because|since] [its|the] windows [face|overlook|look out on|look out onto|look onto|look out at|look out over] the [courtyard|yard]
+e: We have rented this [apartment|flat] because [its|the] windows [face|overlook|look out on|look out onto|look onto|look out at|look out over] the [courtyard|yard]
 D: 3
 W: 60 41
 
@@ -374,7 +387,7 @@ R: Сначала я приму ванну, а потом приготовлю �
 r: [Сначала я|Я сначала|Сначала] приму ванну, [а|и|] [потом|затем] [я|] [приготовлю|сделаю] ужин
 E: First I'll take a bath, and then I'll make dinner.
 e: First [I will|I am going to] [take|have] a bath [and then|then|and after that|and afterwards] [I will|I am going to|] [make|cook|fix|prepare] [dinner|supper]
-e: I will [first take a bath|take a bath first] [and then|then|and after that|and afterwards] [I will|] [make|cook|fix|prepare] [dinner|supper]
+e: [I will|I am going to] [first take a bath|take a bath first] [and then|then|and after that|and afterwards] [I will|I am going to|] [make|cook|fix|prepare] [dinner|supper]
 D: 3
 W: 3
 
@@ -382,8 +395,8 @@ R: Хозяева сдадут нам квартиру, если мы подпи
 r: [Хозяева|Владельцы] сдадут нам квартиру, если [мы|] подпишем [договор|договор аренды] на [год|один год|1 год]
 r: Если [мы|] подпишем [договор|договор аренды] на [год|один год|1 год], [хозяева|владельцы|то хозяева|то владельцы] сдадут нам квартиру
 E: The owners will rent the apartment to us if we sign a one-year contract.
-e: {the [owners|landlords] will [rent|lease] [the apartment to us|us the apartment|the apartment out to us|the flat to us|us the flat|the flat out to us] ; if we sign a [one year|year long|yearlong] [contract|lease|agreement|rental agreement]}
-e: {the [owners|landlords] will [rent|lease] [the apartment to us|us the apartment|the apartment out to us|the flat to us|us the flat|the flat out to us] ; if we sign [a contract|a lease|an agreement|a rental agreement] for [a|one] year}
+e: {the [owners|landlords] will [rent|lease] [the apartment to us|us the apartment|the apartment out to us|out the apartment to us|the flat to us|us the flat|the flat out to us|out the flat to us] ; if we sign a [one year|year long|yearlong] [contract|lease|agreement|rental agreement]}
+e: {the [owners|landlords] will [rent|lease] [the apartment to us|us the apartment|the apartment out to us|out the apartment to us|the flat to us|us the flat|the flat out to us|out the flat to us] ; if we sign [a contract|a lease|an agreement|a rental agreement] for [a|one] year}
 D: 3
 W: 58 11
 
@@ -418,16 +431,18 @@ W: 5 40
 
 R: Мы поверили соседям и не проверили договор.
 r: Мы [поверили|верили] [соседям|нашим соседям|своим соседям] и не [проверили|проверяли] [договор|договора]
+r: Мы [поверили|верили] [соседям|нашим соседям|своим соседям] и договор не [проверили|проверяли]
 E: We believed the neighbors and didn't check the contract.
 e: We [believed|trusted] [the|our] neighbors and did not [check|verify|look over|review] the [contract|agreement|lease]
 D: 2
 W: 5 10
 
 R: Я верю, что со временем ты устроишься на хорошую работу.
-r: Я верю, что {со временем ; [ты устроишься на хорошую работу|ты найдёшь хорошую работу|вы устроитесь на хорошую работу|вы найдёте хорошую работу]}
-r: Я верю, что [ты со временем устроишься на|ты со временем найдёшь|вы со временем устроитесь на|вы со временем найдёте] хорошую работу
+r: [Я|] верю, что {со временем ; [ты устроишься на хорошую работу|ты найдёшь хорошую работу|вы устроитесь на хорошую работу|вы найдёте хорошую работу]}
+r: [Я|] верю, что [ты со временем устроишься на|ты со временем найдёшь|вы со временем устроитесь на|вы со временем найдёте] хорошую работу
 E: I believe that over time you will get a good job.
-e: I believe [that|] {[over time|in time|with time|eventually|as time goes by] ; you will [get|find|land] a good job}
+e: I believe [that|] {[over time|in time|with time|eventually|as time goes by] ; you [will|are going to] [get|find|land] a good job}
 e: I believe [that|] you will [eventually|in time] [get|find|land] a good job
+e: I believe [that|] you are going to eventually [get|find|land] a good job
 D: 3
 W: 5 62 72

@@ -10,19 +10,27 @@ export const ROOT = document.documentElement;
 export const noMotion = () => S.focusMode || S.reduceMotion || matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // ----- sheets (bottom drawers)
-let sheetClose = null, sheetStack = [], sheetT = 0;
+let sheetClose = null, sheetBack = null, sheetStack = [], sheetT = 0;
+// The stack keeps a drawer as markup, and markup holds attributes, not what was typed or picked since: write the live values in first.
+export function keepValues(r) {
+  for (const e of r.querySelectorAll('input,textarea,select')) {
+    if (e.tagName === 'TEXTAREA') e.textContent = e.value; else if (e.tagName === 'SELECT') for (const o of e.options) o.toggleAttribute('selected', o.selected);
+    else if (e.type === 'checkbox' || e.type === 'radio') e.toggleAttribute('checked', e.checked); else if (e.type !== 'file' && e.type !== 'password') e.setAttribute('value', e.value);
+  }
+}
+// opts.push keeps the open drawer to come back to; opts.back runs when this drawer is shown again that way (to rebind what markup cannot carry).
 export function sheet(html, onClose, opts = {}) {
   const el = $('#sheet'), wasOpen = !el.hidden && !el.classList.contains('out'); clearTimeout(sheetT);      // a drawer that is still sliding shut must not take the new one with it
-  if (wasOpen && opts.push) sheetStack.push({ html: $('#spc').innerHTML, close: sheetClose, y: $('#sp').scrollTop });
+  if (wasOpen && opts.push) { keepValues($('#spc')); sheetStack.push({ html: $('#spc').innerHTML, close: sheetClose, back: sheetBack, y: $('#sp').scrollTop }); }
   else if (!opts.keep) sheetStack = [];
-  $('#spc').innerHTML = html; el.hidden = false; el.classList.remove('out'); $('#sp').scrollTop = 0; $('#sp').style.transform = ''; sheetClose = onClose || null;
+  $('#spc').innerHTML = html; el.hidden = false; el.classList.remove('out'); $('#sp').scrollTop = 0; $('#sp').style.transform = ''; sheetClose = onClose || null; sheetBack = opts.back || null;
   if (!wasOpen) sfx('open');
 }
 export function sheetUpdate(html) { const sp = $('#sp'), y = sp.scrollTop; $('#spc').innerHTML = html; sp.scrollTop = y; }
 export function closeSheet(silent) {
   const el = $('#sheet'); if (el.hidden) return;
   const f = sheetClose; sheetClose = null;
-  if (sheetStack.length) { const p = sheetStack.pop(); $('#spc').innerHTML = p.html; sheetClose = p.close; $('#sp').scrollTop = p.y; f && f(); sfx('close'); window.dispatchEvent(new Event('rc-sheet-back')); return; }
+  if (sheetStack.length) { const p = sheetStack.pop(); $('#spc').innerHTML = p.html; sheetClose = p.close; sheetBack = p.back; $('#sp').scrollTop = p.y; f && f(); p.back && p.back(); sfx('close'); window.dispatchEvent(new Event('rc-sheet-back')); return; }
   if (!silent) sfx('close');
   if (noMotion()) { el.hidden = true; $('#spc').innerHTML = ''; f && f(); return; }
   el.classList.add('out'); clearTimeout(sheetT); sheetT = setTimeout(() => { el.hidden = true; el.classList.remove('out'); $('#spc').innerHTML = ''; }, 190); f && f();
@@ -30,16 +38,25 @@ export function closeSheet(silent) {
 export const sheetOpen = () => !$('#sheet').hidden;
 export const dropSheetHandler = () => { sheetClose = null; };
 // Leave every open drawer at once (before a session starts, or to look at the painting).
-export function closeSheets() { sheetStack = []; sheetClose = null; closeSheet(true); }
+export function closeSheets() { sheetStack = []; sheetClose = null; sheetBack = null; closeSheet(true); }
+// Leave every open drawer, but let each one below the top finish as Done would have (a session option restarts the round, say).
+function closeAll() { const hs = sheetStack.map(p => p.close).reverse(); sheetStack = []; sheetBack = null; closeSheet(true); for (const f of hs) f && f(); }
 // drag the sheet down to dismiss it
 (function dragSheet() {
   const sp = $('#sp'); let y0 = 0, dy = 0, drag = false, pid = null, t0 = 0;
+  const grab = $('.grab', sp); if (grab) grab.style.touchAction = 'none';
   sp.addEventListener('pointerdown', e => { if (sp.scrollTop > 0 && !e.target.closest('.grab')) return; if (e.target.closest('input,textarea,select,.artview,.scroll,.icv')) return; y0 = e.clientY; dy = 0; drag = false; pid = e.pointerId; t0 = Date.now(); });
-  sp.addEventListener('pointermove', e => { if (pid !== e.pointerId) return; dy = e.clientY - y0; if (!drag && dy > 12 && sp.scrollTop <= 0) { drag = true; sp.style.transition = 'none'; } if (drag) sp.style.transform = `translateY(${Math.max(0, dy)}px)`; });
+  sp.addEventListener('pointermove', e => { if (pid !== e.pointerId) return; dy = e.clientY - y0; if (!drag && dy > 12 && sp.scrollTop <= 0) { drag = true; sp.style.transition = 'none'; try { sp.setPointerCapture(e.pointerId); } catch (x) { } } if (drag) sp.style.transform = `translateY(${Math.max(0, dy)}px)`; });
+  // A finger pulling a drawer down from its top would otherwise become a scroll, and the browser would cancel the pointer before the drag starts.
+  sp.addEventListener('touchmove', e => { if (pid != null && e.touches.length === 1 && (drag || (e.touches[0].clientY > y0 && sp.scrollTop <= 0)) && e.cancelable) e.preventDefault(); }, { passive: false });
   const end = e => { if (pid !== e.pointerId) return; pid = null; if (!drag) return; drag = false; sp.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)'; const v = dy / Math.max(1, Date.now() - t0);
-    if (dy > 130 || (v > .7 && dy > 40)) { sp.style.transform = 'translateY(100%)'; setTimeout(() => { sp.style.transition = ''; sp.style.transform = ''; sheetStack = []; closeSheet(true); }, 170); sfx('close'); } else { sp.style.transform = ''; setTimeout(() => sp.style.transition = '', 260); } };
+    if (dy > 130 || (v > .7 && dy > 40)) { sp.style.transform = 'translateY(100%)'; setTimeout(() => { sp.style.transition = ''; sp.style.transform = ''; closeAll(); }, 170); sfx('close'); } else { sp.style.transform = ''; setTimeout(() => sp.style.transition = '', 260); } };
   sp.addEventListener('pointerup', end); sp.addEventListener('pointercancel', end);
 })();
+
+// Taps on the screens' own buttons (data-sact): each module adds its handlers here, so main.js need not know them.
+export const SACT = {};
+document.addEventListener('click', e => { const el = e.target.closest && e.target.closest('[data-sact]'); if (!el || el.disabled || !SACT[el.dataset.sact]) return; if (!el.closest('.row,.chip,.crow')) sfx('tap'); SACT[el.dataset.sact](el, e); });
 
 // ----- modal + toasts
 export function modal(html) { $('#mbox').innerHTML = html; $('#modal').hidden = false; }

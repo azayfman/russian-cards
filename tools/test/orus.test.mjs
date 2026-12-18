@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const nodes = new Map();
 const node = selector => {
-  if (!nodes.has(selector)) nodes.set(selector, { style: { setProperty() { } }, dataset: {}, hidden: true, classList: { add() { }, remove() { }, toggle() { }, contains() { return false; } }, addEventListener() { }, querySelector() { return null; }, querySelectorAll() { return []; }, focus() { }, blur() { }, setAttribute() { }, append() { }, remove() { }, prepend() { }, getBoundingClientRect() { return { width: 100, height: 100, top: 1, left: 1 }; } });
+  if (!nodes.has(selector)) nodes.set(selector, { style: { setProperty() { } }, dataset: {}, hidden: true, classList: { add() { }, remove() { }, toggle() { }, contains() { return false; } }, addEventListener() { }, querySelector(s) { return node(selector + ' ' + s); }, querySelectorAll() { return []; }, focus() { }, blur() { }, setAttribute() { }, append() { }, remove() { }, prepend() { }, getBoundingClientRect() { return { width: 100, height: 100, top: 1, left: 1 }; } });
   return nodes.get(selector);
 };
 document.querySelector = node; document.body.style = {}; document.createElement = () => node('tmp');
@@ -83,8 +83,12 @@ broken = u => u.includes('data/or/'); await go('or');
 ok(!or.orOn() && S.src === 'course' && !SRC.or, 'no dictionary on the device: still Course mode'); eq(ids(deckCards()), deck0, 'and the course deck is untouched');
 broken = () => false;
 
-// ----- Dictionary mode with the defaults
-S.status = 'starred'; await go('or');
+// ----- Dictionary mode with the defaults. The first switch draws the Study screen before any word file is in: it is "opening", not
+// "not saved here", and it carries the offline indicator of the course's Study screen.
+const homes = []; session.hooks.refresh = () => { or.orHome(); homes.push(node('#v-home').innerHTML); };
+S.status = 'starred'; await go('or'); session.hooks.refresh = () => { };
+ok(homes.length && /Opening the dictionary/.test(homes[0]) && homes.every(h => !/Not saved here yet/.test(h)), 'the first switch says the dictionary is opening, not that it is missing');
+ok(homes.every(h => /id="home-offline"/.test(h)), 'the Dictionary\'s Study screen shows the offline indicator');
 ok(or.orOn() && S.src === 'or' && S.status === 'all' && S.orSt === 'starred', 'Dictionary mode is on; the course\'s "only include" filter is put aside');
 eq(asked.filter(u => /data\/or\/w/.test(u)), ['data/or/w00.json'], 'Top 500 reads one word file');
 let deck = deckCards();
@@ -104,6 +108,20 @@ eq(deck.length, or.orCount(), 'with the switch off the deck is the whole choice'
 ok(deck.some(c => courseKeys.has(c.key)), 'and it holds words of the course');
 const left = deck.filter(c => courseKeys.has(c.key)).length; deck = await choose(['f1'], S.orCats, ALLL, true);
 ok(500 - deck.length >= left && deck.every(c => !courseKeys.has(c.key)), 'with it on they are left out: ' + (500 - deck.length));
+
+// ----- the deck sheet: a choice whose file is not read yet says "Loading…" (never that the file is missing), and each switch counts
+// its words within the rest of the choice
+{
+  const sh = node('#sheet'), html = () => node('#spc').innerHTML, chip = (g, v) => +(new RegExp('data-g="' + g + '" data-v="' + v + '"[^>]*>[^<]*<small>([\\d,]+)</small>').exec(html()) || [, 'NaN'])[1].replace(/,/g, '');
+  or.OR_ACT.orDeck(); sh.hidden = false;
+  const G = (c, b, l) => IX.grid[IX.cats.findIndex(x => x[0] === c)][IX.bands.findIndex(x => x[0] === b)][IX.levels.findIndex(x => x[0] === l)], sum = (cs, bs, ls) => { let n = 0; for (const c of cs) for (const b of bs) for (const l of ls) n += G(c, b, l); return n; };
+  eq([chip('orCats', 'noun'), chip('orCats', 'part'), chip('orBands', 'f8'), chip('orLevels', 'A1')], [sum(['noun'], ['f1'], ALLL), 0, sum(S.orCats, ['f8'], ALLL), sum(S.orCats, ['f1'], ['A1'])], 'a switch counts its words within the rest of the choice');
+  or.OR_ACT.orTog({ dataset: { g: 'orBands', v: 'f4' } });
+  ok(/Loading…/.test(html()) && !/kept on this device/.test(html()), 'a new choice shows Loading… while its file is read');
+  eq(chip('orCats', 'noun'), sum(['noun'], ['f1', 'f4'], ALLL), 'and the counts follow it');
+  await or.orSettled(); ok(/words chosen/.test(node('#orTotal').innerHTML), 'then its total');
+  S.orBands = ['f1']; sh.hidden = true;
+}
 
 // ----- words that arrive while a sheet is sliding shut still reach the Study screen under it
 {
@@ -150,6 +168,19 @@ q = srs.reviewQueue(); ok(!d2.includes(A) && q.learn.includes(A) && q.rev.includ
 S.orRev = false; q = srs.reviewQueue(); ok(!q.learn.includes(A) && !q.rev.includes(B), 'unless "keep reviewing" is off'); S.orRev = true;
 S.revAll = false; q = srs.reviewQueue(); ok(q.learn.includes(A) && q.rev.includes(B), 'the course\'s "keep reviewing" switch is a separate one'); S.revAll = true;
 deck = await choose(['f1', 'f2'], S.orCats, ALLL, false);
+
+// ----- each deck keeps its own daily limits: new words of one do not use up the allowance of the other
+{
+  const L = logDay(), was = { ...L }, nw = () => srs.reviewQueue().nw.length; Object.assign(L, { nw: 0, rv: 0, xn: 0, onw: 0, orv: 0, oxn: 0 });
+  L.nw = S.newPerDay; L.rv = S.revPerDay; eq(nw(), S.newPerDay, 'a day\'s new course words leave the Dictionary its own new words'); Object.assign(L, { nw: 0, rv: 0 });
+  session.startSession('review'); const fresh = session.SES.q.filter(c => !ST.cards[c.id]).slice(0, 5); for (const c of fresh) session.record(c, 3, { srs: true }); session.closeSession();
+  eq([fresh.length, L.nw, L.onw], [5, 5, 5], 'Dictionary words count among the day\'s new words, and apart'); eq(nw(), S.newPerDay - 5, 'they use up the Dictionary\'s allowance');
+  await go('course'); eq(ids(srs.reviewQueue().nw), queue0, 'but not the course\'s');
+  await go('or'); L.onw = S.newPerDay; eq(nw(), 0, 'a full day in the Dictionary'); session.hooks.refresh = () => { };
+  or.OR_ACT.orMoreNew(); session.closeSession(); eq([L.oxn, L.xn || 0, nw()], [10, 0, 10], '"Learn 10 more" there raises the Dictionary\'s limit only');
+  await go('course'); eq(ids(srs.reviewQueue().nw), queue0, 'the course\'s queue is still what it was'); await go('or');
+  for (const c of fresh) delete ST.cards[c.id]; for (const k in L) delete L[k]; Object.assign(L, was);
+}
 
 // ----- study modes on Dictionary words
 ok(session.startSession('learn'), 'multiple choice starts'); let s = session.SES;

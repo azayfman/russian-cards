@@ -2,23 +2,29 @@
 import { DAYMS, dstart, dkey, dk, dayAdd, rnd } from './util.js';
 import { S, META, save, logDay, ST } from './store.js';
 import { LESSONS, byL } from './data.js';
-import { stat } from './srs.js';
+import { stat, isDue, reviewQueue } from './srs.js';
 
+// The Russian Army ladder, in order. The steps widen as they climb, so the top ranks come near the end of the course rather than in its first weeks.
 export const RANKS = [['рядово́й', 'Private', 0], ['ефре́йтор', 'Private first class', 300], ['мла́дший сержа́нт', 'Junior sergeant', 700], ['сержа́нт', 'Sergeant', 1200], ['ста́рший сержа́нт', 'Senior sergeant', 2000], ['старшина́', 'Master sergeant', 3000],
-  ['пра́порщик', 'Warrant officer', 4500], ['лейтена́нт', 'Lieutenant', 6500], ['ста́рший лейтена́нт', 'Senior lieutenant', 9000], ['капита́н', 'Captain', 12500], ['майо́р', 'Major', 17000], ['подполко́вник', 'Lieutenant colonel', 23000], ['полко́вник', 'Colonel', 31000],
-  ['генера́л-майо́р', 'Major general', 42000], ['генера́л-лейтена́нт', 'Lieutenant general', 56000], ['генера́л-полко́вник', 'Colonel general', 74000], ['генера́л а́рмии', 'General of the army', 98000], ['ма́ршал', 'Marshal', 130000]];
+  ['пра́порщик', 'Warrant officer', 4500], ['ста́рший пра́порщик', 'Senior warrant officer', 6500], ['мла́дший лейтена́нт', 'Junior lieutenant', 9000], ['лейтена́нт', 'Lieutenant', 12500], ['ста́рший лейтена́нт', 'Senior lieutenant', 17500], ['капита́н', 'Captain', 25000],
+  ['майо́р', 'Major', 35000], ['подполко́вник', 'Lieutenant colonel', 50000], ['полко́вник', 'Colonel', 70000],
+  ['генера́л-майо́р', 'Major general', 100000], ['генера́л-лейтена́нт', 'Lieutenant general', 140000], ['генера́л-полко́вник', 'Colonel general', 200000], ['генера́л а́рмии', 'General of the army', 300000], ['ма́ршал', 'Marshal', 450000]];
 export const rankOf = xp => { let i = 0; while (i < RANKS.length - 1 && xp >= RANKS[i + 1][2]) i++; return i; };
-// Shoulder-board style insignia: chevrons for the enlisted ranks, small stars for officers, large for generals.
+// Shoulder-board insignia: straight stripes (лычки) for the enlisted ranks, small stars along the board for warrant officers, 1-4 small stars for junior officers,
+// 1-3 large for senior officers, stars along the board for generals, and one large star for a general of the army and a marshal.
 export function insignia(i) {
   const star = (cx, cy, r) => { let p = ''; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? r * .45 : r; p += (k ? 'L' : 'M') + (cx + q * Math.cos(a)).toFixed(1) + ' ' + (cy + q * Math.sin(a)).toFixed(1); } return p + 'z'; };
-  let d = '', fill = false;
-  if (i === 0) d = 'M14 34H50';
-  else if (i <= 5) { const n = Math.min(i, 4); for (let k = 0; k < n; k++) { const y = 46 - n * 5 + k * 10; d += `M14 ${y}L32 ${y - 12}L50 ${y}`; } if (i === 5) d += 'M14 54H50'; }
-  else if (i === 6) { d = star(24, 32, 7) + star(40, 32, 7); fill = true; }
-  else if (i <= 9) { const n = i - 6; for (let k = 0; k < n; k++) d += star(32 + (k - (n - 1) / 2) * 15, 32, 7); fill = true; if (n === 1) d = star(32, 32, 8); }
-  else if (i <= 12) { const n = i - 9; for (let k = 0; k < n; k++) d += star(32 + (k - (n - 1) / 2) * 17, 32, 9.5); fill = true; }
-  else if (i <= 16) { const n = i - 12; for (let k = 0; k < n; k++) d += star(32 + (k - (n - 1) / 2) * 13.5, 32, n > 3 ? 7.5 : 10); fill = true; }
-  else { d = star(32, 32, 22); fill = true; }
+  const bar = (x0, y0, x1, y1) => `M${x0} ${y0}H${x1}V${y1}H${x0}z`, stars = (pts, r) => pts.map(([x, y]) => star(x, y, r)).join('');
+  let d = '', fill = true;
+  if (i === 0) { d = 'M14 34H50'; fill = false; }
+  else if (i <= 3) for (let k = 0; k < i; k++) { const y = 30 - (i - 1) * 4.5 + k * 9; d += bar(14, y, 50, y + 4); }      // one, two, three narrow stripes across
+  else if (i === 4) d = bar(14, 26, 50, 38);      // one wide stripe across
+  else if (i === 5) d = bar(27, 10, 37, 54);      // one wide stripe along the board
+  else if (i <= 7) d = stars(i === 6 ? [[32, 23], [32, 41]] : [[32, 14], [32, 32], [32, 50]], 7);
+  else if (i <= 11) d = stars([[[32, 36]], [[22, 42], [42, 42]], [[22, 44], [42, 44], [32, 27]], [[22, 47], [42, 47], [32, 31], [32, 15]]][i - 8], 7);
+  else if (i <= 14) d = stars([[[32, 33]], [[21, 38], [43, 38]], [[21, 42], [43, 42], [32, 21]]][i - 12], 9.5);
+  else if (i <= 17) d = stars([[[32, 32]], [[32, 21], [32, 43]], [[32, 13], [32, 32], [32, 51]]][i - 15], i === 17 ? 8 : 9.5);
+  else d = star(32, 32, i === 18 ? 18 : 22);
   return `<svg viewBox="0 0 64 64" ${fill ? 'style="fill:currentColor;stroke-width:1.5"' : ''}><path d="${d}"/></svg>`;
 }
 export const celebQ = [];
@@ -42,7 +48,21 @@ export function streak() {
   if (n > (META.best.streak || 0)) META.best.streak = n; return n;
 }
 export const studiedToday = () => active(dkey());
-export function grantFreeze(st) { if (!S.freeze) return false; if (st > 0 && st % 7 === 0 && (META.freezes || 0) < 2 && META.lastFreezeDay !== dkey()) { META.freezes = (META.freezes || 0) + 1; META.lastFreezeDay = dkey(); save(); return true; } return false; }
+// A freeze for every 7-day streak, and one to start with on the first day studied. Only a day that itself counts can earn one:
+// with “Streak needs the full goal”, a short first session would otherwise earn yesterday's freeze a second time.
+export function grantFreeze(st) {
+  if (!S.freeze || !active(dkey())) return false;
+  if (((st > 0 && st % 7 === 0) || (st > 0 && !META.starterFreeze)) && (META.freezes || 0) < 2 && META.lastFreezeDay !== dkey()) { META.freezes = (META.freezes || 0) + 1; META.lastFreezeDay = dkey(); META.starterFreeze = 1; save(); return true; }
+  return false;
+}
+// The last day that counted before today, how many days back it is (1: yesterday), and the streak that ended there. For the welcome back on Study.
+export function lastRun() {
+  const t = dkey(); if (!Object.keys(META.log).some(k => k < t && active(k))) return null;
+  let d = dayAdd(dstart(), -1), gap = 1; while (gap <= 400 && !counts(dk(d))) { d = dayAdd(d, -1); gap++; }
+  if (gap > 400) return null;
+  const day = dk(d); let n = 0; while (counts(dk(d))) { if (active(dk(d))) n++; d = dayAdd(d, -1); }
+  return { gap, day, streak: n };
+}
 
 // ----- achievements
 export const ACH = [
@@ -81,27 +101,48 @@ export function checkAch(full) {
 
 // ----- daily quests
 const QP = [
-  ['answers', n => `Answer ${n} cards`, [20, 30, 40, 60], 'cards'], ['row', n => `Get ${n} right in a row`, [8, 10, 15], 'flame'], ['new', n => `Learn ${n} new cards`, [5, 10, 15], 'plus'], ['minutes', n => `Study for ${n} minutes`, [5, 10, 15], 'clock'],
-  ['typed', n => `Type ${n} correct answers`, [8, 12, 20], 'pencil'], ['listen', n => `Answer ${n} listening questions`, [8, 12], 'ear'], ['accuracy', () => 'Finish a session of 10+ at 90% or better', [1], 'target'], ['review', () => 'Clear every review that is due', [1], 'check'],
+  ['answers', n => `Answer ${n} questions`, [20, 30, 40, 60], 'cards'], ['row', n => `Get ${n} right in a row`, [8, 10, 15], 'flame'], ['new', n => `Learn ${n} new cards`, [5, 10, 15], 'plus'], ['minutes', n => `Study for ${n} minutes`, [5, 10, 15], 'clock'],
+  ['typed', n => `Type ${n} correct answers`, [8, 12, 20], 'pencil'], ['listen', n => `Get ${n} listening questions right`, [8, 12], 'ear'], ['accuracy', () => 'Finish a session of 10+ at 90% or better', [1], 'target'], ['review', () => 'Clear every review that is due', [1], 'check'],
   ['drill', n => `Finish ${n} trainer round${n > 1 ? 's' : ''}`, [1, 2], 'puzzle'], ['match', () => 'Clear a match board', [1], 'grid'], ['forms', n => `Get ${n} verb forms right`, [8, 12], 'list'], ['mature', n => `Master ${n} card${n > 1 ? 's' : ''}`, [1, 3], 'star'],
 ];
+// Orders today's deck can meet, with the goals it allows: verb forms need verb cards in the deck, mastering needs a due card whose next interval can reach the mark,
+// new cards and reviews need some waiting. null: not today.
+function feasible(id, opts) {
+  if (id === 'forms') return S.types?.c || S.types?.f ? opts : null;
+  if (id === 'review') { const q = reviewQueue(); return q.rev.length + q.learn.length ? opts : null; }
+  if (id === 'new') { const n = reviewQueue().nw.length, o = opts.filter(g => g <= n); return o.length ? o : null; }
+  if (id === 'mature') { const now = Date.now(), n = Object.values(ST.cards).filter(c => c.s === 2 && c.r && !c.su && c.i < S.matureIvl && c.i * 2.5 >= S.matureIvl && isDue(c, now)).length, o = opts.filter(g => g <= n); return o.length ? o : null; }
+  return opts;
+}
 function seedRand(seed) { let x = 0; for (const ch of seed) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
-export function todayQuests() {
-  const k = dkey(); let q = META.quests[k];
+function questsOf(k) {
+  let q = META.quests[k];
   if (!q) {
-    const r = seedRand(k + 'q'), pool = QP.slice(), ids = [];
-    while (ids.length < 3 && pool.length) { const i = Math.floor(r() * pool.length), [id, , opts] = pool.splice(i, 1)[0]; ids.push([id, opts[Math.floor(r() * opts.length)]]); }
+    const r = seedRand(k + 'q'), pool = QP.map(x => [x[0], feasible(x[0], x[2])]).filter(x => x[1]), ids = [];
+    while (ids.length < 3 && pool.length) { const i = Math.floor(r() * pool.length), [id, opts] = pool.splice(i, 1)[0]; ids.push([id, opts[Math.floor(r() * opts.length)]]); }
     q = META.quests[k] = { ids, prog: {}, done: {} };
     for (const old of Object.keys(META.quests)) if (old < dk(dayAdd(dstart(), -14))) delete META.quests[old];
   }
-  return q.ids.map(([id, goal]) => { const d = QP.find(x => x[0] === id); return { id, goal, label: d[1](goal), icon: d[3], prog: Math.min(goal, q.prog[id] || 0), done: !!q.done[id] }; });
+  return q;
 }
-// Report progress toward quests. kind is a quest id; n adds to it (or sets it when abs is true). Returns the quests just finished.
-export function questEvent(kind, n = 1, abs = false) {
-  if (!S.quests) return []; const k = dkey(); todayQuests(); const q = META.quests[k], fin = [];
+function advance(q, kind, n, abs) {
+  const fin = [];
   for (const [id, goal] of q.ids) {
     if (id !== kind || q.done[id]) continue; q.prog[id] = abs ? Math.max(q.prog[id] || 0, n) : (q.prog[id] || 0) + n;
     if (q.prog[id] >= goal) { q.done[id] = 1; META.tot.quests = (META.tot.quests || 0) + 1; addXP(30); fin.push(QP.find(x => x[0] === id)[1](goal)); if (q.ids.every(x => q.done[x[0]])) { META.tot.questDays = (META.tot.questDays || 0) + 1; addXP(40); fin.push('All three quests'); } }
   }
+  return fin;
+}
+export function todayQuests() {
+  const k = dkey(), q = questsOf(k), L = META.log[k];
+  // Answers and minutes are read from the day's log, which Texts answers reach too: a sitting spent mostly in Texts still moves these orders.
+  if (S.quests && L && advance(q, 'answers', L.n || 0, true).length + advance(q, 'minutes', Math.floor((L.t || 0) / 60), true).length) save();
+  return q.ids.map(([id, goal]) => { const d = QP.find(x => x[0] === id); return { id, goal, label: d[1](goal), icon: d[3], prog: Math.min(goal, q.prog[id] || 0), done: !!q.done[id] }; });
+}
+// Report progress toward quests. kind is a quest id; n adds to it (or sets it when abs is true). Returns the quests just finished.
+export function questEvent(kind, n = 1, abs = false) {
+  if (!S.quests) return []; const k = dkey(), q = questsOf(k);
+  if (kind === 'answers') { n = (META.log[k] || {}).n || 0; abs = true; }      // every answer of the day, cards or not
+  const fin = advance(q, kind, n, abs);
   if (fin.length) save(); return fin;
 }

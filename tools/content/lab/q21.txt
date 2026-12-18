@@ -20,7 +20,7 @@ x Twenty-nine.
 = I met Igor and his brother, whom I had not seen for ten years. He has not changed at all.
 ? Who has not changed?
 + Igor's brother, the one not seen for ten years.
-~ One of the two men he met.
+~ Someone the speaker knew from before.
 - Igor.
 x The speaker himself, as everyone keeps telling him.
 ! «Которого» is tied to «брата», and «не изменился» is something you say of a person after a long gap. Both point to the brother.
@@ -29,12 +29,12 @@ x The speaker himself, as everyone keeps telling him.
 = Grandmother remembers poorly what happened yesterday but remembers the war perfectly. The doctor says that at her age this is normal.
 ? Why is the doctor not worried?
 + At her age it is normal to recall the distant past better than yesterday.
-~ Her memory trouble is the kind that comes with age.
+~ He thinks there is nothing wrong with her.
 - Her memory is as good as it ever was.
 x She has forgotten the war.
 ! «Это» stands for the whole contrast in the first sentence, and «в её возрасте» is the doctor's reason. Her memory is not as good as before: yesterday slips away.
 
-[tone] — Ты совсем не изменилась! — Спасибо, но двадцать лет назад у меня не было седых волос и очков.
+[tone] — Ты совсем не изменилась! — Спасибо, но двадцать лет назад у меня не было седых воло'с и очков.
 = "You haven't changed at all!" "Thank you, but twenty years ago I had no gray hair and no glasses."
 ? How does she take the compliment?
 + With gentle irony: she thanks him and shows it is not quite true.
@@ -77,7 +77,7 @@ x Remembers.
 ~ They do not begin on the same day.
 - Viktor's vacation began three days ago.
 x His wife's vacation begins first.
-! From 30 April to 3 May is three days; from the third to the tenth is a week. «Начинается» looks ahead, not back.
+! From April 30 to May 3 is three days; from the third to the tenth is a week. «Начинается» looks ahead, not back.
 
 [purpose] Внимание! Полиция ищет мужчину 30–35 лет, высокого роста, худого, с рыжей бородой. Если вы видели этого человека, позвоните по телефону 102.
 = Attention! The police are looking for a man of 30 to 35, tall, thin, with a red beard. If you have seen this person, call 102.
@@ -88,14 +88,14 @@ x His wife's vacation begins first.
 x To report that the man has been caught.
 ! The description serves the request in the last sentence: «позвоните». Danger is not mentioned, and «ищет» means he has not been found.
 
-[detail] Город построили в 1703 году. Во время войны он был почти весь разрушен, и после войны его строили снова двадцать лет.
-= The city was built in 1703. During the war it was almost entirely destroyed, and after the war it was being rebuilt for twenty years.
+[detail] Город очень старый. Во время войны он был почти весь разрушен, и после войны его строили снова двадцать лет.
+= The city is very old. During the war it was almost entirely destroyed, and after the war it was being rebuilt for twenty years.
 ? What happened after the war?
 + The city was rebuilt over twenty years.
 ~ Building went on in the city.
 - The city was built there for the very first time.
 x The city was left in ruins.
-! «Строили снова» means building again, and «двадцать лет» gives how long it took. The first building was in 1703.
+! «Строили снова» means building again, and «двадцать лет» gives how long it took. The city itself is old.
 
 [infer] — Какой он, твой новый сосед? — Не знаю. Я видел его только со спины: широкие плечи и лысая голова.
 = "What is he like, your new neighbor?" "I don't know. I have only seen him from behind: broad shoulders and a bald head."
@@ -106,7 +106,7 @@ x The city was left in ruins.
 x What his face looks like.
 ! «Только со спины» limits what was seen. The shoulders are broad, not the face; the face was never seen.
 
-[detail] У Маши светлые волосы и карие глаза, как у мамы. А рост у неё папин: она выше всех в классе.
+[detail] У Ма'ши светлые волосы и карие глаза, как у мамы. А рост у неё папин: она выше всех в классе.
 = Masha has fair hair and brown eyes, like her mother. But her height is her father's: she is taller than anyone in the class.
 ? What does Masha have from her father?
 + Her height.
@@ -124,26 +124,26 @@ x Nothing: she takes after her mother in everything.
 x The witness is lying.
 ! Every part of the description is a negation. «То есть» draws the conclusion: nothing was actually remembered.
 
-[num] Брату тридцать два года. Он на шесть лет старше меня, а наша сестра на два года моложе меня.
-= My brother is thirty-two. He is six years older than I am, and our sister is two years younger than I am.
-? How old is the sister?
-+ Twenty-four.
-~ Younger than both of the others.
-- Twenty-six.
-x Thirty.
-! The speaker is thirty-two less six, twenty-six; the sister is two years younger, twenty-four.
+[detail] Брат и сестра родились в один день, но совсем не похожи: он высокий и худой, с тёмными волосами, а она невысокая и светлая. Похожи у них только глаза — серые, как у отца.
+= The brother and sister were born on the same day, but they are not at all alike: he is tall and thin, with dark hair, and she is short and fair. Only their eyes are alike: gray, like their father's.
+? What do the brother and sister have in common?
++ Their gray eyes, which come from their father.
+~ Something about their faces.
+- Their dark hair, which comes from their mother.
+x Their height and build.
+! «Похожи у них только глаза»: everything else differs. The dark hair is his alone, and the mother is not mentioned.
 
-[cause] Дедушка носит очки не для чтения. Читает он прекрасно, а вот далеко видит плохо.
-= Grandfather wears glasses, and not for reading. He reads perfectly well, but he sees badly at a distance.
+[cause] Дедушка прекрасно читает без очков, но далеко видит плохо, поэтому очки он надевает, когда смотрит телевизор или водит машину.
+= Grandfather reads perfectly well without glasses, but he sees badly at a distance, so he puts his glasses on when he watches television or drives.
 ? What does Grandfather need his glasses for?
 + For seeing things far away.
 ~ For a weakness in his sight.
 - For reading.
 x He does not need glasses at all.
-! «Не для чтения» removes the usual reason; «далеко видит плохо» gives the real one.
+! «Поэтому» ties the glasses to his poor distance sight. He reads «без очков».
 
 [tone] — Как я выгляжу? — Как человек, который не спал три ночи. — Спасибо. Я не спал только две.
-= "How do I look?" "Like a man who has not slept for three nights." "Thank you. I have not slept for only two."
+= "How do I look?" "Like a man who has not slept for three nights." "Thanks. It's only been two."
 ? What is the tone of the exchange?
 + Dry humor: an unflattering answer is met with a joke.
 ~ Light-hearted.
@@ -164,7 +164,7 @@ x Fair.
 = Anna and her sister have different eyes: Anna's are blue, like their father's, and her sister's are brown, like their mother's.
 ? Who in the family has brown eyes?
 + The sister and the mother.
-~ Two of the four.
+~ Not Anna.
 - Anna and the father.
 x Everyone.
 ! «У сестры карие, как у матери». Blue belongs to Anna and the father.

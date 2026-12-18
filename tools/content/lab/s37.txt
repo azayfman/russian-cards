@@ -40,7 +40,7 @@
 Трое {суток|сутки} шёл ливень. = The downpour went on for three days and nights.
 Четверо {суток|сутки} спасатели искали пропавших. = For four days and nights the rescuers searched for the missing.
 Купи двое {брюк|брюки}: старые совсем мокрые. = Buy two pairs of trousers: the old ones are wet through.
-В классе лежат трое {ножниц|ножницы|ножницы, ножницам, ножницах}. = There are three pairs of scissors in the classroom.
+В классе лежат трое {ножниц|ножницы|ножницы, но'жницам, но'жницах}. = There are three pairs of scissors in the classroom.
 Пятеро {детей|ребёнок} не пришли в школу из-за гололёда. = Five children did not come to school because of the ice.
 Двое {пассажиров|пассажир} получили травмы. = Two passengers were injured.
 
@@ -99,22 +99,22 @@
 Спасатели быстро {потушили|тушить / потушить} пожар в жилом доме. = The rescuers quickly put out the fire in the apartment building.
 Пожар {тушили|тушить / потушить} всю ночь. = They fought the fire all night.
 Ураган {разрушил|разрушать / разрушить} сто домов. = The hurricane destroyed a hundred houses.
-Ветер {сорвал|срывать / сорвать} крыши с домов. = The wind tore the roofs off the houses.
+За минуту ветер {сорвал|срывать / сорвать} крыши с домов. = In a minute the wind tore the roofs off the houses.
 За ночь уровень воды {поднялся|подниматься / подняться} на два метра. = Overnight the water level rose by two meters.
 Вода медленно {поднималась|подниматься / подняться} три дня. = The water rose slowly for three days.
-Синоптики {предупредили|предупреждать / предупредить} жителей о метели ещё вчера. = The forecasters warned residents of the blizzard yesterday.
+Синоптики {предупредили~предупреждали|предупреждать / предупредить} жителей о метели ещё вчера. = The forecasters warned residents of the blizzard yesterday.
 Всю неделю синоптики {предупреждали|предупреждать / предупредить} о гололёде. = All week the forecasters kept warning of ice.
 Электроснабжение {восстановили|восстанавливать / восстановить} к утру. = Power was restored by morning.
 Линию электропередачи {восстанавливали|восстанавливать / восстановить} двое суток. = They spent two days and nights restoring the power line.
 Сотни людей {остались|оставаться / остаться} без крова. = Hundreds of people were left homeless.
 Туристы {оказались|оказываться / оказаться} в зоне схода лавины. = The tourists found themselves in the path of the avalanche.
-Огонь быстро {распространился|распространяться / распространиться} на соседние дома. = The fire quickly spread to the neighboring houses.
+За полчаса огонь {распространился|распространяться / распространиться} на соседние дома. = Within half an hour the fire spread to the neighboring houses.
 Жителям {пришлось|приходиться / прийтись} срочно уехать из города. = The residents had to leave town in a hurry.
 Каждую весну жителям {приходилось|приходиться / прийтись} уезжать из-за паводка. = Every spring the residents had to leave because of the flooding.
 МЧС {сообщило|сообщать / сообщить} о двух пропавших без вести. = The emergencies ministry reported two people missing.
-Ущерб {составил|составлять / составить} два миллиона рублей. = The damage came to two million rubles.
-Вчера уровень воды {превысил|превышать / превысить} критический. = Yesterday the water level passed the critical mark.
-Непогода {осложнила|осложнять / осложнить} работу спасателей. = The bad weather complicated the rescuers' work.
+Ущерб {составил~составлял|составлять / составить} два миллиона рублей. = The damage came to two million rubles.
+Вчера уровень воды {превысил~превышал|превышать / превысить} критический. = Yesterday the water level passed the critical mark.
+Непогода {осложнила~осложняла|осложнять / осложнить} работу спасателей. = The bad weather complicated the rescuers' work.
 {Предупредите|предупреждать / предупредить} соседей об эвакуации. = Warn the neighbors about the evacuation.
 Не {оставайтесь|оставаться / остаться} в домах у реки. = Do not stay in houses by the river.
 Утром лавина {обрушилась|обрушиваться / обрушиться} на трассу. = In the morning an avalanche came down on the highway.
@@ -141,7 +141,7 @@
 В горах {бушует|бушевать} метель. = A blizzard is raging in the mountains.
 Лесные пожары {бушуют|бушевать} уже неделю. = Forest fires have been raging for a week now.
 Завтра {ожидается|ожидаться} сильный ветер. = A strong wind is expected tomorrow.
-В выходные {ожидаются|ожидаться|ожидается, ожидаюсь, ожидаешься} ливни. = Downpours are expected on the weekend.
+В выходные {ожида'ются|ожидаться|ожидается, ожида'юсь, ожида'ешься} ливни. = Downpours are expected on the weekend.
 Нам {придётся|прийтись} уехать. = We will have to leave.
 Мне {приходится|приходиться} вставать в пять утра. = I have to get up at five in the morning.
 Ущерб {составит|составить} миллион рублей. = The damage will come to a million rubles.

@@ -3,7 +3,7 @@
 ? What advice is given?
 + Either bus five or the metro will do, and the metro is the faster.
 ~ There are two ways to get there.
-- Only bus number five goes there.
+- Only bus number five goes there; the metro does not.
 x It is best to walk.
 ! Two options are named, and «на метро быстрее» ranks them.
 
@@ -16,8 +16,8 @@ x It is best to walk.
 x The airport is close.
 ! The colon introduces the reason. The bus exists: it is what they usually take.
 
-[cause] Я хочу поехать на вокзал, но не могу: моя машина сейчас у брата.
-= I want to go to the station, but I cannot: my brother has my car at the moment.
+[cause] Я хочу поехать на вокзал, но не могу: брат взял мою машину.
+= I want to go to the station, but I cannot: my brother took my car.
 ? Why can the speaker not go to the station?
 + His brother has the car.
 ~ He has no transport just now.
@@ -25,14 +25,14 @@ x The airport is close.
 x The station is closed.
 ! «Хочу… но не могу» separates wish from possibility, and the colon gives the obstacle.
 
-[detail] Библиотека находится справа от банка, а банк — напротив парка.
-= The library is to the right of the bank, and the bank is opposite the park.
+[detail] — Где находится библиотека? — Вот банк. Библиотека справа, а парк слева.
+= "Where is the library?" "Here is the bank. The library is on the right, and the park is on the left."
 ? Where is the library?
 + To the right of the bank.
-~ Near the bank and the park.
-- Opposite the park.
-x Inside the park.
-! «Справа от банка» places the library; «напротив парка» describes the bank.
+~ Next to the bank.
+- To the left of the bank.
+x In the park.
+! «Справа» puts the library on one side of the bank, and «слева» the park on the other.
 
 [cause] На работу Анна ездит на метро, а домой идёт пешком: вечером она любит гулять.
 = Anna goes to work by metro, and walks home: in the evening she likes to walk.
@@ -43,11 +43,29 @@ x Inside the park.
 x She lives next door to her work.
 ! The reason follows the colon. If she lived next door she would not need the metro in the morning.
 
-[detail] Наш город стоит на берегу реки. На одном берегу — старый город, на другом — новые дома и аэропорт.
-= Our city stands on the bank of a river. On one bank is the old town, on the other new houses and the airport.
+[detail] Наш город стоит на реке. На одном берегу — старый город, на другом — новые дома и аэропорт.
+= Our city stands on a river. On one bank is the old town, on the other new houses and the airport.
 ? Where is the airport?
 + On the bank with the new houses, across the river from the old town.
-~ On one of the two banks.
+~ Near the river.
 - In the old town.
 x Far from the river, on the same side as the old town and the station.
 ! «На другом — новые дома и аэропорт»: the airport shares a bank with the new houses.
+
+[num] — Как попасть на вокзал? — Можно на трамвае или на метро. Трамвай идёт час, а метро — двадцать минут.
+= "How do I get to the station?" "You can take the streetcar or the subway. The streetcar takes an hour, and the subway twenty minutes."
+? How much faster is the subway?
++ Forty minutes faster.
+~ A good deal faster.
+- Twenty minutes faster.
+x An hour faster.
+! An hour is sixty minutes; sixty minus twenty is forty. Twenty is the subway's own time.
+
+[ref] Мой брат ездит на работу на трамвае, а сестра — на троллейбусе. Она живёт далеко, он — близко.
+= My brother rides to work on the streetcar, and my sister on the trolley bus. She lives far away, he close by.
+? Who lives far away?
++ The sister, who takes the trolley bus.
+~ Someone who rides to work.
+- The brother, who takes the streetcar.
+x Neither of them.
+! «Она живёт далеко»: «она» is the sister. «Он — близко» is the brother.

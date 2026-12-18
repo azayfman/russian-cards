@@ -1,4 +1,4 @@
-[infer] В рекламе сказано: «Девять из десяти врачей советуют нашу зубную пасту». Ниже мелким шрифтом: «Опрошено десять врачей».
+[infer] В рекламе сказано: «Девять из десяти врачей советуют нашу зубную пасту». Ниже мелким шрифтом: «Опро'шено десять врачей».
 = The advertisement says: "Nine out of ten doctors recommend our toothpaste." Below, in small print: "Ten doctors were surveyed."
 ? What does the small print reveal?
 + The impressive ratio rests on only ten people.
@@ -7,16 +7,16 @@
 x The survey was never carried out.
 ! «Девять из десяти» here is literal: nine individuals. A survey of ten proves almost nothing about doctors in general.
 
-[cause] Опыт не удался не потому, что гипотеза была неверной. Просто в лаборатории на два часа отключили электричество.
-= The experiment failed not because the hypothesis was wrong. It was simply that the electricity in the laboratory was cut off for two hours.
-? Why did the experiment fail?
-+ A power cut interrupted it.
-~ For a technical reason.
-- The hypothesis was wrong.
+[cause] В лаборатории на два часа отключили электричество. В результате опыт, который готовили полгода, придётся начинать сначала, а гипотезу так и не проверили.
+= The power in the laboratory was cut for two hours. As a result the experiment, which had taken half a year to prepare, will have to be started over, and the hypothesis has still not been tested.
+? Why must the experiment be started over?
++ A two-hour power cut interrupted it.
+~ Something outside the experiment went wrong.
+- The hypothesis turned out to be wrong.
 x The equipment was out of date.
-! «Не потому, что гипотеза была неверной» protects the hypothesis; «просто» gives the accidental cause.
+! «В результате» ties the restart to the power cut. «Гипотезу так и не проверили» says the test never happened, not that it failed.
 
-[num] Лекарство помогло шестидесяти пациентам из ста. Но в группе, которая получала пустые таблетки, выздоровели пятьдесят из ста.
+[num] Лекарство помогло шестидесяти пациентам из ста. Но в группе, которая получала таблетки-пустышки, выздоровели пятьдесят из ста.
 = The medicine helped sixty patients out of a hundred. But in the group that received dummy tablets, fifty out of a hundred recovered.
 ? How much of the improvement can be credited to the medicine itself?
 + About ten patients in a hundred.
@@ -26,9 +26,9 @@ x None at all.
 ! Fifty would have recovered anyway, as the dummy group shows; the medicine adds the difference, ten.
 
 [tone] Искусственный интеллект написал за студента реферат. Преподаватель поручил искусственному интеллекту его проверить. Оба получили «отлично». Чему научился студент, пока неясно.
-= Artificial intelligence wrote the student's essay for him. The lecturer had artificial intelligence grade it. Both got "excellent". What the student learned is so far unclear.
+= Artificial intelligence wrote the student's essay for him. The instructor had artificial intelligence grade it. Both got "excellent". What the student learned is so far unclear.
 ? What is the tone of the passage?
-+ Ironic: machines taught and examined each other while the human learned nothing.
++ Ironic: one machine wrote, another graded, and the student learned nothing.
 ~ Critical of how the technology is used.
 - Admiring of the efficiency of a technology that saves both students and teachers time.
 x Neutral: a report on a new method.
@@ -61,8 +61,8 @@ x Scientists make discoveries in a single moment.
 x He stays overnight.
 ! «В тот же день пациент уходит домой». Twenty is the length of the operation in minutes.
 
-[infer] Учёные заметили: в странах, где едят много шоколада, больше нобелевских лауреатов. Журналисты написали: «Шоколад делает людей умнее». Это не одно и то же.
-= Scientists noticed that in countries where a lot of chocolate is eaten there are more Nobel laureates. Journalists wrote: "Chocolate makes people cleverer." These are not the same thing.
+[infer] Учёные заметили: в странах, где едят много шоколада, больше нобе'левских лауреатов. Журналисты написали: «Шоколад делает людей умнее». Это не одно и то же.
+= Scientists noticed that in countries where a lot of chocolate is eaten there are more Nobel laureates. Journalists wrote: "Chocolate makes people smarter." These are not the same thing.
 ? What is wrong with the journalists' version?
 + It turns a link between two figures for whole countries into a cause acting on each person.
 ~ It claims more than the scientists found.

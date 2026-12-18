@@ -89,8 +89,8 @@
 Я думаю {о} школе. = I am thinking about school.
 Что ты знаешь {об} институте? = What do you know about the institute?
 Что ты знаешь {о} гостинице? = What do you know about the hotel?
-Она пишет {об|-|о, обо} Америке. = She is writing about America.
-Она пишет {о|-|об, обо} России. = She is writing about Russia.
+Она пишет {об|-|о, о'бо} Америке. = She is writing about America.
+Она пишет {о|-|об, о'бо} России. = She is writing about Russia.
 Они говорят {об} отце. = They are talking about their father.
 Они говорят {о} маме. = They are talking about Mom.
 Расскажи {об} этом городе. = Tell me about this town.
@@ -98,7 +98,7 @@
 Мы читали {об} истории города. = We read about the history of the town.
 Мы читали {о} новом проспекте. = We read about the new avenue.
 
-# oba | Оба or обе | {Оба} with masculine and neuter, {обе} with feminine: {оба брата}, {обе сестры}. | оба, обе, обо
+# oba | Оба or обе | {Оба} with masculine and neuter, {обе} with feminine: {оба брата}, {обе сестры}. | оба, обе, о'бо
 У меня два брата. {Оба} живут в Москве. = I have two brothers. Both live in Moscow.
 У меня две сестры. {Обе} работают в гостинице. = I have two sisters. Both work at a hotel.
 Мы {оба} изучаем русский язык, — сказал Антон брату. = "We are both studying Russian," Anton said to his brother.
@@ -220,7 +220,7 @@
 Я хожу к врачу {каждый месяц|каждый месяц}. = I go to the doctor's every month.
 Мы ездим на море {каждый год|каждый год}. = We go to the sea every year.
 У нас диктант {каждую пятницу|каждая пятница}. = We have a dictation every Friday.
-Он ходит в спортзал {каждую среду|каждая среда}. = He goes to the gym every Wednesday.
+Он ходит в спортзал {каждую сре'ду|каждая среда}. = He goes to the gym every Wednesday.
 Она читает {каждую ночь|каждая ночь}. = She reads every night.
 Мы видим его {каждый понедельник|каждый понедельник}. = We see him every Monday.
 

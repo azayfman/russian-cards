@@ -25,8 +25,8 @@ x He does not answer.
 x He smokes only at home, never anywhere else.
 ! «Он курит, но не дома»: the answer has two parts, and the second limits the first.
 
-[cause] Анна идёт в библиотеку. Она там в первый раз, поэтому спрашивает, где вход.
-= Anna is walking to the library. It is her first time there, so she asks where the entrance is.
+[cause] Анна идёт в библиотеку. Она идёт туда в первый раз, поэтому спрашивает, где вход.
+= Anna is walking to the library. She is going there for the first time, so she asks where the entrance is.
 ? Why does Anna ask where the entrance is?
 + She has never been to this library before.
 ~ She does not know the building.
@@ -41,13 +41,31 @@ x The library is closed.
 ~ He is only listening.
 - He does not like the film.
 x He does not understand Russian well enough to join in.
-! The colon introduces the reason. He listens, so language is not the trouble.
+! The colon gives the reason: he does not know the film. Nothing suggests a language problem.
 
 [infer] Том — англичанин, а Мария — испанка. Они оба изучают русский язык и вместе говорят только по-русски: Том не знает испанский, а Мария — английский.
 = Tom is English, and Maria is Spanish. They both study Russian and together speak only Russian: Tom does not know Spanish, nor Maria English.
 ? Why do Tom and Maria speak Russian to each other?
 + It is the only language they have in common.
-~ Neither knows the other's language.
+~ Tom does not know Spanish.
 - Their teacher forbids them to use other languages.
 x They are both Russian.
 ! Tom has no Spanish and Maria no English, which leaves the one language both are learning.
+
+[detail] — Можно курить? — Здесь нельзя. Можно там, на улице.
+= "May I smoke?" "Not here. You may over there, outside."
+? Where may one smoke?
++ Outside, over there.
+~ Somewhere other than here.
+- Right here.
+x Nowhere at all.
+! «Здесь нельзя. Можно там, на улице.»
+
+[cause] Курсант говорит по-английски быстро, а по-русски медленно. Он американец.
+= The cadet speaks English fast and Russian slowly. He is an American.
+? Why does the cadet speak English faster?
++ English is his own language.
+~ He knows English better.
+- He speaks Russian better than English.
+x He does not speak English.
+! He is «американец», so English is his own language; Russian he still speaks «медленно».

@@ -1,6 +1,6 @@
-[num] Площадь озера — тридцать тысяч квадратных километров, а глубина доходит до полутора километров. В нём находится пятая часть всей пресной воды планеты.
-= The lake's area is thirty thousand square kilometers, and its depth reaches a kilometer and a half. It holds a fifth of all the planet's fresh water.
-? What share of the world's fresh water is in the lake?
+[num] Площадь озера — тридцать тысяч квадратных километров, а глубина доходит до полутора километров. В нём находится пятая часть пресной воды всех озёр планеты.
+= The lake's area is thirty thousand square kilometers, and its depth reaches a kilometer and a half. It holds a fifth of the fresh water in all the planet's lakes.
+? What share of the fresh water in the world's lakes is in this one?
 + Twenty percent.
 ~ A large part.
 - Five percent.
@@ -16,7 +16,7 @@ x Thirty percent.
 x It has a large population.
 ! «Но» turns from the worthless island to what comes with it: the sea, and the gas beneath it.
 
-[cause] Северный порт не замерзает, хотя находится за Полярным кругом. Причина — тёплое течение, которое приходит сюда из Атлантики.
+[cause] Северный порт не замерзает, хотя находится за Полярным кругом. Причина — тёплое течение, которое приходит сюда из Атла'нтики.
 = The northern port does not freeze, although it lies beyond the Arctic Circle. The reason is a warm current that comes here from the Atlantic.
 ? Why does the port stay free of ice?
 + A warm current from the Atlantic reaches it.
@@ -34,7 +34,7 @@ x Icebreakers keep it open.
 x Two.
 ! «Ещё с двумя» adds two to the five. Five counts only the land borders.
 
-[tone] На картах обеих стран эти горы закрашены своим цветом. Картографы, видимо, единственные, кто уже решил этот спор, — причём дважды.
+[tone] На картах обеих стран эти горы закра'шены своим цветом. Картографы, видимо, единственные, кто уже решил этот спор, — причём дважды.
 = On the maps of both countries these mountains are colored in each one's own color. The map-makers, it seems, are the only people who have already settled this dispute, and twice over at that.
 ? What is the tone of the second sentence?
 + Ironic: each side has "settled" the dispute in its own favor, so nothing is settled.
@@ -61,11 +61,11 @@ x The city shares the river fairly with a neighboring city downstream.
 x Countries should stop extracting oil.
 ! «Принято думать… История показывает другое» overturns the common view. No call to stop extraction is made.
 
-[seq] Сначала геологи нашли на шельфе нефть. Через год на остров, о котором двадцать лет никто не вспоминал, заявили права сразу три государства.
-= First geologists found oil on the shelf. A year later three states at once laid claim to an island that no one had remembered for twenty years.
-? What prompted the three states to claim the island?
-+ The discovery of oil on the shelf a year earlier.
-~ A change in the island's value.
-- Twenty years of dispute over it.
-x The arrival of settlers.
-! «Сначала… Через год…» ties the claims to the discovery; for twenty years before that nobody cared.
+[num] Самолёт вылетел из Москвы в восемь утра по московскому времени и летел девять часов. Когда он приземлился во Владивостоке, там была уже полночь.
+= The plane left Moscow at eight in the morning Moscow time and flew for nine hours. When it landed in Vladivostok, it was already midnight there.
+? How many hours ahead of Moscow is Vladivostok?
++ Seven.
+~ Several.
+- Nine.
+x Seventeen.
+! Eight plus nine is five in the afternoon in Moscow, and midnight in Vladivostok is seven hours later. Nine is the length of the flight; seventeen is the Moscow time at landing.

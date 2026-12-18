@@ -1,16 +1,16 @@
 // The Texts section: sentence drills, quick reads and reading analysis. Its progress is kept apart from the cards.
-import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, dkey, fmtSec, fmtN, pct, CUT } from './util.js';
+import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, norm, headword, dkey, dayAdd, fmtSec, fmtN, pct, CUT, debounce } from './util.js';
 import { trLabRow } from './translate.js';
-import { S, ST, META, save, setS, logDay } from './store.js';
-import { REV, THEM0, CUSTOM0, lessonName } from './data.js';
-import { levels, stage, moveStage, sentenceKey, explain } from './adaptive.js';
-import { track, undoTrack, lemmaCard } from './learning.js';
+import { S, ST, META, save, setS, logDay, idbGet, idbSet } from './store.js';
+import { REV, THEM0, CUSTOM0, lessonName, CARDS, loadDict } from './data.js';
+import { levels, stage, moveStage, sentenceKey, explain, hintKind } from './adaptive.js';
+import { track, undoTrack, lemmaCard, evidence } from './learning.js';
 import { beginStep, answerStep, remaining } from './checkpoint.js';
 import { newCustom } from './browse.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice } from './audio.js';
-import { addXP, celebQ, streak, grantFreeze } from './game.js';
+import { addXP, celebQ, streak, grantFreeze, questEvent, checkAch } from './game.js';
 import { sheet, sheetUpdate, closeSheets, sheetOpen, modal, closeModal, toast, flash, confetti, pulse, sparkAt, tog, seg, sheetHead } from './ui.js';
-import { showCeleb, PRAISE } from './session.js';
+import { showCeleb, PRAISE, announce } from './session.js';
 
 export const labHooks = { refresh() { }, tab() { return ''; } };
 export const QTYPES = ['Main idea', 'Detail', 'Inference', 'Cause and effect', 'Purpose', 'Tone and attitude', 'Meaning in context', 'Order and time', 'Who or what is meant', 'Numbers and amounts'];
@@ -51,18 +51,29 @@ function sane(j) {
     const [f,id]=k.split(':');
     if (FKEY.test(f) && /^[\w-]{4}$/.test(id) && Number.isFinite(t)) o.changed[k]=t;
   }
-  if (Array.isArray(j.ex)) o.ex = j.ex.filter(saneEx).slice(-60);
+  if (Array.isArray(j.ex)) o.ex = j.ex.filter(saneEx).map(cleanEx).slice(-60);
   if (nums(j.lis, 4)) o.lis = j.lis.slice(0, 4).map(x => Math.max(0, Math.round(x)));
   return o;
 }
 const pairs = (x, re) => obj(x) && Object.keys(x).every(k => re.test(k) && nums(x[k], 2));
 const saneEx = e => obj(e) && typeof e.t === 'number' && isFinite(e.t) && typeof e.secs === 'number' && isFinite(e.secs) && (e.f === 'mix' || (typeof e.f === 'string' && FKEY.test(e.f))) && typeof e.est === 'string' && /^(0|x1|x1p|x2|x2p|x3)$/.test(e.est) && pairs(e.lv, /^x[123]p?$/) && pairs(e.ty, /^\d$/);
+// Optional parts of a sitting: blanks, time ran out, passages repeated, and what was picked (so it can be reviewed again). A bad one is dropped, not the sitting.
+const okPart = p => Array.isArray(p) && p.length === 5 && FKEY.test(p[0]) && /^[\w-]{4}$/.test(p[1]) && /^x[123]p?$/.test(p[2]) && Array.isArray(p[3]) && p[3].every(x => x === null || (Number.isInteger(x) && x >= 0 && x < 4)) && Array.isArray(p[4]) && p[4].length === p[3].length && p[4].every(o => Array.isArray(o) && o.length === 4 && [0, 1, 2, 3].every(r => o.includes(r)));
+function cleanEx(e) { const o = { t: e.t, secs: e.secs, f: e.f, est: e.est, lv: e.lv, ty: e.ty }; for (const k of ['bl', 'up', 'rep']) if (Number.isInteger(e[k]) && e[k] > 0) o[k] = e[k]; if (Array.isArray(e.parts) && e.parts.length && e.parts.every(okPart)) o.parts = e.parts; return o; }
 // A missed sentence with no day of its own (missed before the schedule existed, or while it was switched off) is due at once.
 function adopt() { const d = dn(); for (const f in LB.miss) if (f[0] === 's') for (const id of ids(LB.miss[f])) LB.due[f + ':' + id] ??= [d, 0]; }
 export let LB = fresh();
 try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.v === 1) LB = sane(j); } catch (e) { }
-let saveT = 0, SETS = {};
-function flushLab() { clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(LB)); } catch (e) { window.dispatchEvent(new CustomEvent('rc-storage-full')); } }
+// SAVED is what storage holds: an unchanged store is never written, so an idle second tab or an unreadable store cannot erase newer progress.
+let saveT = 0, SETS = {}, SAVED = JSON.stringify(LB);
+// A second copy in IndexedDB, as the cards have: if the browser clears localStorage alone, Texts progress and an unfinished exam come back.
+const mirrorLab = debounce(() => { let x = null; try { x = localStorage.getItem('rc3x'); } catch (e) { } idbSet('lab', JSON.stringify({ lb: SAVED, x })); }, 4000);
+function flushLab() { clearTimeout(saveT); const j = JSON.stringify(LB); if (j === SAVED) return; try { localStorage.setItem(KEY, j); SAVED = j; mirrorLab(); } catch (e) { window.dispatchEvent(new CustomEvent('rc-storage-full')); } }
+if (localStorage.getItem(KEY) == null) idbGet('lab').then(v => {
+  let j = null; try { j = JSON.parse(v || 'null'); } catch (e) { } if (!obj(j) || localStorage.getItem(KEY) != null) return;
+  try { const lb = JSON.parse(j.lb || 'null'); if (lb && lb.v === 1) labImport(lb, !Object.keys(LB.seen).length && !Object.keys(LB.pass).length && !LB.ex.length); if (j.x && localStorage.getItem('rc3x') == null) localStorage.setItem('rc3x', j.x); } catch (e) { }
+  if (labHooks.tab() === 'lab' && !LS) renderLab();
+}).catch(() => { });
 const persist = () => { clearTimeout(saveT); saveT = setTimeout(flushLab, 400); };
 window.addEventListener('pagehide', () => { flushLab(); exSave(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { flushLab(); exSave(); } });
 const tk = (n, key) => n + ':' + key;
@@ -70,7 +81,8 @@ const ids = s => { const o = []; for (let i = 0; i + 4 <= (s || '').length; i +=
 adopt();
 const seenOf = f => SETS['s' + f] ??= new Set(ids(LB.seen[f]));
 const missOf = f => SETS['m' + f] ??= new Set(ids(LB.miss[f]));
-function markSeen(f, id) { const s = seenOf(f); if (s.has(id)) return; s.add(id); LB.seen[f] = (LB.seen[f] || '') + id; }
+// The string keeps the order of the last sighting: an item answered again moves to the end, so its front is always what was practised longest ago.
+function markSeen(f, id) { const s = seenOf(f); if (s.has(id)) { const a = ids(LB.seen[f]).filter(x => x !== id); a.push(id); LB.seen[f] = a.join(''); return; } s.add(id); LB.seen[f] = (LB.seen[f] || '') + id; }
 function setMiss(f, id, on) { const s = missOf(f);
   if (on || s.has(id)) LB.changed[f+':'+id]=Date.now();
   if (on === s.has(id)) return; on ? s.add(id) : s.delete(id); LB.miss[f] = [...s].join(''); }
@@ -105,7 +117,12 @@ export function labImport(j, replace) {
   }
   adopt(); SETS = {}; flushLab();
 }
-export function labReset() { delete META.stages; save(); LB = fresh(); SETS = {}; flushLab(); exDrop(); }
+// A reset also clears what Texts wrote into the shared evidence: its grammar, reading and listening topics and their notebook entries.
+const LABTOPIC = /^(grammar|text|ear)\|/;
+export function labReset() {
+  delete META.stages; META.stagesReset = Date.now(); const ev = evidence(); for (const k in ev.topics) if (LABTOPIC.test(k)) delete ev.topics[k]; ev.misses = ev.misses.filter(m => !LABTOPIC.test(m.topic || ''));
+  save(); LB = fresh(); SETS = {}; flushLab(); exDrop(); try { localStorage.removeItem(PKEY); } catch (e) { }
+}
 
 // ---------------------------------------------------------------- content
 let IX = null; const FILES = {};
@@ -145,46 +162,51 @@ const dueKeys = () => { if (!S.labSched) return []; const d = dn(); return Objec
 function nextDue() { let m = Infinity; for (const k in LB.due) m = Math.min(m, LB.due[k][0]); const n = m - dn(); return !isFinite(m) ? '' : n <= 1 ? 'The next ones return tomorrow.' : `The next ones return in ${n} days.`; }
 // Right again: the sentence returns after a longer gap, and after the last gap it is learned.
 function schedRight(f, id) { const k = f + ':' + id, r = S.labSched && LB.due[k]; if (r && r[0] > dn()) return; if (r && r[1] + 1 < IVL.length) { LB.due[k] = [dn() + IVL[r[1] + 1], r[1] + 1]; LB.changed[k]=Date.now(); } else { delete LB.due[k]; setMiss(f, id, false); } }
-async function dueItems(max) { const out = []; for (const k of shuffle(dueKeys())) { if (out.length >= max) break; const [f, id] = k.split(':'), d = await file(f), it = d && d.items.find(i => i[0] === id); if (it) out.push({ f, n: d.n, it, tag: d.tags[it[1]], due: true }); } return out; }
+async function dueItems(max, ls) { const out = [], only = ls && new Set(ls.map(n => 's' + n)); for (const k of shuffle(dueKeys())) { if (out.length >= max) break; if (only && !only.has(k.split(':')[0])) continue; const [f, id] = k.split(':'), d = await file(f), it = d && d.items.find(i => i[0] === id); if (it) out.push({ f, n: d.n, it, tag: d.tags[it[1]], due: true }); } return out; }
 
 // ---------------------------------------------------------------- listening: the text is spoken a sentence at a time
 const SP = { tok: 0, on: false, part: false, i: 0, list: [], keys: [], turn: [], plays: 0 };
-const sents = t => { const out = []; let cur = ''; for (const w of String(t).trim().split(/\s+/)) { cur += (cur ? ' ' : '') + w; if (/[.!?…]["»”)]*$/.test(w)) { out.push(cur); cur = ''; } } if (cur) out.push(cur); return out; };
+// A sentence ends at . ! ? or … only where the next word starts a new one: «…», she said and a mid-sentence ellipsis stay whole.
+const sents = t => { const out = [], ws = String(t).trim().split(/\s+/); let cur = ''; ws.forEach((w, i) => { cur += (cur ? ' ' : '') + w; const nx = ws[i + 1]; if (/[.!?…]["»”)]*$/.test(w) && (nx == null || /^["«“(—–-]*[А-ЯЁA-Z0-9]/.test(nx))) { out.push(cur); cur = ''; } }); if (cur) out.push(cur); return out; };
 // A conversation is read by one voice, so each change of speaker gets a longer pause and a different pitch. turn: whose line a sentence belongs to (-1 for plain narration).
 function spLoad(list, keys, turn) {
   spHalt(); list = list.filter(Boolean); if (!turn) { let k = -1; turn = list.map(t => { if (/^[—–]/.test(plain(t).trim())) k++; return k; }); }
-  Object.assign(SP, { part: false, i: 0, list, keys: keys || [], turn, plays: 0 });
+  Object.assign(SP, { part: false, i: 0, list, keys: keys || [], turn, plays: 0, paid: false, started: false });
 }
 let spWake = null, SPOKE = false;      // SPOKE: the reader has started a play by hand, so the voice is allowed to start by itself from now on
 function wakeOn() { try { if (!spWake && navigator.wakeLock) navigator.wakeLock.request('screen').then(x => { if (SP.on && !spWake) spWake = x; else x.release(); }).catch(() => { }); } catch (e) { } }
 function wakeOff() { try { spWake && spWake.release(); } catch (e) { } spWake = null; }
-function spHalt() { SP.tok++; wakeOff(); if (SP.on) { SP.on = false; stopSpeak(); } }
-function spJump(i) { const was = SP.on; spHalt(); SP.part = true; SP.i = clamp(i, 0, Math.max(0, SP.list.length - 1)); spDraw(); if (was) { const tok = SP.tok; setTimeout(() => { if (tok === SP.tok && LS) spRun(SP.i); }, 160); } }
+function spHalt() { SP.tok++; SP.pend = false; wakeOff(); if (SP.on) { SP.on = false; stopSpeak(); } }
+// A second tap on Back while the first is still waiting to resume steps back again, and the play goes on.
+function spJump(i) { const was = SP.on || SP.pend; spHalt(); SP.part = true; SP.i = clamp(i, 0, Math.max(0, SP.list.length - 1)); spDraw(); if (was) { SP.pend = true; const tok = SP.tok; setTimeout(() => { if (tok === SP.tok && LS) { SP.pend = false; spRun(SP.i); } }, 160); } }
 document.addEventListener('visibilitychange', () => { if (document.hidden && SP.on) { spHalt(); spDraw(); } });      // the phone was locked or the app left: the play is paused, not lost
 // Once the answers are in, the passage can be heard as often as wanted.
 const spLimit = () => !LS || LS.fin || (LS.mode === 'quick' && LS.cur && LS.cur.done) ? 0 : S.labPlays;
+// A play counts only once the voice has really started: a refused voice, or one that stays silent for five seconds, gives the play back.
+function spRefund() { if (SP.paid) { SP.plays = Math.max(0, SP.plays - 1); SP.paid = false; } SP.part = false; SP.i = 0; toast('The voice did not start', 'Tap play once more', 'info'); }
 async function spRun(from) {
-  const tok = ++SP.tok, t0 = Date.now(); SP.on = true; SP.part = true; wakeOn();      // the screen must not lock in the middle of a passage
+  const tok = ++SP.tok; SP.on = true; SP.part = true; SP.started = false; wakeOn();      // the screen must not lock in the middle of a passage
+  setTimeout(() => { if (tok === SP.tok && SP.on && !SP.started) { spHalt(); spRefund(); spDraw(); } }, 5000);
   for (let i = from; i < SP.list.length; i++) {
     SP.i = i; spDraw(); const t = SP.list[i], who = SP.turn[i], next = SP.turn[i + 1];
-    await speak(t, { force: true, tts: true, rate: S.labSlow ? .8 : 1, pitch: who >= 0 && who % 2 ? .8 : 1, max: 5000 + t.length * 260 });
+    await speak(t, { force: true, tts: true, rate: S.labSlow ? .8 : 1, pitch: who >= 0 && who % 2 ? .8 : 1, max: 5000 + t.length * 260, onstart: () => { if (tok === SP.tok) { SP.started = true; SP.paid = false; } } });
     if (tok !== SP.tok) return; await new Promise(r => setTimeout(r, next != null && next !== who ? 700 : 240)); if (tok !== SP.tok) return;
   }
   SP.on = false; SP.part = false; SP.i = 0; wakeOff();
-  if (Date.now() - t0 < 320 * (SP.list.length - from)) { SP.plays = Math.max(0, SP.plays - 1); toast('The voice did not start', 'Tap play once more', 'info'); }      // the speech was refused, so the play is not counted
+  if (!SP.started) spRefund();
   spDraw();
 }
 function spToggle(auto) {
-  if (SP.on) { if (spLimit()) { toast('No pausing when plays are limited', 'As in the exam', 'info'); return; } spHalt(); sfx('tap'); return spDraw(); }
+  if (SP.on) { if (spLimit() && SP.started) { toast('No pausing when plays are limited', 'As in the exam', 'info'); return; } spHalt(); sfx('tap'); if (!SP.started && SP.paid) { SP.plays = Math.max(0, SP.plays - 1); SP.paid = false; } return spDraw(); }      // a voice that never started can always be stopped, and costs no play
   if (!SP.list.length) return;
   if (auto && (!SPOKE || spLimit())) return;      // the first play of a visit needs a tap, and a limited play is never spent for the reader
   if (noRuVoice()) { if (!auto) { toast('No Russian voice on this device', 'On an iPhone: Settings, Accessibility, Spoken Content, Voices', 'info'); sfx('err'); } return; }
-  if (!SP.part) { const lim = spLimit(); if (lim && SP.plays >= lim) { toast(lim === 1 ? 'It plays once only' : 'Both plays are used', 'Answer from what you heard', 'info'); sfx('err'); return; } SP.plays++; SP.i = 0; }
+  if (!SP.part) { const lim = spLimit(); if (lim && SP.plays >= lim) { toast(lim === 1 ? 'It plays once only' : 'Both plays are used', 'Answer from what you heard', 'info'); sfx('err'); return; } SP.plays++; SP.paid = true; SP.i = 0; }
   if (!auto) SPOKE = true; actx(); spRun(SP.i);
 }
 function spDraw() {
   const b = $('#lplb'); if (!b) return; const n = SP.list.length, lim = spLimit(), left = lim ? Math.max(0, lim - SP.plays) : 0, spent = !!lim && !SP.part && !left;
-  b.innerHTML = ic(SP.on ? (lim ? 'volume' : 'pause') : 'play', 'fill'); b.setAttribute('aria-label', SP.on ? (lim ? 'Playing' : 'Pause') : 'Play'); b.disabled = spent;
+  b.innerHTML = SP.on && !lim ? ic('pause') : ic(SP.on ? 'volume' : 'play', 'fill');      // the pause glyph is two strokes, which a filled icon would not draw b.setAttribute('aria-label', SP.on ? (lim ? 'Playing' : 'Pause') : 'Play'); b.disabled = spent;
   $('#lplt').textContent = SP.on ? `Sentence ${SP.i + 1} of ${n}` : SP.part ? `Paused at sentence ${SP.i + 1} of ${n}` : spent ? 'No plays left' : SP.plays ? 'Play it again' : 'Tap to listen';
   $('#lpls').textContent = lim ? (left ? `${left} play${left > 1 ? 's' : ''} left` : SP.part ? 'This is the last play' : 'Answer from what you heard') : SP.plays ? `Played ${SP.plays} time${SP.plays > 1 ? 's' : ''}` : `${n} sentence${n > 1 ? 's' : ''}`;
   $('#lplf').style.width = (SP.on || SP.part ? (SP.i + (SP.on ? .5 : 0)) / Math.max(1, n) * 100 : 0) + '%';
@@ -197,10 +219,11 @@ const playerH = mini => `<div class="lplayer${mini ? ' mini' : ''}"><button clas
 // ---------------------------------------------------------------- the mock exam: what it is built from, and where an unfinished one is kept
 const LVK = LEVELS.map(l => l[0]);
 const estName = k => k === '0' ? 'Below 1' : (LEVELS.find(l => l[0] === k) || ['', k])[1];
-const XKEY = 'rc3x';
+const XKEY = 'rc3x', PKEY = 'rc3p';      // an unfinished exam; a passage with answers not yet submitted
 function exSave() {
   const s = LS, ex = s && s.ex; if (!ex || s.fin) return;
-  try { localStorage.setItem(XKEY, JSON.stringify({ v: 1, form: ex.form, pi: ex.pi, used: Math.round(ex.used), limit: ex.limit, t: Date.now(), parts: ex.parts.map(p => [p.f, p.P.id, p.lv, p.pick, p.ord, p.struck.map(x => [...x])]) })); } catch (e) { }
+  try { localStorage.setItem(XKEY, JSON.stringify({ v: 1, form: ex.form, pi: ex.pi, used: Math.round(ex.used), limit: ex.limit, rep: ex.rep || 0, t: Date.now(), parts: ex.parts.map(p => [p.f, p.P.id, p.lv, p.pick, p.ord, p.struck.map(x => [...x])]) })); } catch (e) { }
+  mirrorLab();
 }
 function exSaved() {
   try {
@@ -209,17 +232,27 @@ function exSaved() {
   } catch (e) { }
   return null;
 }
-function exDrop() { try { localStorage.removeItem(XKEY); } catch (e) { } }
-// Which exam comes next: a prepared form not yet taken, then one put together from unread ladder passages, then the form taken longest ago.
+function exDrop() { try { localStorage.removeItem(XKEY); } catch (e) { } mirrorLab(); }
+// A sitting with more than a third of its questions blank gives no level, does not use up its form, and is left out of "last time".
+const exSum = e => { let b = 0, n = 0; for (const k in e.lv) { b += e.lv[k][0]; n += e.lv[k][1]; } return [b, n]; };
+const exCounts = e => !(e.bl > exSum(e)[1] / 3);
+const exLast = () => LB.ex.filter(e => exCounts(e) && !e.rep).pop();
+const XWANT = { x1: 6, x1p: 6, x2: 7, x2p: 5, x3: 6 };      // questions per level on the prepared forms
+// Which exam comes next: a prepared form not yet taken, then one put together from the ladder, about as long as a form. A level whose
+// passages are all read lends the one read longest ago; only when most levels have run out does the form taken longest ago come back.
 function exPlan() {
   if (!IX) return null;
-  const forms = Object.keys(IX.e).sort((a, b) => a - b).map(n => 'e' + n), took = f => LB.ex.reduce((a, e) => e.f === f ? Math.max(a, e.t) : a, 0), open = forms.filter(f => !took(f));
+  const forms = Object.keys(IX.e).sort((a, b) => a - b).map(n => 'e' + n), took = f => LB.ex.reduce((a, e) => e.f === f && exCounts(e) ? Math.max(a, e.t) : a, 0), open = forms.filter(f => !took(f));
   if (open.length) return { form: open[0], kind: 'new', left: open.length };
-  const want = { x1: 2, x1p: 2, x2: 2, x2p: 1, x3: 1 }, list = [];
-  for (const k of LVK) for (const p of (IX.p[k] || []).filter(p => !LB.pass['p' + k + ':' + p[0]]).slice(0, want[k])) list.push(['p' + k, p[0], k]);
-  if (LVK.every(k => list.some(x => x[2] === k))) return { form: 'mix', kind: 'mix', list };
+  const list = []; let rep = 0;
+  for (const k of LVK) {
+    const all = IX.p[k] || [], when = p => (LB.pass['p' + k + ':' + p[0]] || [0, 0, 0])[2], un = all.filter(p => !LB.pass['p' + k + ':' + p[0]]);
+    const pool = un.length ? un : all.slice().sort((a, b) => when(a) - when(b)).slice(0, 1); if (!un.length && all.length) rep++;
+    let q = 0; for (const p of pool) if (!q || Math.abs(q + p[4] - XWANT[k]) < Math.abs(q - XWANT[k])) { list.push(['p' + k, p[0], k]); q += p[4]; }
+  }
+  if (LVK.every(k => list.some(x => x[2] === k)) && (rep < 3 || !forms.length)) return { form: 'mix', kind: 'mix', list, rep };
   if (forms.length) return { form: forms.slice().sort((a, b) => took(a) - took(b))[0], kind: 'again' };
-  return list.length >= 3 ? { form: 'mix', kind: 'mix', list } : null;
+  return list.length >= 3 ? { form: 'mix', kind: 'mix', list, rep } : null;
 }
 
 // ---------------------------------------------------------------- the Texts screen
@@ -237,7 +270,7 @@ export function renderLab() {
   const pT = pl.reduce((a, n) => a + (IX.p[n] || []).length, 0), pD = pl.reduce((a, n) => a + doneIn('p' + n, (IX.p[n] || []).length), 0);
   const xs = LEVELS.map(l => (IX.p[l[0]] || []).length), xT = xs.reduce((a, b) => a + b, 0), xD = LEVELS.reduce((a, l, i) => a + doneIn('p' + l[0], xs[i]), 0);
   const d = LB.day[dkey()], sm = missCount('s'), qm = missCount('q'), dueN = dueKeys().length;
-  const lT = LVK.reduce((a, k) => a + (IX.l[k] || []).length, 0), lD = LVK.reduce((a, k) => a + doneIn('l' + k, (IX.l[k] || []).length), 0), sv = exSaved(), lastEx = LB.ex[LB.ex.length - 1], canEx = !!(sv || exPlan());
+  const lT = LVK.reduce((a, k) => a + (IX.l[k] || []).length, 0), lD = LVK.reduce((a, k) => a + doneIn('l' + k, (IX.l[k] || []).length), 0), sv = exSaved(), lastEx = exLast(), plan = exPlan(), canEx = !!(sv || plan);
   const weak = weakTags(sl).slice(0, 3);
   el.innerHTML = top + `<button class="panel deckrow" data-act="labScope"><div><b>${esc(st[0])}</b><small>${esc(st[1])}</small></div>${ic('sliders')}</button>
   <section class="hero" style="margin-top:12px"><div class="hgrid"><div><h2>Sentence drills</h2><p class="sub">Fill in the ending or the verb form. ${sT ? `${fmtN(sT - sD)} of ${fmtN(sT)} still new` : 'No sentences for this lesson yet'}</p></div>${ring(sT ? sD / sT : 0, 'done')}</div>
@@ -253,7 +286,7 @@ export function renderLab() {
   <div class="modes"><button class="mode" data-act="labGo" data-m="quick" data-hear="1"${qT ? '' : ' disabled'}><i>${ic('ear')}</i><b>Quick listen</b><small>${qT ? `A short text by ear, one question · ${qT - qD} of ${qT} new` : 'None for this lesson yet'}</small></button>
    <button class="mode" data-act="labHear"${lT ? '' : ' disabled'}><i>${ic('volume')}</i><b>Passages by ear</b><small>${lT ? `Spoken once or more, text hidden until you answer · ${lT - lD} unheard` : 'No listening passages yet'}</small></button></div>
   <h2 class="sec"><span>Exam</span></h2>
-  <button class="panel deckrow" data-act="labExam"${canEx ? '' : ' disabled'}><div><b>${sv ? 'Mock exam in progress' : 'Mock reading exam'}</b><small>${sv ? `${sv.parts.reduce((a, x) => a + x[3].filter(v => v != null).length, 0)} answered so far · tap to pick it up again` : `Unseen passages from level 1 up to 3, marked only at the end${lastEx ? ` · last time: ${estName(lastEx.est) === 'Below 1' ? 'below level 1' : 'level ' + estName(lastEx.est)}` : ''}`}</small></div>${ic('award')}</button>
+  <button class="panel deckrow" data-act="labExam"${canEx ? '' : ' disabled'}><div><b>${sv ? 'Mock exam in progress' : 'Mock reading exam'}</b><small>${sv ? `${sv.parts.reduce((a, x) => a + x[3].filter(v => v != null).length, 0)} answered so far · tap to pick it up again` : `${plan && plan.kind === 'again' ? 'A practice repeat of a form you have taken' : 'Unseen passages from level 1 up to 3'}, marked only at the end${lastEx ? ` · last time: ${estName(lastEx.est) === 'Below 1' ? 'below level 1' : 'level ' + estName(lastEx.est)}` : ''}`}</small></div>${ic('award')}</button>
   ${d ? `<h2 class="sec"><span>Today in this section</span></h2><div class="sgrid" style="margin:0"><div><b>${d[0]}</b><small>sentences${d[0] ? ' · ' + pct(d[1], d[0]) + '%' : ''}</small></div><div><b>${d[2] + d[4]}</b><small>questions${d[2] + d[4] ? ' · ' + pct(d[3] + d[5], d[2] + d[4]) + '% best' : ''}</small></div><div><b>${Math.round(d[6] / 60)}</b><small>minutes</small></div></div>` : ''}
   ${weak.length ? `<h2 class="sec"><span>Weak spots</span><button data-act="labTopics">All points</button></h2><div class="grp">${weak.map(t => tagRow(t)).join('')}</div>` : ''}
   <h2 class="sec"><span>Know the questions</span></h2><div class="grp"><button class="row" data-act="labGuide"><i class="lead">${ic('compass')}</i><span>How to read for the best answer<small>What the four choices are doing, and how to tell them apart</small></span>${ic('next')}</button><button class="row" data-act="labStats"><i class="lead">${ic('chart')}</i><span>Your reading profile<small>${profileLine()}</small></span>${ic('next')}</button></div>`;
@@ -309,13 +342,14 @@ function hearSheet(upd) {
   upd ? sheetUpdate(html) : sheet(html, () => labHooks.refresh());
 }
 const exDate = t => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
-const exSum = e => { let b = 0, n = 0; for (const k in e.lv) { b += e.lv[k][0]; n += e.lv[k][1]; } return [b, n]; };
-const exRow = e => { const [b, n] = exSum(e); return `<div class="row"><span>${exDate(e.t)}<small>${b} of ${n} best · ${fmtSec(e.secs)} · ${e.f === 'mix' ? 'from the ladder' : 'form ' + esc(e.f.slice(1))}</small></span><b>${estName(e.est)}</b></div>`; };
+// A past sitting: what kind it was, and a tap opens its result and review again.
+const exTags = e => [e.f === 'mix' ? 'from the ladder' : 'form ' + esc(e.f.slice(1)), e.up && 'time ran out', e.rep && (e.f !== 'mix' ? 'practice repeat' : e.rep + ' read before'), !exCounts(e) && 'not enough answered'].filter(Boolean).join(' · ');
+const exRow = e => { const [b, n] = exSum(e), body = `<span>${exDate(e.t)}<small>${b} of ${n} best · ${fmtSec(e.secs)} · ${exTags(e)}</small></span><b>${exCounts(e) ? estName(e.est) : '—'}</b>`; return e.parts ? `<button class="row" data-act="labExPast" data-t="${e.t}">${body}</button>` : `<div class="row">${body}</div>`; };
 function examSheet(upd) {
   const sv = exSaved(), plan = exPlan(), nF = Object.keys(IX.e).length;
-  const what = !plan ? 'Nothing is left to build an exam from.' : plan.kind === 'new' ? `${plan.left} of ${nF} prepared form${nF > 1 ? 's' : ''} still unseen. Their passages appear nowhere else in the app.` : plan.kind === 'mix' ? 'You have taken every prepared form. This exam is put together from ladder passages you have not read yet.' : 'Nothing unseen is left, so this repeats the form you took longest ago.';
+  const what = !plan ? 'Nothing is left to build an exam from.' : plan.kind === 'new' ? `${plan.left} of ${nF} prepared form${nF > 1 ? 's' : ''} still unseen. Their passages appear nowhere else in the app.` : plan.kind === 'mix' ? `You have taken every prepared form. This exam is put together from ladder passages ${plan.rep ? `you have not read yet, with ${plan.rep} you read longest ago where a level has run out` : 'you have not read yet'}.` : 'Nothing unseen is left, so this repeats the form you took longest ago. It is marked as a practice repeat.';
   const html = `${sheetHead('Mock reading exam', '')}<p class="note" style="margin:-6px 4px 12px">Passages that climb from level 1 to level 3, about thirty questions. No hints, no English and no marking until the end. Then an estimated level, and where the points went.</p>
-  ${sv ? `<div class="panel exgo"><b>An exam is in progress</b><small>${sv.parts.reduce((a, x) => a + x[3].filter(v => v != null).length, 0)} of ${sv.parts.reduce((a, x) => a + x[3].length, 0)} answered · ${fmtSec(sv.used)} used${sv.limit ? ' of ' + fmtSec(sv.limit) : ''}</small><div class="frow"><button class="btn s" data-act="labExDrop">Discard it</button><button class="btn p" data-act="labExGo" data-resume="1">${ic('play', 'fill')}Pick it up</button></div></div>` : `<div class="grp">${seg('labExamMin', 'Time limit', 'The real exam allows about three minutes a question', [[45, '45 min'], [60, '60 min'], [90, '90 min'], [0, 'None']])}</div><p class="note" style="margin:10px 4px 0">${what}</p>
+  ${sv ? `<div class="panel exgo"><b>An exam is in progress</b><small>${sv.parts.reduce((a, x) => a + x[3].filter(v => v != null).length, 0)} of ${sv.parts.reduce((a, x) => a + x[3].length, 0)} answered · ${fmtSec(sv.used)} used${sv.limit ? ' of ' + fmtSec(sv.limit) : ''}</small><div class="frow"><button class="btn s" data-act="labExDrop">Discard it</button><button class="btn p" data-act="labExGo" data-resume="1">${ic('play', 'fill')}Pick it up</button></div></div>` : `<div class="grp">${seg('labExamMin', 'Time limit', 'For thirty questions: 60 minutes is two a question, 90 minutes three', [[45, '45 min'], [60, '60 min'], [90, '90 min'], [0, 'None']])}</div><p class="note" style="margin:10px 4px 0">${what}</p>
   <div class="cta" style="margin:12px 0"><button class="btn p" data-act="labExGo"${plan ? '' : ' disabled'}>${ic('play', 'fill')}Start the exam</button></div>`}
   ${LB.ex.length ? `<div class="mod">Your exams</div><div class="grp">${LB.ex.slice().reverse().slice(0, 12).map(exRow).join('')}</div>` : ''}`;
   upd ? sheetUpdate(html) : sheet(html, () => labHooks.refresh());
@@ -558,12 +592,13 @@ async function exBuild(saved) {
       parts.push(part);
     }
     const limit = Number.isFinite(saved.limit) && saved.limit > 0 ? Math.min(saved.limit, 6 * 3600) : 0;
-    return { form: saved.form, parts, pi: clamp(saved.pi | 0, 0, parts.length - 1), used: Math.min(saved.used, limit || 6 * 3600), limit };
+    return { form: saved.form, parts, pi: clamp(saved.pi | 0, 0, parts.length - 1), used: Math.min(saved.used, limit || 6 * 3600), limit, rep: Number.isInteger(saved.rep) && saved.rep > 0 ? saved.rep : 0 };
   }
   const plan = exPlan(); if (!plan) return null;
   if (plan.form !== 'mix') { const d = await file(plan.form); if (!d) return null; for (const P of d.items) if (LVK.includes(P.lv)) parts.push(mkPart(plan.form, P, P.lv)); }
   else for (const [f, id, lv] of plan.list) { const d = await file(f), P = d && d.items.find(x => x.id === id); if (P) parts.push(mkPart(f, P, lv)); }
-  return parts.length ? { form: plan.form, parts, pi: 0, used: 0, limit: S.labExamMin * 60 } : null;
+  const nq = parts.reduce((a, p) => a + p.P.q.length, 0);      // the time limit is set for thirty questions and scales with the count
+  return parts.length ? { form: plan.form, parts, pi: 0, used: 0, limit: Math.round(S.labExamMin * nq / 30) * 60, rep: plan.kind === 'again' ? parts.length : plan.rep || 0 } : null;
 }
 async function startExam0(resume) { fixSet(); LOADERR = false;
   const saved = exSaved(); if (resume && !saved) return; if (!resume && saved) return examSheet(true);      // never start a second exam over one that is under way

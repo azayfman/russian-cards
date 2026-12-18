@@ -94,7 +94,7 @@
 Я пью воду только {из} бутылки. = I drink water only from a bottle.
 Она только что пришла {с} почты. = She has just come from the post office.
 Каждую неделю он получает письма {от} друга. = Every week he gets letters from a friend.
-Когда будет самолёт {из} Сочи? = When is the plane from Sochi due?
+Когда будет самолёт {из} Со'чи? = When is the plane from Sochi due?
 Студенты идут {с} урока в столовую. = The students are going from the lesson to the mess hall.
 Наш новый сосед {из} России. = Our new neighbor is from Russia.
 Эти красивые цветы {от} мужа. = These beautiful flowers are from my husband.
@@ -121,7 +121,7 @@
 
 # tam3 | Там, туда, оттуда | {Там} is «there» as a place, {туда} is «to there», {оттуда} is «from there». | там, туда, оттуда
 Он был в Москве и только что приехал {оттуда}. = He was in Moscow and has just come from there.
-Я еду в Сочи. Ты тоже едешь {туда}? = I am going to Sochi. Are you going there too?
+Я еду в Со'чи. Ты тоже едешь {туда}? = I am going to Sochi. Are you going there too?
 Я хорошо знаю этот город: я жил {там} три года. = I know this town well: I lived there for three years.
 Мы были на севере, а {оттуда} поехали на юг. = We were in the north, and from there we went south.
 Видишь остров? Давай поплывём {туда}! = See the island? Let's sail there!
@@ -168,7 +168,7 @@
 Мы отдыхали около {моря|море}. = We spent our vacation near the sea.
 Аптека находится около {рынка|рынок}. = The pharmacy is near the market.
 Сегодня я обедаю у {мамы|мама}. = Today I am having dinner at Mom's.
-В отпуске он был у {брата|брат} в Сочи. = On vacation he stayed with his brother in Sochi.
+В отпуске он был у {брата|брат} в Со'чи. = On vacation he stayed with his brother in Sochi.
 Остановка около {почты|почта}. = The stop is near the post office.
 Давай встретимся у {входа|вход} в театр. = Let's meet at the entrance to the theater.
 Около {дерева|дерево} стоит старая машина. = An old car is standing near the tree.
@@ -186,7 +186,7 @@
 Мы {поедем|поехать} на Байкал осенью. = We will go to Lake Baikal in the autumn.
 Когда вы {поедете|поехать} в отпуск? = When will you go on vacation?
 Они {поедут|поехать} на каникулы в деревню. = They will go to the village for the school break.
-Я {полечу|полететь} в Сочи в пятницу. = I will fly to Sochi on Friday.
+Я {полечу|полететь} в Со'чи в пятницу. = I will fly to Sochi on Friday.
 Ты {полетишь|полететь} или поедешь на поезде? = Will you fly or go by train?
 Самолёт {полетит|полететь} через час. = The plane will take off in an hour.
 Мы {полетим|полететь} на север. = We will fly north.
@@ -211,7 +211,7 @@
 Родители {поехали|поехать} в деревню. = My parents went to the village.
 Самолёт {полетел|полететь} на юг. = The plane flew off to the south.
 Птица {полетела|полететь} на дерево. = The bird flew off to a tree.
-Туристы {полетели|полететь} в Сочи. = The tourists flew to Sochi.
+Туристы {полетели|полететь} в Со'чи. = The tourists flew to Sochi.
 Лодка {поплыла|поплыть} через реку. = The boat set off across the river.
 Корабль {поплыл|поплыть} на запад. = The ship sailed off to the west.
 Мы сели в лодку и {поплыли|поплыть} на остров. = We got into the boat and set off for the island.
@@ -323,7 +323,7 @@
 Туристы приехали в город {на} один день. = The tourists came to the town for one day.
 Мы сидели в кафе {—} целый час. = We sat in the café for a whole hour.
 {Через} два дня у нас экзамен. = We have an exam in two days.
-Я поеду в Сочи {на} всё лето. = I will go to Sochi for the whole summer.
+Я поеду в Со'чи {на} всё лето. = I will go to Sochi for the whole summer.
 Курсанты стояли на построении {—} сорок минут. = The cadets stood in formation for forty minutes.
 Брат приедет из армии {через} полтора года. = My brother will come home from the army in a year and a half.
 
@@ -337,7 +337,7 @@
 Каждую {осень|осень} мы ездим в деревню. = Every autumn we go to the village.
 Она работала всю {ночь|ночь}. = She worked all night.
 Каждую {субботу|суббота} он ходит в бассейн. = Every Saturday he goes to the swimming pool.
-Каждую {среду|среда} у нас физподготовка. = Every Wednesday we have PT.
+Каждую {сре'ду|среда} у нас физподготовка. = Every Wednesday we have PT.
 Каждое {лето|лето} мы отдыхаем на море. = Every summer we take our vacation at the sea.
 Каждую {зиму|зима} он летает на юг. = Every winter he flies south.
 Мы ждали поезд целую {неделю|неделя}! = We waited a whole week for the train!
@@ -414,7 +414,7 @@
 # prav | Прав, права, правы | «To be right» agrees with the person: {он прав}, {она права'}, {они правы}; with polite {вы} always {правы}. | прав, права', правы
 Ты {прав}, Антон: это очень важно. = You are right, Anton: this is very important.
 Марина {права'}: зимой здесь тяжело. = Marina is right: it is hard here in winter.
-По-моему, вы {правы}, господин полковник. = I think you are right, Colonel.
+По-мо'ему, вы {правы}, господин полковник. = I think you are right, Colonel.
 Они {правы}: надо ехать сейчас. = They are right: we need to leave now.
 Мой отец всегда {прав}. = My father is always right.
 Моя жена, как всегда, {права'}. = My wife, as always, is right.
@@ -427,7 +427,7 @@
 
 # storony | На севере, на север | The points of the compass go with {на}: where something is, prepositional ({на севере}); where to, accusative ({на север}).
 Мурманск находится на {севере|север} России. = Murmansk is in the north of Russia.
-Сочи находится на {юге|юг}. = Sochi is in the south.
+Со'чи находится на {юге|юг}. = Sochi is in the south.
 Владивосток находится на {востоке|восток} страны. = Vladivostok is in the east of the country.
 Калининград находится на {западе|запад}. = Kaliningrad is in the west.
 Летом мы поедем на {юг|юг}. = In summer we will go south.
@@ -458,7 +458,7 @@
 Дорога идёт через {лес|лес}. = The road goes through the forest.
 Он плыл через {реку|река}. = He swam across the river.
 Идите через {дорогу|дорога}, аптека там. = Cross the road; the pharmacy is there.
-Мы летели в Сочи через {Москву|Москва}. = We flew to Sochi via Moscow.
+Мы летели в Со'чи через {Москву|Москва}. = We flew to Sochi via Moscow.
 Через {площадь|площадь} идти нельзя. = You may not walk across the square.
 Туристы шли через {деревню|деревня}. = The tourists walked through the village.
 Он смотрел через {окно|окно} на улицу. = He looked through the window at the street.
@@ -467,14 +467,14 @@
 Через {стену|стена} всё слышно. = You can hear everything through the wall.
 Мы шли через {поле|поле} полтора часа. = We walked across the field for an hour and a half.
 
-# motion.pres | Еду, лечу, плыву, иду | {Ехать}: {еду}, {едешь}, {едут}. {Лететь}: {лечу}, {летишь}, {летят}. {Плыть}: {плыву}, {плывёшь}, {плывут}. {Идти}: {иду}, {идёшь}, {идут}.
+# motion.pres | Еду, лечу, плыву, иду | {Ехать}: {е'ду}, {едешь}, {едут}. {Лететь}: {лечу}, {летишь}, {летят}. {Плыть}: {плыву}, {плывёшь}, {плывут}. {Идти}: {иду}, {идёшь}, {идут}.
 Я {еду|ехать} в отпуск на машине. = I am driving to my vacation.
 Ты {едешь|ехать} в отпуск на поезде? = Are you going on vacation by train?
 Она {едет|ехать} в командировку на поезде. = She is going on a business trip by train.
 Мы {едем|ехать} на юг. = We are heading south.
 Вы {едете|ехать} в Москву или из Москвы? = Are you going to Moscow or from Moscow?
 Они {едут|ехать} на каникулы в деревню. = They are going to the village for the break.
-Я {лечу|лететь} в Сочи на самолёте. = I am flying to Sochi by plane.
+Я {лечу|лететь} в Со'чи на самолёте. = I am flying to Sochi by plane.
 Ты {летишь|лететь} через Москву? = Are you flying via Moscow?
 Самолёт {летит|лететь} на восток. = The plane is flying east.
 Мы {летим|лететь} в отпуск! = We are flying off on vacation!

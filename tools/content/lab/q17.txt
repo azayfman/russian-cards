@@ -8,8 +8,8 @@ x The meat is not worth ordering today, and the fish is the only dish to have.
 ! He tells them not to order the fish, so it is on the menu; he simply warns against it. «Лучше» sets the meat above it. "He recommends the meat" is true but misses the warning.
 
 [cause] Марина начала готовить ужин в пять часов, но приготовила его только в восемь: в шесть позвонила подруга, и они говорили полтора часа.
-= Marina began cooking supper at five o'clock but had it ready only at eight: at six a friend called, and they talked for an hour and a half.
-? Why was supper ready so late?
+= Marina began cooking dinner at five o'clock but had it ready only at eight: at six a friend called, and they talked for an hour and a half.
+? Why was dinner ready so late?
 + A friend's phone call took an hour and a half out of the cooking.
 ~ Marina was interrupted while she cooked.
 - Marina only began cooking at eight.
@@ -41,7 +41,7 @@ x Together with the tea.
 ~ He did not want to pay what the store was asking.
 - The market had already sold out of cheese by the time he finally got there.
 x He left the cheese behind in the store.
-! Two reasons follow the colon, one for each place. The second choice gives only the first of them.
+! Two reasons follow the colon, one for each place. "He did not want to pay" gives only the first of them.
 
 [tone] — Суп холодный, мясо солёное, а счёт — три тысячи! Отличный ресторан, спасибо за совет!
 = "The soup is cold, the meat is salty, and the bill is three thousand! An excellent restaurant, thanks for the advice!"
@@ -71,13 +71,13 @@ x The money.
 ! «Его» points back to «масла» in the same sentence. The market is only the fallback for that one item; everything else comes from the store.
 
 [main] В России обедают обычно в час или в два. Обед — это не бутерброд и чай, а суп, второе и часто десерт. Ужинают дома, всей семьёй, около семи.
-= In Russia people usually have dinner at one or two o'clock. Dinner is not a sandwich and tea but soup, a main course and often dessert. Supper is eaten at home, with the whole family, at about seven.
+= In Russia people usually have lunch at one or two o'clock. Lunch is not a sandwich and tea but soup, a main course and often dessert. Dinner is eaten at home, with the whole family, at about seven.
 ? What is this text about?
 + When and how Russians usually have their main meals.
-~ What a Russian dinner consists of.
+~ What a Russian lunch consists of.
 - Why Russians eat more at midday than they do in the evening.
-x How to cook a Russian dinner.
-! It gives times and habits for both dinner and supper. The make-up of dinner is one sentence of three. No reasons are given, so "why" goes beyond the text.
+x How to cook a Russian lunch.
+! It gives times and habits for both lunch and dinner. The make-up of lunch is one sentence of three. No reasons are given, so "why" goes beyond the text.
 
 [infer] — Сколько с меня? — Четыреста двадцать. — Вот пятьсот. — А двадцать рублей у вас есть?
 = "How much do I owe?" "Four hundred and twenty." "Here is five hundred." "Do you have twenty rubles?"
@@ -98,12 +98,12 @@ x She has not begun the story yet, and the article is half done.
 ! «Закончила» goes with the article. For the story: «начала» and «ещё не закончила».
 
 [purpose] Мама пишет: «Саша, я буду поздно. Суп на плите, только разогрей. Хлеба нет — купи, деньги на столе. И не ешь мороженое до ужина!»
-= Mom writes: "Sasha, I will be late. The soup is on the stove, just heat it up. There is no bread, so buy some; the money is on the table. And don't eat ice cream before supper!"
+= Mom writes: "Sasha, I will be late. The soup is on the stove, just heat it up. There is no bread, so buy some; the money is on the table. And don't eat ice cream before dinner!"
 ? What is the note mainly for?
-+ To tell Sasha how to manage supper alone: heat the soup and buy bread.
++ To tell Sasha how to manage dinner alone: heat the soup and buy bread.
 ~ To tell Sasha that his mother will be late.
-- To ask Sasha to cook soup for supper.
-x To let Sasha have ice cream instead of supper while his parents are out.
+- To ask Sasha to cook soup for dinner.
+x To let Sasha have ice cream instead of dinner while his parents are out.
 ! Her being late is the reason for the note; the instructions are its purpose. The soup is already made: «только разогрей».
 
 [num] Килограмм яблок стоит сто рублей. Анна купила полтора килограмма и дала продавцу двести рублей.
@@ -118,11 +118,11 @@ x Nothing.
 [infer] — Вам чай или кофе? — Мне всё равно. — Тогда чай: кофе у нас закончился.
 = "Tea or coffee for you?" "It's all the same to me." "Then tea: we have run out of coffee."
 ? What do we learn from the waiter's last words?
-+ There never was a real choice: only tea was available.
-~ The guest will get tea.
++ Tea, because there is no coffee left.
+~ The guest will get something to drink.
 - The guest asked for coffee.
 x There is neither tea nor coffee.
-! «Кофе у нас закончился» shows that the question was a formality.
+! «Тогда чай» gives the choice and «кофе у нас закончился» the reason: the question was a formality.
 
 [cause] Бабушка не ест в ресторанах не потому, что там дорого. Она говорит, что дома вкуснее.
 = Grandmother does not eat in restaurants, and not because it is expensive there. She says that it tastes better at home.
@@ -133,8 +133,8 @@ x There is neither tea nor coffee.
 x She cannot walk far.
 ! «Не потому, что там дорого» removes the money reason; her own reason follows.
 
-[detail] В магазине «Продукты» свежий хлеб привозят в семь утра и в четыре часа дня. К вечеру его уже нет.
-= At the Produkty shop fresh bread is delivered at seven in the morning and at four in the afternoon. By evening there is none left.
+[infer] В магазине «Продукты» свежий хлеб привозят в семь утра и в четыре часа дня. К вечеру его уже нет.
+= At the Produkty store fresh bread is delivered at seven in the morning and at four in the afternoon. By evening there is none left.
 ? Someone finishes work at three. When should he go for fresh bread?
 + Soon after four, when the second delivery arrives.
 ~ In the afternoon, not in the evening.
@@ -146,7 +146,7 @@ x At any time he likes: there is always fresh bread there.
 = First the vegetables have to be washed, then cut up, and only after that are salt and oil added.
 ? What is done last?
 + Salt and oil are added.
-~ The salad is dressed.
+~ Something is done to the vegetables.
 - The vegetables are washed.
 x The vegetables are cut up.
 ! «Только после этого добавить соль и масло» comes after both washing and cutting.
@@ -164,7 +164,7 @@ x The guest has not tried the cake.
 = Mom bought a chicken and some cheese. The latter she put in the refrigerator, and the former she began to cook straight away.
 ? What did Mom begin to cook straight away?
 + The chicken.
-~ One of the two things she bought.
+~ Something from the store.
 - The cheese.
 x Nothing: everything went into the refrigerator.
 ! «Его» is masculine, like «сыр», and went into the refrigerator; «её» is feminine, like «курица».
@@ -179,7 +179,7 @@ x Only milk.
 ! «Не покупай молоко» forbids the milk; «купи лучше» names what is wanted instead.
 
 [main] Раньше продукты покупали каждый день: утром хлеб, вечером молоко. Теперь многие ездят в большой магазин раз в неделю и покупают всё сразу. Времени уходит меньше, а денег — больше.
-= People used to buy food every day: bread in the morning, milk in the evening. Now many go to a big shop once a week and buy everything at once. It takes less time, but more money.
+= People used to buy food every day: bread in the morning, milk in the evening. Now many go to a big store once a week and buy everything at once. It takes less time, but more money.
 ? What is the point of the comparison?
 + Weekly shopping saves time but costs more than daily shopping did.
 ~ People shop differently now.
@@ -188,10 +188,10 @@ x People have stopped buying bread and milk.
 ! The last sentence weighs the two: «времени… меньше, а денег — больше».
 
 [infer] Сын пришёл из магазина без хлеба, зато с мороженым. «Хлеба не было», — сказал он. Булочная находится в нашем доме.
-= Our son came back from the shop without bread but with ice cream. "There was no bread," he said. The bakery is in our building.
+= Our son came back from the store without bread but with ice cream. "There was no bread," he said. The bakery is in our building.
 ? What does the last sentence suggest?
 + His excuse is hard to believe: bread was to be had right downstairs.
 ~ He could easily have bought bread.
-- The bakery really had run out of bread.
+- The bakery in their building really had run out of bread.
 x The bakery sells ice cream.
 ! A bakery in the same building makes «хлеба не было» unlikely, and the ice cream shows where the money went.

@@ -60,8 +60,8 @@ W: 44 73
 R: Кроссовер отъехал от автомастерской.
 r: [Кроссовер|Внедорожник] отъехал от [автомастерской|автосервиса]
 E: The SUV pulled away from the car repair shop.
-e: [The SUV|An SUV|The crossover|A crossover] [pulled|drove|moved|rolled] away from the [car repair shop|repair shop|auto repair shop|auto shop|car shop|garage|mechanic's shop]
-e: [The SUV|An SUV|The crossover|A crossover] [left|drove off from|departed from|has left|has pulled away from] the [car repair shop|repair shop|auto repair shop|auto shop|car shop|garage|mechanic's shop]
+e: [The SUV|An SUV|The crossover|A crossover] [pulled|drove|moved|rolled] away from the [car repair shop|repair shop|auto repair shop|auto shop|car shop|garage|mechanic's shop|mechanic's]
+e: [The SUV|An SUV|The crossover|A crossover] [left|drove off from|departed from|has left|has pulled away from] the [car repair shop|repair shop|auto repair shop|auto shop|car shop|garage|mechanic's shop|mechanic's]
 D: 1
 W: 27 5
 
@@ -88,17 +88,17 @@ r: Мы [кажется|по-моему] [проехали|пропустили]
 r: [Кажется|По-моему|Мне кажется|Мне кажется что|Я думаю|Я думаю что|Думаю|Думаю что] мы проехали мимо [нашего|своего|] поворота
 r: Мы [кажется|по-моему] проехали мимо [нашего|своего|] поворота
 E: I think we missed our turn.
-e: [I think|It seems|It looks like|It seems like|I believe|I guess|Looks like|Seems like|It appears|Apparently] we [missed|have missed|passed|have passed|drove past|have driven past|went past|have gone past] our [turn|turnoff|turning]
-e: [I think|It seems|I believe|It appears] that we [missed|have missed|passed|have passed|drove past|have driven past|went past|have gone past] our [turn|turnoff|turning]
-e: We seem to have [missed|passed|driven past|gone past] our [turn|turnoff|turning]
+e: [I think|It seems|It looks like|It seems like|I believe|I guess|Looks like|Seems like|Seems|It appears|Apparently] we [missed|have missed|passed|have passed|drove past|have driven past|went past|have gone past|overshot|have overshot] our [turn|turnoff|turning]
+e: [I think|It seems|I believe|It appears] that we [missed|have missed|passed|have passed|drove past|have driven past|went past|have gone past|overshot|have overshot] our [turn|turnoff|turning]
+e: We seem to have [missed|passed|driven past|gone past|overshot] our [turn|turnoff|turning]
 D: 2
 W: 46
 
 R: Олег заехал в автосервис, чтобы проверить машину.
 r: Олег [заехал|зашёл|заезжал|заходил] в [автосервис|автомастерскую] [чтобы|] проверить [машину|автомобиль|свою машину|свой автомобиль]
 E: Oleg stopped by the car repair shop to check the car.
-e: Oleg [stopped by|stopped at|dropped by|went by|swung by|stopped in at|dropped in at|dropped into|stopped off at|came by] the [car repair shop|repair shop|auto repair shop|car shop|auto shop|garage|car service center|service center|mechanic's shop|mechanic's|car service|auto service|service shop] [to|in order to] [check|check on|inspect|check out|check up on] [the|his] car
-e: Oleg [stopped by|stopped at|dropped by|went by|swung by|stopped in at|dropped in at|dropped into|stopped off at|came by] the [car repair shop|repair shop|auto repair shop|car shop|auto shop|garage|car service center|service center|mechanic's shop|mechanic's|car service|auto service|service shop] to [have|get] [the|his] car [checked|checked out|looked at|inspected]
+e: Oleg [stopped by|stopped at|dropped by|went by|swung by|stopped in at|dropped in at|dropped into|stopped off at|came by|pulled into] the [car repair shop|repair shop|auto repair shop|car shop|auto shop|garage|car service center|service center|mechanic's shop|mechanic's|car service|auto service|service shop] [to|in order to] [check|check on|inspect|check out|check up on] [the|his] car
+e: Oleg [stopped by|stopped at|dropped by|went by|swung by|stopped in at|dropped in at|dropped into|stopped off at|came by|pulled into] the [car repair shop|repair shop|auto repair shop|car shop|auto shop|garage|car service center|service center|mechanic's shop|mechanic's|car service|auto service|service shop] to [have|get] [the|his] car [checked|checked out|looked at|inspected]
 D: 2
 W: 7 53
 

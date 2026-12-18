@@ -33,3 +33,39 @@ x Two.
 - Here, with the officer.
 x Nobody knows.
 ! The driver is where the car is, and the car is at home.
+
+[detail] — Скажите, пожалуйста, где почта? — Почта прямо. Слева школа, а справа театр.
+= "Tell me, please, where is the post office?" "The post office is straight ahead. On the left is a school, and on the right a theater."
+? What is on the right?
++ The theater.
+~ Not the school.
+- The school.
+x The post office.
+! «Слева школа, а справа театр». The post office is «прямо».
+
+[detail] — Какой ваш адрес? — Улица Мира, дом семь. — А его адрес? — Тоже улица Мира, но дом десять.
+= "What is your address?" "Mira Street, building seven." "And his address?" "Also Mira Street, but building ten."
+? Where does the second man live?
++ Mira Street, building ten.
+~ On Mira Street.
+- Mira Street, building seven.
+x Building ten, on another street.
+! «Тоже улица Мира» gives the same street, and «но дом десять» the other number. Seven is the speaker's own building.
+
+[ref] Это преподавательница Анна, а это офицер Иван. Её машина тут, а его — там.
+= This is Anna, the teacher, and this is Ivan, the officer. Her car is here, and his is over there.
+? Whose car is over there?
++ Ivan's, the officer's.
+~ A man's.
+- Anna's, the teacher's.
+x Neither of them has a car.
+! «Её» is Anna, so her car is here; «его» is Ivan, and his car is over there.
+
+[infer] — Скажите, пожалуйста, это кинотеатр? — Нет, это театр. Кинотеатр там, слева. — Спасибо. — Пожалуйста.
+= "Tell me, please, is this the movie theater?" "No, this is a theater. The movie theater is over there, on the left." "Thank you." "You're welcome."
+? What was the first speaker looking for?
++ The movie theater, over there on the left.
+~ A place in the city.
+- The theater, which is right here.
+x The library.
+! He asks «это кинотеатр?» and is told it is a theater. The movie theater is «там, слева».

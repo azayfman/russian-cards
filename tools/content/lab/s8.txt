@@ -1,19 +1,19 @@
-# days | On Monday: в + accusative | «On» a day of the week is {в} + accusative: {в понедельник}, {в среду}, {в пятницу}, {в субботу}, {в воскресенье}.
+# days | On Monday: в + accusative | «On» a day of the week is {в} + accusative: {в понедельник}, {в сре'ду}, {в пятницу}, {в субботу}, {в воскресенье}.
 В {понедельник|понедельник} мы изучаем новую тему. = On Monday we study a new topic.
 Во {вторник|вторник} я купил пальто. = On Tuesday I bought an overcoat.
-В {среду|среда} у нас диктант. = On Wednesday we have a dictation.
+В {сре'ду|среда} у нас диктант. = On Wednesday we have a dictation.
 В {четверг|четверг} магазин не работает. = On Thursday the store is closed.
 В {пятницу|пятница} мы были в театре. = On Friday we were at the theater.
 В {субботу|суббота} она покупает продукты. = On Saturday she buys groceries.
 В {воскресенье|воскресенье} мы отдыхаем. = On Sunday we rest.
-В {среду|среда} он купил новый костюм. = On Wednesday he bought a new suit.
+В {сре'ду|среда} он купил новый костюм. = On Wednesday he bought a new suit.
 В {пятницу|пятница} в отделе обуви распродажа. = On Friday there is a sale in the footwear department.
 В {субботу|суббота} мы идём в магазин. = On Saturday we are going to the store.
 Экзамен будет в {понедельник|понедельник}. = The exam will be on Monday.
 Она была дома в {воскресенье|воскресенье}. = She was at home on Sunday.
 Я видел его в {четверг|четверг}. = I saw him on Thursday.
 Что вы делали в {пятницу|пятница}? = What did you do on Friday?
-В {среду|среда} вечером мы смотрели фильм. = On Wednesday evening we watched a film.
+В {сре'ду|среда} вечером мы смотрели фильм. = On Wednesday evening we watched a film.
 В {субботу|суббота} утром я был в библиотеке. = On Saturday morning I was at the library.
 Встреча будет во {вторник|вторник}. = The meeting will be on Tuesday.
 В {понедельник|понедельник} он всегда на работе. = On Monday he is always at work.
@@ -22,7 +22,7 @@
 
 # v.vo | В or во | {В} becomes {во} before a word that begins with в or ф + another consonant: {во вторник}, {во дворе}, {во Франции}. | в, во, на
 Мы идём в магазин {во} вторник. = We are going to the store on Tuesday.
-Она купила платье {в} среду. = She bought the dress on Wednesday.
+Она купила платье {в} сре'ду. = She bought the dress on Wednesday.
 Мои соседи гуляют {во} дворе. = My neighbors are out in the yard.
 Он живёт {во} Франции. = He lives in France.
 Экзамен {в} четверг. = The exam is on Thursday.

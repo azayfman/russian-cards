@@ -36,8 +36,10 @@ W: 48 7 54 55
 
 R: Мой брат был солдатом, а теперь он хочет стать офицером.
 r: [Мой|] брат был солдатом, [а|но|и] [теперь|сейчас] [он|] хочет стать офицером
+r: [Мой|] брат был солдатом, [а|но|и] он [теперь|сейчас] хочет стать офицером
 E: My brother was a soldier, and now he wants to become an officer.
 e: My brother [was|used to be] a soldier, [and|but] now [he|] wants to [become|be] an officer
+e: My brother [was|used to be] a soldier, [and|but] he now wants to [become|be] an officer
 D: 2
 W: 53
 
@@ -49,6 +51,7 @@ r: [Мы|] поздравляем [тебя|вас|] с победой
 r: С победой
 E: Congratulations on your victory!
 e: [Congratulations|Congrats] on [your|the] [victory|win]
+e: [Congratulations|Congrats] on winning
 e: I congratulate you on [your|the] [victory|win]
 D: 1
 W: 39 46
@@ -67,23 +70,24 @@ D: 1
 W: 16
 
 R: Тренер разговаривает с командой после каждой игры.
-r: Тренер [разговаривает|говорит] с командой после каждой игры
-r: После каждой игры тренер [разговаривает|говорит] с командой
-r: Тренер после каждой игры [разговаривает|говорит] с командой
+r: Тренер [разговаривает|говорит] [с командой|со своей командой] после каждой игры
+r: После каждой игры тренер [разговаривает|говорит] [с командой|со своей командой]
+r: Тренер после каждой игры [разговаривает|говорит] [с командой|со своей командой]
 E: The coach talks with the team after every game.
 e: {after [every|each] game ; the [coach|trainer] [talks|speaks] [with|to] [the|his] team}
 D: 2
 W: 56 25 46
 
 R: Каждую субботу Борис катается на велосипеде с дочерью.
-r: [Каждую субботу Борис|Борис каждую субботу] [катается|ездит] {на [своём|] велосипеде ; [с дочерью|со своей дочерью]}
-r: Борис [катается|ездит] {на [своём|] велосипеде ; [с дочерью|со своей дочерью]} каждую субботу
-r: [Каждую субботу Борис|Борис каждую субботу] [с дочерью|со своей дочерью] [катается|ездит] на [своём|] велосипеде
-r: Борис [с дочерью|со своей дочерью] [катается|ездит] на [своём|] велосипеде каждую субботу
-r: [Каждую субботу Борис с дочерью|Борис с дочерью каждую субботу] [катаются|ездят] на велосипеде
-r: Борис с дочерью [катаются|ездят] на велосипеде каждую субботу
+r: [Каждую субботу Борис|По субботам Борис|Борис каждую субботу|Борис по субботам] [катается|ездит] {на [своём|] велосипеде ; [с дочерью|со своей дочерью|вместе с дочерью|вместе со своей дочерью]}
+r: Борис [катается|ездит] {на [своём|] велосипеде ; [с дочерью|со своей дочерью|вместе с дочерью|вместе со своей дочерью]} [каждую субботу|по субботам]
+r: [Каждую субботу Борис|По субботам Борис|Борис каждую субботу|Борис по субботам] [с дочерью|со своей дочерью|вместе с дочерью|вместе со своей дочерью] [катается|ездит] на [своём|] велосипеде
+r: Борис [с дочерью|со своей дочерью|вместе с дочерью|вместе со своей дочерью] [катается|ездит] на [своём|] велосипеде [каждую субботу|по субботам]
+r: [Каждую субботу Борис с дочерью|По субботам Борис с дочерью|Борис с дочерью каждую субботу|Борис с дочерью по субботам] [катаются|ездят] на велосипеде
+r: Борис с дочерью [катаются|ездят] на велосипеде [каждую субботу|по субботам]
 E: Every Saturday Boris rides his bike with his daughter.
-e: {[every Saturday|each Saturday|on Saturdays] ; Boris [rides [his|a] [bike|bicycle]|goes for a [bike|bicycle] ride|goes [biking|cycling|bike riding|bicycling]] with his daughter}
+e: {[every Saturday|each Saturday|on Saturdays] ; Boris [rides [his|a] [bike|bicycle]|rides bikes|goes for a [bike|bicycle] ride|goes [biking|cycling|bike riding|bicycling]] with his daughter}
+e: {[every Saturday|each Saturday|on Saturdays] ; Boris and his daughter [ride [their|] bikes|go for a [bike|bicycle] ride|go [biking|cycling|bike riding|bicycling]]}
 D: 2
 W: 17 22 46
 
@@ -95,7 +99,12 @@ E: When my mom was a student, she did track and field.
 e: When my [mom|mother] was [a|a college|a university] student, she [did|used to do|was in|participated in|took part in|competed in] [track and field|athletics]
 e: When my [mom|mother] was [a|a college|a university] student, she ran [track and field|track]
 e: When my [mom|mother] was [a|a college|a university] student, she did track
-e: My [mom|mother] [did|ran|participated in|took part in|competed in] track and field when she was [a|a college|a university] student
+e: My [mom|mother] [did|used to do|was in|participated in|took part in|competed in] track and field when she was [a|a college|a university] student
+e: My [mom|mother] ran [track and field|track] when she was [a|a college|a university] student
+e: When my [mom|mother] was in college, she [did|used to do|was in|participated in|took part in|competed in] track and field
+e: When my [mom|mother] was in college, she [ran [track and field|track]|did track]
+e: My [mom|mother] [did|used to do|was in|ran|participated in|took part in|competed in] track and field when she was in college
+e: My [mom|mother] ran track when she was in college
 D: 3
 W: 13 28
 
@@ -105,6 +114,7 @@ R: Мы гордимся нашей сборной.
 r: Мы гордимся [нашей|своей] [сборной|сборной командой]
 E: We are proud of our national team.
 e: We are proud of our [national team|all-star team]
+e: We take pride in our [national team|all-star team]
 D: 1
 W: 48
 
@@ -112,8 +122,8 @@ R: Чьим мячом играет ваша команда?
 r: [Чьим|С чьим] мячом {играет ; [ваша|твоя] команда}
 E: Whose ball is your team playing with?
 e: Whose ball is your team [playing with|using]
-e: Whose ball does your team play with
-e: With whose ball is your team playing
+e: Whose ball does your team [play with|use]
+e: With whose ball [is your team playing|does your team play]
 D: 1
 W: 25
 
@@ -146,6 +156,7 @@ r: [Мой|] младший брат мечтает стать самым сил
 E: My younger brother dreams of becoming the strongest man in the world.
 e: My [younger|little|kid] brother dreams [of|about] [becoming|being] the strongest [man|person] in the world
 e: My [younger|little|kid] brother's dream is to [become|be] the strongest [man|person] in the world
+e: My [younger|little|kid] brother dreams [of|about] [becoming|being] the world's strongest [man|person]
 D: 3
 W: 53 47
 
@@ -155,7 +166,7 @@ R: Ты пойдёшь со мной на тренировку?
 r: [Ты пойдёшь|Пойдёшь|Вы пойдёте|Пойдёте|Ты поедешь|Поедешь|Вы поедете|Поедете] {[со мной|со мною] ; на тренировку}
 r: [Ты со мной [пойдёшь|поедешь]|Вы со мной [пойдёте|поедете]] на тренировку
 E: Will you go to practice with me?
-e: [Will you go|Are you going to go|Will you come|Are you going|Are you coming] {to [practice|training|the practice|the training|the workout] ; with me}
+e: [Will you go|Are you going to go|Will you come|Are you going to come|Are you going|Are you coming] {to [practice|training|the practice|the training|the workout] ; with me}
 D: 1
 W: 58 46
 
@@ -190,6 +201,9 @@ e: Anna plays chess better than [I do|me|I], but I still [like|love] to play wit
 e: Anna plays chess better than [I do|me|I], but I [like|love|enjoy] playing with her anyway
 e: Anna plays chess better than [I do|me|I], but I [like|love] to play with her anyway
 e: Anna is better at chess than [I am|me|I], but I still [like|love|enjoy] playing with her
+e: Anna is better at chess than [I am|me|I], but I still [like|love] to play with her
+e: Anna is better at chess than [I am|me|I], but I [like|love|enjoy] playing with her anyway
+e: Anna is better at chess than [I am|me|I], but I [like|love] to play with her anyway
 D: 3
 W: 5 61 46
 
@@ -199,8 +213,8 @@ R: С кем ты занимаешься спортом?
 r: С кем [ты|] [занимаешься спортом|спортом занимаешься]
 r: С кем [вы|] [занимаетесь спортом|спортом занимаетесь]
 E: Who do you play sports with?
-e: [Who|Whom] do you [play sports|do sports|work out|exercise] with
-e: With [whom|who] do you [play sports|do sports|work out|exercise]
+e: [Who|Whom] do you [play sports|play sport|do sports|work out|exercise] with
+e: With whom do you [play sports|play sport|do sports|work out|exercise]
 D: 1
 W: 46 13 14 51
 
@@ -214,10 +228,11 @@ D: 2
 
 R: Можно заплатить кредитной карточкой?
 r: Можно [заплатить|платить] [кредитной карточкой|кредитной картой|кредиткой]
-r: [Я могу|Мне можно|Могу я] [заплатить|платить] [кредитной карточкой|кредитной картой|кредиткой]
+r: [Я могу|Мне можно|Можно мне|Могу я] [заплатить|платить] [кредитной карточкой|кредитной картой|кредиткой]
 r: Можно я заплачу [кредитной карточкой|кредитной картой|кредиткой]
 E: Can I pay with a credit card?
-e: [Can I|May I|Could I|Can we|May we|Is it possible to] pay [with a credit card|by credit card|with my credit card|using a credit card]
+e: [Can I|May I|Could I|Is it possible to] pay [with a credit card|by credit card|with my credit card|using a credit card]
+e: [Can we|May we|Can you] pay [with a credit card|by credit card|using a credit card]
 D: 2
 
 R: Вера стала врачом и работает в госпитале с мужем.
@@ -229,11 +244,12 @@ D: 2
 W: 53 46
 
 R: Без тренера мы не сможем выиграть, а с ним сможем.
-r: Без тренера мы [не сможем выиграть|выиграть не сможем] [а|но] с ним [сможем|мы сможем]
-r: Мы не сможем выиграть без тренера, [а|но] с ним [сможем|мы сможем]
+r: Без тренера мы [не сможем выиграть|выиграть не сможем] [а|но] с ним [сможем|мы сможем|сможем выиграть|мы сможем выиграть]
+r: Мы не сможем выиграть без тренера, [а|но] с ним [сможем|мы сможем|сможем выиграть|мы сможем выиграть]
 E: Without the coach we won't be able to win, but with him we will.
 e: Without [the|our] [coach|trainer] we won't be able to win, but [with him we will|we will with him|with him we will be able to|with him we can]
 e: We won't be able to win without [the|our] [coach|trainer], but [with him we will|we will with him|with him we will be able to|with him we can]
+e: [Without [the|our] [coach|trainer] we can't win|We can't win without [the|our] [coach|trainer]], but with him we can
 D: 3
 W: 1 56 32 46
 
@@ -257,6 +273,7 @@ W: 10 57
 
 R: Каждый солдат должен уметь стрелять.
 r: Все солдаты должны уметь стрелять
+r: Каждому солдату [надо|нужно] уметь стрелять
 E: Every soldier must know how to shoot.
 e: [Every|Each] soldier [must|has to|should|needs to|is supposed to] [know how to shoot|be able to shoot]
 e: All soldiers [must|have to|should|need to] [know how to shoot|be able to shoot]
@@ -272,10 +289,11 @@ D: 2
 W: 10 50 0
 
 R: Построение должно начаться ровно в шесть часов утра.
-r: Построение должно [начаться|начинаться] ровно в [шесть часов утра|шесть утра|6 часов утра|6 утра]
+r: Построение должно [начаться|начинаться] ровно в [шесть часов утра|шесть утра|6 часов утра|6 утра|6:00 утра|6:00]
 E: Formation is supposed to start at exactly six in the morning.
-e: [Formation|The formation] [is supposed to|must|has to|should|is to|is due to] [start|begin] [at exactly|exactly at|precisely at|right at|promptly at] [6 in the morning|6:00 in the morning|6 a.m.|6:00 a.m.|6 o'clock in the morning]
+e: [Formation|The formation] [is supposed to|must|has to|should|is to|is due to] [start|begin] [at exactly|exactly at|precisely at|right at|promptly at] [6 in the morning|6:00 in the morning|6 a.m.|6:00 a.m.|6 o'clock in the morning|0600|0600 hours]
 e: [Formation|The formation] [is supposed to|must|has to|should] [start|begin] at [6|6:00] [in the morning|a.m.] [sharp|exactly]
+e: [Formation|The formation] [is supposed to|must|has to|should] [start|begin] at 0600 (hours) [sharp|exactly]
 D: 2
 W: 10
 
@@ -283,7 +301,7 @@ R: Тренер сказал, что я должна качаться два р�
 r: Тренер сказал [мне|] что я [должна|должен] {[качаться|качать мышцы] ; [два|2] раза в неделю}
 r: Тренер сказал [мне|] что мне [надо|нужно] {[качаться|качать мышцы] ; [два|2] раза в неделю}
 E: The coach said that I have to lift weights twice a week.
-e: [The|My] [coach|trainer] said (that) I [have to|must|should|need to|had to|am supposed to|needed to] [lift weights|do weight training|work out with weights|pump iron|lift] [twice|2 times] [a|per] week
+e: [The|My] [coach|trainer] [said|told me] (that) I [have to|must|should|need to|had to|am supposed to|needed to] [lift weights|do weight training|work out with weights|pump iron|lift] [twice|2 times] [a|per] week
 D: 3
 W: 56 10 24 42 44
 
@@ -315,8 +333,8 @@ r: Курсанты должны будут [встать|вставать] за
 r: Курсанты должны будут завтра [встать|вставать] в [пять часов утра|пять утра|5 часов утра|5 утра]
 r: [Завтра курсантам|Курсантам завтра] [надо|нужно] будет [встать|вставать] в [пять часов утра|пять утра|5 часов утра|5 утра]
 E: Tomorrow the cadets will have to get up at five in the morning.
-e: {tomorrow ; the cadets will [have to|need to] [get up|wake up] at [5 in the morning|5:00 in the morning|5 a.m.|5:00 a.m.|5 o'clock in the morning]}
-e: The cadets will [have to|need to] [get up|wake up] tomorrow at [5 in the morning|5:00 in the morning|5 a.m.|5:00 a.m.]
+e: {tomorrow ; the cadets [will have to|will need to|are going to have to] [get up|wake up] at [5 in the morning|5:00 in the morning|5 a.m.|5:00 a.m.|5 o'clock in the morning|0500|0500 hours]}
+e: The cadets [will have to|will need to|are going to have to] [get up|wake up] tomorrow at [5 in the morning|5:00 in the morning|5 a.m.|5:00 a.m.|5 o'clock in the morning|0500|0500 hours]
 D: 2
 W: 10
 
@@ -349,8 +367,8 @@ r: Вы должны будете командовать взводом, ког�
 r: Тебе [надо|нужно] будет командовать взводом, когда [ты|] станешь офицером
 r: Вам [надо|нужно] будет командовать взводом, когда [вы|] станете офицером
 E: When you become an officer, you will have to command a platoon.
-e: When you become an officer, you will [have to|need to] [command|lead|be in command of] a platoon
-e: You will [have to|need to] [command|lead|be in command of] a platoon when you become an officer
+e: When you become an officer, you [will have to|will need to|are going to have to] [command|lead|be in command of] a platoon
+e: You [will have to|will need to|are going to have to] [command|lead|be in command of] a platoon when you become an officer
 D: 3
 W: 10 53 26
 
@@ -377,7 +395,7 @@ r: [Моя|] бабушка [до сих пор|всё ещё] не умеет [
 r: До сих пор [моя|] бабушка не умеет [кататься|ездить] на велосипеде
 E: My grandmother still doesn't know how to ride a bike.
 e: My [grandmother|grandma] still [doesn't know how to|can't] ride a [bike|bicycle]
-e: To this day my [grandmother|grandma] [doesn't know how to|can't] ride a [bike|bicycle]
+e: {to this day ; my [grandmother|grandma] [doesn't know how to|can't] ride a [bike|bicycle]}
 D: 2
 W: 9 60 17 22
 
@@ -395,7 +413,7 @@ W: 32 57
 
 R: Ты сможешь участвовать в турнире на следующей неделе?
 r: [Ты сможешь|Сможешь|Вы сможете|Сможете] участвовать в турнире на [следующей|будущей] неделе
-r: На [следующей|будущей] неделе [ты сможешь|вы сможете] участвовать в турнире
+r: На [следующей|будущей] неделе [ты сможешь|сможешь|вы сможете|сможете] участвовать в турнире
 r: [Ты сможешь|Вы сможете] на [следующей|будущей] неделе участвовать в турнире
 E: Will you be able to take part in the tournament next week?
 e: [Will you be able to|Can you|Are you going to be able to] [take part|participate|compete|play] in the tournament next week
