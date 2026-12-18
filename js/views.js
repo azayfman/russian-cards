@@ -7,11 +7,11 @@ import { streak, rankOf, RANKS, insignia, todayQuests } from './game.js';
 import { MODE_INFO, SES } from './session.js';
 import { DRILLS, lessonSentences } from './drills.js';
 import { sheet, sheetUpdate, closeSheet, toast, tog, seg, act, sheetHead, applyTheme, applySettings, currentTheme } from './ui.js';
-import { THEMES, THEME_GROUPS, available, themeById } from './themes.js';
 import { sfx, hap } from './audio.js';
 import { todayCard } from './today.js';
 import { trHome } from './translate.js';
 import { orOn, orHome, orSwitch, orCustomSheet } from './orus.js';
+import { paintOffline } from './offline-ui.js';
 
 export let TAB = 'home';
 export const setTab = v => { TAB = v; };
@@ -49,7 +49,7 @@ export function renderHome() {
   const examH = exams.map(x => { const cs = deckCards({ lessons: REV(x.n) || [x.n], types: { v: true, c: false, f: false } }), r = Math.round(readiness(cs) * 100); return `<div class="panel" style="margin-top:12px;border-color:var(--acc)"><div style="display:flex;align-items:center;gap:12px"><i class="lead" style="width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink);flex:none">${ic('clip')}</i><div style="flex:1;min-width:0"><b style="font:700 18px var(--fd);display:block">Lesson ${lessonLabel(x.n)} test ${x.days === 0 ? 'today' : x.days === 1 ? 'tomorrow' : 'in ' + x.days + ' days'}</b><small style="color:var(--mute);font-size:14px">${r}% ready · ${cs.length} words</small><div class="bar" style="margin-top:7px"><i style="width:${Math.max(2, r)}%"></i></div></div></div><div class="frow" style="margin-top:12px"><button class="btn s sm" style="flex:1" data-act="lTest" data-n="${x.n}">Mock test</button><button class="btn p sm" style="flex:1" data-act="examPrep" data-n="${x.n}">Exam prep</button></div></div>`; }).join('');
   const th = currentTheme();
   el.innerHTML = `<div class="top"><h1 class="ru">Русский<small class="ru">${ruH(hello)}</small></h1><button class="ibtn" data-act="globalSearch" aria-label="Search the course">${ic('search')}</button><button class="ibtn" data-act="themes" aria-label="Themes">${ic('palette')}</button><button class="pill fire${L.n ? '' : ' off'}" data-act="tab" data-v="stats" aria-label="${st}-day streak">${ic('flame', 'fill')}${st}</button></div>
-  <section class="hero"><div class="hgrid"><div><h2>${hd}</h2><p class="sub">${sub}</p></div><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="hring" cx="50" cy="50" r="42" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b><span>${L.n}<small>of ${S.goal} today</small></span></b></div></div>${S.homeToday && tot ? '' : `<div class="cta">${cta}</div>`}</section>
+  <section class="hero"><div class="hgrid"><div><h2>${hd}</h2><p class="sub">${sub}</p><div id="home-offline"><i aria-hidden="true"></i><span role="status" aria-atomic="true"></span><b></b></div></div><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="hring" cx="50" cy="50" r="42" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b><span>${L.n}<small>of ${S.goal} today</small></span></b></div></div>${S.homeToday && tot ? '' : `<div class="cta">${cta}</div>`}</section>
   <div class="study-tools"><button class="chip" data-act="focusMode" aria-pressed="${!!S.focusMode}">${ic(S.focusMode?'check':'eye')}${S.focusMode?'Focus on':'Focus'}</button>${S.homeToday && tot?'<button class="chip" data-act="start" data-m="review">Review cards only</button>':''}</div>
   ${todayCard()}${examH}${S.xp ? `<button class="panel xp" data-act="tab" data-v="stats" style="margin-top:12px"><span class="chev">${insignia(rk)}</span><div style="flex:1;min-width:0"><div class="rk ru">${ruH(R[0])}<small>${R[1]} · ${fmtN(META.xp)} XP${nx ? ' · ' + fmtN(nx[2] - META.xp) + ' to ' + nx[1].toLowerCase() : ''}</small></div><div class="bar" style="margin-top:7px"><i style="width:${nx ? clamp((META.xp - R[2]) / (nx[2] - R[2]) * 100, 2, 100) : 100}%"></i></div></div></button>` : ''}
   ${quests.length && S.homeQuests ? `<h2 class="sec"><span>Today’s orders</span><span style="flex:none;text-transform:none;letter-spacing:0;font-weight:600">${quests.filter(x => x.done).length} of 3</span></h2><div class="panel">${quests.map(x => `<div class="quest${x.done ? ' done' : ''}"><i>${ic(x.done ? 'check' : x.icon)}</i><div><b>${esc(x.label)}</b><div class="bar"><i style="width:${x.prog / x.goal * 100}%"></i></div></div><em>${x.done ? '+30 XP' : x.prog + '/' + x.goal}</em></div>`).join('')}</div>` : ''}
@@ -63,6 +63,7 @@ export function renderHome() {
   ${wod && S.homeWod ? `<h2 class="sec"><span>Word of the day</span></h2><button class="panel wod" data-act="wod"><div><div class="w ru">${ruH(wod.ru)}</div><div class="m">${WOD.open ? esc(wod.en) : 'Tap to see what it means'}</div></div><span class="ibtn ghost">${ic('speaker')}</span></button>` : ''}
   ${rows && S.homeProg ? `<h2 class="sec"><span>Lesson progress</span><button data-act="tab" data-v="course">Course</button></h2><div class="panel lp">${rows}</div>` : ''}
   <button class="chip" data-act="gaze" style="display:flex;margin:22px auto 0;opacity:.9">${ic('eye')}${esc(th.name)} · ${esc(th.artist)}${th.year ? ', ' + th.year : ''}</button>`;
+  paintOffline();
   requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#hring'); if (r) r.style.strokeDashoffset = C * (1 - clamp(L.n / S.goal, 0, 1)); }));
 }
 
@@ -159,19 +160,6 @@ export function customSheet() {
    <button class="row" data-act="cstudy" data-q="cram"><i class="lead">${ic('zap')}</i><span>Cram the current lesson<small>Every word of lesson ${lessonLabel(S.cur)}, schedule ignored</small></span>${ic('next')}</button>
    <button class="row" data-act="cstudy" data-q="preview"><i class="lead">${ic('eye')}</i><span>Preview new cards<small>Look through the next new words without scheduling them</small></span>${ic('next')}</button>
   </div>`);
-}
-
-// ---------------------------------------------------------------- themes
-export function themeSheet() {
-  const av = new Set(available().map(t => t.id));
-  sheet(`${sheetHead('Painting themes', 'Done')}<p class="note" style="margin:-6px 4px 12px">${av.size} paintings. Each has its own colors, motion, weather and sounds. Tap one to hang it.</p>
-  <div class="grp" style="margin-bottom:14px"><button class="row" data-act="gaze"><i class="lead">${ic('eye')}</i><span>Just look at it<small>Hide everything and watch the painting move</small></span>${ic('next')}</button><button class="row" data-act="art"><i class="lead">${ic('image')}</i><span>About this painting<small id="thcap">${esc(currentTheme().name)} · ${esc(currentTheme().artist)}</small></span>${ic('next')}</button>${seg('themeRotate', 'Change the painting', '', [['off', 'Never'], ['daily', 'Every day'], ['open', 'Each launch']])}</div>
-  ${THEME_GROUPS.map(g => { const ts = THEMES.filter(t => t.group === g && av.has(t.id)); return ts.length ? `<div class="mod">${g}</div><div class="tgal">${ts.map(t => `<button class="tcard${S.theme === t.id ? ' on' : ''}" data-act="theme" data-id="${t.id}" style="background-image:url(themes/${t.id}/thumb.webp);background-position:${t.focus * 100}% 50%"><i class="tick">${ic('check')}</i><span>${esc(t.name)}<small>${esc(t.artist)}${t.year ? ' · ' + t.year : ''}</small></span></button>`).join('')}</div>` : ''; }).join('')}`, () => refreshView(), { push: !$('#sheet').hidden });
-}
-export function artSheet() {
-  const t = currentTheme();
-  sheet(`${sheetHead('The painting')}<div class="artview" id="artview"><img src="themes/${t.id}/bg.webp" alt="${esc(t.name)} by ${esc(t.artist)}"></div><div class="artcap"><b>${esc(t.name)}</b>${esc(t.artist)}${t.year ? ', ' + t.year : ''}${t.where ? '. ' + esc(t.where) + '.' : ''}<br><br>${esc(t.note || '')}<small>Swipe the picture to look around. The original painting is in the public domain.</small></div>`, null, { push: true });
-  const go = () => { const v = $('#artview'); if (v) v.scrollLeft = (v.scrollWidth - v.clientWidth) * t.focus; }; requestAnimationFrame(go); const im = $('#artview img'); im && im.addEventListener('load', go);
 }
 
 export const VIEWS = { home: renderHome, course: renderCourse };

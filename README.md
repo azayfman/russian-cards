@@ -10,9 +10,13 @@ This page is the repository, where the code is kept. The app itself is at the ad
 
 ## Studying offline
 
-Open the installed app while connected and go to *Settings → Offline and data*. Select *Download everything now* and wait for **Everything is saved for offline use**. This checks the current course files, paintings and recordings. If the download stops, reconnect and run it again to save the remaining files.
+Open the installed app while connected. It saves the course, paintings and recordings automatically, including on mobile data. After the first download, the app checks for new or changed files each time you open it, return to it or reconnect. It can verify older recordings on the device without downloading them again. You can study during the update. New app versions take effect when you reopen the app.
 
-Cards, search, examples, adaptive practice, the mistake notebook, exams, progress and local backups work offline. For sentences and words without a recording, install a Russian voice on the device and test it offline in *Settings → Voice*. Optional device sync needs a connection. After an update, open the app online and check the offline status again before travelling.
+The Study screen shows download progress below the review count. The percentage tracks the current batch of files. **Ready offline** means the course and media have finished saving on this device.
+
+Before a trip, check *Settings → Offline and data* for **Everything is saved for offline use**. Keep the app open until the first download finishes. Interrupted downloads resume automatically. *Save missing files now* is an optional retry.
+
+Cards, search, examples, adaptive practice, the mistake notebook, exams, progress and local backups work offline. For sentences and words without a recording, install a Russian voice on the device and test it offline in *Settings → Voice*. Optional device sync needs a connection.
 
 ## What is in it
 
@@ -32,7 +36,8 @@ Cards, search, examples, adaptive practice, the mistake notebook, exams, progres
 - **Exam prep.** Select a lesson, set the date and practice untested words, spelling, listening or weak grammar. The readiness estimate combines scheduled recall (40%), accuracy across the four skills (30%) and test answers (30%). A timed test allows about 30 seconds per item. Class tests require an accepted answer in either language. The typo allowance applies only in practice.
 - **Your own app icon.** Settings → Painting and look → App icon: choose any picture from the photo library or the files, move and zoom it inside the square, and it becomes the icon. An iPhone takes an icon's picture at the moment the app is added to the Home Screen, so the photo is chosen in Safari first and the app added afterwards; the screen explains the steps.
 - **A course map.** Every lesson has its word list, verbs, grammar notes and example phrases written for this app, its own study session and its own test with a countdown to test day.
-- **Forty painting themes.** Each painting is drawn with depth parallax, slow drift, weather, light and particles, and has its own colors, synthesized sound pack and soundscape. Everything can be switched off piece by piece.
+- **Painting gallery.** Browse 253 themes in the compact grid or list. Search by title, artist, style, century, date or subject. Some works depict violence, death or nudity. Try “Ван Гог”, “Monet”, “19th century” or “winter”. Tap a heart to save a favorite. Under *Change painting*, choose *Each launch* to shuffle through your favorites or *Every day* to rotate once per study day. With one favorite the app uses that work, and with none it uses the whole gallery. Choose *Never* to keep the painting you selected. The gallery and favorites work offline.
+- **Painting effects.** Each painting is drawn with depth parallax, slow drift, weather, light and particles, and has its own colors, synthesized sound pack and soundscape. Everything can be switched off piece by piece.
 - **Progress.** Streak with freezes, daily quests, ranks from рядовой to маршал, achievements, activity heat map, forecast, recall statistics.
 
 ## Backups and optional device sync
@@ -52,14 +57,15 @@ If a sync is interrupted, retry it. Local progress already merged stays on the d
 - Verb, noun and adjective tables, and many stress marks: [OpenRussian.org](https://en.openrussian.org) (CC BY-SA 4.0).
 - The Dictionary mode's word list, with its translations, frequency ranks, levels and aspect partners: [OpenRussian.org](https://en.openrussian.org) (CC BY-SA 4.0).
 - Recordings of words: volunteers of [Lingua Libre](https://lingualibre.org) and Wikimedia Commons, each under the licence its speaker chose (CC BY-SA, CC BY or CC0). `audio/SOURCES.txt` lists every file, its speaker and its licence.
-- Paintings: public-domain works by John Martin, Jan Matejko, Ivan Aivazovsky, Ivan Shishkin, Arkhip Kuindzhi, Viktor Vasnetsov, Mikhail Vrubel, Isaac Levitan, Ilya Repin, Vasily Surikov, Vasily Vereshchagin, Karl Bryullov, Boris Kustodiev, Nicholas Roerich, Wassily Kandinsky, Vasily Polenov, Ivan Kramskoi and Andrei Rublev, from Wikimedia Commons and museum scans. Several themes are reworkings of *Stańczyk* and *Pandemonium*.
+- The [artwork credits](themes/SOURCES.md) list artists, dates, source images and licenses for the expanded collection.
+- The original gallery includes public-domain works by John Martin, Jan Matejko, Ivan Aivazovsky, Ivan Shishkin, Arkhip Kuindzhi, Viktor Vasnetsov, Mikhail Vrubel, Isaac Levitan, Ilya Repin, Vasily Surikov, Vasily Vereshchagin, Karl Bryullov, Boris Kustodiev, Nicholas Roerich, Wassily Kandinsky, Vasily Polenov, Ivan Kramskoi and Andrei Rublev, from Wikimedia Commons and museum scans. Several themes are reworkings of *Stańczyk* and *Pandemonium*.
 - Fonts: Alegreya, Alegreya Sans, Inter, Rubik and Caveat (SIL Open Font License).
 
 ## Building
 
 There is no build step for the app itself: it is plain HTML, CSS and JavaScript modules.
 
-After changing any file, run `python tools/build_site.py`. It stamps a version and links sentence examples in `data/examples.json` and rewrites `sw.js` and `data/assets.json`, which is what tells installed copies to update.
+After changing any file, run `python tools/build_site.py`. It links examples in `data/examples.json`, fingerprints the course and media files, and regenerates `sw.js` and `data/assets.json`. Commit both generated files with each update, including changes limited to recordings or paintings.
 
 The other scripts in `tools/` rebuild the data from its sources and are only needed when the content changes:
 
@@ -82,5 +88,6 @@ The other scripts in `tools/` rebuild the data from its sources and are only nee
 | `tools/test/orus.test.mjs` | Checks the Dictionary data (the counts add up, every id is unique) and the mode: a choice yields its words, words of the course are left out, the course deck stays as it was, both decks keep their progress across switches, word files that fail or are damaged, and how long the screens take with every word on (`node tools/test/orus.test.mjs`) |
 | `tools/test/offline.test.mjs` | Checks the generated service worker against the local files with simulated network failure (`node tools/test/offline.test.mjs`) |
 | `tools/test/trmatch.test.mjs`, `tools/test/translate.test.mjs` | Check the translation matcher, then every built sentence (each side accepts its own sentence, ids, word numbers, the index) and the mode: picking, the days a missed sentence returns, answers marked as right, damaged progress (`node tools/test/translate.test.mjs`) |
+| `tools/test/gallery.test.mjs` | Checks the gallery catalog, offline artwork files, search, filters and rotation (`node tools/test/gallery.test.mjs`) |
 | `tools/test/syntax.mjs` | Parses every script as a module, which `node --check` alone does not do (`node tools/test/syntax.mjs`) |
 | `tools/test/live.mjs` | Opens the published site in a headless browser, waits for the offline copy, then reloads it with the network off (`node tools/test/live.mjs`) |

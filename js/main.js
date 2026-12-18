@@ -8,14 +8,17 @@ import { useFreezes, streak, celebQ, checkAch } from './game.js';
 import { SES, MODES, hooks, startSession, closeSession, quitSession, finish, flipCard, gradeCard, undo, pick, checkWrite, hint, kbPress, matchTap, blitzAns, testTF, sesMenu, showCeleb, showCur, updStressBtn, afterAnswer, announce, sbody, typeCheck, introNext, undoCore } from './session.js';
 import { DRILLS, prepDrill, prepSentences, stressTap, tileTap, tileBack, genderPick, buildTap, buildBack, recToggle, recPlay, speakGrade } from './drills.js';
 import { ROOT, sheet, sheetUpdate, closeSheet, closeSheets, sheetOpen, dropSheetHandler, modal, closeModal, toast, confirmTap, applyTheme, applySettings, currentTheme, setTilt, noMotion, sheetHead, confetti, tog, seg } from './ui.js';
-import { TAB, setTab, VIEWS, refreshView, renderHome, renderCourse, lessonHub, openDeck, deckUpd, customSheet, themeSheet, artSheet, wodState, phraseSheet } from './views.js';
+import { TAB, setTab, VIEWS, refreshView, renderHome, renderCourse, lessonHub, openDeck, deckUpd, customSheet, wodState, phraseSheet } from './views.js';
 import { BR, renderCards, brRows, brList, openCard, addCardSheet, newCustom, editCustom, deleteCustom, parseLines, bulkSheet, deckChoice, FLAGS } from './browse.js';
 import { renderStats } from './stats.js';
 import { renderSettings, settingsSearch, SPEC, creditsSheet, sectionSheet, refreshSection, SECTIONS } from './settings.js';
 import { grammarSheet, grammarIndex, refSheet } from './grammar.js';
-import { THEMES, available, setAvail, themeById } from './themes.js';
+import { THEMES, setAvail } from './themes.js';
+import { pickTheme } from './paintings.js';
+import { themeSheet, artSheet, markActiveTheme, GALLERY_ACT } from './gallery.js';
 import { initFx, enableTilt } from './fx.js';
 import { offlineStatus, downloadAll, registerSW } from './offline.js';
+import { offlineRow } from './offline-ui.js';
 import { LAB_ACT, renderLab, labHooks, labOnSet, labBusy, labExport, labImport, labReset } from './lab.js';
 import { ICON_ACT, iconApply, iconExport, iconImport, iconClear, iconRestore } from './appicon.js';
 import { syncSheet } from './sync.js';
@@ -45,27 +48,6 @@ function showTab(v) {
   setTab(v); for (const k of TABS) $('#v-' + k).hidden = k !== v; $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('.tabbar').style.setProperty('--ti', TABS.indexOf(v));
   window.scrollTo(0, 0); const el = $('#v-' + v); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; refreshView(); if (v === 'set') offlineRow();
 }
-async function offlineRow() {
-  const a = $('#offl'), b = $('#offl2');
-  if (!a || !b) return;
-  try {
-    const s = await offlineStatus();
-    if (!a.isConnected) return;
-    a.firstChild.textContent = s.ready ? 'Everything is saved for offline use'
-      : !s.total ? 'Offline copy is not active in this browser'
-      : !s.coreReady ? 'Waiting for the offline course'
-      : `${s.done} of ${s.total} files saved for offline use`;
-    b.textContent = s.coreReady
-      ? `${(s.bytes/1048576).toFixed(0)} MB including paintings and recordings. For offline dictation and listening, install a Russian voice on this device.`
-      : 'Keep the app open online until the course is saved. If needed, reopen the app and try again.';
-  } catch { a.firstChild.textContent = 'Could not verify the offline copy'; }
-}
-window.addEventListener('rc-offline-status',offlineRow);
-window.addEventListener('rc-offline-progress',e=>{
-  const a=$('#offl');
-  if (a) a.firstChild.textContent = `Saving paintings and recordings · ${e.detail.done} of ${e.detail.total}`;
-});
-
 // ----- data moves
 async function doExport(text, filename, title) {
   const bk = /backup/.test(filename);
@@ -156,10 +138,11 @@ const ACT = {
   globalSearch: openSearch,
   focusMode(){setS('focusMode',!S.focusMode);applyTheme(true);applySettings();refreshView();},
   tab(el) { if (TAB === el.dataset.v) { window.scrollTo({ top: 0, behavior: noMotion() ? 'auto' : 'smooth' }); return; } showTab(el.dataset.v); sfx('tab'); hap(); },
-  themes() { themeSheet(); }, art() { artSheet(); },
+  ...GALLERY_ACT,
+  themes() { themeSheet(refreshView); }, art() { artSheet(); },
   gaze() { closeSheets(); const t = currentTheme(); $('#gazecap').innerHTML = esc(t.name) + '<small>' + esc(t.artist) + (t.year ? ', ' + t.year : '') + ' · tap anywhere to return</small>'; document.body.classList.add('gaze'); $('#gaze').hidden = false; sfx('theme'); },
   ungaze() { document.body.classList.remove('gaze'); $('#gaze').hidden = true; sfx('close'); refreshView(); },
-  theme(el) { const id = el.dataset.id; if (S.theme === id) return; setS('theme', id); (META.tot.themes ??= {})[id] = 1; applyTheme(); applySettings(); $$('.tcard').forEach(b => b.classList.toggle('on', b.dataset.id === id)); const c = $('#thcap'); if (c) c.textContent = currentTheme().name + ' · ' + currentTheme().artist; sfx('theme'); hap('ok'); announce(checkAch(false)); },
+  theme(el) { const id = el.dataset.id; if (S.theme === id) return; setS('theme', id); (META.tot.themes ??= {})[id] = 1; applyTheme(); applySettings(); markActiveTheme(); sfx('theme'); hap('ok'); announce(checkAch(false)); },
   start(el) { startMode(el.dataset.m); }, moreNew() { const L = logDay(); L.xn = (L.xn || 0) + 10; save(); startSession('review'); },
   deck() { openDeck(); }, closeSheet() { closeSheet(); }, closeModal() { closeModal(); sfx('tap'); if (celebQ.length) setTimeout(showCeleb, 250); },
   lesson(el) { const n = +el.dataset.n, set = new Set(S.lessons), rv = REV(n); if (rv) { const all = rv.every(x => set.has(x)); rv.forEach(x => all ? set.delete(x) : set.add(x)); } else set.has(n) ? set.delete(n) : set.add(n); S.lessons = [...set]; save(); sfx(set.has(n) ? 'on' : 'off'); hap(); deckUpd(); },
@@ -322,27 +305,21 @@ window.addEventListener('rc-icon', () => { if (!refreshSection() && TAB === 'set
 window.addEventListener('rc-storage-full', () => toast('Storage is full', 'Export a backup, then clear old data', 'info'));
 
 // ----- boot
-function pickTheme() {
-  const av = available(); if (!av.length) return;
-  if (S.themeRotate === 'daily') { const k = dkey(); let x = 0; for (const ch of k) x = (x * 31 + ch.charCodeAt(0)) >>> 0; S.theme = av[x % av.length].id; }
-  else if (S.themeRotate === 'open') { const others = av.filter(t => t.id !== S.theme); S.theme = (others[rnd(others.length)] || av[0]).id; }
-  if (!av.some(t => t.id === S.theme)) S.theme = av[0].id;
-}
 async function boot() {
   initFx($('#bg'));
+  registerSW(toast);
   try { const a = await fetch('data/assets.json').then(r => r.ok ? r.json() : null).catch(() => null); if (a && a.themes) setAvail(a.themes); if (a && a.ver) window.__VER = a.ver; } catch (e) { }
   if (navigator.serviceWorker && navigator.serviceWorker.controller) fetch('__ver').then(r => r.ok ? r.text() : '').then(v => { if (/^\d{4}\.\d/.test(v)) window.__VER = v; }).catch(() => { });
-  pickTheme(); applyTheme(true); applySettings(); iconApply(); iconRestore();
   if (await restoreIfEmpty()) { location.reload(); return; }
+  pickTheme(); applyTheme(true); applySettings(); iconApply(); iconRestore();
   try { await loadData(); } catch (e) { $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
   try { await orBoot(); } catch (e) { }
   if (!LESSONS().includes(S.cur)) S.cur = 18; S.lessons = S.lessons.filter(n => byL[n] || isCustom(n));
   const used = useFreezes(); if (used) celebQ.push({ froze: used, st: streak() });
-  showTab('home'); prepSentences().catch(() => { });
+  showTab('home'); offlineRow(); prepSentences().catch(() => { });
   if (!S.seen && !Object.keys(ST.cards).length) welcome(); else { if (!S.seen) setS('seen', 1); if (celebQ.length) setTimeout(showCeleb, 600); }
   if (S.fxTilt) enableTilt(true).then(ok => { if (ok) return; let tries = 0; const again = () => { if (!S.fxTilt || ++tries > 3) return document.removeEventListener('click', again); enableTilt(true).then(ok2 => { if (ok2) document.removeEventListener('click', again); }); }; document.addEventListener('click', again); });
   if (S.backupDays > 0 && Object.keys(ST.cards).length > 30 && Date.now() - (S.lastBackup || META.created || Date.now()) > S.backupDays * DAYMS && S.backupNag !== dkey()) { setS('backupNag', dkey()); setTimeout(() => toast('Time for a backup', 'Settings → Offline and data → Export a backup', 'shield'), 2500); }
-  registerSW(toast);
   // A home-screen app is rarely restarted: it comes back from the background, often on a new day. Bring the screen up to date then.
   let day = dkey(), away = 0;
   document.addEventListener('visibilitychange', () => {

@@ -3,6 +3,7 @@ import { $, $$, esc, ic, plain } from './util.js';
 import { S, DEF } from './store.js';
 import { tog, seg, step, range, sel, act, currentTheme, sheet, sheetHead } from './ui.js';
 import { ACCENTS, available } from './themes.js';
+import { rotationLabel } from './paintings.js';
 import { SOUND_PACKS, AMBIENCES, ruVoices } from './audio.js';
 import { numKinds } from './drills.js';
 import { labRows } from './lab.js';
@@ -20,10 +21,10 @@ const info = (t, d, icon = 'info') => `<div class="row"><i class="lead">${ic(ico
 const fsrs = () => S.algo === 'fsrs';
 export const SECTIONS = () => [
   ['Painting and look', 'palette', () => { const t = currentTheme(); return [
-    `<button class="row" data-act="themes"><i class="lead" style="background:url(themes/${t.id}/thumb.webp) center/cover;width:54px;height:40px;border-radius:9px"></i><span>${esc(t.name)}<small>${esc(t.artist)} · ${available().length} paintings to choose from</small></span>${ic('next')}</button>`,
+    `<button class="row" data-act="themes"><i class="lead" style="background:url(themes/${t.id}/thumb.webp) center/cover;width:54px;height:40px;border-radius:9px"></i><span>${esc(t.name)}<small>${esc(t.artist)} · ${available().length} works · Browse gallery</small></span>${ic('next')}</button>`,
     act('gaze', 'Just look at it', 'Hide everything and watch the painting move', { icon: 'eye' }), act('art', 'About this painting', 'See the whole canvas and read its story', { icon: 'image' }),
     iconRow(),
-    seg('themeRotate', 'Change the painting', 'A different painting from the gallery', [['off', 'Never'], ['daily', 'Every day'], ['open', 'Each launch']]),
+    seg('themeRotate', 'Change the painting', rotationLabel() + ' · Heart paintings in the gallery to set the rotation', [['off', 'Never'], ['daily', 'Every day'], ['open', 'Each launch']]),
     sel('cardStyle', 'Card material', 'What flashcards are made of', [['theme', 'Chosen by the painting'], ['parchment', 'Parchment'], ['glass', 'Frosted glass'], ['ink', 'Ink black'], ['plain', 'Plain white']]),
     `<div class="row col"><span>Accent color<small>Buttons, highlights and progress</small></span><div class="sws" style="justify-content:flex-start"><button class="${S.accent === 'theme' ? 'on' : ''}" style="background:conic-gradient(#e2b25a,#d24a3a,#4a9be0,#3fb27a,#e2b25a)" data-act="set" data-k="accent" data-v="theme" data-t="swatch" aria-label="From the painting"></button>${Object.keys(ACCENTS).map(a => `<button class="${S.accent === a ? 'on' : ''}" style="background:${ACCENTS[a]}" data-act="set" data-k="accent" data-v="${a}" data-t="swatch" aria-label="${a}"></button>`).join('')}</div></div>`,
     seg('glass', 'Frosted panels', 'Blur the painting behind panels. Heavy costs battery', [[0, 'Off'], [1, 'Light'], [2, 'Heavy']]), rg('scrim', 'Dim the painting behind text'),
@@ -86,7 +87,7 @@ export const SECTIONS = () => [
   ['Hands-free', 'auto', () => [st('hfFront', 'Pause before the answer'), st('hfBack', 'Pause on the answer'), st('hfRepeat', 'Say each Russian word'), tog('hfEn', 'Read the English aloud too'), tog('hfLoop', 'Loop the deck')]],
   ['Offline and data', 'cloud', () => [
     `<div class="row"><i class="lead">${ic('cloud')}</i><span id="offl">Checking offline copy…<small id="offl2">The app keeps a full copy of itself on this phone.</small></span></div>`,
-    act('offline', 'Download everything now', 'Paintings and recordings, so nothing is missing without a signal', { icon: 'download' }),
+    act('offline', 'Save missing files now', 'The app automatically checks for updates when you open it online.', { icon: 'download' }),
     info('Saved on this device', (S.lastBackup ? 'Last backup ' + new Date(S.lastBackup).toLocaleDateString() : 'No backup yet') + '. Study data stays here unless you export or sync it. Save a backup before removing the app or clearing browser data.', 'shield'),
     act('syncDevices', 'Sync devices', 'Merge encrypted progress through a secret GitHub Gist', {icon:'swap'}),
     act('export', 'Export a backup', 'Everything: progress, settings, review history and your own cards', { icon: 'upload' }), act('import', 'Import a backup', '', { icon: 'download' }), st('backupDays', 'Remind me to back up every', '0 turns the reminder off'),
@@ -112,7 +113,7 @@ const SUMMARY = [
   () => S.lastBackup ? 'Last backup ' + new Date(S.lastBackup).toLocaleDateString() : 'No backup yet',
 ];
 const ABOUT = () => `<div class="panel"><p style="font-size:15px;line-height:1.55"><b>Review</b> is the main loop: it shows what is due today plus a few new cards, and spaces each card further apart every time you remember it. The practice modes and trainers drill the same words in other ways.<br><br><b>On a card:</b> Russian is on one side and English on the other. Tap to turn it over. Swipe right if you knew it, left if you did not. Back returns to the previous card so that you can answer it again.<br><br><b>Course:</b> each lesson has its word list, the words you came across, its verbs, grammar notes and a class test. Set a test date there and a countdown appears on the Study screen.<br><br><b>Offline:</b> once it has been opened from the Home Screen icon with a connection, the app works with none.</p>
-  <p class="note">Vocabulary follows the word lists of the DLI Russian Basic Course, lessons 1–38 and the thematic units. Verb and noun tables and the Dictionary’s word list come from OpenRussian.org (CC BY-SA 4.0). Recordings are by volunteers of Lingua Libre and Wikimedia Commons (CC BY-SA, CC BY and CC0). The paintings are in the public domain. Fonts: Alegreya, Alegreya Sans, Inter, Rubik and Caveat (SIL Open Font License). Version ${esc(window.__VER || 'dev')}.</p></div>`;
+  <p class="note">Vocabulary follows the word lists of the DLI Russian Basic Course, lessons 1–38 and the thematic units. Verb and noun tables and the Dictionary’s word list come from OpenRussian.org (CC BY-SA 4.0). Recordings are by volunteers of Lingua Libre and Wikimedia Commons (CC BY-SA, CC BY and CC0). Artwork sources and licenses are listed in the gallery credits in the repository. Fonts: Alegreya, Alegreya Sans, Inter, Rubik and Caveat (SIL Open Font License). Version ${esc(window.__VER || 'dev')}.</p></div>`;
 function body() {
   const secs = SECTIONS(), q = SQ.trim().toLowerCase();
   if (q) return secs.map(g => { const rows = filt(g[2]().filter(Boolean), q); return rows.length ? `<h2 class="sec"><span>${g[0]}</span></h2><div class="grp">${rows.join('')}</div>` : ''; }).join('') || '<div class="empty"><h2>No setting matches</h2><p>Try another word.</p></div>';
