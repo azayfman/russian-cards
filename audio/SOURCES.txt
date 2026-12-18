@@ -9,36 +9,52 @@ a44ee12.mp3	автомат	File:LL-Q7737 (rus)-Tatiana Kerbush-автомат.wa
 0760bd3.mp3	автомобиль	File:LL-Q7737 (rus)-Tatiana Kerbush-автомобиль.wav	Tatiana Kerbush	CC BY-SA 4.0
 547899e.mp3	американец	File:LL-Q7737 (rus)-Tatiana Kerbush-американец.wav	Tatiana Kerbush	CC BY-SA 4.0
 d1a2f92.mp3	американка	File:LL-Q7737 (rus)-Tatiana Kerbush-американка.wav	Tatiana Kerbush	CC BY-SA 4.0
+8b0fbb3.mp3	американский	File:LL-Q7737 (rus)-Tatiana Kerbush-американский.wav	Tatiana Kerbush	CC BY-SA 4.0
+bb996bf.mp3	английский	File:LL-Q7737 (rus)-Tatiana Kerbush-английский.wav	Tatiana Kerbush	CC BY-SA 4.0
 66b448c.mp3	англичанин	File:LL-Q7737 (rus)-Tatiana Kerbush-англичанин.wav	Tatiana Kerbush	CC BY-SA 4.0
 212f0aa.mp3	англичанка	File:LL-Q7737 (rus)-Tatiana Kerbush-англичанка.wav	Tatiana Kerbush	CC BY-SA 4.0
 54d1964.mp3	апрель	File:LL-Q7737 (rus)-Tatiana Kerbush-апрель.wav	Tatiana Kerbush	CC BY-SA 4.0
+147e7ba.mp3	аптека	File:LL-Q7737 (rus)-Tatiana Kerbush-аптека.wav	Tatiana Kerbush	CC BY-SA 4.0
 d84e115.mp3	аэропорт	File:LL-Q7737 (rus)-Tatiana Kerbush-аэропорт.wav	Tatiana Kerbush	CC BY-SA 4.0
+84eef73.mp3	бабушка	File:LL-Q7737 (rus)-Tatiana Kerbush-бабушка.wav	Tatiana Kerbush	CC BY-SA 4.0
 e776372.mp3	бассейн	File:LL-Q7737 (rus)-Tatiana Kerbush-бассейн.wav	Tatiana Kerbush	CC BY-SA 4.0
 b057817.mp3	бег	File:LL-Q7737 (rus)-Tatiana Kerbush-бег.wav	Tatiana Kerbush	CC BY-SA 4.0
 ddf4b2a.mp3	бегать	File:LL-Q7737 (rus)-Tatiana Kerbush-бегать.wav	Tatiana Kerbush	CC BY-SA 4.0
 0bc55ff.mp3	бежать	File:LL-Q7737 (rus)-Tatiana Kerbush-бежать.wav	Tatiana Kerbush	CC BY-SA 4.0
 f723067.mp3	без	File:LL-Q7737 (rus)-Tatiana Kerbush-без.wav	Tatiana Kerbush	CC BY-SA 4.0
+2818a16.mp3	белый	File:LL-Q7737 (rus)-Tatiana Kerbush-белый.wav	Tatiana Kerbush	CC BY-SA 4.0
 e19a910.mp3	берег	File:LL-Q7737 (rus)-Tatiana Kerbush-берег.wav	Tatiana Kerbush	CC BY-SA 4.0
+d3b5c5f.mp3	библиотека	File:LL-Q7737 (rus)-Tatiana Kerbush-библиотека.wav	Tatiana Kerbush	CC BY-SA 4.0
 73c4f47.mp3	билет	File:LL-Q7737 (rus)-Tatiana Kerbush-билет.wav	Tatiana Kerbush	CC BY-SA 4.0
 5ddea0f.mp3	Благодарю	File:Ru-благодарю.ogg	1640max	CC BY-SA 4.0
 aebdbae.mp3	близкий	File:LL-Q7737 (rus)-Tatiana Kerbush-близкий.wav	Tatiana Kerbush	CC BY-SA 4.0
+8985e6c.mp3	близко	File:LL-Q7737 (rus)-Tatiana Kerbush-близко.wav	Tatiana Kerbush	CC BY-SA 4.0
 23385ca.mp3	блин	File:LL-Q7737 (rus)-Tatiana Kerbush-блин.wav	Tatiana Kerbush	CC BY-SA 4.0
 acfa361.mp3	болельщик	File:LL-Q7737 (rus)-Tatiana Kerbush-болельщик.wav	Tatiana Kerbush	CC BY-SA 4.0
+c8a2708.mp3	больница	File:LL-Q7737 (rus)-Tatiana Kerbush-больница.wav	Tatiana Kerbush	CC BY-SA 4.0
 e939dbf.mp3	больше	File:Ru-больше.ogg	Shtooka Project	CC BY 2.0 fr
+f992340.mp3	большой	File:LL-Q7737 (rus)-Tatiana Kerbush-большой.wav	Tatiana Kerbush	CC BY-SA 4.0
 581ffa9.mp3	бомбардировщик	File:Ru-бомбардировщик.ogg	1640max	CC BY-SA 4.0
 95869e3.mp3	борода	File:LL-Q7737 (rus)-Tatiana Kerbush-борода.wav	Tatiana Kerbush	CC BY-SA 4.0
 b718a0c.mp3	ботинки	File:LL-Q7737 (rus)-Vikodist-ботинки.wav	Vikodist	CC0
+4fcce0e.mp3	брат	File:LL-Q7737 (rus)-Tatiana Kerbush-брат.wav	Tatiana Kerbush	CC BY-SA 4.0
 fa2d560.mp3	брюки	File:LL-Q7737 (rus)-Tatiana Kerbush-брюки.wav	Tatiana Kerbush	CC BY-SA 4.0
 c11ca76.mp3	будущий	File:LL-Q7737 (rus)-Tatiana Kerbush-будущий.wav	Tatiana Kerbush	CC BY-SA 4.0
+225f950.mp3	буква	File:LL-Q7737 (rus)-Tatiana Kerbush-буква.wav	Tatiana Kerbush	CC BY-SA 4.0
+8ecc2af.mp3	бумага	File:LL-Q7737 (rus)-Tatiana Kerbush-бумага.wav	Tatiana Kerbush	CC BY-SA 4.0
 788e565.mp3	бутерброд	File:Ru-бутерброд.ogg	Shtooka Project	CC BY 2.0 fr
 d4a5c7e.mp3	бутылка	File:LL-Q7737 (rus)-Tatiana Kerbush-бутылка.wav	Tatiana Kerbush	CC BY-SA 4.0
 d3d7bf2.mp3	бухгалтер	File:LL-Q7737 (rus)-Cinemantique-бухгалтер.wav	Cinemantique	CC BY-SA 4.0
 f499027.mp3	бывать	File:Ru-бывать.ogg	Shtooka Project	CC BY 2.0 fr
 fa3b3d0.mp3	бывший	File:Ru-бывший.ogg	Shtooka Project	CC BY 2.0 fr
+5f4911d.mp3	была	File:Ru-бы́ла.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
+a26d644.mp3	было	File:Ru-было.ogg	1640max	CC BY-SA 4.0
 b7595f4.mp3	быстро	File:LL-Q7737 (rus)-Tatiana Kerbush-быстро.wav	Tatiana Kerbush	CC BY-SA 4.0
 763b467.mp3	быть	File:LL-Q7737 (rus)-Tatiana Kerbush-быть.wav	Tatiana Kerbush	CC BY-SA 4.0
+f3d123e.mp3	в	File:LL-Q7737 (rus)-Tatiana Kerbush-в.wav	Tatiana Kerbush	CC BY-SA 4.0
 8b98351.mp3	важный	File:LL-Q7737 (rus)-Tatiana Kerbush-важный.wav	Tatiana Kerbush	CC BY-SA 4.0
 db96e91.mp3	вас	File:Ru-вас.ogg	1640max	CC BY-SA 4.0
+e37fe43.mp3	ваш	File:Ru-ваш.ogg	Shtooka Project	CC BY 2.0 fr
 a2b4b87.mp3	вдруг	File:LL-Q7737 (rus)-Tatiana Kerbush-вдруг.wav	Tatiana Kerbush	CC BY-SA 4.0
 bddb884.mp3	везде	File:LL-Q7737 (rus)-Tatiana Kerbush-везде.wav	Tatiana Kerbush	CC BY-SA 4.0
 40aeb59.mp3	велосипед	File:LL-Q7737 (rus)-Tatiana Kerbush-велосипед.wav	Tatiana Kerbush	CC BY-SA 4.0
@@ -47,7 +63,10 @@ bddb884.mp3	везде	File:LL-Q7737 (rus)-Tatiana Kerbush-везде.wav	Tatian
 1b25745.mp3	весна	File:LL-Q7737 (rus)-XANA000-весна.wav	XANA000	CC0
 d14f883.mp3	весной	File:Ru-весной.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 29f3965.mp3	весь	File:LL-Q7737 (rus)-Tatiana Kerbush-весь.wav	Tatiana Kerbush	CC BY-SA 4.0
+11c64a2.mp3	ветер	File:LL-Q7737 (rus)-Tatiana Kerbush-ветер.wav	Tatiana Kerbush	CC BY-SA 4.0
 4f15f2c.mp3	ветчина	File:LL-Q7737 (rus)-Tatiana Kerbush-ветчина.wav	Tatiana Kerbush	CC BY-SA 4.0
+8f2cc90.mp3	вечер	File:LL-Q7737 (rus)-Tatiana Kerbush-вечер.wav	Tatiana Kerbush	CC BY-SA 4.0
+ce7144d.mp3	вечером	File:LL-Q7737 (rus)-Tatiana Kerbush-вечером.wav	Tatiana Kerbush	CC BY-SA 4.0
 297b5d5.mp3	вешать	File:LL-Q7737 (rus)-Tatiana Kerbush-вешать.wav	Tatiana Kerbush	CC BY-SA 4.0
 e380f5c.mp3	вещь	File:LL-Q7737 (rus)-Tatiana Kerbush-вещь.wav	Tatiana Kerbush	CC BY-SA 4.0
 79f2763.mp3	взвод	File:Ru-взвод.ogg	1640max	CC BY-SA 4.0
@@ -62,6 +81,7 @@ ad7d384.mp3	внук	File:LL-Q7737 (rus)-Tatiana Kerbush-внук.wav	Tatiana Ke
 abec40b.mp3	внучка	File:Ru-внучка.ogg	Shtooka Project	CC BY 2.0 fr
 ac051c4.mp3	вовремя	File:Ru-вовремя.ogg	Shtooka Project	CC BY 2.0 fr
 5f37610.mp3	вода	File:LL-Q7737 (rus)-Tatiana Kerbush-вода.wav	Tatiana Kerbush	CC BY-SA 4.0
+82a3a20.mp3	водитель	File:Ru-водитель.ogg	Shtooka Project	CC BY 2.0 fr
 0a09790.mp3	военный	File:Ru-военный.ogg	Shtooka Project	CC BY 2.0 fr
 ffe0c61.mp3	возраст	File:LL-Q7737 (rus)-Tatiana Kerbush-возраст.wav	Tatiana Kerbush	CC BY-SA 4.0
 874f162.mp3	война	File:Ru-война.ogg	Shtooka Project	CC BY 2.0 fr
@@ -73,14 +93,17 @@ d2fcec5.mp3	вокруг	File:Ru-вокруг.ogg	Shtooka Project	CC BY 2.0 fr
 de3acba.mp3	вопрос	File:Ru-вопрос.ogg	Shtooka Project	CC BY 2.0 fr
 8906b87.mp3	восемнадцатый	File:LL-Q7737 (rus)-Cinemantique-восемнадцатый.wav	Cinemantique	CC BY-SA 4.0
 4d7cb54.mp3	восемнадцать	File:LL-Q7737 (rus)-XANA000-восемнадцать.wav	XANA000	CC0
+d385929.mp3	восемь	File:LL-Q7737 (rus)-Baidax-восемь.wav	Baidax	CC BY-SA 4.0
 f1afc47.mp3	восемьдесят	File:LL-Q7737 (rus)-XANA000-восемьдесят.wav	XANA000	CC0
 7e30ac6.mp3	восемьсот	File:LL-Q7737 (rus)-XANA000-восемьсот.wav	XANA000	CC0
 1726fc7.mp3	воскресенье	File:LL-Q7737 (rus)-XANA000-воскресенье.wav	XANA000	CC0
 7dc9b62.mp3	восток	File:Ru-Восток.ogg	Pogrebnoj-Alexandroff	CC BY-SA 3.0
 3e784c1.mp3	восьмидесятый	File:LL-Q7737 (rus)-Cinemantique-восьмидесятый.wav	Cinemantique	CC BY-SA 4.0
+fd9bb97.mp3	восьмой	File:Ru-восьмой.ogg	Shtooka Project	CC BY 2.0 fr
 2c39556.mp3	впереди	File:Ru-впереди.ogg	Shtooka Project	CC BY 2.0 fr
 c12816a.mp3	врач	File:LL-Q7737 (rus)-Tatiana Kerbush-врач.wav	Tatiana Kerbush	CC BY-SA 4.0
 b43a77c.mp3	время	File:Ru-время.ogg	Shtooka Project	CC BY 2.0 fr
+ef8ff20.mp3	все	File:Ru-все.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 39200b6.mp3	всё равно	File:Ru-всё равно.ogg	1640max	CC BY-SA 4.0
 8adaa82.mp3	всегда	File:Ru-всегда.ogg	Shtooka Project	CC BY 2.0 fr
 23439ab.mp3	вспоминать	File:Ru-вспоминать.ogg	Shtooka Project	CC BY 2.0 fr
@@ -92,7 +115,10 @@ e547df2.mp3	вставать	File:Ru-вставать.ogg	Shtooka Project	CC BY 
 d30daae.mp3	встречать	File:Ru-встречать.ogg	Shtooka Project	CC BY 2.0 fr
 9c9e579.mp3	вторник	File:LL-Q7737 (rus)-XANA000-вторник.wav	XANA000	CC0
 544a6f0.mp3	второе	File:Ru-второе.ogg	1640max	CC BY-SA 4.0
+543e5c7.mp3	второй	File:Ru-второй.ogg	Shtooka Project	CC BY 2.0 fr
 8804481.mp3	входить	File:Ru-входить.ogg	Shtooka Project	CC BY 2.0 fr
+762d7d6.mp3	вчера	File:Ru-вчера.ogg	Shtooka Project	CC BY 2.0 fr
+cc86ef7.mp3	вы	File:LL-Q7737 (rus)-Vikodist-вы.wav	Vikodist	CC0
 61ba369.mp3	выглядеть	File:Ru-выглядеть.ogg	Shtooka Project	CC BY 2.0 fr
 8287bd4.mp3	выиграть	File:Ru-выиграть.ogg	Shtooka Project	CC BY 2.0 fr
 6ad7769.mp3	выигрывать	File:Ru-выигрывать.ogg	Shtooka Project	CC BY 2.0 fr
@@ -100,7 +126,11 @@ ad2c2af.mp3	выйти	File:Ru-выйти.ogg	Сергей Сахно, Vion Nico
 eaf38cf.mp3	высокий	File:Ru-высокий.ogg	Gulnara Streit	CC BY 2.0 fr
 3123601.mp3	выходить	File:Ru-выходить.ogg	Shtooka Project	CC BY 2.0 fr
 6967d4c.mp3	выходной	File:Ru-выходной.ogg	Shtooka Project	CC BY 2.0 fr
+480a7e2.mp3	газета	File:Ru-газета.ogg	The Shtooka Project	CC BY 2.0 fr
 5058cd2.mp3	галстук	File:LL-Q7737 (rus)-Tatiana Kerbush-галстук.wav	Tatiana Kerbush	CC BY-SA 4.0
+755a933.mp3	гараж	File:Ru-гараж.ogg	1640max	CC BY-SA 4.0
+c9a8de2.mp3	где	File:LL-Q7737 (rus)-Tatiana Kerbush-где.wav	Tatiana Kerbush	CC BY-SA 4.0
+0496bb6.mp3	генерал	File:Ru-генерал.ogg	Glavkos	CC BY-SA 3.0
 7a6b02f.mp3	глаз	File:LL-Q7737 (rus)-Tatiana Kerbush-глаз.wav	Tatiana Kerbush	CC BY-SA 4.0
 267dc68.mp3	глубокий	File:Ru-глубокий.ogg	Shtooka Project	CC BY 2.0 fr
 a50d191.mp3	глупый	File:Ru-глупый.ogg	Shtooka Project	CC BY 2.0 fr
@@ -109,11 +139,18 @@ ae07dca.mp3	говорить	File:LL-Q7737 (rus)-Tatiana Kerbush-говорит�
 f67741b.mp3	голова	File:LL-Q7737 (rus)-Vikodist-голова.wav	Vikodist	CC0
 d87f672.mp3	голос	File:LL-Q7737 (rus)-Tatiana Kerbush-голос.wav	Tatiana Kerbush	CC BY-SA 4.0
 a39ee87.mp3	голубой	File:LL-Q7737 (rus)-Tatiana Kerbush-голубой.wav	Tatiana Kerbush	CC BY-SA 4.0
+fa2ee56.mp3	гора	File:LL-Q7737 (rus)-Tatiana Kerbush-гора.wav	Tatiana Kerbush	CC BY-SA 4.0
+b5ca894.mp3	город	File:LL-Q7737 (rus)-Tatiana Kerbush-город.wav	Tatiana Kerbush	CC BY-SA 4.0
 6600fbf.mp3	горячий	File:Ru-горячий.ogg	Shtooka Project	CC BY 2.0 fr
+8c0fe63.mp3	госпиталь	File:Ru-госпиталь.ogg	1640max	CC BY-SA 4.0
+2deaadf.mp3	господин	File:Ru-господин.ogg	Shtooka Project	CC BY 2.0 fr
+eff3b7d.mp3	госпожа	File:Ru-госпожа.ogg	Shtooka Project	CC BY 2.0 fr
 1c1af87.mp3	гостиница	File:Ru-гостиница.ogg	The Shtooka Project	CC BY 2.0 fr
 d9e1e3d.mp3	гость	File:Ru-гость.ogg	Shtooka Project	CC BY 2.0 fr
 1026c21.mp3	гостья	File:LL-Q7737 (rus)-Lvova-гостья.wav	Lvova	CC0
 97a6371.mp3	готовить	File:Ru-готовить.ogg	Shtooka Project	CC BY 2.0 fr
+4fb15ad.mp3	гражданин	File:Ru-гражданин.ogg	Shtooka Project	CC BY 2.0 fr
+39c141f.mp3	гражданка	File:Ru-гражданка.ogg	Shtooka Project	CC BY 2.0 fr
 92a0568.mp3	грубый	File:Ru-грубый.ogg	Shtooka Project	CC BY 2.0 fr
 40fd8cc.mp3	грузовик	File:Ru-грузовик.ogg	Shtooka Project	CC BY 2.0 fr
 0e49181.mp3	гулять	File:Ru-гулять.ogg	Shtooka Project	CC BY 2.0 fr
@@ -123,41 +160,67 @@ af6eb83.mp3	Давай	File:Ru-давай.ogg	1640max	CC BY-SA 4.0
 7360655.mp3	давать	File:LL-Q7737 (rus)-Vikodist-давать.wav	Vikodist	CC0
 190a9a9.mp3	давно	File:Ru-давно.ogg	Shtooka Project	CC BY 2.0 fr
 c302679.mp3	даже	File:Ru-даже.ogg	Shtooka Project	CC BY 2.0 fr
+5081e62.mp3	далеко	File:LL-Q7737 (rus)-Vikodist-далеко.wav	Vikodist	CC0
 0711dc9.mp3	дарить	File:Ru-дарить.ogg	Shtooka Project	CC BY 2.0 fr
 6454348.mp3	дать	File:Ru-дать.ogg	Shtooka Project	CC BY 2.0 fr
+0c5d1b4.mp3	два	File:LL-Q7737 (rus)-Cinemantique-два.wav	Cinemantique	CC BY-SA 4.0
 17da48a.mp3	двадцатый	File:Ru-двадцатый.ogg	1640max	CC BY-SA 4.0
 a970b10.mp3	двадцать	File:LL-Q7737 (rus)-XANA000-двадцать.wav	XANA000	CC0
+f392dcf.mp3	две	File:Ru-две.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 13a50d6.mp3	двенадцатый	File:Ru-двенадцатый.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 277c831.mp3	двенадцать	File:LL-Q7737 (rus)-XANA000-двенадцать.wav	XANA000	CC0
 dd054c1.mp3	двести	File:LL-Q7737 (rus)-XANA000-двести.wav	XANA000	CC0
+8ecedb6.mp3	двор	File:Ru-двор.ogg	1640max	CC BY-SA 4.0
 21b0b2c.mp3	двоюродный брат	File:Ru-двоюродный брат.ogg	Shtooka Project	CC BY 2.0 fr
+75838fe.mp3	девочка	File:Ru-девочка.ogg	The Shtooka Project	CC BY 2.0 fr
+8ac5979.mp3	девушка	File:Ru-девушка.ogg	Shtooka Project	CC BY 2.0 fr
 5cd6d57.mp3	девяносто	File:LL-Q7737 (rus)-XANA000-девяносто.wav	XANA000	CC0
 e20972a.mp3	девяностый	File:LL-Q7737 (rus)-Cinemantique-девяностый.wav	Cinemantique	CC BY-SA 4.0
 5fedc87.mp3	девятнадцатый	File:Ru-девятнадцатый.ogg	1640max	CC BY-SA 4.0
 8104607.mp3	девятнадцать	File:LL-Q7737 (rus)-XANA000-девятнадцать.wav	XANA000	CC0
+b681dbf.mp3	девятый	File:Ru-девятый.ogg	Shtooka Project	CC BY 2.0 fr
+d2c2965.mp3	девять	File:LL-Q7737 (rus)-Baidax-девять.wav	Baidax	CC BY-SA 4.0
 4283ca7.mp3	девятьсот	File:LL-Q7737 (rus)-XANA000-девятьсот.wav	XANA000	CC0
+cbbb0cc.mp3	дедушка	File:Ru-дедушка.ogg	1640max	CC BY-SA 4.0
 53b4af9.mp3	декабрь	File:LL-Q7737 (rus)-XANA000-декабрь.wav	XANA000	CC0
 5fb3d3a.mp3	делать	File:Ru-делать.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+e2d6589.mp3	день	File:LL-Q7737 (rus)-Tatiana Kerbush-день.wav	Tatiana Kerbush	CC BY-SA 4.0
 c0d80d1.mp3	день рождения	File:LL-Q7737 (rus)-DomesticFrog-день рождения.wav	DomesticFrog	CC BY-SA 4.0
+5133eb7.mp3	деньги	File:Ru-деньги.ogg	Shtooka Project	CC BY 2.0 fr
+ed32e7f.mp3	деревня	File:Ru-деревня.ogg	Shtooka Project	CC BY 2.0 fr
 ccab227.mp3	десерт	File:Ru-десерт.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+e650b97.mp3	десятый	File:Ru-десятый.ogg	Shtooka Project	CC BY 2.0 fr
+f37f3a8.mp3	десять	File:LL-Q7737 (rus)-Baidax-десять.wav	Baidax	CC BY-SA 4.0
 4787199.mp3	детский	File:Ru-детский.ogg	Shtooka Project	CC BY 2.0 fr
 16055a3.mp3	дешёвый	File:Ru-дешёвый.ogg	Shtooka Project	CC BY 2.0 fr
+1f374d1.mp3	диван	File:Ru-диван.ogg	Shtooka Project	CC BY 2.0 fr
 74d778c.mp3	длинный	File:LL-Q7737 (rus)-Vikodist-длинный.wav	Vikodist	CC0
 1773659.mp3	для	File:Ru-для.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+8ef3401.mp3	днём	File:Ru-днём.ogg	Shtooka Project	CC BY 2.0 fr
 7618b01.mp3	До	File:Ru-до .ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
+cafe001.mp3	До свидания	File:LL-Q7737 (rus)-Tatiana Kerbush-до свидания.wav	Tatiana Kerbush	CC BY-SA 4.0
 c811dea.mp3	до сих пор	File:Ru-до сих пор.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
+b1d3ed8.mp3	Доброе утро	File:LL-Q7737 (rus)-DoctorandusManhattan-доброе утро.wav	DoctorandusManhattan	CC BY-SA 4.0
 41fe1dc.mp3	Добрый	File:LL-Q7737 (rus)-Vikodist-добрый.wav	Vikodist	CC0
+1a5c819.mp3	Добрый вечер	File:LL-Q7737 (rus)-DoctorandusManhattan-добрый вечер.wav	DoctorandusManhattan	CC BY-SA 4.0
+39b2c28.mp3	Добрый день	File:LL-Q7737 (rus)-Tatiana Kerbush-добрый день.wav	Tatiana Kerbush	CC BY-SA 4.0
+b5127a6.mp3	дождь	File:LL-Q7737 (rus)-Vikodist-дождь.wav	Vikodist	CC0
+2f9ddf3.mp3	доктор	File:Ru-до́ктор.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 315ab99.mp3	долго	File:Ru-долго.ogg	Shtooka Project	CC BY 2.0 fr
 2225da0.mp3	должен	File:Ru-должен.ogg	Shtooka Project	CC BY 2.0 fr
 b4fb4a7.mp3	должно	File:Ru-до́лжно.ogg	1640max	CC BY-SA 4.0
 8e35c31.mp3	дом	File:LL-Q7737 (rus)-Tatiana Kerbush-дом.wav	Tatiana Kerbush	CC BY-SA 4.0
 e72723b.mp3	дома	File:Ru-дома.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 84c8012.mp3	домой	File:Ru-домой.ogg	Shtooka Project	CC BY 2.0 fr
+b2a5198.mp3	дорога	File:LL-Q7737 (rus)-Vikodist-дорога.wav	Vikodist	CC0
 5edb5fa.mp3	дорогой	File:Ru-дорогой.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 0b3dfe2.mp3	доска	File:Ru-доска.ogg	Shtooka Project	CC BY 2.0 fr
+2d0d44f.mp3	дочь	File:LL-Q7737 (rus)-Tatiana Kerbush-дочь.wav	Tatiana Kerbush	CC BY-SA 4.0
+6d15d36.mp3	друг	File:LL-Q7737 (rus)-Tatiana Kerbush-друг.wav	Tatiana Kerbush	CC BY-SA 4.0
 74b08bc.mp3	друг друга	File:Ru-друг друга.ogg	Shtooka Project	CC BY 2.0 fr
 99a8e56.mp3	другой	File:Ru-другой.ogg	Shtooka Project	CC BY 2.0 fr
 6fcaa5b.mp3	думать	File:Ru-думать.ogg	Shtooka Project	CC BY 2.0 fr
+4373aff.mp3	дядя	File:LL-Q7737 (rus)-Tatiana Kerbush-дядя.wav	Tatiana Kerbush	CC BY-SA 4.0
 99e6ba4.mp3	его	File:LL-Q7737 (rus)-Lvova-его.wav	Lvova	CC0
 2a57c0e.mp3	единственный	File:Ru-единственный.ogg	Shtooka Project	CC BY 2.0 fr
 54032aa.mp3	её	File:LL-Q7737 (rus)-Lvova-её.wav	Lvova	CC0
@@ -165,19 +228,25 @@ e72723b.mp3	дома	File:Ru-дома.ogg	Сергей Сахно, Vion Nicolas	
 bcd444d.mp3	если	File:LL-Q7737 (rus)-Tatiana Kerbush-если.wav	Tatiana Kerbush	CC BY-SA 4.0
 3d51050.mp3	есть	File:LL-Q7737 (rus)-Vikodist-есть.wav	Vikodist	CC0
 503fe82.mp3	ехать	File:Ru-е́хать.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
+7f02e74.mp3	ещё	File:Ru-ещё.ogg	Shtooka Project	CC BY 2.0 fr
 7ffbd24.mp3	жаль	File:Ru-жаль.ogg	Shtooka Project	CC BY 2.0 fr
 cfd880e.mp3	жаркий	File:Ru-жаркий.ogg	Shtooka Project	CC BY 2.0 fr
 bdde4f4.mp3	жарко	File:Ru-жарко.ogg	Shtooka Project	CC BY 2.0 fr
 30d6b62.mp3	желать	File:Ru-желать.ogg	Shtooka Project	CC BY 2.0 fr
 db1adb0.mp3	жёлтый	File:LL-Q7737 (rus)-DoctorandusManhattan-жёлтый.wav	DoctorandusManhattan	CC BY-SA 4.0
+fe03640.mp3	жена	File:LL-Q7737 (rus)-Tatiana Kerbush-жена.wav	Tatiana Kerbush	CC BY-SA 4.0
 84a13a9.mp3	жениться	File:Ru-жениться.ogg	Shtooka Project	CC BY 2.0 fr
 ccf2a25.mp3	жених	File:Ru-жених.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 7120e5a.mp3	женский	File:Ru-женский.ogg	Shtooka Project	CC BY 2.0 fr
 b7890dc.mp3	женщина	File:LL-Q7737 (rus)-Vikodist-женщина.wav	Vikodist	CC0
 1dc0e80.mp3	жизнь	File:Ru-жизнь.ogg	Shtooka Project	CC BY 2.0 fr
+d678bc3.mp3	жить	File:LL-Q7737 (rus)-Hwizzkid-жить.wav	Hwizzkid	CC0
+90d6817.mp3	журнал	File:Ru-журнал.ogg	Shtooka Project	CC BY 2.0 fr
 a98e59f.mp3	за	File:LL-Q7737 (rus)-Cinemantique-за.wav	Cinemantique	CC BY-SA 4.0
 f8bbb0c.mp3	забывать	File:Ru-забывать.ogg	Shtooka Project	CC BY 2.0 fr
 0bd0c02.mp3	забыть	File:Ru-забыть.ogg	Shtooka Project	CC BY 2.0 fr
+f1db794.mp3	завод	File:Ru-завод.ogg	Shtooka Project	CC BY 2.0 fr
+6103388.mp3	завтра	File:Ru-завтра.ogg	Shtooka Project	CC BY 2.0 fr
 660e64c.mp3	завтрак	File:Ru-завтрак.ogg	Shtooka Project	CC BY 2.0 fr
 f5cd7c5.mp3	завтракать	File:Ru-завтракать.ogg	Shtooka Project	CC BY 2.0 fr
 73ba657.mp3	заинтересовать	File:Ru-заинтересовать.ogg	1640max	CC BY-SA 4.0
@@ -203,7 +272,10 @@ df286a4.mp3	заняться	File:Ru-заняться.ogg	Shtooka Project	CC BY 
 302dac3.mp3	заплатить	File:Ru-заплатить.ogg	Shtooka Project	CC BY 2.0 fr
 c516ff5.mp3	засмеяться	File:Ru-засмеяться.ogg	Shtooka Project	CC BY 2.0 fr
 c4dbd6f.mp3	звонить	File:Ru-звонить.ogg	Shtooka Project	CC BY 2.0 fr
+addb89c.mp3	здание	File:Ru-здание.ogg	Shtooka Project	CC BY 2.0 fr
+1c3c908.mp3	здесь	File:Ru-здесь.ogg	Shtooka Project	CC BY 2.0 fr
 3ecf6ad.mp3	здоровье	File:Ru-здоровье.ogg	Shtooka Project	CC BY 2.0 fr
+93d085e.mp3	Здравствуйте	File:LL-Q7737 (rus)-Tatiana Kerbush-здравствуйте.wav	Tatiana Kerbush	CC BY-SA 4.0
 2372492.mp3	зелёный	File:LL-Q7737 (rus)-Sofia Sycheva-зелёный.wav	Sofia Sycheva	CC0
 8361c0d.mp3	зима	File:LL-Q7737 (rus)-XANA000-зима.wav	XANA000	CC0
 8893722.mp3	зимой	File:Ru-зимой.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
@@ -219,13 +291,18 @@ beed168.mp3	из	File:LL-Q7737 (rus)-Cinemantique-из.wav	Cinemantique	CC BY-SA
 bced059.mp3	известный	File:Ru-известный.ogg	Shtooka Project	CC BY 2.0 fr
 57bbf67.mp3	Извини	File:Ru-извини.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 f8475c1.mp3	изучать	File:Ru-изучать.ogg	Shtooka Project	CC BY 2.0 fr
+30bb033.mp3	или	File:LL-Q7737 (rus)-Tatiana Kerbush-или.wav	Tatiana Kerbush	CC BY-SA 4.0
+3c0453e.mp3	имя	File:Ru-имя.ogg	Shtooka Project	CC BY 2.0 fr
+03b640c.mp3	инженер	File:Ru-инженер.ogg	Shtooka Project	CC BY 2.0 fr
 52a9692.mp3	иногда	File:Ru-иногда.ogg	Shtooka Project	CC BY 2.0 fr
 15e52a3.mp3	иностранный	File:Ru-иностранный.ogg	Shtooka Project	CC BY 2.0 fr
+a8e3405.mp3	институт	File:Ru-институ́т.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 43d3ee6.mp3	интересный	File:Ru-интересный.ogg	Shtooka Project	CC BY 2.0 fr
 e14b372.mp3	интересовать	File:Ru-интересовать.ogg	Shtooka Project	CC BY 2.0 fr
 498de23.mp3	интересоваться	File:Ru-интересоваться.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 e20dbe6.mp3	испанец	File:Ru-испанец.ogg	Shtooka Project	CC BY 2.0 fr
 0a9aff6.mp3	испанка	File:LL-Q7737 (rus)-Rominf-испанка.wav	Rominf	CC BY-SA 4.0
+211acce.mp3	испанский	File:Ru-испанский.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 d29a3fe.mp3	истребитель	File:Ru-истребитель.ogg	1640max	CC BY-SA 4.0
 96b5cf7.mp3	их	File:LL-Q7737 (rus)-Cinemantique-их.wav	Cinemantique	CC BY-SA 4.0
 e8d84a1.mp3	июль	File:LL-Q7737 (rus)-Infovarius-июль.wav	Infovarius	CC BY-SA 4.0
@@ -233,9 +310,14 @@ e8d84a1.mp3	июль	File:LL-Q7737 (rus)-Infovarius-июль.wav	Infovarius	CC B
 1a7725e.mp3	к	File:Ru-к.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 9dfb6bd.mp3	к сожалению	File:Ru-к сожалению.ogg	Myrkur	CC BY-SA 3.0
 b3c2026.mp3	каждый	File:Ru-каждый.ogg	Shtooka Project	CC BY 2.0 fr
+e0a2434.mp3	кажется	File:Ru-кажется.ogg	KnightMirko	Public domain
+0768a8b.mp3	казарма	File:Ru-казарма.ogg	1640max	CC BY-SA 4.0
 0adcaf5.mp3	Как	File:LL-Q7737 (rus)-Tatiana Kerbush-как.wav	Tatiana Kerbush	CC BY-SA 4.0
+c4e2fa9.mp3	Какой	File:Ru-какой.ogg	Shtooka Project	CC BY 2.0 fr
 6a0ff0a.mp3	каникулы	File:Ru-каникулы.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+b85375e.mp3	капитан	File:Ru-капитан.ogg	1640max	CC BY-SA 4.0
 7e17053.mp3	капуста	File:LL-Q7737 (rus)-Tatiana Kerbush-капуста.wav	Tatiana Kerbush	CC BY-SA 4.0
+fa7067d.mp3	карандаш	File:Ru-карандаш.ogg	Gulnara Streit	CC BY 2.0 fr
 4538cca.mp3	карман	File:Ru-карман.ogg	Shtooka Project	CC BY 2.0 fr
 4164bc5.mp3	карта	File:Ru-карта.ogg	Shtooka Project	CC BY 2.0 fr
 1d857a1.mp3	картофель	File:LL-Q7737 (rus)-Irina (Нейшлотский)-Картофель.wav	Irina	CC0
@@ -245,20 +327,32 @@ df70e22.mp3	кататься	File:Ru-кататься.ogg	Shtooka Project	CC BY 
 9c92a83.mp3	качаться	File:Ru-качаться.ogg	1640max	CC BY-SA 4.0
 b93fe36.mp3	каша	File:Ru-ка́ша.ogg	Pogrebnoj-Alexandroff	CC BY-SA 3.0
 abbabb7.mp3	квартал	File:Ru-квартал.ogg	Shtooka Project	CC BY 2.0 fr
+19096e6.mp3	квартира	File:Ru-квартира.ogg	Shtooka Project	CC BY 2.0 fr
+28ac665.mp3	кино	File:Ru-кино.ogg	Shtooka Project	CC BY 2.0 fr
+4aceb62.mp3	кинотеатр	File:Ru-кинотеатр.ogg	Shtooka Project	CC BY 2.0 fr
 285fcfc.mp3	класс	File:Ru-класс.ogg	Gulnara Streit	CC BY 2.0 fr
 be3b2bc.mp3	класть	File:Ru-класть.ogg	Shtooka Project	CC BY 2.0 fr
+87a9670.mp3	клуб	File:Ru-клуб.ogg	Shtooka Project	CC BY 2.0 fr
+b36af61.mp3	ключ	File:Ru-ключ.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+2b8417e.mp3	книга	File:Ru-книга.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+d2ec71e.mp3	когда	File:Ru-когда.ogg	Shtooka Project	CC BY 2.0 fr
 e32bb68.mp3	когда-нибудь	File:Ru-когда-нибудь.ogg	1640max	CC BY-SA 4.0
 d15ee55.mp3	колбаса	File:LL-Q7737 (rus)-Tatiana Kerbush-колбаса.wav	Tatiana Kerbush	CC BY-SA 4.0
+15a7069.mp3	кольцо	File:Ru-кольцо.ogg	Shtooka Project	CC BY 2.0 fr
 ec67f96.mp3	команда	File:Ru-команда.ogg	Shtooka Project	CC BY 2.0 fr
+f4f4171.mp3	командир	File:Ru-командир.ogg	1640max	CC BY-SA 4.0
 cd6eb7d.mp3	командировка	File:Ru-командировка.ogg	Shtooka Project	CC BY 2.0 fr
 3e50bec.mp3	командовать	File:Ru-командовать.ogg	1640max	CC BY-SA 4.0
 34cf877.mp3	комната	File:Ru-комната.ogg	Gulnara Streit	CC BY 2.0 fr
+5125443.mp3	конечно	File:Ru-коне́чно.ogg	Pogrebnoj-Alexandroff	CC BY-SA 3.0
 9ef9999.mp3	коньки	File:Ru-коньки.ogg	Shtooka Project	CC BY 2.0 fr
 e913f6f.mp3	копейка	File:Ru-копейка.ogg	Shtooka Project	CC BY 2.0 fr
 df6d4fc.mp3	коричневый	File:LL-Q7737 (rus)-Sofia Sycheva-коричневый.wav	Sofia Sycheva	CC0
 3190a48.mp3	короткий	File:LL-Q7737 (rus)-Vikodist-короткий.wav	Vikodist	CC0
 4102d99.mp3	костюм	File:Ru-костюм.ogg	Shtooka Project	CC BY 2.0 fr
 8391c85.mp3	Который	File:Ru-который.ogg	Shtooka Project	CC BY 2.0 fr
+bcf157c.mp3	красивый	File:Ru-красивый.ogg	Shtooka Project	CC BY 2.0 fr
+8717c2f.mp3	красный	File:LL-Q7737 (rus)-Vikodist-красный.wav	Vikodist	CC0
 6ad30e9.mp3	кроссовки	File:Ru-кроссовки.ogg	Shtooka Project	CC BY 2.0 fr
 0d81f62.mp3	крупный	File:Ru-крупный.ogg	Shtooka Project	CC BY 2.0 fr
 1ee8496.mp3	кто	File:LL-Q7737 (rus)-Vikodist-кто.wav	Vikodist	CC0
@@ -272,6 +366,7 @@ cdda8f8.mp3	куртка	File:LL-Q7737 (rus)-Tatiana Kerbush-куртка.wav	Ta
 f1ee461.mp3	лёгкий	File:Ru-лёгкий.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 7ef18bc.mp3	легко	File:Ru-легко.ogg	Shtooka Project	CC BY 2.0 fr
 c17256b.mp3	лежать	File:LL-Q7737 (rus)-Vikodist-лежать.wav	Vikodist	CC0
+9a3333f.mp3	лейтенант	File:LL-Q7737 (rus)-Cinemantique-лейтенант.wav	Cinemantique	CC BY-SA 4.0
 f82b5ea.mp3	лес	File:LL-Q7737 (rus)-Tatiana Kerbush-лес.wav	Tatiana Kerbush	CC BY-SA 4.0
 960f458.mp3	летать	File:LL-Q7737 (rus)-Vikodist-летать.wav	Vikodist	CC0
 fda087b.mp3	лететь	File:Ru-лететь.ogg	Shtooka Project	CC BY 2.0 fr
@@ -286,11 +381,17 @@ ae0b55e.mp3	лучше	File:Ru-лучше.ogg	Shtooka Project	CC BY 2.0 fr
 ae25dda.mp3	любимый	File:Ru-любимый.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 f1a255b.mp3	любить	File:Ru-любить.ogg	Shtooka Project	CC BY 2.0 fr
 af48c12.mp3	любовь	File:Ru-любовь.ogg	Shtooka Project	CC BY 2.0 fr
+dea5c61.mp3	магазин	File:Ru-магазин.ogg	Shtooka Project	CC BY 2.0 fr
 a52fcec.mp3	май	File:LL-Q7737 (rus)-Infovarius-май.wav	Infovarius	CC BY-SA 4.0
+dfe9a7e.mp3	маленький	File:LL-Q7737 (rus)-Vikodist-маленький.wav	Vikodist	CC0
 df4cf9d.mp3	мало	File:Ru-мало.ogg	Shtooka Project	CC BY 2.0 fr
+2d78e78.mp3	мальчик	File:Ru-мальчик.ogg	Shtooka Project	CC BY 2.0 fr
+2241a27.mp3	мама	File:LL-Q7737 (rus)-Tatiana Kerbush-мама.wav	Tatiana Kerbush	CC BY-SA 4.0
 f529130.mp3	март	File:LL-Q7737 (rus)-Infovarius-март.wav	Infovarius	CC BY-SA 4.0
 eabfe5f.mp3	масло	File:Ru-масло.ogg	Shtooka Project	CC BY 2.0 fr
 2b54f8e.mp3	матрос	File:Ru-матрос.ogg	1640max	CC BY-SA 4.0
+99ef9a0.mp3	мать	File:Ru-мать.ogg	Shtooka Project	CC BY 2.0 fr
+4c843c3.mp3	машина	File:Ru-машина.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 8e74987.mp3	медленно	File:Ru-медленно.ogg	Shtooka Project	CC BY 2.0 fr
 5718b87.mp3	между	File:Ru-ме́жду.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 76f19f8.mp3	между прочим	File:Ru-между прочим.ogg	Shtooka Project	CC BY 2.0 fr
@@ -307,6 +408,7 @@ fcfc609.mp3	мода	File:Ru-мода.ogg	Сергей Сахно, Vion Nicolas	
 770b146.mp3	модный	File:Ru-модный.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 046b134.mp3	Может быть	File:Ru-может быть.ogg	Shtooka Project	CC BY 2.0 fr
 e1939f9.mp3	можно	File:Ru-можно.ogg	Shtooka Project	CC BY 2.0 fr
+c1acb4c.mp3	молодой	File:Ru-молодой.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 c2d396c.mp3	молоко	File:LL-Q7737 (rus)-DoctorandusManhattan-молоко.wav	DoctorandusManhattan	CC BY-SA 4.0
 f129dff.mp3	море	File:Ru-море.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 5375882.mp3	морковь	File:Ru-морко́вь.ogg	Pogrebnoj-Alexandroff	CC BY-SA 3.0
@@ -314,10 +416,13 @@ f129dff.mp3	море	File:Ru-море.ogg	Сергей Сахно, Vion Nicolas	
 87c91d8.mp3	моряк	File:Ru-моряк.ogg	Shtooka Project	CC BY 2.0 fr
 ae6b59a.mp3	мост	File:LL-Q7737 (rus)-Tatiana Kerbush-мост.wav	Tatiana Kerbush	CC BY-SA 4.0
 cb9ffa4.mp3	мочь	File:Ru-мочь.ogg	Shtooka Project	CC BY 2.0 fr
+7405336.mp3	муж	File:Ru-муж.ogg	Shtooka Project	CC BY 2.0 fr
 503e2da.mp3	мужской	File:Ru-мужской.ogg	Shtooka Project	CC BY 2.0 fr
 fb008ff.mp3	мужчина	File:LL-Q7737 (rus)-Vikodist-мужчина.wav	Vikodist	CC0
 4d3a65d.mp3	мясо	File:LL-Q7737 (rus)-Vikodist-мясо.wav	Vikodist	CC0
 2d38cb1.mp3	на	File:Ru-на.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+7dcd67e.mp3	наверно	File:Ru-наверно.ogg	Shtooka Project	CC BY 2.0 fr
+8735e57.mp3	наверное	File:Ru-наверное.ogg	Shtooka Project	CC BY 2.0 fr
 9e5adaf.mp3	над	File:LL-Q7737 (rus)-Cinemantique-над.wav	Cinemantique	CC BY-SA 4.0
 a313b35.mp3	назад	File:Ru-назад.ogg	Shtooka Project	CC BY 2.0 fr
 c294e39.mp3	найти	File:Ru-найти.ogg	Shtooka Project	CC BY 2.0 fr
@@ -327,6 +432,7 @@ bd8a9f1.mp3	наконец	File:Ru-наконец.ogg	Shtooka Project	CC BY 2.0 
 e371791.mp3	напиток	File:Ru-напиток.ogg	Shtooka Project	CC BY 2.0 fr
 7abea90.mp3	направо	File:Ru-направо.ogg	Shtooka Project	CC BY 2.0 fr
 57685ab.mp3	например	File:Ru-например.ogg	Shtooka Project	CC BY 2.0 fr
+e8e02e5.mp3	нас	File:Ru-нас.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 f4a0b6a.mp3	научить	File:Ru-научить.ogg	1640max	CC BY-SA 4.0
 e7fff4a.mp3	научиться	File:Ru-научиться.ogg	Shtooka Project	CC BY 2.0 fr
 34c328f.mp3	находить	File:Ru-находить.ogg	Shtooka Project	CC BY 2.0 fr
@@ -337,11 +443,14 @@ afc03eb.mp3	начаться	File:Ru-начаться.ogg	1640max	CC BY-SA 4.0
 c9b5668.mp3	Не за что	File:Ru-не за что.ogg	1640max	CC BY-SA 4.0
 ef0e354.mp3	невеста	File:Ru-невеста.ogg	Shtooka Project	CC BY 2.0 fr
 211493d.mp3	недавно	File:Ru-недавно.ogg	Shtooka Project	CC BY 2.0 fr
+d14f321.mp3	недалеко	File:Ru-недалеко.ogg	Shtooka Project	CC BY 2.0 fr
 b16f222.mp3	неделя	File:LL-Q7737 (rus)-DoctorandusManhattan-неделя.wav	DoctorandusManhattan	CC BY-SA 4.0
 8d07b9f.mp3	нельзя	File:Ru-нельзя.ogg	Shtooka Project	CC BY 2.0 fr
 3dbadf3.mp3	немец	File:Ru-немец.ogg	Shtooka Project	CC BY 2.0 fr
+b10f9b4.mp3	немецкий	File:Ru-немецкий.ogg	Shtooka Project	CC BY 2.0 fr
 2d4051f.mp3	немка	File:LL-Q7737 (rus)-Cinemantique-немка.wav	Cinemantique	CC BY-SA 4.0
 e608980.mp3	немного	File:Ru-немного.ogg	1640max	CC BY-SA 4.0
+417fb33.mp3	Неплохо	File:Ru-неплохо.ogg	1640max	CC BY-SA 4.0
 e090be7.mp3	несмотря на	File:Ru-несмотря на.ogg	1640max	CC BY-SA 4.0
 ad10ac8.mp3	Неужели	File:Ru-неужели.ogg	1640max	CC BY-SA 4.0
 a3617bd.mp3	ни	File:LL-Q7737 (rus)-Tatiana Kerbush-ни.wav	Tatiana Kerbush	CC BY-SA 4.0
@@ -351,20 +460,32 @@ b76e205.mp3	низкий	File:Ru-низкий.ogg	Shtooka Project	CC BY 2.0 fr
 07ec87a.mp3	никто	File:Ru-никто.ogg	Shtooka Project	CC BY 2.0 fr
 5803a43.mp3	никуда	File:Ru-никуда.ogg	Shtooka Project	CC BY 2.0 fr
 93534da.mp3	ничего	File:Ru-ничего.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+7285b14.mp3	но	File:LL-Q7737 (rus)-Tatiana Kerbush-но.wav	Tatiana Kerbush	CC BY-SA 4.0
 3651f02.mp3	новость	File:Ru-новость.ogg	Shtooka Project	CC BY 2.0 fr
+3697bef.mp3	новый	File:LL-Q7737 (rus)-Vikodist-новый.wav	Vikodist	CC0
 3a7c8b1.mp3	нога	File:LL-Q7737 (rus)-Baidax-нога.wav	Baidax	CC BY-SA 4.0
 6d20947.mp3	нож	File:Ru-нож.ogg	Shtooka Project	CC BY 2.0 fr
+02fe176.mp3	ноль	File:LL-Q7737 (rus)-XANA000-ноль.wav	XANA000	CC0
+77df899.mp3	номер	File:Ru-номер.ogg	Shtooka Project	CC BY 2.0 fr
+a444ce8.mp3	Нормально	File:Ru-нормально.ogg	Shtooka Project	CC BY 2.0 fr
 8032e32.mp3	нос	File:LL-Q7737 (rus)-Tatiana Kerbush-нос.wav	Tatiana Kerbush	CC BY-SA 4.0
 5c3f9d0.mp3	носить	File:Ru-носи́ть.ogg	Pogrebnoj-Alexandroff	CC BY-SA 2.5
+f9e1743.mp3	ночь	File:LL-Q7737 (rus)-Tatiana Kerbush-ночь.wav	Tatiana Kerbush	CC BY-SA 4.0
+8c78f7a.mp3	ночью	File:Ru-ночью.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 9ac5e80.mp3	ноябрь	File:LL-Q7737 (rus)-XANA000-ноябрь.wav	XANA000	CC0
+950249a.mp3	нуль	File:LL-Q7737 (rus)-XANA000-нуль.wav	XANA000	CC0
 57afad1.mp3	о	File:Ru-о.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 71d3d5d.mp3	обед	File:Ru-обе́д.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 1d87430.mp3	обедать	File:Ru-обедать.ogg	Shtooka Project	CC BY 2.0 fr
 46bd387.mp3	обувь	File:LL-Q7737 (rus)-DoctorandusManhattan-обувь.wav	DoctorandusManhattan	CC BY-SA 4.0
+dca9f3a.mp3	обычно	File:Ru-обычно.ogg	Shtooka Project	CC BY 2.0 fr
 9d0d812.mp3	овощ	File:Ru-овощ.ogg	Gulnara Streit	CC BY 2.0 fr
 5e3ffa5.mp3	одежда	File:Ru-одежда.ogg	Shtooka Project	CC BY 2.0 fr
+ec47b93.mp3	один	File:LL-Q7737 (rus)-Baidax-один.wav	Baidax	CC BY-SA 4.0
 497705f.mp3	одиннадцатый	File:Ru-одиннадцатый.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 8074a89.mp3	одиннадцать	File:LL-Q7737 (rus)-XANA000-одиннадцать.wav	XANA000	CC0
+764dfe3.mp3	одна	File:LL-Q7737 (rus)-Lvova-одна.wav	Lvova	CC0
+1b0bb2c.mp3	одно	File:LL-Q7737 (rus)-Lvova-одно.wav	Lvova	CC0
 1bda6d3.mp3	озеро	File:Ru-озеро.ogg	Shtooka Project	CC BY 2.0 fr
 aacd9f0.mp3	океан	File:Ru-океан.ogg	Shtooka Project	CC BY 2.0 fr
 f663f7d.mp3	окно	File:Ru-окно.ogg	Shtooka Project	CC BY 2.0 fr
@@ -388,6 +509,7 @@ d9a576d.mp3	отвечать	File:Ru-отвечать.ogg	Shtooka Project	CC BY 
 d02ffbc.mp3	отдохнуть	File:Ru-отдохнуть.ogg	Shtooka Project	CC BY 2.0 fr
 1578326.mp3	отдых	File:LL-Q7737 (rus)-Tatiana Kerbush-отдых.wav	Tatiana Kerbush	CC BY-SA 4.0
 a42c81c.mp3	отдыхать	File:Ru-отдыхать.ogg	Shtooka Project	CC BY 2.0 fr
+e288727.mp3	отец	File:LL-Q7737 (rus)-Tatiana Kerbush-отец.wav	Tatiana Kerbush	CC BY-SA 4.0
 1820793.mp3	открывать	File:Ru-открывать.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 e9f0801.mp3	открываться	File:Ru-открываться.ogg	Shtooka Project	CC BY 2.0 fr
 a1856fd.mp3	открыть	File:Ru-открыть.ogg	Shtooka Project	CC BY 2.0 fr
@@ -399,9 +521,17 @@ e6a1399.mp3	отметить	File:Ru-отметить.ogg	Shtooka Project	CC BY 
 3888406.mp3	отпуск	File:LL-Q7737 (rus)-Tatiana Kerbush-отпуск.wav	Tatiana Kerbush	CC BY-SA 4.0
 d8d04fd.mp3	отсюда	File:Ru-отсюда.ogg	Shtooka Project	CC BY 2.0 fr
 690d020.mp3	оттуда	File:Ru-оттуда.ogg	Shtooka Project	CC BY 2.0 fr
+3f91245.mp3	офицер	File:Ru-офицер.ogg	Shtooka Project	CC BY 2.0 fr
+68fe9be.mp3	Очень	File:Ru-очень.ogg	Shtooka Project	CC BY 2.0 fr
+999a357.mp3	Очень приятно	File:LL-Q7737 (rus)-DoctorandusManhattan-очень приятно.wav	DoctorandusManhattan	CC BY-SA 4.0
+7825280.mp3	очки	File:Ru-очки.ogg	Shtooka Project	CC BY 2.0 fr
+c394f7f.mp3	ошибка	File:Ru-ошибка.ogg	Shtooka Project	CC BY 2.0 fr
 7e48093.mp3	пальто	File:Ru-пальто.ogg	Shtooka Project	CC BY 2.0 fr
+918d735.mp3	папа	File:LL-Q7737 (rus)-Tatiana Kerbush-папа.wav	Tatiana Kerbush	CC BY-SA 4.0
+425e73c.mp3	парень	File:Ru-парень.ogg	Shtooka Project	CC BY 2.0 fr
 3b17a1a.mp3	пачка	File:Ru-пачка.ogg	Shtooka Project	CC BY 2.0 fr
 5582376.mp3	первое	File:Ru-первое.ogg	1640max	CC BY-SA 4.0
+e438bc5.mp3	первый	File:LL-Q7737 (rus)-Tatiana Kerbush-первый.wav	Tatiana Kerbush	CC BY-SA 4.0
 ace9202.mp3	перевести	File:Ru-перевести.ogg	Shtooka Project	CC BY 2.0 fr
 930d82b.mp3	переводить	File:Ru-переводить.ogg	Shtooka Project	CC BY 2.0 fr
 c78488c.mp3	перед	File:Ru-перед.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
@@ -414,6 +544,8 @@ bd50768.mp3	пиво	File:Ru-пиво.ogg	Shtooka Project	CC BY 2.0 fr
 de4e552.mp3	пирог	File:Ru-пиро́г.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 c140c96.mp3	пирожное	File:Ru-пирожное.ogg	Shtooka Project	CC BY 2.0 fr
 5cf8384.mp3	пирожок	File:Ru-пирожок.ogg	Shtooka Project	CC BY 2.0 fr
+6eeb800.mp3	писать	File:Ru-писа́ть.ogg	Pogrebnoj-Alexandroff	CC BY 3.0
+1c176be.mp3	письмо	File:Ru-письмо.ogg	The Shtooka Project	CC BY 2.0 fr
 ff14df1.mp3	пить	File:LL-Q7737 (rus)-Vikodist-пить.wav	Vikodist	CC0
 f22ebd8.mp3	плавание	File:Ru-плавание.ogg	Shtooka Project	CC BY 2.0 fr
 4429182.mp3	плавать	File:LL-Q7737 (rus)-Vikodist-плавать.wav	Vikodist	CC0
@@ -422,25 +554,34 @@ a955679.mp3	платить	File:Ru-платить.ogg	Shtooka Project	CC BY 2.0 
 ef233c3.mp3	племянник	File:Ru-племянник.ogg	Shtooka Project	CC BY 2.0 fr
 b1b4464.mp3	племянница	File:Ru-племянница.ogg	1640max	CC BY-SA 4.0
 6db0ecc.mp3	плечо	File:Ru-плечо.ogg	Shtooka Project	CC BY 2.0 fr
+fc1ff6b.mp3	плохо	File:Ru-плохо.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+3242984.mp3	плохой	File:Ru-плохой.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 7d9d038.mp3	площадь	File:Ru-площадь.ogg	Shtooka Project	CC BY 2.0 fr
 1de4d3c.mp3	плыть	File:Ru-плыть.ogg	Shtooka Project	CC BY 2.0 fr
 7a68ce5.mp3	пляж	File:LL-Q7737 (rus)-Tatiana Kerbush-пляж.wav	Tatiana Kerbush	CC BY-SA 4.0
 4420c2c.mp3	по	File:Ru-по.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 7073f05.mp3	По-моему	File:Ru-по-моему.ogg	Shtooka Project	CC BY 2.0 fr
+5601c40.mp3	по-немецки	File:LL-Q7737 (rus)-Rominf-по-немецки.wav	Rominf	CC BY-SA 4.0
+a8e754a.mp3	по-русски	File:Ru-по-русски.ogg	Shtooka Project	CC BY 2.0 fr
+2a5a105.mp3	по-французски	File:Ru-по-французски.ogg	Shtooka Project	CC BY 2.0 fr
 f968dc3.mp3	победа	File:LL-Q7737 (rus)-Svetlov Artem-Победа.wav	Svetlov Artem	CC0
 dcc70b5.mp3	побежать	File:Ru-побежать.ogg	Shtooka Project	CC BY 2.0 fr
 bcd318e.mp3	побывать	File:Ru-побывать.ogg	1640max	CC BY-SA 4.0
 fc9d51c.mp3	повесить	File:Ru-повесить.ogg	Shtooka Project	CC BY 2.0 fr
 32e8e27.mp3	повторить	File:Ru-повторить.ogg	Shtooka Project	CC BY 2.0 fr
 a49a695.mp3	повторять	File:Ru-повторять.ogg	Shtooka Project	CC BY 2.0 fr
+82b2008.mp3	погода	File:Ru-погода.ogg	Shtooka Project	CC BY 2.0 fr
 ea37032.mp3	под	File:LL-Q7737 (rus)-Tatiana Kerbush-под.wav	Tatiana Kerbush	CC BY-SA 4.0
 426b600.mp3	подарить	File:Ru-подарить.ogg	Shtooka Project	CC BY 2.0 fr
 c3293aa.mp3	подарок	File:Ru-подарок.ogg	Shtooka Project	CC BY 2.0 fr
+30d6e7a.mp3	подруга	File:Ru-подруга.ogg	Shtooka Project	CC BY 2.0 fr
 cb465b1.mp3	поезд	File:Ru-поезд.ogg	Shtooka Project	CC BY 2.0 fr
 68f38b4.mp3	поехать	File:Ru-поехать.ogg	Shtooka Project	CC BY 2.0 fr
+441aca7.mp3	Пожалуйста	File:LL-Q7737 (rus)-Tatiana Kerbush-пожалуйста.wav	Tatiana Kerbush	CC BY-SA 4.0
 5392f33.mp3	пожелать	File:Ru-пожелать.ogg	Shtooka Project	CC BY 2.0 fr
 42be523.mp3	пожениться	File:Ru-пожениться.ogg	1640max	CC BY-SA 4.0
 2c98a7d.mp3	позавтракать	File:Ru-позавтракать.ogg	Shtooka Project	CC BY 2.0 fr
+ad38e0f.mp3	позавчера	File:Ru-позавчера.ogg	Shtooka Project	CC BY 2.0 fr
 8d71f52.mp3	позади	File:Ru-позади.ogg	Shtooka Project	CC BY 2.0 fr
 c60e684.mp3	позвонить	File:Ru-позвонить.ogg	Shtooka Project	CC BY 2.0 fr
 d6dfffb.mp3	поздно	File:Ru-по́здно.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
@@ -454,10 +595,13 @@ f8d0e9d.mp3	показывать	File:Ru-показывать.ogg	Shtooka Projec
 7ce3762.mp3	покупать	File:Ru-покупать.ogg	Shtooka Project	CC BY 2.0 fr
 8a7fdd0.mp3	покупка	File:Ru-покупка.ogg	1640max	CC BY-SA 4.0
 925756e.mp3	пол	File:LL-Q7737 (rus)-Tatiana Kerbush-пол.wav	Tatiana Kerbush	CC BY-SA 4.0
+0957de9.mp3	поле	File:Ru-поле.ogg	Gulnara Streit	CC BY 2.0 fr
 00c7d04.mp3	полежать	File:Ru-полежать.ogg	Shtooka Project	CC BY 2.0 fr
 0a8a112.mp3	полететь	File:Ru-полететь.ogg	Shtooka Project	CC BY 2.0 fr
 eeda3c7.mp3	полигон	File:Ru-полигон.ogg	1640max	CC BY-SA 4.0
+d65ce2c.mp3	поликлиника	File:Ru-поликлиника.ogg	Shtooka Project	CC BY 2.0 fr
 f154be9.mp3	полк	File:LL-Q7737 (rus)-Tatiana Kerbush-полк.wav	Tatiana Kerbush	CC BY-SA 4.0
+085e593.mp3	полка	File:Ru-полка.ogg	Shtooka Project	CC BY 2.0 fr
 3c97197.mp3	полный	File:LL-Q7737 (rus)-Vikodist-полный.wav	Vikodist	CC0
 614263e.mp3	половина	File:Ru-половина.ogg	Shtooka Project	CC BY 2.0 fr
 2ba533c.mp3	положить	File:Ru-положить.ogg	Shtooka Project	CC BY 2.0 fr
@@ -477,6 +621,7 @@ b33e21c.mp3	порядок	File:Ru-порядок.ogg	Shtooka Project	CC BY 2.0 
 c98b30a.mp3	посидеть	File:Ru-посидеть.ogg	Shtooka Project	CC BY 2.0 fr
 41d16e1.mp3	после	File:Ru-после.ogg	Shtooka Project	CC BY 2.0 fr
 15ba70b.mp3	последний	File:Ru-последний.ogg	Shtooka Project	CC BY 2.0 fr
+b91cc58.mp3	послезавтра	File:Ru-послезавтра.ogg	Shtooka Project	CC BY 2.0 fr
 c802fac.mp3	поставить	File:Ru-поставить.ogg	Audio sample provided by The Shtooka Project	CC BY 2.0 fr
 bf95d9a.mp3	постоять	File:Ru-постоять.ogg	Shtooka Project	CC BY 2.0 fr
 7785972.mp3	построение	File:Ru-построение.ogg	1640max	CC BY-SA 4.0
@@ -486,12 +631,18 @@ c5868e1.mp3	посуда	File:Ru-посуда.ogg	Shtooka Project	CC BY 2.0 fr
 af94692.mp3	потому что	File:LL-Q7737 (rus)-Tatiana Kerbush-потому что.wav	Tatiana Kerbush	CC BY-SA 4.0
 784a839.mp3	поужинать	File:Ru-поужинать.ogg	Shtooka Project	CC BY 2.0 fr
 80a8d75.mp3	почему	File:Ru-почему.ogg	Shtooka Project	CC BY 2.0 fr
+4911fde.mp3	почта	File:Ru-по́чта.ogg	Pogrebnoj-Alexandroff	CC BY-SA 3.0
 af7e11c.mp3	поэтому	File:Ru-поэтому.ogg	Shtooka Project	CC BY 2.0 fr
 405a97c.mp3	прав	File:Ru-прав.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 a625304.mp3	права	File:Ru-права.ogg	Ivnadur	CC0
+ce605db.mp3	правда	File:LL-Q7737 (rus)-Lvova-правда.wav	Lvova	CC0
+a68ca33.mp3	правильно	File:Ru-правильно.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 b8e4aed.mp3	праздник	File:Ru-праздник.ogg	Shtooka Project	CC BY 2.0 fr
 8269735.mp3	прапорщик	File:Ru-прапорщик.ogg	1640max	CC BY-SA 4.0
+0670c71.mp3	предложение	File:Ru-предложение.ogg	Shtooka Project	CC BY 2.0 fr
 f212c4a.mp3	прекрасный	File:Ru-прекрасный.ogg	Shtooka Project	CC BY 2.0 fr
+584dfe1.mp3	преподаватель	File:Ru-преподаватель.ogg	Shtooka Project	CC BY 2.0 fr
+e24505f.mp3	Привет	File:LL-Q7737 (rus)-Tatiana Kerbush-Привет.wav	Tatiana Kerbush	CC BY-SA 4.0
 e6baf67.mp3	привлекательный	File:Ru-привлекательный.ogg	1640max	CC BY-SA 4.0
 9ccaf48.mp3	пригласить	File:Ru-пригласить.ogg	Shtooka Project	CC BY 2.0 fr
 baa4031.mp3	приглашать	File:Ru-приглашать.ogg	Shtooka Project	CC BY 2.0 fr
@@ -508,16 +659,22 @@ e859ddb.mp3	проиграть	File:Ru-проиграть.ogg	Shtooka Project	CC
 593d420.mp3	проигрывать	File:Ru-проигрывать.ogg	Shtooka Project	CC BY 2.0 fr
 5707fab.mp3	просить	File:Ru-просить.ogg	Shtooka Project	CC BY 2.0 fr
 c99c038.mp3	проспект	File:Ru-проспект.ogg	Shtooka Project	CC BY 2.0 fr
+c69f174.mp3	Простите	File:LL-Q7737 (rus)-Tatiana Kerbush-простите.wav	Tatiana Kerbush	CC BY-SA 4.0
+8414962.mp3	просто	File:Ru-просто.ogg	Shtooka Project	CC BY 2.0 fr
 dc82df4.mp3	простой	File:Ru-простой.ogg	Gulnara Streit	CC BY 2.0 fr
 18d2388.mp3	прошлый	File:Ru-прошлый.ogg	Shtooka Project	CC BY 2.0 fr
+de94173.mp3	прямо	File:Ru-прямо.ogg	Shtooka Project	CC BY 2.0 fr
 2d130ba.mp3	пулемёт	File:Ru-пулемёт.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 d7c76c3.mp3	пятидесятый	File:LL-Q7737 (rus)-Cinemantique-пятидесятый.wav	Cinemantique	CC BY-SA 4.0
 c045f48.mp3	пятнадцатый	File:LL-Q7737 (rus)-Cinemantique-пятнадцатый.wav	Cinemantique	CC BY-SA 4.0
 53cafa5.mp3	пятнадцать	File:LL-Q7737 (rus)-XANA000-пятнадцать.wav	XANA000	CC0
 42fe0b9.mp3	пятница	File:LL-Q7737 (rus)-XANA000-пятница.wav	XANA000	CC0
+d1c8e92.mp3	пятый	File:LL-Q7737 (rus)-Cinemantique-пятый.wav	Cinemantique	CC BY-SA 4.0
 4464b00.mp3	пять	File:LL-Q7737 (rus)-Baidax-пять.wav	Baidax	CC BY-SA 4.0
 6cf9a28.mp3	пятьдесят	File:LL-Q7737 (rus)-XANA000-пятьдесят.wav	XANA000	CC0
 274ee2c.mp3	пятьсот	File:LL-Q7737 (rus)-XANA000-пятьсот.wav	XANA000	CC0
+1bbeed7.mp3	работа	File:Ru-рабо́та.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
+60ceec8.mp3	работать	File:Ru-работать.ogg	Shtooka Project	CC BY 2.0 fr
 3869368.mp3	рабочий	File:Ru-рабочий.ogg	Shtooka Project	CC BY 2.0 fr
 5082602.mp3	рад	File:Ru-рад.ogg	Gulnara Streit	CC BY 2.0 fr
 8452f7c.mp3	Разве	File:LL-Q7737 (rus)-Cinemantique-разве.wav	Cinemantique	CC BY-SA 4.0
@@ -532,16 +689,20 @@ bc6b529.mp3	разговор	File:Ru-разговор.ogg	Shtooka Project	CC BY 
 6f3aa23.mp3	рано	File:Ru-РАНО.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 1b1c0a4.mp3	раньше	File:Ru-раньше.ogg	Shtooka Project	CC BY 2.0 fr
 8584860.mp3	рассердиться	File:Ru-рассердиться.ogg	Shtooka Project	CC BY 2.0 fr
+1eb9510.mp3	рассказ	File:Ru-рассказ.ogg	Shtooka Project	CC BY 2.0 fr
 f129be5.mp3	рассказать	File:Ru-рассказать.ogg	Shtooka Project	CC BY 2.0 fr
 0e80775.mp3	рассказывать	File:Ru-рассказывать.ogg	Shtooka Project	CC BY 2.0 fr
+324a22a.mp3	ребёнок	File:Ru-ребёнок.ogg	Shtooka Project	CC BY 2.0 fr
 e1d2e99.mp3	ребята	File:Ru-ребята.ogg	Shtooka Project	CC BY 2.0 fr
 1a8a1f0.mp3	редко	File:Ru-редко.ogg	Shtooka Project	CC BY 2.0 fr
 4ad0bd9.mp3	река	File:Ru-река.ogg	Shtooka Project	CC BY 2.0 fr
 2cdaa01.mp3	ровно	File:Ru-Ровно.ogg	Ksbpoi	CC0
+0e61ea0.mp3	родители	File:Ru-родители.ogg	Shtooka Project	CC BY 2.0 fr
 c24103d.mp3	родиться	File:Ru-родиться.ogg	Shtooka Project	CC BY 2.0 fr
 6e9a852.mp3	родственник	File:Ru-родственник.ogg	Shtooka Project	CC BY 2.0 fr
 9202668.mp3	родственница	File:LL-Q7737 (rus)-Rominf-родственница.wav	Rominf	CC BY-SA 4.0
 5e0f08c.mp3	рождаться	File:Ru-рождаться.ogg	1640max	CC BY-SA 4.0
+74bf0f7.mp3	российский	File:Ru-российский.ogg	Shtooka Project	CC BY 2.0 fr
 c73b60f.mp3	россиянин	File:Ru-россиянин.ogg	1640max	CC BY-SA 4.0
 873f8d2.mp3	россиянка	File:LL-Q7737 (rus)-Lvova-россиянка.wav	Lvova	CC0
 283b8f4.mp3	рост	File:LL-Q7737 (rus)-Tatiana Kerbush-рост.wav	Tatiana Kerbush	CC BY-SA 4.0
@@ -557,12 +718,14 @@ a770f41.mp3	русские	File:Ru-русские.ogg	Alexander Mikhalenko	CC BY
 a01c2e2.mp3	рыба	File:LL-Q7737 (rus)-Vikodist-рыба.wav	Vikodist	CC0
 00adb41.mp3	рыжий	File:Ru-рыжий.ogg	Shtooka Project	CC BY 2.0 fr
 f4148a7.mp3	рынок	File:Ru-рынок.ogg	Shtooka Project	CC BY 2.0 fr
+0892a36.mp3	рядом	File:Ru-рядом.ogg	Shtooka Project	CC BY 2.0 fr
 b40bbca.mp3	с	File:Ru-с.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 4c64e63.mp3	С днём рождения	File:LL-Q7737 (rus)-Tatiana Kerbush-с днём рождения.wav	Tatiana Kerbush	CC BY-SA 4.0
 90a3ce0.mp3	С Новым годом	File:LL-Q7737 (rus)-Tatiana Kerbush-с Новым годом.wav	Tatiana Kerbush	CC BY-SA 4.0
 fa1c75f.mp3	С Рождеством	File:LL-Q7737 (rus)-Tatiana Kerbush-с Рождеством.wav	Tatiana Kerbush	CC BY-SA 4.0
 020cacc.mp3	сад	File:LL-Q7737 (rus)-Tatiana Kerbush-сад.wav	Tatiana Kerbush	CC BY-SA 4.0
 46ad250.mp3	салфетка	File:Ru-салфетка.ogg	1640max	CC BY-SA 4.0
+1211138.mp3	самолёт	File:Ru-самолёт.ogg	Shtooka Project	CC BY 2.0 fr
 f94f624.mp3	самый	File:Ru-самый.ogg	Shtooka Project	CC BY 2.0 fr
 7071bfe.mp3	сапоги	File:Ru-сапоги.ogg	Pogrebnoj-Alexandroff	CC BY-SA 2.5
 cb9718c.mp3	сахар	File:LL-Q7737 (rus)-Tatiana Kerbush-сахар.wav	Tatiana Kerbush	CC BY-SA 4.0
@@ -575,19 +738,27 @@ e0e0b92.mp3	сделать	File:Ru-сделать.ogg	Shtooka Project	CC BY 2.0 
 bae2a32.mp3	север	File:Ru-север.ogg	Shtooka Project	CC BY 2.0 fr
 8f67b80.mp3	северо-восток	File:LL-Q7737 (rus)-DomesticFrog-северо-восток.wav	DomesticFrog	CC BY-SA 4.0
 f164f61.mp3	северо-запад	File:LL-Q7737 (rus)-DomesticFrog-северо-запад.wav	DomesticFrog	CC BY-SA 4.0
+42f85ce.mp3	сегодня	File:Ru-сегодня.ogg	Rovdyr	CC BY 2.5
 9c12285.mp3	седой	File:Ru-седой.ogg	Shtooka Project	CC BY 2.0 fr
+c5d85c8.mp3	седьмой	File:Ru-седьмой.ogg	Shtooka Project	CC BY 2.0 fr
+71f390d.mp3	сейчас	File:Ru-сейчас.ogg	Shtooka Project	CC BY 2.0 fr
 d9ecfc0.mp3	семидесятый	File:Ru-семидесятый.ogg	1640max	CC BY-SA 4.0
 66d3a34.mp3	семнадцатый	File:Ru-семнадцатый.ogg	1640max	CC BY-SA 4.0
 4997d2c.mp3	семнадцать	File:LL-Q7737 (rus)-XANA000-семнадцать.wav	XANA000	CC0
+4cf2099.mp3	семь	File:LL-Q7737 (rus)-Baidax-семь.wav	Baidax	CC BY-SA 4.0
 482495f.mp3	семьдесят	File:LL-Q7737 (rus)-XANA000-семьдесят.wav	XANA000	CC0
 ece6bd2.mp3	семьсот	File:LL-Q7737 (rus)-XANA000-семьсот.wav	XANA000	CC0
+51496ba.mp3	семья	File:Ru-семья.ogg	Shtooka Project	CC BY 2.0 fr
 d756a7c.mp3	сентябрь	File:LL-Q7737 (rus)-XANA000-сентябрь.wav	XANA000	CC0
 475a5b2.mp3	сердитый	File:Ru-сердитый.ogg	1640max	CC BY-SA 4.0
 c659291.mp3	сердиться	File:Ru-сердиться.ogg	Shtooka Project	CC BY 2.0 fr
 3669693.mp3	серый	File:LL-Q7737 (rus)-DoctorandusManhattan-серый.wav	DoctorandusManhattan	CC BY-SA 4.0
+3fcff1d.mp3	сестра	File:Ru-сестра.ogg	Shtooka Project	CC BY 2.0 fr
 a21bb39.mp3	сидеть	File:LL-Q7737 (rus)-Vikodist-сидеть.wav	Vikodist	CC0
 daaf018.mp3	сильный	File:Ru-сильный.ogg	Shtooka Project	CC BY 2.0 fr
 36b1f04.mp3	симпатичный	File:Ru-симпатичный.ogg	Shtooka Project	CC BY 2.0 fr
+398bc3d.mp3	синий	File:LL-Q7737 (rus)-DoctorandusManhattan-синий.wav	DoctorandusManhattan	CC BY-SA 4.0
+ad02467.mp3	Скажите	File:Ru-скажите.ogg	1640max	CC BY-SA 4.0
 7343fc3.mp3	сказать	File:Ru-сказать.ogg	Shtooka Project	CC BY 2.0 fr
 f60f4e0.mp3	сколько	File:Ru-сколько.ogg	Shtooka Project	CC BY 2.0 fr
 5c5eaf5.mp3	скомандовать	File:Ru-скомандовать.ogg	1640max	CC BY-SA 4.0
@@ -595,8 +766,11 @@ f60f4e0.mp3	сколько	File:Ru-сколько.ogg	Shtooka Project	CC BY 2.0 
 c19df00.mp3	скучный	File:Ru-скучный.ogg	Shtooka Project	CC BY 2.0 fr
 9641f77.mp3	слабый	File:Ru-слабый.ogg	Shtooka Project	CC BY 2.0 fr
 a8a86fa.mp3	сладкий	File:Ru-сладкий.ogg	Shtooka Project	CC BY 2.0 fr
+d9c3e7f.mp3	слева	File:Ru-слева.ogg	Shtooka Project	CC BY 2.0 fr
 07de842.mp3	следующий	File:Ru-следующий.ogg	Shtooka Project	CC BY 2.0 fr
 2902e18.mp3	слишком	File:Ru-слишком.ogg	Shtooka Project	CC BY 2.0 fr
+3f72941.mp3	словарь	File:LL-Q7737 (rus)-Lvova-словарь.wav	Lvova	CC0
+f56eb6c.mp3	слово	File:LL-Q7737 (rus)-Tatiana moocit-слово.wav	Tatiana moocit	CC BY 4.0
 6876362.mp3	служба	File:Ru-служба.ogg	Shtooka Project	CC BY 2.0 fr
 79c86ff.mp3	служить	File:Ru-служить.ogg	Shtooka Project	CC BY 2.0 fr
 2d83170.mp3	слушать	File:Ru-слушать.ogg	Shtooka Project	CC BY 2.0 fr
@@ -605,19 +779,24 @@ c9ea038.mp3	слышать	File:LL-Q7737 (rus)-Vikodist-слышать.wav	Vikod
 59505d4.mp3	смотреть	File:Ru-смотреть.ogg	Shtooka Project	CC BY 2.0 fr
 b97b0a2.mp3	смочь	File:Ru-смочь.ogg	Shtooka Project	CC BY 2.0 fr
 7e83300.mp3	сначала	File:Ru-сначала.ogg	Shtooka Project	CC BY 2.0 fr
+a610e88.mp3	снег	File:LL-Q7737 (rus)-Tatiana Kerbush-снег.wav	Tatiana Kerbush	CC BY-SA 4.0
+ea69899.mp3	советский	File:Ru-советский.ogg	Shtooka Project	CC BY 2.0 fr
 69e824f.mp3	сок	File:LL-Q7737 (rus)-Tatiana Kerbush-сок.wav	Tatiana Kerbush	CC BY-SA 4.0
 a714e32.mp3	солёный	File:Ru-солёный.ogg	Pogrebnoj-Alexandroff	CC BY-SA 3.0
+c5f7a98.mp3	солнечный	File:Ru-со́лнечный.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 45d8143.mp3	соль	File:LL-Q7737 (rus)-Vikodist-соль.wav	Vikodist	CC0
 6a9e9fa.mp3	соревнование	File:Ru-соревнование.ogg	Shtooka Project	CC BY 2.0 fr
 101cd9c.mp3	сорок	File:LL-Q7737 (rus)-XANA000-сорок.wav	XANA000	CC0
 861ea5b.mp3	сороковой	File:LL-Q7737 (rus)-Cinemantique-сороковой.wav	Cinemantique	CC BY-SA 4.0
 a6a1f4d.mp3	сотый	File:LL-Q7737 (rus)-Cinemantique-сотый.wav	Cinemantique	CC BY-SA 4.0
+00f66d0.mp3	Спасибо	File:LL-Q7737 (rus)-Butko-спасибо.wav	Butko	CC BY 4.0
 b9afa36.mp3	спать	File:LL-Q7737 (rus)-Vikodist-спать.wav	Vikodist	CC0
 20dc05b.mp3	спеть	File:Ru-спеть.ogg	Shtooka Project	CC BY 2.0 fr
 f32e4ec.mp3	список	File:Ru-список.ogg	Shtooka Project	CC BY 2.0 fr
 b14427e.mp3	Спокойной ночи	File:LL-Q7737 (rus)-Tatiana Kerbush-спокойной ночи.wav	Tatiana Kerbush	CC BY-SA 4.0
 9dfe189.mp3	спорт	File:Ru-спорт.ogg	Shtooka Project	CC BY 2.0 fr
 f6c7e79.mp3	спортзал	File:LL-Q7737 (rus)-Cinemantique-спортзал.wav	Cinemantique	CC BY-SA 4.0
+da06756.mp3	справа	File:Ru-справа.ogg	Shtooka Project	CC BY 2.0 fr
 f18cf5c.mp3	спрашивать	File:Ru-спрашивать.ogg	Shtooka Project	CC BY 2.0 fr
 deff505.mp3	спросить	File:Ru-спросить.ogg	Shtooka Project	CC BY 2.0 fr
 a9188b4.mp3	сразу	File:Ru-сразу.ogg	Shtooka Project	CC BY 2.0 fr
@@ -628,12 +807,15 @@ d51e3d9.mp3	ставить	File:Ru-ставить.ogg	Shtooka Project	CC BY 2.0 
 7fb12b1.mp3	становиться	File:Ru-становиться.ogg	Shtooka Project	CC BY 2.0 fr
 a691781.mp3	старший	File:Ru-старший.ogg	Shtooka Project	CC BY 2.0 fr
 bd5d4fb.mp3	старшина	File:Ru-старшина.ogg	1640max	CC BY-SA 4.0
+fb2b363.mp3	старый	File:Ru-старый.ogg	Shtooka Project	CC BY 2.0 fr
 2008902.mp3	стать	File:Ru-стать.ogg	Shtooka Project	CC BY 2.0 fr
+b777392.mp3	статья	File:Ru-статья.ogg	Shtooka Project	CC BY 2.0 fr
 ac49097.mp3	сто	File:LL-Q7737 (rus)-XANA000-сто.wav	XANA000	CC0
 186f9a6.mp3	столица	File:Ru-столи́ца.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 7379cef.mp3	столовая	File:Ru-столовая.ogg	Shtooka Project	CC BY 2.0 fr
 4097b20.mp3	стоять	File:LL-Q7737 (rus)-Vikodist-стоять.wav	Vikodist	CC0
 132877a.mp3	страна	File:Ru-страна.ogg	Shtooka Project	CC BY 2.0 fr
+6234701.mp3	страница	File:Ru-страница.ogg	Shtooka Project	CC BY 2.0 fr
 1e6f545.mp3	стрелять	File:Ru-стрелять.ogg	1640max	CC BY-SA 4.0
 58a2fc2.mp3	строгий	File:Ru-строгий.ogg	Shtooka Project	CC BY 2.0 fr
 da92192.mp3	строить	File:Ru-строить.ogg	Shtooka Project	CC BY 2.0 fr
@@ -641,11 +823,14 @@ bf723fc.mp3	стройный	File:Ru-стройный.ogg	1640max	CC BY-SA 4.0
 8e1ecfe.mp3	суббота	File:LL-Q7737 (rus)-XANA000-суббота.wav	XANA000	CC0
 4a8c110.mp3	суметь	File:Ru-суметь.ogg	Shtooka Project	CC BY 2.0 fr
 0da4acc.mp3	сумка	File:Ru-сумка.ogg	Shtooka Project	CC BY 2.0 fr
+231781e.mp3	Счастливо	File:Ru-сча́стливо.ogg	1640max	CC BY-SA 4.0
 3ec43af.mp3	счастливый	File:Ru-счастливый.ogg	Shtooka Project	CC BY 2.0 fr
 feb3705.mp3	счастье	File:Ru-счастье.ogg	Shtooka Project	CC BY 2.0 fr
 77bb763.mp3	счёт	File:LL-Q7737 (rus)-Tatiana Kerbush-счёт.wav	Tatiana Kerbush	CC BY-SA 4.0
+6756543.mp3	сын	File:LL-Q7737 (rus)-Tatiana Kerbush-сын.wav	Tatiana Kerbush	CC BY-SA 4.0
 4372c82.mp3	сыр	File:LL-Q7737 (rus)-Tatiana Kerbush-сыр.wav	Tatiana Kerbush	CC BY-SA 4.0
 bdcb5ba.mp3	сюда	File:Ru-сюда.ogg	Shtooka Project	CC BY 2.0 fr
+1d9fc0e.mp3	та	File:LL-Q7737 (rus)-Vikodist-та.wav	Vikodist	CC0
 d39566e.mp3	Так	File:Ru-так.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 21ee8a3.mp3	также	File:Ru-также.ogg	Shtooka Project	CC BY 2.0 fr
 b15aeb1.mp3	такой	File:Ru-такой.ogg	Shtooka Project	CC BY 2.0 fr
@@ -653,6 +838,9 @@ b15aeb1.mp3	такой	File:Ru-такой.ogg	Shtooka Project	CC BY 2.0 fr
 acbc6a7.mp3	танец	File:Ru-танец.ogg	1640max	CC BY-SA 4.0
 d1eefcf.mp3	танцевать	File:Ru-танцевать.ogg	Shtooka Project	CC BY 2.0 fr
 158acaf.mp3	тарелка	File:Ru-тарелка.ogg	Shtooka Project	CC BY 2.0 fr
+53736ee.mp3	те	File:Ru-те.ogg	Pogrebnoj-Alexandroff	CC BY-SA 3.0
+a3dd219.mp3	театр	File:Ru-театр.ogg	Shtooka Project	CC BY 2.0 fr
+a3a4359.mp3	тебя	File:Ru-тебя.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 307b186.mp3	тело	File:Ru-тело.ogg	Shtooka Project	CC BY 2.0 fr
 d4eff93.mp3	темно	File:Ru-темно.ogg	Shtooka Project	CC BY 2.0 fr
 53fccb8.mp3	тёмный	File:Ru-тёмный.ogg	Shtooka Project	CC BY 2.0 fr
@@ -660,12 +848,19 @@ adc22fc.mp3	теперь	File:Ru-теперь.ogg	Shtooka Project	CC BY 2.0 fr
 eb3c79e.mp3	тепло	File:Ru-тепло.ogg	Shtooka Project	CC BY 2.0 fr
 4673ca4.mp3	теплоход	File:Ru-теплоход.ogg	Shtooka Project	CC BY 2.0 fr
 f1a3057.mp3	тёплый	File:Ru-тёплый.ogg	Shtooka Project	CC BY 2.0 fr
+734f348.mp3	тётя	File:Ru-тётя.ogg	Shtooka Project	CC BY 2.0 fr
+b4cb0f5.mp3	то	File:Ru-то.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+2a18e37.mp3	товарищ	File:Ru-товарищ.ogg	Shtooka Project	CC BY 2.0 fr
+135c15a.mp3	тоже	File:Ru-тоже.ogg	Shtooka Project	CC BY 2.0 fr
 2fa3c42.mp3	только	File:Ru-только.ogg	Shtooka Project	CC BY 2.0 fr
 c47cbe7.mp3	только что	File:Ru-только что.ogg	Shtooka Project	CC BY 2.0 fr
+4e9079d.mp3	тот	File:Ru-тот.ogg	Shtooka Project	CC BY 2.0 fr
 847aa43.mp3	трамвай	File:Ru-трамвай.ogg	Shtooka Project	CC BY 2.0 fr
 8cc2106.mp3	тренер	File:Ru-тренер.ogg	Shtooka Project	CC BY 2.0 fr
 ce775fe.mp3	тренироваться	File:Ru-тренироваться.ogg	Shtooka Project	CC BY 2.0 fr
 8a77ffc.mp3	тренировка	File:Ru-тренировка.ogg	Shtooka Project	CC BY 2.0 fr
+2418ebe.mp3	третий	File:Ru-третий.ogg	Shtooka Project	CC BY 2.0 fr
+e036c70.mp3	три	File:LL-Q7737 (rus)-Baidax-три.wav	Baidax	CC BY-SA 4.0
 bee5f1a.mp3	тридцатый	File:Ru-тридцатый.ogg	1640max	CC BY-SA 4.0
 2c750de.mp3	тридцать	File:LL-Q7737 (rus)-XANA000-тридцать.wav	XANA000	CC0
 b06056c.mp3	тринадцатый	File:LL-Q7737 (rus)-Cinemantique-тринадцатый.wav	Cinemantique	CC BY-SA 4.0
@@ -675,6 +870,7 @@ b06056c.mp3	тринадцатый	File:LL-Q7737 (rus)-Cinemantique-тринад
 0fe4d1c.mp3	трудно	File:Ru-трудно.ogg	Shtooka Project	CC BY 2.0 fr
 b69e066.mp3	трудный	File:Ru-трудный.ogg	Shtooka Project	CC BY 2.0 fr
 d973375.mp3	туда	File:Ru-туда.ogg	Shtooka Project	CC BY 2.0 fr
+1e9e90a.mp3	туман	File:LL-Q7737 (rus)-Tatiana Kerbush-туман.wav	Tatiana Kerbush	CC BY-SA 4.0
 8ca98d4.mp3	тысяча	File:LL-Q7737 (rus)-Lvova-тысяча.wav	Lvova	CC0
 c0f5e1d.mp3	тысячный	File:LL-Q7737 (rus)-Jordónus-тысячный.wav	Jordónus	CC0
 e5223ed.mp3	тяжело	File:Ru-тяжело.ogg	Shtooka Project	CC BY 2.0 fr
@@ -684,10 +880,12 @@ d697f7c.mp3	убирать	File:Ru-убирать.ogg	Shtooka Project	CC BY 2.0 
 36fa3f6.mp3	убрать	File:Ru-убрать.ogg	Shtooka Project	CC BY 2.0 fr
 c14f970.mp3	угол	File:LL-Q7737 (rus)-Tatiana Kerbush-угол.wav	Tatiana Kerbush	CC BY-SA 4.0
 a0b30b0.mp3	удовольствие	File:Ru-удовольствие.ogg	Shtooka Project	CC BY 2.0 fr
+84e673a.mp3	уже	File:Ru-уже.ogg	Shtooka Project	CC BY 2.0 fr
 f44647e.mp3	ужин	File:Ru-ужин.ogg	Shtooka Project	CC BY 2.0 fr
 1729ef7.mp3	ужинать	File:Ru-ужинать.ogg	Shtooka Project	CC BY 2.0 fr
 973ec06.mp3	узкий	File:Ru-узкий.ogg	Shtooka Project	CC BY 2.0 fr
 777fc9b.mp3	уйти	File:Ru-уйти.ogg	Shtooka Project	CC BY 2.0 fr
+ee37f33.mp3	улица	File:Ru-улица.ogg	Shtooka Project	CC BY 2.0 fr
 3f320e4.mp3	улыбаться	File:Ru-улыбаться.ogg	Shtooka Project	CC BY 2.0 fr
 77f588c.mp3	улыбнуться	File:Ru-улыбнуться.ogg	Shtooka Project	CC BY 2.0 fr
 92ca46e.mp3	уметь	File:Ru-уметь.ogg	Shtooka Project	CC BY 2.0 fr
@@ -696,26 +894,33 @@ f44647e.mp3	ужин	File:Ru-ужин.ogg	Shtooka Project	CC BY 2.0 fr
 4081af6.mp3	умываться	File:Ru-умываться.ogg	Shtooka Project	CC BY 2.0 fr
 d174a22.mp3	умыть	File:Ru-умыть.ogg	Shtooka Project	CC BY 2.0 fr
 f7aeca1.mp3	умыться	File:LL-Q7737 (rus)-Rominf-умыться.wav	Rominf	CC BY-SA 4.0
+6310e5d.mp3	упражнение	File:Ru-упражнение.ogg	Shtooka Project	CC BY 2.0 fr
 acbd5eb.mp3	услышать	File:Ru-услышать.ogg	Shtooka Project	CC BY 2.0 fr
 7f274ef.mp3	успех	File:Ru-успех.ogg	Shtooka Project	CC BY 2.0 fr
 fb3042b.mp3	успешный	File:Ru-успешный.ogg	Shtooka Project	CC BY 2.0 fr
 e4d494e.mp3	усы	File:Ru-усы.ogg	Shtooka Project	CC BY 2.0 fr
+b419314.mp3	утро	File:Ru-у́тро.ogg	Pogrebnoj-Alexandroff	CC BY-SA 3.0
+404b512.mp3	утром	File:Ru-утром.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 223ee4d.mp3	ухо	File:LL-Q7737 (rus)-Vikodist-ухо.wav	Vikodist	CC0
 18cf2e1.mp3	уходить	File:Ru-уходить.ogg	Shtooka Project	CC BY 2.0 fr
 1b3cc71.mp3	учёный	File:Ru-учёный.ogg	Shtooka Project	CC BY 2.0 fr
 715e167.mp3	училище	File:Ru-училище.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
+b834ace.mp3	учитель	File:Ru-учитель.ogg	Elena Krizhanovsky	Public domain
+f56acae.mp3	учительница	File:Ru-учительница.ogg	Shtooka Project	CC BY 2.0 fr
 14c4b14.mp3	учить	File:Ru-учить.ogg	Shtooka Project	CC BY 2.0 fr
 567b860.mp3	учиться	File:Ru-учиться.ogg	Shtooka Project	CC BY 2.0 fr
 88e3a65.mp3	фабрика	File:Ru-фабрика.ogg	Shtooka Project	CC BY 2.0 fr
 b424422.mp3	февраль	File:LL-Q7737 (rus)-Infovarius-февраль.wav	Infovarius	CC BY-SA 4.0
 8926972.mp3	француженка	File:LL-Q7737 (rus)-Lvova-француженка.wav	Lvova	CC0
 792f2e8.mp3	француз	File:Ru-француз.ogg	Shtooka Project	CC BY 2.0 fr
+a559e29.mp3	французский	File:Ru-французский.ogg	Shtooka Project	CC BY 2.0 fr
 adc547a.mp3	хлеб	File:LL-Q7737 (rus)-Tatiana Kerbush-хлеб.wav	Tatiana Kerbush	CC BY-SA 4.0
 0332cd3.mp3	ходить	File:Ru-ходить.ogg	Shtooka Project	CC BY 2.0 fr
 2cd2a6a.mp3	хозяин	File:Ru-хозя́ин.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 64cc323.mp3	хозяйка	File:Ru-хозяйка.ogg	1640max	CC BY-SA 4.0
 14eb675.mp3	холодно	File:Ru-холодно.ogg	Shtooka Project	CC BY 2.0 fr
 402d7de.mp3	холодный	File:Ru-холодный.ogg	Shtooka Project	CC BY 2.0 fr
+d5f5ec3.mp3	хороший	File:Ru-хороший.ogg	Shtooka Project	CC BY 2.0 fr
 6a47305.mp3	хорошо	File:Ru-хорошо.ogg	Shtooka Project	CC BY 2.0 fr
 da20a06.mp3	хотеть	File:Ru-хотеть.ogg	Shtooka Project	CC BY 2.0 fr
 94bc081.mp3	хотя	File:LL-Q7737 (rus)-Tatiana Kerbush-хотя.wav	Tatiana Kerbush	CC BY-SA 4.0
@@ -730,13 +935,19 @@ c90efe3.mp3	чай	File:LL-Q7737 (rus)-Tatiana Kerbush-чай.wav	Tatiana Kerbus
 1e0e6a4.mp3	час	File:LL-Q7737 (rus)-Tatiana Kerbush-час.wav	Tatiana Kerbush	CC BY-SA 4.0
 592cd61.mp3	часто	File:Ru-часто.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
 bcdea7f.mp3	часть	File:Ru-часть.ogg	Shtooka Project	CC BY 2.0 fr
+9702049.mp3	часы	File:Ru-часы.ogg	Shtooka Project	CC BY 2.0 fr
 6540e43.mp3	чашка	File:Ru-чашка.ogg	Shtooka Project	CC BY 2.0 fr
+414a4a3.mp3	человек	File:LL-Q7737 (rus)-Infovarius-человек.wav	Infovarius	CC BY-SA 4.0
 8d0ab6b.mp3	через	File:Ru-через.ogg	Shtooka Project	CC BY 2.0 fr
+d74fedd.mp3	чёрный	File:LL-Q7737 (rus)-Sofia Sycheva-чёрный.wav	Sofia Sycheva	CC0
 81f3c79.mp3	четверг	File:LL-Q7737 (rus)-XANA000-четверг.wav	XANA000	CC0
+7391eee.mp3	четвёртый	File:Ru-четвёртый.ogg	Shtooka Project	CC BY 2.0 fr
+5cc4d7f.mp3	четыре	File:LL-Q7737 (rus)-Baidax-четыре.wav	Baidax	CC BY-SA 4.0
 be58f6c.mp3	четыреста	File:LL-Q7737 (rus)-XANA000-четыреста.wav	XANA000	CC0
 209e17b.mp3	четырнадцатый	File:LL-Q7737 (rus)-Cinemantique-четырнадцатый.wav	Cinemantique	CC BY-SA 4.0
 9cea936.mp3	четырнадцать	File:LL-Q7737 (rus)-XANA000-четырнадцать.wav	XANA000	CC0
 c2ab07f.mp3	число	File:Ru-число.ogg	Shtooka Project	CC BY 2.0 fr
+506c53c.mp3	читать	File:Ru-читать.ogg	Shtooka Project	CC BY 2.0 fr
 2e89002.mp3	что	File:LL-Q7737 (rus)-Tatiana Kerbush-что.wav	Tatiana Kerbush	CC BY-SA 4.0
 175bdcc.mp3	шапка	File:Ru-шапка.ogg	Shtooka Project	CC BY 2.0 fr
 09fe7e5.mp3	шарф	File:Ru-шарф.ogg	Shtooka Project	CC BY 2.0 fr
@@ -745,15 +956,24 @@ d30ebc5.mp3	шахматы	File:Ru-шахматы.ogg	Shtooka Project	CC BY 2.0 
 b49c381.mp3	шестидесятый	File:Ru-шестидесятый.ogg	1640max	CC BY-SA 4.0
 2091044.mp3	шестнадцатый	File:LL-Q7737 (rus)-Cinemantique-шестнадцатый.wav	Cinemantique	CC BY-SA 4.0
 b9fd1a9.mp3	шестнадцать	File:LL-Q7737 (rus)-XANA000-шестнадцать.wav	XANA000	CC0
+4aefe8e.mp3	шестой	File:Ru-шестой.ogg	Shtooka Project	CC BY 2.0 fr
+7d61d40.mp3	шесть	File:LL-Q7737 (rus)-Baidax-шесть.wav	Baidax	CC BY-SA 4.0
 4367ebc.mp3	шестьдесят	File:LL-Q7737 (rus)-XANA000-шестьдесят.wav	XANA000	CC0
 9b2fe5c.mp3	шестьсот	File:LL-Q7737 (rus)-XANA000-шестьсот.wav	XANA000	CC0
 79f6669.mp3	широкий	File:Ru-широкий.ogg	Shtooka Project	CC BY 2.0 fr
 0ffec20.mp3	шкаф	File:LL-Q7737 (rus)-Tatiana Kerbush-шкаф.wav	Tatiana Kerbush	CC BY-SA 4.0
+a41fdb4.mp3	школа	File:Ru-школа.ogg	Shtooka Project	CC BY 2.0 fr
+eb306cb.mp3	штаб	File:LL-Q7737 (rus)-Tatiana Kerbush-штаб.wav	Tatiana Kerbush	CC BY-SA 4.0
 6428229.mp3	шуба	File:Ru-шуба.ogg	Shtooka Project	CC BY 2.0 fr
 bd113c3.mp3	экзамен	File:Ru-экзамен.ogg	Shtooka Project	CC BY 2.0 fr
+5b2cd11.mp3	эта	File:LL-Q7737 (rus)-Vikodist-эта.wav	Vikodist	CC0
 08ca835.mp3	этаж	File:Ru-этаж.ogg	Shtooka Project	CC BY 2.0 fr
+8f30281.mp3	это	File:Ru-это.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us
+1c41a18.mp3	этот	File:Ru-этот.ogg	Shtooka Project	CC BY 2.0 fr
 830dc3e.mp3	юбка	File:LL-Q7737 (rus)-Tatiana Kerbush-юбка.wav	Tatiana Kerbush	CC BY-SA 4.0
 f558601.mp3	юг	File:Ru-юг.ogg	Shtooka Project	CC BY 2.0 fr
 30346c3.mp3	юго-восток	File:LL-Q7737 (rus)-Rominf-юго-восток.wav	Rominf	CC BY-SA 4.0
 14a4c21.mp3	юго-запад	File:LL-Q7737 (rus)-DomesticFrog-юго-запад.wav	DomesticFrog	CC BY-SA 4.0
+2230787.mp3	язык	File:LL-Q7737 (rus)-Vikodist-язык.wav	Vikodist	CC0
 dc5c581.mp3	январь	File:LL-Q7737 (rus)-Infovarius-январь.wav	Infovarius	CC BY-SA 4.0
+e36dcc4.mp3	ясный	File:Ru-ясный.ogg	Shtooka Project	CC BY 2.0 fr
