@@ -5,9 +5,9 @@
 Занятия закончились в пять. После ужина у нас свободное время: Олег пишет письма домой, а я учу новые слова. Отбой в десять. В казарме темно и тихо, но я ещё долго думаю о доме.
 = My name is Denis, I am a cadet at a military institute. My day begins at six o'clock: reveille! Before breakfast we have PT; then we wash, tidy the barracks and go to the mess hall.
 = At eight classes begin. Today we have Russian and shooting. In the Russian lesson we translated an article about the navy. The article was difficult, and I finished it only after the break.
-= After dinner our platoon was at the range. We fired assault rifles. The sergeant said that I shoot better than a month ago, but still worse than my neighbour Oleg.
+= After dinner our platoon was at the range. We fired assault rifles. The sergeant said that I shoot better than a month ago, but still worse than my neighbor Oleg.
 = Classes ended at five. After supper we have free time: Oleg writes letters home, and I learn new words. Lights out is at ten. The barracks are dark and quiet, but I go on thinking about home for a long time.
-* тихо — quiet; ещё — still; сосед — neighbour (here: the man in the next bunk)
+* тихо — quiet; ещё — still; сосед — neighbor (here: the man in the next bunk)
 ? [seq] What happens between reveille and breakfast?
 + PT first, then washing and tidying the barracks. // The semicolon and «потом» give the order: PT, then washing and tidying, then the mess hall.
 ~ The cadets do their exercises. // True, but two more things happen before breakfast.
@@ -23,7 +23,7 @@ x He finished it long before anyone else in the group did. // «Только п�
 ? [infer] What does the sergeant's remark say about Denis's shooting?
 + It is getting better but is not yet as good as Oleg's. // Two comparisons: better than a month ago, worse than Oleg.
 ~ It has improved over the past month. // True, but the sergeant's sentence has a second half.
-- It is now the best in the platoon. // He is still behind his own neighbour.
+- It is now the best in the platoon. // He is still behind his own neighbor.
 x It has got worse over the past month. // «Лучше, чем месяц назад.»
 ^ я стреляю лучше, чем месяц назад, но ещё хуже, чем мой сосед Олег
 ? [tone] What does the last sentence suggest about Denis?
@@ -63,14 +63,14 @@ x Only the cadets. // The guests are taken there by bus.
 ^ на полигон можно только с паспортом, а школьникам до шестнадцати лет — только с родителями
 ? [infer] A fifteen-year-old comes alone, with his passport. What can he do?
 + Everything at the institute itself, but not the trip to the training ground. // The limits apply to the range only; he meets one condition and fails the other.
-~ Not everything on the programme. // True, but the text lets you say exactly what he misses.
+~ Not everything on the program. // True, but the text lets you say exactly what he misses.
 - Nothing at all: he will not be let into the school without one of his parents. // Parents are required only for the range.
 x Go to the range, since he has a passport. // Under sixteen, a passport is not enough.
 ^ на полигон можно только с паспортом, а школьникам до шестнадцати лет — только с родителями
 ? [purpose] What is the open day for?
 + To show pupils and their parents what studying at the institute is like. // Pupils and parents are invited and shown classrooms, barracks, shooting.
 ~ To let visitors see the institute. // True, but it leaves out who is invited and why.
-- To enrol new cadets on the spot. // Nothing is said about enrolling anyone that day.
+- To enroll new cadets on the spot. // Nothing is said about enrolling anyone that day.
 x To celebrate the cadets' graduation with their families and their teachers. // The cadets are the hosts, not the ones celebrated.
 ^ Мы ждём школьников и их родителей | курсанты покажут гостям казарму, классы, библиотеку и спортзал
 ? [num] How long does the open day last?
@@ -92,7 +92,7 @@ x Until one o'clock. // One o'clock is dinner.
 * распорядок дня — daily routine; часть — unit; подъём — reveille, getting up; зарядка — morning exercises; занятие — class; отдых — rest; парк — (vehicle) park; свободное время — free time; баня — bathhouse; уборка — cleaning; казарма — barracks; нечего делать — nothing to do
 ? [num] How many hours of classes or work are there on an ordinary weekday?
 + Eight: five before lunch and three after. // From eight to one, and from three to six.
-~ Most of the day. // True, but the timetable lets us count.
+~ Most of the day. // True, but the schedule lets us count.
 - Five. // That is the morning alone.
 x Ten. // The afternoon block is three hours, not five.
 ^ С восьми до часу идут занятия | С трёх до шести снова занятия или работа в парке
@@ -104,7 +104,7 @@ x At ten. // Ten is when everyone is asleep.
 ^ В воскресенье подъём на час позже
 ? [tone] What is the point of the last paragraph?
 + A wry contrast: newcomers suffer from the routine, old hands from its absence. // Reveille for the new, an empty Sunday for the old.
-~ Different soldiers find different things hard. // True, and the humour lies in what the old soldiers name.
+~ Different soldiers find different things hard. // True, and the humor lies in what the old soldiers name.
 - That everyone, new and old, agrees that the classes are the hardest part of all. // Neither group names the classes.
 x The old soldiers love Sundays. // They call Sunday the hardest.
 ^ самое трудное — не занятия, а подъём | самое трудное — это воскресенье, когда нечего делать

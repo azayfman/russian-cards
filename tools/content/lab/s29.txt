@@ -1,5 +1,5 @@
 # ins.pl | Instrumental plural: -ами, -ями | In the plural every noun takes {-ами} or {-ями} in the instrumental: {с друзьями}, {между окнами}, {под деревьями}. A few take {-ьми}: {людьми}, {детьми}.
-Мы живём рядом с хорошими {соседями|сосед}. = We live next to good neighbours.
+Мы живём рядом с хорошими {соседями|сосед}. = We live next to good neighbors.
 На новоселье мы были с {друзьями|друг}. = We were at the housewarming with friends.
 Она гуляет во дворе с {детьми|ребёнок}. = She is out in the yard with the children.
 Он легко знакомится с {людьми|человек}. = He gets to know people easily.
@@ -31,17 +31,17 @@
 Мы говорили с {жильцами|жилец} дома. = We spoke with the residents of the building.
 
 # ins.pl.adj | Instrumental plural: adjectives in -ыми, -ими | Adjectives take {-ыми} or {-ими}: {с новыми друзьями}, {с большими окнами}.
-Мы познакомились с {новыми соседями|новые соседи}. = We got to know the new neighbours.
+Мы познакомились с {новыми соседями|новые соседи}. = We got to know the new neighbors.
 Она сидит дома с {маленькими детьми|маленькие дети}. = She stays at home with small children.
 Церковь стоит между {высокими домами|высокие дома}. = The church stands between tall buildings.
 Мы ищем квартиру с {большими окнами|большие окна}. = We are looking for an apartment with big windows.
 Это комната с {белыми стенами|белые стены}. = This is a room with white walls.
 Он не хочет жить со {старыми вещами|старые вещи}. = He does not want to live with old things.
-Мы довольны {нашими соседями|наши соседи}. = We are pleased with our neighbours.
+Мы довольны {нашими соседями|наши соседи}. = We are pleased with our neighbors.
 Гостиная с {высокими потолками|высокие потолки} кажется больше. = A living room with high ceilings seems bigger.
 Она пришла с {красивыми цветами|красивые цветы}. = She came with beautiful flowers.
 Дом с {толстыми стенами|толстые стены} тёплый. = A house with thick walls is warm.
-Мы живём рядом с {шумными соседями|шумные соседи}. = We live next to noisy neighbours.
+Мы живём рядом с {шумными соседями|шумные соседи}. = We live next to noisy neighbors.
 Он встретился со {своими друзьями|свои друзья} на новоселье. = He met up with his friends at the housewarming.
 Квартира с {современными удобствами|современные удобства} стоит дорого. = An apartment with modern conveniences is expensive.
 Она гордится {своими детьми|свои дети}. = She is proud of her children.
@@ -55,7 +55,7 @@
 
 # they | They say, it is forbidden: the verb alone | A verb in the third person plural with no subject means «people, someone»: {здесь не курят}, {говорят, что…}, {мне позвонили}, {дом построили}.
 Здесь не {курят|курить}. = There is no smoking here.
-{Говорят|говорить}, что эта квартира очень уютная. = They say this apartment is very cosy.
+{Говорят|говорить}, что эта квартира очень уютная. = They say this apartment is very cozy.
 Мне вчера {позвонили|позвонить} из агентства. = Someone from the agency called me yesterday.
 В этом доме {сдают|сдавать} квартиры. = Apartments are let in this building.
 Этот дом {построили|построить} в прошлом году. = This house was built last year.
@@ -90,12 +90,12 @@
 Напротив {гостиницы|гостиница} построили новый дом. = A new building was put up opposite the hotel.
 Возле {окна|окно} стоит кресло. = An armchair stands by the window.
 Напротив {кровати|кровать} висит картина. = A painting hangs opposite the bed.
-Среди {гостей|гость} были наши соседи. = Among the guests were our neighbours.
+Среди {гостей|гость} были наши соседи. = Among the guests were our neighbors.
 Наш дом стоит напротив {парка|парк}. = Our building stands opposite the park.
 Возле {лестницы|лестница} есть лифт. = There is an elevator by the stairs.
 Кухня находится напротив {ванной|ванная|ванная, ванную, ванне}. = The kitchen is opposite the bathroom.
 Я против этой {аренды|аренда}: слишком дорого. = I am against this rental: it is too expensive.
-Среди {соседей|сосед} есть врач. = There is a doctor among the neighbours.
+Среди {соседей|сосед} есть врач. = There is a doctor among the neighbors.
 Возле {школы|школа} есть детская площадка. = There is a playground by the school.
 Напротив {дивана|диван} стоит журнальный столик. = A coffee table stands opposite the sofa.
 Среди {этих картин|эти картины} есть очень старые. = Among these paintings there are some very old ones.
@@ -114,7 +114,7 @@
 Детские площадки {расположены} во дворе. = The playgrounds are located in the yard.
 Участок {расположен} далеко от города. = The plot is located far from town.
 Кухня {расположена} справа от прихожей. = The kitchen is located to the right of the entryway.
-Здание {расположено} в центре. = The building is located in the centre.
+Здание {расположено} в центре. = The building is located in the center.
 Магазины {расположены} на первом этаже. = The stores are located on the first floor.
 
 # rooms | In the living room, in the bathroom | Room names that look like adjectives decline like adjectives: {в гостиной}, {в ванной}, {в прихожей}. The others are ordinary nouns: {в спальне}, {на кухне}, {в коридоре}.
@@ -122,7 +122,7 @@
 Зеркало висит в {ванной|ванная|ванная, ванную, ванне}. = The mirror hangs in the bathroom.
 Пальто висит в {прихожей|прихожая|прихожая, прихожую, прихоже}. = The coat hangs in the entryway.
 Кровать стоит в {спальне|спальня}. = The bed is in the bedroom.
-Мама готовит на {кухне|кухня}. = Mum is cooking in the kitchen.
+Мама готовит на {кухне|кухня}. = Mom is cooking in the kitchen.
 Отец работает в {кабинете|кабинет}. = Father is working in the study.
 В {коридоре|коридор} темно. = It is dark in the hallway.
 Дети играют на {лестнице|лестница}. = The children are playing on the stairs.
@@ -143,7 +143,7 @@
 В {зеркале|зеркало} он увидел себя. = He saw himself in the mirror.
 
 # asp29 | Rented once, or was renting | Perfective for one finished event: {снял}, {сдал}, {принял}, {запретил}, {поверил}, {устроил}. Imperfective for a habit or a process: {снимал}, {сдавал}, {принимал}.
-Вчера мы наконец {сняли|снимать / снять} квартиру в центре. = Yesterday we finally rented an apartment in the centre.
+Вчера мы наконец {сняли|снимать / снять} квартиру в центре. = Yesterday we finally rented an apartment in the center.
 Пять лет мы {снимали|снимать / снять} квартиру на окраине. = For five years we rented an apartment on the outskirts.
 Она {сдала|сдавать / сдать} комнату студентке и сразу получила деньги. = She let the room to a student and got the money at once.
 Раньше они {сдавали|сдавать / сдать} дом туристам каждое лето. = They used to let the house to tourists every summer.
@@ -180,7 +180,7 @@
 Мы {сдадим|сдать} дом туристам. = We will let the house to tourists.
 Они {сдадут|сдать} экзамен хорошо. = They will pass the exam well.
 Я {сдаю|сдавать} комнату. = I have a room to let.
-Он {сдаёт|сдавать} квартиру в центре. = He lets an apartment in the centre.
+Он {сдаёт|сдавать} квартиру в центре. = He lets an apartment in the center.
 Я {приму|принять} душ и приду. = I will take a shower and come.
 Ты {примешь|принять} гостей без меня? = Will you receive the guests without me?
 Он {примет|принять} ваше предложение. = He will accept your offer.
@@ -195,15 +195,15 @@
 Нас {устраивает|устраивать} эта цена. = This price suits us.
 
 # adj29 | Уютный, просторный, круглый | The adjective agrees: {уютный дом}, {уютная квартира}, {уютное кресло}, {уютные комнаты}. {Мебель} is feminine: {современная мебель}.
-У них очень {уютная|уютный} квартира. = They have a very cosy apartment.
+У них очень {уютная|уютный} квартира. = They have a very cozy apartment.
 Это {просторная|просторный} гостиная. = This is a spacious living room.
-В центре комнаты стоит {круглый|круглый} стол. = In the centre of the room stands a round table.
+В центре комнаты стоит {круглый|круглый} стол. = In the center of the room stands a round table.
 У нас {квадратная|квадратный} комната. = We have a square room.
 Они купили {современную|современный|современная, современной, современный} мебель. = They bought modern furniture.
 Это очень {удобное|удобный} кресло. = This is a very comfortable armchair.
-У нас {шумные|шумный} соседи. = We have noisy neighbours.
+У нас {шумные|шумный} соседи. = We have noisy neighbors.
 Мне нужна {отдельная|отдельный} комната. = I need a separate room.
-Это {уютный|уютный} дом. = This is a cosy house.
+Это {уютный|уютный} дом. = This is a cozy house.
 В спальне {большое|большой} зеркало. = There is a big mirror in the bedroom.
 У них {просторный|просторный} кабинет. = They have a spacious study.
 Здесь {современные|современный} дома. = The buildings here are modern.

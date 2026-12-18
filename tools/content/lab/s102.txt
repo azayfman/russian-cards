@@ -29,7 +29,7 @@
 Люди обоих {полов|пол} имеют равные права. = People of both sexes have equal rights.
 Он так и остался {холостяком|холостяк}. = He remained a bachelor after all.
 Через год она стала его {супругой|супруга}. = A year later she became his wife.
-Сестра влюбилась в {соседа|сосед}. = My sister fell in love with the neighbour.
+Сестра влюбилась в {соседа|сосед}. = My sister fell in love with the neighbor.
 Она вступила в {клуб|клуб} молодых матерей. = She joined a club for young mothers.
 Моя подруга вышла замуж за {иностранца|иностранец}. = My friend married a foreigner.
 Он заботится о {жене|жена} и детях. = He looks after his wife and children.
@@ -49,7 +49,7 @@
 Мой брат уже пять лет {женат} на француженке. = My brother has been married to a Frenchwoman for five years.
 Моя сестра {замужем} за инженером. = My sister is married to an engineer.
 Они {поженились} через месяц после знакомства. = They got married a month after they met.
-Этой весной его сын {женился} на дочери соседа. = This spring his son married the neighbour's daughter.
+Этой весной его сын {женился} на дочери соседа. = This spring his son married the neighbor's daughter.
 Её дочь {вышла замуж} за иностранца. = Her daughter married a foreigner.
 Он уже десять лет {женат}. = He has been married for ten years now.
 Она уже двадцать лет {замужем}. = She has been married for twenty years now.
@@ -81,7 +81,7 @@
 Пять лет она успешно {совмещала|совмещать / совместить} учёбу и работу. = For five years she successfully combined study and work.
 Они {познакомились|знакомиться / познакомиться} в университете. = They met at university.
 Супруги {развелись|разводиться / развестись} через два года. = The couple divorced two years later.
-Вчера супруги {поссорились|ссориться / поссориться} из-за денег. = Yesterday the couple quarrelled over money.
+Вчера супруги {поссорились|ссориться / поссориться} из-за денег. = Yesterday the couple quarreled over money.
 Раньше они часто {ссорились|ссориться / поссориться}. = They used to quarrel often.
 Утром молодожёны {помирились|мириться / помириться}. = In the morning the newlyweds made up.
 Сестра {вышла|выходить / выйти} замуж в двадцать пять лет. = My sister married at twenty-five.
@@ -93,7 +93,7 @@
 Каждую весну в городе {заключали|заключать / заключить} сотни браков. = Every spring hundreds of marriages were registered in the town.
 На первом курсе она сразу {влюбилась|влюбляться / влюбиться} в преподавателя. = In her first year she at once fell in love with a teacher.
 Он всю жизнь {заботился|заботиться / позаботиться} о больной матери. = All his life he looked after his sick mother.
-Перед отъездом сосед {позаботился|заботиться / позаботиться} о цветах: попросил нас поливать их. = Before leaving, the neighbour saw to the flowers: he asked us to water them.
+Перед отъездом сосед {позаботился|заботиться / позаботиться} о цветах: попросил нас поливать их. = Before leaving, the neighbor saw to the flowers: he asked us to water them.
 Вчера они наконец {заключили|заключать / заключить} брак. = Yesterday they finally registered their marriage.
 Он много раз {обманывал|обманывать / обмануть} жену, и она ушла. = He deceived his wife many times, and she left.
 Один раз он {обманул|обманывать / обмануть} меня, и больше я ему не верю. = He deceived me once, and I no longer trust him.
@@ -151,7 +151,7 @@
 В разлуке супруги скучают друг по {другу|друг}. = When apart, the husband and wife miss each other.
 Мы помогаем друг {другу|друг}. = We help each other.
 Они давно знают друг {друга|друг}. = They have known each other a long time.
-Соседи не здороваются друг с {другом|друг}. = The neighbours do not greet each other.
+Соседи не здороваются друг с {другом|друг}. = The neighbors do not greet each other.
 На свадьбе они подарили друг {другу|друг} кольца. = At the wedding they gave each other rings.
 Они влюбились друг в {друга|друг}. = They fell in love with each other.
 Супруги не должны обманывать друг {друга|друг}. = Spouses must not deceive each other.
@@ -164,14 +164,14 @@
 Братья часто думают друг о {друге|друг}. = The brothers often think of each other.
 Они пишут друг {другу|друг} каждую неделю. = They write to each other every week.
 Мы всегда помогаем друг {другу|друг}. = We always help each other.
-Соседи не разговаривают друг с {другом|друг} уже год. = The neighbours have not spoken to each other for a year.
+Соседи не разговаривают друг с {другом|друг} уже год. = The neighbors have not spoken to each other for a year.
 Они сидят друг против {друга|друг} и молчат. = They sit opposite each other and say nothing.
 
 # svoj102 | Свой, or его, её, их | {Свой} points back to the subject of its own clause: {Иван любит свою жену}. {Его}, {её}, {их} point to someone else; they also serve when the word belongs to the subject itself: {его жена работает}.
 Иван очень любит {свою|-|его, её, свой} жену Анну. = Ivan loves his wife Anna very much.
 Иван — мой друг. Я хорошо знаю {его|-|свою, своего, её} жену. = Ivan is my friend. I know his wife well.
 Анна заботится о {своих|-|её, их, свои} родителях. = Anna looks after her parents.
-Анна уехала, и о {её|-|своих, свои, его} детях заботится соседка. = Anna has gone away, and a neighbour is looking after her children.
+Анна уехала, и о {её|-|своих, свои, его} детях заботится соседка. = Anna has gone away, and a neighbor is looking after her children.
 {Его|-|свой, своя, свою} жена работает в школе. = His wife works in a school.
 Молодожёны показали нам {свою|-|их, его, свои} новую квартиру. = The newlyweds showed us their new apartment.
 Мы были у молодожёнов. {Их|-|своя, свою, свои} новая квартира очень маленькая. = We visited the newlyweds. Their new apartment is very small.
@@ -186,7 +186,7 @@
 Это Вера, а это {её|-|своя, свою, свой} супруг. = This is Vera, and this is her husband.
 Иван женат. {Его|-|Свой, Своя, Свою} жена работает в школе. = Ivan is married. His wife works at a school.
 У Анны есть брат. {Её|-|Свой, Своя, Своего} брат недавно женился. = Anna has a brother. Her brother recently got married.
-Молодожёны продали машину. Теперь {их|-|своя, свои, свою} машина принадлежит соседу. = The newlyweds sold their car. Now their car belongs to a neighbour.
+Молодожёны продали машину. Теперь {их|-|своя, свои, свою} машина принадлежит соседу. = The newlyweds sold their car. Now their car belongs to a neighbor.
 Супруги редко видят {своих|-|свои, своим, своими} внуков. = The couple seldom see their grandchildren.
 Холостяк любит {свою|-|своя, своей, свой} свободу. = The bachelor loves his freedom.
 Мать посвятила жизнь {своим|-|свои, своих, своими} детям. = The mother devoted her life to her children.

@@ -4,12 +4,12 @@
 Повреждено около ста сорока жилых домов, с двух школ сорвало крыши. Без электроснабжения остаются четыре населённых пункта. Восстановить его обещают в течение суток, если позволит погода: синоптики ожидают новый ливень во второй половине дня.
 Движение по трассе на областной центр закрыто из-за упавших деревьев. В районе введён режим чрезвычайной ситуации. Круглые сутки работают горячая линия и два пункта временного размещения.
 Размер ущерба пока не определён.
-= The previous evening a hurricane struck the Priozyorny district. The wind speed exceeded thirty metres a second.
-= According to preliminary figures as of 8:00, eleven people were hurt, two of whom are in hospital. No one was killed. One person, a fisherman who went out on the lake on Monday afternoon, is listed as missing; he is being searched for by helicopter.
+= The previous evening a hurricane struck the Priozyorny district. The wind speed exceeded thirty meters a second.
+= According to preliminary figures as of 8:00, eleven people were hurt, two of whom are in the hospital. No one was killed. One person, a fisherman who went out on the lake on Monday afternoon, is listed as missing; he is being searched for by helicopter.
 = About a hundred and forty residential houses have been damaged, and the roofs were torn off two schools. Four settlements remain without power. It is promised that the supply will be restored within twenty-four hours, weather permitting: forecasters expect a new downpour in the second half of the day.
-= Traffic on the highway to the regional centre is closed because of fallen trees. A state of emergency has been introduced in the district. A hotline and two temporary accommodation centres are operating around the clock.
+= Traffic on the highway to the regional center is closed because of fallen trees. A state of emergency has been introduced in the district. A hotline and two temporary accommodation centers are operating around the clock.
 = The extent of the damage has not yet been determined.
-* сводка — situation report; накануне — the day before; обрушиться — to strike; превышать — to exceed; предварительный — preliminary; пострадать — to be hurt; рыбак — fisherman; вышедший — who went out; числиться — to be listed; пропавший без вести — missing; вертолёт — helicopter; повреждён — damaged; сорвать — to tear off; электроснабжение — power supply; населённый пункт — settlement; в течение суток — within twenty-four hours; позволить — to permit; ливень — downpour; трасса — highway; режим чрезвычайной ситуации — state of emergency; горячая линия — hotline; пункт временного размещения — temporary accommodation centre; ущерб — damage; определён — determined
+* сводка — situation report; накануне — the day before; обрушиться — to strike; превышать — to exceed; предварительный — preliminary; пострадать — to be hurt; рыбак — fisherman; вышедший — who went out; числиться — to be listed; пропавший без вести — missing; вертолёт — helicopter; повреждён — damaged; сорвать — to tear off; электроснабжение — power supply; населённый пункт — settlement; в течение суток — within twenty-four hours; позволить — to permit; ливень — downpour; трасса — highway; режим чрезвычайной ситуации — state of emergency; горячая линия — hotline; пункт временного размещения — temporary accommodation center; ущерб — damage; определён — determined
 ? [infer] How firm is the promise to restore power within a day?
 + Conditional: it holds only if the expected downpour does not interfere. // «Если позволит погода», and a new downpour is forecast.
 ~ It is a promise, not a certainty. // True, but the report names the condition.
@@ -20,13 +20,13 @@ x There is no promise at all. // «Обещают в течение суток»
 + He went out on the lake before the storm and has not been found; a helicopter is searching. // «Числится пропавшим без вести».
 ~ He is missing. // True, but the report adds when he left and how he is being sought.
 - He was killed in the hurricane. // «Погибших нет»; he is listed as missing.
-x He is one of the two people in hospital. // He is counted separately.
+x He is one of the two people in the hospital. // He is counted separately.
 ^ Один человек, рыбак, вышедший на озеро в понедельник днём, числится пропавшим без вести
-? [num] How many of the injured did not need to stay in hospital?
-+ Nine. // Eleven hurt, two of them in hospital.
+? [num] How many of the injured did not need to stay in the hospital?
++ Nine. // Eleven hurt, two of them in the hospital.
 ~ Most of them. // True, but the figures give the number.
 - Eleven. // That is everyone who was hurt.
-x Two. // Those are the ones in hospital.
+x Two. // Those are the ones in the hospital.
 ^ пострадали одиннадцать человек, двое из них находятся в больнице
 ? [infer] Why should the casualty figures be treated as provisional?
 + They are a first count as of eight in the morning, and a man is still missing. // «По предварительным данным на 8:00».
@@ -34,7 +34,7 @@ x Two. // Those are the ones in hospital.
 - The authorities are hiding the real figures. // Nothing suggests concealment.
 x The hurricane has not yet reached the district. // It struck the evening before.
 ^ По предварительным данным на 8:00
-? [cause] Why can people not drive to the regional centre?
+? [cause] Why can people not drive to the regional center?
 + Fallen trees have blocked the highway. // «Закрыто из-за упавших деревьев».
 ~ The highway is closed. // True, but the report gives the reason.
 - The highway is flooded. // Trees, not water, are named.
@@ -51,7 +51,7 @@ x Driving is forbidden under the state of emergency. // The closure is explained
 = The state paid out money for rebuilding. It would have been enough for a small house, had the prices of materials not almost doubled that same summer. By October it had become clear that few would be under a roof before winter.
 = Then at a meeting of the street the carpenter Fyodor Ilyich stood up. His own house had been one of the first to burn. "We will not build forty houses before the snow," he said. "But we will build ten, if we build together. First for those who have small children and old people. The rest will winter with them."
 = And so they did. By December eleven houses were standing, and three or four families lived in each. Fyodor Ilyich's house was thirty-eighth on the list. It was finished a year later, in September.
-= "It was cramped," a neighbour recalls. "But in that winter we got to know each other better than in twenty years."
+= "It was cramped," a neighbor recalls. "But in that winter we got to know each other better than in twenty years."
 * уничтожить — to destroy; вывезти — to get out, evacuate; некуда — nowhere (to go); выплатить — to pay out; строительство — building; хватить — to be enough; материал — material; вдвое — twofold; собрание — meeting; плотник — carpenter; собственный — own; сгореть — to burn down; перезимовать — to spend the winter; список — list; достроить — to finish building; тесно — cramped; вспоминать — to recall
 ? [main] What is the sketch about?
 + How a burned-out street survived the winter by building a few houses together and sharing them. // The carpenter's plan and its result.
@@ -77,7 +77,7 @@ x His house was built first, as a reward. // It was thirty-eighth.
 - By who had paid the most. // Money did not decide the order.
 x By the order in which the houses had burned down in the fire. // His burned among the first and was rebuilt among the last.
 ^ Сначала тем, у кого малые дети и старики
-? [tone] What does the neighbour's closing remark express?
+? [tone] What does the neighbor's closing remark express?
 + That the hardship brought something good: the street grew close. // «Тесно было… Зато…»
 ~ That the winter was hard. // True, but «зато» turns to what was gained.
 - Bitterness at having had to share his house with others all winter. // «Зато» introduces a gain, not a grievance.

@@ -4,10 +4,10 @@
 У программы нашлись и неожиданные участники. Бутылки стали собирать пенсионеры и школьники: для одних это прибавка к пенсии, для других — карманные деньги. Экологи замечают, что так убирается именно тот мусор, который труднее всего собрать, — брошенный в парках и на пляжах.
 Критики указывают на другую сторону. Автоматы стоят только в крупных магазинах, и жителям окраин приходится везти бутылки через весь город. Многие не везут и просто теряют свои пять рублей. Получается, что те, кому до автомата далеко, платят за чистоту больше остальных.
 Мэрия обещает удвоить число автоматов к концу года.
-= Two years ago the town of Svetlogorsk was the first in the region to introduce a deposit on plastic bottles. When buying a drink, a person pays five roubles more; on returning the empty bottle to a machine, he gets that money back.
-= The result exceeded expectations. Previously every tenth bottle went for recycling; now it is eight out of ten. The banks of the river, where tonnes of plastic used to be collected every spring, have become noticeably cleaner.
-= The programme has found unexpected participants too. Pensioners and schoolchildren have begun collecting bottles: for some it is a supplement to the pension, for others pocket money. Ecologists note that this removes precisely the rubbish that is hardest to collect: what is dropped in parks and on beaches.
-= Critics point to another side. The machines stand only in the big shops, and residents of the outskirts have to carry their bottles right across town. Many do not, and simply lose their five roubles. It turns out that those who live far from a machine pay more for cleanliness than the rest.
+= Two years ago the town of Svetlogorsk was the first in the region to introduce a deposit on plastic bottles. When buying a drink, a person pays five rubles more; on returning the empty bottle to a machine, he gets that money back.
+= The result exceeded expectations. Previously every tenth bottle went for recycling; now it is eight out of ten. The banks of the river, where tons of plastic used to be collected every spring, have become noticeably cleaner.
+= The program has found unexpected participants too. Pensioners and schoolchildren have begun collecting bottles: for some it is a supplement to the pension, for others pocket money. Ecologists note that this removes precisely the trash that is hardest to collect: what is dropped in parks and on beaches.
+= Critics point to another side. The machines stand only in the big shops, and residents of the outskirts have to carry their bottles right across town. Many do not, and simply lose their five rubles. It turns out that those who live far from a machine pay more for cleanliness than the rest.
 = The mayor's office promises to double the number of machines by the end of the year.
 * залог — deposit; пластиковый — plastic; напиток — drink; автомат — machine; превзойти ожидания — to exceed expectations; переработка — recycling; берег — bank; прежде — formerly; заметно — noticeably; очиститься — to become clean; неожиданный — unexpected; прибавка — supplement; карманные деньги — pocket money; убираться — to be removed; брошенный — dropped, thrown away; критик — critic; окраина — outskirts; чистота — cleanliness; удвоить — to double
 ? [main] What is the overall assessment of the deposit scheme?
@@ -19,12 +19,12 @@ x The scheme has been abandoned. // More machines are promised.
 ? [infer] Why do people on the outskirts end up paying more?
 + The machines are far away, so many never claim their deposit back. // «Многие не везут и просто теряют свои пять рублей».
 ~ Returning bottles is harder for them. // True, but the text says what that costs them.
-- Drinks cost more in their shops. // The deposit is the same five roubles everywhere.
+- Drinks cost more in their shops. // The deposit is the same five rubles everywhere.
 x They are fined by the town every month for not returning their empty bottles. // They lose the deposit; no fine is mentioned.
 ^ Автоматы стоят только в крупных магазинах, и жителям окраин приходится везти бутылки через весь город
 ? [infer] Why do ecologists value the pensioners and schoolchildren?
 + They pick up scattered litter that ordinary collection misses. // «Тот мусор, который труднее всего собрать, — брошенный в парках и на пляжах».
-~ They help to clean the town. // True, but the text says which rubbish they reach.
+~ They help to clean the town. // True, but the text says which trash they reach.
 - They buy the most drinks. // They collect other people's bottles.
 x They repair the machines. // Nothing of the kind is said.
 ^ так убирается именно тот мусор, который труднее всего собрать
@@ -35,8 +35,8 @@ x They repair the machines. // Nothing of the kind is said.
 x Twofold. // Doubling refers to the promised number of machines.
 ^ Раньше на переработку попадала каждая десятая бутылка, теперь — восемь из десяти
 ? [detail] How does the deposit work?
-+ The buyer pays five roubles extra and gets them back on returning the empty bottle. // First paragraph.
++ The buyer pays five rubles extra and gets them back on returning the empty bottle. // First paragraph.
 ~ People get money when they return a bottle. // True, but it is their own deposit coming back, which the text spells out.
-- The town pays five roubles for any bottle that a person finds and brings to a machine. // The money returned is the deposit paid at purchase.
-x Bottles cost five roubles less if brought back. // The price rises by five roubles at purchase.
+- The town pays five rubles for any bottle that a person finds and brings to a machine. // The money returned is the deposit paid at purchase.
+x Bottles cost five rubles less if brought back. // The price rises by five rubles at purchase.
 ^ Покупая напиток, человек платит на пять рублей больше; вернув пустую бутылку в автомат, он получает эти деньги обратно

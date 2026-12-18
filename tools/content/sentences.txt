@@ -330,7 +330,7 @@
 33 | Армия должна {защищать} границу. | The army must defend the border. | защищать
 33 | Что здесь {произошло}? | What happened here? | происходить
 33 | Операция {удалась}. | The operation succeeded. | удаваться
-34 | Я хочу {отправить} посылку в Москву. | I want to send a parcel to Moscow. | отправлять
+34 | Я хочу {отправить} посылку в Москву. | I want to send a package to Moscow. | отправлять
 34 | Это приложение можно {скачать} бесплатно. | This app can be downloaded for free. | скачивать
 34 | Вы {пользуетесь} социальными сетями? | Do you use social networks? | пользоваться
 34 | Не забудьте {сохранить} файл. | Don't forget to save the file. | сохранять
@@ -402,7 +402,7 @@
 103 | Зимой озеро {замерзает}. | In winter the lake freezes. | замерзать
 103 | Россию {омывают} три океана. | Russia is washed by three oceans. | омывать
 103 | В стране одиннадцать часовы'х {поясов}. | The country has eleven time zones. | пояс
-103 | {Расстояние} между городами — тысяча киломе'тров. | The distance between the cities is a thousand kilometres. | расстояние
+103 | {Расстояние} между городами — тысяча киломе'тров. | The distance between the cities is a thousand kilometers. | расстояние
 103 | Байкал — самое глубокое {пресное} озеро в мире. | Baikal is the deepest freshwater lake in the world. | пресный
 103 | Страна богата полезными {ископаемыми}. | The country is rich in mineral resources.
 103 | Бе'рингов {пролив} разделяет Россию и Америку. | The Bering Strait separates Russia and America. | пролив
@@ -451,7 +451,7 @@
 108 | {Зрители} долго аплодировали. | The audience applauded for a long time. | зритель
 108 | Фильм {сняли} в Петербурге. | The film was shot in St Petersburg. | снимать
 108 | Эта картина — настоящий {шедевр}. | This painting is a true masterpiece. | шедевр
-108 | Театр уехал на {гастроли}. | The theatre company has gone on tour. | гастроли
+108 | Театр уехал на {гастроли}. | The theater company has gone on tour. | гастроли
 108 | В этом {храме} много старых икон. | There are many old icons in this church. | храм
 108 | Мне очень понравился {спектакль}. | I liked the play very much. | спектакль
 108 | {Режиссёр} работал над фильмом три года. | The director worked on the film for three years. | режиссёр

@@ -129,7 +129,7 @@ x Ten.
 ? Why did the lieutenant stay?
 + There was no officer to take his place.
 ~ He was needed in the company.
-- He did not want a holiday.
+- He did not want any leave.
 x He was ill.
 ! «Не потому, что не хотел» rules out his own wish; «просто» gives the reason.
 
@@ -143,11 +143,11 @@ x Four.
 ! «Один на четверых» is one for four men; forty divided by four is ten.
 
 [seq] Утром мы бегали три километра, потом завтракали, а после завтрака учились стрелять. Обед был только в два.
-= In the morning we ran three kilometres, then had breakfast, and after breakfast learned to shoot. Lunch was not until two.
+= In the morning we ran three kilometers, then had breakfast, and after breakfast learned to shoot. Lunch was not until two.
 ? What did they do straight after breakfast?
 + Shooting practice.
 ~ Training.
-- A three-kilometre run.
+- A three-kilometer run.
 x Lunch.
 ! «После завтрака учились стрелять». The run came before breakfast.
 

@@ -73,7 +73,7 @@ x Weapons do not matter in modern war.
 [infer] На учениях «противник» захватил штаб за двадцать минут. Генерал сказал, что это лучший результат учений — для «противника».
 = On the exercise the "enemy" captured the headquarters in twenty minutes. The general said that it was the best result of the exercise: for the "enemy".
 ? What does the general's remark mean?
-+ The defence of the headquarters failed badly, and he says so with irony.
++ The defense of the headquarters failed badly, and he says so with irony.
 ~ The side playing the enemy did its job well.
 - He is pleased with how the exercise went.
 x The real enemy captured the headquarters.

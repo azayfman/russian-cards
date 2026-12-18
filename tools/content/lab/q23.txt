@@ -55,7 +55,7 @@ x He gave up sport.
 [tone] — Мы проиграли пять — ноль. — Ну что ж, зато теперь мы знаем, как играть не надо.
 = "We lost five–nil." "Well then, at least now we know how not to play."
 ? How does the second speaker take the defeat?
-+ With rueful humour, finding a lesson in a heavy loss.
++ With rueful humor, finding a lesson in a heavy loss.
 ~ He tries to see something useful in it.
 - He is angry with the team.
 x He thinks they played well and were only unlucky this time.
@@ -125,12 +125,12 @@ x The team had lost.
 ! «Но» sets his silence against the victory, and the players read it as extra work to come.
 
 [cause] Чемпионка не вышла на старт не из-за травмы: накануне она поссорилась с тренером.
-= The champion did not come to the start, and not because of an injury: the day before she had quarrelled with her coach.
+= The champion did not come to the start, and not because of an injury: the day before she had quarreled with her coach.
 ? Why did the champion not race?
 + Because of a quarrel with her coach.
 ~ For a personal reason.
 - Because of an injury.
-x Because the race itself was cancelled.
+x Because the race itself was canceled.
 ! «Не из-за травмы» removes the expected reason; the colon gives the real one.
 
 [detail] Бассейн открыт для всех с шести до восьми утра и с семи до десяти вечера. Днём там тренируется сборная.

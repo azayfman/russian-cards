@@ -26,12 +26,12 @@ x Surprise that it rained.
 ! «Всего один раз» sounds like praise until «но каждый день» turns it over. He is annoyed, but he says it as a joke.
 
 [detail] Благодаря дождям пожар потушили за два дня. Никто не погиб, но три дома сгорели, и их жители пока живут у родственников в соседнем селе.
-= Thanks to the rains the fire was put out in two days. No one died, but three houses burned down, and their occupants are living for the time being with relatives in the neighbouring village.
+= Thanks to the rains the fire was put out in two days. No one died, but three houses burned down, and their occupants are living for the time being with relatives in the neighboring village.
 ? Where are the people whose houses burned?
 + Staying with relatives in the next village, for now.
 ~ Away from their own homes.
 - In a school in the town.
-x In hospital.
+x In the hospital.
 ! «Пока живут у родственников в соседнем селе». No school is mentioned, and the text says only that no one died.
 
 [seq] Гроза началась внезапно. Сначала стало темно, как вечером, потом подул сильный ветер, и только после этого пошёл дождь. Молнию мы увидели уже из окна.
@@ -53,13 +53,13 @@ x Nothing can be done about natural disasters.
 ! The first sentence denies prevention; «но» introduces what can be done; the last sentence gives the reason to do it.
 
 [vocab] После наводнения в посёлке не хватало чистой воды. Воду привозили на машинах, и каждой семье давали по десять литров в день. Этого хватало только на еду и питьё.
-= After the flood the settlement was short of clean water. Water was brought in by truck, and each family was given ten litres a day. That was enough only for cooking and drinking.
+= After the flood the settlement was short of clean water. Water was brought in by truck, and each family was given ten liters a day. That was enough only for cooking and drinking.
 ? What does «не хватало чистой воды» mean?
 + There was some clean water, but less than was needed.
 ~ Clean water was a problem.
 - There was no clean water at all.
 x There was more clean water than needed.
-! «Не хватало» means «was not enough». Ten litres a day did arrive, so «none at all» is too strong.
+! «Не хватало» means «was not enough». Ten liters a day did arrive, so «none at all» is too strong.
 
 [infer] Бабушка смотрит на небо и говорит: «Птицы летают низко — будет дождь». Дедушка смотрит в телефон и говорит: «Дождя не будет». Через час бабушка спокойно снимает бельё с верёвки, а дедушка бежит за зонтом.
 = Grandmother looks at the sky and says: "The birds are flying low; it will rain." Grandfather looks at his phone and says: "There will be no rain." An hour later Grandmother is calmly taking the washing off the line, and Grandfather is running for an umbrella.
@@ -71,16 +71,16 @@ x Neither of them was right: an hour later it began to snow heavily instead.
 ! Washing taken in and a run for an umbrella mean rain. Her calm against his running shows who had expected it.
 
 [ref] Землетрясение произошло ночью. Оно было несильным, но в старой школе появились трещины, и её закрыли. Детей пока возят в соседний город.
-= The earthquake happened in the night. It was not strong, but cracks appeared in the old school, and it was closed. For the time being the children are being taken to the neighbouring town.
+= The earthquake happened in the night. It was not strong, but cracks appeared in the old school, and it was closed. For the time being the children are being taken to the neighboring town.
 ? What was closed?
 + The old school, because cracks had appeared in it.
 ~ A building damaged by the earthquake.
-- The road to the neighbouring town, after the flood.
+- The road to the neighboring town, after the flood.
 x The whole town.
 ! «Её» is feminine and points back to «школе». The road is in use: the children travel along it.
 
 [purpose] Внимание! Из-за сильной жары в лесах области запрещено разводить костры. Штраф — пять тысяч рублей. Если вы увидели дым, звоните по номеру 112.
-= Attention! Because of the intense heat it is forbidden to light campfires in the region's forests. The fine is five thousand roubles. If you see smoke, call 112.
+= Attention! Because of the intense heat it is forbidden to light campfires in the region's forests. The fine is five thousand rubles. If you see smoke, call 112.
 ? What is the notice for?
 + To prevent forest fires, by banning campfires and asking people to report smoke.
 ~ To warn about the danger of fire.
@@ -89,7 +89,7 @@ x To raise money through fines.
 ! The ban concerns campfires, not entry to the forest. The fine backs the ban, and the phone number adds a second request.
 
 [tone] Лето в этом году было такое, что о нём лучше не вспоминать: в июне холод, в июле дождь, а в августе, когда наконец пришла жара, у меня закончился отпуск.
-= This year's summer was such that it is better not to recall it: cold in June, rain in July, and in August, when the heat finally came, my holiday ended.
+= This year's summer was such that it is better not to recall it: cold in June, rain in July, and in August, when the heat finally came, my vacation ended.
 ? What is the speaker's tone?
 + A wry complaint: everything came at the wrong time.
 ~ Dissatisfied.

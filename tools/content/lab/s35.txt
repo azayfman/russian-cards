@@ -1,6 +1,6 @@
 # short | Short passive participle: отменён, отменена, отменены | The short form is the predicate of a passive sentence and agrees with its subject: {рейс отменён}, {посадка отменена}, {место забронировано}, {билеты куплены}.
-Рейс {отменён|отменить|отменена, отменено, отменены} из-за тумана. = The flight is cancelled because of fog.
-Посадка {отменена|отменить|отменён, отменено, отменены}. = Boarding is cancelled.
+Рейс {отменён|отменить|отменена, отменено, отменены} из-за тумана. = The flight is canceled because of fog.
+Посадка {отменена|отменить|отменён, отменено, отменены}. = Boarding is canceled.
 Место {забронировано|забронировать|забронирован, забронирована, забронированы}. = The seat is reserved.
 Билеты уже {куплены|купить|куплен, куплена, куплено}. = The tickets have already been bought.
 Номер {забронирован|забронировать|забронирована, забронировано, забронированы} на три дня. = The room is booked for three days.
@@ -29,7 +29,7 @@
 Курица {зажарена|зажарить|зажарен, зажарено, зажарены} в масле. = The chicken is fried in oil.
 Чаевые {оставлены|оставить|оставлен, оставлена, оставлено} на столе. = The tip has been left on the table.
 Дорога {закрыта|закрыть|закрыт, закрыто, закрыты} на ремонт. = The road is closed for repairs.
-Рейсы {отменены|отменить|отменён, отменена, отменено} до вечера. = Flights are cancelled until the evening.
+Рейсы {отменены|отменить|отменён, отменена, отменено} до вечера. = Flights are canceled until the evening.
 Всё {сделано|сделать|сделан, сделана, сделаны} вовремя. = Everything has been done on time.
 Город {основан|основать|основана, основано, основаны} в 1703 году. = The city was founded in 1703.
 Обслуживание {включено|включить|включён, включена, включены} в счёт. = Service is included in the bill.
@@ -41,8 +41,8 @@
 Курить {запрещено|запретить|запрещён, запрещена, запрещены}. = Smoking is forbidden.
 
 # short.long | Short or long | The short form is the predicate: {рейс отменён}. The long form stands with a noun, like an adjective: {отменённый рейс}.
-Рейс {отменён|отменить|отменённый, отменённого, отменил}. = The flight is cancelled.
-Пассажиры {отменённого|отменить|отменён, отменённый, отменили} рейса ждут в зале. = The passengers of the cancelled flight are waiting in the hall.
+Рейс {отменён|отменить|отменённый, отменённого, отменил}. = The flight is canceled.
+Пассажиры {отменённого|отменить|отменён, отменённый, отменили} рейса ждут в зале. = The passengers of the canceled flight are waiting in the hall.
 Номер {забронирован|забронировать|забронированный, забронированном, забронировал}. = The room is booked.
 Мы живём в {забронированном|забронировать|забронирован, забронированный, забронировали} заранее номере. = We are staying in a room booked in advance.
 Музей {закрыт|закрыть|закрытый, закрытого, закрыл}. = The museum is closed.
@@ -61,12 +61,12 @@
 # agent | By whom: instrumental | In a passive sentence the doer stands in the instrumental: {построен рабочими}, {написано братом}.
 Отель построен известным {архитектором|архитектор}. = The hotel was built by a well-known architect.
 Письмо написано моим {братом|брат}. = The letter was written by my brother.
-Рейс отменён {авиакомпанией|авиакомпания}. = The flight was cancelled by the airline.
+Рейс отменён {авиакомпанией|авиакомпания}. = The flight was canceled by the airline.
 Маршрут составлен {туроператором|туроператор}. = The route was drawn up by the tour operator.
 Обед приготовлен лучшим {поваром|повар}. = The lunch was prepared by the best cook.
 Документы проверены {таможенником|таможенник}. = The documents were checked by a customs officer.
 Номер забронирован моей {женой|жена}. = The room was booked by my wife.
-Эта книга написана русским {путешественником|путешественник}. = This book was written by a Russian traveller.
+Эта книга написана русским {путешественником|путешественник}. = This book was written by a Russian traveler.
 Город основан {Петром|Пётр|Пётр, Петра, Петру} Первым. = The city was founded by Peter the Great.
 Счёт оплачен {отцом|отец}. = The bill was paid by Father.
 Багаж потерян {авиакомпанией|авиакомпания} во время пересадки. = The luggage was lost by the airline during the transfer.
@@ -77,7 +77,7 @@
 Она приехала с {пятью|пять} чемоданами. = She arrived with five suitcases.
 Поезд приходит около {десяти|десять} часов. = The train arrives at about ten o'clock.
 Автобус будет к {трём|три} часам. = The bus will be here by three o'clock.
-Мы путешествовали по {четырём|четыре} странам. = We travelled through four countries.
+Мы путешествовали по {четырём|четыре} странам. = We traveled through four countries.
 Я говорил с {двумя|два} туристами. = I spoke with two tourists.
 Музей работает с {десяти|десять} до шести. = The museum is open from ten to six.
 Рейс задержан до {семи|семь} часов. = The flight is delayed until seven o'clock.
@@ -86,20 +86,20 @@
 Экскурсия для {шести|шесть} человек стоит дешевле. = An excursion for six people costs less.
 Мы остановились в одном из {пяти|пять} отелей на острове. = We stayed in one of the five hotels on the island.
 Без {пяти|пять} шесть мы были в аэропорту. = At five to six we were at the airport.
-Самолёт летит на высоте {десяти|десять|десятью, десятым, десятая} километров. = The plane flies at a height of ten kilometres.
+Самолёт летит на высоте {десяти|десять|десятью, десятым, десятая} километров. = The plane flies at a height of ten kilometers.
 Мы были на {обоих|оба} островах. = We were on both islands.
 Я знаком с {обеими|оба} сёстрами. = I know both sisters.
 У {обоих|оба} братьев есть билеты. = Both brothers have tickets.
 Она написала {обеим|оба} подругам. = She wrote to both her friends.
 Мы добрались туда за {два|два} часа. = We got there in two hours.
 Номер на {двоих|двое|двое, двух, двоим} стоит пять тысяч. = A room for two costs five thousand.
-Он живёт в {двадцати|двадцать} километрах от курорта. = He lives twenty kilometres from the resort.
+Он живёт в {двадцати|двадцать} километрах от курорта. = He lives twenty kilometers from the resort.
 Обед для {четырёх|четыре} человек уже заказан. = Lunch for four people has already been ordered.
-Мы путешествовали с {четырьмя|четыре} детьми. = We travelled with four children.
+Мы путешествовали с {четырьмя|четыре} детьми. = We traveled with four children.
 В {шести|шесть} случаях из десяти рейс задерживается. = In six cases out of ten the flight is delayed.
 К {восьми|восемь} часам все вернулись в отель. = By eight o'clock everyone had returned to the hotel.
 Пассажиров больше {ста|сто|сто, сот, стам}. = There are more than a hundred passengers.
-Она вернулась после {двух|два} недель отдыха. = She came back after two weeks of holiday.
+Она вернулась после {двух|два} недель отдыха. = She came back after two weeks of vacation.
 Между {двумя|два} островами ходит теплоход. = A ship runs between the two islands.
 Гид рассказал о {трёх|три} главных достопримечательностях. = The guide spoke about the three main sights.
 Чаевые — около {десяти|десять} процентов. = The tip is about ten percent.
@@ -116,11 +116,11 @@
 Рейс {задержался|задерживаться / задержаться} на три часа. = The flight was delayed by three hours.
 Зимой рейсы часто {задерживались|задерживаться / задержаться}. = In winter flights were often delayed.
 Вчера в этом ресторане нас {обслужили|обслуживать / обслужить} за десять минут. = Yesterday in this restaurant we were served in ten minutes.
-Авиакомпания {отменила|отменять / отменить} все рейсы. = The airline cancelled all flights.
+Авиакомпания {отменила|отменять / отменить} все рейсы. = The airline canceled all flights.
 Утром группа {отправилась|отправляться / отправиться} в горы. = In the morning the group set off for the mountains.
 Мы {перекусили|перекусывать / перекусить} в кафе у вокзала. = We had a bite to eat in a café by the station.
 В Грузии мы впервые {попробовали|пробовать / попробовать} баранину. = In Georgia we tried lamb for the first time.
-Весь отпуск он каждый день {пробовал|пробовать / попробовать} новые блюда местной кухни. = All through the holiday he tried new dishes of the local cuisine every day.
+Весь отпуск он каждый день {пробовал|пробовать / попробовать} новые блюда местной кухни. = All through the vacation he tried new dishes of the local cuisine every day.
 Гид {посоветовал|советовать / посоветовать} нам этот ресторан, и мы сразу туда пошли. = The guide recommended this restaurant to us, and we went there at once.
 Друзья всегда {советовали|советовать / посоветовать} нам ехать на юг. = Our friends always advised us to go south.
 Мы {оставили|оставлять / оставить} официанту чаевые. = We left the waiter a tip.
@@ -147,7 +147,7 @@
 Я {подожду|подождать} вас у входа. = I will wait for you at the entrance.
 Я {путешествую|путешествовать} каждое лето. = I travel every summer.
 Ты {путешествуешь|путешествовать} один? = Do you travel alone?
-Они {путешествуют|путешествовать} по Европе. = They are travelling around Europe.
+Они {путешествуют|путешествовать} по Европе. = They are traveling around Europe.
 Я {советую|советовать} вам попробовать это блюдо. = I advise you to try this dish.
 Что вы {советуете|советовать} заказать? = What do you recommend ordering?
 Я {предпочитаю|предпочитать} рыбу. = I prefer fish.
@@ -162,7 +162,7 @@
 Я {забронирую|забронировать} два номера. = I will book two rooms.
 Этот курорт {считается|считаться} лучшим в стране. = This resort is considered the best in the country.
 Официант {обслуживает|обслуживать} шесть столиков. = The waiter serves six tables.
-Если погода плохая, рейсы {отменяют|отменять}. = If the weather is bad, flights are cancelled.
+Если погода плохая, рейсы {отменяют|отменять}. = If the weather is bad, flights are canceled.
 
 # rubezh | За рубеж or за рубежом | Going abroad: {за рубеж} (accusative). Being abroad: {за рубежом} (instrumental). | за рубеж, за рубежом, из-за рубежа
 Летом мы едем {за рубеж}. = In summer we are going abroad.
@@ -170,10 +170,10 @@
 Она часто ездит {за рубеж} в командировки. = She often goes abroad on business.
 Он учился {за рубежом} пять лет. = He studied abroad for five years.
 Эти товары привезли {из-за рубежа}. = These goods were brought in from abroad.
-Многие туристы отдыхают {за рубежом}. = Many tourists holiday abroad.
+Многие туристы отдыхают {за рубежом}. = Many tourists vacation abroad.
 Они переехали {за рубеж} в прошлом году. = They moved abroad last year.
 Он вернулся {из-за рубежа} в мае. = He returned from abroad in May.
-Брат живёт в Канаде, и мы отправили ему посылку {за рубеж}. = My brother lives in Canada, and we sent him a parcel abroad.
+Брат живёт в Канаде, и мы отправили ему посылку {за рубеж}. = My brother lives in Canada, and we sent him a package abroad.
 Этот препарат сделан {за рубежом}. = This medicine is made abroad.
 
 # put | Путь: a noun of its own | {Путь} is masculine but declines unusually: genitive, dative and prepositional {пути}, instrumental {путём}.
@@ -184,7 +184,7 @@
 По {пути|путь|путю, путе, путь} в аэропорт мы попали в пробку. = On the way to the airport we got stuck in traffic.
 Это самый короткий {путь|путь|пути, путём, путю} к морю. = This is the shortest way to the sea.
 В {пути|путь|путе, путю, путь} мы были шесть часов. = We were on the road for six hours.
-До конца {пути|путь|путя, путю, путь} осталось сто километров. = A hundred kilometres remain to the end of the journey.
+До конца {пути|путь|путя, путю, путь} осталось сто километров. = A hundred kilometers remain to the end of the journey.
 
 # case35 | Считаться чем, советовать кому, ждать кого | {Считаться} + instrumental. {Советовать} + dative. {Ждать} + accusative of a person: {ждать брата}, {ждать сестру}.
 Этот ресторан считается лучшим {рестораном|ресторан} в городе. = This restaurant is considered the best restaurant in town.
@@ -202,13 +202,13 @@
 Дети ждут {отца|отец} из командировки. = The children are waiting for their father to come back from his business trip.
 Официант оставил счёт на столе и ждёт своих {гостей|гость} у выхода. = The waiter has left the bill on the table and is waiting for his guests at the exit.
 Мы остановились в {отеле|отель} у моря. = We stayed at a hotel by the sea.
-Они отдыхают на {курорте|курорт}. = They are on holiday at a resort.
+Они отдыхают на {курорте|курорт}. = They are on vacation at a resort.
 На {борту|борт|борте, борта, борт} самолёта сто пассажиров. = There are a hundred passengers on board the plane.
 Мы прошли через {таможню|таможня}. = We went through customs.
 Он сдал чемодан в {багаж|багаж}. = He checked his suitcase in.
 У нас пересадка в {Москве|Москва}. = We have a transfer in Moscow.
 Причина {задержки|задержка} — плохая погода. = The cause of the delay is bad weather.
-Мы путешествуем по {стране|страна}. = We are travelling around the country.
+Мы путешествуем по {стране|страна}. = We are traveling around the country.
 Это блюдо из {говядины|говядина}. = This dish is made of beef.
 В меню нет {свинины|свинина}. = There is no pork on the menu.
 
@@ -221,7 +221,7 @@
 Это {лишний|лишний} чемодан: возьмём только два. = That is one suitcase too many: we will take only two.
 У вас есть {лишняя|лишний} вилка? = Do you have a spare fork?
 Это {заграничный|заграничный} паспорт. = This is a foreign-travel passport.
-Мы едем по {железной|железный|железная, железную, железный} дороге. = We are travelling by rail.
+Мы едем по {железной|железный|железная, железную, железный} дороге. = We are traveling by rail.
 В меню есть {любое|любой} блюдо русской кухни. = The menu has every dish of Russian cuisine.
 Здесь {отличное|отличный} обслуживание. = The service here is excellent.
 Это {обратный|обратный} билет. = This is a return ticket.

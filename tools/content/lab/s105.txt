@@ -1,5 +1,5 @@
 # gov105 | Вмешиваться во что, голосовать за кого, спорить с кем | {Вмешиваться в}, {голосовать за}, {уйти в отставку} + accusative. {В соответствии с}, {спорить с}, {связывать с}, {союз с} + instrumental. {Спорить о}, {договор о} + prepositional. {Член}, {распад}, {отсутствие}, {независимость от} + genitive. {Угрожать}, {принадлежать} + dative.
-Страна не должна вмешиваться во внутренние {дела|дело} соседей. = A country must not interfere in its neighbours' internal affairs.
+Страна не должна вмешиваться во внутренние {дела|дело} соседей. = A country must not interfere in its neighbors' internal affairs.
 Он не хочет вмешиваться в {политику|политика}. = He does not want to meddle in politics.
 Большинство проголосовало за {кандидата|кандидат} от оппозиции. = The majority voted for the opposition candidate.
 Депутаты голосовали за новый {закон|закон}. = The deputies voted for the new law.
@@ -9,7 +9,7 @@
 Посол спорил с {министром|министр} два часа. = The ambassador argued with the minister for two hours.
 Депутаты спорят о {бюджете|бюджет}. = The deputies are arguing about the budget.
 Журналисты связывают отставку министра с {забастовкой|забастовка}. = Journalists link the minister's resignation to the strike.
-Страна заключила союз с двумя {соседями|сосед}. = The country concluded an alliance with two neighbours.
+Страна заключила союз с двумя {соседями|сосед}. = The country concluded an alliance with two neighbors.
 Он член {парламента|парламент}. = He is a member of parliament.
 После распада {союза|союз} возникли новые государства. = After the break-up of the union new states emerged.
 Отсутствие {посла|посол} на встрече заметили все. = Everyone noticed the ambassador's absence from the meeting.
@@ -40,7 +40,7 @@
 Депутаты проголосовали {за} новый закон. = The deputies voted for the new law.
 Оппозиция проголосовала {против} нового закона. = The opposition voted against the new law.
 Мы выступаем {за} независимость страны. = We stand for the country's independence.
-Посол выступил {против} вмешательства в дела соседей. = The ambassador spoke out against interference in the neighbours' affairs.
+Посол выступил {против} вмешательства в дела соседей. = The ambassador spoke out against interference in the neighbors' affairs.
 Рабочие голосовали {за} забастовку. = The workers voted for a strike.
 Большинство было {против} забастовки. = The majority was against a strike.
 Кто {за} это предложение? = Who is for this proposal?
@@ -57,7 +57,7 @@
 
 # asp105 | Voted once, or kept voting | Perfective for one decision or one result: {вмешался}, {проголосовал}, {рассмотрел}, {расширил}, {укрепил}, {усилил}, {ушёл в отставку}. Imperfective for a process, a habit or an attempt.
 Посол {вмешался|вмешиваться / вмешаться} в спор двух министров. = The ambassador stepped into the dispute between the two ministers.
-Эта держава постоянно {вмешивалась|вмешиваться / вмешаться} в дела соседей. = This power constantly interfered in its neighbours' affairs.
+Эта держава постоянно {вмешивалась|вмешиваться / вмешаться} в дела соседей. = This power constantly interfered in its neighbors' affairs.
 Вчера парламент {проголосовал|голосовать / проголосовать} за новый бюджет. = Yesterday parliament voted for the new budget.
 Раньше он всегда {голосовал|голосовать / проголосовать} за одну партию. = He always used to vote for one party.
 За год страна {нарастила|наращивать / нарастить} добычу газа. = Within a year the country increased its gas production.
@@ -96,7 +96,7 @@
 Парламент {проголосует|проголосовать} в четверг. = Parliament will vote on Thursday.
 Я не {вмешаюсь|вмешаться} в ваш спор. = I will not interfere in your dispute.
 Армия не {вмешается|вмешаться} в политику. = The army will not intervene in politics.
-Соседи {вмешиваются|вмешиваться} в наши дела. = The neighbours interfere in our affairs.
+Соседи {вмешиваются|вмешиваться} в наши дела. = The neighbors interfere in our affairs.
 Я {рассмотрю|рассмотреть} ваше предложение. = I will consider your proposal.
 Суд {рассмотрит|рассмотреть} дело в мае. = The court will hear the case in May.
 Депутаты {рассмотрят|рассмотреть} закон осенью. = The deputies will examine the law in the autumn.
@@ -106,7 +106,7 @@
 Я не {спорю|спорить} с начальником. = I do not argue with my boss.
 О чём они {спорят|спорить}? = What are they arguing about?
 Договор {укрепит|укрепить} союз. = The treaty will strengthen the alliance.
-Мы {укрепляем|укреплять} отношения с соседями. = We are strengthening relations with our neighbours.
+Мы {укрепляем|укреплять} отношения с соседями. = We are strengthening relations with our neighbors.
 Правительство {усилит|усилить} контроль. = The government will tighten control.
 Союз {расширит|расширить} свои границы. = The alliance will extend its borders.
 Забастовка {охватит|охватить} всю страну. = The strike will spread across the whole country.
@@ -137,9 +137,9 @@
 Все знают, {что} страна получила независимость в 1991 году. = Everyone knows that the country gained independence in 1991.
 Важно, {чтобы} в будущем другие державы не вмешивались. = It is important that in future other powers should not interfere.
 Президент объявил, {что} выборы состоятся в марте. = The president announced that the elections will be held in March.
-Профсоюз просит, {чтобы} правительство выполнило договор. = The trade union asks the government to honour the agreement.
+Профсоюз просит, {чтобы} правительство выполнило договор. = The trade union asks the government to honor the agreement.
 Министр считает, {что} гонка вооружений опасна. = The minister believes that the arms race is dangerous.
-Соседи не хотят, {чтобы} у границы были чужие войска. = The neighbours do not want foreign troops at the border.
+Соседи не хотят, {чтобы} у границы были чужие войска. = The neighbors do not want foreign troops at the border.
 Министр сказал, {что} забастовка скоро закончится. = The minister said that the strike would soon end.
 Народ хочет, {чтобы} правительство ушло в отставку. = The people want the government to resign.
 Посол сообщил, {что} переговоры продолжаются. = The ambassador reported that the talks are continuing.
@@ -162,7 +162,7 @@
 Государства, {возникшие|возникнуть|возникших, возникшим, возникающая} после распада союза, стали независимыми. = The states that emerged after the break-up of the union became independent.
 Депутаты, {проголосовавшие|проголосовать|проголосовавших, проголосовавшим, проголосовавшими} против, покинули зал. = The deputies who had voted against left the chamber.
 Закон, {рассматриваемый|рассматривать|рассматривающий, рассматриваемая, рассматриваемого} парламентом, касается частной собственности. = The law being examined by parliament concerns private property.
-Напряжённость, {охватившая|охватить|охватившую, охватившей, охваченная} регион, тревожит соседей. = The tension that has gripped the region worries the neighbours.
+Напряжённость, {охватившая|охватить|охватившую, охватившей, охваченная} регион, тревожит соседей. = The tension that has gripped the region worries the neighbors.
 Министр, {ушедший|уйти|ушедшая, ушедшего, ушедшему} в отставку, уехал из столицы. = The minister who resigned has left the capital.
 Журналисты говорили с рабочими, {участвующими|участвовать|участвующие, участвующих, участвующим} в забастовке. = The journalists talked with the workers taking part in the strike.
 Это решение {связано|связать|связан, связана, связаны} с выборами. = This decision is connected with the elections.
@@ -180,7 +180,7 @@
 В стране разрешена {частная|частный} собственность. = Private property is permitted in the country.
 Он работает в {государственной|государственный} компании. = He works for a state company.
 Министр говорил о {внешней|внешний} политике. = The minister spoke about foreign policy.
-Министерство {иностранных|иностранный} дел находится в центре столицы. = The Ministry of Foreign Affairs is in the centre of the capital.
+Министерство {иностранных|иностранный} дел находится в центре столицы. = The Ministry of Foreign Affairs is in the center of the capital.
 Это вопрос {международных|международный} отношений. = This is a matter of international relations.
 Газета принадлежит {частному|частный} лицу. = The newspaper belongs to a private individual.
 Договор основан на {взаимном|взаимный} уважении. = The treaty rests on mutual respect.
@@ -205,7 +205,7 @@
 После распада союза возникло пятнадцать {государств|государство}. = After the break-up of the union fifteen states emerged.
 Страны подписали несколько {договоров|договор}. = The countries signed several treaties.
 До {выборов|выборы|выборы, выборам, выборах} осталось два месяца. = Two months remain until the elections.
-Большинство {депутатов|депутат} проголосовало за. = The majority of deputies voted in favour.
+Большинство {депутатов|депутат} проголосовало за. = The majority of deputies voted in favor.
 Мир разделился на несколько {лагерей|лагерь}. = The world split into several camps.
 У министра много {обязанностей|обязанность}. = The minister has many duties.
 В союз входят десять {стран|страна}. = Ten countries belong to the alliance.

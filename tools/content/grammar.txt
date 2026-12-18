@@ -702,7 +702,7 @@ Headlines drop {был}: {Заде'ржан подозрева'емый} — Sus
 | 2:45 | {без че'тверти три} | three without a quarter |
 | 2:55 | {без пяти' три} | three without five |
 ! In the first half of the hour Russian looks ahead to the *coming* hour, with an ordinal in the genitive.
-News and timetables use the 24-hour clock: {в четы'рнадцать три'дцать}.
+News and schedules use the 24-hour clock: {в четы'рнадцать три'дцать}.
 
 @lesson 38 Verbal adverbs; one object for two verbs
 # While doing, having done

@@ -6,9 +6,9 @@
 Витя из нашего подъезда служит в соседней роте. Видимся редко, но когда видимся, говорим только о доме.
 До приказа сто двенадцать дней. Я считаю.
 Твой Саша
-= Hello, Mum!
+= Hello, Mom!
 = Everything is fine with me, do not worry. The food is all right; I have even put on two kilograms. Our sergeant is strict but fair.
-= Last week there was an exercise. We marched twenty kilometres with full kit and spent the night in the forest. It was not as cold as I had thought. My feet have almost stopped hurting.
+= Last week there was an exercise. We marched twenty kilometers with full kit and spent the night in the forest. It was not as cold as I had thought. My feet have almost stopped hurting.
 = Please send warm socks, five pairs or so, and hand cream. And write how Grandma is: in your last letter you said nothing about her, and I noticed.
 = Vitya from our entrance is serving in the next company. We seldom see each other, but when we do, we talk only about home.
 = A hundred and twelve days until the discharge order. I am counting.
@@ -33,15 +33,15 @@ x He wants his grandmother to send the socks. // The request goes to his mother.
 x He doubts the number is right. // He states it exactly.
 ^ До приказа сто двенадцать дней
 ? [detail] What did the exercise involve?
-+ A twenty-kilometre march with full kit and a night in the forest. // Both in one sentence.
++ A twenty-kilometer march with full kit and a night in the forest. // Both in one sentence.
 ~ A long march. // True, but the text gives the distance and the night outdoors.
-- Twenty days in the forest. // Twenty is the number of kilometres.
+- Twenty days in the forest. // Twenty is the number of kilometers.
 x A river crossing under fire, at night and without boats or bridges. // Nothing of the kind is mentioned.
 ^ Мы шли с полным снаряжением двадцать километров и ночевали в лесу
 ? [infer] What does the remark about Vitya show?
 + Both of them miss home: it is the only thing they talk about. // «Говорим только о доме».
 ~ He has a friend from home nearby. // True, but what they talk about is the telling part.
-- They have quarrelled badly and now rarely want to see each other. // They meet rarely because they are in different companies.
+- They have quarreled badly and now rarely want to see each other. // They meet rarely because they are in different companies.
 x Vitya is his sergeant. // Vitya serves in the next company.
 ^ когда видимся, говорим только о доме
 
@@ -52,9 +52,9 @@ x Vitya is his sergeant. // Vitya serves in the next company.
 Следующие учения пройдут осенью.
 = In the north of the country the exercise Northern Wind has ended. About eight thousand servicemen, two hundred pieces of equipment and thirty aircraft took part in it.
 = According to the scenario, the "enemy" landed on the coast and seized a port. Within three days the troops were to halt his advance and then retake the port. The first task was completed a day ahead of schedule. With the second, difficulties arose: because of a storm the ships could not approach the shore, and the amphibious landing had to be replaced by a strike from the land.
-= The defence minister judged the exercise a success, noting, however, that communications between the navy and the ground forces "require attention". Independent experts put it more sharply: in their opinion it was precisely poor communications, and not the storm, that was the main cause of the delay.
+= The defense minister judged the exercise a success, noting, however, that communications between the navy and the ground forces "require attention". Independent experts put it more sharply: in their opinion it was precisely poor communications, and not the storm, that was the main cause of the delay.
 = The next exercise will take place in the autumn.
-* завершиться — to end; военнослужащий — serviceman; единица техники — piece of equipment; сценарий — scenario; высадиться — to land; захватить — to seize; продвижение — advance; срок — deadline; шторм — storm; высадка десанта — amphibious landing; заменить — to replace; удар — strike; суша — land; министр обороны — defence minister; связь — communications; сухопутные войска — ground forces; требовать внимания — to require attention; выражаться — to express oneself; резче — more sharply; задержка — delay
+* завершиться — to end; военнослужащий — serviceman; единица техники — piece of equipment; сценарий — scenario; высадиться — to land; захватить — to seize; продвижение — advance; срок — deadline; шторм — storm; высадка десанта — amphibious landing; заменить — to replace; удар — strike; суша — land; министр обороны — defense minister; связь — communications; сухопутные войска — ground forces; требовать внимания — to require attention; выражаться — to express oneself; резче — more sharply; задержка — delay
 ? [main] What picture of the exercise does the report give?
 + An official success, with a weakness in coordination that the minister hints at and experts state openly. // Success, «однако», then the experts' sharper view.
 ~ A successful exercise with some difficulties. // True, but it leaves out the disagreement over their cause.

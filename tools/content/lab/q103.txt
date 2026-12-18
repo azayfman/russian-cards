@@ -1,5 +1,5 @@
 [num] Площадь озера — тридцать тысяч квадратных километров, а глубина доходит до полутора километров. В нём находится пятая часть всей пресной воды планеты.
-= The lake's area is thirty thousand square kilometres, and its depth reaches a kilometre and a half. It holds a fifth of all the planet's fresh water.
+= The lake's area is thirty thousand square kilometers, and its depth reaches a kilometer and a half. It holds a fifth of all the planet's fresh water.
 ? What share of the world's fresh water is in the lake?
 + Twenty percent.
 ~ A large part.
@@ -27,7 +27,7 @@ x Icebreakers keep it open.
 
 [num] Страна граничит с пятью государствами на суше и ещё с двумя — только по морю.
 = The country borders on five states by land and on another two by sea only.
-? How many neighbouring states does the country have in all?
+? How many neighboring states does the country have in all?
 + Seven.
 ~ More than five.
 - Five.
@@ -35,21 +35,21 @@ x Two.
 ! «Ещё с двумя» adds two to the five. Five counts only the land borders.
 
 [tone] На картах обеих стран эти горы закрашены своим цветом. Картографы, видимо, единственные, кто уже решил этот спор, — причём дважды.
-= On the maps of both countries these mountains are coloured in each one's own colour. The map-makers, it seems, are the only people who have already settled this dispute, and twice over at that.
+= On the maps of both countries these mountains are colored in each one's own color. The map-makers, it seems, are the only people who have already settled this dispute, and twice over at that.
 ? What is the tone of the second sentence?
-+ Ironic: each side has "settled" the dispute in its own favour, so nothing is settled.
-~ Sceptical.
++ Ironic: each side has "settled" the dispute in its own favor, so nothing is settled.
+~ Skeptical.
 - Approving: the map-makers have found a solution.
 x Neutral: a fact about maps.
 ! «Причём дважды» is the joke: two opposite solutions amount to none.
 
 [vocab] Река делит город на две части: на правом берегу старый центр, на левом — заводы.
-= The river divides the city into two parts: on the right bank the old centre, on the left the factories.
+= The river divides the city into two parts: on the right bank the old center, on the left the factories.
 ? What does «делит» say about the river and the city?
 + The river runs through the city and separates its two halves.
 ~ The city lies on both banks.
 - The river flows around the city.
-x The city shares the river fairly with a neighbouring city downstream.
+x The city shares the river fairly with a neighboring city downstream.
 ! «Делит… на две части» is to divide in two; the colon then names the halves.
 
 [main] Принято думать, что страна, богатая недрами, обязательно богата. История показывает другое: там, где экономика живёт одной добычей сырья, остальные отрасли развиваются медленнее. Нефть можно продать один раз, а знания — много раз.

@@ -40,7 +40,7 @@ x The shop does not have it.
 + They are too big.
 ~ They do not fit.
 - They cost fifteen dollars.
-x They are an ugly colour.
+x They are an ugly color.
 ! «Те стоят десять, но они очень большие»: cheaper, but the size is wrong. Fifteen is the price of the first pair.
 
 [ref] Это мой свитер, а это твоя куртка. Она новая и модная.

@@ -25,13 +25,13 @@ x To show that the bridge can wait a little longer. // He says the opposite: «�
 
 @ Сообщение от хозяина квартиры | голосовое сообщение | A message from the landlord
 Здравствуйте, Андрей, это Виктор Петрович, хозяин квартиры. Звоню по двум вопросам. Во-первых, в среду придёт электрик проверить счётчик. Он будет между десятью и двенадцатью, так что, пожалуйста, будьте дома или оставьте ключ соседке из шестой квартиры. Во-вторых, вы спрашивали про стиральную машину. Чинить старую уже нет смысла, поэтому в субботу привезут новую. За неё платить не нужно, но старую помогите, пожалуйста, вынести во двор. Спасибо, до свидания.
-= Hello, Andrei, this is Viktor Petrovich, the owner of the flat. I am calling about two things. First, on Wednesday an electrician will come to check the meter. He will be there between ten and twelve, so please be at home or leave the key with the neighbour in flat six. Second, you asked about the washing machine. There is no point in repairing the old one any more, so a new one will be delivered on Saturday. You do not need to pay for it, but please help carry the old one out into the yard. Thank you, goodbye.
+= Hello, Andrei, this is Viktor Petrovich, the owner of the apartment. I am calling about two things. First, on Wednesday an electrician will come to check the meter. He will be there between ten and twelve, so please be at home or leave the key with the neighbor in apartment six. Second, you asked about the washing machine. There is no point in repairing the old one any more, so a new one will be delivered on Saturday. You do not need to pay for it, but please help carry the old one out into the yard. Thank you, goodbye.
 * хозяин — owner, landlord; электрик — electrician; счётчик — meter; смысл — sense, point; чинить — to repair; вынести — to carry out; двор — yard; стиральная машина — washing machine
 ? [detail] What should Andrei do about Wednesday?
-+ Be at home between ten and twelve, or leave the key with the neighbour in flat six. // Both ways are offered.
++ Be at home between ten and twelve, or leave the key with the neighbor in apartment six. // Both ways are offered.
 ~ Make sure the electrician can get in. // True, but the landlord says exactly how.
-- Leave the key under the mat for the electrician, who will come between ten and twelve and let himself in. // The key goes to the neighbour, for the electrician.
-x Take the meter to the electrician. // The electrician comes to the flat.
+- Leave the key under the mat for the electrician, who will come between ten and twelve and let himself in. // The key goes to the neighbor, for the electrician.
+x Take the meter to the electrician. // The electrician comes to the apartment.
 ^ будьте дома или оставьте ключ соседке из шестой квартиры
 ? [cause] Why is a new washing machine coming?
 + The old one is no longer worth repairing. // «Чинить старую уже нет смысла, поэтому в субботу привезут новую».
@@ -56,17 +56,17 @@ x He pays the full price in cash when it is delivered on Saturday. // He does no
 — Конечно. Первое занятие у нас бесплатное, только возьмите с собой паспорт.
 = "Energia fitness club, how can I help?"
 = "Hello. I would like to find out how much a membership costs."
-= "For a month, three thousand roubles; for a year, twenty-four thousand. But until the end of the week the yearly membership is a quarter cheaper."
+= "For a month, three thousand rubles; for a year, twenty-four thousand. But until the end of the week the yearly membership is a quarter cheaper."
 = "And is the swimming pool included in that price?"
 = "In the yearly one, yes. In the monthly one, no: the pool has to be paid for separately."
 = "I see. And may I come and have a look first?"
 = "Of course. The first session with us is free; just bring your passport."
 * абонемент — membership; годовой — yearly; четверть — quarter; бассейн — swimming pool; входить — to be included; отдельно — separately; занятие — session, class; месячный — monthly
 ? [num] How much does a yearly membership cost this week?
-+ Eighteen thousand roubles. // A quarter off twenty-four thousand.
++ Eighteen thousand rubles. // A quarter off twenty-four thousand.
 ~ Less than twenty-four thousand. // True, but the price can be worked out.
-- Twenty-four thousand roubles. // That is the usual price; until the end of the week it is a quarter cheaper.
-x Three thousand roubles. // That is the price for one month.
+- Twenty-four thousand rubles. // That is the usual price; until the end of the week it is a quarter cheaper.
+x Three thousand rubles. // That is the price for one month.
 ^ на год — двадцать четыре тысячи | годовой абонемент стоит на четверть дешевле
 ? [detail] What does the caller learn about the pool?
 + It is included in the yearly membership but costs extra with the monthly one. // «В годовой — да. В месячный — нет».
@@ -77,7 +77,7 @@ x The club has no pool. // It has one; the question is who pays extra.
 ? [infer] What does the caller need in order to try the club?
 + Only her passport: the first session costs nothing. // «Первое занятие у нас бесплатное, только возьмите с собой паспорт».
 ~ A document of some kind. // True, but which one is said.
-- Her passport and three thousand roubles for the first month. // Money is for a membership, not for the first visit.
+- Her passport and three thousand rubles for the first month. // Money is for a membership, not for the first visit.
 x Nothing at all. // The passport is required.
 ^ Первое занятие у нас бесплатное, только возьмите с собой паспорт
 
@@ -114,7 +114,7 @@ x He built the house for his family. // That was earlier, in the nineteenth cent
 = "Our guest today is Darya Orlova, who won the city marathon yesterday. Darya, have you been running long?"
 = "Only three years. Before that I did not like sport at all. I started running because a doctor advised me to move more."
 = "What was the hardest thing yesterday?"
-= "Not the distance but the heat. After the thirtieth kilometre I wanted to stop, but I saw my children by the road with a banner and ran on."
+= "Not the distance but the heat. After the thirtieth kilometer I wanted to stop, but I saw my children by the road with a banner and ran on."
 = "What will you do now?"
 = "First I will rest for a week. And in the autumn I will go to the marathon in Kazan."
 * выиграть — to win; марафон — marathon; посоветовать — to advise; двигаться — to move; дистанция — distance; жара — heat; плакат — poster, banner; остановиться — to stop
@@ -127,10 +127,10 @@ x She had always loved sport. // She says the opposite: «раньше я воо
 ? [detail] What was hardest for her in the race?
 + The heat, not the distance. // «Не дистанция, а жара».
 ~ The weather. // True, but she names it.
-- The last twelve kilometres of the distance. // She wanted to stop after kilometre thirty, but says the distance was not the hard part.
+- The last twelve kilometers of the distance. // She wanted to stop after kilometer thirty, but says the distance was not the hard part.
 x Running with none of her family there. // Her children were standing by the road.
 ^ Не дистанция, а жара
-? [infer] What kept her going after the thirtieth kilometre?
+? [infer] What kept her going after the thirtieth kilometer?
 + Seeing her children by the road with a banner. // «Увидела у дороги своих детей с плакатом и побежала дальше».
 ~ The support of people by the road. // True, but they were her own children.
 - The thought of the next marathon, in Kazan in the autumn. // Kazan is her plan for the autumn, not what helped during the race.
@@ -139,9 +139,9 @@ x She stopped for a rest and then ran on. // She only wanted to stop; she did no
 
 @ Объявление в электричке | объявление | An announcement on a suburban train
 Уважаемые пассажиры! Наш поезд следует до станции Зелёная без остановок на станциях Луговая и Сосновка. Пассажиров, которым нужны эти станции, просим выйти на следующей остановке. Там можно пересесть на электричку, которая идёт через десять минут с той же платформы. Ваши билеты действительны, покупать новые не нужно. Напоминаем, что курить в вагонах и та'мбурах запрещено. Счастливого пути!
-= Dear passengers! Our train is running to Zelyonaya station without stopping at Lugovaya and Sosnovka stations. Passengers who need those stations are asked to get off at the next stop. There you can change to the suburban train that leaves in ten minutes from the same platform. Your tickets are valid; there is no need to buy new ones. We remind you that smoking in the carriages and vestibules is forbidden. Have a good journey!
-* следовать — to proceed, run; остановка — stop; пересесть — to change (trains); платформа — platform; действительный — valid; тамбур — vestibule (of a carriage); запрещено — forbidden; курить — to smoke; электричка — suburban train
-? [detail] What should a passenger travelling to Sosnovka do?
+= Dear passengers! Our train is running to Zelyonaya station without stopping at Lugovaya and Sosnovka stations. Passengers who need those stations are asked to get off at the next stop. There you can change to the suburban train that leaves in ten minutes from the same platform. Your tickets are valid; there is no need to buy new ones. We remind you that smoking in the cars and vestibules is forbidden. Have a good journey!
+* следовать — to proceed, run; остановка — stop; пересесть — to change (trains); платформа — platform; действительный — valid; тамбур — vestibule (of a train car); запрещено — forbidden; курить — to smoke; электричка — suburban train
+? [detail] What should a passenger traveling to Sosnovka do?
 + Get off at the next stop and take the train that leaves ten minutes later from the same platform. // Exactly what the announcement asks.
 ~ Change trains. // True, but where and to which train is said.
 - Stay on the train and get off at Zelyonaya. // This train passes Sosnovka without stopping, so that would carry the passenger past it.
@@ -197,11 +197,11 @@ x To stop flying and travel by train. // He still talks about what he does at th
 = "You could, but then on the morning of the fifth the room has to be vacated by twelve, and yours will be ready only by two."
 = "No problem, I will leave my things with you and go for a walk around the city."
 * заказать — to book; балкон — balcony; освободить — to vacate; готовый — ready; номер — hotel room; свободный — free, vacant; поселиться — to move in, put up
-? [detail] What does Mr Sokolov want to change?
+? [detail] What does Mr. Sokolov want to change?
 + He wants to arrive a day earlier, on the fourth of May. // «Я хотел бы приехать на день раньше».
 ~ The dates of his stay. // True, but only the start moves, and by one day.
 - He wants a cheaper room without a balcony for the whole of his stay. // That room is only what is free on the fourth; he keeps his own for the rest.
-x He wants to cancel his booking. // He is adding a night, not cancelling.
+x He wants to cancel his booking. // He is adding a night, not canceling.
 ^ Я хотел бы приехать на день раньше
 ? [infer] What will he do between twelve and two on the fifth?
 + Leave his things at the hotel and walk around the city. // One room must be vacated by twelve, and the other is ready only at two.

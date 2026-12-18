@@ -16,8 +16,8 @@
 В классе десять {студентов|студент}. = There are ten students in the class.
 В этом лесу много {волков|волк}. = There are many wolves in this forest.
 Он получил несколько {ответов|ответ}. = He received several answers.
-До моря сто {километров|километр}. = It is a hundred kilometres to the sea.
-В городе нет {театров|театр}. = There are no theatres in the town.
+До моря сто {километров|километр}. = It is a hundred kilometers to the sea.
+В городе нет {театров|театр}. = There are no theaters in the town.
 У нас нет {прогнозов|прогноз} на завтра. = We have no forecasts for tomorrow.
 В роте сто {солдат|солдат|солдатов, солдаты, солдатам}. = There are a hundred soldiers in the company.
 На столе пять {стаканов|стакан}. = There are five glasses on the table.
@@ -75,9 +75,9 @@
 После пожара у жителей не было {денег|деньги}. = After the fire the residents had no money.
 До урока пять {минут|минута}. = It is five minutes until the lesson.
 Мы были там шесть {недель|неделя}. = We were there for six weeks.
-На парковке много {машин|машина}. = There are many cars in the car park.
-У соседа пять {собак|собака}. = The neighbour has five dogs.
-В центре много высоких {зданий|здание}. = There are many tall buildings in the centre.
+На парковке много {машин|машина}. = There are many cars in the parking lot.
+У соседа пять {собак|собака}. = The neighbor has five dogs.
+В центре много высоких {зданий|здание}. = There are many tall buildings in the center.
 В лесу много редких {растений|растение}. = There are many rare plants in the forest.
 В этом году было несколько стихийных {бедствий|бедствие}. = There were several natural disasters this year.
 В истории города было несколько {землетрясений|землетрясение}. = There have been several earthquakes in the town's history.
@@ -162,13 +162,13 @@
 Они ищут {жертв|жертва} землетрясения. = They are searching for victims of the earthquake.
 Ураган сломал {деревья|дерево}. = The hurricane broke the trees.
 Я пригласил {всех друзей|все друзья}. = I invited all my friends.
-Мы встретили {наших соседей|наши соседи}. = We met our neighbours.
+Мы встретили {наших соседей|наши соседи}. = We met our neighbors.
 
 # num5 | After five and more: genitive plural | After 5–20 and the tens and hundreds, nouns stand in the genitive plural: {пять домов}, {десять дней}, {двадцать градусов}.
 В посёлке пять {магазинов|магазин}. = There are five stores in the settlement.
 Мы шли десять {дней|день}. = We walked for ten days.
 Сегодня тридцать {градусов|градус} жары. = It is thirty degrees today.
-До города сто {километров|километр}. = It is a hundred kilometres to the town.
+До города сто {километров|километр}. = It is a hundred kilometers to the town.
 Он спал шесть {часов|час}. = He slept for six hours.
 Этому дереву семьсот {лет|год|годов, годы, года}. = This tree is seven hundred years old.
 Перерыв — пятнадцать {минут|минута}. = The break is fifteen minutes.
@@ -188,7 +188,7 @@
 
 # izza | Из-за or благодаря | {Из-за} + genitive gives a cause of something bad: {из-за дождя}. {Благодаря} + dative gives a cause of something good: {благодаря помощи}. | из-за, благодаря, для
 Мы не пошли в поход {из-за} дождя. = We did not go on the trek because of the rain.
-{Благодаря} помощи соседей мы спасли дом. = Thanks to our neighbours' help we saved the house.
+{Благодаря} помощи соседей мы спасли дом. = Thanks to our neighbors' help we saved the house.
 {Из-за} засухи в реке мало воды. = Because of the drought there is little water in the river.
 {Благодаря} хорошей погоде урожай был большой. = Thanks to the good weather the harvest was large.
 Школу закрыли {из-за} мороза. = The school was closed because of the frost.

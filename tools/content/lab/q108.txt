@@ -30,9 +30,9 @@ x Indifferent.
 ? What is the company going to do?
 + Give performances in a series of Siberian towns.
 ~ Travel around Siberia.
-- Take a month's holiday.
+- Take a month's vacation.
 x Move to Siberia for good.
-! «Гастроли» are performances given away from the home theatre. «Вернётся» shows the trip is temporary.
+! «Гастроли» are performances given away from the home theater. «Вернётся» shows the trip is temporary.
 
 [num] Фильм снимали четыре года. Сами съёмки заняли полгода, всё остальное время ушло на поиск денег.
 = The film was four years in the making. The shooting itself took half a year; all the rest of the time went on looking for money.
@@ -62,10 +62,10 @@ x The full price for admission.
 ! Free admission covers the entrance only: the tour is paid «в любой день».
 
 [infer] Художник при жизни продал одну картину — родному брату. Сегодня его именем назван музей, и очередь туда стоит с утра.
-= In his lifetime the artist sold one painting: to his own brother. Today a museum bears his name, and the queue for it forms from the morning.
+= In his lifetime the artist sold one painting: to his own brother. Today a museum bears his name, and the line for it forms from the morning.
 ? What does the contrast show?
 + Recognition came to him only after his death.
 ~ His fame today is far greater than it was.
 - He was famous and wealthy during his lifetime.
 x His brother founded the museum.
-! One sale, and that to a brother, against a museum with a queue: fame arrived too late for him to see it.
+! One sale, and that to a brother, against a museum with a line: fame arrived too late for him to see it.

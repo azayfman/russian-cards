@@ -37,34 +37,34 @@ x Playing football against the older boys, who beat his team. // His team won, a
 x Sasha has lost it. // «Удочку я не потерял».
 ^ скажи, что удочку я не потерял
 
-@ Столовая, в которую стоит очередь | студенческая газета | The canteen with a queue
+@ Столовая, в которую стоит очередь | студенческая газета | The canteen with a line
 В главном корпусе университета после ремонта открылась столовая. Раньше студенты ходили обедать в кафе через дорогу: дорого, зато быстро. Теперь всё наоборот: дёшево, зато медленно. Обед из трёх блюд в новой столовой стоит двести рублей — вдвое меньше, чем в кафе, но в очереди приходится стоять минут двадцать.
 Директор столовой Нина Сергеевна объясняет, что касс пока только две, а студентов приходит больше, чем ожидали. К ноябрю обещают поставить ещё две кассы и открыть отдельное окно для тех, кто берёт только кофе и булочку. А пока она советует приходить не в час дня, когда заканчиваются лекции, а на полчаса раньше или позже.
-= After repairs a canteen has opened in the university's main building. Students used to go for lunch to the café across the road: dear, but quick. Now it is the other way round: cheap, but slow. A three-course lunch in the new canteen costs two hundred roubles, half as much as in the café, but one has to stand in the queue for about twenty minutes.
-= The canteen's director, Nina Sergeyevna, explains that so far there are only two tills, and more students come than was expected. By November they promise to put in two more tills and open a separate window for those who take only a coffee and a bun. Meanwhile she advises coming not at one o'clock, when lectures end, but half an hour earlier or later.
-* корпус — building (of an institution); ремонт — repairs; наоборот — the other way round; блюдо — course, dish; вдвое — twofold (вдвое меньше: half as much); очередь — queue; касса — till; ожидать — to expect; отдельный — separate; булочка — bun; лекция — lecture; зато — but then; столовая — canteen
+= After repairs a canteen has opened in the university's main building. Students used to go for lunch to the café across the road: dear, but quick. Now it is the other way round: cheap, but slow. A three-course lunch in the new canteen costs two hundred rubles, half as much as in the café, but one has to stand in line for about twenty minutes.
+= The canteen's director, Nina Sergeyevna, explains that so far there are only two cash registers, and more students come than was expected. By November they promise to put in two more registers and open a separate window for those who take only a coffee and a bun. Meanwhile she advises coming not at one o'clock, when lectures end, but half an hour earlier or later.
+* корпус — building (of an institution); ремонт — repairs; наоборот — the other way round; блюдо — course, dish; вдвое — twofold (вдвое меньше: half as much); очередь — line; касса — cash register; ожидать — to expect; отдельный — separate; булочка — bun; лекция — lecture; зато — but then; столовая — canteen
 ? [main] What is the article about?
-+ A new university canteen that is cheap but, for the present, slow. // Half the café's price, and twenty minutes in the queue.
-~ A new canteen at the university. // True, but the article is about its price and its queue.
++ A new university canteen that is cheap but, for the present, slow. // Half the café's price, and twenty minutes in line.
+~ A new canteen at the university. // True, but the article is about its price and its line.
 - A café across the road that has lost its customers because it was too dear. // The café is only what the canteen is compared with.
 x The closing of the university canteen for repairs. // It has opened after repairs.
 ^ вдвое меньше, чем в кафе, но в очереди приходится стоять минут двадцать
-? [cause] Why is the queue so long?
-+ There are only two tills, and more students come than was expected. // The director's explanation.
+? [cause] Why is the line so long?
++ There are only two cash registers, and more students come than was expected. // The director's explanation.
 ~ The canteen was not ready for so many people. // True, but she says what is lacking.
 - Every student orders three courses. // The three-course lunch is only the example of the price.
 x Few students want to eat there. // More come than was expected.
 ^ касс пока только две, а студентов приходит больше, чем ожидали
 ? [detail] What is promised by November?
-+ Two more tills and a separate window for coffee and buns. // «Поставить ещё две кассы и открыть отдельное окно».
-~ Measures to shorten the queue. // True, but the article names them.
++ Two more registers and a separate window for coffee and buns. // «Поставить ещё две кассы и открыть отдельное окно».
+~ Measures to shorten the line. // True, but the article names them.
 - A second canteen across the road, to take half of the students. // Across the road is the café; nothing new is planned there.
-x Nothing: the queue is there to stay. // Two more tills and a separate window are promised.
+x Nothing: the line is there to stay. // Two more registers and a separate window are promised.
 ^ К ноябрю обещают поставить ещё две кассы и открыть отдельное окно
 ? [detail] What is the director's advice for now?
 + To avoid one o'clock, when everybody comes out of lectures at once. // «Не в час дня… а на полчаса раньше или позже».
 ~ To choose the time of lunch with care. // True, but she says which time to avoid.
-- To come at exactly one o'clock, a few minutes before the queue has had time to form. // One o'clock is the very peak.
+- To come at exactly one o'clock, a few minutes before the line has had time to form. // One o'clock is the very peak.
 x To go to the café across the road. // She suggests another time, not another place.
 ^ приходить не в час дня, когда заканчиваются лекции, а на полчаса раньше или позже
 
@@ -72,7 +72,7 @@ x To go to the café across the road. // She suggests another time, not another 
 Были здесь в воскресенье всей семьёй. Место красивое: столики стоят прямо на берегу, и детям есть где побегать. Заказали уху, шашлык и блины. Уха отличная, блины тоже, а вот шашлык принесли холодным. Мы сказали об этом официанту, и он без споров принёс новую порцию, за которую с нас не взяли денег.
 Ждать пришлось долго — почти сорок минут. Официант объяснил, что в выходные у них очень много гостей и что столик лучше заказывать заранее. Цены средние. В целом нам понравилось, приедем ещё, но уже в будний день. Ставлю четыре звезды из пяти.
 = We were here on Sunday, the whole family. The place is beautiful: the tables stand right on the bank, and the children have somewhere to run about. We ordered fish soup, shashlik and pancakes. The fish soup is excellent, the pancakes too, but the shashlik was brought cold. We told the waiter so, and without arguing he brought a new portion, for which we were not charged.
-= We had to wait a long time, almost forty minutes. The waiter explained that at weekends they have a great many guests and that it is better to book a table in advance. The prices are average. On the whole we liked it; we will come again, but on a weekday this time. I give it four stars out of five.
+= We had to wait a long time, almost forty minutes. The waiter explained that on weekends they have a great many guests and that it is better to book a table in advance. The prices are average. On the whole we liked it; we will come again, but on a weekday this time. I give it four stars out of five.
 * отзыв — review; берег — bank; уха — fish soup; шашлык — shashlik, grilled meat; блин — pancake; официант — waiter; спор — argument; порция — portion; заранее — in advance; средний — average; в целом — on the whole; будний — weekday; звезда — star
 ? [detail] What went wrong with the food, and how was it put right?
 + The shashlik came cold, and the waiter replaced it without charging for it. // «Принёс новую порцию, за которую с нас не взяли денег».
@@ -81,7 +81,7 @@ x To go to the café across the road. // She suggests another time, not another 
 x Nothing went wrong. // The shashlik came cold.
 ^ шашлык принесли холодным | принёс новую порцию, за которую с нас не взяли денег
 ? [cause] Why did they wait so long?
-+ At weekends the café has a great many guests. // The waiter's explanation.
++ On weekends the café has a great many guests. // The waiter's explanation.
 ~ The café was busy. // True, but the waiter ties it to the weekend.
 - The kitchen had to cook the shashlik a second time. // The forty minutes are explained by the number of guests.
 x They had come on a weekday. // They came on a Sunday.
@@ -90,11 +90,11 @@ x They had come on a weekday. // They came on a Sunday.
 + To avoid the weekend crowd and the long wait. // The wait is explained by the weekend.
 ~ Because Sunday proved not the best day to come. // True, but the review shows why.
 - Because the prices are lower on weekdays. // Prices are called average; no weekday difference is mentioned.
-x Because the café is closed at weekends. // They were there on a Sunday.
+x Because the café is closed on weekends. // They were there on a Sunday.
 ^ приедем ещё, но уже в будний день | в выходные у них очень много гостей
 ? [tone] What is the reviewer's overall opinion?
-+ Favourable, with reservations: a fine place and good food, but a long wait at weekends. // Four stars of five, and «в целом нам понравилось».
-~ Favourable. // True, but the review weighs faults against merits.
++ Favorable, with reservations: a fine place and good food, but a long wait on weekends. // Four stars of five, and «в целом нам понравилось».
+~ Favorable. // True, but the review weighs faults against merits.
 - Mixed: the family is not sure it will return. // «Приедем ещё».
 x Angry: the meal was spoiled. // «В целом нам понравилось».
 ^ В целом нам понравилось, приедем ещё | Ставлю четыре звезды из пяти
@@ -136,10 +136,10 @@ x It is twelve years old. // Twelve years is how long the zoo had gone without s
 Мне было тридцать пять лет, когда я наконец решил получить права. Жена давно водила машину, и мне надоело быть вечным пассажиром.
 Инструктор, пожилой молчаливый человек, посадил меня за руль на пустой площадке за городом. Первые полчаса машина у меня то не ехала совсем, то прыгала, как лягушка. Я ждал, что он начнёт кричать, но он только смотрел в окно. Потом сказал: «Вы слишком стараетесь. Машина не любит, когда её боятся».
 Странно, но после этих слов дело пошло лучше. Через два месяца я сдал экзамен, правда, только со второго раза. А первой, кого я повёз, была, конечно, жена. Всю дорогу она молчала и держалась за ручку двери.
-= I was thirty-five when I finally decided to get a licence. My wife had been driving for a long time, and I was tired of being the eternal passenger.
+= I was thirty-five when I finally decided to get a license. My wife had been driving for a long time, and I was tired of being the eternal passenger.
 = The instructor, an elderly, taciturn man, put me behind the wheel on an empty practice ground outside the city. For the first half hour the car in my hands either did not go at all or hopped like a frog. I expected him to start shouting, but he only looked out of the window. Then he said: "You are trying too hard. A car does not like to be feared."
 = Strangely, after those words things went better. Two months later I passed the test, though only at the second attempt. And the first person I drove was, of course, my wife. The whole way she said nothing and held on to the door handle.
-* права — driving licence; водить — to drive; надоесть — to become tiresome; вечный — eternal; инструктор — instructor; пожилой — elderly; молчаливый — taciturn; руль — steering wheel; площадка — practice ground; прыгать — to hop; лягушка — frog; кричать — to shout; стараться — to try hard; сдать — to pass (a test); держаться — to hold on; ручка — handle; вождение — driving
+* права — driving license; водить — to drive; надоесть — to become tiresome; вечный — eternal; инструктор — instructor; пожилой — elderly; молчаливый — taciturn; руль — steering wheel; площадка — practice ground; прыгать — to hop; лягушка — frog; кричать — to shout; стараться — to try hard; сдать — to pass (a test); держаться — to hold on; ручка — handle; вождение — driving
 ? [cause] Why did the narrator decide to learn to drive?
 + He was tired of always being the passenger while his wife drove. // «Мне надоело быть вечным пассажиром».
 ~ He wanted to drive himself. // True, but he says what pushed him.
@@ -169,7 +169,7 @@ x She enjoyed the drive and relaxed. // She held on to the door handle all the w
 Каждую субботу на площади у стадиона работает рынок, где фермеры из соседних деревень продают свои продукты. Здесь можно купить молоко, сыр, мёд, яйца и овощи прямо с грядки. Цены выше, чем в супермаркете, примерно на треть, но покупателей это не останавливает: к десяти утра самое свежее уже разбирают.
 В этом году город разрешил фермерам торговать бесплатно, без платы за место. Взамен они обязаны раз в месяц привозить продукты в городскую больницу. Фермер Иван Котов говорит, что его это устраивает: «Здесь я продаю за день столько же, сколько в деревне за неделю».
 С ноября рынок переедет под крышу, в старый автобусный парк, и будет работать и в воскресенье.
-= Every Saturday on the square by the stadium there is a market where farmers from the neighbouring villages sell their produce. Here you can buy milk, cheese, honey, eggs and vegetables straight from the bed. Prices are about a third higher than in the supermarket, but that does not stop the customers: by ten in the morning the freshest things have already been snapped up.
+= Every Saturday on the square by the stadium there is a market where farmers from the neighboring villages sell their produce. Here you can buy milk, cheese, honey, eggs and vegetables straight from the bed. Prices are about a third higher than in the supermarket, but that does not stop the customers: by ten in the morning the freshest things have already been snapped up.
 = This year the city has allowed the farmers to trade free of charge, with no fee for a pitch. In return they are obliged to bring produce to the city hospital once a month. The farmer Ivan Kotov says that suits him: "Here I sell as much in a day as in the village in a week."
 = From November the market will move under a roof, into the old bus depot, and will be open on Sunday as well.
 * рынок — market; фермер — farmer; грядка — vegetable bed; треть — a third; покупатель — customer; разбирать — to snap up; торговать — to trade; плата — fee; взамен — in return; обязан — obliged; устраивать — to suit; крыша — roof; автобусный парк — bus depot; стадион — stadium
@@ -205,7 +205,7 @@ x The market stays in the open air on the square. // It moves under a roof, into
 Зима, говорят, будет холодная, до минус тридцати пяти. Мы уже купили тёплые куртки, но местные только смеются: «Это у вас осенние». Приезжай летом — зимой я тебя не зову.
 Твой Андрей
 = Hi, Kostya!
-= It is already a month that we have been living in Novosibirsk. We found a flat quickly, but I looked for work for three weeks and only yesterday got an answer: I am being taken on as an engineer at a factory. I start on Monday.
+= It is already a month that we have been living in Novosibirsk. We found an apartment quickly, but I looked for work for three weeks and only yesterday got an answer: I am being taken on as an engineer at a factory. I start on Monday.
 = The city is big, and at first I kept getting lost. The metro here is small, only two lines, so I will go to work by bus, which takes about forty minutes. Lena is already working at a school near home and says that the children here are just as noisy as in Tula.
 = The winter, they say, will be cold, down to minus thirty-five. We have already bought warm jackets, but the locals only laugh: "What you have there are autumn jackets." Come in summer; I am not inviting you in winter.
 = Yours, Andrei
@@ -235,18 +235,18 @@ x The jackets are too warm for that climate. // The joke says the opposite.
 x With a request that Kostya come in winter. // Winter is exactly when he does not invite him.
 ^ Приезжай летом — зимой я тебя не зову
 
-@ Шахматный турнир: победила пятиклассница | школьная газета | The chess tournament: a fifth-year girl wins
+@ Шахматный турнир: победила пятиклассница | школьная газета | The chess tournament: a fifth-grader wins
 В субботу в нашей школе прошёл ежегодный шахматный турнир. В нём участвовали тридцать два ученика с пятого по одиннадцатый класс. Все ждали, что победит Глеб Назаров из десятого «Б», который выигрывал три года подряд. Но в финале он неожиданно проиграл Соне Ким из пятого «А».
 Соня играет в шахматы с четырёх лет: её научил дедушка. «Я не думала, что дойду до финала, — рассказала она. — Глеб играет сильнее меня, но он торопился, а я нет». Глеб первым поздравил её и пообещал взять реванш через год.
 Победительница получила кубок и поедет на городской турнир в апреле. Учитель математики Пётр Ильич будет заниматься с ней дважды в неделю.
-= On Saturday our school held its annual chess tournament. Thirty-two pupils from year five to year eleven took part. Everyone expected the winner to be Gleb Nazarov of 10B, who had won three years running. But in the final he unexpectedly lost to Sonya Kim of 5A.
+= On Saturday our school held its annual chess tournament. Thirty-two students from fifth to eleventh grade took part. Everyone expected the winner to be Gleb Nazarov of 10B, who had won three years running. But in the final he unexpectedly lost to Sonya Kim of 5A.
 = Sonya has played chess since she was four: her grandfather taught her. "I did not think I would reach the final," she said. "Gleb plays better than I do, but he was in a hurry and I was not." Gleb was the first to congratulate her and promised to take his revenge in a year.
-= The winner received a cup and will go to the city tournament in April. The maths teacher, Pyotr Ilyich, will work with her twice a week.
+= The winner received a cup and will go to the city tournament in April. The math teacher, Pyotr Ilyich, will work with her twice a week.
 * турнир — tournament; ежегодный — annual; участвовать — to take part; победить — to win; подряд — in a row; финал — final; неожиданно — unexpectedly; проиграть — to lose; торопиться — to hurry; поздравить — to congratulate; реванш — revenge, return match; победительница — winner; кубок — cup; дважды — twice; шахматный — chess
 ? [main] What is the surprise of the tournament?
-+ A fifth-year girl beat the tenth-year pupil who had won three years in a row. // «В финале он неожиданно проиграл Соне Ким из пятого „А“».
-~ The favourite did not win. // True, but who beat him is the news.
-- A fifth-year girl reached the final, where she lost to the champion of three years running. // She won the final.
++ A fifth-grader beat the tenth-grader who had won three years in a row. // «В финале он неожиданно проиграл Соне Ким из пятого „А“».
+~ The favorite did not win. // True, but who beat him is the news.
+- A fifth-grader reached the final, where she lost to the champion of three years running. // She won the final.
 x Gleb Nazarov won for the fourth time. // He lost in the final.
 ^ в финале он неожиданно проиграл Соне Ким
 ? [cause] How does Sonya explain her win?
@@ -262,7 +262,7 @@ x She was sure from the start that she would win. // «Я не думала, ч�
 x He left without a word. // He was the first to congratulate her.
 ^ Глеб первым поздравил её и пообещал взять реванш через год
 ? [detail] What comes next for Sonya?
-+ The city tournament in April, with coaching from the maths teacher twice a week. // Both are in the last paragraph.
++ The city tournament in April, with coaching from the math teacher twice a week. // Both are in the last paragraph.
 ~ Another tournament. // True, but when, and how she will prepare, is said.
 - A return match with Gleb at the city tournament, which takes place in April this year. // That is promised for a year from now.
 x Nothing more this year. // She goes to the city tournament in April.

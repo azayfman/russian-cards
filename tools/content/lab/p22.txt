@@ -21,7 +21,7 @@ x The young couple live in her house. // Nothing says where they live.
 x The guests arrived more than an hour late. // No one is said to be late.
 ^ Жених забыл кольца дома
 ? [tone] How did the guests take the rain?
-+ With good humour, once Uncle Misha called it a lucky sign. // They carried the tables in and laughed at his words.
++ With good humor, once Uncle Misha called it a lucky sign. // They carried the tables in and laughed at his words.
 ~ They did not let it spoil the day. // True, but the text shows what turned the mood.
 - They were upset, and many went home. // No one leaves; the party goes on indoors.
 x They did not notice it. // They had to carry the tables into the house.
@@ -45,10 +45,10 @@ x Since the wedding day. // They grew up in the same village.
 Бабушка и дедушка — мамины родители — живут в деревне. Каждое лето все внуки приезжают к ним. Бабушка говорит, что Петя очень похож на дедушку: такой же высокий и такой же сердитый, когда голодный.
 У папы братьев и сестёр нет. Он говорит, что поэтому так любит большие праздники в маминой семье.
 = My name is Tanya. My mother has a brother, Uncle Sasha, and a sister, Aunt Olya. Uncle Sasha is married; his wife's name is Ira. They have two children, Petya and Masha. They are my cousins.
-= Aunt Olya is not married, but she has a fiancé, Andrei. The wedding will be in the summer. Aunt Olya is ten years younger than Mum, and I often call her "ty", as I would a friend.
-= Grandmother and Grandfather, Mum's parents, live in a village. Every summer all the grandchildren come to stay with them. Grandmother says that Petya is very like Grandfather: just as tall and just as cross when he is hungry.
-= Dad has no brothers or sisters. He says that is why he so loves the big holidays in Mum's family.
-* моложе — younger; мамин — Mum's; голодный — hungry; двое — two (of people)
+= Aunt Olya is not married, but she has a fiancé, Andrei. The wedding will be in the summer. Aunt Olya is ten years younger than Mom, and I often call her "ty", as I would a friend.
+= Grandmother and Grandfather, Mom's parents, live in a village. Every summer all the grandchildren come to stay with them. Grandmother says that Petya is very like Grandfather: just as tall and just as cross when he is hungry.
+= Dad has no brothers or sisters. He says that is why he so loves the big holidays in Mom's family.
+* моложе — younger; мамин — Mom's; голодный — hungry; двое — two (of people)
 ? [infer] Who is Ira to Tanya?
 + Her aunt by marriage: the wife of her mother's brother. // Ira is Uncle Sasha's wife, and Sasha is the mother's brother.
 ~ A relative on her mother's side. // True, but the text lets you say exactly which.

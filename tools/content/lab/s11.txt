@@ -6,7 +6,7 @@
 Смотри, вон {идёт|ходить / идти} наш преподаватель! = Look, there goes our teacher!
 Мой брат {ходит|ходить / идти} в бассейн каждую субботу. = My brother goes to the pool every Saturday.
 Мы {идём|ходить / идти} на площадь. Хотите с нами? = We are walking to the square. Want to come with us?
-Вы часто {ходите|ходить / идти} в театр? = Do you often go to the theatre?
+Вы часто {ходите|ходить / идти} в театр? = Do you often go to the theater?
 Смотри, они уже {идут|ходить / идти} домой после урока. = They are walking home after the lesson.
 Дети каждый день {ходят|ходить / идти} в школу пешком. = The children walk to school every day.
 Ты {ходишь|ходить / идти} в спортзал? — Да, три раза в неделю. = Do you go to the gym? — Yes, three times a week.
@@ -72,9 +72,9 @@
 Дети говорят о {собаке|собака}. = The children are talking about the dog.
 Что вы знаете о {гостинице|гостиница}? = What do you know about the hotel?
 Он рассказывает о новой {работе|работа}. = He is telling about his new job.
-Я думаю о {маме|мама}. = I am thinking about Mum.
+Я думаю о {маме|мама}. = I am thinking about Mom.
 Мы читали о {враче|врач} в газете. = We read about the doctor in the newspaper.
-Она рассказала о {площади|площадь} в центре города. = She told us about the square in the centre of town.
+Она рассказала о {площади|площадь} в центре города. = She told us about the square in the center of town.
 В газете пишут о {проспекте|проспект}. = They are writing about the avenue in the newspaper.
 Что ты знаешь о {музыке|музыка}? = What do you know about music?
 Мы разговаривали о {жизни|жизнь}. = We talked about life.
@@ -92,7 +92,7 @@
 Она пишет {об|-|о, обо} Америке. = She is writing about America.
 Она пишет {о|-|об, обо} России. = She is writing about Russia.
 Они говорят {об} отце. = They are talking about their father.
-Они говорят {о} маме. = They are talking about Mum.
+Они говорят {о} маме. = They are talking about Mom.
 Расскажи {об} этом городе. = Tell me about this town.
 Расскажи {о} твоём друге. = Tell me about your friend.
 Мы читали {об} истории города. = We read about the history of the town.
@@ -108,7 +108,7 @@
 Эти дома {оба} новые. = These houses are both new.
 Эти улицы {обе} идут к площади. = These streets both lead to the square.
 Мои друзья Антон и Сергей {оба} врачи. = My friends Anton and Sergei are both doctors.
-Мама и бабушка {обе} дома. = Mum and Grandmother are both at home.
+Мама и бабушка {обе} дома. = Mom and Grandmother are both at home.
 Мы с братом {оба} любим футбол. = My brother and I both love football.
 Анна и Мария {обе} говорят по-русски. = Anna and Maria both speak Russian.
 {Оба} окна открыты. = Both windows are open.
@@ -149,7 +149,7 @@
 Он гуляет {часто}: почти каждый день. = He goes for walks often: almost every day.
 Она {всегда} говорит правду. Каждый раз. = She always tells the truth. Every time.
 Я {никогда} не курю. = I never smoke.
-{Иногда|-|Всегда, Никогда, Каждый день}, раз или два в месяц, мы ходим в театр. = Sometimes, once or twice a month, we go to the theatre.
+{Иногда|-|Всегда, Никогда, Каждый день}, раз или два в месяц, мы ходим в театр. = Sometimes, once or twice a month, we go to the theater.
 Мой врач {всегда} на работе в восемь часов: он не опаздывает. = My doctor is always at work at eight: he is never late.
 Мы {редко} видим друг друга: он живёт далеко. = We seldom see each other: he lives far away.
 Они {часто} разговаривают по телефону: три раза в день. = They often talk on the phone: three times a day.
@@ -169,7 +169,7 @@
 У {вас|вы} есть дети? = Do you have children?
 У {них|они} есть дом в деревне. = They have a house in the village.
 Это мой друг. У {него|он} есть гитара. = This is my friend. He has a guitar.
-Это наша соседка. У {неё|она} есть кот. = This is our neighbour. She has a cat.
+Это наша соседка. У {неё|она} есть кот. = This is our neighbor. She has a cat.
 Мы рабочие. У {нас|мы} есть работа. = We are workers. We have work.
 Это мои знакомые. У {них|они} есть гостиница. = These are my acquaintances. They have a hotel.
 Я студент. У {меня|я} есть словарь. = I am a student. I have a dictionary.
@@ -233,7 +233,7 @@
 Я люблю {музыку|музыка}. = I love music.
 Он любит {работу|работа}. = He loves his work.
 Мы любим {Москву|Москва}. = We love Moscow.
-Она любит {маму|мама}. = She loves her mum.
+Она любит {маму|мама}. = She loves her mom.
 Они любят {гостиницу|гостиница} у моря. = They love the hotel by the sea.
 Я люблю эту {площадь|площадь}. = I love this square.
 Он любит {рассказывать|рассказывать} о своей собаке. = He loves telling about his dog.

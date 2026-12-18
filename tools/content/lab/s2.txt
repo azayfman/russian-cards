@@ -21,7 +21,7 @@
 Где майор? — {Он} дома. = Where is the major? — He is at home.
 Где курсантка? — {Она} тут. = Where is the woman cadet? — She is here.
 Где полковник? — {Он} там. = Where is the colonel? — He is over there.
-Где мама? — {Она} дома. = Where is Mum? — She is at home.
+Где мама? — {Она} дома. = Where is Mom? — She is at home.
 Где сержант? — {Он} тут. = Where is the sergeant? — He is here.
 Где инженер? — {Он} дома. = Where is the engineer? — He is at home.
 Где лётчик? — {Он} там. = Where is the pilot? — He is over there.
@@ -155,7 +155,7 @@
 Ты сержант? — {Нет}, я рядовой. = Are you a sergeant? — No, I am a private.
 
 # ty.vy | Ты or вы | {Ты} to one person you know well: family, a friend, a child. {Вы} to a stranger, a superior, or more than one person. | ты, вы, мы
-Мама, {ты} дома? = Mum, are you at home?
+Мама, {ты} дома? = Mom, are you at home?
 Господин генерал, {вы} тут? = General, are you here?
 Антон, {ты} студент? = Anton, are you a student?
 Доктор, {вы} дома? = Doctor, are you at home?

@@ -29,12 +29,12 @@ x All the mathematics lectures are given in English. // English is the subject h
 x No, he has to stay and cook. // Cooking has nothing to do with the trip.
 ^ На ноябрьские праздники постараюсь приехать, если сдам зачёт
 ? [tone] How does Kostya describe his cooking?
-+ With gentle humour: modest progress, far from Grandma's standard. // The soup fails, but the eggs no longer burn.
++ With gentle humor: modest progress, far from Grandma's standard. // The soup fails, but the eggs no longer burn.
 ~ As something he is still learning. // True, but it misses the joke he makes of it.
 - As a success: he now cooks Grandma's soup. // «Твой суп пока не получается».
 x As a disaster he has given up on. // He cooks for himself and is improving.
 ^ Твой суп пока не получается, но яичницу я уже не сжигаю
-? [detail] What does Kostya say in favour of the dormitory?
+? [detail] What does Kostya say in favor of the dormitory?
 + It is very close to the university. // «Зато» introduces the advantage after «старое».
 ~ It has one good side. // True, but the letter says which.
 - It is new, warm and very comfortable. // It is old.
@@ -49,8 +49,8 @@ x He has a room to himself. // Three share the room.
 = From Monday bus No. 12 is changing its route. Because of repairs to the bridge over the river it will no longer run along Rechnaya Street. Instead the bus will go along Prospekt Pobedy and make two new stops: "Market" and "Hospital".
 = The bridge repairs will last until the end of the summer. In the autumn, as the city administration promises, the number twelve will return to its old route.
 = The residents of Rechnaya Street are displeased: it is now a fifteen-minute walk for them to the nearest stop. On the other hand, pensioners who travel to the hospital are pleased: before, they had to change.
-= The timetable is not changing: the bus runs every twenty minutes from six in the morning until eleven at night.
-* маршрут — route; ремонт — repair; мост — bridge; вместо — instead of; остановка — stop; рынок — market; больница — hospital; продлиться — to last; обещать — to promise; администрация — administration; недовольный — displeased; ближайший — nearest; зато — on the other hand; пенсионер — pensioner; приходиться — to have to; пересадка — change (of transport); расписание — timetable; победа — victory
+= The schedule is not changing: the bus runs every twenty minutes from six in the morning until eleven at night.
+* маршрут — route; ремонт — repair; мост — bridge; вместо — instead of; остановка — stop; рынок — market; больница — hospital; продлиться — to last; обещать — to promise; администрация — administration; недовольный — displeased; ближайший — nearest; зато — on the other hand; пенсионер — pensioner; приходиться — to have to; пересадка — change (of transport); расписание — schedule; победа — victory
 ? [main] What is the report mainly about?
 + A temporary change to one bus route and who gains and loses by it. // Route, duration and two reactions make up the whole text.
 ~ A change to the route of bus No. 12. // True, but it leaves out that the change is temporary and affects people differently.
@@ -66,7 +66,7 @@ x It is ruled out. // The administration says the bus will return.
 ? [cause] Why are the pensioners pleased?
 + They can now reach the hospital without changing buses. // «Раньше им приходилось делать пересадку».
 ~ The new route suits them better. // True, but the text says in what way.
-- The bus now runs more often. // The timetable is unchanged.
+- The bus now runs more often. // The schedule is unchanged.
 x The bus is now free for them. // Fares are not mentioned.
 ^ раньше им приходилось делать пересадку
 ? [detail] What has changed for the residents of Rechnaya Street?
@@ -75,7 +75,7 @@ x The bus is now free for them. // Fares are not mentioned.
 - They now have to wait fifteen minutes longer for every single bus. // Fifteen minutes is the walk; the interval is still twenty minutes.
 x They have no bus service at all until autumn. // They can still walk to a stop.
 ^ до ближайшей остановки им теперь идти пятнадцать минут
-? [detail] What is said about the timetable?
+? [detail] What is said about the schedule?
 + Nothing in it changes: every twenty minutes, from six until eleven at night. // «Расписание не меняется».
 ~ The bus still runs all day. // True, but less exact.
 - The bus will now run every fifteen minutes. // Fifteen minutes is the walk to the stop.
@@ -212,7 +212,7 @@ x For as long as he keeps coming to the pool. // Its validity is limited.
 = I will begin with the good. It is two minutes to the sea, and the view from the window is like a postcard. The breakfasts are simple but fresh, and the owner, Tamara, asked us every morning what to cook for us the next day.
 = Now for the bad. The rooms are small, there is no air conditioning, and in the heat it is hard to sleep. The internet works only in the lobby. Music from the café next door plays until midnight.
 = If you need comfort, look for another place. But if you have come for the sea and do not sit in your room, this is the place for you. We will probably come back, but in September this time, when it is not so hot.
-* гостиница — hotel; сразу — straight away; вид — view; открытка — postcard; простой — simple; свежий — fresh; хозяйка — owner, hostess; номер — hotel room; кондиционер — air conditioner; жара — heat; холл — lobby; соседний — neighbouring; полночь — midnight; комфорт — comfort; ради — for the sake of; наверное — probably; маяк — lighthouse
+* гостиница — hotel; сразу — straight away; вид — view; открытка — postcard; простой — simple; свежий — fresh; хозяйка — owner, hostess; номер — hotel room; кондиционер — air conditioner; жара — heat; холл — lobby; соседний — neighboring; полночь — midnight; комфорт — comfort; ради — for the sake of; наверное — probably; маяк — lighthouse
 ? [tone] What is the reviewer's overall attitude to the hotel?
 + Balanced: real faults, but worth it for the right kind of guest. // «Не для всех»; good and bad are both listed, and the family may return.
 ~ Mixed. // True, but the review also says who should and should not come.
@@ -235,7 +235,7 @@ x Someone who likes a fresh breakfast. // The breakfasts are praised.
 + She took a personal interest, asking each day what to cook next. // «Каждое утро спрашивала, что нам приготовить завтра».
 ~ She was attentive. // True, but the review gives the example.
 - She refused to change the simple breakfasts. // She asked the guests what they wanted.
-x She runs the café next door. // The café is a separate, noisy neighbour.
+x She runs the café next door. // The café is a separate, noisy neighbor.
 ^ каждое утро спрашивала, что нам приготовить завтра
 ? [vocab] What does «вам сюда» mean here?
 + This is the right place for you. // It answers «ищите другое место» in the sentence before.
@@ -250,14 +250,14 @@ x Come in, the door is here. // No door is involved; the phrase is figurative.
 От завода оставили кирпичную трубу и один цех: в нём теперь кафе и каток, который будет работать круглый год. Деревья пока маленькие, тени от них почти нет.
 «Лет через десять здесь будет настоящий лес, — сказал архитектор. — Парк строят не для себя, а для детей».
 = On Saturday the Zavodskoy park opened on the site of a former factory. More than three thousand people came to the opening.
-= The factory was closed twelve years ago, and all that time the grounds stood empty. At first there was a plan to build a shopping centre here, but the residents of the district collected signatures against it. Then the mayor's office announced a competition, and the park project won.
+= The factory was closed twelve years ago, and all that time the grounds stood empty. At first there was a plan to build a shopping center here, but the residents of the district collected signatures against it. Then the mayor's office announced a competition, and the park project won.
 = Of the factory, the brick chimney and one workshop have been kept: it now houses a café and a skating rink that will be open all year round. The trees are small as yet, and they give almost no shade.
 = "In ten years or so there will be a real forest here," said the architect. "A park is built not for oneself but for the children."
-* бывший — former; завод — factory; открытие — opening; территория — grounds; пустой — empty; торговый центр — shopping centre; подпись — signature; мэрия — mayor's office; конкурс — competition; победить — to win; проект — project; кирпичный — brick; труба — chimney; цех — workshop; каток — skating rink; круглый год — all year round; тень — shade; настоящий — real; архитектор — architect
-? [cause] Why is there a park on the site and not a shopping centre?
-+ Residents petitioned against the shopping centre, and a competition then chose the park. // Two steps: «собрали подписи против», then «победил проект парка».
+* бывший — former; завод — factory; открытие — opening; территория — grounds; пустой — empty; торговый центр — shopping center; подпись — signature; мэрия — mayor's office; конкурс — competition; победить — to win; проект — project; кирпичный — brick; труба — chimney; цех — workshop; каток — skating rink; круглый год — all year round; тень — shade; настоящий — real; архитектор — architect
+? [cause] Why is there a park on the site and not a shopping center?
++ Residents petitioned against the shopping center, and a competition then chose the park. // Two steps: «собрали подписи против», then «победил проект парка».
 ~ Because the residents objected. // True, but it leaves out the competition that actually chose the park.
-- Because the mayor's office never wanted a shopping centre. // The text does not say whose idea the centre was; it says residents stopped it.
+- Because the mayor's office never wanted a shopping center. // The text does not say whose idea the center was; it says residents stopped it.
 x Because the factory owners gave the land for a park. // The owners are not mentioned.
 ^ жители района собрали подписи против | Тогда мэрия объявила конкурс, и победил проект парка
 ? [infer] What does the architect mean by «парк строят не для себя, а для детей»?
@@ -270,7 +270,7 @@ x Children built the park. // «Для детей» means for them, not by them.
 + The brick chimney and one workshop, now given a new use. // «Оставили кирпичную трубу и один цех».
 ~ Some of the old buildings. // True, but the report names them.
 - Nothing: everything was pulled down. // Two things were kept.
-x The whole factory, which was turned into a shopping centre. // The shopping centre was never built.
+x The whole factory, which was turned into a shopping center. // The shopping center was never built.
 ^ От завода оставили кирпичную трубу и один цех
 ? [detail] What is unusual about the skating rink?
 + It is indoors and operates in every season. // It is in the workshop and works «круглый год».
@@ -291,12 +291,12 @@ x Three years. // Three thousand is the number of visitors.
 — Тише, — сказал сосед. — Это Муся. С животными в этот вагон нельзя, а оставить её одну я не мог: мне восемьдесят, ей пятнадцать. Мы друг без друга не умеем.
 Я ничего не сказал проводнику. А утром отдал Мусе свою колбасу.
 = It happened in winter on a night train. There were two of us in the compartment: me and an elderly man with a big old suitcase. He kept looking at the suitcase and hardly spoke.
-= In the night I was woken by a noise. My neighbour was sitting on the floor, and the suitcase was open. I thought the worst and was about to call the conductor. But at that moment a small grey head appeared out of the suitcase.
-= "Quiet," said my neighbour. "This is Musya. Animals are not allowed in this carriage, and I could not leave her alone: I am eighty, she is fifteen. We do not know how to be without each other."
+= In the night I was woken by a noise. My neighbor was sitting on the floor, and the suitcase was open. I thought the worst and was about to call the conductor. But at that moment a small gray head appeared out of the suitcase.
+= "Quiet," said my neighbor. "This is Musya. Animals are not allowed in this car, and I could not leave her alone: I am eighty, she is fifteen. We do not know how to be without each other."
 = I said nothing to the conductor. And in the morning I gave Musya my sausage.
 * случиться — to happen; купе — compartment; пожилой — elderly; чемодан — suitcase; проснуться — to wake up; шум — noise; пол — floor; позвать — to call; проводник — conductor; показаться — to appear; тише — quiet!; животное — animal; вагон — carriage; оставить — to leave; уметь — to know how; колбаса — sausage
 ? [infer] What was in the suitcase?
-+ The old man's cat, carried in secret. // A small grey head, a pet's name, fifteen years old, and animals are forbidden in the carriage.
++ The old man's cat, carried in secret. // A small gray head, a pet's name, fifteen years old, and animals are forbidden in the car.
 ~ A pet. // True, but the details let us say more: it was hidden because of the rule.
 - Something stolen. // That is what the narrator feared before the head appeared.
 x Sausage and bread for the long journey. // The sausage belonged to the narrator.
@@ -333,22 +333,22 @@ x Leave the compartment. // He stayed and watched.
 В нашем доме живут старики и маленькие дети. Мы не просим остановить стройку. Мы просим только одного: чтобы закон работал и на нашей улице.
 С уважением, Татьяна Никитина и ещё 46 подписей
 = Dear Editors,
-= I am writing to you on behalf of the residents of building 7 on Stroiteley Street. For a third month a shopping centre has been under construction beneath our windows. We understand that the city is growing, and we have nothing against the building work as such.
-= But the work goes on from six in the morning until eleven at night, Sunday included. By law, noise is allowed only from eight to eight, and at weekends from ten. We have written twice to the construction company. The first time we got no answer; the second time they promised to "take measures". A month has passed, and nothing has changed.
+= I am writing to you on behalf of the residents of building 7 on Stroiteley Street. For a third month a shopping center has been under construction beneath our windows. We understand that the city is growing, and we have nothing against the building work as such.
+= But the work goes on from six in the morning until eleven at night, Sunday included. By law, noise is allowed only from eight to eight, and on weekends from ten. We have written twice to the construction company. The first time we got no answer; the second time they promised to "take measures". A month has passed, and nothing has changed.
 = Old people and small children live in our building. We are not asking for the building work to be stopped. We are asking for one thing only: that the law should work on our street too.
 = Yours faithfully, Tatyana Nikitina and 46 more signatures
-* редакция — editorial office; от имени — on behalf of; торговый центр — shopping centre; стройка — building work; включая — including; шуметь — to make noise; строительная компания — construction company; дважды — twice; принять меры — to take measures; измениться — to change; подпись — signature
+* редакция — editorial office; от имени — on behalf of; торговый центр — shopping center; стройка — building work; включая — including; шуметь — to make noise; строительная компания — construction company; дважды — twice; принять меры — to take measures; измениться — to change; подпись — signature
 ? [main] What exactly do the residents want?
 + That the builders keep to the legal hours for noise. // «Чтобы закон работал и на нашей улице».
 ~ Less noise from the building site. // True, but they ask for something precise: the legal hours.
-- That the building of the shopping centre be stopped at once. // «Мы не просим остановить стройку».
+- That the building of the shopping center be stopped at once. // «Мы не просим остановить стройку».
 x Money from the construction company. // No compensation is asked for.
 ^ Мы не просим остановить стройку | чтобы закон работал и на нашей улице
 ? [infer] On a Sunday, how many hours of the builders' working day fall outside the law?
-+ Four in the morning and three in the evening. // Work runs from six to eleven; at weekends noise is allowed from ten until eight.
++ Four in the morning and three in the evening. // Work runs from six to eleven; on weekends noise is allowed from ten until eight.
 ~ Several hours at each end of the day. // True, but the letter gives figures to count with.
 - Two in the morning and three more in the evening. // That is the weekday calculation, from eight.
-x None: Sunday work is legal all day. // At weekends noise may begin only at ten.
+x None: Sunday work is legal all day. // On weekends noise may begin only at ten.
 ^ работы идут с шести утра до одиннадцати вечера, включая воскресенье | шуметь можно только с восьми до восьми, а в выходные — с десяти
 ? [infer] Why is «принять меры» in quotation marks?
 + The writer is quoting a promise that turned out to be empty. // A month later «ничего не изменилось».
@@ -359,7 +359,7 @@ x The writer does not understand the phrase. // She understands it only too well
 ? [purpose] Why does the letter say «против самой стройки ничего не имеем»?
 + To show that the complaint is reasonable and limited, not a protest against development. // It prepares the narrow demand at the end.
 ~ To make clear what they are not objecting to. // True, and this makes the real demand harder to dismiss.
-- To thank the company for building a shopping centre. // No thanks are given.
+- To thank the company for building a shopping center. // No thanks are given.
 x To admit that the residents were wrong to complain. // The complaint follows at once.
 ^ Мы понимаем, что город растёт, и против самой стройки ничего не имеем
 ? [num] How many people in all signed the letter?
@@ -375,26 +375,26 @@ x Seven. // Seven is the number of the building.
 Водитель Геннадий Павлович работает ещё и почтальоном: привозит пенсии и письма. «Для многих бабушек я единственный гость за неделю, — говорит он. — Поэтому в каждой деревне стою не десять минут, как положено, а полчаса. Продать хлеб можно быстро. Выслушать человека быстро нельзя».
 Раньше жителям приходилось ездить за продуктами на автобусе, который ходит раз в день и не каждый день.
 = A shop on wheels has begun working in the Beryozovsky district. Twice a week, on Tuesday and Friday, a small truck makes the round of seven villages that have not a single shop.
-= The mobile shop sells bread, milk, cereals, soap and non-prescription medicines. The prices are the same as in the district centre: the administration pays the difference. One can place an order, and next time the driver will bring what is needed, from a light bulb to rubber boots.
+= The mobile shop sells bread, milk, cereals, soap and non-prescription medicines. The prices are the same as in the district center: the administration pays the difference. One can place an order, and next time the driver will bring what is needed, from a light bulb to rubber boots.
 = The driver, Gennady Pavlovich, also works as the postman: he brings pensions and letters. "For many of the old women I am the only visitor in a week," he says. "So in each village I stop not for ten minutes, as laid down, but for half an hour. Bread can be sold quickly. A person cannot be heard out quickly."
 = Before, the residents had to travel for groceries on a bus that runs once a day, and not every day.
 * на колёсах — on wheels; грузовик — truck; объезжать — to make the round of; автолавка — mobile shop; крупа — cereals, groats; мыло — soap; рецепт — prescription; разница — difference; администрация — administration; лампочка — light bulb; резиновые сапоги — rubber boots; почтальон — postman; пенсия — pension; единственный — the only; положено — laid down, required; выслушать — to hear out
 ? [infer] Why does the driver stay half an hour in each village instead of ten minutes?
 + Because the old people need someone to talk to as much as they need bread. // «Выслушать человека быстро нельзя».
 ~ Because he takes time over his customers. // True, but he says what the time is for.
-- Because there are long queues for bread. // He says bread can be sold quickly.
+- Because there are long lines for bread. // He says bread can be sold quickly.
 x Because the truck often breaks down. // No breakdowns are mentioned.
 ^ Продать хлеб можно быстро | Выслушать человека быстро нельзя
-? [cause] Why are prices no higher than in the district centre?
+? [cause] Why are prices no higher than in the district center?
 + The administration covers the extra cost. // «Разницу оплачивает администрация».
-~ The service is subsidised. // True, and the text says by whom.
+~ The service is subsidized. // True, and the text says by whom.
 - The driver sells at a loss out of kindness. // The difference is paid officially.
 x The goods are of poorer quality. // Nothing of the kind is said.
 ^ Цены те же, что в районном центре: разницу оплачивает администрация
 ? [detail] What can a villager do if the shop does not carry something he needs?
 + Order it and receive it on the next visit. // «Можно сделать заказ, и в следующий раз водитель привезёт».
 ~ Ask the driver for it. // True, and the text says how it works.
-- Take the bus to the district centre the same day. // The bus runs once a day and not every day.
+- Take the bus to the district center the same day. // The bus runs once a day and not every day.
 x Nothing: the shop sells only five kinds of goods. // Orders cover anything from a bulb to boots.
 ^ Можно сделать заказ, и в следующий раз водитель привезёт то, что нужно
 ? [infer] What does the driver's second job add to the picture?
@@ -462,14 +462,14 @@ x Fifteen. // That would be five days.
 Рабочий день — шесть часов, в одну из двух смен: с девяти до трёх или с трёх до девяти. Каждому — футболка, обед и билет на вечерний концерт. Денег мы не платим.
 Записаться нужно до 1 июня. 5 июня для всех записавшихся пройдёт обязательная встреча; кто на неё не придёт, работать на празднике не сможет.
 = City Day: volunteers wanted!
-= On 12 June our city celebrates its birthday. The organising committee is looking for a hundred volunteers aged sixteen and over. No experience is needed; those who are not yet eighteen need the written consent of their parents.
+= On 12 June our city celebrates its birthday. The organizing committee is looking for a hundred volunteers aged sixteen and over. No experience is needed; those who are not yet eighteen need the written consent of their parents.
 = What to do: meet guests at the railway station, help elderly people find their seats at the concert, hand out water and maps of the city. Volunteers who know a foreign language will work with guests from the twin towns.
 = The working day is six hours, in one of two shifts: from nine to three or from three to nine. Everyone gets a T-shirt, lunch and a ticket to the evening concert. We do not pay money.
 = You need to sign up before 1 June. On 5 June there will be a compulsory meeting for all who have signed up; anyone who does not come to it will not be able to work at the celebration.
-* волонтёр — volunteer; отмечать — to celebrate; оргкомитет — organising committee; опыт — experience; письменное согласие — written consent; пожилой — elderly; раздавать — to hand out; побратимов — (of the) twin towns; смена — shift; футболка — T-shirt; записаться — to sign up; обязательный — compulsory; встреча — meeting
+* волонтёр — volunteer; отмечать — to celebrate; оргкомитет — organizing committee; опыт — experience; письменное согласие — written consent; пожилой — elderly; раздавать — to hand out; побратимов — (of the) twin towns; смена — shift; футболка — T-shirt; записаться — to sign up; обязательный — compulsory; встреча — meeting
 ? [infer] A seventeen-year-old signs up on 30 May with her parents' consent but misses the meeting on 5 June. Can she volunteer?
 + No: the meeting is a condition for everyone. // «Кто на неё не придёт, работать на празднике не сможет».
-~ She will have a problem with the organisers. // True, but the notice states the outcome outright.
+~ She will have a problem with the organizers. // True, but the notice states the outcome outright.
 - Yes: she is old enough and signed up in time. // Age and date are fine, but the meeting is compulsory.
 x No: she is too young. // The minimum age is sixteen.
 ^ кто на неё не придёт, работать на празднике не сможет
@@ -498,19 +498,19 @@ x No: volunteers on the afternoon shift get no ticket. // Everyone gets one.
 x Volunteers who know a foreign language. // Languages have nothing to do with consent.
 ^ тем, кому ещё нет восемнадцати, нужно письменное согласие родителей
 
-@ Почти две тонны бумаги | школьные новости | Almost two tonnes of paper
+@ Почти две тонны бумаги | школьные новости | Almost two tons of paper
 На прошлой неделе в школе № 3 собирали макулатуру. За пять дней ученики принесли почти две тонны старых газет, журналов и картона.
 Победил 5 «Б» класс: 312 килограммов. Второе место занял 9 «А» — на двадцать килограммов меньше. Интересно, что самый маленький класс, 2 «В», где всего шестнадцать учеников, оказался третьим.
 Секрет победителей прост. «Мы не носили бумагу из дома, — рассказывает ученица 5 «Б» Соня Морозова. — Мы написали объявление и повесили его в трёх соседних домах. Люди сами выносили нам старые газеты и ещё говорили спасибо».
 Деньги, полученные за макулатуру, школа потратит на книги для библиотеки. Какие именно книги покупать, решат сами ученики: голосование пройдёт в пятницу. Директор обещает не вмешиваться, «даже если победят комиксы».
-= Last week School No. 3 was collecting waste paper. In five days the pupils brought in almost two tonnes of old newspapers, magazines and cardboard.
+= Last week School No. 3 was collecting waste paper. In five days the pupils brought in almost two tons of old newspapers, magazines and cardboard.
 = The winner was class 5B: 312 kilograms. Second place went to 9A, with twenty kilograms less. Interestingly, the smallest class, 2V, which has only sixteen pupils, came third.
-= The winners' secret is simple. "We did not carry paper from home," says Sonya Morozova, a pupil in 5B. "We wrote a notice and put it up in three neighbouring buildings. People brought their old newspapers out to us themselves and even said thank you."
-= The money received for the waste paper will be spent by the school on books for the library. Exactly which books to buy will be decided by the pupils themselves: the vote will take place on Friday. The head teacher promises not to interfere, "even if comics win".
-* макулатура — waste paper; тонна — tonne; картон — cardboard; победить — to win; занять место — to take (a place); секрет — secret; повесить — to put up, hang; соседний — neighbouring; выносить — to bring out; потратить — to spend; голосование — vote; вмешиваться — to interfere; комикс — comic
+= The winners' secret is simple. "We did not carry paper from home," says Sonya Morozova, a pupil in 5B. "We wrote a notice and put it up in three neighboring buildings. People brought their old newspapers out to us themselves and even said thank you."
+= The money received for the waste paper will be spent by the school on books for the library. Exactly which books to buy will be decided by the pupils themselves: the vote will take place on Friday. The principal promises not to interfere, "even if comics win".
+* макулатура — waste paper; тонна — ton; картон — cardboard; победить — to win; занять место — to take (a place); секрет — secret; повесить — to put up, hang; соседний — neighboring; выносить — to bring out; потратить — to spend; голосование — vote; вмешиваться — to interfere; комикс — comic
 ? [cause] How did class 5B manage to collect the most?
-+ By asking the neighbours through notices instead of relying on paper from their own homes. // «Мы написали объявление и повесили его в трёх соседних домах».
-~ By organising themselves well. // True, and the text says how.
++ By asking the neighbors through notices instead of relying on paper from their own homes. // «Мы написали объявление и повесили его в трёх соседних домах».
+~ By organizing themselves well. // True, and the text says how.
 - By having the most pupils. // The class's size is not given as the reason.
 x By buying old newspapers. // People gave them away.
 ^ Мы не носили бумагу из дома | Мы написали объявление и повесили его в трёх соседних домах
@@ -526,8 +526,8 @@ x 312 kilograms. // That is the winners' result.
 - Because 2V collected more than the winners. // It came third.
 x Because 2V did not take part. // It took third place.
 ^ самый маленький класс, 2 «В», где всего шестнадцать учеников, оказался третьим
-? [tone] What does the head teacher's remark about comics show?
-+ Good-humoured willingness to let the pupils really decide. // He will not interfere «даже если победят комиксы».
+? [tone] What does the principal's remark about comics show?
++ Good-humored willingness to let the pupils really decide. // He will not interfere «даже если победят комиксы».
 ~ That he will respect the vote. // True, and the example makes it a joke at his own expense.
 - That he has forbidden comics. // He promises not to interfere.
 x That he wants the library to buy nothing but comics for the pupils. // Comics are the outcome he would like least.

@@ -1,8 +1,8 @@
-// Painting themes. Each theme is a painting plus the colours, motion, particles, light and sound that go with it.
+// Painting themes. Each theme is a painting plus the colors, motion, particles, light and sound that go with it.
 import { S } from './store.js';
 
 // fx fields: p particles kind, pn count, pc colours; flick candle/fire flicker; bolt lightning chance per second; glow pulse of hot areas;
-// haze heat shimmer; water [top, bottom, strength] shimmer band; fog [strength, colour]; rays [x, y, strength]; grade colour wash.
+// haze heat shimmer; water [top, bottom, strength] shimmer band; fog [strength, color]; rays [x, y, strength]; grade color wash.
 const T = (id, name, artist, year, where, o) => ({ id, name, artist, year, where, tone: 'dark', focus: .5, pan: .55, sound: 'court', amb: 'wind', fx: {}, ...o });
 export const THEMES = [
   T('stanczyk', 'Stańczyk', 'Jan Matejko', '1862', 'Remastered with the ballroom opened', { group: 'Matejko', bg: '#0e0907', acc: '#e2b25a', acc2: '#b3271f', focus: .46, pan: .5, sound: 'court', amb: 'candle',

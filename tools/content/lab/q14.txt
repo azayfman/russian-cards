@@ -8,7 +8,7 @@ x He has not opened it yet.
 ! «Читал» is the process, «не прочитал» the missing result; «завтра буду читать снова» confirms there is more to read.
 
 [detail] Мама уже приготовила суп, а папа ещё готовит салат.
-= Mum has already made the soup, and Dad is still making the salad.
+= Mom has already made the soup, and Dad is still making the salad.
 ? What is ready?
 + The soup.
 ~ One of the two dishes.
@@ -31,7 +31,7 @@ x In Kyiv.
 + It is Sunday, so there is no need to get up early.
 ~ Today is not an ordinary day.
 - He was ill.
-x He always gets up at nine, on weekdays and at weekends.
+x He always gets up at nine, on weekdays and on weekends.
 ! The colon gives the reason. «Обычно… в семь» shows nine is the exception.
 
 [infer] — Ты сделал уроки? — Я делал их два часа. — Это не ответ.

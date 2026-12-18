@@ -2,12 +2,12 @@
 Вечером я позвоню {брату|брат}. = In the evening I will call my brother.
 Мы подарили {отцу|отец} часы. = We gave Father a watch.
 Он всегда помогает {другу|друг}. = He always helps his friend.
-Мама дала {сыну|сын} деньги на обед. = Mum gave her son money for dinner.
+Мама дала {сыну|сын} деньги на обед. = Mom gave her son money for dinner.
 Скажите {врачу|врач}, что у вас болит голова. = Tell the doctor that you have a headache.
 Внук написал {дедушке|дедушка} письмо. = The grandson wrote a letter to his grandfather.
 Студент ответил {учителю|учитель} по-русски. = The student answered the teacher in Russian.
 Она звонит {мужу|муж} каждый день. = She calls her husband every day.
-Мы помогли {соседу|сосед} построить гараж. = We helped the neighbour build a garage.
+Мы помогли {соседу|сосед} построить гараж. = We helped the neighbor build a garage.
 Покажи {гостю|гость} его комнату. = Show the guest his room.
 Солдат дал {командиру|командир} карту. = The soldier gave the commander the map.
 Бабушка подарила {внуку|внук} велосипед. = Grandmother gave her grandson a bicycle.
@@ -27,7 +27,7 @@
 Она написала {бывшему мужу|бывший муж}. = She wrote to her former husband.
 
 # dat.f | Dative: to her | Feminine nouns take {-е} ({маме}, {сестре}); nouns in -ь and -ия take {-и} ({дочери}, {Марии}).
-Я подарил {маме|мама} цветы. = I gave Mum flowers.
+Я подарил {маме|мама} цветы. = I gave Mom flowers.
 Он часто звонит {сестре|сестра}. = He often calls his sister.
 Внуки помогают {бабушке|бабушка}. = The grandchildren help their grandmother.
 Муж подарил {жене|жена} кольцо. = The husband gave his wife a ring.
@@ -41,7 +41,7 @@
 Мы часто помогаем {тёте|тётя}. = We often help our aunt.
 Он улыбнулся {девушке|девушка}. = He smiled at the girl.
 Дайте {женщине|женщина} стул, пожалуйста. = Give the woman a chair, please.
-Она рассказала {соседке|соседка} о свадьбе. = She told her neighbour about the wedding.
+Она рассказала {соседке|соседка} о свадьбе. = She told her neighbor about the wedding.
 Покажите {медсестре|медсестра} ваши документы. = Show the nurse your papers.
 Я дала {родственнице|родственница} наш новый адрес. = I gave a relative our new address.
 Он подарил {младшей сестре|младшая сестра} собаку. = He gave his younger sister a dog.
@@ -50,8 +50,8 @@
 Я позвонила {своей подруге|своя подруга}. = I called my friend.
 Он подарил {молодой жене|молодая жена} машину. = He gave his young wife a car.
 Скажи {нашей учительнице|наша учительница}, что я болею. = Tell our teacher that I am ill.
-Она дала {этой девочке|эта девочка} конфету. = She gave this little girl a sweet.
-Мы подарили {нашей маме|наша мама} большой торт. = We gave our Mum a big cake.
+Она дала {этой девочке|эта девочка} конфету. = She gave this little girl a piece of candy.
+Мы подарили {нашей маме|наша мама} большой торт. = We gave our Mom a big cake.
 Он помог {старшей сестре|старшая сестра} купить подарок. = He helped his older sister buy a present.
 
 # dat.pron | Мне, тебе, ему, ей, нам, вам, им | Dative pronouns: {мне}, {тебе}, {ему}, {ей}, {нам}, {вам}, {им}. After a preposition, он, она and они add н-: {к нему}, {к ней}, {к ним}.
@@ -65,7 +65,7 @@
 Дайте {мне|я}, пожалуйста, чашку чая. = Give me a cup of tea, please.
 Что {тебе|ты} подарили на день рождения? = What were you given for your birthday?
 Дедушка плохо слышит. Говорите {ему|он} громко. = Grandfather is hard of hearing. Speak loudly to him.
-У мамы день рождения. Мы подарили {ей|она} цветы. = It is Mum's birthday. We gave her flowers.
+У мамы день рождения. Мы подарили {ей|она} цветы. = It is Mom's birthday. We gave her flowers.
 Помогите {нам|мы}, пожалуйста. = Help us, please.
 Я хочу сказать {вам|вы} спасибо. = I want to say thank you to you.
 Дети одни дома. Позвони {им|они}. = The children are home alone. Call them.
@@ -94,7 +94,7 @@
 Садитесь к {столу|стол}! = Come and sit at the table!
 Курсант идёт к {доске|доска}. = The cadet is going to the board.
 Мы идём к {озеру|озеро}. = We are walking to the lake.
-Иди к {маме|мама}. = Go to Mum.
+Иди к {маме|мама}. = Go to Mom.
 Вам надо к {директору|директор}. = You need to see the director.
 Она поехала к {жениху|жених} в Москву. = She went to her fiancé in Moscow.
 Мы едем в гости к {дедушке|дедушка}. = We are going to visit Grandfather.
@@ -118,7 +118,7 @@
 Теплоход плывёт по {реке|река}. = The ship is sailing down the river.
 Туристы ходят по {музею|музей}. = The tourists are walking around the museum.
 Кот ходит по {комнате|комната}. = The cat is walking around the room.
-Мы долго ездили по {стране|страна}. = We travelled around the country for a long time.
+Мы долго ездили по {стране|страна}. = We traveled around the country for a long time.
 Я слышал эту песню по {радио|радио|радиу, радии, радием}. = I heard this song on the radio.
 Корабль плыл по {морю|море} три дня. = The ship sailed on the sea for three days.
 Он ходит по {квартире|квартира} и поёт. = He walks around the apartment singing.
@@ -131,7 +131,7 @@
 
 # nrav.who | Кому нравится | With {нравиться}, {нужно}, {надо}, {можно}, {нельзя}, {холодно}, {скучно}, {весело} and with age, the person stands in the dative: {брату нравится}, {маме холодно}, {сестре пять лет}.
 {Брату|брат} нравится эта песня. = My brother likes this song.
-{Маме|мама} нравятся цветы. = Mum likes flowers.
+{Маме|мама} нравятся цветы. = Mom likes flowers.
 {Отцу|отец} не нравится моя новая работа. = Father does not like my new job.
 {Сестре|сестра} нравится танцевать. = My sister likes dancing.
 {Дедушке|дедушка} нравятся старые песни. = Grandfather likes old songs.
@@ -184,8 +184,8 @@
 Мы {поможем|помочь} бабушке в саду. = We will help Grandmother in the garden.
 Вы {поможете|помочь} мне найти этот адрес? = Will you help me find this address?
 Друзья {помогут|помочь} нам с переездом. = Our friends will help us move.
-Я часто {помогаю|помогать} маме. = I often help Mum.
-Он всегда {помогает|помогать} соседям. = He always helps the neighbours.
+Я часто {помогаю|помогать} маме. = I often help Mom.
+Он всегда {помогает|помогать} соседям. = He always helps the neighbors.
 Я {пою|петь} только дома. = I sing only at home.
 Ты очень хорошо {поёшь|петь}. = You sing very well.
 Она {поёт|петь} в хоре. = She sings in a choir.
@@ -201,10 +201,10 @@
 Жених и невеста {танцуют|танцевать} первый танец. = The bride and groom are dancing the first dance.
 Я {звоню|звонить} домой каждое воскресенье. = I call home every Sunday.
 Он {звонит|звонить} мне по вечерам. = He calls me in the evenings.
-Я {дарю|дарить} маме цветы на каждый день рождения. = I give Mum flowers on every birthday.
+Я {дарю|дарить} маме цветы на каждый день рождения. = I give Mom flowers on every birthday.
 Что вы {дарите|дарить} друзьям на свадьбу? = What do you give friends for a wedding?
 Я {сержусь|сердиться}, когда ты опаздываешь. = I get angry when you are late.
-Мама, не {сердись|сердиться|сердитесь, сердишься, сердится} на меня! = Mum, don't be angry with me!
+Мама, не {сердись|сердиться|сердитесь, сердишься, сердится} на меня! = Mom, don't be angry with me!
 Почему она всегда {улыбается|улыбаться}? = Why is she always smiling?
 Я {подарю|подарить} ему часы. = I will give him a watch.
 Он {женится|жениться} в мае. = He is getting married in May.
@@ -213,11 +213,11 @@
 Вчера брат {позвонил|звонить / позвонить} мне в десять часов. = Yesterday my brother called me at ten o'clock.
 Раньше он {звонил|звонить / позвонить} мне каждый день. = He used to call me every day.
 На свадьбу мы {подарили|дарить / подарить} им картину. = For the wedding we gave them a painting.
-Отец всегда {дарил|дарить / подарить} маме цветы. = Father always gave Mum flowers.
-Сосед {помог|помогать / помочь} мне открыть дверь. = A neighbour helped me open the door.
+Отец всегда {дарил|дарить / подарить} маме цветы. = Father always gave Mom flowers.
+Сосед {помог|помогать / помочь} мне открыть дверь. = A neighbor helped me open the door.
 В школе старший брат часто {помогал|помогать / помочь} мне. = At school my older brother often helped me.
 Она {дала|давать / дать} мне свой адрес и ушла. = She gave me her address and left.
-Каждое утро мама {давала|давать / дать} нам деньги на обед. = Every morning Mum gave us money for dinner.
+Каждое утро мама {давала|давать / дать} нам деньги на обед. = Every morning Mom gave us money for dinner.
 На свадьбе невеста {спела|петь / спеть} одну песню. = At the wedding the bride sang one song.
 Весь вечер гости {пели|петь / спеть} и танцевали. = All evening the guests sang and danced.
 Он услышал шутку и {засмеялся|смеяться / засмеяться}. = He heard the joke and burst out laughing.
@@ -242,7 +242,7 @@
 Моя сестра {замужем} за врачом. = My sister is married to a doctor.
 Они {женаты} двадцать лет. = They have been married for twenty years.
 Вы {замужем}, Анна Ивановна? = Are you married, Anna Ivanovna?
-Наш сосед не {женат}. = Our neighbour is not married.
+Наш сосед не {женат}. = Our neighbor is not married.
 Мои родители {женаты} с 1990 года. = My parents have been married since 1990.
 Его дочь уже {замужем}. = His daughter is already married.
 Ты {женат}, Сергей? = Are you married, Sergei?
@@ -252,12 +252,12 @@
 Наша учительница не {замужем}. = Our teacher is not married.
 
 # zhen.case | Жениться на, выйти замуж за | He marries: {жениться на} + prepositional ({на Анне}, {на соседке}). She marries: {выйти замуж за} + accusative ({за врача}, {за офицера}).
-Он женился на {соседке|соседка}. = He married a neighbour.
+Он женился на {соседке|соседка}. = He married a neighbor.
 Мой брат женился на {учительнице|учительница}. = My brother married a teacher.
 Она вышла замуж за {врача|врач}. = She married a doctor.
 Сестра вышла замуж за {офицера|офицер}. = My sister married an officer.
 Олег хочет жениться на {студентке|студентка}. = Oleg wants to marry a student.
-Марина вышла замуж за {соседа|сосед}. = Marina married a neighbour.
+Марина вышла замуж за {соседа|сосед}. = Marina married a neighbor.
 Он женился на {подруге|подруга} сестры. = He married a friend of his sister's.
 Она выходит замуж за {моряка|моряк}. = She is marrying a sailor.
 Дедушка женился на {бабушке|бабушка} в 1960 году. = Grandfather married Grandmother in 1960.
@@ -313,7 +313,7 @@
 Жених и невеста очень {счастливые|счастливый}. = The bride and groom are very happy.
 Это был {счастливый|счастливый} день. = It was a happy day.
 Почему ты сегодня такой {сердитый|сердитый}? = Why are you so cross today?
-У нашей соседки {грубый|грубый} голос. = Our neighbour has a rough voice.
+У нашей соседки {грубый|грубый} голос. = Our neighbor has a rough voice.
 Его сестра — очень {умная|умный} девушка. = His sister is a very clever girl.
 Это {глупый|глупый} вопрос. = That is a silly question.
 Какая {скучная|скучный} вечеринка! = What a boring party!

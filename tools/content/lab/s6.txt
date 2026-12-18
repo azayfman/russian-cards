@@ -85,7 +85,7 @@
 Тётя и дядя {работают|работать} в поликлинике. = My aunt and uncle work at a clinic.
 Я {работаю|работать} в городе. = I work in town.
 Вы {работаете|работать} завтра? = Are you working tomorrow?
-Мама {работает|работать} в школе. = Mum works at a school.
+Мама {работает|работать} в школе. = Mom works at a school.
 Кто {работает|работать} ночью? = Who works at night?
 Бабушка не {работает|работать}. = Grandmother does not work.
 Мои родители {работают|работать} в поликлинике. = My parents work at a clinic.
@@ -123,7 +123,7 @@
 {Тот} завод работает ночью. = That factory works at night.
 {Та} деревня очень далеко. = That village is very far away.
 {То} здание — аптека. = That building is a pharmacy.
-{Те} люди — наши соседи. = Those people are our neighbours.
+{Те} люди — наши соседи. = Those people are our neighbors.
 Не этот автобус, а {тот}. = Not this bus, that one.
 Не эта книга, а {та}. = Not this book, that one.
 Не это письмо, а {то}. = Not this letter, that one.
@@ -182,7 +182,7 @@
 Бабушка живёт в {деревне|деревня}. = Grandmother lives in a village.
 Тётя работает в {аптеке|аптека}. = My aunt works at a pharmacy.
 Отец работает на {заводе|завод}. = Father works at a factory.
-Мама сейчас на {работе|работа}. = Mum is at work now.
+Мама сейчас на {работе|работа}. = Mom is at work now.
 Дядя был в {поликлинике|поликлиника}. = My uncle was at the clinic.
 Вчера мы были в {Москве|Москва}. = Yesterday we were in Moscow.
 Дедушка живёт в этом {доме|дом}. = Grandfather lives in this house.
@@ -193,7 +193,7 @@
 Утром он был в {библиотеке|библиотека}. = In the morning he was at the library.
 Мы живём в новой {квартире|квартира}. = We live in a new apartment.
 Ночью он был на {работе|работа}. = At night he was at work.
-Позавчера они были в {театре|театр}. = The day before yesterday they were at the theatre.
+Позавчера они были в {театре|театр}. = The day before yesterday they were at the theater.
 Бабушка работает в {поликлинике|поликлиника}. = Grandmother works at a clinic.
 Дядя был на {работе|работа}. = My uncle was at work.
 Мы были в {аптеке|аптека}. = We were at the pharmacy.
@@ -201,7 +201,7 @@
 
 # blizko | Близко, далеко, недалеко | {Близко} near, {далеко} far, {недалеко} not far. | близко, далеко, недалеко
 Аптека {близко|-|далеко}: вот она, рядом. = The pharmacy is near: there it is, right beside us.
-Деревня {далеко}: сто километров. = The village is far: a hundred kilometres.
+Деревня {далеко}: сто километров. = The village is far: a hundred kilometers.
 Завод {недалеко|-|далеко}, можно идти пешком. = The factory is not far; you can walk.
 Поликлиника очень {близко}, две минуты. = The clinic is very near, two minutes.
 Москва {далеко}, надо лететь. = Moscow is far; you have to fly.
@@ -209,7 +209,7 @@
 Мой дом {близко|-|далеко}, вон он. = My house is near, there it is.
 Это очень {далеко}: пять часов на поезде. = That is very far: five hours by train.
 Школа {недалеко|-|далеко}: десять минут пешком. = The school is not far: ten minutes on foot.
-Как {далеко} этот город? — Двести километров. = How far is this town? — Two hundred kilometres.
+Как {далеко} этот город? — Двести километров. = How far is this town? — Two hundred kilometers.
 
 # kazhetsya | Кажется, конечно, наверное | {Кажется} it seems; {конечно} of course; {наверное} probably. | кажется, конечно, наверное
 Ты знаешь, где аптека? — {Конечно}, знаю: я там работаю! = Do you know where the pharmacy is? — Of course I do: I work there!

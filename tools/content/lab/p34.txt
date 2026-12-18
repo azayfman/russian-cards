@@ -9,7 +9,7 @@
 ? [infer] Which review tells a buyer most about the kettle, and why?
 + The third: it covers half a year of use, with strengths, faults and how the shop behaved. // «Пользуюсь полгода», and both sides are weighed.
 ~ The third, because it is the most detailed. // True, but its value lies in the length of use and its balance.
-- The first, because it gives the kettle the highest mark and praises everything about it warmly. // It was written on the day the kettle arrived.
+- The first, because it gives the kettle the highest rating and praises everything about it warmly. // It was written on the day the kettle arrived.
 x The second, because it is the angriest. // Anger is not information, though its facts matter.
 ^ Пользуюсь полгода
 ? [infer] What weakness do two of the reviews agree on?

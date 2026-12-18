@@ -8,7 +8,7 @@
 Дверь {открывается|открывать / открываться} очень тихо. = The door opens very quietly.
 Старшина {открывает|открывать / открываться} дверь казармы. = The first sergeant opens the barracks door.
 Утром я {умываюсь|умывать / умываться} холодной водой. = In the morning I wash with cold water.
-Мама {умывает|умывать / умываться} ребёнка. = Mum is washing the child's face.
+Мама {умывает|умывать / умываться} ребёнка. = Mom is washing the child's face.
 Фильм {начался|начать / начаться} в семь часов. = The film began at seven o'clock.
 Она {начала|начать / начаться} службу в прошлом году. = She began her service last year.
 Экзамен {закончился|закончить / закончиться} в час. = The exam ended at one.
@@ -101,7 +101,7 @@
 Какое звание у {прапорщика|прапорщик}? = What rank does the warrant officer hold?
 Номер нашей {части|часть} — сорок пять. = The number of our unit is forty-five.
 Начало {урока|урок} — в девять часов. = The lesson starts at nine o'clock.
-Это центр {города|город}. = This is the centre of the town.
+Это центр {города|город}. = This is the center of the town.
 Вот фотография моего {брата|брат}. = Here is a photograph of my brother.
 Это машина {командира|командир}. = This is the commander's car.
 Это кабинет {генерала|генерал}. = This is the general's office.
@@ -114,7 +114,7 @@
 Окна {казармы|казарма} выходят на север. = The barracks windows face north.
 Дверь {штаба|штаб} закрыта. = The door of the headquarters is shut.
 Это оружие {взвода|взвод}. = These are the platoon's weapons.
-Длина {винтовки|винтовка} — один метр. = The rifle is one metre long.
+Длина {винтовки|винтовка} — один метр. = The rifle is one meter long.
 Это книга нашего {преподавателя|преподаватель}. = This is our teacher's book.
 Вот адрес {института|институт}. = Here is the address of the institute.
 Командир {корабля|корабль} — капитан. = The commander of the ship is a captain.
@@ -135,7 +135,7 @@
 До {отбоя|отбой} ещё час. = It is still an hour until lights out.
 До {подъёма|подъём} все спят. = Until reveille everyone sleeps.
 До {казармы|казарма} идти пять минут. = It is a five-minute walk to the barracks.
-До {полигона|полигон} сорок километров. = It is forty kilometres to the training ground.
+До {полигона|полигон} сорок километров. = It is forty kilometers to the training ground.
 Мы работали до {вечера|вечер}. = We worked until evening.
 Солдаты стреляли до {утра|утро}. = The soldiers were firing until morning.
 Магазин закрыт до {понедельника|понедельник}. = The store is closed until Monday.
@@ -149,7 +149,7 @@
 Я служу до {июля|июль}. = I serve until July.
 До {января|январь} ещё три месяца. = It is still three months until January.
 До {экзамена|экзамен} осталась неделя. = A week is left until the exam.
-От казармы до {столовой|столовая} сто метров. = From the barracks to the mess hall it is a hundred metres.
+От казармы до {столовой|столовая} сто метров. = From the barracks to the mess hall it is a hundred meters.
 До {урока|урок} я всегда пью чай. = Before the lesson I always drink tea.
 
 # gen.posle | После + genitive | {После} means after and takes the genitive: {после занятия}, {после службы}, {после обеда}.
@@ -286,7 +286,7 @@
 Он начал {службу|служба} в сентябре. = He began his service in September.
 Мы закончили {работу|работа} в пять. = We finished work at five.
 Курсанты убирают {казарму|казарма}. = The cadets are cleaning the barracks.
-Мама умывает {дочь|дочь}. = Mum is washing her daughter's face.
+Мама умывает {дочь|дочь}. = Mom is washing her daughter's face.
 Сержант учит {солдата|солдат} стрелять. = The sergeant is teaching the soldier to shoot.
 Он открыл {тетрадь|тетрадь} и начал писать. = He opened the notebook and began to write.
 Старшина закрыл {комнату|комната}. = The first sergeant locked the room.

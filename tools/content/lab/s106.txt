@@ -18,7 +18,7 @@
 Открытие {рентгена|рентген} изменило медицину. = The discovery of X-rays changed medicine.
 Больному сделали анализ {крови|кровь}. = The patient was given a blood test.
 Хирург сделал операцию {ребёнку|ребёнок}. = The surgeon operated on the child.
-Учёные трудятся на благо {общества|общество}. = Scientists labour for the good of society.
+Учёные трудятся на благо {общества|общество}. = Scientists labor for the good of society.
 Полёт на {Луну|Луна} длился три дня. = The flight to the Moon lasted three days.
 Многое зависит от образа {жизни|жизнь}. = Much depends on one's way of life.
 Врач предупредил больного об {операции|операция}. = The doctor warned the patient about the operation.
@@ -77,7 +77,7 @@
 Результат анализа оказался {отрицательным|отрицательный}. = The result of the test turned out to be negative.
 Это исследование считается {важным|важный}. = This study is considered important.
 Рентген стал главным {открытием|открытие} века. = The X-ray became the chief discovery of the century.
-Освоение Луны кажется {возможным|возможный}. = The colonisation of the Moon seems possible.
+Освоение Луны кажется {возможным|возможный}. = The colonization of the Moon seems possible.
 Операция оказалась {трудной|трудный}. = The operation turned out to be difficult.
 Моя сестра хочет стать {учёным|учёный}. = My sister wants to become a scientist.
 Белок является важным {источником|источник} энергии. = Protein is an important source of energy.

@@ -9,11 +9,11 @@
 Он {вышел} из машины и закрыл дверь. = He got out of the car and closed the door.
 Механик {пришёл|-|вошёл, отошёл, дошёл} на работу в восемь часов. = The mechanic came to work at eight o'clock.
 Начальник уже {ушёл|-|пришёл, вошёл, подошёл}: его нет в кабинете. = The boss has already left: he is not in his office.
-Полицейский {подошёл} к водителю и попросил права'. = The policeman went up to the driver and asked for his licence.
+Полицейский {подошёл} к водителю и попросил права'. = The policeman went up to the driver and asked for his license.
 Он {отошёл} от машины на два шага. = He stepped two paces away from the car.
 Мальчик {перешёл} через дорогу по переходу. = The boy crossed the road at the crossing.
 Турист {прошёл|-|вошёл, отошёл, зашёл} через парк к реке. = The tourist walked through the park to the river.
-Сосед {зашёл|-|отошёл, перешёл, дошёл} к нам за солью. = A neighbour dropped in on us for some salt.
+Сосед {зашёл|-|отошёл, перешёл, дошёл} к нам за солью. = A neighbor dropped in on us for some salt.
 Он {дошёл} до перекрёстка и повернул направо. = He walked as far as the intersection and turned right.
 
 # pref.f | Which prefix: she on foot | The same ten prefixes with {шла}: {пришла}, {ушла}, {вошла}, {вышла}, {подошла}, {отошла}, {перешла}, {прошла}, {зашла}, {дошла}. | пришла, ушла, вошла, вышла, подошла, отошла, перешла, прошла, зашла, дошла
@@ -25,7 +25,7 @@
 Она {дошла} до остановки за пять минут. = She got to the stop in five minutes.
 Учительница {вошла|-|отошла, подошла, дошла} в класс. = The teacher came into the classroom.
 Она {вышла} из автобуса на площади. = She got off the bus at the square.
-Мама {пришла|-|вошла, подошла, перешла} с работы поздно. = Mum came home from work late.
+Мама {пришла|-|вошла, подошла, перешла} с работы поздно. = Mom came home from work late.
 Сестра {ушла} в автосервис час назад. = My sister left for the garage an hour ago.
 Она {подошла} к светофору и остановилась. = She came up to the traffic light and stopped.
 Бабушка {перешла} дорогу очень медленно. = Grandmother crossed the road very slowly.
@@ -46,7 +46,7 @@
 Он {подъехал|-|въехал, отъехал, переехал} к дому и остановился. = He drove up to the house and stopped.
 Внедорожник {въехал|-|подъехал, отъехал, доехал} во двор. = The off-road vehicle drove into the yard.
 Таксист {доехал} до аэропорта за сорок минут. = The taxi driver got to the airport in forty minutes.
-Сосед {заехал|-|въехал, отъехал, переехал} за мной в семь утра. = My neighbour called for me at seven in the morning.
+Сосед {заехал|-|въехал, отъехал, переехал} за мной в семь утра. = My neighbor called for me at seven in the morning.
 
 # pref.prep | The preposition that goes with the prefix | {войти в} + acc., {выйти из} + gen., {подойти к} + dat., {отойти от} + gen., {перейти через} + acc., {пройти мимо} + gen., {дойти до} + gen. | в, из, к, от, через, мимо, до
 Он вошёл {в} автосервис. = He went into the garage.
@@ -130,7 +130,7 @@
 Ты уже {уезжаешь|уезжать / уехать}? Посиди ещё немного! = Are you leaving already? Stay a little longer!
 Они {уехали|уезжать / уехать} час назад. = They left an hour ago.
 {Заходите|заходить / зайти} к нам, когда будете в городе! = Drop in on us when you are in town!
-Он {отъехал|отъезжать / отъехать} от дома и вспомнил, что забыл права'. = He drove away from the house and remembered that he had forgotten his licence.
+Он {отъехал|отъезжать / отъехать} от дома и вспомнил, что забыл права'. = He drove away from the house and remembered that he had forgotten his license.
 
 # pref.fut | Приеду, уйду, перейду | Perfective, so the endings mean the future: {приеду}, {уедешь}, {перейдёт}, {пройдём}, {зайдёте}, {дойдут}.
 Я {приеду|приехать} в субботу. = I will arrive on Saturday.
@@ -177,7 +177,7 @@
 # vodit | Водить or вести машину | {Вести} is driving now, in one direction. {Водить} is driving in general, as a skill or habit.
 Мой отец {водит|водить / вести} машину тридцать лет. = My father has been driving for thirty years.
 Сейчас машину {ведёт|водить / вести} мой брат. = My brother is driving the car right now.
-Ты {водишь|водить / вести} машину? — Да, у меня есть права'. = Do you drive? — Yes, I have a licence.
+Ты {водишь|водить / вести} машину? — Да, у меня есть права'. = Do you drive? — Yes, I have a license.
 Посмотри, кто сейчас {ведёт|водить / вести} этот автобус! = Look who is driving this bus right now!
 Я {вожу|водить / вести} машину с восемнадцати лет. = I have been driving since I was eighteen.
 Осторожно, я {веду|водить / вести} машину и не могу говорить по телефону. = Careful, I am driving and can't talk on the phone.
@@ -227,7 +227,7 @@
 Я пошёл в магазин за {хлебом|хлеб}. = I went to the store for bread.
 Он поехал на заправку за {бензином|бензин}. = He drove to the gas station for gas.
 Она зашла в аптеку за {лекарством|лекарство}. = She dropped into the pharmacy for medicine.
-Он зашёл к соседу за {солью|соль}. = He dropped in on his neighbour for salt.
+Он зашёл к соседу за {солью|соль}. = He dropped in on his neighbor for salt.
 Во время {поездки|поездка} машина сломалась. = During the trip the car broke down.
 Во время {аварии|авария} никто не получил травм. = No one was injured in the accident.
 Во время {движения|движение} нельзя говорить по телефону. = You may not talk on the phone while driving.

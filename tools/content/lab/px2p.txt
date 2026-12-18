@@ -3,7 +3,7 @@
 Прошло несколько лет, и картина оказалась сложнее. Опросы показывают, что довольны прежде всего те, у кого есть отдельная комната и взрослые дети. Молодые специалисты, которые снимают жильё вдвоём или втроём, работают на кухне и признаются, что их рабочий день теперь не заканчивается никогда. Новичкам труднее всего: то, чему раньше учились, просто сидя рядом с опытным коллегой, теперь приходится выяснять в переписке.
 Работодатели тоже пересматривают расчёты. Экономия на аренде реальна, но некоторые руководители жалуются, что новых идей стало меньше: по видеосвязи обсуждают то, что стоит в плане, а случайный разговор у кофейного автомата не запланируешь.
 Не случайно всё больше компаний выбирают смешанный график — два-три дня в офисе. Его часто представляют как компромисс. Точнее было бы назвать это признанием: ни одна из двух моделей не оправдала тех надежд, которые на неё возлагали.
-= When companies moved their staff to remote work en masse, it seemed to many that everyone had won. The employee does not spend two hours a day travelling, the employer saves on office rent, and the city breathes more freely without morning traffic jams.
+= When companies moved their staff to remote work en masse, it seemed to many that everyone had won. The employee does not spend two hours a day traveling, the employer saves on office rent, and the city breathes more freely without morning traffic jams.
 = Several years have passed, and the picture has turned out to be more complicated. Surveys show that those who are satisfied are above all people who have a separate room and grown-up children. Young specialists who rent accommodation in twos or threes work in the kitchen and admit that their working day now never ends. Newcomers have it hardest of all: what used to be learned simply by sitting next to an experienced colleague now has to be found out by correspondence.
 = Employers too are revising their calculations. The saving on rent is real, but some managers complain that there are fewer new ideas: on video calls people discuss what is in the plan, and a chance conversation at the coffee machine cannot be scheduled.
 = It is no accident that more and more companies are choosing a mixed schedule: two or three days in the office. It is often presented as a compromise. It would be more accurate to call it an admission: neither of the two models has justified the hopes that were placed in it.
@@ -15,7 +15,7 @@
 x Remote work is good for everyone concerned. // That is the first impression the column sets out to correct.
 ^ картина оказалась сложнее | ни одна из двух моделей не оправдала тех надежд, которые на неё возлагали
 ? [infer] According to the column, what chiefly decides whether an employee likes working at home?
-+ Living conditions and stage of life, more than the job itself. // The satisfied have a separate room and grown children; the young share flats and work in the kitchen.
++ Living conditions and stage of life, more than the job itself. // The satisfied have a separate room and grown children; the young share apartments and work in the kitchen.
 ~ Whether there is a quiet place to work. // True, but the text also points to age and experience.
 - The length of the journey to the office, which differs greatly from one employee to another. // The saved journey is the same for all and does not explain the difference.
 x The employer's saving on rent. // That concerns the employer, not the employee's satisfaction.
@@ -44,12 +44,12 @@ x They are not allowed to work remotely. // They do work remotely; that is the d
 Цифры на первый взгляд впечатляют: за десять лет в провинцию приехали десятки тысяч медиков. Но исследование, проведённое в четырёх регионах, показало, что через год после окончания контракта на месте остаётся меньше трети участников. Остальные возвращаются в крупные города — как правило, уже с семьёй и опытом, который там ценится.
 Почему они уезжают? Сами врачи реже всего называют зарплату. Чаще говорят о другом: в районной больнице нет оборудования, чтобы лечить так, как их учили; не у кого спросить совета в трудном случае; жене или мужу негде работать, а детям негде учиться после девятого класса.
 Получается, что миллион решает ту задачу, которую легко измерить, — привезти врача. Удержать его могут только дорога, школа и томограф, а это уже совсем другие деньги и совсем другие министерства. Авторы исследования осторожно замечают, что программу стоит не отменять, а перестать считать её достаточной.
-= Ten years ago the state began paying young doctors a million roubles for moving to a village or a small town. There is one condition: to work there for five years. At the time the programme was called a solution to the staffing problem. Today its results are judged with more reserve.
+= Ten years ago the state began paying young doctors a million rubles for moving to a village or a small town. There is one condition: to work there for five years. At the time the program was called a solution to the staffing problem. Today its results are judged with more reserve.
 = At first sight the figures impress: over ten years tens of thousands of medical staff came to the provinces. But a study carried out in four regions showed that a year after the contract ends fewer than a third of the participants remain in place. The rest return to the big cities, as a rule already with a family and with experience that is valued there.
 = Why do they leave? The doctors themselves mention salary least often. More often they speak of other things: the district hospital has no equipment for treating patients the way they were taught; there is no one to ask for advice in a difficult case; a wife or husband has nowhere to work, and the children have nowhere to study after the ninth year.
-= It turns out that the million solves the task that is easy to measure: bringing a doctor in. Only a road, a school and a scanner can keep him there, and that is quite different money and quite different ministries. The authors of the study cautiously note that the programme should not be abolished; rather, people should stop considering it sufficient.
+= It turns out that the million solves the task that is easy to measure: bringing a doctor in. Only a road, a school and a scanner can keep him there, and that is quite different money and quite different ministries. The authors of the study cautiously note that the program should not be abolished; rather, people should stop considering it sufficient.
 * переезд — move, relocation; условие — condition; отработать — to work (a set term); кадровый — staffing; сдержанно — with reserve; на первый взгляд — at first sight; впечатлять — to impress; провинция — the provinces; исследование — study; контракт — contract; треть — a third; как правило — as a rule; цениться — to be valued; оборудование — equipment; лечить — to treat; совет — advice; случай — case; измерить — to measure; удержать — to keep, retain; томограф — scanner; осторожно — cautiously; отменять — to abolish; достаточный — sufficient
-? [main] What is the article's assessment of the programme?
+? [main] What is the article's assessment of the program?
 + It succeeds in bringing doctors in but cannot by itself make them stay. // «Привезти врача» is the measurable task it solves; retaining needs other things.
 ~ Its results are a good deal less impressive than the headline figures suggest. // True, but the article explains exactly where it works and where it does not.
 - It has failed and should be abolished. // The study's authors say it should not be abolished.
@@ -59,11 +59,11 @@ x It has solved the shortage of rural doctors. // Fewer than a third stay after 
 + It would miss the point: doctors leave for reasons other than pay. // «Реже всего называют зарплату»; equipment, colleagues, jobs and schools are what they name.
 ~ It would probably not change much. // True, but the article supplies the reason.
 - It would keep most doctors in place, since salary is the main reason they leave. // Salary is the reason named least often.
-x It is what the study's authors recommend. // They recommend not treating the programme as sufficient.
+x It is what the study's authors recommend. // They recommend not treating the program as sufficient.
 ^ Сами врачи реже всего называют зарплату
 ? [infer] Why does the author write «совсем другие министерства»?
 + Because keeping doctors depends on roads and schools, which lie outside health policy. // Road, school and scanner are named just before.
-~ Because the problem is bigger than one programme. // True, but the phrase points to who would have to act.
+~ Because the problem is bigger than one program. // True, but the phrase points to who would have to act.
 - Because the health ministry refused to pay. // No refusal is mentioned.
 x Because other ministries also pay doctors a million. // Nothing of the kind is said.
 ^ Удержать его могут только дорога, школа и томограф
@@ -74,10 +74,10 @@ x Because other ministries also pay doctors a million. // Nothing of the kind is
 x A permanent post in the district hospital, which most of them keep. // They leave it.
 ^ как правило, уже с семьёй и опытом, который там ценится
 ? [tone] How do the study's authors present their conclusion?
-+ Guardedly, as a change of expectations and not as a verdict on the programme. // «Осторожно замечают».
-~ Without calling for the programme to end. // True, but the manner, cautious, is what the question asks.
++ Guardedly, as a change of expectations and not as a verdict on the program. // «Осторожно замечают».
+~ Without calling for the program to end. // True, but the manner, cautious, is what the question asks.
 - As a sharp attack on the government, which is accused of wasting public money. // «Осторожно» excludes sharpness.
-x With enthusiasm for the programme's success. // The reserve of the whole article contradicts this.
+x With enthusiasm for the program's success. // The reserve of the whole article contradicts this.
 ^ Авторы исследования осторожно замечают
 
 @ Самокат как зеркало | комментарий | The scooter as a mirror
@@ -86,14 +86,14 @@ x With enthusiasm for the programme's success. // The reserve of the whole artic
 Отсюда следует неудобный вывод. Запретив самокаты, город вернёт пешеходам тротуар, но не решит ту задачу, которую они решали. Часть людей снова сядет за руль, и пробок станет больше.
 Есть города, которые пошли другим путём: ограничили скорость, выделили полосы, обязали компании автоматически замедлять самокаты в людных местах. Травм там стало меньше, хотя и не так резко, как после запрета.
 Самокат, в сущности, работает как зеркало: он показывает, где городу не хватает транспорта. Разбить зеркало можно. Только лицо от этого не изменится.
-= In a single summer electric scooters turned from an amusement into a city problem. The number of injuries has tripled, pedestrians demand that scooters be removed from the pavements, and several cities have already introduced a complete ban on hiring them in the centre.
-= A ban is an understandable and quick solution. But it is worth looking at who takes a scooter and why. According to the hire companies, the average trip lasts eleven minutes and begins at a metro station. This is not a pleasure ride; it is the "last kilometre": the way from the metro to home or office, for which the bus is too infrequent and a taxi too expensive. In other words, the scooter has filled a gap left by city transport.
-= An awkward conclusion follows from this. By banning scooters a city will give the pavement back to pedestrians but will not solve the problem that the scooters were solving. Some people will get behind the wheel again, and there will be more traffic jams.
+= In a single summer electric scooters turned from an amusement into a city problem. The number of injuries has tripled, pedestrians demand that scooters be removed from the sidewalks, and several cities have already introduced a complete ban on hiring them in the center.
+= A ban is an understandable and quick solution. But it is worth looking at who takes a scooter and why. According to the hire companies, the average trip lasts eleven minutes and begins at a metro station. This is not a pleasure ride; it is the "last kilometer": the way from the metro to home or office, for which the bus is too infrequent and a taxi too expensive. In other words, the scooter has filled a gap left by city transport.
+= An awkward conclusion follows from this. By banning scooters a city will give the sidewalk back to pedestrians but will not solve the problem that the scooters were solving. Some people will get behind the wheel again, and there will be more traffic jams.
 = There are cities that have taken another path: they limited speed, marked out lanes, and obliged the companies to slow scooters automatically in crowded places. Injuries there have fallen, though not as sharply as after a ban.
 = The scooter, in essence, works like a mirror: it shows where the city lacks transport. You can break the mirror. Only the face will not change because of that.
-* электросамокат — electric scooter; превратиться — to turn into; развлечение — amusement; травма — injury; втрое — threefold; пешеход — pedestrian; тротуар — pavement; запрет — ban; прокат — hire; поездка — trip; прогулка — pleasure ride, stroll; иначе говоря — in other words; заполнить — to fill; пустота — gap, emptiness; вывод — conclusion; сесть за руль — to get behind the wheel; пробка — traffic jam; ограничить — to limit; выделить полосу — to mark out a lane; обязать — to oblige; замедлять — to slow down; людный — crowded; резко — sharply; в сущности — in essence; зеркало — mirror; разбить — to break; не хватать — to be lacking
+* электросамокат — electric scooter; превратиться — to turn into; развлечение — amusement; травма — injury; втрое — threefold; пешеход — pedestrian; тротуар — sidewalk; запрет — ban; прокат — hire; поездка — trip; прогулка — pleasure ride, stroll; иначе говоря — in other words; заполнить — to fill; пустота — gap, emptiness; вывод — conclusion; сесть за руль — to get behind the wheel; пробка — traffic jam; ограничить — to limit; выделить полосу — to mark out a lane; обязать — to oblige; замедлять — to slow down; людный — crowded; резко — sharply; в сущности — in essence; зеркало — mirror; разбить — to break; не хватать — to be lacking
 ? [main] What is the author's position on banning scooters?
-+ A ban treats the symptom: it frees the pavements but leaves the transport gap that made scooters necessary. // «Не решит ту задачу, которую они решали».
++ A ban treats the symptom: it frees the sidewalks but leaves the transport gap that made scooters necessary. // «Не решит ту задачу, которую они решали».
 ~ A ban is not the best solution. // True, but the author explains what it fails to solve.
 - A ban is wrong because scooters are safe: the injuries the city counted were caused by careless drivers, not by riders. // The author accepts that injuries tripled.
 x A ban is the only responsible answer. // The author calls its consequences «неудобный вывод» and prefers to look deeper.
@@ -128,11 +128,11 @@ x Because buses would be withdrawn. // Nothing is said about withdrawing buses.
 Для жителей окрестных посёлков туризм стал спасением. Закрывшийся рыбный завод оставил без работы половину взрослых; теперь они сдают комнаты, возят гостей на катерах и продают копчёную рыбу. Местный бюджет вырос в несколько раз.
 У этой истории есть и другая сторона. Очистные сооружения, построенные для посёлка в пять тысяч жителей, летом принимают стоки от ста тысяч. Учёные, которые наблюдают за озером тридцать лет, отмечают, что у южного берега вода мутнеет, а водоросли, которых раньше здесь не было, уже занимают десятки гектаров. По их словам, озеро пока справляется, но запас прочности не бесконечен.
 Областные власти обещают новую дорогу, которая сократит путь из города вдвое, уже через два года. Новые очистные сооружения обещаны только к концу десятилетия. Экологи обращают внимание на эти сроки: несколько лет гостей будет ещё больше, а очищать воду будут по-прежнему старые сооружения.
-= As recently as fifteen years ago it was mainly fishermen and the occasional tourist with a tent who came to Lake Svetloye. Today as many as a million people come here in a season, and along the southern shore hotels, cafés and car parks stretch almost without a break.
+= As recently as fifteen years ago it was mainly fishermen and the occasional tourist with a tent who came to Lake Svetloye. Today as many as a million people come here in a season, and along the southern shore hotels, cafés and parking lots stretch almost without a break.
 = For the residents of the surrounding settlements tourism has been a salvation. The fish factory that closed left half the adults without work; now they let rooms, take guests out on motorboats and sell smoked fish. The local budget has grown several times over.
 = This story has another side too. The treatment works, built for a settlement of five thousand inhabitants, in summer receive the sewage of a hundred thousand. Scientists who have been observing the lake for thirty years note that near the southern shore the water is growing turbid, and algae that were not here before already cover dozens of hectares. In their words, the lake is coping for now, but its margin of safety is not infinite.
 = The regional authorities promise a new road, which will halve the journey from the city, as early as two years from now. New treatment works are promised only by the end of the decade. Ecologists draw attention to these dates: for several years there will be still more guests, while the water will be treated by the old works as before.
-* в основном — mainly; рыбак — fisherman; палатка — tent; вдоль — along; тянуться — to stretch; стоянка — car park; окрестный — surrounding; посёлок — settlement; спасение — salvation; катер — motorboat; копчёный — smoked; очистные сооружения — treatment works; стоки — sewage; мутнеть — to grow turbid; водоросли — algae; гектар — hectare; справляться — to cope; запас прочности — margin of safety; бесконечный — infinite; десятилетие — decade; срок — date, deadline; сократить — to shorten; эколог — ecologist; обращать внимание — to draw attention
+* в основном — mainly; рыбак — fisherman; палатка — tent; вдоль — along; тянуться — to stretch; стоянка — parking lot; окрестный — surrounding; посёлок — settlement; спасение — salvation; катер — motorboat; копчёный — smoked; очистные сооружения — treatment works; стоки — sewage; мутнеть — to grow turbid; водоросли — algae; гектар — hectare; справляться — to cope; запас прочности — margin of safety; бесконечный — infinite; десятилетие — decade; срок — date, deadline; сократить — to shorten; эколог — ecologist; обращать внимание — to draw attention
 ? [main] What is the central problem the overview describes?
 + The tourism that rescued the local economy is outgrowing the lake's ability to absorb it. // Salvation for the settlements; works built for five thousand serving a hundred thousand.
 ~ The lake is being damaged by too many visitors. // True, but it leaves out why nobody wants the visitors gone.
@@ -149,7 +149,7 @@ x The treatment works will never be built. // They are promised by the end of th
 + Still within its limits, but visibly under strain and with no guarantee for the future. // «Пока справляется, но запас прочности не бесконечен».
 ~ Worsening from one season to the next. // True, but they also say it is coping for now.
 - Already beyond any hope of recovery. // «Пока справляется».
-x Healthy and unchanged, whatever the local people may say about the colour of the water. // The water is turbid and new algae cover dozens of hectares.
+x Healthy and unchanged, whatever the local people may say about the color of the water. // The water is turbid and new algae cover dozens of hectares.
 ^ озеро пока справляется, но запас прочности не бесконечен
 ? [infer] What do the two promised dates show about the authorities' priorities?
 + Easier access for visitors comes first, and protecting the lake comes years later. // The road in two years; the treatment works «только к концу десятилетия».
@@ -170,17 +170,17 @@ x Fishing in the lake was banned. // A factory closed; no ban is mentioned.
 Проблема была бы меньше, если бы старые способы остались. Но окна в учреждениях закрываются именно потому, что «все уже перешли в онлайн». Возникает замкнутый круг: чем удобнее система для большинства, тем труднее жить меньшинству.
 На практике выход находят сами люди: за бабушку справку заказывает внучка, за соседа — сосед. Это работает, но означает, что пожилой человек отдаёт другому свои пароли и вместе с ними — самостоятельность.
 Никто не предлагает возвращать очереди. Речь о другом: систему стоит оценивать не только по скорости, но и по тому, кого она оставляет за дверью.
-= The transfer of public services into electronic form is generally considered a success story. A certificate for which people used to queue for half a day is now obtained in a few minutes without leaving home. There are fewer officials, and fewer mistakes too.
+= The transfer of public services into electronic form is generally considered a success story. A certificate for which people used to line for half a day is now obtained in a few minutes without leaving home. There are fewer officials, and fewer mistakes too.
 = However, this success is measured by those who use the services. Those who do not use them are invisible to the statistics. And meanwhile, according to a recent survey, every fifth resident of the country over sixty-five has never once logged in to the portal. Some do not trust the internet, others have no smartphone, and others still simply find it hard to make sense of a menu that changes every year.
 = The problem would be smaller if the old ways had remained. But the counters in offices are closing precisely because "everyone has already moved online". A vicious circle arises: the more convenient the system is for the majority, the harder life is for the minority.
-= In practice people find the way out themselves: a granddaughter orders the certificate for her grandmother, one neighbour for another. This works, but it means that an elderly person hands over his passwords to someone else and, along with them, his independence.
-= No one is proposing to bring back the queues. The point is something else: the system should be judged not only by its speed but also by whom it leaves outside the door.
-* государственные услуги — public services; электронный — electronic; принято считать — is generally considered; справка — certificate; очередь — queue; чиновник — official; измерять — to measure; статистика — statistics; опрос — survey; портал — portal; доверять — to trust; разобраться — to make sense of; способ — way, method; учреждение — office, institution; замкнутый круг — vicious circle; большинство — majority; меньшинство — minority; на практике — in practice; выход — way out; пароль — password; самостоятельность — independence; речь о другом — the point is something else; оценивать — to judge
+= In practice people find the way out themselves: a granddaughter orders the certificate for her grandmother, one neighbor for another. This works, but it means that an elderly person hands over his passwords to someone else and, along with them, his independence.
+= No one is proposing to bring back the lines. The point is something else: the system should be judged not only by its speed but also by whom it leaves outside the door.
+* государственные услуги — public services; электронный — electronic; принято считать — is generally considered; справка — certificate; очередь — line; чиновник — official; измерять — to measure; статистика — statistics; опрос — survey; портал — portal; доверять — to trust; разобраться — to make sense of; способ — way, method; учреждение — office, institution; замкнутый круг — vicious circle; большинство — majority; меньшинство — minority; на практике — in practice; выход — way out; пароль — password; самостоятельность — independence; речь о другом — the point is something else; оценивать — to judge
 ? [main] What is the article's main argument?
 + Digital services are a real success whose measure ignores those they exclude, chiefly the old. // Success is granted in the first paragraph; the blind spot is named in the second and the last.
 ~ Digital public services leave many elderly people behind. // True, but the article's point is about how success is measured.
 - Digital public services have failed. // The author accepts the gains in speed and accuracy.
-x Queues should be brought back. // «Никто не предлагает возвращать очереди».
+x Lines should be brought back. // «Никто не предлагает возвращать очереди».
 ^ успех этот измеряют по тем, кто услугами пользуется | систему стоит оценивать не только по скорости, но и по тому, кого она оставляет за дверью
 ? [infer] What is the «замкнутый круг»?
 + As the majority goes online, counters close, which makes life harder for those who cannot follow. // Counters close «потому, что все уже перешли в онлайн».
@@ -197,8 +197,8 @@ x The certificate is not valid. // The text says the arrangement works.
 ? [purpose] Why does the author write «никто не предлагает возвращать очереди»?
 + To head off the objection that criticism means wanting the old system back. // It is followed at once by «речь о другом».
 ~ To make clear what is not being proposed. // True, but the sentence is there to protect the real proposal.
-- To show that queues were better after all. // The author calls the old queues half a day long.
-x To accuse officials of wanting queues. // No one is accused.
+- To show that lines were better after all. // The author calls the old lines half a day long.
+x To accuse officials of wanting lines. // No one is accused.
 ^ Никто не предлагает возвращать очереди
 ? [infer] Why does the author say the statistics «не видят» some people?
 + Counts of satisfied users cannot include those who never log in. // Success is measured «по тем, кто услугами пользуется».
@@ -238,7 +238,7 @@ x Neutral: it simply reports how the film was advertised in the city. // No actu
 ? [infer] How does the critic treat the argument of Somov's admirers?
 + Grants it in principle, then defeats it with the director's own earlier work. // «Возразить трудно — если бы не…»
 ~ Disagrees with it in the end. // True, but only after conceding the principle.
-- Accepts it fully, and apologises to the director for having misjudged his method at first. // The concession is immediately withdrawn by «если бы не».
+- Accepts it fully, and apologizes to the director for having misjudged his method at first. // The concession is immediately withdrawn by «если бы не».
 x Ignores it altogether. // A whole paragraph answers it.
 ^ Возразить трудно — если бы не его же ранняя «Переправа»
 ? [detail] What does the critic praise without reservation?

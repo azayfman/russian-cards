@@ -8,7 +8,7 @@ x They have refused all contact.
 ! «Только освобождение женщин и детей» narrows the talks to one subject and passes over the plane and the money in silence.
 
 [detail] При взрыве в торговом центре пострадали семь человек. Погибших нет. Ответственность за взрыв пока никто на себя не взял.
-= Seven people were hurt in the explosion at the shopping centre. No one was killed. So far no one has claimed responsibility for the explosion.
+= Seven people were hurt in the explosion at the shopping center. No one was killed. So far no one has claimed responsibility for the explosion.
 ? What is known about who was behind the explosion?
 + Nothing yet: nobody has claimed it.
 ~ It is still unclear.
@@ -62,7 +62,7 @@ x Resigned: the speaker has given up flying altogether out of fear.
 ! «Боюсь» is said plainly, and «поэтому завтра лечу» is the decision taken in spite of it.
 
 [infer] Представитель полиции сказал, что «ситуация под контролем». Однако жителей соседних домов попросили не подходить к окнам.
-= A police spokesman said that "the situation is under control". However, residents of the neighbouring houses were asked not to go near their windows.
+= A police spokesman said that "the situation is under control". However, residents of the neighboring houses were asked not to go near their windows.
 ? What does the second sentence suggest?
 + The danger is not over, whatever the reassuring formula says.
 ~ The police are being careful.
@@ -101,7 +101,7 @@ x A spokesman for the militants, who read out their demands.
 = The flight was delayed by three hours. It later emerged that one of the passengers had joked about a bomb in his suitcase. The joke cost him a fine and the others their connection.
 ? Why was the flight delayed?
 + A passenger's joke about a bomb had to be taken seriously.
-~ Because of one passenger's behaviour.
+~ Because of one passenger's behavior.
 - A bomb was found in a suitcase.
 x The weather was bad.
 ! «Пошутил о бомбе» is the cause; there was no bomb. The fine and the missed connections are the consequences.

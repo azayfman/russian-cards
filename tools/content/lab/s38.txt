@@ -7,7 +7,7 @@
 {Слушая|слушать|слушав, слушает, слушал} свидетеля, судья смотрел на обвиняемого. = While listening to the witness, the judge watched the accused.
 {Находясь|находиться|находя, находится, находился} в розыске, он жил под чужим именем. = While wanted by the police, he lived under another name.
 {Признавая|признавать|призная, признаёт, признавал} свою вину, он просил суд о меньшем сроке. = While admitting his guilt, he asked the court for a shorter term.
-{Подозревая|подозревать|подозрев, подозревает, подозревала} соседа, она обратилась в полицию. = Suspecting her neighbour, she went to the police.
+{Подозревая|подозревать|подозрев, подозревает, подозревала} соседа, она обратилась в полицию. = Suspecting her neighbor, she went to the police.
 {Говоря|говорить|говорив, говорит, говорил} с адвокатом, обвиняемый плакал. = While talking with his lawyer, the accused wept.
 {Совершая|совершать|совершав, совершает, совершал} кражу, вор не заметил камеру. = While committing the theft, the thief did not notice the camera.
 {Сидя|сидеть|сидев, сидит, сидел} в тюрьме, он написал книгу. = While in prison, he wrote a book.
@@ -51,11 +51,11 @@
 {Нарушив|нарушить|нарушившись, нарушил, нарушит} закон, он получил большой штраф. = Having broken the law, he received a large fine.
 {Арестовав|арестовать|арестовавшись, арестовала, арестует} подозреваемых, полиция нашла у них оружие. = Having arrested the suspects, the police found weapons on them.
 {Отсидев|отсидеть|отсидевшись, отсидел, отсидит} пять лет, он вышел на свободу. = Having served five years, he was released.
-{Услышав|услышать|услышавшись, услышала, услышит} крик, соседка позвонила в полицию. = On hearing a scream, the neighbour called the police.
+{Услышав|услышать|услышавшись, услышала, услышит} крик, соседка позвонила в полицию. = On hearing a scream, the neighbor called the police.
 {Похитив|похитить|похитившись, похитили, похитят} ребёнка, преступники потребовали деньги. = Having kidnapped the child, the criminals demanded money.
 
 # va.pair | While, or having | Imperfective ({-я}): the two actions go on together. Perfective ({-в}, {-вшись}): the first is finished before the second begins.
-{Вернувшись|возвращаться / вернуться|возвращаясь, вернулся, возвращается} из отпуска, сосед обнаружил пустую квартиру. = Back from his vacation, the neighbour found an empty apartment.
+{Вернувшись|возвращаться / вернуться|возвращаясь, вернулся, возвращается} из отпуска, сосед обнаружил пустую квартиру. = Back from his vacation, the neighbor found an empty apartment.
 {Возвращаясь|возвращаться / вернуться|вернувшись, вернулся, возвращается} домой, он всю дорогу думал о суде. = On his way home he thought about the trial the whole way.
 {Украв|красть / украсть|крадя, украл, крадёт} у туриста телефон, вор тут же его продал. = Having stolen a tourist's phone, the thief sold it straight away.
 {Выйдя|выходить / выйти|выходя, вышел, выходит} на свободу, он уехал к матери в деревню. = Once released, he went to his mother's in the country.
@@ -87,7 +87,7 @@
 Вор украл сумку и скрылся с {ней~нею|она}. = The thief stole a bag and made off with it.
 Свидетель видел преступников и рассказал о {них|они} полиции. = The witness saw the criminals and told the police about them.
 Мы нашли доказательства и передали {их|они} следователю. = We found evidence and handed it to the investigator.
-Она подозревала соседа и боялась {его|он}. = She suspected her neighbour and was afraid of him.
+Она подозревала соседа и боялась {его|он}. = She suspected her neighbor and was afraid of him.
 Следователь знает этого адвоката и часто спорит с {ним|он}. = The investigator knows this lawyer and often argues with him.
 Судья прочитал дело и вернул {его|оно} следователю. = The judge read the case file and returned it to the investigator.
 Я видел преступление и сообщил о {нём|оно} в полицию. = I saw the crime and reported it to the police.
@@ -114,7 +114,7 @@
 Он постоянно {нарушал|нарушать / нарушить} закон. = He was constantly breaking the law.
 Прокуратура {обвинила|обвинять / обвинить} директора в краже денег. = The prosecutor's office accused the director of stealing money.
 Сотрудники полиции {обнаружили|обнаруживать / обнаружить} в машине оружие. = Police officers discovered weapons in the car.
-Утром соседка {обратилась|обращаться / обратиться} в полицию. = In the morning the neighbour went to the police.
+Утром соседка {обратилась|обращаться / обратиться} в полицию. = In the morning the neighbor went to the police.
 Раньше она никогда не {обращалась|обращаться / обратиться} в суд. = She had never gone to court before.
 Следователь сразу {заподозрил|подозревать / заподозрить} мужа. = The investigator at once suspected the husband.
 Полиция давно {подозревала|подозревать / заподозрить} этого человека. = The police had long suspected this man.
@@ -273,6 +273,6 @@
 Банк {ограблен|ограбить|ограблена, ограблено, ограблены} второй раз за год. = The bank has been robbed for the second time in a year.
 Ребёнок {похищен|похитить|похищена, похищено, похищены} неизвестными. = A child has been kidnapped by unidentified persons.
 Закон {нарушен|нарушить|нарушена, нарушено, нарушены}. = The law has been broken.
-Она {лишена|лишить|лишён, лишено, лишены} водительских прав. = She has been deprived of her driving licence.
+Она {лишена|лишить|лишён, лишено, лишены} водительских прав. = She has been deprived of her driving license.
 Преступники {задержаны|задержать|задержан, задержана, задержано} на границе. = The criminals have been detained at the border.
 Обыск {проведён|провести|проведена, проведено, проведены} в трёх квартирах. = Searches have been carried out in three apartments.

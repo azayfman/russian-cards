@@ -4,7 +4,7 @@
 Грузовик {привёз} продовольствие. = The truck brought provisions.
 Курсант взял пакет в руки и {принёс} его командиру. = The cadet took the packet in his hands and brought it to the commander.
 Офицер {привёл} пленного на допрос. = The officer brought the prisoner in for questioning.
-Вертолёт {привёз} пострадавших в больницу. = The helicopter brought the injured to hospital.
+Вертолёт {привёз} пострадавших в больницу. = The helicopter brought the injured to the hospital.
 Официант {принёс} счёт. = The waiter brought the bill.
 Отец {привёл} сына в школу. = The father brought his son to school.
 Поезд {привёз} участников учений. = The train brought the participants in the exercises.
@@ -34,7 +34,7 @@
 Она {привела|приводить / привести} подругу на праздник. = She brought a friend to the party.
 Она часто {приводила|приводить / привести} подруг домой. = She often brought friends home.
 Санитары {унесли|уносить / унести} раненого. = The orderlies carried the wounded man away.
-Скорая помощь {увезла|увозить / увезти} пострадавших в больницу. = The ambulance took the injured away to hospital.
+Скорая помощь {увезла|увозить / увезти} пострадавших в больницу. = The ambulance took the injured away to the hospital.
 Каждый день грузовики {увозили|увозить / увезти} мусор. = Every day the trucks took the trash away.
 {Принесите|приносить / принести}, пожалуйста, воды. = Bring some water, please.
 Не {приносите|приносить / принести} оружие на переговоры. = Do not bring weapons to the talks.
@@ -145,9 +145,9 @@
 Кроме {оружия|оружие}, они нашли документы. = Besides weapons, they found documents.
 Он добился {победы|победа} на переговорах. = He won a victory at the talks.
 Это зависит от {условий|условие} договора. = That depends on the terms of the contract.
-Защита от {нападения|нападение} — главная задача. = Defence against attack is the main task.
+Защита от {нападения|нападение} — главная задача. = Defense against attack is the main task.
 Среди {погибших|погибший|погибшие, погибшим, погибший} нет детей. = There are no children among the dead.
-Он боится {собаки|собака} соседа. = He is afraid of the neighbour's dog.
+Он боится {собаки|собака} соседа. = He is afraid of the neighbor's dog.
 Без {борьбы|борьба} нет победы. = Without struggle there is no victory.
 Жители боятся новых {нападений|нападение}. = The residents fear new attacks.
 Власти не боятся {угроз|угроза}. = The authorities are not afraid of threats.

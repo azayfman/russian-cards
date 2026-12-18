@@ -31,7 +31,7 @@
 Курсанты {изучают|изучать} новую тему. = The cadets are studying a new topic.
 Я не {знаю|знать}, что значит это слово. = I don't know what this word means.
 Мой брат {читает|читать} немецкие газеты. = My brother reads German newspapers.
-Наши соседи {понимают|понимать} по-испански. = Our neighbours understand Spanish.
+Наши соседи {понимают|понимать} по-испански. = Our neighbors understand Spanish.
 Кто {знает|знать} ответ? = Who knows the answer?
 Мы все {изучаем|изучать} один язык. = We are all studying the same language.
 Что {делает|делать} ваш сын? = What does your son do?
@@ -109,7 +109,7 @@
 Это моя сестра. Я {её|она} вижу. = This is my sister. I see her.
 Преподаватель {нас|мы} хорошо знает. = The teacher knows us well.
 Я {вас|вы} не понимаю. = I don't understand you.
-Это наши соседи. Мы {их|они} знаем. = These are our neighbours. We know them.
+Это наши соседи. Мы {их|они} знаем. = These are our neighbors. We know them.
 Вот статья. Я {её|она} читаю. = Here is the article. I am reading it.
 Вот рассказ. Мы {его|он} читаем. = Here is the story. We are reading it.
 Вот новые слова. Я {их|они} учу. = Here are the new words. I am learning them.
@@ -198,7 +198,7 @@
 {Кто} говорит по-французски? — Моя сестра. = Who speaks French? — My sister.
 {Что} ты делаешь? — Упражнение. = What are you doing? — An exercise.
 {Кого} она учит? — Детей. = Whom does she teach? — Children.
-{Кто} пишет статью? — Наш сосед. = Who is writing the article? — Our neighbour.
+{Кто} пишет статью? — Наш сосед. = Who is writing the article? — Our neighbor.
 {Что} значит это слово? = What does this word mean?
 {Кого} вы понимаете хорошо? — Нашего преподавателя. = Whom do you understand well? — Our teacher.
 {Кто} знает ответ? — Я знаю. = Who knows the answer? — I do.

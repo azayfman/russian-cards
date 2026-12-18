@@ -1,11 +1,11 @@
 [num] Вкладчик положил в банк сто тысяч рублей под десять процентов годовых. Цены за этот год выросли на двенадцать процентов.
-= A depositor put a hundred thousand roubles in the bank at ten percent a year. Prices rose by twelve percent over that year.
+= A depositor put a hundred thousand rubles in the bank at ten percent a year. Prices rose by twelve percent over that year.
 ? What happened to the buying power of his money?
 + It fell slightly: the interest did not keep up with prices.
 ~ It did not grow.
 - It grew by ten percent.
 x It grew by twenty-two percent, exactly as the bank had promised.
-! He has ten percent more roubles, but goods cost twelve percent more, so the money buys a little less than before.
+! He has ten percent more rubles, but goods cost twelve percent more, so the money buys a little less than before.
 
 [infer] Банк предлагает кредит «под ноль процентов». Ниже мелким шрифтом: страховка обязательна и стоит пятнадцать процентов от суммы кредита.
 = The bank offers a loan "at zero percent". Below, in small print: insurance is compulsory and costs fifteen percent of the loan amount.
@@ -62,7 +62,7 @@ x The company announced no results at all, which frightened investors.
 ! «Прибыль была, но меньше, чем ожидали»: the market reacted to the gap between hope and result, not to a loss.
 
 [infer] Сосед пять лет копил на машину. Когда он накопил нужную сумму, машина стоила уже в полтора раза дороже.
-= Our neighbour saved for a car for five years. When he had saved up the necessary sum, the car already cost one and a half times as much.
+= Our neighbor saved for a car for five years. When he had saved up the necessary sum, the car already cost one and a half times as much.
 ? What does the story show?
 + Prices rose faster than he could save, so the goal moved away from him.
 ~ His savings were no longer enough.

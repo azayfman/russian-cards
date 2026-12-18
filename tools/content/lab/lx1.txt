@@ -31,7 +31,7 @@ x Go into the cinema without her. // The tickets are with Olya.
 + Only the track: it leaves from track five instead of track three. // «Не с третьего, а с пятого пути», and the time «не изменилось».
 ~ The track it leaves from. // True, but the announcement also makes clear that the time stays the same.
 - The track and the time: it now leaves from track five at eighteen thirty. // Thirty minutes is how long before departure boarding starts; the time itself is unchanged.
-x The train has been cancelled. // It departs as planned.
+x The train has been canceled. // It departs as planned.
 ^ отправляется не с третьего, а с пятого пути | Время отправления не изменилось
 ? [num] When does boarding begin?
 + At ten to six. // Thirty minutes before 18:20 is 17:50.
@@ -48,7 +48,7 @@ x Leave their things in the dining car. // The dining car is only located for th
 
 @ Объявление в супермаркете | объявление | An announcement in a supermarket
 Уважаемые покупатели! Только сегодня до восьми часов вечера все молочные продукты продаются со скидкой двадцать процентов. Скидка не действует на детское питание. Свежий хлеб вы найдёте в конце зала, рядом с кассами. Напоминаем, что наш магазин работает каждый день с восьми утра до одиннадцати вечера. Спасибо за покупку!
-= Dear customers! Today only, until eight in the evening, all dairy products are sold at a twenty per cent discount. The discount does not apply to baby food. You will find fresh bread at the end of the hall, next to the checkouts. We remind you that our shop is open every day from eight in the morning until eleven at night. Thank you for shopping with us!
+= Dear customers! Today only, until eight in the evening, all dairy products are sold at a twenty percent discount. The discount does not apply to baby food. You will find fresh bread at the end of the hall, next to the checkouts. We remind you that our shop is open every day from eight in the morning until eleven at night. Thank you for shopping with us!
 * покупатель — customer; молочные продукты — dairy products; скидка — discount; действовать — to apply, be valid; детское питание — baby food; напоминать — to remind; покупка — purchase
 ? [detail] What is cheaper today?
 + Dairy products, except baby food. // The discount covers «все молочные продукты» but «не действует на детское питание».
@@ -74,7 +74,7 @@ x Every day from eight in the morning. // Those are the opening hours, not the o
 = "Hello. I need a car for tomorrow, for five in the morning, to the airport."
 = "Your address?"
 = "Sadovaya Street, building eight. There are two of us, and we have two large suitcases."
-= "All right. The car will be at the entrance at ten to five. The ride costs nine hundred roubles; you can pay in cash only."
+= "All right. The car will be at the entrance at ten to five. The ride costs nine hundred rubles; you can pay in cash only."
 = "I see, thank you."
 * чемодан — suitcase; подъезд — entrance (of a building); поездка — ride, trip; наличные — cash
 ? [detail] When will the car arrive?
@@ -84,10 +84,10 @@ x Every day from eight in the morning. // Those are the opening hours, not the o
 x At ten past five. // «Без десяти» is ten minutes before the hour, not after.
 ^ Машина будет у подъезда без десяти пять
 ? [infer] What should the caller have ready?
-+ Nine hundred roubles in cash. // «Платить можно только наличными»: a card will not do.
++ Nine hundred rubles in cash. // «Платить можно только наличными»: a card will not do.
 ~ Money for the ride. // True, but how to pay is the point.
 - A bank card, because the fare is paid in advance. // Only cash is accepted, and paying in advance is not mentioned.
-x Eight hundred roubles. // Eight is the number of the building.
+x Eight hundred rubles. // Eight is the number of the building.
 ^ Поездка стоит девятьсот рублей, платить можно только наличными
 
 @ Погода на завтра | прогноз погоды | Tomorrow's weather
@@ -109,7 +109,7 @@ x A strong wind will be blowing. // «Ветер слабый».
 
 @ Сообщение для родителей | голосовое сообщение | A message for parents
 Добрый день, уважаемые родители! Говорит Анна Сергеевна, учитель третьего класса. В пятницу уроков не будет: мы всем классом едем в музей. Собираемся у школы в половине девятого, автобус уходит ровно в девять. Детям нужно взять с собой воду и бутерброды. Денег не надо, за билеты уже заплатила школа. Вернёмся примерно к двум часам.
-= Good afternoon, dear parents! This is Anna Sergeyevna, the third-year class teacher. There will be no lessons on Friday: the whole class is going to a museum. We gather at the school at half past eight; the bus leaves at nine sharp. The children need to bring water and sandwiches with them. No money is needed; the school has already paid for the tickets. We will be back at about two o'clock.
+= Good afternoon, dear parents! This is Anna Sergeyevna, the third-grade teacher. There will be no lessons on Friday: the whole class is going to a museum. We gather at the school at half past eight; the bus leaves at nine sharp. The children need to bring water and sandwiches with them. No money is needed; the school has already paid for the tickets. We will be back at about two o'clock.
 * собираться — to gather; ровно — exactly, sharp; бутерброд — sandwich; вернуться — to return; примерно — approximately
 ? [detail] What must the children bring on Friday?
 + Water and sandwiches, and no money. // «Взять с собой воду и бутерброды», and «денег не надо».
@@ -126,14 +126,14 @@ x By two o'clock. // That is when the class comes back.
 ? [main] What is the message mainly about?
 + Friday's class trip to a museum and how to get ready for it. // Every sentence serves that: the time, the place, what to bring, when they return.
 ~ A trip to a museum. // True, but the message is practical instructions for parents.
-- A new timetable of lessons for the week. // Only Friday is affected, and by a trip, not a new timetable.
+- A new schedule of lessons for the week. // Only Friday is affected, and by a trip, not a new schedule.
 x A request for money for museum tickets. // No money is needed.
 ^ мы всем классом едем в музей
 
 @ В туристическом автобусе | объявление | On the tour bus
 Внимание, друзья! Мы приехали на главную площадь. У вас есть один час свободного времени. Здесь можно пообедать, купить сувениры или просто погулять. Автобус будет стоять за собором, а не там, где вы сейчас выходите. Мы уезжаем ровно в три часа и никого ждать не сможем: в четыре у нас поезд. Мой номер телефона есть в вашей программе.
-= Attention, friends! We have arrived at the main square. You have one hour of free time. Here you can have lunch, buy souvenirs or simply walk around. The bus will be parked behind the cathedral, not where you are getting off now. We leave at exactly three o'clock and will not be able to wait for anyone: we have a train at four. My phone number is in your programme.
-* площадь — square; свободный — free; сувенир — souvenir; собор — cathedral; программа — programme
+= Attention, friends! We have arrived at the main square. You have one hour of free time. Here you can have lunch, buy souvenirs or simply walk around. The bus will be parked behind the cathedral, not where you are getting off now. We leave at exactly three o'clock and will not be able to wait for anyone: we have a train at four. My phone number is in your program.
+* площадь — square; свободный — free; сувенир — souvenir; собор — cathedral; программа — program
 ? [detail] Where should the tourists come back to?
 + Behind the cathedral, which is not where they got off. // «Автобус будет стоять за собором, а не там, где вы сейчас выходите».
 ~ To the bus. // True, but the guide stresses that it will be in a different place.

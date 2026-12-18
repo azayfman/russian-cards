@@ -37,7 +37,7 @@ x Only if he wants a longer sick note.
 [tone] — Доктор, я буду жить? — Будете. Но курить бросите сегодня. — А если не брошу? — Тогда задайте мне первый вопрос ещё раз через год.
 = "Doctor, will I live?" "You will. But you are giving up smoking today." "And if I don't?" "Then ask me your first question again in a year."
 ? What is the doctor's tone in his last reply?
-+ Grim humour used as a warning: in a year the answer may be different.
++ Grim humor used as a warning: in a year the answer may be different.
 ~ Serious.
 - Reassuring: he invites the patient for a routine check next year.
 x Indifferent.

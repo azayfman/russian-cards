@@ -8,7 +8,7 @@ x Orphanages have been closed by law.
 ! «Причина не в том, что сирот стало меньше» rules out the obvious reading; «просто» introduces the real one.
 
 [num] Прожиточный минимум в регионе — пятнадцать тысяч рублей на человека. Семья считается малоимущей, если её доход на каждого члена семьи ниже этой суммы. Семья из четырёх человек получает пятьдесят шесть тысяч.
-= The subsistence minimum in the region is fifteen thousand roubles per person. A family counts as low-income if its income per member is below that sum. A family of four receives fifty-six thousand.
+= The subsistence minimum in the region is fifteen thousand rubles per person. A family counts as low-income if its income per member is below that sum. A family of four receives fifty-six thousand.
 ? Does this family count as low-income?
 + Yes: it has fourteen thousand per person, below the minimum.
 ~ Yes: its income is not enough.
@@ -17,12 +17,12 @@ x No: only families with five or more members count.
 ! Fifty-six thousand divided by four is fourteen thousand, under the fifteen required. The comparison is per person, not for the whole family.
 
 [infer] В новом доме есть пандус, широкие двери и лифт. Но чтобы дойти до пандуса, нужно подняться на три ступеньки.
-= The new building has a ramp, wide doors and a lift. But to reach the ramp you have to climb three steps.
+= The new building has a ramp, wide doors and an elevator. But to reach the ramp you have to climb three steps.
 ? What does the second sentence show?
 + The building is accessible on paper only: a wheelchair user cannot get to the ramp.
 ~ The entrance was badly planned.
 - The building is fully accessible.
-x The lift is out of order.
+x The elevator is out of order.
 ! «Но» cancels the list before it: three steps in front of a ramp defeat its purpose.
 
 [cause] Молодые уезжают из посёлка не потому, что там нет работы: работа как раз есть. Уезжают, потому что детям негде учиться, а вечером некуда пойти.

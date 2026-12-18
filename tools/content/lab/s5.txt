@@ -2,7 +2,7 @@
 Это {новый|новый} дом. = This is a new house.
 Это {новая|новый} квартира. = This is a new apartment.
 Это {новое|новый} окно. = This is a new window.
-В центре стоят {новые|новый} магазины. = There are new stores in the centre.
+В центре стоят {новые|новый} магазины. = There are new stores in the center.
 У нас {большой|большой} двор. = We have a big yard.
 У них {большая|большой} квартира. = They have a big apartment.
 Это {большое|большой} здание. = This is a big building.
@@ -127,7 +127,7 @@
 Книга на {столе|стол}. = The book is on the table.
 Мы в {магазине|магазин}. = We are in the store.
 Дети во {дворе|двор}. = The children are in the yard.
-Мама в {квартире|квартира}. = Mum is in the apartment.
+Мама в {квартире|квартира}. = Mom is in the apartment.
 Словарь на {полке|полка}. = The dictionary is on the shelf.
 Кот на {диване|диван}. = The cat is on the sofa.
 Они на {улице|улица}. = They are outside.

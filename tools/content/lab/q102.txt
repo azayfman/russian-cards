@@ -53,13 +53,13 @@ x As a requirement of the law.
 ! «Объясняют иначе» sets their view against the older generation's, and the colon gives it.
 
 [detail] Заявление подают оба будущих супруга лично. Государственная пошлина — триста пятьдесят рублей. Брак регистрируют не раньше чем через месяц после подачи заявления.
-= The application is submitted by both future spouses in person. The state fee is three hundred and fifty roubles. The marriage is registered no sooner than a month after the application is submitted.
+= The application is submitted by both future spouses in person. The state fee is three hundred and fifty rubles. The marriage is registered no sooner than a month after the application is submitted.
 ? A couple applies on 1 June. When can the marriage be registered at the earliest?
 + On 1 July.
 ~ In about a month.
 - On 1 June, the same day.
 x After three hundred and fifty days.
-! «Не раньше чем через месяц» sets a minimum of one month. Three hundred and fifty is the fee in roubles.
+! «Не раньше чем через месяц» sets a minimum of one month. Three hundred and fifty is the fee in rubles.
 
 [infer] Он посвятил ей книгу, но на свадьбу опоздал на два часа. Она сказала, что из этих двух поступков запомнит оба.
 = He dedicated a book to her, but was two hours late for the wedding. She said that of these two acts she would remember both.
@@ -68,4 +68,4 @@ x After three hundred and fifty days.
 ~ She will not forget that he was late.
 - She has forgiven the lateness completely because of the book he brought her.
 x She has decided to call off the wedding.
-! «Запомнит оба» refuses the trade: one does not cancel the other. Nothing is said about cancelling.
+! «Запомнит оба» refuses the trade: one does not cancel the other. Nothing is said about canceling.

@@ -1,18 +1,18 @@
 [num] Квартира стоит сорок тысяч рублей в месяц, коммунальные услуги — ещё пять тысяч. Хозяин просит сразу заплатить за первый и последний месяц, вместе с коммунальными.
-= The apartment costs forty thousand roubles a month, and utilities another five thousand. The landlord asks for the first and last month to be paid at once, utilities included.
+= The apartment costs forty thousand rubles a month, and utilities another five thousand. The landlord asks for the first and last month to be paid at once, utilities included.
 ? How much has to be paid at the start?
-+ Ninety thousand roubles.
++ Ninety thousand rubles.
 ~ More than two months' bare rent.
-- Eighty thousand roubles.
-x Forty-five thousand roubles.
+- Eighty thousand rubles.
+x Forty-five thousand rubles.
 ! One month with utilities is 45 thousand, and two months are asked for at once. Eighty thousand leaves out the utilities; forty-five is a single month.
 
 [infer] В объявлении было написано: «уютная квартира рядом с метро». Оказалось, что «рядом» — это двадцать минут на автобусе, а «уютная» — это восемнадцать квадратных метров.
-= The advertisement said: "a cosy apartment near the metro". It turned out that "near" meant twenty minutes by bus and "cosy" meant eighteen square metres.
+= The advertisement said: "a cozy apartment near the metro". It turned out that "near" meant twenty minutes by bus and "cozy" meant eighteen square meters.
 ? What does the speaker think of the advertisement?
 + It dressed up a small, badly placed apartment in flattering words.
 ~ It did not describe the apartment accurately.
-- It was accurate: the apartment is cosy and near the metro.
+- It was accurate: the apartment is cozy and near the metro.
 x It hid the fact that the apartment had no kitchen.
 ! The quotation marks round «рядом» and «уютная» set the advert's words against the facts. No kitchen is mentioned.
 
@@ -35,21 +35,21 @@ x The television is away being repaired this week.
 ! The colon introduces the reason: guests come to talk. Nothing is said about space or repairs.
 
 [seq] Сначала мы покрасили стены, потом положили новый пол и только после этого привезли мебель. Соседи советовали сделать наоборот, и хорошо, что мы их не послушали.
-= First we painted the walls, then laid a new floor, and only after that brought the furniture. The neighbours advised doing it the other way round, and it is a good thing we did not listen to them.
+= First we painted the walls, then laid a new floor, and only after that brought the furniture. The neighbors advised doing it the other way round, and it is a good thing we did not listen to them.
 ? What did they do last?
 + Brought in the furniture, once the walls and floor were finished.
 ~ Furnished the apartment.
 - Painted the walls.
 x Laid the new floor, after the furniture had been brought in and arranged.
-! «Только после этого привезли мебель». The neighbours' advice was the reverse order, and it was not followed.
+! «Только после этого привезли мебель». The neighbors' advice was the reverse order, and it was not followed.
 
 [tone] Сосед сверху делает ремонт уже третий год. Я знаю его расписание лучше, чем своё: в восемь утра он начинает, в девять вечера заканчивает. По воскресеньям он отдыхает, и я не могу уснуть от тишины.
-= The neighbour upstairs has been renovating for a third year now. I know his timetable better than my own: at eight in the morning he starts, at nine in the evening he finishes. On Sundays he rests, and I cannot fall asleep for the silence.
+= The neighbor upstairs has been renovating for a third year now. I know his schedule better than my own: at eight in the morning he starts, at nine in the evening he finishes. On Sundays he rests, and I cannot fall asleep for the silence.
 ? What is the speaker's tone?
-+ Weary humour: he has grown so used to the noise that he jokes about missing it.
++ Weary humor: he has grown so used to the noise that he jokes about missing it.
 ~ Tired of the noise.
 - Grateful for the quiet Sundays.
-x Admiring of the neighbour's hard work.
+x Admiring of the neighbor's hard work.
 ! «Не могу уснуть от тишины» is a joke built on exasperation: three years of noise have become the norm.
 
 [ref] Ковёр мы повесили на стену, а картину поставили на пол у окна: она оказалась слишком тяжёлой для гвоздя.
@@ -80,28 +80,28 @@ x We have sold it.
 ! «Снимать» is to rent from someone; «сдавать» is to let to someone. The apartment is «свою», so the family owns it.
 
 [main] Молодые семьи всё чаще выбирают не центр, а новые районы на окраине. Квартиры там больше и дешевле, рядом есть детские площадки и школы. Правда, на дорогу до работы уходит больше часа.
-= Young families more and more often choose not the centre but the new districts on the outskirts. The apartments there are bigger and cheaper, and there are playgrounds and schools nearby. True, the journey to work takes more than an hour.
+= Young families more and more often choose not the center but the new districts on the outskirts. The apartments there are bigger and cheaper, and there are playgrounds and schools nearby. True, the journey to work takes more than an hour.
 ? What is the main idea?
 + Young families accept a long commute in exchange for bigger, cheaper homes with schools and playgrounds nearby.
 ~ Young families increasingly prefer the outskirts.
 - Living on the outskirts has no drawbacks.
-x Young families are moving back to the centre.
+x Young families are moving back to the center.
 ! The text gives the choice, its reasons and, after «правда», its price. The drawback is part of the picture.
 
 [purpose] Уважаемые соседи! В субботу у нас новоселье. Музыка будет до одиннадцати вечера. Если мы вам помешаем — позвоните в дверь, а лучше приходи'те в гости. Квартира 45.
-= Dear neighbours! On Saturday we are having a housewarming. There will be music until eleven in the evening. If we disturb you, ring the doorbell, or better still, come and join us. Apartment 45.
+= Dear neighbors! On Saturday we are having a housewarming. There will be music until eleven in the evening. If we disturb you, ring the doorbell, or better still, come and join us. Apartment 45.
 ? Why was this note written?
-+ To warn the neighbours about the noise beforehand and stay on good terms with them.
++ To warn the neighbors about the noise beforehand and stay on good terms with them.
 ~ To announce a party.
-- To complain to the neighbours about the noise that comes from their apartment at night.
+- To complain to the neighbors about the noise that comes from their apartment at night.
 x To sell apartment 45.
 ! The time limit, the offer to ring and the invitation all aim at one thing: no quarrel on Saturday night.
 
 [infer] Бабушка сорок лет живёт в одной квартире. Дети предлагают ей переехать в новый дом с лифтом. Она отвечает: «Здесь я знаю каждую ступеньку. А там кто будет знать меня?»
-= Grandmother has lived in the same apartment for forty years. Her children suggest she move to a new building with a lift. She answers: "Here I know every step. And who will know me there?"
+= Grandmother has lived in the same apartment for forty years. Her children suggest she move to a new building with an elevator. She answers: "Here I know every step. And who will know me there?"
 ? Why does she not want to move?
-+ She values being known by the people around her more than the comfort of a lift.
++ She values being known by the people around her more than the comfort of an elevator.
 ~ She is attached to her old home.
-- She is afraid of lifts.
+- She is afraid of elevators.
 x She cannot afford a new apartment and has been unable to borrow the money for one.
-! Her second sentence turns from the stairs to people: «кто будет знать меня?» Fear of lifts and money are not mentioned.
+! Her second sentence turns from the stairs to people: «кто будет знать меня?» Fear of elevators and money are not mentioned.

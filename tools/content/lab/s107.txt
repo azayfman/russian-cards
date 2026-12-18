@@ -63,8 +63,8 @@
 Шпион {внедрился|внедряться / внедриться} в ведомство под чужим именем. = The spy infiltrated the department under an assumed name.
 Армия {отразила|отражать / отразить} нападение. = The army repelled the attack.
 Солдаты всю ночь {отражали|отражать / отразить|отразили, отражает, отразят} атаки противника. = All night the soldiers were beating off the enemy's attacks.
-Агент {подслушал|подслушивать / подслушать} разговор двух генералов и сразу передал его в центр. = The agent overheard a conversation between two generals and at once passed it on to the centre.
-Соседка часто {подслушивала|подслушивать / подслушать} у двери. = The neighbour often listened at the door.
+Агент {подслушал|подслушивать / подслушать} разговор двух генералов и сразу передал его в центр. = The agent overheard a conversation between two generals and at once passed it on to the center.
+Соседка часто {подслушивала|подслушивать / подслушать} у двери. = The neighbor often listened at the door.
 Солдат {подчинился|подчиняться / подчиниться} приказу. = The soldier obeyed the order.
 Он никогда никому не {подчинялся|подчиняться / подчиниться}. = He never obeyed anyone.
 Разведчики {проникли|проникать / проникнуть} на территорию противника. = The scouts got into enemy territory.
@@ -80,7 +80,7 @@
 Хакерам не удалось {взломать|взламывать / взломать} шифр. = The hackers did not manage to break the cipher.
 За одну ночь хакер {взломал|взламывать / взломать} сервер банка. = In a single night the hacker broke into the bank's server.
 Он много лет {взламывал|взламывать / взломать} чужие пароли. = For many years he cracked other people's passwords.
-Каждую ночь сосед {подслушивал|подслушивать / подслушать} наши разговоры. = Every night the neighbour eavesdropped on our conversations.
+Каждую ночь сосед {подслушивал|подслушивать / подслушать} наши разговоры. = Every night the neighbor eavesdropped on our conversations.
 Вчера он случайно {подслушал|подслушивать / подслушать} разговор двух офицеров. = Yesterday he happened to overhear a conversation between two officers.
 Ночью разведчики {проникли|проникать / проникнуть} на завод и сделали фотографии. = In the night the scouts got into the factory and took photographs.
 Солдат сразу {подчинился|подчиняться / подчиниться} приказу. = The soldier obeyed the order at once.

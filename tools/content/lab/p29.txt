@@ -7,15 +7,15 @@
 С уважением, Антон Белов
 = Dear Sergei Ivanovich,
 = We have been renting your apartment for a year now and always pay on time. I am writing because you do not answer the telephone.
-= A month ago the tap in the bathroom broke. We fitted a new one at our own expense and asked you for nothing. But now the roof is leaking: after every rain a wet patch appears on the ceiling in the children's room, and it is getting bigger.
+= A month ago the faucet in the bathroom broke. We fitted a new one at our own expense and asked you for nothing. But now the roof is leaking: after every rain a wet patch appears on the ceiling in the children's room, and it is getting bigger.
 = This is no longer a minor repair, and we cannot do it ourselves. Under the agreement the landlord is responsible for the roof.
 = I propose two options. Either you send a workman before the end of the month, or we find one ourselves and deduct the cost of the work from next month's rent. We will, of course, send the receipt.
 = Yours sincerely, Anton Belov
-* вовремя — on time; кран — tap; за свой счёт — at one's own expense; течь — to leak; потолок — ceiling; пятно — patch, stain; мелкий — minor; отвечать за — to be responsible for; вариант — option; либо — either, or; мастер — workman; стоимость — cost; вычитать — to deduct; плата — payment, rent; чек — receipt
-? [purpose] Why does Anton mention the tap he replaced himself?
+* вовремя — on time; кран — faucet (tap); за свой счёт — at one's own expense; течь — to leak; потолок — ceiling; пятно — patch, stain; мелкий — minor; отвечать за — to be responsible for; вариант — option; либо — either, or; мастер — workman; стоимость — cost; вычитать — to deduct; плата — payment, rent; чек — receipt
+? [purpose] Why does Anton mention the faucet he replaced himself?
 + To show that the tenants are reasonable and do not complain over trifles, so the roof is a different matter. // «Ничего у Вас не просили. Но теперь…»
 ~ To remind the landlord of an earlier repair. // True, but the reminder serves the request that follows.
-- To ask for the money for the tap back. // He stresses that they asked for nothing.
+- To ask for the money for the faucet back. // He stresses that they asked for nothing.
 x To show that the whole apartment is falling apart. // He lists only two faults and calls the first minor.
 ^ Мы поставили новый за свой счёт и ничего у Вас не просили
 ? [detail] What are the two options he proposes?
@@ -28,7 +28,7 @@ x The tenants repair the roof themselves at their own cost, or they pay a lower 
 + Polite but firm: it states facts, cites the agreement and sets terms. // Respectful address, then «по договору» and two options with a deadline.
 ~ Businesslike. // True, but the firmness under the politeness is what marks it.
 - Angry and threatening. // There are no threats and no insults.
-x Humble and apologetic. // He apologises for nothing and sets a deadline.
+x Humble and apologetic. // He apologizes for nothing and sets a deadline.
 ^ По договору за крышу отвечает хозяин
 ? [cause] Why is he writing and not phoning?
 + The landlord does not pick up the phone. // «По телефону Вы не отвечаете».
@@ -40,7 +40,7 @@ x He does not have the landlord's number. // He has been calling it.
 + It is in the children's room and grows with every rain. // «В детской… и оно становится больше».
 ~ The damage is getting worse. // True, but the place matters too.
 - The ceiling has already fallen in. // There is a wet patch, no collapse.
-x The neighbours on the floor below are already complaining. // No neighbours are mentioned.
+x The neighbors on the floor below are already complaining. // No neighbors are mentioned.
 ^ после каждого дождя в детской на потолке появляется мокрое пятно, и оно становится больше
 
 @ Три квартиры | рассказ | Three apartments
@@ -50,9 +50,9 @@ x The neighbours on the floor below are already complaining. // No neighbours ar
 Третья нам сначала не понравилась: первый этаж, старая кухня, окна во двор. Зато до работы жены десять минут пешком, а детский сад — в соседнем доме.
 Мы долго спорили. Я хотел вторую, жена — третью. В итоге решила не цена и не красота, а простая вещь: кто будет каждое утро вести дочку в сад. С марта живём на первом этаже. Кухню обещаю отремонтировать к лету.
 = In a month we looked at three apartments.
-= The first was right in the centre, with high ceilings and a view of the river. But it cost so much that very little would have been left for food.
+= The first was right in the center, with high ceilings and a view of the river. But it cost so much that very little would have been left for food.
 = The second was new, light and inexpensive. Unfortunately, from there it is forty minutes by bus to the nearest metro station, and we have no car.
-= The third we did not like at first: ground floor, an old kitchen, windows onto the yard. On the other hand, it is ten minutes' walk to my wife's work, and the kindergarten is in the next building.
+= The third we did not like at first: first floor, an old kitchen, windows onto the yard. On the other hand, it is ten minutes' walk to my wife's work, and the kindergarten is in the next building.
 = We argued for a long time. I wanted the second, my wife the third. In the end it was not price or beauty that decided it but a simple thing: who would take our daughter to kindergarten every morning. Since March we have been living on the ground floor. I promise to do up the kitchen by summer.
 * потолок — ceiling; вид — view; светлый — light; к сожалению — unfortunately; ближайший — nearest; оттуда — from there; двор — yard; зато — on the other hand; детский сад — kindergarten; спорить — to argue; в итоге — in the end; вести — to take (on foot); обещать — to promise; отремонтировать — to do up, repair
 ? [infer] Which apartment did they take, and what decided it?
@@ -74,7 +74,7 @@ x It was dark and old. // It was new and light.
 x A grandmother who lives in the house right next door. // No grandmother is mentioned.
 ^ до работы жены десять минут пешком, а детский сад — в соседнем доме
 ? [tone] What does the last sentence add?
-+ A good-humoured admission that the place has faults and that the loser of the argument has accepted the job of fixing one. // «Кухню обещаю отремонтировать к лету».
++ A good-humored admission that the place has faults and that the loser of the argument has accepted the job of fixing one. // «Кухню обещаю отремонтировать к лету».
 ~ A plan for the future. // True, but it also shows how the argument ended.
 - A complaint that he was forced to move there. // The promise is given willingly.
 x A boast about the new kitchen. // The kitchen is old and still to be done.
@@ -83,5 +83,5 @@ x A boast about the new kitchen. // The kitchen is old and still to be done.
 + Only its price: it would have left too little for food. // Its ceilings and view are praised.
 ~ It cost too much. // True, and the text adds what that would have meant.
 - It had no view. // It looked onto the river.
-x It was on the ground floor. // That was the third.
+x It was on the first floor. // That was the third.
 ^ стоила она столько, что на еду оставалось бы совсем мало

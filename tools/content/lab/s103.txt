@@ -8,21 +8,21 @@
 Якутия богата {алмазами|алмаз}. = Yakutia is rich in diamonds.
 Урал богат железной {рудой|руда}. = The Urals are rich in iron ore.
 Зимой озеро покрыто {льдом|лёд}. = In winter the lake is covered with ice.
-Горы тянутся на две тысячи {километров|километр}. = The mountains stretch for two thousand kilometres.
+Горы тянутся на две тысячи {километров|километр}. = The mountains stretch for two thousand kilometers.
 Страна протянулась от Балтийского {моря|море} до Тихого океана. = The country stretches from the Baltic Sea to the Pacific Ocean.
 Тайга тянется от Урала до Тихого {океана|океан}. = The taiga stretches from the Urals to the Pacific Ocean.
 Запасы {газа|газ} в Сибири огромны. = The gas reserves in Siberia are enormous.
 Добыча {угля|уголь} растёт. = Coal mining is growing.
-Площадь {страны|страна} — семнадцать миллионов квадратных километров. = The country's area is seventeen million square kilometres.
+Площадь {страны|страна} — семнадцать миллионов квадратных километров. = The country's area is seventeen million square kilometers.
 К северу от {города|город} начинается тундра. = North of the town the tundra begins.
 К югу от {Москвы|Москва} климат теплее. = South of Moscow the climate is warmer.
 Месторождение находится на дне {моря|море}. = The field lies on the seabed.
 В недрах {Сибири|Сибирь|Сибирь, Сибирью, Сибиря} много полезных ископаемых. = Siberia's subsoil holds many mineral resources.
 Город стоит на {побережье|побережье|побережья, побережью, побережьем} Чёрного моря. = The town stands on the Black Sea coast.
-Протяжённость {границы|граница} — шестьдесят тысяч километров. = The length of the border is sixty thousand kilometres.
+Протяжённость {границы|граница} — шестьдесят тысяч километров. = The length of the border is sixty thousand kilometers.
 Остров отделён от материка {проливом|пролив}. = The island is separated from the mainland by a strait.
 Страна расположена в умеренном климатическом {поясе|пояс}. = The country lies in the temperate climate zone.
-Расстояние от Москвы до {Владивостока|Владивосток} — девять тысяч километров. = The distance from Moscow to Vladivostok is nine thousand kilometres.
+Расстояние от Москвы до {Владивостока|Владивосток} — девять тысяч километров. = The distance from Moscow to Vladivostok is nine thousand kilometers.
 Байкал — источник пресной {воды|вода}. = Baikal is a source of fresh water.
 Экономика зависит от цен на {сырьё|сырьё|сырья, сырью, сырьём}. = The economy depends on raw material prices.
 Две державы спорят из-за {островов|остров}. = Two powers are in dispute over the islands.
@@ -103,14 +103,14 @@
 # asp103 | Divided once, or kept dividing | Perfective for one finished act: {разделил}, {добыл}, {замёрз}, {протянулся}. Imperfective for a process, a habit or a permanent fact.
 После войны державы {разделили|делить / разделить} остров на две части. = After the war the powers divided the island into two parts.
 Братья всегда {делили|делить / разделить} всё поровну. = The brothers always shared everything equally.
-В прошлом году компания {добыла|добывать / добыть} миллион тонн угля. = Last year the company mined a million tonnes of coal.
+В прошлом году компания {добыла|добывать / добыть} миллион тонн угля. = Last year the company mined a million tons of coal.
 Здесь сто лет {добывали|добывать / добыть} золото. = Gold was mined here for a hundred years.
 Ночью река {замёрзла|замерзать / замёрзнуть}. = In the night the river froze over.
 Раньше пролив {замерзал|замерзать / замёрзнуть} каждую зиму. = The strait used to freeze every winter.
-Очередь {протянулась|тянуться / протянуться} на всю улицу. = The queue stretched the whole length of the street.
+Очередь {протянулась|тянуться / протянуться} на всю улицу. = The line stretched the whole length of the street.
 Лес {тянулся|тянуться / протянуться} до самого побережья. = The forest stretched right to the coast.
 Мы {замёрзли|замерзать / замёрзнуть} и пошли домой. = We got frozen and went home.
-Дети {поделили|делить / поделить} конфеты. = The children shared out the sweets.
+Дети {поделили|делить / поделить} конфеты. = The children shared the candy.
 Учёным удалось {добыть|добывать / добыть} новые данные о дне океана. = The scientists managed to obtain new data about the ocean floor.
 Не {делите|делить / разделить} мир на своих и чужих. = Do not divide the world into your own people and strangers.
 К утру вода в водоёме {замёрзла|замерзать / замёрзнуть} полностью. = By morning the water in the reservoir had frozen completely.
@@ -118,7 +118,7 @@
 За одну ночь река {замёрзла|замерзать / замёрзнуть}. = In a single night the river froze over.
 Каждую зиму это озеро {замерзало|замерзать / замёрзнуть} в ноябре. = Every winter this lake used to freeze in November.
 Геологи пять лет {добывали|добывать / добыть} здесь руду. = For five years geologists mined ore here.
-В прошлом году компания наконец {добыла|добывать / добыть} первый миллион тонн угля. = Last year the company at last produced its first million tonnes of coal.
+В прошлом году компания наконец {добыла|добывать / добыть} первый миллион тонн угля. = Last year the company at last produced its first million tons of coal.
 После долгого спора страны наконец {поделили|делить / поделить} пролив. = After a long dispute the countries finally divided the strait.
 
 # conj103 | Граничит, делю, добуду, замёрзнет, тянется | {Граничить}: {граничит}, {граничат}. {Делить}: {делю}, {делишь}, {делят}. {Добыть}: {добуду}, {добудет}. {Замёрзнуть}: {замёрзну}, {замёрзнет}. {Тянуться}: {тянется}, {тянутся}.
@@ -139,14 +139,14 @@
 Без тёплой одежды ты {замёрзнешь|замёрзнуть}. = Without warm clothes you will freeze.
 Тихий океан {омывает|омывать} восточное побережье страны. = The Pacific Ocean washes the country's eastern coast.
 Три океана {омывают|омывать} Россию. = Three oceans wash Russia's shores.
-Тайга {тянется|тянуться} на тысячи километров. = The taiga stretches for thousands of kilometres.
+Тайга {тянется|тянуться} на тысячи километров. = The taiga stretches for thousands of kilometers.
 Горы {тянутся|тянуться} с севера на юг. = The mountains run from north to south.
 Граница {протянется|протянуться} по дну пролива. = The border will run along the bottom of the strait.
 Я {замерзаю|замерзать}! Закрой окно. = I'm freezing! Shut the window.
 Мы {поделим|поделить} работу на двоих. = We will split the work between the two of us.
 Зимой эти реки {замерзают|замерзать}. = In winter these rivers freeze.
 Мы {добываем|добывать} газ на севере. = We extract gas in the north.
-Пустыня {тянется|тянуться} на тысячу километров. = The desert stretches for a thousand kilometres.
+Пустыня {тянется|тянуться} на тысячу километров. = The desert stretches for a thousand kilometers.
 К утру вода в озере {замёрзнет|замёрзнуть}. = By morning the water in the lake will freeze.
 
 # num103 | Numbers in geography | Numbers take the case of their place in the sentence: {в одиннадцати часовых поясах}, {с двумя океанами}, {около ста километров}, {более двадцати процентов}.
@@ -155,20 +155,20 @@
 Россия расположена в {двух|два} частях света. = Russia lies in two parts of the world.
 Страна имеет выход к {трём|три} океанам. = The country has access to three oceans.
 В Байкале более {двадцати|двадцать} процентов пресной воды планеты. = Baikal holds more than twenty percent of the planet's fresh water.
-Остров находится в {десяти|десять} километрах от материка. = The island lies ten kilometres from the mainland.
-Ширина пролива — около {ста|сто} километров. = The strait is about a hundred kilometres wide.
+Остров находится в {десяти|десять} километрах от материка. = The island lies ten kilometers from the mainland.
+Ширина пролива — около {ста|сто} километров. = The strait is about a hundred kilometers wide.
 Месторождение лежит между {двумя|два} островами. = The field lies between two islands.
 Нефть добывают в {пяти|пять} районах области. = Oil is extracted in five districts of the region.
 Зимой температура опускается до минус {сорока|сорок} градусов. = In winter the temperature drops to minus forty degrees.
-Глубина озера — более {полутора|полтора|полтора, полторы, полуторами} километров. = The lake is more than a kilometre and a half deep.
+Глубина озера — более {полутора|полтора|полтора, полторы, полуторами} километров. = The lake is more than a kilometer and a half deep.
 Река замерзает на {шесть|шесть} месяцев в году. = The river is frozen for six months of the year.
 Спор идёт о {четырёх|четыре} островах. = The dispute concerns four islands.
 Золото добывают на {трёх|три} месторождениях. = Gold is mined at three deposits.
 Город находится в {семи|семь} часовых поясах от столицы. = The town is seven time zones from the capital.
-Ледник тянется на {тридцать|тридцать} километров. = The glacier stretches for thirty kilometres.
+Ледник тянется на {тридцать|тридцать} километров. = The glacier stretches for thirty kilometers.
 Страна граничит с {пятью|пять} державами. = The country borders five powers.
-Остров находится в {двух|два} километрах от побережья. = The island is two kilometres from the coast.
-Река протянулась на {три|три} тысячи километров. = The river stretches for three thousand kilometres.
+Остров находится в {двух|два} километрах от побережья. = The island is two kilometers from the coast.
+Река протянулась на {три|три} тысячи километров. = The river stretches for three thousand kilometers.
 Экспедиция работала на {четырёх|четыре} ледниках. = The expedition worked on four glaciers.
 
 # gp103 | Many seas, many rivers: genitive plural | After {много}, {несколько}, {сколько} and numbers from five up: {морей}, {рек}, {озёр}, {гор}, {островов}, {месторождений}, {пустынь}.
@@ -188,7 +188,7 @@
 Здесь нашли несколько {залежей|залежь} железной руды. = Several deposits of iron ore were found here.
 В Якутии добывают миллионы {алмазов|алмаз}. = Millions of diamonds are mined in Yakutia.
 В области сотни пресных {водоёмов|водоём}. = The region has hundreds of freshwater bodies.
-Между городами пять тысяч {километров|километр}. = There are five thousand kilometres between the cities.
+Между городами пять тысяч {километров|километр}. = There are five thousand kilometers between the cities.
 На карте нет этих {побережий|побережье}. = These coasts are not on the map.
 У страны нет больших {запасов|запас} угля. = The country has no large reserves of coal.
 В Сибири много {месторождений|месторождение}. = There are many deposits in Siberia.

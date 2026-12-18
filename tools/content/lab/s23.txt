@@ -19,12 +19,12 @@
 На завтрак я ем хлеб с {сыром|сыр}. = For breakfast I eat bread and cheese.
 Мы поедем на соревнования с {тренером|тренер}. = We will go to the competition with the coach.
 Солдат говорил с {командиром|командир}. = The soldier was talking with the commander.
-Она интересуется {театром|театр}. = She is interested in the theatre.
+Она интересуется {театром|театр}. = She is interested in the theater.
 Мой дедушка был {моряком|моряк}. = My grandfather was a sailor.
 Я живу в одной комнате с {братом|брат}. = I share a room with my brother.
 Она пришла на матч с {отцом|отец}. = She came to the match with her father.
 Он занимается {теннисом|теннис} уже десять лет. = He has been playing tennis for ten years.
-Мой сосед увлекается {хоккеем|хоккей}. = My neighbour is keen on hockey.
+Мой сосед увлекается {хоккеем|хоккей}. = My neighbor is keen on hockey.
 Кем ты хочешь стать? — {Инженером|инженер}. = What do you want to become? — An engineer.
 Я доволен {результатом|результат}. = I am pleased with the result.
 Отец гордится {сыном|сын}. = The father is proud of his son.
@@ -33,7 +33,7 @@
 # ins.f | Instrumental: -ой, -ей, -ью | Feminine nouns take {-ой} ({-ей} after a soft stem, or after ж, ч, ш, щ, ц without stress); nouns in -ь take {-ью}: {сестрой}, {командой}, {историей}, {дочерью}.
 Напишите это {ручкой|ручка}, а не карандашом. = Write this in pen, not in pencil.
 Я хожу в спортзал с {сестрой|сестра}. = I go to the gym with my sister.
-Она живёт с {мамой|мама}. = She lives with her mum.
+Она живёт с {мамой|мама}. = She lives with her mom.
 Мы играли с {командой|команда} из Казани. = We played a team from Kazan.
 Он пришёл на стадион с {женой|жена}. = He came to the stadium with his wife.
 Летом внуки живут с {бабушкой|бабушка}. = In summer the grandchildren live with their grandmother.
@@ -51,7 +51,7 @@
 Он гуляет с {собакой|собака} два раза в день. = He walks the dog twice a day.
 Она поехала на соревнования с {подругой|подруга}. = She went to the competition with a friend.
 Все болельщики были довольны {игрой|игра}. = All the fans were pleased with the game.
-Он отдыхает на море с {семьёй|семья}. = He is on holiday at the sea with his family.
+Он отдыхает на море с {семьёй|семья}. = He is on vacation at the sea with his family.
 Я занимаюсь этой {работой|работа} уже год. = I have been doing this work for a year.
 Она пришла с хорошей {новостью|новость}. = She came with good news.
 Он живёт с {тётей|тётя} и дядей. = He lives with his aunt and uncle.
@@ -77,7 +77,7 @@
 Брат всегда тренируется со {мной|я}. = My brother always trains with me.
 Тренер хочет поговорить с {вами|вы} после игры. = The coach wants to speak with you after the game.
 Команда из Казани сильная, но мы будем играть с {ней|она}. = The Kazan team is strong, but we will play them.
-Наши соседи — спортсмены. Я бегаю с {ними|они} по утрам. = Our neighbours are athletes. I run with them in the mornings.
+Наши соседи — спортсмены. Я бегаю с {ними|они} по утрам. = Our neighbors are athletes. I run with them in the mornings.
 Что с {тобой|ты}? Ты устал? = What is the matter with you? Are you tired?
 Капитан сказал: «Идите за {мной|я}!» = The captain said: "Follow me!"
 Мой друг занимается боксом. Я тренируюсь с {ним|он}. = My friend boxes. I train with him.
@@ -88,7 +88,7 @@
 Весь наш взвод занимается {лёгкой атлетикой|лёгкая атлетика}. = Our whole platoon does track and field.
 Он хочет стать {хорошим тренером|хороший тренер}. = He wants to become a good coach.
 Она интересуется {русской историей|русская история}. = She is interested in Russian history.
-Я познакомился с {новым соседом|новый сосед}. = I got to know the new neighbour.
+Я познакомился с {новым соседом|новый сосед}. = I got to know the new neighbor.
 Мы гордимся {нашей командой|наша команда}. = We are proud of our team.
 Он занимается {настольным теннисом|настольный теннис}. = He plays table tennis.
 Я ездил на рыбалку с {моим отцом|мой отец}. = I went fishing with my father.
@@ -280,7 +280,7 @@
 Я выиграл у {брата|брат} в шахматы. = I beat my brother at chess.
 Он проиграл {другу|друг} в теннис. = He lost to a friend at tennis.
 Она выиграла у {чемпионки|чемпионка} мира. = She beat the world champion.
-Мой сын проиграл {соседу|сосед} в настольный теннис. = My son lost to the neighbour at table tennis.
+Мой сын проиграл {соседу|сосед} в настольный теннис. = My son lost to the neighbor at table tennis.
 Вчера наш клуб выиграл у {соперника|соперник} три — один. = Yesterday our club beat its opponent three–one.
 Мы никогда не проигрывали этой {команде|команда}. = We have never lost to this team.
 Дедушка выиграл у {внука|внук} в шахматы. = Grandfather beat his grandson at chess.

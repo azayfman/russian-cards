@@ -66,41 +66,41 @@ x To check that newcomers can read music. // Reading music is not required.
 x Nothing happens. // The member is kept off the stage at the concert.
 ^ тот, кто пропустил три репетиции подряд без уважительной причины, на концерте не выступает
 
-@ Соседям о нашем ремонте | письмо | To our neighbours, about our renovation
+@ Соседям о нашем ремонте | письмо | To our neighbors, about our renovation
 Уважаемые соседи!
 Мы купили квартиру № 47 и с понедельника начинаем в ней ремонт. Понимаем, что это неудобство для всех, и хотим заранее рассказать о наших планах.
 Самые шумные работы займут первые две недели. Рабочие будут приходить в будни с десяти утра и заканчивать не позже пяти. С часу до трёх, когда спят маленькие дети, шуметь не будут. В выходные и праздники работ нет совсем.
 Строительный мусор мы будем вывозить сами, грузовой лифт будет занят только рано утром. Если что-то вам мешает, пожалуйста, не терпи'те, а сразу звоните нам. Наш номер — на двери квартиры.
 Заранее благодарим за терпение. Марина и Олег
-= Dear neighbours!
-= We have bought flat 47 and from Monday we are beginning renovation work in it. We understand that this is an inconvenience for everyone, and we want to tell you about our plans in advance.
-= The noisiest work will take the first two weeks. The workmen will come on weekdays from ten in the morning and finish no later than five. From one to three, when small children are asleep, they will make no noise. At weekends and on holidays there is no work at all.
-= We will remove the building rubbish ourselves; the goods lift will be in use only early in the morning. If something bothers you, please do not put up with it but ring us at once. Our number is on the door of the flat.
+= Dear neighbors!
+= We have bought apartment 47 and from Monday we are beginning renovation work in it. We understand that this is an inconvenience for everyone, and we want to tell you about our plans in advance.
+= The noisiest work will take the first two weeks. The workmen will come on weekdays from ten in the morning and finish no later than five. From one to three, when small children are asleep, they will make no noise. On weekends and on holidays there is no work at all.
+= We will remove the building trash ourselves; the freight elevator will be in use only early in the morning. If something bothers you, please do not put up with it but call us at once. Our number is on the door of the apartment.
 = Thank you in advance for your patience. Marina and Oleg
-* ремонт — renovation; неудобство — inconvenience; заранее — in advance; шумный — noisy; рабочий — workman; будни — weekdays; шуметь — to make noise; строительный — building; мусор — rubbish; вывозить — to remove; мешать — to bother; терпеть — to put up with; терпение — patience; благодарить — to thank; грузовой — goods (lift)
+* ремонт — renovation; неудобство — inconvenience; заранее — in advance; шумный — noisy; рабочий — workman; будни — weekdays; шуметь — to make noise; строительный — building; мусор — trash; вывозить — to remove; мешать — to bother; терпеть — to put up with; терпение — patience; благодарить — to thank; грузовой — freight (elevator)
 ? [purpose] Why have Marina and Oleg written this letter?
-+ To warn the neighbours about the renovation and show how they will keep the disturbance down. // «Хотим заранее рассказать о наших планах», and the plans are all limits on noise.
-~ To tell the neighbours about their renovation. // True, but the letter is mostly about sparing them.
-- To ask the neighbours' permission to begin. // They announce the start; they do not ask.
-x To complain about noise from flat 47. // Flat 47 is their own.
++ To warn the neighbors about the renovation and show how they will keep the disturbance down. // «Хотим заранее рассказать о наших планах», and the plans are all limits on noise.
+~ To tell the neighbors about their renovation. // True, but the letter is mostly about sparing them.
+- To ask the neighbors' permission to begin. // They announce the start; they do not ask.
+x To complain about noise from apartment 47. // Apartment 47 is their own.
 ^ хотим заранее рассказать о наших планах | Понимаем, что это неудобство для всех
 ? [detail] When will it be quiet on a weekday?
 + Before ten, from one to three, and after five. // Work runs from ten to five, with a silent break from one to three.
 ~ While small children have their afternoon sleep. // True, but the mornings and evenings are quiet too.
 - Only from one to three. // It is also quiet before ten and after five.
-x All day, because the work is done at weekends. // At weekends there is no work at all.
+x All day, because the work is done on weekends. // On weekends there is no work at all.
 ^ с десяти утра и заканчивать не позже пяти | С часу до трёх, когда спят маленькие дети, шуметь не будут
-? [detail] What will the neighbours be spared?
-+ Work at weekends and on holidays, and builders' rubbish left in the building. // Both are promised.
-~ Noise on their days off. // True, but the rubbish is promised too.
+? [detail] What will the neighbors be spared?
++ Work on weekends and on holidays, and builders' trash left in the building. // Both are promised.
+~ Noise on their days off. // True, but the trash is promised too.
 - Any noise at all once the first two weeks of the work have passed, since the rest is done in silence. // Only the noisiest work ends then.
 x Workmen on weekdays. // Weekdays are when the work is done.
 ^ В выходные и праздники работ нет совсем | Строительный мусор мы будем вывозить сами
 ? [tone] What is the tone of the letter?
 + Considerate: the writers expect to be a nuisance and try to soften it. // «Понимаем, что это неудобство»; «не терпите, а сразу звоните нам».
 ~ Polite. // True, but it goes beyond politeness.
-- Dry and formal: a list of rules that the neighbours are expected to follow. // The rules bind the writers, and they invite complaints.
-x Irritated with the neighbours. // The writers thank them for their patience.
+- Dry and formal: a list of rules that the neighbors are expected to follow. // The rules bind the writers, and they invite complaints.
+x Irritated with the neighbors. // The writers thank them for their patience.
 ^ Понимаем, что это неудобство для всех | пожалуйста, не терпите, а сразу звоните нам
 
 @ Пассажир без билета | рассказ | A passenger without a ticket
@@ -141,7 +141,7 @@ x He no longer lets her on the bus. // He waits for her.
 Экран поменяли хорошо, претензий нет. Но готов телефон был не через день, а через три: ждали деталь. Мне никто не позвонил, я дважды приходила зря.
 Итог: работу делают качественно, но о сроках говорят неправду и пытаются продать лишнее. Если вы не спешите и умеете говорить «нет», обращаться можно.
 = I smashed my phone's screen and went to Ekran because they are the nearest to my home. On the telephone I was given a price, three thousand, and a time: one day. On the spot the repairman looked at the handset and said that besides the screen the battery needed replacing, which was another one and a half thousand. I had my doubts, because the battery was working normally, and I refused.
-= The screen was replaced well; no complaints. But the phone was ready not in a day but in three: they were waiting for a part. Nobody rang me, and twice I came for nothing.
+= The screen was replaced well; no complaints. But the phone was ready not in a day but in three: they were waiting for a part. Nobody called me, and twice I came for nothing.
 = To sum up: they do the work well, but they do not tell the truth about times and try to sell you what you do not need. If you are in no hurry and know how to say "no", you can go to them.
 * мастерская — repair shop; разбить — to smash; экран — screen; обратиться — to go to, turn to; срок — time, deadline; мастер — repairman; аппарат — handset, device; батарея — battery; засомневаться — to begin to doubt; отказаться — to refuse; претензия — complaint; деталь — part; зря — for nothing; итог — summing-up, result; качественно — to a high standard; лишний — unneeded; спешить — to be in a hurry
 ? [main] What is the reviewer's verdict?
@@ -175,7 +175,7 @@ x For someone who needs a repair urgently. // The shop is for those who «не �
 Если вечер пройдёт удачно, музей будет проводить такие ночи раз в месяц. Жителей соседних домов просят с пониманием отнестись к шуму.
 = On Saturday the local history museum will be open until midnight for the first time. For visitors there will be tours by lantern through the dark halls, a concert of early music and a workshop for children where a clay toy can be made.
 = The tickets for the night tours, which cost twice as much as ordinary ones, were bought up in three days. The museum's director, Alla Zhukova, admits she did not expect this: "Usually about a hundred people come to us on a Saturday, and here six hundred tickets have already been sold." Only tickets for the concert are left.
-= If the evening goes well, the museum will hold such nights once a month. Residents of the neighbouring buildings are asked to be understanding about the noise.
+= If the evening goes well, the museum will hold such nights once a month. Residents of the neighboring buildings are asked to be understanding about the noise.
 * краеведческий — local history; впервые — for the first time; полночь — midnight; посетитель — visitor; фонарь — lantern; старинный — early, old; мастер-класс — workshop; глиняный — clay; игрушка — toy; раскупить — to buy up; признаваться — to admit; ожидать — to expect; удачно — successfully; отнестись — to regard, treat; понимание — understanding
 ? [detail] Which tickets can still be bought?
 + Only those for the concert. // «Остались только билеты на концерт».
@@ -192,10 +192,10 @@ x That the tickets proved too dear to sell. // They sold out in three days.
 ? [detail] On what does the future of such nights depend?
 + On whether this Saturday's evening goes well. // «Если вечер пройдёт удачно».
 ~ On this first attempt. // True, but the condition is that it succeeds.
-- On whether the neighbours agree. // The neighbours are only asked to be understanding.
+- On whether the neighbors agree. // The neighbors are only asked to be understanding.
 x On nothing: monthly nights are already fixed for the whole year. // They are planned only if this one goes well.
 ^ Если вечер пройдёт удачно, музей будет проводить такие ночи раз в месяц
-? [purpose] Why does the report speak to the residents of neighbouring buildings?
+? [purpose] Why does the report speak to the residents of neighboring buildings?
 + To ask them to bear with the noise of a late evening. // «Просят с пониманием отнестись к шуму».
 ~ To let them know about the event. // True, but something is asked of them.
 - To invite them to come free of charge. // No free admission is offered.
@@ -206,18 +206,18 @@ x To tell them that the museum will be closed on Saturday evening. // It will be
 В трёх супермаркетах города появились автоматы, которые принимают пустые пластиковые бутылки и алюминиевые банки. За каждую бутылку покупатель получает один балл, за банку — два. Баллы превращаются в скидку: сто баллов — это пятьдесят рублей на покупки в том же магазине.
 Пользоваться автоматом просто, но есть правила. Бутылка должна быть пустой, с крышкой и с этикеткой: по ней автомат понимает, что именно ему дали. Мятые бутылки и стекло он не принимает.
 За первый месяц жители сдали больше сорока тысяч бутылок. Чаще всего их приносят школьники и пенсионеры. Если так пойдёт дальше, к весне автоматы поставят ещё в десяти магазинах.
-= Machines that take empty plastic bottles and aluminium cans have appeared in three of the city's supermarkets. For each bottle the customer gets one point; for a can, two. The points turn into a discount: a hundred points is fifty roubles towards shopping in the same store.
+= Machines that take empty plastic bottles and aluminum cans have appeared in three of the city's supermarkets. For each bottle the customer gets one point; for a can, two. The points turn into a discount: a hundred points is fifty rubles towards shopping in the same store.
 = The machine is simple to use, but there are rules. A bottle must be empty, with its cap and with its label: by the label the machine understands what exactly it has been given. It does not accept crushed bottles or glass.
 = In the first month residents handed in more than forty thousand bottles. Most often they are brought by schoolchildren and pensioners. If things go on like this, by spring machines will be installed in ten more shops.
-* автомат — machine; пластиковый — plastic; алюминиевый — aluminium; банка — can; балл — point; превращаться — to turn into; скидка — discount; крышка — cap, lid; этикетка — label; мятый — crushed; стекло — glass; сдать — to hand in; пенсионер — pensioner; покупатель — customer
+* автомат — machine; пластиковый — plastic; алюминиевый — aluminum; банка — can; балл — point; превращаться — to turn into; скидка — discount; крышка — cap, lid; этикетка — label; мятый — crushed; стекло — glass; сдать — to hand in; пенсионер — pensioner; покупатель — customer
 ? [num] What does a customer get for fifty cans?
-+ A hundred points, which is fifty roubles off shopping in that store. // A can is worth two points.
++ A hundred points, which is fifty rubles off shopping in that store. // A can is worth two points.
 ~ A discount. // True, but its size can be worked out.
-- Fifty roubles in cash. // The points become a discount on purchases, not cash.
-x Nothing: the machine takes bottles only. // It takes aluminium cans too.
+- Fifty rubles in cash. // The points become a discount on purchases, not cash.
+x Nothing: the machine takes bottles only. // It takes aluminum cans too.
 ^ за банку — два | сто баллов — это пятьдесят рублей на покупки в том же магазине
 ? [cause] Why must a bottle keep its label?
-+ By the label the machine recognises what it has been given. // «По ней автомат понимает, что именно ему дали».
++ By the label the machine recognizes what it has been given. // «По ней автомат понимает, что именно ему дали».
 ~ The machine needs it. // True, but what for is said.
 - The shop wants to know where and when the bottle was bought. // Nothing is said about where it was bought.
 x Bottles without labels earn more points. // Without a label the machine cannot tell what the bottle is.
@@ -225,7 +225,7 @@ x Bottles without labels earn more points. // Without a label the machine cannot
 ? [detail] What will the machine refuse?
 + Crushed bottles and glass. // «Мятые бутылки и стекло он не принимает».
 ~ Some kinds of container. // True, but they are named.
-- Aluminium cans. // Cans are accepted, at two points each.
+- Aluminum cans. // Cans are accepted, at two points each.
 x Empty bottles with their caps on. // That is exactly what it wants.
 ^ Мятые бутылки и стекло он не принимает
 ? [infer] How is the scheme doing?
@@ -271,7 +271,7 @@ x Nobody would buy more bread. // The shelves are empty by midday.
 ^ придётся нанимать людей и покупать большую печь, а значит, поднимать цены
 ? [vocab] Whom does «бабушка из соседнего дома» stand for?
 + His ordinary local customers, for whom the price matters. // He names her as «мой покупатель» when explaining why prices must not rise.
-~ An elderly neighbour who buys his bread. // True as far as the words go, but she stands for all his customers.
+~ An elderly neighbor who buys his bread. // True as far as the words go, but she stands for all his customers.
 - His own grandmother. // «Бабушка из соседнего дома» is a customer, not a relative.
-x Wealthy customers from the centre. // She is the one who would stop coming if prices rose.
+x Wealthy customers from the center. // She is the one who would stop coming if prices rose.
 ^ А мой покупатель — это бабушка из соседнего дома

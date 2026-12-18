@@ -27,7 +27,7 @@ x Nothing: the whole meal was on the house. // They did pay for two things.
 x Saturday is the best day to go. // The opposite.
 ^ но не в субботу
 ? [tone] What is the writer's verdict on the restaurant?
-+ Favourable in spite of the wait: good cooking and honest people. // «Кухня здесь хорошая, а люди честные», and he means to return.
++ Favorable in spite of the wait: good cooking and honest people. // «Кухня здесь хорошая, а люди честные», and he means to return.
 ~ Mixed: some things were good and some were bad. // True as a list of events, but the writer does reach a conclusion, and it is a good one.
 - Negative: slow service and cold fish. // Those are the faults, yet he forgives them.
 x Delighted: everything was excellent from start to finish. // Only the beginning was.
@@ -88,8 +88,8 @@ x To keep them for the next day. // Nothing is said about keeping them.
 Деньги на столе. Сдачу можешь не возвращать, но торт должен быть.
 Оля
 = Sasha!
-= For supper please buy: black bread (not white!), a litre of milk, ten eggs and half a kilo of cheese.
-= If there is fresh fish, get a kilogram. If there is no fish, buy a chicken. Do not buy vegetables: Mum brought some from the country yesterday. No wine is needed either; the guests will bring it.
+= For supper please buy: black bread (not white!), a liter of milk, ten eggs and half a kilo of cheese.
+= If there is fresh fish, get a kilogram. If there is no fish, buy a chicken. Do not buy vegetables: Mom brought some from the country yesterday. No wine is needed either; the guests will bring it.
 = And do not forget the cake! The cakes at the Produkty on the corner are bad. Go to the confectioner's by the metro, only remember that it is open until seven.
 = The money is on the table. You need not give back the change, but there must be a cake.
 = Olya

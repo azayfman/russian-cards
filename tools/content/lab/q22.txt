@@ -8,7 +8,7 @@ x The grandmother.
 ! The grandfather «оставил» the watch, so he is no longer the one wearing it; the grandson is the one who received it. «Он» cannot be the grandmother.
 
 [infer] Олег женат уже пять лет, а его младший брат до сих пор холостяк. Мама каждый праздник спрашивает его: «Ну когда же?»
-= Oleg has been married for five years, and his younger brother is still a bachelor. Every holiday Mum asks him: "Well, when?"
+= Oleg has been married for five years, and his younger brother is still a bachelor. Every holiday Mom asks him: "Well, when?"
 ? What is the mother asking about?
 + When her younger son will finally get married.
 ~ When there will be a wedding in the family.
@@ -77,7 +77,7 @@ x He got married long ago.
 ~ Birthdays matter a great deal in this family.
 - Everyone in the family has to travel home for every single birthday of the year.
 x The family pays little attention to birthdays.
-! The first sentence states the idea and the rest lists the rules. Calling is required; travelling home is not.
+! The first sentence states the idea and the rest lists the rules. Calling is required; traveling home is not.
 
 [infer] — Что подарить папе? Галстук у него есть, часы тоже. — Подари ему билет на футбол: он давно говорит, что хочет пойти на стадион.
 = "What shall I give Dad? He has a tie, and a watch too." "Give him a football ticket: he has been saying for a long time that he wants to go to the stadium."
@@ -89,11 +89,11 @@ x He has never liked ties.
 ! The first speaker rules out what he already owns; the second names a wish he has voiced for a long time.
 
 [purpose] Дорогая Анна Петровна! Поздравляем Вас с днём рождения! Желаем здоровья, счастья и чтобы внуки звонили каждый день. Ваши соседи Ивановы.
-= Dear Anna Petrovna! Happy birthday! We wish you health, happiness, and that your grandchildren may call every day. Your neighbours the Ivanovs.
+= Dear Anna Petrovna! Happy birthday! We wish you health, happiness, and that your grandchildren may call every day. Your neighbors the Ivanovs.
 ? What is this text?
-+ A birthday greeting from her neighbours, with their wishes for her.
++ A birthday greeting from her neighbors, with their wishes for her.
 ~ A greeting card.
-- An invitation from the neighbours to a birthday party at their home.
+- An invitation from the neighbors to a birthday party at their home.
 x A letter from her grandchildren.
 ! «Поздравляем» and «желаем» make it a greeting; the signature says who sends it. No one is invited anywhere.
 
@@ -104,7 +104,7 @@ x A letter from her grandchildren.
 ~ For the sake of an elderly relative.
 - Because a restaurant would have cost the family too much.
 x Because the grandmother refused to come.
-! The reason follows the colon. Money is not mentioned, and the grandmother's difficulty is in travelling, not in willingness.
+! The reason follows the colon. Money is not mentioned, and the grandmother's difficulty is in traveling, not in willingness.
 
 [infer] Тёща всем говорит, что зять у неё золотой. Правда, ему самому она этого ни разу не сказала.
 = His mother-in-law tells everyone that her son-in-law is pure gold. True, she has never once said so to him.
@@ -149,7 +149,7 @@ x The watch.
 ~ He did forget it on the day.
 - A proof that he did not forget the date this year, and never has.
 x A denial that they are married.
-! «Я помню» sounds like a defence, but «она была вчера» gives him away.
+! «Я помню» sounds like a defense, but «она была вчера» gives him away.
 
 [seq] Сначала юбиляра поздравляли дети, потом внуки, а последним слово взял его старый друг. Его речь была самой короткой и самой лучшей.
 = First the children congratulated the hero of the day, then the grandchildren, and last of all his old friend took the floor. His speech was the shortest and the best.
@@ -170,7 +170,7 @@ x Easily persuaded by anyone who argues with him.
 ! The colon explains the word: once he has decided, argument is useless.
 
 [main] Говорят, что характер не меняется. Но моя бабушка в семьдесят лет научилась водить машину, а в семьдесят пять — извиняться. Второе, по её словам, было труднее.
-= They say that character does not change. But my grandmother learned to drive at seventy and to apologise at seventy-five. The second, in her words, was harder.
+= They say that character does not change. But my grandmother learned to drive at seventy and to apologize at seventy-five. The second, in her words, was harder.
 ? What is the point of the story?
 + People can change even late in life, though changing one's character is the harder kind of learning.
 ~ Character can change after all.

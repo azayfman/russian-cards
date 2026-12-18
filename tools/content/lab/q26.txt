@@ -35,10 +35,10 @@ x Apologetic.
 ! «Да?» followed by a question that cannot be answered is mockery, not a request for a title. Doubt is there, but the form is sarcasm.
 
 [detail] В субботу молодёжный центр приглашает на бесплатный урок танцев. Нужна удобная обувь; партнёр не нужен. Тем, кому понравится, предложат курс из десяти занятий, но уже за деньги.
-= On Saturday the youth centre invites everyone to a free dance lesson. Comfortable shoes are needed; a partner is not. Those who like it will be offered a course of ten classes, but that one has to be paid for.
+= On Saturday the youth center invites everyone to a free dance lesson. Comfortable shoes are needed; a partner is not. Those who like it will be offered a course of ten classes, but that one has to be paid for.
 ? What exactly is free?
 + Only Saturday's trial lesson.
-~ A dance lesson at the youth centre.
+~ A dance lesson at the youth center.
 - The course of ten classes.
 x Dance shoes for everyone who comes.
 ! «Но уже за деньги» sets the course apart from the free first lesson. Shoes must be brought, not received.
@@ -76,11 +76,11 @@ x They saw a film after all.
 + To tell them that their registration remains valid.
 ~ To keep them informed about the change.
 - To ask them to register a second time.
-x To tell them that the tournament has been cancelled.
-! «Записываться снова не должны» removes a worry the new date might cause. The tournament is moved, not cancelled.
+x To tell them that the tournament has been canceled.
+! «Записываться снова не должны» removes a worry the new date might cause. The tournament is moved, not canceled.
 
 [vocab] Я купил гитару, заплатил за десять уроков и через месяц понял, что у меня нет слуха. Деньги потрачены зря, зато теперь я знаю, что музыка — это не моё.
-= I bought a guitar, paid for ten lessons and a month later realised that I have no ear for music. The money was spent for nothing, but at least I now know that music is not for me.
+= I bought a guitar, paid for ten lessons and a month later realized that I have no ear for music. The money was spent for nothing, but at least I now know that music is not for me.
 ? What does «зря» mean here?
 + In vain: the spending brought no result.
 ~ On something that turned out not to suit him.
@@ -98,10 +98,10 @@ x Most young people would like to spend even more time online than they do at pr
 ! «Интересно, однако, другое» pushes the five hours into the background and points to what follows. The second half, «не знают, чем его занять», is part of the finding.
 
 [infer] Мама разрешила Пете завести собаку при одном условии: гулять с ней он будет сам, в любую погоду. Сегодня утром шёл сильный дождь. Гуляла с собакой мама.
-= Mum allowed Petya to get a dog on one condition: he would walk it himself, in any weather. This morning it was raining hard. It was Mum who walked the dog.
+= Mom allowed Petya to get a dog on one condition: he would walk it himself, in any weather. This morning it was raining hard. It was Mom who walked the dog.
 ? What can be concluded?
 + Petya did not keep his side of the agreement.
 ~ The arrangement is not working as planned.
-- Mum has found that she enjoys walking the dog.
+- Mom has found that she enjoys walking the dog.
 x Petya was never allowed to have a dog.
-! The condition was «сам, в любую погоду»; in the rain it was Mum who went out. Nothing suggests she wanted to.
+! The condition was «сам, в любую погоду»; in the rain it was Mom who went out. Nothing suggests she wanted to.

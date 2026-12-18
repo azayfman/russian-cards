@@ -4,10 +4,10 @@
 Днём мы все вместе едем в парк на велосипедах. Сын хочет играть в футбол, дочь хочет в кино, а жена хочет отдыхать. Поэтому сначала мы играем в футбол, потом идём в кино, а жена отдыхает в кафе и ждёт нас.
 Вечером я всегда думаю: в понедельник на работе я наконец отдохну.
 = On Sunday I do not work. In the morning I swim in the pool: it opens at eight, and at that time there is no one there.
-= At ten I am at home. My wife and children are still asleep. I drink coffee and read, and this is my very favourite hour.
+= At ten I am at home. My wife and children are still asleep. I drink coffee and read, and this is my very favorite hour.
 = In the afternoon we all go to the park together on bicycles. My son wants to play football, my daughter wants to go to the cinema, and my wife wants to rest. So first we play football, then we go to the cinema, and my wife rests in a café and waits for us.
 = In the evening I always think: on Monday at work I shall finally get some rest.
-* бассейн — swimming pool; открываться — to open; никого — no one; спать — to sleep; любимый — favourite; велосипед — bicycle; сначала — first; ждать — to wait; наконец — finally; отдохнуть — to rest
+* бассейн — swimming pool; открываться — to open; никого — no one; спать — to sleep; любимый — favorite; велосипед — bicycle; сначала — first; ждать — to wait; наконец — finally; отдохнуть — to rest
 ? [tone] What is the tone of the last sentence?
 + Humorous: his "day off" is so busy that work looks like a rest. // «В понедельник на работе я наконец отдохну».
 ~ Tired. // True, but he says it as a joke.
@@ -29,6 +29,6 @@ x They go home. // They do all three things.
 ? [detail] Which part of the day does he like best?
 + The quiet hour at home with coffee and a book while the others sleep. // «Это мой самый любимый час».
 ~ The morning. // True, but he singles out one hour of it.
-- The swim. // He enjoys it, but calls another hour his favourite.
+- The swim. // He enjoys it, but calls another hour his favorite.
 x The trip to the cinema in the evening, which his daughter has asked for all week. // The cinema is his daughter's wish.
 ^ Я пью кофе и читаю, и это мой самый любимый час

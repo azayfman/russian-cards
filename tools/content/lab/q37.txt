@@ -89,13 +89,13 @@ x The four meet once a month.
 ! «Все четверо» repeats the number from the first sentence: nobody was lost. The meetings are yearly.
 
 [detail] Внимание! В связи со штормовым предупреждением занятия в школах 15 ноября отменяются. Детские сады работают в обычном режиме. Просим без необходимости не выходить на улицу.
-= Attention! In connection with the storm warning, school classes on 15 November are cancelled. Kindergartens are working as usual. Please do not go outside unless necessary.
+= Attention! In connection with the storm warning, school classes on 15 November are canceled. Kindergartens are working as usual. Please do not go outside unless necessary.
 ? What does the notice say about kindergartens?
 + They are open as on any other day.
 ~ They are not affected by the cancellation.
 - They are closed, like the schools.
 x They open two hours later.
-! «В обычном режиме» means business as usual. Only school classes are cancelled.
+! «В обычном режиме» means business as usual. Only school classes are canceled.
 
 [cause] Электроснабжение восстановили только на третьи сутки. Ремонтники объясняют: линию можно было починить и за день, но к ней нельзя было подъехать из-за упавших деревьев.
 = The power supply was restored only on the third day. The repair crews explain: the line could have been mended in a day, but it could not be reached because of fallen trees.

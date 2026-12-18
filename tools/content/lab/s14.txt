@@ -1,8 +1,8 @@
 # asp.past | Did it, or was doing it | The imperfective shows a process, a habit or something repeated: {делал весь вечер}, {всегда готовила}. The perfective shows one finished action with a result: {сделал}, {приготовила}, {встал}.
 Вчера Антон {делал|делать / сделать} домашнюю работу весь вечер. = Yesterday Anton was doing homework all evening.
 Антон уже {сделал|делать / сделать} домашнюю работу и теперь отдыхает. = Anton has already done his homework and is resting now.
-Пока мама {готовила|готовить / приготовить} обед, мы смотрели телевизор. = While Mum was cooking dinner, we were watching television.
-Мама {приготовила|готовить / приготовить} обед. Садитесь за стол! = Mum has made dinner. Sit down at the table!
+Пока мама {готовила|готовить / приготовить} обед, мы смотрели телевизор. = While Mom was cooking dinner, we were watching television.
+Мама {приготовила|готовить / приготовить} обед. Садитесь за стол! = Mom has made dinner. Sit down at the table!
 Раньше он всегда {завтракал|завтракать / позавтракать} дома. = He always used to have breakfast at home.
 Сегодня он быстро {позавтракал|завтракать / позавтракать} и пошёл на работу. = Today he had a quick breakfast and went to work.
 Курсанты {обедали|обедать / пообедать} в столовой каждый день. = The cadets had dinner in the mess hall every day.
@@ -76,7 +76,7 @@
 Они {сделают|сделать} работу за неделю. = They will do the work in a week.
 Сегодня я {приготовлю|приготовить} рыбу. = Today I will cook fish.
 Что ты {приготовишь|приготовить} на обед? = What will you make for lunch?
-Мама {приготовит|приготовить} блины в воскресенье. = Mum will make pancakes on Sunday.
+Мама {приготовит|приготовить} блины в воскресенье. = Mom will make pancakes on Sunday.
 Мы {приготовим|приготовить} ужин вместе. = We will make supper together.
 Вы {приготовите|приготовить} завтрак сами? = Will you make breakfast yourselves?
 Они {приготовят|приготовить} большой обед. = They will make a big dinner.
@@ -104,7 +104,7 @@
 Курсанты {встают|вставать} в шесть утра. = The cadets get up at six in the morning.
 Я {готовлю|готовить} завтрак каждое утро. = I make breakfast every morning.
 Ты хорошо {готовишь|готовить}! = You cook well!
-Мама {готовит|готовить} обед. = Mum is cooking dinner.
+Мама {готовит|готовить} обед. = Mom is cooking dinner.
 Мы {готовим|готовить} ужин вместе. = We cook supper together.
 Что вы {готовите|готовить}? = What are you cooking?
 Они {готовят|готовить} блины. = They are making pancakes.
@@ -166,7 +166,7 @@
 # na.meal | На завтрак, на обед, на ужин | «For breakfast» is {на завтрак}. What you eat is a direct object, so it is accusative: {на завтрак я ем кашу}.
 На завтрак я ем {кашу|каша}. = For breakfast I eat porridge.
 На обед у нас {рыба|рыба}. = For lunch we have fish.
-На ужин мама готовит {рыбу|рыба}. = For supper Mum is cooking fish.
+На ужин мама готовит {рыбу|рыба}. = For supper Mom is cooking fish.
 На завтрак он пьёт {воду|вода} и чай. = For breakfast he drinks water and tea.
 На обед я хочу {мясо|мясо}. = For lunch I want meat.
 На ужин мы едим {овсянку|овсянка}? Нет, спасибо! = Porridge for supper? No, thank you!
@@ -208,7 +208,7 @@
 Ему {лет сорок|≈ сорок лет|сорок лет, в сорок лет, лет в сорок}. = He is about forty.
 В классе {человек двадцать|≈ двадцать человек|двадцать человек, в двадцать человек, человек в двадцать}. = There are about twenty people in the class.
 Мы жили там {года три|≈ три года|три года, в три года, года в три}. = We lived there for about three years.
-Отсюда до столицы {километров сто|≈ сто километров|сто километров, в сто километров, километров в сто}. = From here it is about a hundred kilometres to the capital.
+Отсюда до столицы {километров сто|≈ сто километров|сто километров, в сто километров, километров в сто}. = From here it is about a hundred kilometers to the capital.
 Я спал {часов восемь|≈ восемь часов|восемь часов, в восемь часов, часов в восемь}. = I slept for about eight hours.
 
 # conj.words | Если, хотя, потому что, поэтому | {Если} if; {хотя} although; {потому что} because (the cause follows); {поэтому} so, therefore (the result follows). | если, хотя, потому что, поэтому
@@ -245,7 +245,7 @@
 Посмотри {на} эту фотографию! = Look at this photograph!
 Дети смотрят {—} мультфильмы. = The children are watching cartoons.
 Она смотрит {на} улицу. = She is looking out at the street.
-Вчера мы смотрели {—} интересную передачу. = Yesterday we watched an interesting programme.
+Вчера мы смотрели {—} интересную передачу. = Yesterday we watched an interesting program.
 Посмотрите {на} доску, пожалуйста. = Look at the board, please.
 Все смотрят {на} преподавателя. = Everyone is looking at the teacher.
 Ты уже смотрел {—} этот фильм? = Have you already seen this film?
@@ -266,7 +266,7 @@
 Я слышал об этом на {работе|работа}. = I heard about it at work.
 В этой {стране|страна} всегда тепло. = It is always warm in this country.
 Они ужинают в {гостинице|гостиница}. = They are having supper at the hotel.
-В {столице|столица} много театров. = There are many theatres in the capital.
+В {столице|столица} много театров. = There are many theaters in the capital.
 На третьем {этаже|этаж} есть библиотека. = There is a library on the third floor.
 
 # adv.time | Раньше, теперь, потом, сразу | {Раньше} before, formerly; {теперь} now, as things are today; {потом} then, afterwards; {сразу} at once. | раньше, теперь, потом, сразу
@@ -294,7 +294,7 @@
 Он переводил статью {весь вечер|весь вечер}. = He was translating the article all evening.
 Дети смотрели телевизор {весь месяц|весь месяц}. = The children watched television all month.
 Я изучал русский язык {весь год|весь год}. = I studied Russian all year.
-Мама готовила {всё воскресенье|всё воскресенье}. = Mum cooked all Sunday.
+Мама готовила {всё воскресенье|всё воскресенье}. = Mom cooked all Sunday.
 Они жили в столице {всю зиму|вся зима}. = They lived in the capital all winter.
 Мы гуляли {всю субботу|вся суббота}. = We were out walking all Saturday.
 Он спал {весь урок|весь урок}! = He slept through the whole lesson!

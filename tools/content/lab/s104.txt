@@ -5,7 +5,7 @@
 Машины загрязняют воздух выхлопными {газами|газ}. = Cars pollute the air with exhaust gases.
 Браконьеры подвергают редких животных {опасности|опасность}. = Poachers put rare animals in danger.
 Нельзя подвергать детей {риску|риск}. = Children must not be exposed to risk.
-Нужно очистить реку от {мусора|мусор}. = The river must be cleared of rubbish.
+Нужно очистить реку от {мусора|мусор}. = The river must be cleared of trash.
 Воду очищают от вредных {веществ|вещество}. = The water is purified of harmful substances.
 Пыль покрыла всё тонким {слоем|слой}. = Dust covered everything in a thin layer.
 Мы должны беречь {природу|природа}. = We must take care of nature.
@@ -45,7 +45,7 @@
 {Благодаря} очистке воды рыба вернулась в реку. = Thanks to the purification of the water, fish have returned to the river.
 {Из-за} пыли ничего не видно. = Nothing can be seen for the dust.
 {Благодаря} помощи жителей берег очистили за один день. = Thanks to the residents' help the shore was cleaned in a single day.
-{Из-за} выхлопных газов в центре трудно дышать. = Because of exhaust fumes it is hard to breathe in the centre.
+{Из-за} выхлопных газов в центре трудно дышать. = Because of exhaust fumes it is hard to breathe in the center.
 {Благодаря} новым фильтрам завод больше не загрязняет воздух. = Thanks to new filters the plant no longer pollutes the air.
 {Из-за} браконьеров в лесу почти не осталось оленей. = Because of poachers there are almost no deer left in the forest.
 {Благодаря} дождям пожар в заповеднике потух. = Thanks to the rains the fire in the reserve went out.
@@ -54,7 +54,7 @@
 # asp104 | Polluted once, or kept polluting | Perfective for one act with a result: {загрязнил}, {выбросил}, {вымер}, {вырубил}, {исчез}, {отравил}, {очистил}, {сжёг}, {растаял}. Imperfective for a process or a habit.
 Завод {загрязнил|загрязнять / загрязнить} реку, и рыба погибла. = The factory polluted the river and the fish died.
 Этот завод много лет {загрязнял|загрязнять / загрязнить} воздух. = For many years this factory polluted the air.
-Кто-то {выбросил|выбрасывать / выбросить} мусор прямо в лесу. = Someone dumped rubbish right in the forest.
+Кто-то {выбросил|выбрасывать / выбросить} мусор прямо в лесу. = Someone dumped trash right in the forest.
 Раньше отходы просто {выбрасывали|выбрасывать / выбросить} в море. = Waste used simply to be dumped in the sea.
 Динозавры {вымерли|вымирать / вымереть} миллионы лет назад. = The dinosaurs died out millions of years ago.
 Сто лет подряд редкие животные {вымирали|вымирать / вымереть} одно за другим. = For a hundred years on end rare animals were dying out one after another.
@@ -63,18 +63,18 @@
 Озеро {исчезло|исчезать / исчезнуть} за один год. = The lake vanished in a single year.
 Каждый год {исчезали|исчезать / исчезнуть} десятки видов. = Every year dozens of species disappeared.
 Отходы завода {отравили|отравлять / отравить} воду в реке. = The factory's waste poisoned the water in the river.
-Город наконец {очистил|очищать / очистить} парк от мусора. = The town has finally cleared the park of rubbish.
-За год завод {переработал|перерабатывать / переработать} тысячу тонн мусора. = In a year the plant recycled a thousand tonnes of rubbish.
-Раньше мусор не {перерабатывали|перерабатывать / переработать}, а только сжигали. = Rubbish used not to be recycled, only burned.
+Город наконец {очистил|очищать / очистить} парк от мусора. = The town has finally cleared the park of trash.
+За год завод {переработал|перерабатывать / переработать} тысячу тонн мусора. = In a year the plant recycled a thousand tons of trash.
+Раньше мусор не {перерабатывали|перерабатывать / переработать}, а только сжигали. = Trash used not to be recycled, only burned.
 Лесной пожар {вынудил|вынуждать / вынудить} животных уйти из заповедника. = The forest fire forced the animals to leave the reserve.
-Вчера сосед собрал старые листья и {сжёг|сжигать / сжечь} их. = Yesterday our neighbour gathered up the old leaves and burned them.
+Вчера сосед собрал старые листья и {сжёг|сжигать / сжечь} их. = Yesterday our neighbor gathered up the old leaves and burned them.
 Каждую осень в деревне {сжигали|сжигать / сжечь} листья. = Every autumn leaves were burned in the village.
 За неделю снег {растаял|таять / растаять}. = Within a week the snow had melted.
 Весной лёд на реке медленно {таял|таять / растаять}. = In spring the ice on the river slowly melted.
 Ночью снег {покрыл|покрывать / покрыть} всю землю. = In the night snow covered all the ground.
-Не {выбрасывайте|выбрасывать / выбросить} батарейки в мусор. = Don't throw batteries in the rubbish.
+Не {выбрасывайте|выбрасывать / выбросить} батарейки в мусор. = Don't throw batteries in the trash.
 Нам удалось {сберечь|беречь / сберечь} этот лес от вырубки. = We managed to save this forest from felling.
-{Очистите|очищать / очистить} берег от мусора до вечера. = Clear the shore of rubbish by evening.
+{Очистите|очищать / очистить} берег от мусора до вечера. = Clear the shore of trash by evening.
 За десять лет компания {вырубила|вырубать / вырубить} весь лес вокруг деревни. = In ten years the company cut down all the forest round the village.
 Раньше жители каждую весну {сжигали|сжигать / сжечь} старую траву. = People used to burn the old grass every spring.
 К маю снег наконец {растаял|таять / растаять}. = By May the snow had finally melted.
@@ -94,18 +94,18 @@
 Этот вид скоро {исчезнет|исчезнуть}. = This species will soon disappear.
 Леса {исчезают|исчезать} с карты. = Forests are vanishing from the map.
 Если ничего не изменится, тигры {вымрут|вымереть}. = If nothing changes, tigers will die out.
-Я {выброшу|выбросить} этот мусор. = I will throw this rubbish out.
+Я {выброшу|выбросить} этот мусор. = I will throw this trash out.
 Он {выбрасывает|выбрасывать} бутылки в реку. = He throws bottles into the river.
 Этот завод {загрязняет|загрязнять} реку. = This factory pollutes the river.
 Если завод {загрязнит|загрязнить} воду, его закроют. = If the factory pollutes the water, it will be closed.
-Мы {очистим|очистить} берег от мусора. = We will clear the shore of rubbish.
+Мы {очистим|очистить} берег от мусора. = We will clear the shore of trash.
 Я {очищу|очистить} воду перед тем, как пить. = I will purify the water before drinking it.
 Эти отходы {отравят|отравить} почву. = This waste will poison the soil.
 Выхлопные газы {отравляют|отравлять} воздух. = Exhaust gases poison the air.
 К утру снег {покроет|покрыть} землю. = By morning snow will cover the ground.
 Леса {покрывают|покрывать} половину страны. = Forests cover half the country.
 Я {сожгу|сжечь} эти бумаги. = I will burn these papers.
-Они {сожгут|сжечь} мусор за деревней. = They will burn the rubbish outside the village.
+Они {сожгут|сжечь} мусор за деревней. = They will burn the trash outside the village.
 Завод {сжигает|сжигать} отходы. = The plant incinerates waste.
 Компания {вырубит|вырубить} лес, если её не остановить. = The company will cut the forest down if it is not stopped.
 Потепление {вынудит|вынудить} людей уехать с побережья. = The warming will force people to leave the coast.
@@ -124,7 +124,7 @@
 Мамонты {вымерли|вымереть|вымер, вымерла, вымерло} десять тысяч лет назад. = The mammoths died out ten thousand years ago.
 Дед всегда {берёг|беречь|берегл, берегла, берегли} лес. = Grandfather always took care of the forest.
 Бабушка {берегла|беречь|берёг, берегло, берегли} каждую каплю воды. = Grandmother saved every drop of water.
-Сторож {сжёг|сжечь|сжегл, сожгла, сожгли} мусор во дворе. = The watchman burned the rubbish in the yard.
+Сторож {сжёг|сжечь|сжегл, сожгла, сожгли} мусор во дворе. = The watchman burned the trash in the yard.
 Она {сожгла|сжечь|сжёг, сожгло, сожгли} старые письма. = She burned the old letters.
 Дети {сожгли|сжечь|сжёг, сожгла, сожгло} сухие листья. = The children burned the dry leaves.
 Завод {подверг|подвергнуть|подвергло, подвергла, подвергли} город опасности. = The factory put the town in danger.
@@ -144,14 +144,14 @@
 Природа {охраняется|охранять|охраняет, охраняются, охраняют} законом. = Nature is protected by law.
 Нефть {добывается|добывать|добывает, добываются, добывают} на дне моря. = Oil is extracted from the seabed.
 Эта проблема {обсуждается|обсуждать|обсуждает, обсуждаются, обсуждают} уже много лет. = This problem has been under discussion for many years.
-Планета {покрывается|покрывать|покрывает, покрываются, покрывают} мусором. = The planet is being covered in rubbish.
+Планета {покрывается|покрывать|покрывает, покрываются, покрывают} мусором. = The planet is being covered in trash.
 Бумага {перерабатывается|перерабатывать|перерабатывает, перерабатываются, перерабатывают} несколько раз. = Paper is recycled several times.
 Энергия солнца {используется|использовать|использует, используются, используют} всё чаще. = Solar energy is used more and more often.
 Редкие животные {охраняются|охранять|охраняют, охраняется, охраняли} государством. = Rare animals are protected by the state.
 Реки {загрязняются|загрязнять|загрязняют, загрязняется, загрязняли} заводами. = The rivers are being polluted by factories.
 Заповедники {создаются|создавать|создают, создаётся, создавали} государством. = Nature reserves are created by the state.
 Леса {уничтожаются|уничтожать|уничтожают, уничтожается, уничтожали} пожарами. = The forests are being destroyed by fires.
-Мусор {сжигается|сжигать|сжигает, сжигаются, сжигаемся} на специальном заводе. = The rubbish is burned at a special plant.
+Мусор {сжигается|сжигать|сжигает, сжигаются, сжигаемся} на специальном заводе. = The trash is burned at a special plant.
 Старые газеты {перерабатываются|перерабатывать|перерабатывает, перерабатывается, перерабатываемся} в новую бумагу. = Old newspapers are recycled into new paper.
 Лес {вырубается|вырубать|вырубает, вырубаются, вырубаемся} очень быстро. = The forest is being cut down very fast.
 
@@ -170,10 +170,10 @@
 Лес у деревни {вырублен|вырубить|вырублена, вырублено, вырублены}. = The forest by the village has been felled.
 Вода в озере {отравлена|отравить|отравлен, отравлено, отравлены}. = The water in the lake is poisoned.
 Земля {покрыта|покрыть|покрыт, покрыто, покрыты} снегом. = The ground is covered with snow.
-Мусор {сожжён|сжечь|сожжена, сожжено, сожжены}. = The rubbish has been burned.
+Мусор {сожжён|сжечь|сожжена, сожжено, сожжены}. = The trash has been burned.
 Отходы {переработаны|переработать|переработан, переработана, переработано}. = The waste has been recycled.
 Воздух {очищен|очистить|очищена, очищено, очищены} от пыли. = The air has been cleaned of dust.
-Берега {очищены|очистить|очищен, очищена, очищено} от мусора. = The banks have been cleared of rubbish.
+Берега {очищены|очистить|очищен, очищена, очищено} от мусора. = The banks have been cleared of trash.
 Промысел {запрещён|запретить|запрещена, запрещено, запрещены} во всём заповеднике. = Hunting and fishing are forbidden throughout the reserve.
 Эти животные {спасены|спасти|спасён, спасена, спасено}. = These animals have been saved.
 Рыба, {отравленная|отравить|отравленный, отравленную, отравившая} отходами, опасна для людей. = Fish poisoned by waste is dangerous for people.
@@ -201,7 +201,7 @@
 
 # gp104 | Many reserves, much waste: genitive plural | After {много}, {несколько}, {сколько}, {сотни}, {тонны} and numbers from five up: {веществ}, {отходов}, {заповедников}, {болот}, {видов}.
 В воздухе много вредных {веществ|вещество}. = There are many harmful substances in the air.
-Город производит тонны бытовых {отходов|отходы|отходы, отходам, отходами}. = The town produces tonnes of household waste.
+Город производит тонны бытовых {отходов|отходы|отходы, отходам, отходами}. = The town produces tons of household waste.
 В стране сто {заповедников|заповедник}. = The country has a hundred nature reserves.
 В этой области много {болот|болото}. = There are many swamps in this region.
 Количество {выбросов|выброс} нужно сократить. = The quantity of emissions must be cut.

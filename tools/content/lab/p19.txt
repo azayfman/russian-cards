@@ -5,8 +5,8 @@
 Одно плохо: через четыре дня нам надо ехать домой, а в понедельник Олег уже летит в командировку на Урал. Отдыхать всегда мало!
 Как твои каникулы? Напиши. Твоя Лена
 = Hello, Natasha! I am writing to you from Sochi. We have been here for a week and a half already.
-= At first we wanted to fly, but the plane tickets cost too much, and we went by train. We travelled for two days, but then we saw the whole country from north to south.
-= Our hotel is not far from the sea, but far from the centre. I think that is even better: it is quiet here, and the beach is five minutes' walk away. Oleg swims every morning, and I lie on the beach and read. Yesterday we went out on a ship, and tomorrow we are going to the mountains.
+= At first we wanted to fly, but the plane tickets cost too much, and we went by train. We traveled for two days, but then we saw the whole country from north to south.
+= Our hotel is not far from the sea, but far from the center. I think that is even better: it is quiet here, and the beach is five minutes' walk away. Oleg swims every morning, and I lie on the beach and read. Yesterday we went out on a ship, and tomorrow we are going to the mountains.
 = One thing is bad: in four days we have to go home, and on Monday Oleg is already flying to the Urals on business. There is never enough vacation!
 = How is your school break? Write to me. Yours, Lena
 * зато — but then, on the other hand; тихо — quiet; даже — even; одно — one thing
@@ -16,10 +16,10 @@
 - They wanted to see the country from north to south. // Seeing the country is the consolation («зато»), not the reason for the choice.
 x There were no flights to Sochi. // They could have flown; it was a question of price.
 ^ билеты на самолёт стоили слишком дорого
-? [tone] How does Lena feel about the hotel being far from the centre?
+? [tone] How does Lena feel about the hotel being far from the center?
 + She counts it as an advantage: it is quiet and the beach is close. // «По-моему, это даже лучше» and the two reasons after the colon.
 ~ She does not mind it. // True, but she goes further: she says it is better.
-- She is annoyed that the centre is hard to reach. // No complaint is made; she praises the place.
+- She is annoyed that the center is hard to reach. // No complaint is made; she praises the place.
 x She would like the hotel to be much further away from the sea and the noise. // The short walk to the beach is one of the things she likes.
 ^ По-моему, это даже лучше
 ? [seq] Which outing is behind them, and which is still to come?
@@ -48,7 +48,7 @@ x Four days. // Four days is only what remains.
 Обед стоит пятьсот рублей; платить надо сегодня у входа в ресторан гостиницы. Возьмите тёплую куртку: на воде утром холодно, даже летом.
 = Tourists! On Saturday our group will sail to Bely Island.
 = The ship leaves from the pier by the hotel at eight o'clock in the morning. The crossing to the island takes an hour and a half. Do not be late: the next ship will not go for three hours.
-= We will be on the island until five in the evening. First we will walk through the forest to an old church (that is two kilometres), then there will be lunch and free time on the beach.
+= We will be on the island until five in the evening. First we will walk through the forest to an old church (that is two kilometers), then there will be lunch and free time on the beach.
 = Lunch costs five hundred rubles; it has to be paid for today at the entrance to the hotel restaurant. Bring a warm jacket: it is cold on the water in the morning, even in summer.
 * причал — pier; отходить — to leave, depart; опаздывать — to be late; следующий — next; группа — group; взять — to take; даже — even
 ? [num] When does the group reach the island?
@@ -76,7 +76,7 @@ x Have lunch in the hotel restaurant. // The restaurant entrance is where one pa
 x The trip takes place in winter. // «Даже летом» shows it is summer.
 ^ на воде утром холодно, даже летом
 ? [seq] What is planned on the island before lunch?
-+ A two-kilometre walk through the forest to an old church. // «Сначала пойдём пешком через лес к старой церкви».
++ A two-kilometer walk through the forest to an old church. // «Сначала пойдём пешком через лес к старой церкви».
 ~ A walk. // True, but the text gives where to, how far and by what way.
 - Free time on the beach. // The beach comes after lunch.
 x A ride right around the island by ship, with a stop to swim. // Nothing of the kind is planned.
@@ -99,7 +99,7 @@ x He liked it from the first day. // On day one he thought the trip a mistake.
 ? [infer] What is the «другая причина» for their silence on the way down?
 + They were overwhelmed by what they had seen, not sulking as on the first day. // The first silence followed a complaint; the second, a view so fine that he forgot his camera.
 ~ They were moved by the view. // True, and the phrase sets it against the first day's mood.
-- They had quarrelled at the top. // Nothing suggests a quarrel.
+- They had quarreled at the top. // Nothing suggests a quarrel.
 x They were too tired to speak. // Tiredness is not mentioned; beauty is.
 ^ Наверху было так красиво, что Игорь забыл сфотографировать | Вниз шли молча, но уже по другой причине
 ? [cause] Why did they walk to the hotel?

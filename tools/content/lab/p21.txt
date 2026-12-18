@@ -3,11 +3,11 @@
 Дедушка родился девятого мая 1930 года в маленькой деревне около Казани. Когда началась война, ему было одиннадцать лет. Он плохо помнил мирную жизнь до войны, но хорошо помнил, как в сорок пятом году пришёл домой его отец.
 После школы дедушка служил на флоте, а потом сорок лет строил мосты. Мост, который стоит в центре нашего города, тоже построил он.
 Сейчас дедушки уже нет. Но когда я иду через этот мост, я всегда вспоминаю его.
-= In this old photograph is my grandfather, Ivan Petrovich. Here he is twenty-five. He is tall, thin, with broad shoulders. He has dark hair and a short moustache. Grandmother says I look very much like him, only my eyes are my mother's: brown.
+= In this old photograph is my grandfather, Ivan Petrovich. Here he is twenty-five. He is tall, thin, with broad shoulders. He has dark hair and a short mustache. Grandmother says I look very much like him, only my eyes are my mother's: brown.
 = Grandfather was born on the ninth of May 1930 in a small village near Kazan. When the war began he was eleven. He remembered peacetime life before the war poorly, but he remembered well how in forty-five his father came home.
-= After school Grandfather served in the navy, and then for forty years he built bridges. The bridge that stands in the centre of our town was built by him too.
+= After school Grandfather served in the navy, and then for forty years he built bridges. The bridge that stands in the center of our town was built by him too.
 = Grandfather is no longer with us. But when I walk across that bridge, I always think of him.
-* родиться — to be born; мирный — peaceful, of peacetime; мамин — Mum's; сорок пятый — forty-fifth (here: the year 1945); прийти — to come
+* родиться — to be born; мирный — peaceful, of peacetime; мамин — Mom's; сорок пятый — forty-fifth (here: the year 1945); прийти — to come
 ? [detail] In what does the narrator differ from his grandfather in looks?
 + In his eyes, which are brown like his mother's. // «Только глаза у меня мамины — карие»: the one exception to the likeness.
 ~ In one feature of his face. // True, but the text names the feature.
@@ -27,7 +27,7 @@ x Twenty-five. // Twenty-five is his age in the photograph.
 x He remembered life before the war best of all. // That is what he remembered poorly.
 ^ Он плохо помнил мирную жизнь до войны, но хорошо помнил
 ? [ref] What is «этот мост» in the last sentence?
-+ The bridge in the centre of town that the grandfather built. // It points back to the bridge of the paragraph before.
++ The bridge in the center of town that the grandfather built. // It points back to the bridge of the paragraph before.
 ~ A bridge in the narrator's town. // True, but it is one particular bridge, and the text says whose work it is.
 - A bridge near Kazan, in the town where the grandfather was born. // Kazan is where he was born; the bridge is «в центре нашего города».
 x The bridge in the old photograph. // The photograph shows the grandfather, not a bridge.
@@ -47,8 +47,8 @@ x Indifference. // «Всегда вспоминаю его» is the opposite.
 В последний раз его видели на вокзале около десяти часов утра: он спрашивал, как попасть в порт.
 Если вы видели этого человека, позвоните, пожалуйста, его дочери: 555-01-42.
 = On the twelfth of October Pyotr Ilyich Sokolov, aged 78, left home and did not return.
-= His description: medium height, thin, grey hair cut short, blue eyes. He wears glasses. One finger is missing on his left hand.
-= He was dressed in a grey coat, black trousers and a dark hat. He was carrying a brown bag.
+= His description: medium height, thin, gray hair cut short, blue eyes. He wears glasses. One finger is missing on his left hand.
+= He was dressed in a gray coat, black trousers and a dark hat. He was carrying a brown bag.
 = Pyotr Ilyich is hard of hearing and sometimes forgets his address, but he always remembers that he once served in the navy, and he likes to talk about it.
 = He was last seen at the railway station at about ten in the morning: he was asking how to get to the port.
 = If you have seen this man, please call his daughter: 555-01-42.
@@ -62,7 +62,7 @@ x At home. // He has not come back.
 ? [detail] Which feature marks him out most surely?
 + The missing finger on his left hand. // It is the one detail that cannot be shared by many people or changed.
 ~ Something about his hands. // True, but the notice says exactly what.
-- The grey coat and the dark hat he was wearing. // Clothes are common and can be taken off.
+- The gray coat and the dark hat he was wearing. // Clothes are common and can be taken off.
 x His red beard. // No beard is mentioned.
 ^ На левой руке нет одного пальца
 ? [cause] Why might he be unable to find his way home?

@@ -8,13 +8,13 @@ x Poachers poisoned the water.
 ! «Не из-за завода, как сначала писали» corrects the first reports; the colon then explains how heat kills fish.
 
 [num] Город производит тысячу тонн мусора в день. Перерабатывают из них только каждую десятую.
-= The city produces a thousand tonnes of rubbish a day. Only every tenth tonne of it is recycled.
-? How much rubbish goes unrecycled each day?
-+ Nine hundred tonnes.
+= The city produces a thousand tons of trash a day. Only every tenth ton of it is recycled.
+? How much trash goes unrecycled each day?
++ Nine hundred tons.
 ~ Most of it.
-- A hundred tonnes.
-x A thousand tonnes.
-! Every tenth tonne of a thousand is a hundred recycled, leaving nine hundred. A hundred is what is recycled.
+- A hundred tons.
+x A thousand tons.
+! Every tenth ton of a thousand is a hundred recycled, leaving nine hundred. A hundred is what is recycled.
 
 [infer] Компания посадила тысячу деревьев и сообщила об этом во всех газетах. О том, что в том же году она вырубила сто гектаров леса, в газетах не было ни слова.
 = The company planted a thousand trees and announced it in all the newspapers. Of the fact that in the same year it cut down a hundred hectares of forest there was not a word in the papers.
@@ -26,7 +26,7 @@ x The newspapers refused to print the company's news.
 ! A thousand trees against a hundred hectares, loud about one and silent about the other: the contrast is the point.
 
 [tone] Нас просят беречь воду и закрывать кран, когда мы чистим зубы. Это правильно. Хотелось бы только, чтобы завод на нашей реке тоже получил такое письмо.
-= We are asked to save water and turn off the tap while we brush our teeth. That is right. One would only like the factory on our river to receive such a letter too.
+= We are asked to save water and turn off the faucet while we brush our teeth. That is right. One would only like the factory on our river to receive such a letter too.
 ? What is the writer's attitude?
 + Pointed irony: ordinary people are asked to save water while the big polluter is left alone.
 ~ Mild dissatisfaction.
@@ -62,7 +62,7 @@ x Pick mushrooms along the routes.
 ! «Только… и только…» sets two limits at once: the routes and the escort. Mushroom-picking is banned outright.
 
 [infer] Ледник отступает на двадцать метров в год. Табличка «Край ледника, 1990 год» стоит теперь посреди луга, и до льда от неё идти полчаса.
-= The glacier is retreating by twenty metres a year. The sign "Edge of the glacier, 1990" now stands in the middle of a meadow, and from it the ice is half an hour's walk away.
+= The glacier is retreating by twenty meters a year. The sign "Edge of the glacier, 1990" now stands in the middle of a meadow, and from it the ice is half an hour's walk away.
 ? What does the sign show?
 + How far the ice has retreated since 1990: its old edge is now grassland.
 ~ That the glacier has shrunk.

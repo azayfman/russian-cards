@@ -2,8 +2,8 @@
 Нас было {трое|три|три, третий, тремя}. = There were three of us.
 У них {двое|два|два, две, второй} детей. = They have two children.
 Спасатели работали {двое|два|два, две, двух} суток без отдыха. = The rescuers worked two days and nights without rest.
-В машине ехали {четверо|четыре|четыре, четвёртый, четырёх} мужчин. = Four men were travelling in the car.
-У соседей {трое|три|три, третий, трёх} сыновей. = The neighbours have three sons.
+В машине ехали {четверо|четыре|четыре, четвёртый, четырёх} мужчин. = Four men were traveling in the car.
+У соседей {трое|три|три, третий, трёх} сыновей. = The neighbors have three sons.
 Метель бушевала {трое|три|три, третьи, трёх} суток. = The blizzard raged for three days and nights.
 Из всей группы туристов их осталось только {двое|два|два, две, вторые}. = Of the whole group of tourists only two of them were left.
 В горы ушли {четверо|четыре|четыре, четвёртые, четырёх} друзей. = Four friends went off into the mountains.
@@ -29,12 +29,12 @@
 Двое {жителей|житель} пропали без вести. = Two residents went missing.
 Трое {друзей|друг} оказались под лавиной. = Three friends ended up under an avalanche.
 Пятеро {туристов|турист} остались в горах на ночь. = Five tourists stayed in the mountains overnight.
-Двое {братьев|брат} спасли соседей от огня. = Two brothers saved their neighbours from the fire.
+Двое {братьев|брат} спасли соседей от огня. = Two brothers saved their neighbors from the fire.
 Трое {сыновей|сын} помогали отцу восстанавливать дом. = Three sons helped their father rebuild the house.
 Шестеро {мужчин|мужчина} тушили огонь до утра. = Six men fought the fire until morning.
 Семеро {солдат|солдат|солдата, солдаты, солдатам} помогали жителям. = Seven soldiers were helping the residents.
 Двое {синоптиков|синоптик} предупреждали об урагане ещё накануне. = Two forecasters had warned of the hurricane the day before.
-У соседей четверо {внуков|внук}. = The neighbours have four grandsons.
+У соседей четверо {внуков|внук}. = The neighbors have four grandsons.
 Нас было трое {студентов|студент}. = There were three of us students.
 Двое {водителей|водитель} оказались на трассе в метель. = Two drivers were caught on the highway in the blizzard.
 Трое {суток|сутки} шёл ливень. = The downpour went on for three days and nights.
@@ -46,7 +46,7 @@
 
 # vdvoem | Вдвоём, втроём, вчетвером | «As a pair, as a threesome, as a foursome»: adverbs made from the collective numbers. | вдвоём, втроём, вчетвером
 Мы с братом живём {вдвоём}. = My brother and I live together, just the two of us.
-Отец, мать и сын отдыхали {втроём}. = Father, mother and son holidayed as a threesome.
+Отец, мать и сын отдыхали {втроём}. = Father, mother and son vacationed as a threesome.
 Я, Анна и её две сестры ездили на море {вчетвером}. = Anna, her two sisters and I went to the sea as a foursome.
 Муж и жена тушили огонь {вдвоём}. = Husband and wife fought the fire together, the two of them.
 Три друга пошли в горы {втроём}. = Three friends went into the mountains as a threesome.
@@ -93,14 +93,14 @@
 # asp37 | Struck once, or kept striking | Perfective for one event: {обрушился}, {выпал}, {объявил}, {потушил}, {разрушил}, {сорвал}, {поднялся}, {предупредил}, {восстановил}, {остался}, {оказался}. Imperfective for a process or something repeated.
 Ночью на город {обрушился|обрушиваться / обрушиться} ураган. = In the night a hurricane struck the town.
 На побережье часто {обрушивались|обрушиваться / обрушиться} ураганы. = Hurricanes often struck the coast.
-За сутки {выпало|выпадать / выпасть} тридцать сантиметров снега. = Thirty centimetres of snow fell in twenty-four hours.
+За сутки {выпало|выпадать / выпасть} тридцать сантиметров снега. = Thirty centimeters of snow fell in twenty-four hours.
 Прошлой зимой снег {выпадал|выпадать / выпасть} почти каждый день. = Last winter snow fell almost every day.
 Власти {объявили|объявлять / объявить} режим чрезвычайной ситуации. = The authorities declared a state of emergency.
 Спасатели быстро {потушили|тушить / потушить} пожар в жилом доме. = The rescuers quickly put out the fire in the apartment building.
 Пожар {тушили|тушить / потушить} всю ночь. = They fought the fire all night.
 Ураган {разрушил|разрушать / разрушить} сто домов. = The hurricane destroyed a hundred houses.
 Ветер {сорвал|срывать / сорвать} крыши с домов. = The wind tore the roofs off the houses.
-За ночь уровень воды {поднялся|подниматься / подняться} на два метра. = Overnight the water level rose by two metres.
+За ночь уровень воды {поднялся|подниматься / подняться} на два метра. = Overnight the water level rose by two meters.
 Вода медленно {поднималась|подниматься / подняться} три дня. = The water rose slowly for three days.
 Синоптики {предупредили|предупреждать / предупредить} жителей о метели ещё вчера. = The forecasters warned residents of the blizzard yesterday.
 Всю неделю синоптики {предупреждали|предупреждать / предупредить} о гололёде. = All week the forecasters kept warning of ice.
@@ -108,14 +108,14 @@
 Линию электропередачи {восстанавливали|восстанавливать / восстановить} двое суток. = They spent two days and nights restoring the power line.
 Сотни людей {остались|оставаться / остаться} без крова. = Hundreds of people were left homeless.
 Туристы {оказались|оказываться / оказаться} в зоне схода лавины. = The tourists found themselves in the path of the avalanche.
-Огонь быстро {распространился|распространяться / распространиться} на соседние дома. = The fire quickly spread to the neighbouring houses.
+Огонь быстро {распространился|распространяться / распространиться} на соседние дома. = The fire quickly spread to the neighboring houses.
 Жителям {пришлось|приходиться / прийтись} срочно уехать из города. = The residents had to leave town in a hurry.
 Каждую весну жителям {приходилось|приходиться / прийтись} уезжать из-за паводка. = Every spring the residents had to leave because of the flooding.
 МЧС {сообщило|сообщать / сообщить} о двух пропавших без вести. = The emergencies ministry reported two people missing.
-Ущерб {составил|составлять / составить} два миллиона рублей. = The damage came to two million roubles.
+Ущерб {составил|составлять / составить} два миллиона рублей. = The damage came to two million rubles.
 Вчера уровень воды {превысил|превышать / превысить} критический. = Yesterday the water level passed the critical mark.
 Непогода {осложнила|осложнять / осложнить} работу спасателей. = The bad weather complicated the rescuers' work.
-{Предупредите|предупреждать / предупредить} соседей об эвакуации. = Warn the neighbours about the evacuation.
+{Предупредите|предупреждать / предупредить} соседей об эвакуации. = Warn the neighbors about the evacuation.
 Не {оставайтесь|оставаться / остаться} в домах у реки. = Do not stay in houses by the river.
 Утром лавина {обрушилась|обрушиваться / обрушиться} на трассу. = In the morning an avalanche came down on the highway.
 Пожары в лесах {распространялись|распространяться / распространиться} всё лето. = The forest fires went on spreading all summer.
@@ -124,11 +124,11 @@
 Я {останусь|остаться} дома: на улице гололёд. = I will stay at home: it is icy outside.
 Ты {останешься|остаться} с детьми? = Will you stay with the children?
 Они {останутся|остаться} без электричества до утра. = They will be without electricity until morning.
-К вечеру уровень воды {поднимется|подняться} ещё на метр. = By evening the water level will rise another metre.
+К вечеру уровень воды {поднимется|подняться} ещё на метр. = By evening the water level will rise another meter.
 Я {поднимусь|подняться} на гору завтра. = I will go up the mountain tomorrow.
 Без вертолёта мы {окажемся|оказаться} без связи. = Without a helicopter we will find ourselves cut off.
 Синоптик {окажется|оказаться} прав. = The forecaster will turn out to be right.
-Я {предупрежу|предупредить} соседей. = I will warn the neighbours.
+Я {предупрежу|предупредить} соседей. = I will warn the neighbors.
 Синоптики {предупредят|предупредить} нас о снегопаде. = The forecasters will warn us of the snowfall.
 Синоптик {предупреждает|предупреждать} о ливне. = The forecaster is warning of a downpour.
 Я {сообщу|сообщить} вам новости. = I will let you know the news.
@@ -141,10 +141,10 @@
 В горах {бушует|бушевать} метель. = A blizzard is raging in the mountains.
 Лесные пожары {бушуют|бушевать} уже неделю. = Forest fires have been raging for a week now.
 Завтра {ожидается|ожидаться} сильный ветер. = A strong wind is expected tomorrow.
-В выходные {ожидаются|ожидаться|ожидается, ожидаюсь, ожидаешься} ливни. = Downpours are expected at the weekend.
+В выходные {ожидаются|ожидаться|ожидается, ожидаюсь, ожидаешься} ливни. = Downpours are expected on the weekend.
 Нам {придётся|прийтись} уехать. = We will have to leave.
 Мне {приходится|приходиться} вставать в пять утра. = I have to get up at five in the morning.
-Ущерб {составит|составить} миллион рублей. = The damage will come to a million roubles.
+Ущерб {составит|составить} миллион рублей. = The damage will come to a million rubles.
 Убытки уже {составляют|составлять} десять миллионов. = The losses already amount to ten million.
 Такой ветер {сорвёт|сорвать} любую крышу. = A wind like that will tear off any roof.
 Ураган {разрушит|разрушить} старый мост. = The hurricane will destroy the old bridge.
@@ -152,7 +152,7 @@
 Власти {объявят|объявить} эвакуацию утром. = The authorities will announce an evacuation in the morning.
 Я {объявлю|объявить} об этом завтра. = I will announce it tomorrow.
 Ночью уровень воды {превысит|превысить} критический. = During the night the water level will pass the critical mark.
-Скорость ветра {превышает|превышать} тридцать метров в секунду. = The wind speed exceeds thirty metres a second.
+Скорость ветра {превышает|превышать} тридцать метров в секунду. = The wind speed exceeds thirty meters a second.
 Огонь {распространяется|распространяться} очень быстро. = The fire is spreading very fast.
 Ночью {выпадет|выпасть} снег. = Snow will fall in the night.
 Спасатели {ликвидируют|ликвидировать} последствия урагана. = The rescuers are clearing up after the hurricane.
@@ -180,21 +180,21 @@
 Тысячи семей остались без {крова|кров}. = Thousands of families were left without a roof over their heads.
 Город остался без {электроснабжения|электроснабжение}. = The town was left without power.
 Трасса закрыта из-за {гололёда|гололёд}. = The highway is closed because of ice.
-Рейсы отменили из-за {метели|метель}. = Flights were cancelled because of the blizzard.
+Рейсы отменили из-за {метели|метель}. = Flights were canceled because of the blizzard.
 Дома' разрушены в результате {оползня|оползень}. = The houses were destroyed by a landslide.
 В результате {ливня|ливень} вода в реке поднялась. = As a result of the downpour the river rose.
 По предварительным {данным|данные|данные, данных, данными}, пострадали десять человек. = According to preliminary figures, ten people were hurt.
 По {сообщению|сообщение} МЧС, пропавших без вести нет. = According to the emergencies ministry, no one is missing.
 Спасатели ликвидируют последствия {паводка|паводок}. = The rescuers are clearing up after the flood.
-Ущерб от {пожара|пожар} превысил миллион рублей. = The damage from the fire exceeded a million roubles.
+Ущерб от {пожара|пожар} превысил миллион рублей. = The damage from the fire exceeded a million rubles.
 Синоптики предупреждают о {снегопаде|снегопад}. = The forecasters are warning of snowfall.
 Спасатели сообщили о {сходе|сход} лавины. = The rescuers reported an avalanche.
 Весь дом был в {дыму|дым}. = The whole house was full of smoke.
 Сель обрушился на {деревню|деревня}. = A mudflow came down on the village.
 Жителей предупредили об {эвакуации|эвакуация}. = The residents were warned of the evacuation.
 В {области|область} объявлен режим чрезвычайной ситуации. = A state of emergency has been declared in the region.
-Ветер дул со скоростью тридцать метров в {секунду|секунда}. = The wind blew at thirty metres a second.
-За {сутки|сутки} выпало сорок сантиметров снега. = Forty centimetres of snow fell in twenty-four hours.
+Ветер дул со скоростью тридцать метров в {секунду|секунда}. = The wind blew at thirty meters a second.
+За {сутки|сутки} выпало сорок сантиметров снега. = Forty centimeters of snow fell in twenty-four hours.
 В течение {суток|сутки} ожидается сильный ветер. = A strong wind is expected over the next twenty-four hours.
 Жители {области|область} остались без света. = The residents of the region were left without light.
 Масштаб {разрушений|разрушение} огромный. = The scale of the destruction is enormous.
@@ -210,19 +210,19 @@
 От {пламени|пламя} пострадали три дома. = Three houses were damaged by the flames.
 У нас нет {времени|время} ждать. = We have no time to wait.
 Со {временем|время} город восстановили. = In time the town was rebuilt.
-Высота {пламени|пламя} достигала десяти метров. = The flames reached a height of ten metres.
+Высота {пламени|пламя} достигала десяти метров. = The flames reached a height of ten meters.
 Ураган назвали женским {именем|имя}. = The hurricane was given a woman's name.
 У этой улицы пока нет {имени|имя}. = This street has no name yet.
 Сколько {времени|время} шёл ливень? = How long did the downpour last?
 К тому {времени|время} пожар уже потушили. = By that time the fire had already been put out.
-Театр {имени|имя} Чехова закрыт из-за непогоды. = The Chekhov Theatre is closed because of the bad weather.
+Театр {имени|имя} Чехова закрыт из-за непогоды. = The Chekhov Theater is closed because of the bad weather.
 
 # gp37 | Many disasters: genitive plural | After {много}, {несколько}, {сколько}, {сотни}, {десятки} and numbers from five up: {суток}, {убытков}, {последствий}, {жителей}, {лавин}, {трасс}.
 Пять {суток|сутки} бушевала метель. = The blizzard raged for five days and nights.
 Сумма {убытков|убытки|убытки, убыткам, убытках} превысила миллион. = The total losses exceeded a million.
 Тысячи {жителей|житель} остались без света. = Thousands of residents were left without light.
 Десятки {спасателей|спасатель} работают на месте схода лавины. = Dozens of rescuers are working at the site of the avalanche.
-В центре города много {разрушений|разрушение}. = There is much destruction in the town centre.
+В центре города много {разрушений|разрушение}. = There is much destruction in the town center.
 Ночью произошло несколько {толчков|толчок}. = Several tremors occurred during the night.
 За неделю сошло пять {лавин|лавина}. = Five avalanches came down in a week.
 В области закрыто несколько {трасс|трасса}. = Several highways are closed in the region.

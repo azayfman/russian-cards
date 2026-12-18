@@ -5,11 +5,11 @@
 В выигрыше оказались крупные хозяйства, у которых есть и склады, и деньги, чтобы ждать. Мелкие фермеры опасаются, что через год-два им придётся продавать уже не зерно, а землю.
 Областное правительство обещает помочь со строительством хранилищ. Экономисты замечают, что эта помощь была бы полезнее в прошлом году, когда урожай был обычным, а деньги на стройку — дешевле.
 = This year a record wheat harvest was gathered in the region: a third more than last year's. One would think the farmers ought to be glad. But many of them say they cannot remember so hard a year.
-= The reason is simple: when everyone has a lot of grain, it gets cheaper. The price per tonne has almost halved, while the costs of fuel and fertiliser have, on the contrary, grown. The farmer Nikolai Drozdov has calculated that, having harvested thirty percent more, he will earn twenty percent less.
+= The reason is simple: when everyone has a lot of grain, it gets cheaper. The price per ton has almost halved, while the costs of fuel and fertilizer have, on the contrary, grown. The farmer Nikolai Drozdov has calculated that, having harvested thirty percent more, he will earn twenty percent less.
 = One could wait until spring to sell, when prices usually rise. However, there is nowhere to store the grain: the regional elevators are designed for an average harvest and are already full. Those who have no storage of their own have to sell now, to whoever offers least.
 = The winners turned out to be the large farms, which have both warehouses and the money to wait. Small farmers fear that in a year or two they will have to sell not their grain but their land.
 = The regional government promises to help with building storage. Economists remark that this help would have been more useful last year, when the harvest was ordinary and money for building was cheaper.
-* урожай — harvest; рекордный — record; прошлогодний — last year's; казалось бы — one would think; дешеветь — to get cheaper; удобрение — fertiliser; наоборот — on the contrary; подсчитать — to calculate; хранить — to store; элеватор — grain elevator; рассчитан — designed for; заполнен — full; хранилище — storage facility; в выигрыше — the winner, better off; хозяйство — farm; склад — warehouse; опасаться — to fear; строительство — building; полезный — useful; стройка — construction
+* урожай — harvest; рекордный — record; прошлогодний — last year's; казалось бы — one would think; дешеветь — to get cheaper; удобрение — fertilizer; наоборот — on the contrary; подсчитать — to calculate; хранить — to store; элеватор — grain elevator; рассчитан — designed for; заполнен — full; хранилище — storage facility; в выигрыше — the winner, better off; хозяйство — farm; склад — warehouse; опасаться — to fear; строительство — building; полезный — useful; стройка — construction
 ? [main] What is the paradox the article explains?
 + A record harvest has made many farmers poorer, because prices collapsed and they cannot store the grain. // More grain, lower price, no storage.
 ~ A good harvest is not always good for farmers. // True, but the article gives the mechanism.
@@ -30,7 +30,7 @@ x Nobody. // «В выигрыше оказались крупные хозяй�
 ^ В выигрыше оказались крупные хозяйства, у которых есть и склады, и деньги, чтобы ждать
 ? [tone] What is the economists' attitude to the promised help?
 + Dryly critical: it is the right measure at the wrong time. // «Была бы полезнее в прошлом году».
-~ Sceptical. // True, but they do not question the measure, only its timing.
+~ Skeptical. // True, but they do not question the measure, only its timing.
 - Grateful. // Their remark is a criticism.
 x Opposed to building any storage at all, now or in the future. // They imply it should have been built earlier.
 ^ эта помощь была бы полезнее в прошлом году

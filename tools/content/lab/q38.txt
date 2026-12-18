@@ -82,23 +82,23 @@ x He was not at the scene at all.
 [purpose] Полиция предупреждает: сотрудники банка никогда не просят по телефону назвать пароль. Если вам звонят с такой просьбой, положи'те трубку.
 = The police warn: bank employees never ask you to give your password over the telephone. If someone calls you with such a request, hang up.
 ? What is the warning for?
-+ To protect people from telephone fraud by telling them how to recognise it and what to do.
++ To protect people from telephone fraud by telling them how to recognize it and what to do.
 ~ To warn about swindlers.
 - To tell people to change the passwords of their bank accounts at once, before it is too late.
 x To announce a new banking rule.
 ! It gives a sign, a request for the password by phone, and an action, hanging up. It is a warning, not a rule for banks.
 
 [ref] Следователь допросил соседа потерпевшего. Он сказал, что в ту ночь ничего не слышал.
-= The investigator questioned the victim's neighbour. He said that he heard nothing that night.
+= The investigator questioned the victim's neighbor. He said that he heard nothing that night.
 ? Who heard nothing?
-+ The neighbour.
++ The neighbor.
 ~ The person being questioned.
 - The victim.
 x The investigator.
 ! The one questioned is the one who answers: «он сказал» continues from «соседа».
 
 [cause] Вора не посадили в тюрьму: ему шестнадцать лет, это его первое преступление, и украденное он вернул сам.
-= The thief was not sent to prison: he is sixteen, it is his first offence, and he returned what he had stolen himself.
+= The thief was not sent to prison: he is sixteen, it is his first offense, and he returned what he had stolen himself.
 ? Why was the thief not imprisoned?
 + His age, his clean record and his voluntary return of the goods all counted for him.
 ~ The court was lenient with him.

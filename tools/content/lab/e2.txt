@@ -33,13 +33,13 @@ x To bring the costume on Friday morning. // Costumes are due by Wednesday.
 Если позвонят из банка, скажи, что я перезвоню после двух. Принтер опять не печатает, мастера я уже вызвала. Спасибо! Жанна
 = Oleg, good morning! I will not be in until lunchtime today: I am at the doctor's.
 = At 11:00 a client from the company Sever, Igor Pavlovich, will come. The documents for him are in the red folder on my desk. Have him sign both copies: one he takes away, the other stays with us.
-= If the bank rings, say that I will call back after two. The printer is not printing again; I have already called the repairman. Thank you! Zhanna
+= If the bank calls, say that I will call back after two. The printer is not printing again; I have already called the repairman. Thank you! Zhanna
 * клиент — client; папка — folder; подписать — to sign; экземпляр — copy; забирать — to take away; перезвонить — to call back; принтер — printer; печатать — to print; мастер — repairman; вызвать — to call out
 ? [detail] What must Oleg do when the client comes?
 + Give him the documents from the red folder and have him sign both copies, keeping one. // «Подпишет оба экземпляра: один он забирает, второй остаётся у нас».
 ~ Give him the documents to sign. // True, but which, how many and who keeps what is said.
 - Have him sign one copy and take both away. // He signs both and takes one.
-x Ask him to come back after two. // After two is when Zhanna will ring the bank.
+x Ask him to come back after two. // After two is when Zhanna will call the bank.
 ^ Пусть он подпишет оба экземпляра: один он забирает, второй остаётся у нас | Документы для него лежат в красной папке на моём столе
 ? [detail] What should Oleg tell the bank?
 + That Zhanna will call back after two. // «Скажи, что я перезвоню после двух».
@@ -61,14 +61,14 @@ x It has been repaired. // «Опять не печатает».
 И ещё один вопрос. В договоре написано, что платить нужно до пятого числа. В январе я получу зарплату только десятого. Можно ли в этот раз заплатить на неделю позже?
 С уважением, Денис
 = Hello, Tamara Ivanovna!
-= I am writing to you because I could not get through by telephone. There are two problems in the flat. First, the faucet in the bathroom has been leaking since Monday. I have put a bucket under it, but overnight it fills halfway. Second, yesterday one of the two burners on the stove stopped working.
-= I can repair the faucet myself, if you do not mind: all it needs is a new washer, which is not expensive. But the stove had better be shown to a repairman. I am at home in the evenings after seven and all day at weekends.
+= I am writing to you because I could not get through by telephone. There are two problems in the apartment. First, the faucet in the bathroom has been leaking since Monday. I have put a bucket under it, but overnight it fills halfway. Second, yesterday one of the two burners on the stove stopped working.
+= I can repair the faucet myself, if you do not mind: all it needs is a new washer, which is not expensive. But the stove had better be shown to a repairman. I am at home in the evenings after seven and all day on weekends.
 = And one more question. The contract says that the rent must be paid by the fifth. In January I will get my pay only on the tenth. May I pay a week later this once?
 = Yours sincerely, Denis
 * хозяйка — landlady; дозвониться — to get through (by phone); течь — to leak; кран — faucet (tap); подставить — to put under; ведро — bucket; наполняться — to fill; конфорка — burner (on a stove); плита — stove; починить — to repair; прокладка — washer; договор — contract; зарплата — pay; мастер — repairman
 ? [main] Why is Denis writing?
-+ To report two faults in the flat and to ask to pay January's rent a week late. // «В квартире две проблемы»; «можно ли… заплатить на неделю позже?»
-~ To tell the landlady about problems in the flat. // True, but there is also a request about the rent.
++ To report two faults in the apartment and to ask to pay January's rent a week late. // «В квартире две проблемы»; «можно ли… заплатить на неделю позже?»
+~ To tell the landlady about problems in the apartment. // True, but there is also a request about the rent.
 - To say that he is moving out at the end of January because the faults have not been repaired. // He offers to mend one of them and stays.
 x To complain that the rent is too high. // He asks only about the date of payment.
 ^ В квартире две проблемы | Можно ли в этот раз заплатить на неделю позже
@@ -90,7 +90,7 @@ x The contract allows payment by the tenth. // It says by the fifth.
 Не всё получилось сразу. Пятиклассники посадили клубнику, но её съели птицы. Седьмой класс так часто поливал огурцы, что они погибли. Зато у третьеклассников выросло столько редиски, что её хватило на салат для всей школьной столовой.
 Летом за огородом по очереди следят семьи учеников. Осенью школа хочет устроить ярмарку, а на вырученные деньги купить теплицу, чтобы работать и зимой.
 = This spring a vegetable garden appeared in the yard of School No. 8. It was thought up by the biology teacher, Vera Nikolayevna: she had noticed that many city children do not know how a carrot grows. Each class was given its own bed and decided for itself what to plant in it.
-= Not everything worked at once. The fifth-years planted strawberries, but the birds ate them. The seventh year watered its cucumbers so often that they died. The third-years, on the other hand, grew so many radishes that there were enough for a salad for the whole school canteen.
+= Not everything worked at once. The fifth-graders planted strawberries, but the birds ate them. The seventh grade watered its cucumbers so often that they died. The third-graders, on the other hand, grew so many radishes that there were enough for a salad for the whole school canteen.
 = In summer the pupils' families take turns looking after the garden. In autumn the school wants to hold a fair and with the money raised buy a greenhouse, so as to work in winter too.
 * огород — vegetable garden; двор — yard; придумать — to think up; заметить — to notice; морковь — carrot; грядка — bed; сажать — to plant; клубника — strawberries; поливать — to water; огурец — cucumber; погибнуть — to die; редиска — radish; хватить — to be enough; очередь — turn; ярмарка — fair; вырученный — raised (of money); теплица — greenhouse
 ? [cause] Why did the teacher start the garden?
@@ -99,11 +99,11 @@ x The contract allows payment by the tenth. // It says by the fifth.
 - The school canteen needed vegetables. // The radish salad was a result, not the reason.
 x The city children already knew how to grow vegetables and wanted somewhere to do it. // What she noticed was that they did not.
 ^ она заметила, что многие городские дети не знают, как растёт морковь
-? [detail] What went wrong for the seventh year?
+? [detail] What went wrong for the seventh grade?
 + They watered their cucumbers too often, and the plants died. // «Так часто поливал огурцы, что они погибли».
 ~ Their plants did not survive. // True, but the report says why.
-- Birds ate what they had planted. // That happened to the fifth-years' strawberries.
-x Nothing: they grew the most of all. // The biggest harvest was the third-years' radishes.
+- Birds ate what they had planted. // That happened to the fifth-graders' strawberries.
+x Nothing: they grew the most of all. // The biggest harvest was the third-graders' radishes.
 ^ Седьмой класс так часто поливал огурцы, что они погибли
 ? [purpose] What is the autumn fair for?
 + To raise money for a greenhouse, so that the garden can go on in winter. // «Купить теплицу, чтобы работать и зимой».
@@ -116,15 +116,15 @@ x To close the garden down for the winter. // The aim is to keep working in wint
 В Лесном районе спасатели нашли двух пенсионеров, которые заблудились в лесу и провели там две ночи. Супруги Кузнецовы, 68 и 71 года, ушли за грибами в субботу утром и не вернулись. Тревогу подняла соседка, заметившая вечером, что в их доме не горит свет.
 В поисках участвовали около шестидесяти человек, в том числе добровольцы из областного центра. Найти пропавших помог не вертолёт, как рассчитывали, а собака одного из добровольцев: в понедельник утром она вывела группу к оврагу в девяти километрах от деревни.
 По словам врачей, оба пострадавших чувствуют себя удовлетворительно, хотя ночью температура опускалась до плюс четырёх. Спасатели отмечают, что супруги поступили правильно: поняв, что заблудились, они остановились и развели костёр. Телефон они с собой не взяли.
-= In Lesnoy district rescuers have found two pensioners who lost their way in the forest and spent two nights there. The Kuznetsovs, husband and wife, aged 68 and 71, went out to pick mushrooms on Saturday morning and did not return. The alarm was raised by a neighbour who noticed in the evening that no light was on in their house.
-= About sixty people took part in the search, including volunteers from the regional centre. What helped to find the missing pair was not the helicopter, as had been counted on, but the dog of one of the volunteers: on Monday morning it led a group to a ravine nine kilometres from the village.
+= In Lesnoy district rescuers have found two pensioners who lost their way in the forest and spent two nights there. The Kuznetsovs, husband and wife, aged 68 and 71, went out to pick mushrooms on Saturday morning and did not return. The alarm was raised by a neighbor who noticed in the evening that no light was on in their house.
+= About sixty people took part in the search, including volunteers from the regional center. What helped to find the missing pair was not the helicopter, as had been counted on, but the dog of one of the volunteers: on Monday morning it led a group to a ravine nine kilometers from the village.
 = According to the doctors, both of them are in a satisfactory condition, although at night the temperature fell to plus four. The rescuers note that the couple did the right thing: having understood that they were lost, they stopped walking and lit a fire. They had not taken a telephone with them.
 * грибник — mushroom picker; сутки — twenty-four hours; спасатель — rescuer; заблудиться — to lose one's way; супруги — husband and wife; тревога — alarm; поиски — search; участвовать — to take part; доброволец — volunteer; пропавший — missing; вертолёт — helicopter; рассчитывать — to count on; овраг — ravine; пострадавший — victim; удовлетворительно — satisfactorily; опускаться — to fall; отмечать — to note; поступить — to act; костёр — campfire; развести — to light (a fire); пенсионер — pensioner
 ? [detail] How did the search begin?
-+ A neighbour raised the alarm when she saw no light in the couple's house that evening. // «Тревогу подняла соседка».
-~ A neighbour noticed that something was wrong. // True, but what she noticed, and what she did, is said.
-- The couple rang for help from the forest. // They had no telephone with them.
-x Rescuers flying over the forest in a helicopter happened to see the smoke of the couple's fire. // The helicopter did not find them, and the search began with the neighbour.
++ A neighbor raised the alarm when she saw no light in the couple's house that evening. // «Тревогу подняла соседка».
+~ A neighbor noticed that something was wrong. // True, but what she noticed, and what she did, is said.
+- The couple called for help from the forest. // They had no telephone with them.
+x Rescuers flying over the forest in a helicopter happened to see the smoke of the couple's fire. // The helicopter did not find them, and the search began with the neighbor.
 ^ Тревогу подняла соседка, заметившая вечером, что в их доме не горит свет
 ? [detail] What actually led the searchers to the couple?
 + A volunteer's dog, and not the helicopter that had been counted on. // «Не вертолёт, как рассчитывали, а собака одного из добровольцев».
@@ -143,14 +143,14 @@ x They kept walking until they reached the ravine. // They stopped walking.
 С сентября в городе начнут работать первые двадцать электро'бусов. Они заменят старые дизельные машины на двух маршрутах, которые проходят через центр. Мэрия объясняет выбор просто: именно в центре воздух загрязнён сильнее всего, а улицы слишком узкие для трамвая.
 Один электро'бус стоит втрое дороже обычного автобуса, зато его обслуживание обходится примерно вдвое дешевле. По расчётам транспортного управления, разница в цене окупится за восемь лет. Критики сомневаются в этой цифре: расчёт не учитывает, что батареи придётся менять уже через шесть-семь лет.
 Есть и другая трудность. Зимой, когда работает отопление салона, электро'бус проезжает без подзарядки на треть меньше. Поэтому на конечных остановках построят зарядные станции, и расписание изменится: стоянка там увеличится с пяти минут до пятнадцати. Цена билета останется прежней.
-= From September the first twenty electric buses will begin work in the city. They will replace old diesel vehicles on two routes that pass through the centre. The mayor's office explains the choice simply: it is in the centre that the air is most polluted, and the streets are too narrow for a tram.
+= From September the first twenty electric buses will begin work in the city. They will replace old diesel vehicles on two routes that pass through the center. The mayor's office explains the choice simply: it is in the center that the air is most polluted, and the streets are too narrow for a tram.
 = One electric bus costs three times as much as an ordinary bus, but its upkeep comes to roughly half as much. According to the transport department's calculations, the difference in price will pay for itself in eight years. Critics doubt this figure: the calculation does not take into account that the batteries will have to be replaced after only six or seven years.
-= There is another difficulty. In winter, when the heating of the passenger compartment is on, an electric bus covers a third less distance without recharging. Charging stations will therefore be built at the termini, and the timetable will change: the stop there will lengthen from five minutes to fifteen. The price of a ticket will stay the same.
+= There is another difficulty. In winter, when the heating of the passenger compartment is on, an electric bus covers a third less distance without recharging. Charging stations will therefore be built at the termini, and the schedule will change: the stop there will lengthen from five minutes to fifteen. The price of a ticket will stay the same.
 * электробус — electric bus; заменить — to replace; дизельный — diesel; маршрут — route; мэрия — mayor's office; загрязнён — polluted; узкий — narrow; втрое — three times; обслуживание — upkeep, maintenance; обходиться — to cost; расчёт — calculation; окупиться — to pay for itself; сомневаться — to doubt; учитывать — to take into account; батарея — battery; отопление — heating; салон — passenger compartment; подзарядка — recharging; зарядный — charging; стоянка — stop, halt; прежний — former, the same; критик — critic
-? [cause] Why were routes through the centre chosen?
+? [cause] Why were routes through the center chosen?
 + The air is most polluted there, and the streets are too narrow for a tram. // Both reasons are given by the mayor's office.
-~ The centre needs clean transport most. // True, but the second reason explains why buses and not trams.
-- The roads in the centre are the newest in the city and need the least repair. // The state of the roads is not mentioned; the streets are narrow.
+~ The center needs clean transport most. // True, but the second reason explains why buses and not trams.
+- The roads in the center are the newest in the city and need the least repair. // The state of the roads is not mentioned; the streets are narrow.
 x Trams already run there. // The streets are too narrow for a tram.
 ^ именно в центре воздух загрязнён сильнее всего, а улицы слишком узкие для трамвая
 ? [infer] Why do critics doubt the eight-year figure?
@@ -161,9 +161,9 @@ x The calculation already includes the cost of new batteries. // That is exactly
 ^ расчёт не учитывает, что батареи придётся менять уже через шесть-семь лет
 ? [detail] What changes for passengers?
 + The buses will stand at the termini for fifteen minutes instead of five; the fare stays the same. // «Стоянка там увеличится»; «цена билета останется прежней».
-~ The timetable at the termini changes. // True, but how, and what does not change, is said.
+~ The schedule at the termini changes. // True, but how, and what does not change, is said.
 - The fare goes up to pay for the batteries. // The fare stays the same.
-x The routes will no longer pass through the centre. // The centre is where they run.
+x The routes will no longer pass through the center. // The center is where they run.
 ^ стоянка там увеличится с пяти минут до пятнадцати | Цена билета останется прежней
 ? [cause] Why are charging stations needed at the termini?
 + In winter, with the heating on, a bus covers a third less distance on one charge. // «Поэтому на конечных остановках построят зарядные станции».
@@ -179,9 +179,9 @@ x The buses run only in summer. // The difficulty described is a winter one.
 Вероятно, спрашивать, «работает» ли короткая неделя, вообще неверно. Она работает там, где значительная часть рабочего времени и так тратилась впустую. Вопрос в том, много ли таких мест — и готовы ли руководители это признать.
 = The idea of a four-day working week has ceased to be something exotic. Over the past two years about forty Russian companies have tried it out, mainly in information technology and advertising. The results of a survey conducted among them look impressive: in three companies out of four productivity did not fall, and employees fell ill and resigned less often.
 = However, one should not hurry to conclusions. First, the firms that took part in the experiment were ones that wanted to themselves, and so were better prepared for it than others. Second, almost all of them cut not the volume of work but the number of meetings; that is, they removed what had been getting in the way of the work before. Finally, nobody has checked what will happen in five years, when the novelty wears off and a free Friday becomes habitual.
-= It is hardest of all to carry this experience over to places where the result depends on the time spent at the workplace. A hospital, a factory or a shop cannot close for an extra day; they would have to hire additional people, and that is a question no longer of the organisation of work but of money. It is no accident that the trade unions of industrial enterprises treat the idea with caution: they fear that four days will turn into four shifts of ten hours.
+= It is hardest of all to carry this experience over to places where the result depends on the time spent at the workplace. A hospital, a factory or a shop cannot close for an extra day; they would have to hire additional people, and that is a question no longer of the organization of work but of money. It is no accident that the trade unions of industrial enterprises treat the idea with caution: they fear that four days will turn into four shifts of ten hours.
 = Probably it is altogether wrong to ask whether the short week "works". It works where a considerable part of the working time was being wasted anyway. The question is whether there are many such places, and whether managers are ready to admit it.
-* экзотика — something exotic; опробовать — to try out; сфера — field, sphere; реклама — advertising; опрос — survey; впечатляюще — impressively; производительность — productivity; сотрудник — employee; увольняться — to resign; вывод — conclusion; сократить — to cut; объём — volume; совещание — meeting; новизна — novelty; привычный — habitual; перенести — to carry over; нанимать — to hire; дополнительный — additional; труд — work, labour; профсоюз — trade union; промышленный — industrial; предприятие — enterprise; осторожно — with caution; опасаться — to fear; обернуться — to turn into; смена — shift; впустую — to no purpose; руководитель — manager; признать — to admit; значительный — considerable; эксперимент — experiment
+* экзотика — something exotic; опробовать — to try out; сфера — field, sphere; реклама — advertising; опрос — survey; впечатляюще — impressively; производительность — productivity; сотрудник — employee; увольняться — to resign; вывод — conclusion; сократить — to cut; объём — volume; совещание — meeting; новизна — novelty; привычный — habitual; перенести — to carry over; нанимать — to hire; дополнительный — additional; труд — work, labor; профсоюз — trade union; промышленный — industrial; предприятие — enterprise; осторожно — with caution; опасаться — to fear; обернуться — to turn into; смена — shift; впустую — to no purpose; руководитель — manager; признать — to admit; значительный — considerable; эксперимент — experiment
 ? [main] What is the author's overall conclusion?
 + The short week succeeds where much working time was being wasted anyway, so what matters is how common such places are. // The last paragraph.
 ~ The four-day week works in some places and not in others. // True, but the author says what distinguishes them.
@@ -207,7 +207,7 @@ x They can simply close for one more day a week, just as the offices of technolo
 x That factories will close on Fridays. // The author's point is that a factory cannot close for an extra day.
 ^ они опасаются, что четыре дня обернутся четырьмя сменами по десять часов
 ? [infer] What does the last sentence suggest about managers?
-+ They may be unwilling to admit how much working time in their organisations is wasted. // «Готовы ли руководители это признать».
++ They may be unwilling to admit how much working time in their organizations is wasted. // «Готовы ли руководители это признать».
 ~ Much depends on their attitude. // True, but the sentence says to what.
 - They are the chief supporters of the short week. // Nothing says so; their readiness is put in doubt.
 x They have already admitted the problem. // Whether they are ready to is left as a question.

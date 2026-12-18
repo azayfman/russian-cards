@@ -6,7 +6,7 @@
 Приходи в шесть. И не покупай торт: Маша уже испекла пирог.
 = Dear Sasha! We are very glad that you are coming to see us on Saturday. We are not hard to find, but read carefully.
 = Come out of the metro and go straight on as far as the big store "Produkty". Beyond the store turn right. You will see two identical buildings; ours is the one with an old tree standing in front of it. Between the buildings there is a playground.
-= Go in at the second entrance. The elevator is not working, so you have to walk up to the fourth floor. Our door is on the left; above it hangs the number 38. Number 36, which is below us, is not us: a cross neighbour lives there.
+= Go in at the second entrance. The elevator is not working, so you have to walk up to the fourth floor. Our door is on the left; above it hangs the number 38. Number 36, which is below us, is not us: a cross neighbor lives there.
 = The bell does not work, so knock. The key is under the doormat, but that is for Grandmother.
 = Come at six. And don't buy a cake: Masha has already baked a pie.
 * подъезд — entrance, stairwell; повернуть — to turn; одинаковый — identical; детская площадка — playground; звонок — doorbell; стучать — to knock; коврик — doormat; испечь — to bake; увидеть — to see
@@ -17,10 +17,10 @@
 x By the store next to it. // The store comes earlier on the way.
 ^ наш — тот, перед которым стоит старое дерево
 ? [infer] Why should he keep away from number 36?
-+ It is the flat below theirs, and a cross neighbour lives there. // «Под нами» and «сердитая соседка».
-~ It is the wrong flat. // True, but the note says where it is and who is in it.
++ It is the apartment below theirs, and a cross neighbor lives there. // «Под нами» and «сердитая соседка».
+~ It is the wrong apartment. // True, but the note says where it is and who is in it.
 - It is one floor above theirs, and the owners do not like to be disturbed. // It is below: «под нами».
-x Nobody lives there. // A neighbour does.
+x Nobody lives there. // A neighbor does.
 ^ Номер 36, который под нами, — это не мы
 ? [seq] What does he do just after passing the store?
 + Turn right. // «За магазином поверни направо.»
@@ -49,7 +49,7 @@ x Anything at all. // Only the cake is ruled out.
 = The best-loved holiday in Russia is New Year. It is celebrated on the night of the thirty-first of December to the first of January.
 = Before the holiday a tree is put up in every home, and presents are laid under it. On the thirty-first of December people cook all day: on the table there must be salads, appetizers, a hot dish and, of course, tangerines.
 = People sit down at the table at about ten in the evening: first they "see off" the old year. At five to twelve the president speaks on television, and at exactly midnight the clock on the Kremlin tower strikes. At that minute everyone wishes one another happiness.
-= After midnight many go out into the street, greet the neighbours, and then go visiting. They go to bed towards morning. On the first of January the towns are empty: the whole country is asleep.
+= After midnight many go out into the street, greet the neighbors, and then go visiting. They go to bed towards morning. On the first of January the towns are empty: the whole country is asleep.
 * ёлка — New Year tree; мандарин — tangerine; провожать — to see off; выступать — to speak (in public); президент — president; бить — to strike; башня — tower; полночь — midnight; пустой — empty; ложиться — to lie down, go to bed; салат — salad; Кремль — the Kremlin
 ? [seq] What do people do at the table before midnight?
 + They "see off" the old year, from about ten o'clock. // «Садятся часов в десять вечера — сначала „провожают“ старый год.»

@@ -1,5 +1,5 @@
 [detail] — Извините, как попасть в центр? — На автобусе номер пять или на метро. На метро быстрее.
-= "Excuse me, how do I get to the centre?" "By bus number five or by metro. The metro is quicker."
+= "Excuse me, how do I get to the center?" "By bus number five or by metro. The metro is quicker."
 ? What advice is given?
 + Either bus five or the metro will do, and the metro is the faster.
 ~ There are two ways to get there.

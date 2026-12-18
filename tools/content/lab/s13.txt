@@ -31,7 +31,7 @@
 Мы {плывём|плавать / плыть} на лодке на другой берег. = We are crossing to the other bank by boat.
 Рыба {плавает|плавать / плыть} в воде. = Fish swim in water.
 Я {плыву|плавать / плыть} к тебе, подожди! = I am swimming over to you, wait!
-В выходные мы {плаваем|плавать / плыть} в море. = At weekends we swim in the sea.
+В выходные мы {плаваем|плавать / плыть} в море. = On weekends we swim in the sea.
 Корабли {плывут|плавать / плыть} на север. = The ships are sailing north.
 Он не умеет {плавать|плавать / плыть}. = He can't swim.
 Вчера мы {плавали|плавать / плыть} в океане весь день. = Yesterday we swam in the ocean all day.
@@ -62,7 +62,7 @@
 Я {плыву|плыть} к берегу. = I am swimming to the shore.
 Ты {плывёшь|плыть} очень быстро! = You are swimming very fast!
 Лодка {плывёт|плыть} по озеру. = The boat is moving across the lake.
-Мы {плывём|плыть} на теплоходе. = We are travelling by ship.
+Мы {плывём|плыть} на теплоходе. = We are traveling by ship.
 Я {плаваю|плавать} каждый день. = I swim every day.
 Они {плавают|плавать} в бассейне по субботам. = They swim in the pool on Saturdays.
 Я {играю|играть} в футбол. = I play football.
@@ -71,10 +71,10 @@
 Мы {играем|играть} в волейбол на пляже. = We play volleyball on the beach.
 Вы {играете|играть} в теннис? = Do you play tennis?
 Дети {играют|играть} во дворе. = The children are playing in the yard.
-В выходные я {отдыхаю|отдыхать}. = At weekends I rest.
-Где ты {отдыхаешь|отдыхать} летом? = Where do you go on holiday in summer?
-Летом мы {отдыхаем|отдыхать} на озере. = In summer we holiday at the lake.
-Они {отдыхают|отдыхать} на море. = They are on holiday at the sea.
+В выходные я {отдыхаю|отдыхать}. = On weekends I rest.
+Где ты {отдыхаешь|отдыхать} летом? = Where do you go on vacation in summer?
+Летом мы {отдыхаем|отдыхать} на озере. = In summer we vacation at the lake.
+Они {отдыхают|отдыхать} на море. = They are on vacation at the sea.
 Вчера он {пил|пить} только чай. = Yesterday he drank only tea.
 Она {ела|есть} рыбу и овощи. = She ate fish and vegetables.
 Мы {ели|есть} на пляже. = We ate on the beach.
@@ -83,7 +83,7 @@
 # adj.prep | In a big city, in cold water | In the prepositional the adjective takes {-ом / -ем} with masculine and neuter nouns and {-ой / -ей} with feminine ones: {в большом городе}, {в холодной воде}, {на синем море}.
 Мой брат живёт в {большом городе|большой город} на юге. = My brother lives in a big city in the south.
 Дети плавают в {холодной воде|холодная вода}. = The children are swimming in cold water.
-Мы отдыхали на {тёплом море|тёплое море}. = We had a holiday by a warm sea.
+Мы отдыхали на {тёплом море|тёплое море}. = We had a vacation by a warm sea.
 Я плаваю в {новом бассейне|новый бассейн}. = I swim in the new pool.
 Мы были на {красивом озере|красивое озеро}. = We were at a beautiful lake.
 Они плывут в {старой лодке|старая лодка}. = They are sailing in an old boat.
@@ -158,7 +158,7 @@
 Курсанты играют {в} волейбол на пляже. = The cadets are playing volleyball on the beach.
 Ты играешь {в} теннис? = Do you play tennis?
 Я не умею играть {на} рояле. = I can't play the grand piano.
-В выходные мы играем {в} баскетбол. = At weekends we play basketball.
+В выходные мы играем {в} баскетбол. = On weekends we play basketball.
 Дедушка играет {на} гармошке. = Grandfather plays the accordion.
 Они играют {в} хоккей зимой. = They play hockey in winter.
 Мой друг играет на {гитаре|гитара}. = My friend plays the guitar.
@@ -168,7 +168,7 @@
 
 # ves13 | Весь, вся, всё, все | «All, the whole» agrees with its noun: {весь класс}, {вся семья}, {всё море}, {все студенты}. | весь, вся, всё, все
 {Весь} класс был на пляже. = The whole class was on the beach.
-{Вся} семья отдыхает на озере. = The whole family is on holiday at the lake.
+{Вся} семья отдыхает на озере. = The whole family is on vacation at the lake.
 {Всё} озеро было в тумане. = The whole lake was in fog.
 {Все} студенты любят выходные. = All students love weekends.
 {Весь} день шёл дождь. = It rained all day.
@@ -177,7 +177,7 @@
 {Все} билеты уже проданы. = All the tickets are already sold.
 {Весь} хлеб съели. = All the bread has been eaten.
 {Вся} наша рота играет в футбол. = Our whole company plays football.
-{Всё} время он думает об отдыхе. = He thinks about his holiday all the time.
+{Всё} время он думает об отдыхе. = He thinks about his vacation all the time.
 {Все} места в бассейне заняты. = All the places in the pool are taken.
 {Весь} пляж был свободен. = The whole beach was empty.
 {Вся} рыба в этой реке очень вкусная. = All the fish in this river are very tasty.
@@ -217,7 +217,7 @@
 Какой {тёплый|тёплый|тепло, тёплая, тёплое} вечер! = What a warm evening!
 
 # bilet | A ticket to: билет в, билет на | A ticket to a place takes {в} + accusative ({в театр}, {в Москву}); to an event or a vehicle, {на} + accusative ({на концерт}, {на поезд}).
-У меня есть билет в {театр|театр}. = I have a ticket to the theatre.
+У меня есть билет в {театр|театр}. = I have a ticket to the theater.
 Мы купили билеты на {концерт|концерт}. = We bought tickets for the concert.
 Сколько стоит билет на {поезд|поезд}? = How much is a train ticket?
 Он купил билет на {самолёт|самолёт}. = He bought a plane ticket.
@@ -241,5 +241,5 @@
 Мы сидим на своих {местах|место}. = We are sitting in our seats.
 На {острове|остров} нет магазина. = There is no store on the island.
 В {чае|чай} нет сахара. = There is no sugar in the tea.
-Я думаю об {отдыхе|отдых}. = I am thinking about my holiday.
+Я думаю об {отдыхе|отдых}. = I am thinking about my vacation.
 Мы говорили об {игре|игра}. = We talked about the game.

@@ -62,7 +62,7 @@ x The soup needed more salt.
 ! «Нельзя» can mean "forbidden" or "impossible". The cause given, too much salt, makes it "impossible". "Did not taste good" is true but weaker than what is said.
 
 [ref] Мама дала Лене список и деньги и сказала: «Купи всё, что здесь написано, а если в магазине не будет масла, возьми его на рынке».
-= Mum gave Lena a list and money and said: "Buy everything that is written here, and if there is no butter in the store, get it at the market."
+= Mom gave Lena a list and money and said: "Buy everything that is written here, and if there is no butter in the store, get it at the market."
 ? What is Lena to get at the market?
 + The butter, if the store has none.
 ~ Something from the shopping list.
@@ -98,7 +98,7 @@ x She has not begun the story yet, and the article is half done.
 ! «Закончила» goes with the article. For the story: «начала» and «ещё не закончила».
 
 [purpose] Мама пишет: «Саша, я буду поздно. Суп на плите, только разогрей. Хлеба нет — купи, деньги на столе. И не ешь мороженое до ужина!»
-= Mum writes: "Sasha, I will be late. The soup is on the stove, just heat it up. There is no bread, so buy some; the money is on the table. And don't eat ice cream before supper!"
+= Mom writes: "Sasha, I will be late. The soup is on the stove, just heat it up. There is no bread, so buy some; the money is on the table. And don't eat ice cream before supper!"
 ? What is the note mainly for?
 + To tell Sasha how to manage supper alone: heat the soup and buy bread.
 ~ To tell Sasha that his mother will be late.
@@ -107,11 +107,11 @@ x To let Sasha have ice cream instead of supper while his parents are out.
 ! Her being late is the reason for the note; the instructions are its purpose. The soup is already made: «только разогрей».
 
 [num] Килограмм яблок стоит сто рублей. Анна купила полтора килограмма и дала продавцу двести рублей.
-= A kilogram of apples costs a hundred roubles. Anna bought a kilogram and a half and gave the seller two hundred roubles.
+= A kilogram of apples costs a hundred rubles. Anna bought a kilogram and a half and gave the seller two hundred rubles.
 ? How much change should Anna get?
-+ Fifty roubles.
-~ Less than a hundred roubles.
-- A hundred roubles.
++ Fifty rubles.
+~ Less than a hundred rubles.
+- A hundred rubles.
 x Nothing.
 ! A kilogram and a half costs a hundred and fifty; two hundred less that is fifty.
 
@@ -161,8 +161,8 @@ x The guest has not tried the cake.
 ! The pause and the careful word avoid «вкусный», and the baker's answer confirms what went wrong.
 
 [ref] Мама купила курицу и сыр. Его она положила в холодильник, а её начала готовить сразу.
-= Mum bought a chicken and some cheese. The latter she put in the refrigerator, and the former she began to cook straight away.
-? What did Mum begin to cook straight away?
+= Mom bought a chicken and some cheese. The latter she put in the refrigerator, and the former she began to cook straight away.
+? What did Mom begin to cook straight away?
 + The chicken.
 ~ One of the two things she bought.
 - The cheese.

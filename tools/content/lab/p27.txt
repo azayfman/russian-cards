@@ -3,11 +3,11 @@
 Мы знали, что река поднимается, — об этом два дня говорили по радио. Но все в посёлке думали одно и то же: наша улица высоко, до нас не дойдёт. Поэтому вещи никто не собирал.
 За десять минут мы взяли документы, детей и кота и поднялись на холм к школе. Там уже было человек сто. Утром мы увидели, что от нашего сада осталось только несколько деревьев.
 Дом мы потом отремонтировали. А собаку соседа с тех пор кормит вся улица.
-= That night we were woken by the neighbour's dog. It was barking as never before. My husband went out into the yard and came straight back: the water was already at the porch.
+= That night we were woken by the neighbor's dog. It was barking as never before. My husband went out into the yard and came straight back: the water was already at the porch.
 = We knew that the river was rising: they had been talking about it on the radio for two days. But everyone in the settlement thought the same thing: our street is high up, it will not reach us. So no one packed their things.
 = In ten minutes we took the documents, the children and the cat and went up the hill to the school. There were already about a hundred people there. In the morning we saw that only a few trees were left of our garden.
-= Later we repaired the house. And the neighbour's dog has been fed by the whole street ever since.
-* разбудить — to wake; соседский — the neighbour's; лаять — to bark; двор — yard; крыльцо — porch; подниматься — to rise; дойти — to reach; собирать вещи — to pack; холм — hill; сад — garden; отремонтировать — to repair; с тех пор — since then; кормить — to feed
+= Later we repaired the house. And the neighbor's dog has been fed by the whole street ever since.
+* разбудить — to wake; соседский — the neighbor's; лаять — to bark; двор — yard; крыльцо — porch; подниматься — to rise; дойти — to reach; собирать вещи — to pack; холм — hill; сад — garden; отремонтировать — to repair; с тех пор — since then; кормить — to feed
 ? [cause] Why were the villagers unprepared, although they had been warned?
 + They trusted that their street stood too high for the water to reach. // «Наша улица высоко, до нас не дойдёт. Поэтому вещи никто не собирал».
 ~ They did not take the warnings seriously. // True, but the text gives their reason.
@@ -16,8 +16,8 @@ x The flood came in the middle of the day, while most of them were away at work.
 ^ наша улица высоко, до нас не дойдёт
 ? [infer] What does the last sentence tell us?
 + The street is grateful to the dog whose barking woke people in time. // The dog raised the alarm; now everyone feeds it.
-~ The neighbours look after the dog now. // True, but the story shows why.
-- The dog's owner moved away from the village for good soon after the flood. // Nothing says the neighbour left.
+~ The neighbors look after the dog now. // True, but the story shows why.
+- The dog's owner moved away from the village for good soon after the flood. // Nothing says the neighbor left.
 x The dog was lost in the flood. // It is fed «с тех пор».
 ^ А собаку соседа с тех пор кормит вся улица
 ? [seq] What did the family do in the first ten minutes?
@@ -34,7 +34,7 @@ x Everything exactly as it had been the evening before. // The garden was destro
 ^ от нашего сада осталось только несколько деревьев
 ? [infer] How many people had reached the school before this family?
 + About a hundred. // «Человек сто»: the number after the noun means «about».
-~ Many of the neighbours. // True, but a figure is given.
+~ Many of the neighbors. // True, but a figure is given.
 - Exactly one hundred. // The word order «человек сто» makes it approximate.
 x No one: they were the first. // «Там уже было…»
 ^ Там уже было человек сто
@@ -59,7 +59,7 @@ x Only the junior classes stay at home. // That happens only below minus fifty-t
 + A stopped engine cannot be started again in such cold. // «До весны он уже не заведётся».
 ~ Because of the cold. // True, but the text says what the cold would do.
 - To keep the garages warm. // Garages are not mentioned.
-x Because petrol is so cheap there that nobody counts it. // The price of petrol is not mentioned.
+x Because gas is so cheap there that nobody counts it. // The price of gas is not mentioned.
 ^ если мотор остановится, до весны он уже не заведётся
 ? [infer] Which season do the villagers prefer, and why?
 + Winter: it is clean, quiet and beautiful, while summer brings mosquitoes and mud. // Summer is what they «любят меньше всего».
@@ -68,7 +68,7 @@ x Because petrol is so cheap there that nobody counts it. // The price of petrol
 x Neither: they want to leave. // Nothing suggests they want to leave.
 ^ это время жители любят меньше всего | Зимой у нас чисто, тихо и красиво
 ? [tone] What is the tone of the teacher's last two sentences?
-+ Dry humour: a year was enough for the frost, thirty were not enough for the mosquitoes. // The two sentences mirror each other.
++ Dry humor: a year was enough for the frost, thirty were not enough for the mosquitoes. // The two sentences mirror each other.
 ~ He finds the mosquitoes worse than the cold. // True, but he says it as a joke.
 - Bitter complaint about life in the village. // He has just called winter clean, quiet and beautiful.
 x Pride in having beaten the mosquitoes. // «Не привык».

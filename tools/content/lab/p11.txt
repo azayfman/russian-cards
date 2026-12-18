@@ -27,7 +27,7 @@ x The narrator does not like walking. // Nothing suggests it.
 x Because he works on Saturdays. // On Saturdays he goes for a walk.
 ^ Он умеет слушать
 ? [tone] What is the tone of Sasha's remark about who is taking the walk?
-+ Affectionate humour about the old dog setting the pace. // «Это она гуляет, а мы только ходим рядом».
++ Affectionate humor about the old dog setting the pace. // «Это она гуляет, а мы только ходим рядом».
 ~ Joking. // True, and the joke shows his fondness for the dog.
 - Complaining about the dog. // He loves it very much.
 x Serious instruction. // It is a joke.

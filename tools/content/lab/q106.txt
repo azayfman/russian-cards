@@ -26,7 +26,7 @@ x None at all.
 ! Fifty would have recovered anyway, as the dummy group shows; the medicine adds the difference, ten.
 
 [tone] Искусственный интеллект написал за студента реферат. Преподаватель поручил искусственному интеллекту его проверить. Оба получили «отлично». Чему научился студент, пока неясно.
-= Artificial intelligence wrote the student's essay for him. The lecturer had artificial intelligence mark it. Both got "excellent". What the student learned is so far unclear.
+= Artificial intelligence wrote the student's essay for him. The lecturer had artificial intelligence grade it. Both got "excellent". What the student learned is so far unclear.
 ? What is the tone of the passage?
 + Ironic: machines taught and examined each other while the human learned nothing.
 ~ Critical of how the technology is used.
@@ -57,7 +57,7 @@ x Scientists make discoveries in a single moment.
 ? What is said about the patient's stay?
 + There is none: he goes home on the day of the operation.
 ~ It is very short.
-- He stays in hospital for twenty days after the operation is over.
+- He stays in the hospital for twenty days after the operation is over.
 x He stays overnight.
 ! «В тот же день пациент уходит домой». Twenty is the length of the operation in minutes.
 

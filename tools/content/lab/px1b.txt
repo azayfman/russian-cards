@@ -6,7 +6,7 @@
 Первое занятие бесплатное. Потом один кружок стоит 1500 рублей в месяц, а два кружка — 2500. Записаться можно в кабинете № 5 с 10:00 до 18:00, кроме воскресенья. С собой нужно взять фотографию ребёнка.
 = The House of Culture invites children from 6 to 12!
 = Drawing is on Tuesdays and Thursdays at 16:00. Dancing is on Wednesdays and Fridays at 17:30. Chess is on Saturdays only, at 11:00.
-= The first session is free. After that one club costs 1,500 roubles a month, and two clubs 2,500. You can sign up in room 5 from 10:00 to 18:00, except on Sunday. You need to bring a photograph of the child with you.
+= The first session is free. After that one club costs 1,500 rubles a month, and two clubs 2,500. You can sign up in room 5 from 10:00 to 18:00, except on Sunday. You need to bring a photograph of the child with you.
 * кружок — club, hobby group; рисование — drawing; шахматы — chess; занятие — session; записаться — to sign up; кабинет — room, office; танец — dance
 ? [detail] Which club meets only once a week, and when?
 + Chess, on Saturdays at 11:00. // «Шахматы — только по субботам».
@@ -15,15 +15,15 @@
 x Drawing. // Drawing meets on Tuesdays and Thursdays.
 ^ Шахматы — только по субботам, в 11:00
 ? [num] What does a month cost for a child who goes to both drawing and dancing?
-+ 2,500 roubles. // «Два кружка — 2500».
++ 2,500 rubles. // «Два кружка — 2500».
 ~ Less than twice the price of one club. // True, but the sum is stated.
-- 3,000 roubles. // That would be two clubs at 1,500 each; the notice gives a lower price for two.
-x 1,500 roubles. // That is the price of one club.
+- 3,000 rubles. // That would be two clubs at 1,500 each; the notice gives a lower price for two.
+x 1,500 rubles. // That is the price of one club.
 ^ а два кружка — 2500
 ? [detail] What does a parent need to do to sign a child up?
 + Come to room 5 on any day but Sunday, with a photograph of the child. // The room, the days and the photograph are all named.
 ~ Come to the House of Culture during the day. // True, but the notice is more exact.
-- Pay 1,500 roubles in room 5 before the first session, and bring a photograph. // The first session is free.
+- Pay 1,500 rubles in room 5 before the first session, and bring a photograph. // The first session is free.
 x Come to room 5 on Sunday. // Sunday is the one day excluded.
 ^ Записаться можно в кабинете № 5 с 10:00 до 18:00, кроме воскресенья | С собой нужно взять фотографию ребёнка
 
@@ -31,9 +31,9 @@ x Come to room 5 on Sunday. // Sunday is the one day excluded.
 Серёжа! Я уехала к маме до воскресенья. Суп в синей кастрюле, его хватит на два дня. Котлеты в морозилке — их надо жарить, а не греть.
 Кота корми утром и вечером, но не давай ему молока: ветеринар запретил. Цветы на балконе поливай через день, а кактус не трогай вообще.
 В субботу в десять привезут новый диван. Старый обещал забрать сосед, позвони ему в пятницу. Целую, Таня
-= Seryozha! I have gone to Mum's until Sunday. The soup is in the blue saucepan; there is enough for two days. The cutlets are in the freezer: they have to be fried, not just warmed up.
+= Seryozha! I have gone to Mom's until Sunday. The soup is in the blue saucepan; there is enough for two days. The cutlets are in the freezer: they have to be fried, not just warmed up.
 = Feed the cat in the morning and in the evening, but do not give him milk: the vet has forbidden it. Water the flowers on the balcony every other day, and do not touch the cactus at all.
-= On Saturday at ten the new sofa will be delivered. Our neighbour has promised to take the old one; ring him on Friday. Love, Tanya
+= On Saturday at ten the new sofa will be delivered. Our neighbor has promised to take the old one; call him on Friday. Love, Tanya
 * кастрюля — saucepan; хватить — to be enough; морозилка — freezer; жарить — to fry; греть — to warm up; ветеринар — vet; запретить — to forbid; поливать — to water; через день — every other day; кактус — cactus; трогать — to touch; диван — sofa; забрать — to take away; котлета — cutlet, meat patty
 ? [detail] How should Seryozha look after the plants?
 + Water the balcony flowers every other day and leave the cactus alone. // «Поливай через день, а кактус не трогай вообще».
@@ -48,7 +48,7 @@ x Water nothing until Tanya is back. // The balcony flowers are to be watered ev
 x The cat is fed only in the evening. // He is to be fed morning and evening.
 ^ не давай ему молока: ветеринар запретил
 ? [seq] What should Seryozha do on Friday?
-+ Ring the neighbour who promised to take the old sofa. // «Позвони ему в пятницу».
++ Call the neighbor who promised to take the old sofa. // «Позвони ему в пятницу».
 ~ Get ready for the new sofa. // True, but one particular thing is asked.
 - Be at home at ten in the morning for the delivery of the new sofa. // The delivery is on Saturday.
 x Go to Tanya's mother's. // Tanya is the one who has gone; he stays at home.
@@ -63,8 +63,8 @@ x They only need warming up. // «Жарить, а не греть».
 @ Продаю велосипед | объявление | Bicycle for sale
 Продаю детский велосипед для ребёнка 5–7 лет. Цвет красный. Купили в прошлом году, ребёнок катался одно лето и вырос. Состояние отличное, только на раме есть небольшая царапина.
 Цена 6000 рублей, новый в магазине стоит 11 000. Шлем отдам бесплатно. Посмотреть можно в любой день после семи вечера по адресу: улица Мира, дом 3. Звоните, а не пишите — сообщения читаю редко. Олег
-= I am selling a child's bicycle for a child of 5 to 7. The colour is red. We bought it last year; the child rode it for one summer and outgrew it. The condition is excellent, only there is a small scratch on the frame.
-= The price is 6,000 roubles; a new one costs 11,000 in the shop. I will give the helmet away free. You can view it on any day after seven in the evening at this address: 3 Mira Street. Ring, do not write: I seldom read messages. Oleg
+= I am selling a child's bicycle for a child of 5 to 7. The color is red. We bought it last year; the child rode it for one summer and outgrew it. The condition is excellent, only there is a small scratch on the frame.
+= The price is 6,000 rubles; a new one costs 11,000 in the shop. I will give the helmet away free. You can view it on any day after seven in the evening at this address: 3 Mira Street. Call, do not write: I seldom read messages. Oleg
 * кататься — to ride; вырасти — to grow up (here: to outgrow it); состояние — condition; рама — frame; царапина — scratch; шлем — helmet; велосипед — bicycle
 ? [cause] Why is the bicycle being sold?
 + The child has outgrown it after one summer. // «Катался одно лето и вырос».
@@ -72,14 +72,14 @@ x They only need warming up. // «Жарить, а не греть».
 - It has a scratch on the frame. // The scratch is a small flaw the seller admits to, not the reason for selling.
 x The child never rode it. // The child rode it for a whole summer.
 ^ ребёнок катался одно лето и вырос
-? [detail] What does a buyer get for 6,000 roubles?
+? [detail] What does a buyer get for 6,000 rubles?
 + The bicycle and, free, a helmet. // «Шлем отдам бесплатно».
 ~ A nearly new bicycle. // True, but something comes with it.
 - A new bicycle of the same kind from the shop. // A new one costs 11,000 in the shop.
 x A helmet only. // The helmet is the free extra.
 ^ Шлем отдам бесплатно | Цена 6000 рублей
 ? [detail] How should a buyer get in touch with Oleg?
-+ By ringing him, because he seldom reads messages. // «Звоните, а не пишите».
++ By calling him, because he seldom reads messages. // «Звоните, а не пишите».
 ~ Not by message. // True, but he says what to do instead.
 - By writing him a message on any day after seven in the evening. // After seven is when the bicycle can be seen; he asks people not to write.
 x By going to the shop. // The shop is mentioned only for its price.
@@ -92,7 +92,7 @@ x By going to the shop. // The shop is mentioned only for its price.
 Твой друг Дима
 = Dear Misha!
 = I invite you to my birthday. I am turning ten! The party will be on Saturday 18 May, though not at home but in the park by the lake. It starts at 12:00. If it rains, we will go to the Skazka café next to the park.
-= Please bring a ball: we are going to play football. Your parents can collect you at four o'clock. Mum asks you to ring her before Thursday and say whether you are coming or not.
+= Please bring a ball: we are going to play football. Your parents can collect you at four o'clock. Mom asks you to call her before Thursday and say whether you are coming or not.
 = Your friend Dima
 * исполняться — to turn (an age); праздник — party, celebration; озеро — lake; мяч — ball; забрать — to collect; приглашать — to invite
 ? [detail] Where will the party be if the weather is good?
@@ -107,7 +107,7 @@ x At Dima's home. // «Не дома».
 - Four hours, from four o'clock until eight. // Four is when the parents come; the party starts at twelve.
 x Until twelve. // Twelve is when it begins.
 ^ Начало в 12:00 | Родители могут забрать тебя в четыре часа
-? [purpose] Why should Misha ring before Thursday?
+? [purpose] Why should Misha call before Thursday?
 + To say whether he is coming. // «Сказать, придёшь ты или нет».
 ~ To speak to Dima's mother about the party. // True, but about one thing.
 - To find out where the party will be. // The place is already in the invitation.
@@ -117,8 +117,8 @@ x To ask Dima to bring a ball. // Misha is the one asked to bring it.
 @ Сообщение из клиники | сообщение | A message from the clinic
 Здравствуйте, Анна Павловна! Напоминаем: вы записаны к стоматологу Орлову на среду, 9 апреля, в 15:30. Пожалуйста, придите за десять минут до начала приёма и возьмите паспорт.
 Обратите внимание: клиника переехала. Наш новый адрес — улица Лесная, 14, второй этаж. Если вы не можете прийти, сообщите нам об этом не позже вторника: позвоните или ответьте на это сообщение словом «НЕТ».
-= Hello, Anna Pavlovna! A reminder: you have an appointment with the dentist Dr Orlov on Wednesday 9 April at 15:30. Please come ten minutes before your appointment and bring your passport.
-= Please note: the clinic has moved. Our new address is 14 Lesnaya Street, second floor. If you cannot come, let us know no later than Tuesday: ring us or reply to this message with the word "НЕТ".
+= Hello, Anna Pavlovna! A reminder: you have an appointment with the dentist Dr. Orlov on Wednesday 9 April at 15:30. Please come ten minutes before your appointment and bring your passport.
+= Please note: the clinic has moved. Our new address is 14 Lesnaya Street, second floor. If you cannot come, let us know no later than Tuesday: call us or reply to this message with the word "НЕТ".
 * напоминать — to remind; записан — booked in; стоматолог — dentist; переехать — to move; сообщить — to let know; ответить — to reply; клиника — clinic; приём — appointment
 ? [num] By what time should Anna Pavlovna arrive?
 + By 15:20. // Ten minutes before 15:30.
@@ -129,7 +129,7 @@ x By 15:40. // «За десять минут до» is before, not after.
 ? [detail] What has changed at the clinic, and where is it now?
 + Its address: it is now at 14 Lesnaya Street, on the second floor. // «Клиника переехала».
 ~ It has moved. // True, but where to is given.
-- Her dentist: from now on she will see Dr Orlov, at the old address. // Orlov is simply the dentist she is booked with; no change of dentist is mentioned.
+- Her dentist: from now on she will see Dr. Orlov, at the old address. // Orlov is simply the dentist she is booked with; no change of dentist is mentioned.
 x The day of her appointment. // The day is confirmed, not changed.
 ^ Наш новый адрес — улица Лесная, 14, второй этаж | клиника переехала
 ? [detail] What should she do if she cannot come?
@@ -164,12 +164,12 @@ x By coming on 1 March only. // The offer runs until the end of March.
 x At the post office. // The post office is only a landmark opposite the new shop.
 ^ Это в пяти минутах ходьбы отсюда, напротив почты
 
-@ Прачечная в общежитии | правила | The hostel laundry
+@ Прачечная в общежитии | правила | The dormitory laundry
 Прачечная находится на первом этаже и открыта с 8:00 до 22:00. Стиральных машин три, поэтому запи'сывайтесь заранее в тетради у дежурного. Одна стирка — не больше двух часов.
 Порошок нужно приносить свой. Не оставляйте вещи в машине на ночь: утром их уберут в общую корзину. Если машина не работает, не чини'те её сами, а сообщите дежурному. Сушить бельё в комнатах запрещено, для этого есть сушилка в конце коридора.
 = The laundry is on the first floor and is open from 8:00 to 22:00. There are three washing machines, so sign up in advance in the notebook kept by the person on duty. One wash is no more than two hours.
 = You must bring your own washing powder. Do not leave things in a machine overnight: in the morning they will be put in the common basket. If a machine does not work, do not repair it yourself but tell the person on duty. Drying laundry in the rooms is forbidden; for that there is a drying room at the end of the corridor.
-* прачечная — laundry; общежитие — hostel; стиральная машина — washing machine; заранее — in advance; тетрадь — notebook; дежурный — person on duty; стирка — a wash; порошок — washing powder; корзина — basket; чинить — to repair; сушить — to dry; бельё — laundry, linen; сушилка — drying room; коридор — corridor
+* прачечная — laundry; общежитие — dormitory; стиральная машина — washing machine; заранее — in advance; тетрадь — notebook; дежурный — person on duty; стирка — a wash; порошок — washing powder; корзина — basket; чинить — to repair; сушить — to dry; бельё — laundry, linen; сушилка — drying room; коридор — corridor
 ? [cause] Why must residents sign up in advance?
 + There are only three machines. // «Стиральных машин три, поэтому записывайтесь заранее».
 ~ The machines are in demand. // True in effect, but the rule gives the reason: there are three.
@@ -254,16 +254,16 @@ x Nothing at all. // She is asked to go over the waltz.
 13:30 и 18:00 — комедия «Отпуск в деревне». Билет 300 рублей, на дневной сеанс — 200.
 21:00 — фильм «Ночной поезд». Детям до 16 лет вход запрещён. Билет 350 рублей.
 Билеты продаются в кассе и на сайте. Купленные на сайте билеты нельзя вернуть. Касса открывается за час до первого сеанса.
-= 10:00: the cartoon "The Forest School". For children from 4. Ticket 150 roubles.
-= 13:30 and 18:00: the comedy "A Holiday in the Country". Ticket 300 roubles; for the afternoon showing, 200.
-= 21:00: the film "The Night Train". No admission for children under 16. Ticket 350 roubles.
+= 10:00: the cartoon "The Forest School". For children from 4. Ticket 150 rubles.
+= 13:30 and 18:00: the comedy "A Holiday in the Country". Ticket 300 rubles; for the afternoon showing, 200.
+= 21:00: the film "The Night Train". No admission for children under 16. Ticket 350 rubles.
 = Tickets are sold at the box office and on the website. Tickets bought on the website cannot be returned. The box office opens an hour before the first showing.
 * мультфильм — cartoon; комедия — comedy; сеанс — showing; вход — admission; запрещён — forbidden; касса — box office; сайт — website; вернуть — to return; дневной — afternoon, daytime
 ? [num] How much is a ticket for the comedy at 13:30?
-+ 200 roubles. // «На дневной сеанс — 200».
++ 200 rubles. // «На дневной сеанс — 200».
 ~ Less than in the evening. // True, but the price is stated.
-- 300 roubles. // That is the price at 18:00.
-x 150 roubles. // That is the price of the cartoon.
+- 300 rubles. // That is the price at 18:00.
+x 150 rubles. // That is the price of the cartoon.
 ^ Билет 300 рублей, на дневной сеанс — 200
 ? [infer] A family with a ten-year-old wants to go together. Which showings can they choose?
 + The cartoon or either showing of the comedy. // Only the 21:00 film is closed to children under 16.

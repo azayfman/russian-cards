@@ -17,9 +17,9 @@ x Yes: a hundred and fifty votes is a clear majority of those who were present.
 ! «Больше половины всех голосов» of three hundred means at least 151. The rule counts all deputies, not those present.
 
 [cause] Посла отозвали не из-за самого инцидента, а из-за того, что соседняя страна отказалась принести извинения.
-= The ambassador was recalled not because of the incident itself but because the neighbouring country refused to apologise.
+= The ambassador was recalled not because of the incident itself but because the neighboring country refused to apologize.
 ? What led to the ambassador's recall?
-+ The other country's refusal to apologise for the incident.
++ The other country's refusal to apologize for the incident.
 ~ The other country's reaction.
 - The incident itself.
 x A request by the ambassador himself to be allowed to go home.
@@ -29,7 +29,7 @@ x A request by the ambassador himself to be allowed to go home.
 = Both sides called the talks "constructive". In the language of diplomacy this usually means that no agreement was reached, but nobody slammed the door.
 ? What is the writer's tone?
 + Wry: the polite formula is decoded as a failure to agree.
-~ Sceptical.
+~ Skeptical.
 - Enthusiastic about the progress made.
 x Angry at the diplomats.
 ! «На дипломатическом языке это обычно значит» translates the word into its real, smaller meaning.

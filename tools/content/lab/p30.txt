@@ -6,10 +6,10 @@
 Если накануне у вас поднялась температура или начался кашель, позвоните нам: операцию, возможно, придётся перенести.
 = Your operation is scheduled for Wednesday at 9:00.
 = On Tuesday have supper no later than 19:00; the supper should be light. After midnight you may neither eat nor drink, not even water. If you regularly take blood-pressure medicine, take it in the morning as usual with one sip of water: this is the only exception.
-= On Wednesday arrive by 7:30. Bring your passport and your test results with you. Leave jewellery and watches at home.
-= After the operation you will spend one night in hospital. An adult relative or friend must collect you: you may not drive for a full twenty-four hours.
+= On Wednesday arrive by 7:30. Bring your passport and your test results with you. Leave jewelry and watches at home.
+= After the operation you will spend one night in the hospital. An adult relative or friend must collect you: you may not drive for a full twenty-four hours.
 = If on the day before you develop a temperature or a cough, call us: the operation may have to be postponed.
-* назначена — scheduled; поужинать — to have supper; лёгкий — light; полночь — midnight; постоянно — regularly; давление — blood pressure; запить — to wash down; глоток — sip; исключение — exception; украшение — jewellery; забрать — to collect; взрослый — adult; садиться за руль — to get behind the wheel; сутки — twenty-four hours; накануне — the day before; возможно — possibly; перенести — to postpone
+* назначена — scheduled; поужинать — to have supper; лёгкий — light; полночь — midnight; постоянно — regularly; давление — blood pressure; запить — to wash down; глоток — sip; исключение — exception; украшение — jewelry; забрать — to collect; взрослый — adult; садиться за руль — to get behind the wheel; сутки — twenty-four hours; накануне — the day before; возможно — possibly; перенести — to postpone
 ? [infer] A patient takes blood-pressure tablets every day. What may he swallow on Wednesday morning?
 + His usual tablets with a single sip of water, and nothing else. // «Это единственное исключение».
 ~ His usual tablets. // True, but the leaflet also limits the water.
@@ -17,15 +17,15 @@
 x Nothing at all, not even the tablets. // The tablets are the stated exception.
 ^ примите их утром как обычно и запейте одним глотком воды — это единственное исключение
 ? [infer] On which day can the patient expect to go home?
-+ On Thursday. // The operation is on Wednesday, followed by one night in hospital.
++ On Thursday. // The operation is on Wednesday, followed by one night in the hospital.
 ~ The day after the operation. // True, but the day can be named.
-- On Wednesday evening. // One night in hospital is required.
+- On Wednesday evening. // One night in the hospital is required.
 x On Friday. // Only one night is mentioned.
 ^ Ваша операция назначена на среду | После операции вы проведёте в больнице одну ночь
 ? [cause] Why must someone else take the patient home?
 + The patient is forbidden to drive for twenty-four hours. // Given after the colon.
 ~ For safety. // True, but the leaflet gives the specific rule.
-- The hospital has no car park. // Parking is not mentioned.
+- The hospital has no parking lot. // Parking is not mentioned.
 x The patient will be unable to walk for the rest of the day. // Only driving is forbidden.
 ^ садиться за руль нельзя целые сутки
 ? [seq] How long before the operation should the patient arrive?
@@ -79,5 +79,5 @@ x Non-smokers secretly smoke too. // They want things and do not do them.
 + He did not try to scare him with diseases. // «Он не пугал меня болезнями: о них я знал и сам».
 ~ He did not lecture him. // True, but the text names what he left out.
 - He did not examine him. // He took his blood pressure and looked at the tests.
-x He did not speak to him at all. // The doctor's words are the centre of the story.
+x He did not speak to him at all. // The doctor's words are the center of the story.
 ^ он не пугал меня болезнями

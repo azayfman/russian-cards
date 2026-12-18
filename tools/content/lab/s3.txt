@@ -7,7 +7,7 @@
 Это наши {офицеры|офицер|офицери, офицера, офицер}. = These are our officers.
 В городе две школы и три {библиотеки|библиотека|библиотекы, библиотека, библиотеку}. = There are two schools and three libraries in the town.
 Вот наши {больницы|больница|больници, больница, больницу}. = Here are our hospitals.
-Это наши {театры|театр|театри, театра, театр}. = These are our theatres.
+Это наши {театры|театр|театри, театра, театр}. = These are our theaters.
 Это наши {клубы|клуб|клуби, клуба, клуб}. = These are our clubs.
 Это наши {дороги|дорога|дорогы, дорога, дорогу}. = These are our roads.
 Это новые {здания|здание|зданий, здание, зданиы}. = These are new buildings.
@@ -60,7 +60,7 @@
 Это студентка. Это {её} ключи. = This is a woman student. These are her keys.
 Это лётчики. Это {их} клуб. = These are pilots. This is their club.
 Это капитан. Какой {его} номер? = This is a captain. What is his number?
-Это мама. Это {её} окно. = This is Mum. This is her window.
+Это мама. Это {её} окно. = This is Mom. This is her window.
 Это инженеры. Это {их} здание. = These are engineers. This is their building.
 Это мой друг. Это {его} газеты. = This is my friend. These are his newspapers.
 Это Анна. Это {её} учебник. = This is Anna. This is her textbook.
@@ -113,7 +113,7 @@
 Это {твой|твой} адрес? = Is this your address?
 Это {твоя|твой} школа? = Is this your school?
 Это {наши|наш} преподаватели. = These are our instructors.
-Это {наш|наш} театр. = This is our theatre.
+Это {наш|наш} театр. = This is our theater.
 Это {наша|наш} школа. = This is our school.
 Это {ваши|ваш} студенты? = Are these your students?
 Это {ваш|ваш} адрес? = Is this your address?
@@ -134,7 +134,7 @@
 Где {наши|наш} учебники? = Where are our textbooks?
 
 # odin | Один, одна, одно; два, две | {Один} with masculine, {одна} with feminine, {одно} with neuter. {Два} with masculine and neuter, {две} with feminine.
-Здесь {один|один|одна, одно, одни} театр. = There is one theatre here.
+Здесь {один|один|одна, одно, одни} театр. = There is one theater here.
 Здесь {одна|один|один, одно, одни} школа. = There is one school here.
 Здесь {одно|один|один, одна, одни} здание. = There is one building here.
 У меня {один|один|одна, одно, одни} карандаш. = I have one pencil.
@@ -144,7 +144,7 @@
 Там {одна|один|один, одно, одни} улица. = There is one street over there.
 В городе {один|один|одна, одно, одни} госпиталь. = There is one military hospital in the town.
 В городе {одна|один|один, одно, одни} библиотека. = There is one library in the town.
-Здесь {два|2|две, двух, двое} театра. = There are two theatres here.
+Здесь {два|2|две, двух, двое} театра. = There are two theaters here.
 Здесь {две|2|два, двух, двое} школы. = There are two schools here.
 В комнате {два|2|две, двух, двое} окна. = There are two windows in the room.
 У меня {две|2|два, двух, двое} книги. = I have two books.
@@ -157,10 +157,10 @@
 Там {один|один|одна, одно, одни} кинотеатр. = There is one cinema there.
 Здесь {одно|один|один, одна, одни} поле. = There is one field here.
 Справа {две|два|два, одна, одно} улицы. = On the right there are two streets.
-Слева {два|два|две, одна, одно} театра. = On the left there are two theatres.
+Слева {два|два|две, одна, одно} театра. = On the left there are two theaters.
 
 # on3 | Он, она, оно, они | A noun is replaced by {он} (masculine), {она} (feminine), {оно} (neuter) or {они} (plural). | он, она, оно, они
-Где театр? — {Он} справа. = Where is the theatre? — It is on the right.
+Где театр? — {Он} справа. = Where is the theater? — It is on the right.
 Где школа? — {Она} рядом. = Where is the school? — It is nearby.
 Где здание? — {Оно} там. = Where is the building? — It is over there.
 Где офицеры? — {Они} в штабе. = Where are the officers? — They are at headquarters.
@@ -195,11 +195,11 @@
 Где кино? — {Оно} справа. = Where is the cinema? — It is on the right.
 Где госпиталь? — {Он} слева. = Where is the military hospital? — It is on the left.
 Где учительницы? — {Они} здесь. = Where are the teachers? — They are here.
-Где театры? — {Они} там. = Where are the theatres? — They are over there.
+Где театры? — {Они} там. = Where are the theaters? — They are over there.
 
 # where3 | Слева, справа, здесь, там | {Слева} on the left, {справа} on the right, {здесь} here, {там} there, {прямо} straight ahead, {рядом} nearby. | слева, справа, здесь, там
 Школа не справа, а {слева|-|справа}. = The school is not on the right but on the left.
-Театр не слева, а {справа|-|слева}. = The theatre is not on the left but on the right.
+Театр не слева, а {справа|-|слева}. = The theater is not on the left but on the right.
 Штаб не здесь, а {там|-|здесь}. = Headquarters is not here but over there.
 Библиотека не там, а {здесь|-|там}. = The library is not there but here.
 Больница слева, а почта {справа|-|слева}. = The hospital is on the left, and the post office on the right.

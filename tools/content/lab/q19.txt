@@ -1,6 +1,6 @@
 [seq] Сначала мы поедем на поезде в Москву и будем там три дня. Оттуда мы полетим в Сочи, а из Сочи поплывём на теплоходе в Крым.
 = First we will go by train to Moscow and spend three days there. From there we will fly to Sochi, and from Sochi we will sail to Crimea by ship.
-? How will the travellers reach Sochi?
+? How will the travelers reach Sochi?
 + By plane from Moscow, after three days there.
 ~ By plane.
 - By ship from Moscow.
@@ -30,15 +30,15 @@ x Four weeks.
 ? Why does Vera Ivanovna take her vacation in autumn?
 + She finds the southern summer and the northern winter equally hard to bear.
 ~ She does not like great heat.
-- Autumn is the cheapest season for travelling.
+- Autumn is the cheapest season for traveling.
 x She loves the summer heat of the south.
 ! «Поэтому» ties her choice to both reasons in the first sentence. Heat alone is half of it. Cost is never mentioned.
 
 [detail] Гостиница «Север» находится у вокзала, но далеко от моря. Гостиница «Юг» стоит у моря, но от неё до центра города полтора часа на автобусе.
-= The hotel "Sever" is by the station but far from the sea. The hotel "Yug" stands by the sea, but from it to the town centre is an hour and a half by bus.
+= The hotel "Sever" is by the station but far from the sea. The hotel "Yug" stands by the sea, but from it to the town center is an hour and a half by bus.
 ? What is the drawback of the hotel "Yug"?
-+ The town centre is an hour and a half away by bus.
-~ It is not in the centre of town.
++ The town center is an hour and a half away by bus.
+~ It is not in the center of town.
 - It is a long way from both the sea and the railway station.
 x It is a long way from the sea.
 ! «Стоит у моря» is its advantage; the «но» that follows gives the price of that: the long bus ride. Far from the sea is the other hotel.
@@ -53,8 +53,8 @@ x He is as upset about the trip as she is.
 ! «Ничего, зато…» brushes the bad news aside and offers something good in its place. He promises a vacation, not an end to the trips.
 
 [ref] Картина висит над диваном, а часы — у двери. Бабушка говорит, что её купил дедушка, а их подарили соседи.
-= The picture hangs above the sofa, and the clock by the door. Grandmother says that Grandfather bought it, and that the neighbours gave them as a present.
-? What did the neighbours give?
+= The picture hangs above the sofa, and the clock by the door. Grandmother says that Grandfather bought it, and that the neighbors gave them as a present.
+? What did the neighbors give?
 + The clock by the door.
 ~ One of the two things hanging in the room.
 - The picture above the sofa.
@@ -94,17 +94,17 @@ x He likes to spend all of his free time quietly at home.
 + To say that the Kazan train is late and to show the way out of the station.
 ~ To give the new arrival time of a train.
 - To tell passengers that the train to Kazan leaves on time at half past eleven.
-x To say that the train from Kazan has been cancelled.
+x To say that the train from Kazan has been canceled.
 ! Two pieces of information: «не в десять, а в одиннадцать тридцать» and «выход в город». The train is «из Казани», arriving, not leaving for Kazan.
 
 [detail] От нашего дома до озера полтора километра, если идти через лес, и четыре, если ехать по дороге. Летом мы ходим туда пешком, а зимой ездим на машине.
-= From our house to the lake it is a kilometre and a half if you walk through the forest, and four if you drive by road. In summer we go there on foot, and in winter by car.
+= From our house to the lake it is a kilometer and a half if you walk through the forest, and four if you drive by road. In summer we go there on foot, and in winter by car.
 ? How far do they travel to the lake in winter?
-+ Four kilometres, by road.
++ Four kilometers, by road.
 ~ Further than in summer.
-- A kilometre and a half, through the forest.
+- A kilometer and a half, through the forest.
 x They do not go to the lake in winter.
-! Winter means the car, and the car means the road: four kilometres. The forest path is the summer walk.
+! Winter means the car, and the car means the road: four kilometers. The forest path is the summer walk.
 
 [cause] Самолёт не полетел: с севера шёл сильный ветер и снег. Пассажиры сидели в аэропорту всю ночь и полетели только утром.
 = The plane did not take off: a strong wind and snow were coming from the north. The passengers sat in the airport all night and flew only in the morning.
@@ -116,11 +116,11 @@ x They missed their plane.
 ! The colon introduces the cause: «с севера шёл сильный ветер и снег». The late flight is the result, not the reason.
 
 [infer] Марина пишет подруге: «Здесь всё прекрасно: море, солнце, приятные соседи. Только вот уже третий день хочу домой».
-= Marina writes to a friend: "Everything is wonderful here: the sea, the sun, pleasant neighbours. Only for the third day now I have wanted to go home."
+= Marina writes to a friend: "Everything is wonderful here: the sea, the sun, pleasant neighbors. Only for the third day now I have wanted to go home."
 ? What does the last sentence show?
 + In spite of everything being fine, she misses home.
 ~ She has been there for at least three days.
-- She dislikes the neighbours, the food and the weather.
+- She dislikes the neighbors, the food and the weather.
 x She wants to stay there longer.
 ! «Только вот» turns against the praise before it. Nothing is wrong with the place; she simply wants to be home.
 
@@ -143,12 +143,12 @@ x On Wednesday morning.
 ! A day from Monday morning is Tuesday morning; half a day more is Tuesday evening.
 
 [tone] — Как отпуск? — Отлично. Три дня шёл дождь, потом я заболел, а в конце у нас украли чемодан.
-= "How was the holiday?" "Excellent. It rained for three days, then I fell ill, and at the end our suitcase was stolen."
+= "How was the vacation?" "Excellent. It rained for three days, then I fell ill, and at the end our suitcase was stolen."
 ? What does «отлично» mean in this reply?
-+ The opposite: it is said with irony about a holiday that went badly.
++ The opposite: it is said with irony about a vacation that went badly.
 ~ It is not meant literally.
-- The holiday really was excellent.
-x The speaker did not go on holiday.
+- The vacation really was excellent.
+x The speaker did not go on vacation.
 ! Everything listed after «отлично» is a misfortune, so the word can only be ironic.
 
 [cause] Мы поехали на озеро не на машине, а на велосипедах: дорога через лес слишком узкая.
@@ -179,19 +179,19 @@ x By bus.
 ! The plane took them to Sochi, the train «оттуда… в горы», and the bus brought them home.
 
 [infer] На фотографии из отпуска папа стоит у моря в костюме и с телефоном. Мама говорит, что он и там работал.
-= In the holiday photograph Dad is standing by the sea in a suit, with a telephone. Mum says that he worked there too.
-? What does the photograph show about Dad's holiday?
+= In the vacation photograph Dad is standing by the sea in a suit, with a telephone. Mom says that he worked there too.
+? What does the photograph show about Dad's vacation?
 + He did not really rest: he went on working even at the seaside.
 ~ He looked out of place on the beach.
-- He spent the whole holiday swimming.
-x He did not go on holiday at all.
-! A suit and a phone on the beach, and Mum's «и там работал», where «и» means «even there».
+- He spent the whole vacation swimming.
+x He did not go on vacation at all.
+! A suit and a phone on the beach, and Mom's «и там работал», where «и» means «even there».
 
 [ref] Письмо от бабушки лежит на столе, а открытка от друга висит на стене. Мама прочитала его утром.
-= The letter from Grandmother is lying on the table, and the postcard from a friend is hanging on the wall. Mum read it in the morning.
-? What did Mum read in the morning?
+= The letter from Grandmother is lying on the table, and the postcard from a friend is hanging on the wall. Mom read it in the morning.
+? What did Mom read in the morning?
 + The letter from Grandmother.
-~ One of the two things that came by post.
+~ One of the two things that came by mail.
 - The postcard from a friend.
 x The newspaper.
 ! «Его» is neuter, like «письмо»; «открытка» is feminine and would be «её».
@@ -206,16 +206,16 @@ x They stayed for a long time.
 ! «Успеть» is to manage in the time available; «но» sets it against «недолго».
 
 [main] Одни в отпуске хотят лежать у моря и ничего не делать. Другие за две недели хотят увидеть пять городов. Отдыхают и те и другие — просто по-разному.
-= Some people on holiday want to lie by the sea and do nothing. Others want to see five cities in two weeks. Both kinds are resting, only in different ways.
+= Some people on vacation want to lie by the sea and do nothing. Others want to see five cities in two weeks. Both kinds are resting, only in different ways.
 ? What is the main idea?
 + People rest in different ways, and each way is a real rest.
-~ People spend their holidays differently.
+~ People spend their vacations differently.
 - Lying by the sea is the only real rest.
-x Seeing five cities in two weeks cannot really be called a holiday.
+x Seeing five cities in two weeks cannot really be called a vacation.
 ! «Отдыхают и те и другие» grants both; «просто по-разному» names the difference without ranking them.
 
 [detail] Уважаемые гости! Завтрак с семи до десяти в ресторане на первом этаже. Ключ от номера, пожалуйста, оставляйте у администратора, когда уходите.
-= Dear guests! Breakfast is from seven to ten in the restaurant on the ground floor. Please leave your room key with the receptionist when you go out.
+= Dear guests! Breakfast is from seven to ten in the restaurant on the first floor. Please leave your room key with the receptionist when you go out.
 ? What are guests asked to do when they go out?
 + Leave the room key at reception.
 ~ Not to take the key with them.

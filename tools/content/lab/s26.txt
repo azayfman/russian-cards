@@ -14,7 +14,7 @@
 Эта сумка {легче|лёгкий}, чем та. = This bag is lighter than that one.
 Сказать {проще|простой}, чем сделать. = It is easier to say than to do.
 Он стал {богаче|богатый}, но не счастливее. = He became richer, but no happier.
-Наш сосед {беднее|бедный}, чем мы думали. = Our neighbour is poorer than we thought.
+Наш сосед {беднее|бедный}, чем мы думали. = Our neighbor is poorer than we thought.
 Мой брат {сильнее|сильный}, чем я. = My brother is stronger than I am.
 После болезни он стал {слабее|слабый}. = After his illness he became weaker.
 На юге {теплее|тёплый}, чем на севере. = It is warmer in the south than in the north.
@@ -64,10 +64,10 @@
 Мы помогаем {родителям|родители}. = We help our parents.
 Преподаватель объясняет правило {студентам|студент}. = The teacher is explaining the rule to the students.
 Хозяйка рада {гостям|гость}. = The hostess is glad to have guests.
-Не мешайте {соседям|сосед}! = Don't disturb the neighbours!
+Не мешайте {соседям|сосед}! = Don't disturb the neighbors!
 Врач помогает {людям|человек}. = A doctor helps people.
 Он написал письмо {братьям|брат}. = He wrote a letter to his brothers.
-Мама купила подарки {сёстрам|сестра}. = Mum bought presents for the sisters.
+Мама купила подарки {сёстрам|сестра}. = Mom bought presents for the sisters.
 Дети подарили цветы {учителям|учитель}. = The children gave flowers to the teachers.
 Родители не разрешают {подросткам|подросток} гулять ночью. = Parents don't let teenagers go out at night.
 Командир дал задание {солдатам|солдат}. = The commander gave the soldiers a task.
@@ -96,7 +96,7 @@
 По {вторникам|вторник} она ходит в бассейн. = On Tuesdays she goes to the pool.
 По {четвергам|четверг} у него тренировка. = On Thursdays he has training.
 По {праздникам|праздник} вся семья собирается вместе. = On holidays the whole family gets together.
-По {выходным|выходной|выходной, выходные, выходных} мы ходим в поход. = At weekends we go hiking.
+По {выходным|выходной|выходной, выходные, выходных} мы ходим в поход. = On weekends we go hiking.
 По {вечерам|вечер} он учится, а по ночам работает. = In the evenings he studies, and at night he works.
 По {вечерам|вечер} молодёжь собирается на площади. = In the evenings the young people gather in the square.
 
@@ -149,7 +149,7 @@
 {Вам|вы} хочется в поход? = Do you feel like going on a trek?
 {Им|они} нужен хороший фотограф. = They need a good photographer.
 {Отцу|отец} нужна твоя помощь. = Father needs your help.
-{Маме|мама} хочется тишины. = Mum longs for some quiet.
+{Маме|мама} хочется тишины. = Mom longs for some quiet.
 {Подростку|подросток} нужны друзья. = A teenager needs friends.
 
 # svoj | Свой: one's own | {Свой} points back to the subject of its own clause, whoever that is: {я люблю свою работу}, {он любит свою жену}. It changes like {мой}.
@@ -168,7 +168,7 @@
 Дети показали {свои|свой} фотографии. = The children showed their photographs.
 Ты взял {своё|свой} пальто? = Have you taken your coat?
 Я провожу выходные со {своей|свой} семьёй. = I spend weekends with my family.
-Он узнал {свою|свой} старую учительницу. = He recognised his old teacher.
+Он узнал {свою|свой} старую учительницу. = He recognized his old teacher.
 Мы собрали {свои|свой} вещи и пошли в поход. = We packed our things and set off on a trek.
 Она увлекается {своей|свой} работой. = She is absorbed in her work.
 Расскажите о {своём|свой} увлечении. = Tell us about your hobby.
@@ -270,7 +270,7 @@
 Сын увлекается {футболом|футбол}. = My son is keen on football.
 Молодёжь увлекается {интернетом|интернет}. = Young people are absorbed in the internet.
 Он увлекается {историей|история}. = He is keen on history.
-Она увлеклась {театром|театр}. = She became keen on the theatre.
+Она увлеклась {театром|театр}. = She became keen on the theater.
 Дедушка увлекается {рыбалкой|рыбалка}. = Grandfather is keen on fishing.
 Наша дочь увлекается {плаванием|плавание}. = Our daughter is keen on swimming.
 

@@ -16,7 +16,7 @@ x Trousers and suits. // Those cost the usual price.
 ^ все рубашки стоят десять долларов | Брюки и костюмы стоят как обычно
 ? [infer] A customer comes on Tuesday. What will a shirt cost him?
 + The usual price: the sale is over. // «Во вторник цены старые».
-~ More than at the weekend. // True, but the advert says exactly: the old price.
+~ More than on the weekend. // True, but the advert says exactly: the old price.
 - Ten dollars. // That is the weekend price.
 x Nothing at all: the shop is closed on Tuesdays. // It is closed on Monday, not Tuesday.
 ^ Во вторник цены старые

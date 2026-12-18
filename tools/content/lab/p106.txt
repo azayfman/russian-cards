@@ -15,7 +15,7 @@
 x To show that sugar cures illness. // Sugar stands for no treatment at all.
 ^ больному часто становится лучше просто потому, что его лечат | только если разница между группами слишком велика, чтобы быть случайной
 ? [cause] Why must the doctors not know who receives the real medicine?
-+ They would unconsciously favour that group and see improvement that is not there. // «Сам того не желая… увидит улучшение там, где его нет».
++ They would unconsciously favor that group and see improvement that is not there. // «Сам того не желая… увидит улучшение там, где его нет».
 ~ Their knowledge could distort the results. // True, but the text says how.
 - They might sell the real medicine. // No dishonesty is suggested; the bias is unintended.
 x They might refuse to give out dummy tablets to people who are seriously ill and need help. // Refusal is not mentioned.

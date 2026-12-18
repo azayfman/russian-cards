@@ -71,7 +71,7 @@
 Это {моё} имя. = This is my first name.
 Это {моя} семья. = This is my family.
 Это {мой} папа. = This is my dad.
-Это {моя} мама. = This is my mum.
+Это {моя} мама. = This is my mom.
 Это {моё} письмо. = This is my letter.
 Вот {мой} сын. = Here is my son.
 Вот {моя} дочь. = Here is my daughter.
@@ -114,7 +114,7 @@
 Это {наш} словарь. = This is our dictionary.
 Это {наше} кольцо? = Is this our ring?
 Вот {наш} друг. = Here is our friend.
-Вот {наша} мама. = Here is our mum.
+Вот {наша} мама. = Here is our mom.
 А вот {наши} дети. = And here are our children.
 А вот {наш} гараж. = And here is our garage.
 А это {наша} дочь. = And this is our daughter.
@@ -158,7 +158,7 @@
 
 # tozhe | Тоже | {Тоже} means «too, also» when the same thing is true of someone else. It stands before the word it repeats. | тоже, или, но
 Я студент. Мой брат {тоже} студент. = I am a student. My brother is a student too.
-Моя мама врач. Моя сестра {тоже} врач. = My mum is a doctor. My sister is a doctor too.
+Моя мама врач. Моя сестра {тоже} врач. = My mom is a doctor. My sister is a doctor too.
 У меня есть машина. У брата {тоже} есть машина. = I have a car. My brother has a car too.
 Это мой друг, и это {тоже} мой друг. = This is my friend, and this is my friend too.
 Мой отец офицер. Я {тоже} офицер. = My father is an officer. I am an officer too.
@@ -169,7 +169,7 @@
 Он гражданин России. Она {тоже} гражданка России. = He is a citizen of Russia. She is a citizen of Russia too.
 Мой брат студент. Моя сестра {тоже} студентка. = My brother is a student. My sister is a student too.
 Это твой брат {или} друг? = Is this your brother or a friend?
-Моя мама доктор. Мой папа {тоже} доктор. = My mum is a doctor. My dad is a doctor too.
+Моя мама доктор. Мой папа {тоже} доктор. = My mom is a doctor. My dad is a doctor too.
 Это твоя машина {или} наша? = Is this your car or ours?
 Я курсант. Мой друг {тоже} курсант. = I am a cadet. My friend is a cadet too.
 Это письмо {или} газета? = Is this a letter or a newspaper?
@@ -179,8 +179,8 @@
 Это не моя машина, {но} гараж мой. = This is not my car, but the garage is mine.
 
 # gospodin | Господин or госпожа, гражданин or гражданка | Words for people come in pairs: {господин} and {госпожа}, {гражданин} and {гражданка}, {друг} and {подруга}, {муж} and {жена}, {сын} and {дочь}.
-Это {господин|господин|госпожа, господа, гражданка} Смирнов. = This is Mr Smirnov.
-Это {госпожа|господин|господин, господа, гражданин} Смирнова. = This is Mrs Smirnova.
+Это {господин|господин|госпожа, господа, гражданка} Смирнов. = This is Mr. Smirnov.
+Это {госпожа|господин|господин, господа, гражданин} Смирнова. = This is Mrs. Smirnova.
 Дамы и {господа|господин|господин, госпожа, гражданин}! = Ladies and gentlemen!
 Он {гражданин|гражданин|гражданка, граждане, госпожа} России. = He is a citizen of Russia.
 Она {гражданка|гражданин|гражданин, граждане, господин} США. = She is a citizen of the USA.

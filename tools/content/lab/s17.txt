@@ -18,7 +18,7 @@
 Мы закончили {ужинать|ужинать / поужинать} очень поздно. = We finished supper very late.
 Сестра не любит {готовить|готовить / приготовить}. = My sister does not like cooking.
 Он начал {учить|учить / выучить} русский язык в прошлом году. = He began learning Russian last year.
-Мама закончила {покупать|покупать / купить} продукты и пошла домой. = Mum finished buying the groceries and went home.
+Мама закончила {покупать|покупать / купить} продукты и пошла домой. = Mom finished buying the groceries and went home.
 Я не люблю {пить|пить / выпить} холодное молоко. = I don't like drinking cold milk.
 Ребёнок учится {есть|есть / съесть} сам. = The child is learning to eat by himself.
 Они начали {открывать|открывать / открыть} бутылки. = They began opening the bottles.
@@ -31,7 +31,7 @@
 Можно {сказать|говорить / сказать} одно слово? = May I say one word?
 Ты можешь {перевести|переводить / перевести} это предложение? = Can you translate this sentence?
 Я хочу {рассказать|рассказывать / рассказать} вам одну историю. = I want to tell you a story.
-Нам надо {купить|покупать / купить} подарок маме. = We need to buy a present for Mum.
+Нам надо {купить|покупать / купить} подарок маме. = We need to buy a present for Mom.
 Мне нужно {приготовить|готовить / приготовить} ужин до семи часов. = I need to have supper ready by seven o'clock.
 Он хочет {сделать|делать / сделать} заказ. = He wants to place an order.
 Я хочу каждый день {покупать|покупать / купить} свежий хлеб. = I want to buy fresh bread every day.
@@ -86,7 +86,7 @@
 Не {говори|говорить / сказать} так громко. = Don't speak so loudly.
 Не {заказывайте|заказывать / заказать} суп: он холодный. = Don't order the soup: it is cold.
 Не {плати|платить / заплатить}: сегодня плачу я. = Don't pay: today I am paying.
-Не {рассказывай|рассказывать / рассказать} маме о подарке. = Don't tell Mum about the present.
+Не {рассказывай|рассказывать / рассказать} маме о подарке. = Don't tell Mom about the present.
 Не {переводи|переводить / перевести} каждое слово. = Don't translate every word.
 Не {открывай|открывать / открыть} окно: на улице холодно. = Don't open the window: it is cold outside.
 Не {закрывайте|закрывать / закрыть} дверь, пожалуйста. = Don't close the door, please.
@@ -108,7 +108,7 @@
 # imp.form | The form of the command | To one friend: {скажи}, {купи}, {дай}. To several people, or politely: add {-те}: {скажите}, {купите}, {дайте}.
 Антон, {купи|купить} сахар и соль. = Anton, buy sugar and salt.
 Девушка, {скажите|сказать}, пожалуйста, сколько с меня? = Miss, tell me, please, how much do I owe?
-Мама, {дай|дать} мне кусок торта. = Mum, give me a piece of cake.
+Мама, {дай|дать} мне кусок торта. = Mom, give me a piece of cake.
 Официант, {дайте|дать}, пожалуйста, счёт. = Waiter, the bill, please.
 Дети, {возьмите|взять} яблоки. = Children, take the apples.
 Саша, {возьми|взять} список и иди в магазин. = Sasha, take the list and go to the store.
@@ -142,7 +142,7 @@
 На обед я взял кусок {рыбы|рыба}. = For dinner I took a piece of fish.
 Хочешь кусок {пирога|пирог}? = Would you like a piece of pie?
 Он заказал стакан {пива|пиво}. = He ordered a glass of beer.
-Мама купила пачку {сахара|сахар}. = Mum bought a pack of sugar.
+Мама купила пачку {сахара|сахар}. = Mom bought a pack of sugar.
 Дайте кусок {мяса|мясо}, пожалуйста. = A piece of meat, please.
 На десерт был кусок {торта|торт}. = For dessert there was a piece of cake.
 Я съел только половину {бутерброда|бутерброд}. = I ate only half of the sandwich.
@@ -181,7 +181,7 @@
 
 # conj.pf | Perfective future: скажу, куплю, заплачу | A perfective verb has no present. With present endings it means the future: {скажу}, {закажешь}, {переведёт}, {заплатим}, {ку'пите}, {расскажут}.
 Я {скажу|сказать} вам завтра. = I will tell you tomorrow.
-Что ты {скажешь|сказать} маме? = What will you tell Mum?
+Что ты {скажешь|сказать} маме? = What will you tell Mom?
 Он {скажет|сказать}, сколько с нас. = He will say how much we owe.
 Мы {скажем|сказать} официанту, что суп холодный. = We will tell the waiter that the soup is cold.
 Вы {скажете|сказать} мне, когда будет готово? = Will you tell me when it is ready?
@@ -206,7 +206,7 @@
 Они {заплатят|заплатить} банковской картой. = They will pay by bank card.
 Я {куплю|купить} хлеб и сыр. = I will buy bread and cheese.
 Ты {купишь|купить} молоко? = Will you buy milk?
-Мама {купит|купить} продукты после работы. = Mum will buy groceries after work.
+Мама {купит|купить} продукты после работы. = Mom will buy groceries after work.
 Мы {купим|купить} торт и мороженое. = We will buy a cake and ice cream.
 Вы {купите|купить} билеты заранее? = Will you buy the tickets in advance?
 Они {купят|купить} подарок вместе. = They will buy a present together.
@@ -238,7 +238,7 @@
 Они {говорят|говорить}, что здесь самая вкусная рыба. = They say the fish here is the tastiest.
 
 # past.pf | Past: сказал, сказала, сказали | The past agrees with the subject: {он сказал}, {она сказала}, {они сказали}. {Перевести} is irregular: {перевёл}, {перевела}, {перевели}.
-Мама {сказала|сказать}, что ужин готов. = Mum said that supper was ready.
+Мама {сказала|сказать}, что ужин готов. = Mom said that supper was ready.
 Официант {сказал|сказать}, что рыбы сегодня нет. = The waiter said there was no fish today.
 Они {сказали|сказать}, что придут в семь. = They said they would come at seven.
 Антон {заказал|заказать} суп и мясо. = Anton ordered soup and meat.
@@ -297,7 +297,7 @@
 У них {холодное|холодный|холодный, холодная, холодные} пиво. = They have cold beer.
 Вода в бутылке {холодная|холодный|холодный, холодное, холодные}. = The water in the bottle is cold.
 Какая {милая|милый|милый, милое, милые} официантка! = What a nice waitress!
-Это мой {любимый|любимый|любимая, любимое, любимые} десерт. = This is my favourite dessert.
+Это мой {любимый|любимый|любимая, любимое, любимые} десерт. = This is my favorite dessert.
 
 # acc.food | Order it, buy it: accusative phrases | Adjective and noun change together: feminine {-ую … -у}, masculine things and neuters stay as in the dictionary: {свежую рыбу}, {горячий суп}, {холодное пиво}.
 Я заказал {горячий суп|горячий суп}. = I ordered hot soup.
@@ -307,7 +307,7 @@
 Дедушка любит {солёную рыбу|солёная рыба}. = Grandfather loves salted fish.
 Они заказали {холодное пиво|холодное пиво}. = They ordered cold beer.
 Гости выпили {целую бутылку|целая бутылка} вина. = The guests drank a whole bottle of wine.
-Мама приготовила {вкусный торт|вкусный торт}. = Mum made a tasty cake.
+Мама приготовила {вкусный торт|вкусный торт}. = Mom made a tasty cake.
 Купи, пожалуйста, {свежее молоко|свежее молоко}. = Please buy fresh milk.
 Я хочу {горячую кашу|горячая каша}. = I want hot porridge.
 Он съел {целую пачку|целая пачка} мороженого. = He ate a whole pack of ice cream.
@@ -320,7 +320,7 @@
 Дайте, пожалуйста, {чистый стакан|чистый стакан}. = A clean glass, please.
 
 # prep.food | Where: in the kitchen, on the list | After {в} and {на} for place the noun takes {-е}: {на кухне}, {в стакане}, {в списке}, {в продуктовом магазине}.
-Мама сейчас на {кухне|кухня}. = Mum is in the kitchen now.
+Мама сейчас на {кухне|кухня}. = Mom is in the kitchen now.
 В {стакане|стакан} холодная вода. = There is cold water in the glass.
 В {чашке|чашка} горячий чай. = There is hot tea in the cup.
 В {бутылке|бутылка} ещё есть молоко. = There is still milk in the bottle.

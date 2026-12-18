@@ -2,17 +2,17 @@
 Мы с {братом|брат} ходили в гости к бабушке. = My brother and I went to visit Grandmother.
 Мы с {женой|жена} отмечаем праздник дома. = My wife and I are celebrating the holiday at home.
 Мы с {другом|друг} познакомились в армии. = My friend and I met in the army.
-Мы с {мамой|мама} накрыли на стол. = Mum and I set the table.
+Мы с {мамой|мама} накрыли на стол. = Mom and I set the table.
 Мы с {сестрой|сестра} испекли пирог. = My sister and I baked a pie.
-Мы с {отцом|отец} пригласили соседей. = Father and I invited the neighbours.
+Мы с {отцом|отец} пригласили соседей. = Father and I invited the neighbors.
 Мы с {тобой|ты} давно не виделись. = You and I haven't seen each other for a long time.
 Мы с {ним|он} вместе учились в школе. = He and I were at school together.
-Мы с {ней|она} встретились у входа в театр. = She and I met at the entrance to the theatre.
+Мы с {ней|она} встретились у входа в театр. = She and I met at the entrance to the theater.
 Мы с {вами|вы} уже знакомы? = Have you and I already met?
 Мы с {мужем|муж} приглашаем вас в гости. = My husband and I invite you to visit us.
 Мы с {бабушкой|бабушка} делали пирожки. = Grandmother and I were making pirozhki.
-Мы с {дочерью|дочь} купили торт и конфеты. = My daughter and I bought a cake and sweets.
-Мы с {соседом|сосед} помогли гостям найти дорогу. = My neighbour and I helped the guests find the way.
+Мы с {дочерью|дочь} купили торт и конфеты. = My daughter and I bought a cake and candy.
+Мы с {соседом|сосед} помогли гостям найти дорогу. = My neighbor and I helped the guests find the way.
 Мы с {ними|они} отмечали Новый год. = We saw in the New Year with them.
 Они с {женой|жена} пришли вовремя. = He and his wife came on time.
 Вы с {сестрой|сестра} очень похожи. = You and your sister are very much alike.
@@ -33,7 +33,7 @@
 За {рекой|река} начинается лес. = Beyond the river the forest begins.
 Самолёт летит над {морем|море}. = The plane is flying over the sea.
 Собака лежит под {кроватью|кровать}. = The dog is lying under the bed.
-Перед {гостиницей|гостиница} есть парковка. = There is a car park in front of the hotel.
+Перед {гостиницей|гостиница} есть парковка. = There is a parking lot in front of the hotel.
 За {стеной|стена} кто-то поёт. = Someone is singing on the other side of the wall.
 Над {городом|город} летит вертолёт. = A helicopter is flying over the town.
 Деревня находится за {горой|гора}. = The village lies beyond the mountain.
@@ -49,7 +49,7 @@
 Мост висит над {рекой|река}. = The bridge hangs over the river.
 За {лесом|лес} есть озеро. = Beyond the forest there is a lake.
 Он сидит между {отцом|отец} и матерью. = He is sitting between his father and mother.
-Перед {театром|театр} стоит памятник. = A monument stands in front of the theatre.
+Перед {театром|театр} стоит памятник. = A monument stands in front of the theater.
 Рядом с {церковью|церковь} есть парк. = There is a park next to the church.
 Полка висит над {кроватью|кровать}. = The shelf hangs above the bed.
 Под {деревом|дерево} стоит стол. = A table stands under the tree.
@@ -132,7 +132,7 @@
 Он поставил книги на {полку|полка|полка, полкой, полкам}. = He put the books on the shelf.
 Мы повесили картину на {стену|стена|стена, стеной, стенам}. = We hung the picture on the wall.
 Поставьте, пожалуйста, чашки на {стол|стол}. = Please put the cups on the table.
-Мама положила пирог на {тарелку|тарелка}. = Mum put the pie on a plate.
+Мама положила пирог на {тарелку|тарелка}. = Mom put the pie on a plate.
 Положите вилку и нож на {салфетку|салфетка}. = Put the fork and knife on the napkin.
 Он повесил пальто на {стул|стул}. = He hung his coat on the chair.
 Поставь молоко в {холодильник|холодильник}. = Put the milk in the fridge.
@@ -149,11 +149,11 @@
 Врач уже {ушёл|left}: приходи'те завтра. = The doctor has already left: come tomorrow.
 Сын {пришёл|arrived} из школы и сел обедать. = My son came home from school and sat down to dinner.
 Он {вошёл|went in} в комнату и включил свет. = He came into the room and turned on the light.
-Сосед {вышел|went out} из лифта на пятом этаже. = The neighbour got out of the elevator on the fifth floor.
+Сосед {вышел|went out} из лифта на пятом этаже. = The neighbor got out of the elevator on the fifth floor.
 
 # came.f | Пришла, ушла, вошла, вышла | Past feminine of the same four verbs: {пришла}, {ушла}, {вошла}, {вышла}. | пришла, ушла, вошла, вышла
 Гостья {пришла|arrived} с цветами и тортом. = The guest came with flowers and a cake.
-Мама {ушла|left} в магазин и скоро вернётся. = Mum has gone to the store and will be back soon.
+Мама {ушла|left} в магазин и скоро вернётся. = Mom has gone to the store and will be back soon.
 Учительница {вошла|went in} в класс и сказала: «Здравствуйте!» = The teacher came into the classroom and said: "Hello!"
 Она {вышла|went out} из комнаты и больше не вернулась. = She went out of the room and did not come back.
 Сестра {пришла|arrived} к нам в гости в субботу. = My sister came to visit us on Saturday.
@@ -168,7 +168,7 @@
 Курсанты {вышли|went out} из казармы и пошли на построение. = The cadets came out of the barracks and went to formation.
 Дети {пришли|arrived} из школы голодные. = The children came home from school hungry.
 Все уже {ушли|left} домой, в классе никого нет. = Everyone has already gone home; there is no one in the classroom.
-Мы {вышли|went out} из театра в десять часов. = We came out of the theatre at ten o'clock.
+Мы {вышли|went out} из театра в десять часов. = We came out of the theater at ten o'clock.
 Они {вошли|went in} в дом и сняли обувь. = They came into the house and took off their shoes.
 
 # came.conj | Приду, уйду, войду, выйду | Future: {приду}, {придёшь}, {придут}; {уйду}; {войду}; {выйду}. Present: {прихожу}, {приходишь}; {ухожу}; {вхожу}; {выхожу}.
@@ -187,7 +187,7 @@
 Он {войдёт|войти} в комнату и удивится. = He will come into the room and be surprised.
 Я {выйду|выйти} из дома в восемь. = I will leave the house at eight.
 Вы {выйдете|выйти} на следующей остановке? = Are you getting off at the next stop?
-Они {выйдут|выйти} из театра в десять. = They will come out of the theatre at ten.
+Они {выйдут|выйти} из театра в десять. = They will come out of the theater at ten.
 Я всегда {прихожу|приходить} на работу вовремя. = I always come to work on time.
 Ты часто {приходишь|приходить} сюда? = Do you come here often?
 Он {приходит|приходить} домой поздно. = He comes home late.
@@ -230,7 +230,7 @@
 Он ушёл с {работы|работа} в пять. = He left work at five.
 Гости вошли в {квартиру|квартира} и сняли пальто. = The guests came into the apartment and took off their coats.
 Курсанты вышли из {казармы|казарма}. = The cadets came out of the barracks.
-В субботу к нам пришёл {сосед|сосед}. = On Saturday a neighbour came to see us.
+В субботу к нам пришёл {сосед|сосед}. = On Saturday a neighbor came to see us.
 Она ушла от {мужа|муж} год назад. = She left her husband a year ago.
 Я пришёл к {врачу|врач} в девять. = I came to the doctor's at nine.
 Он вышел из {автобуса|автобус} на площади. = He got off the bus at the square.
@@ -254,7 +254,7 @@
 Желаю вам {счастья|счастье}. = I wish you happiness.
 Желаем тебе {здоровья|здоровье}! = We wish you good health!
 Желаю вам {любви|любовь} и радости. = I wish you love and joy.
-Мы познакомились с {соседом|сосед} только вчера. = We got to know our neighbour only yesterday.
+Мы познакомились с {соседом|сосед} только вчера. = We got to know our neighbor only yesterday.
 Она встречается с {подругой|подруга} каждую субботу. = She meets her friend every Saturday.
 Я хочу познакомить тебя с {сестрой|сестра}. = I want to introduce you to my sister.
 Командир поздравил солдат с {победой|победа}. = The commander congratulated the soldiers on the victory.
@@ -265,7 +265,7 @@
 Друзья поздравили его со {свадьбой|свадьба}. = His friends congratulated him on his wedding.
 Желаю вам приятного {отдыха|отдых}. = I wish you a pleasant rest.
 Я давно не виделся с {братом|брат}. = I haven't seen my brother for a long time.
-Мама познакомила меня со своей {подругой|подруга}. = Mum introduced me to her friend.
+Мама познакомила меня со своей {подругой|подруга}. = Mom introduced me to her friend.
 Он поздравил мать с {праздником|праздник} по телефону. = He wished his mother a happy holiday over the phone.
 Желаю вам хорошего {настроения|настроение}. = I wish you good spirits.
 Я рад познакомиться с вашей {семьёй|семья}. = I am glad to meet your family.
@@ -277,15 +277,15 @@
 Они {познакомились|познакомить / познакомиться} в прошлом году. = They met last year.
 Он {познакомил|познакомить / познакомиться} меня со своей сестрой. = He introduced me to his sister.
 Друзья {встречаются|встречать / встречаться} каждую пятницу. = The friends meet every Friday.
-Мама {встречает|встречать / встречаться} гостей у двери. = Mum is welcoming the guests at the door.
+Мама {встречает|встречать / встречаться} гостей у двери. = Mom is welcoming the guests at the door.
 Где вы {познакомились|познакомить / познакомиться} с мужем? = Where did you meet your husband?
 Анна {познакомила|познакомить / познакомиться} нас со своим женихом. = Anna introduced us to her fiancé.
 Давай {встретимся|встретить / встретиться} у входа в парк. = Let's meet at the entrance to the park.
 Я {встречу|встретить / встретиться} тебя в аэропорту. = I will meet you at the airport.
 Мы с ним часто {видимся|видеть / видеться}. = He and I see each other often.
 Я {вижу|видеть / видеться} его каждый день. = I see him every day.
-Вчера она {встретилась|встретить / встретиться} с подругой в центре города. = Yesterday she met a friend in the town centre.
-Вчера она {встретила|встретить / встретиться} подругу в центре города. = Yesterday she ran into a friend in the town centre.
+Вчера она {встретилась|встретить / встретиться} с подругой в центре города. = Yesterday she met a friend in the town center.
+Вчера она {встретила|встретить / встретиться} подругу в центре города. = Yesterday she ran into a friend in the town center.
 Мы {познакомимся|познакомить / познакомиться} с новым командиром завтра. = We will meet the new commander tomorrow.
 Я {познакомлю|познакомить / познакомиться} вас с моими родителями. = I will introduce you to my parents.
 
@@ -305,7 +305,7 @@
 Я учился вместе с Олегом {Петровым|Петров|Петровом, Петрова, Петрову}. = I studied together with Oleg Petrov.
 Мы пригласили в гости семью {Ивановых|Ивановы|Ивановы, Ивановым, Ивановов}. = We invited the Ivanov family to visit.
 Он женился на Ирине {Соколовой|Соколова|Соколова, Соколову, Соколове}. = He married Irina Sokolova.
-Дайте, пожалуйста, слово господину {Орлову|Орлов|Орлов, Орлова, Орловым}. = Please give the floor to Mr Orlov.
+Дайте, пожалуйста, слово господину {Орлову|Орлов|Орлов, Орлова, Орловым}. = Please give the floor to Mr. Orlov.
 
 # conj24 | Кладу, положу, ставлю, повешу | {Класть}: {кладу}, {кладёшь}. {Положить}: {положу}, {положишь}. {Ставить}: {ставлю}, {ставишь}. {Повесить}: {повешу}, {повесишь}. {Пригласить}: {приглашу}. {Поздравить}: {поздравлю}.
 Я всегда {кладу|класть} ключи в карман. = I always put my keys in my pocket.
@@ -318,7 +318,7 @@
 Он {положит|положить} документы в сумку. = He will put the papers in the bag.
 Я {ставлю|ставить} машину перед домом. = I park the car in front of the house.
 Куда ты {ставишь|ставить} посуду? = Where do you put the dishes?
-Мама {ставит|ставить} на стол закуску. = Mum is putting the appetizers on the table.
+Мама {ставит|ставить} на стол закуску. = Mom is putting the appetizers on the table.
 Мы {ставим|ставить} ёлку в декабре. = We put up the tree in December.
 Я {поставлю|поставить} цветы в вазу. = I will put the flowers in a vase.
 Она {поставит|поставить} пирог на середину стола. = She will put the pie in the middle of the table.
@@ -328,10 +328,10 @@
 Ты {повесишь|повесить} часы в кухне? = Will you hang the clock in the kitchen?
 Мы {повесим|повесить} фотографии в комнате. = We will hang the photographs in the room.
 Я {приглашу|пригласить} всех друзей. = I will invite all my friends.
-Ты {пригласишь|пригласить} соседей? = Will you invite the neighbours?
+Ты {пригласишь|пригласить} соседей? = Will you invite the neighbors?
 Они {пригласят|пригласить} нас на свадьбу. = They will invite us to the wedding.
 Я {приглашаю|приглашать} вас в гости. = I invite you to visit us.
-Я {поздравлю|поздравить} маму утром. = I will congratulate Mum in the morning.
+Я {поздравлю|поздравить} маму утром. = I will congratulate Mom in the morning.
 Мы {поздравляем|поздравлять} вас с праздником! = We wish you a happy holiday!
 Я {желаю|желать} вам здоровья. = I wish you good health.
 Как вы {отмечаете|отмечать} Новый год? = How do you celebrate New Year?
@@ -344,7 +344,7 @@
 Вчера мы были {в гостях} у друга. = Yesterday we were visiting a friend.
 Приходите к нам {в гости}! = Come and visit us!
 Он сейчас {в гостях} у родителей. = He is visiting his parents at the moment.
-Мы пригласили соседей {в гости}. = We invited the neighbours over.
+Мы пригласили соседей {в гости}. = We invited the neighbors over.
 Дети вернулись {из гостей} очень поздно. = The children came back from their visit very late.
 В субботу мы были {в гостях} у Ивановых. = On Saturday we were at the Ivanovs'.
 Я люблю ходить {в гости}. = I like visiting people.

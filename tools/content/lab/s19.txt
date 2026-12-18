@@ -1,9 +1,9 @@
 # iz | Из + genitive | You went {в} the place, so you come {из} it: {в школу} → {из школы}, {в Москву} → {из Москвы}. The noun is genitive.
 Отец идёт из {магазина|магазин}. = Father is coming from the store.
 Дети идут из {школы|школа}. = The children are coming from school.
-Мы едем из {города|город} в деревню. = We are travelling from the city to the village.
+Мы едем из {города|город} в деревню. = We are traveling from the city to the village.
 Это письмо из {института|институт}. = This letter is from the institute.
-Туристы едут из {аэропорта|аэропорт} в гостиницу. = The tourists are travelling from the airport to the hotel.
+Туристы едут из {аэропорта|аэропорт} в гостиницу. = The tourists are traveling from the airport to the hotel.
 Он взял деньги из {кармана|карман}. = He took the money out of his pocket.
 Я только что из {больницы|больница}. = I have just come from the hospital.
 Курсанты идут из {казармы|казарма} на построение. = The cadets are going from the barracks to formation.
@@ -13,7 +13,7 @@
 Он приехал из {командировки|командировка} вчера. = He came back from a business trip yesterday.
 Из {окна|окно} я вижу парк. = From the window I can see a park.
 Брат пишет из {армии|армия}. = My brother writes from the army.
-Мы идём из {театра|театр} домой. = We are walking home from the theatre.
+Мы идём из {театра|театр} домой. = We are walking home from the theater.
 Врач идёт из {поликлиники|поликлиника}. = The doctor is coming from the clinic.
 Вода из {бутылки|бутылка} была холодная. = The water from the bottle was cold.
 Этот студент из {Америки|Америка|Америка, Америку, Америке}. = This student is from America.
@@ -22,13 +22,13 @@
 Из {библиотеки|библиотека} мы пошли в кафе. = From the library we went to a café.
 Он звонил из {штаба|штаб}. = He called from headquarters.
 Гости приехали из {деревни|деревня}. = The guests came from the village.
-Мама взяла молоко из {холодильника|холодильник}. = Mum took the milk out of the fridge.
+Мама взяла молоко из {холодильника|холодильник}. = Mom took the milk out of the fridge.
 
 # s | С + genitive | You went {на} the place or event, so you come {с} it: {на работу} → {с работы}, {на концерт} → {с концерта}, {на север} → {с севера}. Also down off a surface: {со стола}.
 Отец идёт с {работы|работа}. = Father is coming from work.
 Мы идём с {концерта|концерт}. = We are coming from a concert.
 Дети идут с {урока|урок}. = The children are coming from a lesson.
-Мама идёт с {рынка|рынок}. = Mum is coming from the market.
+Мама идёт с {рынка|рынок}. = Mom is coming from the market.
 Он едет с {вокзала|вокзал}. = He is coming from the station.
 Они идут с {почты|почта}. = They are coming from the post office.
 Туристы приехали с {юга|юг}. = The tourists came from the south.
@@ -56,8 +56,8 @@
 Это подарок от {бабушки|бабушка}. = This is a present from Grandmother.
 Он идёт от {друга|друг}. = He is coming from his friend's.
 Мы живём недалеко от {вокзала|вокзал}. = We live not far from the station.
-Привет от {мамы|мама}! = Greetings from Mum!
-Гостиница далеко от {центра|центр}. = The hotel is far from the centre.
+Привет от {мамы|мама}! = Greetings from Mom!
+Гостиница далеко от {центра|центр}. = The hotel is far from the center.
 Я получил смс от {сестры|сестра}. = I got a text from my sister.
 Она идёт от {подруги|подруга}. = She is coming from her friend's.
 Наш дом недалеко от {реки|река}. = Our house is not far from the river.
@@ -67,36 +67,36 @@
 Мы едем от {дедушки|дедушка}. = We are on our way from Grandfather's.
 Это цветы от {мужа|муж}. = These flowers are from my husband.
 Аптека недалеко от {больницы|больница}. = The pharmacy is not far from the hospital.
-Я узнал об этом от {соседа|сосед}. = I learned about it from a neighbour.
+Я узнал об этом от {соседа|сосед}. = I learned about it from a neighbor.
 Остановка далеко от {общежития|общежитие}. = The stop is far from the dormitory.
 От {преподавателя|преподаватель} мы узнали, что экзамен будет в пятницу. = From the teacher we learned that the exam will be on Friday.
-От {Москвы|Москва} до Петербурга семьсот километров. = It is seven hundred kilometres from Moscow to Petersburg.
+От {Москвы|Москва} до Петербурга семьсот километров. = It is seven hundred kilometers from Moscow to Petersburg.
 Это сообщение от {отца|отец}. = This message is from Father.
 Парк находится недалеко от {озера|озеро}. = The park is not far from the lake.
 
 # izsot | Из, с or от | {из} for places you enter ({в}), {с} for places and events with {на}, {от} for people and for distances. | из, с, от
-Вечером мы шли {из} театра пешком. = In the evening we walked from the theatre.
+Вечером мы шли {из} театра пешком. = In the evening we walked from the theater.
 Муж идёт {с} работы в шесть часов. = My husband comes from work at six.
 Вчера я получил письмо {от} брата. = Yesterday I got a letter from my brother.
 Этот поезд идёт {из} Москвы. = This train comes from Moscow.
 В три часа дети идут {из} школы. = At three o'clock the children come from school.
 Сейчас я иду {от} врача и чувствую себя лучше. = I am coming from the doctor's now and feel better.
-Мама всегда идёт {с} рынка пешком. = Mum always walks back from the market.
+Мама всегда идёт {с} рынка пешком. = Mom always walks back from the market.
 Сегодня ветер {с} юга, поэтому тепло. = Today the wind is from the south, so it is warm.
 Вам привет {от} Анны! = Anna says hello to you!
 В нашей группе есть студенты {из} Германии. = There are students from Germany in our group.
-Такси едет {с|-|из, в, на} вокзала в центр. = The taxi is going from the station to the centre.
+Такси едет {с|-|из, в, на} вокзала в центр. = The taxi is going from the station to the center.
 Этот шарф — подарок {от} бабушки. = This scarf is a present from Grandmother.
 Утром мы поехали {из} аэропорта в гостиницу. = In the morning we drove from the airport to the hotel.
 Друзья шли {с} концерта и пели. = The friends were walking from the concert and singing.
-Наша гостиница недалеко {от} центра. = Our hotel is not far from the centre.
+Наша гостиница недалеко {от} центра. = Our hotel is not far from the center.
 Солдаты едут {с} полигона в часть. = The soldiers are riding from the training ground to the unit.
 Я пью воду только {из} бутылки. = I drink water only from a bottle.
 Она только что пришла {с} почты. = She has just come from the post office.
 Каждую неделю он получает письма {от} друга. = Every week he gets letters from a friend.
 Когда будет самолёт {из} Сочи? = When is the plane from Sochi due?
 Студенты идут {с} урока в столовую. = The students are going from the lesson to the mess hall.
-Наш новый сосед {из} России. = Our new neighbour is from Russia.
+Наш новый сосед {из} России. = Our new neighbor is from Russia.
 Эти красивые цветы {от} мужа. = These beautiful flowers are from my husband.
 В воскресенье мы ехали {с|-|из, в, на} озера три часа. = On Sunday we drove three hours from the lake.
 Командир только что приехал {из} штаба. = The commander has just arrived from headquarters.
@@ -135,7 +135,7 @@
 Вокзал далеко {отсюда}? = Is the station far from here?
 Иди {сюда}! = Come here!
 Я работаю {здесь} уже год. = I have been working here for a year.
-{Отсюда} до центра две остановки. = From here it is two stops to the centre.
+{Отсюда} до центра две остановки. = From here it is two stops to the center.
 {Здесь} нельзя курить. = You must not smoke here.
 Как попасть {отсюда} на вокзал? = How do I get from here to the station?
 Идите {сюда}, здесь есть свободное место. = Come here, there is a free seat here.
@@ -165,12 +165,12 @@
 Он был у {командира|командир} два часа. = He was with the commander for two hours.
 Сумка лежит у {стола|стол}. = The bag is lying by the table.
 Кот сидит у {шкафа|шкаф}. = The cat is sitting by the wardrobe.
-Мы отдыхали около {моря|море}. = We spent our holiday near the sea.
+Мы отдыхали около {моря|море}. = We spent our vacation near the sea.
 Аптека находится около {рынка|рынок}. = The pharmacy is near the market.
-Сегодня я обедаю у {мамы|мама}. = Today I am having dinner at Mum's.
+Сегодня я обедаю у {мамы|мама}. = Today I am having dinner at Mom's.
 В отпуске он был у {брата|брат} в Сочи. = On vacation he stayed with his brother in Sochi.
 Остановка около {почты|почта}. = The stop is near the post office.
-Давай встретимся у {входа|вход} в театр. = Let's meet at the entrance to the theatre.
+Давай встретимся у {входа|вход} в театр. = Let's meet at the entrance to the theater.
 Около {дерева|дерево} стоит старая машина. = An old car is standing near the tree.
 
 # poiti | Пойду, поеду, полечу, поплыву | {По-} on a verb of motion means setting off. These verbs are perfective, so their endings mean the future: {пойду}, {поедешь}, {полетит}, {поплывём}.
@@ -227,7 +227,7 @@
 Давай {посидим|сидеть / посидеть} немного в парке. = Let's sit in the park for a bit.
 Он {сидел|сидеть / посидеть} в библиотеке весь день. = He sat in the library all day.
 Я немного {полежу|лежать / полежать} и пойду работать. = I will lie down for a bit and then go to work.
-Брат {лежал|лежать / полежать} в больнице целый месяц. = My brother was in hospital for a whole month.
+Брат {лежал|лежать / полежать} в больнице целый месяц. = My brother was in the hospital for a whole month.
 Мы {постояли|стоять / постоять} минуту у входа и пошли домой. = We stood at the entrance for a minute and went home.
 Солдаты {стояли|стоять / постоять} на построении два часа. = The soldiers stood in formation for two hours.
 {Посиди|сидеть / посидеть} здесь минуту, я сейчас приду. = Sit here for a minute, I will be right back.
@@ -282,7 +282,7 @@
 Картины {висят} в музее. = The paintings hang in the museum.
 Туристы {сидят} в автобусе. = The tourists are sitting in the bus.
 Деньги {лежат} в сумке. = The money is in the bag.
-Машины {стоят} на парковке. = The cars are in the car park.
+Машины {стоят} на парковке. = The cars are in the parking lot.
 Очки {лежат} на книге. = The glasses are lying on the book.
 
 # pos.conj | Сижу, стою, лежу | {Сидеть}: {сижу}, {сидишь}, {сидят}. {Стоять}: {стою}, {стоишь}, {стоят}. {Лежать}: {лежу}, {лежишь}, {лежат}.
@@ -298,7 +298,7 @@
 Я {лежу|лежать} на пляже и слушаю музыку. = I am lying on the beach listening to music.
 Ты всё ещё {лежишь|лежать}? Уже десять часов! = Are you still in bed? It is ten o'clock already!
 Мы {лежим|лежать} на пляже весь день. = We lie on the beach all day.
-Вы {лежите|лежать} в больнице уже неделю? = Have you been in hospital for a week already?
+Вы {лежите|лежать} в больнице уже неделю? = Have you been in the hospital for a week already?
 Он {сидит|сидеть} в библиотеке каждый вечер. = He sits in the library every evening.
 
 # time3 | На неделю, через неделю, or just неделю | How long you plan to be away: {на} + accusative ({еду на неделю}). How long something actually lasted: no preposition ({был там неделю}). Counting from now: {через} ({через неделю}). | на, через, —
@@ -309,7 +309,7 @@
 Мы жили на юге {—} всё лето. = We lived in the south all summer.
 Поезд будет {через} час. = The train will be here in an hour.
 Он поехал в командировку {на} полтора месяца и вернётся только в мае. = He has gone on a business trip for a month and a half and will not be back until May.
-Они отдыхали на море {—} десять дней. = They were on holiday at the sea for ten days.
+Они отдыхали на море {—} десять дней. = They were on vacation at the sea for ten days.
 {Через} год я закончу институт. = In a year I will finish the institute.
 Дай мне словарь {на} минуту. = Give me the dictionary for a minute.
 Я ждал автобус {—} полчаса. = I waited half an hour for the bus.
@@ -338,7 +338,7 @@
 Она работала всю {ночь|ночь}. = She worked all night.
 Каждую {субботу|суббота} он ходит в бассейн. = Every Saturday he goes to the swimming pool.
 Каждую {среду|среда} у нас физподготовка. = Every Wednesday we have PT.
-Каждое {лето|лето} мы отдыхаем на море. = Every summer we take our holiday at the sea.
+Каждое {лето|лето} мы отдыхаем на море. = Every summer we take our vacation at the sea.
 Каждую {зиму|зима} он летает на юг. = Every winter he flies south.
 Мы ждали поезд целую {неделю|неделя}! = We waited a whole week for the train!
 Каждую {пятницу|пятница} у нас диктант. = Every Friday we have a dictation.
@@ -351,9 +351,9 @@
 Мы жили на юге {полтора} года. = We lived in the south for a year and a half.
 До урока {полторы} минуты. = It is a minute and a half until the lesson.
 Дайте, пожалуйста, {полтора} килограмма сыра. = A kilo and a half of cheese, please.
-В бутылке {полтора} литра воды. = There is a litre and a half of water in the bottle.
+В бутылке {полтора} литра воды. = There is a liter and a half of water in the bottle.
 Она выпила {полторы} чашки чая. = She drank a cup and a half of tea.
-Мы шли пешком {полтора} километра. = We walked a kilometre and a half.
+Мы шли пешком {полтора} километра. = We walked a kilometer and a half.
 Я прочитал только {полторы} страницы. = I read only a page and a half.
 В отпуске я был всего {полторы} недели. = I was on vacation for only a week and a half.
 Она спала только {полтора} часа. = She slept only an hour and a half.
@@ -364,7 +364,7 @@
 Экзамен будет через полторы {недели|неделя}. = The exam is in a week and a half.
 Он служил на севере полтора {года|год}. = He served in the north for a year and a half.
 Мы выпили полторы {бутылки|бутылка} воды. = We drank a bottle and a half of water.
-До моря полтора {километра|километр}. = It is a kilometre and a half to the sea.
+До моря полтора {километра|километр}. = It is a kilometer and a half to the sea.
 Отец был в командировке полтора {месяца|месяц}. = Father was away on business for a month and a half.
 В этом рассказе только полторы {страницы|страница}. = This story is only a page and a half long.
 До поезда полторы {минуты|минута}. = There is a minute and a half until the train.
@@ -392,7 +392,7 @@
 {Тебе|ты} нужно отдохнуть: ты устал. = You need a rest: you are tired.
 {Вам|вы} надо идти прямо, а потом направо. = You need to go straight and then right.
 {Мне|я} нужно быть на вокзале в пять часов. = I need to be at the station at five o'clock.
-{Тебе|ты} надо позвонить маме. = You need to call Mum.
+{Тебе|ты} надо позвонить маме. = You need to call Mom.
 {Вам|вы} нужно показать документы. = You need to show your papers.
 Завтра {мне|я} надо рано встать. = Tomorrow I need to get up early.
 Сколько времени {тебе|ты} нужно? = How much time do you need?
@@ -420,7 +420,7 @@
 Моя жена, как всегда, {права'}. = My wife, as always, is right.
 Мы были не {правы}. = We were wrong.
 Командир {прав}: это опасно. = The commander is right: it is dangerous.
-Да, ты {права'}, мама. = Yes, you are right, Mum.
+Да, ты {права'}, мама. = Yes, you are right, Mom.
 Преподаватели {правы}: нам надо больше читать. = The teachers are right: we need to read more.
 Я думаю, что сестра не {права'}. = I think my sister is wrong.
 Кто из братьев {прав}: старший или младший? = Which of the brothers is right: the older or the younger?

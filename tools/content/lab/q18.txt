@@ -8,7 +8,7 @@ x The store does not sell jackets at all.
 ! Only fur and sheepskin coats were there, and jackets come on Monday: the store sells them but had none. That it had other winter clothing is true, yet it does not say why she left with nothing. Price is never mentioned.
 
 [infer] — У вас есть эта сумка другого цвета? — К сожалению, нет. Была ещё чёрная, но её купили вчера.
-= "Do you have this bag in another colour?" "Unfortunately not. There was a black one too, but it was bought yesterday."
+= "Do you have this bag in another color?" "Unfortunately not. There was a black one too, but it was bought yesterday."
 ? What do we learn about the black bag?
 + It is gone because someone bought the last one.
 ~ The store used to have it.
@@ -82,10 +82,10 @@ x The jacket is a little too big.
 [purpose] Внимание! Только в субботу и воскресенье в нашем магазине большая зимняя распродажа: шубы, дублёнки и куртки стоят на тридцать процентов меньше.
 = Attention! Saturday and Sunday only, a big winter sale in our store: fur coats, sheepskin coats and jackets cost thirty percent less.
 ? What is this announcement for?
-+ To draw customers in at the weekend with a short discount on winter coats.
++ To draw customers in on the weekend with a short discount on winter coats.
 ~ To tell people that winter coats cost less.
 - To announce that winter clothing is now cheaper for good.
-x To tell customers the store is closed at the weekend.
+x To tell customers the store is closed on the weekend.
 ! «Только в субботу и воскресенье» limits the offer to two days, which is the whole point of the notice. The second choice is true but leaves out the time limit; the third contradicts it.
 
 [infer] Марина носит эту дублёнку уже восемь лет. Подруги говорят, что это не модно, а она отвечает: «Зато тепло».
@@ -125,11 +125,11 @@ x Neither Sergei nor Marina works there any longer, so nobody can help him.
 ! «Его нет» is about now; «будет после обеда» promises his return. «Её сегодня не будет» rules Marina out for the whole day. The second choice is true but misses the difference between them.
 
 [cause] Мы хотели пообедать в кафе в торговом центре, но там не было свободного места. Поэтому мы купили бутерброды и пообедали в парке.
-= We wanted to have lunch in the café in the shopping centre, but there was no free seat there. So we bought sandwiches and had lunch in the park.
+= We wanted to have lunch in the café in the shopping center, but there was no free seat there. So we bought sandwiches and had lunch in the park.
 ? Why did they eat in the park?
 + The café had no free seats.
 ~ They could not have lunch where they had planned.
-- The café in the shopping centre was closed.
+- The café in the shopping center was closed.
 x They had wanted to eat in the park from the start.
 ! «Не было свободного места» is the cause and «поэтому» marks the result. The café was open, only full.
 

@@ -20,7 +20,7 @@ This page is the repository, where the code is kept. The app itself is at the ad
 - **Today.** One card on the Study screen that sizes a sitting to 10, 20, 30 or 45 minutes: the cards that are due, then sentences (the ones due back and your weakest grammar points first), then a passage to read or to hear, one after another.
 - **Your own app icon.** Settings → Painting and look → App icon: choose any picture from the photo library or the files, move and zoom it inside the square, and it becomes the icon. An iPhone takes an icon's picture at the moment the app is added to the Home Screen, so the photo is chosen in Safari first and the app added afterwards; the screen explains the steps.
 - **A course map.** Every lesson has its word list, verbs, grammar notes and example phrases written for this app, its own study session and its own test with a countdown to test day.
-- **Forty painting themes.** Each painting is drawn with depth parallax, slow drift, weather, light and particles, and has its own colours, synthesised sound pack and soundscape. Everything can be switched off piece by piece.
+- **Forty painting themes.** Each painting is drawn with depth parallax, slow drift, weather, light and particles, and has its own colors, synthesized sound pack and soundscape. Everything can be switched off piece by piece.
 - **Progress.** Streak with freezes, daily quests, ranks from рядовой to маршал, achievements, activity heat map, forecast, recall statistics.
 
 Progress is stored on the device only. Use *Settings → Offline and data → Export a backup* to keep a copy.

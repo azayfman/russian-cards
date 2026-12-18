@@ -4,18 +4,18 @@
 У Антона два {брата|брат}. = Anton has two brothers.
 В нашей семье три {сестры|сестра}. = There are three sisters in our family.
 Этот шарф стоит двести три {рубля|рубль}. = This scarf costs two hundred and three rubles.
-Мы отдыхали на море четыре {недели|неделя}. = We were on holiday at the sea for four weeks.
+Мы отдыхали на море четыре {недели|неделя}. = We were on vacation at the sea for four weeks.
 Урок идёт два {часа|час}. = The lesson lasts two hours.
 На столе четыре {книги|книга}. = There are four books on the table.
 Она купила в подарок два {шарфа|шарф}. = She bought two scarves as a present.
-В нашем городе два {театра|театр}. = There are two theatres in our town.
+В нашем городе два {театра|театр}. = There are two theaters in our town.
 У бабушки три {кота|кот}. = Grandmother has three cats.
 Мой брат служил на флоте два {года|год}. = My brother served in the navy for two years.
-До торгового центра всего две {остановки|остановка}. = It is only two stops to the shopping centre.
+До торгового центра всего две {остановки|остановка}. = It is only two stops to the shopping center.
 Продавец показал нам три {шубы|шуба}. = The salesman showed us three fur coats.
 В этом слове четыре {буквы|буква}. = There are four letters in this word.
 У неё в сумке два {ключа|ключ}. = She has two keys in her bag.
-Отец купил три {билета|билет} в театр. = Father bought three tickets to the theatre.
+Отец купил три {билета|билет} в театр. = Father bought three tickets to the theater.
 В нашей квартире две {комнаты|комната}. = There are two rooms in our apartment.
 Перерыв идёт двадцать две {минуты|минута}. = The break lasts twenty-two minutes.
 В нашей роте три {взвода|взвод}. = There are three platoons in our company.
@@ -30,7 +30,7 @@
 У моего дяди две {дочери|дочь}. = My uncle has two daughters.
 В деревне только две {улицы|улица}. = There are only two streets in the village.
 Мы видели на реке три {лодки|лодка}. = We saw three boats on the river.
-У соседа четыре {собаки|собака}. = The neighbour has four dogs.
+У соседа четыре {собаки|собака}. = The neighbor has four dogs.
 Курсанты были на полигоне три {месяца|месяц}. = The cadets were at the training ground for three months.
 В гостинице тридцать два {этажа|этаж}. = The hotel has thirty-two floors.
 На карте я вижу два {озера|озеро}. = I can see two lakes on the map.
@@ -65,7 +65,7 @@
 У тебя нет {куртки|куртка}? = Don't you have a jacket?
 У вас нет {словаря|словарь}? = Don't you have a dictionary?
 В этом магазине нет {хлеба|хлеб}. = There is no bread in this store.
-В нашем городе нет {театра|театр}. = There is no theatre in our town.
+В нашем городе нет {театра|театр}. = There is no theater in our town.
 В этой комнате нет {окна|окно}. = There is no window in this room.
 Сегодня нет {урока|урок}. = There is no lesson today.
 У брата нет {работы|работа}. = My brother has no job.
@@ -93,7 +93,7 @@
 В кармане нет {ключа|ключ}. = The key is not in the pocket.
 В нашей столовой сегодня нет {рыбы|рыба}. = There is no fish in our mess hall today.
 На этой неделе нет {распродажи|распродажа}. = There is no sale this week.
-У нашего соседа нет {гаража|гараж}. = Our neighbour has no garage.
+У нашего соседа нет {гаража|гараж}. = Our neighbor has no garage.
 В этом слове нет {ошибки|ошибка}. = There is no mistake in this word.
 В рекламе нет {адреса|адрес}. = There is no address in the advertisement.
 У нас дома нет {сахара|сахар}. = We have no sugar at home.
@@ -108,7 +108,7 @@
 Я звонил в отдел, но {вас|вы} там не было. = I called the department, but you weren't there.
 Командир был в штабе, а сейчас {его|он} там нет. = The commander was at headquarters, but he isn't there now.
 Марина работает в этом отделе, но сегодня {её|она} нет. = Marina works in this department, but she is not in today.
-Мои друзья уже отдыхают на море: {их|они} нет в городе. = My friends are already on holiday at the sea: they are not in town.
+Мои друзья уже отдыхают на море: {их|они} нет в городе. = My friends are already on vacation at the sea: they are not in town.
 
 # netpast | Не было, не будет | In the past {не было}, in the future {не будет}; the missing thing stays in the genitive and the verb never changes.
 Вчера у меня не было {времени|время}. = I had no time yesterday.
@@ -131,7 +131,7 @@
 Вчера в столовой не {было|быть} рыбы. = There was no fish in the mess hall yesterday.
 В прошлом году у меня не {было|быть} собаки. = Last year I didn't have a dog.
 На прошлой неделе у него не {было|быть} денег. = Last week he had no money.
-Раньше здесь не {было|быть} торгового центра. = There was no shopping centre here before.
+Раньше здесь не {было|быть} торгового центра. = There was no shopping center here before.
 Вчера на вечеринке не {было|быть} музыки. = There was no music at the party yesterday.
 Завтра у нас не {будет|быть|будут, было, были} построения. = We won't have formation tomorrow.
 Летом у нас не {будет|быть|будут, было, была} экзамена. = We won't have an exam in the summer.
@@ -144,7 +144,7 @@
 У {отца|отец} есть старый автомобиль. = Father has an old car.
 У {матери|мать} нет свободного времени. = Mother has no free time.
 У {преподавателя|преподаватель} есть вопрос. = The teacher has a question.
-У {соседа|сосед} большая собака. = The neighbour has a big dog.
+У {соседа|сосед} большая собака. = The neighbor has a big dog.
 У {подруги|подруга} есть модная сумка. = My friend has a fashionable bag.
 У моего {друга|друг} три брата. = My friend has three brothers.
 У {бабушки|бабушка} есть дом в деревне. = Grandmother has a house in the village.
@@ -160,7 +160,7 @@
 У {учительницы|учительница} красивое платье. = The teacher has a beautiful dress.
 У этой {девушки|девушка} модная куртка. = This girl has a fashionable jacket.
 У нашего {капитана|капитан} два сына. = Our captain has two sons.
-У {тёти|тётя} большая квартира в центре. = My aunt has a big apartment in the centre.
+У {тёти|тётя} большая квартира в центре. = My aunt has a big apartment in the center.
 У {дяди|дядя} есть лодка. = My uncle has a boat.
 У {студентки|студентка} нет словаря. = The student has no dictionary.
 У {продавщицы|продавщица} нет времени на разговоры. = The saleswoman has no time for conversations.
@@ -174,7 +174,7 @@
 Ты идёшь в магазин? У {тебя|ты} есть деньги? = Are you going to the store? Do you have money?
 Я не могу купить эту шубу: у {меня|я} нет денег. = I can't buy this fur coat: I have no money.
 Вы преподаватель? У {вас|вы} есть минута? = Are you the teacher? Do you have a minute?
-Это наши соседи. У {них|они} три собаки. = These are our neighbours. They have three dogs.
+Это наши соседи. У {них|они} три собаки. = These are our neighbors. They have three dogs.
 Сергей не идёт в кино: у {него|он} завтра экзамен. = Sergei is not going to the cinema: he has an exam tomorrow.
 Моя сестра любит моду. У {неё|она} четыре шубы. = My sister loves fashion. She has four fur coats.
 Я хочу купить перчатки, но у {меня|я} только сто рублей. = I want to buy gloves, but I have only a hundred rubles.
@@ -195,7 +195,7 @@
 Он {сделал|делать / сделать} упражнение за десять минут. = He did the exercise in ten minutes.
 Мама {готовила|готовить / приготовить} обед два часа. = Mother was cooking dinner for two hours.
 Бабушка {приготовила|готовить / приготовить} ужин за полчаса. = Grandmother made supper in half an hour.
-Они {отдыхали|отдыхать / отдохнуть} на море две недели. = They were on holiday at the sea for two weeks.
+Они {отдыхали|отдыхать / отдохнуть} на море две недели. = They were on vacation at the sea for two weeks.
 За выходные он хорошо {отдохнул|отдыхать / отдохнуть}. = He had a good rest over the weekend.
 Брат {переводил|переводить / перевести} рассказ весь день. = My brother was translating the story all day.
 Сестра {перевела|переводить / перевести} статью за час. = My sister translated the article in an hour.
@@ -214,8 +214,8 @@
 Как долго он {отвечал|отвечать / ответить} на экзамене? = How long was he answering at the exam?
 Мы {ужинали|ужинать / поужинать} весь вечер и много говорили. = We spent the whole evening over supper and talked a lot.
 Друзья {поужинали|ужинать / поужинать} за полчаса и пошли в кино. = The friends had supper in half an hour and went to the cinema.
-Сосед {продавал|продавать / продать} свою машину три месяца. = The neighbour was trying to sell his car for three months.
-Сосед {продал|продавать / продать} свою машину за три дня. = The neighbour sold his car in three days.
+Сосед {продавал|продавать / продать} свою машину три месяца. = The neighbor was trying to sell his car for three months.
+Сосед {продал|продавать / продать} свою машину за три дня. = The neighbor sold his car in three days.
 Мы {покупали|покупать / купить} подарки весь день. = We were buying presents all day.
 За один час она {купила|покупать / купить} шубу, сапоги и сумку. = In one hour she bought a fur coat, boots and a bag.
 Он {учился|учиться / научиться} в институте пять лет. = He studied at the institute for five years.
@@ -232,7 +232,7 @@
 Я читал рассказ {—} час. = I was reading the story for an hour.
 Она написала письмо {за} десять минут. = She wrote the letter in ten minutes.
 Она писала письмо {—} десять минут. = She was writing the letter for ten minutes.
-Мы отдыхали в деревне {—} три недели. = We were on holiday in the village for three weeks.
+Мы отдыхали в деревне {—} три недели. = We were on vacation in the village for three weeks.
 Они убрали комнату {за} полчаса. = They tidied the room in half an hour.
 Курсант отвечал на вопрос {—} пять минут. = The cadet spent five minutes answering the question.
 Мама приготовила обед {за} сорок минут. = Mother made dinner in forty minutes.
@@ -250,7 +250,7 @@
 Давайте {спросим|спросить} продавца. = Let's ask the salesman.
 Давай {посмотрим|посмотреть} новый фильм. = Let's watch the new film.
 Давайте {пообедаем|пообедать} в столовой. = Let's have dinner in the mess hall.
-Давай {покажем|показать} маме наши покупки. = Let's show Mum our purchases.
+Давай {покажем|показать} маме наши покупки. = Let's show Mom our purchases.
 Давайте {сделаем|сделать} перерыв. = Let's take a break.
 Давай {закажем|заказать} пиццу. = Let's order a pizza.
 Давай {напишем|написать} письмо бабушке. = Let's write a letter to Grandma.
@@ -289,7 +289,7 @@
 Зимой шуба намного {лучше|хороший}, чем куртка. = In winter a fur coat is much better than a jacket.
 Этот шарф намного {хуже|плохой}, чем тот. = This scarf is much worse than that one.
 Москва намного {больше|большой}, чем наш город. = Moscow is much bigger than our town.
-Новый торговый центр {больше|большой}, чем старый рынок. = The new shopping centre is bigger than the old market.
+Новый торговый центр {больше|большой}, чем старый рынок. = The new shopping center is bigger than the old market.
 По-моему, кожаная куртка {лучше|хороший}, чем дублёнка. = I think a leather jacket is better than a sheepskin coat.
 Детский отдел {меньше|маленький}, чем женский. = The children's department is smaller than the women's.
 Сегодня погода {хуже|плохой}, чем вчера. = Today the weather is worse than yesterday.

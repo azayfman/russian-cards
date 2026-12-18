@@ -10,7 +10,7 @@
 Компания растёт за счёт {кредитов|кредит}. = The company is growing on credit.
 Доля сельского {хозяйства|хозяйство} в экономике — пять процентов. = Agriculture's share of the economy is five percent.
 Объём {производства|производство} вырос. = The volume of production has grown.
-Прибыль от {сделки|сделка} составила миллион рублей. = The profit from the deal came to a million roubles.
+Прибыль от {сделки|сделка} составила миллион рублей. = The profit from the deal came to a million rubles.
 В этом магазине можно платить только {наличными|наличные|наличные, наличных, наличным}. = In this shop you can pay only in cash.
 Ставка по {ипотеке|ипотека} снизилась. = The mortgage rate has come down.
 Ставка по {вкладу|вклад} — шесть процентов. = The rate on the deposit is six percent.
@@ -50,7 +50,7 @@
 Банк интересуется {доходами|доход} клиента. = The bank takes an interest in the customer's income.
 Фермер доволен {урожаем|урожай} пшеницы. = The farmer is pleased with the wheat harvest.
 Он стал {предпринимателем|предприниматель} в двадцать лет. = He became an entrepreneur at twenty.
-Эта область торгует {зерном|зерно} с соседями. = This region trades in grain with its neighbours.
+Эта область торгует {зерном|зерно} с соседями. = This region trades in grain with its neighbors.
 Она руководит {банком|банк}. = She runs a bank.
 Предприниматель рискует {прибылью|прибыль}. = The entrepreneur is risking his profit.
 Он управляет {заводом|завод} уже десять лет. = He has managed the factory for ten years.
@@ -67,30 +67,30 @@
 Объём производства вырос в два {раза|раз}. = The volume of production doubled.
 Цены на недвижимость выросли в пять {раз|раз|раза, разов, разы}. = Property prices rose fivefold.
 Прибыль упала в три {раза|раз}. = Profit fell to a third.
-Сделка стоила три {миллиона|миллион} рублей. = The deal cost three million roubles.
-Он накопил пять {миллионов|миллион} рублей. = He has saved up five million roubles.
+Сделка стоила три {миллиона|миллион} рублей. = The deal cost three million rubles.
+Он накопил пять {миллионов|миллион} рублей. = He has saved up five million rubles.
 Кредит на две {тысячи|тысяча} долларов дали сразу. = The loan of two thousand dollars was granted at once.
-Вклад на двадцать {тысяч|тысяча} рублей принёс небольшой доход. = The deposit of twenty thousand roubles brought a small return.
-Акция стоит сто один {рубль|рубль}. = A share costs a hundred and one roubles.
-Акция стоит сто два {рубля|рубль}. = A share costs a hundred and two roubles.
-Акция стоит сто десять {рублей|рубль}. = A share costs a hundred and ten roubles.
+Вклад на двадцать {тысяч|тысяча} рублей принёс небольшой доход. = The deposit of twenty thousand rubles brought a small return.
+Акция стоит сто один {рубль|рубль}. = A share costs a hundred and one rubles.
+Акция стоит сто два {рубля|рубль}. = A share costs a hundred and two rubles.
+Акция стоит сто десять {рублей|рубль}. = A share costs a hundred and ten rubles.
 Доля сбережений выросла на тридцать три {процента|процент}. = The share of savings grew by thirty-three percent.
-Страна произвела сто {миллионов|миллион} тонн зерна. = The country produced a hundred million tonnes of grain.
-За год банк получил два {миллиарда|миллиард} рублей прибыли. = In a year the bank made two billion roubles in profit.
+Страна произвела сто {миллионов|миллион} тонн зерна. = The country produced a hundred million tons of grain.
+За год банк получил два {миллиарда|миллиард} рублей прибыли. = In a year the bank made two billion rubles in profit.
 Зарплата выросла в полтора {раза|раз}. = Wages rose by half as much again.
-Ставка выросла на один {процент|процент}. = The rate rose by one per cent.
-Прибыль упала на три {процента|процент}. = Profit fell by three per cent.
-Урожай вырос на двадцать {процентов|процент}. = The harvest grew by twenty per cent.
+Ставка выросла на один {процент|процент}. = The rate rose by one percent.
+Прибыль упала на три {процента|процент}. = Profit fell by three percent.
+Урожай вырос на двадцать {процентов|процент}. = The harvest grew by twenty percent.
 Цены на хлеб выросли в два {раза|раз}. = Bread prices have doubled.
 Объём продаж вырос в шесть {раз|раз}. = The volume of sales has grown sixfold.
-Банк даёт кредит под двадцать один {процент|процент}. = The bank lends at twenty-one per cent.
+Банк даёт кредит под двадцать один {процент|процент}. = The bank lends at twenty-one percent.
 
 # asp109 | Invested once, or kept investing | Perfective for one act or a result reached: {вложил}, {накопил}, {поставил}, {произвёл}, {взял}, {заплатил}, {вырос}. Imperfective for a process or a habit.
 Он {вложил|вкладывать / вложить} все деньги в одну компанию. = He put all his money into one company.
 Каждый месяц она {вкладывала|вкладывать / вложить} немного денег в акции. = Every month she put a little money into shares.
 За пять лет они {накопили|копить / накопить} на квартиру. = In five years they saved up for an apartment.
 Они десять лет {копили|копить / накопить} на дом. = They saved for a house for ten years.
-Фермер {поставил|поставлять / поставить} магазину тонну овощей. = The farmer supplied the shop with a tonne of vegetables.
+Фермер {поставил|поставлять / поставить} магазину тонну овощей. = The farmer supplied the shop with a ton of vegetables.
 Раньше завод {поставлял|поставлять / поставить} машины за рубеж. = The factory used to supply machines abroad.
 В прошлом году завод {произвёл|производить / произвести} десять тысяч тракторов. = Last year the factory produced ten thousand tractors.
 Этот завод сто лет {производил|производить / произвести} автомобили. = This factory made cars for a hundred years.
@@ -174,7 +174,7 @@
 
 # adj109 | Выгодный, сельский, наличный | The adjective takes the gender, number and case of its noun.
 Это очень {выгодное|выгодный} предложение. = This is a very advantageous offer.
-Банк предлагает {выгодные|выгодный} условия. = The bank offers favourable terms.
+Банк предлагает {выгодные|выгодный} условия. = The bank offers favorable terms.
 Он работает в {сельском|сельский} хозяйстве. = He works in agriculture.
 У меня нет {наличных|наличный} денег. = I have no cash on me.
 Страна переживает {экономический|экономический} кризис. = The country is going through an economic crisis.

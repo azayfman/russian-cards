@@ -18,11 +18,11 @@ x Praise for his football.
 
 [detail] Мой брат часто летает в Москву. Но сегодня он не летит: он едет на поезде.
 = My brother often flies to Moscow. But today he is not flying: he is going by train.
-? How is the brother travelling today?
+? How is the brother traveling today?
 + By train, unlike his usual trips.
 ~ Not in his usual way.
 - By plane, as always.
-x He is not travelling anywhere today.
+x He is not traveling anywhere today.
 ! «Часто летает» is the habit; «сегодня… не летит: он едет на поезде» is today's exception.
 
 [detail] Дети плавают в бассейне, а бабушка пьёт чай в кафе и смотрит на них в окно.
@@ -44,7 +44,7 @@ x He does not drink coffee.
 ! «Я не обедаю» answers the question, and the next sentence says what he has instead.
 
 [infer] У нас два билета в театр на пять часов. Сейчас половина пятого, а Маша ещё дома.
-= We have two tickets to the theatre for five o'clock. It is now half past four, and Masha is still at home.
+= We have two tickets to the theater for five o'clock. It is now half past four, and Masha is still at home.
 ? What is the speaker worried about?
 + That they will be late: only half an hour is left and Masha has not set out.
 ~ That time is short.

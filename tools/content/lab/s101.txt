@@ -21,7 +21,7 @@
 Надзор за всеми {детьми|ребёнок} в интернате строгий. = Supervision of all the children at the boarding school is strict.
 Государство предоставляет льготы {инвалидам|инвалид}. = The state grants benefits to the disabled.
 Приют предоставил {женщине|женщина} комнату. = The shelter gave the woman a room.
-Президент удостоил учёного высокой {награды|награда}. = The president honoured the scientist with a high award.
+Президент удостоил учёного высокой {награды|награда}. = The president honored the scientist with a high award.
 Выходцы из {Азии|Азия} работают на стройках. = Immigrants from Asia work on building sites.
 Уровень {рождаемости|рождаемость} падает. = The birth rate is falling.
 Убыль {населения|население} продолжается. = The population decline continues.
@@ -52,7 +52,7 @@
 Каждый год тысячи людей {покидали|покидать / покинуть} деревни. = Every year thousands of people left the villages.
 Государство {предоставило|предоставлять / предоставить} семье квартиру. = The state provided the family with an apartment.
 Раньше завод {предоставлял|предоставлять / предоставить} рабочим жильё. = The factory used to provide its workers with housing.
-За первый же год эта программа {привлекла|привлекать / привлечь} тысячу молодых людей. = In its very first year this programme attracted a thousand young people.
+За первый же год эта программа {привлекла|привлекать / привлечь} тысячу молодых людей. = In its very first year this program attracted a thousand young people.
 Супруги {усыновили|усыновлять / усыновить} мальчика из детского дома. = The couple adopted a boy from an orphanage.
 Они {удочерили|удочерять / удочерить} трёхлетнюю девочку. = They adopted a three-year-old girl.
 Он впервые {столкнулся|сталкиваться / столкнуться} с такой проблемой. = He ran into such a problem for the first time.
@@ -60,7 +60,7 @@
 Не {покидайте|покидать / покинуть} детей в трудную минуту. = Do not abandon children in a difficult moment.
 Если завтра {возникнут|возникать / возникнуть} вопросы, звоните. = If questions arise tomorrow, call.
 {Предоставьте|предоставлять / предоставить} нам, пожалуйста, эти данные. = Please provide us with these data.
-Президент {удостоил|удостаивать / удостоить} врача государственной награды. = The president honoured the doctor with a state award.
+Президент {удостоил|удостаивать / удостоить} врача государственной награды. = The president honored the doctor with a state award.
 Каждый год эта семья {усыновляла|усыновлять / усыновить} одного ребёнка. = Every year this family adopted one child.
 Суд {лишил|лишать / лишить} мать родительских прав. = The court stripped the mother of her parental rights.
 Вчера на собрании неожиданно {возник|возникать / возникнуть} спор о льготах. = At yesterday's meeting an argument about benefits suddenly arose.
@@ -68,7 +68,7 @@
 Каждое лето он на месяц {покидал|покидать / покинуть} город и жил в деревне. = Every summer he left the city for a month and lived in the country.
 В прошлом году город наконец {предоставил|предоставлять / предоставить} семье квартиру. = Last year the city finally provided the family with an apartment.
 Раньше государство каждый год {предоставляло|предоставлять / предоставить} такие льготы. = The state used to grant such benefits every year.
-Эта программа сразу {привлекла|привлекать / привлечь} внимание общества. = This programme at once attracted society's attention.
+Эта программа сразу {привлекла|привлекать / привлечь} внимание общества. = This program at once attracted society's attention.
 В мае супруги наконец {усыновили|усыновлять / усыновить} двух братьев из приюта. = In May the couple finally adopted two brothers from the orphanage.
 По дороге в школу мальчик каждый день {сталкивался|сталкиваться / столкнуться} с одной и той же проблемой: на остановке не было пандуса. = On the way to school the boy met the same problem every day: there was no ramp at the stop.
 За один год район {покинули|покидать / покинуть} триста семей. = In one year three hundred families left the district.
@@ -127,7 +127,7 @@
 Мигранты {выдворены|выдворить|выдворен, выдворена, выдворено} из страны. = The migrants have been expelled from the country.
 Льготы {предоставлены|предоставить|предоставлен, предоставлена, предоставлено} всем малоимущим. = Benefits have been granted to all those on low incomes.
 Отец {лишён|лишить|лишена, лишено, лишены} родительских прав. = The father has been stripped of his parental rights.
-Семья {признана|признать|признан, признано, признаны} малоимущей. = The family has been recognised as low-income.
+Семья {признана|признать|признан, признано, признаны} малоимущей. = The family has been recognized as low-income.
 В приюте живут дети, {покинутые|покинуть|покинувшие, покинутых, покинутым} родителями. = Children abandoned by their parents live in the shelter.
 Ребёнок, {усыновлённый|усыновить|усыновлённого, усыновлённому, усыновившая} в три года, не помнит приюта. = A child adopted at three does not remember the orphanage.
 Мы говорили с женщиной, {воспитавшей|воспитать|воспитавшая, воспитавшую, воспитанной} пятерых детей. = We talked with a woman who has raised five children.

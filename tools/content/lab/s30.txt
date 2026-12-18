@@ -79,7 +79,7 @@
 Извините, я {занят}, — сказал доктор Иванов. = "Excuse me, I am busy," said Doctor Ivanov.
 Она очень {занята} и не может ответить. = She is very busy and cannot answer.
 Вы {заняты} сегодня вечером, Анна Петровна? = Are you busy this evening, Anna Petrovna?
-Кабинет {занят}, там идёт приём. = The office is occupied; surgery is in progress.
+Кабинет {занят}, там идёт приём. = The office is occupied; a patient is being seen.
 
 # dovolen | Доволен, довольна, довольны | The short form «pleased», with the instrumental: {он доволен}, {она довольна}, {они довольны}. | доволен, довольна, довольны
 Врач {доволен} результатами анализов. = The doctor is pleased with the test results.
@@ -134,7 +134,7 @@
 {Меня|я} знобило всю ночь. = I shivered all night.
 {Ему|он} нельзя вставать. = He must not get up.
 {Ей|она} нужно лечь в больницу. = She needs to go into hospital.
-Больному стало лучше, и {его|он} выписали из больницы. = The patient felt better, and he was discharged from hospital.
+Больному стало лучше, и {его|он} выписали из больницы. = The patient felt better, and he was discharged from the hospital.
 {Вам|вы} надо бросить курить. = You need to give up smoking.
 {Мне|я} жарко: наверное, температура. = I am hot: probably a temperature.
 
@@ -213,7 +213,7 @@
 Всю неделю она {чувствовала|чувствовать / почувствовать} себя плохо. = All week she felt unwell.
 Через месяц больной {выздоровел|выздоравливать / выздороветь}. = A month later the patient recovered.
 Он {выздоравливал|выздоравливать / выздороветь} медленно, целых три месяца. = He recovered slowly, a full three months.
-Сосед {умер|умирать / умереть} в прошлом году. = Our neighbour died last year.
+Сосед {умер|умирать / умереть} в прошлом году. = Our neighbor died last year.
 Медсестра {измерила|измерять / измерить} температуру: тридцать восемь. = The nurse took the temperature: thirty-eight.
 Каждое утро медсестра {измеряла|измерять / измерить} больным давление. = Every morning the nurse took the patients' blood pressure.
 Больной {пожаловался|жаловаться / пожаловаться} на боль в горле, и врач выписал ему лекарство. = The patient complained of a sore throat, and the doctor prescribed him a medicine.
@@ -243,6 +243,6 @@
 Мать волнуется за {сына|сын}. = The mother worries about her son.
 Мы волнуемся о его {здоровье|здоровье}. = We worry about his health.
 Я записался на {приём|приём} к врачу. = I made an appointment with the doctor.
-Его выписали из {больницы|больница} вчера. = He was discharged from hospital yesterday.
+Его выписали из {больницы|больница} вчера. = He was discharged from the hospital yesterday.
 Она легла в {больницу|больница} на неделю. = She went into hospital for a week.
 Мы вызвали {врача|врач} на дом. = We called the doctor to the house.

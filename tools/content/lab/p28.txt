@@ -1,13 +1,13 @@
-@ Авария на перекрёстке | сообщение | An accident at the crossroads
+@ Авария на перекрёстке | сообщение | An accident at the intersection
 Вчера в 8:15 утра на перекрёстке улиц Мира и Лесной столкнулись легковой автомобиль и мотоцикл. Мотоциклиста с травмой ноги увезли в больницу; водитель автомобиля не пострадал.
 Водитель утверждает, что ехал на зелёный свет, а мотоцикл появился «неизвестно откуда». Мотоциклист говорит обратное: зелёный горел для него. Светофор на этом перекрёстке работает нормально.
 Свидетелей двое. Продавщица из киоска видела только сам удар. Пешеход, который ждал у перехода через улицу Мира, помнит, что для него горел красный, — а значит, зелёный был для машин на улице Мира, по которой ехал автомобиль.
 Полиция просит водителей, которые проезжали перекрёсток в это время и у которых есть видеорегистратор, позвонить по телефону 102.
-= Yesterday at 8:15 in the morning a car and a motorcycle collided at the crossroads of Mira and Lesnaya streets. The motorcyclist was taken to hospital with a leg injury; the driver of the car was not hurt.
-= The driver maintains that he was going on a green light and that the motorcycle appeared "from nowhere". The motorcyclist says the opposite: the green light was for him. The traffic light at this crossroads is working normally.
-= There are two witnesses. A saleswoman from a kiosk saw only the impact itself. A pedestrian who was waiting at the crossing over Mira Street remembers that the light was red for him, which means it was green for cars on Mira Street, along which the car was travelling.
-= The police ask drivers who passed the crossroads at that time and who have a dashboard camera to call 102.
-* перекрёсток — crossroads; столкнуться — to collide; легковой автомобиль — passenger car; мотоцикл — motorcycle; травма — injury; утверждать — to maintain, claim; неизвестно откуда — from nowhere; обратное — the opposite; светофор — traffic light; свидетель — witness; продавщица — saleswoman; киоск — kiosk; удар — impact; пешеход — pedestrian; переход — crossing; видеорегистратор — dashboard camera
+= Yesterday at 8:15 in the morning a car and a motorcycle collided at the intersection of Mira and Lesnaya streets. The motorcyclist was taken to the hospital with a leg injury; the driver of the car was not hurt.
+= The driver maintains that he was going on a green light and that the motorcycle appeared "from nowhere". The motorcyclist says the opposite: the green light was for him. The traffic light at this intersection is working normally.
+= There are two witnesses. A saleswoman from a kiosk saw only the impact itself. A pedestrian who was waiting at the crossing over Mira Street remembers that the light was red for him, which means it was green for cars on Mira Street, along which the car was traveling.
+= The police ask drivers who passed the intersection at that time and who have a dashboard camera to call 102.
+* перекрёсток — intersection; столкнуться — to collide; легковой автомобиль — passenger car; мотоцикл — motorcycle; травма — injury; утверждать — to maintain, claim; неизвестно откуда — from nowhere; обратное — the opposite; светофор — traffic light; свидетель — witness; продавщица — saleswoman; киоск — kiosk; удар — impact; пешеход — pedestrian; переход — crossing; видеорегистратор — dashboard camera
 ? [infer] Whose account does the pedestrian's testimony support?
 + The car driver's, indirectly: if the pedestrian had red, traffic on Mira Street had green. // The text draws this conclusion itself after «а значит».
 ~ The car driver's. // True, but the support is an inference from the pedestrian's own light.
@@ -18,7 +18,7 @@ x Neither: the pedestrian saw only the impact. // That was the saleswoman.
 + The two drivers contradict each other, and the witnesses do not settle it for certain. // One witness saw only the impact; the other's evidence is indirect.
 ~ They need more evidence. // True, but the text shows why what they have is not enough.
 - They suspect the traffic light was faulty. // The light «работает нормально».
-x They want to fine all the drivers who passed through the crossroads without stopping to help. // They are asking for help, not threatening.
+x They want to fine all the drivers who passed through the intersection without stopping to help. // They are asking for help, not threatening.
 ^ Водитель утверждает, что ехал на зелёный свет | Мотоциклист говорит обратное
 ? [detail] What did the saleswoman see?
 + Only the moment of the collision, not what led up to it. // «Видела только сам удар».
@@ -47,7 +47,7 @@ x The pedestrian at the crossing. // He was a witness only.
 = I passed my driving test at the third attempt, at the age of forty-six.
 = The first time I did not even get as far as the gate: I forgot to take the handbrake off. The instructor said nothing, only sighed. The second time everything was going well until a dog ran out into the road. I stopped so sharply that the examiner dropped his pen. It turned out that braking like that is not allowed either.
 = Before the third time my husband said: "Perhaps you shouldn't? I drive you everywhere anyway." He meant well. But it was precisely after those words that I knew I would pass.
-= Now on Saturdays I drive to my mother's in the country myself: two hundred kilometres each way. My husband sits beside me and is silent. He says he is getting used to it.
+= Now on Saturdays I drive to my mother's in the country myself: two hundred kilometers each way. My husband sits beside me and is silent. He says he is getting used to it.
 * вождение — driving; попытка — attempt; ворота — gate; ручной тормоз — handbrake; инструктор — instructor; вздохнуть — to sigh; выбежать — to run out; резко — sharply; экзаменатор — examiner; уронить — to drop; тормозить — to brake; хотеть как лучше — to mean well; именно — precisely; привыкать — to get used to
 ? [infer] Why did her husband's words make her sure she would pass?
 + They showed her how dependent she would stay, and that decided her. // «Я же тебя везде вожу»; «именно после этих слов я поняла, что сдам».
@@ -68,10 +68,10 @@ x She forgot the handbrake. // That was the first attempt.
 x He still does all the driving. // She drives herself.
 ^ Муж сидит рядом и молчит | Говорит, что привыкает
 ? [num] How far does she drive on a Saturday visit, there and back?
-+ Four hundred kilometres. // Two hundred each way.
-~ Several hundred kilometres. // True, but the figure can be worked out.
-- Two hundred kilometres. // That is one way only.
-x Forty-six kilometres. // Forty-six is her age.
++ Four hundred kilometers. // Two hundred each way.
+~ Several hundred kilometers. // True, but the figure can be worked out.
+- Two hundred kilometers. // That is one way only.
+x Forty-six kilometers. // Forty-six is her age.
 ^ двести километров в одну сторону
 ? [detail] What went wrong at the first attempt?
 + She tried to drive off with the handbrake on. // «Забыла снять машину с ручного тормоза».

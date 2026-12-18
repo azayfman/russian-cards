@@ -10,10 +10,10 @@
 Командир пешком {ведёт} пленного в штаб. = The commander is taking the prisoner to headquarters on foot.
 Корабль {везёт} боеприпасы. = The ship is carrying ammunition.
 Курсант в руке {несёт} приказ командиру. = The cadet is carrying the order to the commander in his hand.
-Вертолёт {везёт} раненых в госпиталь. = The helicopter is taking the wounded to hospital.
+Вертолёт {везёт} раненых в госпиталь. = The helicopter is taking the wounded to the hospital.
 Проводник {ведёт} группу через лес. = The guide is leading the group through the forest.
 Солдат {несёт} снаряд к орудию. = The soldier is carrying a shell to the gun.
-Бронетранспортёр {везёт} пехоту к позиции. = The armoured carrier is taking infantry to the position.
+Бронетранспортёр {везёт} пехоту к позиции. = The armored carrier is taking infantry to the position.
 Офицер {ведёт} разведчиков в тыл противника. = The officer is leading the scouts behind enemy lines.
 
 # carry.pl | Несут, ведут or везут | The same three verbs for several: {несут} in their hands, {ведут} on foot, {везут} by vehicle. | несут, ведут, везут
@@ -44,7 +44,7 @@
 Вчера я видел, как он {нёс|носить / нести} раненого товарища. = Yesterday I saw him carrying a wounded comrade.
 В школе он {носил|носить / нести} очки. = At school he wore glasses.
 Когда я его встретил, он {вёл|водить / вести} пленного в штаб. = When I met him, he was taking a prisoner to headquarters.
-Раньше отец {водил|водить / вести} нас в театр каждый месяц. = Father used to take us to the theatre every month.
+Раньше отец {водил|водить / вести} нас в театр каждый месяц. = Father used to take us to the theater every month.
 Когда началась гроза, грузовик {вёз|возить / везти} снаряды на склад. = When the storm began, the truck was taking shells to the depot.
 Всю войну этот поезд {возил|возить / везти} раненых. = All through the war this train carried the wounded.
 Я {несу|носить / нести} приказ в штаб, не мешайте. = I am taking an order to headquarters; don't get in my way.
@@ -73,7 +73,7 @@
 # carry.conj | Несу, веду, везу | {Нести}: {несу}, {несёшь}, {несут}. {Вести}: {веду}, {ведёшь}, {ведут}. {Везти}: {везу}, {везёшь}, {везут}. {Носить}: {ношу}. {Водить}, {возить}: {вожу}.
 Я {несу|нести} приказ командиру. = I am carrying an order to the commander.
 Ты {несёшь|нести} слишком много. = You are carrying too much.
-Мы {несём|нести} раненого в госпиталь. = We are carrying the wounded man to hospital.
+Мы {несём|нести} раненого в госпиталь. = We are carrying the wounded man to the hospital.
 Вы {несёте|нести} ответственность за этот склад. = You bear responsibility for this depot.
 Я {веду|вести} группу на позицию. = I am leading the group to the position.
 Куда ты нас {ведёшь|вести}? = Where are you taking us?
@@ -104,8 +104,8 @@
 Он всегда {носит} с собой оружие. = He always carries a weapon.
 Пехота {ведёт} оборону города. = The infantry is defending the town.
 
-# samyj | Тот самый, в самом центре | Besides «the most», {самый} means «the very»: {тот самый солдат} the very same soldier; {в самом центре} right in the centre; {до самого утра} right until morning. It changes like an adjective.
-Штаб находится в {самом|самый} центре города. = Headquarters is right in the centre of town.
+# samyj | Тот самый, в самом центре | Besides «the most», {самый} means «the very»: {тот самый солдат} the very same soldier; {в самом центре} right in the center; {до самого утра} right until morning. It changes like an adjective.
+Штаб находится в {самом|самый} центре города. = Headquarters is right in the center of town.
 Бой шёл до {самого|самый} утра. = The battle went on right until morning.
 Это тот {самый|самый} разведчик, о котором я говорил. = This is the very scout I was talking about.
 Позиция расположена у {самой|самый} границы. = The position is located right on the border.
@@ -118,7 +118,7 @@
 С {самого|самый} начала было ясно, что бой будет тяжёлый. = From the very beginning it was clear that the battle would be hard.
 Это {самый|самый} мощный танк в армии. = This is the most powerful tank in the army.
 Это {самая|самый} важная задача. = This is the most important task.
-Он попал в {самую|самый} цель. = He hit the target dead centre.
+Он попал в {самую|самый} цель. = He hit the target dead center.
 Противник перешёл в наступление в {самом|самый} начале дня. = The enemy went on the offensive at the very start of the day.
 Это {самое|самый} опасное место на фронте. = This is the most dangerous place on the front.
 

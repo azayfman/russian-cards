@@ -5,7 +5,7 @@
 ~ Later than originally planned.
 - Until 13:40.
 x Until 15:50.
-! The new departure is 15:50; forty minutes earlier is 15:10. 13:40 belongs to the old timetable; 15:50 is the departure itself.
+! The new departure is 15:50; forty minutes earlier is 15:10. 13:40 belongs to the old schedule; 15:50 is the departure itself.
 
 [infer] В меню написано: «Обслуживание в счёт не включено». Официант был вежлив и всё приносил быстро. Мы оставили на столе десять процентов.
 = The menu says: "Service is not included in the bill." The waiter was polite and brought everything quickly. We left ten percent on the table.
@@ -44,8 +44,8 @@ x Matter-of-fact: it is nothing more than a note of the walking time.
 ! «Шаги, видимо, были очень большие» pretends to defend the promise in order to expose it.
 
 [seq] Сначала мы сдали багаж, потом прошли паспортный контроль и только в зале ожидания заметили, что рейс отменён.
-= First we checked in our luggage, then went through passport control, and only in the departure lounge did we notice that the flight was cancelled.
-? At what point did they learn the flight was cancelled?
+= First we checked in our luggage, then went through passport control, and only in the departure lounge did we notice that the flight was canceled.
+? At what point did they learn the flight was canceled?
 + After check-in and passport control, in the departure lounge.
 ~ Only once they were past passport control.
 - At the check-in desk.
@@ -71,12 +71,12 @@ x She wants to order more sushi.
 ! She ate everything, so she was served. «А когда принесут еду?» treats the sushi as something other than food.
 
 [main] Путешественники бывают двух типов. Одни планируют каждый час и видят всё, что есть в путеводителе. Другие не планируют ничего и видят то, чего в путеводителе нет. Довольны обычно и те и другие — пока не едут вместе.
-= Travellers come in two types. Some plan every hour and see everything that is in the guidebook. Others plan nothing and see what is not in the guidebook. Both are usually content, until they travel together.
+= Travelers come in two types. Some plan every hour and see everything that is in the guidebook. Others plan nothing and see what is not in the guidebook. Both are usually content, until they travel together.
 ? What is the main point?
-+ Both ways of travelling work on their own; the trouble starts when they are combined.
++ Both ways of traveling work on their own; the trouble starts when they are combined.
 ~ People travel in different ways.
 - Planning every hour is the only way to see a place.
-x Travellers who plan nothing see nothing.
+x Travelers who plan nothing see nothing.
 ! Each type is given its own reward, and the last clause supplies the twist.
 
 [purpose] Уважаемые пассажиры! Посадка на рейс 245 до Сочи будет проходить через выход № 7 вместо выхода № 3. Просим пройти к новому выходу.
@@ -84,7 +84,7 @@ x Travellers who plan nothing see nothing.
 ? What is the announcement for?
 + To send passengers of one flight to a different gate.
 ~ To give information about flight 245.
-- To announce that flight 245 has been cancelled for today.
+- To announce that flight 245 has been canceled for today.
 x To announce a new flight to Sochi.
 ! «Через выход № 7 вместо выхода № 3» is a change of gate. The flight itself is unchanged.
 

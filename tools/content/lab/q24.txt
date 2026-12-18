@@ -71,10 +71,10 @@ x A short account.
 ! The questions after the colon explain it: first, then next. «Порядок» can also mean tidiness, but not in this phrase.
 
 [main] В России в гости не ходят с пустыми руками. Цветы хозяйке, конфеты детям или торт к чаю — небольшой подарок нужен всегда.
-= In Russia people do not go visiting empty-handed. Flowers for the hostess, sweets for the children or a cake for tea: a small present is always needed.
+= In Russia people do not go visiting empty-handed. Flowers for the hostess, candy for the children or a cake for tea: a small present is always needed.
 ? What is the main point?
 + A guest in Russia is expected to bring a small gift.
-~ Russians bring flowers, sweets or cake when they visit.
+~ Russians bring flowers, candy or cake when they visit.
 - Guests must bring expensive presents.
 x Russians do not like to have visitors.
 ! The first and last sentences state the rule; the middle gives examples. «Небольшой» rules out expensive.
@@ -89,13 +89,13 @@ x A third photograph has been added.
 ! Three became two, and the pale patch «между ними» shows which one went: the one in the middle.
 
 [purpose] Дорогие соседи! В субботу мы отмечаем новоселье и приглашаем гостей. Музыка будет до одиннадцати. Если будет слишком громко — приходите, место за столом есть для всех!
-= Dear neighbours! On Saturday we are having a housewarming and have invited guests. There will be music until eleven. If it gets too loud, come over: there is room at the table for everyone!
+= Dear neighbors! On Saturday we are having a housewarming and have invited guests. There will be music until eleven. If it gets too loud, come over: there is room at the table for everyone!
 ? What is this note for?
-+ To warn the neighbours about a noisy party and soften it with an invitation.
-~ To tell the neighbours about Saturday's party.
-- To invite the neighbours to come to the party as its main and most welcome guests.
-x To complain about noisy neighbours.
-! The guests are already invited; the neighbours are told about the music and the hour it stops. The invitation comes only «если будет слишком громко».
++ To warn the neighbors about a noisy party and soften it with an invitation.
+~ To tell the neighbors about Saturday's party.
+- To invite the neighbors to come to the party as its main and most welcome guests.
+x To complain about noisy neighbors.
+! The guests are already invited; the neighbors are told about the music and the hour it stops. The invitation comes only «если будет слишком громко».
 
 [detail] Гостей встретила бабушка. Она сказала, что родители скоро придут: они вышли в магазин за хлебом.
 = The guests were met by the grandmother. She said that the parents would be back soon: they had gone out to the store for bread.
@@ -134,11 +134,11 @@ x The hosts do not like flowers.
 ! «Не потому, что забыли» removes forgetfulness; the next sentence gives the reason.
 
 [detail] Приходите к семи. Дом пятнадцать, третий подъезд, пятый этаж. Лифт не работает, зато вид из окна прекрасный.
-= Come at seven. Building fifteen, third entrance, fifth floor. The lift is not working, but the view from the window is splendid.
+= Come at seven. Building fifteen, third entrance, fifth floor. The elevator is not working, but the view from the window is splendid.
 ? What should the guests be prepared for?
 + Climbing to the fifth floor on foot.
-~ A lift that is out of order.
-- A long wait for the lift on the ground floor.
+~ An elevator that is out of order.
+- A long wait for the elevator on the first floor.
 x A ground-floor apartment.
 ! «Пятый этаж» and «лифт не работает» together mean stairs; the view is offered as consolation.
 
@@ -152,8 +152,8 @@ x The guest disliked the bread.
 ! «Особенно хлеб» was meant kindly; her reply shows that everything she actually cooked came second.
 
 [seq] Гости пришли в шесть, сели за стол в семь, а в девять начали петь. Соседи постучали в стену в одиннадцать.
-= The guests arrived at six, sat down to table at seven, and at nine began to sing. The neighbours knocked on the wall at eleven.
-? How long had the singing gone on when the neighbours knocked?
+= The guests arrived at six, sat down to table at seven, and at nine began to sing. The neighbors knocked on the wall at eleven.
+? How long had the singing gone on when the neighbors knocked?
 + Two hours.
 ~ Quite a while.
 - Five hours.

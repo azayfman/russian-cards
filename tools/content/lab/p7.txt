@@ -20,7 +20,7 @@ x Neither of them does any work at home; they study only in class. // Both study
 ^ Том не учит слова: он читает русские журналы
 ? [infer] What does the teacher think of their methods?
 + She approves of both. // «Мы оба делаем правильно».
-~ She does not criticise them. // True, but she goes further and approves.
+~ She does not criticize them. // True, but she goes further and approves.
 - She tells Tom to learn words too. // She says both are right.
 x She thinks both are wrong. // «Правильно».
 ^ Ирина Петровна говорит, что мы оба делаем правильно

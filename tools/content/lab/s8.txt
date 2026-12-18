@@ -3,7 +3,7 @@
 Во {вторник|вторник} я купил пальто. = On Tuesday I bought an overcoat.
 В {среду|среда} у нас диктант. = On Wednesday we have a dictation.
 В {четверг|четверг} магазин не работает. = On Thursday the store is closed.
-В {пятницу|пятница} мы были в театре. = On Friday we were at the theatre.
+В {пятницу|пятница} мы были в театре. = On Friday we were at the theater.
 В {субботу|суббота} она покупает продукты. = On Saturday she buys groceries.
 В {воскресенье|воскресенье} мы отдыхаем. = On Sunday we rest.
 В {среду|среда} он купил новый костюм. = On Wednesday he bought a new suit.
@@ -23,7 +23,7 @@
 # v.vo | В or во | {В} becomes {во} before a word that begins with в or ф + another consonant: {во вторник}, {во дворе}, {во Франции}. | в, во, на
 Мы идём в магазин {во} вторник. = We are going to the store on Tuesday.
 Она купила платье {в} среду. = She bought the dress on Wednesday.
-Мои соседи гуляют {во} дворе. = My neighbours are out in the yard.
+Мои соседи гуляют {во} дворе. = My neighbors are out in the yard.
 Он живёт {во} Франции. = He lives in France.
 Экзамен {в} четверг. = The exam is on Thursday.
 Я работаю {в} отделе одежды. = I work in the clothing department.
@@ -40,7 +40,7 @@
 Сестра {читала|читать} письмо. = My sister was reading a letter.
 Студенты {читали|читать} рассказ. = The students were reading a story.
 Вчера отец {был|быть} на работе. = Yesterday Father was at work.
-Вчера мама {была|быть} в магазине. = Yesterday Mum was at the store.
+Вчера мама {была|быть} в магазине. = Yesterday Mom was at the store.
 Вчера {было|быть} холодно. = It was cold yesterday.
 В пятницу мы {были|быть} на концерте. = On Friday we were at a concert.
 Дедушка {работал|работать} на заводе. = Grandfather worked at a factory.
@@ -71,7 +71,7 @@
 Они {покупали|покупать} продукты по субботам. = They bought groceries on Saturdays.
 Пальто {было|быть} очень дорогое. = The overcoat was very expensive.
 Юбка {была|быть} слишком большая. = The skirt was too big.
-Костюм {был|быть} серый. = The suit was grey.
+Костюм {был|быть} серый. = The suit was gray.
 Туфли {были|быть} новые. = The shoes were new.
 Он не {понимал|понимать} вопрос. = He did not understand the question.
 Она хорошо {понимала|понимать} по-русски. = She understood Russian well.
@@ -85,10 +85,10 @@
 Она носит {чёрные брюки|чёрные брюки}. = She wears black trousers.
 Покажите, пожалуйста, {красную юбку|красная юбка}. = Show me the red skirt, please.
 Он купил {синюю футболку|синяя футболка}. = He bought a blue T-shirt.
-Я вижу {серый пиджак|серый пиджак}. = I see a grey sports coat.
+Я вижу {серый пиджак|серый пиджак}. = I see a gray sports coat.
 Она хочет {жёлтое платье|жёлтое платье}. = She wants a yellow dress.
 Он носит {коричневые ботинки|коричневые ботинки}. = He wears brown boots.
-Мама купила {зелёную шапку|зелёная шапка}. = Mum bought a green hat.
+Мама купила {зелёную шапку|зелёная шапка}. = Mom bought a green hat.
 Покажите {голубую рубашку|голубая рубашка}, пожалуйста. = Show me the light blue shirt, please.
 Я купил {дорогой галстук|дорогой галстук}. = I bought an expensive tie.
 Мы покупаем {дешёвую обувь|дешёвая обувь}. = We buy cheap footwear.
@@ -97,7 +97,7 @@
 Я хочу {чёрный костюм|чёрный костюм}. = I want a black suit.
 Он продаёт {старую квартиру|старая квартира}. = He is selling his old apartment.
 Они купили {большую квартиру|большая квартира}. = They bought a big apartment.
-Покажите, пожалуйста, {серую шапку|серая шапка}. = Show me the grey hat, please.
+Покажите, пожалуйста, {серую шапку|серая шапка}. = Show me the gray hat, please.
 Я вижу {красивое платье|красивое платье}. = I see a beautiful dress.
 Она носит {белые кроссовки|белые кроссовки}. = She wears white sneakers.
 Мы видели {новый отдел|новый отдел}. = We saw the new department.
@@ -112,12 +112,12 @@
 Покажите {другой размер|другой размер}, пожалуйста. = Show me another size, please.
 Он хочет {голубое пальто|голубое пальто|голубой пальто, голубую пальто, голубые пальто}. = He wants a light blue overcoat.
 
-# color | What colour: agreement | A colour is an adjective and agrees with the noun: {красный галстук}, {красная юбка}, {красное платье}, {красные туфли}.
-Какого цвета галстук? — {Синий|синий}. = What colour is the tie? — Blue.
-Какого цвета юбка? — {Красная|красный}. = What colour is the skirt? — Red.
-Какого цвета платье? — {Белое|белый}. = What colour is the dress? — White.
-Какого цвета брюки? — {Чёрные|чёрный}. = What colour are the trousers? — Black.
-У меня {серый|серый} костюм. = I have a grey suit.
+# color | What color: agreement | A color is an adjective and agrees with the noun: {красный галстук}, {красная юбка}, {красное платье}, {красные туфли}.
+Какого цвета галстук? — {Синий|синий}. = What color is the tie? — Blue.
+Какого цвета юбка? — {Красная|красный}. = What color is the skirt? — Red.
+Какого цвета платье? — {Белое|белый}. = What color is the dress? — White.
+Какого цвета брюки? — {Чёрные|чёрный}. = What color are the trousers? — Black.
+У меня {серый|серый} костюм. = I have a gray suit.
 У неё {жёлтая|жёлтый} футболка. = She has a yellow T-shirt.
 Это {зелёное|зелёный} пальто. = This is a green overcoat.
 У него {коричневые|коричневый} ботинки. = He has brown boots.
@@ -127,13 +127,13 @@
 Эти туфли {белые|белый}. = These shoes are white.
 Моя шапка {синяя|синий}. = My hat is blue.
 Мой галстук {зелёный|зелёный}. = My tie is green.
-Её пальто {серое|серый}. = Her overcoat is grey.
+Её пальто {серое|серый}. = Her overcoat is gray.
 Его кроссовки {жёлтые|жёлтый}. = His sneakers are yellow.
 Это {дорогой|дорогой} костюм. = This is an expensive suit.
 Это {дорогая|дорогой} обувь. = This is expensive footwear.
 Это {дешёвое|дешёвый} платье. = This is a cheap dress.
 Это {дешёвые|дешёвый} сапоги. = These are cheap boots.
-У нас в отделе {разные|разный} цвета. = We have various colours in the department.
+У нас в отделе {разные|разный} цвета. = We have various colors in the department.
 Это {большой|большой} размер. = This is a large size.
 
 # ord | Eleventh to twentieth | Ordinal numbers are adjectives: {двенадцатый урок}, {двенадцатая страница}, {двенадцатое упражнение}.
@@ -179,7 +179,7 @@
 Мы {продаём|продавать} только обувь. = We sell only footwear.
 Вы {продаёте|продавать} пальто? = Do you sell overcoats?
 В этом отделе {продают|продавать} рубашки. = Shirts are sold in this department.
-Я {хочу|хотеть} купить серый костюм. = I want to buy a grey suit.
+Я {хочу|хотеть} купить серый костюм. = I want to buy a gray suit.
 Ты {хочешь|хотеть} купить эту шапку? = Do you want to buy this hat?
 Она {хочет|хотеть} купить синее платье. = She wants to buy a blue dress.
 Мы {хотим|хотеть} купить подарок. = We want to buy a present.
@@ -195,7 +195,7 @@
 Брюки {были|быть} слишком большие. = The trousers were too big.
 Туфли {были|быть} в отделе обуви. = The shoes were in the footwear department.
 Мои кроссовки {белые|белый}. = My sneakers are white.
-Эти брюки {серые|серый}. = These trousers are grey.
+Эти брюки {серые|серый}. = These trousers are gray.
 Где {были|быть} мои сапоги? = Where were my boots?
 У неё {чёрные|чёрный} туфли. = She has black shoes.
 Ваши ботинки {коричневые|коричневый}? = Are your boots brown?
@@ -205,7 +205,7 @@
 Мои новые кроссовки {синие|синий}. = My new sneakers are blue.
 
 # est8 | У вас есть…? | «To have» is {у} + genitive pronoun + {есть}, and the thing you have stays in the nominative: {у меня есть серый костюм}.
-У {вас|вы} есть серый костюм? = Do you have a grey suit?
+У {вас|вы} есть серый костюм? = Do you have a gray suit?
 У {меня|я} есть новое пальто. = I have a new overcoat.
 У {нас|мы} есть разные размеры. = We have various sizes.
 У {него|он} есть чёрный галстук. = He has a black tie.
@@ -217,5 +217,5 @@
 У нас есть {красное платье|красное платье}. = We have a red dress.
 У него есть {старший брат|старший брат}. = He has an older brother.
 У неё есть {младшая сестра|младшая сестра}. = She has a younger sister.
-У вас есть {другой цвет|другой цвет}? = Do you have another colour?
+У вас есть {другой цвет|другой цвет}? = Do you have another color?
 У них есть {дешёвая обувь|дешёвая обувь}. = They have cheap footwear.
