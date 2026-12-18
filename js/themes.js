@@ -1,5 +1,6 @@
 // Painting themes. Each theme is a painting plus the colors, motion, particles, light and sound that go with it.
 import { S } from './store.js';
+import { collection } from './collection.js';
 
 // fx fields: p particles kind, pn count, pc colours; flick candle/fire flicker; bolt lightning chance per second; glow pulse of hot areas;
 // haze heat shimmer; water [top, bottom, strength] shimmer band; fog [strength, color]; rays [x, y, strength]; grade color wash.
@@ -89,9 +90,9 @@ export const THEMES = [
     note: 'Троица. The most celebrated of all Russian icons: three angels at Abraham’s table, in a circle with no beginning or end.', fx: { p: 'motes', pn: 50, pc: ['#fff0b0', '#ffe080'], glow: .45, rays: [.5, .1, .25] } }),
   T('unknown-woman', 'Portrait of an Unknown Woman', 'Ivan Kramskoi', '1883', 'Tretyakov Gallery, Moscow', { group: 'Russian masters', bg: '#100e12', acc: '#e0c8a0', acc2: '#7a8ad0', focus: .5, pan: .4, sound: 'court', amb: 'winter',
     note: 'Неизвестная. Nobody knows who she was. She looks down from an open carriage on Nevsky Prospect on a frosty day.', fx: { p: 'snow', pn: 50, pc: ['#ffffff', '#e8e8f8'], fog: [.25, '#c8b8b0'], glow: .15 } }),
+  ...collection,
 ];
 export const themeById = id => THEMES.find(t => t.id === id) || THEMES[0];
-export const THEME_GROUPS = [...new Set(THEMES.map(t => t.group))];
 export let AVAIL = null;         // ids whose painting files are present (set at boot)
 export const setAvail = a => { AVAIL = new Set(a); };
 export const available = () => THEMES.filter(t => !AVAIL || AVAIL.has(t.id));

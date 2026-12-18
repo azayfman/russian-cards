@@ -536,14 +536,6 @@ svg.chart .ar{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
 
 /* ---------- settings */
 .setnav{position:sticky;top:calc(var(--st) + 4px);z-index:5;margin:0 -16px 6px;padding:8px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 82%,transparent) 60%,transparent)}
-.tgal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tcard{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;border:2px solid transparent;box-shadow:var(--shadow2);transition:transform var(--tap) var(--ease),border-color .2s;background:#000 center/cover}
-.tcard:active{transform:scale(.95)}
-.tcard.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc),0 8px 28px color-mix(in srgb,var(--acc) 40%,transparent)}
-.tcard span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.86));text-align:left;color:#fff;font:700 14.5px/1.15 var(--fd)}
-.tcard span small{display:block;font:500 11.5px var(--fb);opacity:.8;margin-top:1px}
-.tcard .tick{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:none;place-items:center}.tcard.on .tick{display:grid}.tcard .tick .ic{width:16px;height:16px;stroke-width:3}
-.tcard .sw3{position:absolute;top:8px;left:8px;display:flex;gap:3px}.tcard .sw3 i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.5)}
 .sws{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .sws button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;transition:transform var(--tap)}.sws button.on{border-color:var(--ink);transform:scale(1.12)}.sws button:active{transform:scale(.85)}
 .artview{border-radius:18px;overflow:auto;-webkit-overflow-scrolling:touch;background:#000;max-height:58vh}.artview img{display:block;height:58vh;width:auto;max-width:none}

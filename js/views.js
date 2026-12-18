@@ -7,7 +7,6 @@ import { streak, rankOf, RANKS, insignia, todayQuests } from './game.js';
 import { MODE_INFO, SES } from './session.js';
 import { DRILLS, lessonSentences } from './drills.js';
 import { sheet, sheetUpdate, closeSheet, toast, tog, seg, act, sheetHead, applyTheme, applySettings, currentTheme } from './ui.js';
-import { THEMES, THEME_GROUPS, available, themeById } from './themes.js';
 import { sfx, hap } from './audio.js';
 import { todayCard } from './today.js';
 
@@ -153,19 +152,6 @@ export function customSheet() {
    <button class="row" data-act="cstudy" data-q="cram"><i class="lead">${ic('zap')}</i><span>Cram the current lesson<small>Every word of lesson ${lessonLabel(S.cur)}, schedule ignored</small></span>${ic('next')}</button>
    <button class="row" data-act="cstudy" data-q="preview"><i class="lead">${ic('eye')}</i><span>Preview new cards<small>Look through the next new words without scheduling them</small></span>${ic('next')}</button>
   </div>`);
-}
-
-// ---------------------------------------------------------------- themes
-export function themeSheet() {
-  const av = new Set(available().map(t => t.id));
-  sheet(`${sheetHead('Painting themes', 'Done')}<p class="note" style="margin:-6px 4px 12px">${av.size} paintings. Each has its own colors, motion, weather and sounds. Tap one to hang it.</p>
-  <div class="grp" style="margin-bottom:14px"><button class="row" data-act="gaze"><i class="lead">${ic('eye')}</i><span>Just look at it<small>Hide everything and watch the painting move</small></span>${ic('next')}</button><button class="row" data-act="art"><i class="lead">${ic('image')}</i><span>About this painting<small id="thcap">${esc(currentTheme().name)} · ${esc(currentTheme().artist)}</small></span>${ic('next')}</button>${seg('themeRotate', 'Change the painting', '', [['off', 'Never'], ['daily', 'Every day'], ['open', 'Each launch']])}</div>
-  ${THEME_GROUPS.map(g => { const ts = THEMES.filter(t => t.group === g && av.has(t.id)); return ts.length ? `<div class="mod">${g}</div><div class="tgal">${ts.map(t => `<button class="tcard${S.theme === t.id ? ' on' : ''}" data-act="theme" data-id="${t.id}" style="background-image:url(themes/${t.id}/thumb.webp);background-position:${t.focus * 100}% 50%"><i class="tick">${ic('check')}</i><span>${esc(t.name)}<small>${esc(t.artist)}${t.year ? ' · ' + t.year : ''}</small></span></button>`).join('')}</div>` : ''; }).join('')}`, () => refreshView(), { push: !$('#sheet').hidden });
-}
-export function artSheet() {
-  const t = currentTheme();
-  sheet(`${sheetHead('The painting')}<div class="artview" id="artview"><img src="themes/${t.id}/bg.webp" alt="${esc(t.name)} by ${esc(t.artist)}"></div><div class="artcap"><b>${esc(t.name)}</b>${esc(t.artist)}${t.year ? ', ' + t.year : ''}${t.where ? '. ' + esc(t.where) + '.' : ''}<br><br>${esc(t.note || '')}<small>Swipe the picture to look around. The original painting is in the public domain.</small></div>`, null, { push: true });
-  const go = () => { const v = $('#artview'); if (v) v.scrollLeft = (v.scrollWidth - v.clientWidth) * t.focus; }; requestAnimationFrame(go); const im = $('#artview img'); im && im.addEventListener('load', go);
 }
 
 export const VIEWS = { home: renderHome, course: renderCourse };

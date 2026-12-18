@@ -7,7 +7,7 @@ export const DEF = {
   // deck
   lessons: [18], types: { v: true, c: false, f: false }, status: 'all', cur: 18, revAll: true, extras: false, subs: true, dedupe: true,
   // look
-  theme: 'stanczyk', themeRotate: 'off', cardStyle: 'theme', glass: 1, textSize: 1, ruFont: 'serif', uiDensity: 'cozy', stress: true, stressTint: false, notes: true, tag: true,
+  theme: 'stanczyk', themeRotate: 'off', themeFavorites: [], themeCycle: [], galleryView: 'grid', cardStyle: 'theme', glass: 1, textSize: 1, ruFont: 'serif', uiDensity: 'cozy', stress: true, stressTint: false, notes: true, tag: true,
   flipAnim: 'flip', stackFx: true, reduceMotion: false, focusMode: false, homeWod: true, homeProg: true, homeQuests: true, homeToday: true, todayMin: 20, homeModes: true, homeTrainers: true, homeTab: 'modes', tabLabels: true, scrim: .5, accent: 'theme', highContrast: false,
   // motion and effects
   fx: true, fxQuality: 'auto', fxFps: 60, fxIntensity: 1, fxParallax: true, fxTilt: false, fxDrift: true, fxParticles: true, fxDensity: 1, fxWarp: true, fxLight: true, fxFog: true, fxGrain: true, fxVignette: true,

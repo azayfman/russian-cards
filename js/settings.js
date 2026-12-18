@@ -3,6 +3,7 @@ import { $, $$, esc, ic, plain } from './util.js';
 import { S, DEF } from './store.js';
 import { tog, seg, step, range, sel, act, currentTheme, sheet, sheetHead } from './ui.js';
 import { ACCENTS, available } from './themes.js';
+import { rotationLabel } from './paintings.js';
 import { SOUND_PACKS, AMBIENCES, ruVoices } from './audio.js';
 import { numKinds } from './drills.js';
 import { labRows } from './lab.js';
@@ -20,10 +21,10 @@ const info = (t, d, icon = 'info') => `<div class="row"><i class="lead">${ic(ico
 const fsrs = () => S.algo === 'fsrs';
 export const SECTIONS = () => [
   ['Painting and look', 'palette', () => { const t = currentTheme(); return [
-    `<button class="row" data-act="themes"><i class="lead" style="background:url(themes/${t.id}/thumb.webp) center/cover;width:54px;height:40px;border-radius:9px"></i><span>${esc(t.name)}<small>${esc(t.artist)} · ${available().length} paintings to choose from</small></span>${ic('next')}</button>`,
+    `<button class="row" data-act="themes"><i class="lead" style="background:url(themes/${t.id}/thumb.webp) center/cover;width:54px;height:40px;border-radius:9px"></i><span>${esc(t.name)}<small>${esc(t.artist)} · ${available().length} works · Browse gallery</small></span>${ic('next')}</button>`,
     act('gaze', 'Just look at it', 'Hide everything and watch the painting move', { icon: 'eye' }), act('art', 'About this painting', 'See the whole canvas and read its story', { icon: 'image' }),
     iconRow(),
-    seg('themeRotate', 'Change the painting', 'A different painting from the gallery', [['off', 'Never'], ['daily', 'Every day'], ['open', 'Each launch']]),
+    seg('themeRotate', 'Change the painting', rotationLabel() + ' · Heart paintings in the gallery to set the rotation', [['off', 'Never'], ['daily', 'Every day'], ['open', 'Each launch']]),
     sel('cardStyle', 'Card material', 'What flashcards are made of', [['theme', 'Chosen by the painting'], ['parchment', 'Parchment'], ['glass', 'Frosted glass'], ['ink', 'Ink black'], ['plain', 'Plain white']]),
     `<div class="row col"><span>Accent color<small>Buttons, highlights and progress</small></span><div class="sws" style="justify-content:flex-start"><button class="${S.accent === 'theme' ? 'on' : ''}" style="background:conic-gradient(#e2b25a,#d24a3a,#4a9be0,#3fb27a,#e2b25a)" data-act="set" data-k="accent" data-v="theme" data-t="swatch" aria-label="From the painting"></button>${Object.keys(ACCENTS).map(a => `<button class="${S.accent === a ? 'on' : ''}" style="background:${ACCENTS[a]}" data-act="set" data-k="accent" data-v="${a}" data-t="swatch" aria-label="${a}"></button>`).join('')}</div></div>`,
     seg('glass', 'Frosted panels', 'Blur the painting behind panels. Heavy costs battery', [[0, 'Off'], [1, 'Light'], [2, 'Heavy']]), rg('scrim', 'Dim the painting behind text'),

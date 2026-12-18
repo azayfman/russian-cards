@@ -30,7 +30,8 @@ Cards, search, examples, adaptive practice, the mistake notebook, exams, progres
 - **Exam prep.** Select a lesson, set the date and practice untested words, spelling, listening or weak grammar. The readiness estimate combines scheduled recall (40%), accuracy across the four skills (30%) and test answers (30%). A timed test allows about 30 seconds per item. Class tests require an accepted answer in either language. The typo allowance applies only in practice.
 - **Your own app icon.** Settings → Painting and look → App icon: choose any picture from the photo library or the files, move and zoom it inside the square, and it becomes the icon. An iPhone takes an icon's picture at the moment the app is added to the Home Screen, so the photo is chosen in Safari first and the app added afterwards; the screen explains the steps.
 - **A course map.** Every lesson has its word list, verbs, grammar notes and example phrases written for this app, its own study session and its own test with a countdown to test day.
-- **Forty painting themes.** Each painting is drawn with depth parallax, slow drift, weather, light and particles, and has its own colors, synthesized sound pack and soundscape. Everything can be switched off piece by piece.
+- **Painting gallery.** Browse 102 themes in the compact grid or list. Search by title, artist, style, century, date or subject. Try “Ван Гог”, “Monet”, “19th century” or “winter”. Tap a heart to save a favorite. Under *Change painting*, choose *Each launch* to shuffle through your favorites or *Every day* to rotate once per study day. With one favorite the app uses that work, and with none it uses the whole gallery. Choose *Never* to keep the painting you selected. The gallery and favorites work offline.
+- **Painting effects.** Each painting is drawn with depth parallax, slow drift, weather, light and particles, and has its own colors, synthesized sound pack and soundscape. Everything can be switched off piece by piece.
 - **Progress.** Streak with freezes, daily quests, ranks from рядовой to маршал, achievements, activity heat map, forecast, recall statistics.
 
 ## Backups and optional device sync
@@ -49,7 +50,8 @@ If a sync is interrupted, retry it. Local progress already merged stays on the d
 - Vocabulary follows the word lists of the DLI Russian Basic Course textbooks. Example sentences, grammar notes, drill sentences, reading passages and their questions were written for this app; the people, towns and events in the passages are invented.
 - Verb, noun and adjective tables, and many stress marks: [OpenRussian.org](https://en.openrussian.org) (CC BY-SA 4.0).
 - Recordings of words: volunteers of [Lingua Libre](https://lingualibre.org) and Wikimedia Commons, each under the licence its speaker chose (CC BY-SA, CC BY or CC0). `audio/SOURCES.txt` lists every file, its speaker and its licence.
-- Paintings: public-domain works by John Martin, Jan Matejko, Ivan Aivazovsky, Ivan Shishkin, Arkhip Kuindzhi, Viktor Vasnetsov, Mikhail Vrubel, Isaac Levitan, Ilya Repin, Vasily Surikov, Vasily Vereshchagin, Karl Bryullov, Boris Kustodiev, Nicholas Roerich, Wassily Kandinsky, Vasily Polenov, Ivan Kramskoi and Andrei Rublev, from Wikimedia Commons and museum scans. Several themes are reworkings of *Stańczyk* and *Pandemonium*.
+- The expanded gallery includes 60 additional paintings and two woodblock prints. See the [artwork credits](themes/SOURCES.md) for each Wikimedia Commons file and its public domain or CC0 designation.
+- The original gallery includes public-domain works by John Martin, Jan Matejko, Ivan Aivazovsky, Ivan Shishkin, Arkhip Kuindzhi, Viktor Vasnetsov, Mikhail Vrubel, Isaac Levitan, Ilya Repin, Vasily Surikov, Vasily Vereshchagin, Karl Bryullov, Boris Kustodiev, Nicholas Roerich, Wassily Kandinsky, Vasily Polenov, Ivan Kramskoi and Andrei Rublev, from Wikimedia Commons and museum scans. Several themes are reworkings of *Stańczyk* and *Pandemonium*.
 - Fonts: Alegreya, Alegreya Sans, Inter, Rubik and Caveat (SIL Open Font License).
 
 ## Building
@@ -73,5 +75,6 @@ The other scripts in `tools/` rebuild the data from its sources and are only nee
 | `tools/test/srs.test.mjs` | Checks the scheduler and the data (`node tools/test/srs.test.mjs`) |
 | `tools/test/study.test.mjs` | Checks grading, checkpoints, skills, exam prep, adaptive practice and simulated two-device sync (`node tools/test/study.test.mjs`) |
 | `tools/test/offline.test.mjs` | Checks the generated service worker against the local files with simulated network failure (`node tools/test/offline.test.mjs`) |
+| `tools/test/gallery.test.mjs` | Checks the gallery catalog, offline artwork files, search, filters and rotation (`node tools/test/gallery.test.mjs`) |
 | `tools/test/syntax.mjs` | Parses every script as a module, which `node --check` alone does not do (`node tools/test/syntax.mjs`) |
 | `tools/test/live.mjs` | Opens the published site in a headless browser, waits for the offline copy, then reloads it with the network off (`node tools/test/live.mjs`) |
