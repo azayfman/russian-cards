@@ -33,6 +33,10 @@ export const DEF = {
   // texts: sentence drills, quick reads, analysis
   labScope: 'cur', labCur: 0, labL: [], labN: 20, labInput: 'choose', labEn: 'always', labHint: true, labRule: 'wrong', labTagFirst: false, labRetry: true, labSay: false, labCount: true,
   labQN: 10, labQFeed: 'each', labStrike: true, labHalf: false, labGloss: 'after', labAskEn: 'ask', labTimer: false, labFont: 1, labSrc: 'lesson', labLevel: 'x1', labLLevel: 'x1', labPlays: 0, labSlow: false, labHear: false, labSched: true, labExamMin: 60,
+  // dictionary mode (js/orus.js)
+  src: 'course',
+  // translation mode (js/translate.js)
+  trDir: 'mix',
   // data
   backupDays: 7,
 };

@@ -1,5 +1,6 @@
 // The Texts section: sentence drills, quick reads and reading analysis. Its progress is kept apart from the cards.
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, dkey, fmtSec, fmtN, pct, CUT } from './util.js';
+import { trLabRow } from './translate.js';
 import { S, ST, META, save, setS, logDay } from './store.js';
 import { REV, THEM0, CUSTOM0, lessonName } from './data.js';
 import { levels, stage, moveStage, sentenceKey, explain } from './adaptive.js';
@@ -242,6 +243,7 @@ export function renderLab() {
   <section class="hero" style="margin-top:12px"><div class="hgrid"><div><h2>Sentence drills</h2><p class="sub">Fill in the ending or the verb form. ${sT ? `${fmtN(sT - sD)} of ${fmtN(sT)} still new` : 'No sentences for this lesson yet'}</p></div>${ring(sT ? sD / sT : 0, 'done')}</div>
    <div class="cta"><button class="btn w" data-act="labGo" data-m="fill"${sT ? '' : ' disabled'}>${ic('play', 'fill')}Start</button><button class="btn g" data-act="labTopics"${sT ? '' : ' disabled'}>Grammar points</button></div></section>
   <button class="panel deckrow" data-act="labGo" data-m="fill" data-adaptive="1" style="margin-top:10px"><div><b>Adaptive sentences</b><small>Six levels from choosing to dictation and translation</small></div>${ic('next')}</button>
+  ${trLabRow()}
   ${sm ? `<button class="panel deckrow" data-act="labGo" data-m="fill" ${dueN ? 'data-due="1"' : 'data-redo="1"'} style="margin-top:10px"><div><b>${dueN ? `${dueN} missed sentence${dueN > 1 ? 's are' : ' is'} due again` : `${sm} missed sentence${sm > 1 ? 's' : ''}`}</b><small>${dueN ? `They return after 1, 3 and 7 days until they stick${sm > dueN ? ` · ${sm - dueN} more waiting` : ''}` : S.labSched ? `${nextDue()} Tap to go over them now` : 'Go over the ones you got wrong'}</small></div>${ic('repeat')}</button>` : ''}
   <h2 class="sec"><span>Reading</span></h2>
   <div class="modes"><button class="mode" data-act="labGo" data-m="quick"${qT ? '' : ' disabled'}><i>${ic('zap')}</i><b>Quick read</b><small>${qT ? `A short text, one hard question · ${qT - qD} of ${qT} new` : 'None for this lesson yet'}</small></button>

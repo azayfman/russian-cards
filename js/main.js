@@ -25,9 +25,12 @@ import { COACH_ACT } from './coach.js';
 import { mergeStages } from './adaptive.js';
 import { mergeEvidence } from './learning.js';
 import { TODAY_ACT, todayHooks } from './today.js';
+import { OR_ACT, orBoot, orExport, orImport, orReset } from './orus.js';
+import { TR_ACT, trHooks, trBusy, trExport, trImport, trReset } from './translate.js';
 
 VIEWS.cards = renderCards; VIEWS.stats = renderStats; VIEWS.set = renderSettings; VIEWS.lab = renderLab;
 labHooks.refresh = refreshView; labHooks.tab = () => TAB;
+trHooks.refresh = refreshView; trHooks.tab = () => TAB;
 hooks.refresh = refreshView; hooks.openCard = openCard; hooks.openDeck = openDeck;
 // Run the same session again: the same cards (rebuilt when the session knows how), freshly shuffled for the quiz modes.
 // Restarting half-way keeps the same cards; Again after the end draws afresh.
@@ -120,6 +123,8 @@ async function importData(txt, replace, syncing=false) {
   if (replace) delete META.evidence;
   mergeEvidence(m.evidence); mergeStages(m.stages);
   if (obj(j.lab)) labImport(j.lab, replace); else if (replace) labReset();
+  if (obj(j.tr)) trImport(j.tr, replace); else if (replace) trReset();
+  if (obj(j.or)) orImport(j.or, replace); else if (replace) orReset();
   if (typeof j.icon === 'string') await iconImport(j.icon, !replace); else if (replace && j.icon === null) iconClear();      // the app icon travels with a backup; merging keeps an icon this device already has
   save('both'); flush(); if (syncing) {refreshView();return;} applyTheme(true); applySettings(); closeSheet(); refreshView(); toast('Backup imported', n + ' card records', 'check'); sfx('done');
 }
@@ -225,13 +230,13 @@ const ACT = {
   testSounds() { const seq = ['tap', 'on', 'off', 'flip', 'good', 'easy', 'hard', 'again', 'wrong', 'pop', 'combo', 'ach', 'done']; seq.forEach((n, i) => setTimeout(() => sfx(n, i), i * 520)); },
   audioCredits() { creditsSheet(); },
   markBefore(el) { confirmTap(el, () => { const ids = earlier(); markKnown(ids, true); toast(ids.length + ' words marked as known', 'Lessons before ' + lessonLabel(S.cur), 'check'); sfx('done'); }); },
-  async export() { let rows = []; try { rows = await readLog(); } catch (e) { } doExport(JSON.stringify({ ...ST, revlog: rows, lab: labExport(), icon: iconExport(), exported: new Date().toISOString() }), 'russian-cards-backup-' + dkey() + '.json', 'Backup'); },
+  async export() { let rows = []; try { rows = await readLog(); } catch (e) { } doExport(JSON.stringify({ ...ST, revlog: rows, lab: labExport(), tr: trExport(), or: orExport(), icon: iconExport(), exported: new Date().toISOString() }), 'russian-cards-backup-' + dkey() + '.json', 'Backup'); },
   exportDeck() { doExport(deckCards().map(c => plain(c.ru) + '\t' + c.en).join('\n'), 'russian-deck.txt', 'Deck as text'); },
   copyEx(el) { const t = $('#exta'), bk = !!el.dataset.bk; try { navigator.clipboard.writeText(t.value).then(() => { if (bk) setS('lastBackup', Date.now()); toast('Copied', bk ? 'Paste it somewhere outside this phone' : '', 'check'); }, () => { t.select(); toast('Select all and copy', '', 'info'); }); } catch (e) { t.select(); } },
   import() { sheet(`${sheetHead('Import a backup')}<input type="file" id="impf" accept=".json,application/json,text/plain" class="inp" style="padding:10px"><div class="mod">Or paste the backup text</div><textarea class="inp" id="impt" style="min-height:140px"></textarea><div class="frow" style="margin-top:10px"><button class="btn s" data-act="impGo" data-r="1">Replace all</button><button class="btn p" data-act="impGo">Merge</button></div><p class="note">Merge keeps whichever record is newer for each card.</p>`); },
   impGo(el) { const f = $('#impf').files[0], r = !!el.dataset.r; if (f) f.text().then(t => importData(t, r)); else importData($('#impt').value, r); },
   resetDeck(el) { confirmTap(el, () => { resetCards(deckCards().map(c => c.id)); toast('Deck progress reset'); refreshView(); }); },
-  resetAll(el) { confirmTap(el, async () => { ST.cards = {}; resetMeta(); await clearLog(); labReset(); save('both'); toast('All progress reset'); refreshView(); }); },
+  resetAll(el) { confirmTap(el, async () => { ST.cards = {}; resetMeta(); await clearLog(); labReset(); trReset(); orReset(); save('both'); toast('All progress reset'); refreshView(); }); },
   resetSet(el) { confirmTap(el, () => { resetSettings(['lessons', 'types', 'cur', 'seen', 'lastBackup', 'exams']); applyTheme(true); applySettings(); refreshView(); refreshSection(); toast('Settings restored'); }); },
   async offline(el) {
     if (el.disabled) return;
@@ -256,13 +261,14 @@ const ACT = {
   wgo() { const know = $('#wknow').classList.contains('on'); S.cur = +$('#wcur').value || S.cur; S.lessons = [S.cur]; S.types.c = $('#wverb').classList.contains('on'); S.ambience = $('#wamb').classList.contains('on'); if (know) markKnown(earlier(), true); S.seen = 1; save('both'); closeSheet(); sfx('done'); confetti(70); ambience(); },
 };
 Object.assign(ACT, CONTRAST_ACT, COACH_ACT, LAB_ACT, ICON_ACT, TODAY_ACT);
+Object.assign(ACT, OR_ACT, TR_ACT);
 // Refresh once when a learning step becomes due, even if Study stays open.
 let dueTimer;
 window.addEventListener('rc-next-due', e => {
   clearTimeout(dueTimer);
   if (Number.isFinite(e.detail)) dueTimer = setTimeout(() => todayHooks.refresh(), Math.min(2147483000, Math.max(100, e.detail - Date.now() + 100)));
 });
-todayHooks.refresh = () => { if (TAB === 'home' && !SES && !labBusy()) renderHome(); };
+todayHooks.refresh = () => { if (TAB === 'home' && !SES && !labBusy() && !trBusy()) renderHome(); };
 function onSet(k) {
   if (k.startsWith('lab')) labOnSet(k);
   if (SES && !SES.fin && RESTART_KEYS.has(k)) SES.restartOnClose = true;
@@ -329,6 +335,7 @@ async function boot() {
   pickTheme(); applyTheme(true); applySettings(); iconApply(); iconRestore();
   if (await restoreIfEmpty()) { location.reload(); return; }
   try { await loadData(); } catch (e) { $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
+  try { await orBoot(); } catch (e) { }
   if (!LESSONS().includes(S.cur)) S.cur = 18; S.lessons = S.lessons.filter(n => byL[n] || isCustom(n));
   const used = useFreezes(); if (used) celebQ.push({ froze: used, st: streak() });
   showTab('home'); prepSentences().catch(() => { });
@@ -340,7 +347,7 @@ async function boot() {
   let day = dkey(), away = 0;
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { away = Date.now(); return; }
-    const busy = !$('#ses').hidden || labBusy() || sheetOpen() || !$('#modal').hidden || document.body.classList.contains('gaze');
+    const busy = !$('#ses').hidden || labBusy() || trBusy() || sheetOpen() || !$('#modal').hidden || document.body.classList.contains('gaze');
     if (dkey() !== day) {
       day = dkey(); const used = useFreezes(); if (used) celebQ.push({ froze: used, st: streak() });
       if (S.themeRotate === 'daily' && !busy) { const was = S.theme; pickTheme(); if (S.theme !== was) { applyTheme(); applySettings(); } }

@@ -10,6 +10,7 @@ import { sheet, sheetUpdate, closeSheet, toast, tog, seg, act, sheetHead, applyT
 import { THEMES, THEME_GROUPS, available, themeById } from './themes.js';
 import { sfx, hap } from './audio.js';
 import { todayCard } from './today.js';
+import { trHome } from './translate.js';
 
 export let TAB = 'home';
 export const setTab = v => { TAB = v; };
@@ -55,6 +56,7 @@ export function renderHome() {
   <button class="panel deckrow" data-act="deck"><div><b>${S.lessons.length ? (rangeText(S.lessons) || '') + (S.lessons.some(isCustom) ? (rangeText(S.lessons) ? ' + ' : '') + 'My cards' : '') : 'No lessons chosen'}</b><small>${typeText()} · ${deck.length} cards${S.extras ? ' · with “come across” words' : ''}${S.status !== 'all' ? ' · ' + STATUS.find(x => x[0] === S.status)[1].toLowerCase() + ' only' : ''}</small></div>${ic('sliders')}</button>
   ${S.homeModes || S.homeTrainers ? `<h2 class="sec"><span>Practice</span><button data-act="custom">Custom study</button></h2>${S.homeModes && S.homeTrainers ? `<div class="seg" style="margin-bottom:10px"><button class="${S.homeTab !== 'drills' ? 'on' : ''}" data-act="homeTab" data-v="modes">Study modes</button><button class="${S.homeTab === 'drills' ? 'on' : ''}" data-act="homeTab" data-v="drills">Trainers</button></div>` : ''}
   ${S.homeModes && (S.homeTab !== 'drills' || !S.homeTrainers) ? `<div class="modes">${MODE_INFO.map(m => { let d = m[2]; if (m[0] === 'match' && META.best['m' + S.matchPairs] != null) d = 'Best ' + fmtSec(META.best['m' + S.matchPairs]); if (m[0] === 'blitz' && META.best['b' + S.blitzSec]) d = 'High score ' + META.best['b' + S.blitzSec]; return `<button class="mode" data-act="start" data-m="${m[0]}"><i>${ic(m[3])}</i><b>${m[1]}</b><small>${d}</small></button>`; }).join('')}</div>` : `<div class="modes three">${DRILLS.map(m => `<button class="mode" data-act="start" data-m="${m[0]}"><i>${ic(m[3])}</i><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div>`}` : ''}
+  ${trHome()}
   ${wod && S.homeWod ? `<h2 class="sec"><span>Word of the day</span></h2><button class="panel wod" data-act="wod"><div><div class="w ru">${ruH(wod.ru)}</div><div class="m">${WOD.open ? esc(wod.en) : 'Tap to see what it means'}</div></div><span class="ibtn ghost">${ic('speaker')}</span></button>` : ''}
   ${rows && S.homeProg ? `<h2 class="sec"><span>Lesson progress</span><button data-act="tab" data-v="course">Course</button></h2><div class="panel lp">${rows}</div>` : ''}
   <button class="chip" data-act="gaze" style="display:flex;margin:22px auto 0;opacity:.9">${ic('eye')}${esc(th.name)} · ${esc(th.artist)}${th.year ? ', ' + th.year : ''}</button>`;
