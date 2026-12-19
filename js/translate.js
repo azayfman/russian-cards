@@ -391,9 +391,9 @@ const freshText = st => st.total ? `${fmtN(st.fresh)} of ${fmtN(st.total)} still
 export function trLabRow() {      // the Texts screen, after the sentence drills
   try {
     if (!ready()) return ''; fixSet(); const st = scopeStats(), due = dueKeys().length, C = 2 * Math.PI * 42, p = st.total ? 1 - st.fresh / st.total : 0;
-    return `<section class="hero trhero" style="margin-top:10px"><div class="hgrid"><div><h2>Translation</h2><p class="sub">Type the whole sentence in the other language. ${freshText(st).replace(/^n/, 'N')}</p></div><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - clamp(p, 0, 1))}"/></svg><b><span>${Math.round(p * 100)}%<small>done</small></span></b></div></div>
-    <button class="trscope" data-act="trSetup"><span><b>${esc(scopeText())}</b><small>${dirText()} · ${S.trN} a round${due ? ` · ${due} due again` : ''}</small></span>${ic('sliders')}</button>
-    <div class="cta"><button class="btn w" data-act="trGo"${st.sent ? '' : ' disabled'}>${ic('play', 'fill')}Start</button>${due ? `<button class="btn g" data-act="trGo" data-due="1">${ic('repeat')}${due} due</button>` : '<button class="btn g" data-act="trSetup">Choose</button>'}</div></section>`;
+    return `<section class="hero trhero lcard"><h2>Translation</h2><p class="sub">Type the whole sentence in the other language · ${freshText(st)}</p>
+    <div class="cta"><button class="btn w" data-act="trGo"${st.sent ? '' : ' disabled'}>${ic('play', 'fill')}Start</button>${due ? `<button class="btn g" data-act="trGo" data-due="1">${ic('repeat')}${due} due</button>` : ''}<button class="btn g" data-act="trSetup" aria-label="Choose lessons and direction">${due ? ic('sliders') : 'Choose'}</button></div>
+    <button class="lnk" data-act="trSetup">${esc(scopeText())} · ${dirText()} · ${S.trN} a round ${ic('next')}</button></section>`;
   } catch (e) { return ''; }
 }
 export function trHome() {      // the Study screen, after the practice modes

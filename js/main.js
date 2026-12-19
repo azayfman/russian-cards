@@ -9,8 +9,8 @@ import { useFreezes, streak, celebQ, checkAch } from './game.js';
 import { SES, MODES, hooks, startSession, closeSession, quitSession, finish, flipCard, gradeCard, undo, pick, checkWrite, hint, kbPress, matchTap, blitzAns, testTF, sesMenu, showCeleb, showCur, updStressBtn, afterAnswer, announce, sbody, typeCheck, introNext, undoCore } from './session.js';
 import { DRILLS, prepDrill, prepSentences, stressTap, tileTap, tileBack, genderPick, buildTap, buildBack, recToggle, recPlay, speakGrade } from './drills.js';
 import { ROOT, sheet, sheetUpdate, closeSheet, closeSheets, sheetOpen, dropSheetHandler, modal, closeModal, toast, confirmTap, applyTheme, applySettings, currentTheme, setTilt, noMotion, sheetHead, confetti, tog, seg } from './ui.js';
-import { TAB, setTab, VIEWS, refreshView, renderHome, renderCourse, lessonHub, openDeck, deckUpd, customSheet, wodState, phraseSheet } from './views.js';
-import { BR, renderCards, brRows, brList, openCard, addCardSheet, newCustom, editCustom, deleteCustom, parseLines, bulkSheet, deckChoice, FLAGS } from './browse.js';
+import { TAB, setTab, VIEWS, refreshView, renderHome, renderCourse, lessonHub, openDeck, deckUpd, customSheet, wodState, phraseSheet, ordersSheet, trainersSheet } from './views.js';
+import { BR, renderCards, brRows, brList, openCard, addCardSheet, newCustom, editCustom, deleteCustom, parseLines, bulkSheet, deckChoice, FLAGS, filterSheet, filterUpd } from './browse.js';
 import { renderStats } from './stats.js';
 import { renderSettings, settingsSearch, SPEC, creditsSheet, sectionSheet, refreshSection, SECTIONS } from './settings.js';
 import { grammarSheet, grammarIndex, refSheet } from './grammar.js';
@@ -164,6 +164,7 @@ const ACT = {
   tab(el) { if (TAB === el.dataset.v) { window.scrollTo({ top: 0, behavior: noMotion() ? 'auto' : 'smooth' }); return; } showTab(el.dataset.v); sfx('tab'); hap(); },
   ...GALLERY_ACT,
   themes() { themeSheet(refreshView); }, art() { artSheet(); },
+  orders() { ordersSheet(); }, trainers() { trainersSheet(); },
   gaze() { closeSheets(); const t = currentTheme(); $('#gazecap').innerHTML = esc(t.name) + '<small>' + esc(t.artist) + (t.year ? ', ' + t.year : '') + ' · tap anywhere to return</small>'; document.body.classList.add('gaze'); $('#gaze').hidden = false; sfx('theme'); },
   ungaze() { document.body.classList.remove('gaze'); $('#gaze').hidden = true; sfx('close'); refreshView(); },
   theme(el) { const id = el.dataset.id; if (S.theme === id) return; S.themePickDay = dkey(); setS('theme', id); (META.tot.themes ??= {})[id] = 1; applyTheme(); applySettings(); markActiveTheme(); sfx('theme'); hap('ok'); announce(checkAch(false)); },
@@ -210,7 +211,8 @@ const ACT = {
   cknown(el) { markKnown([el.dataset.id]); toast('Marked as known', '', 'check'); sfx('good'); openCard(el.dataset.id, true); }, creset(el) { confirmTap(el, () => { resetCards([el.dataset.id]); toast('Progress reset for this card'); sfx('seg'); openCard(el.dataset.id, true); }); },
   cdue(el) { reschedule(el.dataset.id, +el.dataset.d); toast(+el.dataset.d ? 'Moved a week out' : 'Due today', '', 'clock'); sfx('seg'); openCard(el.dataset.id, true); },
   cedit(el) { addCardSheet(el.dataset.id); }, cdel(el) { confirmTap(el, () => { deleteCustom(el.dataset.id); closeSheet(); toast('Card deleted'); }); },
-  brMore() { BR.limit += 100; brRows(); }, brSort(el) { BR.sort = el.dataset.v; BR.limit = 60; $$('[data-act=brSort]').forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); }); sfx('seg'); hap(); brRows(); }, addCard() { addCardSheet(); }, brBulk() { bulkSheet(); },
+  brMore() { BR.limit += 100; brRows(); }, brSort(el) { BR.sort = el.dataset.v; BR.limit = 60; sfx('seg'); hap(); brRows(); filterUpd(); }, addCard() { addCardSheet(); }, brBulk() { bulkSheet(); },
+  brFilter() { filterSheet(); }, brClear() { Object.assign(BR, { lesson: 'deck', type: 'all', status: 'all', sort: 'book', limit: 60 }); sfx('seg'); renderCards(); },
   addOne() { if (!$('#acr').value.trim() || !$('#ace').value.trim()) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } const d = deckChoice(); if (d == null) return;
     // custom-cards#5: a word that is already a card (the course's or one of yours) is named first; a second tap adds it anyway
     const key = norm(headword($('#acr').value.replace(/['’`]/g, ''))), btn = $('#spc [data-act=addOne]');
@@ -311,6 +313,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'brL') { BR.lesson = t.value; BR.limit = 60; brRows(); } else if (t.id === 'brT') { BR.type = t.value; BR.limit = 60; brRows(); } else if (t.id === 'brS') { BR.status = t.value; BR.limit = 60; brRows(); }
+  if (t.id === 'brL' || t.id === 'brT' || t.id === 'brS') filterUpd();
   else if (t.id === 'examdate') { const n = t.dataset.n; setExamDate(n,t.value); sfx('on'); toast(t.value ? 'Test date saved' : 'Test date cleared', t.value ? 'The Study screen counts down to it in the last 30 days' : '', 'calendar'); }
   else if (t.tagName === 'SELECT' && t.dataset.k) { setS(t.dataset.k, t.dataset.num ? +t.value : t.value); sfx('seg'); onSet(t.dataset.k); if (t.dataset.k === 'voice') ACT.testVoice(); if (t.dataset.k === 'soundPack') sfx('done'); }
   else if (t.tagName === 'INPUT' && t.type !== 'range' && t.dataset.k && (t.dataset.k === 'steps' || t.dataset.k === 'relearnSteps')) { const U = { s: 1 / 60, m: 1, h: 60, d: 1440 }, v = t.value.trim().split(/[\s,;]+/).map(x => { const m = /^(\d+(?:\.\d+)?)\s*(s|sec|m|min|h|hr|d|day)?s?$/i.exec(x); return m ? Math.round(+m[1] * U[(m[2] || 'm')[0].toLowerCase()] * 100) / 100 : NaN; }).filter(x => x > 0 && x < 10000).join(' '); if (v) setS(t.dataset.k, v); else toast('Use minutes between spaces', 'For example 1 10, or 1m 10m 1d', 'info'); t.value = S[t.dataset.k]; }

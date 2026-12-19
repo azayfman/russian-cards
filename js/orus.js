@@ -449,6 +449,7 @@ export const OR_ACT = {
     // Never under an open session (the switch can still take keyboard focus there): its words would stop being cards, and the
     // rest of its answers would not be saved.
     const to = el.dataset.v === 'or'; if (to === orOn() || SWITCHING || SES) return; sfx('seg'); hap();
+    if (el.closest && el.closest('#sheet')) closeSheets();      // switched from the deck drawer: the screen changes under it
     if (!to) { leave(); setSrc('course'); return hooks.refresh(); }
     SWITCHING = true; el.textContent = 'Opening…'; setSrc('or'); const ok = await enter(); SWITCHING = false;
     if (!ok) { setSrc('course'); toast('The dictionary is not on this device yet', 'Open the app online once and it is saved for good', 'info'); return hooks.refresh(); }

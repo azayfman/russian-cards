@@ -1,0 +1,81 @@
+/* The 2026-12 clean-up: fewer things on each screen, one main action per card, more room between sections.
+   Loaded after app.css (and before wide.css), so these rules win where they overlap. */
+
+/* section headings: a little more air above, so the screen reads as a few groups instead of a stack */
+.sec{margin-top:28px}
+
+/* Study: the one card, what is ready and the plan with its Start button */
+.hero.tday{display:flex;flex-direction:column;gap:0}
+.hero.tday>.hgrid{padding-bottom:16px}
+.hero.tday .cta{margin-top:12px}
+.tph{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);font:700 12.5px var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.chip.sm{min-height:32px;padding:5px 11px;font-size:13px;letter-spacing:0;text-transform:none}
+.chip.sm .ic{width:14px;height:14px}
+.lnk{font:600 13.5px var(--fb);letter-spacing:0;text-transform:none;color:var(--acc);padding:6px 2px}
+.hero.tday .tsteps{position:relative;gap:4px;margin-bottom:14px}
+.hero.tday .tstep{position:relative;min-height:48px;padding:6px 8px 6px 0;border-radius:12px}
+.tstep.pick{grid-template-columns:30px minmax(0,1fr) 20px!important}
+.tsgo{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;border-radius:12px;color:var(--faint);background:none}
+.tsgo:active{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.tsgo .ic{width:18px;height:18px}
+.hero.tday .note{position:relative;margin:0 0 10px}
+.hero.tday .frow,.hero.tday .tdone,.hero.tday>.btn{position:relative}
+/* the offline line speaks up only when something needs attention */
+#home-offline[data-state=ready]{display:none}
+
+/* the two rows under it: the day's orders and the deck */
+.homerows{margin-top:14px}
+.homerows .row b{font:600 14px var(--fb);color:var(--mute)}
+
+/* practice modes: small tiles, four to a row */
+.mtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mtile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:12px 4px 10px;min-height:86px;border-radius:var(--r2);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow2);text-align:center;transition:transform var(--tap)}
+.mtile:active{transform:scale(.94)}
+.mtile i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.mtile i .ic{width:20px;height:20px}
+.mtile b{font:600 12.5px/1.15 var(--fb);color:var(--ink)}
+@media (max-width:350px){.mtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Texts: the lessons as a chip under the title, two cards with one Start each, then plain rows */
+.scopechip{margin:-6px 2px 14px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.scopechip .ic:last-child{width:14px;height:14px;opacity:.7}
+.hero.lcard{margin-top:12px}
+.hero.lcard h2{position:relative}
+.hero.lcard .sub{position:relative}
+.hero.lcard .cta{margin-top:14px}
+.hero.lcard>.lnk{position:relative;display:inline-flex;align-items:center;gap:4px;margin-top:12px;padding:4px 0;text-align:left;font-size:13.5px}
+.hero.lcard>.lnk .ic{width:14px;height:14px}
+
+/* Cards: the search field with one button beside it; the filters in words when any is set */
+.srow{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.srow .search{flex:1;margin:0}
+.srow .ibtn{flex:none;width:52px;height:52px}
+.fline{margin:-4px 4px 12px;font:500 13.5px/1.4 var(--fb);color:var(--mute);text-shadow:var(--halo)}
+.fline .lnk{margin-left:6px}
+.fgrid{display:grid;gap:8px}
+.fgrid select{width:100%}
+
+/* Course: each lesson in two lines, a little tighter */
+.lnode{padding:10px 14px 10px 10px;gap:12px;grid-template-columns:48px minmax(0,1fr) auto}
+.lnode .orb{width:48px;height:48px}
+.lnode .orb b{font-size:16px}
+.lnode p{margin-top:3px}
+.lnode p .ru{font-size:inherit}
+.modhead{margin-top:30px}
+
+/* Progress: detail that most visits do not need folds away under a plain heading */
+details.more{margin-top:24px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow2);padding:0 14px}
+details.more>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:54px;font:600 16px var(--fb);color:var(--ink);cursor:pointer}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+details.more[open]>summary::after{transform:rotate(-135deg)}
+details.more[open]{padding-bottom:14px}
+details.more .sec:first-of-type{margin-top:6px}
+details.more .panel,details.more .grp{box-shadow:none}
+
+/* the card drawer: star and flag as two small square buttons beside Listen and Slowly */
+.chip.icon{width:40px;padding:0;justify-content:center}
+.chip.icon .ic{width:17px;height:17px}
+.mtile .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mtile{position:relative}
+.mtile[hidden]{display:none}

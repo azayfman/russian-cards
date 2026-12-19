@@ -10,7 +10,7 @@ import { SES, startSession, updHead } from './session.js';
 import { celebQ, lastRun, questEvent } from './game.js';
 import { labToday, labStart, labBusy } from './lab.js';
 import { trBusy } from './translate.js';
-import { modal, closeModal, toast } from './ui.js';
+import { modal, closeModal, toast, sheet, closeSheet, sheetHead } from './ui.js';
 import { sfx, hap } from './audio.js';
 
 export const todayHooks = { refresh() { } };
@@ -88,7 +88,8 @@ function awayNote(t) {
   const q = queue(), due = q.learn.length + q.rev.length, past = Object.keys(S.exams || {}).filter(n => S.exams[n] >= r.day && new Date(S.exams[n] + 'T23:59:59') < new Date());
   return `<p class="note">Welcome back. ${r.streak >= 3 ? `Your ${r.streak}-day streak ended after ${plural(r.gap - 1, 'missed day')}. ` : ''}${due ? `${due} card${due > 1 ? 's are' : ' is'} waiting; a 10-minute plan is a good start.` : 'A 10-minute plan is a good start.'}${past.length ? ` The Lesson ${past.map(n => esc(lessonLabel(+n))).join(', ')} test date has passed: set the next one in Exam prep.` : ''}</p>`;
 }
-export function todayCard() {
+// The Study screen's one card: `head` (what is ready, the day's ring) above the plan, and one button to start it.
+export function todayCard(head = '') {
   if (S.homeToday === false) return ''; probe();
   let t = saved(); recheck(t); t = saved();
   const min = mins(), steps = t ? t.steps : INFO ? plan(min, INFO.none ? null : INFO) : null, next = t && t.steps.find(s => !s.done), all = !!t && !next, L = logDay();
@@ -100,12 +101,13 @@ export function todayCard() {
     : `<div class="tdone">${ic('check')}Done for today</div>${soon ? `<p class="note" style="text-align:center">The words you just learned come back at ${soon} for a second look.</p>` : ''}`)
     : steps && steps.length ? `<div class="frow"><button class="btn p" data-act="todayGo">${ic('play', 'fill')}${t ? (sResume(next) ? 'Resume ' : t.steps.some(s => s.done) ? 'Go on with ' : 'Start ') + low(NAME[next.k]) : 'Start · about ' + planMinutes(steps) + ' minutes'}</button>${t ? `<button class="btn s sm" data-act="todaySkip" aria-label="Skip ${esc(low(NAME[next.k]))} today">Skip</button>` : ''}</div>` : '';
   const state = s => s.done ? 'done' : s === next ? 'next' : 'to do';
-  return `<h2 class="sec"><span>Today</span>${t ? `<button data-act="todayNew">${all ? 'Plan another' : 'Start over'}</button>` : ''}</h2><div class="panel tday">${awayNote(t)}
+  return `<section class="hero tday">${head}<div class="tph"><span>Today’s plan</span>${t ? `<button class="lnk" data-act="todayNew">${all ? 'Plan another' : 'Start over'}</button>` : `<button class="chip sm" data-act="todayLen" aria-label="Plan length: ${min} minutes. Change it">${ic('clock')}${min} min</button>`}</div>${awayNote(t)}
   ${!t && L.n && L.n >= S.goal ? `<p class="note">${L.n} answers today, past your goal. This plan is extra.</p>` : ''}
-  ${t ? '' : `<div class="seg" role="group" aria-label="Minutes for today">${MINS.map(m => `<button class="${m === min ? 'on' : ''}" data-act="todayMin" data-v="${m}" aria-pressed="${m === min}">${m} min</button>`).join('')}</div>`}
-  ${!steps ? '<p class="note">Putting today together…</p>' : !steps.length ? '<p class="note">Nothing is waiting today. Choose lessons for your deck, or open Texts.</p>' : `<div class="tsteps" role="list">${steps.map((s, i) => { const txt = s.done && s.res ? s.res : s.count ? `${s.count} of ${s.total} answered` : s.sub, pick = !s.done && s !== (next || steps[0]) && !all ? `<button class="chip" data-act="todayPick" data-i="${i}" aria-label="Do ${esc(low(NAME[s.k]))} now">Now</button>` : ''; return `<div class="tstep${s.done ? ' done' : s === next ? ' now' : ''}" role="listitem"${s === next ? ' aria-current="step"' : ''}${pick ? ' style="grid-template-columns:30px minmax(0,1fr) auto"' : ''} aria-label="Step ${i + 1}, ${NAME[s.k]}, ${state(s)}: ${esc(txt)}"><i>${s.done ? ic('check') : i + 1}</i><div><b>${NAME[s.k]}</b><small>${esc(txt)}</small></div>${pick}</div>`; }).join('')}</div>`}
-  ${tail}</div>`;
+  ${!steps ? '<p class="note">Putting today together…</p>' : !steps.length ? '<p class="note">Nothing is waiting today. Choose lessons for your deck, or open Texts.</p>' : `<div class="tsteps" role="list">${steps.map((s, i) => { const txt = s.done && s.res ? s.res : s.count ? `${s.count} of ${s.total} answered` : s.sub, pick = !s.done && s !== (next || steps[0]) && !all; return `<div class="tstep${s.done ? ' done' : s === next ? ' now' : ''}${pick ? ' pick' : ''}" role="listitem"${s === next ? ' aria-current="step"' : ''} aria-label="Step ${i + 1}, ${NAME[s.k]}, ${state(s)}: ${esc(txt)}"><i>${s.done ? ic('check') : i + 1}</i><div><b>${NAME[s.k]}</b><small>${esc(txt)}</small></div>${pick ? `<button class="tsgo" data-act="todayPick" data-i="${i}" aria-label="Do ${esc(low(NAME[s.k]))} now">${ic('next')}</button>` : ''}</div>`; }).join('')}</div>`}
+  ${tail}</section>`;
 }
+// The plan's length, from a short list (a chip on the card, not four buttons on the screen).
+function lenSheet() { const m = mins(); sheet(`${sheetHead('Length of today’s plan', '')}<div class="grp">${MINS.map(v => `<button class="row" data-act="todayMin" data-v="${v}" aria-pressed="${v === m}"><span>About ${v} minutes</span>${v === m ? ic('check') : ''}</button>`).join('')}</div><p class="note">The plan takes what is due first, then sentences and something to read, to fill the time.</p>`); }
 const sResume = s => s.count || s.picks;
 // A resumed step's header counts from what the step already holds: 6/20, not 0/14.
 function resumeHead(s) { if (!SES || !s.count) return; SES.total += s.count; SES.cleared += s.count; updHead(); }
@@ -167,7 +169,8 @@ window.addEventListener('rc-closed', e => {
   setTimeout(tick, 420);
 });
 export const TODAY_ACT = {
-  todayMin(el) { const v = +el.dataset.v; if (!MINS.includes(v)) return; setS('todayMin', v); sfx('seg'); hap(); todayHooks.refresh(); },
+  todayLen() { lenSheet(); },
+  todayMin(el) { const v = +el.dataset.v; if (!MINS.includes(v)) return; setS('todayMin', v); sfx('seg'); hap(); if (el.closest('#sheet')) closeSheet(true); todayHooks.refresh(); },
   todayGo() {
     closeModal(); let t = saved();
     if (!t) { const steps = INFO ? plan(mins(), INFO.none ? null : INFO) : []; if (!steps.length) return; META.td = t = { updated: Date.now(), d: dkey(), min: mins(), steps }; save(); }
