@@ -33,7 +33,7 @@ export const DEF = {
   hfFront: 3, hfBack: 3, hfEn: true, hfRepeat: 1, hfLoop: false,
   // texts: sentence drills, quick reads, analysis
   labScope: 'cur', labCur: 0, labL: [], labN: 20, labInput: 'adaptive', labEn: 'always', labHint: true, labRule: 'wrong', labTagFirst: false, labRetry: true, labSay: false, labCount: true,
-  labQN: 10, labQFeed: 'each', labStrike: true, labHalf: false, labGloss: 'after', labAskEn: 'ask', labTimer: false, labFont: 1, labSrc: 'lesson', labLevel: 'x1', labLLevel: 'x1', labPlays: 0, labSlow: false, labHear: false, labSched: true, labExamMin: 60,
+  labQN: 10, labQFeed: 'each', labStrike: true, labHalf: false, labGloss: 'after', labAskEn: 'ask', labTimer: false, labFont: 1, labSrc: 'lesson', labLevel: 'x1', labLLevel: 'x1', labPlays: 0, labSlow: false, labHear: false, labSched: true, labExamMin: 60, labExForward:false, labExStress:false, labExPlays:2, labDict:true,
   // dictionary mode (js/orus.js)
   src: 'course', orBands: ['f1'], orCats: ['noun', 'verb', 'adj', 'adv', 'pron', 'prep', 'num', 'phrase', 'other'], orLevels: ['none', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'], orSkip: true, orUsed: [], orGone: [], orSt: '', orRev: true,
   // translation mode (js/translate.js)
@@ -72,7 +72,14 @@ export function saneSet(set) {
   const o = {}; if (!isObj(set)) return o;
   for (const k of keysOf(set)) {
     const v = set[k], d = DEF[k];
-    if (!(k in DEF)) { if (k === 'remindAt' ? /^\d\d:\d\d$/.test(v) : k === 'backupNag' || k === 'themePickDay' ? DAY.test(v) : typeof v === 'boolean' || num(v) || (typeof v === 'string' && SAFE.test(v))) o[k] = v; continue; }
+    if (!Object.hasOwn(DEF,k)) {
+      // Only the optional fields written by the app may cross devices.
+      if ((k==='remindAt' && typeof v==='string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v)) ||
+          (['backupNag','themePickDay','storageNag'].includes(k) && typeof v==='string' && DAY.test(v)) ||
+          (k==='lastBackup' && num(v) && v>=0) ||
+          (k==='seen' && (typeof v==='boolean' || v===1 || v===0))) o[k]=v;
+      continue;
+    }
     if (Array.isArray(d)) { if (Array.isArray(v)) o[k] = v.filter(x => typeof d[0] === 'string' ? typeof x === 'string' && SAFE.test(x) : d.length ? num(x) : num(x) || (typeof x === 'string' && SAFE.test(x))); continue; }
     if (isObj(d)) {
       if (k === 'types' && isObj(v)) { o.types = {}; for (const t in DEF.types) o.types[t] = typeof v[t] === 'boolean' ? v[t] : DEF.types[t]; }
@@ -83,6 +90,56 @@ export function saneSet(set) {
     if (typeof v === 'number' ? isFinite(v) : typeof v !== 'string' || (CHOICES[k] ? CHOICES[k].includes(v) : k === 'voice' ? v.length <= 200 : SAFE.test(v))) o[k] = v;
   }
   return o;
+}
+// Rebuild checkpoints from data, never trusting nested IDs, answer maps or
+// arbitrary file paths from a backup. A rejected plan leaves other progress intact.
+export function saneToday(t) {
+  const lesson=n=>Number.isInteger(n) && n>0 && n<=109;
+  const validID=id=>typeof id==='string' && id.length<=300 && id.length>0 &&
+    !['__proto__','prototype','constructor'].includes(id);
+  const kinds=['cards','exam','skill','write','test','deep','hear','quick','hearq','fill','translate','reply'];
+  if (!isObj(t) || typeof t.d!=='string' || !DAY.test(t.d) || !Array.isArray(t.steps) ||
+      !t.steps.length || t.steps.length>30) return null;
+  const plan={d:t.d,min:[10,20,30,45].includes(t.min)?t.min:20,steps:[]};
+  if (num(t.elapsed) && t.elapsed>=0) plan.elapsed=Math.min(86400,t.elapsed);
+  if (num(t.updated)) plan.updated=Math.min(Date.now(),t.updated);
+  for (const k of ['fin','notified']) if (t[k]) plan[k]=1;
+  if (t.focus) {
+    const f=t.focus;
+    if (!lesson(f.n) || !['exam','mixed','lesson'].includes(f.mode) ||
+        typeof f.label!=='string' || f.mode!=='mixed' &&
+        !(Array.isArray(f.lessons) && f.lessons.length && f.lessons.length<=109 && f.lessons.every(lesson))) return null;
+    plan.focus={mode:f.mode,n:f.n,label:f.label.slice(0,110),lessons:f.mode==='mixed'?null:[...f.lessons]};
+  }
+  for (const s of t.steps) {
+    if (!isObj(s) || !kinds.includes(s.k) || typeof s.sub!=='string' ||
+        (s.n!=null && !(Number.isInteger(s.n) && s.n>=1 && s.n<=500))) return null;
+    const step={k:s.k,sub:s.sub.slice(0,400)};
+    if (s.n!=null) step.n=s.n;
+    if (s.done) step.done=1;
+    if (typeof s.res==='string') step.res=s.res.slice(0,400);
+    if (lesson(s.lesson)) step.lesson=s.lesson;
+    if (['read','write','listen','use'].includes(s.skill)) step.skill=s.skill;
+    if (s.ids!=null) {
+      if (!Array.isArray(s.ids) || s.ids.length>500 || !s.ids.every(validID)) return null;
+      step.ids=[...new Set(s.ids)];
+      step.answers={};
+      if (isObj(s.answers)) for (const id of keysOf(s.answers).slice(0,500)) {
+        if (validID(id) && [0,1].includes(s.answers[id])) step.answers[id]=s.answers[id];
+      }
+      step.count=Object.keys(step.answers).length;
+      step.correct=Object.values(step.answers).reduce((n,x)=>n+x,0);
+      step.total=step.count+step.ids.filter(id=>!Object.hasOwn(step.answers,id)).length;
+    }
+    if (s.passage) {
+      const {f,id,words,nq}=s.passage;
+      if (typeof f!=='string' || !/^[pl]x?\d+p?$/.test(f) || typeof id!=='string' || !/^[\w-]{4}$/.test(id)) return null;
+      step.passage={f,id,words:+words||0,nq:+nq||0};
+    }
+    if (Array.isArray(s.picks) && s.picks.length<=100) step.picks=s.picks.map(x=>[0,1,2,3].includes(x)?x:null);
+    plan.steps.push(step);
+  }
+  return plan;
 }
 const QUESTS = ['answers', 'row', 'new', 'minutes', 'typed', 'listen', 'accuracy', 'review', 'drill', 'match', 'forms', 'mature'];      // the quest ids game.js knows
 // own: this device's saved copy (fields other modules add are kept as they are). Otherwise a backup: known fields only, and
@@ -123,6 +180,7 @@ export function saneMeta(m, own) {
   }
   if (!own) for (const k of ['evidence', 'stages']) delete o[k];
   else for (const k of ['evidence', 'stages', 'td']) if (k in o && !isObj(o[k])) delete o[k];
+  if (own && o.td) o.td=saneToday(o.td);
   return o;
 }
 // A custom card as the app makes them (browse.js newCustom): an id of its own kind, the two sides, and a deck number of its own range
@@ -222,6 +280,25 @@ const evTime = e => Math.max(0, ...Object.values(isObj(e) ? e : {}).map(r => Arr
 })();
 export const S = ST.set, META = ST.meta;
 export const storageIssue = () => loadIssue;
+
+// Verify a local import using a fresh read of both journals. An in-memory
+// merge alone cannot tell us whether the browser accepted the writes.
+export function verifyProgress() {
+  flush();
+  if (!ready || storageFailing() || !ownsWriter() || mainDirty || cardsDirty) return false;
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const rows=(a,b)=>isObj(b) && Object.keys(a).length===Object.keys(b).length &&
+    keysOf(a).every(id=>same(a[id],b[id]));
+  const disk=readLS(LS);
+  if (disk?.v!==3 || !same(ST.custom,disk.custom) || !same(ST.decks,disk.decks) ||
+      !same(ST.set,disk.set) || !same(ST.del,disk.del)) return false;
+  if (!rows(ST.cards,keyed(LSC,'rc3cj').read(readLS(LSC)))) return false;
+  const ev=META.evidence;
+  if (!rows(ev?.cards || {},keyed('rc3v','rc3vj').read(readLS('rc3v')))) return false;
+  const meta=ev?.cards ? {...META,evidence:{...ev,cards:undefined}} : META;
+  return same(meta,disk.meta);
+}
+
 
 // ----- IndexedDB (review log + mirror)
 // A request that never answers (an old WebKit fault) must not hang start-up, export or sync: each gives up after a few seconds.

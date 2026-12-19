@@ -28,7 +28,7 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; }, eq = (a, b, m) => { a
 const until = async (f, ms = 15000) => { const t0 = Date.now(); while (!f()) { if (Date.now() - t0 > ms) throw new Error('timed out'); await new Promise(r => setTimeout(r, 20)); } };
 const LVK = LEVELS.map(l => l[0]), html = sel => node(sel).innerHTML || '';
 const closeAll = () => { for (let i = 0; i < 3 && T.ls(); i++) { T.ls().quitArmed = true; LAB_ACT.labQuit(); } };      // a round with answers ends on its summary first
-const playAll = async () => { LAB_ACT.labPlay(); await until(() => !T.sp().on); };      // one play, heard to its end
+const playAll = async () => { if (!T.sp().on) LAB_ACT.labPlay(); await until(() => !T.sp().on); };      // one play, heard to its end
 
 // 0. An unreadable store is kept aside; another tab's save is merged in, not overwritten.
 eq(localStorage.getItem('rc3l.bad'), '{"v":2,"from":"a newer version"}', 'the unreadable store is copied aside before any write');
@@ -56,6 +56,12 @@ ok(s.ex.lis && s.listen && s.ex.plays === 2 && s.ex.form === 'ear', 'a listening
 ok(s.ex.limit > 0 && s.ex.limit === Math.round(60 * s.total / 30) * 60, 'its time limit scales with its questions');
 ok(/Listen, then answer/.test(html('#lbody')) && /once the exam is marked/.test(html('#lbody')), 'the text is hidden until the exam is marked');
 LAB_ACT.labPick({ dataset: { i: '0', q: '0' } }); eq(s.pick[0], null, 'no answer before the passage is heard');
+const priorSpeak=speechSynthesis.speak;
+speechSynthesis.speak=u=>{ u.onstart(); u.onerror(); };
+await playAll();
+ok(!T.sp().heard && T.sp().plays===0 && s.ex.hold, 'an interrupted prompt refunds the play and pauses the clock');
+LAB_ACT.labPick({dataset:{q:'0',i:'1'}}); eq(s.pick[0],null,'unheard question stays blank');
+speechSynthesis.speak=priorSpeak;
 await playAll(); eq(T.sp().plays, 1, 'one play used');
 ok(spoken.length >= s.P.ru.flat().length, 'the whole passage was spoken');
 LAB_ACT.labPick({ dataset: { i: '2', q: '0' } }); eq(s.pick[0], 2, 'after hearing it, an answer is taken');
@@ -82,7 +88,7 @@ const X = labExport(), last = X.ex[X.ex.length - 1];
 ok(s.fin && last.f === 'ear' && last.pl === 2 && last.parts.length === s.ex.parts.length, 'the sitting is recorded as a listening exam');
 eq(Object.keys(last.lv), [...new Set(lvs)], 'by level, every level it climbed');
 ok(Object.keys(last.ty).length > 0, 'by kind of question');
-ok(/Estimated listening level/.test(html('#lbody')) && /By level/.test(html('#lbody')) && /By kind of question/.test(html('#lbody')), 'the result names the listening level, with its breakdowns');
+ok(/Listening practice band/.test(html('#lbody')) && /By level/.test(html('#lbody')) && /By kind of question/.test(html('#lbody')), 'the result names the listening level, with its breakdowns');
 if (earLevels[earLevels.length - 1] !== 'x3') ok(/cannot show a higher level/.test(html('#lbody')), 'and says how high it can go');
 ok(s.ex.parts.every(p => X.pass[p.f + ':' + p.P.id]), 'each passage now counts as heard');
 eq(X.lis.reduce((a, b) => a + b, 0) - lis0, s.total, 'the answers count by ear, not as reading');
@@ -97,7 +103,7 @@ plan = T.exPlan(true); ok(plan.list.some(x => !X.pass[x[0] + ':' + x[1]]) || pla
 LAB_ACT.labExam({ dataset: { lis: '1' } }); await new Promise(r => setTimeout(r, 30)); ok(/Your listening exams/.test(html('#spc')) && /listening/.test(html('#spc')), 'listening history');
 LAB_ACT.labExam({ dataset: {} }); await new Promise(r => setTimeout(r, 30)); ok(!/Your reading exams/.test(html('#spc')), 'the reading history has no listening sittings');
 LAB_ACT.labExPast({ dataset: { t: String(last.t) } }); await until(() => T.ls()); s = T.ls();
-ok(s.fin && s.ex.lis && s.ex.plays === 2 && /Estimated listening level/.test(html('#lbody')), 'a past listening sitting reopens');
+ok(s.fin && s.ex.lis && s.ex.plays === 2 && /Listening practice band/.test(html('#lbody')), 'a past listening sitting reopens');
 LAB_ACT.labQuit();
 
 // 4. One play, and a reading exam beside a kept listening one.
@@ -180,6 +186,20 @@ const ord0 = s.ex.parts.map(p => p.ord.map(o => o.join(''))), ids0 = s.ex.parts.
 LAB_ACT.labQuit(); LAB_ACT.labQuit(); LAB_ACT.labExGo({ dataset: { resume: '1' } }); await until(() => T.ls()); s = T.ls();
 eq([s.ex.parts.map(p => p.P.id), s.ex.parts.map(p => p.ord.map(o => o.join(''))), s.ex.parts[0].pick[0], s.ex.parts[1].pick[1], s.ex.pi], [ids0, ord0, 1, 3, 1], 'a reading exam picks up with the same passages, order and answers');
 LAB_ACT.labQuit(); LAB_ACT.labQuit(); labReset(); S.labInput = 'choose';
+
+// The forward-only option locks pages on leaving, including across reload.
+S.labExForward=true;
+LAB_ACT.labExGo({ dataset:{} }); await until(()=>T.ls()); s=T.ls();
+ok(s.ex.forward && /Forward only/.test(html('#lfoot')), 'forward-only instructions are on the paper');
+LAB_ACT.labExNext(); eq(s.ex.pi,0,'a page with blanks stays open');
+s.P.q.forEach((_,qi)=>LAB_ACT.labPick({ dataset:{ i:'0', q:String(qi) } }));
+ok(/Lock and continue/.test(html('#lfoot')) && !/ disabled/.test(html('#lfoot')), 'answering the page unlocks Continue');
+LAB_ACT.labExNext(); eq(s.ex.pi,1,'the next page opens');
+LAB_ACT.labExPrev(); eq(s.ex.pi,1,'no return after locking');
+LAB_ACT.labQuit(); LAB_ACT.labQuit(); S.labExForward=false;
+LAB_ACT.labExGo({ dataset:{resume:'1'} }); await until(()=>T.ls()); s=T.ls();
+ok(s.ex.forward && s.ex.pi===1,'a resume keeps forward-only even after a setting change');
+LAB_ACT.labQuit(); LAB_ACT.labQuit(); labReset();
 
 // 9. Numbers: the genitive after о́коло / бо́лее / до, and telephone numbers, both by ear.
 const NUM = await import('../../js/numbers.js'), pl = t => t.replace(/\u0301/g, '');

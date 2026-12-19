@@ -17,12 +17,12 @@ import { showCeleb, PRAISE, announce, normA } from './session.js';
 
 export const labHooks = { refresh() { }, tab() { return ''; } };
 export const QTYPES = ['Main idea', 'Detail', 'Inference', 'Cause and effect', 'Purpose', 'Tone and attitude', 'Meaning in context', 'Order and time', 'Who or what is meant', 'Numbers and amounts'];
-const ROLES = [['Best answer', 'ok'], ['True, but not the best answer', 'mid'], ['Tempting, but wrong', 'no'], ['Clearly wrong', 'no']];
+const ROLES = [['Best answer', 'ok'], ['Partial answer', 'mid'], ['Tempting, but wrong', 'no'], ['Clearly wrong', 'no']];
 export const LEVELS = [['x1', '1', 'Notes, signs and short messages'], ['x1p', '1+', 'Announcements, letters, simple news'], ['x2', '2', 'News reports and factual articles'], ['x2p', '2+', 'Longer reports with background and opinion'], ['x3', '3', 'Commentary, argument, implied meaning']];
 // Settings arrive from storage and from imported backups, so every one is checked before it is used.
 const SET_OPT = { labScope: ['cur', 'upto', 'pick'], labInput: ['choose', 'type', 'mix', 'adaptive'], labN: [20, 10, 30, 50], labEn: ['always', 'after', 'never'], labRule: ['wrong', 'always', 'never'], labQN: [10, 5, 15, 20], labQFeed: ['each', 'end'],
   labGloss: ['after', 'never', 'always'], labAskEn: ['ask', 'always', 'never'], labFont: [1, 0, 2, 3], labSrc: ['lesson', 'exam'], labLevel: LEVELS.map(l => l[0]), labLLevel: LEVELS.map(l => l[0]), labPlays: [0, 2, 1], labExamMin: [60, 45, 90, 0], labExPlays: [2, 1] };      // the first of each is the default
-const SET_BOOL = { labHint: true, labTagFirst: false, labRetry: true, labSay: false, labStrike: true, labHalf: false, labTimer: false, labCount: true, labSched: true, labHear: false, labSlow: false, labDict: true, labExStress: false };
+const SET_BOOL = { labHint: true, labTagFirst: false, labRetry: true, labSay: false, labStrike: true, labHalf: false, labTimer: false, labCount: true, labSched: true, labHear: false, labSlow: false, labDict: true, labExStress: false, labExForward: false };
 function fixSet() {
   for (const k in SET_OPT) if (!SET_OPT[k].includes(S[k])) S[k] = SET_OPT[k][0];
   for (const k in SET_BOOL) if (typeof S[k] !== 'boolean') S[k] = SET_BOOL[k];
@@ -37,7 +37,7 @@ const TIN = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellchec
 
 // ---------------------------------------------------------------- progress (its own storage key)
 const KEY = 'rc3l';
-const fresh = () => ({ v: 1, seen: {}, miss: {}, tag: {}, typ: {}, lis: [0, 0, 0, 0], lt: {}, pass: {}, day: {}, due: {}, changed: {}, judgments: {}, ex: [] });      // lt: listening by kind of question, as typ is for reading
+const fresh = () => ({ v: 1, seen: {}, miss: {}, tag: {}, typ: {}, lis: [0, 0, 0, 0], lt: {}, pass: {}, day: {}, due: {}, changed: {}, judgments: {}, exposed:{}, choices:{}, ex: [] });      // lt: listening by kind of question, as typ is for reading
 const FKEY = /^(?:[sqplh]x?\d+p?|e\d+)$/;      // sentences, quick reads, passages, listening passages, exam forms; h: the quick reads missed by ear (h18 holds q18 ids)
 // A missed sentence comes back by itself: one day after the miss, then three, then seven. Right each time, and it is learned.
 const IVL = [1, 3, 7];
@@ -60,6 +60,10 @@ function sane(j) {
   for (const [k,r] of Object.entries(j.judgments || {})) {
     if (/^s\d+:[\w-]{4}$/.test(k) && nums(r,6) && [5,6].includes(r[1]) && r.slice(2).every(x=>x===0 || x===1)) o.judgments[k]=r.slice(0,6);
   }
+  for (const [k,t] of Object.entries(obj(j.exposed)?j.exposed:{}).slice(0,1500))
+    if (/^(?:[pl]x?\d+p?|e\d+):[\w-]{4}$/.test(k) && Number.isFinite(t) && t>0) o.exposed[k]=t;
+  for (const [k,a] of Object.entries(obj(j.choices)?j.choices:{}).slice(0,4000))
+    if (/^(?:[plqh]x?\d+p?|e\d+):[\w-]{4}:\d{1,2}$/.test(k) && nums(a,4) && a.length===4 && a.every(x=>Number.isInteger(x) && x>=0 && x<=1e6)) o.choices[k]=a.slice();
   if (Array.isArray(j.ex)) o.ex = j.ex.filter(saneEx).map(cleanEx).slice(-60);
   if (nums(j.lis, 4)) o.lis = j.lis.slice(0, 4).map(x => Math.max(0, Math.round(x)));
   return o;
@@ -69,7 +73,9 @@ const saneEx = e => obj(e) && typeof e.t === 'number' && isFinite(e.t) && typeof
 // Optional parts of a sitting: blanks, time ran out, passages repeated, and what was picked (so it can be reviewed again). A bad one is dropped, not the sitting.
 // A listening sitting (f 'ear') also keeps its conditions: pl, the plays each passage was allowed; sl, slower speech was used.
 const okPart = p => Array.isArray(p) && p.length === 5 && FKEY.test(p[0]) && /^[\w-]{4}$/.test(p[1]) && /^x[123]p?$/.test(p[2]) && Array.isArray(p[3]) && p[3].every(x => x === null || (Number.isInteger(x) && x >= 0 && x < 4)) && Array.isArray(p[4]) && p[4].length === p[3].length && p[4].every(o => Array.isArray(o) && o.length === 4 && [0, 1, 2, 3].every(r => o.includes(r)));
-function cleanEx(e) { const o = { t: e.t, secs: e.secs, f: e.f, est: e.est, lv: e.lv, ty: e.ty }; for (const k of ['bl', 'up', 'rep', 'pl', 'sl']) if (Number.isInteger(e[k]) && e[k] > 0 && (k !== 'pl' || e[k] < 10)) o[k] = e[k]; if (Array.isArray(e.parts) && e.parts.length && e.parts.every(okPart)) o.parts = e.parts; return o; }
+function cleanEx(e) { const o = { t: e.t, secs: e.secs, f: e.f, est: e.est, lv: e.lv, ty: e.ty }; for (const k of ['bl', 'up', 'rep', 'pl', 'sl']) if (Number.isInteger(e[k]) && e[k] > 0 && (k !== 'pl' || e[k] < 10)) o[k] = e[k]; if (Array.isArray(e.parts) && e.parts.length && e.parts.every(okPart)) o.parts=e.parts;
+  if (e.forward===true) o.forward=true;
+  for (const k of ['unseen','fresh','repeat','plays']) if (Number.isInteger(e[k]) && e[k]>=0 && e[k]<500) o[k]=e[k]; return o; }
 // A missed sentence with no day of its own (missed before the schedule existed, or while it was switched off) is due at once.
 function adopt() { const d = dn(); for (const f in LB.miss) if (f[0] === 's') for (const id of ids(LB.miss[f])) LB.due[f + ':' + id] ??= [d, 0]; }
 export let LB = fresh();
@@ -124,6 +130,8 @@ export function labImport(j, replace) {
     }
     for (const [key,at] of Object.entries(o.changed)) LB.changed[key]=Math.max(at,LB.changed[key]||0);
     for (const [key,row] of Object.entries(o.judgments)) if (!LB.judgments[key] || LB.judgments[key][0] < row[0]) LB.judgments[key]=row;
+    for (const [k,t] of Object.entries(o.exposed)) LB.exposed[k]=Math.max(LB.exposed[k]||0,t);
+    for (const [k,a] of Object.entries(o.choices)) LB.choices[k]=a.map((x,i)=>Math.max(x,LB.choices[k]?.[i]||0));
     for (const k in o.tag) { const a = LB.tag[k]; if (!a || a[0] + a[1] < o.tag[k][0] + o.tag[k][1]) LB.tag[k] = o.tag[k]; }
     for (const t of ['typ', 'lt']) for (const k in o[t]) { const a = LB[t][k], n = x => x[0] + x[1] + x[2] + x[3]; if (!a || n(a) < n(o[t][k])) LB[t][k] = o[t][k]; }
     if (o.lis.reduce((a, b) => a + b, 0) > LB.lis.reduce((a, b) => a + b, 0)) LB.lis = o.lis;
@@ -196,7 +204,7 @@ const sents = t => { const out = [], ws = String(t).trim().split(/\s+/); let cur
 // A conversation is read by one voice, so each change of speaker gets a longer pause and a different pitch. turn: whose line a sentence belongs to (-1 for plain narration).
 function spLoad(list, keys, turn) {
   spHalt(); list = list.filter(Boolean); if (!turn) { let k = -1; turn = list.map(t => { if (/^[—–]/.test(plain(t).trim())) k++; return k; }); }
-  Object.assign(SP, { part: false, i: 0, list, keys: keys || [], turn, plays: 0, paid: false, started: false, heard: false });      // heard: the voice has really spoken in this passage
+  Object.assign(SP, { part: false, i: 0, list, keys: keys || [], turn, plays: 0, paid: false, started: false, heard: false, failed:false });      // heard: the voice has really spoken in this passage
 }
 // A passage's sentences for the player: a paragraph that opens with a dash is a speaker's line.
 function spPass(P) { let k = -1; spLoad(P.ru.flat(), P.ru.flatMap((x, pi) => x.map((t, si) => pi + '.' + si)), P.ru.flatMap(x => { const d = /^[—–]/.test(plain(x[0] || '').trim()); if (d) k++; return x.map(() => d ? k : -1); })); }
@@ -210,24 +218,39 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && SP.
 // Once the answers are in, the passage can be heard as often as wanted. A listening exam has its own rule: two plays (or one), no pausing.
 const spLimit = () => !LS || LS.fin || (LS.mode === 'quick' && LS.cur && LS.cur.done) ? 0 : LS.ex ? LS.ex.plays || 0 : S.labPlays;
 // A play counts only once the voice has really started: a refused voice, or one that stays silent for five seconds, gives the play back.
-function spRefund() { if (SP.paid) { SP.plays = Math.max(0, SP.plays - 1); SP.paid = false; } SP.part = false; SP.i = 0; toast('The voice did not start', 'Tap play once more', 'info'); }
+function spRefund() {
+  if (SP.paid) SP.plays=Math.max(0,SP.plays-1);
+  SP.paid=false; SP.failed=true; SP.part=false; SP.i=0;
+  if (LS?.ex?.lis && !LS.fin) { LS.ex.hold=true; exSave(); }
+  toast('Playback interrupted', 'Play refunded. Tap to try again.', 'info');
+}
+const completedPlays=()=>Math.max(0,SP.plays-Number(!!SP.paid));
 async function spRun(from) {
   const tok = ++SP.tok; SP.on = true; SP.part = true; SP.started = false; wakeOn();      // the screen must not lock in the middle of a passage
   setTimeout(() => { if (tok === SP.tok && SP.on && !SP.started) { spHalt(); spRefund(); spDraw(); } }, 5000);
   for (let i = from; i < SP.list.length; i++) {
     SP.i = i; spDraw(); const t = SP.list[i], who = SP.turn[i], next = SP.turn[i + 1]; if (S.labSlow && LS && LS.ex && !LS.fin) LS.ex.slow = 1;      // an exam heard at the slower speed says so in its result
-    await speak(t, { force: true, tts: true, passage: true, rate: S.labSlow ? .8 : 1, pitch: who >= 0 && who % 2 ? .8 : 1, alt: who >= 0 && who % 2 === 1, max: 5000 + t.length * 260, onstart: () => { if (tok === SP.tok) { SP.started = SP.heard = true; SP.paid = false; } } });
-    if (tok !== SP.tok) return; await new Promise(r => setTimeout(r, next != null && next !== who ? 700 : 240)); if (tok !== SP.tok) return;
+    const ok=await speak(t, { force: true, tts: true, passage: true, rate: S.labSlow ? .8 : 1, pitch: who >= 0 && who % 2 ? .8 : 1, alt: who >= 0 && who % 2 === 1, max: 5000 + t.length * 260, onstart: () => { if (tok === SP.tok) { SP.started=true; } } });
+    if (tok !== SP.tok) return;
+    if (!ok) { spHalt(); spRefund(); spDraw(); return; }
+    await new Promise(r => setTimeout(r, next != null && next !== who ? 700 : 240)); if (tok !== SP.tok) return;
   }
   SP.on = false; SP.part = false; SP.i = 0; wakeOff();
   if (!SP.started) spRefund();
+  else {
+    SP.failed=false; SP.heard=true; SP.paid=false;
+    if (LS?.ex?.lis && !LS.fin) {
+      LS.ex.hold=false;
+      expose(LS.ex.parts[LS.ex.pi]); exSave();
+    }
+  }
   spDraw();
 }
 function spToggle(auto) {
   if (SP.on) { if (spLimit() && SP.started) { toast('No pausing when plays are limited', 'As in the exam', 'info'); return; } spHalt(); sfx('tap'); if (!SP.started && SP.paid) { SP.plays = Math.max(0, SP.plays - 1); SP.paid = false; } return spDraw(); }      // a voice that never started can always be stopped, and costs no play
   if (!SP.list.length) return;
   if (auto && (!SPOKE || spLimit())) return;      // the first play of a visit needs a tap, and a limited play is never spent for the reader
-  if (noRuVoice()) { if (!auto) { toast('No Russian voice on this device', 'On an iPhone: Settings, Accessibility, Spoken Content, Voices', 'info'); sfx('err'); } return; }
+  if (noRuVoice()) { if (LS?.ex?.lis && !LS.fin) LS.ex.hold=true; spDraw(); if (!auto) { toast('No Russian voice on this device', 'On an iPhone: Settings, Accessibility, Spoken Content, Voices', 'info'); sfx('err'); } return; }
   if (!SP.part) { const lim = spLimit(); if (lim && SP.plays >= lim) { toast(lim === 1 ? 'It plays once only' : 'Both plays are used', 'Answer from what you heard', 'info'); sfx('err'); return; } SP.plays++; SP.paid = true; SP.i = 0; }
   if (!auto) SPOKE = true; actx(); spRun(SP.i);
 }
@@ -245,14 +268,14 @@ function keepPlace(draw) {
 function spDraw() {
   const b = $('#lplb'); if (!b) return; const n = SP.list.length, lim = spLimit(), left = lim ? Math.max(0, lim - SP.plays) : 0, spent = !!lim && !SP.part && !left;
   b.innerHTML = SP.on && !lim ? ic('pause') : ic(SP.on ? 'volume' : 'play', 'fill'); b.setAttribute('aria-label', SP.on ? (lim ? 'Playing' : 'Pause') : 'Play'); b.disabled = spent;      // the pause glyph is two strokes, which a filled icon would not draw
-  $('#lplt').textContent = SP.on ? `Sentence ${SP.i + 1} of ${n}` : SP.part ? `Paused at sentence ${SP.i + 1} of ${n}` : spent ? 'No plays left' : SP.plays ? 'Play it again' : 'Tap to listen';
-  $('#lpls').textContent = lim ? (left ? `${left} play${left > 1 ? 's' : ''} left` : SP.part ? 'This is the last play' : 'Answer from what you heard') : SP.plays ? `Played ${SP.plays} time${SP.plays > 1 ? 's' : ''}` : `${n} sentence${n > 1 ? 's' : ''}`;
+  $('#lplt').textContent = SP.on ? `Sentence ${SP.i + 1} of ${n}` : SP.part ? `Paused at sentence ${SP.i + 1} of ${n}` : SP.failed ? 'Audio stopped · tap to retry' : spent ? 'No plays left' : SP.plays ? 'Play it again' : 'Tap to listen';
+  $('#lpls').textContent = LS?.ex?.hold && !SP.on ? 'Clock paused until playback succeeds' : lim ? (left ? `${left} play${left > 1 ? 's' : ''} left` : SP.part ? 'This is the last play' : 'Answer from what you heard') : SP.plays ? `Played ${SP.plays} time${SP.plays > 1 ? 's' : ''}` : `${n} sentence${n > 1 ? 's' : ''}`;
   $('#lplf').style.width = (SP.on || SP.part ? (SP.i + (SP.on ? .5 : 0)) / Math.max(1, n) * 100 : 0) + '%';
   const k = $('#lplk'); if (k) k.disabled = SP.on || SP.part ? SP.i === 0 : !(SP.plays && !lim);      // idle after a play, Back replays the last sentence
   $$('.sn.sp', lbody).forEach(x => x.classList.remove('sp'));
   if ((SP.on || SP.part) && SP.keys[SP.i]) { const e = $(`.sn[data-s="${SP.keys[SP.i]}"]`, lbody); if (e) { e.classList.add('sp'); const a = e.getBoundingClientRect(), v = lbody.getBoundingClientRect(), pt = $('#ptext').getBoundingClientRect(); if (SP.on && pt.bottom > v.top + 60 && pt.top < v.bottom - 60 && (a.top < v.top || a.bottom > v.bottom)) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }      // follow the voice only while the text itself is on screen
 }
-const playerH = mini => `<div class="lplayer${mini ? ' mini' : ''}"><button class="lplay" id="lplb" data-act="labPlay" aria-label="Play">${ic('play', 'fill')}</button><div class="lpinfo"><b id="lplt"></b><small id="lpls"></small><div class="lpbar"><i id="lplf"></i></div></div>${spLimit() ? '' : `<button class="ibtn" id="lplk" data-act="labPlayBack" aria-label="Back one sentence" disabled>${ic('undo')}</button>`}<button class="lpsp" id="lpsp" data-act="labSpeed" aria-label="Slower speech" aria-pressed="${!!S.labSlow}">${S.labSlow ? '0.8×' : '1×'}</button></div>`;
+const playerH = mini => `<div class="lplayer${mini ? ' mini' : ''}"><button class="lplay" id="lplb" data-act="labPlay" aria-label="Play">${ic('play', 'fill')}</button><div class="lpinfo"><b id="lplt"></b><small id="lpls"></small><div class="lpbar"><i id="lplf"></i></div></div>${spLimit() ? '' : `<button class="ibtn" id="lplk" data-act="labPlayBack" aria-label="Back one sentence" disabled>${ic('undo')}</button>`}<button class="lpsp" id="lpsp" data-act="labSpeed" aria-label="${S.labSlow ? '0.8×' : '1×'} · Slower speech" aria-pressed="${!!S.labSlow}">${S.labSlow ? '0.8×' : '1×'}</button></div>`;
 
 // ---------------------------------------------------------------- the mock exam: what it is built from, and where an unfinished one is kept
 const LVK = LEVELS.map(l => l[0]);
@@ -260,8 +283,8 @@ const estName = k => k === '0' ? 'Below 1' : (LEVELS.find(l => l[0] === k) || ['
 const XKEY = 'rc3x', XLKEY = 'rc3xl', PKEY = 'rc3p';      // an unfinished reading exam, an unfinished listening exam; a passage with answers not yet submitted
 const xkey = lis => lis ? XLKEY : XKEY;
 function exSave() { if (!ownsWriter()) return;
-  const s = LS, ex = s && s.ex; if (!ex || s.fin) return; if (ex.lis) ex.parts[ex.pi].plays = SP.plays;      // the plays used on the passage on screen
-  try { localStorage.setItem(xkey(ex.lis), JSON.stringify({ v: 1, form: ex.form, pi: ex.pi, used: Math.round(ex.used), limit: ex.limit, rep: ex.rep || 0, pl: ex.plays || 0, sl: ex.slow ? 1 : 0, t: Date.now(), parts: ex.parts.map(p => [p.f, p.P.id, p.lv, p.pick, p.ord, p.struck.map(x => [...x]), p.plays || 0]) })); } catch (e) { }
+  const s = LS, ex = s && s.ex; if (!ex || s.fin) return; if (ex.lis) ex.parts[ex.pi].plays = completedPlays();      // the plays used on the passage on screen
+  try { localStorage.setItem(xkey(ex.lis), JSON.stringify({ v: 1, form: ex.form, pi: ex.pi, forward:ex.forward, hold:ex.hold, used: Math.round(ex.used), limit: ex.limit, rep: ex.rep || 0, pl: ex.plays || 0, sl: ex.slow ? 1 : 0, t: Date.now(), parts: ex.parts.map(p => [p.f, p.P.id, p.lv, p.pick, p.ord, p.struck.map(x => [...x]), p.plays || 0, p.exposure||'']) })); } catch (e) { }
   mirrorLab();
 }
 function exSaved(lis) {
@@ -274,8 +297,8 @@ function exSaved(lis) {
 function exDrop(lis) { try { if (lis !== true) localStorage.removeItem(XKEY); if (lis !== false) localStorage.removeItem(XLKEY); } catch (e) { } mirrorLab(); }      // no argument: both
 // A passage with answers not yet submitted is kept the same way, so a reload or an evicted app does not lose them (Today keeps its own).
 function psSave() { if (!ownsWriter()) return;
-  const s = LS; if (!s || s.mode !== 'deep' || s.ex || s.today || s.fin || (!s.pick.some(p => p != null) && !(s.listen && SP.plays))) return;      // plays used under a limit are kept too
-  try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, f: s.f, id: s.P.id, listen: !!s.listen, pick: s.pick, ord: s.ord, struck: s.struck.map(x => [...x]), secs: Math.round((Date.now() - s.t0) / 1000), plays: SP.plays, t: Date.now() })); } catch (e) { }
+  const s = LS; if (!s || s.mode !== 'deep' || s.ex || s.today || s.fin || (!s.pick.some(p => p != null) && !(s.listen && completedPlays()))) return;      // plays used under a limit are kept too
+  try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, f: s.f, id: s.P.id, listen: !!s.listen, pick: s.pick, ord: s.ord, struck: s.struck.map(x => [...x]), secs: Math.round((Date.now() - s.t0) / 1000), plays: completedPlays(), t: Date.now() })); } catch (e) { }
   mirrorLab();
 }
 function psSaved() { try { const j = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (obj(j) && j.v === 1 && typeof j.f === 'string' && FKEY.test(j.f) && /^[pl]/.test(j.f) && typeof j.id === 'string' && Array.isArray(j.pick) && Array.isArray(j.ord) && j.pick.length === j.ord.length) return j; } catch (e) { } return null; }
@@ -412,12 +435,17 @@ const exDate = t => new Date(t).toLocaleDateString(undefined, { day: 'numeric', 
 // A past sitting: what kind it was, and a tap opens its result and review again.
 const exTags = e => [isEar(e) ? 'listening' + (e.pl === 1 ? ', one play' : '') : e.f === 'mix' ? 'from the ladder' : 'form ' + esc(e.f.slice(1)), e.sl && 'slower speech', e.up && 'time ran out', e.rep && (e.f !== 'mix' && !isEar(e) ? 'practice repeat' : e.rep + (isEar(e) ? ' heard before' : ' read before')), !exCounts(e) && 'not enough answered'].filter(Boolean).join(' · ');
 const exRow = e => { const [b, n] = exSum(e), body = `<span>${exDate(e.t)}<small>${b} of ${n} best · ${fmtSec(e.secs)} · ${exTags(e)}</small></span><b>${exCounts(e) ? estName(exEst(e)) : '—'}</b>`; return e.parts ? `<button class="row" data-act="labExPast" data-t="${e.t}">${body}</button>` : `<div class="row">${body}</div>`; };
+function formatNote(saved) {
+  return `<p class="note" style="margin:0 4px 10px">Short, nonadaptive practice. The band is a study guide. It cannot predict an official DLPT score.</p>
+    ${saved?`<p class="note">${saved.forward?'Forward only':'Free navigation'} · saved answers and time</p>`:
+      `<div class="grp">${tog('labExForward','Forward only','Complete each page to continue. You can pause and return to your current page. Earlier pages stay locked.')}</div>`}`;
+}
 function examSheet(upd, lis) {
   if (lis) return earSheet(upd);
   const sv = exSaved(), plan = exPlan(), nF = Object.keys(IX.e).length, past = LB.ex.filter(e => !isEar(e));
   const what = !plan ? 'Nothing is left to build an exam from.' : plan.kind === 'new' ? `${plan.left} of ${nF} prepared form${nF > 1 ? 's' : ''} still unseen. Their passages appear nowhere else in the app.` : plan.kind === 'mix' ? `You have taken every prepared form. This exam is put together from ladder passages ${plan.rep ? `you have not read yet, with ${plan.rep} you read longest ago where a level has run out` : 'you have not read yet'}.` : 'Nothing unseen is left, so this repeats the form you took longest ago. It is marked as a practice repeat.';
-  const html = `${sheetHead('Mock reading exam', '')}<p class="note" style="margin:-6px 4px 12px">Passages that climb from level 1 to level 3, about thirty questions. No hints, no English and no marking until the end. Then an estimated level, and where the points went.</p>
-  ${sv ? `<div class="panel exgo"><b>An exam is in progress</b><small>${sv.parts.reduce((a, x) => a + x[3].filter(v => v != null).length, 0)} of ${sv.parts.reduce((a, x) => a + x[3].length, 0)} answered · ${fmtSec(sv.used)} used${sv.limit ? ' of ' + fmtSec(sv.limit) : ''}</small><div class="frow"><button class="btn s" data-act="labExDrop">Discard it</button><button class="btn p" data-act="labExGo" data-resume="1">${ic('play', 'fill')}Pick it up</button></div></div>` : `<div class="grp">${seg('labExamMin', 'Time limit', 'For thirty questions. The real test allows about three minutes a question, which is 90; 60 is a stricter pace', [[45, '45 min'], [60, '60 min'], [90, '90 min'], [0, 'None']])}${tog('labExStress', 'Show stress marks', 'Easier: real test texts have none, so the exam hides them')}</div><p class="note" style="margin:10px 4px 0">${what}</p>
+  const html = `${sheetHead('Mock reading exam', '')}<p class="note" style="margin:-6px 4px 12px">Passages that climb from level 1 to level 3, about thirty questions. No hints, no English and no marking until the end. Review your practice band and the reasoning behind each answer.</p>${formatNote(sv)}
+  ${sv ? `<div class="panel exgo"><b>An exam is in progress</b><small>${sv.parts.reduce((a, x) => a + x[3].filter(v => v != null).length, 0)} of ${sv.parts.reduce((a, x) => a + x[3].length, 0)} answered · ${fmtSec(sv.used)} used${sv.limit ? ' of ' + fmtSec(sv.limit) : ''}</small><div class="frow"><button class="btn s" data-act="labExDrop">Discard it</button><button class="btn p" data-act="labExGo" data-resume="1">${ic('play', 'fill')}Pick it up</button></div></div>` : `<div class="grp">${seg('labExamMin', 'Time limit', 'Practice minutes per 30 questions. The clock scales with the number of questions', [[45, '45 min'], [60, '60 min'], [90, '90 min'], [0, 'None']])}${tog('labExStress', 'Show stress marks', 'Easier: real test texts have none, so the exam hides them')}</div><p class="note" style="margin:10px 4px 0">${what}</p>
   <div class="cta" style="margin:12px 0"><button class="btn p" data-act="labExGo"${plan ? '' : ' disabled'}>${ic('play', 'fill')}Start the exam</button></div>`}
   ${past.length ? `<div class="mod">Your reading exams</div><div class="grp">${past.slice().reverse().slice(0, 12).map(exRow).join('')}</div>` : ''}`;
   upd ? sheetUpdate(html) : sheet(html, () => labHooks.refresh());
@@ -426,7 +454,7 @@ function examSheet(upd, lis) {
 function earSheet(upd) {
   const sv = exSaved(true), plan = exPlan(true), deaf = noRuVoice(), top = plan ? exTop(plan.list) : 'x1', nq = plan ? exQs(plan.list) : 0, past = LB.ex.filter(isEar), twice = S.labExPlays !== 1;
   const what = !plan ? 'There are no listening passages to build an exam from.' : `Put together from passages by ear ${plan.rep ? `you have not heard yet, with ${plan.rep} you heard longest ago where a level has run out` : 'you have not heard yet'}. Each one heard under Passages by ear is one fewer unheard here.`;
-  const html = `${sheetHead('Mock listening exam', '')}<p class="note" style="margin:-6px 4px 12px">Passages by ear that climb from level 1 to level ${estName(top)}${nq ? `, ${plural(nq, 'question')}` : ''}. Read the questions, then listen: each passage plays ${twice ? 'twice' : 'once'} with no pausing, and its text stays hidden. No marking until the end. Then an estimated listening level, and where the points went.</p>
+  const html = `${sheetHead('Mock listening exam', '')}<p class="note" style="margin:-6px 4px 12px">Passages by ear that climb from level 1 to level ${estName(top)}${nq ? `, ${plural(nq, 'question')}` : ''}. Read the questions, then listen: each passage plays ${twice ? 'twice' : 'once'} with no pausing, and its text stays hidden. No marking until the end. The timer begins after the first successful playback.</p>${formatNote(sv)}
   ${plan && top !== 'x3' ? `<p class="note" style="margin:-4px 4px 12px">No listening passages are written above level ${estName(top)} yet, so ${estName(top)} is the highest level this exam can show.</p>` : ''}
   ${sv ? `<div class="panel exgo"><b>A listening exam is in progress</b><small>${sv.parts.reduce((a, x) => a + x[3].filter(v => v != null).length, 0)} of ${sv.parts.reduce((a, x) => a + x[3].length, 0)} answered · ${fmtSec(sv.used)} used${sv.limit ? ' of ' + fmtSec(sv.limit) : ''}</small><div class="frow"><button class="btn s" data-act="labExDrop" data-lis="1">Discard it</button><button class="btn p" data-act="labExGo" data-resume="1" data-lis="1"${deaf ? ' disabled' : ''}>${ic('play', 'fill')}Pick it up</button></div></div>` : `<div class="grp">${seg('labExPlays', 'Plays', 'The exam plays each passage twice', [[2, 'Two'], [1, 'One']])}${seg('labExamMin', 'Time limit', 'For thirty questions; it scales with the number of questions', [[45, '45 min'], [60, '60 min'], [90, '90 min'], [0, 'None']])}</div><p class="note" style="margin:10px 4px 0">${what}</p>
   <div class="cta" style="margin:12px 0"><button class="btn p" data-act="labExGo" data-lis="1"${plan && !deaf ? '' : ' disabled'}>${ic('play', 'fill')}Start the exam</button></div>`}
@@ -692,30 +720,44 @@ function showFill(same) {
   const s = LS, typed = same && $('#ltin') ? $('#ltin').value : ''; clearTimeout(s.timer); s.go = null; head(); if (s.pos >= s.q.length) return finish();
   const x = s.q[s.pos], it = x.it, old = same && s.cur;
   const key=tk(x.n,x.tag[0]), prior=stage(key), level=old?old.level:(s.opts.adaptive||S.labInput==='adaptive')?prior[0]:0;
-  const noDict = level===5 && S.labDict === false, deaf = level===5 && (noDict || noRuVoice()), whole=level>=5 && !deaf;      // no Russian voice, or dictation switched off: level 5 is asked as a gap, and the level is not lost for it
+  const noDict = level===5 && S.labDict === false, deaf = level===5 && (noDict || noRuVoice() || old?.fallback), whole=level>=5 && !deaf;      // no Russian voice, or dictation switched off: level 5 is asked as a gap, and the level is not lost for it
   // What settles the answer must stay on screen. A meaning hint (English, a number, an arrow) is always shown; an aspect or motion pair
   // keeps its English, since both members often fit the grammar; levels 3 and 4 keep the English, 3 also the dictionary form.
   const hk = hintKind(it[4]), hint = !!it[4] && !whole && (hk==='mean' || (level ? level===3 : S.labHint)), en = !whole && (level ? level!==2 || hk==='pair' : S.labEn==='always' || hk==='pair');
   const choose = old ? old.choose : level ? level<=2 && it[5].length>0 :
     it[5].length > 0 && (!it[4] || isDash(it[3]) || it[5].some(isDash) || S.labInput === 'choose' || (S.labInput === 'mix' && rnd(2) === 0));
-  const q = s.cur = { x, done: false, choose, key, level, prior, whole, at: old ? old.at : Date.now(), opts: old ? old.opts : choose ? shuffle([it[3], ...it[5]]) : null }, short = choose && q.opts.every(o => plain(o).length <= 11);
-  const label=level ? level+'/6 · '+(deaf ? 'Fill the gap · ' + (noDict ? 'dictation is off' : 'no Russian voice for dictation') : levels[level]) : S.labTagFirst ? esc(x.tag[1]) : lname(x.n) + (x.again ? ' · once more' : x.due ? ' · back again' : '');
-  const prompt=whole && level===5 ? `<button class="chip" data-act="say" data-tts="1" data-say="${esc(fullText(it))}">${ic('speaker')}Play again</button>` : level===6 ? esc(it[6]) : gapH(it);
+  const q = s.cur = { x, done: false, choose, key, level, prior, whole, fallback:!!deaf, heard:!!old?.heard, at: old ? old.at : Date.now(), opts: old ? old.opts : choose ? shuffle([it[3], ...it[5]]) : null }, short = choose && q.opts.every(o => plain(o).length <= 11);
+  const label=level ? level+'/6 · '+(deaf ? 'Fill the gap · ' + (noDict ? 'dictation is off' : 'dictation unavailable · no listening grade') : levels[level]) : S.labTagFirst ? esc(x.tag[1]) : lname(x.n) + (x.again ? ' · once more' : x.due ? ' · back again' : '');
+  const prompt=whole && level===5 ? `<button class="chip" data-act="labDictPlay">${ic('speaker')}Play again</button>` : level===6 ? esc(it[6]) : gapH(it);
   lbody.innerHTML = `<div class="qcard lcard"><div class="qlabel">${label}</div><div class="lsent ru" id="lsent">${prompt}</div>${hint ? `<div class="lhint ru">(${ruH(it[4])})</div>` : ''}${level>=3 && !whole && (isDash(it[3]) || it[5].some(isDash)) ? '<button class="chip" data-act="labEmpty">No word needed</button>' : ''}<div class="len" id="len"${en ? '' : ' hidden'}>${esc(it[6])}</div></div>` +
     (choose ? `<div class="opts${short ? ' two' : ''}">${q.opts.map((o, i) => `<button class="opt ru" data-act="labPick" data-i="${i}"><kbd>${i + 1}</kbd><span>${isDash(o) ? '— <small>no word</small>' : ruH(o)}</span></button>`).join('')}</div>`
       : `<input class="tin ru" id="ltin" lang="ru" ${TIN} enterkeyhint="done" placeholder="${whole ? 'Type the whole sentence' : hint ? 'the right form' : 'the missing word'}"${S.kbd ? ' readonly inputmode="none"' : ''}>${S.kbd ? kbd() : ''}`) + '<div id="lfb" role="status" aria-live="polite"></div>';
   lfoot.innerHTML = choose ? '' : `<div class="frow"><button class="btn s" data-act="labSkip">Don’t know</button><button class="btn p" data-act="labCheck">Check</button></div>`;
   s.shown = Date.now();      // a tap meant for the screen before this one is ignored for a moment
-  if (whole && level===5 && !old) speak(fullText(it),{force:true,tts:true});
+  if (whole && level===5 && !q.heard) dictPlay();
   if (!choose && typed) $('#ltin').value = typed;
   lbody.scrollTop = 0; if (!choose && !S.kbd) try { $('#ltin').focus({ preventScroll: true }); } catch (e) { }
+}
+async function dictPlay() {
+  const s=LS, q=s?.cur;
+  if (!q?.whole || q.level!==5 || q.done) return;
+  const attempt=q.attempt=(q.attempt||0)+1;
+  const buttons=$$('#lfoot button');
+  if (!q.heard) buttons.forEach(b=>b.disabled=true);
+  const ok=await speak(fullText(q.x.it),{force:true,tts:true});
+  if (LS!==s || s.cur!==q || q.done || attempt!==q.attempt) return;
+  q.heard=ok || q.heard;
+  if (q.heard) { buttons.forEach(b=>b.disabled=false); return; }
+  q.fallback=true;
+  const field=$('#ltin'); if (field) field.value='';
+  showFill(true);
 }
 export const judgeWhole = (value, choices, dictation = false) => gradeSentence(value, choices, { yo:S.yoEqual, dictation });
 const tokEq = (u,e) => equivalent(u,e,S.yoEqual);
 // The learner's sentence with the words the course's version does not have underlined.
 function wordDiff(val, model) { const left = toks(model); return String(val).trim().split(/\s+/).map(w => { const t = toks(w)[0], k = t == null ? -1 : left.findIndex(x => tokEq(t, x)); if (k >= 0) { left.splice(k, 1); return esc(w); } return t == null ? esc(w) : `<u>${esc(w)}</u>`; }).join(' '); }
 function fillDone(val, giveUp) {
-  const s = LS, q = s.cur; if (!q || q.done) return; const x = q.x, it = x.it;
+  const s = LS, q = s?.cur; if (!q || q.done || q.whole && q.level===5 && !q.heard) return; const x = q.x, it = x.it;
   if (!giveUp && !q.choose && !String(val).trim()) { try { $('#ltin').focus(); } catch (e) { } return; }
   q.done = true; q.val = val; const accepted=[it[3], ...(it[7] || [])];
   let ok, form = false, how = '';
@@ -726,9 +768,9 @@ function fillDone(val, giveUp) {
   } else ok = !giveUp && accepted.some(a => sameAns(val, a));
   q.ok = ok; const gram = q.gram = ok, first = !x.again, id = x.it[0], rule = S.labRule === 'always' || (S.labRule === 'wrong' && !ok);      // gram: the grammar point itself was right
   q.combo = s.combo;
-  if (q.level && first && (ok || !form)) { const nx = moveStage(q.key,q.prior,ok); if (nx !== q.prior[0]) setTimeout(() => toast(nx > q.prior[0] ? 'Up to level ' + nx : 'Back to level ' + nx, levels[nx] + ' · ' + x.tag[1], nx > q.prior[0] ? 'up' : 'info'), 500); }      // a slip elsewhere in a dictated or translated sentence neither lifts nor drops the point
+  if (q.level && first && (!q.fallback || S.labDict===false) && (ok || !form)) { const nx = moveStage(q.key,q.prior,ok); if (nx !== q.prior[0]) setTimeout(() => toast(nx > q.prior[0] ? 'Up to level ' + nx : 'Back to level ' + nx, levels[nx] + ' · ' + x.tag[1], nx > q.prior[0] ? 'up' : 'info'), 500); }      // a slip elsewhere in a dictated or translated sentence neither lifts nor drops the point
   else if (!q.level && first && ok && !q.choose && it[4] && !isDash(it[3])) { const was = stage(q.key)[0], nx = creditTyped(q.key); if (nx > was) setTimeout(() => toast('Adaptive: up to level ' + nx, levels[nx] + ' · ' + x.tag[1], 'up'), 500); }      // typed forms in an ordinary round count toward the adaptive level too
-  q.tracking = S.labCount ? track(lemmaCard(x.n,it[4]), q.level===5 && q.whole?'listen':'use', gram, {topic:'grammar|'+x.n+'|'+x.tag[0], expected:q.whole?fullText(it):it[3], you:val, context:it[2].replace('{}','…')}) : null;      // switched off, Texts stays apart from the cards
+  q.tracking = S.labCount ? track(lemmaCard(x.n,it[4]), q.level===5 && q.whole?'listen':'use', gram, {aided:!first || !!q.choose, topic:'grammar|'+x.n+'|'+x.tag[0], expected:q.whole?fullText(it):it[3], you:val, context:it[2].replace('{}','…')}) : null;      // switched off, Texts stays apart from the cards
   answerStep(s.opts.today, itemId(x), ok);
   markSeen(x.f, id); if (first) { (LB.tag[tk(x.n, x.tag[0])] ??= [0, 0])[gram ? 0 : 1]++; (s.byTag[x.tag[0] + '|' + x.n] ??= [x.tag[1], 0, 0])[gram ? 1 : 2]++; }      // a retry is not fresh evidence about the point
   q.prevDue = LB.due[x.f + ':' + id] ? LB.due[x.f + ':' + id].slice() : null; q.wasWrong = s.wrongIds.has(x.f + id);
@@ -751,8 +793,8 @@ function fillDone(val, giveUp) {
 function fillOverride() {
   const s = LS, q = s && s.cur; if (!q || !q.done || q.ok || s.mode !== 'fill') return; q.ok = true; const x = q.x, id = x.it[0], first = !x.again, d = today();
   if (q.assessment && LB.judgments[itemId(x)]) LB.judgments[itemId(x)][5] = 1;
-  if (q.level && first) moveStage(q.key,q.prior,true); else if (!q.level && first && x.it[4]) creditTyped(q.key);
-  if (q.tracking) { undoTrack(q.tracking); track(lemmaCard(x.n,x.it[4]),q.tracking.skill,true,{topic:q.tracking.topic}); }
+  if (q.level && first && (!q.fallback || S.labDict===false)) moveStage(q.key,q.prior,true); else if (!q.level && first && x.it[4]) creditTyped(q.key);
+  if (q.tracking) { undoTrack(q.tracking); track(lemmaCard(x.n,x.it[4]),q.tracking.skill,true,{topic:q.tracking.topic,aided:true}); }
   if (first) { answerStep(s.opts.today, itemId(x), false, true); answerStep(s.opts.today, itemId(x), true); }
   if (first && !q.gram) { const T = LB.tag[tk(x.n, x.tag[0])], b = s.byTag[x.tag[0] + '|' + x.n]; T[1]--; T[0]++; b[2]--; b[1]++; }
   if (first) { d[1]++; s.r1 = (s.r1 || 0) + 1; } s.wrong--; s.right++; s.combo = (q.combo || 0) + 1; s.best = Math.max(s.best, s.combo);
@@ -806,6 +848,20 @@ function quickSel(i, redraw) {
   lfoot.innerHTML = `<div class="frow"><button class="btn p ready" data-act="labQCheck">Check</button></div>`;
 }
 // again: a passage read before. Its answers are remembered, so they are not evidence about reading: no profile, no notebook, little XP.
+function expose(p) {
+  if (p.exposure) return;
+  const key=p.f+':'+p.P.id;
+  p.exposure=LB.exposed[key] || LB.pass[key] || ids(LB.seen[p.f]).includes(p.P.id) ? 'repeat':'new';
+  LB.exposed[key]=Date.now();
+  persist();
+}
+// Counts refer to roles in the authoring file, independent of the shuffled
+// screen order. Record one choice per question when the answers are submitted.
+function recordChoice(f,id,index,role) {
+  if (role==null || !FKEY.test(f) || !/^[\w-]{4}$/.test(id)) return;
+  const key=`${f}:${id}:${index}`;
+  const a=LB.choices[key]??=[0,0,0,0]; a[role]=Math.min(1e6,a[role]+1);
+}
 function recRead(type, role, kind, hear, question, choices, again) {
   const answer = i => Array.isArray(choices[i]) ? choices[i][0] : choices[i];
   if (S.labCount && !again) track(null,hear?'listen':'read',role===0,{topic:(hear?'ear|':'text|')+type,context:question,you:answer(role),expected:answer(0)});
@@ -815,6 +871,7 @@ function quickPick(i) {
   const s = LS, q = s.cur; if (!q || q.done) return; q.done = true; const x = q.x, it = x.it, role = q.role = q.order[i];
   if (s.hear) { spHalt(); SP.part = false; SP.i = 0; }
   answerStep(s.opts.today, itemId(x), role === 0);
+  recordChoice(s.hear?'h'+x.f.slice(1):x.f,it[0],0,role);
   markSeen(x.f, it[0]); setMiss(s.hear ? 'h' + x.f.slice(1) : x.f, it[0], role !== 0); recRead(it[1], role, 'q', s.hear, it[4], it[5]); persist(); s.ans.push({ x, role, order: q.order, pick: i }); if (role) s.missed.set(x.f + it[0], x);      // a miss by ear comes back by ear
   const go = () => { if (LS !== s || s.cur !== q) return; s.go = null; s.cleared++; s.pos++; showQuick(); };
   if (S.labQFeed === 'end') { sfx('tap'); hap(); $$('.opt', lbody).forEach((b, k) => { b.disabled = true; if (k === i) b.classList.add('sel'); }); s.timer = setTimeout(go, 260); return; }
@@ -855,17 +912,18 @@ async function exBuild(saved, lis) {
       part.pick = p[3].map(x => Number.isInteger(x) && x >= 0 && x < 4 ? x : null);
       part.ord = p[4].map((o, i) => Array.isArray(o) && o.length === 4 && [0, 1, 2, 3].every(r => o.includes(r)) ? o.slice() : part.ord[i]);
       part.struck = P.q.map((q, i) => new Set((Array.isArray(p[5]) && Array.isArray(p[5][i]) ? p[5][i] : []).filter(x => Number.isInteger(x) && x >= 0 && x < 4 && x !== part.pick[i])));
+      if (['new','repeat'].includes(p[7])) part.exposure=p[7];
       if (lis) part.plays = clamp(Number.isInteger(p[6]) ? p[6] : 0, 0, 9);
       parts.push(part);
     }
     const limit = Number.isFinite(saved.limit) && saved.limit > 0 ? Math.min(saved.limit, 6 * 3600) : 0;
-    return { form: saved.form, lis: !!lis, plays: lis ? (saved.pl === 1 ? 1 : 2) : 0, slow: lis && saved.sl === 1, parts, pi: clamp(saved.pi | 0, 0, parts.length - 1), used: Math.min(saved.used, limit || 6 * 3600), limit, rep: Number.isInteger(saved.rep) && saved.rep > 0 ? saved.rep : 0 };
+    return { form: saved.form, forward:saved.forward===true, hold:lis && saved.hold===true, lis: !!lis, plays: lis ? (saved.pl === 1 ? 1 : 2) : 0, slow: lis && saved.sl === 1, parts, pi: clamp(saved.pi | 0, 0, parts.length - 1), used: Math.min(saved.used, limit || 6 * 3600), limit, rep: Number.isInteger(saved.rep) && saved.rep > 0 ? saved.rep : 0 };
   }
   const plan = exPlan(lis); if (!plan) return null;
   if (!plan.list) { const d = await file(plan.form); if (!d) return null; for (const P of d.items) if (LVK.includes(P.lv)) parts.push(mkPart(plan.form, P, P.lv)); }
   else for (const [f, id, lv] of plan.list) { const d = await file(f), P = d && d.items.find(x => x.id === id); if (P) parts.push(mkPart(f, P, lv)); }
   const nq = parts.reduce((a, p) => a + p.P.q.length, 0);      // the time limit is set for thirty questions and scales with the count
-  return parts.length ? { form: plan.form, lis: !!lis, plays: lis ? S.labExPlays : 0, parts, pi: 0, used: 0, limit: Math.round(S.labExamMin * nq / 30) * 60, rep: plan.kind === 'again' ? parts.length : plan.rep || 0 } : null;
+  return parts.length ? { form: plan.form, forward:!!S.labExForward, hold:lis, lis: !!lis, plays: lis ? S.labExPlays : 0, parts, pi: 0, used: 0, limit: Math.round(S.labExamMin * nq / 30) * 60, rep: plan.kind === 'again' ? parts.length : plan.rep || 0 } : null;
 }
 async function startExam0(resume, lis) { fixSet(); LOADERR = false; lis = !!lis;
   const saved = exSaved(lis); if (resume && !saved) return; if (!resume && saved) return examSheet(true, lis);      // never start a second exam over one that is under way
@@ -874,12 +932,13 @@ async function startExam0(resume, lis) { fixSet(); LOADERR = false; lis = !!lis;
   if (!ex) { if (resume && !LOADERR) exDrop(lis); toast(LOADERR ? 'Couldn’t load the exam' : resume ? 'That exam can no longer be picked up' : 'No exam could be put together', LOADERR ? 'Check the connection and try again' : resume ? 'Its passages have changed since' : '', 'info'); sfx('err'); if ($('#spc .exgo')) examSheet(true, lis); return; }
   closeSheets(); const p0 = ex.parts[ex.pi];
   openSes('deep', { ex, f: p0.f, P: p0.P, listen: lis, total: ex.parts.reduce((a, p) => a + p.P.q.length, 0), pick: p0.pick, ord: p0.ord, struck: p0.struck, en: false, looked: 0, redraw: () => { if (!LS.fin) { const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; } } });
-  exCond(true); exSp(p0); exClock(LS); showPass(); exSave();
+  exCond(true); exSp(p0); if (!lis) expose(p0); exClock(LS); showPass(); exSave();
   if (lis) toastOnce('lexam', ex.plays === 1 ? 'Each passage plays once' : 'Each passage plays twice', 'Read its questions first, then tap play. Nothing is marked until the end; if you leave, your answers and plays are kept.');
+  else if (ex.forward) toast('Forward-only practice','Answer each page before moving on. Previous pages are locked.','info');
   else toastOnce('exam', 'Nothing is marked until the end', 'Move between the passages as you like. If you leave, your answers are kept.');
 }
 // The player holds the passage on screen: in a listening exam, with the plays it has used; in a reading exam, nothing.
-function exSp(p) { if (!LS || !LS.ex || !LS.ex.lis) return spLoad([]); spPass(p.P); if (!LS.fin) { SP.plays = p.plays || 0; SP.heard = SP.plays > 0; } }
+function exSp(p) { if (!LS || !LS.ex || !LS.ex.lis) return spLoad([]); spPass(p.P); if (!LS.fin) { SP.plays = p.plays || 0; SP.heard = SP.plays > 0; LS.ex.hold=!SP.heard; } }
 // Exam conditions: real test texts carry no stress marks, so they are hidden (and their switch with them) until the answers are marked.
 function exCond(on) { on = !!on && !S.labExStress; $('#lab').classList.toggle('nost', on); const b = $('#lStress'); if (b) b.hidden = on; }      // 'Show stress marks' on the exam sheet makes it easier, and keeps them
 // A past sitting opened again from the history: its result and every passage with the answers given, read only.
@@ -897,7 +956,7 @@ async function exReopen(t) {
 function exClock(s) {
   clearInterval(s.clock); let at = Date.now(), n = 0;
   s.clock = setInterval(() => {
-    if (LS !== s || s.fin) return clearInterval(s.clock); const now = Date.now(), dt = (now - at) / 1000; at = now; if (document.hidden || dt > 5) return;
+    if (LS !== s || s.fin) return clearInterval(s.clock); const now = Date.now(), dt = (now - at) / 1000; at = now; if (document.hidden || s.ex.hold || dt > 5) return;
     s.ex.used += dt; if (++n % 15 === 0) exSave();
     const c = $('#lcount');
     if (s.ex.limit) {      // a warning at ten and at two minutes left, so the end does not arrive unannounced in the middle of a question
@@ -909,7 +968,15 @@ function exClock(s) {
 }
 // Back on a passage begun before, the screen opens at its first unanswered question (or at the one asked for); a fresh one at the top.
 function exGo(i, at) {
-  const s = LS, ex = s.ex, p = ex.parts[i]; if (ex.lis && !s.fin) ex.parts[ex.pi].plays = SP.plays;      // a play stopped by leaving its passage is spent
+  const s = LS, ex = s.ex, p = ex.parts[i];
+  if (!p) return;
+  if (ex.forward && !s.fin) {
+    if (i!==ex.pi+1 || s.pick.some(x=>x==null)) {
+      toast('Finish this passage first','Forward-only practice locks each page when you leave it.','info'); return;
+    }
+  }
+  if (!ex.lis && !s.fin) expose(p);
+  if (ex.lis && !s.fin) ex.parts[ex.pi].plays = completedPlays();      // leaving a passage before the end does not count as hearing it
   ex.pi = i; exSp(p); Object.assign(s, { f: p.f, P: p.P, pick: p.pick, ord: p.ord, struck: p.struck, roles: p.roles, lastQuestion: undefined, missCursor: undefined, readAt: undefined });      // the Questions chip starts afresh on each passage
   showPass(); lbody.scrollTop = 0; const k = at != null ? at : !s.fin && p.pick.some(x => x != null) ? p.pick.findIndex(x => x == null) : -1, e = k >= 0 && $('#pq' + k, lbody); if (e) e.scrollIntoView({ block: 'start' }); exSave();
 }
@@ -917,10 +984,15 @@ function exFoot() {
   const s = LS, ex = s.ex, n = ex.parts.length, left = ex.parts.reduce((a, p) => a + p.pick.filter(x => x == null).length, 0);
   if (s.fin) { lfoot.innerHTML = `<div class="frow"><button class="ibtn" data-act="labExPrev" aria-label="Previous passage"${ex.pi ? '' : ' disabled'}>${ic('prev')}</button><button class="btn s" data-act="labEnTog">${s.en ? 'Hide English' : 'English'}</button><button class="btn s" data-act="labExRes">Results</button><button class="btn p" data-act="labExNext"${ex.pi + 1 < n ? '' : ' disabled'}>Next</button></div>`; return; }
   s.cleared = s.total - left; head(); const last = ex.pi === n - 1;
+  if (ex.forward) {
+    const open=s.pick.filter(x=>x==null).length;
+    lfoot.innerHTML=`<p class="note" role="status">Forward only · ${open?plural(open,'question')+' left on this page':'Page complete'}</p><div class="frow"><button class="btn p" id="lsub" data-act="${last?'labExEnd':'labExNext'}"${open?' disabled':''}>${last?'Finish':'Lock and continue'}</button></div>`;
+    return;
+  }
   lfoot.innerHTML = `<div class="frow"><button class="ibtn" data-act="labExPrev" aria-label="Previous passage"${ex.pi ? '' : ' disabled'}>${ic('prev')}</button><button class="btn s" data-act="labExMap">${left ? left + ' to answer' : 'All answered'}</button><button class="btn p${last && !left ? ' ready' : ''}" data-act="${last ? 'labExEnd' : 'labExNext'}" id="lsub">${last ? 'Finish' : 'Next passage'}</button></div>`;
 }
 function exMap() {
-  const s = LS, ex = s && s.ex; if (!ex || s.fin) return;
+  const s = LS, ex = s && s.ex; if (!ex || s.fin || ex.forward) return;
   sheet(`${sheetHead('The exam so far', '')}<div class="grp">${ex.parts.map((p, i) => { const a = p.pick.filter(x => x != null).length, n = p.pick.length; const pl = ex.lis ? (i === ex.pi ? SP.plays : p.plays) : 0; return `<button class="row${i === ex.pi ? ' on' : ''}" data-act="labExJump" data-i="${i}"><span>Passage ${i + 1}<small>${esc(p.P.g)} · ${a} of ${n} answered${ex.lis ? ` · ${pl ? `played ${pl} of ${ex.plays}` : 'not played yet'}` : ''}</small></span><i class="dot ${a === n ? 'mature' : a ? 'young' : ''}"></i></button>`; }).join('')}</div>
   <div class="mod"></div><div class="frow">${ex.parts.some(p => p.pick.some(x => x == null)) ? '<button class="btn s" data-act="labExFirst">First unanswered</button>' : ''}<button class="btn p" data-act="labExEnd">Finish the exam</button></div>`);
 }
@@ -952,16 +1024,21 @@ export function exLevel(lv) {
 const exEst = e => exLevel(e.lv).est;      // past sittings are read with today's rule
 // Only what was sat is recorded: a passage with no answer stays unread, and a sitting keeps its blanks, its picks and how it ended.
 function exEnd(timeUp) {
-  const s = LS, ex = s && s.ex; if (!ex || s.fin) return; if (ex.lis) ex.parts[ex.pi].plays = SP.plays; closeModal(); closeSheets(); hideGloss(); spHalt(); SP.part = false; SP.i = 0; s.fin = true; clearInterval(s.clock); s.secs = ex.used; s.last = Date.now(); ex.timeUp = !!timeUp; exCond(false);
+  const s = LS, ex = s && s.ex; if (!ex || s.fin) return; if (ex.lis) ex.parts[ex.pi].plays = completedPlays(); closeModal(); closeSheets(); hideGloss(); spHalt(); SP.part = false; SP.i = 0; s.fin = true; clearInterval(s.clock); s.secs = ex.used; s.last = Date.now(); ex.timeUp = !!timeUp; exCond(false);
   const lv = {}, ty = {}, prev = exLast(ex.lis); let best = 0, n = 0, bl = 0;
   for (const p of ex.parts) {      // a passage met before (read on the ladder, heard by ear) is no fresh evidence; nor is a prepared form taken again
-    p.roles = p.P.q.map((Q, qi) => p.pick[qi] == null ? null : p.ord[qi][p.pick[qi]]); const b = p.roles.filter(r => r === 0).length, k = p.f + ':' + p.P.id, read = /^[pl]/.test(p.f) && LB.pass[k], again = ex.form === 'mix' || ex.lis ? !!read : !!ex.rep;
-    p.P.q.forEach((Q, qi) => { const r = p.roles[qi]; (lv[p.lv] ??= [0, 0])[1]++; (ty[Q[0]] ??= [0, 0])[1]++; n++; if (r == null) bl++; if (r === 0) { lv[p.lv][0]++; ty[Q[0]][0]++; best++; } if (r != null) recRead(Q[0], r, 'p', !!ex.lis, Q[1], Q[2], again); });
+    p.roles = p.P.q.map((Q, qi) => p.pick[qi] == null ? null : p.ord[qi][p.pick[qi]]); const b = p.roles.filter(r => r === 0).length, k = p.f + ':' + p.P.id, read = /^[pl]/.test(p.f) && LB.pass[k], again = p.exposure==='repeat' || (ex.form === 'mix' || ex.lis ? !!read : !!ex.rep);
+    p.P.q.forEach((Q, qi) => { const r = p.roles[qi]; recordChoice(p.f,p.P.id,qi,r); (lv[p.lv] ??= [0, 0])[1]++; (ty[Q[0]] ??= [0, 0])[1]++; n++; if (r == null) bl++; if (r === 0) { lv[p.lv][0]++; ty[Q[0]][0]++; best++; } if (r != null) recRead(Q[0], r, 'p', !!ex.lis, Q[1], Q[2], again); });
     if (!p.roles.some(r => r != null)) continue;
     markSeen(p.f, p.P.id); if (/^[pl]/.test(p.f)) { LB.pass[k] = read ? [read[0], read[1], Date.now(), read[3], b] : [b, p.P.q.length, Date.now(), 0]; setMiss(p.f, p.P.id, b < p.P.q.length); }
   }
   const L = exLevel(lv);
   ex.res = { t: Date.now(), secs: Math.round(ex.used), f: ex.form, est: L.est, lv, ty, parts: ex.parts.map(p => [p.f, p.P.id, p.lv, p.pick.slice(), p.ord.map(o => o.slice())]) };
+  ex.res.forward=!!ex.forward;
+  ex.res.fresh=ex.parts.filter(p=>p.exposure==='new').length;
+  ex.res.repeat=ex.parts.filter(p=>p.exposure==='repeat').length;
+  ex.res.unseen=ex.parts.length-ex.res.fresh-ex.res.repeat;
+  if (ex.lis) ex.res.plays=ex.parts.reduce((sum,p)=>sum+(p.plays||0),0);
   if (bl) ex.res.bl = bl; if (timeUp) ex.res.up = 1; if (ex.rep) ex.res.rep = ex.rep; if (ex.lis) { ex.res.pl = ex.plays; if (ex.slow) ex.res.sl = 1; }
   ex.best = best; LB.ex.push(ex.res); LB.ex = LB.ex.slice(-60);
   const secs = Math.min(3 * 3600, Math.round(ex.used)); today()[6] += secs; if (S.labCount) { logDay().t += secs; save(); } exDrop(!!ex.lis); flushLab();
@@ -978,7 +1055,9 @@ function showExRes() {
   const hist = LB.ex.filter(e => exCounts(e) && !e.rep && e.t <= r.t && isEar(e) === !!ex.lis).slice(-3).map(e => estName(exEst(e)));
   const top = LVK.filter(k => r.lv[k]).pop() || 'x1', capped = ex.lis && top !== 'x3';      // a listening exam reaches only as high as the passages written for the ear
   const tags = [ex.lis && ex.plays === 1 && 'one play each', ex.slow && 'slower speech', ex.timeUp && 'time ran out', ex.rep && (ex.form !== 'mix' && !ex.lis ? 'a practice repeat of a form taken before' : ex.rep + ' passage' + (ex.rep > 1 ? 's' : '') + (ex.lis ? ' heard before' : ' read before')), blank && blank + ' not answered'].filter(Boolean);
-  lbody.innerHTML = `<div class="sum exsum"><div class="exlv"><small>Estimated ${ex.lis ? 'listening' : 'reading'} level</small><b>${counts ? estName(L.est) : '—'}</b><span>${!counts ? 'Not enough answered to estimate' : (lvl ? esc(ex.lis ? EAR_LV[lvl[0]] : lvl[2]) : (ex.lis ? 'Level 1 was not held in this sitting' : 'Level 1 was not held on this form')) + (L.lo !== L.hi ? ` · likely ${estName(L.lo)} to ${estName(L.hi)}` : '')}</span></div>
+  lbody.innerHTML = `<div class="sum exsum"><div class="exlv"><small>${ex.lis ? 'Listening' : 'Reading'} practice band</small><b>${counts ? estName(L.est) : '—'}</b><span>${!counts ? 'Not enough answered to estimate' : (lvl ? esc(ex.lis ? EAR_LV[lvl[0]] : lvl[2]) : (ex.lis ? 'Level 1 was not held in this sitting' : 'Level 1 was not held on this form')) + (L.lo !== L.hi ? ` · likely ${estName(L.lo)} to ${estName(L.hi)}` : '')}</span></div>
+  <p class="note">Practice band only. This short exercise does not predict a DLPT score.</p>
+  <p class="note">${r.forward?'Forward only':'Free navigation'}${Number.isInteger(r.fresh)?` · ${r.fresh} new texts · ${r.repeat} repeated · ${r.unseen} unopened`:''}${ex.lis && Number.isInteger(r.plays)?` · ${r.plays} complete plays`:''}</p>
   <p>${ex.best} of ${n} best answers · ${fmtSec(r.secs)}${tags.length ? ' · ' + tags.join(' · ') : ''}</p>${why ? `<p class="note" style="margin:6px 4px 0">${esc(why)}</p>` : ''}
   <div class="missed"><h2 class="sec"><span>By level</span></h2><div class="grp">${LEVELS.filter(l => r.lv[l[0]]).map(l => { const a = r.lv[l[0]], st = STATE[L.st[l[0]]] || STATE.no; return `<div class="row exrow"><span>Level ${l[1]}<small>${a[0]} of ${a[1]} best · needs ${exNeed(a[1])} · ${st[0]}</small></span><div class="exbar"><i class="${st[1]}" style="width:${a[0] / a[1] * 100}%"></i><u></u></div></div>`; }).join('')}</div>
   <p class="note" style="margin:10px 4px 0">A level is held when you chose the best answer on two thirds of its questions and on 70% of all the questions up to it. Your level is the highest one held with the levels under it held too, though one weak level is passed over when the two above it are held and four answers in five were best.${counts && L.hi !== L.est ? ` You are close to level ${estName(L.hi)}.` : ''}${capped ? ` This exam went up to level ${estName(top)}, the highest written for the ear so far, so it cannot show a higher level.` : ''} This is an estimate from ${plural(n, 'question')}, not an official score.${hist.length > 1 ? ` Your last sittings: ${hist.join(' · ')}.` : ''}</p>
@@ -1022,6 +1101,7 @@ function submitPass() {
   const s = LS, P = s && s.P; if (!s || s.ex || s.fin || s.pick.some(p => p == null)) return; s.fin = true; clearInterval(s.clock); spHalt(); SP.part = false; SP.i = 0; s.secs = (Date.now() - s.t0) / 1000; s.last = Date.now();
   s.roles = P.q.map((Q, qi) => s.ord[qi][s.pick[qi]]); const best = s.roles.filter(r => r === 0).length, k = s.f + ':' + P.id, prev = LB.pass[k];
   // A reread keeps the first score, which the ladder advice and the profile rest on; the reread's own score is kept beside it.
+  s.roles.forEach((r,i)=>recordChoice(s.f,P.id,i,r));
   markSeen(s.f, P.id); setMiss(s.f, P.id, best < P.q.length); P.q.forEach((Q, qi) => recRead(Q[0], s.roles[qi], 'p', s.listen, Q[1], Q[2], !!prev)); LB.pass[k] = prev ? [prev[0], prev[1], Date.now(), prev[3], best] : [best, P.q.length, Date.now(), Math.round(s.secs)]; today()[6] += Math.min(1500, Math.round(s.secs)); if (S.labCount) logDay().t += Math.min(1500, Math.round(s.secs)); persist(); psDrop();
   if (s.today && !s.today.done) { sample(s.today); s.today.done = 1; s.today.res = `${best} of ${P.q.length} right`; if (META.td) META.td.updated = Date.now(); save(); }      // Today's step is done at Submit: closing the app now cannot ask for it again
   sfx('done'); hap('ok'); pulse(best / P.q.length > .5 ? 1 : -.4); if (best === P.q.length) confetti(120); $('#lcount').textContent = best + '/' + P.q.length;
@@ -1106,7 +1186,7 @@ export const LAB_ACT = {
   labExEnd() { closeSheets(); exAsk(); }, labExFirst() { closeModal(); closeSheets(); const s = LS; if (!s || !s.ex || s.fin) return; const i = s.ex.parts.findIndex(p => p.pick.some(x => x == null)); if (i >= 0) { sfx('tap'); exGo(i, s.ex.parts[i].pick.findIndex(x => x == null)); } }, labExDone() { exEnd(false); }, labExStay() { closeModal(); sfx('tap'); },
   labExRes() { if (LS && LS.ex && LS.fin) { sfx('tap'); showExRes(); } }, labExOpen(el) { const s = LS; if (s && s.ex && s.fin) { sfx('open'); s.ex.view = 'rev'; exGo(clamp(+el.dataset.i | 0, 0, s.ex.parts.length - 1)); } },
   labPlay() { spToggle(); }, labPlayBack() { if (SP.on || SP.part) { if (SP.i > 0) { sfx('tap'); spJump(SP.i - 1); } } else if (SP.plays && !spLimit() && SP.list.length) { sfx('tap'); spOnly([SP.list.length - 1]); } },
-  labSpeed() { setS('labSlow', !S.labSlow); sfx(S.labSlow ? 'on' : 'off'); hap(); const b = $('#lpsp'); if (b) { b.textContent = S.labSlow ? '0.8×' : '1×'; b.setAttribute('aria-pressed', !!S.labSlow); } if (SP.on && !spLimit()) spJump(SP.i); },      // under a limit the new speed starts with the next sentence
+  labSpeed() { setS('labSlow', !S.labSlow); sfx(S.labSlow ? 'on' : 'off'); hap(); const b = $('#lpsp'); if (b) { b.textContent = S.labSlow ? '0.8×' : '1×'; b.setAttribute('aria-pressed', !!S.labSlow); b.setAttribute('aria-label', b.textContent+' · Slower speech'); } if (SP.on && !spLimit()) spJump(SP.i); },      // under a limit the new speed starts with the next sentence
   labWipe(el) { confirmTap(el, () => { labReset(); closeSheets(); toast('Texts progress reset', '', 'check'); labHooks.refresh(); }, 'erase it'); },      // ui.js's arm-then-confirm: a quick double tap does not erase
   labQuit() {
     const s = LS; if (!s) return;
@@ -1119,15 +1199,15 @@ export const LAB_ACT = {
   labStress() { setS('stress', !S.stress); document.body.classList.toggle('stress-on', !!S.stress); $('#lStress').classList.toggle('on', !!S.stress); $('#qStress').classList.toggle('on', !!S.stress); sfx(S.stress ? 'on' : 'off'); hap(); },
   labPick(el) {
     const s = LS; if (!s || s.fin) return; const i = +el.dataset.i;
-    if (s.mode !== 'deep' && Date.now() - (s.shown || 0) < 350) return;      // a second tap that lands on the next item's choice
     if (s.mode === 'fill') return fillDone(s.cur.opts[i], false); if (s.mode === 'quick') return quickSel(i);
     const qi = +el.dataset.q; if (s.pick[qi] === i) return; if (s.listen && !SP.heard) { toast('Listen first', 'Tap play, then answer from what you heard', 'info'); sfx('err'); return; } s.pick[qi] = i; s.lastQuestion=qi; if (s.today) { if (META.td) META.td.updated=Date.now(); s.today.picks = s.pick.map((v,j)=>v == null ? null : s.ord[j][v]); save(); } s.struck[qi].delete(i); sfx('seg'); hap(); $$('#pq' + qi + ' .opt').forEach((b, k) => { b.classList.toggle('sel', k === i); b.setAttribute('aria-pressed', k === i); }); const ow = $$('#pq' + qi + ' .optw')[i]; ow.classList.remove('struck'); const xb = $('.xbtn', ow); xb && xb.setAttribute('aria-pressed', 'false'); passFoot(); exSave(); psSave();
     if (s.pick.every(p => p != null)) { const b = $('#lsub'); b && b.classList.add('ready'); }
   },
   labQCheck() { const s = LS, q = s && s.cur; if (s && s.mode === 'quick' && q && !q.done && q.sel != null) quickPick(q.sel); },
   labStrike(el) { const s = LS; if (!s || s.fin || (s.cur && s.cur.done)) return; const i = +el.dataset.i, set = s.mode === 'deep' ? s.struck[+el.dataset.q] : s.cur.struck; if (s.mode === 'deep' && s.pick[+el.dataset.q] === i) return; if (s.mode === 'quick' && s.cur.sel === i) { s.cur.sel = null; el.closest('.optw').querySelector('.opt').classList.remove('sel'); lfoot.innerHTML = ''; } set.has(i) ? set.delete(i) : set.add(i); el.closest('.optw').classList.toggle('struck', set.has(i)); el.setAttribute('aria-pressed', set.has(i)); sfx(set.has(i) ? 'untile' : 'tile'); hap(); },
+  labDictPlay() { return dictPlay(); },
   labEmpty() { fillDone('—',false); },
-  labCheck() { const i = $('#ltin'); i && fillDone(i.value, false); }, labSkip() { if (LS && LS.cur && Date.now() - (LS.cur.at || 0) < 400) return; fillDone('', true); },      // a second tap meant for Continue must not give up the next sentence
+  labCheck() { const i = $('#ltin'); i && fillDone(i.value, false); }, labSkip() { fillDone('', true); },
   labOver() { fillOverride(); },
   labCont() { const s = LS; if (s && s.go) { const g = s.go; s.go = null; sfx('tap'); g(); } },
   labKb(el) { const inp = $('#ltin'), k = el.dataset.k; if (!inp || (LS.cur && LS.cur.done)) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else { inp.value += k; sfx('key'); } hap(); },
@@ -1170,7 +1250,7 @@ export function labOnSet(k) {
   if (k === 'labLLevel' && $('#spc [data-k=labLLevel]')) hearSheet(true);
   if (k === 'labExPlays' && $('#spc [data-k=labExPlays]') && $('#spc [data-k=labExamMin]')) earSheet(true);
   if (k === 'labSched' && S.labSched) { adopt(); persist(); }
-  if (k === 'labSlow') { const b = $('#lpsp'); if (b) { b.textContent = S.labSlow ? '0.8×' : '1×'; b.setAttribute('aria-pressed', !!S.labSlow); } }
+  if (k === 'labSlow') { const b = $('#lpsp'); if (b) { b.textContent = S.labSlow ? '0.8×' : '1×'; b.setAttribute('aria-pressed', !!S.labSlow); b.setAttribute('aria-label', b.textContent+' · Slower speech'); } }
   if (k === 'labTimer' && LS && LS.mode === 'deep' && !LS.ex && !LS.fin) { clearInterval(LS.clock); if (S.labTimer) startClock(LS); head(); }
 }
 export async function grammarStats(lessons) { await labIndex(); return tagStats(lessons || lessonKeys('s')); }
@@ -1188,7 +1268,7 @@ export function labStart(kind, o = {}) {
   if (kind === 'fill') startFill({ count: o.n, lessons:o.lessons, today: o.step }); else if (kind === 'quick' || kind === 'hearq') startQuick({ count: o.n, lessons:o.lessons, hear: kind === 'hearq', today: o.step }); else if (kind === 'deep' || kind === 'hear') startDeep(o.f, o.id, kind === 'hear', o.step);
 }
 document.addEventListener('keydown', e => {
-  const s = LS; if (!s || sheetOpen() || !$('#modal').hidden) return; const k = e.key, inField = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+  const s = LS; if (!s || sheetOpen() || !$('#modal').hidden || e.isComposing) return; const k = e.key, inField = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
   if (k === 'Escape') return LAB_ACT.labQuit();
   if (k === 'Enter') {
     if (e.repeat) return e.preventDefault();      // a held key must not check an answer and skip past its feedback
@@ -1197,7 +1277,7 @@ document.addEventListener('keydown', e => {
     if (s.mode === 'quick' && s.cur && !s.cur.done && s.cur.sel != null) { e.preventDefault(); return LAB_ACT.labQCheck(); }      // a selected quick-read choice is checked with Enter
   }
   if ((k === 'Enter' || k === ' ') && e.target.classList && e.target.classList.contains('w') && e.target.tabIndex === 0) { e.preventDefault(); return e.target.click(); }
-  if (inField || !S.keys || e.metaKey || e.ctrlKey || e.altKey || s.fin || s.mode === 'deep' || !s.cur || s.cur.done) return;
+  if (e.repeat || inField || !S.keys || e.metaKey || e.ctrlKey || e.altKey || s.fin || s.mode === 'deep' || !s.cur || s.cur.done) return;
   const i = '1234'.includes(k) ? +k - 1 : 'abcd'.indexOf(k.toLowerCase()), b = $$('.opt', lbody)[i]; if (i >= 0 && b) LAB_ACT.labPick(b);
 });
 if (window.visualViewport) { const vv = visualViewport, f = () => { const e = $('#lab'); if (!LS) { e.style.height = e.style.top = e.style.bottom = ''; return; } e.style.height = vv.height + 'px'; e.style.top = vv.offsetTop + 'px'; e.style.bottom = 'auto'; }; vv.addEventListener('resize', f); vv.addEventListener('scroll', f); }

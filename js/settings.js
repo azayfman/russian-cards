@@ -1,3 +1,4 @@
+import { lastRestore } from './backup.js';
 import { voiceInfo } from './audio.js';
 // Settings: every switch in the app, grouped, searchable.
 import { $, $$, esc, ic, plain, plural, fmtN, ruH } from './util.js';
@@ -26,6 +27,26 @@ const day = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 
 const dim = (on, rows) => on ? rows : rows.map(r => r && r.replace(/^<(div|button) class="row/, '<$1 inert style="opacity:.45" class="row'));
 // When this device last synced (sync.js keeps the time in rc-sync-date).
 const syncAgo = () => { let t = 0; try { t = +localStorage.getItem('rc-sync-date') || 0; } catch (e) { } if (!t) return 'Not synced yet'; const d = Math.floor((Date.now() - t) / 864e5); return 'Last synced ' + (d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'); };
+function restoreNote() {
+  const r=lastRestore();
+  return r ? `Last verified ${r.replace?'restore':'merge'} · ${day(r.at)} · ${plural(r.cards,'card record')}`
+    : 'No verified restore on this device yet';
+}
+export function recoverySheet() {
+  sheet(`${sheetHead('Privacy and recovery')}
+    <h3>${esc(restoreNote())}</h3>
+    <p class="note">After a backup import, the app reads your saved schedules, skills, settings, study totals and personal cards back from this browser. The check covers those records. Test a recovery in a fresh browser profile before deleting any data.</p>
+    <h3>Backups</h3>
+    <p class="note">The JSON file is unencrypted. It includes notes, personal cards, study progress, test dates, settings, the review history available here and your app icon. Keep it private. It excludes microphone recordings, offline downloads, open practice papers, sync credentials and the Undo copy.</p>
+    <h3>Restore on a new device</h3>
+    <ol class="note"><li>Export a backup here and save it outside the app.</li><li>On the other device, open Settings → Offline and data → Import a backup. Choose the file and Merge.</li><li>Reopen the app. Check a lesson, a saved note and a due date. If needed, use Undo in Import a backup. Replace everything removes local progress first.</li></ol>
+    <h3>Optional sync</h3>
+    <p class="note">Progress, notes, personal cards, test dates and up to 366 days of review history are encrypted here before upload to a secret GitHub Gist. Appearance, sound preferences, icon and downloads stay here. Daily totals take the larger record per day. Sync before and after a session. Save the Gist ID and passphrase securely. A lost passphrase cannot be recovered.</p>
+    <h3>Audio and browser storage</h3>
+    <p class="note">${esc(voiceInfo())}. A network voice may send the words you play to a speech provider. Enable On-device voices only under Settings → Voice to restrict synthesized speech. Microphone takes stay in memory for the current exercise. Sites on the same browser origin share storage. Use a separate browser profile on a shared device.</p>
+    <div class="frow"><button class="btn s" data-act="import">Import</button><button class="btn p" data-act="export">Export backup</button></div>`,
+    null,{push:true});
+}
 export const SECTIONS = () => [
   ['Painting and look', 'palette', () => { const t = currentTheme(); return [
     `<button class="row" data-act="themes"><i class="lead" style="background:url(themes/${t.id}/thumb.webp) center/cover;width:54px;height:40px;border-radius:9px"></i><span>${esc(t.name)}<small>${esc(t.artist)} · ${available().length} works · Browse gallery</small></span>${ic('next')}</button>`,
@@ -98,8 +119,9 @@ export const SECTIONS = () => [
   ['Offline and data', 'cloud', () => [
     mediaSettings(lessonLabel(S.cur)),
     info('Saved on this device', (S.lastBackup ? 'Last backup ' + day(S.lastBackup) : 'No backup yet') + '. Study data stays here unless you export or sync it. Save a backup before removing the app or clearing browser data.', 'shield'),
+    act('dataRecovery', 'Privacy and recovery', restoreNote(), { icon:'shield' }),
     act('syncDevices', 'Sync devices', 'Merge encrypted progress through a secret GitHub Gist · ' + syncAgo(), {icon:'swap'}),
-    act('export', 'Export a backup', 'Everything: progress, settings, review history and your own cards', { icon: 'upload' }), act('import', 'Import a backup', '', { icon: 'download' }), st('backupDays', 'Remind me to back up every'),
+    act('export', 'Export a backup', 'Unencrypted JSON · includes notes, personal cards and review history', { icon: 'upload' }), act('import', 'Import a backup', '', { icon: 'download' }), st('backupDays', 'Remind me to back up every'),
     act('exportDeck', 'Export the current deck as text', 'Tab-separated, ready for Anki or Quizlet', { icon: 'copy' }), act('addCard', 'Add my own cards', 'One at a time, pasted, or from a file', { icon: 'plus' }),
     act('resetDeck', 'Reset progress for the current deck', 'Erases the schedules of the ' + plural(deckCards().length, 'card') + ' in your deck. Other lessons keep theirs', { danger: 1, confirm: 'their schedules are erased' }),
     act('resetAll', 'Reset all progress', 'Erases every card schedule, the review history, XP, streak, achievements and Texts progress. Export a backup first', { danger: 1, confirm: 1 }),

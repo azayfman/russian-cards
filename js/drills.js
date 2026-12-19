@@ -3,7 +3,7 @@ import { $, $$, esc, ic, ruH, rnd, shuffle, plain, norm, pick as pickOne, VOWELS
 import { S, META, save } from './store.js';
 import { D, CARDS, DICT, loadDict, loadSentences, deckCards, LESSONS, ruOf, PRON, PSAY, REV } from './data.js';
 import { sfx, hap, speak, stopSpeak, playBlob, applySession, noRuVoice } from './audio.js';
-import { SES, MODES, sbody, sfoot, record, afterAnswer, advance, qCard, optsHtml, showType, makeQ, mcOptions, react, sealFx, normA, hooks, updHead, PRAISE, tinAttr, checkTyped, diffHtml, checkWrite } from './session.js';
+import { SES, MODES, sbody, sfoot, record, afterAnswer, advance, qCard, optsHtml, showType, makeQ, mcOptions, react, sealFx, normA, hooks, updHead, PRAISE, tinAttr, checkTyped, diffHtml, checkWrite, playPrompt } from './session.js';
 import { toast, sparkAt, pulse } from './ui.js';
 import { NUM_KINDS, HEAR_KINDS, numQ, numCheck, group } from './numbers.js';
 export { ruNumber } from './numbers.js';
@@ -33,7 +33,13 @@ const nextBtn = (s, c, ok, delay, o = {}) => { const go = () => { if (SES !== s 
 const fb = (ok) => { sfx(ok ? 'good' : 'wrong', SES.combo); hap(ok ? 'light' : 'bad'); react(ok); sealFx(ok); };
 // The spoken answer waits until the answer sound has rung out, so the chime or thud does not mask the start of the word.
 const sayAfter = (text, o = {}) => { const s = SES, q = s && s.cur; if (!S.sfx || !S.sfxAnswer) return speak(text, o); setTimeout(() => { if (SES === s && s.cur === q && !s.fin) speak(text, o); }, 380); };
-const NOVOICE = '<p class="note">No Russian voice was found on this device. Add one in Settings → Accessibility → Spoken Content → Voices.</p>';
+// Require a complete play before grading a prompt by ear. A failed device
+// voice changes the exercise explicitly, so it cannot create a listening miss.
+const audioHead = (label, more='') => `<div class="qcard" id="byEar"><div class="qlabel">${label}</div><button class="lbig" data-act="promptPlay" aria-label="Play again">${ic('speaker')}</button><div><button class="chip" data-act="promptPlay" data-rate=".65">Slower</button> ${more}</div><div id="soundStatus" role="status"></div><div id="lrev"></div></div>`;
+function writtenHead(label, body) {
+  const el=$('#byEar');
+  if (el) el.innerHTML=`<p class="sound-status" role="status">Audio unavailable · written practice</p><div class="qlabel">${label}</div>${body}<div id="lrev"></div>`;
+}
 // A sentence or a long number does not fit the one-line answer field: give it a box that wraps.
 function toArea() {
   const i = $('#tin'); if (!i || i.tagName === 'TEXTAREA') return i; const t = document.createElement('textarea');
@@ -312,12 +318,14 @@ MODES.numbers = {
   drill: true, noCards: true,
   start() { const s = SES, n = S.drillN || 15, seen = new Set(); s.q = Array.from({ length: n }, (_, i) => { let x; for (let k = 0; k < 30; k++) { x = numQ(S.numKind, S.numMax); if (!seen.has(x.words)) break; } seen.add(x.words); return { id: 'num:' + i, t: 'n', ru: x.words, en: x.ans, n: 0, num: x }; }); s.total = n; },      // no number twice in a round
   show(c) {
-    const s = SES, x = c.num, kind = NUM_KINDS.some(k => k[0] === S.numKind) ? S.numKind : 'hear', write = kind === 'write' || kind === 'pricew', hear = HEAR_KINDS.has(kind), mute = hear && noRuVoice();      // with no Russian voice the words are shown instead
-    const q = s.cur = { base: c, kind: 'num', ans: x.ans, ruAns: write, say: x.words, label: NUM_KINDS.find(k => k[0] === kind)[1], done: false, stat: 'numbers' }, say = esc(plain(x.words));
-    const head = hear && !mute ? `<div class="qcard"><div class="qlabel">${q.label}</div><button class="lbig" data-act="say" data-say="${say}" data-force="1" data-tts="1" aria-label="Play again">${ic('speaker')}</button><div><button class="chip" data-act="say" data-say="${say}" data-rate=".65" data-force="1" data-tts="1">Slower</button> <button class="chip" data-act="say" data-say="${say}" data-rate="1.25" data-force="1" data-tts="1">Faster</button></div><div id="lrev"></div></div>`
-      : `<div class="qcard"><div class="qlabel">${q.label}</div><div class="q-main${x.show ? '' : ' ru sm'}">${x.show ? esc(x.show) : ruH(x.words)}</div>${mute ? NOVOICE : ''}</div>`;
+    const s = SES, x = c.num, kind = NUM_KINDS.some(k => k[0] === S.numKind) ? S.numKind : 'hear', write = kind === 'write' || kind === 'pricew', hear = HEAR_KINDS.has(kind);
+    const q = s.cur = { base: c, kind: 'num', ans: x.ans, ruAns: write, say: x.words, label: NUM_KINDS.find(k => k[0] === kind)[1], done: false, stat: 'numbers' };
+    const body = `<div class="q-main${x.show ? '' : ' ru sm'}">${x.show ? esc(x.show) : ruH(x.words)}</div>`;
+    const head = hear ? audioHead(q.label,'<button class="chip" data-act="promptPlay" data-rate="1.25">Faster</button>')
+      : `<div class="qcard"><div class="qlabel">${q.label}</div>${body}</div>`;
     const shown = a => kind === 'phone' ? a.replace(/^(\d)(\d{3})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3-$4-$5') : /^\d+$/.test(a) ? group(a) : a;
     q.check = giveUp => {
+      if (q.unheard || q.done) return;
       const inp = $('#tin'), val = inp.value.trim(); if (!giveUp && !val) return; const ok = !giveUp && numCheck(kind, x, val);
       q.done = true; q.you = giveUp ? '' : val; inp.classList.add(ok ? 'ok' : 'no'); inp.readOnly = true;
       $('#res').innerHTML = ok ? `<div class="res ok"><b class="ru">${ruH(pickOne(PRAISE))}</b><span class="ans ru" style="font-size:18px">${ruH(x.words)}</span></div>` : `<div class="res no"><b>${giveUp ? 'Here it is' : 'Not quite'}</b><span class="ans${write ? ' ru' : ''}">${write ? ruH(x.ans) : esc(shown(x.ans))}</span><small class="ru" style="font-size:16px">${write ? (giveUp ? '' : 'You wrote: ' + diffHtml(val, plain(x.ans))) : ruH(x.words)}</small></div>`;
@@ -326,7 +334,7 @@ MODES.numbers = {
     showType(q, head); const inp = write ? toArea() : $('#tin'); inp.placeholder = x.hint;
     if (!(S.kbd && q.ruAns)) inp.inputMode = kind === 'kop' || kind === 'date' ? 'decimal' : x.digits ? 'numeric' : 'text';      // the built-in Russian keyboard keeps the field to itself
     sfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="skip">Don’t know</button><button class="btn p" data-act="check">Check</button></div>`;
-    if (hear && !mute) speak(plain(x.words), { force: true, tts: true });
+    if (hear) { q.tts=true; q.writtenFallback=()=>writtenHead('Read the number',body); return playPrompt(s,q); }
   }
 };
 export const numKinds = NUM_KINDS;
@@ -427,9 +435,14 @@ MODES.build = {
     const w = tilesOf(c.s.ru), key = w.map(norm).join(' '), alts = (c.s.alts || []).map(a => tilesOf(a).map(norm).join(' ')), right = [key, ...alts];
     let order = shuffle(w.map((x, i) => i)), guard = 0; while (right.includes(order.map(i => norm(w[i])).join(' ')) && guard++ < 8) order = shuffle(order);
     s.cur = { base: c, w, tiles: order.map(i => w[i]), used: [], done: false, say: c.s.ru, build: true, key, alts };
-    const audio = s.mode === 'dictation', head = audio ? `<div class="qcard"><div class="qlabel">Build what you hear</div><button class="lbig" data-act="say" data-say="${esc(c.s.ru)}" data-force="1" aria-label="Play again">${ic('speaker')}</button><div><button class="chip" data-act="say" data-say="${esc(c.s.ru)}" data-rate=".65" data-force="1">Slower</button></div>${noRuVoice() ? NOVOICE : ''}<div id="lrev"></div></div>` : `<div class="qcard"><div class="qlabel">Put the words in order</div><div class="q-main en sm">${esc(c.en)}</div></div>`;
+    const audio = s.mode === 'dictation' && !s.written, body=`<div class="q-main en sm">${esc(c.en)}</div>`;
+    const head = audio ? audioHead('Build what you hear') : `<div class="qcard">${s.written?'<p class="sound-status" role="status">Audio unavailable · written practice</p>':''}<div class="qlabel">Put the words in order</div>${body}</div>`;
+    s.cur.written=!!s.written;
     sbody.innerHTML = `${head}<div class="slots" id="slots"></div><div class="bank" id="bank">${s.cur.tiles.map((x, i) => `<button class="tl word" data-act="btl" data-i="${i}">${ruH(x)}</button>`).join('')}</div><div id="res"></div>`;
-    sfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="skip">Don’t know</button><button class="btn p" data-act="check">Check</button></div>`; s.cur.check = giveUp => buildCheck(giveUp); if (audio) speak(c.s.ru, { force: true });
+    sfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="skip">Don’t know</button><button class="btn p" data-act="check">Check</button></div>`; s.cur.check = giveUp => buildCheck(giveUp); if (audio) {
+      s.cur.writtenFallback=()=>writtenHead('Put the words in order',body);
+      return playPrompt(s,s.cur);
+    }
   }
 };
 // Dictation is written: the sentence is typed and checked word for word (stress, ё, capitals and punctuation aside). «Show the words»
@@ -437,16 +450,17 @@ MODES.build = {
 MODES.dictation = {
   drill: true, noCards: true, need: MODES.build.need, start: MODES.build.start,
   show(c) {
-    const s = SES; if ((s.easy ??= {})[c.id]) return MODES.build.show(c);
-    stopSpeak(); markSeen(c.s); const mute = noRuVoice(), q = s.cur = { base: c, kind: 'dict', ans: c.s.ru, ruAns: true, say: c.s.ru, label: 'Write what you hear', done: false };
-    const head = `<div class="qcard"><div class="qlabel">Write what you hear</div><button class="lbig" data-act="say" data-say="${esc(c.s.ru)}" data-force="1" aria-label="Play again">${ic('speaker')}</button><div><button class="chip" data-act="say" data-say="${esc(c.s.ru)}" data-rate=".65" data-force="1">Slower</button> <button class="chip" id="dtiles">Show the words</button></div>${mute ? NOVOICE : ''}<div id="lrev"></div></div>`;
+    const s = SES; if (s.written || (s.easy ??= {})[c.id]) return MODES.build.show(c);
+    stopSpeak(); markSeen(c.s); const q = s.cur = { base: c, kind: 'dict', ans: c.s.ru, ruAns: true, say: c.s.ru, label: 'Write what you hear', done: false };
+    const head = audioHead('Write what you hear','<button class="chip" id="dtiles">Show the words</button>');
     q.check = giveUp => dictCheck(giveUp); showType(q, head); const inp = toArea(); if (inp) inp.placeholder = 'the whole sentence';
     const t = $('#dtiles'); if (t) t.onclick = () => { if (SES !== s || s.cur !== q || q.done) return; s.easy[c.id] = 1; MODES.build.show(c); };
-    if (!mute) speak(c.s.ru, { force: true });
+    q.writtenFallback=()=>{ s.written=true; MODES.build.show(c); };
+    return playPrompt(s,q);
   }
 };
 function dictCheck(giveUp) {
-  const s = SES, q = s.cur, inp = $('#tin'); if (!q || q.done || !inp) return; const val = inp.value.trim(); if (!giveUp && !val) return;
+  const s = SES, q = s.cur, inp = $('#tin'); if (!q || q.unheard || q.done || !inp) return; const val = inp.value.trim(); if (!giveUp && !val) return;
   const ok = !giveUp && words(val).join(' ') === words(q.ans).join(' '); q.done = true; q.you = giveUp ? '' : val; inp.classList.add(ok ? 'ok' : 'no'); inp.readOnly = true;
   $('#res').innerHTML = ok ? `<div class="res ok"><b class="ru">${ruH(pickOne(PRAISE))}</b><span class="ans ru" style="font-size:19px">${ruH(q.say)}</span></div>`
     : `<div class="res no"><b>${giveUp ? 'Here it is' : 'Not quite'}</b><span class="ans ru" style="font-size:19px">${ruH(q.say)}</span>${giveUp ? '' : `<small class="ru" style="font-size:16px">You wrote: ${diffHtml(val, plain(q.say))}</small>${/\d/.test(val) ? '<small>Write the numbers out in words.</small>' : ''}`}</div>`;
@@ -458,7 +472,7 @@ function buildDraw() { const q = SES.cur; $('#slots').innerHTML = q.used.map((ti
 export function buildTap(i) { const s = SES, q = s && s.cur; if (!q || q.done || !q.build || s.fin || q.used.includes(i)) return; q.used.push(i); sfx('tile'); hap(); buildDraw(); const r = $('#res'); if (r) r.innerHTML = ''; }
 export function buildBack(k) { const q = SES.cur; if (!q || q.done || !q.build) return; q.used.splice(k, 1); sfx('untile'); hap(); buildDraw(); }
 function buildCheck(giveUp) {
-  const s = SES, q = s.cur; if (!q || q.done || s.fin) return; if (!giveUp && !q.used.length) return;
+  const s = SES, q = s.cur; if (!q || q.unheard || q.done || s.fin) return; if (!giveUp && !q.used.length) return;
   if (!giveUp && q.used.length < q.w.length) return nudge('Place every word, then tap Check.');
   const got = q.used.map(t => norm(q.tiles[t])).join(' '), alt = got !== q.key && q.alts.includes(got), ok = !giveUp && (got === q.key || alt); q.done = true;
   q.you = giveUp ? '' : q.used.map(t => q.tiles[t]).join(' '); q.ans = q.say; q.ruAns = true;      // the notebook shows the order built against the Russian, not the English
@@ -536,7 +550,7 @@ MODES.alphabet = {
     const q = s.cur = { base: c, kind: 'abc', done: false, say: a[1], ruAns: mode !== 0 };
     if (mode === 1 || mode === 3) {
       q.label = mode === 1 ? 'Which letter makes this sound?' : 'Which letter is this?'; q.ans = a[0] + ' ' + a[0].toLowerCase(); q.opts = shuffle([q.ans, ...others.map(x => x[0] + ' ' + x[0].toLowerCase())]);
-      q.promptHtml = mode === 1 ? `<div class="q-main en sm">${esc(a[3])}</div>` : `<button class="lbig" data-act="say" data-say="${esc(a[1])}" data-force="1" data-tts="1" aria-label="Play again">${ic('speaker')}</button>`;
+      q.promptHtml = mode === 1 ? `<div class="q-main en sm">${esc(a[3])}</div>` : audioHead('Listen for the letter');
     }
     else { q.label = mode === 0 ? 'How does this letter sound?' : 'What is this letter called?'; q.promptHtml = `<div class="q-main ru" style="font-size:72px">${a[0]} ${a[0].toLowerCase()}</div>`; q.ans = mode === 0 ? a[3] : plain(a[1]); q.opts = shuffle([q.ans, ...others.map(x => mode === 0 ? x[3] : plain(x[1]))]); }      // no speaker before the answer: it would say the name
     q.onPick = (i, ok) => {
@@ -545,7 +559,11 @@ MODES.alphabet = {
       const r = $('#res'); if (r) r.innerHTML = `<div class="res ${ok ? 'ok' : 'no'}"><span class="ans ru">${a[0]} ${a[0].toLowerCase()} · ${ruH(a[1])}</span><small>${esc(a[3])}</small></div>`;      // the letter, its name and its sound together
       drillRec(c, ok, { xp: 4 }); fb(ok); sayAfter(a[1], { force: true, tts: true }); nextBtn(s, c, ok);
     };
-    sbody.innerHTML = qCard(q) + optsHtml(q) + '<div id="res"></div>'; sfoot.innerHTML = ''; if (mode === 3) speak(a[1], { force: true, tts: true });
+    sbody.innerHTML = qCard(q) + optsHtml(q) + '<div id="res"></div>'; sfoot.innerHTML = ''; if (mode === 3) {
+      q.tts=true;
+      q.writtenFallback=()=>writtenHead('Which letter makes this sound?',`<div class="q-main en sm">${esc(a[3])}</div>`);
+      return playPrompt(s,q);
+    }
   }
 };
 const scriptText = c => sayClean(c.ru).replace(/[A-Za-z]+\.?/g, ' ').replace(/\s+/g, ' ').trim() || plain(c.ru);

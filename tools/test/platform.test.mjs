@@ -40,11 +40,12 @@ assert.equal(B.parseBackup('not json').error, 'json');
 assert.equal(B.parseBackup('{"v":4,"cards":{}}').error, 'newer');
 assert.equal(B.parseBackup('{"v":3}').error, 'kind');
 const crafted = B.parseBackup(JSON.stringify({ v: 3, cards: { 'v:18:x': { s: 2, r: 1, t: 1, m: 1, evil: { a: 1 } }, 'v:18:y': { s: 'x' } },
-  set: { flipAnim: 'flip" onmouseover="x', theme: '<b>', goal: 'lots', cardStyle: 'glass' },
+  set: { syncPass:'private', githubToken:'private', flipAnim: 'flip" onmouseover="x', theme: '<b>', goal: 'lots', cardStyle: 'glass' },
   meta: { xp: 9, foo: '<script>', quests: { [today]: { ids: [['review', 5], ['<x>', 3]], prog: { review: 2 }, done: {} } }, log: { 'not a day': {}, [today]: { n: 'x' } } },
   custom: [{ id: 'v:18:x', ru: 'a', en: 'b' }, { id: 'u:abc', ru: 'да', en: 'yes', deck: '"><img src=x>' }, { id: 'u:def', ru: 'нет', en: 'no', deck: 1500000000 }],
   decks: [{ id: 18, name: 'steals a lesson' }, { id: 1500000000, name: 'Mine' }] })).j;
 assert.deepEqual(Object.keys(crafted.cards), ['v:18:x']); assert.equal(crafted.cards['v:18:x'].evil, undefined);
+assert.equal(crafted.set.syncPass,undefined); assert.equal(crafted.set.githubToken,undefined);
 assert.equal(crafted.set.flipAnim, undefined); assert.equal(crafted.set.theme, undefined); assert.equal(crafted.set.goal, undefined); assert.equal(crafted.set.cardStyle, 'glass');
 assert.equal(crafted.meta.foo, undefined); assert.deepEqual(crafted.meta.quests[today].ids, [['review', 5]]); assert.deepEqual(Object.keys(crafted.meta.log), [today]); assert.equal(crafted.meta.log[today].n, 0);
 assert.deepEqual(crafted.custom.map(u => [u.id, u.deck]), [['u:abc', 1000], ['u:def', 1500000000]], 'a custom card never takes a course id, and its deck is a number');

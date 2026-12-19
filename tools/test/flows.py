@@ -173,14 +173,17 @@ def restore(browser,url):
             srs.applySrs(w.id,1);
          }
          store.flush();
+         S.githubToken='secret-test-token'; S.syncPass='secret-test-password';
+         localStorage.setItem('rc-sync-id','secret-test-gist');
          const payload=await backup.fullState();
+         if(JSON.stringify(payload).includes('secret-test-'))throw Error('a credential reached a backup');
          if(Object.keys(payload.meta.evidence.cards).length!==2)throw Error("unexpected fixture");
          return JSON.stringify(payload)""")
     totals=[]
     for replace in [False,True]:
         with profile(browser,url) as pg:
             pg.evaluate('raw=>window.testBackup=raw',raw)
-            inspect(pg,"const j=backup.parseBackup(window.testBackup).j; await backup.mergeInto(j,{replace:"+str(replace).lower()+"});await orr.orSettled();store.flush();")
+            inspect(pg,"const j=backup.parseBackup(window.testBackup).j; await backup.mergeInto(j,{replace:"+str(replace).lower()+"});await orr.orSettled();store.flush();if(!backup.checkRestore("+str(replace).lower()+"))throw Error('could not verify restore');")
             pg.reload()
             until=time.monotonic()+15
             # Replace can restore Dictionary mode. Either deck is valid on reboot.
@@ -188,6 +191,7 @@ def restore(browser,url):
                 if time.monotonic()>until:
                     raise RuntimeError('The app never finished loading after the import')
                 pg.wait_for_timeout(80)
+            assert inspect(pg,"return backup.lastRestore()?.cards") == 2
             totals.append(inspect(pg,"return [Object.keys(ST.cards).length,Object.keys(skills.evidence().cards).length,skills.evidence().misses.length]"))
     return totals==[[2,2,2],[2,2,2]], 'After reload, [schedules, skills, misses] for Merge and Replace = '+str(totals)
 

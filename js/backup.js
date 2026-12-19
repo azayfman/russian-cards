@@ -2,7 +2,7 @@ import { dictionaryId } from './dictionary-ids.js';
 // Backups and sync: checking a file before anything in it is used, merging it record by record, and the copy kept before a
 // step that replaces or erases progress (so it can be undone). No screen code here: main.js and sync.js ask and report.
 import { dkey, clone } from './util.js';
-import { ST, S, META, DEF, save, flush, saneSet, saneMeta, saneCard, saneCustom, saneDeck, keysOf, clearLog, importLog, trimLog, readLog, resetMeta, plainCards, mergeExamDates, idbGet, idbSet } from './store.js';
+import { ST, S, META, DEF, save, flush, verifyProgress, saneToday, saneSet, saneMeta, saneCard, saneCustom, saneDeck, keysOf, clearLog, importLog, trimLog, readLog, resetMeta, plainCards, mergeExamDates, idbGet, idbSet } from './store.js';
 import { D, CARDS, addCustom, removeCustom, migrateIds } from './data.js';
 import { resetCards } from './srs.js';
 import { mergeEvidence } from './learning.js';
@@ -33,7 +33,7 @@ export function cleanBackup(j) {
   o.meta = saneMeta(m, false);
   if (obj(m.evidence)) o.evidence = m.evidence;      // learning.js mergeEvidence checks each row
   if (obj(m.stages)) o.stages = m.stages;            // adaptive.js mergeStages checks each row
-  if (obj(m.td)) o.td = m.td;                        // today.js checks the plan before it uses it
+  if (obj(m.td)) o.td = saneToday(m.td);
   for (const u of Array.isArray(j.custom) ? j.custom : []) { const c = saneCustom(u); if (c && !o.custom.some(x => x.id === c.id)) o.custom.push(c); }
   for (const d of Array.isArray(j.decks) ? j.decks : []) { const c = saneDeck(d); if (c && !o.decks.some(x => x.id === c.id)) o.decks.push(c); }
   o.del = (Array.isArray(j.del) ? j.del : []).filter(x => typeof x === 'string' && /^u:/.test(x));
@@ -179,9 +179,26 @@ async function resetHere(at) {
 }
 
 // ----- the copy kept before a destructive step
+// Verification applies to progress on this device, never to an imported
+// timestamp or another device's sync. It does not certify the media cache.
+const RESTORE_KEY='rc-restore-checked';
+export function lastRestore() {
+  try {
+    const r=JSON.parse(localStorage.getItem(RESTORE_KEY));
+    return r && num(r.at) && r.at>0 && r.at<=Date.now() && Number.isInteger(r.cards) && r.cards>=0 ? r : null;
+  } catch { return null; }
+}
+export function checkRestore(replace=false) {
+  try {
+    if (!verifyProgress()) return false;
+    const detail={ at:Date.now(), cards:Object.keys(ST.cards).length, replace };
+    localStorage.setItem(RESTORE_KEY,JSON.stringify(detail));
+    return lastRestore()?.at===detail.at;
+  } catch { return false; }
+}
 export async function fullState() {
   let revlog = null; try { revlog = await readLog(); } catch (e) { }      // null: it could not be read (main.js says so)
-  return { ...ST, revlog, lab: labExport(), tr: trExport(), or: orExport(), icon: iconExport(), exported: new Date().toISOString() };
+  return { ...ST, set:saneSet(ST.set), revlog, lab: labExport(), tr: trExport(), or: orExport(), icon: iconExport(), exported: new Date().toISOString() };
 }
 // Kept in IndexedDB under 'undo': what to call it, when, and the whole state as a backup would hold it.
 export async function keepUndo(label, data) { try { data ??= await fullState(); return await idbSet('undo', JSON.stringify({ label, at: Date.now(), data })); } catch (e) { return false; } }

@@ -144,7 +144,7 @@ export function record(card, g, o = {}) {
     otherAnswer(normA(attempt,ru),ru) : null;      // a pick among options names its card itself (q.other)
   // A right pick with a known mix-up partner among the options is a clean answer for that pair: three spaced ones retire it (learning.js).
   const partner = g > 1 && isVocab && q.oc ? Object.values(q.oc).find(x => x && x.id !== card.id && evidence().pairs[pairKey(card.id, x.id)]) : null;
-  const topic = ['cases','agree'].includes(s.mode) ? s.mode+'|'+q.label : MODES[s.mode].drill ? s.mode : null;
+  const topic = ['cases','agree'].includes(s.mode) ? s.mode+'|'+q.label : MODES[s.mode].drill ? (q.written && s.mode==='dictation' ? 'build' : s.mode) : null;
   // Unaided: no hint, and no Russian spelling slip. An English slip still shows the word was recognized. A hinted answer is filed 'with a hint'.
   const trk = [target, skill, { topic, test: false, aided: !!(q.hints || o.self || s.tries[card.id] || q.overridden), other: q.other || other || partner, you: attempt, expected: q.ans || (card.s ? card.ru || card.en : MODES[s.mode].drill ? ruOf(card) : ru ? card.ru : card.en), context: (q.label || MODE_NAME[s.mode] || s.mode) + (q.hints && g > 1 ? ' · with a hint' : '') }];
   const hh = s.hist.at(-1); hh.trk = trk; hh.tracking = track(trk[0], trk[1], g > 1 && !q.hints && !(q.almost && ru), trk[2]);
@@ -290,7 +290,6 @@ export function flipCard() {
 export function gradeCard(g) {
   if (SES && SES.introShown) return introNext(false);
   const s = SES, c = s.q[s.pos], el = $('#fc'); if (!c || s.busy || s.mode === 'auto' || (s.mode !== 'review' && s.mode !== 'cards')) return;
-  if (Date.now() - (s.lastIn || 0) < 400) return;      // the second tap of a double tap would grade the next card unseen
   if (!s.flipped && holdBack(c)) return S.typeInReview && c.t === 'v' && $('#tin') ? typeCheck() : flipCard();      // 'Turn the card first' and 'Type the answer' hold a grade back until the card is turned
   s.busy = true; s.lastIn = Date.now(); const wasLeech = !!ST.cards[c.id]?.le; META.seenTips.fcHint = (META.seenTips.fcHint | 0) + 1;
   record(c, g, { srs: s.opts.noSrs ? false : s.mode === 'review' ? true : 'practice', form: c.t !== 'v', self: !s.typedRes, xp: s.typedRes ? undefined : 8 });      // a self-graded flip pays the same for any grade
@@ -356,7 +355,7 @@ function hfMedia(s, on) {
 }
 MODES.auto = {
   // iOS plays speech only after one speak() inside a tap: the Play tap that starts hands-free makes that call, silently, once.
-  start() { SES.playing = true; hfMedia(SES, true); if (!PRIMED) try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); PRIMED = true; } catch (e) { } },
+  start() { SES.playing = true; hfMedia(SES, true); if (!PRIMED && !S.localVoiceOnly) try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); PRIMED = true; } catch (e) { } },
   show(c) {
     const s = SES, tk = ++s.tok; s.flipped = false; const rs = s.ruSide = faces(c)[2]; sbody.innerHTML = cardHtml(c, false);
     sfoot.innerHTML = `<div class="frow"><button class="ibtn" data-act="hfPrev" aria-label="Previous">${ic('prev')}</button><button class="btn p" data-act="hfPlay">${s.playing ? ic('pause') + 'Pause' : ic('play', 'fill') + 'Play'}</button><button class="ibtn" data-act="hfNext" aria-label="Next">${ic('next')}</button></div>`;
@@ -436,7 +435,7 @@ export function afterAnswer(q, ok, o = {}) {
 function srSay(t) { try { srSay1(t); } catch (e) { } }
 function srSay1(t) { let e = $('#sesLive'); if (!e) { e = document.createElement('div'); e.id = 'sesLive'; e.setAttribute('role', 'status'); e.setAttribute('aria-live', 'polite'); e.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap'; const h = $('#ses'); if (!h || !h.append) return; h.append(e); } e.textContent = ''; setTimeout(() => { e.textContent = t; }, 30); }
 export function pick(i) {
-  const s = SES, q = s.cur; if (s.fin || !q || q.done || q.unheard || !q.opts || Date.now() - (s.shown || 0) < 300) return;      // a tap within 0.3 s of a new question was meant for the last one
+  const s = SES, q = s.cur; if (s.fin || !q || q.done || q.unheard || !q.opts || !Number.isInteger(i) || i<0 || i>=q.opts.length) return;
   q.done = true; q.you = q.opts[i]; const ok = q.opts[i] === q.ans; if (!ok && q.oc) q.other = q.oc[q.opts[i]]; if (q.onPick) return q.onPick(i, ok);
   const t = s.mode === 'test';
   $$('.opt', sbody).forEach((b, k) => {
@@ -454,7 +453,7 @@ MODES.learn = { show(c) { const s = SES, q = s.cur = makeQ(c, 'mc', s.opts.direc
 // 'Don’t know' instead of a guess among the options: a miss, with no option taken for a mix-up.
 const DUNNO = '<div class="frow"><button class="btn s" data-sact="dunno">Don’t know</button></div>';
 export function dunno() {
-  const s = SES, q = s && s.cur; if (!s || s.fin || !q || q.done || q.unheard || !q.opts || q.onPick || s.mode === 'test' || Date.now() - (s.shown || 0) < 300) return;
+  const s = SES, q = s && s.cur; if (!s || s.fin || !q || q.done || q.unheard || !q.opts || q.onPick || s.mode === 'test') return;
   q.done = true; q.you = ''; $$('.opt', sbody).forEach((b, k) => b.classList.add(q.opts[k] === q.ans ? 'ok' : 'dim'));
   if (s.mode === 'listen' && $('#lrev')) $('#lrev').innerHTML = `<div class="q-main ru sm" style="margin-top:10px">${ruH(q.say)}</div>`;
   afterAnswer(q, false, { stat: q.stat });
@@ -737,7 +736,7 @@ function checkTable(giveUp) {
 MODES.write = { show(c) { const s = SES; if (c.t === 'c' && c.vb.np.filter(Boolean).length > 2) return writeTable(c); const q = s.cur = makeQ(c, 'type', s.opts.direction); q.hints = 0; showType(q, qCard(q)); } };
 // A hint keeps what is typed correctly so far and adds the next letter of the accepted form nearest to it (no labels, no leading 'to').
 export function hint() {
-  const s = SES, q = s.cur, inp = $('#tin'); if (!q || q.done || q.kind === 'table' || !q.ans || !inp) return;
+  const s = SES, q = s.cur, inp = $('#tin'); if (!q || q.done || q.unheard || q.kind === 'table' || !q.ans || !inp) return;
   let p = closest(inp.value, q.ans, q.ruAns); if (!q.ruAns) p = p.replace(/^(to|a|an|the)\s+/i, '');
   const t = inp.value; let k = 0; while (k < t.length && k < p.length && norm(t[k]) === norm(p[k])) k++;
   if (k >= p.length) { sfx('err'); return; } q.hints = (q.hints || 0) + 1; q.hintLen = [...p].length; inp.value = p.slice(0, k + 1); sfx('tap'); try { S.kbd && q.ruAns || inp.focus(); } catch (e) { }
@@ -825,7 +824,7 @@ MODES.blitz = {
   }
 };
 export function blitzAns(yes) {
-  const s = SES, b = s.b; if (!b || b.lock || s.fin || s.held0 || Date.now() - (b.at || 0) < 250) return;      // the second tap of a double tap would answer a statement not yet read
+  const s = SES, b = s.b; if (!b || b.lock || s.fin || s.held0) return;
   b.lock = true; const ok = yes === b.truth; track(b.c,'read',ok,{other:b.other,context:'Blitz',you:yes ? b.other?.en : '',expected:b.c.en}); tally(ok);
   if (ok) { b.row++; b.score += 1 + (b.row % 5 === 0 ? 2 : 0); s.right++; s.combo++; s.best = Math.max(s.best, s.combo); sfx('good', b.row); hap(); pulse(.4); if (b.row % 5 === 0) { sfx('combo'); toast('+2 bonus', b.row + ' in a row', 'bolt'); } s.xp += addXP(3); save(); MODES.blitz.show(); }
   else {
@@ -897,7 +896,8 @@ function releaseAudio(s) {
   s.audioHold=0;
 }
 export async function playPrompt(s=SES,q=s?.cur,rate=1) {
-  if (!q || q.done || s.fin || s.cur!==q) return;
+  if (!q || s.fin || s.cur!==q) return;
+  if (q.done) return speak(q.say,{force:true,rate,tts:q.tts,recordingsOnly:s.recordingsOnly});
   const attempt=q.audioAttempt=(q.audioAttempt||0)+1;
   if (!q.heard) {
     q.unheard=true;
@@ -906,12 +906,14 @@ export async function playPrompt(s=SES,q=s?.cur,rate=1) {
   }
   const status=$('#soundStatus');
   if (status) status.textContent='Playing…';
-  const ok=await speak(q.say,{force:true,rate,recordingsOnly:s.recordingsOnly});
+  const ok=await speak(q.say,{force:true,rate,tts:q.tts,recordingsOnly:s.recordingsOnly});
   if (SES!==s || s.cur!==q || s.fin || q.done || attempt!==q.audioAttempt) return;
   q.heard=!!(ok || q.heard); q.unheard=!q.heard;
-  if (q.heard) {
+  if (q.heard || q.writtenFallback) {
+    const fallback = !q.heard;
+    if (fallback) { q.unheard=false; q.written=true; q.writtenFallback(); }
     releaseAudio(s);
-    if (status) status.textContent=ok?'':'Replay failed. Try again.';
+    if (status && !fallback) status.textContent=ok?'':'Replay failed. Try again.';
     for (const b of $$('#sfoot button, #sbody .opt')) b.disabled=false;
     return;
   }

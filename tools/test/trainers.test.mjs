@@ -8,7 +8,7 @@ const node = selector => {
 };
 document.querySelector=node; document.body.style={}; document.body.classList.contains=()=>false; document.createElement=()=>node('tmp');
 Object.assign(globalThis,{innerWidth:390,innerHeight:844,matchMedia:()=>({matches:false}),requestAnimationFrame(){},cancelAnimationFrame(){}});
-globalThis.speechSynthesis={getVoices:()=>[{lang:'ru-RU',name:'Milena',localService:true}],cancel(){},addEventListener(){},speak(u){u.onend&&u.onend();}};
+globalThis.speechSynthesis={getVoices:()=>[{lang:'ru-RU',name:'Milena',localService:true}],cancel(){},addEventListener(){},speak(u){u.onstart?.();u.onend?.();}};
 globalThis.SpeechSynthesisUtterance=class {};
 const {S, META} = await import('../../js/store.js');
 const {loadData, byL, loadDict} = await import('../../js/data.js');
@@ -107,8 +107,26 @@ const on = (m, x) => { session.startSession(m, null, { lesson: x.n }); session.M
 
 // ----- dictation, written (drills-sentences#3, #4, c-sentences#3, #v1)
 { const s = (await dr.prepSentences()).find(x => /Мой де́душка живёт в дере́вне/.test(x.ru)), c = { id: 's:6:1', t: 's', n: 6, ru: s.ru, en: s.en, s };
-  on('dictation', c); ok(cur().kind === 'dict', 'dictation is typed'); node('#tin').value = 'мой дедушка живет в деревне'; cur().check(false); ok(session.SES.right === 1, 'stress, ё, capitals and the full stop do not count'); close();
-  on('dictation', c); node('#tin').value = 'Мой дедушка живёт в деревни.'; cur().check(false); ok(session.SES.wrong === 1 && cur().you, 'a wrong ending is wrong'); close(); }
+  on('dictation', c); await new Promise(r=>setTimeout(r,0)); ok(cur().kind === 'dict', 'dictation is typed'); node('#tin').value = 'мой дедушка живет в деревне'; cur().check(false); ok(session.SES.right === 1, 'stress, ё, capitals and the full stop do not count'); close();
+  on('dictation', c); await new Promise(r=>setTimeout(r,0)); node('#tin').value = 'Мой дедушка живёт в деревни.'; cur().check(false); ok(session.SES.wrong === 1 && cur().you, 'a wrong ending is wrong'); close(); }
+
+// A technical failure never records a miss. An interrupted voice switches to
+// an explicitly written task. A later successful rendition can be skipped.
+{
+  const t=(await dr.prepSentences())[0], c={id:'s:1:1', t:'s', n:1, ru:t.ru,en:t.en,s:t};
+  const normal=speechSynthesis.speak;
+  speechSynthesis.speak=u=>{u.onstart(); u.onerror();};
+  on('dictation',c); cur().check(true);
+  ok(session.SES.wrong===0 && !cur().done, 'cannot abandon a prompt while its voice is unchecked');
+  await new Promise(r=>setTimeout(r,0));
+  ok(cur().build && cur().written && session.SES.wrong===0,'interrupted dictation becomes word order without a listening grade');
+  close();
+  S.numKind='hear'; session.startSession('numbers'); await new Promise(r=>setTimeout(r,0));
+  ok(cur().written && !cur().unheard && session.SES.wrong===0,'numbers switch to a visible prompt'); close();
+  speechSynthesis.speak=normal;
+  on('dictation',c); await new Promise(r=>setTimeout(r,0)); cur().check(true);
+  ok(cur().heard && session.SES.wrong===1, 'a deliberate skip after playback is a miss'); close();
+}
 
 // ----- examples on cards (c-examples-a#6, #v1, c-examples-c#v1, c-examples-d#2, c-examples-e#v1, bh-drills-b#6, #v2, browse#9, custom-cards#11)
 { const has = vocab.filter(c => hooks.exampleFor(c)).length; ok(has >= 1252, 'cards with an example: ' + has);

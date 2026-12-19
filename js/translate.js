@@ -491,8 +491,8 @@ Object.assign(TR_ACT, {
   trWipe(el) { const sm = el.querySelector('small'), at = +el.dataset.armed || 0; if (!at) { const was = sm.textContent; el.dataset.armed = Date.now(); sm.textContent = 'Tap again to erase it'; sfx('err'); hap('bad'); setTimeout(() => { delete el.dataset.armed; sm.textContent = was; }, 3500); return; } if (Date.now() - at < 600) return; trReset(); closeSheets(); toast('Translation progress reset', '', 'check'); trHooks.refresh(); },
   // in a round
   trCheck() { const i = $('#trin'); i && mark(i.value, false); },
-  trSkip() { if (TS && TS.cur && Date.now() - TS.cur.at < 400) return; mark('', true); },      // a second tap meant for Continue must not give up the next sentence
-  trCont() { const s = TS; if (s && s.go && !(Date.now() - s.cur.t1 < 350)) { const g = s.go; s.go = null; sfx('tap'); g(); } },      // the second tap of a double tap on Check or I don’t know must not skip the answer
+  trSkip() { mark('', true); },
+  trCont(el,e) { const s = TS; if (s && s.go && (e || Date.now() - s.cur.t1 >= 240)) { const g = s.go; s.go = null; sfx('tap'); g(); } },      // the second tap of a double tap on Check or I don’t know must not skip the answer
   trOver() { override(); },
   trSay(el) { const t = (el && el.dataset.say) || (TS && TS.cur && TS.cur.x.it[2]); if (t) speak(t, { force: true, tts: true }); hap(); },
   trKb(el) { const inp = $('#trin'), k = el.dataset.k; if (!inp || !TS || !TS.cur || TS.cur.done) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else if (inp.value.length < 400) { inp.value += k; sfx('key'); } grow(inp); hap(); },      // a value set by code fires no input event, so the field is grown here
@@ -504,12 +504,12 @@ Object.assign(TR_ACT, {
   trRedo() { const s = TS; if (!s || !s.missed.size) return; const xs = shuffle([...s.missed.values()]).map(x => Object.assign({}, x, { again: false, due: false })); closeSes(true); openSes({ q: xs, total: xs.length, opts: { redo: true } }); show(); },
 });
 document.addEventListener('keydown', e => {
-  const s = TS; if (!s || sheetOpen() || !$('#modal').hidden) return; const k = e.key;
+  const s = TS; if (!s || sheetOpen() || !$('#modal').hidden || e.isComposing) return; const k = e.key;
   if (k === 'Escape') return TR_ACT.trQuit();
   if (k !== 'Enter') return;
   if (e.repeat) return e.preventDefault();      // a held key must not check an answer and skip past its feedback
   const b = e.target.closest && e.target.closest('button'); if (b && b.dataset.act !== 'trCont') return;      // a focused button does its own job
-  if (s.go && !s.fin) { e.preventDefault(); return TR_ACT.trCont(); }
+  if (s.go && !s.fin) { e.preventDefault(); return TR_ACT.trCont(null,e); }
   if (e.target.id === 'trin') { e.preventDefault(); return TR_ACT.trCheck(); }      // Enter checks; it never starts a new line
 });
 // For tools/test/translate.test.mjs.

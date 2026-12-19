@@ -1,0 +1,108 @@
+"""Exercise a real offline restart with the local origin shut down."""
+from argparse import ArgumentParser
+from contextlib import contextmanager
+from functools import partial
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+import time
+from flows import Handler, Server, act, inspect, sync_playwright
+
+
+def until(pg, predicate, timeout=18000):
+    # page.wait_for_function compiles its string inside the app, where CSP
+    # forbids eval. Poll with browser protocol evaluations instead.
+    end=time.monotonic()+timeout/1000
+    while not pg.evaluate(predicate):
+        if time.monotonic()>=end:
+            raise RuntimeError('Condition timed out: '+predicate)
+        pg.wait_for_timeout(120)
+
+
+def run(engine, chrome=None):
+    base = Path(__file__).resolve().parents[2]
+    server = Server(('127.0.0.1', 0), partial(Handler, directory=str(base)))
+    url = 'http://127.0.0.1:%d/?sw=1' % server.server_port
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    errors = []
+    with TemporaryDirectory() as folder:
+        @contextmanager
+        def reopen():
+            extra = {'executable_path': chrome, 'args':['--mute-audio']} if chrome else {}
+            ctx = engine.launch_persistent_context(user_data_dir=folder,
+                viewport={'width':375,'height':667}, is_mobile=True, has_touch=True,
+                reduced_motion='reduce', **extra)
+            try:
+                pg = ctx.pages[0] if ctx.pages else ctx.new_page()
+                pg.on('pageerror', lambda err: errors.append(str(err)))
+                pg.set_default_timeout(18000)
+                pg.goto(url, wait_until='domcontentloaded')
+                yield pg
+            finally:
+                ctx.close()
+
+        try:
+            with reopen() as pg:
+                pg.locator('#wcur').select_option('18')
+                act(pg,'wgo')
+                until(pg, '!!navigator.serviceWorker.controller', timeout=120000)
+                status = "async()=>await (await import('./js/offline.js')).offlineStatus()"
+                before = pg.evaluate(status)
+                assert before['coreReady'], before
+                assert before['part']['lesson']['total']>1, before
+                assert pg.evaluate("async()=> (await import('./js/offline.js')).mediaChoice()") == 'none:none'
+                pg.locator('[data-act=tab][data-v=set]').click()
+                pg.locator('[data-act=setSec]').filter(has_text='Offline and data').click()
+                pg.locator('#offAudio').select_option('lesson')
+                pg.locator('#offArt').select_option('painting')
+                until(pg, "document.querySelector('#offSize').textContent.includes('bytes')")
+                act(pg,'offline')
+                until(pg, "!document.querySelector('[data-act=offline]').disabled",timeout=120000)
+                status_data=pg.evaluate(status)
+                parts=status_data['part']
+                assert status_data['coreReady'] and status_data['choiceReady'], status_data
+                assert parts['lesson']['left']==0 and parts['painting']['left']==0, parts
+                assert parts['audio']['left'] and parts['gallery']['left'], parts
+                print('Saved course and lesson recordings',parts['lesson'],'and current painting',flush=True)
+                until(pg, "document.querySelector('#offSize').textContent.startsWith('0 bytes')")
+                # A real non-network launch cannot accidentally use a live local server.
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join()
+        with reopen() as pg:
+            pg.locator('[data-act=todayGo]').first.wait_for()
+            assert pg.evaluate(status)['choiceReady']
+            act(pg,'todayGo')
+            pg.locator('#fc').wait_for()
+            first=inspect(pg,"return ses.q[ses.pos].id")
+            pg.locator('#fc').click()
+            pg.locator('#sfoot [data-act=grade][data-g="3"]').click()
+            until(pg, "async()=> !!(await import('./js/store.js')).META.td?.steps[0]?.count")
+            pg.reload(wait_until='domcontentloaded')
+            pg.locator('[data-act=todayGo]').first.wait_for()
+            assert pg.evaluate("async id=>!!(await import('./js/store.js')).ST.cards[id]?.s", first)
+            act(pg,'todayGo')
+            pg.locator('#fc').wait_for()
+            assert first != inspect(pg,"return ses.q[ses.pos].id")
+            # The browser must decode and play the actual offline files.
+            sound=inspect(pg,"""const a=await import('./js/audio.js');
+              const card=d.byL[18].find(c=>a.hasNative(d.sayOf(c)));
+              const word=await a.speak(d.sayOf(card),{force:true,recordingsOnly:true});
+              const reply=await a.replyAudio(18);
+              const res=await fetch('audio/replies/18.mp3',{headers:{Range:'bytes=0-63'}});
+              return [word,reply,res.status,(await res.arrayBuffer()).byteLength]""")
+            print('Offline grade, reload, word, reply and byte range',sound,flush=True)
+            assert sound==[True,True,206,64],sound
+        assert not errors, errors
+
+
+if __name__ == '__main__':
+    parser=ArgumentParser()
+    group=parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--chrome')
+    group.add_argument('--webkit',action='store_true')
+    args=parser.parse_args()
+    with sync_playwright() as playwright:
+        run(playwright.webkit if args.webkit else playwright.chromium, args.chrome)
