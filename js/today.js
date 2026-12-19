@@ -69,10 +69,10 @@ export function plan(min, lab, f=focusOf()) {
   const timed=(ex && ex.days<=1 || f.mode==='exam') && min>=20;
   const target=ex?.n||f.n, size=timed?prepPlan(target).size:0;
   const testN=Math.min(size,Math.floor(min*60*.5/pace('test')));
-  const budget=cardBudget(min);
+  const budget=Math.min(cardBudget(min),Math.floor((room-testN*pace('test'))/pace('cards')));
   // Reviews in the selected pool come before any new course words.
   const cards=due+Math.min(q.nw.length,Math.max(0,newCap()-fresh));
-  if (cards) {
+  if (cards && budget) {
     const n=Math.min(cards,budget), over=due-n, more=MINS.find(m=>m>min && cardBudget(m)>=due);
     add('cards',n,over>0?`${plural(n,'review')}, no new words · ${over} more due${more?`; ${more} minutes would cover them`:''}`:`${plural(n,'card')}, the ones due first`,{ids:todayCards(n,q).map(c=>c.id)});
   }
@@ -102,7 +102,8 @@ export function plan(min, lab, f=focusOf()) {
   }
   if (min>=45 && lab.hear && fit('hear',1)) add('hear',1,plural(lab.hear.nq,'question')+', text hidden until you answer',{passage:lab.hear});
   if (min>=30 && lab.quick && lab.canHear!==false) {
-    const n=fit('hearq',Math.min(lab.quick===true?5:lab.quick,min>=45?5:4));
+    const available=(lab.quick===true?5:lab.quick)-(steps.find(s=>s.k==='quick')?.n||0);
+    const n=fit('hearq',Math.min(available,min>=45?5:4));
     add('hearq',n,plural(n,'short text')+' by ear');
   }
   if (lab.sent) {
@@ -112,13 +113,38 @@ export function plan(min, lab, f=focusOf()) {
       steps.splice(goal,0,steps.pop());
     }
   }
-  if (spoken) add('reply',1,'One unscripted response and a follow-up',{lesson:f.n});
+  if (spoken) {
+    room+=pace('reply');
+    add('reply',1,'One unscripted response and a follow-up',{lesson:f.n});
+  }
+  // Light review days leave time for transfer work. Respect the course
+  // and daily new-card cap. Never add more readings than the pool holds.
+  if (min>=30 && steps.some(s=>s.k==='deep') && lab.quick) {
+    const listened=steps.find(s=>s.k==='hearq')?.n || 0;
+    const available=Math.max(0,(lab.quick===true?5:lab.quick)-listened);
+    const n=fit('quick',Math.min(min>=45?6:3,available));
+    if (n) add('quick',n,plural(n,'short text')+', one question each');
+  }
+  const translations=steps.find(s=>s.k==='translate');
+  if (translations) {
+    // Even the shortest course list contains 34 English-to-Russian tasks.
+    const cap=min>=45?15:min>=30?10:min>=20?6:3;
+    const more=fit('translate',cap-translations.n);
+    translations.n+=more;
+    translations.sub=plural(translations.n,'whole sentence')+' from English';
+  }
   // Finish by producing a sentence without the card in sight.
   const tr=steps.findIndex(s=>s.k==='translate');
   if (tr>=0) steps.push(...steps.splice(tr,1));
   return steps;
 }
-export const planMinutes = steps => Math.ceil(steps.filter(s=>!s.done).reduce((a,s)=>a+Math.max(0,(s.total||s.n||1)-(s.count||0))*pace(s.k),0)/60);
+const stepSeconds = s => s.done ? 0 : Math.max(0,(s.total||s.n||1)-(s.count||0))*pace(s.k);
+export const planMinutes = steps => Math.ceil(steps.reduce((a,s)=>a+stepSeconds(s),0)/60);
+function stepTime(s) {
+  const seconds=s.done ? s.elapsed : stepSeconds(s);
+  if (!seconds) return '';
+  return ' · '+(seconds<60?'under 1':(s.done?'':'~')+Math.round(seconds/60))+' min';
+}
 function probe(f) {
   const key=JSON.stringify([f,S.labScope,S.labCur,S.labL,S.labLLevel]);
   if (key!==probeKey) { INFO=null; INFOK=''; probeKey=key; }
@@ -133,7 +159,7 @@ function beginPlan() {
   const t=saved();
   if (t) return t;
   if (!preview?.steps.length || preview.d!==dkey()) { todayHooks.refresh(); return null; }
-  META.td={...preview,updated:Date.now()}; preview=null; save();
+  META.td={...preview,estimate:planMinutes(preview.steps),updated:Date.now()}; preview=null; save();
   return META.td;
 }
 // A cards step whose cards were all done elsewhere is done: the card says so, and the button names the step that will really start.
@@ -168,7 +194,7 @@ export function todayCard(head = '') {
   <p class="plan-focus">${esc(t?.focus?.label || f.label)}${S.exams?.[t?.focus?.n || f.n] ? ' · Test '+esc(S.exams[t?.focus?.n || f.n]) : ''}${t?' · '+Math.round((+t.elapsed||0)/60)+' min active'+(all?'':' · about '+planMinutes(steps)+' min left'):''}</p>
   ${!t && L.n && L.n >= S.goal ? `<p class="note">${L.n} answers today, past your goal. This plan is extra.</p>` : ''}
   ${!all?tail:''}
-  ${!steps ? '<p class="note">Putting today together…</p>' : !steps.length ? '<p class="note">Nothing is waiting today. Choose lessons for your deck, or open Texts.</p>' : `<div class="tsteps" role="list">${steps.map((s, i) => { const txt = s.done && s.res ? s.res : s.count ? `${s.count} of ${s.total} answered` : s.sub, pick = !s.done && s !== (next || steps[0]) && !all; return `<div class="tstep${s.done ? ' done' : s === next ? ' now' : ''}${pick ? ' pick' : ''}" role="listitem"${s === next ? ' aria-current="step"' : ''} aria-label="Step ${i + 1}, ${NAME[s.k]}, ${state(s)}: ${esc(txt)}"><i>${s.done ? ic('check') : i + 1}</i><div><b>${NAME[s.k]}</b><small>${esc(txt)}</small></div>${pick ? `<button class="tsgo" data-act="todayPick" data-i="${i}" aria-label="Do ${esc(low(NAME[s.k]))} now">${ic('next')}</button>` : ''}</div>`; }).join('')}</div>`}
+  ${!steps ? '<p class="note">Putting today together…</p>' : !steps.length ? '<p class="note">Nothing is waiting today. Choose lessons for your deck, or open Texts.</p>' : `<div class="tsteps" role="list">${steps.map((s, i) => { const txt = (s.done && s.res ? s.res : s.count ? `${s.count} of ${s.total} answered` : s.sub)+stepTime(s), pick = !s.done && s !== (next || steps[0]) && !all; return `<div class="tstep${s.done ? ' done' : s === next ? ' now' : ''}${pick ? ' pick' : ''}" role="listitem"${s === next ? ' aria-current="step"' : ''} aria-label="Step ${i + 1}, ${NAME[s.k]}, ${state(s)}: ${esc(txt)}"><i>${s.done ? ic('check') : i + 1}</i><div><b>${NAME[s.k]}</b><small>${esc(txt)}</small></div>${pick ? `<button class="tsgo" data-act="todayPick" data-i="${i}" aria-label="Move ${esc(low(NAME[s.k]))} to the next step" title="Move up to do next">${ic('next')}</button>` : ''}</div>`; }).join('')}</div>`}
   ${all?tail:''}</section>`;
 }
 // The plan's length, from a short list (a chip on the card, not four buttons on the screen).
@@ -225,7 +251,7 @@ function run() {
 }
 function done(t) {
   const fin = questEvent('today');      // the daily order that is the plan itself
-  modal(`<div class="insig">${ic('check')}</div><h2>Today is done</h2><p>${Math.round((+t.elapsed||0)/60)} min active · ${+t.min||20} min planned</p><p>${t.steps.map(s => `${NAME[s.k]}: ${esc(s.res || 'done')}`).join('<br>')}</p>${fin.length ? `<p class="note" style="margin-top:10px">Order complete: ${esc(fin.join(' · '))}</p>` : ''}<button class="btn p full" data-act="closeModal">Good</button>`); sfx('done'); hap('ok');
+  modal(`<div class="insig">${ic('check')}</div><h2>Today is done</h2><p>${Math.round((+t.elapsed||0)/60)} min active · ${+t.estimate||+t.min||20} min estimated</p><p>${t.steps.map(s => `${NAME[s.k]}: ${esc(s.res || 'done')}`).join('<br>')}</p>${fin.length ? `<p class="note" style="margin-top:10px">Order complete: ${esc(fin.join(' · '))}</p>` : ''}<button class="btn p full" data-act="closeModal">Good</button>`); sfx('done'); hap('ok');
 }
 // Closing partway keeps the same step and the same unanswered items. The step is the one Today opened, so a step the Texts side already marked done at Submit is not counted twice.
 window.addEventListener('rc-closed', e => {
@@ -249,7 +275,7 @@ window.addEventListener('rc-closed', e => {
     todayHooks.refresh(); if (!nx) { if (!t.fin) { t.fin = 1; save(); done(t); } return; }
     if (d.next && !t.notified) return run();      // 'Next step' on the summary already said where it goes: no second screen in between
     const what = nx.k === 'deep' || nx.k === 'hear' ? low(NAME[nx.k]) + '. ' + nx.sub : nx.sub;
-    modal(`<div class="insig">${ic('check')}</div><h2>${DONE[s.k]}</h2><p>${esc(s.res)}.</p><p style="margin-top:10px"><b>Next:</b> ${esc(what)}.</p><button class="btn p full" data-act="todayGo">${ic('play', 'fill')}Go on</button><button class="btn s full" style="margin-top:10px" data-act="todayStop">Stop here for now</button>`);
+    modal(`<div class="insig">${ic('check')}</div><h2>${DONE[s.k]}</h2><p>${esc(s.res)}.</p><p>${Math.round((+t.elapsed||0)/60)} min active · about ${planMinutes(t.steps)} min left</p><p style="margin-top:10px"><b>Next:</b> ${esc(what)}.</p><button class="btn p full" data-act="todayGo">${ic('play', 'fill')}Go on</button><button class="btn s full" style="margin-top:10px" data-act="todayStop">Stop here for now</button>`);
   };
   setTimeout(tick, 420);
 });
@@ -272,6 +298,10 @@ export const TODAY_ACT = {
     const t=beginPlan(); if (!t) return;
     const i = +el.dataset.i, s = t.steps[i], at = t.steps.findIndex(x => !x.done); if (!s || s.done || at < 0 || i <= at) return;
     t.steps.splice(i, 1); t.steps.splice(at, 0, s); t.updated = Date.now(); save(); sfx('tap'); hap(); todayHooks.refresh();
+    const start=$('[data-act="todayGo"]');
+    start?.focus?.();
+    start?.scrollIntoView?.({block:'nearest'});
+    toast(NAME[s.k]+' is next','Start whenever you’re ready.','check');
   },
   // Skip the current step for today; the rest of the plan goes on.
   todaySkip() { const t = saved(), s = t && t.steps.find(x => !x.done); if (!s || SES || labBusy()) return; t.updated = Date.now(); s.done = 1; s.res = s.count ? `Skipped after ${s.count} of ${s.total}` : 'Skipped'; save(); sfx('tap'); hap(); todayHooks.refresh(); if (!t.steps.some(x => !x.done) && !t.fin) { t.fin = 1; save(); done(t); } },

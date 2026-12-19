@@ -45,6 +45,7 @@ export function sample(step) {
   if (seconds<.4 || seconds>Math.max(90,DEFAULT[step.k]*2.5)) return;
   const t=META.td, rates=(META.pace??={}), prior=rates[step.k], n=prior?.n||0;
   rates[step.k]={ n:Math.min(1000,n+1), avg:n ? prior.avg+(seconds-prior.avg)/Math.min(n+1,10) : seconds, at:Date.now() };
+  step.elapsed=(Number(step.elapsed)||0)+seconds;
   t.elapsed=(Number(t.elapsed)||0)+seconds;
   if (!t.notified && t.elapsed>=t.min*60) {
     t.notified=1;

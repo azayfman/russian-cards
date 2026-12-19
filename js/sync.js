@@ -104,11 +104,17 @@ export function syncSheet(merge) {
     <button class="btn p full" id="runSync" type="submit"></button></form>
     <p class="note" id="syncResult" role="status">${last?'Last sync · '+esc(new Date(+last).toLocaleString()):'Sync is off until you choose to upload.'}</p>`,null,{push:true});
   const run=$('#runSync'),result=$('#syncResult'),field=$('#syncId'),key=$('#syncPass'),auth=$('#syncToken');
+  // Retain the originating form. A learner can close the sheet or open
+  // another one while the network request is in flight.
+  const again=$('#syncAgain'), repeat=$('#syncAgainL');
+  const inputs=[field,key,auth,again,run];
+  const lock=state=>{for (const input of inputs) input.disabled=state;};
+  let uploaded='';
   // The fields sit in a form so the phone's password manager can offer to keep the passphrase (the app itself keeps neither secret).
   const form=$('#syncForm'); if (form && form.addEventListener) form.addEventListener('submit',e=>e.preventDefault());
-  if (busy) { run.disabled=true; result.textContent='Syncing…'; }      // reopened while a sync still runs: say so, rather than a button that does nothing
+  if (busy) { lock(true); result.textContent='Syncing…'; }      // reopened while a sync still runs: say so, rather than a button that does nothing
   // A new Gist is sealed with the passphrase typed now, and a typo could never be undone: it is typed twice then.
-  const label=()=>{run.textContent=field.value.trim()?'Merge and sync now':'Create secret Gist and upload';$('#syncAgainL').hidden=!!field.value.trim();key.autocomplete=field.value.trim()?'current-password':'new-password';};
+  const label=()=>{run.textContent=field.value.trim()?'Merge and sync now':'Create secret Gist and upload';repeat.hidden=!!field.value.trim();key.autocomplete=field.value.trim()?'current-password':'new-password';};
   field.oninput=label;label();
   run.onclick=async()=>{
     if (busy) return;
@@ -116,18 +122,30 @@ export function syncSheet(merge) {
       result.textContent='You’re offline. Your progress stays on this device. Reconnect when you want to sync.';
       return;
     }
-    if (!field.value.trim() && key.value!==$('#syncAgain').value) {result.textContent='The two passphrases are not the same. Type them again.';return;}
-    busy=true;run.disabled=true;result.textContent='Syncing…';
+    if (!field.value.trim() && key.value!==again.value) {result.textContent='The two passphrases are not the same. Type them again.';return;}
+    busy=true;lock(true);result.textContent='Syncing…';
     const got={devices:0,cards:0,reset:false};
     try {
       let device=localStorage.getItem('rc-sync-device');
       if (!device) {device=Array.from(bytes(8),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('rc-sync-device',device);}
       const synced=await exchange({token:auth.value.trim(),pass:key.value,id:gistId(field.value),device,snapshot,merge:async s=>{const o=await merge(s);got.devices++;got.cards+=o?.cards||0;if(o?.reset)got.reset=true;}});
-      field.value=synced;label();
+      uploaded=field.value=synced;label();
       localStorage.setItem('rc-sync-id',synced);localStorage.setItem('rc-sync-date',Date.now());
       const from=got.devices?`Merged ${got.devices} other device${got.devices>1?'s':''}: ${got.cards} card record${got.cards===1?'':'s'} changed here${got.reset?', and a reset of all progress made there':''}.`:'No other device has synced to this Gist yet.';
-      key.value='';auth.value='';$('#syncAgain').value='';result.textContent='Synced. '+from+' Copy the Gist ID above to your other device.';toast('Progress synced',from,'check');
+      key.value=auth.value=again.value='';result.textContent='Synced. '+from+' Copy the Gist ID above to your other device.';toast('Progress synced',from,'check');
     } catch(e) {const part=got.devices?' Progress from the other device was already merged here; only the upload failed.':'';result.textContent='Sync stopped. '+e.message+part;if(!run.isConnected) toast('Sync stopped','Open Sync devices to try again','info');}
-    finally {busy=false;run.disabled=false;const r=$('#runSync'),o=$('#syncResult');if(r&&r!==run)r.disabled=false;if(o&&o!==result)o.textContent=result.textContent;}      // a sheet opened again meanwhile shows the outcome too
+    finally {
+      busy=false;
+      lock(false);
+      const live=$('#syncForm'), out=$('#syncResult'), visibleId=$('#syncId');
+      if (live && live!==form) {
+        for (const input of live.querySelectorAll('input,button')) input.disabled=false;
+        if (uploaded && visibleId) {
+          visibleId.value=uploaded;
+          visibleId.oninput?.();
+        }
+        if (out) out.textContent=result.textContent;
+      }
+    }
   };
 }

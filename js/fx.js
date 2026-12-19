@@ -74,8 +74,29 @@ function sh(gl, type, src) { const s = gl.createShader(type); gl.shaderSource(s,
 function program(gl, vs, fs) { const p = gl.createProgram(); gl.attachShader(p, sh(gl, gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl, gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; }
 const uni = (gl, p, names) => Object.fromEntries(names.map(n => [n, gl.getUniformLocation(p, n)]));
 
-export function initFx(canvas) {
-  st.cv = canvas;
+// Keep the still image available from the first paint. Compiling shaders
+// and uploading textures must never hold up the first usable study screen.
+let interactive=false, pending=false, attempted=false;
+export function startEffects() {
+  interactive=true;
+  if (!st.cv || document.hidden) return;
+  if (!S.fx || rmNow()) { showStill(); return; }
+  if (pending || attempted) return;
+  pending=true;
+  requestAnimationFrame(()=>{
+    const run=()=>{
+      pending=false;
+      if (document.hidden || !S.fx || rmNow()) return;
+      initGL(st.cv);
+      if (st.ok && st.theme) setTheme(st.theme,true);
+      else showStill();
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(run,{timeout:1400});
+    else setTimeout(run,40);
+  });
+}
+function initGL(canvas) {
+  attempted=true;
   try {
     const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false });
     if (!gl) throw new Error('no webgl');
@@ -88,13 +109,18 @@ export function initFx(canvas) {
     if (!st.ctxWired) { st.ctxWired = true;
       // lost: show the still painting until the context comes back (setTheme fades back to the canvas then)
       canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); st.ok = false; stop(); canvas.classList.remove('on'); st.tex = st.dtex = null; showStill(); });
-      canvas.addEventListener('webglcontextrestored', () => { st.gl = null; st.tex = st.dtex = null; initFx(canvas); if (st.theme) setTheme(st.theme, true); }); }
+      canvas.addEventListener('webglcontextrestored', () => { st.gl = null; st.tex = st.dtex = null; initGL(canvas); if (st.theme) setTheme(st.theme, true); }); }
     st.ok = true;
   } catch (e) { st.ok = false; st.gl = null; }
-  resize(); if (st.wired) return st.ok; st.wired = true;          // listeners are attached once, even if the GL context is rebuilt
+  resize();
+}
+export function initFx(canvas) {
+  st.cv=canvas;
+  if (st.wired) return st.ok;
+  st.wired = true;          // listeners are attached once, even if the GL context is rebuilt
   window.addEventListener('resize', () => { resize(); kick(); });          // a resized canvas is blank until it is drawn again, also when the loop rests
-  document.addEventListener('visibilitychange', () => { st.visible = !document.hidden; kick(); });
-  if (mq) { const ch = () => { applyParams(); kick(); }; mq.addEventListener ? mq.addEventListener('change', ch) : mq.addListener && mq.addListener(ch); }
+  document.addEventListener('visibilitychange', () => { st.visible = !document.hidden; if (interactive) startEffects(); kick(); });
+  if (mq) { const ch = () => { resize(); applyParams(); kick(); }; mq.addEventListener ? mq.addEventListener('change', ch) : mq.addListener && mq.addListener(ch); }
   // a session opening or closing decides whether the painting can be seen; the loop rests while it cannot
   if (typeof MutationObserver === 'function') new MutationObserver(() => kick()).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('online', () => { if (st.failed && st.theme) setTheme(st.theme, true); });       // a painting that could not load offline
@@ -105,37 +131,81 @@ export function initFx(canvas) {
   return st.ok;
 }
 export const fxOk = () => st.ok;
-function texture(gl, img) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+function texture(gl, img) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
 const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
 
-let loadTok = 0;
+// Never upload a full 2880px painting to a small canvas in Auto. Leave
+// room for camera movement and for the automatic quality governor.
+function scaleFor(w,h) {
+  return Math.min(1,st.maxTexture/Math.max(w,h),S.fxQuality==='high'?1:
+    Math.max(st.cv.width/w, st.cv.height/h)*1.35);
+}
+// Blob decoding can run on a browser image thread. Passing a large HTML
+// image to WebGL directly can instead stall input on the main thread.
+async function paintingImage(url) {
+  if (typeof createImageBitmap!=='function') return loadImg(url);
+  const response=await fetch(url);
+  if (!response.ok) throw new Error('Painting unavailable');
+  try { return await createImageBitmap(await response.blob()); }
+  catch { return loadImg(url); }
+}
+async function textureImage(img) {
+  const k=scaleFor(img.width,img.height);
+  if (k>=1) return img;
+  const width=Math.max(1,Math.floor(img.width*k)), height=Math.max(1,Math.floor(img.height*k));
+  if (typeof createImageBitmap==='function') {
+    try {
+      const scaled=await createImageBitmap(img,{resizeWidth:width,resizeHeight:height,resizeQuality:'high'});
+      if (scaled.width===width && scaled.height===height) return scaled;
+      scaled.close?.();
+    } catch { /* Older Safari only supports the non-resizing path. */ }
+  }
+  const c=document.createElement('canvas');
+  c.width=width; c.height=height;
+  c.getContext('2d').drawImage(img,0,0,width,height);
+  return c;
+}
+let loadTok = 0, detailTimer;
+
 export async function setTheme(theme, force) {
   if (!force && st.theme && st.theme.id === theme.id) { applyParams(); return; }
   const tok = ++loadTok; const still = document.getElementById('bgimg'); const dir = 'themes/' + theme.id + '/';
   st.cv.classList.remove('on'); const keep = st.stillFor === theme.id;      // the full still of this painting is already up: keep it
   if (still) { if (!keep) still.style.backgroundImage = `url(${dir}thumb.webp)`; still.style.backgroundPosition = (theme.focus * 100) + '% 50%'; still.classList.add('on'); }
   st.theme = theme; st.ps.length = 0; st.flashQ.length = 0; st.flash = 0; if (!keep) st.stillFor = null; st.failed = false; st.loading = null;
-  if (!st.ok || !S.fx || S.focusMode) { showStill(); stop(); return; }
+  if (!st.ok || !S.fx || rmNow()) { showStill(); stop(); if (interactive) startEffects(); return; }
   st.loading = theme.id;
+  let img;
   try {
-    const [img, dep] = await Promise.all([loadImg(dir + 'bg.webp'), loadImg(dir + 'depth.webp')]);
-    if (tok !== loadTok) return; st.loading = null;
-    const gl = st.gl; const max = gl.getParameter(gl.MAX_TEXTURE_SIZE);
-    let src = img; if (Math.max(img.width, img.height) > max) { const k = max / Math.max(img.width, img.height), c = document.createElement('canvas'); c.width = Math.floor(img.width * k); c.height = Math.floor(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); src = c; }
-    if (st.tex) gl.deleteTexture(st.tex); if (st.dtex) gl.deleteTexture(st.dtex);
-    st.tex = texture(gl, src); st.dtex = texture(gl, dep); st.img = [img.width, img.height]; st.texFor = theme.id;
+    const [painting, dep] = await Promise.all([paintingImage(dir+'bg.webp'), loadImg(dir+'depth.webp').catch(()=>null)]);
+    img=painting;
+    if (!dep) throw new Error('Missing depth image');
+    if (tok!==loadTok) return;
+    if (!st.ok || !S.fx || rmNow()) { st.loading=null; showStill(); return; }
+    const gl=st.gl;
+    st.maxTexture=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    const src=await textureImage(img);
+    try {
+      if (tok!==loadTok) return;
+      st.loading=null;
+      if (!st.ok || st.gl!==gl || !S.fx || rmNow()) { showStill(); return; }
+      dropTex();
+      st.tex=texture(gl,src); st.dtex=texture(gl,dep);
+      st.img=[img.width,img.height]; st.texFor=theme.id;
+      st.textureScale=src.width/img.width;
+    } finally { if (src!==img) src.close?.(); }
     applyParams(); seedParticles();
   } catch (e) {
     // not saved for offline yet, or a file is missing: the thumbnail stays, the old painting is let go, and the
     // painting is tried again when the connection returns
     if (tok !== loadTok) return; st.loading = null; stop(); st.cv.classList.remove('on'); dropTex(); st.failed = true; showStill();
-  }
+  } finally { img?.close?.(); }
 }
 function dropTex() { const gl = st.gl; try { if (gl && st.tex) gl.deleteTexture(st.tex); if (gl && st.dtex) gl.deleteTexture(st.dtex); } catch (e) { } st.tex = st.dtex = null; st.texFor = null; }
 // The still painting: the thumbnail stays until the full image has loaded, so a slow or missing file never leaves a flat colour.
 function showStill() {
-  const s = document.getElementById('bgimg'); if (!s || !st.theme) return; s.classList.add('on');
+  const s = document.getElementById('bgimg'); if (!interactive || !s || !st.theme) return; s.classList.add('on');
   const id = st.theme.id, src = `themes/${id}/bg.webp`; if (st.stillFor === id) return;
   loadImg(src).then(() => { if (st.theme && st.theme.id === id) { s.style.backgroundImage = `url(${src})`; st.stillFor = id; } }).catch(() => { });
 }
@@ -143,24 +213,32 @@ let stillT = 0;
 export function applyParams() {
   st.fx = (st.theme && st.theme.fx) || {};
   const gov = (S.fxFps || 60) + '/' + S.fxQuality; if (gov !== st.gov) { st.gov = gov; st.autoScale = 0; st.dts = []; st.ivCur = 1e9; }      // a new limit or quality starts the auto quality afresh
-  if (!S.fx || S.focusMode) { stop(); clearTimeout(stillT); showStill(); st.cv.classList.remove('on'); return; }
-  if (!st.ok || !st.theme) return;
+  if (!S.fx || rmNow()) { stop(); clearTimeout(stillT); showStill(); st.cv.classList.remove('on'); return; }
+  if (!st.ok || !st.theme) { if (interactive) startEffects(); return; }
   if (!st.tex || st.texFor !== st.theme.id) { if (!st.failed && st.loading !== st.theme.id) setTheme(st.theme, true); return; }      // turned on after starting with it off: load it now
   const was = st.cv.classList.contains('on'); st.cv.classList.add('on'); seedParticles(true); kick();
   // the still fades out once the canvas has faded in over it (both sit at the same depth, the still on top)
   if (!was) { clearTimeout(stillT); stillT = setTimeout(() => { const s = document.getElementById('bgimg'); if (s && st.ok && S.fx && !S.focusMode && st.cv.classList.contains('on')) s.classList.remove('on'); }, 950); }
 }
 function resize() {
-  const cv = st.cv; if (!cv) return; const q = S.fxQuality, dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const cv = st.cv; if (!cv || !st.ok || !S.fx || rmNow()) return; const q = S.fxQuality, dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   st.scale = q === 'low' ? .45 : q === 'med' ? .65 : q === 'high' ? .9 : st.autoScale || .7;
   st.dpr = dpr * st.scale; st.w = cv.clientWidth || innerWidth; st.h = cv.clientHeight || innerHeight;
   const W = Math.max(2, Math.round(st.w * st.dpr)), H = Math.max(2, Math.round(st.h * st.dpr));
   if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
   if (st.gl) st.gl.viewport(0, 0, W, H);
+  // A much larger window or switching to High deserves a sharper texture.
+  if (st.tex && scaleFor(...st.img)>st.textureScale*1.2) {
+    clearTimeout(detailTimer);
+    detailTimer=setTimeout(()=>{
+      if (!st.loading && st.ok && st.tex && S.fx && !rmNow() && scaleFor(...st.img)>st.textureScale*1.2)
+        setTheme(st.theme,true);
+    },260);
+  }
 }
 export const fxResize = resize;
 function stop() { cancelAnimationFrame(st.raf); st.raf = 0; }
-function kick() { if (!st.ok || S.focusMode || !S.fx || !st.tex || !st.visible) { stop(); return; } if (!st.raf) { st.last = 0; st.raf = requestAnimationFrame(frame); } }
+function kick() { if (!st.ok || rmNow() || !S.fx || !st.tex || !st.visible) { stop(); return; } if (!st.raf) { st.last = 0; st.raf = requestAnimationFrame(frame); } }
 // The loop runs only while the painting can be seen and moves. Under reduce motion, behind an opaque session or with the canvas
 // faded out it draws one frame and rests; kick() draws again when something changes.
 const live = () => !rmNow() && st.cv.classList.contains('on') && !(body().contains('in-session') && body().contains('focus'));

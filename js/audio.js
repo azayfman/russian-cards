@@ -12,13 +12,8 @@ export function actx() {
       const comp = AC.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .18;
       out = AC.createGain(); out.gain.value = 1; comp.connect(out).connect(AC.destination);
       sfxBus = AC.createGain(); sfxBus.connect(comp); ambBus = AC.createGain(); ambBus.gain.value = 0; ambBus.connect(comp); speechBus = AC.createGain(); speechBus.connect(comp);
-      // a small hall, generated: decaying noise
-      const len = Math.floor(AC.sampleRate * 1.9), ir = AC.createBuffer(2, len, AC.sampleRate);
-      for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6) * (i < 400 ? i / 400 : 1); }
-      const conv = AC.createConvolver(); conv.buffer = ir; revBus = AC.createGain(); revBus.gain.value = .5; revBus.connect(conv).connect(sfxBus);
-      const n = AC.sampleRate * 2; noiseBuf = AC.createBuffer(1, n, AC.sampleRate); brownBuf = AC.createBuffer(1, n, AC.sampleRate);
-      const a = noiseBuf.getChannelData(0), b = brownBuf.getChannelData(0); let last = 0;
-      for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; a[i] = w; last = (last + .02 * w) / 1.02; b[i] = last * 3.5; }
+      // Unlock on the gesture. Generate effects only if they will be heard.
+      revBus=AC.createGain(); revBus.gain.value=.5;
       // iOS stops the context for a call, Siri or another app's audio: take it back when the app is in front and wants sound
       AC.onstatechange = () => { if (AC.state !== 'running' && AC.state !== 'closed' && !document.hidden && !parked && wantsCtx()) AC.resume().catch(() => { }); };
       applySession();
@@ -45,7 +40,40 @@ async function running() { const a = actx(); if (!a) return false; if (a.state !
 // ----- primitives. t is seconds from now.
 const V = () => S.vol * .9;
 function env(g, t, dur, vol, att = .006) { g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(Math.max(.0002, vol), t + att); g.gain.exponentialRampToValueAtTime(.0001, t + Math.max(att + .01, dur)); }
-function dest(rev) { const g = AC.createGain(); g.connect(sfxBus); if (rev && S.reverb) { const s = AC.createGain(); s.gain.value = rev; g.connect(s).connect(revBus); } return g; }
+function ensureNoise() {
+  if (noiseBuf && brownBuf) return;
+  const n = AC.sampleRate * 2; noiseBuf = AC.createBuffer(1, n, AC.sampleRate); brownBuf = AC.createBuffer(1, n, AC.sampleRate);
+  const a = noiseBuf.getChannelData(0), b = brownBuf.getChannelData(0); let last = 0;
+  for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; a[i] = w; last = (last + .02 * w) / 1.02; b[i] = last * 3.5; }
+}
+let reverbStarted=false;
+function prepareReverb() {
+  if (reverbStarted) return;
+  reverbStarted=true;
+  // The direct bus plays immediately. Build the hall response in short
+  // chunks so unlocking audio or playing a word never waits for it.
+  const ctx=AC;
+  const len=Math.floor(ctx.sampleRate*1.9), ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  const left=ir.getChannelData(0), right=ir.getChannelData(1);
+  let at=0;
+  const fill=()=>{
+    if (ctx.state==='closed' || !S.reverb) { reverbStarted=false; return; }
+    const end=Math.min(len,at+8192);
+    for (;at<end;at++) {
+      const decay=Math.pow(1-at/len,2.6)*Math.min(1,at/400);
+      left[at]=(Math.random()*2-1)*decay;
+      right[at]=(Math.random()*2-1)*decay;
+    }
+    if (at<len) return setTimeout(fill,0);
+    try {
+      const conv=ctx.createConvolver();
+      conv.buffer=ir;
+      revBus.connect(conv).connect(sfxBus);
+    } catch { /* A dry signal is still playable. */ }
+  };
+  setTimeout(fill,0);
+}
+function dest(rev) { const g = AC.createGain(); g.connect(sfxBus); if (rev && S.reverb) { prepareReverb(); const s = AC.createGain(); s.gain.value = rev; g.connect(s).connect(revBus); } return g; }
 function tone(f, at, dur, o = {}) {
   if (!(f > 18) || f > 17000) return;
   const t = AC.currentTime + at, os = AC.createOscillator(), g = dest(o.rev); os.type = o.type || 'sine'; os.frequency.setValueAtTime(f, t);
@@ -53,6 +81,7 @@ function tone(f, at, dur, o = {}) {
   env(g, t, dur, V() * (o.vol ?? 1) * .22, o.att); os.connect(g); os.start(t); os.stop(t + dur + .05);
 }
 function noise(at, dur, o = {}) {
+  ensureNoise();
   const t = AC.currentTime + at, s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = dest(o.rev); s.buffer = o.brown ? brownBuf : noiseBuf; s.loop = true;
   f.type = o.type || 'bandpass'; f.frequency.setValueAtTime(o.f || 2000, t); if (o.sweep) f.frequency.exponentialRampToValueAtTime(o.sweep, t + dur); f.Q.value = o.q ?? .8;
   env(g, t, dur, V() * (o.vol ?? 1) * .3, o.att ?? .004); s.connect(f).connect(g); s.start(t, Math.random() * 1.5); s.stop(t + dur + .05);
@@ -156,7 +185,7 @@ export function ambience() {
   if (want && !AMBS[want]) { stopAmb(); return; }
   if (!want) { stopAmb(); return; }
   if (!actx() || AC.state !== 'running') { AMB.want = want; return; }
-  if (want !== AMB.kind) { stopAmb(true); AMB.kind = want; try { AMBS[want](); } catch (e) { } }
+  if (want !== AMB.kind) { stopAmb(true); AMB.kind = want; try { ensureNoise(); AMBS[want](); } catch (e) { } }
   ambBus.gain.cancelScheduledValues(AC.currentTime); ambBus.gain.setTargetAtTime(S.ambVol, AC.currentTime, .6);
 }
 function stopAmb(fast) {

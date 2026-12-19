@@ -431,6 +431,182 @@ def examples(browser,url):
         return 'Card retry, preserved note and context-specific exercise'
 
 
+def data_screen(pg):
+    tab(pg,'set')
+    pg.locator('[data-act=setSec]').filter(has_text='Offline and data').first.click()
+
+
+def recovery_buttons(browser,url):
+    with profile(browser,url) as pg:
+        inspect(pg,"""const card=d.byL[18][1];
+            skills.track(card,'listen',false,{test:true,expected:card.en});
+            srs.applySrs(card.id,1);
+            srs.patchCard(card.id,{ref:'Edition B · printed page 120',no:'Сло́во'});
+            store.flush();
+            S.githubToken='never-export-this'; S.syncPass='never-export-this';
+            localStorage.setItem('rc-sync-id','never-export-this');""")
+        data_screen(pg)
+        key(pg,'dataRecovery')
+        with pg.expect_download() as file:
+            key(pg,'export')
+        raw=file.value.path().read_bytes()
+        assert b'never-export-this' not in raw and b'printed page 120' in raw
+        assert file.value.suggested_filename.endswith('.json')
+        expected=inspect(pg,"""const id=d.byL[18][1].id;
+          return [ST.cards[id].d,ST.cards[id].ref,ST.cards[id].no,skills.evidence().cards[id].listen];""")
+    with profile(browser,url,9) as pg:
+        saved=inspect(pg,"""S.src='or';await orr.orBoot();await orr.orSettled();
+            const c=d.deckCards()[0];
+            srs.applySrs(c.id,1);
+            skills.track(c,'listen',false,{test:true,expected:c.en});
+            S.src='course';orr.orOn();
+            srs.applySrs(d.byL[9][0].id,3);
+            store.flush();
+            return [c.id,ST.cards[c.id].d,skills.evidence().cards[c.id].listen];""")
+        def dictionary_history():
+            pg.evaluate("id=>window.dictWord=id",saved[0])
+            result=inspect(pg,"""const id=window.dictWord;
+                return [id,ST.cards[id]?.d,skills.evidence().cards[id]?.listen]""")
+            assert result==saved,(result,saved)
+        data_screen(pg)
+        key(pg,'import')
+        pg.locator('#impf').set_input_files({'name':'backup.json','mimeType':'application/json','buffer':raw})
+        pg.locator('[data-act=impGo][data-r="1"]').click()
+        pg.locator('#dgo').wait_for()
+        assert pg.locator('#dgo').is_disabled()
+        pg.locator('#dgo:enabled').wait_for()
+        key(pg,'dangerGo')
+        pg.locator('#spc [data-act=undoGo]').wait_for()
+        assert inspect(pg,"return S.cur===18 && backup.lastRestore()?.cards===1")
+        pg.reload(wait_until='domcontentloaded')
+        data_screen(pg)
+        actual=inspect(pg,"""const id=d.byL[18][1].id;
+          return [ST.cards[id].d,ST.cards[id].ref,ST.cards[id].no,skills.evidence().cards[id].listen];""")
+        assert actual==expected,(actual,expected)
+        key(pg,'import')
+        key(pg,'undoGo')
+        pg.locator('#sheet').wait_for(state='hidden')
+        assert inspect(pg,"return S.cur===9 && !!ST.cards[d.byL[9][0].id] && !ST.cards[d.byL[18][1].id]")
+        dictionary_history()
+        pg.reload(wait_until='domcontentloaded')
+        data_screen(pg)
+        key(pg,'import')
+        pg.locator('#impt').fill(raw.decode())
+        pg.locator('[data-act=impGo]:not([data-r])').click()
+        pg.locator('#sheet').wait_for(state='hidden')
+        assert inspect(pg,"return S.cur===9 && !!ST.cards[d.byL[9][0].id] && !!ST.cards[d.byL[18][1].id]")
+        dictionary_history()
+        return 'Downloaded file, Replace, note, reference, schedule, listening, reload, Dictionary Undo and paste Merge'
+
+
+def paintings(browser,url):
+    with profile(browser,url) as pg:
+        # First paint uses a still under reduced motion, or if WebGL fails.
+        until(pg,"document.querySelector('#bgimg').style.backgroundImage.includes('bg.webp')")
+        assert not pg.locator('#bg.on').count()
+        pg.emulate_media(reduced_motion='no-preference')
+        key(pg,'themes')
+        pg.locator('#gallery-search').fill('abbey')
+        art=pg.locator('[data-act=theme][data-id=abbey]')
+        art.wait_for()
+        pg.locator('[data-act=artFavorite][data-id=abbey]').click()
+        pg.locator('#gallery-liked').click()
+        art.click()
+        assert inspect(pg,"return S.theme==='abbey' && S.themeFavorites.includes('abbey')")
+        pg.locator('#gallery-layout').click()
+        pg.locator('#art-filters').click()
+        pg.locator('#art-filters').click()
+        key(pg,'gaze')
+        pg.locator('#gaze').wait_for()
+        pg.locator('#gaze').press('Enter')
+        pg.locator('#gaze').wait_for(state='hidden')
+        until(pg,"!!document.querySelector('#bg.on') || document.querySelector('#bgimg').style.backgroundImage.includes('abbey/bg.webp')")
+        gl=inspect(pg,"return (await import('./js/fx.js')).fxOk()")
+        if gl:
+            until(pg,"!!document.querySelector('#bg.on')")
+            assert pg.evaluate("document.querySelector('#bg').getContext('webgl').getError()===0")
+        pg.emulate_media(reduced_motion='reduce')
+        until(pg,"!document.querySelector('#bg.on') && document.querySelector('#bgimg').style.backgroundImage.includes('abbey/bg.webp')")
+        pg.reload(wait_until='domcontentloaded')
+        key(pg,'themes')
+        assert inspect(pg,"return S.theme==='abbey' && S.themeFavorites.includes('abbey')")
+        return 'Gallery search, favorite, layout, filters, full screen, reduced motion, reload, WebGL='+str(gl)
+
+
+def sync_devices(browser,url):
+    # All device exchange is in memory. Also block the external endpoint in
+    # the test profile so even a regression in the mock cannot send a request.
+    remote={'id':'abcdef1234567890','public':False,'files':{}}
+    def connect(pg,remote):
+        pg.route('https://api.github.com/**',lambda r:r.abort())
+        pg.evaluate("""remote=>{
+          window.remote=remote;
+          const real=window.fetch;
+          window.fetch=async(u,o)=>{
+            if (!String(u).startsWith('https://api.github.com/gists')) return real(u,o);
+            if (o.credentials!=='omit' || o.headers.Authorization!=='Bearer test-dummy') throw Error('Bad request');
+            if (o.body) {
+              const body=JSON.parse(o.body);
+              if (o.method==='POST' && body.public!==false) throw Error('Not secret');
+              await new Promise(resolve=>{ window.finishSync=resolve; });
+              Object.assign(window.remote.files,body.files);
+            }
+            return new Response(JSON.stringify(window.remote),{status:200});
+          };
+        }""",remote)
+        data_screen(pg)
+        key(pg,'syncDevices')
+        if remote['files']:
+            pg.locator('#syncId').fill(remote['id'])
+        else:
+            pg.locator('#syncAgain').fill('temporary test phrase')
+        pg.locator('#syncPass').fill('temporary test phrase')
+        pg.locator('#syncToken').fill('test-dummy')
+        pg.locator('#runSync').click()
+        until(pg,"!!window.finishSync")
+        assert pg.locator('#runSync').is_disabled()
+
+    def finish(pg):
+        pg.evaluate("window.finishSync()")
+        until(pg,"document.querySelector('#syncResult')?.textContent.startsWith('Synced.')")
+        assert pg.locator('#syncId').input_value()==remote['id']
+        assert pg.locator('#syncPass').input_value()==pg.locator('#syncToken').input_value()==''
+        assert pg.locator('#runSync').is_enabled()
+        assert not inspect(pg,"return /temporary test phrase|test-dummy/.test(JSON.stringify([localStorage,await backup.fullState()]))")
+
+    check="""const id=window.sampleWord;
+        return [ST.cards[id].d,ST.cards[id].s,ST.cards[id].no,skills.evidence().cards[id].listen,
+                skills.evidence().misses.filter(m=>m.id===id).length]"""
+    with profile(browser,url) as a:
+        word=inspect(a,"""S.src='or';await orr.orBoot();await orr.orSettled();
+          const w=d.deckCards()[0];window.sampleWord=w.id;
+          skills.track(w,'listen',false,{test:true,expected:w.en,context:'Class test'});
+          srs.applySrs(w.id,1);
+          srs.patchCard(w.id,{no:'private dictionary note'});
+          store.flush();return w.id;""")
+        expected=inspect(a,check)
+        assert expected[-1]==1
+        connect(a,remote)
+        key(a,'closeSheet')
+        key(a,'syncDevices')
+        assert a.locator('#runSync').is_disabled()
+        finish(a)
+        remote=a.evaluate('window.remote')
+        assert remote['files'] and 'private dictionary note' not in str(remote)
+    with profile(browser,url,6) as b:
+        b.evaluate("id=>window.sampleWord=id",word)
+        assert inspect(b,"return !d.CARDS[window.sampleWord]")
+        connect(b,remote)
+        finish(b)
+        assert inspect(b,check)==expected
+        b.reload(wait_until='domcontentloaded')
+        b.locator('#tabs').wait_for()
+        b.evaluate("id=>window.sampleWord=id",word)
+        assert inspect(b,check)==expected
+        assert inspect(b,"return S.src==='course' && S.cur===6 && !d.CARDS[window.sampleWord]")
+        return 'Two profiles, paused upload, close and reopen, encrypted merge into unloaded Dictionary and reboot'
+
+
 def main():
     ap=ArgumentParser(description=__doc__)
     ap.add_argument('--chrome',default=os.getenv('CHROME'))
@@ -438,7 +614,7 @@ def main():
     ap.add_argument('--only',nargs='*')
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[2]
-    cases=(examples,setup,reply_recovery,translation,forward_mock,failed_recording,speech,voice_fallback,review,recorded_test,comparison,)
+    cases=(sync_devices,recovery_buttons,paintings,examples,setup,reply_recovery,translation,forward_mock,failed_recording,speech,voice_fallback,review,recorded_test,comparison,)
     if args.only and set(args.only)-{x.__name__ for x in cases}:
         ap.error('Unknown case')
     failed=0

@@ -464,7 +464,7 @@ function earSheet(upd) {
   upd ? sheetUpdate(html) : sheet(html, () => labHooks.refresh());
 }
 export const labRows = () => [
-  seg('labInput', 'Sentence drills: answer by', 'A sentence with no dictionary form under its gap is always answered by choosing. Adaptive moves up after two correct answers on a grammar point and down after a miss. Levels 5 and 6 use dictation and translation, judged on the form in the gap.', [['choose', 'Choosing'], ['type', 'Typing'], ['mix', 'Mixed'], ['adaptive','Adaptive']]),
+  seg('labInput', 'Sentence drills: answer by', 'A sentence with no dictionary form under its gap is always answered by choosing. Adaptive moves up after two correct answers on a grammar point and down after a miss. Levels 5 and 6 check the target form and the whole sentence. Dictation also requires the heard word order.', [['choose', 'Choosing'], ['type', 'Typing'], ['mix', 'Mixed'], ['adaptive','Adaptive']]),
   seg('labN', 'Sentences per round', '', [[10, '10'], [20, '20'], [30, '30'], [50, '50']]),
   seg('labEn', 'English for each sentence', 'Hiding it is harder. Aspect and motion-verb pairs always keep it: only the meaning settles which one is right', [['always', 'Always'], ['after', 'After I answer'], ['never', 'Never']]),
   tog('labHint', 'Dictionary form under the gap', 'Off leaves you to work out which word is missing'),

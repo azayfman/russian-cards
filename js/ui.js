@@ -71,7 +71,7 @@ export function sheet(html, onClose, opts = {}) {
   if (!wasOpen) lastFocus = bookmark(document.body);
   $('#spc').innerHTML = html; el.hidden = false; el.classList.remove('out'); $('#sp').scrollTop = 0; $('#sp').style.transform = ''; sheetClose = onClose || null; sheetBack = opts.back || null;
   named(); try { $('#sp').focus({ preventScroll: true }); } catch (e) { }
-  if (!wasOpen) sfx('open');
+  if (!wasOpen && !opts.silent) sfx('open');
 }
 export function sheetUpdate(html) { const sp = $('#sp'), y = sp.scrollTop; $('#spc').innerHTML = html; sp.scrollTop = y; named(); }
 export function closeSheet(silent) {

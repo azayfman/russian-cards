@@ -12,7 +12,7 @@ const nd={style:{setProperty(){}},dataset:{},classList:{add(){},remove(){},toggl
 document.querySelector=()=>nd; document.createElement=()=>nd; document.body.style={};
 const moduleFor=name=>import('../../js/'+name+'.js');
 const d=await moduleFor('data'); await d.loadData();
-const {S,ST}=await moduleFor('store');
+const {S,ST,META}=await moduleFor('store');
 const {track}=await moduleFor('learning');
 const srs=await moduleFor('srs');
 const {dkey,dayAdd,plain}=await moduleFor('util');
@@ -69,7 +69,22 @@ Object.assign(S,{lessons:[lesson],newOrder:'book'}); sample('Book order L18 cont
 const material={sent:true,quick:true,due:0,weak:[],pass:{words:100,nq:4},hear:{nq:4}};
 const plans=()=>[10,20,30,45].map(m=>today.planMinutes(today.plan(m,material)));
 console.log('Plan minutes, requested 10 / 20 / 30 / 45, sample with every resource type:',plans().join(' / '));
-S.exams={18:dkey(dayAdd(Date.now(),1))};plans();
+const minutes=[10,20,30,45];
+for (const [i,estimate] of plans().entries()) {
+  assert.ok(estimate>=.9*minutes[i] && estimate<=minutes[i],`${estimate} min of ${minutes[i]} with all resources`);
+}
+S.exams={18:dkey(dayAdd(Date.now(),1))};
+for (const avg of [2,19,33,75,180]) {
+  META.pace=Object.fromEntries(['cards','exam','test','quick','hearq','hear','deep','fill','translate','write','skill','reply'].map(k=>[k,{n:8,avg}]));
+  for (const mode of ['lesson','exam','mixed']) for (const m of minutes) {
+    const p=today.plan(m,{...material,sent:3,quick:4},{mode,n:lesson,lessons:mode==='mixed'?null:[lesson]});
+    assert.ok(today.planMinutes(p)<=m,`${mode} exceeds its ${m} min budget at ${avg} s`);
+    assert.ok(p.every(s=>s.n>0 && (!s.ids || s.ids.length===s.n)), 'each step matches its advertised size');
+    assert.ok((p.find(s=>s.k==='fill')?.n||0)<=3);
+    assert.ok(p.filter(s=>['quick','hearq'].includes(s.k)).reduce((a,s)=>a+s.n,0)<=4);
+  }
+}
+delete META.pace;
 const cs=coach.prepPlan(18).cs;
 for(const c of cs)track(c,'read',true);
 const p=coach.prepPlan(18,1);

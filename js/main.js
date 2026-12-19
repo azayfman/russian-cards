@@ -21,7 +21,7 @@ import { grammarSheet, grammarIndex, refSheet } from './grammar.js';
 import { THEMES, setAvail } from './themes.js';
 import { pickTheme } from './paintings.js';
 import { themeSheet, artSheet, markActiveTheme, GALLERY_ACT } from './gallery.js';
-import { initFx, enableTilt } from './fx.js';
+import { initFx, startEffects, enableTilt } from './fx.js';
 import { offlineStatus, downloadAll, registerSW, wantMedia, mediaContext } from './offline.js';
 import { offlineRow, ROOM } from './offline-ui.js';
 import { LAB_ACT, renderLab, labHooks, labOnSet, labBusy, labExport, labImport, labReset } from './lab.js';
@@ -145,7 +145,7 @@ function welcome() {
     <input type="date" class="inp" id="wdate" min="${dkey()}">
     <p class="note">Progress is saved on this device. Use Settings to back it up, add verb cards or mark earlier lessons as known.</p>
     <div class="intro-start"><button class="btn p full" data-act="wgo">Start studying</button></div>
-  </div>`, () => refreshView());
+  </div>`, () => refreshView(), {silent:true});
 }
 // Text exports keep stress marks, list each word once (no conjugation rows), and a tab inside a field cannot split a row.
 const asText = cs => cs.map(c => [c.ru, c.en].map(x => String(x || '').replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n');
@@ -460,6 +460,7 @@ async function boot() {
   let tab = 'home'; try { const t = sessionStorage.getItem('rc-tab'); sessionStorage.removeItem('rc-tab'); if (TABS.includes(t)) tab = t; } catch (e) { }
   showTab(tab); $('#tabs').hidden=false; window.__rcBoot = 2; offlineRow(); warmAnswers(); prepSentences().catch(() => { });
   if (!S.seen && !Object.keys(ST.cards).length) welcome(); else { if (!S.seen) setS('seen', 1); if (celebQ.length) setTimeout(showCeleb, 600); }
+  startEffects();
   if (S.fxTilt) enableTilt(true).then(ok => { if (ok) return; let tries = 0; const again = () => { if (!$('#ses').hidden || !$('#lab').hidden) return; if (!S.fxTilt || ++tries > 3) return document.removeEventListener('click', again); /* never over an answer: the system prompt waits for a tap outside a session */ enableTilt(true).then(ok2 => { if (ok2) document.removeEventListener('click', again); }); }; document.addEventListener('click', again); });
   // What start-up found in storage: progress brought back from the second copy, or saved data it could not use.
   if (rs.issue === 'newer') modal(`<div class="insig">${ic('download')}</div><h2>A newer version saved your progress</h2><p>This copy of the app is older, so it will not save anything, to keep that progress safe. Connect to the internet and reopen the app to update it.</p><button class="btn p full" data-act="reboot">Reload</button>`);

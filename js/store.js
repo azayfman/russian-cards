@@ -102,6 +102,7 @@ export function saneToday(t) {
   if (!isObj(t) || typeof t.d!=='string' || !DAY.test(t.d) || !Array.isArray(t.steps) ||
       !t.steps.length || t.steps.length>30) return null;
   const plan={d:t.d,min:[10,20,30,45].includes(t.min)?t.min:20,steps:[]};
+  if (Number.isInteger(t.estimate) && t.estimate>=1 && t.estimate<=45) plan.estimate=t.estimate;
   if (num(t.elapsed) && t.elapsed>=0) plan.elapsed=Math.min(86400,t.elapsed);
   if (num(t.updated)) plan.updated=Math.min(Date.now(),t.updated);
   for (const k of ['fin','notified']) if (t[k]) plan[k]=1;
@@ -116,6 +117,7 @@ export function saneToday(t) {
     if (!isObj(s) || !kinds.includes(s.k) || typeof s.sub!=='string' ||
         (s.n!=null && !(Number.isInteger(s.n) && s.n>=1 && s.n<=500))) return null;
     const step={k:s.k,sub:s.sub.slice(0,400)};
+    if (num(s.elapsed) && s.elapsed>=0) step.elapsed=Math.min(86400,s.elapsed);
     if (s.n!=null) step.n=s.n;
     if (s.done) step.done=1;
     if (typeof s.res==='string') step.res=s.res.slice(0,400);

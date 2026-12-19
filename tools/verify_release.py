@@ -13,6 +13,8 @@ import sys
 import time
 from urllib.parse import urljoin, quote
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+from http.client import IncompleteRead
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = 'https://azayfman.github.io/russian-cards/'
@@ -20,6 +22,27 @@ DEFAULT = 'https://azayfman.github.io/russian-cards/'
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def read_url(request):
+    # Retry transient transport errors on this file alone. Changed bytes
+    # and missing paths are still reported to the release comparison.
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=30) as response:
+                return response.read()
+        except (OSError, IncompleteRead) as exc:
+            delay = 1 << attempt
+            if isinstance(exc, HTTPError):
+                exc.close()
+                if exc.code not in (408, 429, 500, 502, 503, 504):
+                    raise
+                value = exc.headers.get('Retry-After', '')
+                if value.isdecimal():
+                    delay = max(delay, int(value))
+            if attempt == 2 or delay > 30:
+                raise
+            time.sleep(delay)
 
 
 def verify(base, scope):
@@ -39,14 +62,13 @@ def verify(base, scope):
             url = urljoin(base, quote(path))
             request = Request(url, headers={'User-Agent':'Russian-Cards-build-check/1',
                                             'Cache-Control':'no-cache'})
-            with urlopen(request, timeout=30) as response:
-                data = response.read()
+            data = read_url(request)
             local = (ROOT / path).read_bytes()
             if local != data:
                 return f'{path} differs on server (received {sha(data)})'
             if path in hashes and sha(data)[:16] != hashes[path]:
                 return f'{path} disagrees with the manifest'
-        except OSError as exc:
+        except (OSError, IncompleteRead) as exc:
             return f'{path} {exc}'
         return ''
 
