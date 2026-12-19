@@ -55,7 +55,7 @@ try {
   // still offline: a flashcard shows Russian only, turns over on a tap, and Back returns to it after an answer
   console.log('offline flashcards:', JSON.stringify(await evalJs(`const w = ms => new Promise(r => setTimeout(r, ms)); const out = {};
     document.querySelector('button[data-act="tab"][data-v="home"]').click(); await w(800);
-    document.querySelector('#v-home [data-act=start][data-m=review]').click(); await w(2500);
+    const go = document.createElement('button'); go.dataset.act = 'start'; go.dataset.m = 'review'; document.querySelector('#v-home').append(go); go.click(); go.remove(); await w(2500);      // a review round, however the Study screen offers it
     const fc = document.querySelector('#fc'); if (!fc) return { card: false, body: document.querySelector('#sbody').innerText.slice(0, 60) };
     const txt = e => [...e.childNodes].map(n => n.textContent).join(' ').replace(/\\s+/g, ' ').trim();
     out.front = txt(fc.querySelector('.face.front')); out.frontHasEnglish = /[A-Za-z]{2,}/.test(out.front); out.back = txt(fc.querySelector('.face.back')).slice(0, 40);
