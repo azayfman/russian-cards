@@ -607,6 +607,66 @@ def sync_devices(browser,url):
         return 'Two profiles, paused upload, close and reopen, encrypted merge into unloaded Dictionary and reboot'
 
 
+def personal_cards(browser,url):
+    with profile(browser,url,1) as pg:
+        tab(pg,'cards')
+        act(pg,'addCard')
+        key(pg,'addOne')
+        assert inspect(pg,"return ST.custom.length")==0
+        pg.locator('#acr').fill("снегохо'д")
+        pg.locator('#acr').press('Enter')
+        assert pg.evaluate("document.activeElement.id")=='ace'
+        pg.locator('#ace').fill('snowmobile')
+        pg.locator('#ace').press('Enter')
+        assert inspect(pg,"return ST.custom[0].ru")=='снегохо́д'
+        pg.locator('#acb').fill("снегохо'д = Snowmobile\nкато'к = rink\nкато'к = rink")
+        key(pg,'addBulk')
+        assert inspect(pg,"return ST.custom.length")==2
+        act(pg,'addCard')
+        f={'name':'winter.csv','mimeType':'text/csv','buffer':
+           'Russian,English\nмороз,frost\nмороз,frost\nсосулька,icicle\n'.encode('cp1251')}
+        pg.locator('#acf').set_input_files(f)
+        pg.locator('[data-sact=importFile]').click()
+        pg.locator('#acf').wait_for(state='detached')
+        assert inspect(pg,"return ST.custom.map(x=>x.ru)")==['снегохо́д','като́к','мороз','сосулька']
+        act(pg,'addCard')
+        pg.locator('#acf').set_input_files(f)
+        pg.locator('[data-sact=importFile]').click()
+        pg.locator('[data-sact=importFile]:enabled').wait_for()
+        assert inspect(pg,"return ST.custom.length")==4
+        key(pg,'closeSheet')
+        pg.locator('#brq').fill('snowmobile')
+        pg.locator('#clist [data-act=card]').filter(has_text='snowmobile').first.click()
+        act(pg,'cstar')
+        pg.locator('#cnote').fill('Winter')
+        pg.locator('#spc summary').last.click()
+        act(pg,'cknown')
+        assert inspect(pg,"return ST.cards[ST.custom[0].id].s")>0
+        act(pg,'cedit')
+        pg.locator('#ace').fill('snow machine')
+        key(pg,'saveEdit')
+        assert inspect(pg,"return ST.cards[ST.custom[0].id].s")>0
+        act(pg,'cedit')
+        pg.locator('#acr').fill('фуникулёр')
+        pg.locator('#ace').fill('funicular')
+        key(pg,'saveEdit')
+        inspect(pg,'store.flush()')
+        pg.reload(wait_until='domcontentloaded')
+        tab(pg,'cards')
+        assert inspect(pg,"const r=ST.cards[ST.custom[0].id];return [r.s,!!r.rs,!!r.st,r.no]")==[0,True,True,'Winter']
+        pg.locator('#brq').fill('funicular')
+        pg.locator('#clist [data-act=card]').filter(has_text='funicular').first.click()
+        act(pg,'cdel')
+        act(pg,'cedit')
+        key(pg,'closeSheet')
+        assert not pg.locator('[data-act=cdel]').get_attribute('data-armed')
+        key(pg,'cdel')
+        assert inspect(pg,'return ST.custom.length')==4
+        pg.wait_for_timeout(640)
+        key(pg,'cdel')
+        assert inspect(pg,'return ST.custom.length')==3
+        return 'Personal cards, form keys, repeat file/paste, schedule after reboot, safe deletion'
+
 def main():
     ap=ArgumentParser(description=__doc__)
     ap.add_argument('--chrome',default=os.getenv('CHROME'))
@@ -614,7 +674,7 @@ def main():
     ap.add_argument('--only',nargs='*')
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[2]
-    cases=(sync_devices,recovery_buttons,paintings,examples,setup,reply_recovery,translation,forward_mock,failed_recording,speech,voice_fallback,review,recorded_test,comparison,)
+    cases=(personal_cards,sync_devices,recovery_buttons,paintings,examples,setup,reply_recovery,translation,forward_mock,failed_recording,speech,voice_fallback,review,recorded_test,comparison,)
     if args.only and set(args.only)-{x.__name__ for x in cases}:
         ap.error('Unknown case')
     failed=0

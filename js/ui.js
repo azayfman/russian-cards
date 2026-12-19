@@ -66,7 +66,11 @@ export function leadCols(el, skip = 1) {
 export function sheet(html, onClose, opts = {}) {
   const el = $('#sheet'), wasOpen = !el.hidden && !el.classList.contains('out'); clearTimeout(sheetT);      // a drawer that is still sliding shut must not take the new one with it
   if (!wasOpen) setDock(!!opts.dock && dockable());      // what opens inside a pane stays in it
-  if (wasOpen && opts.push) { keepValues($('#spc')); sheetStack.push({ html: $('#spc').innerHTML, close: sheetClose, back: sheetBack, y: $('#sp').scrollTop, focus: bookmark($('#spc')) }); }
+  if (wasOpen && opts.push) {
+    // The timer and cancel function live on the node. Never save an armed
+    // delete/reset confirmation into a drawer that will be rebuilt from HTML.
+    for (const button of $$('#spc [data-armed]')) button._unarm?.();
+    keepValues($('#spc')); sheetStack.push({ html: $('#spc').innerHTML, close: sheetClose, back: sheetBack, y: $('#sp').scrollTop, focus: bookmark($('#spc')) }); }
   else if (!opts.keep) sheetStack = [];
   if (!wasOpen) lastFocus = bookmark(document.body);
   $('#spc').innerHTML = html; el.hidden = false; el.classList.remove('out'); $('#sp').scrollTop = 0; $('#sp').style.transform = ''; sheetClose = onClose || null; sheetBack = opts.back || null;
@@ -161,6 +165,7 @@ export function flash(kind) { if (noMotion() || !S.fxReact) return; const f = $(
 // msg (or the row's data-confirm text) says what the second tap will do, so the learner knows what is at stake.
 export function confirmTap(el, fn, msg) {
   const at = +el.dataset.armed;
+  if (at && (!el._unarm || Date.now() - at >= 3500)) { el._unarm?.(); delete el.dataset.armed; return confirmTap(el, fn, msg); }
   if (at) { if (Date.now() - at < 600) return; el._unarm && el._unarm(); fn(); return; }
   el.dataset.armed = Date.now(); const host = el.querySelector('span') || el, had = el.querySelector('small'), sm = had || host.appendChild(document.createElement('small')), old = had ? sm.innerHTML : null;
   const say = msg || (el.dataset.confirm && el.dataset.confirm !== '1' ? el.dataset.confirm : '');

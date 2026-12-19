@@ -14,7 +14,10 @@ import { dirname, join, relative } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), arg = new Set(process.argv.slice(2));
 const results = [];
 function run(file, env = {}, label = file) {
-  const t = Date.now(), r = spawnSync(process.execPath, [join('tools', 'test', file)], { cwd: root, encoding: 'utf8', env: { ...process.env, ...env }, maxBuffer: 64 << 20, timeout: 600e3 });
+  const py = file.endsWith('.py');
+  const command = py ? process.env.PYTHON || 'python' : process.execPath;
+  const args = py ? ['-m','tools.test.'+file.slice(0,-3)] : [join('tools','test',file)];
+  const t = Date.now(), r = spawnSync(command, args, { cwd: root, encoding: 'utf8', env: { ...process.env, ...env }, maxBuffer: 64 << 20, timeout: 600e3 });
   const out = ((r.stdout || '') + (r.stderr || '')).trim().split('\n').filter(Boolean), ok = r.status === 0;
   results.push({ label, ok });
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${label.padEnd(44)} ${((Date.now() - t) / 1000).toFixed(1).padStart(5)} s  ${ok ? out.slice(-1)[0] || '' : ''}`);
@@ -22,7 +25,7 @@ function run(file, env = {}, label = file) {
 }
 
 // ----- the tests: every file except the shared stand-ins and the browser tests
-const tests = readdirSync(join(root, 'tools', 'test')).filter(f => f.endsWith('.mjs') && f !== 'shim.mjs' && !/live\.mjs$/.test(f)).sort();
+const tests = readdirSync(join(root, 'tools', 'test')).filter(f => f.endsWith('_test.py') || (f.endsWith('.mjs') && f !== 'shim.mjs' && !/live\.mjs$/.test(f))).sort();
 for (const f of tests) run(f);
 // The scheduler and the study logic count days from 4 AM local time. The machine's own zone may have no daylight
 // saving time at all, so run them again where the clocks change, and where the change is half an hour.

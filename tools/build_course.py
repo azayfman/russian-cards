@@ -261,15 +261,23 @@ def finish(ru):
 # ---------------------------------------------------------------- assemble vocabulary
 def from_old(n):
     """Lessons 1-24: the first deck's rows are hand-merged; take them and repair the known slips."""
-    mine = {key(e['ru']): e for e in entries(raw[str(n)]['vocab'])}
+    mine = {}
+    for entry in entries(raw[str(n)]['vocab']):
+        mine.setdefault(key(entry['ru']), []).append(entry)
     out = []
     for ru, en in old['v'][str(n)]:
         ru = ru.replace('ё' + A, 'ё').replace('Ё' + A, 'Ё'); en = en_clean(en)
-        m = mine.get(key(ru))
+        candidates = mine.get(key(ru), [])
+        m = candidates[-1] if candidates else None
+        # Similar spellings or a repeated headword cannot establish a page
+        # on their own. Preserve the historical cleanup choice independently.
+        matches = candidates if len(candidates)==1 else [
+            e for e in candidates if e['ru']==ru and e['en']==en]
+        source = matches[0] if len(matches)==1 else None
         if m:
             if ', -' in ru or key(ru) in (key('Не́ за что!'), key('Та́к себе.'), key('Извини́(те)!'), key('Посмотри́(те)!'), key('Я рад(а) вас ви́деть!')): ru = m['ru']
             if key(ru) in (key('сапоги́'), key('жени́х'), key('неве́ста')): en = m['en']
-        out.append({'ru': ru, 'en': en, 'sub': m['sub'] if m else 0, 'sources': m.get('sources',[]) if m else []})
+        out.append({'ru': ru, 'en': en, 'sub': m['sub'] if m else 0, 'sources': source.get('sources',[]) if source else []})
     return out
 def apply_fix(n, kind, ents):
     out = []
@@ -1058,10 +1066,6 @@ for sec, kind in (('vocab', 'v'), ('extra', 'x')):
         for o, t in zip(row_ids(was, n, kind), row_ids(rows, n, kind)):
             if o != t: MOVED[o] = t
 course['alias'] = {o: t for o, t in {**((prev or {}).get('alias') or {}), **ALIAS, **MOVED}.items() if o not in card_ids(course)}      # an old id in use again is no alias
-# Private reconciliation file, never included in the public site. Unmatched
-# legacy rows stay empty. Rebuilds preserve manual edition / page notes.
-from source_refs import write_refs
-write_refs(W, VOC, raw, course, row_ids)
 if prev:
     lost = sorted(i for i in card_ids(prev) - card_ids(course) if i not in course['alias'])
     if lost:
@@ -1072,6 +1076,9 @@ os.makedirs(REPO + '/data', exist_ok=True)
 # The build date changes only with the content: a rebuild that changes nothing writes the same file (and the app's version stays).
 same = lambda c: json.loads(json.dumps({k: v for k, v in c.items() if k != 'built'}, ensure_ascii=False))
 if prev and prev.get('built') and same(course) == same(prev): course['built'] = prev['built']
+# Write the private ledger after validating the IDs and fixing the build date.
+from source_refs import write_refs
+write_refs(W, VOC, raw, course, row_ids)
 json.dump(course, io.open(REPO + '/data/course.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 used_n = {e['lem'] for n in VOC for k in KINDS for e in VOC[n][k] if e.get('pos') in ('n', '#') and e.get('lem') in DICT_N}
 used_a = {e['lem'] for n in VOC for k in KINDS for e in VOC[n][k] if e.get('lem') in DICT_A}

@@ -58,6 +58,31 @@ one('англичанка', /англича́нка/, 'англичанка has 
 one('теплый', /тёпл(?:ый|ая|ое|ые|ого|ой|ом|ую|ым|ых)(?![а-яё])/i, 'тёплый shows the adjective, not the adverb тепло');
 one('убивать / убить', /уби/, 'a pair card finds a sentence with either member');
 
+// Homonyms and numerals can match a form or a common stem and still
+// demonstrate the wrong meaning. Check both the gap and its English cue.
+for (const [n,word,answer,cue] of [
+  [13,'2 (два) часа','два часа',/two o.clock/i],
+  [13,'5 часов','пять часов',/five o.clock/i],
+  [13,'6 часов утра','шесть часов утра',/six in the morning/i],
+  [13,'6 часов вечера','шесть часов вечера',/six p\.m\./i],
+  [27,'тихий','тихих',/quiet/i],
+  [28,'за + Instr.','за детьми',/pick up the kids/i],
+  [29,'ванна','ванна',/bathtub/i],
+  [29,'против + Gen.','против',/against/i],
+  [32,'пехота','пехоте',/infantry/i],
+  [35,'посадка','посадки',/landing/i],
+  [103,'суша','сушу',/land/i],
+  [104,'очищать / очистить','очистили',/cleared/i],
+  [108,'художественный','художественный',/art museum/i]
+]) {
+  const id=`v:${n}:${word}`, card=DM.CARDS[id];
+  assert.ok(card,id);
+  const ex=hooks.exampleFor(card);
+  assert.equal(plain(ex[2]),answer,id);
+  assert.match(ex[1],cue,id);
+  assert.equal(contextGap(ex).text.replace('_____',ex[2]),ex[0],id);
+}
+
 // ----- recordings: one file per entry, one source line per file, credits that add up, no other stress than the course's
 const audio = JSON.parse(read('data/audio.json')), W = audio.w;
 const files = new Set(readdirSync(new URL('../../audio/w/', import.meta.url)).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4)));

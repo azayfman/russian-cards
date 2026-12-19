@@ -22,6 +22,8 @@ const D = (await import('../../js/data.js')).DICT;
 const pairs = r => r.map(x => x.join(' = '));
 {
   const anki = '#separator:tab\n#html:true\n#tags column:3\nмолоко́\tmilk\tL1 food\n<b>хлеб</b>\tbread&nbsp;(loaf)\t\n"он сказа́л ""да"""\the said yes\t\nздра́вствуйте\thello<br>(formal)\t\nсобака\t<div>dog</div>\tanimals\n"Как дела́?\nХорошо́"\t"How are you? / Fine"\t\n';
+  eq(br.freshRows([['всё','all'],['все','all'],['все','All'],["за'мок",'lock'],['замо́к','lock']], [{ru:'за́мок',en:'lock'}]),
+     [['всё','all'],['все','all'],['замо́к','lock']], 'skip repeated rows, preserve ё and different stress');
   eq(pairs(br.parseLines(anki)), ['молоко́ = milk', 'хлеб = bread (loaf)', 'он сказа́л "да" = he said yes', 'здра́вствуйте = hello / (formal)', 'собака = dog', 'Как дела́? / Хорошо́ = How are you? / Fine'], 'Anki plain text with HTML and tags');
   const full = '#separator:tab\n#html:false\n#guid column:1\n#notetype column:2\n#deck column:3\nb3Xk!q9\tBasic\tRussian::L1\tмолоко\tmilk\n';
   eq(pairs(br.parseLines(full)), ['молоко = milk'], 'guid, notetype and deck columns dropped');
@@ -32,6 +34,7 @@ const pairs = r => r.map(x => x.join(' = '));
   eq(pairs(br.parseLines('\uFEFFмолоко\tmilk\r\nхлеб\tbread\r\n')), ['молоко = milk', 'хлеб = bread'], 'BOM and CRLF');
   eq(br.splitRows('a,"b,""c""\nd",e\nf,g', ','), [['a', 'b,"c"\nd', 'e'], ['f', 'g']], 'RFC 4180 rows');
   eq(br.unhtml('a&amp;b &#1084;&#x43E; <i>x</i>'), 'a&b мо x', 'entities and tags');
+  eq(br.unhtml('&#99999999; &#xd800;'), '&#99999999; &#xd800;', 'malformed entities cannot interrupt an import');
   // the file's own encoding: Windows-1251 from a Russian Excel, UTF-16 by its mark
   const cp = Uint8Array.from([0xEC, 0xEE, 0xEB, 0xEE, 0xEA, 0xEE, 0x09, 0x6D, 0x69, 0x6C, 0x6B]);
   eq(await br.readText({ arrayBuffer: async () => cp.buffer }), 'молоко\tmilk', 'cp1251 decoded');

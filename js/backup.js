@@ -4,7 +4,7 @@ import { dictionaryId } from './dictionary-ids.js';
 // step that replaces or erases progress (so it can be undone). No screen code here: main.js and sync.js ask and report.
 import { dkey, clone } from './util.js';
 import { ST, S, META, DEF, save, flush, verifyProgress, saneToday, saneSet, saneMeta, saneCard, saneCustom, saneDeck, keysOf, clearLog, importLog, trimLog, readLog, resetMeta, plainCards, mergeExamDates, idbGet, idbSet } from './store.js';
-import { D, CARDS, addCustom, removeCustom, migrateIds } from './data.js';
+import { D, addCustom, unindexCustoms, dropCustoms, migrateIds } from './data.js';
 import { resetCards } from './srs.js';
 import { mergeEvidence } from './learning.js';
 import { mergeStages } from './adaptive.js';
@@ -35,8 +35,15 @@ export function cleanBackup(j) {
   if (obj(m.evidence)) o.evidence = m.evidence;      // learning.js mergeEvidence checks each row
   if (obj(m.stages)) o.stages = m.stages;            // adaptive.js mergeStages checks each row
   if (obj(m.td)) o.td = saneToday(m.td);
-  for (const u of Array.isArray(j.custom) ? j.custom : []) { const c = saneCustom(u); if (c && !o.custom.some(x => x.id === c.id)) o.custom.push(c); }
-  for (const d of Array.isArray(j.decks) ? j.decks : []) { const c = saneDeck(d); if (c && !o.decks.some(x => x.id === c.id)) o.decks.push(c); }
+  for (const [group,clean] of [['custom',saneCustom],['decks',saneDeck]]) {
+    const seen = new Set();
+    for (const value of Array.isArray(j[group]) ? j[group] : []) {
+      const item = clean(value);
+      if (!item || seen.has(item.id)) continue;
+      seen.add(item.id);
+      o[group].push(item);
+    }
+  }
   o.del = (Array.isArray(j.del) ? j.del : []).filter(x => typeof x === 'string' && /^u:/.test(x));
   o.exams = (o.set && o.set.exams) || saneSet({ exams: j.exams }).exams || {};
   if (Array.isArray(j.revlog)) o.revlog = j.revlog;   // store.js importLog checks each row
@@ -98,7 +105,7 @@ export async function mergeInto(j, { replace = false, settings = false } = {}) {
   const out = { cards: 0, custom: 0, decks: 0, removed: 0, reset: false };
   const m = j.meta || {}, localReset = replace ? 0 : META.resetAt || 0, remoteReset = m.resetAt || 0;
   if (replace) {
-    ST.cards = {}; for (const u of ST.custom) removeCustom(u.id); ST.custom.length = 0; ST.decks.length = 0; ST.del = [];
+    ST.cards = {}; unindexCustoms(new Set(ST.custom.map(u=>u.id))); ST.custom.length = 0; ST.decks.length = 0; ST.del = [];
     resetMeta(); Object.assign(META, clone(m)); await clearLog();
   } else if (remoteReset > localReset) { await resetHere(remoteReset); out.reset = true; }
   const R = Math.max(localReset, remoteReset), stale = !replace && remoteReset < R;      // stale: the other side has not seen the latest reset
@@ -128,12 +135,27 @@ export async function mergeInto(j, { replace = false, settings = false } = {}) {
     const id = Math.max(1000, ...ST.decks.map(x => x.id)) + 1; ST.decks.push({ id, name: d.name }); deckMap.set(d.id, id); out.decks++;
   }
   const del = new Set([...(ST.del || []), ...(j.del || [])]); ST.del = [...del];
-  for (const u of ST.custom.slice()) if (del.has(u.id)) { removeCustom(u.id); ST.custom.splice(ST.custom.indexOf(u), 1); delete ST.cards[u.id]; out.removed++; }
+  out.removed = dropCustoms(del);
+  const existing = new Map(ST.custom.map(u => [u.id,u])), changed = new Set();
   for (const c of j.custom || []) {
-    const u = { ...c, deck: deckMap.get(c.deck) ?? c.deck }, prev = ST.custom.find(x => x.id === u.id);
-    if (del.has(u.id)) continue;
-    if (!prev) { ST.custom.push(u); if (D && !CARDS[u.id]) addCustom(u); if (!replace && !S.lessons.includes(u.deck)) S.lessons.push(u.deck); out.custom++; }
-    else if ((u.modified || 0) > (prev.modified || 0)) { removeCustom(u.id); Object.assign(prev, u); if (D) addCustom(prev); }
+    if (del.has(c.id)) continue;
+    const u = { ...c, deck: deckMap.get(c.deck) ?? c.deck }, prev = existing.get(u.id);
+    if (!prev) {
+      ST.custom.push(u);
+      existing.set(u.id,u);
+      if (!replace && !S.lessons.includes(u.deck)) S.lessons.push(u.deck);
+      changed.add(u.id);
+      out.custom++;
+    } else if ((u.modified || 0) > (prev.modified || 0)) {
+      // Newer edits may clear an example. Missing fields must not reappear.
+      delete prev.ex; delete prev.exEn;
+      Object.assign(prev, u);
+      changed.add(u.id);
+    }
+  }
+  if (D) {
+    unindexCustoms(changed);
+    for (const id of changed) addCustom(existing.get(id));
   }
   if (j.revlog) await importLog(j.revlog, stale ? R : 0);
   if (replace) delete META.evidence;

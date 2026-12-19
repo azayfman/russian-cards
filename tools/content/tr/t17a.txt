@@ -217,7 +217,7 @@ e: [Buy|Get|Pick up] (some) sugar and (some) salt
 D: 1
 W: 37 45 52
 
-R: Кто съел полторта?
+R: Кто съел полто́рта?
 r: Кто съел [полторта|половину торта]
 E: Who ate half the cake?
 e: Who [ate|has eaten] half [the|of the|a] cake

@@ -12,7 +12,7 @@ import { answerStep, sample, holdStep } from './checkpoint.js';
 import { matchStatus, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown, restoreCard, newLeft, bringBack, reschedule } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice, hasNative } from './audio.js';
 import { addXP, celebQ, streak, checkAch, questEvent, RANKS, insignia, grantFreeze, rankOf, studiedToday } from './game.js';
-import { stressPressed, toast, sheet, closeSheet, modal, closeModal, flash, noMotion, confetti, pulse, burst, sparkAt, tog, seg, sheetHead, dropSheetHandler, lightning } from './ui.js';
+import { SACT, stressPressed, toast, sheet, closeSheet, modal, closeModal, flash, noMotion, confetti, pulse, burst, sparkAt, tog, seg, sheetHead, dropSheetHandler, lightning } from './ui.js';
 
 export let SES = null;
 export const MODES = {};
@@ -1098,9 +1098,13 @@ export function quitSession(sure) {
   }
   if (!s.fin && n > 0 && !endless) { if (s.mode === 'test') s.quit = true; finish(); } else closeSession();
 }
-// Session buttons that main.js does not know: data-sact.
-const SACT = { paperOk: el => paperOk(+el.dataset.i), quitNow: () => { closeModal(); quitSession(true); }, dunno: () => dunno(), nextStep: () => { if (!SES) return; SES.toNext = true; quitSession(); } };
-document.addEventListener('click', e => { const el = e.target && e.target.closest && e.target.closest('[data-sact]'); if (!el || el.disabled) return; const f = SACT[el.dataset.sact]; if (f) { sfx('tap'); f(el); } });
+// Use the same dispatcher as the other screen-specific controls.
+Object.assign(SACT, {
+  paperOk: el => paperOk(+el.dataset.i),
+  quitNow() { closeModal(); quitSession(true); },
+  dunno,
+  nextStep() { if (!SES) return; SES.toNext = true; quitSession(); }
+});
 export function updStressBtn() { stressPressed(); }
 export function sesMenu() {
   // 'This card' is the card on screen (Blitz: its statement; Match: the selected tile), never in a class test, where it would show the answer.

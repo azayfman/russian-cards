@@ -87,6 +87,22 @@ assert.ok(verbs && verbs.id !== 1001 && there.deck === verbs.id, 'a deck number 
 assert.equal(ST.custom.find(u => u.id === 'u:here1').deck, 1001);
 pass('merge');
 
+// A deletion from another device must remove a card, its index and its
+// active study evidence, including on a later merge with an older phone.
+const cid = there.id;
+srs.patchCard(cid, { st: 1 });
+const ev = META.evidence = {cards:{[cid]:{read:[0,1,T,T,0,T,0,0]}},topics:{},
+  misses:[{id:cid}],pairs:{[JSON.stringify([cid,c1.id])]:[1,T]},tids:{winter:[cid,c1.id]}};
+const oldDeck = { v:3, cards:{[cid]:sched(2,T)}, custom:[there,there], meta:{evidence:structuredClone(ev)} };
+assert.equal(B.parseBackup(oldDeck).j.custom.length,1);
+const deleted = await B.mergeInto(B.parseBackup({ v:3, cards:{}, del:[cid,c1.id] }).j);
+assert.equal(deleted.removed,1);
+await B.mergeInto(B.parseBackup(oldDeck).j);
+assert.ok(!CARDS[cid] && !ST.custom.some(c=>c.id===cid) && !ST.cards[cid] && !ev.cards[cid]);
+assert.ok(!ev.misses.length && !Object.keys(ev.pairs).length && !ev.tids.winter.includes(cid));
+assert.ok(ST.cards[c1.id] && CARDS[c1.id], 'a deletion can only refer to a custom card');
+pass('deletions and stale devices');
+
 // ----- Reset all progress: schedules go, notes stay, an undo copy brings everything back, and a sync does not undo the reset
 srs.patchCard(c1.id, { st: 1 }); const xp = META.xp = 120; save('both'); flush();
 assert.ok(await B.keepUndo('Before Reset all progress'));

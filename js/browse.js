@@ -1,7 +1,7 @@
 // The Cards screen: search and filter every card, open one to see everything about it, add your own.
 import { $, $$, esc, ic, ruH, plain, norm, fmtDays, DAYMS, dstart, uid, ACU, daysBetween, plural } from './util.js';
 import { ST, S, META, save, readLog } from './store.js';
-import { D, CARDS, byL, byLx, deckCards, LESSONS, lessonName, lessonShort, lessonLabel, customDecks, isCustom, CUSTOM0, PRON, ruOf, sayOf, loadDict, DICT, addCustom, removeCustom, searchCards, posName, genderName, audioFor, THEM0 } from './data.js';
+import { D, CARDS, byL, byLx, deckCards, LESSONS, lessonName, lessonShort, lessonLabel, customDecks, isCustom, CUSTOM0, PRON, ruOf, sayOf, loadDict, DICT, addCustom, removeCustom, dropCustoms, searchCards, posName, genderName, audioFor, THEM0 } from './data.js';
 import { skillPanel, contextGap } from './coach.js';
 import { stat, matchStatus, STATUS, patchCard, markKnown, resetCards, reschedule, recallNow, isDue } from './srs.js';
 import { sheet, sheetUpdate, closeSheet, sheetOpen, toast, sheetHead, confirmTap, SACT, isDocked } from './ui.js';
@@ -203,23 +203,31 @@ export function addCardSheet(edit) {
   <div class="mod">${u ? 'Card' : 'One card'}</div><input class="inp ru" id="acr" placeholder="Russian" aria-label="Russian" lang="ru" enterkeyhint="next" value="${esc(u ? ap(u.ru) : '')}" ${tinAttr}><p class="note" style="margin:6px 4px 0">Mark stress with an apostrophe after the stressed vowel: молоко'</p><input class="inp" id="ace" placeholder="English" aria-label="English" enterkeyhint="${u ? 'done' : 'enter'}" style="margin-top:8px" value="${esc(u ? u.en : '')}" ${tinAttr}>
   <input class="inp ru" id="acx" placeholder="Example sentence (optional)" aria-label="Example sentence" lang="ru" enterkeyhint="next" style="margin-top:8px" value="${esc(u ? ap(u.ex) : '')}" ${tinAttr}><input class="inp" id="acxe" placeholder="Its translation (optional)" aria-label="Translation of the example" style="margin-top:8px" value="${esc(u ? u.exEn || '' : '')}" ${tinAttr}>
   <div class="row" style="padding:10px 0"><span>Deck</span><select class="inp" id="acd" aria-label="Deck">${decks.map(d => `<option value="${d.id}"${u && (u.deck || CUSTOM0) === d.id ? ' selected' : ''}>${esc(d.name)}</option>`).join('')}<option value="new">New deck…</option></select></div>
+  ${u ? '<p class="note">Changing both the Russian word and its meaning restarts its review schedule. Your notes and star stay.</p>' : ''}
   <button class="btn p full" data-act="${u ? 'saveEdit' : 'addOne'}" ${u ? `data-id="${esc(u.id)}"` : ''}>${u ? 'Save' : 'Add card'}</button>
   ${u ? '' : `<div class="mod">Several at once</div><textarea class="inp" id="acb" placeholder="One per line: русский = english" aria-label="Several cards, one per line" ${tinAttr}></textarea><button class="btn s full" style="margin-top:10px" data-act="addBulk">Add all lines</button>
   <div class="mod">From a file</div><input type="file" id="acf" aria-label="File to import" accept=".txt,.tsv,.csv,text/plain,text/csv,text/tab-separated-values" class="inp" style="padding:10px"><button class="btn s full" style="margin-top:10px" data-sact="importFile">Import the file</button>
-  <p class="note">Anki’s “Notes in Plain Text”, Quizlet exports and spreadsheet CSV files work: Russian and English in the first two columns, separated by a tab, comma, semicolon or “=”. Lines without Russian, such as a header row, are skipped. Your cards live in “My cards” unless you pick another deck.</p>`}`, () => hooks.refresh(), { push: !!u || sheetOpen() });      // editing from a card, or adding from another drawer, comes back to it
+  <p class="note">Anki’s “Notes in Plain Text”, Quizlet exports and spreadsheet CSV files work: Russian and English in the first two columns, separated by a tab, comma, semicolon or “=”. Lines without Russian, such as a header row, are skipped. Matching personal cards are skipped. Your cards live in “My cards” unless you pick another deck.</p>`}`, () => hooks.refresh(), { push: !!u || sheetOpen() });      // editing from a card, or adding from another drawer, comes back to it
 }
 // An apostrophe after a vowel marks its stress; anywhere else it is a slip and goes.
 const stressed = ru => ru.trim().replace(/([аеёиоуыэюяАЕЁИОУЫЭЮЯ])['’`]/g, '$1' + ACU).replace(/['’`]/g, '');
 // A deck id no other device is likely to have made: decks made on a phone and on a tablet must not meet under one number when they sync.
 export function newDeckId() { let id; do id = CUSTOM0 + 1 + Math.floor(Math.random() * 2e9); while (customDecks().some(d => d.id === id)); return id; }
-// The deck the add sheet points at. "New deck…" asks for a name; a name already in use means that deck. With later, a new deck is only made by make(), once there are cards for it.
-export function deckChoice(later) {
-  const sel = $('#acd'), v = sel ? sel.value : String(CUSTOM0); if (v !== 'new') return later ? { id: +v, make: () => +v } : +v;
-  const name = (prompt('Name of the new deck') || '').trim(); if (!name) return null;
+// Only ask for a new deck after validating the first card or imported rows.
+export function deckChoice() {
+  const sel = $('#acd'), v = sel ? sel.value : String(CUSTOM0);
+  if (v !== 'new') return +v;
+  const name = (prompt('Name of the new deck') || '').trim();
+  if (!name) return null;
   const same = customDecks().find(d => d.name.toLowerCase() === name.toLowerCase());
-  const make = () => { if (same) { sel.value = String(same.id); return same.id; } const id = newDeckId(); ST.decks.push({ id, name }); save();
-    const o = document.createElement('option'); o.value = String(id); o.textContent = name; sel.insertBefore(o, sel.lastElementChild); sel.value = String(id); return id; };      // the next card goes to the same deck without asking again
-  return later ? { make } : make();
+  if (same) { sel.value = String(same.id); return same.id; }
+  const id = newDeckId();
+  ST.decks.push({ id, name });
+  save();
+  const option = document.createElement('option');
+  option.value = String(id); option.textContent = name;
+  sel.insertBefore(option, sel.lastElementChild); sel.value = String(id);
+  return id;
 }
 export function newCustom(ru, en, deck, ex, exEn) {
   ru = stressed(ru); en = en.trim(); if (!ru || !en) return null;
@@ -228,26 +236,28 @@ export function newCustom(ru, en, deck, ex, exEn) {
 }
 export function editCustom(id, ru, en, deck, ex, exEn) {
   const u = ST.custom.find(x => x.id === id); if (!u) return false; ru = stressed(ru); en = en.trim(); if (!ru || !en) return false;
-  if (norm(ru) !== norm(u.ru) && en.toLowerCase() !== u.en.trim().toLowerCase()) delete ST.cards[id];
+  // Write a dated reset just as Reset on the card does. Deleting the
+  // in-memory row alone resurrects yesterday's schedule on reload or sync.
+  if (norm(ru) !== norm(u.ru) && en.toLowerCase() !== u.en.trim().toLowerCase()) resetCards([id]);
   removeCustom(id); Object.assign(u, { modified:Date.now(), ru, en, deck: deck || u.deck || CUSTOM0, ex: ex && ex.trim() ? stressed(ex) : undefined, exEn: exEn && exEn.trim() ? exEn.trim() : undefined }); addCustom(u); if (!S.lessons.includes(u.deck)) S.lessons.push(u.deck); save(); return true;
 }
 // Your own cards go with everything that points at them: their schedule, and their rows in the Mistake notebook and the word pairs.
 export function deleteCustoms(ids) {
-  const del = new Set(ids); if (!del.size) return; ST.custom = ST.custom.filter(u => !del.has(u.id)); for (const id of del) { ST.del.push(id); removeCustom(id); delete ST.cards[id]; }
-  const ev = META.evidence;
-  if (ev && typeof ev === 'object') {
-    for (const id of del) if (ev.cards) delete ev.cards[id];
-    if (Array.isArray(ev.misses)) ev.misses = ev.misses.filter(m => !(m && del.has(m.id)));
-    for (const k in ev.pairs || {}) { try { if (JSON.parse(k).some(x => del.has(x))) delete ev.pairs[k]; } catch (e) { } }
-    for (const t in ev.tids || {}) if (Array.isArray(ev.tids[t])) ev.tids[t] = ev.tids[t].filter(x => !del.has(x));
-  }
+  const del = new Set(ids.filter(id => id.startsWith('u:')));
+  if (!del.size) return;
+  ST.del = [...new Set([...ST.del, ...del])];
+  dropCustoms(del);
   save('both');
 }
 export const deleteCustom = id => deleteCustoms([id]);
 // ----- lists of words from elsewhere
 const SEPS = { tab: '\t', comma: ',', semicolon: ';', pipe: '|', space: ' ', colon: ':' }, ENT = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", ndash: '–', mdash: '—', hellip: '…', laquo: '«', raquo: '»' };
 // Anki's "Include HTML": tags out, line breaks as a slash, entities decoded.
-export const unhtml = s => s.replace(/<br\s*\/?>|<\/(?:div|p|li)>(?=.)/gi, ' / ').replace(/<[^>]*>/g, '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? m);
+function decodeNumber(entity, original) {
+  const n = /^#x/i.test(entity) ? parseInt(entity.slice(2),16) : Number(entity.slice(1));
+  return n > 0 && n <= 0x10ffff && (n < 0xd800 || n > 0xdfff) ? String.fromCodePoint(n) : original;
+}
+export const unhtml = s => s.replace(/<br\s*\/?>|<\/(?:div|p|li)>(?=.)/gi, ' / ').replace(/<[^>]*>/g, '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => e[0] === '#' ? decodeNumber(e,m) : ENT[e.toLowerCase()] ?? m);
 const HTML = /<\/?(?:b|i|u|em|strong|br|div|span|p|font|sup|sub|li|ul|ol)\b[^>]*>|&(?:nbsp|amp|lt|gt|quot|#\d+);/i;
 // Rows of a delimited text. A field in quotes may hold the separator, a doubled quote and line breaks (RFC 4180).
 export function splitRows(text, sep) {
@@ -291,6 +301,39 @@ export async function readText(f) {
   try { return new TextDecoder('utf-8', { fatal: true }).decode(b); } catch (e) { }
   try { return new TextDecoder('windows-1251').decode(b); } catch (e) { return new TextDecoder().decode(b); }
 }
+// The same card pasted twice or repeated inside one file should be added
+// only once. Keep stress, case and ё because they can distinguish meanings.
+export function freshRows(rows, existing = ST.custom) {
+  const key = (ru,en) => JSON.stringify([stressed(ru).normalize('NFC'), en.trim().toLowerCase()]);
+  const seen = new Set(existing.map(c => key(c.ru,c.en)));
+  return rows.filter(([ru,en]) => {
+    const id = key(ru,en);
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+export function importRows(text) {
+  const rows = parseLines(text), fresh = freshRows(rows);
+  const dup = rows.length - fresh.length;
+  if (!fresh.length) {
+    toast(dup ? 'These cards are here already' : 'No cards found',
+          dup ? plural(dup,'card') + ' skipped' : 'One card per line, Russian then English', 'info');
+    sfx('err');
+    return false;
+  }
+  const deck = deckChoice();
+  if (deck == null) return false;
+  let n = 0;
+  for (const [ru,en] of fresh) if (newCustom(ru,en,deck)) n++;
+  save();
+  closeSheet();
+  toast(plural(n,'card') + ' imported', 'In “' + lessonName(deck) + '”' +
+        (dup ? ' · ' + dup + ' already here' : '') +
+        (rows.skipped ? ' · ' + plural(rows.skipped,'line') + ' without Russian skipped' : ''), 'check');
+  sfx('done');
+  return true;
+}
 export function bulkSheet() {
   const cs = brList(), N = plural(cs.length, 'card'), own = cs.length && cs.every(c => c.custom);
   sheet(`${sheetHead(N + ' shown')}<div class="grp">
@@ -305,13 +348,18 @@ export function bulkSheet() {
 
 Object.assign(SACT, {
   // A file is read in its own encoding, and a new deck is made only if the file held cards.
-  importFile() {
-    const f = $('#acf') && $('#acf').files[0]; if (!f) { toast('Choose a file first', '', 'info'); return; }
-    const d = deckChoice(true); if (!d) return;
-    readText(f).then(t => { const have = new Set(ST.custom.map(u => norm(u.ru) + '|' + u.en.trim().toLowerCase())), rows = parseLines(t), fresh = rows.filter(([a, b]) => !have.has(norm(stressed(a)) + '|' + b.trim().toLowerCase())), dup = rows.length - fresh.length; let n = 0, id = null;
-      if (fresh.length) { id = d.make(); for (const [a, b] of fresh) if (newCustom(a, b, id)) n++; }
-      if (!n) { toast(dup ? 'Every card in that file is here already' : 'No cards found in that file', dup ? plural(dup, 'card') + ' skipped' : 'One card per line: Russian, then English, separated by a tab or a comma', 'info'); sfx('err'); return; }
-      save(); closeSheet(); toast(plural(n, 'card') + ' imported', 'In “' + lessonName(id) + '”' + (dup ? ' · ' + dup + ' already here' : '') + (rows.skipped ? ' · ' + plural(rows.skipped, 'line') + ' without Russian skipped' : ''), 'check'); sfx('done'); }).catch(() => { toast('Could not read that file', '', 'info'); sfx('err'); });
+  async importFile(el) {
+    const input = $('#acf'), f = input?.files[0];
+    if (!f) { toast('Choose a file first', '', 'info'); return; }
+    // Repeated clicks, leaving the form and picking a different file while
+    // reading must not import the wrong deck or close a different sheet.
+    el.disabled = true;
+    try {
+      const text = await readText(f);
+      if (input === $('#acf') && !input.closest('.out') && f === input.files[0]) importRows(text);
+    } catch {
+      if (input === $('#acf')) { toast('Could not read that file', 'Try a text or CSV file', 'info'); sfx('err'); }
+    } finally { el.disabled = false; }
   },
   cmore(el) { setTimeout(() => { CARDMORE = el.open; }, 0); },      // the schedule fold stays as it was left
   cunleech(el) { const id = el.dataset.id; patchCard(id, { le: 0 }); toast('No longer marked difficult', 'It comes back to the mark if it keeps slipping', 'check'); sfx('seg'); openCard(id, true); },      // 0, not null: the scheduler would copy an old mark back

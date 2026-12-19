@@ -73,7 +73,7 @@ let introTested = false;
   const u = br.newCustom("пробное сло'во", 'trial word', D.CUSTOM0); ok(u && D.CARDS[u.id], 'a card of your own is made');
   ST.cards[u.id] = { s: 2, d: Date.now() + 864e5, i: 3, r: 2 };
   br.editCustom(u.id, "пробное сло'во", 'test word', D.CUSTOM0); ok(ST.cards[u.id] && ST.cards[u.id].s === 2 && D.CARDS[u.id].en === 'test word', 'a new English keeps the schedule');
-  br.editCustom(u.id, "друго'е сло'во", 'another word', D.CUSTOM0); ok(!ST.cards[u.id], 'a new card on both sides starts over');
+  br.editCustom(u.id, "друго'е сло'во", 'another word', D.CUSTOM0); ok(ST.cards[u.id].s === 0 && ST.cards[u.id].rs > 0, 'a new card on both sides starts over even after sync');
   ST.decks.push({ id: D.CUSTOM0 + 7, name: 'Trial deck' }); br.editCustom(u.id, "друго'е сло'во", 'another word', D.CUSTOM0 + 7);
   ok((D.byL[D.CUSTOM0 + 7] || []).some(c => c.id === u.id) && !(D.byL[D.CUSTOM0] || []).some(c => c.id === u.id), 'a deck move moves the card');
   br.deleteCustoms([u.id]); ok(!D.CARDS[u.id] && !ST.custom.some(x => x.id === u.id), 'and it can be deleted');

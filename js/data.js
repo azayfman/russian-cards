@@ -59,9 +59,36 @@ export function addCustom(u) {
   const c = put({ id: u.id, t: 'v', n, h: n, k: 0, ru: u.ru, en: u.en, pos: u.pos || 'o', key: norm(u.ru), custom: true, ex: u.ex, exEn: u.exEn, tags: u.tags });
   (byL[n] ??= []).push(c); return c;
 }
-export function removeCustom(id) {
-  const c = CARDS[id]; if (!c) return;
-  cardVersion++; delete CARDS[id]; byL[c.n] = (byL[c.n] || []).filter(x => x.id !== id); byKey[c.key] = (byKey[c.key] || []).filter(x => x.id !== id);
+export const removeCustom = id => unindexCustoms(new Set([id]));
+// Removing a large deck filters each affected lesson only once.
+export function unindexCustoms(ids) {
+  const lessons = new Set(), keys = new Set();
+  for (const id of ids) {
+    const c = CARDS[id]; if (!c?.custom) continue;
+    cardVersion++; delete CARDS[id];
+    lessons.add(c.n); keys.add(c.key);
+  }
+  const keep = c => !ids.has(c.id);
+  for (const n of lessons) byL[n] = byL[n].filter(keep);
+  for (const key of keys) byKey[key] = byKey[key].filter(keep);
+}
+// Deletions arrive from a local action or a merged backup. A stale device
+// can send a schedule even when this device no longer has the card.
+export function dropCustoms(ids) {
+  const del = new Set([...ids].filter(id => typeof id === 'string' && id.startsWith('u:')));
+  if (!del.size) return 0;
+  const before = ST.custom.length;
+  ST.custom = ST.custom.filter(u => !del.has(u.id));
+  unindexCustoms(del);
+  for (const id of del) delete ST.cards[id];
+  const ev = META.evidence;
+  if (ev && typeof ev === 'object') {
+    for (const id of del) if (ev.cards) delete ev.cards[id];
+    if (Array.isArray(ev.misses)) ev.misses = ev.misses.filter(m => !del.has(m?.id));
+    for (const k in ev.pairs || {}) { try { if (JSON.parse(k).some(x => del.has(x))) delete ev.pairs[k]; } catch { } }
+    for (const t in ev.tids || {}) if (Array.isArray(ev.tids[t])) ev.tids[t] = ev.tids[t].filter(x => !del.has(x));
+  }
+  return before - ST.custom.length;
 }
 // Words of an English gloss that say what it means (not «the», «to», «smth»): two glosses that share one name the same sense.
 const STOPW = new Set('the and for with from one its his her not also very smb smth someone something about into out off etc'.split(' '));

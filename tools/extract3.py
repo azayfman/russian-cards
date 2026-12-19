@@ -48,7 +48,7 @@ for bi, pdf in enumerate(sorted(glob.glob(src + '/*.pdf')), 1):
                 if r['c'][col] is None: r['c'][col] = l['t']; r['x'][col] = round(l['x'], 1)
                 else: r['c'][col] += ' ' + l['t']
             else:
-                r = {'y': round(l['y'], 1), 'k': kind, 'c': [None, None], 'x': [None, None], 'p': pi + 1, 'b': bi}
+                r = {'y': round(l['y'], 1), 'k': kind, 'c': [None, None], 'x': [None, None], 'p': pi + 1, 'b': bi, 'file': name}
                 r['c'][col] = l['t']; r['x'][col] = round(l['x'], 1); rows.append(r)
         L = res.setdefault(cur, {'vocab': [], 'extra': [], 'src': name})
         for r in rows: L[r.pop('k')].append(r)
