@@ -30,7 +30,7 @@ export const hintKind = h => !h ? '' : / \/ /.test(h) ? 'pair' : /[A-Za-z0-9→�
 
 // Two sentences that show a grammar point. Each point names its pair explicitly: a prefix match gave 'gender' the genitive and 'dates' the dative.
 const EX = {
-  place:['With в or на, где? asks for location (prepositional) and куда? for destination (accusative). For movement toward a person, use к + dative.','Мы живём в большо́м го́роде.','Мы е́дем в большо́й го́род.'],
+  place:['Где? With в or на, location takes the prepositional. Куда? A destination takes the accusative with в or на, or the dative with к.','Мы живём в большо́м го́роде.','Мы е́дем в большо́й го́род.'],
   net:['Есть introduces what is present. Нет requires the genitive of what is absent.','У меня́ есть су́мка.','У меня́ нет су́мки.'],
   amount:['After много, мало, несколько and сколько a noun takes the genitive: plural if you can count it, singular if you cannot.','У нас мно́го книг.','У нас ма́ло вре́мени.'],
   num:['When counting, use nominative singular after a final 1, genitive singular after 2–4, and genitive plural after 0 or 5–9. Endings 11–14 always take genitive plural.','Сейча́с два часа́.','Сейча́с пять часо́в.'],
@@ -48,7 +48,7 @@ const EX = {
   tool:['Чем? The tool takes the instrumental.','Э́то ру́чка.','Я пишу́ ру́чкой.'],
   with:['С and the instrumental: together with someone.','Я иду́ в кино́.','Я иду́ в кино́ с дру́гом.'],
   pred:['After стать, быть (past and future), являться and оказаться the noun takes the instrumental.','Он хиру́рг.','Он стал хиру́ргом.'],
-  under:['Над, под, перед, за, между and рядом с take the instrumental.','Э́то стол.','Ла́мпа виси́т над столо́м.'],
+  under:['For location, use the instrumental with над, под, перед, за, между and рядом с. For a destination, под and за take the accusative.','Э́то стол.','Ла́мпа виси́т над столо́м.'],
   acc:['The direct object here takes the accusative.','Э́то ку́ртка.','Я покупа́ю ку́ртку.'],
   time:['How long, or how often: the accusative, with no preposition.','Э́то была́ хоро́шая неде́ля.','Я был там одну́ неде́лю.'],
   conj:['The ending agrees with the subject. Compare singular and plural.','Я говорю́.','Мы говори́м.'],

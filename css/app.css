@@ -698,3 +698,24 @@ label.btn{cursor:pointer}
 .qcard .sound-status, .qcard .note { background:#fff7e5; color:#382317; padding:.65rem .85rem; border-radius:12px; font-size:1rem; line-height:1.45; margin-top:.75rem; }
 .qcard .sound-status:empty { display:none; }
 .sound-status .chip { color:inherit; border:1px solid currentColor; background:transparent; margin-top:.5rem; }
+
+/* A short setup, with a reachable start button even at large text sizes. */
+.intro-setup{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-top:10px}
+.intro-setup h2{font:700 28px var(--fd);overflow-wrap:anywhere}
+.intro-setup label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;margin-top:5px;font-weight:650}
+.intro-setup small{font-weight:400;color:var(--mute)}
+.intro-setup .inp{min-width:0;width:100%;max-width:100%;min-height:46px;font-size:max(16px,1em);text-overflow:ellipsis;scroll-margin-bottom:95px}
+.intro-start{position:sticky;bottom:calc(-22px - var(--sb));z-index:1;background:color-mix(in srgb,var(--bg) 82%,var(--panel2));padding:10px 0 calc(14px + var(--sb));margin-bottom:calc(-22px - var(--sb))}
+button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+@media(forced-colors:active){.btn,.row,.chip,.ibtn,.opt,.inp{border:1px solid ButtonText}.on,[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-3px}}
+.plan-focus{font-size:14px;color:var(--mute);margin:3px 0 6px;line-height:1.4}
+.tph .chip{min-height:40px}
+
+.reply-box,.reply-box section,.reply-box .panel,.reply-box #replyCheck{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;line-height:1.45}
+.reply-box [hidden]{display:none!important}
+.reply-box .inp{display:block;min-width:0;max-width:100%;width:100%;font-size:17px}
+.reply-box #replyText{font:600 21px/1.5 var(--fd)}
+.reply-box .frow{flex-wrap:wrap}
+.reply-box .btn{min-width:85px;flex:1 1 auto}
+.reply-box .lnk{padding:10px;font-size:15px}
+.reply-box h3{scroll-margin-top:95px}

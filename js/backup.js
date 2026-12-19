@@ -151,6 +151,15 @@ export async function mergeInto(j, { replace = false, settings = false } = {}) {
 function mergeCounters(m, replace) {
   for (const k of ['ach', 'log', 'best', 'tot', 'quests', 'frozen', 'seenTips', 'lessonTests']) if (!obj(META[k])) META[k] = {};
   if (replace) return;
+  if (m.replies) {
+    const all=new Map();
+    for (const r of [...META.replies||[],...m.replies]) {
+      const key=r.at+'/'+r.n, a=all.get(key);
+      if (!a || r.rated>a.rated || (a.rated<0 && (r.detail>a.detail || r.plays>a.plays))) all.set(key,r);
+    }
+    META.replies=[...all.values()].sort((a,b)=>b.at-a.at).slice(0,200);
+  }
+  for (const [k,r] of Object.entries(m.pace||{})) if (r.at>(META.pace?.[k]?.at||0)) (META.pace??={})[k]=r;
   META.xp = Math.max(META.xp || 0, m.xp || 0);
   for (const k in m.ach || {}) META.ach[k] = Math.min(META.ach[k] || 9e15, m.ach[k]);
   for (const k in m.log || {}) { const a = META.log[k], b = m.log[k]; if (!a || b.n > (a.n || 0)) META.log[k] = b; }

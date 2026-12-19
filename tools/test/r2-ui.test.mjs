@@ -124,7 +124,7 @@ ok(/!keep\.has\(p\)/.test(read('js/offline.js')), 'media no longer listed are le
 // ----- a11y#3, a11y#2: overlays and Russian marked as Russian
 const html = read('index.html');
 ok(/<div id="ses" role="dialog" aria-modal="true" aria-label="Study session" hidden>/.test(html), 'the session is a named modal dialog');
-ok(/id="qStress" aria-label="Stress marks" aria-pressed="true"><span lang="ru">/.test(html) && /class="bootmark ru" lang="ru"/.test(html), 'Russian in the shell is marked lang=ru');
+ok(/id="qStress" aria-label="слово · Stress marks" aria-pressed="true"><span lang="ru">/.test(html) && /class="bootmark ru" lang="ru"/.test(html), 'Russian in the shell is marked lang=ru');
 ok(/e\.inert = /.test(read('js/ui.js')), 'layers under the top overlay are made inert');
 
 console.log('r2-ui: all ' + checks + ' checks passed');

@@ -1,3 +1,5 @@
+import { beginStep, answerStep, remaining } from './checkpoint.js';
+import { watchLayer } from './ui.js';
 import { ownsWriter } from './writer.js';
 // Translation mode: a sentence in one language, typed in the other, in both directions. An answer is right when it matches
 // one of the accepted wordings (js/trmatch.js). The sentences are built into data/tr by tools/build_tr.py: an index that
@@ -178,9 +180,9 @@ function scopeText() { const ls = scopeLessons(); return ls.length === 1 ? lname
 // The sections picked by hand that belong to the chosen lessons; null when none do, and then every section is used.
 function secPicks(ls) { const ok = new Set(); for (const k of S.trSec) { const n = parseInt(k), key = k.slice(k.indexOf(':') + 1); if (ls.includes(n) && IX.lessons[n].secs.some(s => s[0] === key)) ok.add(k); } return ok.size ? ok : null; }
 // Every sentence of the chosen range as { n, s (section), d (difficulty), id }, read from the index alone.
-function pool(ls = scopeLessons()) {
-  const pk = secPicks(ls), out = [];
-  for (const n of ls) IX.lessons[n].secs.forEach((sc, s) => { if (pk && !pk.has(n + ':' + sc[0])) return; for (const d of S.trD) for (const id of sc[3][d - 1]) out.push({ n, s, d, id }); });
+function pool(ls = scopeLessons(), course = false) {
+  const pk = course ? null : secPicks(ls), out = [];
+  for (const n of ls) IX.lessons[n].secs.forEach((sc, s) => { if (pk && !pk.has(n + ':' + sc[0])) return; for (const d of course ? [1, 2, 3] : S.trD) for (const id of sc[3][d - 1]) out.push({ n, s, d, id }); });
   return out;
 }
 function scopeStats() { const pl = pool(), dirs = dirsOf(S.trDir); let neu = 0; for (const x of pl) for (const d of dirs) if (!seenOf(x.n + d).has(x.id)) neu++; return { sent: pl.length, total: pl.length * dirs.length, fresh: neu }; }
@@ -288,8 +290,8 @@ function alsoList(x, skip) {
 let TS = null, STARTING = false, root = null, body = null, foot = null;
 function ui() {
   if (root) return; root = document.createElement('div'); root.id = 'trs'; root.hidden = true; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Translation: practice session');
-  root.innerHTML = `<div class="sh"><button class="ibtn ghost" data-act="trQuit" aria-label="Close">${ic('x')}</button><div class="sbar"><i id="trprog"></i></div><span class="scount" id="trcount"></span><button class="ibtn stbtn" data-act="trStress" id="trStress" aria-label="Toggle stress marks"><span>сл<b>о</b>во</span></button><button class="ibtn ghost" data-act="trMenu" aria-label="Options">${ic('more')}</button></div><div class="sbody" id="trbody"></div><div class="sfoot" id="trfoot"></div>`;
-  const sh = $('#sheet'); sh && sh.parentNode ? sh.parentNode.insertBefore(root, sh) : document.body.append(root); body = $('#trbody'); foot = $('#trfoot');
+  root.innerHTML = `<div class="sh"><button class="ibtn ghost" data-act="trQuit" aria-label="Close">${ic('x')}</button><div class="sbar"><i id="trprog"></i></div><span class="scount" id="trcount"></span><button class="ibtn stbtn" data-act="trStress" id="trStress" aria-label="слово · Stress marks" aria-pressed="true"><span lang="ru">сл<b>о</b>во</span></button><button class="ibtn ghost" data-act="trMenu" aria-label="Options">${ic('more')}</button></div><div class="sbody" id="trbody"></div><div class="sfoot" id="trfoot"></div>`;
+  const sh = $('#sheet'); sh && sh.parentNode ? sh.parentNode.insertBefore(root, sh) : document.body.append(root); body = $('#trbody'); foot = $('#trfoot'); watchLayer(root);
   // Taps inside the session are handled here, so the app's own handler does not add its tap sound to the session's sounds.
   root.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; const f = TR_ACT[el.dataset.act]; if (f) { e.stopPropagation(); f(el, e); } });
   root.addEventListener('input', e => { if (e.target.id === 'trin') grow(e.target); });
@@ -300,13 +302,15 @@ function fit() { const vv = window.visualViewport; if (!vv || !root) return; if 
 if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
 function openSes(extra) {
   ui(); stopSpeak(); TS = Object.assign({ pos: 0, cleared: 0, total: 0, right: 0, wrong: 0, combo: 0, best: 0, xp: 0, t0: Date.now(), last: Date.now(), missed: new Map(), wrongIds: new Set(), fin: false, opts: {} }, extra);
-  root.style.height = root.style.top = root.style.bottom = ''; root.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#trStress').classList.toggle('on', !!S.stress); actx(); sfx('start'); fit();
+  root.style.height = root.style.top = root.style.bottom = ''; root.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#trStress').classList.toggle('on', !!S.stress); $('#trStress').setAttribute('aria-pressed', String(!!S.stress)); actx(); sfx('start'); fit();
 }
 // next: another round follows at once ("Again", "Missed only"). A streak earned in this one is then shown when that one ends:
 // shown now, it would cover the new round and take the keys meant for its first answer.
 function closeSes(next) {
   const s = TS; if (!s) return; stopSpeak(); if (s.firstToday) { const n = streak(); n && celebQ.unshift({ streak: n, freeze: grantFreeze(n) }); }
-  TS = null; root.hidden = true; root.style.height = root.style.top = root.style.bottom = ''; document.body.classList.remove('in-session'); document.body.style.overflow = ''; body.innerHTML = ''; foot.innerHTML = ''; flush(); trHooks.refresh(); if (celebQ.length && !next) setTimeout(showCeleb, 300);
+  TS = null; root.hidden = true; root.style.height = root.style.top = root.style.bottom = ''; document.body.classList.remove('in-session'); document.body.style.overflow = ''; body.innerHTML = ''; foot.innerHTML = ''; flush(); trHooks.refresh();
+  if (s.opts.today) window.dispatchEvent(new CustomEvent('rc-closed',{detail:{today:true,kind:'translate',n:s.right+s.wrong,right:s.right}}));
+  if (celebQ.length && !next) setTimeout(showCeleb, 300);
 }
 function head() { const s = TS; if (!s) return; $('#trprog').style.width = clamp(s.cleared / Math.max(1, s.total) * 100, 0, 100) + '%'; $('#trcount').textContent = s.cleared + '/' + s.total; }
 // Count one answer: the round's score, and (unless Texts is kept apart from the cards) the day's goal, streak and XP, as a sentence drill does.
@@ -334,6 +338,7 @@ function mark(val, giveUp) {
   markSeen(f, x.id); (TP.n[f] ??= [0, 0])[ok ? 0 : 1]++;
   q.prevDue = TP.due[key] ? TP.due[key].slice() : null; q.wasWrong = s.wrongIds.has(key);
   if (!ok) { s.wrongIds.add(key); s.missed.set(key, Object.assign({}, x, { you: giveUp ? '' : val })); TP.due[key] = [dn() + IVL[0], 0]; } else if (!q.wasWrong) schedRight(key);
+  answerStep(s.opts.today, key, ok);
   tally(ok, ok ? 10 : 1); persist();
   const canon = ru ? it[3] : it[2], model = ru ? esc(it[3]) : ruH(it[2]), rc = ru ? '' : ' ru', same = (a, b) => words(lang, a).join(' ') === words(lang, b).join(' '), best = res.best || canon;
   let h;
@@ -361,6 +366,7 @@ function override() {
   if (T) { T[1] = Math.max(0, T[1] - 1); T[0]++; } d[1]++; s.wrong = Math.max(0, s.wrong - 1); s.right++;
   if (q.wasWrong) { if (q.prevDue) TP.due[key] = q.prevDue; }      // it was missed earlier in this round: that miss stands
   else { s.missed.delete(key); s.wrongIds.delete(key); if (q.prevDue) TP.due[key] = q.prevDue; else delete TP.due[key]; schedRight(key); }
+  if (!q.wasWrong) { answerStep(s.opts.today,key,false,true); answerStep(s.opts.today,key,true); }
   addOk(x, q.val); if (S.labCount !== false) { logDay().c++; save(); } persist();
   const r = $('#trres'), ru = x.dir === 'e'; if (r) { r.className = 'res ok'; r.innerHTML = `<b>Counted as correct</b><span class="ans${ru ? ' ru' : ''}">${ru ? ruH(q.val) : esc(q.val)}</span><small>This answer will be accepted for this sentence from now on.</small><small>Model answer: ${ru ? ruH(x.it[2]) : esc(x.it[3])}</small>`; }      // the answer that now counts stays in view
   const o = $('[data-act=trOver]', foot); o && o.remove(); try { $('[data-act=trCont]', foot).focus({ preventScroll: true }); } catch (e) { } sfx('good'); hap('ok');      // the tapped button is gone: Continue takes the focus
@@ -373,19 +379,28 @@ function finish() {
   <div class="sgrid"><div><b>${s.right}</b><small>right</small></div><div><b>${s.best}</b><small>best run</small></div><div><b>+${s.xp}</b><small>XP earned</small></div></div>
   ${miss.length ? `<div class="missed"><h2 class="sec"><span>To go over again</span></h2><div class="grp">${miss.map(missRow).join('')}</div><p class="note">Each one comes back by itself: tomorrow, then after three days, then after seven, until you get it right.</p></div>` : ''}</div>`;
   body.scrollTop = 0; requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#trring'); if (r) r.style.strokeDashoffset = C * (1 - acc / 100); }));
-  foot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${miss.length ? '<button class="btn s" data-act="trRedo">Missed only</button>' : ''}<button class="btn s" data-act="trQuit">Done</button><button class="btn p" data-act="trMore">Again</button></div>`;
+  foot.innerHTML = s.opts.today ? `<button class="btn p full" data-act="trQuit">Back to Today</button>` : `<div class="frow" style="flex-wrap:wrap">${miss.length ? '<button class="btn s" data-act="trRedo">Missed only</button>' : ''}<button class="btn s" data-act="trQuit">Done</button><button class="btn p" data-act="trMore">Again</button></div>`;
   if (tot) { sfx('done'); hap('ok'); pulse(1); if (acc >= 80 && tot >= 5) confetti(acc === 100 ? 160 : 90); }
 }
 async function start0(o = {}) {
   fixSet(); await loadIndex();
   if (!IX.total) { toast(IX.ok ? 'No translation sentences yet' : 'Couldn’t load the sentences', IX.ok ? '' : 'Check the connection and try again', 'info'); sfx('err'); return; }
-  const list = plan(o);
+  let list;
+  if (o.today) {
+    const ls=o.lessons.filter(n=>IX.lessons[n]), left=remaining(o.today), all=pool(ls,true);
+    list=left ? all.filter(x=>left.includes(x.n+'e:'+x.id)).map(x=>({...x,dir:'e'})) : draw(all, o.today.n, ['e']);
+  } else list=plan(o);
   if (!list.length) { toast(o.due ? 'Nothing is due yet' : 'No sentences match these choices', o.due ? nextDue() : 'Choose other lessons, sections or difficulty', 'info'); sfx('err'); return; }
   const note = o.due ? '' : NOTE, q = await resolve(list);
   if (!q.length) { toast('Couldn’t load the sentences', 'Check the connection and try again', 'info'); sfx('err'); return; }
+  if (o.today) {
+    if (list.length !== q.length) { toast('Part of the lesson is unavailable', 'Reconnect to resume this step', 'info'); return; }
+    beginStep(o.today, q.map(x=>x.n+'e:'+x.id));
+  }
   closeSheets(); openSes({ q, total: q.length, opts: o }); if (note) setTimeout(() => toast('Second lap', note, 'repeat'), 700); show();
 }
 const start = async o => { if (STARTING || TS) return; STARTING = true; try { return await start0(o); } finally { STARTING = false; } };
+export const translateToday = (today, lessons) => start({today, lessons});
 export const trBusy = () => !!TS || STARTING;      // true while a translation session is on screen
 
 // ---------------------------------------------------------------- the panels on the Study and Texts screens
@@ -451,7 +466,7 @@ function okSheet(upd) {
 }
 function menu() {
   if (!TS) return;
-  sheet(`<div id="trmenu">${sheetHead('Options', 'Done')}<div class="grp">${typoRow()}${segT('trRule', 'Explain the grammar point', 'After an English → Russian sentence that practices one', [['always', 'Every time'], ['wrong', 'When I miss'], ['never', 'Never']])}${tog('labSay', 'Read each sentence aloud', 'After you answer')}${tog('stress', 'Stress marks', 'Mark the stressed vowel')}${tog('sfx', 'Sound effects')}${tog('haptics', 'Haptic taps')}</div><div class="mod"></div><div class="frow"><button class="btn s danger" data-act="trEnd">End this round</button></div></div>`, () => { const b = $('#trStress'); b && b.classList.toggle('on', !!S.stress); });
+  sheet(`<div id="trmenu">${sheetHead('Options', 'Done')}<div class="grp">${typoRow()}${segT('trRule', 'Explain the grammar point', 'After an English → Russian sentence that practices one', [['always', 'Every time'], ['wrong', 'When I miss'], ['never', 'Never']])}${tog('labSay', 'Read each sentence aloud', 'After you answer')}${tog('stress', 'Stress marks', 'Mark the stressed vowel')}${tog('sfx', 'Sound effects')}${tog('haptics', 'Haptic taps')}</div><div class="mod"></div><div class="frow"><button class="btn s danger" data-act="trEnd">End this round</button></div></div>`, () => { const b = $('#trStress'); if (b) { b.classList.toggle('on', !!S.stress); b.setAttribute('aria-pressed', String(!!S.stress)); } });
 }
 // A sheet that was left for another one comes back as it was drawn: bring its numbers up to date.
 window.addEventListener('rc-sheet-back', () => { if (IX && $('#spc #trsetup')) setupSheet(true); });
@@ -481,7 +496,7 @@ Object.assign(TR_ACT, {
   trOver() { override(); },
   trSay(el) { const t = (el && el.dataset.say) || (TS && TS.cur && TS.cur.x.it[2]); if (t) speak(t, { force: true, tts: true }); hap(); },
   trKb(el) { const inp = $('#trin'), k = el.dataset.k; if (!inp || !TS || !TS.cur || TS.cur.done) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else if (inp.value.length < 400) { inp.value += k; sfx('key'); } grow(inp); hap(); },      // a value set by code fires no input event, so the field is grown here
-  trStress() { setS('stress', !S.stress); document.body.classList.toggle('stress-on', !!S.stress); for (const id of ['#trStress', '#lStress', '#qStress']) { const b = $(id); b && b.classList.toggle('on', !!S.stress); } sfx(S.stress ? 'on' : 'off'); hap(); },
+  trStress() { setS('stress', !S.stress); document.body.classList.toggle('stress-on', !!S.stress); for (const id of ['#trStress', '#lStress', '#qStress']) { const b = $(id); if (b) { b.classList.toggle('on', !!S.stress); b.setAttribute('aria-pressed', String(!!S.stress)); } } sfx(S.stress ? 'on' : 'off'); hap(); },
   trMenu() { menu(); },
   trQuit() { const s = TS; if (!s) return; sfx('close'); if (!s.fin && s.right + s.wrong > 0) finish(); else closeSes(); },
   trEnd() { closeSheets(); TR_ACT.trQuit(); },

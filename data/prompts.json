@@ -1,0 +1,1318 @@
+{
+ "1": [
+  "This and that",
+  "Point at two objects in the room. Name each, then tell someone which one is here and which is over there.",
+  "Swap the two locations without looking at a model.",
+  "The listener can identify both objects. Use это for identification and а for contrast.",
+  [
+   "Э́то кни́га. Кни́га здесь, а ру́чка там.",
+   "What is here?",
+   "The book",
+   "The pen",
+   "Both items"
+  ],
+  [
+   "Кто это?",
+   "What is the speaker asking?",
+   "Who is this?",
+   "Where is this?",
+   "What is this?"
+  ],
+  {
+   "id": 597469,
+   "audio": 40579,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "kobylkin",
+   "sha256": "fa0ab1d949b1f7b32fa03131a7440d997e6603228fc1ef924b00d9f7f0bd1351"
+  }
+ ],
+ "2": [
+  "Possession and gender",
+  "Introduce your classmate and identify a pen and a book as yours or theirs.",
+  "Change the owner and turn one statement into a denial.",
+  "Choose мой or моя for the noun. Use не to deny the claim and нет as a short reply.",
+  [
+   "Э́то моя́ подру́га И́ра. Э́то её кни́га, а э́то моя́ ру́чка.",
+   "What belongs to Ira?",
+   "A book",
+   "A pen",
+   "A newspaper"
+  ],
+  [
+   "Моя книга очень тяжёлая.",
+   "What is described as heavy?",
+   "The speaker’s book",
+   "A friend’s bag",
+   "The speaker’s coat"
+  ],
+  {
+   "id": 6387698,
+   "audio": 728232,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "629e98a4b9f91cea12f57019a1c04eff37f4601b1d12e947c7049635df710002"
+  }
+ ],
+ "3": [
+  "Whose is it?",
+  "Point out two buildings, ask whose they are and give a number from 0 to 10.",
+  "Change to one building and a different owner.",
+  "Use the matching form of чей and keep его, её or их unchanged.",
+  [
+   "Э́то шко́ла, а э́то на́ш дом. Но́мер до́ма — се́мь.",
+   "What is the house number?",
+   "7",
+   "6",
+   "9"
+  ],
+  [
+   "Твои родители сейчас дома?",
+   "Whose whereabouts does the speaker ask about?",
+   "The listener’s parents",
+   "The listener’s children",
+   "The speaker’s parents"
+  ],
+  {
+   "id": 379992,
+   "audio": 30802,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "al_ex_an_der",
+   "sha256": "1d1989ff9bb982f08b7618b68e92aeef0af2a57929e094457e9be308e58c4722"
+  }
+ ],
+ "4": [
+  "Family and plurals",
+  "Describe a real or imaginary family in three sentences. Add one thing two relatives have in common.",
+  "Retell it about a family with two children.",
+  "Use an appropriate plural such as дети and put тоже with the shared fact.",
+  [
+   "У меня́ две сестры́ и оди́н брат. Мои́ сёстры — студе́нтки.",
+   "How many brothers does the speaker have?",
+   "One",
+   "Two",
+   "Three"
+  ],
+  [
+   "Мы братья.",
+   "How are the speakers related?",
+   "They are brothers",
+   "They are sisters",
+   "They are cousins"
+  ],
+  {
+   "id": 3224204,
+   "audio": 194615,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "marafon",
+   "sha256": "7a108348d8efc400701ba86dc440637451e1bd6bd3b057fb26c884812a099439"
+  }
+ ],
+ "5": [
+  "Describing a place",
+  "Give a short weather report, then describe a room and say where a person is.",
+  "Change the weather and the room.",
+  "Adjectives fit the nouns. A listener can tell the location.",
+  [
+   "Сего́дня хо́лодно. Па́па до́ма, он на ку́хне.",
+   "Where is Dad?",
+   "In the kitchen",
+   "In the office",
+   "In the living room"
+  ],
+  [
+   "Достаточно холодно.",
+   "How is the temperature described?",
+   "Quite cold",
+   "Too hot",
+   "Just warm enough"
+  ],
+  {
+   "id": 3628392,
+   "audio": 1264524,
+   "by": "EugeneGS",
+   "license": "CC BY 4.0",
+   "author": "Selena777",
+   "sha256": "ecd0a0b2f15344cf213a7cac548db93ad2b4edee84f997037bfc591ffcfc65af"
+  }
+ ],
+ "6": [
+  "People and time",
+  "Say who was home yesterday evening and where two people work now.",
+  "Change from a single person to several. Then say that everyone was home and everything was fine.",
+  "Match был, была or были. Distinguish все and всё.",
+  [
+   "Вчера́ ве́чером ма́ма была́ до́ма, а па́па был на рабо́те.",
+   "Who was at home yesterday evening?",
+   "Mom",
+   "Dad",
+   "Both parents"
+  ],
+  [
+   "Вчера мы обедали с Томом.",
+   "Who joined the speakers for lunch yesterday?",
+   "Tom",
+   "Ira",
+   "Oleg"
+  ],
+  {
+   "id": 8075602,
+   "audio": 670023,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "18941fd33f5892edba4a9f7775eaa400e7d0428cfc90d03a36c6386b518cc9e3"
+  }
+ ],
+ "7": [
+  "Classroom instructions",
+  "Tell a partner to open a book and read a text. Then tell the teacher what the partner is doing.",
+  "Repeat the instruction to the whole class.",
+  "Use an appropriate command, a present-tense verb and a direct object.",
+  [
+   "Откро́йте уче́бник и прочита́йте пе́рвый текст.",
+   "Which text should the listener read?",
+   "The first",
+   "The second",
+   "The last"
+  ],
+  [
+   "Я прочитал все эти книги.",
+   "How many of these books did the speaker read?",
+   "All of them",
+   "Some of them",
+   "None of them"
+  ],
+  {
+   "id": 6905567,
+   "audio": 655903,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "609d417c52fc0292dbfab9d553648dff44ff0ff8df68207bea9e116eee1fe422"
+  }
+ ],
+ "8": [
+  "A recent purchase",
+  "Tell a friend what you bought yesterday and on which day. Mention a color.",
+  "Change the item from a skirt to a shirt, then change the buyer.",
+  "Preserve the new item, past-tense agreement and the accusative adjective.",
+  [
+   "В суббо́ту я купи́ла си́нюю ру́чку и кра́сный каранда́ш.",
+   "What did she buy in blue?",
+   "A pen",
+   "A pencil",
+   "A book"
+  ],
+  [
+   "Я купил вам машину.",
+   "What was bought for the listener?",
+   "A car",
+   "Flowers",
+   "A book"
+  ],
+  {
+   "id": 10655408,
+   "audio": 1274731,
+   "by": "EugeneGS",
+   "license": "CC BY 4.0",
+   "author": "marafon",
+   "sha256": "9fce57df2296f81aaa82f783cfd7d092777820d2c4ee892fcb90f5616e655338"
+  }
+ ],
+ "9": [
+  "Directions and permission",
+  "Say where you study, where you are heading and ask whether you can go in.",
+  "Make the answer a refusal.",
+  "Distinguish где and куда and give a meaningful можно or нельзя reply.",
+  [
+   "Я учу́сь в университе́те. Сейча́с я иду́ в библиоте́ку.",
+   "Where is the speaker heading now?",
+   "The library",
+   "The university",
+   "Home"
+  ],
+  [
+   "Они идут сюда.",
+   "Where are they going?",
+   "Toward the speaker",
+   "Away from the speaker",
+   "Back to their home"
+  ],
+  {
+   "id": 3287883,
+   "audio": 926864,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "Inego",
+   "sha256": "cfcd72dfb447c482d99e32eeb7fd95274c0a4cba6c1da3d7f93c547aa27bf152"
+  }
+ ],
+ "10": [
+  "Review of 7–9",
+  "A classmate asks for a textbook. Give an instruction, say where you bought it and tell them where to go.",
+  "Change shop and buyer.",
+  "Include a command, a past purchase and a destination. The app groups L7, L8 and L9 here.",
+  [
+   "Я купи́л э́тот уче́бник в Москве́. Откро́й его́ и прочита́й текст.",
+   "Where was the textbook bought?",
+   "Moscow",
+   "Kazan",
+   "Kyiv"
+  ],
+  [
+   "Возьми книгу и прочитай её!",
+   "What should you do after taking the book?",
+   "Read it",
+   "Close it",
+   "Put it away"
+  ],
+  {
+   "id": 5648,
+   "audio": 1914,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "al_ex_an_der",
+   "sha256": "69e4c97bc32f354b173885649758d70b29894a7a46338d5b4c90334336b46524"
+  }
+ ],
+ "11": [
+  "Habit or current trip",
+  "Introduce a friend. Tell the listener where you often go together and where you are going now.",
+  "Cancel the present trip but keep the routine.",
+  "The two time frames make ходить and идти distinguishable.",
+  [
+   "Мы с О́лей ча́сто хо́дим в кино́, а сего́дня идём в теа́тр.",
+   "Where are they going today?",
+   "The theater",
+   "The cinema",
+   "The park"
+  ],
+  [
+   "Ты часто в кино ходишь?",
+   "What does the speaker want to know about going to the cinema?",
+   "How often",
+   "With whom",
+   "What time"
+  ],
+  {
+   "id": 13350751,
+   "audio": 1278987,
+   "by": "retr0ra1n",
+   "license": "CC0 1.0",
+   "author": "marafon",
+   "sha256": "e3c587e84af3719a08c585d321e916e9eb6ee2871ee45e16a3c9abc485ba019c"
+  }
+ ],
+ "12": [
+  "Transport",
+  "Describe how you normally get across town and what you are doing on this trip.",
+  "Change from a habitual bus trip to a single train journey.",
+  "Use ездить and ехать for the intended meanings. Give the mode of transport.",
+  [
+   "Обы́чно я е́зжу на рабо́ту на авто́бусе, а сего́дня е́ду на метро́.",
+   "How is the speaker traveling today?",
+   "By metro",
+   "By bus",
+   "By car"
+  ],
+  [
+   "Вы едете на поезде или на машине?",
+   "Which two ways to travel are mentioned?",
+   "Train and car",
+   "Bus and car",
+   "Train and plane"
+  ],
+  {
+   "id": 3065305,
+   "audio": 738399,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "Selena777",
+   "sha256": "010c6775e9dbc008a039d5cc9d130c788a271569d473a183601056893c78273e"
+  }
+ ],
+ "13": [
+  "A precise appointment",
+  "Suggest a time for a swim or an outing. Ask the other person to repeat it.",
+  "Move it from six in the morning to six in the evening.",
+  "The listener can give the hour and part of day correctly on the first try.",
+  [
+   "Дава́й пойдём в бассе́йн в пя́ть часо́в. Повтори́, пожа́луйста.",
+   "When should they go to the pool?",
+   "At five",
+   "At three",
+   "At seven"
+  ],
+  [
+   "Я проснулся в 5 часов утра.",
+   "When did the speaker wake up?",
+   "Five in the morning",
+   "Six in the morning",
+   "Five in the evening"
+  ],
+  {
+   "id": 6387742,
+   "audio": 678471,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "b3040ff59538f6df98ee744913c0966f44e2df9655c5178c5dadb7c1be372fe7"
+  }
+ ],
+ "14": [
+  "A workday",
+  "Explain what you were doing yesterday, what you completed and what you will complete tomorrow.",
+  "Change a finished task to an ongoing one.",
+  "The chosen aspect and time expressions convey the new result.",
+  [
+   "Вчера́ я писа́л письмо́, но не дописа́л. За́втра я зако́нчу его́.",
+   "What did he finish yesterday?",
+   "He left the letter unfinished",
+   "He completed the letter",
+   "He mailed the letter"
+  ],
+  [
+   "Тебе нужно потом закончить это.",
+   "When should the listener finish this?",
+   "Later",
+   "Immediately",
+   "Before lunch"
+  ],
+  {
+   "id": 13214512,
+   "audio": 1265975,
+   "by": "EugeneGS",
+   "license": "CC BY 4.0",
+   "author": "EugeneGS",
+   "sha256": "ff8e7da9c9ffd3f9d2f1029b6b75e78881a28790a929f2a55a81cce13b6141a7"
+  }
+ ],
+ "15": [
+  "Review of 13–14",
+  "Leave a message about tomorrow’s day off. Include a time and one work task you need to finish first.",
+  "Move the meeting by one hour. Explain whether the work is done.",
+  "A partner recovers both the time and task status.",
+  [
+   "За́втра у меня́ выходно́й. Сего́дня до шести́ на́до написа́ть отчёт.",
+   "When is the report due?",
+   "By six today",
+   "By six tomorrow",
+   "By seven today"
+  ],
+  [
+   "У нас завтра контрольная.",
+   "When is the test?",
+   "Tomorrow",
+   "Today",
+   "The day after tomorrow"
+  ],
+  {
+   "id": 3459249,
+   "audio": 724853,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "marafon",
+   "sha256": "cc57ea802f4e54a205315a2fa478d8abf5d9b4e84e70e2fe20242506af7d05a1"
+  }
+ ],
+ "16": [
+  "Learning a skill",
+  "Describe where someone studies and what they are learning how to do.",
+  "Replace a place of study with a different skill.",
+  "Show both учиться в with a place and учиться with an infinitive.",
+  [
+   "Моя́ сестра́ у́чится в университе́те и у́чится води́ть маши́ну.",
+   "What is the sister learning to do?",
+   "Drive",
+   "Swim",
+   "Cook"
+  ],
+  [
+   "Я изучал французский язык три месяца.",
+   "How long did the speaker study French?",
+   "Three months",
+   "Three years",
+   "Two months"
+  ],
+  {
+   "id": 6881868,
+   "audio": 661104,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "a920b48c55190d1892bae1a0d44a81984c31697deabe640cb0ed4fc70eb9f554"
+  }
+ ],
+ "17": [
+  "Ordering food",
+  "Ask for a drink and part of a cake. Say how much you paid.",
+  "Change the quantity and currency unit.",
+  "Use a natural request with a quantity and distinguish рубли from копейки.",
+  [
+   "Мне, пожа́луйста, стака́н ча́я и кусо́к то́рта. Вот две́сти рубле́й.",
+   "How much money does the customer hand over?",
+   "200 rubles",
+   "300 rubles",
+   "2,000 rubles"
+  ],
+  [
+   "Я выпил чашку кофе в кафе.",
+   "Which drink did the speaker have at the café?",
+   "Coffee",
+   "Tea",
+   "Juice"
+  ],
+  {
+   "id": 6469738,
+   "audio": 661009,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "df3fe21162ae527e56274a46475782cbe04fec1f22dd53671fad4d6da2a4fdc9"
+  }
+ ],
+ "18": [
+  "Buying a gift",
+  "Ask the price of gloves. Your budget is 3,000 rubles and the gloves cost 4,000. Ask about a scarf instead.",
+  "The gloves are now affordable but the wrong size. Explain why you still need an alternative.",
+  "Keep the price and reason accurate. Use стоят for gloves and стоит for one scarf.",
+  [
+   "Э́ти перча́тки сто́ят четы́ре ты́сячи рубле́й. А шарф сто́ит две ты́сячи.",
+   "How much is the scarf?",
+   "2,000 rubles",
+   "3,000 rubles",
+   "4,000 rubles"
+  ],
+  [
+   "Перчатки не забудь, там холодно.",
+   "What should the listener remember to bring?",
+   "Gloves",
+   "A hat",
+   "A scarf"
+  ],
+  {
+   "id": 11568687,
+   "audio": 1098793,
+   "by": "retr0ra1n",
+   "license": "CC0 1.0",
+   "author": "marafon",
+   "sha256": "13815a29fba2cec2bbe992dd3f68e46ae5332a193d146a879fb772e2b808f0b8"
+  }
+ ],
+ "19": [
+  "Returning from a trip",
+  "Leave a message explaining where you came from, where you stayed and how long the trip took.",
+  "Return from an event instead of a city.",
+  "Choose из or с with the correct form for the place or event.",
+  [
+   "Я верну́лась из Со́чи. Мы жи́ли в гости́нице у мо́ря. Доро́га заняла́ три часа́.",
+   "How long did the journey take?",
+   "Three hours",
+   "Two hours",
+   "Three days"
+  ],
+  [
+   "Я приехал вчера ночью.",
+   "When did the speaker arrive?",
+   "Last night",
+   "Yesterday morning",
+   "This afternoon"
+  ],
+  {
+   "id": 6969492,
+   "audio": 728280,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "7bf38b10829df1751c9706d06ebf75e1f604176ab28e5a3991874fcb6eb48e8c"
+  }
+ ],
+ "20": [
+  "Review of 18–19",
+  "Explain what you bought on vacation and where you returned from. Give the exact price.",
+  "Change the purchase to two items and the city to an event.",
+  "A listener gets the quantity, price and origin right.",
+  [
+   "Мы верну́лись с ю́га. Там я купи́ла су́мку за ты́сячу пятьсо́т рубле́й.",
+   "How much was the bag?",
+   "1,500 rubles",
+   "1,050 rubles",
+   "5,100 rubles"
+  ],
+  [
+   "Я заплатила двести долларов за эту сумочку.",
+   "How much was paid for the small bag?",
+   "200 dollars",
+   "200 rubles",
+   "2,000 dollars"
+  ],
+  {
+   "id": 381019,
+   "audio": 31084,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "al_ex_an_der",
+   "sha256": "c904d03ffa9593f28c14b4517509102c74ea21b2ea35592960d6b6c5bfbb3bf3"
+  }
+ ],
+ "21": [
+  "Identify a person",
+  "Describe someone in a group using one distinguishing feature and a clause beginning with который.",
+  "Make the person the object in the relative clause.",
+  "The listener picks the right person. Choose case from the role in the second clause.",
+  [
+   "Де́вушка, кото́рая стои́т у окна́, — на́ша но́вая студе́нтка.",
+   "Where is the new student standing?",
+   "By the window",
+   "By the door",
+   "By the table"
+  ],
+  [
+   "Мне не нравится галстук, который ты носишь.",
+   "What does the speaker dislike?",
+   "The listener’s tie",
+   "The listener’s shirt",
+   "The listener’s jacket"
+  ],
+  {
+   "id": 5209970,
+   "audio": 739344,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "astru",
+   "sha256": "3e6b856ba6577acd3ae03a4d3051f8b4fec873880edebf9a41b980c5536e6ba5"
+  }
+ ],
+ "22": [
+  "Planning a celebration",
+  "Explain whom you will visit, whom you will call and who gets the gift.",
+  "Change the recipient from one relative to two.",
+  "Use к with the dative and an appropriate dative form for the recipient.",
+  [
+   "Я зайду́ к ба́бушке и пода́рю ей кни́гу. А де́душке я позвоню́ ве́чером.",
+   "Who will receive the book?",
+   "Grandmother",
+   "Grandfather",
+   "A friend"
+  ],
+  [
+   "Том позвонил мне на мобильный.",
+   "How did Tom get in touch?",
+   "He called my mobile",
+   "He called my home phone",
+   "He sent me an email"
+  ],
+  {
+   "id": 13343834,
+   "audio": 1275094,
+   "by": "retr0ra1n",
+   "license": "CC0 1.0",
+   "author": "marafon",
+   "sha256": "87492c07406012d1d37bef709714bdede02cdc4908a06b771b0ef68cf67d2ecc"
+  }
+ ],
+ "23": [
+  "Sport and ability",
+  "Invite a friend to play a sport and explain who you play with, what you can do and what you must do.",
+  "Change the partner and add one skill you have yet to learn.",
+  "Use с with instrumental for company. Distinguish a learned ability from a requirement.",
+  [
+   "Я могу́ игра́ть с тобо́й в те́ннис в суббо́ту. В воскресе́нье мне на́до рабо́тать.",
+   "When is the speaker free for tennis?",
+   "Saturday",
+   "Sunday",
+   "Friday"
+  ],
+  [
+   "Ты футбол-то любишь?",
+   "Which sport does the speaker ask about?",
+   "Soccer",
+   "Tennis",
+   "Basketball"
+  ],
+  {
+   "id": 13332476,
+   "audio": 1278658,
+   "by": "retr0ra1n",
+   "license": "CC0 1.0",
+   "author": "marafon",
+   "sha256": "dd7c33c47ef39665912ccab3d1f5e4295cdf40a66575f9bcd844268f7de1a7a0"
+  }
+ ],
+ "24": [
+  "Where to put things",
+  "Tell a visitor where to put a bag. Then explain where it now lies.",
+  "Move it from under a table to behind a chair.",
+  "Contrast под стол and под столом or за стул and за стулом.",
+  [
+   "Положи́ су́мку на стул. Клю́чи уже́ лежа́т на столе́.",
+   "Where are the keys?",
+   "On the table",
+   "On the chair",
+   "In the bag"
+  ],
+  [
+   "Она нашла кошелёк под столом.",
+   "Where did she find the wallet?",
+   "Under the table",
+   "On the table",
+   "Under a chair"
+  ],
+  {
+   "id": 6636210,
+   "audio": 655496,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "c83b11bef41dd745b2efa8e89a97f783ea0b23ddba750281f80f50c3332cb2bc"
+  }
+ ],
+ "25": [
+  "Review of 23–24",
+  "Invite a teammate over after practice. Say whom to bring and where to put the equipment.",
+  "Describe where the equipment ended up.",
+  "Keep company, destination and static location distinct.",
+  [
+   "Приходи́ по́сле трениро́вки. Возьми́ с собо́й бра́та. Мяч оста́вь у две́ри.",
+   "Where should the ball be left?",
+   "By the door",
+   "On the table",
+   "At the gym"
+  ],
+  [
+   "Давай поиграем в бейсбол после занятий.",
+   "When does the speaker suggest playing baseball?",
+   "After class",
+   "Before class",
+   "During the break"
+  ],
+  {
+   "id": 6688344,
+   "audio": 661076,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "103fba995a25d211e7cc7b27e7d812dfd40e0a057441b83889a57a266f31c72d"
+  }
+ ],
+ "26": [
+  "What you feel like",
+  "Discuss two weekend preferences with a friend. Name one activity and one food you would like.",
+  "Switch from a thing to an action after хочется.",
+  "Compare хочется торта and хочется гулять. The person who wants it is clear.",
+  [
+   "В выходны́е я хоте́ла бы поката́ться на лы́жах, а пото́м съесть таре́лку су́па.",
+   "What would she like to do first?",
+   "Go skiing",
+   "Have soup",
+   "Go skating"
+  ],
+  [
+   "Я хотел бы поехать в Париж и изучать живопись.",
+   "What would the speaker like to study in Paris?",
+   "Painting",
+   "History",
+   "Music"
+  ],
+  {
+   "id": 380052,
+   "audio": 30855,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "al_ex_an_der",
+   "sha256": "887ad498f61298ccc0dadabb4870f88d2a4052e4b73547037081b8434b5eef51"
+  }
+ ],
+ "27": [
+  "A weather update",
+  "Summarize a short weather report. Mention how many towns were affected and what people need.",
+  "Change two towns to five.",
+  "The new quantity and noun ending agree. Keep reported facts separate from guesses.",
+  [
+   "Из-за си́льного сне́га три го́рода оста́лись без све́та. Жи́телям нужна́ по́мощь.",
+   "How many towns lost power?",
+   "Three",
+   "Two",
+   "Four"
+  ],
+  [
+   "Может пойти снег.",
+   "What does the speaker say might happen?",
+   "It might snow",
+   "It might rain",
+   "It might get warmer"
+  ],
+  {
+   "id": 337611,
+   "audio": 28105,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "al_ex_an_der",
+   "sha256": "3eb34b24a304a31be003d2c1047b00656088a05491009ad1dcd1fb514422c129"
+  }
+ ],
+ "28": [
+  "A trip by car",
+  "Describe a drive to pick someone up, where the car stopped and how long it took.",
+  "Replace the person with children and change the time.",
+  "The listener can distinguish purpose, location and duration in three uses of за.",
+  [
+   "Мы зае́хали за детьми́. Маши́на останови́лась за шко́лой. Вся пое́здка заняла́ по́лчаса.",
+   "Where did the car stop?",
+   "Behind the school",
+   "In front of the school",
+   "At the house"
+  ],
+  [
+   "Сразу после школы идите домой.",
+   "When must the listeners go home?",
+   "Right after school",
+   "Right after lunch",
+   "Before school"
+  ],
+  {
+   "id": 13338670,
+   "audio": 1278815,
+   "by": "retr0ra1n",
+   "license": "CC0 1.0",
+   "author": "marafon",
+   "sha256": "edd7f5ccbc2ff28ff31b89e4e84b04eccba8c8424a2445bc5c7c0c9b759acada"
+  }
+ ],
+ "29": [
+  "Finding an apartment",
+  "Describe a room to a prospective tenant and relay one thing the neighbors say about it.",
+  "Move two objects and identify the secondhand claim.",
+  "Use a plural instrumental after a suitable location expression and mark the reported claim.",
+  [
+   "В ко́мнате два окна́. По слова́м сосе́дей, здесь ти́хо да́же ве́чером.",
+   "Who described the noise level?",
+   "Neighbors",
+   "The landlord",
+   "The former tenant"
+  ],
+  [
+   "Кто-то ходит по соседней комнате, слышишь?",
+   "What can be heard in the next room?",
+   "Someone walking around",
+   "Someone talking",
+   "Someone playing music"
+  ],
+  {
+   "id": 6553059,
+   "audio": 664418,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "daed177ec4f7c585d55df52e7b0e801ea85753db7e7c236813cea5daf296f1f3"
+  }
+ ],
+ "30": [
+  "A doctor’s visit",
+  "Answer a doctor who asks how you feel. Say what hurts and what has improved since yesterday.",
+  "Switch roles. Refer to the patient rather than saying you are ill.",
+  "Use мне лучше, describe the symptom and distinguish больной as a patient from болен as ill.",
+  [
+   "Вчера́ у меня́ боле́ли голова́ и го́рло. Сего́дня голова́ уже́ не боли́т.",
+   "What feels better today?",
+   "The head",
+   "The throat",
+   "The back"
+  ],
+  [
+   "Врач посоветовал ему меньше работать.",
+   "What did the doctor advise him to do?",
+   "Work less",
+   "Exercise more",
+   "Eat less"
+  ],
+  {
+   "id": 379486,
+   "audio": 30664,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "al_ex_an_der",
+   "sha256": "704bba3fa9a7f2b7b5f0f498b5b8ed6d983e512e7031e1ec01de972c0ba221bc"
+  }
+ ],
+ "31": [
+  "Review of 29–30",
+  "Describe where a visitor is in an apartment and relay a short message about how the visitor feels.",
+  "Move the visitor and change the symptom.",
+  "The listener identifies both exact location and condition.",
+  [
+   "Гость сиди́т в гости́ной. Он говори́т, что ему́ ста́ло лу́чше.",
+   "Where is the visitor?",
+   "Living room",
+   "Bedroom",
+   "Kitchen"
+  ],
+  [
+   "Он сказал: «Я из Канады».",
+   "Where does the man say he is from?",
+   "Canada",
+   "France",
+   "Russia"
+  ],
+  {
+   "id": 380032,
+   "audio": 30840,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "al_ex_an_der",
+   "sha256": "2fbaf8c1e6738427c059458664e0ef61cca8cd2e6933c3bbc8bd2310f5e42153"
+  }
+ ],
+ "32": [
+  "Moving people and objects",
+  "Describe taking a child to school, carrying a bag and bringing a package by car.",
+  "Move the package by hand instead.",
+  "Choose вести, нести or везти according to how the person or thing moves.",
+  [
+   "У́тром я отвёл сы́на в шко́лу, а пото́м привёз ба́бушке посы́лку на маши́не.",
+   "What did he take by car?",
+   "A parcel",
+   "A schoolbag",
+   "His son"
+  ],
+  [
+   "Молодая женщина несла на руках младенца.",
+   "What was the young woman carrying?",
+   "A baby",
+   "A bag",
+   "A parcel"
+  ],
+  {
+   "id": 3697292,
+   "audio": 739322,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "sharptoothed",
+   "sha256": "04efcd413dc352d633d95b619abd8acb82152e0d954506c21e62a0ec0a255424"
+  }
+ ],
+ "33": [
+  "Purpose and uncertainty",
+  "Summarize an exercise announcement. Say why a meeting was arranged and what detail is still unknown.",
+  "Change one specific but unnamed participant to any volunteer.",
+  "Explain the purpose with чтобы and distinguish someone specific from anyone.",
+  [
+   "Собра́ние назна́чили, что́бы обсуди́ть уче́ния. Ме́сто встре́чи пока́ неизве́стно.",
+   "Which detail is still unknown?",
+   "The meeting place",
+   "The reason for meeting",
+   "The subject of discussion"
+  ],
+  [
+   "Я бегу как можно быстрее, чтобы догнать его.",
+   "Why is the speaker running as fast as possible?",
+   "To catch up with him",
+   "To get away from him",
+   "To win a prize"
+  ],
+  {
+   "id": 337489,
+   "audio": 28064,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "Olya",
+   "sha256": "d63a0993ccf093cc72e330c1c2516106e753c81fef15eb92155ffbd3f3c32256"
+  }
+ ],
+ "34": [
+  "From message to summary",
+  "Read a short announcement. Recast one relative clause as a participial description.",
+  "Make the noun plural and retell the point without looking.",
+  "The participle agrees with its noun. Preserve who did what to whom.",
+  [
+   "Сту́денты, кото́рые уча́ствуют в ко́нкурсе, должны́ прийти́ к де́вяти утра́.",
+   "Who needs to arrive by nine?",
+   "Students taking part in the competition",
+   "Students judging the competition",
+   "All students at the school"
+  ],
+  [
+   "Вот ключ, который открыл ту дверь.",
+   "What did the speaker say the key did?",
+   "Opened that door",
+   "Locked that door",
+   "Opened a window"
+  ],
+  {
+   "id": 6465159,
+   "audio": 660998,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "9c62f6ab08218f56723dd77bce0a338b75e0868d65bea03420d6399276bb5cba"
+  }
+ ],
+ "35": [
+  "Travel change",
+  "Tell a traveler that a room has been booked and a flight delayed. Say what happens next.",
+  "Change a single booking to several rooms.",
+  "Use the hotel sense of номер and make the short passive forms agree.",
+  [
+   "Но́мер заброни́рован на две но́чи. Рейс заде́ржан на три часа́. За ва́ми прие́дут по́зже.",
+   "How long is the flight delay?",
+   "Three hours",
+   "Two hours",
+   "Two nights"
+  ],
+  [
+   "Самолёт вылетает в восемь часов утра.",
+   "When does the plane take off?",
+   "Eight in the morning",
+   "Seven in the morning",
+   "Eight in the evening"
+  ],
+  {
+   "id": 447037,
+   "audio": 724796,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "Hellerick",
+   "sha256": "31c1f69c0b34fdb6d424b40572d29000af0a90fbd311fc8f43248bb40c82f8e2"
+  }
+ ],
+ "36": [
+  "Review of 32–35",
+  "Give a spoken update about a group trip. Include how people will travel, the purpose and a booking change.",
+  "Switch one passenger to a group and change the destination.",
+  "Use an appropriate motion verb, a purpose clause and an agreement change.",
+  [
+   "Гру́ппа е́дет на конфере́нцию по́ездом. Из-за перено́са пое́здки бронь измени́ли.",
+   "How will the group travel?",
+   "By train",
+   "By air",
+   "By bus"
+  ],
+  [
+   "Я хотел сесть на первый поезд.",
+   "Which train did the speaker want to take?",
+   "The first",
+   "The next one after lunch",
+   "The last"
+  ],
+  {
+   "id": 6810189,
+   "audio": 661089,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "4e0e885038fb0dc08d3a177f9db40881306905868e26924f70e9ae14ac45256c"
+  }
+ ],
+ "37": [
+  "A disruption bulletin",
+  "Summarize a weather disruption in one sentence and give the time rail service resumes.",
+  "Change the time and the number of people waiting.",
+  "Give a precise time and distinguish rail сообщение from a personal message.",
+  [
+   "Из-за си́льного ве́тра движе́ние поездо́в приостанови́ли. Поезда́ сно́ва пойду́т в во́семь ве́чера.",
+   "When will train service resume?",
+   "8 p.m.",
+   "8 a.m.",
+   "7 p.m."
+  ],
+  [
+   "Если не поторопишься, опоздаешь на последний поезд.",
+   "What will the listener miss unless they hurry?",
+   "The last train",
+   "The last bus",
+   "The first train"
+  ],
+  {
+   "id": 3895173,
+   "audio": 687157,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "sharptoothed",
+   "sha256": "d4ebd481baadaaac751e4b6c1a9dac2e33003f253677e2491a98f40800c9224b"
+  }
+ ],
+ "38": [
+  "Sequence of events",
+  "Retell a fictional court report in two sentences, making clear who admitted something and what the court found.",
+  "Use one verbal adverb to express the earlier action.",
+  "The verbal adverb and main verb share an actor. Preserve the source of the judgment.",
+  [
+   "Подсуди́мый призна́л, что был в магази́не, но отрица́л кра́жу. Суд призна́л его́ невино́вным.",
+   "What did the defendant admit?",
+   "Being in the store",
+   "Stealing from the store",
+   "Knowing the store owner"
+  ],
+  [
+   "Полиция задержала Тома.",
+   "What did the police do?",
+   "Detained Tom",
+   "Released Tom",
+   "Questioned Tom’s friend"
+  ],
+  {
+   "id": 11777923,
+   "audio": 1264850,
+   "by": "EugeneGS",
+   "license": "CC BY 4.0",
+   "author": "ZegPhig",
+   "sha256": "22b802be739f5171182f7f4beef4b4c8364ec3442dd49d5581fdb5aae1689449"
+  }
+ ],
+ "101": [
+  "A social issue",
+  "Give the main point of a short social report and name the group that faces the problem.",
+  "Paraphrase the issue for someone who missed the report.",
+  "Use сталкиваться с with instrumental. Keep the source’s claim and your view separate.",
+  [
+   "По да́нным опро́са, молоды́м семья́м тру́дно найти́ досту́пное жильё. Це́ны на аре́нду вы́росли.",
+   "Who is having trouble finding housing?",
+   "Young families",
+   "Retired couples",
+   "University students"
+  ],
+  [
+   "На следующей неделе сюда переедет семья.",
+   "When will a family move here?",
+   "Next week",
+   "Next month",
+   "This week"
+  ],
+  {
+   "id": 13347489,
+   "audio": 1278906,
+   "by": "retr0ra1n",
+   "license": "CC0 1.0",
+   "author": "marafon",
+   "sha256": "42d7d74ecc54a89507b80b30084d98804343c87249b424f4c57b5f1255c4b160"
+  }
+ ],
+ "102": [
+  "A family story",
+  "Tell a short story about a couple meeting, marrying and caring for a family member.",
+  "Retell it from one partner’s perspective.",
+  "Choose appropriate expressions for marrying and use заботиться о with the correct form.",
+  [
+   "А́нна и Оле́г познако́мились в институ́те. Че́рез два го́да они́ пожени́лись. Тепе́рь они́ уха́живают за ма́терью А́нны.",
+   "Who receives care?",
+   "Anna’s mother",
+   "Oleg’s mother",
+   "Anna’s sister"
+  ],
+  [
+   "Вы должны заботиться о своей больной матери.",
+   "Whom should the listener care for?",
+   "Their sick mother",
+   "Their sick father",
+   "Their younger sister"
+  ],
+  {
+   "id": 351201,
+   "audio": 28671,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "ErreFan",
+   "sha256": "ca04f0f473bb482f8287dc076a08d519db2d489b7a31f1ee8f65db688627c4b1"
+  }
+ ],
+ "103": [
+  "Geographic comparison",
+  "Compare two regions on a map. Name a neighbor and a resource. Give one difference in size.",
+  "Switch the direction of comparison.",
+  "Use граничить с and богат with the appropriate cases. Keep the comparison accurate.",
+  [
+   "В на́шем приме́ре се́верная о́бласть бо́льше сосе́дней ю́жной о́бласти. На се́вере добыва́ют газ, а на ю́ге — у́голь.",
+   "What is extracted in the smaller region?",
+   "Coal",
+   "Gas",
+   "Oil"
+  ],
+  [
+   "Какой глубины эта река?",
+   "Which measurement is the speaker asking for?",
+   "The river’s depth",
+   "The river’s width",
+   "The river’s length"
+  ],
+  {
+   "id": 8095541,
+   "audio": 670061,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "4e3f45135b8883ef595d40fb76ff851e6c67a324fdb91cc3b53696ec6aa1d5c0"
+  }
+ ],
+ "104": [
+  "An environmental change",
+  "Explain a river cleanup. State a problem, its cause and a positive outcome.",
+  "Replace the helpful factor with a harmful one.",
+  "Distinguish благодаря with dative and из-за with genitive in these examples.",
+  [
+   "Заво́д загрязня́л ре́ку. По́сле устано́вки фи́льтров вода́ ста́ла чи́ще, и в ре́ку верну́лась ры́ба.",
+   "What led to cleaner water?",
+   "New filters",
+   "A factory closure",
+   "A fishing ban"
+  ],
+  [
+   "Дождь размыл почву.",
+   "What washed away the soil?",
+   "Rain",
+   "Wind",
+   "Melting snow"
+  ],
+  {
+   "id": 8081837,
+   "audio": 670036,
+   "by": "fjay69",
+   "license": "CC BY 4.0",
+   "author": "fjay69",
+   "sha256": "790158d644b0db0d696b567e071f092b653bb62831437a81201e4be9b4b5cc36"
+  }
+ ],
+ "105": [
+  "Two views on a proposal",
+  "Summarize the views of two speakers on a proposal and say how each plans to vote.",
+  "Swap the speakers’ positions.",
+  "Attribute both views and use за and против with suitable forms.",
+  [
+   "Ири́на подде́рживает прое́кт и бу́дет голосова́ть за него́. Ви́ктор счита́ет его́ сли́шком дороги́м и проголосу́ет про́тив.",
+   "Why does Viktor oppose the project?",
+   "It costs too much",
+   "It takes too long",
+   "It has too little support"
+  ],
+  [
+   "У него много врагов в мире политики.",
+   "Where does he have many enemies?",
+   "In politics",
+   "In business",
+   "In sports"
+  ],
+  {
+   "id": 381014,
+   "audio": 31079,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "al_ex_an_der",
+   "sha256": "cb8c6969025c760f497b1aa25dd6b7ae31fd32f43d5e9b31ff759c1c3a734cff"
+  }
+ ],
+ "106": [
+  "An invention",
+  "Explain what a new device is used for, what it affects and one problem it can prevent.",
+  "Change prevention to a warning.",
+  "Show предупреждать in context so a listener can hear which meaning you intend.",
+  [
+   "Но́вый да́тчик измеря́ет температу́ру дви́гателя и предупрежда́ет води́теля об опа́сности перегре́ва.",
+   "What does the device measure?",
+   "Engine temperature",
+   "Driving speed",
+   "Fuel use"
+  ],
+  [
+   "Батарейка в моём телефоне слишком быстро садится.",
+   "What is the problem with the phone?",
+   "The battery drains quickly",
+   "The screen is too dim",
+   "The charger is missing"
+  ],
+  {
+   "id": 13208571,
+   "audio": 1265018,
+   "by": "EugeneGS",
+   "license": "CC BY 4.0",
+   "author": "EugeneGS",
+   "sha256": "71fde3cabe7843ac8355f52011428284d960e613a9fa4d80fa4cd0fb3d0c2ac7"
+  }
+ ],
+ "107": [
+  "An incident bulletin",
+  "Summarize an invented safety notice. Name the affected service, the time and what remains unknown.",
+  "Hear a revised notice with one changed detail and identify it.",
+  "Attribute the claim, preserve the exact time and report only confirmed facts.",
+  [
+   "С восьми́ утра́ телефо́нная связь рабо́тает с перебо́ями. Когда́ связь восстано́вят, пока́ неизве́стно.",
+   "Which service is affected?",
+   "Telephone service",
+   "Rail service",
+   "Electricity"
+  ],
+  [
+   "Номер телефона скрыт.",
+   "What is hidden?",
+   "A phone number",
+   "A home address",
+   "An account balance"
+  ],
+  {
+   "id": 13274022,
+   "audio": 1274910,
+   "by": "EugeneGS",
+   "license": "CC BY 4.0",
+   "author": "EugeneGS",
+   "sha256": "b5dfd435695d64bc58036b82724d6caee736117eea0b8b72f57013d2faa5cbc7"
+  }
+ ],
+ "108": [
+  "Talking about a painting",
+  "Pick a painting in the app. Describe the scene and explain what you admire about it.",
+  "Compare it with a second work from memory.",
+  "Use восхищаться with instrumental and give one visible detail to support the opinion.",
+  [
+   "На карти́не мы ви́дим ре́ку и де́ревья. Мне осо́бенно нра́вится, как худо́жник переда́л све́т на воде́.",
+   "Which feature does the speaker admire most?",
+   "Light on the water",
+   "Color of the trees",
+   "Shape of the clouds"
+  ],
+  [
+   "Мне не нравится ни одна из этих картин.",
+   "Which pictures does the speaker like?",
+   "None of them",
+   "Just the first",
+   "All of them"
+  ],
+  {
+   "id": 352507,
+   "audio": 28788,
+   "by": "Inego",
+   "license": "CC BY 4.0",
+   "author": "al_ex_an_der",
+   "sha256": "6a37d4b48534c322e2fcfea7659642869205c8641c95921b3e24f0452552c026"
+  }
+ ],
+ "109": [
+  "An economic report",
+  "Report what changed, by how much and what the speaker thinks caused it.",
+  "Change the figure from 1% to 2% to 5%, keeping the direction fixed.",
+  "Say один процент, два процента and пять процентов. Preserve whether the figure rose or fell.",
+  [
+   "В про́шлом ме́сяце це́ны на проду́кты вы́росли на пя́ть проце́нтов. По мне́нию экспе́рта, причи́ной ста́ло подорожа́ние то́плива.",
+   "What does the expert blame for higher food prices?",
+   "More expensive fuel",
+   "A smaller harvest",
+   "A rise in wages"
+  ],
+  [
+   "Том снял со счёта триста долларов.",
+   "How much did Tom withdraw?",
+   "300 dollars",
+   "300 rubles",
+   "3,000 dollars"
+  ],
+  {
+   "id": 13353594,
+   "audio": 1279001,
+   "by": "retr0ra1n",
+   "license": "CC0 1.0",
+   "author": "marafon",
+   "sha256": "4d65958ce626c8631daae8bf1d9f07d3f621152379a6330740c34e52ff351661"
+  }
+ ]
+}

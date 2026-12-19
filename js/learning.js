@@ -1,3 +1,4 @@
+import { cardVersion } from './data.js';
 // Evidence from answers, separate from the card's spaced repetition schedule.
 // A row is [correct, attempts, last attempt, last miss, run, next practice, test hits, test attempts].
 import { META, ST, save } from './store.js';
@@ -40,7 +41,7 @@ let LEM = null, LEMN = -1;
 export function lemmaCard(n, lemma) {
   if (!lemma) return null;
   const key = norm(lemma), own = byL[n]?.find(c=>norm(headword(c.ru))===key); if (own) return own;
-  const size = Object.keys(CARDS).length;
+  const size = cardVersion;
   if (!LEM || LEMN !== size) { LEM = new Map(); LEMN = size; for (const list of Object.values(byL)) for (const c of list) if (c.ru) { const k = norm(headword(c.ru)); LEM.has(k) ? LEM.get(k).push(c) : LEM.set(k,[c]); } }
   const far = c => c.n <= n ? n - c.n : 1000 + c.n - n;
   return (LEM.get(key) || []).filter(c=>CARDS[c.id]).sort((a,b)=>far(a)-far(b))[0] || null;
@@ -53,13 +54,13 @@ function prunePairs(pairs, at) {
   const keys = Object.keys(pairs); if (keys.length <= 200) return;
   keys.sort((a,b)=>pairs[b][0]-pairs[a][0] || pairs[b][1]-pairs[a][1]).slice(200).forEach(k=>delete pairs[k]);
 }
-export function track(c, skill, ok, {topic, test, other, you, expected, context} = {}) {
+export function track(c, skill, ok, {topic, test, other, you, expected, context, aided=false} = {}) {
   const db = evidence(), id = c && CARDS[c.id] ? c.id : null, at = Date.now(), weak = WEAK.has(context);
   const previous = { id:skill ? id : null, skill, topic, card:skill && id && db.cards[id]?.[skill], group:topic && db.topics[topic] };
   if (id && skill && !(weak && ok)) {
     const row = db.cards[id] ??= {};
     const last=row[skill]?.[2];
-    if (!weak && last && at-last >= 18*3600e3 && dkey(last)!==dkey(at)) {
+    if (!aided && !weak && last && at-last >= 18*3600e3 && dkey(last)!==dkey(at)) {
       const delayed = (db.delayed ??= {})[id] ??= {};
       const old=delayed[skill];
       previous.delay={old};

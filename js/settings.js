@@ -9,8 +9,8 @@ import { SOUND_PACKS, AMBIENCES, ruVoices } from './audio.js';
 import { numKinds } from './drills.js';
 import { labRows } from './lab.js';
 import { iconRow } from './appicon.js';
-import { LESSONS, lessonLabel, lessonName, isCustom, audioCount, AUDIO, deckCards } from './data.js';
-import { offlineRow } from './offline-ui.js';
+import { ALL_LESSONS, lessonLabel, lessonName, isCustom, audioCount, AUDIO, deckCards } from './data.js';
+import { offlineRow, mediaSettings } from './offline-ui.js';
 
 export const SPEC = {
   newPerDay: [0, 200, 5], revPerDay: [10, 1000, 10], gradIvl: [1, 10, 1, 'd'], easyIvl: [1, 30, 1, 'd'], startEase: [130, 400, 10, '%'], easyBonus: [100, 200, 5, '%'], hardMult: [100, 150, 5, '%'], ivlMod: [50, 200, 5, '%'], lapseMult: [0, 100, 10, '%'],
@@ -50,7 +50,7 @@ export const SECTIONS = () => [
     tog('fxTouch', 'Ripples where you tap'), tog('fxTrail', 'Sparks under your finger'), tog('fxReact', 'The painting reacts to answers', 'Brightens when you are right, dims when you miss; the screen edge flashes'), tog('fxSessionBg', 'Painting behind study sessions', 'Off gives a plain background for focus'),
     tog('fxCardTilt', '3D card tilt while swiping'), tog('fxButtons', 'Button sheen and ripples'), tog('fxTransitions', 'Screen transitions'), tog('fxShake', 'Shake on a wrong answer'), tog('confetti', 'Confetti'), tog('reduceMotion', 'Reduce motion', 'Stops nearly all movement at once')]],
   ['Studying', 'cards', () => [
-    sel('cur', 'My current lesson', 'Texts, Today’s sentences and passage, the cram button and the case trainer follow it. New words come from your deck (Study, Your deck)', LESSONS().filter(n => !isCustom(n)).map(n => [n, lessonLabel(n) + ' · ' + lessonName(n)])),
+    sel('cur', 'My current lesson', 'Texts, Today’s sentences and passage, the cram button and the case trainer follow it. New words come from your deck (Study, Your deck)', ALL_LESSONS().filter(n => !isCustom(n)).map(n => [n, lessonLabel(n) + ' · ' + lessonName(n)])),
     seg('dir', 'Show first', '', [['ru', 'Russian'], ['en', 'English'], ['mix', 'Mixed']]), seg('sessionSize', 'Cards per session', '', [[10, '10'], [20, '20'], [30, '30'], [50, '50'], [0, 'All']]),
     sel('order', 'Practice order', 'Flashcards, Learn, Write and the other practice modes. Review keeps its own order (Scheduling)', [['shuffle', 'Shuffled'], ['book', 'Textbook order'], ['hard', 'Hardest first'], ['due', 'Due first'], ['weak', 'Weakest recall first']]),
     tog('revealFirst', 'Turn the card before answering', 'The answer buttons appear once the card is turned'), tog('typeInReview', 'Type the answer on flashcards', 'Write it before the card turns; your answer is checked and a grade is suggested'), tog('fourBtn', 'Four grade buttons', 'Again, Hard, Good, Easy. Off gives Not yet and Got it, the same two answers as the swipes'), tog('showIvl', 'Next review time on buttons'),
@@ -96,8 +96,7 @@ export const SECTIONS = () => [
     tog('xp', 'XP and ranks', 'Earn promotions from рядовой to маршал'), tog('combo', 'Combo counter'), tog('celeb', 'Celebration screens', 'Streak, goal and promotion pop-ups'), act('reminder', 'Daily reminder', 'Adds a repeating event to your Calendar, which reminds you even when this app is closed', { icon: 'bell' })]],
   ['Hands-free', 'auto', () => [st('hfFront', 'Pause before the answer'), st('hfBack', 'Pause on the answer'), st('hfRepeat', 'Say each Russian word'), tog('hfEn', 'Read the English aloud too'), tog('hfLoop', 'Loop the deck')]],
   ['Offline and data', 'cloud', () => [
-    `<div class="row"><i class="lead">${ic('cloud')}</i><span id="offl">Checking offline copy…<small id="offl2">The app keeps a full copy of itself on this phone.</small></span></div>`,
-    act('offline', 'Save missing files now', 'The app automatically checks for updates when you open it online.', { icon: 'download' }),
+    mediaSettings(lessonLabel(S.cur)),
     info('Saved on this device', (S.lastBackup ? 'Last backup ' + day(S.lastBackup) : 'No backup yet') + '. Study data stays here unless you export or sync it. Save a backup before removing the app or clearing browser data.', 'shield'),
     act('syncDevices', 'Sync devices', 'Merge encrypted progress through a secret GitHub Gist · ' + syncAgo(), {icon:'swap'}),
     act('export', 'Export a backup', 'Everything: progress, settings, review history and your own cards', { icon: 'upload' }), act('import', 'Import a backup', '', { icon: 'download' }), st('backupDays', 'Remind me to back up every'),
@@ -164,5 +163,5 @@ export function credits() {
 const LNK = 'target="_blank" rel="noopener" style="color:var(--acc)"';
 export function creditsSheet() {
   const cs = credits(), sh = cs.filter(c => c.by === 'Shtooka Project').reduce((a, c) => a + c.n, 0), all = cs.reduce((a, c) => a + c.n, 0);
-  sheet(`${sheetHead('Recordings')}<p class="note" style="margin:-6px 4px 12px">${fmtN(audioCount())} Russian words in this app have a recording from Wikimedia Commons. ${sh ? fmtN(sh) + ' of the ' + fmtN(all) + ' come from the Shtooka Project; the others were recorded by the volunteers below, many through Lingua Libre.' : 'They were recorded by the volunteers below, many through Lingua Libre.'} Each recording is used under the license its speaker chose.</p><div class="grp">${cs.map(c => `<div class="row"><span>${esc(c.by)}<small>${c.url && /^https?:/.test(c.url) ? `<a href="${esc(c.url)}" ${LNK}>${esc(c.lic)}</a>` : esc(c.lic)} · ${plural(c.n, 'recording')}</small></span></div>`).join('') || '<div class="row"><span>No recordings are bundled yet.</span></div>'}</div><p class="note">Every file, its Commons page, its speaker and its license: <a href="audio/SOURCES.txt" ${LNK}>audio/SOURCES.txt</a>. Source: <a href="https://commons.wikimedia.org" ${LNK}>commons.wikimedia.org</a>. Files were trimmed, levelled and converted to MP3.</p>`, null, { push: true });
+  sheet(`${sheetHead('Recordings')}<p class="note" style="margin-bottom:16px">Try in Russian also has 47 recordings from Tatoeba. Each cue lists its speaker, contributor and license under Recording credits.</p><p class="note" style="margin:-6px 4px 12px">${fmtN(audioCount())} Russian words in this app have a recording from Wikimedia Commons. ${sh ? fmtN(sh) + ' of the ' + fmtN(all) + ' come from the Shtooka Project; the others were recorded by the volunteers below, many through Lingua Libre.' : 'They were recorded by the volunteers below, many through Lingua Libre.'} Each recording is used under the license its speaker chose.</p><div class="grp">${cs.map(c => `<div class="row"><span>${esc(c.by)}<small>${c.url && /^https?:/.test(c.url) ? `<a href="${esc(c.url)}" ${LNK}>${esc(c.lic)}</a>` : esc(c.lic)} · ${plural(c.n, 'recording')}</small></span></div>`).join('') || '<div class="row"><span>No recordings are bundled yet.</span></div>'}</div><p class="note">Every file, its Commons page, its speaker and its license: <a href="audio/SOURCES.txt" ${LNK}>audio/SOURCES.txt</a>. Source: <a href="https://commons.wikimedia.org" ${LNK}>commons.wikimedia.org</a>. Files were trimmed, levelled and converted to MP3.</p>`, null, { push: true });
 }

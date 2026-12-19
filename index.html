@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- No inline script, no script from elsewhere: markup that reaches the page from a crafted backup cannot run. Sync talks to api.github.com only. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Русский</title>
 <meta name="description" content="An offline Russian study app: spaced repetition, drills, grammar and living painting themes.">
 <meta name="theme-color" content="#0e0907">
@@ -86,7 +86,7 @@
   <button class="ibtn ghost" data-act="quit" aria-label="End session"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="sbar"><i id="sprog"></i></div>
   <span class="scount" id="scount"></span>
-  <button class="ibtn stbtn" data-act="qStress" id="qStress" aria-label="Stress marks" aria-pressed="true"><span lang="ru">сл<b>о</b>во</span></button>
+  <button class="ibtn stbtn" data-act="qStress" id="qStress" aria-label="слово · Stress marks" aria-pressed="true"><span lang="ru">сл<b>о</b>во</span></button>
   <button class="ibtn ghost" data-act="sesMenu" aria-label="Session options"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
  </div>
  <div id="combo" hidden></div>
@@ -99,7 +99,7 @@
   <button class="ibtn ghost" data-act="labQuit" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="sbar"><i id="lprog"></i></div>
   <span class="scount" id="lcount"></span>
-  <button class="ibtn stbtn" data-act="labStress" id="lStress" aria-label="Stress marks" aria-pressed="true"><span lang="ru">сл<b>о</b>во</span></button>
+  <button class="ibtn stbtn" data-act="labStress" id="lStress" aria-label="слово · Stress marks" aria-pressed="true"><span lang="ru">сл<b>о</b>во</span></button>
   <button class="ibtn ghost" data-act="labMenu" aria-label="Options"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
  </div>
  <div class="sbody" id="lbody"></div>

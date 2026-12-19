@@ -1,17 +1,36 @@
 import { $, ic } from './util.js';
-import { offlineStatus, autoMedia } from './offline.js';
+import { offlineStatus, mediaChoice } from './offline.js';
 // main.js fills this in: how much of its storage the progress uses, and whether the browser keeps it for good.
 export const ROOM = { info: null };
 
+const bytes = n => (+n||0).toLocaleString('en-US')+' bytes';
+export function mediaSettings(lesson) {
+  const saved=mediaChoice(), [audio,art]=saved.split(':');
+  const select=(id,label,value,items)=>`<label class="row col"><span>${label}</span><select id="${id}" class="inp">${items.map(([k,title])=>`<option value="${k}"${k===value?' selected':''}>${title}</option>`).join('')}</select></label>`;
+  return `<div class="row"><i class="lead">${ic('cloud')}</i><span id="offl">Checking offline copy…<small id="offl2"></small></span></div>
+  <div class="row col" id="offParts"></div>
+  ${select('offAudio','Recordings',audio,[['none','On demand'],['lesson','Lesson '+lesson],['audio','All recordings']])}
+  ${select('offArt','Paintings',art,[['none','On demand'],['painting','Current painting'],['gallery','Full gallery']])}
+  <button class="row" data-act="offline"><i class="lead">${ic('download')}</i><span>Save or resume<small id="offSize">Only missing files are downloaded.</small></span></button>`;
+}
+function updateSize() {
+  const size=$('#offSize');
+  if (!size || !saved?.part) return;
+  const p=saved.part;
+  const left=(p.core.left||0)+(p[$('#offAudio')?.value]?.left||0)+(p[$('#offArt')?.value]?.left||0);
+  size.textContent=`${bytes(left)} to save or verify. The course updates automatically. Changing the selection keeps downloaded files.`;
+}
+if (typeof document!=='undefined') document.addEventListener('change',e=>{ if (['offAudio','offArt'].includes(e.target?.id)) updateSize(); });
 let saved = null, course = null, media = null, check = 0, room = '';
 export function indicator(status, activity, online) {
   if (activity && online) {
     const {phase, done, total} = activity;
-    const percent = Math.min(99, Math.floor(100 * done / total));
+    const percent = Math.min(99, Math.floor(100 * done / Math.max(1,total)));
     return {state:'saving', icon:'download', text:phase === 'course' ? 'Saving app' : 'Downloading', percent};
   }
   if (!status && !activity) return {state:'checking', icon:'cloud', text:'Checking offline copy'};
   if (status?.ready && !activity) return {state:'ready', icon:'check', text:'Ready offline'};
+  if (!activity && status?.choiceReady) return {state:'ready',icon:'check',text:'Course saved'};
   if (!activity && !status.total) return {state:'waiting', icon:'cloud', text:'Offline unavailable'};
   return {state:'waiting', icon:'cloud', text:online ? 'Offline copy pending' : 'Download paused'};
 }
@@ -44,9 +63,18 @@ export function paintOffline() {
       : !saved.coreReady ? 'Waiting for the offline course'
       : `${saved.done} of ${saved.total} files saved for offline use`;
   }
-  if (saved) b.textContent = (saved.coreReady
-    ? `${(saved.bytes/1048576).toFixed(0)} MB including paintings and recordings.${saved.ready || autoMedia() ? '' : ' In a browser tab they download only when you tap the row below; the Home Screen app saves them by itself.'} For offline dictation and listening, install a Russian voice on this device.`
-    : 'Keep the app open online. Downloads resume automatically when you reconnect.') + room;
+  if (saved) {
+    if (!progress && saved.choiceReady && !saved.ready) a.firstChild.textContent='Course and selected files saved';
+    b.textContent=(media ? bytes(media.left)+' remaining. ' : saved.coreReady?'Lesson recordings are saved first. Use on-device voices for offline speech.':'Keep the app open online. Interrupted downloads resume on reconnect.')+room;
+    const parts=$('#offParts');
+    if (parts && saved.part && !progress) {
+      const titles={core:'Course and app',lesson:'Current lesson audio',audio:'All recordings',painting:'Current painting',gallery:'Full gallery'};
+      parts.innerHTML=Object.entries(titles).map(([k,title])=>{
+        const a=saved.part[k]; return `<span>${title} · ${a.done}/${a.total}<small>${bytes(a.bytes)} · ${a.left?bytes(a.left)+' left':'saved'}</small></span>`;
+      }).join('');
+      updateSize();
+    }
+  }
 }
 
 export async function offlineRow() {
@@ -65,7 +93,7 @@ window.addEventListener('rc-offline-status', () => {
 });
 window.addEventListener('rc-offline-progress', e => {
   const {done, total, start = 0} = e.detail;
-  media = {done:done - start, total:total - start, saved:done, files:total};
+  media = {left:e.detail.left,done:done - start, total:total - start, saved:done, files:total};
   paintOffline();
 });
 window.addEventListener('rc-course-progress', e => {

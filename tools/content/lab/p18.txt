@@ -8,11 +8,11 @@
 = We were about to go home when I saw a beautiful blue scarf. It cost less than the gloves: one thousand eight hundred. My brother said that Mom already has a scarf. "She does," I answered, "but it is gray and old, and blue is her favorite color."
 = We bought the scarf, and with the rest of the money, a cake. We will buy Mom the gloves in winter, when there is a sale.
 * решить — to decide; сначала — first, at first; остальной — the rest of, remaining; мамин — Mom's; увидеть — to catch sight of
-? [detail] Why didn't they buy gloves in the leather department?
-+ One pair cost too much; the other wasn't her size. // Paragraph two gives two separate obstacles, one for each pair of gloves.
-~ The gloves they liked cost four thousand. // True, but it is half the story: a cheaper pair was offered and failed for another reason.
-- The department had no gloves in their mother's size. // Only the cheaper pair lacked her size. Nothing says the expensive pair did not fit.
-x Their mother already had new gloves. // She has worn the same old pair for five years.
+? [detail] Why did the two pairs of gloves fail?
++ The first pair was too expensive and the second was the wrong size. // The first pair cost 4,000 rubles against a budget of 3,000. The cheaper pair was unavailable in Mom's size.
+~ The first pair was too expensive and the second was the wrong color. // The first pair was over budget. The problem with the second was its size. Color matters later with the scarf.
+- The first pair was the wrong size and the second was too expensive. // These are the two obstacles in reverse order. The cheaper pair was offered after the price problem.
+x The first pair was the wrong color and the second was the wrong size. // The second pair did not fit. Nothing says the color of the first was wrong.
 ^ стоили четыре тысячи | не было маминого размера
 ? [infer] What became of the brother's objection to the scarf?
 + It was answered: hers is old and the wrong color. // The narrator agrees she has one («Есть…») and then gives two reasons why a new one still makes sense.

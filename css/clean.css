@@ -79,3 +79,7 @@ details.more .panel,details.more .grp{box-shadow:none}
 .mtile .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mtile{position:relative}
 .mtile[hidden]{display:none}
+
+.hero.tday .plan-focus{position:relative;margin-bottom:10px}
+.hero.tday .frow+.tsteps{margin:14px 0 0}
+.intro-setup input[type=date]{color-scheme:dark}

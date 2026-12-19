@@ -13,7 +13,21 @@ export const noMotion = () => S.focusMode || S.reduceMotion || matchMedia('(pref
 let sheetClose = null, sheetBack = null, sheetStack = [], sheetT = 0, lastFocus = null;
 // The dialog takes its heading's name; the heading strip is a drag zone like the handle (no browser panning starts there).
 const named = () => { const sp = $('#sp'), h = $('#spc h2'), hd = $('#spc .sph'); sp.setAttribute('aria-label', String(h && h.textContent || '').trim() || 'Panel'); if (hd) hd.style.touchAction = 'none'; };
-function refocus() { const f = lastFocus; lastFocus = null; try { if (f && f.isConnected && f.focus) f.focus({ preventScroll: true }); } catch (e) { } }
+// Re-rendering a list or restoring a nested drawer replaces its buttons.
+function bookmark(root) {
+  const f = document.activeElement;
+  if (!f || !root?.contains?.(f) || f === document.body) return null;
+  const key = e => [e.id, e.tagName, e.dataset?.act, e.dataset?.sact, e.dataset?.k, e.dataset?.n, e.dataset?.id, e.dataset?.v].join('|');
+  const k = key(f), matches = () => [...root.querySelectorAll('button,select,textarea,input,[tabindex],a[href]')].filter(e => key(e) === k);
+  const index = matches().indexOf(f);
+  return () => {
+    const el = f.isConnected ? f : matches()[index];
+    if (el && !el.closest('[inert],[hidden]')) el.focus({ preventScroll: true });
+  };
+}
+function refocus(f) {
+  if (f) queueMicrotask(() => { layers(); f(); });
+}
 // The stack keeps a drawer as markup, and markup holds attributes, not what was typed or picked since: write the live values in first.
 export function keepValues(r) {
   for (const e of r.querySelectorAll('input,textarea,select')) {
@@ -52,9 +66,9 @@ export function leadCols(el, skip = 1) {
 export function sheet(html, onClose, opts = {}) {
   const el = $('#sheet'), wasOpen = !el.hidden && !el.classList.contains('out'); clearTimeout(sheetT);      // a drawer that is still sliding shut must not take the new one with it
   if (!wasOpen) setDock(!!opts.dock && dockable());      // what opens inside a pane stays in it
-  if (wasOpen && opts.push) { keepValues($('#spc')); sheetStack.push({ html: $('#spc').innerHTML, close: sheetClose, back: sheetBack, y: $('#sp').scrollTop }); }
+  if (wasOpen && opts.push) { keepValues($('#spc')); sheetStack.push({ html: $('#spc').innerHTML, close: sheetClose, back: sheetBack, y: $('#sp').scrollTop, focus: bookmark($('#spc')) }); }
   else if (!opts.keep) sheetStack = [];
-  if (!wasOpen) lastFocus = document.activeElement;
+  if (!wasOpen) lastFocus = bookmark(document.body);
   $('#spc').innerHTML = html; el.hidden = false; el.classList.remove('out'); $('#sp').scrollTop = 0; $('#sp').style.transform = ''; sheetClose = onClose || null; sheetBack = opts.back || null;
   named(); try { $('#sp').focus({ preventScroll: true }); } catch (e) { }
   if (!wasOpen) sfx('open');
@@ -63,9 +77,9 @@ export function sheetUpdate(html) { const sp = $('#sp'), y = sp.scrollTop; $('#s
 export function closeSheet(silent) {
   const el = $('#sheet'); if (el.hidden) return;
   const f = sheetClose; sheetClose = null;
-  if (sheetStack.length) { const p = sheetStack.pop(); $('#spc').innerHTML = p.html; sheetClose = p.close; sheetBack = p.back; $('#sp').scrollTop = p.y; f && f(); p.back && p.back(); named(); sfx('close'); window.dispatchEvent(new Event('rc-sheet-back')); return; }
+  if (sheetStack.length) { const p = sheetStack.pop(); $('#spc').innerHTML = p.html; sheetClose = p.close; sheetBack = p.back; $('#sp').scrollTop = p.y; f && f(); p.back && p.back(); named(); refocus(p.focus); sfx('close'); window.dispatchEvent(new Event('rc-sheet-back')); return; }
   if (!silent) sfx('close');
-  refocus();
+  refocus(lastFocus); lastFocus = null;
   if (noMotion()) { el.hidden = true; $('#spc').innerHTML = ''; setDock(false); f && f(); return; }
   el.classList.add('out'); clearTimeout(sheetT); sheetT = setTimeout(() => { el.hidden = true; el.classList.remove('out'); $('#spc').innerHTML = ''; setDock(false); }, 190); f && f();
 }
@@ -96,7 +110,7 @@ document.addEventListener('click', e => { const el = e.target.closest && e.targe
 
 // ----- overlays: what lies under the top one can be neither reached nor read (VoiceOver, Tab), and the focus goes into it and back
 // out again. The session and the Texts player take the focus here; a drawer does it itself (sheet, closeSheet).
-const LAYERS = ['#app', '#tabs', '#ses', '#lab', '#sheet', '#modal'];      // bottom to top
+const LAYERS = ['#app', '#tabs', '#ses', '#lab', '#trs', '#sheet', '#modal'];      // bottom to top
 const shown = id => { const e = $(id); return !!e && !e.hidden && !(id === '#sheet' && e.classList.contains('out')); };
 let topWas = null; const backTo = {};
 function layers() {
@@ -105,9 +119,9 @@ function layers() {
   for (const id of LAYERS) { const e = $(id); if (e) e.inert = !pane && LAYERS.indexOf(id) < ti && (id === '#app' || id === '#tabs' || shown(id)); }
   document.documentElement.classList.toggle('held', !pane && (top === '#sheet' || top === '#modal'));      // the page under a drawer stays put (app.css)
   if (top === topWas) return; const up = LAYERS.indexOf(top) > LAYERS.indexOf(topWas), was = topWas; topWas = top;
-  if (up && (top === '#ses' || top === '#lab' || top === '#modal')) {
+  if (up && (top === '#ses' || top === '#lab' || top === '#trs' || top === '#modal')) {
     const box = top === '#modal' ? $('#mbox') : $(top), a = document.activeElement; if (a && box && !box.contains(a)) backTo[top] = a;
-    if (box) { if (!box.hasAttribute('tabindex')) box.tabIndex = -1; try { box.focus({ preventScroll: true }); } catch (e) { } }
+    if (box && !box.contains(a)) { if (!box.hasAttribute('tabindex')) box.tabIndex = -1; try { box.focus({ preventScroll: true }); } catch (e) { } }
   } else if (!up && was && was !== '#sheet') {
     const f = backTo[was]; delete backTo[was];
     const into = top === '#modal' ? $('#mbox') : top === '#sheet' ? $('#sp') : top ? $(top) : null;
@@ -116,6 +130,9 @@ function layers() {
 }
 // Turned upright, the pane would cover the list: it becomes an ordinary drawer over it.
 try { wideMQ.addEventListener('change', () => { if (docked && !dockable()) { setDock(false); layers(); } }); } catch (e) { }
+export function watchLayer(el) {
+  if (typeof MutationObserver === 'function') new MutationObserver(layers).observe(el, { attributes:true, attributeFilter:['hidden'] });
+}
 try { if (typeof MutationObserver === 'function') { const mo = new MutationObserver(layers); for (const id of ['#ses', '#lab', '#sheet', '#modal']) { const e = document.getElementById(id.slice(1)); if (e) mo.observe(e, { attributes: true, attributeFilter: ['hidden', 'class'] }); } } } catch (e) { }
 // A div or span that acts as a button answers Enter and Space like one (phrase rows, say); real buttons and labels do it themselves.
 document.addEventListener('keydown', e => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.matches && t.matches('[role=button][tabindex]:not(button,a,label,input,.w)')) { e.preventDefault(); t.click(); } });
@@ -189,7 +206,7 @@ export function applySettings() {
 }
 onFx('bolt', () => thunder(1));
 // The сло́во toggles say whether they are on (the Texts one flips the setting without coming through here).
-function stressPressed() { for (const q of $$('#qStress,#lStress')) q.setAttribute('aria-pressed', String(!!S.stress)); }
+function stressPressed() { for (const q of $$('#qStress,#lStress,#trStress')) q.setAttribute('aria-pressed', String(!!S.stress)); }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#qStress,#lStress')) setTimeout(stressPressed, 0); });
 export async function setTilt(on) { const ok = await enableTilt(on); if (on && !ok) { setS('fxTilt', false); $$('[data-k="fxTilt"]').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-checked', 'false'); }); toast('Tilt is not available', 'The device did not allow motion access', 'info'); } return ok; }
 

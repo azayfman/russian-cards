@@ -94,8 +94,7 @@ MODES.context = {
     showType(q,qCard(q));
   }
 };
-export function duePractice(limit) {
-  const cards=deckCards({types:{v:true}});
+export function duePractice(limit, cards=deckCards({types:{v:true}})) {
   const choices=Object.keys(skills).map(k=>[k,weaknesses(k,cards,true).filter(c=>k!=='use'||gapOf(c))]).sort((a,b)=>b[1].length-a[1].length);
   const [skill,items]=choices[0];
   return items.length ? {skill,items:items.slice(0,limit)} : null;
@@ -103,16 +102,16 @@ export function duePractice(limit) {
 
 const daysTo = date => date ? Math.round((new Date(date+'T00:00:00')-new Date().setHours(0,0,0,0))/86400000) : null;
 // The nearest test date still ahead, within `within` days: {n, days}.
-export function soonExam(within=7) {
-  const out=Object.keys(S.exams||{}).map(Number).filter(n=>REV(n)||byL[n]).map(n=>({n,days:daysTo(S.exams[n])})).filter(x=>x.days>=0 && x.days<=within).sort((a,b)=>a.days-b.days);
+export function soonExam(within=7, lesson=null) {
+  const out=Object.keys(S.exams||{}).map(Number).filter(n=>REV(n)||byL[n]).map(n=>({n,days:daysTo(S.exams[n])})).filter(x=>(lesson==null || lesson===x.n) && x.days>=0 && x.days<=within).sort((a,b)=>a.days-b.days);
   return out[0] || null;
 }
 // Words to type from English for Today: ones the learner already recognizes (in review, or picked right in practice).
 // Production has its own spacing, apart from the card's schedule: the word's production row comes due again 1, 2 and 4 days after
 // right answers, then at longer gaps (learning.js), so a word typed right once in a while keeps coming back to be typed.
 // Missed words come first, then words due again and words never typed, taken in turn. A test within a week narrows the pick to that test's words.
-export function productionWords(limit, skip=new Set()) {
-  const ex=soonExam(7), cs=ex ? lessonCards(ex.n) : deckCards({types:{v:true}}).filter(c=>!ST.cards[c.id]?.su), db=evidence().cards, now=Date.now();
+export function productionWords(limit, skip=new Set(), scope=null, ex=soonExam(7)) {
+  const cs=scope || (ex ? lessonCards(ex.n) : deckCards({types:{v:true}}).filter(c=>!ST.cards[c.id]?.su)), db=evidence().cards, now=Date.now();
   const known=c=>{ const st=ST.cards[c.id], r=db[c.id]?.read; return (st?.s===2 && st.r>0) || (r && r[4]>=1 && score(r)>=.65); };
   const pool=shuffle(cs.filter(c=>{ const w=db[c.id]?.write; return c.t==='v' && !skip.has(c.id) && known(c) && (!w || w[5]<=now); }));
   const w=c=>db[c.id]?.write, missed=pool.filter(c=>w(c) && w(c)[3] && w(c)[4]<CLEAR), due=pool.filter(c=>w(c) && !missed.includes(c)).sort((a,b)=>w(a)[5]-w(b)[5]), never=pool.filter(c=>!w(c));

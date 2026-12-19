@@ -175,7 +175,7 @@ function unlock() { if (!wantsCtx()) return; const a = actx(); if (a && a.state 
 // iOS speaks only after speech has once been started inside a tap: a silent utterance in the first tap (or key) opens it for later
 // speech that no tap starts (hands-free, a sentence after a pause).
 let primed = false;
-function primeSpeech() { if (primed || !('speechSynthesis' in window)) return; primed = true; try { if (speechSynthesis.speaking || speechSynthesis.pending) return; const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { } }
+function primeSpeech() { if (primed || S.localVoiceOnly || !('speechSynthesis' in window)) return; primed = true; try { if (speechSynthesis.speaking || speechSynthesis.pending) return; const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { } }
 ['touchend', 'click', 'keydown'].forEach(ev => window.addEventListener(ev, primeSpeech, { passive: true, capture: true }));
 
 // ----- speech
@@ -194,6 +194,10 @@ const ruVoice = () => {
   return voices.find(v=>v.name===S.voice) || voices.find(v=>v.voiceURI===S.voice) || voices.slice().sort((a,b)=>voiceRank(a)-voiceRank(b))[0];
 };
 export const noRuVoice = () => !hasSynth || ((S.localVoiceOnly || navigator.onLine===false || VOICES.length>0) && !ruVoice());
+export const replyVoices = () => {
+  const main=ruVoice();
+  return main ? [main,...usableVoices(ruVoices()).filter(v=>v!==main).sort((a,b)=>voiceRank(a)-voiceRank(b))] : [];
+};
 export function voiceInfo() {
   const v = ruVoice();
   if (!v) return noRuVoice() ? 'No usable Russian voice' : 'Device default · locality unknown';
@@ -233,6 +237,18 @@ export function speak(text, o = {}) {
   if (o.recordingsOnly) return Promise.resolve(false);
   return tts(t, lang, o).then(ok=>!!ok && tok === speakTok);
 }
+// A course-owned URL only. A recording failure stays visible so a learner
+// can choose a device voice without confusing it with the credited speaker.
+export async function replyAudio(n, slow=false) {
+  if (!Number.isInteger(n) || n<1 || n>109) return false;
+  const tok=++speakTok; stopSpeak(true); actx();
+  let started=false;
+  try {
+    await playRec('audio/replies/'+n+'.mp3',{rate:slow ? .75 : 1,onstart(){ started=true; }},tok);
+    return tok===speakTok && started;
+  } catch { return false; }
+  finally { if (AC && !wantsCtx()) idle(); }
+}
 // One recording. Through the audio graph when the context runs; through an <audio> element when it is slowed (that keeps the
 // pitch) or when the context is stuck (iOS leaves it interrupted after a call or Siri, and then a recording would play silently).
 async function playRec(url, o, tok) {
@@ -259,6 +275,7 @@ function tts(t, lang, o) {
       const en = isRu ? [] : usableVoices(VOICES.filter(v=>/^en/i.test(v.lang)));
       let v = isRu ? ruVoice() : en.find(v=>v.default) || en.find(v=>/^en[-_]US/i.test(v.lang)) || en[0], pitch = o.pitch;
       // the second speaker of a dialogue (o.alt) gets a second Russian voice where the phone has one, at its own pitch; else the pitch tells them apart
+      if (isRu && o.speaker) v=replyVoices().find(x=>x.name===o.speaker) || v;
       if (isRu && o.alt) { const v2 = usableVoices(ruVoices()).sort((a, b) => voiceRank(a) - voiceRank(b)).find(x => x !== v); if (v2) { v = v2; pitch = 0; } }
       if (!v && (isRu && noRuVoice() || S.localVoiceOnly || navigator.onLine===false)) return res(false);
       if (v) u.voice = v; u.rate = clamp((o.rate || 1) * S.rate, .4, 1.6); if (pitch) u.pitch = clamp(pitch, .5, 2);

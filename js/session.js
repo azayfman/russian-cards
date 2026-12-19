@@ -5,9 +5,9 @@ import { knownEnglish } from './lexicon.js';
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmtSec, wait, sayClean, DAYMS, dstart, dayAdd, NOTE } from './util.js';
 import { ST, S, META, save, flush, logDay, logReview, popLog, setS } from './store.js';
 import { D, CARDS, byL, deckCards, LESSONS, PRON, PSAY, ruOf, sayOf, tense, lessonShort, lessonName, isCustom, verbHome, posName, genderName, hasVocab } from './data.js';
-import { SRC } from './data.js';
+import { SRC, cardVersion } from './data.js';
 import { evidence, pairKey, track, undoTrack, skillFor, lemmaCard } from './learning.js';
-import { answerStep } from './checkpoint.js';
+import { answerStep, sample } from './checkpoint.js';
 import { matchStatus, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown, restoreCard, newLeft, bringBack, reschedule } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice, hasNative } from './audio.js';
 import { addXP, celebQ, streak, checkAch, questEvent, RANKS, insignia, grantFreeze, rankOf, studiedToday } from './game.js';
@@ -54,7 +54,7 @@ export function startSession(mode, cards, opts = {}) {
   // wrong choices should come from the words being studied: a lesson opened on its own brings its own pool
   if (cards && cards.length >= 6 && cards.some(c => CARDS[c.id])) { const ls = [...new Set(cards.map(c => c.n).filter(n => byL[n]))].slice(0, 12); SES.pool = [...new Set(cards.filter(c => CARDS[c.id]).concat(ls.flatMap(n => byL[n])))]; }
   if (SES.pool.length < 8) SES.pool = [...new Set(SES.pool.concat(deckCards({ lessons: LESSONS(), types: { v: true, c: true, f: false } })))];      // a small deck keeps its own cards first, the course pads it out
-  SES.book = book; setTimeout(() => { if (SES && !knownWords && Object.keys(CARDS).length < 15000) try { otherAnswer('', true); } catch (e) { } }, 1500);      // build the typed-answer index while the first card is read, not at the first mistake (not for the whole dictionary: that would freeze the screen)
+  SES.book = book; warmAnswers();
   if (SRC.or) SES.pool = SRC.or.pool(SES.q, SES.pool);      // Dictionary words: wrong choices from words about as common (js/orus.js)
   META.tot.modes = Object.assign({}, META.tot.modes, { [mode === 'review' ? 'cards' : mode]: 1 });
   { const e = $('#ses'); e.style.height = e.style.top = e.style.bottom = ''; }
@@ -146,9 +146,9 @@ export function record(card, g, o = {}) {
   const partner = g > 1 && isVocab && q.oc ? Object.values(q.oc).find(x => x && x.id !== card.id && evidence().pairs[pairKey(card.id, x.id)]) : null;
   const topic = ['cases','agree'].includes(s.mode) ? s.mode+'|'+q.label : MODES[s.mode].drill ? s.mode : null;
   // Unaided: no hint, and no Russian spelling slip. An English slip still shows the word was recognized. A hinted answer is filed 'with a hint'.
-  const trk = [target, skill, { topic, test: false, other: q.other || other || partner, you: attempt, expected: q.ans || (card.s ? card.ru || card.en : MODES[s.mode].drill ? ruOf(card) : ru ? card.ru : card.en), context: (q.label || MODE_NAME[s.mode] || s.mode) + (q.hints && g > 1 ? ' · with a hint' : '') }];
+  const trk = [target, skill, { topic, test: false, aided: !!(q.hints || o.self || s.tries[card.id] || q.overridden), other: q.other || other || partner, you: attempt, expected: q.ans || (card.s ? card.ru || card.en : MODES[s.mode].drill ? ruOf(card) : ru ? card.ru : card.en), context: (q.label || MODE_NAME[s.mode] || s.mode) + (q.hints && g > 1 ? ' · with a hint' : '') }];
   const hh = s.hist.at(-1); hh.trk = trk; hh.tracking = track(trk[0], trk[1], g > 1 && !q.hints && !(q.almost && ru), trk[2]);
-  answerStep(s.opts.today, card.id, g > 1);
+  if (s.mode==='test') sample(s.opts.today); else answerStep(s.opts.today, card.id, g > 1);
   L.n++; if (g > 1) L.c++; if (applied) { if (wasNew) L.nw++; else if (prev.s === 2) L.rv++; }
   if (applied && card.o) { if (wasNew) L.onw = (+L.onw || 0) + 1; else if (prev.s === 2) L.orv = (+L.orv || 0) + 1; }      // Dictionary words are also counted apart: each deck keeps its own daily limits (js/orus.js)
   tick(now);
@@ -591,21 +591,58 @@ function together(val, set, isRu) {
   return best[n] > 2;
 }
 // A valid answer to another card must never win by edit distance.
-let knownWords, wordKey;
-function otherAnswer(v, ru) {
-  const key = [S.ignoreCase, S.ignorePunct, S.yoEqual, ST.custom.length, ST.custom.reduce((n, c) => n + String(c.ru || '').length * 7 + String(c.en || '').length, 0), Object.keys(CARDS).length].join();      // an edited custom card changes the key too
-  if (!knownWords || wordKey !== key) {
-    knownWords = [new Map(), new Map()]; wordKey = key;
-    const index = (side, word, c) => {
-      const prev=knownWords[side].get(word);
-      if (!prev || (prev.t!=='v' && c.t==='v')) knownWords[side].set(word,c);
-    };
-    for (const c of Object.values(CARDS)) {
-      if (c.t !== 'f') for (const w of alts(c.en, false)) index(0,w,c);
-      for (const w of alts(c.t === 'f' ? c.f : ruOf(c), true)) index(1,w,c);
-    }
+let lookup;
+function answerIndex() {
+  const key=[S.ignoreCase,S.ignorePunct,S.yoEqual,S.kbd,cardVersion].join();
+  if (lookup?.key!==key) lookup={key,words:[new Map(),new Map()],cards:Object.values(CARDS),pos:0};
+  return lookup;
+}
+function indexNext(db) {
+  const c=db.cards[db.pos++];
+  const add=(side,word)=>{
+    const prev=db.words[side].get(word);
+    if (!prev || (prev.t!=='v' && c.t==='v')) db.words[side].set(word,c);
+  };
+  if (c.t!=='f') for (const w of alts(c.en,false)) add(0,w);
+  for (const w of alts(c.t==='f'?c.f:ruOf(c),true)) add(1,w);
+}
+// The first card used to trigger a single several-hundred-ms scan. Build
+// in small idle slices. A lookup before completion still checks every card.
+export function warmAnswers() {
+  if (typeof requestAnimationFrame!=='function' || !D) return;
+  const db=answerIndex();
+  if (db.queued || db.pos>=db.cards.length) return;
+  db.queued=true;
+  const enqueue=()=>typeof requestIdleCallback==='function' ? requestIdleCallback(fill,{timeout:150}) : setTimeout(fill,16);
+  function fill() {
+    if (db!==lookup || db!==answerIndex()) return warmAnswers();
+    const stop=performance.now()+5;
+    while (db.pos<db.cards.length && performance.now()<stop) indexNext(db);
+    if (db.pos<db.cards.length) enqueue(); else db.queued=false;
   }
-  return knownWords[+!!ru].get(v);
+  enqueue();
+}
+function otherAnswer(v, ru) {
+  if (!v) return null;
+  const db=answerIndex(), found=db.words[+!!ru].get(v);
+  if (found?.t==='v' || db.pos===db.cards.length) return found;
+  // Only a cold lookup. The Russian answer expander can delete letters,
+  // add endings already present in the prompt, or spell out digits.
+  const letters=ru ? [...new Set(v.toLowerCase().replace(/ё/g,'е').match(/[а-я]/g)||[])] : [];
+  let alt=found;
+  for (let i=db.pos;i<db.cards.length;i++) {
+    const c=db.cards[i];
+    if (!ru && c.t==='f') continue;
+    const raw=ru ? (c.t==='f'?c.f:ruOf(c)) : c.en;
+    if (ru && letters.length && !/\d/.test(raw)) {
+      const text=raw.toLowerCase().replace(/ё/g,'е');
+      if (letters.some(l=>!text.includes(l))) continue;
+    }
+    if (!alts(raw,ru).includes(v)) continue;
+    if (c.t==='v') return c;
+    alt ||= c;
+  }
+  return alt;
 }
 export function checkTyped(val, ans, isRu, strict) {
   const v = normA(val, isRu), A = alts(ans, isRu), set = new Set(A);
@@ -629,8 +666,8 @@ const synCheck = (val, c, strict) => { for (const x of synOf(c)) { const t = che
 // so the other card's meaning is right too.
 let HOM = null, HOMN = -1;
 // Prompt identity includes visible labels and ё, independent of learner input settings.
-const homKey = c => plain(ruOf(c)).normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim();
-export const homOf = c => { if (!c || c.t !== 'v' || c.o) return []; const n = Object.keys(CARDS).length; if (!HOM || HOMN !== n) { HOM = new Map(); HOMN = n; for (const x of Object.values(CARDS)) if (x.t === 'v' && !x.o) { const k = homKey(x); HOM.has(k) ? HOM.get(k).push(x) : HOM.set(k, [x]); } } return (HOM.get(homKey(c)) || []).filter(x => x.id !== c.id && x.en !== c.en); };
+const homKey = c => plain(ruOf(c)).normalize('NFC').replace(/\s+/g,' ').trim();
+export const homOf = c => { if (!c || c.t !== 'v' || c.o) return []; const n = cardVersion; if (!HOM || HOMN !== n) { HOM = new Map(); HOMN = n; for (const x of Object.values(CARDS)) if (x.t === 'v' && !x.o) { const k = homKey(x); HOM.has(k) ? HOM.get(k).push(x) : HOM.set(k, [x]); } } return (HOM.get(homKey(c)) || []).filter(x => x.id !== c.id && x.en !== c.en); };
 const homCheck = (val, c, strict) => { for (const x of homOf(c)) { const t = checkTyped(val, x.en, false, strict); if (t.ok) return { ok: true, almost: t.almost, hom: x }; } return null; };
 // The plain first answer of an entry: no labels, no ending list, no brackets («до + Gen.» → до, «но́вый, -ая» → новый).
 export const primary = (ans, isRu) => forms(ans, isRu)[0] || plain(ans).trim();
@@ -972,8 +1009,8 @@ function streakCheer(s) {
 const SEC_N = { ruen: 'Russian → English', enru: 'English → Russian', listen: 'Listening', mc: 'Multiple choice', tf: 'True or false' };
 // A class test is stored as a result only when it was handed in or ran out of time; one ended early by the learner is shown, not counted.
 function testDone(s, tot, unans, acc) {
-  s.q.forEach((c, i) => { if (!s.ans[i] && CARDS[c.id]) s.missed.set(c.id, c); });      // unanswered words are 'Redo missed' too
-  if (!testOutcome(s).scored) { s.testNote = ' · ended early, not counted'; return; }
+  if (!testOutcome(s).scored) { s.testNote=' · Practice only · '+tot+' of '+s.total+' answered · no test score'; return; }
+  s.q.forEach((c,i)=>{ if (!s.ans[i] && CARDS[c.id]) s.missed.set(c.id,c); });
   // An abandoned test remains practice. Only a submitted or expired
   // paper contributes to the test-coverage counters.
   for (const a of s.ans) {
@@ -998,7 +1035,7 @@ const testLesson = s => s.opts.lesson ?? (!s.src && S.lessons.length === 1 && LE
 export function paperOk(i) {
   const s = SES, a = s && s.fin && s.mode === 'test' && s.ans && s.ans[i]; if (!a || a.ok || !a.you || !a.h) return;
   a.ok = a.over = true; s.right++; s.wrong--; s.missed.delete(a.q.base.id);
-  const h = a.h; if (h.tracking) undoTrack(h.tracking); if (h.trk) h.tracking = track(h.trk[0], h.trk[1], true, Object.assign({}, h.trk[2], { other: null }));
+  const h = a.h; if (h.tracking) undoTrack(h.tracking); if (h.trk) h.tracking = track(h.trk[0], h.trk[1], true, Object.assign({}, h.trk[2], { other: null, aided:true }));
   const L = META.log[h.day]; if (L) L.c++; s.xp += addXP(6);
   if (a.pull) { const c = ST.cards[a.q.base.id]; if (c) { c.d = a.pull; save('cards'); } a.pull = 0; s.pulled--; }
   const tot = s.right + s.wrong, unans = Math.max(0, s.total - tot), acc = Math.round(s.right / Math.max(1, tot + unans) * 100);
@@ -1018,10 +1055,11 @@ function paperHtml(s) {
 function paintSum(s) {
   const tot = s.right + s.wrong, test = s.mode === 'test', unans = test ? Math.max(0, s.total - tot) : 0, acc = tot + unans ? Math.round(s.right / (tot + unans) * 100) : 100, { rq, more, st } = s.sum, C = 2 * Math.PI * 62, auto = s.mode === 'auto';
   $('#sprog').style.width = '100%';
+  const partial=test && !testOutcome(s).scored;
   const title = auto ? 'Playback finished' : test && s.quit && unans ? 'Test ended early' : !tot ? 'Session ended' : acc === 100 ? 'Flawless' : acc >= 85 ? 'Great work' : acc >= 60 ? 'Good effort' : 'Keep at it';
   const detail = test && s.ans ? paperHtml(s) : missedHtml(), mins = Math.round((s.act || 0) / 60);
   const tiles = auto ? [[s.cleared, 'Cards played'], [mins, mins === 1 ? 'Minute' : 'Minutes'], [st, 'Day streak']] : [['+' + s.xp, 'XP earned'], [s.best, 'Best run'], [st, 'Day streak']];
-  sbody.innerHTML = `<div class="sum">${tot ? `<div class="sumring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="sring"/></svg><b>${test ? gradeOf(acc) : acc + '%'}</b></div>` : ''}<h2>${title}</h2><p>${auto ? s.cleared + ' card' + (s.cleared === 1 ? '' : 's') + ' played' : tot + ' answer' + (tot === 1 ? '' : 's')} · ${fmtSec(s.act || 0)}${test ? ' · ' + acc + '%' + (s.testNote || '') + (unans ? ' · ' + unans + ' not answered' : '') : ''}</p>
+  sbody.innerHTML = `<div class="sum">${tot && !partial ? `<div class="sumring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="sring"/></svg><b>${test ? gradeOf(acc) : acc + '%'}</b></div>` : ''}<h2>${title}</h2><p>${auto ? s.cleared + ' card' + (s.cleared === 1 ? '' : 's') + ' played' : tot + ' answer' + (tot === 1 ? '' : 's')} · ${fmtSec(s.act || 0)}${partial ? s.testNote : test ? ' · ' + acc + '%' + (s.testNote || '') + (unans ? ' · ' + unans + ' not answered' : '') : ''}</p>
   <div class="sgrid">${tiles.map(t => `<div><b>${t[0]}</b><small>${t[1]}</small></div>`).join('')}</div>${s.learned || s.mastered ? `<p>${[s.learned && s.learned + ' new card' + (s.learned > 1 ? 's' : '') + ' started', s.mastered && s.mastered + ' mastered'].filter(Boolean).join(' · ')}</p>` : ''}${S.srs && more && s.mode === 'review' && !s.opts.today ? `<p>${more} more card${more > 1 ? 's' : ''} ready when you are.</p>` : ''}${s.mode === 'review' && Number.isFinite(rq?.nextDue) ? `<p>Next learning step at ${new Date(rq.nextDue).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})}. Try a sentence drill while you wait.</p>` : ''}${detail}</div>`;
   sbody.scrollTop = 0; requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#sring'); if (r) r.style.strokeDashoffset = C * (1 - acc / 100); }));
   // In a Today plan the main button hands over to the next step; Keep going would leave the plan.

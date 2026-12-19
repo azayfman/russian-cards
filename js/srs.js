@@ -174,14 +174,14 @@ const glossKey = s => String(s || '').toLowerCase().replace(/\([^)]*\)|\[[^\]]*\
 const startedTwin = c => S.dedupe && c.t === 'v' && (byKey[c.key] || []).some(x => x.id !== c.id && (x.en === c.en || glossKey(x.en) === glossKey(c.en)) && ST.cards[x.id]?.s);
 // 'One new verb form a day per verb' holds across queue builds: a verb with a form started today gets no other new form today.
 const formsToday = now => { const t = dstart(now), out = new Set(); for (const id in ST.cards) { const s = ST.cards[id]; if (s.n0 >= t && id.startsWith('f:') && CARDS[id]) out.add(CARDS[id].inf); } return out; };
-export function reviewQueue() {
+export function reviewQueue(scope = null) {
   const now = Date.now(), L = logDay();
-  if (SRC.or) return SRC.or.queue(now, L);      // Dictionary mode builds the same queue from its own deck (js/orus.js)
-  const sel = deckCards({ lessons: S.lessons, types: S.types, extras: S.extras }, { filter: studyable }), inSel = new Set(sel.map(c => c.id));
+  if (!scope && SRC.or) return SRC.or.queue(now, L);      // Dictionary mode builds the same queue from its own deck (js/orus.js)
+  const sel = scope ? scope.filter(studyable) : deckCards({ lessons: S.lessons, types: S.types, extras: S.extras }, { filter: studyable }), inSel = new Set(sel.map(c => c.id));
   let base = sel; const have = new Set(inSel);
   // 'Words you came across' off stops new ones only: those already started keep coming back, as Progress counts them
-  if (S.srs && !S.extras) { const more = deckCards({ lessons: S.lessons, types: S.types, extras: true }, { filter: studyable }).filter(c => c.k === 2 && ST.cards[c.id]?.s && !have.has(c.id)); more.forEach(c => have.add(c.id)); base = base.concat(more); }
-  if (S.revAll && S.srs && S.lessons.length) {     // cards started earlier in lessons outside the deck still come back when due
+  if (!scope && S.srs && !S.extras) { const more = deckCards({ lessons: S.lessons, types: S.types, extras: true }, { filter: studyable }).filter(c => c.k === 2 && ST.cards[c.id]?.s && !have.has(c.id)); more.forEach(c => have.add(c.id)); base = base.concat(more); }
+  if (!scope && S.revAll && S.srs && S.lessons.length) {     // cards started earlier in lessons outside the deck still come back when due
     const rest = []; for (const id in ST.cards) { const s = ST.cards[id], c = CARDS[id]; if (!c || !s.s || s.su || have.has(id) || !S.types[c.t] || (c.k === 1 && !S.subs)) continue; rest.push(c); }
     base = base.concat(rest);
   }

@@ -1,3 +1,4 @@
+import { cardVersion } from './data.js';
 import { ownsWriter } from './writer.js';
 // The Texts section: sentence drills, quick reads and reading analysis. Its progress is kept apart from the cards.
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, norm, headword, dkey, dayAdd, fmtSec, fmtN, pct, CUT, debounce, plural } from './util.js';
@@ -7,7 +8,7 @@ import { S, ST, META, save, setS, logDay, idbGet, idbSet } from './store.js';
 import { REV, THEM0, CUSTOM0, lessonName, CARDS, D, loadDict } from './data.js';
 import { levels, stage, moveStage, creditTyped, explain, hintKind } from './adaptive.js';
 import { track, undoTrack, lemmaCard, evidence } from './learning.js';
-import { beginStep, answerStep, remaining } from './checkpoint.js';
+import { beginStep, answerStep, remaining, sample } from './checkpoint.js';
 import { newCustom, newDeckId } from './browse.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice, ruVoices } from './audio.js';
 import { addXP, celebQ, streak, grantFreeze, questEvent, checkAch } from './game.js';
@@ -672,10 +673,10 @@ async function resumeRound(o, fresh) {
 }
 // ----- sentence drills
 async function startFill0(o = {}) { fixSet(); LOADERR = false;
-  await labIndex(); const ls = o.n ? [o.n] : scopeLessons('s'), data = (await Promise.all(ls.map(n => file('s' + n)))).filter(Boolean); let pool = [];
+  await labIndex(); const ls = o.lessons ? lessonKeys('s').filter(n=>o.lessons.includes(n)) : o.n ? [o.n] : scopeLessons('s'), data = (await Promise.all(ls.map(n => file('s' + n)))).filter(Boolean); let pool = [];
   for (const d of data) for (const it of d.items) { const tag = d.tags[it[1]]; if (o.tag && tag[0] !== o.tag) continue; pool.push({ f: 's' + d.n, n: d.n, it, tag }); }
   if (o.redo) { pool = []; for (const f of Object.keys(LB.miss).filter(f => f[0] === 's')) { const d = await file(f); if (d) for (const it of d.items) if (missOf(f).has(it[0])) pool.push({ f, n: d.n, it, tag: d.tags[it[1]] }); } }
-  const chosen = o.n || S.labScope !== 'cur' || S.labCur ? ls : null;      // lessons the learner picked keep other lessons' due sentences out; following the course, every due sentence may come back
+  const chosen = o.lessons || o.n || S.labScope !== 'cur' || S.labCur ? ls : null;      // lessons the learner picked keep other lessons' due sentences out; following the course, every due sentence may come back
   const N = o.count || S.labN, back = o.due ? await dueItems(N) : o.redo || o.tag || o.ids ? [] : await dueItems(o.today ? Math.ceil(N / 2) : Math.max(2, Math.round(N / 4)), chosen);      // sentences whose day has come
   if (o.ids) pool=pool.filter(x=>o.ids.includes(itemId(x)));
   if (o.due) pool = back;
@@ -768,15 +769,15 @@ function fillOverride() {
 // point to the page (a colon, quotation marks, a capital letter).
 export const earOk = it => !/\d|№/.test(it[2]) && !/colon|quotation|in quotes|bracket|capital|\bdash\b|written|spell|punctuation|comma|italic/i.test(it[6] || '');
 async function startQuick0(o = {}) { fixSet(); LOADERR = false;
-  await labIndex(); let pool = []; const cur = labCur(), mk = f => o.hear ? 'h' + f.slice(1) : f;      // quick listens keep their own misses (h18), retried by ear
-  const fs = o.only ? ['q'+o.n] : o.redo ? Object.keys(LB.miss).filter(f => f[0] === (o.hear ? 'h' : 'q')).map(f => 'q' + f.slice(1)) : (o.type != null ? lessonKeys('q').filter(n => n <= cur) : scopeLessons('q')).map(n => 'q' + n);
+  await labIndex(); let pool = []; const mk = f => o.hear ? 'h' + f.slice(1) : f;      // quick listens keep their own misses (h18), retried by ear
+  const fs = o.only ? ['q'+o.n] : o.redo ? Object.keys(LB.miss).filter(f => f[0] === (o.hear ? 'h' : 'q')).map(f => 'q' + f.slice(1)) : (o.lessons ? lessonKeys('q').filter(n=>o.lessons.includes(n)) : o.type != null ? scopeLessons('q') : scopeLessons('q')).map(n => 'q' + n);
   const load = async fs => { const out = []; (await Promise.all(fs.map(file))).forEach((d, i) => { if (d) for (const it of d.items) if (!o.redo || missOf(mk(fs[i])).has(it[0])) out.push({ f: fs[i], n: d.n, it }); }); return out; };
   pool = await load(fs);
   if (o.only) pool=pool.filter(x=>x.it[0]===o.only);
   if (o.hear && !o.redo && !o.only) { const fit = pool.filter(x => earOk(x.it)); if (fit.length) pool = fit; }      // by ear, only texts that work when heard
-  if (o.type != null) {      // one kind of question: from the lessons up to the learner's, and from later ones only when those have none
+  if (o.type != null) {      // one kind of question: within the selected lessons
     pool=pool.filter(x=>String(x.it[1])===String(o.type));
-    if (!pool.length && !o.redo) { pool = (await load(lessonKeys('q').filter(n => n > cur).map(n => 'q' + n))).filter(x => String(x.it[1]) === String(o.type)); if (pool.length) setTimeout(() => toast('From later lessons', 'Your lessons have none of this kind yet', 'info'), 700); }
+    // A missing question type is an empty selection, never implicit permission to jump ahead.
   }
   if (!pool.length) { LOADERR ? toast('Couldn’t load the texts', 'Check the connection and try again', 'info') : toast(o.redo ? 'Nothing to retry' : 'No quick reads here yet', o.redo ? '' : 'Pick another lesson', 'info'); sfx('err'); return; }
   LS_NOTE = ''; const QN = o.count || S.labQN, fresh = o.redo ? shuffle(pool).slice(0, QN) : draw(pool, QN, x => x.it[1]);
@@ -1022,7 +1023,7 @@ function submitPass() {
   s.roles = P.q.map((Q, qi) => s.ord[qi][s.pick[qi]]); const best = s.roles.filter(r => r === 0).length, k = s.f + ':' + P.id, prev = LB.pass[k];
   // A reread keeps the first score, which the ladder advice and the profile rest on; the reread's own score is kept beside it.
   markSeen(s.f, P.id); setMiss(s.f, P.id, best < P.q.length); P.q.forEach((Q, qi) => recRead(Q[0], s.roles[qi], 'p', s.listen, Q[1], Q[2], !!prev)); LB.pass[k] = prev ? [prev[0], prev[1], Date.now(), prev[3], best] : [best, P.q.length, Date.now(), Math.round(s.secs)]; today()[6] += Math.min(1500, Math.round(s.secs)); if (S.labCount) logDay().t += Math.min(1500, Math.round(s.secs)); persist(); psDrop();
-  if (s.today && !s.today.done) { s.today.done = 1; s.today.res = `${best} of ${P.q.length} right`; if (META.td) META.td.updated = Date.now(); save(); }      // Today's step is done at Submit: closing the app now cannot ask for it again
+  if (s.today && !s.today.done) { sample(s.today); s.today.done = 1; s.today.res = `${best} of ${P.q.length} right`; if (META.td) META.td.updated = Date.now(); save(); }      // Today's step is done at Submit: closing the app now cannot ask for it again
   sfx('done'); hap('ok'); pulse(best / P.q.length > .5 ? 1 : -.4); if (best === P.q.length) confetti(120); $('#lcount').textContent = best + '/' + P.q.length;
   if (S.labAskEn === 'ask') { s.en = false; showPass(); lbody.scrollTop = 0; modal(`<div class="insig">${ic('book')}</div><h2>${best} of ${P.q.length} best answers</h2><p>${s.listen ? 'See what was said, with its English beside it? Comparing it with what you heard' : 'Read the passage in English now? Comparing it with what you understood'} shows exactly where a wrong answer came from.</p><button class="btn p full" data-act="labEnYes">Review it in English</button><button class="btn s full" style="margin-top:10px" data-act="labEnNo">Not now, show my answers</button>`); }
   else { s.en = S.labAskEn === 'always'; showPass(); lbody.scrollTop = 0; }
@@ -1039,7 +1040,7 @@ const READ_DECK = 'From my reading';
 // dictionary tables, a word with no lemma keeps the passage's own spelling, in lower case unless it is a name inside the sentence.
 let COURSE = null, COURSE_N = -1;
 export function courseCard(ru) {
-  const n = Object.keys(CARDS).length; if (n !== COURSE_N) { COURSE = new Map(); COURSE_N = n; for (const c of Object.values(CARDS)) if (c.t === 'v' && !c.custom && !c.o && c.k !== 2) { const h = norm(headword(c.ru)); if (!COURSE.has(h)) COURSE.set(h, c); } }
+  const n = cardVersion; if (n !== COURSE_N) { COURSE = new Map(); COURSE_N = n; for (const c of Object.values(CARDS)) if (c.t === 'v' && !c.custom && !c.o && c.k !== 2) { const h = norm(headword(c.ru)); if (!COURSE.has(h)) COURSE.set(h, c); } }
   return COURSE.get(norm(ru)) || null;
 }
 const hasWord = ru => { const k = norm(ru); return ST.custom.some(u => norm(headword(u.ru)) === k || norm(u.ru) === k); };
@@ -1177,13 +1178,14 @@ export const questionName = k => QTYPES[k] || 'Comprehension';
 export const labBusy = () => !!LS || STARTING;
 export const labTest = { draw, markSeen, setMiss, sameAns, nm, sents, flushLab, lb: () => LB, dict: d => { DICT_READY = d; FORMS = null; }, exPlan, exSaved, ls: () => LS, sp: () => SP, ix: () => IX, fill: () => showFill(), dropGone, unIx: () => { IX = null; for (const k in FILES) delete FILES[k]; } };      // the inner pieces the Texts tests check
 // ---------------------------------------------------------------- for the Today session on the Study screen
-export async function labToday() {
+export async function labToday(lessons = null) {
   fixSet(); await labIndex(); if (!IX.ok) { IX = null; return null; }
-  const sl = scopeLessons('s'), ql = scopeLessons('q'), next = (kind, keys) => { for (const k of keys) { const u = (IX[kind][k] || []).find(p => !LB.pass[kind + k + ':' + p[0]]); if (u) return { f: kind + k, id: u[0], words: u[5], nq: u[4] }; } return null; };
-  return { sent: sl.reduce((a, n) => a + sTotal(n), 0), due: dueKeys().length, weak: weakTags(sl).slice(0, 3).map(t => t.title), quick: ql.reduce((a, n) => a + (IX.q[n] || 0), 0), pass: next('p', scopeLessons('p').map(String)), hear: noRuVoice() || S.todayScope!=='mixed' ? null : next('l', [S.labLLevel, ...LVK]) };      // no listening step on a device that cannot speak Russian
+  const selected = k => lessons ? lessonKeys(k).filter(n=>lessons.includes(n)) : scopeLessons(k);
+  const sl = selected('s'), ql = selected('q'), next = (kind, keys) => { for (const k of keys) { const u = (IX[kind][k] || []).find(p => !LB.pass[kind + k + ':' + p[0]]); if (u) return { f: kind + k, id: u[0], words: u[5], nq: u[4] }; } return null; };
+  return { sent: sl.reduce((a, n) => a + sTotal(n), 0), due: dueKeys().filter(k=>!lessons || sl.includes(parseInt(k.slice(1)))).length, weak: weakTags(sl).slice(0, 3).map(t => t.title), quick: ql.reduce((a, n) => a + (IX.q[n] || 0), 0), canHear: !noRuVoice(), pass: next('p', selected('p').map(String)), hear: noRuVoice() || lessons || S.todayScope!=='mixed' ? null : next('l', [S.labLLevel, ...LVK]) };      // no listening step on a device that cannot speak Russian
 }
 export function labStart(kind, o = {}) {
-  if (kind === 'fill') startFill({ count: o.n, today: o.step }); else if (kind === 'quick' || kind === 'hearq') startQuick({ count: o.n, hear: kind === 'hearq', today: o.step }); else if (kind === 'deep' || kind === 'hear') startDeep(o.f, o.id, kind === 'hear', o.step);
+  if (kind === 'fill') startFill({ count: o.n, lessons:o.lessons, today: o.step }); else if (kind === 'quick' || kind === 'hearq') startQuick({ count: o.n, lessons:o.lessons, hear: kind === 'hearq', today: o.step }); else if (kind === 'deep' || kind === 'hear') startDeep(o.f, o.id, kind === 'hear', o.step);
 }
 document.addEventListener('keydown', e => {
   const s = LS; if (!s || sheetOpen() || !$('#modal').hidden) return; const k = e.key, inField = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);

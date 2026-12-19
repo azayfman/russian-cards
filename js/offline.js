@@ -9,18 +9,45 @@ async function manifest() {
   return r.json();
 }
 const notify = () => window.dispatchEvent(new CustomEvent('rc-offline-status'));
-// Paintings and recordings (about 36 MB) download by themselves only in the installed app, or once the learner has asked for them
-// (Settings, Save missing files now). Where the display mode cannot be told, as before: always.
+// The browser stores download choices locally. They do not travel with a
+// backup to a phone with different storage or mobile data restrictions.
 const standalone = () => navigator.standalone === true || !window.matchMedia || matchMedia('(display-mode: standalone)').matches;
-export const autoMedia = () => { try { return standalone() || localStorage.getItem('rc-media') === '1'; } catch (e) { return true; } };
-export function wantMedia() { try { localStorage.setItem('rc-media', '1'); } catch (e) { } }
+export const mediaContext = { current:()=>({}) };
+export function mediaChoice() {
+  try {
+    const old=localStorage.getItem('rc-media');
+    if (old==='1') return 'audio:gallery';
+    if (/^(none|lesson|audio):(none|painting|gallery)$/.test(old)) return old;
+    return standalone()?'audio:painting':'none:none';
+  } catch { return typeof localStorage==='undefined' && !window.matchMedia ? 'audio:gallery' : 'none:none'; }
+}
+export const autoMedia = () => mediaChoice()!=='none:none';
+export function wantMedia(choice='audio:gallery') {
+  try { localStorage.setItem('rc-media',choice); } catch {}
+}
+// A stable queue even when a new release changes the order of the manifest.
+export function mediaGroups(lazy,{audio=[],theme=''}={}) {
+  const lesson=new Set(audio), groups={lesson:[],audio:[],painting:[],gallery:[]};
+  for (const f of lazy) {
+    const audio=f.startsWith('audio/');
+    if (audio && lesson.has(f)) groups.lesson.push(f);
+    if (!audio && f.startsWith('themes/'+theme+'/')) groups.painting.push(f);
+    groups[audio?'audio':'gallery'].push(f);
+  }
+  return groups;
+}
+function selected(groups,choice) {
+  const [audio,art]=choice.split(':');
+  return [...new Set([...(audio!=='none'?groups.lesson:[]),...(audio==='audio'?groups.audio:[]),
+    ...(art!=='none'?groups.painting:[]),...(art==='gallery'?groups.gallery:[])])];
+}
 
 export function registerSW(toast) {
   if (!supported()) return;
   const sw = navigator.serviceWorker, had = !!sw.controller;
   let registration, checking, pending = false, retry;
   function sync(allowRetry = true) {
-    if (!sw.controller || navigator.onLine === false || !autoMedia()) return;
+    if (!sw.controller || navigator.onLine === false) return;
     clearTimeout(retry);
     // A reconnect or worker switch during a download needs one more pass.
     if (running) queued = true;
@@ -30,7 +57,7 @@ export function registerSW(toast) {
         retry = setTimeout(() => sync(false), 30000);
       }
     };
-    downloadAll().then(result => { if (result.failed || result.courseFailed) later(); }, later);
+    downloadAll(mediaChoice()).then(result => { if (result.failed || result.courseFailed) later(); }, later);
   }
   function check() {
     if (navigator.onLine === false) return;
@@ -113,7 +140,13 @@ export async function offlineStatus() {
   const coreDone = newer ? (core.size ? files.length : 0) : files.filter(f => core.has(path(f))).length;
   const coreReady = !!navigator.serviceWorker.controller && coreDone === files.length;
   const {todo} = await inventory(await caches.open(ASSETS), m);
-  return {total:files.length + m.lazy.length, done:coreDone + m.lazy.length - todo.length,
+  const missing=new Set(todo), groups=mediaGroups(m.lazy,mediaContext.current());
+  const stats=(fs,need)=>({total:fs.length,done:fs.length-need.length,bytes:fs.reduce((a,k)=>a+(m.sizes?.[k]||0),0),
+    left:need.reduce((a,k)=>a+(m.sizes?.[k]||0),0)});
+  const part={core:stats(m.core.slice(1),coreReady?[]:m.core.slice(1).filter(f=>!core.has(path(f))))};
+  for (const [k,fs] of Object.entries(groups)) part[k]=stats(fs,fs.filter(f=>missing.has(f)));
+  const required=selected(groups,mediaChoice());
+  return {part,choiceReady:coreReady && !required.some(f=>missing.has(f)),total:files.length + m.lazy.length, done:coreDone + m.lazy.length - todo.length,
     bytes:m.bytes, coreReady, ready:coreReady && !todo.length, newer};
 }
 
@@ -126,7 +159,7 @@ async function matches(response, expected) {
 }
 async function saveFile(cache, file, hash) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), /\/themes\//.test(file) ? 120000 : 30000);
+  const timeout = setTimeout(() => controller.abort(), file.startsWith('themes/') ? 120000 : 30000);
   try {
     const res = await fetch(file, {cache:'no-store', signal:controller.signal});      // the timer runs to the end of the body: a painting on a slow line gets longer
     if (!await matches(res.clone(), hash)) throw Error('Incomplete download');
@@ -149,34 +182,41 @@ async function repairCourse(m, controller) {
   if (!saved.has(path('./'))) await cache.put('./', await cache.match('index.html'));
 }
 
-async function downloadPass() {
+async function downloadPass(choice) {
   const controller = navigator.serviceWorker.controller;
   const m = await manifest();
   let courseFailed = false;
   try { await repairCourse(m, controller); } catch { courseFailed = true; }
   const cache = await caches.open(ASSETS);
-  const {saved, hashes, todo} = await inventory(cache, m);
-  const total = m.lazy.length;
-  const start = total - todo.length;
-  let done = start, i = 0;
-  const progress = () => window.dispatchEvent(new CustomEvent('rc-offline-progress', {detail:{done,total,start}}));
+  const {saved, hashes, todo:missing} = await inventory(cache, m);
+  const needs=new Set(missing), files=selected(mediaGroups(m.lazy,mediaContext.current()),choice);
+  const todo=files.filter(f=>needs.has(f)), total=files.length, start=total-todo.length;
+  let done=start, i=0, quota=false;
+  let left=todo.reduce((a,k)=>a+(m.sizes?.[k]||0),0);
+  const progress = () => window.dispatchEvent(new CustomEvent('rc-offline-progress', {detail:{done,total,start,left,choice}}));
+  let writing=Promise.resolve();
+  function persist() {
+    writing=writing.then(()=>cache.put('__hashes',new Response(JSON.stringify(hashes),{headers:{'Content-Type':'application/json'}}))).catch(e=>{ if (e.name==='QuotaExceededError') quota=true; });
+    return writing;
+  }
   async function worker() {
-    while (i < todo.length && navigator.onLine !== false && controller === navigator.serviceWorker.controller) {
+    while (i < todo.length && !quota && choice===requested && navigator.onLine !== false && controller === navigator.serviceWorker.controller) {
       const f = todo[i++], expected = m.hashes[f];
       try {
         if (!saved.has(path(f)) || !await matches(await cache.match(f), expected)) {
           await saveFile(cache, f, expected);
         }
         hashes[f] = expected;
-        done++;
+        done++; left-=m.sizes?.[f]||0;
+        if ((done-start)%64===0) await persist();
         if ((done - start) % Math.max(1, Math.floor(todo.length / 100)) === 0) progress();
-      } catch { /* Keep the previous file and retry only unfinished work. */ }
+      } catch (e) { if (e.name==='QuotaExceededError') quota=true; }
     }
   }
   if (todo.length) {
     progress();
     await Promise.all(Array.from({length:4}, worker));
-    await cache.put('__hashes', new Response(JSON.stringify(hashes), {headers:{'Content-Type':'application/json'}}));
+    await persist();
   }
   // Paintings and recordings this build no longer uses are let go, so a phone does not keep every file ever shipped. Only when the
   // list is the running build's own (a newer list may drop files the running build still shows).
@@ -186,19 +226,23 @@ async function downloadPass() {
       for (const req of await cache.keys()) { const p = new URL(req.url).pathname; if (!keep.has(p) && !p.endsWith('/__hashes')) await cache.delete(req); }
     }
   } catch { }
-  return {done, failed:total - done, total, courseFailed};
+  return {done, failed:total - done, total, left, quota, courseFailed};
 }
 
 // Settings and all automatic triggers share one set of downloads.
-let running = null, queued = false;
-export function downloadAll() {
-  if (running) return running;
+let running = null, queued = false, requested;
+export function downloadAll(choice='audio:gallery') {
+  if (running) {
+    if (choice!==requested) { requested=choice; queued=true; }
+    return running;
+  }
+  requested=choice;
   running = (async () => {
     if (!supported()) throw Error('Offline cache unavailable');
     let result;
     do {
       queued = false;
-      result = await downloadPass();
+      result = await downloadPass(requested);
     } while (queued && navigator.onLine !== false);
     return result;
   })().finally(() => { running = null; notify(); });

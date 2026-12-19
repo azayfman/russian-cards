@@ -4,6 +4,7 @@ import { plain, norm, headword, sayClean, recKeys } from './util.js';
 import { ST, S, META, save } from './store.js';
 
 export let D = null;                    // raw course.json
+export let cardVersion=0; // Invalidate derived indexes even for same-length edits.
 export const CARDS = {};                // id -> card
 export const byL = {};                  // lesson -> official vocabulary cards (sub-entries included)
 export const byLx = {};                 // lesson -> "come across" cards (may point at official cards of other lessons)
@@ -46,7 +47,7 @@ export async function loadSentences() { if (!SENT) SENT = await getJSON('data/se
 let GRAM = null;
 export async function loadGrammar() { if (!GRAM) GRAM = await getJSON('data/grammar.json').catch(() => null); return GRAM || { lessons: {}, ref: [] }; }
 
-function put(c) { CARDS[c.id] = c; (byKey[c.key] ??= []).push(c); return c; }
+function put(c) { cardVersion++; CARDS[c.id] = c; (byKey[c.key] ??= []).push(c); return c; }
 export function addCustom(u) {
   const n = u.deck || CUSTOM0;
   const c = put({ id: u.id, t: 'v', n, h: n, k: 0, ru: u.ru, en: u.en, pos: u.pos || 'o', key: norm(u.ru), custom: true, ex: u.ex, exEn: u.exEn, tags: u.tags });
@@ -54,7 +55,7 @@ export function addCustom(u) {
 }
 export function removeCustom(id) {
   const c = CARDS[id]; if (!c) return;
-  delete CARDS[id]; byL[c.n] = (byL[c.n] || []).filter(x => x.id !== id); byKey[c.key] = (byKey[c.key] || []).filter(x => x.id !== id);
+  cardVersion++; delete CARDS[id]; byL[c.n] = (byL[c.n] || []).filter(x => x.id !== id); byKey[c.key] = (byKey[c.key] || []).filter(x => x.id !== id);
 }
 // Words of an English gloss that say what it means (not «the», «to», «smth»): two glosses that share one name the same sense.
 const STOPW = new Set('the and for with from one its his her not also very smb smth someone something about into out off etc'.split(' '));

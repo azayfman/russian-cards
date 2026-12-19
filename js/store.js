@@ -97,6 +97,19 @@ export function saneMeta(m, own) {
   delete o.frozen; if (isObj(m.frozen)) { o.frozen = {}; for (const d of keysOf(m.frozen)) if (DAY.test(d)) o.frozen[d] = 1; }
   delete o.lastFreezeDay; if (typeof m.lastFreezeDay === 'string' && DAY.test(m.lastFreezeDay)) o.lastFreezeDay = m.lastFreezeDay;
   delete o.tot; if (isObj(m.tot)) { o.tot = {}; for (const k of keysOf(m.tot)) { const v = m.tot[k]; if (num(v)) o.tot[k] = v; else if (isObj(v)) o.tot[k] = nums(v); } }
+  delete o.replies;
+  if (Array.isArray(m.replies)) o.replies=m.replies.slice(0,200)
+    .filter(r=>r && num(r.at) && Number.isInteger(r.n) && r.n>0 && r.n<=109 && typeof r.speaker==='string'
+      && Number.isInteger(r.plays) && r.plays>=0 && [-1,0,1].includes(r.detail) && [-1,0,1].includes(r.rated))
+    .map(r=>({at:r.at,n:r.n,kind:r.kind==='clip'?'clip':'scenario',speaker:r.speaker.slice(0,100),fresh:!!r.fresh,plays:r.plays,detail:r.detail,rated:r.rated}));
+  delete o.pace;
+  if (isObj(m.pace)) {
+    o.pace={};
+    for (const k of ['cards','exam','skill','write','test','fill','quick','hearq','deep','hear','translate','reply']) {
+      const r=m.pace[k];
+      if (r && Number.isInteger(r.n) && r.n>0 && r.n<=1000 && num(r.avg) && r.avg>0 && r.avg<=900 && num(r.at)) o.pace[k]={n:r.n,avg:r.avg,at:r.at};
+    }
+  }
   delete o.lessonTests; if (isObj(m.lessonTests)) { o.lessonTests = {}; for (const n of keysOf(m.lessonTests)) { const T = nums(m.lessonTests[n]); if (/^\d+$/.test(n) && num(T.best)) o.lessonTests[n] = T; } }
   delete o.quests; if (isObj(m.quests)) {
     o.quests = {};
@@ -245,7 +258,7 @@ export const idbDel = k => tx((d, res) => { const t = d.transaction('kv', 'readw
 // so the next start takes that copy (restoreNewer). Nothing is written before restoreNewer has looked: that could bury a newer copy.
 let cardsDirty = false, mainDirty = false, saveT = 0, retryT = 0, chg = 0, failing = false;
 let ready = typeof indexedDB === 'undefined' && !loadIssue;
-setTimeout(() => { if (!ready && !loadIssue) { ready = true; flush(); } }, 15000);      // start-up never got that far: save as before
+setTimeout(() => { if (!ready && !loadIssue) { ready = true; flush(); } }, 15000)?.unref?.();      // start-up never got that far: save as before
 function storageEvent(ok) { if (ok === !failing) return; failing = !ok; window.dispatchEvent(new CustomEvent(ok ? 'rc-storage-ok' : 'rc-storage-full')); }
 export const storageFailing = () => failing;
 export function save(what) { if (what === 'cards') cardsDirty = true; else if (what === 'both') cardsDirty = mainDirty = true; else mainDirty = true; chg = Date.now(); clearTimeout(saveT); saveT = setTimeout(flush, 350); }

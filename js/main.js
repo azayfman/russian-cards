@@ -1,11 +1,12 @@
-import { soundCheck, playPrompt, omitAudio } from './session.js';
+import { REPLY_ACT } from './production.js';
+import { soundCheck, playPrompt, omitAudio, warmAnswers } from './session.js';
 // Start-up and every tap handler.
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, DAYMS, dstart, plain, fmtN, plural, norm, headword } from './util.js';
 import { ST, S, META, setExamDate, DEF, save, flush, setS, logDay, resetSettings, restoreNewer, storageFailing, storageUse, persist, persisted, MIRROR } from './store.js';
 import { parseBackup, mergeInto, describe, describeHere, hasProgress, fullState, keepUndo, readUndo, undoLast, resetAllProgress } from './backup.js';
-import { D, CARDS, byL, loadData, deckCards, LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom, loadDict, DICT } from './data.js';
+import { D, CARDS, byL, loadData, deckCards, LESSONS, ALL_LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom, loadDict, DICT } from './data.js';
 import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue, weakFirst, lessonQueue } from './srs.js';
-import { sfx, hap, speak, stopSpeak, actx, ambience, noRuVoice } from './audio.js';
+import { sfx, hap, speak, stopSpeak, actx, ambience, noRuVoice, recUrls } from './audio.js';
 import { useFreezes, streak, celebQ, checkAch } from './game.js';
 import { SES, MODES, hooks, startSession, closeSession, quitSession, finish, flipCard, gradeCard, undo, pick, checkWrite, hint, kbPress, matchTap, blitzAns, testTF, sesMenu, showCeleb, showCur, updStressBtn, afterAnswer, announce, sbody, typeCheck, introNext, undoCore } from './session.js';
 import { DRILLS, prepDrill, prepSentences, stressTap, tileTap, tileBack, genderPick, buildTap, buildBack, recToggle, recPlay, speakGrade } from './drills.js';
@@ -19,7 +20,7 @@ import { THEMES, setAvail } from './themes.js';
 import { pickTheme } from './paintings.js';
 import { themeSheet, artSheet, markActiveTheme, GALLERY_ACT } from './gallery.js';
 import { initFx, enableTilt } from './fx.js';
-import { offlineStatus, downloadAll, registerSW, wantMedia } from './offline.js';
+import { offlineStatus, downloadAll, registerSW, wantMedia, mediaContext } from './offline.js';
 import { offlineRow, ROOM } from './offline-ui.js';
 import { LAB_ACT, renderLab, labHooks, labOnSet, labBusy, labExport, labImport, labReset } from './lab.js';
 import { ICON_ACT, iconApply, iconExport, iconImport, iconClear, iconRestore } from './appicon.js';
@@ -131,19 +132,22 @@ function reminderFile() {
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Russian cards//EN', 'BEGIN:VEVENT', 'UID:russian-cards-daily@local', 'DTSTAMP:' + utc, 'DTSTART:' + stamp, 'DURATION:PT15M', 'RRULE:FREQ=DAILY', 'SUMMARY:Русский: today’s cards', 'DESCRIPTION:Open the Russian app and clear today’s reviews.', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Русский: today’s cards', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 function welcome() {
-  sheet(`<div class="sph" style="position:static"><h2 class="ru">Добро́ пожа́ловать</h2></div><p style="margin-bottom:14px;color:var(--mute)">A few quick choices and you are ready. You can change all of them later in Settings.</p>
-  <div class="grp"><div class="row"><span>My current lesson</span><select class="inp" id="wcur" aria-label="My current lesson">${LESSONS().filter(n => !isCustom(n)).map(n => `<option value="${n}"${n === S.cur ? ' selected' : ''}>${lessonLabel(n)} · ${esc(lessonName(n))}</option>`).join('')}</select></div>
-  <button class="row" id="wknow" data-act="wtog" role="switch" aria-checked="false"><span>I already know the earlier lessons<small>Schedule checkups over the coming weeks. These words count as prior knowledge until tested.</small></span><i class="sw"></i></button>
-  <button class="row" id="wverb" data-act="wtog" role="switch" aria-checked="false"><span>Add verb conjugation cards<small>A card for every verb in the lesson, with all its forms</small></span><i class="sw"></i></button>
-  <button class="row" id="wamb" data-act="wtog" role="switch" aria-checked="false"><span>Ambient soundscape<small>Fire, wind or birdsong under each painting. Button sounds are on either way</small></span><i class="sw"></i></button>
-  <div class="row"><span>Daily goal<small>Answers per day</small></span><div class="step"><button data-act="step" data-k="goal" data-d="-1" aria-label="Less">−</button><output id="o-goal">${S.goal}</output><button data-act="step" data-k="goal" data-d="1" aria-label="More">+</button></div></div></div>
-  <p class="note" style="margin-top:12px">Add the app to your Home Screen (Share, then Add to Home Screen): it then works offline and keeps your progress safer. Progress lives only on this phone, so export a backup now and then (Settings, Offline and data). For listening, add a Russian voice in the phone’s settings.</p>
-  <button class="btn p full" style="margin-top:12px" data-act="wgo">Start studying</button>`, () => refreshView());      // only Start studying finishes the welcome
+  sheet(`<div class="intro-setup"><h2 class="ru" lang="ru">Добро́ пожа́ловать</h2>
+    <p class="note">Choose where to start. You can change your lesson and plan later.</p>
+    <label for="wcur">My current lesson</label>
+    <select class="inp" id="wcur">${ALL_LESSONS().map(n => `<option value="${n}"${n === S.cur ? ' selected' : ''}>${REV(n) ? 'Review ' : ''}${lessonLabel(n)} · ${esc(lessonName(n))}</option>`).join('')}</select>
+    <label for="wmin">Time to study today</label>
+    <select class="inp" id="wmin">${[10,20,30,45].map(m => `<option value="${m}"${m === S.todayMin ? ' selected' : ''}>${m} minutes</option>`).join('')}</select>
+    <label for="wdate">Test on this lesson <small>Optional</small></label>
+    <input type="date" class="inp" id="wdate" min="${dkey()}">
+    <p class="note">Progress is saved on this device. Use Settings to back it up, add verb cards or mark earlier lessons as known.</p>
+    <div class="intro-start"><button class="btn p full" data-act="wgo">Start studying</button></div>
+  </div>`, () => refreshView());
 }
 // Text exports keep stress marks, list each word once (no conjugation rows), and a tab inside a field cannot split a row.
 const asText = cs => cs.map(c => [c.ru, c.en].map(x => String(x || '').replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n');
 const awake = c => !ST.cards[c.id]?.su;      // suspended cards stay out of every lesson round
-const earlier = () => { const ids = []; for (const n of LESSONS()) if (n < S.cur && !isCustom(n)) for (const c of byL[n] || []) if (stat(c.id) === 'new') ids.push(c.id); return ids; };
+const earlier = () => { const ids = []; for (const n of LESSONS()) if (n < Math.min(...lessonSel(S.cur)) && !isCustom(n)) for (const c of byL[n] || []) if (stat(c.id) === 'new') ids.push(c.id); return ids; };
 function lessonSel(n) { const rv = REV(n); return rv || [n]; }
 let startTok = 0;
 async function startMode(mode, cards, opts) {
@@ -172,7 +176,7 @@ const ACT = {
   start(el) { startMode(el.dataset.m); }, moreNew() { const L = logDay(); L.xn = (L.xn || 0) + 10; save(); startSession('review'); },
   deck() { openDeck(); }, closeSheet() { closeSheet(); }, closeModal() { closeModal(); sfx('tap'); if (celebQ.length) setTimeout(showCeleb, 250); },
   lesson(el) { const n = +el.dataset.n, set = new Set(S.lessons), rv = REV(n); if (rv) { const all = rv.every(x => set.has(x)); rv.forEach(x => all ? set.delete(x) : set.add(x)); } else set.has(n) ? set.delete(n) : set.add(n); S.lessons = [...set]; save(); sfx(set.has(n) ? 'on' : 'off'); hap(); deckUpd(); },
-  dq(el) { const q = el.dataset.q, all = LESSONS().filter(n => !isCustom(n)); S.lessons = q === 'now' ? [S.cur] : q === 'upto' ? all.filter(n => n <= S.cur) : q === 'all' ? all.concat(customDecks().map(d => d.id).filter(id => byL[id])) : []; save(); sfx('seg'); hap(); deckUpd(); },
+  dq(el) { const q = el.dataset.q, all = LESSONS().filter(n => !isCustom(n)); S.lessons = q === 'now' ? lessonSel(S.cur) : q === 'upto' ? all.filter(n => n <= S.cur) : q === 'all' ? all.concat(customDecks().map(d => d.id).filter(id => byL[id])) : []; save(); sfx('seg'); hap(); deckUpd(); },
   dmod(el) { const ls = D.mods[+el.dataset.i][1].filter(n => hasVocab(n)), all = ls.every(n => S.lessons.includes(n)), set = new Set(S.lessons); ls.forEach(n => all ? set.delete(n) : set.add(n)); S.lessons = [...set]; save(); sfx('seg'); hap(); deckUpd(); },
   dtype(el) { S.types[el.dataset.k] = !S.types[el.dataset.k]; save(); sfx(S.types[el.dataset.k] ? 'on' : 'off'); hap(); deckUpd(); }, dstat(el) { S.status = el.dataset.v; save(); sfx('seg'); hap(); deckUpd(); },
   wod() { const W = wodState(), c = CARDS[W.id]; if (!c) return; W.open = !W.open; speak(c.ru, { force: true }); hap(); $('.wod .m').textContent = W.open ? c.en : 'Tap to see what it means'; },
@@ -191,7 +195,7 @@ const ACT = {
   custom() { customSheet(); },
   homeTab(el) { setS('homeTab', el.dataset.v); sfx('seg'); hap(); const y = scrollY; renderHome(); window.scrollTo(0, y); },
   examClear(el) { setExamDate(el.dataset.n,''); sfx('off'); if (sheetOpen()) lessonHub(+el.dataset.n); else refreshView(); },
-  cstudy(el) { const k = el.dataset.q; let cs; if (k === 'cram') cs = shuffle(deckCards({ lessons: [S.cur], types: { v: true, c: false, f: false } }).filter(awake)); else if (k === 'preview') cs = reviewQueue().nw.concat(deckCards().filter(c => stat(c.id) === 'new' && awake(c))).filter((c, i, a) => a.indexOf(c) === i).slice(0, 30); else cs = customQueue(k); if (!cs.length) { toast('Nothing to study there', '', 'info'); sfx('err'); return; } closeSheets(); startSession(k === 'ahead' ? 'review' : 'cards', cs.slice(0, 100), k === 'preview' ? { noSrs: true } : k === 'ahead' ? { src: () => customQueue('ahead').slice(0, 100) } : {}); },
+  cstudy(el) { const k = el.dataset.q; let cs; if (k === 'cram') cs = shuffle(deckCards({ lessons: lessonSel(S.cur), types: { v: true, c: false, f: false } }).filter(awake)); else if (k === 'preview') cs = reviewQueue().nw.concat(deckCards().filter(c => stat(c.id) === 'new' && awake(c))).filter((c, i, a) => a.indexOf(c) === i).slice(0, 30); else cs = customQueue(k); if (!cs.length) { toast('Nothing to study there', '', 'info'); sfx('err'); return; } closeSheets(); startSession(k === 'ahead' ? 'review' : 'cards', cs.slice(0, 100), k === 'preview' ? { noSrs: true } : k === 'ahead' ? { src: () => customQueue('ahead').slice(0, 100) } : {}); },
   // session
   quit() { quitSession(); sfx('close'); }, flip() { flipCard(); }, typeCheck() { typeCheck(); }, introGo() { introNext(false); }, introKnow() { introNext(true); }, grade(el) { gradeCard(+el.dataset.g); }, undo() { undo(); },
   star() { const s = SES, c = s && s.q[s.pos]; if (!c || !CARDS[c.id]) return; const on = !ST.cards[c.id]?.st; patchCard(c.id, { st: on ? 1 : null }); $$('.star', sbody).forEach(b => b.classList.toggle('on', on)); sfx(on ? 'star' : 'tap'); hap(); },
@@ -257,28 +261,34 @@ const ACT = {
   resetSet(el) { confirmTap(el, () => { resetSettings(['lessons', 'types', 'cur', 'seen', 'lastBackup', 'exams', 'status', 'revAll', 'extras', 'news', 'subs', 'dedupe', 'labL', 'labCur', 'labScope', 'trL', 'trScope', 'theme', 'themeFavorites', 'voice', 'remindAt', 'todayMin', 'backupNag']); applyTheme(true); applySettings(); refreshView(); refreshSection(); toast('Settings restored'); }); },
   async offline(el) {
     if (el.disabled) return;
+    const choice=[$('#offAudio')?.value||'lesson',$('#offArt')?.value||'painting'].join(':');
     el.disabled=true;
     try {
-      wantMedia(); const r = await downloadAll(), status = await offlineStatus();
-      if (status.ready && !r.failed) {
-        toast('Everything is saved','Study offline on this device','check');
-        sfx('done');
-      } else if (!status.coreReady) {
-        toast('Offline course is not ready','Reopen the app online to finish saving it','info');
-      } else {
-        toast('Course saved',`${Math.max(r.failed,status.total-status.done)} media files left. ${navigator.onLine === false ? 'Reconnect to finish downloading.' : 'Some could not be saved: try again later, or free some space on the phone.'}`,'info');
-      }
+      wantMedia(choice);
+      const r=await downloadAll(choice), status=await offlineStatus();
+      if (!status.total) toast('Offline saving unavailable','Open the app in a browser with offline storage','info');
+      else if (r.quota) toast('Storage is full','Free some space, then resume. Saved files stay available.','info');
+      else if (!status.coreReady) toast('Saving the course','Keep the app open online to finish','info');
+      else if (!r.failed && status.choiceReady) { toast('Selected files saved','Available offline on this device','check'); sfx('done'); }
+      else toast('Course saved',`${r.failed} files left. Reconnect or free some space and tap Save again.`,'info');
     } catch { toast('Could not save for offline use','Check the connection and try again','info'); }
     finally { el.disabled=false; offlineRow(); }
   },
   reminder() { sheet(`${sheetHead('Daily reminder')}<p class="note" style="margin:-6px 4px 12px">Web apps on iPhone cannot schedule their own notifications without a server, so this adds a repeating event with an alert to your Calendar instead. Delete the event there to stop it.</p><div class="grp"><div class="row"><span>Remind me at</span><input class="inp" type="time" id="remt" value="${esc(S.remindAt || '19:00')}" style="max-width:140px"></div></div><button class="btn p full" style="margin-top:14px" data-act="reminderGo">Add to Calendar</button>`, null, { push: sheetOpen() }); },
   reminderGo() { const t = $('#remt').value || '19:00'; setS('remindAt', t); closeSheet(); doExport(reminderFile(), 'russian-reminder.ics', 'Daily reminder'); },
   reboot() { location.reload(); },
-  wtog(el) { const on = el.classList.toggle('on'); el.setAttribute('aria-checked', on); sfx(on ? 'on' : 'off'); hap(); },
-  wgo() { const know = $('#wknow').classList.contains('on'); S.cur = +$('#wcur').value || S.cur; S.lessons = [S.cur]; S.types.c = $('#wverb').classList.contains('on'); S.ambience = $('#wamb').classList.contains('on'); if (know) markKnown(earlier(), true); S.seen = 1; save('both'); closeSheet(); sfx('done'); confetti(70); ambience(); },
+  wgo() {
+    if (!$('#wcur') || !$('#wdate').reportValidity()) return;
+    S.cur = +$('#wcur').value || S.cur;
+    S.lessons = [...lessonSel(S.cur)];
+    S.todayMin = +$('#wmin').value;
+    S.todayScope = 'lesson';
+    if ($('#wdate').value) setExamDate(S.cur, $('#wdate').value);
+    S.seen = 1; save('both'); closeSheet(); sfx('done'); confetti(70); ambience();
+  },
 };
 Object.assign(ACT, CONTRAST_ACT, COACH_ACT, LAB_ACT, ICON_ACT, TODAY_ACT);
-Object.assign(ACT, OR_ACT, TR_ACT);
+Object.assign(ACT, OR_ACT, TR_ACT, REPLY_ACT);
 // Refresh once when a learning step becomes due, even if Study stays open.
 let dueTimer;
 window.addEventListener('rc-next-due', e => {
@@ -288,11 +298,12 @@ window.addEventListener('rc-next-due', e => {
 todayHooks.refresh = () => { if (TAB === 'home' && !SES && !labBusy() && !trBusy()) renderHome(); };
 function onSet(k) {
   if (k.startsWith('lab')) labOnSet(k);
+  if (['ignoreCase','ignorePunct','yoEqual','kbd'].includes(k)) warmAnswers();
   if (SES && !SES.fin && RESTART_KEYS.has(k)) SES.restartOnClose = true;
   if (k === 'focusMode' || k === 'theme' || k === 'accent' || k === 'highContrast') applyTheme(k === 'theme'); applySettings();      // only a new painting reloads its textures
   if (k === 'stress' || k === 'stressTint') updStressBtn(); if (k === 'haptics') hap('ok'); if (k === 'confetti' && S.confetti) confetti(60);
   if (k === 'fxTilt') setTilt(S.fxTilt); if (k === 'ambience' || k === 'sfx') ambience();
-  if (['algo', 'srs', 'fx', 'accent', 'cardStyle', 'theme', 'themeRotate', 'sfx', 'ambience', 'tts', 'autoAdv', 'fourBtn', 'focusMode'].includes(k)) { if (refreshSection()) offlineRow(); else if (TAB === 'set' && !sheetOpen()) settingsSearch($('#setq') ? $('#setq').value : ''); }
+  if (['algo', 'srs', 'fx', 'accent', 'cardStyle', 'theme', 'themeRotate', 'sfx', 'ambience', 'tts', 'localVoiceOnly', 'autoAdv', 'fourBtn', 'focusMode'].includes(k)) { if (refreshSection()) offlineRow(); else if (TAB === 'set' && !sheetOpen()) settingsSearch($('#setq') ? $('#setq').value : ''); }
   if (sheetOpen() && $('#spc [data-act=dq]')) deckUpd();
   if (SES && !SES.fin && ['dir', 'textSize', 'notes', 'stress', 'showTimer'].includes(k) && (SES.mode === 'review' || SES.mode === 'cards') && k === 'dir') { SES.q.forEach(c => delete c._d); showCur(); }
 }
@@ -386,7 +397,11 @@ function bootFailed(e) {
 }
 async function boot() {
   try { initFx($('#bg')); } catch (e) { }
-  try { registerSW(toast); } catch (e) { }
+  mediaContext.current=()=>{
+    const lessons=D ? lessonSel(S.cur) : [], audio=lessons.flatMap(n=>(byL[n]||[]).flatMap(c=>recUrls(sayOf(c)) || []));
+    for (const n of new Set([S.cur,...lessons])) audio.push('audio/replies/'+n+'.mp3');
+    return {audio,theme:currentTheme().id};
+  };
   // The paintings this device has. The service worker answers from its cache at once; without it (a first visit) start anyway after
   // a moment, and use the list when it comes.
   const assets = fetch('data/assets.json').then(r => r.ok ? r.json() : null).catch(() => null).then(a => { if (a && a.themes) setAvail(a.themes); if (a && a.ver) window.__VER = a.ver; return a; });
@@ -397,11 +412,12 @@ async function boot() {
   rotate(); applyTheme(true); applySettings(); iconApply(); iconRestore();
   if (late) assets.then(a => { if (a && a.themes && !a.themes.includes(currentTheme().id)) { applyTheme(true); applySettings(); } });
   try { await loadData(); } catch (e) { window.__rcBoot = 2; $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
+  try { registerSW(toast); } catch (e) { }
   try { await orBoot(); } catch (e) { }
-  if (!LESSONS().includes(S.cur)) S.cur = 18; S.lessons = (Array.isArray(S.lessons) ? S.lessons : [S.cur]).filter(n => byL[n] || isCustom(n));
+  if (!ALL_LESSONS().includes(S.cur)) S.cur = 18; S.lessons = (Array.isArray(S.lessons) ? S.lessons : lessonSel(S.cur)).filter(n => byL[n] || isCustom(n));
   const used = useFreezes(); if (used) celebQ.push({ froze: used, st: streak() });
   let tab = 'home'; try { const t = sessionStorage.getItem('rc-tab'); sessionStorage.removeItem('rc-tab'); if (TABS.includes(t)) tab = t; } catch (e) { }
-  showTab(tab); window.__rcBoot = 2; offlineRow(); prepSentences().catch(() => { });
+  showTab(tab); window.__rcBoot = 2; offlineRow(); warmAnswers(); prepSentences().catch(() => { });
   if (!S.seen && !Object.keys(ST.cards).length) welcome(); else { if (!S.seen) setS('seen', 1); if (celebQ.length) setTimeout(showCeleb, 600); }
   if (S.fxTilt) enableTilt(true).then(ok => { if (ok) return; let tries = 0; const again = () => { if (!$('#ses').hidden || !$('#lab').hidden) return; if (!S.fxTilt || ++tries > 3) return document.removeEventListener('click', again); /* never over an answer: the system prompt waits for a tap outside a session */ enableTilt(true).then(ok2 => { if (ok2) document.removeEventListener('click', again); }); }; document.addEventListener('click', again); });
   // What start-up found in storage: progress brought back from the second copy, or saved data it could not use.
