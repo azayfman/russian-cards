@@ -83,7 +83,9 @@ export function dropCustoms(ids) {
   for (const id of del) delete ST.cards[id];
   const ev = META.evidence;
   if (ev && typeof ev === 'object') {
-    for (const id of del) if (ev.cards) delete ev.cards[id];
+    for (const id of del) for (const table of ['cards','attempts','delayed']) {
+      if (ev[table]) delete ev[table][id];
+    }
     if (Array.isArray(ev.misses)) ev.misses = ev.misses.filter(m => !del.has(m?.id));
     for (const k in ev.pairs || {}) { try { if (JSON.parse(k).some(x => del.has(x))) delete ev.pairs[k]; } catch { } }
     for (const t in ev.tids || {}) if (Array.isArray(ev.tids[t])) ev.tids[t] = ev.tids[t].filter(x => !del.has(x));
@@ -141,12 +143,20 @@ function indexData() {
 // Progress saved under an old card id moves to the new one, unless the new card has progress of its own. Called after loading
 // the course and after a backup or sync brings in saved data.
 export function migrateIds() {
-  const ev = META.evidence && META.evidence.cards; let moved = 0;
+  const ev = META.evidence; let moved = 0;
   for (const o in ALIAS) {
     let n = ALIAS[o]; for (let i = 0; i < 9 && ALIAS[n] && !CARDS[n]; i++) n = ALIAS[n];      // an alias of an alias
     if (CARDS[o] || !CARDS[n]) continue;
     if (ST.cards[o]) { if (!ST.cards[n]) ST.cards[n] = ST.cards[o]; delete ST.cards[o]; moved++; }
-    if (ev && ev[o]) { if (!ev[n]) ev[n] = ev[o]; delete ev[o]; moved++; }
+    for (const [key,time] of [['cards',2], ['attempts',6], ['delayed',2]]) {
+      const table = ev?.[key];
+      if (!table?.[o]) continue;
+      const into = table[n] ??= {};
+      for (const [skill,row] of Object.entries(table[o])) {
+        if (!Object.hasOwn(into,skill) || into[skill][time] < row[time]) into[skill] = row;
+      }
+      delete table[o]; moved++;
+    }
   }
   if (moved) save('both');
   return moved;

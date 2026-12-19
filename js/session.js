@@ -169,7 +169,8 @@ export function record(card, g, o = {}) {
   const partner = g > 1 && isVocab && q.oc ? Object.values(q.oc).find(x => x && x.id !== card.id && evidence().pairs[pairKey(card.id, x.id)]) : null;
   const topic = ['cases','agree'].includes(s.mode) ? s.mode+'|'+q.label : MODES[s.mode].drill ? (q.written && s.mode==='dictation' ? 'build' : s.mode) : null;
   // Unaided: no hint, and no Russian spelling slip. An English slip still shows the word was recognized. A hinted answer is filed 'with a hint'.
-  const trk = [target, skill, { topic, test: false, aided: !!(q.hints || q.spelling || s.typedRes?.spelling || o.self || s.tries[card.id] || q.overridden), other: q.other || other || partner, you: attempt, expected: q.ans || (card.s ? card.ru || card.en : MODES[s.mode].drill ? ruOf(card) : ru ? card.ru : card.en), context: (q.label || MODE_NAME[s.mode] || s.mode) + (q.hints && g > 1 ? ' · with a hint' : '') }];
+  const trk = [target, skill, { topic, test: false, aided: !!(q.hints || q.spelling || s.typedRes?.spelling || q.overridden || (s.typedRes && !s.typedRes.ok && g>1)),
+    retry: !!s.tries[card.id], self: !!o.self, other: q.other || other || partner, you: attempt, expected: q.ans || (card.s ? card.ru || card.en : MODES[s.mode].drill ? ruOf(card) : ru ? card.ru : card.en), context: (q.label || MODE_NAME[s.mode] || s.mode) + (q.hints && g > 1 ? ' · with a hint' : '') }];
   const hh = s.hist.at(-1); hh.trk = trk; hh.tracking = track(trk[0], trk[1], g > 1 && !q.hints && !(q.almost && ru), trk[2]);
   if (s.mode==='test') sample(s.opts.today); else answerStep(s.opts.today, card.id, g > 1);
   L.n++; if (g > 1) L.c++; if (applied) { if (wasNew) L.nw++; else if (prev.s === 2) L.rv++; }
@@ -1067,6 +1068,7 @@ function testDone(s, tot, unans, acc) {
     const {id,skill,topic}=h.tracking, db=evidence();
     for (const row of [db.cards[id]?.[skill],db.topics[topic]]) if (row) { row[7]++; if (a.ok) row[6]++; }
   }
+  save('skill');
   s.T0 = testLesson(s) != null ? clone(META.lessonTests[testLesson(s)]) : null; testStore(s, acc);
   // A review word missed on the paper comes back in tomorrow's review instead of keeping its long interval.
   if (S.srs && S.practiceSrs) s.ans.forEach(a => { const id = a && !a.ok && a.q.base && a.q.base.id, c = id && CARDS[id] && ST.cards[id], d = c && c.d; if (c && bringBack(id)) { a.pull = d; s.pulled = (s.pulled || 0) + 1; } });

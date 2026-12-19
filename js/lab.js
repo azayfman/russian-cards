@@ -807,7 +807,7 @@ function fillDone(val, giveUp) {
   q.combo = s.combo;
   if (q.level && first && (!q.fallback || S.labDict===false) && (ok || !form)) { const nx = moveStage(q.key,q.prior,ok); if (nx !== q.prior[0]) setTimeout(() => toast(nx > q.prior[0] ? 'Up to level ' + nx : 'Back to level ' + nx, levels[nx] + ' · ' + x.tag[1], nx > q.prior[0] ? 'up' : 'info'), 500); }      // a slip elsewhere in a dictated or translated sentence neither lifts nor drops the point
   else if (!q.level && first && ok && !q.choose && it[4] && !isDash(it[3])) { const was = stage(q.key)[0], nx = creditTyped(q.key); if (nx > was) setTimeout(() => toast('Adaptive: up to level ' + nx, levels[nx] + ' · ' + x.tag[1], 'up'), 500); }      // typed forms in an ordinary round count toward the adaptive level too
-  q.tracking = S.labCount ? track(lemmaCard(x.n,it[4]), q.level===5 && q.whole?'listen':'use', gram, {aided:!first || !!q.choose, topic:'grammar|'+x.n+'|'+x.tag[0], expected:q.whole?fullText(it):it[3], you:val, context:it[2].replace('{}','…')}) : null;      // switched off, Texts stays apart from the cards
+  q.tracking = S.labCount ? track(lemmaCard(x.n,it[4]), q.level===5 && q.whole?'listen':'use', gram, {aided:!!q.choose, retry:!first, topic:'grammar|'+x.n+'|'+x.tag[0], expected:q.whole?fullText(it):it[3], you:val, context:it[2].replace('{}','…')}) : null;      // switched off, Texts stays apart from the cards
   answerStep(s.opts.today, itemId(x), ok);
   markSeen(x.f, id); if (first) { (LB.tag[tk(x.n, x.tag[0])] ??= [0, 0])[gram ? 0 : 1]++; (s.byTag[x.tag[0] + '|' + x.n] ??= [x.tag[1], 0, 0])[gram ? 1 : 2]++; }      // a retry is not fresh evidence about the point
   q.prevDue = LB.due[x.f + ':' + id] ? LB.due[x.f + ':' + id].slice() : null; q.wasWrong = s.wrongIds.has(x.f + id);

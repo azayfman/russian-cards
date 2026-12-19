@@ -43,7 +43,7 @@ export const DEF = {
   backupDays: 7,
 };
 
-const LS = 'rc3', LSC = 'rc3c', LSAT = 'rc3at';      // rc3at: when localStorage last held everything (both keys written)
+const LS = 'rc3', LSC = 'rc3c', LSAT = 'rc3at';      // rc3at: when localStorage last held a complete save
 export const ST = { v: 3, set: {}, cards: {}, meta: {}, custom: [], del: [], decks: [] };
 // META fields and who writes them: xp, ach, log, best, tot, quests, freezes, frozen, lastFreezeDay (game.js, session.js), seenTips (session.js),
 // lessonTests (session.js), created, examUpdates, resetAt (store.js, main.js), cursor (session.js), evidence (learning.js), stages, stagesReset (adaptive.js), td (today.js),
@@ -238,47 +238,116 @@ function fill(j, c) {
   return { set, meta };
 }
 // ----- maps saved a record at a time
-// Card schedules (rc3c) and the per-card evidence rows (rc3v) are written whole only now and then. In between, the records that
-// changed since go to a small journal key (rc3cj, rc3vj), so an answer no longer rewrites thousands of records. The whole copy
-// carries a mark ('#') and a journal names the mark of the copy it belongs to, so it is never put on top of a later whole copy.
-function keyed(key, jkey) {
+// Keep whole copies of schedules and per-card evidence, with small journals
+// carrying the changes since then. Their marks (#) prevent a stale journal
+// from being applied on top of a newer whole copy. Backups remain ordinary
+// self-contained objects, including when localStorage is out of space.
+function keyed(key) {
+  const jkey = key + 'j';
   // saved: each record as last written. The first write of a run is whole: until then what is stored is not known record by record.
   let saved = new Map(), jr = new Map(), base = '', first = true;
   const body = m => [...m].map(([id, s]) => JSON.stringify(id) + ':' + s).join(',');
-  return {
-    read(map) {      // the whole copy as read, with its journal applied
+  const journal = next => {
+    localStorage.setItem(jkey, '{"b":' + JSON.stringify(base) + ',"r":{' + body(next) + '}}');
+    jr = next;
+  };
+  // A lesson reset, import, ID migration or bulk change supersedes any
+  // individual writes queued in this same debounce window.
+  let all = false, previous;
+  const ids = new Set();
+  function changed(id) {
+    if (!id || ids.size >= 400) all = true;
+    else if (!all) ids.add(id);
+  }
+  function increment(map) {
+    const next = new Map(jr), updates = new Map();
+    for (const id of ids) {
+      const value = JSON.stringify(map[id]);
+      if (saved.get(id) === value) continue;
+      next.set(id, value ?? '0');
+      updates.set(id, value);
+    }
+    if (!updates.size) return true;
+    if (next.size > 400) return false;
+    journal(next);
+    // Commit the in-memory baseline only after the write succeeds.
+    for (const [id, value] of updates) {
+      if (value === undefined) saved.delete(id);
+      else saved.set(id, value);
+    }
+    return true;
+  }
+  const table = {
+    key, jkey, changed,
+    read(map=readLS(key)) {      // the whole copy as read, with its journal applied
       if (!isObj(map)) return map; base = typeof map['#'] === 'string' ? map['#'] : ''; delete map['#'];
-      const j = readLS(jkey); if (base && isObj(j) && j.b === base && isObj(j.r)) for (const id of keysOf(j.r)) { if (j.r[id] === 0) delete map[id]; else map[id] = j.r[id]; }
+      const j = readLS(jkey);
+      if (rawLS(jkey) && (!isObj(j) || !isObj(j.r) || !j.b)) loadIssue ||= 'damaged';
+      if (base && j?.b === base && isObj(j.r)) {
+        for (const id of keysOf(j.r)) {
+          if (j.r[id] === 0) delete map[id];
+          else map[id] = j.r[id];
+        }
+      }
       return map;
     },
     whole() { first = true; },
-    write(map) {     // throws when the browser refuses the write
-      const now = new Map(), add = [];
-      for (const id in map) { const s = JSON.stringify(map[id]); if (s === undefined) continue; now.set(id, s); if (saved.get(id) !== s) add.push(id); }
-      for (const id of saved.keys()) if (!now.has(id)) add.push(id);
-      if (!add.length && !first) return;
-      const jr2 = new Map(jr); for (const id of add) jr2.set(id, now.has(id) ? now.get(id) : '0');
-      const journal = () => { localStorage.setItem(jkey, '{"b":' + JSON.stringify(base) + ',"r":{' + body(jr2) + '}}'); jr = jr2; saved = now; };
-      if (base && !first && jr2.size <= 400) return journal();
-      const b = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      try { localStorage.setItem(key, '{"#":' + JSON.stringify(b) + (now.size ? ',' : '') + body(now) + '}'); }
-      catch (e) { if (base && !first) return journal(); throw e; }      // at the storage limit a journal may still fit
-      base = b; jr = new Map(); saved = now; first = false; try { localStorage.removeItem(jkey); } catch (e) { }
+    write(map) {
+      if (first || all || previous !== map || (ids.size && !increment(map))) full(map);
+      ids.clear(); all = false; previous = map;
     },
   };
+  function full(map) {
+    const now = new Map(), add = [];
+    for (const id in map) { const s = JSON.stringify(map[id]); if (s === undefined) continue; now.set(id, s); if (saved.get(id) !== s) add.push(id); }
+    for (const id of saved.keys()) if (!now.has(id)) add.push(id);
+    if (!add.length && !first) return;
+    const jr2 = new Map(jr); for (const id of add) jr2.set(id, now.has(id) ? now.get(id) : '0');
+    const small = () => { journal(jr2); saved = now; };
+    if (base && !first && jr2.size <= 400) return small();
+    const b = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    try { localStorage.setItem(key, '{"#":' + JSON.stringify(b) + (now.size ? ',' : '') + body(now) + '}'); }
+    catch (e) { if (base && !first) return small(); throw e; }      // at the storage limit a journal may still fit
+    base = b; jr = new Map(); saved = now; first = false; try { localStorage.removeItem(jkey); } catch (e) { }
+  }
+  return table;
 }
-const CJ = keyed(LSC, 'rc3cj'), VJ = keyed('rc3v', 'rc3vj');
+const CJ = keyed(LSC);
+const evidenceTables = [
+  ['cards', keyed('rc3v')],
+  ['attempts', keyed('rc3a')],
+  ['delayed', keyed('rc3d')],
+];
+const tables = [CJ, ...evidenceTables.map(([, table]) => table)];
 // Another tab of the app wrote (a desktop browser; the Home Screen app has its own storage): its whole copies have marks this tab's
 // journals do not name, so write whole again, and let main.js say that two copies are open.
-window.addEventListener('storage', e => { if (!e.key || !/^rc3/.test(e.key)) return; CJ.whole(); VJ.whole(); window.dispatchEvent(new CustomEvent('rc-other-tab')); });
+window.addEventListener('storage', e => { if (!e.key || !/^rc3/.test(e.key)) return; for (const table of tables) table.whole(); window.dispatchEvent(new CustomEvent('rc-other-tab')); });
 const evTime = e => Math.max(0, ...Object.values(isObj(e) ? e : {}).map(r => Array.isArray(r) && num(r[2]) ? r[2] : 0));
 (function load() {
-  const raw = rawLS(LS), rawC = rawLS(LSC), j = readLS(LS), c = CJ.read(readLS(LSC)), rawV = rawLS('rc3v'), v = VJ.read(readLS('rc3v'));
+  const raw = rawLS(LS), rawC = rawLS(LSC), j = readLS(LS), c = CJ.read();
   if (raw && !isObj(j)) loadIssue = 'damaged'; else if (j && j.v > 3) loadIssue = 'newer'; else if (j && j.v !== 3) loadIssue = 'damaged';
   if (rawC && !isObj(c)) loadIssue ||= 'damaged';
-  if (rawV && !isObj(v)) loadIssue ||= 'damaged';
-  // The evidence rows of each card live under rc3v; rows still inside rc3 (written before, or by an older version) count where newer.
-  if (isObj(v) && isObj(j) && isObj(j.meta)) { const ev = isObj(j.meta.evidence) ? j.meta.evidence : (j.meta.evidence = {}), old = isObj(ev.cards) ? ev.cards : {}; for (const id of keysOf(old)) if (!v[id] || evTime(old[id]) > evTime(v[id])) v[id] = old[id]; ev.cards = v; }
+  // Earlier builds wrote delayed results inline and per-card scores
+  // separately. Only follow new tables when named by the committed rc3
+  // record. Orphaned rows from a reset must not revive old progress.
+  if (isObj(j?.meta)) {
+    const ev = j.meta.evidence;
+    for (const [field, table] of evidenceTables) {
+      const linked = Array.isArray(j.evidenceTables) && j.evidenceTables.includes(field);
+      if (!linked && (j.evidenceTables || field !== 'cards' || !isObj(ev))) continue;
+      const rows = table.read();
+      if (!isObj(rows)) {
+        if (linked || rawLS(table.key)) loadIssue ||= 'damaged';
+        continue;
+      }
+      if (!isObj(ev)) continue;
+      const old = isObj(ev[field]) ? ev[field] : {};
+      for (const id of keysOf(old)) {
+        if (!rows[id] || evTime(old[id]) > evTime(rows[id])) rows[id] = old[id];
+      }
+      ev[field] = rows;
+    }
+  }
   if (j && j.v === 3 && !rawC && !isObj(j.cards) && Object.keys(isObj(j.meta) && isObj(j.meta.log) ? j.meta.log : {}).length) loadIssue ||= 'damaged';      // studied, yet no card schedules
   if (!raw && !rawC) fromV2 = adoptV2();
   const { set, meta } = fill(j && j.v === 3 ? j : null, c);
@@ -287,7 +356,7 @@ const evTime = e => Math.max(0, ...Object.values(isObj(e) ? e : {}).map(r => Arr
 export const S = ST.set, META = ST.meta;
 export const storageIssue = () => loadIssue;
 
-// Verify a local import using a fresh read of both journals. An in-memory
+// Verify a local import using a fresh read of every journal. An in-memory
 // merge alone cannot tell us whether the browser accepted the writes.
 export function verifyProgress() {
   flush();
@@ -298,10 +367,12 @@ export function verifyProgress() {
   const disk=readLS(LS);
   if (disk?.v!==3 || !same(ST.custom,disk.custom) || !same(ST.decks,disk.decks) ||
       !same(ST.set,disk.set) || !same(ST.del,disk.del)) return false;
-  if (!rows(ST.cards,keyed(LSC,'rc3cj').read(readLS(LSC)))) return false;
-  const ev=META.evidence;
-  if (!rows(ev?.cards || {},keyed('rc3v','rc3vj').read(readLS('rc3v')))) return false;
-  const meta=ev?.cards ? {...META,evidence:{...ev,cards:undefined}} : META;
+  if (!rows(ST.cards,keyed(LSC).read())) return false;
+  const { meta, evidenceTables: fields } = diskMain();
+  if (!same(fields, disk.evidenceTables)) return false;
+  for (const [field, table] of evidenceTables) {
+    if (!rows(META.evidence?.[field] || {}, keyed(table.key).read())) return false;
+  }
   return same(meta,disk.meta);
 }
 
@@ -344,7 +415,18 @@ let ready = typeof indexedDB === 'undefined' && !loadIssue;
 setTimeout(() => { if (!ready && !loadIssue) { ready = true; flush(); } }, 15000)?.unref?.();      // start-up never got that far: save as before
 function storageEvent(ok) { if (ok === !failing) return; failing = !ok; window.dispatchEvent(new CustomEvent(ok ? 'rc-storage-ok' : 'rc-storage-full')); }
 export const storageFailing = () => failing;
-export function save(what) { if (what === 'cards') cardsDirty = true; else if (what === 'both') cardsDirty = mainDirty = true; else mainDirty = true; chg = Date.now(); clearTimeout(saveT); saveT = setTimeout(flush, 350); }
+export function save(what, id) {
+  if (what === 'cards' || what === 'both') {
+    cardsDirty = true;
+    CJ.changed(what === 'cards' ? id : undefined);
+  }
+  if (what === 'skill' || what === 'both') {
+    for (const [,table] of evidenceTables) table.changed(what === 'skill' ? id : undefined);
+  }
+  if (what !== 'cards') mainDirty = true;
+  chg = Math.max(Date.now(), chg + 1, (+revision || 0) + 1);
+  clearTimeout(saveT); saveT = setTimeout(flush, 350);
+}
 let revision = rawLS(LSAT);
 export function flush() {
   clearTimeout(saveT);
@@ -354,18 +436,39 @@ export function flush() {
   const dirty = mainDirty || cardsDirty; let ok = true;
   if (cardsDirty) try { CJ.write(ST.cards); cardsDirty = false; } catch (e) { ok = false; }
   if (mainDirty) try { writeMain(); mainDirty = false; } catch (e) { ok = false; }
-  if (dirty && ok) try { localStorage.setItem(LSAT, String(chg)); revision = String(chg); } catch (e) { ok = false; }
+  if (dirty && ok) {
+    try { localStorage.setItem(LSAT, String(chg)); revision = String(chg); }
+    catch (e) { ok = false; mainDirty = true; }
+  }
   if (dirty) {
     if (ok) mirror(); else { mirrorNow(); clearTimeout(retryT); retryT = setTimeout(() => { if (mainDirty || cardsDirty) flush(); }, 30000); }
     storageEvent(ok);
   }
   flushLog();
 }
-// rc3: everything but the card schedules and the evidence rows of each card (rc3v, written first: rc3 never points at rows not yet saved).
+// Never remove rows from the live object, even briefly. Backup, sync
+// and the recovery mirror must always see all the answers together.
+function diskMain() {
+  const { cards, ...rest } = ST;
+  const ev = META.evidence;
+  const fields = [];
+  if (isObj(ev)) {
+    const evidence = {...ev};
+    for (const [field] of evidenceTables) {
+      if (isObj(evidence[field])) fields.push(field);
+      delete evidence[field];
+    }
+    rest.meta = {...META,evidence};
+  }
+  return {...rest, evidenceTables: fields};
+}
+const emptyRows = {};
 function writeMain() {
-  const ev = META.evidence, rows = isObj(ev) && isObj(ev.cards) ? ev.cards : null, { cards, ...rest } = ST;
-  VJ.write(rows || {}); if (rows) ev.cards = undefined;      // no rows (a reset, a replaced backup): rc3v is emptied too
-  try { localStorage.setItem(LS, JSON.stringify(rest)); } finally { if (rows) ev.cards = rows; }
+  const ev = META.evidence;
+  for (const [field,table] of evidenceTables) {
+    table.write(isObj(ev?.[field]) ? ev[field] : emptyRows);
+  }
+  localStorage.setItem(LS, JSON.stringify(diskMain()));
 }
 // The second copy in IndexedDB: the whole state, the parts other modules register here (Texts and Translation progress) and the
 // time of the change it holds. While localStorage takes every write it is a spare, so it is written at most every 30 s (4 s after
@@ -413,7 +516,7 @@ export async function restoreNewer() {
     const good = isObj(j) && j.v === 3 && isObj(j.cards) && isObj(j.meta) && (Object.keys(j.cards).length > 0 || Object.keys(isObj(j.meta.log) ? j.meta.log : {}).length > 0);
     const how = !good ? null : empty ? 'empty' : loadIssue === 'damaged' ? 'damaged' : num(j.at) && j.at > lsAt ? 'newer' : null;
     if (how) { adoptState(j); chg = Math.max(Date.now(), num(j.at) ? j.at : 0); mainDirty = cardsDirty = true; }
-    else if (loadIssue === 'damaged') { const bad = {}; for (const k of [LS, LSC, 'rc3cj', 'rc3v', 'rc3vj']) bad[k] = rawLS(k); await idbSet('bad:' + Date.now(), JSON.stringify(bad)); }
+    else if (loadIssue === 'damaged') { const bad = {}; for (const k of [LS, ...tables.flatMap(t => [t.key,t.jkey])]) bad[k] = rawLS(k); await idbSet('bad:' + Date.now(), JSON.stringify(bad)); }
     out = { how, issue: loadIssue, parts: how && isObj(j.parts) ? j.parts : null };
   } catch (e) { }
   loadIssue = null; ready = true; if (mainDirty || cardsDirty) flush();
@@ -474,7 +577,7 @@ export async function importLog(rows, after = 0) {
 export async function trimLog(before) { await flushLog(); for (const key of await idbKeys('log:')) { const k = key.slice(4), rows = logLoaded[k] || (await idbGet(key)) || [], keep = rows.filter(r => r[0] >= before); if (keep.length === rows.length) continue; if (keep.length) { if (await idbSet(key, keep)) logLoaded[k] = keep; } else { await idbDel(key); delete logLoaded[k]; } } }
 
 export function resetSettings(keep) { const k = {}; for (const x of keep || []) k[x] = S[x]; for (const x in S) delete S[x]; Object.assign(S, clone(DEF), k); save(); }
-export function resetMeta() { const m = META0(); for (const k in META) delete META[k]; Object.assign(META, m); save(); }
+export function resetMeta() { const m = META0(); for (const k in META) delete META[k]; Object.assign(META, m); save('skill'); }
 // z: the time-zone offset when today's log was started, so a streak survives a flight east (game.js).
 export const logDay = (k = dkey()) => META.log[k] ??= Object.assign({ n: 0, c: 0, xp: 0, t: 0, nw: 0, rv: 0 }, k === dkey() ? { z: new Date().getTimezoneOffset() } : null);
 

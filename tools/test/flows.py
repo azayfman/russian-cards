@@ -206,6 +206,8 @@ def restore(browser,url):
          const words=[d.deckCards()[0], d.byL[18][0]];
          for (const w of words) {
             skills.track(w,'listen',false,{test:true,expected:w.en,context:'Class test'});
+            skills.track(w,'listen',true,{retry:true});
+            skills.track(w,'listen',true,{aided:true});
             srs.applySrs(w.id,1);
          }
          store.flush();
@@ -228,6 +230,13 @@ def restore(browser,url):
                     raise RuntimeError('The app never finished loading after the import')
                 pg.wait_for_timeout(80)
             assert inspect(pg,"await orr.orSettled();return backup.lastRestore()?.cards") == 2
+            pg.evaluate('raw=>window.testBackup=raw',raw)
+            assert inspect(pg,"""const saved=JSON.parse(window.testBackup);
+              return Object.entries(saved.meta.evidence.attempts).every(([key,v])=>
+                JSON.stringify(skills.evidence().attempts[key])===JSON.stringify(v) &&
+                v.listen[4]===1 && v.listen[3]===1 && v.listen[1]===0 &&
+                ST.cards[key].d===saved.cards[key].d &&
+                JSON.stringify(saved.meta.evidence.cards[key])===JSON.stringify(skills.evidence().cards[key]))""")
             totals.append(inspect(pg,"return [Object.keys(ST.cards).length,Object.keys(skills.evidence().cards).length,skills.evidence().misses.length]"))
     return totals==[[2,2,2],[2,2,2]], 'After reload, [schedules, skills, misses] for Merge and Replace = '+str(totals)
 

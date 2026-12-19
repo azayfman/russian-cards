@@ -548,6 +548,9 @@ export const OR_ACT = {
     // The field survives that redraw, but is replaced on a new Cards view.
     const current=()=>SRC.or && task.id===searchRequest && task.field===$('#orq') && !$('#v-cards')?.hidden;
     el.disabled = true;
+    el.textContent='Loading…';
+    const count=$('#orcount');
+    if (count && !count.textContent.includes('loading')) count.textContent+=' · loading…';
     const tick = setInterval(() => {
       const button=$('#orAllBtn');
       if (button && current()) button.textContent='Loading… ' + fmtN(NL) + ' of ' + fmtN(IX.total) + ' words';

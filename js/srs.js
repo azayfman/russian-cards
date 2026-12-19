@@ -5,7 +5,7 @@
 // D difficulty, r reviews, l lapses, p learning step, t last review, st star, su suspended, fl flag, no note, le leech,
 // f1 a first sight answered Not yet (its difficulty is set again at the next right answer).
 import { clamp, rnd, shuffle, DAYMS, dstart, dkey, dayAdd, daysBetween, fmtDays } from './util.js';
-import { evidence, score } from './learning.js';
+import { evidence, measuredSkill } from './learning.js';
 import { ST, S, save, logDay } from './store.js';
 import { D, CARDS, byL, byKey, deckCards, LESSONS, customDecks } from './data.js';
 import { SRC, live } from './data.js';
@@ -97,10 +97,10 @@ export function applySrs(id, g, now = Date.now()) {
   if (prev) for (const k of ['st', 'su', 'no', 'le', 'fl']) if (prev[k] && c[k] == null) c[k] = prev[k];
   if (!prev || !prev.s) c.n0 = now;      // n0: when the card was started
   for (const k of ['S', 'D']) if (c[k]) c[k] = +c[k].toFixed(4);      // four decimals are plenty (S is in days); the full float took a sixth of each saved record
-  c.m = now; c.lg = g; ST.cards[id] = c; save('cards'); return c;
+  c.m = now; c.lg = g; ST.cards[id] = c; save('cards',id); return c;
 }
 // ft keeps when each of these fields was last set, so a merge can keep a note typed on one device and a review done on another.
-export function patchCard(id, p) { const c = ST.cards[id] || blank(), now = Date.now(); Object.assign(c, p, { m: now }); c.ft = Object.assign({}, c.ft); for (const k in p) c.ft[k] = now; for (const k in c) if (c[k] === null) delete c[k]; ST.cards[id] = c; save('cards'); return c; }
+export function patchCard(id, p) { const c = ST.cards[id] || blank(), now = Date.now(); Object.assign(c, p, { m: now }); c.ft = Object.assign({}, c.ft); for (const k in p) c.ft[k] = now; for (const k in c) if (c[k] === null) delete c[k]; ST.cards[id] = c; save('cards',id); return c; }
 // Back after an answer given at `at`: the schedule as it was before it, keeping the star, note and flag as they are now
 // (set on the card sheet since), and a suspension set by hand since. prev null: the card had no record.
 export function restoreCard(id, prev, at) {
@@ -108,12 +108,12 @@ export function restoreCard(id, prev, at) {
   const su = cur.ft && cur.ft.su > at ? cur.su : prev && prev.su, c = Object.assign(prev ? Object.assign({}, prev) : blank(), { st: null, no: null, ref:null, fl: null, ft: null, su: su || null }, keep);
   for (const k in c) if (c[k] == null) delete c[k];
   if (prev || Object.keys(keep).length || su) { c.m = Date.now(); ST.cards[id] = c; } else delete ST.cards[id];
-  save('cards');
+  save('cards',id);
 }
 // New words that may still start today.
 export const newLeft = (L = logDay()) => S.newPerDay + (L.xn || 0) - Math.max(0, L.nw - (+L.onw || 0));
 // A practice miss on a review card that is not due yet: it comes back tomorrow, where a review decides, instead of losing its interval to a quiz slip.
-export function bringBack(id, now = Date.now()) { const c = ST.cards[id], t = dayAdd(now, 1); if (!c || c.s !== 2 || c.d <= t) return false; c.d = t; c.m = now; save('cards'); return true; }
+export function bringBack(id, now = Date.now()) { const c = ST.cards[id], t = dayAdd(now, 1); if (!c || c.s !== 2 || c.d <= t) return false; c.d = t; c.m = now; save('cards',id); return true; }
 export function markKnown(ids, stagger) {
   const now = Date.now();
   for (const id of ids) {
@@ -131,7 +131,7 @@ export function reschedule(id, days) {
   if (!o.s && !days) Object.assign(o, { nx: dstart(now) });
   else if (o.s === 1 || o.s === 3) { if (days) Object.assign(o, { s: 2, p: 0, i: Math.max(1, o.i || days), d: dayAdd(now, days), S: o.S || days, D: o.D || 5 }); else o.d = now; }
   else Object.assign(o, { s: 2, p: 0, i: Math.max(1, o.i || days), d: days ? dayAdd(Math.max(o.d || 0, now), days) : dayAdd(now, 0), S: o.S || days, D: o.D || 5 });
-  o.m = now; ST.cards[id] = o; if (un) { delete o.su; (o.ft = Object.assign({}, o.ft)).su = now; } save('cards');
+  o.m = now; ST.cards[id] = o; if (un) { delete o.su; (o.ft = Object.assign({}, o.ft)).su = now; } save('cards',id);
 }
 
 // ----- status
@@ -152,17 +152,35 @@ export const recallNow = id => recallAt(id, Date.now());
 // attempt more than was made, so a single right answer is not read as a sure thing.
 // A word marked as known without a review counts half its expected recall; a word with no schedule but right answers in a class
 // test counts half its test accuracy as memory (the test does not schedule), so a learner who aces the papers is not shown near zero.
-export function readiness(cards, at = Date.now()) {
-  const db=evidence().cards, when=Math.max(at, Date.now());
-  return cards.reduce((sum,c)=>{
-    const st=ST.cards[c.id]; if (st?.su) return sum;
-    const rows=Object.values(db[c.id]||{});
-    const skills=Object.entries(db[c.id]||{}).reduce((a,[k,r])=>a+(k==='use'?0:score(r)),0)/3;      // the skills a class test measures: recognition, production, listening
-    const [hits,tests]=rows.reduce(([h,n],r)=>[h+r[6],n+r[7]],[0,0]), test=tests?hits/(tests+1):0;
-    const memory=st?.r ? (st.s===2 ? (recallAt(c.id, when)??.9) : .35) : st?.s===2 ? .5*retrievability(daysBetween(st.t || when, when), st.S || st.i || 1) : .5*test;
-    return sum + .4*memory + .3*skills + .3*test;
-  },0)/Math.max(1,cards.length);
+export function preparation(cards, at = Date.now()) {
+  const db = evidence(), when = Math.max(at ?? 0, Date.now());
+  const p = {words:0, memory:0, reviewed:0, skills:0, measured:0, test:0, tested:0};
+  for (const {id} of cards) {
+    const st=ST.cards[id];
+    if (st?.su) continue;
+    p.words++;
+    const rows=db.cards[id]||{};
+    for (const key of ['read','write','listen']) {
+      if (!rows[key]?.[1]) continue;
+      p.skills += measuredSkill(db,id,key);
+      p.measured++;
+    }
+    const [hits,tests]=Object.values(rows).reduce(([h,n],r)=>[h+r[6],n+r[7]],[0,0]);
+    if (tests) p.tested++;
+    const test=tests ? hits/(tests+1) : 0;
+    p.test+=test;
+    if (st?.r && st.s===2) p.reviewed++;
+    p.memory+=st?.r ? (st.s===2 ? (recallAt(id,when)??.9) : .35) :
+      st?.s===2 ? .5*retrievability(daysBetween(st.t || when,when),st.S || st.i || 1) : .5*test;
+  }
+  const words=Math.max(1,p.words);
+  p.skills/=3*words;
+  p.test/=words;
+  p.memory/=words;
+  p.estimate=.4*p.memory+.3*p.skills+.3*p.test;
+  return p;
 }
+export const readiness = (cards,at) => preparation(cards,at).estimate;
 export const weakFirst = cards => cards.slice().sort((a, b) => { const k = c => { const s = ST.cards[c.id]; return !s || !s.s ? -1 : s.s !== 2 ? 0 : (recallNow(c.id) ?? .9); }; return k(a) - k(b); });
 export const hardness = c => { const s = ST.cards[c.id]; return s && s.s ? s.l * 10 + (s.D ? s.D : (300 - s.e) / 20) + (s.s !== 2 ? 6 : 0) : 1; };
 

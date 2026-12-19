@@ -31,7 +31,7 @@ import { openSearch } from './search.js';
 import { CONTRAST_ACT } from './contrast.js';
 import { COACH_ACT } from './coach.js';
 import { mergeStages } from './adaptive.js';
-import { mergeEvidence, evidence } from './learning.js';
+import { evidence } from './learning.js';
 import { TODAY_ACT, todayHooks } from './today.js';
 import { remaining } from './checkpoint.js';
 import { stepTxt, isDocked } from './ui.js';
@@ -341,7 +341,7 @@ const ACT = {
   copyEx(el) { const t = $('#exta'), bk = !!el.dataset.bk, no = () => { if (t) { t.select(); toast('Select all and copy', '', 'info'); } else toast('It could not be copied', 'Use Save it as a file', 'info'); }; try { navigator.clipboard.writeText(t ? t.value : EXT).then(() => { if (bk) backedUp(); toast('Copied', bk ? 'Paste it somewhere outside this phone' : '', 'check'); }, no); } catch (e) { no(); } },
   async import() { const u = await readUndo(); sheet(`${sheetHead('Import a backup')}<input type="file" id="impf" accept=".json,application/json,text/plain" class="inp" style="padding:10px"><div class="mod">Or paste the backup text</div><textarea class="inp" id="impt" style="min-height:140px"></textarea><div class="frow" style="margin-top:10px"><button class="btn s" data-act="impGo" data-r="1">Replace all…</button><button class="btn p" data-act="impGo">Merge</button></div><p class="note">Merge adds the backup to what is here: each card keeps the schedule with the most real reviews behind it, and the latest note, star and flag from either side. On a phone with no progress yet it also takes the backup’s settings. Replace all makes this phone hold the backup and nothing else; it asks first.</p>${u ? `<div class="grp"><button class="row" data-act="undoGo"><i class="lead">${ic('undo')}</i><span>Undo: put back the copy from ${esc(new Date(u.at).toLocaleString())}<small>${esc(u.label || 'Kept before the last replace or reset')}</small></span></button></div>` : ''}`, null, { push: sheetOpen() }); },
   impGo(el) { const f = $('#impf').files[0], r = !!el.dataset.r; if (f) f.text().then(t => importData(t, r), () => { toast('That file could not be read', '', 'info'); sfx('err'); }); else importData($('#impt').value, r); },
-  resetDeck(el) { confirmTap(el, async () => { await keepUndo('Before resetting the deck'); const d = S.dedupe; S.dedupe = false; let ids; try { ids = deckCards().map(c => c.id); } finally { S.dedupe = d; } resetCards(ids); const ev = evidence(); for (const id of ids) delete ev.cards[id]; toast('Deck progress reset', 'Undo it under Import a backup'); refreshView(); }); },
+  resetDeck(el) { confirmTap(el, async () => { await keepUndo('Before resetting the deck'); const d = S.dedupe; S.dedupe = false; let ids; try { ids = deckCards().map(c => c.id); } finally { S.dedupe = d; } resetCards(ids); const ev = evidence(); for (const id of ids) for (const k of ['cards','attempts','delayed']) { if (ev[k]) delete ev[k][id]; } save('both'); toast('Deck progress reset', 'Undo it under Import a backup'); refreshView(); }); },
   resetAll() { const a = describeHere(); dangerSheet('Reset all progress?', `<p class="note">This erases every card schedule (${esc(what(a))}), the review history, XP, streak, achievements, the Dictionary and Translation progress and Texts progress. Notes, stars, flags, suspensions, your own cards and your settings stay. Other devices that sync with this one reset too.</p>`, 'Reset everything', 'Before Reset all progress', async () => { await resetAllProgress(); refreshView(); return 'All progress reset'; }); },
   dangerGo, undoGo, exportNow() { closeModal(); ACT.export(); },
   resetSet(el) { confirmTap(el, () => { resetSettings(['lessons', 'types', 'cur', 'seen', 'lastBackup', 'exams', 'status', 'revAll', 'extras', 'news', 'subs', 'dedupe', 'labL', 'labCur', 'labScope', 'trL', 'trScope', 'theme', 'themeFavorites', 'voice', 'remindAt', 'todayMin', 'backupNag']); applyTheme(true); applySettings(); refreshView(); refreshSection(); toast('Settings restored'); }); },
@@ -435,6 +435,9 @@ document.addEventListener('click', e => {
   if (fc && SES && S.tapFlip && SES.mode !== 'auto' && !(SES.dragged && Date.now() - SES.dragged < 350)) flipCard();
 });
 document.addEventListener('input', e => {
+  // Editing a field between taps breaks a double tap, even if a search
+  // button was recreated at exactly the same screen position.
+  if (e.isTrusted) lastTap=null;
   const t = e.target;
   if (t.id === 'brq') { BR.q = t.value; BR.limit = 60; clearTimeout(brT); brT = setTimeout(brRows, 110); if (!DICT && /[а-яё]/i.test(t.value)) loadDict().then(() => { if (TAB === 'cards' && BR.q.trim()) brRows(); }).catch(() => { }); }      // книги, детской: the noun and adjective forms come with the dictionary
   else if (t.id === 'setq') settingsSearch(t.value);

@@ -6,7 +6,15 @@ import { CARDS, byL, progressId } from './data.js';
 import { norm, headword, dayAdd, dkey } from './util.js';
 
 export const skills = { read:'Recognition', write:'Production', listen:'Listening', use:'Application' };
-export const evidence = () => META.evidence ??= { cards:{}, topics:{}, pairs:{}, misses:[] };
+export function evidence() {
+  const db = META.evidence ??= {};
+  // A partial local save may have intact topics and a missing row table.
+  for (const k of ['cards','topics','pairs']) {
+    if (!db[k] || typeof db[k] !== 'object' || Array.isArray(db[k])) db[k] = {};
+  }
+  if (!Array.isArray(db.misses)) db.misses = [];
+  return db;
+}
 const fresh = () => [0,0,0,0,0,0,0,0];
 // The run that clears a weakness counts spaced successes only: one once the row is due (10 minutes after a miss, then a study day, two, four later),
 // so three right answers within minutes no longer clear a word. weak: an answer that shows little counts as an attempt, never toward the run.
@@ -54,19 +62,42 @@ function prunePairs(pairs, at) {
   const keys = Object.keys(pairs); if (keys.length <= 200) return;
   keys.sort((a,b)=>pairs[b][0]-pairs[a][0] || pairs[b][1]-pairs[a][1]).slice(200).forEach(k=>delete pairs[k]);
 }
-export function track(c, skill, ok, {topic, test, other, you, expected, context, aided=false} = {}) {
+// The eight-field scheduling row remains compatible with old clients.
+// Extra counts start when first observed. Never infer how older answers
+// were obtained. [initial independent result (-1 if unknown), independent
+// hits, independent tries, assisted, retries, self-ratings, last update,
+// earlier hits, earlier attempts].
+function countAttempt(db, previous, id, skill, at, ok, assisted, retry, self) {
+  const stats = (db.attempts ??= {})[id] ??= {};
+  previous.attempt = {old: stats[skill]};
+  const r = stats[skill] ? [...stats[skill]] : [-1,0,0,0,0,0,0,previous.card?.[0]||0,previous.card?.[1]||0];
+  if (retry) r[4]++;
+  else if (self) r[5]++;
+  else if (assisted) r[3]++;
+  else {
+    if (!previous.card) r[0] = +ok;
+    r[1] += +ok;
+    r[2]++;
+  }
+  r[6] = at;
+  stats[skill] = r;
+}
+
+export function track(c, skill, ok, {topic, test, other, you, expected, context, aided=false, retry=false, self=false} = {}) {
   const db = evidence(), id = c && CARDS[c.id] ? c.id : null, at = Date.now(), weak = WEAK.has(context);
+  const assisted = aided || retry || self || weak;
   const previous = { id:skill ? id : null, skill, topic, card:skill && id && db.cards[id]?.[skill], group:topic && db.topics[topic] };
   if (id && skill && !(weak && ok)) {
     const row = db.cards[id] ??= {};
     const last=row[skill]?.[2];
-    if (!aided && !weak && last && at-last >= 18*3600e3 && dkey(last)!==dkey(at)) {
+    countAttempt(db, previous, id, skill, at, ok, assisted, retry, self);
+    if (!assisted && last && at-last >= 18*3600e3 && dkey(last)!==dkey(at)) {
       const delayed = (db.delayed ??= {})[id] ??= {};
       const old=delayed[skill];
       previous.delay={old};
       delayed[skill]=[(old?.[0]||0)+Number(ok),(old?.[1]||0)+1,at];
     }
-    row[skill] = update(row[skill],ok,at,test,weak);
+    row[skill] = update(row[skill],ok,at,test,assisted);
   }
   if (topic) db.topics[topic] = update(db.topics[topic],ok,at,test,weak);
   const pair = id && other && !weak && CARDS[other.id] && other.id!==id && c.t==='v' && other.t==='v' ? pairKey(id,other.id) : null;
@@ -86,12 +117,12 @@ export function track(c, skill, ok, {topic, test, other, you, expected, context,
     // Right once since: no longer a miss that the trainer's next round starts with (session.js startSession).
     const t = db.tids; previous.tids = [topic,t[topic]]; t[topic] = t[topic].filter(x=>x!==id); if (!t[topic].length) delete t[topic];
   }
-  if (ok && pair && db.pairs[pair] && !weak && (db.pairs[pair][3] || 0) <= at) {
+  if (ok && pair && db.pairs[pair] && !assisted && (db.pairs[pair][3] || 0) <= at) {
     const r = db.pairs[pair], run = (r[2] || 0)+1;
     previous.pair=pair; previous.pairValue=r;
     if (run >= 3) delete db.pairs[pair]; else db.pairs[pair] = [r[0],r[1],run,dayAdd(at,2 ** (run-1))];
   }
-  save();
+  save('skill',previous.id);
   return previous;
 }
 // 'Not a mix-up': a pair the learner dismisses is dropped (a slip of the thumb, two words that both fit). A new mix-up brings it back.
@@ -104,6 +135,11 @@ export function undoTrack(p) {
     restore(db.cards[p.id],p.skill,p.card);
     if (!Object.keys(db.cards[p.id]).length) delete db.cards[p.id];
   }
+  if (p.attempt && db.attempts?.[p.id]) {
+    restore(db.attempts[p.id],p.skill,p.attempt.old);
+    if (!Object.keys(db.attempts[p.id]).length) delete db.attempts[p.id];
+    if (!Object.keys(db.attempts).length) delete db.attempts;
+  }
   if (p.delay && db.delayed?.[p.id]) {
     restore(db.delayed[p.id],p.skill,p.delay.old);
     if (!Object.keys(db.delayed[p.id]).length) delete db.delayed[p.id];
@@ -113,7 +149,48 @@ export function undoTrack(p) {
   if (p.pair) restore(db.pairs,p.pair,p.pairValue);
   if (p.tids) restore(db.tids ??= {},p.tids[0],p.tids[1]);
   if (p.misses) db.misses=p.misses;
-  save();
+  save('skill',p.id);
+}
+// Aggregate only the supplied cards. Dates are the last measured
+// attempt for this skill, never the time its panel was opened.
+export function skillCoverage(cards, key, db=evidence()) {
+  const c = {words:0, tried:0, today:0, last:0, first:0, firstHits:0,
+    independent:0, hits:0, helped:0, retries:0, self:0, earlier:0,
+    delayed:0, delayedHits:0, delayedAt:0};
+  const day = dkey();
+  for (const {id} of cards) {
+    if (ST.cards[id]?.su) continue;
+    c.words++;
+    const row = db.cards[id]?.[key];
+    if (!row?.[1]) continue;
+    c.tried++;
+    c.last = Math.max(c.last, row[2]);
+    if (dkey(row[2]) === day) c.today++;
+    const stats = db.attempts?.[id]?.[key], delay = db.delayed?.[id]?.[key];
+    if (stats) {
+      const [first, hits, independent, helped, retries, self] = stats;
+      if (first >= 0) { c.first++; c.firstHits += first; }
+      c.hits += hits; c.independent += independent; c.helped += helped;
+      c.retries += retries; c.self += self;
+      c.earlier += Math.max(0, row[1] - independent - helped - retries - self);
+    } else c.earlier += row[1];
+    if (delay) {
+      c.delayedHits += delay[0]; c.delayed += delay[1];
+      c.delayedAt = Math.max(c.delayedAt, delay[2]);
+    }
+  }
+  return c;
+}
+
+// Retain earlier skill evidence. Exclude new retries, hints and self-ratings
+// when weighting the measured skill portion of the preparation estimate.
+export function measuredSkill(db, id, key) {
+  const row = db.cards[id]?.[key];
+  if (!row?.[1]) return 0;
+  const stats = db.attempts?.[id]?.[key];
+  if (!stats) return score(row);
+  const [,hits, independent,,,,,olderHits,older] = stats;
+  return independent + older ? (hits + olderHits) / (independent + older) : 0;
 }
 export const score = r => r?.[1] ? r[0]/r[1] : 0;
 export function skillSummary(cards, skill) {
@@ -146,13 +223,19 @@ export function mergeEvidence(j) {
     mergeRows(into,clean);
     if (Object.keys(into).length) db.cards[key] = into;
   }
-  for (const [id,rows] of Object.entries(j.delayed || {})) {
-    const key=progressId(id);
-    if (!key) continue;
-    for (const [skill,r] of Object.entries(rows || {})) {
-      if (!Object.hasOwn(skills,skill) || !Array.isArray(r) || r.length!==3 || !r.every(Number.isFinite) || r[0]<0 || r[1]<r[0]) continue;
-      const target=(db.delayed??={})[key]??={};
-      if (!target[skill] || target[skill][2]<r[2]) target[skill]=r;
+  for (const [table,size,time] of [['delayed',3,2], ['attempts',9,6]]) {
+    for (const [id,rows] of Object.entries(j[table] || {})) {
+      const key = progressId(id);
+      if (!key || !db.cards[key]) continue;
+      for (const [skill,r] of Object.entries(rows || {})) {
+        if (!Object.hasOwn(skills,skill) || !db.cards[key][skill] ||
+            !Array.isArray(r) || r.length !== size || !r.every(Number.isSafeInteger) ||
+            r.slice(1).some(n => n < 0)) continue;
+        if (table === 'delayed' ? r[0] < 0 || r[0] > r[1] || !r[1] :
+            ![-1,0,1].includes(r[0]) || r[1] > r[2] || (r[0] >= 0 && !r[2]) || r[7] > r[8]) continue;
+        const target = (db[table] ??= {})[key] ??= {};
+        if (!target[skill] || target[skill][time] < r[time]) target[skill] = r;
+      }
     }
   }
   mergeRows(db.topics,j.topics);

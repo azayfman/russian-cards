@@ -1,12 +1,12 @@
 import { $, esc, ruH, ic, shuffle, plain, dkey, plural } from './util.js';
 import { S, ST, META, setExamDate, logDay, setS } from './store.js';
 import { CARDS, byL, ALL_LESSONS, REV, deckCards, lessonLabel, lessonName, loadGrammar, examCards as lessonCards } from './data.js';
-import { skills, evidence, score, skillSummary, weaknesses } from './learning.js';
+import { skills, evidence, score, skillSummary, skillCoverage, weaknesses } from './learning.js';
 import { sheet, sheetUpdate, sheetHead, closeSheets, toast } from './ui.js';
 import { grammarStats, questionName, weakScore } from './lab.js';
 import { DRILLS, prepDrill, prepSentences } from './drills.js';
 import { SES, MODES, MODE_INFO, startSession, hooks, showType, qCard, showCur } from './session.js';
-import { readiness, weakFirst, recallNow, recallAt } from './srs.js';
+import { preparation, weakFirst } from './srs.js';
 
 const all = () => Object.values(byL).flat().filter(c=>!ST.cards[c.id]?.su);
 const free = () => deckCards({types:{v:true,c:true,f:false}}).filter(c=>!ST.cards[c.id]?.su);
@@ -21,9 +21,15 @@ export function skillPanel(c) {
   if (!rows) return '';
   const tested = Object.keys(skills).filter(k=>rows[k]?.[4]>=CLEAR);
   return `<div class="mod">Skills · ${tested.length} of 4 consistent</div><div class="grp">${Object.entries(skills).map(([k,name])=>{
-    const r=rows[k], text = r ? r[0]+' of '+r[1]+' unaided'+(r[4]>=CLEAR?' · consistent':'') : 'No attempts yet';
+    const r = rows[k], stats = skillCoverage([c],k);
+    const text = r ? r[0]+' of '+r[1]+' in practice · '+dateOf(stats.last)+
+      (r[4]>=CLEAR?' · consistent':'')+
+      (stats.delayed?' · '+stats.delayedHits+'/'+stats.delayed+' delayed':'')+
+      (stats.helped?' · '+stats.helped+' assisted':'')+
+      (stats.retries?' · '+plural(stats.retries,'retry','retries'):'')+
+      (stats.self?' · '+stats.self+' self-rated':'') : 'No attempts yet';
     return row('data-act="practiceSkill" data-k="'+k+'" data-id="'+esc(c.id)+'"',name,text,pct(r));
-  }).join('')}</div><p class="note">Three unaided successes on different days count as consistent.</p>`;
+  }).join('')}</div><p class="note">Three spaced successes count as consistent. New hints, retries and self-ratings stay out of this count.</p>`;
 }
 // Where a word stands whole in a sentence, so the gap never cuts into a longer word («Э́_____ го́род» for тот). -1 if it is not there.
 const LET = /[\p{L}\p{M}]/u;
@@ -78,7 +84,7 @@ export async function notebook(el) {
     .filter(x=>x.h).sort((a,b)=>b.at-a.at || a.s-b.s), shown=full ? spots : spots.slice(0,SPOTS);
   const seen=new Map(); for (const m of db.misses) { const k=m.id ? m.id+'|'+(m.skill || m.topic) : m.topic+'|'+m.context; const g=seen.get(k); g ? g.n++ : seen.set(k,{m,n:1}); }
   const mistakes=[...seen.values()].slice(0,30).map(({m,n})=>missRow(m,n,db)).join('');
-  sheet(sheetHead('Mistake notebook')+`<p class="note">Tap a skill for a short round. A missed word stays here until it is right, unaided, on three different days.</p>
+  sheet(sheetHead('Mistake notebook')+`<p class="note">Tap a skill for a short round. Clear a missed word with three spaced correct answers. Hints, retries and self-ratings stay out of this count.</p>
     <p class="note">Recognition: knowing the meaning. Production: typing the Russian. Listening: knowing it by ear. Application: using it in a sentence or in the right form.</p>
     <div class="mod">Vocabulary</div><div class="grp">${Object.entries(skills).map(([k,name])=>{
       const r=skillSummary(cards,k), weak=weaknesses(k,cards), words=weak.slice(0,3).map(c=>plain(c.ru).replace(/\s*\(.*$/,'')).join(', ')+(weak.length>3?'…':'');
@@ -146,15 +152,14 @@ export function prepPlan(n, days=null) {
   return {cs,newTest,spell,writingCount,listen:listen.slice(0,per),size,untested:untested.length,fresh,studied,quota,left,per};
 }
 const nextExam=()=>Object.keys(S.exams||{}).map(Number).filter(n=>new Date(S.exams[n]+'T23:59:59')>=new Date() && (REV(n)||byL[n])).sort((a,b)=>S.exams[a].localeCompare(S.exams[b]))[0]||S.cur;
-// What the readiness figure is made of, as plain facts: recall (on the test day when it is set), unaided skill answers, test answers.
-function parts(cs, at) {
-  const db=evidence().cards; let mem=0, memN=0, ok=0, tries=0, hits=0, tests=0, tested=0;
-  for (const c of cs) {
-    const st=ST.cards[c.id]; if (st?.s===2 && st.r) { mem+=(at ? recallAt(c.id,at) : recallNow(c.id)) ?? .9; memN++; }
-    let t=0; for (const r of Object.values(db[c.id] || {})) { ok+=r[0]; tries+=r[1]; hits+=r[6]; tests+=r[7]; t+=r[7]; } if (t) tested++;
-  }
-  const p=(a,b)=>b ? Math.round(100*a/b)+'%' : '';
-  return [[at ? 'Recall on test day' : 'Recall now',p(mem,memN),memN+' of '+cs.length+' words in review'],['Skill answers',p(ok,tries),plural(tries,'unaided answer')],['Test answers',p(hits,tests),tested+' of '+cs.length+' words in a test'+(tested*2<cs.length ? ' · little evidence yet' : '')]];
+// The three displayed components use the same denominators as the estimate.
+function parts(p, at) {
+  const pct = n => Math.round(n*100)+'%';
+  return [
+    [at ? 'Memory on test day' : 'Memory now',pct(p.memory),p.reviewed+' of '+p.words+' words in review'],
+    ['Skill estimate',pct(p.skills),p.measured+' of '+(p.words*3)+' word and skill combinations tried'],
+    ['Test evidence',pct(p.test),p.tested+' of '+p.words+' words tested · limited credit for small samples']
+  ];
 }
 // The test day as a time, for recall projected to it (midday, so the day's own study counts). null: no date, or one already past.
 export const examAt = date => { const t = date ? new Date(date+'T12:00:00').getTime() : NaN; return t > Date.now() ? t : null; };
@@ -176,19 +181,30 @@ function planRows(n, plan, days, tags) {
   const order=days!==null && days>=0 && days<=2 ? ['test','spell','newTest','listen','grammar','learn','cram'] : ['learn','newTest','spell','listen','grammar','cram','test'];
   return order.map(k=>r[k]).join('');
 }
-function coverage(cs) {
-  const db=evidence();
+const partRows = (prep, at) => parts(prep,at).map(([k,v,sub])=>`<p class="note"><b>${k} ${v}</b> · ${sub}</p>`).join('');
+const dateOf = at => at ? new Date(at).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}) : '';
+export function coverage(cs) {
   const prior=cs.filter(c=>ST.cards[c.id]?.s===2 && !ST.cards[c.id]?.r).length;
-  const rows=Object.entries(skills).map(([key,name])=>{
-    let covered=0, hits=0, tries=0;
-    for (const {id} of cs) {
-      if (db.cards[id]?.[key]?.[1]) covered++;
-      const delay=db.delayed?.[id]?.[key];
-      if (delay) { hits+=delay[0]; tries+=delay[1]; }
-    }
-    return `<p class="note"><b>${name}</b> · ${covered}/${cs.length} words tried · ${tries ? hits+'/'+tries+' delayed first attempts correct' : 'no delayed checks yet'}</p>`;
+  const delayed=Object.keys(skills).map(k=>skillCoverage(cs,k));
+  const rows=Object.values(skills).map((name,i)=>{
+    const m=delayed[i];
+    const extras=[
+      m.first && m.firstHits+'/'+m.first+' on first exposure',
+      m.independent && m.hits+'/'+m.independent+' independent',
+      m.helped && m.helped+' assisted',
+      m.retries && (m.retries===1?'1 retry':m.retries+' retries'),
+      m.self && m.self+' self-rated',
+      m.earlier && m.earlier+' older answers without a breakdown'
+    ].filter(Boolean);
+    return `<div class="skill-coverage"><b>${name}</b><span>${m.tried}/${m.words} words tried${m.today?' · '+m.today+' today':''}${m.last?' · last '+esc(dateOf(m.last)):''}</span>
+      <span>${m.delayed?m.delayedHits+'/'+m.delayed+' delayed first attempts correct · last '+esc(dateOf(m.delayedAt)):'No delayed checks yet'}</span>
+      ${extras.length?`<small>${extras.join(' · ')}</small>`:''}</div>`;
   });
-  return `<details><summary>Skill coverage · ${prior} marked known</summary>${rows.join('')}<p class="note">A delayed check is the first unaided attempt on a later day, at least 18 hours after the last one. Same-day retries stay out.</p></details>`;
+  const checked=delayed.reduce((n,m)=>n+m.delayed,0), hits=delayed.reduce((n,m)=>n+m.delayedHits,0);
+  const latest=Math.max(...delayed.map(m=>m.delayedAt));
+  return `<div class="delay-line"><b>Delayed recall</b> · ${checked ? hits+'/'+checked+' correct · last '+esc(dateOf(latest)) : 'Waiting for a later attempt'}</div>
+    <details class="skill-record"><summary>Skill coverage · ${plural(cs.length,'word')} · ${prior} marked known</summary>${rows.join('')}
+    <p class="note">A delayed check is a first unaided attempt on a later study day, at least 18 hours after the previous attempt. First exposure counts only the first recorded try at a skill, when unaided.</p></details>`;
 }
 let prepRequest=0;
 export async function examSheet(n=nextExam(), update=false) {
@@ -196,24 +212,32 @@ export async function examSheet(n=nextExam(), update=false) {
   const date=S.exams[n]||'', days=daysTo(date), plan=prepPlan(n,days), {cs}=plan;
   const G=await loadGrammar(), tags=(await grammarStats(REV(n)||[n])).filter(t=>t.wrong>0).sort((a,b)=>(b.right+b.wrong>=3)-(a.right+a.wrong>=3) || weakScore(b)-weakScore(a));      // ranked as Texts ranks them: three answers before a point counts as weak
   if (request!==prepRequest || (update && (!form || form!==$('#prepLesson') || form.closest?.('.out')))) return;
-  const last=META.lessonTests[n], today=new Date(), min=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  const prep=preparation(cs,examAt(date)), last=META.lessonTests[n], today=new Date(), min=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
   const quota=p=>p.quota && p.left ? `<p class="note">About ${p.quota} word${p.quota===1?'':'s'} a day to cover the ${p.left} not yet ready before the test.</p>` : '';
   const html=sheetHead('Exam prep')+`<div class="grp"><label class="row"><span>Lesson</span><select class="inp" id="prepLesson">${ALL_LESSONS().filter(k=>byL[k]||REV(k)).map(k=>`<option value="${k}"${n===k?' selected':''}>${lessonLabel(k)} · ${esc(lessonName(k))}</option>`).join('')}</select></label>
     <label class="row"><span id="prepWhen">${whenText(days)}</span><input class="inp" type="date" id="prepDate" aria-label="Test date" min="${min}" value="${esc(date)}"></label>
     <button class="row" data-act="prepClear" data-n="${n}" id="prepClear"${date?'':' hidden'}><span>Clear the test date</span></button></div>
     ${n>=101 && n<=109 ? `<button class="row" data-act="prepScope" data-n="${n}" aria-pressed="${!!S.examNews}"><span>Include News in thematic tests<small>${S.examNews?'Course + News':'Course only'} · independent of the study deck</small></span>${ic(S.examNews?'check':'plus')}</button>` : ''}
-    <div class="mod">Preparation estimate</div><div class="panel"><div class="prep-score" id="prepScore">${Math.round(readiness(cs, examAt(date) ?? Date.now())*100)}%</div>
+    <div class="mod">Preparation estimate</div><div class="panel"><div class="prep-score" id="prepScore">${Math.round(prep.estimate*100)}%</div>
     <p>${plan.untested} of ${cs.length} words untested · ${plan.writingCount} need writing. These groups overlap.</p>
     ${last && last.at ? `<p class="note">Last test · ${esc(new Date(last.at).toLocaleDateString())} · ${last.last}%${last.total?' of '+last.total+' questions':''}${last.requested && !last.listening?' · listening unassessed':''}</p>` : ''}
     ${coverage(cs)}
-    ${parts(cs, examAt(date)).map(([k,v,sub])=>`<p class="note"><b>${k}${v?' '+v:''}</b> · ${sub}</p>`).join('')}
-    <p class="note">Use this estimate to plan practice. It weighs recall 40%, skill answers 30% and test answers 30%. Untried words count as zero. Your exam score may differ.</p><div id="prepQuota">${quota(plan)}</div></div>
+    <div id="prepParts">${partRows(prep,examAt(date))}</div>
+    <p class="note">Use this estimate to plan practice. It weighs memory 40%, recognition, production and listening together 30%, and tests 30%. Untried skills count as zero. New assisted answers, retries and self-ratings stay out of the skill estimate.</p><div id="prepQuota">${quota(plan)}</div></div>
     <div class="mod">Your plan</div><div class="grp" id="prepPlan">${planRows(n,plan,days,tags)}</div>${notesLinks(tags.length?[...new Set(REV(n)||[n])]:[],G)}
     <button class="btn s full" style="margin-top:14px" data-act="labExam">Mock reading exam</button>`;
   if (update) sheetUpdate(html); else sheet(html,()=>hooks.refresh());
   $('#prepLesson').onchange=e=>examSheet(+e.target.value,true);
   // A new date updates the countdown and the plan in place: the input stays put, so an open date picker is not pulled from under the finger.
-  const redraw=v=>{ const d=daysTo(v), p=prepPlan(n,d); $('#prepWhen').textContent=whenText(d); $('#prepScore').textContent=Math.round(readiness(cs, examAt(v) ?? Date.now())*100)+'%'; $('#prepPlan').innerHTML=planRows(n,p,d,tags); $('#prepQuota').innerHTML=quota(p); $('#prepClear').hidden=!v; };
+  const redraw=v=>{
+    const d=daysTo(v), p=prepPlan(n,d), at=examAt(v), estimate=preparation(cs,at);
+    $('#prepWhen').textContent=whenText(d);
+    $('#prepScore').textContent=Math.round(estimate.estimate*100)+'%';
+    $('#prepParts').innerHTML=partRows(estimate,at);
+    $('#prepPlan').innerHTML=planRows(n,p,d,tags);
+    $('#prepQuota').innerHTML=quota(p);
+    $('#prepClear').hidden=!v;
+  };
   $('#prepDate').onchange=e=>{ setExamDate(n,e.target.value); redraw(e.target.value); };
   clearDate=()=>{ setExamDate(n,''); $('#prepDate').value=''; redraw(''); toast('Test date cleared','','check'); };
 }

@@ -795,3 +795,8 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
   #trfoot:has(.kbd) .btn { min-height:44px; padding:9px; }
   #ses:has(#sfoot .kbd) #combo { position:absolute; top:48px; }
 }
+.delay-line{margin-top:5px;line-height:1.45;overflow-wrap:anywhere}
+.skill-record{margin:6px 0;line-height:1.45}
+.skill-record summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:650}
+.skill-coverage{display:grid;gap:3px;border-top:1px solid var(--line);padding:12px 0;font-size:.95em;overflow-wrap:anywhere}
+.skill-coverage small{font-size:.93em;color:var(--mute)}

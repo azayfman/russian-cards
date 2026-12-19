@@ -1,12 +1,13 @@
 // The Progress screen: activity, forecasts, memory statistics, records and achievements.
 import { $, esc, ic, ruH, clamp, DAYMS, dstart, dk, dkey, dayAdd, fmtN, fmtSec, fmtMin, fmtDays, pct, plain, plural } from './util.js';
 import { ST, S, META, logDay, readLog } from './store.js';
-import { D, CARDS, byL, deckCards, LESSONS, lessonName, lessonLabel, lessonShort, isCustom } from './data.js';
+import { D, CARDS, byL, deckCards, LESSONS, lessonName, lessonLabel, lessonShort, isCustom, REV, examCards } from './data.js';
 import { counts, stat, forecast, recallNow } from './srs.js';
 import { streak, rankOf, RANKS, insignia, ACH } from './game.js';
 import { SRC, live } from './data.js';
 import { orBandRows } from './orus.js';
 import { SACT, toast, secCols } from './ui.js';
+import { coverage } from './coach.js';
 import { trialRow } from './trial.js';
 import { startSession } from './session.js';
 
@@ -49,8 +50,14 @@ export function renderStats() {
   const ib = [0, 0, 0, 0, 0, 0, 0], il = ['1d', '2–3', '4–7', '8–21', '22–60', '61–180', '181+']; let sS = 0, nS = 0, rSum = 0, rN = 0;
   for (const id in ST.cards) { const s = ST.cards[id]; if (s.s !== 2 || !s.r || s.su || !live(id)) continue; const i = s.i; ib[i <= 1 ? 0 : i <= 3 ? 1 : i <= 7 ? 2 : i <= 21 ? 3 : i <= 60 ? 4 : i <= 180 ? 5 : 6]++; if (s.S) { sS += s.S; nS++; } const r = recallNow(id); if (r != null) { rSum += r; rN++; } }
   const tests = Object.keys(META.lessonTests).map(Number).sort((a, b) => a - b);
+  const current = SRC.or ? null : examCards(S.cur,false);
+  const currentName = (REV(S.cur) ? 'Review ' : S.cur>=101 ? 'Unit ' : 'Lesson ') + lessonLabel(S.cur);
+  const report = current?.length ? `<h2 class="sec"><span>${currentName} · Course vocabulary</span>
+    <button data-act="examPrep" data-n="${S.cur}">Exam prep</button></h2>
+    <div class="panel">${coverage(current)}</div>` : '';
   el.innerHTML = `<div class="top"><h1 class="ru">Progress<small>${fmtN(tn)} answer${tn === 1 ? '' : 's'} · ${fmtMin(tt)} studied</small></h1></div>
-  <div class="grp">${trialRow()}<button class="row" data-act="notebook"><i class="lead">${ic('pencil')}</i><span>Mistake notebook<small>Review missed answers and practice weak skills</small></span>${ic('next')}</button><button class="row" data-act="labStats"><i class="lead">${ic('book')}</i><span>Sentences, reading and listening<small>Accuracy in the Texts tab, passages read and mock exam levels</small></span>${ic('next')}</button></div>
+  <div class="grp">${trialRow()}<button class="row" data-act="notebook"><i class="lead">${ic('pencil')}</i><span>Mistake notebook<small>Review missed answers and practice weak skills</small></span>${ic('next')}</button><button class="row" data-act="labStats"><i class="lead">${ic('book')}</i><span>Sentences, reading and listening<small>Accuracy in Texts, passages read and practice bands</small></span>${ic('next')}</button></div>
+  ${report}
   <div class="tiles"><div class="tile">${ic('flame')}<b>${st}</b><small>day streak${META.freezes ? ' · ' + plural(META.freezes, 'freeze') : ''}</small></div><div class="tile">${ic('cards')}<b>${L.n}<span style="font-size:15px;color:var(--mute)"> / ${S.goal}</span></b><small>answers today · ${fmtMin(L.t || 0)}</small></div><div class="tile">${ic('target')}<b>${n7 ? Math.round(c7 / n7 * 100) + '%' : '—'}</b><small>correct, last 7 days</small></div><div class="tile">${ic('star')}<b>${o.mature}</b><small>cards mastered</small></div></div>
   ${S.xp ? `<h2 class="sec"><span>Rank</span></h2><div class="panel xp" style="display:flex;gap:12px;align-items:center"><span class="chev">${insignia(rk)}</span><div style="flex:1"><div class="rk ru">${ruH(R[0])}<small>${R[1]} · ${fmtN(META.xp)} XP</small></div><div class="bar" style="margin-top:7px"><i style="width:${RANKS[rk + 1] ? clamp((META.xp - R[2]) / (RANKS[rk + 1][2] - R[2]) * 100, 2, 100) : 100}%"></i></div><small class="note" style="display:block;margin:7px 0 0">${RANKS[rk + 1] ? fmtN(RANKS[rk + 1][2] - META.xp) + ' XP to <span lang="ru">' + esc(plain(RANKS[rk + 1][0])) + '</span> (' + esc(RANKS[rk + 1][1]) + ')' : 'Top rank reached'}</small></div></div>` : ''}
   ${!tn ? '<h2 class="sec"><span>Activity</span></h2><div class="panel"><p class="note" style="margin:0">Your activity, the reviews coming up and your memory figures appear here once you have answered some cards.</p></div>' : `<h2 class="sec"><span>Activity</span></h2><div class="panel"><div class="heat" role="img" aria-label="${plural(days.filter(k => META.log[k].n).length, 'day')} studied in all">${heat}</div><div class="legend"><span>Last ${W} weeks</span><span><i style="background:color-mix(in srgb,var(--acc) 30%,transparent)"></i>some</span><span><i style="background:var(--acc)"></i>goal and beyond</span><span><i style="background:var(--young)"></i>freeze</span></div></div>

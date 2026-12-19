@@ -236,6 +236,13 @@ def dictionary(browser,url):
             return real(path,opts);
           };
         }""")
+        # Repeating this action after editing the search is intentional,
+        # even at the very same coordinates within the double-tap guard.
+        pg.evaluate("""()=>{
+          const t = Date.now();
+          window.realNow=Date.now;
+          Date.now=()=>t;
+        }""")
         tap(pg,'orAll')
         until(pg,"!!window.releaseWordLoad")
         pg.locator('#orq').fill('учитель')
@@ -244,6 +251,7 @@ def dictionary(browser,url):
         assert pg.locator('#orScope').input_value()=='deck'
         pg.locator('#orq').fill('дом')
         tap(pg,'orAll')
+        pg.evaluate('Date.now=window.realNow')
         until(pg,"document.querySelector('#orScope').value==='all'",30000)
         assert pg.locator('#orlist [data-act=card]').count()
         tap(pg,'orBulk')
@@ -509,7 +517,14 @@ def voice_guard(browser,url):
 
 def exam_plans(browser,url):
     with profile(browser,url) as pg:
-        inspect(pg,"lab.labTest.lb().tag['18:num24']=[1,2]")
+        inspect(pg,"""lab.labTest.lb().tag['18:num24']=[1,2];
+          for (const c of d.examCards(18)) skills.track(c,'read',true);
+          const c=d.examCards(18)[0];
+          skills.track(c,'write',true,{self:true});skills.track(c,'write',true,{retry:true})""")
+        view(pg,'stats')
+        pg.locator('#v-stats .skill-record summary').press('Enter')
+        report=pg.locator('#v-stats .skill-record').inner_text()
+        assert '52/52 on first exposure' in report and '1 self-rated' in report and '1 retry' in report,report
         view(pg,'course')
         tap(pg,'lessonHub','[data-n="18"]')
         tap(pg,'examPrep')
@@ -518,11 +533,18 @@ def exam_plans(browser,url):
         tap(pg,'closeSheet')
         field=pg.locator('#prepDate')
         field.wait_for()
+        assert pg.locator('#prepScore').inner_text()=='10%'
+        assert 'Skill estimate 33%' in pg.locator('#prepParts').inner_text()
+        future=inspect(pg,'return util.dkey(util.dayAdd(Date.now(),4))')
+        field.fill(future)
+        field.dispatch_event('change')
+        assert 'Memory on test day' in pg.locator('#prepParts').inner_text()
         date=field.get_attribute('min')
         field.fill(date)
         field.dispatch_event('change')
         assert inspect(pg,'return S.exams[18] || null')==date, 'date ignored after returning from Grammar'
         tap(pg,'prepClear')
+        assert 'Memory now' in pg.locator('#prepParts').inner_text()
         assert not inspect(pg,'return S.exams[18]')
         pg.locator('#prepLesson').select_option('109')
         tap(pg,'prepScope')

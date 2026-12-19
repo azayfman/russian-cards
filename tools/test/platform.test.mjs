@@ -18,7 +18,7 @@ Object.assign(globalThis, { innerWidth: 390, innerHeight: 844, matchMedia: () =>
 const DAY0 = Date.now() - 864e5, today = new Date().toISOString().slice(0, 10);
 localStorage.setItem('rc3', JSON.stringify({ v: 3, set: { fcV: 2, flipAnim: 'flip"><img src=x onerror=alert(1)>', theme: 'stanczyk', lessons: [18] },
   meta: { xp: 5, log: { [today]: { n: 3, c: 2, xp: 5, t: 9, nw: 1, rv: 2 } }, quests: { [today]: { ids: [['review', '<img src=x onerror=alert(1)>']], prog: {}, done: {} } },
-    evidence: { cards: { 'v:18:старый': { read: [1, 1, DAY0, 0, 1, 0, 0, 0] } }, topics: {}, pairs: {}, misses: [] } }, custom: [], del: [], decks: [] }));
+    evidence: { cards: { 'v:18:старый': { read: [1, 1, DAY0, 0, 1, 0, 0, 0] } }, delayed: { 'v:18:старый': { read: [1, 1, DAY0] } }, topics: {}, pairs: {}, misses: [] } }, custom: [], del: [], decks: [] }));
 localStorage.setItem('rc3c', JSON.stringify({ 'v:18:старый': { s: 2, d: DAY0 + 5 * 864e5, i: 5, e: 250, r: 3, l: 0, p: 0, t: DAY0, m: DAY0 } }));
 
 const store = await import('../../js/store.js');
@@ -26,6 +26,8 @@ const { S, ST, META, save, flush, restoreNewer, storageFailing } = store;
 assert.equal(S.flipAnim, 'flip', 'a choice setting outside its list falls back to the default');
 assert.equal(META.quests[today], undefined, 'a quest with a goal that is not a number is dropped');
 assert.equal(META.evidence.cards['v:18:старый'].read[2], DAY0, 'evidence rows saved inside rc3 by an earlier version are kept');
+assert.deepEqual(META.evidence.delayed['v:18:старый'].read, [1, 1, DAY0], 'older inline delayed results survive migration');
+const { track, undoTrack } = await import('../../js/learning.js');
 const { loadData, CARDS, byL } = await import('../../js/data.js');
 await loadData();
 const srs = await import('../../js/srs.js');
@@ -160,9 +162,54 @@ assert.deepEqual(Object.keys(again.ST.cards).sort(), Object.keys(ST.cards).sort(
 assert.deepEqual(again.META.evidence.cards, META.evidence.cards, 'and the evidence rows from rc3v');
 pass('journal');
 
+// Only changed IDs are serialized after a whole write. A change to one
+// record must not skip a second answer, a batch edit or a deletion.
+track(c1,'write',false);
+const prior = META.evidence.cards[c1.id].write;
+prior[2] = DAY0;
+save('both'); flush();
+const baseCopies = ['rc3c','rc3v','rc3a','rc3d'].map(k => localStorage.getItem(k));
+const undo = track(c1,'write',true);
+track(c2,'listen',true,{aided:true});
+srs.patchCard(c1.id,{no:'Keep me'});
+srs.applySrs(c2.id,3);
+flush();
+assert.ok(store.verifyProgress());
+assert.deepEqual(baseCopies,['rc3c','rc3v','rc3a','rc3d'].map(k => localStorage.getItem(k)));
+for (const k of ['cards','attempts','delayed']) assert.equal(JSON.parse(localStorage.getItem('rc3')).meta.evidence[k],undefined);
+assert.deepEqual(JSON.parse(localStorage.getItem('rc3dj')).r[c1.id].write.slice(0,2),[1,1]);
+assert.equal(JSON.parse(localStorage.getItem('rc3aj')).r[c2.id].listen[3],1);
+const reboot = await import('../../js/store.js?run=answers');
+await reboot.restoreNewer();
+assert.deepEqual(reboot.META.evidence,JSON.parse(JSON.stringify(META.evidence)));
+assert.equal(reboot.ST.cards[c1.id].no,'Keep me');
+undoTrack(undo);
+flush();
+assert.ok(store.verifyProgress());
+assert.equal(META.evidence.delayed?.[c1.id]?.write,undefined);
+assert.equal(JSON.parse(localStorage.getItem('rc3dj')).r[c1.id],0);
+srs.applySrs(c1.id,2);
+srs.markKnown([c2.id,c3.id],false);
+track(c1,'write',true);
+save('both');
+track(c2,'listen',true,{retry:true});
+flush();
+assert.ok(store.verifyProgress());
+const beforeReset = structuredClone(META.evidence);
+delete META.evidence;
+save('both'); flush();
+const empty = await import('../../js/store.js?run=emptyEvidence');
+await empty.restoreNewer();
+assert.equal(empty.META.evidence,undefined,'an empty replacement never revives deleted evidence');
+META.evidence = beforeReset;
+save('both'); flush();
+assert.ok(store.verifyProgress());
+pass('skill journals and undo');
+
 // ----- the storage limit: a refused write keeps the change, puts the whole state in IndexedDB, and the next start takes it
 const setItem = localStorage.setItem; let refused = 0;
 localStorage.setItem = (k, v) => { if (/^rc3/.test(k) && v.length > 40) { refused++; throw Object.assign(new Error('quota'), { name: 'QuotaExceededError' }); } return setItem(k, v); };
+track(c2,'listen',false);
 for (let i = 0; i < 3; i++) srs.applySrs(c2.id, 3);
 const wanted = JSON.stringify(ST.cards[c2.id]); META.xp = 777; save('both'); flush();
 assert.ok(refused > 0 && storageFailing(), 'the refusal is noticed');
@@ -171,6 +218,7 @@ assert.equal(JSON.parse(IDB.get('state')).cards[c2.id].r, ST.cards[c2.id].r, 'th
 localStorage.setItem = setItem;
 const third = await import('../../js/store.js?run=3'); const r3 = await third.restoreNewer();
 assert.equal(r3.how, 'newer'); assert.equal(JSON.stringify(third.ST.cards[c2.id]), wanted); assert.equal(third.META.xp, 777);
+assert.deepEqual(third.META.evidence, JSON.parse(JSON.stringify(META.evidence)));
 pass('storage limit');
 
 // ----- damaged or newer saved data is never written over before a good copy is looked for
