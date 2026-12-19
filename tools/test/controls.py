@@ -318,6 +318,23 @@ def read_passages(browser,url):
             assert pg.locator('#lbody .sn.ev').count()
             tap(pg,'labEvSay')
             if decision=='labEnYes':
+                # Select a glossary word that has no course card yet.
+                find=r"""const words=document.querySelectorAll('#lbody .gl .w[data-g]');
+                  return Array.from(words).findIndex(w=>{
+                    const base=/^([а-яё́ -]+): /i.exec(w.dataset.g)?.[1]||w.textContent;
+                    return !lab.courseCard(base);
+                  });"""
+                index=inspect(pg,find)
+                assert index>=0
+                word=pg.locator('#lbody .gl .w[data-g]').nth(index)
+                word.press('Enter')
+                until(pg,"document.activeElement?.dataset.act==='labSave'")
+                pg.keyboard.press('Escape')
+                assert not pg.locator('#lgl').is_visible()
+                assert word.evaluate('w=>w===document.activeElement')
+                word.click()
+                tap(pg,'labSave')
+                assert inspect(pg,'return ST.custom.length===1 && !!ST.custom[0].ex')
                 tap(pg,'labRen')
                 tap(pg,'labRenPick','[data-i="-1"]')
                 pg.locator('#rent').fill('Review answer for comparison.')
@@ -361,7 +378,10 @@ def translate_tools(browser,url):
         tap(pg,'trQuit')
         tap(pg,'trSetup')
         tap(pg,'trOks')
-        tap(pg,'trOkCopy')
+        pg.evaluate("""()=>Object.defineProperty(navigator,'clipboard',{configurable:true,
+          value:{writeText:async text=>{window.copied=text}}})""")
+        control(pg,'trOkCopy').press('Enter')
+        assert pg.evaluate("window.copied?.includes('deliberately different')")
         tap(pg,'trOkDel')
         assert not control(pg,'trOkDel').count()
         tap(pg,'closeSheet')
@@ -405,11 +425,11 @@ def voice_guard(browser,url):
         # The simulated remote voice is ranked higher and explicitly saved.
         # Local-only speech must never reach it, even when no local voice exists.
         inspect(pg,"Object.assign(S,{voice:'Premium',tts:true,localVoiceOnly:true});store.save();store.flush()")
-        pg.add_init_script("""window.calls=[];window.voices=[{lang:'ru-RU',name:'Premium',localService:false}];
+        pg.add_init_script("""window.utterances=[];window.calls=[];window.voices=[{lang:'ru-RU',name:'Premium',localService:false}];
         Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(t){this.text=t}}});
         Object.defineProperty(window,'speechSynthesis',{value:{
           cancel(){},getVoices(){return voices},addEventListener(k,f){if(k==='voiceschanged')window.updated=f},
-          speak(u){calls.push(u.voice?.name||'default');u.onstart?.();setTimeout(()=>u.onend?.(),40)}
+          speak(u){utterances.push(u.text);calls.push(u.voice?.name||'default');u.onstart?.();setTimeout(()=>u.onend?.(),40)}
         }});""")
         pg.reload(wait_until='domcontentloaded')
         view(pg,'set')
@@ -424,6 +444,47 @@ def voice_guard(browser,url):
         assert 'CC BY' in pg.locator('#spc').inner_text()
         tap(pg,'closeSheet')
         view(pg,'lab')
+        tap(pg,'labOwn')
+        assert not pg.locator('#ownRemote').count()
+        draft='Сегодня на улице солнечно. Мы идём в парк.'
+        pg.locator('#ownt').fill(draft)
+        tap(pg,'labOwnGo')
+        tap(pg,'labPlay')
+        control(pg,'labPlayBack',':enabled').press('Enter')
+        tap(pg,'labQuit')
+        assert not pg.evaluate("localStorage.getItem('rc3o')")
+        assert inspect(pg,"return !lab.labTest.sp().list.length")
+        assert pg.evaluate("calls.length>1 && calls.every(x=>x==='Local')")
+        inspect(pg,"S.localVoiceOnly=false")
+        pg.evaluate("calls=[];utterances=[];voices.splice(1);updated()")
+        tap(pg,'labOwn')
+        assert not pg.locator('#ownRemote').is_checked()
+        pg.locator('#ownt').fill(draft)
+        pg.locator('#ownKeep').check()
+        tap(pg,'labOwnGo')
+        tap(pg,'labPlay')
+        assert 'No on-device' in pg.locator('#lplt').inner_text()
+        # iOS priming may speak one silent space after local-only turns off.
+        assert pg.evaluate("utterances.every(t=>!t.trim())")
+        pg.evaluate("calls=[];utterances=[]")
+        tap(pg,'labOwn')
+        assert pg.locator('#ownt').input_value()==draft
+        assert draft not in inspect(pg,"return JSON.stringify(await backup.fullState())")
+        tap(pg,'labOwnClear')
+        assert pg.locator('#ownt').input_value()==''
+        assert not pg.evaluate("localStorage.getItem('rc3o')")
+        pg.locator('#ownt').fill(draft)
+        pg.locator('#ownRemote').check()
+        tap(pg,'labOwnGo')
+        tap(pg,'labPlay')
+        until(pg,'calls.length>0')
+        assert pg.evaluate("calls.every(x=>x==='Premium') && utterances[0].includes('Сегодня')")
+        tap(pg,'labOwn')
+        assert not pg.locator('#ownRemote').is_checked()
+        assert pg.locator('#ownt').input_value()==''
+        tap(pg,'closeSheet')
+        pg.evaluate("calls=[];voices.push({lang:'ru-RU',name:'Local',localService:true});updated()")
+        inspect(pg,"S.localVoiceOnly=true")
         inspect(pg,"""S.kbd=S.labDict=true;META.stages={'18:num24':[5,0,Date.now()]};
           return lab.LAB_ACT.labGo({dataset:{m:'fill',only:'yjYm',n:18,adaptive:1}})""")
         tap(pg,'labDictPlay')
@@ -439,7 +500,7 @@ def voice_guard(browser,url):
         tap(pg,'labEmpty')
         assert inspect(pg,"return lab.labTest.ls().right===1")
         assert pg.evaluate("calls.length>1 && calls.every(x=>x==='Local')")
-        return 'Local-only voice, changed voice list, dictation replay, on-screen input, missed items and empty gap'
+        return 'On-device and opt-in speech, pasted text privacy, dictation replay, keyboard and empty gap'
 
 
 def exam_plans(browser,url):

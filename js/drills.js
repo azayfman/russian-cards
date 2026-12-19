@@ -2,7 +2,8 @@
 import { $, $$, esc, ic, ruH, rnd, shuffle, plain, norm, pick as pickOne, VOWELS, vowelCount, ACU, clamp, wait, sayClean, headword } from './util.js';
 import { S, META, save } from './store.js';
 import { D, CARDS, DICT, getJSON, loadDict, loadSentences, deckCards, LESSONS, ruOf, PRON, PSAY, REV } from './data.js';
-import { sfx, hap, speak, stopSpeak, playBlob, applySession, noRuVoice } from './audio.js';
+import { sfx, hap, speak, stopSpeak, playBlob, noRuVoice } from './audio.js';
+import { cancelCapture, capturing, toggleCapture } from './recorder.js';
 import { SES, MODES, sbody, sfoot, record, afterAnswer, advance, qCard, optsHtml, showType, makeQ, mcOptions, react, sealFx, normA, hooks, updHead, PRAISE, tinAttr, checkTyped, diffHtml, checkWrite, playPrompt } from './session.js';
 import { toast, sparkAt, pulse } from './ui.js';
 import { NUM_KINDS, HEAR_KINDS, numQ, numCheck, group } from './numbers.js';
@@ -496,15 +497,14 @@ function buildCheck(giveUp) {
 }
 
 // ----- speak: listen, record yourself, compare
-let REC = null;      // the take: { s, q, pending } while the microphone is being asked for, then { s, q, rec, stream }
 const notesOf = t => (t.match(/\([^)]*\)|\[[^\]]*\]|\+\s*[A-Za-z.]+/g) || []).join(' ');
 const sayOf = t => t.replace(/\([^)]*\)|\[[^\]]*\]|\+\s*[A-Za-z.]+/g, ' ').replace(/\s+/g, ' ').replace(/\s+([,.!?…])/g, '$1').trim();      // what is said: the word without its grammar notes
 MODES.speak = {
   drill: true, need: 'Needs vocabulary cards', filter: c => (c.t === 'v' || c.t === 'c') && !/…|\.\.\./.test(c.ru),      // «За ско́лько вре́мени … ?» is not a thing to say
   // Whole sentences too: about one item in four is a sentence of the chosen lessons, for intonation and flow, not only single words.
-  start() { const s = SES; if (S.drillN > 0) s.q = s.q.slice(0, S.drillN); const k = SENT && !s.opts.today ? Math.min(Math.round(s.q.length / 4), 4) : 0, ss = k ? sentCards(false).slice(0, k) : []; if (ss.length) { s.q = s.q.slice(0, s.q.length - ss.length); ss.forEach((x, i) => s.q.splice(Math.min(s.q.length, 2 + i * 4), 0, x)); } s.total = s.q.length; s.onClose = stopRec; },
+  start() { const s = SES; if (S.drillN > 0) s.q = s.q.slice(0, S.drillN); const k = SENT && !s.opts.today ? Math.min(Math.round(s.q.length / 4), 4) : 0, ss = k ? sentCards(false).slice(0, k) : []; if (ss.length) { s.q = s.q.slice(0, s.q.length - ss.length); ss.forEach((x, i) => s.q.splice(Math.min(s.q.length, 2 + i * 4), 0, x)); } s.total = s.q.length; s.onClose = s.onFinish = ()=>stopRec(s.cur); },
   show(c) {
-    stopRec(); const s = SES, raw = c.t === 'c' ? c.vb.i : c.ru, say = sayOf(raw) || raw, note = notesOf(raw); s.cur = { base: c, say, done: false, speak: true, blob: null, cmp: 0 };
+    const s = SES, raw = c.t === 'c' ? c.vb.i : c.ru, say = sayOf(raw) || raw, note = notesOf(raw); s.cur = { base: c, say, done: false, speak: true, blob: null, cmp: 0 };
     sbody.innerHTML = `<div class="qcard"><div class="qlabel">Say it aloud</div><div class="q-main ru${plain(say).length > 22 ? ' sm' : ''}">${ruH(say)}</div>${note ? `<div class="q-sub ru" style="font-size:14px">${ruH(note)}</div>` : ''}<div class="q-sub">${esc(c.en)}</div></div>
     <div class="rec"><button class="ibtn" style="width:64px;height:64px;border-radius:50%" data-act="say" data-say="${esc(say)}" data-force="1" aria-label="Hear it">${ic('speaker')}</button><button class="recbtn" data-act="rec" id="recbtn" aria-label="Record" aria-pressed="false">${ic('mic')}</button><button class="ibtn" style="width:64px;height:64px;border-radius:50%;opacity:.4" data-act="recPlay" id="recplay" disabled aria-label="Play my recording">${ic('play', 'fill')}</button></div>
     <p class="note" style="text-align:center" id="rechint" aria-live="polite">Listen first. Then tap the red button, say it, and tap again to stop.</p>`;
@@ -513,55 +513,85 @@ MODES.speak = {
 };
 const recHint = t => { const h = $('#rechint'); if (h) h.textContent = t; };
 const recBtn = on => { const b = $('#recbtn'); if (!b) return; b.classList.toggle('on', on); b.classList.remove('wait'); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Stop recording' : 'Record'); };
-function stopRec() { const r = REC; REC = null; if (!r) return; try { r.rec && r.rec.state !== 'inactive' && r.rec.stop(); } catch (e) { } try { r.stream && r.stream.getTracks().forEach(t => t.stop()); } catch (e) { } }
-function cancelTake() {
-  if (!REC) return;
-  stopRec(); applySession(); recBtn(false); recHint('Recording cancelled. Try again or skip.');
+// Ignore late permission, recorder and playback callbacks once the learner
+// has moved on. An older take is never graded while a new one is recording.
+function activeTake(q) {
+  return !!q && SES?.cur===q && q.speak && !SES.fin && !q.done;
 }
-document.addEventListener('visibilitychange',()=>{ if (document.hidden) cancelTake(); });
-window.addEventListener('pagehide',cancelTake);
-window.addEventListener('rc-closed',cancelTake);
-export async function recToggle() {
-  const s = SES, q = s && s.cur; if (!q || !q.speak || q.done || s.fin) return;
-  if (REC) { if (REC.q === q) { if (!REC.pending) try { REC.rec.stop(); } catch (e) { } return; } stopRec(); }      // a second tap while the microphone starts does nothing
-  if (typeof MediaRecorder!=='function' || !navigator.mediaDevices?.getUserMedia) {
-    recHint('Recording unavailable. Practice aloud and choose Skip to continue without a grade.'); return;
+function takeControls(q) {
+  if (!activeTake(q)) return;
+  const busy=capturing(q);
+  const model=$('.rec [data-act=say]',sbody), play=$('#recplay');
+  if (model) model.disabled=busy;
+  if (play) { play.disabled=busy || !q.blob; play.style.opacity=play.disabled ? '' : '1'; }
+  for (const btn of $$('.spkg',sfoot)) btn.disabled=busy || !q.heardSelf;
+}
+function stopRec(q) {
+  cancelCapture(q);
+  if (q) q.blob=null;
+}
+window.addEventListener('rc-layer',e=>{
+  const q=SES?.cur;
+  if (q?.speak && e.detail!=='#ses') cancelCapture(q,'Recording cancelled. Try again or skip.');
+});
+
+async function hearTake(q, compare) {
+  const seq=++q.cmp;
+  const current=()=>activeTake(q) && q.cmp===seq && !capturing(q);
+  if (compare) {
+    recHint('Now compare: the model first, then you.');
+    const model=await speak(q.say,{force:true});
+    if (!current()) return;
+    q.noModel=!model;
   }
-  stopSpeak(); q.cmp++; const request=REC={ s, q, pending: true }; const b = $('#recbtn'); if (b) b.classList.add('wait');      // q.cmp: a comparison still waiting for the model voice must not play the old take
-  const alive = () => SES === s && s.cur === q && !s.fin && !q.done;
-  try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) { }      // iOS records only in a session that allows it
-  let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch (e) { if (REC!==request) return; REC = null; applySession(); if (alive()) { recBtn(false); toast('The microphone is not available', 'Allow the microphone when the app asks, or in Settings → Apps → Safari → Microphone', 'info'); sfx('err'); } return; }
-  if (!alive() || REC!==request || document.hidden) { stream.getTracks().forEach(t => t.stop()); if (REC===request) { REC=null; applySession(); recBtn(false); } return; }      // the card or the session moved on while the microphone started
-  let rec; try { const type = window.MediaRecorder && MediaRecorder.isTypeSupported ? ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported(t)) : null; rec = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream); }
-  catch (e) { stream.getTracks().forEach(t => t.stop()); REC = null; applySession(); recBtn(false); toast('Recording does not work here', 'This browser cannot record sound', 'info'); sfx('err'); return; }
-  const chunks = []; REC = { s, q, rec, stream };
-  const cap = setTimeout(() => { try { rec.state !== 'inactive' && rec.stop(); } catch (e) { } }, SES && SES.cur && SES.cur.base && SES.cur.base.t === 's' ? 15000 : 8000), watch = setInterval(() => { if (!alive()) try { rec.state !== 'inactive' && rec.stop(); } catch (e) { } }, 300);      // never past 8 s (15 for a sentence), and never past the card or the session
-  rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
-  rec.onerror=()=>{
-    clearTimeout(cap); clearInterval(watch);
-    if (REC?.rec!==rec) return;
-    stopRec(); applySession();
-    if (alive()) { recBtn(false); recHint('Recording failed. Try again or skip without a grade.'); }
-  };
-  rec.onstop = async () => {
-    clearTimeout(cap); clearInterval(watch); stream.getTracks().forEach(t => t.stop()); if (REC?.rec!==rec) return; REC = null; applySession(); if (!alive()) return;
-    recBtn(false);
-    if (!chunks.length) { recHint('No sound recorded. Try again or skip without a grade.'); return; }
-    q.blob = new Blob(chunks, { type: rec.mimeType || 'audio/mp4' }); const p = $('#recplay'); if (p) { p.disabled = false; p.style.opacity = 1; }
-    META.tot.spoken = (META.tot.spoken || 0) + 1; save(); recHint('Now compare: the model first, then you.');
-    const t = q.cmp; await speak(q.say, { force: true }); if (alive() && q.cmp === t && !REC) await playBlob(q.blob);
-    if (alive()) { $$('.spkg', sfoot).forEach(x => { x.disabled = false; }); if (q.cmp === t) recHint('How did it sound? Record again, or grade it.'); }      // a grade means something only once you have heard yourself
-  };
-  try { rec.start(); } catch (e) { clearTimeout(cap); clearInterval(watch); stopRec(); applySession(); recBtn(false); return; }
-  recBtn(true); sfx('tap'); hap(); recHint('Recording… tap again to stop.');
+  recHint((q.noModel?'Model unavailable. ':'')+'Playing your recording…');
+  const heard=await playBlob(q.blob);
+  if (!current()) return;
+  if (heard) q.heardSelf=true;
+  takeControls(q);
+  if (!heard) recHint('Playback stopped. Replay your recording, try again or skip.');
+  else recHint(q.noModel ? 'Model unavailable. Rate your own recording or skip.' : 'How did it sound? Record again, or grade it.');
 }
-export function recPlay() { const q = SES && SES.cur; if (q && q.blob && !REC) { stopSpeak(); q.cmp++; playBlob(q.blob); } }
-// Skip (g 0) moves on with nothing recorded: no answer is counted, right or wrong.
+function recordingChanged(q,state,note,blob) {
+  if (!activeTake(q)) return;
+  const b=$('#recbtn'), on=state==='recording';
+  recBtn(on);
+  if (b) {
+    b.disabled=!!state && !on;
+    b.classList.toggle('wait',b.disabled);
+  }
+  if (on) {
+    q.blob=null; q.heardSelf=false;
+    sfx('tap'); hap();
+  }
+  if (blob) {
+    q.blob=blob;
+    META.tot.spoken=(META.tot.spoken||0)+1; save();
+  }
+  takeControls(q);
+  if (blob) return hearTake(q,true);
+  recHint(note+(state?'':' Practice aloud or skip without a grade.'));
+}
+export function recToggle() {
+  const q=SES?.cur;
+  if (!activeTake(q)) return;
+  if (!capturing(q)) q.cmp++;
+  return toggleCapture(q,q.base?.t==='s'?15:8,recordingChanged);
+}
+export function recPlay() {
+  const q=SES?.cur;
+  if (activeTake(q) && q.blob && !capturing(q)) return hearTake(q,false);
+}
+// Skip moves on without counting an attempt. A rating requires hearing
+// this take, even if playback was interrupted during the first comparison.
 export function speakGrade(g) {
-  const s = SES, q = s && s.cur; if (!q || q.done || !q.speak || s.fin) return; if (g && !q.blob) return; q.done = true; stopRec(); stopSpeak();
-  if (!g) { sfx('tap'); return advance(q.base, false); }
-  const ok = g > 1; drillRec(q.base, ok, { xp: 6 }); sfx(ok ? 'good' : 'hard', s.combo); hap(); react(ok); advance(q.base, !ok && S.requeue && (s.tries[q.base.id] = (s.tries[q.base.id] || 0) + 1) < 2);
+  const s=SES, q=s?.cur;
+  if (!activeTake(q) || (g && (capturing(q) || !q.heardSelf))) return;
+  q.done=true; stopRec(q); stopSpeak();
+  if (!g) { sfx('tap'); return advance(q.base,false); }
+  const ok=g>1;
+  drillRec(q.base,ok,{xp:6}); sfx(ok?'good':'hard',s.combo); hap(); react(ok);
+  advance(q.base,!ok && S.requeue && (s.tries[q.base.id]=(s.tries[q.base.id]||0)+1)<2);
 }
 
 // ----- alphabet and handwriting

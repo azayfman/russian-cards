@@ -4,27 +4,21 @@ import { keypad } from './keyboard.js';
 import { $, esc, ic, ruH, shuffle } from './util.js';
 import { S, META, save } from './store.js';
 import { lessonLabel } from './data.js';
-import { speak, stopSpeak, playBlob, replyVoices, replyAudio, noRuVoice, applySession } from './audio.js';
+import { speak, stopSpeak, playBlob, replyVoices, replyAudio, noRuVoice } from './audio.js';
+import { cancelCapture, capturing, toggleCapture } from './recorder.js';
 import { sheet, sheetHead, sheetOpen, closeSheet, toast } from './ui.js';
 import { timeStep, sample } from './checkpoint.js';
 
 let prompts, task;
 const current = t => t && t===task && !!$('#replyBox');
 const tell = msg => { const el=$('#replyStatus'); if (el) el.textContent=msg; };
-function endTake(t,discard=false) {
-  if (discard) {
-    t.attempt=(t.attempt||0)+1;
-    t.blob=null; t.pending=false;
-  }
-  clearTimeout(t.cap);
-  if (t.rec && t.rec.state!=='inactive') { try { t.rec.stop(); } catch {} }
-  t.stream?.getTracks().forEach(track=>track.stop());
-  t.stream=null; t.rec=null;
-  applySession();
+function discardTake(t) {
+  cancelCapture(t);
+  t.blob=null; t.state='';
 }
 function dispose(t) {
   if (task!==t) return;
-  task=null; stopSpeak(); endTake(t,true);
+  task=null; stopSpeak(); discardTake(t);
   if (t.step) window.dispatchEvent(new CustomEvent('rc-closed',{detail:{today:true,kind:'reply',n:t.rated?1:0}}));
 }
 function counts(rs) {
@@ -109,62 +103,24 @@ function reveal(t) {
   $('#replyTry h3').tabIndex=-1; $('#replyTry h3').focus();
 }
 function recState(t,msg) {
-  if (!current(t)) return;
-  $('#replyRec').textContent=t.pending?'Starting…':t.rec?'Stop':t.blob?'Record again':'Record';
-  $('#replyRec').disabled=!!t.pending;
-  $('#replyPlay').disabled=$('#replyDrop').disabled=!t.blob || !!t.rec || !!t.pending;
+  if (!current(t) || !$('#replyRec')) return;
+  const busy=capturing(t), on=t.state==='recording';
+  $('#replyRec').textContent=on?'Stop':busy?(t.state==='waiting'?'Starting…':'Finishing…'):t.blob?'Record again':'Record';
+  $('#replyRec').disabled=busy && !on;
+  $('#replyPlay').disabled=$('#replyDrop').disabled=!t.blob || busy;
+  for (const b of $('#replyHear').querySelectorAll('[data-act=replyListen]')) b.disabled=busy;
   $('#takeNote').textContent=msg;
 }
-async function record(t) {
-  if (!current(t) || t.pending) return;
-  if (t.rec) {
-    t.pending=true; recState(t,'Finishing recording…'); endTake(t);
-    return;
-  }
-  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder!=='function') {
-    recState(t,'Recording is unavailable here. Speak aloud or type your reply.');
-    return;
-  }
-  const id=t.attempt=(t.attempt||0)+1;
-  const active=()=>current(t) && id===t.attempt;
-  stopSpeak(); t.pending=true; recState(t,'Waiting for the microphone…');
-  try {
-    try { if (navigator.audioSession) navigator.audioSession.type='play-and-record'; } catch {}
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    if (!active() || document.hidden) {
-      stream.getTracks().forEach(a=>a.stop());
-      if (active()) { applySession(); t.pending=false; recState(t,'Recording cancelled.'); }
-      return;
-    }
-    t.stream=stream;
-    const rec=t.rec=new MediaRecorder(stream), chunks=[];
-    rec.ondataavailable=e=>{ if (active() && e.data?.size) chunks.push(e.data); };
-    rec.onstop=()=>{
-      if (!active()) return;
-      endTake(t); t.pending=false;
-      if (chunks.length) t.blob=new Blob(chunks,{type:rec.mimeType});
-      recState(t,chunks.length?'Replay your take and compare it with the cue.':'No audio captured. Try again.');
-    };
-    rec.onerror=()=>{
-      if (!active()) return;
-      endTake(t,true); recState(t,'Recording stopped. You can continue without a microphone.');
-    };
-    rec.start(); t.pending=false;
-    t.cap=setTimeout(()=>{ if (active() && t.rec) { t.pending=true; recState(t,'Finishing recording…'); endTake(t); } },45000);
-    recState(t,'Recording… Tap Stop when you finish.');
-  } catch {
-    if (!active()) return;
-    endTake(t); t.pending=false; recState(t,'Microphone unavailable. Speak aloud or type your reply.');
-  }
+function recordingChanged(t,state,note,blob) {
+  if (!current(t)) return;
+  t.state=state;
+  if (state==='recording') t.blob=null;
+  if (blob) t.blob=blob;
+  recState(t,note+(state || blob?'':' Speak aloud or type your reply.'));
 }
-document.addEventListener('visibilitychange',()=>{
-  if (document.hidden && task && (task.rec || task.pending)) {
-    endTake(task,true); recState(task,'Recording cancelled when you left the app.');
-  }
-});
 window.addEventListener('pagehide',()=>{
   if (task) {
-    endTake(task,true); recState(task,'Recording discarded.');
+    discardTake(task); recState(task,'Recording discarded.');
     const d=$('#replyDraft'); if(d) d.value='';
   }
 });
@@ -183,7 +139,7 @@ export const REPLY_ACT = {
     return openReply(t.n,t.step,el.dataset.k);
   },
   async replyListen(el) {
-    const t=task; if (!current(t) || t.pending || t.rec) { if (t?.rec) tell('Stop recording before listening.'); return; }
+    const t=task; if (!current(t) || capturing(t)) return;
     const speaker=$('#replyVoice')?.value||'', token=t.token=(t.token||0)+1;
     tell('Playing…');
     const ok=speaker==='recording'?await replyAudio(t.n,!!el.dataset.slow):await speak(t.cue[0],{force:true,tts:true,speaker,rate:el.dataset.slow ? .72 : 1});
@@ -196,18 +152,22 @@ export const REPLY_ACT = {
   },
   replyRead() { if (task && !task.revealed) { stopSpeak(); task.token=(task.token||0)+1; reveal(task); } },
   replyPick(el) { if (!task?.plays || task.revealed) return; stopSpeak(); task.token++; task.detail=+(+el.dataset.v===0); reveal(task); },
-  replyRecord() { return record(task); },
+  replyRecord() {
+    if (!current(task)) return;
+    task.token=(task.token||0)+1;
+    return toggleCapture(task,45,recordingChanged);
+  },
   async replyPlay() {
     const t=task;
-    if (!t?.blob || t.rec || t.pending) return;
+    if (!t?.blob || capturing(t)) return;
     const token=t.token=(t.token||0)+1;
     recState(t,'Replaying your recording…');
     const ok=await playBlob(t.blob);
-    if (current(t) && token===t.token && t.blob && !t.rec && !t.pending) {
+    if (current(t) && token===t.token && t.blob && !capturing(t)) {
       recState(t,ok?'Replay finished. Compare it with the cue.':'Couldn’t replay. Record another take or continue aloud.');
     }
   },
-  replyDrop() { if (!task || task.rec || task.pending) return; stopSpeak(); task.blob=null; recState(task,'Recording discarded.'); },
+  replyDrop() { if (!task || capturing(task)) return; stopSpeak(); task.blob=null; recState(task,'Recording discarded.'); },
   replyReveal(el) { el.hidden=true; $('#replyCheck').hidden=false; $('#replyCheck h3').tabIndex=-1; $('#replyCheck h3').focus(); },
   replyRate(el) {
     const t=task; if (!current(t) || t.rated) return;

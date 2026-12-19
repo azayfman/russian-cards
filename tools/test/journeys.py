@@ -7,8 +7,12 @@ import os
 import sys
 import traceback
 
-from flows import locally, profile, act, inspect, wait_for_session, sync_playwright
+from flows import locally, profile, act, inspect, wait_for_session, sync_playwright, watch_actions
 from offline_browser import until
+from study_paths import (
+    coaching_buttons, deck_tools, early_trial, lesson_buttons, offline_fail, today_buttons,
+)
+from preferences import phone_icon, settings_and_recovery
 from controls import (
     answers, card_list, dictionary, drill_controls,
     exam_menu, exam_plans, find_course, read_passages,
@@ -35,8 +39,8 @@ def comparison(browser, url):
         pg.locator('#trialRule').fill('Use the right case and meaning.')
         act(pg,'trialStart')
         pg.locator('#trialClock').wait_for()
-        act(pg,'trialReveal')
-        pg.locator('#trialModel').wait_for()
+        key(pg,'trialReveal')
+        pg.locator('#trialModel').wait_for(timeout=2000)
         act(pg,'trialPause')
         assert inspect(pg,'return META.trials[0].index===0')
         key(pg,'trialResume')
@@ -154,8 +158,41 @@ def speech(browser,url):
         pg.locator('#replyOpts').wait_for()
         assert not inspect(pg,'return META.replies[0].fresh')
         pg.evaluate('qaCtx.close()')
+        key(pg,'closeSheet')
+        key(pg,'closeSheet')
+        pg.locator('#sheet').wait_for(state='hidden')
+        # The Speak trainer has a different comparison and scoring path.
+        inspect(pg,"""const a=await import('./js/audio.js');
+          const words=d.byL[18].filter(c=>a.hasNative(c.ru)).slice(0,3);
+          S.native=true;se.startSession('speak',words)""")
+        key(pg,'say')
+        key(pg,'rec')
+        until(pg,"document.querySelector('#recbtn')?.getAttribute('aria-pressed')==='true'")
+        assert pg.locator('#sbody [data-act=say]').is_disabled()
+        pg.wait_for_timeout(650)
+        key(pg,'rec')
+        wait_for_session(pg,'ses.cur.heardSelf')
+        assert pg.evaluate("qaStream.getTracks().every(t=>t.readyState==='ended')")
+        key(pg,'recPlay')
+        until(pg,"document.querySelector('#rechint')?.textContent.includes('Playing your recording')")
+        pg.evaluate('qaCtx.close()')
+        key(pg,'rec')
+        until(pg,"document.querySelector('#recbtn')?.getAttribute('aria-pressed')==='true'")
+        assert pg.locator('#recplay').is_disabled()
+        assert pg.locator('[data-act=spk][data-g="3"]').is_disabled()
+        key(pg,'spk')  # Skip during recording.
+        wait_for_session(pg,'ses.pos===1 && !ses.right && !ses.wrong')
+        assert pg.evaluate("qaStream.getTracks().every(t=>t.readyState==='ended')")
+        pg.evaluate('qaCtx.close()')
+        key(pg,'rec')
+        until(pg,"document.querySelector('#recbtn')?.getAttribute('aria-pressed')==='true'")
+        pg.wait_for_timeout(650)
+        key(pg,'rec')
+        pg.locator('[data-act=spk][data-g="3"]:enabled').click()
+        assert inspect(pg,'return ses.right===1 && ses.wrong===0')
+        pg.evaluate('qaCtx.close()')
         source='native recorder with synthetic signal' if native else 'unsupported recording fallback and simulated capture'
-        return 'Cue at two speeds, '+source+', replay, discard, privacy and focus'
+        return 'Cue at two speeds, '+source+', replay, discard, privacy, Speak retake, skip and grading'
 
 
 def voice_fallback(browser,url):
@@ -228,6 +265,8 @@ def recorded_test(browser,url):
         pg.locator('[data-mode=begin]').click()
         wait_for_session(pg,'ses.cur?.heard && !ses.audioHold')
         assert inspect(pg,'return ses.recordingsOnly && ses.boxEnd>Date.now()')
+        key(pg,'promptPlay')
+        wait_for_session(pg,'ses.cur.audioAttempt>=2 && ses.cur.heard && !ses.audioHold')
         pg.locator('#tin').fill(inspect(pg,'return ses.cur.ans'))
         key(pg,'check')
         wait_for_session(pg,'ses.pos===1 && ses.cur?.heard && !ses.cur.done')
@@ -358,6 +397,7 @@ def setup(browser,url):
         ctx=browser.new_context(viewport={'width':w,'height':h},is_mobile=True,
             has_touch=True,reduced_motion='reduce')
         errors=[]
+        watch_actions(ctx)
         ctx.on('weberror',lambda exc:errors.append(str(exc.error)))
         try:
             pg=ctx.new_page()
@@ -515,6 +555,12 @@ def paintings(browser,url):
         assert not pg.locator('#bg.on').count()
         pg.emulate_media(reduced_motion='no-preference')
         key(pg,'themes')
+        key(pg,'art')
+        pg.locator('#spc .artcap').wait_for()
+        key(pg,'closeSheet')
+        pg.locator('#gallery-search').fill('no matching art')
+        key(pg,'galleryClear')
+        assert pg.locator('#gallery-search').input_value()==''
         pg.locator('#gallery-search').fill('abbey')
         art=pg.locator('[data-act=theme][data-id=abbey]')
         art.wait_for()
@@ -684,6 +730,9 @@ def main():
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[2]
     cases=(
+        deck_tools, offline_fail, early_trial,
+        today_buttons, coaching_buttons, lesson_buttons,
+        phone_icon, settings_and_recovery,
         exam_plans, exam_menu, voice_guard, text_tools,
         read_passages, translate_tools, dictionary, drill_controls,
         answers, find_course, card_list, personal_cards,

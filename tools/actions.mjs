@@ -58,7 +58,7 @@ export function actionChecks(html) {
       };
     }
   };
-  function check() {
+  function check(activated) {
     const handlers = new Map(), seen = new Set();
     function walk(group,name,origin) {
       if (!tables.has(name) || seen.has(name)) {
@@ -79,8 +79,13 @@ export function actionChecks(html) {
     for (const name of tables.keys()) if (!seen.has(name)) errors.push(name+' is never installed');
     for (const [id,at] of buttons) if (!handlers.has(id)) errors.push(at+' has no handler for '+id);
     for (const [id,at] of handlers) if (!buttons.has(id)) errors.push(at+' unused handler '+id);
+    if (activated) {
+      for (const id of handlers.keys()) if (!activated.has(id)) errors.push(id+' was not activated in the browser suite');
+      for (const id of activated) if (!handlers.has(id)) errors.push('Unexpected browser action '+id);
+    }
     if (errors.length) throw Error(errors.join('\n'));
-    return `Checked ${buttons.size} control names against ${handlers.size} handlers in ${tables.size} tables.`;
+    return `Checked ${buttons.size} control names against ${handlers.size} handlers in ${tables.size} tables.` +
+      (activated ? ` Activated all ${activated.size} names in the browser.` : '');
   }
   return {rule,check};
 }

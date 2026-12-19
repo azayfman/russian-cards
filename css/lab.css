@@ -76,7 +76,7 @@
 .sn.ev{background:rgba(233,185,73,.42);box-shadow:0 0 0 3px rgba(233,185,73,.42)}
 .gl .w{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .w.on{background:color-mix(in srgb,var(--acc) 38%,transparent);border-radius:4px;box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 38%,transparent)}
-#lgl{position:fixed;z-index:35;left:12px;top:80px;background:#14110e;color:#f5efe4;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 12px;font:500 14.5px/1.35 var(--fb);box-shadow:0 8px 24px rgba(0,0,0,.55);pointer-events:none}
+#lgl{position:fixed;z-index:35;left:12px;top:80px;background:#14110e;color:#f5efe4;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 12px;font:500 14.5px/1.35 var(--fb);box-shadow:0 8px 24px rgba(0,0,0,.55);width:max-content;overflow:auto;transition:none;overscroll-behavior:contain;overflow-wrap:anywhere;}
 #lgl b{display:block;font:700 16px var(--fr);margin-bottom:1px}
 #lgl .glsave{pointer-events:auto;display:flex;align-items:center;gap:5px;margin:8px 0 2px;padding:7px 12px;min-height:36px;border-radius:10px;background:var(--acc);color:var(--acc-ink);font:700 13.5px var(--fb)}
 #lgl .glsave .ic{width:15px;height:15px}
@@ -153,6 +153,9 @@
 #lab .res small .ru{font-size:inherit}
 #lgl .glsave.in{background:transparent;color:#cfc6b8;border:1px solid rgba(255,255,255,.25);pointer-events:none}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.cmp>div{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:var(--r2);background:var(--panel);border:1px solid var(--line);text-align:left;min-width:0}.cmp b{font-size:17px}.cmp small{color:var(--mute);font-size:13px}.cmp span.ru{font-size:14.5px;margin-top:4px}
+.own-choice{display:flex;align-items:flex-start;gap:12px;min-height:48px;cursor:pointer;margin:12px 0;font:650 16px/1.28 var(--fb)}
+.own-choice input{flex:0 0 auto;width:21px;height:21px;margin:1px;accent-color:var(--acc)}
+.own-choice small{display:block;color:var(--mute);font:450 14px/1.4 var(--fb);margin-top:3px}
 .ownt{display:block;width:100%;min-height:210px;padding:12px 14px;border-radius:var(--r2);border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 17px/1.5 var(--fr);resize:vertical}
 /* Words I confuse: a pair of the learner's own, with 'Not a mix-up' beside it */
 .prow{padding:0 12px 0 0}.prow>.pmain{flex:1;min-width:0;display:flex;align-items:center;padding:13px 0 13px 15px;text-align:left;font-weight:500;min-height:54px}.prow>.pmain>span{flex:1;min-width:0}.prow>.chip{flex:none;white-space:nowrap}

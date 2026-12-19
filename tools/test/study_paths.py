@@ -1,0 +1,193 @@
+"""Multi-step study controls through browser events on disposable course data."""
+from controls import control, tap, view
+from flows import inspect, profile, wait_for_session
+from offline_browser import until
+
+
+def today_buttons(browser,url):
+    with profile(browser,url) as pg:
+        inspect(pg,"S.newPerDay=1;S.autoSpeak=false")
+        tap(pg,'todayLen')
+        tap(pg,'todayScope','[data-k=lesson]')
+        tap(pg,'todayMin','[data-v="10"]')
+        tap(pg,'orders')
+        tap(pg,'todayGo')
+        wait_for_session(pg,"ses.mode==='review' && ses.q.length===1")
+        control(pg,'flip').press('Enter')
+        tap(pg,'grade','[data-g="3"]')
+        wait_for_session(pg,'ses.fin')
+        # Force the end-of-time choice. An on-time next step would continue.
+        inspect(pg,'META.td.notified=1')
+        tap(pg,'~nextStep')
+        tap(pg,'todayStop')
+        assert inspect(pg,'return META.td.steps[0].done')
+        start=control(pg,'todayNew')
+        start.dblclick(delay=30)
+        assert inspect(pg,'return !!META.td')
+        # A scheduled review comes due while the remaining steps are skipped.
+        inspect(pg,"""const id=d.byL[18][0].id;srs.applySrs(id,3);ST.cards[id].s=2;
+            ST.cards[id].d=Date.now()-1000;store.save('both')""")
+        for _ in range(12):
+            if not control(pg,'todaySkip').count():
+                break
+            control(pg,'todaySkip').press('Enter')
+        assert 'Plan paused' in pg.locator('#modal').inner_text()
+        tap(pg,'closeModal')
+        assert not inspect(pg,'return !!META.quests[META.td.d].done.today')
+        assert inspect(pg,'return store.saneToday(META.td).steps.some(x=>x.skipped)')
+        tap(pg,'todayAgain')
+        wait_for_session(pg,"ses.mode==='review'")
+        inspect(pg,'se.closeSession()')
+        tap(pg,'orders')
+        tap(pg,'todayGo')
+        until(pg,"window.document.querySelector('.tday') && ['#lab','#ses','#trs','#sheet'].some(s=>{const e=document.querySelector(s);return e&&!e.hidden})")
+        assert inspect(pg,'return META.td.steps[0].done && META.td.steps.some(s=>!s.done) && !META.td.steps.some(s=>s.skipped)')
+        pg.reload()
+        control(pg,'todayGo').wait_for()
+        inspect(pg,"""S.homeToday=false;
+          for (const c of Object.values(ST.cards)) c.d=Date.now()+86400000;
+          store.logDay().nw=S.newPerDay;store.logDay().onw=0;""")
+        view(pg,'set')
+        view(pg,'home')
+        tap(pg,'moreNew')
+        wait_for_session(pg,'ses.q.length>0')
+        inspect(pg,"se.closeSession();store.logDay().onw=S.newPerDay")
+        tap(pg,'deck')
+        tap(pg,'orSrc','[data-v=or]')
+        tap(pg,'orMoreNew')
+        wait_for_session(pg,"ses.q.length>0 && ses.q[0].id.startsWith('o:')")
+        return 'Plan length and scope, time limit, safe restart, skip, due again and independent new card limits'
+
+
+def coaching_buttons(browser,url):
+    with profile(browser,url) as pg:
+        inspect(pg,"""const a=d.byL[18][1], b=d.byL[18][3];store.logDay().n=3;
+          for(let i=0;i<3;i++) skills.track(a,'write',false,{topic:'stress',other:b,you:b.ru,expected:a.ru});
+          srs.applySrs(a.id,1);ST.cards[a.id].l=3;ST.cards[a.id].le=1;store.save('both');""")
+        view(pg,'stats')
+        tap(pg,'~stDay')
+        tap(pg,'notebook')
+        tap(pg,'confusions')
+        tap(pg,'pairForget')
+        assert inspect(pg,'return Object.keys(META.evidence.pairs).length')==0
+        tap(pg,'pairRound')
+        wait_for_session(pg,"ses.mode==='contrast'")
+        inspect(pg,"se.closeSession()")
+        control(pg,'notebook').press('Enter')
+        tap(pg,'practiceTopic')
+        wait_for_session(pg,"ses.mode==='stress'")
+        inspect(pg,"se.closeSession()")
+        tap(pg,'~stHard')
+        wait_for_session(pg,"ses.q.length>0")
+        inspect(pg,"se.closeSession()")
+        view(pg,'cards')
+        card_id=inspect(pg,"return d.byL[18][1].id")
+        tap(pg,'card',f'[data-id="{card_id}"]')
+        pg.locator('#spc summary').last.click()
+        tap(pg,'~cunleech')
+        assert not inspect(pg,"return ST.cards[d.byL[18][1].id].le")
+        return 'Activity, mistake notebook, personal mix-up, pair practice, weak topic and difficult cards'
+
+
+def lesson_buttons(browser,url):
+    with profile(browser,url) as pg:
+        view(pg,'course')
+        for button in ['lStudy','lMode','lTest']:
+            tap(pg,'lessonHub','[data-n="18"]')
+            tap(pg,button)
+            wait_for_session(pg,"ses.q.length>0 && ses.q.every(c=>c.n===18)")
+            inspect(pg,"se.closeSession()")
+        view(pg,'home')
+        tap(pg,'custom')
+        tap(pg,'cstudy','[data-q=preview]')
+        wait_for_session(pg,"ses.opts.noSrs")
+        inspect(pg,"""se.closeSession();Object.assign(S,{testN:1,testListen:false,
+          testRuEn:false,testEnRu:false,testTF:true,testMC:false});se.startSession('test',[d.byL[18][0]])""")
+        tap(pg,'ttf')
+        wait_for_session(pg,'ses.fin')
+        tap(pg,'again')
+        wait_for_session(pg,"ses.mode==='test' && !ses.fin")
+        inspect(pg,"se.closeSession();S.testTF=false;S.testRuEn=true;se.startSession('test',[d.byL[18][0]])")
+        pg.locator('#tin').fill('my own answer')
+        control(pg,'check').press('Enter')
+        wait_for_session(pg,'ses.fin')
+        tap(pg,'~paperOk')
+        assert inspect(pg,'return ses.right===1 && !ses.wrong')
+        return 'Study, lesson practice, class test, preview, true or false and manual correction'
+
+
+def deck_tools(browser,url):
+    with profile(browser,url,1) as pg:
+        view(pg,'cards')
+        tap(pg,'addCard')
+        pg.locator('#acd').select_option('new')
+        pg.locator('#acb').fill("ка'ток = winter rink\nснегохо'д = winter vehicle\nайсбе'рг = iceberg")
+        pg.once('dialog',lambda d:d.accept('Cold'))
+        tap(pg,'addBulk')
+        assert inspect(pg,"return ST.custom.length===3 && ST.decks.length===1")
+        deck=inspect(pg,'return ST.decks[0].id')
+        attr=f'[data-n="{deck}"]'
+        view(pg,'course')
+        tap(pg,'lessonHub',attr)
+        pg.once('dialog',lambda d:d.accept('Winter'))
+        tap(pg,'~deckRen')
+        assert inspect(pg,"return ST.decks[0].name")=='Winter'
+        view(pg,'cards')
+        pg.locator('#brq').fill('winter')
+        tap(pg,'brFilter')
+        pg.locator('#brL').select_option(str(deck))
+        tap(pg,'brBulk')
+        control(pg,'~bulkDel','[data-n="2"]').dblclick(delay=25)
+        assert inspect(pg,'return ST.custom.length')==3
+        pg.wait_for_timeout(670)
+        tap(pg,'~bulkDel')
+        assert inspect(pg,"return ST.custom.map(x=>x.en)")==['iceberg']
+        view(pg,'course')
+        tap(pg,'lessonHub',attr)
+        tap(pg,'~deckDel')
+        pg.wait_for_timeout(680)
+        tap(pg,'~deckDel')
+        assert inspect(pg,f"""return !ST.decks.length && !ST.custom.length && ST.del.length===3 &&
+           !S.lessons.includes({deck}) && S.lessons.includes(1) && d.byL[1].length>0""")
+        pg.reload()
+        control(pg,'todayGo').wait_for()
+        assert inspect(pg,"return !ST.decks.length && !ST.custom.length")
+        return 'Create and rename deck, filtered bulk delete, accidental double tap, deck deletion and reload'
+
+
+def offline_fail(browser,url):
+    with profile(browser,url) as pg:
+        pg.add_init_script("""{
+            const orig=window.fetch;
+            window.fetch=async (u,o)=>{
+              if(String(u).includes('data/course.json') && !sessionStorage.failed) {
+                sessionStorage.failed='yes';
+                return new Response('Temporary error',{status:503});
+              }
+              return orig(u,o);
+            }
+        }""")
+        pg.reload()
+        control(pg,'reboot').wait_for()
+        assert 'load the cards' in pg.locator('#v-home').inner_text()
+        with pg.expect_navigation(wait_until='domcontentloaded'):
+            tap(pg,'reboot')
+        control(pg,'todayGo').wait_for()
+        assert inspect(pg,'return S.cur===18')
+        return 'Recovery after the course failed to download without losing preferences'
+
+
+def early_trial(browser,url):
+    with profile(browser,url) as pg:
+        view(pg,'stats')
+        tap(pg,'trialOpen')
+        tap(pg,'trialStart')
+        pg.locator('#trialClock').wait_for()
+        tap(pg,'trialPause')
+        tap(pg,'trialEnd')
+        assert not inspect(pg,'return !!META.trials[0].ended')
+        pg.wait_for_timeout(650)
+        tap(pg,'trialEnd')
+        tap(pg,'trialPast')
+        assert inspect(pg,'return !!META.trials[0].ended && !Object.keys(ST.cards).length')
+        return 'End comparison early, retain history and keep course grades separate'

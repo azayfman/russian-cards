@@ -11,9 +11,9 @@ import { levels, stage, moveStage, creditTyped, explain, hintKind, studyRule } f
 import { track, undoTrack, lemmaCard, evidence } from './learning.js';
 import { beginStep, answerStep, remaining, sample } from './checkpoint.js';
 import { newCustom, newDeckId } from './browse.js';
-import { sfx, hap, speak, stopSpeak, actx, noRuVoice, ruVoices } from './audio.js';
+import { sfx, hap, speak, stopSpeak, actx, noRuVoice, voiceInfo, ruVoices } from './audio.js';
 import { addXP, celebQ, streak, grantFreeze, questEvent, checkAch } from './game.js';
-import { stressPressed, sheet, sheetUpdate, closeSheets, sheetOpen, modal, closeModal, toast, flash, confetti, pulse, sparkAt, tog, seg, sheetHead, confirmTap, leadCols } from './ui.js';
+import { noMotion, stressPressed, sheet, sheetUpdate, closeSheets, sheetOpen, modal, closeModal, toast, flash, confetti, pulse, sparkAt, tog, seg, sheetHead, confirmTap, leadCols } from './ui.js';
 import { showCeleb, PRAISE, announce, normA } from './session.js';
 
 export const labHooks = { refresh() { }, tab() { return ''; } };
@@ -147,7 +147,7 @@ export function labImport(j, replace) {
 const LABTOPIC = /^(grammar|text|ear)\|/;
 export function labReset() {
   delete META.stages; META.stagesReset = Date.now(); const ev = evidence(); for (const k in ev.topics) if (LABTOPIC.test(k)) delete ev.topics[k]; ev.misses = ev.misses.filter(m => !LABTOPIC.test(m.topic || ''));
-  save(); LB = fresh(); SETS = {}; flushLab(); exDrop(); try { localStorage.removeItem(PKEY); } catch (e) { }
+  save(); LB = fresh(); SETS = {}; flushLab(); exDrop(); try { localStorage.removeItem(OWNKEY); localStorage.removeItem(PKEY); } catch (e) { }
 }
 
 // ---------------------------------------------------------------- content
@@ -226,12 +226,21 @@ function spRefund() {
   toast('Playback interrupted', 'Play refunded. Tap to try again.', 'info');
 }
 const completedPlays=()=>Math.max(0,SP.plays-Number(!!SP.paid));
+// Permission is per reading and cannot override the global preference.
+const privateReading=()=>!!LS?.own && !LS.remote;
+function blockedReading() {
+  if (!privateReading() || !noRuVoice(true)) return false;
+  const msg='No on-device Russian voice';
+  if ($('#lplt')) $('#lplt').textContent=msg;
+  toast(msg,'Install a Russian voice or continue reading without audio.','info');
+  return true;
+}
 async function spRun(from) {
   const tok = ++SP.tok; SP.on = true; SP.part = true; SP.started = false; wakeOn();      // the screen must not lock in the middle of a passage
   setTimeout(() => { if (tok === SP.tok && SP.on && !SP.started) { spHalt(); spRefund(); spDraw(); } }, 5000);
   for (let i = from; i < SP.list.length; i++) {
     SP.i = i; spDraw(); const t = SP.list[i], who = SP.turn[i], next = SP.turn[i + 1]; if (S.labSlow && LS && LS.ex && !LS.fin) LS.ex.slow = 1;      // an exam heard at the slower speed says so in its result
-    const ok=await speak(t, { force: true, tts: true, passage: true, rate: S.labSlow ? .8 : 1, pitch: who >= 0 && who % 2 ? .8 : 1, alt: who >= 0 && who % 2 === 1, max: 5000 + t.length * 260, onstart: () => { if (tok === SP.tok) { SP.started=true; } } });
+    const ok=await speak(t, { force: true, tts: true, passage: true, localOnly:privateReading(), rate: S.labSlow ? .8 : 1, pitch: who >= 0 && who % 2 ? .8 : 1, alt: who >= 0 && who % 2 === 1, max: 5000 + t.length * 260, onstart: () => { if (tok === SP.tok) { SP.started=true; } } });
     if (tok !== SP.tok) return;
     if (!ok) { spHalt(); spRefund(); spDraw(); return; }
     await new Promise(r => setTimeout(r, next != null && next !== who ? 700 : 240)); if (tok !== SP.tok) return;
@@ -249,7 +258,7 @@ async function spRun(from) {
 }
 function spToggle(auto) {
   if (SP.on) { if (spLimit() && SP.started) { toast('No pausing when plays are limited', 'As in the exam', 'info'); return; } spHalt(); sfx('tap'); if (!SP.started && SP.paid) { SP.plays = Math.max(0, SP.plays - 1); SP.paid = false; } return spDraw(); }      // a voice that never started can always be stopped, and costs no play
-  if (!SP.list.length) return;
+  if (!SP.list.length || blockedReading()) return;
   if (auto && (!SPOKE || spLimit())) return;      // the first play of a visit needs a tap, and a limited play is never spent for the reader
   if (noRuVoice()) { if (LS?.ex?.lis && !LS.fin) LS.ex.hold=true; spDraw(); if (!auto) { toast('No Russian voice on this device', 'On an iPhone: Settings, Accessibility, Spoken Content, Voices', 'info'); sfx('err'); } return; }
   if (!SP.part) { const lim = spLimit(); if (lim && SP.plays >= lim) { toast(lim === 1 ? 'It plays once only' : 'Both plays are used', 'Answer from what you heard', 'info'); sfx('err'); return; } SP.plays++; SP.paid = true; SP.i = 0; }
@@ -257,8 +266,17 @@ function spToggle(auto) {
 }
 // After the answers: one sentence (or the few a question rests on) played on its own.
 async function spOnly(ix) {
-  if (spLimit() || !ix.length) return; spHalt(); const tok = ++SP.tok; SP.on = true; SP.part = true; actx();
-  for (const i of ix) { SP.i = i; spDraw(); await speak(SP.list[i], { force: true, tts: true, passage: true, rate: S.labSlow ? .8 : 1, max: 5000 + SP.list[i].length * 260 }); if (tok !== SP.tok) return; await new Promise(r => setTimeout(r, 240)); if (tok !== SP.tok) return; }
+  if (spLimit() || !ix.length || blockedReading()) return; spHalt(); const tok = ++SP.tok; SP.on = true; SP.part = true; actx();
+  SP.failed=false;
+  for (const i of ix) {
+    SP.i=i; spDraw();
+    const t=SP.list[i], ok=await speak(t,{force:true,tts:true,passage:true,localOnly:privateReading(),
+      rate:S.labSlow ? .8 : 1, max:5000+t.length*260});
+    if (tok!==SP.tok) return;
+    if (!ok) { SP.failed=true; toast('No audio played','Check the selected voice or continue reading.','info'); break; }
+    await new Promise(r=>setTimeout(r,240));
+    if (tok!==SP.tok) return;
+  }
   SP.on = false; SP.part = false; SP.i = 0; spDraw();
 }
 // A redraw keeps the reader's place: the first sentence or question on screen stays where it was, whatever changed above it.
@@ -274,7 +292,7 @@ function spDraw() {
   $('#lplf').style.width = (SP.on || SP.part ? (SP.i + (SP.on ? .5 : 0)) / Math.max(1, n) * 100 : 0) + '%';
   const k = $('#lplk'); if (k) k.disabled = SP.on || SP.part ? SP.i === 0 : !(SP.plays && !lim);      // idle after a play, Back replays the last sentence
   $$('.sn.sp', lbody).forEach(x => x.classList.remove('sp'));
-  if ((SP.on || SP.part) && SP.keys[SP.i]) { const e = $(`.sn[data-s="${SP.keys[SP.i]}"]`, lbody); if (e) { e.classList.add('sp'); const a = e.getBoundingClientRect(), v = lbody.getBoundingClientRect(), pt = $('#ptext').getBoundingClientRect(); if (SP.on && pt.bottom > v.top + 60 && pt.top < v.bottom - 60 && (a.top < v.top || a.bottom > v.bottom)) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } }      // follow the voice only while the text itself is on screen
+  if ((SP.on || SP.part) && SP.keys[SP.i]) { const e = $(`.sn[data-s="${SP.keys[SP.i]}"]`, lbody); if (e) { e.classList.add('sp'); const a = e.getBoundingClientRect(), v = lbody.getBoundingClientRect(), pt = $('#ptext').getBoundingClientRect(); if (SP.on && !GLW && pt.bottom > v.top + 60 && pt.top < v.bottom - 60 && (a.top < v.top || a.bottom > v.bottom)) e.scrollIntoView({ block: 'nearest', behavior: noMotion() ? 'instant' : 'smooth' }); } }      // follow the voice only while the text itself is on screen
 }
 const playerH = mini => `<div class="lplayer${mini ? ' mini' : ''}"><button class="lplay" id="lplb" data-act="labPlay" aria-label="Play">${ic('play', 'fill')}</button><div class="lpinfo"><b id="lplt"></b><small id="lpls"></small><div class="lpbar"><i id="lplf"></i></div></div>${spLimit() ? '' : `<button class="ibtn" id="lplk" data-act="labPlayBack" aria-label="Back one sentence" disabled>${ic('undo')}</button>`}<button class="lpsp" id="lpsp" data-act="labSpeed" aria-label="${S.labSlow ? '0.8×' : '1×'} · Slower speech" aria-pressed="${!!S.labSlow}">${S.labSlow ? '0.8×' : '1×'}</button></div>`;
 
@@ -596,16 +614,31 @@ export function ownGl(text) {
   for (const w of new Set((String(text).match(WRE) || []).map(glKey))) { const f = F.get(norm(w)), p = PRONS[w]; if (p) gl[w] = p; else if (f) gl[w] = norm(f[0]) === norm(w) ? f[1] : plain(f[0]).toLowerCase() + ': ' + f[1]; }
   return gl;
 }
-async function startOwn0(text) {
-  fixSet(); text = String(text || '').trim().slice(0, 6000); if (!text) { toast('Paste a text first', '', 'info'); return; } try { localStorage.setItem(OWNKEY, text); } catch (e) { }
-  DICT_READY = (await loadDict().catch(() => null)) || { n: {}, a: {} }; FORMS = null;
+async function startOwn0(input) {
+  fixSet();
+  const text=input?.value.trim().slice(0,6000);
+  if (!text) { toast('Paste a text first','','info'); return; }
+  const keep=$('#ownKeep').checked, remote=!S.localVoiceOnly && !!$('#ownRemote')?.checked;
+  DICT_READY=(await loadDict().catch(()=>null)) || {n:{},a:{}}; FORMS=null;
+  if (!input.isConnected || input!==$('#ownt') || !ownsWriter() || !sheetOpen() || $('#sheet').classList.contains('out')) return;
+  try {
+    if (keep) localStorage.setItem(OWNKEY,text);
+    else localStorage.removeItem(OWNKEY);
+  } catch { toast('Couldn’t update saved text','Check your browser storage.','info'); }
   const ru = text.split(/\n+/).map(p => sents(p.trim())).filter(p => p.length), P = { id: 'own', t: '', g: 'Your text', te: '', ru, en: [], gl: ownGl(text), q: [] };
   spLoad(ru.flat(), ru.flatMap((x, pi) => x.map((t, si) => pi + '.' + si)));
-  closeSheets(); openSes('deep', { f: 'own', P, own: true, fin: true, total: 0, pick: [], ord: [], struck: [], roles: [], en: false, looked: 0, redraw: () => keepPlace(showPass) }); showPass();
+  closeSheets(); openSes('deep', { f: 'own', P, own: true, remote, fin: true, total: 0, pick: [], ord: [], struck: [], roles: [], en: false, looked: 0, redraw: () => keepPlace(showPass) }); showPass();
 }
 function ownSheet() {
   let t = ''; try { t = localStorage.getItem(OWNKEY) || ''; } catch (e) { }
-  sheet(`${sheetHead('A text of your own', '')}<p class="note" style="margin:-6px 4px 12px">Paste a class handout, a news item or a message. Tap a word for its meaning from the course’s words and tables, and keep it in your cards with its sentence. Words the course does not have stay plain.</p><textarea class="ownt ru" id="ownt" lang="ru" rows="9" maxlength="6000" ${TIN} placeholder="Вставьте текст сюда" aria-label="Your text">${esc(t)}</textarea><div class="cta" style="margin:12px 0"><button class="btn p" data-act="labOwnGo">${ic('book')}Read it</button></div>`, () => labHooks.refresh());
+  sheet(`${sheetHead('A text of your own','')}
+    <p class="note">Tap a word in the text for a translation. Words you add to My cards include their sentence and can appear in backups and sync.</p>
+    <textarea class="ownt ru" id="ownt" lang="ru" rows="6" maxlength="6000" ${TIN} placeholder="Вставьте текст сюда" aria-label="Your text">${esc(t)}</textarea>
+    <label class="own-choice"><input type="checkbox" id="ownKeep"><span>Remember this text on this device<small>${t?'Reading without this option removes the saved copy.':'Leave off to read without saving.'}</small></span></label>
+    ${S.localVoiceOnly?'':`<label class="own-choice"><input type="checkbox" id="ownRemote"><span>Allow network speech for this reading<small>The voice provider may receive what you play. This resets with each text.</small></span></label>`}
+    <p class="note">On-device speech · ${esc(voiceInfo(true))}</p>
+    <div class="cta" style="margin:12px 0"><button class="btn p" data-act="labOwnGo">${ic('book')}Read it</button>
+    ${t?'<button class="btn s" data-act="labOwnClear">Forget saved text</button>':''}</div>`,()=>labHooks.refresh());
 }
 // ----- into English: after a passage, one paragraph rendered in English, or the whole summed up, then the course's own English beside it.
 // What a rendering most often loses is a name or a number, so those in the model are listed, each marked when the learner's version has it.
@@ -656,6 +689,9 @@ function openSes(mode, extra) {
 function celebLater() { if (LS) return; if (STARTING) return setTimeout(celebLater, 300); if (celebQ.length) showCeleb(); }
 function closeSes() {
   const s = LS; if (!s) return; clearTimeout(s.timer); clearInterval(s.clock); spHalt(); stopSpeak(); hideGloss(); exCond(false); $('#lcount').classList.remove('low'); if (s.firstToday) { const n = streak(); n && celebQ.unshift({ streak: n, freeze: grantFreeze(n) }); }
+  if (s.own) {
+    spLoad([]); $('#lgl').textContent='';
+  }
   LS = null; const e = $('#lab'); e.hidden = true; e.style.height = e.style.top = e.style.bottom = ''; document.body.classList.remove('in-session'); document.body.style.overflow = ''; lbody.innerHTML = ''; lfoot.innerHTML = ''; flushLab(); labHooks.refresh(); if (celebQ.length) setTimeout(celebLater, 300);
   window.dispatchEvent(new CustomEvent('rc-closed', { detail: { kind: s.mode, today: !!(s.today || (s.opts && s.opts.today)), n: s.right + s.wrong, right: s.right } }));
 }
@@ -788,7 +824,7 @@ function fillDone(val, giveUp) {
   // A missed sentence comes back later in the round, but only with at least three others in between; near the end it waits in the summary.
   const go = () => { if (LS !== s || s.cur !== q) return; s.go = null; x.tries = (x.tries || 0) + 1; if (!q.gram && S.labRetry && x.tries < 2 && s.q.length - s.pos - 1 >= 3) s.q.splice(Math.min(s.q.length, s.pos + 4 + rnd(3)), 0, Object.assign({}, x, { again: true })); else s.cleared++; s.pos++; showFill(); };
   if (ok && S.autoAdv && !rule && !S.labSay && !note) { s.timer = setTimeout(go, Math.max(700, S.advMs)); lfoot.innerHTML = ''; }
-  else { s.go = go; lfoot.innerHTML = `<div class="frow">${!ok && !giveUp && !q.choose ? '<button class="btn s" data-act="labOver">I was right</button>' : ''}<button class="btn p" data-act="labCont">Continue</button></div>`; if (!document.activeElement || document.activeElement.id !== 'ltin') try { $('[data-act=labCont]', lfoot).focus({ preventScroll: true }); } catch (e) { } requestAnimationFrame(() => { const r = $('#lfb'); r && r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }); }
+  else { s.go = go; lfoot.innerHTML = `<div class="frow">${!ok && !giveUp && !q.choose ? '<button class="btn s" data-act="labOver">I was right</button>' : ''}<button class="btn p" data-act="labCont">Continue</button></div>`; if (!document.activeElement || document.activeElement.id !== 'ltin') try { $('[data-act=labCont]', lfoot).focus({ preventScroll: true }); } catch (e) { } requestAnimationFrame(() => { const r = $('#lfb'); r && r.scrollIntoView({ block: 'nearest', behavior: noMotion() ? 'instant' : 'smooth' }); }); }
 }
 // 'I was right': the answer is scored as a right typed one after all, with its XP, its place in the run and green marking.
 function fillOverride() {
@@ -879,7 +915,7 @@ function quickPick(i) {
   $('#lch').innerHTML = reviewH(it[5], q.order, i); if (s.hear) { $('#lrtxt').hidden = false; $('#lhid').innerHTML = playerH(true); spDraw(); }
   $('#lfb').innerHTML = `<div class="lrule"><b>${QTYPES[it[1]]}</b>${esc(it[6])}</div><div class="len lenq" id="len" hidden>${esc(it[3])}</div><button class="chip lsay" data-act="labEn">${ic('text')}English</button>`;
   react(role === 0, $('.rcard', lbody)); if (role === 1) toastOnce('weaker', 'So close', 'That answer is true. Another one answers the question more fully.');
-  s.go = go; lfoot.innerHTML = `<div class="frow"><button class="btn p" data-act="labCont">Continue</button></div>`; if (!document.activeElement || document.activeElement.id !== 'ltin') try { $('[data-act=labCont]', lfoot).focus({ preventScroll: true }); } catch (e) { } requestAnimationFrame(() => { const r = $('#lfb'); r && r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+  s.go = go; lfoot.innerHTML = `<div class="frow"><button class="btn p" data-act="labCont">Continue</button></div>`; if (!document.activeElement || document.activeElement.id !== 'ltin') try { $('[data-act=labCont]', lfoot).focus({ preventScroll: true }); } catch (e) { } requestAnimationFrame(() => { const r = $('#lfb'); r && r.scrollIntoView({ block: 'nearest', behavior: noMotion() ? 'instant' : 'smooth' }); });
 }
 function toastOnce(k, a, b) {
   const s=LS, key='lab'+k;
@@ -1091,11 +1127,13 @@ function readingNav(s) {
   return `<nav class="read-jumps" aria-label="Reading navigation"><button class="chip" data-act="labTop">${ic('up')}${s.listen&&!s.fin?'Audio':'Text'}</button><button class="chip" data-act="labJump">Questions</button>${errors.length?`<button class="chip" data-act="labJump" data-errors="${errors.join(',')}">Misses · ${errors.length}</button>`:''}</nav>`;
 }
 function showPass() {
+  hideGloss();
   const s = LS, P = s.P, hid = !!s.listen && !s.fin, canGloss = s.own || !hid && !(s.ex && !s.fin) && (S.labGloss === 'always' || (s.fin && S.labGloss !== 'never')), best = s.fin ? s.roles.filter(r => r === 0).length : 0, n = P.q.length, blank = s.fin ? s.roles.filter(r => r == null).length : 0; hideGloss();
   const cnt = s.fin ? [0, 1, 2, 3].map(r => s.roles.filter(x => x === r).length) : null;
   lbody.innerHTML = `<div class="pass f${S.labFont}">${readingNav(s)}<div class="pl"><div class="phead"><div><span class="pchip">${esc(P.g)}</span><span class="pchip">${passTag(s)}</span></div>${hid ? '<h2>Listen, then answer</h2>' : `<h2 class="ru${canGloss ? ' gl' : ''}">${wordsH(P.t, canGloss && P.gl)}</h2>`}${s.fin && s.en ? `<div class="pte">${esc(P.te)}</div>` : ''}</div>
   ${s.fin && !s.own ? `<div class="panel pscore"><b>${best} of ${n}</b><div><span>best answers${s.secs && !s.ex ? ' · ' + fmtSec(s.secs) : ''}</span><div class="lsplit"><i class="ok" style="flex:${cnt[0]}"></i><i class="mid" style="flex:${cnt[1]}"></i><i class="no" style="flex:${cnt[2]}"></i><i class="x" style="flex:${cnt[3]}"></i></div><small>${[cnt[1] && cnt[1] + ' true but weaker', cnt[2] && cnt[2] + ' tempting', cnt[3] && cnt[3] + ' ruled out', blank && blank + ' not answered'].filter(Boolean).join(' · ') || 'Every choice was the best one'}</small></div></div>${P.en && P.en.length ? `<div class="lren"><button class="chip" data-act="labRen">${ic('text')}${s.listen ? 'Sum it up in English' : 'Put it into English'}</button></div>` : ''}` : ''}
   ${hid ? `${playerH()}<p class="note pnote">${s.ex ? 'The text appears once the exam is marked.' : 'The text appears once you submit your answers.'}</p>` : `${s.fin && (!s.ex || s.ex.lis) ? playerH(true) : ''}<div class="ptext ru${canGloss ? ' gl' : ''}" id="ptext">${P.ru.map((p, pi) => `<p>${p.map((t, si) => `<span class="sn" data-s="${pi}.${si}">${wordsH(t, canGloss && glAt(P, pi, si))}</span>`).join(' ')}</p>${s.fin && s.en ? `<p class="pen">${esc(P.en[pi])}</p>` : ''}`).join('')}</div>`}
+  ${s.own ? `<p class="note pnote">${s.remote?'Network voice allowed for this reading':'On-device speech only'} · ${esc(voiceInfo(!s.remote))}</p>` : ''}
   ${canGloss ? `<p class="note pnote">Tap any word to see what it means.</p>` : ''}</div>${s.own ? '' : `<div class="pqs"><h2 class="sec"><span>${s.fin ? 'Your answers' : 'Questions'}</span></h2>${P.q.map(qBlock).join('')}</div>`}</div>`;
   passFoot(); spDraw();
 }
@@ -1133,20 +1171,48 @@ export function courseCard(ru) {
 }
 const hasWord = ru => { const k = norm(ru); return ST.custom.some(u => norm(headword(u.ru)) === k || norm(u.ru) === k); };
 const lemmaStressed = l => { const d = DICT_READY, k = plain(l).toLowerCase(), n = d && d.n && (d.n[k] || d.n[k.replace(/ё/g, 'е')]), a = d && d.a && (d.a[k] || d.a[k.replace(/ё/g, 'е')]); const v = D && D.verbs && D.verbs[k]; return (n && n[3] && n[3][0]) || (a && a[2] && a[2][0] && a[2][0][0]) || (v && v.i) || l; };
-function hideGloss() { const g = $('#lgl'); if (g) g.hidden = true; GLW = null; }
-lbody.addEventListener('scroll', hideGloss, { passive: true });
+function hideGloss(restore=false) {
+  const g=$('#lgl'), word=GLW?.source;
+  clearTimeout(glT);
+  if (g) g.hidden=true;
+  GLW=null;
+  word?.classList.remove('on');
+  word?.removeAttribute('aria-controls');
+  if (restore && word?.isConnected) word.focus({preventScroll:true});
+}
+// Follow the word through a pending scroll or mobile reflow. Dismissing
+// on every scroll could lose Save before a tap or keyboard press landed.
+function positionGloss() {
+  if (!GLW) return;
+  const w=GLW.source, g=$('#lgl'), r=w.getBoundingClientRect();
+  const page=lbody.getBoundingClientRect(), bounds=$('#lab').getBoundingClientRect();
+  if (!w.isConnected || r.bottom<page.top || r.top>page.bottom) return hideGloss();
+  g.style.maxWidth=Math.min(bounds.width-24,300)+'px';
+  g.style.maxHeight=Math.max(60,bounds.height-24)+'px';
+  const b=g.getBoundingClientRect(), above=r.top-bounds.top-b.height-8;
+  const y=above<12 ? r.bottom-bounds.top+8 : above;
+  g.style.left=clamp(r.left-bounds.left+(r.width-b.width)/2,12,bounds.width-b.width-12)+'px';
+  g.style.top=clamp(y,12,bounds.height-b.height-12)+'px';
+}
+lbody.addEventListener('scroll',positionGloss,{passive:true});
+window.addEventListener('resize',positionGloss);
 lbody.addEventListener('click', e => {
   const w = e.target.closest('.w'), s = LS; hideGloss(); if (!s || s.mode !== 'deep') return;
   const sn0 = e.target.closest('.sn'); if (s.fin && (!s.ex || s.ex.lis) && sn0 && SP.list.length && !(w && w.dataset.g && w.closest('.gl'))) { const i = SP.keys.indexOf(sn0.dataset.s); if (i >= 0) spOnly([i]); return; }      // after answering, a sentence with no word to look up plays on its own
   if (!w || !w.closest('.gl')) return;
   const raw = w.dataset.g; $$('.w.on', lbody).forEach(x => x.classList.remove('on')); if (!raw) return;
-  const m = /^([а-яё́ -]+): (.*)$/i.exec(raw), g = $('#lgl'), r = w.getBoundingClientRect(), sn = w.closest('.sn'), at = sn && sn.dataset.s ? sn.dataset.s.split('.') : null, sent = at && s.P.ru[+at[0]] ? s.P.ru[+at[0]][+at[1]] || '' : '';
+  const m = /^([а-яё́ -]+): (.*)$/i.exec(raw), g = $('#lgl'), sn = w.closest('.sn'), at = sn && sn.dataset.s ? sn.dataset.s.split('.') : null, sent = at && s.P.ru[+at[0]] ? s.P.ru[+at[0]][+at[1]] || '' : '';
   const ti = sn ? $$('.w', sn).indexOf(w) : -1, tok = (sent.match(WRE) || [])[ti] || w.textContent, surf = ti > 0 && /^[А-ЯЁ]/.test(tok) ? tok : tok.toLowerCase();
   const word = m ? lemmaStressed(m[1].trim()) : surf, mean = m ? m[2] : raw, cc = courseCard(m ? m[1] : surf), have = !cc && hasWord(word);
   g.innerHTML = `<b class="ru">${ruH(word)}</b>${esc(mean)}${cc ? `<span class="glsave in">In the course · ${esc(lname(cc.n))}</span>` : `<button class="glsave" data-act="labSave"${have ? ' disabled' : ''}>${have ? 'In my cards' : ic('plus') + 'My cards'}</button>`}`; g.hidden = false; w.classList.add('on');
-  GLW = { ru: word, en: mean, ex: sent };
-  const gw = Math.min(innerWidth - 24, 300); g.style.maxWidth = gw + 'px'; const b = g.getBoundingClientRect(); g.style.left = clamp(r.left + r.width / 2 - b.width / 2, 12, innerWidth - b.width - 12) + 'px'; g.style.top = (r.top - b.height - 8 < 60 ? r.bottom + 8 : r.top - b.height - 8) + 'px';
-  if (!s.fin) s.looked++; sfx('tap'); hap(); clearTimeout(glT); glT = setTimeout(() => { hideGloss(); w.classList.remove('on'); }, 8000);
+  GLW = { ru: word, en: mean, ex: sent, source:w };
+  w.setAttribute('aria-controls','lgl');
+  g.scrollTop=0;
+  positionGloss();
+  if (!s.fin) s.looked++;
+  sfx('tap'); hap();
+  if (e.detail) glT=setTimeout(()=>{ if (!g.contains(document.activeElement)) hideGloss(); },8000);
+  else g.querySelector('button:enabled')?.focus({preventScroll:true});
 });
 
 // ----- the end of a round
@@ -1185,7 +1251,18 @@ export const LAB_ACT = {
   labRenPick(el) { if (!REN) return; const i = clamp(+el.dataset.i | 0, -1, REN.P.ru.length - 1); if (i !== REN.pi) REN.mine = ''; REN.pi = i; REN.done = false; sfx('seg'); renSheet(true); },      // the same one again keeps what was written, to be revised
   labRenCheck() { if (!REN) return; const t = $('#rent'); REN.mine = String(t ? t.value : '').trim().slice(0, 4000); if (!REN.mine) { toast('Write your English first', '', 'info'); sfx('err'); return; } REN.done = true; sfx('flip'); hap(); renSheet(true); },
   labRenDone() { REN = null; sfx('tap'); closeSheets(); },
-  labOwn() { if (LS && LS.own) LAB_ACT.labQuit(); ownSheet(); }, labOwnGo() { const t = $('#ownt'); startOwn(t ? t.value : ''); },
+  labOwn() { if (LS && LS.own) LAB_ACT.labQuit(); ownSheet(); }, labOwnGo() { startOwn($('#ownt')); },
+  labOwnClear() {
+    const draft=$('#ownt'), keep=$('#ownKeep');
+    try {
+      if (draft.value===localStorage.getItem(OWNKEY)) draft.value='';
+      localStorage.removeItem(OWNKEY);
+    } catch { toast('Couldn’t clear saved text','Check your browser storage.','info'); return; }
+    keep.checked=false;
+    keep.closest('label').querySelector('small').textContent='Leave off to read without saving.';
+    $('[data-act=labOwnClear]').remove();
+    draft.focus(); toast('Saved text removed','','check');
+  },
   labHear() { fixSet(); labIndex().then(() => hearSheet()); }, labExam(el) { fixSet(); const lis = !!(el && el.dataset && el.dataset.lis); labIndex().then(() => examSheet(false, lis)); },
   labExGo(el) { startExam(!!el.dataset.resume, !!el.dataset.lis); }, labExPast(el) { sfx('open'); exPast(+el.dataset.t); },
   labExDrop(el) {
@@ -1233,24 +1310,24 @@ export const LAB_ACT = {
       const misses=el.dataset.errors.split(',').map(Number);
       i=misses[((s.missCursor??-1)+1)%misses.length];s.missCursor=misses.indexOf(i);
     }
-    $('#pq'+i)?.scrollIntoView({block:'start',behavior:S.focusMode||S.reduceMotion?'instant':'smooth'});
+    $('#pq'+i)?.scrollIntoView({block:'start',behavior: noMotion() ? 'instant' : 'smooth'});
   },
   labTop() {
     const first=$$('.pq',lbody).findIndex(q=>q.getBoundingClientRect().bottom>lbody.getBoundingClientRect().top+60);
     if(first>=0 && $('.pqs',lbody)?.getBoundingClientRect().top<lbody.getBoundingClientRect().bottom) LS.lastQuestion=first;
     const back = LS.readAt && $(`.sn[data-s="${LS.readAt}"]`, lbody);      // back to where the reading stopped, not to the top of a long text
-    back ? back.scrollIntoView({ block: 'start', behavior: S.focusMode || S.reduceMotion ? 'instant' : 'smooth' }) : lbody.scrollTo({ top: 0, behavior: 'smooth' }); sfx('tap'); },
+    back ? back.scrollIntoView({ block: 'start', behavior: noMotion() ? 'instant' : 'smooth' }) : lbody.scrollTo({ top: 0, behavior: noMotion() ? 'instant' : 'smooth' }); sfx('tap'); },
   labSubmit() { submitPass(); },
   labEnYes() { closeModal(); if (!LS) return; LS.en = true; sfx('open'); showPass(); lbody.scrollTop = 0; }, labEnNo() { closeModal(); if (!LS) return; LS.en = false; sfx('tap'); showPass(); $('#pq'+Math.max(0,LS.roles.findIndex(r=>r!==0)))?.scrollIntoView({block:'start'}); },
   labEnTog() { const s = LS; if (!s || !s.fin) return; s.en = !s.en; sfx('flip'); keepPlace(showPass); },
-  labEv(el) { const s = LS; if (!s) return; s.lastQuestion=+el.dataset.q; const Q = s.P.q[+el.dataset.q]; $$('.sn.ev', lbody).forEach(x => x.classList.remove('ev')); let first = null; for (const [p, i] of Q[3]) { const n = $(`.sn[data-s="${p}.${i}"]`, lbody); if (n) { n.classList.add('ev'); first ??= n; } } if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' }); sfx('flip'); hap(); },
+  labEv(el) { const s = LS; if (!s) return; s.lastQuestion=+el.dataset.q; const Q = s.P.q[+el.dataset.q]; $$('.sn.ev', lbody).forEach(x => x.classList.remove('ev')); let first = null; for (const [p, i] of Q[3]) { const n = $(`.sn[data-s="${p}.${i}"]`, lbody); if (n) { n.classList.add('ev'); first ??= n; } } if (first) first.scrollIntoView({ block: 'center', behavior: noMotion() ? 'instant' : 'smooth' }); sfx('flip'); hap(); },
   labEvSay(el) { const s = LS; if (!s || !s.fin) return; const Q = s.P.q[+el.dataset.q]; LAB_ACT.labEv(el); spOnly(Q[3].map(([p, i]) => SP.keys.indexOf(p + '.' + i)).filter(i => i >= 0)); },      // the sentences a question rests on, heard again
   labNextPass() { nextPass(); },
   labSave(el) {      // the word that was tapped becomes a card of the reader's own
     const g = GLW; if (!g || el.disabled) return;
     let deck = ST.decks.find(d => d.name === READ_DECK); if (!deck) { deck = { id: newDeckId(), name: READ_DECK }; ST.decks.push(deck); }
     const u = newCustom(g.ru, g.en, deck.id, g.ex); if (!u) { toast('That word could not be saved', '', 'info'); sfx('err'); return; }
-    save(); el.disabled = true; el.textContent = 'In my cards'; sfx('good'); hap('ok'); toast('Saved to your cards', `In the deck «${READ_DECK}», with its sentence`, 'check'); clearTimeout(glT); glT = setTimeout(() => { hideGloss(); $$('.w.on', lbody).forEach(x => x.classList.remove('on')); }, 1600);
+    save(); el.disabled = true; el.textContent = 'In my cards'; sfx('good'); hap('ok'); toast('Saved to your cards', `In the deck «${READ_DECK}», with its sentence`, 'check'); clearTimeout(glT); glT = setTimeout(() => hideGloss(!document.activeElement || document.activeElement===document.body || document.activeElement===el),1600);
   },
   labMore() { const s = LS; if (!s) return; const o = Object.assign({}, s.opts, { redo: false, due: false, today: false, only: null, ids: null, count: 0 }), m = s.mode; closeSes(); m === 'quick' ? startQuick(o) : startFill(o); },      // after the due round, More is an ordinary round
   labRedo() { const s = LS; if (!s) return; const xs = shuffle([...s.missed.values()]); closeSes(); openSes('fill', { q: xs.map(x => Object.assign({}, x, { again: false, tries: 0 })), total: xs.length, opts: { redo: true, adaptive: s.opts.adaptive }, redraw: () => { if (LS.cur && !LS.cur.done) showFill(true); } }); showFill(); },
@@ -1282,6 +1359,7 @@ export function labStart(kind, o = {}) {
 }
 document.addEventListener('keydown', e => {
   const s = LS; if (!s || sheetOpen() || !$('#modal').hidden || e.isComposing) return; const k = e.key, inField = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+  if (k==='Escape' && GLW) { e.preventDefault(); return hideGloss(true); }
   if (k === 'Escape') return LAB_ACT.labQuit();
   if (k === 'Enter') {
     if (e.repeat) return e.preventDefault();      // a held key must not check an answer and skip past its feedback

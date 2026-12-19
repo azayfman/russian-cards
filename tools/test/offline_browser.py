@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 import time
-from flows import Handler, Server, act, inspect, sync_playwright
+from flows import Handler, Server, act, inspect, sync_playwright, watch_actions
 
 
 def until(pg, predicate, timeout=18000):
@@ -34,6 +34,7 @@ def run(engine, chrome=None):
                 viewport={'width':375,'height':667}, is_mobile=True, has_touch=True,
                 reduced_motion='reduce', **extra)
             try:
+                watch_actions(ctx)
                 pg = ctx.pages[0] if ctx.pages else ctx.new_page()
                 pg.on('pageerror', lambda err: errors.append(str(err)))
                 pg.set_default_timeout(18000)

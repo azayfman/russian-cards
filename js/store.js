@@ -120,6 +120,7 @@ export function saneToday(t) {
     if (num(s.elapsed) && s.elapsed>=0) step.elapsed=Math.min(86400,s.elapsed);
     if (s.n!=null) step.n=s.n;
     if (s.done) step.done=1;
+    if (step.done && s.skipped) step.skipped=1;
     if (typeof s.res==='string') step.res=s.res.slice(0,400);
     if (lesson(s.lesson)) step.lesson=s.lesson;
     if (['read','write','listen','use'].includes(s.skill)) step.skill=s.skill;

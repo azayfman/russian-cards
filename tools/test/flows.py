@@ -8,9 +8,42 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+import os
 import sys
 import time
 from playwright.sync_api import sync_playwright
+
+
+def watch_actions(context):
+    """Collect trusted button activations only, for an optional full-run check.
+    The trace contains action names, never fields, answers, or page content.
+    """
+    path = os.getenv('RC_ACTION_LOG')
+    if not path:
+        return
+    prefix = 'rc-activation '
+    def record(msg):
+        if msg.type == 'debug' and msg.text.startswith(prefix):
+            with open(path,'a',encoding='utf-8') as log:
+                print(msg.text[len(prefix):],file=log)
+    context.on('console',record)
+    context.add_init_script("""(() => {
+      const seen=new Set();
+      // Listen just inside the document so the anti-double-tap guard
+      // runs first, including when a translation handles its own events.
+      window.addEventListener('DOMContentLoaded',()=>{
+        document.body.addEventListener('click',e=>{
+          if (!e.isTrusted) return;
+          const b=e.target.closest('[data-act],[data-sact]');
+          if (!b || b.matches(':disabled') || b.closest('[inert]')) return;
+          const name=b.dataset.act?'ACT:'+b.dataset.act:'SACT:'+b.dataset.sact;
+          if (!seen.has(name)) {
+            seen.add(name);
+            console.debug('rc-activation '+name);
+          }
+        },true);
+      });
+    })()""")
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -76,6 +109,7 @@ def profile(browser, url, n=18, no_voice=False):
     context.set_default_timeout(15000)
     try:
         errors=[]
+        watch_actions(context)
         context.on("weberror",lambda exc:errors.append(str(exc.error)))
         pg = context.new_page()
         if no_voice:
@@ -108,7 +142,9 @@ def changed_number(browser, url):
         act(pg,'labCheck')
         pg.locator('#lres').wait_for()
         ok,tag=inspect(pg,"return [lab.labTest.ls().cur.ok,lab.labTest.lb().tag['18:num24']]")
-        return not ok, f'Changed number accepted = {ok}, tag totals = {tag}'
+        act(pg,'labOver')
+        override=inspect(pg,"return lab.labTest.ls().right===1 && !lab.labTest.ls().wrong")
+        return not ok and override, f'Changed number accepted = {ok}, tag totals = {tag}, manual correction = {override}'
 
 
 def strict_meaning(browser,url):

@@ -176,25 +176,39 @@ function awayNote(t) {
   const q = queue(), due = q.learn.length + q.rev.length, past = Object.keys(S.exams || {}).filter(n => S.exams[n] >= r.day && new Date(S.exams[n] + 'T23:59:59') < new Date());
   return `<p class="note">Welcome back. ${r.streak >= 3 ? `Your ${r.streak}-day streak ended after ${plural(r.gap - 1, 'missed day')}. ` : ''}${due ? `${due} card${due > 1 ? 's are' : ' is'} waiting; a 10-minute plan is a good start.` : 'A 10-minute plan is a good start.'}${past.length ? ` The Lesson ${past.map(n => esc(lessonLabel(+n))).join(', ')} test date has passed: set the next one in Exam prep.` : ''}</p>`;
 }
+// A skipped step closes the sitting but can still be resumed today. Older
+// backups used only the result text to distinguish this from completion.
+const skipped = s => s.done && (s.skipped || /^Skipped\b/.test(s.res));
+function reopen(t) {
+  for (const s of t.steps) {
+    if (!skipped(s)) continue;
+    delete s.skipped; delete s.done; delete s.res;
+  }
+  delete t.fin;
+  t.updated=Date.now(); save();
+}
 // The Study screen's one card: `head` (what is ready, the day's ring) above the plan, and one button to start it.
 export function todayCard(head = '') {
   if (S.homeToday === false) return ''; const f=focusOf(); probe(f);
   let t = saved(); recheck(t); t = saved();
   const min = t?.min || mins(), steps = t ? t.steps : INFO ? plan(min, INFO.none ? null : INFO,f) : null, next = t && t.steps.find(s => !s.done), all = !!t && !next, L = logDay();
   preview = !t && steps ? {d:dkey(),min,steps,focus:f} : null;
-  if (all && questEvent('today').length) toast('Quest complete', 'Finish the Today plan', 'target');      // the order is met however the last step ended (done here, done elsewhere, skipped)
+  const paused=all && steps.some(skipped);
+  if (all && !paused && questEvent('today').length) toast('Quest complete', 'Finish the Today plan', 'target');
   // Done with the plan, but the words it introduced are due again for their learning step: offer that second look instead of a flat “Done”.
   const q = all ? queue() : null, again = q ? q.learn.length : 0, more = q ? q.rev.length : 0, pl = (n, w) => n + ' ' + w + (n > 1 ? 's' : '');
   const soon = q && Number.isFinite(q.nextDue) && dkey(q.nextDue) === dkey() ? new Date(q.nextDue).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
-  const tail = all ? (again + more ? `<div class="tdone">${ic('check')}Plan done</div><button class="btn p full" data-act="todayAgain">${ic('play', 'fill')}${again ? `A second look · ${pl(again, 'card')}${more ? ` and ${pl(more, 'review')}` : ''}` : `${pl(more, 'more review')} due`}</button>`
+  const tail = paused ? `<p class="note">Plan paused · ${steps.filter(skipped).length} of ${steps.length} steps skipped</p><button class="btn p full" data-act="todayGo">${ic('play','fill')}Return to skipped steps</button>`
+      + (again+more ? `<button class="btn s full" data-act="todayAgain">${pl(again+more,'review')} due</button>` : '')
+    : all ? (again + more ? `<div class="tdone">${ic('check')}Plan done</div><button class="btn p full" data-act="todayAgain">${ic('play', 'fill')}${again ? `A second look · ${pl(again, 'card')}${more ? ` and ${pl(more, 'review')}` : ''}` : `${pl(more, 'more review')} due`}</button>`
     : `<div class="tdone">${ic('check')}Done for today</div>${soon ? `<p class="note" style="text-align:center">The words you just learned come back at ${soon} for a second look.</p>` : ''}`)
     : steps && steps.length ? `<div class="frow"><button class="btn p" data-act="todayGo">${ic('play', 'fill')}${t ? (sResume(next) ? 'Resume ' : t.steps.some(s => s.done) ? 'Go on with ' : 'Start ') + low(NAME[next.k]) : 'Start · about ' + planMinutes(steps) + ' minutes'}</button>${t ? `<button class="btn s sm" data-act="todaySkip" aria-label="Skip ${esc(low(NAME[next.k]))} today">Skip</button>` : ''}</div>` : '';
-  const state = s => s.done ? 'done' : s === next ? 'next' : 'to do';
+  const state = s => skipped(s) ? 'skipped' : s.done ? 'done' : s === next ? 'next' : 'to do';
   return `<section class="hero tday">${head}<div class="tph"><span>Today’s plan</span>${t ? `<button class="lnk" data-act="todayNew">${all ? 'Plan another' : 'Start over'}</button>` : `<button class="chip sm" data-act="todayLen" aria-label="${min} min · Change study plan">${ic('clock')}${min} min</button>`}</div>${awayNote(t)}
   <p class="plan-focus">${esc(t?.focus?.label || f.label)}${S.exams?.[t?.focus?.n || f.n] ? ' · Test '+esc(S.exams[t?.focus?.n || f.n]) : ''}${t?' · '+Math.round((+t.elapsed||0)/60)+' min active'+(all?'':' · about '+planMinutes(steps)+' min left'):''}</p>
   ${!t && L.n && L.n >= S.goal ? `<p class="note">${L.n} answers today, past your goal. This plan is extra.</p>` : ''}
   ${!all?tail:''}
-  ${!steps ? '<p class="note">Putting today together…</p>' : !steps.length ? '<p class="note">Nothing is waiting today. Choose lessons for your deck, or open Texts.</p>' : `<div class="tsteps" role="list">${steps.map((s, i) => { const txt = (s.done && s.res ? s.res : s.count ? `${s.count} of ${s.total} answered` : s.sub)+stepTime(s), pick = !s.done && s !== (next || steps[0]) && !all; return `<div class="tstep${s.done ? ' done' : s === next ? ' now' : ''}${pick ? ' pick' : ''}" role="listitem"${s === next ? ' aria-current="step"' : ''} aria-label="Step ${i + 1}, ${NAME[s.k]}, ${state(s)}: ${esc(txt)}"><i>${s.done ? ic('check') : i + 1}</i><div><b>${NAME[s.k]}</b><small>${esc(txt)}</small></div>${pick ? `<button class="tsgo" data-act="todayPick" data-i="${i}" aria-label="Move ${esc(low(NAME[s.k]))} to the next step" title="Move up to do next">${ic('next')}</button>` : ''}</div>`; }).join('')}</div>`}
+  ${!steps ? '<p class="note">Putting today together…</p>' : !steps.length ? '<p class="note">Nothing is waiting today. Choose lessons for your deck, or open Texts.</p>' : `<div class="tsteps" role="list">${steps.map((s, i) => { const txt = (s.done && s.res ? s.res : s.count ? `${s.count} of ${s.total} answered` : s.sub)+stepTime(s), pick = !s.done && s !== (next || steps[0]) && !all; return `<div class="tstep${skipped(s) ? ' skipped' : s.done ? ' done' : s === next ? ' now' : ''}${pick ? ' pick' : ''}" role="listitem"${s === next ? ' aria-current="step"' : ''} aria-label="Step ${i + 1}, ${NAME[s.k]}, ${state(s)}: ${esc(txt)}"><i>${skipped(s) ? ic('minus') : s.done ? ic('check') : i + 1}</i><div><b>${NAME[s.k]}</b><small>${esc(txt)}</small></div>${pick ? `<button class="tsgo" data-act="todayPick" data-i="${i}" aria-label="Move ${esc(low(NAME[s.k]))} to the next step" title="Move up to do next">${ic('next')}</button>` : ''}</div>`; }).join('')}</div>`}
   ${all?tail:''}</section>`;
 }
 // The plan's length, from a short list (a chip on the card, not four buttons on the screen).
@@ -250,8 +264,8 @@ function run() {
   });
 }
 function done(t) {
-  const fin = questEvent('today');      // the daily order that is the plan itself
-  modal(`<div class="insig">${ic('check')}</div><h2>Today is done</h2><p>${Math.round((+t.elapsed||0)/60)} min active · ${+t.estimate||+t.min||20} min estimated</p><p>${t.steps.map(s => `${NAME[s.k]}: ${esc(s.res || 'done')}`).join('<br>')}</p>${fin.length ? `<p class="note" style="margin-top:10px">Order complete: ${esc(fin.join(' · '))}</p>` : ''}<button class="btn p full" data-act="closeModal">Good</button>`); sfx('done'); hap('ok');
+  const paused=t.steps.some(skipped), fin=paused ? [] : questEvent('today');
+  modal(`<div class="insig">${ic(paused?'clock':'check')}</div><h2>${paused?'Plan paused':'Today is done'}</h2>${paused?'<p>Return to the skipped steps today to finish the plan. Your answers are saved.</p>':''}<p>${Math.round((+t.elapsed||0)/60)} min active · ${+t.estimate||+t.min||20} min estimated</p><p>${t.steps.map(s => `${NAME[s.k]}: ${esc(s.res || 'done')}`).join('<br>')}</p>${fin.length ? `<p class="note" style="margin-top:10px">Order complete: ${esc(fin.join(' · '))}</p>` : ''}<button class="btn p full" data-act="closeModal">${paused?'Close':'Good'}</button>`); sfx(paused?'tap':'done'); hap(paused?'tap':'ok');
 }
 // Closing partway keeps the same step and the same unanswered items. The step is the one Today opened, so a step the Texts side already marked done at Submit is not counted twice.
 window.addEventListener('rc-closed', e => {
@@ -289,7 +303,9 @@ export const TODAY_ACT = {
   todayMin(el) { const v = +el.dataset.v; if (!MINS.includes(v)) return; setS('todayMin', v); sfx('seg'); hap(); if (el.closest('#sheet')) closeSheet(true); todayHooks.refresh(); },
   todayGo(el) {
     if (el?.closest?.('#sheet')) closeSheets();
-    closeModal(); if (!beginPlan()) return;
+    closeModal();
+    const t=beginPlan(); if (!t) return;
+    if (t.steps.every(s=>s.done) && t.steps.some(skipped)) reopen(t);
     hap(); run();
   },
   todayStop() { closeModal(); sfx('tap'); todayHooks.refresh(); },
@@ -305,7 +321,7 @@ export const TODAY_ACT = {
     toast(NAME[s.k]+' is next','Start whenever you’re ready.','check');
   },
   // Skip the current step for today; the rest of the plan goes on.
-  todaySkip() { const t = saved(), s = t && t.steps.find(x => !x.done); if (!s || SES || labBusy()) return; t.updated = Date.now(); s.done = 1; s.res = s.count ? `Skipped after ${s.count} of ${s.total}` : 'Skipped'; save(); sfx('tap'); hap(); todayHooks.refresh(); if (!t.steps.some(x => !x.done) && !t.fin) { t.fin = 1; save(); done(t); } },
+  todaySkip() { const t = saved(), s = t && t.steps.find(x => !x.done); if (!s || SES || labBusy()) return; t.updated = Date.now(); s.done = 1; s.skipped = 1; s.res = s.count ? `Skipped after ${s.count} of ${s.total}` : 'Skipped'; save(); sfx('tap'); hap(); todayHooks.refresh(); if (!t.steps.some(x => !x.done) && !t.fin) { t.fin = 1; save(); done(t); } },
   // The second look at words whose learning step has come round.
   todayAgain() { const q = queue(), due = [...q.learn, ...q.rev]; if (!due.length) return todayHooks.refresh(); hap(); startSession('review', due); },
   // A plan in progress asks for a second tap: one stray tap must not wipe the sitting's record.

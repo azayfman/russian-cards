@@ -41,6 +41,8 @@ if (problems) {
   console.error((await lint.loadFormatter('stylish')).format(result));
   process.exitCode=1;
 } else {
-  console.log(actions.check());
+  const log=process.env.RC_ACTION_LOG;
+  const activated=log && new Set(readFileSync(log,'utf8').split(/\r?\n/).filter(Boolean));
+  console.log(actions.check(activated));
   console.log('Checked bindings and control flow in '+result.length+' JavaScript files.');
 }

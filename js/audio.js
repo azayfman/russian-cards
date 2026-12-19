@@ -212,24 +212,24 @@ let VOICES = []; const loadVoices = () => { try { VOICES = speechSynthesis.getVo
 export const hasSynth = 'speechSynthesis' in window;
 try { loadVoices(); speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { }
 export const ruVoices = () => { if (!VOICES.length) loadVoices(); return VOICES.filter(v => /^ru/i.test(v.lang)); };
-const usableVoices = voices => {
+const usableVoices = (voices,localOnly=false) => {
   const local = voices.filter(v => v.localService);
-  return S.localVoiceOnly || navigator.onLine===false ? local : voices;
+  return localOnly || S.localVoiceOnly || navigator.onLine===false ? local : voices;
 };
 // Automatic picks the best voice installed: Premium, then Enhanced, then on the device, then Russian from Russia.
 const voiceRank = v => { const id = v.name + ' ' + (v.voiceURI || ''); return (/premium/i.test(id) ? 0 : /enhanced|siri/i.test(id) ? 4 : 8) + (v.localService ? 0 : 2) + (/^ru[-_]RU/i.test(v.lang) ? 0 : 1); };
-const ruVoice = () => {
-  const voices=usableVoices(ruVoices());
+const ruVoice = (localOnly=false) => {
+  const voices=usableVoices(ruVoices(),localOnly);
   return voices.find(v=>v.name===S.voice) || voices.find(v=>v.voiceURI===S.voice) || voices.slice().sort((a,b)=>voiceRank(a)-voiceRank(b))[0];
 };
-export const noRuVoice = () => !hasSynth || ((S.localVoiceOnly || navigator.onLine===false || VOICES.length>0) && !ruVoice());
-export const replyVoices = () => {
-  const main=ruVoice();
-  return main ? [main,...usableVoices(ruVoices()).filter(v=>v!==main).sort((a,b)=>voiceRank(a)-voiceRank(b))] : [];
+export const noRuVoice = (localOnly=false) => !hasSynth || ((localOnly || S.localVoiceOnly || navigator.onLine===false || VOICES.length>0) && !ruVoice(localOnly));
+export const replyVoices = (localOnly=false) => {
+  const main=ruVoice(localOnly);
+  return main ? [main,...usableVoices(ruVoices(),localOnly).filter(v=>v!==main).sort((a,b)=>voiceRank(a)-voiceRank(b))] : [];
 };
-export function voiceInfo() {
-  const v = ruVoice();
-  if (!v) return noRuVoice() ? 'No usable Russian voice' : 'Device default · locality unknown';
+export function voiceInfo(localOnly=false) {
+  const v = ruVoice(localOnly);
+  if (!v) return noRuVoice(localOnly) ? 'No usable Russian voice' : 'Device default · locality unknown';
   return v.name + (v.localService ? ' · on device' : ' · may use the network');
 }
 const bufCache = new Map();
@@ -337,12 +337,12 @@ function tts(t, lang, o) {
     try {
       const s = speechSynthesis; if (s.speaking || s.pending) s.cancel(); if (!VOICES.length) loadVoices();
       const u = new SpeechSynthesisUtterance(t); u.lang = lang; const isRu = lang.startsWith('ru');
-      const en = isRu ? [] : usableVoices(VOICES.filter(v=>/^en/i.test(v.lang)));
-      let v = isRu ? ruVoice() : en.find(v=>v.default) || en.find(v=>/^en[-_]US/i.test(v.lang)) || en[0], pitch = o.pitch;
+      const en = isRu ? [] : usableVoices(VOICES.filter(v=>/^en/i.test(v.lang)),o.localOnly);
+      let v = isRu ? ruVoice(o.localOnly) : en.find(v=>v.default) || en.find(v=>/^en[-_]US/i.test(v.lang)) || en[0], pitch = o.pitch;
       // the second speaker of a dialogue (o.alt) gets a second Russian voice where the phone has one, at its own pitch; else the pitch tells them apart
-      if (isRu && o.speaker) v=replyVoices().find(x=>x.name===o.speaker) || v;
-      if (isRu && o.alt) { const v2 = usableVoices(ruVoices()).sort((a, b) => voiceRank(a) - voiceRank(b)).find(x => x !== v); if (v2) { v = v2; pitch = 0; } }
-      if (!v && (isRu && noRuVoice() || S.localVoiceOnly || navigator.onLine===false)) return res(false);
+      if (isRu && o.speaker) v=replyVoices(o.localOnly).find(x=>x.name===o.speaker) || v;
+      if (isRu && o.alt) { const v2 = usableVoices(ruVoices(),o.localOnly).sort((a, b) => voiceRank(a) - voiceRank(b)).find(x => x !== v); if (v2) { v = v2; pitch = 0; } }
+      if (!v && (o.localOnly || isRu && noRuVoice() || S.localVoiceOnly || navigator.onLine===false)) return res(false);
       if (v) u.voice = v; u.rate = clamp((o.rate || 1) * S.rate, .4, 1.6); if (pitch) u.pitch = clamp(pitch, .5, 2);
       let began = false, ended = false, startTimer, endTimer;
       const finish = ok => {
