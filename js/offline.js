@@ -17,7 +17,7 @@ export function mediaChoice() {
   try {
     const old=localStorage.getItem('rc-media');
     if (old==='1') return 'audio:gallery';
-    if (/^(none|lesson|audio):(none|painting|gallery)$/.test(old)) return old;
+    if (/^(none|lesson|audio):(none|painting|favorites|gallery)$/.test(old)) return old;
     return standalone()?'audio:painting':'none:none';
   } catch { return typeof localStorage==='undefined' && !window.matchMedia ? 'audio:gallery' : 'none:none'; }
 }
@@ -26,12 +26,18 @@ export function wantMedia(choice='audio:gallery') {
   try { localStorage.setItem('rc-media',choice); } catch {}
 }
 // A stable queue even when a new release changes the order of the manifest.
-export function mediaGroups(lazy,{audio=[],theme=''}={}) {
-  const lesson=new Set(audio), groups={lesson:[],audio:[],painting:[],gallery:[]};
+export function mediaGroups(lazy,{audio=[],theme='',favorites=[]}={}) {
+  const lesson=new Set(audio), groups={lesson:[],audio:[],painting:[],favorites:[],gallery:[]};
+  const art = new Set(Array.isArray(favorites) ? favorites : []);
+  art.add(theme);
   for (const f of lazy) {
     const audio=f.startsWith('audio/');
     if (audio && lesson.has(f)) groups.lesson.push(f);
-    if (!audio && f.startsWith('themes/'+theme+'/')) groups.painting.push(f);
+    if (f.startsWith('themes/')) {
+      const id = f.split('/')[1];
+      if (theme === id) groups.painting.push(f);
+      if (art.has(id)) groups.favorites.push(f);
+    }
     groups[audio?'audio':'gallery'].push(f);
   }
   return groups;
@@ -39,7 +45,16 @@ export function mediaGroups(lazy,{audio=[],theme=''}={}) {
 function selected(groups,choice) {
   const [audio,art]=choice.split(':');
   return [...new Set([...(audio!=='none'?groups.lesson:[]),...(audio==='audio'?groups.audio:[]),
-    ...(art!=='none'?groups.painting:[]),...(art==='gallery'?groups.gallery:[])])];
+    ...(art!=='none'?groups.painting:[]),...(art==='favorites'?groups.favorites:[]),...(art==='gallery'?groups.gallery:[])])];
+}
+
+// A saved per-lesson or art selection follows the user. Coalesce rapid
+// taps in the gallery before asking the cache for the newly selected files.
+export function mediaChanged(kind) {
+  const [audio, art] = mediaChoice().split(':');
+  if (kind === 'lesson' ? audio === 'lesson' :
+      art === 'favorites' || (kind === 'painting' && art === 'painting'))
+    window.dispatchEvent(new Event('rc-media-change'));
 }
 
 export function registerSW(toast) {
@@ -91,7 +106,7 @@ export function registerSW(toast) {
     if (reg.waiting && sw.controller) ready();
     reg.addEventListener && reg.addEventListener('updatefound', () => { const w = reg.installing; w && w.addEventListener('statechange', () => { if (w.state === 'installed' && sw.controller) ready(); }); });
   }
-  const idle = () => ['ses','lab','sheet','modal'].every(id => document.getElementById(id).hidden) && !(document.getElementById('gaze') && !document.getElementById('gaze').hidden);
+  const idle = () => ['ses','lab','trs','sheet','modal','gaze'].every(id => document.getElementById(id)?.hidden !== false);
   let hiddenAt = 0;      // a glance at another app (a dictionary, a message) is not 'coming back': the update waits for a real absence
   const reload = () => { window.dispatchEvent(new Event('rc-reload')); location.reload(); };
   sw.addEventListener('controllerchange', () => {
@@ -115,6 +130,14 @@ export function registerSW(toast) {
   });
   window.addEventListener('pageshow', e => { if (e.persisted) check(); });
   window.addEventListener('online', check);
+  let changed;
+  window.addEventListener('rc-media-change', () => {
+    clearTimeout(changed);
+    changed = setTimeout(() => {
+      if (navigator.onLine === false || !sw.controller) notify();
+      else sync();
+    }, 300);
+  });
   setInterval(() => { if (!document.hidden) check(); }, 3600e3);
   check();
 }

@@ -167,6 +167,7 @@ ac051c4.mp3	вовремя	File:Ru-вовремя.ogg	Shtooka Project	CC BY 2.0 
 f2d0b25.mp3	водить	File:LL-Q7737 (rus)-Tatiana Kerbush-водить.wav	Tatiana Kerbush	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 633e8cb.mp3	водоём	File:Ru-водоём.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 7ba0f59.mp3	воевать	File:Ru-воевать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+e6ab4c7.mp3	военкомат	File:LL-Q7737 (rus)-Cinemantique-военкомат.wav	Cinemantique	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 0a09790.mp3	военный	File:Ru-военный.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 454b8c6.mp3	возбуждать	File:LL-Q7737 (rus)-Tatiana Kerbush-возбуждать.wav	Tatiana Kerbush	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 89b82df.mp3	возвращаться	File:Ru-возвращаться.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -214,6 +215,7 @@ a2eb016.mp3	время года	File:LL-Q7737 (rus)-DomesticFrog-время го
 ef8ff20.mp3	все	File:Ru-все.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us	https://creativecommons.org/licenses/by/3.0/us/deed.en
 39200b6.mp3	всё равно	File:Ru-всё равно.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 8adaa82.mp3	всегда	File:Ru-всегда.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+211ac02.mp3	Вселенная	File:Ru-вселенная.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 23439ab.mp3	вспоминать	File:Ru-вспоминать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 f3448be.mp3	вспомнить	File:Ru-вспомнить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 e547df2.mp3	вставать	File:Ru-вставать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -232,6 +234,7 @@ cc86ef7.mp3	вы	File:LL-Q7737 (rus)-Vikodist-вы.wav	Vikodist	CC0	http://creat
 670d174.mp3	выбирать	File:Ru-выбирать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 f60bb5f.mp3	выбрать	File:Ru-выбрать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 9f0d3c2.mp3	выброс	File:Ru-выброс.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
+0228979.mp3	выбросить	File:Ru-выбросить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 61ba369.mp3	выглядеть	File:Ru-выглядеть.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 548eb43.mp3	выгодный	File:Ru-выгодный.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 a8cbdbf.mp3	вызвать	File:Ru-вызвать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -243,6 +246,7 @@ c5bd3de.mp3	вызывать	File:Ru-вызывать.ogg	Shtooka Project	CC BY 
 ad2c2af.mp3	выйти	File:Ru-выйти.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us	https://creativecommons.org/licenses/by/3.0/us/deed.en
 022bce5.mp3	вылечить	File:Ru-вылечить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 108422f.mp3	вынудить	File:Ru-вынудить.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
+8bf393f.mp3	вынуждать	File:LL-Q7737 (rus)-Cinemantique-вынуждать.wav	Cinemantique	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 add079d.mp3	выпадать	File:Ru-выпадать.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 2498c87.mp3	выпасть	File:Ru-выпасть.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 b4faf21.mp3	выполнить	File:Ru-выполнить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -326,6 +330,7 @@ f392dcf.mp3	две	File:Ru-две.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0
 277c831.mp3	двенадцать	File:LL-Q7737 (rus)-XANA000-двенадцать.wav	XANA000	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en
 c1029c9.mp3	дверь	File:LL-Q7737 (rus)-Tatiana Kerbush-дверь.wav	Tatiana Kerbush	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 dd054c1.mp3	двести	File:LL-Q7737 (rus)-XANA000-двести.wav	XANA000	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en
+3de5276.mp3	двигаться	File:Ru-двигаться.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 362590c.mp3	движение	File:Ru-движе́ние.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0
 8ecedb6.mp3	двор	File:Ru-двор.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 21b0b2c.mp3	двоюродный брат	File:Ru-двоюродный брат.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -508,6 +513,7 @@ e36c8d1.mp3	заправить	File:LL-Q7737 (rus)-Rominf-заправить.wav
 fc60f8d.mp3	заправлять	File:LL-Q7737 (rus)-Cinemantique-заправлять.wav	Cinemantique	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 c29fe82.mp3	запретить	File:Ru-запретить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 9eaecfe.mp3	запрещать	File:Ru-запрещать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+0feb48d.mp3	заражение	File:Ru-заражение.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 47d2b1e.mp3	заразить	File:Ru-заразить.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 c516ff5.mp3	засмеяться	File:Ru-засмеяться.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 cab17c0.mp3	заставить	File:Ru-заставить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -561,6 +567,7 @@ f8475c1.mp3	изучать	File:Ru-изучать.ogg	Shtooka Project	CC BY 2.0 
 d4129f0.mp3	икона	File:Ru-икона.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 30bb033.mp3	или	File:LL-Q7737 (rus)-Tatiana Kerbush-или.wav	Tatiana Kerbush	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 faa4686.mp3	именно	File:Ru-именно.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+a09980e.mp3	имущество	File:Ru-имущество.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 3c0453e.mp3	имя	File:Ru-имя.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 03b640c.mp3	инженер	File:Ru-инженер.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 52a9692.mp3	иногда	File:Ru-иногда.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -570,6 +577,7 @@ a8e3405.mp3	институт	File:Ru-институ́т.ogg	Aleksey Pogrebnoj-Al
 e14b372.mp3	интересовать	File:Ru-интересовать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 498de23.mp3	интересоваться	File:Ru-интересоваться.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us	https://creativecommons.org/licenses/by/3.0/us/deed.en
 11a2913.mp3	искать	File:Ru-искать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+c6f53f5.mp3	искусство	File:Ru-искусство.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 e20dbe6.mp3	испанец	File:Ru-испанец.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 0a9aff6.mp3	испанка	File:LL-Q7737 (rus)-Rominf-испанка.wav	Rominf	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 211acce.mp3	испанский	File:Ru-испанский.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us	https://creativecommons.org/licenses/by/3.0/us/deed.en
@@ -578,6 +586,7 @@ b5a073d.mp3	использовать	File:Ru-использовать.ogg	Shtook
 689053d.mp3	источник	File:Ru-источник.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 d29a3fe.mp3	истребитель	File:Ru-истребитель.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 151563d.mp3	исчезать	File:Ru-исчезать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+1fafc25.mp3	исчезнуть	File:LL-Q7737 (rus)-Cinemantique-исчезнуть.wav	Cinemantique	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 96b5cf7.mp3	их	File:LL-Q7737 (rus)-Cinemantique-их.wav	Cinemantique	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 e8d84a1.mp3	июль	File:LL-Q7737 (rus)-Infovarius-июль.wav	Infovarius	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 57782a3.mp3	июнь	File:LL-Q7737 (rus)-Infovarius-июнь.wav	Infovarius	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
@@ -780,6 +789,7 @@ c338795.mp3	мы	File:LL-Q7737 (rus)-Vikodist-мы.wav	Vikodist	CC0	http://creat
 76976ea.mp3	мыть	File:Ru-мыть.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us	https://creativecommons.org/licenses/by/3.0/us/deed.en
 4d3a65d.mp3	мясо	File:LL-Q7737 (rus)-Vikodist-мясо.wav	Vikodist	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en
 2d38cb1.mp3	на	File:Ru-на.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us	https://creativecommons.org/licenses/by/3.0/us/deed.en
+2001183.mp3	наблюдать	File:Ru-наблюдать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 7dcd67e.mp3	наверно	File:Ru-наверно.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 8735e57.mp3	наверное	File:Ru-наверное.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 50ccf5a.mp3	наводнение	File:LL-Q7737 (rus)-Rominf-наводнение.wav	Rominf	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
@@ -1162,6 +1172,7 @@ f619fde.mp3	показать	File:Ru-показать.ogg	Shtooka Project	CC BY 
 f8d0e9d.mp3	показывать	File:Ru-показывать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 5d357a5.mp3	покидать	File:Ru-покидать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 29e659e.mp3	покинуть	File:Ru-покинуть.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+88b1a9d.mp3	покрывать	File:Ru-покрывать.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 9d01848.mp3	покрыть	File:Ru-покрыть.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 3847942.mp3	покупатель	File:Ru-покупатель.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 7ce3762.mp3	покупать	File:Ru-покупать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -1189,6 +1200,7 @@ f327525.mp3	получить	File:Ru-получить.ogg	Shtooka Project	CC BY 
 6a949db.mp3	пользователь	File:Ru-пользователь.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 145d19d.mp3	пользоваться	File:Ru-пользоваться.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 74f8790.mp3	помешать	File:Ru-помешать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+ebff29c.mp3	помещение	File:Ru-помещение.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 e5a2d87.mp3	помнить	File:Ru-помнить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 1cc827f.mp3	помогать	File:Ru-помогать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 3f45ff1.mp3	помочь	File:Ru-помочь.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -1223,6 +1235,7 @@ c98b30a.mp3	посидеть	File:Ru-посидеть.ogg	Shtooka Project	CC BY 
 b91cc58.mp3	послезавтра	File:Ru-послезавтра.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 469061b.mp3	посоветовать	File:Ru-посоветовать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 6aefa3a.mp3	посол	File:Ru-посол.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
+57936d7.mp3	поспорить	File:Ru-поспорить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 c802fac.mp3	поставить	File:Ru-поставить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 d3d7824.mp3	постараться	File:Ru-постараться.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 bf95d9a.mp3	постоять	File:Ru-постоять.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -1269,6 +1282,7 @@ b8e4aed.mp3	праздник	File:Ru-праздник.ogg	Shtooka Project	CC BY 
 8269735.mp3	прапорщик	File:Ru-прапорщик.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 4ce9092.mp3	превысить	File:Ru-превысить.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 5fe4503.mp3	превышать	File:Ru-превышать.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
+acd954e.mp3	преданный	File:Ru-преданный.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 db91136.mp3	предлагать	File:Ru-предлагать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 0670c71.mp3	предложение	File:Ru-предложение.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 7ee559e.mp3	предложить	File:Ru-предложить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -1311,6 +1325,8 @@ c1cecf1.mp3	прийтись	File:Ru-прийтись.ogg	1640max	CC BY-SA 4.0	h
 3443420.mp3	приказать	File:Ru-приказать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 36fcba4.mp3	приказывать	File:Ru-приказывать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 dce299a.mp3	приложение	File:Ru-приложение.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
+e6ac9eb.mp3	применить	File:Ru-применить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+d51e291.mp3	применять	File:Ru-применять.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 9daf32e.mp3	принимать	File:Ru-принимать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 13d07cf.mp3	принять	File:Ru-принять.ogg	Gulnara Streit	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 0247e6e.mp3	принять душ	File:Ru-принять душ.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -1347,6 +1363,7 @@ f190053.mp3	произойти	File:Ru-произойти.ogg	Shtooka Project	CC
 0263d42.mp3	прокуратура	File:Ru-прокуратура.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 5e433d0.mp3	пролив	File:LL-Q7737 (rus)-Rominf-пролив.wav	Rominf	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 db4762e.mp3	промысел	File:Ru-промысел.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
+4d476a3.mp3	проникать	File:Ru-проникать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 5707fab.mp3	просить	File:Ru-просить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 c99c038.mp3	проспект	File:Ru-проспект.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 c69f174.mp3	Простите	File:LL-Q7737 (rus)-Tatiana Kerbush-простите.wav	Tatiana Kerbush	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
@@ -1392,6 +1409,7 @@ b56f8ba.mp3	разведка	File:Ru-разведка.ogg	1640max	CC BY-SA 4.0	h
 334fd7b.mp3	разводиться	File:LL-Q7737 (rus)-Cinemantique-разводиться.wav	Cinemantique	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 179166d.mp3	разговаривать	File:Ru-разговаривать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 bc6b529.mp3	разговор	File:Ru-разговор.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+c43925e.mp3	разделить	File:Ru-разделить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 7bee2e4.mp3	размер	File:Ru-размер.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 29cbbab.mp3	разный	File:Ru-разный.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 dd29263.mp3	разрешать	File:Ru-разрешать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -1417,6 +1435,7 @@ f129be5.mp3	рассказать	File:Ru-рассказать.ogg	Shtooka Projec
 f9512c2.mp3	растаять	File:Ru-растаять.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 ca65f9a.mp3	растение	File:Ru-растение.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 63ae327.mp3	расти	File:Ru-расти.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+82e2e39.mp3	расширить	File:Ru-расширить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 324a22a.mp3	ребёнок	File:Ru-ребёнок.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 e1d2e99.mp3	ребята	File:Ru-ребята.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 1a8a1f0.mp3	редко	File:Ru-редко.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en

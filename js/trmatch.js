@@ -9,7 +9,7 @@
 // English also treats as equal: contractions and their full forms (I'm = I am, don't = do not, can't = cannot),
 // number words and digits (twenty-five = 25), and British and American spellings of common words.
 
-import { knownEnglish } from './lexicon.js';
+import { spellingSlip } from './spelling.js';
 
 // ---------------------------------------------------------------- normalising
 const EN_FIX = { "can't": 'can not', "won't": 'will not', "shan't": 'shall not', "o'clock": 'oclock', "ma'am": 'madam', "y'all": 'you all' };
@@ -183,19 +183,12 @@ export function samples(cp, k, rnd = Math.random) {
 }
 
 // ---------------------------------------------------------------- the nearest accepted wording
-function lev(a, b) {
-  if (a === b) return 0; if (Math.abs(a.length - b.length) > 2) return 9;
-  let p = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1), i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? p[j - 1] : 9); p = c; }
-  return p[b.length];
-}
 const TYPO = 1 / 64;                                               // a slip costs almost nothing, so the count of real mistakes stays a whole number
-function slip(x, y) { if (knownEnglish(x) || x === y+'s' || y === x+'s' || /\d/.test(y) || /\d/.test(x)) return false; const lim = y.length >= 9 ? 2 : y.length >= 5 ? 1 : 0; return lim > 0 && lev(x, y) <= lim; }
 // The accepted wording closest to the answer. Returns { errs, typos, best } where errs counts whole words wrong, missing or
 // extra, typos counts words with a slip of a letter (only looked for when opts.typo), and best is that wording as text.
 export function nearest(cp, answer, opts = {}) {
   const a = norm(cp.lang, answer), L = a.length, memo = new Map();
-  const sub = (x, y) => x === y ? 0 : opts.typo && slip(x, y) ? TYPO : 1;
+  const sub = (x, y) => x === y ? 0 : opts.typo && spellingSlip(x, y, cp.lang === 'ru') ? TYPO : 1;
   const expand = n => n.x || (n.x = node('alt', perms(n.c).map(p => node('seq', p))));
   function best(n, i, j) {
     let m = memo.get(n.id); if (!m) memo.set(n.id, m = new Map());

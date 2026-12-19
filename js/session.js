@@ -1,7 +1,7 @@
 import { keypad, enterKey } from './keyboard.js';
 import { audioPaper, testOutcome } from './assessment.js';
 import { voiceInfo } from './audio.js';
-import { knownEnglish } from './lexicon.js';
+import { lev, phraseSlip, spellingHint } from './spelling.js';
 // The study session: one engine, many modes. Each mode supplies show(card) and optional start().
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmtSec, wait, sayClean, DAYMS, dstart, dayAdd, NOTE } from './util.js';
 import { ST, S, META, save, flush, logDay, logReview, popLog, setS } from './store.js';
@@ -69,7 +69,7 @@ export function startSession(mode, cards, opts = {}) {
   SES = { mode, q, pos: 0, total: q.length, cleared: 0, right: 0, wrong: 0, xp: 0, combo: 0, best: 0, t0: Date.now(), last: Date.now(), missed: new Map(), hist: [], tries: {}, tok: 0, opts, src: cards ? cards.slice() : null, q0: q.slice(), shown: Date.now(),
     pool: deckCards({ lessons: S.lessons.length ? S.lessons : LESSONS(), types: S.types }) };
   // wrong choices should come from the words being studied: a lesson opened on its own brings its own pool
-  if (cards && cards.length >= 6 && cards.some(c => CARDS[c.id])) { const ls = [...new Set(cards.map(c => c.n).filter(n => byL[n]))].slice(0, 12); SES.pool = [...new Set(cards.filter(c => CARDS[c.id]).concat(ls.flatMap(n => byL[n])))]; }
+  if (cards && (cards.length >= 6 || opts.priorCheck) && cards.some(c => CARDS[c.id])) { const ls = [...new Set(cards.map(c => c.n).filter(n => byL[n]))].slice(0, 12); SES.pool = [...new Set(cards.filter(c => CARDS[c.id]).concat(ls.flatMap(n => byL[n])))]; }
   if (SES.pool.length < 8) SES.pool = [...new Set(SES.pool.concat(deckCards({ lessons: LESSONS(), types: { v: true, c: true, f: false } })))];      // a small deck keeps its own cards first, the course pads it out
   SES.book = book; warmAnswers();
   if (SRC.or) SES.pool = SRC.or.pool(SES.q, SES.pool);      // Dictionary words: wrong choices from words about as common (js/orus.js)
@@ -169,7 +169,7 @@ export function record(card, g, o = {}) {
   const partner = g > 1 && isVocab && q.oc ? Object.values(q.oc).find(x => x && x.id !== card.id && evidence().pairs[pairKey(card.id, x.id)]) : null;
   const topic = ['cases','agree'].includes(s.mode) ? s.mode+'|'+q.label : MODES[s.mode].drill ? (q.written && s.mode==='dictation' ? 'build' : s.mode) : null;
   // Unaided: no hint, and no Russian spelling slip. An English slip still shows the word was recognized. A hinted answer is filed 'with a hint'.
-  const trk = [target, skill, { topic, test: false, aided: !!(q.hints || o.self || s.tries[card.id] || q.overridden), other: q.other || other || partner, you: attempt, expected: q.ans || (card.s ? card.ru || card.en : MODES[s.mode].drill ? ruOf(card) : ru ? card.ru : card.en), context: (q.label || MODE_NAME[s.mode] || s.mode) + (q.hints && g > 1 ? ' · with a hint' : '') }];
+  const trk = [target, skill, { topic, test: false, aided: !!(q.hints || q.spelling || s.typedRes?.spelling || o.self || s.tries[card.id] || q.overridden), other: q.other || other || partner, you: attempt, expected: q.ans || (card.s ? card.ru || card.en : MODES[s.mode].drill ? ruOf(card) : ru ? card.ru : card.en), context: (q.label || MODE_NAME[s.mode] || s.mode) + (q.hints && g > 1 ? ' · with a hint' : '') }];
   const hh = s.hist.at(-1); hh.trk = trk; hh.tracking = track(trk[0], trk[1], g > 1 && !q.hints && !(q.almost && ru), trk[2]);
   if (s.mode==='test') sample(s.opts.today); else answerStep(s.opts.today, card.id, g > 1);
   L.n++; if (g > 1) L.c++; if (applied) { if (wasNew) L.nw++; else if (prev.s === 2) L.rv++; }
@@ -292,17 +292,27 @@ function fcFoot() {
   const u = !S.undo ? '' : S.fourBtn ? `<button class="ibtn" data-act="undo" aria-label="Back to the previous card"${can ? '' : ' disabled style="opacity:.35"'}>${ic('undo')}</button>`
     : `<button class="btn s fcback" data-act="undo" aria-label="Back to the previous card"${can ? '' : ' disabled'}>${ic('undo')}<span>Back</span></button>`;
   const tips = (META.seenTips.fcHint | 0) < 15 && (S.tapFlip || S.swipe) ? `<div class="fchint">${[S.tapFlip ? 'tap the card to turn it' : '', S.swipe && (s.flipped || !holdBack(c)) ? 'swipe right if you knew it, left if not' : ''].filter(Boolean).join(' · ')}</div>` : '';
-  if (S.typeInReview && !s.flipped && c.t === 'v') { const ruAns = s.ruSide === 'back', pad=ruAns && S.kbd; sfoot.innerHTML = `<div class="frow">${u}<input class="tin${ruAns ? ' ru' : ''}" id="tin" ${tinAttr} ${pad?'readonly inputmode="none"':''} enterkeyhint="done" lang="${ruAns ? 'ru' : 'en'}" placeholder="${ruAns ? 'по-русски' : 'in English'}" style="margin:0;flex:1;min-width:0;font-size:18px;padding:12px"><button class="btn p" data-act="typeCheck" style="flex:none">Check</button></div>${pad?kbdHtml():''}`; return; }
+  if (S.typeInReview && !s.flipped && c.t === 'v') { const ruAns = s.ruSide === 'back', pad=ruAns && S.kbd; sfoot.innerHTML = `<div id="fcspell"></div><div class="frow">${u}<input class="tin${ruAns ? ' ru' : ''}" id="tin" ${tinAttr} ${pad?'readonly inputmode="none"':''} enterkeyhint="done" lang="${ruAns ? 'ru' : 'en'}" placeholder="${ruAns ? 'по-русски' : 'in English'}" style="margin:0;flex:1;min-width:0;font-size:18px;padding:12px"><button class="btn p" data-act="typeCheck" style="flex:none">Check</button></div>${pad?kbdHtml():''}`; return; }
   if ((S.revealFirst || !S.tapFlip) && !s.flipped) { sfoot.innerHTML = `${tips}<div class="frow">${u}<button class="btn p" data-act="flip">Show answer</button></div>`; return; }      // with tap-to-turn off, this button is the way to turn the card
   const prev = ST.cards[c.id], lb = g => S.showIvl && S.srs && s.mode === 'review' ? `<small>${ivlLabel(prev, g)}</small>` : '';
   const B = S.fourBtn ? [[1, 'a', 'Again'], [2, 'h', 'Hard'], [3, 'g', 'Good'], [4, 'e', 'Easy']] : [[1, 'a', 'Not yet'], [3, 'g', 'Got it']];
   const tr = s.typedRes, trH = tr ? `<div class="res ${tr.ok ? (tr.almost ? 'al' : 'ok') : 'no'}" style="margin:0 0 8px;padding:9px 12px"><b style="font-size:15px">${tr.ok ? (tr.almost ? 'Almost: ' + diffHtml(tr.val, tr.want) : 'You typed it right') : tr.val ? 'You typed: ' + diffHtml(tr.val, tr.want) : 'No answer typed'}</b></div>` : '';
   sfoot.innerHTML = `${tips}${trH}<div class="frow">${u}<div class="grades ${S.fourBtn ? 'g4' : 'g2'}" style="flex:1">${B.map(b => `<button class="gb ${b[1]}" data-act="grade" data-g="${b[0]}"${tr && ((tr.ok && b[0] === 3) || (!tr.ok && b[0] === 1)) ? ' style="outline:3px solid var(--ink);outline-offset:2px"' : ''}>${b[2]}${lb(b[0])}</button>`).join('')}</div></div>`;
 }
-export function typeCheck() {
+// A spelling hint never reveals the model answer or starts a review.
+// A second check uses the ordinary result. Timed reveals stay on time.
+function retrySpelling(inp, status) {
+  if (inp.dataset) inp.dataset.spelling = '1';
+  if (status) status.innerHTML = `<div class="res al" role="status"><b>${spellingHint}</b></div>`;
+  else toast('Check the spelling', 'Try a correction or check again to use your typo allowance.', 'info');
+  inp.focus?.({preventScroll:true});
+}
+export function typeCheck(expired = false) {
   const s = SES, c = s && s.q[s.pos], inp = $('#tin'); if (!c || s.flipped || !inp) return; const ruAns = s.ruSide === 'back', want = ruAns ? c.ru : c.en, val = inp.value.trim();
   if (val && wrongScript(val, want, ruAns)) return keyNote(inp, ruAns);
-  let r = val ? checkTyped(val, want, ruAns, false) : { ok: false }; if (!r.ok && val && ruAns) r = synCheck(val, c, false) || r; if (!r.ok && val && !ruAns) r = homCheck(val, c, false) || r; s.typedRes = { ok: r.ok, almost: r.almost, val, ru: ruAns, want: diffTo(val, want, ruAns) }; try { inp.blur(); } catch (e) { }
+  let r = val ? checkTyped(val, want, ruAns, false) : { ok: false }; if (!r.ok && val && ruAns) r = synCheck(val, c, false) || r; if (!r.ok && val && !ruAns) r = homCheck(val, c, false) || r;
+  if (r.almost && !expired && !inp.dataset?.spelling) return retrySpelling(inp, $('#fcspell'));
+  s.typedRes = { ok: r.ok, almost: r.almost, spelling: !!inp.dataset?.spelling, val, ru: ruAns, want: diffTo(val, want, ruAns) }; try { inp.blur(); } catch (e) { }
   flipCard(); fcFoot(); if (r.ok) { META.tot.typed = (META.tot.typed || 0) + 1; }
 }
 export function flipCard() {
@@ -362,7 +372,7 @@ MODES.review = MODES.cards = {
     const s = SES; if (S.introNew && s.mode === 'review' && S.srs && c.t !== 'f' && stat(c.id) === 'new' && !(s.intro && s.intro.has(c.id))) { s.introShown = true; return introCard(c); }
     s.introShown = false; s.flipped = false; s.typedRes = null; s.ruSide = faces(c)[2]; sbody.innerHTML = cardHtml(c, true); fcFoot(); if (S.typeInReview && c.t === 'v' && !S.kbd) try { $('#tin') && $('#tin').focus({ preventScroll: true }); } catch (e) { } bindDrag($('#fc')); if (S.autoSpeak && s.ruSide === 'front') speak(sayOf(c));
     // 'Reveal the answer after' (the hidden old autoFlip value no longer counts: Settings shows the limit as off). What was typed by then is checked, not thrown away.
-    const lim = S.answerLimit > 0 ? S.answerLimit : 0; if (lim) s.limT = setTimeout(() => { if (SES === s && !s.flipped && !s.busy) { if (S.typeInReview && c.t === 'v' && $('#tin')) typeCheck(); else flipCard(); } }, lim * 1000);
+    const lim = S.answerLimit > 0 ? S.answerLimit : 0; if (lim) s.limT = setTimeout(() => { if (SES === s && !s.flipped && !s.busy) { if (S.typeInReview && c.t === 'v' && $('#tin')) typeCheck(true); else flipCard(); } }, lim * 1000);
   }
 };
 
@@ -447,7 +457,7 @@ export function afterAnswer(q, ok, o = {}) {
   const s = SES, c = q.base; record(c, ok ? (o.hard ? 2 : 3) : 1, { srs: s.opts.noSrs || q.kind === 'pair' ? false : o.srs ?? (MODES[s.mode].noSrs ? false : 'practice'), light: !!q.opts && !o.typed, typed: o.typed, form: q.kind === 'form' || q.kind === 'table', xp: ok ? (o.xp ?? 8) : 2, silent: o.silent, stat: o.stat });
   // The word is spoken after the answer sound, not under it.
   if (!o.silent) { sealFx(ok); sfx(ok ? 'good' : 'wrong', s.combo); hap(ok ? 'light' : 'bad'); react(ok); const word = S.autoSpeak && q.ruAns && q.say ? {} : !ok && s.mode === 'listen' && q.say ? { force: true } : null; if (word) { if (S.sfx && S.sfxAnswer) { const q0 = q; setTimeout(() => { if (SES === s && s.cur === q0 && !s.fin) speak(q.say, word); }, 380); } else speak(q.say, word); } srSay(ok ? 'Right.' : 'Not quite. The answer: ' + plain(q.ans || '')); }
-  s.tries[c.id] = (s.tries[c.id] || 0) + 1; const rq = !ok && S.requeue && s.tries[c.id] < 4 && !MODES[s.mode].noRequeue;
+  s.tries[c.id] = (s.tries[c.id] || 0) + 1; const rq = !ok && !s.opts.priorCheck && S.requeue && s.tries[c.id] < 4 && !MODES[s.mode].noRequeue;
   const go = () => { if (SES !== s || s.cur !== q || s.fin) return; s.go = null; advance(c, rq); };      // not after the summary is up
   if (o.silent) { s.timer = setTimeout(go, 220); return; }
   if (ok && S.autoAdv && !o.stay) { s.timer = setTimeout(go, S.advMs); sfoot.innerHTML = ''; }
@@ -475,7 +485,9 @@ export function pick(i) {
   afterAnswer(q, ok, { stat: q.stat });
 }
 export const optsHtml = q => `<div class="opts">${q.opts.map((o, i) => `<button class="opt${q.ruAns ? ' ru' : ''}" data-act="pick" data-i="${i}"><kbd>${i + 1}</kbd><span>${q.ruAns ? ruH(o) : esc(o)}</span></button>`).join('')}</div>`;
-MODES.learn = { show(c) { const s = SES, q = s.cur = makeQ(c, 'mc', s.opts.direction); q.opts = mcOptions(q, S.mcN); sbody.innerHTML = qCard(q) + optsHtml(q); sfoot.innerHTML = DUNNO; if (S.autoSpeak && q.show === 'ru') speak(q.say); } };
+MODES.learn = { show(c) { const s = SES, q = s.cur = makeQ(c, 'mc', s.opts.direction);
+  if (s.opts.priorCheck) q.label = 'Earlier lessons · ' + lessonShort(c.n) + ' · Pick the meaning';
+  q.opts = mcOptions(q, S.mcN); sbody.innerHTML = qCard(q) + optsHtml(q); sfoot.innerHTML = DUNNO; if (S.autoSpeak && q.show === 'ru') speak(q.say); } };
 // 'Don’t know' instead of a guess among the options: a miss, with no option taken for a mix-up.
 const DUNNO = '<div class="frow"><button class="btn s" data-sact="dunno">Don’t know</button></div>';
 export function dunno() {
@@ -604,8 +616,6 @@ export function forms(ans, isRu) {
   if (FORMS.size > 20000) FORMS.clear(); FORMS.set(key, r); return r;
 }
 export function alts(ans, isRu) { const a = new Set([normA(ans, isRu), normA(ans, isRu, true)]); for (const f of forms(ans, isRu)) a.add(normA(f, isRu)); a.delete(''); return [...a]; }
-// Edit distance; a swap of two neighboring letters counts as one slip. cap: give up beyond this many.
-function lev(a, b, cap = 2) { if (Math.abs(a.length - b.length) > cap) return 9; const m = a.length, n = b.length; let q = null, p = Array.from({ length: n + 1 }, (_, i) => i); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (q && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], q[j - 2] + 1); } q = p; p = c; } return p[n]; }
 // The accepted form closest to what was typed: what 'You wrote' compares against, and what a hint continues.
 export function closest(val, ans, isRu) { const v = normA(val, isRu), F = forms(ans, isRu); let best = F[0] || plain(ans), d = 1e9; if (v) for (const f of F) { const e = lev(v, normA(f, isRu), 1e9); if (e < d) { d = e; best = f; } } return best; }
 // Several accepted answers typed together: «е́здить/е́хать», «отвечать, ответить», «house home».
@@ -677,7 +687,7 @@ export function checkTyped(val, ans, isRu, strict) {
   // English number words are also compared as words, so 'sevneth' is a slip for 'seventh'.
   if (!strict && (S.typo === 'all' || (S.typo === 'en' && !isRu))) {
     const P = A.map(a => [v, a]); if (!isRu) { const w = normA(val, false, false, false, true); for (const f of forms(ans, false)) P.push([w, normA(f, false, false, false, true)]); }
-    for (const [x, a] of P) { const lim = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0, d = lim ? lev(x, a) : 9; if (d > 0 && d <= lim && !(isRu ? cpre(x, a) >= Math.min(x.length, a.length) - 2 : a + 's' === x || x + 's' === a || a + 'es' === x) && (isRu || !x.split(' ').some((word,i)=>word !== a.split(' ')[i] && knownEnglish(word))) && !otherAnswer(v, isRu)) return { ok: true, almost: true }; }
+    for (const [x, a] of P) if (phraseSlip(x, a, isRu) && !otherAnswer(v, isRu)) return { ok: true, almost: true };
   }
   return { ok: false };
 }
@@ -729,12 +739,17 @@ export function checkWrite(giveUp) {
   const s = SES, q = s?.cur; if (!q || s.fin || q.done || q.unheard) return; if (q.check) return q.check(giveUp); if (q.kind === 'table') return checkTable(giveUp); const inp = $('#tin'); if (!inp) return; const val = inp.value;
   if (!giveUp && !val.trim()) { try { inp.focus(); } catch (e) { } return; }
   if (!giveUp && wrongScript(val, q.ans, q.ruAns)) return keyNote(inp, q.ruAns);
-  const test = s.mode === 'test'; let r = giveUp ? { ok: false } : checkTyped(val, q.ans, q.ruAns, q.kind === 'form' || q.kind === 'case' || test); q.done = true;      // an ending is the whole point of a form drill: no typo allowance
+  const test = s.mode === 'test'; let r = giveUp ? { ok: false } : checkTyped(val, q.ans, q.ruAns, q.kind === 'form' || q.kind === 'case' || test);      // an ending is the whole point of a form drill: no typo allowance
   if (!r.ok && !giveUp && q.ruAns && q.kind === 'v' && q.show === 'en') r = synCheck(val, q.card, test) || r;
   if (!r.ok && !giveUp && !q.ruAns && q.kind === 'v' && q.card && q.card.alt && q.ans === q.card.en) r = checkTyped(val, q.card.alt, false, test);
   if (!r.ok && !giveUp && !q.ruAns && q.kind === 'v' && q.card && q.show === 'ru') r = homCheck(val, q.card, test) || r;      // a Dictionary word: any meaning it lists is right, not only the short one on the card
   // Hints that gave away more than a third of the word leave nothing recalled: that counts as a miss, not as a right answer.
   const shown = r.ok && q.hints > 0 && q.hints * 3 > (q.hintLen || 1); if (shown) r = { ok: false, shown: true };
+  if (!test && r.almost && !q.spelling) {
+    q.spelling = true;
+    return retrySpelling(inp, $('#res'));
+  }
+  q.done = true;
   q.you = giveUp ? '' : val; q.almost = r.almost;
   if (test) { s.ans[s.pos] = { q, ok: r.ok, you: giveUp ? '' : val }; afterAnswer(q, r.ok, { silent: true, typed: true }); s.ans[s.pos].h = s.hist.at(-1); return; }
   $('.kbd',sbody)?.remove?.();
@@ -1088,14 +1103,15 @@ function paintSum(s) {
   const tot = s.right + s.wrong, test = s.mode === 'test', unans = test ? Math.max(0, s.total - tot) : 0, acc = tot + unans ? Math.round(s.right / (tot + unans) * 100) : 100, { rq, more, st } = s.sum, C = 2 * Math.PI * 62, auto = s.mode === 'auto';
   $('#sprog').style.width = '100%';
   const partial=test && !testOutcome(s).scored;
-  const title = auto ? 'Playback finished' : test && s.quit && unans ? 'Test ended early' : !tot ? 'Session ended' : acc === 100 ? 'Flawless' : acc >= 85 ? 'Great work' : acc >= 60 ? 'Good effort' : 'Keep at it';
+  const title = s.opts.priorCheck ? 'Earlier lessons' : auto ? 'Playback finished' : test && s.quit && unans ? 'Test ended early' : !tot ? 'Session ended' : acc === 100 ? 'Flawless' : acc >= 85 ? 'Great work' : acc >= 60 ? 'Good effort' : 'Keep at it';
   const detail = test && s.ans ? paperHtml(s) : missedHtml(), mins = Math.round((s.act || 0) / 60);
   const tiles = auto ? [[s.cleared, 'Cards played'], [mins, mins === 1 ? 'Minute' : 'Minutes'], [st, 'Day streak']] : [['+' + s.xp, 'XP earned'], [s.best, 'Best run'], [st, 'Day streak']];
   sbody.innerHTML = `<div class="sum">${tot && !partial ? `<div class="sumring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="sring"/></svg><b>${test ? gradeOf(acc) : acc + '%'}</b></div>` : ''}<h2>${title}</h2><p>${auto ? s.cleared + ' card' + (s.cleared === 1 ? '' : 's') + ' played' : tot + ' answer' + (tot === 1 ? '' : 's')} · ${fmtSec(s.act || 0)}${partial ? s.testNote : test ? ' · ' + acc + '%' + (s.testNote || '') + (unans ? ' · ' + unans + ' not answered' : '') : ''}</p>
+  ${s.opts.priorCheck ? `<p>${s.right} of ${tot} recognized. This small sample only checks recognition. No words were marked as known or rescheduled.</p>` : ''}
   <div class="sgrid">${tiles.map(t => `<div><b>${t[0]}</b><small>${t[1]}</small></div>`).join('')}</div>${s.learned || s.mastered ? `<p>${[s.learned && s.learned + ' new card' + (s.learned > 1 ? 's' : '') + ' started', s.mastered && s.mastered + ' mastered'].filter(Boolean).join(' · ')}</p>` : ''}${S.srs && more && s.mode === 'review' && !s.opts.today ? `<p>${more} more card${more > 1 ? 's' : ''} ready when you are.</p>` : ''}${s.mode === 'review' && Number.isFinite(rq?.nextDue) ? `<p>Next learning step at ${new Date(rq.nextDue).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})}. Try a sentence drill while you wait.</p>` : ''}${detail}</div>`;
   sbody.scrollTop = 0; requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#sring'); if (r) r.style.strokeDashoffset = C * (1 - acc / 100); }));
   // In a Today plan the main button hands over to the next step; Keep going would leave the plan.
-  const plan = !!s.opts.today, again = plan ? '' : s.mode === 'review' ? (more ? `<button class="btn p" data-act="again">Keep going</button>` : '') : `<button class="btn p" data-act="again">Again</button>`;
+  const plan = !!s.opts.today, again = plan ? '' : s.mode === 'review' ? (more ? `<button class="btn p" data-act="again">Keep going</button>` : '') : `<button class="btn p" data-act="again">${s.opts.priorCheck && s.opts.src ? 'Another sample' : 'Again'}</button>`;
   const redoN = s.mode === 'contrast' ? 0 : [...s.missed.values()].filter(c => CARDS[c.id]).length;
   const back = S.undo && (s.mode === 'review' || s.mode === 'cards') && s.hist.length ? `<button class="btn s fcback" data-act="undo" aria-label="Back to the last card">${ic('undo')}<span>Back</span></button>` : '';
   sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${back}${redoN && !plan ? `<button class="btn s" data-act="redo">Redo ${redoN} missed</button>` : ''}<button class="btn ${plan ? 'p' : 's'}" ${plan ? 'data-sact="nextStep"' : 'data-act="quit"'}>${plan ? test && !testOutcome(s).scored ? 'Back to Today' : 'Next step' : 'Done'}</button>${again}</div>`;

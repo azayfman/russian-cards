@@ -10,9 +10,10 @@ import traceback
 from flows import locally, profile, act, inspect, wait_for_session, sync_playwright, watch_actions
 from offline_browser import until
 from study_paths import (
-    coaching_buttons, deck_tools, early_trial, lesson_buttons, offline_fail, today_buttons,
+    coaching_buttons, deck_tools, early_trial, lesson_buttons, lesson_scopes, offline_fail,
+    spelling_retry, today_buttons,
 )
-from preferences import phone_icon, settings_and_recovery
+from preferences import phone_icon, prior_sample, settings_and_recovery
 from controls import (
     answers, card_list, dictionary, drill_controls,
     exam_menu, exam_plans, find_course, read_passages,
@@ -382,13 +383,17 @@ def forward_mock(browser,url):
         pg.locator('[data-act=labExOpen]').first.wait_for()
         result=inspect(pg,state+'return [s.fin,s.ex.res.forward,s.ex.res.parts.length,s.total]')
         assert result[:3]==[True,True,n],result
+        genres=pg.locator('.exsum .genres small').all_text_contents()
+        assert len(genres)>1 and sum(int(g.split()[2]) for g in genres)==result[3],genres
+        assert sum(int(g.split()[0]) for g in genres)==inspect(pg,state+'return s.ex.best')
         key(pg,'labExOpen')
         key(pg,'labExRes')
         key(pg,'labQuit')
         key(pg,'labExam')
         act(pg,'labExPast')
         pg.locator('[data-act=labExOpen]').first.wait_for()
-        return f'{n} pages and {result[3]} answers, locked navigation, resume, submission and review'
+        assert pg.locator('.exsum .genres small').all_text_contents()==genres
+        return f'{n} pages and {result[3]} answers, locked navigation, resume, submission, genre breakdown and review'
 
 def setup(browser,url):
     choices=[(1,320,568),(20,768,684),(109,568,320)]
@@ -410,6 +415,9 @@ def setup(browser,url):
             pg.locator('#wcur').select_option(str(lesson))
             pg.locator('#wmin').select_option('10')
             if lesson==20:
+                pg.evaluate("Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[]}})")
+                pg.locator('[data-act=testVoice]').press('Enter')
+                pg.get_by_text('No voice played.',exact=False).first.wait_for()
                 tomorrow=inspect(pg,'return util.dkey(util.dayAdd(Date.now(),1))')
                 pg.locator('#wdate').fill(tomorrow)
             start=pg.locator('[data-act=wgo]')
@@ -730,6 +738,9 @@ def main():
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[2]
     cases=(
+        spelling_retry,
+        prior_sample,
+        lesson_scopes,
         deck_tools, offline_fail, early_trial,
         today_buttons, coaching_buttons, lesson_buttons,
         phone_icon, settings_and_recovery,

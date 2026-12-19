@@ -56,7 +56,8 @@ def run(engine, chrome=None):
                 pg.locator('[data-act=tab][data-v=set]').click()
                 pg.locator('[data-act=setSec]').filter(has_text='Offline and data').click()
                 pg.locator('#offAudio').select_option('lesson')
-                pg.locator('#offArt').select_option('painting')
+                inspect(pg,"S.themeFavorites=['abbey',S.theme,'abbey'];store.save()")
+                pg.locator('#offArt').select_option('favorites')
                 until(pg, "document.querySelector('#offSize').textContent.includes('bytes')")
                 act(pg,'offline')
                 until(pg, "!document.querySelector('[data-act=offline]').disabled",timeout=120000)
@@ -65,7 +66,17 @@ def run(engine, chrome=None):
                 assert status_data['coreReady'] and status_data['choiceReady'], status_data
                 assert parts['lesson']['left']==0 and parts['painting']['left']==0, parts
                 assert parts['audio']['left'] and parts['gallery']['left'], parts
-                print('Saved course and lesson recordings',parts['lesson'],'and current painting',flush=True)
+                assert parts['favorites']['left']==0 and parts['favorites']['total']==6, parts
+                assert parts['favorites']['bytes']>parts['painting']['bytes']>0
+                print('Saved course, lesson recordings',parts['lesson'],'and favorites',parts['favorites'],flush=True)
+                # A new favorite must join the saved subset without reloading or
+                # saving the rest of the gallery. Duplicates never inflate counts.
+                inspect(pg,"""S.themeFavorites.push('acrobats');store.save();
+                     (await import('./js/offline.js')).mediaChanged('favorites')""")
+                until(pg,"""async()=> {
+                  const p=(await (await import('./js/offline.js')).offlineStatus()).part;
+                  return p.favorites.total===9 && !p.favorites.left && p.gallery.left>0;
+                }""",timeout=60000)
                 until(pg, "document.querySelector('#offSize').textContent.startsWith('0 bytes')")
                 # A real non-network launch cannot accidentally use a live local server.
         finally:
@@ -74,7 +85,9 @@ def run(engine, chrome=None):
             thread.join()
         with reopen() as pg:
             pg.locator('[data-act=todayGo]').first.wait_for()
-            assert pg.evaluate(status)['choiceReady']
+            latest=pg.evaluate(status)
+            assert latest['choiceReady'] and latest['part']['favorites']['total']==9,latest
+            assert pg.evaluate("async()=> (await fetch('themes/acrobats/bg.webp')).ok")
             act(pg,'todayGo')
             pg.locator('#fc').wait_for()
             first=inspect(pg,"return ses.q[ses.pos].id")

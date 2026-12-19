@@ -142,7 +142,7 @@ export function lessonHub(n, opts = {}) {
    <button class="mtile" id="lh-gram" hidden data-act="grammar" data-n="${n}"><i>${ic('book')}</i><b>Grammar</b><small class="sr"></small></button>
   </div>
   ${isCustom(n) ? '' : `<button class="btn s full" style="margin-top:12px" data-act="replyOpen" data-n="${n}">${ic('mic')}Try in Russian</button>`}
-  ${isCustom(n) ? '' : `<div class="mod">Test day<button data-act="examPrep" data-n="${n}">Exam prep</button></div><div class="grp"><div class="row"><span>When is the test?<small>${(at => at ? Math.round(readiness(ex, at) * 100) + '% estimated preparation on test day' : Math.round(readiness(ex) * 100) + '% estimated preparation now')(examAt((S.exams || {})[n]))}. In the month before it, a countdown and exam plan show on the Study screen</small></span><input class="inp" type="date" id="examdate" data-n="${n}" min="${dkey()}" value="${esc((S.exams || {})[n] || '')}" style="max-width:150px" aria-label="Test date"></div>${(S.exams || {})[n] ? `<button class="row" data-act="examClear" data-n="${n}"><span>Clear the test date</span>${ic('x')}</button>` : ''}</div><div class="mod">This lesson and your deck</div><div class="grp"><button class="row${inDeck ? ' on' : ''}" data-act="lDeck" data-n="${n}"><span>In my deck<small>Its new words join your daily reviews</small></span><i class="sw"></i></button>${rv ? '' : `<button class="row${S.cur === n ? ' on' : ''}" data-act="lCur" data-n="${n}"><span>This is my current lesson</span><i class="sw"></i></button>`}</div>`}
+  ${isCustom(n) ? '' : `<div class="mod">Test day<button data-act="examPrep" data-n="${n}">Exam prep</button></div><div class="grp"><div class="row"><span>When is the test?<small>${(at => at ? Math.round(readiness(ex, at) * 100) + '% estimated preparation on test day' : Math.round(readiness(ex) * 100) + '% estimated preparation now')(examAt((S.exams || {})[n]))}. In the month before it, a countdown and exam plan show on the Study screen</small></span><input class="inp" type="date" id="examdate" data-n="${n}" min="${dkey()}" value="${esc((S.exams || {})[n] || '')}" style="max-width:150px" aria-label="Test date"></div>${(S.exams || {})[n] ? `<button class="row" data-act="examClear" data-n="${n}"><span>Clear the test date</span>${ic('x')}</button>` : ''}</div><div class="mod">This lesson and your deck</div><div class="grp"><button class="row${inDeck ? ' on' : ''}" data-act="lDeck" data-n="${n}" aria-pressed="${inDeck}"><span>In my deck<small>Its new words join your daily reviews</small></span><i class="sw"></i></button><button class="row${S.cur === n ? ' on' : ''}" data-act="lCur" data-n="${n}" aria-pressed="${S.cur === n}"${S.cur === n ? ' disabled' : ''}><span>Use as current ${rv ? 'review' : 'lesson'}</span><i class="sw"></i></button></div>`}
   <div class="mod"><span>Vocabulary · ${cs.length}</span></div><div class="grp">${list(cs)}</div>
   ${isCustom(n) && n !== CUSTOM0 ? `<div class="mod">This deck</div><div class="grp"><button class="row" data-sact="deckRen" data-n="${n}"><span>Rename this deck</span>${ic('pencil')}</button><button class="row danger" data-sact="deckDel" data-n="${n}"><span>Delete this deck<small>${cs.length ? 'Its ' + plural(cs.length, 'card') + ' and their progress go with it' : 'It has no cards'}</small></span>${ic('trash')}</button></div>` : ''}
   ${xs.length ? `<div class="mod"><span>Words you came across · ${xs.length}</span></div><div class="grp">${tog('extras', 'Include these when I study', 'Off keeps your deck to the official list')}${list(xs)}</div>` : ''}
@@ -161,6 +161,28 @@ export async function phraseSheet(n) {
 }
 
 // ---------------------------------------------------------------- deck sheet
+// Reflect the independent lesson choices without changing the learner's
+// filters, saved picks, or the steps of a plan already in progress.
+function lessonScopes() {
+  const label = n => (REV(n) ? 'Review ' : n >= THEM0 ? 'Unit ' : 'Lesson ') + lessonLabel(n);
+  const names = ls => {
+    if (!ls.length) return 'None';
+    if (ls.length > 6) return plural(ls.length, 'list');
+    return ls.map(n => isCustom(n) ? lessonName(n) : lessonShort(n)).join(', ');
+  };
+  const range = (mode, pick, cur) => mode === 'pick' && pick.length ? names(pick)
+    : mode === 'upto' ? 'Through ' + lessonShort(cur) : label(cur);
+  const current = label(S.cur), lab = range(S.labScope, S.labL, S.labCur || S.cur);
+  const tr = range(S.trScope, S.trL, S.cur);
+  const plan = S.todayScope === 'mixed' ? 'Mixed' : S.todayScope === 'exam' ? 'Test prep' : current;
+  const same = (REV(S.cur) || [S.cur]);
+  const aligned = S.labSrc !== 'exam' && lab === current && tr === current && plan === current && !S.labCur &&
+    S.lessons.length === same.length && same.every(n => S.lessons.includes(n));
+  const running = META.td?.d === dkey() && META.td.focus?.label;
+  return `<div class="grp"><button class="row" data-act="alignLessons"${aligned ? ' disabled' : ''}><span>${aligned ? 'Following' : 'Use'} ${current}${aligned ? '' : ' across study modes'}
+    <small>Deck · ${esc(names(S.lessons))}<br>Texts · ${esc(lab)}${S.labSrc === 'exam' ? ' + exam ladder' : ''} &nbsp; Translation · ${esc(tr)}<br>New plans · ${plan}${running ? '<br>Saved plan stays on ' + esc(running) : ''}</small>
+    </span>${ic(aligned ? 'check' : 'next')}</button></div>`;
+}
 function deckHtml() {
   const deck = deckCards(), n = deck.length, f = S.status !== 'all' && statusName() ? statusOnly(deck) : null;
   const row = k => {
@@ -172,6 +194,7 @@ function deckHtml() {
   const own = customDecks().filter(d => (byL[d.id] || []).length);
   return `${sheetHead('Your deck', 'Done')}${orSwitch()}<p class="note" style="margin:-6px 4px 10px">${plural(n, 'card')} chosen${f != null ? ` · ${f} of them used by the practice modes` : ''}</p>
   <div class="quick"><button class="chip" data-act="dq" data-q="now">Current (${lessonLabel(S.cur)})</button><button class="chip" data-act="dq" data-q="upto">1–${lessonLabel(S.cur)}</button><button class="chip" data-act="dq" data-q="all">Everything</button><button class="chip" data-act="dq" data-q="none">None</button></div>
+  ${lessonScopes()}
   ${own.length ? `<div class="mod">Your own</div><div class="grp">${own.map(d => row(d.id)).join('')}</div>` : ''}
   ${D.mods.map(([nm, ls], mi) => { const real = ls.filter(k => !REV(k) && hasVocab(k)), all = real.every(k => S.lessons.includes(k)); return `<div class="mod"><span>${nm}</span><button data-act="dmod" data-i="${mi}">${all ? 'Clear' : 'Select all'}</button></div><div class="grp">${ls.filter(k => REV(k) || hasVocab(k)).map(row).join('')}</div>`; }).join('')}
   <div class="mod">Card types</div><div class="grp">${[['v', 'Vocabulary', 'The official word list of each lesson'], ['c', 'Verb tables', 'One card per verb with every form'], ['f', 'Verb forms', 'One card per form, like «мы …» + verb']].map(t => `<button class="row${S.types[t[0]] ? ' on' : ''}" data-act="dtype" data-k="${t[0]}" role="switch" aria-checked="${!!S.types[t[0]]}"><span>${t[1]}<small>${t[2]}</small></span><i class="sw"></i></button>`).join('')}</div>

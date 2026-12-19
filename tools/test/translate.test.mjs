@@ -181,7 +181,18 @@ ok(withW > 0, 'some sentences name their lesson words');
 { tr.trReset(); const other = lessons.map(Number).find(n => n !== L1), id2 = FILES[other].items[0][0], cur = S.cur; T.store().due[other + 'r:' + id2] = [T.dn(), 0];
   Object.assign(S, { trScope: 'pick', trL: [L1], trSec: [], trD: [1, 2, 3], trDir: 'ru', trN: 10 }); T.fixSet(); ok(!T.plan({}).some(x => x.n === other), 'a picked lesson keeps the due sentences of other lessons out');
   ok(T.plan({ due: true }).some(x => x.n === other && x.id === id2), 'a round of due sentences still holds them');
-  Object.assign(S, { trScope: 'cur', cur: L1 }); T.fixSet(); ok(T.plan({}).some(x => x.n === other && x.id === id2), 'following the course, they come back in an ordinary round'); S.cur = cur; tr.trReset(); }
+  Object.assign(S, { trScope: 'cur', cur: L1 }); T.fixSet(); ok(T.plan({}).every(x => x.n === L1), 'current lesson rounds keep the selected scope');
+  Object.assign(S, { trScope: 'upto' }); T.fixSet();
+  ok(T.plan({}).every(x => x.n <= L1), 'up to this lesson excludes later reviews');
+  const items = T.pool(), a = items.find(x => items.some(y => x.s === y.s && x.d !== y.d));
+  const b = items.find(x => x.s !== a.s), c = items.find(x => x.s === a.s && x.d !== a.d);
+  ok(!!b && !!c, 'test lesson has more than one section and difficulty');
+  for (const x of [a, b, c]) T.store().due[x.n+'r:'+x.id] = [T.dn(), 0];
+  Object.assign(S, { trScope: 'cur', trSec: [L1 + ':' + index.lessons[L1].secs[a.s][0]], trD:[a.d] }); T.fixSet();
+  const round = T.plan({}), due = T.plan({due:true});
+  ok(round.every(x => x.n === L1 && x.d === a.d && x.s === a.s) && round.some(x => x.id === a.id && x.due), 'reviews respect section and difficulty');
+  ok(due.length === 4 && T.plan({count:1}).length === 1, 'explicit due round retains the other reviews, short round obeys its size');
+  S.cur = cur; tr.trReset(); }
 
 // a quick double tap on Reset is one tap
 { tr.trReset(); T.markSeen(L1 + 'r', FILES[L1].items[0][0]); const small = { textContent: 'old' }, el = { dataset: {}, querySelector: () => small };

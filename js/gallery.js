@@ -2,6 +2,7 @@ import { $, $$, esc, ic } from './util.js';
 import { S, setS } from './store.js';
 import { sheet, sheetHead, currentTheme } from './ui.js';
 import { favorites, findWorks, galleryWorks, toggleFavorite, rotationLabel, works } from './paintings.js';
+import { mediaChanged } from './offline.js';
 import { hap, sfx } from './audio.js';
 
 const initial=()=>({query:'',liked:false,style:'',artist:'',century:'',sort:'',filters:false});
@@ -166,7 +167,7 @@ export const GALLERY_ACT={
   },
   artFavorite(el){
     const id=el.dataset.id;
-    toggleFavorite(id);
+    toggleFavorite(id); mediaChanged('favorites');
     const on=favorites().some(t=>t.id===id);
     el.setAttribute('aria-pressed',on);
     el.innerHTML=ic('heart',on?'fill':'');

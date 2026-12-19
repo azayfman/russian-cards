@@ -63,11 +63,15 @@ def card_list(browser,url):
     with profile(browser,url) as pg:
         tap(pg,'deck')
         tap(pg,'dmod')
+        assert inspect(pg,'return S.lessons.includes(1)')
         tap(pg,'lesson','[data-n="1"]')
-        tap(pg,'dtype','[data-k=c]')
-        tap(pg,'dtype','[data-k=c]')
-        tap(pg,'dstat','[data-v=new]')
-        tap(pg,'dstat','[data-v=all]')
+        assert not inspect(pg,'return S.lessons.includes(1)')
+        for state in ('true','false'):
+            tap(pg,'dtype','[data-k=c]')
+            assert control(pg,'dtype','[data-k=c]').get_attribute('aria-checked')==state
+        for state in ('new','all'):
+            tap(pg,'dstat',f'[data-v={state}]')
+            assert control(pg,'dstat',f'[data-v={state}]').get_attribute('aria-pressed')=='true'
         tap(pg,'dq','[data-q=all]')
         tap(pg,'closeSheet')
         view(pg,'cards')

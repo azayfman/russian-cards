@@ -48,7 +48,13 @@ for (const c of V) { const r = session.primary(c.ru, true), e = session.primary(
 // slips: Damerau, not another word, not a plural, not a Russian ending
 const slip = (val, ans, want, isRu = false) => ok(!!session.checkTyped(val, ans, isRu, false).ok === want, `slip "${val}" for ${ans}`);
 slip('sevneth', 'seventh', true); slip('freind', 'friend', true); slip('expenses', 'expense', false); slip('sixty', card('шестой').en, false); slip('seventy', card('седьмой').en, false);
-S.typo = 'all'; slip('доску', 'доска́', false, true); S.typo = 'en';
+slip('turn it in', 'turn it on', false); slip('room 10032', 'room 10031', false);
+S.typo = 'all';
+slip('доску', 'доска́', false, true);
+slip('я считаю', 'я читаю', false, true);
+slip('будешь читать', 'будете читать', false, true);
+slip('интересную книуг', 'интересную книгу', false, true);
+S.typo = 'en';
 // spelling counts: ё for е is wrong in a test, е for ё is fine
 S.yoEqual = true; ok(!session.checkTyped('всё', 'все', true, true).ok, 'всё for все is wrong in a test'); ok(session.checkTyped('все', 'всё', true, true).ok, 'все for всё is fine');
 // what 'You wrote' compares with, the hint, the wrong keyboard

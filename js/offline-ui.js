@@ -10,7 +10,7 @@ export function mediaSettings(lesson) {
   return `<div class="row"><i class="lead">${ic('cloud')}</i><span id="offl">Checking offline copy…<small id="offl2"></small></span></div>
   <div class="row col" id="offParts"></div>
   ${select('offAudio','Recordings',audio,[['none','On demand'],['lesson','Lesson '+lesson],['audio','All recordings']])}
-  ${select('offArt','Paintings',art,[['none','On demand'],['painting','Current painting'],['gallery','Full gallery']])}
+  ${select('offArt','Paintings',art,[['none','On demand'],['painting','Current painting'],['favorites','Current and favorites'],['gallery','Full gallery']])}
   <button class="row" data-act="offline"><i class="lead">${ic('download')}</i><span>Save or resume<small id="offSize">Only missing files are downloaded.</small></span></button>`;
 }
 function updateSize() {
@@ -68,7 +68,7 @@ export function paintOffline() {
     b.textContent=(media ? bytes(media.left)+' remaining. ' : saved.coreReady?'Lesson recordings are saved first. Use on-device voices for offline speech.':'Keep the app open online. Interrupted downloads resume on reconnect.')+room;
     const parts=$('#offParts');
     if (parts && saved.part && !progress) {
-      const titles={core:'Course and app',lesson:'Current lesson audio',audio:'All recordings',painting:'Current painting',gallery:'Full gallery'};
+      const titles={core:'Course and app',lesson:'Current lesson audio',audio:'All recordings',painting:'Current painting',favorites:'Current and favorites',gallery:'Full gallery'};
       parts.innerHTML=Object.entries(titles).map(([k,title])=>{
         const a=saved.part[k]; return `<span>${title} · ${a.done}/${a.total}<small>${bytes(a.bytes)} · ${a.left?bytes(a.left)+' left':'saved'}</small></span>`;
       }).join('');

@@ -191,3 +191,73 @@ def early_trial(browser,url):
         tap(pg,'trialPast')
         assert inspect(pg,'return !!META.trials[0].ended && !Object.keys(ST.cards).length')
         return 'End comparison early, retain history and keep course grades separate'
+
+
+def lesson_scopes(browser,url):
+    with profile(browser,url,20) as pg:
+        group=inspect(pg,"return d.REV(20)")
+        assert len(group)>1 and 1 not in group
+        tap(pg,'deck')
+        tap(pg,'dq','[data-q=now]')
+        tap(pg,'closeSheet')
+        view(pg,'course')
+        tap(pg,'lessonHub','[data-n="1"]')
+        tap(pg,'lCur')
+        assert control(pg,'lCur').get_attribute('aria-pressed')=='true'
+        assert inspect(pg,'return d.REV(20)')==group
+        tap(pg,'closeSheet')
+        tap(pg,'lessonHub','[data-n="20"]')
+        tap(pg,'lCur')
+        tap(pg,'lDeck')
+        assert control(pg,'lDeck').get_attribute('aria-pressed')=='false'
+        tap(pg,'closeSheet')
+        view(pg,'home')
+        inspect(pg,"Object.assign(S,{labScope:'pick',labL:[1,2],labSrc:'exam',labCur:1,trScope:'upto',todayScope:'mixed',trD:[1,2]})")
+        tap(pg,'deck')
+        assert 'exam ladder' in control(pg,'alignLessons').inner_text()
+        tap(pg,'alignLessons')
+        assert control(pg,'alignLessons').is_disabled()
+        tap(pg,'closeSheet')
+        pg.reload()
+        control(pg,'deck').wait_for()
+        assert inspect(pg,"return [S.cur,S.lessons,S.labScope,S.labCur,S.labSrc,S.trScope,S.todayScope,S.labL,S.trD]")==[20,group,'cur',0,'lesson','cur','lesson',[1,2],[1,2]]
+        view(pg,'lab')
+        control(pg,'trSetup').wait_for()
+        tr=inspect(pg,"const t=(await import('./js/translate.js')).trTest; await t.index();return [t.scopeLessons(),t.pool().length]")
+        assert tr[0]==group and tr[1]>0,tr
+        assert f'{tr[1]} sentences · {2*tr[1]} prompts' in pg.locator('#v-lab').inner_text()
+        return 'Review membership intact, deck, Texts, Translation and future plans aligned, filters preserved'
+
+
+def spelling_retry(browser,url):
+    with profile(browser,url,1) as pg:
+        card="""const house=d.byL[1].find(c=>c.key==='дом' || c.ru==='дом');"""
+        inspect(pg,card+"""Object.assign(S,{autoSpeak:false,autoAdv:false,typo:'en',typeDir:'ru',dir:'ru',
+              introNew:false,typeInReview:true,kbd:false,practiceSrs:false});
+              se.startSession('write',[house])""")
+        pg.locator('#tin').fill('houes')
+        control(pg,'check').press('Enter')
+        assert 'Check the spelling' in pg.locator('#res').inner_text()
+        assert inspect(pg,'return !ses.cur.done && !ses.hist.length && !Object.keys(skills.evidence().cards).length')
+        pg.locator('#tin').fill('house')
+        control(pg,'check').press('Enter')
+        assert inspect(pg,'return ses.right===1 && ses.hist[0].trk[2].aided')
+        inspect(pg,card+"se.closeSession();se.startSession('cards',[house])")
+        pg.locator('#tin').fill('houes')
+        control(pg,'typeCheck').press('Enter')
+        assert 'Check the spelling' in pg.locator('#fcspell').inner_text()
+        assert inspect(pg,'return !ses.flipped && !ses.typedRes')
+        control(pg,'typeCheck').press('Enter')
+        assert inspect(pg,'return ses.flipped && ses.typedRes.ok && ses.typedRes.spelling')
+        tr="const t=(await import('./js/translate.js')).trTest;"
+        inspect(pg,"se.closeSession();"+tr+"t.store().due['1r:zT5A']=[t.dn(),0]")
+        view(pg,'lab')
+        control(pg,'trGo','[data-due="1"]').press('Enter')
+        pg.locator('#trin').fill('Is this a houes?')
+        control(pg,'trCheck').press('Enter')
+        assert 'Check the spelling' in pg.locator('#trfb').inner_text()
+        assert inspect(pg,tr+"return !t.state().cur.done && !t.store().n['1r'] && t.store().due['1r:zT5A'][1]===0")
+        pg.locator('#trin').fill('Is this a horse?')
+        control(pg,'trCheck').press('Enter')
+        assert inspect(pg,tr+"return t.state().cur.done && !t.state().cur.ok && t.store().n['1r'][1]===1")
+        return 'Write, review and Translation retry before grading, a real-word substitution still rejected'

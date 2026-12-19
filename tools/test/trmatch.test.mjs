@@ -60,6 +60,24 @@ throws(() => parse('en', '{a}'), 'perm of one');
 throws(() => parse('en', '[only]'), 'alt of one');
 
 // ----- nearest and typos
+for (const [lang, expected, change] of [
+  ['en', 'I saw a house', 'I saw a horse'],
+  ['en', 'I saw a shirt', 'I saw a skirt'],
+  ['en', 'The expenses', 'The expense'],
+  ['en', 'Class 12345', 'Class 12346'],
+  ['ru', 'У меня книга', 'У меня книгу'],
+  ['ru', 'Я положил книгу', 'Я положил книга'],
+  ['ru', 'Ты покупаешь', 'Ты покупает'],
+  ['ru', 'Он купил рубашку', 'Он купил рубашки'],
+  ['ru', 'Можно', 'Нужно'],
+  ['ru', 'Он меняет', 'Он теряет'],
+  ['ru', 'Я читаю', 'Я считаю'],
+  ['ru', 'Он учится', 'Он учиться'],
+  ['ru', 'Это важно', 'Это неважно']
+]) no(check(compile(lang, expected, []), change, {typo:true}).ok, 'protect '+change+' vs '+expected);
+yes(check(compile('en', 'This is a house', []), 'This is a houes', {typo:true}).ok, 'transposed last two letters cost one');
+yes(check(compile('ru', 'У меня книга', []), 'У меня кнзга', {typo:true}).ok, 'isolated Russian typo inside word');
+no(check(compile('en', 'The teacher', []), 'The teachre', {typo:false}).ok, 'strict check never forgives a slip');
 const r1 = check(c1, 'I am reading an intresting book', { typo: true });
 eq([r1.ok, r1.exact, r1.typos], [true, false, 1], 'typo accepted when allowed');
 const r2 = check(c1, 'I am reading an intresting book', {});

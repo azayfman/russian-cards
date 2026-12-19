@@ -109,7 +109,13 @@ Object.assign(globalThis, {
     return new Response(read(path));
   }
 });
-const { offlineStatus, downloadAll, registerSW } = await import('../../js/offline.js');
+const { offlineStatus, downloadAll, registerSW, mediaGroups } = await import('../../js/offline.js');
+const art = mediaGroups(['themes/one/bg.webp', 'themes/two/bg.webp', 'themes/three/bg.webp', 'audio/a.mp3'],
+  {theme:'one', favorites:['two', 'two', 'one', 'absent'], audio:['audio/a.mp3']});
+assert.deepEqual(art.painting, ['themes/one/bg.webp']);
+assert.deepEqual(art.favorites, ['themes/one/bg.webp', 'themes/two/bg.webp']);
+assert.equal(art.gallery.length,3);
+assert.deepEqual(art.lesson, ['audio/a.mp3']);
 assert.equal((await offlineStatus()).coreReady,true);
 assert.equal((await offlineStatus()).ready,false);
 const running = downloadAll();
@@ -226,6 +232,11 @@ assert.deepEqual(downloads,[painting,more]);
 assert.equal(alerts,1);
 assert.ok((await offlineStatus()).ready);
 await automatic(events.visibilitychange); // open study session blocks a reload
+assert.deepEqual(downloads,[]);
+// #trs is built lazily. Once visible its unsubmitted translation must
+// survive a background/foreground cycle even after the new worker is ready.
+document.getElementById = id => ({hidden:id!=='trs'});
+await automatic(events.visibilitychange);
 assert.deepEqual(downloads,[]);
 console.log('Automatic launch, resume, reconnection, file replacement and mid-download updates passed.');
 

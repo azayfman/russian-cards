@@ -1,7 +1,7 @@
 """Test settings and data flows without the host's clipboard or real device data."""
 from pathlib import Path
 from controls import control, settings_search, tap, view
-from flows import inspect, profile
+from flows import inspect, profile, wait_for_session
 from offline_browser import until
 
 
@@ -84,3 +84,35 @@ def settings_and_recovery(browser,url):
             tap(pg,'exportNow')
         assert 'backup' in exported.value.suggested_filename
         return 'Settings search, error log, copy, calendar export, backup warning and canceled reset actions'
+
+
+def prior_sample(browser,url):
+    with profile(browser,url,20) as pg:
+        before=inspect(pg,"""Object.assign(S,{practiceSrs:true,requeue:true,autoAdv:false,autoSpeak:false})
+           ST.cards[d.byL[1][0].id]={su:1}
+           return JSON.stringify(ST.cards)""")
+        view(pg,'set')
+        settings_search(pg,'earlier lessons')
+        tap(pg,'priorCheck')
+        wait_for_session(pg,"ses.opts.priorCheck && ses.cur")
+        assert inspect(pg,"""return ses.q.length===5 && new Set(ses.q.map(c=>c.n)).size===5 &&
+          ses.q.every(c=>c.n<Math.min(...d.REV(20)) && !ST.cards[c.id]?.su)""")
+        for i in range(5):
+            wait_for_session(pg,f'ses.pos==={i} && !ses.cur.done')
+            target=inspect(pg,"return ses.cur.opts.indexOf(ses.cur.ans)")
+            k=target if i else 1 if not target else 0
+            control(pg,'pick',f'[data-i="{k}"]').press('Enter')
+            control(pg,'cont').press('Enter')
+        wait_for_session(pg,'ses.fin')
+        assert '4 of 5 recognized' in pg.locator('#ses').inner_text()
+        assert inspect(pg,"return JSON.stringify(ST.cards)")==before
+        tap(pg,'again')
+        wait_for_session(pg,'!!ses.cur && ses.opts.priorCheck && !ses.fin')
+        inspect(pg,'se.closeSession(); S.cur=2')
+        tap(pg,'priorCheck')
+        wait_for_session(pg,'ses.opts.priorCheck && ses.cur')
+        assert inspect(pg,"return ses.q.length===5 && ses.q.every(c=>c.n===1 && !ST.cards[c.id]?.su)")
+        inspect(pg,'se.closeSession(); S.cur=1')
+        tap(pg,'priorCheck')
+        assert inspect(pg,"return !ses && Object.keys(ST.cards).length===1")
+        return 'Short recognition sample across earlier lessons, L2 and L1, with no mass grades or rescheduling'

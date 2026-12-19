@@ -1,3 +1,4 @@
+import { spellingHint } from './spelling.js';
 import { studyRule } from './adaptive.js';
 import { keypad, enterKey } from './keyboard.js';
 import { beginStep, answerStep, remaining } from './checkpoint.js';
@@ -201,7 +202,7 @@ function locate(n, id) { const L = IX.lessons[n]; if (L) for (let s = 0; s < L.s
 // only: the lessons a round may take them from (lessons picked by hand keep the others' due sentences out).
 function dueItems(max, dirs, only) {
   const out = [], one = new Set();      // a sentence due both ways comes back one way in a round: the other way would only repeat what was just shown
-  for (const k of shuffle(dueKeys())) { if (out.length >= max) break; const dir = k[k.indexOf(':') - 1], sk = parseInt(k) + ':' + k.slice(-4); if (!dirs.includes(dir) || one.has(sk) || (only && !only.includes(parseInt(k)))) continue; const x = locate(parseInt(k), k.slice(-4)); if (x) { one.add(sk); out.push({ ...x, dir, due: true }); } }
+  for (const k of shuffle(dueKeys())) { if (out.length >= max) break; const dir = k[k.indexOf(':') - 1], sk = parseInt(k) + ':' + k.slice(-4); if (!dirs.includes(dir) || one.has(sk) || (only && !only.has(sk))) continue; const x = locate(parseInt(k), k.slice(-4)); if (x) { one.add(sk); out.push({ ...x, dir, due: true }); } }
   return out;
 }
 function draw(pl, N, dirs, taken = new Set()) {
@@ -230,7 +231,10 @@ function draw(pl, N, dirs, taken = new Set()) {
 function plan(o = {}) {
   if (o.due) return shuffle(dueItems(DUEMAX, DIRS));
   const dirs = dirsOf(S.trDir), N = o.count || S.trN, ls = scopeLessons(), pl = pool(ls); if (!pl.length) return [];
-  const back = dueItems(Math.max(2, Math.round(N / 4)), dirs, S.trScope === 'pick' ? ls : null), taken = new Set(back.map(x => x.n + ':' + x.id)), got = draw(pl, Math.max(0, N - back.length), dirs, taken);
+  // Keep regular rounds within the displayed lesson, section and difficulty.
+  // The separate due button is explicitly course-wide.
+  const eligible = new Set(pl.map(x => x.n + ':' + x.id));
+  const back = dueItems(Math.min(N, Math.max(2, Math.round(N / 4))), dirs, eligible), taken = new Set(back.map(x => x.n + ':' + x.id)), got = draw(pl, Math.max(0, N - back.length), dirs, taken);
   return [...shuffle([...back, ...got.filter(x => !x.lap)]), ...got.filter(x => x.lap)];
 }
 // The chosen sentences with their text: only the lessons that a round draws from are loaded.
@@ -336,7 +340,16 @@ function mark(val, giveUp) {
   const s = TS, q = s && s.cur; if (!q || q.done || s.fin) return; const x = q.x, it = x.it, ru = x.dir === 'r', lang = langOf(x.dir), f = x.n + x.dir, key = f + ':' + x.id;
   val = String(val || '').replace(/\s+/g, ' ').trim();
   if (!giveUp && !words(lang, val).length) { try { $('#trin').focus(); } catch (e) { } return; }
-  const res = giveUp ? { ok: false, best: '' } : judge(x, val), ok = q.ok = !!res.ok; q.done = true; q.val = val; q.gaveUp = !!giveUp; q.t1 = Date.now();
+  const res = giveUp ? { ok: false, best: '' } : judge(x, val);
+  if (res.ok && res.typos && !q.spelling) {
+    q.spelling = true;
+    const hint = $('#trfb');
+    hint.innerHTML = `<div class="res al"><b>${spellingHint}</b></div>`;
+    hint.scrollIntoView?.({ block:'nearest' });
+    $('#trin')?.focus?.({preventScroll:true});
+    return;
+  }
+  const ok = q.ok = !!res.ok; q.done = true; q.val = val; q.gaveUp = !!giveUp; q.t1 = Date.now();
   markSeen(f, x.id); (TP.n[f] ??= [0, 0])[ok ? 0 : 1]++;
   q.prevDue = TP.due[key] ? TP.due[key].slice() : null; q.wasWrong = s.wrongIds.has(key);
   if (!ok) { s.wrongIds.add(key); s.missed.set(key, Object.assign({}, x, { you: giveUp ? '' : val })); TP.due[key] = [dn() + IVL[0], 0]; } else if (!q.wasWrong) schedRight(key);
@@ -406,25 +419,25 @@ export const translateToday = (today, lessons) => start({today, lessons});
 export const trBusy = () => !!TS || STARTING;      // true while a translation session is on screen
 
 // ---------------------------------------------------------------- the panels on the Study and Texts screens
-const freshText = st => st.total ? `${fmtN(st.fresh)} of ${fmtN(st.total)} still new` : 'nothing matches the choices made';
+const freshText = st => st.total ? `${fmtN(st.sent)} sentence${st.sent === 1 ? '' : 's'} · ${fmtN(st.total)} prompt${st.total === 1 ? '' : 's'} · ${fmtN(st.fresh)} new` : 'nothing matches the choices made';
 export function trLabRow() {      // the Texts screen, after the sentence drills
   try {
     if (!ready()) return ''; fixSet(); const st = scopeStats(), due = dueKeys().length, C = 2 * Math.PI * 42, p = st.total ? 1 - st.fresh / st.total : 0;
     return `<section class="hero trhero lcard"><h2>Translation</h2><p class="sub">Type the whole sentence in the other language · ${freshText(st)}</p>
-    <div class="cta"><button class="btn w" data-act="trGo"${st.sent ? '' : ' disabled'}>${ic('play', 'fill')}Start</button>${due ? `<button class="btn g" data-act="trGo" data-due="1">${ic('repeat')}${due} due</button>` : ''}<button class="btn g" data-act="trSetup" aria-label="Choose lessons and direction">${due ? ic('sliders') : 'Choose'}</button></div>
+    <div class="cta"><button class="btn w" data-act="trGo"${st.sent ? '' : ' disabled'}>${ic('play', 'fill')}Start</button>${due ? `<button class="btn g" data-act="trGo" data-due="1">${ic('repeat')}${due} due across lessons</button>` : ''}<button class="btn g" data-act="trSetup" aria-label="Choose lessons and direction">${due ? ic('sliders') : 'Choose'}</button></div>
     <button class="lnk" data-act="trSetup">${esc(scopeText())} · ${dirText()} · ${S.trN} a round ${ic('next')}</button></section>`;
   } catch (e) { return ''; }
 }
 export function trHome() {      // the Study screen, after the practice modes
   try {
     if (!ready()) return ''; fixSet(); const st = scopeStats(), due = dueKeys().length;
-    return `<h2 class="sec"><span>Translation</span><button data-act="trSetup">Options</button></h2><button class="panel deckrow" data-act="${st.sent ? 'trGo' : 'trSetup'}"><div><b>${esc(scopeText())}</b><small>${dirText()} · ${freshText(st)}${due ? ` · ${due} due again` : ''}</small></div>${ic('play', 'fill')}</button>`;
+    return `<h2 class="sec"><span>Translation</span><button data-act="trSetup">Options</button></h2><button class="panel deckrow" data-act="${st.sent ? 'trGo' : 'trSetup'}"><div><b>${esc(scopeText())}</b><small>${dirText()} · ${freshText(st)}${due ? ` · ${due} due across lessons` : ''}</small></div>${ic('play', 'fill')}</button>`;
   } catch (e) { return ''; }
 }
 
 // ---------------------------------------------------------------- sheets
 const segT = (k, l, d, opts) => `<div class="row col"><span>${l}${d ? `<small>${d}</small>` : ''}</span><div class="seg">${opts.map(o => `<button class="${S[k] === o[0] ? 'on' : ''}" data-act="trSet" data-k="${k}" data-v="${o[0]}"${typeof o[0] === 'number' ? ' data-num="1"' : ''}>${o[1]}</button>`).join('')}</div></div>`;
-const typoRow = () => segT('typo', 'Forgive small typos', 'Off is strict. A different English course word always needs another try.', [['off', 'Never'], ['en', 'In English'], ['all', 'Always']]);
+const typoRow = () => segT('typo', 'Forgive small typos', 'Practice only. You can try a correction before grading. Numbers, course words and endings stay strict.', [['off', 'Never'], ['en', 'In English'], ['all', 'Always']]);
 function progRow(n) {
   const L = IX.lessons[n];
   return `<div class="row col trprow"><span>${lname(n)} · ${esc(lessonName(n))}<small>${L.n} sentence${L.n > 1 ? 's' : ''} in ${L.secs.length} section${L.secs.length > 1 ? 's' : ''}</small></span>${DIRS.map(d => { const k = Math.min(L.n, seenOf(n + d).size), r = TP.n[n + d]; return `<div class="trbar"><small>${DSHORT[d]}</small><div class="bar"><i style="width:${k / L.n * 100}%"></i></div><em>${k}/${L.n}${r && r[0] + r[1] ? ' · ' + pct(r[0], r[0] + r[1]) + '%' : ''}</em></div>`; }).join('')}</div>`;
@@ -438,8 +451,8 @@ function setupSheet(upd) {
     if (!S.trL.some(n => IX.lessons[n])) chips += `<p class="note">Nothing is picked yet, so ${esc(scopeText())} is used.</p>`;
   }
   const html = `<div id="trsetup">${sheetHead('Translation', 'Done')}
-  <div class="panel trgo"><b>${esc(scopeText())}</b><small>${st.sent ? `${fmtN(st.sent)} sentence${st.sent > 1 ? 's' : ''}${S.trDir === 'mix' ? ', each in both directions' : ''} · ${freshText(st)}` : 'No sentences match these choices'}${d && d[0] ? ` · today ${d[0]} answered, ${pct(d[1], d[0])}% right` : ''}</small>
-   <div class="frow"><button class="btn p" data-act="trGo"${st.sent ? '' : ' disabled'}>${ic('play', 'fill')}Start</button>${due ? `<button class="btn s" data-act="trGo" data-due="1">${ic('repeat')}${due} due again</button>` : ''}</div></div>
+  <div class="panel trgo"><b>${esc(scopeText())}</b><small>${st.sent ? freshText(st) : 'No sentences match these choices'}${d && d[0] ? ` · today ${d[0]} answered, ${pct(d[1], d[0])}% right` : ''}</small>
+   <div class="frow"><button class="btn p" data-act="trGo"${st.sent ? '' : ' disabled'}>${ic('play', 'fill')}Start</button>${due ? `<button class="btn s" data-act="trGo" data-due="1">${ic('repeat')}${due} due across lessons</button>` : ''}</div></div>
   <div class="mod">What to translate</div>
   <div class="grp">${segT('trDir', 'Direction', S.trDir === 'ru' ? 'You read Russian and type English' : S.trDir === 'en' ? 'You read English and type Russian' : 'Both ways, mixed in one round', [['ru', 'RU → EN'], ['en', 'EN → RU'], ['mix', 'Both']])}
    ${segT('trScope', 'Lessons', S.trScope === 'pick' ? 'Only the lessons you choose below' : S.trScope === 'upto' ? 'Everything up to your current lesson, mixed' : 'Follows the current lesson of your course', [['cur', cur >= THEM0 ? 'Unit T' + (cur - 100) : 'Lesson ' + cur], ['upto', 'Up to it'], ['pick', 'My pick']])}</div>${chips}
