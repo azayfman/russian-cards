@@ -19,10 +19,10 @@ x The leading actor fell ill.
 [tone] Режиссёр объяснил, что в его постановке «Трёх сестёр» сестёр пять, потому что «так честне'е». Чехов, к счастью, возразить не может.
 = The director explained that in his production of "Three Sisters" there are five sisters, because "it is more honest that way". Chekhov, fortunately, cannot object.
 ? What is the critic's attitude to the production?
-+ Mocking: the director takes liberties the author would never have allowed.
-~ Disapproving.
-- Admiring of the director's honesty and of his respect for the author's text.
-x Indifferent.
++ Mocking: the director takes liberties the author would have opposed.
+~ Disapproving: the critic objects to the director's treatment of the work.
+- Admiring: the critic praises the director's honesty and fidelity to the text.
+x Indifferent: the director's changes leave the critic unmoved.
 ! «К счастью, возразить не может» pretends to be relieved on the director's behalf; the irony lies in whose luck it is.
 
 [vocab] Труппа уезжает на гастроли по Сибири и вернётся только в конце месяца.
@@ -46,10 +46,10 @@ x Four years, from start to finish.
 [main] Говорят, что молодёжь перестала читать. На самом деле она читает больше, чем когда-либо, только не книги, а тексты на экране. Вопрос не в том, читают ли, а в том, что именно и как долго без перерыва.
 = It is said that young people have stopped reading. In fact they read more than ever, only not books but texts on a screen. The question is not whether they read, but what exactly and for how long without a break.
 ? What is the main point?
-+ The real change is in what is read and for how long at a stretch, not in whether people read.
-~ Young people still read.
-- Young people have stopped reading.
-x Reading from a screen is in every way better for the mind than reading printed books ever was.
++ Young people still read. What they read and for how long has changed.
+~ Reading is still part of young people's daily lives.
+- Young people have given up reading altogether.
+x Reading on screens is better for the mind in every respect than reading books.
 ! «На самом деле» rejects the common claim, and the last sentence restates the question in its proper form.
 
 [detail] Вход в музей в первое воскресенье месяца бесплатный. Экскурсия с гидом оплачивается отдельно в любой день.

@@ -31,7 +31,7 @@ x In Kyiv.
 + It is Sunday.
 ~ Today is not an ordinary day.
 - He was ill.
-x He always gets up at nine, on weekdays and on weekends.
+x He gets up at nine every day of the week.
 ! The colon gives the reason. «Обычно… в семь» shows nine is the exception.
 
 [infer] — Ты сделал уроки? — Я делал их два часа. — Это не ответ.
@@ -49,16 +49,16 @@ x It is far too long, and the question needed only one word in reply.
 + On Anna finishing the translation before lunch.
 ~ On Anna's work.
 - On Anna starting the translation.
-x On nothing: it has already been sent.
+x Nothing because it has already been sent.
 ! «Если она переведёт его до обеда» is the condition. She has started, «переводит… уже час», but has not finished.
 
 [vocab] Вчера я писал письмо весь вечер. Сегодня утром я его написал.
 = Yesterday I was writing a letter all evening. This morning I finished it.
 ? What do «писал» and «написал» tell us?
-+ Yesterday he worked on it; this morning he finished it.
++ He worked on it yesterday and finished this morning.
 ~ The letter took him more than one sitting.
-- He wrote the whole letter yesterday evening.
-x He has not started the letter.
+- He started and finished the whole letter yesterday evening.
+x He has yet to begin work on the letter.
 ! «Писал весь вечер» is the process; «написал» is the finished result, this morning.
 
 [seq] В мае Анна будет работать, в июне — отдыхать, а в июле — переводить книгу.
@@ -67,7 +67,7 @@ x He has not started the letter.
 + Rest.
 ~ Not work.
 - Translate a book.
-x Work, as in May.
+x She will work as she did in May.
 ! «В июне — отдыхать». Work comes in May and the translation in July.
 
 [cause] Сегодня я не завтракал: я встал поздно, и сразу пора было на работу.
@@ -85,5 +85,5 @@ x He had breakfast at work.
 + At three.
 ~ Later than usual.
 - At one.
-x At seven, with dinner.
+x At seven with dinner.
 ! «Но сегодня я пообедаю поздно, в три». One is the usual time, and seven is dinner.

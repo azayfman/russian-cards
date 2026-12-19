@@ -11,10 +11,10 @@
 = The museum is looking for other works by Naidyonova. So far one has been found.
 * сокровище — treasure; приписывать — to attribute; пейзажист — landscape painter; ради — for the sake of; полотно — canvas; реставрация — restoration; слой — layer; лак — varnish; подпись — signature; ученица — (female) student; вероятно — probably; торговец — dealer; страховая стоимость — insured value; признаваться — to admit; объявлять — to announce; неожиданный — unexpected; посетитель — visitor; мазок — brushstroke; громкий — famous, loud; найдена — has been found; сама — itself; когда-либо — ever
 ? [main] What question does the story raise?
-+ Do we value a painting itself, or its name? // The picture is unchanged; «изменились только мы».
-~ How a painting's value depends on who painted it. // True, but the director turns it into a question about the viewers.
-- How museums can best be protected from forgers and their false signatures. // The false signature is the occasion, not the subject.
-x Whether the museum should be closed. // Visitors have increased.
++ Do we value the painting or the name attached to it? // The picture is unchanged; «изменились только мы».
+~ How much does the artist's identity affect a painting's price? // True, but the director turns it into a question about the viewers.
+- How can museums protect themselves from forgeries and fake signatures? // The false signature is the occasion, not the subject.
+x Should the authorities close the museum over the discovery? // Visitors have increased.
 ^ Сама она не изменилась ни на один мазок | каждый должен сам решить, хороша ли она
 ? [infer] Why did the director first think of announcing nothing?
 + It had lost its value and might lose visitors. // Its insured value fell twentyfold, and tourists had come for the famous name.
@@ -23,10 +23,10 @@ x Whether the museum should be closed. // Visitors have increased.
 x He wanted to sell it quietly before the truth came out. // No sale is mentioned.
 ^ Страховая стоимость полотна упала в двадцать раз
 ? [infer] What is ironic about the rise in visitors?
-+ It lost its name and price, yet gained visitors. // «Посетителей стало больше, чем когда-либо».
++ Losing its famous name and market value drew a bigger crowd. // «Посетителей стало больше, чем когда-либо».
 ~ The result was the opposite of what the director feared. // True, but the irony lies in why people now come.
 - People came because the painting had become more expensive. // Its value fell twentyfold.
-x People came to see Lugov's other works. // They come for this picture.
+x Visitors flocked to the museum to see Lugov's other paintings. // They come for this picture.
 ^ случилось неожиданное | Посетителей стало больше, чем когда-либо
 ? [cause] How did the teacher's signature come to be on the canvas?
 + A dealer probably added it to raise the price. // «Вероятно, её добавил торговец, чтобы продать картину дороже».
@@ -35,8 +35,8 @@ x People came to see Lugov's other works. // They come for this picture.
 x Naidyonova herself signed it with her teacher's name. // Her own signature lay underneath.
 ^ вероятно, её добавил торговец, чтобы продать картину дороже
 ? [detail] What is known about Vera Naidyonova?
-+ Little: Lugov's student, dead at twenty-six. // «Известно только то, что…»
-~ She was a painter who died young. // True, but the text stresses how little is known.
++ She studied with Lugov and died at twenty-six. // «Известно только то, что…»
+~ She was a painter whose life ended early. // True, but the text stresses how little is known.
 - She was a famous painter in her own lifetime. // The famous one was her teacher.
-x She was a dealer in paintings. // The dealer is a different, unnamed person.
+x She made a living as a dealer in paintings. // The dealer is a different, unnamed person.
 ^ о которой известно только то, что она умерла в двадцать шесть лет

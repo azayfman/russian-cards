@@ -37,16 +37,16 @@ x Thirteen.
 [cause] Мы опоздали в гости на час: сначала долго искали подарок, а потом вошли не в тот дом.
 = We were an hour late for the visit: first we spent a long time looking for a present, and then we went into the wrong building.
 ? Why were they late?
-+ Two delays: a long hunt for a present, then going into the wrong building.
-~ They had trouble on the way.
-- They had forgotten the address.
-x They set out an hour late on purpose.
++ They spent too long choosing a gift and then went into the wrong building.
+~ They ran into trouble on the way to the celebration.
+- They forgot the address of the building they were going to.
+x They deliberately left home an hour later than planned.
 ! Both causes follow the colon, joined by «сначала… а потом». Entering the wrong building is not the same as forgetting the address.
 
 [tone] Хозяйка сказала: «Кушайте, кушайте, а то я обижусь!» — и положила мне третий кусок пирога.
 = The hostess said: "Eat, eat, or I'll be offended!" and gave me a third piece of pie.
 ? What is the hostess's manner?
-+ Warm, insistent hospitality.
++ She presses her guest warmly to eat more.
 ~ She wants her guest to eat more.
 - She is offended that he is not eating.
 x She is annoyed that he eats so much.

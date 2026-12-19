@@ -5,10 +5,10 @@
 = Hi Katya, it's Olya. Sorry, I won't be able to come at six today: I've been asked to stay at work until seven. Let's meet at half past seven, only not outside the movie theater but right in the café across the street. I have the tickets, so there's no need to go to the box office. If I'm late, please order me a green tea. Bye!
 * остаться — to stay; напротив — across the street; касса — box office; опоздать — to be late; заказать — to order; кинотеатр — movie theater; пожалуйста — please
 ? [detail] What does Olya change about the meeting?
-+ Both the time and the place: half past seven, in the café. // «В половине восьмого» and «не у кинотеатра, а прямо в кафе» are two changes.
-~ The time, since she has to stay at work until seven. // True, but she moves the meeting place as well.
++ The time and place: they will meet at the café at half past seven. // «В половине восьмого» and «не у кинотеатра, а прямо в кафе» are two changes.
+~ The time: she has to stay at work until seven. // True, but she moves the meeting place as well.
 - The time: they will meet at seven by the movie theater. // Seven is when her work ends, and the movie theater is the place she cancels.
-x Nothing: she may only be a few minutes late. // She cancels six o'clock outright.
+x Neither: she warns that she may be a few minutes late. // She cancels six o'clock outright.
 ^ Давай встретимся в половине восьмого, только не у кинотеатра, а прямо в кафе напротив
 ? [cause] Why can Olya not come at six?
 + She has been asked to stay at work until seven. // She gives this reason straight after saying she cannot come at six.
@@ -95,10 +95,10 @@ x Eight hundred rubles. // Eight is the number of the building.
 = And now for tomorrow's weather. In the morning it will be cold in the city, around zero, and foggy. In the afternoon the sun will come out and it will get warmer, up to ten degrees. There will be no rain right up until the evening, but in the evening it is possible. The wind is light. We advise drivers to drive carefully in the morning: the roads will be slippery.
 * туманно — foggy; градус — degree; возможный — possible; слабый — weak, light; водитель — driver; советовать — to advise; осторожно — carefully; скользко — slippery; около — about, around
 ? [detail] What will the afternoon be like?
-+ Sunny, up to ten degrees, and dry. // «Днём выйдет солнце и станет теплее, до десяти градусов», and rain is possible only in the evening.
++ Sunny and dry, with temperatures up to ten degrees. // «Днём выйдет солнце и станет теплее, до десяти градусов», and rain is possible only in the evening.
 ~ Warmer than the morning, with the sun out. // True, but the forecast also gives the temperature and says no rain until evening.
-- Sunny, with rain from midday. // Rain is not expected «до самого вечера».
-x Cold and foggy, around zero. // That is the morning.
+- Sunny at first, with rain from midday onward. // Rain is not expected «до самого вечера».
+x Cold and foggy, with temperatures close to zero. // That is the morning.
 ^ Днём выйдет солнце и станет теплее, до десяти градусов | Дождя не будет до самого вечера
 ? [cause] Why are drivers asked to take care in the morning?
 + The roads will be slippery. // Right after the advice to drive carefully comes «на дорогах будет скользко».
@@ -169,9 +169,9 @@ x About four o'clock. // At four the train leaves.
 * заказывать — to order; котлета — cutlet, meat patty; закончиться — to run out; куриный — chicken; грибной — mushroom; пирог — pie; десерт — dessert
 ? [detail] What will the customer have in the end?
 + Mushroom soup, a cutlet with rice, apple pie and black coffee. // Borscht is replaced by «грибной»; the cutlet, the pie and the coffee stay.
-~ Soup, a main course and a dessert. // True, but each dish is named.
-- Chicken soup, a cutlet with rice and ice cream. // Chicken soup and ice cream were offered, but each time the customer chose the other one.
-x Borscht and a cutlet with rice. // The borscht has run out.
+~ Soup, a cutlet with rice, a dessert and a hot drink. // True, but each dish is named.
+- Chicken soup, a cutlet with rice, ice cream and black coffee. // Chicken soup and ice cream were offered, but each time the customer chose the other one.
+x Borscht, a cutlet with rice, apple pie and black coffee. // The borscht has run out.
 ^ Тогда грибной | Пирог, пожалуйста | борщ и котлету с рисом
 ? [cause] Why does the customer not get borscht?
 + It has already run out. // «Борщ, к сожалению, уже закончился».

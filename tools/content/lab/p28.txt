@@ -15,8 +15,8 @@
 x Neither: the pedestrian saw only the impact. // That was the saleswoman.
 ^ Пешеход, который ждал у перехода через улицу Мира, по которой ехал автомобиль, помнит, что для него горел красный
 ? [purpose] Why are the police looking for dashboard cameras?
-+ The accounts clash, and the witnesses don't settle it. // One witness saw only the impact; the other's evidence is indirect.
-~ They need more evidence. // True, but the text shows why what they have is not enough.
++ The witnesses cannot resolve the conflicting accounts. // One witness saw only the impact; the other's evidence is indirect.
+~ They need more evidence about the accident. // True, but the text shows why what they have is not enough.
 - They suspect the traffic light was faulty. // The light «работает нормально».
 x They want to fine drivers who passed without stopping. // They are asking for help, not threatening.
 ^ Водитель утверждает, что ехал на зелёный свет | Мотоциклист говорит обратное
@@ -62,9 +62,9 @@ x He promised that he would help her prepare for it every evening after work. //
 x She forgot the parking brake. // That was the first try.
 ^ Я остановилась так резко, что экзаменатор уронил ручку
 ? [tone] What does the last paragraph suggest about her husband?
-+ Uneasy, but resigned. // He sits silent and says he is getting used to it.
++ He accepts her driving despite his unease. // He sits silent and says he is getting used to it.
 ~ He lets her drive. // True, but his silence and his remark say more.
-- He is still angry and refuses to ride in the car when she drives. // He sits beside her.
+- He is too angry to ride with her at the wheel. // He sits beside her.
 x He still does all the driving himself. // She drives herself.
 ^ Муж сидит рядом и молчит | Говорит, что привыкает
 ? [num] How far does she drive on a Saturday visit, there and back?

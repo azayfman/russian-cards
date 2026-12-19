@@ -19,10 +19,10 @@ x No: only families with five or more members count.
 [infer] В новом доме есть пандус, широкие двери и лифт. Но чтобы дойти до пандуса, нужно подняться на три ступеньки.
 = The new building has a ramp, wide doors and an elevator. But to reach the ramp you have to climb three steps.
 ? What does the second sentence show?
-+ The building is accessible on paper only: a wheelchair user cannot get to the ramp.
-~ The entrance was badly planned.
-- The building is fully accessible.
-x The elevator is out of order.
++ A wheelchair user cannot reach the ramp that makes the building look accessible.
+~ The planners made a mistake in the design of the entrance.
+- The new ramp makes the building accessible to every wheelchair user.
+x A broken elevator keeps wheelchair users from reaching the upper floors.
 ! «Но» cancels the list before it: three steps in front of a ramp defeat its purpose.
 
 [cause] В посёлке есть работа, но нет ни школы, ни клуба: детям негде учиться, а вечером некуда пойти. Из-за этого молодые семьи уезжают в город.

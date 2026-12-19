@@ -22,7 +22,7 @@ x He is evading service by hiding from the army.
 + About four months.
 ~ Less than half the term.
 - About eight months.
-x Twelve months, the full term.
+x The full twelve months.
 ! From November to July is eight months served; twelve minus eight leaves four.
 
 [main] В инструкции сказано: «Пароль должен содержать не менее двенадцати знаков. Менять каждый месяц. Не записывать». Половина офиса хранит его на бумажке под клавиатурой.
@@ -64,8 +64,8 @@ x The call comes at night.
 [infer] Агент двадцать лет прожил под чужим именем. Когда его раскрыли, соседи сказали журналистам: «Тихий человек. Всегда здоровался».
 = The agent lived for twenty years under an assumed name. When he was exposed, the neighbors told journalists: "A quiet man. He always said hello."
 ? What do the neighbors' words show?
-+ His cover was complete: he seemed entirely ordinary.
++ He blended in so well that his cover worked perfectly.
 ~ They had noticed nothing unusual.
-- They had long suspected him.
-x They had never met him.
+- They had suspected him for a long time.
+x They had never actually met their neighbor.
 ! «Тихий» and «всегда здоровался» are the marks of a man nobody would notice, which is what twenty years of cover required.

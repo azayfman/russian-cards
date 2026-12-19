@@ -55,7 +55,7 @@ x Both.
 [detail] Мой сосед — француз. По-русски он говорит хорошо, а пишет плохо: он делает ошибки в каждом предложении.
 = My neighbor is French. He speaks Russian well but writes it badly: he makes mistakes in every sentence.
 ? What is the neighbor's Russian like?
-+ Good when he speaks, poor when he writes.
++ He speaks well but writes poorly.
 ~ Not equally good in everything.
 - Poor in speaking and in writing alike.
 x Perfect.

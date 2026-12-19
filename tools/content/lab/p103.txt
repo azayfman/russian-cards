@@ -15,9 +15,9 @@
 x The dispute will lead to war. // The text points to agreement as the profitable outcome.
 ^ каждая сторона владеет половиной ключа | делает его единственным выгодным исходом
 ? [cause] Why did a border accepted for a hundred years become disputed?
-+ Gas was found under the strait, so the line now decides who owns it. // Before that, «кроме рыбы, делить было нечего».
-~ The value of the strait changed. // True, but the text says what changed it.
-- Meria moved the border. // Meria defends the old border.
++ The discovery of gas made the border a question of ownership. // Before that, «кроме рыбы, делить было нечего».
+~ The strait became more valuable to the countries along it. // True, but the text says what changed it.
+- Meria moved the boundary to take control of the strait. // Meria defends the old border.
 x The strait has grown much wider in a hundred years. // Its width has not changed.
 ^ на дне пролива, ближе к мерийскому берегу, обнаружили крупное месторождение газа
 ? [cause] Why does Ladonia propose the deepest part as the border?
@@ -33,8 +33,8 @@ x Because the deepest part is exactly in the middle. // If it were, the proposal
 x Each side literally holds a key to the other's port. // The key is a figure of speech.
 ^ Добывать газ со дна пролива технически может только ладонская компания, а ближайший порт, способный принять этот газ, находится в Мерии
 ? [tone] How certain is the author that the sides will agree?
-+ Unsure: it is rational, not guaranteed. // «Это не гарантирует согласия, но…»
-~ Cautious about predicting it. // True, but the author also says why agreement is the rational outcome.
-- Certain: an agreement has already been signed. // No agreement is reported.
++ The author thinks an agreement makes sense but remains uncertain. // «Это не гарантирует согласия, но…»
+~ The author is cautious about making a prediction. // True, but the author also says why agreement is the rational outcome.
+- The author is certain because both sides have signed already. // No agreement is reported.
 x Convinced that no agreement is possible. // It is called the only profitable outcome.
 ^ Это не гарантирует согласия

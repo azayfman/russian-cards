@@ -3,7 +3,7 @@
 ? What language does the couple speak at home?
 + English.
 ~ The husband's native language.
-- Russian, the wife's language.
+- Russian.
 x Both languages equally.
 ! «Но дома они говорят по-английски»: the second «но» overturns what one would expect from a Russian wife in Moscow.
 
@@ -85,5 +85,5 @@ x To the library.
 + Speak.
 ~ Something other than listening and reading.
 - Read.
-x Nothing: they do everything a lot.
+x They do plenty of everything.
 ! «Много слушаем и читаем, но мало говорим»: «но» sets speaking apart. The exercise is written at home.

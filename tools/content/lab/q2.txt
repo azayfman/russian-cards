@@ -12,7 +12,7 @@ x Nobody here is a doctor.
 ? Where is the book?
 + At home.
 ~ Not with its owner at the moment.
-- Here, with the key.
+- Right here with the key.
 x The speaker has no book.
 ! Two things, two places: the key is «тут», the book is «дома».
 
@@ -40,13 +40,13 @@ x A book.
 + Sergeant.
 ~ Lower than his commander's.
 - Lieutenant.
-x Private, the lowest rank.
+x Private.
 ! «Какое ваше звание? — Сержант». Lieutenant is the rank of his commander, Kozlov.
 
 [detail] — Это ваш учебник? — Нет, это не мой учебник. Мой тут. — А это? — Это мой карандаш.
 = "Is this your textbook?" "No, this is not my textbook. Mine is here." "And this?" "This is my pencil."
 ? What does the speaker say is his?
-+ The textbook here, and the pencil.
++ This textbook and the pencil.
 ~ A pencil.
 - The textbook he is asked about first.
 x Nothing at all.
@@ -73,8 +73,8 @@ x All three: the key, the folder and the magazine.
 [ref] — Это ваш командир? — Нет, это наш доктор. Наш командир — полковник Орлов. — А где он? — Он там.
 = "Is this your commander?" "No, this is our doctor. Our commander is Colonel Orlov." "And where is he?" "He is over there."
 ? Who is over there?
-+ Colonel Orlov, the commander.
-~ An officer.
++ Colonel Orlov is the commander.
+~ A military officer.
 - The doctor.
 x Nobody is there.
 ! «А где он? — Он там»: «он» is the commander just named, Colonel Orlov. The doctor is the one in front of them.

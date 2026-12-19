@@ -71,10 +71,10 @@ x More staff to check papers. // Staff are not mentioned.
 x Sunflower prices are falling in China. // Demand for sunflowers in China is growing.
 ^ Для страны есть риск | можем столкнуться с ростом цен на хлеб из-за нехватки зерна
 ? [cause] Why does a farmer earn less per ton than three years ago?
-+ Lower prices, higher costs and the duty. // Price «упала», costs «выросли», «плюс экспортная пошлина».
-~ Fuel has become more expensive. // True, but it is one of several reasons.
-- He harvests less than before. // He «собирает больше».
-x The state buys all his grain. // The state takes part of the price rise through the duty, not the grain.
++ Prices fell as costs rose and an export duty cut into earnings. // Price «упала», costs «выросли», «плюс экспортная пошлина».
+~ A rise in the price of fuel made growing grain more expensive. // True, but it is one of several reasons.
+- His harvest shrank and left him with fewer tons to sell. // He «собирает больше».
+x The state bought his entire harvest and set the price he received. // The state takes part of the price rise through the duty, not the grain.
 ^ Цена пшеницы внутри страны упала, а расходы выросли | Плюс экспортная пошлина
 ? [vocab] What does he mean by «Считает» in answer to «И что он делает?»
 + He weighs which crop pays. // He goes on: many have switched to crops with a lower duty.
@@ -182,9 +182,9 @@ x Bank staff who steal from customers. // Bank staff are only impersonated.
 ^ мошенники всё чаще представляются не сотрудниками банка, а сотрудниками спецслужб
 ? [cause] Why have fraudsters switched from "bank staff" to "security officers"?
 + The bank trick is known; fear works better. // «Про банк люди уже знают», and «человек пугается».
-~ It frightens people more. // True, but she starts with another reason: people know the bank story.
-- Banks now block all transfers abroad. // Nothing is said of that.
-x It is easier to imitate a police officer's voice. // Voices are not mentioned.
+~ The new story frightens people into acting more quickly. // True, but she starts with another reason: people know the bank story.
+- Banks have started blocking every transfer to an account abroad. // Nothing is said of that.
+x It is easier to sound like a police officer on the phone. // Voices are not mentioned.
 ^ Потому что про банк люди уже знают | человек пугается
 ? [ref] In «Тот называет номер дела», who is «тот»?
 + The "investigator." // The phone has just been handed «следователю».
@@ -193,10 +193,10 @@ x It is easier to imitate a police officer's voice. // Voices are not mentioned.
 x The person being called. // The person called is the one who hears the case number, not the one who gives it.
 ^ потом передаёт трубку «следователю» | Тот называет номер дела
 ? [detail] Who, according to her, often falls for it?
-+ Busy, educated adults, too. // «Много людей от тридцати до пятидесяти, с высшим образованием».
-~ People of all ages, not only the old. // True, but she says who else in particular.
-- Mostly the elderly living alone. // «Вопреки стереотипам, не только пожилые».
-x People who have no phone at work. // They are called at work.
++ Busy adults aged thirty to fifty with a university education. // «Много людей от тридцати до пятидесяти, с высшим образованием».
+~ People of many ages including older adults. // True, but she says who else in particular.
+- Mostly older people who are living on their own. // «Вопреки стереотипам, не только пожилые».
+x People without access to a phone at work. // They are called at work.
 ^ Вопреки стереотипам, не только пожилые | Среди наших потерпевших много людей от тридцати до пятидесяти, с высшим образованием
 ? [infer] Why do fraudsters call people at work in the middle of the day?
 + Busy people have no time to think. // «Когда человек занят и у него нет времени подумать».
@@ -301,8 +301,8 @@ x They sell the most tickets. // Ticket sales are not discussed.
 x Free tickets for students. // Not mentioned.
 ^ решают не чиновники, а комиссии из профессионалов, которые меняются каждый год | деньги частично возвращаются в систему из налога на каждый проданный билет
 ? [vocab] What does she mean by «государство платит за кино, а не за фильмы, которые ему нравятся»?
-+ Fund the art, not the state's taste. // Support should not depend on what officials like.
-~ The state should keep paying. // True, but the point is what it pays for.
-- The state should pay only for films it likes. // The opposite.
-x Tickets should be free. // Not suggested.
++ Public funding for cinema should be independent of official tastes. // Support should not depend on what officials like.
+~ The state should continue to fund the film industry. // True, but the point is what it pays for.
+- Only films that suit the government's tastes should get funding. // The opposite.
+x Government funding should make all cinema tickets free. // Not suggested.
 ^ государство платит за кино, а не за фильмы, которые ему нравятся

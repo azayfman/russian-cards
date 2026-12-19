@@ -32,10 +32,10 @@ x Diplomats may not lie by treaty. // No such treaty is mentioned.
 x To blame one side for the arms race. // No side is blamed.
 ^ Однако дилемма безопасности не приговор | выработала инструменты, которые не позволили ей перерасти в горячую
 ? [infer] According to the author, what did the Cold War instruments actually achieve?
-+ They reduced uncertainty, not mistrust. // «Они делали другое — уменьшали неопределённость».
-~ They kept the Cold War cold. // True, but the question is how: by reducing uncertainty.
-- They removed all the mistrust. // They «не устраняли недоверия».
-x They ended the arms race. // Nothing says the arms race ended.
++ They made events more predictable while mistrust remained. // «Они делали другое — уменьшали неопределённость».
+~ They helped prevent the Cold War from turning hot. // True, but the question is how: by reducing uncertainty.
+- They removed the mutual distrust of the two sides. // They «не устраняли недоверия».
+x They brought competition in weapons to an end. // Nothing says the arms race ended.
 ^ Ни один из этих инструментов не устранял недоверия | Они делали другое — уменьшали неопределённость
 ? [infer] What is the «менее удобное объяснение» for the decline of these mechanisms?
 + Leaders will not admit the other side's fear is genuine. // Treaties «требуют от политиков признать», and few dare.
@@ -138,7 +138,7 @@ x To argue that psychotherapy should be free. // Nothing is said about its cost.
 x It was invented by the system's makers. // He calls it old, not theirs.
 ^ он хорош только до тех пор, пока не задумаешься, кто решает, что именно считается честным
 ? [vocab] What does «технологии не бывают временными» mean in the text?
-+ It stays, and finds new uses. // The infrastructure «останется и тогда, когда у неё появятся другие задачи».
++ The system stays in use and takes on new tasks. // The infrastructure «останется и тогда, когда у неё появятся другие задачи».
 ~ Technology lasts a very long time. // True, but the point is that new uses follow.
 - Technologies quickly go out of date. // The opposite: they stay.
 x The system is only being tested. // It has worked for a year.
@@ -212,7 +212,7 @@ x People like cold winters. // Nothing of the kind is said.
 = This does not mean that sanctions are pointless. But an honest conversation about them should begin with a question that is rarely asked: what exactly do we want to achieve, and how will we know that we have achieved it?
 * санкции — sanctions; исключительный — exceptional; мера — measure; инструмент — tool; внешняя политика — foreign policy; расширять — to widen; продлевать — to extend; отменять — to lift, cancel; прийти к выводу — to reach a conclusion; подсчёт — count; отделить — to separate; эмбарго — embargo; пережить — to outlast; ЮАР — South Africa; апартеид — apartheid; давление извне — pressure from outside; приспосабливаться — to adapt; налаживать — to set up; обходить ограничения — to get around restrictions; сплачивать — to rally, unite; происки — schemes, intrigues; издержки — costs; рядовой — ordinary; аудитория — audience; вариант — option; решимость — resolve; всерьёз — seriously; бессмысленный — pointless; ядерная программа — nuclear program; непрочный — fragile; посредник — middleman; фиктивные компании — shell companies; параллельный импорт — parallel imports; отмена — lifting
 ? [main] What is the main idea of the analysis?
-+ Sanctions seldom achieve their stated aims, yet serve other purposes. // They succeed «редко», but always «показать решимость».
++ Sanctions can serve other purposes even when their stated goals go unmet. // They succeed «редко», but always «показать решимость».
 ~ Sanctions have become a common tool of foreign policy. // True, but that is the starting observation.
 - Sanctions never work and should be abolished. // The author says they are not «бессмысленны», and success is rare, not absent.
 x Sanctions always topple the governments they target. // Cuba's system outlasted many presidents.
@@ -236,10 +236,10 @@ x To show that Cuba should follow its path. // The two are separate examples.
 x They are always lifted quickly. // They are «почти никогда не отменяют».
 ^ внешнее давление нередко сплачивает общество вокруг власти, которую оно должно было ослабить
 ? [vocab] What does «работают всегда — просто не так, как об этом говорят» mean?
-+ They always serve their real, domestic purpose. // They let a politician show resolve at home «ничем всерьёз не рискуя».
++ They consistently serve their underlying domestic purpose. // They let a politician show resolve at home «ничем всерьёз не рискуя».
 ~ They always produce some kind of effect somewhere. // True, but the author means a specific effect: showing resolve.
 - They always change the target's behavior. // That is what the analysis says they seldom do.
-x They always cost nothing. // Their costs fall on ordinary citizens.
+x They never impose any cost on the countries using them. // Their costs fall on ordinary citizens.
 ^ Санкции оказываются тем самым средним путём, который позволяет показать решимость, ничем всерьёз не рискуя
 ? [tone] What is the author's attitude in the last paragraph?
 + Skeptical but fair. // Sanctions are not «бессмысленны», but their aims must be stated honestly.
@@ -281,10 +281,10 @@ x Editors change it on purpose. // Editors are not blamed.
 x To criticize the police for releasing figures late. // The police are not mentioned here.
 ^ исправление распространяется хуже ошибки | не прочтёт почти никто
 ? [infer] What is the trap the newsrooms are in?
-+ Waiting loses readers; not waiting risks their name. // «Читатель уйдёт», or «рискуешь репутацией».
-~ They compete with anonymous channels. // True, but the trap is the choice between two risks.
++ They risk losing readers by waiting or credibility by rushing. // «Читатель уйдёт», or «рискуешь репутацией».
+~ They have to compete with anonymous channels for readers. // True, but the trap is the choice between two risks.
 - They are forced by law to publish quickly. // No law is mentioned.
-x They have too many reporters. // Staff numbers are not discussed.
+x Their large reporting staff makes the news hard to manage. // Staff numbers are not discussed.
 ^ Если ждать подтверждения, читатель уйдёт к тем, кто не ждёт | Если не ждать, рискуешь репутацией
 ? [infer] Why don't caveats like «по предварительным данным» solve the problem?
 + Readers see only the headline. // «Читатель, пролистывающий ленту, оговорок не видит».

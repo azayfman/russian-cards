@@ -25,10 +25,10 @@ x The family is teaching him English at home in the evenings. // They speak no E
 x He understood everything from the very first day. // He began by understanding little.
 ^ Сначала я понимал мало, а сейчас уже понимаю почти всё
 ? [infer] What does the teacher think of the students' slow answers?
-+ He is not worried: it is normal at this stage. // «Он говорит, что это нормально».
-~ He accepts them. // True, and his word for it is «нормально».
-- He is angry about them. // He calls them normal.
-x He does not ask questions. // He asks very fast.
++ He considers them normal at this stage. // «Он говорит, что это нормально».
+~ He is willing to accept the slow replies. // True, and his word for it is «нормально».
+- He is angry that the students take so long. // He calls them normal.
+x He avoids asking the students questions. // He asks very fast.
 ^ Он говорит, что это нормально
 ? [detail] Who is in Sam's group?
 + Americans, English people and a single Frenchman. // Third sentence.

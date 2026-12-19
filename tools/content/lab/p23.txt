@@ -66,16 +66,16 @@ x Her own victories as an athlete, which she lists one by one. // Her own career
 x Three. // Three wins is the eighth-graders' record.
 ^ Играли шесть классов, каждый с каждым | проиграл только чемпиону
 ? [infer] What is unusual about the best player?
-+ From 9B, she beat even the winners' captain. // «Из девятого „Б“» and «даже у капитана чемпионов».
++ A girl from 9B beat even the winning captain. // «Из девятого „Б“» and «даже у капитана чемпионов».
 ~ She did not lose a single game. // True, but the surprise is where she comes from and whom she beat.
 - She is the captain of the winning class. // She beat that captain; she plays for 9B.
-x She is one of the teachers. // Teachers will play only in the next tournament.
+x She was a teacher playing against the students. // Teachers will play only in the next tournament.
 ^ Она выиграла все свои игры, даже у капитана чемпионов
 ? [seq] How did the key match go?
-+ 9B led 2–0, then lost 2–3. // The third paragraph gives the turn in these words.
++ 9B lost 2–3 after leading 2–0. // The third paragraph gives the turn in these words.
 ~ The ninth-graders were ahead at first. // True, but it stops before the ending.
-- The tenth-graders led from start to finish and never looked troubled. // They were two–nothing down.
-x It ended in a draw. // 10A won three–two.
+- The tenth-graders led throughout the match. // They were two–nothing down.
+x Both teams finished with the same score. // 10A won three–two.
 ^ Девятиклассники выигрывали два — ноль, но потом устали и проиграли
 ? [detail] What will be new about the next tournament?
 + Spring, and teachers may play. // Both points are in the last sentence.

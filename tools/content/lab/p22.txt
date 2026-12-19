@@ -27,8 +27,8 @@ x The guests arrived more than an hour late. // No one is said to be late.
 x They did not notice it. // They had to carry the tables into the house.
 ^ дождь на свадьбе — это к счастью, и все засмеялись
 ? [infer] What does the grandmother's gift mean?
-+ A wish for a long marriage, with an heirloom. // The mirror came from her own grandmother, and she ties it to her fifty years of marriage.
-~ It carries on a family tradition of the mirror. // True, but her words say what she is wishing them.
++ The heirloom expresses a wish for a long marriage. // The mirror came from her own grandmother, and she ties it to her fifty years of marriage.
+~ The mirror continues a tradition in the family. // True, but her words say what she is wishing them.
 - She is glad to be rid of an old thing. // She treasures it enough to tell its story.
 x She doubts that the marriage will last. // «Желаю и вам столько же» is the opposite.
 ^ Мы с дедом прожили вместе пятьдесят лет | Желаю и вам столько же
@@ -62,10 +62,10 @@ x Her cousin. // The cousins are Petya and Masha, Ira's children.
 x Four. // Tanya is an only child, and Petya and Masha are Ira's two.
 ^ Каждое лето все внуки приезжают к ним
 ? [cause] Why does Tanya call her aunt just Olya?
-+ The aunt is ten years younger than Tanya's mother, so she feels more like a friend. // The two facts are joined by «и»: the age gap, then «как подругу».
-~ They are on friendly terms. // True, but the text gives the reason for it.
-- Because Aunt Olya is not married. // Her being single is mentioned, but not as the reason.
-x Because Olya is really her cousin. // Olya is her mother's sister.
++ Her aunt is a decade younger than her mother and feels more like a friend. // The two facts are joined by «и»: the age gap, then «как подругу».
+~ Tanya and her aunt have a close and friendly relationship. // True, but the text gives the reason for it.
+- Tanya uses Olya's first name because her aunt is unmarried. // Her being single is mentioned, but not as the reason.
+x Tanya has always called Olya that because they are really cousins. // Olya is her mother's sister.
 ^ Тётя Оля моложе мамы на десять лет
 ? [cause] Why does the father love the big family holidays?
 + He has no brothers or sisters. // «Поэтому» links the two sentences of the last paragraph.

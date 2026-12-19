@@ -21,16 +21,16 @@ x The waitress forgot the order. // She explains the delay; nothing was forgotte
 x Nothing: the whole meal was on the house. // They did pay for two things.
 ^ Мы заплатили только за закуску и воду
 ? [infer] What does «но не в субботу» tell us?
-+ The visit was on a Saturday, which he blames. // The only reason to rule out Saturday is yesterday's experience.
++ He blames the problems on visiting on Saturday. // The only reason to rule out Saturday is yesterday's experience.
 ~ Next time the writer will pick a different day of the week. // True, but it does not say why.
 - The restaurant is closed on Saturdays. // They ate there on one.
-x Saturday is the best day to go. // The opposite.
+x The writer recommends Saturday as the best day to go. // The opposite.
 ^ но не в субботу
 ? [tone] What is the writer's verdict on the restaurant?
 + Favorable: good cooking, honest people. // «Кухня здесь хорошая, а люди честные», and he means to return.
-~ Mixed: some things were good and some were bad. // True as a list of events, but the writer does reach a conclusion, and it is a good one.
-- Negative: slow service and cold fish. // Those are the faults, yet he forgives them.
-x Delighted: everything was excellent from start to finish. // Only the beginning was.
+~ Mixed: disappointing service, but a few good points. // True as a list of events, but the writer does reach a conclusion, and it is a good one.
+- Negative: the service was slow, the fish cold. // Those are the faults, yet he forgives them.
+x Delighted: from start to finish, everything was excellent. // Only the beginning was.
 ^ Кухня здесь хорошая, а люди честные
 ? [seq] When did the manager come to the table?
 + After they asked for the check. // «Мы попросили счёт, и директор сам подошёл».
@@ -107,10 +107,10 @@ x Nothing in its place. // A substitute is named.
 x Nobody in the family eats vegetables, so they are never bought. // They have a fresh supply.
 ^ Овощи не покупай: мама вчера привезла из деревни
 ? [infer] What is the most important item, to judge by the note?
-+ The cake: she insists on it twice. // «И не забудь торт!» and «торт должен быть».
-~ Something for the end of the supper. // True, but the note names it, and insists on it twice.
-- The fish. // The fish can be replaced by chicken.
-x The wine. // The wine is not to be bought at all.
++ The cake gets two reminders in the note. // «И не забудь торт!» and «торт должен быть».
+~ Something to serve at the end of supper. // True, but the note names it, and insists on it twice.
+- The fish she wants for the meal. // The fish can be replaced by chicken.
+x The wine to go with the meal. // The wine is not to be bought at all.
 ^ И не забудь торт | торт должен быть
 ? [infer] What is happening this evening?
 + Guests are coming to supper. // The shopping is «к ужину», and «гости» will bring the wine.

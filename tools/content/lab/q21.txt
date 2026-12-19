@@ -37,10 +37,10 @@ x She has forgotten the war.
 [tone] — Ты совсем не изменилась! — Спасибо, но двадцать лет назад у меня не было седых воло'с и очков.
 = "You haven't changed at all!" "Thank you, but twenty years ago I had no gray hair and no glasses."
 ? How does she take the compliment?
-+ With gentle irony: she thanks him and shows it is not quite true.
++ She thanks him while gently poking fun at the compliment.
 ~ She does not fully agree with him.
 - She is offended by what he said.
-x She agrees gladly that she looks just the same as she did twenty years ago.
+x She is glad he thinks she looks exactly as she did twenty years ago.
 ! «Спасибо, но…» accepts the kindness and corrects the fact in one breath. Nothing suggests offense.
 
 [seq] Когда Нина закончила школу, ей было семнадцать. Через год она встретила Андрея, а ещё через два года у них родился сын.
@@ -64,7 +64,7 @@ x They do not look like each other at all, and nobody mixes them up.
 [vocab] На фотографии дедушка выглядит очень молодо: ему там только двадцать лет.
 = In the photograph Grandfather looks very young: he is only twenty there.
 ? What does «выглядит» mean here?
-+ Looks, appears.
++ Seems or appears.
 ~ Is shown.
 - Is looking at something.
 x Remembers his youth.
@@ -82,7 +82,7 @@ x His wife's vacation begins first.
 [purpose] Внимание! Полиция ищет мужчину тридцати — тридцати пяти лет, высокого роста, худого, с рыжей бородой. Если вы видели этого человека, позвоните по телефону сто два.
 = Attention! The police are looking for a man of 30 to 35, tall, thin, with a red beard. If you have seen this person, call 102.
 ? What is this text for?
-+ To get the public's help in finding a man, by giving his description.
++ To help the public identify and find a missing man.
 ~ To describe a man the police are looking for.
 - To warn people that the man is dangerous and should not be approached.
 x To report that the man has been caught.
@@ -100,10 +100,10 @@ x The city was left in ruins and never rebuilt.
 [infer] — Какой он, твой новый сосед? — Не знаю. Я видел его только со спины: широкие плечи и лысая голова.
 = "What is he like, your new neighbor?" "I don't know. I have only seen him from behind: broad shoulders and a bald head."
 ? What can the speaker say about his neighbor?
-+ Only what shows from behind: his build and his bald head.
-~ Very little.
-- That he has a broad face and no hair.
-x What his face looks like.
++ He can describe his neighbor's build and bald head from behind.
+~ He knows very little about his neighbor's appearance.
+- He can describe his neighbor's broad face and bald head.
+x He knows what his neighbor's face looks like in detail.
 ! «Только со спины» limits what was seen. The shoulders are broad, not the face; the face was never seen.
 
 [detail] У Ма'ши светлые волосы и карие глаза, как у мамы. А рост у неё папин: она выше всех в классе.
@@ -156,7 +156,7 @@ x Complimentary.
 ? What is Igor's hair like at forty?
 + Almost gone.
 ~ Not what it was.
-- Dark, as it was at twenty.
+- Still as dark as at twenty.
 x Fair.
 ! «К сорока их почти не осталось». Fair was his childhood, dark his twenties.
 

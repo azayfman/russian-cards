@@ -77,8 +77,8 @@ x Nothing. // Only the first two hours are free.
 x At the supermarket checkout. // The supermarket gives a receipt, not a parking payment.
 ^ Оплатить парковку нужно в автомате у входа до того, как вы сядете в машину | На выезде оплаты нет
 ? [infer] Why is it unwise to leave a car there late in the evening?
-+ It's locked in from 23:00 to 7:00. // «Парковка закрыта, и выехать нельзя».
-~ The parking lot closes for the night. // True, but the consequence is that the car is shut in.
++ The car is locked in from eleven at night until seven in the morning. // «Парковка закрыта, и выехать нельзя».
+~ The lot closes for the night and reopens in the morning. // True, but the consequence is that the car is shut in.
 - Parking there at night costs five hundred rubles more. // Five hundred rubles is the fine for a lost ticket.
 x The parking lot is free only at night. // At night it is closed.
 ^ Ночью, с 23:00 до 7:00, парковка закрыта, и выехать нельзя
@@ -102,10 +102,10 @@ x None: everything is by booking only. // An exception is made for serious cases
 x Passports for animals. // The passport is something to bring.
 ^ прививки от бешенства для собак и кошек делаем бесплатно
 ? [detail] How should an owner prepare a cat for the vaccination?
-+ In a carrier, with its passport, unfed for two hours. // All three are in the notice.
-~ Bring it in a carrier. // True, but there is more.
-- Bring it on a leash, well fed. // The leash is for dogs, and the animal should not be fed beforehand.
-x Leave it at home and bring only its passport. // The animal itself must come.
++ Bring the cat in a carrier with its passport after a two-hour fast. // All three are in the notice.
+~ Use a carrier to transport the cat to the vaccination center. // True, but there is more.
+- Feed the cat well and bring it to the appointment on a leash. // The leash is for dogs, and the animal should not be fed beforehand.
+x Take the cat's passport to the appointment and leave the cat at home. // The animal itself must come.
 ^ кошки — в переноске | не кормите животное за два часа до прививки | С собой возьмите паспорт животного
 
 @ Чат нашего дома | переписка | Our building's chat
@@ -133,7 +133,7 @@ x It is already working. // «Лифт опять не работает».
 x Only the stairs. // A second elevator is switched on this evening.
 ^ второй лифт, грузовой, включат уже сегодня вечером | он останавливается только на чётных этажах
 ? [infer] Why will Irina walk one floor?
-+ Nine is odd; the freight elevator skips it. // She can ride to an even floor next to hers and walk one flight.
++ The freight elevator skips odd floors like hers. // She can ride to an even floor next to hers and walk one flight.
 ~ The freight elevator does not stop at her floor. // True, but why not can be worked out.
 - The freight elevator goes no higher than the eighth floor. // It stops on even floors; nothing says where it ends.
 x She would rather walk than use an elevator. // She complains about having to walk.
@@ -146,16 +146,16 @@ x She would rather walk than use an elevator. // She complains about having to w
 = The last bus from Klyuchi to town leaves at 19:10, not at 20:30 as in summer. A ticket costs 90 rubles; for students and seniors, 45. Tickets are sold by the driver; payment is in cash only.
 * расписание — schedule; будни — weekdays; отправляться — to depart; рейс — run, service; пенсионер — senior, retiree; водитель — driver; оплата — payment; наличные — cash; дневной — midday, daytime
 ? [num] How many buses leave the station on a Sunday?
-+ Two: at 7:15 and at 18:00. // The midday run does not operate on weekends.
++ Two buses leave at 7:15 and 18:00. // The midday run does not operate on weekends.
 ~ Fewer than on a weekday. // True, but the number can be worked out.
-- Three, as on any other day. // «В выходные дневного рейса нет».
-x None. // Only the midday run is dropped.
+- Three buses, including the midday departure. // «В выходные дневного рейса нет».
+x None, because the route closes on Sundays. // Only the midday run is dropped.
 ^ В выходные дневного рейса нет | отправляется от вокзала в 7:15, 12:40 и 18:00
 ? [detail] What has changed about the last bus back to town?
-+ At 19:10, not 20:30 as in summer. // «В 19:10, а не в 20:30, как летом».
-~ It leaves earlier now that winter has come. // True, but both times are given.
-- It now leaves at 20:30. // That was the summer time.
-x It no longer runs. // It runs, only earlier.
++ It now leaves at 19:10 instead of the summer time of 20:30. // «В 19:10, а не в 20:30, как летом».
+~ The winter schedule has moved the departure to an earlier time. // True, but both times are given.
+- It now leaves at 20:30 instead of the former time of 19:10. // That was the summer time.
+x The winter timetable has dropped the final departure altogether. // It runs, only earlier.
 ^ Последний автобус из Ключей в город уходит в 19:10, а не в 20:30, как летом
 ? [detail] What does a senior need for the trip?
 + 45 rubles in cash, to pay the driver. // Half fare; «оплата только наличными».
@@ -239,10 +239,10 @@ x To ask the guests to feed it. // Nothing is asked of them.
 x It is not: meals are now free for everyone. // Meals are paid for with the card.
 ^ еда оплачивается школьной картой | Платить наличными больше нельзя
 ? [detail] What happens to a child whose card is empty?
-+ Fed anyway, and the parents get a message. // «Всё равно накормят, а родителям придёт сообщение».
-~ The child does not go hungry. // True, but the parents hear about it too.
++ The child still gets lunch and the parents are notified. // «Всё равно накормят, а родителям придёт сообщение».
+~ The child gets something to eat at school. // True, but the parents hear about it too.
 - The child must bring food from home that day. // Bringing food is allowed, not required.
-x The child is not served. // «Ребёнка всё равно накормят».
+x The child is turned away without a meal. // «Ребёнка всё равно накормят».
 ^ ребёнка всё равно накормят, а родителям придёт сообщение
 ? [detail] When do the older students have breakfast?
 + After the second lesson. // «Для старших — после второго».

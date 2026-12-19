@@ -21,10 +21,10 @@ x By 13:00. // That is when the kindergarten closes.
 x Allowed only with flash, since the hall is dark. // The flash is the one thing ruled out.
 ^ Фотографировать разрешается, но, пожалуйста, без вспышки: малыши её боятся
 ? [infer] What should a working parent plan for that Friday?
-+ To pick the child up by 13:00, because the kindergarten closes early. // «В этот день сад работает до 13:00».
++ To pick up the child by the early closing time of 13:00. // «В этот день сад работает до 13:00».
 ~ To take the child home after the party. // True, that is allowed, but the early closing is what cannot be missed.
-- To leave the child there until evening, as usual. // On that day it is open only until 13:00.
-x To bring the costume on Friday morning. // Costumes are due by Wednesday.
+- To leave the child at kindergarten until the usual evening pickup. // On that day it is open only until 13:00.
+x To bring the child's costume to kindergarten on Friday morning. // Costumes are due by Wednesday.
 ^ В этот день сад работает до 13:00
 
 @ Записка коллеге | записка | A note to a colleague | 1
@@ -81,8 +81,8 @@ x Leave both as they are. // He proposes a way to deal with each.
 ? [cause] Why does he ask to pay late in January?
 + His pay comes on the tenth, after the rent is due. // The fifth is the date due; «зарплату только десятого».
 ~ He will not have the money by the fifth this January. // True, but he says why.
-- He has spent the money on mending the faucet. // The washer is cheap and has not been bought yet.
-x The contract allows payment by the tenth. // It says by the fifth.
+- He spent the money set aside for rent on fixing the faucet. // The washer is cheap and has not been bought yet.
+x His rental agreement lets him wait until the tenth to pay. // It says by the fifth.
 ^ В январе я получу зарплату только десятого | платить нужно до пятого числа
 
 @ Огород на школьном дворе | заметка | A vegetable garden in the schoolyard | 1+
@@ -106,10 +106,10 @@ x City children already knew how to grow vegetables. // What she noticed was tha
 x Nothing: they grew the most of all. // The biggest harvest was the third-graders' radishes.
 ^ Седьмой класс так часто поливал огурцы, что они погибли
 ? [purpose] What is the fall fair for?
-+ To buy a greenhouse, so the garden can go on in winter. // «Купить теплицу, чтобы работать и зимой».
-~ To raise money for the garden. // True, but what it will buy, and why, is said.
++ To buy a greenhouse for growing vegetables in winter. // «Купить теплицу, чтобы работать и зимой».
+~ To raise money to support the school garden. // True, but what it will buy, and why, is said.
 - To sell the garden's vegetables to the students' families. // The radishes went into a salad for the cafeteria; the fair is to raise money.
-x To close the garden down for the winter. // The aim is to keep working in winter.
+x To close the school garden for the winter. // The aim is to keep working in winter.
 ^ на вырученные деньги купить теплицу, чтобы работать и зимой
 
 @ Грибников искали двое суток | происшествие | Mushroom pickers sought for two days | 2
@@ -148,10 +148,10 @@ x They split up to look for the road. // They stayed together and stopped walkin
 = There is another difficulty. In winter, when the heating of the passenger compartment is on, an electric bus covers a third less distance without recharging. Charging stations will therefore be built at the ends of the routes, and the schedule will change: the layover there will grow from five minutes to fifteen. The price of a ticket will stay the same.
 * электробус — electric bus; заменить — to replace; дизельный — diesel; маршрут — route; мэрия — mayor's office; загрязнён — polluted; узкий — narrow; втрое — three times; обслуживание — upkeep, maintenance; обходиться — to cost; расчёт — calculation; окупиться — to pay for itself; сомневаться — to doubt; учитывать — to take into account; батарея — battery; отопление — heating; салон — passenger compartment; подзарядка — recharging; зарядный — charging; стоянка — stop, halt; прежний — former, the same; критик — critic; стоить — to cost; уже — already
 ? [main] What is the report mainly about?
-+ Electric buses for the center, and their costs and drawbacks. // Most of the report weighs the price, the batteries and the winter range.
-~ Twenty electric buses replacing diesel ones on two routes. // True, but that is the news itself; most of the report is about costs and difficulties.
-- Electric buses that will cut fares in the center. // «Цена билета останется прежней».
-x A tram line planned for the narrow central streets. // The streets are too narrow for a tram.
++ The costs and drawbacks of introducing electric buses downtown. // Most of the report weighs the price, the batteries and the winter range.
+~ The replacement of diesel buses on two routes by twenty electric buses. // True, but that is the news itself; most of the report is about costs and difficulties.
+- The cut in downtown fares that electric buses will bring. // «Цена билета останется прежней».
+x The proposed tram line through the narrow downtown streets. // The streets are too narrow for a tram.
 ^ С сентября в городе начнут работать первые двадцать электробусов | Критики сомневаются в этой цифре | Есть и другая трудность
 ? [cause] Why do critics doubt the eight-year figure?
 + New batteries will be needed in six or seven years. // «Расчёт не учитывает…».
@@ -183,10 +183,10 @@ x The buses run only in summer. // The difficulty described is a winter one.
 x The four-day week lowers productivity. // In three firms out of four it did not fall.
 ^ Она работает там, где значительная часть рабочего времени и так тратилась впустую
 ? [detail] Why does the author distrust the survey's impressive results?
-+ Volunteer firms, fewer meetings rather than less work, no long-term data. // The three points of the second paragraph.
-~ The firms in the experiment had chosen to take part, so they were better prepared than others. // True, but that is one of the author's three reasons.
-- The firms gave untruthful answers in the survey. // The answers are not questioned; what they prove is.
-x Productivity fell in three firms out of four. // It did not fall in three out of four.
++ The firms volunteered, cut meetings instead of work and lack long-term results. // The three points of the second paragraph.
+~ The firms volunteered, so they were better prepared for the switch than most. // True, but that is one of the author's three reasons.
+- The firms gave false answers, making their reports on productivity unreliable. // The answers are not questioned; what they prove is.
+x Productivity fell at three in four firms, outweighing the reported benefits. // It did not fall in three out of four.
 ^ в эксперименте участвовали фирмы, которые сами этого хотели | почти все они сократили не объём работы, а число совещаний | никто не проверял, что будет через пять лет
 ? [cause] Why is the idea hard to apply to a hospital, a factory or a store?
 + They would have to hire more people, which costs money. // «Им пришлось бы нанимать дополнительных людей».
@@ -236,10 +236,10 @@ x A photograph helps us remember an event better. // What is known to be stored 
 x That photographs have to be paid for. // The essay's point is that frames are now free.
 ^ событие сдано на хранение, и память считает себя свободной | с этой распиской потом почти никто не приходит
 ? [purpose] Why does the author bring in the objection about family albums?
-+ To answer it: choosing a frame on film was the work of memory. // «Этот вопрос, заданный себе, и был работой памяти».
-~ To show how photography has changed since film. // True, but the comparison is there to meet an objection.
-- To concede that nothing has really changed. // «Но альбом был тонким» begins the reply.
-x To show people looked at albums more than at phones. // The albums «пылились на полках».
++ To explain how selecting a shot on film exercised memory. // «Этот вопрос, заданный себе, и был работой памяти».
+~ To describe the changes in photography since the days of film. // True, but the comparison is there to meet an objection.
+- To concede that little has changed in how people take photographs. // «Но альбом был тонким» begins the reply.
+x To show that family albums got more attention than phones do. // The albums «пылились на полках».
 ^ прежде чем нажать на кнопку, приходилось решать, достойно ли мгновение одного из тридцати шести кадров | Этот вопрос, заданный себе, и был работой памяти
 ? [vocab] What does «вопрос отпал» mean in the third paragraph?
 + Nobody needs to ask it anymore. // Frames are free, so there is no choice to make.
@@ -248,10 +248,10 @@ x To show people looked at albums more than at phones. // The albums «пыли�
 x It became harder to answer. // It is not asked at all.
 ^ Теперь кадры бесплатны, вопрос отпал
 ? [tone] Why does the author say that leaving the telephone at home «было бы позой»?
-+ The essay asks for awareness, not a showy sacrifice. // «Достаточно заметить…» follows at once.
-~ The author doesn't want phones given up. // True, but the word «поза» dismisses the gesture as showy.
-- Because the author admits to filming everything too. // Nothing of the kind is said.
-x The author wants filming at concerts banned. // The author asks for no ban at all.
++ The author wants people to notice their habits without making a show of it. // «Достаточно заметить…» follows at once.
+~ The author wants people to keep using their phones. // True, but the word «поза» dismisses the gesture as showy.
+- The author admits to filming everything and would feel hypocritical without a phone. // Nothing of the kind is said.
+x The author wants concert organizers to ban everyone from filming instead. // The author asks for no ban at all.
 ^ Я не призываю оставлять телефон дома; это было бы позой | Достаточно заметить, что съёмка и присутствие — занятия разные
 ? [infer] What does the final question about the child's first step imply?
 + Maybe only the phone truly saw it. // «Кто из них двоих… действительно видел».

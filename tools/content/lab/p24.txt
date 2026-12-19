@@ -29,16 +29,16 @@ x Nobody lives there. // A neighbor does.
 x Go in at the second entrance. // That comes after he has found the building.
 ^ За магазином поверни направо
 ? [detail] What should he do when he reaches the door?
-+ Knock: the bell is broken. // «Звонок не работает, стучи.»
++ Knock on the door because the bell is broken. // «Звонок не работает, стучи.»
 ~ Let them know he is there somehow. // True, but the note says how.
 - Take the key from under the doormat. // The key is left for the grandmother.
-x Ring the bell. // The bell does not work.
+x Ring the doorbell to tell them he has arrived. // The bell does not work.
 ^ Звонок не работает, стучи
 ? [cause] What is he asked not to bring, and why?
 + A cake: Masha has baked a pie. // The reason follows the colon in the last line.
-~ Something sweet. // True, but the note is exact.
-- Flowers. // Flowers are not mentioned.
-x Anything at all. // Only the cake is ruled out.
+~ Something sweet: the note mentions dessert. // True, but the note is exact.
+- Flowers: Masha already has a bouquet. // Flowers are not mentioned.
+x Any gift: Masha has asked everyone to come empty-handed. // Only the cake is ruled out.
 ^ не покупай торт: Маша уже испекла пирог
 
 @ Новый год | заметка | New Year
@@ -52,10 +52,10 @@ x Anything at all. // Only the cake is ruled out.
 = After midnight many go out into the street, greet the neighbors, and then go visiting. They go to bed toward morning. On the first of January the towns are empty: the whole country is asleep.
 * ёлка — New Year tree; мандарин — tangerine; провожать — to see off; выступать — to speak (in public); президент — president; бить — to strike; башня — tower; полночь — midnight; пустой — empty; ложиться — to lie down, go to bed; салат — salad; Кремль — the Kremlin
 ? [seq] What do people do at the table before midnight?
-+ See off the old year, from about ten. // «Садятся часов в десять вечера — сначала „провожают“ старый год.»
-~ They sit and eat. // True, but the text gives the occasion a name and a time.
++ They start bidding the old year farewell around ten. // «Садятся часов в десять вечера — сначала „провожают“ старый год.»
+~ They sit down together for a meal at the table. // True, but the text gives the occasion a name and a time.
 - They wish each other happiness and open the champagne. // That happens at midnight itself.
-x They open their presents. // Presents are only said to lie under the tree.
+x They open the gifts they have for each other. // Presents are only said to lie under the tree.
 ^ сначала «провожают» старый год
 ? [detail] When exactly do people exchange good wishes?
 + At midnight, as the clock strikes. // «Ровно в полночь… В эту минуту все желают друг другу счастья.»
@@ -70,7 +70,7 @@ x On the morning of the first. // By then everyone is asleep.
 x Everyone is at work. // The country is asleep.
 ^ Спать ложатся под утро | вся страна спит
 ? [main] What is the text mainly about?
-+ How Russians celebrate, step by step. // After the first sentence, every paragraph follows the order of the celebration.
++ How a Russian New Year celebration unfolds. // After the first sentence, every paragraph follows the order of the celebration.
 ~ The best-loved holiday in Russia and its customs. // True, but that is only the opening statement.
 - Why New Year matters more than all the other holidays. // No reasons and no other holidays are given.
 x How to cook the New Year dishes. // The dishes are listed, not explained.

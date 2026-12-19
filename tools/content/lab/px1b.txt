@@ -9,10 +9,10 @@
 = The first session is free. After that one club costs 1,500 rubles a month, and two clubs 2,500. You can sign up in room 5 from 10:00 to 18:00, except on Sunday. You need to bring a photograph of the child with you.
 * кружок — club, hobby group; рисование — drawing; шахматы — chess; занятие — session; записаться — to sign up; кабинет — room, office; танец — dance
 ? [detail] Which club meets only once a week, and when?
-+ Chess, Saturdays at 11:00. // «Шахматы — только по субботам».
-~ Chess. // True, but the day and the hour are given.
-- Dancing, on Fridays at half past five. // Dancing meets on Wednesdays as well.
-x Drawing. // Drawing meets on Tuesdays and Thursdays.
++ Chess meets at eleven on Saturday mornings. // «Шахматы — только по субботам».
+~ Chess meets just one day a week. // True, but the day and the hour are given.
+- Dancing meets on Fridays at half past five. // Dancing meets on Wednesdays as well.
+x Drawing meets only once each week. // Drawing meets on Tuesdays and Thursdays.
 ^ Шахматы — только по субботам, в 11:00
 ? [num] What does a month cost for a child who goes to both drawing and dancing?
 + 2,500 rubles. // «Два кружка — 2500».
@@ -37,9 +37,9 @@ x Come to room 5 on Sunday. // Sunday is the one day excluded.
 * кастрюля — saucepan; хватить — to be enough; морозилка — freezer; жарить — to fry; греть — to warm up; ветеринар — vet; запретить — to forbid; поливать — to water; через день — every other day; кактус — cactus; трогать — to touch; диван — sofa; забрать — to take away; котлета — cutlet, meat patty; целовать — to kiss (Целую — love, at the end of a note); синий — blue; его — it; их — them
 ? [detail] How should Seryozha look after the plants?
 + Water the balcony flowers every other day; leave the cactus. // «Поливай через день, а кактус не трогай вообще».
-~ Water the flowers on the balcony. // True, but how often, and the exception, are stated.
+~ Water the flowers that are growing on the balcony. // True, but how often, and the exception, are stated.
 - Water the flowers and the cactus every other day. // «Через день» is right for the flowers, but the cactus is not to be touched.
-x Water nothing until Tanya is back. // The balcony flowers are to be watered every other day.
+x Leave all the plants unwatered until Tanya gets back. // The balcony flowers are to be watered every other day.
 ^ Цветы на балконе поливай через день, а кактус не трогай вообще
 ? [cause] Why must the cat not have milk?
 + The vet said no. // «Ветеринар запретил».
@@ -79,15 +79,15 @@ x I'm sorry. // Nothing in the note is an apology.
 x The child never rode it. // The child rode it for a whole summer.
 ^ ребёнок катался одно лето и вырос
 ? [detail] What does a buyer get for 6,000 rubles?
-+ The bicycle and, free, a helmet. // «Шлем отдам бесплатно».
++ The bicycle with a helmet at no extra charge. // «Шлем отдам бесплатно».
 ~ A bicycle the child rode for one summer. // True, but something comes with it.
 - A new bicycle of the same kind from the store. // A new one costs 11,000 in the store.
-x A helmet only. // The helmet is the free extra.
+x Just the helmet that goes with the bicycle. // The helmet is the free extra.
 ^ Шлем отдам бесплатно | Цена 6000 рублей
 ? [detail] How should a buyer get in touch with Oleg?
-+ By phone: he seldom reads messages. // «Звоните, а не пишите».
-~ Not by message. // True, but he says what to do instead.
-- By writing him a message on any day after seven in the evening. // After seven is when the bicycle can be seen; he asks people not to write.
++ Call him because he rarely checks messages. // «Звоните, а не пишите».
+~ Avoid trying to contact him by message. // True, but he says what to do instead.
+- Send him a message after seven on any evening. // After seven is when the bicycle can be seen; he asks people not to write.
 x By going to the store where it was bought. // The store is mentioned only for its price.
 ^ Звоните, а не пишите — сообщения читаю редко
 
@@ -139,10 +139,10 @@ x By 15:40. // «За десять минут до» is before, not after.
 x The day of her appointment. // The day is confirmed, not changed.
 ^ Наш новый адрес — улица Лесная, 14, второй этаж | клиника переехала
 ? [detail] What should she do if she cannot come?
-+ Tell them by Tuesday: call, or reply «НЕТ». // The last day and both ways are given.
++ Call or reply «НЕТ» by Tuesday. // The last day and both ways are given.
 ~ Let the clinic know before her Wednesday appointment. // True, but the message is more exact: by Tuesday.
 - Reply «НЕТ» on Wednesday morning. // Tuesday is the last day.
-x Simply not come. // The clinic asks to be told.
+x Miss the appointment without notifying the clinic. // The clinic asks to be told.
 ^ сообщите нам об этом не позже вторника: позвоните или ответьте на это сообщение словом «НЕТ»
 
 @ Мы переехали! | объявление | We have moved!
@@ -152,10 +152,10 @@ x Simply not come. // The clinic asks to be told.
 = The new store has more room, and we now have a garden section. The opening hours are as before: 9:00 to 20:00, seven days a week. Until the end of March we give every customer a 10% discount: simply show a photograph of this notice at the checkout.
 * покупатель — customer; проспект — avenue; ходьба — walking; напротив — opposite; отдел — section; прежний — as before, former; товар — goods; без выходных — seven days a week; скидка — discount; касса — checkout; магазин — store
 ? [detail] What is new about the store, apart from its address?
-+ More room, and a garden section. // «Больше места, и теперь у нас есть отдел товаров для сада».
-~ It has more room. // True, but something has been added too.
++ It has more space and a new garden section. // «Больше места, и теперь у нас есть отдел товаров для сада».
+~ It has more room than at its old address. // True, but something has been added too.
 - It is bigger and stays open an hour longer. // The hours are «прежние».
-x Nothing but the address. // More room and a new section are named.
+x Everything else is the same as it was before. // More room and a new section are named.
 ^ В новом магазине больше места, и теперь у нас есть отдел товаров для сада | Часы работы прежние
 ? [detail] How does a customer get the discount?
 + Show a photo of this notice at the checkout. // «Просто покажите фотографию этого объявления на кассе».
@@ -249,10 +249,10 @@ x It is large and far from the sea. // It is small and three minutes from the be
 x The teacher has moved to another school and is giving up her students. // She remains Katya's teacher and offers new times.
 ^ меня попросили играть на школьном концерте
 ? [detail] What does the teacher want the family to do now?
-+ Write and say whether Friday at 17:00 or Saturday at 10:00 suits them better. // «Напишите, пожалуйста, какой день вам удобнее».
-~ Choose another day. // True, but the two offers and the way to answer are given.
-- Come on Friday at 10:00. // Ten o'clock is the Saturday time.
-x Pay for the lesson that was missed. // «Платить, конечно, не нужно».
++ Reply with a choice of Friday at five or Saturday at ten. // «Напишите, пожалуйста, какой день вам удобнее».
+~ Let the teacher know which day would suit them better. // True, but the two offers and the way to answer are given.
+- Come to the lesson on Friday at ten in the morning. // Ten o'clock is the Saturday time.
+x Arrange payment for the lesson the family missed. // «Платить, конечно, не нужно».
 ^ Напишите, пожалуйста, какой день вам удобнее | в пятницу в то же время, в 17:00, или в субботу утром в 10:00
 ? [detail] What should Katya work on before the next lesson?
 + The waltz, and not the new piece. // «Пусть Катя пока повторяет вальс, а новую пьесу мы начнём вместе».

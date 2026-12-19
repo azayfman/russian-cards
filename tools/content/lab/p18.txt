@@ -33,7 +33,7 @@ x Nothing: the scarf took all they had. // They bought a cake «на остал�
 x Never: they have given the idea up. // «Мы купим» is a plain promise.
 ^ Перчатки мы купим маме зимой
 ? [main] Which sentence sums the story up best?
-+ The first idea failed, and they found a better fit. // It covers the plan, the obstacle, the new choice and the ending.
++ A failed plan led them to a gift that suited their mother better. // It covers the plan, the obstacle, the new choice and the ending.
 ~ A brother and sister bought their mother a scarf and a cake for her birthday. // All true, but it leaves out the change of plan, which is what the story is about.
 - They chose a scarf because gloves cost too much before the winter sales. // Price stopped one pair and size the other; and the scarf was chosen for its color, not only as a cheaper item.
 x They could not agree on a present and bought only a cake. // They agreed on the scarf and bought both.
@@ -56,7 +56,7 @@ x They could not agree on a present and bought only a cake. // They agreed on th
 x In the children's department. // «В детском отделе скидки нет.»
 ^ скидка на куртки — тридцать процентов
 ? [infer] A customer comes on Saturday with nothing but a bank card. What happens?
-+ Usual prices, and no way to pay. // Two separate rules hit her: the sale ended on Friday, and cards are not accepted.
++ She faces regular prices and cannot pay by card. // Two separate rules hit her: the sale ended on Friday, and cards are not accepted.
 ~ She does not get the sale prices that day. // True, but it is the smaller of her two problems.
 - She can still get the discount if she pays in cash. // Cash solves the payment, not the date: on Saturday prices are normal.
 x She pays less than she would have on Friday. // The opposite: Friday was the last day of lower prices.
@@ -89,10 +89,10 @@ x Twenty percent off. // That is the women's department.
 = No receipt? Show the bank's message about the payment: that is enough.
 * вещь — item, thing; вернуть — to return; в течение — within; чек — receipt; вид — condition, appearance; ярлык — label; след — trace, sign; бельё — underwear; носки — socks (без следов носки: with no signs of wear); наличные — cash; скидка — discount; обменять — to exchange; размер — size; оплата — payment; достаточно — enough
 ? [infer] A customer bought a jacket at seventy percent off, and it turns out to be too small. What can he do?
-+ Exchange it for a bigger size, if there is one. // Discounts above fifty percent: exchange only.
-~ Ask the store for another size. // True, and the rules add that a refund is excluded.
++ Exchange it if a larger size is available. // Discounts above fifty percent: exchange only.
+~ Ask the store about a different size. // True, and the rules add that a refund is excluded.
 - Return it for a refund within fourteen days. // Heavily discounted items are not returnable.
-x Nothing at all. // An exchange is allowed.
+x Keep the jacket because sale items are final. // An exchange is allowed.
 ^ Вещи, купленные со скидкой больше пятидесяти процентов, не возвращаются | Их можно только обменять на другой размер
 ? [infer] A customer has lost her receipt but paid by card. Can she return a dress bought five days ago?
 + Yes: the bank's payment message replaces the receipt. // «Этого достаточно».

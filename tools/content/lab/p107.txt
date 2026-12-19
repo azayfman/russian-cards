@@ -21,10 +21,10 @@ x The director, who telephoned the bank from the airport just in time to cancel 
 x To find out the director's home address and his telephone number. // Nothing of the kind is said.
 ^ Подпись, шрифт и даже привычка директора начинать письма словом «Коллеги» были скопированы точно
 ? [infer] Why did they send the email on a Friday afternoon?
-+ No boss to check with, and a hurried employee. // «Время было выбрано неслучайно».
++ The accountant would be in a hurry with no boss to consult. // «Время было выбрано неслучайно».
 ~ To put the accountant under pressure of time. // True, but the text names three circumstances that worked together.
-- Because banks transfer money faster on Fridays. // Banks are not mentioned.
-x Because the director had asked for Friday. // The director did not write the letter.
+- They thought a Friday transfer would go through the bank faster. // Banks are not mentioned.
+x The director had asked them to send the email on Friday. // The director did not write the letter.
 ^ конец недели, начальник недоступен, сотрудник спешит домой
 ? [vocab] Why is «распоряжение» in quotation marks?
 + The instruction was fake. // She "disobeyed" an order that was never the director's.

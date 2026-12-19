@@ -131,16 +131,16 @@ x A shortage of gas at stations along the highway. // Prices are up; no shortage
 x It is the same as in other regions. // It is three times the average.
 ^ это в три раза больше, чем в среднем по стране
 ? [detail] What two possible causes is the service checking?
-+ A refinery shutdown, or a deal among sellers. // Repairs at the refinery «или… договорённость между продавцами».
-~ The repairs at a refinery. // True, but that is one of the two.
-- Higher taxes and transport costs. // Neither is mentioned.
-x A sudden fall in demand from drivers. // Demand is not discussed.
++ A refinery closure for repairs or collusion among sellers. // Repairs at the refinery «или… договорённость между продавцами».
+~ A shutdown at the refinery and repairs to its equipment. // True, but that is one of the two.
+- Higher fuel taxes and the rising cost of transportation. // Neither is mentioned.
+x A drop in demand and fewer drivers using the highway. // Demand is not discussed.
 ^ связан ли рост цен с ремонтом на крупном нефтеперерабатывающем заводе | или с договорённостью между продавцами
 ? [infer] Why do drivers suspect collusion?
-+ Same day, same amount. // All along the highway at once, by one sum.
-~ Prices rose sharply. // True, but their suspicion rests on how they rose.
-- Small stations told them so. // The small stations say they barely make a profit.
-x The refinery is still working. // It stopped production for a month.
++ Prices rose by the same amount on the same day. // All along the highway at once, by one sum.
+~ Prices rose sharply at stations along the highway. // True, but their suspicion rests on how they rose.
+- The smaller stations told them about an agreement. // The small stations say they barely make a profit.
+x The refinery continued producing fuel throughout the month. // It stopped production for a month.
 ^ цены на всех заправках вдоль трассы поднялись в один и тот же день и на одну и ту же сумму
 
 @ Внимание, эвакуация | объявление | Attention: evacuation
@@ -166,10 +166,10 @@ x By the next day. // They must leave today.
 x To another town. // They stay in the city.
 ^ Они отвезут всех желающих в пункт временного размещения во Дворце спорта
 ? [detail] What should people do before leaving home?
-+ Turn off the gas and power, and shut the windows. // «Отключите газ и электричество и закройте окна».
-~ Get the house ready. // True, but the steps are named.
-- Lock their pets inside. // Pets may be taken along.
-x Leave their documents at home. // Documents are on the list to take.
++ Turn off the gas, switch off the power and close the windows. // «Отключите газ и электричество и закройте окна».
+~ Prepare the house for their absence, then leave the area. // True, but the steps are named.
+- Shut the windows, turn off the gas and lock the pets inside. // Pets may be taken along.
+x Switch off the power, close the windows and leave documents at home. // Documents are on the list to take.
 ^ Перед уходом отключите газ и электричество и закройте окна
 ? [infer] Who is told to call one-one-two?
 + Those who cannot leave home alone. // «Без посторонней помощи».

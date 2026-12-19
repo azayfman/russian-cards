@@ -13,7 +13,7 @@ x Poachers poisoned the water to catch more fish.
 + Nine hundred tons.
 ~ Most of it.
 - A hundred tons.
-x A thousand tons, all of it.
+x The whole thousand tons.
 ! Every tenth ton of a thousand is a hundred recycled, leaving nine hundred. A hundred is what is recycled.
 
 [infer] Компания посадила тысячу деревьев и сообщила об этом во всех газетах. О том, что в том же году она вырубила сто гектаров леса, в газетах не было ни слова.
@@ -37,8 +37,8 @@ x Worried about the state of the river.
 [vocab] Этот вид птиц находится под угрозой исчезновения: в природе осталось меньше ста пар.
 = This species of bird is under threat of extinction: fewer than a hundred pairs remain in the wild.
 ? What is said about the species?
-+ It may die out: very few birds are left.
-~ It has become rare.
++ So few birds remain that the species may disappear.
+~ The species has become rare in the wild.
 - It has already died out completely in the wild.
 x Its numbers are growing again after years of decline.
 ! «Под угрозой исчезновения» is a threat, not a fact accomplished: under a hundred pairs still live.

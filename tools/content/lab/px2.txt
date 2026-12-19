@@ -89,10 +89,10 @@ x There is no bus at all. // A bus is planned from September.
 = The big bread factories are for now holding prices on the plainest kinds, because they receive assistance from the regional budget. But according to the economist Ilya Gromov, this assistance is planned only until the end of the year. "If it is not extended, in January even the cheapest bread will go up," he believes.
 * подорожать — to go up in price; в среднем — on average; пекарня — bakery; мука — flour; урожай — harvest; пшеница — wheat; подешеветь — to get cheaper; перевозка — transport, haulage; тариф — tariff; предприятие — business, enterprise; в отличие от — unlike; развозить — to deliver around; не хватать — to be short of; работник — worker; повышать — to raise; зарплата — wages; хлебозавод — bread factory; сорт — kind, variety; бюджет — budget; рассчитана — planned, designed; продлить — to extend; кроме того — besides; по словам — according to
 ? [main] What explains the rise in bread prices?
-+ Costlier power, daily deliveries and labor, not the price of flour. // The text denies the flour explanation and names the three real ones.
-~ Higher costs of electricity and transport since July. // True, but there is a third cause, wages, and the point that flour is not to blame.
-- A poor harvest that made flour dear. // The harvest was good and flour got cheaper.
-x The end of budget assistance. // The assistance is still being paid; its end is a future risk.
++ Higher electricity, daily delivery and labor costs. // The text denies the flour explanation and names the three real ones.
+~ Higher costs of power and transport since July. // True, but there is a third cause, wages, and the point that flour is not to blame.
+- A poor harvest, which raised the price of flour. // The harvest was good and flour got cheaper.
+x An end to the financial assistance from the budget. // The assistance is still being paid; its end is a future risk.
 ^ Пекарни объясняют это не ценой муки | Главная причина — электричество и перевозки
 ? [cause] Why does transport weigh more on bread than on many other goods?
 + Bread has to be delivered fresh every morning. // «Нельзя привезти один раз в неделю: его развозят… каждое утро».
@@ -101,7 +101,7 @@ x The end of budget assistance. // The assistance is still being paid; its end i
 x Bread comes from other regions. // Nothing says it is brought from far away.
 ^ его развозят по магазинам каждое утро
 ? [cause] Why has the cheapest bread not yet gone up?
-+ The big factories get regional aid, for now. // «Пока держат цены… потому что получают помощь».
++ Regional aid lets the big factories hold prices down for now. // «Пока держат цены… потому что получают помощь».
 ~ The big producers are holding their prices for now. // True, but the text says what allows them to.
 - The big factories pay less for electricity. // Tariffs rose for all businesses.
 x A regional law forbids raising their price. // No such law is mentioned.
@@ -199,10 +199,10 @@ x She thinks it is a modern fake. // Nothing suggests doubt about its age.
 x Building resumes next month, once the dig is over. // The dig goes on at least until fall.
 ^ Мэрия обещает принять решение после окончания раскопок, а они продлятся как минимум до осени
 ? [detail] What kinds of things have been found?
-+ Everyday things, and a tablet with letters. // Pottery, knives, toys, footwear, and the tablet.
++ Everyday objects and a tablet bearing letters. // Pottery, knives, toys, footwear, and the tablet.
 ~ More than three hundred objects in two months. // True, but the question is what kind.
-- Weapons and gold of the kind that points to a rich trading town. // Knives are listed among household things; no gold is mentioned.
-x Only logs from houses. // Three hundred objects were found besides.
+- Weapons and gold suggesting a wealthy trading town. // Knives are listed among household things; no gold is mentioned.
+x Only the logs used to build the old houses. // Three hundred objects were found besides.
 ^ посуда, ножи, детские игрушки, кожаная обувь
 ? [ref] In «Если она подтвердится», what is «она»?
 + The first estimate of the houses' age. // «По первой оценке, им около восьмисот лет. Если она подтвердится…»
@@ -224,10 +224,10 @@ x The leader of the expedition. // Sedova is mentioned later, in another paragra
 = The oldest participant, who ran ten kilometers, was eighty-two.
 * марафон — marathon; несмотря на — in spite of; старт — start; инженер — engineer; обойти — to overtake, beat; прошлогодний — last year's; чемпион — champion; секунда — second; собираться — to intend; добежать — to run to the end; признаться — to admit; спина — back; лидер — leader; физкультура — physical education; обойтись без — to pass without; ограждение — barrier; участник — participant; тротуар — sidewalk; организатор — organizer; извинение — apology; повлиять — to affect; поскольку — since; задержка — delay; одинаковый — the same; всего — only; самому старшему — the oldest; исполнилось — (he) had turned
 ? [infer] What made Akhmetov's win surprising?
-+ A first-timer, not aiming to win, beat the champion. // First marathon, «не собирался выигрывать», and the champion beaten by four seconds.
-~ It was his first marathon. // True, but the report gives two more reasons.
-- He had been injured before the race. // No injury is mentioned.
-x He was the oldest runner. // The oldest participant was eighty-two.
++ He beat the champion in his first marathon without aiming to win. // First marathon, «не собирался выигрывать», and the champion beaten by four seconds.
+~ He won the very first marathon he had ever entered. // True, but the report gives two more reasons.
+- He won despite suffering an injury before the race. // No injury is mentioned.
+x He finished first even though he was the oldest runner in the field. // The oldest participant was eighty-two.
 ^ для которого это был первый марафон в жизни | Я не собирался выигрывать, я хотел просто добежать | Он обошёл прошлогоднего чемпиона
 ? [detail] How did the women's race end?
 + With the same winner as last year. // «Как и год назад».
@@ -277,7 +277,7 @@ x The line is being closed for good. // It is reopening.
 x The line needed repairs. // Repairs are not mentioned.
 ^ перевозчик заявил, что маршрут приносит одни убытки
 ? [infer] Why is Alla Zhukova only partly pleased?
-+ The train is quicker, but runs too early. // Fifty minutes against two hours; shift ends at ten, last train at eight.
++ The faster train leaves too early for her. // Fifty minutes against two hours; shift ends at ten, last train at eight.
 ~ The new schedule does not fit her work hours. // True, but she also explains why she wants the train at all.
 - The ticket is too expensive for her. // She does not mention the price.
 x She prefers the bus. // «Тут и думать нечего» is said in favor of the train.
@@ -349,10 +349,10 @@ x There are fewer books. // Nothing says the stock has shrunk.
 = The trees on the plot had already been cut down last year.
 * иск — lawsuit; добиваться — to seek, strive for; отмена — cancellation; разрешение — permit; участок — plot; застройщик — developer; пустырь — waste ground; граничить — to border; ссылаться — to refer; представить — to present; граница — boundary; общественные слушания — public hearings; вложить — to invest; намерен — intends; апелляция — appeal; чиновник — official; аргумент — argument; устоять — to stand, hold; возмещение — compensation; выдать — to issue; вырубить — to cut down; парк — park; подать апелляцию — to file an appeal; отвечать за — to be responsible for; то есть — that is; тем же — the same; юрист — lawyer; мэрия — mayor's office; изменены — were changed
 ? [main] What did the court decide, and on what ground?
-+ A ban, since the boundary was changed without hearings. // «Границы парка были изменены на плане без обязательных общественных слушаний».
++ The court banned construction because the boundary changed without hearings. // «Границы парка были изменены на плане без обязательных общественных слушаний».
 ~ It sided with the residents against the developer. // True, but the ground of the decision is the essential part.
-- It banned the hotel because the land was bought illegally. // The court's ground concerns the plan, not the purchase.
-x It allowed the building to continue. // It forbade it.
+- It blocked construction because the developer had bought the land illegally. // The court's ground concerns the plan, not the purchase.
+x It allowed the developer to continue building the hotel on the site. // It forbade it.
 ^ Суд согласился с жителями: по его мнению, границы парка были изменены на плане без обязательных общественных слушаний
 ? [infer] What irony does the report point out about a possible compensation claim?
 + The winning residents would pay through the city budget. // «Из городского бюджета — то есть тем же жителям».
@@ -367,10 +367,10 @@ x Nobody would pay anything. // Compensation is called probable if the decision 
 x That the residents cut the trees down themselves. // Nothing suggests this.
 ^ Деревья на участке успели вырубить ещё в прошлом году
 ? [detail] How did each side try to prove its case?
-+ Developer: the 2015 plan; residents: an older map and photos. // Second paragraph.
-~ Each side produced documents. // True, but the text says which.
-- Both sides relied on the same 2015 plan. // The residents brought an older map.
-x Neither side had documents. // Both did.
++ The developer cited the 2015 plan and residents presented an older map and photos. // Second paragraph.
+~ Both the developer and the residents produced documents to support their claims. // True, but the text says which.
+- Both sides relied on the same plan from 2015 to support their case. // The residents brought an older map.
+x Neither the developer nor the residents had documents to support their position. // Both did.
 ^ ссылался на план города 2015 года | Жители представили более старую карту и фотографии
 ? [infer] How final is the decision?
 + Not final: an appeal is coming. // «Намерена подать апелляцию»; «если решение устоит».
@@ -457,8 +457,8 @@ x Students do not want cheaper housing. // Nothing of the kind is said.
 x Students skip lectures to look for rooms. // They are present, but asleep.
 ^ Растёт и число тех, кто работает по вечерам | на утренних лекциях стало больше спящих
 ? [detail] How do students cope with the prices?
-+ Sharing, the suburbs, evening jobs. // Third paragraph.
-~ By finding cheaper rooms in various ways. // True, but the article lists the ways.
-- By moving back to their home towns. // That is not among the ways listed.
-x By living free in the dormitories. // There are far too few places.
++ They share rooms, live farther out and take evening jobs. // Third paragraph.
+~ They look for rooms, trying various ways to keep rent low. // True, but the article lists the ways.
+- They give up their rented rooms and move back to their home towns. // That is not among the ways listed.
+x They move into college dormitories where they can stay for free. // There are far too few places.
 ^ Одни снимают квартиру втроём или вчетвером, другие селятся в пригороде | Растёт и число тех, кто работает по вечерам

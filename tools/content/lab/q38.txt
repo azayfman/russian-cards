@@ -39,17 +39,17 @@ x Five.
 ? How was the second robber caught?
 + When he went to see his mother.
 ~ Some time after the first robber was caught.
-- At once, at the scene.
+- Immediately at the scene.
 x He gave himself up at the police station two days later.
 ! «Сразу» belongs to the first robber. The second was taken «через два дня, когда он пришёл к матери».
 
 [tone] Адвокат сказал, что его клиент «случайно оказался» в чужой квартире в три часа ночи с инструментами в руках. Судья попросил повторить это ещё раз, медленно.
 = The lawyer said that his client "happened to find himself" in someone else's apartment at three in the morning with tools in his hands. The judge asked him to repeat that once more, slowly.
 ? What does the judge's request show?
-+ Dry disbelief: he wants the lawyer to hear how absurd the claim sounds.
-~ Doubt about the lawyer's explanation.
-- He did not hear what was said.
-x He agrees with the lawyer.
++ The judge wants the lawyer to hear how absurd his own claim sounds.
+~ The judge has doubts about the lawyer's explanation.
+- The judge had trouble hearing what the lawyer said.
+x The judge agrees with the account the lawyer has given.
 ! Asking for it «ещё раз, медленно» is not a hearing problem: said slowly, the excuse collapses.
 
 [vocab] Подозреваемого объявили в розыск: его фотографии висят на всех вокзалах.
@@ -73,9 +73,9 @@ x Swindlers avoid people who are tired or frightened, because such people are ca
 [infer] Свидетель сказал, что видел лицо преступника «совершенно ясно». Было два часа ночи, фонарь не горел, а свидетель стоял на другой стороне улицы.
 = The witness said that he saw the criminal's face "perfectly clearly". It was two in the morning, the street lamp was not lit, and the witness was standing on the other side of the street.
 ? What does the second sentence suggest?
-+ His certainty deserves doubt: the conditions made a clear view unlikely.
++ The poor visibility makes his certainty hard to trust.
 ~ It was dark at the time.
-- He was close enough to see every detail.
+- He was standing close enough to see every detail.
 x He was not at the scene at all.
 ! Night, an unlit lamp and the width of the street are listed against «совершенно ясно». He was there, only poorly placed to see.
 
@@ -84,7 +84,7 @@ x He was not at the scene at all.
 ? What is the warning for?
 + To protect people from telephone fraud by telling them how to recognize it and what to do.
 ~ To warn about swindlers.
-- To tell people to change the passwords of their bank accounts at once, before it is too late.
+- To urge people to change their bank account passwords immediately.
 x To announce a new banking rule.
 ! It gives a sign, a request for the password by phone, and an action, hanging up. It is a warning, not a rule for banks.
 

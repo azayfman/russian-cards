@@ -21,9 +21,9 @@ x In everything: the two of them are not at all alike. // The grandmother says h
 x Twenty-five. // Twenty-five is his age in the photograph.
 ^ родился девятого мая 1930 года | в сорок пятом году пришёл домой его отец
 ? [infer] What do we learn about the grandfather's memories?
-+ Prewar peace faded; his father's return stayed vivid. // «Плохо помнил… но хорошо помнил…» sets the two against each other.
++ He recalls his father's return more clearly than life before the war. // «Плохо помнил… но хорошо помнил…» sets the two against each other.
 ~ Some memories of his childhood had faded with the years. // True, but the text says which.
-- He remembered nothing about the war. // He remembered its end very well.
+- He lost all memory of what happened during the war. // He remembered its end very well.
 x He remembered life before the war best of all. // That is what he remembered poorly.
 ^ Он плохо помнил мирную жизнь до войны, но хорошо помнил
 ? [ref] What is «этот мост» in the last sentence?
@@ -33,10 +33,10 @@ x He remembered life before the war best of all. // That is what he remembered p
 x The bridge in the old photograph. // The photograph shows the grandfather, not a bridge.
 ^ Мост, который стоит в центре нашего города, тоже построил он
 ? [tone] What is the feeling of the last paragraph?
-+ Quiet remembrance, kept alive by the bridge. // The fact of his death is followed by «но» and by what still calls him to mind.
++ The bridge quietly keeps the grandfather's memory alive. // The fact of his death is followed by «но» and by what still calls him to mind.
 ~ Sadness that the grandfather has died. // True, but the paragraph does not stop at the loss.
-- Pride in the narrator's own part in the building of the bridge. // The grandfather built it; the narrator only crosses it.
-x Indifference. // «Всегда вспоминаю его» is the opposite.
+- Pride in having helped build the bridge. // The grandfather built it; the narrator only crosses it.
+x Indifference to the bridge and its history. // «Всегда вспоминаю его» is the opposite.
 ^ когда я иду через этот мост, я всегда вспоминаю его
 
 @ Помогите найти человека | объявление | Help find a person
@@ -56,8 +56,8 @@ x Indifference. // «Всегда вспоминаю его» is the opposite.
 ? [infer] Where is it most sensible to look for him first?
 + At the port, where he was heading. // His last known question and his one firm memory, the navy, point to the same place.
 ~ Somewhere near the place he was asking the way to. // True, but the text names it and gives a second reason.
-- At the train station. // He was leaving the station for somewhere else.
-x At home. // He has not come back.
+- At the station where the trains arrive. // He was leaving the station for somewhere else.
+x At the house where he lives. // He has not come back.
 ^ он спрашивал, как попасть в порт | раньше служил на флоте
 ? [detail] Which feature marks him out most surely?
 + The missing finger on his left hand. // It is the one detail that cannot be shared by many people or changed.

@@ -11,9 +11,9 @@
 = The mayor's office promises to double the number of machines by the end of the year.
 * залог — deposit; пластиковый — plastic; напиток — drink; автомат — machine; превзойти ожидания — to exceed expectations; переработка — recycling; берег — bank; прежде — formerly; заметно — noticeably; очиститься — to become clean; неожиданный — unexpected; прибавка — supplement; карманные деньги — spending money; убираться — to be removed; брошенный — dropped, thrown away; критик — critic; окраина — outskirts; чистота — cleanliness; удвоить — to double; пенсионер — retiree; покупая — when buying; вернув — on returning; нашлись — turned up; обратная сторона — the downside
 ? [main] What is the overall assessment of the deposit scheme?
-+ Good for the environment, unfair in its cost. // Success in paragraphs two and three; the critics' point in paragraph four; the promise at the end.
++ It helps the environment but distributes the cost unfairly. // Success in paragraphs two and three; the critics' point in paragraph four; the promise at the end.
 ~ A success that has cleaned the river banks. // True, but the text gives a whole paragraph to its unfairness.
-- The scheme has failed. // Recycling rose from one bottle in ten to eight in ten.
+- It has failed to improve conditions along the river. // Recycling rose from one bottle in ten to eight in ten.
 x The scheme has been abandoned for lack of machines. // More machines are promised.
 ^ Результат превзошёл ожидания | те, кому до автомата далеко, платят за чистоту больше остальных
 ? [infer] Why do people on the outskirts end up paying more?
@@ -35,8 +35,8 @@ x They repair the machines. // Nothing of the kind is said.
 x Twofold, as with the machines. // Doubling refers to the promised number of machines.
 ^ Раньше на переработку попадала каждая десятая бутылка, теперь — восемь из десяти
 ? [detail] How does the deposit work?
-+ A five-ruble deposit, refunded on return. // First paragraph.
++ People get their five-ruble deposit back when they return a bottle. // First paragraph.
 ~ People get money when they return a bottle. // True, but it is their own deposit coming back, which the text spells out.
-- The town pays five rubles out of its own budget for every bottle brought to a machine. // The money returned is the deposit paid at purchase.
+- The town pays five rubles from its own budget for each returned bottle. // The money returned is the deposit paid at purchase.
 x Bottles cost five rubles less if brought back. // The price rises by five rubles at purchase.
 ^ Покупая напиток, человек платит на пять рублей больше; вернув пустую бутылку в автомат, он получает эти деньги обратно

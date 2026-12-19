@@ -17,10 +17,10 @@
 x Farmers are richer than ever. // Many say they cannot remember so hard a year.
 ^ когда зерна много у всех, оно дешевеет | хранить зерно негде
 ? [cause] Why can most farmers not wait for higher prices in spring?
-+ No storage: the elevators are full. // «Рассчитаны на средний урожай и уже заполнены», and they have none of their own.
++ Full grain elevators leave them nowhere to store it. // «Рассчитаны на средний урожай и уже заполнены», and they have none of their own.
 ~ They have nowhere to keep the grain. // True, but the text explains why.
-- Grain spoils within a month. // Spoilage is not mentioned.
-x The government forbids them to keep grain and wait for a better price. // No ban is mentioned.
+- They must sell the grain within a month before it spoils. // Spoilage is not mentioned.
+x Government rules bar them from waiting for a better price. // No ban is mentioned.
 ^ областные элеваторы рассчитаны на средний урожай и уже заполнены
 ? [detail] Who gains from the situation, and why?
 + Large farms, able to store and wait. // They have «и склады, и деньги, чтобы ждать».

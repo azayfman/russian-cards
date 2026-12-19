@@ -37,9 +37,9 @@ x Neutral: a plain note about the consultant's fees.
 [vocab] Семья купила квартиру в ипотеку на двадцать лет.
 = The family bought an apartment on a twenty-year mortgage.
 ? What does «в ипотеку» tell us?
-+ The bank lent them the money, and they will repay it over twenty years.
++ They borrowed from a bank and will repay it over twenty years.
 ~ They did not pay the whole price at once.
-- They are renting the apartment for twenty years.
+- They signed a rental agreement for the apartment for twenty years.
 x They paid the full price in cash.
 ! «Ипотека» is a loan secured on the property. They are owners who repay a bank, not tenants.
 
@@ -49,7 +49,7 @@ x They paid the full price in cash.
 + Prices rose faster than wages.
 ~ Rising wages do not tell the whole story.
 - People complain without reason.
-x Wages fell, and prices fell faster.
+x Prices fell faster than wages did.
 ! «Противоречия нет» announces the explanation, and the two figures supply it. Wages rose; they simply rose less than prices.
 
 [cause] Акции компании упали на десять процентов сразу после того, как она сообщила о прибыли. Прибыль была, но меньше, чем ожидали инвесторы.

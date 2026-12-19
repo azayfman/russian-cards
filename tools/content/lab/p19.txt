@@ -17,16 +17,16 @@
 x There were no flights to Sochi. // They could have flown; it was a question of price.
 ^ билеты на самолёт стоили слишком дорого
 ? [tone] How does Lena feel about the hotel being far from the center?
-+ As an advantage: quiet, near the beach. // «По-моему, это даже лучше» and the two reasons after the colon.
-~ She does not mind it. // True, but she goes further: she says it is better.
++ She likes the peace and the short walk to the beach. // «По-моему, это даже лучше» and the two reasons after the colon.
+~ She is comfortable staying outside the center. // True, but she goes further: she says it is better.
 - She is annoyed that the center is hard to reach. // No complaint is made; she praises the place.
-x She would like the hotel to be much further away from the sea and the noise. // The short walk to the beach is one of the things she likes.
+x She wishes the hotel were farther from the noisy beach. // The short walk to the beach is one of the things she likes.
 ^ По-моему, это даже лучше
 ? [seq] Which outing is behind them, and which is still to come?
-+ Ship behind them; mountains tomorrow. // «Вчера мы плавали на теплоходе, а завтра поедем в горы.»
++ They took the boat trip and will visit the mountains tomorrow. // «Вчера мы плавали на теплоходе, а завтра поедем в горы.»
 ~ They have already been out on a ship on the sea. // True, but the question asks about both outings.
 - They went to the mountains yesterday and will go on a ship tomorrow. // The two are the other way around.
-x They have not left the hotel yet. // They swim, lie on the beach and have been on a ship.
+x Both trips still lie ahead because they have stayed at the hotel. // They swim, lie on the beach and have been on a ship.
 ^ Вчера мы плавали на теплоходе, а завтра поедем в горы
 ? [infer] What makes Lena write «Отпуска всегда мало!»?
 + The vacation ends soon, and Oleg leaves straight after. // Both facts stand in the sentence just before the exclamation.
@@ -61,7 +61,7 @@ x At five in the evening. // Five is when the stay on the island ends.
 + A three-hour wait, and much of the day lost. // The next ship goes «только через три часа».
 ~ They have to wait for the next ship from the pier. // True, but the notice says how long, and that is the warning.
 - They cannot get to the island that day. // There is a later ship.
-x They can simply take another ship from the same pier just half an hour later. // The wait is three hours.
+x They can take another ship from that pier half an hour later. // The wait is three hours.
 ^ следующий теплоход пойдёт только через три часа
 ? [detail] What has to be done today?
 + Pay 500 rubles for lunch at the restaurant door. // Sum, purpose and place are all in the last paragraph.
@@ -97,10 +97,10 @@ x A ride right around the island by ship, with a stop to swim. // Nothing of the
 x He liked it from the first day. // On day one he thought the trip a mistake.
 ^ Игорь говорит, что зря мы сюда поехали | спрашивает у хозяйки, свободен ли наш номер в августе
 ? [infer] What is the «другая причина» for their silence on the way down?
-+ Awe at what they had seen, not the gloom of day one. // The first silence followed a complaint; the second, a view so fine that he forgot his camera.
-~ They were moved by the view. // True, and the phrase sets it against the first day's mood.
-- They had quarreled at the top. // Nothing suggests a quarrel.
-x They were too tired to speak. // Tiredness is not mentioned; beauty is.
++ The view replaced the first day's gloom with awe. // The first silence followed a complaint; the second, a view so fine that he forgot his camera.
+~ The view had made a deep impression on them. // True, and the phrase sets it against the first day's mood.
+- An argument at the top had upset them all. // Nothing suggests a quarrel.
+x The climb had left them too tired to speak. // Tiredness is not mentioned; beauty is.
 ^ Наверху было так красиво, что Игорь забыл сфотографировать | Вниз шли молча, но уже по другой причине
 ? [cause] Why did they walk to the hotel?
 + They had missed the bus. // «Потому что автобус уже ушёл».
@@ -109,10 +109,10 @@ x They were too tired to speak. // Tiredness is not mentioned; beauty is.
 x They wanted to see the town. // They walked because they had to.
 ^ шли пешком целый час, потому что автобус уже ушёл
 ? [infer] What does «из-за стены показалась гора» tell us about the first day?
-+ The mountain was there all along, hidden by the rain. // Only the wall could be seen until the sun came out.
++ Rain had hidden the mountain from view. // Only the wall could be seen until the sun came out.
 ~ The view from the window is better than it first seemed. // True, and the reason it first seemed poor was the weather.
-- The wall was pulled down overnight. // The wall is still there on day three.
-x They changed rooms. // It is the same room they ask about for August.
+- Someone took down the wall during the night. // The wall is still there on day three.
+x They moved to a room with a different view. // It is the same room they ask about for August.
 ^ Утром вышло солнце, и из-за стены показалась гора
 ? [tone] What is the narrator's attitude to Igor?
 + Quietly amused. // «Я молчу», and the dry last sentence: she lets his changing words speak for themselves.

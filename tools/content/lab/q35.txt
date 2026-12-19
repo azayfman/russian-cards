@@ -10,10 +10,10 @@ x Until 15:50, an hour and a half late.
 [infer] В меню написано: «Обслуживание в счёт не включено». Официант был вежлив и всё приносил быстро. Мы оставили на столе десять процентов.
 = The menu says: "Service is not included in the bill." The waiter was polite and brought everything quickly. We left ten percent on the table.
 ? Why did they leave money on the table?
-+ As a tip: service was not charged, and the waiter had earned it.
-~ To thank the waiter.
-- Because the bill was ten percent too low.
-x Because they had no smaller change.
++ They rewarded good service because the bill left out the tip.
+~ They wanted to thank the waiter for his service.
+- They saw that the bill was ten percent too low.
+x They were unable to pay with smaller change.
 ! The menu's note and the praise for the waiter together explain the ten percent. It is not part of the bill.
 
 [cause] Мы выбрали поезд, хотя он идёт на шесть часов дольше самолёта. Дочка боится летать, а в купе она спит всю ночь.
@@ -46,10 +46,10 @@ x Matter-of-fact: it is nothing more than a note of the walking time.
 [seq] Сначала мы сдали багаж, потом прошли паспортный контроль и только в зале ожидания заметили, что рейс отменён.
 = First we checked in our luggage, then went through passport control, and only in the departure lounge did we notice that the flight was canceled.
 ? At what point did they learn the flight was canceled?
-+ After check-in and passport control, in the departure lounge.
++ In the lounge after checking in and clearing passport control.
 ~ Only once they were past passport control.
-- At the check-in desk.
-x Before leaving home.
+- While checking in at the airport before passport control.
+x At home before leaving to catch their flight.
 ! «Только в зале ожидания» places the discovery after both earlier steps.
 
 [vocab] Мы хотели перекусить перед экскурсией, но кафе было закрыто, и пришлось терпеть до обеда.
@@ -73,7 +73,7 @@ x She wants to order more sushi.
 [main] Путешественники бывают двух типов. Одни планируют каждый час и видят всё, что есть в путеводителе. Другие не планируют ничего и видят то, чего в путеводителе нет. Довольны обычно и те и другие — пока не едут вместе.
 = Travelers come in two types. Some plan every hour and see everything that is in the guidebook. Others plan nothing and see what is not in the guidebook. Both are usually content, until they travel together.
 ? What is the main point?
-+ Both ways of traveling work on their own; the trouble starts when they are combined.
++ Each approach to travel works well until the two are combined.
 ~ People travel in different ways.
 - Some travelers plan every hour and see the whole guidebook.
 x Travelers who plan nothing see nothing.

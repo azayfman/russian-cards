@@ -10,9 +10,9 @@
 * сравнивать — to compare; плацебо — placebo; со стороны — from outside; лечить — to treat; относиться — to treat, regard; доказывать — to prove; и так — anyway; случайным образом — at random; настоящий — real; достаться — to fall to, be received; иначе — otherwise; сам того не желая — without wishing to; улучшение — improvement; действующий — effective; разница — difference; случайный — chance, random; препарат — preparation, drug; возлагать надежды — to place hopes; выдержать проверку — to pass a test; неудача — failure; достоинство — merit; больной — sick person, patient; ничем — with nothing; внимательнее — more attentively; как правило — as a rule
 ? [cause] According to the text, why may a patient improve even on a dummy tablet?
 + Belief, closer self-care, and illnesses that pass anyway. // «Он верит в таблетку, внимательнее относится к себе, да и многие болезни проходят сами».
-~ He believes in the tablet and takes more care of himself. // True, but the text adds a third reason: many illnesses pass on their own.
-- Sugar itself has a mild healing effect. // The sugar stands for no treatment at all.
-x The doctors secretly give him real medicine. // Neither doctors nor patients know who gets what.
+~ The patient trusts the pill, pays closer attention and takes better care. // True, but the text adds a third reason: many illnesses pass on their own.
+- The sugar in the tablet, even in small doses, can bring relief. // The sugar stands for no treatment at all.
+x Doctors give real medicine, without telling the patient, in place of the dummy. // Neither doctors nor patients know who gets what.
 ^ Он верит в таблетку, внимательнее относится к себе, да и многие болезни проходят сами
 ? [cause] Why must the doctors not know who receives the real medicine?
 + Unconscious bias toward the "real" group. // «Сам того не желая… увидит улучшение там, где его нет».

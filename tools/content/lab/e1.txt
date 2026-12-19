@@ -189,19 +189,19 @@ x To show that comments tell parents far more than grades. // The example shows 
 ? [infer] What does the survey figure suggest?
 + A comment helps only if read, and many go unread. // «Комментарии не открывает вовсе» follows the remark about a comment «который никто не прочитал».
 ~ A third of the parents in the experimental classes never open the comments. // True, but that is the figure itself; the question is what the columnist draws from it.
-- Most parents are against the experiment. // The survey is about opening the comments, not about opinions of the experiment.
-x Parents read comments more carefully than they read grades. // A third do not open them at all.
+- Most parents oppose the experiment and refuse to read the comments. // The survey is about opening the comments, not about opinions of the experiment.
+x Parents pay more attention to written comments than to grades. // A third do not open them at all.
 ^ треть родителей в экспериментальных классах комментарии не открывает вовсе
 ? [tone] How does the columnist treat the two sides of the debate?
 + Politely skeptical: both are heard, then told they miss the point. // «Мне кажется, обе стороны спорят не о том».
-~ Even-handedly: each side's case is set out fairly. // True, but the writer then sets both aside.
-- With sympathy for the opponents, whose doubts about fourth grade the writer shares. // The writer adopts neither side's argument and defends no return to grades.
-x With open support for the experiment. // The writer doubts it is ready to be extended.
+~ Even-handed: both sides are heard, with a fair account of each. // True, but the writer then sets both aside.
+- Sympathetic to the opponents: the writer, too, worries about fourth grade. // The writer adopts neither side's argument and defends no return to grades.
+x Openly supportive: after hearing both sides, the writer backs the experiment. // The writer doubts it is ready to be extended.
 ^ Мне кажется, обе стороны спорят не о том
 ? [detail] What do the opponents expect to happen in fourth grade?
-+ Grades will come anyway, and the change will be hard. // «В четвёртом классе оценки всё равно появятся, и переход… окажется болезненным».
-~ The children will begin to get grades. // True, but they also predict how hard the change will be.
-- The experiment will go on into fourth grade. // Nothing says so; grades «всё равно появятся».
++ Children will struggle with the switch to grades in fourth grade. // «В четвёртом классе оценки всё равно появятся, и переход… окажется болезненным».
+~ Children will start receiving grades for their work at school. // True, but they also predict how hard the change will be.
+- Children will continue with the same experiment in fourth grade. // Nothing says so; grades «всё равно появятся».
 x The children will at last stop fearing mistakes. // That is what supporters expect of the experiment itself.
 ^ К тому же в четвёртом классе оценки всё равно появятся
 
@@ -247,7 +247,7 @@ x To recommend these resorts to the reader. // The tone throughout is ironic, no
 ^ Тишину там не столько дают, сколько дозируют, как сильное лекарство
 ? [tone] What is the tone of the last sentence, about the receipt?
 + Ironic: paying lets us call what we fear a pleasure. // «Чек убеждает, что это было удовольствие».
-~ Skeptical about what people will pay for. // True, but it misses the form: irony aimed at the buyer's self-deception.
-- Indignant at the companies that profit from silence. // The companies are not blamed; the remark is about the buyers.
-x Admiring of people who can afford such a rest. // Nothing is admired; the buyers are gently mocked.
+~ Skeptical: would anyone really pay for such a rest? // True, but it misses the form: irony aimed at the buyer's self-deception.
+- Indignant: companies are making a profit from silence. // The companies are not blamed; the remark is about the buyers.
+x Admiring: some people can afford the luxury of silence. // Nothing is admired; the buyers are gently mocked.
 ^ чек убеждает, что это было удовольствие

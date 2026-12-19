@@ -50,10 +50,10 @@ x Sasha has lost it. // «Удочку я не потерял».
 x The closing of the university cafeteria for repairs. // It has opened after repairs.
 ^ вдвое меньше, чем в кафе, но в очереди приходится стоять минут двадцать
 ? [cause] Why is the line so long?
-+ Two registers, and more students than expected. // The director's explanation.
-~ The cafeteria was not ready for so many. // True, but she says what is lacking.
-- Every student orders three courses. // The three-course lunch is only the example of the price.
-x Few students want to eat there. // More come than was expected.
++ Two registers serve far more students than expected. // The director's explanation.
+~ The cafeteria underestimated the number of customers. // True, but she says what is lacking.
+- Each student takes time to order a three-course meal. // The three-course lunch is only the example of the price.
+x Very few of the students want to eat in the cafeteria. // More come than was expected.
 ^ касс пока только две, а студентов приходит больше, чем ожидали
 ? [detail] What is promised by November?
 + Two more registers and a separate window. // «Поставить ещё две кассы и открыть отдельное окно».
@@ -159,7 +159,7 @@ x Nothing: he went on driving as badly as before. // Things went better after it
 x He never passed the test. // He passed two months later.
 ^ Через два месяца я сдал экзамен, правда, только со второго раза
 ? [infer] What does the last sentence suggest about his wife?
-+ She was nervous, though she said nothing. // Silence, and a hand on the door handle.
++ She hid her anxiety by staying silent. // Silence, and a hand on the door handle.
 ~ She was quiet during the drive. // True, but the door handle tells us why.
 - She was angry with him and would not speak. // Holding on to the door handle points to fear, not anger.
 x She enjoyed the drive and relaxed. // She held on to the door handle all the way.
@@ -217,7 +217,7 @@ x It stays outdoors on the square. // It moves under a roof, into the old bus de
 x He is still looking for work. // The answer came yesterday.
 ^ меня берут инженером на завод | работу я искал три недели и только вчера получил ответ
 ? [cause] Why will he go to work by bus?
-+ The metro is small, with only two lines. // «Всего две линии, поэтому на работу буду ездить на автобусе».
++ The city's metro has only two lines. // «Всего две линии, поэтому на работу буду ездить на автобусе».
 ~ The metro does not suit the journey he has to make. // True, but he says why: it has only two lines.
 - The bus is quicker than the metro. // Speeds are not compared; forty minutes is simply how long the bus takes.
 x The city has no metro. // It has one, with two lines.

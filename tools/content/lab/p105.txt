@@ -11,10 +11,10 @@
 = Observers note that eight months remain until the council elections, and that a third of the city's voters live in the district across the river.
 * городской совет — city council; проезд — passage; платный — subject to a charge; высказаться — to speak, declare oneself; сторонник — supporter; в кредит — on credit; расплачиваться — to pay off; расчёт — calculation; плата — charge; долг — debt; повышать — to raise; налог — tax; противник — opponent; соединять — to link; небогатый — not well-off; скидка — discount; размер — size; порядок — procedure; определён — determined; в ближайшее время — in the near future; наблюдатель — observer; выборы — elections; избиратель — voter; заречный — across the river; депутат — council member; построен — was built; поддержавший — who supported; отмечать — to note
 ? [main] What is the report about?
-+ A narrow vote for a toll: debt relief against commuters' costs. // The vote, the two cases, and the political risk.
-~ A decision to charge for crossing the new bridge. // True, but the report is about the argument around it.
-- The opening of a new free bridge. // The new bridge is to be tolled; the free one is closed.
-x The mayor's defeat in the city council. // The mayor's side won.
++ A close vote on a bridge toll to pay down debt at commuters' expense. // The vote, the two cases, and the political risk.
+~ A decision to start charging drivers to cross the new bridge. // True, but the report is about the argument around it.
+- The opening of a new bridge that commuters can cross for free. // The new bridge is to be tolled; the free one is closed.
+x A city council vote that defeated the mayor's plan for the bridge. // The mayor's side won.
 ^ «За» высказались четырнадцать депутатов, «против» — одиннадцать | мост построен в кредит | Платить будут те, кто ездит каждый день
 ? [infer] Why do the observers mention the elections?
 + The toll may cost votes where a third of voters live. // Eight months to elections; a third of voters in the affected district.
@@ -23,10 +23,10 @@ x The mayor's defeat in the city council. // The mayor's side won.
 x To show the district's residents cannot vote in city elections. // They are a third of the voters.
 ^ до выборов в совет остаётся восемь месяцев, а в заречном районе живёт треть избирателей города
 ? [infer] How solid is the mayor's promise of a discount?
-+ Vague: no size, no procedure yet. // Both «будут определены „в ближайшее время“».
-~ It is a promise for the future. // True, but the text shows what exactly is missing.
-- Firm: the discount is fifty percent. // No figure is given.
-x Withdrawn. // It has just been made.
++ The amount and the procedure are still unclear. // Both «будут определены „в ближайшее время“».
+~ The mayor has promised a discount in the future. // True, but the text shows what exactly is missing.
+- The mayor has firmly promised a fifty percent discount. // No figure is given.
+x The mayor has withdrawn the promise altogether. // It has just been made.
 ^ Размер скидки и порядок её получения будут определены «в ближайшее время»
 ? [cause] Why, according to Zhdanov, is the toll especially hard on the district across the river?
 + Daily crossings and no free bridge. // Daily drivers, the least well-off, and the free bridge closed.

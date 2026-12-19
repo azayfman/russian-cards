@@ -49,9 +49,9 @@ x Children who love singing. // The choir invites adults.
 ^ Нужны прежде всего мужские голоса
 ? [detail] What are the terms for singing in the choir?
 + There is no fee, but regular attendance is expected. // «Занятия бесплатные, но от участников мы ждём серьёзного отношения».
-~ There is no fee. // True, but something is asked in return.
-- A payment for every rehearsal missed. // The penalty for missing rehearsals is not singing at the concert.
-x A monthly fee. // The sessions are free.
+~ Choir members can attend rehearsals free of charge. // True, but something is asked in return.
+- Singers have to pay a fine for every rehearsal they miss. // The penalty for missing rehearsals is not singing at the concert.
+x Singers have to pay a membership fee each month. // The sessions are free.
 ^ Занятия бесплатные, но от участников мы ждём серьёзного отношения
 ? [purpose] What is the audition for?
 + To place newcomers in a voice group. // «Мы никому не отказываем, а только решаем, в какую группу голосов вас записать».
@@ -86,15 +86,15 @@ x To complain about noise from apartment 47. // Apartment 47 is their own.
 ^ хотим заранее рассказать о наших планах | Понимаем, что это неудобство для всех
 ? [detail] When will the workmen make no noise on a weekday?
 + Before ten, from one to three, and after five. // Work runs from ten to five, with a silent break from one to three.
-~ While small children have their afternoon sleep. // True, but the mornings and evenings are quiet too.
-- Only from one to three. // It is also quiet before ten and after five.
+~ During the afternoon, when small children are asleep. // True, but the mornings and evenings are quiet too.
+- From one to three, with no other quiet hours. // It is also quiet before ten and after five.
 x All day, because the work is done on weekends. // On weekends there is no work at all.
 ^ с десяти утра и заканчивать не позже пяти | С часу до трёх, когда спят маленькие дети, шуметь не будут
 ? [detail] What will the neighbors be spared?
-+ Weekend and holiday work, and debris left behind. // Both are promised.
-~ Noise on weekends and holidays. // True, but they are spared the construction debris too.
++ There will be no work on holidays or weekends and no debris left behind. // Both are promised.
+~ They will be spared construction noise on weekends and holidays. // True, but they are spared the construction debris too.
 - Any noise at all after the first two weeks of work. // Only the noisiest work ends then.
-x Workmen on weekdays. // Weekdays are when the work is done.
+x They will see no workmen in the building on weekdays. // Weekdays are when the work is done.
 ^ В выходные и праздники работ нет совсем | Строительный мусор мы будем вывозить сами
 ? [tone] What is the tone of the letter?
 + Considerate: they try to soften the nuisance. // «Понимаем, что это неудобство»; «не терпите, а сразу звоните нам».
@@ -118,10 +118,10 @@ x Irritated with the neighbors. // The writers thank them for their patience.
 x Nowhere in particular: she was lost and rode about looking for her home. // That is what the driver wrongly supposed.
 ^ собака каждый день ездит к ней «на работу» | проехала четыре остановки и вышла у рынка
 ? [detail] What had the driver supposed before that Sunday, and what was he about to do?
-+ That she was lost; he would take her in. // «Решил, что собака потерялась, и уже хотел забрать её себе».
++ He thought the dog was lost and planned to take her home. // «Решил, что собака потерялась, и уже хотел забрать её себе».
 ~ That the dog was lost and had no owner. // True, but he had also made a plan.
 - That the dog belonged to someone who traded at the market every day. // That is what he learned on Sunday.
-x That the dog was dangerous. // She lay calmly by the door.
+x He thought the dog was dangerous and would keep away. // She lay calmly by the door.
 ^ Водитель решил, что собака потерялась, и уже хотел забрать её себе
 ? [cause] Why does the dog make the journey?
 + She is bored at home. // «Потому что дома ей скучно».
@@ -145,10 +145,10 @@ x He no longer lets her on the bus. // He waits for her.
 = To sum up: they do the work well, but they do not tell the truth about times and try to sell you what you do not need. If you are in no hurry and know how to say "no", you can go to them.
 * мастерская — repair shop; разбить — to smash; экран — screen; обратиться — to go to, turn to; срок — time, deadline; мастер — repairman; аппарат — handset, device; батарея — battery; засомневаться — to begin to doubt; отказаться — to refuse; претензия — complaint; деталь — part; зря — for nothing; итог — summing-up, result; качественно — to a high standard; лишний — unneeded; спешить — to be in a hurry; полторы — one and a half
 ? [main] What is the reviewer's verdict?
-+ Good repairs, but untrue times and needless extras. // «Работу делают качественно, но о сроках говорят неправду и пытаются продать лишнее».
-~ The shop does good work. // True, but the verdict has a second half.
-- The shop is cheap but slow. // The price is not judged; the complaints are about false times and extra sales.
-x The shop does poor work and should be avoided. // «Работу делают качественно… обращаться можно».
++ Good repairs come with false promises about timing and unnecessary extras. // «Работу делают качественно, но о сроках говорят неправду и пытаются продать лишнее».
+~ The shop does a good job on the repairs themselves. // True, but the verdict has a second half.
+- The shop takes a long time over repairs but charges very little. // The price is not judged; the complaints are about false times and extra sales.
+x The shop's work is so poor that customers should avoid it. // «Работу делают качественно… обращаться можно».
 ^ работу делают качественно, но о сроках говорят неправду и пытаются продать лишнее
 ? [cause] Why did she refuse the new battery?
 + Her battery was working fine. // «Я засомневалась, потому что батарея работала нормально».
@@ -184,7 +184,7 @@ x For someone who needs a repair urgently. // The shop is for those who «не �
 x None at all. // Concert tickets are left.
 ^ Остались только билеты на концерт
 ? [detail] What surprised the director?
-+ Six hundred tickets sold, against a usual hundred. // Her own comparison.
++ Ticket sales reached six times the usual hundred. // Her own comparison.
 ~ That so many people wanted to come. // True, but she gives the figures.
 - That only a hundred people bought tickets. // A hundred is the usual Saturday attendance.
 x That the tickets proved too expensive to sell. // They sold out in three days.
@@ -258,9 +258,9 @@ x It is being shut down after a month. // More machines are planned.
 x He bakes twenty kinds of bread. // He bakes six.
 ^ Тесто нельзя торопить
 ? [infer] What do the empty shelves at midday show?
-+ Customers value quality: it all sells. // «Покупатели это понимают».
-~ His bread sells out every day. // True, but he offers it as proof that six good kinds are enough.
-- He bakes too little to make a living and will soon have to close. // Nothing suggests he is struggling.
++ His bread sells out because customers value its quality. // «Покупатели это понимают».
+~ Customers buy all the bread that he bakes each day. // True, but he offers it as proof that six good kinds are enough.
+- He bakes too little to stay in business much longer. // Nothing suggests he is struggling.
 x People do not care for his bread. // It is gone by midday.
 ^ Покупатели это понимают: к полудню полки обычно пустые
 ? [cause] Why does he refuse to bake more?

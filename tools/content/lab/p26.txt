@@ -21,21 +21,21 @@ x Because his daughter needs a new drawing from him for school every single week
 x He had taken lessons as a child and decided, years later, to pick them up again. // He thought childhood was the time to learn, and he had missed it.
 ^ в магазине я зачем-то купил второй — себе
 ? [tone] How did his wife react to the first drawings?
-+ Kindly, though she laughed. // «Смеялась, но добрее, чем я ожидал».
++ She laughed in a friendly way. // «Смеялась, но добрее, чем я ожидал».
 ~ She found them funny. // True, but the comparison is the point.
 - She mocked him and told him to stop. // Her laughter was kind.
-x She admired them. // The drawings were «ужасные».
+x She was impressed by his talent. // The drawings were «ужасные».
 ^ Жена смеялась, но добрее, чем я ожидал
 ? [detail] What unexpected effects does he mention?
-+ Less TV, and better sleep. // Both are in one sentence.
++ He watches less TV and sleeps better. // Both are in one sentence.
 ~ His evenings with the family have changed. // True, but he names the changes.
-- He sleeps much worse now because he draws late into the night. // «Стал лучше спать».
+- Drawing late has made him sleep worse. // «Стал лучше спать».
 x He has given up television entirely. // «Гораздо меньше» is not none at all.
 ^ Телевизор мы стали смотреть гораздо меньше, и, как ни странно, я стал лучше спать
 ? [infer] What does the last paragraph show?
-+ His skill is poor, but the family is fond of it. // The horse came out as a dog and was hung up all the same.
++ His family likes the drawings despite his limited skill. // The horse came out as a dog and was hung up all the same.
 ~ He has not learned to draw horses. // True, but the refrigerator shows how the family feels.
-- His daughter is disappointed in him and has hidden the drawing away. // The drawing is put on display.
+- His daughter is disappointed and has hidden his drawing. // The drawing is put on display.
 x He has become a good artist. // A horse came out as a dog.
 ^ Получилась собака | Мы повесили её на холодильник
 
@@ -52,16 +52,16 @@ x He has become a good artist. // A horse came out as a dog.
 = Olga: Thank you all. Viktor, forgive me, but I have already tried that: we did not speak for a month. I asked my son, as Nina advised. It turned out that he makes videos about our town, and he already has two hundred followers. Now I am asking him to teach me.
 * забрать — to take away; запрет — ban; именно — exactly; оказаться — to turn out; программировать — to program; подросток — teenager; пусть — let; занят — occupied, busy; получше — a bit better; пробовать — to try; советовать — to advise; видео — video; подписчик — follower; научить — to teach
 ? [detail] Whose advice did Olga act on, and what came of it?
-+ Nina's: she asked, and found him doing something worthwhile. // «Спросила сына, как советовала Нина. Оказалось, он делает видео».
-~ Nina's. // True, but the question also asks for the result.
++ Nina's: asking her son revealed that he was making a video. // «Спросила сына, как советовала Нина. Оказалось, он делает видео».
+~ Nina's: Olga talked to her son about his activity. // True, but the question also asks for the result.
 - Pavel's: her son found a job for a month. // Olga does not mention work at all.
 x Viktor's: she took the computer away and it helped. // She had tried that before, with a bad result.
 ^ Спросила сына, как советовала Нина
 ? [infer] What does Olga's reply to Viktor imply?
-+ She tried it already, and it went badly. // «Так я уже пробовала — мы месяц не разговаривали».
++ She had already tried his method with poor results. // «Так я уже пробовала — мы месяц не разговаривали».
 ~ She does not accept Viktor's advice for her son. // True, but she says why.
-- She will try his method next. // She has tried it and rejects it.
-x She is offended by his tone. // «Простите» is polite; her point is practical.
+- She plans to try Viktor's method next. // She has tried it and rejects it.
+x She takes offense at the way he addresses her. // «Простите» is polite; her point is practical.
 ^ так я уже пробовала — мы месяц не разговаривали
 ? [detail] What was the son doing at the computer?
 + Making videos about their town. // «Делает видео о нашем городе, и у него уже двести подписчиков».
@@ -71,9 +71,9 @@ x Playing computer games all day long instead of doing his homework. // No games
 ^ он делает видео о нашем городе
 ? [main] How do the three answers differ?
 + Ban it, ask first, or find him a job. // Take the computer away; ask what he does; let him get a job.
-~ Each gives different advice. // True, but the question is how they differ.
-- All three recommend taking the computer away. // Only Viktor does.
-x All three say to leave the boy alone. // None says that.
+~ The three offer different advice about the boy. // True, but the question is how they differ.
+- They all suggest a ban on using the computer. // Only Viktor does.
+x They agree the boy should be left alone. // None says that.
 ^ Заберите компьютер, и всё | Сначала узнайте, что именно он там делает | Пусть найдёт работу на месяц
 ? [tone] What does Olga's last sentence show?
 + Worry has turned to interest. // «Теперь прошу его научить меня».

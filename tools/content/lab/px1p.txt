@@ -11,10 +11,10 @@
 = Hugs, your Kostya
 * привыкнуть — to get used to; общежитие — dormitory; зато — but then, on the other hand; пешком — on foot; подружиться — to make friends; преподаватель — lecturer; успевать — to manage in time; записывать — to take notes; тетрадь — notebook; готовить — to cook; получаться — to come out, turn out; яичница — fried eggs; сжигать — to burn; постараться — to try; сдать зачёт — to pass a test; обнимать — to hug; свой — one's own (here: his)
 ? [infer] What is the relationship between Kostya and Timur?
-+ Friends who trade help: his notes, Kostya's English. // Timur lends his notes; Kostya helps with English.
++ Friends who exchange Timur's notes for Kostya's help with English. // Timur lends his notes; Kostya helps with English.
 ~ Roommates who have already become friends. // True, but the letter shows what the friendship consists of: help both ways.
-- Timur teaches Kostya mathematics, and Kostya gives nothing back. // Kostya helps him with English.
-x They share a room but hardly speak. // That describes Artyom.
+- Timur helps Kostya with mathematics and receives nothing in return. // Kostya helps him with English.
+x They share a room but spend little time talking to each other. // That describes Artyom.
 ^ Тимур даёт мне свои тетради, а я помогаю ему с английским
 ? [cause] Why does Kostya find mathematics hard?
 + The instructor talks too fast for him. // «Говорит быстро, и я не всегда успеваю записывать».
@@ -52,10 +52,10 @@ x He has a room to himself. // Three share the room.
 = The schedule is not changing: the bus runs every twenty minutes from six in the morning until eleven at night.
 * маршрут — route; ремонт — repair; мост — bridge; вместо — instead of; остановка — stop; рынок — market; больница — hospital; продлиться — to last; обещать — to promise; администрация — administration; недовольный — displeased; ближайший — nearest; зато — on the other hand; пенсионер — pensioner; приходиться — to have to; пересадка — change (of transport); расписание — schedule; победа — victory; из-за ремонта — because of the repairs; больше не — no longer; ходить — to run (of a bus); лето — summer; теперь — now
 ? [main] What is the report mainly about?
-+ A temporary route change, and who gains and loses. // Route, duration and two reactions make up the whole text.
++ A temporary bus detour and its effects on different passengers. // Route, duration and two reactions make up the whole text.
 ~ A change to the route of bus No. 12. // True, but it leaves out that the change is temporary and affects people differently.
 - Bus No. 12 stopped for the summer for bridge repairs. // The bus keeps running, on another street.
-x The building of a new hospital. // The hospital is only a new stop.
+x Plans for a new hospital on the route of bus No. 12. // The hospital is only a new stop.
 ^ С понедельника автобус № 12 меняет маршрут | Осенью, как обещают в городской администрации, двенадцатый вернётся на старый маршрут
 ? [infer] How certain is the return to the old route in the fall?
 + Officials promise it; it is not yet a fact. // «Как обещают в городской администрации» marks whose word it is.
@@ -105,7 +105,7 @@ x Sunday morning, before the rain gets heavy. // The rain begins in the morning 
 x Because there will be ice. // Plus ten degrees is far from freezing.
 ^ после сухой недели первый дождь делает асфальт особенно скользким
 ? [seq] How will Sunday's rain develop?
-+ Light at first, heavier by evening. // «Утром начнётся… к вечеру усилится».
++ It starts light and gets heavier toward evening. // «Утром начнётся… к вечеру усилится».
 ~ It will rain from the morning on. // True, but the forecast also describes the change.
 - It starts heavy in the morning and eases by evening. // The order is reversed.
 x It starts on Saturday night and ends on Sunday morning. // The front arrives at night; the rain begins in the morning.
@@ -144,7 +144,7 @@ x She decided she preferred teaching. // «Пришлось» shows it was not a
 x Her students have all become geologists. // Their professions are not named.
 ^ Я не увидела мир сама, зато мои ученики работают на трёх континентах
 ? [tone] What does her answer about retirement show?
-+ Quiet confidence: she will choose the time. // «Когда устану. Пока не устала».
++ She is confident she can choose her own retirement date. // «Когда устану. Пока не устала».
 ~ She is not planning to retire any time soon. // True, but the short reply also shows her character.
 - She is offended by the question. // The reply is calm and slightly humorous.
 x She is exhausted and about to leave. // «Пока не устала».
@@ -255,8 +255,8 @@ x Come in, the door is here. // No door is involved; the phrase is figurative.
 = "In ten years or so there will be a real forest here," said the architect. "A park is built not for oneself but for the children."
 * бывший — former; завод — factory; открытие — opening; территория — grounds; пустой — empty; торговый центр — shopping center; подпись — signature; мэрия — mayor's office; конкурс — competition; победить — to win; проект — project; кирпичный — brick; труба — chimney; цех — workshop; каток — skating rink; круглый год — all year around; тень — shade; настоящий — real; архитектор — architect; парк — park; теперь — now; лет через десять — in ten years or so
 ? [cause] Why is there a park on the site and not a shopping center?
-+ Residents opposed the center; a competition chose the park. // Two steps: «собрали подписи против», then «победил проект парка».
-~ Residents collected signatures against the center. // True, but it leaves out the competition that actually chose the park.
++ The park won a contest after residents opposed the shopping center. // Two steps: «собрали подписи против», then «победил проект парка».
+~ Residents gathered signatures to oppose the proposed shopping center. // True, but it leaves out the competition that actually chose the park.
 - Because the mayor's office never wanted a shopping center. // The text does not say whose idea the center was; it says residents stopped it.
 x Because the factory owners gave the land for a park. // The owners are not mentioned.
 ^ жители района собрали подписи против | Тогда мэрия объявила конкурс, и победил проект парка
@@ -296,9 +296,9 @@ x Three years. // Three thousand is the number of visitors.
 = I said nothing to the conductor. And in the morning I gave Musya my sausage.
 * случиться — to happen; купе — compartment; пожилой — elderly; чемодан — suitcase; проснуться — to wake up; шум — noise; пол — floor; позвать — to call; проводник — conductor; показаться — to appear; тише — quiet!; животное — animal; вагон — (train) car; оставить — to leave; уметь — to know how; колбаса — sausage; подумать самое плохое — to think the worst; но тут — just then; друг друга — each other; большой — big
 ? [infer] What was in the suitcase?
-+ His old pet, hidden because animals are banned. // A small gray head, a pet's name, fifteen years old, and animals are forbidden in the car.
-~ An animal of some kind. // True, but the details let us say more: it was hidden because of the rule.
-- Something stolen. // That is what the narrator feared before the head appeared.
++ His longtime pet was hidden there because animals were banned. // A small gray head, a pet's name, fifteen years old, and animals are forbidden in the car.
+~ A living animal he had brought with him on the trip. // True, but the details let us say more: it was hidden because of the rule.
+- Something he had stolen and wanted to keep hidden. // That is what the narrator feared before the head appeared.
 x Sausage and bread for the long journey. // The sausage belonged to the narrator.
 ^ из чемодана показалась маленькая серая голова | С животными в этот вагон нельзя
 ? [cause] Why did the old man keep looking at the suitcase earlier?
@@ -476,8 +476,8 @@ x No: she is too young. // The minimum age is sixteen.
 ? [detail] What do volunteers receive?
 + A T-shirt, lunch and a ticket, but no pay. // «Денег мы не платим».
 ~ Some things for their work, though not money. // True, and the notice lists them.
-- A small payment for each day and a T-shirt to keep. // No money is paid.
-x Nothing at all. // Three things are given.
+- A T-shirt to keep, plus a small payment for each day. // No money is paid.
+x No payment, meals or tickets for their work. // Three things are given.
 ^ Каждому — футболка, обед и билет на вечерний концерт | Денег мы не платим
 ? [detail] Which volunteers will work with guests from the sister cities?
 + Those who know a foreign language. // «Волонтёры, знающие иностранный язык».

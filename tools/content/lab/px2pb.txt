@@ -61,7 +61,7 @@ x Vessels carrying ice as cargo. // «Плен» is not cargo.
 = The commission's decisions are taken only unanimously. That is why, as observers note, for the supporters of the ban the absence of an agreement is in effect a victory: until all five agree, the old regime stays in force. The next session is scheduled for the spring in Astrakhan. Meanwhile, according to the Border Service of the FSB, more than 30 tons of illegally caught sturgeon have been seized in the Caspian this year alone.
 * прикаспийский — Caspian, bordering the Caspian; возобновление — resumption; промышленный лов — commercial fishing; осетровые — sturgeon (fish of the sturgeon family); биоресурсы — biological resources; мораторий — moratorium; вылов — catch; осётр — sturgeon; как минимум — at least; инициатор — initiator; пересмотр — review; численность — numbers, population; стабилизироваться — to stabilize; больно бьёт — hits hard; прибрежный — coastal; компенсация — compensation; ВНИРО — VNIRO, the fisheries research institute; филиал — branch; запасы — stocks; икра — caviar; легально — legally; браконьер — poacher; прикрытие — cover; прилавок — (store) counter; квота — quota; публично — publicly; единогласно — unanimously; отсутствие — absence; договорённость — agreement; прежний режим — the old regime, rules; намечена — scheduled; реестр — register; рыбоводных хозяйств — of fish farms; маркировать — to label; партия — batch; происхождение — origin; отложить — to put off; Пограничная служба ФСБ — the Border Service of the FSB; изъять — to seize; т — tons; осетровых пород — of sturgeon species
 ? [main] What is the outcome of the meeting?
-+ No deal, so the sturgeon ban stays in force. // «Завершилось без общего решения, и мораторий… сохраняется».
++ The sturgeon ban continues because no agreement was reached. // «Завершилось без общего решения, и мораторий… сохраняется».
 ~ The commission's session in Baku lasted three full days. // True, but that says nothing of the result.
 - Limited fishing will reopen in the southern Caspian. // That was Iran's proposal, which was not adopted.
 x The ban was lifted for Iran alone. // The ban stays for all.
@@ -120,10 +120,10 @@ x At job fairs held in colleges. // Colleges are named only for literacy lessons
 x They earn more from each transfer than the organizers do. // Nothing compares their pay with the organizers'.
 ^ Многие, как показывают опросы, не понимают, что участвуют в преступлении
 ? [detail] What do opponents of the new article object to?
-+ Mules are tried; the bosses abroad go free. // «Организаторы… находятся за рубежом, остаются безнаказанными».
++ Couriers face trial while the organizers abroad go free. // «Организаторы… находятся за рубежом, остаются безнаказанными».
 ~ The organizers usually live in other countries. // True, but the objection is about who ends up in court.
-- Six years is too light. // No one calls it too light.
-x It does not cover students. // Students are among those it puts on trial.
+- A six-year sentence is too short for this crime. // No one calls it too light.
+x The new provision fails to cover student involvement. // Students are among those it puts on trial.
 ^ под суд в первую очередь попадают сами дропы, а организаторы, которые, как правило, находятся за рубежом, остаются безнаказанными
 ? [purpose] What does Korshunova mean by her comparison with a flood and a bucket?
 + Jailing mules will not stop it. // Easy to jail a student, but the flood keeps coming; she proposes other means.
@@ -153,9 +153,9 @@ x It thinks they are too costly. // Cost is not mentioned.
 = The next meeting of the Central Bank's board of directors on the rate will be held in December. Most of the economists polled expect the rate to stay where it is, and a cut no sooner than the summer.
 * ключевая ставка — key (interest) rate; процентный пункт — percentage point; годовых — a year (of interest); инфляция — inflation; прогноз — forecast; спрос — demand; удовлетворить — to meet, satisfy; заёмщик — borrower; подорожание — rise in price; рыночный — market (adj.); ипотека — mortgage; ежемесячный — monthly; платёж — payment; двухкомнатный — two-room; млн — million; застройщик — (housing) developer; скидка — discount; закладывать в цену — to build into the price; переплачивать — to overpay; метры — square meters; выигравшие — winners; вклад — (bank) deposit; вслед за — following; депозит — deposit; сдача в аренду — renting out; недвижимость — real estate; вложение — investment; совет директоров — board of directors; опрошенный — polled; повышение — increase; Росреестр — Rosreestr, the property registry; сделка — deal; вторичный рынок — resale market; риелтор — realtor; откладывать — to put off; снижение — cut, decrease
 ? [main] What is the article mainly about?
-+ The rate rise: who loses and who gains. // Borrowers pay more, developers offer discounts at a price, depositors win.
++ The winners and losers from the interest rate increase. // Borrowers pay more, developers offer discounts at a price, depositors win.
 ~ Why the Central Bank raised the rate. // True, but the article is mostly about the consequences.
-- How developers are cutting prices. // Developers lower the rate, not the price: the difference goes «в цену квартиры».
+- How developers are lowering prices on new housing. // Developers lower the rate, not the price: the difference goes «в цену квартиры».
 x A fall in deposit rates. // Deposit rates rose.
 ^ Для заёмщиков это означает подорожание кредитов | Есть у решения ЦБ и выигравшие
 ? [num] How does the monthly payment on the Novosibirsk apartment compare with the average wage in the region?
@@ -204,16 +204,16 @@ x The end of mortgages. // Nothing of the kind.
 = The department said that this year the system will also start to be used in mammography.
 * подвести итоги — to take stock; искусственный интеллект — artificial intelligence; рентгеновские снимки — X-rays; лёгкие — lungs; департамент — department; нейросеть — neural network; проанализировать — to analyze; млн — million; подозрительный — suspicious; рентгенолог — radiologist; обнадёживать — to encourage; рак — cancer; стадия — stage; нагрузка — workload; заключение — (medical) report, findings; нововведение — innovation; заведующий отделением — head of a department; преимущество — advantage; опухоль — tumor; шрам — scar; складка — fold; тревога — alarm; экономия — saving; отчёт — report; ответственность — responsibility; категория — category; маммография — mammography; по заказу — commissioned by; разработчик — developer; ложный — false; новшество — innovation; опрос — survey; отказаться — to refuse
 ? [main] What is the article mainly about?
-+ The AI's first year: real gains, and open questions. // Early cancers found and faster reports, but false alarms and an unsolved legal question.
++ The benefits and remaining uncertainties after a year of using AI. // Early cancers found and faster reports, but false alarms and an unsolved legal question.
 ~ How many X-rays the network checked in a year. // True, but that is one result.
 - A plan to replace radiologists with a neural network. // Every marked X-ray is still studied by a doctor.
 x A rise in lung cancer among Moscow residents last year. // No rise is reported; the 400 cases were found early, not newly arisen.
 ^ подвели итоги года работы системы искусственного интеллекта | Есть и вопрос, на который пока нет ясного ответа
 ? [num] About how many X-rays did the network mark as suspicious?
-+ About 60,000. // 3% of 2 million.
++ About sixty thousand. // 3% of 2 million.
 ~ A small share of them. // True, but the share is given: 3%.
-- About 400. // 400 is the number of early cancers found.
-x About 2 million. // That is the total number analyzed.
+- About four hundred. // 400 is the number of early cancers found.
+x About two million. // That is the total number analyzed.
 ^ проанализировала около 2 млн снимков и отметила как подозрительные примерно 3% из них
 ? [detail] What does Lukin see as the system's main advantage?
 + It never gets tired. // «Нейросеть не устаёт, и это её главное преимущество».

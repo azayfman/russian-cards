@@ -9,7 +9,7 @@
 = It would be naive to call for a return to the washtub. But it is worth admitting that free time is not a remainder that forms by itself when the tasks are done. Tasks are never done. Free time has to be scheduled, like a meeting, and defended, like a frontier, among other things from the devices that were bought in order to give it to us.
 * изобретение — invention; освободить — to free; избавить — to spare, rid; навигатор — GPS (car navigator); необходимость — need; сложить — to add up; сберечь — to save; пустяк — trifle; ругать — to blame, curse; жертва — victim; неверный — wrong; недостаточный — insufficient; приучать — to accustom; мгновенно — instantly; едва — hardly, as soon as; норма — norm; нарушение — breach; итог — result; помещаться — to fit; загруженность — busyness, workload; производительность — productivity; прабабушка — great-grandmother; судя по — judging by; крыльцо — porch; нажатие — press; наивно — naive; призывать — to call for; корыто — washtub; остаток — remainder; образоваться — to form; назначать — to schedule, set; устройство — device
 ? [main] What is the essay's central thesis?
-+ Saved time feeds new demands; guard leisure. // The mechanism is in the second paragraph, the consequence in the last.
++ We must protect leisure as new demands absorb time saved. // The mechanism is in the second paragraph, the consequence in the last.
 ~ Technology does not give us the free time that it promises. // True, but it states the puzzle without the author's explanation or remedy.
 - We waste all the saved time on phones and trifles. // The author calls this explanation pleasant but insufficient.
 x We should give up modern appliances. // «Было бы наивно призывать вернуться к корыту».
@@ -50,16 +50,16 @@ x Productivity and busyness move in opposite directions. // The essay says they 
 = The trouble is not the figure but the fact that decisions are made by it. If a benefit, a fine or the cost of housing "for the average citizen" is calculated from the average wage, then it is calculated for a person who does not exist. The real citizen, living on the median, learns of his prosperity from the news and, naturally, does not believe it. And distrust of one figure is easily transferred to all the others, including those that would be worth believing.
 * квартал — quarter (of a year); ведомство — office, agency; редакция — editorial office; искренний — sincere; средняя арифметическая — arithmetic mean; перевешивать — to outweigh; кассир — cashier; миллиардер — billionaire; доход — income; присутствующий — person present; медиана — median; ровно — exactly; четверть — a quarter; публиковать — to publish; шрифт — print, type; обвинить — to accuse; лукавство — disingenuousness, guile; скрывать — to hide; пресс-релиз — press release; усилие — effort; привычка — habit; беда — trouble; пособие — benefit; штраф — fine; гражданин — citizen; рассчитывать — to calculate; благополучие — prosperity; естественно — naturally; недоверие — distrust; переноситься — to be transferred; банк — bank; правы — (are) right; называя — calling
 ? [main] What is the editor's main point?
-+ The average misleads, and decisions based on it breed distrust. // The mechanism of the mean, then the harm in the last paragraph.
++ Decisions based on a misleading average undermine trust. // The mechanism of the mean, then the harm in the last paragraph.
 ~ The average wage misleads about what people earn. // True, but the column's weight falls on the consequences.
 - The statistical office deliberately lies about wages. // The author rejects this: no one needs to hide anything.
 x Readers who complain do not understand statistics. // The author says both sides are right.
 ^ Беда не в цифре, а в том, что по ней принимают решения | недоверие к одной цифре легко переносится на все остальные
 ? [purpose] What is the function of the billionaire example?
-+ One huge income lifts the mean, but no one gets richer. // «Ни один учитель не станет богаче».
++ To show how one income can raise the mean without enriching anyone else. // «Ни один учитель не станет богаче».
 ~ To explain how an average is calculated from incomes. // True, but the example targets one property of it.
-- To criticize billionaires' wealth. // The example is arithmetical, not moral.
-x To show that teachers are badly paid. // Their pay is not the subject; the arithmetic is.
+- To criticize how much wealth a single billionaire can accumulate. // The example is arithmetical, not moral.
+x To show how little teachers earn compared with the rich. // Their pay is not the subject; the arithmetic is.
 ^ средний доход присутствующих вырастет в тысячи раз, хотя ни один учитель не станет богаче
 ? [infer] What does the author mean by «дело проще и хуже»?
 + A habit misleads with no effort. // «Ложь требует усилий, а привычка не требует»: no plot is needed, and nothing to expose.
@@ -68,14 +68,14 @@ x To show that teachers are badly paid. // Their pay is not the subject; the ari
 x The statisticians do not know about the median. // They «прекрасно знают».
 ^ Ложь требует усилий, а привычка не требует
 ? [tone] What is the tone of «мелким шрифтом и на двадцатой странице»?
-+ Dry irony: public, but buried. // «Её тоже публикуют, но…»
-~ Critical of how the median is presented. // True, but the criticism takes the form of irony.
++ Dryly ironic: the figures are public but hard to find. // «Её тоже публикуют, но…»
+~ Critical: the office gives the median too little prominence. // True, but the criticism takes the form of irony.
 - Approving: the office is thorough. // «Но» turns the remark against the office.
 x Angry: the office is accused of hiding the truth. // The very next sentences decline to accuse: «Было бы легко обвинить… дело проще и хуже».
 ^ Её тоже публикуют, но мелким шрифтом и на двадцатой странице
 ? [infer] Who is the «человек, которого не существует»?
-+ The mean-wage citizen, who barely exists. // Benefits and fines are calculated «от средней зарплаты», though hardly anyone earns it.
-~ The average citizen of official calculations. // True, but the text says why he is unreal.
++ A person earning the exact mean wage is rare in real life. // Benefits and fines are calculated «от средней зарплаты», though hardly anyone earns it.
+~ A citizen representing the average in official calculations. // True, but the text says why he is unreal.
 - The billionaire in the room. // He is a thought experiment in another paragraph.
 x The reader who writes to the editors. // That reader is the real citizen living on the median.
 ^ то рассчитывают их для человека, которого не существует
@@ -97,10 +97,10 @@ x The reader who writes to the editors. // That reader is the real citizen livin
 x Every foreign word enriches the language. // The jargon examples «не обогащают язык».
 ^ Язык действительно не страдает от заимствований | Они проводят границу: кто понял — свой, кто не понял — посторонний
 ? [infer] What does «ошибаются в диагнозе, но чувствуют настоящую боль» say about the purists?
-+ Wrong cause, real problem. // The pain is the loss of mutual understanding, not the death of the language.
++ They recognize a real problem but misidentify the cause. // The pain is the loss of mutual understanding, not the death of the language.
 ~ They are partly right about the problem. // True, but the sentence says exactly which part.
 - They are right on every point. // «Ошибаются в диагнозе».
-x Their complaints are a passing fashion and can safely be dismissed out of hand. // «Отмахнуться… было бы слишком легко».
+x Their concerns are a passing fashion that can be dismissed. // «Отмахнуться… было бы слишком легко».
 ^ Они ошибаются в диагнозе, но чувствуют настоящую боль
 ? [infer] What separates «компьютер» from «заапрувить» in the author's view?
 + One met a need; one is a badge. // «Называл вещь, которой раньше не было» against «„утвердить“ никуда не делось».
@@ -115,7 +115,7 @@ x The first sounds more Russian. // The author says sound is not the issue.
 x They ban the wrong words and need a longer list. // No list of words would help, by the author's argument.
 ^ они запрещают слова списком, а дело не в словах
 ? [purpose] Why does the first paragraph end with «казалось бы»?
-+ To prepare the turn: «И всё же». // It signals that the easy dismissal of the purists is about to be questioned.
++ To set up the change of direction in «И всё же». // It signals that the easy dismissal of the purists is about to be questioned.
 ~ To soften the claim. // True, but its job is to prepare the turn in the argument.
 - To show the author has no opinion. // The essay argues a clear position.
 x To agree fully that the question is closed. // «И всё же» reopens it.
@@ -185,16 +185,16 @@ x People should simply trust experts. // The author sets that appeal aside as re
 x Because specialists are trained to hide their views. // Their hesitation is honesty, not concealment.
 ^ сомнение приходит вместе с опытом, и новичок от него свободен
 ? [tone] How does the author judge the public's habit of choosing by outward signs?
-+ With understanding: a sensible shortcut, with a cost. // «Это не глупость, а экономия… Но у такой экономии есть цена».
++ As a reasonable shortcut, though one that carries a cost. // «Это не глупость, а экономия… Но у такой экономии есть цена».
 ~ As understandable, given how hard checking is. // True, but the author adds at once that it has a price.
-- As plain stupidity. // «Это не глупость».
-x As the best method available, and one that costs honest specialists nothing. // Its price is that honest specialists lose.
+- As foolish behavior that has no rational basis. // «Это не глупость».
+x As the best method, with no cost to honest specialists. // Its price is that honest specialists lose.
 ^ Это не глупость, а экономия | Но у такой экономии есть цена
 ? [vocab] What does «гладкость — свойство речи, а не истины» mean?
-+ Fluency proves skill, not truth. // It explains why smooth answers should put us on guard.
-~ Good speakers are not always right. // True, but the sentence makes a sharper point about what fluency is evidence of.
-- Truth can never be expressed clearly. // The author says truth usually has reservations, not that it must be obscure.
-x Smooth speakers are usually liars. // Unreliability, not lying, is the charge.
++ Speaking fluently shows verbal skill without proving a claim. // It explains why smooth answers should put us on guard.
+~ A good speaker can sometimes be mistaken. // True, but the sentence makes a sharper point about what fluency is evidence of.
+- The truth can never be stated in clear language. // The author says truth usually has reservations, not that it must be obscure.
+x A person who speaks smoothly is usually lying. // Unreliability, not lying, is the charge.
 ^ Гладкость — свойство речи, а не истины
 ? [infer] Which speaker would the author be most inclined to trust?
 + One whose answer is full of reservations. // «Чем их больше, тем вероятнее, что говорящий действительно смотрел».

@@ -31,16 +31,16 @@ x Icebreakers keep it open.
 + Seven.
 ~ More than five.
 - Five.
-x Two, both of them by sea.
+x Two maritime neighbors.
 ! «Ещё с двумя» adds two to the five. Five counts only the land borders.
 
 [tone] На картах обеих стран эти горы закра'шены своим цветом. Картографы, видимо, единственные, кто уже решил этот спор, — причём дважды.
 = On the maps of both countries these mountains are colored in each one's own color. The map-makers, it seems, are the only people who have already settled this dispute, and twice over at that.
 ? What is the tone of the second sentence?
-+ Ironic: each side has "settled" the dispute in its own favor, so nothing is settled.
-~ Skeptical.
++ Ironic: each side's map settles the dispute only in its own favor.
+~ Skeptical: the maps cast doubt on any claim of a settlement.
 - Approving: the map-makers have found a solution.
-x Neutral: a fact about maps.
+x Neutral: the writer describes what the maps show.
 ! «Причём дважды» is the joke: two opposite solutions amount to none.
 
 [vocab] Река делит город на две части: на правом берегу старый центр, на левом — заводы.
@@ -66,6 +66,6 @@ x Countries should stop extracting oil.
 ? How many hours ahead of Moscow is Vladivostok?
 + Seven.
 ~ Several.
-- Nine, the hours of the flight.
+- Nine hours.
 x Seventeen.
 ! Eight plus nine is five in the afternoon in Moscow, and midnight in Vladivostok is seven hours later. Nine is the length of the flight; seventeen is the Moscow time at landing.

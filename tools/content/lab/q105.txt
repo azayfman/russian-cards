@@ -1,10 +1,10 @@
 [infer] В понедельник министр заявил, что не собирается уходить в отставку. В сре'ду президент «принял его отставку».
 = On Monday the minister stated that he had no intention of resigning. On Wednesday the president "accepted his resignation".
 ? What most probably happened?
-+ The minister was removed, and the official wording presented it as his own decision.
++ His apparent resignation likely concealed a dismissal.
 ~ The minister left his post two days after denying he would.
 - The minister changed his mind and chose to leave.
-x The minister kept his post.
+x The minister remained in office despite the rumors.
 ! The quotation marks around «принял его отставку» signal a formula. Two days after a firm denial, a free choice is unlikely.
 
 [num] В парламенте триста депутатов. Чтобы принять закон, нужно больше половины всех голосов. За закон проголосовали сто пятьдесят человек.
@@ -55,10 +55,10 @@ x With no rise at all.
 [detail] Договор вступит в силу после того, как его одобрят парламенты обеих стран. Парламент первой сделал это вчера; во второй голосование назначено на осень.
 = The treaty will come into force after it has been approved by the parliaments of both countries. The parliament of the first did so yesterday; in the second the vote is set for the fall.
 ? What is the treaty's present status?
-+ Not yet in force: it still awaits the second parliament's vote.
-~ Half-way to coming into force.
-- In force since yesterday.
-x Rejected by the second parliament.
++ The treaty needs a vote in the second parliament before it takes effect.
+~ The treaty has made it partway through the approval process.
+- The treaty has been in force since the vote yesterday.
+x The second parliament voted against approving the treaty.
 ! Both parliaments must approve. One has; the other votes in the fall.
 
 [infer] На выборы пришло тридцать процентов избирателей. Победитель получил шестьдесят процентов голосов и сказал, что его поддерживает большинство народа.

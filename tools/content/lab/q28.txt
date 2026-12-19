@@ -12,7 +12,7 @@ x The traffic light at the intersection was out of order that morning.
 ? How long does the journey take on a Friday evening?
 + About four hours.
 ~ Much longer than usual.
-- Two hours, as on other days.
+- The usual two hours.
 x One hour.
 ! «В два раза больше» doubles the usual two hours. Two hours is the ordinary time.
 
@@ -37,7 +37,7 @@ x Five hundred rubles for every hour of driving.
 [seq] Сначала я услышал странный звук, потом загорелась красная лампочка, и через минуту машина остановилась посреди дороги. Эвакуатор приехал только через два часа.
 = First I heard a strange noise, then a red light came on, and a minute later the car stopped in the middle of the road. The tow truck arrived only two hours later.
 ? What was the first sign of trouble?
-+ An unusual noise, before any warning light.
++ The car made an odd noise before any warning light appeared.
 ~ Something went wrong with the car while he was driving.
 - A red warning light.
 x The arrival of the tow truck two hours later.
@@ -47,9 +47,9 @@ x The arrival of the tow truck two hours later.
 = "You're an hour late again!" "It's not my fault, there was an accident on the bridge." "Strange. Last week there was an accident too, and on the bridge too."
 ? What does the last remark express?
 + Ironic disbelief: the same excuse has been used before.
-~ Doubt.
-- Surprise at an unlucky coincidence that could happen to anyone.
-x Sympathy for the driver.
+~ Doubt: the speaker is unsure about the driver's explanation.
+- Surprise: the same misfortune has struck again.
+x Sympathy: the speaker feels sorry for the driver.
 ! «Странно» is said with a straight face, but repeating «тоже… и тоже» shows that the speaker takes the excuse for an invention.
 
 [vocab] Наша старая машина окончательно вышла из строя. Мастер сказал, что ремонтировать её дороже, чем купить другую.
@@ -73,10 +73,10 @@ x The father should simply stop lending her the car.
 [main] Камеры на дорогах многие считают способом собирать деньги. Однако там, где их поставили, число аварий за год стало меньше на треть. Водители не стали лучше — они просто осторо'жнее там, где на них смотрят.
 = Many people regard road cameras as a way of collecting money. However, where they have been installed the number of accidents fell by a third within a year. Drivers have not become better: they are simply more careful where they are being watched.
 ? What is the main point?
-+ Whatever people think of the fines, cameras cut accidents by making drivers careful where they are watched.
-~ Road cameras reduce the number of accidents.
-- Road cameras are merely a way of collecting money.
-x Cameras have turned people into better drivers.
++ Drivers take care near cameras and cause fewer accidents despite disputes over fines.
+~ Installing road cameras brings down the number of accidents.
+- Road cameras serve only to collect money from drivers.
+x Road cameras have improved the way people drive everywhere.
 ! «Однако» answers the popular view with a figure, and the last sentence explains the mechanism while denying that drivers improved.
 
 [detail] Грузовик врезался в автобус, который стоял на остановке. Водитель грузовика не пострадал, а из автобуса двух человек увезли в больницу.

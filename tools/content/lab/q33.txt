@@ -10,7 +10,7 @@ x They have refused all contact.
 [detail] При взрыве в торговом центре пострадали семь человек. Погибших нет. Ответственность за взрыв пока никто на себя не взял.
 = Seven people were hurt in the explosion at the shopping center. No one was killed. So far no one has claimed responsibility for the explosion.
 ? What is known about who was behind the explosion?
-+ Nothing yet: nobody has claimed it.
++ No one has taken responsibility for it yet.
 ~ The report names no one.
 - A group has already claimed responsibility.
 x Seven people have been arrested for it.
@@ -19,10 +19,10 @@ x Seven people have been arrested for it.
 [cause] Нападение удалось предотвратить не благодаря камерам, а благодаря продавщице: она заметила, что кто-то оставил сумку у входа, и позвонила в полицию.
 = The attack was prevented not thanks to the cameras but thanks to a saleswoman: she noticed that someone had left a bag by the entrance, and called the police.
 ? What prevented the attack?
-+ A saleswoman's alertness: she spotted the bag and raised the alarm.
++ A saleswoman spotted the bag and alerted others.
 ~ Someone's quick reaction.
-- The security cameras.
-x A police patrol that happened to pass.
+- Cameras recorded what was happening in the store.
+x A police patrol happened to be passing the store.
 ! «Не благодаря камерам, а благодаря продавщице» corrects the natural guess. The police came because she called.
 
 [num] В здании было сорок заложников. Утром отпустили десять женщин, днём — ещё пять человек, которым была нужна помощь врача.
@@ -37,7 +37,7 @@ x Fifteen, the ones let go.
 [vocab] Кто-то позвонил в школу и сообщил о бомбе. Детей вывели на улицу, здание проверили. Тревога оказалась ложной.
 = Someone telephoned the school and reported a bomb. The children were taken outside, and the building was checked. The alarm proved false.
 ? What does «тревога оказалась ложной» tell us?
-+ No bomb was found: the warning was untrue.
++ The warning was false and no bomb turned up.
 ~ The children were in no real danger after all.
 - The bomb was found in time and made safe by specialists.
 x The alarm system was broken.
@@ -55,8 +55,8 @@ x The arrival of the police.
 [tone] — Вы боитесь летать после всего этого? — Боюсь. Но ещё больше я боюсь, что из-за страха перестану жить так, как хочу. Поэтому завтра лечу.
 = "Are you afraid to fly after all this?" "I am. But I am even more afraid that out of fear I will stop living the way I want. So I am flying tomorrow."
 ? How would you describe the speaker's attitude?
-+ Resolute: fear admitted, then overruled.
-~ Brave.
++ Resolute: the speaker refuses to give in to fear.
+~ Brave: the speaker is willing to face a frightening situation.
 - Carefree: the speaker feels no fear of flying at all.
 x Resigned: the speaker has given up flying altogether out of fear.
 ! «Боюсь» is said plainly, and «поэтому завтра лечу» is the decision taken in spite of it.
@@ -64,7 +64,7 @@ x Resigned: the speaker has given up flying altogether out of fear.
 [infer] Представитель полиции сказал, что «ситуация под контро'лем». Однако жителей соседних домов попросили не подходить к окнам.
 = A police spokesman said that "the situation is under control". However, residents of the neighboring houses were asked not to go near their windows.
 ? What does the second sentence suggest?
-+ The danger is not over, whatever the reassuring formula says.
++ The official reassurance may conceal a continuing danger.
 ~ The police are being careful.
 - The incident has been fully resolved.
 x The residents have been evacuated.
@@ -73,7 +73,7 @@ x The residents have been evacuated.
 [main] Борьба с терроризмом — это не только спецоперации. Гораздо чаще нападения предотвращают заранее: кто-то заметил странное письмо, кто-то сообщил о подозрительной машине. О таких случаях газеты обычно не пишут.
 = The fight against terrorism is not only special operations. Far more often attacks are prevented in advance: someone noticed a strange letter, someone reported a suspicious car. The newspapers do not usually write about such cases.
 ? What is the main point?
-+ Most attacks are stopped quietly beforehand by ordinary watchfulness, and so go unreported.
++ Everyday vigilance quietly prevents most attacks before they make the news.
 ~ Fighting terrorism involves more than special operations.
 - Special operations with weapons and helicopters are the main way of fighting terrorism.
 x Newspapers exaggerate the terrorist threat.

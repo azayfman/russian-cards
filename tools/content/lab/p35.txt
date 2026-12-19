@@ -74,14 +74,14 @@ x She didn't mind the delay. // The silence was a heavy one.
 x She had laughed every day until then. // «Впервые за неделю».
 ^ жена впервые за неделю смеялась
 ? [detail] How did they choose where to go?
-+ They didn't: they took the first bus without looking. // «Даже не посмотрев, куда он идёт».
++ They boarded the first bus without checking its destination. // «Даже не посмотрев, куда он идёт».
 ~ They wanted to avoid eight hours in the lounge. // True, but that is why they left the airport, not how they chose where to go.
 - They picked the town from their guidebook. // It was in none of their plans.
-x The café owner invited them. // They met him only after arriving.
+x They accepted an invitation from the owner of a café. // They met him only after arriving.
 ^ мы сели в первый автобус, даже не посмотрев, куда он идёт
 ? [infer] What made the town memorable, by the narrator's account?
-+ Simple things: the market, the fish, the cats, the laughter. // It had no museums or sights at all.
++ Everyday pleasures like the market and the laughter over fish and cats. // It had no museums or sights at all.
 ~ The café where the owner fried the fish himself. // True, but that is one part of the day; the cats and his wife's laughter count too.
-- Its famous museums. // «Ни музеев, ни достопримечательностей».
+- Visits to the famous museums described in the guidebook. // «Ни музеев, ни достопримечательностей».
 x A long talk with the café owner about the town's history. // They shared no language.
 ^ Там не оказалось ни музеев, ни достопримечательностей — только рынок, старый порт и кафе

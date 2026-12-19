@@ -22,7 +22,7 @@ x They have a free half hour after class, which is enough to get to the store.
 + 120.
 ~ More than a hundred.
 - 30.
-x 12, one for each squad.
+x Twelve in all.
 ! Four platoons times three squads times ten men is 120. Thirty is one platoon; twelve is the number of squads, not of men.
 
 [cause] Стрельбу сегодня закончили рано: после обеда начался сильный дождь, и на полигоне стало темно.
@@ -120,7 +120,7 @@ x The sergeant wrote to her.
 ? Between reveille and lights-out, how many hours are not free time?
 + Fourteen.
 ~ Most of the day.
-- Sixteen, from six to ten.
+- Sixteen hours.
 x Ten.
 ! From six in the morning to ten at night is sixteen hours; two free hours leave fourteen.
 
@@ -154,10 +154,10 @@ x Lunch.
 [tone] — Рядовой Иванов, почему вы опоздали? — Автобус ушёл, товарищ капитан. — Автобус ушёл вовремя. Это вы пришли поздно.
 = "Private Ivanov, why are you late?" "The bus left, Comrade Captain." "The bus left on time. It is you who came late."
 ? What is the captain doing in his reply?
-+ Turning the excuse around: the fault is the soldier's, not the bus's.
-~ Rejecting the excuse.
-- Agreeing that the bus was to blame and letting the whole matter drop at once.
-x Asking where the bus went.
++ He turns the excuse around by blaming the soldier for missing the bus.
+~ He dismisses the explanation that the soldier gives him.
+- He accepts the explanation and blames the bus for the delay.
+x He asks the soldier to explain where the bus went.
 ! He repeats «автобус ушёл» and adds «вовремя», then names the real cause with «это вы».
 
 [ref] Капитан дал сержанту карту и сказал, что тот должен вернуть её вечером.
@@ -166,7 +166,7 @@ x Asking where the bus went.
 + The sergeant.
 ~ Someone in the army.
 - The captain who gave it.
-x Both of them, together.
+x The two of them together.
 ! «Тот» points to the person mentioned second, the sergeant; the captain is the one who lent it.
 
 [vocab] Мой брат служит по контракту уже пять лет и уходить не собирается.
@@ -193,5 +193,5 @@ x Soldiers do whatever they feel like.
 + They are getting ready for the general's visit.
 ~ Someone is coming.
 - The tanks are broken.
-x There is firing on the range today, and the tanks are needed.
+x The tanks are needed on the firing range today.
 ! The last sentence is placed there to explain the first: no firing, a day of washing, a general tomorrow.

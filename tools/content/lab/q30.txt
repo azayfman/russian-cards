@@ -48,7 +48,7 @@ x Indifferent.
 ? What was the first symptom?
 + A sore throat.
 ~ Something he noticed in the morning.
-- A fever, by lunchtime.
+- A fever by lunchtime.
 x A cough.
 ! «Утром… к обеду… вечером» gives the order: throat, temperature, cough.
 
@@ -82,9 +82,9 @@ x Most people simply do not know what doctors advise them to do for a healthy li
 [infer] Мать привела к врачу сына с кашлем. Врач осмотрел мальчика и сказал, что он здоров, а кашляет потому, что дома курят. «Лечить нужно не его», — добавил врач.
 = A mother brought her son to the doctor with a cough. The doctor examined the boy and said that he was healthy and was coughing because people smoke at home. "It is not he who needs treating," the doctor added.
 ? What does the doctor mean?
-+ The adults at home must give up smoking; the boy needs no medicine.
-~ The cause of the cough lies at home.
-- The boy needs a stronger medicine.
++ The adults must quit smoking and the boy can do without medicine.
+~ Something in the boy's home is responsible for his cough.
+- A stronger medicine will put an end to the boy's cough.
 x The mother has the same illness as her son.
 ! «Лечить нужно не его» points at those who smoke. The boy is healthy, so no medicine is called for.
 

@@ -15,20 +15,20 @@
 x Classes begin. // Classes begin at eight, after breakfast.
 ^ До завтрака у нас зарядка; потом мы умываемся, убираем казарму
 ? [detail] How did the translation go?
-+ Hard; finished only after the break. // «Статья была трудная, и я закончил её только после перерыва.»
++ He struggled and finished only after the break. // «Статья была трудная, и я закончил её только после перерыва.»
 ~ He found the article about the navy difficult. // True, but the text also says how it ended.
 - He did not manage to finish it. // «Закончил» is perfective: he did finish, only late.
 x He finished it long before anyone else in the group did. // «Только после перерыва» says the opposite.
 ^ я закончил её только после перерыва
 ? [infer] What does the sergeant's remark say about Denis's shooting?
-+ Better, but not yet as good as Oleg's. // Two comparisons: better than a month ago, worse than Oleg.
++ He has improved but still trails Oleg. // Two comparisons: better than a month ago, worse than Oleg.
 ~ It has improved over the past month. // True, but the sergeant's sentence has a second half.
 - It is now the best in the platoon. // He is still behind his own neighbor.
 x It has got worse over the past month. // «Лучше, чем месяц назад.»
 ^ я стреляю лучше, чем месяц назад, но пока ещё хуже, чем мой сосед Олег
 ? [tone] What does the last sentence suggest about Denis?
 + He misses home, though he does not complain. // He lies awake thinking of home; no complaint about the service is made anywhere.
-~ He does not fall asleep at once. // True, but the sentence also says what keeps him awake.
+~ He lies awake for a while after lights out. // True, but the sentence also says what keeps him awake.
 - He is unhappy in the army and wants to leave. // Nothing in the text says so; he describes his day without complaint.
 x He falls asleep as soon as the lights go out. // «Ещё долго думаю» says he does not.
 ^ я ещё долго думаю о доме
@@ -56,10 +56,10 @@ x They watch a film together in the barracks. // No film is mentioned.
 x The long trip to the training ground by bus. // That comes after lunch.
 ^ После встречи курсанты покажут гостям казарму
 ? [detail] Who may go to the training ground?
-+ Anyone with a passport; under sixteen, with a parent too. // The last sentence sets two conditions.
-~ Guests who have a passport. // True, but for the youngest there is a second condition.
-- Only students of sixteen and over. // Younger students may go too, with their parents; and parents are guests as well.
-x Only the cadets. // The guests are taken there by bus.
++ Everyone needs a passport. Under-sixteens also need a parent. // The last sentence sets two conditions.
+~ Guests must bring their passport to the training ground. // True, but for the youngest there is a second condition.
+- Only students who are at least sixteen may visit. // Younger students may go too, with their parents; and parents are guests as well.
+x Only cadets may enter the training ground. // The guests are taken there by bus.
 ^ на полигон можно только с паспортом, а школьникам до шестнадцати лет — только с родителями
 ? [infer] A fifteen-year-old comes alone, with his passport. What can he do?
 + All but the trip to the training ground. // The limits apply to the range only; he meets one condition and fails the other.
@@ -92,9 +92,9 @@ x Until one o'clock. // One o'clock is lunch.
 * распорядок дня — daily routine; часть — unit; подъём — reveille, getting up; зарядка — morning exercises; занятие — class; отдых — rest; парк — motor pool; свободное время — free time; баня — bathhouse; уборка — cleaning; казарма — barracks; нечего делать — nothing to do; в половине второго — at half past one; в половине седьмого — at half past six
 ? [num] How many hours of classes or work are there on an ordinary weekday?
 + Eight: five before lunch and three after. // From eight to one, and from three to six.
-~ Most of the day. // True, but the schedule lets us count.
-- Five. // That is the morning alone.
-x Ten. // The afternoon block is three hours, not five.
+~ Most of the day: both morning and afternoon. // True, but the schedule lets us count.
+- Five: only the classes before lunch count. // That is the morning alone.
+x Ten: a full day of classes and work. // The afternoon block is three hours, not five.
 ^ С восьми до часу идут занятия | С трёх до шести снова занятия или работа в парке
 ? [infer] At what time do the soldiers get up on Sunday?
 + At seven. // An hour later than the usual six.

@@ -28,7 +28,7 @@ x He lives in another town and goes by train.
 [vocab] — Завтра все будут дома? — Кажется, да. Но папа, наверное, работает.
 = "Will everyone be at home tomorrow?" "It seems so. But Dad is probably working."
 ? How sure is the second speaker about Dad?
-+ Not sure: he will probably work.
++ The speaker thinks Dad will probably work.
 ~ There is some doubt.
 - Certain that Dad will be working tomorrow.
 x Quite certain that he will be at home all day.
@@ -48,7 +48,7 @@ x At the clinic.
 ? What do we learn about the grandparents?
 + They live in a village near the city.
 ~ They do not live with the speaker.
-- They live in the city, far away.
+- They live far away in the city.
 x They live with the speaker in the city.
 ! «Бабушка и дедушка — в деревне», and «деревня недалеко».
 
@@ -66,7 +66,7 @@ x Nobody.
 ? Where is Grandfather now, most probably?
 + At home.
 ~ Not at work.
-- At work, as every day.
+- At work as usual.
 x At the pharmacy.
 ! He works «ночью» and is at home «днём», and «сейчас день».
 

@@ -7,9 +7,9 @@
 = Third review, three stars. I have been using it for half a year. It heats water fast and looks good. But the lid opens badly, and my button broke too, in the fourth month. The store replaced the kettle with no questions asked, though I had to wait a month. For this price it is all right, but no more. User Sergei
 * отзыв — review; звезда — star; чайник — kettle; заказать — to order; советовать — to recommend; пользователь — user; доставить — to deliver; выключаться — to switch off; греть — to heat; выглядеть — to look; крышка — lid; кнопка — button; сломаться — to break; заменить — to replace; цена — price
 ? [infer] Which review tells a buyer most about the kettle, and why?
-+ The third: half a year of use, good and bad. // «Пользуюсь полгода», and both sides are weighed.
++ The third, for six months of experience with both pros and cons. // «Пользуюсь полгода», and both sides are weighed.
 ~ The third, because it is the most detailed one. // True, but its value lies in the length of use and its balance.
-- The first: it gives the highest rating. // It was written on the day the kettle arrived.
+- The first, because it gives the highest rating. // It was written on the day the kettle arrived.
 x The second, because it is the angriest. // Anger is not information, though its facts matter.
 ^ Пользуюсь полгода
 ? [infer] What weakness do two of the reviews agree on?
@@ -25,10 +25,10 @@ x It is ugly and looks cheap on the table. // Two reviewers praise its looks.
 x He says the kettle broke. // He reports no fault.
 ^ Заказал вчера, получил сегодня
 ? [infer] What do the reviews together suggest about the store's service?
-+ Slow, but it does replace faulty goods. // Sergei waited a month for a replacement; Irina has waited ten days for a reply.
++ The store replaces faulty goods after a long wait. // Sergei waited a month for a replacement; Irina has waited ten days for a reply.
 ~ Irina has had no answer from it for ten days. // True, but Sergei's case shows that it does act in the end.
 - It replaces faulty kettles within a week or so. // Sergei had to wait a month.
-x It is fast and helpful. // A month's wait and ten days of silence say otherwise.
+x The staff are helpful and respond quickly to problems. // A month's wait and ten days of silence say otherwise.
 ^ Магазин заменил чайник без вопросов, правда, ждать пришлось месяц
 ? [tone] How would you sum up Sergei's verdict?
 + Fair for the price, no more. // «За эту цену — нормально, но не больше».
@@ -54,10 +54,10 @@ x Furious about the broken button. // He calls it all right for the price.
 x The letters are how she sends her news. // «Новостей в письмах нет».
 ^ А в письме пишу то, что по телефону сказать неловко
 ? [infer] What changed in the way Dasha replies, and what does it show?
-+ She now writes letters too, since she values them. // «Сначала отвечала сообщениями. Потом купила конверты».
-~ At first she answered with messages. // True, but that is only the start; the question asks what changed and what it shows.
-- She stopped replying. // She bought envelopes in order to reply.
-x She asked for messages instead. // The change went the other way.
++ She now replies by letter because she values the letters she receives. // «Сначала отвечала сообщениями. Потом купила конверты».
+~ She used to answer the letters by sending short messages. // True, but that is only the start; the question asks what changed and what it shows.
+- She stopped answering the letters that were sent to her. // She bought envelopes in order to reply.
+x She asked to receive messages in place of letters. // The change went the other way.
 ^ Даша сначала отвечала сообщениями | Потом купила конверты
 ? [infer] About how long have the letters been coming?
 + Two and a half years. // One a month, and Dasha has thirty.

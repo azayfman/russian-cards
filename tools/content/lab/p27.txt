@@ -21,10 +21,10 @@ x The flood came in the middle of the day, while most of them were away at work.
 x The dog was lost in the flood. // It is fed «с тех пор».
 ^ А собаку соседа с тех пор кормит вся улица
 ? [seq] What did the family do in the first ten minutes?
-+ Took papers, children and cat to the school. // One sentence gives it all: documents, children, the cat, and the school on the hill.
-~ Left the house for higher ground. // True, but the text says what they took and where they went.
-- Packed their belongings into the car. // «Вещи никто не собирал», and no car is mentioned.
-x Waited on the porch for help. // They left at once.
++ Brought the children and cat to school with their documents. // One sentence gives it all: documents, children, the cat, and the school on the hill.
+~ Left the house and headed for higher ground together. // True, but the text says what they took and where they went.
+- Loaded their belongings into the car before leaving. // «Вещи никто не собирал», and no car is mentioned.
+x Stayed on the porch to wait for someone to help them. // They left at once.
 ^ мы взяли документы, детей и кота и поднялись на холм к школе
 ? [detail] What did they find in the morning?
 + The garden almost gone. // «От нашего сада осталось только несколько деревьев».
@@ -62,10 +62,10 @@ x Only the junior classes stay at home. // That happens only below minus fifty-t
 x Because gasoline is so cheap there that nobody bothers to save it. // The price of gasoline is not mentioned.
 ^ если мотор остановится, до весны он уже не заведётся
 ? [infer] Which season do the villagers prefer, and why?
-+ Winter: clean, quiet, beautiful; no mosquitoes. // Summer is what they «любят меньше всего».
-~ Winter. // True, but the question also asks why.
-- Summer, because it is warm at last. // Summer is the season they like least.
-x Neither: they want to leave. // Nothing suggests they want to leave.
++ They like winter's quiet beauty and freedom from mosquitoes. // Summer is what they «любят меньше всего».
+~ They would choose the winter months over the summer. // True, but the question also asks why.
+- They prefer summer because the weather is finally warm. // Summer is the season they like least.
+x They dislike both seasons and want to leave the village. // Nothing suggests they want to leave.
 ^ это время жители любят меньше всего | Зимой у нас чисто, тихо и красиво
 ? [tone] What is the tone of the teacher's last two sentences?
 + Dry humor about frost and mosquitoes. // The two sentences mirror each other: a year was enough for the frost, thirty were not enough for the mosquitoes.

@@ -19,9 +19,9 @@ x The speaker.
 [infer] — Это ваша машина? — Нет. Моя машина старая. Это мой друг Олег, а это его машина: она новая.
 = "Is this your car?" "No. My car is old. This is my friend Oleg, and this is his car: it is new."
 ? What do we learn about this car?
-+ It is new, and it belongs to Oleg, the speaker's friend.
-~ It is not the speaker's.
-- It is the speaker's old car.
++ It is a new car belonging to the speaker's friend Oleg.
+~ It belongs to somebody other than the speaker.
+- It is an old car belonging to the speaker.
 x It is old, and it belongs to the person who is asking.
 ! «Нет» rejects ownership; «его машина» gives the car to Oleg, and «она новая» sets it against the speaker's old one.
 
@@ -55,10 +55,10 @@ x The speaker herself.
 [vocab] Это господин Смит, а это госпожа Смит. Они муж и жена.
 = This is Mr. Smith, and this is Mrs. Smith. They are husband and wife.
 ? What are «господин» and «госпожа»?
-+ Mr. and Mrs.: polite titles for a man and a woman.
-~ Polite titles.
-- First names.
-x Military ranks.
++ Polite titles like Mr. and Mrs.
+~ Titles used to address people politely.
+- First names for a man and a woman.
+x Ranks held by military officers.
 ! «Господин» is Mr. and «госпожа» Mrs.; the second sentence says the two are husband and wife.
 
 [detail] Это моя семья: папа, мама, брат и я. Мама — доктор, папа — лётчик, а брат — студент. Я тоже студентка.
@@ -76,7 +76,7 @@ x The mother and father.
 + Petrovich.
 ~ A name made from his father's first name.
 - Ivanovna.
-x Oleg, his first name.
+x Oleg.
 ! «Олег Петрович»: Oleg is his first name and Petrovich his patronymic. Ivanovna is Anna's.
 
 [vocab] — Добрый вечер! Я Олег. Познакомьтесь, пожалуйста: это моя девушка Нина. — Очень приятно.
@@ -85,5 +85,5 @@ x Oleg, his first name.
 + His girlfriend.
 ~ A young woman he knows well.
 - His wife.
-x His daughter, Nina.
+x His daughter.
 ! «Моя девушка», said by Oleg as he introduces her, is his girlfriend. A wife would be «моя жена», a daughter «моя дочь».

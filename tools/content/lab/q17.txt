@@ -30,7 +30,7 @@ x 1,100 rubles.
 ? When does the soup come?
 + After the appetizer and before the fish or meat.
 ~ Before dessert.
-- At the very beginning of the meal, before anything else.
+- Before anything else at the start of the meal.
 x Together with the tea.
 ! The order is закуска, первое (суп), второе, десерт. The soup is called «первое» but the appetizer comes ahead of it.
 
@@ -47,9 +47,9 @@ x He left the cheese behind in the store.
 = "The soup is cold, the meat is salty, and the bill is three thousand! An excellent restaurant, thanks for the advice!"
 ? What is the speaker's attitude?
 + Sarcastic: he blames the person who recommended the place.
-~ He is unhappy with the restaurant.
-- He is thankful for the tip in spite of a few faults.
-x He thinks the meal was worth the money.
+~ Disappointed: he had a bad experience at the restaurant.
+- Grateful: he appreciates the recommendation despite a few faults.
+x Satisfied: he feels the meal was worth the price.
 ! After three complaints, «отличный ресторан» and «спасибо за совет» can only be irony aimed at whoever gave the advice.
 
 [vocab] Бабушка положила в суп слишком много соли, и есть его было нельзя.
@@ -100,7 +100,7 @@ x She has not begun the story yet, and the article is half done.
 [purpose] Мама пишет: «Саша, я буду поздно. Суп на плите, только разогрей. Хлеба нет — купи, деньги на столе. И не ешь мороженое до ужина!»
 = Mom writes: "Sasha, I will be late. The soup is on the stove, just heat it up. There is no bread, so buy some; the money is on the table. And don't eat ice cream before dinner!"
 ? What is the note mainly for?
-+ To tell Sasha how to manage dinner alone: heat the soup and buy bread.
++ To tell Sasha to heat up soup and buy bread for his dinner.
 ~ To tell Sasha that his mother will be late.
 - To ask Sasha to cook soup for dinner.
 x To let Sasha have ice cream instead of dinner while his parents are out.
@@ -118,9 +118,9 @@ x Nothing.
 [infer] — Вам чай или кофе? — Мне всё равно. — Тогда чай: кофе у нас закончился.
 = "Tea or coffee for you?" "It's all the same to me." "Then tea: we have run out of coffee."
 ? What do we learn from the waiter's last words?
-+ Tea, because there is no coffee left.
++ The guest gets tea because the coffee has run out.
 ~ The guest will get something to drink.
-- The guest asked for coffee.
+- The guest placed an order for coffee.
 x There is neither tea nor coffee left today.
 ! «Тогда чай» gives the choice and «кофе у нас закончился» the reason: the question was a formality.
 
@@ -190,7 +190,7 @@ x People have stopped buying bread and milk.
 [infer] Сын пришёл из магазина без хлеба, зато с мороженым. «Хлеба не было», — сказал он. Булочная находится в нашем доме.
 = Our son came back from the store without bread but with ice cream. "There was no bread," he said. The bakery is in our building.
 ? What does the last sentence suggest?
-+ His excuse is hard to believe: bread was to be had right downstairs.
++ His excuse sounds doubtful with bread available downstairs.
 ~ He could easily have bought bread.
 - The bakery in their building really had run out of bread.
 x The bakery sells ice cream.

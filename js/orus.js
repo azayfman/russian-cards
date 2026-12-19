@@ -223,7 +223,13 @@ export function orOn() { if (SRC.or && S.src !== 'or') leave(); return !!SRC.or;
 // The course's "only include" filter is not the Dictionary's: it is put aside while the Dictionary is on.
 function setSrc(v) { if (v === 'or') { if (S.src !== 'or') { S.orSt = S.status; S.status = 'all'; } S.src = 'or'; } else { if (S.src === 'or') { S.status = S.orSt || 'all'; S.orSt = ''; } S.src = 'course'; } save(); }
 function resync() {
-  if (S.src === 'or' && !SRC.or) enter().then(ok => { if (!ok) setSrc('course'); else ensure(); hooks.refresh(); });
+  // An import may switch a course profile to the Dictionary. Track the
+  // index load as part of the same request as the selected word chunks.
+  if (S.src === 'or' && !SRC.or) LAST=enter().then(ok=>{
+    if (S.src!=='or') { leave(); return; }
+    if (!ok) { setSrc('course'); hooks.refresh(); return; }
+    const pending=ensure(); hooks.refresh(); return pending;
+  });
   else if (S.src !== 'or') leave();
   else { DKEY = ''; ensure(); }
 }

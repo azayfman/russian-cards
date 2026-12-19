@@ -80,8 +80,8 @@ x A grandmother who lives in the house right next door. // No grandmother is men
 x A boast about the new kitchen. // The kitchen is old and still to be done.
 ^ Кухню обещаю отремонтировать к лету
 ? [detail] What was wrong with the first apartment?
-+ Only its price: it would have left too little for food. // Its ceilings and view are praised.
-~ Something to do with money. // True, and the text says what: it would have left too little for food.
-- It had no view. // It looked onto the river.
-x It was on the first floor. // That was the third.
++ The rent would leave too little for food. // Its ceilings and view are praised.
+~ The couple had a financial concern about it. // True, and the text says what: it would have left too little for food.
+- The windows offered no view at all. // It looked onto the river.
+x The apartment was on the first floor. // That was the third.
 ^ стоила она столько, что на еду оставалось бы совсем мало

@@ -10,9 +10,9 @@ x Six points.
 [infer] Тренер сказал: «Несмотря на победу, я недоволен. Так играть в финале нельзя».
 = The coach said: "In spite of the victory, I am not pleased. We cannot play like that in the final."
 ? What does the coach think?
-+ The team won, but played too poorly to win a final that way.
-~ He is not satisfied with the game.
-- The team lost because it played badly.
++ The team must play better than it did in this win to take the final.
+~ The coach is unhappy with the way the team played.
+- The team lost the game because of its poor performance.
 x He is pleased with both the result and the play.
 ! «Несмотря на победу» confirms the win; the second sentence looks ahead to the final. The team did not lose.
 
@@ -37,7 +37,7 @@ x The fans were late getting to the stadium.
 [vocab] Он умеет кататься на коньках, но сегодня не может: лёд ещё слишком тонкий.
 = He knows how to skate, but today he can't: the ice is still too thin.
 ? What do «умеет» and «не может» tell us together?
-+ He has the skill, but today's conditions do not allow it.
++ He knows how to skate but cannot skate today.
 ~ He will not be skating today.
 - He has not yet learned to skate.
 x He does not feel like skating.
@@ -48,7 +48,7 @@ x He does not feel like skating.
 ? What did Igor do thirteen years after taking up boxing?
 + He became a coach at the school where he had started.
 ~ He began working as a coach.
-- He became champion of the city, and then of the whole region.
+- He won the city championship and then the regional title.
 x He gave up sport.
 ! Twelve plus thirteen is twenty-five. The championship came six years after he began.
 
@@ -84,7 +84,7 @@ x He gave up sport on his doctor's advice.
 ? What follows?
 + Our team will not go to the competition.
 ~ Our team did not finish in the first two.
-- Our team will go as a reserve, in third place.
+- Third place qualifies our team as a reserve.
 x Our team has qualified.
 ! «Только те, кто…» shuts out third place. A reserve place is not mentioned anywhere.
 
@@ -145,10 +145,10 @@ x From seven to ten in the evening, with everyone else.
 [tone] — Я бегаю каждое утро. — Правда? Я ни разу тебя не видел. — Я бегаю на работу. Опаздываю.
 = "I run every morning." "Really? I have never once seen you." "I run to work. I am late."
 ? What is the joke?
-+ His "running" is not sport at all: he simply runs because he is late.
-~ He is not really an athlete.
-- He trains in secret.
-x He never goes to work.
++ His only running is rushing to work when he is late.
+~ He has no real experience as an athlete.
+- He keeps his sports training a secret from everyone.
+x He avoids going to work altogether.
 ! «Бегаю» first sounds like exercise; the last line shows it is a dash for the office.
 
 [num] Первый тайм закончился со счётом ноль — два. Во втором наша команда забила три мяча, а соперник — ни одного.

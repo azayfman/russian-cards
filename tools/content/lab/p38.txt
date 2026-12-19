@@ -54,7 +54,7 @@ x The police refused to open a case. // A case was opened under the fraud articl
 = The owner of the store declined to comment.
 * приговор — sentence; бывший — former; кассир — cashier; признать виновным — to find guilty; кража — theft; установить — to establish; следствие — investigation; на протяжении — over the course of; касса — cash register; сумма — sum; исправлять — to alter; запись — entry; журнал — ledger; недостача — shortfall; проверка — audit; обвиняемый — the accused; лечение — treatment; прощение — forgiveness; представить — to present; прокурор — prosecutor; условно — suspended; обязать — to oblige; отменять — to cancel; учитывать — to take into account; поведение — conduct; владелец — owner; выступая — speaking; продав — having sold; лишение свободы — imprisonment; остальные — the rest; отметить — to note; обнаружиться — to come to light
 ? [main] What was the outcome of the trial?
-+ Guilty, but no prison: a suspended sentence. // «Два года условно, обязав… вернуть остальные деньги».
++ He was convicted and given a suspended sentence. // «Два года условно, обязав… вернуть остальные деньги».
 ~ He was found guilty of stealing 240,000 rubles. // True, but the kind of sentence is the news.
 - He was acquitted because of his mother's illness. // He was found guilty.
 x He was sent to prison for three years. // That is what the prosecutor asked for.
@@ -72,13 +72,13 @@ x It may not be mentioned in court. // The law allows it to be considered.
 x Nothing: the car covered it all. // The car covered half.
 ^ половину суммы Копылов уже вернул, продав автомобиль
 ? [infer] Which facts counted in his favor?
-+ Confession, proof of the motive, half repaid. // Guilt admitted, hospital documents, half returned.
-~ That he sold his car to return half the money. // True, but that is one of three; the confession and the hospital documents counted too.
-- The store owner's request for leniency. // The owner declined to comment.
-x The small size of the sum. // The sum is not called small; only the separate withdrawals were.
++ His confession, evidence of his motive and partial repayment. // Guilt admitted, hospital documents, half returned.
+~ He sold his car, enabling him to repay half the money. // True, but that is one of three; the confession and the hospital documents counted too.
+- The store owner, as the victim, asked for a lighter sentence. // The owner declined to comment.
+x The amount stolen was small in relation to the store's income. // The sum is not called small; only the separate withdrawals were.
 ^ Обвиняемый признал вину полностью | Адвокат представил документы из больницы
 ? [detail] How was the theft discovered?
-+ By chance, during an audit. // «Случайно, во время проверки».
++ An audit uncovered it by accident. // «Случайно, во время проверки».
 ~ During a check of the accounts. // True, but the text adds that it was accidental.
 - A colleague reported him to the owner. // No report by a colleague is mentioned.
 x He confessed before anyone noticed. // He admitted guilt after the shortfall was found.

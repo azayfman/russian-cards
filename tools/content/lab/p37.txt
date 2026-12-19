@@ -17,7 +17,7 @@
 x There is no promise. // «Обещают в течение суток».
 ^ Восстановить его обещают в течение суток, если позволит погода
 ? [detail] What is known about the fisherman?
-+ He is missing, and a helicopter is searching. // «Числится пропавшим без вести; его ищут с вертолёта».
++ A helicopter is looking for the missing fisherman. // «Числится пропавшим без вести; его ищут с вертолёта».
 ~ He went out on the lake on Monday afternoon. // True, but it leaves out what matters now: he has not been found.
 - He went out on the lake during the storm. // He went out on Monday afternoon; the hurricane struck that evening.
 x He was killed in the hurricane. // «Погибших нет»; he is listed as missing.
@@ -29,7 +29,7 @@ x He was killed in the hurricane. // «Погибших нет»; he is listed a
 x Two. // Those are the ones in the hospital.
 ^ пострадали одиннадцать человек, двое из них находятся в больнице
 ? [infer] Why should the casualty figures be treated as provisional?
-+ They are only a first count, made at 8:00. // «По предварительным данным на 8:00».
++ They come from a preliminary count at eight in the morning. // «По предварительным данным на 8:00».
 ~ The report says the size of the damage is not yet known. // True, but that is about the damage; the casualty figures are the ones called «предварительным».
 - The authorities are hiding the real figures. // Nothing suggests concealment.
 x The hurricane has not yet reached the district. // It struck the evening before.

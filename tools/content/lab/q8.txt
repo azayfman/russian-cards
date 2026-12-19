@@ -10,10 +10,10 @@ x No: with twenty dollars he can afford only the tie.
 [cause] — У вас есть коричневые ботинки? — Нет, только чёрные. — Спасибо, чёрные у меня уже есть.
 = "Do you have brown boots?" "No, only black ones." "Thank you, I already have black ones."
 ? Why does the customer not buy anything?
-+ He wants brown boots, and the store has only black, which he owns already.
-~ The store does not have what he wants.
-- The black boots are too expensive for him.
-x The store has no boots at all.
++ He wants brown boots but they have only the black kind he already owns.
+~ The store cannot supply the kind of boots he wants.
+- He would buy the black boots if he could afford them.
+x The store has sold out of boots in every color.
 ! The store has black ones only; his last line explains why those are no use to him. Price is never mentioned.
 
 [detail] Магазин работает во вторник, в сре'ду и в четверг. В понедельник и в воскресенье он закрыт.
@@ -22,7 +22,7 @@ x The store has no boots at all.
 + On Monday and on Sunday.
 ~ On two days of the week only.
 - On Tuesday and on Thursday.
-x On Wednesday, the middle of the week.
+x On Wednesday.
 ! «В понедельник и в воскресенье он закрыт». Tuesday, Wednesday and Thursday are working days.
 
 [cause] Анна покупает голубое платье. Красное платье тоже красивое, но очень дорогое.
@@ -57,7 +57,7 @@ x Both.
 ? Which coat does the customer want to see?
 + The brown one.
 ~ An overcoat.
-- The green one, in the window.
+- The green one in the window.
 x A sports coat.
 ! «Зелёное? — Нет, коричневое». The coat is a «пальто», not a «пиджак».
 

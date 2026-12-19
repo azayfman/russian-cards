@@ -28,10 +28,10 @@ x None at all.
 [tone] Искусственный интеллект написал за студента реферат. Преподаватель поручил искусственному интеллекту его проверить. Оба получили «отлично». Чему научился студент, пока неясно.
 = Artificial intelligence wrote the student's essay for him. The instructor had artificial intelligence grade it. Both got "excellent". What the student learned is so far unclear.
 ? What is the tone of the passage?
-+ Ironic: one machine wrote, another graded, and the student learned nothing.
-~ Critical of how the technology is used.
-- Admiring of the efficiency of a technology that saves both students and teachers time.
-x Neutral: a report on a new method.
++ Ironic: the machines did all the work without the student learning a thing.
+~ Critical: the writer questions how the technology is being used in education.
+- Admiring: the technology saves time for both students and teachers.
+x Neutral: the passage describes a new way to write and grade essays.
 ! «Оба получили „отлично“» is the joke, and the dry last sentence delivers the criticism.
 
 [vocab] Курение отрицательно сказывается на давлении и работе сердца.
@@ -40,25 +40,25 @@ x Neutral: a report on a new method.
 + Has a harmful effect on.
 ~ Has something to do with.
 - Has no effect on.
-x Improves, or makes stronger.
+x Improves or strengthens.
 ! «Сказываться на» is to tell on, to affect; «отрицательно» makes the effect a bad one.
 
 [main] Открытие редко выглядит как «Эврика!». Гораздо чаще учёный говорит: «Странно…» — и ещё три года выясняет, не ошибка ли это.
 = A discovery rarely looks like "Eureka!". Far more often the scientist says: "That's odd…" and spends three more years finding out whether it is a mistake.
 ? What is the main point?
-+ Real discoveries begin with a puzzling result and long checking, not with a sudden triumph.
-~ Discoveries take time.
-- Most discoveries are simply mistakes.
++ Discoveries start with a puzzle that takes time to check.
+~ Making a discovery can take a long time.
+- Most apparent discoveries turn out to be mistakes.
 x Scientists make discoveries in a single moment.
 ! «Редко… Гораздо чаще…» replaces the popular picture with the usual one: doubt first, then years of checking.
 
 [detail] Операцию делают под местным наркозом. Она длится двадцать минут, и в тот же день пациент уходит домой.
 = The operation is done under local anesthetic. It lasts twenty minutes, and the patient goes home the same day.
 ? What is said about the patient's stay?
-+ There is none: he goes home on the day of the operation.
-~ It is very short.
-- He stays in the hospital for twenty days after the operation is over.
-x He stays overnight.
++ He goes home the same day as his operation.
+~ His time in the hospital is very short.
+- He stays in the hospital for twenty days after surgery.
+x He stays overnight and goes home the following morning.
 ! «В тот же день пациент уходит домой». Twenty is the length of the operation in minutes.
 
 [infer] Учёные заметили: в странах, где едят много шоколада, больше нобе'левских лауреатов. Журналисты написали: «Шоколад делает людей умнее». Это не одно и то же.

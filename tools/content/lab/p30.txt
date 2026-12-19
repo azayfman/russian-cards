@@ -52,10 +52,10 @@ x Come as planned and tell the surgeon on Wednesday. // He must call the day bef
 = A year has passed. I still sometimes feel like a cigarette, usually after coffee. But non-smokers too sometimes feel like something. They simply do not do it.
 * бросать — to give up; хватать — to be enough, to last; измерить — to measure; анализ — test; удивиться — to be surprised; объяснить — to explain; некурящий — non-smoker; сигарета — cigarette; пройти — to pass; пугать — to frighten; по-прежнему — still, as before
 ? [main] What, in the narrator's view, finally worked?
-+ A new way of seeing himself: as a non-smoker. // «Он просто дал мне другое слово».
++ He began to think of himself as a nonsmoker. // «Он просто дал мне другое слово».
 ~ What a doctor told him last year. // True, but the story says what was special about it: another word for himself.
 - The doctor's advice to stop trying to quit. // He did say «бросать курить вам не надо», but he meant that the narrator no longer smokes.
-x A new medicine. // No medicine is mentioned.
+x He started a new course of medication. // No medicine is mentioned.
 ^ Он просто дал мне другое слово
 ? [vocab] What does «меня хватало на месяц» mean?
 + Each attempt lasted about a month. // Six attempts, each lasting a month.

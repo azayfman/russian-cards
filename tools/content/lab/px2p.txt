@@ -62,7 +62,7 @@ x It has solved the shortage of rural doctors. // Fewer than a third stay after 
 x It is what the study's authors recommend. // They recommend not treating the program as sufficient.
 ^ Сами врачи реже всего называют зарплату
 ? [infer] Why does the author write «совсем другие министерства»?
-+ Keeping doctors needs roads and schools, beyond health care. // Road, school and scanner are named just before.
++ Retaining doctors also depends on roads and schools. // Road, school and scanner are named just before.
 ~ Because the problem is bigger than one program. // True, but the phrase points to who would have to act.
 - Because the health ministry refused to pay. // No refusal is mentioned.
 x Because other ministries also pay doctors a million. // Nothing of the kind is said.
@@ -74,9 +74,9 @@ x Because other ministries also pay doctors a million. // Nothing of the kind is
 x A permanent post in the district hospital, which most of them keep. // They leave it.
 ^ как правило, уже с семьёй и опытом, который там ценится
 ? [tone] How do the study's authors present their conclusion?
-+ Guardedly: change the expectations, keep the program. // «Осторожно замечают».
++ They cautiously urge more realistic goals while keeping the program. // «Осторожно замечают».
 ~ Without calling for the program to be ended. // True, but the manner, cautious, is what the question asks.
-- As a sharp attack on the government, which is accused of wasting public money. // «Осторожно» excludes sharpness.
+- They attack the government for wasting public money on the program. // «Осторожно» excludes sharpness.
 x With enthusiasm for the program's success. // The reserve of the whole article contradicts this.
 ^ Авторы исследования осторожно замечают
 
@@ -99,7 +99,7 @@ x With enthusiasm for the program's success. // The reserve of the whole article
 x A ban is the only responsible answer. // The author calls its consequences «неудобный вывод» and prefers to look deeper.
 ^ Запретив самокаты, город вернёт пешеходам тротуар, но не решит ту задачу, которую они решали
 ? [infer] Why does the author cite the eleven-minute average trip?
-+ Scooters fill a short, needed leg, not fun. // «Это не прогулка, это „последний километр“».
++ To show that scooters serve a practical need on short trips. // «Это не прогулка, это „последний километр“».
 ~ To describe how and where people use scooters. // True, but the figure is there to prove a point about why.
 - To show that the trips are too short to cause accidents. // Injuries are acknowledged at the start.
 x To show that rental companies earn little. // Their income is not discussed.
@@ -114,7 +114,7 @@ x A ban is the only honest answer to the problem. // The image says that a ban c
 + Honestly: safer, though less so than a ban. // «Травм там стало меньше, хотя и не так резко, как после запрета».
 ~ As having reduced injuries in their streets. // True, but the author concedes the limit of that success.
 - As having cut injuries more sharply than the outright bans did. // «Не так резко» says the opposite.
-x As having failed. // Injuries fell there.
+x As having failed to bring down the number of injuries. // Injuries fell there.
 ^ Травм там стало меньше, хотя и не так резко, как после запрета
 ? [cause] According to the text, why might traffic jams grow after a ban?
 + Some former scooter users would go back to their cars. // «Часть людей снова сядет за руль».
@@ -218,14 +218,14 @@ x Because old people refuse to answer surveys, whether online or on paper. // A 
 = To say that the film is bad would be unfair. It is worth seeing on a big screen if only for the first thirty minutes. But you leave the theater with a strange feeling: for two and a half hours you were shown a very expensive frame, and the picture was never brought.
 * кадр — frame, shot; заснеженный — snow-covered; степь — steppe; оператор — cinematographer; заслужить — to earn; награда — award; не дыша — without breathing; далёкий — remote; что угодно — anything at all; драма — drama; притча — parable; словно — as if; произносить — to utter; значительный — significant; ровно настолько — exactly so much; афиша — poster; поклонник — admirer; метод — method; возразить — to object; ранний — early; переправа — crossing; молчание — silence; финал — ending; тишина — silence; длиться — to go on, last; несправедливо — unfair; экран — screen; хотя бы ради — if only for the sake of; рама — frame (of a picture); стоит — it is worth
 ? [main] What is the critic's verdict on the film?
-+ Beautiful but empty: no story in the frame. // The frame was shown, «а картину так и не принесли».
++ The film offers striking images without a story to sustain them. // The frame was shown, «а картину так и не принесли».
 ~ The film looks better than it tells its story. // True, but the critic goes further: there is hardly a story to tell.
-- The film is bad from beginning to end and not worth the price of a ticket. // «Сказать, что фильм плох, было бы несправедливо», and it is worth seeing for the first half hour.
-x The film is the director's best work. // The earlier «Переправа» is held up as better.
+- The film has no redeeming qualities and wastes the ticket price. // «Сказать, что фильм плох, было бы несправедливо», and it is worth seeing for the first half hour.
+x The film stands out as the director's finest work. // The earlier «Переправа» is held up as better.
 ^ тебе два с половиной часа показывали очень дорогую раму, а картину так и не принесли
 ? [infer] Why does the critic bring in the earlier film «Переправа»?
 + Silence is not the flaw: he once made it work. // «Молчания было не меньше, а к финалу зритель знал о героях всё».
-~ To compare the two films. // True, but the comparison has a purpose: it answers the admirers.
+~ To compare the director's earlier work with this film. // True, but the comparison has a purpose: it answers the admirers.
 - To show that the director has always made empty films. // The earlier film is praised.
 x To recommend the earlier film instead of going to the movies. // No such advice is given; the new film is still worth seeing.
 ^ Там тишина работала | Здесь она просто длится

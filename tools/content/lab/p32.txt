@@ -56,7 +56,7 @@ x Sasha's sergeant. // The sergeant is «у нас»; Vitya is in another compan
 = The next exercise will take place in the fall.
 * завершиться — to end; военнослужащий — serviceman; единица техники — piece of equipment; сценарий — scenario; высадиться — to land; захватить — to seize; продвижение — advance; срок — deadline; шторм — storm; высадка десанта — amphibious landing; заменить — to replace; удар — strike; суша — land; министр обороны — defense minister; связь — communications; сухопутные войска — ground forces; требовать внимания — to require attention; выражаться — to express oneself; резче — more sharply; задержка — delay; отметив — noting; войска — troops; на сутки — by a day
 ? [main] What picture of the exercise does the report give?
-+ A success, but with a real weakness in communications. // Success, «однако», then the experts' sharper view.
++ A success that exposed a weakness in communications. // Success, «однако», then the experts' sharper view.
 ~ An exercise whose first task was done a day early. // True, but that is one detail; the report goes on to the trouble with the second task.
 - A failure that the ministry is hiding. // The minister himself mentions the communications problem.
 x A complete success with no problems. // The second task ran into difficulties.
@@ -74,10 +74,10 @@ x The strength of the "enemy" on the first day. // The first task was done a day
 x As a denial of any problem. // He raises the matter himself.
 ^ связь между флотом и сухопутными войсками «требует внимания»
 ? [seq] How did the two tasks go?
-+ The first early, the second with difficulties. // First ahead of schedule; second with a land strike instead of a landing.
++ The first finished early but the second ran into trouble. // First ahead of schedule; second with a land strike instead of a landing.
 ~ The advance was stopped a day ahead of schedule. // True, but that is only the first task.
-- Both were finished a day early. // Only the first was.
-x Neither was completed. // The first was completed early; the second is called delayed, not failed.
+- Both tasks were completed a day ahead of schedule. // Only the first was.
+x Neither task was finished by the end of the exercise. // The first was completed early; the second is called delayed, not failed.
 ^ Первую задачу выполнили на сутки раньше срока | Со второй возникли трудности
 ? [detail] Why did the ships not land troops?
 + A storm kept them from the shore. // «Из-за шторма корабли не смогли подойти к берегу».

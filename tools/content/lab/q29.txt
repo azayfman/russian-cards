@@ -3,7 +3,7 @@
 ? How much has to be paid at the start?
 + Ninety thousand rubles.
 ~ More than two months' bare rent.
-- Eighty thousand rubles, for two months.
+- Eighty thousand rubles for two months.
 x Forty-five thousand rubles.
 ! One month with utilities is 45 thousand, and two months are asked for at once. Eighty thousand leaves out the utilities; forty-five is a single month.
 
@@ -47,9 +47,9 @@ x Laid the new floor, after the furniture had been brought in and arranged.
 = The neighbor upstairs has been renovating for a third year now. I know his schedule better than my own: at eight in the morning he starts, at nine in the evening he finishes. On Sundays he rests, and I cannot fall asleep for the silence.
 ? What is the speaker's tone?
 + Weary humor: the speaker has grown so used to the noise that he jokes about missing it.
-~ Tired of the noise.
-- Grateful for the quiet Sundays.
-x Admiring of the neighbor's hard work.
+~ Fatigue: the speaker is tired of listening to the noise.
+- Gratitude: the speaker appreciates the peace and quiet on Sundays.
+x Admiration: the speaker thinks highly of the neighbor's hard work.
 ! «Не могу уснуть от тишины» is a joke built on exasperation: three years of noise have become the norm.
 
 [ref] Ковёр мы повесили на стену, а картину поставили на пол у окна: она оказалась слишком тяжёлой для гвоздя.
@@ -93,7 +93,7 @@ x Young families are moving back to the center.
 ? What is this notice for?
 + To warn residents of two days without hot water.
 ~ To tell residents about repairs in the building.
-- To ask residents to use less hot water from now on, starting on May 12.
+- To ask residents to use less hot water starting on May 12.
 x To complain about residents who waste water.
 ! The dates and «не будет горячей воды» are the news, and «просим набрать воду заранее» says how to prepare. The outage lasts two days, not for good.
 

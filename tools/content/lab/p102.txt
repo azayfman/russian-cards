@@ -11,10 +11,10 @@
 = Curiously, in the couples that kept records for a week the number of quarrels over housework fell by a third during the following month. The amount of housework itself did not become any smaller.
 * социолог — sociologist; опросить — to survey; пара — couple; домашняя работа — housework; поровну — in equal shares; исследователь — researcher; супруг — spouse; записывать — to record; немало — a good deal; бросаться в глаза — to catch the eye; ремонт — repairs; замечать — to notice; стирка — laundry; расписание — schedule; честно — honestly; лень — laziness; невидимый — invisible; любопытно — curiously; вести записи — to keep records; ссора — quarrel; сократиться — to fall, shrink; треть — a third; часть — part; сделана — has been done
 ? [main] How do the researchers explain the different answers of husbands and wives?
-+ Each counts what they see, and much work is invisible. // «Каждый честно считает своё… часть работы невидима».
-~ Husbands do the work that catches the eye. // True, but that is half the explanation; the wives' work is seen only when it is left undone.
++ Each spouse overlooks the work they cannot see. // «Каждый честно считает своё… часть работы невидима».
+~ Husbands tend to do the more visible tasks. // True, but that is half the explanation; the wives' work is seen only when it is left undone.
 - Husbands lie about how much they do. // The researchers reject this explicitly.
-x Wives do all the housework. // Husbands «действительно делают немало».
+x Wives do all the work around the house. // Husbands «действительно делают немало».
 ^ Проблема не в лени, а в том, что часть работы невидима
 ? [infer] Why did quarrels fall in the couples that kept records?
 + The records made hidden work visible. // The quarrels fell although «самих дел… меньше не стало».

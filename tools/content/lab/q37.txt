@@ -93,7 +93,7 @@ x The four meet once a month.
 ? What does the notice say about kindergartens?
 + They are open as on any other day.
 ~ They are not affected by the cancellation.
-- They are closed, just like the schools.
+- They close just as the schools do.
 x They open two hours later than usual.
 ! «В обычном режиме» means business as usual. Only school classes are canceled.
 

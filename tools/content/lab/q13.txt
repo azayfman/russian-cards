@@ -39,17 +39,17 @@ x Resting at home while the children swim.
 ? What do we learn about the person who asked first?
 + He skips lunch and lives on coffee through the day.
 ~ He has no lunch hour.
-- He has lunch at one, like the other speaker.
+- He eats at one just like the other speaker.
 x He does not drink coffee.
 ! «Я не обедаю» answers the question, and the next sentence says what he has instead.
 
 [infer] У нас два билета в театр на пять часов. Сейчас половина пятого, а Маша ещё дома.
 = We have two tickets to the theater for five o'clock. It is now half past four, and Masha is still at home.
 ? What is the speaker worried about?
-+ That they will be late: only half an hour is left and Masha has not set out.
-~ That time is short.
-- That they have no tickets.
-x That the performance began at half past four and they have already missed the start.
++ They may be late with half an hour left and Masha still at home.
+~ They have very little time left before the performance.
+- They have failed to get tickets for the performance.
+x The performance started at half past four and they missed the opening.
 ! «Половина пятого» is 4:30, half an hour before five, and «ещё дома» is the problem.
 
 [num] Поезд в Москву идёт пять часов. Мы едем утром, в восемь.

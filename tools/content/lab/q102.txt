@@ -11,9 +11,9 @@ x Twenty-two, as on their wedding day.
 = Asked what the secret of forty years of marriage was, Grandfather answered: "We never wanted to get divorced on the same day."
 ? What does Grandfather's answer imply?
 + Each of them had bad days, but never both at once, so one always held on.
-~ Their marriage had its difficult moments.
-- They never once thought of divorce.
-x They are planning to divorce.
+~ Their marriage went through some difficult periods.
+- Neither of them ever considered ending the marriage.
+x They have decided to end their marriage soon.
 ! «В один и тот же день» admits the wish existed on each side; the secret is that it never coincided.
 
 [cause] Они живут вместе десять лет и брак не регистрируют, так как оба считают, что штамп в паспорте ничего не меняет.
@@ -37,10 +37,10 @@ x As an open insult.
 [vocab] После рождения дочери Ольга ушла в декрет на полтора года, а потом совмещала работу и учёбу.
 = After her daughter was born Olga went on maternity leave for a year and a half, and afterwards combined work and study.
 ? What does «ушла в декрет» mean?
-+ She stopped working for a time to look after her baby, with her job kept for her.
-~ She stayed at home with the child.
-- She left her job for good.
-x She went back to university.
++ She took leave to care for her baby while keeping her job.
+~ She stayed home to look after her child.
+- She resigned from her job permanently to raise her child.
+x She left work to continue her studies at university.
 ! «Декрет» is leave given for the birth and care of a child. «На полтора года» shows it was temporary.
 
 [main] Молодые пары всё чаще заключают брачный договор. Старшее поколение видит в этом недоверие. Сами молодожёны объясняют иначе: договориться о деньгах заранее — значит не ссориться из-за них потом.
@@ -57,15 +57,15 @@ x As a requirement of the law.
 ? A couple applies on June 1. When can the marriage be registered at the earliest?
 + On July 1.
 ~ In about a month.
-- On June 1, the same day.
+- The very same day on June 1.
 x After seven hundred days.
 ! «Не раньше чем через месяц» sets a minimum of one month. Seven hundred is the fee in rubles.
 
 [infer] Он посвятил ей книгу, но на свадьбу опоздал на два часа. Она сказала, что из этих двух поступков запомнит оба.
 = He dedicated a book to her, but was two hours late for the wedding. She said that of these two acts she would remember both.
 ? What does she mean?
-+ The fine gesture will not wipe out the lateness; she will keep both in mind.
++ She will remember both the gesture and his lateness.
 ~ She will not forget that he was late.
-- She has forgiven the lateness completely because of the book he dedicated to her.
+- The dedication in the book made her forgive him completely.
 x She has decided to call off the wedding.
 ! «Запомнит оба» refuses the trade: one does not cancel the other. Nothing is said about canceling.

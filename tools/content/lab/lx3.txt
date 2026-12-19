@@ -35,9 +35,9 @@ x Diplomats should prepare for bad weather. // The image is a figure of speech.
 ^ Странная логика — отказываться от зонта на том основании, что он не защищает от града
 ? [detail] What argument do supporters of the "new approach" make?
 + Two powers then; nine now. // The treaties were written «для мира двух сверхдержав», and nine states have nuclear weapons.
-~ The treaties are old. // True, but they say why that matters.
-- Nuclear weapons are no longer dangerous. // Nobody says that.
-x Inspections cost too much. // Cost is not their argument.
+~ The treaties date back to an earlier period in world politics. // True, but they say why that matters.
+- Nuclear weapons no longer pose the danger they once did. // Nobody says that.
+x The cost of carrying out inspections has become too high. // Cost is not their argument.
 ^ они были написаны для мира двух сверхдержав, а сегодня ядерным оружием обладают девять государств
 ? [infer] What does he mean by «договариваться уже некому»?
 + The experts will be gone. // «Это поколение уходит, а новому негде учиться».
@@ -79,10 +79,10 @@ x It announces the sports report. // The commentary simply ends there.
 x Whether Korea makes good cars. // Korea is an example both accept.
 ^ Факты я не оспариваю | Я спорю с тем, что из них следует
 ? [detail] What does Mikhail Yefimovich say about the domestic machine tool?
-+ Costlier, shorter-lived, and still half imported. // «Дороже… служит меньше, а половина деталей… куплена за границей».
-~ It costs more than before. // True, but he adds two more faults.
-- It is cheaper but worse. // He says it is «дороже».
-x It is exported to Korea. // Exports are his demand for the future, not a fact about the tool.
++ It costs more, has a shorter life and gets half its parts from abroad. // «Дороже… служит меньше, а половина деталей… куплена за границей».
+~ Compared with the earlier machine, it costs more to buy. // True, but he adds two more faults.
+- It costs less, though it performs worse and wears out sooner. // He says it is «дороже».
+x Despite the domestic demand, the machine is already exported to Korea. // Exports are his demand for the future, not a fact about the tool.
 ^ Отечественный станок часто дороже прежнего импортного, служит меньше, а половина деталей в нём всё равно куплена за границей
 ? [purpose] Why does Elena Andreyevna bring up Korea and China?
 + Every new industry is costly at first. // «Любая новая отрасль поначалу дороже. Так было везде».
@@ -124,8 +124,8 @@ x On whether Korea's model worked. // Both treat Korea as a success.
 = Whether that is good or bad is a question I cannot answer. But before writing about dying out once again, it is worth at least noticing the light in the windows.
 * статистика — statistics; фельдшерский пункт — medical station (run by a physician assistant); графа — column; население — population; неизбежность — inevitability; прочный — firm; сценарий — script, scenario; подчиняться — to follow, obey; вологодский — Vologda (adj.); пенсионер — retiree; зарубежный — foreign; гончар — potter; гостевой дом — guesthouse; соблазнительно — tempting; возрождение — revival; торопиться — to rush; скотина — livestock; старожил — old-timer; раздражение — irritation; крайний дом — the last house; развитие села — rural development; оплакивать — to mourn; календарь — calendar; зависящий — dependent; вымирание — dying out; удалённо — remotely; трения — friction; гудеть — to rumble; на привязи — on a chain, leash; генератор — generator; топить печь — to stoke a stove
 ? [main] What is the essay's main idea?
-+ Village life may survive, though in a new form. // The old «уклад» goes, but life on the land need not: «она может стать другой».
-~ One village has grown to about sixty. // True, but it is the example, not the idea.
++ Village life may survive in a different form. // The old «уклад» goes, but life on the land need not: «она может стать другой».
+~ One village has grown to about sixty residents. // True, but it is the example, not the idea.
 - The old village way of life is coming back. // «Вернуть его никакие деньги не смогут».
 x Rural development programs are working well. // The author sets the old woman's words above such programs.
 ^ Но из этого не следует, что вместе с ним должна уйти и сама жизнь на земле
@@ -195,10 +195,10 @@ x Gene editing of embryos is already perfectly safe. // «Огромная ди�
 x It costs more to treat. // Cost is not mentioned.
 ^ Изменение в эмбрионе передаётся всем будущим поколениям
 ? [tone] How does she feel about telling families to wait?
-+ Pained, but firm. // «Мне очень трудно… И всё же я говорю».
-~ Sad. // True, but she still says it.
-- Indifferent. // «Мне очень трудно».
-x Glad to give them hope. // She is asking them to wait.
++ It pains her to insist on waiting. // «Мне очень трудно… И всё же я говорю».
+~ She is sad to give them the news. // True, but she still says it.
+- She feels indifferent about the delay. // «Мне очень трудно».
+x She is pleased to give them hope. // She is asking them to wait.
 ^ мне очень трудно сказать им «подождите» | И всё же я говорю
 ? [detail] What alternative does she offer for most such diseases?
 + Testing embryos before pregnancy. // «Проверить эмбрионы до беременности и выбрать здоровый».

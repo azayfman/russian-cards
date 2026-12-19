@@ -54,10 +54,10 @@ x The owner came back for his bag. // He turned up afterwards.
 = "Time is on my side. After six hours anyone gets tired, wants to eat and sleep. The anger passes. So when my superiors demand that I 'finish faster', I ask for only one thing: another hour."
 * майор — major; вести переговоры — to conduct negotiations; захватить — to take, seize; заложник — hostage; угрожать — to threaten; переговорщик — negotiator; на самом деле — in fact; оружие — weapon; фраза — sentence; обманывать — to deceive; доверие — trust; единственный — the only; сторона — side; уставать — to get tired; злость — anger; начальство — superiors, bosses; час — hour; когда-нибудь — ever; покончить с собой — to take one's own life
 ? [main] What is Ryabov's method, in essence?
-+ Listen, keep his word, and give it time. // Silence, no deception, «время на моей стороне».
++ He listens patiently and keeps his promises. // Silence, no deception, «время на моей стороне».
 ~ To be honest and never promise what he can't deliver. // True, but it leaves out the listening he puts first, and the time.
-- To persuade by speaking beautifully. // That is the popular idea he rejects.
-x To end every incident as fast as possible. // He asks his superiors for more time.
+- He persuades people with eloquent speeches. // That is the popular idea he rejects.
+x He tries to resolve every incident quickly. // He asks his superiors for more time.
 ^ Самое трудное — молчать | Доверие — единственное, что у меня есть | Время на моей стороне
 ? [cause] Why does he not lie to the people he negotiates with?
 + It would cost him their trust. // «Доверие — единственное, что у меня есть».

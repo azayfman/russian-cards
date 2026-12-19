@@ -24,7 +24,7 @@ x A joint exercise of the Baltic Fleet with foreign navies. // Foreign attachés
 x The reservists, who played the enemy. // The reservists worked alongside the contract soldiers.
 ^ По замыслу учений, условный противник захватил участок побережья
 ? [detail] What did Colonel Severin say about the reservists?
-+ Rusty at first, they soon matched the regulars. // Out of practice for years, they worked «наравне с контрактниками» by the second day.
++ They quickly caught up with the regulars after a slow start. // Out of practice for years, they worked «наравне с контрактниками» by the second day.
 ~ Many had not held a weapon in more than five years. // True, but he adds that they caught up.
 - By the end they outperformed the contract soldiers. // «Наравне» means on a par, not better.
 x They had to be sent home after the first day. // They were still at work at the end of the second day.
@@ -143,7 +143,7 @@ x Buy insurance against ransom attacks. // Insurance is not mentioned.
 = The Ministry of Agriculture promises that the duty will be lowered from October, but by how much, it has not yet said. The industry union, for its part, proposes not lowering the duty but abolishing it altogether for small farms.
 * Минсельхоз — Ministry of Agriculture; прогноз — forecast; млн т — million tons; Поволжье — the Volga region; зерновой — grain (adj.); вывезено — exported; пятёрка — top five; дешеветь — to get cheaper; руб. — rubles; аграрий — farmer; экспортной пошлины — of the export duty; невыгодно — it does not pay; техника — machinery; сеять — to sow; подсолнечник — sunflower; уточнять — to specify; оценка — estimate; отраслевой — industry (adj.); в свою очередь — for its part; хозяйство — farm
 ? [main] What is the main point of the report?
-+ Bigger harvest and exports, but lower farm income. // Exports are up 12%, yet grain «дешевеет» and growing it «почти невыгодно».
++ A bigger harvest and rising exports bring farmers less income. // Exports are up 12%, yet grain «дешевеет» and growing it «почти невыгодно».
 ~ The ministry has raised its forecast for the grain harvest. // True, but that is only the opening fact.
 - Grain is getting more expensive because so much is exported. // Domestic prices are falling.
 x Bad weather has cut this year's harvest. // The weather was better than expected.
@@ -208,10 +208,10 @@ x They are fighting the fire themselves. // Nothing is said of that.
 x They have already gone out. // They are still burning.
 ^ затраты на тушение там превысили бы возможный ущерб
 ? [detail] What are the residents of Yakutsk advised to do?
-+ Stay in more, windows closed. // «Реже выходить на улицу и держать окна закрытыми».
-~ Protect themselves from smoke. // True, but the advice is specific.
++ Spend more time indoors with the windows closed. // «Реже выходить на улицу и держать окна закрытыми».
+~ Take precautions against the smoke in the air. // True, but the advice is specific.
 - Leave the city until the rain comes. // No one is told to leave.
-x Join the volunteer firefighters. // Volunteers are not mentioned.
+x Sign up to help the volunteer firefighters. // Volunteers are not mentioned.
 ^ власти рекомендуют жителям реже выходить на улицу и держать окна закрытыми
 
 @ Приговор «сотрудникам фонда» | судебная хроника | A sentence for fake "fund employees"
@@ -266,16 +266,16 @@ x All of it, by court order. // The court ordered it, but little has been paid.
 = As the agency reminded the public, measles is one of the most contagious infections: according to the WHO, one sick person can infect up to 18 others. For the disease not to spread, at least 95% of the population must be vaccinated. Among the territory's children this figure is now 89%. The main reason, in the doctors' opinion, is parents refusing vaccinations; the number of such refusals has doubled in five years.
 * корь — measles; выявлено — found, detected; вместе взятых — put together; Роспотребнадзор — the consumer health watchdog; заболевший — person who has fallen ill; привиты — vaccinated; прививка — vaccination, shot; составлять — to make up; карантин — quarantine; продлить — to extend; вакцинация — vaccination; ведомство — agency; инфекция — infection; ВОЗ — WHO, the World Health Organization; заразить — to infect; распространяться — to spread; показатель — figure, rate; отказ — refusal; вдвое — twofold; непривитый — unvaccinated; кружок — (after-school) club; спортивная секция — sports class
 ? [main] What is the report mainly about?
-+ A rise in measles, mostly among the unvaccinated. // 47 cases, and more than half are children «которые не были привиты».
++ A rise in measles concentrated among unvaccinated people. // 47 cases, and more than half are children «которые не были привиты».
 ~ Quarantine in two schools and a kindergarten in Perm. // True, but that is one of the measures.
 - A new vaccine that adults can now get for free. // The vaccine is not new; adults under 55 get it free.
 x An outbreak of flu in the Perm Territory. // The disease is measles.
 ^ выявлено 47 случаев кори | Больше половины заболевших — дети, которые не были привиты
 ? [detail] Why are many adults among the sick?
-+ They had one childhood shot, not two, or none they recall. // «Только одну прививку вместо двух или не помнят, делали ли её вообще».
-~ They were not fully protected as children. // True, but the report says how.
++ Many recall only one childhood shot or none at all. // «Только одну прививку вместо двух или не помнят, делали ли её вообще».
+~ They lacked full protection against measles as children. // True, but the report says how.
 - Adults over 55 cannot get free shots. // The free shots are for adults under 55, and that is not why anyone fell ill.
-x They caught it from their children at school. // How they caught it is not said.
+x They caught measles from children who were exposed at school. // How they caught it is not said.
 ^ получили в детстве только одну прививку вместо двух или не помнят, делали ли её вообще
 ? [num] How far below the needed level is the vaccination rate among the territory's children?
 + Six points. // 95% is needed; 89% have it.
@@ -331,8 +331,8 @@ x Charging patients by the hour. // That is what the bill is meant to end.
 x Hospitals there have no parking lots. // Then there would be nothing to make free.
 ^ у больниц в центре городов бесплатные места быстро займут машины тех, кто едет вовсе не к врачу
 ? [seq] When could the law take effect?
-+ On September 1 next year, if passed. // «Если закон примут, он вступит в силу с 1 сентября следующего года».
-~ Not before next year. // True, but the date is given.
-- In 30 days. // 30 days is the time allowed for amendments.
-x Right away. // It still needs a second reading.
++ The law could take effect on September 1 next year if approved. // «Если закон примут, он вступит в силу с 1 сентября следующего года».
+~ It could take effect sometime next year at the earliest. // True, but the date is given.
+- It could come into force within the next thirty days. // 30 days is the time allowed for amendments.
+x It could take effect as soon as it is approved. // It still needs a second reading.
 ^ он вступит в силу с 1 сентября следующего года

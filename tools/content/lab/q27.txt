@@ -28,19 +28,19 @@ x Surprise that it rained after all.
 [detail] Благодаря дождям пожар потушили за два дня. Никто не погиб, но три дома сгорели, и их жители пока живут у родственников в соседнем селе.
 = Thanks to the rains the fire was put out in two days. No one died, but three houses burned down, and their occupants are living for the time being with relatives in the neighboring village.
 ? Where are the people whose houses burned?
-+ Staying with relatives in the next village, for now.
-~ Away from their own homes.
-- In a school in the town.
-x In the hospital.
++ They are with relatives in the next village for now.
+~ They are staying away from their own homes.
+- They are staying in a school in town.
+x They are receiving treatment in the hospital.
 ! «Пока живут у родственников в соседнем селе». No school is mentioned, and the text says only that no one died.
 
 [seq] Гроза началась внезапно. Сначала стало темно, как вечером, потом подул сильный ветер, и только после этого пошёл дождь. Молнию мы увидели уже из окна.
 = The thunderstorm began suddenly. First it grew dark as in the evening, then a strong wind got up, and only after that did the rain start. We saw the lightning from the window, once we were indoors.
 ? In what order did things happen?
 + Darkness, wind, rain, then lightning.
-~ It grew dark well before the rain began.
-- Rain, then wind, then darkness.
-x The lightning came first, then the rain and the wind, and the darkness last of all.
+~ Darkness came first, with rain following much later.
+- Rain, then wind, darkness and lightning.
+x Lightning, then rain, wind and darkness.
 ! «Сначала… потом… и только после этого» fixes the order, and «уже из окна» places the lightning last.
 
 [main] Большинство стихийных бедствий нельзя остановить. Но к ним можно подготовиться: знать, куда идти, что взять с собой и кому звонить. Те, кто готов, страдают гораздо меньше.

@@ -145,9 +145,9 @@ x On Wednesday morning.
 [tone] — Как отпуск? — Отлично. Три дня шёл дождь, потом я заболел, а в конце у нас украли чемодан.
 = "How was the vacation?" "Excellent. It rained for three days, then I fell ill, and at the end our suitcase was stolen."
 ? What does «отлично» mean in this reply?
-+ The opposite: it is said with irony about a vacation that went badly.
-~ It is not meant literally.
-- The vacation really was excellent.
++ It is an ironic way to describe a bad vacation.
+~ The speaker means something other than the literal word.
+- The speaker really did have an excellent vacation.
 x The speaker did not go on vacation.
 ! Everything listed after «отлично» is a misfortune, so the word can only be ironic.
 
@@ -181,9 +181,9 @@ x Nothing: they stayed in the first room.
 [infer] На фотографии из отпуска папа стоит у моря в костюме и с телефоном. Мама говорит, что он и там работал.
 = In the vacation photograph Dad is standing by the sea in a suit, with a telephone. Mom says that he worked there too.
 ? What does the photograph show about Dad's vacation?
-+ He did not really rest: he went on working even at the seaside.
++ He kept working even on his seaside vacation.
 ~ He looked out of place on the beach.
-- He spent the whole vacation swimming.
+- He spent his entire vacation swimming in the sea.
 x He did not go on vacation at all.
 ! A suit and a phone on the beach, and Mom's «и там работал», where «и» means «even there».
 

@@ -57,14 +57,14 @@ x Each child played happily with the very toy that he or she had been given.
 ? When was the daughter born?
 + In the September of the following year.
 ~ The year after the wedding.
-- In May, a year after they met.
+- In May a year after they met.
 x Before the wedding.
 ! «Через год» counts from the event just named, the September wedding.
 
 [vocab] Сестра давно замужем, а я всё ещё не женат.
 = My sister has long been married, and I am still not married.
 ? What do we learn about the speaker?
-+ He is a man, and unmarried.
++ The speaker is an unmarried man.
 ~ The speaker is not married yet.
 - She is a woman who has never married.
 x He got married a long time ago.
@@ -91,7 +91,7 @@ x He has never liked ties.
 [purpose] Дорогая Анна Петровна! Поздравляем Вас с днём рождения! Желаем здоровья, счастья и чтобы внуки звонили каждый день. Ваши соседи Ивановы.
 = Dear Anna Petrovna! Happy birthday! We wish you health, happiness, and that your grandchildren may call every day. Your neighbors the Ivanovs.
 ? What is this text?
-+ A birthday greeting from her neighbors, with their wishes for her.
++ Her neighbors' birthday wishes for her.
 ~ A greeting card.
 - An invitation from the neighbors to a birthday party at their home.
 x A letter from her grandchildren.
@@ -100,7 +100,7 @@ x A letter from her grandchildren.
 [cause] Свадьбу отмечали не в ресторане, а дома: невеста сказала, что бабушке девяносто лет и ей трудно ездить.
 = The wedding was celebrated not in a restaurant but at home: the bride said that her grandmother is ninety and finds it hard to travel.
 ? Why was the wedding held at home?
-+ So the grandmother, ninety, could come.
++ To let the ninety-year-old grandmother attend.
 ~ For the sake of an elderly relative.
 - Because a restaurant would have cost the family too much.
 x Because the grandmother refused to come.
@@ -121,7 +121,7 @@ x She tells him every day how good he is.
 + Ten.
 ~ Twice as many as children.
 - Five.
-x One, the great-grandson.
+x One great-grandson.
 ! Five children with two each make ten grandchildren. One is the great-grandchild.
 
 [cause] Отец у нас строгий: его самого воспитывали так же, и он уверен, что это правильно. А любит он нас очень.
@@ -145,9 +145,9 @@ x The watch.
 [tone] — Ты опять забыл про годовщину свадьбы? — Нет, я помню. Она была вчера.
 = "Have you forgotten our wedding anniversary again?" "No, I remember. It was yesterday."
 ? What does the husband's answer amount to?
-+ An admission, half as a joke: he remembers it, a day too late.
++ He jokingly admits to remembering the occasion a day late.
 ~ He did forget it on the day.
-- A proof that he did not forget the date this year, and never has.
+- He insists that he remembered the date this year as he always has.
 x A denial that they are married.
 ! «Я помню» sounds like a defense, but «она была вчера» gives him away.
 
@@ -163,17 +163,17 @@ x The grandfather's own.
 [vocab] Мой младший брат очень упрямый: если он что-то решил, спорить с ним бесполезно.
 = My younger brother is very stubborn: if he has decided something, it is useless to argue with him.
 ? What does «упрямый» mean?
-+ Stubborn: he will not change his mind.
++ Unwilling to change his mind.
 ~ Hard to argue with once he has decided.
-- Smart.
+- Quick to understand new ideas.
 x Easily persuaded by anyone who argues with him.
 ! The colon explains the word: once he has decided, argument is useless.
 
 [main] Говорят, что характер не меняется. Но моя бабушка в семьдесят лет научилась водить машину, а в семьдесят пять — извиняться. Второе, по её словам, было труднее.
 = They say that character does not change. But my grandmother learned to drive at seventy and to apologize at seventy-five. The second, in her words, was harder.
 ? What is the point of the story?
-+ People can change even late in life, though changing one's character is the harder kind of learning.
-~ Character can change after all.
-- Character never changes.
-x Learning to drive is harder than anything.
++ Changing your character is difficult but possible even late in life.
+~ People sometimes succeed in changing their character.
+- A person's character never changes with age.
+x Learning to drive is the greatest challenge anyone faces.
 ! «Но» answers the saying with an example, and the last sentence ranks the two achievements.

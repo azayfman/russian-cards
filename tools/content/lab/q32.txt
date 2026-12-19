@@ -1,10 +1,10 @@
 [detail] Батальон получил приказ взять мост до рассвета. К пяти утра мост был взят, но противник успел взорвать дорогу за ним.
 = The battalion received an order to take the bridge before dawn. By five in the morning the bridge had been taken, but the enemy had managed to blow up the road beyond it.
 ? How did the operation end?
-+ The bridge was taken in time, but the road beyond it was destroyed.
-~ The order was carried out.
-- The enemy blew up the bridge.
-x The battalion failed to take the bridge.
++ They took the bridge on time but found the road beyond it destroyed.
+~ The battalion carried out the orders it received.
+- The enemy destroyed the bridge before the battalion reached it.
+x The battalion was unable to capture the bridge in time.
 ! «Мост был взят, но…» gives success with a loss attached. What was blown up was «дорогу за ним», not the bridge.
 
 [num] В роте сто двадцать солдат. Треть из них — контрактники, остальные служат по призыву.
@@ -48,14 +48,14 @@ x At once, as soon as the very first convoy appeared on the road below.
 ? What is the commander's attitude to Private Smirnov?
 + Deep respect for his courage.
 ~ Approval.
-- Polite praise, written only to comfort the mother after bad news.
+- Polite praise meant to comfort the mother after the bad news.
 x Disappointment in the young soldier.
 ! The deed is told plainly, and «таких солдат… немного» sets Smirnov apart. No bad news is mentioned: the letter tells her what her son did.
 
 [vocab] После трёх суток боёв полк отвели в тыл. Солдатам дали два дня, чтобы выспаться и помыться.
 = After three days and nights of fighting the regiment was pulled back to the rear. The soldiers were given two days to catch up on sleep and wash.
 ? What does «отвели в тыл» mean?
-+ Moved back behind the lines, away from the fighting.
++ Sent to the rear away from the fighting.
 ~ Sent somewhere to rest.
 - Sent forward to the front line to join in the fighting.
 x Sent home for good.

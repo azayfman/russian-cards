@@ -39,14 +39,14 @@ x The brother still buys his clothes at the market.
 ? Why didn't they buy the sheepskin coat?
 + The store did not have it in the right size.
 ~ There was a problem that had nothing to do with its look or its warmth.
-- It was a good coat, but it cost much too much.
+- They liked the coat but found it too expensive.
 x It was not warm enough.
 ! Everything before «но» is praise, including the price; the reason comes after it: no size. "A problem that had nothing to do with its look" is true but never names it.
 
 [tone] — Смотри, какая шуба! Всего девятьсот тысяч! — «Всего»? Честно говоря, моя машина стоит меньше.
 = "Look, what a fur coat! Only nine hundred thousand!" "'Only'? Frankly, my car costs less."
 ? How does the second speaker react to the price?
-+ With irony: to him the price is absurdly high.
++ He jokes about how absurdly high the price is.
 ~ He thinks the coat is expensive.
 - He is angry that she wants to buy such an expensive coat.
 x He agrees that it is a bargain.
@@ -94,7 +94,7 @@ x To tell customers the store is closed on the weekend.
 + Warmth matters more to her than fashion.
 ~ She likes her coat.
 - She thinks her friends understand nothing about fashion.
-x She plans to buy a new, fashionable coat.
+x She plans to buy a fashionable new coat.
 ! «Зато» accepts the criticism and sets something better against it: not fashionable, but warm. She does not dispute their taste.
 
 [detail] Мужской отдел находится на третьем этаже, рядом с отделом обуви. Детские вещи продают на первом, а женская одежда — на втором и на третьем.
@@ -103,7 +103,7 @@ x She plans to buy a new, fashionable coat.
 + On the second and third floors.
 ~ On the same floor as the men's department.
 - On the second floor only.
-x On the first floor, next to the children's things.
+x On the first floor beside the children's section.
 ! «На втором и на третьем» names two floors. The third floor is shared with the men's department, so "the same floor as the men's department" is true but gives only half of the answer.
 
 [detail] Виктор читал книгу всю неделю, но не прочитал. Анна прочитала её за два дня.
@@ -145,9 +145,9 @@ x Only one.
 [infer] — Сколько стоит это пальто? — Двадцать тысяч. — А со скидкой? — Это уже со скидкой.
 = "How much is this coat?" "Twenty thousand." "And with a discount?" "That is already with the discount."
 ? What does the customer learn from the last reply?
-+ The price will go no lower: twenty thousand is the reduced price.
-~ There is a discount on the coat.
-- The coat can still be had for a little less than twenty thousand if she asks.
++ Twenty thousand is already the lowest discounted price.
+~ The coat is available at a discount.
+- The store will go below twenty thousand if she asks.
 x The coat is not for sale.
 ! «Это уже со скидкой»: «уже» means the discount has been counted in.
 
@@ -165,17 +165,17 @@ x He does not need a new jacket.
 ? When does the store close on Sunday?
 + At seven in the evening.
 ~ Earlier than on other days.
-- At nine in the evening, as on weekdays.
+- At nine in the evening as on weekdays.
 x At eight o'clock in the morning.
 ! Nine less two hours is seven. Nine is the closing time on the other days.
 
 [infer] Нина два часа выбирала платье, потом ещё час — туфли. Сумку она купила за пять минут.
 = Nina spent two hours choosing a dress, then another hour on shoes. The bag she bought in five minutes.
 ? What does the last sentence tell us?
-+ The bag took her almost no time, unlike the dress and the shoes.
-~ She chose the bag quickly.
++ She chose the bag much faster than the dress or the shoes.
+~ She made up her mind about the bag very quickly.
 - She spent three hours choosing the bag and bought the dress at once.
-x She did not buy a bag.
+x She decided to leave the store without a bag.
 ! «За пять минут» stands against two hours and one hour; three hours is the dress and the shoes together.
 
 [tone] — Тебе нравится мой новый костюм? — Главное, что он нравится тебе.

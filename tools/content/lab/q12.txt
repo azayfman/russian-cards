@@ -73,10 +73,10 @@ x Neither of them.
 [detail] — Извините, где здесь остановка? — Прямо, потом направо, на площади.
 = "Excuse me, where is the stop around here?" "Straight ahead, then to the right, on the square."
 ? Where is the stop?
-+ On the square: straight ahead, then to the right.
-~ Not far from here.
++ Straight ahead, then right to the square.
+~ A short distance from where they are.
 - Straight ahead, then to the left.
-x On the bridge.
+x On the bridge near the square.
 ! «Прямо, потом направо, на площади». «Налево» is never said.
 
 [vocab] — Вы были в лесу? — Нет, я никогда не был в лесу.

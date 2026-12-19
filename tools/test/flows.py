@@ -191,7 +191,7 @@ def restore(browser,url):
                 if time.monotonic()>until:
                     raise RuntimeError('The app never finished loading after the import')
                 pg.wait_for_timeout(80)
-            assert inspect(pg,"return backup.lastRestore()?.cards") == 2
+            assert inspect(pg,"await orr.orSettled();return backup.lastRestore()?.cards") == 2
             totals.append(inspect(pg,"return [Object.keys(ST.cards).length,Object.keys(skills.evidence().cards).length,skills.evidence().misses.length]"))
     return totals==[[2,2,2],[2,2,2]], 'After reload, [schedules, skills, misses] for Merge and Replace = '+str(totals)
 

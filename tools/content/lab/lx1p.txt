@@ -23,10 +23,10 @@ x The buses will stop running for the summer. // They keep running, by another r
 x To show that the bridge can wait a little longer. // He says the opposite: «ждать больше нельзя».
 ^ мост не ремонтировали тридцать лет и ждать больше нельзя
 ? [main] What is the news item mainly about?
-+ A bridge closing for repairs, and how traffic will manage. // The closure, its length, the bus detour and the path for pedestrians.
++ A bridge closure for repairs and the traffic detours it requires. // The closure, its length, the bus detour and the path for pedestrians.
 ~ Buses three and seven taking a longer road until the end of August. // True, but that is one part; the item is about the closure as a whole.
-- A new bridge being built over the Kamenka. // The old bridge is being repaired, not replaced.
-x A bridge closed for good after thirty years. // It closes until the end of August.
+- The construction of a new bridge over the Kamenka River. // The old bridge is being repaired, not replaced.
+x The permanent closure of a bridge after thirty years of use. // It closes until the end of August.
 ^ С понедельника мост через реку Каменку закрывается на ремонт
 
 @ Сообщение от хозяина квартиры | голосовое сообщение | A message from the landlord
@@ -36,8 +36,8 @@ x A bridge closed for good after thirty years. // It closes until the end of Aug
 ? [detail] What should Andrei do about Wednesday?
 + Be in from ten to twelve, or leave the key with the neighbor. // Both ways are offered.
 ~ Make sure the electrician can get in to check the meter. // True, but the landlord says exactly how.
-- Leave the key under the mat for the electrician. // The key goes to the neighbor in apartment six.
-x Take the meter to the electrician. // The electrician comes to the apartment.
+- Leave his key under the mat so the electrician can let himself in. // The key goes to the neighbor in apartment six.
+x Remove the meter and take it to the electrician for a check. // The electrician comes to the apartment.
 ^ будьте дома или оставьте ключ соседке из шестой квартиры
 ? [cause] Why is a new washing machine coming?
 + The old one is no longer worth repairing. // «Чинить старую уже нет смысла, поэтому в субботу привезут новую».
@@ -81,10 +81,10 @@ x Complaints about how Andrei looks after the apartment. // The landlord complai
 x Three thousand rubles. // That is the price for one month.
 ^ на год — двадцать четыре тысячи | годовой абонемент стоит на четверть дешевле
 ? [detail] What does the caller learn about the pool?
-+ Included in the yearly membership, extra with the monthly. // «В годовой — да. В месячный — нет».
-~ It is not always included in the price. // True, but the rule is stated exactly.
-- It is included in every membership this week. // This week's offer is only about the price of the yearly membership.
-x The club has no pool. // It has one; the question is who pays extra.
++ A yearly pass covers the pool but monthly members pay extra. // «В годовой — да. В месячный — нет».
+~ Some members have to pay extra to use the pool. // True, but the rule is stated exactly.
+- All passes bought this week include use of the pool. // This week's offer is only about the price of the yearly membership.
+x The club offers memberships but has no swimming pool. // It has one; the question is who pays extra.
 ^ за бассейн нужно платить отдельно | В годовой — да
 ? [detail] What does the caller need in order to try the club?
 + Her passport. // «Первое занятие у нас бесплатное, только возьмите с собой паспорт».
@@ -143,8 +143,8 @@ x The price of tickets on weekdays. // Only free Sunday admission is mentioned.
 x She had always loved sport. // She says the opposite: «раньше я вообще не любила спорт».
 ^ потому что врач посоветовал больше двигаться
 ? [detail] What was hardest for her in the race?
-+ The heat, not the distance. // «Не дистанция, а жара».
-~ The weather on the day of the race. // True, but she names it.
++ Running in the heat on race day. // «Не дистанция, а жара».
+~ Coping with the weather during the race. // True, but she names it.
 - The last twelve kilometers of the distance. // She wanted to stop after kilometer thirty, but says the distance was not the hard part.
 x Running with none of her family there. // Her children were standing by the road.
 ^ Не дистанция, а жара
@@ -190,9 +190,9 @@ x He arrived at the airport too late. // He came two hours early.
 ^ объявление я не услышал, потому что был в наушниках
 ? [seq] What happened after he noticed that nobody was around?
 + He ran to the new gate, but the doors had closed. // The gate had become twenty-two; «двери уже закрыли».
-~ He ran to another gate. // True, but the story also says how the run ended.
+~ He left his gate and ran to another one. // True, but the story also says how the run ended.
 - He ran back to gate twelve and just made it. // Twelve is the gate he was sitting at, and he did not get on.
-x He went to drink a coffee. // The coffee came first, before the reading.
+x He left the empty gate to get a cup of coffee. // The coffee came first, before the reading.
 ^ Я побежал через весь аэропорт, но двери уже закрыли
 ? [infer] What did he learn from this?
 + No headphones at airports. // «С тех пор в аэропорту я наушники не надеваю».

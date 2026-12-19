@@ -21,10 +21,10 @@ x He gets angry. // He is «очень добрый» and simply changes the sub
 x The narrator does not like walking. // Nothing suggests it.
 ^ Она старая и ходит медленно, поэтому мы гуляем недалеко
 ? [infer] Why does the narrator think Sasha is a good doctor?
-+ Because he listens well, even to dull things. // «Он умеет слушать. Даже когда я рассказываю о бухгалтерии».
++ Because he listens even when the subject is boring. // «Он умеет слушать. Даже когда я рассказываю о бухгалтерии».
 ~ Because of the kind of person he is. // True, but the text names the quality: he listens.
 - Because he talks a great deal about medicine at home. // He avoids talking about work.
-x Because he works on Saturdays. // On Saturdays he goes for a walk.
+x Because he sees patients at work on Saturdays. // On Saturdays he goes for a walk.
 ^ Он умеет слушать
 ? [tone] What is the tone of Sasha's remark about who is taking the walk?
 + Fond humor about the old dog. // «Это она гуляет, а мы только ходим рядом».

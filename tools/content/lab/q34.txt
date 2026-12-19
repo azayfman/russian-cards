@@ -82,10 +82,10 @@ x The company has been hacked.
 [purpose] Уважаемый клиент! Ваша посылка ждёт вас в отделении номер двенадцать. Срок хранения — семь дней. При получении нужен паспорт.
 = Dear customer! Your package is waiting for you at branch No. 12. It will be kept for seven days. A passport is needed to pick it up.
 ? What does the customer need to know from this message?
-+ Where to pick up the package, within what time, and what document to bring.
-~ That a package has arrived.
++ Where and when to collect the package and what document to bring.
+~ That a package is waiting for him at the pickup point.
 - That the package will be delivered to his home in seven days.
-x That the package has been sent back.
+x That the package has already gone back to the sender.
 ! Three facts: the branch, the seven-day limit, the passport. Nothing is said of home delivery.
 
 [ref] Отправитель написал на конверте только свой адрес, а адрес получателя забыл. Письмо вернулось к нему через три дня.
@@ -100,8 +100,8 @@ x To the post office, where it has stayed ever since and will stay for good.
 [infer] Сын научил отца пользоваться видеосвязью. Теперь отец звонит ему каждый вечер, чтобы показать, что выросло в саду. Сын говорит, что немного жалеет.
 = The son taught his father to use video calls. Now his father calls him every evening to show what has grown in the garden. The son says he is a little sorry.
 ? What is the son "a little sorry" about?
-+ Having taught his father, now that the calls come every single evening; he says it as a joke.
++ He jokes that teaching his father has led to calls every evening.
 ~ The number of calls he now gets.
-- His father's failure to learn video calling, in spite of all the lessons he was given.
+- His father still cannot make video calls despite all the lessons.
 x Not having a garden of his own.
 ! The regret follows the nightly calls about the garden. «Немного» shows it is affectionate, not a real complaint.

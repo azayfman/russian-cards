@@ -5,7 +5,7 @@
 = A heavy snowfall that began on Monday night has disrupted traffic in several districts of the region. According to the road service, more than two hundred vehicles were stuck in a jam on the highway between Yartsevo and the regional center. Rescuers took hot tea and fuel around to the drivers. By morning the highway had been reopened, but trucks are still not allowed through. In three settlements there is no electricity because of broken power lines; it is promised back within twenty-four hours. Schools in those settlements are closed today, while in the regional center classes are being held as usual. Forecasters warn that more snow is expected on Thursday, and advise people not to leave town unless they have to.
 * снегопад — snowfall; нарушить — to disrupt; движение — traffic; трасса — highway; пробка — traffic jam; спасатель — rescuer; топливо — fuel; грузовик — truck; обрыв проводов — broken power lines; сутки — twenty-four hours; синоптик — weather forecaster; предупреждать — to warn; необходимость — necessity; посёлок — settlement; проезд — passage, way through; пока — so far, still; его — it (here: the electricity)
 ? [main] What is the report mainly about?
-+ The trouble the snowfall caused, and how it is being handled. // Roads, power and schools are covered in turn, each with the state of things now.
++ The problems caused by snow and the response to them. // Roads, power and schools are covered in turn, each with the state of things now.
 ~ A jam of two hundred vehicles on the highway near Yartsevo. // True, but the report also covers power, schools and the forecast.
 - A crash on the highway involving two hundred vehicles. // Vehicles stood in a jam; no accident is mentioned.
 x Preparations for a snowfall expected on Tuesday. // The snow has already fallen; the next is expected on Thursday.
@@ -50,10 +50,10 @@ x The fuel the rescuers took to drivers. // The fuel was handed out; nothing is 
 = "Not money, as everyone thinks, but people. Young specialists leave because the pay is low. Because of that we are forced to close an hour earlier in the evenings."
 * эпоха — age, era; согласны — (you) agree; пенсионер — retiree; превращаться — to turn into; скорее — rather; деться — to go, disappear; хватать — to be enough; специалист — specialist; зарплата — salary, pay; вынуждены — forced (to); тихий — quiet; молодые родители — young parents; наш — our
 ? [main] What is Elena Viktorovna's main point?
-+ Libraries are still needed, as places to work and learn. // More readers come, but «не всегда за книгами»; it is «место, где можно бесплатно учиться».
++ Libraries still serve a need as places to work and learn. // More readers come, but «не всегда за книгами»; it is «место, где можно бесплатно учиться».
 ~ Students now come for a quiet place to work. // True, but that is one of three groups; her point is what libraries have become.
 - Libraries survive because people have gone back to paper books. // She says visitors come «уже не всегда за книгами».
-x The internet has made libraries unnecessary. // That is the opinion she is asked about and rejects.
+x Libraries have lost their purpose now that everyone uses the internet. // That is the opinion she is asked about and rejects.
 ^ место, где можно бесплатно учиться | приходят они уже не всегда за книгами
 ? [detail] What has happened to the number of readers in five years?
 + It has grown. // «Не меньше, а больше».
@@ -68,16 +68,16 @@ x It has fallen. // She says the opposite.
 x Fewer readers come in the evening. // Readers have become more numerous, and no drop in the evening is mentioned.
 ^ Молодые специалисты уходят, потому что зарплата маленькая | Из-за этого по вечерам мы вынуждены закрываться на час раньше
 ? [vocab] What does she mean by «книги никуда не делись»?
-+ The books are still there, as one part of the work. // She adds at once: «теперь это только часть нашей работы».
-~ The library still has books. // True, but she is saying they have kept their place in its work.
++ Books remain one part of the library's work. // She adds at once: «теперь это только часть нашей работы».
+~ The library still has books on its shelves. // True, but she is saying they have kept their place in its work.
 - The library has nowhere to put its books. // That would be «книги некуда деть»; «никуда не делись» means they have not gone anywhere.
 x Nobody borrows the books any more. // They remain part of the library's work.
 ^ Книги никуда не делись, но теперь это только часть нашей работы
 ? [tone] How does she answer the suggestion that the library is becoming a club?
-+ She corrects it mildly: rather a place to study. // «Скорее в место, где можно бесплатно учиться».
-~ She agrees that the library is changing. // True, but she replaces «клуб» with a description of her own.
++ She gently suggests calling it a place to study. // «Скорее в место, где можно бесплатно учиться».
+~ She agrees that the role of the library is changing. // True, but she replaces «клуб» with a description of her own.
 - She is offended and calls the idea absurd. // «Скорее» is a mild correction, not an angry one.
-x She accepts the word «клуб» completely. // She offers «скорее» another description.
+x She agrees that «клуб» describes the library perfectly. // She offers «скорее» another description.
 ^ Скорее в место, где можно бесплатно учиться
 
 @ Самокаты в городе | радиорепортаж | Scooters in the city
@@ -97,10 +97,10 @@ x Fewer pedestrians were injured last summer than the year before. // The number
 x There is none: scooters may not go there at all. // A limit is set there, so riding is allowed.
 ^ а возле школ и больниц — десяти
 ? [infer] Who will be hardest for the police to check, and why?
-+ Private owners: only they control their speed. // The rented ones have limiters; private owners «должны следить за скоростью сами».
-~ People who ride their own scooters. // True, but the reason is left out: nothing limits their speed but the rider.
-- Rental companies that have no limiters yet. // They have already fitted them.
-x Pedestrians in the parks. // They are the ones the rules protect.
++ Riders on private scooters because they regulate their own speed. // The rented ones have limiters; private owners «должны следить за скоростью сами».
+~ People riding their own scooters in the restricted areas. // True, but the reason is left out: nothing limits their speed but the rider.
+- Rental companies because their scooters still lack speed limiters. // They have already fitted them.
+x Pedestrians because the police cannot track their speed in parks. // They are the ones the rules protect.
 ^ именно их, по словам полиции, проверять труднее всего | владельцы собственных самокатов должны следить за скоростью сами
 ? [num] What does breaking the rules cost?
 + From one to three thousand rubles. // «От одной до трёх тысяч рублей».
@@ -126,10 +126,10 @@ x During sleep the brain simply rests. // That is the old view the lecturer call
 x The student slept too long before the exam. // The student did not sleep at all.
 ^ Он сортирует то, что мы узнали за день, и решает, что сохранить, а что забыть | помнит хуже, чем тот, кто выспался
 ? [infer] What is the danger in sleeping less than six hours?
-+ As many mistakes as a slightly drunk person, unnoticed. // «Но сам этого не замечает».
++ You may miss your own mistakes even at the error rate of someone slightly drunk. // «Но сам этого не замечает».
 ~ You make more mistakes than someone who has slept enough. // True, but the worst of it is not noticing.
 - You feel slightly drunk all next day and can't work. // The comparison is about the number of mistakes; the person notices nothing.
-x You remember the day's learning better. // Short sleep is presented as harmful, not helpful.
+x You remember what you learned that day better than usual. // Short sleep is presented as harmful, not helpful.
 ^ ошибается так же часто, как слегка пьяный, но сам этого не замечает
 ? [detail] What does the lecturer say about weekends?
 + Lost sleep can't be made up then. // «Выспаться в выходные за всю неделю… нельзя».
@@ -172,10 +172,10 @@ x On Thursday. // Thursday was the old day of the meeting.
 = In one of the courtyards on Chekhov Street an experiment has been running for half a year: the residents of three buildings sort their trash. Instead of the usual bins there are four different ones here, for paper, glass, plastic and everything else. At first, admits the manager Olga Belova, it went badly: people threw everything, without sorting, into the nearest bin. What helped was not fines, which nobody introduced anyway, but children. A lesson on recycling was held at the neighboring school, and the students began correcting their parents. Now about seventy percent of the residents sort correctly. The city promises to extend the experiment to the whole district if within a year the share grows to eighty. True, some residents are unhappy: the truck for the glass comes too early and wakes the whole courtyard.
 * эксперимент — experiment; жилец — resident; мусор — trash, garbage; бак — trash container; стекло — glass; признаваться — to admit; подряд — one after another, without choosing; штраф — fine; переработка — recycling; отходы — waste; поправлять — to correct; доля — share; распространить — to extend; недовольны — unhappy; будить — to wake; сортировать — to sort; управляющая — manager; пластик — plastic; около — about
 ? [cause] What made the residents start sorting properly?
-+ Their children, after a lesson at school. // «Помогли… дети»: «школьники стали поправлять родителей».
-~ The neighboring school helped. // True, but the change came through the children at home.
++ Their children passed on what they learned in school. // «Помогли… дети»: «школьники стали поправлять родителей».
+~ The neighboring school helped the residents. // True, but the change came through the children at home.
 - A recycling lesson held for the residents. // The lesson was for the students, at their school.
-x Fines for using the wrong bin. // Fines «никто и не вводил».
+x The threat of fines for using the wrong bin. // Fines «никто и не вводил».
 ^ школьники стали поправлять родителей | Помогли не штрафы, которых никто и не вводил, а дети
 ? [detail] What has to happen for the experiment to spread to the whole district?
 + Eighty percent sorting correctly within a year. // «Если за год доля вырастет до восьмидесяти».
