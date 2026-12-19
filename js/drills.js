@@ -375,14 +375,14 @@ async function indexSentences() {
   SENT = []; SIDX = {}; SENSE = {}; EXTRA = extra || {}; PAIRS=null;
   const posOf = {}; for (const c of Object.values(CARDS)) if (c.t === 'v' && c.pos) posOf[norm(headAcc(c.ru))] ??= c.pos;
   const shape = (t, lem) => { t = plain(t).toLowerCase(); const l = norm(lem || ''); if (D.verbs[l] || (!posOf[l] && /(ть|ться|ти|чь)$/.test(l))) return /(ть|ться|ти|тись|чь|чься)$/.test(t) ? 'inf' : /(л|ла|ло|ли|лся|лась|лось|лись)$/.test(t) ? 'vpast' : 'vfin'; const p = posOf[l]; return p === 'a' ? 'adj' : p === 'n' ? 'noun' : 'other'; };
-  for (const n in raw) for (const r of raw[n]) {
+  for (const n in raw) for (const [line,r] of raw[n].entries()) {
     // r: [Russian with the gap in braces, English, the card's headword, other natural orders]. A headword with more than the word
     // («рабо́чий (adj. noun)», «учи́ть / научи́ть») names one card of several that share the word, and is that card's example.
     const m = /\{([^}]+)\}/.exec(r[0]), sense = r[2] && norm(headword(r[2])) !== norm(r[2]) ? norm(r[2]) : '';
-    const s = { n: +n, ru: r[0].replace(/[{}]/g, ''), en: r[1], target: m ? m[1] : null, lem: sense ? norm(headword(r[2])) : r[2] || (m ? norm(m[1]) : null), sense, tpl: r[0], alts: Array.isArray(r[3]) ? r[3] : [] };
+    const s = { n: +n, line: line+1, ru: r[0].replace(/[{}]/g, ''), en: r[1], target: m ? m[1] : null, lem: sense ? norm(headword(r[2])) : r[2] || (m ? norm(m[1]) : null), sense, tpl: r[0], alts: Array.isArray(r[3]) ? r[3] : [] };
     if (s.target) s.shape = shape(s.target, s.lem); SENT.push(s); if (s.lem) (SIDX[norm(s.lem)] ??= []).push(s); if (sense) (SENSE[sense] ??= []).push(s);
   }
-  const pickFor = (c, a) => a[(c.id.length + (c.n || 0)) % a.length], asEx = s => [s.ru, s.en, s.target], owner = new Map(SENT.filter(s => s.sense).map(s => [norm(s.ru), s.sense]));
+  const pickFor = (c, a) => a[(c.id.length + (c.n || 0)) % a.length], asEx = s => [s.ru, s.en, s.target, ['phrase',s.n,s.line]], owner = new Map(SENT.filter(s => s.sense).map(s => [norm(s.ru), s.sense]));
   // A Phrases sentence fits a card when it uses the card's own verb (not «сказа́л» for говори́ть, not «пострада́ли» for страда́ть), and,
   // for a phrase card, the rest of the phrase («сдать бага́ж», not «сдаю́т ко́мнату»).
   const fits = (c, s) => {
@@ -401,7 +401,11 @@ async function indexSentences() {
     // A failed download must not substitute a homonym or cache an incomplete index.
     if (!complete) return c.ex ? customEx(c) : null;
     if (Object.hasOwn(senses,c.id)) return senses[c.id];
-    if (c.ex) return customEx(c);
+    if (c.ex) {
+      const example=customEx(c);
+      if (!c.custom) example[3]=['entry',c.n,c.id];
+      return example;
+    }
     if (SENSE[c.key]) return asEx(pickFor(c, SENSE[c.key]));
     const key = norm(plain(headAcc(c.ru)) || c.key), cand = (SIDX[key] || []).filter(s => s.n <= c.n && (!s.sense || s.sense === c.key) && fits(c, s)), same = cand.filter(s => s.n === c.n);
     if (same.length) return asEx(pickFor(c, same));

@@ -22,7 +22,7 @@ A letter after the number only splits a long file: s18.txt, s18b.txt.
       = English
       ? Question
       + best answer
-      ~ true, but weaker
+      ~ partial answer (at least one relevant detail)
       - tempting, not quite true
       x plainly wrong
       ! why
@@ -36,7 +36,7 @@ A letter after the number only splits a long file: s18.txt, s18b.txt.
       * word — gloss; word — gloss      (a phrase glosses its words only where they stand together in a sentence)
       ? [type] Question
       + best // why
-      ~ weaker // why
+      ~ partial // why
       - tempting // why
       x wrong // why
       ^ words quoted from the passage that hold the answer | a second quote

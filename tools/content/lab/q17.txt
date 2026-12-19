@@ -144,11 +144,11 @@ x At any time he likes: there is always fresh bread there.
 
 [seq] Сначала нужно помыть овощи, потом порезать их и только после этого добавить соль и масло.
 = First the vegetables have to be washed, then cut up, and only after that are salt and oil added.
-? What is done last?
-+ Salt and oil are added.
-~ Something is done to the vegetables.
-- The vegetables are washed.
-x The vegetables are cut up.
+? What goes into the dish once the vegetables have been cut?
++ Salt and oil.
+~ Salt is added.
+- Water and salt.
+x Nothing else is added.
 ! «Только после этого добавить соль и масло» comes after both washing and cutting.
 
 [tone] — Как тебе мой торт? — Очень… интересный. А что в нём? — Соль вместо сахара, кажется.

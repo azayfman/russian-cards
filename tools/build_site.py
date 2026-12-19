@@ -149,14 +149,14 @@ def build_examples(senses):
             if not en or answer == '—' or '{}' not in text: continue
             at = text.index('{}')
             sents.append({'n': lesson['n'], 'ru': text.replace('{}', answer, 1), 'en': en, 'gap': (at, at + len(answer)), 'hint': hint, 'ans': answer,
-                          'tag': lesson['tags'][it[1]][0]})
+                          'tag': lesson['tags'][it[1]][0], 'source': ['drill',lesson['n'],it[0]]})
     sidx = set()                    # headwords js/drills.js finds in data/sentences.json before it looks here
     for n, rows in json.load(io.open('data/sentences.json', encoding='utf-8')).items():
-        for r in rows:
+        for line, r in enumerate(rows,1):
             m = re.search(r'\{([^}]+)\}', r[0])
             if len(r) > 2 and r[2] or m: sidx.add(normal(r[2] if len(r) > 2 and r[2] else m.group(1)))
             at = m.start() if m else 0
-            sents.append({'n': int(n), 'ru': r[0].replace('{', '').replace('}', ''), 'en': r[1], 'gap': (at, at + len(m.group(1))) if m else (0, 0), 'tag': ''})
+            sents.append({'n': int(n), 'ru': r[0].replace('{', '').replace('}', ''), 'en': r[1], 'gap': (at, at + len(m.group(1))) if m else (0, 0), 'tag': '', 'source': ['phrase',int(n),line]})
     # a drill answer is a form of the word its hint names, unless it belongs to another word (по-испа́нски -> испа́нский язы́к,
     # англича́нин -> англича́нка, тёплый -> тепло́); for a pair hint, of the member it resembles most
     attested = {}
@@ -245,7 +245,7 @@ def build_examples(senses):
                     if best is None or rank < best[0]: best = (rank, i, target)
         if best:
             _, i, target = best; s = sents[i]; used[(n, i)] = used.get((n, i), 0) + 1; tag_used[(n, s['tag'])] = tag_used.get((n, s['tag']), 0) + 1
-            examples[ek] = [s['ru'], s['en'], target] if target else [s['ru'], s['en']]
+            examples[ek] = [s['ru'], s['en'], target or None, s['source']]
     # Remove a fallback only if no other card still uses that key.
     used_keys = {str(c['n'])+':'+c['key'] for c in cards if c.get('id') not in senses}
     examples = {k:v for k,v in examples.items() if k in used_keys}

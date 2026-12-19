@@ -81,11 +81,11 @@ x The company has been hacked.
 
 [purpose] Уважаемый клиент! Ваша посылка ждёт вас в отделении номер двенадцать. Срок хранения — семь дней. При получении нужен паспорт.
 = Dear customer! Your package is waiting for you at branch No. 12. It will be kept for seven days. A passport is needed to pick it up.
-? What does the customer need to know from this message?
-+ Where and when to collect the package and what document to bring.
-~ That a package is waiting for him at the pickup point.
-- That the package will be delivered to his home in seven days.
-x That the package has already gone back to the sender.
+? Which instructions cover the location, deadline and identification requirement?
++ Branch 12 within seven days with a passport.
+~ Go to the branch holding the package.
+- Show a passport to the driver in seven days.
+x Ask the sender to mail it again.
 ! Three facts: the branch, the seven-day limit, the passport. Nothing is said of home delivery.
 
 [ref] Отправитель написал на конверте только свой адрес, а адрес получателя забыл. Письмо вернулось к нему через три дня.

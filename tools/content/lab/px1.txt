@@ -250,11 +250,11 @@ x For someone who has no washing machine. // One is provided.
 = Friday is fish day: the only hot dish is fish. Dessert is not included in the price, but on your birthday we give it free: show your passport.
 = On Saturdays and Sundays there is no business lunch; the ordinary menu applies. It is best to book a table in advance: we have many guests at lunchtime.
 * будний день — weekday; салат — salad; горячее блюдо — hot dish, main course; напиток — drink; всего — only; рыбный — fish (adj.); десерт — dessert; входить в цену — to be included in the price; дарить — to give as a present; бесплатно — free of charge; обычный — ordinary; столик — table (in a café); заказать — to book; заранее — in advance; берёзка — little birch
-? [infer] A guest comes on a Friday at one o'clock and does not eat fish. What can he get as a business lunch?
-+ Salad and soup with a drink but no suitable hot dish. // On Fridays «на горячее только рыба».
-~ A business lunch without the main course he would like. // True, but less exact about what remains.
-- The regular set lunch with a meat dish and a drink. // On Fridays the only hot dish is fish.
-x No set lunch because the café offers none on Fridays. // It is the weekend that has none.
+? [infer] On Friday at 1 p.m., what parts of the full business lunch can a guest who avoids fish eat or drink?
++ The salad, soup and drink. // The set includes all three. The only hot main dish on Friday is fish.
+~ The salad and the drink. // Those are included, but the full lunch also comes with soup.
+- The soup, meat dish and drink. // Fish is the only hot main dish on Friday.
+x Nothing from the lunch menu. // The set lunch is offered every weekday.
 ^ По пятницам рыбный день: на горячее только рыба
 ? [num] How much does the lunch cost without soup, with a dessert, on an ordinary day?
 + 280 rubles plus the dessert. // «Без супа — 280»; «десерт в цену не входит».
@@ -262,11 +262,11 @@ x No set lunch because the café offers none on Fridays. // It is the weekend th
 - 280 rubles. // The dessert is paid for separately.
 x 350 rubles. // That is the price with soup, and still without dessert.
 ^ Без супа — 280 рублей | Десерт в цену не входит
-? [detail] What must a guest do to get a free dessert?
-+ Come on his birthday and prove it with a passport. // «В день рождения мы дарим его бесплатно — покажите паспорт».
-~ Come on his birthday and ask for it. // True, but the café also asks for proof.
-- Order the full lunch with soup and show the receipt. // The free dessert depends on the birthday, not on the soup.
-x Book a table in advance. // Booking is advised for another reason.
+? [detail] Which occasion qualifies a guest for free dessert and what proof does the café require?
++ A birthday and a passport. // «В день рождения … покажите паспорт» specifies both.
+~ A birthday celebration. // That is the occasion. The café also asks to see a passport.
+- A full lunch and a receipt. // Buying lunch leaves dessert out of the price.
+x A table reservation and a deposit. // A reservation is recommended at lunch, but no deposit is mentioned.
 ^ в день рождения мы дарим его бесплатно — покажите паспорт
 ? [ref] In «мы дарим его бесплатно», what is «его»?
 + The dessert. // «Десерт в цену не входит, но… мы дарим его бесплатно».

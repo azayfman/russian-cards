@@ -323,11 +323,11 @@ x The text gives no information on it. // It gives the borrowing figures.
 - She is hurt and angry at the visitor. // She reacts «спокойно».
 x She admits the complaint is fair. // The inspection found nothing, and she concedes nothing.
 ^ Раньше на нас никто не жаловался, потому что к нам никто не ходил
-? [detail] What came of the letter to the department of culture?
-+ An inspection that found nothing wrong. // «Проверка нарушений не нашла».
-~ The library was inspected. // True, but the result matters.
-- The clubs were closed. // They continue.
-x Melnikova was dismissed. // She is quoted as still in charge.
+? [detail] What action followed the complaint and what was the finding?
++ It inspected the library and found no violations. // «Проверка нарушений не нашла» gives the outcome of the inspection.
+~ It arranged an inspection of the library. // This gives the action but leaves out what the inspection found.
+- It found a noise violation and suspended the clubs. // Readers complained about noise. The inspection found no violation.
+x It found the director at fault and dismissed her. // The inspection cleared the library.
 ^ Проверка нарушений не нашла
 ? [detail] What do the regular readers object to?
 + The library has become crowded. // «Стало тесно».
@@ -444,11 +444,11 @@ x A fall in the number of students. // Their number is growing.
 - Seven thousand. // That is today's shortfall, before the new building.
 x None. // Two thousand places do not close a gap of seven thousand.
 ^ новое общежитие на две тысячи мест | учатся двенадцать тысяч иногородних, а общежития рассчитаны на пять тысяч
-? [infer] Why do economists doubt the tax concession?
-+ The real rent can't be checked. // «Льготу получить легко, а проверить настоящую цену аренды почти невозможно».
-~ It would be hard to enforce. // True, and the text says where the difficulty lies.
-- It would be too expensive for the city. // Its cost is not discussed.
-x Students do not want cheaper housing. // Nothing of the kind is said.
+? [infer] Why would the city struggle to enforce the proposed tax break?
++ It could hardly verify the actual rent. // «Проверить настоящую цену аренды почти невозможно» means verification is nearly impossible.
+~ Landlords could qualify easily. // That describes getting the concession. The obstacle to enforcement is checking what tenants actually pay.
+- It could not afford the lost revenue. // The city’s loss of revenue is not discussed.
+x Students objected to lower rents. // No student objects to paying less.
 ^ льготу получить легко, а проверить настоящую цену аренды почти невозможно
 ? [infer] What link does the article suggest between rents and morning lectures?
 + Evening jobs to pay rent leave students sleepy. // More than half work in the evenings; more sleepers in the morning.

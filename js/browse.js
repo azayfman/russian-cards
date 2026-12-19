@@ -129,14 +129,27 @@ export function tableFor(c, dict) {
 }
 let CARDMORE = false;      // the schedule fold stays as it was left, from card to card
 export function markOpen(id) { OPEN = id || null; for (const r of document.querySelectorAll('#v-cards .crow')) r.classList.toggle('sel', !!id && r.dataset.id === id); }
+// The reference travels with the displayed sentence, even when it
+// came from an earlier lesson or a different word in the same drill.
+function exampleSource(ex) {
+  if (!ex) return '';
+  const ref=ex[3];
+  if (ref === null) return 'App example written for this meaning';
+  if (typeof ref === 'string') return 'Matched to this meaning · Lesson translation · '+esc(ref);
+  if (!Array.isArray(ref)) return 'Matched by word form';
+  const [kind,n,key]=ref;
+  if (kind==='entry') return 'App example attached to this entry';
+  const source=kind==='phrase' ? 'Phrases · row ' : 'Sentence drill · ';
+  return 'Matched by word form · Lesson '+esc(lessonLabel(n))+' · '+source+esc(key);
+}
 function sourceNote(c,ex,st) {
   if (c.custom || c.t!=='v' || c.o) return '';
   if (c.news) return '<p class="note">Supplement · app-authored news vocabulary</p>';
   const index=byL[c.n]?.indexOf(c) ?? -1;
   const group=c.k===2?'Additional list':c.k===1?'Sub-entry':'Course list';
-  const example=ex ? ex.length>=4 ? (ex[3]?'Matched to this meaning · Lesson translation · '+esc(ex[3]):'App-authored for this meaning') : 'Matched by word form' : '';
+  const example=exampleSource(ex);
   return `<details class="more"><summary>${group}${index>=0?' · row '+(index+1):''} · Source</summary>
-    <p class="note">${example}${example?' · ':''}Course build ${esc(D.built)}. List numbers refer to the app.</p>
+    <p class="note">${example}${example?' · ':''}Course build ${esc(D.built)}. List numbers refer to the app. Examples are supplementary practice.</p>
     ${c.n===101 && c.id.includes('вид на жительство')?'<p class="note">This entry occurs twice in the list. Both rows are retained for comparison with the book.</p>':''}
     <label>My textbook reference<input class="inp" id="courseRef" maxlength="180" data-id="${esc(c.id)}" value="${esc(st.ref||'')}" placeholder="Book, edition, printed page, PDF page"></label>
     <p class="note">Saved with your progress, including backups and optional sync.</p>

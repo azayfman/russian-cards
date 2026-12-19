@@ -75,8 +75,8 @@ x To go to the café across the road. // She suggests another time, not another 
 = We had to wait a long time, almost forty minutes. The waiter explained that on weekends they have a great many guests and that it is better to book a table in advance. The prices are average. On the whole we liked it; we will come again, but on a weekday this time. I give it four stars out of five.
 * отзыв — review; берег — bank; уха — fish soup; шашлык — shashlik, grilled meat; блин — pancake; официант — waiter; спор — argument; порция — portion; заранее — in advance; средний — average; в целом — on the whole; будний — weekday; звезда — star
 ? [detail] What went wrong with the food, and how was it put right?
-+ The shashlik came cold; a new one came free. // «Принёс новую порцию, за которую с нас не взяли денег».
-~ The shashlik was brought cold, and they told the waiter. // True, but the question also asks how it was put right.
++ The cold shashlik was replaced at no charge. // «Принёс новую порцию, за которую с нас не взяли денег» describes the replacement.
+~ The guests told the waiter about the cold shashlik. // This reports the problem, but leaves out what the waiter did to fix it.
 - The fish soup came cold, and they had to pay for a second one out of their own pocket. // The soup was excellent; the cold dish was the shashlik, replaced free.
 x Nothing went wrong. // The shashlik came cold.
 ^ шашлык принесли холодным | принёс новую порцию, за которую с нас не взяли денег

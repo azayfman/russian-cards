@@ -117,12 +117,12 @@ x Nothing: she takes after her mother in everything.
 
 [infer] — Опишите человека, которого вы видели. — Обычный. Не высокий и не низкий, не толстый и не худой. — То есть вы его не запомнили.
 = "Describe the person you saw." "Ordinary. Neither tall nor short, neither fat nor thin." "In other words, you did not remember him."
-? What does the last speaker conclude?
-+ The witness's description contains nothing that could identify anyone.
-~ The description is of little use.
-- The man was of average height and build, which is a helpful description.
-x The witness is lying.
-! Every part of the description is a negation. «То есть» draws the conclusion: nothing was actually remembered.
+? What does the last speaker infer about the witness’s memory?
++ The witness failed to remember the man.
+~ The witness gave a vague description.
+- The witness recalled enough to identify him.
+x The witness made up the whole encounter.
+! «То есть вы его не запомнили» states the conclusion about memory. The vague description is what led to it.
 
 [detail] Брат и сестра родились в один день, но совсем не похожи: он высокий и худой, с тёмными волосами, а она невысокая и светлая. Похожи у них только глаза — серые, как у отца.
 = The brother and sister were born on the same day, but they are not at all alike: he is tall and thin, with dark hair, and she is short and fair. Only their eyes are alike: gray, like their father's.

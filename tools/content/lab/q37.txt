@@ -90,12 +90,12 @@ x The four meet once a month.
 
 [detail] Внимание! В связи со штормовым предупреждением занятия в школах пятнадцатого ноября отменяются. Детские сады работают в обычном режиме. Просим без необходимости не выходить на улицу.
 = Attention! In connection with the storm warning, school classes on November 15 are canceled. Kindergartens are working as usual. Please do not go outside unless necessary.
-? What does the notice say about kindergartens?
-+ They are open as on any other day.
-~ They are not affected by the cancellation.
-- They close just as the schools do.
-x They open two hours later than usual.
-! «В обычном режиме» means business as usual. Only school classes are canceled.
+? How does the storm warning affect schools and kindergartens on November 15?
++ School classes are canceled and kindergartens operate normally.
+~ The warning affects school classes on November 15.
+- Schools and kindergartens both open two hours late.
+x Schools stay open and kindergartens close for the day.
+! «Занятия в школах … отменяются» cancels school classes. «Детские сады работают в обычном режиме» keeps the usual kindergarten schedule.
 
 [cause] Электроснабжение восстановили только на третьи сутки. Ремонтники объясняют: линию можно было починить и за день, но к ней нельзя было подъехать из-за упавших деревьев.
 = The power supply was restored only on the third day. The repair crews explain: the line could have been mended in a day, but it could not be reached because of fallen trees.

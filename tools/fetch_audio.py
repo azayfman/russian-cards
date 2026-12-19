@@ -11,6 +11,8 @@ audio/SOURCES.txt in the repository is the record of what each shipped file was 
 chosen recording is the same, and makes a new file under a new name when it changes, so installed copies fetch it and the
 credits always describe the audio that ships. A recording is never used for a word the course stresses or spells otherwise.
 """
+import tempfile
+from pathlib import Path
 import sys, os, json, io, re, time, urllib.request, urllib.parse, urllib.error, subprocess, hashlib, html
 sys.stdout.reconfigure(encoding='utf-8')
 UA = 'RussianCardsBuild/1.0 (static study app build script)'
@@ -37,6 +39,12 @@ def key(s): return s.replace(A, '').lower().replace('ё', 'е').strip()
 # (the phone's voice then says the word). Checked by measuring the files; the next candidate needs a download.
 OVERRIDE = {
     'аренда': None,             # Tatiana Kerbush-аренда.wav holds 60 ms of sound, a fragment of the word; next: File:Ru-аренда.ogg
+}
+# These individual recordings had missing speech or muffled audio. A
+# different recording of the same word is still eligible.
+REJECTED = {
+    'File:LL-Q7737 (rus)-1Apollinariya1-лагерь.wav',
+    'File:LL-Q7737 (rus)-Tatiana Kerbush-болото.wav',
 }
 SHTOOKA = 'Shtooka Project'
 ALIAS = {'The Shtooka Project': SHTOOKA, 'Audio sample provided by The Shtooka Project': SHTOOKA,
@@ -240,6 +248,24 @@ def speech_span(m):
     while len(s) > 1 and s[-1][1] - s[-1][0] < 0.2 and s[-1][0] - s[-2][1] >= 0.2: s = s[:-1]
     while len(s) > 1 and s[0][1] - s[0][0] < 0.12 and s[1][0] - s[0][1] >= 0.2: s = s[1:]
     return max(0.0, s[0][0] - 0.03), min(m['dur'], s[-1][1] + 0.08)
+# Bounds are in seconds in the original recording. Match the exact audio
+# bytes so a new take at the same Commons URL cannot be cut by mistake.
+TRIMS = json.loads((Path(__file__).parent/'content'/'word-trims.json').read_text(encoding='utf-8'))
+
+def encode_word(src, dst, title):
+    if title in REJECTED: return 'incomplete or distorted speech'
+    spec = TRIMS.get(hashlib.sha256(Path(src).read_bytes()).hexdigest())
+    if not spec or title != spec[0]: return encode_one(src,dst)
+    _, left, right, wind = spec
+    af = (f'atrim=start={left}:end={right},asetpts=PTS-STARTPTS,'
+          'highpass=f=95:p=2,highpass=f=80:p=2,afftdn=nr=9:nf=-46:tn=1:gs=4')
+    if wind: af += f',highpass=f=123:p=2,afade=t=out:st={max(0,right-left-.080)}:d=0.075'
+    with tempfile.TemporaryDirectory() as tmp:
+        part = os.path.join(tmp,'voice.wav')
+        out = ff(['-v','error','-y','-i',src,'-ar','44100','-ac','1','-af',af,part])
+        if out.returncode: return 'cleanup failed: ' + out.stderr[:120]
+        return encode_one(part,dst)
+
 def encode_one(src, dst):
     """Trim to the word, even out the level, mono 44.1 kHz MP3; '' or what went wrong. A clip under 0.6 s gets a plain gain to
     the usual mean level, because loudnorm cannot measure it."""
@@ -285,7 +311,7 @@ def cmd_encode(work, repo, only_shipped=False):
         if not src or not os.path.exists(src): return None
         fid = hashlib.sha1(k.encode('utf-8')).hexdigest()[:7]
         if k in old or os.path.exists(mp3(fid)): fid = hashlib.sha1(('%s\t%s\t%d' % (k, title, ENC)).encode('utf-8')).hexdigest()[:7]
-        err = encode_one(src, mp3(fid)) or qa(measure(mp3(fid)), k) or (snr(src) < MIN_SNR and 'mostly noise (%.1f dB above it)' % snr(src))
+        err = encode_word(src, mp3(fid), title) or qa(measure(mp3(fid)), k) or (snr(src) < MIN_SNR and 'mostly noise (%.1f dB above it)' % snr(src))
         if err:
             if not quiet: notes.append((k, 'not shipped, ' + err + ': ' + title))
             if os.path.exists(mp3(fid)) and fid not in {o[0] for o in old.values()}: os.remove(mp3(fid))
@@ -326,7 +352,7 @@ def cmd_encode(work, repo, only_shipped=False):
     json.dump({k: {'file': index[k][0], 'title': index[k][1]} for k in sorted(index)}, io.open(work + '/audio/sources.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     with io.open(repo + '/audio/SOURCES.txt', 'w', encoding='utf-8', newline='\n') as f:
         f.write('Recordings of Russian words from Wikimedia Commons (https://commons.wikimedia.org), used under the licence of each file.\n')
-        f.write('Each was trimmed, levelled and converted to MP3. Columns: file, word, Commons page, speaker, licence, licence text.\n\n')
+        f.write('Recordings were trimmed, levelled and converted to MP3. Some also have noise reduction (tools/content/word-trims.json). Columns: file, word, Commons page, speaker, licence, licence text.\n\n')
         for k in sorted(index):
             t = index[k][1]; m = meta.get(t) or {}
             word = (plan.get(k) or {}).get('word') or (parse_title(t) or [k])[0]

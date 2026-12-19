@@ -63,11 +63,11 @@ x He started a new course of medication. // No medicine is mentioned.
 - He smoked one pack a month. // The phrase is about how long he held out, not about how much he smoked.
 x He needed a month to prepare for each attempt. // The month is how long each attempt lasted.
 ^ Каждый раз меня хватало на месяц
-? [infer] Why did the doctor say «бросать курить вам не надо»?
-+ To change how the narrator saw himself. // He goes on: «вы просто больше не курите».
-~ He did not mean that the narrator could keep smoking. // True, but it says only what he did not mean, not what he was aiming at.
-- Because the tests showed smoking had not harmed him. // The doctor still wants him not to smoke.
-x Because quitting at once is too dangerous after twenty years. // Nothing of the kind is said.
+? [infer] What was the doctor trying to change when he said «бросать курить вам не надо»?
++ How his patient thought of himself. // He calls his patient a nonsmoker who sometimes wants a cigarette.
+~ How often his patient smoked. // Stopping was the aim. The question asks what the doctor hoped to change by using different words.
+- How his patient understood the test results. // The doctor had seen the results, but he did not explain them in this exchange.
+x How his patient measured his blood pressure. // The doctor took that measurement himself.
 ^ А вы просто больше не курите
 ? [infer] What is the point of the last two sentences?
 + Wanting a cigarette doesn't make him a smoker. // «Они просто этого не делают».

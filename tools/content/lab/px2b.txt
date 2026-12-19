@@ -207,11 +207,11 @@ x They are fighting the fire themselves. // Nothing is said of that.
 - There are not enough firefighters for them. // Help has arrived; the reason given is cost.
 x They have already gone out. // They are still burning.
 ^ затраты на тушение там превысили бы возможный ущерб
-? [detail] What are the residents of Yakutsk advised to do?
-+ Spend more time indoors with the windows closed. // «Реже выходить на улицу и держать окна закрытыми».
-~ Take precautions against the smoke in the air. // True, but the advice is specific.
-- Leave the city until the rain comes. // No one is told to leave.
-x Sign up to help the volunteer firefighters. // Volunteers are not mentioned.
+? [detail] Which two precautions do officials recommend to residents of Yakutsk?
++ Go out less and keep windows closed. // «Реже выходить на улицу и держать окна закрытыми» names both actions.
+~ Limit time outside in the smoke. // This gives one precaution. The notice also mentions windows.
+- Leave the city and wait for rain. // No one is asked to leave the city.
+x Join the fire crews and bring equipment. // No appeal is made for new firefighters.
 ^ власти рекомендуют жителям реже выходить на улицу и держать окна закрытыми
 
 @ Приговор «сотрудникам фонда» | судебная хроника | A sentence for fake "fund employees"

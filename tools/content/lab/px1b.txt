@@ -248,11 +248,11 @@ x It is large and far from the sea. // It is small and three minutes from the be
 - Katya is playing at the school concert. // It is the teacher who plays.
 x The teacher has moved to another school and is giving up her students. // She remains Katya's teacher and offers new times.
 ^ меня попросили играть на школьном концерте
-? [detail] What does the teacher want the family to do now?
-+ Reply with a choice of Friday at five or Saturday at ten. // «Напишите, пожалуйста, какой день вам удобнее».
-~ Let the teacher know which day would suit them better. // True, but the two offers and the way to answer are given.
-- Come to the lesson on Friday at ten in the morning. // Ten o'clock is the Saturday time.
-x Arrange payment for the lesson the family missed. // «Платить, конечно, не нужно».
+? [detail] Which two times does the teacher offer the family for the lesson?
++ Friday at five or Saturday at ten. // The teacher offers Friday at 17:00 or Saturday at 10:00 and asks the family to choose.
+~ Friday or Saturday at a time to be agreed. // The days match, but the teacher has already specified the times.
+- Friday at ten or Saturday at five. // These times are assigned to the wrong days.
+x Thursday at five or Sunday at ten. // The teacher cancels Thursday and offers no Sunday lesson.
 ^ Напишите, пожалуйста, какой день вам удобнее | в пятницу в то же время, в 17:00, или в субботу утром в 10:00
 ? [detail] What should Katya work on before the next lesson?
 + The waltz, and not the new piece. // «Пусть Катя пока повторяет вальс, а новую пьесу мы начнём вместе».

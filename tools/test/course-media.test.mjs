@@ -15,7 +15,32 @@ const { norm, plain } = await import('../../js/util.js');
 const A = '\u0301', LET = /[а-яёА-ЯЁ\u0301a-zA-Z-]/;
 const examples = JSON.parse(read('data/examples.json')), senses = JSON.parse(read('data/card-examples.json'));
 const {wordAt, contextGap}=await import('../../js/coach.js');
-const matched=new Set();
+const matched=new Set(), phrases=JSON.parse(read('data/sentences.json')), drillFiles=new Map();
+function checkOrigin(card, [ru,en,,ref]) {
+  if (ref===null) return assert.ok(senses[card.id],card.id);
+  if (typeof ref==='string') {
+    const x=JSON.parse(read('data/tr/t'+card.n+'.json')).items.find(x=>x[0]===ref);
+    return assert.deepEqual(x?.slice(2,4),[ru,en],card.id+' translation');
+  }
+  assert.ok(Array.isArray(ref),card.id+' needs an example source');
+  const [kind,n,key]=ref;
+  if (kind==='entry') {
+    assert.equal(key,card.id);
+    return assert.equal(ru,card.ex);
+  }
+  assert.ok(n<=card.n,card.id+' reaches ahead to '+n);
+  let row;
+  if (kind==='phrase') {
+    const p=phrases[n][key-1];
+    row=[p[0].replace(/[{}]/g,''),p[1]];
+  } else {
+    assert.equal(kind,'drill');
+    if (!drillFiles.has(n)) drillFiles.set(n,new Map(JSON.parse(read('data/lab/s'+n+'.json')).items.map(x=>[x[0],x])));
+    const x=drillFiles.get(n).get(key);
+    row=[x[2].replace('{}',x[3]),x[6]];
+  }
+  assert.deepEqual(row,[ru,en],card.id+' source '+ref.join(' / '));
+}
 
 // ----- examples: each entry is shown on a card, its target form stands in its sentence, and all course entries have a usable gap
 const cards = [...new Set([...Object.values(DM.byL).flat(), ...Object.values(DM.byLx).flat(), ...Object.values(DM.byLn || {}).flat()])];
@@ -25,6 +50,7 @@ for (const c of cards) {
   const e = hooks.exampleFor(c), k = c.n + ':' + norm(plain(headAcc(c.ru)) || c.key);
   if (DM.byL[c.n]?.includes(c)) {
     official++;
+    checkOrigin(c,e);
     const gap=contextGap(e);
     assert.ok(gap, `${c.id} needs an example with a whole word or phrase to complete`);
     assert.equal(wordAt(gap.text,e[2]),-1,`${c.id} gives away the target`);
@@ -93,6 +119,13 @@ assert.deepEqual([...files].filter(f => !fids.includes(f)), [], 'files no entry 
 const key = s => plain(s).toLowerCase().replace(/ё/g, 'е').trim();
 const src = read('audio/SOURCES.txt').split('\n').filter(l => /^\w+\.mp3\t/.test(l)).map(l => l.split('\t'));
 assert.equal(src.length, fids.length, 'one source line per recording');
+const sources = new Set(src.map(r=>r[2]));
+for (const [sha,[file,start,end,wind]] of Object.entries(JSON.parse(read('tools/content/word-trims.json')))) {
+  assert.match(sha,/^[a-f0-9]{64}$/);
+  assert.ok(sources.has(file),file+' needs a source credit');
+  assert.ok(start>=0 && end>start && Number.isFinite(end));
+  assert.equal(typeof wind,'boolean');
+}
 for (const [f, word, title, by, lic] of src) {
   const k = key(word); assert.ok(W[k] && W[k][0] + '.mp3' === f, `SOURCES.txt ${f} ${word} is not the file of that word`);
   assert.ok(/^File:/.test(title) && by && lic, `SOURCES.txt ${f}: title, speaker and licence`);

@@ -54,12 +54,12 @@ x She is annoyed that he eats so much.
 
 [ref] Нина познакомила Олю со своим братом. Через год она вышла за него замуж.
 = Nina introduced Olya to her brother. A year later she married him.
-? Who married whom?
-+ Olya married Nina's brother.
-~ There was a wedding a year later.
-- Nina married him.
-x Olya married Nina's own husband.
-! «Он» is Nina's brother, so «она» cannot be Nina. Sense, not grammar, picks Olya.
+? Who did Olya marry a year after the introduction?
++ Nina’s brother.
+~ Someone she met through Nina.
+- Nina’s husband.
+x Her own brother.
+! «Со своим братом» refers to Nina’s own brother. She introduces him to Olya, who later marries him.
 
 [vocab] Расскажи всё по порядку: кто пришёл первым, кто потом?
 = Tell me everything in order: who came first, who after that?

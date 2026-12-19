@@ -90,11 +90,11 @@ x To announce a new flight to Sochi.
 
 [ref] Официант принёс суп и рыбу. Она была холодная, и мы попросили её подогреть.
 = The waiter brought the soup and the fish. It was cold, and we asked for it to be warmed up.
-? What was cold?
-+ The fish.
-~ Something the waiter brought.
-- The soup they ordered.
-x Both dishes.
+? Which dish did the diners want reheated, and why?
++ The fish had gone cold.
+~ The waiter had brought a cold dish.
+- Both dishes had gone cold.
+x The soup was still hot.
 ! «Она… холодная» is feminine and can refer only to «рыба»; «суп» is masculine.
 
 [infer] На таможне у туриста нашли три килограмма сыра. «Это подарки, — объяснил он. — У меня очень большая семья». Таможенник улыбнулся, но сыр забрал.

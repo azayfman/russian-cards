@@ -88,11 +88,11 @@ x Twenty percent off. // That is the women's department.
 = Items bought at a discount of more than fifty percent are not returnable. They can only be exchanged for another size, if the store has it.
 = No receipt? Show the bank's message about the payment: that is enough.
 * вещь — item, thing; вернуть — to return; в течение — within; чек — receipt; вид — condition, appearance; ярлык — label; след — trace, sign; бельё — underwear; носки — socks (без следов носки: with no signs of wear); наличные — cash; скидка — discount; обменять — to exchange; размер — size; оплата — payment; достаточно — enough
-? [infer] A customer bought a jacket at seventy percent off, and it turns out to be too small. What can he do?
-+ Exchange it if a larger size is available. // Discounts above fifty percent: exchange only.
-~ Ask the store about a different size. // True, and the rules add that a refund is excluded.
-- Return it for a refund within fourteen days. // Heavily discounted items are not returnable.
-x Keep the jacket because sale items are final. // An exchange is allowed.
+? [infer] A jacket bought at 70% off is too small. Which remedy does the store offer?
++ An exchange for another size. // The rule is «только обменять на другой размер». A cash refund is excluded.
+~ A chance to ask about other sizes. // It is possible to ask, but the store promises a specific remedy.
+- A refund within fourteen days. // The general return rule excludes items discounted by more than half.
+x No remedy for any discounted item. // An exchange is permitted.
 ^ Вещи, купленные со скидкой больше пятидесяти процентов, не возвращаются | Их можно только обменять на другой размер
 ? [infer] A customer has lost her receipt but paid by card. Can she return a dress bought five days ago?
 + Yes: the bank's payment message replaces the receipt. // «Этого достаточно».

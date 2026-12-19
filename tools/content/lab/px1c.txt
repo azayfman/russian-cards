@@ -51,11 +51,11 @@ x Online only. // Lessons at her home are offered too.
 - By taking the lessons on Saturday. // Saturday is only a time when she is free.
 x In no way: a lesson always costs 800 rubles. // Online it costs 600.
 ^ онлайн — 600 | Если заплатить сразу за месяц, каждый пятый урок бесплатный
-? [infer] Which student can Darya not take?
-+ One who is free only on weekday mornings. // She is free on weekdays after four and on Saturday before lunch.
-~ One whose free hours do not match her own. // True, but her hours are stated.
-- One who is in grade 9. // Grades 5 to 9 are exactly whom she teaches.
-x One who wants lessons online. // Online lessons are offered.
+? [infer] Which schedule rules out lessons with Darya?
++ Weekday mornings only. // She offers weekdays after four and Saturday before lunch.
+~ Weekdays at an unspecified time. // Some weekday slots work. We would need to know the hour.
+- Saturdays before lunch. // That is one of the times she offers.
+x Weekdays after 4 p.m. // Those times are explicitly available.
 ^ Свободное время есть в будни после четырёх и в субботу до обеда
 
 @ Парковка у торгового центра | объявление | The parking lot at the shopping center

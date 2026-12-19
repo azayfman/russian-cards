@@ -1,11 +1,11 @@
 [detail] Батальон получил приказ взять мост до рассвета. К пяти утра мост был взят, но противник успел взорвать дорогу за ним.
 = The battalion received an order to take the bridge before dawn. By five in the morning the bridge had been taken, but the enemy had managed to blow up the road beyond it.
-? How did the operation end?
-+ They took the bridge on time but found the road beyond it destroyed.
-~ The battalion carried out the orders it received.
-- The enemy destroyed the bridge before the battalion reached it.
-x The battalion was unable to capture the bridge in time.
-! «Мост был взят, но…» gives success with a loss attached. What was blown up was «дорогу за ним», not the bridge.
+? What had happened to the bridge and the road beyond it by the end of the operation?
++ The battalion took the bridge but the enemy destroyed the road.
+~ The battalion succeeded in taking the bridge.
+- The enemy destroyed the bridge but left the road intact.
+x The battalion failed to reach the bridge or the road.
+! «Мост был взят» confirms the capture. «Противник успел взорвать дорогу за ним» identifies the road as the target of the explosion.
 
 [num] В роте сто двадцать солдат. Треть из них — контрактники, остальные служат по призыву.
 = There are a hundred and twenty soldiers in the company. A third of them are contract soldiers; the rest are conscripts.

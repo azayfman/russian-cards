@@ -480,6 +480,8 @@ def examples(browser,url):
         btn.wait_for()
         assert pg.locator('#cnote').input_value()=='My edition'
         assert 'за детьми' in pg.locator('#spc').inner_text().replace('́','')
+        pg.locator('#spc summary').filter(has_text='Source').click()
+        assert 'Lesson translation · 55Wj' in pg.locator('#spc').inner_text()
         btn.press('Enter')
         wait_for_session(pg,"ses.mode==='context'")
         assert inspect(pg,"return ses.cur.ans")=='за детьми́'

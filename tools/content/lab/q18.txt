@@ -99,12 +99,12 @@ x She plans to buy a fashionable new coat.
 
 [detail] Мужской отдел находится на третьем этаже, рядом с отделом обуви. Детские вещи продают на первом, а женская одежда — на втором и на третьем.
 = The men's department is on the third floor, next to the shoe department. Children's things are sold on the first, and women's clothing on the second and the third.
-? Where is women's clothing sold?
-+ On the second and third floors.
-~ On the same floor as the men's department.
-- On the second floor only.
-x On the first floor beside the children's section.
-! «На втором и на третьем» names two floors. The third floor is shared with the men's department, so "the same floor as the men's department" is true but gives only half of the answer.
+? Which floors carry women’s clothing?
++ The second and third floors.
+~ The floor with the men’s department.
+- Just the second floor.
+x The first and second floors.
+! «На втором и на третьем» gives both floors. The men’s department is on the third floor alone.
 
 [detail] Виктор читал книгу всю неделю, но не прочитал. Анна прочитала её за два дня.
 = Viktor was reading the book all week but did not finish it. Anna read it in two days.

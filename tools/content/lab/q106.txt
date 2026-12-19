@@ -1,10 +1,10 @@
 [infer] В рекламе сказано: «Девять из десяти врачей советуют нашу зубную пасту». Ниже мелким шрифтом: «Опро'шено десять врачей».
 = The advertisement says: "Nine out of ten doctors recommend our toothpaste." Below, in small print: "Ten doctors were surveyed."
-? What does the small print reveal?
-+ The impressive ratio rests on only ten people.
-~ The claim is weaker than it sounds.
-- Ninety percent of all doctors recommend the paste.
-x The survey was never actually carried out by anyone.
+? How large was the survey behind the advertisement?
++ Only ten doctors took part.
+~ The fine print gives a small sample.
+- Ninety percent of all doctors were asked.
+x No one was surveyed.
 ! «Девять из десяти» here is literal: nine individuals. A survey of ten proves almost nothing about doctors in general.
 
 [cause] В лаборатории на два часа отключили электричество. В результате опыт, который готовили полгода, придётся начинать сначала, а гипотезу так и не проверили.

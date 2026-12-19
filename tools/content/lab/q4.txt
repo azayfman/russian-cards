@@ -81,9 +81,9 @@ x Oleg.
 
 [vocab] — Добрый вечер! Я Олег. Познакомьтесь, пожалуйста: это моя девушка Нина. — Очень приятно.
 = "Good evening! I am Oleg. Let me introduce you: this is my girlfriend Nina." "Nice to meet you."
-? What is Nina to Oleg?
-+ His girlfriend.
-~ A young woman he knows well.
-- His wife.
-x His daughter.
+? What relationship does Oleg specify when he introduces Nina?
++ As his girlfriend.
+~ As a young woman named Nina.
+- As his wife.
+x As his daughter.
 ! «Моя девушка», said by Oleg as he introduces her, is his girlfriend. A wife would be «моя жена», a daughter «моя дочь».
