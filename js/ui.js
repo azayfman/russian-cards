@@ -7,6 +7,52 @@ import { setTheme as fxTheme, applyParams, fxResize, fxKick, tapRipple, burst, c
 import { thunder } from './audio.js';
 
 export const ROOT = document.documentElement;
+
+// A download belongs to the action that requested it. Another activation,
+// Escape or dismissing a drawer cancels opening a view from a late response.
+// Keep cached content available for the learner's next request.
+let action = 0;
+let clearLoading;
+export function cancelPending() {
+  action++;
+  clearLoading?.();
+}
+// Keep quick actions quiet. Announce a slow start only while it's current,
+// and remove the notice immediately on cancellation, success or failure.
+export function whileLoading(promise, message='Loading practice…') {
+  clearLoading?.();
+  let notice;
+  const timer = setTimeout(() => {
+    const host = $('#toasts');
+    if (!host) return;
+    notice = document.createElement('div');
+    notice.className = 'toast loading';
+    notice.textContent = message;
+    host.append(notice);
+  }, 350);
+  const clear = clearLoading = () => {
+    clearTimeout(timer);
+    notice?.remove();
+    if (clearLoading === clear) clearLoading = null;
+  };
+  return promise.finally(clear);
+}
+export function currentAction() {
+  const id = action;
+  return () => id === action;
+}
+export function pendingStart(isOpen) {
+  let active;
+  return {
+    busy: () => !!(isOpen() || active?.()),
+    wrap: fn => async (...args) => {
+      if (isOpen() || active?.()) return;
+      const current = active = currentAction();
+      try { return await whileLoading(fn(current, ...args)); }
+      finally { if (active === current) active = null; }
+    }
+  };
+}
 export const noMotion = () => S.focusMode || S.reduceMotion || matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // ----- sheets (bottom drawers)
@@ -112,7 +158,14 @@ function closeAll() { const hs = sheetStack.map(p => p.close).reverse(); sheetSt
   // A sideways move (a wide table, say) still scrolls.
   sp.addEventListener('touchmove', e => { const t = e.touches[0], ddy = t ? t.clientY - y0 : 0; if (pid != null && e.touches.length === 1 && (drag || (ddy > 0 && ddy >= Math.abs(t.clientX - x0) && sp.scrollTop <= 0)) && e.cancelable) e.preventDefault(); }, { passive: false });
   const end = e => { if (pid !== e.pointerId) return; pid = null; if (!drag) return; drag = false; sp.style.transition = 'transform .25s cubic-bezier(.2,.8,.2,1)'; const v = dy / Math.max(1, Date.now() - t0);
-    if (dy > 130 || (v > .7 && dy > 40)) { sp.style.transform = 'translateY(100%)'; setTimeout(() => { sp.style.transition = ''; sp.style.transform = ''; closeAll(); }, 170); sfx('close'); } else { sp.style.transform = ''; setTimeout(() => sp.style.transition = '', 260); } };
+    if (dy > 130 || (v > .7 && dy > 40)) {
+      cancelPending();
+      const content = $('#spc').firstChild;
+      sp.style.transform = 'translateY(100%)';
+      setTimeout(() => {
+        sp.style.transition = ''; sp.style.transform = '';
+        if (content === $('#spc').firstChild) closeAll();
+      }, 170); sfx('close'); } else { sp.style.transform = ''; setTimeout(() => sp.style.transition = '', 260); } };
   sp.addEventListener('pointerup', end); sp.addEventListener('pointercancel', end);
 })();
 

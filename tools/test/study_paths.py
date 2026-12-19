@@ -17,9 +17,12 @@ def today_buttons(browser,url):
         tap(pg,'grade','[data-g="3"]')
         wait_for_session(pg,'ses.fin')
         # Force the end-of-time choice. An on-time next step would continue.
-        inspect(pg,'META.td.notified=1')
+        inspect(pg,"""META.td.notified=1; S.celeb=true;
+            (await import('./js/game.js')).celebQ.push({goal:1})""")
         tap(pg,'~nextStep')
+        tap(pg,'closeModal')
         tap(pg,'todayStop')
+        inspect(pg,'S.celeb=false')
         assert inspect(pg,'return META.td.steps[0].done')
         start=control(pg,'todayNew')
         start.dblclick(delay=30)
@@ -305,3 +308,145 @@ def delayed_reference(browser,url):
         tap(pg,'phrases')
         assert 'written for this app' in pg.locator('#spc .note').first.inner_text()
         return 'Lost grammar download, retry, one shared request and rapid lesson switching'
+
+
+def late_study(browser,url):
+    for button,path,screen in [
+        ('examPrep','data/grammar.json','stats'),
+        ('labGo','data/lab/s18.json','lab'),
+        ('trGo','data/tr/t18.json','lab')
+    ]:
+        with profile(browser,url) as pg:
+            pg.evaluate("""path=>{
+              const gate=new Promise(res=>window.resume=res),read=window.fetch;
+              window.requests=0;
+              window.fetch=async(u,o)=>{
+                if(String(u).endsWith(path)){
+                  window.requests++; await gate;
+                  const response=await read(u,o);
+                  const json=response.json.bind(response);
+                  response.json=async()=>{
+                    const result=await json();
+                    window.received=true;
+                    return result;
+                  };
+                  return response;
+                }
+                return read(u,o);
+              };
+            }""",path)
+            view(pg,screen)
+            attrs='[data-m=fill]' if button=='labGo' else ''
+            control(pg,button,attrs).press('Enter')
+            until(pg,'!!window.requests')
+            pg.locator('#toasts .loading').wait_for()
+            # Leave and return before the slow request completes. An old
+            # result must stay canceled even if its source is visible again.
+            control(pg,'tab','[data-v=cards]').press('Enter')
+            assert not pg.locator('#toasts .loading').count()
+            control(pg,'tab',f'[data-v={screen}]').press('Enter')
+            control(pg,button,attrs).press('Enter')
+            control(pg,'tab','[data-v=course]').press('Enter')
+            pg.evaluate('window.resume()')
+            until(pg,'!!window.received')
+            pg.wait_for_timeout(140)
+            assert pg.evaluate('window.requests')==1
+            assert pg.locator('#v-course').is_visible()
+            assert pg.locator('#sheet:visible,#lab:visible,#trs:visible,#ses:visible').count()==0
+            assert inspect(pg,"return !lab.labBusy() && !(await import('./js/translate.js')).trBusy() && !ses")
+            view(pg,screen)
+            control(pg,button,attrs).press('Enter')
+            pg.locator({'examPrep':'#prepLesson','labGo':'#lab','trGo':'#trs'}[button]).wait_for()
+            assert pg.evaluate('window.requests')==1
+    return 'Slow Exam prep, Texts and Translation requests, rapid tab changes, shared downloads and reopening'
+
+
+def section_retry(browser,url):
+    with profile(browser,url) as pg:
+        pg.add_init_script("""(()=>{
+            const read=window.fetch;
+            window.broken={lab:true,tr:true};
+            window.indexReads={lab:0,tr:0};
+            window.fetch=async(u,o)=>{
+              const k=['lab','tr'].find(k=>String(u).endsWith('data/'+k+'/index.json'));
+              if(k) {
+                window.indexReads[k]++;
+                if (window.broken[k]) return new Response('Unavailable',{status:503});
+              }
+              return read(u,o);
+            };
+        })()""")
+        pg.reload(wait_until='domcontentloaded')
+        control(pg,'todayGo').wait_for()
+        view(pg,'lab')
+        control(pg,'labRetry').wait_for()
+        assert not control(pg,'labGo').count()
+        pg.evaluate('broken.lab=false')
+        tap(pg,'labRetry')
+        control(pg,'labGo','[data-m=fill]').wait_for()
+        control(pg,'trRetry').wait_for()
+        pg.evaluate('broken.tr=false')
+        tap(pg,'trRetry')
+        control(pg,'trGo').wait_for()
+        assert not control(pg,'labRetry').count() and not control(pg,'trRetry').count()
+        assert inspect(pg,'return S.cur===18 && !!lab.labTest.ix()?.ok')
+        assert pg.evaluate('indexReads.tr')==2
+        return 'Retry Texts and Translation after unavailable indexes, restoring the same lesson without a reload'
+
+
+def leave_plan(browser,url):
+    with profile(browser,url) as pg:
+        inspect(pg,'S.newPerDay=1;S.autoSpeak=false')
+        tap(pg,'todayLen')
+        tap(pg,'todayScope','[data-k=lesson]')
+        tap(pg,'todayMin','[data-v="10"]')
+        tap(pg,'todayGo')
+        wait_for_session(pg,"ses.mode==='review' && ses.q.length===1")
+        control(pg,'flip').press('Enter')
+        tap(pg,'grade','[data-g="3"]')
+        wait_for_session(pg,'ses.fin')
+        control(pg,'~nextStep').press('Enter')
+        control(pg,'tab','[data-v=cards]').press('Enter')
+        pg.wait_for_timeout(700)
+        assert inspect(pg,'return META.td.steps[0].done && !ses && !lab.labBusy()')
+        assert not pg.locator('#modal:visible,#trs:visible,#sheet:visible').count()
+        view(pg,'home')
+        control(pg,'todayGo').press('Enter')
+        pg.locator('#lab:visible,#ses:visible,#trs:visible,#sheet:visible').first.wait_for()
+        return 'Leave Today during the step transition and return with the same progress'
+
+
+def edit_pending_text(browser,url):
+    with profile(browser,url) as pg:
+        pg.evaluate("""()=>{
+          const gate=new Promise(res=>window.resume=res),read=window.fetch;
+          window.fetch=async(u,o)=>{
+            if(String(u).endsWith('data/dict.json')){
+              window.loading=true;
+              await gate;
+            }
+            return read(u,o);
+          };
+        }""")
+        inspect(pg,"S.localVoiceOnly=false")
+        view(pg,'lab')
+        tap(pg,'labOwn')
+        draft=pg.locator('#ownt')
+        draft.fill('Вчера они были в магазине.')
+        pg.locator('#ownRemote').check()
+        pg.locator('#ownKeep').check()
+        control(pg,'labOwnGo').press('Enter')
+        until(pg,'!!window.loading')
+        draft.fill('Сегодня мы идём в парк.')
+        pg.locator('#ownRemote').uncheck()
+        pg.locator('#ownKeep').uncheck()
+        pg.evaluate('window.resume()')
+        inspect(pg,'await d.loadDict()')
+        pg.wait_for_timeout(90)
+        assert not pg.evaluate("localStorage.getItem('rc3o')")
+        assert draft.is_visible() and not pg.locator('#lab').is_visible()
+        tap(pg,'labOwnGo')
+        pg.locator('#lab').wait_for()
+        assert 'парк' in pg.locator('#lab').inner_text()
+        assert not pg.evaluate("localStorage.getItem('rc3o')")
+        return 'Keep new text edits and revoked storage and voice permissions during a slow lookup'

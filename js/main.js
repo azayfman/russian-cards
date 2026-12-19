@@ -35,7 +35,7 @@ import { mergeStages } from './adaptive.js';
 import { evidence } from './learning.js';
 import { TODAY_ACT, todayHooks } from './today.js';
 import { remaining } from './checkpoint.js';
-import { stepTxt, isDocked } from './ui.js';
+import { stepTxt, isDocked, cancelPending, currentAction, whileLoading } from './ui.js';
 import { examCards } from './views.js';
 import { OR_ACT, orBoot, orExport, orImport, orReset } from './orus.js';
 import { TR_ACT, trHooks, trBusy, trExport, trImport, translationReady } from './translate.js';
@@ -288,17 +288,11 @@ function priorSample() {
 // Review groups belong to the course. Adding a lesson or a personal
 // deck to a selection must never append to the textbook's group.
 function lessonSel(n) { return [...(REV(n) || [n])]; }
-let startTok = 0;
-// A late reference download must not reopen a sheet after navigation.
-function currentAction() {
-  const token = startTok;
-  return () => token===startTok;
-}
 async function startMode(mode, cards, opts) {
   if (mode === 'verbs') { const draw = () => shuffle(deckCards({ types: { v: false, c: true, f: false } })).slice(0, S.drillN || 15); return startSession('write', cards ? shuffle(cards).slice(0, S.drillN || 15) : draw(), { ...opts, src: opts && opts.src || draw }); }      // Again draws other verbs
   if ((mode === 'pairs' || mode === 'past') && !cards) cards = shuffle(deckCards({ types: { v: false, c: true, f: false } }));
-  const tok = ++startTok;
-  if (MODES[mode] && MODES[mode].drill) { try { await prepDrill(mode); } catch (e) { } if (tok !== startTok || SES) return; }      // a later start, or a session opened meanwhile, wins
+  const current = currentAction();
+  if (MODES[mode] && MODES[mode].drill) { try { await whileLoading(prepDrill(mode)); } catch (e) { } if (!current() || SES) return; }      // a later start, or a session opened meanwhile, wins
   if (!MODES[mode]) return; startSession(mode, cards, opts);
 }
 
@@ -358,10 +352,10 @@ const ACT = {
       toast('No audio played',noRuVoice()?'Choose a Russian voice under Settings or download the available recordings.':'Check your sound or connection and try again.','info');
   },
   // course
-  lessonHub(el) { lessonHub(+el.dataset.n); }, grammar(el) { grammarSheet(+el.dataset.n,currentAction()).then(ok => { if (ok === false) toast('No grammar notes for this lesson yet', '', 'info'); }); }, grammarIndex() { grammarIndex(currentAction()); }, gref(el) { refSheet(el.dataset.id,currentAction()); },
+  lessonHub(el) { lessonHub(+el.dataset.n); }, grammar(el) { whileLoading(grammarSheet(+el.dataset.n,currentAction()), 'Loading grammar…').then(ok => { if (ok === false) toast('No grammar notes for this lesson yet', '', 'info'); }); }, grammarIndex() { whileLoading(grammarIndex(currentAction()), 'Loading grammar…'); }, gref(el) { whileLoading(refSheet(el.dataset.id,currentAction()), 'Loading reference…'); },
   lStudy(el) { const n = +el.dataset.n, ls = lessonSel(n), q = lessonQueue(ls); closeSheets(); if (q.length) startSession('review', q, { lesson: n, src: () => lessonQueue(ls) }); else { toast('Nothing due in this lesson', 'Here are its cards to look through', 'info'); startSession('cards', deckCards({ lessons: ls, types: { v: true, c: false, f: false } }).filter(awake), { lesson: n }); } },
   lSent(el) { closeSheets(); startMode(el.dataset.m, null, { lesson: +el.dataset.n }); },
-  phrases(el) { phraseSheet(+el.dataset.n,currentAction()); },
+  phrases(el) { whileLoading(phraseSheet(+el.dataset.n,currentAction()), 'Loading phrases…'); },
   phShow(el) { const on = !el.classList.contains('on'); el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); $$('#sheet .phr').forEach(r => r.classList.toggle('open', on)); sfx('tap'); },
   phRow(el) { el.classList.toggle('open'); sfx('tap'); },
   lMode(el) { const ls = lessonSel(+el.dataset.n), m = el.dataset.m; let cs = (m === 'verbs' ? deckCards({ lessons: ls, types: { v: false, c: true, f: false } }) : deckCards({ lessons: ls, types: { v: true, c: false, f: false } })).filter(awake); const all = cs, size = ['learn', 'write', 'listen'].includes(m) ? S.sessionSize : m === 'verbs' ? S.drillN || 15 : 200, draw = () => shuffle(all.filter(awake)).slice(0, size); closeSheets(); startMode(m, m === 'cards' ? cs : draw(), m === 'cards' ? { lesson: +el.dataset.n } : { lesson: +el.dataset.n, src: draw }); },      // a quiz round is a session's size; Again draws the next one from the lesson
@@ -563,14 +557,16 @@ function tapPosition(el) {
 let lastTap;
 document.addEventListener('click', e=>{
   const el=e.target.closest?.('button,[data-act],[data-sact],a');
-  if (!e.detail || !el) { if (el || e.target.id==='sheet') startTok++; lastTap=null; return; }
+  // Dismissing a streak or promotion lets the paused Today step continue.
+  if (el?.dataset.act==='closeModal' && el.closest('#modal')) { lastTap=null; return; }
+  if (!e.detail || !el) { if (el || e.target.id==='sheet') cancelPending(); lastTap=null; return; }
   const now=Date.now(), prev=lastTap, pos=tapPosition(el);
   const scrolled = prev && prev.box === pos.box && Math.abs(prev.top - pos.top) > 12;
   if (prev && !scrolled && now-prev.t<240 && !prev.el.isConnected && !sameSetting(prev.el,el) &&
       Math.abs(e.clientX-prev.x)<9 && Math.abs(e.clientY-prev.y)<9) {
     e.stopImmediatePropagation(); e.preventDefault(); return;
   }
-  startTok++; // A new action cancels any drill still fetching its data.
+  cancelPending(); // A new action cancels any drill still fetching its data.
   lastTap={el,t:now,x:e.clientX,y:e.clientY,...pos};
 },true);
 document.addEventListener('click', e => {
@@ -586,6 +582,8 @@ document.addEventListener('input', e => {
   // button was recreated at exactly the same screen position.
   if (e.isTrusted) lastTap=null;
   const t = e.target;
+  // A text or permission change supersedes any pending "Read it" request.
+  if (t.id==='ownt' || t.id==='ownKeep' || t.id==='ownRemote') cancelPending();
   if (t.id === 'brq') { BR.q = t.value; BR.limit = 60; clearTimeout(brT); brT = setTimeout(brRows, 110); if (!DICT && /[а-яё]/i.test(t.value)) loadDict().then(() => { if (TAB === 'cards' && BR.q.trim()) brRows(); }).catch(() => { }); }      // книги, детской: the noun and adjective forms come with the dictionary
   else if (t.id === 'setq') settingsSearch(t.value);
   else if (t.type === 'range' && t.dataset.k) { const k = t.dataset.k, v = +t.value; setS(k, v); const o = $('#o-' + k); if (o && SPEC[k]) { o.textContent = SPEC[k][3](v); t.setAttribute('aria-valuetext', o.textContent); } if (k === 'vol') sfx('slide'); if (['scrim', 'fxIntensity', 'fxDensity', 'ambVol'].includes(k)) { applySettings(); } }
@@ -612,7 +610,7 @@ document.addEventListener('keydown', e => {
   const s = SES, k = e.key, inField = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
   if (e.isComposing) return;
   if (k === 'Escape' && $('#dataApplying')) { e.preventDefault(); return; }
-  if (k === 'Escape') { startTok++; if (!$('#modal').hidden) return ACT.closeModal(); if (sheetOpen()) return closeSheet(); if (s) return quitSession(); return; }
+  if (k === 'Escape') { cancelPending(); if (!$('#modal').hidden) return ACT.closeModal(); if (sheetOpen()) return closeSheet(); if (s) return quitSession(); return; }
   if (!s || sheetOpen() || !$('#modal').hidden || e.defaultPrevented) return;
   if ((k === ' ' || k === 'Enter') && e.target.closest?.('button,a,select,summary,[role=button],[role=switch]')) {
     if (e.repeat) e.preventDefault();

@@ -32,7 +32,13 @@ export const OR_N = 900;                // the lesson number every Dictionary wo
 export const SRC = { or: null };        // set by js/orus.js while Dictionary mode is on: its deck, queue and wrong choices stand in for the course's
 export const live = id => SRC.or ? SRC.or.has(id) : !!CARDS[id];      // a card of the deck being studied: in Dictionary mode its words only
 
-export const getJSON = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
+export async function getJSON(u) {
+  // Release shared requests if the network stalls without reporting failure.
+  const signal = globalThis.AbortSignal?.timeout?.(30000);
+  const r = await fetch(u, { signal });
+  if (!r.ok) throw new Error(u + ' ' + r.status);
+  return r.json();
+}
 
 // Read the public files in parallel with device recovery. Only index them
 // after recovery, since indexing also includes the learner’s saved cards.
@@ -49,7 +55,7 @@ export async function loadData(files = courseFiles()) {
 // Deduplicate a cold download across search, drills and lesson menus.
 // A rejected request is forgotten immediately, so the next tap can retry.
 const reading = new Map();
-function reference(path) {
+export function reference(path) {
   if (!reading.has(path)) {
     reading.set(path,getJSON(path).catch(()=>null).finally(()=>reading.delete(path)));
   }

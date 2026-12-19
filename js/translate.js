@@ -2,7 +2,7 @@ import { spellingHint } from './spelling.js';
 import { studyRule } from './adaptive.js';
 import { keypad, enterKey } from './keyboard.js';
 import { beginStep, answerStep, remaining } from './checkpoint.js';
-import { watchLayer, stressPressed, confirmTap } from './ui.js';
+import { watchLayer, stressPressed, confirmTap, currentAction, pendingStart, whileLoading } from './ui.js';
 import { checkSlot, progressSlot } from './progress-cache.js';
 import { ownsWriter } from './writer.js';
 // Translation mode: a sentence in one language, typed in the other, in both directions. An answer is right when it matches
@@ -10,7 +10,7 @@ import { ownsWriter } from './writer.js';
 // holds every sentence's id by lesson, section and difficulty, and one file per lesson. Progress has its own storage key.
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, dkey, fmtSec, fmtN, pct, CUT } from './util.js';
 import { S, META, save, setS, logDay, idbGet, idbSet } from './store.js';
-import { D, CARDS, REV, THEM0, lessonName, lessonLabel } from './data.js';
+import { D, CARDS, REV, THEM0, lessonName, lessonLabel, reference } from './data.js';
 import { sfx, hap, speak, stopSpeak, actx } from './audio.js';
 import { addXP, celebQ, streak, grantFreeze } from './game.js';
 import { sheet, sheetUpdate, closeSheets, sheetOpen, toast, flash, confetti, pulse, sparkAt, tog, sheetHead } from './ui.js';
@@ -135,7 +135,7 @@ export function trImport(j, replace) {
 export function trReset() { TP = fresh(); SETS = {}; OKS = null; flush(); }
 
 // ---------------------------------------------------------------- content
-let IX = null, IXP = null, IXT = 0, LOADERR = false; const FILES = {};
+let IX = null, IXP = null, IXT = 0; const FILES = {};
 // The index as the mode uses it: lessons[n] = { n: sentences, secs: [[key, title, description, [ids of difficulty 1, 2, 3]]] }.
 function saneIndex(j) {
   const o = { ok: false, total: 0, lessons: {} }; if (!obj(j) || !obj(j.lessons)) return o; o.ok = true;
@@ -147,13 +147,24 @@ function saneIndex(j) {
   }
   return o;
 }
-const loadIndex = () => IXP ??= fetch('data/tr/index.json').then(r => r.ok ? r.json() : null).catch(() => null).then(j => { IX = saneIndex(j); IXT = Date.now(); if (IX.ok) prune(); return IX; });
+function loadIndex(retry=false) {
+  if (retry && IX && !IX.ok) { IX = null; IXP = null; }
+  return IXP ??= reference('data/tr/index.json').then(j => {
+    IX = saneIndex(j);
+    IXT = Date.now();
+    if (IX.ok) prune();
+    return IX;
+  });
+}
+function pendingRow() {
+  return IX && !IX.ok ? '<div class="grp"><button class="row" data-act="trRetry"><span>Retry Translation<small>Couldn’t load the sentences. Check your connection and try again.</small></span></button></div>' : '';
+}
 // The panels are drawn at once; the index arrives a moment later and the screen is then drawn again, once. A load that
 // failed (no connection before the offline copy was made) is tried again, but not on every redraw.
 let WAIT = false;
 function ready() {
   if (IX && !IX.ok && Date.now() - IXT > 30e3) { IX = null; IXP = null; }
-  if (!IX && !WAIT) { WAIT = true; loadIndex().then(ix => { WAIT = false; if (ix.total && !trBusy() && ['home', 'lab'].includes(trHooks.tab())) trHooks.refresh(); }); }
+  if (!IX && !WAIT) { WAIT = true; loadIndex().then(ix => { WAIT = false; if ((!ix.ok || ix.total) && !trBusy() && ['home', 'lab'].includes(trHooks.tab())) trHooks.refresh(); }); }
   return !!IX && IX.total > 0;
 }
 // Ids that are no longer in a lesson (its sentences were rewritten) are dropped from the progress.
@@ -166,7 +177,7 @@ function prune() {
 const okItem = (it, ns) => Array.isArray(it) && typeof it[0] === 'string' && Number.isInteger(it[1]) && it[1] >= 0 && it[1] < ns && typeof it[2] === 'string' && !!it[2] && typeof it[3] === 'string' && !!it[3] && Array.isArray(it[4]) && Array.isArray(it[5]);
 async function file(n) {
   if (!FILES[n]) {
-    const j = await fetch(`data/tr/t${n}.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!j || !Array.isArray(j.items) || !Array.isArray(j.secs)) return null;
+    const j = await reference(`data/tr/t${n}.json`); if (!j || !Array.isArray(j.items) || !Array.isArray(j.secs)) return null;
     const by = {}; for (const it of j.items) if (okItem(it, j.secs.length)) by[it[0]] = it; FILES[n] = { n, secs: j.secs, by };
   }
   return FILES[n];
@@ -175,9 +186,9 @@ async function file(n) {
 let LIX = null; const RULES = {};
 async function ruleFor(n, key) {
   if (!key || /^(v\.|mix$|misc$)/.test(key)) return null;
-  LIX ??= fetch('data/lab/index.json').then(r => r.ok ? r.json() : null).catch(() => null); const ix = await LIX; if (!ix) { LIX = null; return null; }
+  LIX ??= reference('data/lab/index.json'); const ix = await LIX; if (!ix) { LIX = null; return null; }
   if (!obj(ix.s) || !Array.isArray(ix.s[n]) || !ix.s[n].some(t => Array.isArray(t) && t[0] === key)) return null;
-  RULES[n] ??= fetch(`data/lab/s${n}.json`).then(r => r.ok ? r.json() : null).catch(() => null); const j = await RULES[n]; if (!j) { delete RULES[n]; return null; }
+  RULES[n] ??= reference(`data/lab/s${n}.json`); const j = await RULES[n]; if (!j) { delete RULES[n]; return null; }
   const t = (Array.isArray(j.tags) ? j.tags : []).find(t => Array.isArray(t) && t[0] === key); return t && typeof t[2] === 'string' && t[2] ? [String(t[1] || ''), studyRule(key,n,t[2])] : null;
 }
 const mixH = t => String(t).split(/\{([^}]*)\}/).map((p, i) => i % 2 ? `<span class="ru">${ruH(p)}</span>` : esc(p)).join('');
@@ -266,8 +277,8 @@ function plan(o = {}) {
 }
 // The chosen sentences with their text: only the lessons that a round draws from are loaded.
 async function resolve(list) {
-  const fs = {}, out = []; LOADERR = false;
-  await Promise.all([...new Set(list.map(x => x.n))].map(async n => { fs[n] = await file(n); if (!fs[n]) LOADERR = true; }));
+  const fs = {}, out = [];
+  await Promise.all([...new Set(list.map(x => x.n))].map(async n => { fs[n] = await file(n); }));
   for (const x of list) { const F = fs[x.n], it = F && F.by[x.id]; if (it) out.push({ ...x, it, sec: Array.isArray(F.secs[it[1]]) ? F.secs[it[1]] : ['', '', ''] }); }
   return out;
 }
@@ -320,7 +331,7 @@ function alsoList(x, skip) {
 }
 
 // ---------------------------------------------------------------- the session screen (built here, not in index.html)
-let TS = null, STARTING = false, root = null, body = null, foot = null;
+let TS = null, root = null, body = null, foot = null;
 function ui() {
   if (root) return; root = document.createElement('div'); root.id = 'trs'; root.hidden = true; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Translation: practice session');
   root.innerHTML = `<div class="sh"><button class="ibtn ghost" data-act="trQuit" aria-label="Close">${ic('x')}</button><div class="sbar"><i id="trprog"></i></div><span class="scount" id="trcount"></span><button class="ibtn stbtn" data-act="trStress" id="trStress" aria-label="слово · Stress marks" aria-pressed="true"><span lang="ru">сл<b>о</b>во</span></button><button class="ibtn ghost" data-act="trMenu" aria-label="Options">${ic('more')}</button></div><div class="sbody" id="trbody"></div><div class="sfoot" id="trfoot"></div>`;
@@ -424,8 +435,9 @@ function finish() {
   foot.innerHTML = s.opts.today ? `<button class="btn p full" data-act="trQuit">Back to Today</button>` : `<div class="frow" style="flex-wrap:wrap">${miss.length ? '<button class="btn s" data-act="trRedo">Missed only</button>' : ''}<button class="btn s" data-act="trQuit">Done</button><button class="btn p" data-act="trMore">Again</button></div>`;
   if (tot) { sfx('done'); hap('ok'); pulse(1); if (acc >= 80 && tot >= 5) confetti(acc === 100 ? 160 : 90); }
 }
-async function start0(o = {}) {
-  fixSet(); await loadIndex();
+async function start0(current, o = {}) {
+  fixSet(); await loadIndex(true);
+  if (!current()) return;
   if (!IX.total) { toast(IX.ok ? 'No translation sentences yet' : 'Couldn’t load the sentences', IX.ok ? '' : 'Check the connection and try again', 'info'); sfx('err'); return; }
   let list;
   if (o.today) {
@@ -434,6 +446,7 @@ async function start0(o = {}) {
   } else list=plan(o);
   if (!list.length) { toast(o.due ? 'Nothing is due yet' : 'No sentences match these choices', o.due ? nextDue() : 'Choose other lessons, sections or difficulty', 'info'); sfx('err'); return; }
   const note = o.due ? '' : NOTE, q = await resolve(list);
+  if (!current()) return;
   if (!q.length) { toast('Couldn’t load the sentences', 'Check the connection and try again', 'info'); sfx('err'); return; }
   if (o.today) {
     if (list.length !== q.length) { toast('Part of the lesson is unavailable', 'Reconnect to resume this step', 'info'); return; }
@@ -441,15 +454,16 @@ async function start0(o = {}) {
   }
   closeSheets(); openSes({ q, total: q.length, opts: o }); if (note) setTimeout(() => toast('Second lap', note, 'repeat'), 700); show();
 }
-const start = async o => { if (STARTING || TS) return; STARTING = true; try { return await start0(o); } finally { STARTING = false; } };
+const {busy:trBusy, wrap} = pendingStart(() => TS);
+const start = wrap(start0);
 export const translateToday = (today, lessons) => start({today, lessons});
-export const trBusy = () => !!TS || STARTING;      // true while a translation session is on screen
+export { trBusy };
 
 // ---------------------------------------------------------------- the panels on the Study and Texts screens
 const freshText = st => st.total ? `${fmtN(st.sent)} sentence${st.sent === 1 ? '' : 's'} · ${fmtN(st.total)} prompt${st.total === 1 ? '' : 's'} · ${fmtN(st.fresh)} new` : 'nothing matches the choices made';
 export function trLabRow() {      // the Texts screen, after the sentence drills
   try {
-    if (!ready()) return ''; fixSet(); const st = scopeStats(), due = dueKeys().length, C = 2 * Math.PI * 42, p = st.total ? 1 - st.fresh / st.total : 0;
+    if (!ready()) return pendingRow(); fixSet(); const st = scopeStats(), due = dueKeys().length, C = 2 * Math.PI * 42, p = st.total ? 1 - st.fresh / st.total : 0;
     return `<section class="hero trhero lcard"><h2>Translation</h2><p class="sub">Type the whole sentence in the other language · ${freshText(st)}</p>
     <div class="cta"><button class="btn w" data-act="trGo"${st.sent ? '' : ' disabled'}>${ic('play', 'fill')}Start</button>${due ? `<button class="btn g" data-act="trGo" data-due="1">${ic('repeat')}${due} due across lessons</button>` : ''}<button class="btn g" data-act="trSetup" aria-label="Choose lessons and direction">${due ? ic('sliders') : 'Choose'}</button></div>
     <button class="lnk" data-act="trSetup">${esc(scopeText())} · ${dirText()} · ${S.trN} a round ${ic('next')}</button></section>`;
@@ -457,7 +471,7 @@ export function trLabRow() {      // the Texts screen, after the sentence drills
 }
 export function trHome() {      // the Study screen, after the practice modes
   try {
-    if (!ready()) return ''; fixSet(); const st = scopeStats(), due = dueKeys().length;
+    if (!ready()) return pendingRow(); fixSet(); const st = scopeStats(), due = dueKeys().length;
     return `<h2 class="sec"><span>Translation</span><button data-act="trSetup">Options</button></h2><button class="panel deckrow" data-act="${st.sent ? 'trGo' : 'trSetup'}"><div><b>${esc(scopeText())}</b><small>${dirText()} · ${freshText(st)}${due ? ` · ${due} due across lessons` : ''}</small></div>${ic('play', 'fill')}</button>`;
   } catch (e) { return ''; }
 }
@@ -516,7 +530,13 @@ const redraw = () => { if ($('#spc #trsecs')) secSheet(true); else if ($('#spc #
 
 // ---------------------------------------------------------------- taps
 Object.assign(TR_ACT, {
-  trSetup() { fixSet(); loadIndex().then(ix => { if (!ix.total) { toast(ix.ok ? 'No translation sentences yet' : 'Couldn’t load the sentences', ix.ok ? '' : 'Check the connection and try again', 'info'); sfx('err'); return; } setupSheet(); }); },
+  async trRetry(el) {
+    el.disabled = true;
+    el.textContent = 'Loading…';
+    await loadIndex(true);
+    if (['home','lab'].includes(trHooks.tab())) trHooks.refresh();
+  },
+  trSetup() { const current = currentAction(); fixSet(); whileLoading(loadIndex(true),'Loading Translation…').then(ix => { if (!current()) return; if (!ix.total) { toast(ix.ok ? 'No translation sentences yet' : 'Couldn’t load the sentences', ix.ok ? '' : 'Check the connection and try again', 'info'); sfx('err'); return; } setupSheet(); }); },
   trGo(el) { return start({ due: !!(el && el.dataset.due) }); },
   trSet(el) { const k = el.dataset.k; if (!SET_OPT[k]) return; setS(k, el.dataset.num ? +el.dataset.v : el.dataset.v); fixSet(); $$('button', el.parentNode).forEach(b => b.classList.toggle('on', b === el)); sfx('seg'); hap(); redraw(); },
   trLes(el) { const n = +el.dataset.n, set = new Set(S.trL); set.has(n) ? set.delete(n) : set.add(n); setS('trL', [...set]); sfx(set.has(n) ? 'on' : 'off'); hap(); redraw(); },

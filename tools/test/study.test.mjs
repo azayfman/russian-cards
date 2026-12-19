@@ -8,7 +8,7 @@ const node = selector => {
 document.querySelector=node; document.body.style={}; document.createElement=()=>node('tmp');
 Object.assign(globalThis,{innerWidth:390,innerHeight:844,matchMedia:()=>({matches:false}),requestAnimationFrame(){},cancelAnimationFrame(){}});
 const {S, ST, META} = await import('../../js/store.js');
-const {loadData, CARDS, byL} = await import('../../js/data.js');
+const {loadData, reference, CARDS, byL} = await import('../../js/data.js');
 const {norm} = await import('../../js/util.js');
 let voiceUsed;
 globalThis.speechSynthesis={
@@ -18,6 +18,26 @@ globalThis.speechSynthesis={
 globalThis.SpeechSynthesisUtterance=class {};
 const session = await import('../../js/session.js');
 await loadData();
+// A stalled reference must not leave every later attempt waiting on it.
+{
+  const disk=globalThis.fetch, timeout=AbortSignal.timeout;
+  const path='data/grammar.json';
+  let attempts=0, limit=0;
+  try {
+    AbortSignal.timeout=ms=>{ limit=ms; return AbortSignal.abort(); };
+    globalThis.fetch=async (url,opts)=>{
+      attempts++;
+      opts.signal.throwIfAborted();
+      return disk(url);
+    };
+    const first=reference(path);
+    assert.equal(reference(path),first);
+    assert.equal(await first,null);
+    assert.equal(attempts,1);
+    assert.equal(limit,30000);
+  } finally { globalThis.fetch=disk; AbortSignal.timeout=timeout; }
+  assert.ok((await reference(path)).lessons);
+}
 Object.assign(S,{sfx:false,haptics:false,xp:false,confetti:false,celeb:false,fx:false,reduceMotion:true,testEnRu:false,testListen:false});
 const vocab=Object.values(byL).flat();
 const card = word => vocab.find(c=>norm(c.ru)===word);

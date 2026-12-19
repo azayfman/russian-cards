@@ -9,7 +9,7 @@
 // in twelve files by frequency, read only when a choice needs them. Data: OpenRussian.org, CC BY-SA 4.0.
 import { $, esc, ic, ruH, norm, plain, clamp, rnd, shuffle, dkey, dstart, fmtN, fmtSec, debounce, headword, plural } from './util.js';
 import { ST, S, META, save, flush, logDay } from './store.js';
-import { CARDS, cardVersion, OR_N, SRC } from './data.js';
+import { CARDS, cardVersion, OR_N, SRC, getJSON } from './data.js';
 import { stat, matchStatus, STATUS, hardness, recallNow, reviewQueue, customQueue, patchCard, markKnown, resetCards } from './srs.js';
 import { sheet, sheetUpdate, closeSheet, closeSheets, sheetHead, sheetOpen, toast, confirmTap, tog, currentTheme } from './ui.js';
 import { sfx, hap, speak } from './audio.js';
@@ -25,7 +25,6 @@ const PEND = {};                      // file number -> the fetch in flight
 const FAILED = new Set();             // files that could not be read this time (offline before they were saved)
 let NL = 0, BUSY = 0, RUN = 0;        // words loaded; loads in progress; the latest loading run (an older one stops)
 const isO = id => id.charCodeAt(0) === 111 && id.charCodeAt(1) === 58;      // 'o:'
-const getJSON = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
 
 // ---------------------------------------------------------------- words
 // The answer side: the first wording of each sense, four senses at most, nothing twice, and not longer than a card can hold.

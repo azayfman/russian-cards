@@ -2,7 +2,7 @@ import { $, esc, ruH, ic, shuffle, plain, dkey, plural } from './util.js';
 import { S, ST, META, setExamDate, logDay, setS } from './store.js';
 import { CARDS, byL, ALL_LESSONS, REV, deckCards, lessonLabel, lessonName, loadGrammar, examCards as lessonCards } from './data.js';
 import { skills, evidence, score, skillSummary, skillCoverage, weaknesses } from './learning.js';
-import { sheet, sheetUpdate, sheetHead, closeSheets, toast } from './ui.js';
+import { sheet, sheetUpdate, sheetHead, closeSheets, toast, currentAction, whileLoading } from './ui.js';
 import { grammarStats, questionName, weakScore } from './lab.js';
 import { DRILLS, prepDrill, prepSentences } from './drills.js';
 import { SES, MODES, MODE_INFO, startSession, hooks, showType, qCard, showCur } from './session.js';
@@ -76,7 +76,9 @@ function missRow(m, n, db) {
 }
 export async function notebook(el) {
   const db=evidence(), cards=all(), full=!!el?.dataset?.all;
-  const [grammar,G]=await Promise.all([grammarStats(),loadGrammar()]);
+  const current=currentAction();
+  const [grammar,G]=await whileLoading(Promise.all([grammarStats(),loadGrammar()]),'Loading notebook…');
+  if (!current()) return;
   const topics=Object.entries(db.topics).filter(([key,r])=>!key.startsWith('grammar|')&&r[1]>r[0]&&r[4]<CLEAR);
   const groups=grammar.filter(t=>t.wrong && (db.topics['grammar|'+t.n+'|'+t.key]?.[4] || 0)<CLEAR);
   // All weak spots in one list, the latest misses first, so what needs attention now is on top. The rest wait behind “Show all”.
@@ -208,10 +210,11 @@ export function coverage(cs) {
 }
 let prepRequest=0;
 export async function examSheet(n=nextExam(), update=false) {
-  const request=++prepRequest, form=update ? $('#prepLesson') : null;
+  const current=currentAction(), request=++prepRequest, form=update ? $('#prepLesson') : null;
   const date=S.exams[n]||'', days=daysTo(date), plan=prepPlan(n,days), {cs}=plan;
-  const G=await loadGrammar(), tags=(await grammarStats(REV(n)||[n])).filter(t=>t.wrong>0).sort((a,b)=>(b.right+b.wrong>=3)-(a.right+a.wrong>=3) || weakScore(b)-weakScore(a));      // ranked as Texts ranks them: three answers before a point counts as weak
-  if (request!==prepRequest || (update && (!form || form!==$('#prepLesson') || form.closest?.('.out')))) return;
+  const [G,grammar]=await whileLoading(Promise.all([loadGrammar(),grammarStats(REV(n)||[n])]),'Loading exam prep…');
+  const tags=grammar.filter(t=>t.wrong>0).sort((a,b)=>(b.right+b.wrong>=3)-(a.right+a.wrong>=3) || weakScore(b)-weakScore(a));      // ranked as Texts ranks them: three answers before a point counts as weak
+  if (!current() || request!==prepRequest || (update && (!form || form!==$('#prepLesson') || form.closest?.('.out')))) return;
   const prep=preparation(cs,examAt(date)), last=META.lessonTests[n], today=new Date(), min=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
   const quota=p=>p.quota && p.left ? `<p class="note">About ${p.quota} word${p.quota===1?'':'s'} a day to cover the ${p.left} not yet ready before the test.</p>` : '';
   const html=sheetHead('Exam prep')+`<div class="grp"><label class="row"><span>Lesson</span><select class="inp" id="prepLesson">${ALL_LESSONS().filter(k=>byL[k]||REV(k)).map(k=>`<option value="${k}"${n===k?' selected':''}>${lessonLabel(k)} · ${esc(lessonName(k))}</option>`).join('')}</select></label>
@@ -252,13 +255,16 @@ function practiceUse(words) {
   const [mode,list]=verbs.length?['write',verbs]:nouns.length && nouns.length>=adjs.length?['cases',nouns]:adjs.length?['agree',adjs]:[null,words];
   closeSheets();
   if (!mode) return targeted('write',words.slice(0,12));
-  prepDrill(mode).then(()=>{ const fit=list.filter(c=>!MODES[mode].filter || MODES[mode].filter(c)); fit.length ? startSession(mode,fit.slice(0,12)) : targeted('write',words.filter(c=>c.t==='v').slice(0,12)); });
+  const current=currentAction();
+  whileLoading(prepDrill(mode)).then(()=>{ if (!current()) return; const fit=list.filter(c=>!MODES[mode].filter || MODES[mode].filter(c)); fit.length ? startSession(mode,fit.slice(0,12)) : targeted('write',words.filter(c=>c.t==='v').slice(0,12)); });
 }
 // The sentence trainers draw their own round from the deck. A weak-spot round is drawn from the lesson of the latest missed sentence instead,
 // and the missed sentences come first. A miss keeps the sentence (its English or its Russian: Word order, Dictation) or the word that filled the gap (Sentences).
 const SENT_DRILLS = new Set(['cloze','build','dictation']);
 async function sentenceRound(m, key) {
-  const all=await prepSentences(), pin=[], fits=s=>m==='cloze' ? !!s.target : (n=>n>=3 && n<=9)(s.ru.split(/\s+/).length);
+  const current=currentAction();
+  const all=await whileLoading(prepSentences()), pin=[], fits=s=>m==='cloze' ? !!s.target : (n=>n>=3 && n<=9)(s.ru.split(/\s+/).length);
+  if (!current()) return;
   for (const x of evidence().misses) {
     if (x.topic!==key || !x.expected) continue;
     for (const s of all) if (fits(s) && !pin.includes(s) && (m==='cloze' ? plain(s.target)===plain(x.expected) : s.en.slice(0,160)===x.expected || plain(s.ru).slice(0,160)===plain(x.expected))) pin.push(s);
@@ -298,7 +304,9 @@ export const COACH_ACT = {
     // The words missed under this topic come first (kept per topic, so they outlast the shared log), then others the trainer takes from the deck.
     const db=evidence(), ids=[...(db.tids?.[key] || []),...db.misses.filter(x=>x.topic===key).map(x=>x.id)];
     const misses=[...new Set(ids)].map(id=>CARDS[id]).filter(c=>c&&!ST.cards[c.id]?.su);
-    await prepDrill(m);
+    const current=currentAction();
+    await whileLoading(prepDrill(m));
+    if (!current()) return;
     const opts={};
     if (kind && (m==='cases'||m==='agree')) {
       const [label,number]=kind.split(' ');

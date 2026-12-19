@@ -339,6 +339,7 @@ html.held,html.held body{overflow:hidden}#sheet,#modal{overscroll-behavior:conta
 #toasts{position:fixed;top:calc(var(--st) + 10px);left:0;right:0;z-index:80;display:grid;justify-items:center;gap:8px;pointer-events:none;padding:0 14px}
 .toast{display:flex;align-items:center;gap:11px;max-width:420px;padding:11px 16px 11px 12px;border-radius:18px;background:color-mix(in srgb,var(--bg) 70%,var(--panel2));border:1px solid var(--line2);box-shadow:var(--shadow);font:600 15.5px var(--fb);
  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);animation:toastIn .4s var(--spring) both,toastOut .3s ease-in var(--life,2400ms) both}
+.toast.loading{animation:none;padding:10px 16px}
 .toast i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc);flex:none}
 .toast small{display:block;font:400 13.5px var(--fb);color:var(--mute)}
 @keyframes toastIn{from{opacity:0;transform:translateY(-24px) scale(.9)}to{opacity:1;transform:none}}@keyframes toastOut{to{opacity:0;transform:translateY(-14px) scale(.96)}}

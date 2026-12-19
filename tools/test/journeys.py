@@ -12,7 +12,7 @@ from offline_browser import until
 from recovery import history_recovery, practice_recovery, quota_recovery, writer_lease
 from study_paths import (
     coaching_buttons, deck_tools, delayed_reference, early_trial, lesson_buttons, lesson_scopes, offline_fail,
-    spelling_retry, today_buttons,
+    edit_pending_text, late_study, leave_plan, section_retry, spelling_retry, today_buttons,
 )
 from preferences import phone_icon, prior_sample, settings_and_recovery
 from controls import (
@@ -913,6 +913,8 @@ def main():
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[2]
     cases=(
+        leave_plan, edit_pending_text,
+        late_study, section_retry,
         handoff_recovery, cancel_recovery, reset_recovery, history_recovery,
         quota_recovery, practice_recovery, writer_lease,
         delayed_reference,

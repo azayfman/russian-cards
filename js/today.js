@@ -11,7 +11,7 @@ import { SES, startSession, updHead } from './session.js';
 import { celebQ, lastRun, questEvent } from './game.js';
 import { labToday, labStart, labBusy } from './lab.js';
 import { trBusy, translateToday } from './translate.js';
-import { modal, closeModal, toast, sheet, sheetUpdate, closeSheet, closeSheets, sheetHead } from './ui.js';
+import { modal, closeModal, toast, sheet, sheetUpdate, closeSheet, closeSheets, sheetHead, currentAction, whileLoading } from './ui.js';
 import { sfx, hap } from './audio.js';
 
 export const todayHooks = { refresh() { } };
@@ -255,8 +255,9 @@ function run() {
   const f=t.focus||focusOf();
   if (s.k==='reply') { LIVE=s; return openReply(s.lesson,s); }
   if (s.k==='translate') { LIVE=s; return translateToday(s,f.lessons || REV(f.n) || [f.n]); }
-  labToday(f.lessons).then(i => {
-    if (saved()!==t || SES || labBusy() || trBusy()) return;
+  const current=currentAction();
+  whileLoading(labToday(f.lessons),'Loading the next step…').then(i => {
+    if (!current() || saved()!==t || SES || labBusy() || trBusy()) return;
     if (!i) { toast('Couldn’t load the texts', 'Check the connection and try again', 'info'); sfx('err'); return; }
     LIVE = s;
     if (s.k === 'deep' || s.k === 'hear') { const p = s.passage || (s.k === 'deep' ? i.pass : i.hear); if (!p) return skip('Nothing unread was left'); s.passage = p; timeStep(s); save(); labStart(s.k, { ...p, step: s }); }
@@ -281,8 +282,9 @@ window.addEventListener('rc-closed', e => {
     if (remaining(s)?.length || (!s.count && !d.n)) { todayHooks.refresh(); return; }
     t.updated = Date.now(); s.done = 1; s.res = `${s.count ? s.correct : d.right} of ${d.assessment?.total || s.count || d.n} right` + (d.assessment?.status==='expired'?' · time expired':'') + (d.assessment && !d.assessment.listening?' · listening unassessed':''); save();
   }
-  const nx = t.steps.find(x => !x.done);
+  const nx = t.steps.find(x => !x.done), current = currentAction();
   const tick = () => {
+    if (!current() || saved() !== t || t.steps.find(x => !x.done) !== nx) return;
     if (SES || labBusy()) return;      // “More” was tapped: carry on from the Study screen later
     if (trBusy()) return;
     if (!$('#modal').hidden || celebQ.length) return setTimeout(tick, 400);      // a promotion or a streak comes first

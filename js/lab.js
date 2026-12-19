@@ -1,5 +1,5 @@
 import { keypad, enterKey } from './keyboard.js';
-import { cardVersion } from './data.js';
+import { cardVersion, reference } from './data.js';
 import { checkSlot, progressSlot } from './progress-cache.js';
 import { ownsWriter } from './writer.js';
 // The Texts section: sentence drills, quick reads and reading analysis. Its progress is kept apart from the cards.
@@ -14,7 +14,7 @@ import { beginStep, answerStep, remaining, sample } from './checkpoint.js';
 import { newCustom, newDeckId } from './browse.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice, voiceInfo, ruVoices } from './audio.js';
 import { addXP, celebQ, streak, grantFreeze, questEvent, checkAch } from './game.js';
-import { noMotion, stressPressed, sheet, sheetUpdate, closeSheets, sheetOpen, modal, closeModal, toast, flash, confetti, pulse, sparkAt, tog, seg, sheetHead, confirmTap, leadCols } from './ui.js';
+import { noMotion, stressPressed, pendingStart, currentAction, whileLoading, sheet, sheetUpdate, closeSheets, sheetOpen, modal, closeModal, toast, flash, confetti, pulse, sparkAt, tog, seg, sheetHead, confirmTap, leadCols } from './ui.js';
 import { showCeleb, PRAISE, announce, normA } from './session.js';
 
 export const labHooks = { refresh() { }, tab() { return ''; } };
@@ -204,8 +204,26 @@ export function labReset() {
 }
 
 // ---------------------------------------------------------------- content
-let IX = null; const FILES = {};
-export async function labIndex() { if (!IX) { const j = await fetch('data/lab/index.json').then(r => r.ok ? r.json() : null).catch(() => null); IX = j && obj(j.s) ? j : { s: {}, q: {}, p: {} }; for (const k of ['q', 'p', 'l', 'e']) if (!obj(IX[k])) IX[k] = {}; IX.ok = !!j; } return IX; }
+let IX = null, loadingIndex = null;
+const FILES = {};
+// Study, Texts, search and the notebook can ask for this at the same
+// time. Leave a failed index readable to callers and allow a new attempt.
+export async function labIndex() {
+  if (IX?.ok) return IX;
+  return loadingIndex ??= reference('data/lab/index.json').then(j => {
+    const ok = !!j && obj(j.s);
+    IX = ok ? j : {s:{}};
+    for (const k of ['q','p','l','e']) if (!obj(IX[k])) IX[k] = {};
+    IX.ok = ok;
+    return IX;
+  }).finally(() => { loadingIndex = null; });
+}
+async function withIndex(open) {
+  const current = currentAction(), ix = await whileLoading(labIndex(),'Loading Texts…');
+  if (!current()) return;
+  if (!ix.ok) return toast('Couldn’t load Texts', 'Check your connection and try again.', 'info');
+  open();
+}
 let LOADERR = false;
 function prune(name, j) {
   const pk = /^[ple]/.test(name), ok = new Set((j.items || []).map(it => pk ? it.id : it[0])); let ch = false;
@@ -214,7 +232,13 @@ function prune(name, j) {
   if (name[0] === 's') for (const k in LB.due) if (k.startsWith(name + ':') && !ok.has(k.slice(name.length + 1))) { delete LB.due[k]; ch = true; }
   if (ch) { delete SETS['s' + name]; delete SETS['m' + name]; persist(); }
 }
-async function file(name) { if (!FILES[name]) { const j = await fetch(`data/lab/${name}.json`).then(r => r.ok ? r.json() : null).catch(() => null); if (!j || !Array.isArray(j.items)) { LOADERR = true; return null; } FILES[name] = j; prune(name, j); } return FILES[name]; }
+async function file(name) {
+  if (FILES[name]) return FILES[name];
+  const j = await reference(`data/lab/${name}.json`);
+  if (!j || !Array.isArray(j.items)) { LOADERR = true; return null; }
+  if (!FILES[name]) { FILES[name] = j; prune(name, j); }
+  return FILES[name];
+}
 let SWEPT = false;      // once per visit, every file the reader has touched is checked against its present contents
 const hashStr = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
 // A file the index no longer lists (a lesson's sentences rebuilt away) takes its records with it, so no due row is left that can never clear.
@@ -225,7 +249,7 @@ function dropGone() {
   for (const o of [LB.due, LB.pass, LB.changed]) for (const k in o) if (!inIx(k.split(':')[0])) drop(o, k);
   if (ch) { SETS = {}; persist(); }
 }
-function sweep() { if (SWEPT) return; SWEPT = true; const sig = hashStr(JSON.stringify(IX)); let last = null; try { last = localStorage.getItem('rc3sw'); } catch (e) { } if (last === sig) return; dropGone(); const fs = [...new Set([...Object.keys(LB.seen), ...Object.keys(LB.miss), ...Object.keys(LB.pass).map(k => k.split(':')[0]), ...Object.keys(LB.due).map(k => k.split(':')[0])])].filter(f => (IX[f[0]] || {})[f.slice(1)]); const done = () => { try { localStorage.setItem('rc3sw', sig); } catch (e) { } }; if (!fs.length) return done(); const before = JSON.stringify([LB.seen, LB.miss, Object.keys(LB.pass).length]); Promise.all(fs.map(file)).then(() => { if (!LOADERR) done(); if (JSON.stringify([LB.seen, LB.miss, Object.keys(LB.pass).length]) !== before && labHooks.tab() === 'lab' && !LS) renderLab(); }); }
+function sweep() { if (SWEPT) return; SWEPT = true; const sig = hashStr(JSON.stringify(IX)); let last = null; try { last = localStorage.getItem('rc3sw'); } catch (e) { } if (last === sig) return; dropGone(); const fs = [...new Set([...Object.keys(LB.seen), ...Object.keys(LB.miss), ...Object.keys(LB.pass).map(k => k.split(':')[0]), ...Object.keys(LB.due).map(k => k.split(':')[0])])].filter(f => (IX[f[0]] || {})[f.slice(1)]); const done = () => { try { localStorage.setItem('rc3sw', sig); } catch (e) { } }; if (!fs.length) return done(); const before = JSON.stringify([LB.seen, LB.miss, Object.keys(LB.pass).length]); Promise.all(fs.map(file)).then(results => { if (results.every(Boolean)) done(); if (JSON.stringify([LB.seen, LB.miss, Object.keys(LB.pass).length]) !== before && labHooks.tab() === 'lab' && !LS) renderLab(); }); }
 export const labCur = () => S.labCur || S.cur;
 const lessonKeys = kind => Object.keys(IX[kind]).filter(k => /^\d+$/.test(k)).map(Number).sort((a, b) => a - b);
 function scopeLessons(kind = 's') {
@@ -415,9 +439,20 @@ const ring = (p, label) => { const C = 2 * Math.PI * 42; return `<div class="rin
 export function renderLab() {
   fixSet();
   const el = $('#v-lab');
-  if (!IX) { el.innerHTML = `<div class="top"><h1 class="ru">Тексты<small>Loading…</small></h1></div>`; labIndex().then(() => { if (labHooks.tab() === 'lab') renderLab(); }); return; }
+  if (!IX) {
+    el.innerHTML = '<div class="top"><h1 class="ru" lang="ru">Тексты</h1><p role="status">Loading…</p></div>';
+    labIndex().then(() => { if (labHooks.tab() === 'lab') renderLab(); });
+    return;
+  }
   const top = `<div class="top"><h1 class="ru" lang="ru">Тексты</h1><button class="ibtn" data-act="labStats" aria-label="Progress in this section">${ic('chart')}</button><button class="ibtn" data-act="labSet" aria-label="Options for this section">${ic('sliders')}</button></div>`;
-  if (!Object.keys(IX.s).length && !Object.keys(IX.q).length && !Object.keys(IX.p).length) { el.innerHTML = top + `<div class="empty"><h2>${IX.ok ? 'Nothing here yet' : 'Couldn’t load this section'}</h2><p>${IX.ok ? 'The sentences have not been added.' : 'Check the connection, then open this tab again.'}</p></div>`; if (!IX.ok) IX = null; return; }
+  if (!IX.ok) {
+    el.innerHTML = `<div class="empty"><h2>Couldn’t load Texts</h2><p>Check your connection and try again.</p><button class="btn p" data-act="labRetry">Retry Texts</button></div>`;
+    return;
+  }
+  if (!Object.keys(IX.s).length && !Object.keys(IX.q).length && !Object.keys(IX.p).length) {
+    el.innerHTML = top + '<div class="empty"><h2>Nothing here yet</h2><p>The sentences have not been added.</p></div>';
+    return;
+  }
   sweep();
   const sl = scopeLessons('s'), ql = scopeLessons('q'), pl = scopeLessons('p'), st = scopeText();
   const sT = sl.reduce((a, n) => a + sTotal(n), 0), sD = sl.reduce((a, n) => a + doneIn('s' + n, sTotal(n)), 0);
@@ -681,13 +716,15 @@ export function ownGl(text) {
   for (const w of new Set((String(text).match(WRE) || []).map(glKey))) { const f = F.get(norm(w)), p = PRONS[w]; if (p) gl[w] = p; else if (f) gl[w] = norm(f[0]) === norm(w) ? f[1] : plain(f[0]).toLowerCase() + ': ' + f[1]; }
   return gl;
 }
-async function startOwn0(input) {
+async function startOwn0(current, input) {
   fixSet();
   const text=input?.value.trim().slice(0,6000);
   if (!text) { toast('Paste a text first','','info'); return; }
   const keep=$('#ownKeep').checked, remote=!S.localVoiceOnly && !!$('#ownRemote')?.checked;
   DICT_READY=(await loadDict().catch(()=>null)) || {n:{},a:{}}; FORMS=null;
-  if (!input.isConnected || input!==$('#ownt') || !ownsWriter() || !sheetOpen() || $('#sheet').classList.contains('out')) return;
+  if (!current() || !input.isConnected || input!==$('#ownt') || !ownsWriter() || !sheetOpen() || $('#sheet').classList.contains('out')) return;
+  if (text!==input.value.trim().slice(0,6000) || keep!==$('#ownKeep').checked ||
+      remote!==(!S.localVoiceOnly && !!$('#ownRemote')?.checked)) return;
   try {
     if (keep) localStorage.setItem(OWNKEY,text);
     else localStorage.removeItem(OWNKEY);
@@ -753,7 +790,7 @@ function openSes(mode, extra) {
   const e = $('#lab'); e.style.height = e.style.top = e.style.bottom = ''; e.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; stressPressed(); actx(); sfx('start');
 }
 // A streak or goal celebration waits while 'More' or 'Redo' opens the next round, and shows when that one closes.
-function celebLater() { if (LS) return; if (STARTING) return setTimeout(celebLater, 300); if (celebQ.length) showCeleb(); }
+function celebLater() { if (LS) return; if (labBusy()) return setTimeout(celebLater, 300); if (celebQ.length) showCeleb(); }
 function closeSes() {
   const s = LS; if (!s) return; clearTimeout(s.timer); clearInterval(s.clock); spHalt(); stopSpeak(); hideGloss(); exCond(false); $('#lcount').classList.remove('low'); if (s.firstToday) { const n = streak(); n && celebQ.unshift({ streak: n, freeze: grantFreeze(n) }); }
   if (s.own) {
@@ -789,34 +826,39 @@ function draw(pool, n, keyOf) {
 let LS_NOTE = '';
 
 const itemId = x => x.f + ':' + x.it[0];
-async function resumeRound(o, fresh) {
+async function resumeRound(o, fresh, current) {
   const ids = remaining(o.today);
-  if (!ids) { beginStep(o.today, fresh.map(itemId)); return fresh; }
+  if (!ids) return fresh;
   const q = [];
   for (const key of ids) {
     const [f, id] = key.split(':');
     if (!/^[sq]\d+$/.test(f)) continue;
     const d = await file(f), it = d?.items.find(t=>t[0]===id);
-    if (!d) return [];
+    if (!current() || !d) return [];
     if (it) q.push({f, n:d.n, it, tag:d.tags?.[it[1]]});
   }
-  if (q.length) beginStep(o.today, q.map(itemId));
   return q;
 }
 // ----- sentence drills
-async function startFill0(o = {}) { fixSet(); LOADERR = false;
-  await labIndex(); const ls = o.lessons ? lessonKeys('s').filter(n=>o.lessons.includes(n)) : o.n ? [o.n] : scopeLessons('s'), data = (await Promise.all(ls.map(n => file('s' + n)))).filter(Boolean); let pool = [];
+async function startFill0(current, o = {}) { fixSet(); LOADERR = false;
+  await labIndex();
+  if (!current()) return;
+  if (!IX.ok) { toast('Couldn’t load the texts', 'Check the connection and try again', 'info'); return; }
+  const ls = o.lessons ? lessonKeys('s').filter(n=>o.lessons.includes(n)) : o.n ? [o.n] : scopeLessons('s'), data = (await Promise.all(ls.map(n => file('s' + n)))).filter(Boolean); let pool = [];
   for (const d of data) for (const it of d.items) { const tag = d.tags[it[1]]; if (o.tag && tag[0] !== o.tag) continue; pool.push({ f: 's' + d.n, n: d.n, it, tag }); }
   if (o.redo) { pool = []; for (const f of Object.keys(LB.miss).filter(f => f[0] === 's')) { const d = await file(f); if (d) for (const it of d.items) if (missOf(f).has(it[0])) pool.push({ f, n: d.n, it, tag: d.tags[it[1]] }); } }
   const chosen = o.lessons || o.n || S.labScope !== 'cur' || S.labCur ? ls : null;      // lessons the learner picked keep other lessons' due sentences out; following the course, every due sentence may come back
   const N = o.count || S.labN, back = o.due ? await dueItems(N) : o.redo || o.tag || o.ids ? [] : await dueItems(o.today ? Math.ceil(N / 2) : Math.max(2, Math.round(N / 4)), chosen);      // sentences whose day has come
+  if (!current()) return;
   if (o.ids) pool=pool.filter(x=>o.ids.includes(itemId(x)));
   if (o.due) pool = back;
   if (!pool.length) { LOADERR ? toast('Couldn’t load the sentences', 'Check the connection and try again', 'info') : toast(o.due ? 'Nothing is due yet' : o.redo ? 'Nothing to go over' : 'No sentences here yet', o.due ? nextDue() : o.redo ? '' : 'Pick another lesson', 'info'); sfx('err'); return; }
   const taken = new Set(back.map(x => x.f + x.it[0])); let weak = [];
   if (o.today && !o.redo) { const wk = new Set(weakTags(ls).slice(0, 3).map(t => tk(t.n, t.key))); weak = draw(pool.filter(x => wk.has(tk(x.n, x.tag[0])) && !taken.has(x.f + x.it[0])), Math.min(Math.round(N / 3), Math.max(0, N - back.length))); for (const x of weak) taken.add(x.f + x.it[0]); }
   LS_NOTE = ''; const fresh = o.due ? shuffle(back) : o.redo ? shuffle(pool).slice(0, N) : shuffle([...back, ...weak, ...draw(pool.filter(x => !taken.has(x.f + x.it[0])), Math.max(0, N - back.length - weak.length), x => x.tag[0])]);
-  const q = await resumeRound(o, fresh); if (o.ids) LS_NOTE = '';      // one sentence opened from Search is not a lap
+  const q = await resumeRound(o, fresh, current);
+  if (!current()) return;
+  if (q.length) beginStep(o.today, q.map(itemId)); if (o.ids) LS_NOTE = '';      // one sentence opened from Search is not a lap
   if (!q.length) return toast('Couldn’t resume this step', 'Reconnect or start a new plan', 'info');
   closeSheets(); openSes('fill', { q, total: q.length, opts: o, redraw: () => { if (LS.cur && !LS.cur.done) showFill(true); } }); if (LS_NOTE) setTimeout(() => toast('Second lap', LS_NOTE, 'repeat'), 700); showFill();
 }
@@ -914,11 +956,15 @@ function fillOverride() {
 // A quick read that works by ear: no digits, whose case the voice would have to guess (1703 году, № 3), and an explanation that does not
 // point to the page (a colon, quotation marks, a capital letter).
 export const earOk = it => !/\d|№/.test(it[2]) && !/colon|quotation|in quotes|bracket|capital|\bdash\b|written|spell|punctuation|comma|italic/i.test(it[6] || '');
-async function startQuick0(o = {}) { fixSet(); LOADERR = false;
-  await labIndex(); let pool = []; const mk = f => o.hear ? 'h' + f.slice(1) : f;      // quick listens keep their own misses (h18), retried by ear
+async function startQuick0(current, o = {}) { fixSet(); LOADERR = false;
+  await labIndex();
+  if (!current()) return;
+  if (!IX.ok) { toast('Couldn’t load the texts', 'Check the connection and try again', 'info'); return; }
+  let pool = []; const mk = f => o.hear ? 'h' + f.slice(1) : f;      // quick listens keep their own misses (h18), retried by ear
   const fs = o.only ? ['q'+o.n] : o.redo ? Object.keys(LB.miss).filter(f => f[0] === (o.hear ? 'h' : 'q')).map(f => 'q' + f.slice(1)) : (o.lessons ? lessonKeys('q').filter(n=>o.lessons.includes(n)) : o.type != null ? scopeLessons('q') : scopeLessons('q')).map(n => 'q' + n);
   const load = async fs => { const out = []; (await Promise.all(fs.map(file))).forEach((d, i) => { if (d) for (const it of d.items) if (!o.redo || missOf(mk(fs[i])).has(it[0])) out.push({ f: fs[i], n: d.n, it }); }); return out; };
   pool = await load(fs);
+  if (!current()) return;
   if (o.only) pool=pool.filter(x=>x.it[0]===o.only);
   if (o.hear && !o.redo && !o.only) { const fit = pool.filter(x => earOk(x.it)); if (fit.length) pool = fit; }      // by ear, only texts that work when heard
   if (o.type != null) {      // one kind of question: within the selected lessons
@@ -927,7 +973,9 @@ async function startQuick0(o = {}) { fixSet(); LOADERR = false;
   }
   if (!pool.length) { LOADERR ? toast('Couldn’t load the texts', 'Check the connection and try again', 'info') : toast(o.redo ? 'Nothing to retry' : 'No quick reads here yet', o.redo ? '' : 'Pick another lesson', 'info'); sfx('err'); return; }
   LS_NOTE = ''; const QN = o.count || S.labQN, fresh = o.redo ? shuffle(pool).slice(0, QN) : draw(pool, QN, x => x.it[1]);
-  const q = await resumeRound(o, fresh);
+  const q = await resumeRound(o, fresh, current);
+  if (!current()) return;
+  if (q.length) beginStep(o.today, q.map(itemId));
   if (!q.length) return toast('Couldn’t resume this step', 'Reconnect or start a new plan', 'info');
   const deaf = !!o.hear && noRuVoice(); if (deaf) setTimeout(() => toast('No Russian voice on this device', 'These texts are shown to read instead', 'info'), 700);      // nothing could be heard, so nothing is counted as listening
   closeSheets(); openSes('quick', { q, total: q.length, opts: o, hear: !!o.hear && !deaf, redraw: () => { if (LS.cur && !LS.cur.done) showQuick(true); } }); if (LS_NOTE) setTimeout(() => toast('Second lap', LS_NOTE, 'repeat'), 700); showQuick();
@@ -994,8 +1042,13 @@ function toastOnce(k, a, b) {
 }
 
 // ----- analysis: a passage and its questions
-async function startDeep0(f, id, hear, today) { fixSet(); dictSoon();
-  await labIndex(); const d = await file(f), P = d && d.items.find(p => p.id === id); if (!P) { toast('Couldn’t open that passage', 'Check the connection and try again', 'info'); sfx('err'); return; }
+async function startDeep0(current, f, id, hear, today) { fixSet(); dictSoon();
+  await labIndex();
+  if (!current()) return;
+  if (!IX.ok) { toast('Couldn’t load the texts', 'Check the connection and try again', 'info'); return; }
+  const d = await file(f), P = d && d.items.find(p => p.id === id);
+  if (!current()) return;
+  if (!P) { toast('Couldn’t open that passage', 'Check the connection and try again', 'info'); sfx('err'); return; }
   spPass(P);
   closeSheets(); openSes('deep', { f, P, today, listen: f[0] === 'l' || !!hear, total: P.q.length, pick: P.q.map(() => null), ord: P.q.map(() => shuffle([0, 1, 2, 3])), struck: P.q.map(() => new Set()), en: false, looked: 0, redraw: () => keepPlace(showPass) });
   if (today?.picks?.length === P.q.length) {
@@ -1014,10 +1067,14 @@ async function startDeep0(f, id, hear, today) { fixSet(); dictSoon();
 
 // ----- the mock exam: several passages, one clock, nothing marked until the end
 const mkPart = (f, P, lv) => ({ f, P, lv, pick: P.q.map(() => null), ord: P.q.map(() => shuffle([0, 1, 2, 3])), struck: P.q.map(() => new Set()), roles: null, plays: 0 });      // plays: used so far, in a listening exam
-async function exBuild(saved, lis) {
-  await labIndex(); const parts = [];
+async function exBuild(saved, lis, current) {
+  await labIndex();
+  if (!current()) return null;
+  if (!IX.ok) { LOADERR = true; return null; }
+  const parts = [];
   if (saved) {
     for (const p of saved.parts) {
+      if (!current()) return null;
       const d = await file(p[0]), P = d && d.items.find(x => x.id === p[1]); if (!P || !LVK.includes(p[2]) || p[3].length !== P.q.length || p[4].length !== P.q.length) return null;
       const part = mkPart(p[0], P, p[2]);
       part.pick = p[3].map(x => Number.isInteger(x) && x >= 0 && x < 4 ? x : null);
@@ -1032,14 +1089,15 @@ async function exBuild(saved, lis) {
   }
   const plan = exPlan(lis); if (!plan) return null;
   if (!plan.list) { const d = await file(plan.form); if (!d) return null; for (const P of d.items) if (LVK.includes(P.lv)) parts.push(mkPart(plan.form, P, P.lv)); }
-  else for (const [f, id, lv] of plan.list) { const d = await file(f), P = d && d.items.find(x => x.id === id); if (P) parts.push(mkPart(f, P, lv)); }
+  else for (const [f, id, lv] of plan.list) { if (!current()) return null; const d = await file(f), P = d && d.items.find(x => x.id === id); if (P) parts.push(mkPart(f, P, lv)); }
   const nq = parts.reduce((a, p) => a + p.P.q.length, 0);      // the time limit is set for thirty questions and scales with the count
   return parts.length ? { form: plan.form, forward:!!S.labExForward, hold:lis, lis: !!lis, plays: lis ? S.labExPlays : 0, parts, pi: 0, used: 0, limit: Math.round(S.labExamMin * nq / 30) * 60, rep: plan.kind === 'again' ? parts.length : plan.rep || 0 } : null;
 }
-async function startExam0(resume, lis) { fixSet(); LOADERR = false; lis = !!lis;
+async function startExam0(current, resume, lis) { fixSet(); LOADERR = false; lis = !!lis;
   const saved = exSaved(lis); if (resume && !saved) return; if (!resume && saved) return examSheet(true, lis);      // never start a second exam over one that is under way
   if (lis && noRuVoice()) { toast('No Russian voice on this device', 'On an iPhone: Settings, Accessibility, Spoken Content, Voices', 'info'); sfx('err'); return; }      // nothing could be heard
-  const ex = await exBuild(resume ? saved : null, lis);
+  const ex = await exBuild(resume ? saved : null, lis, current);
+  if (!current()) return;
   if (!ex) { if (resume && !LOADERR) exDrop(lis); toast(LOADERR ? 'Couldn’t load the exam' : resume ? 'That exam can no longer be picked up' : 'No exam could be put together', LOADERR ? 'Check the connection and try again' : resume ? 'Its passages have changed since' : '', 'info'); sfx('err'); if ($('#spc .exgo')) examSheet(true, lis); return; }
   closeSheets(); const p0 = ex.parts[ex.pi];
   openSes('deep', { ex, f: p0.f, P: p0.P, listen: lis, total: ex.parts.reduce((a, p) => a + p.P.q.length, 0), pick: p0.pick, ord: p0.ord, struck: p0.struck, en: false, looked: 0, redraw: () => { if (!LS.fin) { const y = lbody.scrollTop; showPass(); lbody.scrollTop = y; } } });
@@ -1053,10 +1111,13 @@ function exSp(p) { if (!LS || !LS.ex || !LS.ex.lis) return spLoad([]); spPass(p.
 // Exam conditions: real test texts carry no stress marks, so they are hidden (and their switch with them) until the answers are marked.
 function exCond(on) { on = !!on && !S.labExStress; $('#lab').classList.toggle('nost', on); const b = $('#lStress'); if (b) b.hidden = on; }      // 'Show stress marks' on the exam sheet makes it easier, and keeps them
 // A past sitting opened again from the history: its result and every passage with the answers given, read only.
-async function exReopen(t) {
+async function exReopen(current, t) {
   const e = LB.ex.find(x => x.t === t); if (!e || !e.parts) return; await labIndex(); const parts = [];
   for (const [f, id, lv, pick, ord] of e.parts) {
-    const d = await file(f), P = d && d.items.find(x => x.id === id); if (!P || P.q.length !== pick.length) { toast(LOADERR ? 'Couldn’t load that exam' : 'That exam can no longer be opened', LOADERR ? 'Check the connection and try again' : 'Its passages have changed since', 'info'); sfx('err'); return; }
+    if (!current()) return;
+    const d = await file(f), P = d && d.items.find(x => x.id === id);
+    if (!current()) return;
+    if (!P || P.q.length !== pick.length) { toast(LOADERR ? 'Couldn’t load that exam' : 'That exam can no longer be opened', LOADERR ? 'Check the connection and try again' : 'Its passages have changed since', 'info'); sfx('err'); return; }
     const p = mkPart(f, P, lv); p.pick = pick.slice(); p.ord = ord.map(o => o.slice()); p.roles = P.q.map((Q, qi) => p.pick[qi] == null ? null : p.ord[qi][p.pick[qi]]); parts.push(p);
   }
   const ex = { form: e.f, lis: isEar(e), plays: e.pl || 0, slow: !!e.sl, parts, pi: 0, used: e.secs, limit: 0, rep: e.rep || 0, res: e, timeUp: !!e.up, past: true }; ex.best = parts.reduce((a, p) => a + p.roles.filter(r => r === 0).length, 0);
@@ -1187,8 +1248,8 @@ function showExRes() {
   lfoot.innerHTML = `<div class="frow"><button class="btn s" data-act="labExOpen" data-i="0">Review the passages</button><button class="btn p" data-act="labQuit">Done</button></div>`; lbody.scrollTop = 0;
 }
 function startClock(s) { clearInterval(s.clock); $('#lcount').textContent = fmtSec((Date.now() - s.t0) / 1000); s.clock = setInterval(() => { if (LS !== s || s.fin) return clearInterval(s.clock); $('#lcount').textContent = fmtSec((Date.now() - s.t0) / 1000); }, 1000); }
-let STARTING = false;
-const once = f => async (...a) => { if (STARTING || LS) return; STARTING = true; try { return await f(...a); } finally { STARTING = false; } };
+const {busy:labBusy, wrap:once} = pendingStart(() => LS);
+export { labBusy };
 const startFill = once(startFill0), startQuick = once(startQuick0), startDeep = once(startDeep0), startExam = once(startExam0), exPast = once(exReopen), startOwn = once(startOwn0);
 const passTag = s => s.own ? 'Tap a word for its meaning' : s.ex ? (s.fin ? lvName(s.ex.parts[s.ex.pi].lv) + ' · ' : '') + `Passage ${s.ex.pi + 1} of ${s.ex.parts.length}` : s.f[1] === 'x' ? lvName(s.f.slice(1)) : lname(+s.f.slice(1));
 function qBlock(Q, qi) {
@@ -1317,7 +1378,16 @@ function menu() {
 
 // ---------------------------------------------------------------- taps
 export const LAB_ACT = {
-  labScope() { fixSet(); scopeSheet(); }, labTopics() { labIndex().then(topicsSheet); }, labPass() { fixSet(); labIndex().then(() => passSheet()); }, labStats() { labIndex().then(statsSheet); }, labSet() { fixSet(); setSheet(); },
+  async labRetry(el) {
+    el.disabled=true; el.textContent='Loading…';
+    await labIndex();
+    if (labHooks.tab()==='lab') renderLab();
+  },
+  labScope() { fixSet(); scopeSheet(); },
+  labTopics() { return withIndex(topicsSheet); },
+  labPass() { fixSet(); return withIndex(passSheet); },
+  labStats() { return withIndex(statsSheet); },
+  labSet() { fixSet(); setSheet(); },
   labGuide() { sheet(`${sheetHead('Reading for the best answer', '')}${GUIDE}`, null, { push: sheetOpen() }); },
   labPickL(el) { const n = +el.dataset.n, set = new Set(S.labL); set.has(n) ? set.delete(n) : set.add(n); setS('labL', [...set]); sfx(set.has(n) ? 'on' : 'off'); hap(); scopeSheet(true); },
   labPickAll() { const all = lessonKeys('s'); setS('labL', all.every(n => S.labL.includes(n)) ? [] : all); sfx('seg'); hap(); scopeSheet(true); },
@@ -1339,7 +1409,7 @@ export const LAB_ACT = {
     $('[data-act=labOwnClear]').remove();
     draft.focus(); toast('Saved text removed','','check');
   },
-  labHear() { fixSet(); labIndex().then(() => hearSheet()); }, labExam(el) { fixSet(); const lis = !!(el && el.dataset && el.dataset.lis); labIndex().then(() => examSheet(false, lis)); },
+  labHear() { fixSet(); return withIndex(hearSheet); }, labExam(el) { fixSet(); const lis = !!(el && el.dataset && el.dataset.lis); return withIndex(() => examSheet(false, lis)); },
   labExGo(el) { startExam(!!el.dataset.resume, !!el.dataset.lis); }, labExPast(el) { sfx('open'); exPast(+el.dataset.t); },
   labExDrop(el) {
     confirmTap(el, () => {
@@ -1421,11 +1491,10 @@ export function labOnSet(k) {
 }
 export async function grammarStats(lessons) { await labIndex(); return tagStats(lessons || lessonKeys('s')); }
 export const questionName = k => QTYPES[k] || 'Comprehension';
-export const labBusy = () => !!LS || STARTING;
 export const labTest = { draw, markSeen, setMiss, sameAns, nm, sents, flushLab, lb: () => LB, dict: d => { DICT_READY = d; FORMS = null; }, exPlan, exSaved, ls: () => LS, sp: () => SP, ix: () => IX, fill: () => showFill(), dropGone, unIx: () => { IX = null; for (const k in FILES) delete FILES[k]; } };      // the inner pieces the Texts tests check
 // ---------------------------------------------------------------- for the Today session on the Study screen
 export async function labToday(lessons = null) {
-  fixSet(); await labIndex(); if (!IX.ok) { IX = null; return null; }
+  fixSet(); if (!(await labIndex()).ok) return null;
   const selected = k => lessons ? lessonKeys(k).filter(n=>lessons.includes(n)) : scopeLessons(k);
   const sl = selected('s'), ql = selected('q'), next = (kind, keys) => { for (const k of keys) { const u = (IX[kind][k] || []).find(p => !LB.pass[kind + k + ':' + p[0]]); if (u) return { f: kind + k, id: u[0], words: u[5], nq: u[4] }; } return null; };
   return { sent: sl.reduce((a, n) => a + sTotal(n), 0), due: dueKeys().filter(k=>!lessons || sl.includes(parseInt(k.slice(1)))).length, weak: weakTags(sl).slice(0, 3).map(t => t.title), quick: ql.reduce((a, n) => a + (IX.q[n] || 0), 0), canHear: !noRuVoice(), pass: next('p', selected('p').map(String)), hear: noRuVoice() || lessons || S.todayScope!=='mixed' ? null : next('l', [S.labLLevel, ...LVK]) };      // no listening step on a device that cannot speak Russian
