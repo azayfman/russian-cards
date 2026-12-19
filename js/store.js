@@ -144,7 +144,7 @@ export function saneToday(t) {
   }
   return plan;
 }
-const QUESTS = ['answers', 'row', 'new', 'minutes', 'typed', 'listen', 'accuracy', 'review', 'drill', 'match', 'forms', 'mature'];      // the quest ids game.js knows
+const QUESTS = ['today', 'answers', 'row', 'new', 'minutes', 'typed', 'listen', 'accuracy', 'review', 'drill', 'match', 'forms', 'mature'];      // the quest ids game.js knows
 // own: this device's saved copy (fields other modules add are kept as they are). Otherwise a backup: known fields only, and
 // evidence and stages are left to their own merges (learning.js, adaptive.js).
 export function saneMeta(m, own) {

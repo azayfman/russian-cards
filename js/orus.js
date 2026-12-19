@@ -9,7 +9,7 @@
 // in twelve files by frequency, read only when a choice needs them. Data: OpenRussian.org, CC BY-SA 4.0.
 import { $, esc, ic, ruH, norm, plain, clamp, rnd, shuffle, dkey, dstart, fmtN, fmtSec, debounce, headword, plural } from './util.js';
 import { ST, S, META, save, flush, logDay } from './store.js';
-import { CARDS, OR_N, SRC } from './data.js';
+import { CARDS, cardVersion, OR_N, SRC } from './data.js';
 import { stat, matchStatus, STATUS, hardness, recallNow, reviewQueue, customQueue, patchCard, markKnown, resetCards } from './srs.js';
 import { sheet, sheetUpdate, closeSheet, closeSheets, sheetHead, sheetOpen, toast, confirmTap, tog, currentTheme } from './ui.js';
 import { sfx, hap, speak } from './audio.js';
@@ -56,24 +56,37 @@ function loadIndex() {
   return ixP ??= getJSON('data/or/index.json').then(j => { if (!goodIndex(j)) throw new Error('bad dictionary index'); IX = j; return j; }).catch(e => { ixP = null; throw e; });
 }
 // One file of words becomes cards. A row is [id, rank, ru, en, cat, level, x, partner] (see tools/build_or.py).
-function register(i, rows) {
+async function register(i, rows) {
   if (!Array.isArray(rows)) throw new Error('bad dictionary file');
   const a = [], pos = IX.cats.map(c => POS[c[0]] || 'o'), noun = IX.cats.findIndex(c => c[0] === 'noun'), bands = IX.bands; let b = 0;
+  let until = performance.now()+12;
   for (const r of rows) {
+    // The largest files contain thousands of definitions. Let taps and
+    // painting run during parsing, but publish only complete chunks.
+    if ((a.length & 255) === 0 && performance.now() >= until) {
+      if (globalThis.scheduler?.yield) await globalThis.scheduler.yield();
+      else await new Promise(resolve => setTimeout(resolve,0));
+      until=performance.now()+12;
+    }
     if (!Array.isArray(r) || !Number.isInteger(r[0]) || typeof r[2] !== 'string' || !r[2].trim() || typeof r[3] !== 'string' || !r[3].trim() || !Number.isFinite(r[1])) continue;      // a card needs both sides
     if (r[7] != null && typeof r[7] !== 'string') r[7] = '';
     while (b < bands.length - 1 && r[1] > bands[b][3]) b++;
     const c = { id: 'o:' + r[0], t: 'v', n: OR_N, h: OR_N, k: 0, ru: r[2], en: gloss(r[3]), pos: pos[r[4]] || 'o', key: norm(r[2]), alt: r[3], o: r, b, ch: i };
     if (r[4] === noun && (r[6] === 'm' || r[6] === 'f' || r[6] === 'n')) c.g = r[6];
-    if (!ORC[c.id]) { ORC[c.id] = c; a.push(c); }
+    a.push(c);
   }
-  CH[i] = a; NL += a.length; FAILED.delete(i); KEYS = null;
+  const cards=a.filter(c => {
+    if (ORC[c.id]) return false;
+    ORC[c.id] = c;
+    return true;
+  });
+  CH[i] = cards; NL += cards.length; FAILED.delete(i); KEYS = null;
 }
 // Read one file. Never throws: without a network the service worker answers from its saved copy, and a file that is
 // not there yet simply leaves the deck as it was.
 function loadChunk(i) {
   if (CH[i]) return Promise.resolve(true);
-  return PEND[i] ??= getJSON('data/or/' + IX.chunks[i][0]).then(j => { register(i, j && j.w); return true; }).catch(() => { FAILED.add(i); return false; }).finally(() => { delete PEND[i]; });
+  return PEND[i] ??= getJSON('data/or/' + IX.chunks[i][0]).then(async j => { await register(i, j && j.w); return true; }).catch(() => { FAILED.add(i); return false; }).finally(() => { delete PEND[i]; });
 }
 const used = () => (Array.isArray(S.orUsed) ? S.orUsed : []).filter(i => Number.isInteger(i) && i >= 0);
 // Which switches of a group are on, in the order of the index.
@@ -125,7 +138,7 @@ function paint(early) {
 // «нуль, ноль») counts, not only the first.
 let CK = null, CKN = -1;
 function courseKeys() {
-  if (CK && CKN === ST.custom.length) return CK; CK = new Set(); CKN = ST.custom.length;
+  if (CK && CKN === cardVersion) return CK; CK = new Set(); CKN = cardVersion;
   for (const c of Object.values(CARDS)) { if (c.t === 'v') { CK.add(c.key); for (const p of plain(c.ru).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').split(/\s*(?:\/|,|;|–| - )\s*/)) { const h = norm(headword(p)); if (h) CK.add(h); } } else if (c.t === 'c') CK.add(norm(c.inf)); }
   return CK;
 }
@@ -134,14 +147,14 @@ function courseKeys() {
 let GEN = 0, DECK = [], DKEY = '', SKIPPED = 0, BN = [];
 function deck() {
   if (!IX) return [];
-  const key = [S.orBands, S.orCats, S.orLevels, S.orSkip ? ST.custom.length : -1, NL].join('|'); if (key === DKEY) return DECK;
+  const key = [S.orBands, S.orCats, S.orLevels, S.orSkip ? cardVersion : -1, NL].join('|'); if (key === DKEY) return DECK;
   const B = onIn('orBands', 'bands'), C = onIn('orCats', 'cats'), L = onIn('orLevels', 'levels'), ck = S.orSkip ? courseKeys() : null, out = [], bn = IX.bands.map(() => 0); let skipped = 0; GEN++;
   for (const a of CH) if (a) for (const c of a) {
     const r = c.o; if (!B[c.b] || !C[r[4]] || !L[r[5]]) continue;
     if (ck && ck.has(c.key)) { skipped++; continue; }
     c.dk = GEN; c.di = out.length; out.push(c); bn[c.b]++;
   }
-  DKEY = key; DECK = out; SKIPPED = skipped; BN = bn; GLOSS = null; return out;
+  DKEY = key; DECK = out; SKIPPED = skipped; BN = bn; GLOSS.clear(); return out;
 }
 let ALL = [], ALLN = -1;
 const allLoaded = () => { if (ALLN !== NL) { ALL = []; for (const a of CH) if (a) for (const c of a) ALL.push(c); ALLN = NL; } return ALL; };
@@ -180,8 +193,12 @@ function queue(now, L) {
 // Wrong choices for a question come from words about as common as the ones being asked, a few hundred at most:
 // the study modes look through this list for every question.
 function pool(q, old) {
-  let mine = q.filter(c => c && c.n === OR_N && ORC[c.id]); if (!mine.length) return old;      // a lesson opened from the Course tab keeps its own
-  if (mine.length > 400) mine = mine.slice(0, 400);      // a round over the whole deck (match, blitz) asks the front of it first
+  const mine=[];
+  for (const c of q) {
+    if (c?.n===OR_N && ORC[c.id]) mine.push(c);
+    if (mine.length===400) break;
+  }
+  if (!mine.length) return old; // A course lesson keeps its own pool.
   const d = deck(), out = new Set(mine); let lo = Infinity, hi = -1;
   for (const c of mine) if (c.dk === GEN) { lo = Math.min(lo, c.di); hi = Math.max(hi, c.di); }
   if (hi < 0) { lo = 0; hi = 0; } lo = Math.max(0, lo - 150); hi = Math.min(d.length - 1, hi + 150); const span = hi - lo + 1;
@@ -189,12 +206,20 @@ function pool(q, old) {
   return [...out];
 }
 // Typing the Russian: the aspect partner of a verb, or another word of the deck with exactly the same meaning, is right too.
-let GLOSS = null;
+const GLOSS = new Map();
 function syn(c) {
   const out = []; if (!c.o) return out;
   if (c.o[7]) for (const w of c.o[7].split(', ')) out.push({ id: 'o~' + w, t: 'v', ru: w, en: c.en });
-  if (!GLOSS) { GLOSS = new Map(); for (const x of deck()) { const k = x.en.toLowerCase(); GLOSS.has(k) ? GLOSS.get(k).push(x) : GLOSS.set(k, [x]); } }
-  for (const x of GLOSS.get(c.en.toLowerCase()) || []) if (x !== c && x.key !== c.key) out.push(x);
+  // Only a typed answer which misses the expected Russian needs this
+  // lookup. Cache the requested meanings rather than indexing every gloss
+  // on first load. Changing the deck invalidates the cache in deck().
+  const words=deck(), key=c.en.toLowerCase();
+  let matches=GLOSS.get(key);
+  if (!matches) {
+    matches=words.filter(x=>x.en.length===c.en.length && x.en.toLowerCase()===key);
+    GLOSS.set(key,matches);
+  }
+  for (const x of matches) if (x!==c && x.key!==c.key) out.push(x);
   return out;
 }
 // Words that match a search, best first: the word itself, then words that begin with it, then the rest, each most common first.
@@ -207,9 +232,28 @@ function search(q, cs) {
   }
   return a.concat(b, c);
 }
+// A partial Fisher–Yates draw gives the same uniform order as a full
+// shuffle. Check only as many words as a short round needs. A miss stays
+// first only if the word still belongs to the deck and passes all filters.
+function drawRound(size, accept, misses) {
+  const words=deck(), selected=[];
+  const priority=new Set(misses || []);
+  for (const id of shuffle([...priority])) {
+    const c=ORC[id];
+    if (c && c.dk===GEN && accept(c)) selected.push(c);
+    if (selected.length>=size) return selected;
+  }
+  const pool=words.slice();
+  while (pool.length && selected.length<size) {
+    const i=rnd(pool.length), c=pool[i];
+    pool[i]=pool[pool.length-1]; pool.pop();
+    if (!priority.has(c.id) && accept(c)) selected.push(c);
+  }
+  return selected;
+}
 const HOOK = {
   deck(sel, opts) { if (sel && sel.types && !sel.types.v) return []; const d = deck(); return opts && opts.filter ? d.filter(opts.filter) : d; },      // the cached list itself: callers only read it
-  queue, pool, syn, started,
+  queue, pool, syn, started, drawRound,
   has: id => isO(id) && !!ORC[id],
   find: q => search(q, allLoaded()).slice(0, 60).map(c => ({ attr: 'data-act="card" data-id="' + esc(c.id) + '"', title: c.ru, body: c.alt })),      // rows for the search sheet (search.js)
   all() { const out = []; for (const id in ST.cards) if (isO(id)) out.push({ id }); return out; },      // enough for counting by status
@@ -369,13 +413,34 @@ function deckUpd() { save(); ensure(); if ($('#orTotal')) sheetUpdate(deckHtml()
 // ---------------------------------------------------------------- Cards tab
 const OB = { q: '', scope: 'deck', cat: 'all', status: 'all', sort: 'freq', limit: 60 };
 const SORTS = [['freq', 'Most common first'], ['az', 'А → Я'], ['due', 'Due soonest'], ['hard', 'Most lapses'], ['recall', 'Weakest recall'], ['new', 'Recently studied']];
-// Every loaded word from А to Я, sorted once each time words arrive: sorting the whole deck on each redraw of the list is slow on a phone.
-let AZ = [], AZN = -1, MK = 0;
-const azAll = () => { if (AZN !== NL) { AZ = allLoaded().slice().sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0); AZN = NL; } return AZ; };
+// Alphabetical browsing usually needs only 60 of nearly 90,000 entries.
+// Sort just the first letters needed for this page. Never mutate the
+// shared frequency list, and preserve frequency order for ties.
+const bySpelling = (a,b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
+export function alphabeticalPage(words, limit=words.length) {
+  if (limit<=0) return [];
+  if (words.length < 3000 || limit >= words.length / 2)
+    return words.slice().sort(bySpelling).slice(0,limit);
+  const letters = new Map();
+  for (const c of words) {
+    const initial=c.key.charAt(0);
+    let bucket=letters.get(initial);
+    if (!bucket) letters.set(initial,bucket=[]);
+    bucket.push(c);
+  }
+  const page=[];
+  for (const initial of [...letters.keys()].sort()) {
+    for (const c of letters.get(initial).sort(bySpelling)) {
+      page.push(c);
+      if (page.length === limit) return page;
+    }
+  }
+  return page;
+}
 // Only cards with a record can differ in these orders: they are sorted and put ahead of the rest, which stay most common first.
-function sorted(cs) {
+function sorted(cs,limit=cs.length) {
   const st = c => ST.cards[c.id], front = (has, cmp) => { const a = [], b = []; for (const c of cs) (has(c) ? a : b).push(c); return a.sort(cmp).concat(b); };
-  if (OB.sort === 'az') { const m = ++MK; for (const c of cs) c.mk = m; return azAll().filter(c => c.mk === m); }      // the order is sorted once; a list only picks its words from it
+  if (OB.sort === 'az') return alphabeticalPage(cs,limit);
   if (OB.sort === 'due') return front(c => st(c)?.s, (a, b) => st(a).d - st(b).d);
   if (OB.sort === 'hard') return front(c => st(c)?.l > 0, (a, b) => st(b).l - st(a).l);
   if (OB.sort === 'recall') return front(c => recallNow(c.id) != null, (a, b) => recallNow(a.id) - recallNow(b.id));
@@ -387,20 +452,21 @@ function obList() {
   if (OB.cat !== 'all') { const ci = IX.cats.findIndex(c => c[0] === OB.cat); cs = cs.filter(c => c.o[4] === ci); }
   if (OB.status !== 'all') cs = cs.filter(c => matchStatus(c.id, OB.status));
   if (OB.q.trim()) cs = search(OB.q, cs);
-  return sorted(cs);
+  return cs;
 }
 const orow = c => { const s = ST.cards[c.id]; return `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot ${stat(c.id)}"></i><span><b class="ru">${ruH(c.ru)}</b><small>${esc(c.en)}</small></span><span class="tg">${s && s.st ? ic('star') : ''}#${fmtN(c.o[1])}</span></button>`; };
-let WIDE = false;
+let WIDE = false, searchRequest=0, fullSearch=null;
 export function orRows() {
   const el = $('#orlist'); if (!el || !IX) return; let cs = obList(); WIDE = false;
   if (!cs.length && OB.q.trim() && OB.scope !== 'all') { OB.scope = 'all'; cs = obList(); OB.scope = 'deck'; WIDE = cs.length > 0; }      // nothing in the deck: look through every loaded word
   const cnt = $('#orcount'); if (cnt) cnt.textContent = fmtN(cs.length) + (cs.length === 1 ? ' word' : ' words') + (WIDE ? ' · from every loaded word' : '') + (BUSY ? ' · loading…' : '');
   // The whole dictionary is offered while a search looks through less than all of it: words not read yet, or only the deck.
   // With every word read, an empty list has already looked through all of them (above), so there is nothing wider to offer.
+  const loading=fullSearch && fullSearch.field===$('#orq') && fullSearch.id===searchRequest;
   const rest = IX.total - NL, wider = !!OB.q.trim() && (rest > 0 || (OB.scope !== 'all' && !WIDE && cs.length > 0 && deck().length < NL));
-  el.innerHTML = (cs.length ? `<div class="grp">${cs.slice(0, OB.limit).map(orow).join('')}</div>${cs.length > OB.limit ? `<button class="btn s full" style="margin-top:10px" data-act="orMore">Show more (${fmtN(cs.length - OB.limit)} left)</button>` : ''}`
+  el.innerHTML = (cs.length ? `<div class="grp">${sorted(cs,OB.limit).slice(0, OB.limit).map(orow).join('')}</div>${cs.length > OB.limit ? `<button class="btn s full" style="margin-top:10px" data-act="orMore">Show more (${fmtN(cs.length - OB.limit)} left)</button>` : ''}`
     : `<div class="empty"><h2>No words match</h2><p>${OB.q.trim() ? (wider ? 'Try another spelling, or search the whole dictionary.' : 'Try another spelling.') : 'Try a different filter, or switch more words on in the deck.'}</p></div>`)
-    + (wider ? `<button class="btn s full" style="margin-top:10px" data-act="orAll" id="orAllBtn">Search the whole dictionary</button><p class="note">${rest > 0 ? `Reads the other ${fmtN(rest)} words from this device and looks through them too.` : 'Looks through every word of the dictionary, not only your deck.'}</p>` : '');
+    + (wider ? `<button class="btn s full" style="margin-top:10px" data-act="orAll" id="orAllBtn"${loading?' disabled':''}>${loading?'Loading…':'Search the whole dictionary'}</button><p class="note">${rest > 0 ? `Reads the other ${fmtN(rest)} words from this device and looks through them too.` : 'Looks through every word of the dictionary, not only your deck.'}</p>` : '');
 }
 const lazyRows = debounce(orRows, 140);
 const selH = (id, label, v, opts) => `<select class="inp" id="${id}" aria-label="${label}">${opts.map(o => `<option value="${esc(o[0])}"${String(v) === String(o[0]) ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
@@ -414,8 +480,8 @@ export function orCards() {
   <div class="legend" style="margin:0 2px 10px"><span><i style="background:color-mix(in srgb,var(--ink) 22%,transparent)"></i>New</span><span><i style="background:var(--learn)"></i>Learning</span><span><i style="background:var(--young)"></i>Young</span><span><i style="background:var(--good)"></i>Mastered</span><span><i class="dot prior"></i>Previously known</span><span>#  place by frequency</span></div><div id="orlist"></div>`; orRows();
 }
 try {
-  document.addEventListener('input', e => { const t = e.target; if (t && t.id === 'orq') { OB.q = t.value; OB.limit = 60; lazyRows(); } });
-  document.addEventListener('change', e => { const t = e.target, k = t && { orScope: 'scope', orCat: 'cat', orStat: 'status' }[t.id]; if (k) { OB[k] = t.value; OB.limit = 60; orRows(); } });
+  document.addEventListener('input', e => { const t = e.target; if (t && t.id === 'orq') { searchRequest++; OB.q = t.value; OB.limit = 60; lazyRows(); } });
+  document.addEventListener('change', e => { const t = e.target, k = t && { orScope: 'scope', orCat: 'cat', orStat: 'status' }[t.id]; if (k) { searchRequest++; OB[k] = t.value; OB.limit = 60; orRows(); } });
 } catch (e) { }
 // Writing a record for every word of a long list would fill the phone's storage: bulk changes stop at this many words.
 const BULK_MAX = 5000;
@@ -430,7 +496,7 @@ function bulkSheet() {
   <p class="note">Marking, starring and suspending work on lists of up to ${fmtN(BULK_MAX)} words. To save the deck as text, use Settings → Offline and data → Export the current deck as text.</p>`, () => hooks.refresh());
 }
 // The list on screen, the widened search included.
-function shown() { let cs = obList(); if (!cs.length && OB.q.trim() && OB.scope !== 'all') { OB.scope = 'all'; cs = obList(); OB.scope = 'deck'; } return cs; }
+function shown() { let cs = obList(); if (!cs.length && OB.q.trim() && OB.scope !== 'all') { OB.scope = 'all'; cs = obList(); OB.scope = 'deck'; } return sorted(cs); }
 
 // ---------------------------------------------------------------- one word (called from the card sheet in browse.js)
 let KEYS = null;
@@ -476,9 +542,22 @@ export const OR_ACT = {
   orSort(el) { OB.sort = el.dataset.v; OB.limit = 60; for (const b of document.querySelectorAll('[data-act=orSort]')) b.classList.toggle('on', b === el); sfx('seg'); hap(); orRows(); },
   orMore() { OB.limit += 100; orRows(); },
   async orAll(el) {
-    if (el.disabled) return; el.disabled = true; const all = IX.chunks.map((c, i) => i);
-    const tick = setInterval(() => { if (el.isConnected) el.textContent = 'Loading… ' + fmtN(NL) + ' of ' + fmtN(IX.total) + ' words'; }, 200);
-    FAILED.clear(); BUSY++; try { for (const i of all) await loadChunk(i); } finally { BUSY--; clearInterval(tick); }
+    if (el.disabled) return;
+    const task = fullSearch = {id:++searchRequest,field:$('#orq')};
+    // The list (and hence this button) can be redrawn for the same search.
+    // The field survives that redraw, but is replaced on a new Cards view.
+    const current=()=>SRC.or && task.id===searchRequest && task.field===$('#orq') && !$('#v-cards')?.hidden;
+    el.disabled = true;
+    const tick = setInterval(() => {
+      const button=$('#orAllBtn');
+      if (button && current()) button.textContent='Loading… ' + fmtN(NL) + ' of ' + fmtN(IX.total) + ' words';
+    }, 200);
+    FAILED.clear(); BUSY++;
+    try {
+      for (let i=0; i<IX.chunks.length && current(); i++) await loadChunk(i);
+    } finally { BUSY--; clearInterval(tick); if (fullSearch===task) fullSearch=null; }
+    // Typing again or leaving this page wins over an older search.
+    if (!current()) { if (SRC.or && !BUSY) paint(); return; }
     OB.scope = 'all'; OB.limit = 60; const s = $('#orScope'); if (s) s.value = 'all'; orRows();
     if (NL < IX.total) toast('Part of the dictionary is not on this device yet', 'It is saved the next time the app is opened online', 'info');
   },

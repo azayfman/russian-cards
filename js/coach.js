@@ -2,7 +2,7 @@ import { $, esc, ruH, ic, shuffle, plain, dkey, plural } from './util.js';
 import { S, ST, META, setExamDate, logDay, setS } from './store.js';
 import { CARDS, byL, ALL_LESSONS, REV, deckCards, lessonLabel, lessonName, loadGrammar, examCards as lessonCards } from './data.js';
 import { skills, evidence, score, skillSummary, weaknesses } from './learning.js';
-import { sheet, sheetHead, closeSheets, toast } from './ui.js';
+import { sheet, sheetUpdate, sheetHead, closeSheets, toast } from './ui.js';
 import { grammarStats, questionName, weakScore } from './lab.js';
 import { DRILLS, prepDrill, prepSentences } from './drills.js';
 import { SES, MODES, MODE_INFO, startSession, hooks, showType, qCard, showCur } from './session.js';
@@ -190,24 +190,28 @@ function coverage(cs) {
   });
   return `<details><summary>Skill coverage · ${prior} marked known</summary>${rows.join('')}<p class="note">A delayed check is the first unaided attempt on a later day, at least 18 hours after the last one. Same-day retries stay out.</p></details>`;
 }
-export async function examSheet(n=nextExam()) {
+let prepRequest=0;
+export async function examSheet(n=nextExam(), update=false) {
+  const request=++prepRequest, form=update ? $('#prepLesson') : null;
   const date=S.exams[n]||'', days=daysTo(date), plan=prepPlan(n,days), {cs}=plan;
   const G=await loadGrammar(), tags=(await grammarStats(REV(n)||[n])).filter(t=>t.wrong>0).sort((a,b)=>(b.right+b.wrong>=3)-(a.right+a.wrong>=3) || weakScore(b)-weakScore(a));      // ranked as Texts ranks them: three answers before a point counts as weak
+  if (request!==prepRequest || (update && (!form || form!==$('#prepLesson') || form.closest?.('.out')))) return;
   const last=META.lessonTests[n], today=new Date(), min=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
   const quota=p=>p.quota && p.left ? `<p class="note">About ${p.quota} word${p.quota===1?'':'s'} a day to cover the ${p.left} not yet ready before the test.</p>` : '';
-  sheet(sheetHead('Exam prep')+`<div class="grp"><label class="row"><span>Lesson</span><select class="inp" id="prepLesson">${ALL_LESSONS().filter(k=>byL[k]||REV(k)).map(k=>`<option value="${k}"${n===k?' selected':''}>${lessonLabel(k)} · ${esc(lessonName(k))}</option>`).join('')}</select></label>
+  const html=sheetHead('Exam prep')+`<div class="grp"><label class="row"><span>Lesson</span><select class="inp" id="prepLesson">${ALL_LESSONS().filter(k=>byL[k]||REV(k)).map(k=>`<option value="${k}"${n===k?' selected':''}>${lessonLabel(k)} · ${esc(lessonName(k))}</option>`).join('')}</select></label>
     <label class="row"><span id="prepWhen">${whenText(days)}</span><input class="inp" type="date" id="prepDate" aria-label="Test date" min="${min}" value="${esc(date)}"></label>
     <button class="row" data-act="prepClear" data-n="${n}" id="prepClear"${date?'':' hidden'}><span>Clear the test date</span></button></div>
     ${n>=101 && n<=109 ? `<button class="row" data-act="prepScope" data-n="${n}" aria-pressed="${!!S.examNews}"><span>Include News in thematic tests<small>${S.examNews?'Course + News':'Course only'} · independent of the study deck</small></span>${ic(S.examNews?'check':'plus')}</button>` : ''}
-    <div class="mod">Readiness estimate · study guide</div><div class="panel"><div class="prep-score" id="prepScore">${Math.round(readiness(cs, examAt(date) ?? Date.now())*100)}%</div>
+    <div class="mod">Preparation estimate</div><div class="panel"><div class="prep-score" id="prepScore">${Math.round(readiness(cs, examAt(date) ?? Date.now())*100)}%</div>
     <p>${plan.untested} of ${cs.length} words untested · ${plan.writingCount} need writing. These groups overlap.</p>
     ${last && last.at ? `<p class="note">Last test · ${esc(new Date(last.at).toLocaleDateString())} · ${last.last}%${last.total?' of '+last.total+' questions':''}${last.requested && !last.listening?' · listening unassessed':''}</p>` : ''}
     ${coverage(cs)}
     ${parts(cs, examAt(date)).map(([k,v,sub])=>`<p class="note"><b>${k}${v?' '+v:''}</b> · ${sub}</p>`).join('')}
-    <p class="note">This planning heuristic weighs recall 40%, skill answers 30% and test answers 30%. Untried words count as zero.</p><div id="prepQuota">${quota(plan)}</div></div>
+    <p class="note">Use this estimate to plan practice. It weighs recall 40%, skill answers 30% and test answers 30%. Untried words count as zero. Your exam score may differ.</p><div id="prepQuota">${quota(plan)}</div></div>
     <div class="mod">Your plan</div><div class="grp" id="prepPlan">${planRows(n,plan,days,tags)}</div>${notesLinks(tags.length?[...new Set(REV(n)||[n])]:[],G)}
-    <button class="btn s full" style="margin-top:14px" data-act="labExam">Mock reading exam</button>`,()=>hooks.refresh());
-  $('#prepLesson').onchange=e=>examSheet(+e.target.value);
+    <button class="btn s full" style="margin-top:14px" data-act="labExam">Mock reading exam</button>`;
+  if (update) sheetUpdate(html); else sheet(html,()=>hooks.refresh());
+  $('#prepLesson').onchange=e=>examSheet(+e.target.value,true);
   // A new date updates the countdown and the plan in place: the input stays put, so an open date picker is not pulled from under the finger.
   const redraw=v=>{ const d=daysTo(v), p=prepPlan(n,d); $('#prepWhen').textContent=whenText(d); $('#prepScore').textContent=Math.round(readiness(cs, examAt(v) ?? Date.now())*100)+'%'; $('#prepPlan').innerHTML=planRows(n,p,d,tags); $('#prepQuota').innerHTML=quota(p); $('#prepClear').hidden=!v; };
   $('#prepDate').onchange=e=>{ setExamDate(n,e.target.value); redraw(e.target.value); };
@@ -242,7 +246,7 @@ async function sentenceRound(m, key) {
   SES.q=[...mine,...SES.q.filter(c=>!pin.includes(c.s))].slice(0,Math.max(mine.length,SES.q.length)); SES.total=SES.q.length; showCur();
 }
 export const COACH_ACT = {
-  prepScope(el) { setS('examNews',!S.examNews); return examSheet(+el.dataset.n); },
+  prepScope(el) { setS('examNews',!S.examNews); return examSheet(+el.dataset.n,true); },
   examPrep(el){examSheet(+el.dataset.n||nextExam());},
   prepClear(){ clearDate(); },
   prepRound(el){

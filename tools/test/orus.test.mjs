@@ -258,6 +258,21 @@ eq(deckCards().length, 10000, 'trying again loads the rest');
 
 // ----- everything: all 89,863 words, and how long the screens take
 const t0 = performance.now(); deck = await choose(ALLB, ALLC, ALLL, false); const tLoad = performance.now() - t0;
+{
+  const before=ids(deck);
+  const alpha=deck.slice().sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
+  for (const limit of [0,1,60,160,5000,25000,deck.length])
+    eq(ids(or.alphabeticalPage(deck,limit)),ids(alpha.slice(0,limit)), 'alphabetical page matches a full stable sort at '+limit);
+  eq(ids(deck),before,'alphabetical paging leaves the frequency deck untouched');
+  const prior=deck[110], excluded=deck[108];
+  for (let i=0;i<30;i++) {
+    const cards=SRC.or.drawRound(15,c=>c!==excluded,[prior.id,prior.id,'o:999999999',excluded.id]);
+    ok(cards[0]===prior && !cards.includes(excluded) && new Set(cards).size===15,
+       'eligible misses before unique random cards, seed '+i);
+  }
+  eq(ids(SRC.or.drawRound(15,c=>c===prior || c===excluded,[prior.id])),[prior.id,excluded.id],
+     'an exhausted sample only includes eligible words');
+}
 eq(deck.length, IX.total, 'every word is in the deck'); eq(new Set(ids(deck)).size, IX.total, 'once');
 eq(Object.keys(CARDS).length, keys0, 'the course\'s own cards are still not added to');
 or.orRows(); const stats = await import('../../js/stats.js');

@@ -27,24 +27,40 @@ export const PRAISE = ['Пра́вильно!', 'Хорошо́!', 'Отли́ч
 const curDir = c => S.dir !== 'mix' ? S.dir : SES ? ((SES.dirs ??= new Map()).get(c.id) ?? (SES.dirs.set(c.id, Math.random() < .5 ? 'ru' : 'en'), SES.dirs.get(c.id))) : Math.random() < .5 ? 'ru' : 'en';
 
 // ----- engine
+const shortModes = new Set(['cards','learn','write','listen','auto']);
+function dictionaryRound(mode) {
+  if (!SRC.or || !SRC.or.drawRound) return null;
+  const {drill,filter}=MODES[mode];
+  const eligible = c => !ST.cards[c.id]?.su && (S.status==='all' || matchSel(c));
+  // Dictionary IDs are unique and have no separate verb form tiles.
+  if (mode==='match' || mode==='blitz') return shuffle(deckCards(null,{filter:eligible}));
+  if (drill && filter && S.drillN>0 && (S.order==='shuffle' || S.order==='book'))
+    return SRC.or.drawRound(S.drillN,c=>eligible(c) && filter(c),evidence().tids?.[mode]);
+  if (shortModes.has(mode) && S.order==='shuffle' && S.sessionSize>0)
+    return SRC.or.drawRound(S.sessionSize,eligible);
+  return null;
+}
 export function startSession(mode, cards, opts = {}) {
   stopSpeak(); SYN = null; let q, book = null;      // the typed-answer index (otherAnswer) is kept: its key notices a change of cards or settings
+  const drawn = !cards && !MODES[mode].noCards ? dictionaryRound(mode) : null;
   if (cards) q = cards.slice();
+  else if (MODES[mode].noCards) q = [];
+  else if (drawn) q = drawn;
   else if (mode === 'review') q = buildReview();
   else {
     q = orderCards(deckCards(null, { filter: c => !ST.cards[c.id]?.su }).filter(c => S.status === 'all' || matchSel(c)));
     if (mode === 'listen' || mode === 'match' || mode === 'blitz') { const seen = new Set(); q = q.map(c => c.t === 'f' && mode !== 'match' ? CARDS['c:' + c.inf] : c).filter(c => !seen.has(c.id) && seen.add(c.id)); }
     if (mode === 'match' || mode === 'blitz') q = shuffle(q);      // in textbook order every round would open on the same words
-    if (S.sessionSize > 0 && ['cards', 'learn', 'write', 'listen', 'auto'].includes(mode)) {
+    if (S.sessionSize > 0 && shortModes.has(mode)) {
       // book order picks up where the last session of this mode on this deck stopped; the place moves on by the cards done (cursorDone)
       if (S.order === 'book' && q.length > S.sessionSize) { const k = mode + '|' + deckSig(), off = ((META.cursor ??= {})[k] || 0) % q.length; q = q.slice(off).concat(q.slice(0, off)); book = { k, off, n: q.length }; }
       q = q.slice(0, S.sessionSize);
     }
     if (MODES[mode].drill && S.order === 'book') q = shuffle(q);
   }
-  if (MODES[mode].filter) q = q.filter(MODES[mode].filter);
+  if (MODES[mode].filter && !drawn) q = q.filter(MODES[mode].filter);
   // A trainer round from the deck starts with the words missed in that trainer and not answered right since (learning.js keeps them per topic).
-  if (!cards && MODES[mode].drill) { const t = new Set(evidence().tids?.[mode] || []); if (t.size) q = [...q.filter(c => t.has(c.id)), ...q.filter(c => !t.has(c.id))]; }
+  if (!drawn && !cards && MODES[mode].drill) { const t = new Set(evidence().tids?.[mode] || []); if (t.size) q = [...q.filter(c => t.has(c.id)), ...q.filter(c => !t.has(c.id))]; }
   if (!q.length && !MODES[mode].noCards) {
     const filt = !cards && mode !== 'review' && S.status !== 'all' && deckCards(null, { filter: c => !ST.cards[c.id]?.su }).length;      // the deck has cards, the 'Only include' filter left none
     toast(mode === 'review' ? 'Nothing due right now' : filt ? 'No cards match “Only include”' : 'No cards for this mode', mode === 'review' ? 'Try a practice mode or add lessons' : filt ? 'It is set to ' + statusName(S.status) + '. Change it in the deck.' : MODES[mode].need || 'Choose lessons and card types first', 'info'); sfx('err');

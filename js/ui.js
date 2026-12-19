@@ -13,11 +13,11 @@ export const noMotion = () => S.focusMode || S.reduceMotion || matchMedia('(pref
 let sheetClose = null, sheetBack = null, sheetStack = [], sheetT = 0, lastFocus = null;
 // The dialog takes its heading's name; the heading strip is a drag zone like the handle (no browser panning starts there).
 const named = () => { const sp = $('#sp'), h = $('#spc h2'), hd = $('#spc .sph'); sp.setAttribute('aria-label', String(h && h.textContent || '').trim() || 'Panel'); if (hd) hd.style.touchAction = 'none'; };
-// Re-rendering a list or restoring a nested drawer replaces its buttons.
+// Track the triggering control across list redraws and nested drawers.
 function bookmark(root) {
   const f = document.activeElement;
   if (!f || !root?.contains?.(f) || f === document.body) return null;
-  const key = e => [e.id, e.tagName, e.dataset?.act, e.dataset?.sact, e.dataset?.k, e.dataset?.n, e.dataset?.id, e.dataset?.v].join('|');
+  const key = e => [e.id, e.tagName, e.dataset?.act, e.dataset?.sact, e.dataset?.k, e.dataset?.n, e.dataset?.id, e.dataset?.v, e.dataset?.i, e.dataset?.d, e.dataset?.b, e.dataset?.m, e.dataset?.q].join('|');
   const k = key(f), matches = () => [...root.querySelectorAll('button,select,textarea,input,[tabindex],a[href]')].filter(e => key(e) === k);
   const index = matches().indexOf(f);
   return () => {
@@ -27,13 +27,6 @@ function bookmark(root) {
 }
 function refocus(f) {
   if (f) queueMicrotask(() => { layers(); f(); });
-}
-// The stack keeps a drawer as markup, and markup holds attributes, not what was typed or picked since: write the live values in first.
-export function keepValues(r) {
-  for (const e of r.querySelectorAll('input,textarea,select')) {
-    if (e.tagName === 'TEXTAREA') e.textContent = e.value; else if (e.tagName === 'SELECT') for (const o of e.options) o.toggleAttribute('selected', o.selected);
-    else if (e.type === 'checkbox' || e.type === 'radio') e.toggleAttribute('checked', e.checked); else if (e.type !== 'file' && e.type !== 'password') e.setAttribute('value', e.value);
-  }
 }
 // On a wide screen (an iPad held sideways) a card opened from the Cards list stands in a pane beside the list (opts.dock):
 // the list stays live, and the next card tapped replaces it. html.dock is the class wide.css lays it out by.
@@ -62,26 +55,41 @@ export function leadCols(el, skip = 1) {
   const w = document.createElement('div'), c1 = document.createElement('div'), c2 = document.createElement('div'); w.className = 'lcols';
   c1.append(...kids.slice(skip, i)); c2.append(...kids.slice(i)); w.append(c1, c2); el.append(w);
 }
-// opts.push keeps the open drawer to come back to; opts.back runs when this drawer is shown again that way (to rebind what markup cannot carry).
+// Preserve the actual controls (values, selection and event listeners)
+// when stacking a drawer. opts.back may refresh its contents on return.
 export function sheet(html, onClose, opts = {}) {
   const el = $('#sheet'), wasOpen = !el.hidden && !el.classList.contains('out'); clearTimeout(sheetT);      // a drawer that is still sliding shut must not take the new one with it
   if (!wasOpen) setDock(!!opts.dock && dockable());      // what opens inside a pane stays in it
   if (wasOpen && opts.push) {
-    // The timer and cancel function live on the node. Never save an armed
-    // delete/reset confirmation into a drawer that will be rebuilt from HTML.
-    for (const button of $$('#spc [data-armed]')) button._unarm?.();
-    keepValues($('#spc')); sheetStack.push({ html: $('#spc').innerHTML, close: sheetClose, back: sheetBack, y: $('#sp').scrollTop, focus: bookmark($('#spc')) }); }
+    const root = $('#spc');
+    for (const button of $$('[data-armed]',root)) button._unarm?.();
+    for (const input of $$('input[type=password]',root)) input.value='';
+    // Older embedded browsers without replaceChildren can restore markup.
+    const content = root.replaceChildren ? Array.from(root.childNodes) : root.innerHTML;
+    sheetStack.push({content, close:sheetClose, back:sheetBack, y:$('#sp').scrollTop, focus:bookmark(root)});
+  }
   else if (!opts.keep) sheetStack = [];
   if (!wasOpen) lastFocus = bookmark(document.body);
   $('#spc').innerHTML = html; el.hidden = false; el.classList.remove('out'); $('#sp').scrollTop = 0; $('#sp').style.transform = ''; sheetClose = onClose || null; sheetBack = opts.back || null;
   named(); try { $('#sp').focus({ preventScroll: true }); } catch (e) { }
   if (!wasOpen && !opts.silent) sfx('open');
 }
-export function sheetUpdate(html) { const sp = $('#sp'), y = sp.scrollTop; $('#spc').innerHTML = html; sp.scrollTop = y; named(); }
+export function sheetUpdate(html) {
+  const sp = $('#sp'), root = $('#spc'), y = sp.scrollTop, focus = bookmark(root);
+  root.innerHTML = html; sp.scrollTop = y; named(); focus?.();
+}
 export function closeSheet(silent) {
   const el = $('#sheet'); if (el.hidden) return;
   const f = sheetClose; sheetClose = null;
-  if (sheetStack.length) { const p = sheetStack.pop(); $('#spc').innerHTML = p.html; sheetClose = p.close; sheetBack = p.back; $('#sp').scrollTop = p.y; f && f(); p.back && p.back(); named(); refocus(p.focus); sfx('close'); window.dispatchEvent(new Event('rc-sheet-back')); return; }
+  if (sheetStack.length) {
+    const p = sheetStack.pop(), root = $('#spc');
+    if (Array.isArray(p.content)) root.replaceChildren(...p.content);
+    else root.innerHTML = p.content;
+    sheetClose=p.close; sheetBack=p.back; $('#sp').scrollTop=p.y;
+    f?.(); p.back?.(); named(); refocus(p.focus); sfx('close');
+    window.dispatchEvent(new Event('rc-sheet-back'));
+    return;
+  }
   if (!silent) sfx('close');
   refocus(lastFocus); lastFocus = null;
   if (noMotion()) { el.hidden = true; $('#spc').innerHTML = ''; setDock(false); f && f(); return; }
@@ -171,7 +179,7 @@ export function confirmTap(el, fn, msg) {
   const say = msg || (el.dataset.confirm && el.dataset.confirm !== '1' ? el.dataset.confirm : '');
   sm.textContent = say ? 'Tap again: ' + say : 'Tap again to confirm'; hap('bad'); sfx('err');
   const T = setTimeout(() => el._unarm && el._unarm(), 3500);
-  el._unarm = () => { clearTimeout(T); delete el.dataset.armed; el._unarm = null; if (old == null) sm.remove(); else sm.innerHTML = old; };
+  el._unarm = () => { clearTimeout(T); delete el.dataset.armed; el._unarm = null; if (!had) sm.remove(); else sm.innerHTML = old; };
 }
 
 // ----- feedback for every press: ripple, sparkle, sound, haptic

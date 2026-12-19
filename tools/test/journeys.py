@@ -9,6 +9,11 @@ import traceback
 
 from flows import locally, profile, act, inspect, wait_for_session, sync_playwright
 from offline_browser import until
+from controls import (
+    answers, card_list, dictionary, drill_controls,
+    exam_menu, exam_plans, find_course, read_passages,
+    text_tools, translate_tools, voice_guard,
+)
 
 
 def tab(pg, name):
@@ -340,6 +345,10 @@ def forward_mock(browser,url):
         assert result[:3]==[True,True,n],result
         key(pg,'labExOpen')
         key(pg,'labExRes')
+        key(pg,'labQuit')
+        key(pg,'labExam')
+        act(pg,'labExPast')
+        pg.locator('[data-act=labExOpen]').first.wait_for()
         return f'{n} pages and {result[3]} answers, locked navigation, resume, submission and review'
 
 def setup(browser,url):
@@ -674,7 +683,15 @@ def main():
     ap.add_argument('--only',nargs='*')
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[2]
-    cases=(personal_cards,sync_devices,recovery_buttons,paintings,examples,setup,reply_recovery,translation,forward_mock,failed_recording,speech,voice_fallback,review,recorded_test,comparison,)
+    cases=(
+        exam_plans, exam_menu, voice_guard, text_tools,
+        read_passages, translate_tools, dictionary, drill_controls,
+        answers, find_course, card_list, personal_cards,
+        sync_devices, recovery_buttons, paintings, examples,
+        setup, reply_recovery, translation, forward_mock,
+        failed_recording, speech, voice_fallback, review,
+        recorded_test, comparison,
+    )
     if args.only and set(args.only)-{x.__name__ for x in cases}:
         ap.error('Unknown case')
     failed=0

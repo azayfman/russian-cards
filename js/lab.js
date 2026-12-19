@@ -1188,7 +1188,12 @@ export const LAB_ACT = {
   labOwn() { if (LS && LS.own) LAB_ACT.labQuit(); ownSheet(); }, labOwnGo() { const t = $('#ownt'); startOwn(t ? t.value : ''); },
   labHear() { fixSet(); labIndex().then(() => hearSheet()); }, labExam(el) { fixSet(); const lis = !!(el && el.dataset && el.dataset.lis); labIndex().then(() => examSheet(false, lis)); },
   labExGo(el) { startExam(!!el.dataset.resume, !!el.dataset.lis); }, labExPast(el) { sfx('open'); exPast(+el.dataset.t); },
-  labExDrop(el) { const lis = !!el.dataset.lis; if (!el.dataset.armed) { el.dataset.armed = 1; el.textContent = 'Tap again to discard'; sfx('err'); hap('bad'); setTimeout(() => { if (el.isConnected) { delete el.dataset.armed; el.textContent = 'Discard it'; } }, 3500); return; } exDrop(lis); sfx('del'); examSheet(true, lis); },
+  labExDrop(el) {
+    confirmTap(el, () => {
+      const lis = !!el.dataset.lis;
+      exDrop(lis); sfx('del'); examSheet(true, lis);
+    }, 'discard this saved exam');
+  },
   labExPrev() { const s = LS; if (s && s.ex && s.ex.pi > 0) { sfx('tap'); exGo(s.ex.pi - 1); } }, labExNext() { const s = LS; if (s && s.ex && s.ex.pi + 1 < s.ex.parts.length) { sfx('tap'); exGo(s.ex.pi + 1); } },
   labExMap() { exMap(); }, labExJump(el) { closeSheets(); const s = LS; if (s && s.ex) exGo(clamp(+el.dataset.i | 0, 0, s.ex.parts.length - 1)); },
   labExEnd() { closeSheets(); exAsk(); }, labExFirst() { closeModal(); closeSheets(); const s = LS; if (!s || !s.ex || s.fin) return; const i = s.ex.parts.findIndex(p => p.pick.some(x => x == null)); if (i >= 0) { sfx('tap'); exGo(i, s.ex.parts[i].pick.findIndex(x => x == null)); } }, labExDone() { exEnd(false); }, labExStay() { closeModal(); sfx('tap'); },

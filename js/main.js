@@ -177,7 +177,12 @@ const ACT = {
   gaze() { closeSheets(); const t = currentTheme(); $('#gazecap').innerHTML = esc(t.name) + '<small>' + esc(t.artist) + (t.year ? ', ' + t.year : '') + ' · tap anywhere to return</small>'; document.body.classList.add('gaze'); $('#gaze').hidden = false; sfx('theme'); },
   ungaze() { document.body.classList.remove('gaze'); $('#gaze').hidden = true; sfx('close'); refreshView(); },
   theme(el) { const id = el.dataset.id; if (S.theme === id) return; S.themePickDay = dkey(); setS('theme', id); (META.tot.themes ??= {})[id] = 1; applyTheme(); applySettings(); markActiveTheme(); sfx('theme'); hap('ok'); announce(checkAch(false)); },
-  start(el) { startMode(el.dataset.m); }, moreNew() { const L = logDay(); L.xn = (L.xn || 0) + 10; save(); startSession('review'); },
+  start(el) {
+    // Trainer and daily order buttons can live inside a drawer. Leaving
+    // that drawer open puts the new session behind an inert layer.
+    if (el.closest('#sheet')) closeSheets();
+    return startMode(el.dataset.m);
+  }, moreNew() { const L = logDay(); L.xn = (L.xn || 0) + 10; save(); startSession('review'); },
   deck() { openDeck(); }, closeSheet() { closeSheet(); }, closeModal() { closeModal(); sfx('tap'); if (celebQ.length) setTimeout(showCeleb, 250); },
   lesson(el) { const n = +el.dataset.n, set = new Set(S.lessons), rv = REV(n); if (rv) { const all = rv.every(x => set.has(x)); rv.forEach(x => all ? set.delete(x) : set.add(x)); } else set.has(n) ? set.delete(n) : set.add(n); S.lessons = [...set]; save(); sfx(set.has(n) ? 'on' : 'off'); hap(); deckUpd(); },
   dq(el) { const q = el.dataset.q, all = LESSONS().filter(n => !isCustom(n)); S.lessons = q === 'now' ? lessonSel(S.cur) : q === 'upto' ? all.filter(n => n <= S.cur) : q === 'all' ? all.concat(customDecks().map(d => d.id).filter(id => byL[id])) : []; save(); sfx('seg'); hap(); deckUpd(); },
@@ -327,15 +332,25 @@ function onSet(k) {
 // A second tap can land on a freshly rendered answer or on the layer
 // below a closing sheet. Only suppress it at the same physical point.
 // Keyboard, switch and screen-reader activations have detail zero.
+// A repeat on the same setting remains intentional even if changing it
+// replaced the settings group. Compare its identity, not the pressed state.
+const repeatable = new Set(['step','set','prepScope','lesson','dmod','dtype','orTog',
+  'orAllOf','orSkip','trSet','trSec','trSecL','trLes','trDiff','labPickL','labPickAll',
+  'csusp','cflag','cstar','galleryLayout','artFavorite','padLayout','padDevice']);
+function sameSetting(a,b) {
+  const key=b.dataset?.act;
+  return repeatable.has(key) && ['act','id','k','v','d','g','i','n','q'].every(k=>a.dataset?.[k]===b.dataset[k]);
+}
 let lastTap;
 document.addEventListener('click', e=>{
   const el=e.target.closest?.('button,[data-act],[data-sact],a');
-  if (!e.detail || !el) { lastTap=null; return; }
+  if (!e.detail || !el) { if (el) startTok++; lastTap=null; return; }
   const now=Date.now(), prev=lastTap;
-  if (prev && now-prev.t<240 && !prev.el.isConnected &&
+  if (prev && now-prev.t<240 && !prev.el.isConnected && !sameSetting(prev.el,el) &&
       Math.abs(e.clientX-prev.x)<9 && Math.abs(e.clientY-prev.y)<9) {
     e.stopImmediatePropagation(); e.preventDefault(); return;
   }
+  startTok++; // A new action cancels any drill still fetching its data.
   lastTap={el,t:now,x:e.clientX,y:e.clientY};
 },true);
 document.addEventListener('click', e => {

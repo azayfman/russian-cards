@@ -1,0 +1,481 @@
+"""Menu, mode and drill button checks. Run through journeys.py with --only.
+All actions, including deletion and reset, use isolated throwaway profiles.
+"""
+from flows import inspect, profile, wait_for_session
+from offline_browser import until
+
+
+def control(pg,name,attrs=''):
+    group = 'sact' if name.startswith('~') else 'act'
+    return pg.locator(f'[data-{group}="{name.lstrip("~")}"]{attrs}:not([inert] *):visible').first
+
+
+def tap(pg,name,attrs=''):
+    control(pg,name,attrs).click()
+
+
+def view(pg,name):
+    tap(pg,'tab',f'[data-v="{name}"]')
+
+
+def find_course(browser,url):
+    with profile(browser,url) as pg:
+        tap(pg,'wod')
+        tap(pg,'globalSearch')
+        search=pg.locator('#allSearch')
+        search.fill('дом')
+        tap(pg,'~sgrp','[data-g=Examples]')
+        tap(pg,'~sprev')
+        tap(pg,'closeSheet')
+        assert search.input_value()=='дом'
+        search.fill('Lesson 18')
+        tap(pg,'~shub','[data-n="18"]')
+        tap(pg,'phrases')
+        tap(pg,'phShow')
+        tap(pg,'phRow')
+        assert pg.locator('#spc .open').count()
+        tap(pg,'lSent','[data-m=build]')
+        wait_for_session(pg,"ses.mode==='build'")
+        tap(pg,'btl')
+        tap(pg,'unbtl')
+        assert not control(pg,'unbtl').count()
+        inspect(pg,'se.closeSession()')
+        view(pg,'course')
+        tap(pg,'grammarIndex')
+        tap(pg,'gref')
+        tap(pg,'closeSheet')
+        tap(pg,'grammar','[data-n="18"]')
+        control(pg,'grammarIndex').wait_for()
+        pg.keyboard.press('Escape')
+        if control(pg,'closeSheet').count():
+            tap(pg,'closeSheet')
+        tap(pg,'lessonHub','[data-n="17"]')
+        tap(pg,'lCur')
+        assert inspect(pg,'return S.cur')==17
+        tap(pg,'lDeck')
+        assert not inspect(pg,'return S.lessons.includes(17)')
+        tap(pg,'lDeck')
+        assert inspect(pg,'return S.lessons.includes(17)')
+        return 'Search, expand, preview and back, phrases, sentence building, grammar and current lesson'
+
+
+def card_list(browser,url):
+    with profile(browser,url) as pg:
+        tap(pg,'deck')
+        tap(pg,'dmod')
+        tap(pg,'lesson','[data-n="1"]')
+        tap(pg,'dtype','[data-k=c]')
+        tap(pg,'dtype','[data-k=c]')
+        tap(pg,'dstat','[data-v=new]')
+        tap(pg,'dstat','[data-v=all]')
+        tap(pg,'dq','[data-q=all]')
+        tap(pg,'closeSheet')
+        view(pg,'cards')
+        tap(pg,'brMore')
+        assert pg.locator('#clist [data-act=card]').count()>60
+        tap(pg,'brFilter')
+        tap(pg,'brSort','[data-v=az]')
+        pg.locator('#brL').select_option('1')
+        tap(pg,'closeSheet')
+        assert 0<pg.locator('#clist [data-act=card]').count()<60
+        tap(pg,'brClear')
+        assert pg.locator('#clist [data-act=card]').count()==60
+        pg.locator('#brq').fill('snowmobilerare')
+        pg.locator('#clist [data-act=card]').first.wait_for(state='detached')
+        pg.locator('#brq').fill('карта')
+        pg.locator('#clist [data-act=card]').first.wait_for()
+        tap(pg,'brFilter')
+        tap(pg,'brBulk')
+        tap(pg,'bulk','[data-b=star]')
+        card=control(pg,'card')
+        cid=card.get_attribute('data-id')
+        card.click()
+        def check():
+            return pg.evaluate("async id => (await import('./js/store.js')).ST.cards[id]",cid)
+        assert check()['st']
+        tap(pg,'cflag')
+        pg.locator('#spc summary').last.click()
+        tap(pg,'csusp')
+        assert check()['su']
+        tap(pg,'cdue','[data-d="0"]')
+        assert not check().get('su')
+        tap(pg,'cknown')
+        tap(pg,'~creset')
+        pg.wait_for_timeout(660)
+        tap(pg,'~creset')
+        assert check()['s']==0 and check()['st'] and check()['fl']
+        return 'Deck filters, larger list, sorting, bulk star, flag, suspension, due date and reset'
+
+
+def drill_controls(browser,url):
+    with profile(browser,url) as pg:
+        inspect(pg,"Object.assign(S,{autoAdv:false,autoSpeak:false,practiceSrs:false})")
+        def start(mode):
+            inspect(pg,"if (ses) se.closeSession();await (await import('./js/drills.js')).prepDrill('"+mode+"');se.startSession('"+mode+"')")
+            wait_for_session(pg,"ses.mode==='"+mode+"'")
+        # The daily order used to leave its drawer over the session.
+        inspect(pg,"META.quests[util.dkey()]={ids:[['drill',1],['today',1]],prog:{},done:{}};store.save();store.flush()")
+        pg.reload(wait_until='domcontentloaded')
+        tap(pg,'orders')
+        assert control(pg,'todayGo').count()==1
+        tap(pg,'trainers')
+        tap(pg,'start','[data-m=stress]')
+        tap(pg,'sy')
+        control(pg,'cont').wait_for()
+        start('spell')
+        tap(pg,'tl')
+        tap(pg,'untl')
+        assert not control(pg,'untl').count()
+        tap(pg,'skip')
+        control(pg,'cont').wait_for()
+        start('gender')
+        tap(pg,'gpick')
+        control(pg,'cont').wait_for()
+        start('match')
+        tap(pg,'mt','[data-i="0"]')
+        tap(pg,'mt','[data-i="1"]')
+        assert control(pg,'mt').count()
+        start('blitz')
+        tap(pg,'tf')
+        wait_for_session(pg,'ses.right+ses.wrong===1')
+        start('auto')
+        tap(pg,'hfPlay')
+        tap(pg,'hfNext')
+        tap(pg,'hfPrev')
+        wait_for_session(pg,"ses.mode==='auto' && ses.pos===0")
+        start('learn')
+        tap(pg,'~dunno')
+        tap(pg,'cont')
+        tap(pg,'pick')
+        wait_for_session(pg,'ses.right+ses.wrong>=2')
+        tap(pg,'sesMenu')
+        tap(pg,'restart')
+        wait_for_session(pg,'ses.right+ses.wrong===0')
+        return 'Stress and letter tiles, undo, gender, matching, timed choices, hands-free navigation and restart'
+
+
+def answers(browser,url):
+    with profile(browser,url) as pg:
+        inspect(pg,"""Object.assign(S,{introNew:true,typeInReview:true,dir:'en',kbd:true,
+                   autoSpeak:false,autoAdv:false});se.startSession('review',d.byL[18].slice(0,2))""")
+        tap(pg,'introKnow')
+        tap(pg,'introGo')
+        tap(pg,'star')
+        tap(pg,'kb')
+        assert pg.locator('#tin').input_value()
+        tap(pg,'typeCheck')
+        tap(pg,'grade','[data-g="3"]')
+        wait_for_session(pg,'ses.hist.length>=2')
+        inspect(pg,"se.closeSession();se.startSession('write')")
+        tap(pg,'hint')
+        if not pg.locator('#tin').is_editable():
+            tap(pg,'padDevice')
+        pg.locator('#tin').fill('тест ответа')
+        tap(pg,'check')
+        tap(pg,'override')
+        wait_for_session(pg,'ses.right===1 && !ses.wrong')
+        tap(pg,'cont')
+        tap(pg,'skip')
+        tap(pg,'sesMenu')
+        tap(pg,'endNow')
+        wait_for_session(pg,'ses.fin')
+        tap(pg,'redo')
+        wait_for_session(pg,"!ses.fin && ses.q.length===1")
+        return 'New card intro, built-in keyboard, star, type, spelling hint, self-correction and redo'
+
+
+def dictionary(browser,url):
+    with profile(browser,url) as pg:
+        # Exercise a failed download and the actual Retry button without
+        # disabling the whole app. No test depends on outside data.
+        pg.evaluate("""() => {
+          const real=window.fetch;
+          window.fetch=(url,opts)=>window.noWords && String(url).endsWith('/or/w00.json')
+            ? Promise.reject(Error('offline')) : real(url,opts);
+          window.noWords=true;
+        }""")
+        tap(pg,'deck')
+        tap(pg,'orSrc','[data-v=or]')
+        control(pg,'orRetry').wait_for()
+        pg.evaluate('window.noWords=false')
+        tap(pg,'orRetry')
+        tap(pg,'orWod')
+        assert pg.locator('.wod .m').inner_text()!='Tap to see what it means'
+        tap(pg,'orDeck')
+        tap(pg,'orQuick','[data-q="1000"]')
+        tap(pg,'orAllOf','[data-g=orCats]')
+        tap(pg,'orTog','[data-g=orCats][data-v=noun]')
+        tap(pg,'orSkip')
+        tap(pg,'orQuick','[data-q="1000"]')
+        tap(pg,'closeSheet')
+        tap(pg,'homeTab','[data-v=drills]')
+        tap(pg,'homeTab','[data-v=modes]')
+        tap(pg,'focusMode')
+        tap(pg,'focusMode')
+        tap(pg,'custom')
+        tap(pg,'orPreview')
+        wait_for_session(pg,"ses.mode==='cards' && ses.q.every(c=>c.id.startsWith('o:'))")
+        inspect(pg,'se.closeSession()')
+        view(pg,'cards')
+        tap(pg,'orSort','[data-v=az]')
+        tap(pg,'orMore')
+        assert pg.locator('#orlist [data-act=card]').count()>60
+        pg.locator('#orq').fill('дом')
+        # Change a search while the next chunk is outstanding. An obsolete
+        # completion must not expand the scope of the next bulk operation.
+        pg.evaluate("""()=>{
+          const real=window.fetch;
+          window.fetch=async (path,opts)=>{
+            if (!window.pass && String(path).includes('/or/w01.json')) {
+              await new Promise(resolve=>{ window.releaseWordLoad=resolve });
+            }
+            return real(path,opts);
+          };
+        }""")
+        tap(pg,'orAll')
+        until(pg,"!!window.releaseWordLoad")
+        pg.locator('#orq').fill('учитель')
+        pg.evaluate("window.pass=true;window.releaseWordLoad()")
+        until(pg,"!document.querySelector('#orcount').textContent.includes('loading')")
+        assert pg.locator('#orScope').input_value()=='deck'
+        pg.locator('#orq').fill('дом')
+        tap(pg,'orAll')
+        until(pg,"document.querySelector('#orScope').value==='all'",30000)
+        assert pg.locator('#orlist [data-act=card]').count()
+        tap(pg,'orBulk')
+        tap(pg,'orBulkDo','[data-b=star]')
+        assert inspect(pg,"return Object.keys(ST.cards).some(k=>k.startsWith('o:') && ST.cards[k].st)")
+        view(pg,'home')
+        tap(pg,'orSrc','[data-v=course]')
+        control(pg,'todayGo').wait_for()
+        assert inspect(pg,"return S.src==='course' && !orr.orOn()")
+        return 'Dictionary retry, switches, preview, sort, full search, bulk star and return to course'
+
+
+def text_tools(browser,url):
+    with profile(browser,url) as pg:
+        view(pg,'lab')
+        tap(pg,'labGuide')
+        tap(pg,'closeSheet')
+        tap(pg,'labScope')
+        tap(pg,'set','[data-v=pick]')
+        tap(pg,'labPickAll')
+        tap(pg,'labPickL','[data-n="18"]')
+        tap(pg,'set','[data-v=cur]')
+        tap(pg,'closeSheet')
+        tap(pg,'labTopics')
+        control(pg,'labGo','[data-n="18"]').wait_for()
+        tap(pg,'closeSheet')
+        tap(pg,'labSet')
+        tap(pg,'closeSheet')
+        tap(pg,'labGo','[data-m=quick]:not([data-hear])')
+        tap(pg,'labStress')
+        tap(pg,'labStrike','[data-i="1"]')
+        tap(pg,'labPick','[data-i="0"]')
+        tap(pg,'labQCheck')
+        tap(pg,'labEn')
+        assert pg.locator('#len').is_visible()
+        tap(pg,'labCont')
+        tap(pg,'labMenu')
+        tap(pg,'labEnd')
+        tap(pg,'labMore')
+        tap(pg,'labQuit')
+        tap(pg,'labStats')
+        tap(pg,'labWipe')
+        tap(pg,'closeSheet')
+        tap(pg,'labOwn')
+        pg.locator('#ownt').fill('Сегодня на улице солнечно. Мы идём в парк.')
+        tap(pg,'labOwnGo')
+        tap(pg,'labSpeed')
+        tap(pg,'labPlay')
+        assert 'солнечно' in pg.locator('#lbody').inner_text().replace('́','')
+        tap(pg,'labQuit')
+        tap(pg,'labHear')
+        control(pg,'labRead').wait_for()
+        tap(pg,'closeSheet')
+        return 'Lesson selection, topic list, quick read, strikeout, English, second round and pasted text'
+
+
+def read_passages(browser,url):
+    with profile(browser,url) as pg:
+        view(pg,'lab')
+        tap(pg,'labPass')
+        tap(pg,'labRead')
+        state='const s=lab.labTest.ls();'
+        for decision in ['labEnYes','labEnNo']:
+            control(pg,'labSubmit').wait_for()
+            tap(pg,'labJump')
+            tap(pg,'labTop')
+            assert control(pg,'labSubmit').is_disabled()
+            count=inspect(pg,state+'return s.pick.length')
+            for q in range(count):
+                tap(pg,'labPick',f'[data-q="{q}"][data-i="0"]')
+            tap(pg,'labSubmit')
+            tap(pg,decision)
+            assert inspect(pg,state+'return s.en')==(decision=='labEnYes')
+            tap(pg,'labEnTog')
+            tap(pg,'labEv')
+            assert pg.locator('#lbody .sn.ev').count()
+            tap(pg,'labEvSay')
+            if decision=='labEnYes':
+                tap(pg,'labRen')
+                tap(pg,'labRenPick','[data-i="-1"]')
+                pg.locator('#rent').fill('Review answer for comparison.')
+                tap(pg,'labRenCheck')
+                tap(pg,'labRenDone')
+                tap(pg,'labNextPass')
+        tap(pg,'labQuit')
+        return 'Two passages, question jumps, evidence, comparison and both translation choices'
+
+
+def translate_tools(browser,url):
+    with profile(browser,url) as pg:
+        view(pg,'lab')
+        tap(pg,'trSetup')
+        tap(pg,'trSet','[data-v=pick]')
+        tap(pg,'trMod')
+        tap(pg,'trLes','[data-n="18"]')
+        tap(pg,'trSet','[data-v=cur]')
+        tap(pg,'trDiff')
+        tap(pg,'trDiff')
+        tap(pg,'trSecs')
+        tap(pg,'trSec')
+        tap(pg,'trSecAll')
+        tap(pg,'trSecL')
+        if control(pg,'trSecAll').count():
+            tap(pg,'trSecAll')
+        tap(pg,'closeSheet')
+        tap(pg,'trGo')
+        pg.locator('#trin').fill('A deliberately different translation')
+        tap(pg,'trCheck')
+        tap(pg,'trOver')
+        tap(pg,'trCont')
+        tap(pg,'trSkip')
+        tap(pg,'trSay')
+        tap(pg,'trMenu')
+        tap(pg,'trEnd')
+        tap(pg,'trRedo')
+        tap(pg,'trSkip')
+        tap(pg,'trQuit')
+        tap(pg,'trMore')
+        tap(pg,'trQuit')
+        tap(pg,'trSetup')
+        tap(pg,'trOks')
+        tap(pg,'trOkCopy')
+        tap(pg,'trOkDel')
+        assert not control(pg,'trOkDel').count()
+        tap(pg,'closeSheet')
+        tap(pg,'trWipe')
+        tap(pg,'closeSheet')
+        return 'Translation scope, levels, sections, self-correction, redo, new round and accepted answers'
+
+
+def exam_menu(browser,url):
+    with profile(browser,url) as pg:
+        view(pg,'lab')
+        tap(pg,'labExam')
+        tap(pg,'labExGo')
+        tap(pg,'labExMap')
+        tap(pg,'labExJump','[data-i="1"]')
+        assert inspect(pg,'return lab.labTest.ls().ex.pi')==1
+        tap(pg,'labExPrev')
+        assert inspect(pg,'return lab.labTest.ls().ex.pi')==0
+        tap(pg,'labExNext')
+        tap(pg,'labExMap')
+        tap(pg,'labExFirst')
+        assert inspect(pg,'return lab.labTest.ls().ex.pi')==0
+        tap(pg,'labMenu')
+        tap(pg,'labEnd')
+        tap(pg,'labExam')
+        drop=control(pg,'labExDrop')
+        drop.dblclick(delay=30)
+        assert control(pg,'labExGo','[data-resume]').count()
+        pg.wait_for_timeout(650)
+        drop.click()
+        assert not control(pg,'labExGo','[data-resume]').count()
+        return 'Practice exam map, previous page, first blank, pause and double-tap-safe discard'
+
+
+def settings_search(pg,text):
+    pg.locator('#setq').fill(text)
+
+
+def voice_guard(browser,url):
+    with profile(browser,url) as pg:
+        # The simulated remote voice is ranked higher and explicitly saved.
+        # Local-only speech must never reach it, even when no local voice exists.
+        inspect(pg,"Object.assign(S,{voice:'Premium',tts:true,localVoiceOnly:true});store.save();store.flush()")
+        pg.add_init_script("""window.calls=[];window.voices=[{lang:'ru-RU',name:'Premium',localService:false}];
+        Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(t){this.text=t}}});
+        Object.defineProperty(window,'speechSynthesis',{value:{
+          cancel(){},getVoices(){return voices},addEventListener(k,f){if(k==='voiceschanged')window.updated=f},
+          speak(u){calls.push(u.voice?.name||'default');u.onstart?.();setTimeout(()=>u.onend?.(),40)}
+        }});""")
+        pg.reload(wait_until='domcontentloaded')
+        view(pg,'set')
+        settings_search(pg,'voice')
+        tap(pg,'testVoice')
+        assert pg.evaluate('calls')==[]
+        pg.evaluate("voices.push({lang:'ru-RU',name:'Local',localService:true});updated()")
+        tap(pg,'testVoice')
+        until(pg,'calls.length>0')
+        assert pg.evaluate('calls')==['Local']
+        tap(pg,'audioCredits')
+        assert 'CC BY' in pg.locator('#spc').inner_text()
+        tap(pg,'closeSheet')
+        view(pg,'lab')
+        inspect(pg,"""S.kbd=S.labDict=true;META.stages={'18:num24':[5,0,Date.now()]};
+          return lab.LAB_ACT.labGo({dataset:{m:'fill',only:'yjYm',n:18,adaptive:1}})""")
+        tap(pg,'labDictPlay')
+        until(pg,"!document.querySelector('[data-act=labCheck]').disabled")
+        tap(pg,'labKb','[data-k="а"]')
+        assert pg.locator('#ltin').input_value()=='а'
+        tap(pg,'labSkip')
+        tap(pg,'labCont')
+        tap(pg,'labRedo')
+        tap(pg,'labQuit')
+        inspect(pg,"""META.stages={'14:smotret':[3,0,Date.now()]};
+          return lab.LAB_ACT.labGo({dataset:{m:'fill',only:'anpp',n:14,adaptive:1}})""")
+        tap(pg,'labEmpty')
+        assert inspect(pg,"return lab.labTest.ls().right===1")
+        assert pg.evaluate("calls.length>1 && calls.every(x=>x==='Local')")
+        return 'Local-only voice, changed voice list, dictation replay, on-screen input, missed items and empty gap'
+
+
+def exam_plans(browser,url):
+    with profile(browser,url) as pg:
+        inspect(pg,"lab.labTest.lb().tag['18:num24']=[1,2]")
+        view(pg,'course')
+        tap(pg,'lessonHub','[data-n="18"]')
+        tap(pg,'examPrep')
+        tap(pg,'grammar')
+        control(pg,'grammarIndex').wait_for()
+        tap(pg,'closeSheet')
+        field=pg.locator('#prepDate')
+        field.wait_for()
+        date=field.get_attribute('min')
+        field.fill(date)
+        field.dispatch_event('change')
+        assert inspect(pg,'return S.exams[18] || null')==date, 'date ignored after returning from Grammar'
+        tap(pg,'prepClear')
+        assert not inspect(pg,'return S.exams[18]')
+        pg.locator('#prepLesson').select_option('109')
+        tap(pg,'prepScope')
+        control(pg,'prepScope','[aria-pressed=true]').wait_for()
+        assert inspect(pg,'return S.examNews')
+        tap(pg,'prepScope')
+        control(pg,'prepScope','[aria-pressed=false]').wait_for()
+        assert not inspect(pg,'return S.examNews')
+        field.fill(date)
+        field.dispatch_event('change')
+        tap(pg,'closeSheet')
+        view(pg,'home')
+        assert 'Preparation estimate' in pg.locator('#v-home').inner_text()
+        view(pg,'course')
+        tap(pg,'lessonHub','[data-n="109"]')
+        tap(pg,'examClear','[data-n="109"]')
+        assert not inspect(pg,'return S.exams[109]')
+        tap(pg,'examPrep')
+        tap(pg,'prepRound','[data-m=learn]')
+        wait_for_session(pg,"ses.mode==='cards' && ses.q.every(c=>c.n===109 && !c.news)")
+        return 'Exam date after grammar reference, date removal, lesson switching, News toggle and plan scope'

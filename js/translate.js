@@ -1,7 +1,7 @@
 import { studyRule } from './adaptive.js';
 import { keypad, enterKey } from './keyboard.js';
 import { beginStep, answerStep, remaining } from './checkpoint.js';
-import { watchLayer, stressPressed } from './ui.js';
+import { watchLayer, stressPressed, confirmTap } from './ui.js';
 import { ownsWriter } from './writer.js';
 // Translation mode: a sentence in one language, typed in the other, in both directions. An answer is right when it matches
 // one of the accepted wordings (js/trmatch.js). The sentences are built into data/tr by tools/build_tr.py: an index that
@@ -490,7 +490,11 @@ Object.assign(TR_ACT, {
   trOkCopy() { const t = $('#trokta'), text = okText(), show = () => { if (t) { t.hidden = false; t.select(); } toast('Select all and copy', '', 'info'); }; try { navigator.clipboard.writeText(text).then(() => toast('Copied', TP.ok.length + ' answer' + (TP.ok.length > 1 ? 's' : ''), 'check'), show); } catch (e) { show(); } },
   trOkDel(el) { const i = +el.dataset.i; if (!TP.ok[i]) return; TP.ok.splice(i, 1); OKS = null; flush(); sfx('del'); hap(); okSheet(true); },
   // Two taps erase, and a quick double tap counts as one: the second must come after the warning could be read.
-  trWipe(el) { const sm = el.querySelector('small'), at = +el.dataset.armed || 0; if (!at) { const was = sm.textContent; el.dataset.armed = Date.now(); sm.textContent = 'Tap again to erase it'; sfx('err'); hap('bad'); setTimeout(() => { delete el.dataset.armed; sm.textContent = was; }, 3500); return; } if (Date.now() - at < 600) return; trReset(); closeSheets(); toast('Translation progress reset', '', 'check'); trHooks.refresh(); },
+  trWipe(el) {
+    confirmTap(el, () => {
+      trReset(); closeSheets(); toast('Translation progress reset', '', 'check'); trHooks.refresh();
+    }, 'erase translation progress');
+  },
   // in a round
   trCheck() { const i = $('#trin'); i && mark(i.value, false); },
   trSkip() { mark('', true); },

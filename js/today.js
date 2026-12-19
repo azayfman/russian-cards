@@ -11,7 +11,7 @@ import { SES, startSession, updHead } from './session.js';
 import { celebQ, lastRun, questEvent } from './game.js';
 import { labToday, labStart, labBusy } from './lab.js';
 import { trBusy, translateToday } from './translate.js';
-import { modal, closeModal, toast, sheet, sheetUpdate, closeSheet, sheetHead } from './ui.js';
+import { modal, closeModal, toast, sheet, sheetUpdate, closeSheet, closeSheets, sheetHead } from './ui.js';
 import { sfx, hap } from './audio.js';
 
 export const todayHooks = { refresh() { } };
@@ -29,7 +29,7 @@ function focusOf() {
 const selection = f => f.mode==='exam' ? examCards(f.n) : f.lessons
   ? deckCards({ lessons:f.lessons, types:S.types, extras:S.extras }).filter(c=>!ST.cards[c.id]?.su) : null;
 const testWhen = d => d === 0 ? 'the test is today' : d === 1 ? 'the test is tomorrow' : `the test is in ${d} days`;
-let INFO = null, INFOK = '', LIVE = null, ARMED = 0;
+let INFO = null, INFOK = '', LIVE = null;
 const mins = () => MINS.includes(S.todayMin) ? S.todayMin : 20;
 const low = s => s[0].toLowerCase() + s.slice(1);      // “Go on with type the Russian”, keeping the capital of Russian
 // Today's plan, once it has been started. Kept with the rest of the progress, so it survives closing the app.
@@ -287,7 +287,8 @@ export const TODAY_ACT = {
     $('#spc [data-act=todayScope][aria-pressed=true]')?.focus({preventScroll:true});
   },
   todayMin(el) { const v = +el.dataset.v; if (!MINS.includes(v)) return; setS('todayMin', v); sfx('seg'); hap(); if (el.closest('#sheet')) closeSheet(true); todayHooks.refresh(); },
-  todayGo() {
+  todayGo(el) {
+    if (el?.closest?.('#sheet')) closeSheets();
     closeModal(); if (!beginPlan()) return;
     hap(); run();
   },
@@ -308,10 +309,18 @@ export const TODAY_ACT = {
   // The second look at words whose learning step has come round.
   todayAgain() { const q = queue(), due = [...q.learn, ...q.rev]; if (!due.length) return todayHooks.refresh(); hap(); startSession('review', due); },
   // A plan in progress asks for a second tap: one stray tap must not wipe the sitting's record.
-  todayNew() {
+  todayNew(el) {
     const t = saved();
-    if (t && t.steps.some(s => !s.done) && t.steps.some(s => s.done || s.count) && Date.now() - ARMED > 3000) { ARMED = Date.now(); toast('Tap again to start over', 'Answers already given stay in your progress', 'info'); sfx('tap'); return; }
-    ARMED = 0; delete META.td; save(); sfx('tap'); hap(); todayHooks.refresh();
+    if (t && t.steps.some(s => !s.done) && t.steps.some(s => s.done || s.count)) {
+      const elapsed=Date.now()-(+el.dataset.confirmedAt || 0);
+      if (elapsed>=3000) {
+        el.dataset.confirmedAt=Date.now();
+        toast('Tap again to start over', 'Answers already given stay in your progress', 'info');
+        sfx('tap'); return;
+      }
+      if (elapsed<600) return;
+    }
+    delete META.td; save(); sfx('tap'); hap(); todayHooks.refresh();
   },
 };
 
