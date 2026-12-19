@@ -26,7 +26,8 @@ ok(String(U.recKeys('Здра́вствуйте!', has)) === 'здравству
 ok(String(U.recKeys('бе́лый, -ая, -ое, -ые', has)) === 'белый', 'an adjective with its ending list finds its recording');
 ok(String(U.recKeys('де́лать / сде́лать', has)) === 'делать,сделать', 'a pair plays each form in turn');
 ok(U.recKeys('всё (neut., sing.)', has) === null, 'всё does not play the recording of все');
-ok(U.recKeys('пора́ + inf.', has) === null && U.recKeys('вина́', has) === null, 'a recording of the other stress (по́ра, ви́на) is not used');
+ok(U.recKeys('пора́ + inf.', has) === null && U.recKeys('ви́на', has) === null, 'a recording of the other stress (по́ра, вина́) is not used');
+ok(A.hasNative('вина́') && !A.hasNative('ви́на'), 'the replacement recording says guilt, not wines');
 ok(String(U.recKeys('все', has)) === 'все', 'все keeps its own recording');
 const oldClean = t => U.plain(t).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(U.NOTE, ' ').replace(/…|\.\.\./g, ' ').replace(/\s*[\/–]\s*/g, ', ').replace(/\s+-\s+/g, ', ').replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '').trim();
 let before = 0, after = 0; const lost = [], reached = new Set(); let endings = 0, orphan = 0;

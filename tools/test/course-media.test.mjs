@@ -155,5 +155,8 @@ for (const [f, word, title] of src) {
   const tw = t.toLowerCase(), ts = stressAt(tw), sp = [...(spell[key(word)] || [])];
   assert.ok(!sp.length || sp.some(s => { const cs = stressAt(s); return cs < 0 || (cs === ts && /ё/.test(s) === /ё/.test(tw)); }), `${f} ${title} is stressed otherwise than the course (${sp.join(', ')})`);
 }
-for (const k of ['пора', 'вина', 'была', 'должно', 'счастливо', 'аренда']) assert.ok(!W[k], k + ': the recording of another stress, or a fragment, is gone');
+assert.equal(src.find(r=>r[1]==='вина')?.[2], 'File:Ru-вина́.ogg', 'guilt needs final stress');
+assert.equal(src.find(r=>r[1]==='болото')?.[2], 'File:Ru-боло́то.ogg');
+assert.equal(src.find(r=>r[1]==='лагерь')?.[2], 'File:Ru-лагерь.ogg');
+for (const k of ['пора', 'была', 'должно', 'счастливо', 'аренда']) assert.ok(!W[k], k + ': the recording of another stress, or a fragment, is gone');
 console.log(`Examples: ${Object.keys(examples).length} entries, all shown; ${withEx} of ${official} official cards have one. Recordings: ${fids.length} files, ${audio.credits.length} credit rows, sources and stress agree.`);

@@ -35,8 +35,15 @@ const firstPart = s => { let d = 0; for (let i = 0; i < s.length; i++) { const c
 // differ only by a note ("to seem; to seem (to be)") are one.
 const longNote = s => s.replace(/\s*\([^()]{58,}\)/g, '').trim() || s, bare = s => s.replace(/\s*\([^()]*\)/g, '').trim().toLowerCase();
 export function gloss(tr) {
+  tr = String(tr);
+  // Most entries have one sense. Avoid a split, a Set and a second
+  // normalized copy when there are no other senses to compare.
+  if (!tr.includes('; ')) {
+    const p = tr.includes(',') ? firstPart(tr) : tr.trim();
+    return p.length >= 60 && p.includes('(') ? longNote(p) : p;
+  }
   const out = [], seen = new Set(); let len = 0;
-  for (const s of String(tr).split('; ')) { const p = longNote(firstPart(s)), k = bare(p) || p.toLowerCase(); if (!p || seen.has(k)) continue; if (out.length && len + p.length > 62) break; seen.add(k); out.push(p); len += p.length + 2; if (out.length === 4) break; }
+  for (const s of tr.split('; ')) { const p = longNote(firstPart(s)), k = bare(p) || p.toLowerCase(); if (!p || seen.has(k)) continue; if (out.length && len + p.length > 62) break; seen.add(k); out.push(p); len += p.length + 2; if (out.length === 4) break; }
   return out.join(', ');
 }
 const POS = { noun: 'n', verb: 'v', adj: 'a', part: 'a', adv: 'd', num: '#', phrase: 'p' };      // the other kinds are plain words to the study modes

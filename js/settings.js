@@ -35,7 +35,7 @@ function restoreNote() {
 export function recoverySheet() {
   sheet(`${sheetHead('Privacy and recovery')}
     <h3>${esc(restoreNote())}</h3>
-    <p class="note">After a backup import, the app reads your saved schedules, skills, settings, study totals and personal cards back from this browser. The check covers those records. Test a recovery in a fresh browser profile before deleting any data.</p>
+    <p class="note">After importing a backup, the app checks saved cards, schedules, skills, settings, study totals, Texts and Translation. It also checks newly imported review history. Reopen the app and confirm your progress before deleting your old copy.</p>
     <h3>Backups</h3>
     <p class="note">The JSON file is unencrypted. It includes notes, personal cards, study progress, test dates, settings, the review history available here and your app icon. Keep it private. It excludes microphone recordings, offline downloads, open practice papers, sync credentials and the Undo copy.</p>
     <h3>Restore on a new device</h3>

@@ -63,7 +63,7 @@ const edge = s => String(s).toLowerCase().replace(/[«»"„“”!?.…:;,]+/g,
 export const sayKey = s => norm(edge(s));
 // Recordings of a word the course also has with another stress or with ё, as the speaker says it. A card marked otherwise
 // («всё», «берёг», «се́ло», the case form «дома́») goes to the device voice instead of a recording of the other word.
-const REC_SAYS = new Map(('все бе́рег село́ нача́ло до́ма дорого́й по́лка бы́ла ви́на по́ра до́лжно сча́стливо вре́заться ва́нна во-пе́рвых войска́ движе́ние де́йствие ' +
+const REC_SAYS = new Map(('все бе́рег село́ нача́ло до́ма дорого́й по́лка бы́ла вина́ по́ра до́лжно сча́стливо вре́заться ва́нна во-пе́рвых войска́ движе́ние де́йствие ' +
   'до́ктор е́хать зазноби́ть знако́мый институ́т ка́ша коне́чно ку́рица ло́жка ме́жду морко́вь не́сколько носи́ть обе́д о́коло опя́ть о́чередь пиро́г писа́ть по́здно ' +
   'по́мощь по́чта привле́чь пу́ля рабо́та ру́чка ско́рость со́лнечный сре́дний столи́ца у́тро хозя́ин').split(' ').map(w => [norm(w), w]));
 const stressAt = w => { const a = w.indexOf(ACU); if (a > 0) return plain(w.slice(0, a)).length - 1; const y = w.indexOf('ё'); if (y >= 0) return plain(w.slice(0, y)).length; const p = plain(w); return vowelCount(p) === 1 ? [...p].findIndex(isVowel) : -1; };

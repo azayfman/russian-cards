@@ -83,7 +83,7 @@ for (const file of [...manifest.core,'data/assets.json']) {
   assert.equal(res.status,200,file);
   assert.deepEqual(Buffer.from(await res.arrayBuffer()), read(file==='./'?'index.html':file), file);
 }
-for (const file of ['js/sync.js','js/learning.js','js/checkpoint.js','js/adaptive.js','js/coach.js','js/contrast.js','js/search.js','css/study.css','data/examples.json']) {
+for (const file of ['js/sync.js','js/progress-cache.js','js/learning.js','js/checkpoint.js','js/adaptive.js','js/coach.js','js/contrast.js','js/search.js','css/study.css','data/examples.json']) {
   assert.ok(manifest.core.includes(file), file);
 }
 assert.equal(await (await get('__ver')).text(),manifest.ver);

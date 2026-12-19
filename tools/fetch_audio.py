@@ -38,6 +38,9 @@ def key(s): return s.replace(A, '').lower().replace('ё', 'е').strip()
 # Words whose recording is chosen by hand: key -> the Commons title to use instead of the matcher's pick, or None for none
 # (the phone's voice then says the word). Checked by measuring the files; the next candidate needs a download.
 OVERRIDE = {
+    'вина': 'File:Ru-вина́.ogg',  # guilt, distinct from the plural of wine
+    'болото': 'File:Ru-боло́то.ogg',
+    'лагерь': 'File:Ru-лагерь.ogg',
     'аренда': None,             # Tatiana Kerbush-аренда.wav holds 60 ms of sound, a fragment of the word; next: File:Ru-аренда.ogg
 }
 # These individual recordings had missing speech or muffled audio. A
@@ -138,7 +141,7 @@ def cmd_match(work, repo):
     spk = {}
     for t in idx:
         p = parse_title(t)
-        if not p: continue
+        if not p or t in REJECTED: continue
         w, sp, src = p
         by.setdefault(key(w), []).append((t, sp, src, w))
         if sp: spk[sp] = spk.get(sp, 0) + 1
