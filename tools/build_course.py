@@ -44,7 +44,7 @@ WRAPS = {('сотру́дники правоохрани́тельных', 'о́
 def entries(rows):
     ents = []
     base = min([r['x'][0] for r in rows if r['x'][0] is not None] or [0])
-    for r in rows:
+    for i,r in enumerate(rows):
         ru, en = ru_clean(r['c'][0]), en_clean(r['c'][1])
         ind = (r['x'][0] - base) if r['x'][0] is not None else 0
         if ru and en and ents and (open_paren(ents[-1]['ru']) or re.search(r'[/+]$', ents[-1]['ru']) or re.search(r'\s(?:в|на)$', ents[-1]['ru']) and re.fullmatch(r'[а-яё\u0301]+', ru) and not re.match(r'to ', en) and len(en) < 40
@@ -66,6 +66,9 @@ def entries(rows):
                 p['ru'] += ' / ' + ru; p['j'] = 1
         elif ru:
             ents.append({'ru': ru, 'en': '', 'sub': 0})
+        if ents and (ru or en):
+            # Keep wrapped lines, including those crossing a PDF page.
+            ents[-1].setdefault('sources',[]).append([r.get('b'),r.get('p'),r.get('y'),i+1])
     for e in ents: e.pop('pend', None); e.pop('j', None)
     return ents
 
@@ -266,14 +269,14 @@ def from_old(n):
         if m:
             if ', -' in ru or key(ru) in (key('Не́ за что!'), key('Та́к себе.'), key('Извини́(те)!'), key('Посмотри́(те)!'), key('Я рад(а) вас ви́деть!')): ru = m['ru']
             if key(ru) in (key('сапоги́'), key('жени́х'), key('неве́ста')): en = m['en']
-        out.append({'ru': ru, 'en': en, 'sub': m['sub'] if m else 0})
+        out.append({'ru': ru, 'en': en, 'sub': m['sub'] if m else 0, 'sources': m.get('sources',[]) if m else []})
     return out
 def apply_fix(n, kind, ents):
     out = []
     for e in ents:
         k = (int(n), kind, key(e['ru']))
         if k in FIX:
-            for ru, en in FIX[k]: out.append({'ru': ru, 'en': en, 'sub': e['sub']})
+            for ru, en in FIX[k]: out.append({**e, 'ru':ru, 'en':en})
         else: out.append(e)
     return out
 VOC = {}
@@ -1055,6 +1058,10 @@ for sec, kind in (('vocab', 'v'), ('extra', 'x')):
         for o, t in zip(row_ids(was, n, kind), row_ids(rows, n, kind)):
             if o != t: MOVED[o] = t
 course['alias'] = {o: t for o, t in {**((prev or {}).get('alias') or {}), **ALIAS, **MOVED}.items() if o not in card_ids(course)}      # an old id in use again is no alias
+# Private reconciliation file, never included in the public site. Unmatched
+# legacy rows stay empty. Rebuilds preserve manual edition / page notes.
+from source_refs import write_refs
+write_refs(W, VOC, raw, course, row_ids)
 if prev:
     lost = sorted(i for i in card_ids(prev) - card_ids(course) if i not in course['alias'])
     if lost:

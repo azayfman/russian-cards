@@ -2,7 +2,7 @@
 import { $, esc, ic, dkey, plural } from './util.js';
 import { duePractice, targeted, productionWords, soonExam, prepPlan } from './coach.js';
 import { skills } from './learning.js';
-import { CARDS, lessonLabel, deckCards, REV } from './data.js';
+import { CARDS, lessonLabel, deckCards, REV, examCards } from './data.js';
 import { beginStep, remaining } from './checkpoint.js';
 import { ST, S, META, save, setS, logDay } from './store.js';
 import { isDue, reviewQueue, buildReview, lessonQueue } from './srs.js';
@@ -33,13 +33,17 @@ const queue = () => S.lessons.length ? reviewQueue() : { learn: [], rev: [], nw:
 function cardsDue() { const q = queue(); return q.learn.length + q.rev.length + q.nw.length; }
 const cardBudget = min => Math.max(10, Math.round(min * 60 * .4 / 9 / 5) * 5);
 // The cards step: every due review before any new word, so a short sitting never takes on new words while reviews wait. Kept in the order the settings give.
-export function todayCards(n) {
-  const q = queue(), due = [...q.learn, ...q.rev], ids = new Set([...due.slice(0, n), ...q.nw.slice(0, Math.max(0, n - due.length))].map(c => c.id));
-  return buildReview(1e9).filter(c => ids.has(c.id)).slice(0, n);
+export function todayCards(n, q = queue()) {
+  // Select once, then mix only the selected rows. Drawing a second capped
+  // queue silently lost cards with tied dates or random new order.
+  const learn=q.learn.slice(0,n);
+  const rev=q.rev.slice(0,n-learn.length);
+  const nw=q.nw.slice(0,n-learn.length-rev.length);
+  return buildReview(n,{learn,rev,nw});
 }
 // A test within a week: the words of its lesson that the deck leaves out. Its new words come first in the day's new-word allowance.
 function testWords(ex, min) {
-  const deck = new Set(deckCards({ lessons: S.lessons, types: S.types, extras: S.extras }).map(c => c.id)), out = lessonQueue(REV(ex.n) || [ex.n]).filter(c => c.t === 'v' && !deck.has(c.id));
+  const deck = new Set(deckCards({ lessons: S.lessons, types: S.types, extras: S.extras }).map(c => c.id)), out = examCards(ex.n).filter(c => !deck.has(c.id) && (!ST.cards[c.id]?.s || isDue(ST.cards[c.id])));
   return [...out.filter(c => ST.cards[c.id]?.s), ...out.filter(c => !ST.cards[c.id]?.s).slice(0, newCap())].slice(0, min <= 10 ? 10 : 20);
 }
 const newCap = () => { const L = logDay(); return S.srs ? Math.max(0, S.newPerDay + (L.xn || 0) - Math.max(0, L.nw - (+L.onw || 0))) : 1e9; };      // Dictionary words (L.onw) have their own allowance
@@ -50,7 +54,7 @@ export function plan(min, lab) {
   let spare = 0;
   if (cards) {
     const n = Math.min(cards, budget), over = due - n, more = MINS.find(m => m > min && cardBudget(m) >= due);
-    steps.push({ k: 'cards', n, sub: over > 0 ? `${plural(n, 'review')}, no new words · ${over} more due${more ? `; ${more} minutes would cover them` : ''}` : `${n} card${n > 1 ? 's' : ''}, the ones due first` });
+    steps.push({ k: 'cards', n, ids:todayCards(n,q).map(c=>c.id), sub: over > 0 ? `${plural(n, 'review')}, no new words · ${over} more due${more ? `; ${more} minutes would cover them` : ''}` : `${n} card${n > 1 ? 's' : ''}, the ones due first` });
     spare = (budget - n) * SECS.cards;
   }
   const focus = duePractice(min <= 10 ? 3 : 6);
@@ -152,9 +156,13 @@ window.addEventListener('rc-closed', e => {
   // Without the step Today opened (it is set whenever Today starts one), only a card session falls back to the current step: a passage marked done at Submit
   // must not be counted again as the passage by ear that follows it.
   const s = LIVE && t.steps.includes(LIVE) ? LIVE : d.kind === 'cards' ? t.steps.find(x => !x.done) : null; LIVE = null; if (!s || d.kind !== KIND[s.k]) return;
+  if (s.k==='test' && d.assessment && !d.assessment.scored) {
+    s.sub=`Practice · ${d.n} of ${d.assessment.total} answered. Restart for a new score.`;
+    t.updated=Date.now(); save(); todayHooks.refresh(); return;
+  }
   if (!s.done) {
     if (remaining(s)?.length || (!s.count && !d.n)) { todayHooks.refresh(); return; }
-    t.updated = Date.now(); s.done = 1; s.res = `${s.count ? s.correct : d.right} of ${s.count || d.n} right`; save();
+    t.updated = Date.now(); s.done = 1; s.res = `${s.count ? s.correct : d.right} of ${d.assessment?.total || s.count || d.n} right` + (d.assessment?.status==='expired'?' · time expired':'') + (d.assessment && !d.assessment.listening?' · listening unassessed':''); save();
   }
   const nx = t.steps.find(x => !x.done);
   const tick = () => {

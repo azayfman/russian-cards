@@ -1,3 +1,6 @@
+import { audioPaper, testOutcome } from './assessment.js';
+import { voiceInfo } from './audio.js';
+import { knownEnglish } from './lexicon.js';
 // The study session: one engine, many modes. Each mode supplies show(card) and optional start().
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmtSec, wait, sayClean, DAYMS, dstart, dayAdd, NOTE } from './util.js';
 import { ST, S, META, save, flush, logDay, logReview, popLog, setS } from './store.js';
@@ -61,7 +64,7 @@ export function startSession(mode, cards, opts = {}) {
   if (tip && !META.seenTips[mode]) { META.seenTips[mode] = 1; setTimeout(() => toast(tip[0], tip[1], 'bulb'), 900); }
   MODES[mode].start && MODES[mode].start();
   if (!SES.q.length && !MODES[mode].endless) { const need = MODES[mode].need || 'Nothing to practice here yet'; closeSession(); toast(need, 'Try other lessons in your deck', 'info'); sfx('err'); return false; }
-  showCur(); return true;
+  if (SES.preflight) showSoundCheck(SES); else showCur(); return true;
 }
 const matchSel = c => matchStatus(c.id, S.status);
 const deckSig = () => [S.lessons.join(','), Object.keys(S.types).filter(t => S.types[t]).join(''), S.status, S.extras ? 1 : 0].join('|');
@@ -76,8 +79,9 @@ export function updHead() {
   sc.textContent = s.hideCount ? '' : s.cleared + '/' + s.total + (left >= 0 ? ' · ' + fmtSec(left) : ''); if (sc.style) sc.style.color = left >= 0 && left <= 60 ? 'var(--bad)' : '';
 }
 export function showCur() {
-  const s = SES; if (!s) return; clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.clock); s.go = null; s.busy = false; pullDue(s); updHead();
-  if (s.boxEnd && Date.now() > s.boxEnd && !s.fin) { if (s.mode === 'test') toast('Time is up', 'Unanswered questions count as wrong', 'clock'); else toast('Time box finished', S.timebox + ' minutes are up', 'clock'); return finish(); }
+  const s = SES; if (!s) return;
+  if (s.preflight) return showSoundCheck(s); clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.clock); s.go = null; s.busy = false; pullDue(s); updHead();
+  if (s.boxEnd && Date.now() > s.boxEnd && !s.fin) { if (s.mode === 'test') { s.expired = true; toast('Time is up', 'Unanswered questions count as wrong', 'clock'); } else toast('Time box finished', S.timebox + ' minutes are up', 'clock'); return finish(); }
   if (s.pos >= s.q.length && !MODES[s.mode].endless) return finish();
   s.shown = Date.now(); MODES[s.mode].show(s.q[s.pos]);
   if (S.showTimer && !MODES[s.mode].ownTimer) startClock();
@@ -142,7 +146,7 @@ export function record(card, g, o = {}) {
   const partner = g > 1 && isVocab && q.oc ? Object.values(q.oc).find(x => x && x.id !== card.id && evidence().pairs[pairKey(card.id, x.id)]) : null;
   const topic = ['cases','agree'].includes(s.mode) ? s.mode+'|'+q.label : MODES[s.mode].drill ? s.mode : null;
   // Unaided: no hint, and no Russian spelling slip. An English slip still shows the word was recognized. A hinted answer is filed 'with a hint'.
-  const trk = [target, skill, { topic, test: s.mode === 'test', other: q.other || other || partner, you: attempt, expected: q.ans || (card.s ? card.ru || card.en : MODES[s.mode].drill ? ruOf(card) : ru ? card.ru : card.en), context: (q.label || MODE_NAME[s.mode] || s.mode) + (q.hints && g > 1 ? ' · with a hint' : '') }];
+  const trk = [target, skill, { topic, test: false, other: q.other || other || partner, you: attempt, expected: q.ans || (card.s ? card.ru || card.en : MODES[s.mode].drill ? ruOf(card) : ru ? card.ru : card.en), context: (q.label || MODE_NAME[s.mode] || s.mode) + (q.hints && g > 1 ? ' · with a hint' : '') }];
   const hh = s.hist.at(-1); hh.trk = trk; hh.tracking = track(trk[0], trk[1], g > 1 && !q.hints && !(q.almost && ru), trk[2]);
   answerStep(s.opts.today, card.id, g > 1);
   L.n++; if (g > 1) L.c++; if (applied) { if (wasNew) L.nw++; else if (prev.s === 2) L.rv++; }
@@ -401,7 +405,7 @@ export function makeQ(card, want, dirOverride) {
   if (c.t === 'c' && want !== 'listen' && !dirOverride && c.vb.np.some(Boolean) && (want === 'type' || Math.random() < .6)) c = formOf(c);
   if (c.t === 'f') return { base: card, fc: c, kind: 'form', show: 'form', label: want === 'type' ? 'Type the right form' : 'Which form fits?', promptHtml: `<div class="q-main ru">${PRON[c.i]} …</div><div class="q-sub"><b class="ru" style="color:var(--card-ink)">${ruH(c.vb.i)}</b> · ${tense(c)} · ${esc(c.en)}</div>`, ans: c.f, ruAns: true, say: PSAY[c.i] + ' ' + c.f };
   const dir = dirOverride || (want === 'listen' ? (S.listenBy === 'type' ? 'en' : 'ru') : want === 'type' ? (S.typeDir === 'follow' ? curDir(c) : S.typeDir === 'ru' ? 'ru' : 'en') : curDir(c)), R = ruOf(c);
-  return dir === 'ru' ? { base: card, card: c, kind: 'v', show: 'ru', label: 'What does this mean?', promptHtml: `<div class="q-main ru${longCls(R, 20, 40) ? ' sm' : ''}">${ruH(R)}</div>`, ans: c.en, ruAns: false, say: R }
+  return dir === 'ru' ? { base: card, card: c, kind: 'v', show: 'ru', label: c.t === 'v' && !c.o && c.n && homOf(c).length ? 'What does this mean? · ' + lessonName(c.n) : 'What does this mean?', promptHtml: `<div class="q-main ru${longCls(R, 20, 40) ? ' sm' : ''}">${ruH(R)}</div>`, ans: c.en, ruAns: false, say: R }
     : { base: card, card: c, kind: 'v', show: 'en', label: 'How do you say it in Russian?', promptHtml: `<div class="q-main en${c.en.length > 40 ? ' sm' : ''}">${esc(c.en)}</div>`, ans: R, ruAns: true, say: R };
 }
 export function mcOptions(q, n) {
@@ -432,7 +436,7 @@ export function afterAnswer(q, ok, o = {}) {
 function srSay(t) { try { srSay1(t); } catch (e) { } }
 function srSay1(t) { let e = $('#sesLive'); if (!e) { e = document.createElement('div'); e.id = 'sesLive'; e.setAttribute('role', 'status'); e.setAttribute('aria-live', 'polite'); e.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap'; const h = $('#ses'); if (!h || !h.append) return; h.append(e); } e.textContent = ''; setTimeout(() => { e.textContent = t; }, 30); }
 export function pick(i) {
-  const s = SES, q = s.cur; if (s.fin || !q || q.done || !q.opts || Date.now() - (s.shown || 0) < 300) return;      // a tap within 0.3 s of a new question was meant for the last one
+  const s = SES, q = s.cur; if (s.fin || !q || q.done || q.unheard || !q.opts || Date.now() - (s.shown || 0) < 300) return;      // a tap within 0.3 s of a new question was meant for the last one
   q.done = true; q.you = q.opts[i]; const ok = q.opts[i] === q.ans; if (!ok && q.oc) q.other = q.oc[q.opts[i]]; if (q.onPick) return q.onPick(i, ok);
   const t = s.mode === 'test';
   $$('.opt', sbody).forEach((b, k) => {
@@ -450,7 +454,7 @@ MODES.learn = { show(c) { const s = SES, q = s.cur = makeQ(c, 'mc', s.opts.direc
 // 'Don’t know' instead of a guess among the options: a miss, with no option taken for a mix-up.
 const DUNNO = '<div class="frow"><button class="btn s" data-sact="dunno">Don’t know</button></div>';
 export function dunno() {
-  const s = SES, q = s && s.cur; if (!s || s.fin || !q || q.done || !q.opts || q.onPick || s.mode === 'test' || Date.now() - (s.shown || 0) < 300) return;
+  const s = SES, q = s && s.cur; if (!s || s.fin || !q || q.done || q.unheard || !q.opts || q.onPick || s.mode === 'test' || Date.now() - (s.shown || 0) < 300) return;
   q.done = true; q.you = ''; $$('.opt', sbody).forEach((b, k) => b.classList.add(q.opts[k] === q.ans ? 'ok' : 'dim'));
   if (s.mode === 'listen' && $('#lrev')) $('#lrev').innerHTML = `<div class="q-main ru sm" style="margin-top:10px">${ruH(q.say)}</div>`;
   afterAnswer(q, false, { stat: q.stat });
@@ -611,7 +615,7 @@ export function checkTyped(val, ans, isRu, strict) {
   // English number words are also compared as words, so 'sevneth' is a slip for 'seventh'.
   if (!strict && (S.typo === 'all' || (S.typo === 'en' && !isRu))) {
     const P = A.map(a => [v, a]); if (!isRu) { const w = normA(val, false, false, false, true); for (const f of forms(ans, false)) P.push([w, normA(f, false, false, false, true)]); }
-    for (const [x, a] of P) { const lim = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0, d = lim ? lev(x, a) : 9; if (d > 0 && d <= lim && !(isRu ? cpre(x, a) >= Math.min(x.length, a.length) - 2 : a + 's' === x || x + 's' === a || a + 'es' === x) && !otherAnswer(v, isRu)) return { ok: true, almost: true }; }
+    for (const [x, a] of P) { const lim = a.length >= 9 ? 2 : a.length >= 5 ? 1 : 0, d = lim ? lev(x, a) : 9; if (d > 0 && d <= lim && !(isRu ? cpre(x, a) >= Math.min(x.length, a.length) - 2 : a + 's' === x || x + 's' === a || a + 'es' === x) && (isRu || !x.split(' ').some((word,i)=>word !== a.split(' ')[i] && knownEnglish(word))) && !otherAnswer(v, isRu)) return { ok: true, almost: true }; }
   }
   return { ok: false };
 }
@@ -624,7 +628,8 @@ const synCheck = (val, c, strict) => { for (const x of synOf(c)) { const t = che
 // The same Russian taught again with another meaning (пол: floor, then gender): from the Russian side the learner cannot tell which card is asked,
 // so the other card's meaning is right too.
 let HOM = null, HOMN = -1;
-const homKey = c => normA(ruOf(c), true);
+// Prompt identity includes visible labels and ё, independent of learner input settings.
+const homKey = c => plain(ruOf(c)).normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim();
 export const homOf = c => { if (!c || c.t !== 'v' || c.o) return []; const n = Object.keys(CARDS).length; if (!HOM || HOMN !== n) { HOM = new Map(); HOMN = n; for (const x of Object.values(CARDS)) if (x.t === 'v' && !x.o) { const k = homKey(x); HOM.has(k) ? HOM.get(k).push(x) : HOM.set(k, [x]); } } return (HOM.get(homKey(c)) || []).filter(x => x.id !== c.id && x.en !== c.en); };
 const homCheck = (val, c, strict) => { for (const x of homOf(c)) { const t = checkTyped(val, x.en, false, strict); if (t.ok) return { ok: true, almost: t.almost, hom: x }; } return null; };
 // The plain first answer of an entry: no labels, no ending list, no brackets («до + Gen.» → до, «но́вый, -ая» → новый).
@@ -660,7 +665,7 @@ export function showType(q, head) {
   if (!osk) try { inp.focus({ preventScroll: true }); } catch (e) { }
 }
 export function checkWrite(giveUp) {
-  const s = SES, q = s.cur; if (s.fin || !q || q.done) return; if (q.check) return q.check(giveUp); if (q.kind === 'table') return checkTable(giveUp); const inp = $('#tin'); if (!inp) return; const val = inp.value;
+  const s = SES, q = s?.cur; if (!q || s.fin || q.done || q.unheard) return; if (q.check) return q.check(giveUp); if (q.kind === 'table') return checkTable(giveUp); const inp = $('#tin'); if (!inp) return; const val = inp.value;
   if (!giveUp && !val.trim()) { try { inp.focus(); } catch (e) { } return; }
   if (!giveUp && wrongScript(val, q.ans, q.ruAns)) return keyNote(inp, q.ruAns);
   const test = s.mode === 'test'; let r = giveUp ? { ok: false } : checkTyped(val, q.ans, q.ruAns, q.kind === 'form' || q.kind === 'case' || test); q.done = true;      // an ending is the whole point of a form drill: no typo allowance
@@ -705,13 +710,13 @@ export function kbPress(k) { const s = SES, inp = s.kin && s.kin.isConnected ? s
 // ----- listen
 MODES.listen = {
   // With no Russian voice on the device only recorded words can be heard: a word nobody can hear is not asked, and so not graded.
-  filter: c => !noRuVoice() || hasNative(ruOf(c)),
+  filter: c => !noRuVoice() || S.native && hasNative(ruOf(c)),
   get need() { return noRuVoice() ? 'No Russian voice on this device, and no recordings for these words' : undefined; },
   show(c) {
     const s = SES, q = s.cur = makeQ(c, 'listen'), byType = !s.opts.skill && S.listenBy === 'type', nov = noRuVoice() && !hasNative(q.say);
-    const head = `<div class="qcard"><div class="qlabel">${byType ? 'Type what you hear' : 'Listen and choose the meaning'}</div><button class="lbig" data-act="say" data-say="${esc(q.say)}" data-force="1" aria-label="Play again">${ic('speaker')}</button><div><button class="chip" data-act="say" data-say="${esc(q.say)}" data-rate=".6" data-force="1">Slower</button></div>${nov ? '<p class="note">No Russian voice was found on this device. Add one in Settings → Accessibility → Spoken Content → Voices.</p>' : ''}<div id="lrev"></div></div>`;
+    const head = `<div class="qcard"><div class="qlabel">${byType ? 'Type what you hear' : 'Listen and choose the meaning'}</div><button class="lbig" data-act="promptPlay" data-say="${esc(q.say)}" data-force="1" aria-label="Play again">${ic('speaker')}</button><div><button class="chip" data-act="promptPlay" data-say="${esc(q.say)}" data-rate=".6" data-force="1">Slower</button></div>${nov ? '<p class="note">No Russian voice was found on this device. Add one in Settings → Accessibility → Spoken Content → Voices.</p>' : ''}<p class="sound-status" role="status" id="soundStatus"></p><div id="lrev"></div></div>`;
     if (byType) { q.label = ''; q.show = 'audio'; showType(q, head); } else { q.ruAns = false; q.ans = c.en; q.opts = mcOptions(q, S.mcN); sbody.innerHTML = head + optsHtml(q); sfoot.innerHTML = DUNNO; }
-    speak(q.say, { force: true });
+    playPrompt(s,q);
   }
 };
 
@@ -805,6 +810,92 @@ function blitzEnd() {
   if (celebQ.length) setTimeout(showCeleb, 900);
 }
 
+// Test the actual output path before the clock or any skill judgment.
+const recorded = c => hasNative(ruOf(c));
+const soundPaper = (s,mode) => audioPaper(s.q,s.tk,recorded,mode);
+function showSoundCheck(s,message='') {
+  const recordedCount = soundPaper(s,'recorded').filter(p=>p.kind==='listen').length;
+  const writtenCount = soundPaper(s,'written').length;
+  s.cur = null;
+  const option = (mode,label,off=false) => `<button class="btn s full" data-act="soundCheck" data-mode="${mode}" ${off?'disabled':''}>${label}</button>`;
+  $('#scount').textContent = 'Ready?';
+  sbody.innerHTML = `<div class="qcard"><div class="qlabel">Class test · audio</div><h2>Check your sound</h2>
+    <p class="sound-status" role="status">${esc(message || (noRuVoice() ? 'No Russian device voice. Use a recorded or written paper, or add a voice and retry.' : 'Play a sample. Confirm you heard it to start the timer.'))}</p>
+    <p class="sound-status">${esc(voiceInfo())} · ${s.requestedListening} listening</p></div>
+    <div class="sound-actions">
+    ${s.verified ? `<button class="btn p full" data-act="soundCheck" data-mode="begin">I heard it · Start ${soundPaper(s,s.verified).length} questions</button>` : ''}
+    ${option('full',ic('speaker')+'Check Russian voice',s.checking)}
+    ${recordedCount ? option('recorded','Check recordings only · '+recordedCount+' listening',s.checking) : ''}
+    ${option('written','Written only · '+writtenCount+' questions')}
+    <p class="note">Written only leaves listening unassessed. Unavailable audio never counts as a miss.</p></div>`;
+  sfoot.innerHTML='';
+}
+export async function soundCheck(mode) {
+  const s=SES;
+  if (!s?.preflight || s.fin) return;
+  if (mode==='begin' || mode==='written') {
+    const selected=mode==='begin'?s.verified:'written';
+    if (!selected) return;
+    stopSpeak();
+    const paper=soundPaper(s,selected);
+    if (!paper.length) return;
+    s.preflight=false; s.recordingsOnly=selected==='recorded';
+    s.q=paper.map(p=>p.card); s.tk=paper.map(p=>p.kind); s.total=paper.length;
+    startTestClock(s); showCur(); return;
+  }
+  if (s.checking) return;
+  s.checking=true; s.verified=null;
+  const native=mode==='recorded';
+  const sample=native ? soundPaper(s,mode).find(p=>p.kind==='listen')?.card : null;
+  showSoundCheck(s,'Playing a sample…');
+  const ok=await speak(native && sample ? ruOf(sample) : 'Здравствуйте!',{force:true,tts:!native,recordingsOnly:native,max:6000});
+  if (SES!==s || !s.preflight) return;
+  s.checking=false; if (ok) s.verified=mode;
+  showSoundCheck(s,ok ? 'Did you hear the sample? Check the volume before starting.' : 'Playback failed. Try again or use the written paper. The timer has not started.');
+  if (ok) $('[data-mode=begin]',sbody)?.focus();
+}
+function releaseAudio(s) {
+  if (!s.audioHold) return;
+  if (s.boxEnd) s.boxEnd+=Date.now()-s.audioHold;
+  s.audioHold=0;
+}
+export async function playPrompt(s=SES,q=s?.cur,rate=1) {
+  if (!q || q.done || s.fin || s.cur!==q) return;
+  const attempt=q.audioAttempt=(q.audioAttempt||0)+1;
+  if (!q.heard) {
+    q.unheard=true;
+    if (s.mode==='test' && !s.audioHold) s.audioHold=Date.now();
+    for (const b of $$('#sfoot button, #sbody .opt')) b.disabled=true;
+  }
+  const status=$('#soundStatus');
+  if (status) status.textContent='Playing…';
+  const ok=await speak(q.say,{force:true,rate,recordingsOnly:s.recordingsOnly});
+  if (SES!==s || s.cur!==q || s.fin || q.done || attempt!==q.audioAttempt) return;
+  q.heard=!!(ok || q.heard); q.unheard=!q.heard;
+  if (q.heard) {
+    releaseAudio(s);
+    if (status) status.textContent=ok?'':'Replay failed. Try again.';
+    for (const b of $$('#sfoot button, #sbody .opt')) b.disabled=false;
+    return;
+  }
+  if (status) status.innerHTML=`Playback failed. Nothing graded.<br><button class="chip" data-act="promptPlay">Retry</button> <button class="chip" data-act="omitAudio">Replace this item</button>`;
+}
+export function omitAudio() {
+  const s=SES, q=s?.cur;
+  if (!q?.unheard || s.fin) return;
+  stopSpeak(); releaseAudio(s);
+  const skip=s.failedAudio??=new Set();
+  skip.add(q.base.id);
+  const replacement=(s.src || s.q0).find(c=>c.t==='v' && !skip.has(c.id) && !s.q.includes(c) && (s.recordingsOnly || noRuVoice()?recorded(c):true));
+  if (s.mode==='test' && replacement) s.q[s.pos]=replacement;
+  else {
+    s.q.splice(s.pos,1); s.tk?.splice(s.pos,1); s.total--;
+    if (!s.total) { toast('No playable questions','No grade recorded','info'); return closeSession(); }
+    toast('Unavailable audio excluded','No grade for this item','info');
+  }
+  showCur();
+}
+
 // ----- class test: no feedback until the end, then a graded paper
 MODES.test = {
   noRequeue: true, noSrs: true, start() {
@@ -817,28 +908,42 @@ MODES.test = {
     // The paper comes in sections, as a class quiz does: listening and Russian → English (typed in English), then English → Russian, then the rest.
     // On a phone that is one change of keyboard, not one every few questions.
     { const at = ['listen', 'ruen', 'enru', 'mc', 'tf'], o = s.q.map((c, i) => [c, s.tk[i], i]).sort((x, y) => at.indexOf(x[1]) - at.indexOf(y[1]) || x[2] - y[2]); s.q = o.map(x => x[0]); s.tk = o.map(x => x[1]); }
-    const minutes=s.opts.minutes ?? S.testLimit;
-    if (minutes>0) {
-      s.boxEnd=Date.now()+minutes*60000;
-      const tick=()=>{
-        if (SES!==s || s.fin) return clearInterval(s.iv);
-        const left=Math.max(0,Math.ceil((s.boxEnd-Date.now())/1000)); updHead();
-        if (left === 60 && !s.warned) { s.warned = 1; hap('bad'); toast('One minute left', '', 'clock'); }
-        if (!left) { const q = s.cur, inp = $('#tin'); if (q && !q.done && !q.opts && !q.tf && inp && inp.value && inp.value.trim()) checkWrite(false); toast('Time is up','Unanswered questions count as wrong','clock'); finish(); }      // what is in the box when time runs out is the answer
-      };
-      s.iv=setInterval(tick,250); tick();
-    }
+    s.originalTotal=s.total;
+    s.requestedListening=s.tk.filter(k=>k==='listen').length;
+    if (s.requestedListening) { s.preflight=true; return; }
+    startTestClock(s);
   },
   show(c) {
     const s = SES, k = s.tk[s.pos], sec = { ruen: 'Russian → English', enru: 'English → Russian', listen: 'Listening', mc: 'Multiple choice', tf: 'True or false' }[k];
     if (k === 'ruen' || k === 'enru') { const q = s.cur = makeQ(c, 'type', k === 'ruen' ? 'ru' : 'en'); q.sec = k; q.label = sec + (k === 'enru' ? ' · spelling counts' : ''); return showType(q, qCard(q)); }
-    if (k === 'listen') { const q = s.cur = makeQ(c, 'listen', 'ru'); q.sec = k; q.show = 'audio'; q.label = ''; q.ruAns = false; q.ans = c.en; const nov = noRuVoice() && !hasNative(q.say); showType(q, `<div class="qcard"><div class="qlabel">${sec} · write the meaning</div><button class="lbig" data-act="say" data-say="${esc(q.say)}" data-force="1" aria-label="Play again">${ic('speaker')}</button>${nov ? '<p class="note">This phone has no Russian voice, so this word cannot be played. Skip it, or add a voice in Settings → Accessibility → Spoken Content → Voices.</p>' : ''}</div>`); return speak(q.say, { force: true }); }
+    if (k === 'listen') {
+      const q = s.cur = makeQ(c, 'listen', 'ru');
+      Object.assign(q,{sec:k,show:'audio',label:'',ruAns:false,ans:c.en});
+      showType(q, `<div class="qcard"><div class="qlabel">Listening · write the meaning</div><button class="lbig" data-act="promptPlay" aria-label="Play again">${ic('speaker')}</button><p class="sound-status" id="soundStatus" role="status"></p></div>`);
+      return playPrompt(s,q);
+    }
     if (k === 'tf') { const truth = Math.random() < .5, d = truth ? null : distract(c, 1, 'en')[0], q = s.cur = { base: c, kind: 'v', tf: true, sec: k, truth: truth || !d, say: ruOf(c), ans: c.en, label: sec }; q.shown = q.truth ? c.en : d.en;
       sbody.innerHTML = `<div class="qcard"><div class="qlabel">${sec}</div><div class="q-main ru">${ruH(ruOf(c))}</div><div class="q-main en sm" style="margin-top:14px;color:var(--acc2)">${esc(q.shown)}</div></div>`;
       sfoot.innerHTML = `<div class="tf"><button class="gb a" data-act="ttf" data-v="0">False</button><button class="gb g" data-act="ttf" data-v="1">True</button></div>`; return; }
     const q = s.cur = makeQ(c, 'mc'); q.sec = k; q.opts = mcOptions(q, S.mcN); sbody.innerHTML = qCard(q) + optsHtml(q); sfoot.innerHTML = '';
   }
 };
+
+function startTestClock(s) {
+    s.last=s.t0=Date.now();
+    const minutes=s.opts.minutes ?? S.testLimit;
+    if (minutes>0) {
+      s.boxEnd=Date.now()+minutes*60000;
+      const tick=()=>{
+        if (SES!==s || s.fin) return clearInterval(s.iv);
+        if (s.audioHold) return;
+        const left=Math.max(0,Math.ceil((s.boxEnd-Date.now())/1000)); updHead();
+        if (left === 60 && !s.warned) { s.warned = 1; hap('bad'); toast('One minute left', '', 'clock'); }
+        if (!left) { s.expired = true; const q = s.cur, inp = $('#tin'); if (q && !q.done && !q.opts && !q.tf && inp && inp.value && inp.value.trim()) checkWrite(false); toast('Time is up','Unanswered questions count as wrong','clock'); finish(); }      // what is in the box when time runs out is the answer
+      };
+      s.iv=setInterval(tick,250); tick();
+    }
+}
 export function testTF(v) { const s = SES, q = s.cur; if (!q || q.done || !q.tf) return; q.done = true; const ok = v === q.truth; s.ans[s.pos] = { q, ok, you: (v ? 'True' : 'False') + ' for “' + q.shown + '”' }; afterAnswer(q, ok, { silent: true }); }
 const gradeOf = acc => acc >= 90 ? 'A' : acc >= 80 ? 'B' : acc >= 70 ? 'C' : acc >= 60 ? 'D' : 'F';
 
@@ -868,7 +973,16 @@ const SEC_N = { ruen: 'Russian → English', enru: 'English → Russian', listen
 // A class test is stored as a result only when it was handed in or ran out of time; one ended early by the learner is shown, not counted.
 function testDone(s, tot, unans, acc) {
   s.q.forEach((c, i) => { if (!s.ans[i] && CARDS[c.id]) s.missed.set(c.id, c); });      // unanswered words are 'Redo missed' too
-  if (!tot) return; if (s.quit && unans) { s.testNote = ' · ended early, not counted'; return; }
+  if (!testOutcome(s).scored) { s.testNote = ' · ended early, not counted'; return; }
+  // An abandoned test remains practice. Only a submitted or expired
+  // paper contributes to the test-coverage counters.
+  for (const a of s.ans) {
+    const h=a?.h;
+    if (!h?.tracking || !h.trk) continue;
+    h.trk[2].test=true;
+    const {id,skill,topic}=h.tracking, db=evidence();
+    for (const row of [db.cards[id]?.[skill],db.topics[topic]]) if (row) { row[7]++; if (a.ok) row[6]++; }
+  }
   s.T0 = testLesson(s) != null ? clone(META.lessonTests[testLesson(s)]) : null; testStore(s, acc);
   // A review word missed on the paper comes back in tomorrow's review instead of keeping its long interval.
   if (S.srs && S.practiceSrs) s.ans.forEach(a => { const id = a && !a.ok && a.q.base && a.q.base.id, c = id && CARDS[id] && ST.cards[id], d = c && c.d; if (c && bringBack(id)) { a.pull = d; s.pulled = (s.pulled || 0) + 1; } });
@@ -876,7 +990,7 @@ function testDone(s, tot, unans, acc) {
 function testStore(s, acc) {
   const was = s.paper || {}, pass = acc >= 80 ? 1 : 0, perf = acc === 100 && s.right + s.wrong >= 10 ? 1 : 0;
   META.tot.testsPassed = (META.tot.testsPassed || 0) + pass - (was.pass || 0); META.tot.testsPerfect = (META.tot.testsPerfect || 0) + perf - (was.perf || 0); s.paper = { pass, perf };
-  const ln = testLesson(s); if (ln == null) return; const T = Object.assign({ best: 0, n: 0 }, s.T0); T.best = Math.max(T.best, acc); T.last = acc; T.n++; T.at = Date.now(); META.lessonTests[ln] = T; s.testNote = ` · best ${T.best}%`;
+  const ln = testLesson(s); if (ln == null) return; const T = Object.assign({ best: 0, n: 0 }, s.T0); T.best = Math.max(T.best, acc); T.last = acc; T.n++; T.at = Date.now(); T.total=s.total; T.listening=testOutcome(s).listening; T.requested=s.requestedListening; META.lessonTests[ln] = T; s.testNote = ` · best ${T.best}%`;
 }
 // The lesson a paper is stored under: the one it was started for, or the deck's only lesson when it was started from the Study tab.
 const testLesson = s => s.opts.lesson ?? (!s.src && S.lessons.length === 1 && LESSONS().includes(S.lessons[0]) ? S.lessons[0] : null);
@@ -888,7 +1002,7 @@ export function paperOk(i) {
   const L = META.log[h.day]; if (L) L.c++; s.xp += addXP(6);
   if (a.pull) { const c = ST.cards[a.q.base.id]; if (c) { c.d = a.pull; save('cards'); } a.pull = 0; s.pulled--; }
   const tot = s.right + s.wrong, unans = Math.max(0, s.total - tot), acc = Math.round(s.right / Math.max(1, tot + unans) * 100);
-  if (!(s.quit && unans)) testStore(s, acc); save(); paintSum(s); sfx('good'); hap();
+  if (testOutcome(s).scored) testStore(s, acc); save(); paintSum(s); sfx('good'); hap();
 }
 function paperHtml(s) {
   const secs = {}; s.tk.forEach((k, i) => { (secs[k] ??= [0, 0])[1]++; if (s.ans[i]?.ok) secs[k][0]++; });
@@ -898,7 +1012,7 @@ function paperHtml(s) {
     return can ? `<div style="display:flex;align-items:center;gap:6px">${r}<button class="btn s" data-sact="paperOk" data-i="${i}" style="flex:none;padding:6px 10px;font-size:13px">I was right</button></div>` : r;
   };
   const unanswered = s.q.map((c, i) => s.ans[i] ? '' : `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot"></i><span><b class="ru">${ruH(ruOf(c))}</b><small>${esc(c.en)} · ${SEC_N[s.tk[i]]} · unanswered</small></span></button>`).join('');
-  return `<div class="missed"><h2 class="sec"><span>By section</span></h2><div class="grp">${Object.keys(secs).map(k => `<div class="row"><span>${SEC_N[k]}</span><b>${secs[k][0]} / ${secs[k][1]}</b></div>`).join('')}</div>${s.pulled ? `<p class="note" style="margin:8px 4px 0">${s.pulled} missed word${s.pulled > 1 ? 's come' : ' comes'} back in tomorrow’s review.</p>` : ''}<h2 class="sec"><span>Your paper</span></h2><div class="grp">${s.ans.map((a, i) => a ? row(a, i) : '').join('')}${unanswered}</div></div>`;
+  return `<div class="missed"><h2 class="sec"><span>By section</span></h2>${s.requestedListening && !secs.listen ? '<p class="note">Written only · listening unassessed</p>' : ''}${s.total<s.originalTotal ? `<p class="note">${s.originalTotal-s.total} audio items excluded</p>` : ''}<div class="grp">${Object.keys(secs).map(k => `<div class="row"><span>${SEC_N[k]}</span><b>${secs[k][0]} / ${secs[k][1]}</b></div>`).join('')}</div>${s.pulled ? `<p class="note" style="margin:8px 4px 0">${s.pulled} missed word${s.pulled > 1 ? 's come' : ' comes'} back in tomorrow’s review.</p>` : ''}<h2 class="sec"><span>Your paper</span></h2><div class="grp">${s.ans.map((a, i) => a ? row(a, i) : '').join('')}${unanswered}</div></div>`;
 }
 // The summary screen, drawn again when a paper answer is counted as right.
 function paintSum(s) {
@@ -914,13 +1028,13 @@ function paintSum(s) {
   const plan = !!s.opts.today, again = plan ? '' : s.mode === 'review' ? (more ? `<button class="btn p" data-act="again">Keep going</button>` : '') : `<button class="btn p" data-act="again">Again</button>`;
   const redoN = s.mode === 'contrast' ? 0 : [...s.missed.values()].filter(c => CARDS[c.id]).length;
   const back = S.undo && (s.mode === 'review' || s.mode === 'cards') && s.hist.length ? `<button class="btn s fcback" data-act="undo" aria-label="Back to the last card">${ic('undo')}<span>Back</span></button>` : '';
-  sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${back}${redoN && !plan ? `<button class="btn s" data-act="redo">Redo ${redoN} missed</button>` : ''}<button class="btn ${plan ? 'p' : 's'}" ${plan ? 'data-sact="nextStep"' : 'data-act="quit"'}>${plan ? 'Next step' : 'Done'}</button>${again}</div>`;
+  sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${back}${redoN && !plan ? `<button class="btn s" data-act="redo">Redo ${redoN} missed</button>` : ''}<button class="btn ${plan ? 'p' : 's'}" ${plan ? 'data-sact="nextStep"' : 'data-act="quit"'}>${plan ? test && !testOutcome(s).scored ? 'Back to Today' : 'Next step' : 'Done'}</button>${again}</div>`;
 }
 export function closeSession() {
   const s = SES; if (!s) return; streakCheer(s); cursorDone(s);
   clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); wakeOff(s); if (s.mode === 'auto') hfMedia(s, false); s.onClose && s.onClose();
   SES = null; $('#ses').hidden = true; document.body.classList.remove('in-session'); document.body.style.overflow = ''; { const e = $('#ses'); e.style.height = e.style.top = e.style.bottom = ''; } sbody.innerHTML = ''; sfoot.innerHTML = ''; flush(); hooks.refresh(); if (celebQ.length) setTimeout(showCeleb, 300);
-  window.dispatchEvent(new CustomEvent('rc-closed', { detail: { kind: 'cards', today: !!(s.opts && s.opts.today), n: s.right + s.wrong, right: s.right, next: !!s.toNext } }));      // next: 'Next step' was tapped, so Today goes straight on
+  window.dispatchEvent(new CustomEvent('rc-closed', { detail: { kind: 'cards', today: !!(s.opts && s.opts.today), n: s.right + s.wrong, right: s.right, next: !!s.toNext, assessment:s.mode==='test' ? testOutcome(s) : null } }));      // next: 'Next step' was tapped, so Today goes straight on
 }
 // × and Escape. A class test with questions left asks first (and 'Ask before ending a session' asks everywhere); a test ended early is shown, not counted.
 export function quitSession(sure) {

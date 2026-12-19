@@ -103,7 +103,7 @@
 # asp103 | Divided once, or kept dividing | Perfective for one finished act: {разделил}, {добыл}, {замёрз}. Imperfective for a process, a habit or a lasting state. Of a river, a border or a country, both tell how far it reaches: {река тянется} or {протянулась на три тысячи километров}.
 После войны державы {разделили|делить / разделить} остров на две части. = After the war the powers divided the island into two parts.
 Братья всегда {делили|делить / разделить} всё поровну. = The brothers always shared everything equally.
-В прошлом году компания {добыла|добывать / добыть} миллион тонн угля. = Last year the company mined a million tons of coal.
+В прошлом году компания {добыла'|добывать / добыть} миллион тонн угля. = Last year the company mined a million tons of coal.
 Здесь сто лет {добывали|добывать / добыть} золото. = Gold was mined here for a hundred years.
 Ночью река {замёрзла~замерзала|замерзать / замёрзнуть}. = In the night the river froze over.
 Раньше пролив {замерзал|замерзать / замёрзнуть} каждую зиму. = The strait used to freeze every winter.
@@ -118,7 +118,7 @@
 За одну ночь река {замёрзла|замерзать / замёрзнуть}. = In a single night the river froze over.
 Каждую зиму это озеро {замерзало|замерзать / замёрзнуть} в ноябре. = Every winter this lake used to freeze in November.
 Геологи пять лет {добывали|добывать / добыть} здесь руду. = For five years geologists mined ore here.
-В прошлом году компания наконец {добыла|добывать / добыть} первый миллион тонн угля. = Last year the company at last produced its first million tons of coal.
+В прошлом году компания наконец {добыла'|добывать / добыть} первый миллион тонн угля. = Last year the company at last produced its first million tons of coal.
 После долгого спора страны наконец {поделили|делить / поделить} пролив. = After a long dispute the countries finally divided the strait.
 
 # conj103 | Граничит, делю, добуду, замёрзнет, тянется | {Граничить}: {граничит}, {граничат}. {Делить}: {делю}, {делишь}, {делят}. {Добыть}: {добуду}, {добудет}. {Замёрзнуть}: {замёрзну}, {замёрзнет}. {Тянуться}: {тянется}, {тянутся}.

@@ -351,7 +351,8 @@ const sentId = x => x.n + ':' + norm(x.ru).replace(/[^а-я]/g, '').slice(0, 24)
 // When each sentence was last shown, so a round starts with the ones not seen for longest (META.sseen, at most 900 kept).
 function markSeen(x) { const m = META.sseen ??= {}; m[sentId(x)] = Date.now(); const k = Object.keys(m); if (k.length > 900) k.sort((a, b) => m[a] - m[b]).slice(0, k.length - 800).forEach(id => delete m[id]); }
 export async function prepSentences() {
-  if (SENT) return SENT; const [raw, extra] = await Promise.all([loadSentences(), fetch('data/examples.json').then(r => r.json()).catch(() => ({}))]);
+  if (SENT) return SENT; const [raw, extra, senses] = await Promise.all([loadSentences(), fetch('data/examples.json').then(r => r.json()).catch(() => ({})),
+    fetch('data/card-examples.json').then(r=>r.json()).catch(()=>({}))]);
   if (SENT) return SENT;
   SENT = []; SIDX = {}; SENSE = {}; EXTRA = extra || {};
   const posOf = {}; for (const c of Object.values(CARDS)) if (c.t === 'v' && c.pos) posOf[norm(headAcc(c.ru))] ??= c.pos;
@@ -378,7 +379,9 @@ export async function prepSentences() {
   // A card's example: a sentence written for this very card, then a Phrases sentence of its own lesson, then the card's entry in
   // data/examples.json, then a Phrases sentence of the nearest earlier lesson; never one from a later lesson.
   hooks.exampleFor = c => {
-    if (c.t !== 'v' || !SIDX) return null; if (c.ex) return customEx(c);
+    if (c.t !== 'v' || !SIDX) return null;
+    if (Object.hasOwn(senses,c.id)) return senses[c.id];
+    if (c.ex) return customEx(c);
     if (SENSE[c.key]) return asEx(pickFor(c, SENSE[c.key]));
     const key = norm(plain(headAcc(c.ru)) || c.key), cand = (SIDX[key] || []).filter(s => s.n <= c.n && (!s.sense || s.sense === c.key) && fits(c, s)), same = cand.filter(s => s.n === c.n);
     if (same.length) return asEx(pickFor(c, same));

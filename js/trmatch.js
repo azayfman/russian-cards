@@ -9,6 +9,8 @@
 // English also treats as equal: contractions and their full forms (I'm = I am, don't = do not, can't = cannot),
 // number words and digits (twenty-five = 25), and British and American spellings of common words.
 
+import { knownEnglish } from './lexicon.js';
+
 // ---------------------------------------------------------------- normalising
 const EN_FIX = { "can't": 'can not', "won't": 'will not', "shan't": 'shall not', "o'clock": 'oclock', "ma'am": 'madam', "y'all": 'you all' };
 const EN_IS = new Set(['it', 'he', 'she', 'that', 'what', 'who', 'where', 'there', 'here', 'how', 'when', 'why', 'this', 'everything', 'nothing', 'something', 'everyone', 'everybody', 'someone', 'somebody', 'nobody', 'one']);
@@ -188,7 +190,7 @@ function lev(a, b) {
   return p[b.length];
 }
 const TYPO = 1 / 64;                                               // a slip costs almost nothing, so the count of real mistakes stays a whole number
-function slip(x, y) { if (/\d/.test(y) || /\d/.test(x)) return false; const lim = y.length >= 9 ? 2 : y.length >= 5 ? 1 : 0; return lim > 0 && lev(x, y) <= lim; }
+function slip(x, y) { if (knownEnglish(x) || x === y+'s' || y === x+'s' || /\d/.test(y) || /\d/.test(x)) return false; const lim = y.length >= 9 ? 2 : y.length >= 5 ? 1 : 0; return lim > 0 && lev(x, y) <= lim; }
 // The accepted wording closest to the answer. Returns { errs, typos, best } where errs counts whole words wrong, missing or
 // extra, typos counts words with a slip of a letter (only looked for when opts.typo), and best is that wording as text.
 export function nearest(cp, answer, opts = {}) {
@@ -197,7 +199,7 @@ export function nearest(cp, answer, opts = {}) {
   const expand = n => n.x || (n.x = node('alt', perms(n.c).map(p => node('seq', p))));
   function best(n, i, j) {
     let m = memo.get(n.id); if (!m) memo.set(n.id, m = new Map());
-    const key = i * 128 + j; let r = m.get(key); if (r) return r;
+    const key = i * (L + 1) + j; let r = m.get(key); if (r) return r;
     if (n.t === 'tok') {
       if (j === i) r = { c: 1, o: n.raw ? [n.raw] : [] };
       else { let b = 9; for (let k = i; k < j; k++) b = Math.min(b, sub(a[k], n.k)); r = { c: b + (j - i - 1), o: n.raw ? [n.raw] : [] }; }

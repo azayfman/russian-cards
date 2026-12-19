@@ -1,3 +1,4 @@
+import { ownsWriter } from './writer.js';
 // Translation mode: a sentence in one language, typed in the other, in both directions. An answer is right when it matches
 // one of the accepted wordings (js/trmatch.js). The sentences are built into data/tr by tools/build_tr.py: an index that
 // holds every sentence's id by lesson, section and difficulty, and one file per lesson. Progress has its own storage key.
@@ -58,6 +59,7 @@ let saveT = 0, mirT = 0, SETS = {}, OKS = null, SAVED = JSON.stringify(TP);
 // It follows a change by a few seconds, and is written at once when the page is left.
 function mirror(now) { clearTimeout(mirT); mirT = 0; if (now) idbSet('tr', SAVED); else mirT = setTimeout(() => { mirT = 0; idbSet('tr', SAVED); }, 4000); }
 function flush(now) {
+  if (!ownsWriter()) return;
   clearTimeout(saveT); const j = JSON.stringify(TP);
   if (j !== SAVED) { try { localStorage.setItem(KEY, j); SAVED = j; mirror(now === true); } catch (e) { window.dispatchEvent(new CustomEvent('rc-storage-full')); } }
   else if (now === true && mirT) mirror(true);
@@ -405,7 +407,7 @@ export function trHome() {      // the Study screen, after the practice modes
 
 // ---------------------------------------------------------------- sheets
 const segT = (k, l, d, opts) => `<div class="row col"><span>${l}${d ? `<small>${d}</small>` : ''}</span><div class="seg">${opts.map(o => `<button class="${S[k] === o[0] ? 'on' : ''}" data-act="trSet" data-k="${k}" data-v="${o[0]}"${typeof o[0] === 'number' ? ' data-num="1"' : ''}>${o[1]}</button>`).join('')}</div></div>`;
-const typoRow = () => segT('typo', 'Forgive small typos', 'A slip of one letter in a longer word still counts as right', [['off', 'Never'], ['en', 'In English'], ['all', 'Always']]);
+const typoRow = () => segT('typo', 'Forgive small typos', 'Off is strict. A different English course word always needs another try.', [['off', 'Never'], ['en', 'In English'], ['all', 'Always']]);
 function progRow(n) {
   const L = IX.lessons[n];
   return `<div class="row col trprow"><span>${lname(n)} · ${esc(lessonName(n))}<small>${L.n} sentence${L.n > 1 ? 's' : ''} in ${L.secs.length} section${L.secs.length > 1 ? 's' : ''}</small></span>${DIRS.map(d => { const k = Math.min(L.n, seenOf(n + d).size), r = TP.n[n + d]; return `<div class="trbar"><small>${DSHORT[d]}</small><div class="bar"><i style="width:${k / L.n * 100}%"></i></div><em>${k}/${L.n}${r && r[0] + r[1] ? ' · ' + pct(r[0], r[0] + r[1]) + '%' : ''}</em></div>`; }).join('')}</div>`;

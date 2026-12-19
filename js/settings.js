@@ -1,3 +1,4 @@
+import { voiceInfo } from './audio.js';
 // Settings: every switch in the app, grouped, searchable.
 import { $, $$, esc, ic, plain, plural, fmtN, ruH } from './util.js';
 import { S, DEF } from './store.js';
@@ -86,8 +87,9 @@ export const SECTIONS = () => [
     tog('ambience', 'Ambient soundscape', 'Fire, wind, sea, birdsong or a storm under the painting')]), ...dim(S.sfx && S.ambience, [sel('ambKind', 'Soundscape', '', AMBIENCES), rg('ambVol', 'Soundscape volume')]),
     tog('playSilent', 'Play with the silent switch on', 'Otherwise the ring switch mutes the app. On, it pauses music from other apps while a sound plays'), tog('haptics', 'Haptic taps', 'A small tick under your finger')]],
   ['Voice', 'speaker', () => { const vs = ruVoices(); return [
+    tog('localVoiceOnly', 'On-device voices only', esc(voiceInfo()) + '. Network voices may send spoken text to their provider. Recordings still work.'),
     tog('tts', 'Pronunciation', 'Speaker buttons read Russian aloud. Trainers still say the answer after each question'), ...dim(S.tts, [tog('native', 'Native-speaker recordings first', `${audioCount()} words were recorded by Russian speakers; the rest use the device voice`), tog('autoSpeak', 'Speak Russian automatically', 'Whenever the Russian side appears'),
-    rg('rate', 'Device voice speed'), `<div class="row"><span>Device voice<small>${vs.length ? vs.length + ' Russian voice' + (vs.length > 1 ? 's' : '') + ' available' : 'No Russian voice found. Add one in Settings → Accessibility → Spoken Content → Voices'}</small></span><select class="inp" id="s-voice" data-k="voice" aria-label="Voice"><option value="">Automatic</option>${vs.map(v => `<option value="${esc(v.name)}"${S.voice === v.name ? ' selected' : ''}>${esc(v.name)}${v.localService?' · on device':''}</option>`).join('')}</select></div>`,
+    rg('rate', 'Device voice speed'), `<div class="row"><span>Device voice<small>${vs.length ? vs.length + ' Russian voice' + (vs.length > 1 ? 's' : '') + ' available' : 'No Russian voice found. Add one in Settings → Accessibility → Spoken Content → Voices'}</small></span><select class="inp" id="s-voice" data-k="voice" aria-label="Voice"><option value="">Automatic</option>${vs.map(v => `<option value="${esc(v.name)}"${S.voice === v.name ? ' selected' : ''}>${esc(v.name)}${v.localService?' · on device':' · may use network'}</option>`).join('')}</select></div>`,
     act('testVoice', 'Test the voice', 'Says «Здра́вствуйте! Как дела́?»', { icon: 'play' })]), act('audioCredits', 'Who recorded the words', 'Speakers and licenses', { icon: 'mic' })]; }],
   ['Motivation', 'trophy', () => [
     st('goal', 'Daily goal', 'Answers per day, Texts included. A study day ends at 4 am'), tog('streakGoalOnly', 'Streak needs the full goal', 'Off counts any day you study'), tog('freeze', 'Streak freezes', 'You start with one and earn one every 7 days, up to 2 held. Missed days are covered only when you hold a freeze for each of them; otherwise the streak starts again'), tog('quests', 'Daily orders', 'Three small missions a day for bonus XP'),

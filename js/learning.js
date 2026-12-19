@@ -1,8 +1,8 @@
 // Evidence from answers, separate from the card's spaced repetition schedule.
 // A row is [correct, attempts, last attempt, last miss, run, next practice, test hits, test attempts].
 import { META, ST, save } from './store.js';
-import { CARDS, byL } from './data.js';
-import { norm, headword, dayAdd } from './util.js';
+import { CARDS, byL, progressId } from './data.js';
+import { norm, headword, dayAdd, dkey } from './util.js';
 
 export const skills = { read:'Recognition', write:'Production', listen:'Listening', use:'Application' };
 export const evidence = () => META.evidence ??= { cards:{}, topics:{}, pairs:{}, misses:[] };
@@ -58,6 +58,13 @@ export function track(c, skill, ok, {topic, test, other, you, expected, context}
   const previous = { id:skill ? id : null, skill, topic, card:skill && id && db.cards[id]?.[skill], group:topic && db.topics[topic] };
   if (id && skill && !(weak && ok)) {
     const row = db.cards[id] ??= {};
+    const last=row[skill]?.[2];
+    if (!weak && last && at-last >= 18*3600e3 && dkey(last)!==dkey(at)) {
+      const delayed = (db.delayed ??= {})[id] ??= {};
+      const old=delayed[skill];
+      previous.delay={old};
+      delayed[skill]=[(old?.[0]||0)+Number(ok),(old?.[1]||0)+1,at];
+    }
     row[skill] = update(row[skill],ok,at,test,weak);
   }
   if (topic) db.topics[topic] = update(db.topics[topic],ok,at,test,weak);
@@ -96,6 +103,11 @@ export function undoTrack(p) {
     restore(db.cards[p.id],p.skill,p.card);
     if (!Object.keys(db.cards[p.id]).length) delete db.cards[p.id];
   }
+  if (p.delay && db.delayed?.[p.id]) {
+    restore(db.delayed[p.id],p.skill,p.delay.old);
+    if (!Object.keys(db.delayed[p.id]).length) delete db.delayed[p.id];
+    if (!Object.keys(db.delayed).length) delete db.delayed;
+  }
   if (p.topic) restore(db.topics,p.topic,p.group);
   if (p.pair) restore(db.pairs,p.pair,p.pairValue);
   if (p.tids) restore(db.tids ??= {},p.tids[0],p.tids[1]);
@@ -124,9 +136,32 @@ export function mergeEvidence(j) {
       if (!out[key] || r[2]>out[key][2]) out[key]=r;
     }
   };
-  for (const [id,rows] of Object.entries(j.cards || {})) if (Object.hasOwn(CARDS,id)) mergeRows(db.cards[id]??={},rows);
+  for (const [id,rows] of Object.entries(j.cards || {})) {
+    const key = progressId(id);
+    if (!key || !rows || typeof rows !== 'object') continue;
+    const clean = {};
+    for (const skill of Object.keys(skills)) if (Object.hasOwn(rows,skill)) clean[skill] = rows[skill];
+    const into = db.cards[key] || {};
+    mergeRows(into,clean);
+    if (Object.keys(into).length) db.cards[key] = into;
+  }
+  for (const [id,rows] of Object.entries(j.delayed || {})) {
+    const key=progressId(id);
+    if (!key) continue;
+    for (const [skill,r] of Object.entries(rows || {})) {
+      if (!Object.hasOwn(skills,skill) || !Array.isArray(r) || r.length!==3 || !r.every(Number.isFinite) || r[0]<0 || r[1]<r[0]) continue;
+      const target=(db.delayed??={})[key]??={};
+      if (!target[skill] || target[skill][2]<r[2]) target[skill]=r;
+    }
+  }
   mergeRows(db.topics,j.topics);
-  for (const [k,r] of Object.entries(j.pairs || {})) if (k.startsWith('[') && Array.isArray(r) && r.every(Number.isFinite) && r[0]>(db.pairs[k]?.[0]||0)) db.pairs[k]=r;
-  for (const [k,ids] of Object.entries(j.tids || {})) if (!(k in Object.prototype) && Array.isArray(ids)) { const t = db.tids ??= {}; t[k] = [...new Set([...(t[k] || []),...ids.filter(id=>typeof id==='string' && Object.hasOwn(CARDS,id))])].slice(0,15); }
-  if (Array.isArray(j.misses)) db.misses=[...new Map([...db.misses,...j.misses].filter(m=>Number.isFinite(m?.at)).map(m=>[m.at+'|'+m.id+'|'+m.topic+'|'+m.context,m])).values()].sort((a,b)=>b.at-a.at).slice(0,100);
+  for (const [k,r] of Object.entries(j.pairs || {})) {
+    if (!k.startsWith('[') || !Array.isArray(r) || r.length!==4 || !r.every(Number.isFinite)) continue;
+    let ids; try { ids=JSON.parse(k); } catch { continue; }
+    if (!Array.isArray(ids) || ids.length!==2 || !ids.every(progressId)) continue;
+    const key = pairKey(...ids.map(progressId));
+    if (!db.pairs[key] || r[1]>db.pairs[key][1]) db.pairs[key]=r;
+  }
+  for (const [k,ids] of Object.entries(j.tids || {})) if (!(k in Object.prototype) && Array.isArray(ids)) { const t = db.tids ??= {}; t[k] = [...new Set([...(t[k] || []),...ids.map(progressId).filter(Boolean)])].slice(0,15); }
+  if (Array.isArray(j.misses)) db.misses=[...new Map([...db.misses,...j.misses].filter(m=>Number.isFinite(m?.at) && (m.id == null || !!progressId(m.id))).map(m=>m.id ? {...m, id:progressId(m.id)} : m).map(m=>[m.at+'|'+m.id+'|'+m.topic+'|'+m.context,m])).values()].sort((a,b)=>b.at-a.at).slice(0,100);
 }

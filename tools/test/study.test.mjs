@@ -13,7 +13,7 @@ const {norm} = await import('../../js/util.js');
 let voiceUsed;
 globalThis.speechSynthesis={
   getVoices:()=>[{lang:'ru-RU',name:'Remote',localService:false},{lang:'ru-RU',name:'Installed',localService:true}],
-  cancel(){},addEventListener(){},speak(utterance){voiceUsed=utterance.voice;utterance.onend();}
+  cancel(){},addEventListener(){},speak(utterance){voiceUsed=utterance.voice;utterance.onstart?.();utterance.onend();}
 };
 globalThis.SpeechSynthesisUtterance=class {};
 const session = await import('../../js/session.js');
@@ -57,6 +57,11 @@ assert.ok(!srs.lessonQueue([18]).includes(first));
 session.startSession('test',byL[18].slice(0,3),{lesson:18,exam:true,n:3,minutes:1});
 const exam=session.SES;
 assert.deepEqual(exam.tk.slice().sort(),['enru','listen','ruen']);
+assert.ok(exam.preflight && !exam.boxEnd);
+S.native=false;
+await session.soundCheck('full'); await session.soundCheck('begin');
+await new Promise(r=>setTimeout(r,1));
+assert.ok(exam.cur.heard && exam.boxEnd);
 node('#tin').value=exam.cur.ans;
 session.checkWrite(false);
 clearTimeout(exam.timer);

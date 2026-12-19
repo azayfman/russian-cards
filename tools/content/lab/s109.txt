@@ -100,7 +100,7 @@
 За год цены {выросли|расти / вырасти} на десять процентов. = Over the year prices rose by ten percent.
 Цены {росли|расти / вырасти} каждый месяц. = Prices went up every month.
 Банк {снизил|снижать / снизить} ставку по ипотеке. = The bank lowered its mortgage rate.
-Предприниматель {продал|продавать / продать} свою долю в компании. = The entrepreneur sold his share in the company.
+Предприниматель {про'дал|продавать / продать} свою долю в компании. = The entrepreneur sold his share in the company.
 Компании {заключили|заключать / заключить} выгодную сделку. = The companies concluded a profitable deal.
 Она быстро {потратила|тратить / потратить} все сбережения. = She quickly spent all her savings.
 Он всегда {тратил|тратить / потратить} больше, чем зарабатывал. = He always spent more than he earned.

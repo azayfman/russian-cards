@@ -689,3 +689,12 @@ label.btn{cursor:pointer}
 .tstep.done b{color:var(--mute)}
 .tdone{display:flex;align-items:center;justify-content:center;gap:8px;font:700 15px var(--fb);color:var(--good);padding:4px 0 2px}
 .tdone .ic{width:18px;height:18px}
+
+.writer-wait { position:fixed; inset:0; display:grid; align-content:center; justify-items:center; padding:24px; overflow:auto; }
+.writer-wait section { max-width:24rem; }
+.writer-wait p { margin:1rem 0; line-height:1.5 }
+
+.sound-actions { display:grid; gap:10px; margin:16px 0; }
+.qcard .sound-status, .qcard .note { background:#fff7e5; color:#382317; padding:.65rem .85rem; border-radius:12px; font-size:1rem; line-height:1.45; margin-top:.75rem; }
+.qcard .sound-status:empty { display:none; }
+.sound-status .chip { color:inherit; border:1px solid currentColor; background:transparent; margin-top:.5rem; }

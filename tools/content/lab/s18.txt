@@ -215,7 +215,7 @@
 Мы {ужинали|ужинать / поужинать} весь вечер и много говорили. = We spent the whole evening over dinner and talked a lot.
 Друзья {поужинали|ужинать / поужинать} за полчаса и пошли в кино. = The friends had dinner in half an hour and went to the movies.
 Сосед {продавал|продавать / продать} свою машину три месяца. = The neighbor was trying to sell his car for three months.
-Сосед {продал|продавать / продать} свою машину за три дня. = The neighbor sold his car in three days.
+Сосед {про'дал|продавать / продать} свою машину за три дня. = The neighbor sold his car in three days.
 Мы {покупали|покупать / купить} подарки весь день. = We were buying presents all day.
 За один час она {купила|покупать / купить} шубу, сапоги и сумку. = In one hour she bought a fur coat, boots and a bag.
 Он {учился|учиться / научиться} в институте пять лет. = He studied at the institute for five years.

@@ -1,3 +1,4 @@
+import { dictionaryId } from './dictionary-ids.js';
 // Backups and sync: checking a file before anything in it is used, merging it record by record, and the copy kept before a
 // step that replaces or erases progress (so it can be undone). No screen code here: main.js and sync.js ask and report.
 import { dkey, clone } from './util.js';
@@ -27,7 +28,7 @@ export function parseBackup(txt) {
 // Only what this app writes, each value of the kind it expects. Strings that reach the screen are checked here or escaped where drawn.
 export function cleanBackup(j) {
   const now = Date.now(), m = obj(j.meta) ? j.meta : {}, o = { v: 3, cards: {}, custom: [], decks: [], del: [] };
-  for (const id of keysOf(j.cards)) { if (id.length > 200) continue; const r = saneCard(clone(j.cards[id])); if (!r) continue; if (r.m > now) r.m = now; if (r.t > now) r.t = now; o.cards[id] = r; }
+  for (const id of keysOf(j.cards)) { if (id.length > 200 || (id.startsWith('o:') && !dictionaryId(id))) continue; const r = saneCard(clone(j.cards[id])); if (!r) continue; if (r.m > now) r.m = now; if (r.t > now) r.t = now; o.cards[id] = r; }
   o.set = obj(j.set) ? saneSet(j.set) : null;
   o.meta = saneMeta(m, false);
   if (obj(m.evidence)) o.evidence = m.evidence;      // learning.js mergeEvidence checks each row
@@ -49,10 +50,10 @@ export function describe(j) {
   return { cards, custom: (j.custom || []).length, days, reviews: Array.isArray(j.revlog) ? j.revlog.length : null, xp: j.meta?.xp || 0, exported: j.exported ? new Date(j.exported) : null };
 }
 export const describeHere = () => describe({ cards: ST.cards, custom: ST.custom, meta: META });
-export const hasProgress = () => Object.values(ST.cards).some(r => r.s > 0 || r.no || r.st) || ST.custom.length > 0 || META.xp > 0;
+export const hasProgress = () => Object.values(ST.cards).some(r => r.s > 0 || r.no || r.ref || r.st) || ST.custom.length > 0 || META.xp > 0;
 
 // ----- one card from two devices
-const SCHED = ['s', 'd', 'i', 'e', 'r', 'l', 'p', 'S', 'D', 't', 'lg', 'le', 'rs'], NOTES = ['no', 'st', 'fl', 'su'];
+const SCHED = ['s', 'd', 'i', 'e', 'r', 'l', 'p', 'S', 'D', 't', 'lg', 'le', 'rs'], NOTES = ['no', 'ref', 'st', 'fl', 'su'];
 // How much a record's schedule counts, and when it was made. Reviews and resets are real ([2, time]); "mark as known" and a
 // card moved by hand without a review are guesses ([1, time]); a record that only carries a note or a star has no schedule ([0]).
 const weight = c => c.r > 0 ? [2, Math.max(c.t || c.m || 0, c.rs || 0)] : c.rs ? [2, c.rs] : c.s ? [1, c.t || c.m || 0] : [0, 0];

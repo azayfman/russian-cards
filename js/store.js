@@ -1,3 +1,4 @@
+import { ownsWriter, staleWriter } from './writer.js';
 // Settings, progress and persistence. Everything lives on the device:
 // localStorage holds settings and card schedules (read synchronously at start; schedules a record at a time, see keyed()),
 // IndexedDB holds the review log, a second copy of the whole state, and the copy kept for Undo (backup.js).
@@ -5,7 +6,7 @@ import { clone, dkey, DAYMS } from './util.js';
 
 export const DEF = {
   // deck
-  lessons: [18], types: { v: true, c: false, f: false }, status: 'all', cur: 18, revAll: true, extras: false, news: false, subs: true, dedupe: true,
+  lessons: [18], types: { v: true, c: false, f: false }, status: 'all', cur: 18, revAll: true, extras: false, news: false, examNews:false, todayScope:'mixed', subs: true, dedupe: true,
   // look
   theme: 'stanczyk', themeRotate: 'off', themeFavorites: [], themeCycle: [], galleryView: 'grid', cardStyle: 'theme', glass: 1, textSize: 1, ruFont: 'serif', uiDensity: 'cozy', stress: true, stressTint: false, notes: true, tag: true,
   flipAnim: 'flip', stackFx: true, reduceMotion: false, focusMode: false, homeWod: true, homeProg: true, homeQuests: true, homeToday: true, todayMin: 20, homeModes: true, homeTrainers: true, homeTab: 'modes', tabLabels: true, scrim: .5, accent: 'theme', highContrast: false,
@@ -19,7 +20,7 @@ export const DEF = {
   srs: true, algo: 'fsrs', retention: .9, newPerDay: 20, revPerDay: 200, steps: '1 10', relearnSteps: '10', gradIvl: 1, easyIvl: 4, startEase: 250, easyBonus: 130, hardMult: 120, ivlMod: 100, maxIvl: 365,
   lapseMult: 0, leechN: 8, leechAct: 'tag', practiceSrs: true, newOrder: 'book', mixNew: 'mixed', matureIvl: 21, fuzz: true, revOrder: 'due',
   // typing
-  typeDir: 'en', yoEqual: true, ignoreCase: true, ignorePunct: true, typo: 'en', kbd: false, hints: true,
+  typeDir: 'en', yoEqual: true, ignoreCase: true, ignorePunct: true, typo: 'en', localVoiceOnly: false, kbd: false, hints: true,
   // quizzes
   mcN: 4, mcSame: true, listenBy: 'choose', matchPairs: 6, blitzSec: 60, testN: 20, testRuEn: true, testEnRu: true, testListen: true, testMC: false, testTF: false, testLimit: 0,
   caseMode: 'choose', caseSet: 'auto', numMax: 1000, numKind: 'hear', drillN: 15,
@@ -63,7 +64,7 @@ const STATUSES = ['all', 'new', 'learning', 'due', 'mastered', 'prior', 'starred
 export const CHOICES = {
   status: STATUSES, orSt: ['', ...STATUSES], themeRotate: ['off', 'daily', 'open'], galleryView: ['grid', 'list'], cardStyle: ['theme', 'parchment', 'glass', 'ink', 'plain'], ruFont: ['serif', 'sans', 'rubik', 'hand'],
   uiDensity: ['cozy', 'compact'], flipAnim: ['flip', 'fade', 'slide', 'none'], homeTab: ['modes', 'drills'], fxQuality: ['auto', 'low', 'med', 'high'], dir: ['ru', 'en', 'mix'], order: ['shuffle', 'book', 'hard', 'due', 'weak'],
-  algo: ['fsrs', 'sm2'], leechAct: ['tag', 'suspend'], newOrder: ['book', 'random'], mixNew: ['mixed', 'newFirst', 'revFirst'], revOrder: ['due', 'random', 'hard'], typeDir: ['en', 'ru', 'follow'], typo: ['off', 'en', 'all'],
+  todayScope:['mixed','lesson','exam'], algo: ['fsrs', 'sm2'], leechAct: ['tag', 'suspend'], newOrder: ['book', 'random'], mixNew: ['mixed', 'newFirst', 'revFirst'], revOrder: ['due', 'random', 'hard'], typeDir: ['en', 'ru', 'follow'], typo: ['off', 'en', 'all'],
   listenBy: ['choose', 'type'], caseMode: ['choose', 'type'], caseSet: ['auto', 'all'], labScope: ['cur', 'upto', 'pick'], labInput: ['choose', 'type', 'mix', 'adaptive'], labEn: ['always', 'after', 'never'],
   labRule: ['wrong', 'always', 'never'], labQFeed: ['each', 'end'], labGloss: ['never', 'after', 'always'], labAskEn: ['ask', 'always', 'never'], labSrc: ['lesson', 'exam'], src: ['course', 'or'], trDir: ['ru', 'en', 'mix'], trScope: ['cur', 'upto', 'pick'],
 };
@@ -248,13 +249,16 @@ setTimeout(() => { if (!ready && !loadIssue) { ready = true; flush(); } }, 15000
 function storageEvent(ok) { if (ok === !failing) return; failing = !ok; window.dispatchEvent(new CustomEvent(ok ? 'rc-storage-ok' : 'rc-storage-full')); }
 export const storageFailing = () => failing;
 export function save(what) { if (what === 'cards') cardsDirty = true; else if (what === 'both') cardsDirty = mainDirty = true; else mainDirty = true; chg = Date.now(); clearTimeout(saveT); saveT = setTimeout(flush, 350); }
+let revision = rawLS(LSAT);
 export function flush() {
   clearTimeout(saveT);
+  if (!ownsWriter()) return;
+  if (revision !== rawLS(LSAT)) { staleWriter(); return; }
   if (!ready) { if (mainDirty || cardsDirty) saveT = setTimeout(flush, 1000); return; }
   const dirty = mainDirty || cardsDirty; let ok = true;
   if (cardsDirty) try { CJ.write(ST.cards); cardsDirty = false; } catch (e) { ok = false; }
   if (mainDirty) try { writeMain(); mainDirty = false; } catch (e) { ok = false; }
-  if (dirty && ok) try { localStorage.setItem(LSAT, String(chg)); } catch (e) { ok = false; }
+  if (dirty && ok) try { localStorage.setItem(LSAT, String(chg)); revision = String(chg); } catch (e) { ok = false; }
   if (dirty) {
     if (ok) mirror(); else { mirrorNow(); clearTimeout(retryT); retryT = setTimeout(() => { if (mainDirty || cardsDirty) flush(); }, 30000); }
     storageEvent(ok);
@@ -274,7 +278,7 @@ function writeMain() {
 export const MIRROR = {};
 let mirrorT = 0, mirrored = -1, mirrorLast = 0;
 export function mirrorNow() {
-  clearTimeout(mirrorT); mirrorT = 0; mirrorLast = Date.now(); if (!ready) return Promise.resolve(false);
+  clearTimeout(mirrorT); mirrorT = 0; mirrorLast = Date.now(); if (!ready || !ownsWriter() || revision !== rawLS(LSAT)) return Promise.resolve(false);
   let s; try { const parts = {}; for (const k in MIRROR) try { parts[k] = MIRROR[k](); } catch (e) { } s = JSON.stringify({ ...ST, at: chg, parts }); } catch (e) { return Promise.resolve(false); }
   const at = mirrored = chg; return idbSet('state', s).then(ok => { if (!ok && mirrored === at) mirrored = -1; return ok; });
 }
@@ -353,6 +357,7 @@ export async function clearLog() { await flushLog(); for (const k of await idbKe
 export function saneCard(r) {
   if (!r || typeof r !== 'object' || Array.isArray(r) || typeof r.s !== 'number' || !isFinite(r.s)) return null;
   for (const k of ['d', 'i', 'e', 'r', 'l', 'p', 't', 'm', 'S', 'D', 'lg', 'rs']) if (k in r && (typeof r[k] !== 'number' || !isFinite(r[k]))) delete r[k];
+  if (typeof r.ref==='string') r.ref=r.ref.slice(0,180); else delete r.ref;
   if (r.fl != null && ![1, 2, 3, 4].includes(r.fl)) delete r.fl; if (r.no != null && typeof r.no !== 'string') delete r.no;
   for (const k of ['st', 'su', 'le']) if (k in r && r[k] !== 1) { if (r[k]) r[k] = 1; else delete r[k]; }
   if ('ft' in r) { const f = nums(r.ft); if (Object.keys(f).length) r.ft = f; else delete r.ft; }

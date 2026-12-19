@@ -30,10 +30,10 @@ export const hintKind = h => !h ? '' : / \/ /.test(h) ? 'pair' : /[A-Za-z0-9→�
 
 // Two sentences that show a grammar point. Each point names its pair explicitly: a prefix match gave 'gender' the genitive and 'dates' the dative.
 const EX = {
-  place:['Где? Place takes the prepositional here. Куда? A destination takes the accusative.','Мы живём в большо́м го́роде.','Мы е́дем в большо́й го́род.'],
+  place:['With в or на, где? asks for location (prepositional) and куда? for destination (accusative). For movement toward a person, use к + dative.','Мы живём в большо́м го́роде.','Мы е́дем в большо́й го́род.'],
   net:['Есть introduces what is present. Нет requires the genitive of what is absent.','У меня́ есть су́мка.','У меня́ нет су́мки.'],
   amount:['After много, мало, несколько and сколько a noun takes the genitive: plural if you can count it, singular if you cannot.','У нас мно́го книг.','У нас ма́ло вре́мени.'],
-  num:['After два, три and четыре the noun takes the genitive singular. From пять on it takes the genitive plural.','Сейча́с два часа́.','Сейча́с пять часо́в.'],
+  num:['When counting, use nominative singular after a final 1, genitive singular after 2–4, and genitive plural after 0 or 5–9. Endings 11–14 always take genitive plural.','Сейча́с два часа́.','Сейча́с пять часо́в.'],
   part:['After a container or a measure (стакан, бутылка, пачка) the contents take the genitive.','Я пью молоко́.','Я хочу́ стака́н молока́.'],
   of:['Of what, or whose: the second noun takes the genitive.','Э́то ро́та.','Э́то команди́р ро́ты.'],
   genprep:['After до, после, из, от, у, около, без and для the noun takes the genitive.','Э́то рабо́та.','По́сле рабо́ты я иду́ домо́й.'],

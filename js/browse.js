@@ -129,6 +129,19 @@ export function tableFor(c, dict) {
 }
 let CARDMORE = false;      // the schedule fold stays as it was left, from card to card
 export function markOpen(id) { OPEN = id || null; for (const r of document.querySelectorAll('#v-cards .crow')) r.classList.toggle('sel', !!id && r.dataset.id === id); }
+function sourceNote(c,ex,st) {
+  if (c.custom || c.t!=='v' || c.o) return '';
+  if (c.news) return '<p class="note">Supplement · app-authored news vocabulary</p>';
+  const index=byL[c.n]?.indexOf(c) ?? -1;
+  const group=c.k===2?'Additional list':c.k===1?'Sub-entry':'Course list';
+  const example=ex ? ex.length>=4 ? (ex[3]?'Lesson translation · '+esc(ex[3]):'App-authored example') : 'Practice example' : '';
+  return `<details class="more"><summary>${group}${index>=0?' · row '+(index+1):''} · Source</summary>
+    <p class="note">${example}${example?' · ':''}Course build ${esc(D.built)}. List numbers refer to the app.</p>
+    ${c.n===101 && c.id.includes('вид на жительство')?'<p class="note">This entry occurs twice in the list. Both rows are retained for comparison with the book.</p>':''}
+    <label>My textbook reference<input class="inp" id="courseRef" maxlength="180" data-id="${esc(c.id)}" value="${esc(st.ref||'')}" placeholder="Book, edition, printed page, PDF page"></label>
+    <p class="note">Saved with your progress, including backups and optional sync.</p>
+    </details>`;
+}
 export async function openCard(id, keepScroll, o = {}) {      // o.dock: tapped in the Cards list, so on a wide screen it opens beside it
   const c = CARDS[id]; if (!c) return; flushNote(); const s = ST.cards[id] || {}, k = stat(id), y = keepScroll ? $('#sp').scrollTop : 0;
   const say = sayOf(c), native = !!audioFor(say);
@@ -138,13 +151,14 @@ export async function openCard(id, keepScroll, o = {}) {      // o.dock: tapped 
     return `${sheetHead((c.custom || c.n === OR_N ? esc(lessonName(c.n)) : c.n >= THEM0 ? 'Thematic ' + (c.n - 100) : 'Lesson ' + c.n) + ' · ' + (c.news ? 'news word' : c.k === 2 ? 'come across' : c.t === 'v' ? posName(c.pos) : 'verb'))}
     <div class="panel" style="text-align:center;padding-top:22px"><div class="big ru" style="font-size:34px">${ruH(c.t === 'f' ? PRON[c.i] + ' ' + c.f : ruOf(c))}</div><div style="font:500 17px/1.35 var(--fb);color:var(--mute);margin-top:8px">${esc(c.en)}${c.t !== 'v' ? ' · ' + (c.vb.a === 'pf' ? 'perfective' : 'imperfective') : ''}</div>
      <div class="quick" style="justify-content:center;margin-top:14px"><button class="chip" data-act="say" data-say="${esc(say)}" data-force="1">${ic('speaker')}Listen</button><button class="chip" data-act="say" data-say="${esc(say)}" data-force="1" data-rate=".6">Slowly</button><button class="chip icon${s.st ? ' on' : ''}" data-act="cstar" data-id="${esc(id)}" aria-label="${s.st ? 'Starred' : 'Star'}" aria-pressed="${!!s.st}">${ic('star')}</button><button class="chip icon${s.fl ? ' on' : ''}" data-act="cflag" data-id="${esc(id)}" aria-label="${s.fl ? FLAGS[s.fl][0] + ' flag' : 'Flag'}" ${s.fl ? `style="background:${FLAGS[s.fl][1]};color:#fff"` : ''}>${ic('flag')}</button></div>
-     <p class="note" style="margin-top:10px">${native ? 'Recorded by a native speaker' : 'Spoken by the device voice'}${c.seen && c.seen.length ? ' · came up in ' + c.seen.map(lessonShort).join(', ') : ''}</p></div>
+     <p class="note" style="margin-top:10px">${native && S.native ? 'Native recording available' : 'Uses the device voice'}${c.seen && c.seen.length ? ' · came up in ' + c.seen.map(lessonShort).join(', ') : ''}</p></div>
     ${c.n === OR_N ? orCardInfo(c) : ''}
     ${c.t !== 'v' ? `<div class="mod">Forms</div><div class="panel">${verbTable(c.vb)}</div>` : ''}
     ${verbs.map(v => `<div class="mod"><span><span class="ru" style="text-transform:none;letter-spacing:0;font-size:15px">${ruH(D.verbs[v].i)}</span><span style="text-transform:none;letter-spacing:0;font-weight:500"> · ${aspName(D.verbs[v].a)}</span></span><button data-act="card" data-id="c:${esc(v)}">Open</button></div><div class="panel">${verbTable(D.verbs[v])}</div>`).join('')}
     ${nd ? `<div class="mod">Declension</div><div class="panel">${nounTable(nd)}</div>` : ''}${ad ? `<div class="mod">Forms</div><div class="panel" style="overflow-x:auto">${adjTable(ad)}</div>` : ''}
     ${ex || c.ex ? `<div class="mod">Example</div><div class="panel"><div class="ru" style="font:600 19px/1.35 var(--fr)">${ruH(ex ? ex[0] : c.ex)}</div><div style="color:var(--mute);margin-top:4px">${esc(ex ? ex[1] : c.exEn || '')}</div><button class="chip" style="margin-top:10px" data-act="say" data-say="${esc(ex ? ex[0] : c.ex)}" data-force="1">${ic('speaker')}Listen</button></div>` : ''}
     ${c.custom ? `<div class="quick" style="margin-top:14px"><button class="chip" data-act="cedit" data-id="${esc(id)}">${ic('pencil')}Edit</button><button class="chip" data-act="cdel" data-id="${esc(id)}">${ic('trash')}Delete</button></div>` : ''}
+    ${sourceNote(c,ex,s)}
     <div class="mod">My note</div><textarea class="inp" id="cnote" data-id="${esc(id)}" placeholder="A mnemonic, an example, anything that helps. It shows on the back of the card.">${esc(s.no || '')}</textarea>
     <details class="more"${CARDMORE ? ' open' : ''} data-sact="cmore"><summary><span><i class="dot ${k}" style="display:inline-block;margin-right:8px;vertical-align:0"></i>${SN[k] || 'New'}${s.su ? ' · suspended' : ''} · schedule and skills</span></summary>
     ${skillPanel(c)}<div class="mod">Schedule</div><p class="note" style="margin-top:0">${cardInfo(id)}</p><div id="chist" data-id="${esc(id)}"></div>
@@ -155,7 +169,7 @@ export async function openCard(id, keepScroll, o = {}) {      // o.dock: tapped 
   if (keepScroll) $('#sp').scrollTop = y;
   if (isDocked()) { if (keepScroll && !SES) hooks.refresh(); markOpen(id); }      // beside the list: its dot follows a star or a reset, and the open card is marked in it
   history(id);
-  if (!DICT && c.lem) { await loadDict(); const n = $('#cnote'); if (n && n.dataset.id === id) { const yy = $('#sp').scrollTop, typing = document.activeElement === n, at = n.selectionStart; flushNote(); sheetUpdate(html()); $('#sp').scrollTop = yy; history(id); if (typing) { const m = $('#cnote'); m.focus(); try { m.setSelectionRange(at, at); } catch (e) { } } } }
+  if (!DICT && c.lem) { await loadDict(); const n = $('#cnote'); if (n && n.dataset.id === id && document.activeElement?.id!=='courseRef') { const yy = $('#sp').scrollTop, typing = document.activeElement === n, at = n.selectionStart; flushNote(); sheetUpdate(html()); $('#sp').scrollTop = yy; history(id); if (typing) { const m = $('#cnote'); m.focus(); try { m.setSelectionRange(at, at); } catch (e) { } } } }
 }
 
 // ----- your own cards

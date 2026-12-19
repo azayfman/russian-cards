@@ -74,14 +74,43 @@ def guess(word, pos):               # endings for a word the tables lack (гос
     return set()
 PREPS = {'в', 'во', 'на', 'с', 'со', 'к', 'ко', 'у', 'о', 'об', 'от', 'из', 'за', 'по', 'до', 'для', 'без', 'при', 'про', 'под', 'над', 'перед', 'через', 'между', 'после', 'возле', 'около', 'вокруг', 'среди', 'против'}
 
-def build_examples():
+def sense_examples():
+    """Link a sentence to the card ID, not to an accent-folded headword.
+    Each source is either an authored pair or a lesson-local Translation ID.
+    A broken reference or gap must fail the build rather than leave a blank."""
+    course = json.load(io.open('data/course.json',encoding='utf-8'))
+    ids, by_lesson, out = set(), {}, {}
+    for lesson,rows in course['vocab'].items():
+        for i,row in enumerate(rows):
+            cid = 'v:' + lesson + ':' + row[0].replace(ACU,'')
+            if cid in ids: cid += '#' + str(i)
+            ids.add(cid)
+    refs = json.load(io.open('tools/content/card-examples.json',encoding='utf-8'))
+    for cid,ref,target,*authored in refs:
+        if cid not in ids or cid in out: raise ValueError('Unknown or repeated example card: '+cid)
+        lesson = cid.split(':')[1]
+        if ref:
+            if lesson not in by_lesson:
+                with io.open('data/tr/t'+lesson+'.json',encoding='utf-8') as src:
+                    by_lesson[lesson] = {r[0]:r[2:4] for r in json.load(src)['items']}
+            ru,en = by_lesson[lesson][ref]
+        else:
+            ru,en = authored
+        if not re.search(r'(?<![\ẃ-])'+re.escape(target)+r'(?![\ẃ-])',ru) or ru.strip('.?!')==target:
+            raise ValueError('Invalid example gap: '+cid+' / '+target+' / '+ru)
+        out[cid] = [ru,en,target,ref]
+    return out
+
+def build_examples(senses):
     course = json.load(io.open('data/course.json', encoding='utf-8')); dic = json.load(io.open('data/dict.json', encoding='utf-8'))
     # the cards, as js/data.js indexData makes them: official words, then "come across" words that are no official card (the same
     # Russian, or the same headword with an English that shares a word: officialFor). A card with its own example (x.ex) shows that.
     cards, official, by_head, xcards = [], {}, {}, {}
     for n in sorted(course['vocab'], key=int):
-        for r in course['vocab'][n]:
-            c = {'n': int(n), 'ru': r[0], 'en': r[1], 'x': (r[4] if len(r) > 4 else None) or {}, 'k': r[2] or 0, 'pos': r[3]}; cards.append(c)
+        for i,r in enumerate(course['vocab'][n]):
+            cid = 'v:'+n+':'+r[0].replace(ACU,'')
+            if normal(r[0]) in official and any(x.get('id')==cid for x in official[normal(r[0])]): cid += '#'+str(i)
+            c = {'n': int(n), 'ru': r[0], 'en': r[1], 'x': (r[4] if len(r) > 4 else None) or {}, 'k': r[2] or 0, 'pos': r[3]}; cards.append(c); c['id'] = cid
             official.setdefault(normal(r[0]), []).append(c); by_head.setdefault(normal(headword(r[0])), []).append(c)
     def official_for(key, ru, en):
         same = official.get(key, []); near = same + [c for c in by_head.get(normal(headword(ru)), []) if c not in same]
@@ -217,8 +246,11 @@ def build_examples():
         if best:
             _, i, target = best; s = sents[i]; used[(n, i)] = used.get((n, i), 0) + 1; tag_used[(n, s['tag'])] = tag_used.get((n, s['tag']), 0) + 1
             examples[ek] = [s['ru'], s['en'], target] if target else [s['ru'], s['en']]
+    # Remove a fallback only if no other card still uses that key.
+    used_keys = {str(c['n'])+':'+c['key'] for c in cards if c.get('id') not in senses}
+    examples = {k:v for k,v in examples.items() if k in used_keys}
     for c in cards:                 # official cards per lesson: how many have an example here or in Phrases
-        if c['k'] != 2: r = report.setdefault(c['n'], [0, 0]); r[0] += 1; r[1] += bool(c['x'].get('ex')) or c['key'] in sidx or str(c['n']) + ':' + c['key'] in examples
+        if c['k'] != 2: r = report.setdefault(c['n'], [0, 0]); r[0] += 1; r[1] += c.get('id') in senses or bool(c['x'].get('ex')) or c['key'] in sidx or str(c['n']) + ':' + c['key'] in examples
     return examples, report
 
 import sys
@@ -228,11 +260,46 @@ def put(path, text):
         if not os.path.exists(path) or io.open(path, encoding='utf-8', newline='').read() != text: STALE.append(path)
     else:
         with io.open(path, 'w', encoding='utf-8', newline='\n') as out: out.write(text)
-examples, ex_report = build_examples()
+senses = sense_examples()
+put('data/card-examples.json',json.dumps(senses, ensure_ascii=False, separators=(',', ':')))
+examples, ex_report = build_examples(senses)
 put('data/examples.json', json.dumps(examples, ensure_ascii=False, separators=(',', ':')))
 print('examples: %d of %d official cards have one (%d from here); per lesson: %s' % (sum(r[1] for r in ex_report.values()),
       sum(r[0] for r in ex_report.values()), len(examples), ' '.join('L%d %d/%d' % (n, r[1], r[0]) for n, r in sorted(ex_report.items()))))
 # ----- end of examples
+
+# A typed word which exists elsewhere in the course is a possible change of
+# meaning. Never silently turn it into a different English word by distance.
+words = set('horse house skirt shirt desert dessert affect effect accept except whether weather lose loose quiet quite thought though through'.split())
+with open('data/course.json',encoding='utf-8') as f:
+    course = json.load(f)
+for group in ('vocab','extra','news'):
+    for rows in course.get(group,{}).values():
+        for row in rows:
+            words.update(re.findall('[a-z]+', row[1].lower()))
+for path in files('data/tr',('.json',)):
+    with open(path,encoding='utf-8') as f:
+        for row in json.load(f).get('items',[]):
+            words.update(re.findall('[a-z]+', ' '.join([row[3],*(row[5] or [])]).lower()))
+put('js/lexicon.js', "// Generated by tools/build_site.py from English course glosses and translations.\n"
+    "const words = new Set('" + ' '.join(sorted(words)) + "'.split(' '));\n"
+    "export const knownEnglish = word => words.has(word.toLowerCase());\n")
+
+# OpenRussian.org (CC BY-SA 4.0), membership only. The 90,000 Dictionary
+# entries load in chunks and live on CARDS' prototype. A backup must be
+# verifiable before any chunk has been opened.
+or_ids = {row[0] for path in files('data/or',('.json',)) if '/w' in path
+          for row in json.load(open(path, encoding='utf-8'))['w']}
+bits = bytearray(max(or_ids,default=0)//8+1)
+for n in or_ids:
+    bits[n//8] |= 1 << (n%8)
+put('js/dictionary-ids.js', "// Generated by tools/build_site.py. OpenRussian.org, CC BY-SA 4.0.\n"
+    "const mask = '" + bits.hex() + "';\n"
+    "export function dictionaryId(id) {\n"
+    "  if (typeof id !== 'string' || !/^o:[1-9][0-9]{0,8}$/.test(id)) return false;\n"
+    "  const n = Number(id.slice(2)), i = (n >> 3)*2;\n"
+    "  return !!(parseInt(mask.slice(i,i+2),16) & (1 << (n & 7)));\n"
+    "}\n")
 
 core = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']
 core += files('splash', ('.jpg',))

@@ -1,3 +1,4 @@
+import { dictionaryId } from './dictionary-ids.js';
 // Course data: lessons, vocabulary, verbs, the dictionary tables and the recording index.
 import { plain, norm, headword, sayClean, recKeys } from './util.js';
 import { ST, S, META, save } from './store.js';
@@ -10,6 +11,17 @@ export const byLn = {};                 // thematic unit -> news words for the D
 export const verbHome = {};             // infinitive -> first lesson
 export const byKey = {};                // normalised Russian -> [cards]
 export const ALIAS = {};                // old card id -> new id: a corrected entry, or a come-across word that is now an official card
+// Accept a current ID or a known historical alias, never a prototype property.
+export function progressId(id) {
+  if (typeof id !== 'string') return null;
+  if (id.startsWith('o:')) return dictionaryId(id) ? id : null;
+  for (let i=0;i<10;i++) {
+    if (Object.hasOwn(CARDS,id)) return id;
+    if (!Object.hasOwn(ALIAS,id)) break;
+    id = ALIAS[id];
+  }
+  return null;
+}
 export let AUDIO = { w: {}, credits: [] };
 export let DICT = null;
 export const PRON = ['я', 'ты', 'он / она', 'мы', 'вы', 'они'], PSAY = ['я', 'ты', 'он', 'мы', 'вы', 'они'];
@@ -138,6 +150,11 @@ export function deckCards(sel, opts = {}) {
   }
   return opts.filter ? out.filter(opts.filter) : out;
 }
+// Only the explicit test setting expands course tests. The deck's news and
+// extra-word switches apply to free practice, not to a classroom paper.
+export const examCards = (n, news = S.examNews) => deckCards({
+  lessons: REV(n) || [n], types: { v:true }, extras:false, news:!!news
+}, {filter:c=>!ST.cards[c.id]?.su});
 export const lessonCards = (n, types) => deckCards({ lessons: [n], types: types || S.types });
 export const lessonAll = n => deckCards({ lessons: [n], types: { v: true, c: false, f: false }, extras: true, subs: true });
 

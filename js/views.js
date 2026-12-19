@@ -21,7 +21,8 @@ export const PRIOR = 'color-mix(in srgb,var(--good) 32%,transparent)';
 const seg3 = (o, t) => `<div class="seg3"><i class="m" style="width:${o.mature / t * 100}%"></i><i class="y" style="width:${o.young / t * 100}%"></i><i class="l" style="width:${o.learning / t * 100}%"></i><i style="width:${(o.prior || 0) / t * 100}%;background:${PRIOR}"></i></div>`;
 const knownTxt = (o, t) => o.prior ? ' · ' + pct(o.prior, t) + '% known before' : '';
 // The words a lesson's test covers, the same in every view: its vocabulary (a review lesson's lessons together), no extras, nothing suspended.
-export const examCards = n => deckCards({ lessons: REV(n) || [n], types: { v: true, c: false, f: false }, extras: false, news: false }).filter(c => !ST.cards[c.id]?.su);
+import { examCards } from './data.js';
+export { examCards };
 const statusName = () => (STATUS.find(x => x[0] === S.status) || [])[1];
 export function rangeText(L) {
   const th = L.filter(n => n >= THEM0 && !isCustom(n)).sort((a, b) => a - b); L = L.filter(n => n > 0 && n < THEM0).sort((a, b) => a - b); const r = [];

@@ -1,3 +1,4 @@
+import { soundCheck, playPrompt, omitAudio } from './session.js';
 // Start-up and every tap handler.
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, DAYMS, dstart, plain, fmtN, plural, norm, headword } from './util.js';
 import { ST, S, META, setExamDate, DEF, save, flush, setS, logDay, resetSettings, restoreNewer, storageFailing, storageUse, persist, persisted, MIRROR } from './store.js';
@@ -238,6 +239,9 @@ const ACT = {
   },
   step(el) { const k = el.dataset.k, sp = SPEC[k] || [1, 300, 1], v = clamp(S[k] + (+el.dataset.d) * sp[2], sp[0], sp[1]); if (v === S[k]) { hap('bad'); sfx('err'); return; } setS(k, v); if (SES && !SES.fin && RESTART_KEYS.has(k)) SES.restartOnClose = true; $$('#o-' + k).forEach(o => o.textContent = stepTxt(k, sp, v)); sfx('step'); hap(); },
   setSec(el) { sectionSheet(+el.dataset.i); offlineRow(); },
+  soundCheck(el) { return soundCheck(el.dataset.mode); },
+  promptPlay(el) { return playPrompt(SES,SES?.cur,+el.dataset.rate || 1); },
+  omitAudio() { omitAudio(); },
   testVoice() { speak('Здра́вствуйте! Как дела́?', { force: true, tts: true }); if (noRuVoice()) toast('No Russian voice found', 'Add one in Settings → Accessibility → Spoken Content → Voices', 'info'); },
   testSounds() { if (S.focusMode) { toast('Focus mode is on', 'It mutes the interface sounds', 'info'); return; } if (!S.sfx) { toast('Sound is off', 'Turn on Sound above', 'info'); return; } if (Date.now() < (ACT.testSounds.until || 0)) return; ACT.testSounds.until = Date.now() + 13 * 520; const seq = ['tap', 'on', 'off', 'flip', 'good', 'easy', 'hard', 'again', 'wrong', 'pop', 'combo', 'ach', 'done']; seq.forEach((n, i) => setTimeout(() => sfx(n, i), i * 520)); },
   audioCredits() { creditsSheet(); },
@@ -295,7 +299,10 @@ function onSet(k) {
 let lastTap = { t: 0, layer: '' };
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'), layer = e.target.closest && e.target.closest('#ses,#lab,#sheet,#modal') ? e.target.closest('#ses,#lab,#sheet,#modal').id : 'page', now = Date.now();
-  if (now - lastTap.t < 350 && layer !== lastTap.layer && layer !== 'page') return; lastTap = { t: now, layer };
+  // Suppress only a duplicate touch landing in the same spot after a
+  // transition. A distinct button or keyboard activation is intentional.
+  if (e.detail>1 && now-lastTap.t<180 && layer!==lastTap.layer && Math.abs(e.clientX-lastTap.x)<8 && Math.abs(e.clientY-lastTap.y)<8) return;
+  lastTap = { t:now, layer, x:e.clientX, y:e.clientY };
   if (el) { if (el.disabled) return; const f = ACT[el.dataset.act]; if (f) { if (!el.closest('#ses,#lab,.row,.seg,.step,.tcard,.gb,.opt,.mt,.tl,.sy,.kbd,#tabs,.chip') && !['closeModal', 'quit', 'cont'].includes(el.dataset.act)) sfx('tap'); f(el, e); return; } }
   if (e.target.id === 'sheet') { if (!$('#spc [data-act=wgo]')) closeSheet(); return; }      // a stray tap beside the welcome does not lose it
   if (e.target.closest('[data-no-flip]')) return;
@@ -307,6 +314,7 @@ document.addEventListener('input', e => {
   if (t.id === 'brq') { BR.q = t.value; BR.limit = 60; clearTimeout(brT); brT = setTimeout(brRows, 110); if (!DICT && /[а-яё]/i.test(t.value)) loadDict().then(() => { if (TAB === 'cards' && BR.q.trim()) brRows(); }).catch(() => { }); }      // книги, детской: the noun and adjective forms come with the dictionary
   else if (t.id === 'setq') settingsSearch(t.value);
   else if (t.type === 'range' && t.dataset.k) { const k = t.dataset.k, v = +t.value; setS(k, v); const o = $('#o-' + k); if (o && SPEC[k]) { o.textContent = SPEC[k][3](v); t.setAttribute('aria-valuetext', o.textContent); } if (k === 'vol') sfx('slide'); if (['scrim', 'fxIntensity', 'fxDensity', 'ambVol'].includes(k)) { applySettings(); } }
+  else if (t.id==='courseRef' && CARDS[t.dataset.id]) patchCard(t.dataset.id,{ref:t.value.trim().slice(0,180) || null});
   else if (t.id === 'cnote') { clearTimeout(t._t); t._t = setTimeout(() => patchCard(t.dataset.id, { no: t.value.trim() || null }), 400); }
   else if (t.classList.contains('tin') && !t.readOnly) sfx('key');
 });

@@ -185,7 +185,7 @@ try { loadVoices(); speechSynthesis.addEventListener('voiceschanged', loadVoices
 export const ruVoices = () => { if (!VOICES.length) loadVoices(); return VOICES.filter(v => /^ru/i.test(v.lang)); };
 const usableVoices = voices => {
   const local = voices.filter(v => v.localService);
-  return navigator.onLine===false && local.length ? local : voices;
+  return S.localVoiceOnly || navigator.onLine===false ? local : voices;
 };
 // Automatic picks the best voice installed: Premium, then Enhanced, then on the device, then Russian from Russia.
 const voiceRank = v => { const id = v.name + ' ' + (v.voiceURI || ''); return (/premium/i.test(id) ? 0 : /enhanced|siri/i.test(id) ? 4 : 8) + (v.localService ? 0 : 2) + (/^ru[-_]RU/i.test(v.lang) ? 0 : 1); };
@@ -193,7 +193,12 @@ const ruVoice = () => {
   const voices=usableVoices(ruVoices());
   return voices.find(v=>v.name===S.voice) || voices.find(v=>v.voiceURI===S.voice) || voices.slice().sort((a,b)=>voiceRank(a)-voiceRank(b))[0];
 };
-export const noRuVoice = () => !hasSynth || (VOICES.length > 0 && !ruVoices().length);
+export const noRuVoice = () => !hasSynth || ((S.localVoiceOnly || navigator.onLine===false || VOICES.length>0) && !ruVoice());
+export function voiceInfo() {
+  const v = ruVoice();
+  if (!v) return noRuVoice() ? 'No usable Russian voice' : 'Device default · locality unknown';
+  return v.name + (v.localService ? ' · on device' : ' · may use the network');
+}
 const bufCache = new Map(); let curSrc = null, curEl = null, speakTok = 0;
 async function getBuf(url) {
   if (bufCache.has(url)) return bufCache.get(url);
@@ -202,7 +207,7 @@ async function getBuf(url) {
   try { return await p; } catch (e) { bufCache.delete(url); throw e; }
 }
 // The recordings that say a text: the whole entry, or each form of a pair in turn. null: the device voice says it.
-const recUrls = text => { const w = DATA.AUDIO.w, ks = recKeys(text, k => !!w[k]); return ks && ks.map(k => 'audio/w/' + w[k][0] + '.mp3'); };
+export const recUrls = text => { const w = DATA.AUDIO.w, ks = recKeys(text, k => !!w[k]); return ks && ks.map(k => 'audio/w/' + w[k][0] + '.mp3'); };
 export const hasNative = text => !!recUrls(text);
 // English is read as written: only the brackets go. The Russian cleaner would cut 'only', 'case' and 'sing' as grammar labels.
 const sayEn = t => String(t ?? '').replace(/\u0301/g, '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/…|\.\.\./g, ', ').replace(/\s*\/\s*/g, ', ')
@@ -211,19 +216,22 @@ const sayEn = t => String(t ?? '').replace(/\u0301/g, '').replace(/\([^)]*\)|\[[
 const sayPassage = t => plain(t).replace(/[()\[\]]/g, ', ').replace(/\s+([,.!?;:])/g, '$1').replace(/,\s*([,.!?;:])/g, '$1').replace(/([!?.…])\s*,/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,]+/, '').trim();
 // Speak Russian (or English) text. Resolves when the audio ends. o: {force, lang, rate, pitch, tts (skip recordings), onstart, max (ms to wait for a long text)}
 export function speak(text, o = {}) {
-  if (!S.tts && !o.force) return Promise.resolve();
-  const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru'), t = isRu ? (o.passage ? sayPassage(text) : sayClean(text)) : sayEn(text); if (!t) return Promise.resolve();
+  if (!S.tts && !o.force) return Promise.resolve(false);
+  const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru'), t = isRu ? (o.passage ? sayPassage(text) : sayClean(text)) : sayEn(text); if (!t) return Promise.resolve(false);
   const tok = ++speakTok; stopSpeak(true);
-  const urls = isRu && S.native && !o.tts ? recUrls(text) : null;
-  if (urls && actx()) {
+  const urls = isRu && (S.native || o.recordingsOnly) && !o.tts ? recUrls(text) : null;
+  if (o.recordingsOnly && !urls) return Promise.resolve(false);
+  if (urls && (actx() || typeof Audio !== 'undefined')) {
     let started = false; const os = { ...o, onstart: () => { if (!started) { started = true; o.onstart && o.onstart(); } } };
     return (async () => {
       try { for (let i = 0; i < urls.length && tok === speakTok; i++) { if (i) await wait(280); if (tok === speakTok) await playRec(urls[i], os, tok); } }       // a pair: a breath between the forms
-      catch (e) { if (tok === speakTok) await tts(t, lang, o); }
-      if (!wantsCtx()) idle();
+      catch (e) { return !o.recordingsOnly && tok === speakTok && tts(t, lang, o); }
+      finally { if (AC && !wantsCtx()) idle(); }
+      return tok === speakTok && started;
     })();
   }
-  return tts(t, lang, o);
+  if (o.recordingsOnly) return Promise.resolve(false);
+  return tts(t, lang, o).then(ok=>!!ok && tok === speakTok);
 }
 // One recording. Through the audio graph when the context runs; through an <audio> element when it is slowed (that keeps the
 // pitch) or when the context is stuck (iOS leaves it interrupted after a call or Siri, and then a recording would play silently).
@@ -234,16 +242,16 @@ async function playRec(url, o, tok) {
     const ok = await new Promise(res => {
       const s = AC.createBufferSource(), g = AC.createGain(), t0 = AC.currentTime; s.buffer = buf; g.gain.value = 1.15; s.connect(g).connect(speechBus); curSrc = s; s.onended = () => res(true); o.onstart(); s.start();
       setTimeout(() => { if (curSrc === s && AC.currentTime === t0) { s.onended = null; try { s.stop(); } catch (e) { } res(false); } }, 450);     // the clock never moved: nothing was heard
-      setTimeout(() => res(true), (buf.duration + .5) * 1000);
+      setTimeout(() => res(AC.currentTime - t0 >= buf.duration - .05), (buf.duration + .5) * 1000);
     });
     if (ok || tok !== speakTok) return;
   }
   if (tok !== speakTok) return;
-  await new Promise((res, rej) => { const el = new Audio(url); curEl = el; el.playbackRate = rate; try { el.preservesPitch = true; el.webkitPreservesPitch = true; } catch (e) { } el.onended = res; el.onerror = rej; o.onstart(); el.play().catch(rej); setTimeout(res, 9000 / Math.min(1, rate)); });
+  await new Promise((res, rej) => { const el = new Audio(url); curEl = el; el.playbackRate = rate; try { el.preservesPitch = true; el.webkitPreservesPitch = true; } catch (e) { } el.onended = res; el.onerror = rej; el.onplaying = o.onstart; el.play().catch(rej); setTimeout(rej, 9000 / Math.min(1, rate)); });
 }
 let curUtt = null;      // Safari drops the end event of an utterance nothing refers to
 function tts(t, lang, o) {
-  if (!hasSynth) return Promise.resolve();
+  if (!hasSynth) return Promise.resolve(false);
   return new Promise(res => {
     try {
       const s = speechSynthesis; if (s.speaking || s.pending) s.cancel(); if (!VOICES.length) loadVoices();
@@ -252,11 +260,24 @@ function tts(t, lang, o) {
       let v = isRu ? ruVoice() : en.find(v=>v.default) || en.find(v=>/^en[-_]US/i.test(v.lang)) || en[0], pitch = o.pitch;
       // the second speaker of a dialogue (o.alt) gets a second Russian voice where the phone has one, at its own pitch; else the pitch tells them apart
       if (isRu && o.alt) { const v2 = usableVoices(ruVoices()).sort((a, b) => voiceRank(a) - voiceRank(b)).find(x => x !== v); if (v2) { v = v2; pitch = 0; } }
+      if (!v && (isRu && noRuVoice() || S.localVoiceOnly || navigator.onLine===false)) return res(false);
       if (v) u.voice = v; u.rate = clamp((o.rate || 1) * S.rate, .4, 1.6); if (pitch) u.pitch = clamp(pitch, .5, 2);
-      let began = false; u.onstart = () => { began = true; o.onstart && o.onstart(); }; u.onend = u.onerror = () => { if (curUtt === u) curUtt = null; res(); }; curUtt = u; s.speak(u);
-      setTimeout(() => { if (!began) res(); }, 1500 + 120 * t.length);      // speech that never starts (iOS after a lock, no voice) does not hold the caller for the full wait
-      setTimeout(res, o.max || 12000);
-    } catch (e) { res(); }
+      let began = false, ended = false, startTimer, endTimer;
+      const finish = ok => {
+        if (ended) return;
+        ended = true; clearTimeout(startTimer); clearTimeout(endTimer);
+        const current = curUtt === u;
+        if (current) curUtt = null;
+        res(current && ok && began);
+      };
+      u.onstart = () => { if (!ended && curUtt === u) { began = true; o.onstart?.(); } };
+      u.onend = () => finish(true);
+      u.onerror = () => finish(false);
+      curUtt = u;
+      startTimer = setTimeout(() => { if (!began) finish(false); }, Math.min(4500,1500+120*t.length));
+      endTimer = setTimeout(()=>finish(false),o.max || 12000);
+      s.speak(u);
+    } catch (e) { res(false); }
   });
 }
 export function stopSpeak(keepTok) { if (!keepTok) speakTok++; try { speechSynthesis.cancel(); } catch (e) { } try { curSrc && curSrc.stop(); } catch (e) { } curSrc = null; try { curEl && curEl.pause(); } catch (e) { } curEl = null; }

@@ -1,9 +1,11 @@
+import { ownsWriter } from './writer.js';
 // The Texts section: sentence drills, quick reads and reading analysis. Its progress is kept apart from the cards.
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, norm, headword, dkey, dayAdd, fmtSec, fmtN, pct, CUT, debounce, plural } from './util.js';
+import { gradeSentence, tokens as toks, equivalent } from './grading.js';
 import { trLabRow } from './translate.js';
 import { S, ST, META, save, setS, logDay, idbGet, idbSet } from './store.js';
 import { REV, THEM0, CUSTOM0, lessonName, CARDS, D, loadDict } from './data.js';
-import { levels, stage, moveStage, creditTyped, sentenceKey, explain, hintKind } from './adaptive.js';
+import { levels, stage, moveStage, creditTyped, explain, hintKind } from './adaptive.js';
 import { track, undoTrack, lemmaCard, evidence } from './learning.js';
 import { beginStep, answerStep, remaining } from './checkpoint.js';
 import { newCustom, newDeckId } from './browse.js';
@@ -34,7 +36,7 @@ const TIN = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellchec
 
 // ---------------------------------------------------------------- progress (its own storage key)
 const KEY = 'rc3l';
-const fresh = () => ({ v: 1, seen: {}, miss: {}, tag: {}, typ: {}, lis: [0, 0, 0, 0], lt: {}, pass: {}, day: {}, due: {}, changed: {}, ex: [] });      // lt: listening by kind of question, as typ is for reading
+const fresh = () => ({ v: 1, seen: {}, miss: {}, tag: {}, typ: {}, lis: [0, 0, 0, 0], lt: {}, pass: {}, day: {}, due: {}, changed: {}, judgments: {}, ex: [] });      // lt: listening by kind of question, as typ is for reading
 const FKEY = /^(?:[sqplh]x?\d+p?|e\d+)$/;      // sentences, quick reads, passages, listening passages, exam forms; h: the quick reads missed by ear (h18 holds q18 ids)
 // A missed sentence comes back by itself: one day after the miss, then three, then seven. Right each time, and it is learned.
 const IVL = [1, 3, 7];
@@ -52,6 +54,10 @@ function sane(j) {
   for (const [k,t] of Object.entries(j.changed || {})) {
     const [f,id]=k.split(':');
     if (FKEY.test(f) && /^[\w-]{4}$/.test(id) && Number.isFinite(t)) o.changed[k]=t;
+  }
+  // Last assessment per sentence. No learner text is kept here.
+  for (const [k,r] of Object.entries(j.judgments || {})) {
+    if (/^s\d+:[\w-]{4}$/.test(k) && nums(r,6) && [5,6].includes(r[1]) && r.slice(2).every(x=>x===0 || x===1)) o.judgments[k]=r.slice(0,6);
   }
   if (Array.isArray(j.ex)) o.ex = j.ex.filter(saneEx).map(cleanEx).slice(-60);
   if (nums(j.lis, 4)) o.lis = j.lis.slice(0, 4).map(x => Math.max(0, Math.round(x)));
@@ -74,7 +80,7 @@ let BADSTORE = false;      // then the IndexedDB copy is offered as if the store
 let saveT = 0, SETS = {}, SAVED = JSON.stringify(LB);
 // A second copy in IndexedDB, as the cards have: if the browser clears localStorage alone, Texts progress and an unfinished exam come back.
 const mirrorLab = debounce(() => { let x = null, p = null, xl = null; try { x = localStorage.getItem('rc3x'); p = localStorage.getItem('rc3p'); xl = localStorage.getItem('rc3xl'); } catch (e) { } idbSet('lab', JSON.stringify({ lb: SAVED, x, p, xl })); }, 4000);
-function flushLab() { clearTimeout(saveT); const j = JSON.stringify(LB); if (j === SAVED) return; try { localStorage.setItem(KEY, j); SAVED = j; mirrorLab(); } catch (e) { window.dispatchEvent(new CustomEvent('rc-storage-full')); } }
+function flushLab() { if (!ownsWriter()) return; clearTimeout(saveT); const j = JSON.stringify(LB); if (j === SAVED) return; try { localStorage.setItem(KEY, j); SAVED = j; mirrorLab(); } catch (e) { window.dispatchEvent(new CustomEvent('rc-storage-full')); } }
 if (localStorage.getItem(KEY) == null || BADSTORE) idbGet('lab').then(v => {
   let j = null; try { j = JSON.parse(v || 'null'); } catch (e) { } if (!obj(j) || (localStorage.getItem(KEY) != null && !BADSTORE)) return;
   try { const lb = JSON.parse(j.lb || 'null'); if (lb && lb.v === 1) labImport(lb, !Object.keys(LB.seen).length && !Object.keys(LB.pass).length && !LB.ex.length); if (j.x && localStorage.getItem('rc3x') == null) localStorage.setItem('rc3x', j.x); if (j.p && localStorage.getItem('rc3p') == null) localStorage.setItem('rc3p', j.p); if (j.xl && localStorage.getItem('rc3xl') == null) localStorage.setItem('rc3xl', j.xl); } catch (e) { }
@@ -116,6 +122,7 @@ export function labImport(j, replace) {
       LB.miss[f]=[...a].join('');
     }
     for (const [key,at] of Object.entries(o.changed)) LB.changed[key]=Math.max(at,LB.changed[key]||0);
+    for (const [key,row] of Object.entries(o.judgments)) if (!LB.judgments[key] || LB.judgments[key][0] < row[0]) LB.judgments[key]=row;
     for (const k in o.tag) { const a = LB.tag[k]; if (!a || a[0] + a[1] < o.tag[k][0] + o.tag[k][1]) LB.tag[k] = o.tag[k]; }
     for (const t of ['typ', 'lt']) for (const k in o[t]) { const a = LB[t][k], n = x => x[0] + x[1] + x[2] + x[3]; if (!a || n(a) < n(o[t][k])) LB[t][k] = o[t][k]; }
     if (o.lis.reduce((a, b) => a + b, 0) > LB.lis.reduce((a, b) => a + b, 0)) LB.lis = o.lis;
@@ -162,9 +169,8 @@ function scopeLessons(kind = 's') {
   const all = lessonKeys(kind), cur = labCur(), rv = REV(cur);
   if (S.labScope === 'pick' && S.labL.length) return all.filter(n => S.labL.includes(n));      // what the learner chose, even if it has nothing of this kind
   if (S.labScope === 'upto') return all.filter(n => n <= cur);
-  if (rv) { const p = all.filter(n => rv.includes(n)); if (p.length) return p; }
-  if (all.includes(cur)) return [cur];
-  const lower = all.filter(n => n < cur); return lower.length ? [lower[lower.length - 1]] : all.slice(0, 1);
+  if (rv) return all.filter(n=>rv.includes(n));
+  return all.includes(cur) ? [cur] : [];
 }
 function scopeText() {
   const cur = labCur(), ls = scopeLessons('s');
@@ -252,7 +258,7 @@ const LVK = LEVELS.map(l => l[0]);
 const estName = k => k === '0' ? 'Below 1' : (LEVELS.find(l => l[0] === k) || ['', k])[1];
 const XKEY = 'rc3x', XLKEY = 'rc3xl', PKEY = 'rc3p';      // an unfinished reading exam, an unfinished listening exam; a passage with answers not yet submitted
 const xkey = lis => lis ? XLKEY : XKEY;
-function exSave() {
+function exSave() { if (!ownsWriter()) return;
   const s = LS, ex = s && s.ex; if (!ex || s.fin) return; if (ex.lis) ex.parts[ex.pi].plays = SP.plays;      // the plays used on the passage on screen
   try { localStorage.setItem(xkey(ex.lis), JSON.stringify({ v: 1, form: ex.form, pi: ex.pi, used: Math.round(ex.used), limit: ex.limit, rep: ex.rep || 0, pl: ex.plays || 0, sl: ex.slow ? 1 : 0, t: Date.now(), parts: ex.parts.map(p => [p.f, p.P.id, p.lv, p.pick, p.ord, p.struck.map(x => [...x]), p.plays || 0]) })); } catch (e) { }
   mirrorLab();
@@ -266,7 +272,7 @@ function exSaved(lis) {
 }
 function exDrop(lis) { try { if (lis !== true) localStorage.removeItem(XKEY); if (lis !== false) localStorage.removeItem(XLKEY); } catch (e) { } mirrorLab(); }      // no argument: both
 // A passage with answers not yet submitted is kept the same way, so a reload or an evicted app does not lose them (Today keeps its own).
-function psSave() {
+function psSave() { if (!ownsWriter()) return;
   const s = LS; if (!s || s.mode !== 'deep' || s.ex || s.today || s.fin || (!s.pick.some(p => p != null) && !(s.listen && SP.plays))) return;      // plays used under a limit are kept too
   try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, f: s.f, id: s.P.id, listen: !!s.listen, pick: s.pick, ord: s.ord, struck: s.struck.map(x => [...x]), secs: Math.round((Date.now() - s.t0) / 1000), plays: SP.plays, t: Date.now() })); } catch (e) { }
   mirrorLab();
@@ -703,22 +709,8 @@ function showFill(same) {
   if (!choose && typed) $('#ltin').value = typed;
   lbody.scrollTop = 0; if (!choose && !S.kbd) try { $('#ltin').focus({ preventScroll: true }); } catch (e) { }
 }
-// Levels 5 and 6 are judged on the grammar point. A sentence is right when its words match one the course accepts, in any order;
-// when the gap's form is there and most of the other words match, the form counts as right and the differences are shown.
-const toks = v => sentenceKey(nmY(v)).split(' ').filter(Boolean);
-const tokEq = (u, e) => u === e || (S.yoEqual && u === e.replace(/ё/g, 'е'));
-const bagHits = (v, e) => { const left = e.slice(); let n = 0; for (const w of v) { const k = left.findIndex(x => tokEq(w, x)); if (k >= 0) { left.splice(k, 1); n++; } } return n; };
-export function judgeWhole(val, cands) {      // cands: [[a whole sentence the course accepts, the words in its gap], ...]
-  const v = toks(val); let best = { ok: false, form: false, how: '', model: cands[0][0] };
-  for (const [full, gap] of cands) {
-    const e = toks(full), g = toks(gap), hits = bagHits(v, e);
-    if (v.length === e.length && v.every((w, i) => tokEq(w, e[i]))) return { ok: true, form: true, how: 'same', model: full };
-    if (v.length === e.length && hits === e.length) { best = { ok: true, form: true, how: 'order', model: full }; continue; }
-    const at = g.length > 0 && v.some((_, i) => g.every((w, j) => i + j < v.length && tokEq(v[i + j], w)));
-    if (at && !best.ok) best = hits / Math.max(v.length, e.length) >= .6 ? { ok: true, form: true, how: 'form', model: full } : { ok: false, form: true, how: '', model: full };
-  }
-  return best;
-}
+export const judgeWhole = (value, choices, dictation = false) => gradeSentence(value, choices, { yo:S.yoEqual, dictation });
+const tokEq = (u,e) => equivalent(u,e,S.yoEqual);
 // The learner's sentence with the words the course's version does not have underlined.
 function wordDiff(val, model) { const left = toks(model); return String(val).trim().split(/\s+/).map(w => { const t = toks(w)[0], k = t == null ? -1 : left.findIndex(x => tokEq(t, x)); if (k >= 0) { left.splice(k, 1); return esc(w); } return t == null ? esc(w) : `<u>${esc(w)}</u>`; }).join(' '); }
 function fillDone(val, giveUp) {
@@ -728,11 +720,12 @@ function fillDone(val, giveUp) {
   let ok, form = false, how = '';
   if (q.whole) {      // at level 6 every sentence of the lesson with the same English is accepted too
     const cands = accepted.map(a => [fullText([null, null, it[2], a]), a]); if (q.level === 6) for (const o of (FILES[x.f] || {}).items || []) if (o !== it && o[6] === it[6]) cands.push([fullText(o), o[3]]);
-    const j = giveUp ? { ok: false, form: false, how: '', model: cands[0][0] } : judgeWhole(val, cands); ok = j.ok; form = j.form; how = j.how; q.model = j.model;
+    const j = q.assessment = judgeWhole(giveUp ? '' : val, cands, q.level === 5);
+    LB.judgments[itemId(x)] = [Date.now(), q.level, +j.form, +j.meaning, +j.dictation, 0]; ok = j.ok; form = j.form; how = j.how; q.model = j.model;
   } else ok = !giveUp && accepted.some(a => sameAns(val, a));
-  q.ok = ok; const gram = q.gram = ok || form, first = !x.again, id = x.it[0], rule = S.labRule === 'always' || (S.labRule === 'wrong' && !ok);      // gram: the grammar point itself was right
+  q.ok = ok; const gram = q.gram = ok, first = !x.again, id = x.it[0], rule = S.labRule === 'always' || (S.labRule === 'wrong' && !ok);      // gram: the grammar point itself was right
   q.combo = s.combo;
-  if (q.level && first && ok === gram) { const nx = moveStage(q.key,q.prior,ok); if (nx !== q.prior[0]) setTimeout(() => toast(nx > q.prior[0] ? 'Up to level ' + nx : 'Back to level ' + nx, levels[nx] + ' · ' + x.tag[1], nx > q.prior[0] ? 'up' : 'info'), 500); }      // a slip elsewhere in a dictated or translated sentence neither lifts nor drops the point
+  if (q.level && first && (ok || !form)) { const nx = moveStage(q.key,q.prior,ok); if (nx !== q.prior[0]) setTimeout(() => toast(nx > q.prior[0] ? 'Up to level ' + nx : 'Back to level ' + nx, levels[nx] + ' · ' + x.tag[1], nx > q.prior[0] ? 'up' : 'info'), 500); }      // a slip elsewhere in a dictated or translated sentence neither lifts nor drops the point
   else if (!q.level && first && ok && !q.choose && it[4] && !isDash(it[3])) { const was = stage(q.key)[0], nx = creditTyped(q.key); if (nx > was) setTimeout(() => toast('Adaptive: up to level ' + nx, levels[nx] + ' · ' + x.tag[1], 'up'), 500); }      // typed forms in an ordinary round count toward the adaptive level too
   q.tracking = S.labCount ? track(lemmaCard(x.n,it[4]), q.level===5 && q.whole?'listen':'use', gram, {topic:'grammar|'+x.n+'|'+x.tag[0], expected:q.whole?fullText(it):it[3], you:val, context:it[2].replace('{}','…')}) : null;      // switched off, Texts stays apart from the cards
   answerStep(s.opts.today, itemId(x), ok);
@@ -744,8 +737,9 @@ function fillDone(val, giveUp) {
   if (q.choose) $$('.opt', lbody).forEach((b, k) => { b.classList.add(nm(q.opts[k]) === nm(it[3]) ? 'ok' : q.opts[k] === val ? 'no' : 'dim'); b.disabled = true; });
   else { const inp = $('#ltin'); inp.readOnly = true; inp.classList.add(ok ? 'ok' : 'no'); try { inp.blur(); } catch (e) { } const k = $('.kbd', lbody); k && k.remove(); }
   const model = q.whole ? ruH(q.model || fullText(it)) : isDash(it[3]) ? 'no word goes here' : ruH(it[3]), mine = q.whole ? wordDiff(val, q.model) : esc(String(val).trim());
-  const note = how === 'order' ? `<small>The words are right. The course puts them: <span class="ru">${model}</span></small>` : how === 'form' ? `<small>The form is right. The course has: <span class="ru">${model}</span></small><small>You wrote: <span class="ru">${mine}</span></small>` : '';
-  $('#lfb').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}" id="lres"><b${ok ? ' class="ru"' : ''}>${ok ? ruH(PRAISE[rnd(PRAISE.length)]) : giveUp ? 'Here it is' : form ? 'The form is right, the sentence is not' : 'Not quite'}</b>${ok ? note : `<span class="ans ru">${model}</span>`}${!ok && !giveUp && !q.choose ? `<small>You wrote: <span class="ru">${mine}</span></small>` : ''}</div>${rule ? `<div class="lrule"><b>${esc(x.tag[1])}</b>${mixH(x.tag[2])}${explain(it[4],it[3],x.tag[0],x.n)}</div>` : ''}<button class="chip lsay" data-act="say" data-say="${esc(fullText(it))}" data-tts="1">${ic('speaker')}Hear the sentence</button>`;
+  const note = how === 'order' ? `<small>Another accepted order · <span class="ru">${model}</span></small>` : '';
+  const hint = !ok && !giveUp && q.assessment ? `<small>${esc(q.assessment.hint)}</small>` : '';
+  $('#lfb').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}" id="lres"><b${ok ? ' class="ru"' : ''}>${ok ? ruH(PRAISE[rnd(PRAISE.length)]) : giveUp ? 'Here it is' : form ? 'Target form found · retry the sentence' : 'Not quite'}</b>${hint}${ok ? note : `<span class="ans ru">${model}</span>`}${!ok && !giveUp && !q.choose ? `<small>You wrote: <span class="ru">${mine}</span></small>` : ''}</div>${rule ? `<div class="lrule"><b>${esc(x.tag[1])}</b>${mixH(x.tag[2])}${explain(it[4],it[3],x.tag[0],x.n)}</div>` : ''}<button class="chip lsay" data-act="say" data-say="${esc(fullText(it))}" data-tts="1">${ic('speaker')}Hear the sentence</button>`;
   react(ok, $('.lcard', lbody)); if (S.labSay) setTimeout(() => { if (LS === s && s.cur === q) speak(fullText(it), { force: true, tts: true }); }, S.sfx && S.sfxAnswer !== false ? 380 : 0);      // the sentence waits for the answer sound to ring out
   // A missed sentence comes back later in the round, but only with at least three others in between; near the end it waits in the summary.
   const go = () => { if (LS !== s || s.cur !== q) return; s.go = null; x.tries = (x.tries || 0) + 1; if (!q.gram && S.labRetry && x.tries < 2 && s.q.length - s.pos - 1 >= 3) s.q.splice(Math.min(s.q.length, s.pos + 4 + rnd(3)), 0, Object.assign({}, x, { again: true })); else s.cleared++; s.pos++; showFill(); };
@@ -755,6 +749,7 @@ function fillDone(val, giveUp) {
 // 'I was right': the answer is scored as a right typed one after all, with its XP, its place in the run and green marking.
 function fillOverride() {
   const s = LS, q = s && s.cur; if (!q || !q.done || q.ok || s.mode !== 'fill') return; q.ok = true; const x = q.x, id = x.it[0], first = !x.again, d = today();
+  if (q.assessment && LB.judgments[itemId(x)]) LB.judgments[itemId(x)][5] = 1;
   if (q.level && first) moveStage(q.key,q.prior,true); else if (!q.level && first && x.it[4]) creditTyped(q.key);
   if (q.tracking) { undoTrack(q.tracking); track(lemmaCard(x.n,x.it[4]),q.tracking.skill,true,{topic:q.tracking.topic}); }
   if (first) { answerStep(s.opts.today, itemId(x), false, true); answerStep(s.opts.today, itemId(x), true); }
@@ -1185,7 +1180,7 @@ export const labTest = { draw, markSeen, setMiss, sameAns, nm, sents, flushLab, 
 export async function labToday() {
   fixSet(); await labIndex(); if (!IX.ok) { IX = null; return null; }
   const sl = scopeLessons('s'), ql = scopeLessons('q'), next = (kind, keys) => { for (const k of keys) { const u = (IX[kind][k] || []).find(p => !LB.pass[kind + k + ':' + p[0]]); if (u) return { f: kind + k, id: u[0], words: u[5], nq: u[4] }; } return null; };
-  return { sent: sl.reduce((a, n) => a + sTotal(n), 0), due: dueKeys().length, weak: weakTags(sl).slice(0, 3).map(t => t.title), quick: ql.reduce((a, n) => a + (IX.q[n] || 0), 0), pass: next('p', [...scopeLessons('p').map(String), S.labLevel]), hear: noRuVoice() ? null : next('l', [S.labLLevel, ...LVK]) };      // no listening step on a device that cannot speak Russian
+  return { sent: sl.reduce((a, n) => a + sTotal(n), 0), due: dueKeys().length, weak: weakTags(sl).slice(0, 3).map(t => t.title), quick: ql.reduce((a, n) => a + (IX.q[n] || 0), 0), pass: next('p', scopeLessons('p').map(String)), hear: noRuVoice() || S.todayScope!=='mixed' ? null : next('l', [S.labLLevel, ...LVK]) };      // no listening step on a device that cannot speak Russian
 }
 export function labStart(kind, o = {}) {
   if (kind === 'fill') startFill({ count: o.n, today: o.step }); else if (kind === 'quick' || kind === 'hearq') startQuick({ count: o.n, hear: kind === 'hearq', today: o.step }); else if (kind === 'deep' || kind === 'hear') startDeep(o.f, o.id, kind === 'hear', o.step);

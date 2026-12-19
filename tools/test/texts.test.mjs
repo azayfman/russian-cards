@@ -43,11 +43,11 @@ ok(T.sameAns('ее', 'её'), 'е typed for ё passes');
 ok(!T.sameAns('всё', 'все'), 'ё typed for е does not');
 S.ignorePunct = false; ok(!T.sameAns('кармана.', 'карма́на'), 'with Ignore punctuation off a full stop counts'); S.ignorePunct = true;
 
-// 3. Levels 5 and 6 are judged on the form in the gap.
+// 3. Levels 5 and 6 distinguish target form from sentence meaning and dictation.
 const C = [['У бра́та нет рабо́ты.', 'рабо́ты']];
 eq(judgeWhole('у брата нет работы', C).how, 'same', 'the same sentence');
 eq(judgeWhole('Работы у брата нет.', C).how, 'order', 'another word order is right');
-ok(judgeWhole('У моего брата нет работы.', C).ok, 'one extra word with the right form is right');
+ok(!judgeWhole('У моего брата нет работы.', C).ok, 'an unreviewed addition needs a second check');
 eq(judgeWhole('У моего брата нет работы.', C).how, 'form', '…and says the sentence differs');
 ok(!judgeWhole('У брата нет работа.', C).ok && !judgeWhole('У брата нет работа.', C).form, 'a wrong form is wrong');
 const lone = judgeWhole('работы', C); ok(!lone.ok && lone.form, 'the form alone is not a sentence, and is not a grammar miss either');

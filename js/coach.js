@@ -1,6 +1,6 @@
 import { $, esc, ruH, ic, shuffle, plain, dkey, plural } from './util.js';
-import { S, ST, META, setExamDate, logDay } from './store.js';
-import { CARDS, byL, ALL_LESSONS, REV, deckCards, lessonLabel, lessonName, loadGrammar } from './data.js';
+import { S, ST, META, setExamDate, logDay, setS } from './store.js';
+import { CARDS, byL, ALL_LESSONS, REV, deckCards, lessonLabel, lessonName, loadGrammar, examCards as lessonCards } from './data.js';
 import { skills, evidence, score, skillSummary, weaknesses } from './learning.js';
 import { sheet, sheetHead, closeSheets, toast } from './ui.js';
 import { grammarStats, questionName, weakScore } from './lab.js';
@@ -100,7 +100,7 @@ export function duePractice(limit) {
   const [skill,items]=choices[0];
   return items.length ? {skill,items:items.slice(0,limit)} : null;
 }
-const lessonCards = n=>deckCards({lessons:REV(n)||[n],types:{v:true},extras:false}).filter(c=>!ST.cards[c.id]?.su);
+
 const daysTo = date => date ? Math.round((new Date(date+'T00:00:00')-new Date().setHours(0,0,0,0))/86400000) : null;
 // The nearest test date still ahead, within `within` days: {n, days}.
 export function soonExam(within=7) {
@@ -127,12 +127,13 @@ export function prepPlan(n, days=null) {
   const writing=cs.filter(c=>score(data(c).read)>=.65 && (!data(c).write || score(data(c).write)<.8 || data(c).write[4]===0));
   const listen=weaknesses('listen',cs), missed=weaknesses('write',cs);
   // With the date known, a day's share of what is left, so the rounds grow as the test comes closer.
-  const left=fresh.length+met.length+new Set([...missed,...writing]).size, quota=days>0 ? Math.ceil(left/days) : days===0 ? left : 0, per=Math.min(30,Math.max(12,quota));
+  const writingCount=new Set([...missed,...writing].map(c=>c.id)).size;
+  const left=new Set([...untested,...missed,...writing,...listen].map(c=>c.id)).size, quota=days>0 ? Math.ceil(left/days) : days===0 ? left : 0, per=Math.min(30,Math.max(12,quota));
   const newTest=weakFirst(met).slice(0,per);
   const spell=[...new Set([...missed,...writing])].slice(0,per);
   const studied=cs.filter(c=>ST.cards[c.id]?.s);
   const size=Math.min(cs.length, S.testN);
-  return {cs,newTest,spell,listen:listen.slice(0,per),size,untested:untested.length,fresh,studied,quota,left,per};
+  return {cs,newTest,spell,writingCount,listen:listen.slice(0,per),size,untested:untested.length,fresh,studied,quota,left,per};
 }
 const nextExam=()=>Object.keys(S.exams||{}).map(Number).filter(n=>new Date(S.exams[n]+'T23:59:59')>=new Date() && (REV(n)||byL[n])).sort((a,b)=>S.exams[a].localeCompare(S.exams[b]))[0]||S.cur;
 // What the readiness figure is made of, as plain facts: recall (on the test day when it is set), unaided skill answers, test answers.
@@ -165,6 +166,20 @@ function planRows(n, plan, days, tags) {
   const order=days!==null && days>=0 && days<=2 ? ['test','spell','newTest','listen','grammar','learn','cram'] : ['learn','newTest','spell','listen','grammar','cram','test'];
   return order.map(k=>r[k]).join('');
 }
+function coverage(cs) {
+  const db=evidence();
+  const prior=cs.filter(c=>ST.cards[c.id]?.s===2 && !ST.cards[c.id]?.r).length;
+  const rows=Object.entries(skills).map(([key,name])=>{
+    let covered=0, hits=0, tries=0;
+    for (const {id} of cs) {
+      if (db.cards[id]?.[key]?.[1]) covered++;
+      const delay=db.delayed?.[id]?.[key];
+      if (delay) { hits+=delay[0]; tries+=delay[1]; }
+    }
+    return `<p class="note"><b>${name}</b> · ${covered}/${cs.length} words tried · ${tries ? hits+'/'+tries+' delayed first attempts correct' : 'no delayed checks yet'}</p>`;
+  });
+  return `<details><summary>Skill coverage · ${prior} marked known</summary>${rows.join('')}<p class="note">A delayed check is the first unaided attempt on a later day, at least 18 hours after the last one. Same-day retries stay out.</p></details>`;
+}
 export async function examSheet(n=nextExam()) {
   const date=S.exams[n]||'', days=daysTo(date), plan=prepPlan(n,days), {cs}=plan;
   const G=await loadGrammar(), tags=(await grammarStats(REV(n)||[n])).filter(t=>t.wrong>0).sort((a,b)=>(b.right+b.wrong>=3)-(a.right+a.wrong>=3) || weakScore(b)-weakScore(a));      // ranked as Texts ranks them: three answers before a point counts as weak
@@ -173,10 +188,13 @@ export async function examSheet(n=nextExam()) {
   sheet(sheetHead('Exam prep')+`<div class="grp"><label class="row"><span>Lesson</span><select class="inp" id="prepLesson">${ALL_LESSONS().filter(k=>byL[k]||REV(k)).map(k=>`<option value="${k}"${n===k?' selected':''}>${lessonLabel(k)} · ${esc(lessonName(k))}</option>`).join('')}</select></label>
     <label class="row"><span id="prepWhen">${whenText(days)}</span><input class="inp" type="date" id="prepDate" aria-label="Test date" min="${min}" value="${esc(date)}"></label>
     <button class="row" data-act="prepClear" data-n="${n}" id="prepClear"${date?'':' hidden'}><span>Clear the test date</span></button></div>
-    <div class="mod">Readiness estimate</div><div class="panel"><div class="prep-score" id="prepScore">${Math.round(readiness(cs, examAt(date) ?? Date.now())*100)}%</div>
-    <p>${plan.untested} of ${cs.length} words not yet in a test${last?' · Last test '+last.last+'%':''}</p>
+    ${n>=101 && n<=109 ? `<button class="row" data-act="prepScope" data-n="${n}" aria-pressed="${!!S.examNews}"><span>Include News in thematic tests<small>${S.examNews?'Course + News':'Course only'} · independent of the study deck</small></span>${ic(S.examNews?'check':'plus')}</button>` : ''}
+    <div class="mod">Readiness estimate · study guide</div><div class="panel"><div class="prep-score" id="prepScore">${Math.round(readiness(cs, examAt(date) ?? Date.now())*100)}%</div>
+    <p>${plan.untested} of ${cs.length} words untested · ${plan.writingCount} need writing. These groups overlap.</p>
+    ${last && last.at ? `<p class="note">Last test · ${esc(new Date(last.at).toLocaleDateString())} · ${last.last}%${last.total?' of '+last.total+' questions':''}${last.requested && !last.listening?' · listening unassessed':''}</p>` : ''}
+    ${coverage(cs)}
     ${parts(cs, examAt(date)).map(([k,v,sub])=>`<p class="note"><b>${k}${v?' '+v:''}</b> · ${sub}</p>`).join('')}
-    <p class="note">The estimate weighs recall 40%, skill answers 30% and test answers 30%. Untried words count as zero.</p><div id="prepQuota">${quota(plan)}</div></div>
+    <p class="note">This planning heuristic weighs recall 40%, skill answers 30% and test answers 30%. Untried words count as zero.</p><div id="prepQuota">${quota(plan)}</div></div>
     <div class="mod">Your plan</div><div class="grp" id="prepPlan">${planRows(n,plan,days,tags)}</div>${notesLinks(tags.length?[...new Set(REV(n)||[n])]:[],G)}
     <button class="btn s full" style="margin-top:14px" data-act="labExam">Mock reading exam</button>`,()=>hooks.refresh());
   $('#prepLesson').onchange=e=>examSheet(+e.target.value);
@@ -213,7 +231,8 @@ async function sentenceRound(m, key) {
   const mine=pin.slice(0,8).map((s,i)=>({id:'s:'+s.n+':m'+i,t:'s',n:s.n,ru:s.ru,en:s.en,s}));
   SES.q=[...mine,...SES.q.filter(c=>!pin.includes(c.s))].slice(0,Math.max(mine.length,SES.q.length)); SES.total=SES.q.length; showCur();
 }
-export const COACH_ACT={
+export const COACH_ACT = {
+  prepScope(el) { setS('examNews',!S.examNews); return examSheet(+el.dataset.n); },
   examPrep(el){examSheet(+el.dataset.n||nextExam());},
   prepClear(){ clearDate(); },
   prepRound(el){

@@ -104,8 +104,8 @@ export function patchCard(id, p) { const c = ST.cards[id] || blank(), now = Date
 // Back after an answer given at `at`: the schedule as it was before it, keeping the star, note and flag as they are now
 // (set on the card sheet since), and a suspension set by hand since. prev null: the card had no record.
 export function restoreCard(id, prev, at) {
-  const cur = ST.cards[id] || {}, keep = {}; for (const k of ['st', 'no', 'fl', 'ft']) if (cur[k] != null) keep[k] = cur[k];
-  const su = cur.ft && cur.ft.su > at ? cur.su : prev && prev.su, c = Object.assign(prev ? Object.assign({}, prev) : blank(), { st: null, no: null, fl: null, ft: null, su: su || null }, keep);
+  const cur = ST.cards[id] || {}, keep = {}; for (const k of ['st', 'no', 'ref', 'fl', 'ft']) if (cur[k] != null) keep[k] = cur[k];
+  const su = cur.ft && cur.ft.su > at ? cur.su : prev && prev.su, c = Object.assign(prev ? Object.assign({}, prev) : blank(), { st: null, no: null, ref:null, fl: null, ft: null, su: su || null }, keep);
   for (const k in c) if (c[k] == null) delete c[k];
   if (prev || Object.keys(keep).length || su) { c.m = Date.now(); ST.cards[id] = c; } else delete ST.cards[id];
   save('cards');
@@ -123,7 +123,7 @@ export function markKnown(ids, stagger) {
   }
   save('cards');
 }
-export function resetCards(ids) { const now = Date.now(); for (const id of ids) { const o = ST.cards[id]; if (!o) continue; const k = Object.assign(blank(), { m: now, rs: now }); for (const f of ['st', 'no', 'fl', 'su', 'ft']) if (o[f]) k[f] = o[f]; ST.cards[id] = k; } save('cards'); }      // rs: a reset a merge must not undo
+export function resetCards(ids) { const now = Date.now(); for (const id of ids) { const o = ST.cards[id]; if (!o) continue; const k = Object.assign(blank(), { m: now, rs: now }); for (const f of ['st', 'no', 'ref', 'fl', 'su', 'ft']) if (o[f]) k[f] = o[f]; ST.cards[id] = k; } save('cards'); }      // rs: a reset a merge must not undo
 // 'Due today' and '+7 days' on the card sheet. A new card stays new and is put first in today's new words; a card in learning stays in learning, due now;
 // a review card moves to today, or a week after its due date (never earlier than it was). The card is taken out of suspension: it was asked for.
 export function reschedule(id, days) {
@@ -218,8 +218,8 @@ export function lessonQueue(ls) {
   rev.sort((a, b) => ST.cards[a.id].d - ST.cards[b.id].d);
   return [...learn, ...rev, ...nw.slice(0, S.srs ? Math.max(0, newLeft()) : Math.max(5, S.newPerDay))];      // new words come out of the same daily allowance as Review
 }
-export function buildReview(max) {
-  const q = reviewQueue(); let rest;
+export function buildReview(max, q=reviewQueue()) {
+  let rest;
   if (S.mixNew === 'newFirst') rest = [...q.nw, ...q.rev]; else if (S.mixNew === 'revFirst') rest = [...q.rev, ...q.nw];
   else { rest = []; const a = q.rev, b = q.nw, t = a.length + b.length; let i = 0, j = 0; for (let k = 0; k < t; k++) { if (j >= b.length || (i < a.length && i / (a.length || 1) <= j / (b.length || 1))) rest.push(a[i++]); else rest.push(b[j++]); } }
   const all = [...q.learn, ...rest], cap = max > 0 ? max : S.sessionSize; return cap > 0 ? all.slice(0, cap) : all;
