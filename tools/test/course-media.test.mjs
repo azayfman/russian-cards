@@ -2,6 +2,7 @@
 // (tools/fetch_audio.py: data/audio.json, audio/SOURCES.txt, audio/w): every example reaches a card through the app's own
 // lookup, and every recording, source line and credit agrees with the others and with the course's stress.
 import './shim.mjs';
+import { nounArt, sheetPath, nounPicture, grid } from '../../js/noun-pictures.js';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 Object.assign(globalThis, { innerWidth: 390, innerHeight: 844, matchMedia: () => ({ matches: false }), requestAnimationFrame() { }, cancelAnimationFrame() { } });
@@ -10,7 +11,7 @@ document.querySelector = () => nd; document.createElement = () => nd; document.b
 const read = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
 const DM = await import('../../js/data.js'); await DM.loadData();
 const { prepSentences, headAcc } = await import('../../js/drills.js'); await prepSentences();
-const { hooks } = await import('../../js/session.js');
+const { hooks, faces } = await import('../../js/session.js');
 const { norm, plain } = await import('../../js/util.js');
 const A = '\u0301', LET = /[а-яёА-ЯЁ\u0301a-zA-Z-]/;
 const examples = JSON.parse(read('data/examples.json')), senses = JSON.parse(read('data/card-examples.json'));
@@ -157,3 +158,43 @@ for (const [f, word, title] of src) {
 }
 for (const k of ['пора', 'вина', 'была', 'должно', 'счастливо', 'аренда']) assert.ok(!W[k], k + ': the recording of another stress, or a fragment, is gone');
 console.log(`Examples: ${Object.keys(examples).length} entries, all shown; ${withEx} of ${official} official cards have one. Recordings: ${fids.length} files, ${audio.credits.length} credit rows, sources and stress agree.`);
+
+// ----- pictures: offline sheets, per-image credits, and a single noun for every assigned card
+const { S, saneSet } = await import('../../js/store.js');
+const { CARDS } = DM;
+const ids = new Set(), media = JSON.parse(read('data/assets.json')).core;
+const entries = read('art/nouns/SOURCES.md').split('\n').filter(l => l.startsWith('| ') && l.includes('](https://'));
+let index = 0;
+for (const [platform, rows] of Object.entries(nounArt)) {
+  for (const [i, [source, ...cards]] of rows.entries()) {
+    const file = sheetPath(platform, i), line = entries[index++];
+    assert.ok(media.includes(file), file);
+    assert.ok(line.includes('['+String(source).split('/')[0]+'](') && line.includes('('+file.split('/').pop()+')'), line);
+    assert.ok(line.endsWith(`| ${Math.floor(i / grid) % grid + 1} | ${i % grid + 1} |`),line);
+    for (const id of cards) {
+      const c = CARDS[id];
+      assert.ok(c && c.t === 'v' && c.pos === 'n', id);
+      assert.match(c.ru.replace(/\([^)]*\)/g, '').trim(), /^[а-яё́-]+$/iu, id);
+      assert.ok(!ids.has(id), 'Repeated picture for '+id);
+      ids.add(id);
+      assert.ok(nounPicture(c).includes(file), id);
+    }
+  }
+}
+assert.equal(index, entries.length);
+assert.equal(S.nounPictures, 'back');
+assert.deepEqual(saneSet({nounPictures:'bad'}), {});
+for (const c of Object.values(CARDS)) {
+  if (c.t === 'v' && !ids.has(c.id)) assert.equal(nounPicture(c), '', c.id);
+}
+const house = CARDS['v:1:дом'], phrase = CARDS['v:3:До свидания.'];
+const sides = c => faces(c).slice(0, 2).map(s => s.includes('noun-picture'));
+for (S.dir of ['ru', 'en']) for (S.cardExtras of [false, true]) {
+  for (const [mode, expected] of [['back',[false,true]], ['both',[true,true]], ['off',[false,false]]]) {
+    S.nounPictures = mode;
+    assert.deepEqual(sides(house), expected);
+    assert.deepEqual(sides(phrase), [false,false]);
+    assert.deepEqual(sides(CARDS['v:1:урок']), [false,false]);
+  }
+}
+console.log(ids.size+' noun cards, '+index+' pictures, both directions and all picture settings.');

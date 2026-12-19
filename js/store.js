@@ -16,7 +16,7 @@ export const DEF = {
   fxTouch: true, fxReact: true, fxCardTilt: true, fxButtons: true, fxTransitions: true, fxShake: true, fxSessionBg: true, fxTrail: true,
   // studying
   dir: 'ru', sessionSize: 20, order: 'shuffle', requeue: true, autoAdv: true, advMs: 900, swipe: true, swipeVert: true, tapFlip: true, revealFirst: false, fourBtn: false, showIvl: true, undo: true, keys: true,
-  typeInReview: false, introNew: false, cardExtras: false, fcV: 2, exams: {}, showTimer: false, answerLimit: 0, timebox: 0, autoFlip: 0, bury: true, showState: true, confirmQuit: false, showExample: true,
+  typeInReview: false, introNew: false, cardExtras: false, nounPictures: 'back', fcV: 2, exams: {}, showTimer: false, answerLimit: 0, timebox: 0, autoFlip: 0, bury: true, showState: true, confirmQuit: false, showExample: true,
   // scheduling
   srs: true, algo: 'fsrs', retention: .9, newPerDay: 20, revPerDay: 200, steps: '1 10', relearnSteps: '10', gradIvl: 1, easyIvl: 4, startEase: 250, easyBonus: 130, hardMult: 120, ivlMod: 100, maxIvl: 365,
   lapseMult: 0, leechN: 8, leechAct: 'tag', practiceSrs: true, newOrder: 'book', mixNew: 'mixed', matureIvl: 21, fuzz: true, revOrder: 'due',
@@ -64,7 +64,7 @@ const nums = o => { const r = {}; if (isObj(o)) for (const k of keysOf(o)) if (n
 const STATUSES = ['all', 'new', 'learning', 'due', 'mastered', 'prior', 'starred', 'hard', 'flagged', 'noted'];      // srs.js STATUS
 export const CHOICES = {
   status: STATUSES, orSt: ['', ...STATUSES], themeRotate: ['off', 'daily', 'open'], galleryView: ['grid', 'list'], cardStyle: ['theme', 'parchment', 'glass', 'ink', 'plain'], ruFont: ['serif', 'sans', 'rubik', 'hand'],
-  uiDensity: ['cozy', 'compact'], flipAnim: ['flip', 'fade', 'slide', 'none'], homeTab: ['modes', 'drills'], fxQuality: ['auto', 'low', 'med', 'high'], dir: ['ru', 'en', 'mix'], order: ['shuffle', 'book', 'hard', 'due', 'weak'],
+  uiDensity: ['cozy', 'compact'], flipAnim: ['flip', 'fade', 'slide', 'none'], homeTab: ['modes', 'drills'], fxQuality: ['auto', 'low', 'med', 'high'], dir: ['ru', 'en', 'mix'], nounPictures: ['off', 'back', 'both'], order: ['shuffle', 'book', 'hard', 'due', 'weak'],
   todayScope:['mixed','lesson','exam'], algo: ['fsrs', 'sm2'], leechAct: ['tag', 'suspend'], newOrder: ['book', 'random'], mixNew: ['mixed', 'newFirst', 'revFirst'], revOrder: ['due', 'random', 'hard'], typeDir: ['en', 'ru', 'follow'], typo: ['off', 'en', 'all'],
   listenBy: ['choose', 'type'], caseMode: ['choose', 'type'], caseSet: ['auto', 'all'], labScope: ['cur', 'upto', 'pick'], labInput: ['choose', 'type', 'mix', 'adaptive'], labEn: ['always', 'after', 'never'],
   labRule: ['wrong', 'always', 'never'], labQFeed: ['each', 'end'], labGloss: ['never', 'after', 'always'], labAskEn: ['ask', 'always', 'never'], labSrc: ['lesson', 'exam'], src: ['course', 'or'], trDir: ['ru', 'en', 'mix'], trScope: ['cur', 'upto', 'pick'],

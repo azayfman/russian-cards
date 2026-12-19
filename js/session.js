@@ -1,3 +1,4 @@
+import { nounPicture } from './noun-pictures.js';
 import { keypad, enterKey } from './keyboard.js';
 import { audioPaper, testOutcome } from './assessment.js';
 import { voiceInfo } from './audio.js';
@@ -267,7 +268,11 @@ export function faces(c) {
     // Plain cards carry one language a side. With «More on the back» the answer side also repeats the word and adds gender, an example and verb links.
     // the back always names a noun's gender and opens its example: the context that makes a word stick
     const T = X ? tag : '', more = X ? chips + (S.showExample ? exH : '') + vl : chips + (S.showExample && exH ? `<details class="example" data-no-flip open><summary>Example</summary>${exH}</details>` : '');
-    return curDir(c) === 'ru' ? [T + btns(c.ru) + R, T + btns(c.ru) + E + (X || (labels && S.notes) ? `<div class="sub ru">${ruH(c.ru)}</div>` : '') + more + note, 'front'] : [T + btns() + E, T + btns(c.ru) + RF + (X ? `<div class="sub">${esc(c.en)}</div>` : '') + more + note, 'back'];
+    const picture = S.nounPictures === 'off' ? '' : nounPicture(c);
+    const front = S.nounPictures === 'both' ? picture : '', back = T + btns(c.ru) + picture;
+    return curDir(c) === 'ru'
+      ? [T + btns(c.ru) + front + R, back + E + (X || (labels && S.notes) ? `<div class="sub ru">${ruH(c.ru)}</div>` : '') + more + note, 'front']
+      : [T + btns() + front + E, back + RF + (X ? `<div class="sub">${esc(c.en)}</div>` : '') + more + note, 'back'];
   }
   const vb = c.vb, X = S.cardExtras, T = X ? tag : '';
   if (c.t === 'c') {
