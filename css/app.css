@@ -800,3 +800,4 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
 .skill-record summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:650}
 .skill-coverage{display:grid;gap:3px;border-top:1px solid var(--line);padding:12px 0;font-size:.95em;overflow-wrap:anywhere}
 .skill-coverage small{font-size:.93em;color:var(--mute)}
+.lesson-source{margin:4px 4px 12px;text-wrap:pretty}

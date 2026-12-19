@@ -9,7 +9,7 @@ import { D, CARDS, byL, deckCards, LESSONS, PRON, PSAY, ruOf, sayOf, tense, less
 import { SRC, cardVersion } from './data.js';
 import { evidence, pairKey, track, undoTrack, skillFor, lemmaCard } from './learning.js';
 import { answerStep, sample, holdStep } from './checkpoint.js';
-import { matchStatus, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown, restoreCard, newLeft, bringBack, reschedule } from './srs.js';
+import { matchStatus, longInterval, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown, restoreCard, newLeft, bringBack, reschedule } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice, hasNative } from './audio.js';
 import { addXP, celebQ, streak, checkAch, questEvent, RANKS, insignia, grantFreeze, rankOf, studiedToday } from './game.js';
 import { SACT, stressPressed, toast, sheet, closeSheet, modal, closeModal, flash, noMotion, confetti, pulse, burst, sparkAt, tog, seg, sheetHead, dropSheetHandler, lightning } from './ui.js';
@@ -91,7 +91,7 @@ export function startSession(mode, cards, opts = {}) {
 }
 const matchSel = c => matchStatus(c.id, S.status);
 const deckSig = () => [S.lessons.join(','), Object.keys(S.types).filter(t => S.types[t]).join(''), S.status, S.extras ? 1 : 0].join('|');
-const statusName = k => ({ new: 'New', learning: 'Learning', due: 'Due', mastered: 'Mastered', prior: 'Previously known', starred: 'Starred', hard: 'Difficult', flagged: 'Flagged', noted: 'With notes' }[k] || k);
+const statusName = k => ({ new: 'New', learning: 'Learning', due: 'Due', mastered: 'Long interval', prior: 'Previously known', starred: 'Starred', hard: 'Difficult', flagged: 'Flagged', noted: 'With notes' }[k] || k);
 // The book-order place moves on by the cards actually done, when the session closes.
 function cursorDone(s) { const b = s.book; if (!b || b.done) return; b.done = 1; (META.cursor ??= {})[b.k] = (b.off + Math.min(s.cleared, S.sessionSize > 0 ? S.sessionSize : s.cleared)) % b.n; save(); }
 export function updHead() {
@@ -187,7 +187,7 @@ export function record(card, g, o = {}) {
   const got = addXP((o.xp ?? [0, 2, 6, 10, 12][g]) + (ok && !o.self ? Math.min(5, Math.floor(s.combo / 5)) : 0)); s.xp += got; save();      // the run bonus no longer depends on whether the counter is shown
   if (!o.silent) { if (got && !S.focusMode) xpFloat(got); comboUI(ok); }
   if (!active0 && studiedToday()) s.firstToday = true; if (applied && wasNew) s.learned = (s.learned || 0) + 1;      // this answer made today a streak day (with 'Streak needs the full goal', the goal)
-  if (applied && (!prev || !(prev.s === 2 && prev.r && prev.i >= S.matureIvl)) && stat(card.id) === 'mature') { s.mastered = (s.mastered || 0) + 1; fin.push(...questEvent('mature')); }
+  if (applied && (!prev || !(prev.s === 2 && prev.r && prev.i >= longInterval())) && stat(card.id) === 'mature') { s.mastered = (s.mastered || 0) + 1; fin.push(...questEvent('mature')); }
   cheer(L, fin); return applied;
 }
 // The day's goal, quests and achievements. A class test keeps them for its paper; a Today plan shows the goal as a toast, not a pop-up.
@@ -1110,7 +1110,7 @@ function paintSum(s) {
   const tiles = auto ? [[s.cleared, 'Cards played'], [mins, mins === 1 ? 'Minute' : 'Minutes'], [st, 'Day streak']] : [['+' + s.xp, 'XP earned'], [s.best, 'Best run'], [st, 'Day streak']];
   sbody.innerHTML = `<div class="sum">${tot && !partial ? `<div class="sumring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="sring"/></svg><b>${test ? gradeOf(acc) : acc + '%'}</b></div>` : ''}<h2>${title}</h2><p>${auto ? s.cleared + ' card' + (s.cleared === 1 ? '' : 's') + ' played' : tot + ' answer' + (tot === 1 ? '' : 's')} · ${fmtSec(s.act || 0)}${partial ? s.testNote : test ? ' · ' + acc + '%' + (s.testNote || '') + (unans ? ' · ' + unans + ' not answered' : '') : ''}</p>
   ${s.opts.priorCheck ? `<p>${s.right} of ${tot} recognized. This small sample only checks recognition. No words were marked as known or rescheduled.</p>` : ''}
-  <div class="sgrid">${tiles.map(t => `<div><b>${t[0]}</b><small>${t[1]}</small></div>`).join('')}</div>${s.learned || s.mastered ? `<p>${[s.learned && s.learned + ' new card' + (s.learned > 1 ? 's' : '') + ' started', s.mastered && s.mastered + ' mastered'].filter(Boolean).join(' · ')}</p>` : ''}${S.srs && more && s.mode === 'review' && !s.opts.today ? `<p>${more} more card${more > 1 ? 's' : ''} ready when you are.</p>` : ''}${s.mode === 'review' && Number.isFinite(rq?.nextDue) ? `<p>Next learning step at ${new Date(rq.nextDue).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})}. Try a sentence drill while you wait.</p>` : ''}${detail}</div>`;
+  <div class="sgrid">${tiles.map(t => `<div><b>${t[0]}</b><small>${t[1]}</small></div>`).join('')}</div>${s.learned || s.mastered ? `<p>${[s.learned && s.learned + ' new card' + (s.learned > 1 ? 's' : '') + ' started', s.mastered && s.mastered + ' reached a long interval'].filter(Boolean).join(' · ')}</p>` : ''}${S.srs && more && s.mode === 'review' && !s.opts.today ? `<p>${more} more card${more > 1 ? 's' : ''} ready when you are.</p>` : ''}${s.mode === 'review' && Number.isFinite(rq?.nextDue) ? `<p>Next learning step at ${new Date(rq.nextDue).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})}. Try a sentence drill while you wait.</p>` : ''}${detail}</div>`;
   sbody.scrollTop = 0; requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#sring'); if (r) r.style.strokeDashoffset = C * (1 - acc / 100); }));
   // In a Today plan the main button hands over to the next step; Keep going would leave the plan.
   const plan = !!s.opts.today, again = plan ? '' : s.mode === 'review' ? (more ? `<button class="btn p" data-act="again">Keep going</button>` : '') : `<button class="btn p" data-act="again">${s.opts.priorCheck && s.opts.src ? 'Another sample' : 'Again'}</button>`;

@@ -46,12 +46,28 @@ export async function loadData(files = courseFiles()) {
   D = course; AUDIO = audio; indexData();
   return D;
 }
-// A file that failed to load gives an empty stand-in for this call only: it is not kept, so the next call tries again.
-export async function loadDict() { if (!DICT) DICT = await getJSON('data/dict.json').catch(() => null); return DICT || { n: {}, a: {} }; }
-let SENT = null;
-export async function loadSentences() { if (!SENT) SENT = await getJSON('data/sentences.json').catch(() => null); return SENT || {}; }
-let GRAM = null;
-export async function loadGrammar() { if (!GRAM) GRAM = await getJSON('data/grammar.json').catch(() => null); return GRAM || { lessons: {}, ref: [] }; }
+// Deduplicate a cold download across search, drills and lesson menus.
+// A rejected request is forgotten immediately, so the next tap can retry.
+const reading = new Map();
+function reference(path) {
+  if (!reading.has(path)) {
+    reading.set(path,getJSON(path).catch(()=>null).finally(()=>reading.delete(path)));
+  }
+  return reading.get(path);
+}
+let SENT = null, GRAM = null;
+export async function loadDict() {
+  if (!DICT) DICT = await reference('data/dict.json');
+  return DICT || { n:{}, a:{} };
+}
+export async function loadSentences() {
+  if (!SENT) SENT = await reference('data/sentences.json');
+  return SENT || {};
+}
+export async function loadGrammar() {
+  if (!GRAM) GRAM = await reference('data/grammar.json');
+  return GRAM || { lessons:{}, ref:[] };
+}
 
 function put(c) { cardVersion++; CARDS[c.id] = c; (byKey[c.key] ??= []).push(c); return c; }
 export function addCustom(u) {

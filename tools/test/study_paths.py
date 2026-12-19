@@ -261,3 +261,47 @@ def spelling_retry(browser,url):
         control(pg,'trCheck').press('Enter')
         assert inspect(pg,tr+"return t.state().cur.done && !t.state().cur.ok && t.store().n['1r'][1]===1")
         return 'Write, review and Translation retry before grading, a real-word substitution still rejected'
+
+
+def delayed_reference(browser,url):
+    with profile(browser,url,18) as pg:
+        # Intercept the file in the window even when the worker holds a copy.
+        pg.add_init_script("""(() => {
+            const real = window.fetch;
+            window.grammarRequests=0;
+            let resolve;
+            const gate = new Promise(r=>{resolve=r});
+            window.releaseGrammar=resolve;
+            window.fetch=async (path,o)=>{
+                if (String(path).endsWith('data/grammar.json')) {
+                    window.grammarRequests++;
+                    if (window.grammarRequests===1) throw new Error('temporary failure');
+                    await gate;
+                }
+                return real(path,o);
+            };
+        })()""")
+        pg.reload(wait_until='domcontentloaded')
+        view(pg,'course')
+        tap(pg,'grammarIndex')
+        until(pg,"window.grammarRequests===1")
+        pg.locator('#toasts .toast').filter(has_text='Grammar unavailable').first.wait_for()
+        assert not control(pg,'gref').count()
+        tap(pg,'grammarIndex')
+        until(pg,"window.grammarRequests===2")
+        tap(pg,'lessonHub','[data-n="18"]')
+        tap(pg,'closeSheet')
+        tap(pg,'lessonHub','[data-n="109"]')
+        pg.evaluate('window.releaseGrammar()')
+        assert inspect(pg,"const g=await d.loadGrammar();return !!g.lessons[18] && !g.lessons[109]")
+        assert pg.evaluate('window.grammarRequests')==2
+        assert 'Thematic unit 9' in pg.locator('#spc .sph').inner_text()
+        assert not pg.locator('#lh-gram').is_visible()
+        tap(pg,'closeSheet')
+        tap(pg,'lessonHub','[data-n="18"]')
+        tap(pg,'grammar')
+        assert pg.locator('#spc .gr').inner_text()
+        pg.keyboard.press('Escape')
+        tap(pg,'phrases')
+        assert 'written for this app' in pg.locator('#spc .note').first.inner_text()
+        return 'Lost grammar download, retry, one shared request and rapid lesson switching'

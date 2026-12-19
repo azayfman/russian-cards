@@ -108,7 +108,7 @@ export function renderCourse() {
   const el = $('#v-course'); let html = `<div class="top"><h1 class="ru">Course<small>Lesson ${lessonLabel(S.cur)} is your current lesson</small></h1><button class="ibtn" data-act="globalSearch" aria-label="Search the course">${ic('search')}</button><button class="ibtn" data-act="grammarIndex" aria-label="Grammar reference">${ic('book')}</button></div>`;
   for (const [name, ls] of D.mods) {
     const real = ls.filter(n => hasVocab(n)); let all = [], done = 0; for (const n of real) { const cs = byL[n]; all = all.concat(cs); } const o = counts(all);
-    html += `<div class="modhead"><h2>${name}</h2><small>${all.length ? pct(o.mature + o.young, all.length) + '% learned' + knownTxt(o, all.length) + ' · ' + plural(all.length, 'word') : ''}</small></div><div class="path">`;
+    html += `<div class="modhead"><h2>${name}</h2><small>${all.length ? pct(o.mature + o.young, all.length) + '% in review' + knownTxt(o, all.length) + ' · ' + plural(all.length, 'word') : ''}</small></div><div class="path">`;
     for (const n of ls) {
       const rv = REV(n);
       if (rv) { html += `<button class="lnode rev" data-act="lessonHub" data-n="${n}"><span class="orb"><b>${ic('repeat')}</b></span><div><h3>Review of ${rv[0]}–${rv[rv.length - 1]}</h3><p>Lesson ${n} · all of them together, and a combined test</p></div>${ic('next')}</button>`; continue; }
@@ -125,11 +125,9 @@ export function renderCourse() {
 export function lessonHub(n, opts = {}) {
   const rv = REV(n), ls = rv || [n], cs = deckCards({ lessons: ls, types: { v: true }, extras: false, news: false }), o = counts(cs), ex = examCards(n), xs = ls.flatMap(k => byLx[k] || []), ns = ls.flatMap(k => byLn[k] || []), verbs = ls.flatMap(k => D.vl[k] || []), T = META.lessonTests[n], inDeck = ls.every(k => S.lessons.includes(k));
   const list = (arr, lim = 400) => arr.slice(0, lim).map(c => `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot ${stat(c.id)}"></i><span><b class="ru">${ruH(c.ru)}</b><small>${esc(c.en)}</small></span><span class="tg">${ST.cards[c.id]?.st ? ic('star') : ''}</span></button>`).join('');
-  lessonSentences(ls).then(a => { const b = $('#lh-phr'); if (b && a.length) { b.hidden = false; b.querySelector('small').textContent = a.length + ' sentences built from these words: read, hear, practice'; } }).catch(() => { });
-  loadGrammar().then(G => { const g = G.lessons && G.lessons[n]; const b = $('#lh-gram'); if (b && g) { b.hidden = false; b.querySelector('small').textContent = g.title || 'Notes and examples for this lesson'; } });
   sheet(`${sheetHead(isCustom(n) ? esc(lessonName(n)) : rv ? 'Lesson ' + n + ' · Review' : (n >= THEM0 ? 'Thematic unit ' + (n - 100) : 'Lesson ' + n), '')}
   <div class="lhero"><h2>${rv ? 'Review of ' + rv[0] + '–' + rv[rv.length - 1] : esc(lessonName(n))}</h2>${lessonRu(n) && !rv ? `<div class="rut ru">${ruH(lessonRu(n))}</div>` : ''}
-   <div style="margin-top:12px">${seg3(o, Math.max(1, cs.length))}</div><div class="legend"><span><i style="background:var(--good)"></i>${o.mature} mastered</span><span><i style="background:var(--young)"></i>${o.young} young</span><span><i style="background:var(--learn)"></i>${o.learning} learning</span><span>${o.new} new</span>${o.prior ? `<span><i style="background:${PRIOR}"></i>${o.prior} known before</span>` : ''}${o.susp ? `<span>${o.susp} suspended</span>` : ''}${T ? `<span>test best ${T.best}%</span>` : ''}</div>
+   <div style="margin-top:12px">${seg3(o, Math.max(1, cs.length))}</div><div class="legend"><span><i style="background:var(--good)"></i>${o.mature} long interval</span><span><i style="background:var(--young)"></i>${o.young} short interval</span><span><i style="background:var(--learn)"></i>${o.learning} learning</span><span>${o.new} new</span>${o.prior ? `<span><i style="background:${PRIOR}"></i>${o.prior} known before</span>` : ''}${o.susp ? `<span>${o.susp} suspended</span>` : ''}${T ? `<span>test best ${T.best}%</span>` : ''}</div>
    <div class="cta" style="margin-top:14px"><button class="btn p" data-act="lStudy" data-n="${n}">${ic('play', 'fill')}Study</button><button class="btn s" data-act="lTest" data-n="${n}">${ic('clip')}Class test</button></div></div>
   <div class="mtiles" style="margin-top:14px">
    <button class="mtile" data-act="lMode" data-n="${n}" data-m="cards" aria-label="Flashcards: ${plural(deckCards({ lessons: ls, types: { v: true } }).length, 'word')} in book order"><i>${ic('cards')}</i><b>Flashcards</b></button>
@@ -143,18 +141,36 @@ export function lessonHub(n, opts = {}) {
   </div>
   ${isCustom(n) ? '' : `<button class="btn s full" style="margin-top:12px" data-act="replyOpen" data-n="${n}">${ic('mic')}Try in Russian</button>`}
   ${isCustom(n) ? '' : `<div class="mod">Test day<button data-act="examPrep" data-n="${n}">Exam prep</button></div><div class="grp"><div class="row"><span>When is the test?<small>${(at => at ? Math.round(readiness(ex, at) * 100) + '% estimated preparation on test day' : Math.round(readiness(ex) * 100) + '% estimated preparation now')(examAt((S.exams || {})[n]))}. In the month before it, a countdown and exam plan show on the Study screen</small></span><input class="inp" type="date" id="examdate" data-n="${n}" min="${dkey()}" value="${esc((S.exams || {})[n] || '')}" style="max-width:150px" aria-label="Test date"></div>${(S.exams || {})[n] ? `<button class="row" data-act="examClear" data-n="${n}"><span>Clear the test date</span>${ic('x')}</button>` : ''}</div><div class="mod">This lesson and your deck</div><div class="grp"><button class="row${inDeck ? ' on' : ''}" data-act="lDeck" data-n="${n}" aria-pressed="${inDeck}"><span>In my deck<small>Its new words join your daily reviews</small></span><i class="sw"></i></button><button class="row${S.cur === n ? ' on' : ''}" data-act="lCur" data-n="${n}" aria-pressed="${S.cur === n}"${S.cur === n ? ' disabled' : ''}><span>Use as current ${rv ? 'review' : 'lesson'}</span><i class="sw"></i></button></div>`}
-  <div class="mod"><span>Vocabulary · ${cs.length}</span></div><div class="grp">${list(cs)}</div>
+  <div class="mod"><span>Vocabulary · ${cs.length}</span></div>
+  ${isCustom(n) ? '' : '<p class="note lesson-source">DLI course list. Open a card for its row and your textbook reference. Phrases, grammar notes and tests are practice material written for this app.</p>'}
+  <div class="grp">${list(cs)}</div>
   ${isCustom(n) && n !== CUSTOM0 ? `<div class="mod">This deck</div><div class="grp"><button class="row" data-sact="deckRen" data-n="${n}"><span>Rename this deck</span>${ic('pencil')}</button><button class="row danger" data-sact="deckDel" data-n="${n}"><span>Delete this deck<small>${cs.length ? 'Its ' + plural(cs.length, 'card') + ' and their progress go with it' : 'It has no cards'}</small></span>${ic('trash')}</button></div>` : ''}
   ${xs.length ? `<div class="mod"><span>Words you came across · ${xs.length}</span></div><div class="grp">${tog('extras', 'Include these when I study', 'Off keeps your deck to the official list')}${list(xs)}</div>` : ''}
   ${ns.length ? `<div class="mod"><span>News words · ${ns.length}</span></div><div class="grp">${tog('news', 'Include these when I study', 'Words of Russian news for the DLPT that the textbook lists lack. Written for this app')}${list(ns)}</div>` : ''}
   ${verbs.length ? `<div class="mod"><span>Verbs · ${verbs.length}</span></div><div class="grp">${verbs.map(v => { const c = CARDS['c:' + v]; return c ? `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot ${stat(c.id)}"></i><span><b class="ru">${ruH(c.vb.i)}</b><small>${esc(c.vb.en)} · ${c.vb.a === 'both' ? 'both aspects' : c.vb.a === 'pf' ? 'perfective' : 'imperfective'}</small></span><span class="tg"></span></button>` : ''; }).join('')}</div>` : ''}`, () => refreshView(), { push: !!opts.push });      // the Course screen shows a changed current lesson at once
+  // Keep the actual buttons. They can be in a previous sheet while a card
+  // is open, or a new lesson can already have buttons with the same IDs.
+  const phr=$('#lh-phr'), gram=$('#lh-gram');
+  if (phr) lessonSentences(ls).then(a => {
+    if (!a.length) return;
+    phr.hidden=false;
+    phr.querySelector('small').textContent=plural(a.length,'sentence')+' built from these words';
+  }).catch(()=>{});
+  if (gram) loadGrammar().then(G => {
+    const g=G.lessons?.[n];
+    if (!g) return;
+    gram.hidden=false;
+    gram.querySelector('small').textContent=g.title || 'Practice notes for this lesson';
+  });
 }
 
 // ---------------------------------------------------------------- phrase reader
-export async function phraseSheet(n) {
-  const rv = REV(n), ls = rv || [n], a = await lessonSentences(ls); if (!a.length) { toast('No phrases for this lesson yet', '', 'info'); return; }
+export async function phraseSheet(n, current=()=>true) {
+  const rv = REV(n), ls = rv || [n], a = await lessonSentences(ls);
+  if (!current()) return;
+  if (!a.length) { toast('No phrases for this lesson yet', '', 'info'); return; }
   const head = rv ? 'Lessons ' + rv[0] + '–' + rv[rv.length - 1] : n >= THEM0 ? 'Thematic unit ' + (n - 100) : 'Lesson ' + n;
-  sheet(`${sheetHead('Phrases', '')}<p class="note" style="margin:-6px 4px 12px">${esc(head)} · ${a.length} sentences made from the words of this lesson. Tap one to see what it means.</p>
+  sheet(`${sheetHead('Phrases', '')}<p class="note" style="margin:-6px 4px 12px">${esc(head)} · ${a.length} practice sentences written for this app. Tap one to see what it means.</p>
   <div class="grp" style="margin-bottom:12px"><button class="row" data-act="phShow" aria-pressed="false"><span>Show every translation</span><i class="sw"></i></button></div>
   <div class="phgo"><button class="btn s" data-act="lSent" data-n="${n}" data-m="cloze">${ic('text')}Fill the gap</button><button class="btn s" data-act="lSent" data-n="${n}" data-m="build">${ic('sort')}Word order</button><button class="btn s" data-act="lSent" data-n="${n}" data-m="dictation">${ic('ear')}Dictation</button></div>
   <div class="grp">${a.map(s => `<div class="phr" data-act="phRow" role="button" tabindex="0"><div class="ru">${ruH(s.ru)}</div><button class="spk" data-act="say" data-say="${esc(s.ru)}" data-force="1" aria-label="Listen">${ic('speaker')}</button><div class="en">${esc(s.en)}</div></div>`).join('')}</div>`, null, { push: true });
@@ -189,7 +205,7 @@ function deckHtml() {
     const rv = REV(k), on = rv ? rv.every(x => S.lessons.includes(x)) : S.lessons.includes(k);
     if (rv) return `<button class="row${on ? ' on' : ''}" data-act="lesson" data-n="${k}" aria-pressed="${on}"><i class="lead">${ic('repeat')}</i><span>Review of ${rv[0]}–${rv[rv.length - 1]}<small>Turns on lessons ${rv.join(', ')}</small></span><i class="sw"></i></button>`;
     const cs = byL[k] || [], o = counts(cs), vn = (D.vl[k] || []).length;
-    return `<button class="row${on ? ' on' : ''}" data-act="lesson" data-n="${k}" aria-pressed="${on}"><i class="lead" style="${k === S.cur ? 'outline:2px solid var(--warn);outline-offset:2px' : ''}"><b style="font:700 14px var(--fb);color:inherit">${lessonLabel(k)}</b></i><span>${esc(lessonName(k))}<small>${plural(cs.length, 'word')}${vn ? ' · ' + plural(vn, 'verb') : ''} · ${pct(o.mature + o.young, cs.length)}% learned${knownTxt(o, cs.length)}</small></span><i class="sw"></i></button>`;
+    return `<button class="row${on ? ' on' : ''}" data-act="lesson" data-n="${k}" aria-pressed="${on}"><i class="lead" style="${k === S.cur ? 'outline:2px solid var(--warn);outline-offset:2px' : ''}"><b style="font:700 14px var(--fb);color:inherit">${lessonLabel(k)}</b></i><span>${esc(lessonName(k))}<small>${plural(cs.length, 'word')}${vn ? ' · ' + plural(vn, 'verb') : ''} · ${pct(o.mature + o.young, cs.length)}% in review${knownTxt(o, cs.length)}</small></span><i class="sw"></i></button>`;
   };
   const own = customDecks().filter(d => (byL[d.id] || []).length);
   return `${sheetHead('Your deck', 'Done')}${orSwitch()}<p class="note" style="margin:-6px 4px 10px">${plural(n, 'card')} chosen${f != null ? ` · ${f} of them used by the practice modes` : ''}</p>

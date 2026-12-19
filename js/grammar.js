@@ -2,7 +2,7 @@
 import { $, esc, ic, ruH } from './util.js';
 import { META, save } from './store.js';
 import { loadGrammar, lessonName, lessonLabel, D } from './data.js';
-import { sheet, sheetHead, sheetOpen } from './ui.js';
+import { sheet, sheetHead, sheetOpen, toast } from './ui.js';
 
 // Markup: "# Heading", "> русский | English" (example), "! tip", "- item", "| a | b |" table rows (first row is the header; "|! a | b |" marks one that holds Russian),
 // *text* highlights; Russian inside {curly braces} is set in the Russian face with its stress marks.
@@ -22,19 +22,31 @@ export function renderMarkup(src) {
   }
   flush(); return out.join('');
 }
-export async function grammarSheet(n) {
-  const G = await loadGrammar(), g = G.lessons && G.lessons[n]; if (!g) return false;
+function missing(G) {
+  if (G.lessons && Object.keys(G.lessons).length) return false;
+  toast('Grammar unavailable','Check the connection and try again.','info');
+  return true;
+}
+export async function grammarSheet(n, current=()=>true) {
+  const G = await loadGrammar();
+  if (!current() || missing(G)) return;
+  const g = G.lessons[n]; if (!g) return false;
   (META.tot.grammar ??= {})[n] = 1; save();
   sheet(`${sheetHead('Lesson ' + lessonLabel(n) + ' · grammar')}<div class="gr"><h3 style="margin-top:0">${esc(g.title || lessonName(n))}</h3>${renderMarkup(g.body)}</div><div class="frow" style="margin-top:18px"><button class="btn s" data-act="grammarIndex">All grammar</button><button class="btn p" data-act="closeSheet">Done</button></div>`, null, { push: true }); return true;
 }
-export async function refSheet(id) {
-  const G = await loadGrammar(), r = (G.ref || []).find(x => x.id === id); if (!r) return;
+export async function refSheet(id, current=()=>true) {
+  const G = await loadGrammar();
+  if (!current() || missing(G)) return;
+  const r = (G.ref || []).find(x => x.id === id); if (!r) return;
   (META.tot.grammar ??= {})['r:' + id] = 1; save();
   sheet(`${sheetHead(esc(r.title))}<div class="gr">${renderMarkup(r.body)}</div>`, null, { push: true });
 }
-export async function grammarIndex() {
-  const G = await loadGrammar(), ls = Object.keys(G.lessons || {}).map(Number).sort((a, b) => a - b);
+export async function grammarIndex(current=()=>true) {
+  const G = await loadGrammar();
+  if (!current() || missing(G)) return;
+  const ls = Object.keys(G.lessons || {}).map(Number).sort((a, b) => a - b);
   sheet(`${sheetHead('Grammar')}
+  <p class="note lesson-source">These notes and tables are study aids written for this app.</p>
   ${(G.ref || []).length ? `<div class="mod">Reference tables</div><div class="grp">${G.ref.map(r => `<button class="row" data-act="gref" data-id="${esc(r.id)}"><i class="lead">${ic(r.icon || 'book')}</i><span>${esc(r.title)}<small>${esc(r.sub || '')}</small></span>${ic('next')}</button>`).join('')}</div>` : ''}
   <div class="mod">Lesson by lesson</div><div class="grp">${ls.map(n => `<button class="row" data-act="grammar" data-n="${n}"><i class="lead"><b style="font:700 14px var(--fb);color:inherit">${lessonLabel(n)}</b></i><span>${esc(G.lessons[n].title || lessonName(n))}<small>${esc(lessonName(n))}</small></span>${ic('next')}</button>`).join('') || '<div class="row"><span>Grammar notes are not loaded.</span></div>'}</div>`, null, { push: sheetOpen() });      // opened from a lesson's notes or a hub, closing it goes back there
 }

@@ -38,7 +38,7 @@ function brBase() {
   return cs;
 }
 // Words for a card's state, for the detail and for screen readers (the list shows it as a coloured dot).
-export const SN = { new: 'New', learning: 'In learning', young: 'Recently learned', mature: 'Mastered', prior: 'Previously known', susp: 'Suspended' };
+export const SN = { new: 'New', learning: 'In learning', young: 'Short interval', mature: 'Long interval', prior: 'Previously known', susp: 'Suspended' };
 const SR = 'style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"';
 // What the current sort orders by, shown in the row so the order can be read.
 function sortTag(c) {
@@ -80,7 +80,7 @@ function filterLine() {
 }
 const filterHtml = () => `${sheetHead('Show and sort', 'Done')}
   <div class="mod">Show</div><div class="fgrid">${selH('brL', BR.lesson, [['deck', 'My deck'], ['all', 'All lessons'], ...customDecks().filter(d => byL[d.id]).map(d => [d.id, d.name]), ...LESSONS().filter(n => !isCustom(n)).map(n => [n, lessonShort(n) + ' ' + lessonName(n)])], 'Lesson')}${selH('brT', BR.type, [['all', 'All types'], ['v', 'Vocabulary'], ['x', 'Come across'], ['c', 'Verb tables'], ['f', 'Verb forms']], 'Card type')}${selH('brS', BR.status, [...STATUS, ['susp', 'Suspended']].map(s => [s[0], s[0] === 'all' ? 'Any status' : s[1]]), 'Status')}</div>
-  <div class="legend" style="margin:10px 2px 0"><span><i style="background:color-mix(in srgb,var(--ink) 22%,transparent)"></i>New</span><span><i style="background:var(--learn)"></i>Learning</span><span><i style="background:var(--young)"></i>Young</span><span><i style="background:var(--good)"></i>Mastered</span><span><i class="dot prior"></i>Previously known</span></div>
+  <div class="legend" style="margin:10px 2px 0"><span><i style="background:color-mix(in srgb,var(--ink) 22%,transparent)"></i>New</span><span><i style="background:var(--learn)"></i>Learning</span><span><i style="background:var(--young)"></i>Short interval</span><span><i style="background:var(--good)"></i>Long interval</span><span><i class="dot prior"></i>Previously known</span></div>
   <div class="mod">Order</div><div class="grp">${SORTS.map(o => `<button class="row" data-act="brSort" data-v="${o[0]}" aria-pressed="${BR.sort === o[0]}"><span>${o[1]}</span>${BR.sort === o[0] ? ic('check') : ''}</button>`).join('')}</div>
   <div class="mod">These cards</div><div class="grp"><button class="row" data-act="brBulk"><i class="lead">${ic('more')}</i><span>Actions<small>Study, test, star, suspend, mark known, export</small></span>${ic('next')}</button></div>`;
 export function filterSheet() { sheet(filterHtml(), () => renderCards()); }

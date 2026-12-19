@@ -10,7 +10,7 @@ import traceback
 from flows import locally, profile, act, inspect, wait_for_session, sync_playwright, watch_actions
 from offline_browser import until
 from study_paths import (
-    coaching_buttons, deck_tools, early_trial, lesson_buttons, lesson_scopes, offline_fail,
+    coaching_buttons, deck_tools, delayed_reference, early_trial, lesson_buttons, lesson_scopes, offline_fail,
     spelling_retry, today_buttons,
 )
 from preferences import phone_icon, prior_sample, settings_and_recovery
@@ -740,6 +740,7 @@ def main():
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[2]
     cases=(
+        delayed_reference,
         spelling_retry,
         prior_sample,
         lesson_scopes,

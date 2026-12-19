@@ -135,9 +135,12 @@ export function reschedule(id, days) {
 }
 
 // ----- status
-export function stat(id) { const c = ST.cards[id]; if (!c || !c.s) return 'new'; if (c.su) return 'susp'; if (c.s === 2 && !c.r) return 'prior'; if (c.s === 2) return c.i >= Math.min(S.matureIvl, S.maxIvl) ? 'mature' : 'young'; return 'learning'; }      // with 'Longest interval' below 'Mastered at', the longest interval counts as mastered
+// Schedule labels describe the interval. A user can cap it below their
+// chosen threshold, so stats, filters, goals and achievements share this.
+export const longInterval = () => Math.min(S.matureIvl,S.maxIvl);
+export function stat(id) { const c = ST.cards[id]; if (!c || !c.s) return 'new'; if (c.su) return 'susp'; if (c.s === 2 && !c.r) return 'prior'; if (c.s === 2) return c.i >= longInterval() ? 'mature' : 'young'; return 'learning'; }
 export function isDue(c, now = Date.now()) { if (!c || !c.s || c.su) return false; return c.s === 2 ? dstart(c.d) <= dstart(now) : c.d <= now; }
-export const STATUS = [['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['due', 'Due'], ['mastered', 'Mastered'], ['prior', 'Previously known'], ['starred', 'Starred'], ['hard', 'Difficult'], ['flagged', 'Flagged'], ['noted', 'With notes']];
+export const STATUS = [['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['due', 'Due'], ['mastered', 'Long interval'], ['prior', 'Previously known'], ['starred', 'Starred'], ['hard', 'Difficult'], ['flagged', 'Flagged'], ['noted', 'With notes']];
 export function matchStatus(id, f) {
   const s = ST.cards[id], k = stat(id);
   return f === 'new' || f === 'prior' ? k === f : f === 'learning' ? (k === 'learning' || k === 'young') : f === 'due' ? isDue(s) : f === 'mastered' ? k === 'mature' : f === 'starred' ? !!s?.st

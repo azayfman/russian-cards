@@ -179,6 +179,11 @@ function priorSample() {
 // deck to a selection must never append to the textbook's group.
 function lessonSel(n) { return [...(REV(n) || [n])]; }
 let startTok = 0;
+// A late reference download must not reopen a sheet after navigation.
+function currentAction() {
+  const token = startTok;
+  return () => token===startTok;
+}
 async function startMode(mode, cards, opts) {
   if (mode === 'verbs') { const draw = () => shuffle(deckCards({ types: { v: false, c: true, f: false } })).slice(0, S.drillN || 15); return startSession('write', cards ? shuffle(cards).slice(0, S.drillN || 15) : draw(), { ...opts, src: opts && opts.src || draw }); }      // Again draws other verbs
   if ((mode === 'pairs' || mode === 'past') && !cards) cards = shuffle(deckCards({ types: { v: false, c: true, f: false } }));
@@ -231,10 +236,10 @@ const ACT = {
       toast('No audio played',noRuVoice()?'Choose a Russian voice under Settings or download the available recordings.':'Check your sound or connection and try again.','info');
   },
   // course
-  lessonHub(el) { lessonHub(+el.dataset.n); }, grammar(el) { grammarSheet(+el.dataset.n).then(ok => { if (ok === false) toast('No grammar notes for this lesson yet', '', 'info'); }); }, grammarIndex() { grammarIndex(); }, gref(el) { refSheet(el.dataset.id); },
+  lessonHub(el) { lessonHub(+el.dataset.n); }, grammar(el) { grammarSheet(+el.dataset.n,currentAction()).then(ok => { if (ok === false) toast('No grammar notes for this lesson yet', '', 'info'); }); }, grammarIndex() { grammarIndex(currentAction()); }, gref(el) { refSheet(el.dataset.id,currentAction()); },
   lStudy(el) { const n = +el.dataset.n, ls = lessonSel(n), q = lessonQueue(ls); closeSheets(); if (q.length) startSession('review', q, { lesson: n, src: () => lessonQueue(ls) }); else { toast('Nothing due in this lesson', 'Here are its cards to look through', 'info'); startSession('cards', deckCards({ lessons: ls, types: { v: true, c: false, f: false } }).filter(awake), { lesson: n }); } },
   lSent(el) { closeSheets(); startMode(el.dataset.m, null, { lesson: +el.dataset.n }); },
-  phrases(el) { phraseSheet(+el.dataset.n); },
+  phrases(el) { phraseSheet(+el.dataset.n,currentAction()); },
   phShow(el) { const on = !el.classList.contains('on'); el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); $$('#sheet .phr').forEach(r => r.classList.toggle('open', on)); sfx('tap'); },
   phRow(el) { el.classList.toggle('open'); sfx('tap'); },
   lMode(el) { const ls = lessonSel(+el.dataset.n), m = el.dataset.m; let cs = (m === 'verbs' ? deckCards({ lessons: ls, types: { v: false, c: true, f: false } }) : deckCards({ lessons: ls, types: { v: true, c: false, f: false } })).filter(awake); const all = cs, size = ['learn', 'write', 'listen'].includes(m) ? S.sessionSize : m === 'verbs' ? S.drillN || 15 : 200, draw = () => shuffle(all.filter(awake)).slice(0, size); closeSheets(); startMode(m, m === 'cards' ? cs : draw(), m === 'cards' ? { lesson: +el.dataset.n } : { lesson: +el.dataset.n, src: draw }); },      // a quiz round is a session's size; Again draws the next one from the lesson
@@ -416,7 +421,7 @@ function tapPosition(el) {
 let lastTap;
 document.addEventListener('click', e=>{
   const el=e.target.closest?.('button,[data-act],[data-sact],a');
-  if (!e.detail || !el) { if (el) startTok++; lastTap=null; return; }
+  if (!e.detail || !el) { if (el || e.target.id==='sheet') startTok++; lastTap=null; return; }
   const now=Date.now(), prev=lastTap, pos=tapPosition(el);
   const scrolled = prev && prev.box === pos.box && Math.abs(prev.top - pos.top) > 12;
   if (prev && !scrolled && now-prev.t<240 && !prev.el.isConnected && !sameSetting(prev.el,el) &&
@@ -464,7 +469,7 @@ document.addEventListener('focusin', e => {
 document.addEventListener('keydown', e => {
   const s = SES, k = e.key, inField = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
   if (e.isComposing) return;
-  if (k === 'Escape') { if (!$('#modal').hidden) return ACT.closeModal(); if (sheetOpen()) return closeSheet(); if (s) return quitSession(); return; }
+  if (k === 'Escape') { startTok++; if (!$('#modal').hidden) return ACT.closeModal(); if (sheetOpen()) return closeSheet(); if (s) return quitSession(); return; }
   if (!s || sheetOpen() || !$('#modal').hidden || e.defaultPrevented) return;
   if ((k === ' ' || k === 'Enter') && e.target.closest?.('button,a,select,summary,[role=button],[role=switch]')) {
     if (e.repeat) e.preventDefault();

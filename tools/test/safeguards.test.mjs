@@ -15,6 +15,22 @@ const d=await moduleFor('data'); await d.loadData();
 const {S,ST,META}=await moduleFor('store');
 const {track}=await moduleFor('learning');
 const srs=await moduleFor('srs');
+{
+  const {achStats}=await moduleFor('game');
+  const [a,b,c]=d.byL[18];
+  const {maxIvl,matureIvl}=S;
+  Object.assign(S,{maxIvl:14,matureIvl:21});
+  ST.cards[a.id]={s:2,r:4,i:14};
+  ST.cards[b.id]={s:2,r:0,i:40};
+  ST.cards[c.id]={s:2,r:4,i:21,su:1};
+  assert.equal(srs.longInterval(),14);
+  assert.equal(srs.counts([a,b,c]).mature,1);
+  assert.equal(achStats(true).mature,1,'a capped interval counts once, prior and suspended cards stay separate');
+  assert.equal(srs.matchStatus(a.id,'mastered'),true,'old saved filter name still works');
+  assert.equal(srs.matchStatus(b.id,'mastered'),false);
+  Object.assign(S,{maxIvl,matureIvl});
+  for (const x of [a,b,c]) delete ST.cards[x.id];
+}
 const {dkey,dayAdd,plain}=await moduleFor('util');
 const {prepSentences}=await moduleFor('drills');await prepSentences();
 const {hooks}=await moduleFor('session');

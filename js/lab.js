@@ -361,7 +361,7 @@ export function renderLab() {
   fixSet();
   const el = $('#v-lab');
   if (!IX) { el.innerHTML = `<div class="top"><h1 class="ru">Тексты<small>Loading…</small></h1></div>`; labIndex().then(() => { if (labHooks.tab() === 'lab') renderLab(); }); return; }
-  const top = `<div class="top"><h1 class="ru">Тексты</h1><button class="ibtn" data-act="labStats" aria-label="Progress in this section">${ic('chart')}</button><button class="ibtn" data-act="labSet" aria-label="Options for this section">${ic('sliders')}</button></div>`;
+  const top = `<div class="top"><h1 class="ru" lang="ru">Тексты</h1><button class="ibtn" data-act="labStats" aria-label="Progress in this section">${ic('chart')}</button><button class="ibtn" data-act="labSet" aria-label="Options for this section">${ic('sliders')}</button></div>`;
   if (!Object.keys(IX.s).length && !Object.keys(IX.q).length && !Object.keys(IX.p).length) { el.innerHTML = top + `<div class="empty"><h2>${IX.ok ? 'Nothing here yet' : 'Couldn’t load this section'}</h2><p>${IX.ok ? 'The sentences have not been added.' : 'Check the connection, then open this tab again.'}</p></div>`; if (!IX.ok) IX = null; return; }
   sweep();
   const sl = scopeLessons('s'), ql = scopeLessons('q'), pl = scopeLessons('p'), st = scopeText();
@@ -377,6 +377,7 @@ export function renderLab() {
   const row = (act, icon, b, small, attrs = '', on = true) => `<button class="row" data-act="${act}"${attrs}${on ? '' : ' disabled'}><i class="lead">${ic(icon)}</i><span>${b}<small>${small}</small></span>${ic('next')}</button>`;
   const exSub = (v, last, lis) => v ? `${v.parts.reduce((a, x) => a + x[3].filter(y => y != null).length, 0)} answered so far · tap to go on` : `${lis ? 'Passages by ear' : 'Unseen passages'}, level 1 to ${lis && planL ? estName(exTop(planL.list)) : '3'}${last ? ` · last time ${exEst(last) === '0' ? 'below level 1' : 'level ' + estName(exEst(last))}` : ''}`;
   el.innerHTML = top + `<button class="chip scopechip" data-act="labScope" aria-label="Lessons for this section: ${esc(st[0])}. Change them">${ic('book')}${esc(st[0])}${ic('down')}</button>
+  <p class="note lesson-source">Practice texts and translations written for this app</p>
   <section class="hero lcard"><h2>Sentence drills</h2><p class="sub">Fill in the ending or the verb form · ${sT ? `${fmtN(sT - sD)} of ${fmtN(sT)} new` : 'none for this lesson yet'}</p>
    <div class="cta"><button class="btn w" data-act="labGo" data-m="fill"${sT ? '' : ' disabled'}>${ic('play', 'fill')}Start</button><button class="btn g" data-act="labTopics"${sT ? '' : ' disabled'}>Grammar points</button></div>
    <button class="lnk" data-act="labGo" data-m="fill" data-adaptive="1">Adaptive: six levels, from choosing to translating ${ic('next')}</button></section>
