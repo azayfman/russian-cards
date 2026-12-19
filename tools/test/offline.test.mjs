@@ -17,7 +17,9 @@ function fileCache(files) {
     async put(path, response) {
       files.set(key(path), Buffer.from(await response.arrayBuffer()));
     },
-    async match(path) {
+    async match(path, opts) {
+      assert.ok(!opts?.ignoreSearch, 'use the exact cache index');
+      if (new URL(path.url || path,url).search) return undefined;
       const bytes = files.get(key(path));
       return bytes ? new Response(bytes) : undefined;
     }
@@ -89,6 +91,7 @@ for (const file of ['js/sync.js','js/progress-cache.js','js/learning.js','js/che
 assert.equal(await (await get('__ver')).text(),manifest.ver);
 assert.equal((await get('unknown.json')).status,503);
 assert.equal(get('https://api.github.com/gists/example'), undefined);
+assert.equal(get('/other-project/index.html'), undefined, 'other apps on the same origin must use their own files');
 console.log('Offline worker returned all '+entries.size+' core files and bypassed external requests.');
 
 // Run the app's downloader too. Interrupt a recording, resume, then disconnect.
@@ -139,7 +142,8 @@ for (const file of manifest.lazy) {
   assert.equal(response.status,200,file);
   assert.deepEqual(Buffer.from(await response.arrayBuffer()),read(file),file);
 }
-const partial = await get(recording,{headers:{Range:'bytes=4-63'}});
+const partial = await get(recording+'?v=2',{headers:{Range:'bytes=4-63'}});
+assert.deepEqual(Buffer.from(await (await get(recording+'?lang=ru')).arrayBuffer()),read(recording));
 assert.equal(partial.status,206);
 assert.deepEqual(Buffer.from(await partial.arrayBuffer()),read(recording).subarray(4,64));
 assert.equal((await get(recording,{headers:{Range:'bytes=99999999-'}})).status,416);

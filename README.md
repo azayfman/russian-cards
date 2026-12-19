@@ -18,7 +18,7 @@ This page is the repository, where the code is kept. The app itself is at the ad
 
 ## Studying offline
 
-Open the app while connected. The course and study screens save automatically, including in a regular browser. The course takes about 20 MB. A complete local copy with all recordings and paintings takes about 162 MB. Browser overhead varies.
+Open the app while connected. The course and study screens save automatically, including in a regular browser. The course takes about 20 MB. A complete local copy with all recordings and paintings takes about 164 MB. Browser overhead varies.
 
 In *Settings → Offline and data*, choose on-demand, current-lesson or all recordings. For art, choose on-demand, the current painting, the current painting and favorites, or the full gallery. Tap **Save or resume** to download the selection. The app shows how many bytes remain. Choosing a smaller set keeps files you already downloaded. New browser profiles start with the course. New Home Screen installs also request all recordings and the current painting. Use Wi-Fi if data is limited.
 
@@ -68,18 +68,18 @@ For words and sentences without recordings, install a Russian voice and test it 
 
 *Settings → Offline and data → Export a backup* creates a readable JSON file. It includes notes, textbook references, personal cards, test dates, schedules, comparison criteria and scores, settings, your icon and available history. Keep it private, outside the browser. The app reminds you every seven days by default.
 
-Use *Import a backup* on the other device. **Merge** combines records and keeps newer changes. **Replace all** replaces the local state after confirmation. When storage permits, the app keeps a copy for Undo. Open *Privacy and recovery* to see the latest local restore check. Confirm a known card, its due date and a personal note before removing your old copy. The app reads back the local card records, schedules, settings, skill results, Texts and Translation progress. It checks new review history rows when importing them. Keep the original file until you have checked your device. An imported icon or media download may still need attention.
+Use *Import a backup* on the other device. **Merge** combines records and keeps newer changes. **Replace all** replaces the local state after confirmation. When storage permits, the app keeps a copy for Undo. You can cancel while the app prepares that copy. Once the app starts applying changes, keep it open until it finishes. Open *Privacy and recovery* to see the latest local restore check. Confirm a known card, its due date and a personal note before removing your old copy. The app reads back the local card records, schedules, settings, skill results, Texts and Translation progress. It checks new review history rows when importing them. Keep the original file until you have checked your device. An imported icon or media download may still need attention.
 
 If the browser reports a save failure, export a backup before closing the tab. Free space and retry. The app tries to recover refused writes from a second local store on the next launch. A newer local save takes precedence. Both stores can be lost if you clear browser data.
 
-Only one tab can edit progress at once. If you switch tabs, follow the prompt to close the other tab or wait for it to release editing.
+Only one tab can edit progress at once. Choose **Use this tab** to move editing to another tab. This ends the previous session and keeps completed answers. The app waits for an active restore to finish. If a large import is still saving, wait for it to finish before trying again.
 
 1. To opt in, open *Settings → Offline and data → Sync devices*. Use a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) with only the Gists account permission set to read and write. Use a separate, unique passphrase of at least 14 characters. Keep the passphrase somewhere safe. The app stores neither secret.
 2. On the first device, leave the Gist ID blank and select *Create secret Gist and upload*. Save the returned ID. The browser encrypts the study data with AES-GCM before upload. GitHub receives the token for authentication and the encrypted files. A secret Gist can be accessed by anyone with its URL, so keep the ID private.
 3. On another device enter the same ID, a token for the same account and the same passphrase. Select *Merge and sync now*. Sync before and after studying on each device. There are no background uploads.
 4. Each browser writes its own files to the [Gist](https://docs.github.com/en/rest/gists/gists). Newer schedules, skill records, exam dates and Today plans take precedence. Concurrent daily totals use the larger count. The review history merges individual entries from the last year (older entries stay on each device and in its backups). Personal cards, notes, and Texts, Translation and Dictionary progress travel with the sync. Settings do not: the scheduler and its target recall, daily limits, learning steps, the current and selected lessons, the daily goal, appearance, sound and the icon stay on each device, and only exam dates travel. Set them the same way on each device.
 
-If a sync is interrupted, retry it. Local progress already merged stays on the device. Keep regular backups. Study data reset on one browser may return from another browser's snapshot. To start over across devices, clear the ID field and create a new Gist.
+If a sync is interrupted, retry it. Local progress already merged stays on the device. Keep regular backups. A full reset applies to other devices when they sync. A review saved after the reset can still appear. To keep studying separately, clear the ID field and create a new Gist.
 
 ## Your data and privacy
 
@@ -127,6 +127,7 @@ The app is static HTML, CSS and JavaScript with no runtime package install. The 
 2. Run `npm ci --prefix tools --ignore-scripts`, `npm --prefix tools run lint` and `node tools/check.mjs --ui`. Set `CHROME` to the Chromium or Chrome executable. The linter checks each button against its event dispatcher, including shared keyboards and menu helpers. Tests cover course data, answer keys, scheduling in several time zones, browser startup and study modes.
 3. For the browser journeys install `playwright==1.62.0` in Python and run `python -m playwright install --with-deps webkit`. Run each of `tools/test/flows.py`, `tools/test/journeys.py` and `tools/test/offline_browser.py` with `python` and either `--chrome /path/to/chrome` or `--webkit`. They use disposable profiles and simulated sync.
    For the same button check as CI, set `export RC_ACTION_LOG="$(mktemp)"` before the three scripts and run `npm --prefix tools run lint` again in that shell afterwards. Use a fresh log for each engine. This compares trusted pointer and keyboard activations with every registered action name. Journeys also assert the resulting changes. No study answers, field values or recordings enter the log. Unset `RC_ACTION_LOG` after testing.
+   For a complete offline check, add `--all-media` to `tools/test/offline_browser.py`. It downloads every recording and painting in a disposable browser profile, stops the server, restarts the browser and checks the bytes of every item against the release manifest.
 4. After pushing, GitHub Actions checks the published build on the main branch. `python tools/verify_release.py --core --wait 480` compares the live worker, manifest and course with the local build. Use `--all` for the full media library. `node tools/test/live.mjs` also exercises the live site offline.
 
 ### Course review

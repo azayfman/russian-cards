@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 import time
+import json
 from flows import Handler, Server, act, inspect, sync_playwright, watch_actions
 
 
@@ -19,7 +20,35 @@ def until(pg, predicate, timeout=18000):
         pg.wait_for_timeout(120)
 
 
-def run(engine, chrome=None):
+def verify_media(pg, manifest):
+    # Check exactly what fetch returns offline, including cache hits with
+    # a query string. An inventory alone cannot detect corrupt media.
+    expected = manifest['hashes']
+    started = time.monotonic()
+    result = pg.evaluate("""async hashes=>{
+        const files=Object.keys(hashes), bad=[];
+        let i=0,total=0;
+        async function worker(){
+            while(i<files.length){
+                const file=files[i++];
+                try {
+                    const res=await fetch(file+(i%2?'?offline=1':''));
+                    const bytes=await res.arrayBuffer();
+                    const hash=await crypto.subtle.digest('SHA-256',bytes);
+                    const hex=Array.from(new Uint8Array(hash,0,8),b=>b.toString(16).padStart(2,'0')).join('');
+                    if(!res.ok || !bytes.byteLength || hex!==hashes[file]) bad.push(file);
+                    total+=bytes.byteLength;
+                } catch { bad.push(file); }
+            }
+        }
+        await Promise.all(Array.from({length:4},worker));
+        return [files.length,total,bad.length,bad.slice(0,4)];
+    }""", expected)
+    print('Offline media verification',result,round(time.monotonic()-started,2),'s',flush=True)
+    assert result == [len(expected),sum(manifest['sizes'][f] for f in expected),0,[]],result
+
+
+def run(engine, chrome=None, all_media=False):
     base = Path(__file__).resolve().parents[2]
     server = Server(('127.0.0.1', 0), partial(Handler, directory=str(base)))
     url = 'http://127.0.0.1:%d/?sw=1' % server.server_port
@@ -78,6 +107,15 @@ def run(engine, chrome=None):
                   return p.favorites.total===9 && !p.favorites.left && p.gallery.left>0;
                 }""",timeout=60000)
                 until(pg, "document.querySelector('#offSize').textContent.startsWith('0 bytes')")
+                if all_media:
+                    pg.locator('#offAudio').select_option('audio')
+                    pg.locator('#offArt').select_option('gallery')
+                    until(pg,"!document.querySelector('[data-act=offline]').disabled")
+                    act(pg,'offline')
+                    until(pg,"!document.querySelector('[data-act=offline]').disabled",timeout=360000)
+                    final=pg.evaluate(status)
+                    assert final['ready'] and final['done']==final['total'],final
+                    print('Saved entire library',final['part']['audio'],final['part']['gallery'],flush=True)
                 # A real non-network launch cannot accidentally use a live local server.
         finally:
             server.shutdown()
@@ -87,6 +125,9 @@ def run(engine, chrome=None):
             pg.locator('[data-act=todayGo]').first.wait_for()
             latest=pg.evaluate(status)
             assert latest['choiceReady'] and latest['part']['favorites']['total']==9,latest
+            if all_media:
+                assert latest['ready'],latest
+                verify_media(pg,json.loads((base/'data/assets.json').read_text(encoding='utf-8')))
             assert pg.evaluate("async()=> (await fetch('themes/acrobats/bg.webp')).ok")
             act(pg,'todayGo')
             pg.locator('#fc').wait_for()
@@ -105,7 +146,7 @@ def run(engine, chrome=None):
               const card=d.byL[18].find(c=>a.hasNative(d.sayOf(c)));
               const word=await a.speak(d.sayOf(card),{force:true,recordingsOnly:true});
               const reply=await a.replyAudio(18);
-              const res=await fetch('audio/replies/18.mp3',{headers:{Range:'bytes=0-63'}});
+              const res=await fetch('audio/replies/18.mp3?v=1',{headers:{Range:'bytes=0-63'}});
               return [word,reply,res.status,(await res.arrayBuffer()).byteLength]""")
             print('Offline grade, reload, word, reply and byte range',sound,flush=True)
             assert sound==[True,True,206,64],sound
@@ -117,6 +158,8 @@ if __name__ == '__main__':
     group=parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--chrome')
     group.add_argument('--webkit',action='store_true')
+    parser.add_argument('--all-media',action='store_true',
+                        help='Also save and check every recording and painting on a cold offline launch')
     args=parser.parse_args()
     with sync_playwright() as playwright:
-        run(playwright.webkit if args.webkit else playwright.chromium, args.chrome)
+        run(playwright.webkit if args.webkit else playwright.chromium, args.chrome, args.all_media)

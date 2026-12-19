@@ -400,6 +400,7 @@ async function ranged(req, res) {
 }
 self.addEventListener('fetch', e => {
   const r = e.request, url = new URL(r.url); if (r.method !== 'GET' || url.origin !== location.origin) return;
+  if (!url.href.startsWith(self.registration.scope)) return;
   if (url.pathname.endsWith('/__ver')) return e.respondWith(new Response(VER, { headers: { 'Content-Type': 'text/plain' } }));      // which build is running
   // The downloader validates the bytes and replaces a file only on success.
   // Never satisfy that request with a stale offline fallback.
@@ -409,13 +410,17 @@ self.addEventListener('fetch', e => {
     const cache = await caches.open(asset ? ASSETS : CORE);
     // The manifest belongs to this worker. Reading a newer manifest before
     // its course has finished installing would mix two different releases.
-    const hit = await cache.match(r, {ignoreSearch:true}) ||
+    // Every write uses the canonical URL. Strip the query before lookup
+    // so versioned URLs also use the cache index. Searching all cached
+    // responses on every word or thumbnail stalls large offline libraries.
+    const key = url.origin + url.pathname;
+    const hit = await cache.match(key) ||
       (r.mode === 'navigate' ? await cache.match('./') || await cache.match('index.html') : undefined);
     if (hit) return ranged(r, hit);
     try {
       const res = await fetch(r.headers.has('range') ? new Request(r.url) : r);
       // A file list fetched here may be a newer build's: it is never stored as this build's own.
-      if (res.status === 200 && !url.pathname.endsWith('/' + MANIFEST)) await cache.put(url.pathname, res.clone()).catch(() => {});
+      if (res.status === 200 && !url.pathname.endsWith('/' + MANIFEST)) await cache.put(key, res.clone()).catch(() => {});
       return ranged(r, res);
     } catch { return new Response('Offline', {status:503, statusText:'Offline'}); }
   })());
