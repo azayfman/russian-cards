@@ -16,7 +16,9 @@ function suspend() {
   if (!active) return;
   active = false;
   clearInterval(heartbeat);
-  if (fallback && readLease()?.token === token) localStorage.removeItem(lease);
+  if (fallback && readLease()?.token === token) {
+    try { localStorage.removeItem(lease); } catch { /* expires on its own */ }
+  }
   release?.();
 }
 export function ownsWriter() {
@@ -84,7 +86,14 @@ async function acquireLease() {
   // Let overlapping starts settle, then only the surviving owner loads data.
   await new Promise(resolve=>setTimeout(resolve,80));
   if (readLease()?.token !== token) return waiting();
-  heartbeat = setInterval(()=>{ if (ownsWriter()) renew(); },4000);
+  heartbeat = setInterval(() => {
+    if (!ownsWriter()) return;
+    try { renew(); } catch {
+      // The old lease is still ours until another tab acquires it. Never
+      // overwrite its new token after a failed renewal or a suspended timer.
+      window.dispatchEvent(new CustomEvent('rc-storage-full'));
+    }
+  },4000);
   return start();
 }
 export async function launch() {

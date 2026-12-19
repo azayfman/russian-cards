@@ -1,8 +1,9 @@
 import { keypad, enterKey } from './keyboard.js';
 import { cardVersion } from './data.js';
+import { checkSlot, progressSlot } from './progress-cache.js';
 import { ownsWriter } from './writer.js';
 // The Texts section: sentence drills, quick reads and reading analysis. Its progress is kept apart from the cards.
-import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, norm, headword, dkey, dayAdd, fmtSec, fmtN, pct, CUT, debounce, plural } from './util.js';
+import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, norm, headword, dkey, dayAdd, fmtSec, fmtN, pct, CUT, plural } from './util.js';
 import { gradeSentence, tokens as toks, equivalent } from './grading.js';
 import { trLabRow } from './translate.js';
 import { S, ST, META, save, setS, logDay, idbGet, idbSet } from './store.js';
@@ -84,21 +85,73 @@ export let LB = fresh();
 let BADSTORE = false;      // then the IndexedDB copy is offered as if the store were missing
 { let raw = null; try { raw = localStorage.getItem(KEY); const j = JSON.parse(raw || 'null'); if (j && j.v === 1) LB = sane(j); else if (raw && raw !== 'null') throw 0; } catch (e) { BADSTORE = !!raw; try { if (raw && localStorage.getItem(KEY + '.bad') == null) localStorage.setItem(KEY + '.bad', raw); } catch (e2) { } } }
 { const old = Date.now() - 120 * 864e5; for (const k in LB.changed) if (LB.changed[k] < old && !(LB.miss[k.split(':')[0]] || '').includes(k.split(':')[1])) delete LB.changed[k]; }      // an answer's stamp only matters for a while; a current miss keeps its own
-// SAVED is what storage holds: an unchanged store is never written, so an idle second tab or an unreadable store cannot erase newer progress.
-let saveT = 0, SETS = {}, SAVED = JSON.stringify(LB);
-// A second copy in IndexedDB, as the cards have: if the browser clears localStorage alone, Texts progress and an unfinished exam come back.
-const mirrorLab = debounce(() => { let x = null, p = null, xl = null; try { x = localStorage.getItem('rc3x'); p = localStorage.getItem('rc3p'); xl = localStorage.getItem('rc3xl'); } catch (e) { } idbSet('lab', JSON.stringify({ lb: SAVED, x, p, xl })); }, 4000);
-function flushLab() { if (!ownsWriter()) return; clearTimeout(saveT); const j = JSON.stringify(LB); if (j === SAVED) return; try { localStorage.setItem(KEY, j); SAVED = j; mirrorLab(); } catch (e) { window.dispatchEvent(new CustomEvent('rc-storage-full')); } }
-if (localStorage.getItem(KEY) == null || BADSTORE) idbGet('lab').then(v => {
-  let j = null; try { j = JSON.parse(v || 'null'); } catch (e) { } if (!obj(j) || (localStorage.getItem(KEY) != null && !BADSTORE)) return;
-  try { const lb = JSON.parse(j.lb || 'null'); if (lb && lb.v === 1) labImport(lb, !Object.keys(LB.seen).length && !Object.keys(LB.pass).length && !LB.ex.length); if (j.x && localStorage.getItem('rc3x') == null) localStorage.setItem('rc3x', j.x); if (j.p && localStorage.getItem('rc3p') == null) localStorage.setItem('rc3p', j.p); if (j.xl && localStorage.getItem('rc3xl') == null) localStorage.setItem('rc3xl', j.xl); } catch (e) { }
-  if (labHooks.tab() === 'lab' && !LS) renderLab();
-}).catch(() => { });
+// Keep failed saves and practice checkpoints apart so one failed write
+// cannot revive an exam the learner has already submitted.
+const texts = progressSlot(KEY);
+const XKEY = 'rc3x', XLKEY = 'rc3xl', PKEY = 'rc3p';
+const drafts = { x:progressSlot(XKEY), xl:progressSlot(XLKEY), p:progressSlot(PKEY) };
+const examSlot = lis => lis ? drafts.xl : drafts.x;
+let saveT = 0, mirT = 0, SETS = {}, SAVED = JSON.stringify(LB);
+function mirrorLab(now = false) {
+  clearTimeout(mirT);
+  const write = () => {
+    mirT = 0;
+    if (!ownsWriter()) return;
+    const { x, xl, p } = drafts;
+    idbSet('lab', JSON.stringify({ lb:SAVED, x:x.read(), p:p.read(), xl:xl.read() }));
+  };
+  if (now) write();
+  else mirT = setTimeout(write, 4000);
+}
+function flushLab() {
+  if (!ownsWriter()) return;
+  clearTimeout(saveT);
+  const j = JSON.stringify(LB);
+  if (j === SAVED && !texts.failed()) return;
+  if (!texts.store(j)) return;
+  SAVED = j;
+  mirrorLab();
+}
+export function verifyTexts() {
+  flushLab();
+  return checkSlot(texts, LB, fresh, sane);
+}
+export const textsReady = Promise.all([texts, ...Object.values(drafts)].map(slot => slot.ready))
+  .then(async ([repaired, ...resumed]) => {
+    if (!ownsWriter()) return;
+    if (repaired) {
+      const raw = texts.read(), j = JSON.parse(raw || 'null');
+      if (j?.v === 1) {
+        SAVED = raw;
+        LB = sane(j);
+        SETS = {};
+        adopt();
+      }
+    } else if (texts.read() == null || BADSTORE) {
+      const raw = await idbGet('lab');
+      if (!ownsWriter() || (texts.read() != null && !BADSTORE)) return;
+      const j = JSON.parse(raw || 'null');
+      if (!obj(j)) return;
+      const lb = JSON.parse(j.lb || 'null');
+      if (lb?.v === 1) labImport(lb, false);
+      Object.entries(drafts).forEach(([key, slot], index) => {
+        if (!resumed[index] && typeof j[key] === 'string' && slot.read() == null) slot.store(j[key]);
+      });
+    }
+    if (repaired || resumed.some(Boolean)) mirrorLab(true);
+    if (labHooks.tab() === 'lab' && !LS) renderLab();
+  }).catch(() => {});
 const persist = () => { clearTimeout(saveT); saveT = setTimeout(flushLab, 400); };
 // Another tab saved Texts progress: merge it in, so neither tab's work is lost when the other one writes next. SAVED is what storage now
 // holds, so the merge is written back only when it adds something the other tab did not have.
 window.addEventListener('storage', e => { if (e.key !== KEY || !e.newValue || e.newValue === SAVED) return; let j = null; try { j = JSON.parse(e.newValue); } catch (x) { } if (!obj(j) || j.v !== 1) return; SAVED = e.newValue; labImport(j, false); });
-window.addEventListener('pagehide', () => { flushLab(); exSave(); psSave(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { flushLab(); exSave(); psSave(); } });
+function saveOnHide() {
+  if (!ownsWriter()) return;
+  flushLab(); exSave(); psSave();
+  if (mirT) mirrorLab(true);
+}
+window.addEventListener('pagehide', saveOnHide);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveOnHide(); });
 const tk = (n, key) => n + ':' + key;
 const ids = s => { const o = []; for (let i = 0; i + 4 <= (s || '').length; i += 4) o.push(s.slice(i, i + 4)); return o; };
 adopt();
@@ -112,7 +165,7 @@ function setMiss(f, id, on) { const s = missOf(f);
 const today = () => LB.day[dkey()] ??= [0, 0, 0, 0, 0, 0, 0];      // sentences, right, quick reads, best, passage questions, best, seconds
 export const labExport = () => JSON.parse(JSON.stringify(LB));
 export function labImport(j, replace) {
-  const o = sane(j); if (replace) { LB = o; exDrop(); } else {
+  const o = sane(j); if (replace) { LB = o; exDrop(); psDrop(); } else {
     // Older backups lack timestamps. Keep their misses unless a newer attempt
     // resolved one. For newer data the same attempt owns the miss and its due time.
     const files=new Set([...Object.keys(LB.miss),...Object.keys(o.miss)]);
@@ -147,7 +200,7 @@ export function labImport(j, replace) {
 const LABTOPIC = /^(grammar|text|ear)\|/;
 export function labReset() {
   delete META.stages; META.stagesReset = Date.now(); const ev = evidence(); for (const k in ev.topics) if (LABTOPIC.test(k)) delete ev.topics[k]; ev.misses = ev.misses.filter(m => !LABTOPIC.test(m.topic || ''));
-  save(); LB = fresh(); SETS = {}; flushLab(); exDrop(); try { localStorage.removeItem(OWNKEY); localStorage.removeItem(PKEY); } catch (e) { }
+  save(); LB = fresh(); SETS = {}; flushLab(); exDrop(); psDrop(); try { localStorage.removeItem(OWNKEY); } catch (e) { }
 }
 
 // ---------------------------------------------------------------- content
@@ -299,29 +352,31 @@ const playerH = mini => `<div class="lplayer${mini ? ' mini' : ''}"><button clas
 // ---------------------------------------------------------------- the mock exam: what it is built from, and where an unfinished one is kept
 const LVK = LEVELS.map(l => l[0]);
 const estName = k => k === '0' ? 'Below 1' : (LEVELS.find(l => l[0] === k) || ['', k])[1];
-const XKEY = 'rc3x', XLKEY = 'rc3xl', PKEY = 'rc3p';      // an unfinished reading exam, an unfinished listening exam; a passage with answers not yet submitted
-const xkey = lis => lis ? XLKEY : XKEY;
 function exSave() { if (!ownsWriter()) return;
   const s = LS, ex = s && s.ex; if (!ex || s.fin) return; if (ex.lis) ex.parts[ex.pi].plays = completedPlays();      // the plays used on the passage on screen
-  try { localStorage.setItem(xkey(ex.lis), JSON.stringify({ v: 1, form: ex.form, pi: ex.pi, forward:ex.forward, hold:ex.hold, used: Math.round(ex.used), limit: ex.limit, rep: ex.rep || 0, pl: ex.plays || 0, sl: ex.slow ? 1 : 0, t: Date.now(), parts: ex.parts.map(p => [p.f, p.P.id, p.lv, p.pick, p.ord, p.struck.map(x => [...x]), p.plays || 0, p.exposure||'']) })); } catch (e) { }
+  examSlot(ex.lis).store(JSON.stringify({ v: 1, form: ex.form, pi: ex.pi, forward:ex.forward, hold:ex.hold, used: Math.round(ex.used), limit: ex.limit, rep: ex.rep || 0, pl: ex.plays || 0, sl: ex.slow ? 1 : 0, t: Date.now(), parts: ex.parts.map(p => [p.f, p.P.id, p.lv, p.pick, p.ord, p.struck.map(x => [...x]), p.plays || 0, p.exposure||'']) }));
   mirrorLab();
 }
 function exSaved(lis) {
   try {
-    const j = JSON.parse(localStorage.getItem(xkey(lis)) || 'null');
+    const j = JSON.parse(examSlot(lis).read() || 'null');
     if (obj(j) && j.v === 1 && typeof j.form === 'string' && (lis ? j.form === 'ear' : /^(mix|e\d+)$/.test(j.form)) && typeof j.used === 'number' && j.used >= 0 && Array.isArray(j.parts) && j.parts.length && j.parts.every(p => Array.isArray(p) && typeof p[0] === 'string' && FKEY.test(p[0]) && typeof p[1] === 'string' && Array.isArray(p[3]) && Array.isArray(p[4]))) return j;
   } catch (e) { }
   return null;
 }
-function exDrop(lis) { try { if (lis !== true) localStorage.removeItem(XKEY); if (lis !== false) localStorage.removeItem(XLKEY); } catch (e) { } mirrorLab(); }      // no argument: both
+function exDrop(lis) {
+  if (lis !== true) drafts.x.store(null);
+  if (lis !== false) drafts.xl.store(null);
+  mirrorLab();
+}
 // A passage with answers not yet submitted is kept the same way, so a reload or an evicted app does not lose them (Today keeps its own).
 function psSave() { if (!ownsWriter()) return;
   const s = LS; if (!s || s.mode !== 'deep' || s.ex || s.today || s.fin || (!s.pick.some(p => p != null) && !(s.listen && completedPlays()))) return;      // plays used under a limit are kept too
-  try { localStorage.setItem(PKEY, JSON.stringify({ v: 1, f: s.f, id: s.P.id, listen: !!s.listen, pick: s.pick, ord: s.ord, struck: s.struck.map(x => [...x]), secs: Math.round((Date.now() - s.t0) / 1000), plays: completedPlays(), t: Date.now() })); } catch (e) { }
+  drafts.p.store(JSON.stringify({ v: 1, f: s.f, id: s.P.id, listen: !!s.listen, pick: s.pick, ord: s.ord, struck: s.struck.map(x => [...x]), secs: Math.round((Date.now() - s.t0) / 1000), plays: completedPlays(), t: Date.now() }));
   mirrorLab();
 }
-function psSaved() { try { const j = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (obj(j) && j.v === 1 && typeof j.f === 'string' && FKEY.test(j.f) && /^[pl]/.test(j.f) && typeof j.id === 'string' && Array.isArray(j.pick) && Array.isArray(j.ord) && j.pick.length === j.ord.length) return j; } catch (e) { } return null; }
-function psDrop() { try { localStorage.removeItem(PKEY); } catch (e) { } mirrorLab(); }
+function psSaved() { try { const j = JSON.parse(drafts.p.read() || 'null'); if (obj(j) && j.v === 1 && typeof j.f === 'string' && FKEY.test(j.f) && /^[pl]/.test(j.f) && typeof j.id === 'string' && Array.isArray(j.pick) && Array.isArray(j.ord) && j.pick.length === j.ord.length) return j; } catch (e) { } return null; }
+function psDrop() { drafts.p.store(null); mirrorLab(); }
 // A sitting with more than a third of its questions blank gives no level, does not use up its form, and is left out of "last time".
 const exSum = e => { let b = 0, n = 0; for (const k in e.lv) { b += e.lv[k][0]; n += e.lv[k][1]; } return [b, n]; };
 const exCounts = e => !(e.bl > exSum(e)[1] / 3);

@@ -360,7 +360,7 @@ export const storageIssue = () => loadIssue;
 // merge alone cannot tell us whether the browser accepted the writes.
 export function verifyProgress() {
   flush();
-  if (!ready || storageFailing() || !ownsWriter() || mainDirty || cardsDirty) return false;
+  if (!ready || storageFailing() || !ownsWriter() || mainDirty || cardsDirty || logBuf.size) return false;
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const rows=(a,b)=>isObj(b) && Object.keys(a).length===Object.keys(b).length &&
     keysOf(a).every(id=>same(a[id],b[id]));
@@ -401,9 +401,9 @@ async function tx(run, fail) {
   }
   return fail;
 }
-export const idbGet = k => tx((d, res) => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); }, undefined);
+export const idbGet = (k, fail) => tx((d, res) => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(fail); }, fail);
 export const idbSet = (k, v) => tx((d, res) => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(true); t.onerror = t.onabort = () => res(false); }, false);
-export const idbKeys = prefix => tx((d, res) => { const q = d.transaction('kv').objectStore('kv').getAllKeys(); q.onsuccess = () => res((q.result || []).filter(k => String(k).startsWith(prefix))); q.onerror = () => res([]); }, []);
+export const idbKeys = (prefix, fail = []) => tx((d, res) => { const q = d.transaction('kv').objectStore('kv').getAllKeys(); q.onsuccess = () => res((q.result || []).filter(k => String(k).startsWith(prefix))); q.onerror = () => res(fail); }, fail);
 export const idbDel = k => tx((d, res) => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').delete(k); t.oncomplete = () => res(true); t.onerror = t.onabort = () => res(false); }, false);
 
 // ----- saving
@@ -513,9 +513,13 @@ export async function restoreNewer() {
   try {
     const lsAt = +rawLS(LSAT) || 0, empty = !rawLS(LS) && !rawLS(LSC); let j = null;
     const s = await idbGet('state'); if (typeof s === 'string') try { j = JSON.parse(s); } catch (e) { }
-    const good = isObj(j) && j.v === 3 && isObj(j.cards) && isObj(j.meta) && (Object.keys(j.cards).length > 0 || Object.keys(isObj(j.meta.log) ? j.meta.log : {}).length > 0);
+    // Custom vocabulary, settings, practice results and deliberate resets
+    // can all be valid saves before (or without) a single graded card.
+    const good = isObj(j) && j.v === 3 && isObj(j.cards) && isObj(j.meta) &&
+      (Object.keys(j.cards).length || Object.keys(isObj(j.meta.log) ? j.meta.log : {}).length ||
+        (num(j.at) && j.at > 0 && isObj(j.set) && Array.isArray(j.custom) && Array.isArray(j.decks)));
     const how = !good ? null : empty ? 'empty' : loadIssue === 'damaged' ? 'damaged' : num(j.at) && j.at > lsAt ? 'newer' : null;
-    if (how) { adoptState(j); chg = Math.max(Date.now(), num(j.at) ? j.at : 0); mainDirty = cardsDirty = true; }
+    if (how) { adoptState(j); chg = Math.max(Date.now(), num(j.at) ? j.at : 0, lsAt + 1); mainDirty = cardsDirty = true; }
     else if (loadIssue === 'damaged') { const bad = {}; for (const k of [LS, ...tables.flatMap(t => [t.key,t.jkey])]) bad[k] = rawLS(k); await idbSet('bad:' + Date.now(), JSON.stringify(bad)); }
     out = { how, issue: loadIssue, parts: how && isObj(j.parts) ? j.parts : null };
   } catch (e) { }
@@ -526,31 +530,89 @@ export async function restoreNewer() {
 export function storageUse() { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^rc/.test(k)) o[k] = (localStorage.getItem(k) || '').length; } } catch (e) { } return o; }
 
 // ----- review log: one IndexedDB entry per study day, rows of [time, cardId, grade, stateBefore, intervalAfter(days), answerMs, mode]
-const logBuf = {}; let logLoaded = {};
-export function logReview(row) { const k = dkey(row[0]); (logBuf[k] ??= []).push(row); }
-// A backup or sync may run while the previous background write is still pending.
+// Append and undo share one queue. An undo can arrive while the first
+// transaction is reading the previous day or writing the last answer.
+const logBuf = new Map(), logLoaded = new Map();
+const unreadable = Symbol('unreadable log');
 let logWrites = Promise.resolve();
+function queueLog(k, op) {
+  if (!logBuf.has(k)) logBuf.set(k, []);
+  logBuf.get(k).push(op);
+}
+export function logReview(row) { queueLog(dkey(row[0]), { row }); }
+export function popLog(id, k = dkey(), at) {
+  queueLog(k, { id, at });
+  flushLog();
+}
+function applyLog(rows, ops) {
+  if (!ops?.length) return rows;
+  const next = rows.slice();
+  for (const {row,id,at} of ops) {
+    if (row) next.push(row);
+    else {
+      for (let i = next.length - 1; i >= 0; i--) {
+        if (next[i][1] === id && (at == null || next[i][0] === at)) {
+          next.splice(i, 1);
+          break;
+        }
+      }
+    }
+  }
+  return next;
+}
+async function logDayRows(k) {
+  if (logLoaded.has(k)) return logLoaded.get(k);
+  const rows = await idbGet('log:' + k, unreadable);
+  if (rows !== undefined && !Array.isArray(rows)) throw Error('Review history could not be read.');
+  logLoaded.set(k, rows || []);
+  return logLoaded.get(k);
+}
+async function logDays() {
+  const keys = await idbKeys('log:', null);
+  if (!keys) throw Error('Review history is unavailable. Check storage before retrying.');
+  return [...new Set([...keys.map(key => key.slice(4)), ...logBuf.keys()])].sort();
+}
 function flushLog() {
-  if (Object.keys(logBuf).length) logWrites = logWrites.then(writeLog);
+  if (logBuf.size) logWrites = logWrites.then(writeLog);
   return logWrites;
 }
 async function writeLog() {
-  for (const k of Object.keys(logBuf)) {
-    const add = logBuf[k]; delete logBuf[k]; if (!add.length) continue;
-    const cur = logLoaded[k] || (await idbGet('log:' + k)) || [];
-    const all = cur.concat(add);
-    // A refused write keeps the rows for the next try rather than dropping them.
-    if (await idbSet('log:' + k, all)) logLoaded[k] = all; else { (logBuf[k] ??= []).unshift(...add); storageEvent(false); return; }
+  try {
+    for (const [k, ops] of logBuf) {
+      if (!ownsWriter()) return;
+      const count = ops.length;
+      const rows = applyLog(await logDayRows(k), ops.slice(0, count));
+      if (!ownsWriter()) return;
+      if (!await idbSet('log:' + k, rows)) throw Error('History write failed');
+      logLoaded.set(k, rows);
+      ops.splice(0, count);
+      if (!ops.length) logBuf.delete(k);
+    }
+  } catch {
+    // Keep refused changes in memory for a later retry and for export.
+    storageEvent(false);
   }
 }
 export async function readLog(days) {
   await flushLog();
-  const keys = (await idbKeys('log:')).sort(); const out = [];
-  for (const k of (days ? keys.slice(-days) : keys)) { const rows = logLoaded[k.slice(4)] || (await idbGet(k)) || []; logLoaded[k.slice(4)] = rows; for (const r of rows) out.push(r); }
+  const keys = await logDays(), out = [];
+  for (const k of (days ? keys.slice(-days) : keys)) {
+    for (const r of applyLog(await logDayRows(k), logBuf.get(k))) out.push(r);
+  }
   return out;
 }
-export function popLog(id, k = dkey()) { const b = logBuf[k]; if (b && b.length && b[b.length - 1][1] === id) { b.pop(); return; } const l = logLoaded[k]; if (l && l.length && l[l.length - 1][1] === id) { l.pop(); idbSet('log:' + k, l); } }
-export async function clearLog() { await flushLog(); for (const k of await idbKeys('log:')) await idbDel(k); logLoaded = {}; for (const k in logBuf) delete logBuf[k]; }
+export async function clearLog() {
+  await flushLog();
+  try {
+    for (const k of await logDays()) {
+      if (!ownsWriter() || !await idbDel('log:' + k)) return false;
+      logLoaded.delete(k);
+      logBuf.delete(k);
+    }
+    logLoaded.clear();
+    return true;
+  } catch { return false; }
+}
 // A card record as the app expects it: numbers where numbers belong, known flags only. Null for anything that is not a record.
 // ft holds when each note, star, flag or suspension was last set (srs.js patchCard); rs when the schedule was last reset.
 export function saneCard(r) {
@@ -566,15 +628,53 @@ export function saneCard(r) {
 // A review-log row: a time, a card id and a few numbers or short strings.
 const saneRow = r => Array.isArray(r) && r.length <= 12 && num(r[0]) && typeof r[1] === 'string' && r[1].length <= 300 && r.every(x => x == null || num(x) || (typeof x === 'string' && x.length <= 300));
 export async function importLog(rows, after = 0) {
-  await flushLog(); const by = {}; for (const r of Array.isArray(rows) ? rows : []) if (saneRow(r) && r[0] >= after) (by[dkey(r[0])] ??= []).push(r);
-  for (const k in by) {
-    const cur = logLoaded[k] || (await idbGet('log:' + k)) || [], seen = new Set(cur.map(r => r[0] + '|' + r[1])), add = by[k].filter(r => !seen.has(r[0] + '|' + r[1]));
-    if (!add.length) continue;      // nothing new for that day: no write
-    const all = cur.concat(add).sort((a, b) => a[0] - b[0]); if (await idbSet('log:' + k, all)) logLoaded[k] = all;
+  await flushLog();
+  const by = new Map();
+  for (const row of Array.isArray(rows) ? rows : []) {
+    if (!saneRow(row) || !Number.isFinite(new Date(row[0]).getTime()) || row[0] < after) continue;
+    const day = dkey(row[0]);
+    if (!by.has(day)) by.set(day, []);
+    by.get(day).push(row);
   }
+  try {
+    for (const [k, incoming] of by) {
+      const cur = await logDayRows(k);
+      const stamp = r => r[0] + '|' + r[1], seen = new Set(cur.map(stamp));
+      const add = [];
+      for (const row of incoming) {
+        if (seen.has(stamp(row))) continue;
+        seen.add(stamp(row));
+        add.push(row);
+      }
+      if (!add.length) continue;
+      const all = cur.concat(add).sort((a,b) => a[0] - b[0]);
+      if (!ownsWriter() || !await idbSet('log:' + k, all)) return false;
+      logLoaded.set(k, all);
+      if (JSON.stringify(await idbGet('log:' + k)) !== JSON.stringify(all)) return false;
+    }
+    return !logBuf.size;
+  } catch { return false; }
 }
-// Drop the rows from before a time (a reset of all progress on another device, brought in by sync).
-export async function trimLog(before) { await flushLog(); for (const key of await idbKeys('log:')) { const k = key.slice(4), rows = logLoaded[k] || (await idbGet(key)) || [], keep = rows.filter(r => r[0] >= before); if (keep.length === rows.length) continue; if (keep.length) { if (await idbSet(key, keep)) logLoaded[k] = keep; } else { await idbDel(key); delete logLoaded[k]; } } }
+// Drop history from before a reset on another device.
+export async function trimLog(before) {
+  await flushLog();
+  if (logBuf.size) return false;
+  try {
+    for (const k of await logDays()) {
+      const rows = await logDayRows(k), keep = rows.filter(r => r[0] >= before);
+      if (keep.length === rows.length) continue;
+      if (!ownsWriter()) return false;
+      if (keep.length) {
+        if (!await idbSet('log:' + k, keep)) return false;
+        logLoaded.set(k, keep);
+      } else {
+        if (!await idbDel('log:' + k)) return false;
+        logLoaded.delete(k);
+      }
+    }
+    return true;
+  } catch { return false; }
+}
 
 export function resetSettings(keep) { const k = {}; for (const x of keep || []) k[x] = S[x]; for (const x in S) delete S[x]; Object.assign(S, clone(DEF), k); save(); }
 export function resetMeta() { const m = META0(); for (const k in META) delete META[k]; Object.assign(META, m); save('skill'); }

@@ -206,7 +206,7 @@ export function announce(got) {
 }
 export function undoCore() {
   const s = SES, h = s && s.hist.pop(); if (!h) return false;
-  if (CARDS[h.id]) { if (h.at) restoreCard(h.id, h.prev, h.at); else if (h.prev) ST.cards[h.id] = Object.assign(h.prev, { m: Date.now() }); else delete ST.cards[h.id]; popLog(h.id, h.day); }
+  if (CARDS[h.id]) { if (h.at) restoreCard(h.id, h.prev, h.at); else if (h.prev) ST.cards[h.id] = Object.assign(h.prev, { m: Date.now() }); else delete ST.cards[h.id]; if (!h.intro) popLog(h.id, h.day, h.at); }
   undoTrack(h.tracking);
   if (h.step === false) answerStep(s.opts.today, h.id, false, true);      // only when this answer was the card's first in the Today step
   META.log[h.day] = h.log; META.xp = h.xp; META.tot = h.tot; META.best = h.best; if (h.quests) META.quests[h.day] = h.quests; if (h.ach) META.ach = h.ach;
