@@ -154,21 +154,82 @@ const on = (m, x) => { session.startSession(m, null, { lesson: x.n }); session.M
 // ----- Speak: the microphone is never left on (bh-drills-b#1, #2, #3, #v1, drills-sentences#2, #6)
 { let streams = [], release = null; const mkStream = () => { const t = { live: true, stop() { t.live = false; } }; const st = { getTracks: () => [t], t }; streams.push(st); return st; };
   Object.defineProperty(globalThis, 'navigator', { value: { mediaDevices: { getUserMedia: () => new Promise(r => { release = () => r(mkStream()); }) } }, configurable: true });
-  globalThis.Audio = class { play() { setTimeout(() => this.onended && this.onended(), 0); return Promise.resolve(); } pause() { } };
+  // Drive the learner's playback and recorder callbacks explicitly. A
+  // fixed delay cannot tell whether the learner has heard a complete take.
+  let replay, stopped;
+  globalThis.Audio = class {
+    constructor(url) { this.url = url; }
+    play() {
+      if (this.url.startsWith('blob:')) replay = this;
+      else queueMicrotask(()=>this.onended?.());
+      return Promise.resolve();
+    }
+    pause() {}
+  };
   let captured=false;
-  globalThis.MediaRecorder = class { constructor(st) { this.stream = st; this.state = 'inactive'; } start() { this.state = 'recording'; } stop() { if (this.state === 'inactive') return; this.state = 'inactive'; setTimeout(() => {
-      if (captured) this.ondataavailable?.({data:new Blob(['synthetic recorded sample'])});
-      this.onstop?.();
-    }, 0); } static isTypeSupported() { return false; } };
-  const tick = ms => new Promise(r => setTimeout(r, ms)), c = card('книга'), c2 = card('машина');
-  session.startSession('speak', [c, c2]); dr.recToggle(); dr.recToggle(); release(); await tick(10); ok(streams.length === 1, 'a second tap while the microphone starts opens no second stream');
-  dr.recToggle(); await tick(10); ok(!streams[0].t.live, 'the tap that stops the take turns the microphone off'); dr.speakGrade(3); close();
-  streams = []; session.startSession('speak', [c, c2]); dr.recToggle(); close(); release(); await tick(10); ok(streams.length === 1 && !streams[0].t.live, 'closing the trainer while the microphone starts turns it off when it arrives');
+  globalThis.MediaRecorder = class {
+    constructor(st) { this.stream = st; this.state = 'inactive'; }
+    start() { this.state = 'recording'; }
+    stop() {
+      if (this.state === 'inactive') return;
+      this.state = 'inactive';
+      stopped = () => {
+        if (captured) this.ondataavailable?.({data:new Blob(['synthetic recorded sample'])});
+        this.onstop?.();
+      };
+    }
+    static isTypeSupported() { return false; }
+  };
+  const c = card('книга'), c2 = card('машина');
+  const until = async (check,message) => {
+    const end = Date.now()+3000;
+    while (!check() && Date.now()<end) await new Promise(r=>setTimeout(r,5));
+    ok(check(),message);
+  };
+  const begin = async () => {
+    const starting = dr.recToggle();
+    release();
+    await starting;
+  };
+  const stop = () => {
+    stopped = null;
+    dr.recToggle();
+    ok(typeof stopped==='function','Stop requests the recorder output');
+    stopped();
+  };
+  session.startSession('speak', [c, c2]);
+  const first = dr.recToggle();
+  dr.recToggle(); release(); await first;
+  ok(streams.length === 1, 'a second tap while the microphone starts opens no second stream');
+  stop();
+  ok(!streams[0].t.live, 'the tap that stops the take turns the microphone off');
+  dr.speakGrade(3); close();
+  streams = []; session.startSession('speak', [c, c2]);
+  const late = dr.recToggle();
+  close(); release(); await late;
+  ok(streams.length === 1 && !streams[0].t.live, 'closing the trainer while the microphone starts turns it off when it arrives');
   streams = []; session.startSession('speak', [c, c2, card('стол')]); ok(!cur().blob, 'no take yet'); dr.speakGrade(3); ok(!cur().done && session.SES.right === 0, '«Sounds right» does nothing before a take'); dr.speakGrade(0); ok(session.SES.right + session.SES.wrong === 0 && cur().base === c2, 'Skip moves on and counts nothing');
-  dr.recToggle(); release(); await tick(10); dr.recToggle(); await tick(20);
+  await begin(); stop();
   dr.speakGrade(3); ok(!cur().blob && !cur().done && session.SES.right===0,'empty recorder output cannot be graded');
   captured=true;
-  dr.recToggle(); release(); await tick(10); dr.recToggle(); await tick(20); ok(cur().blob?.size>0, 'a take to compare'); dr.speakGrade(3); ok(session.SES.right === 1, 'then it can be graded');
-  dr.recToggle(); release(); await tick(10); ok(streams.at(-1).t.live, 'recording the next word'); session.quitSession(); ok(session.SES.fin, 'the summary shows'); await tick(400); ok(!streams.at(-1).t.live, 'the summary stops a take in progress'); close(); }
+  await begin(); stop();
+  ok(cur().blob?.size>0, 'a take to compare');
+  await until(()=>!!replay,'the recording starts after the model');
+  dr.speakGrade(3);
+  ok(!cur().done && session.SES.right===0,'cannot grade playback that has just started');
+  replay.onerror();
+  await until(()=>node('#rechint').textContent?.includes('Playback stopped'),'failed playback offers a retry');
+  dr.speakGrade(3);
+  ok(!cur().done && session.SES.right===0,'cannot grade an interrupted take');
+  replay=null;
+  const retry=dr.recPlay();
+  await until(()=>!!replay,'Replay starts the learner recording again');
+  replay.onended(); await retry;
+  dr.speakGrade(3); ok(session.SES.right === 1, 'then it can be graded');
+  await begin();
+  ok(streams.at(-1).t.live, 'recording the next word');
+  session.quitSession(); ok(session.SES.fin, 'the summary shows');
+  ok(!streams.at(-1).t.live, 'the summary stops a take in progress'); close();
+}
 
 console.log(`trainers: all ${n} checks passed`);
