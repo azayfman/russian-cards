@@ -1,0 +1,161 @@
+#! News words: the vocabulary of Russian news and of DLPT passages that the course's word lists lack (no президе́нт, вы́боры,
+#! са́нкции, раке́та, инфля́ция or кибер- word anywhere in them). Written for this app, not taken from the textbook.
+#! tools/build_course.py reads this file into data/course.json "news": an optional set, off by default, like the words
+#! you came across. "@<unit> title" starts a group: the thematic unit the words go with. One entry per line:
+#! Russian | English. Mark the stress with an apostrophe after the vowel (ё needs none; a word of one syllable takes none).
+
+@101 Society and the media
+бе'женец | refugee
+мигра'нт | migrant
+мигра'ция | migration
+ми'тинг | rally (political)
+проте'ст | protest
+протестова'ть (про'тив + Gen.) | to protest (against)
+демонстра'ция | demonstration (a protest march)
+корру'пция | corruption
+пенсионе'р | retiree, pensioner
+нера'венство | inequality
+права' челове'ка | human rights
+свобо'да сло'ва | freedom of speech
+цензу'ра | censorship
+СМИ (pl.: сре'дства ма'ссовой информа'ции) | the media, mass media
+журнали'ст | journalist
+информацио'нное аге'нтство | news agency
+заявле'ние | statement
+заявля'ть / заяви'ть | to state, to declare, to announce
+официа'льный представи'тель | spokesperson, official representative
+пресс-секрета'рь (m.) | press secretary
+интервью' (n., indecl.) | interview
+опро'с | poll, survey
+обще'ственное мне'ние | public opinion
+
+@103 Borders and disputes
+террито'рия | territory
+территориа'льная це'лостность | territorial integrity
+спо'рная террито'рия | disputed territory
+анне'ксия | annexation
+оккупа'ция | occupation (by an army)
+суверените'т | sovereignty
+сепарати'ст | separatist
+автоно'мия | autonomy
+полуо'стров | peninsula
+конфли'кт | conflict
+зо'на конфли'кта | conflict zone
+
+@104 Energy and the environment
+эне'ргия | energy
+измене'ние кли'мата | climate change
+парнико'вые га'зы | greenhouse gases
+возобновля'емая эне'ргия | renewable energy
+электроста'нция | power plant, power station
+АЭС (а'томная электроста'нция) | nuclear power plant
+уте'чка | leak
+радиа'ция | radiation
+лесно'й пожа'р | wildfire, forest fire
+экологи'ческая катастро'фа | environmental disaster
+
+@105 Politics and diplomacy
+президе'нт | president
+прави'тельство | government
+премье'р-мини'стр | prime minister
+мини'стр | minister (in a government)
+мини'стр иностра'нных дел | foreign minister
+вы'боры (pl.) | election, elections
+избира'тель (m.) | voter
+кандида'т | candidate
+голосова'ние | voting, vote
+рефере'ндум | referendum
+парла'мент | parliament
+Госду'ма (Госуда'рственная ду'ма) | the State Duma (Russia's lower house of parliament)
+депута'т | deputy, member of parliament
+па'ртия | party (political)
+оппози'ция | opposition (political)
+коали'ция | coalition
+законопрое'кт | bill (a draft law)
+ука'з | decree (of a president)
+ве'то (n., indecl.) | veto
+инаугура'ция | inauguration
+са'нкции (pl.) | sanctions
+вводи'ть / ввести' са'нкции (про'тив + Gen.) | to impose sanctions (on)
+са'ммит | summit (meeting)
+переми'рие | truce, armistice
+прекраще'ние огня' | ceasefire
+соглаше'ние | agreement
+ми'рные перегово'ры | peace talks
+диплома'т | diplomat
+вне'шняя поли'тика | foreign policy
+ООН (Организа'ция Объединённых На'ций) | the UN, the United Nations
+Сове'т Безопа'сности ООН | the UN Security Council
+НАТО | NATO
+Евросою'з (ЕС) | the European Union, the EU
+сою'зник | ally
+
+@106 Health, science and space
+ви'рус | virus
+эпиде'мия | epidemic
+пандеми'я | pandemic
+вакци'на | vaccine
+вакцина'ция | vaccination
+ко'смос | outer space, space
+косми'ческий кора'бль | spacecraft, spaceship
+спу'тник | satellite
+за'пуск | launch
+космона'вт | cosmonaut, astronaut
+МКС (Междунаро'дная косми'ческая ста'нция) | the ISS, the International Space Station
+нейросе'ть (f.) | neural network (AI)
+
+@107 War, security and cybercrime
+раке'та | missile; rocket
+раке'тный уда'р | missile strike
+беспило'тник | drone, UAV
+обстре'л | shelling
+обстре'ливать / обстреля'ть | to shell, to fire on
+ата'ка | attack
+штурм | assault, storming (of a town or a building)
+контрнаступле'ние | counteroffensive
+танк | tank (military)
+ПВО (противовозду'шная оборо'на) | air defense
+я'дерное ору'жие | nuclear weapons
+боеголо'вка | warhead
+мобилиза'ция | mobilization
+военнопле'нный | prisoner of war, POW
+ми'рные жи'тели | civilians
+гуманита'рная по'мощь | humanitarian aid
+террори'ст | terrorist
+тера'кт | terrorist attack
+спецопера'ция | special operation
+наёмник | mercenary
+киберата'ка | cyberattack
+ха'кер | hacker
+взлом | hack, break-in
+вредоно'сная програ'мма | malware
+уте'чка да'нных | data breach, data leak
+кибербезопа'сность | cybersecurity
+киберпресту'пность | cybercrime
+дезинформа'ция | disinformation
+пропага'нда | propaganda
+
+@109 Economy and trade
+инфля'ция | inflation
+нало'г | tax
+ВВП (валово'й вну'тренний проду'кт) | GDP, gross domestic product
+валю'та | currency; foreign currency
+курс валю'т | exchange rate, exchange rates
+бюдже'т | budget
+дефици'т бюдже'та | budget deficit
+реце'ссия | recession
+экономи'ческий спад | economic downturn
+экономи'ческий рост | economic growth
+рост цен | rising prices
+безрабо'тица | unemployment
+торго'вля | trade
+э'кспорт | export, exports
+и'мпорт | import, imports
+нефтепрово'д | oil pipeline
+газопрово'д | gas pipeline
+энерге'тика | energy industry, the energy sector
+це'ны на нефть | oil prices
+ключева'я ста'вка | key interest rate
+Центра'льный банк (ЦБ) | central bank
+инвести'ции (pl.) | investment, investments
+би'ржа | stock exchange

@@ -2,7 +2,7 @@
 = Yesterday Grandmother was at the clinic, and the day before yesterday at the pharmacy. Today she is at home.
 ? Where was Grandmother first?
 + At the pharmacy, two days ago.
-~ Somewhere outside the house.
+~ Somewhere outside the house, in town.
 - At the clinic, to see her doctor.
 x At home.
 ! «Позавчера» is earlier than «вчера»: the pharmacy came before the clinic.
@@ -10,7 +10,7 @@ x At home.
 [infer] Дедушка живёт в деревне, а работает в городе. Город далеко. Он, наверное, дома только вечером.
 = Grandfather lives in the country and works in town. The town is far away. He is probably at home only in the evening.
 ? Why is Grandfather probably at home only in the evening?
-+ He spends the day working in a town that is far from his village.
++ He works all day in a town far away.
 ~ He works during the day.
 - He lives in the town, so he is seldom in the village.
 x He does not work.
@@ -22,15 +22,15 @@ x He does not work.
 + He lives near the factory where he works.
 ~ He does not have far to go.
 - He lives a long way from the factory he works at.
-x He lives in another town.
+x He lives in another town and goes by train.
 ! «Недалеко» and «близко» say the same thing twice: home and factory are near each other.
 
 [vocab] — Завтра все будут дома? — Кажется, да. Но папа, наверное, работает.
 = "Will everyone be at home tomorrow?" "It seems so. But Dad is probably working."
 ? How sure is the second speaker about Dad?
-+ Not sure: it is likely that he will be working.
++ Not sure: he will probably work.
 ~ There is some doubt.
-- Certain that he will be working.
+- Certain that Dad will be working tomorrow.
 x Quite certain that he will be at home all day.
 ! «Наверное» means probably. «Кажется» likewise softens «да», the reply about everyone else.
 
@@ -46,7 +46,7 @@ x At the clinic.
 [detail] Мы живём в городе, а бабушка и дедушка — в деревне. Деревня недалеко.
 = We live in the city, and Grandma and Grandpa live in the country. The village is not far away.
 ? What do we learn about the grandparents?
-+ They live in a village not far from the city.
++ They live in a village near the city.
 ~ They do not live with the speaker.
 - They live in the city, far away.
 x They live with the speaker in the city.

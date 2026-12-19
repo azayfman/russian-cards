@@ -42,7 +42,7 @@ srs.markKnown([first.id],true);
 assert.equal(srs.stat(first.id),'prior');
 assert.equal(srs.matchStatus(first.id,'mastered'),false);
 assert.equal(srs.matchStatus(first.id,'prior'),true);
-assert.equal(srs.readiness([first]),0);
+{ const r=srs.readiness([first]); assert.ok(r>0 && r<=.2,'a word marked known counts half its expected recall, no more (srs#6): '+r); }
 delete ST.cards[first.id];
 session.startSession('review',[first]);
 session.gradeCard(3);

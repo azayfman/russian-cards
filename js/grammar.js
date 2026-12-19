@@ -2,17 +2,17 @@
 import { $, esc, ic, ruH } from './util.js';
 import { META, save } from './store.js';
 import { loadGrammar, lessonName, lessonLabel, D } from './data.js';
-import { sheet, sheetHead } from './ui.js';
+import { sheet, sheetHead, sheetOpen } from './ui.js';
 
-// Markup: "# Heading", "> русский | English" (example), "! tip", "- item", "| a | b |" table rows (first row is the header),
+// Markup: "# Heading", "> русский | English" (example), "! tip", "- item", "| a | b |" table rows (first row is the header; "|! a | b |" marks one that holds Russian),
 // *text* highlights; Russian inside {curly braces} is set in the Russian face with its stress marks.
 const inline = s => String(s).split(/(\{[^}]+\})/).map(p => /^\{[^}]+\}$/.test(p) ? `<b class="ru" lang="ru">${ruH(p.slice(1, -1)).replace(/^<span class="ruw"[^>]*>/, '').replace(/<\/span>$/, '')}</b>` : esc(p)).join('').replace(/\*([^*]+)\*/g, '<span class="hl">$1</span>');      // ruH escapes the Russian itself: escaping it twice showed &amp;
 export function renderMarkup(src) {
   const out = []; let list = null, table = null;
-  const flush = () => { if (list) { out.push('<ul>' + list.map(x => `<li>${x}</li>`).join('') + '</ul>'); list = null; } if (table) { const head = !table[0].some(c => c.includes('{')) || table[0][0] === '' || table[0].every(c => /^[A-Za-z]/.test(c)),      /* a header row: no Russian, an empty corner cell, or every cell opening in English (Where? {где?}) */ h = head ? table[0] : null, rows = head ? table.slice(1) : table; out.push('<div class="tw"><table>' + (h ? '<tr>' + h.map(c => `<th>${inline(c)}</th>`).join('') + '</tr>' : '') + rows.map(r => '<tr>' + r.map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') + '</table></div>'); table = null; } };
+  const flush = () => { if (list) { out.push('<ul>' + list.map(x => `<li>${x}</li>`).join('') + '</ul>'); list = null; } if (table) { const head = table.head || !table[0].some(c => c.includes('{')) || table[0][0] === '' || table[0].every(c => /^[A-Za-z]/.test(c)),      /* a header row: no Russian, an empty corner cell, or every cell opening in English (Where? {где?}) */ h = head ? table[0] : null, rows = head ? table.slice(1) : table; out.push('<div class="tw"><table>' + (h ? '<tr>' + h.map(c => `<th>${inline(c)}</th>`).join('') + '</tr>' : '') + rows.map(r => '<tr>' + r.map(c => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') + '</table></div>'); table = null; } };
   for (let line of String(src || '').split('\n')) {
     line = line.trim(); if (!line) { flush(); continue; }
-    if (line.startsWith('|')) { if (list) flush(); (table ??= []).push(line.replace(/^\||\|$/g, '').split('|').map(c => c.trim())); continue; }
+    if (line.startsWith('|')) { if (list) flush(); const mark = line.startsWith('|!') && !table; (table ??= []).push(line.replace(/^\|!?|\|$/g, '').split('|').map(c => c.trim())); if (mark) table.head = true; continue; }
     if (line.startsWith('- ')) { if (table) flush(); (list ??= []).push(inline(line.slice(2))); continue; }
     flush();
     if (line.startsWith('# ')) out.push(`<h3>${inline(line.slice(2))}</h3>`);
@@ -36,5 +36,5 @@ export async function grammarIndex() {
   const G = await loadGrammar(), ls = Object.keys(G.lessons || {}).map(Number).sort((a, b) => a - b);
   sheet(`${sheetHead('Grammar')}
   ${(G.ref || []).length ? `<div class="mod">Reference tables</div><div class="grp">${G.ref.map(r => `<button class="row" data-act="gref" data-id="${esc(r.id)}"><i class="lead">${ic(r.icon || 'book')}</i><span>${esc(r.title)}<small>${esc(r.sub || '')}</small></span>${ic('next')}</button>`).join('')}</div>` : ''}
-  <div class="mod">Lesson by lesson</div><div class="grp">${ls.map(n => `<button class="row" data-act="grammar" data-n="${n}"><i class="lead"><b style="font:700 14px var(--fb);color:inherit">${lessonLabel(n)}</b></i><span>${esc(G.lessons[n].title || lessonName(n))}<small>${esc(lessonName(n))}</small></span>${ic('next')}</button>`).join('') || '<div class="row"><span>Grammar notes are not loaded.</span></div>'}</div>`);
+  <div class="mod">Lesson by lesson</div><div class="grp">${ls.map(n => `<button class="row" data-act="grammar" data-n="${n}"><i class="lead"><b style="font:700 14px var(--fb);color:inherit">${lessonLabel(n)}</b></i><span>${esc(G.lessons[n].title || lessonName(n))}<small>${esc(lessonName(n))}</small></span>${ic('next')}</button>`).join('') || '<div class="row"><span>Grammar notes are not loaded.</span></div>'}</div>`, null, { push: sheetOpen() });      // opened from a lesson's notes or a hub, closing it goes back there
 }

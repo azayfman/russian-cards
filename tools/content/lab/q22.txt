@@ -11,7 +11,7 @@ x The grandmother.
 = Oleg has been married for five years, and his younger brother is still a bachelor. Every holiday Mom asks him: "Well, when?"
 ? What is the mother asking about?
 + When her younger son will finally get married.
-~ When there will be a wedding in the family.
+~ When there will next be a wedding in the family.
 - When Oleg and his wife will at last have children.
 x When Oleg will get divorced.
 ! «Его» follows «младший брат… холостяк», and «до сих пор» shows that this is what she is waiting for. Oleg is already married; children are not mentioned.
@@ -46,7 +46,7 @@ x The guests stay late to hear him.
 [detail] Своей племяннице тётя Вера подарила куклу, а племяннику — мяч. Но через час девочка играла в футбол, а мальчик сидел с куклой.
 = Aunt Vera gave her niece a doll and her nephew a ball. But an hour later the girl was playing soccer and the boy was sitting with the doll.
 ? What became of the presents?
-+ The children swapped: the girl took the ball and the boy the doll.
++ The children swapped them.
 ~ The children did not play with their own presents.
 - The aunt gave the ball to the girl by mistake.
 x Each child played happily with the very toy that he or she had been given.
@@ -65,9 +65,9 @@ x Before the wedding.
 = My sister has long been married, and I am still not married.
 ? What do we learn about the speaker?
 + He is a man, and unmarried.
-~ The speaker is not married.
+~ The speaker is not married yet.
 - She is a woman who has never married.
-x He got married long ago.
+x He got married a long time ago.
 ! «Женат» is said only of a man; a woman is «замужем». So the form of the word gives the speaker's sex as well.
 
 [main] У нас в семье день рождения — главный праздник. В этот день нельзя работать, нельзя сердиться, и все должны позвонить, даже те, кто живёт на другом конце страны.
@@ -100,7 +100,7 @@ x A letter from her grandchildren.
 [cause] Свадьбу отмечали не в ресторане, а дома: невеста сказала, что бабушке девяносто лет и ей трудно ездить.
 = The wedding was celebrated not in a restaurant but at home: the bride said that her grandmother is ninety and finds it hard to travel.
 ? Why was the wedding held at home?
-+ So that the ninety-year-old grandmother could be there.
++ So the grandmother, ninety, could come.
 ~ For the sake of an elderly relative.
 - Because a restaurant would have cost the family too much.
 x Because the grandmother refused to come.
@@ -121,7 +121,7 @@ x She tells him every day how good he is.
 + Ten.
 ~ Twice as many as children.
 - Five.
-x One.
+x One, the great-grandson.
 ! Five children with two each make ten grandchildren. One is the great-grandchild.
 
 [cause] Отец у нас строгий: его самого воспитывали так же, и он уверен, что это правильно. А любит он нас очень.
@@ -130,7 +130,7 @@ x One.
 + He was raised that way and believes in it.
 ~ It comes from his own childhood.
 - He wants his children to grow up differently from him.
-x He is not strict at all.
+x He is not really strict; the children only think so.
 ! The colon gives the reason: his own upbringing and his belief in it. «А любит он нас очень» rules out coldness.
 
 [detail] На юбилей дедушке подарили часы, удочку и собаку. Больше всего он обрадовался собаке, хотя просил удочку.
@@ -164,7 +164,7 @@ x The grandfather's own.
 = My younger brother is very stubborn: if he has decided something, it is useless to argue with him.
 ? What does «упрямый» mean?
 + Stubborn: he will not change his mind.
-~ Hard to argue with.
+~ Hard to argue with once he has decided.
 - Smart.
 x Easily persuaded by anyone who argues with him.
 ! The colon explains the word: once he has decided, argument is useless.

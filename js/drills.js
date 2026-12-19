@@ -13,7 +13,7 @@ export const DRILLS = [
   ['cases', 'Cases', 'Decline the noun', 'layers'], ['agree', 'Agreement', 'Match adjective to noun', 'copy'], ['verbs', 'Conjugate', 'Fill the verb table', 'list'],
   ['past', 'Past tense', 'Он, она́, оно́, они́', 'clock'], ['pairs', 'Aspect', 'Find the partner', 'repeat'],
   ['numbers', 'Numbers', 'Hear it, write it', 'hash'], ['cloze', 'Sentences', 'Fill the gap', 'text'], ['build', 'Word order', 'Rebuild the sentence', 'sort'], ['dictation', 'Dictation', 'Hear a sentence, write it', 'ear'],
-  ['speak', 'Speak', 'Record and compare', 'mic'], ['alphabet', 'Alphabet', 'Letters and sounds', 'keyboard'], ['script', 'Handwriting', 'Read cursive', 'pencil'],
+  ['speak', 'Speak', 'Record and compare', 'mic'], ['alphabet', 'Alphabet', 'Letters and sounds', 'keyboard'], ['script', 'Handwriting', 'Read cursive', 'pencil'], ['scriptw', 'Write cursive', 'On paper, then compare', 'pencil'],
 ];
 // The Numbers tile names the kind of number it is set to (prices, dates …), which is otherwise hidden in its settings.
 Object.defineProperty(DRILLS.find(d => d[0] === 'numbers'), 2, { get: () => (NUM_KINDS.find(k => k[0] === S.numKind) || NUM_KINDS[0])[1], enumerable: true });
@@ -50,7 +50,7 @@ function movedForms(c, w) {
   const d = DICT && c.lem && DICT.n[c.lem];
   if (d && c.pos === 'n') { d[3].forEach((f, i) => add(f, CASES[i][0].toLowerCase() + ' singular')); d[4].forEach((f, i) => add(f, CASES[i][0].toLowerCase() + ' plural')); }
   const vb = c.pos === 'v' && (D.verbs[plain(w)] || D.verbs[norm(w)]);
-  if (vb) { vb.np.forEach((f, i) => add(f, PSAY[i] + ' · ' + (vb.a === 'pf' ? 'future' : 'present'))); vb.pa.forEach((f, i) => add(f, ['он', 'она́', 'оно́', 'они́'][i] + ' · past')); }
+  if (vb) { vb.np.forEach((f, i) => add(f, PSAY[i] + ' · ' + (vb.a === 'pf' ? 'future' : vb.a === 'both' ? 'present or future' : 'present'))); vb.pa.forEach((f, i) => add(f, ['он', 'она́', 'оно́', 'они́'][i] + ' · past')); }
   return out;
 }
 MODES.stress = {
@@ -61,7 +61,7 @@ MODES.stress = {
     const letters = [], ok = []; for (const ch of w) { if (ch === ACU) { ok.push(letters.length - 1); continue; } letters.push(ch); }
     const two = ALT_STRESS[norm(w)]; if (two) { let k = -1; for (const ch of two) { if (ch === ACU) ok.push(k); else k++; } }
     s.cur = { base: c, stress: ok[0], ok, letters, done: false, say: w, ans: w, ruAns: true, kind: 'stress' };
-    sbody.innerHTML = `<div class="qcard"><div class="qlabel">Where is the stress?</div><div class="sy">${letters.map((ch, i) => `<button class="${VOWELS.includes(ch) ? 'v' : ''}" ${VOWELS.includes(ch) ? `data-act="sy" data-i="${i}"` : 'disabled'}>${esc(ch)}</button>`).join('')}</div><div class="q-sub">${mf ? `${esc(mf[1])} of <b class="ru">${ruH(head)}</b> · ` : ''}${esc(c.en)}</div><div class="cbtns"><button data-act="say" data-say="${esc(w)}" data-force="1" aria-label="Listen">${ic('speaker')}</button></div></div><div id="res"></div><p class="note" style="text-align:center">Tap the vowel that carries the stress. The speaker gives it away, so try without first.</p>`; sfoot.innerHTML = '';
+    sbody.innerHTML = `<div class="qcard"><div class="qlabel">Where is the stress?</div><div class="sy" style="--n:${letters.length}">${letters.map((ch, i) => `<button class="${VOWELS.includes(ch) ? 'v' : ''}" ${VOWELS.includes(ch) ? `data-act="sy" data-i="${i}"` : 'disabled'}>${esc(ch)}</button>`).join('')}</div><div class="q-sub">${mf ? `${esc(mf[1])} of <b class="ru">${ruH(head)}</b> · ` : ''}${esc(c.en)}</div><div class="cbtns"><button data-act="say" data-say="${esc(w)}" data-force="1" aria-label="Listen">${ic('speaker')}</button></div></div><div id="res"></div><p class="note" style="text-align:center">Tap the vowel that carries the stress. The speaker gives it away, so try without first.</p>`; sfoot.innerHTML = '';
   }
 };
 export function stressTap(i) {
@@ -158,7 +158,7 @@ export const caseAllowed = adj => { const out = [], from = adj ? ADJ_FROM : CASE
 // A few masculine nouns have a second prepositional, the locative after в or на (в лесу́, на полу́), beside the one after о (о ле́се).
 // dict.json keeps it as the row's sixth item; an older table put it in the prepositional cell, so a cell in -у is read as one too.
 const isLoc = (d, f) => d[0] === 'm' && /[ую]$/.test(plain(f || ''));
-const NA = new Set(['пол', 'борт', 'мост', 'мех', 'берег', 'угол']);      // locatives taken with на (на полу́); the rest with в (в лесу́)
+const NA = new Set(['пол', 'борт', 'мост', 'мех', 'берег', 'угол', 'бег', 'лед', 'лёд', 'край', 'счет', 'счёт', 'ветер', 'нос']), VO = new Set(['рот']);      // locatives taken with на (на полу́), во (во рту́); the rest with в (в лесу́)
 // An animate noun's accusative is its genitive. Read from the noun's own table, so the adjective can never disagree with the noun shown.
 const animOf = (d, num) => { const t = num === 'sg' ? d[3] : d[4]; return t[3] && t[1] ? t[3] === t[1] && t[3] !== t[0] : !!d[1]; };
 const first = f => String(f || '').split('//')[0];
@@ -176,12 +176,32 @@ export function caseCells(c, s) {
   if (typeof d[5] === 'string' && d[5] && !(flags & 4) && s.allowed.some(x => x[0] === 'sg' && x[1] === 5) && (only || open(LOC_FROM))) out.push(['sg', 5, 'loc']);      // «в лесу́» is asked as its own question
   return out;
 }
-// After a miss: the noun's whole table with the asked form marked, and the notes of the lesson that teaches that case.
+// After a miss, one line on why the ending is what it is: from the noun's gender, the ending it has, and the form asked.
+export function caseWhy(d, num, ci, loc) {
+  const g = d[0], sg = d[3], pl = d[4], nom = plain(sg[0] || pl[0] || '').toLowerCase(), f = plain(first((num === 'sg' ? sg : pl)[ci]) || '').toLowerCase(), anim = animOf(d, num);
+  if (loc) return 'After в and на a few masculine nouns take a stressed -у́ (в лесу́, на полу́); after о they keep -е (о ле́се).';
+  const gen = plain(first(sg[1]) || '').toLowerCase();
+  const fleet = num === 'sg' && ci && g === 'm' && /[оеё][^аеёиоуыэюя]$/.test(nom) && gen && gen.length < nom.length + 1 && !gen.startsWith(nom) ? ` The vowel of the last syllable drops when an ending is added: ${sg[0]} → ${first(sg[1])}.` : '';
+  if (num === 'pl') {
+    if (ci === 0) return /а$|я$/.test(f) && g === 'm' ? 'Some masculine nouns take a stressed -а́ or -я́ in the plural (дома́, города́): learn them with the word.' : g === 'n' ? 'Neuter nouns: -о becomes -а, -е becomes -я.' : 'Masculine and feminine nouns: -ы, or -и after г, к, х, ж, ш, щ, ч and after a soft ending.';
+    if (ci === 1 || (ci === 3 && anim)) { const why = /(ов|ев|ёв)$/.test(f) ? 'Masculine nouns ending in a hard consonant take -ов; after й, and after an unstressed ц, -ев (музе́ев, ме́сяцев).' : /ей$/.test(f) ? 'Nouns ending in -ь, ж, ш, щ or ч take -ей.' : 'Feminine nouns in -а or -я and neuter nouns in -о drop the ending, often with -о- or -е- slipped in (ру́чка → ру́чек).'; return (ci === 3 ? 'An animate noun’s accusative plural is its genitive plural. ' : '') + why; }
+    if (ci === 3) return 'An inanimate noun’s accusative plural is the same as its nominative plural.';
+    return ['', '', 'Every noun takes -ам or -ям in the dative plural.', '', 'Every noun takes -ами or -ями in the instrumental plural (a few take -ьми́: детьми́, людьми́).', 'Every noun takes -ах or -ях in the prepositional plural.'][ci];
+  }
+  const fem = g === 'f' || /[ая]$/.test(nom) && g !== 'n';
+  if (ci === 1) return (fem ? 'Feminine nouns: -ы, or -и after г, к, х, ж, ш, щ, ч and for a soft ending (-я, -ь).' : 'Masculine and neuter nouns: -а, or -я for a soft ending.') + fleet;
+  if (ci === 2) return (/ии$/.test(f) ? 'Nouns in -ия take -ии.' : fem ? (/ь$/.test(nom) ? 'Feminine nouns in -ь take -и.' : 'Feminine nouns in -а or -я take -е.') : 'Masculine and neuter nouns: -у, or -ю for a soft ending.') + fleet;
+  if (ci === 3) return fem ? (/ь$/.test(nom) ? 'Feminine nouns in -ь keep the nominative form.' : '-а becomes -у, -я becomes -ю.') : anim && g === 'm' ? 'An animate masculine noun’s accusative is its genitive.' + fleet : 'An inanimate masculine or neuter noun’s accusative is the same as its nominative.';
+  if (ci === 4) return (fem ? (/ь$/.test(nom) ? 'Feminine nouns in -ь take -ью.' : 'Feminine nouns: -ой, or -ей for a soft ending and, unstressed, after ж, ш, щ, ч, ц.') : 'Masculine and neuter nouns: -ом, or -ем for a soft ending and, unstressed, after ж, ш, щ, ч, ц.') + fleet;
+  if (ci === 5) return (/ии$/.test(f) ? 'Nouns in -ия, -ие and -ий take -ии.' : fem && /ь$/.test(nom) ? 'Feminine nouns in -ь take -и.' : 'Most nouns take -е in the prepositional.') + fleet;
+  return '';
+}
+// After a miss: the noun's whole table with the asked form marked, a line on the ending, and the notes of the lesson that teaches that case.
 function formsTable(d, num, ci, from, loc) {
   const mark = ';font-weight:800;color:var(--acc);text-decoration:underline', th = t => `<th style="text-align:left;font:600 12px var(--fb);color:var(--mute);padding-right:6px">${t}</th>`;
   const td = (t, k, n) => `<td style="padding:2px 8px${n === num && k === ci && !loc ? mark : ''}">${t[k] ? ruH(t[k].split('//').join(' / ')) : '–'}</td>`;
   const box = document.createElement('div'); box.className = 'note'; box.style.textAlign = 'center';
-  box.innerHTML = `<table class="ru" style="margin:12px auto 6px;font-size:16px;border-collapse:collapse"><tr><th></th><th style="font:600 12px var(--fb);color:var(--mute)">singular</th><th style="font:600 12px var(--fb);color:var(--mute)">plural</th></tr>${['Nom.', 'Gen.', 'Dat.', 'Acc.', 'Instr.', 'Prep.'].map((x, k) => `<tr>${th(x)}${td(d[3], k, 'sg')}${td(d[4], k, 'pl')}</tr>`).join('')}${typeof d[5] === 'string' && d[5] ? `<tr>${th('в / на')}<td style="padding:2px 8px${loc ? mark : ''}">${ruH(d[5])}</td><td></td></tr>` : ''}</table>${from ? `<button class="chip" data-act="grammar" data-n="${+from}">${ic('book')}Lesson ${+from} notes</button>` : ''}`;
+  box.innerHTML = `<table class="ru" style="margin:12px auto 6px;font-size:16px;border-collapse:collapse"><tr><th></th><th style="font:600 12px var(--fb);color:var(--mute)">singular</th><th style="font:600 12px var(--fb);color:var(--mute)">plural</th></tr>${['Nom.', 'Gen.', 'Dat.', 'Acc.', 'Instr.', 'Prep.'].map((x, k) => `<tr>${th(x)}${td(d[3], k, 'sg')}${td(d[4], k, 'pl')}</tr>`).join('')}${typeof d[5] === 'string' && d[5] ? `<tr>${th('в / на')}<td style="padding:2px 8px${loc ? mark : ''}">${ruH(d[5])}</td><td></td></tr>` : ''}</table>${(w => w ? `<p style="margin:0 0 8px">${esc(w)}</p>` : '')(caseWhy(d, num, ci, loc))}${from ? `<button class="chip" data-act="grammar" data-n="${+from}">${ic('book')}Lesson ${+from} notes</button>` : ''}`;
   sbody.append(box);
 }
 // A typed answer goes through the usual check; after it, a miss also shows the table.
@@ -194,7 +214,7 @@ MODES.cases = {
     const s = SES, d = DICT.n[c.lem], [, , , sg, pl] = d, cells = caseCells(c, s), was = s.again[c.id] && cells.find(x => String(x) === String(s.again[c.id]));
     const at = was || pickOne(cells), [num, ci] = at; s.again[c.id] = at;      // a missed form comes back as the same case
     const lf = typeof d[5] === 'string' ? d[5] : '', cell = at[2] ? lf : (num === 'sg' ? sg : pl)[ci], ans = first(cell), nom = sg[0] || pl[0], loc = !!at[2] || (num === 'sg' && ci === 5 && isLoc(d, cell)), prep = loc ? (NA.has(c.lem) ? 'на' : 'в') : '';
-    const q = s.cur = { base: c, kind: 'case', ans: S.caseMode === 'type' ? cell.split('//').join(' / ') : ans, ruAns: true, say: (prep ? prep + ' ' : '') + ans, label: `${CASES[ci][0]} ${num === 'sg' ? 'singular' : 'plural'}`, stat: 'cases', done: false };
+    const q = s.cur = { base: c, kind: 'case', ans: S.caseMode === 'type' ? cell.split('//').join(' / ') : ans, ruAns: true, say: (prep ? (VO.has(c.lem) ? 'во' : prep) + ' ' : '') + ans, label: `${CASES[ci][0]} ${num === 'sg' ? 'singular' : 'plural'}`, stat: 'cases', done: false };
     q.promptHtml = `<div class="q-main ru">${ruH(nom)}</div><div class="q-sub">${esc(c.en)}<br><span class="ru" style="font-weight:700;color:var(--card-ink)">${ruH(loc ? `где? ${prep} чём?` : CASES[ci][1])}</span></div>`;
     const table = () => formsTable(d, num, ci, loc ? LOC_FROM : CASE_FROM[num][ci], loc);
     if (S.caseMode === 'type') { q.show = 'case'; q.hints = 0; thenTable(q, table); showType(q, qCard(q)); return; }
@@ -214,6 +234,7 @@ const POSS = new Set(['мой', 'твой', 'свой', 'наш', 'ваш', 'ч�
 const adjForm = (decl, row, ci, animate) => ci === 3 && row !== 1 ? (row === 2 ? decl[2][0] : decl[row][animate ? 1 : 0]) : decl[row][ci];
 // «о» before a consonant, «об» before a vowel, «обо» before всём, всей, всех.
 export const prepO = f => { const p = plain(f).toLowerCase(); return /^вс[её]/.test(p) ? 'обо ' : /^[аиоуэ]/.test(p) ? 'об ' : 'о '; };
+const NOUNLIKE = new Set(['верующий']);      // an adjective card whose only meaning is a person («worshipper, believer»), with no «adj. noun» note
 const numFor = c => /usually pl/.test(c.ru) ? 'pl' : norm(c.lem || '') === 'каждый' ? 'sg' : '';      // «ра́зные» is plural, «ка́ждый» singular
 let PAIRS = null;
 // Nouns each adjective stands before in the course's own sentences (Phrases and examples): «но́вый дом», «хоро́шая пого́да».
@@ -226,7 +247,7 @@ export function adjPairs() {
   return PAIRS;
 }
 MODES.agree = {
-  drill: true, noSrs: true, need: 'Needs adjectives with declension tables', filter: c => c.t === 'v' && c.pos === 'a' && c.lem && DICT && DICT.a[c.lem] && DICT.a[c.lem][2] && DICT.a[c.lem][2][0][0] && !/adj\. noun/.test(c.ru),      // «учёный (adj. noun)» is a scientist, not an adjective to agree
+  drill: true, noSrs: true, need: 'Needs adjectives with declension tables', filter: c => c.t === 'v' && c.pos === 'a' && c.lem && DICT && DICT.a[c.lem] && DICT.a[c.lem][2] && DICT.a[c.lem][2][0][0] && !/adj\. noun/.test(c.ru) && !NOUNLIKE.has(c.lem),      // «учёный (adj. noun)» is a scientist, not an adjective to agree
   start() {
     const s = SES; if (S.drillN > 0) { s.q = s.q.slice(0, S.drillN); s.total = s.q.length; }
     const ok = c => c.t === 'v' && c.pos === 'n' && c.lem && DICT.n[c.lem] && !DICT.a[c.lem] && GI[DICT.n[c.lem][0]] != null && !(DICT.n[c.lem][2] & 1) && !/(ого|его)$/.test(plain(DICT.n[c.lem][3][1] || '')) && !/(ая|яя)$/.test(plain(DICT.n[c.lem][3][0] || '')) && !/^(один|два|три|четыре|сорок|сто|.*(ять|емь|дцать|десят|сот))$/.test(plain(DICT.n[c.lem][3][0] || '').toLowerCase()) && !/\s/.test(plain(DICT.n[c.lem][3][0] || DICT.n[c.lem][4][0] || ' '));
@@ -269,7 +290,7 @@ MODES.past = {
   show(c) {
     const s = SES, vb = c.vb, lim = PAST_FOR[c.inf], who = pickOne(PAST_WHO.filter((w, k) => vb.pa[w[1]] && (!lim || lim.includes(k)))), cell = vb.pa[who[1]], ans = first(cell), subj = who[0].replace(/\s*\(.*\)/, '');      // «уда́лось//удало́сь»: the first is shown, either is typed
     const q = s.cur = { base: c, kind: 'case', ans: S.caseMode === 'type' ? cell.split('//').join(' / ') : ans, ruAns: true, say: plain(subj) + ' ' + ans, label: 'Past tense', stat: 'past', done: false };
-    q.promptHtml = `<div class="q-main ru">${ruH(who[0])} …</div><div class="q-sub"><b class="ru" style="color:var(--card-ink)">${ruH(vb.i)}</b> · ${esc(c.en)} · ${vb.a === 'pf' ? 'perfective' : 'imperfective'}</div>`;
+    q.promptHtml = `<div class="q-main ru">${ruH(who[0])} …</div><div class="q-sub"><b class="ru" style="color:var(--card-ink)">${ruH(vb.i)}</b> · ${esc(c.en)} · ${vb.a === 'pf' ? 'perfective' : vb.a === 'both' ? 'both aspects' : 'imperfective'}</div>`;
     if (S.caseMode === 'type') { q.show = 'case'; q.hints = 0; showType(q, qCard(q)); return; }
     q.opts = shuffle([...new Set(vb.pa.filter(Boolean).map(first))]); q.onPick = (i, ok) => { $$('.opt', sbody).forEach((b, k) => b.classList.add(q.opts[k] === q.ans ? 'ok' : k === i ? 'no' : 'dim')); const m = $('.q-main', sbody); if (m) m.innerHTML = ruH(subj + ' ' + ans); afterAnswer(q, ok, { stat: 'past', xp: 7 }); };
     sbody.innerHTML = qCard(q) + optsHtml(q); sfoot.innerHTML = '';
@@ -278,7 +299,7 @@ MODES.past = {
 
 // ----- aspect pairs
 MODES.pairs = {
-  drill: true, noSrs: true, need: 'Needs verbs with an aspect partner', filter: c => c.t === 'c' && c.vb.p && D.verbs[c.vb.p],
+  drill: true, noSrs: true, need: 'Needs verbs with an aspect partner', filter: c => c.t === 'c' && c.vb.p && D.verbs[c.vb.p] && c.vb.a !== 'both',      // a verb of both aspects has no partner to ask for
   start() { const s = SES; if (S.drillN > 0) { s.q = s.q.slice(0, S.drillN); s.total = s.q.length; } },
   show(c) {
     const s = SES, pf = c.vb.a !== 'pf', q = s.cur = { base: c, card: c, kind: 'pair', show: 'ru', label: `Its ${pf ? 'perfective' : 'imperfective'} partner?`, promptHtml: `<div class="q-main ru">${ruH(c.vb.i)}</div><div class="q-sub">${esc(c.en)} · ${pf ? 'imperfective' : 'perfective'}</div>`, ans: D.verbs[c.vb.p].i, ruAns: true, say: c.vb.i, done: false };
@@ -293,9 +314,9 @@ MODES.numbers = {
   show(c) {
     const s = SES, x = c.num, kind = NUM_KINDS.some(k => k[0] === S.numKind) ? S.numKind : 'hear', write = kind === 'write' || kind === 'pricew', hear = HEAR_KINDS.has(kind), mute = hear && noRuVoice();      // with no Russian voice the words are shown instead
     const q = s.cur = { base: c, kind: 'num', ans: x.ans, ruAns: write, say: x.words, label: NUM_KINDS.find(k => k[0] === kind)[1], done: false, stat: 'numbers' }, say = esc(plain(x.words));
-    const head = hear && !mute ? `<div class="qcard"><div class="qlabel">${q.label}</div><button class="lbig" data-act="say" data-say="${say}" data-force="1" data-tts="1" aria-label="Play again">${ic('speaker')}</button><div><button class="chip" data-act="say" data-say="${say}" data-rate=".65" data-force="1" data-tts="1">Slower</button></div><div id="lrev"></div></div>`
+    const head = hear && !mute ? `<div class="qcard"><div class="qlabel">${q.label}</div><button class="lbig" data-act="say" data-say="${say}" data-force="1" data-tts="1" aria-label="Play again">${ic('speaker')}</button><div><button class="chip" data-act="say" data-say="${say}" data-rate=".65" data-force="1" data-tts="1">Slower</button> <button class="chip" data-act="say" data-say="${say}" data-rate="1.25" data-force="1" data-tts="1">Faster</button></div><div id="lrev"></div></div>`
       : `<div class="qcard"><div class="qlabel">${q.label}</div><div class="q-main${x.show ? '' : ' ru sm'}">${x.show ? esc(x.show) : ruH(x.words)}</div>${mute ? NOVOICE : ''}</div>`;
-    const shown = a => /^\d+$/.test(a) ? group(a) : a;
+    const shown = a => kind === 'phone' ? a.replace(/^(\d)(\d{3})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3-$4-$5') : /^\d+$/.test(a) ? group(a) : a;
     q.check = giveUp => {
       const inp = $('#tin'), val = inp.value.trim(); if (!giveUp && !val) return; const ok = !giveUp && numCheck(kind, x, val);
       q.done = true; q.you = giveUp ? '' : val; inp.classList.add(ok ? 'ok' : 'no'); inp.readOnly = true;
@@ -374,10 +395,12 @@ const sentCards = (more, ok = () => true) => {
   if (more) { const have = new Set(pool.map(s => norm(s.ru))); for (const [k, e] of Object.entries(EXTRA)) { const i = k.indexOf(':'), n = +k.slice(0, i); if (!inL(n) || !e || !e[0] || !e[1]) continue; const x = { n, ru: e[0], en: e[1], target: e[2] || null, lem: k.slice(i + 1), tpl: e[0], alts: [], ex: true }; if (have.has(norm(x.ru)) || !ok(x)) continue; have.add(norm(x.ru)); pool.push(x); } }
   const m = META.sseen || {}; return shuffle(pool).sort((a, b) => (m[sentId(a)] || 0) - (m[sentId(b)] || 0) || (a.ex ? 1 : 0) - (b.ex ? 1 : 0)).slice(0, S.drillN || 15).map((s, i) => ({ id: 's:' + s.n + ':' + i, t: 's', n: s.n, ru: s.ru, en: s.en, s }));
 };
+// 'Redo missed' passes the round's missed sentences back in: they are the round, not a fresh draw.
+const redoSents = s => s.q.length && s.q.every(c => c && c.t === 's' && c.s) ? s.q.slice() : null;
 const cellOf = (lem, t) => { const d = DICT && DICT.n[norm(lem || '')]; if (!d) return null; const p = norm(t); for (const [num, tab] of [['sg', d[3]], ['pl', d[4]]]) { const ci = tab.findIndex(f => f && norm(first(f)) === p); if (ci >= 0) return [num, ci]; } return null; };
 MODES.cloze = {
   drill: true, noCards: true, need: 'No sentences for these lessons yet',
-  start() { const s = SES; s.q = sentCards(false, x => x.target); s.total = s.q.length; },
+  start() { const s = SES; s.q = redoSents(s) || sentCards(false, x => x.target); s.total = s.q.length; },
   show(c) {
     const s = SES, t = c.s.target, blank = c.s.tpl.replace(/\{[^}]+\}/, '⟨____⟩'); stopSpeak(); markSeen(c.s);      // the last sentence stops when the next one shows
     // wrong choices: the same kind of word (an infinitive against infinitives, a noun against nouns) from nearby lessons first, and a noun in the case and number of the gap
@@ -394,7 +417,7 @@ MODES.cloze = {
 const buildable = x => { const n = tilesOf(x.ru).length; return n >= 3 && n <= 9; };
 MODES.build = {
   drill: true, noCards: true, need: 'No sentences for these lessons yet',
-  start() { const s = SES; s.q = sentCards(true, buildable); s.total = s.q.length; },
+  start() { const s = SES; s.q = redoSents(s) || sentCards(true, buildable); s.total = s.q.length; },
   show(c) {
     const s = SES; stopSpeak(); markSeen(c.s);
     // Every natural order is right: the one written, and the others listed with it in tools/content/sentences.txt.
@@ -449,7 +472,8 @@ const notesOf = t => (t.match(/\([^)]*\)|\[[^\]]*\]|\+\s*[A-Za-z.]+/g) || []).jo
 const sayOf = t => t.replace(/\([^)]*\)|\[[^\]]*\]|\+\s*[A-Za-z.]+/g, ' ').replace(/\s+/g, ' ').replace(/\s+([,.!?…])/g, '$1').trim();      // what is said: the word without its grammar notes
 MODES.speak = {
   drill: true, need: 'Needs vocabulary cards', filter: c => (c.t === 'v' || c.t === 'c') && !/…|\.\.\./.test(c.ru),      // «За ско́лько вре́мени … ?» is not a thing to say
-  start() { const s = SES; if (S.drillN > 0) { s.q = s.q.slice(0, S.drillN); s.total = s.q.length; } s.onClose = stopRec; },
+  // Whole sentences too: about one item in four is a sentence of the chosen lessons, for intonation and flow, not only single words.
+  start() { const s = SES; if (S.drillN > 0) s.q = s.q.slice(0, S.drillN); const k = SENT && !s.opts.today ? Math.min(Math.round(s.q.length / 4), 4) : 0, ss = k ? sentCards(false).slice(0, k) : []; if (ss.length) { s.q = s.q.slice(0, s.q.length - ss.length); ss.forEach((x, i) => s.q.splice(Math.min(s.q.length, 2 + i * 4), 0, x)); } s.total = s.q.length; s.onClose = stopRec; },
   show(c) {
     stopRec(); const s = SES, raw = c.t === 'c' ? c.vb.i : c.ru, say = sayOf(raw) || raw, note = notesOf(raw); s.cur = { base: c, say, done: false, speak: true, blob: null, cmp: 0 };
     sbody.innerHTML = `<div class="qcard"><div class="qlabel">Say it aloud</div><div class="q-main ru${plain(say).length > 22 ? ' sm' : ''}">${ruH(say)}</div>${note ? `<div class="q-sub ru" style="font-size:14px">${ruH(note)}</div>` : ''}<div class="q-sub">${esc(c.en)}</div></div>
@@ -473,7 +497,7 @@ export async function recToggle() {
   let rec; try { const type = window.MediaRecorder && MediaRecorder.isTypeSupported ? ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported(t)) : null; rec = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream); }
   catch (e) { stream.getTracks().forEach(t => t.stop()); REC = null; applySession(); recBtn(false); toast('Recording does not work here', 'This browser cannot record sound', 'info'); sfx('err'); return; }
   const chunks = []; REC = { s, q, rec, stream };
-  const cap = setTimeout(() => { try { rec.state !== 'inactive' && rec.stop(); } catch (e) { } }, 8000), watch = setInterval(() => { if (!alive()) try { rec.state !== 'inactive' && rec.stop(); } catch (e) { } }, 300);      // never past 8 s, and never past the card or the session
+  const cap = setTimeout(() => { try { rec.state !== 'inactive' && rec.stop(); } catch (e) { } }, SES && SES.cur && SES.cur.base && SES.cur.base.t === 's' ? 15000 : 8000), watch = setInterval(() => { if (!alive()) try { rec.state !== 'inactive' && rec.stop(); } catch (e) { } }, 300);      // never past 8 s (15 for a sentence), and never past the card or the session
   rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
   rec.onstop = async () => {
     clearTimeout(cap); clearInterval(watch); stream.getTracks().forEach(t => t.stop()); if (REC && REC.rec === rec) REC = null; applySession(); if (!alive()) return;
@@ -537,6 +561,24 @@ MODES.script = {
     q.opts = shuffle([w, ...shuffle(lookAlike(w, s.pool.filter(x => x.t === 'v' && x.id !== c.id))).slice(0, Math.max(1, S.mcN - 1))]);
     q.onPick = (i, ok) => { $$('.opt', sbody).forEach((b, k) => b.classList.add(q.opts[k] === q.ans ? 'ok' : k === i ? 'no' : 'dim')); const p = $('#sprint'); if (p) p.innerHTML = `<div class="q-sub"><b class="ru" style="color:var(--card-ink)">${ruH(c.ru)}</b> · ${esc(c.en)}</div>`; afterAnswer(q, ok, {}); };
     sbody.innerHTML = qCard(q) + optsHtml(q); sfoot.innerHTML = '';
+  }
+};
+// Writing cursive: the word is heard and its meaning shown; the learner writes it by hand on paper, then sees the model in cursive and in
+// print and says whether it matched. Nothing is scheduled: it is practice for the hand.
+const GRADE = ['Not quite', 'Matched'];
+MODES.scriptw = {
+  drill: true, noSrs: true, need: 'Needs vocabulary cards', filter: c => c.t === 'v' && plain(c.ru).length <= 24 && !/[.…]{1,3}$|…/.test(c.ru),
+  start() { const s = SES; if (S.drillN > 0) { s.q = s.q.slice(0, S.drillN); s.total = s.q.length; } },
+  show(c) {
+    const s = SES, w = scriptText(c), q = s.cur = { base: c, card: c, kind: 'script', label: 'Write it in cursive', show: '', ruAns: false, say: ruOf(c), ans: GRADE[1], done: false };
+    q.promptHtml = `<div class="q-main sm">${esc(c.en)}</div><div class="q-sub">On paper, by hand, in joined letters. Then compare.</div><div class="cbtns"><button data-act="say" data-say="${esc(ruOf(c))}" data-force="1" aria-label="Listen">${ic('speaker')}</button></div><div id="swmodel"></div>`;
+    sbody.innerHTML = qCard(q) + '<div id="swopts"></div>'; sfoot.innerHTML = `<div class="frow"><button class="btn p" id="swshow">Show the word</button></div>`;
+    const b = $('#swshow'); if (b) b.onclick = () => {
+      if (SES !== s || s.cur !== q || q.done || q.opts) return; sfx('flip');
+      $('#swmodel').innerHTML = `<div class="q-main" style="font-family:'Caveat',var(--fd);font-size:calc(46px*var(--fs));font-weight:600">${esc(w)}</div><div class="q-sub"><b class="ru" style="color:var(--card-ink);letter-spacing:.06em">${ruH(c.ru)}</b></div><p class="note">Check each letter: т, и, п, д, л and м are where hands differ most from print.</p>`;
+      q.opts = GRADE.slice(); q.onPick = (i, ok) => { $$('.opt', sbody).forEach((x, k) => x.classList.add(k === i ? (ok ? 'ok' : 'no') : 'dim')); afterAnswer(q, ok, {}); };
+      $('#swopts').innerHTML = optsHtml(q); sfoot.innerHTML = '';
+    };
   }
 };
 // Trainers that need extra data loaded before they can start.

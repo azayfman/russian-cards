@@ -88,7 +88,9 @@ MAN = {
     'сколько': prow("ско'лько", "ско'льких", "ско'льким", "ско'лько/ско'льких", "ско'лькими", "ско'льких"), 'один': None,
 }
 for _n, _g, _i in [("пять", "пяти'", "пятью'"), ("шесть", "шести'", "шестью'"), ("семь", "семи'", "семью'"), ("восемь", "восьми'", "восемью'"), ("девять", "девяти'", "девятью'"), ("десять", "десяти'", "десятью'"),
-                   ("одиннадцать", "оди'ннадцати", "оди'ннадцатью"), ("двенадцать", "двена'дцати", "двена'дцатью"), ("тринадцать", "трина'дцати", "трина'дцатью"), ("четырнадцать", "четы'рнадцати", "четы'рнадцатью"), ("пятнадцать", "пятна'дцати", "пятна'дцатью"), ("двадцать", "двадцати'", "двадцатью'"), ("тридцать", "тридцати'", "тридцатью'"), ("сто", "ста", "ста"), ("сорок", "сорока'", "сорока'")]:
+                   ("одиннадцать", "оди'ннадцати", "оди'ннадцатью"), ("двенадцать", "двена'дцати", "двена'дцатью"), ("тринадцать", "трина'дцати", "трина'дцатью"), ("четырнадцать", "четы'рнадцати", "четы'рнадцатью"), ("пятнадцать", "пятна'дцати", "пятна'дцатью"),
+                   ("шестнадцать", "шестна'дцати", "шестна'дцатью"), ("семнадцать", "семна'дцати", "семна'дцатью"), ("восемнадцать", "восемна'дцати", "восемна'дцатью"), ("девятнадцать", "девятна'дцати", "девятна'дцатью"),
+                   ("двадцать", "двадцати'", "двадцатью'"), ("тридцать", "тридцати'", "тридцатью'"), ("сто", "ста", "ста"), ("сорок", "сорока'", "сорока'")]:
     MAN[key(acc(_n))] = prow(_n, _g, _g, _n, _i, _g)
 for _n, _g, _i in [("пятьдеся'т", "пяти'десяти", "пятью'десятью"), ("шестьдеся'т", "шести'десяти", "шестью'десятью"), ("се'мьдесят", "семи'десяти", "семью'десятью"), ("во'семьдесят", "восьми'десяти", "восемью'десятью")]:
     MAN[key(acc(_n))] = prow(_n, _g, _g, _n, _i, _g)
@@ -112,6 +114,7 @@ LEM['adjectives'].setdefault('один', []).append(ODIN)
 for r in LEM['verbs'].get('быть', []):      # the table gives «есть» six times; the forms a learner needs are the future ones
     for s, x in zip(VSLOT[:6], "бу'ду бу'дешь бу'дет бу'дем бу'дете бу'дут".split()): r[s] = x
 
+PASTOK = re.compile(r'(?:[аеёиоуыэюя]л[аои]?|[бгдзкпрсхшч](?:л[аои])?)(?:ся|сь)?$')      # a past form: -л, -ла, -ло, -ли after a vowel, or нёс, рос, мог, лёг, умер, шла, обры́дла (not «отража́тла»)
 RARE_LEMMAS = {'больший', 'меньший', 'полк'}      # «большая» is большой, «полки» are shelves unless the hint says полк
 def entries(lemma, _deep=True):
     """Every table row for a dictionary form: [(kind, {slot: [forms]})]."""
@@ -120,7 +123,8 @@ def entries(lemma, _deep=True):
     for r in LEM['nouns'].get(k, []): out.append(('n', {s: variants(r[s]) for s in NSLOT if r.get(s)}))
     for r in LEM['adjectives'].get(k, []): out.append(('a', {s: variants(r[s]) for s in ASLOT if r.get(s)}))
     for r in LEM['verbs'].get(k, []):
-        f = {s: variants(r[s]) for s in VSLOT if r.get(s)}; f['inf'] = [acc(r['accented'] or r['bare']).lower()]; f['_asp'] = r.get('aspect', ''); out.append(('v', f))
+        f = {s: [x for x in variants(r[s]) if not s.startswith('past') or PASTOK.search(bare(x))] for s in VSLOT if r.get(s)}      # a damaged past («отража́тла») never becomes a choice
+        f['inf'] = [acc(r['accented'] or r['bare']).lower()]; f['_asp'] = r.get('aspect', ''); out.append(('v', f))
     out = [(t, f) for t, f in out if any(v for s, v in f.items() if s != '_asp')]
     if not out and _deep:      # the hint may be written as it reads in a phrase («моя сестра»): go back to the dictionary form
         for l in sorted(form2lem.get(k, ()), key=lambda l: (l in RARE_LEMMAS, l)):
@@ -252,6 +256,9 @@ def by_context(tok, cand, prev, nxt, ctx=''):
     if k == 'волос': return acc("воло'с" if p in GEN_BEFORE or re.search(r'(ых|их)$', p) else "во'лос")      # седы́х воло́с: the genitive plural
     v = loc2(tok, prev)
     if v: return v
+    if p in ('я', 'ты', 'он', 'она', 'мы', 'вы', 'они') and not comma:      # after a subject pronoun the verb: «я зову́ её», not the dative of зов
+        vb = [x for x in cand if 'v' in kinds_of(x)]
+        if len(vb) == 1 and len(cand) > 1: return vb[0]
     real_imp = {x for l in form2lem.get(k, ()) for r in LEM['verbs'].get(l, []) for x in variants(r.get('imperative_pl'))}      # стои́те is no command: it only looks like one
     imp = [x for x in cand if x.endswith((acc("и'те"), acc("и'тесь"))) and x in real_imp]      # ку́пите (you will buy) or купи́те (buy!)
     others = [x for x in cand if x not in imp]
@@ -339,7 +346,11 @@ def stress(text, where='', before='', quiet=False, after='', rule=None):
             proper = tok[0].isupper() and pre != '' and pre[-1] not in '.!?:\n'      # a capital in mid-sentence: somebody's name or a place
             if k not in FORMS and not is_name(tok) and not proper and not comparative_like(k) and not course_like(k) and not participle_like(k) and not (k.startswith('не') and k[2:] in FORMS) and not quiet: unknown.append((tok, where))
             return tok
-        one = {x for x in cand if x.count(A) <= 1}; cand = one or cand
+        one = {x for x in cand if x.count(A) <= 1}
+        if not one:      # the table gives the word two stresses (фро́нте́): leave it to a hand mark rather than print both
+            if not quiet: ambiguous.append((tok, sorted(cand), where))
+            return tok
+        cand = one
         if len(cand) > 1 and is_name(tok) and (pw or not is_verb(tok)): return tok      # a name in mid-sentence stays unmarked; «Заходите» opening a sentence is a verb
         if len(cand) > 1 and rule is not None:      # a list of verb forms: «Perfective futures: выполню, …, займу» is займу́, not за́йму
             rw = re.findall('[а-яёА-ЯЁ' + A + ']+', rs); pv = bare(rw[-1]).lower() if rw else ''
@@ -460,7 +471,15 @@ EN_FIX = {'теперь': 'now', 'около': 'about; near', 'за': 'for; behi
           'тот': 'that', 'один': 'one; alone', 'два': 'two', 'оба': 'both', 'ванная': 'bathroom', 'да': 'yes', 'уже': 'already', 'ещё': 'still; more; yet',
           'остальной': 'the rest, the others', 'лесной': 'forest (adj.)', 'восьмой': 'eighth', 'метр': 'meter', 'кошка': 'cat', 'полный': 'full; complete',
           'кормить': 'to feed', 'транспорт': 'transportation', 'спутник': 'companion; satellite', 'красный': 'red', 'директор': 'director, manager',
-          'книжка': 'little book; booklet', 'вдвоём': 'the two of them (of us), together', 'парк': 'park', 'подъезд': 'entrance (of a building)', 'открытый': 'open', 'здравствуй': 'hello'}
+          'книжка': 'little book; booklet', 'вдвоём': 'the two of them (of us), together', 'парк': 'park', 'подъезд': 'entrance (of a building)', 'открытый': 'open', 'здравствуй': 'hello',
+          # first senses that mislead in a text (через четыре дня, как попасть в порт, прямо сейчас, цифры карты, стиральная машина, идёт автобус)
+          'через': 'across, through; in, after (a time)', 'попасть': 'to get (to), end up; to hit (a target)', 'попадать': 'to get (to), end up; to hit (a target)',
+          'прямо': 'straight (ahead); right (now, there)', 'карта': 'map; card', 'машина': 'car; machine', 'идти': 'to go, walk; (of rain, a film, classes) to be on',
+          'третий': 'third', 'черный': 'black', 'русский': 'Russian', 'адрес': 'address', 'футбол': 'soccer', 'часть': 'part; (military) unit', 'вещь': 'thing; (pl.) belongings',
+          'примерно': 'approximately', 'проблема': 'problem', 'кнопка': 'button', 'печь': 'to bake; stove', 'класс': 'class; grade (at school); classroom',
+          'принимать': 'to accept, receive; to take (medicine)', 'принять': 'to accept, receive; to take (medicine)', 'решать': 'to decide; to solve', 'решить': 'to decide; to solve',
+          'собираться': 'to get together; to plan to, be about to', 'собраться': 'to get together; to plan to, be about to', 'поужинать': 'to have dinner', 'данные': 'data, figures',
+          'перевод': 'transfer (of money); translation', 'рабочий': 'worker; working (adj.)', 'совет': 'advice; council', 'высоко': 'high (up); highly', 'законно': 'legally, lawfully', 'задать': 'to set, to give (a task); to ask (a question)', 'задавать': 'to set, to give (a task); to ask (a question)'}
 EN_FIX = {key(k): v for k, v in EN_FIX.items()}
 AMER = dict(x.split('=') for x in '''metre=meter metres=meters kilometre=kilometer kilometres=kilometers centimetre=centimeter centimetres=centimeters millimetre=millimeter
     litre=liter litres=liters kilogramme=kilogram kilogrammes=kilograms gramme=gram grammes=grams programme=program programmes=programs centre=center centres=centers
@@ -468,7 +487,7 @@ AMER = dict(x.split('=') for x in '''metre=meter metres=meters kilometre=kilomet
     neighbouring=neighboring honour=honor labour=labor harbour=harbor humour=humor flavour=flavor rumour=rumor travelling=traveling traveller=traveler cancelled=canceled
     jewellery=jewelry defence=defense offence=offense licence=license practise=practice analyse=analyze organise=organize organised=organized organisation=organization
     realise=realize recognise=recognize apologise=apologize grey=gray tyre=tire tyres=tires cheque=check pyjamas=pajamas aluminium=aluminum storey=story plough=plow
-    moustache=mustache catalogue=catalog mum=mom'''.split())
+    moustache=mustache catalogue=catalog mum=mom pensioner=retiree pensioners=retirees'''.split())
 NOGL = re.compile(r"(?i)\b(prepositional|genitive|genetive|dative|accusative|instrumental|nominative|adjective of|diminutive|plural of|form of|comparative of|past tense|imperative of|short form|abbreviation)\b|\(name\)")
 def senses(xs, n=2, cap=44):
     """The first few short senses, in American spelling, without grammar labels or text in another script (متقاعد)."""
@@ -489,10 +508,18 @@ for t in ('others', 'nouns', 'verbs', 'adjectives'):
         for r in rows:
             e = senses(re.split('[;,]', r.get('translations_en') or ''), 3)
             if e and lk not in or_en: or_en[lk] = e
+def course_short(e, cap=60):      # a long course entry: the senses that fit, never a Russian example (вы́йти за́муж — …); not just the first (че́рез is 'across' and 'in (a time)')
+    if '; ' not in e or (len(e) <= cap and not re.search('[а-яё]', e, re.I)): return e
+    out = []
+    for x in e.split('; '):
+        if re.search('[а-яё]', x, re.I): continue
+        if out and len('; '.join(out + [x])) > cap: break
+        out.append(x)
+    return '; '.join(out) or e.split('; ')[0]
 def en_for(l, alone=False):
     if l in EN_FIX: return EN_FIX[l]
     if alone and l in course_int: return course_int[l].rstrip('.')
-    if l in course_en: e = course_en[l]; return e.split('; ')[0] if len(e) > 50 and '; ' in e else e      # a long course entry: its first sense
+    if l in course_en: return course_short(course_en[l])
     for r, p, a, t in sorted(RANK.get(l, ())):
         if not a[:1].isupper():
             e = senses(t)
@@ -524,6 +551,9 @@ def pick_lemma(k, s, prev, sep, bang):
     if prev in PREPS and not sep.strip():      # after a preposition: a noun, a pronoun or an adjective, not a verb
         m = {l for l in ls if not VERBONLY(l)}
         if m: ls = m
+    if prev in ('я', 'ты', 'мы', 'вы', 'он', 'она', 'они') and not sep.strip():      # after a subject pronoun: the verb («я зову́ её», not the noun зов)
+        m = {l for l in ls if l in LEM['verbs'] and any(x.startswith(('presfut', 'past')) for x in form_slots(k).get(l, ()))}
+        if m: ls = m
     if k in ls and (k in course_en or k in EN_FIX): return k      # the course teaches this very form: лу́чше 'better', у́тром 'in the morning', нас 'us'
     if k in ls and (LEM['others'].get(k) or any(p in ('adverb', 'other', 'pronoun', 'numeral', 'preposition') and not a[:1].isupper() for r, p, a, t in RANK.get(k, ()))): return k      # краси́во 'beautifully', not the short form of краси́вый
     sl = form_slots(k)
@@ -532,7 +562,7 @@ def pick_lemma(k, s, prev, sep, bang):
         return (rank_of(l) + (10 ** 5 if only_imp and not bang else 0), l not in course_en, l != k, l)
     return min(ls, key=cost)
 # the little words whose sense the words around them decide; each gives (headword, English)
-POSS = {'его': ('его́', 'his, its', 'him, it'), 'её': ('её', 'her, hers', 'her'), 'их': ('их', 'their', 'them')}
+POSS = {'его': ('его́', 'his, its', 'him, it'), 'её': ('её', 'her, hers; its', 'her; it'), 'их': ('их', 'their', 'them')}
 FORMGL = {'всё': ('всё', 'everything; all'), 'все': ('все', 'all; everyone'), 'всех': ('все', 'all; everyone'), 'всем': ('все', 'all; everyone'), 'всеми': ('все', 'all; everyone'),
           'всего': ('всего́', 'only; in all'), 'чём': ('что', 'what (о чём: about what)'), 'им': ('им', 'to them; by him, it'), 'ими': ('и́ми', 'by them'),
           'ванной': ('ва́нная', 'bathroom'), 'одни': ('оди́н', 'only; alone; some'), 'то': ('то', 'that'), 'тем': ('тот', 'that (тем: by that; the … the)'), 'того': ('того́', 'of that'), 'тому': ('тому́', 'to that'),
@@ -540,18 +570,54 @@ FORMGL = {'всё': ('всё', 'everything; all'), 'все': ('все', 'all; ev
           'двух': ('два', 'two'), 'двум': ('два', 'two'), 'двумя': ('два', 'two'), 'трёх': ('три', 'three'), 'трём': ('три', 'three'), 'тремя': ('три', 'three'),
           'четырёх': ('четы́ре', 'four'), 'часа': ('час', "hour; o'clock"), 'часов': ('час', "hour; o'clock"), 'часу': ('час', "hour; o'clock")}
 GENP = GEN_BEFORE | {'от', 'у', 'из', 'до', 'около', 'возле', 'напротив', 'после', 'для', 'без', 'нет', 'кроме', 'вместо', 'мимо', 'вокруг', 'против'}
+# the case forms of the personal pronouns: мне is 'me, to me', not я 'I'
+PRONGL = {'мне': ('я', 'me, to me'), 'мной': ('я', 'me (with me, by me)'), 'мною': ('я', 'me (with me, by me)'), 'тебе': ('ты', 'you, to you'), 'тобой': ('ты', 'you (with you)'),
+          'ему': ('он', 'him, to him; it'), 'нему': ('он', 'him, it'), 'него': ('он', 'him, it'), 'нём': ('он', 'him, it'), 'ним': ('он', 'him, it'),
+          'ей': ('она́', 'her, to her'), 'ней': ('она́', 'her'), 'неё': ('она́', 'her'), 'нею': ('она́', 'her'), 'ею': ('она́', 'her'),
+          'нам': ('мы', 'us, to us'), 'нами': ('мы', 'us (with us)'), 'вам': ('вы', 'you, to you'), 'вами': ('вы', 'you (with you)'), 'них': ('они́', 'them'), 'ними': ('они́', 'them (with them)'),
+          'люди': ('лю́ди', 'people'), 'людей': ('лю́ди', 'people'), 'людям': ('лю́ди', 'people'), 'людьми': ('лю́ди', 'people'), 'людях': ('лю́ди', 'people'),
+          'должен': ('до́лжен', 'must, have to; to owe'), 'должна': ('до́лжен', 'must, have to; to owe'), 'должно': ('до́лжен', 'must, have to; to owe'), 'должны': ('до́лжен', 'must, have to; to owe'),
+          'данные': ('да́нные', 'data, figures'), 'данных': ('да́нные', 'data, figures'), 'данным': ('да́нные', 'data, figures'), 'данными': ('да́нные', 'data, figures'),
+          'ем': ('есть', 'to eat'), 'ешь': ('есть', 'to eat'), 'ест': ('есть', 'to eat'), 'едим': ('есть', 'to eat'), 'едите': ('есть', 'to eat'), 'едят': ('есть', 'to eat'), 'ешьте': ('есть', 'to eat'),
+          'ел': ('есть', 'to eat'), 'ела': ('есть', 'to eat'), 'ело': ('есть', 'to eat'),
+          'болит': ('боле́ть', 'to hurt, ache'), 'болят': ('боле́ть', 'to hurt, ache'), 'годы': ('год', 'year'), 'годов': ('год', 'year')}      # ноги болят: the other боле́ть (боле́ю, 'to be ill') has боле́ет
+EAT_BEFORE = set('''не ни нельзя можно надо нужно хочу хочет хочешь хотим хотите хотят хотел хотела хотели хочется хотелось буду будешь будет будем будете будут
+    люблю любит любят любим перестал перестала перестали начал начала начали стал стала стали пора можешь может могу могут можем можете мог могла могли чтобы давай давайте садитесь'''.split())
+CMPW = set('''больше меньше лучше хуже чаще реже раньше позже дороже дешевле легче проще сложнее труднее быстрее медленнее выше ниже дальше ближе интереснее важнее удобнее
+    сильнее громче тише чище старше младше моложе позднее ранее более менее'''.split())
+ORDGEN = {k: (acc(v), i) for i, (k, v) in enumerate(zip('второго третьего четвёртого пятого шестого седьмого восьмого девятого десятого одиннадцатого двенадцатого первого'.split(),
+          "второ'го тре'тьего четвёртого пя'того шесто'го седьмо'го восьмо'го девя'того деся'того оди'ннадцатого двена'дцатого пе'рвого".split()), 1)}
+ORDGEN = {key(k): v for k, v in ORDGEN.items()}      # в половине N-го is (N-1):30; в половине первого is 12:30
+HOURS = {i: w for i, w in enumerate('one two three four five six seven eight nine ten eleven twelve'.split(), 1)}
+DEAR = set('друзья друг подруга коллеги родители мама папа бабушка дедушка сын дочка дочь гости читатели покупатели жители сосед соседи товарищи'.split())
+def is_cmp(p): return bool(p) and (p in CMPW or comparative_like(p) or any('comparative' in ss for ss in form_slots(p).values()))
 def hand_gloss(w, s, prev, nxt, sep, nsep, first, before, sent):
     """w: the word in lower case with ё; s: as the passage shows it; prev/nxt: the plain words around it; sep/nsep: what stands
     between; before: the sentence up to the word."""
+    if w in ('чем', 'тем') and not nsep.strip() and is_cmp(nxt) and nxt not in ('более', 'менее') and (w == 'тем' or first or not prev or sep.strip()):      # чем удобнее система, тем труднее
+        return (w, 'the … (чем больше, тем лучше: the more, the better)')
     if w == 'чем': return ('что', 'what (with what)') if prev in PREPS or (first and sent.rstrip().endswith('?')) else ('чем', 'than')
+    if w == 'принято' and nxt not in LEM['verbs']: return ('приня́ть', 'to accept, adopt (here: adopted, made)')      # «Решение принято», not «принято считать» 'it is customary'
+    if w == 'ним' and prev in ('к', 'ко', 'по', 'навстречу', 'благодаря', 'согласно', 'вопреки'): return ('они́', 'them')      # к ним: to them; с ним: with him
+    if w == 'половине' and prev == 'в' and nxt in ORDGEN: return ('в полови́не', f'at half past (в полови́не {ORDGEN[nxt][0]}: at {ORDGEN[nxt][1]}:30)')      # в половине восьмого: half past seven, not 'half' and 'eighth'
+    if w in ORDGEN and prev == 'половине': return (ORDGEN[w][0], f'(в полови́не {ORDGEN[w][0]}: at half past {HOURS[ORDGEN[w][1]]})')
+    if w == 'словом': return ('сло́вом', 'in a word, in short') if first and nsep.strip().startswith(',') else ('сло́во', 'word')      # «Сло́вом, …», but «начинать письма словом "Коллеги"»
+    if w == 'ели' and prev in ('мы', 'вы', 'они', 'все', 'не', 'дети', 'гости'): return ('есть', 'to eat')      # ели: they ate, or fir trees
+    if w in PRONGL: return PRONGL[w]
+    if w == 'есть' and (prev in EAT_BEFORE or nxt in ('нужно', 'надо', 'можно', 'нельзя')) and not sep.strip(' '): return ('есть', 'to eat')      # нельзя ни есть, ни пить; есть её нужно в столовой
+    if w in ('всего', 'всех') and not sep.strip() and is_cmp(prev): return ('всего́', 'of all (труднее всего: hardest of all)') if w == 'всего' else ('все', 'of all, than anyone (лучше всех: best of all)')
+    if w == 'всё' and not nsep.strip() and is_cmp(nxt) and nxt not in ('более', 'менее'): return ('всё', 'ever, more and more (всё больше: more and more)')
     if w in POSS:
         h, p, o = POSS[w]
         nounish = nxt not in TIMEW and not ({'сам', 'весь', 'тот', 'этот'} & set(form2lem.get(nxt, ()))) and any(x[:3] in ('sg_', 'pl_', 'dec') for ss in form_slots(nxt).values() for x in ss)      # «его брат», «их новый дом»; not «его действительно привезли», «сделать его сами»
         return (h, p) if nxt and not nsep.strip() and nxt not in PREPS and nounish else (h, o)
     if w == 'пока': return ('пока́ не', 'until') if nxt == 'не' else ('пока́', 'Bye!') if first and not nxt else ('пока́', 'while; for now')
     if w == 'то' and ',' in sep and re.search(r'(^|[^а-яё])(если|когда|раз|хотя)[^а-яё]', bare(before).lower()): return ('то', 'then')      # Если…, то…
-    if w == 'дома' and s.lower() == acc("до'ма"):      # до́ма: at home, or the house's (от до́ма, жильцы́ до́ма)
-        return ('дом', 'house, home') if not sep.strip() and (prev in GENP or (is_noun(prev) and head_noun(prev) and prev not in TIMEW)) else ('до́ма', 'at home')
+    if w == 'дома' and s.lower() == acc("до'ма"):      # до́ма: at home, or the house's (от до́ма, жильцы́ до́ма, два одина́ковых до́ма)
+        return ('дом', 'house, home') if not sep.strip() and (prev in GENP or (is_noun(prev) and head_noun(prev) and prev not in TIMEW) or (re.search(r'(ых|их|ого|его)$', prev) and is_adj(prev))) else ('до́ма', 'at home')
+    if w == 'по' and re.search(r'(^|[^а-яё])(с|со)\s+([а-яё]+|[\d:.]+)\s+$', bare(before).lower()): return ('по', 'through, until (с … по …: from … through …)')      # с понедельника по пятницу
+    if w in ('дорогой', 'дорогая', 'дорогие') and first and not nsep.strip() and (nxt in PERSON or nxt in DEAR or any(len(n) >= 4 and nxt[:len(n) - 1] == n[:-1] and len(nxt) - len(n) <= 2 for n in PERSON)):
+        return ('дорого́й', 'dear (in a letter)')      # Дорого́й Са́ша!
     if w in FORMGL: return FORMGL[w]
     return None
 # set phrases a passage need not gloss itself: they gloss their words only where the words stand together
@@ -564,8 +630,18 @@ SETPHR = [(p.split('|')[0].split(), p.split('|')[1]) for p in '''в том чи�
     # лучше всего|best of all # одно и то же|the same thing # один и тот же|the same # одна и та же|the same # одни и те же|the same # то же самое|the same thing
     # ни разу|not once # не только|not only # чем больше|the more # в виде|in the form of # в основном|mainly # по очереди|in turn # по-прежнему|as before # из-за|because of # из-под|from under
     # всё-таки|still, after all # во-первых|first # во-вторых|second # в-третьих|third # чуть-чуть|a little # вот-вот|any moment now # давным-давно|long ago # еле-еле|barely
-    # тем более|all the more # то, что|what; the fact that # не сто'ит|it is not worth it; don't mention it'''.replace('\n', ' ').split('#')]
-SETPHR = [([x.strip(',') for x in ws], ' '.join(ws), m.strip()) for ws, m in SETPHR]      # (words, headword, English)
+    # тем более|all the more # то, что|what; the fact that # не сто'ит|it is not worth it; don't mention it
+    # ~добрый день|good afternoon # ~добрый вечер|good evening # ~доброе утро|good morning # спокойной ночи|good night # в порядке|in order; all right # при этом|at the same time; and yet
+    # по данным|according to (the figures of) # за город|out of town # за городом|out of town # ~электронная почта|email # к сожалению|unfortunately # с удовольствием|with pleasure
+    # с уважением|Sincerely (lit. with respect) # всё ещё|still # всё время|all the time # всё же|still, all the same # как раз|just, exactly # как будто|as if # как только|as soon as
+    # после того, как|after # до того, как|before # перед тем, как|before # прежде чем|before # с тех пор, как|since # для того, чтобы|in order to # в первую очередь|first of all
+    # в результате|as a result # в среднем|on average # на всякий случай|just in case # на первый взгляд|at first sight # как правило|as a rule # ещё раз|once more, again
+    # в последнее время|lately # по вечерам|in the evenings # по утрам|in the mornings # по выходным|on weekends # по субботам|on Saturdays # по воскресеньям|on Sundays
+    # по будням|on weekdays # не за что|don't mention it # ничего страшного|it's all right, no harm done # до свидания|goodbye # тем временем|meanwhile # то и дело|every now and then
+    # в любом случае|in any case # во всяком случае|in any case # таким образом|thus, in this way # сам по себе|in itself # сама по себе|in itself # само по себе|in itself
+    # всё больше|more and more # всё меньше|less and less # всё чаще|more and more often # в том, что|in (the fact) that # потому, что|because # часы работы|opening hours
+    # так и не|never (did), still not # по её данным|according to her (its) figures # по его данным|according to his (its) figures # по их данным|according to their figures'''.replace('\n', ' ').split('#')]
+SETPHR = sorted([([x.strip(',').lstrip('~') for x in ws], ' '.join(ws), m.strip()) for ws, m in SETPHR], key=lambda p: -len(p[0]))      # (words, headword, English); the longest first: «с тех пор, как» before «с тех пор»
 INDEF = {'то': {'кто': 'someone', 'что': 'something', 'где': 'somewhere', 'когда': 'once, at some time', 'как': 'somehow', 'какой': 'some (kind of)', 'чей': "someone's",
                 'куда': '(to) somewhere', 'откуда': 'from somewhere', 'почему': 'for some reason', 'зачем': 'for some reason', 'сколько': 'some, several'},
          'нибудь': {'кто': 'anyone, someone', 'что': 'anything, something', 'где': 'anywhere', 'когда': 'ever, some day', 'как': 'somehow', 'какой': 'any, some',
@@ -661,9 +737,14 @@ def auto_gloss(w, s, prev, nxt, sep, nsep, first, before, sent, bang):
     k = key(w)
     hg = hand_gloss(w, s, prev, nxt, sep, nsep, first, before, sent)
     if hg: return hg
+    if k in course_en and len(k) > 4 and k.endswith(('ое', 'ее', 'ые', 'ие', 'ая', 'яя', 'ой', 'ый', 'ий')) and nxt and not nsep.strip() and is_noun(nxt) and not is_adj(nxt):      # пе́рвое ме́сто, ру́сские журна́лы: the adjective, not the course's noun («first course», «Russians»)
+        adj = sorted(l for l, ss in form_slots(k).items() if l != k and LEM['adjectives'].get(l) and any(x.startswith('decl_') for x in ss))
+        if adj and en_for(adj[0]): return (head(adj[0]), en_for(adj[0]))
     l = pick_lemma(k, s, prev, sep, bang)
+    if l == 'есть' and w != 'есть': return ('есть', 'to eat')      # е́шьте, съе́л: never 'there is'
     if l:
         e = en_for(l, alone=bang and not nxt)
+        if e and l != k and LEM['adjectives'].get(l) and form_slots(k).get(l) == {'comparative'} and k not in course_en: e += ' (comparative: more so)'      # тру́днее, деше́вле
         if e: return (head(l), e)
         for l2 in sorted(lemma_cands(k) - {l}, key=lambda x: (rank_of(x), x)):
             e = en_for(l2)
@@ -681,9 +762,16 @@ def auto_gloss(w, s, prev, nxt, sep, nsep, first, before, sent, bang):
 TOKEN = re.compile('[а-яёА-ЯЁ' + A + ']+(?:-[а-яёА-ЯЁ' + A + ']+)*')
 SMALLW = set('и а но да же ли бы не ни то так как что это или уже ещё вот там тут'.split())      # with PREPS: the little words of a phrase
 smallw = lambda k: k in SMALLW or k in PREPS
-def is_name_here(t, first):      # a capitalized word that names a person or a place: no gloss
+PERSON = {key(n) for n in '''анна иван мария сергей ольга виктор нина павел антон лена саша маша катя наташа дима игорь олег андрей таня борис вера юра миша света алексей елена николай ирина
+    татьяна владимир михаил пётр максим денис марина лариса галина аня ваня коля оля юля костя лёша наталья екатерина дмитрий юрий александр александра евгений евгения светлана людмила
+    надежда кирилл артём егор илья никита даша дарья полина софья соня зоя лиза вика виктория ксения алина тимур руслан марат глеб лев марк семён степан фёдор захар гриша толя валя
+    алла инна жанна тамара зина рита люба нина геннадий аркадий валентина вадим вячеслав григорий леонид олеся'''.split()}
+PLACEW = set('деревня село посёлок поселок город городок станция остров хутор'.split())
+def is_person(t): k = key(t); return t[:1].isupper() and any(k == n or (len(n) >= 4 and k[:len(n) - 1] == n[:-1] and len(k) - len(n) <= 2) or (len(n) <= 3 and k[:len(n)] == n and len(k) - len(n) <= 2) for n in PERSON)
+def is_name_here(t, first, prevt=''):      # a capitalized word that names a person or a place: no gloss; after a first name it is a surname (Илья́ Со́мов, Ива́на Гро́мова)
     k = key(t)
     if not t[:1].isupper(): return False
+    if not first and prevt and is_person(prevt): return True
     if k in NAMES or k in NAME_ST:      # at the head of a sentence a name too, unless the ordinary word is a common one (Роман: a novel)
         return not first or not lemma_cands(k) or min(rank_of(l) for l in lemma_cands(k)) > 1000 or any(a[:1].isupper() and r < rank_of(k) for r, p, a, _ in RANK.get(k, ()))
     if first: return False
@@ -693,13 +781,15 @@ def wmatch(p, t):      # a word of a phrase gloss against a word of the text, in
     if kp == kt: return True
     if smallw(kp) or len(kp) <= 2: return {kp, kt} in ({'в', 'во'}, {'с', 'со'}, {'к', 'ко'}, {'о', 'об'}, {'о', 'обо'})
     return bool((form2lem.get(kp, set()) | {kp}) & (form2lem.get(kt, set()) | {kt}))
-def find_phrase(ws, toks, exact=False):
+def keq(w, t): return key(w) == key(t) and ('ё' not in w.lower() or 'ё' in t.lower())      # «всё же» is not «все же»
+def find_phrase(ws, toks, exact=False, row=False):
     """Where the words of a phrase stand together in a sentence: [[token indexes]]. Content words may come in any order
-    and with up to two other words between; a phrase of little words only (и так) must stand exactly as written."""
+    and with up to two other words between; a phrase of little words only (и так) must stand exactly as written; row: in a
+    row as written, the content words in any of their forms (до́брый ве́чер, до́брого ве́чера)."""
     hits = []; small = all(smallw(key(w)) for w in ws)
     for i in range(len(toks)):
-        if exact or small:
-            if i + len(ws) <= len(toks) and all((key(w) == key(toks[i + j][0]) if (exact or small) else wmatch(w, toks[i + j][0])) for j, w in enumerate(ws)): hits.append(list(range(i, i + len(ws))))
+        if exact or small or row:
+            if i + len(ws) <= len(toks) and all((keq(w, toks[i + j][0]) if (exact or small or smallw(key(w))) else wmatch(w, toks[i + j][0])) for j, w in enumerate(ws)): hits.append(list(range(i, i + len(ws))))
             continue
         if not wmatch(ws[0], toks[i][0]): continue
         span = range(i, min(len(toks), i + len(ws) + 2)); got = [i]; ok = True
@@ -709,7 +799,7 @@ def find_phrase(ws, toks, exact=False):
             got.append(j)
         if ok: hits.append(sorted(got))
     for i in range(len(toks)):      # the content words may also come in another order: «тишину соблюдать»
-        if exact or small or any(i in h for h in hits): continue
+        if exact or small or row or any(i in h for h in hits): continue
         span = range(max(0, i - len(ws) - 1), min(len(toks), i + len(ws) + 2)); got = []
         for w in ws:
             j = next((j for j in span if j not in got and wmatch(w, toks[j][0])), None)
@@ -717,6 +807,15 @@ def find_phrase(ws, toks, exact=False):
             got.append(j)
         if got and i in got and max(got) - min(got) <= len(ws) + 1 and not any(set(got) & set(h) for h in hits): hits.append(sorted(got))
     return hits
+def tight(h, toks, text, phrase):
+    """A phrase found word by word in a row stands there only if nothing but spaces comes between its words, or a comma
+    where the phrase has one: «так, как их учили» is not так как 'because'."""
+    raw = phrase.split()
+    if len(raw) != len(h) or h != list(range(h[0], h[0] + len(h))): return True      # content words with others between: find_phrase's own judgment
+    for j in range(len(h) - 1):
+        gap = text[toks[h[j]][2]:toks[h[j + 1]][1]].strip()
+        if gap and not (gap == ',' and raw[j].endswith(',')): return False
+    return True
 gl_notes = []
 def glossary(title, paras, own, where):
     """The tap-to-translate glossary of one passage. gl: the gloss of each spelling (lower case, no stress mark, ё read as е,
@@ -731,8 +830,14 @@ def glossary(title, paras, own, where):
         hw = next((t for t in alltoks if len(ws) == 1 and key(t) == key(ws[0]) and A not in acc(a)), None)      # the headword as the passage stresses it
         val = re.sub('[^а-яё' + A + ' -]', '', mono((hw or stress(a, where, quiet=True)).lower())).strip() + ': ' + b      # the app reads a headword of letters, spaces and hyphens
         (phrases if len(ws) > 1 else singles).append((ws, val, a))
-    def by_word(x, t):      # the author's word, or its dictionary form, is this word of the text (or a half of it: пресс-релиз)
-        return any(key(x[0][0]) == key(u) or ('-' not in x[0][0] and key(x[0][0]) in form2lem.get(key(u), ())) for u in [t] + (t.split('-') if '-' in t and '-' not in x[0][0] else []))
+    def one(a, u):      # one word of the author's against one of the text: the same word, a form of it, or a participle of the verb (выявить: вы́явлено)
+        ka, ku = key(a), key(u); ls = form2lem.get(ku, ())
+        if ka in ls and len(ls) > 1 and ka not in lemmas_of_stressed(u) and ka != min(ls, key=lambda l: (rank_of(l), l)): return False      # «лето — summer» does not reach «двенадцать лет»
+        return ka == ku or ka in ls or (len(ku) > 4 and not lemma_cands(ku) and ka in {v for v, _, _ in derive(ku)})      # not сле́дующий (next), мо́лча, опозда́вший: words of their own
+    def by_word(x, t):      # the author's word, or its dictionary form, is this word of the text (or a half of it: пресс-релиз; each half of сим-карта in сим-карт)
+        a = x[0][0]
+        if '-' in a: return '-' in t and len(a.split('-')) == len(t.split('-')) and all(one(p, q) or by_stem(([p],), q) for p, q in zip(a.split('-'), t.split('-')))
+        return any(one(a, u) for u in [t] + (t.split('-') if '-' in t else []))
     def by_stem(x, t):      # a word the tables do not know: the same stem will do
         if '-' in t and '-' not in x[0][0]: return any(by_stem(x, u) for u in t.split('-'))
         sa = key(x[0][0]); sa = sa[:-2] if sa.endswith(('ся', 'сь')) else sa; k = key(t); tt = k[:-2] if k.endswith(('ся', 'сь')) else k; cp = 0
@@ -741,6 +846,13 @@ def glossary(title, paras, own, where):
     stem_only = [x for x in singles if not any(by_word(x, t) for t in alltoks)]
     for x in stem_only:
         if not any(by_stem(x, t) for t in alltoks): bad(where, 'gloss for a word that is not in the passage: ' + x[2])
+    pn = set()      # the name of a place, after the word for it (деревня Ключи), in all its forms in the passage (из Ключей)
+    for sid, text in sents:
+        tk = [(m.group(0), m.start(), m.end()) for m in TOKEN.finditer(text)]
+        for i in range(1, len(tk)):
+            t = tk[i][0]
+            if t[:1].isupper() and not text[tk[i - 1][2]:tk[i][1]].strip() and _lems(tk[i - 1][0]) & PLACEW: pn |= {key(t)} | set(form2lem.get(key(t), ()))
+            elif t[:1].isupper() and not text[tk[i - 1][2]:tk[i][1]].strip() and is_person(tk[i - 1][0]) and not re.search(r'[.!?…:«"—–(]\s*$', text[:tk[i][1]]): pn.add(key(t))      # Илья́ Со́мов: «Сомов» is a name at the head of a sentence too
     occ = []      # (sentence id, lab key, gloss)
     used_phrase = set()
     for sid, text in sents:
@@ -748,22 +860,25 @@ def glossary(title, paras, own, where):
         val = [None] * len(toks)
         for ws, v, a in phrases:      # the author's phrases first, each only where its words stand together
             for h in find_phrase(ws, toks):
+                if all(smallw(key(w)) for w in ws) and not tight(h, toks, text, acc(a)): continue      # «то же» glosses nothing in «то, же»
                 used_phrase.add(a)
                 for j in h:
                     if val[j] is None: val[j] = v
         for i, (t, st, en) in enumerate(toks):      # then the author's words, in whatever form the passage has them
             if val[i] is not None: continue
-            hit = [x for x in singles if key(x[0][0]) == key(t)]; hit += [x for x in singles if x not in hit and by_word(x, t)]
+            ex = [x for x in singles if key(x[0][0]) == key(t)]; hit = ex + [x for x in singles if x not in ex and by_word(x, t)]
             hit = hit or [x for x in stem_only if by_stem(x, t)]
             if len(hit) > 1:      # носка 'wear' and носки 'socks' both reach но́ски: the stress tells them apart
                 st_hit = [x for x in hit if (A in t or 'ё' in t.lower()) and (key(x[0][0]) in lemmas_of_stressed(t) or acc(x[2]).lower() == t.lower())]
                 if len(st_hit) == 1: hit = st_hit
+                elif len(ex) == 1: hit = ex      # the author's own spelling of this word (сданы́) before the verb it comes from (сдать)
                 elif len({x[1] for x in hit}) > 1: gl_notes.append(f'{where}: «{t}» is glossed by more than one * line: ' + ', '.join(x[2] for x in hit))
             if hit: val[i] = hit[0][1]
         for ws, hw, m in SETPHR:      # then the set phrases the builder knows, where the author has not glossed their words
             if len(ws) < 2: continue
-            for h in find_phrase(ws, toks, exact=True):
-                if all(val[j] is None for j in h):
+            infl = hw[:1] == '~'; hw = hw.lstrip('~')      # ~: the content words of the phrase may be inflected (добрым утром)
+            for h in find_phrase(ws, toks, exact=not infl, row=infl):
+                if all(val[j] is None for j in h) and tight(h, toks, text, hw):
                     v = re.sub('[^а-яё' + A + ' -]', '', mono(stress(hw, quiet=True).lower())) + ': ' + m
                     for j in h: val[j] = v
         for i, (t, st, en) in enumerate(toks):
@@ -773,7 +888,8 @@ def glossary(title, paras, own, where):
             sep = text[toks[i - 1][2]:st] if i else text[:st]; nsep = text[en:toks[i + 1][1]] if i + 1 < len(toks) else text[en:]
             first = i == 0 or bool(re.search(r'[.!?…:«"—–(]\s*$', text[:st]))
             bang = '!' in text[en:en + 3] or (i == 0 and text.rstrip().endswith('!'))
-            if is_name_here(t, first): val[i] = ''; continue
+            if is_name_here(t, first, toks[i - 1][0] if i and not sep.strip() else ''): val[i] = ''; continue
+            if t[:1].isupper() and (k in pn or (not first and form2lem.get(k, set()) & pn)): val[i] = ''; continue
             if '-' in t:
                 hg = hyph_gloss(bare(t).lower())
                 val[i] = f'{hg[0]}: {hg[1]}' if hg else None

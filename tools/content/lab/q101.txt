@@ -1,16 +1,16 @@
 [cause] За десять лет число детей в детских домах сократилось вдвое. Причина не в том, что сирот стало меньше: просто всё больше детей попадают не в учреждения, а в приёмные семьи.
 = In ten years the number of children in orphanages has halved. The reason is not that there are fewer orphans: it is simply that more and more children go not to institutions but to foster families.
 ? What explains the fall in the number of children in orphanages?
-+ More orphans are being placed in foster families instead of institutions.
++ More orphans now go to foster families.
 ~ The way orphans are cared for has changed.
 - There are simply fewer orphans in the region than there were ten years ago.
-x Orphanages have been closed by law.
+x Orphanages have been closed by a new law.
 ! «Причина не в том, что сирот стало меньше» rules out the obvious reading; «просто» introduces the real one.
 
 [num] Прожиточный минимум в регионе — пятнадцать тысяч рублей на человека. Семья считается малоимущей, если её доход на каждого члена семьи ниже этой суммы. Семья из четырёх человек получает пятьдесят шесть тысяч.
 = The subsistence minimum in the region is fifteen thousand rubles per person. A family counts as low-income if its income per member is below that sum. A family of four receives fifty-six thousand.
 ? Does this family count as low-income?
-+ Yes: it has fourteen thousand per person, below the minimum.
++ Yes: fourteen thousand each is below the minimum.
 ~ Yes: its income is not enough.
 - No: fifty-six thousand a month is far above the limit of fifteen thousand.
 x No: only families with five or more members count.
@@ -29,7 +29,7 @@ x The elevator is out of order.
 = There is work in the settlement, but there is neither a school nor a club: the children have nowhere to study, and there is nowhere to go in the evening. Because of this, young families move to the city.
 ? Why do young families leave the settlement?
 + There is no school and nowhere to go in the evenings.
-~ Life there does not offer what they need.
+~ Life there does not offer young families what they need.
 - The work in the settlement does not pay enough.
 x Housing there is too expensive for a young family to buy or even to rent.
 ! «Из-за этого» points back to the school and the evenings. There is work; its pay is never mentioned.
@@ -55,10 +55,10 @@ x She lost her rights too.
 [detail] Льготы положены семьям, в которых трое и более детей, а также семьям, воспи'тывающим ребёнка-инвалида, независимо от числа детей.
 = Benefits are due to families with three or more children, and also to families raising a disabled child, regardless of the number of children.
 ? Does a family with one child, who is disabled, receive the benefits?
-+ Yes: for such families the number of children does not matter.
++ Yes: then the number of children does not matter.
 ~ Yes: the text names two kinds of family.
 - No: at least three children are required, whatever their state of health.
-x No: the benefits are for orphans only.
+x No: the benefits are only for orphans and their guardians.
 ! «А также… независимо от числа детей» adds a second group for which the three-child rule does not apply.
 
 [infer] Двадцать лет назад на вопрос «Сколько детей вы хотите?» большинство отвечало: «Двоих». Сегодня отвечают так же. Изменилось другое: всё больше семей на втором останавливаются в мечтах, а на первом — в жизни.

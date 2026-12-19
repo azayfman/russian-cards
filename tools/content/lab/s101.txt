@@ -32,7 +32,7 @@
 Опекун обладает {правом|право} подписывать документы ребёнка. = The guardian has the right to sign the child's documents.
 Эта организация обладает большим {опытом|опыт} работы с сиротами. = This organization has great experience of working with orphans.
 Молодые семьи часто сталкиваются с {нищетой|нищета}. = Young families often come up against poverty.
-Слепые люди сталкиваются с {трудностями|трудность} на каждой улице. = Blind people come up against difficulties in every street.
+Слепые люди сталкиваются с {трудностями|трудность} на каждой улице. = Blind people come up against difficulties on every street.
 Суд привлёк опекуна к {ответственности|ответственность}. = The court held the guardian responsible.
 Среди {воспитанников|воспитанник} интерната много талантливых детей. = Among the students of the boarding school there are many talented children.
 Среди {малоимущих|малоимущий} много пенсионеров. = Among the poor there are many retirees.
@@ -40,7 +40,7 @@
 Семья получила помощь со стороны {общества|общество}. = The family received help from society.
 Коля'сочники сталкиваются с {препятствиями|препятствие} даже в новых домах. = Wheelchair users meet obstacles even in new buildings.
 Не все обладают {мужеством|мужество} усыновить больного ребёнка. = Not everyone has the courage to adopt a sick child.
-Школа привлекла родителей к {ремонту|ремонт} классов. = The school brought the parents into repairing the classrooms.
+Школа привлекла родителей к {ремонту|ремонт} классов. = The school got the parents involved in repairing the classrooms.
 С одной {стороны|сторона}, это дорого; с другой — необходимо. = On the one hand it is expensive; on the other, it is necessary.
 
 # asp101 | Arose once, or kept arising | Perfective for one event with a result: {возник}, {воспитал}, {покинул}, {предоставил}, {привлёк}, {усыновил}, {столкнулся}. Imperfective for a process or a habit.
@@ -78,7 +78,7 @@
 # conj101 | Возникает, покину, привлеку, столкнусь | {Возникнуть}: {возникнет}, {возникнут}. {Покинуть}: {покину}, {покинешь}. {Привлечь}: {привлеку}, {привлечёшь}, {привлекут}. {Столкнуться}: {столкнусь}, {столкнёшься}. {Обладать}: {обладаю}.
 У меня {возникает|возникать} вопрос. = A question occurs to me.
 Такие проблемы {возникают|возникать} в каждой семье. = Such problems arise in every family.
-Завтра {возникнет|возникнуть} новая трудность. = Tomorrow a new difficulty will arise.
+Е'сли мы не поспеши'м, {возникнет|возникнуть} но'вая тру'дность. = If we do not hurry, a new difficulty will arise.
 Я {воспитываю|воспитывать} двух детей. = I am bringing up two children.
 Кто {воспитывает|воспитывать} этого ребёнка? = Who is bringing up this child?
 Они {воспитают|воспитать} хорошего человека. = They will raise a good person.

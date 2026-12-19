@@ -11,7 +11,7 @@ x He takes his children fishing every weekend.
 = Marina has been collecting stamps for twenty years. There are three thousand stamps in her collection, and exactly half of them were given to her by her grandfather. The rest she bought herself or got by swapping.
 ? How many stamps did Marina get by her own efforts?
 + One thousand five hundred.
-~ More than a thousand.
+~ More than a thousand of them.
 - Three thousand, all of them.
 x Twenty.
 ! Half of three thousand came from Grandfather, so the other half, 1,500, is hers. Three thousand is the whole collection; twenty is the number of years.
@@ -20,7 +20,7 @@ x Twenty.
 = My brother stopped playing chess at home not because he was losing but because he was tired of playing against the computer. Now he goes to a club where people play only against people.
 ? Why did the brother stop playing at home?
 + He was bored with a computer for an opponent.
-~ He wanted a different kind of game.
+~ He wanted a different kind of game from before.
 - He kept losing.
 x He gave up chess altogether and took up another game.
 ! «Не потому, что проигрывал, а потому, что…» rejects losing as the reason. He still plays, now at a club.
@@ -39,7 +39,7 @@ x Apologetic.
 ? What exactly is free?
 + Only Saturday's trial lesson.
 ~ A dance lesson at the youth center.
-- The course of ten classes.
+- The whole course of ten classes.
 x Dance shoes for everyone who comes.
 ! «Но уже за деньги» sets the course apart from the free first lesson. Shoes must be brought, not received.
 
@@ -70,10 +70,10 @@ x A trip to the sea.
 x They saw a film after all.
 ! «В итоге» gives the outcome, and «лучший вечер за месяц» the judgement. The cinema and the park both fell through.
 
-[purpose] Объявление в клубе: «Шахматный турнир переносится на 15 мая. Тем, кто уже записался, повторно записываться не нужно. Новые участники могут записаться до 10 мая».
+[purpose] Объявление в клубе: «Шахматный турнир переносится на пятнадцатое мая. Тем, кто уже записался, повторно записываться не нужно. Новые участники могут записаться до десятого мая».
 = A notice at the club: "The chess tournament is being moved to May 15. Those who have already signed up need not sign up again. New participants can sign up until May 10."
 ? Why does the notice mention those who have already signed up?
-+ To tell them that their registration remains valid.
++ To tell them they are still registered.
 ~ To keep them informed about the change.
 - To ask them to register a second time.
 x To tell them that the tournament has been canceled.
@@ -84,14 +84,14 @@ x To tell them that the tournament has been canceled.
 ? What does «зря» mean here?
 + In vain: the spending brought no result.
 ~ On something that turned out not to suit him.
-- By mistake: he was charged too much.
+- By mistake: he was charged too much for the lessons.
 x Wisely.
 ! «Зря» says the money achieved nothing. «Зато» then offers a small consolation, which shows that the first clause is a loss.
 
 [main] Опрос показал, что молодёжь проводит в интернете в среднем пять часов в день. Интересно, однако, другое: большинство опро'шенных хотели бы проводить там меньше времени, но не знают, чем его занять.
 = A survey showed that young people spend on average five hours a day on the internet. Something else, however, is interesting: most of those questioned would like to spend less time there but do not know what to fill it with.
 ? What does the text present as the notable finding?
-+ Most young people would like to be online less but see nothing to replace it.
++ Most want less time online but have nothing else to do.
 ~ Young people are not content with the time they spend online.
 - Young people spend five hours a day online.
 x Most young people would like to spend even more time online than they do at present.
@@ -101,7 +101,7 @@ x Most young people would like to spend even more time online than they do at pr
 = Mom allowed Petya to get a dog on one condition: he would walk it himself, in any weather. This morning it was raining hard. It was Mom who walked the dog.
 ? What can be concluded?
 + Petya did not keep his side of the agreement.
-~ The arrangement is not working as planned.
+~ The arrangement is not working out as planned.
 - Mom has found that she enjoys walking the dog.
 x Petya was never allowed to have a dog.
 ! The condition was «сам, в любую погоду»; in the rain it was Mom who went out. Nothing suggests she wanted to.

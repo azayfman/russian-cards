@@ -28,7 +28,7 @@ x He remembered life before the war best of all. // That is what he remembered p
 ^ Он плохо помнил мирную жизнь до войны, но хорошо помнил
 ? [ref] What is «этот мост» in the last sentence?
 + The bridge in town that he built. // It points back to the bridge of the paragraph before.
-~ A bridge in the narrator's town. // True, but it is one particular bridge, and the text says whose work it is.
+~ A bridge somewhere in the narrator's town. // True, but it is one particular bridge, and the text says whose work it is.
 - A bridge near Kazan, in the town where the grandfather was born. // Kazan is where he was born; the bridge is «в центре нашего города».
 x The bridge in the old photograph. // The photograph shows the grandfather, not a bridge.
 ^ Мост, который стоит в центре нашего города, тоже построил он
@@ -61,7 +61,7 @@ x At home. // He has not come back.
 ^ он спрашивал, как попасть в порт | раньше служил на флоте
 ? [detail] Which feature marks him out most surely?
 + The missing finger on his left hand. // It is the one detail that cannot be shared by many people or changed.
-~ Something about his hands. // True, but the notice says exactly what.
+~ Something about his hands and his fingers. // True, but the notice says exactly what.
 - The gray coat and the dark hat he was wearing. // Clothes are common and can be taken off.
 x His red beard. // No beard is mentioned.
 ^ На левой руке нет одного пальца

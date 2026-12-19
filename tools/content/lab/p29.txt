@@ -26,7 +26,7 @@ x The tenants repair the roof themselves at their own cost, or they pay a lower 
 ^ Либо Вы присылаете мастера до конца месяца, либо мы находим его сами, а стоимость работы вычитаем из платы за следующий месяц
 ? [tone] How would you describe the tone of the letter?
 + Polite but firm. // Respectful address, then «по договору» and two options with a deadline.
-~ Businesslike. // True, but the firmness under the politeness is what marks it.
+~ Businesslike and to the point. // True, but the firmness under the politeness is what marks it.
 - Angry and threatening. // There are no threats and no insults.
 x Humble and apologetic. // He apologizes for nothing and sets a deadline.
 ^ По договору за крышу отвечает хозяин
@@ -34,7 +34,7 @@ x Humble and apologetic. // He apologizes for nothing and sets a deadline.
 + The landlord does not pick up the phone. // «По телефону Вы не отвечаете».
 ~ He could not reach the landlord by phone. // True, but the text says how he tried: the landlord does not answer.
 - The agreement requires complaints in writing. // The agreement is cited only about the roof.
-x He does not have the landlord's number. // He has been calling it.
+x He does not have the landlord's phone number. // He has been calling it.
 ^ Пишу, потому что по телефону Вы не отвечаете
 ? [infer] Why is the leak urgent?
 + It is in the children's room and growing. // «В детской… и оно становится больше».

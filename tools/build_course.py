@@ -2,6 +2,7 @@
 
 Inputs (not in the repo):  vocab_raw3.json (from extract3.py), cards_v1.json (the first hand-checked deck),
                            openrussian/*.csv (OpenRussian.org dictionary, CC BY-SA 4.0)
+In the repo:               tools/content/news.txt (the optional news words, written for this app)
 Usage: build_course.py <work_dir> <repo_dir> [report]
 """
 import json, re, sys, io, os, datetime
@@ -215,6 +216,15 @@ EN_FIX.update({
  (109, key('заём (Gen. за́йма)')): 'loan (formal), borrowing; borrowed money', (109, key('поставля́ть / поста́вить')): 'to supply, to deliver',
  (2, key('ВКС')): 'Aerospace Forces', (8, key('продаве́ц (pl. продавцы́)')): 'salesperson, shop assistant', (9, key('ка́ждый')): 'each, every', (12, key('удо́бно')): 'conveniently; (it is) convenient',
  (17, key('поле́зный')): 'healthy, good for you; useful',
+ (21, key('во́лосы')): 'hair', (28, key('во вре́мя')): 'during', (26, key('заставля́ть / заста́вить')): 'to force, to make (smb.) do smth.',
+ # lesson 26 lists each form of the «Dat. + ну́жен + Nom.» construction as a row: the gloss says which noun each form goes with, and the
+ # two хо́чется (хоте́лось) rows have glosses that share no word, so their cards keep the label that tells them apart (session.js twins)
+ (26, key('Dat. + необходи́м + Nom.')): 'necessary, essential (with a masculine noun)', (26, key('Dat. + необходи́ма + Nom.')): 'necessary, essential (with a feminine noun)',
+ (26, key('Dat. + необходи́мо + Nom.')): 'necessary, essential (with a neuter noun; also + Inf.)', (26, key('Dat. + необходи́мы + Nom.')): 'necessary, essential (with a plural noun)',
+ (26, key('Dat. + ну́жен + Nom.')): 'needed, necessary (with a masculine noun)', (26, key('Dat. + нужна́+ Nom.')): 'needed, necessary (with a feminine noun)',
+ (26, key('Dat. + ну́жно + Nom.')): 'needed, necessary (with a neuter noun; also + Inf.)', (26, key('Dat. + нужны́ + Nom.')): 'needed, necessary (with a plural noun)',
+ (26, key('Dat. + хо́чется + Inf.')): 'to feel like (doing smth.)', (26, key('Dat. + хо́чется + Gen.')): 'to want, to crave (smth.)',
+ (26, key('Dat. + хоте́лось + Inf.')): 'felt like (doing smth.)', (26, key('Dat. + хоте́лось + Gen.')): 'wanted, craved (smth.)',
 })
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split()
@@ -232,6 +242,10 @@ def en_number(en):
     m = re.fullmatch(r'(\d+)(st|nd|rd|th)?', en.strip())
     if not m or int(m.group(1)) > 9999: return en
     n = int(m.group(1)); return (ord_words(n) if m.group(2) else num_words(n)) + ', ' + en.strip()
+EN_FIX.update({      # (lead, round two) c-vocab-d#6: the aspect pair reads «be sick / get sick»
+ (30, key('боле́ть / заболе́ть (+ Inst.)')): 'to be sick (ill) / to get sick (ill)',
+})
+HEAD_FIX = {'погоны': 'пого́н'}      # (lead, round two) c-vocab-f#5
 EN_USED = set()
 def finish(ru):
     ru = re.sub(r'^[-–]\s+', '', ru)                 # dialogue dashes
@@ -277,6 +291,36 @@ for n in sorted(raw, key=int):
         e['en'] = en_number(EN_FIX.get((int(n), key(e['ru'])), re.sub(r'\s+…(?=[?,.!]|$)', '…', re.sub(r'…\s+\?', '…?', e['en']))))
     VOC[int(n)] = {'v': core, 'x': ex2}
 
+# News words (tools/content/news.txt): the vocabulary of Russian news and DLPT passages that the course's lists lack, written for
+# this app and grouped under the thematic unit each goes with. Not the textbook's: the app offers them as an optional set behind a
+# switch of their own, off by default (course.json "news"; the rows are like the "come across" rows, kind 2).
+KINDS = ('v', 'x', 'n')                  # official rows, "come across" rows, news rows: tagging and the noun and adjective tables take all
+                                         # three; verb tables and their lessons come from the course's own lists only
+NEWS_BAD, NEWS_STRESS = [], []
+NEWS_P = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content', 'news.txt')
+for n in VOC: VOC[n]['n'] = []
+if os.path.exists(NEWS_P):
+    cur = None
+    for ln, line in enumerate(io.open(NEWS_P, encoding='utf-8'), 1):
+        line = line.strip()
+        if not line or line.startswith('#'): continue
+        m = re.match(r'@(\d+)\s', line)
+        if m:
+            cur = int(m.group(1)) if int(m.group(1)) in VOC else None
+            if cur is None: NEWS_BAD.append((ln, line))
+            continue
+        ru, _, en = (x.strip() for x in line.partition('|'))
+        if cur is None or not ru or not en: NEWS_BAD.append((ln, line)); continue
+        ru = ru_clean(orlib.acc(ru))
+        for tok in re.findall(r'[а-яёА-ЯЁ' + A + ']+', ru):      # every word stressed (or of one syllable, or an abbreviation), as OpenRussian has it
+            if tok.isupper() and A not in tok: continue
+            if orlib.nvow(tok) > 1 and A not in tok and 'ё' not in tok.lower(): NEWS_STRESS.append((ln, tok, 'no stress mark')); continue
+            known = FORMS.get(orlib.key(tok))
+            if known and A in tok and tok.lower() not in known: NEWS_STRESS.append((ln, tok, 'OpenRussian has ' + ', '.join(sorted(known))))
+        VOC[cur]['n'].append({'ru': ru, 'en': en_clean(en), 'sub': 0})
+for x in NEWS_BAD: print('news.txt: a line that is not «Russian | English» under an @unit:', x)
+for x in NEWS_STRESS: print('news.txt line %d: «%s»: %s' % x)
+
 # Entries rewritten so that the answer checker reads them («применя́ть / примени́ть для + Gen.» accepted «для» and refused «примени́ть»;
 # government goes in brackets, as in the other rows), and slips in the book's notation. A card's id comes from its Russian, so each
 # rewrite that changes letters records the old id as an alias (course.json "alias"): the learner's progress moves with the card.
@@ -287,7 +331,7 @@ RU_FIX = {
  (19, 'v', key('(я, ты, он) прав / (я, ты, она́) права́ / (мы, вы они́) пра́вы')): '(я, ты, он) прав / (я, ты, она́) права́ / (мы, вы, они́) пра́вы',
  (19, 'x', key('иска́ть - поиска́ть')): 'иска́ть / поиска́ть', (8, 'x', key('смс (эс-эм-эс)')): 'СМС (эс-эм-эс)', (22, 'x', key('родны́е (adj. n)')): 'родны́е (adj. noun)',
  (12, 'x', key('за́нят (m.) / занята́ (f.) / за́няты (pl)')): 'за́нят (m.) / занята́ (f.) / за́няты (pl.)', (13, 'x', key('за́нят (m.) / занята́ (f.) / за́няты (pl)')): 'за́нят (m.) / занята́ (f.) / за́няты (pl.)',
- (24, 'v', key('ходи́ть / идти́ в го́сти к (+ Dat.)')): 'ходи́ть / идти́ в го́сти (к + Dat.)', (24, 'v', key('поздравля́ть / поздра́вить с (+ Instr.)')): 'поздравля́ть / поздра́вить (с + Instr.)',
+ (24, 'v', key('ходи́ть / идти́ в го́сти к (+ Dat.)')): 'ходи́ть – идти́ в го́сти (к + Dat.)', (24, 'v', key('поздравля́ть / поздра́вить с (+ Instr.)')): 'поздравля́ть / поздра́вить (+ Acc. с + Instr.)',
  (24, 'v', key('встреча́ться с / встре́титься с (+ Instr.)')): 'встреча́ться / встре́титься (с + Instr.)', (24, 'v', key('знако́миться с / познако́миться с (+ Instr.)')): 'знако́миться / познако́миться (с + Instr.)',
  (27, 'v', key('из-за (+ Gen.)')): 'и́з-за (+ Gen.)', (30, 'v', key('кро́вь (f.)')): 'кровь (f.)', (34, 'v', key('социа́льная сеть (со́цсе́ть)')): 'социа́льная сеть (соцсе́ть)',
  (106, 'v', key('предназнача́ться + Dat., для + Gen.')): 'предназнача́ться (+ Dat., для + Gen.)', (106, 'v', key('применя́ть / примени́ть для + Gen.')): 'применя́ть / примени́ть (для + Gen.)',
@@ -295,7 +339,50 @@ RU_FIX = {
  (107, 'v', key('внедря́ться / внедри́ться в + Acc.; на + Acc.')): 'внедря́ться / внедри́ться (в + Acc., на + Acc.)', (107, 'v', key('наблюда́ть за + Instr.')): 'наблюда́ть (за + Instr.)',
  (107, 'v', key('проника́ть / прони́кнуть в + Acc.; на + Acc.')): 'проника́ть / прони́кнуть (в + Acc., на + Acc.)',
  (108, 'v', key('моли́ться / помоли́ться + Dat.; на / за + Acc.')): 'моли́ться / помоли́ться (+ Dat.; на / за + Acc.)',
+ # the government that similar rows give, on the rows that lacked it («помога́ть (+ Dat.)», «забо́титься (о + Prep.)»)
+ (22, 'v', key('помога́ть / помо́чь')): 'помога́ть / помо́чь (+ Dat.)', (22, 'v', key('звони́ть / позвони́ть')): 'звони́ть / позвони́ть (+ Dat.)',
+ (22, 'v', key('дава́ть / дать')): 'дава́ть / дать (+ Dat. + Acc.)', (22, 'v', key('дари́ть / подари́ть')): 'дари́ть / подари́ть (+ Dat. + Acc.)',
+ (26, 'v', key('коллекциони́ровать')): 'коллекциони́ровать (imperf. only)', (27, 'v', key('сто́лько (+ Gen. pl.)')): 'сто́лько (+ Gen.)',      # сто́лько воды́: Gen. sg. with a mass noun
+ (27, 'v', key('по причи́не')): 'по причи́не (+ Gen.)', (27, 'v', key('перестава́ть / переста́ть')): 'перестава́ть / переста́ть (+ Inf.)',
+ (28, 'v', key('во вре́мя')): 'во вре́мя (+ Gen.)', (29, 'v', key('запреща́ть / запрети́ть')): 'запреща́ть / запрети́ть (+ Dat.)', (30, 'v', key('дово́льный')): 'дово́льный (+ Instr.)',
+ (37, 'v', key('приходи́ться / прийти́сь (+ infinitive)')): 'приходи́ться / прийти́сь (+ Dat.) [+ Inf.]',      # as «удава́ться / уда́ться (+ Dat.) [+ Inf.]»
+ (101, 'v', key('на по́чве')): 'на по́чве (+ Gen.)', (101, 'v', key('среди́')): 'среди́ (+ Gen.)', (101, 'v', key('вы́ходец (pl. вы́ходцы)')): 'вы́ходец (из + Gen.; pl. вы́ходцы)',
+ (101, 'v', key('удоста́ивать / удосто́ить')): 'удоста́ивать / удосто́ить (+ Acc. + Gen.)', (101, 'v', key('надзо́р (singular only)')): 'надзо́р (за + Instr.; singular only)',
+ (102, 'v', key('забо́титься / позабо́титься')): 'забо́титься / позабо́титься (о + Prep.)', (102, 'v', key('вступа́ть / вступи́ть')): 'вступа́ть / вступи́ть (в + Acc.)',
+ (102, 'v', key('влюбля́ться / влюби́ться')): 'влюбля́ться / влюби́ться (в + Acc.)', (102, 'v', key('посвяща́ть / посвяти́ть')): 'посвяща́ть / посвяти́ть (+ Acc. + Dat.)',
+ (104, 'v', key('подверга́ть / подве́ргнуть')): 'подверга́ть / подве́ргнуть (+ Acc. + Dat.)', (104, 'v', key('дыша́ть')): 'дыша́ть (+ Instr.)',
+ (107, 'v', key('го́дный (го́ден)')): 'го́дный (го́ден; к + Dat.)', (107, 'v', key('уклоне́ние')): 'уклоне́ние (от + Gen.)', (107, 'v', key('наблюде́ние')): 'наблюде́ние (за + Instr.)',
+ (108, 'v', key('в ра́мках')): 'в ра́мках (+ Gen.)', (109, 'v', key('за счёт')): 'за счёт (+ Gen.)', (109, 'v', key('вкла́дывать / вложи́ть')): 'вкла́дывать / вложи́ть (в + Acc.)',
+ # how the early traps are said, in the one style of «что (read [што])»: г read [в], the silent в, чн read [шн], гк read [хк]
+ (2, 'v', key('Здра́вствуйте!')): 'Здра́вствуйте! (read [здра́ствуйте])', (3, 'v', key('его́')): 'его́ (read [ево́])', (3, 'v', key('Пожа́луйста.')): 'Пожа́луйста. (read [пожа́лста])',
+ (5, 'v', key('сего́дня («г» is pronounced like «в»)')): 'сего́дня (read [сево́дня])', (6, 'v', key('коне́чно')): 'коне́чно (read [коне́шно])',
+ (7, 'v', key('его́')): 'его́ (read [ево́])', (7, 'v', key('кого́')): 'кого́ (read [ково́])', (7, 'v', key('Всего́ хоро́шего!')): 'Всего́ хоро́шего! (read [всево́ хоро́шево])',
+ (8, 'v', key('Како́го цве́та?')): 'Како́го цве́та? (read [како́во цве́та])', (9, 'v', key('лёгкий')): 'лёгкий (read [лёхкий])', (9, 'v', key('легко́')): 'легко́ (read [лехко́])',
+ # plurals that change their stress, as lesson 3 onward gives them; slips of notation
+ (3, 'v', key('но́мер')): 'но́мер (pl. номера́)', (7, 'v', key('язы́к')): 'язы́к (pl. языки́)', (24, 'v', key('нож (pl., ножи́)')): 'нож (pl. ножи́)', (21, 'v', key('во́лосы')): 'во́лосы (pl.)',
+ # the locative that lessons 12-14 teach (в лесу́), written as the lesson 16 row «полк (Prep.: в полку́, о полке́)» has it
+ (12, 'v', key('лес (pl. леса́)')): 'лес (pl. леса́; Prep.: в лесу́)', (12, 'v', key('мост')): 'мост (Prep.: на мосту́)', (12, 'v', key('сад')): 'сад (Prep.: в саду́)',
+ (12, 'v', key('шкаф')): 'шкаф (Prep.: в шкафу́)', (12, 'v', key('пол')): 'пол (Prep.: на полу́)', (12, 'v', key('бе́рег (pl. берега́)')): 'бе́рег (pl. берега́; Prep.: на берегу́)',
+ (12, 'v', key('порт')): 'порт (Prep.: в порту́)', (12, 'v', key('аэропо́рт')): 'аэропо́рт (Prep.: в аэропорту́)', (12, 'v', key('у́гол')): 'у́гол (Prep.: в углу́, на углу́)',
+ (14, 'v', key('год')): 'год (Prep.: в году́)',
+ (21, 'v', key('бе́гать / бежа́ть')): 'бе́гать – бежа́ть',      # a motion pair takes the dash, as «ходи́ть – идти́»; the slash is for aspect
+ (32, 'v', key('воева́ть (impf.) с / про́тив')): 'воева́ть (imperf.; с + Instr., про́тив + Gen.)',      # the bare «воева́ть» is then an answer
+ (102, 'v', key('отноше́ния (Gen: отноше́ний)')): 'отноше́ния (Gen. pl. отноше́ний)',
+ (33, 'v', key('пострада́ть perf. only')): 'пострада́ть (perf. only)', (33, 'v', key('страда́ть (+ Instr.) imperf. only')): 'страда́ть (+ Instr.; imperf. only)',
 }
+# One notation for the labels the book writes several ways («Inst.», «sg. only», «… ?», «+Acc.», «(+ Prep)», «идти́/ пойти́»), applied to
+# every row after RU_FIX. A row whose letters change keeps its learner's progress through an alias, as the RU_FIX rows do.
+RU_NORM = [
+ (r'\.\.\.', '…'), (r'\s*…\s*\?', '…?'), (r'\bInst\.', 'Instr.'), (r'\b(Gen|Dat|Prep|Acc|Instr|Nom)(?=[\s:)/;,]|$)', r'\1.'),
+ (r'\+(?=[A-Za-z])', '+ '), (r'(?<=[а-яё' + A + r'])\+', ' +'), (r'\s*/\s*', ' / '), (r'\bsg\.? only\b|\bsing only\b', 'sing. only'),
+ (r'\binf\.|\binfinitive\b', 'Inf.'), (r'\(coll\.\)', '(colloq.)'), (r'\bimpf\.', 'imperf.'),
+]
+def ru_norm(s):
+    for p, r in RU_NORM: s = re.sub(p, r, s)
+    return s
+RU_FIX.update({      # (lead, round two) c-vocab-f#5: «пого́н(ы)» refused a typed «погоны»; the dash in «за́лежи – plural mostly» split into an answer
+ (107, 'v', key('пого́н(ы) (mostly plural)')): 'пого́ны (sing. пого́н)', (103, 'v', key('за́лежь (залежи – plural mostly)')): 'за́лежь (pl. за́лежи)',
+})
 ALIAS = {}
 plainr = lambda s: s.replace(A, '')
 normr = lambda s: plainr(s).lower().replace('ё', 'е')
@@ -305,8 +392,9 @@ for n in VOC:
     for kind in ('v', 'x'):
         for e in VOC[n][kind]:
             new = RU_FIX.get((n, kind, key(e['ru'])))
-            if not new: continue
-            RU_USED.add((n, kind, key(e['ru'])))
+            if new: RU_USED.add((n, kind, key(e['ru'])))
+            new = ru_norm(new or e['ru'])
+            if new == e['ru']: continue
             if cid(n, kind, e['ru']) != cid(n, kind, new): ALIAS[cid(n, kind, e['ru'])] = cid(n, kind, new)
             e['ru'] = new
 # A row listed twice in one lesson («вид на жи́тельство», T1) stays: the Translation sentences point at words by their row number
@@ -377,7 +465,7 @@ def tag(e):
     ru, en = e['ru'], e['en']
     vp = verb_parts(ru)
     if vp and (re.search(r'(?:^|[:;(]\s*)to [a-z(]', en.lower()) or '(verb' in en): e['pos'] = 'v'; e['verbs'] = vp; return
-    h = head(ru)
+    h = head(ru); h = HEAD_FIX.get(orlib.key(h), h)      # a plural-mostly row («пого́ны (sing. пого́н)») takes the table of its singular
     if re.fullmatch(r'[\d\s,.–-]+', en) or re.fullmatch(NUMW, en.lower()):      # a cardinal: no gender, and no noun table unless it declines like a noun
         e['pos'] = '#'
         if orlib.key(head(ru)) not in ('нуль', 'ноль', 'тысяча', 'миллион', 'миллиард'): return
@@ -412,7 +500,7 @@ def tag(e):
         return
     e.setdefault('pos', 'o')
 for n in VOC:
-    for kind in ('v', 'x'):
+    for kind in KINDS:
         for e in VOC[n][kind]: tag(e)
 
 # ---------------------------------------------------------------- hand corrections: parts of speech and the noun and adjective tables
@@ -443,6 +531,13 @@ TAG_FIX = {
  (32, key('све́дения (pl.; Gen. све́дений)')): {'g': None}, (103, key('не́дра (pl. only)')): {'g': None},
  (28, key('вреза́ться / вре́заться (в + Acc.)')): {'verbs': ['врезаться', 'вре́заться']},      # two verbs that differ only in stress
  (30, key('(У + Gen.) боле́ть / заболе́ть')): {'verbs': ['болит', 'заболит'], 'ex': ('У меня́ боли́т голова́.', 'I have a headache.')},      # «to hurt»: боли́т, not боле́ет
+ # news words (tools/content/news.txt) the dictionary lookup misses: nouns it lacks, abbreviations by the gender of their main word
+ (107, key('беспило́тник')): {'pos': 'n', 'g': 'm'}, (107, key('спецопера́ция')): {'pos': 'n', 'g': 'f'}, (107, key('киберата́ка')): {'pos': 'n', 'g': 'f'},
+ (107, key('кибербезопа́сность')): {'pos': 'n', 'g': 'f'}, (107, key('киберпресту́пность')): {'pos': 'n', 'g': 'f'}, (107, key('дезинформа́ция')): {'g': 'f'},
+ (109, key('реце́ссия')): {'pos': 'n', 'g': 'f'}, (105, key('инаугура́ция')): {'pos': 'n', 'g': 'f'}, (106, key('нейросе́ть (f.)')): {'pos': 'n', 'g': 'f'},
+ (105, key('Евросою́з (ЕС)')): {'pos': 'n', 'g': 'm'}, (105, key('НАТО')): {'pos': 'o', 'lem': None},      # НАТО: feminine or neuter in use, so no gender to learn
+ (107, key('ПВО (противовозду́шная оборо́на)')): {'g': 'f'}, (104, key('АЭС (а́томная электроста́нция)')): {'g': 'f'}, (106, key('МКС (Междунаро́дная косми́ческая ста́нция)')): {'pos': 'n', 'g': 'f'},
+ (109, key('ВВП (валово́й вну́тренний проду́кт)')): {'pos': 'n', 'g': 'm'},
 }
 def tag_fix(n, e):
     f = TAG_FIX.get((n, key(e['ru'])))
@@ -452,9 +547,30 @@ def tag_fix(n, e):
         elif k == 'adjn': e['adjn'] = v
         else: e[k] = v
 for n in VOC:
-    for kind in ('v', 'x'):
+    for kind in KINDS:
         for e in VOC[n][kind]: tag_fix(n, e)
-TAG_USED = {(n, key(e['ru'])) for n in VOC for kind in ('v', 'x') for e in VOC[n][kind]}
+TAG_USED = {(n, key(e['ru'])) for n in VOC for kind in KINDS for e in VOC[n][kind]}
+# A greeting or a set phrase («Здра́вствуйте!», «Спаси́бо.», «Неуже́ли…?») is a phrase, so the wrong choices offered with it are phrases too
+for n in VOC:
+    for kind in KINDS:
+        for e in VOC[n][kind]:
+            if e.get('pos') == 'o' and '+' not in e['ru'] and re.search(r'[!.?]$', re.sub(r'\s*\(read \[[^\]]*\]\)$', '', e['ru'])): e['pos'] = 'p'
+# A card's own example where every drill sentence of its lesson is one counting frame («В лесу́ мно́го ре́дких расте́ний»): lesson 27 teaches the
+# genitive plural, so its drills count things. Written for this app; tools/build_site.py leaves a card with its own example alone.
+EX_HAND = {
+ (27, key('бе́дствие')): ('Урага́н — э́то стихи́йное бе́дствие.', 'A hurricane is a natural disaster.'), (27, key('де́рево (pl. дере́вья)')): ('Ма́льчик сиди́т под де́ревом.', 'The boy is sitting under a tree.'),
+ (27, key('землетрясе́ние')): ('По́сле землетрясе́ния лю́ди жи́ли на у́лице.', 'After the earthquake people lived outdoors.'), (27, key('куст')): ('За до́мом растёт большо́й куст.', 'A big bush grows behind the house.'),
+ (27, key('мо́лния')): ('Мо́лния уда́рила в де́рево.', 'Lightning struck a tree.'), (27, key('пожа́р')): ('В лесу́ начался́ пожа́р.', 'A fire started in the forest.'),
+ (27, key('помо́щник, помо́щница')): ('Мой помо́щник прие́дет за́втра.', 'My assistant will come tomorrow.'), (27, key('причи́на')): ('Мы не зна́ем причи́ну пожа́ра.', "We don't know the cause of the fire."),
+ (27, key('пти́ца')): ('Пти́цы улета́ют на юг.', 'The birds are flying south.'), (27, key('расте́ние')): ('Э́то расте́ние лю́бит со́лнце.', 'This plant likes the sun.'),
+ (27, key('село́ (pl. сёла)')): ('Мой де́душка живёт в селе́.', 'My grandfather lives in a village.'), (27, key('трава́')): ('Де́ти игра́ют на траве́.', 'The children are playing on the grass.'),
+ (27, key('урага́н')): ('Урага́н прошёл над го́родом но́чью.', 'The hurricane passed over the city at night.'),
+}
+EX_USED = set()
+for n in VOC:
+    for e in VOC[n]['v']:
+        if (n, key(e['ru'])) in EX_HAND and not e.get('ex'): e['ex'] = EX_HAND[(n, key(e['ru']))]; EX_USED.add((n, key(e['ru'])))
+for k in set(EX_HAND) - EX_USED: print('EX_HAND matches no entry:', k)
 for k in TAG_FIX:
     if k not in TAG_USED: print('TAG_FIX matches no entry:', k)
 
@@ -477,7 +593,7 @@ def adj_decl(word):
         if r: return [[one(r['decl_%s_%s' % (g, c)]) for c in CASES] for g in ('m', 'f', 'n', 'pl')]
     return None
 for n in VOC:
-    for kind in ('v', 'x'):
+    for kind in KINDS:
         for e in VOC[n][kind]:
             h = head(e['ru']); k = orlib.key(h)
             if k in ADJ_ROWS:
@@ -496,7 +612,7 @@ for r in OR['lemma']['nouns'].values():
         if p and x.get('sg_only') != '1': PL_IDX.setdefault(orlib.key(p), x)
 NOT_PL = {'все', 'их', 'мои', 'твои', 'наши', 'ваши', 'данные'}
 for n in VOC:
-    for kind in ('v', 'x'):
+    for kind in KINDS:
         for e in VOC[n][kind]:
             h = head(e['ru']); k = orlib.key(h)
             if e.get('pos') != 'o' or ' ' in h or k in NOT_PL or k not in PL_IDX or e['en'].lower().startswith('to ') or not re.fullmatch(r'[а-яёА-ЯЁ́-]+', h): continue
@@ -512,6 +628,10 @@ def ending_row(nom, sg_end, pl_end):
 NIE = (['е', 'я', 'ю', 'е', 'ем', 'и'], ['я', 'й', 'ям', 'я', 'ями', 'ях'])                     # столкнове́ние
 HARD_AN = (['', 'а', 'у', 'а', 'ом', 'е'], ['и', 'ов', 'ам', 'ов', 'ами', 'ах'])                # соуча́стник
 KA = (['а', 'и', 'е', 'у', 'ой', 'е'], ['', '', '', '', '', ''])                                 # физподгото́вка (singular only)
+KA2 = (['а', 'и', 'е', 'у', 'ой', 'е'], ['и', '', 'ам', 'и', 'ами', 'ах'])                       # киберата́ка
+TSIA = (['я', 'и', 'и', 'ю', 'ей', 'и'], ['и', 'й', 'ям', 'и', 'ями', 'ях'])                     # спецопера́ция
+OST = (['ь', 'и', 'и', 'ь', 'ью', 'и'], [''] * 6)                                                # кибербезопа́сность (singular only)
+HARD = (['', 'а', 'у', '', 'ом', 'е'], ['и', 'ов', 'ам', 'и', 'ами', 'ах'])                       # беспило́тник
 NOUN_ROWS = {
  'кино': ('n', 0, 1, 'кино́'), 'пальто': ('n', 0, 1, 'пальто́'), 'метро': ('n', 0, 1, 'метро́'), 'такси': ('n', 0, 1, 'такси́'), 'шоссе': ('n', 0, 1, 'шоссе́'), 'меню': ('n', 0, 1, 'меню́'),
  'столкновение': ('n', 0, 0, 'столкнове́ние', NIE), 'обновление': ('n', 0, 0, 'обновле́ние', NIE), 'оплодотворение': ('n', 0, 0, 'оплодотворе́ние', NIE),
@@ -522,10 +642,17 @@ NOUN_ROWS = {
  'маневры': ('', 0, 4, ['манёвры', 'манёвров', 'манёврам', 'манёвры', 'манёврами', 'манёврах']), 'переговоры': ('', 0, 4, ['перегово́ры', 'перегово́ров', 'перегово́рам', 'перегово́ры', 'перегово́рами', 'перегово́рах']),
  'недра': ('', 0, 4, ['не́дра', 'недр', 'не́драм', 'не́дра', 'не́драми', 'не́драх']), 'гастроли': ('', 0, 4, ['гастро́ли', 'гастро́лей', 'гастро́лям', 'гастро́ли', 'гастро́лями', 'гастро́лях']),
  'медикаменты': ('', 0, 4, ['медикаме́нты', 'медикаме́нтов', 'медикаме́нтам', 'медикаме́нты', 'медикаме́нтами', 'медикаме́нтах']),
+ # news words (tools/content/news.txt)
+ 'беспилотник': ('m', 0, 0, 'беспило́тник', HARD), 'спецоперация': ('f', 0, 0, 'спецопера́ция', TSIA), 'инаугурация': ('f', 0, 0, 'инаугура́ция', TSIA),
+ 'рецессия': ('f', 0, 0, 'реце́ссия', TSIA), 'дезинформация': ('f', 0, 2, 'дезинформа́ция', (TSIA[0], [''] * 6)), 'кибератака': ('f', 0, 0, 'киберата́ка', KA2),
+ 'кибербезопасность': ('f', 0, 2, 'кибербезопа́сность', OST), 'киберпреступность': ('f', 0, 2, 'киберпресту́пность', OST),
+ 'евросоюз': ('m', 0, 2, 'Евросою́з', (['', 'а', 'у', '', 'ом', 'е'], [''] * 6)), 'перемирие': ('n', 0, 0, 'переми́рие', NIE),
+ 'военнопленный': ('m', 1, 0, 'военнопле́нный', (['ый', 'ого', 'ому', 'ого', 'ым', 'ом'], ['ые', 'ых', 'ым', 'ых', 'ыми', 'ых'])),
+ 'интервью': ('n', 0, 1, 'интервью́'), 'вето': ('n', 0, 1, 'ве́то'),
 }
 ADJ_NOUNS = {'русская': ('f', 1), 'сборная': ('f', 0), 'второе': ('n', 0), 'обвиняемый': ('m', 1), 'подозреваемый': ('m', 1)}
 for n in VOC:
-    for kind in ('v', 'x'):
+    for kind in KINDS:
         for e in VOC[n][kind]:
             if e.get('pos') != 'n': continue
             k = e.get('lem') or orlib.key(head(e['ru']))
@@ -561,6 +688,13 @@ NOUN_FIX = {
  'маневр': {'sg': ['манёвр', 'манёвра', 'манёвру', 'манёвр', 'манёвром', 'манёвре'], 'pl': ['манёвры', 'манёвров', 'манёврам', 'манёвры', 'манёврами', 'манёврах']},      # the card writes манёвр
  'ограбление': {'flags': 0, 'pl': ['ограбле́ния', 'ограбле́ний', 'ограбле́ниям', 'ограбле́ния', 'ограбле́ниями', 'ограбле́ниях']},
  'гостиная': {'flags': 0, 'pl': ['гости́ные', 'гости́ных', 'гости́ным', 'гости́ные', 'гости́ными', 'гости́ных']},
+ 'запуск': {'pl': ['за́пуски', 'за́пусков', 'за́пускам', 'за́пуски', 'за́пусками', 'за́пусках']},      # OpenRussian has запуска́
+ # the locative in -у́ / -и́ (на берегу́, во рту, в крови́) where OpenRussian gives the prepositional only; the prepositional cell stays
+ 'берег': {'loc': 'берегу́'}, 'нос': {'loc': 'носу́'}, 'рот': {'loc': 'рту'}, 'лед': {'loc': 'льду'}, 'край': {'loc': 'краю́'}, 'тыл': {'loc': 'тылу́'},
+ 'глаз': {'loc': 'глазу́'}, 'дым': {'loc': 'дыму́'}, 'круг': {'loc': 'кругу́'}, 'долг': {'loc': 'долгу́'}, 'счет': {'loc': 'счету́'}, 'цвет': {'loc': 'цвету́'},
+ 'ветер': {'loc': 'ветру́'}, 'кровь': {'loc': 'крови́'}, 'грязь': {'loc': 'грязи́'}, 'дверь': {'loc': 'двери́'}, 'сеть': {'loc': 'сети́'},
+ 'премьер-министр': {'sg': ['премье́р-мини́стр', 'премье́р-мини́стра', 'премье́р-мини́стру', 'премье́р-мини́стра', 'премье́р-мини́стром', 'премье́р-мини́стре'],
+                     'pl': ['премье́р-мини́стры', 'премье́р-мини́стров', 'премье́р-мини́страм', 'премье́р-мини́стров', 'премье́р-мини́страми', 'премье́р-мини́страх']},
 }
 # Animacy by the meaning the course teaches; the accusative cells are then derived from it (below).
 ANIM = {'рак': 0, 'истребитель': 0, 'поисковик': 0, 'член': 1, 'генерал': 1, 'медбрат': 1, 'режиссер': 1, 'следователь': 1, 'старшина': 1,
@@ -572,7 +706,8 @@ GEN = {'декрет': 'm', 'ограбление': 'n', 'дядя': 'm', 'зв�
 SG_ONLY = set('молодежь любовь здоровье счастье помощь суть верность нефть кислород углерод пшеница топливо спорт грипп насморк плен шпионаж пехота '
               'гололед рождаемость смертность преступность недвижимость ответственность оборудование отопление электроснабжение имущество '
               'продовольствие оружие хирургия телосложение физика капуста одежда свет пыль север юг запад восток северо-восток северо-запад '
-              'юго-восток юго-запад отдых ущерб пламя лук рак'.split())
+              'юго-восток юго-запад отдых ущерб пламя лук рак '
+              'космос энергия энергетика торговля пропаганда инфляция радиация мобилизация оппозиция суверенитет миграция вакцинация госдума экспорт импорт'.split())
 def gender_of(nom):
     """The gender a noun's ending gives; None for a word in -ь, which has to be learned."""
     w = orlib.bare(nom).lower()
@@ -584,7 +719,7 @@ def gender_of(nom):
     return None if w.endswith('ь') else 'm'
 NOTE_G = {'m': 'm', 'masc': 'm', 'f': 'f', 'fem': 'f', 'n': 'n', 'neut': 'n'}
 for n in VOC:
-    for kind in ('v', 'x'):
+    for kind in KINDS:
         for e in VOC[n][kind]:
             k = e.get('lem')
             if not k or k not in DICT_N: continue
@@ -609,7 +744,7 @@ for k, row in DICT_N.items():
     if not g and sg[0] and not fl & 4: row[0] = gender_of(sg[0]) or ''
 # The card's gender is the table's; a card taught in the plural («кани́кулы», «су́тки», «коньки́») has none.
 for n in VOC:
-    for kind in ('v', 'x'):
+    for kind in KINDS:
         for e in VOC[n][kind]:
             k = e.get('lem')
             if e.get('pos') != 'n' or not k: continue
@@ -667,6 +802,17 @@ for n in VOC:
             if len(hw) != 1 or h['sub'] or h.get('pos') not in ('n', 'a', 'v'): continue
             stem = hw[0] if len(hw[0]) <= 4 else hw[0][:-2]
             if any(w.startswith(stem) for w in words): e['sub'] = 1; SUB_FOUND.append((n, h['ru'], e['ru'])); break
+# Phrases built on a word of the same lesson that the alphabetical lists put far from it (лави́на is row 15, сход лави́ны row 70), and the
+# other forms of lesson 26's «Dat. + ну́жен + Nom.» rows: sub-entries too, so «Sub-entries» off keeps their headword alone.
+SUB_HAND = {(107, key('по су́ти')), (37, key('сход лави́ны')), (37, key('накану́не (+ Gen.)')), (38, key('находи́ться в ро́зыске')), (38, key('объяви́ть (+ Acc.) в ро́зыск')),
+            (38, key('уголо́вный ро́зыск')), (38, key('усло́вный срок')), (38, key('признава́ть / призна́ть (свою́) вину́')), (38, key('признава́ть / призна́ть вину́ (+ Gen.)')),
+            (26, key('Dat. + необходи́ма + Nom.')), (26, key('Dat. + необходи́мо + Nom.')), (26, key('Dat. + необходи́мы + Nom.')),
+            (26, key('Dat. + нужна́ + Nom.')), (26, key('Dat. + ну́жно + Nom.')), (26, key('Dat. + нужны́ + Nom.'))}
+SUB_USED = set()
+for n in VOC:
+    for e in VOC[n]['v']:
+        if (n, key(e['ru'])) in SUB_HAND: e['sub'] = 1; SUB_USED.add((n, key(e['ru'])))
+for k in SUB_HAND - SUB_USED: print('SUB_HAND matches no entry:', k)
 
 # ---------------------------------------------------------------- verbs
 VB = {}; VL = {}; missing = []
@@ -696,7 +842,10 @@ def or_verb(inf_acc):
     pa = [one(r[k]) for k in ('past_m', 'past_f', 'past_n', 'past_pl')]
     im = [one(r['imperative_sg']), one(r['imperative_pl'])]
     if not any(np) and not any(pa): return None
-    a = {'imperfective': 'impf', 'perfective': 'pf'}.get(r['aspect'], 'impf' if 'both' in (r['aspect'] or '') else '')
+    # a verb the dictionary calls biaspectual is 'both' (испо́льзовать: I use or I will use), unless it names an aspect partner,
+    # which the course then teaches as the pair (брони́ровать / заброни́ровать)
+    asp = r['aspect'] or ''
+    a = {'imperfective': 'impf', 'perfective': 'pf'}.get(asp) or ('' if 'both' not in asp else 'impf' if (r['partner'] or '').strip() else 'both')
     v = {'i': orlib.acc(r['accented']), 'a': a or 'impf', 'np': np, 'pa': pa, 'im': im}
     p = (r['partner'] or '').split(';')[0].split(',')[0].strip()
     if p: v['p'] = orlib.bare(p)
@@ -717,7 +866,7 @@ for phrase in (False, True):          # plain verb entries first, so a verb they
                 for i, inf in enumerate(vs):
                     k = vk(inf)
                     if k in VB or any(m[1] == inf for m in missing): continue
-                    o = old['vb'].get(k)
+                    o = old['vb'].get(k) if k not in MANUAL else None      # a hand-written table wins over the first deck's
                     v = dict(MANUAL[k]) if k in MANUAL else or_verb(accs[i] if i < len(accs) else inf)
                     if o:
                         o = dict(o)
@@ -791,6 +940,8 @@ VERB_FIX = {
  'поносить': {'a': 'pf', 'en': 'to carry (around) for a while', 'n': 'по- here means «for a while»'},
  'поводить': {'en': 'to lead (around) for a while', 'n': 'по- here means «for a while»'}, 'повозить': {'en': 'to drive (someone) around for a while', 'n': 'по- here means «for a while»'},
  'побегать': {'n': 'по- here means «for a while»'}, 'засмеяться': {'n': 'за- here means «to start»'},
+ 'посидеть': {'n': 'по- here means «for a while»'}, 'полежать': {'n': 'по- here means «for a while»'}, 'постоять': {'n': 'по- here means «for a while»'},
+ 'повисеть': {'n': 'по- here means «for a while»'},      # one policy for the по- verbs of a while: a note, no aspect partner (NO_PAIR)
 }
 # Glosses of the verb itself where the course entry it came from is a set phrase («оставля́ть чаевы́е») or a different sense.
 VERB_EN = {
@@ -876,6 +1027,7 @@ def row(e, kind):
 course = {'v': 3, 'built': datetime.date.today().isoformat(), 'mods': MODS, 'lessons': LESS,
           'vocab': {n: [row(e, 0) for e in VOC[n]['v']] for n in sorted(VOC)},
           'extra': {n: [row(e, 2) for e in VOC[n]['x']] for n in sorted(VOC) if VOC[n]['x']},
+          'news': {n: [row(e, 2) for e in VOC[n]['n']] for n in sorted(VOC) if VOC[n]['n']},
           'verbs': VB, 'vl': {n: VL[n] for n in sorted(VL) if VL[n]}, 'vx': {n: VX[n] for n in sorted(VX)}}
 # Progress is kept by card id: a word card or verb card of the last build that is gone must have an alias, or the build stops.
 def card_ids(c):
@@ -888,7 +1040,21 @@ def card_ids(c):
     return out
 prev_p = REPO + '/data/course.json'
 prev = json.load(io.open(prev_p, encoding='utf-8')) if os.path.exists(prev_p) else None
-course['alias'] = {o: t for o, t in dict((prev or {}).get('alias') or {}, **ALIAS).items() if o not in card_ids(course)}      # an old id in use again is no alias
+# A row that keeps its place but changes its letters (a rewrite above, a notation made the same) is the same card under a new id. Rows never
+# move: the Translation sentences point at them by number (W: in tools/content/tr), so a lesson of the same length is compared row by row.
+def row_ids(rows, n, kind):
+    out, seen = [], set()
+    for i, r in enumerate(rows):
+        x = cid(int(n), kind, r[0]); x = x + '#%d' % i if kind == 'v' and x in seen else x; seen.add(x); out.append(x)
+    return out
+MOVED = {}
+for sec, kind in (('vocab', 'v'), ('extra', 'x')):
+    for n, rows in course[sec].items():
+        was = ((prev or {}).get(sec) or {}).get(str(n)) or []
+        if len(was) != len(rows): continue
+        for o, t in zip(row_ids(was, n, kind), row_ids(rows, n, kind)):
+            if o != t: MOVED[o] = t
+course['alias'] = {o: t for o, t in {**((prev or {}).get('alias') or {}), **ALIAS, **MOVED}.items() if o not in card_ids(course)}      # an old id in use again is no alias
 if prev:
     lost = sorted(i for i in card_ids(prev) - card_ids(course) if i not in course['alias'])
     if lost:
@@ -896,13 +1062,16 @@ if prev:
         for i in lost: print('  ', i)
         sys.exit(1)
 os.makedirs(REPO + '/data', exist_ok=True)
+# The build date changes only with the content: a rebuild that changes nothing writes the same file (and the app's version stays).
+same = lambda c: json.loads(json.dumps({k: v for k, v in c.items() if k != 'built'}, ensure_ascii=False))
+if prev and prev.get('built') and same(course) == same(prev): course['built'] = prev['built']
 json.dump(course, io.open(REPO + '/data/course.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-used_n = {e['lem'] for n in VOC for k in ('v', 'x') for e in VOC[n][k] if e.get('pos') in ('n', '#') and e.get('lem') in DICT_N}
-used_a = {e['lem'] for n in VOC for k in ('v', 'x') for e in VOC[n][k] if e.get('lem') in DICT_A}
+used_n = {e['lem'] for n in VOC for k in KINDS for e in VOC[n][k] if e.get('pos') in ('n', '#') and e.get('lem') in DICT_N}
+used_a = {e['lem'] for n in VOC for k in KINDS for e in VOC[n][k] if e.get('lem') in DICT_A}
 json.dump({'n': {k: DICT_N[k] for k in sorted(used_n)}, 'a': {k: DICT_A[k] for k in sorted(used_a)}},
           io.open(REPO + '/data/dict.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-nv = sum(len(VOC[n]['v']) for n in VOC); nx = sum(len(VOC[n]['x']) for n in VOC)
-print('core', nv, 'extra', nx, 'verbs', len(VB), 'verb lessons', len(course['vl']), 'nouns', len(used_n), 'adjectives', len(used_a), 'stress fills', len(fills))
+nv = sum(len(VOC[n]['v']) for n in VOC); nx = sum(len(VOC[n]['x']) for n in VOC); nn = sum(len(VOC[n]['n']) for n in VOC)
+print('core', nv, 'extra', nx, 'news', nn, 'verbs', len(VB), 'verb lessons', len(course['vl']), 'nouns', len(used_n), 'adjectives', len(used_a), 'stress fills', len(fills))
 print('course.json', os.path.getsize(REPO + '/data/course.json'), 'dict.json', os.path.getsize(REPO + '/data/dict.json'))
 if 'missing' in REPORT:
     print('--- verbs with no conjugation data ---')

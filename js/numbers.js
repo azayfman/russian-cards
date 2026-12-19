@@ -20,9 +20,25 @@ const HOURS = ['', 'час', 'два', 'три', 'четы́ре', 'пять', '
 const BEZ = { 5: 'пяти́', 10: 'десяти́', 15: 'че́тверти', 20: 'двадцати́', 25: 'двадцати́ пяти́' };
 export const yearWords = y => 'в ' + (y === 2000 ? 'двухты́сячном' : y > 2000 ? 'две ты́сячи ' + ordinal(y - 2000, 2) : 'ты́сяча ' + (y === 1900 ? 'девятисо́том' : 'девятьсо́т ' + ordinal(y - 1900, 2))) + ' году́';
 export const group = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');      // 787 878, as Russian prints it
+// The genitive, as о́коло, бо́лее, до and the like take it: every word of the number declines (двухсо́т тридцати́ пяти́), ты́сяча and миллио́н as nouns.
+const UG = ['ноля́', 'одного́', 'двух', 'трёх', 'четырёх', 'пяти́', 'шести́', 'семи́', 'восьми́', 'девяти́', 'десяти́', 'оди́ннадцати', 'двена́дцати', 'трина́дцати', 'четы́рнадцати', 'пятна́дцати', 'шестна́дцати', 'семна́дцати', 'восемна́дцати', 'девятна́дцати'];
+const TENSG = ['', '', 'двадцати́', 'тридцати́', 'сорока́', 'пяти́десяти', 'шести́десяти', 'семи́десяти', 'восьми́десяти', 'девяно́ста'], HUNG = ['', 'ста', 'двухсо́т', 'трёхсо́т', 'четырёхсо́т', 'пятисо́т', 'шестисо́т', 'семисо́т', 'восьмисо́т', 'девятисо́т'];
+function gen1000(n, fem) { const out = []; if (n >= 100) { out.push(HUNG[Math.floor(n / 100)]); n %= 100; } if (n >= 20) { out.push(TENSG[Math.floor(n / 10)]); n %= 10; } if (n > 0) out.push(fem && n === 1 ? 'одно́й' : UG[n]); return out; }
+const ends1 = n => n % 10 === 1 && n % 100 !== 11;
+export function ruGen(n) {
+  if (n === 0) return UG[0]; const out = [];
+  if (n >= 1e6) { const m = Math.floor(n / 1e6); out.push(...(m === 1 ? [] : gen1000(m)), ends1(m) ? 'миллио́на' : 'миллио́нов'); n %= 1e6; }
+  if (n >= 1000) { const t = Math.floor(n / 1000); out.push(...(t === 1 ? [] : gen1000(t, true)), ends1(t) ? 'ты́сячи' : 'ты́сяч'); n %= 1000; }
+  out.push(...gen1000(n)); return out.join(' ');
+}
+// A noun after a number in the genitive: the genitive singular after «одного́», the plural after everything else (о́коло двухсо́т челове́к).
+const GEN_NOUNS = [['челове́ка', 'челове́к'], ['рубля́', 'рубле́й'], ['киломе́тра', 'киломе́тров'], ['солда́та', 'солда́т'], ['до́ллара', 'до́лларов'], ['ме́тра', 'ме́тров']];
+const GEN_PREP = ['о́коло', 'бо́лее', 'ме́нее', 'до', 'бо́льше', 'ме́ньше', 'от'];
+// A telephone number as it is said: 8, the three-digit code, then 3, 2 and 2 digits, each group as one number («ноль пять» for 05).
+const phoneGroup = g => g === '0'.repeat(g.length) ? Array(g.length).fill('ноль').join(' ') : (g[0] === '0' ? 'ноль ' : '') + ruNumber(+g);
 
-export const NUM_KINDS = [['hear', 'Hear → digits'], ['read', 'Words → digits'], ['write', 'Digits → words'], ['price', 'Prices'], ['kop', 'Rubles and kopecks'], ['pricew', 'Prices → words'], ['time', 'Clock times'], ['clock', 'Time of day'], ['date', 'Dates'], ['age', 'Ages'], ['year', 'Years']];
-export const HEAR_KINDS = new Set(['hear', 'price', 'kop', 'time', 'clock', 'date', 'age', 'year']);
+export const NUM_KINDS = [['hear', 'Hear → digits'], ['read', 'Words → digits'], ['write', 'Digits → words'], ['price', 'Prices'], ['kop', 'Rubles and kopecks'], ['pricew', 'Prices → words'], ['time', 'Clock times'], ['clock', 'Time of day'], ['date', 'Dates'], ['age', 'Ages'], ['year', 'Years'], ['gen', 'Numbers in other cases'], ['phone', 'Phone numbers']];
+export const HEAR_KINDS = new Set(['hear', 'price', 'kop', 'time', 'clock', 'date', 'age', 'year', 'gen', 'phone']);
 // A number up to max. Each band gets the same share (up to 99, the hundreds, the thousands …), so a higher limit adds big numbers without losing the everyday ones.
 export function pickNum(max, R = Math.random) {
   const r = (a, b) => a + Math.floor(R() * (b - a + 1)), small = () => R() < .5 ? r(0, Math.min(20, max)) : r(21, Math.min(99, max));
@@ -45,6 +61,8 @@ export function numQ(kind, max, R = Math.random) {
   if (kind === 'date') { const mo = r(12), d = 1 + r([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo]); return { words: ordinal(d, 0) + ' ' + MONTHS[mo], ans: d + '.' + pad(mo + 1), hint: 'day.month, for example 5.05', digits: true }; }
   if (kind === 'age') { const n = R() < .3 ? 1 + r(20) : 2 + r(88); return { words: one(['Мне', 'Ему́', 'Ей']) + ' ' + ruNumber(n) + ' ' + form(n, 'год', 'го́да', 'лет'), ans: String(n), hint: 'the age in digits', digits: true }; }
   if (kind === 'year') { const y = R() < .6 ? 1900 + r(100) : 2000 + r(31); return { words: yearWords(y), ans: String(y), hint: 'the year in digits', digits: true }; }
+  if (kind === 'gen') { const n = Math.max(2, pickNum(max, R)), nn = R() < .5 ? one(GEN_NOUNS) : null; return { words: one(GEN_PREP) + ' ' + ruGen(n) + (nn ? ' ' + nn[ends1(n) ? 0 : 1] : ''), ans: String(n), hint: 'the number in digits', digits: true }; }
+  if (kind === 'phone') { const d = k => Array.from({ length: k }, () => r(10)).join(''), g = ['8', '9' + d(2), String(1 + r(9)) + d(2), d(2), d(2)]; return { words: g.map(phoneGroup).join(', '), ans: g.join(''), hint: 'the digits, for example 8 916 123-45-67', digits: true }; }
   if (kind === 'kop') { const n = R() < .3 ? 0 : pickNum(Math.min(max, 1000), R), k = 1 + r(99); return { words: (n ? ruNumber(n) + ' ' + form(n, 'рубль', 'рубля́', 'рубле́й') + ' ' : '') + ruNumber(k, true) + ' ' + form(k, 'копе́йка', 'копе́йки', 'копе́ек'), ans: n + ',' + pad(k), hint: 'rubles,kopecks, for example 20,50', digits: true }; }
   if (kind === 'price' || kind === 'pricew') { const n = Math.max(1, pickNum(max, R)), words = ruNumber(n) + ' ' + form(n, 'рубль', 'рубля́', 'рубле́й'); return kind === 'price' ? { words, ans: String(n), hint: 'the amount in digits', digits: true } : { words, ans: words, show: group(n) + ' ₽', hint: 'in Russian words, with рубль', digits: false }; }
   const n = pickNum(max, R); return { words: ruNumber(n), n, ans: kind === 'write' ? ruNumber(n) : String(n), show: kind === 'write' ? group(n) : '', digits: kind !== 'write', hint: kind === 'write' ? 'in Russian words' : 'in digits' };
@@ -63,5 +81,6 @@ export function numCheck(k, q, val) {
   if (k === 'time' || k === 'clock') { const t = timeOf(val), a = timeOf(q.ans); return !!t && t[1] === a[1] && (q.mod12 ? t[0] % 12 === a[0] % 12 : t[0] === a[0]); }
   if (k === 'date') { const t = dateOf(val), a = dateOf(q.ans); return !!t && t[0] === a[0] && t[1] === a[1]; }
   if (k === 'kop') { const t = kopOf(val), a = kopOf(q.ans); return !!t && t[0] === a[0] && t[1] === a[1]; }
+  if (k === 'phone') { const t = String(val).replace(/\D/g, ''); return t === q.ans || (t[0] === '7' && '8' + t.slice(1) === q.ans); }      // any spaces, dashes or brackets; +7 for the leading 8
   return digitsKey(k === 'price' ? String(val).trim().replace(/[.,]00$/, '') : val) === q.ans;
 }

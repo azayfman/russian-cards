@@ -65,24 +65,56 @@ function closeAll() { const hs = sheetStack.map(p => p.close).reverse(); sheetSt
 export const SACT = {};
 document.addEventListener('click', e => { const el = e.target.closest && e.target.closest('[data-sact]'); if (!el || el.disabled || !SACT[el.dataset.sact]) return; if (!el.closest('.row,.chip,.crow')) sfx('tap'); SACT[el.dataset.sact](el, e); });
 
+// ----- overlays: what lies under the top one can be neither reached nor read (VoiceOver, Tab), and the focus goes into it and back
+// out again. The session and the Texts player take the focus here; a drawer does it itself (sheet, closeSheet).
+const LAYERS = ['#app', '#tabs', '#ses', '#lab', '#sheet', '#modal'];      // bottom to top
+const shown = id => { const e = $(id); return !!e && !e.hidden && !(id === '#sheet' && e.classList.contains('out')); };
+let topWas = null; const backTo = {};
+function layers() {
+  const top = [...LAYERS].reverse().find(id => id !== '#app' && id !== '#tabs' && shown(id)) || null, ti = top ? LAYERS.indexOf(top) : -1;
+  for (const id of LAYERS) { const e = $(id); if (e) e.inert = LAYERS.indexOf(id) < ti && (id === '#app' || id === '#tabs' || shown(id)); }
+  document.documentElement.classList.toggle('held', top === '#sheet' || top === '#modal');      // the page under a drawer stays put (app.css)
+  if (top === topWas) return; const up = LAYERS.indexOf(top) > LAYERS.indexOf(topWas), was = topWas; topWas = top;
+  if (up && (top === '#ses' || top === '#lab' || top === '#modal')) {
+    const box = top === '#modal' ? $('#mbox') : $(top), a = document.activeElement; if (a && box && !box.contains(a)) backTo[top] = a;
+    if (box) { if (!box.hasAttribute('tabindex')) box.tabIndex = -1; try { box.focus({ preventScroll: true }); } catch (e) { } }
+  } else if (!up && was && was !== '#sheet') {
+    const f = backTo[was]; delete backTo[was];
+    const into = top === '#modal' ? $('#mbox') : top === '#sheet' ? $('#sp') : top ? $(top) : null;
+    try { if (f && f.isConnected && !f.closest('[inert]')) f.focus({ preventScroll: true }); else if (into) into.focus({ preventScroll: true }); else { const t = $('#tabs button.on'); t && t.focus({ preventScroll: true }); } } catch (e) { }
+  }
+}
+try { if (typeof MutationObserver === 'function') { const mo = new MutationObserver(layers); for (const id of ['#ses', '#lab', '#sheet', '#modal']) { const e = document.getElementById(id.slice(1)); if (e) mo.observe(e, { attributes: true, attributeFilter: ['hidden', 'class'] }); } } } catch (e) { }
+// A div or span that acts as a button answers Enter and Space like one (phrase rows, say); real buttons and labels do it themselves.
+document.addEventListener('keydown', e => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.matches && t.matches('[role=button][tabindex]:not(button,a,label,input,.w)')) { e.preventDefault(); t.click(); } });
+
 // ----- modal + toasts
-export function modal(html) { $('#mbox').innerHTML = html; $('#modal').hidden = false; }
+export function modal(html) { $('#mbox').innerHTML = html; $('#modal').hidden = false; const h = $('#mbox h2'); $('#mbox').setAttribute('aria-label', String(h && h.textContent || '').trim() || 'Message'); }
 export function closeModal() { $('#modal').hidden = true; }
-const TQ = []; let tBusy = false;
-export function toast(msg, sub, icon) { if (S.focusMode && ['target','trophy'].includes(icon)) return; if (TQ.some(x => x[0] === msg)) return; TQ.push([msg, sub, icon]); if (TQ.length > 3) TQ.splice(0, TQ.length - 3); if (!tBusy) nextToast(); }
+const TQ = []; let tBusy = false, tCur = null;
+const tKey = m => String(m).replace(/\s+(on|off)$/i, '').trim();
+export function toast(msg, sub, icon) {
+  if (S.focusMode && ['target','trophy'].includes(icon)) return; const k = tKey(msg), i = TQ.findIndex(x => tKey(x[0]) === k);
+  if (i >= 0) { TQ[i] = [msg, sub, icon]; return; }
+  if (tCur && tCur.k === k) { if (tCur.msg === msg) return; clearTimeout(tCur.T); tCur.el.remove(); TQ.unshift([msg, sub, icon]); return nextToast(); }
+  TQ.push([msg, sub, icon]); if (TQ.length > 3) TQ.splice(0, TQ.length - 3); if (!tBusy) nextToast();
+}
 function nextToast() {
-  const a = TQ.shift(); if (!a) { tBusy = false; return; } tBusy = true;
+  const a = TQ.shift(); if (!a) { tBusy = false; tCur = null; return; } tBusy = true;
   const t = document.createElement('div'), life = Math.min(6000, Math.max(TQ.length ? 1800 : 2400, 1000 + (a[0] + ' ' + (a[1] || '')).split(/\s+/).length * 280)); t.className = 'toast'; t.style.setProperty('--life', life + 'ms');
-  t.innerHTML = (a[2] ? `<i>${ic(a[2])}</i>` : '') + `<span>${esc(a[0])}${a[1] ? `<small>${esc(a[1])}</small>` : ''}</span>`; $('#toasts').append(t); setTimeout(() => { t.remove(); nextToast(); }, life + 300);
+  t.innerHTML = (a[2] ? `<i>${ic(a[2])}</i>` : '') + `<span>${esc(a[0])}${a[1] ? `<small>${esc(a[1])}</small>` : ''}</span>`; $('#toasts').append(t);
+  const cur = tCur = { el: t, k: tKey(a[0]), msg: a[0], T: setTimeout(() => { t.remove(); if (tCur === cur) nextToast(); }, life + 300) };
 }
 export function flash(kind) { if (noMotion() || !S.fxReact) return; const f = $('#flash'); f.className = ''; void f.offsetWidth; f.className = kind; }
 // A two-tap confirmation on a row: the first tap arms it, the second runs it. The second tap of a double tap (under 0.6 s) does
 // not count, and the row keeps its own name: the request shows in its small line, which comes back afterwards.
-export function confirmTap(el, fn) {
+// msg (or the row's data-confirm text) says what the second tap will do, so the learner knows what is at stake.
+export function confirmTap(el, fn, msg) {
   const at = +el.dataset.armed;
   if (at) { if (Date.now() - at < 600) return; el._unarm && el._unarm(); fn(); return; }
   el.dataset.armed = Date.now(); const host = el.querySelector('span') || el, had = el.querySelector('small'), sm = had || host.appendChild(document.createElement('small')), old = had ? sm.innerHTML : null;
-  sm.textContent = 'Tap again to confirm'; hap('bad'); sfx('err');
+  const say = msg || (el.dataset.confirm && el.dataset.confirm !== '1' ? el.dataset.confirm : '');
+  sm.textContent = say ? 'Tap again: ' + say : 'Tap again to confirm'; hap('bad'); sfx('err');
   const T = setTimeout(() => el._unarm && el._unarm(), 3500);
   el._unarm = () => { clearTimeout(T); delete el.dataset.armed; el._unarm = null; if (old == null) sm.remove(); else sm.innerHTML = old; };
 }
@@ -109,7 +141,7 @@ export function applyTheme(force) {
   curTheme = t; const p = palette(t);
   for (const k in p) ROOT.style.setProperty(k, p[k]);
   ROOT.dataset.theme = t.id; ROOT.dataset.tone = t.tone; ROOT.style.setProperty('--scrim', S.scrim);
-  try { localStorage.setItem('rc3bg', t.bg); } catch (e) { }
+  try { localStorage.setItem('rc3bg', JSON.stringify({ id: t.id, tone: t.tone, p })); } catch (e) { }      // early.js paints with it before anything loads
   $$('meta[name=theme-color]').forEach(m => m.content = t.bg);
   setThemePack(t.sound); setThemeAmb(t.amb); fxTheme(t, force); ambience();
 }
@@ -120,9 +152,13 @@ export function applySettings() {
   b.toggle('stress-on', !!S.stress); b.toggle('stress-tint', !!S.stressTint); b.toggle('no-notes', !S.notes); b.toggle('no-tts', !S.tts); b.toggle('quiet-study',!!S.focusMode); b.toggle('rm', S.focusMode || !!S.reduceMotion); b.toggle('fx-btn', !!S.fxButtons && !S.reduceMotion);
   b.toggle('swv', !!(S.swipe && S.swipeVert && S.fourBtn)); b.toggle('no-trans', !S.fxTransitions); b.toggle('no-shake', !S.fxShake); b.toggle('no-tablabels', !S.tabLabels); b.toggle('hc', !!S.highContrast); b.toggle('dense', S.uiDensity === 'compact'); b.toggle('focus', S.focusMode || !S.fxSessionBg);
   ROOT.style.setProperty('--fs', [.85, 1, 1.18, 1.36][S.textSize] || 1); ROOT.style.setProperty('--scrim', S.scrim);
+  stressPressed();
   applySession(); applyParams(); fxResize(); fxKick(); ambience();
 }
 onFx('bolt', () => thunder(1));
+// The сло́во toggles say whether they are on (the Texts one flips the setting without coming through here).
+function stressPressed() { for (const q of $$('#qStress,#lStress')) q.setAttribute('aria-pressed', String(!!S.stress)); }
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#qStress,#lStress')) setTimeout(stressPressed, 0); });
 export async function setTilt(on) { const ok = await enableTilt(on); if (on && !ok) { setS('fxTilt', false); $$('[data-k="fxTilt"]').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-checked', 'false'); }); toast('Tilt is not available', 'The device did not allow motion access', 'info'); } return ok; }
 
 // ----- controls
@@ -136,9 +172,9 @@ document.addEventListener('pointerdown', e => {
   const b = e.target.closest && e.target.closest('.step button[data-act=step]'); if (!b) return; let t = setTimeout(function rep() { if (!b.isConnected) return; b.click(); t = setTimeout(rep, 110); }, 500);
   const end = () => { clearTimeout(t); for (const k of ['pointerup', 'pointercancel', 'pointerleave']) b.removeEventListener(k, end); }; for (const k of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(k, end);
 });
-export const range = (k, l, sp) => `<div class="row col"><span>${l}<small id="o-${k}">${sp[3](S[k])}</small></span><input type="range" id="r-${k}" data-k="${k}" min="${sp[0]}" max="${sp[1]}" step="${sp[2]}" value="${S[k]}" aria-label="${l}"></div>`;
+export const range = (k, l, sp) => `<div class="row col"><span>${l}<small id="o-${k}">${sp[3](S[k])}</small></span><input type="range" id="r-${k}" data-k="${k}" min="${sp[0]}" max="${sp[1]}" step="${sp[2]}" value="${S[k]}" aria-label="${l}" aria-valuetext="${esc(sp[3](S[k]))}"></div>`;
 export const sel = (k, l, d, opts) => `<div class="row"><span>${l}${d ? `<small>${d}</small>` : ''}</span><select class="inp" id="s-${k}" data-k="${k}" data-num="${typeof opts[0][0] === 'number' ? 1 : ''}" aria-label="${l}">${opts.map(o => `<option value="${esc(o[0])}"${S[k] === o[0] ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select></div>`;
-export const act = (a, l, d, o = {}) => `<button class="row${o.danger ? ' danger' : ''}" data-act="${a}"${o.confirm ? ' data-confirm="1"' : ''}${o.attr || ''}>${o.icon ? `<i class="lead">${ic(o.icon)}</i>` : ''}<span>${l}${d ? `<small>${d}</small>` : ''}</span>${ic('next')}</button>`;
+export const act = (a, l, d, o = {}) => `<button class="row${o.danger ? ' danger' : ''}" data-act="${a}"${o.confirm ? ` data-confirm="${o.confirm === 1 || o.confirm === true ? '1' : esc(o.confirm)}"` : ''}${o.attr || ''}>${o.icon ? `<i class="lead">${ic(o.icon)}</i>` : ''}<span>${l}${d ? `<small>${d}</small>` : ''}</span>${ic('next')}</button>`;
 export const sheetHead = (title, done) => `<div class="sph"><h2>${title}</h2>${done ? `<button class="btn p sm" data-act="closeSheet">${done}</button>` : `<button class="ibtn" data-act="closeSheet" aria-label="Close">${ic('x')}</button>`}</div>`;
 // A flash of lightning, only for paintings that have storms in them.
 export function lightning() { if (S.fxLight && S.fxReact && currentTheme().fx && currentTheme().fx.bolt) fxBolt(); }

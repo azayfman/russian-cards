@@ -84,6 +84,6 @@ x Nobody: he knows them both.
 ? What language is the article in?
 + French.
 ~ A foreign language.
-- German.
+- In German.
 x Russian.
 ! «Нет, по-французски» corrects the guess «по-немецки», and «немецкий я не знаю» rules German out.

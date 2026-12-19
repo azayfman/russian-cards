@@ -10,7 +10,7 @@
 Он пишет статьи о вредных {привычках|привычка}. = He writes articles about bad habits.
 В {горах|гора} чистый воздух. = The air is clean in the mountains.
 Она заботится о {больных|больной|больные, больным, больными}. = She takes care of the sick.
-В {анализах|анализ} всё хорошо. = Everything is fine in the tests.
+В {анализах|анализ} всё хорошо. = The test results are fine.
 О {людях|человек} надо думать. = One must think of people.
 В {школах|школа} детям рассказывают о здоровье. = In schools children are told about health.
 В {сёлах|село} не хватает врачей. = The villages are short of doctors.
@@ -37,9 +37,9 @@
 В {современных поликлиниках|современные поликлиники} можно записаться на приём по интернету. = In modern clinics you can book an appointment online.
 Она думает о {своих родителях|свои родители}. = She is thinking about her parents.
 О {таких болезнях|такие болезни} редко говорят. = Such illnesses are seldom spoken of.
-В {холодных странах|холодные страны} люди чаще болеют гриппом. = In cold countries people get flu more often.
+В {холодных странах|холодные страны} люди чаще болеют гриппом. = In cold countries people get the flu more often.
 На {чистых улицах|чистые улицы} приятно гулять. = It is pleasant to walk in clean streets.
-В {детских больницах|детские больницы} работают особенные врачи. = Special doctors work in children's hospitals.
+В {детских больницах|детские больницы} работают особые врачи. = Special doctors work in children's hospitals.
 Он рассказал о {первых симптомах|первые симптомы} болезни. = He described the first symptoms of the illness.
 В {разных странах|разные страны} лечат по-разному. = In different countries people are treated differently.
 Мы читали о {здоровых людях|здоровые люди}, которые не болеют никогда. = We read about healthy people who are never ill.

@@ -1,7 +1,7 @@
-[infer] Пароль от базы данных ведомства был «12345». Хакерам, по словам следователя, «даже не пришлось стараться».
+[infer] Пароль от базы данных ведомства был «один, два, три, четыре, пять». Хакерам, по словам следователя, «даже не пришлось стараться».
 = The password to the department's database was "12345". The hackers, in the investigator's words, "did not even have to try".
 ? What does the investigator's remark imply?
-+ The department's own carelessness made the break-in easy.
++ Carelessness made the break-in easy.
 ~ The database was badly protected.
 - The hackers were exceptionally skilled.
 x The hackers failed to get in.
@@ -13,7 +13,7 @@ x The hackers failed to get in.
 + He has a deferment because he is a student.
 ~ He has a lawful reason.
 - The doctors examined him and found him unfit.
-x He is evading service.
+x He is evading service by hiding from the army.
 ! «Не из-за здоровья: врачи признали его годным» removes the medical reason; the deferment is lawful.
 
 [num] Срочная служба длится двенадцать месяцев. Брат ушёл в армию в ноябре прошлого года; сейчас июль.
@@ -22,13 +22,13 @@ x He is evading service.
 + About four months.
 ~ Less than half the term.
 - About eight months.
-x Twelve months.
+x Twelve months, the full term.
 ! From November to July is eight months served; twelve minus eight leaves four.
 
 [main] В инструкции сказано: «Пароль должен содержать не менее двенадцати знаков. Менять каждый месяц. Не записывать». Половина офиса хранит его на бумажке под клавиатурой.
 = The instructions say: "The password must contain no fewer than twelve characters. Change every month. Do not write down." Half the office keeps it on a slip of paper under the keyboard.
 ? What is the point of the last sentence?
-+ Rules too strict to follow end by defeating their own purpose.
++ Over-strict rules defeat themselves.
 ~ The staff do not follow the instructions.
 - The staff are well trained in security and follow every single rule.
 x The instructions do not go far enough.
@@ -46,16 +46,16 @@ x Refusing to carry out an order.
 [main] Самое слабое место любой системы защиты — человек. Шифр можно сделать надёжным, но достаточно одного сотрудника, который откроет письмо от «начальника» и нажмёт на ссылку.
 = The weakest point of any security system is the human being. A cipher can be made reliable, but one employee who opens a letter from "the boss" and clicks on a link is enough.
 ? What is the main point?
-+ Technical protection fails when a single person is tricked.
++ One tricked person can defeat any protection.
 ~ Ciphers can be made reliable.
-- Ciphers can never be made reliable.
+- Ciphers can never be made reliable, however clever.
 x Employees should not read their mail at work at all, for safety's sake.
 ! The first sentence states the thesis; the second concedes that ciphers can be strong and shows how one click undoes them.
 
 [detail] Мошенники звонят от имени банка и просят назвать код из СМС, «чтобы защитить ваш счёт». Банк никогда не просит этот код: тот, кто его спрашивает, — не банк.
 = Swindlers call in the bank's name and ask for the code from a text message, "to protect your account". The bank never asks for this code: whoever asks for it is not the bank.
 ? According to the text, how can you tell that the call is not from the bank?
-+ The caller asks for the code from the text message.
++ The caller asks for the code.
 ~ Something in the request gives it away.
 - The caller says the account is in danger.
 x The call comes at night.

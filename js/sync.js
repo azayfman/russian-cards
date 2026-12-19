@@ -68,13 +68,11 @@ export async function exchange({token,pass,id,device,snapshot,merge,request=gist
       senders.add(m[1]);old[name]=file.content;
     }
     if(!senders.size) throw Error('No study data found.');
-    const states=[];
-    for (const sender of senders) {
-      let content='';
-      for(let i=0;old[partName(sender,i)];i++) content+=old[partName(sender,i)];
-      const state=await unseal(content,pass);
-      if (sender!==device) states.push(state);
-    }
+    // This device's own file is opened only to check the passphrase, and only when no other device's file has done that already:
+    // each opening costs a slow key derivation (600,000 rounds).
+    const states=[], read=sender=>{ let content=''; for(let i=0;old[partName(sender,i)];i++) content+=old[partName(sender,i)]; return unseal(content,pass); };
+    for (const sender of senders) if (sender!==device) states.push(await read(sender));
+    if (!states.length && senders.has(device)) await read(device);
     for (const state of states) await merge(state);
   }
   const encrypted=await seal(await snapshot(),pass);
@@ -84,27 +82,33 @@ export async function exchange({token,pass,id,device,snapshot,merge,request=gist
   const result=await request(token,id,id?{files}:{description:'Russian study progress',public:false,files});
   return result.id;
 }
+// The review history travels for the last year only: the app reads 60 days of it, and the full history stays on each device and in its backups.
+const LOG_DAYS = 366;
 async function snapshot() {
   flush();
-  const {cards,custom,meta,decks,del}=ST;
-  return {v:3,cards,custom,meta,decks,del,lab:labExport(),tr:trExport(),or:orExport(),revlog:await readLog(),exams:ST.set.exams};      // or: which Dictionary files hold the words studied, so the other device loads them
+  const {cards,custom,meta,decks,del}=ST, from=Date.now()-LOG_DAYS*864e5;
+  return {v:3,cards,custom,meta,decks,del,lab:labExport(),tr:trExport(),or:orExport(),revlog:(await readLog()).filter(r=>r[0]>=from),exams:ST.set.exams};      // or: which Dictionary files hold the words studied, so the other device loads them
 }
 let busy=false;
 export function syncSheet(merge) {
   const id=localStorage.getItem('rc-sync-id')||'', last=localStorage.getItem('rc-sync-date');
   sheet(sheetHead('Sync devices')+`<p class="note">Optional · Your study progress, history, notes and personal cards are encrypted on this device and sent to a secret GitHub Gist. Your painting, sound settings and icon stay local.</p>
+    <form id="syncForm" autocomplete="on"><input type="text" name="username" autocomplete="username" value="Russian study sync" hidden aria-hidden="true">
     <div class="grp sync-form">
     <label>Gist ID<input id="syncId" class="inp" placeholder="Leave blank on the first device" value="${esc(id)}" autocapitalize="none"></label>
     <label>GitHub token<input id="syncToken" class="inp" type="password" autocomplete="off" placeholder="Gists read and write only"></label>
-    <label>Sync passphrase<input id="syncPass" class="inp" type="password" autocomplete="new-password" placeholder="At least 14 characters"></label>
+    <label>Sync passphrase<input id="syncPass" class="inp" type="password" name="password" autocomplete="current-password" placeholder="At least 14 characters"></label>
     <label id="syncAgainL">The passphrase again<input id="syncAgain" class="inp" type="password" autocomplete="new-password" placeholder="A typo here would lock you out"></label></div>
     <p class="note">Use a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">fine-grained GitHub token</a> with Gists read and write access. Use a separate, unique passphrase and save it safely. The app saves neither secret. A lost passphrase cannot be recovered.</p>
     <p class="note">On another device, enter the same Gist ID and passphrase. Sync before and after studying. For each card the schedule with the most recent real review wins, and notes, stars and flags keep the latest change from either side. Daily totals and XP keep the larger of the two. Test dates travel; study settings stay on each device. Keep a local backup.</p>
-    <button class="btn p full" id="runSync"></button>
+    <button class="btn p full" id="runSync" type="submit"></button></form>
     <p class="note" id="syncResult" role="status">${last?'Last sync · '+esc(new Date(+last).toLocaleString()):'Sync is off until you choose to upload.'}</p>`,null,{push:true});
   const run=$('#runSync'),result=$('#syncResult'),field=$('#syncId'),key=$('#syncPass'),auth=$('#syncToken');
+  // The fields sit in a form so the phone's password manager can offer to keep the passphrase (the app itself keeps neither secret).
+  const form=$('#syncForm'); if (form && form.addEventListener) form.addEventListener('submit',e=>e.preventDefault());
+  if (busy) { run.disabled=true; result.textContent='Syncing…'; }      // reopened while a sync still runs: say so, rather than a button that does nothing
   // A new Gist is sealed with the passphrase typed now, and a typo could never be undone: it is typed twice then.
-  const label=()=>{run.textContent=field.value.trim()?'Merge and sync now':'Create secret Gist and upload';$('#syncAgainL').hidden=!!field.value.trim();};
+  const label=()=>{run.textContent=field.value.trim()?'Merge and sync now':'Create secret Gist and upload';$('#syncAgainL').hidden=!!field.value.trim();key.autocomplete=field.value.trim()?'current-password':'new-password';};
   field.oninput=label;label();
   run.onclick=async()=>{
     if (busy) return;
@@ -124,6 +128,6 @@ export function syncSheet(merge) {
       const from=got.devices?`Merged ${got.devices} other device${got.devices>1?'s':''}: ${got.cards} card record${got.cards===1?'':'s'} changed here${got.reset?', and a reset of all progress made there':''}.`:'No other device has synced to this Gist yet.';
       key.value='';auth.value='';$('#syncAgain').value='';result.textContent='Synced. '+from+' Copy the Gist ID above to your other device.';toast('Progress synced',from,'check');
     } catch(e) {const part=got.devices?' Progress from the other device was already merged here; only the upload failed.':'';result.textContent='Sync stopped. '+e.message+part;if(!run.isConnected) toast('Sync stopped','Open Sync devices to try again','info');}
-    finally {busy=false;run.disabled=false;}
+    finally {busy=false;run.disabled=false;const r=$('#runSync'),o=$('#syncResult');if(r&&r!==run)r.disabled=false;if(o&&o!==result)o.textContent=result.textContent;}      // a sheet opened again meanwhile shows the outcome too
   };
 }

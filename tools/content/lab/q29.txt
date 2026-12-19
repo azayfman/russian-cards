@@ -3,7 +3,7 @@
 ? How much has to be paid at the start?
 + Ninety thousand rubles.
 ~ More than two months' bare rent.
-- Eighty thousand rubles.
+- Eighty thousand rubles, for two months.
 x Forty-five thousand rubles.
 ! One month with utilities is 45 thousand, and two months are asked for at once. Eighty thousand leaves out the utilities; forty-five is a single month.
 
@@ -22,24 +22,24 @@ x It hid the fact that the apartment had no kitchen.
 + To live closer to their son's school.
 ~ For family reasons.
 - Because the old apartment was in poor condition.
-x Because the rent had gone up.
+x Because the rent on the old place had gone up.
 ! «Не потому, что… плохая» rules out the apartment itself; «просто» introduces the real reason. Rent is not mentioned.
 
 [cause] В гостиной стоят диван, два кресла и журнальный столик. Телевизора нет: хозяева считают, что гости приходят разговаривать.
 = In the living room there are a sofa, two armchairs and a coffee table. There is no television: the hosts believe that guests come to talk.
 ? Why is there no television in the living room?
-+ The hosts want the room to be for conversation.
++ The room is meant for talk.
 ~ It is the hosts' own choice.
-- There is no space for one.
+- There is no space for one in the room.
 x The television is away being repaired this week.
 ! The colon introduces the reason: guests come to talk. Nothing is said about space or repairs.
 
 [seq] Сначала мы покрасили стены, потом положили новый пол и только после этого привезли мебель. Соседи советовали сделать наоборот, и хорошо, что мы их не послушали.
 = First we painted the walls, then laid a new floor, and only after that brought the furniture. The neighbors advised doing it the other way around, and it is a good thing we did not listen to them.
 ? What did they do last?
-+ Brought in the furniture, once the walls and floor were finished.
++ Brought in the furniture.
 ~ Furnished the apartment.
-- Painted the walls.
+- Painted the walls, after the new floor.
 x Laid the new floor, after the furniture had been brought in and arranged.
 ! «Только после этого привезли мебель». The neighbors' advice was the reverse order, and it was not followed.
 
@@ -58,22 +58,22 @@ x Admiring of the neighbor's hard work.
 + The painting.
 ~ Something meant for the wall.
 - The rug.
-x The window.
+x The window frame.
 ! «Она… тяжёлой» is feminine, like «картина»; «ковёр» is masculine and is already on the wall.
 
 [infer] Договор аренды запрещает держать животных. Хозяйка пришла без предупреждения, увидела на диване кошку и сказала только: «Какая красивая. Как её зовут?»
 = The rental agreement forbids keeping animals. The landlady came without warning, saw a cat on the sofa and said only: "What a beauty. What is her name?"
 ? What does the landlady's reaction show?
-+ She has decided to overlook the breach of the agreement.
++ She will let the breach pass.
 ~ She likes the cat.
 - She is about to end the rental agreement and look for other tenants.
-x She did not notice the cat.
+x She did not notice the cat on the sofa.
 ! «Сказала только» stresses what she did not say: nothing about the agreement. Liking the cat is true, but the point is the rule she lets pass.
 
 [vocab] Мы снимаем двухкомнатную квартиру на третьем этаже, а свою однокомнатную сдаём студентам.
 = We rent a two-room apartment on the third floor, and rent out our own one-room apartment to students.
 ? What does «сдаём» mean here?
-+ We rent it out: the students pay us to live there.
++ We rent it out to students.
 ~ Other people live in it.
 - We rent it ourselves: we pay the students for it.
 x We have sold it.
@@ -91,7 +91,7 @@ x Young families are moving back to the center.
 [purpose] Уважаемые жильцы! Двенадцатого и тринадцатого мая в доме не будет горячей воды: ремонт. Просим набрать воду заранее. Приносим извинения.
 = Dear residents! On May 12 and 13 there will be no hot water in the building: repairs. Please draw water in advance. We apologize for the inconvenience.
 ? What is this notice for?
-+ To warn residents of two days without hot water so that they can prepare.
++ To warn residents of two days without hot water.
 ~ To tell residents about repairs in the building.
 - To ask residents to use less hot water from now on, starting on May 12.
 x To complain about residents who waste water.

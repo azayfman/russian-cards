@@ -1,0 +1,300 @@
+// Reading passages, level 3 (second set): analysis and opinion on security, diplomacy, technology, climate, sanctions and the media.
+// The countries and institutions are real; the authors' views and the people are invented.
+
+@ Дилемма безопасности | колонка | The security dilemma
+В учебниках международных отношений есть понятие, которое объясняет больше войн, чем злой умысел, — дилемма безопасности. Суть её проста. Государство, которое опасается соседа, укрепляет оборону: покупает зенитные компле'ксы, проводит учения, строит базы у границы. Ничего агрессивного в этом, с его точки зрения, нет. Но сосед видит не намерения, а танки и ракеты. Он не может знать наверняка, для чего они предназначены, и отвечает тем же. Через несколько лет обе сто'роны тратят на оружие вдвое больше, чем прежде, и обе чувствуют себя в меньшей безопасности.
+Трагедия этой ситуации в том, что в ней никто не обязан лгать. Каждая сторона искренне считает свои действия оборонительными, а действия противника — подготовкой к нападению. Обе правы в первом и, возможно, ошибаются во втором, но проверить это невозможно, а ошибка стоит слишком дорого. Поэтому самый осторожный политик оказывается в той же ловушке, что и самый воинственный.
+Историки любят приводить в пример начало Первой мировой войны, когда мобилизация одной армии делала неизбежной мобилизацию всех остальных. Однако дилемма безопасности не приговор. Холодная война, при всей её опасности, выработала инструменты, которые не позволили ей перерасти в горячую: договоры об ограничении вооружений, взаимные инспекции, уведомления об учениях, прямые линии связи между военными. Ни один из этих инструментов не устранял недоверия. Они делали другое — уменьшали неопределённость, а значит, и вероятность того, что одна сторона примет учения другой за подготовку к удару.
+Сегодня многие из этих механизмов либо перестали действовать, либо существуют только на бумаге. Принято объяснять это тем, что изменился мир: появились новые державы, новые технологии, беспилотники и киберору'жие, которые трудно посчитать и ещё труднее проверить. К тому же новое оружие действует быстрее прежнего, и времени на то, чтобы разобраться в намерениях соседа, остаётся всё меньше. Всё это правда. Но есть и менее удобное объяснение: договоры требуют от политиков признать, что страх противника может быть таким же искренним, как их собственный. В эпоху, когда любое сомнение в злых намерениях соседа считается слабостью, на такое признание решаются немногие.
+Дилемма безопасности не исчезнет, пока существуют границы и армии. Но выбор есть всегда: между безопасностью, которую строят за счёт другого, и безопасностью, которую строят вместе с ним. Первая кажется надёжнее. История показывает, что она обходится дороже.
+= Textbooks of international relations contain a concept that explains more wars than malice does: the security dilemma. Its essence is simple. A state that fears its neighbor strengthens its defenses: it buys antiaircraft systems, holds exercises, builds bases near the border. From its point of view, there is nothing aggressive in this. But the neighbor sees not intentions but tanks and missiles. It cannot know for certain what they are meant for, and it responds in kind. A few years later both sides are spending twice as much on weapons as before, and both feel less secure.
+= The tragedy of this situation is that no one in it has to lie. Each side sincerely considers its own actions defensive and its opponent's actions preparation for an attack. Both are right about the first and possibly wrong about the second, but there is no way to check, and a mistake costs too much. That is why the most cautious politician ends up in the same trap as the most warlike.
+= Historians like to cite the start of the First World War, when the mobilization of one army made the mobilization of all the others inevitable. The security dilemma, however, is not a death sentence. The Cold War, for all its danger, developed instruments that kept it from turning into a hot war: arms limitation treaties, mutual inspections, notifications of exercises, direct lines of communication between the militaries. Not one of these instruments removed mistrust. They did something else: they reduced uncertainty, and with it the likelihood that one side would take the other's exercises for preparation for a strike.
+= Today many of these mechanisms have either stopped working or exist only on paper. It is customary to explain this by saying that the world has changed: new powers have appeared, and new technologies, drones and cyberweapons that are hard to count and harder still to verify. Besides, the new weapons act faster than the old ones, and there is less and less time to work out a neighbor's intentions. All this is true. But there is also a less comfortable explanation: treaties demand that politicians admit that their opponent's fear may be as sincere as their own. In an age when any doubt about a neighbor's evil intentions is seen as weakness, few dare to make such an admission.
+= The security dilemma will not disappear as long as there are borders and armies. But there is always a choice: between security built at the expense of the other and security built together with him. The first seems more reliable. History shows that it costs more.
+* международные отношения — international relations; понятие — concept; злой умысел — malice, evil intent; дилемма безопасности — the security dilemma; суть — essence; опасаться — to fear; укреплять оборону — to strengthen defenses; зенитный комплекс — antiaircraft system; агрессивный — aggressive; намерение — intention; наверняка — for certain; предназначены — meant, intended; отвечать тем же — to respond in kind; оборонительный — defensive; нападение — attack; ловушка — trap; воинственный — warlike; приводить в пример — to cite as an example; мобилизация — mobilization; неизбежный — inevitable; приговор — sentence (here: doom); выработать — to develop; перерасти — to grow into; ограничение вооружений — arms limitation; взаимный — mutual; инспекция — inspection; уведомление — notification; линия связи — line of communication; устранять — to remove; недоверие — mistrust; неопределённость — uncertainty; вероятность — likelihood; удар — strike; механизм — mechanism; держава — (great) power; кибероружие — cyberweapons; к тому же — besides; разобраться — to work out; признать — to admit; признание — admission; решаться — to dare; за счёт — at the expense of; обходиться — to cost
+? [main] What is the column's central argument?
++ Arms races grow from mutual fear rather than from malice. // The dilemma «объясняет больше войн, чем злой умысел»; the rest of the column follows from it.
+~ The treaties of the Cold War era have stopped working. // True, but that is one part of the argument, not its center.
+- Arms control fails because states always lie about their aims. // «В ней никто не обязан лгать».
+x Modern weapons have made war between great powers impossible. // New weapons are named as a reason why treaties are harder.
+^ которое объясняет больше войн, чем злой умысел | обе чувствуют себя в меньшей безопасности
+? [vocab] What does «в ней никто не обязан лгать» suggest about the dilemma?
++ It arises even when everyone is sincere. // Each side «искренне считает» its actions defensive.
+~ Lying is not part of the definition. // True, but the point is that sincerity does not prevent it.
+- Each side must tell the truth. // The phrase says lies are unnecessary, not forbidden.
+x Diplomats may not lie by treaty. // No such treaty is mentioned.
+^ Трагедия этой ситуации в том, что в ней никто не обязан лгать
+? [purpose] Why does the author bring up the Cold War?
++ As proof that the dilemma can be managed. // «Не приговор»: its instruments kept it from turning hot.
+~ As an example of a dangerous period in history. // True, but it is cited for what kept it from turning hot.
+- To show that mistrust disappeared then. // «Ни один из этих инструментов не устранял недоверия».
+x To blame one side for the arms race. // No side is blamed.
+^ Однако дилемма безопасности не приговор | выработала инструменты, которые не позволили ей перерасти в горячую
+? [infer] According to the author, what did the Cold War instruments actually achieve?
++ They reduced uncertainty, not mistrust. // «Они делали другое — уменьшали неопределённость».
+~ They kept the Cold War cold. // True, but the question is how: by reducing uncertainty.
+- They removed all the mistrust. // They «не устраняли недоверия».
+x They ended the arms race. // Nothing says the arms race ended.
+^ Ни один из этих инструментов не устранял недоверия | Они делали другое — уменьшали неопределённость
+? [infer] What is the «менее удобное объяснение» for the decline of these mechanisms?
++ Leaders will not admit the other side's fear is genuine. // Treaties «требуют от политиков признать», and few dare.
+~ It is less comfortable than talking about technology. // True, but that describes it rather than saying what it is.
+- New technologies are too hard to count and verify. // That is the customary explanation, which the author grants and then goes beyond.
+x Treaties have become too expensive. // Cost is not the issue.
+^ договоры требуют от политиков признать, что страх противника может быть таким же искренним, как их собственный
+? [tone] What is the tone of the last paragraph?
++ Sober, with a quiet warning. // There is a choice, and the «надёжнее» path «обходится дороже».
+~ Thoughtful. // True, but it misses the warning.
+- Hopeless: the dilemma can never be escaped. // «Выбор есть всегда».
+x Cheerful: the author believes peace is near at hand. // Nothing in it promises peace.
+^ Но выбор есть всегда | История показывает, что она обходится дороже
+
+@ Язык коммюнике | эссе | The language of communiqués
+Читать дипломатические коммюнике — занятие, которое требует почти филологи'ческой подготовки. Сообщение о переговорах может целиком состоять из вежливых слов и при этом означать полный провал. Опытный читатель знает: в этом жанре важно не столько то, что сказано, сколько то, как это сказано и о чём умолчали.
+Возьмём простой пример. Если стороны «провели обстоятельный обмен мнениями», это почти всегда значит, что договориться не удалось ни о чём: мнениями обменялись, но каждый остался при своём. «Откровенный разговор» — признак того, что спорили, и, возможно, резко. Если же беседа прошла «в деловой и конструктивной атмосфере», можно предположить, что стороны хотя бы не поссорились, и это уже немало. А вот «тёплая, дружеская обстановка» — редкость, которую берегут для союзников.
+Ещё больше сообщает то, о чём коммюнике молчит. Если в итоговом заявлении после встречи министров нет ни слова о теме, ради которой, по общему мнению, они встречались, значит, именно по этой теме разногласия оказались непреодолимыми. Отсутствие совместной пресс-конференции тоже не случайно. А если каждая сторона публикует собственное заявление и в них по-разному описан один и тот же разговор, наблюдатели делают вывод, что общий текст не удалось согласовать даже о самой встрече.
+Свой словарь есть и у ответов на вопросы журналистов. Если пресс-секретарь говорит, что «стороны продолжат контакты», значит, новой встречи пока не назначено. Если «детали ещё обсуждаются», то детали, скорее всего, и есть главная проблема. А фраза «мы приняли к све'дению позицию партнёров» означает, что позицию выслушали и не приняли.
+Можно бы'ло бы увидеть в этом лицемерие. Зачем писать «конструктивный», если имеется в виду «бесполезный»? Но у дипломатического языка есть важная функция: он позволяет не закрывать двери. Резкое слово, сказанное публично, трудно взять назад; осторожная формула оставляет пространство для следующей встречи. Политик, который назвал переговоры провалом, должен объяснить, почему едет на следующие. Тот, кто назвал их «полезным обменом мнениями», ничего объяснять не обязан.
+Проблема начинается тогда, когда эту условность перестают понимать. Читатель, не знакомый с кодом, принимает вежливость за согласие и удивляется, когда за «конструктивным диалогом» следуют санкции. А дипломаты, всё чаще выступающие в социальных сетях, где ценится резкость, рискуют забыть, зачем этот код был нужен, — и сказать вслух то, что потом уже не возьмёшь назад.
+= Reading diplomatic communiqués is an occupation that calls for almost a philologist's training. A report on talks can consist entirely of polite words and still mean a complete failure. The experienced reader knows that in this genre what matters is not so much what is said as how it is said and what is left out.
+= Let us take a simple example. If the sides "held a thorough exchange of views," it almost always means that they could agree on nothing: they exchanged views, but each kept his own. A "frank conversation" is a sign that they argued, and perhaps sharply. If, on the other hand, the talks were held "in a businesslike and constructive atmosphere," one may suppose that the sides at least did not quarrel, and that is already a good deal. A "warm, friendly atmosphere," by contrast, is a rarity saved for allies.
+= What a communiqué is silent about says even more. If the final statement after a meeting of ministers has not a word about the subject that, as everyone believed, they met to discuss, then it is on that very subject that the disagreements proved insurmountable. The absence of a joint press conference is no accident either. And if each side publishes its own statement and they describe the same conversation differently, observers conclude that the sides could not agree on a common text even about the meeting itself.
+= Answers to journalists' questions have a vocabulary of their own too. If a press secretary says that "the sides will continue their contacts," no new meeting has been set yet. If "the details are still being discussed," the details are most likely the main problem. And the phrase "we have taken note of our partners' position" means that the position was heard out and not accepted.
+= One could see hypocrisy in all this. Why write "constructive" if what is meant is "useless"? But diplomatic language has an important function: it allows doors to stay open. A harsh word said in public is hard to take back; a cautious formula leaves room for the next meeting. A politician who called the talks a failure has to explain why he is going to the next round. One who called them "a useful exchange of views" does not have to explain anything.
+= The problem begins when people stop understanding this convention. A reader unfamiliar with the code takes politeness for agreement and is surprised when sanctions follow a "constructive dialogue." And diplomats, who more and more often speak on social media, where harshness is prized, risk forgetting why the code was needed, and saying aloud what can no longer be taken back.
+* коммюнике — communiqué; пресс-секретарь — press secretary; контакты — contacts; принять к сведению — to take note of; выслушать — to hear out; филологический — philological, a linguist's; провал — failure; жанр — genre; обстоятельный — thorough; обмен мнениями — exchange of views; остаться при своём — to keep one's own opinion; откровенный — frank; признак — sign; резко — sharply; конструктивный — constructive; поссориться — to quarrel; обстановка — atmosphere, setting; беречь — to save, keep; союзник — ally; итоговое заявление — final statement; разногласия — disagreements; непреодолимый — insurmountable; пресс-конференция — press conference; согласовать — to agree on; лицемерие — hypocrisy; функция — function; формула — formula; пространство — room, space; условность — convention; код — code; санкции — sanctions; ценится — is valued; резкость — harshness
+? [main] What is the essay's main point?
++ Diplomatic wording is a code that says much to those who can read it. // What matters is «как это сказано и о чём умолчали»; the code also keeps doors open.
+~ Communiqués are written in very polite language. // True, but the point is what the politeness means.
+- Diplomats use polite words to hide that they are lying. // The author answers the charge of «лицемерие»: the code keeps doors open.
+x Talks between states usually end in failure. // The essay is about how talks are described, not how they end.
+^ важно не столько то, что сказано, сколько то, как это сказано и о чём умолчали
+? [vocab] According to the essay, what does «провели обстоятельный обмен мнениями» usually mean?
++ They agreed on nothing. // «Договориться не удалось ни о чём».
+~ They talked at great length. // True on the surface, but the author reads it as no agreement.
+- They reached a detailed agreement. // «Каждый остался при своём».
+x They quarreled in public. // Quarrels are hinted at by «откровенный разговор», and even that is not public.
+^ договориться не удалось ни о чём: мнениями обменялись, но каждый остался при своём
+? [infer] Ministers met, as everyone believed, to discuss a border dispute, and their final statement does not mention it. What would the author conclude?
++ The dispute could not be bridged. // «Именно по этой теме разногласия оказались непреодолимыми».
+~ Something went wrong at the talks. // True, but the author draws a precise conclusion about that very subject.
+- The dispute was settled and no longer needed mentioning. // Silence on the main subject means disagreement, not agreement.
+x The ministers forgot to include it. // Such silences, the essay says, are no accident.
+^ значит, именно по этой теме разногласия оказались непреодолимыми
+? [purpose] Why does the author compare the politician who said "failure" with the one who said "a useful exchange"?
++ Mild words leave room for the next meeting. // The first must explain why he goes on talking; the second need not.
+~ To contrast two different styles of politician. // True, but the contrast shows what the code is for.
+- To show that honesty loses elections. // Elections are not mentioned.
+x To prove that talks always fail. // Nothing of the kind is claimed.
+^ осторожная формула оставляет пространство для следующей встречи
+? [detail] When, according to the author, does the problem begin?
++ When the code is no longer understood. // «Когда эту условность перестают понимать».
+~ When sanctions follow talks. // True as an example, but the cause is that the code is not understood.
+- When diplomats speak too politely. // The politeness is the code itself, which the author defends.
+x When ministers hold joint press conferences. // A missing press conference is a signal, not the problem.
+^ Проблема начинается тогда, когда эту условность перестают понимать
+? [tone] How does the author view diplomats' move to social media?
++ Warily. // They «рискуют забыть, зачем этот код был нужен».
+~ As a new trend. // True, but the author sees a risk in it.
+- With approval: it makes diplomacy more honest. // Social media prize «резкость», and the author warns about it.
+x With indifference. // The essay ends on this risk.
+^ рискуют забыть, зачем этот код был нужен
+
+@ Камеры, которые узнают | мнение | Cameras that recognize
+Когда в метро нашего города установили систему распознавания лиц, возражений почти не было. Камеры появились сначала на нескольких станциях, а через год — на всех. Её представили как удобство: можно проходить через турникет, не достава'я карту, а заодно она помогает находить преступников, которые числятся в розыске. За первый год, по данным городских властей, с её помощью задержали более тысячи человек. Цифра впечатляет, и спорить с ней трудно. Поэтому, наверное, о другом почти не спорят.
+А другое заключается в том, что камера, которая узнаёт преступника, узнаёт и всех остальных. Чтобы найти одного человека из розыска, система должна каждую секунду сравнивать с базой миллионы лиц — студентов, пенсионеров, журналистов, участников согласованного митинга, врача, который в обеденный перерыв зашёл к психотерапевту. Никто из этих людей ни в чём не подозрева'ется, но каждый из них попадает в систему. Сторонники технологии отвечают, что честному человеку нечего скрывать. Это старый аргумент, и он хорош только до тех пор, пока не задумаешься, кто решает, что именно считается честным.
+Беда не в том, что сегодняшние власти злоупотребляют системой. Возможно, нет. Беда в том, что сама возможность злоупотребления создана раз и навсегда, а правила её использования могут измениться за одно заседание. Технологии не бывают вре'менными: инфраструктура, построенная для поимки карманников, останется и тогда, когда у неё появятся другие задачи. История знает немало инструментов, которые вводи'лись «только для преступников» и постепенно распространялись на всех неудобных.
+Есть и чисто техническая сторона. Алгоритмы распознавания ошибаются, и ошибаются неравномерно: по данным ряда исследований, чаще всего — на лицах пожилых людей. Для пассажира, которого система по ошибке приняла за преступника, это не статистика, а задержание, несколько часов в отделении полиции и, возможно, запись в базе, которую потом никто не удалит.
+Я не призываю демонтировать камеры. Это так же наивно, как требовать отменить интернет. Но есть простые вещи, которых можно требовать. Знать, какие данные хранятся и сколько времени. Знать, кто и по какому решению получает к ним доступ. Иметь независимого контролёра, который может проверить, не превращается ли поиск преступников в наблюдение за гражданами. В большинстве стран, где такие системы работают давно, всё это закреплено законом. У нас пока закреплено лишь одно — удобство прохода через турникет.
+= When a face recognition system was installed in our city's metro, there were almost no objections. The cameras appeared first at a few stations, and a year later at all of them. It was presented as a convenience: you can pass through the turnstile without taking out your card, and along the way it helps find criminals on the wanted list. In the first year, according to the city authorities, more than a thousand people were detained with its help. The figure is impressive, and it is hard to argue with. That, probably, is why hardly anyone argues about the other thing.
+= And the other thing is that a camera that recognizes a criminal recognizes everyone else too. To find one wanted person, the system has to compare millions of faces with its database every second: students, retirees, journalists, people at an authorized rally, a doctor who dropped in on a psychotherapist during the lunch break. None of these people is suspected of anything, yet every one of them ends up in the system. The technology's supporters reply that an honest person has nothing to hide. It is an old argument, and it is good only until you stop to think who decides what exactly counts as honest.
+= The trouble is not that today's authorities abuse the system. Perhaps they do not. The trouble is that the very possibility of abuse has been created once and for all, while the rules for using it can change in a single session. Technologies are never temporary: an infrastructure built to catch pickpockets will remain when it is given other tasks. History knows many instruments that were introduced "only for criminals" and gradually extended to everyone who was inconvenient.
+= There is also a purely technical side. Recognition algorithms make mistakes, and they make them unevenly: according to a number of studies, most often on the faces of elderly people. For a passenger whom the system has mistaken for a criminal, this is not a statistic but a detention, several hours at a police station and, perhaps, an entry in the database that no one will ever delete.
+= I am not calling for the cameras to be taken down. That is as naive as demanding that the internet be abolished. But there are simple things that one can demand. To know what data is kept and for how long. To know who gets access to it and by whose decision. To have an independent overseer who can check whether the search for criminals is turning into surveillance of citizens. In most countries where such systems have long been in use, all this is set down in law. Here only one thing is set down so far: the convenience of passing through the turnstile.
+* распознавание лиц — face recognition; возражение — objection; удобство — convenience; турникет — turnstile; заодно — along the way; числиться в розыске — to be on the wanted list; впечатлять — to impress; сравнивать — to compare; база — database; согласованный митинг — authorized rally; обеденный перерыв — lunch break; психотерапевт — psychotherapist; сторонник — supporter; скрывать — to hide; аргумент — argument; задуматься — to stop and think; злоупотреблять — to abuse; злоупотребление — abuse; раз и навсегда — once and for all; инфраструктура — infrastructure; поимка — catching; карманник — pickpocket; постепенно — gradually; распространяться — to be extended; неудобный — inconvenient; призывать — to call for; демонтировать — to take down; наивно — naive; доступ — access; независимый — independent; контролёр — overseer, inspector; наблюдение — surveillance; закреплено законом — set down in law; подозреваться — to be suspected; алгоритм — algorithm; неравномерно — unevenly; исследование — study; задержание — detention; отделение полиции — police station; запись — entry, record; удалить — to delete
+? [main] What is the author's main concern?
++ A system that sees everyone needs rules. // It «узнаёт и всех остальных», so the author asks for limits and an overseer.
+~ The cameras recognize ordinary people as well as criminals. // True, but that is the starting point; the column asks for rules.
+- The authorities are already abusing the system. // «Беда не в том, что сегодняшние власти злоупотребляют».
+x The cameras should be taken down at once. // «Я не призываю демонтировать камеры».
+^ камера, которая узнаёт преступника, узнаёт и всех остальных | Но есть простые вещи, которых можно требовать
+? [infer] Why, in the author's view, is there hardly any debate about the system?
++ Its successes against crime are hard to argue with. // «Цифра впечатляет, и спорить с ней трудно. Поэтому…»
+~ It was presented as a convenience. // True, and part of it, but the author ties the silence to the impressive figure.
+- Most people agree that honest people have nothing to hide. // That is the supporters' reply, not the reason for the silence.
+x The system was installed without anyone being told about it. // It was presented openly, as a convenience.
+^ Цифра впечатляет, и спорить с ней трудно | Поэтому, наверное, о другом почти не спорят
+? [purpose] Why does the author mention the doctor who visits a psychotherapist at lunch?
++ To show how private the things it records can be. // A lunchtime visit to a therapist is the kind of thing no one means to share.
+~ To give one more example of a person the camera sees. // True, but the example is chosen for how private it is.
+- To show that doctors are under special watch. // The doctor is one of millions scanned.
+x To argue that psychotherapy should be free. // Nothing is said about its cost.
+^ врача, который в обеденный перерыв зашёл к психотерапевту
+? [infer] What does the author imply about the argument «честному человеку нечего скрывать»?
++ Who defines "honest" is left open. // It works «пока не задумаешься, кто решает, что именно считается честным».
+~ It is an old argument. // True, but the author's objection is who decides.
+- It is true and settles the matter. // He says it is good only until one stops to think.
+x It was invented by the system's makers. // He calls it old, not theirs.
+^ он хорош только до тех пор, пока не задумаешься, кто решает, что именно считается честным
+? [vocab] What does «технологии не бывают временными» mean in the text?
++ It stays, and finds new uses. // The infrastructure «останется и тогда, когда у неё появятся другие задачи».
+~ Technology lasts a very long time. // True, but the point is that new uses follow.
+- Technologies quickly go out of date. // The opposite: they stay.
+x The system is only being tested. // It has worked for a year.
+^ инфраструктура, построенная для поимки карманников, останется и тогда, когда у неё появятся другие задачи
+? [tone] Where is the irony in the final sentence?
++ Only convenience is in the law. // Safeguards are «закреплено законом» elsewhere; here only the turnstile is.
+~ The column ends where it began, with the turnstile. // True, but the irony lies in what is and is not in the law.
+- The author is glad passage is quick. // The convenience is set against the missing safeguards.
+x Other countries have no turnstiles. // The comparison is about laws, not turnstiles.
+^ У нас пока закреплено лишь одно — удобство прохода через турникет
+
+@ Тепло, которое нам не нужно | комментарий | Warmth we do not need
+Время от времени в публичных дискуссиях звучит утешительная мысль: глобальное потепление, конечно, беда для тропических стран, но для северной России оно скорее подарок. Зимы станут мягче, отопительный сезон короче, Северный морской путь свобо'днее, а земля в Сибири пригодной для пшеницы. Мысль эта привлекательна именно своей простотой. К сожалению, простота — её единственное достоинство.
+Почти две трети территории страны лежат на вечной мерзлоте. На ней стоят города, трубопроводы, железные дороги и аэродромы, и все они построены в расчёте на то, что земля под ними всегда будет твёрдой. Когда мерзлота оттаивает, грунт теряет прочность, и сваи, на которых держатся дома', начинают «плыть». По оценкам учёных Института мерзлотове'дения СО РАН, уже сейчас заметные деформации есть у значительной части жилых зданий в некоторых северных городах. Уже сегодня, по данным тех же учёных, примерно каждая пятая авария на северных трубопроводах так или иначе связана с подви'жками грунта. Ущерб, который страна понесёт до середины века, исчисляется триллионами рублей — и это без учёта аварий вроде разлива топлива, причиной которых стала просе'вшая опора.
+Не лучше обстоят дела и с обещанным сибирским зерном. Тепло само по себе ещё не делает землю плодородной: северные почвы бедны, а там, где оттаивает мерзлота, образуются не поля', а болота и провалы. Северный морской путь действительно освобождается ото льда, но и здесь выгода не так очевидна: ледоколы по-прежнему нужны большую часть года, а портовые причалы стоят на той же мерзлоте. Что касается мягких зим, то они приносят не только экономию на отоплении, но и лесные пожары, засухи и паводки — всё то, что МЧС уже сегодня описывает словом «аномальный», хотя аномалии давно стали нормой.
+Почему же утешительная версия так живуча? Отчасти потому, что она удобна: если потепление нам выгодно, к нему не нужно готовиться. А подготовка стоит дорого и не приносит политических дивидендов — никто не перережет ленточку у укреплённого фундамента. Гораздо приятнее рассказывать о новых портах и урожаях, чем о том, что фундаменты школ на Севере придётся укреплять. Разговор о выгодах позволяет отложить разговор о расходах, и каждый год такой отсрочки делает будущий счёт больше.
+Север действительно станет другим. Но вопрос не в том, выиграем мы или проиграем, а в том, будем ли мы к этому готовы.
+= From time to time a comforting thought is heard in public debate: global warming is of course a disaster for tropical countries, but for northern Russia it is more of a gift. Winters will become milder, the heating season shorter, the Northern Sea Route freer of ice, and the land in Siberia fit for wheat. The thought is attractive precisely for its simplicity. Unfortunately, simplicity is its only merit.
+= Almost two thirds of the country's territory lies on permafrost. On it stand cities, pipelines, railroads and airfields, and all of them were built on the assumption that the ground under them would always be solid. When permafrost thaws, the soil loses its strength, and the piles that hold up the buildings begin to "float." According to estimates by scientists of the Permafrost Institute of the Siberian Branch of the Russian Academy of Sciences, in some northern cities a considerable share of apartment buildings already show noticeable deformation. Already today, according to the same scientists, about one accident in five on northern pipelines is linked in one way or another to shifts in the ground. The damage the country will suffer by the middle of the century runs into trillions of rubles, and that is without counting accidents such as a fuel spill caused by a sunken support.
+= Things are no better with the promised Siberian grain. Warmth by itself does not make land fertile: the northern soils are poor, and where permafrost thaws, what forms is not fields but swamps and sinkholes. The Northern Sea Route really is becoming free of ice, but here too the gain is not so obvious: icebreakers are still needed for most of the year, and the port wharves stand on the same permafrost. As for mild winters, they bring not only savings on heating but also forest fires, droughts and floods: everything that the Emergencies Ministry already describes with the word "abnormal," although the abnormal has long since become the norm.
+= Why, then, is the comforting version so hard to kill? Partly because it is convenient: if warming is good for us, there is no need to prepare for it. And preparation is expensive and brings no political dividends: no one cuts a ribbon at a reinforced foundation. It is far more pleasant to talk about new ports and harvests than about the fact that the foundations of schools in the North will have to be reinforced. Talk of the benefits makes it possible to put off talk of the costs, and every year of such delay makes the future bill bigger.
+= The north really will become different. But the question is not whether we will win or lose; it is whether we will be ready for it.
+* публичный — public; дискуссия — debate; утешительный — comforting; глобальное потепление — global warming; тропический — tropical; отопительный сезон — heating season; пригодный — fit, suitable; привлекательный — attractive; достоинство — merit; вечная мерзлота — permafrost; трубопровод — pipeline; аэродром — airfield; в расчёте на — on the assumption that; оттаивать — to thaw; грунт — soil, ground; прочность — strength; свая — pile; мерзлотоведение — permafrost science; СО РАН — the Siberian Branch of the Russian Academy of Sciences; деформация — deformation; исчисляться — to run into, amount to; триллион — trillion; без учёта — without counting; разлив — spill; просевший — sunken; опора — support; плодородный — fertile; почва — soil; провал — sinkhole; засуха — drought; паводок — flood; аномальный — abnormal; живучий — hard to kill, tenacious; дивиденды — dividends; перерезать ленточку — to cut a ribbon; укреплённый — reinforced; фундамент — foundation; отсрочка — delay; авария — accident; подвижками грунта — shifts in the ground; освобождаться — to become free; очевидный — obvious; ледокол — icebreaker; причал — wharf
+? [main] What is the commentary's main argument?
++ The "gift" idea is wrong and delays preparation. // Simplicity is «её единственное достоинство», and the comfort lets costs be put off.
+~ Permafrost thaw is damaging northern buildings. // True, but that is one of the arguments against the comforting view.
+- Warming will help Russia, but not as much as expected. // The author rejects the idea, not just its scale.
+x Russia should move its northern cities south before mid-century. // No such proposal is made.
+^ К сожалению, простота — её единственное достоинство | будем ли мы к этому готовы
+? [tone] What is the effect of «простота — её единственное достоинство»?
++ It dismisses the idea with irony. // Praise for simplicity turns into a verdict: there is nothing else to praise.
+~ It notes that the idea is easy to understand. // True, but it is a put-down: simplicity is all it has.
+- It praises the idea for being clear. // «Единственное» makes it a criticism.
+x It admits the author was wrong. // The author is criticizing others' view.
+^ К сожалению, простота — её единственное достоинство
+? [cause] Why is thawing permafrost dangerous for northern cities?
++ They were built for frozen ground. // «В расчёте на то, что земля под ними всегда будет твёрдой».
+~ Buildings in some cities already show damage. // True, but that is the result; the cause is how they were built.
+- The thaw causes earthquakes in the north. // Earthquakes are not mentioned.
+x The cities have no heating in summer. // Heating has nothing to do with it.
+^ все они построены в расчёте на то, что земля под ними всегда будет твёрдой | Когда мерзлота оттаивает, грунт теряет прочность
+? [detail] What does the author say about the promised Siberian grain?
++ The soils are too poor. // «Северные почвы бедны», and thawed land turns to swamps.
+~ It is less likely than people think. // True, but the author gives the reasons: poor soils and swamps.
+- Siberia will grow wheat, but only in summer. // The author doubts the land will be fit for it at all.
+x Grain prices will fall sharply. // Prices are not discussed.
+^ Тепло само по себе ещё не делает землю плодородной: северные почвы бедны
+? [vocab] What does the author imply by «аномалии давно стали нормой»?
++ Disasters are now routine. // Fires, droughts and floods are regular, though still called «аномальный».
+~ The emergencies ministry uses the word often. // True, but the point is that the events are regular now.
+- Weather has returned to normal. // The opposite.
+x Officials exaggerate the disasters. // The author says the word understates them.
+^ хотя аномалии давно стали нормой
+? [infer] Why, according to the author, does the comforting view survive?
++ It excuses inaction. // «Если потепление нам выгодно, к нему не нужно готовиться», and preparing brings no dividends.
+~ It is simple. // True, but the author goes further: it is convenient.
+- Scientists have proved it right. // The scientists' estimates argue against it.
+x People like cold winters. // Nothing of the kind is said.
+^ если потепление нам выгодно, к нему не нужно готовиться | никто не перережет ленточку у укреплённого фундамента
+
+@ Санкции: почему их вводят | аналитика | Sanctions: why they are imposed
+За последние полвека экономические санкции превратились из исключительной меры в обычный инструмент внешней политики. Их вводят против государств, компаний и отдельных людей, их расширяют, продлевают и почти никогда не отменяют. При этом исследователи давно пришли к выводу, который мало кому нравится: добиться с их помощью того, о чём заявлено, удаётся редко. По разным подсчётам, успешными можно назвать от четверти до трети случаев, да и в них трудно отделить действие санкций от других причин.
+Примеры хорошо известны. Американское эмбарго против Кубы действует более шестидесяти лет, а политическая система острова пережила не одного президента США. В случае ЮАР санкции, как принято считать, помогли покончить с апартеидом, но и здесь историки спорят, что бы'ло важнее — давление извне или кризис внутри страны. Санкции против Ирана, по мнению многих экспертов, помогли привести его к переговорам о ядерной программе, но и этот результат оказался непрочным.
+Почему же санкции так часто не достигают цели? Во-первых, государство, против которого они направлены, приспосабливается: находит новых партнёров, налаживает собственное производство, учится обходить ограничения. Во-вторых, внешнее давление нередко сплачивает общество вокруг власти, которую оно должно бы'ло ослабить: трудности легко объяснить про'исками врагов. В-третьих, издержки ложатся не на тех, кто принимает решения, а на тех, кто на них не влияет, — на рядовых граждан. Наконец, вокруг санкций вырастает целая экономика их обхода: посредники, фикти'вные компании, параллельный импорт. У этой экономики со временем появляются собственные интересы, и те, кто на ней зарабатывает, становятся едва ли не главными противниками отмены ограничений.
+И всё же санкции вводят снова и снова. Объяснение, вероятно, в том, что их настоящая аудитория находится не только за границей, но и дома. Когда происходит то, на что нельзя не ответить, у политика, как правило, есть три варианта: промолчать, применить силу или ввести санкции. Первое выглядит как слабость, второе слишком опасно. Санкции оказываются тем самым средним путём, который позволяет показать решимость, ничем всерьёз не рискуя. В этом смысле они работают всегда — просто не так, как об этом говорят.
+Это не значит, что санкции бессмысленны. Но честный разговор о них должен начинаться с вопроса, который задают редко: чего именно мы хотим добиться и как поймём, что добились?
+= Over the past half century economic sanctions have turned from an exceptional measure into an ordinary tool of foreign policy. They are imposed on states, companies and individuals; they are widened and extended and almost never lifted. Meanwhile, researchers long ago reached a conclusion that few people like: sanctions seldom achieve what they are declared to be for. By various counts, a quarter to a third of cases can be called successful, and even in those it is hard to separate the effect of the sanctions from other causes.
+= The examples are well known. The American embargo on Cuba has been in force for more than sixty years, and the island's political system has outlasted more than one US president. In the case of South Africa, sanctions are generally thought to have helped end apartheid, but here too historians argue about what mattered more: pressure from outside or the crisis inside the country. Sanctions against Iran, in the view of many experts, helped bring it to talks on its nuclear program, but that result too proved fragile.
+= Why, then, do sanctions so often fail to reach their goal? First, the state they are aimed at adapts: it finds new partners, sets up its own production, learns to get around the restrictions. Second, outside pressure often rallies society around the very government it was supposed to weaken: hardship is easy to blame on the schemes of enemies. Third, the costs fall not on those who make the decisions but on those who have no say in them: ordinary citizens. Finally, a whole economy of getting around sanctions grows up around them: middlemen, shell companies, parallel imports. In time this economy acquires interests of its own, and those who make money from it become almost the main opponents of lifting the restrictions.
+= And yet sanctions are imposed again and again. The explanation, probably, is that their real audience is not only abroad but also at home. When something happens that cannot go unanswered, a politician as a rule has three options: to keep silent, to use force, or to impose sanctions. The first looks like weakness; the second is too dangerous. Sanctions turn out to be the very middle path that makes it possible to show resolve without seriously risking anything. In this sense they always work, just not in the way people say they do.
+= This does not mean that sanctions are pointless. But an honest conversation about them should begin with a question that is rarely asked: what exactly do we want to achieve, and how will we know that we have achieved it?
+* санкции — sanctions; исключительный — exceptional; мера — measure; инструмент — tool; внешняя политика — foreign policy; расширять — to widen; продлевать — to extend; отменять — to lift, cancel; прийти к выводу — to reach a conclusion; подсчёт — count; отделить — to separate; эмбарго — embargo; пережить — to outlast; ЮАР — South Africa; апартеид — apartheid; давление извне — pressure from outside; приспосабливаться — to adapt; налаживать — to set up; обходить ограничения — to get around restrictions; сплачивать — to rally, unite; происки — schemes, intrigues; издержки — costs; рядовой — ordinary; аудитория — audience; вариант — option; решимость — resolve; всерьёз — seriously; бессмысленный — pointless; ядерная программа — nuclear program; непрочный — fragile; посредник — middleman; фиктивные компании — shell companies; параллельный импорт — parallel imports; отмена — lifting
+? [main] What is the main idea of the analysis?
++ Sanctions seldom achieve their stated aims, yet serve other purposes. // They succeed «редко», but always «показать решимость».
+~ Sanctions have become a common tool of foreign policy. // True, but that is the starting observation.
+- Sanctions never work and should be abolished. // The author says they are not «бессмысленны», and success is rare, not absent.
+x Sanctions always topple the governments they target. // Cuba's system outlasted many presidents.
+^ добиться с их помощью того, о чём заявлено, удаётся редко | В этом смысле они работают всегда — просто не так, как об этом говорят
+? [num] What share of cases do researchers count as successes?
++ A quarter to a third. // «От четверти до трети случаев».
+~ A minority. // True, but the range is given.
+- Almost none. // A quarter to a third is rare, but not none.
+x Two thirds. // Misreading «трети».
+^ успешными можно назвать от четверти до трети случаев
+? [purpose] Why does the author mention South Africa?
++ Even the classic success is disputed. // Sanctions «помогли», «но и здесь историки спорят».
+~ As an example of sanctions. // True, but it is chosen as the best-known success, and even that is disputed.
+- To prove that sanctions ended apartheid. // «Историки спорят».
+x To show that Cuba should follow its path. // The two are separate examples.
+^ но и здесь историки спорят, что было важнее — давление извне или кризис внутри страны
+? [infer] According to the analysis, how can sanctions strengthen a government?
++ People rally around it. // Pressure «сплачивает общество вокруг власти», and hardship is blamed on enemies.
+~ The target country finds new partners. // True, but that is adaptation, a different reason.
+- They make its leaders richer. // The costs fall on ordinary citizens; enrichment is not mentioned.
+x They are always lifted quickly. // They are «почти никогда не отменяют».
+^ внешнее давление нередко сплачивает общество вокруг власти, которую оно должно было ослабить
+? [vocab] What does «работают всегда — просто не так, как об этом говорят» mean?
++ They always serve their real, domestic purpose. // They let a politician show resolve at home «ничем всерьёз не рискуя».
+~ They always produce some kind of effect somewhere. // True, but the author means a specific effect: showing resolve.
+- They always change the target's behavior. // That is what the analysis says they seldom do.
+x They always cost nothing. // Their costs fall on ordinary citizens.
+^ Санкции оказываются тем самым средним путём, который позволяет показать решимость, ничем всерьёз не рискуя
+? [tone] What is the author's attitude in the last paragraph?
++ Skeptical but fair. // Sanctions are not «бессмысленны», but their aims must be stated honestly.
+~ Critical. // True, but the author stops short of rejecting sanctions.
+- Fully dismissive of sanctions. // «Это не значит, что санкции бессмысленны».
+x Enthusiastic about new sanctions. // The paragraph asks for honesty about aims.
+^ Это не значит, что санкции бессмысленны | чего именно мы хотим добиться и как поймём, что добились
+
+@ Первая версия | эссе | The first version
+Ещё двадцать лет назад между событием и новостью о нём проходили часы. Корреспондент должен был доехать до места, найти очевидцев, проверить цифры, а редактор — решить, сто'ит ли это печатать. Сегодня между событием и новостью нет почти ничего. О взрыве на заводе, аварии на трассе или задержании известного человека мы узнаём раньше, чем приезжают пожарные, полиция и журналисты, — из видео, снятого кем-то на телефон, и из сотен сообщений в ме'ссенджерах.
+Скорость принято считать безусловным достижением. Однако у неё есть цена, о которой говорят реже. Первая версия события почти всегда неверна — не потому, что кто-то лжёт, а потому, что в первые часы никто, включая самих участников, ещё не знает, что произошло. Раньше эти часы проходили за закрытыми дверями редакций. Теперь они проходят на глазах у миллионов, и каждая ошибка успевает разойтись по сети прежде, чем её исправят.
+Хуже того, исправление распространяется хуже ошибки. Сенсационное сообщение о «десятках погибших» перепо'стят тысячи раз; скучное уточнение о том, что пострадали двое и оба уже дома, не прочтёт почти никто. В памяти остаётся первая версия, а не верная. Исследователи медиа давно заметили, что человек, однажды поверивший ложной новости, продолжает отчасти верить в неё и после того, как узнал опровержение.
+Особенно опасна первая версия, когда речь идёт о людях. Имя «подозреваемого», которое разошлось по каналам в первый час, может принадлежать человеку, не имеющему к событию никакого отношения. Опровержение он увидит, а вот его соседи, коллеги и работодатель — не обязательно.
+Редакции оказались в ловушке. Если ждать подтверждения, читатель уйдёт к тем, кто не ждёт. Если не ждать, рискуешь репутацией, которая и отличает редакцию от анонимного канала. Алгоритмы соцсете'й только усиливают давление: выше в ленте оказывается то, что опубликовано раньше и вызывает больше эмоций. Многие выбирают компромисс — пишут быстро, но с оговорками: «по предварительным данным», «по неподтверждённой информации». Беда в том, что читатель, пролистывающий ленту, оговорок не видит. Он видит заголовок.
+Никто не требует от читателя становиться журналистом. Возможно, самое ценное, чему он может научить себя, — это терпение. Не верить первой версии и не пересылать её. Подождать час. Новость от этого не станет хуже. Скорее наоборот — она впервые станет новостью.
+= As recently as twenty years ago, hours passed between an event and the news of it. A correspondent had to get to the scene, find eyewitnesses and check the figures, and an editor had to decide whether it was worth printing. Today there is almost nothing between an event and the news. We learn of an explosion at a plant, a crash on a highway or the arrest of a well-known person before the firefighters, the police and the journalists arrive: from a video someone shot on a phone and from hundreds of messages in messaging apps.
+= Speed is usually considered an unqualified achievement. It has a price, however, that is talked about less often. The first version of an event is almost always wrong: not because someone is lying, but because in the first hours no one, the participants themselves included, yet knows what has happened. In the past those hours went by behind the closed doors of newsrooms. Now they go by before the eyes of millions, and every mistake manages to spread across the web before it is corrected.
+= Worse, a correction spreads less well than the mistake. A sensational report of "dozens dead" will be reposted thousands of times; the dull clarification that two people were hurt and both are already home will be read by almost no one. What stays in memory is the first version, not the correct one. Media researchers noticed long ago that a person who once believed a false report goes on partly believing it even after learning of the denial.
+= The first version is especially dangerous when it concerns people. The name of a "suspect" that spread through the channels in the first hour may belong to a person who has nothing to do with the event. He will see the denial, but his neighbors, colleagues and employer will not necessarily see it.
+= Newsrooms have found themselves in a trap. If they wait for confirmation, readers will go to those who do not wait. If they do not wait, they risk their reputation, which is exactly what sets a newsroom apart from an anonymous channel. Social media algorithms only add to the pressure: what rises higher in the feed is what was published earlier and stirs more emotion. Many choose a compromise: they write quickly but with caveats such as "according to preliminary data" or "according to unconfirmed information." The trouble is that the reader scrolling through the feed does not see the caveats. He sees the headline.
+= No one asks the reader to become a journalist. Perhaps the most valuable thing he can teach himself is patience. Not to believe the first version and not to forward it. To wait an hour. The news will be none the worse for it. Rather the opposite: for the first time it will become news.
+* корреспондент — correspondent; очевидец — eyewitness; редактор — editor; взрыв — explosion; задержание — arrest, detention; мессенджер — messaging app; безусловный — unqualified; достижение — achievement; включая — including; редакция — newsroom; разойтись — to spread; исправление — correction; сенсационный — sensational; перепостят — will repost; уточнение — clarification; отчасти — partly; опровержение — denial; подтверждение — confirmation; репутация — reputation; анонимный — anonymous; канал — channel; оговорка — caveat; неподтверждённый — unconfirmed; пролистывающий ленту — scrolling through the feed; заголовок — headline; пересылать — to forward; подозреваемый — suspect; принадлежать — to belong; работодатель — employer; соцсети — social media; усиливать — to add to, increase; эмоция — emotion
+? [main] What is the essay mainly about?
++ Speed and the price paid for it. // Fast news means wrong first versions, weak corrections and newsrooms in a trap.
+~ How news used to reach people. // True, but that is the contrast it starts with.
+- Journalists who invent news. // The author says errors come «не потому, что кто-то лжёт».
+x The decline of messaging apps. // Messaging apps are where news now starts.
+^ Однако у неё есть цена, о которой говорят реже | Первая версия события почти всегда неверна
+? [cause] Why, according to the author, is the first version usually wrong?
++ Nobody knows the facts yet. // «В первые часы никто, включая самих участников, ещё не знает, что произошло».
+~ It is published very quickly. // True, but the reason is that the facts are not yet known.
+- Witnesses tend to lie about what they saw. // «Не потому, что кто-то лжёт».
+x Editors change it on purpose. // Editors are not blamed.
+^ не потому, что кто-то лжёт, а потому, что в первые часы никто, включая самих участников, ещё не знает, что произошло
+? [purpose] Why does the author contrast the «десятках погибших» with the «скучное уточнение»?
++ To show that corrections spread less than errors. // The first is reposted thousands of times, the second read by almost no one.
+~ To give an example of a mistaken report. // True, but the point is how differently the two spread.
+- To show that accidents are less serious than reported. // The example is about how news spreads, not about accidents.
+x To criticize the police for releasing figures late. // The police are not mentioned here.
+^ исправление распространяется хуже ошибки | не прочтёт почти никто
+? [infer] What is the trap the newsrooms are in?
++ Waiting loses readers; not waiting risks their name. // «Читатель уйдёт», or «рискуешь репутацией».
+~ They compete with anonymous channels. // True, but the trap is the choice between two risks.
+- They are forced by law to publish quickly. // No law is mentioned.
+x They have too many reporters. // Staff numbers are not discussed.
+^ Если ждать подтверждения, читатель уйдёт к тем, кто не ждёт | Если не ждать, рискуешь репутацией
+? [infer] Why don't caveats like «по предварительным данным» solve the problem?
++ Readers see only the headline. // «Читатель, пролистывающий ленту, оговорок не видит».
+~ They are only a compromise between speed and accuracy. // True, but the author says why it fails.
+- They make the news sound boring. // The problem is that readers do not see them at all.
+x They are against the law. // No law is mentioned.
+^ Беда в том, что читатель, пролистывающий ленту, оговорок не видит | Он видит заголовок
+? [vocab] What does the author mean by «она впервые станет новостью»?
++ Only then will it be reliable. // An hour lets the first version be corrected: only then is it news in the true sense.
+~ It will be read for the first time. // True in a sense, but the point is that it will finally be reliable.
+- It will become more exciting. // The author promises accuracy, not excitement.
+x It will be shorter. // Length is not discussed.
+^ Скорее наоборот — она впервые станет новостью

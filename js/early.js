@@ -1,6 +1,10 @@
 // Runs before anything else, as a plain script: the page's security policy allows no inline script, so this lives in a file.
 // Paint the saved theme's base colour before anything loads, so there is no flash.
-try{var s=JSON.parse(localStorage.getItem("rc3")||"{}").set||{};document.documentElement.dataset.theme=/^[\w-]{1,40}$/.test(s.theme)?s.theme:"stanczyk";var c=localStorage.getItem("rc3bg");if(c&&/^#[0-9a-f]{3,8}$/i.test(c))document.documentElement.style.setProperty("--bg",c)}catch(e){}
+// The whole palette and the tone (ui.js applyTheme keeps them in rc3bg), so a light painting starts with dark text and its own tab bar;
+// an older rc3bg holds only the colour, and then the theme id comes from the settings.
+try{var R=document.documentElement,c=localStorage.getItem("rc3bg")||"",j=null;if(c.charAt(0)==="{")j=JSON.parse(c);
+  if(j&&j.p){R.dataset.theme=/^[\w-]{1,40}$/.test(j.id)?j.id:"stanczyk";if(j.tone==="light"||j.tone==="dark")R.dataset.tone=j.tone;for(var k in j.p)if(/^--[\w-]{1,20}$/.test(k)&&/^[#\w(),.%\s-]{1,80}$/.test(j.p[k]))R.style.setProperty(k,j.p[k])}
+  else{var s=JSON.parse(localStorage.getItem("rc3")||"{}").set||{};R.dataset.theme=/^[\w-]{1,40}$/.test(s.theme)?s.theme:"stanczyk";if(/^#[0-9a-f]{3,8}$/i.test(c))R.style.setProperty("--bg",c)}}catch(e){}
 // A photo chosen as the app icon (Settings, App icon) goes into the icon links at once: the Home Screen reads them when the app is added.
 try{var p=localStorage.getItem("rc3icon");if(p&&p.length<700000&&/^data:image\/png;base64,[A-Za-z0-9+\/]+=*$/.test(p)){var L=document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]');for(var i=0;i<L.length;i++){L[i].setAttribute("data-orig",L[i].getAttribute("href"));L[i].setAttribute("href",p)}}}catch(e){}
 // If the app has not started after a while, say so instead of spinning forever. main.js sets __rcBoot to 1 when it runs and to 2 once

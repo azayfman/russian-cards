@@ -33,7 +33,7 @@ export const vowelCount = s => { let n = 0; for (const ch of s) if (VOWELS.inclu
 export const fmtN = n => Number(n || 0).toLocaleString('en-US');
 export const fmtDays = d => d < 1 ? '<1d' : d < 30 ? Math.round(d) + 'd' : d < 365 ? (d / 30).toFixed(d < 60 ? 1 : 0) + 'mo' : (d / 365).toFixed(1) + 'y';
 export const fmtSec = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-export const fmtMin = s => { const m = Math.round(s / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+export const fmtMin = s => { const m = Math.round(s / 60); if (s > 0 && m < 1) return '<1 min'; return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
 export const plural = (n, one, many) => n + ' ' + (n === 1 ? one : (many || one + 's'));
 export const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 

@@ -1,8 +1,8 @@
 // Start-up and every tap handler.
-import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, DAYMS, dstart, plain, fmtN } from './util.js';
+import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, DAYMS, dstart, plain, fmtN, plural, norm, headword } from './util.js';
 import { ST, S, META, setExamDate, DEF, save, flush, setS, logDay, resetSettings, restoreNewer, storageFailing, storageUse, persist, persisted, MIRROR } from './store.js';
 import { parseBackup, mergeInto, describe, describeHere, hasProgress, fullState, keepUndo, readUndo, undoLast, resetAllProgress } from './backup.js';
-import { D, CARDS, byL, loadData, deckCards, LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom } from './data.js';
+import { D, CARDS, byL, loadData, deckCards, LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom, loadDict, DICT } from './data.js';
 import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue, weakFirst, lessonQueue } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, ambience, noRuVoice } from './audio.js';
 import { useFreezes, streak, celebQ, checkAch } from './game.js';
@@ -35,6 +35,13 @@ import { examCards } from './views.js';
 import { OR_ACT, orBoot, orExport, orImport, orReset } from './orus.js';
 import { TR_ACT, trHooks, trBusy, trExport, trImport, trReset } from './translate.js';
 
+// What went wrong, kept on this phone (the installed app has no console): the last 20 errors, under Settings, About, to copy.
+const ERRK = 'rc-errors';
+let brT = 0;      // the Cards list redraws once typing pauses
+function noteError(msg, where) { try { const a = JSON.parse(localStorage.getItem(ERRK) || '[]'); a.push([Date.now(), String(msg || '').slice(0, 400), String(where || '').slice(0, 120), window.__VER || '']); localStorage.setItem(ERRK, JSON.stringify(a.slice(-20))); } catch (e) { } }
+window.addEventListener('error', e => noteError((e.error && e.error.stack) || e.message, String(e.filename || '').split('/').pop() + ':' + (e.lineno || '')));
+window.addEventListener('unhandledrejection', e => { const r = e.reason; noteError(r && (r.stack || r.message) || r, 'promise'); });
+const errText = () => { try { return JSON.parse(localStorage.getItem(ERRK) || '[]').map(x => new Date(x[0]).toLocaleString() + ' · ' + (x[3] || 'dev') + ' · ' + x[2] + '\n' + x[1]).join('\n\n'); } catch (e) { return ''; } };
 VIEWS.cards = renderCards; VIEWS.stats = renderStats; VIEWS.set = renderSettings; VIEWS.lab = renderLab;
 labHooks.refresh = refreshView; labHooks.tab = () => TAB;
 trHooks.refresh = refreshView; trHooks.tab = () => TAB;
@@ -46,23 +53,30 @@ function rerun(s) { const m = s.mode, {today, ...o} = s.opts || {}, left = !s.fi
 hooks.restart = () => { const s = SES; if (s) rerun(s); };
 // The few settings that matter to the mode in progress, offered in the session's own menu.
 const MODE_KEYS = { numbers: ['numKind', 'numMax', 'drillN'], cases: ['caseMode', 'caseSet', 'drillN'], agree: ['caseMode', 'caseSet', 'drillN'], past: ['caseMode', 'drillN'], match: ['matchPairs'], blitz: ['blitzSec'], learn: ['mcN', 'mcSame'], listen: ['listenBy', 'mcN'], write: ['typeDir', 'kbd'], test: ['testN'], stress: ['drillN'], spell: ['drillN', 'kbd'], gender: ['drillN'], pairs: ['drillN'], cloze: ['drillN'], build: ['drillN'], dictation: ['drillN', 'rate'], speak: ['drillN'], alphabet: ['drillN'], script: ['mcN', 'drillN'], auto: ['hfFront', 'hfBack', 'hfRepeat', 'hfEn', 'hfLoop'], review: ['typeInReview', 'revealFirst', 'fourBtn'], cards: ['typeInReview', 'revealFirst', 'fourBtn'] };
-hooks.modeOptions = mode => { const keys = MODE_KEYS[mode]; if (!keys) return ''; const all = SECTIONS().flatMap(g => g[2]().filter(Boolean)); return keys.map(k => all.find(r => r.includes(`data-k="${k}"`)) || '').join(''); };
+hooks.modeOptions = mode => { const keys = mode === 'numbers' && ['time', 'clock', 'date', 'age', 'year', 'phone'].includes(S.numKind) ? MODE_KEYS[mode].filter(k => k !== 'numMax') : MODE_KEYS[mode]; if (!keys) return ''; const all = SECTIONS().flatMap(g => g[2]().filter(Boolean)); return keys.map(k => all.find(r => r.includes(`data-k="${k}"`)) || '').join(''); };
 const RESTART_KEYS = new Set(['numKind', 'numMax', 'drillN', 'caseMode', 'caseSet', 'matchPairs', 'blitzSec', 'mcN', 'mcSame', 'listenBy', 'typeDir', 'kbd', 'testN', 'typeInReview', 'revealFirst', 'fourBtn']);
 const TABS = ['home', 'course', 'lab', 'cards', 'stats', 'set'];
+// Each tab keeps its place: coming back to a long list (Cards, Course) lands where it was left. A tap on the open tab goes to the top.
+const TABY = {};
 function showTab(v) {
-  setTab(v); for (const k of TABS) $('#v-' + k).hidden = k !== v; $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); $('.tabbar').style.setProperty('--ti', TABS.indexOf(v));
-  window.scrollTo(0, 0); const el = $('#v-' + v); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; refreshView(); if (v === 'set') offlineRow();
+  if (TAB && TAB !== v) TABY[TAB] = window.scrollY;
+  setTab(v); for (const k of TABS) $('#v-' + k).hidden = k !== v; $$('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); $('.tabbar').style.setProperty('--ti', TABS.indexOf(v));
+  window.scrollTo(0, 0); const el = $('#v-' + v); el.style.animation = 'none'; refreshView(); void el.offsetWidth; el.style.animation = ''; if (v === 'set') offlineRow();      // drawn first: the restart lays out the new view, not the old one
+  if (TABY[v]) window.scrollTo(0, TABY[v]);
 }
 // ----- data moves
 // A backup made: the date shows at once, in the Settings screen and in an open Offline and data section.
 const backedUp = () => { setS('lastBackup', Date.now()); if (TAB === 'set') renderSettings(); refreshSection(); };
+let EXT = '';      // the text the copy fallback holds
 async function doExport(text, filename, title) {
   const bk = /backup/.test(filename);
   try { const f = new File([text], filename, { type: bk ? 'application/json' : /\.ics$/.test(filename) ? 'text/calendar' : 'text/plain' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title }); if (bk) backedUp(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   const standalone = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   if (!standalone) try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/octet-stream' })); a.download = filename; document.body.append(a); a.click(); a.remove(); if (bk) backedUp(); toast('Saved', filename, 'check'); return; } catch (e) { }
   const how = /\.ics$/.test(filename) ? 'This browser cannot hand the event to Calendar. Copy the text into a file named reminder.ics and open it, or add a daily event in Calendar yourself.' : 'Copy this text and keep it somewhere safe, such as a note or an email to yourself.';
-  sheet(`${sheetHead(title)}<p class="note" style="margin:0 0 10px">${how}</p><textarea class="inp" id="exta" style="min-height:220px;font-size:16px;line-height:1.2" readonly></textarea><button class="btn p full" style="margin-top:10px" data-act="copyEx"${bk ? ' data-bk="1"' : ''}>Copy to clipboard</button>`); $('#exta').value = text;      // as a value, not markup: a year's backup parsed as HTML froze the page
+  EXT = text; const big = text.length > 150000;      // a text box with megabytes in it freezes the page while it is laid out: a big one is only copied or saved
+  sheet(`${sheetHead(title)}<p class="note" style="margin:0 0 10px">${how}</p>${big ? `<p class="note" style="margin:0 0 10px">It is large (${(text.length / 1e6).toFixed(1)} million characters), so it is not shown here.</p><a class="btn s full" id="exdl" download="${esc(filename)}">Save it as a file</a>` : '<textarea class="inp" id="exta" style="min-height:220px;font-size:16px;line-height:1.2" readonly></textarea>'}<button class="btn p full" style="margin-top:10px" data-act="copyEx"${bk ? ' data-bk="1"' : ''}>Copy to clipboard</button>`);
+  if (big) { try { $('#exdl').href = URL.createObjectURL(new Blob([text], { type: bk ? 'application/json' : 'text/plain' })); } catch (e) { } } else $('#exta').value = text;      // as a value, not markup: a year's backup parsed as HTML froze the page
 }
 // Import: the file is checked before anything in it is used (backup.js). Merge brings records in one by one; Replace all first shows
 // what goes and what comes, and keeps a copy of this device so the step can be undone.
@@ -116,11 +130,11 @@ function reminderFile() {
 }
 function welcome() {
   sheet(`<div class="sph" style="position:static"><h2 class="ru">Добро́ пожа́ловать</h2></div><p style="margin-bottom:14px;color:var(--mute)">A few quick choices and you are ready. You can change all of them later in Settings.</p>
-  <div class="grp"><div class="row"><span>My current lesson</span><select class="inp" id="wcur">${LESSONS().filter(n => !isCustom(n)).map(n => `<option value="${n}"${n === S.cur ? ' selected' : ''}>${lessonLabel(n)} · ${esc(lessonName(n))}</option>`).join('')}</select></div>
+  <div class="grp"><div class="row"><span>My current lesson</span><select class="inp" id="wcur" aria-label="My current lesson">${LESSONS().filter(n => !isCustom(n)).map(n => `<option value="${n}"${n === S.cur ? ' selected' : ''}>${lessonLabel(n)} · ${esc(lessonName(n))}</option>`).join('')}</select></div>
   <button class="row" id="wknow" data-act="wtog" role="switch" aria-checked="false"><span>I already know the earlier lessons<small>Schedule checkups over the coming weeks. These words count as prior knowledge until tested.</small></span><i class="sw"></i></button>
   <button class="row" id="wverb" data-act="wtog" role="switch" aria-checked="false"><span>Add verb conjugation cards<small>A card for every verb in the lesson, with all its forms</small></span><i class="sw"></i></button>
   <button class="row" id="wamb" data-act="wtog" role="switch" aria-checked="false"><span>Ambient soundscape<small>Fire, wind or birdsong under each painting. Button sounds are on either way</small></span><i class="sw"></i></button>
-  <div class="row"><span>Daily goal<small>Cards per day</small></span><div class="step"><button data-act="step" data-k="goal" data-d="-1" aria-label="Less">−</button><output id="o-goal">${S.goal}</output><button data-act="step" data-k="goal" data-d="1" aria-label="More">+</button></div></div></div>
+  <div class="row"><span>Daily goal<small>Answers per day</small></span><div class="step"><button data-act="step" data-k="goal" data-d="-1" aria-label="Less">−</button><output id="o-goal">${S.goal}</output><button data-act="step" data-k="goal" data-d="1" aria-label="More">+</button></div></div></div>
   <p class="note" style="margin-top:12px">Add the app to your Home Screen (Share, then Add to Home Screen): it then works offline and keeps your progress safer. Progress lives only on this phone, so export a backup now and then (Settings, Offline and data). For listening, add a Russian voice in the phone’s settings.</p>
   <button class="btn p full" style="margin-top:12px" data-act="wgo">Start studying</button>`, () => refreshView());      // only Start studying finishes the welcome
 }
@@ -140,9 +154,12 @@ async function startMode(mode, cards, opts) {
 
 // ----- actions
 const ACT = {
+  errLog() { const t = errText(); sheet(`${sheetHead('Error log')}<p class="note" style="margin:0 0 10px">What went wrong on this phone, newest last. Copy it into a bug report.</p><pre class="panel" style="white-space:pre-wrap;font:12.5px/1.4 var(--fn);-webkit-user-select:text;user-select:text;max-height:50vh;overflow:auto">${esc(t || 'Nothing noted.')}</pre><div class="frow" style="margin-top:10px"><button class="btn s" data-act="errClear">Clear</button><button class="btn p" data-act="errCopy">Copy</button></div>`); },
+  errCopy() { try { navigator.clipboard.writeText(errText()).then(() => toast('Copied', '', 'check'), () => toast('It could not be copied', '', 'info')); } catch (e) { } },
+  errClear() { try { localStorage.removeItem(ERRK); } catch (e) { } closeSheet(); if (TAB === 'set') renderSettings(); },
   syncDevices() { syncSheet(async state => { const p = parseBackup(state); if (!p.j) throw Error(p.error === 'newer' ? 'The other device runs a newer version of the app. Update this one first.' : 'The other device sent data this app cannot read.'); const out = await mergeInto(p.j); refreshView(); return out; }); },
   globalSearch: openSearch,
-  focusMode(){setS('focusMode',!S.focusMode);applyTheme(true);applySettings();refreshView();toast(S.focusMode?'Focus on':'Focus off',S.focusMode?'No painting motion, interface sounds or pop-ups while you study':'Painting, sounds and celebrations are back');},
+  focusMode(){setS('focusMode',!S.focusMode);applyTheme();applySettings();refreshView();toast(S.focusMode?'Focus on':'Focus off',S.focusMode?'No painting motion, interface sounds or pop-ups while you study':'Painting, sounds and celebrations are back');},
   tab(el) { if (TAB === el.dataset.v) { window.scrollTo({ top: 0, behavior: noMotion() ? 'auto' : 'smooth' }); return; } showTab(el.dataset.v); sfx('tab'); hap(); },
   ...GALLERY_ACT,
   themes() { themeSheet(refreshView); }, art() { artSheet(); },
@@ -166,11 +183,10 @@ const ACT = {
   phRow(el) { el.classList.toggle('open'); sfx('tap'); },
   lMode(el) { const ls = lessonSel(+el.dataset.n), m = el.dataset.m; let cs = (m === 'verbs' ? deckCards({ lessons: ls, types: { v: false, c: true, f: false } }) : deckCards({ lessons: ls, types: { v: true, c: false, f: false } })).filter(awake); const all = cs, size = ['learn', 'write', 'listen'].includes(m) ? S.sessionSize : m === 'verbs' ? S.drillN || 15 : 200, draw = () => shuffle(all.filter(awake)).slice(0, size); closeSheets(); startMode(m, m === 'cards' ? cs : draw(), m === 'cards' ? { lesson: +el.dataset.n } : { lesson: +el.dataset.n, src: draw }); },      // a quiz round is a session's size; Again draws the next one from the lesson
   lTest(el) { const n = +el.dataset.n, cs = examCards(n); closeSheets(); startSession('test', cs, { lesson: n }); },      // the count follows Questions in the test's own menu
-  lDeck(el) { const ls = lessonSel(+el.dataset.n), set = new Set(S.lessons), all = ls.every(x => set.has(x)); ls.forEach(x => all ? set.delete(x) : set.add(x)); S.lessons = [...set]; save(); el.classList.toggle('on', !all); sfx(all ? 'off' : 'on'); hap(); },
-  lCur(el) { const n = +el.dataset.n; if (S.cur === n) return; const ls = lessonSel(n).filter(x => !S.lessons.includes(x)); S.lessons.push(...ls); setS('cur', n); el.classList.add('on'); sfx('on'); hap(); toast('Current lesson set', 'Lesson ' + lessonLabel(n) + (ls.length ? ', now in your deck too' : ''), 'check'); },      // new words come from the deck, so the current lesson joins it
+  lDeck(el) { const ls = lessonSel(+el.dataset.n), set = new Set(S.lessons), all = ls.every(x => set.has(x)); ls.forEach(x => all ? set.delete(x) : set.add(x)); S.lessons = [...set]; save(); el.classList.toggle('on', !all); refreshView(); sfx(all ? 'off' : 'on'); hap(); },
+  lCur(el) { const n = +el.dataset.n; if (S.cur === n) return; const ls = lessonSel(n).filter(x => !S.lessons.includes(x)); S.lessons.push(...ls); setS('cur', n); el.classList.add('on'); const dk = $('#spc [data-act=lDeck][data-n="' + n + '"]'); if (dk) dk.classList.add('on'); refreshView(); sfx('on'); hap(); toast('Current lesson set', 'Lesson ' + lessonLabel(n) + (ls.length ? ', now in your deck too' : ''), 'check'); },      // new words come from the deck, so the current lesson joins it
   custom() { customSheet(); },
   homeTab(el) { setS('homeTab', el.dataset.v); sfx('seg'); hap(); const y = scrollY; renderHome(); window.scrollTo(0, y); },
-  examCram(el) { const n = +el.dataset.n, cs = weakFirst(examCards(n)).slice(0, 30); if (!cs.length) return; closeSheets(); startSession('cards', cs, { lesson: n }); },
   examClear(el) { setExamDate(el.dataset.n,''); sfx('off'); if (sheetOpen()) lessonHub(+el.dataset.n); else refreshView(); },
   cstudy(el) { const k = el.dataset.q; let cs; if (k === 'cram') cs = shuffle(deckCards({ lessons: [S.cur], types: { v: true, c: false, f: false } }).filter(awake)); else if (k === 'preview') cs = reviewQueue().nw.concat(deckCards().filter(c => stat(c.id) === 'new' && awake(c))).filter((c, i, a) => a.indexOf(c) === i).slice(0, 30); else cs = customQueue(k); if (!cs.length) { toast('Nothing to study there', '', 'info'); sfx('err'); return; } closeSheets(); startSession(k === 'ahead' ? 'review' : 'cards', cs.slice(0, 100), k === 'preview' ? { noSrs: true } : k === 'ahead' ? { src: () => customQueue('ahead').slice(0, 100) } : {}); },
   // session
@@ -179,7 +195,7 @@ const ACT = {
   qStress() { setS('stress', !S.stress); applySettings(); updStressBtn(); sfx(S.stress ? 'on' : 'off'); hap(); toast(S.stress ? 'Stress marks on' : 'Stress marks off', S.stress ? 'The stressed vowel is marked' : ''); },
   sesMenu() { sesMenu(); }, restart() { closeSheets(); hooks.restart(); }, endNow() { closeSheets(); quitSession(); },
   again() { const s = SES; if (!s) return; if (s.mode === 'match' && !s.fin) return MODES.match.show(); rerun(s); },
-  redo() { const cs = [...SES.missed.values()].filter(c => CARDS[c.id]), m = ['review', 'test', 'blitz', 'match', 'auto'].includes(SES.mode) || MODES[SES.mode].noCards ? 'cards' : SES.mode, { today, src, n, ...o } = SES.opts || {}; closeSession(); if (cs.length) startMode(m, shuffle(cs), o); },      // a preview stays out of the schedule
+  redo() { const sent = ['cloze', 'build', 'dictation'].includes(SES.mode), cs = [...SES.missed.values()].filter(c => sent ? c && c.t === 's' && c.s : CARDS[c.id]), m = sent ? SES.mode : ['review', 'test', 'blitz', 'match', 'auto'].includes(SES.mode) || MODES[SES.mode].noCards ? 'cards' : SES.mode, { today, src, n, ...o } = SES.opts || {}; closeSession(); if (cs.length) startMode(m, shuffle(cs), o); },      // a preview stays out of the schedule
   pick(el) { pick(+el.dataset.i); }, cont() { const s = SES; if (s && s.go) { const g = s.go; s.go = null; sfx('tap'); g(); } }, check() { checkWrite(false); }, skip() { checkWrite(true); }, hint() { hint(); },
   override() { const s = SES, q = s && s.cur; if (!q || !q.done || !q.base) return; if (!undoCore()) return; s.tries[q.base.id] = Math.max(0, (s.tries[q.base.id] || 1) - 1); const r = $('#res'); if (r) r.innerHTML = '<div class="res ok"><b>Counted as correct</b></div>'; const i = $('#tin'); if (i) i.className = 'tin ok' + (q.ruAns ? ' ru' : ''); afterAnswer(q, true, { typed: true, xp: 12, stay: true }); },
   kb(el) { kbPress(el.dataset.k); }, mt(el) { matchTap(+el.dataset.i); }, tf(el) { blitzAns(el.dataset.v === '1'); }, ttf(el) { testTF(el.dataset.v === '1'); },
@@ -194,10 +210,14 @@ const ACT = {
   cdue(el) { reschedule(el.dataset.id, +el.dataset.d); toast(+el.dataset.d ? 'Moved a week out' : 'Due today', '', 'clock'); sfx('seg'); openCard(el.dataset.id, true); },
   cedit(el) { addCardSheet(el.dataset.id); }, cdel(el) { confirmTap(el, () => { deleteCustom(el.dataset.id); closeSheet(); toast('Card deleted'); }); },
   brMore() { BR.limit += 100; brRows(); }, brSort(el) { BR.sort = el.dataset.v; BR.limit = 60; $$('[data-act=brSort]').forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); }); sfx('seg'); hap(); brRows(); }, addCard() { addCardSheet(); }, brBulk() { bulkSheet(); },
-  addOne() { if (!$('#acr').value.trim() || !$('#ace').value.trim()) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } const d = deckChoice(); if (d == null) return; const u = newCustom($('#acr').value, $('#ace').value, d, $('#acx').value, $('#acxe').value); if (!u) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } save(); $('#acr').value = $('#ace').value = $('#acx').value = $('#acxe').value = ''; toast('Card added', 'It is in “' + lessonName(d) + '”', 'check'); sfx('pop'); announce(checkAch(false)); try { $('#acr').focus(); } catch (e) { } },
+  addOne() { if (!$('#acr').value.trim() || !$('#ace').value.trim()) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } const d = deckChoice(); if (d == null) return;
+    // custom-cards#5: a word that is already a card (the course's or one of yours) is named first; a second tap adds it anyway
+    const key = norm(headword($('#acr').value.replace(/['’`]/g, ''))), btn = $('#spc [data-act=addOne]');
+    if (key && !(btn && +btn.dataset.dup > Date.now())) { const twin = Object.values(CARDS).find(c => c.t === 'v' && norm(headword(c.ru)) === key); if (twin) { if (btn) btn.dataset.dup = Date.now() + 6000; toast('Already a card: ' + plain(twin.ru) + ' (' + (twin.custom ? 'yours' : 'Lesson ' + lessonLabel(twin.n)) + ')', twin.en + ' · Tap Add card again to add yours anyway', 'info'); sfx('err'); return; } }
+    const u = newCustom($('#acr').value, $('#ace').value, d, $('#acx').value, $('#acxe').value); if (!u) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } save(); $('#acr').value = $('#ace').value = $('#acx').value = $('#acxe').value = ''; toast('Card added', 'It is in “' + lessonName(d) + '”', 'check'); sfx('pop'); announce(checkAch(false)); try { $('#acr').focus(); } catch (e) { } },
   saveEdit(el) { if (!$('#acr').value.trim() || !$('#ace').value.trim()) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } const d = deckChoice(); if (d == null) return; if (!editCustom(el.dataset.id, $('#acr').value, $('#ace').value, d, $('#acx').value, $('#acxe').value)) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } closeSheet(); toast('Card saved', '', 'check'); sfx('good'); },
   addBulk() { if (!parseLines($('#acb').value).length) { toast('No lines to add', 'Use: русский = english', 'info'); sfx('err'); return; } const d = deckChoice(); if (d == null) return; let n = 0; for (const [a, b] of parseLines($('#acb').value)) if (newCustom(a, b, d)) n++; if (!n) { toast('No lines to add', 'Use: русский = english', 'info'); sfx('err'); return; } save(); closeSheet(); toast(n + ' card' + (n > 1 ? 's' : '') + ' added', 'They are in “' + lessonName(d) + '”', 'check'); sfx('done'); announce(checkAch(false)); },
-  addFile() { const f = $('#acf').files[0]; if (!f) { toast('Choose a file first', '', 'info'); return; } if (f.size > 1e6) { toast('That file is too large', 'Up to 1 MB, about 20,000 cards', 'info'); sfx('err'); return; } const d = deckChoice(); if (d == null) return; f.text().then(t => { let n = 0; for (const [a, b] of parseLines(t)) if (newCustom(a, b, d)) n++; if (!n) { toast('No cards found in that file', 'One card per line: Russian, tab, English', 'info'); sfx('err'); return; } save(); closeSheet(); toast(n + ' cards imported', 'They are in “' + lessonName(d) + '”', 'check'); sfx('done'); announce(checkAch(false)); }); },
+  addFile() { const f = $('#acf').files[0]; if (!f) { toast('Choose a file first', '', 'info'); return; } if (f.size > 1e6) { toast('That file is too large', 'Up to 1 MB, about 20,000 cards', 'info'); sfx('err'); return; } const d = deckChoice(); if (d == null) return; f.text().then(t => { let n = 0; for (const [a, b] of parseLines(t)) if (newCustom(a, b, d)) n++; if (!n) { toast('No cards found in that file', 'One card per line: Russian, tab, English', 'info'); sfx('err'); return; } save(); closeSheet(); toast(plural(n, 'card') + ' imported', 'They are in “' + lessonName(d) + '”', 'check'); sfx('done'); announce(checkAch(false)); }); },
   bulk(el) {
     const b = el.dataset.b, cs = brList(), ids = cs.map(c => c.id), run = () => {
       if (b === 'study') { closeSheets(); return startSession('cards', cs.slice(0, 200)); } if (b === 'test') { closeSheets(); return startSession('test', cs.filter(c => c.t !== 'f')); }
@@ -216,18 +236,18 @@ const ACT = {
   step(el) { const k = el.dataset.k, sp = SPEC[k] || [1, 300, 1], v = clamp(S[k] + (+el.dataset.d) * sp[2], sp[0], sp[1]); if (v === S[k]) { hap('bad'); sfx('err'); return; } setS(k, v); if (SES && !SES.fin && RESTART_KEYS.has(k)) SES.restartOnClose = true; $$('#o-' + k).forEach(o => o.textContent = stepTxt(k, sp, v)); sfx('step'); hap(); },
   setSec(el) { sectionSheet(+el.dataset.i); offlineRow(); },
   testVoice() { speak('Здра́вствуйте! Как дела́?', { force: true, tts: true }); if (noRuVoice()) toast('No Russian voice found', 'Add one in Settings → Accessibility → Spoken Content → Voices', 'info'); },
-  testSounds() { const seq = ['tap', 'on', 'off', 'flip', 'good', 'easy', 'hard', 'again', 'wrong', 'pop', 'combo', 'ach', 'done']; seq.forEach((n, i) => setTimeout(() => sfx(n, i), i * 520)); },
+  testSounds() { if (S.focusMode) { toast('Focus mode is on', 'It mutes the interface sounds', 'info'); return; } if (!S.sfx) { toast('Sound is off', 'Turn on Sound above', 'info'); return; } if (Date.now() < (ACT.testSounds.until || 0)) return; ACT.testSounds.until = Date.now() + 13 * 520; const seq = ['tap', 'on', 'off', 'flip', 'good', 'easy', 'hard', 'again', 'wrong', 'pop', 'combo', 'ach', 'done']; seq.forEach((n, i) => setTimeout(() => sfx(n, i), i * 520)); },
   audioCredits() { creditsSheet(); },
-  markBefore(el) { confirmTap(el, async () => { await keepUndo('Before marking earlier lessons as known'); const ids = earlier(); markKnown(ids, true); toast(ids.length + ' words marked as known', 'Lessons before ' + lessonLabel(S.cur), 'check'); sfx('done'); }); },
+  markBefore(el) { confirmTap(el, async () => { await keepUndo('Before marking earlier lessons as known'); const ids = earlier(); markKnown(ids, true); toast(plural(ids.length, 'word') + ' marked as known', 'Lessons before ' + lessonLabel(S.cur), 'check'); sfx('done'); }); },
   async export() { const d = await fullState(); if (d.revlog === null) toast('The review history could not be read', 'The backup holds everything else', 'info'); doExport(JSON.stringify(d), 'russian-cards-backup-' + dkey() + '.json', 'Backup'); },
   exportDeck() { doExport(asText(deckCards({ types: { v: true, c: false, f: false } })), 'russian-deck.txt', 'Deck as text'); },
-  copyEx(el) { const t = $('#exta'), bk = !!el.dataset.bk; try { navigator.clipboard.writeText(t.value).then(() => { if (bk) backedUp(); toast('Copied', bk ? 'Paste it somewhere outside this phone' : '', 'check'); }, () => { t.select(); toast('Select all and copy', '', 'info'); }); } catch (e) { t.select(); } },
+  copyEx(el) { const t = $('#exta'), bk = !!el.dataset.bk, no = () => { if (t) { t.select(); toast('Select all and copy', '', 'info'); } else toast('It could not be copied', 'Use Save it as a file', 'info'); }; try { navigator.clipboard.writeText(t ? t.value : EXT).then(() => { if (bk) backedUp(); toast('Copied', bk ? 'Paste it somewhere outside this phone' : '', 'check'); }, no); } catch (e) { no(); } },
   async import() { const u = await readUndo(); sheet(`${sheetHead('Import a backup')}<input type="file" id="impf" accept=".json,application/json,text/plain" class="inp" style="padding:10px"><div class="mod">Or paste the backup text</div><textarea class="inp" id="impt" style="min-height:140px"></textarea><div class="frow" style="margin-top:10px"><button class="btn s" data-act="impGo" data-r="1">Replace all…</button><button class="btn p" data-act="impGo">Merge</button></div><p class="note">Merge adds the backup to what is here: each card keeps the schedule with the most real reviews behind it, and the latest note, star and flag from either side. On a phone with no progress yet it also takes the backup’s settings. Replace all makes this phone hold the backup and nothing else; it asks first.</p>${u ? `<div class="grp"><button class="row" data-act="undoGo"><i class="lead">${ic('undo')}</i><span>Undo: put back the copy from ${esc(new Date(u.at).toLocaleString())}<small>${esc(u.label || 'Kept before the last replace or reset')}</small></span></button></div>` : ''}`, null, { push: sheetOpen() }); },
   impGo(el) { const f = $('#impf').files[0], r = !!el.dataset.r; if (f) f.text().then(t => importData(t, r), () => { toast('That file could not be read', '', 'info'); sfx('err'); }); else importData($('#impt').value, r); },
   resetDeck(el) { confirmTap(el, async () => { await keepUndo('Before resetting the deck'); const d = S.dedupe; S.dedupe = false; let ids; try { ids = deckCards().map(c => c.id); } finally { S.dedupe = d; } resetCards(ids); const ev = evidence(); for (const id of ids) delete ev.cards[id]; toast('Deck progress reset', 'Undo it under Import a backup'); refreshView(); }); },
   resetAll() { const a = describeHere(); dangerSheet('Reset all progress?', `<p class="note">This erases every card schedule (${esc(what(a))}), the review history, XP, streak, achievements, the Dictionary and Translation progress and Texts progress. Notes, stars, flags, suspensions, your own cards and your settings stay. Other devices that sync with this one reset too.</p>`, 'Reset everything', 'Before Reset all progress', async () => { await resetAllProgress(); refreshView(); return 'All progress reset'; }); },
   dangerGo, undoGo, exportNow() { closeModal(); ACT.export(); },
-  resetSet(el) { confirmTap(el, () => { resetSettings(['lessons', 'types', 'cur', 'seen', 'lastBackup', 'exams', 'status', 'revAll', 'extras', 'subs', 'dedupe', 'labL', 'labCur', 'labScope', 'trL', 'trScope', 'theme', 'themeFavorites', 'voice', 'remindAt', 'todayMin', 'backupNag']); applyTheme(true); applySettings(); refreshView(); refreshSection(); toast('Settings restored'); }); },
+  resetSet(el) { confirmTap(el, () => { resetSettings(['lessons', 'types', 'cur', 'seen', 'lastBackup', 'exams', 'status', 'revAll', 'extras', 'news', 'subs', 'dedupe', 'labL', 'labCur', 'labScope', 'trL', 'trScope', 'theme', 'themeFavorites', 'voice', 'remindAt', 'todayMin', 'backupNag']); applyTheme(true); applySettings(); refreshView(); refreshSection(); toast('Settings restored'); }); },
   async offline(el) {
     if (el.disabled) return;
     el.disabled=true;
@@ -262,10 +282,10 @@ todayHooks.refresh = () => { if (TAB === 'home' && !SES && !labBusy() && !trBusy
 function onSet(k) {
   if (k.startsWith('lab')) labOnSet(k);
   if (SES && !SES.fin && RESTART_KEYS.has(k)) SES.restartOnClose = true;
-  if (k === 'focusMode' || k === 'theme' || k === 'accent' || k === 'highContrast') applyTheme(true); applySettings();
+  if (k === 'focusMode' || k === 'theme' || k === 'accent' || k === 'highContrast') applyTheme(k === 'theme'); applySettings();      // only a new painting reloads its textures
   if (k === 'stress' || k === 'stressTint') updStressBtn(); if (k === 'haptics') hap('ok'); if (k === 'confetti' && S.confetti) confetti(60);
   if (k === 'fxTilt') setTilt(S.fxTilt); if (k === 'ambience' || k === 'sfx') ambience();
-  if (['algo', 'srs', 'fx', 'accent', 'cardStyle', 'theme', 'themeRotate', 'sfx', 'ambience', 'tts', 'autoAdv'].includes(k)) { if (refreshSection()) offlineRow(); else if (TAB === 'set' && !sheetOpen()) settingsSearch($('#setq') ? $('#setq').value : ''); }
+  if (['algo', 'srs', 'fx', 'accent', 'cardStyle', 'theme', 'themeRotate', 'sfx', 'ambience', 'tts', 'autoAdv', 'fourBtn', 'focusMode'].includes(k)) { if (refreshSection()) offlineRow(); else if (TAB === 'set' && !sheetOpen()) settingsSearch($('#setq') ? $('#setq').value : ''); }
   if (sheetOpen() && $('#spc [data-act=dq]')) deckUpd();
   if (SES && !SES.fin && ['dir', 'textSize', 'notes', 'stress', 'showTimer'].includes(k) && (SES.mode === 'review' || SES.mode === 'cards') && k === 'dir') { SES.q.forEach(c => delete c._d); showCur(); }
 }
@@ -281,9 +301,9 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
-  if (t.id === 'brq') { BR.q = t.value; BR.limit = 60; brRows(); }
+  if (t.id === 'brq') { BR.q = t.value; BR.limit = 60; clearTimeout(brT); brT = setTimeout(brRows, 110); if (!DICT && /[а-яё]/i.test(t.value)) loadDict().then(() => { if (TAB === 'cards' && BR.q.trim()) brRows(); }).catch(() => { }); }      // книги, детской: the noun and adjective forms come with the dictionary
   else if (t.id === 'setq') settingsSearch(t.value);
-  else if (t.type === 'range' && t.dataset.k) { const k = t.dataset.k, v = +t.value; setS(k, v); const o = $('#o-' + k); if (o && SPEC[k]) o.textContent = SPEC[k][3](v); if (k === 'vol') sfx('slide'); if (['scrim', 'fxIntensity', 'fxDensity', 'ambVol'].includes(k)) { applySettings(); } }
+  else if (t.type === 'range' && t.dataset.k) { const k = t.dataset.k, v = +t.value; setS(k, v); const o = $('#o-' + k); if (o && SPEC[k]) { o.textContent = SPEC[k][3](v); t.setAttribute('aria-valuetext', o.textContent); } if (k === 'vol') sfx('slide'); if (['scrim', 'fxIntensity', 'fxDensity', 'ambVol'].includes(k)) { applySettings(); } }
   else if (t.id === 'cnote') { clearTimeout(t._t); t._t = setTimeout(() => patchCard(t.dataset.id, { no: t.value.trim() || null }), 400); }
   else if (t.classList.contains('tin') && !t.readOnly) sfx('key');
 });
@@ -303,7 +323,7 @@ document.addEventListener('keydown', e => {
   if (k === 'Enter') { if (s.go) { e.preventDefault(); return ACT.cont(); } if (inField && e.target.classList.contains('cji')) { e.preventDefault(); const a = $$('.cji', sbody), i = a.indexOf(e.target); if (i < a.length - 1) a[i + 1].focus(); else checkWrite(false); return; } if (inField && e.target.id === 'tin') { e.preventDefault(); return (s.mode === 'review' || s.mode === 'cards') ? typeCheck() : checkWrite(false); } }
   if (inField || !S.keys || e.metaKey || e.ctrlKey || e.altKey) return; if (s.fin) return; const m = s.mode;
   if ((k === ' ' || k === 'Enter') && e.target.closest && e.target.closest('button,a,select,[role=button],[role=switch]')) return;
-  if (m === 'review' || m === 'cards') { if (k === ' ' || k === 'Enter') { e.preventDefault(); flipCard(); } else if (k >= '1' && k <= '4') gradeCard(S.fourBtn ? +k : (k === '1' ? 1 : 3)); else if (k === 'ArrowRight') gradeCard(3); else if (k === 'ArrowLeft') gradeCard(1); else if (k === 'ArrowUp') { e.preventDefault(); gradeCard(4); } else if (k === 'ArrowDown') { e.preventDefault(); gradeCard(2); } else if (k === 'u' || k === 'U' || k === 'г' || k === 'Backspace') { e.preventDefault(); undo(); } else if (k === 's' || k === 'S') ACT.star(); else if (k === 'p' || k === 'P') speak(sayOf(s.q[s.pos]), { force: true }); }
+  if (m === 'review' || m === 'cards') { if (k === ' ' || k === 'Enter') { e.preventDefault(); flipCard(); } else if (k >= '1' && k <= '4') gradeCard(S.fourBtn ? +k : (k === '1' ? 1 : 3)); else if (k === 'ArrowRight') gradeCard(3); else if (k === 'ArrowLeft') gradeCard(1); else if (k === 'ArrowUp' && S.fourBtn) { e.preventDefault(); gradeCard(4); } else if (k === 'ArrowDown' && S.fourBtn) { e.preventDefault(); gradeCard(2); } else if (k === 'u' || k === 'U' || k === 'г' || k === 'Backspace') { e.preventDefault(); undo(); } else if (k === 's' || k === 'S') ACT.star(); else if (k === 'p' || k === 'P') speak(sayOf(s.q[s.pos]), { force: true }); }
   else if (m === 'blitz') { if (k === 'ArrowLeft') blitzAns(false); if (k === 'ArrowRight') blitzAns(true); }
   else if (m === 'auto' && k === ' ') { e.preventDefault(); ACT.hfPlay(); }
   else if (s.cur && s.cur.tf) { if (k === 'ArrowLeft') testTF(false); if (k === 'ArrowRight') testTF(true); }
@@ -366,12 +386,12 @@ async function boot() {
   if (late) assets.then(a => { if (a && a.themes && !a.themes.includes(currentTheme().id)) { applyTheme(true); applySettings(); } });
   try { await loadData(); } catch (e) { window.__rcBoot = 2; $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
   try { await orBoot(); } catch (e) { }
-  if (!LESSONS().includes(S.cur)) S.cur = 18; S.lessons = S.lessons.filter(n => byL[n] || isCustom(n));
+  if (!LESSONS().includes(S.cur)) S.cur = 18; S.lessons = (Array.isArray(S.lessons) ? S.lessons : [S.cur]).filter(n => byL[n] || isCustom(n));
   const used = useFreezes(); if (used) celebQ.push({ froze: used, st: streak() });
   let tab = 'home'; try { const t = sessionStorage.getItem('rc-tab'); sessionStorage.removeItem('rc-tab'); if (TABS.includes(t)) tab = t; } catch (e) { }
   showTab(tab); window.__rcBoot = 2; offlineRow(); prepSentences().catch(() => { });
   if (!S.seen && !Object.keys(ST.cards).length) welcome(); else { if (!S.seen) setS('seen', 1); if (celebQ.length) setTimeout(showCeleb, 600); }
-  if (S.fxTilt) enableTilt(true).then(ok => { if (ok) return; let tries = 0; const again = () => { if (!S.fxTilt || ++tries > 3) return document.removeEventListener('click', again); enableTilt(true).then(ok2 => { if (ok2) document.removeEventListener('click', again); }); }; document.addEventListener('click', again); });
+  if (S.fxTilt) enableTilt(true).then(ok => { if (ok) return; let tries = 0; const again = () => { if (!$('#ses').hidden || !$('#lab').hidden) return; if (!S.fxTilt || ++tries > 3) return document.removeEventListener('click', again); /* never over an answer: the system prompt waits for a tap outside a session */ enableTilt(true).then(ok2 => { if (ok2) document.removeEventListener('click', again); }); }; document.addEventListener('click', again); });
   // What start-up found in storage: progress brought back from the second copy, or saved data it could not use.
   if (rs.issue === 'newer') modal(`<div class="insig">${ic('download')}</div><h2>A newer version saved your progress</h2><p>This copy of the app is older, so it will not save anything, to keep that progress safe. Connect to the internet and reopen the app to update it.</p><button class="btn p full" data-act="reboot">Reload</button>`);
   else if (rs.how === 'empty' || rs.how === 'damaged') toast('Progress brought back', 'From the second copy kept on this phone', 'shield');

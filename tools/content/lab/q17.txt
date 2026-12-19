@@ -21,7 +21,7 @@ x The friend came over and they cooked together.
 ? How much did Anton pay?
 + 550 rubles.
 ~ Half of the bill.
-- 500 rubles.
+- About 500 rubles.
 x 1,100 rubles.
 ! Two pizzas are 800, three juices 300, so the bill is 1,100 and half of it is 550. "Half of the bill" is true but the figures are all there.
 
@@ -56,7 +56,7 @@ x He thinks the meal was worth the money.
 = Grandmother put too much salt in the soup, and it could not be eaten.
 ? What does «нельзя» mean here?
 + The soup was impossible to eat.
-~ The soup did not taste good.
+~ The soup did not taste good at all.
 - Grandmother would not let anyone eat the soup.
 x The soup needed more salt.
 ! «Нельзя» can mean "forbidden" or "impossible". The cause given, too much salt, makes it "impossible". "Did not taste good" is true but weaker than what is said.
@@ -65,7 +65,7 @@ x The soup needed more salt.
 = Mom gave Lena a list and money and said: "Buy everything that is written here, and if there is no butter in the store, get it at the market."
 ? What is Lena to get at the market?
 + The butter, if the store has none.
-~ Something from the shopping list.
+~ Something from the shopping list, perhaps.
 - Everything that is written on the list.
 x The money.
 ! «Его» points back to «масла» in the same sentence. The market is only the fallback for that one item; everything else comes from the store.
@@ -121,7 +121,7 @@ x Nothing.
 + Tea, because there is no coffee left.
 ~ The guest will get something to drink.
 - The guest asked for coffee.
-x There is neither tea nor coffee.
+x There is neither tea nor coffee left today.
 ! «Тогда чай» gives the choice and «кофе у нас закончился» the reason: the question was a formality.
 
 [cause] Бабушка не ест в ресторанах не потому, что там дорого. Она говорит, что дома вкуснее.
@@ -130,13 +130,13 @@ x There is neither tea nor coffee.
 + She thinks home cooking tastes better.
 ~ She prefers eating at home.
 - Restaurants cost too much for a pensioner.
-x She cannot walk far.
+x She cannot walk as far as the restaurants.
 ! «Не потому, что там дорого» removes the money reason; her own reason follows.
 
 [infer] В магазине «Продукты» свежий хлеб привозят в семь утра и в четыре часа дня. К вечеру его уже нет.
 = At the Produkty store fresh bread is delivered at seven in the morning and at four in the afternoon. By evening there is none left.
 ? Someone finishes work at three. When should he go for fresh bread?
-+ Soon after four, when the second delivery arrives.
++ Soon after four.
 ~ In the afternoon, not in the evening.
 - At seven in the evening.
 x At any time he likes: there is always fresh bread there.
@@ -165,7 +165,7 @@ x The guest has not tried the cake.
 ? What did Mom begin to cook straight away?
 + The chicken.
 ~ Something from the store.
-- The cheese.
+- The cheese she bought.
 x Nothing: everything went into the refrigerator.
 ! «Его» is masculine, like «сыр», and went into the refrigerator; «её» is feminine, like «курица».
 
@@ -173,7 +173,7 @@ x Nothing: everything went into the refrigerator.
 = Don't buy milk: we still have some. Better buy a little cheese and bread.
 ? What should be bought?
 + Some cheese and bread, but no milk.
-~ A couple of things for the house.
+~ A couple of things for the house today.
 - Milk and cheese, but no bread this time.
 x Only milk.
 ! «Не покупай молоко» forbids the milk; «купи лучше» names what is wanted instead.

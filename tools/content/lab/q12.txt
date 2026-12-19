@@ -21,16 +21,16 @@ x The airport is close.
 ? Why can the speaker not go to the station?
 + His brother has the car.
 ~ He has no transport just now.
-- He does not want to go.
-x The station is closed.
+- He does not really want to go.
+x The station is closed for the night.
 ! «Хочу… но не могу» separates wish from possibility, and the colon gives the obstacle.
 
 [detail] — Где находится библиотека? — Вот банк. Библиотека справа, а парк слева.
 = "Where is the library?" "Here is the bank. The library is on the right, and the park is on the left."
 ? Where is the library?
 + To the right of the bank.
-~ Next to the bank.
-- To the left of the bank.
+~ Next to the bank, on one side of it.
+- To the left of the bank, where the park is.
 x In the park.
 ! «Справа» puts the library on one side of the bank, and «слева» the park on the other.
 
@@ -40,7 +40,7 @@ x In the park.
 + She enjoys a walk in the evening.
 ~ She prefers it.
 - The metro does not run in the evening.
-x She lives next door to her work.
+x She lives right next door to her work.
 ! The reason follows the colon. If she lived next door she would not need the metro in the morning.
 
 [detail] Наш город стоит на реке. На одном берегу — старый город, на другом — новые дома и аэропорт.
@@ -56,7 +56,7 @@ x Far from the river, on the same side as the old town and the station.
 = "How do I get to the station?" "You can take the streetcar or the subway. The streetcar takes an hour, and the subway twenty minutes."
 ? How much faster is the subway?
 + Forty minutes faster.
-~ A good deal faster.
+~ A good deal faster than the tram.
 - Twenty minutes faster.
 x An hour faster.
 ! An hour is sixty minutes; sixty minus twenty is forty. Twenty is the subway's own time.
@@ -64,7 +64,7 @@ x An hour faster.
 [ref] Мой брат ездит на работу на трамвае, а сестра — на троллейбусе. Она живёт далеко, он — близко.
 = My brother rides to work on the streetcar, and my sister on the trolley bus. She lives far away, he close by.
 ? Who lives far away?
-+ The sister, who takes the trolley bus.
++ The sister.
 ~ Someone who rides to work.
 - The brother, who takes the streetcar.
 x Neither of them.

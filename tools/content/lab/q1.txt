@@ -13,7 +13,7 @@ x There is no map.
 + Cadet Ivanov.
 ~ A cadet.
 - Cadet Petrova.
-x Both cadets.
+x Both cadets, here at home.
 ! «Он» can only be «курсант Иванов»; «она», Petrova, is «тут».
 
 [detail] Это класс. Тут стол, стул и доска. Окно тут, а карта там.
@@ -39,7 +39,7 @@ x Neither of them.
 ? Who is over there?
 + Seaman Oleg.
 ~ A man in the navy.
-- Cadet Nina.
+- Cadet Nina, over there.
 x Nobody is there.
 ! «Там матрос Олег» answers «А кто там?». Nina is «это», the one right here.
 
@@ -49,7 +49,7 @@ x Nobody is there.
 + In the classroom, over there.
 ~ Not in this room.
 - Here, in the room with the table.
-x There is no screen at all.
+x There is no screen in it at all.
 ! «А доска и экран там: там класс» puts the screen with the board, in the classroom.
 
 [ref] Это солдат, а это танкист. Он тут, а солдат там.

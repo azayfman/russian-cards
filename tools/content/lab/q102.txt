@@ -4,7 +4,7 @@
 + Forty-seven.
 ~ Younger than her husband.
 - Fifty.
-x Twenty-two.
+x Twenty-two, as on their wedding day.
 ! She was twenty-two at the wedding; twenty-five years later she is forty-seven. Fifty is her husband's age.
 
 [infer] На вопрос, в чём секрет сорока лет брака, дед ответил: «Мы никогда не хотели развестись в один и тот же день».
@@ -19,7 +19,7 @@ x They are planning to divorce.
 [cause] Они живут вместе десять лет и брак не регистрируют, так как оба считают, что штамп в паспорте ничего не меняет.
 = They have lived together for ten years and do not register their marriage, since both of them think that a stamp in the passport changes nothing.
 ? Why do they not register their marriage?
-+ They both think the formality would add nothing.
++ Both think a stamp changes nothing.
 ~ They have lived together for a long time.
 - They are waiting until they are sure of each other.
 x The registration fee is too high.
@@ -47,7 +47,7 @@ x She went back to university.
 = Young couples more and more often conclude a marriage contract. The older generation sees distrust in it. The newlyweds themselves explain it otherwise: to agree about money in advance means not to quarrel over it later.
 ? How do young couples themselves see the marriage contract?
 + As a way of preventing future quarrels about money.
-~ As something useful and not a sign of distrust.
+~ As something sensible, and not at all a sign of distrust.
 - As proof that the two of them do not trust each other.
 x As a requirement of the law.
 ! «Объясняют иначе» sets their view against the older generation's, and the colon gives it.

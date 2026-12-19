@@ -32,7 +32,11 @@ export function addXP(n) { if (!S.xp || !n) return 0; const b = rankOf(META.xp);
 
 // ----- streak
 const active = k => { const L = META.log[k]; return !!L && (S.streakGoalOnly ? L.n >= S.goal : L.n > 0); };
-const counts = k => active(k) || !!META.frozen[k];
+// A flight east can leave a calendar day with no study although none was missed (Los Angeles in the evening, Moscow the next morning
+// is two dates later). An empty day between two studied days whose clocks differ by five hours or more eastward still counts.
+// z: the time-zone offset in minutes when the day's log was started (store.js logDay); days logged before z existed never bridge.
+const bridge = k => { if (META.log[k]?.n) return false; const d = new Date(k + 'T12:00:00').getTime(), a = META.log[dk(dayAdd(d, -1))], b = META.log[dk(dayAdd(d, 1))]; return !!a && !!b && active(dk(dayAdd(d, -1))) && active(dk(dayAdd(d, 1))) && Number.isFinite(a.z) && Number.isFinite(b.z) && a.z - b.z >= 300; };
+const counts = k => active(k) || !!META.frozen[k] || bridge(k);
 // Spend freezes on missed days that sit between two active days (run when the app opens).
 export function useFreezes() {
   if (!S.freeze) return 0; let used = 0; const t0 = dstart();
@@ -67,7 +71,7 @@ export function lastRun() {
 // ----- achievements
 export const ACH = [
   ['first', 'First step', 'Answer your first card', 'check', s => s.n >= 1], ['r100', 'Warming up', '100 answers', 'bolt', s => s.n >= 100], ['r1000', 'Thousand strong', '1,000 answers', 'bolt', s => s.n >= 1000], ['r5000', 'Machine', '5,000 answers', 'bolt', s => s.n >= 5000], ['r20000', 'Relentless', '20,000 answers', 'bolt', s => s.n >= 20000],
-  ['s3', 'Three in a row', '3-day streak', 'flame', s => s.streak >= 3], ['s7', 'Full week', '7-day streak', 'flame', s => s.streak >= 7], ['s14', 'Fortnight', '14-day streak', 'flame', s => s.streak >= 14], ['s30', 'Iron habit', '30-day streak', 'flame', s => s.streak >= 30], ['s100', 'Centurion', '100-day streak', 'flame', s => s.streak >= 100], ['s365', 'A year of Russian', '365-day streak', 'flame', s => s.streak >= 365],
+  ['s3', 'Three in a row', '3-day streak', 'flame', s => s.streak >= 3], ['s7', 'Full week', '7-day streak', 'flame', s => s.streak >= 7], ['s14', 'Two weeks', '14-day streak', 'flame', s => s.streak >= 14], ['s30', 'Iron habit', '30-day streak', 'flame', s => s.streak >= 30], ['s100', 'Centurion', '100-day streak', 'flame', s => s.streak >= 100], ['s365', 'A year of Russian', '365-day streak', 'flame', s => s.streak >= 365],
   ['l50', 'Getting started', 'Study 50 different cards', 'cards', s => s.seen >= 50], ['l300', 'Deep in', 'Study 300 different cards', 'cards', s => s.seen >= 300], ['l1000', 'Wide vocabulary', 'Study 1,000 different cards', 'cards', s => s.seen >= 1000], ['l2500', 'The whole course', 'Study 2,500 different cards', 'cards', s => s.seen >= 2500],
   ['m25', 'It sticks', 'Master 25 cards', 'star', s => s.mature >= 25], ['m200', 'Solid ground', 'Master 200 cards', 'star', s => s.mature >= 200], ['m800', 'Walking dictionary', 'Master 800 cards', 'star', s => s.mature >= 800], ['m2000', 'Polyglot', 'Master 2,000 cards', 'star', s => s.mature >= 2000],
   ['c10', 'On a roll', '10 correct in a row', 'flame', s => s.combo >= 10], ['c25', 'Unstoppable', '25 correct in a row', 'flame', s => s.combo >= 25], ['c50', 'Flawless', '50 correct in a row', 'flame', s => s.combo >= 50], ['c100', 'Untouchable', '100 correct in a row', 'flame', s => s.combo >= 100],
@@ -75,7 +79,7 @@ export const ACH = [
   ['typed100', 'Scribe', 'Type 100 correct answers', 'pencil', s => s.typed >= 100], ['typed1000', 'Chronicler', 'Type 1,000 correct answers', 'pencil', s => s.typed >= 1000], ['forms100', 'Conjugator', '100 correct verb forms', 'list', s => s.forms >= 100], ['forms1000', 'Grammarian', '1,000 correct verb forms', 'list', s => s.forms >= 1000],
   ['match', 'Quick hands', 'Clear a match board in under 30 s', 'grid', s => s.matchFast], ['blitz', 'Lightning', 'Score 25 in a blitz', 'bolt', s => s.blitz >= 25], ['blitz50', 'Thunderbolt', 'Score 50 in a blitz', 'bolt', s => s.blitz >= 50],
   ['lesson', 'Lesson cleared', 'Study every word of one lesson', 'clip', s => s.lessonSeen >= 1], ['lesson5', 'Five lessons', 'Study every word of five lessons', 'clip', s => s.lessonSeen >= 5], ['lessonM', 'Lesson mastered', 'Master every word of one lesson', 'trophy', s => s.lessonMature >= 1], ['lessonM10', 'Ten lessons mastered', 'Master every word of ten lessons', 'crown', s => s.lessonMature >= 10],
-  ['test', 'Class test', 'Pass a lesson test with 80% or more', 'award', s => s.testsPassed >= 1], ['testA', 'Top marks', 'Score 100% on a lesson test', 'award', s => s.testsPerfect >= 1], ['test10', 'Examined', 'Pass 10 lesson tests', 'award', s => s.testsPassed >= 10],
+  ['test', 'Class test', 'Pass a class test with 80% or more', 'award', s => s.testsPassed >= 1], ['testA', 'Perfect score', 'Score 100% on a class test', 'award', s => s.testsPerfect >= 1], ['test10', 'Examined', 'Pass 10 class tests', 'award', s => s.testsPassed >= 10],
   ['modes', 'Explorer', 'Try 10 different study modes', 'eye', s => s.modes >= 10], ['night', 'Night shift', 'Study after 10 pm', 'moon', s => s.night], ['early', 'Reveille', 'Study before 7 am', 'sun', s => s.early],
   ['quest', 'Orders received', 'Finish a daily quest', 'target', s => s.quests >= 1], ['quest50', 'Mission after mission', 'Finish 50 daily quests', 'target', s => s.quests >= 50], ['allq', 'Clean sweep', 'Finish all three quests in one day', 'shield', s => s.questDays >= 1],
   ['stress', 'Good ear', '50 correct in the stress trainer', 'music', s => s.stress >= 50], ['cases', 'Case closed', '100 correct case forms', 'puzzle', s => s.cases >= 100], ['numbers', 'Counting house', '100 correct numbers', 'hash', s => s.numbers >= 100], ['speak', 'Out loud', 'Record yourself 25 times', 'mic', s => s.spoken >= 25],

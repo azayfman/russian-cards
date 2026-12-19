@@ -16,7 +16,7 @@ x The waitress forgot the order. // She explains the delay; nothing was forgotte
 ^ на кухне сегодня только один повар
 ? [detail] What did they pay for in the end?
 + The appetizer and the water. // The last paragraph says so in these words: «только за закуску и воду».
-~ Less than they had ordered. // True, but the text names the items.
+~ Less than they had first ordered. // True, but the text names the items.
 - Everything except the dessert. // The fish was taken off the bill as well.
 x Nothing: the whole meal was on the house. // They did pay for two things.
 ^ Мы заплатили только за закуску и воду
@@ -97,7 +97,7 @@ x To keep them for the next day. // Nothing is said about keeping them.
 ? [detail] What should Sasha buy if the store has no fresh fish?
 + A chicken instead. // «Если рыбы не будет, купи курицу».
 ~ Something else for the main dish. // True, and the note says what.
-- Frozen fish. // The note names chicken as the substitute.
+- Frozen fish from the freezer. // The note names chicken as the substitute.
 x Nothing in its place. // A substitute is named.
 ^ Если рыбы не будет, купи курицу
 ? [cause] Why are vegetables not on the list?

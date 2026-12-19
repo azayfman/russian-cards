@@ -8,8 +8,8 @@
 = On Tuesday have supper no later than 19:00; the supper should be light. After midnight you may neither eat nor drink, not even water. If you regularly take blood-pressure medicine, take it in the morning as usual with one sip of water: this is the only exception.
 = On Wednesday arrive by 7:30. Bring your passport and your test results with you. Leave jewelry and watches at home.
 = After the operation you will spend one night in the hospital. An adult relative or friend must pick you up: you may not drive for a full twenty-four hours.
-= If on the day before you develop a temperature or a cough, call us: the operation may have to be postponed.
-* назначена — scheduled; поужинать — to have supper; лёгкий — light; полночь — midnight; постоянно — regularly; давление — blood pressure; запить — to wash down; глоток — sip; исключение — exception; украшение — jewelry; забрать — to pick up; взрослый — adult; садиться за руль — to get behind the wheel; сутки — twenty-four hours; накануне — the day before; возможно — possibly; перенести — to postpone; целые сутки — a full twenty-four hours
+= If on the day before you run a fever or start to cough, call us: the operation may have to be postponed.
+* назначена — scheduled; поужинать — to have dinner; лёгкий — light; полночь — midnight; постоянно — regularly; давление — blood pressure; запить — to wash down; глоток — sip; исключение — exception; украшение — jewelry; забрать — to pick up; взрослый — adult; садиться за руль — to get behind the wheel; сутки — twenty-four hours; накануне — the day before; возможно — possibly; перенести — to postpone; целые сутки — a full twenty-four hours
 ? [infer] A patient takes blood-pressure tablets every day. What may he swallow on Wednesday morning?
 + His usual tablets with one sip of water. // «Это единственное исключение».
 ~ The tablets he takes every morning. // True, but the leaflet also allows one sip of water to wash them down.
@@ -43,11 +43,11 @@ x Come as planned and tell the surgeon on Wednesday. // He must call the day bef
 
 @ Другое слово | личная история | Another word
 Я курил двадцать лет и бросал шесть раз. Каждый раз меня хватало на месяц.
-В прошлом году врач измерил мне давление, посмотрел анализы и сказал: «Бросать курить вам не надо». Я удивился. «Бросают те, кто хочет вернуться, — объяснил он. — А вы просто больше не кури'те. С сегодняшнего дня вы некурящий человек, которому иногда хочется сигарету. Это пройдёт».
+В прошлом году врач измерил мне давление, посмотрел анализы и сказал: «Бросать курить вам не надо». Я удивился. «Бросают те, кто хочет вернуться, — объяснил он. — А вы просто больше не ку'рите. С сегодняшнего дня вы некурящий человек, которому иногда хочется сигарету. Это пройдёт».
 Не знаю, почему это помогло. Может быть, потому, что он не пугал меня болезнями: о них я знал и сам. Он просто дал мне другое слово.
 Прошёл год. Сигарету мне по-прежнему иногда хочется, обычно после кофе. Но некурящим людям тоже иногда чего-то хочется. Они просто этого не делают.
 = I smoked for twenty years and gave up six times. Each time I lasted a month.
-= Last year a doctor took my blood pressure, looked at my tests and said: "You do not need to give up smoking." I was surprised. "Those who give up are people who want to go back," he explained. "You simply do not smoke any more. From today you are a non-smoker who sometimes feels like a cigarette. It will pass."
+= Last year a doctor took my blood pressure, looked at my tests and said: "You do not need to give up smoking." I was surprised. "Those who give up are people who want to go back," he explained. "You simply do not smoke anymore. From today you are a non-smoker who sometimes feels like a cigarette. It will pass."
 = I do not know why this helped. Perhaps because he did not frighten me with illnesses: I knew about those myself. He simply gave me another word.
 = A year has passed. I still sometimes feel like a cigarette, usually after coffee. But non-smokers too sometimes feel like something. They simply do not do it.
 * бросать — to give up; хватать — to be enough, to last; измерить — to measure; анализ — test; удивиться — to be surprised; объяснить — to explain; некурящий — non-smoker; сигарета — cigarette; пройти — to pass; пугать — to frighten; по-прежнему — still, as before

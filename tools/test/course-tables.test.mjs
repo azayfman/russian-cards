@@ -40,7 +40,7 @@ for (const [lem, row] of Object.entries(dict.n)) {
   if (pl[4]) ok(adj ? /(ыми|ими)$/.test(P(pl[4])) : /(ами|ями|ьми)$/.test(P(pl[4])), `n ${lem}: instrumental plural «${pl[4]}»`);
   if (pl[5]) ok(adj ? /(ых|их)$/.test(P(pl[5])) : /(ах|ях)$/.test(P(pl[5])), `n ${lem}: prepositional plural «${pl[5]}»`);
   if (sg[5]) ok(!/[ую]\u0301$/.test(sg[5]), `n ${lem}: the prepositional «${sg[5]}» is a locative (it belongs in the sixth field)`);
-  if (loc) ok(/[ую]\u0301$/.test(loc), `n ${lem}: locative «${loc}»`);
+  if (loc) ok(/[ую]\u0301$/.test(loc) || nv(loc) === 1 && /[ую]$/.test(loc) || /и\u0301$/.test(loc) && /ь$/.test(P(sg[0])), `n ${lem}: locative «${loc}»`);      // в лесу́, во рту, в крови́
   const stem = w => P(w).toLowerCase().replace(/ё/g, 'е')[0];      // the plural keeps the stem's first letter (not лета́ for год); fleeting vowels may go (день, дни)
   if (sg[0] && pl[0] && !SUPPLETIVE.has(lem)) ok(pl.every(f => !f || f === 'лет' || stem(f) === stem(sg[0])),      // ten years: десять лет
     `n ${lem}: plural ${pl.join(' ')} does not fit ${sg[0]}`);

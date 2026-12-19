@@ -1,7 +1,7 @@
 // Sound: synthesised interface sounds (one pack per family of themes), ambient soundscapes,
 // native-speaker recordings with the device voice as fallback, and haptic taps.
 import { S } from './store.js';
-import { clamp, rnd, sayClean, recKeys, wait, $ } from './util.js';
+import { clamp, rnd, sayClean, recKeys, wait, $, plain } from './util.js';
 import * as DATA from './data.js';
 
 let AC = null, out = null, sfxBus = null, ambBus = null, revBus = null, speechBus = null, noiseBuf = null, brownBuf = null;
@@ -147,7 +147,7 @@ const AMBS = {
   drone: () => { [55, 82.41, 110.4].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = i === 2 ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.value = .07 - i * .018; o.connect(g).connect(ambBus); o.start(); AMB.nodes.push(o, g); lfo(g.gain, .04 + i * .02, .03); }); loopNoise(brownBuf, 'lowpass', 180, .4, .08); },
   winter: () => { wind(.55, 520); wind(.3, 1300); every(7, 22, () => { const n = 4 + rnd(6); for (let i = 0; i < n; i++) ambTone(3000 + Math.random() * 2400, i * (.11 + Math.random() * .03), .16, .014 + Math.random() * .012); }); },
 };
-export const AMBIENCES = [['theme', 'Follow the theme'], ['candle', 'Candlelit room'], ['fire', 'Fire'], ['wind', 'Wind'], ['storm', 'Storm'], ['sea', 'Sea'], ['night', 'Night crickets'], ['birds', 'Birdsong'], ['hall', 'Great hall'], ['choir', 'Choir'], ['drone', 'Dark drone'], ['winter', 'Winter wind and sleigh bells']];
+export const AMBIENCES = [['theme', 'Follow the painting'], ['candle', 'Candlelit room'], ['fire', 'Fire'], ['wind', 'Wind'], ['storm', 'Storm'], ['sea', 'Sea'], ['night', 'Night crickets'], ['birds', 'Birdsong'], ['hall', 'Great hall'], ['choir', 'Choir'], ['drone', 'Dark drone'], ['winter', 'Winter wind and sleigh bells']];
 let themeAmb = 'wind';
 export const setThemeAmb = k => { themeAmb = k; };
 export function ambience() {
@@ -172,6 +172,11 @@ document.addEventListener('visibilitychange', () => {
 // The first touch unlocks audio on iOS; start anything that was waiting for it. With every interface sound off, a touch opens nothing.
 function unlock() { if (!wantsCtx()) return; const a = actx(); if (a && a.state !== 'running') a.resume().then(() => ambience()).catch(() => { }); else ambience(); }
 ['pointerdown', 'keydown', 'touchend'].forEach(ev => window.addEventListener(ev, unlock, { passive: true, capture: true }));
+// iOS speaks only after speech has once been started inside a tap: a silent utterance in the first tap (or key) opens it for later
+// speech that no tap starts (hands-free, a sentence after a pause).
+let primed = false;
+function primeSpeech() { if (primed || !('speechSynthesis' in window)) return; primed = true; try { if (speechSynthesis.speaking || speechSynthesis.pending) return; const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { } }
+['touchend', 'click', 'keydown'].forEach(ev => window.addEventListener(ev, primeSpeech, { passive: true, capture: true }));
 
 // ----- speech
 let VOICES = []; const loadVoices = () => { try { VOICES = speechSynthesis.getVoices() || []; } catch (e) { } };
@@ -202,10 +207,12 @@ export const hasNative = text => !!recUrls(text);
 // English is read as written: only the brackets go. The Russian cleaner would cut 'only', 'case' and 'sing' as grammar labels.
 const sayEn = t => String(t ?? '').replace(/\u0301/g, '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/…|\.\.\./g, ', ').replace(/\s*\/\s*/g, ', ')
   .replace(/\s+/g, ' ').replace(/\s+([,.!?;:])/g, '$1').replace(/([,;:])(?:\s*[,;:])+/g, '$1').replace(/^[\s,;:]+|[\s,;:]+$/g, '').trim();
+// A passage is said as written: only stress marks go, and brackets become pauses («хлеб (не белый!)» keeps its words; «5–7 лет» stays a range).
+const sayPassage = t => plain(t).replace(/[()\[\]]/g, ', ').replace(/\s+([,.!?;:])/g, '$1').replace(/,\s*([,.!?;:])/g, '$1').replace(/([!?.…])\s*,/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,]+/, '').trim();
 // Speak Russian (or English) text. Resolves when the audio ends. o: {force, lang, rate, pitch, tts (skip recordings), onstart, max (ms to wait for a long text)}
 export function speak(text, o = {}) {
   if (!S.tts && !o.force) return Promise.resolve();
-  const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru'), t = isRu ? sayClean(text) : sayEn(text); if (!t) return Promise.resolve();
+  const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru'), t = isRu ? (o.passage ? sayPassage(text) : sayClean(text)) : sayEn(text); if (!t) return Promise.resolve();
   const tok = ++speakTok; stopSpeak(true);
   const urls = isRu && S.native && !o.tts ? recUrls(text) : null;
   if (urls && actx()) {
@@ -242,8 +249,13 @@ function tts(t, lang, o) {
       const s = speechSynthesis; if (s.speaking || s.pending) s.cancel(); if (!VOICES.length) loadVoices();
       const u = new SpeechSynthesisUtterance(t); u.lang = lang; const isRu = lang.startsWith('ru');
       const en = isRu ? [] : usableVoices(VOICES.filter(v=>/^en/i.test(v.lang)));
-      const v = isRu ? ruVoice() : en.find(v=>v.default) || en.find(v=>/^en[-_]US/i.test(v.lang)) || en[0];
-      if (v) u.voice = v; u.rate = clamp((o.rate || 1) * S.rate, .4, 1.6); if (o.pitch) u.pitch = clamp(o.pitch, .5, 2); u.onstart = () => o.onstart && o.onstart(); u.onend = u.onerror = () => { if (curUtt === u) curUtt = null; res(); }; curUtt = u; s.speak(u); setTimeout(res, o.max || 12000);
+      let v = isRu ? ruVoice() : en.find(v=>v.default) || en.find(v=>/^en[-_]US/i.test(v.lang)) || en[0], pitch = o.pitch;
+      // the second speaker of a dialogue (o.alt) gets a second Russian voice where the phone has one, at its own pitch; else the pitch tells them apart
+      if (isRu && o.alt) { const v2 = usableVoices(ruVoices()).sort((a, b) => voiceRank(a) - voiceRank(b)).find(x => x !== v); if (v2) { v = v2; pitch = 0; } }
+      if (v) u.voice = v; u.rate = clamp((o.rate || 1) * S.rate, .4, 1.6); if (pitch) u.pitch = clamp(pitch, .5, 2);
+      let began = false; u.onstart = () => { began = true; o.onstart && o.onstart(); }; u.onend = u.onerror = () => { if (curUtt === u) curUtt = null; res(); }; curUtt = u; s.speak(u);
+      setTimeout(() => { if (!began) res(); }, 1500 + 120 * t.length);      // speech that never starts (iOS after a lock, no voice) does not hold the caller for the full wait
+      setTimeout(res, o.max || 12000);
     } catch (e) { res(); }
   });
 }

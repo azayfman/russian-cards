@@ -15,9 +15,19 @@ def fixlat(v):
     if not isinstance(v, str) or not re.search('[а-яёА-ЯЁ]', v): return v
     v = re.sub(r'(?<=[а-яёА-ЯЁ])[áéóýÁÉÓ]|[áéóýÁÉÓ](?=[а-яёА-ЯЁ])', lambda m: LAT[m.group(0)], v)
     return v.replace('трū`х', 'трёх')
+def fingerprint(d):
+    """What the cache was made from: each CSV file's size and time, and this file's own code (a fix to fixlat must rebuild it)."""
+    st = [(n, os.path.getsize(os.path.join(d, n + '.csv')), int(os.path.getmtime(os.path.join(d, n + '.csv')))) for n in ('nouns', 'verbs', 'adjectives', 'others')]
+    import hashlib
+    return [st, hashlib.sha256(open(__file__, 'rb').read()).hexdigest()[:16]]
 def load(d):
-    cache = os.path.join(d, 'or2.pickle')
-    if os.path.exists(cache): return pickle.load(open(cache, 'rb'))
+    """The tables, from the cache or2.pickle beside them while it was made from the same CSV files by the same code, else rebuilt."""
+    cache, fp = os.path.join(d, 'or2.pickle'), fingerprint(d)
+    if os.path.exists(cache):
+        try:
+            data = pickle.load(open(cache, 'rb'))
+            if data.get('fp') == fp: return data
+        except Exception: pass
     T = {}
     for name in ('nouns', 'verbs', 'adjectives', 'others'):
         with io.open(os.path.join(d, name + '.csv'), encoding='utf-8', newline='') as f:
@@ -38,8 +48,10 @@ def load(d):
     lemma = {n: {} for n in T}
     for name, rows in T.items():
         for r in rows: lemma[name].setdefault(key(r['accented'] or r['bare']), []).append(r)
-    data = {'forms': forms, 'lemma': lemma}
-    pickle.dump(data, open(cache, 'wb'))
+    data = {'forms': forms, 'lemma': lemma, 'fp': fp}
+    tmp = cache + '.%d.tmp' % os.getpid()               # several builders may run at once: the cache is replaced whole, never half written
+    with open(tmp, 'wb') as f: pickle.dump(data, f)
+    os.replace(tmp, cache)
     return data
 def ranked(d):
     """OpenRussian's ranked word list, saved by fetch_or_api.py in <d>/api/pages: key -> [(rank, pos, accented, [short senses])].

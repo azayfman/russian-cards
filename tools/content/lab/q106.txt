@@ -4,7 +4,7 @@
 + The impressive ratio rests on only ten people.
 ~ The claim is weaker than it sounds.
 - Ninety percent of all doctors recommend the paste.
-x The survey was never carried out.
+x The survey was never actually carried out by anyone.
 ! «Девять из десяти» here is literal: nine individuals. A survey of ten proves almost nothing about doctors in general.
 
 [cause] В лаборатории на два часа отключили электричество. В результате опыт, который готовили полгода, придётся начинать сначала, а гипотезу так и не проверили.
@@ -13,7 +13,7 @@ x The survey was never carried out.
 + A two-hour power cut interrupted it.
 ~ Something outside the experiment went wrong.
 - The hypothesis turned out to be wrong.
-x The equipment was out of date.
+x The lab's equipment was badly out of date.
 ! «В результате» ties the restart to the power cut. «Гипотезу так и не проверили» says the test never happened, not that it failed.
 
 [num] Лекарство помогло шестидесяти пациентам из ста. Но в группе, которая получала таблетки-пустышки, выздоровели пятьдесят из ста.
@@ -21,7 +21,7 @@ x The equipment was out of date.
 ? How much of the improvement can be credited to the medicine itself?
 + About ten patients in a hundred.
 ~ Much less than sixty in a hundred.
-- Sixty patients in a hundred.
+- Sixty patients in every hundred who took it.
 x None at all.
 ! Fifty would have recovered anyway, as the dummy group shows; the medicine adds the difference, ten.
 
@@ -40,7 +40,7 @@ x Neutral: a report on a new method.
 + Has a harmful effect on.
 ~ Has something to do with.
 - Has no effect on.
-x Improves.
+x Improves, or makes stronger.
 ! «Сказываться на» is to tell on, to affect; «отрицательно» makes the effect a bad one.
 
 [main] Открытие редко выглядит как «Эврика!». Гораздо чаще учёный говорит: «Странно…» — и ещё три года выясняет, не ошибка ли это.

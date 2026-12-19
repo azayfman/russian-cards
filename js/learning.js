@@ -9,15 +9,18 @@ export const evidence = () => META.evidence ??= { cards:{}, topics:{}, pairs:{},
 const fresh = () => [0,0,0,0,0,0,0,0];
 // The run that clears a weakness counts spaced successes only: one once the row is due (10 minutes after a miss, then a study day, two, four later),
 // so three right answers within minutes no longer clear a word. weak: an answer that shows little counts as an attempt, never toward the run.
+// Past the three that clear it the gaps keep doubling (8, 16, 32, 64 days, then 120 at most): the rows are a light schedule per skill
+// (coach.js productionWords brings words back to be typed with them).
 const update = (old, good, at, test, weak) => {
   const row = old ? [...old] : fresh(), counts = good && !weak && (!old || old[5] <= at);
   row[0] += +good; row[1]++; row[2] = at;
   if (!good) { row[3] = at; row[4] = 0; row[5] = at + 600000; }
-  else if (counts) { row[4]++; row[5] = dayAdd(at, Math.min(30, 2 ** (row[4]-1))); }
+  else if (counts) { row[4]++; row[5] = dayAdd(at, Math.min(row[4] > 5 ? 120 : 30, 2 ** (row[4]-1))); }
   if (test) { row[6] += +good; row[7]++; }
   return row;
 };
-// A 50/50 Blitz tap and a Match pair that elimination can find.
+// A 50/50 Blitz tap and a Match pair that elimination can find. Their right answers leave the word's skill row as it was (a guess is no
+// evidence of recognition), and their slips are no word pair; a miss still counts.
 const WEAK = new Set(['Blitz','Match']);
 // Which skill an answer shows about the word. null: the answer is about its stress, gender or spelling tiles, a self-graded recording, or a sentence's word order.
 // Those stay under their trainer's topic (Weak spots) and in Recent misses, not in the word's skill rows.
@@ -53,12 +56,12 @@ function prunePairs(pairs, at) {
 export function track(c, skill, ok, {topic, test, other, you, expected, context} = {}) {
   const db = evidence(), id = c && CARDS[c.id] ? c.id : null, at = Date.now(), weak = WEAK.has(context);
   const previous = { id:skill ? id : null, skill, topic, card:skill && id && db.cards[id]?.[skill], group:topic && db.topics[topic] };
-  if (id && skill) {
+  if (id && skill && !(weak && ok)) {
     const row = db.cards[id] ??= {};
     row[skill] = update(row[skill],ok,at,test,weak);
   }
   if (topic) db.topics[topic] = update(db.topics[topic],ok,at,test,weak);
-  const pair = id && other && CARDS[other.id] && other.id!==id && c.t==='v' && other.t==='v' ? pairKey(id,other.id) : null;
+  const pair = id && other && !weak && CARDS[other.id] && other.id!==id && c.t==='v' && other.t==='v' ? pairKey(id,other.id) : null;
   if (!ok) {
     const entry = { at, id, skill, topic, you:String(you || '').slice(0,160), expected:String(expected || '').slice(0,160), context:String(context || '').slice(0,180) };
     previous.misses = db.misses;
@@ -71,7 +74,11 @@ export function track(c, skill, ok, {topic, test, other, you, expected, context}
       db.pairs[pair] = [(db.pairs[pair]?.[0] || 0)+1,at,0,at+600000];
       prunePairs(db.pairs,at);
     }
-  } else if (pair && db.pairs[pair] && !weak && (db.pairs[pair][3] || 0) <= at) {
+  } else if (id && topic && db.tids?.[topic]?.includes(id)) {
+    // Right once since: no longer a miss that the trainer's next round starts with (session.js startSession).
+    const t = db.tids; previous.tids = [topic,t[topic]]; t[topic] = t[topic].filter(x=>x!==id); if (!t[topic].length) delete t[topic];
+  }
+  if (ok && pair && db.pairs[pair] && !weak && (db.pairs[pair][3] || 0) <= at) {
     const r = db.pairs[pair], run = (r[2] || 0)+1;
     previous.pair=pair; previous.pairValue=r;
     if (run >= 3) delete db.pairs[pair]; else db.pairs[pair] = [r[0],r[1],run,dayAdd(at,2 ** (run-1))];
@@ -79,6 +86,8 @@ export function track(c, skill, ok, {topic, test, other, you, expected, context}
   save();
   return previous;
 }
+// 'Not a mix-up': a pair the learner dismisses is dropped (a slip of the thumb, two words that both fit). A new mix-up brings it back.
+export function forgetPair(key) { const db = evidence(); if (!db.pairs[key]) return false; delete db.pairs[key]; save(); return true; }
 export function undoTrack(p) {
   if (!p) return;
   const db=evidence();

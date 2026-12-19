@@ -22,7 +22,7 @@ x Nobody's.
 + Four.
 ~ More than three.
 - Three.
-x Two.
+x Two hospitals.
 ! Two plus one plus one. Three forgets that there are two military hospitals.
 
 [infer] — Где офицер? — Он здесь. — А его водитель? — Водитель там, где машина. А машина — дома.
@@ -39,7 +39,7 @@ x Nobody knows.
 ? What is on the right?
 + The theater.
 ~ Not the school.
-- The school.
+- The school building.
 x The post office.
 ! «Слева школа, а справа театр». The post office is «прямо».
 
@@ -76,7 +76,7 @@ x The library.
 + Number five.
 ~ Not the one the speaker is looking for.
 - Number seven.
-x Number two.
+x Number two, next door.
 ! «Нет, это дом номер пять». Number seven, the one he asks about, is «там, справа».
 
 [detail] — Скажите, пожалуйста, какой ваш номер? — Два, ноль, семь, девять. — А его номер? — Его номер: два, ноль, семь, восемь.

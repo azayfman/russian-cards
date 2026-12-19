@@ -43,7 +43,7 @@
 <div id="scrim" aria-hidden="true"></div>
 
 <div id="app">
- <main id="v-home" class="view"><div class="boot"><div class="bootmark ru">Русский</div><div class="bootbar"><i></i></div></div></main>
+ <main id="v-home" class="view"><div class="boot"><div class="bootmark ru" lang="ru">Русский</div><div class="bootbar"><i></i></div></div></main>
  <main id="v-course" class="view" hidden></main>
  <main id="v-lab" class="view" hidden></main>
  <main id="v-cards" class="view" hidden></main>
@@ -61,12 +61,12 @@
  <i class="tabglow" aria-hidden="true"></i>
 </div></nav>
 
-<div id="ses" hidden>
+<div id="ses" role="dialog" aria-modal="true" aria-label="Study session" hidden>
  <div class="sh">
   <button class="ibtn ghost" data-act="quit" aria-label="End session"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="sbar"><i id="sprog"></i></div>
   <span class="scount" id="scount"></span>
-  <button class="ibtn stbtn" data-act="qStress" id="qStress" aria-label="Toggle stress marks"><span>сл<b>о</b>во</span></button>
+  <button class="ibtn stbtn" data-act="qStress" id="qStress" aria-label="Stress marks" aria-pressed="true"><span lang="ru">сл<b>о</b>во</span></button>
   <button class="ibtn ghost" data-act="sesMenu" aria-label="Session options"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
  </div>
  <div id="combo" hidden></div>
@@ -79,7 +79,7 @@
   <button class="ibtn ghost" data-act="labQuit" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="sbar"><i id="lprog"></i></div>
   <span class="scount" id="lcount"></span>
-  <button class="ibtn stbtn" data-act="labStress" id="lStress" aria-label="Toggle stress marks"><span>сл<b>о</b>во</span></button>
+  <button class="ibtn stbtn" data-act="labStress" id="lStress" aria-label="Stress marks" aria-pressed="true"><span lang="ru">сл<b>о</b>во</span></button>
   <button class="ibtn ghost" data-act="labMenu" aria-label="Options"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:3"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
  </div>
  <div class="sbody" id="lbody"></div>

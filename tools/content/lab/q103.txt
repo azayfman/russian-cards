@@ -2,7 +2,7 @@
 = The lake's area is thirty thousand square kilometers, and its depth reaches a kilometer and a half. It holds a fifth of the fresh water in all the planet's lakes.
 ? What share of the fresh water in the world's lakes is in this one?
 + Twenty percent.
-~ A large part.
+~ A large part of it.
 - Five percent.
 x Thirty percent.
 ! «Пятая часть» is one fifth, twenty percent. Five confuses «пятая» with the percentage; thirty comes from the area.
@@ -19,7 +19,7 @@ x It has a large population.
 [cause] Северный порт не замерзает, хотя находится за Полярным кругом. Причина — тёплое течение, которое приходит сюда из Атла'нтики.
 = The northern port does not freeze, although it lies beyond the Arctic Circle. The reason is a warm current that comes here from the Atlantic.
 ? Why does the port stay free of ice?
-+ A warm current from the Atlantic reaches it.
++ A warm current from the Atlantic.
 ~ The sea there is warmer than expected.
 - It lies a long way south of the Arctic Circle.
 x Icebreakers keep it open.
@@ -31,7 +31,7 @@ x Icebreakers keep it open.
 + Seven.
 ~ More than five.
 - Five.
-x Two.
+x Two, both of them by sea.
 ! «Ещё с двумя» adds two to the five. Five counts only the land borders.
 
 [tone] На картах обеих стран эти горы закра'шены своим цветом. Картографы, видимо, единственные, кто уже решил этот спор, — причём дважды.
@@ -46,9 +46,9 @@ x Neutral: a fact about maps.
 [vocab] Река делит город на две части: на правом берегу старый центр, на левом — заводы.
 = The river divides the city into two parts: on the right bank the old center, on the left the factories.
 ? What does «делит» say about the river and the city?
-+ The river runs through the city and separates its two halves.
++ It runs through the city and splits it in two.
 ~ The city lies on both banks.
-- The river flows around the city.
+- The river flows all the way around the whole city.
 x The city shares the river fairly with a neighboring city downstream.
 ! «Делит… на две части» is to divide in two; the colon then names the halves.
 
@@ -66,6 +66,6 @@ x Countries should stop extracting oil.
 ? How many hours ahead of Moscow is Vladivostok?
 + Seven.
 ~ Several.
-- Nine.
+- Nine, the hours of the flight.
 x Seventeen.
 ! Eight plus nine is five in the afternoon in Moscow, and midnight in Vladivostok is seven hours later. Nine is the length of the flight; seventeen is the Moscow time at landing.

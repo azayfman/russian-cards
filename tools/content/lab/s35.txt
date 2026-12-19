@@ -40,7 +40,7 @@
 Вход {запрещён|запретить|запрещена, запрещено, запрещены}. = No entry.
 Курить {запрещено|запретить|запрещён, запрещена, запрещены}. = Smoking is forbidden.
 
-# short.long | Short or long | The short form is the predicate: {рейс отменён}. The long form stands with a noun, like an adjective: {отменённый рейс}.
+# short.long | Short or long | The short form is the predicate: {рейс отменён}. The long form stands with a noun, like an adjective: {отменённый рейс}. Spelling: a participle with a prefix or a word of its own has нн ({зажаренная курица}, {жаренная в масле}); the plain adjective has one н ({жареная курица}).
 Рейс {отменён|отменить|отменённый, отменённого, отменил}. = The flight is canceled.
 Пассажиры {отменённого|отменить|отменён, отменённый, отменили} рейса ждут в зале. = The passengers of the canceled flight are waiting in the hall.
 Номер {забронирован|забронировать|заброни'рованный, заброни'рованном, забронировал}. = The room is booked.

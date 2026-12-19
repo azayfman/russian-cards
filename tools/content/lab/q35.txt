@@ -1,10 +1,10 @@
-[num] Рейс должен был вылететь в 14:20, но его задержали на полтора часа. Регистрация заканчивается за сорок минут до вылета.
+[num] Рейс должен был вылететь в четырнадцать двадцать, но его задержали на полтора часа. Регистрация заканчивается за сорок минут до вылета.
 = The flight was due to leave at 14:20, but it has been delayed by an hour and a half. Check-in closes forty minutes before departure.
 ? Until what time can passengers now check in?
 + Until 15:10.
 ~ Later than originally planned.
-- Until 13:40.
-x Until 15:50.
+- Until 13:40, as before.
+x Until 15:50, an hour and a half late.
 ! The new departure is 15:50; forty minutes earlier is 15:10. 13:40 belongs to the old schedule; 15:50 is the departure itself.
 
 [infer] В меню написано: «Обслуживание в счёт не включено». Официант был вежлив и всё приносил быстро. Мы оставили на столе десять процентов.
@@ -25,11 +25,11 @@ x Because they had no smaller change.
 x The plane tickets for that day had all been sold out weeks before.
 ! «Хотя» admits that the train is slower; the second sentence gives the reason that outweighs it.
 
-[detail] Завтрак включён в стоимость номера и подаётся с 7 до 10 утра. Ужин можно заказать в ресторане отеля за отдельную плату.
+[detail] Завтрак включён в стоимость номера и подаётся с семи до десяти утра. Ужин можно заказать в ресторане отеля за отдельную плату.
 = Breakfast is included in the price of the room and is served from 7 to 10 in the morning. Dinner can be ordered in the hotel restaurant for a separate charge.
 ? Which meals does the room price cover?
 + Breakfast only.
-~ One meal a day.
+~ One meal each day.
 - Breakfast and dinner.
 x No meals at all.
 ! Breakfast is «включён»; dinner is «за отдельную плату».
@@ -37,9 +37,9 @@ x No meals at all.
 [tone] Туроператор обещал «отель в двух шагах от моря». Шаги, видимо, были очень большие: до пляжа мы шли двадцать пять минут.
 = The tour operator promised "a hotel two steps from the sea". The steps must have been very large ones: it took us twenty-five minutes to walk to the beach.
 ? What is the writer's tone?
-+ Ironic: the promise is mocked by taking it literally.
++ Ironic: the promise is taken literally.
 ~ Disappointed.
-- Impressed by how near the sea was.
+- Impressed by how near the sea really was.
 x Matter-of-fact: it is nothing more than a note of the walking time.
 ! «Шаги, видимо, были очень большие» pretends to defend the promise in order to expose it.
 
@@ -58,7 +58,7 @@ x Before leaving home.
 + To have a quick snack.
 ~ To eat something.
 - To have a full three-course lunch.
-x To book a table.
+x To book a table for lunch.
 ! «Перекусить» is a small, quick meal; it is set against «обед», the proper meal they had to wait for.
 
 [infer] Бабушка первый раз попробовала суши, вежливо всё съела и спросила: «Интересно. А когда принесут еду?»
@@ -79,21 +79,21 @@ x She wants to order more sushi.
 x Travelers who plan nothing see nothing.
 ! Each type is given its own reward, and the last clause supplies the twist.
 
-[purpose] Уважаемые пассажиры! Посадка на рейс 245 до Со'чи будет проходить через выход № 7 вместо выхода № 3. Просим пройти к новому выходу.
+[purpose] Уважаемые пассажиры! Посадка на рейс двести сорок пять до Со'чи будет проходить через выход номер семь вместо выхода номер три. Просим пройти к новому выходу.
 = Dear passengers! Boarding for flight 245 to Sochi will take place through gate 7 instead of gate 3. Please proceed to the new gate.
 ? What is the announcement for?
-+ To send passengers of one flight to a different gate.
++ To change a flight's gate.
 ~ To give information about flight 245.
 - To announce that flight 245 has been canceled for today.
 x To announce a new flight to Sochi.
-! «Через выход № 7 вместо выхода № 3» is a change of gate. The flight itself is unchanged.
+! «Через выход номер семь вместо выхода номер три» is a change of gate. The flight itself is unchanged.
 
 [ref] Официант принёс суп и рыбу. Она была холодная, и мы попросили её подогреть.
 = The waiter brought the soup and the fish. It was cold, and we asked for it to be warmed up.
 ? What was cold?
 + The fish.
 ~ Something the waiter brought.
-- The soup.
+- The soup they ordered.
 x Both dishes.
 ! «Она… холодная» is feminine and can refer only to «рыба»; «суп» is masculine.
 

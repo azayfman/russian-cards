@@ -46,7 +46,7 @@
 Моя сестра не {носит|носить} шубу: она любит животных. = My sister doesn't wear a fur coat: she loves animals.
 Летом мы {носим|носить} футболки. = In summer we wear T-shirts.
 Вы {носите|носить} очки? = Do you wear glasses?
-Курсанты {носят|носить} форму каждый день. = The cadets wear uniform every day.
+Курсанты {носят|носить} форму каждый день. = The cadets wear uniforms every day.
 Я {прошу|просить} вас говорить медленно. = I ask you to speak slowly.
 Почему ты никогда не {просишь|просить} о помощи? = Why do you never ask for help?
 Он {просит|просить} показать чёрные перчатки. = He asks to be shown the black gloves.

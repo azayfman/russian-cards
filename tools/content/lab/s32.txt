@@ -48,7 +48,7 @@
 Когда началась гроза, грузовик {вёз|возить / везти} снаряды на склад. = When the storm began, the truck was taking shells to the depot.
 Всю войну этот поезд {возил|возить / везти} раненых. = All through the war this train carried the wounded.
 Я {несу|носить / нести} приказ в штаб, не мешайте. = I am taking an order to headquarters; don't get in my way.
-Солдаты {носят|носить / нести} форму. = Soldiers wear uniform.
+Солдаты {носят|носить / нести} форму. = Soldiers wear uniforms.
 Мы {везём|возить / везти} медикаменты в госпиталь, пропустите нас! = We are taking medical supplies to the hospital; let us through!
 Этот корабль каждый месяц {возит|возить / везти} технику через океан. = Every month this ship carries equipment across the ocean.
 
@@ -118,7 +118,7 @@
 С {самого|самый} начала было ясно, что бой будет тяжёлый. = From the very beginning it was clear that the battle would be hard.
 Это {самый|самый} мощный танк в армии. = This is the most powerful tank in the army.
 Это {самая|самый} важная задача. = This is the most important task.
-Он попал в {самую|самый} цель. = He hit the target dead center.
+Он попал в {самую|самый} середину мишени. = He hit the very middle of the target.
 Противник перешёл в наступление в {самом|самый} начале дня. = The enemy went on the offensive at the very start of the day.
 Это {самое|самый} опасное место на фро'нте. = This is the most dangerous place on the front.
 
@@ -198,7 +198,7 @@
 Разведчики работают в {тылу|тыл|тыле, тыла, тыл} противника. = The scouts operate behind enemy lines.
 Командир погиб в {бою|бой|бое, боя, бой}. = The commander was killed in battle.
 Они воевали с {врагом|враг} четыре года. = They fought the enemy for four years.
-Он воевал против {противника|противник} на юге. = He fought against the enemy in the south.
+Он воевал на юге против сильного {противника|противник}. = He fought against a strong enemy in the south.
 Генерал приказал {полку|полк} занять оборону. = The general ordered the regiment to take up a defensive position.
 Командир приказал всем {солдатам|солдат} открыть огонь. = The commander ordered all the soldiers to open fire.
 Он поставил задачу перед {ротой|рота}. = He set the company its task.

@@ -10,7 +10,7 @@ x The minister kept his post.
 [num] В парламенте триста депутатов. Чтобы принять закон, нужно больше половины всех голосов. За закон проголосовали сто пятьдесят человек.
 = There are three hundred deputies in parliament. To pass a law, more than half of all the votes are needed. A hundred and fifty people voted for the law.
 ? Was the law passed?
-+ No: a hundred and fifty is exactly half, and more than half is required.
++ No: a hundred and fifty is only half.
 ~ No: there were not enough votes.
 - Yes: half of the deputies supported it.
 x Yes: a hundred and fifty votes is a clear majority of those who were present.
@@ -19,9 +19,9 @@ x Yes: a hundred and fifty votes is a clear majority of those who were present.
 [cause] Посла отозвали не из-за самого инцидента, а из-за того, что соседняя страна отказалась принести извинения.
 = The ambassador was recalled not because of the incident itself but because the neighboring country refused to apologize.
 ? What led to the ambassador's recall?
-+ The other country's refusal to apologize for the incident.
++ The other side's refusal to apologize.
 ~ The other country's reaction.
-- The incident itself.
+- The incident itself, which caused an outcry.
 x A request by the ambassador himself to be allowed to go home.
 ! «Не из-за самого инцидента, а из-за того, что…» separates the event from the response to it.
 
@@ -37,7 +37,7 @@ x Bored.
 [vocab] Страны договорились о взаимном сокращении вооружений.
 = The countries agreed on a mutual reduction of armaments.
 ? What does «взаимном» add?
-+ Both countries will reduce their armaments, each in step with the other.
++ Both sides will cut their arms, each in step.
 ~ The reduction concerns more than one country.
 - Only one of the two countries will reduce its armaments, and the other will watch.
 x The reduction is temporary.
@@ -64,8 +64,8 @@ x Rejected by the second parliament.
 [infer] На выборы пришло тридцать процентов избирателей. Победитель получил шестьдесят процентов голосов и сказал, что его поддерживает большинство народа.
 = Thirty percent of the voters came to the elections. The winner received sixty percent of the votes and said that he is supported by the majority of the people.
 ? How well founded is the winner's claim?
-+ Poorly: sixty percent of thirty is less than a fifth of all voters.
++ Poorly: that is under a fifth of all voters.
 ~ It is an exaggeration.
-- Well: he received sixty percent.
+- Well: he received sixty percent of the votes cast.
 x It cannot be judged from the figures given, since they say nothing about turnout.
 ! Sixty percent of a thirty-percent turnout is eighteen percent of the electorate. He won the vote, not the majority of the people.

@@ -94,7 +94,7 @@
 Учёные наконец {определили|определять / определить} возраст Вселенной. = Scientists have finally determined the age of the universe.
 Хирург впервые {применил|применять / применить} новый метод. = The surgeon used the new method for the first time.
 Этот метод {применяли|применять / применить} много лет. = This method was used for many years.
-Болезнь сразу {сказалась|сказываться / сказаться} на его работе: он стал ошибаться. = The illness told on his work at once: he began to make mistakes.
+Болезнь сразу {сказалась|сказываться / сказаться} на его работе: он стал ошибаться. = The illness affected his work at once: he began to make mistakes.
 За год инженеры {усовершенствовали|совершенствовать / усовершенствовать} оборудование. = Within a year the engineers improved the equipment.
 Он всю жизнь {совершенствовал|совершенствовать / усовершенствовать} свой метод. = All his life he was perfecting his method.
 Врачи {справились|справляться / справиться} с опухолью, и больной вернулся домой. = The doctors dealt with the tumor, and the patient went home.
@@ -137,7 +137,7 @@
 Я {совершенствую|совершенствовать} свой русский язык. = I am perfecting my Russian.
 Учёный {совершенствует|совершенствовать} свой метод. = The scientist is perfecting his method.
 Инженеры {совершенствуют|совершенствовать} оборудование. = The engineers are improving the equipment.
-Курение {скажется|сказаться} на вашем здоровье. = Smoking will tell on your health.
+Курение {скажется|сказаться} на вашем здоровье. = Smoking will affect your health.
 Плохая пища {сказывается|сказываться} на крови. = Poor food affects the blood.
 Это оборудование {предназначается|предназначаться} для больниц. = This equipment is intended for hospitals.
 Эти помещения {предназначаются|предназначаться} для опытов. = These rooms are intended for experiments.
@@ -193,7 +193,7 @@
 Хирург сделал пять {операций|операция} за день. = The surgeon performed five operations in a day.
 В мясе много {белков|белок}. = There is a lot of protein in meat.
 В больнице двадцать {помещений|помещение} для опытов. = The hospital has twenty rooms for experiments.
-Существует много видов {опухолей|опухоль}. = There are many kinds of tumours.
+Существует много видов {опухолей|опухоль}. = There are many kinds of tumors.
 Перед наукой стоит несколько {вызовов|вызов}. = Science faces several challenges.
 В институте работает сто {учёных|учёный|учёные, учёным, учёными}. = A hundred scientists work at the institute.
 От этой болезни пока нет {лекарств|лекарство}. = There are no medicines for this illness yet.

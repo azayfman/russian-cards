@@ -11,7 +11,7 @@
 x Nothing: she may only be a few minutes late. // She cancels six o'clock outright.
 ^ Давай встретимся в половине восьмого, только не у кинотеатра, а прямо в кафе напротив
 ? [cause] Why can Olya not come at six?
-+ She has been asked to stay at work until seven. // She gives this reason right after the colon.
++ She has been asked to stay at work until seven. // She gives this reason straight after saying she cannot come at six.
 ~ She won't be free until later; something has come up at work. // True, but the message says exactly what happened.
 - She has to go and buy the tickets first. // She already has the tickets.
 x She is already sitting in the café and waiting for Katya. // The café is where they will meet later.
@@ -101,7 +101,7 @@ x Eight hundred rubles. // Eight is the number of the building.
 x Cold and foggy, around zero. // That is the morning.
 ^ Днём выйдет солнце и станет теплее, до десяти градусов | Дождя не будет до самого вечера
 ? [cause] Why are drivers asked to take care in the morning?
-+ The roads will be slippery. // The reason follows the colon.
++ The roads will be slippery. // Right after the advice to drive carefully comes «на дорогах будет скользко».
 ~ The morning weather will be bad for driving. // True, but the forecast names the danger.
 - Heavy rain is expected in the morning. // Rain is possible only in the evening.
 x A strong wind will be blowing. // «Ветер слабый».
@@ -141,7 +141,7 @@ x A request for money for museum tickets. // No money is needed.
 x To the train station. // The train is later, and the group goes there together.
 ^ Автобус будет стоять за собором, а не там, где вы сейчас выходите
 ? [cause] Why can the bus not wait for latecomers?
-+ They have a train at four. // The reason comes after the colon.
++ They have a train at four. // Right after «никого ждать не сможем» the guide says «в четыре у нас поезд».
 ~ The group is short of time. // True, but the guide says why.
 - The free hour ends at four. // The bus leaves at three; four is the train.
 x The group has plenty of time before its train. // The opposite: the four o'clock train is why nobody can be waited for.

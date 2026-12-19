@@ -219,6 +219,13 @@ def qa(m, k):
     if per < 0.1: return 'a fragment (%.2f s for %d syllables)' % (m['dur'], syllables(k))
     if m['dur'] > 1.5 and per > 1.2: return 'too long (%.1f s): noise or more than one take' % m['dur']
     return ''
+MIN_SNR = 10                        # dB of speech above the noise below which a take is mostly hiss
+def snr(path):
+    """How far the word stands above the noise, in dB: the loudest 50 ms but one against the quietest fifth. Clean takes measure
+    25 to 50 dB, the worst kept one 13; Ru-генерал.ogg (8.5) and Ru-участник.ogg (6.3) are hiss with a faint word in it."""
+    e = ff(['-i', path, '-af', 'aresample=44100,asetnsamples=2205,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level', '-f', 'null', '-']).stderr
+    v = sorted(float(x) for x in re.findall(r'RMS_level=(-?[\d.]+)', e))
+    return 99.0 if len(v) < 6 else v[-2] - v[len(v) // 5]
 def fixable(m):
     """What the current encoder does better for a shipped file: a click left after a long pause (танец, неужели), or a word
     too short for loudnorm's measurement that came out several dB too loud (он, мы, у)."""
@@ -278,7 +285,7 @@ def cmd_encode(work, repo, only_shipped=False):
         if not src or not os.path.exists(src): return None
         fid = hashlib.sha1(k.encode('utf-8')).hexdigest()[:7]
         if k in old or os.path.exists(mp3(fid)): fid = hashlib.sha1(('%s\t%s\t%d' % (k, title, ENC)).encode('utf-8')).hexdigest()[:7]
-        err = encode_one(src, mp3(fid)) or qa(measure(mp3(fid)), k)
+        err = encode_one(src, mp3(fid)) or qa(measure(mp3(fid)), k) or (snr(src) < MIN_SNR and 'mostly noise (%.1f dB above it)' % snr(src))
         if err:
             if not quiet: notes.append((k, 'not shipped, ' + err + ': ' + title))
             if os.path.exists(mp3(fid)) and fid not in {o[0] for o in old.values()}: os.remove(mp3(fid))
@@ -293,6 +300,9 @@ def cmd_encode(work, repo, only_shipped=False):
         if o and (o[1] == title or not title or not os.path.exists(orig_of(work, title, meta) or '')):
             bad = qa(got[k], k)
             if bad.startswith('a fragment'): notes.append((k, 'dropped, ' + bad + ': ' + o[1])); continue
+            src = orig_of(work, o[1], meta)      # a take longer than usual may be a faint word in hiss: measure its original
+            if src and os.path.exists(src) and got[k]['dur'] / syllables(k) > 0.6 and snr(src) < MIN_SNR:
+                notes.append((k, 'dropped, mostly noise (%.1f dB above it): %s' % (snr(src), o[1]))); continue
             fid = o[0]; why = fixable(got[k]) or bad
             if why:                 # try the current encoder on the same original; keep the new file only if it is better
                 new = make(k, o[1], why, quiet=True); n = new and measure(mp3(new))

@@ -1,7 +1,7 @@
 # gov108 | Молиться кому, восхищаться чем, вера во что | {Молиться} + dative, {за} + accusative. {Восхищаться}, {интересоваться}, {увлекаться}, {наслаждаться}, {известен} + instrumental. {Вера в} + accusative. {В рамках}, {выставка}, {произведение}, {автор} + genitive. {Посвящён} + dative. {Снять фильм по} + dative. {Смотреть на} + accusative, {ждать} + genitive of what is hoped for ({ждать вдохновения}). A few items need only the subject or a direct object ({играет роль}).
 Верующие молятся {Богу|Бог}. = Believers pray to God.
 Мать молится за {сына|сын}. = The mother prays for her son.
-Зрители восхищаются {игрой|игра} актёров. = The audience admire the actors' playing.
+Зрители восхищаются {игрой|игра} актёров. = The audience admires the actors' performance.
 Она восхищается русской {живописью|живопись}. = She admires Russian painting.
 Он интересуется {искусством|искусство}. = He is interested in art.
 Сестра увлекается {театром|театр}. = My sister is really into the theater.
@@ -11,9 +11,9 @@
 Концерт прошёл в рамках {фестиваля|фестиваль}. = The concert took place as part of the festival.
 В музее открылась выставка {икон|икона}. = An exhibition of icons has opened at the museum.
 Это произведение {искусства|искусство}. = This is a work of art.
-Кто автор этой {постановки|постановка}? = Who is the author of this production?
+Кто автор этой {постановки|постановка}? = Who directed this production?
 Фильм посвящён {художнику|художник}. = The film is devoted to an artist.
-Режиссёр снял фильм по {роману|роман} Толсто'го. = The director made a film from Tolstoy's novel.
+Режиссёр снял фильм по {роману|роман} Толсто'го. = The director made a film based on Tolstoy's novel.
 Труппа уехала на {гастроли|гастроли|гастролях, гастролей, гастролям} в Сибирь. = The company has gone on tour to Siberia.
 Она играет главную {роль|роль} в новом спектакле. = She plays the leading role in the new production.
 Зрители смотрели на {сцену|сцена} с восхищением. = The audience watched the stage with admiration.
@@ -50,7 +50,7 @@
 Стихи {Ахматовой|Ахматова|Ахма'тову, Ахматова, Ахма'товым} знают все. = Everyone knows Akhmatova's poems.
 Режиссёр восхищается {Че'ховым|Чехов|Чехова, Че'хову, Че'хове}. = The director admires Chekhov.
 Мы читаем рассказы {Чехова|Чехов|Че'хову, Че'ховым, Че'хове}. = We are reading Chekhov's stories.
-Этот спектакль поставлен по {Гоголю|Гоголь|Гоголя, Гоголем, Гоголе}. = This play is staged after Gogol.
+Этот спектакль поставлен по {Гоголю|Гоголь|Гоголя, Гоголем, Гоголе}. = This play is based on Gogol.
 В музее есть зал {Пушкина|Пушкин|Пушкину, Пу'шкиным, Пу'шкине}. = The museum has a Pushkin room.
 Она пишет книгу о {Чайко'вском|Чайко'вский|Чайко'вского, Чайко'вскому, Чайко'вским}. = She is writing a book about Tchaikovsky.
 Туристы восхищаются {Достое'вским|Достое'вский|Достое'вского, Достое'вскому, Достое'вском}. = The tourists admire Dostoevsky.
@@ -136,7 +136,7 @@
 Икона {укра'дена|украсть|укра'ден, укра'дено, укра'дены} из храма. = The icon has been stolen from the church.
 Здание театра {построено|построить|построен, построена, построены} в прошлом веке. = The theater building was put up in the last century.
 На картине {изображена'|изобразить|изображён, изображено', изображены'} мать художника. = The picture shows the artist's mother.
-Зрители {восхищены'|восхитить|восхищён, восхищена', восхищено'} игрой труппы. = The audience are delighted with the company's playing.
+Зрители {восхищены'|восхитить|восхищён, восхищена', восхищено'} игрой труппы. = The audience is delighted with the company's performance.
 Спектакль, {поста'вленный|поставить|поста'вленного, поста'вленная, поста'вивший} молодым режиссёром, идёт уже год. = The play staged by a young director has been running for a year.
 Мы видели икону, {напи'санную|написать|напи'санная, напи'санной, написа'вшую} в двенадцатом веке. = We saw an icon painted in the twelfth century.
 Зрители, {прише'дшие|прийти|прише'дших, прише'дшим, прише'дший} на премьеру, долго аплодировали. = The spectators who came to the première applauded for a long time.

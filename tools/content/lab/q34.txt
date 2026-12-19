@@ -1,7 +1,7 @@
-[cause] Посылку отправили в понедельник, а пришла она только через две недели. На почте объяснили, что адрес был написан неправильно: вместо дома 15 — дом 51.
+[cause] Посылку отправили в понедельник, а пришла она только через две недели. На почте объяснили, что адрес был написан неправильно: вместо дома пятнадцать — дом пятьдесят один.
 = The package was sent on Monday but arrived only two weeks later. At the post office they explained that the address had been written wrongly: house 51 instead of house 15.
 ? Why did the package take so long?
-+ The house number in the address had its digits the wrong way around.
++ The number 15 was written as 51.
 ~ There was a mistake in the address.
 - The post office lost it and could not find it again for two whole weeks.
 x It was sent on the wrong day.
@@ -10,8 +10,8 @@ x It was sent on the wrong day.
 [infer] Бабушка завела' страницу в соцсети', чтобы видеть фотографии внуков. Через месяц у неё было больше подписчиков, чем у них: она пишет о своём огороде.
 = Grandmother set up a page on a social network in order to see her grandchildren's photographs. A month later she had more followers than they did: she writes about her vegetable garden.
 ? What unexpected thing happened?
-+ Her posts about the garden made her more popular online than her grandchildren.
-~ She began to write on the page herself.
++ She got more followers than her grandchildren.
+~ She began to write on the page herself, about her garden.
 - Her grandchildren stopped posting photographs as soon as she began to post her own.
 x She closed the page after a month.
 ! She joined to look, not to write, yet «больше подписчиков, чем у них». The reason follows the colon.
@@ -20,8 +20,8 @@ x She closed the page after a month.
 = Delivery costs three hundred rubles. For orders of three thousand rubles or more, delivery is free. I ordered goods for two thousand eight hundred.
 ? How much will the customer pay in all?
 + Three thousand one hundred rubles.
-~ More than three thousand rubles.
-- Two thousand eight hundred rubles.
+~ More than three thousand rubles in all.
+- Two thousand eight hundred rubles only.
 x Three thousand three hundred rubles.
 ! The order is below three thousand, so delivery is charged: 2,800 + 300. Free delivery would have needed another two hundred rubles of goods.
 
@@ -29,7 +29,7 @@ x Three thousand three hundred rubles.
 = The site was down all day. The company reported that the cause was not hackers, as people were writing online, but an ordinary update that went wrong.
 ? What caused the outage, according to the company?
 + A routine update that failed.
-~ A technical fault of its own.
+~ A technical fault of the company's own.
 - An attack by hackers.
 x Too many visitors at once.
 ! «Не хакеры… а обычное обновление, которое пошло не так». The hackers are the rumor the company denies.
@@ -40,14 +40,14 @@ x Too many visitors at once.
 + Concern: online contacts are not the same as friends.
 ~ Doubt.
 - Mockery: he laughs at his son's three hundred friends.
-x Pride in how popular his son is.
+x Pride in how very popular his son is with so many friends.
 ! The question is asked gently, and the long silence does the work. Nothing suggests a joke at the son's expense.
 
 [vocab] Пользователь, оставивший отзыв, утверждает, что товар не соответствует описанию.
 = The user who left the review maintains that the item does not match its description.
 ? What is the user's complaint?
 + What arrived is not what the description promised.
-~ He is unhappy with the item.
+~ He is unhappy with the item he received in the mail.
 - The item arrived late.
 x The description of the item was much too long to read.
 ! «Не соответствует описанию» means it does not correspond to the description. Nothing is said about delivery.
@@ -73,13 +73,13 @@ x Letters are better than messages.
 [infer] Компания пишет, что данные пользователей «надёжно защищены». Ниже мелким шрифтом: «Компания может передавать данные третьим лицам в рекламных целях».
 = The company writes that users' data are "securely protected". Below, in small print: "The company may pass data to third parties for advertising purposes."
 ? What does the small print show?
-+ The promise of protection does not stop the company itself from handing the data to advertisers.
++ The company may still hand the data to advertisers.
 ~ The promise is weaker than it sounds.
 - The data are never shown to anyone at all, inside the company or outside it, whatever happens.
 x The company has been hacked.
 ! «Может передавать данные третьим лицам» sits beside «надёжно защищены». Protection from outsiders is one thing; the company's own use is another.
 
-[purpose] Уважаемый клиент! Ваша посылка ждёт вас в отделении № 12. Срок хранения — семь дней. При получении нужен паспорт.
+[purpose] Уважаемый клиент! Ваша посылка ждёт вас в отделении номер двенадцать. Срок хранения — семь дней. При получении нужен паспорт.
 = Dear customer! Your package is waiting for you at branch No. 12. It will be kept for seven days. A passport is needed to pick it up.
 ? What does the customer need to know from this message?
 + Where to pick up the package, within what time, and what document to bring.
@@ -91,7 +91,7 @@ x That the package has been sent back.
 [ref] Отправитель написал на конверте только свой адрес, а адрес получателя забыл. Письмо вернулось к нему через три дня.
 = The sender wrote only his own address on the envelope and forgot the recipient's address. Three days later the letter came back to him.
 ? To whom did the letter come back?
-+ To the sender, whose address was the only one on the envelope.
++ To the sender.
 ~ To the person who had mailed it.
 - To the recipient.
 x To the post office, where it has stayed ever since and will stay for good.

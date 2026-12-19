@@ -93,7 +93,7 @@
 # amount | After много, мало, несколько, сколько, большинство | Words of quantity take the genitive plural of things you can count, and the genitive singular of things you cannot: {много зверей}, {несколько дней}, but {много снега}.
 В лесу живёт много {зверей|зверь}. = Many wild animals live in the forest.
 Мы были там несколько {дней|день}. = We were there for several days.
-Сколько {градусов|градус} сегодня? = How many degrees is it today?
+Сколько {градусов|градус} сегодня? = What is the temperature today?
 Большинство {людей|человек} любит лето. = Most people love summer.
 В горах зимой очень много {снега|снег}. = In the mountains there is a great deal of snow in winter.
 В этом году мало {оса'дков|осадки}. = There is little precipitation this year.

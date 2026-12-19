@@ -34,7 +34,7 @@
 Троллейбус {подъехал} к остановке. = The trolley bus pulled up to the stop.
 Грузовик {отъехал} от заправки. = The truck pulled away from the gas station.
 Водитель {переехал|-|въехал, подъехал, отъехал} мост и повернул налево. = The driver crossed the bridge and turned left.
-Он {проехал} мимо поворота и должен был вернуться. = He drove past the turning and had to go back.
+Он {проехал} мимо поворота и должен был вернуться. = He drove past the turn and had to go back.
 По дороге на работу он {заехал} на заправку. = On the way to work he stopped at the gas station.
 Он {доехал} до города за два часа. = He reached the town in two hours.
 Автомобиль {въехал|-|подъехал, отъехал, доехал} в гараж. = The car drove into the garage.
@@ -61,7 +61,7 @@
 Такси подъехало {к} гостинице. = The taxi pulled up to the hotel.
 Машина отъехала {от} дома. = The car drove away from the house.
 Поезд переехал {через} мост. = The train crossed the bridge.
-Мы проехали {мимо} поворота. = We drove past the turning.
+Мы проехали {мимо} поворота. = We drove past the turn.
 Мы доехали {до} заправки. = We reached the gas station.
 Он зашёл {в} автосалон посмотреть цены. = He dropped into the car showroom to look at the prices.
 Мы заехали {к} бабушке по дороге. = We called on Grandmother on the way.
@@ -92,13 +92,13 @@
 Автомобиль въехал в {город|город}. = The car drove into the town.
 Мы выехали из {города|город} в шесть. = We left town at six.
 Он зашёл в {аптеку|аптека} по дороге. = He dropped into the pharmacy on the way.
-Мы заехали к {другу|друг}. = We called on a friend.
+Мы заехали к {другу|друг}. = We stopped by a friend's place.
 Полицейский подошёл к {машине|машина}. = The policeman came up to the car.
 Отойдите от {края|край} дороги. = Step back from the edge of the road.
 Мы шли вдоль {реки|река}. = We walked along the river.
 Дорога идёт вдоль {берега|берег}. = The road runs along the shore.
 Мы ехали мимо {леса|лес}. = We were driving past a forest.
-Он дошёл до {поворота|поворот}. = He walked as far as the turning.
+Он дошёл до {поворота|поворот}. = He walked as far as the turn.
 Она вышла из {автобуса|автобус}. = She got off the bus.
 Скорая помощь подъехала к {дому|дом}. = The ambulance drove up to the house.
 Мы проехали через {туннель|туннель}. = We drove through the tunnel.

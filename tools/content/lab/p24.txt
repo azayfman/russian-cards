@@ -12,7 +12,7 @@
 * подъезд — entrance, stairwell; повернуть — to turn; одинаковый — identical; детская площадка — playground; звонок — doorbell; стучать — to knock; коврик — doormat; испечь — to bake; увидеть — to see
 ? [detail] How can Sasha tell the right building from its twin?
 + By the old tree standing in front of it. // «Наш — тот, перед которым стоит старое дерево.»
-~ By something that stands outside it. // True, but the note says what.
+~ By something that stands right outside it. // True, but the note says what.
 - By the children's playground right in front of it. // The playground is between the two buildings, so it marks neither.
 x By the store next to it. // The store comes earlier on the way.
 ^ наш — тот, перед которым стоит старое дерево
@@ -59,7 +59,7 @@ x They open their presents. // Presents are only said to lie under the tree.
 ^ сначала «провожают» старый год
 ? [detail] When exactly do people exchange good wishes?
 + At midnight, as the clock strikes. // «Ровно в полночь… В эту минуту все желают друг другу счастья.»
-~ Around midnight, after the speech. // True, but the text is exact to the minute.
+~ Around midnight, right after the speech. // True, but the text is exact to the minute.
 - At five to twelve, during the president's speech. // The speech comes first; the wishes follow the clock.
 x On the morning of the first. // By then everyone is asleep.
 ^ В эту минуту все желают друг другу счастья

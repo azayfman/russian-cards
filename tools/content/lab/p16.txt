@@ -1,13 +1,13 @@
 @ Один день курсанта | рассказ | One day in a cadet's life
 Меня зовут Денис, я курсант военного института. Мой день начинается в шесть часов: подъём! До завтрака у нас зарядка; потом мы умываемся, убираем казарму и идём в столовую.
 В восемь начинаются занятия. Сегодня у нас русский язык и стрельба. На уроке русского языка мы переводили статью о флоте. Статья была трудная, и я закончил её только после перерыва.
-После обеда наш взвод был на полигоне. Мы стреляли из автомата. Сержант сказал, что я стреляю лучше, чем месяц назад, но ещё хуже, чем мой сосед Олег.
+После обеда наш взвод был на полигоне. Мы стреляли из автомата. Сержант сказал, что я стреляю лучше, чем месяц назад, но пока ещё хуже, чем мой сосед Олег.
 Занятия закончились в пять. После ужина у нас свободное время: Олег пишет письма домой, а я учу новые слова. Отбой в десять. В казарме темно и тихо, но я ещё долго думаю о доме.
 = My name is Denis, I am a cadet at a military institute. My day begins at six o'clock: reveille! Before breakfast we have morning exercises; then we wash, tidy the barracks and go to the mess hall.
 = At eight classes begin. Today we have Russian and shooting. In the Russian lesson we translated an article about the navy. The article was difficult, and I finished it only after the break.
 = After lunch our platoon was at the range. We fired assault rifles. The sergeant said that I shoot better than a month ago, but still worse than my neighbor Oleg.
 = Classes ended at five. After supper we have free time: Oleg writes letters home, and I learn new words. Lights out is at ten. The barracks are dark and quiet, but I go on thinking about home for a long time.
-* тихо — quiet; ещё — still; сосед — neighbor (here: the man in the next bunk); зарядка — morning exercises; наш — our
+* тихо — quiet; ещё — still; пока ещё — still, so far; сосед — neighbor (here: the man in the next bunk); зарядка — morning exercises; наш — our
 ? [seq] What happens between reveille and breakfast?
 + Exercises, then washing and tidying. // The semicolon and «потом» give the order: exercises, then washing and tidying, then the mess hall.
 ~ The cadets do their morning exercises. // True, but two more things happen before breakfast.
@@ -25,7 +25,7 @@ x He finished it long before anyone else in the group did. // «Только п�
 ~ It has improved over the past month. // True, but the sergeant's sentence has a second half.
 - It is now the best in the platoon. // He is still behind his own neighbor.
 x It has got worse over the past month. // «Лучше, чем месяц назад.»
-^ я стреляю лучше, чем месяц назад, но ещё хуже, чем мой сосед Олег
+^ я стреляю лучше, чем месяц назад, но пока ещё хуже, чем мой сосед Олег
 ? [tone] What does the last sentence suggest about Denis?
 + He misses home, though he does not complain. // He lies awake thinking of home; no complaint about the service is made anywhere.
 ~ He does not fall asleep at once. // True, but the sentence also says what keeps him awake.

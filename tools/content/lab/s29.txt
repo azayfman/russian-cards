@@ -77,7 +77,7 @@
 Так не {говорят|говорить} по-русски. = One does not say that in Russian.
 Квартиру {сдали|сдать} за один день. = The apartment was let in one day.
 У нас в доме часто {отключают|отключать} воду. = In our building the water is often cut off.
-Вчера нам {принесли|принести} счёт за коммунальные услуги. = Yesterday we were brought the bill for utilities.
+Вчера нам {принесли|принести} счёт за коммунальные услуги. = Yesterday someone brought us the utility bill.
 Стены {покрасили|покрасить} в белый цвет. = The walls were painted white.
 Вам {звонили|звонить} два раза. = There were two calls for you.
 
@@ -178,7 +178,7 @@
 Она {сдаст|сдать} квартиру на год. = She will let the apartment for a year.
 Мы {сдадим|сдать} дом туристам. = We will let the house to tourists.
 Они {сдадут|сдать} экзамен хорошо. = They will pass the exam well.
-Я {сдаю|сдавать} комнату. = I have a room to let.
+Я {сдаю|сдавать} комнату. = I rent out a room.
 Он {сдаёт|сдавать} квартиру в центре. = He lets an apartment in the center.
 Я {приму|принять} душ и приду. = I will take a shower and come.
 Ты {примешь|принять} гостей без меня? = Will you receive the guests without me?

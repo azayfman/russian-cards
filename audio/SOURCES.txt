@@ -240,7 +240,6 @@ f203ddd.mp3	газ	File:LL-Q7737 (rus)-Tatiana Kerbush-газ.wav	Tatiana Kerbus
 5058cd2.mp3	галстук	File:LL-Q7737 (rus)-Tatiana Kerbush-галстук.wav	Tatiana Kerbush	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 755a933.mp3	гараж	File:Ru-гараж.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 c9a8de2.mp3	где	File:LL-Q7737 (rus)-Tatiana Kerbush-где.wav	Tatiana Kerbush	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
-0496bb6.mp3	генерал	File:Ru-генерал.ogg	Glavkos	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0
 ae1d564.mp3	главный	File:Ru-главный.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 7a6b02f.mp3	глаз	File:LL-Q7737 (rus)-Tatiana Kerbush-глаз.wav	Tatiana Kerbush	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 267dc68.mp3	глубокий	File:Ru-глубокий.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -1750,7 +1749,6 @@ b419314.mp3	утро	File:Ru-у́тро.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-
 18cf2e1.mp3	уходить	File:Ru-уходить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 22ed14c.mp3	участвовать	File:Ru-участвовать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 5fa4975.mp3	участие	File:Ru-участие.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
-042821d.mp3	участник	File:Ru-участник.ogg	Glavkos	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0
 2624982.mp3	участок	File:Ru-участок.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 f279d37.mp3	учебник	File:Ru-учебник.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 9fb535b.mp3	учение	File:Ru-учение.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0

@@ -28,8 +28,8 @@ x There were no wounded to collect.
 [infer] Дед никогда не рассказывал о войне. Когда внуки просили, он отвечал: «Кто много рассказывает, тот мало видел».
 = Grandfather never talked about the war. When his grandchildren asked, he would answer: "He who tells a lot has seen little."
 ? What does Grandfather's answer imply?
-+ Those who really saw war do not talk about it, and his own silence follows from what he saw.
-~ He does not like talking about the war.
++ Those who saw war truly do not talk about it.
+~ He does not like talking about the war at all.
 - He saw very little of the war himself, which is why he has so few stories to tell about it.
 x He has forgotten the war.
 ! The saying sets talkers against witnesses. Since he is silent, he places himself among those who saw much.
@@ -49,7 +49,7 @@ x At once, as soon as the very first convoy appeared on the road below.
 + Deep respect for his courage.
 ~ Approval.
 - Polite praise, written only to comfort the mother after bad news.
-x Disappointment.
+x Disappointment in the young soldier.
 ! The deed is told plainly, and «таких солдат… немного» sets Smirnov apart. No bad news is mentioned: the letter tells her what her son did.
 
 [vocab] После трёх суток боёв полк отвели в тыл. Солдатам дали два дня, чтобы выспаться и помыться.
@@ -64,10 +64,10 @@ x Sent home for good.
 [main] Армия — это не только оружие. На одного солдата, который воюет, работают несколько человек: они везут ему еду, топливо и боеприпасы. Без них он провою'ет не больше трёх дней.
 = An army is not only weapons. For each soldier who fights, several people are working: they bring him food, fuel and ammunition. Without them he can fight for three days at most.
 ? What is the main point?
-+ An army's ability to fight depends on the supply effort behind each soldier.
++ Fighting depends on the supply behind each soldier.
 ~ An army needs more than weapons.
 - Several people bring food, fuel and ammunition to each soldier who fights.
-x Weapons do not matter in modern war.
+x Weapons do not really matter in a modern war at all.
 ! The second sentence explains the first, and the last one gives the proof: three days without supply.
 
 [infer] На учениях «противник» захватил штаб за двадцать минут. Генерал сказал, что это лучший результат учений — для «противника».
@@ -79,7 +79,7 @@ x Weapons do not matter in modern war.
 x The real enemy captured the headquarters.
 ! The pause before «для „противника“» turns the compliment into a reproach to the defenders. The quotation marks show it was an exercise.
 
-[purpose] Приказ: «Всем подразделениям оставаться на местах до 6:00. Огонь не открывать, даже если противник откроет его первым. О любом движении докладывать немедленно».
+[purpose] Приказ: «Всем подразделениям оставаться на местах до шести ноль-ноль. Огонь не открывать, даже если противник откроет его первым. О любом движении докладывать немедленно».
 = Order: "All units are to remain in place until 6:00. Do not open fire, even if the enemy opens fire first. Report any movement immediately."
 ? What is the purpose of the order?
 + To keep the units from being drawn into a fight while they go on watching the enemy.

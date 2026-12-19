@@ -3,7 +3,7 @@
 ? What language does the couple speak at home?
 + English.
 ~ The husband's native language.
-- Russian.
+- Russian, the wife's language.
 x Both languages equally.
 ! «Но дома они говорят по-английски»: the second «но» overturns what one would expect from a Russian wife in Moscow.
 
@@ -58,7 +58,7 @@ x They are both Russian.
 + Outside, over there.
 ~ Somewhere other than here.
 - Right here.
-x Nowhere at all.
+x Nowhere at all, inside or out.
 ! «Здесь нельзя. Можно там, на улице.»
 
 [cause] Курсант говорит по-английски быстро, а по-русски медленно. Он американец.
@@ -67,14 +67,14 @@ x Nowhere at all.
 + English is his own language.
 ~ He knows English better.
 - He speaks Russian better than English.
-x He does not speak English.
+x He does not speak English at all.
 ! He is «американец», so English is his own language; Russian he still speaks «медленно».
 
 [detail] — Куда вы идёте? — Домой. — А Анна? — Она идёт на встречу.
 = "Where are you going?" "Home." "And Anna?" "She is going to a meeting."
 ? Where is Anna going?
 + To a meeting.
-~ Not home.
+~ Not home, but somewhere else.
 - Home.
 x To the library.
 ! «Она идёт на встречу». «Домой» is where the first speaker is going.

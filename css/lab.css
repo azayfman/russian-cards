@@ -154,3 +154,16 @@
 #lgl .glsave.in{background:transparent;color:#cfc6b8;border:1px solid rgba(255,255,255,.25);pointer-events:none}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.cmp>div{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:var(--r2);background:var(--panel);border:1px solid var(--line);text-align:left;min-width:0}.cmp b{font-size:17px}.cmp small{color:var(--mute);font-size:13px}.cmp span.ru{font-size:14.5px;margin-top:4px}
 .ownt{display:block;width:100%;min-height:210px;padding:12px 14px;border-radius:var(--r2);border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 17px/1.5 var(--fr);resize:vertical}
+/* Words I confuse: a pair of the learner's own, with 'Not a mix-up' beside it */
+.prow{padding:0 12px 0 0}.prow>.pmain{flex:1;min-width:0;display:flex;align-items:center;padding:13px 0 13px 15px;text-align:left;font-weight:500;min-height:54px}.prow>.pmain>span{flex:1;min-width:0}.prow>.chip{flex:none;white-space:nowrap}
+/* after a passage: put it into English, or sum it up */
+.lren{display:flex;justify-content:center;margin:-2px 0 12px}
+/* iPad and wider: the passage (.pl) and its questions (.pqs) side by side; the passage pane stays in view and scrolls on its own */
+@media (min-width:900px){
+  #lbody:has(>.pass>.pqs){max-width:1180px}
+  .pass:has(>.pqs){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:26px;align-items:start}
+  .pass:has(>.pqs)>.read-jumps{display:none}
+  .pass:has(>.pqs)>.pl{grid-column:1;position:sticky;top:0;max-height:calc(100dvh - var(--st) - 150px);overflow-y:auto;overscroll-behavior:contain;padding-right:6px}
+  .pass:has(>.pqs)>.pqs{grid-column:2}
+  .pass:has(>.pqs)>.pqs>.sec:first-child{margin-top:4px}
+}

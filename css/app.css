@@ -62,8 +62,12 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:
  linear-gradient(180deg,color-mix(in srgb,var(--bg) calc(var(--scrim)*56%),transparent) 0,color-mix(in srgb,var(--bg) calc(var(--scrim)*80%),transparent) 34%,color-mix(in srgb,var(--bg) calc(var(--scrim)*150%),transparent) 100%)}
 /* Text laid straight on the painting (greeting, section labels and their links, legends) carries a halo in the theme's own
-   background colour, so it reads over a bright sky or a dark field alike. */
-:root{--halo:0 0 1px var(--bg),0 0 3px var(--bg),0 0 9px color-mix(in srgb,var(--bg) 85%,transparent),0 1px 18px color-mix(in srgb,var(--bg) 60%,transparent)}
+   background colour, so it reads over a bright sky or a dark field alike. Blur alone barely reaches past a thin stroke, so eight
+   short offsets draw a soft 1.5 px outline first, then the glow; measured on all 253 paintings at 430 and 320 px, the letters'
+   edges read at 4.5:1 or better at the default dimming, and above 4:1 with the dimming at its lowest (r2-ui measure). The
+   painting shows everywhere else. */
+:root{--halo:1.5px 0 2px var(--bg),-1.5px 0 2px var(--bg),0 1.5px 2px var(--bg),0 -1.5px 2px var(--bg),1px 1px 2px var(--bg),-1px -1px 2px var(--bg),1px -1px 2px var(--bg),-1px 1px 2px var(--bg),0 0 2px var(--bg),0 0 2px var(--bg),0 0 3px var(--bg),0 0 10px var(--bg),0 0 18px color-mix(in srgb,var(--bg) 60%,transparent);
+ --loose:color-mix(in srgb,var(--ink) 78%,var(--bg))}
 #flash{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0}
 #flash.good{animation:flashG .5s ease-out}#flash.bad{animation:flashB .45s ease-out}#flash.gold{animation:flashA .9s ease-out}
 @keyframes flashG{0%{opacity:.5;box-shadow:inset 0 0 90px 20px var(--good)}100%{opacity:0;box-shadow:inset 0 0 90px 20px var(--good)}}
@@ -94,7 +98,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .top h1 small{display:block;font:500 14.5px/1.3 var(--fb);color:var(--mute);margin-top:5px;letter-spacing:0;text-shadow:var(--halo)}
 .sec{display:flex;align-items:center;gap:10px;margin:24px 4px 10px;font:700 12.5px var(--fb);letter-spacing:.13em;text-transform:uppercase;color:var(--mute);text-shadow:var(--halo)}
 .sec span{flex:1}
-.sec button{font:600 13.5px var(--fb);letter-spacing:.02em;text-transform:none;color:var(--acc);padding:12px 8px;margin:-6px -4px}      /* a 40 px target in the same place */
+.sec button{font:600 13.5px var(--fb);letter-spacing:.02em;text-transform:none;color:var(--acc);padding:12px 8px;margin:-6px -4px;text-shadow:var(--halo)}      /* a 40 px target in the same place; the browser's own button style drops the inherited halo */
 .note{font-size:14px;line-height:1.45;color:var(--mute);margin:10px 4px 0}
 .empty{text-align:center;padding:44px 18px;color:var(--mute)}
 .empty h2{font:700 22px var(--fd);color:var(--ink);margin-bottom:6px}
@@ -255,8 +259,8 @@ button.tile:active{transform:scale(.95)}
 
 /* ---------- course */
 .modhead{display:flex;align-items:baseline;gap:10px;margin:26px 4px 12px}
-.modhead h2{font:700 22px var(--fd);flex:1;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.modhead small{color:var(--mute);font-size:13.5px}
+.modhead h2{font:700 22px var(--fd);flex:1;text-shadow:var(--halo)}
+.modhead small{color:var(--mute);font-size:13.5px;text-shadow:var(--halo)}
 .path{display:grid;gap:10px}
 .lnode{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:13px;align-items:center;padding:12px 14px 12px 12px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);text-align:left;box-shadow:var(--shadow2);transition:transform var(--tap) var(--ease),border-color .2s;width:100%;position:relative}
 .lnode:active{transform:scale(.97)}
@@ -297,6 +301,13 @@ button.tile:active{transform:scale(.95)}
 .legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
 .filters select.inp{max-width:none;font-size:16px;padding:9px 22px 9px 9px}
+html.held,html.held body{overflow:hidden}#sheet,#modal{overscroll-behavior:contain}      /* ui.js layers(): a drawer or dialog is open */
+.deckrow+.tiles{margin-top:12px}
+@media (max-width:360px){.filters{gap:6px}.filters select.inp{padding:9px 18px 9px 7px;letter-spacing:-.01em}}      /* 'Any status' whole at 320 px */
+/* a pointer that hovers (iPad trackpad, desktop) sees what it is over */
+@media (hover:hover){.btn:hover,.chip:hover,.mode:hover,.tile:hover,button.panel:hover,.lnode:hover{filter:brightness(1.08)}.row:hover,.crow:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}
+/* light paintings: the white iOS clock and battery get a soft dark strip under them (only where there is a status bar) */
+[data-tone=light] body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(var(--st) * 1.4);background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,0));z-index:19;pointer-events:none}
 
 /* ---------- sheets, modals, toasts */
 #sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .22s ease-out both;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -342,7 +353,7 @@ button.tile:active{transform:scale(.95)}
 .sbar.bump i::after{animation:barshine .6s ease-out}
 @keyframes barshine{to{transform:translateX(100%)}}
 .scount{font:700 14px var(--fn);color:var(--mute);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
-.stbtn span{font:600 14px var(--fd)}.stbtn b{font-weight:800;text-decoration:underline}.stbtn.on{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.stbtn span{font:600 14px var(--fd)}.stbtn b{font-weight:800;text-decoration:underline}.stbtn.on{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--ink);border-color:var(--acc)}.stbtn.on b{color:var(--acc)}
 #combo{align-self:center;font:800 14px var(--fb);letter-spacing:.04em;color:var(--acc-ink);background:linear-gradient(90deg,var(--warn),var(--acc));padding:5px 14px;border-radius:999px;margin-bottom:4px;box-shadow:0 0 18px var(--glow)}
 #combo.pop{animation:combopop .5s var(--spring)}
 @keyframes combopop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
@@ -387,10 +398,11 @@ body.swv .fc.flip{touch-action:none}
 .card-ink .face{background:linear-gradient(160deg,#17130f,#060504);color:#f3ead8;border-color:rgba(255,255,255,.14);--card-ink:#f3ead8;--card-mute:#a79a84;--card-line:rgba(255,255,255,.14)}
 .card-plain .face{background:#fff;color:#16181d;--card-ink:#16181d;--card-mute:#5c6470;--card-line:rgba(0,0,0,.12)}
 .back{transform:rotateY(180deg)}
-.fx-fade .back,.fx-none .back,.fx-slide .back{transform:none;opacity:0;pointer-events:none}
-.fx-fade .face{transition:opacity .22s}.fx-fade.flip .front,.fx-none.flip .front,.fx-slide.flip .front{opacity:0;pointer-events:none}
-.fx-fade.flip .back,.fx-none.flip .back,.fx-slide.flip .back{opacity:1;pointer-events:auto}
-.fx-slide .face{transition:opacity .2s,transform .32s var(--ease)}.fx-slide .back{transform:translateY(22px)}.fx-slide.flip .back{transform:none}.fx-slide.flip .front{transform:translateY(-22px)}
+.fx-fade .back,.fx-none .back,.fx-slide .back{transform:none;opacity:0;pointer-events:none;visibility:hidden}
+.fx-fade .face{transition:opacity .22s,visibility 0s .22s}.fx-fade.flip .front,.fx-none.flip .front,.fx-slide.flip .front{opacity:0;pointer-events:none;visibility:hidden}
+.fx-fade.flip .back,.fx-none.flip .back,.fx-slide.flip .back{opacity:1;pointer-events:auto;visibility:visible}
+.fx-fade.flip .back,.fx-fade:not(.flip) .front{transition:opacity .22s,visibility 0s}
+.fx-slide .face{transition:opacity .2s,transform .32s var(--ease),visibility 0s .2s}.fx-slide.flip .back,.fx-slide:not(.flip) .front{transition:opacity .2s,transform .32s var(--ease),visibility 0s}.fx-slide .back{transform:translateY(22px)}.fx-slide.flip .back{transform:none}.fx-slide.flip .front{transform:translateY(-22px)}
 .face.tb{justify-content:flex-start;padding-top:50px;overflow-y:auto}
 .big{font:700 calc(40px*var(--fs))/1.14 var(--fr);overflow-wrap:anywhere;max-width:100%}
 .big.long{font-size:calc(27px*var(--fs))}.big.vlong{font-size:calc(21px*var(--fs))}
@@ -528,8 +540,11 @@ body.swv .fc.flip{touch-action:none}
 .slots .tl{box-shadow:none;animation:pop .22s var(--spring) backwards}
 .slots.ok{border-color:var(--good);border-style:solid}.slots.no{border-color:var(--bad);border-style:solid;animation:shake .35s}
 .sy{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;margin:6px 0}
-.sy button{font:700 calc(38px*var(--fs)) var(--fr);padding:6px 3px;border-radius:10px;color:inherit;transition:transform var(--tap),background .12s,color .12s;min-width:22px}
-.sy button.v{border-bottom:3px dotted var(--card-line)}
+/* the vowels are the only targets, so they take the width (a slip onto the next vowel is a recorded stress error); the disabled
+   consonants keep only their letter. --n, the letter count when the trainer sets it, shrinks a long word to one line. */
+.sy button{font:700 calc(min(38px,(100vw - 64px)/(var(--n,1)*.9))*var(--fs)) var(--fr);padding:6px 3px;border-radius:10px;color:inherit;transition:transform var(--tap),background .12s,color .12s;min-width:22px}
+.sy button:disabled{min-width:0;padding:6px 1px;opacity:1;cursor:default}
+.sy button.v{border-bottom:3px dotted var(--card-line);padding:6px 7px;min-width:34px}
 .sy button.v:active{transform:scale(1.25) translateY(-4px)}
 .sy button.ok{background:#2f8a48;color:#fff;border-color:transparent}.sy button.no{background:#b8372a;color:#fff;border-color:transparent;animation:shake .3s}
 .lives{display:flex;justify-content:center;gap:6px;margin-bottom:8px;color:var(--bad)}.lives .ic{fill:currentColor;stroke:none;width:22px;height:22px}.lives .ic.lost{opacity:.2}
@@ -584,6 +599,8 @@ svg.chart .ar{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
 .gr .st{font-weight:800;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.16em}
 .gr .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px -2px}
 .gr .tw table{margin:0}
+/* a 320 px screen: the five widest tables (lessons 2, 5, 7, 28, 34) fit with tighter cells instead of hiding a column off to the side */
+@media (max-width:360px){.gr table{font-size:14px}.gr th{padding:5px 4px;letter-spacing:.04em}.gr td{padding:6px 4px}}
 .gr .tip{margin:10px 0;padding:10px 13px;border-radius:13px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);font-size:15px}
 .gr ul{margin:8px 0;padding-left:20px}.gr li{margin:4px 0}
 .gr .hl{color:var(--acc);font-weight:700}
@@ -594,14 +611,23 @@ svg.chart .ar{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
 
 /* ---------- tone: light themes */
 [data-tone=light]{color-scheme:light}
-[data-tone=light] .modhead h2{text-shadow:0 1px 14px rgba(255,255,255,.7)}
-.legend,.view>.note{text-shadow:var(--halo)}
+.legend,.view>.note,.view .empty{text-shadow:var(--halo)}
+/* muted text that sits on the painting is a step nearer the ink than --mute, which is tuned for panels */
+.view :is(.top h1 small,.sec,.legend,.modhead small,.empty),.view>.note{color:var(--loose)}
+[data-tone=light] .view .sec button{color:color-mix(in srgb,var(--acc) 82%,var(--ink))}      /* the accent is tuned to 4.5:1 on the plain background; over a painting it needs a step more */
+/* a switch or a field laid on the painting (Study: Course | Dictionary; Cards: search and filters) gets a panel, like the rows around it:
+   the field's own tint is a shade of black, close to clear on light themes, and its text and placeholder sat on the painting */
+.view .inp:not(:where(.panel,.grp,.hero,.lhero,.tile) .inp){background-color:var(--panel);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hc .view .inp{background-color:color-mix(in srgb,var(--bg) 88%,var(--ink))}      /* the colour only: a select keeps its drawn arrow */
+.view .seg:not(:where(.panel,.grp,.hero,.tile,.mode) .seg){background:var(--panel);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 [data-tone=light] .sw::after{box-shadow:0 2px 5px rgba(0,0,0,.25)}
 .hc{--line:color-mix(in srgb,var(--ink) 45%,transparent);--line2:color-mix(in srgb,var(--ink) 70%,transparent);--mute:color-mix(in srgb,var(--ink) 82%,var(--bg));--faint:color-mix(in srgb,var(--ink) 70%,var(--bg))}
-.hc .panel,.hc .grp,.hc .mode,.hc .tile,.hc .lnode,.hc .hero,.hc .chip,.hc .pill,.hc .seg{background:color-mix(in srgb,var(--bg) 94%,var(--ink))}
-.hc .inp{background:color-mix(in srgb,var(--bg) 88%,var(--ink))}
+.hc .panel,.hc .grp,.hc .mode,.hc .tile,.hc .lnode,.hc .hero,.hc .lhero,.hc .chip,.hc .pill,.hc .seg,.hc .view .seg{background:color-mix(in srgb,var(--bg) 94%,var(--ink))}
+.hc{--loose:color-mix(in srgb,var(--ink) 90%,var(--bg))}
+.hc .chip.on{background:var(--acc);color:var(--acc-ink)}      /* the opaque chip above must not wash out the chosen one (white on pale) */
+.hc .inp{background-color:color-mix(in srgb,var(--bg) 88%,var(--ink))}
 /* high contrast: text that sits on the painting gets a solid band, and the painting is dimmed more */
-.hc .top h1,.hc .sec,.hc .legend,.hc .note{background:color-mix(in srgb,var(--bg) 90%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--bg) 90%,transparent);border-radius:8px}
+.hc .top h1,.hc .sec,.hc .legend,.hc .note,.hc .modhead,.hc .view .empty{background:color-mix(in srgb,var(--bg) 90%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--bg) 90%,transparent);border-radius:8px}
 .hc #scrim{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) calc(var(--scrim)*40% + 40%),transparent) 0,color-mix(in srgb,var(--bg) calc(var(--scrim)*60% + 30%),transparent) 34%,color-mix(in srgb,var(--bg) calc(var(--scrim)*150% + 10%),transparent) 100%)}
 .dense .row{min-height:46px;padding:9px 13px}.dense .panel{padding:13px}.dense .sec{margin-top:18px}
 .rm *,.rm *::before,.rm *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}

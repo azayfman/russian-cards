@@ -1,25 +1,25 @@
 [num] Вкладчик положил в банк сто тысяч рублей под десять процентов годовых. Цены за этот год выросли на двенадцать процентов.
 = A depositor put a hundred thousand rubles in the bank at ten percent a year. Prices rose by twelve percent over that year.
 ? What happened to the buying power of his money?
-+ It fell slightly: the interest did not keep up with prices.
++ It fell slightly: prices rose faster.
 ~ It did not grow.
-- It grew by ten percent.
+- It grew by ten percent, the interest he was paid.
 x It grew by twenty-two percent, exactly as the bank had promised.
 ! He has ten percent more rubles, but goods cost twelve percent more, so the money buys a little less than before.
 
 [infer] Банк предлагает кредит «под ноль процентов». Ниже мелким шрифтом: страховка обязательна и стоит пятнадцать процентов от суммы кредита.
 = The bank offers a loan "at zero percent". Below, in small print: insurance is compulsory and costs fifteen percent of the loan amount.
 ? What does the small print reveal?
-+ The loan is not free: the cost has been moved into compulsory insurance.
++ The cost is hidden in compulsory insurance.
 ~ There is an extra charge.
-- The loan costs the borrower nothing.
+- The loan costs the borrower nothing at all, as advertised.
 x The insurance is optional.
 ! «Обязательна» makes the insurance part of the price. Zero percent interest plus fifteen percent insurance is a paid loan.
 
 [cause] Цены на хлеб выросли, хотя урожай пшеницы был рекордным. Дело в том, что большую часть зерна оказалось вы'годнее продать за рубеж.
 = Bread prices rose, although the wheat harvest was a record one. The point is that it proved more profitable to sell most of the grain abroad.
 ? Why did bread become more expensive in spite of a record harvest?
-+ Most of the grain was exported, where it fetched a better price.
++ Most of the grain was sold abroad for more.
 ~ Less grain stayed in the country than the harvest suggests.
 - The harvest was poor, and there was not enough grain for the mills.
 x Bakeries closed down.
@@ -28,10 +28,10 @@ x Bakeries closed down.
 [tone] Консультант обещал, что вложения «удво'ятся за год». Удвоились, правда, только его комиссионные.
 = The consultant promised that the investments "would double in a year". What doubled, admittedly, was only his commission.
 ? What is the tone of the second sentence?
-+ Bitterly ironic: the only one who profited was the consultant.
++ Ironic: only the consultant profited.
 ~ Disappointed.
 - Pleased: the investments doubled, and everyone shared in the gain.
-x Neutral: a note about fees.
+x Neutral: a plain note about the consultant's fees.
 ! The promise is echoed word for word, «удвоятся… удвоились», and then attached to the wrong money.
 
 [vocab] Семья купила квартиру в ипотеку на двадцать лет.
@@ -46,7 +46,7 @@ x They paid the full price in cash.
 [main] Средняя зарплата растёт, а люди говорят, что жить стало труднее. Противоречия нет: зарплата выросла на пять процентов, а цены — на девять.
 = The average wage is rising, yet people say that life has become harder. There is no contradiction: wages rose by five percent, and prices by nine.
 ? What is the main point?
-+ Wages can rise and life still get harder if prices rise faster.
++ Prices rose faster than wages.
 ~ Rising wages do not tell the whole story.
 - People complain without reason.
 x Wages fell, and prices fell faster.
@@ -55,17 +55,17 @@ x Wages fell, and prices fell faster.
 [cause] Акции компании упали на десять процентов сразу после того, как она сообщила о прибыли. Прибыль была, но меньше, чем ожидали инвесторы.
 = The company's shares fell by ten percent immediately after it reported a profit. There was a profit, but a smaller one than investors had expected.
 ? Why did the shares fall?
-+ The profit fell short of what investors had been expecting.
-~ Investors were disappointed.
-- The company reported a loss.
++ The profit was smaller than expected.
+~ Investors were disappointed by the news.
+- The company reported a loss for the whole year.
 x The company announced no results at all, which frightened investors.
 ! «Прибыль была, но меньше, чем ожидали»: the market reacted to the gap between hope and result, not to a loss.
 
 [infer] Год назад доллар стоил девяносто рублей, теперь — сто. Ноутбук, который привозят из-за границы, за это время подорожал, хотя в долларах его цена не изменилась.
 = A year ago a dollar cost ninety rubles; now it costs a hundred. A laptop imported from abroad has become more expensive over that time, although its price in dollars has not changed.
 ? What does the text suggest?
-+ The ruble's fall alone made the imported laptop cost more.
++ The weaker ruble raised its price.
 ~ Imported goods now cost more in rubles.
 - The maker raised the laptop's price.
-x The laptop now costs less.
+x The laptop now costs less than a year ago.
 ! «В долларах его цена не изменилась» rules out the maker; the change from ninety rubles to a hundred explains the rise.

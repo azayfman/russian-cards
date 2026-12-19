@@ -1,0 +1,372 @@
+// Reading passages, level 2+ (second set): reports with background, argument and opinion.
+// The places and institutions are real; the people and the events are invented.
+
+@ Ледокол с пушкой | аналитика | An icebreaker with a gun
+МУРМАНСК, 2 августа. В состав Северного флота вошёл патрульный ледокол «Капитан Ветро'в». Корабль способен проходить лёд толщиной до полутора метров, несёт артиллерийскую установку калибра 76 мм и может принять на борт вертолёт. Как сообщили в Минобороны РФ, его главными задачами станут охрана судоходства на Северном морском пути, помощь судам, попавшим в ледовый плен, и спасательные операции. Это второй корабль такого класса: первый вошёл в строй два года назад и базируется во Владивостоке.
+Сам по себе ледокол с оружием — не новость: такие корабли есть у береговой охраны Канады и Норве'гии. Новость скорее в масштабе. За последние пять лет российская группировка в А'рктике получила, по данным открытых источников, более десятка новых кораблей, а грузоперево'зки по Северному морскому пути выросли почти в полтора раза.
+В О'сло появление «Капитана Ветро'ва» восприняли сдержанно. Представитель МИД Норве'гии заявил, что его страна «внимательно следит за ростом военной активности в регионе», но не считает её угрозой. Норвежский военный эксперт Ханс Э'риксен настроен менее спокойно: по его мнению, пу'шка на ледоколе нужна не для спасения рыбаков, и «граница между охраной торговли и демонстрацией силы в А'рктике всегда была тонкой».
+Российские специалисты с этим не согласны. «Корабль, который неделями работает в тысяче миль от базы, должен уметь защитить себя и суда, которые он ведёт, — говорит военный аналитик Павел Зи'мин. — Если бы мы построили безоружный ледокол, нас бы обвинили в наивности». Он напоминает, что НАТО в прошлом году провело в Норвежском море крупнейшие за десятилетие учения.
+Обе сто'роны, впрочем, сходятся в одном: льда в А'рктике становится меньше, а значит, кораблей — и споров — будет больше.
+= MURMANSK, August 2. The patrol icebreaker Kapitan Vetrov has joined the Northern Fleet. The ship can break ice up to a meter and a half thick, carries a 76 mm gun mount and can take a helicopter on board. As the Russian Defense Ministry reported, its main tasks will be protecting shipping on the Northern Sea Route, helping vessels trapped in the ice, and rescue operations. It is the second ship of its class: the first entered service two years ago and is based in Vladivostok.
+= An armed icebreaker is not news in itself: the coast guards of Canada and Norway have such ships. The news lies rather in the scale. Over the past five years the Russian force in the Arctic has received, according to open sources, more than a dozen new ships, and cargo traffic on the Northern Sea Route has grown almost one and a half times.
+= In Oslo the arrival of the Kapitan Vetrov was received with restraint. A spokesman for the Norwegian Foreign Ministry said that his country "is closely watching the growth of military activity in the region" but does not consider it a threat. The Norwegian military expert Hans Eriksen is less calm: in his opinion the gun on the icebreaker is not there to rescue fishermen, and "the line between protecting trade and a show of force in the Arctic has always been thin."
+= Russian specialists disagree. "A ship that works for weeks a thousand miles from its base must be able to protect itself and the vessels it is escorting," says the military analyst Pavel Zimin. "If we had built an unarmed icebreaker, we would have been accused of naivety." He recalls that last year NATO held its largest exercise in a decade in the Norwegian Sea.
+= Both sides, however, agree on one thing: there is less and less ice in the Arctic, which means there will be more ships, and more disputes.
+* в состав — (to join) the ranks of; патрульный — patrol (adj.); ледокол — icebreaker; толщина — thickness; полутора — one and a half; артиллерийская установка — gun mount; калибр — caliber; мм — millimeters; Минобороны — the Defense Ministry; РФ — the Russian Federation; судоходство — shipping; Северный морской путь — the Northern Sea Route; береговой охраны — of the coast guard; масштаб — scale; группировка — force, grouping; открытых источников — open sources; грузоперевозки — cargo traffic; воспринять — to receive, take; сдержанно — with restraint; МИД — the Foreign Ministry; активность — activity; демонстрация силы — show of force; безоружный — unarmed; наивность — naivety; НАТО — NATO; впрочем — however; сходиться — to agree
+? [main] What is the article mainly about?
++ A new armed ship and the debate over it. // Oslo is calm, Eriksen worried, Zimin defends the gun.
+~ A new ship joining the Northern Fleet. // True, but most of the article is about how the ship is seen.
+- Norway's protest against a Russian warship. // Oslo reacted «сдержанно» and does not call it a threat.
+x A joint Russian-Norwegian rescue in the Arctic. // No rescue is described.
+^ В Осло появление «Капитана Ветрова» восприняли сдержанно | Российские специалисты с этим не согласны
+? [purpose] Why does the author mention the coast guards of Canada and Norway?
++ Armed icebreakers are not unusual. // «Сам по себе ледокол с оружием — не новость».
+~ To list other Arctic countries. // True, but they are named to make a point: such ships are common.
+- To show that Russia copied their design. // No design is compared.
+x To show that those countries' ships are larger. // Size is not compared.
+^ Сам по себе ледокол с оружием — не новость: такие корабли есть у береговой охраны Канады и Норвегии
+? [detail] What does the author consider the real news?
++ The scale of the buildup, not the ship itself. // «Новость скорее в масштабе»: a dozen ships, and traffic up half again.
+~ More than a dozen new ships. // True, but that is one part of the scale; cargo traffic grew too.
+- The ship's ability to carry a helicopter. // That is a feature of the ship, not the «новость».
+x That Norway's coast guard has armed icebreakers too. // That is why the ship itself is «не новость».
+^ Новость скорее в масштабе
+? [tone] How do the official Norwegian reaction and Eriksen's view differ?
++ The ministry is calm; Eriksen is more worried. // The ministry «не считает её угрозой»; Eriksen is «менее спокойно».
+~ They both comment on the new ship. // True, but the question is how they differ.
+- The ministry calls it a threat; Eriksen does not. // It is the other way round.
+x Both welcome the ship as a help to Norwegian fishermen. // Eriksen says the gun is not for rescuing fishermen.
+^ но не считает её угрозой | Норвежский военный эксперт Ханс Эриксен настроен менее спокойно
+? [infer] What is Zimin's main argument?
++ A ship far from base needs a gun. // «Должен уметь защитить себя и суда, которые он ведёт».
+~ The icebreaker escorts other vessels. // True, but his point is why it needs a gun.
+- Russia needs the gun to answer NATO's exercise. // He mentions the exercise only as background; his argument is defense far from base.
+x Unarmed ships are cheaper to build. // Cost is not mentioned.
+^ Корабль, который неделями работает в тысяче миль от базы, должен уметь защитить себя и суда, которые он ведёт
+? [vocab] What does «судам, попавшим в ледовый плен» mean?
++ Vessels stuck in the ice. // «Плен» is a figure of speech here: the ice holds them.
+~ Vessels in trouble at sea. // True, but the trouble is specific: ice.
+- Vessels captured by a foreign navy in the ice. // No one captures them; they are trapped.
+x Vessels carrying ice as cargo. // «Плен» is not cargo.
+^ помощь судам, попавшим в ледовый плен
+
+@ Осётр подождёт | дипломатия | The sturgeon can wait
+БАКУ, 16 ноября. Прикаспи'йские государства так и не договорились о возобновлении промышленного лова осетро'вых рыб. Заседание комиссии по водным биоресу'рсам Каспийского моря, проходившее в Баку три дня, завершилось без общего решения, и мораторий на вылов осетра, действующий с 2011 года, сохраняется ещё как минимум на год.
+Инициатором пересмотра запрета выступил Иран. Иранская делегация предложила разрешить ограниченный лов в южной части моря, где, по её данным, численность рыбы стабилизировалась. Тегеран также указал, что запрет больно бьёт по рыбакам прибрежных провинций, которые годами не получают компенсаций. Кроме того, иранская сторона предложила создать общий реестр рыбово'дных хозяйств и маркировать каждую партию икры, чтобы покупатель мог проверить её происхождение. Эту идею поддержали все пять делегаций, но решение о ней отложили до весны: эксперты должны сначала подсчитать, во что обойдётся такая система.
+Россия и Казахстан выступили против. По оценкам российских учёных, которые представил на заседании сотрудник Каспийского филиала ВНИ'РО Игорь Масле'нников, запасы осетро'вых за последние двадцать лет сократились в несколько раз, а почти вся икра, которая сегодня продаётся легально, получена на фермах. «Открыть лов сейчас — значит дать браконьерам законное прикрытие: на прилавке рыбу, пойманную по квоте, от пойманной незаконно не отличит никто», — сказал он. Сам Масле'нников считает, что о возобновлении лова можно будет говорить не раньше чем через десять лет. Азербайджан и Туркменистан своей позиции по лову публично не высказали.
+Решения комиссии принимаются только единогласно. Поэтому, как отмечают наблюдатели, для сторонников запрета отсутствие договорённости — фактически победа: пока все пятеро не согласятся, действует прежний режим. Следующая сессия намечена на весну в Астрахани. Тем временем, по данным Пограничной службы ФСБ, только за этот год на Ка'спии изъято более 30 т незаконно добытой рыбы осетро'вых пород.
+= BAKU, November 16. The Caspian states have failed to agree on resuming commercial fishing for sturgeon. The meeting of the commission on the aquatic biological resources of the Caspian Sea, held in Baku over three days, ended without a joint decision, and the moratorium on catching sturgeon, in force since 2011, will remain for at least another year.
+= It was Iran that proposed reviewing the ban. The Iranian delegation suggested allowing limited fishing in the southern part of the sea, where, according to its data, the fish population has stabilized. Tehran also pointed out that the ban hits fishermen in the coastal provinces hard; they have received no compensation for years. In addition, the Iranian side proposed creating a joint register of fish farms and labeling every batch of caviar so that the buyer could check where it came from. All five delegations supported this idea, but the decision on it was put off until the spring: experts must first calculate what such a system would cost.
+= Russia and Kazakhstan came out against. According to estimates by Russian scientists, presented at the meeting by Igor Maslennikov of the Caspian branch of VNIRO, the national fisheries research institute, sturgeon stocks have fallen severalfold over the past twenty years, and almost all the caviar sold legally today comes from farms. "To open the fishery now means giving poachers legal cover: at the counter no one will tell fish caught under a quota from fish caught illegally," he said. Maslennikov himself believes that resuming the fishery can be discussed no sooner than ten years from now. Azerbaijan and Turkmenistan did not state their position on the fishery publicly.
+= The commission's decisions are taken only unanimously. That is why, as observers note, for the supporters of the ban the absence of an agreement is in effect a victory: until all five agree, the old regime stays in force. The next session is scheduled for the spring in Astrakhan. Meanwhile, according to the Border Service of the FSB, more than 30 tons of illegally caught sturgeon have been seized in the Caspian this year alone.
+* прикаспийский — Caspian, bordering the Caspian; возобновление — resumption; промышленный лов — commercial fishing; осетровые — sturgeon (fish of the sturgeon family); биоресурсы — biological resources; мораторий — moratorium; вылов — catch; осётр — sturgeon; как минимум — at least; инициатор — initiator; пересмотр — review; численность — numbers, population; стабилизироваться — to stabilize; больно бьёт — hits hard; прибрежный — coastal; компенсация — compensation; ВНИРО — VNIRO, the fisheries research institute; филиал — branch; запасы — stocks; икра — caviar; легально — legally; браконьер — poacher; прикрытие — cover; прилавок — (store) counter; квота — quota; публично — publicly; единогласно — unanimously; отсутствие — absence; договорённость — agreement; прежний режим — the old regime, rules; намечена — scheduled; реестр — register; рыбоводных хозяйств — of fish farms; маркировать — to label; партия — batch; происхождение — origin; отложить — to put off; Пограничная служба ФСБ — the Border Service of the FSB; изъять — to seize; т — tons; осетровых пород — of sturgeon species
+? [main] What is the outcome of the meeting?
++ No deal, so the sturgeon ban stays in force. // «Завершилось без общего решения, и мораторий… сохраняется».
+~ The commission's session in Baku lasted three full days. // True, but that says nothing of the result.
+- Limited fishing will reopen in the southern Caspian. // That was Iran's proposal, which was not adopted.
+x The ban was lifted for Iran alone. // The ban stays for all.
+^ завершилось без общего решения, и мораторий на вылов осетра, действующий с 2011 года, сохраняется ещё как минимум на год
+? [detail] What two arguments did Iran make?
++ Stable stocks and suffering fishermen. // The fish «стабилизировалась», and the ban «больно бьёт по рыбакам».
+~ The ban hurts coastal fishermen. // True, but it is one of the two arguments.
+- Farmed caviar has taken over the market. // That is the Russian scientist's point.
+x Poaching has ended in the southern part of the sea. // Poaching is raised by the Russian side.
+^ где, по её данным, численность рыбы стабилизировалась | запрет больно бьёт по рыбакам прибрежных провинций
+? [cause] Why does Maslennikov think opening the fishery would help poachers?
++ Legal and illegal fish could not be told apart. // At the counter «от пойманной незаконно не отличит никто».
+~ Stocks have already fallen sharply. // True, but his point about poachers is about telling the fish apart.
+- Poachers would be given fishing licenses. // «Законное прикрытие» is a figure of speech: the legal catch would hide the illegal one.
+x Farmed fish would escape into the sea. // Escapes are not mentioned.
+^ Открыть лов сейчас — значит дать браконьерам законное прикрытие | на прилавке рыбу, пойманную по квоте, от пойманной незаконно не отличит никто
+? [infer] Why do observers call the lack of agreement a victory for the ban's supporters?
++ Without unanimity, the old rules stay. // Decisions are taken «только единогласно».
+~ Russia and Kazakhstan spoke against the change. // True, but the reason it is a win is the unanimity rule.
+- They persuaded Iran to drop its proposal. // Iran's position is not said to have changed.
+x The next session will vote to keep the ban. // Nothing is said about how it will vote.
+^ Решения комиссии принимаются только единогласно | пока все пятеро не согласятся, действует прежний режим
+? [detail] What position did Azerbaijan and Turkmenistan take on reopening the fishery?
++ They did not state it publicly. // «Своей позиции по лову публично не высказали».
+~ They did not openly back Iran. // True, but they did not openly back anyone.
+- They supported Russia and Kazakhstan. // Only Russia and Kazakhstan «выступили против».
+x They left the meeting early. // Nothing is said of that.
+^ Азербайджан и Туркменистан своей позиции по лову публично не высказали
+
+@ Чужая карта | общество и право | Someone else's card
+МОСКВА, 4 июня. За первые пять месяцев года банки по требованию ЦБ заблокировали более 600 тыс. карт, через которые, по данным регулятора, проходили похи'щенные у граждан деньги. Владельцы большинства этих карт сами ничего не крали. Это так называемые дро'пы — люди, которые за небольшое вознаграждение передают свою карту мошенникам или переводят через неё чужие деньги.
+Портрет типичного дро'па, по данным ЦБ, — молодой человек от 18 до 25 лет, студент или безработный. Чаще всего их находят в ме'ссенджерах: объявление обещает «лёгкий заработок без вложений» — 3–5 тыс. руб. за каждый перевод. Многие, как показывают опросы, не понимают, что участвуют в преступлении, или убеждают себя, что «просто помогают переводить деньги». Банки тоже меняют правила: крупнейшие из них ограничивают переводы по новым картам в первые дни после выдачи и звонят клиенту, если через его счёт вдруг начинают идти крупные суммы от незнакомых людей.
+С прошлого года за такую помощь грозит уголовная ответственность — до шести лет лишения свободы. Однако мнения о новой статье УК разделились. Сторонники считают, что строгое наказание отпугнёт тех, кто раньше относился к этому как к безобидной подработке. Противники указывают, что под суд в первую очередь попадают сами дро'пы, а организаторы, которые, как правило, находятся за рубежом, остаются безнаказанными.
+«Посадить студента, который продал карту за пять тысяч, несложно, — говорит юрист Марина Ко'ршунова. — Но это всё равно что бороться с наводнением, вычерпывая воду ведром». По её мнению, гораздо больше пользы принесли бы уроки финансовой грамотности в школах и ко'лледжах и быстрая блокировка подозрительных переводов самими банками. В ЦБ, впрочем, считают, что одно не исключает другого.
+= MOSCOW, June 4. In the first five months of the year, banks blocked more than 600,000 cards at the demand of the Central Bank; according to the regulator, money stolen from the public passed through them. Most of the owners of these cards stole nothing themselves. They are the so-called "drops," or money mules: people who, for a small fee, hand their card over to fraudsters or move other people's money through it.
+= The portrait of a typical mule, according to the Central Bank, is a young man of 18 to 25, a student or unemployed. Most often they are found through messaging apps: an ad promises "easy earnings with no investment," 3,000 to 5,000 rubles for each transfer. Many, as surveys show, do not understand that they are taking part in a crime, or persuade themselves that they are "just helping to transfer money." The banks are changing their rules too: the largest of them limit transfers on new cards in the first days after issue and call the client if large sums from strangers suddenly start passing through his account.
+= Since last year such help has carried criminal liability: up to six years in prison. Opinions about the new article of the Criminal Code, however, are divided. Its supporters believe that strict punishment will scare off those who used to treat this as a harmless side job. Its opponents point out that it is the mules themselves who end up in court first, while the organizers, who as a rule are abroad, go unpunished.
+= "It is not hard to put away a student who sold his card for five thousand," says the lawyer Marina Korshunova. "But that is like fighting a flood by bailing out water with a bucket." In her opinion, lessons in financial literacy in schools and colleges, and the banks themselves quickly blocking suspicious transfers, would do much more good. The Central Bank, however, believes that one does not exclude the other.
+* по требованию — at the demand of; ЦБ — the Central Bank; тыс. — thousand; регулятор — the regulator; похищенные — stolen; дропы — "drops," money mules; вознаграждение — fee, reward; портрет — portrait, profile; безработный — unemployed; мессенджер — messaging app; заработок — earnings; без вложений — with no investment; руб. — rubles; убеждать себя — to persuade oneself; уголовная ответственность — criminal liability; УК — the Criminal Code; лишение свободы — prison, deprivation of liberty; отпугнуть — to scare off; безобидный — harmless; подработка — side job; под суд — to court; за рубежом — abroad; безнаказанными — unpunished; посадить — to put in prison; всё равно что — the same as; вычерпывать — to bail out; ведро — bucket; финансовая грамотность — financial literacy; блокировка — blocking; подозрительный — suspicious; исключать — to exclude; ограничивать — to limit; выдача — issue (of a card); незнакомый — unknown, stranger
+? [main] What is the article mainly about?
++ People who lend their cards to fraudsters. // The «дропы»: who they are, how they are found, and how to deal with them.
+~ Cards blocked at the regulator's demand. // True, but that is the opening figure.
+- Fraudsters who steal from card holders. // Most of the card owners «сами ничего не крали»; the article is about them.
+x A new law protecting students from fraud. // The law punishes the mules.
+^ Это так называемые дропы — люди, которые за небольшое вознаграждение передают свою карту мошенникам или переводят через неё чужие деньги
+? [detail] How are such people usually recruited?
++ Through ads in messaging apps. // «Чаще всего их находят в мессенджерах».
+~ With promises of easy money. // True, but the text also says where.
+- By bank staff who need their cards. // Banks block the cards; they do not recruit.
+x At job fairs held in colleges. // Colleges are named only for literacy lessons.
+^ Чаще всего их находят в мессенджерах
+? [infer] What do the surveys suggest about many of these people?
++ They do not see themselves as criminals. // They «не понимают, что участвуют в преступлении».
+~ They are students or out of work. // True of the typical profile, but the surveys are about what they understand.
+- They know the risk but need the money. // The surveys say the opposite: they do not see the crime.
+x They earn more from each transfer than the organizers do. // Nothing compares their pay with the organizers'.
+^ Многие, как показывают опросы, не понимают, что участвуют в преступлении
+? [detail] What do opponents of the new article object to?
++ Mules are tried; the bosses abroad go free. // «Организаторы… находятся за рубежом, остаются безнаказанными».
+~ The organizers usually live in other countries. // True, but the objection is about who ends up in court.
+- Six years is too light. // No one calls it too light.
+x It does not cover students. // Students are among those it puts on trial.
+^ под суд в первую очередь попадают сами дропы, а организаторы, которые, как правило, находятся за рубежом, остаются безнаказанными
+? [purpose] What does Korshunova mean by her comparison with a flood and a bucket?
++ Jailing mules will not stop it. // Easy to jail a student, but the flood keeps coming; she proposes other means.
+~ The problem is very large. // True, but her point is that the method does not fit it.
+- Students should be punished more harshly. // She says jailing them is easy and does little.
+x Floods are a growing problem. // The flood is a figure of speech.
+^ это всё равно что бороться с наводнением, вычерпывая воду ведром
+? [infer] What is the Central Bank's view of Korshunova's proposals?
++ They can go alongside punishment. // «Одно не исключает другого».
+~ It does not reject them. // True, but it says more: both can be used.
+- They should replace the new article. // «Не исключает» means the two can go together, not that one replaces the other.
+x It thinks they are too costly. // Cost is not mentioned.
+^ В ЦБ, впрочем, считают, что одно не исключает другого
+
+@ Ставка выросла — ипотека подождёт | экономика | The rate is up; mortgages can wait
+МОСКВА, 2 ноября. На прошлой неделе Банк России повысил ключевую ставку на два процентных пункта, до 19% годовых. Это уже третье повышение с начала года. В сообщении регулятора говорится, что инфляция с начала года оказалась выше прогноза, а спрос на кредиты продолжает расти быстрее, чем экономика способна его удовлетворить.
+Для заёмщиков это означает подорожание кредитов. Уже на следующий день три крупнейших банка подняли ставки по рыночной ипотеке до 23–24%. При таких условиях, подсчитали аналитики, ежемесячный платёж за двухкомнатную квартиру в Новосибирске стоимостью 8 млн руб. превысит 140 тыс. руб. — почти втрое больше средней зарплаты в регионе.
+Застройщики отвечают «ипотекой от застройщика» — программами со ставкой 5–6% в первые годы. Однако экономисты предупреждают, что такая скидка не бесплатна. «Разницу застройщик закладывает в цену квартиры, — объясняет аналитик Ольга Реми'зова. — Покупатель получает низкий платёж сейчас, но переплачивает за сами метры и рискует, если через три года ставка по кредиту вырастет».
+Рынок уже реагирует. По предварительным данным Росре'естра, в октябре число сделок с ипотекой на вторичном рынке упало почти на треть по сравнению с сентябрём. Риелторы рассказывают, что многие покупатели откладывают решение до весны в надежде, что к тому времени ставки начнут снижаться.
+Есть у решения ЦБ и выигравшие. Ставки по вкладам вслед за ключевой поднялись до 18–20%, и, по данным банков, за неделю граждане принесли на депозиты больше денег, чем за весь сентябрь. Аналитики объясняют это просто: когда деньги в банке приносят больше, чем сдача квартиры в аренду, покупка недвижимости как вложение теряет смысл.
+Следующее заседание совета директоров ЦБ по ставке пройдёт в декабре. Большинство опрошенных экономистов ожидают, что ставка останется пре'жней, а снижения — не раньше лета.
+= MOSCOW, November 2. Last week the Bank of Russia raised its key rate by two percentage points, to 19% a year. It is already the third increase since the start of the year. The regulator's statement says that inflation since the start of the year has turned out higher than forecast, and demand for loans keeps growing faster than the economy can meet it.
+= For borrowers this means more expensive loans. The very next day the three largest banks raised their rates on market mortgages to 23–24%. On those terms, analysts have calculated, the monthly payment on a two-room apartment in Novosibirsk costing 8 million rubles will exceed 140,000 rubles: almost three times the average wage in the region.
+= Developers are responding with "developer mortgages": programs with a rate of 5–6% for the first years. Economists warn, however, that such a discount is not free. "The developer builds the difference into the price of the apartment," explains the analyst Olga Remizova. "The buyer gets a low payment now, but overpays for the square meters themselves and takes a risk if the loan rate goes up in three years."
+= The market is already reacting. According to preliminary data from Rosreestr, the property registry, in October the number of mortgage deals on the resale market fell by almost a third compared with September. Realtors say that many buyers are putting off their decision until the spring in the hope that rates will have started to fall by then.
+= The Central Bank's decision also has winners. Deposit rates have followed the key rate up to 18–20%, and, according to the banks, in one week people put more money into deposits than in all of September. Analysts explain this simply: when money in the bank earns more than renting out an apartment, buying real estate as an investment loses its point.
+= The next meeting of the Central Bank's board of directors on the rate will be held in December. Most of the economists polled expect the rate to stay where it is, and a cut no sooner than the summer.
+* ключевая ставка — key (interest) rate; процентный пункт — percentage point; годовых — a year (of interest); инфляция — inflation; прогноз — forecast; спрос — demand; удовлетворить — to meet, satisfy; заёмщик — borrower; подорожание — rise in price; рыночный — market (adj.); ипотека — mortgage; ежемесячный — monthly; платёж — payment; двухкомнатный — two-room; млн — million; застройщик — (housing) developer; скидка — discount; закладывать в цену — to build into the price; переплачивать — to overpay; метры — square meters; выигравшие — winners; вклад — (bank) deposit; вслед за — following; депозит — deposit; сдача в аренду — renting out; недвижимость — real estate; вложение — investment; совет директоров — board of directors; опрошенный — polled; повышение — increase; Росреестр — Rosreestr, the property registry; сделка — deal; вторичный рынок — resale market; риелтор — realtor; откладывать — to put off; снижение — cut, decrease
+? [main] What is the article mainly about?
++ The rate rise: who loses and who gains. // Borrowers pay more, developers offer discounts at a price, depositors win.
+~ Why the Central Bank raised the rate. // True, but the article is mostly about the consequences.
+- How developers are cutting prices. // Developers lower the rate, not the price: the difference goes «в цену квартиры».
+x A fall in deposit rates. // Deposit rates rose.
+^ Для заёмщиков это означает подорожание кредитов | Есть у решения ЦБ и выигравшие
+? [num] How does the monthly payment on the Novosibirsk apartment compare with the average wage in the region?
++ It is nearly three times as much. // «Почти втрое больше средней зарплаты».
+~ It is more than the wage. // True, but the ratio is given.
+- It is about the same as the wage. // It is «почти втрое больше».
+x It is about one third of the average wage. // «Втрое больше» means three times more, not a third.
+^ превысит 140 тыс. руб. — почти втрое больше средней зарплаты в регионе
+? [infer] According to Remizova, what is the catch in "developer mortgages"?
++ A higher price now and a possible rate rise later. // The difference goes into the price, and the rate may grow «через три года».
+~ The low rate holds only for the first years. // True, but she also says the apartment costs more.
+- The developer may cancel the deal. // Nothing is said about canceling.
+x Banks will not accept such apartments as security. // Security for loans is not mentioned.
+^ Разницу застройщик закладывает в цену квартиры | переплачивает за сами метры и рискует, если через три года ставка по кредиту вырастет
+? [detail] Who gained from the decision?
++ People with savings in the bank. // Deposit rates rose to 18–20%, and deposits poured in.
+~ Some people with money. // True, but the text says which: depositors.
+- Landlords who rent out apartments. // Renting is compared with deposits, and loses.
+x Developers, who sold more apartments. // Developers had to offer cheap mortgages.
+^ Ставки по вкладам вслед за ключевой поднялись до 18–20%
+? [cause] Why, according to analysts, does buying property as an investment make less sense now?
++ A deposit now earns more than rent. // «Приносят больше, чем сдача квартиры в аренду».
+~ Mortgages have become too expensive for most buyers. // True, but analysts give another reason: deposits now earn more.
+- Apartment prices will fall next year. // No forecast of prices is made.
+x The Central Bank has banned it. // Nothing is banned.
+^ когда деньги в банке приносят больше, чем сдача квартиры в аренду, покупка недвижимости как вложение теряет смысл
+? [detail] What do most economists expect in December?
++ No change. // «Ставка останется прежней».
+~ A decision on the rate. // True, but they expect a particular one.
+- Another rise. // They expect it to stay.
+x The end of mortgages. // Nothing of the kind.
+^ Большинство опрошенных экономистов ожидают, что ставка останется прежней
+
+@ Нейросе'ть читает снимки | наука и медицина | A neural network reads the X-rays
+МОСКВА, 11 марта. В поликлиниках Москвы подвели итоги года работы системы искусственного интеллекта, которая первой просматривает рентгеновские снимки лёгких. Систему разработала московская компания по заказу городских властей. По данным городского департамента здравоохранения, за год нейросе'ть проанализировала около 2 млн снимков и отметила как подозрительные примерно 3% из них. Каждый отмеченный снимок затем изучал врач-рентгенолог.
+Результаты, по словам авторов проекта, обнадёживают: система нашла около 400 случаев рака лёгких на ранней стадии, которые при обычной нагрузке врачи могли пропустить. Время, за которое пациент получает заключение, сократилось с трёх дней до нескольких часов.
+Сами рентгенологи оценивают нововведение осторо'жнее. «Нейросе'ть не устаёт, и это её главное преимущество, — говорит заведующий отделением одной из поликлиник Андрей Лу'кин. — Но она часто ошибается в другую сторону: принимает за опухоль старый шрам или складку одежды. Каждую такую тревогу приходится проверять, и экономия времени оказывается меньше, чем пишут в отчётах». Разработчики обещают, что к концу года доля ложных тревог снизится вдвое.
+Пациенты, судя по опросу департамента, относятся к новшеству спокойно: большинство даже не знает, что их снимок сначала смотрит программа. Однако около 15% опрошенных сказали, что предпочли бы знать об этом заранее, а некоторые хотели бы иметь право отказаться.
+Есть и вопрос, на который пока нет ясного ответа: кто отвечает за ошибку? По закону заключение подписывает врач, а значит, ответственность лежит на нём. Однако, как отмечают юристы, если врач привыкает доверять машине и перестаёт внимательно смотреть «нормальные» снимки, пропущенная болезнь становится общей ошибкой человека и программы — а такой категории в законе нет.
+В департаменте сообщили, что в этом году систему начнут применять и в маммогра'фии.
+= MOSCOW, March 11. Moscow's outpatient clinics have taken stock of a year's work by an artificial intelligence system that is the first to look at chest X-rays. The system was developed by a Moscow company commissioned by the city authorities. According to the city health department, over the year the neural network analyzed about 2 million X-rays and marked roughly 3% of them as suspicious. Each marked X-ray was then studied by a radiologist.
+= The results, according to the project's authors, are encouraging: the system found about 400 cases of lung cancer at an early stage that doctors with their usual workload might have missed. The time it takes a patient to get a report has dropped from three days to a few hours.
+= The radiologists themselves rate the innovation more cautiously. "The neural network does not get tired, and that is its main advantage," says Andrei Lukin, the head of a department at one of the clinics. "But it often errs the other way: it takes an old scar or a fold of clothing for a tumor. Every such alarm has to be checked, and the time saved turns out to be less than the reports say." The developers promise that by the end of the year the share of false alarms will be cut in half.
+= Patients, judging by the department's survey, are calm about the innovation: most do not even know that a program looks at their X-ray first. However, about 15% of those polled said that they would prefer to know about it in advance, and some would like to have the right to refuse.
+= There is also a question with no clear answer yet: who is responsible for a mistake? By law the report is signed by the doctor, which means the responsibility lies with him. However, as lawyers note, if a doctor gets used to trusting the machine and stops looking carefully at the "normal" X-rays, a missed disease becomes a joint mistake of the human and the program, and there is no such category in the law.
+= The department said that this year the system will also start to be used in mammography.
+* подвести итоги — to take stock; искусственный интеллект — artificial intelligence; рентгеновские снимки — X-rays; лёгкие — lungs; департамент — department; нейросеть — neural network; проанализировать — to analyze; млн — million; подозрительный — suspicious; рентгенолог — radiologist; обнадёживать — to encourage; рак — cancer; стадия — stage; нагрузка — workload; заключение — (medical) report, findings; нововведение — innovation; заведующий отделением — head of a department; преимущество — advantage; опухоль — tumor; шрам — scar; складка — fold; тревога — alarm; экономия — saving; отчёт — report; ответственность — responsibility; категория — category; маммография — mammography; по заказу — commissioned by; разработчик — developer; ложный — false; новшество — innovation; опрос — survey; отказаться — to refuse
+? [main] What is the article mainly about?
++ The AI's first year: real gains, and open questions. // Early cancers found and faster reports, but false alarms and an unsolved legal question.
+~ How many X-rays the network checked in a year. // True, but that is one result.
+- A plan to replace radiologists with a neural network. // Every marked X-ray is still studied by a doctor.
+x A rise in lung cancer among Moscow residents last year. // No rise is reported; the 400 cases were found early, not newly arisen.
+^ подвели итоги года работы системы искусственного интеллекта | Есть и вопрос, на который пока нет ясного ответа
+? [num] About how many X-rays did the network mark as suspicious?
++ About 60,000. // 3% of 2 million.
+~ A small share of them. // True, but the share is given: 3%.
+- About 400. // 400 is the number of early cancers found.
+x About 2 million. // That is the total number analyzed.
+^ проанализировала около 2 млн снимков и отметила как подозрительные примерно 3% из них
+? [detail] What does Lukin see as the system's main advantage?
++ It never gets tired. // «Нейросеть не устаёт, и это её главное преимущество».
+~ It helps the doctors. // True in general, but he names one advantage.
+- It finds every early cancer. // He names tiredness, and doctors still check its work.
+x It signs the reports itself. // The doctor signs them.
+^ Нейросеть не устаёт, и это её главное преимущество
+? [vocab] What does Lukin mean by «ошибается в другую сторону»?
++ It sees disease where there is none. // A scar or a fold of clothing is taken «за опухоль».
+~ It makes mistakes. // True, but the phrase says which kind.
+- It looks at the wrong side of the image. // The «сторона» is the direction of the error, not of the picture.
+x It reaches the opposite conclusion from the doctor. // He is describing the machine's false alarms.
+^ она часто ошибается в другую сторону: принимает за опухоль старый шрам или складку одежды
+? [infer] Why do lawyers see a gap in the law?
++ No category for a joint human-machine mistake. // «Общей ошибкой человека и программы — а такой категории в законе нет».
+~ The doctor signs the report. // True, but that is the rule they say is not enough.
+- The program's makers cannot be sued. // The makers are not discussed.
+x Radiologists are not allowed to use AI. // They already use it.
+^ пропущенная болезнь становится общей ошибкой человека и программы — а такой категории в законе нет
+? [tone] How would you describe the article's attitude to the system?
++ Positive about results, but alert to the problems. // Gains first, then the doctors' caution and the legal gap.
+~ Interested in it. // True, but it weighs gains against problems.
+- Enthusiastic, with no reservations. // Half the article is about doubts.
+x Hostile: it says the system must be stopped at once. // No one calls for stopping it; it is being extended to mammography.
+^ Результаты, по словам авторов проекта, обнадёживают | Сами рентгенологи оценивают нововведение осторожнее
+
+@ Дорога через землю леопарда | экология | A road through leopard country
+ВЛАДИВОСТОК, 18 января. Число дальневосточных леопардов в Приморье, по данным последнего учёта, достигло 130 особей — ещё в начале века их оставалось меньше 40. Об этом сообщили в дире'кции национального парка «Земля леопарда». Учёт вели с помощью более чем 400 фотолову'шек: у каждого леопарда свой рисунок пятен, поэтому животных можно пересчитать поимённо.
+Успех объясняют прежде всего борьбой с браконьерством и лесными пожарами: за последние годы площадь пожаров в парке сократилась в десятки раз. Но вместе с численностью растёт и новая проблема. Молодым леопардам в парке становится тесно, и они уходят на север и запад — туда, где нет охраны, зато есть дороги, посёлки и охотники. За прошлый год в посёлках у границы парка зафикси'ровали более двадцати случаев, когда леопарды нападали на собак.
+Именно поэтому споры вызвал проект новой трассы, которая должна соединить Владивосток с китайской границей и сократить путь для грузовиков почти на час. Власти края настаивают, что дорога нужна экономике и что проект предусматривает экологические переходы — тоннели и эстакады, чтобы животные могли свободно пересекать трассу.
+Зоологи не против дороги как таковой, но спорят о маршруте. «Переходы работают, это доказано, — говорит научный сотрудник парка Дми'трий Котельнико'в. — Но если трасса пройдёт по единственному коридору, по которому леопарды уходят на север, то никакие тоннели не помогут: вместе с дорогой придут лесовозы, заправки и браконьеры». Учёные предлагают сдвинуть маршрут на 15 км к югу; это удорожи'т строительство примерно на 8%.
+Окончательное решение о маршруте должно быть принято весной, после общественных слушаний. В дире'кции парка надеются, что к тому времени удастся найти компромисс.
+= VLADIVOSTOK, January 18. The number of Far Eastern leopards in the Primorye Territory has reached 130 animals, according to the latest count; at the beginning of the century fewer than 40 were left. This was reported by the management of the Land of the Leopard National Park. The count was made with more than 400 camera traps: each leopard has its own pattern of spots, so the animals can be counted one by one.
+= The success is explained above all by the fight against poaching and forest fires: in recent years the area burned in the park has fallen tenfold and more. But together with the numbers, a new problem is growing. The young leopards are getting crowded in the park, and they move away to the north and west, where there is no protection but there are roads, villages and hunters. Last year more than twenty cases of leopards attacking dogs were recorded in villages near the edge of the park.
+= That is why the plan for a new highway, which is to link Vladivostok with the Chinese border and cut almost an hour off the trip for trucks, has caused disputes. The territory's authorities insist that the economy needs the road and that the plan provides for wildlife crossings: tunnels and overpasses so that the animals can cross the highway freely.
+= Zoologists are not against the road as such, but they argue about the route. "The crossings work, that has been proven," says Dmitry Kotelnikov, a researcher at the park. "But if the highway runs through the only corridor by which leopards move north, no tunnels will help: along with the road will come logging trucks, gas stations and poachers." The scientists propose shifting the route 15 km to the south; that would make construction about 8% more expensive.
+= The final decision on the route is to be made in the spring, after public hearings. The park's management hopes that a compromise can be found by then.
+* дальневосточный — Far Eastern; Приморье — the Primorye Territory; учёт — count, census; особь — (an) animal, individual; дирекция — management; национальный парк — national park; фотоловушка — camera trap; рисунок пятен — pattern of spots; поимённо — one by one, by name; браконьерство — poaching; численность — numbers; тесно — crowded; охрана — protection; трасса — highway; настаивать — to insist; предусматривать — to provide for; экологические переходы — wildlife crossings; тоннель — tunnel; эстакада — overpass; пересекать — to cross; как таковой — as such; маршрут — route; коридор — corridor; лесовоз — logging truck; заправка — gas station; сдвинуть — to shift; км — kilometers; удорожить — to make more expensive; общественные слушания — public hearings; зафиксировать — to record; нападать — to attack; компромисс — compromise
+? [main] What is the article mainly about?
++ Leopards' recovery and the road debate. // The numbers have grown, and so the route of the new highway is disputed.
+~ How the leopards were counted with camera traps. // True, but that is how the figure was obtained.
+- Zoologists' campaign to stop the new highway. // They are «не против дороги как таковой»; they argue about the route.
+x A fall in the number of Far Eastern leopards. // The number has more than tripled.
+^ достигло 130 особей | споры вызвал проект новой трассы
+? [detail] How is it possible to count the leopards one by one?
++ Each has its own pattern of spots. // «У каждого леопарда свой рисунок пятен».
+~ Over 400 camera traps photograph them. // True, but that alone would not tell one animal from another.
+- They are fitted with radio collars. // The count used camera traps.
+x Rangers know each family by sight. // Rangers are not mentioned.
+^ у каждого леопарда свой рисунок пятен, поэтому животных можно пересчитать поимённо
+? [cause] Why are young leopards leaving the park?
++ The park is getting too crowded for them. // «Молодым леопардам в парке становится тесно».
+~ They are moving to the north and west of the park. // True, but that is where they go, not why.
+- Poachers in the park are driving them out. // Poaching has been fought down; the reason is crowding.
+x Fires have destroyed their forests. // The fires have shrunk «в десятки раз».
+^ Молодым леопардам в парке становится тесно
+? [infer] Why does Kotelnikov say that tunnels would not help on this route?
++ The road would bring people into their only way north. // Logging trucks, gas stations and poachers would come «вместе с дорогой».
+~ The route crosses a leopard corridor. // True, but the danger he names is what comes with the road.
+- Leopards refuse to use tunnels. // «Переходы работают, это доказано».
+x The tunnels would cost too much. // He does not talk about their cost.
+^ если трасса пройдёт по единственному коридору, по которому леопарды уходят на север, то никакие тоннели не помогут | вместе с дорогой придут лесовозы, заправки и браконьеры
+? [detail] What would the scientists' proposal cost?
++ About 8% more. // «Удорожит строительство примерно на 8%».
+~ Some extra money. // True, but the figure is given.
+- 15% more for the road. // 15 is the kilometers of the shift; the cost is 8%.
+x Nothing at all. // It makes the building dearer.
+^ это удорожит строительство примерно на 8%
+
+@ Почему не рожают | общество | Why fewer babies are born
+МОСКВА, 7 июля. По данным Росста'та, за первые пять месяцев года в России родилось около 480 тыс. детей — на 3% меньше, чем за тот же период прошлого года. Суммарный коэффициент рождаемости, то есть среднее число детей на одну женщину, опустился до 1,4. Для простого воспроизводства населения нужно 2,1.
+Государство отвечает вы'платами: материнский капитал, пособия, льготная ипотека для семей с детьми. Но демографы расходятся во мнениях о том, насколько они действуют. Одни указывают, что после введения вы'плат рождаемость каждый раз росла, а в регионах, где к федеральным деньгам добавили собственные, многодетных семей за пять лет стало заметно больше. Другие возражают, что деньги меняют не столько число детей, сколько время их рождения: семья, которая и так собиралась завести второго ребёнка, просто делает это на пару лет раньше, чтобы успеть получить вы'плату.
+«Это хорошо видно по статистике, — говорит демограф Анна Белоу'сова. — Через несколько лет после всплеска наступает спад, и в сумме женщина рожает почти столько же детей, сколько родила бы без всякой программы». По её словам, решение о ребёнке зависит прежде всего от жилья и уверенности в будущем, а разовая выплата не даёт ни того, ни другого.
+Есть и третья точка зрения. Социолог Игорь Ма'рков напоминает, что снижение рождаемости — общая черта почти всех ра'звитых стран, от Южной Коре'и до Италии, и ни одной из них не удалось его остановить. «Вопрос не в том, как вернуть семьи с тремя-четырьмя детьми, — считает он, — а в том, как устроить экономику и пенсионную систему для общества, где детей мало».
+= MOSCOW, July 7. According to Rosstat, the state statistics service, about 480,000 children were born in Russia in the first five months of the year: 3% fewer than in the same period last year. The total fertility rate, that is, the average number of children per woman, has fallen to 1.4. Simple replacement of the population requires 2.1.
+= The state responds with payments: maternity capital, benefits, subsidized mortgages for families with children. But demographers differ on how well they work. Some point out that births rose every time payments were introduced, and that in the regions that added their own money to the federal funds, there are noticeably more large families than five years ago. Others object that money changes not so much the number of children as the time they are born: a family that was planning a second child anyway simply has it a couple of years earlier, so as to get the payment in time.
+= "You can see it clearly in the statistics," says the demographer Anna Belousova. "A few years after the surge comes a drop, and in sum a woman has almost as many children as she would have had without any program." According to her, the decision to have a child depends above all on housing and confidence in the future, and a one-off payment gives neither.
+= There is also a third view. The sociologist Igor Markov recalls that falling birth rates are a feature common to almost all developed countries, from South Korea to Italy, and none of them has managed to stop it. "The question is not how to bring back families with three or four children," he believes, "but how to arrange the economy and the pension system for a society where there are few children."
+* Росстат — Rosstat, the state statistics service; тыс. — thousand; суммарный коэффициент рождаемости — total fertility rate; воспроизводство населения — replacement of the population; выплата — payment; материнский капитал — maternity capital (a state grant for a second child); пособие — benefit; льготный — subsidized; демограф — demographer; расходиться во мнениях — to differ; возражать — to object; не столько… сколько — not so much… as; завести ребёнка — to have a child; успеть — to manage in time; всплеск — surge; спад — drop; в сумме — in sum; разовый — one-off; точка зрения — view; социолог — sociologist; черта — feature; развитый — developed; устроить — to arrange; пенсионный — pension (adj.); федеральный — federal; многодетная семья — large family (three or more children)
+? [main] What is the article mainly about?
++ Falling births and the debate on payments. // Three views on whether payments work, after the latest figures.
+~ The latest figures on births published by Rosstat. // True, but most of the article is the debate.
+- A new payment for families with a second child. // No new payment is announced; existing ones are discussed.
+x Rising birth rates in developed countries. // Birth rates are falling there too.
+^ демографы расходятся во мнениях о том, насколько они действуют
+? [num] How far is the current fertility rate below the level needed to replace the population?
++ 0.7 children per woman. // 2.1 is needed; it is 1.4.
+~ It is well below it. // True, but the figures are given.
+- 3%. // 3% is the fall in births from last year.
+x It has just reached it. // 1.4 is far below 2.1.
+^ опустился до 1,4 | Для простого воспроизводства населения нужно 2,1
+? [infer] According to the second group of demographers, what do the payments mainly change?
++ When families have children, not how many. // «Не столько число детей, сколько время их рождения».
+~ The birth rate, for a short time. // True, but they explain why the rise is short.
+- Families' decision to have a third child. // They speak of a family that «и так собиралась» have a second child.
+x The price of housing for families. // Housing is Belousova's point, not a result of payments.
+^ деньги меняют не столько число детей, сколько время их рождения
+? [detail] What, according to Belousova, does a decision to have a child depend on most?
++ Housing and confidence in the future. // «Прежде всего от жилья и уверенности в будущем».
+~ Things a one-off payment cannot give. // True, but she names them.
+- The size of the state payment. // She says a one-off payment gives neither of the two.
+x The advice of doctors. // Doctors are not mentioned.
+^ решение о ребёнке зависит прежде всего от жилья и уверенности в будущем
+? [purpose] Why does Markov mention South Korea and Italy?
++ None has stopped the decline either. // «Ни одной из них не удалось его остановить».
+~ To compare Russia with other countries. // True, but the comparison has a point: none has succeeded.
+- To show that those countries' policies worked better. // None of them managed to stop the decline.
+x To suggest that families move abroad. // Nothing of the kind.
+^ ни одной из них не удалось его остановить
+? [infer] What does Markov think the real task is?
++ Adapting the economy to fewer children. // «Как устроить экономику и пенсионную систему для общества, где детей мало».
+~ Thinking about pensions. // True, part of it, but he means the whole economy.
+- Bringing back large families. // He says the question is «не в том».
+x Paying larger benefits. // He does not propose that.
+^ как устроить экономику и пенсионную систему для общества, где детей мало
+
+@ Иконы едут в Пекин | культура | Icons go to Beijing
+МОСКВА, 22 сентября. Третьяко'вская галерея отправит в Пекин выставку древнерусской иконописи — первую такого масштаба за пределами Европы. Экспозиция откроется в Национальном музее Китая в ноябре в рамках программы культурных обменов и продлится три месяца. В ответ в Москву привезут собрание древнекита'йской бронзы.
+Подготовка выставки шла непросто. Первоначально китайская сторона просила 60 икон XIV–XVII веков, в том числе несколько работ, которые никогда не покидали Москву. Против выступили реставраторы галереи. Доски, на которых написаны иконы, реагируют на малейшие перемены температуры и влажности, и, по их словам, многочасовой перелёт и смена климата могут вызвать трещины в красочном слое — повреждения, которые невозможно исправить полностью.
+В итоге сто'роны пришли к компромиссу. В Пекин поедут 42 иконы; самые хрупкие останутся дома, а вместо них на выставке покажут их цифровые копии в натуральную величину с подробным рассказом о реставрации. Перевозить иконы будут в специальных ящиках, в которых подде'рживается постоянный климат, а в залах музея установят оборудование, предоставленное российской стороной. Страховую стоимость выставки, которая, по данным министерства, превышает несколько миллиардов рублей, разделят обе сто'роны. Вместе с иконами в Пекин полетят четыре реставратора галереи: они будут каждый день проверять состояние досок и смогут в любой момент снять икону с экспозиции.
+В Минкульту'ры РФ называют выставку «важным шагом культурной дипломатии». Однако не все в профессиональном сообществе разделяют этот энтузиазм. «Каждая поездка старой иконы — это риск, и его нельзя оправдать политикой, — сказал на условиях анонимности один из сотрудников галереи. — Решение было принято, и мы сделаем всё, чтобы иконы вернулись целыми. Но спросить нас стоило бы раньше».
+= MOSCOW, September 22. The Tretyakov Gallery will send an exhibition of Old Russian icon painting to Beijing: the first of such a scale outside Europe. The exhibition will open at the National Museum of China in November as part of a program of cultural exchanges and will run for three months. In return, a collection of ancient Chinese bronzes will be brought to Moscow.
+= Preparing the exhibition was not easy. At first the Chinese side asked for 60 icons of the 14th to 17th centuries, including several works that had never left Moscow. The gallery's restorers came out against it. The wooden panels on which icons are painted react to the slightest changes in temperature and humidity, and, according to the restorers, a flight of many hours and a change of climate can cause cracks in the paint layer: damage that can never be fully repaired.
+= In the end the two sides reached a compromise. 42 icons will go to Beijing; the most fragile will stay at home, and in their place the exhibition will show full-size digital copies of them with a detailed account of their restoration. The icons will be transported in special cases that keep a constant climate, and equipment provided by the Russian side will be installed in the museum's halls. The insurance value of the exhibition, which according to the ministry exceeds several billion rubles, will be shared by both sides. Four of the gallery's restorers will fly to Beijing with the icons: they will check the state of the panels every day and will be able to take an icon off display at any moment.
+= The Russian Ministry of Culture calls the exhibition "an important step in cultural diplomacy." Not everyone in the professional community shares this enthusiasm, however. "Every trip an old icon makes is a risk, and it cannot be justified by politics," said one of the gallery's staff on condition of anonymity. "The decision has been made, and we will do everything to make sure the icons come back intact. But it would have been worth asking us sooner."
+* иконопись — icon painting; масштаб — scale; за пределами — outside; экспозиция — exhibition; в рамках — as part of; обмен — exchange; первоначально — at first; реставратор — restorer; доска — (wooden) panel; влажность — humidity; многочасовой — of many hours; трещина — crack; красочный слой — paint layer; повреждение — damage; компромисс — compromise; хрупкий — fragile; цифровой — digital; в натуральную величину — full-size; реставрация — restoration; ящик — case, crate; оборудование — equipment; предоставить — to provide; Минкультуры — the Ministry of Culture; энтузиазм — enthusiasm; оправдать — to justify; целыми — intact; бронза — bronze; страховая стоимость — insurance value; снять с экспозиции — to take off display
+? [main] What is the article mainly about?
++ An exhibition shaped by a dispute over risk. // The restorers' objections led to a smaller show with copies.
+~ The opening date of an exhibition in Beijing. // True, but most of the article is about how it was prepared.
+- China's refusal to accept copies of the icons. // Copies will be shown; China is not said to refuse anything.
+x A gift of Russian icons to a Chinese museum. // The icons are lent for three months.
+^ Подготовка выставки шла непросто | В итоге стороны пришли к компромиссу
+? [cause] Why did the restorers object?
++ Travel could crack the paint for good. // A long flight and a change of climate «могут вызвать трещины», which cannot be fully repaired.
+~ Several of the icons had never left Moscow before. // True, but their objection is about physical damage.
+- The icons might not be returned. // Return is not in doubt; the risk is cracking.
+x China would not insure them. // The insurance is shared by both sides.
+^ многочасовой перелёт и смена климата могут вызвать трещины в красочном слое
+? [detail] What will take the place of the most fragile icons in Beijing?
++ Full-size digital copies. // «Цифровые копии в натуральную величину».
+~ Something other than the originals. // True, but the text says what.
+- Other icons from Chinese collections. // The replacements are copies of the icons themselves.
+x Paintings by modern Russian artists. // Nothing of the kind is planned.
+^ вместо них на выставке покажут их цифровые копии в натуральную величину
+? [tone] How does the anonymous staff member feel about the decision?
++ Resigned, and sore at not being asked sooner. // He accepts it («мы сделаем всё»), but «спросить нас стоило бы раньше».
+~ Worried about the icons. // True, but the remark also shows resentment and loyalty.
+- Openly opposed, and refusing to work on the show. // «Мы сделаем всё, чтобы иконы вернулись целыми».
+x Proud that the museum is part of a diplomatic success. // That is the ministry's tone, not his.
+^ Решение было принято, и мы сделаем всё, чтобы иконы вернулись целыми | Но спросить нас стоило бы раньше
+? [vocab] What does «на условиях анонимности» mean?
++ Without a name. // He speaks, but «один из сотрудников» is all we learn.
+~ Unofficially, off the record. // True in effect, but the phrase is about the name.
+- In a private letter. // It was said to the press, without a name.
+x On behalf of the whole gallery. // He speaks only for himself.
+^ сказал на условиях анонимности один из сотрудников галереи

@@ -350,7 +350,7 @@ function mark(val, giveUp) {
   s.go = go; foot.innerHTML = `<div class="frow">${!ok && !giveUp ? '<button class="btn s" data-act="trOver">I was right</button>' : ''}<button class="btn p" data-act="trCont">Continue</button></div>`;
   try { $('[data-act=trCont]', foot).focus({ preventScroll: true }); } catch (e) { }
   requestAnimationFrame(() => { const r = $('#trres'); r && r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
-  react(ok, $('.trcard', body)); if (S.labSay) speak(it[2], { force: true, tts: true });
+  react(ok, $('.trcard', body)); if (S.labSay) setTimeout(() => { if (TS === s && s.cur === q) speak(it[2], { force: true, tts: true }); }, S.sfx && S.sfxAnswer !== false ? 380 : 0);      // the sentence waits for the answer sound to ring out
   if (!ru && (S.trRule === 'always' || (S.trRule === 'wrong' && !ok))) ruleFor(x.n, x.sec[0]).then(r => { const e = $('#trrule'); if (r && e && TS === s && s.cur === q) e.innerHTML = `<div class="lrule"><b>${esc(r[0])}</b>${mixH(r[1])}</div>`; }).catch(() => { });
 }
 // "I was right": the answer counts as correct, and is kept so that the same answer is accepted for this sentence from now on.
@@ -449,7 +449,7 @@ function okSheet(upd) {
 }
 function menu() {
   if (!TS) return;
-  sheet(`<div id="trmenu">${sheetHead('Options', 'Done')}<div class="grp">${typoRow()}${segT('trRule', 'Explain the grammar point', 'After an English → Russian sentence that practises one', [['always', 'Every time'], ['wrong', 'When I miss'], ['never', 'Never']])}${tog('labSay', 'Read each sentence aloud', 'After you answer')}${tog('stress', 'Stress marks', 'Mark the stressed vowel')}${tog('sfx', 'Sound effects')}${tog('haptics', 'Haptic taps')}</div><div class="mod"></div><div class="frow"><button class="btn s danger" data-act="trEnd">End this round</button></div></div>`, () => { const b = $('#trStress'); b && b.classList.toggle('on', !!S.stress); });
+  sheet(`<div id="trmenu">${sheetHead('Options', 'Done')}<div class="grp">${typoRow()}${segT('trRule', 'Explain the grammar point', 'After an English → Russian sentence that practices one', [['always', 'Every time'], ['wrong', 'When I miss'], ['never', 'Never']])}${tog('labSay', 'Read each sentence aloud', 'After you answer')}${tog('stress', 'Stress marks', 'Mark the stressed vowel')}${tog('sfx', 'Sound effects')}${tog('haptics', 'Haptic taps')}</div><div class="mod"></div><div class="frow"><button class="btn s danger" data-act="trEnd">End this round</button></div></div>`, () => { const b = $('#trStress'); b && b.classList.toggle('on', !!S.stress); });
 }
 // A sheet that was left for another one comes back as it was drawn: bring its numbers up to date.
 window.addEventListener('rc-sheet-back', () => { if (IX && $('#spc #trsetup')) setupSheet(true); });

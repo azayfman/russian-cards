@@ -1,7 +1,7 @@
 // Search the whole course: cards and the forms of their words, lessons, grammar notes, example sentences and readings.
-import { $, esc, ic, norm, plain, ruH } from './util.js';
+import { $, esc, ic, norm, plain, ruH, headword } from './util.js';
 import { ST } from './store.js';
-import { D, CARDS, loadGrammar, loadDict, loadSentences, lessonLabel, lessonShort, lessonName, lessonRu, ALL_LESSONS, isCustom, THEM0, SRC } from './data.js';
+import { D, CARDS, loadGrammar, loadDict, loadSentences, lessonLabel, lessonShort, lessonName, lessonRu, ALL_LESSONS, isCustom, THEM0, SRC, enForms, proForm } from './data.js';
 import { labIndex } from './lab.js';
 import { sheet, sheetHead, SACT } from './ui.js';
 import { lessonHub } from './views.js';
@@ -86,11 +86,13 @@ const keyOf = new WeakMap();
 const cardKey = c => { let k = keyOf.get(c); if (k == null) { k = skey(c.ru + ' ' + c.en + (c.t !== 'v' && c.vb ? ' ' + [...c.vb.np, ...c.vb.pa].filter(Boolean).join(' ') : '') + (c.ex ? ' ' + c.ex + ' ' + (c.exEn || '') : '')); keyOf.set(c, k); } return k; };
 // Cards whose words, verb forms, example or the learner's own note hold every word of the query; a dictionary form found says which form it is.
 function findCards(words) {
-  const out = [], one = words.length === 1 ? words[0] : null;
+  const out = [], one = words.length === 1 ? words[0] : null, alt = one ? enForms(one) : [], pro = one ? proForm(one) : null;      // books → book, нам → мы
   for (const c of Object.values(CARDS)) {
     if (c.t === 'f') continue; const no = ST.cards[c.id]?.no, key = cardKey(c) + (no ? ' ' + skey(no) : '');
     let sc = wordScore(key, words), form = null;
     if (!sc && idx && idx.forms.has(c.id)) { const fs = idx.forms.get(c.id); let ok = true; for (const w of words) { const f = fs.find(x => x[0] === w) || (w.length > 2 && fs.find(x => x[0].startsWith(w))); if (f) { if (f[0] === w && w === one) form = f; } else if (!wordScore(key, [w])) { ok = false; break; } } if (ok) sc = 1.5; }
+    if (!sc && pro && skey(headword(c.ru)) === skey(pro[0])) { sc = 3; form = [one, pro[1]]; }
+    if (!sc && alt.length) sc = Math.max(0, ...alt.map(a => wordScore(key, [a]))) * .8;
     if (!sc) continue; if (skey(c.ru).startsWith(words[0])) sc += 4;
     out.push({ c, sc, form });
   }

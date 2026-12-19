@@ -94,7 +94,7 @@
 9 | Мой друг — {немец}, а его жена — француженка. | My friend is German, and his wife is French. | немец
 9 | Мы идём {туда}, а они идут сюда. | We are going there, and they are coming here. | туда
 9 | Русский язык не {лёгкий}, но интересный. | Russian is not easy, but it is interesting. | лёгкий
-11 | Мы часто {гуляем} в городе. | We often walk around the city. | гулять
+11 | Мы часто {гуляем} по городу. | We often walk around the city. | гулять
 11 | Я {люблю} читать книги. | I love reading books. | любить
 11 | О чём ты {думаешь}? | What are you thinking about? | думать
 11 | Мой близкий друг — {врач}. | My close friend is a physician. | врач
@@ -424,7 +424,7 @@
 105 | Граждане {голосуют} за нового президента. | Citizens are voting for a new president. | голосовать
 105 | Министр ушёл в {отставку}. | The minister resigned. | отставка
 105 | {Посол} встретился с президентом. | The ambassador met with the president. | посол
-105 | Страна получила {независимость} в девяносто первом году'. | The country gained independence in ninety-one. | независимость | В девяносто первом году страна получила независимость.
+105 | Страна получила {независимость} в девяносто первом году'. | The country gained independence in 1991. | независимость | В девяносто первом году страна получила независимость.
 105 | Рабочие объявили {забастовку}. | The workers declared a strike. | забастовка
 105 | Две страны' заключили {союз}. | The two countries formed an alliance. | союз
 105 | Парламент {рассматривает} новый закон. | Parliament is considering a new law. | рассматривать

@@ -64,7 +64,8 @@ export function registerSW(toast) {
     if (reg.waiting && sw.controller) ready();
     reg.addEventListener && reg.addEventListener('updatefound', () => { const w = reg.installing; w && w.addEventListener('statechange', () => { if (w.state === 'installed' && sw.controller) ready(); }); });
   }
-  const idle = () => ['ses','lab','sheet','modal'].every(id => document.getElementById(id).hidden);
+  const idle = () => ['ses','lab','sheet','modal'].every(id => document.getElementById(id).hidden) && !(document.getElementById('gaze') && !document.getElementById('gaze').hidden);
+  let hiddenAt = 0;      // a glance at another app (a dictionary, a message) is not 'coming back': the update waits for a real absence
   const reload = () => { window.dispatchEvent(new Event('rc-reload')); location.reload(); };
   sw.addEventListener('controllerchange', () => {
     installer = null;
@@ -77,8 +78,8 @@ export function registerSW(toast) {
   });
   // An installed app may resume without loading a new document.
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) return;
-    if (pending && idle()) {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (pending && idle() && Date.now() - hiddenAt > 30000) {
       const w = registration && registration.waiting;
       if (w) { asked = true; w.postMessage('rc-skip'); setTimeout(() => { if (asked) reload(); }, 4000); } else reload();
       return;
@@ -99,17 +100,21 @@ async function inventory(cache, m) {
   const todo = m.lazy.filter(f => !saved.has(path(f)) || hashes[f] !== m.hashes[f]);
   return {saved, hashes, todo};
 }
+// The build that is running, as its worker says (sw.js answers __ver). A newer file list that reached this page from the network
+// must not make the running copy look unsaved.
+const running_ = () => fetch('__ver').then(r => r.ok ? r.text() : '').then(v => /^\d{4}\.\d/.test(v) ? v.trim() : '').catch(() => '');
 export async function offlineStatus() {
   const m = supported() && await manifest().catch(() => null);
   if (!m) return {total:0, done:0, bytes:0, ready:false};
-  const name = 'rc-core-' + m.ver;
+  const run = navigator.serviceWorker.controller ? await running_() : '', newer = !!run && run !== m.ver;
+  const name = 'rc-core-' + (newer ? run : m.ver);
   const files = [...m.core, 'data/assets.json'];
   const core = await caches.has(name) ? await paths(await caches.open(name)) : new Set();
-  const coreDone = files.filter(f => core.has(path(f))).length;
+  const coreDone = newer ? (core.size ? files.length : 0) : files.filter(f => core.has(path(f))).length;
   const coreReady = !!navigator.serviceWorker.controller && coreDone === files.length;
   const {todo} = await inventory(await caches.open(ASSETS), m);
   return {total:files.length + m.lazy.length, done:coreDone + m.lazy.length - todo.length,
-    bytes:m.bytes, coreReady, ready:coreReady && !todo.length};
+    bytes:m.bytes, coreReady, ready:coreReady && !todo.length, newer};
 }
 
 // Older installs have no recording fingerprints. Verify their saved bytes
@@ -121,9 +126,9 @@ async function matches(response, expected) {
 }
 async function saveFile(cache, file, hash) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 30000);
+  const timeout = setTimeout(() => controller.abort(), /\/themes\//.test(file) ? 120000 : 30000);
   try {
-    const res = await fetch(file, {cache:'no-store', signal:controller.signal});
+    const res = await fetch(file, {cache:'no-store', signal:controller.signal});      // the timer runs to the end of the body: a painting on a slow line gets longer
     if (!await matches(res.clone(), hash)) throw Error('Incomplete download');
     await cache.put(file, res);
   } finally { clearTimeout(timeout); }
@@ -173,6 +178,14 @@ async function downloadPass() {
     await Promise.all(Array.from({length:4}, worker));
     await cache.put('__hashes', new Response(JSON.stringify(hashes), {headers:{'Content-Type':'application/json'}}));
   }
+  // Paintings and recordings this build no longer uses are let go, so a phone does not keep every file ever shipped. Only when the
+  // list is the running build's own (a newer list may drop files the running build still shows).
+  try {
+    if (controller && controller === navigator.serviceWorker.controller && await running_() === m.ver) {
+      const keep = new Set(m.lazy.map(path));
+      for (const req of await cache.keys()) { const p = new URL(req.url).pathname; if (!keep.has(p) && !p.endsWith('/__hashes')) await cache.delete(req); }
+    }
+  } catch { }
   return {done, failed:total - done, total, courseFailed};
 }
 

@@ -1,0 +1,338 @@
+// Reading passages, level 2 (second set): news reports with datelines, sources, acronyms and abbreviations.
+// The places and institutions are real; the people and the events are invented.
+
+@ Морская пехота высадилась под Балти'йском | военные новости | Marines land near Baltiysk
+КАЛИНИНГРАД, 14 мая. На побережье Калинингра'дской области завершились двухдневные учения Балтийского флота. Как сообщила пресс-служба флота, в них приняли участие более 20 кораблей и судов, около 30 самолётов и вертолётов ВВС и почти 2,5 тыс. военнослу'жащих.
+По замыслу учений, условный противник захватил участок побережья к югу от Балти'йска. Корабли сначала вели огонь по целям на берегу, затем на сушу высадились подразделения морской пехоты. С воздуха их прикрывали истребители, а зенитчики отражали «удары» беспило'тников. Свою задачу морские пехотинцы выполнили за четыре часа.
+Впервые в таких учениях участвовали резервисты — 300 человек, призванных на сборы из запаса. По словам командира бригады морской пехоты полковника Андрея Севери'на, многие из них не держали в руках оружия больше пяти лет, «но к концу второго дня работали наравне с контрактниками».
+В штабе флота подчеркнули, что учения проходят по плану боевой подготовки и не направлены против какой-либо страны'. Военные атташе иностранных государств бы'ли уведомлены о них заранее. На время учений рыбакам и владельцам яхт запретили выходить в море в районе Балти'йской косы.
+= KALININGRAD, May 14. A two-day exercise of the Baltic Fleet has ended on the coast of the Kaliningrad Region. As the fleet's press service reported, more than 20 ships and vessels, about 30 Air Force airplanes and helicopters, and almost 2,500 service members took part in it.
+= Under the exercise scenario, a notional enemy had seized a stretch of coast south of Baltiysk. The ships first fired on targets on the shore, and then marine units landed. Fighters covered them from the air, while antiaircraft crews repelled drone "strikes." The marines completed their task in four hours.
+= For the first time, reservists took part in such an exercise: 300 men called up from the reserve for training. According to the commander of the marine brigade, Colonel Andrei Severin, many of them had not held a weapon in more than five years, "but by the end of the second day they were working on a par with the contract soldiers."
+= The fleet headquarters stressed that the exercise is part of the combat training plan and is not directed against any country. The military attachés of foreign states had been notified of it in advance. For the duration of the exercise, fishermen and yacht owners were forbidden to go to sea in the area of the Baltic Spit.
+* учения — military exercise; пресс-служба — press service; судно — vessel; ВВС — the Air Force; тыс. — thousand; военнослужащий — service member; по замыслу — under the plan, scenario; участок — stretch, section; суша — land; подразделение — unit; морская пехота — the marines; пехотинец — infantryman; прикрывать — to cover; истребитель — fighter (plane); зенитчик — antiaircraft gunner; отражать — to repel; беспилотник — drone; резервист — reservist; сборы — (reserve) training; запас — the reserve; бригада — brigade; наравне — on a par; контрактник — contract soldier; штаб — headquarters; боевая подготовка — combat training; атташе — attaché; уведомлены — notified; коса — spit (of land)
+? [main] What is the report mainly about?
++ A fleet exercise in which marines retook a coast. // Ships fired on the shore, marines landed, and the task was done in four hours.
+~ The first exercise of its kind to include reservists. // True, but that is one detail of the exercise.
+- Marines driving a real enemy off the coast near Baltiysk. // The enemy was «условный»: part of the exercise scenario.
+x A joint exercise of the Baltic Fleet with foreign navies. // Foreign attachés were only notified of it.
+^ завершились двухдневные учения Балтийского флота | затем на сушу высадились подразделения морской пехоты
+? [vocab] What is meant by «условный противник»?
++ An enemy that exists only in the exercise plan. // «По замыслу учений»: the seized coast is part of the scenario.
+~ The side that had seized the coast. // True within the scenario, but it misses that this enemy is not real.
+- A neighboring state named as a likely enemy of Russia. // The staff stresses that the exercise is aimed at no country.
+x The reservists, who played the enemy. // The reservists worked alongside the contract soldiers.
+^ По замыслу учений, условный противник захватил участок побережья
+? [detail] What did Colonel Severin say about the reservists?
++ Rusty at first, they soon matched the regulars. // Out of practice for years, they worked «наравне с контрактниками» by the second day.
+~ Many had not held a weapon in more than five years. // True, but he adds that they caught up.
+- By the end they outperformed the contract soldiers. // «Наравне» means on a par, not better.
+x They had to be sent home after the first day. // They were still at work at the end of the second day.
+^ многие из них не держали в руках оружия больше пяти лет | но к концу второго дня работали наравне с контрактниками
+? [infer] What does the fleet headquarters want to make clear?
++ No country is the target. // «Не направлены против какой-либо страны», and foreign attachés were told in advance.
+~ That the exercise was planned well ahead. // True («по плану боевой подготовки»), but the point of the statement is that no country is targeted.
+- That foreign officers were invited to watch it. // The attachés were notified, not invited.
+x That it was a response to a foreign threat. // The staff says the opposite.
+^ не направлены против какой-либо страны | Военные атташе иностранных государств были уведомлены о них заранее
+? [detail] Who outside the military was affected?
++ Fishermen and yacht owners near the Baltic Spit. // They were forbidden to go to sea there.
+~ Some people who use the sea. // True, but the report says who and where.
+- Residents of Baltiysk, who were moved away from the coast. // No one was moved; only going to sea was banned.
+x Airline passengers, as Kaliningrad's airport closed. // No airport is mentioned.
+^ рыбакам и владельцам яхт запретили выходить в море в районе Балтийской косы
+? [num] How long did the marines need to complete their task?
++ Four hours. // «За четыре часа».
+~ Less than a day. // True, but the time is given.
+- Two days. // That is the length of the whole exercise.
+x Five years. // That is how long many reservists had not held a weapon.
+^ Свою задачу морские пехотинцы выполнили за четыре часа
+
+@ Вода без сюрпризов | дипломатия | Water without surprises
+АСТА'НА, 3 марта. Россия и Казахстан будут обмениваться данными об уровне воды в приграничных реках во время паводка каждые шесть часов, а не раз в сутки, как раньше. Соответствующий протокол подписали в Аста'не участники заседания межправительственной комиссии по использованию и охране трансграни'чных рек.
+Как сообщили в Минприро'ды России, стороны также договорились заранее предупреждать друг друга о сбросе воды из водохранилищ. Казахста'нская сторона будет сообщать о сбросе на Тобо'ле не поздне'е чем за трое суток, российская — о сбросе на Урале.
+Решение принято после весеннего паводка, когда, по данным МЧС, в приграничных сёлах Курга'нской области было подто'плено около 600 домов. Жители тогда жаловались, что о большой воде узнали из социальных сетей, а не от властей.
+Глава российской делегации Олег Кравцо'в назвал переговоры «трудными, но полезными»: по его словам, о гра'фике сброса воды спорили до позднего вечера.
+Следующее заседание комиссии пройдёт осенью в Оренбурге. Там плани'руется обсудить создание совместной системы наблюдения — 14 автоматических постов по обе сто'роны границы. Расходы на неё предлага'ется разделить поровну.
+= ASTANA, March 3. During floods, Russia and Kazakhstan will exchange data on the water level in their border rivers every six hours rather than once a day as before. The protocol to that effect was signed in Astana by the members of the intergovernmental commission on the use and protection of transboundary rivers.
+= As the Russian Ministry of Natural Resources reported, the two sides also agreed to warn each other in advance about releases of water from reservoirs. The Kazakh side will report releases on the Tobol no later than three days ahead, and the Russian side releases on the Ural.
+= The decision was made after the spring flood, when, according to the Emergencies Ministry, about 600 houses were flooded in border villages of the Kurgan Region. Residents complained at the time that they had learned of the high water from social media, not from the authorities.
+= The head of the Russian delegation, Oleg Kravtsov, called the talks "difficult but useful": according to him, the schedule of water releases was argued over until late in the evening.
+= The commission's next meeting will be held in the fall in Orenburg. There the sides plan to discuss setting up a joint monitoring system: 14 automatic stations on both sides of the border. It is proposed that the costs be split equally.
+* паводок — (spring) flood; приграничный — border (adj.); сутки — twenty-four hours, a day; протокол — protocol; заседание — meeting, session; межправительственный — intergovernmental; трансграничный — transboundary; Минприроды — Ministry of Natural Resources; сброс — release (of water); водохранилище — reservoir; не позднее чем за трое суток — at least three days ahead; МЧС — Emergencies Ministry; подтоплено — flooded; делегация — delegation; график — schedule; пост — station, post; расходы — costs; поровну — equally
+? [main] What have the two countries agreed on?
++ Earlier and more frequent flood information. // Data every six hours, and warnings of reservoir releases ahead of time.
+~ A protocol signed at a commission meeting. // True, but it does not say what the protocol is about.
+- A joint network of 14 monitoring stations. // That is only to be discussed in the fall.
+x How to share the water of the Ural between them. // The protocol is about information, not shares of water.
+^ будут обмениваться данными об уровне воды в приграничных реках во время паводка каждые шесть часов | заранее предупреждать друг друга о сбросе воды из водохранилищ
+? [num] During a flood, how many times a day will the data now be exchanged?
++ Four. // Every six hours.
+~ More than once. // True, but the interval is given.
+- Once. // That was the old rule: «раз в сутки, как раньше».
+x Three. // Three days is the warning time for releases on the Tobol.
+^ каждые шесть часов, а не раз в сутки, как раньше
+? [cause] What led to the decision?
++ Residents were not warned by officials last spring. // They learned of the flood from social media, not from officials.
+~ There was a flood in the spring. // True, but the problem was the warning, not the flood itself.
+- Kazakhstan's releases had flooded 600 houses. // The report does not blame either side's reservoirs.
+x A dispute over a reservoir Kazakhstan wants to build. // No new reservoir is mentioned.
+^ о большой воде узнали из социальных сетей, а не от властей
+? [infer] What does Kravtsov's remark suggest about the talks?
++ The release schedule was hard to agree on. // They argued about it «до позднего вечера», though the talks were «полезными».
+~ They ended in a signed agreement. // True, but the remark is about how hard they were.
+- They failed, and nothing was signed. // A protocol was signed, and he calls the talks useful.
+x They were held in a friendly, relaxed mood. // «Трудными» and arguments late into the evening say otherwise.
+^ назвал переговоры «трудными, но полезными» | о графике сброса воды спорили до позднего вечера
+? [detail] How would the monitoring system be paid for?
++ Each country would pay half. // «Расходы на неё предлагается разделить поровну».
+~ By both countries together. // True, but the share is given.
+- By Russia, since its villages were flooded. // The costs are to be split equally.
+x By an international fund. // No outside money is mentioned.
+^ Расходы на неё предлагается разделить поровну
+
+@ Хакеры атаковали больницу | безопасность | Hackers attack a hospital
+ЕКАТЕРИНБУРГ, 21 октября. Хакеры заблокировали компьютерную сеть одной из городских больниц Екатеринбурга, сообщили в министерстве здравоохранения Свердло'вской области. Атака произошла в ночь на понедельник: утром врачи не смогли открыть электронные карты пациентов, а на экранах появилось требование заплатить выкуп в криптовалю'те.
+По данным министерства, плановые операции на два дня перенесли. Экстренных пациентов принимали как обычно, но истории болезни заполняли от руки. Персональные данные пациентов, как утверждают в больнице, похи'щены не были, однако это ещё проверяют специалисты.
+Платить выкуп больница не собирается. Возбуждено уголовное дело по статье 272 УК РФ о неправомерном доступе к компьютерной информации. По мнению эксперта по информационной безопасности Дениса Жа'рова, вирус, скорее всего, попал в сеть через письмо, которое открыл кто-то из сотрудников. «Так начинаются девять атак из десяти», — говорит он. По его словам, больница — удобная мишень: её работу нельзя надолго остановить, и злоумышленники рассчитывают, что руководство предпочтёт заплатить.
+К среде работу системы удалось восстановить из резервных копий. Министерство поручило всем больницам области до конца года проверить, где и как хранятся такие копии.
+= YEKATERINBURG, October 21. Hackers have locked the computer network of one of Yekaterinburg's city hospitals, the Sverdlovsk Region Ministry of Health reported. The attack took place on Sunday night: in the morning doctors could not open patients' electronic records, and a demand to pay a ransom in cryptocurrency appeared on the screens.
+= According to the ministry, scheduled operations were postponed for two days. Emergency patients were admitted as usual, but their medical records were filled in by hand. Patients' personal data, the hospital says, was not stolen; however, specialists are still checking this.
+= The hospital does not intend to pay the ransom. A criminal case has been opened under Article 272 of the Russian Criminal Code, on unlawful access to computer information. In the opinion of the information security expert Denis Zharov, the virus most likely got into the network through an email that one of the staff opened. "That is how nine attacks out of ten begin," he says. According to him, a hospital is a convenient target: its work cannot be stopped for long, and the attackers count on the management preferring to pay.
+= By Wednesday the system had been restored from backup copies. The ministry has instructed all the hospitals of the region to check, by the end of the year, where and how such copies are kept.
+* заблокировать — to lock, block; сеть — network; электронная карта — electronic (medical) record; выкуп — ransom; криптовалюта — cryptocurrency; плановый — scheduled; перенести — to postpone; экстренный — emergency (adj.); история болезни — medical record; от руки — by hand; персональные данные — personal data; похищены — stolen; возбуждено уголовное дело — a criminal case has been opened; УК РФ — the Russian Criminal Code; неправомерный — unlawful; доступ — access; информационная безопасность — information security; резервных копий — backup copies; поручить — to instruct; мишень — target; злоумышленник — attacker; рассчитывать — to count on; руководство — management
+? [main] What is the report mainly about?
++ How a hospital coped with a hacker attack. // Emergency care went on by hand, and the system was restored by Wednesday.
+~ A ransom demand made to a hospital in Yekaterinburg. // True, but the report is mostly about how the hospital coped.
+- The theft of patients' data by hackers. // The hospital says no data was stolen, though this is being checked.
+x A criminal gang arrested for attacking hospitals. // A case has been opened; no one has been arrested.
+^ Экстренных пациентов принимали как обычно, но истории болезни заполняли от руки | К среде работу системы удалось восстановить из резервных копий
+? [detail] What happened to scheduled operations?
++ They were put off for two days. // «Плановые операции на два дня перенесли».
+~ They did not go ahead on Monday. // True, but they were put off for two days, not one.
+- They went ahead, with the records kept by hand. // Records were kept by hand for the emergency patients.
+x They were moved to another hospital. // Nothing is said about moving them.
+^ плановые операции на два дня перенесли
+? [infer] How sure is it that patients' personal data is safe?
++ Not fully: specialists are still checking. // The hospital says it was not stolen, «однако это ещё проверяют».
+~ The hospital says nothing has been stolen from it. // True, but that is not yet confirmed.
+- Quite sure, since the system was restored from copies. // Restoring the system says nothing about theft.
+x The data has been put up for sale. // Nothing suggests that.
+^ Персональные данные пациентов, как утверждают в больнице, похищены не были, однако это ещё проверяют специалисты
+? [cause] According to the expert, how did the virus most likely get in?
++ A staff member opened an infected email. // «Через письмо, которое открыл кто-то из сотрудников».
+~ Through someone inside the hospital. // True, but he says how: an email.
+- Through the system for cryptocurrency payments. // Cryptocurrency is how the ransom is to be paid.
+x Through an old computer that had not been updated. // Old computers are not mentioned.
+^ вирус, скорее всего, попал в сеть через письмо, которое открыл кто-то из сотрудников
+? [detail] What must every hospital of the region do by the end of the year?
++ Check how and where backups are kept. // «Проверить, где и как хранятся такие копии».
+~ Review their computer security. // True in general, but the order is specific: the backups.
+- Restore their systems from backup copies. // That is what this hospital did.
+x Buy insurance against ransom attacks. // Insurance is not mentioned.
+^ поручило всем больницам области до конца года проверить, где и как хранятся такие копии
+
+@ Урожай большой, це'ны низкие | экономика | A big harvest, low prices
+МОСКВА, 9 сентября. Минсельхо'з России повысил прогноз урожая зерна в этом году до 128 млн т, в том числе пшеницы — до 84 млн т. Как пояснили в министерстве, погода в Поволжье и Сибири в августе оказалась лучше, чем ожидалось. Это на 5 млн т больше июньской оценки.
+По данным Российского зерново'го союза, с начала сельскохозяйственного года, то есть с 1 июля, из страны вывезено 9,6 млн т пшеницы — на 12% больше, чем за тот же период прошлого года. Крупнейшими покупателями остаются Египет, Турция и Иран; впервые в первую пятёрку вошла Саудовская Аравия.
+Однако внутри страны зерно дешеве'ет: за месяц тонна пшеницы на юге подешевела в среднем на 900 руб. Аграрии жалуются, что после уплаты экспортной пошлины выращивать зерно почти невыгодно. «Урожай хороший, а денег на новую технику нет», — говорит фермер из Ста'вропольского края Виктор Галу'шко. По его словам, многие соседи на следующий год собираются сеять меньше пшеницы и больше подсолнечника.
+В Минсельхо'зе обещают, что с октября пошлина будет снижена, однако насколько — пока не уточняют. Отраслевой союз, в свою очередь, предлагает не снижать пошлину, а вовсе отменить её для небольших хозяйств.
+= MOSCOW, September 9. The Russian Ministry of Agriculture has raised its forecast for this year's grain harvest to 128 million tons, including up to 84 million tons of wheat. As the ministry explained, the weather in the Volga region and Siberia in August turned out better than expected. That is 5 million tons more than the June estimate.
+= According to the Russian Grain Union, since the start of the agricultural year, that is, since July 1, 9.6 million tons of wheat have been exported: 12% more than in the same period last year. The largest buyers remain Egypt, Turkey and Iran; Saudi Arabia has entered the top five for the first time.
+= Within the country, however, grain is getting cheaper: over the month a ton of wheat in the south fell in price by an average of 900 rubles. Farmers complain that after paying the export duty, growing grain hardly pays. "The harvest is good, but there is no money for new machinery," says Viktor Galushko, a farmer from the Stavropol Territory. According to him, many of his neighbors plan to sow less wheat next year and more sunflowers.
+= The Ministry of Agriculture promises that the duty will be lowered from October, but by how much, it has not yet said. The industry union, for its part, proposes not lowering the duty but abolishing it altogether for small farms.
+* Минсельхоз — Ministry of Agriculture; прогноз — forecast; млн т — million tons; Поволжье — the Volga region; зерновой — grain (adj.); вывезено — exported; пятёрка — top five; дешеветь — to get cheaper; руб. — rubles; аграрий — farmer; экспортной пошлины — of the export duty; невыгодно — it does not pay; техника — machinery; сеять — to sow; подсолнечник — sunflower; уточнять — to specify; оценка — estimate; отраслевой — industry (adj.); в свою очередь — for its part; хозяйство — farm
+? [main] What is the main point of the report?
++ Bigger harvest and exports, but lower farm income. // Exports are up 12%, yet grain «дешевеет» and growing it «почти невыгодно».
+~ The ministry has raised its forecast for the grain harvest. // True, but that is only the opening fact.
+- Grain is getting more expensive because so much is exported. // Domestic prices are falling.
+x Bad weather has cut this year's harvest. // The weather was better than expected.
+^ Однако внутри страны зерно дешевеет | Аграрии жалуются, что после уплаты экспортной пошлины выращивать зерно почти невыгодно
+? [num] How do wheat exports compare with the same period last year?
++ They are about 12% higher. // «На 12% больше».
+~ They are higher. // True, but the figure is given.
+- They are 9.6 million tons higher. // 9.6 million tons is the total exported so far.
+x They are 900 rubles a ton lower. // That is the fall in the domestic price.
+^ на 12% больше, чем за тот же период прошлого года
+? [detail] What is new among the buyers of Russian wheat?
++ Saudi Arabia joined the top five. // «Впервые в первую пятёрку вошла Саудовская Аравия».
+~ The list of top buyers has changed. // True, but the report names the change.
+- Egypt has become the largest buyer. // Egypt, Turkey and Iran «остаются»: they remain the largest.
+x Iran has stopped buying Russian wheat. // Iran is still among the largest buyers.
+^ впервые в первую пятёрку вошла Саудовская Аравия
+? [infer] What may happen next year, judging by Galushko's words?
++ Less wheat may be sown in his area. // «Многие соседи на следующий год собираются сеять меньше пшеницы».
+~ Some farmers will change what they grow. // True, but the point is that they will sow less wheat.
+- Farmers will buy new machinery with their profits. // He says there is no money for machinery.
+x Wheat prices in the south will double. // Nothing is said about future prices.
+^ многие соседи на следующий год собираются сеять меньше пшеницы и больше подсолнечника
+? [detail] What does the ministry's promise about the duty leave out?
++ The size of the cut. // «Насколько — пока не уточняют».
+~ The details. // True, but the missing detail is a specific one: how much.
+- The date when it will be cut. // The date is given: from October.
+x Whether it will be cut at all. // It promises a cut.
+^ однако насколько — пока не уточняют
+
+@ Режим ЧС из-за пожаров | происшествия | A state of emergency over fires
+ЯКУ'ТСК, 27 июля. В трёх районах Якутии введён режим чрезвычайной ситуации из-за лесных пожаров. По данным регионального управления МЧС, утром в воскресенье в республике действовали 46 пожаров на общей площади около 310 тыс. га.
+Самая сложная обстановка — в Хангала'сском районе, где огонь подошёл на 5 км к селу Сыла'н. Из-за дыма там закрыт детский лагерь: 120 детей вывезли в Яку'тск. Жителей села пока не эвакуируют, но, как сообщили в администрации района, автобусы на этот случай подготовлены.
+Тушение осложняют жара — до 35 градусов — и сухие грозы. По оценке специалистов, именно от молний начались почти три четверти нынешних пожаров. На помощь местным лесным пожарным из других регионов прибыли 200 парашютистов-пожарных «Авиалесоохра'ны» и два самолёта-амфи'бии Бе-200. Ещё 12 пожаров, по данным ведомства, никто не тушит: они находятся в так называемой зоне контроля, далеко от населённых пунктов, и затраты на тушение там превысили бы возможный ущерб.
+Синоптики обещают дожди не раньше следующих выходных. Дым уже накрыл Яку'тск: власти рекомендуют жителям реже выходить на улицу и держать окна закрытыми.
+= YAKUTSK, July 27. A state of emergency has been declared in three districts of Yakutia because of forest fires. According to the regional office of the Emergencies Ministry, on Sunday morning 46 fires were burning in the republic over a total area of about 310,000 hectares.
+= The most difficult situation is in the Khangalassky District, where the fire has come within 5 km of the village of Sylan. Because of the smoke, a children's camp there has been closed: 120 children were taken to Yakutsk. The villagers are not being evacuated yet, but, as the district administration reported, buses are ready in case they are needed.
+= The firefighting is hampered by heat of up to 35 degrees Celsius and by dry thunderstorms. In the experts' estimate, almost three quarters of the current fires were started by lightning. To help the local forest firefighters, 200 smokejumpers of the Aerial Forest Protection Service and two Be-200 amphibious planes have arrived from other regions. Another 12 fires, according to the agency, are not being fought at all: they are in a so-called control zone, far from populated areas, where the cost of fighting them would exceed the possible damage.
+= Forecasters promise rain no earlier than next weekend. Smoke has already covered Yakutsk: the authorities advise residents to go outside less often and to keep their windows closed.
+* режим чрезвычайной ситуации — state of emergency; ЧС — emergency; МЧС — Emergencies Ministry; тыс. га — thousand hectares; обстановка — situation; км — kilometers; эвакуировать — to evacuate; тушение — firefighting; осложнять — to hamper, complicate; сухие грозы — dry thunderstorms (lightning without rain); молния — lightning; парашютист — parachutist (here: smokejumper); Авиалесоохрана — the Aerial Forest Protection Service; самолёта-амфибии — amphibious planes; ведомство — agency; зона контроля — control zone (fires left to burn); населённый пункт — populated place; затраты — costs; превысить — to exceed; синоптик — forecaster; накрыть — to cover
+? [main] What is the report mainly about?
++ Forest fires and a state of emergency. // The emergency regime opens the report; the rest is the fires and the response.
+~ A children's camp closed because of smoke. // True, but it is one of the consequences.
+- Fires that have reached the edge of Yakutsk. // Only the smoke has reached Yakutsk.
+x Rain that is expected to put out the fires this week. // Rain is not expected before next weekend.
+^ В трёх районах Якутии введён режим чрезвычайной ситуации из-за лесных пожаров
+? [cause] What started most of the fires?
++ Lightning from storms that brought no rain. // «Сухие грозы»; «именно от молний начались почти три четверти».
+~ Natural causes. // True, but the report names them.
+- The heat of up to 35 degrees. // The heat makes the fires harder to fight; it did not start them.
+x Campfires left by tourists. // Tourists are not mentioned.
+^ Тушение осложняют жара — до 35 градусов — и сухие грозы | именно от молний начались почти три четверти нынешних пожаров
+? [detail] What is the situation of Sylan's residents?
++ They are staying, with buses ready if needed. // «Пока не эвакуируют, но… автобусы на этот случай подготовлены».
+~ They have not been evacuated. // True, but buses stand ready for it.
+- They have been taken to Yakutsk by bus. // That was the 120 children from the camp.
+x They are fighting the fire themselves. // Nothing is said of that.
+^ Жителей села пока не эвакуируют, но, как сообщили в администрации района, автобусы на этот случай подготовлены
+? [infer] Why are twelve fires not being fought?
++ Fighting them would cost more than they could destroy. // They are far from people, and the costs «превысили бы возможный ущерб».
+~ They are a long way from any town or village. // True, but the deciding point is the cost.
+- There are not enough firefighters for them. // Help has arrived; the reason given is cost.
+x They have already gone out. // They are still burning.
+^ затраты на тушение там превысили бы возможный ущерб
+? [detail] What are the residents of Yakutsk advised to do?
++ Stay in more, windows closed. // «Реже выходить на улицу и держать окна закрытыми».
+~ Protect themselves from smoke. // True, but the advice is specific.
+- Leave the city until the rain comes. // No one is told to leave.
+x Join the volunteer firefighters. // Volunteers are not mentioned.
+^ власти рекомендуют жителям реже выходить на улицу и держать окна закрытыми
+
+@ Приговор «сотрудникам фонда» | судебная хроника | A sentence for fake "fund employees"
+НОВОСИБИРСК, 12 февраля. Районный суд Новосибирска вынес приговор пяти участникам группы, которая, по данным следствия, обманывала пожилых людей по телефону. Организатор получил семь лет колонии общего режима, остальные — от трёх до пяти лет.
+Как установил суд, в течение полутора лет обвиняемые звонили пенсионерам из разных регионов и представлялись сотрудниками Социального фонда России. Они предлагали «пересчитать пенсию» и просили для этого назвать код из СМС. Получив код, мошенники входили в банковское приложение жертвы и переводили деньги на подставны'е карты. Всего пострадали 64 человека, общий ущерб превысил 38 млн руб.
+Звонили участники группы из съёмной квартиры в центре города, где при обыске полиция нашла 40 сим-карт и 11 телефонов. Выйти на них удалось после того, как 72-ле'тняя жительница Томска не стала называть код и сообщила о звонке в полицию.
+Подсудимые признали вину лишь частично. Адвокат организатора заявил, что приговор будет обжалован. Суд также обязал осуждённых возместить ущерб, но пока, по словам прокурора, пострадавшим вернули менее 10% похи'щенного.
+= NOVOSIBIRSK, February 12. A district court in Novosibirsk has sentenced five members of a group that, according to investigators, cheated elderly people over the telephone. The organizer received seven years in a general-regime penal colony, the others from three to five years.
+= As the court established, for a year and a half the defendants called retirees in various regions and introduced themselves as employees of the Social Fund of Russia. They offered to "recalculate the pension" and asked for a code from a text message to do it. Once they had the code, the fraudsters logged into the victim's banking app and transferred the money to cards held in other people's names. In all, 64 people were defrauded, and the total damage exceeded 38 million rubles.
+= The members of the group made their calls from a rented apartment downtown, where the police found 40 SIM cards and 11 telephones during a search. Investigators tracked them down after a 72-year-old woman from Tomsk refused to give the code and reported the call to the police.
+= The defendants admitted their guilt only in part. The organizer's lawyer said that the sentence would be appealed. The court also ordered those convicted to make good the damage, but so far, according to the prosecutor, less than 10% of what was stolen has been returned to the victims.
+* вынести приговор — to pass sentence; следствие — the investigation; колония общего режима — general-regime penal colony; установить — to establish; полутора — one and a half; обвиняемый — the accused; представляться — to introduce oneself (as); Социальный фонд — the Social Fund (pensions and benefits); пересчитать — to recalculate; СМС — text message; приложение — app; подставной — fake, held in someone else's name; съёмный — rented; обыск — search; сим-карт — SIM cards; выйти на — to track down; подсудимый — defendant; признать вину — to admit guilt; обжаловать — to appeal; осуждённый — convicted person; возместить ущерб — to make good the damage; прокурор — prosecutor; похищенное — what was stolen
+? [main] What is the report about?
++ A sentence for phone fraudsters who robbed retirees. // Five members of the group were sentenced for cheating elderly people by phone.
+~ A gang that made its calls from a rented apartment downtown. // True, but that is a detail of the case.
+- Social Fund staff who robbed retirees. // They only pretended to be Social Fund employees.
+x A Tomsk woman who lost her savings to fraudsters. // She refused to give the code.
+^ вынес приговор пяти участникам группы, которая, по данным следствия, обманывала пожилых людей по телефону
+? [detail] What did the fraudsters need from their victims?
++ A code from a text message. // With it they got into the victim's banking app.
+~ Something only the victim could see. // True, but it was one specific thing: the code.
+- Their consent to recalculate the pension. // That was only the excuse for asking for the code.
+x Cash handed over at the door. // Everything was done by phone and app.
+^ просили для этого назвать код из СМС | Получив код, мошенники входили в банковское приложение жертвы
+? [cause] How did investigators get onto the group?
++ A woman refused to give the code and told the police. // «Не стала называть код и сообщила о звонке в полицию».
+~ Through a call to a woman in Tomsk. // True, but what mattered was that she reported it.
+- Through the SIM cards found in the apartment. // The cards were found during the search, after the group was traced.
+x A member of the group confessed. // No confession is mentioned; in court they admitted guilt only in part.
+^ Выйти на них удалось после того, как 72-летняя жительница Томска не стала называть код и сообщила о звонке в полицию
+? [infer] Is the case over?
++ Not necessarily: the sentence is to be appealed. // «Приговор будет обжалован».
+~ The court has passed its sentence. // True, but the defense will appeal.
+- Yes, because the defendants admitted their guilt. // They admitted it «лишь частично», and an appeal is coming.
+x Yes, since the victims have been paid back in full. // Less than 10% has been returned.
+^ Адвокат организатора заявил, что приговор будет обжалован
+? [num] How much of the stolen money have the victims got back so far?
++ Under a tenth. // «Менее 10% похищенного».
+~ Only part of it. // True, but the share is given.
+- 38 million rubles. // That is the total damage.
+x All of it, by court order. // The court ordered it, but little has been paid.
+^ пострадавшим вернули менее 10% похищенного
+
+@ Корь возвращается | здоровье | Measles is back
+ПЕРМЬ, 5 апреля. В Пермском крае с начала года выявлено 47 случаев кори — больше, чем за три предыдущих года вместе взятых. Об этом сообщили в региональном управлении Роспотребнадзо'ра.
+Больше половины заболевших — дети, которые не были привиты. Ещё около трети составляют взрослые от 25 до 40 лет: многие из них, по словам врачей, получили в детстве только одну прививку вместо двух или не помнят, делали ли её вообще.
+В двух школах Пе'рми и в одном детском саду введён карантин. В поликлиниках края продлили часы вакцинации, в том числе по субботам; взрослым до 55 лет прививку делают бесплатно. Родителей непри'витых детей просят до конца месяца по возможности не водить их в кружки и спортивные секции.
+Как напомнили в ведомстве, корь — одна из самых заразных инфекций: по данным ВОЗ, один больной может заразить до 18 человек. Чтобы болезнь не распространялась, привиты должны быть не менее 95% населения. Среди детей края этот показатель сейчас составляет 89%. Главная причина, по мнению врачей, — отказы родителей от прививок, число которых за пять лет выросло вдвое.
+= PERM, April 5. Since the start of the year 47 cases of measles have been found in the Perm Territory: more than in the three previous years put together. This was reported by the regional office of Rospotrebnadzor, the consumer health watchdog.
+= More than half of those who fell ill are children who had not been vaccinated. About another third are adults aged 25 to 40: many of them, according to doctors, had only one shot in childhood instead of two, or do not remember whether they had one at all.
+= Two schools in Perm and one kindergarten have been placed under quarantine. Clinics in the territory have extended their vaccination hours, including on Saturdays; adults under 55 are vaccinated free of charge. Parents of unvaccinated children are asked, where possible, not to take them to clubs and sports classes until the end of the month.
+= As the agency reminded the public, measles is one of the most contagious infections: according to the WHO, one sick person can infect up to 18 others. For the disease not to spread, at least 95% of the population must be vaccinated. Among the territory's children this figure is now 89%. The main reason, in the doctors' opinion, is parents refusing vaccinations; the number of such refusals has doubled in five years.
+* корь — measles; выявлено — found, detected; вместе взятых — put together; Роспотребнадзор — the consumer health watchdog; заболевший — person who has fallen ill; привиты — vaccinated; прививка — vaccination, shot; составлять — to make up; карантин — quarantine; продлить — to extend; вакцинация — vaccination; ведомство — agency; инфекция — infection; ВОЗ — WHO, the World Health Organization; заразить — to infect; распространяться — to spread; показатель — figure, rate; отказ — refusal; вдвое — twofold; непривитый — unvaccinated; кружок — (after-school) club; спортивная секция — sports class
+? [main] What is the report mainly about?
++ A rise in measles, mostly among the unvaccinated. // 47 cases, and more than half are children «которые не были привиты».
+~ Quarantine in two schools and a kindergarten in Perm. // True, but that is one of the measures.
+- A new vaccine that adults can now get for free. // The vaccine is not new; adults under 55 get it free.
+x An outbreak of flu in the Perm Territory. // The disease is measles.
+^ выявлено 47 случаев кори | Больше половины заболевших — дети, которые не были привиты
+? [detail] Why are many adults among the sick?
++ They had one childhood shot, not two, or none they recall. // «Только одну прививку вместо двух или не помнят, делали ли её вообще».
+~ They were not fully protected as children. // True, but the report says how.
+- Adults over 55 cannot get free shots. // The free shots are for adults under 55, and that is not why anyone fell ill.
+x They caught it from their children at school. // How they caught it is not said.
+^ получили в детстве только одну прививку вместо двух или не помнят, делали ли её вообще
+? [num] How far below the needed level is the vaccination rate among the territory's children?
++ Six points. // 95% is needed; 89% have it.
+~ It is somewhat lower. // True, but the figures are given.
+- Eighteen points. // Eighteen is how many people one patient can infect.
+x It is higher than needed. // 89% is less than 95%.
+^ привиты должны быть не менее 95% населения | Среди детей края этот показатель сейчас составляет 89%
+? [cause] What do doctors see as the main reason for the low rate?
++ Parents refusing to vaccinate. // «Отказы родителей от прививок».
+~ A trend that has grown over five years. // True of the refusals, but it does not say what the trend is.
+- A shortage of vaccine in clinics. // Clinics have extended their hours; no shortage is mentioned.
+x The WHO's new rules. // The WHO is cited only for how contagious measles is.
+^ Главная причина, по мнению врачей, — отказы родителей от прививок
+? [vocab] What does «заразных» mean in «одна из самых заразных инфекций»?
++ Easily spread. // One sick person «может заразить до 18 человек».
+~ Dangerous to health. // True of measles, but the word is about spreading.
+- Hard to treat. // Treatment is not discussed.
+x Found only in children. // Adults are among the sick.
+^ корь — одна из самых заразных инфекций: по данным ВОЗ, один больной может заразить до 18 человек
+
+@ Парковка у больниц может стать бесплатной | политика | Hospital parking may become free
+МОСКВА, 19 ноября. Госдума приняла в первом чтении законопроект, который обязывает регионы сделать парковку у больниц и поликлиник бесплатной — по крайней мере на первые два часа. За документ проголосовали 389 депутатов, против — никто, воздержались двое.
+Как пояснил один из авторов законопроекта депутат Сергей Лады'гин, поводом стали жалобы пациентов из Москвы, Санкт-Петербурга и Казани, где час парковки у крупных больниц сто'ит до 380 руб. «Человек везёт ребёнка к врачу или едет на тяжёлую процедуру, а ему ещё выставляют счёт за то, что он не может дойти пешком», — сказал он.
+Правительство в своём отзыве поддержало идею, но предложило не устанавливать одинаковый срок для всех. По мнению кабми'на, у больниц в центре городов бесплатные места быстро займут машины тех, кто едет вовсе не к врачу. Минфин, кроме того, подсчитал, что регионы будут терять на этом около 2 млрд руб. в год.
+Поправки ко второму чтению можно подать в течение 30 дней. Если закон примут, он вступит в силу с 1 сентября следующего года.
+= MOSCOW, November 19. The State Duma has passed in the first reading a bill that obliges the regions to make parking at hospitals and clinics free, at least for the first two hours. 389 deputies voted for the bill; no one voted against, and two abstained.
+= As one of the bill's authors, Deputy Sergei Ladygin, explained, it was prompted by complaints from patients in Moscow, St. Petersburg and Kazan, where an hour of parking at large hospitals costs up to 380 rubles. "A person is taking a child to the doctor or going for a hard procedure, and on top of that he is sent a bill because he cannot get there on foot," he said.
+= In its official response the government supported the idea but proposed not setting the same time limit for everyone. In the cabinet's view, free spaces at hospitals in city centers would quickly be taken by the cars of people who are not going to the doctor at all. The Finance Ministry, in addition, has calculated that the regions would lose about 2 billion rubles a year on it.
+= Amendments for the second reading may be submitted within 30 days. If the law is passed, it will take effect on September 1 of next year.
+* Госдума — the State Duma; чтение — reading (of a bill); законопроект — bill; обязывать — to oblige; поликлиника — outpatient clinic; по крайней мере — at least; воздержаться — to abstain; повод — cause, occasion; процедура — (medical) procedure; выставлять счёт — to bill; отзыв — official response; срок — time limit; кабмин — the cabinet; вовсе не — not at all; Минфин — Finance Ministry; млрд — billion; поправка — amendment; вступит в силу — will take effect
+? [main] What has happened to the bill?
++ It passed its first reading almost without opposition. // 389 for, none against, two abstentions.
+~ It was debated in the State Duma. // True, but it was also voted on.
+- It is now law, after a single vote. // It has passed only the first of its readings.
+x It was rejected by the government. // The government supported the idea.
+^ Госдума приняла в первом чтении законопроект | против — никто, воздержались двое
+? [purpose] Why does the report quote Ladygin's words about a child and a procedure?
++ To show why paying feels unfair to patients. // They have to drive, and are billed for it.
+~ To show what the bill's authors think. // True, but the quote makes a specific point: patients have no choice but to drive.
+- To show that most patients are children. // A child is one example.
+x To show that the bill will cost the regions money. // That is the Finance Ministry's point.
+^ а ему ещё выставляют счёт за то, что он не может дойти пешком
+? [detail] What change did the government propose?
++ Not one time limit for all hospitals. // «Не устанавливать одинаковый срок для всех».
+~ Some changes to the details of the bill. // True, but it named the change.
+- Dropping free parking altogether. // The government «поддержало идею».
+x Charging patients by the hour. // That is what the bill is meant to end.
+^ предложило не устанавливать одинаковый срок для всех
+? [infer] What is the government's worry about hospitals in city centers?
++ Drivers not visiting the hospital would take the free spaces. // «Машины тех, кто едет вовсе не к врачу».
+~ Parking there is in short supply. // True in effect, but the worry is who would use free spaces.
+- Patients there would pay more than elsewhere. // The worry is about free spaces, not prices.
+x Hospitals there have no parking lots. // Then there would be nothing to make free.
+^ у больниц в центре городов бесплатные места быстро займут машины тех, кто едет вовсе не к врачу
+? [seq] When could the law take effect?
++ On September 1 next year, if passed. // «Если закон примут, он вступит в силу с 1 сентября следующего года».
+~ Not before next year. // True, but the date is given.
+- In 30 days. // 30 days is the time allowed for amendments.
+x Right away. // It still needs a second reading.
+^ он вступит в силу с 1 сентября следующего года

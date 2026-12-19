@@ -2,9 +2,9 @@
 = Reveille at the unit is at six o'clock. First comes PT, then the soldiers wash and tidy the barracks. Breakfast begins at seven thirty.
 ? What do the soldiers do between PT and breakfast?
 + They wash and tidy the barracks.
-~ They are busy in the barracks.
+~ They are busy in and around the barracks.
 - They have formation and then wash.
-x They do their morning exercises.
+x They do their morning exercises again.
 ! «Потом» places washing and tidying after PT, and breakfast is last. Formation is not in this text at all.
 
 [infer] Магазин в части открывается после обеда и закрывается в шесть, а занятия у курсантов заканчиваются в шесть тридцать.
@@ -22,7 +22,7 @@ x They have a free half hour after class, which is enough to get to the store.
 + 120.
 ~ More than a hundred.
 - 30.
-x 12.
+x 12, one for each squad.
 ! Four platoons times three squads times ten men is 120. Thirty is one platoon; twelve is the number of squads, not of men.
 
 [cause] Стрельбу сегодня закончили рано: после обеда начался сильный дождь, и на полигоне стало темно.
@@ -30,7 +30,7 @@ x 12.
 ? Why did the shooting end early?
 + Heavy rain set in and the range grew dark.
 ~ The weather turned bad.
-- It grew dark because evening had come.
+- It grew dark early because evening had come.
 x The shooting had been planned to end before lunch.
 ! The colon introduces two linked causes, rain and darkness. The darkness came with the rain after lunch, not with the evening.
 
@@ -48,7 +48,7 @@ x Neither: both are beginners.
 ? What did Igor do straight after his military service?
 + He studied at an institute.
 ~ He went on with his education.
-- He became a schoolteacher.
+- He became a teacher at a school.
 x He worked at a factory.
 ! «До службы» is the factory, «после службы» the institute, «сейчас» the school. Teaching came later; the factory came before.
 
@@ -64,7 +64,7 @@ x He is glad to have a long talk.
 [main] Мой дедушка был моряк, отец — лётчик, а старший брат служит в пехоте. Я учусь в военном институте и буду переводчиком. В нашей семье служат все.
 = My grandfather was a sailor, my father a pilot, and my older brother serves in the infantry. I study at a military institute and will be a translator. In our family everyone serves.
 ? What is the point of this text?
-+ Service is a family tradition, though each man chose a different branch.
++ Service runs in the family, each man in his own branch.
 ~ The speaker's family includes a sailor, a pilot and an infantryman.
 - The speaker wants to be a pilot like his father and his grandfather before him.
 x The speaker is the first in his family to serve.
@@ -74,7 +74,7 @@ x The speaker is the first in his family to serve.
 = Our regiment has been stationed in the north, by the sea, for twenty years.
 ? What does «стоит» mean in this sentence?
 + Is stationed.
-~ Is located.
+~ Is located there.
 - Is standing in formation.
 x Costs.
 ! Of a military unit, «стоять» means to be based somewhere. "Is located" is true of any building or town; "stationed" is the exact sense here. Twenty years rules out a formation.
@@ -101,7 +101,7 @@ x To say that the bridge will be closed.
 = The first sergeant opens the storeroom at eight, but issues weapons only from nine, after formation.
 ? When can a soldier get his weapon?
 + From nine o'clock, once formation is over.
-~ Not as soon as the storeroom opens.
+~ Not as soon as the storeroom opens at eight.
 - From eight o'clock, when the storeroom opens.
 x Only before formation.
 ! «Открывает в восемь» and «выдаёт только с девяти» are two different times; the «но» between them is the trap.
@@ -120,7 +120,7 @@ x The sergeant wrote to her.
 ? Between reveille and lights-out, how many hours are not free time?
 + Fourteen.
 ~ Most of the day.
-- Sixteen.
+- Sixteen, from six to ten.
 x Ten.
 ! From six in the morning to ten at night is sixteen hours; two free hours leave fourteen.
 
@@ -165,8 +165,8 @@ x Asking where the bus went.
 ? Who must return the map?
 + The sergeant.
 ~ Someone in the army.
-- The captain.
-x Both of them.
+- The captain who gave it.
+x Both of them, together.
 ! «Тот» points to the person mentioned second, the sergeant; the captain is the one who lent it.
 
 [vocab] Мой брат служит по контракту уже пять лет и уходить не собирается.

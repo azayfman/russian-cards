@@ -12,17 +12,17 @@ x Lightning.
 ? What was the temperature in February?
 + About fifteen degrees below zero.
 ~ Still below freezing.
-- Thirty-five degrees below zero.
-x Ten degrees above zero.
+- Thirty-five degrees below zero, the coldest yet.
+x Ten degrees above zero, a real thaw.
 ! Ten degrees warmer than minus twenty-five is minus fifteen. Minus thirty-five subtracts where it should add; «на десять градусов теплее» is a difference, not the temperature.
 
 [tone] Прогноз обещал солнце, и мы не взяли зонты. Домой мы вернулись мокрые. Папа сказал, что синоптики ошибаются всего один раз, но каждый день.
 = The forecast promised sun, and we did not take umbrellas. We came home soaked. Dad said that forecasters are wrong only once, but every day.
 ? What does the father's remark express?
-+ A joke at the forecasters' expense: they are wrong all the time.
++ Mockery of the forecasters.
 ~ Annoyance at the wrong forecast.
 - Praise: in his view they make only one small mistake in a whole year.
-x Surprise that it rained.
+x Surprise that it rained after all.
 ! «Всего один раз» sounds like praise until «но каждый день» turns it over. He is annoyed, but he says it as a joke.
 
 [detail] Благодаря дождям пожар потушили за два дня. Никто не погиб, но три дома сгорели, и их жители пока живут у родственников в соседнем селе.
@@ -37,8 +37,8 @@ x In the hospital.
 [seq] Гроза началась внезапно. Сначала стало темно, как вечером, потом подул сильный ветер, и только после этого пошёл дождь. Молнию мы увидели уже из окна.
 = The thunderstorm began suddenly. First it grew dark as in the evening, then a strong wind got up, and only after that did the rain start. We saw the lightning from the window, once we were indoors.
 ? In what order did things happen?
-+ Darkness, then wind, then rain; the lightning came when they were already inside.
-~ It grew dark before the rain began.
++ Darkness, wind, rain, then lightning.
+~ It grew dark well before the rain began.
 - Rain, then wind, then darkness.
 x The lightning came first, then the rain and the wind, and the darkness last of all.
 ! «Сначала… потом… и только после этого» fixes the order, and «уже из окна» places the lightning last.
@@ -46,8 +46,8 @@ x The lightning came first, then the rain and the wind, and the darkness last of
 [main] Большинство стихийных бедствий нельзя остановить. Но к ним можно подготовиться: знать, куда идти, что взять с собой и кому звонить. Те, кто готов, страдают гораздо меньше.
 = Most natural disasters cannot be stopped. But one can prepare for them: know where to go, what to take along and whom to call. Those who are ready suffer far less.
 ? What is the main idea?
-+ Disasters cannot be prevented, but preparation greatly reduces the harm.
-~ People should prepare for disasters.
++ Preparing cuts the harm of disasters.
+~ People should prepare for disasters in advance.
 - Most natural disasters cannot be stopped, whatever people do.
 x Nothing can be done about natural disasters.
 ! The first sentence denies prevention, but it is only the start: «но» introduces what can be done, and the last sentence gives the reason to do it.
@@ -55,8 +55,8 @@ x Nothing can be done about natural disasters.
 [vocab] После наводнения в посёлке не хватало чистой воды. Воду привозили на машинах, и каждой семье давали по десять литров в день. Этого хватало только на еду и питьё.
 = After the flood the settlement was short of clean water. Water was brought in by truck, and each family was given ten liters a day. That was enough only for cooking and drinking.
 ? What does «не хватало чистой воды» mean?
-+ There was some clean water, but less than was needed.
-~ Clean water was a problem.
++ There was less than was needed.
+~ Clean water was a problem there.
 - There was no clean water at all.
 x There was more clean water than needed.
 ! «Не хватало» means «was not enough». Ten liters a day did arrive, so «none at all» is too strong.
@@ -64,25 +64,25 @@ x There was more clean water than needed.
 [infer] Бабушка смотрит на небо и говорит: «Птицы летают низко — будет дождь». Дедушка смотрит в телефон и говорит: «Дождя не будет». Через час бабушка спокойно снимает бельё с верёвки, а дедушка бежит за зонтом.
 = Grandmother looks at the sky and says: "The birds are flying low; it will rain." Grandfather looks at his phone and says: "There will be no rain." An hour later Grandmother is calmly taking the washing off the line, and Grandfather is running for an umbrella.
 ? What happened an hour later?
-+ It rained, as Grandmother's old sign had said and the phone had denied.
++ It rained, as Grandmother's sign foretold.
 ~ Grandmother turned out to be right.
-- The phone's forecast proved correct.
+- The phone's forecast proved correct after all.
 x Neither of them was right: an hour later it began to snow heavily instead.
 ! Washing taken in and a run for an umbrella mean rain. Her calm against his running shows who had expected it.
 
 [ref] Землетрясение произошло ночью. Оно было неси'льным, но в старой школе появились трещины, и её закрыли. Детей пока возят в соседний город.
 = The earthquake happened in the night. It was not strong, but cracks appeared in the old school, and it was closed. For the time being the children are being taken to the neighboring town.
 ? What was closed?
-+ The old school, because cracks had appeared in it.
++ The old school.
 ~ A building damaged by the earthquake.
 - The road to the neighboring town, after the earthquake.
-x The whole town.
+x The whole town, for a week.
 ! «Её» is feminine and points back to «школе». The road is in use: the children travel along it.
 
-[purpose] Внимание! Из-за сильной жары в лесах области запрещено разводить костры. Штраф — пять тысяч рублей. Если вы увидели дым, звоните по номеру 112.
+[purpose] Внимание! Из-за сильной жары в лесах области запрещено разводить костры. Штраф — пять тысяч рублей. Если вы увидели дым, звоните по номеру сто двенадцать.
 = Attention! Because of the intense heat it is forbidden to light campfires in the region's forests. The fine is five thousand rubles. If you see smoke, call 112.
 ? What is the notice for?
-+ To prevent forest fires, by banning campfires and asking people to report smoke.
++ To prevent forest fires.
 ~ To warn about the danger of fire.
 - To announce that the forests are closed to visitors.
 x To raise money through fines.

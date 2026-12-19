@@ -12,7 +12,7 @@ x The wife.
 ? Who is the engineer?
 + The speaker's brother.
 ~ A member of the speaker's family.
-- The speaker's son.
+- The speaker's son, as she guessed.
 x The speaker.
 ! «Это мой брат… брат уже инженер». The son is still at school.
 
@@ -31,7 +31,7 @@ x It is old, and it belongs to the person who is asking.
 + Two.
 ~ More than one.
 - Three.
-x One.
+x Only one.
 ! Only the two brothers, Ivan and Oleg, are students; Nina is a doctor.
 
 [detail] — Познакомьтесь, пожалуйста: это моя жена Ольга. — Очень приятно. А это ваши дети? — Да, это наш сын и наша дочь.
@@ -48,7 +48,7 @@ x Friends of the family.
 ? Who is at home?
 + The speaker's husband.
 ~ A man named Ivan.
-- The speaker's brother.
+- The speaker's brother Ivan.
 x The speaker herself.
 ! «Мой муж… он сейчас дома». The brother is the one in front of them; «тоже Иван» says both men are called Ivan.
 
@@ -76,7 +76,7 @@ x The mother and father.
 + Petrovich.
 ~ A name made from his father's first name.
 - Ivanovna.
-x Oleg.
+x Oleg, his first name.
 ! «Олег Петрович»: Oleg is his first name and Petrovich his patronymic. Ivanovna is Anna's.
 
 [vocab] — Добрый вечер! Я Олег. Познакомьтесь, пожалуйста: это моя девушка Нина. — Очень приятно.
@@ -85,5 +85,5 @@ x Oleg.
 + His girlfriend.
 ~ A young woman he knows well.
 - His wife.
-x His daughter.
+x His daughter, Nina.
 ! «Моя девушка», said by Oleg as he introduces her, is his girlfriend. A wife would be «моя жена», a daughter «моя дочь».

@@ -1,6 +1,7 @@
 // One command before publishing: every test, then whether the offline build matches the files.
 //   node tools/check.mjs            every tools/test/*.mjs (the date-dependent ones again in three more time zones),
-//                                   then data/assets.json and sw.js against the files they list
+//                                   then data/assets.json and sw.js against the files they list, and data/examples.json
+//                                   against the word lists (python tools/build_site.py --check, which writes nothing)
 //   node tools/check.mjs --ui       also opens the app in a headless Edge or Chrome (tools/test/smoke-live.mjs)
 //   node tools/check.mjs --no-build skip the build check, for use while working, before tools/build_site.py
 // Exits 1 when anything fails. tools/test/live.mjs (the published site) is not run: it needs the network.
@@ -55,6 +56,12 @@ if (!arg.has('--no-build')) {
     if (!tpl) problems.push('the service worker template was not found in tools/build_site.py');
     else if (sw !== tpl[1].replace(/\r\n/g, '\n').replaceAll('__VER__', m.ver).replaceAll('__MANIFEST_HASH__', sha('data/assets.json'))) problems.push(`sw.js is not the one build_site.py makes for version ${m.ver} and this data/assets.json`);
   }
+  // data/examples.json is made by build_site.py's examples block from the word lists and sentences; its --check mode builds it in
+  // memory and writes nothing, so a word list or sentence changed without a rebuild shows here
+  const py = spawnSync(process.env.PYTHON || 'python', [join('tools', 'build_site.py'), '--check'], { cwd: root, encoding: 'utf8', timeout: 300e3 });
+  if (py.error) console.log('       (python not found: data/examples.json was not compared; set PYTHON)');
+  else if (/stale/.test(py.stdout || '') && /examples\.json/.test(py.stdout || '')) problems.push('data/examples.json is not the one build_site.py makes from the word lists and sentences');
+  else if (py.status !== 0 && !/stale/.test(py.stdout || '')) problems.push('python tools/build_site.py --check failed: ' + ((py.stderr || '').trim().split('\n').pop() || 'exit ' + py.status));
   results.push({ label: 'build', ok: !problems.length });
   console.log(`${problems.length ? 'FAIL' : 'ok  '} ${'offline build (data/assets.json, sw.js)'.padEnd(44)} ${((Date.now() - t) / 1000).toFixed(1).padStart(5)} s  ${problems.length ? '' : `version ${m.ver}, ${core.length} app files and ${lazy.length} media files as listed`}`);
   for (const p of problems) console.log('       ' + p);

@@ -7,7 +7,7 @@
 // on "the deck" without naming lessons ask SRC.or (data.js) for it: the deck, the daily queue, wrong choices, statistics.
 // Nothing here is loaded in Course mode. The index (2.6 KB) says how many words any choice holds; the words themselves come
 // in twelve files by frequency, read only when a choice needs them. Data: OpenRussian.org, CC BY-SA 4.0.
-import { $, esc, ic, ruH, norm, plain, clamp, rnd, shuffle, dkey, dstart, fmtN, fmtSec, debounce, headword } from './util.js';
+import { $, esc, ic, ruH, norm, plain, clamp, rnd, shuffle, dkey, dstart, fmtN, fmtSec, debounce, headword, plural } from './util.js';
 import { ST, S, META, save, flush, logDay } from './store.js';
 import { CARDS, OR_N, SRC } from './data.js';
 import { stat, matchStatus, STATUS, hardness, recallNow, reviewQueue, customQueue, patchCard, markKnown, resetCards } from './srs.js';
@@ -287,7 +287,7 @@ export function orHome() {
     else { hd = 'Nothing new here'; sub = 'Every word of this choice is in your course already.'; cta = choose; }
   }
   else if (tot) { hd = fmtN(tot) + ' card' + (tot > 1 ? 's' : '') + ' ready'; sub = S.srs ? `${fmtN(due)} to review · ${fmtN(nw)} new` : `${fmtN(tot)} still to learn in this deck`; cta = `<button class="btn w" data-act="start" data-m="review">${ic('play', 'fill')}${S.srs ? 'Start review' : 'Study now'}</button>`;
-    if (S.srs && q.revAll > q.rev.length) sub += ` · ${fmtN(q.revAll)} due in all, about ${Math.ceil(q.revAll / Math.max(1, S.revPerDay))} days at ${fmtN(S.revPerDay)} a day`; }      // the daily cap hides a backlog; say how big it is
+    if (S.srs && q.revAll > q.rev.length) sub += ` · ${fmtN(q.revAll)} due in all, about ${plural(Math.ceil(q.revAll / Math.max(1, S.revPerDay)), 'day')} at ${fmtN(S.revPerDay)} a day`; }      // the daily cap hides a backlog; say how big it is
   else { hd = 'All caught up'; sub = S.srs ? (q.newAll ? 'Reviews are done. More new words unlock tomorrow.' : 'Nothing is due right now.') : 'You know every word in this deck.'; cta = (S.srs && q.newAll ? `<button class="btn w" data-act="orMoreNew">Learn 10 more</button>` : '') + (S.srs && q.newAll ? anyway : anyway.replace('btn g', 'btn w')); }
   window.dispatchEvent(new CustomEvent('rc-next-due', { detail: q.nextDue }));
   // While learning steps wait, the day's new words can still be raised: a session that has just ended lands here.
@@ -321,11 +321,11 @@ export function orCustomSheet() {
   const n = k => customQueue(k).length;
   sheet(`${sheetHead('Custom study')}<p class="note" style="margin:-6px 4px 12px">Extra sessions outside the daily queue, on Dictionary words. Answers here do not push due cards further away unless you get them wrong.</p>
   <div class="grp">
-   <button class="row" data-act="cstudy" data-q="forgot"><i class="lead">${ic('undo')}</i><span>Forgotten today<small>${n('forgot')} cards you missed</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="forgot"><i class="lead">${ic('undo')}</i><span>Forgotten today<small>${plural(n('forgot'), 'card')} you missed</small></span>${ic('next')}</button>
    <button class="row" data-act="cstudy" data-q="today"><i class="lead">${ic('repeat')}</i><span>Everything from today<small>${n('today')} cards, once more</small></span>${ic('next')}</button>
-   <button class="row" data-act="cstudy" data-q="ahead"><i class="lead">${ic('calendar')}</i><span>Review ahead<small>${n('ahead')} cards due in the next two days</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="ahead"><i class="lead">${ic('calendar')}</i><span>Review ahead<small>${plural(n('ahead'), 'card')} due in the next two days</small></span>${ic('next')}</button>
    <button class="row" data-act="cstudy" data-q="weak"><i class="lead">${ic('target')}</i><span>Weakest memories<small>The 30 cards you are most likely to have forgotten</small></span>${ic('next')}</button>
-   <button class="row" data-act="cstudy" data-q="leech"><i class="lead">${ic('flag')}</i><span>Trouble cards<small>${n('leech')} cards with three or more lapses</small></span>${ic('next')}</button>
+   <button class="row" data-act="cstudy" data-q="leech"><i class="lead">${ic('flag')}</i><span>Trouble cards<small>${plural(n('leech'), 'card')} with three or more lapses</small></span>${ic('next')}</button>
    <button class="row" data-act="cstudy" data-q="starred"><i class="lead">${ic('star')}</i><span>Starred<small>${n('starred')} cards</small></span>${ic('next')}</button>
    <button class="row" data-act="orPreview"><i class="lead">${ic('eye')}</i><span>Preview new words<small>Look through the next 30 without scheduling them</small></span>${ic('next')}</button>
   </div>`);

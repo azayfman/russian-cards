@@ -1,5 +1,5 @@
 // Today: one sitting that takes in what is due. Cards first, then the Russian typed from English, then sentences, then something to read or to hear, sized to the minutes you have.
-import { $, esc, ic, dkey } from './util.js';
+import { $, esc, ic, dkey, plural } from './util.js';
 import { duePractice, targeted, productionWords, soonExam, prepPlan } from './coach.js';
 import { skills } from './learning.js';
 import { CARDS, lessonLabel, deckCards, REV } from './data.js';
@@ -15,8 +15,8 @@ import { sfx, hap } from './audio.js';
 
 export const todayHooks = { refresh() { } };
 const MINS = [10, 20, 30, 45];
-const NAME = { skill: 'Weak words', cards: 'Cards', exam: 'Test words', write: 'Type the Russian', test: 'Practice test', fill: 'Sentences', quick: 'Quick reads', deep: 'A passage to read', hearq: 'Quick listens', hear: 'A passage by ear' };
-const DONE = { skill: 'Weak words practiced', cards: 'Cards done', exam: 'Test words done', write: 'Typing done', test: 'Practice test done', fill: 'Sentences done', quick: 'Quick reads done', deep: 'Passage read', hearq: 'Quick listens done', hear: 'Passage heard' };
+const NAME = { skill: 'Weak words', cards: 'Cards', exam: 'Test words', write: 'Type the Russian', test: 'Class test', fill: 'Sentences', quick: 'Quick reads', deep: 'A passage to read', hearq: 'Quick listens', hear: 'A passage by ear' };
+const DONE = { skill: 'Weak words practiced', cards: 'Cards done', exam: 'Test words done', write: 'Typing done', test: 'Class test done', fill: 'Sentences done', quick: 'Quick reads done', deep: 'Passage read', hearq: 'Quick listens done', hear: 'Passage heard' };
 const KIND = { skill: 'cards', cards: 'cards', exam: 'cards', write: 'cards', test: 'cards', fill: 'fill', quick: 'quick', hearq: 'quick', deep: 'deep', hear: 'deep' };      // what the session reports when it closes
 // Rough seconds per item, for the time the plan will really take.
 const SECS = { cards: 9, exam: 9, skill: 12, write: 20, test: 30, fill: 15, quick: 45, hearq: 60, deep: 300, hear: 180 };
@@ -50,7 +50,7 @@ export function plan(min, lab) {
   let spare = 0;
   if (cards) {
     const n = Math.min(cards, budget), over = due - n, more = MINS.find(m => m > min && cardBudget(m) >= due);
-    steps.push({ k: 'cards', n, sub: over > 0 ? `${n} reviews, no new words · ${over} more due${more ? `; ${more} minutes would cover them` : ''}` : `${n} card${n > 1 ? 's' : ''}, the ones due first` });
+    steps.push({ k: 'cards', n, sub: over > 0 ? `${plural(n, 'review')}, no new words · ${over} more due${more ? `; ${more} minutes would cover them` : ''}` : `${n} card${n > 1 ? 's' : ''}, the ones due first` });
     spare = (budget - n) * SECS.cards;
   }
   const focus = duePractice(min <= 10 ? 3 : 6);
@@ -59,15 +59,15 @@ export function plan(min, lab) {
   // A short production step: words already recognized, typed from English and checked. A test within a week narrows it to that test's words.
   const pw = productionWords(min <= 10 ? 5 : min <= 20 ? 8 : min <= 30 ? 10 : 12, new Set(focus ? focus.items.map(c => c.id) : []));
   if (pw.items.length >= 3) { const k = pw.items.length; steps.push({ k: 'write', ids: pw.items.map(c => c.id), n: k, sub: `${k} ${pw.exam ? `words for the Lesson ${lessonLabel(pw.exam.n)} test` : 'words you recognize'}, typed from English` }); }
-  // The day before the test, and on the day: the timed practice test, as in Exam prep.
-  if (ex && ex.days <= 1 && min >= 20) { const p = prepPlan(ex.n); if (p.size) steps.push({ k: 'test', lesson: ex.n, n: p.size, sub: `Lesson ${lessonLabel(ex.n)} · ${p.size} questions in ${Math.max(1, Math.ceil(p.size * .5))} minutes · ${testWhen(ex.days)}` }); }
+  // The day before the test, and on the day: the timed class test, as in Exam prep.
+  if (ex && ex.days <= 1 && min >= 20) { const p = prepPlan(ex.n); if (p.size) steps.push({ k: 'test', lesson: ex.n, n: p.size, sub: `Lesson ${lessonLabel(ex.n)} · ${plural(p.size, 'question')} in ${plural(Math.max(1, Math.ceil(p.size * .5)), 'minute')} · ${testWhen(ex.days)}` }); }
   if (!lab) return steps;
   const typing = steps.filter(s => s.k === 'write' || s.k === 'exam' || s.k === 'test').reduce((a, s) => a + s.n * SECS[s.k], 0);
   if (lab.sent) { const n = Math.min(50, Math.max(10, Math.round(Math.max(0, min * 60 * (cards ? .35 : .6) + spare - typing) / SECS.fill / 2) * 2)), back = Math.min(lab.due, Math.ceil(n / 2)); steps.push({ k: 'fill', n, sub: `${n} sentences${back ? `, ${back} back from earlier` : ''}${lab.weak.length ? ', your weakest points first' : ''}` }); }
   if (min <= 10) { if (lab.quick) steps.push({ k: 'quick', n: 3, sub: '3 short texts, one question each' }); return steps; }
-  if (lab.pass) steps.push({ k: 'deep', sub: `About ${lab.pass.words} words and ${lab.pass.nq} questions` }); else if (lab.quick) steps.push({ k: 'quick', n: 5, sub: '5 short texts, one question each' });
+  if (lab.pass) steps.push({ k: 'deep', sub: `About ${lab.pass.words} words and ${plural(lab.pass.nq, 'question')}` }); else if (lab.quick) steps.push({ k: 'quick', n: 5, sub: '5 short texts, one question each' });
   if (min >= 30 && lab.quick) { const n = min >= 45 ? 5 : 4; steps.push({ k: 'hearq', n, sub: `${n} short texts by ear` }); }
-  if (min >= 45 && lab.hear) steps.push({ k: 'hear', sub: `${lab.hear.nq} questions, the text hidden until you answer` });
+  if (min >= 45 && lab.hear) steps.push({ k: 'hear', sub: `${plural(lab.hear.nq, 'question')}, the text hidden until you answer` });
   return steps;
 }
 // Minutes the steps not yet done will take.
@@ -86,7 +86,7 @@ function awayNote(t) {
   if (t || logDay().n) return '';
   const r = lastRun(); if (!r || r.gap < 3) return '';
   const q = queue(), due = q.learn.length + q.rev.length, past = Object.keys(S.exams || {}).filter(n => S.exams[n] >= r.day && new Date(S.exams[n] + 'T23:59:59') < new Date());
-  return `<p class="note">Welcome back. ${r.streak >= 3 ? `Your ${r.streak}-day streak ended after ${r.gap - 1} missed days. ` : ''}${due ? `${due} card${due > 1 ? 's are' : ' is'} waiting; a 10-minute plan is a good start.` : 'A 10-minute plan is a good start.'}${past.length ? ` The Lesson ${past.map(n => esc(lessonLabel(+n))).join(', ')} test date has passed: set the next one in Exam prep.` : ''}</p>`;
+  return `<p class="note">Welcome back. ${r.streak >= 3 ? `Your ${r.streak}-day streak ended after ${plural(r.gap - 1, 'missed day')}. ` : ''}${due ? `${due} card${due > 1 ? 's are' : ' is'} waiting; a 10-minute plan is a good start.` : 'A 10-minute plan is a good start.'}${past.length ? ` The Lesson ${past.map(n => esc(lessonLabel(+n))).join(', ')} test date has passed: set the next one in Exam prep.` : ''}</p>`;
 }
 export function todayCard() {
   if (S.homeToday === false) return ''; probe();
@@ -103,7 +103,7 @@ export function todayCard() {
   return `<h2 class="sec"><span>Today</span>${t ? `<button data-act="todayNew">${all ? 'Plan another' : 'Start over'}</button>` : ''}</h2><div class="panel tday">${awayNote(t)}
   ${!t && L.n && L.n >= S.goal ? `<p class="note">${L.n} answers today, past your goal. This plan is extra.</p>` : ''}
   ${t ? '' : `<div class="seg" role="group" aria-label="Minutes for today">${MINS.map(m => `<button class="${m === min ? 'on' : ''}" data-act="todayMin" data-v="${m}" aria-pressed="${m === min}">${m} min</button>`).join('')}</div>`}
-  ${!steps ? '<p class="note">Putting today together…</p>' : !steps.length ? '<p class="note">Nothing is waiting today. Choose lessons for your deck, or open Texts.</p>' : `<div class="tsteps" role="list">${steps.map((s, i) => { const txt = s.done && s.res ? s.res : s.count ? `${s.count} of ${s.total} answered` : s.sub; return `<div class="tstep${s.done ? ' done' : s === next ? ' now' : ''}" role="listitem"${s === next ? ' aria-current="step"' : ''} aria-label="Step ${i + 1}, ${NAME[s.k]}, ${state(s)}: ${esc(txt)}"><i>${s.done ? ic('check') : i + 1}</i><div><b>${NAME[s.k]}</b><small>${esc(txt)}</small></div></div>`; }).join('')}</div>`}
+  ${!steps ? '<p class="note">Putting today together…</p>' : !steps.length ? '<p class="note">Nothing is waiting today. Choose lessons for your deck, or open Texts.</p>' : `<div class="tsteps" role="list">${steps.map((s, i) => { const txt = s.done && s.res ? s.res : s.count ? `${s.count} of ${s.total} answered` : s.sub, pick = !s.done && s !== (next || steps[0]) && !all ? `<button class="chip" data-act="todayPick" data-i="${i}" aria-label="Do ${esc(low(NAME[s.k]))} now">Now</button>` : ''; return `<div class="tstep${s.done ? ' done' : s === next ? ' now' : ''}" role="listitem"${s === next ? ' aria-current="step"' : ''}${pick ? ' style="grid-template-columns:30px minmax(0,1fr) auto"' : ''} aria-label="Step ${i + 1}, ${NAME[s.k]}, ${state(s)}: ${esc(txt)}"><i>${s.done ? ic('check') : i + 1}</i><div><b>${NAME[s.k]}</b><small>${esc(txt)}</small></div>${pick}</div>`; }).join('')}</div>`}
   ${tail}</div>`;
 }
 const sResume = s => s.count || s.picks;
@@ -160,6 +160,7 @@ window.addEventListener('rc-closed', e => {
     if (trBusy()) return;
     if (!$('#modal').hidden || celebQ.length) return setTimeout(tick, 400);      // a promotion or a streak comes first
     todayHooks.refresh(); if (!nx) { if (!t.fin) { t.fin = 1; save(); done(t); } return; }
+    if (d.next) return run();      // 'Next step' on the summary already said where it goes: no second screen in between
     const what = nx.k === 'deep' || nx.k === 'hear' ? low(NAME[nx.k]) + '. ' + nx.sub : nx.sub;
     modal(`<div class="insig">${ic('check')}</div><h2>${DONE[s.k]}</h2><p>${esc(s.res)}.</p><p style="margin-top:10px"><b>Next:</b> ${esc(what)}.</p><button class="btn p full" data-act="todayGo">${ic('play', 'fill')}Go on</button><button class="btn s full" style="margin-top:10px" data-act="todayStop">Stop here for now</button>`);
   };
@@ -173,6 +174,13 @@ export const TODAY_ACT = {
     hap(); run();
   },
   todayStop() { closeModal(); sfx('tap'); todayHooks.refresh(); },
+  // Do a later step now: it moves up to be the next one (no headphones on the bus, reading first). The plan is kept from then on.
+  todayPick(el) {
+    let t = saved(); if (SES || labBusy() || trBusy()) return;
+    if (!t) { const steps = INFO ? plan(mins(), INFO.none ? null : INFO) : []; if (!steps.length) return; META.td = t = { updated: Date.now(), d: dkey(), min: mins(), steps }; }
+    const i = +el.dataset.i, s = t.steps[i], at = t.steps.findIndex(x => !x.done); if (!s || s.done || at < 0 || i <= at) return;
+    t.steps.splice(i, 1); t.steps.splice(at, 0, s); t.updated = Date.now(); save(); sfx('tap'); hap(); todayHooks.refresh();
+  },
   // Skip the current step for today; the rest of the plan goes on.
   todaySkip() { const t = saved(), s = t && t.steps.find(x => !x.done); if (!s || SES || labBusy()) return; t.updated = Date.now(); s.done = 1; s.res = s.count ? `Skipped after ${s.count} of ${s.total}` : 'Skipped'; save(); sfx('tap'); hap(); todayHooks.refresh(); if (!t.steps.some(x => !x.done) && !t.fin) { t.fin = 1; save(); done(t); } },
   // The second look at words whose learning step has come round.

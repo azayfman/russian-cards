@@ -147,7 +147,7 @@
 Это {шестнадцатая|шестнадцатый} школа. = This is School No. 16.
 Читайте {четырнадцатое|четырнадцатый} предложение. = Read the fourteenth sentence.
 Это мой {девятнадцатый|девятнадцатый} день в институте. = This is my nineteenth day at the institute.
-Сегодня {четырнадцатое|четырнадцатый} упражнение. = Today it is the fourteenth exercise.
+Сегодня мы делаем {четырнадцатое|четырнадцатый} упражнение. = Today we are doing exercise fourteen.
 Это {пятнадцатая|пятнадцатый} страница. = This is the fifteenth page.
 Мы читаем {шестнадцатый|шестнадцатый} рассказ. = We are reading the sixteenth story.
 

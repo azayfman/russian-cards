@@ -86,10 +86,11 @@ def build_examples():
     def official_for(key, ru, en):
         same = official.get(key, []); near = same + [c for c in by_head.get(normal(headword(ru)), []) if c not in same]
         return next((c for c in near if gloss_words(c['en']) & gloss_words(en)), same[0] if same else None)
-    for n in sorted(course.get('extra') or {}, key=int):
-        for r in course['extra'][n]:
-            if official_for(normal(r[0]), r[0], r[1]) or normal(r[0]) in xcards: continue
-            xcards[normal(r[0])] = c = {'n': int(n), 'ru': r[0], 'en': r[1], 'x': (r[4] if len(r) > 4 else None) or {}, 'k': 2, 'pos': r[3]}; cards.append(c)
+    for sec in ('extra', 'news'):   # the news words (course.json "news") are cards made the same way, after the "come across" words
+        for n in sorted(course.get(sec) or {}, key=int):
+            for r in course[sec][n]:
+                if official_for(normal(r[0]), r[0], r[1]) or normal(r[0]) in xcards: continue
+                xcards[normal(r[0])] = c = {'n': int(n), 'ru': r[0], 'en': r[1], 'x': (r[4] if len(r) > 4 else None) or {}, 'k': 2, 'pos': r[3]}; cards.append(c)
     for c in cards: c['key'] = normal(head_acc(c['ru']) or c['ru']); c['parts'] = card_parts(c['ru'])
     # every form of a word, by lemma: the noun and adjective tables (not the neuter short form or the comparative, which
     # are the adverbs тепло́, бы́стро), the verb tables, and each one-word headword as a form of itself
@@ -177,7 +178,7 @@ def build_examples():
             if len(variants.get(low(f), ())) < 2: out |= by_low.get(low(f), set())
         return out
 
-    examples, used, report = {}, {}, {}
+    examples, used, report, tag_used = {}, {}, {}, {}
     for c in cards:
         n, k = c['n'], c['key']; ek = str(n) + ':' + k
         if ek in examples or k in sidx or not c['parts'] or c['x'].get('ex'): continue
@@ -205,7 +206,8 @@ def build_examples():
                     score -= 2 if len(p) == 1 and sk(toks[js[0]][2]) in heads - own else 0      # о́сенью is a card of its own
                     score -= 1 if len(p) == 1 and owner.get(sk(toks[js[0]][2]), set()) - lems_all else 0   # су́ше: also сухо́й
                     size = len(toks); score -= 2 if size <= 3 else 1 if size == 4 else max(0, size - 12) / 2   # «Ты танцу́ешь?» says little
-                    score -= 1 if s['tag'].startswith('gp') else 0                              # counting frames: «шесть военкома́тов»
+                    score -= 1 if s['tag'].startswith(('gp', 'amount', 'num')) else 0          # counting frames: «шесть военкома́тов»
+                    score -= 0.75 * tag_used.get((n, s['tag']), 0) if s['tag'] else 0          # a lesson's cards show varied patterns, not one drill's frame («В X мно́го Y»)
                     score -= min(3, sum(0.5 for _, _, t in toks if ACU not in t and 'ё' not in t.lower() and vowels(t) > 1))
                     score -= min(3, sum(1 for _, _, t in toks if first.get(low(t), 0) > n and sk(t) not in own))
                     score += (5 if preps & {low(t) for _, _, t in toks[js[-1] + 1:js[-1] + 3]} else 1 if preps & {low(t) for _, _, t in toks} else 0) if preps else 0   # the government the card marks: «отлича́ется от»
@@ -213,7 +215,7 @@ def build_examples():
                     rank = (s['n'] != n, -score, n - s['n'], i)
                     if best is None or rank < best[0]: best = (rank, i, target)
         if best:
-            _, i, target = best; s = sents[i]; used[(n, i)] = used.get((n, i), 0) + 1
+            _, i, target = best; s = sents[i]; used[(n, i)] = used.get((n, i), 0) + 1; tag_used[(n, s['tag'])] = tag_used.get((n, s['tag']), 0) + 1
             examples[ek] = [s['ru'], s['en'], target] if target else [s['ru'], s['en']]
     for c in cards:                 # official cards per lesson: how many have an example here or in Phrases
         if c['k'] != 2: r = report.setdefault(c['n'], [0, 0]); r[0] += 1; r[1] += bool(c['x'].get('ex')) or c['key'] in sidx or str(c['n']) + ':' + c['key'] in examples
@@ -324,7 +326,8 @@ self.addEventListener('fetch', e => {
     if (hit) return ranged(r, hit);
     try {
       const res = await fetch(r.headers.has('range') ? new Request(r.url) : r);
-      if (res.status === 200) await cache.put(url.pathname, res.clone()).catch(() => {});
+      // A file list fetched here may be a newer build's: it is never stored as this build's own.
+      if (res.status === 200 && !url.pathname.endsWith('/' + MANIFEST)) await cache.put(url.pathname, res.clone()).catch(() => {});
       return ranged(r, res);
     } catch { return new Response('Offline', {status:503, statusText:'Offline'}); }
   })());

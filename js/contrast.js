@@ -1,8 +1,9 @@
 import { $, $$, esc, ic, ruH, shuffle, norm, plain, headword } from './util.js';
 import { CARDS } from './data.js';
 import { ST, S } from './store.js';
-import { evidence } from './learning.js';
-import { sheet, sheetHead, closeSheets } from './ui.js';
+import { evidence, forgetPair } from './learning.js';
+import { sheet, sheetHead, closeSheets, sheetUpdate, toast } from './ui.js';
+import { sfx } from './audio.js';
 import { MODES, hooks, startSession, SES, sbody, sfoot, optsHtml, afterAnswer } from './session.js';
 
 // Built-in pairs the course teaches, each shown once its later word has been taught: [lesson, the two words as the course lists them,
@@ -52,7 +53,7 @@ export function contrasts() {
     if (pair.some(c => !c || ST.cards[c.id]?.su) || pair[0].en === pair[1].en || norm(pair[0].ru) === norm(pair[1].ru)) continue;
     const [a, b] = pair.map(heads); if (a.some(x => b.includes(x))) continue;      // one word in two cards (учи́ться + Inf. / в + Prep.): not a pair to tell apart
     const same = built.find(p => p.words.every(w => [...a, ...b].includes(norm(w)))); if (same) { same.count += count; continue; }      // a built-in pair already covers it
-    personal.push({ count, words: pair.map(headS), pair, why: '' });
+    personal.push({ count, words: pair.map(headS), pair, why: '', key });      // key: the evidence entry, so 'Not a mix-up' can drop it
   }
   return [...personal, ...built];
 }
@@ -80,14 +81,18 @@ MODES.contrast = {
     };
   }
 };
-export const CONTRAST_ACT = {
-  confusions() {
-    const sets = contrasts(), next = PAIRS.map(p => p[0]).filter(n => n > reach()).sort((a, b) => a - b)[0];
-    sheet(sheetHead('Words I confuse') + `<p class="note">Mix-ups from your answers come first, then pairs the course teaches, each once its lesson is reached. Each pair has its rule after you answer.</p>
+// A pair of the learner's own has a 'Not a mix-up' button beside it: a slip that was never a confusion leaves the list (a later real one brings it back).
+function confHtml() {
+  const sets = contrasts(), next = PAIRS.map(p => p[0]).filter(n => n > reach()).sort((a, b) => a - b)[0];
+  const body = (p, i) => `<span><span class="ru">${ruH(p.words.join(' ↔ '))}</span><small>${p.sentences ? stH(p.why) : esc(p.pair.map(c => c.en).join(' · '))}${p.count ? ' · ' + p.count + ' mix-up' + (p.count === 1 ? '' : 's') : ''}</small></span>`;
+  return sheetHead('Words I confuse') + `<p class="note">Mix-ups from your answers come first, then pairs the course teaches, each once its lesson is reached. Each pair has its rule after you answer.</p>
       ${sets.length ? `<button class="btn p full" data-act="pairRound">Practice a mix</button>
-      <div class="mod">Pairs</div><div class="grp">${sets.map((p, i) => `<button class="row" data-act="pairRound" data-i="${i}"><span><span class="ru">${ruH(p.words.join(' ↔ '))}</span><small>${p.sentences ? stH(p.why) : esc(p.pair.map(c => c.en).join(' · '))}${p.count ? ' · ' + p.count + ' mix-up' + (p.count === 1 ? '' : 's') : ''}</small></span></button>`).join('')}</div>` : ''}
-      ${next ? `<p class="note">${sets.length ? 'More pairs open' : 'Pairs open'} as the lessons teach them: the next with Lesson ${next}.</p>` : ''}`, null, { push: true });
-  },
+      <div class="mod">Pairs</div><div class="grp">${sets.map((p, i) => p.key ? `<div class="row prow"><button class="pmain" data-act="pairRound" data-i="${i}">${body(p, i)}</button><button class="chip" data-act="pairForget" data-k="${esc(p.key)}" aria-label="${esc(p.words.join(' and '))}: not a mix-up">Not a mix-up</button></div>` : `<button class="row" data-act="pairRound" data-i="${i}">${body(p, i)}</button>`).join('')}</div>` : ''}
+      ${next ? `<p class="note">${sets.length ? 'More pairs open' : 'Pairs open'} as the lessons teach them: the next with Lesson ${next}.</p>` : ''}`;
+}
+export const CONTRAST_ACT = {
+  confusions() { sheet(confHtml(), null, { push: true }); },
+  pairForget(el) { if (!forgetPair(el.dataset.k)) return; sfx('del'); toast('Taken off the list', 'A real mix-up later brings it back', 'check'); sheetUpdate(confHtml()); },
   pairRound(el) {
     const all = contrasts(); if (!all.length) return; const groups = el.dataset.i != null ? [all[+el.dataset.i]].filter(Boolean) : all.slice(0, 8);
     closeSheets(); startSession('contrast', pairQueue(groups), { noSrs: true });

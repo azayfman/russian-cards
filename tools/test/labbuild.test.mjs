@@ -34,7 +34,7 @@ if (py.status === 0 && existsSync(OR)) {
 // ----- the shipped drills: the wrong readings that the review found are gone
 const all = files.map(f => [f, readFileSync(ROOT + 'data/lab/' + f, 'utf8')]);
 for (const [f, t] of all) {
-  for (const bad of ['Сочи́', 'То́лстого', 'То́лстой', 'То́лстом', 'здорова́', 'здоровы́', 'клубы́', 'По-моему́', 'по-моему́', 'по́лчаса', 'Маши́', 'больно́?']) ok(!new RegExp('(^|[^а-яёА-ЯЁ\u0301])' + bad + '(?![а-яё\u0301])').test(t), `${f} has «${bad}»`);
+  for (const bad of ['Сочи́', 'То́лстого', 'То́лстой', 'То́лстом', 'здорова́', 'здоровы́', 'клубы́', 'По-моему́', 'по-моему́', 'по́лчаса', 'Маши́', 'больно́\\?']) ok(!new RegExp('(^|[^а-яёА-ЯЁ\u0301])' + bad + '(?![а-яё\u0301])').test(t), `${f} has «${bad}»`);
 }
 for (const [f, tag] of [['s12.json', 'conj12'], ['s19.json', 'motion.pres']]) { const t = lab(f).tags.find(x => x[0] === tag); if (t) ok(!/еду́/.test(t[2]), `${f} ${tag} rule says еду́: ${t[2]}`); }
 { const d = lab('s8.json').tags.find(x => x[0] === 'days' && /в \+ accusative|в \+ acc/i.test(x[2])); if (d) ok(d[2].includes('сре́ду'), 's8 weekday rule has сре́ду: ' + d[2]); }

@@ -52,7 +52,7 @@ for (const [inf, v] of Object.entries(course.verbs)) {
 const cards = [];                                                     // [lesson, Russian, kind] as js/data.js makes the cards
 for (const [n, rows] of Object.entries(course.vocab)) for (const r of rows) cards.push([+n, r[0], r]);
 const official = new Set(cards.map(c => plain(c[1]).toLowerCase().replace(/ё/g, 'е')));
-for (const [n, rows] of Object.entries(course.extra || {})) for (const r of rows) if (!official.has(plain(r[0]).toLowerCase().replace(/ё/g, 'е'))) cards.push([+n, r[0], r]);
+for (const sec of ['extra', 'news']) for (const [n, rows] of Object.entries(course[sec] || {})) for (const r of rows) if (!official.has(plain(r[0]).toLowerCase().replace(/ё/g, 'е'))) cards.push([+n, r[0], r]);      // the "come across" words, then the news words
 for (const [n, ru, r] of cards) {
   if (/\d/.test(ru)) bad('word list: a digit in the Russian', `${n} ${ru}`);
   if (/[а-яё\u0301]\(/i.test(ru)) bad('word list: a letter glued to "("', `${n} ${ru}`);
@@ -88,7 +88,7 @@ for (const [k, ex] of Object.entries(examples)) {
 // coverage as tools/build_site.py counts it: a card is covered by an entry here or by a Phrases sentence under its headword
 const norm = s => plain(s).toLowerCase().replace(/ё/g, 'е'), sidx = new Set();
 for (const rows of Object.values(J('sentences.json'))) for (const r of rows) { const m = /\{([^}]+)\}/.exec(r[0]); if (r[2] || m) sidx.add(norm(r[2] || m[1])); }
-const covered = cards.filter(c => c[2][2] !== 2 && (examples[key(c)] || sidx.has(key(c).split(':').slice(1).join(':')))).length, offic = cards.filter(c => c[2][2] !== 2).length;
+const covered = cards.filter(c => c[2][2] !== 2 && ((c[2][4] || {}).ex || examples[key(c)] || sidx.has(key(c).split(':').slice(1).join(':')))).length, offic = cards.filter(c => c[2][2] !== 2).length;
 // ----- recordings: every entry of data/audio.json has its file, every file has an entry, and a card can reach it
 // (js/util.js recKeys is how a card finds its recording)
 const audio = J('audio.json'), { recKeys } = await import('../../js/util.js'), reach = new Set();
@@ -100,7 +100,7 @@ for (const k of Object.keys(audio.w || {})) if (!reach.has(k)) bad('recordings: 
 
 // ----- limits: today's known cases of the counted kinds
 const LIMIT = {
-  'word list: a noun without a gender': 10,                          // имя-отчество, МИД, США, подозреваемый…
+  'word list: a noun without a gender': 6,                           // имя-отчество, МИД, США…
   'word list: a digit in the Russian': 10,                           // «в 5 часо́в»: clock times written with digits
   'word list: a letter glued to "("': 11,                            // «Извини́(те)!»: the polite ending in brackets
   'examples: a key that no card looks up': 0,

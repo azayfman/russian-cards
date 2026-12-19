@@ -4,7 +4,7 @@
 + The heat left the water without enough oxygen.
 ~ Because of a natural cause.
 - The factory upstream polluted the river with its waste.
-x Poachers poisoned the water.
+x Poachers poisoned the water to catch more fish.
 ! «Не из-за завода, как сначала писали» corrects the first reports; the colon then explains how heat kills fish.
 
 [num] Город производит тысячу тонн мусора в день. Перерабатывают из них только каждую десятую.
@@ -13,7 +13,7 @@ x Poachers poisoned the water.
 + Nine hundred tons.
 ~ Most of it.
 - A hundred tons.
-x A thousand tons.
+x A thousand tons, all of it.
 ! Every tenth ton of a thousand is a hundred recycled, leaving nine hundred. A hundred is what is recycled.
 
 [infer] Компания посадила тысячу деревьев и сообщила об этом во всех газетах. О том, что в том же году она вырубила сто гектаров леса, в газетах не было ни слова.
@@ -40,7 +40,7 @@ x Worried about the state of the river.
 + It may die out: very few birds are left.
 ~ It has become rare.
 - It has already died out completely in the wild.
-x Its numbers are growing.
+x Its numbers are growing again after years of decline.
 ! «Под угрозой исчезновения» is a threat, not a fact accomplished: under a hundred pairs still live.
 
 [main] Электромобиль не выбрасывает выхлопных газов. Но электричество для него часто получают, сжига'я уголь. Загрязнение не исчезает — оно переезжает из города на электростанцию.
@@ -55,17 +55,17 @@ x Electric cars pollute cities more than ordinary cars.
 [detail] В заповеднике запрещены охота, рыбная ловля и сбор грибов. Туристы могут ходить только по трём маршрутам и только с сотрудником заповедника.
 = In the reserve hunting, fishing and mushroom-picking are forbidden. Tourists may walk only along three routes and only with a member of the reserve's staff.
 ? What may a tourist do in the reserve?
-+ Walk one of three set routes, accompanied by a staff member.
-~ Visit it under supervision.
++ Walk a set route with a staff member.
+~ Visit it, but only under someone's supervision.
 - Walk anywhere he likes, as long as he does not hunt or fish there.
-x Pick mushrooms along the routes.
+x Pick mushrooms along the three marked routes.
 ! «Только… и только…» sets two limits at once: the routes and the escort. Mushroom-picking is banned outright.
 
-[infer] Ледник отступает на пятьдесят метров в год. Табличка «Край ледника, 1990 год» стоит теперь посреди луга, и до льда от неё идти полчаса'.
+[infer] Ледник отступает на пятьдесят метров в год. Табличка «Край ледника, тысяча девятьсот девяностый год» стои'т теперь посреди луга, и до льда от неё идти полчаса'.
 = The glacier is retreating by fifty meters a year. The sign "Edge of the glacier, 1990" now stands in the middle of a meadow, and from it the ice is half an hour's walk away.
 ? What does the sign show?
-+ How far the ice has retreated since 1990: its old edge is now grassland.
++ How far the ice has retreated since 1990.
 ~ That the glacier has shrunk.
 - That the glacier has advanced right over the meadow since the sign was put up.
-x That the sign was put in the wrong place.
+x That the sign was put up in the wrong place.
 ! The sign marked the edge in 1990 and has not moved; the ice has, by half an hour's walk.

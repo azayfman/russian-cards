@@ -1,26 +1,26 @@
-# num24 | Two, three, four | After 2, 3 and 4 (and 22, 33, 54…) the noun stands in the genitive singular: {два рубля}, {три куртки}, {четыре часа}.
-В этой куртке три {кармана|карман}. = This jacket has three pockets.
+# num24 | Two, three, four | After 2, 3 and 4 (and 22, 33, 54…) the noun stands in the genitive singular, not the plural: {два рубля}, {три куртки}, {четыре часа}. From five on it takes the genitive plural: {пять рублей}, {пять часов}.
+В этой куртке три {кармана|карман|карманы, карманов, карман}. = This jacket has three pockets.
 Вчера сестра купила две {сумки|сумка}. = Yesterday my sister bought two bags.
-У Антона два {брата|брат}. = Anton has two brothers.
+У Антона два {брата|брат|братья, братьев, брат}. = Anton has two brothers.
 В нашей семье три {сестры|сестра}. = There are three sisters in our family.
-Этот шарф стоит двести три {рубля|рубль}. = This scarf costs two hundred and three rubles.
+Этот шарф стоит двести три {рубля|рубль|рубли, рублей, рубль}. = This scarf costs two hundred and three rubles.
 Мы отдыхали на море четыре {недели|неделя}. = We were on vacation at the sea for four weeks.
-Урок идёт два {часа|час}. = The lesson lasts two hours.
+Урок идёт два {часа|час|часы, часов, час}. = The lesson lasts two hours.
 На столе четыре {книги|книга}. = There are four books on the table.
-Она купила в подарок два {шарфа|шарф}. = She bought two scarves as a present.
+Она купила в подарок два {шарфа|шарф|шарфы, шарфов, шарф}. = She bought two scarves as a present.
 В нашем городе два {театра|театр}. = There are two theaters in our town.
-У бабушки три {кота|кот}. = Grandmother has three cats.
+У бабушки три {кота|кот|коты, котов, кот}. = Grandmother has three cats.
 Мой брат служил на флоте два {года|год}. = My brother served in the navy for two years.
 До торгового центра всего две {остановки|остановка}. = It is only two stops to the shopping center.
 Продавец показал нам три {шубы|шуба}. = The salesman showed us three fur coats.
 В этом слове четыре {буквы|буква}. = There are four letters in this word.
-У неё в сумке два {ключа|ключ}. = She has two keys in her bag.
-Отец купил три {билета|билет} в театр. = Father bought three tickets to the theater.
+У неё в сумке два {ключа|ключ|ключи, ключей, ключ}. = She has two keys in her bag.
+Отец купил три {билета|билет|билеты, билетов, билет} в театр. = Father bought three tickets to the theater.
 В нашей квартире две {комнаты|комната}. = There are two rooms in our apartment.
 Перерыв идёт двадцать две {минуты|минута}. = The break lasts twenty-two minutes.
 В нашей роте три {взвода|взвод}. = There are three platoons in our company.
-Мы были в Москве три {дня|день}. = We were in Moscow for three days.
-На этой улице четыре {магазина|магазин}. = There are four stores on this street.
+Мы были в Москве три {дня|день|дни, дней, день}. = We were in Moscow for three days.
+На этой улице четыре {магазина|магазин|магазины, магазинов, магазин}. = There are four stores on this street.
 Вчера он написал два {письма|письмо}. = Yesterday he wrote two letters.
 Я знаю только два {слова|слово} по-испански. = I know only two words in Spanish.
 В нашем классе три {окна|окно}. = There are three windows in our classroom.
@@ -32,12 +32,12 @@
 Мы видели на реке три {лодки|лодка}. = We saw three boats on the river.
 У соседа четыре {собаки|собака}. = The neighbor has four dogs.
 Курсанты были на полигоне три {месяца|месяц}. = The cadets were at the training ground for three months.
-В гостинице тридцать два {этажа|этаж}. = The hotel has thirty-two floors.
-На карте я вижу два {озера|озеро}. = I can see two lakes on the map.
+В гостинице тридцать два {этажа|этаж|этажи, этажей, этаж}. = The hotel has thirty-two floors.
+На карте я вижу два {озера|озеро|озёр, озеро, озере}. = I can see two lakes on the map.
 У меня только три {копейки|копейка}. = I have only three kopecks.
-Она прочитала четыре {журнала|журнал} о моде. = She read four magazines about fashion.
+Она прочитала четыре {журнала|журнал|журналы, журналов, журнал} о моде. = She read four magazines about fashion.
 В этом районе две {больницы|больница}. = There are two hospitals in this district.
-На экзамене было три {вопроса|вопрос}. = There were three questions on the exam.
+На экзамене было три {вопроса|вопрос|вопросы, вопросов, вопрос}. = There were three questions on the exam.
 Мы заказали два {пирога|пирог} и торт. = We ordered two pies and a cake.
 
 # dva | Два or две | {Два} goes with masculine and neuter nouns, {две} with feminine ones: {два брата}, {два окна}, {две сестры}. | два, две, двух

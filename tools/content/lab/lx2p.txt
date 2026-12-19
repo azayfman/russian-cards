@@ -1,0 +1,308 @@
+// Passages written to be heard, level 2+: radio reports with several voices, interviews, a news bulletin.
+// Numbers are written in words for the voice. The places and institutions are real; the people and the events are invented.
+
+@ Отсрочка для айти'шников | радиорепортаж | A deferment for IT workers
+Министерство обороны предложило изменить правила отсрочки от призыва для молодых специалистов в сфере информационных технологий. Сейчас отсрочку получает сотрудник аккредитованной компании, если он проработал в ней не меньше одиннадцати месяцев. По новым правилам этого будет недостаточно: компания должна будет ещё и подтвердить, что работает на российский рынок или выполняет государственные заказы. В министерстве объясняют, что под видом айти'-специали'стов отсрочку получают люди, которые к этой сфере имеют весьма отдалённое отношение: например, сотрудники компаний, которые продают телефоны или занимаются рекламой. По данным министерства, за последние два года число получателей такой отсрочки выросло почти втрое и превысило сто тысяч человек.
+В отраслевы'х ассоциациях с этим доводом частично соглашаются, но опасаются последствий. «Злоупотребления есть, их никто не отрицает, — говорит представитель одной из ассоциаций Артём Голова'нов. — Но если правила станут слишком сложными, небольшие компании просто не смогут собрать нужные бумаги, и молодые программисты уедут работать туда, где их никто не призовёт». По его оценке, новым требованиям не будут отвечать до трети нынешних получателей отсрочки.
+В военкоматах говорят, что ждут ясности. «Нам важно одно — понятный список, — рассказал сотрудник военкомата в Казани. — Сейчас каждый второй призывник приносит справку с работы, и мы не всегда можем проверить, настоящая это айти'-компа'ния или нет». По его словам, только в прошлом году в Казани выявили несколько десятков фикти'вных справок.
+Обсуждение проекта продлится месяц. За первую неделю на портале общественного обсуждения к нему оставили больше двух тысяч комментариев, в основном критических. Новые правила, если их примут, начнут действовать с осеннего призыва.
+= The Ministry of Defense has proposed changing the rules for deferment from the draft for young specialists in information technology. At present an employee of an accredited company gets a deferment if he has worked there for at least eleven months. Under the new rules this will not be enough: the company will also have to confirm that it works for the Russian market or carries out government contracts. The ministry explains that, under the guise of IT specialists, deferments are going to people with only a remote connection to the field: for example, employees of companies that sell phones or work in advertising. According to the ministry, over the past two years the number of people with such a deferment has almost tripled and passed one hundred thousand.
+= Industry associations partly agree with this argument but fear the consequences. "There are abuses; nobody denies that," says Artyom Golovanov, a representative of one of the associations. "But if the rules become too complicated, small companies simply will not be able to collect the papers they need, and young programmers will leave to work where nobody will draft them." By his estimate, up to a third of those who now have deferments will not meet the new requirements.
+= The military enlistment offices say they are waiting for clarity. "One thing matters to us: a clear list," said an employee of an enlistment office in Kazan. "Right now every other conscript brings a note from work, and we cannot always check whether it is a real IT company or not." According to him, several dozen fake notes were uncovered last year in Kazan alone.
+= Discussion of the draft rules will last a month. In the first week more than two thousand comments, mostly critical, were left on it on the public discussion portal. If adopted, the new rules will take effect with the fall draft.
+* отсрочка — deferment; призыв — the draft, call-up; специалист — specialist; информационные технологии — information technology; аккредитованный — accredited; подтвердить — to confirm; государственный заказ — government contract; под видом — under the guise of; айти-специалистов — IT specialists; айти-компания — IT company; отдалённое отношение — a remote connection; реклама — advertising; отраслевой — industry (adj.); ассоциация — association; довод — argument; последствие — consequence; злоупотребление — abuse; отрицать — to deny; призвать — to draft; требование — requirement; отвечать требованиям — to meet the requirements; получатель — recipient; военкомат — military enlistment office; ясность — clarity; призывник — conscript; справка — certificate, note; обсуждение — discussion; втрое — threefold; выявить — to uncover; фиктивный — fake; портал — portal; комментарий — comment
+? [main] What is the report about?
++ Stricter deferment rules for IT staff. // A proposal to narrow the deferment, with the reactions to it.
+~ How many conscripts bring a note from work. // True, it comes up, but the report is about the proposed rules.
+- A decision to end deferments for IT workers. // It is a proposal, still under discussion, and it narrows the deferment rather than ending it.
+x A shortage of programmers in the army. // The army's needs are not discussed.
+^ Министерство обороны предложило изменить правила отсрочки от призыва
+? [detail] What will a company have to prove under the new rules?
++ That it works for the Russian market or the state. // «Работает на российский рынок или выполняет государственные заказы».
+~ That it is accredited. // True already today; the new rules add more.
+- That the employee has worked there eleven months. // That is today's rule, which «будет недостаточно».
+x That none of its staff sell phones or work in advertising. // Those are the ministry's examples of abuse, not a requirement.
+^ компания должна будет ещё и подтвердить, что работает на российский рынок или выполняет государственные заказы
+? [infer] What is Golovanov's attitude to the ministry's argument?
++ He grants the abuse but fears the cure. // «Злоупотребления есть», but complicated rules will drive programmers away.
+~ He has doubts about part of the ministry's proposal. // True, but he also accepts part of it.
+- He denies that there is any abuse. // «Их никто не отрицает».
+x He fully supports the new rules. // He fears what they will do.
+^ Злоупотребления есть, их никто не отрицает | если правила станут слишком сложными
+? [num] According to Golovanov, how many of those who now have deferments could lose them?
++ Up to a third. // «До трети нынешних получателей отсрочки».
+~ A noticeable share. // True, but he gives a figure.
+- Every other one. // «Каждый второй» is the enlistment officer's remark about notes from work.
+x All of them. // He says up to a third.
+^ новым требованиям не будут отвечать до трети нынешних получателей отсрочки
+? [detail] What does the enlistment officer want most?
++ A clear list of real IT firms. // «Нам важно одно — понятный список».
+~ Clarity. // True, but he says what kind: a list.
+- Fewer deferments overall. // He asks only for a list to check against.
+x More staff to check papers. // Staff are not mentioned.
+^ Нам важно одно — понятный список
+
+@ Почему фермеры уходят от пшеницы | интервью | Why farmers are moving away from wheat
+— Виктор Павлович, урожай в этом году хороший, а фермеры жалуются. Почему?
+— Потому что хороший урожай и хороший доход — это не одно и то же. Цена пшеницы внутри страны упала, а расходы выросли: топливо, удобрения, запчасти к технике. Плюс экспортная пошлина. Она устроена так, что, когда мировая цена растёт, большую часть этого роста забирает государство. В итоге фермер на юге сейчас зарабатывает на тонне пшеницы меньше, чем три года назад, хотя собирает больше. Добавьте к этому дорогие кредиты.
+— И что он делает?
+— Считает. Многие уже в этом году уменьшили посевы пшеницы и посеяли больше подсолнечника, льна, гороха. На эти культуры пошлина ниже или её нет совсем, а спрос на них в Китае и Индии растёт.
+— Но разве это плохо? Рынок сам решает, что выращивать.
+— Для отдельного хозяйства — нет. Для страны есть риск. Пшеница — это не только экспорт, это хлеб внутри страны. Если через два-три года посевы заметно сократятся, а урожай окажется слабым, мы впервые за много лет можем столкнуться с ростом цен на хлеб из-за нехватки зерна, а не из-за электричества или перевозок.
+— А государство как-то реагирует?
+— Минсельхо'з обещает снизить пошлину, но это вре'менная мера. Фермеру нужно понимать правила хотя бы на три-четыре года вперёд: техника, которую он покупает сегодня, окупается не за один сезон.
+— Что бы вы предложили?
+— Не отменять пошлину: бюджету нужны эти деньги. Но хотя бы часть её возвращать тем, кто вкладывает в землю — в новую технику, хранилища, орошение. Тогда у фермера будет причина оставаться в пшенице.
+= "Viktor Pavlovich, the harvest is good this year, yet farmers are complaining. Why?"
+= "Because a good harvest and a good income are not the same thing. The price of wheat inside the country has fallen, while costs have risen: fuel, fertilizer, spare parts for machinery. Plus the export duty. It is designed so that when the world price rises, the state takes most of that rise. As a result a farmer in the south now earns less per ton of wheat than three years ago, even though he harvests more. Add expensive loans to that."
+= "And what does he do?"
+= "He does the math. Many have already cut their wheat this year and sown more sunflowers, flax and peas. The duty on those crops is lower or there is none at all, and demand for them in China and India is growing."
+= "But is that bad? The market itself decides what to grow."
+= "For an individual farm, no. For the country there is a risk. Wheat is not only exports; it is bread inside the country. If in two or three years the wheat area shrinks noticeably and the harvest turns out weak, for the first time in many years we may face rising bread prices because of a shortage of grain, rather than because of electricity or transport."
+= "And is the state reacting in any way?"
+= "The Ministry of Agriculture promises to lower the duty, but that is a temporary measure. A farmer needs to know the rules at least three or four years ahead: the machinery he buys today does not pay for itself in one season."
+= "What would you propose?"
+= "Not abolishing the duty: the budget needs that money. But at least returning part of it to those who invest in the land: in new machinery, storage, irrigation. Then the farmer will have a reason to stay with wheat."
+* доход — income; расходы — costs; удобрения — fertilizer; запчасти — spare parts; техника — machinery; экспортная пошлина — export duty; устроена — designed; в итоге — as a result; посевы — sown area, crops; посеять — to sow; подсолнечник — sunflowers; лён — flax; горох — peas; культура — crop; спрос — demand; хозяйство — farm; столкнуться — to face; нехватка — shortage; перевозки — transport; бюджет — budget; вкладывать — to invest; хранилище — storage; орошение — irrigation; кредит — loan; Минсельхоз — the Ministry of Agriculture; временная мера — temporary measure; окупаться — to pay for itself
+? [main] What is the economist's main concern?
++ Less wheat could mean dearer bread. // «Для страны есть риск»: a grain shortage could raise bread prices.
+~ Wheat prices inside the country have fallen. // True, but that is the cause; his concern is where it leads.
+- The export duty should be abolished. // He says «не отменять пошлину».
+x Sunflower prices are falling in China. // Demand for sunflowers in China is growing.
+^ Для страны есть риск | можем столкнуться с ростом цен на хлеб из-за нехватки зерна
+? [cause] Why does a farmer earn less per ton than three years ago?
++ Lower prices, higher costs and the duty. // Price «упала», costs «выросли», «плюс экспортная пошлина».
+~ Fuel has become more expensive. // True, but it is one of several reasons.
+- He harvests less than before. // He «собирает больше».
+x The state buys all his grain. // The state takes part of the price rise through the duty, not the grain.
+^ Цена пшеницы внутри страны упала, а расходы выросли | Плюс экспортная пошлина
+? [vocab] What does he mean by «Считает» in answer to «И что он делает?»
++ He weighs which crop pays. // He goes on: many have switched to crops with a lower duty.
+~ He thinks about his business. // True, but more exactly he works out what pays.
+- He counts his harvest. // He is choosing crops, not counting tons.
+x He waits for the state to help him. // He acts on his own.
+^ Многие уже в этом году уменьшили посевы пшеницы и посеяли больше подсолнечника, льна, гороха
+? [ref] In «Она устроена так, что…», what is «она»?
++ The export duty. // It follows «Плюс экспортная пошлина», and it is what takes most of the price rise.
+~ A charge the state takes. // True, but it is a particular one: the export duty.
+- The world price of wheat. // The world price is what the duty reacts to, not what «она» names.
+x The harvest. // «Урожай» is masculine, and it is not discussed here.
+^ Плюс экспортная пошлина | Она устроена так, что, когда мировая цена растёт, большую часть этого роста забирает государство
+? [detail] What does he propose?
++ Return part of the duty to farmers who invest. // «Часть её возвращать тем, кто вкладывает в землю».
+~ Keep the duty. // True, but he also proposes returning part of it.
+- Abolish the duty on wheat. // «Не отменять пошлину».
+x Ban sunflower exports. // He does not propose that.
+^ хотя бы часть её возвращать тем, кто вкладывает в землю
+? [infer] Why does he think the ministry's promise to lower the duty is not enough?
++ Farmers need rules that hold for years. // «Это временная мера. Фермеру нужно понимать правила хотя бы на три-четыре года вперёд».
+~ The cut is only temporary. // True, but he says why that matters: machinery takes years to pay off.
+- The cut is too small. // He does not discuss its size; he objects that it is temporary.
+x The ministry has not promised anything at all. // «Минсельхоз обещает снизить пошлину».
+^ Минсельхоз обещает снизить пошлину, но это временная мера | техника, которую он покупает сегодня, окупается не за один сезон
+
+@ Выпуск новостей | радионовости | The news bulletin
+В Душанбе завершилась встреча министров иностранных дел стран Шанха'йской организации сотрудничества. Главными темами стали транспортные коридоры из Китая в Европу через Центральную Азию и борьба с наркотра'фиком из Афганистана. По итогам встречи принято совместное заявление, однако, как отметили журналисты, в нём нет ни слова о водных ресурсах, хотя накануне именно этот вопрос называли одним из самых острых. Министры также договорились создать рабочую группу по борьбе с киберпреступностью.
+Страны ОПЕК плюс на онлайн-встрече решили сохранить уровень добычи нефти без изменений ещё на три месяца. Аналитики ожидали этого решения, поэтому цены на нефть почти не изменились.
+Всемирная организация здравоохранения опубликовала новые рекомендации по физической активности. Взрослым советуют не менее ста пятидесяти минут умеренной нагрузки в неделю, детям — не менее часа в день. Впервые в рекомендациях отдельно говорится о вреде долгого сидения перед экраном.
+У восточного побережья Японии произошло землетрясение магниту'дой шесть и восемь десятых. Предупреждение о цуна'ми было объявлено в трёх префектурах, но через два часа его отменили. По данным японских властей, пострадали четыре человека, серьёзных разрушений нет. Работа атомных электростанций в регионе, по данным оператора, не нарушена.
+В спорте. Сборная России по хоккею в товарищеском матче в Минске обыграла команду Белоруссии, забросив четыре шайбы и пропустив две. Ответная встреча пройдёт через неделю в Москве.
+И о погоде. В Москве завтра облачно, без осадков, ночью до минус пяти, днём около нуля. В Петербурге — дождь со снегом и сильный ветер. В выходные синоптики обещают первый снег.
+= In Dushanbe a meeting of the foreign ministers of the Shanghai Cooperation Organization countries has ended. The main topics were transport corridors from China to Europe through Central Asia and the fight against drug trafficking from Afghanistan. A joint statement was adopted at the end of the meeting; however, as journalists noted, it has not a word about water resources, although the day before this very question had been called one of the most acute. The ministers also agreed to set up a working group on fighting cybercrime.
+= At an online meeting the OPEC+ countries decided to keep oil production unchanged for another three months. Analysts had expected this decision, so oil prices hardly changed.
+= The World Health Organization has published new recommendations on physical activity. Adults are advised to get at least one hundred and fifty minutes of moderate exercise a week, and children at least an hour a day. For the first time the recommendations speak separately about the harm of sitting in front of a screen for long periods.
+= An earthquake of magnitude six point eight has struck off the east coast of Japan. A tsunami warning was announced in three prefectures, but it was lifted two hours later. According to the Japanese authorities, four people were hurt, and there is no serious destruction. According to the operator, the nuclear power plants in the region are working normally.
+= In sports. In a friendly match in Minsk, the Russian hockey team beat the Belarusian team, scoring four goals and conceding two. The return game will be played in a week in Moscow.
+= And now the weather. In Moscow tomorrow it will be cloudy, with no precipitation, down to minus five at night and around zero in the daytime. In St. Petersburg, rain and snow with a strong wind. Forecasters promise the first snow on the weekend.
+* министр иностранных дел — foreign minister; Шанхайской организации сотрудничества — the Shanghai Cooperation Organization; коридор — corridor; наркотрафик — drug trafficking; совместное заявление — joint statement; водные ресурсы — water resources; накануне — the day before; острый — acute, pressing; ОПЕК — OPEC; добыча — production, extraction; нефть — oil; побережье — coast; землетрясение — earthquake; магнитуда — magnitude; цунами — tsunami; префектура — prefecture; разрушение — destruction; осадки — precipitation; синоптик — forecaster; рабочая группа — working group; киберпреступность — cybercrime; рекомендация — recommendation; физическая активность — physical activity; умеренная нагрузка — moderate exercise; сидение — sitting; атомная электростанция — nuclear power plant; оператор — operator; сборная — national team; товарищеский матч — friendly match; шайба — puck; забросить — to score; пропустить — to concede; ответная встреча — return game
+? [detail] What were the main topics of the meeting in Dushanbe?
++ Transport corridors and the drug trade. // «Транспортные коридоры… и борьба с наркотрафиком».
+~ Cooperation among the organization's member states. // True, but the bulletin names the topics.
+- Water and drug trafficking. // Water was expected to be a key issue, but the statement does not mention it.
+x Oil production levels. // That is the OPEC+ item.
+^ Главными темами стали транспортные коридоры из Китая в Европу через Центральную Азию и борьба с наркотрафиком из Афганистана
+? [infer] What do the journalists imply by noting that water is not mentioned in the statement?
++ The sides could not agree on it. // It was «одним из самых острых», and then it vanished from the text.
+~ It was a sensitive issue. // True, but the silence implies they failed to agree.
+- Water is no longer a problem in the region. // The day before it was called one of the most acute issues.
+x The journalists were not allowed in. // Nothing is said of that.
+^ в нём нет ни слова о водных ресурсах, хотя накануне именно этот вопрос называли одним из самых острых
+? [cause] Why did oil prices hardly change?
++ The decision was expected. // «Аналитики ожидали этого решения, поэтому…»
+~ Output stays the same as before. // True, but prices held because the market had expected it.
+- OPEC+ raised output for three months. // Output is kept «без изменений».
+x The meeting was canceled at the last minute. // It was held online.
+^ Аналитики ожидали этого решения, поэтому цены на нефть почти не изменились
+? [detail] What do the WHO's recommendations include for the first time?
++ A warning about sitting too long. // «Впервые… отдельно говорится о вреде долгого сидения перед экраном».
+~ Advice on how much to exercise. // True of the recommendations, but that is not what is there for the first time.
+- An hour of exercise a day for adults. // An hour a day is for children; adults get a hundred and fifty minutes a week.
+x A ban on screens for children. // Nothing is banned.
+^ Впервые в рекомендациях отдельно говорится о вреде долгого сидения перед экраном
+? [detail] What happened to the tsunami warning?
++ It was lifted two hours later. // «Через два часа его отменили».
+~ It was announced in three prefectures. // True, but it did not last.
+- It is still in force in three prefectures. // It was announced there, then lifted.
+x It was never issued. // It was announced in three prefectures.
+^ Предупреждение о цунами было объявлено в трёх префектурах, но через два часа его отменили
+? [detail] What weather is expected in Moscow on the weekend?
++ The first snow. // «В выходные синоптики обещают первый снег».
+~ Winter weather. // True, but the forecast is more specific.
+- Dry, cloudy days. // That is tomorrow's forecast.
+x Frost of minus twenty. // Minus five is the forecast for tomorrow night.
+^ В выходные синоптики обещают первый снег
+
+@ Звонок от «майора ФСБ» | интервью | A call from an "FSB major"
+— Анна Сергеевна, в последние месяцы мошенники всё чаще представляются не сотрудниками банка, а сотрудниками спецслужб. Почему?
+— Потому что про банк люди уже знают. Об этом говорят по телевизору, пишут на сайтах банков. А когда звонит «майор ФСБ» и говорит, что от вашего имени кто-то переводит деньги за границу и вам грозит уголовное дело, человек пугается. Страх — главный инструмент. Испуганный человек не думает, он выполняет инструкции, даже самые странные.
+— Как обычно строится такой разговор?
+— Сначала звонит «сотрудник банка» или «оператор связи», потом передаёт трубку «следователю». Тот называет номер дела, фамилию, иногда присылает фотографию удостоверения. Человека просят никому' не говорить о разговоре, «чтобы не помешать следствию», и перевести деньги на «безопасный счёт».
+— Кто чаще всего попадается?
+— Вопреки стереотипам, не только пожилые. Среди наших потерпевших много людей от тридцати до пятидесяти, с высшим образованием. Мошенники звонят на работу, в середине дня, когда человек занят и у него нет времени подумать.
+— А если человек уже перевёл деньги?
+— Немедленно звонить в банк и в полицию. Если позвонить в первые минуты, перевод иногда удаётся остановить, и каждый час промедления уменьшает шансы. И не стесняться: многие пострадавшие молчат неделями, потому что им стыдно, а за это время деньги успевают пройти через десятки счетов.
+— Что нужно запомнить?
+— Одно правило. Ни полиция, ни ФСБ, ни банк никогда не просят перевести деньги и никогда не просят держать разговор в секрете. Если вас об этом просят — это мошенник. Положите трубку и сами перезвоните в организацию по официальному номеру.
+= "Anna Sergeyevna, in recent months fraudsters have more and more often introduced themselves not as bank employees but as officers of the security services. Why?"
+= "Because people already know about the bank trick. They talk about it on television; banks write about it on their websites. But when an 'FSB major' calls and says that someone is transferring money abroad in your name and you face a criminal case, a person gets frightened. Fear is the main tool. A frightened person does not think; he follows instructions, even the strangest ones."
+= "How does such a conversation usually go?"
+= "First a 'bank employee' or a 'phone company operator' calls, then he hands the phone to an 'investigator.' The investigator gives a case number and a surname, and sometimes sends a photo of an ID. The person is asked not to tell anyone about the conversation, 'so as not to hinder the investigation,' and to transfer the money to a 'safe account.'"
+= "Who falls for it most often?"
+= "Contrary to the stereotype, not only the elderly. Among our victims there are many people between thirty and fifty with a university education. The fraudsters call people at work, in the middle of the day, when a person is busy and has no time to think."
+= "And if a person has already transferred the money?"
+= "Call the bank and the police at once. If you call within the first minutes, the transfer can sometimes be stopped, and every hour of delay lowers the chances. And do not be embarrassed: many victims keep quiet for weeks because they are ashamed, and in that time the money manages to pass through dozens of accounts."
+= "What should people remember?"
+= "One rule. Neither the police, nor the FSB, nor a bank ever asks you to transfer money, and they never ask you to keep a conversation secret. If you are asked to, it is a fraudster. Hang up and call the organization back yourself at its official number."
+* мошенник — fraudster; представляться — to introduce oneself (as); спецслужбы — security services; ФСБ — the FSB, the Federal Security Service; от вашего имени — in your name; грозить — to threaten; уголовное дело — criminal case; инструмент — tool; испуганный — frightened; инструкция — instruction; строиться — to be built, go; оператор связи — phone company operator; передаёт трубку — hands the phone over; следователь — investigator; удостоверение — ID; помешать — to hinder; следствие — investigation; безопасный счёт — "safe account"; попадаться — to fall for it; вопреки — contrary to; стереотип — stereotype; потерпевший — victim; высшее образование — university education; держать в секрете — to keep secret; перезвонить — to call back; промедление — delay; стесняться — to be embarrassed; стыдно — ashamed; счёт — account
+? [main] What is the interview mainly about?
++ Fake security-service calls. // Why fraudsters pose as FSB officers, how the call goes, and the rule that defeats it.
+~ The use of fear in phone calls. // True, but the interview is about one kind of fraud and how to resist it.
+- A new FSB unit that fights fraud. // The "FSB officers" are the fraudsters.
+x Bank staff who steal from customers. // Bank staff are only impersonated.
+^ мошенники всё чаще представляются не сотрудниками банка, а сотрудниками спецслужб
+? [cause] Why have fraudsters switched from "bank staff" to "security officers"?
++ The bank trick is known; fear works better. // «Про банк люди уже знают», and «человек пугается».
+~ It frightens people more. // True, but she starts with another reason: people know the bank story.
+- Banks now block all transfers abroad. // Nothing is said of that.
+x It is easier to imitate a police officer's voice. // Voices are not mentioned.
+^ Потому что про банк люди уже знают | человек пугается
+? [ref] In «Тот называет номер дела», who is «тот»?
++ The "investigator." // The phone has just been handed «следователю».
+~ One of the fraudsters. // True, but it is the one posing as an investigator.
+- The bank employee. // The "bank employee" hands the phone over.
+x The person being called. // The person called is the one who hears the case number, not the one who gives it.
+^ потом передаёт трубку «следователю» | Тот называет номер дела
+? [detail] Who, according to her, often falls for it?
++ Busy, educated adults, too. // «Много людей от тридцати до пятидесяти, с высшим образованием».
+~ People of all ages, not only the old. // True, but she says who else in particular.
+- Mostly the elderly living alone. // «Вопреки стереотипам, не только пожилые».
+x People who have no phone at work. // They are called at work.
+^ Вопреки стереотипам, не только пожилые | Среди наших потерпевших много людей от тридцати до пятидесяти, с высшим образованием
+? [infer] Why do fraudsters call people at work in the middle of the day?
++ Busy people have no time to think. // «Когда человек занят и у него нет времени подумать».
+~ Everyone is at work at that time of day. // True, but the point is that they are busy.
+- Work phones cannot be traced. // Tracing is not mentioned.
+x People keep their savings at work. // Nothing of the kind.
+^ когда человек занят и у него нет времени подумать
+? [detail] What is her one rule?
++ Real agencies never ask for money or secrecy. // «Никогда не просят перевести деньги и никогда не просят держать разговор в секрете».
+~ Hang up on strangers. // True as advice, but the rule is about what real agencies never ask.
+- Call the police at once. // She says to call the organization back at its official number.
+x Never answer calls from unknown numbers at work. // She does not say that.
+^ Ни полиция, ни ФСБ, ни банк никогда не просят перевести деньги и никогда не просят держать разговор в секрете
+
+@ Сортировка у деревни | радиорепортаж | A sorting plant by the village
+Жители деревни Луки'но в Московской области второй месяц протестуют против строительства мусоросортиро'вочного компле'кса в полутора километрах от своих домов. В воскресенье на сход пришли около трёхсот человек — почти всё взрослое население деревни.
+Региональное министерство экологии уверяет, что опасаться нечего. Комплекс, по словам министерства, будет не свалкой, а предприятием, где отходы сортируют и отправляют на переработку. Захора'нивать на месте будут не больше пятой части мусора, а современные фильтры не пропустят за'пах за пределы территории. Кроме того, предприятие даст деревне около ста пятидесяти рабочих мест. В министерстве подчёркивают, что место выбрано по итогам конкурса и все экспертизы про'йдены.
+Жители не верят. «Нам уже обещали, что полигон в соседнем районе будет современным, — говорит одна из участниц схода. — Через три года там стояла такая вонь, что люди не открывали окна». Ещё одно опасение — дорога. По подсчётам активистов, к компле'ксу каждый день будут проходить около двухсот мусорово'зов, и все они поедут через деревню, мимо школы. Жители деревни и окрестных посёлков уже собрали более пяти тысяч подписей под обращением к губернатору.
+Есть у них и сторонники среди специалистов. Эколог Андрей Пи'менов напоминает, что мусор из соседних районов сейчас везут на старые, давно переполненные полигоны, и сортировка действительно лучше. «Вопрос не в том, нужен ли такой комплекс, — говорит он, — а в том, почему его строят в полутора километрах от жилья, если в двадцати километрах есть пустующая промзо'на».
+Министерство готово построить объе'здную дорогу, но только на втором этапе, через несколько лет. Жители требуют начать с неё — или перенести комплекс в другое место. Общественные слушания назначены на конец месяца.
+= Residents of the village of Lukino in the Moscow Region have been protesting for a second month against the construction of a waste-sorting complex a kilometer and a half from their homes. On Sunday about three hundred people came to a village meeting: almost the entire adult population of the village.
+= The regional Ministry of Ecology insists that there is nothing to fear. The complex, according to the ministry, will be not a dump but a plant where waste is sorted and sent for recycling. No more than a fifth of the garbage will be buried on site, and modern filters will not let any smell out beyond the grounds. Besides, the plant will give the village about one hundred and fifty jobs. The ministry stresses that the site was chosen through a competition and has passed all the expert reviews.
+= The residents do not believe it. "We were already promised that the landfill in the neighboring district would be modern," says one of the women at the meeting. "Three years later there was such a stench there that people did not open their windows." Another fear is the road. By the activists' count, about two hundred garbage trucks will go to the complex every day, and all of them will drive through the village, past the school. Residents of the village and the nearby settlements have already collected more than five thousand signatures on an appeal to the governor.
+= They also have supporters among specialists. The ecologist Andrei Pimenov points out that garbage from the neighboring districts now goes to old landfills that have long been overflowing, and that sorting really is better. "The question is not whether such a complex is needed," he says, "but why it is being built a kilometer and a half from people's homes when there is an empty industrial zone twenty kilometers away."
+= The ministry is ready to build a bypass road, but only in the second stage, in a few years. The residents demand that it start with the road, or else move the complex somewhere else. Public hearings are scheduled for the end of the month.
+* протестовать — to protest; мусоросортировочного комплекса — (of a) waste-sorting complex; полутора — one and a half; сход — village meeting; население — population; экология — ecology; уверять — to assure, insist; свалка — dump; отходы — waste; переработка — recycling; захоранивать — to bury; фильтр — filter; запах — smell; за пределы — beyond; рабочее место — job; полигон — landfill; вонь — stench; опасение — fear; подсчёт — count; активист — activist; мусоровоз — garbage truck; объездную дорогу — a bypass road; этап — stage; перенести — to move; общественные слушания — public hearings; конкурс — competition; экспертиза — expert review; подпись — signature; обращение — appeal; губернатор — governor; эколог — ecologist; переполненный — overflowing; жильё — homes, housing; пустующий — empty; промзона — industrial zone
+? [main] What is the conflict about?
++ A planned waste plant. // Villagers protest against a sorting complex near their homes.
+~ A road past a village school. // True, but it is one of the villagers' fears.
+- A landfill that already smells. // That is the landfill in the next district; this plant is not yet built.
+x Jobs promised to the villagers. // The jobs are the ministry's argument, not the conflict.
+^ протестуют против строительства мусоросортировочного комплекса в полутора километрах от своих домов
+? [detail] According to the ministry, how much waste will be buried on site?
++ No more than a fifth. // «Не больше пятой части мусора».
+~ Only a part of the waste. // True, but the share is given.
+- About two hundred trucks' worth. // Two hundred is the activists' count of trucks a day.
+x All of it, sorted or not. // Most is to be sorted and recycled.
+^ Захоранивать на месте будут не больше пятой части мусора
+? [purpose] Why does the woman mention the landfill in the next district?
++ Similar promises were broken before. // It was promised to be modern, and three years later it stank.
+~ To talk about smells. // True, but her point is that promises were not kept.
+- To show that it has since been closed. // Nothing is said of closing it.
+x To praise the modern filters it was given in the end. // She describes a stench, not good filters.
+^ Нам уже обещали, что полигон в соседнем районе будет современным
+? [detail] What is the villagers' second fear?
++ Garbage trucks driving past the school. // «Все они поедут через деревню, мимо школы».
+~ More traffic. // True, but the report is more specific.
+- Losing their jobs. // Jobs are what the ministry promises.
+x Noise from the filters. // The filters are about smell.
+^ все они поедут через деревню, мимо школы
+? [infer] What is the real disagreement about the bypass road?
++ When it is built. // The ministry offers it «на втором этапе»; the residents want it first.
+~ How the trucks will reach the plant. // True, but both sides accept a bypass; they differ on timing.
+- Whether a bypass is needed at all. // The ministry is «готово построить».
+x Who will pay for it. // Payment is not discussed.
+^ Министерство готово построить объездную дорогу, но только на втором этапе | Жители требуют начать с неё
+
+@ Кино за государственный счёт | интервью | Films at the state's expense
+— Ирина, государство каждый год выделяет миллиарды рублей на кино. Зачем?
+— Официальная причина — поддержать отечественное кино, которое без помощи не выдержит конкуренции с Голливу'дом. И это правда: снять большой фильм дорого, а наш прокат маленький, и окупить картину только внутри страны почти невозможно. Без государственных денег многих фильмов просто не было бы.
+— Но вы, насколько я знаю, относитесь к этой системе критически.
+— Не к самой поддержке, а к тому, как она устроена. Деньги чаще всего получают крупные студии, которые и так могли бы найти инвесторов. А небольшие авторские проекты, ради которых, казалось бы, поддержка и нужна, остаются ни с чем. Кроме того, часть денег выдаётся с условием, что фильм будет на определённую тему. Иногда получаются хорошие картины. Но чаще зритель чувствует, что фильм снят не потому, что режиссёру было что сказать, а потому, что под эту тему дали деньги.
+— Но ведь и частные инвесторы выбирают темы, которые им нравятся.
+— Конечно. Но частный инвестор рискует своими деньгами и отвечает за результат кассой. Если фильм никто не посмотрел, он это почувствует. Чиновник, который распределял бюджетные деньги, за провал фильма не отвечает ничем: следующий год он начинает с той же суммой.
+— А как должно быть?
+— Посмотрите на опыт других стран. Во Франции, например, о поддержке решают не чиновники, а комиссии из профессионалов, которые меняются каждый год. И деньги частично возвращаются в систему из налога на каждый проданный билет.
+— Это можно перенести к нам?
+— Можно. Но для этого придётся согласиться с тем, что государство платит за кино, а не за фильмы, которые ему нравятся.
+= "Irina, every year the state allocates billions of rubles to cinema. Why?"
+= "The official reason is to support national cinema, which without help could not stand up to competition from Hollywood. And that is true: making a big film is expensive, our box office is small, and it is almost impossible to recover a picture's costs inside the country alone. Without state money many films would simply not exist."
+= "But you, as far as I know, are critical of this system."
+= "Not of the support itself, but of how it is set up. The money most often goes to large studios that could find investors anyway. And small independent projects, which one would think are what the support is for, are left with nothing. Besides, some of the money is given on condition that the film is on a set topic. Sometimes good pictures come of it. But more often the viewer feels that the film was made not because the director had something to say, but because money was given for that topic."
+= "But private investors also choose the topics they like."
+= "Of course. But a private investor risks his own money and answers for the result at the box office. If nobody watched the film, he will feel it. An official who handed out budget money does not answer for the film's failure in any way: he starts the next year with the same sum."
+= "And how should it be?"
+= "Look at the experience of other countries. In France, for example, support is decided not by officials but by panels of professionals that change every year. And money partly returns to the system from a levy on every ticket sold."
+= "Can that be transferred to us?"
+= "It can. But for that we will have to accept that the state pays for cinema, not for the films it likes."
+* выделять — to allocate; отечественный — national, domestic; выдержать конкуренцию — to stand up to competition; прокат — box office, distribution; критически — critically; поддержка — support; устроена — set up; студия — studio; инвестор — investor; авторский проект — independent (auteur) project; остаются ни с чем — are left with nothing; условие — condition; картина — picture, film; зритель — viewer; режиссёр — director; чиновник — official; комиссия — panel, commission; налог — levy, tax; перенести — to transfer; окупить — to recover the costs; частный — private; касса — box office (takings); распределять — to hand out; бюджетный — budget (adj.); провал — failure
+? [main] What is the critic's main point?
++ Support is needed but badly designed. // «Не к самой поддержке, а к тому, как она устроена».
+~ Films are expensive to make. // True, but she says more: support is right, its design wrong.
+- The state should stop paying for cinema. // She criticizes how the support works, not the support itself.
+x Russian films are better than Hollywood's. // She says they need help to compete.
+^ Не к самой поддержке, а к тому, как она устроена
+? [detail] Who, in her view, gets most of the money?
++ Big studios that need no help. // «Которые и так могли бы найти инвесторов».
+~ Large companies. // True, but she adds that they could manage without it.
+- Small independent projects. // They «остаются ни с чем».
+x Foreign studios working in Russia. // Foreign studios are not mentioned.
+^ Деньги чаще всего получают крупные студии, которые и так могли бы найти инвесторов
+? [infer] What does she suggest about films made on assigned topics?
++ They often feel made to order. // The viewer feels money was given «под эту тему».
+~ Now and then they turn out to be good films. // True, she grants it, but «чаще» the order shows.
+- They are always failures. // «Иногда получаются хорошие картины».
+x They sell the most tickets. // Ticket sales are not discussed.
+^ чаще зритель чувствует, что фильм снят не потому, что режиссёру было что сказать, а потому, что под эту тему дали деньги
+? [detail] What two features of the French system does she mention?
++ Rotating expert panels and a ticket levy. // Panels «меняются каждый год», and a levy «на каждый проданный билет».
+~ Professionals decide on support. // True, but that is only one of the two.
+- Officials choose the films each year. // «Не чиновники».
+x Free tickets for students. // Not mentioned.
+^ решают не чиновники, а комиссии из профессионалов, которые меняются каждый год | деньги частично возвращаются в систему из налога на каждый проданный билет
+? [vocab] What does she mean by «государство платит за кино, а не за фильмы, которые ему нравятся»?
++ Fund the art, not the state's taste. // Support should not depend on what officials like.
+~ The state should keep paying. // True, but the point is what it pays for.
+- The state should pay only for films it likes. // The opposite.
+x Tickets should be free. // Not suggested.
+^ государство платит за кино, а не за фильмы, которые ему нравятся

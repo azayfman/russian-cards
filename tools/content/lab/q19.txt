@@ -10,7 +10,7 @@ x By train from Crimea, after three days spent there.
 [infer] — Ты откуда? — От врача. — А куда? — В аптеку, а потом домой: мне надо полежать.
 = "Where are you coming from?" "From the doctor's." "And where to?" "To the pharmacy, and then home: I need to lie down for a while."
 ? What do we learn about the second speaker?
-+ He has seen a doctor and will stop at the pharmacy before resting at home.
++ He saw a doctor and will rest after the pharmacy.
 ~ He is on his way to the pharmacy.
 - He will go back to see the doctor again after he has been to the pharmacy.
 x He works at a pharmacy.
@@ -21,15 +21,15 @@ x He works at a pharmacy.
 ? How much of his leave is left for the sea?
 + Two and a half weeks at most.
 ~ Whatever remained after the village.
-- A week and a half.
+- A week and a half, the same as in the village.
 x Four weeks.
 ! Four weeks minus one and a half leaves two and a half. A week and a half is the time in the village, not at the sea.
 
 [cause] Летом слишком жарко, зимой слишком холодно, а весной у неё много работы. Поэтому Вера Ивановна ездит в отпуск только осенью.
 = In summer it is too hot, in winter too cold, and in spring she has a lot of work. That is why Vera Ivanovna goes on vacation only in the fall.
 ? Why does Vera Ivanovna take her vacation in the fall?
-+ Every other season has something against it.
-~ She does not like great heat.
++ Every other season has a drawback.
+~ She does not like great heat in summer.
 - Fall is the cheapest season for traveling.
 x She loves the summer heat of the south.
 ! «Поэтому» ties her choice to all three reasons before it. Heat alone is one of them. Cost is never mentioned.
@@ -37,10 +37,10 @@ x She loves the summer heat of the south.
 [detail] Гостиница «Север» находится у вокзала, но далеко от моря. Гостиница «Юг» стоит у моря, но от неё до центра города полтора часа на автобусе.
 = The hotel "Sever" is by the station but far from the sea. The hotel "Yug" stands by the sea, but from it to the town center is an hour and a half by bus.
 ? What is the drawback of the hotel "Yug"?
-+ The town center is an hour and a half away by bus.
++ The center is ninety minutes away by bus.
 ~ It is not in the center of town.
 - It is a long way from both the sea and the train station.
-x It is a long way from the sea.
+x It is a long way from the sea and the beach.
 ! «Стоит у моря» is its advantage; the «но» that follows gives the price of that: the long bus ride. Far from the sea is the other hotel.
 
 [tone] — Опять командировка? Ты только что приехал! — Ничего, зато через месяц отпуск, и мы поедем на море.
@@ -49,7 +49,7 @@ x It is a long way from the sea.
 + He comforts her by pointing to the vacation ahead.
 ~ He takes the trip calmly.
 - He promises that there will be no more business trips.
-x He is as upset about the trip as she is.
+x He is every bit as upset about the new trip as she is.
 ! «Ничего, зато…» brushes the bad news aside and offers something good in its place. He promises a vacation, not an end to the trips.
 
 [ref] Картина висит над диваном, а часы — у двери. Бабушка говорит, что её купил дедушка, а их подарили соседи.
@@ -76,15 +76,15 @@ x They are waiting at the entrance on Mira Street.
 + Spending a short while there.
 ~ Going to the café.
 - Sitting there for the whole hour until the train.
-x Working in the café.
+x Working in the café for an hour.
 ! The prefix «по-» on «сидеть» means "for a little while", and «недолго» confirms it. They will go to the café, but that is not what the prefix adds.
 
 [main] Зимой Олег ездит в горы, весной — на Байкал, летом плавает на лодке по Волге, а осенью летает на юг, на море. Дома он бывает редко.
 = In winter Oleg goes to the mountains, in spring to Lake Baikal, in summer he sails a boat on the Volga, and in the fall he flies south to the sea. He is seldom at home.
 ? What is the main point about Oleg?
-+ He travels the whole year around and is seldom at home.
++ He travels all year and is seldom home.
 ~ He goes somewhere different in each season.
-- He travels only when he is on vacation.
+- He travels only when he is on his vacation.
 x He likes to spend all of his free time quietly at home.
 ! The list of seasons leads up to the last sentence, which states the point. "Somewhere different in each season" is the list without its conclusion. Vacation is not mentioned.
 
@@ -101,7 +101,7 @@ x To say that the train from Kazan has been canceled.
 = From our house to the lake it is a kilometer and a half if you walk through the forest, and four if you drive by road. In summer we go there on foot, and in winter by car.
 ? How far do they travel to the lake in winter?
 + Four kilometers, by road.
-~ Further than in summer.
+~ Further than they go in summer.
 - A kilometer and a half, through the forest.
 x They do not go to the lake in winter.
 ! Winter means the car, and the car means the road: four kilometers. The forest path is the summer walk.
@@ -118,10 +118,10 @@ x They missed their plane.
 [infer] Марина пишет подруге: «Здесь всё прекрасно: море, солнце, приятные соседи. Только вот уже третий день хочу домой».
 = Marina writes to a friend: "Everything is wonderful here: the sea, the sun, pleasant neighbors. Only for the third day now I have wanted to go home."
 ? What does the last sentence show?
-+ In spite of everything being fine, she misses home.
++ Though all is fine, she misses home.
 ~ She has been there for at least three days.
 - She dislikes the neighbors, the food and the weather.
-x She wants to stay there longer.
+x She wants to stay there a good deal longer.
 ! «Только вот» turns against the praise before it. Nothing is wrong with the place; she simply wants to be home.
 
 [seq] Командир сказал: «Сначала идём на север до реки, там поворачиваем на восток и через два часа будем у моста».
@@ -137,8 +137,8 @@ x Back where they started.
 = The train takes a day and a half to reach the sea. We leave on Monday morning.
 ? When will they arrive?
 + On Tuesday evening.
-~ On Tuesday.
-- On Monday evening.
+~ On Tuesday, the next day.
+- On Monday evening, the same day.
 x On Wednesday morning.
 ! A day from Monday morning is Tuesday morning; half a day more is Tuesday evening.
 
@@ -155,7 +155,7 @@ x The speaker did not go on vacation.
 = We went to the lake not by car but on bicycles: the road through the forest is too narrow.
 ? Why did they not go by car?
 + The forest road is too narrow for a car.
-~ The road is not suitable.
+~ The road through the forest is not suitable.
 - They have no car.
 x The lake is so close that a car is not needed.
 ! The colon introduces the reason. They chose bicycles over the car, so a car existed.
@@ -166,7 +166,7 @@ x The lake is so close that a car is not needed.
 + Walking through the park.
 ~ The way that avoids the bus.
 - Taking the bus.
-x They take the same time.
+x They take about the same time.
 ! Fifteen minutes on foot against forty by bus.
 
 [detail] Мы заказали номер с видом на море, но окна выходили на стоянку. Администратор извинился и на следующий день дал нам номер на десятом этаже, с балконом и видом на море.
@@ -192,7 +192,7 @@ x He did not go on vacation at all.
 ? What did Mom read in the morning?
 + The letter from Grandmother.
 ~ Something that was sent to them.
-- The postcard from a friend.
+- The postcard from a friend on the wall.
 x The newspaper.
 ! «Его» is neuter, like «письмо»; «открытка» is feminine and would be «её».
 
@@ -208,8 +208,8 @@ x They stayed for a long time.
 [main] Одни в отпуске хотят лежать у моря и ничего не делать. Другие за две недели хотят увидеть пять городов. Отдыхают и те и другие — просто по-разному.
 = Some people on vacation want to lie by the sea and do nothing. Others want to see five cities in two weeks. Both kinds are resting, only in different ways.
 ? What is the main idea?
-+ People rest in different ways, and each way is a real rest.
-~ People spend their vacations differently.
++ People rest differently, and both ways count.
+~ People spend their vacations in different ways.
 - Lying by the sea is the only real rest.
 x Seeing five cities in two weeks cannot really be called a vacation.
 ! «Отдыхают и те и другие» grants both; «просто по-разному» names the difference without ranking them.
@@ -220,5 +220,5 @@ x Seeing five cities in two weeks cannot really be called a vacation.
 + Leave the room key at reception.
 ~ Not to take the key with them.
 - Have breakfast before seven.
-x Leave the key in the restaurant.
+x Leave the key in the restaurant downstairs.
 ! «Оставляйте у администратора, когда уходите». The restaurant is where breakfast is served.

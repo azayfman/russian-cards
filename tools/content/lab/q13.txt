@@ -2,7 +2,7 @@
 = The film starts at seven o'clock. We are going to the cinema at six, because first we want to buy tickets.
 ? Why are they going an hour early?
 + They still have to buy tickets.
-~ They want to be in good time.
+~ They want to be there in good time.
 - The film starts at six o'clock sharp.
 x They want to eat first.
 ! «Потому что сначала хотим купить билеты». The film is at seven.
@@ -21,17 +21,17 @@ x Praise for his soccer.
 ? How is the brother traveling today?
 + By train, unlike his usual trips.
 ~ Not in his usual way.
-- By plane, as always.
+- By plane to Moscow, as he always does.
 x He is not traveling anywhere today.
 ! «Часто летает» is the habit; «сегодня… не летит: он едет на поезде» is today's exception.
 
 [detail] Дети плавают в бассейне, а бабушка пьёт чай в кафе и смотрит на них в окно.
 = The children are swimming in the pool, and Grandmother is drinking tea in the café and watching them through the window.
 ? What is Grandmother doing?
-+ Having tea in the café while keeping an eye on the children.
++ Drinking tea and watching the children.
 ~ Sitting in the café.
 - Swimming in the pool with the children instead of having tea.
-x Resting at home.
+x Resting at home while the children swim.
 ! Two verbs for her: «пьёт чай» and «смотрит на них». The children are the swimmers.
 
 [infer] — Во сколько ты обедаешь? — В час. А ты? — Я не обедаю. Я весь день пью кофе.
@@ -56,7 +56,7 @@ x That the performance began at half past four and they have already missed the 
 = The train to Moscow takes five hours. We are leaving in the morning, at eight.
 ? When will they be in Moscow?
 + At one in the afternoon.
-~ In the afternoon.
+~ Some time in the afternoon.
 - At five.
 x At eight in the evening.
 ! Eight plus five hours is one o'clock in the afternoon. Five is the length of the trip.
@@ -67,14 +67,14 @@ x At eight in the evening.
 + She swims in the pool.
 ~ Something sporty.
 - She flies a helicopter.
-x She stays at home.
+x She stays at home with the children.
 ! «Его жена плавает в бассейне»; the helicopter is Oleg's.
 
 [num] — Который час? — Два часа. — А игра во сколько? — В пять.
 = "What time is it?" "Two o'clock." "And what time is the game?" "At five."
 ? How long is it until the game?
 + Three hours.
-~ A few hours.
+~ A few hours from now.
 - Two hours.
 x Five hours.
 ! It is two o'clock and the game is «в пять»: five minus two is three. Two is the time now.

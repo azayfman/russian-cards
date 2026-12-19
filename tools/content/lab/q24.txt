@@ -10,7 +10,7 @@ x Inside the apartment.
 [seq] Сначала на стол ставят закуски, потом горячее, а пирог и чай — когда гости уже не могут есть.
 = First the appetizers are put on the table, then the hot dish, and the pie and tea when the guests can no longer eat.
 ? When is the pie served?
-+ Last, after the hot dish, when everyone is already full.
++ Last, when everyone is full.
 ~ At the end of the meal.
 - Together with the hot dish, in the middle of the meal.
 x Before the appetizers.
@@ -19,8 +19,8 @@ x Before the appetizers.
 [infer] — Вы уже уходите? Ещё только десять часов! — Спасибо, всё было прекрасно, но нам завтра рано вставать.
 = "Are you leaving already? It's only ten o'clock!" "Thank you, everything was wonderful, but we have to get up early tomorrow."
 ? What is happening?
-+ The guests are leaving early and politely give their reason.
-~ The guests have to get up early.
++ The guests leave early with a polite excuse.
+~ The guests have to get up early tomorrow morning.
 - The guests did not enjoy the evening and are saying so openly.
 x The hosts want the guests to go.
 ! The host protests («уже?», «ещё только»); the guests praise the evening and explain. Nothing suggests they were unhappy.
@@ -58,7 +58,7 @@ x She is annoyed that he eats so much.
 + Olya married Nina's brother.
 ~ There was a wedding a year later.
 - Nina married him.
-x Olya married Nina's husband.
+x Olya married Nina's own husband.
 ! «Он» is Nina's brother, so «она» cannot be Nina. Sense, not grammar, picks Olya.
 
 [vocab] Расскажи всё по порядку: кто пришёл первым, кто потом?
@@ -76,7 +76,7 @@ x A short account.
 + A guest in Russia is expected to bring a small gift.
 ~ Russians bring flowers, candy or cake when they visit.
 - Guests must bring expensive presents.
-x Russians do not like to have visitors.
+x Russians do not really like to have visitors at home.
 ! The first sentence states the rule; the second gives examples. «Небольшой» rules out expensive.
 
 [infer] Над диваном висело три фотографии, а теперь две. Между ними — светлое место на стене.
@@ -85,7 +85,7 @@ x Russians do not like to have visitors.
 + The middle photograph has been taken down.
 ~ One photograph is missing.
 - A new photograph has been hung between the other two.
-x A third photograph has been added.
+x A third photograph has been added to the wall.
 ! Three became two, and the pale patch «между ними» shows which one went: the one in the middle.
 
 [purpose] Дорогие соседи! В субботу мы отмечаем новоселье и приглашаем гостей. Музыка будет до одиннадцати. Если будет слишком громко — приходите, место за столом есть для всех!
@@ -120,7 +120,7 @@ x The hostess wants the guest to go, and the guest keeps finding reasons to stay
 ? How many pieces were left when the guests had each had theirs?
 + Four.
 ~ A few.
-- None.
+- None at all.
 x Eight.
 ! Twelve less the eight that the guests ate leaves four. By morning those four had gone as well, which is the joke: someone in the house finished them.
 
@@ -129,7 +129,7 @@ x Eight.
 ? Why did they bring no flowers?
 + The stores had already closed.
 ~ They could not buy any.
-- They had forgotten about them.
+- They had forgotten all about them.
 x The hosts do not like flowers.
 ! «Так что» makes the closed stores the reason. Nothing suggests they forgot.
 
@@ -137,7 +137,7 @@ x The hosts do not like flowers.
 = Come at seven. Building fifteen, third entrance, fifth floor. The elevator is not working, but the view from the window is splendid.
 ? What should the guests be prepared for?
 + Climbing to the fifth floor on foot.
-~ An elevator that is out of order.
+~ An elevator that is out of order today.
 - A long wait for the elevator on the first floor.
 x A first-floor apartment.
 ! «Пятый этаж» and «лифт не работает» together mean stairs; the view is offered as consolation.

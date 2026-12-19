@@ -31,7 +31,7 @@
 Разведчик внедрился в {банду|банда}. = The intelligence officer infiltrated the gang.
 Этот призывник не годен к {службе|служба} на флоте. = This draftee is not fit for service in the navy.
 Ночью кто-то проник в {кабинет|кабинет} генерала. = In the night someone got into the general's office.
-За {границей|граница} наблюдают днём и ночью. = The border is watched day and night.
+Пограни'чники наблюда'ют за {границей|граница} днём и но'чью. = Border guards watch the border day and night.
 
 # dat107 | Verbs that take the dative | {Подчиняться}, {приказывать}, {служить}, {доверять}, {изменять}, {угрожать}, {докладывать}, {помогать}, {мешать} are followed by the dative.
 Солдат подчиняется {командиру|командир}. = A soldier obeys his commander.
@@ -97,7 +97,7 @@
 Я не {подчинюсь|подчиниться} такому приказу. = I will not obey such an order.
 Солдат {подчинится|подчиниться} командиру. = The soldier will obey his commander.
 Я {подчиняюсь|подчиняться} только уставу. = I obey only the regulations.
-Кому вы {подчиняетесь|подчиняться}? = Whom do you answer to?
+Кому вы {подчиняетесь|подчиняться}? = Who do you answer to?
 Агент {проникнет|проникнуть} в здание ночью. = The agent will get into the building at night.
 Шпион {проник|проникнуть|проникло, проникла, проникли} в штаб. = The spy got into headquarters.
 Разведчица {проникла|проникнуть|проник, проникло, проникли} в посольство. = The woman agent got into the embassy.

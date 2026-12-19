@@ -1,0 +1,220 @@
+// Passages written to be heard, level 3: radio commentary, a studio debate, a radio essay, an interview with a scientist.
+// Numbers are written in words for the voice. The countries and institutions are real; the people and the views are invented.
+
+@ Мир без договоров | радиокомментарий | A world without treaties
+Когда-то новость о переговорах по контролю над вооружениями была главной темой вечерних выпусков. Делегации неделями сидели в Женеве, журналисты ловили каждое слово, а подписание очередного договора праздновали как маленькую победу здравого смысла. Сегодня такие новости, если они вообще появляются, звучат в конце выпуска, после спорта. Договоры, на которых держалась стратегическая стабильность последних десятилетий, один за другим перестают действовать, и это почти никого не тревожит.
+Отчасти это понятно. Договор об ограничении вооружений — скучная вещь. Это сотни страниц о количестве боеголовок, порядке инспекций и сроках уведомлений. Его невозможно показать в новостях так, как показывают ракету на параде. Но именно эта скука и была его главной ценностью. Договор превращал то, что пугает, в то, что можно посчитать, а посчитанное уже не так страшно.
+Вспомним, как это работало. Каждая сторона знала, сколько у другой ракет, где они стоя'т и когда их будут проверять. Если одна из сторон проводила учения, другая заранее получала уведомление и не принимала их за подготовку к удару. Скучные цифры защищали от самого опасного — от догадок.
+Сторонники нового подхода говорят, что старые договоры устарели: они были написаны для мира двух сверхдержа'в, а сегодня ядерным оружием обладают девять государств, и не все из них готовы садиться за стол переговоров. Это серьёзный аргумент. Однако из него следует, что нужны новые, более сложные договоры, а не отсутствие всяких договоров. Странная логика — отказываться от зонта на том основании, что он не защищает от града.
+Есть и другая опасность, о которой говорят реже. Договоры создавали не только ограничения, но и людей — поколение дипломатов, военных и экспертов, которые знали друг друга по именам, умели читать технические данные другой стороны и понимали, где кончается риторика и начинается реальная угроза. Они могли позвонить друг другу ночью, не дожидаясь решения политиков, и объяснить, что именно происходит. Это поколение уходит, а новому негде учиться. Когда-нибудь политики, возможно, снова захотят договориться. И тогда может оказаться, что договариваться уже не'кому.
+Мы привыкли думать, что опасны громкие события — кризисы, ультиматумы, учения у границ, резкие заявления. Но иногда самое опасное происходит тихо, в конце выпуска, после спорта.
+= Once, news of arms control talks was the lead story of the evening broadcasts. Delegations sat in Geneva for weeks, journalists hung on every word, and the signing of each new treaty was celebrated as a small victory for common sense. Today such news, if it appears at all, comes at the end of the broadcast, after the sports. The treaties on which the strategic stability of recent decades rested are ceasing to work one after another, and this troubles almost no one.
+= In part this is understandable. An arms limitation treaty is a dull thing. It is hundreds of pages on the number of warheads, the procedure for inspections and the deadlines for notifications. It cannot be shown on the news the way a missile at a parade is shown. But it was precisely this dullness that was its main value. A treaty turned what frightens into what can be counted, and what has been counted is no longer so frightening.
+= Let us recall how it worked. Each side knew how many missiles the other had, where they stood and when they would be inspected. If one side held an exercise, the other received notice in advance and did not take it for preparation for a strike. Dull figures protected against the most dangerous thing of all: guesswork.
+= Supporters of the new approach say that the old treaties are out of date: they were written for a world of two superpowers, while today nine states have nuclear weapons, and not all of them are ready to sit down at the negotiating table. It is a serious argument. But what follows from it is that new, more complex treaties are needed, not the absence of any treaties at all. It is strange logic to give up an umbrella on the grounds that it does not protect you from hail.
+= There is another danger that is talked about less often. The treaties created not only limits but also people: a generation of diplomats, officers and experts who knew one another by name, could read the other side's technical data and understood where rhetoric ends and a real threat begins. They could call each other at night, without waiting for the politicians to decide, and explain what exactly was happening. That generation is leaving, and the new one has nowhere to learn. Someday politicians may want to come to an agreement again. And then it may turn out that there is no one left to negotiate.
+= We are used to thinking that the dangerous events are the loud ones: crises, ultimatums, exercises near borders, harsh statements. But sometimes the most dangerous thing happens quietly, at the end of the broadcast, after the sports.
+* контроль над вооружениями — arms control; выпуск — (news) broadcast; делегация — delegation; ловить каждое слово — to hang on every word; подписание — signing; здравый смысл — common sense; стратегическая стабильность — strategic stability; тревожить — to trouble; ограничение вооружений — arms limitation; боеголовка — warhead; инспекция — inspection; уведомление — notification; ценность — value; подход — approach; устареть — to become out of date; сверхдержава — superpower; ядерное оружие — nuclear weapons; обладать — to possess; стол переговоров — negotiating table; отсутствие — absence; зонт — umbrella; на том основании — on the grounds; град — hail; поколение — generation; риторика — rhetoric; угроза — threat; договориться — to come to an agreement; ультиматум — ultimatum; ракета — missile; догадка — guesswork, guess; дожидаться — to wait for
+? [main] What is the commentator's main concern?
++ Arms control is dying quietly. // The treaties «один за другим перестают действовать», and almost no one is troubled.
+~ Arms control news gets little attention now. // True, but his concern is what is being lost, not the airtime.
+- The old treaties should be kept exactly as written. // He grants that they are out of date and asks for new ones.
+x Military parades are shown too often. // The parade is only a contrast with dull treaties.
+^ один за другим перестают действовать, и это почти никого не тревожит
+? [infer] Why does he call the treaties' dullness their main value?
++ Fear made countable. // «Превращал то, что пугает, в то, что можно посчитать».
+~ Treaties are long and technical. // True, but that is the dullness, not its value.
+- Dull treaties are easier to sign. // He says nothing about how easy they are to sign.
+x Boredom kept journalists away. // Journalists once hung on every word.
+^ Договор превращал то, что пугает, в то, что можно посчитать, а посчитанное уже не так страшно
+? [purpose] What point does the comparison with an umbrella and hail make?
++ A flawed tool is no reason to have none. // Old treaties miss new dangers, so new treaties are needed, not none.
+~ Old treaties cannot cover every new danger. // True, but the image says that is no reason to drop them.
+- New threats make all treaties useless. // That is the logic he calls «странная».
+x Diplomats should prepare for bad weather. // The image is a figure of speech.
+^ Странная логика — отказываться от зонта на том основании, что он не защищает от града
+? [detail] What argument do supporters of the "new approach" make?
++ Two powers then; nine now. // The treaties were written «для мира двух сверхдержав», and nine states have nuclear weapons.
+~ The treaties are old. // True, but they say why that matters.
+- Nuclear weapons are no longer dangerous. // Nobody says that.
+x Inspections cost too much. // Cost is not their argument.
+^ они были написаны для мира двух сверхдержав, а сегодня ядерным оружием обладают девять государств
+? [infer] What does he mean by «договариваться уже некому»?
++ The experts will be gone. // «Это поколение уходит, а новому негде учиться».
+~ Diplomats are retiring now. // True, but the point is that no one is learning to replace them.
+- No country will want to talk again. // He allows that politicians may want to.
+x There will be no politicians left. // It is the experts who will be missing.
+^ Это поколение уходит, а новому негде учиться
+? [tone] What is the effect of ending with «в конце выпуска, после спорта»?
++ It closes with quiet irony. // The phrase from the opening returns: the real danger is the news nobody hears.
+~ It repeats an earlier phrase. // True, but the repetition has a point.
+- It shows that he loves sports news. // The phrase is ironic.
+x It announces the sports report. // The commentary simply ends there.
+^ иногда самое опасное происходит тихо, в конце выпуска, после спорта
+
+@ Импортозамеще'ние: два взгляда | дискуссия | Import substitution: two views
+— Михаи'л Ефи'мович, давайте начнём с фактов. За последние годы у нас появилось собственное производство того, что раньше только ввозили: сыров, лекарств, станков, программного обеспечения. Предприятия вкладывают деньги, растут зарплаты инженеров. По-моему, это и есть успех.
+— Факты я не оспариваю, Елена Андре'евна. Я спорю с тем, что из них следует. Производство действительно появилось. Но посмотрите на цены и на качество. Отечественный станок часто дороже прежнего импортного, служит меньше, а половина деталей в нём всё равно куплена за границей, только теперь через посредников. Это не замещение импорта, а замена одного поставщика другим, и обходится она дороже. Платит за это в итоге покупатель, а значит, все мы.
+— Любая новая отрасль поначалу дороже. Так было везде — в Коре'е, в Китае. Сначала копируешь, потом догоняешь, потом создаёшь своё. Если бы эти страны в первые годы считали только цену, у них сейчас не было бы ни автомобилей, ни электроники.
+— Согласен, но с одной оговоркой. Коре'я защищала свои заводы от конкуренции и одновременно заставляла их экспортировать. Если продукция не выдерживала мирового рынка, поддержку отнимали. У нас защита есть, а проверки мировым рынком нет. Предприятию, у которого нет конкурентов, незачем становиться лучше.
+— Но мировой рынок сегодня для многих наших компаний закрыт не по их вине. Как проверять станок экспортом, если его не пускают на внешние рынки?
+— Значит, проверкой должны стать другие покупатели — Индия, Турция, страны Азии. Если наш станок не может конкурировать там, где перед нами нет барьеров, проблема в станке, а не в политике.
+— То есть вы предлагаете снова открыть рынок?
+— Я предлагаю ставить условия. Помогать тем, кто через несколько лет сможет продавать свой товар не только внутри страны. Остальным честно сказать, что поддержка вре'менная.
+— Здесь мы, пожалуй, почти согласны. Разница в том, что, по-моему, сначала нужно дать отрасли вырасти, а уже потом требовать от неё результатов. Если начать требовать слишком рано, расти будет не'кому. Посмотрите на лекарства: десять лет назад самые простые препараты мы почти не производили, а сейчас большую часть из них делают у нас.
+= "Mikhail Yefimovich, let us start with the facts. In recent years we have built our own production of things that we used to only import: cheese, medicines, machine tools, software. Companies are investing, engineers' salaries are rising. In my view, that is success."
+= "I do not dispute the facts, Elena Andreyevna. I dispute what follows from them. Production really has appeared. But look at the prices and the quality. A domestic machine tool is often more expensive than the imported one it replaced and lasts less, and half of its parts are bought abroad all the same, only now through middlemen. That is not replacing imports; it is replacing one supplier with another, and at a higher cost. In the end the buyer pays for it, which means all of us."
+= "Any new industry is more expensive at first. It was so everywhere, in Korea, in China. First you copy, then you catch up, then you create your own. If those countries had counted only the price in the first years, they would have neither cars nor electronics now."
+= "I agree, but with one reservation. Korea protected its factories from competition and at the same time made them export. If the products could not stand up on the world market, the support was taken away. We have the protection, but not the test of the world market. A company that has no competitors has no reason to get better."
+= "But today the world market is closed to many of our companies through no fault of their own. How can you test a machine tool by exports if it is not let into foreign markets?"
+= "Then other buyers must be the test: India, Turkey, the countries of Asia. If our machine tool cannot compete where there are no barriers in our way, the problem is in the machine tool, not in politics."
+= "So you propose opening the market again?"
+= "I propose setting conditions. Help those who in a few years will be able to sell their goods not only inside the country. Tell the rest honestly that the support is temporary."
+= "Here we are, perhaps, almost in agreement. The difference is that, in my view, you first have to let an industry grow, and only then demand results from it. If you start demanding too early, there will be nothing left to grow. Look at medicines: ten years ago we hardly produced even the simplest drugs, and now most of them are made here."
+* импортозамещение — import substitution; ввозить — to import; станок — machine tool; программное обеспечение — software; вкладывать — to invest; оспаривать — to dispute; следовать — to follow; отечественный — domestic; посредник — middleman; замещение — substitution; поставщик — supplier; обходиться — to cost; отрасль — industry; поначалу — at first; догонять — to catch up; оговорка — reservation; конкуренция — competition; выдерживать — to stand up to; отнимать — to take away; конкурент — competitor; ставить условия — to set conditions; временный — temporary; в итоге — in the end; барьер — barrier; препарат — drug, medicine
+? [main] What do the two economists mainly disagree about?
++ What the facts add up to. // «Факты я не оспариваю… Я спорю с тем, что из них следует».
+~ The price of domestic machine tools. // True, it comes up, but it is part of a larger dispute.
+- Whether domestic production exists at all. // «Производство действительно появилось».
+x Whether Korea makes good cars. // Korea is an example both accept.
+^ Факты я не оспариваю | Я спорю с тем, что из них следует
+? [detail] What does Mikhail Yefimovich say about the domestic machine tool?
++ Costlier, shorter-lived, and still half imported. // «Дороже… служит меньше, а половина деталей… куплена за границей».
+~ It costs more than before. // True, but he adds two more faults.
+- It is cheaper but worse. // He says it is «дороже».
+x It is exported to Korea. // Exports are his demand for the future, not a fact about the tool.
+^ Отечественный станок часто дороже прежнего импортного, служит меньше, а половина деталей в нём всё равно куплена за границей
+? [purpose] Why does Elena Andreyevna bring up Korea and China?
++ Every new industry is costly at first. // «Любая новая отрасль поначалу дороже. Так было везде».
+~ To compare countries. // True, but the comparison makes a point.
+- To show Russia should copy their cars. // She speaks of stages of growth, not of copying cars.
+x To prove they never protected their markets. // He says Korea did protect its factories.
+^ Любая новая отрасль поначалу дороже
+? [infer] According to Mikhail Yefimovich, what did Korea have that Russia lacks?
++ A test on the world market. // «У нас защита есть, а проверки мировым рынком нет».
+~ Pressure on firms to improve. // True in effect, but he names the mechanism: having to export.
+- Protection from competition. // Russia has protection too: «у нас защита есть».
+x Cheaper machine tools for export. // Machine tools are his example for Russia.
+^ У нас защита есть, а проверки мировым рынком нет
+? [vocab] What does «незачем становиться лучше» mean?
++ It has no reason to improve. // Without competitors there is no motive.
+~ It does not improve. // True as a result, but he says why: there is no reason to.
+- It cannot afford to improve. // The point is motive, not money.
+x It is already better than its rivals abroad. // It has no rivals to measure against.
+^ Предприятию, у которого нет конкурентов, незачем становиться лучше
+? [infer] Where do they still differ at the end?
++ On when to start demanding results. // She wants growth first, «а уже потом требовать».
+~ On details. // True, but the remaining difference is timing.
+- On whether to give any support. // Both accept support.
+x On whether Korea's model worked. // Both treat Korea as a success.
+^ сначала нужно дать отрасли вырасти, а уже потом требовать от неё результатов
+
+@ Свет в окнах | радиоэссе | Light in the windows
+В статистике деревня умирает одинаково: сначала закрывают школу, потом фельдшерский пункт, потом магазин, а однажды в гра'фе «население» появляется ноль. Таких нулей в стране за последние тридцать лет стало несколько тысяч, и привычка видеть за ними неизбежность у нас прочнее, чем сама статистика.
+Тем интереснее места, которые этому сценарию не подчиняются. В вологодско'й деревне, о которой я хочу рассказать, двадцать лет назад оставалось одиннадцать жителей, и все они были пенсионерами. Сегодня здесь живут около шестидесяти человек. Новые жители приехали из Москвы, Петербурга, Череповца'. Кто-то приехал на лето и остался, кто-то купил дом почти даром, когда начал работать удалённо. Среди них программист, который работает на зарубежную компанию, семья гончаров, бывшая учительница, открывшая гостевой дом, и молодой фермер, который делает сыр. Родилось семеро детей.
+Было бы соблазнительно назвать это возрожде'нием, но я бы не торопился. Школы здесь по-прежнему нет: детей возят за двадцать километров. Дорогу зимой чистят, когда вспомнят. Новые жители живут иначе, чем старые: они не держат скотину, редко сажают картошку и не всегда знают, как зовут соседа через три дома. Старожилы, впрочем, говорят о них без раздражения. «Пусть живут, — сказала мне восьмидесятилетняя хозяйка крайнего дома. — Хоть свет в окнах».
+Трения, конечно, есть. Новые жители жалуются на трактор, который гудит по утрам, старые — на собак, которых приезжие не держат на привязи. Но когда прошлой зимой на неделю отключили электричество, генератор привёз именно программист, а старики научили его топить русскую печь.
+В этих словах, мне кажется, больше понимания, чем во многих программах развития села'. Деревня, которую мы привыкли оплакивать, — это прежде всего определённый уклад: общий труд, общий календарь, общая память. Этот уклад действительно уходит, и вернуть его никакие деньги не смогут. Но из этого не следует, что вместе с ним должна уйти и сама жизнь на земле. Она может стать другой — более городской, более одинокой, зависящей от интернета больше, чем от урожая.
+Хорошо это или плохо — вопрос, на который у меня нет ответа. Но прежде чем снова писать о вымирании, сто'ит хотя бы заметить свет в окнах.
+= In the statistics a village always dies the same way: first the school closes, then the medical station, then the store, and one day a zero appears in the "population" column. Over the past thirty years several thousand such zeros have appeared in the country, and our habit of seeing inevitability behind them is firmer than the statistics themselves.
+= All the more interesting are the places that do not follow this script. In the Vologda village I want to tell you about, twenty years ago eleven residents were left, and all of them were retirees. Today about sixty people live here. The new residents came from Moscow, St. Petersburg and Cherepovets. Some came for the summer and stayed; some bought a house for next to nothing when they began working remotely. Among them are a programmer who works for a foreign company, a family of potters, a former teacher who opened a guesthouse, and a young farmer who makes cheese. Seven children have been born.
+= It would be tempting to call this a revival, but I would not rush. There is still no school here: the children are driven twenty kilometers. The road is cleared in winter when someone remembers. The new residents live differently from the old ones: they keep no livestock, seldom plant potatoes, and do not always know the name of the neighbor three houses down. The old-timers, however, speak of them without irritation. "Let them live here," the eighty-year-old woman in the last house told me. "At least there is light in the windows."
+= There is friction, of course. The newcomers complain about a tractor that rumbles in the mornings; the old residents complain about dogs that the newcomers do not keep chained. But when the electricity was cut off for a week last winter, it was the programmer who brought a generator, and the old people taught him to stoke a Russian stove.
+= There is more understanding in those words, it seems to me, than in many rural development programs. The village we have grown used to mourning is above all a certain way of life: shared work, a shared calendar, a shared memory. That way of life really is going, and no money can bring it back. But it does not follow that life on the land itself must go with it. It may become different: more urban, lonelier, more dependent on the internet than on the harvest.
+= Whether that is good or bad is a question I cannot answer. But before writing about dying out once again, it is worth at least noticing the light in the windows.
+* статистика — statistics; фельдшерский пункт — medical station (run by a physician assistant); графа — column; население — population; неизбежность — inevitability; прочный — firm; сценарий — script, scenario; подчиняться — to follow, obey; вологодский — Vologda (adj.); пенсионер — retiree; зарубежный — foreign; гончар — potter; гостевой дом — guesthouse; соблазнительно — tempting; возрождение — revival; торопиться — to rush; скотина — livestock; старожил — old-timer; раздражение — irritation; крайний дом — the last house; развитие села — rural development; оплакивать — to mourn; календарь — calendar; зависящий — dependent; вымирание — dying out; удалённо — remotely; трения — friction; гудеть — to rumble; на привязи — on a chain, leash; генератор — generator; топить печь — to stoke a stove
+? [main] What is the essay's main idea?
++ Village life may survive, though in a new form. // The old «уклад» goes, but life on the land need not: «она может стать другой».
+~ One village has grown to about sixty. // True, but it is the example, not the idea.
+- The old village way of life is coming back. // «Вернуть его никакие деньги не смогут».
+x Rural development programs are working well. // The author sets the old woman's words above such programs.
+^ Но из этого не следует, что вместе с ним должна уйти и сама жизнь на земле
+? [detail] Who are the new residents?
++ Townspeople of many trades. // A programmer, potters, a former teacher, a cheesemaking farmer, from Moscow, St. Petersburg and Cherepovets.
+~ People from other places in Russia. // True, but the essay says who they are.
+- Retirees who came back to their native village. // The eleven retirees were the old residents.
+x Farmers sent by a state program. // They came on their own; only one is a farmer.
+^ Новые жители приехали из Москвы, Петербурга, Череповца
+? [tone] Why does the author say «я бы не торопился»?
++ He doubts it is a true revival. // No school, a road cleared «когда вспомнят», newcomers living apart.
+~ He is cautious. // True, but the question is what about: calling it a revival.
+- He thinks the village will soon die after all. // He sees life going on in a new form.
+x He wants more people to move there quickly. // He is not urging anyone to move.
+^ Было бы соблазнительно назвать это возрождением, но я бы не торопился
+? [infer] What do the old woman's words «Хоть свет в окнах» show?
++ She values any life over empty houses. // «Пусть живут»: lit windows are better than dark ones.
+~ She does not mind the newcomers. // True, but her words say why.
+- She is annoyed that they leave their lights on. // The old-timers speak of them «без раздражения».
+x She wants the newcomers to keep cattle and grow potatoes. // She asks nothing of them.
+^ Старожилы, впрочем, говорят о них без раздражения | Хоть свет в окнах
+? [vocab] What does «уклад» mean in the text?
++ A shared way of life. // «Общий труд, общий календарь, общая память».
+~ A village. // True in context, but the word means the way of life itself.
+- A development program. // The author contrasts «уклад» with programs.
+x A harvest. // The harvest is mentioned separately.
+^ это прежде всего определённый уклад: общий труд, общий календарь, общая память
+? [purpose] What does the author ask of the listener at the end?
++ To notice life before writing a village off. // «Прежде чем снова писать о вымирании, стоит хотя бы заметить свет в окнах».
+~ To think about villages. // True, but he asks for something specific.
+- To move to the countryside. // He does not say that.
+x To support farming programs with money. // He doubts money can bring the old way back.
+^ прежде чем снова писать о вымирании, стоит хотя бы заметить свет в окнах
+
+@ Редактировать человека | интервью | Editing a human being
+— Ольга Ви'кторовна, технологии редактирования генов развиваются так быстро, что, кажется, исправить наследственную болезнь у будущего ребёнка — вопрос нескольких лет. Это так?
+— Технически — возможно. Мы уже умеем довольно точно менять отдельные участки ДНК в клетках, и для некоторых болезней взрослых это работает. Но между «умеем изменить» и «можем безопасно изменить у эмбриона» — огромная дистанция. Изменение в эмбрионе передаётся всем будущим поколениям. Если мы ошибёмся, ошибка не останется с одним пациентом: она станет частью рода.
+— Но ведь речь идёт о тяжёлых болезнях, от которых сейчас нет лечения.
+— Именно поэтому разговор такой трудный. Когда я встречаю семьи, в которых болезнь передаётся из поколения в поколение, мне очень трудно сказать им «подождите». И всё же я говорю. Большинство таких болезней уже сегодня можно предотвратить другим способом: проверить эмбрионы до беременности и выбрать здоровый. Это не так эффектно, как редактирование, и не так интересно журналистам, зато мы понимаем, что делаем.
+— А что говорят сами се'мьи?
+— По-разному. Одни соглашаются сразу. Другие спрашивают, почему где-то за границей это уже сделали, а у нас нельзя. Я отвечаю честно: там, где это сделали, никто до сих пор не знает, что будет с этими детьми через тридцать лет. Наука не может обещать то, чего сама не знает.
+— Вы опасаетесь, что дело не ограничится болезнями?
+— Я опасаюсь размытой границы. Сегодня мы говорим о тяжёлой болезни. Завтра — о высоком риске диабета. Послезавтра — о росте или о цвете глаз. Каждый шаг по отдельности выглядит разумным, а вместе они ведут туда, куда, я надеюсь, никто из нас не хочет.
+— Что же делать?
+— Договариваться. Не в одной стране, а в международном научном сообществе — о том, где проходит граница и кто за ней следит. ВОЗ уже предлагала такие правила. Но правила работают, только если их соблюдают все, а в науке, как и в любой гонке, всегда найдётся тот, кто захочет быть первым. И ещё одно: с обществом нужно говорить честно. Если люди узна'ют о таких опытах из новостей, а не от учёных, доверие к науке будет потеряно надолго.
+= "Olga Viktorovna, gene editing technologies are developing so fast that correcting a hereditary disease in a future child seems a matter of a few years. Is that so?"
+= "Technically, it is possible. We can already change individual sections of DNA in cells quite precisely, and for some diseases of adults this works. But between 'we can change it' and 'we can safely change it in an embryo' there is a huge distance. A change in an embryo is passed on to all future generations. If we make a mistake, the mistake will not stay with one patient: it will become part of the family line."
+= "But we are talking about severe diseases for which there is no treatment now."
+= "That is exactly why the conversation is so hard. When I meet families in which a disease is passed down from generation to generation, it is very hard for me to tell them 'wait.' And still I say it. Most of these diseases can already be prevented today in another way: by testing embryos before pregnancy and choosing a healthy one. It is not as spectacular as editing, and not as interesting to journalists, but we understand what we are doing."
+= "And what do the families themselves say?"
+= "It varies. Some agree at once. Others ask why it has already been done somewhere abroad but is not allowed here. I answer honestly: where it was done, nobody yet knows what will happen to those children in thirty years. Science cannot promise what it does not know itself."
+= "Do you fear that it will not stop at diseases?"
+= "I fear a blurred line. Today we talk about a severe disease. Tomorrow about a high risk of diabetes. The day after, about height or eye color. Each step on its own looks reasonable, but together they lead where, I hope, none of us wants to go."
+= "Then what should be done?"
+= "Agree. Not in one country, but in the international scientific community: on where the line runs and who watches over it. The WHO has already proposed such rules. But rules work only if everyone keeps them, and in science, as in any race, there will always be someone who wants to be first. And one more thing: we have to speak honestly with the public. If people learn about such experiments from the news and not from scientists, trust in science will be lost for a long time."
+* редактирование генов — gene editing; наследственный — hereditary; технически — technically; участок — section; ДНК — DNA; клетка — cell; эмбрион — embryo; дистанция — distance; поколение — generation; лечение — treatment; предотвратить — to prevent; беременность — pregnancy; эффектно — spectacular; ограничиться — to stop at, be limited to; размытый — blurred; граница — line, limit; диабет — diabetes; рост — height; по отдельности — on its own; научное сообщество — scientific community; ВОЗ — the WHO; соблюдать — to keep, observe; гонка — race; род — family line; опыт — experiment; доверие — trust
+? [main] What is the geneticist's main position?
++ Editing embryos is not yet safe or wise. // A huge distance to safety, a better method exists, and the line may slip.
+~ The technology is developing fast. // True, but that is the premise of the first question.
+- Editing embryos should be banned forever. // She asks for agreed limits, not a ban for all time.
+x Gene editing of embryos is already perfectly safe. // «Огромная дистанция» separates it from safety.
+^ между «умеем изменить» и «можем безопасно изменить у эмбриона» — огромная дистанция
+? [cause] Why is a mistake in an embryo especially serious?
++ It passes to all later generations. // «Изменение в эмбрионе передаётся всем будущим поколениям».
+~ It is hard to correct. // True, but she gives the reason: it is inherited.
+- The embryo may not survive. // She does not say that.
+x It costs more to treat. // Cost is not mentioned.
+^ Изменение в эмбрионе передаётся всем будущим поколениям
+? [tone] How does she feel about telling families to wait?
++ Pained, but firm. // «Мне очень трудно… И всё же я говорю».
+~ Sad. // True, but she still says it.
+- Indifferent. // «Мне очень трудно».
+x Glad to give them hope. // She is asking them to wait.
+^ мне очень трудно сказать им «подождите» | И всё же я говорю
+? [detail] What alternative does she offer for most such diseases?
++ Testing embryos before pregnancy. // «Проверить эмбрионы до беременности и выбрать здоровый».
+~ A less spectacular method. // True, but she names it.
+- Treating the disease in adults. // Editing in adults is mentioned, but her alternative is testing embryos.
+x Waiting for new drugs. // Drugs are not mentioned.
+^ проверить эмбрионы до беременности и выбрать здоровый
+? [vocab] What does she mean by «размытой границы»?
++ A line that keeps moving. // Disease today, diabetes risk tomorrow, height and eye color after.
+~ An unclear rule. // True, but she describes how the line moves.
+- A border between countries. // She is speaking of the limits of editing.
+x The edge of a DNA strand. // The «граница» is a limit on what is done.
+^ Я опасаюсь размытой границы
+? [infer] Why does she doubt that international rules will be enough?
++ Someone will always want to be first. // «Всегда найдётся тот, кто захочет быть первым».
+~ Rules work only if everyone keeps them. // True, but she adds why not everyone will.
+- The WHO has not proposed any rules. // «ВОЗ уже предлагала такие правила».
+x Scientists do not read the rules. // She does not say that.
+^ в науке, как и в любой гонке, всегда найдётся тот, кто захочет быть первым

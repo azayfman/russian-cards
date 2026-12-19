@@ -5,7 +5,7 @@ import { clone, dkey, DAYMS } from './util.js';
 
 export const DEF = {
   // deck
-  lessons: [18], types: { v: true, c: false, f: false }, status: 'all', cur: 18, revAll: true, extras: false, subs: true, dedupe: true,
+  lessons: [18], types: { v: true, c: false, f: false }, status: 'all', cur: 18, revAll: true, extras: false, news: false, subs: true, dedupe: true,
   // look
   theme: 'stanczyk', themeRotate: 'off', themeFavorites: [], themeCycle: [], galleryView: 'grid', cardStyle: 'theme', glass: 1, textSize: 1, ruFont: 'serif', uiDensity: 'cozy', stress: true, stressTint: false, notes: true, tag: true,
   flipAnim: 'flip', stackFx: true, reduceMotion: false, focusMode: false, homeWod: true, homeProg: true, homeQuests: true, homeToday: true, todayMin: 20, homeModes: true, homeTrainers: true, homeTab: 'modes', tabLabels: true, scrim: .5, accent: 'theme', highContrast: false,
@@ -14,7 +14,7 @@ export const DEF = {
   fxTouch: true, fxReact: true, fxCardTilt: true, fxButtons: true, fxTransitions: true, fxShake: true, fxSessionBg: true, fxTrail: true,
   // studying
   dir: 'ru', sessionSize: 20, order: 'shuffle', requeue: true, autoAdv: true, advMs: 900, swipe: true, swipeVert: true, tapFlip: true, revealFirst: false, fourBtn: false, showIvl: true, undo: true, keys: true,
-  typeInReview: false, introNew: false, cardExtras: false, fcV: 2, exams: {}, showTimer: false, answerLimit: 0, timebox: 0, autoFlip: 0, bury: true, showState: true, confirmQuit: false, showExample: true, autoExample: false,
+  typeInReview: false, introNew: false, cardExtras: false, fcV: 2, exams: {}, showTimer: false, answerLimit: 0, timebox: 0, autoFlip: 0, bury: true, showState: true, confirmQuit: false, showExample: true,
   // scheduling
   srs: true, algo: 'fsrs', retention: .9, newPerDay: 20, revPerDay: 200, steps: '1 10', relearnSteps: '10', gradIvl: 1, easyIvl: 4, startEase: 250, easyBonus: 130, hardMult: 120, ivlMod: 100, maxIvl: 365,
   lapseMult: 0, leechN: 8, leechAct: 'tag', practiceSrs: true, newOrder: 'book', mixNew: 'mixed', matureIvl: 21, fuzz: true, revOrder: 'due',
@@ -44,7 +44,8 @@ export const DEF = {
 const LS = 'rc3', LSC = 'rc3c', LSAT = 'rc3at';      // rc3at: when localStorage last held everything (both keys written)
 export const ST = { v: 3, set: {}, cards: {}, meta: {}, custom: [], del: [], decks: [] };
 // META fields and who writes them: xp, ach, log, best, tot, quests, freezes, frozen, lastFreezeDay (game.js, session.js), seenTips (session.js),
-// lessonTests (session.js), created, examUpdates, resetAt (store.js, main.js), cursor (session.js), evidence (learning.js), stages (adaptive.js), td (today.js).
+// lessonTests (session.js), created, examUpdates, resetAt (store.js, main.js), cursor (session.js), evidence (learning.js), stages, stagesReset (adaptive.js), td (today.js),
+// starterFreeze (game.js), sseen (drills.js: sentences seen), abc (the alphabet trainer). A field added elsewhere must be listed here, and in saneMeta when it is a number or a known shape.
 const META0 = () => ({ xp: 0, ach: {}, log: {}, best: {}, tot: {}, quests: {}, freezes: 0, frozen: {}, seenTips: {}, lessonTests: {}, created: Date.now() });
 
 function readLS(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
@@ -89,8 +90,8 @@ export function saneMeta(m, own) {
   const o = {}; if (!isObj(m)) return o;
   if (own) for (const k of keysOf(m)) o[k] = m[k];
   else delete o.td;
-  for (const k of ['xp', 'freezes', 'created', 'resetAt']) { delete o[k]; if (num(m[k]) && m[k] >= 0) o[k] = m[k]; }
-  for (const k of ['ach', 'best', 'seenTips', 'cursor', 'examUpdates']) { delete o[k]; if (isObj(m[k])) o[k] = nums(m[k]); }
+  for (const k of ['xp', 'freezes', 'created', 'resetAt', 'starterFreeze', 'stagesReset']) { delete o[k]; if (num(m[k]) && m[k] >= 0) o[k] = m[k]; }
+  for (const k of ['ach', 'best', 'seenTips', 'cursor', 'examUpdates', 'sseen', 'abc']) { delete o[k]; if (isObj(m[k])) o[k] = nums(m[k]); }
   delete o.log; if (isObj(m.log)) { o.log = {}; for (const d of keysOf(m.log)) if (DAY.test(d) && isObj(m.log[d])) { const L = nums(m.log[d]); for (const f of ['n', 'c', 'xp', 't', 'nw', 'rv']) L[f] ??= 0; o.log[d] = L; } }
   delete o.frozen; if (isObj(m.frozen)) { o.frozen = {}; for (const d of keysOf(m.frozen)) if (DAY.test(d)) o.frozen[d] = 1; }
   delete o.lastFreezeDay; if (typeof m.lastFreezeDay === 'string' && DAY.test(m.lastFreezeDay)) o.lastFreezeDay = m.lastFreezeDay;
@@ -267,15 +268,17 @@ function writeMain() {
   try { localStorage.setItem(LS, JSON.stringify(rest)); } finally { if (rows) ev.cards = rows; }
 }
 // The second copy in IndexedDB: the whole state, the parts other modules register here (Texts and Translation progress) and the
-// time of the change it holds. Written once saving pauses for 4 s (at most 20 s behind), at once after a refused write, and on hide.
+// time of the change it holds. While localStorage takes every write it is a spare, so it is written at most every 30 s (4 s after
+// the first change); at once after a refused write, and on hide. Each copy stringifies the whole state (about 1 M characters for
+// a year of vocabulary, 2.7 M with every card type), which had been done about 4 s after nearly every answer.
 export const MIRROR = {};
-let mirrorT = 0, mirrorFirst = 0, mirrored = -1;
+let mirrorT = 0, mirrored = -1, mirrorLast = 0;
 export function mirrorNow() {
-  clearTimeout(mirrorT); mirrorFirst = 0; if (!ready) return Promise.resolve(false);
+  clearTimeout(mirrorT); mirrorT = 0; mirrorLast = Date.now(); if (!ready) return Promise.resolve(false);
   let s; try { const parts = {}; for (const k in MIRROR) try { parts[k] = MIRROR[k](); } catch (e) { } s = JSON.stringify({ ...ST, at: chg, parts }); } catch (e) { return Promise.resolve(false); }
   const at = mirrored = chg; return idbSet('state', s).then(ok => { if (!ok && mirrored === at) mirrored = -1; return ok; });
 }
-function mirror() { const now = Date.now(); mirrorFirst ||= now; clearTimeout(mirrorT); mirrorT = setTimeout(mirrorNow, now - mirrorFirst > 16000 ? 0 : 4000); }
+function mirror() { if (!mirrorT) mirrorT = setTimeout(mirrorNow, Math.max(4000, 30000 - (Date.now() - mirrorLast))); }
 const onHide = () => { flush(); if (chg && chg !== mirrored) mirrorNow(); };
 export function setExamDate(n, date, at = Date.now()) {
   if (date) S.exams[n] = date; else delete S.exams[n];
@@ -371,7 +374,8 @@ export async function trimLog(before) { await flushLog(); for (const key of awai
 
 export function resetSettings(keep) { const k = {}; for (const x of keep || []) k[x] = S[x]; for (const x in S) delete S[x]; Object.assign(S, clone(DEF), k); save(); }
 export function resetMeta() { const m = META0(); for (const k in META) delete META[k]; Object.assign(META, m); save(); }
-export const logDay = (k = dkey()) => META.log[k] ??= { n: 0, c: 0, xp: 0, t: 0, nw: 0, rv: 0 };
+// z: the time-zone offset when today's log was started, so a streak survives a flight east (game.js).
+export const logDay = (k = dkey()) => META.log[k] ??= Object.assign({ n: 0, c: 0, xp: 0, t: 0, nw: 0, rv: 0 }, k === dkey() ? { z: new Date().getTimezoneOffset() } : null);
 
 if (fromV2) setTimeout(() => { try { save('both'); flush(); } catch (e) { } }, 0);
 window.addEventListener('pagehide', onHide);

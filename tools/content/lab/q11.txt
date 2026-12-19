@@ -22,7 +22,7 @@ x Neither of them is a student: both have jobs in the city.
 + Even on a walk his thoughts stay at work.
 ~ He thinks about work too much.
 - He walks in the park instead of going to work.
-x He has left something at the office.
+x He has left something important at the office.
 ! «Твоя голова в офисе» is a figure of speech for his thoughts; the first sentence says the same thing plainly.
 
 [infer] Виктор ходит в спортзал часто, а Павел редко. Но о спорте всегда рассказывает Павел, а Виктор — никогда.
@@ -75,8 +75,8 @@ x He has never been there.
 ? Which of them are doctors?
 + He and both wives.
 ~ More than one of them.
-- Both men.
-x Only the speaker.
+- Both men, as the first question assumes.
+x Only the speaker himself.
 ! «Только он врач, а я бухгалтер», and «они обе врачи»: «обе» takes in both wives.
 
 [cause] Мой друг и я гуляем каждый вечер, но сегодня не гуляем: к сожалению, он работает поздно.
@@ -85,5 +85,5 @@ x Only the speaker.
 + The friend is working late.
 ~ Something has come up for the friend.
 - The weather is bad.
-x They never walk together.
+x They never walk together in the evening.
 ! The colon gives the reason: «он работает поздно», and «к сожалению» shows the speaker is sorry about it. The weather is not mentioned.

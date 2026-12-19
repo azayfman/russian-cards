@@ -2,7 +2,8 @@
 //   FSRS (default) models each card's memory with stability and difficulty and aims for a chosen recall rate.
 //   SM-2 is the classic ease-factor scheduler.
 // Card record: s state (0 new, 1 learning, 2 review, 3 relearning), d due time, i interval in days, e ease %, S stability,
-// D difficulty, r reviews, l lapses, p learning step, t last review, st star, su suspended, fl flag, no note, le leech.
+// D difficulty, r reviews, l lapses, p learning step, t last review, st star, su suspended, fl flag, no note, le leech,
+// f1 a first sight answered Not yet (its difficulty is set again at the next right answer).
 import { clamp, rnd, shuffle, DAYMS, dstart, dkey, dayAdd, daysBetween, fmtDays } from './util.js';
 import { evidence, score } from './learning.js';
 import { ST, S, save, logDay } from './store.js';
@@ -46,11 +47,15 @@ export function nextState(prev, g, now = Date.now()) {
   if (fsrs) {
     // A card that reached review without FSRS (SM-2, the plain deck, an older backup) has no memory state yet: its interval stands in for one.
     if (!c.S && wasReview && c.i > 0) { c.S = c.i; c.D = c.D || 5; }
+    const first = !c.S && !c.s;
     fsrsMemory(c, g, now);
+    // A word never seen before and answered Not yet was being introduced, not forgotten: the next right answer sets its difficulty afresh (f1),
+    // so that first sight does not keep it marked as hard for the rest of the course. Its short first intervals stay.
+    if (first && g === 1) c.f1 = 1; else if (c.f1 && g > 1) { c.D = initD(g); delete c.f1; }
   }
   const fIvl = () => fsrsInterval(c.S, clamp(S.retention, .7, .99)) * mod;
   if (wasReview) {
-    const late = Math.max(0, daysBetween(c.d, now));
+    const late = Math.max(0, daysBetween(c.d, now)), early = !fsrs && c.t && dstart(now) < dstart(c.d) ? Math.max(1, daysBetween(c.t, now)) : 0;
     if (g === 1) {
       c.l++; c.e = Math.max(130, c.e - 20); c.lt = now;      // lt: when it was last forgotten ('Forgotten today' keeps it after it is relearned)
       c.i = fsrs ? cap(Math.min(c.i, fIvl())) : cap(c.i * S.lapseMult / 100);
@@ -67,7 +72,10 @@ export function nextState(prev, g, now = Date.now()) {
       if (g === 4) iv = Math.max(base, c.i + 2);
       if (g === 3) iv = Math.max(base, 1);
       grad(Math.max(1, iv));
-    } else if (g === 2) { c.e = Math.max(130, c.e - 15); grad(Math.max(c.i + 1, c.i * S.hardMult / 100 * mod)); }
+    }
+    // SM-2 answered before its day (Review ahead, Due today): it grows from the days that really passed, never below the interval it had
+    else if (early) { if (g === 2) { c.e = Math.max(130, c.e - 15); grad(c.i); } else if (g === 3) grad(Math.max(c.i, early * c.e / 100 * mod)); else { c.e += 15; grad(Math.max(c.i, early * c.e / 100 * S.easyBonus / 100 * mod)); } }
+    else if (g === 2) { c.e = Math.max(130, c.e - 15); grad(Math.max(c.i + 1, c.i * S.hardMult / 100 * mod)); }
     else if (g === 3) grad(Math.max(c.i + 1, (c.i + late / 2) * c.e / 100 * mod));
     else { c.e += 15; grad(Math.max(c.i + 2, (c.i + late) * c.e / 100 * S.easyBonus / 100 * mod)); }
     c.t = now; return c;
@@ -88,6 +96,7 @@ export function applySrs(id, g, now = Date.now()) {
   if (S.srs && S.fuzz && c.s === 2 && c.i >= 3) { const f = Math.max(1, Math.round(c.i * .05)); c.i = clamp(c.i + rnd(2 * f + 1) - f, 1, S.maxIvl); c.d = dayAdd(now, c.i); }
   if (prev) for (const k of ['st', 'su', 'no', 'le', 'fl']) if (prev[k] && c[k] == null) c[k] = prev[k];
   if (!prev || !prev.s) c.n0 = now;      // n0: when the card was started
+  for (const k of ['S', 'D']) if (c[k]) c[k] = +c[k].toFixed(4);      // four decimals are plenty (S is in days); the full float took a sixth of each saved record
   c.m = now; c.lg = g; ST.cards[id] = c; save('cards'); return c;
 }
 // ft keeps when each of these fields was last set, so a merge can keep a note typed on one device and a review done on another.
@@ -141,15 +150,17 @@ export const recallNow = id => recallAt(id, Date.now());
 // Equal weight per word. A mature schedule alone cannot establish production or listening.
 // at: when the words are needed (a test date): memory is the recall expected then, not today. Test accuracy counts one
 // attempt more than was made, so a single right answer is not read as a sure thing.
+// A word marked as known without a review counts half its expected recall; a word with no schedule but right answers in a class
+// test counts half its test accuracy as memory (the test does not schedule), so a learner who aces the papers is not shown near zero.
 export function readiness(cards, at = Date.now()) {
-  const db=evidence().cards;
+  const db=evidence().cards, when=Math.max(at, Date.now());
   return cards.reduce((sum,c)=>{
     const st=ST.cards[c.id]; if (st?.su) return sum;
-    const memory=!st?.r ? 0 : st.s===2 ? (recallAt(c.id, Math.max(at, Date.now()))??.9) : .35;
     const rows=Object.values(db[c.id]||{});
     const skills=Object.entries(db[c.id]||{}).reduce((a,[k,r])=>a+(k==='use'?0:score(r)),0)/3;      // the skills a class test measures: recognition, production, listening
-    const [hits,tests]=rows.reduce(([h,n],r)=>[h+r[6],n+r[7]],[0,0]);
-    return sum + .4*memory + .3*skills + .3*(tests?hits/(tests+1):0);
+    const [hits,tests]=rows.reduce(([h,n],r)=>[h+r[6],n+r[7]],[0,0]), test=tests?hits/(tests+1):0;
+    const memory=st?.r ? (st.s===2 ? (recallAt(c.id, when)??.9) : .35) : st?.s===2 ? .5*retrievability(daysBetween(st.t || when, when), st.S || st.i || 1) : .5*test;
+    return sum + .4*memory + .3*skills + .3*test;
   },0)/Math.max(1,cards.length);
 }
 export const weakFirst = cards => cards.slice().sort((a, b) => { const k = c => { const s = ST.cards[c.id]; return !s || !s.s ? -1 : s.s !== 2 ? 0 : (recallNow(c.id) ?? .9); }; return k(a) - k(b); });
@@ -191,8 +202,11 @@ export function reviewQueue() {
   else if (S.revOrder === 'hard') rev.sort((a, b) => hardness(b) - hardness(a));
   else { const r = new Map(rev.map(c => [c.id, Math.random()])); rev.sort((a, b) => dstart(ST.cards[a.id].d) - dstart(ST.cards[b.id].d) || r.get(a.id) - r.get(b.id)); }      // most overdue day first; within a day, mixed
   if (S.newOrder === 'random') nw.splice(0, nw.length, ...shuffle(nw)); nw.sort((a, b) => (ST.cards[b.id]?.nx >= dstart(now) ? 1 : 0) - (ST.cards[a.id]?.nx >= dstart(now) ? 1 : 0));      // 'Due today' on a new card puts it first
-  const revCap = S.srs ? Math.max(0, S.revPerDay - Math.max(0, L.rv - (+L.orv || 0))) : 1e9, newCap = S.srs ? Math.max(0, S.newPerDay + (L.xn || 0) - Math.max(0, L.nw - (+L.onw || 0))) : 1e9;      // Dictionary words do not use up the course's daily limits
-  return { learn, nextDue, rev: rev.slice(0, revCap), nw: nw.slice(0, newCap), revAll: rev.length, newAll: nw.length };
+  const revCap = S.srs ? Math.max(0, S.revPerDay - Math.max(0, L.rv - (+L.orv || 0))) : 1e9;
+  // Behind on reviews (more due than the day's review limit, as after a break): half the day's new words, so new material does not pile onto the backlog.
+  // 'Learn 10 more' (xn) still adds its ten.
+  const behind = S.srs && rev.length > revCap, newCap = S.srs ? Math.max(0, S.newPerDay - (behind ? Math.ceil(S.newPerDay / 2) : 0) + (L.xn || 0) - Math.max(0, L.nw - (+L.onw || 0))) : 1e9;      // Dictionary words do not use up the course's daily limits
+  return { learn, nextDue, rev: rev.slice(0, revCap), nw: nw.slice(0, newCap), revAll: rev.length, newAll: nw.length, behind };
 }
 // One lesson's own session: what is in learning or due there, then a day's worth of its new words. The deck is left alone.
 export function lessonQueue(ls) {
@@ -221,7 +235,7 @@ export function customQueue(kind, arg) {
   const now = Date.now(), t0 = dstart(now), pool = SRC.or ? SRC.or.started() : deckCards({ lessons: LESSONS().concat(customDecks().map(d => d.id)), types: { v: true, c: true, f: true }, extras: true }, { filter: studyable });
   const st = c => ST.cards[c.id];
   if (kind === 'forgot') return pool.filter(c => { const s = st(c), from = dayAdd(t0, 1 - (arg || 1)); return s && ((s.lt || 0) >= from || (s.t >= from && (s.s === 3 || s.s === 1 && s.l > 0 || s.lg === 1))); });
-  if (kind === 'ahead') return pool.filter(c => { const s = st(c); return s && s.s === 2 && dstart(s.d) > t0 && dstart(s.d) <= dayAdd(t0, arg || 2); }).sort((a, b) => st(a).d - st(b).d);
+  if (kind === 'ahead') return pool.filter(c => { const s = st(c); return s && s.s === 2 && dstart(s.d) > t0 && dstart(s.d) <= dayAdd(t0, arg || 2) && !(s.t >= t0); }).sort((a, b) => st(a).d - st(b).d);      // not a card answered today: a second answer the same day would only multiply its stability
   if (kind === 'starred') return pool.filter(c => st(c)?.st);
   if (kind === 'leech') return pool.filter(c => { const s = st(c); return s && (s.le || s.l >= 3); }).sort((a, b) => st(b).l - st(a).l);
   if (kind === 'weak') return pool.filter(c => st(c)?.s === 2).sort((a, b) => (recallNow(a.id) ?? 2) - (recallNow(b.id) ?? 2)).slice(0, arg || 30);
@@ -230,8 +244,9 @@ export function customQueue(kind, arg) {
   return [];
 }
 // Reviews that fall due on each of the next n days (index 0 = today, including overdue and cards in learning).
+// With 'Review all started cards' off, only the deck's cards come back, so only they are counted.
 export function forecast(n = 14) {
-  const t0 = dstart(), fc = Array(n).fill(0);
-  for (const id in ST.cards) { const s = ST.cards[id]; if (s.su || !s.s || !live(id)) continue; if (s.s === 2) { const dd = daysBetween(t0, s.d); if (dd < n) fc[Math.max(0, dd)]++; } else fc[0]++; }
+  const t0 = dstart(), fc = Array(n).fill(0), deck = S.revAll || !S.srs ? null : new Set(deckCards({ lessons: S.lessons, types: S.types, extras: true }).map(c => c.id));
+  for (const id in ST.cards) { const s = ST.cards[id]; if (s.su || !s.s || !live(id) || (deck && !deck.has(id))) continue; if (s.s === 2) { const dd = daysBetween(t0, s.d); if (dd < n) fc[Math.max(0, dd)]++; } else fc[0]++; }
   return fc;
 }

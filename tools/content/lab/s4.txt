@@ -67,7 +67,7 @@
 Это {моя} дочь. = This is my daughter.
 Познакомьтесь: это {мои} друзья. = Let me introduce you: these are my friends.
 Это {мой} друг. = This is my friend.
-Это {моя} подруга. = This is my girl friend.
+Это {моя} подруга. = This is my friend.
 Это {моё} имя. = This is my first name.
 Это {моя} семья. = This is my family.
 Это {мой} папа. = This is my dad.

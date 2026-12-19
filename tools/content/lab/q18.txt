@@ -10,7 +10,7 @@ x The store does not sell jackets at all.
 [infer] — У вас есть эта сумка другого цвета? — К сожалению, нет. Была ещё чёрная, но её купили вчера.
 = "Do you have this bag in another color?" "Unfortunately not. There was a black one too, but it was bought yesterday."
 ? What do we learn about the black bag?
-+ It is gone because someone bought the last one.
++ Someone bought it yesterday.
 ~ The store used to have it.
 - It will be in the store again soon.
 x The store has never had this bag in black at any time.
@@ -28,7 +28,7 @@ x The gloves, but not the scarf.
 [main] Раньше мой брат покупал одежду только на рынке: там всё стоит меньше. Теперь он работает в банке, носит костюм и галстук и делает покупки в дорогих магазинах.
 = My brother used to buy clothes only at the market: everything costs less there. Now he works in a bank, wears a suit and tie and shops in expensive stores.
 ? What is this text mainly about?
-+ How a new job changed what the brother wears and where he shops.
++ How a new job changed his clothes and shops.
 ~ The brother now shops in expensive stores.
 - The brother no longer likes the cheap clothes from the market.
 x The brother still buys his clothes at the market.
@@ -39,7 +39,7 @@ x The brother still buys his clothes at the market.
 ? Why didn't they buy the sheepskin coat?
 + The store did not have it in the right size.
 ~ There was a problem that had nothing to do with its look or its warmth.
-- It was a good coat, but it cost too much.
+- It was a good coat, but it cost much too much.
 x It was not warm enough.
 ! Everything before «но» is praise, including the price; the reason comes after it: no size. "A problem that had nothing to do with its look" is true but never names it.
 
@@ -58,7 +58,7 @@ x He agrees that it is a bargain.
 + He asked to be shown a cheaper jacket.
 ~ He spoke with the salesman.
 - He asked the price of the jacket he then bought.
-x He thought for a long time and left.
+x He thought for a long time and then left the store.
 ! The order is: price of the first jacket, long thought, request for a cheaper one, purchase. He asked the price of the first jacket, not of the one he bought.
 
 [ref] У Нины две сестры. Старшая живёт в Москве, а младшая ещё учится в школе. Младшая любит моду, и Нина часто покупает ей журналы.
@@ -111,9 +111,9 @@ x On the first floor, next to the children's things.
 ? Which statement matches the text?
 + Anna finished the book and Viktor did not.
 ~ Anna spent less time on the book than Viktor.
-- Viktor needed a week to finish the book.
+- Viktor needed a whole week to finish the book.
 x Neither of them finished the book.
-! «Читал» is the process; «не прочитал» says there was no result. «Прочитала за два дня» is a finished result. "Viktor needed a week to finish" turns his week of reading into a finished book.
+! «Читал» is the process; «не прочитал» says there was no result. «Прочитала за два дня» is a finished result. "Viktor needed a whole week to finish" turns his week of reading into a finished book.
 
 [infer] — Можно Сергея? — Его нет, он будет после обеда. — А Марина? — Её сегодня не будет.
 = "May I speak to Sergei?" "He is not here, he will be in after lunch." "And Marina?" "She will not be in today."
@@ -139,7 +139,7 @@ x They had wanted to eat in the park from the start.
 + Two.
 ~ More than one.
 - Three.
-x One.
+x Only one.
 ! Boots are sold on the first floor and the café is on the third: from the first to the third is two floors up.
 
 [infer] — Сколько стоит это пальто? — Двадцать тысяч. — А со скидкой? — Это уже со скидкой.
@@ -157,7 +157,7 @@ x The coat is not for sale.
 + He has no time for shopping.
 ~ He hasn't gotten around to it.
 - He has no money.
-x He does not need a jacket.
+x He does not need a new jacket.
 ! «Не потому, что нет денег» removes money; the second sentence names what he lacks.
 
 [detail] Магазин работает с десяти до девяти без обеда. В воскресенье он закрывается на два часа раньше.
@@ -165,8 +165,8 @@ x He does not need a jacket.
 ? When does the store close on Sunday?
 + At seven in the evening.
 ~ Earlier than on other days.
-- At nine in the evening.
-x At eight in the morning.
+- At nine in the evening, as on weekdays.
+x At eight o'clock in the morning.
 ! Nine less two hours is seven. Nine is the closing time on the other days.
 
 [infer] Нина два часа выбирала платье, потом ещё час — туфли. Сумку она купила за пять минут.
@@ -190,7 +190,7 @@ x The speaker has not seen the suit.
 [ref] У Виктора два брата. У старшего три магазина, а у младшего нет ни одного: он врач.
 = Viktor has two brothers. The elder has three stores, and the younger has not a single one: he is a doctor.
 ? Who is the doctor?
-+ Viktor's younger brother.
++ The younger brother.
 ~ A relative of Viktor's.
 - Viktor's elder brother.
 x Viktor himself.

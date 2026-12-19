@@ -5,9 +5,9 @@
 В чемодане находились одежда и документы для конференции, ради которой я прилетел. Самое необходимое мне пришлось купить. Чеки на сумму девять тысяч рублей прилагаю.
 Прошу, во-первых, сообщить, где находится мой багаж, и, во-вторых, возместить мои расходы. Если ответа не будет в течение десяти дней, я буду вынужден обратиться в суд.
 С уважением, Павел Гро'мов
-= Dear Sirs,
+= Dear Sir or Madam:
 = On June 12 I flew on your flight 318 from Moscow to Irkutsk with a stop in Novosibirsk. In Moscow I checked in one suitcase. The suitcase did not arrive in Irkutsk.
-= At the airport I filled in a lost-luggage report; its number is given below. I was promised that the suitcase would be delivered to my hotel within two days. Today is the sixth day. When I call, I am told that the luggage is "being looked for".
+= At the airport I filled out a lost-luggage report; its number is given below. I was promised that the suitcase would be delivered to my hotel within two days. Today is the sixth day. When I call, I am told that the luggage is "being looked for".
 = The suitcase contained clothes and documents for the conference for which I had flown in. I had to buy the bare necessities. I enclose receipts for a total of nine thousand rubles.
 = I ask you, first, to inform me where my luggage is and, secondly, to reimburse my expenses. If there is no answer within ten days, I shall be obliged to go to court.
 = Sincerely, Pavel Gromov
@@ -51,15 +51,15 @@ x By ten days. // Ten days is the deadline he sets for an answer.
 Города, ради которых мы ехали, я уже плохо помню. Этот помню весь.
 = The best day of our vacation began with our missing the plane.
 = It was my fault: I mixed up the time and brought the family to the airport when boarding had already finished. The next flight was not until the evening. My wife was silent in a way that made me wish she would shout.
-= So as not to sit in the departure lounge for eight hours, we got on the first bus without even looking where it was going. It took us to a small seaside town that was in none of our plans. There turned out to be neither museums nor sights there: only a market, an old harbor and a café where the owner fried the fish himself and spoke no language known to us.
+= So as not to sit in the waiting area for eight hours, we got on the first bus without even looking where it was going. It took us to a small seaside town that was in none of our plans. There turned out to be neither museums nor sights there: only a market, an old harbor and a café where the owner fried the fish himself and spoke no language known to us.
 = We sat at his place for three hours. The children fed the cats, and my wife laughed for the first time in a week. We made the evening flight ten minutes before boarding closed.
-= The cities we had traveled for I already remember badly. This one I remember whole.
-* виноват — at fault; перепутать — to mix up; посадка — boarding; молчать — to be silent; зал ожидания — departure lounge; городок — small town; достопримечательность — sight; рынок — market; порт — harbor; хозяин — owner; жарить — to fry; известный — known; просидеть — to sit (for a time); кормить — to feed; ради — for the sake of; семья — family; сесть — to get on (a bus); час — hour; идти — to go (of a bus); посмотрев — having looked
+= The cities we had traveled for I already remember badly. This one I remember every bit of.
+* виноват — at fault; перепутать — to mix up; посадка — boarding; молчать — to be silent; зал ожидания — waiting area; городок — small town; достопримечательность — sight; рынок — market; порт — harbor; хозяин — owner; жарить — to fry; известный — known; просидеть — to sit (for a time); кормить — to feed; ради — for the sake of; семья — family; сесть — to get on (a bus); час — hour; идти — to go (of a bus); посмотрев — having looked
 ? [main] What is the point of the story?
 + A mistake gave them the best day of the trip. // First and last sentences frame it.
 ~ They found a seaside town that was in none of their plans. // True, but it leaves out the point: that day became the best of the vacation.
 - Small towns are better than famous cities. // He speaks of one day and one town; he draws no general rule.
-x The family spent the day in the departure lounge. // They took the bus to avoid that.
+x The family spent the day in the waiting area. // They took the bus to avoid that.
 ^ Самый лучший день нашего отпуска начался с того, что мы опоздали на самолёт | Этот помню весь
 ? [vocab] What does «молчала так, что лучше бы кричала» convey?
 + Her silence was worse than any shouting. // «Лучше бы» expresses his wish for the lesser evil.

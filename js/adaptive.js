@@ -1,14 +1,20 @@
-import { META, save } from './store.js';
+import { META, save, S } from './store.js';
 import { esc, plain, ruH } from './util.js';
 
 export const levels = ['', 'Choose with English', 'Choose in Russian', 'Type the form', 'Fill the gap', 'Dictation', 'Translate into Russian'];
 export const stage = key => META.stages?.[key] || [1,0,0];
 export function moveStage(key, prior, ok) {
   const [level,run] = prior, advance = ok && run>=1;
-  const next = Math.max(1, Math.min(6, level + (advance?1:ok?0:-1)));
+  let next = Math.max(1, Math.min(6, level + (advance?1:ok?0:-1)));
+  if (next === 5 && S.labDict === false && level !== 5) next = level < 5 ? 6 : 4;      // with dictation switched off the ladder goes from the gap straight to translation
   (META.stages ??= {})[key]=[next,advance||!ok?0:run+1,Date.now()];
   save();
   return next;
+}
+// An ordinary typed answer (not the adaptive ladder) is what level 3 asks: two right ones lift a point below it to level 3. A miss there moves nothing.
+export function creditTyped(key) {
+  const [level, run] = stage(key); if (level >= 3) return level;
+  const r = run + 1, next = r >= 2 ? 3 : level; (META.stages ??= {})[key] = [next, r >= 2 ? 0 : r, Date.now()]; save(); return next;
 }
 // A reset on this device wins over older levels that come back from a backup or another device.
 export function mergeStages(rows) {
@@ -72,11 +78,11 @@ const EX = {
 const TAGS = {};
 const put = (pair, keys) => keys.split(' ').forEach(k => TAGS[k] = pair);
 put('place','prep prep6 prep14 prep.mil prep.food kuda.gde gde kuda gde.kuda kuda3 vna adj.prep place13 loc.u rooms put.acc storony otpusk gosti');
-put('net','net netpron netpast u upron u.est est8');
+put('net','net netpron netpast upron u.est est8');
 put('amount','skolko amount gp.ov gp.ej gp.zero gp.adj gp37 gp.mil gp101 gp102 gp103 gp104 gp105 gp106 gp107 gp108 gp109 coll.gen');
 put('num','num24 num5 chas age.let raz money poltora.n num109');
 put('part','part'); put('of','gen.of');
-put('genprep','gen.do gen.posle gen.iz gen.prep iz s ot u.okolo bez.dlya vmesto near vokrug');
+put('genprep','gen.do gen.posle gen.iz gen.prep iz s ot u u.okolo bez.dlya vmesto near vokrug');      // u: у + genitive, who has it
 put('asp','asp.past asp16 asp.dur asp.za asp.once asp21 asp22 asp23 asp26 asp27 asp29 asp30 asp32 asp33 asp34 asp35 asp37 asp38 asp101 asp102 asp103 asp104 asp105 asp106 asp107 asp108 asp109 when.asp came.asp bring.asp pref.asp');
 put('fut','budu fut.pf'); put('inf','inf.proc inf.once'); put('imp','imp.do imp.dont');
 put('dat','dat.m dat.f dat.pron dat.pl dat.pl.adj'); put('who','nrav.who nado nuzhen.dat udalos prishlos age.who'); put('agree','nrav nrav.verb'); put('k','k');
@@ -92,6 +98,7 @@ put('pa','pa.pres pa.past'); put('pp','pp.pres pp.past short short.long part101 
 TAGS['9:skolko'] = '';      // lesson 9 drills много and мало as adverbs, with no noun after them
 TAGS['24:put'] = 'putv'; TAGS['35:put'] = '';      // the same key: положить / поставить in lesson 24, the noun путь in lesson 35
 TAGS['22:zhen'] = '';      // lesson 22's zhen is женат / замужем, the short forms, not the verbs
+TAGS['30:ot'] = '';      // lesson 30's ot mixes лекарство от (genitive), болеть чем (instrumental) and жаловаться на (accusative): no one pair fits
 export const examplePair = (tag, n) => EX[(n != null && (n + ':' + tag) in TAGS) ? TAGS[n + ':' + tag] : TAGS[tag]] || null;
 
 const common = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return i; };

@@ -1,7 +1,7 @@
 [cause] Авария произошла не из-за скорости: оба водителя ехали медленно. Просто один из них смотрел в телефон и не заметил красный свет.
 = The accident was not caused by speed: both drivers were going slowly. One of them was simply looking at his phone and did not notice the red light.
 ? What caused the accident?
-+ One driver, busy with his phone, went through a red light.
++ A driver on his phone ran a red light.
 ~ One of the drivers was not paying attention.
 - Both drivers were going too fast.
 x The traffic light at the intersection was out of order that morning.
@@ -12,7 +12,7 @@ x The traffic light at the intersection was out of order that morning.
 ? How long does the journey take on a Friday evening?
 + About four hours.
 ~ Much longer than usual.
-- Two hours.
+- Two hours, as on other days.
 x One hour.
 ! «В два раза больше» doubles the usual two hours. Two hours is the ordinary time.
 
@@ -40,7 +40,7 @@ x Five hundred rubles for every hour of driving.
 + An unusual noise, before any warning light.
 ~ Something went wrong with the car while he was driving.
 - A red warning light.
-x The arrival of the tow truck.
+x The arrival of the tow truck two hours later.
 ! «Сначала… потом…» puts the noise first and the light second. The tow truck came last of all.
 
 [tone] — Ты опять опоздал на час! — Я не виноват, на мосту была авария. — Странно. На прошлой неделе тоже была авария, и тоже на мосту.
@@ -64,10 +64,10 @@ x It has been sold.
 [infer] Дочь получила права месяц назад. Отец даёт ей машину, но каждый раз стоит у окна, пока она не вернётся. Мать говорит: «Ты сам учил её водить. Кому ты не доверяешь — ей или себе?»
 = Their daughter got her license a month ago. Her father lends her the car, but every time he stands at the window until she comes back. Her mother says: "You taught her to drive yourself. Whom don't you trust: her or yourself?"
 ? What is the mother's point?
-+ If he does not trust her driving, he doubts his own teaching.
++ He may really be doubting his own teaching.
 ~ He watches from the window while she drives.
 - She herself does not trust their daughter's driving and shares his worry.
-x The father should stop lending the car.
+x The father should simply stop lending her the car.
 ! The question «ей или себе?» turns his worry back on him: he was the teacher. She is teasing, not sharing the fear.
 
 [main] Камеры на дорогах многие считают способом собирать деньги. Однако там, где их поставили, число аварий за год стало меньше на треть. Водители не стали лучше — они просто осторо'жнее там, где на них смотрят.
@@ -84,11 +84,11 @@ x Cameras have turned people into better drivers.
 ? Who was injured?
 + Two people who were on the bus.
 ~ People in one of the two vehicles.
-- The driver of the truck.
+- The driver of the truck that hit the bus.
 x Nobody.
 ! «Водитель грузовика не пострадал, а из автобуса двух человек увезли в больницу»: the contrast is between the truck and the bus.
 
-[purpose] Уважаемые водители! С 1 по 10 августа улица Лесная закрыта на ремонт. Объезд — по улице Садовой. Автобусы № 3 и № 7 временно идут по другому маршруту.
+[purpose] Уважаемые водители! С первого по десятое августа улица Лесная закрыта на ремонт. Объезд — по улице Садовой. Автобусы номер три и номер семь временно идут по другому маршруту.
 = Dear drivers! From August 1 to 10 Lesnaya Street is closed for repairs. The detour is along Sadovaya Street. Buses No. 3 and No. 7 are temporarily following another route.
 ? What is the notice for?
 + To tell drivers and bus passengers how to get around a ten-day closure.

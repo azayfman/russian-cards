@@ -13,7 +13,7 @@ x At a quarter to nine.
 + Seven.
 ~ More than five.
 - Five.
-x Three.
+x Three, one for each day of the search.
 ! Five were brought out and «ещё двоих» are being sought: seven in all. Three is the number of days.
 
 [detail] По предварительным данным, ураган повредил около двухсот домов. Без электричества остаются шесть населённых пунктов. Погибших нет.
@@ -58,7 +58,7 @@ x In the morning.
 + Moved and grateful.
 ~ Warm.
 - Bitter: the neighbors came only when it was almost too late.
-x Indifferent.
+x Indifferent: it is just a report.
 ! «Никогда не забуду… этих людей» is gratitude, and a night of work by near strangers is its reason. Nothing says the help came late.
 
 [vocab] Сотни людей остались без крова, и их разместили в школах и спортивных залах.
@@ -84,24 +84,24 @@ x Floods no longer do any damage.
 ? What do the last words tell us?
 + Every one of the four survived.
 ~ The four have stayed in touch.
-- Only some of the four survived.
+- Only some of the four came out alive.
 x The four meet once a month.
 ! «Все четверо» repeats the number from the first sentence: nobody was lost. The meetings are yearly.
 
-[detail] Внимание! В связи со штормовым предупреждением занятия в школах 15 ноября отменяются. Детские сады работают в обычном режиме. Просим без необходимости не выходить на улицу.
+[detail] Внимание! В связи со штормовым предупреждением занятия в школах пятнадцатого ноября отменяются. Детские сады работают в обычном режиме. Просим без необходимости не выходить на улицу.
 = Attention! In connection with the storm warning, school classes on November 15 are canceled. Kindergartens are working as usual. Please do not go outside unless necessary.
 ? What does the notice say about kindergartens?
 + They are open as on any other day.
 ~ They are not affected by the cancellation.
-- They are closed, like the schools.
-x They open two hours later.
+- They are closed, just like the schools.
+x They open two hours later than usual.
 ! «В обычном режиме» means business as usual. Only school classes are canceled.
 
 [cause] Электроснабжение восстановили только на третьи сутки. Ремонтники объясняют: линию можно было починить и за день, но к ней нельзя было подъехать из-за упавших деревьев.
 = The power supply was restored only on the third day. The repair crews explain: the line could have been mended in a day, but it could not be reached because of fallen trees.
 ? Why did the repair take so long?
 + Fallen trees kept the crews from reaching the line.
-~ The crews could not get to work at once.
+~ The crews could not get to work on the line at once.
 - The line was too badly damaged to be mended in a single day.
 x The crews had no equipment.
 ! «Можно было починить и за день, но…» says the repair itself was short; the access was the obstacle.

@@ -1,10 +1,10 @@
 [infer] Вчера я читал эту книгу весь вечер, но не прочитал её. Завтра буду читать снова.
 = Yesterday I read this book all evening, but did not finish it. Tomorrow I will keep reading.
 ? What do we learn about the book?
-+ He spent the evening on it and still has not finished it.
++ He read all evening and has not finished it.
 ~ He is in the middle of it.
 - He finished it yesterday evening and has started another one.
-x He has not opened it yet.
+x He has not opened it yet, but means to tomorrow.
 ! «Читал» is the process, «не прочитал» the missing result; «завтра буду читать снова» confirms there is more to read.
 
 [detail] Мама уже приготовила суп, а папа ещё готовит салат.
@@ -20,7 +20,7 @@ x Both dishes.
 = In January Ivan worked in Moscow, and in March he will work in Kyiv. It is February now, and he is resting at home.
 ? Where is Ivan now?
 + At home, between the two jobs.
-~ Neither in Moscow nor in Kyiv.
+~ Neither in Moscow nor in Kyiv now.
 - In Moscow.
 x In Kyiv.
 ! Moscow is the past («работал»), Kyiv the future («будет работать»); «сейчас… дома».
@@ -28,7 +28,7 @@ x In Kyiv.
 [cause] Обычно я встаю в семь, но сегодня встал в девять: сегодня воскресенье.
 = I usually get up at seven, but today I got up at nine: today is Sunday.
 ? Why did the speaker get up late today?
-+ It is Sunday, so there is no need to get up early.
++ It is Sunday.
 ~ Today is not an ordinary day.
 - He was ill.
 x He always gets up at nine, on weekdays and on weekends.
@@ -67,13 +67,13 @@ x He has not started the letter.
 + Rest.
 ~ Not work.
 - Translate a book.
-x Work.
+x Work, as in May.
 ! «В июне — отдыхать». Work comes in May and the translation in July.
 
 [cause] Сегодня я не завтракал: я встал поздно, и сразу пора было на работу.
 = I did not have breakfast today: I got up late, and it was time to go to work at once.
 ? Why did the speaker skip breakfast?
-+ He got up late and had no time.
++ He got up late.
 ~ The morning was short for him.
 - He does not like breakfast.
 x He had breakfast at work.
@@ -85,5 +85,5 @@ x He had breakfast at work.
 + At three.
 ~ Later than usual.
 - At one.
-x At seven.
+x At seven, with dinner.
 ! «Но сегодня я пообедаю поздно, в три». One is the usual time, and seven is dinner.

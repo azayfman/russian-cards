@@ -12,7 +12,7 @@
 Этот путь {длиннее|длинный}, но красивее. = This way is longer but more beautiful.
 Зимой дни {короче|короткий}, чем летом. = In winter the days are shorter than in summer.
 Эта сумка {легче|лёгкий}, чем та. = This bag is lighter than that one.
-Сказать {проще|простой}, чем сделать. = It is easier to say than to do.
+Сказать {проще|простой}, чем сделать. = Easier said than done.
 Он стал {богаче|богатый}, но не счастливее. = He became richer, but no happier.
 Наш сосед {беднее|бедный}, чем мы думали. = Our neighbor is poorer than we thought.
 Мой брат {сильнее|сильный}, чем я. = My brother is stronger than I am.
@@ -32,7 +32,7 @@
 Погода стала ещё {хуже|плохой}. = The weather has become even worse.
 Эта монета гораздо {старше|старый|старая, старой, старейшая}, чем та. = This coin is much older than that one.
 Жить в деревне {спокойнее|спокойный|спокойный, спокойно, спокойная}, чем в городе. = Life in the country is calmer than in town.
-Он {умнее|умный}, чем кажется. = He is cleverer than he seems.
+Он {умнее|умный}, чем кажется. = He is smarter than he seems.
 Этот фильм {скучнее|скучный}, чем книга. = This film is duller than the book.
 Его новая работа {важнее|важный}, чем старая. = His new job is more important than the old one.
 
@@ -41,7 +41,7 @@
 Она моложе {мужа|муж}. = She is younger than her husband.
 Сын уже выше {отца|отец}. = The son is already taller than his father.
 Москва больше {Казани|Казань|Казань, Казанью, Каза'нях}. = Moscow is bigger than Kazan.
-Ты умнее {брата|брат}. = You are cleverer than your brother.
+Ты умнее {брата|брат}. = You are smarter than your brother.
 Эта девочка младше {сестры|сестра}. = This girl is younger than her sister.
 Он сильнее {тебя|ты}. = He is stronger than you.
 Здоровье дороже {золота|золото}. = Health is worth more than gold.
@@ -54,7 +54,7 @@
 Я старше {его|он} на три года. = I am three years older than him.
 Она выше {её|она} на голову. = She is a head taller than her.
 Дочь красивее {матери|мать}. = The daughter is more beautiful than her mother.
-Эта прогулка длиннее {похода|поход}. = This walk is longer than the trek.
+Этот поход намного длиннее {прогулки|прогулка}. = This trek is much longer than a walk.
 Они моложе {нас|мы} на десять лет. = They are ten years younger than us.
 Нет ничего важнее {семьи|семья}. = There is nothing more important than family.
 
@@ -262,7 +262,7 @@
 Вместо {поезда|поезд} мы поехали на автобусе. = Instead of the train we took a bus.
 Вместо {сестры|сестра} пришла её подруга. = Instead of my sister, her friend came.
 
-# uvlek | Увлекаться + instrumental | What you are keen on stands in the instrumental: {увлекаться музыкой}, {спортом}, {охотой}.
+# uvlek | Увлекаться + instrumental | What you are into stands in the instrumental: {увлекаться музыкой}, {спортом}, {охотой}.
 Мой брат увлекается {музыкой|музыка}. = My brother is really into music.
 Она увлекается {спортом|спорт}. = She is really into sports.
 Отец увлекается {охотой|охота}. = Father is really into hunting.

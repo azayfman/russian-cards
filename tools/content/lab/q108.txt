@@ -1,7 +1,7 @@
 [infer] На выставку пришло сто тысяч человек. Судя по фотографиям в сети', большинство из них стояли к картинам спиной.
 = A hundred thousand people came to the exhibition. Judging by the photographs online, most of them stood with their backs to the pictures.
 ? What does the second sentence suggest?
-+ Many came to photograph themselves in front of the paintings, not to look at them.
++ Many came to take selfies, not to see the art.
 ~ The visitors paid little attention to the paintings.
 - The paintings were hung on the wrong walls, and visitors could not see them properly.
 x Hardly anyone visited the exhibition.
@@ -38,9 +38,9 @@ x Move to Siberia for good.
 = The film was four years in the making. The shooting itself took half a year; all the rest of the time went on looking for money.
 ? How long was spent looking for money?
 + Three and a half years.
-~ Most of the four years.
+~ Most of the four years, at least.
 - Half a year, and no more than that.
-x Four years.
+x Four years, from start to finish.
 ! Four years less half a year of shooting leaves three and a half. Half a year is the shooting.
 
 [main] Говорят, что молодёжь перестала читать. На самом деле она читает больше, чем когда-либо, только не книги, а тексты на экране. Вопрос не в том, читают ли, а в том, что именно и как долго без перерыва.
@@ -65,7 +65,7 @@ x The full price for admission.
 = In his lifetime the artist sold one painting: to his own brother. Today a museum bears his name, and the line for it forms from the morning.
 ? What does the contrast show?
 + Recognition came to him only after his death.
-~ His fame today is far greater than it was.
+~ His fame today is far greater than it ever was.
 - He was famous and wealthy during his lifetime.
 x His brother founded the museum.
 ! One sale, and that to a brother, against a museum with a line: fame arrived too late for him to see it.

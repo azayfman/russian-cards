@@ -20,9 +20,9 @@ x The store has no boots at all.
 = The store is open on Tuesday, Wednesday and Thursday. On Monday and on Sunday it is closed.
 ? On which days is the store said to be closed?
 + On Monday and on Sunday.
-~ On two days of the week.
+~ On two days of the week only.
 - On Tuesday and on Thursday.
-x On Wednesday.
+x On Wednesday, the middle of the week.
 ! «В понедельник и в воскресенье он закрыт». Tuesday, Wednesday and Thursday are working days.
 
 [cause] Анна покупает голубое платье. Красное платье тоже красивое, но очень дорогое.
@@ -57,7 +57,7 @@ x Both.
 ? Which coat does the customer want to see?
 + The brown one.
 ~ An overcoat.
-- The green one.
+- The green one, in the window.
 x A sports coat.
 ! «Зелёное? — Нет, коричневое». The coat is a «пальто», not a «пиджак».
 
@@ -83,7 +83,7 @@ x Eighteen dollars.
 = "What color is your dress?" "Light blue." "And the shoes?" "The shoes are white."
 ? What color is the dress?
 + Light blue.
-~ Not white.
+~ Not white, like the shoes.
 - White.
 x Yellow.
 ! «Какого цвета…? — Голубого»: the answer keeps the form of the question. White is the color of the shoes.

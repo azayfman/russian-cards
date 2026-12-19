@@ -2,7 +2,7 @@
 = The criminal is a man of medium height, about forty, with short dark hair. He has no mustache or beard; on his left cheek there is a scar.
 ? Which detail would pick him out most surely?
 + The scar on his left cheek.
-~ His short dark hair.
+~ His short dark hair and his age.
 - His mustache.
 x His great height and broad shoulders.
 ! Medium height and short dark hair fit thousands of men; a scar on one cheek does not. He has no mustache, and he is not tall.
@@ -19,7 +19,7 @@ x Twenty-nine.
 [ref] Я встретил Игоря и его брата, которого не видел десять лет. Он совсем не изменился.
 = I met Igor and his brother, whom I had not seen for ten years. He has not changed at all.
 ? Who has not changed?
-+ Igor's brother, the one not seen for ten years.
++ Igor's brother.
 ~ Someone the speaker knew from before.
 - Igor.
 x The speaker himself, as everyone keeps telling him.
@@ -67,7 +67,7 @@ x They do not look like each other at all, and nobody mixes them up.
 + Looks, appears.
 ~ Is shown.
 - Is looking at something.
-x Remembers.
+x Remembers his youth.
 ! «Выглядеть» is how someone appears to others, here with «молодо». He is shown in the photo, but that is not what the verb says; looking at something is «смотреть».
 
 [infer] Сегодня тридцатое апреля. Отпуск у Виктора начинается третьего мая, а у его жены — только десятого.
@@ -79,7 +79,7 @@ x Remembers.
 x His wife's vacation begins first.
 ! From April 30 to May 3 is three days; from the third to the tenth is a week. «Начинается» looks ahead, not back.
 
-[purpose] Внимание! Полиция ищет мужчину 30–35 лет, высокого роста, худого, с рыжей бородой. Если вы видели этого человека, позвоните по телефону 102.
+[purpose] Внимание! Полиция ищет мужчину тридцати — тридцати пяти лет, высокого роста, худого, с рыжей бородой. Если вы видели этого человека, позвоните по телефону сто два.
 = Attention! The police are looking for a man of 30 to 35, tall, thin, with a red beard. If you have seen this person, call 102.
 ? What is this text for?
 + To get the public's help in finding a man, by giving his description.
@@ -94,7 +94,7 @@ x To report that the man has been caught.
 + The city was rebuilt over twenty years.
 ~ Building went on in the city.
 - The city was built there for the very first time.
-x The city was left in ruins.
+x The city was left in ruins and never rebuilt.
 ! «Строили снова» means building again, and «двадцать лет» gives how long it took. The city itself is old.
 
 [infer] — Какой он, твой новый сосед? — Не знаю. Я видел его только со спины: широкие плечи и лысая голова.
@@ -156,7 +156,7 @@ x Complimentary.
 ? What is Igor's hair like at forty?
 + Almost gone.
 ~ Not what it was.
-- Dark.
+- Dark, as it was at twenty.
 x Fair.
 ! «К сорока их почти не осталось». Fair was his childhood, dark his twenties.
 

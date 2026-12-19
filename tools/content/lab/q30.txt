@@ -12,7 +12,7 @@ x The doctor prescribed too short a course.
 ? For how many days will one pack last?
 + Five.
 ~ Less than a week.
-- Ten.
+- Ten days.
 x Fifteen.
 ! Three times two is six tablets a day; thirty divided by six is five. Ten divides by the three doses, fifteen by the two tablets.
 
@@ -21,7 +21,7 @@ x Fifteen.
 ? What is Grandmother unhappy about?
 + The doctor gave her hardly any attention.
 ~ Her visit to the doctor.
-- Her heart is troubling her.
+- Her heart has been troubling her more and more.
 x The doctor prescribed her the wrong medicine.
 ! «Не на сердце, а на то, что…» moves the complaint from her health to the doctor's manner.
 
@@ -30,7 +30,7 @@ x The doctor prescribed her the wrong medicine.
 ? What happens on Friday if the fever has not come down?
 + The doctor extends the sick note.
 ~ The patient sees the doctor again.
-- The doctor closes the sick note.
+- The doctor closes the sick note anyway.
 x The patient goes back to work without a visit.
 ! «Если нет — продлит»: with the fever still there, the note is extended. Closing it is for the other case, and the Friday visit happens either way.
 
@@ -48,7 +48,7 @@ x Indifferent.
 ? What was the first symptom?
 + A sore throat.
 ~ Something he noticed in the morning.
-- A fever.
+- A fever, by lunchtime.
 x A cough.
 ! «Утром… к обеду… вечером» gives the order: throat, temperature, cough.
 
@@ -73,7 +73,7 @@ x She thinks that all doctors are incompetent and that medicine is of no use.
 [main] Врачи советуют одно и то же: больше двигаться, меньше есть сладкого, спать восемь часов. Все это знают. Трудность не в том, чтобы узнать, а в том, чтобы делать.
 = Doctors advise the same thing: move more, eat fewer sweets, sleep eight hours. Everyone knows it. The difficulty lies not in finding out but in doing.
 ? What is the main point?
-+ People already know how to live healthily; the hard part is acting on it.
++ Everyone knows what to do; doing it is hard.
 ~ A healthy way of life is hard to keep up.
 - Doctors advise moving more, eating fewer sweets and sleeping eight hours.
 x Most people simply do not know what doctors advise them to do for a healthy life.
@@ -88,14 +88,14 @@ x Most people simply do not know what doctors advise them to do for a healthy li
 x The mother has the same illness as her son.
 ! «Лечить нужно не его» points at those who smoke. The boy is healthy, so no medicine is called for.
 
-[detail] Объявление в поликлинике: «Анализ крови сдают утром, до еды. Воду пить можно. Результат будет готов на следующий день после 14:00».
+[detail] Объявление в поликлинике: «Анализ крови сдают утром, до еды. Воду пить можно. Результат будет готов на следующий день после четырнадцати часов».
 = A notice at the clinic: "Blood tests are done in the morning, before eating. Water may be drunk. The result will be ready the following day after 14:00."
 ? Someone gives blood on Monday morning. When can he pick up the result?
 + On Tuesday, from two in the afternoon.
 ~ On the following day.
 - On Monday afternoon, at any time after two o'clock.
 x On Tuesday morning.
-! «На следующий день после 14:00» means the next day and not before two. Monday afternoon and Tuesday morning are both too early.
+! «На следующий день после четырнадцати часов» means the next day and not before two. Monday afternoon and Tuesday morning are both too early.
 
 [cause] Грипп в этом году пришёл раньше обычного. Школы закрыли не потому, что болело много детей, а потому, что заболела половина учителей.
 = The flu came earlier than usual this year. The schools were closed not because many children were ill but because half the teachers had fallen ill.

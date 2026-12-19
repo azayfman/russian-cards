@@ -35,7 +35,7 @@ T=evidence().cards[a.id].write[5]; track(a,'write',true); ok(evidence().cards[a.
 ok(weaknesses('write',[a],true).length===0,'not due again until two days later');
 T=evidence().cards[a.id].write[5]+MIN; track(a,'write',true); ok(weaknesses('write',[a]).length===0,'three spaced successes clear it');
 track(b,'read',false,{context:'Blitz'}); T+=20*MIN; track(b,'read',true,{context:'Blitz'}); track(b,'read',true,{context:'Match'});
-ok(evidence().cards[b.id].read[4]===0 && evidence().cards[b.id].read[0]===2,'Blitz and Match answers count as attempts, never toward the run');
+ok(evidence().cards[b.id].read[4]===0 && evidence().cards[b.id].read[0]===0 && evidence().cards[b.id].read[1]===1,'a Blitz miss counts; Blitz and Match right answers leave the row as it was (mode-match-blitz#1)');
 
 // ----- which skill an answer shows (pedagogy#v1, drills-words#4, coach#1)
 const sk=(mode,cur,extra={})=>skillFor({mode,cur,opts:{},...extra},a);
