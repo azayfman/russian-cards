@@ -155,13 +155,20 @@ const on = (m, x) => { session.startSession(m, null, { lesson: x.n }); session.M
 { let streams = [], release = null; const mkStream = () => { const t = { live: true, stop() { t.live = false; } }; const st = { getTracks: () => [t], t }; streams.push(st); return st; };
   Object.defineProperty(globalThis, 'navigator', { value: { mediaDevices: { getUserMedia: () => new Promise(r => { release = () => r(mkStream()); }) } }, configurable: true });
   globalThis.Audio = class { play() { setTimeout(() => this.onended && this.onended(), 0); return Promise.resolve(); } pause() { } };
-  globalThis.MediaRecorder = class { constructor(st) { this.stream = st; this.state = 'inactive'; } start() { this.state = 'recording'; } stop() { if (this.state === 'inactive') return; this.state = 'inactive'; setTimeout(() => this.onstop && this.onstop(), 0); } static isTypeSupported() { return false; } };
+  let captured=false;
+  globalThis.MediaRecorder = class { constructor(st) { this.stream = st; this.state = 'inactive'; } start() { this.state = 'recording'; } stop() { if (this.state === 'inactive') return; this.state = 'inactive'; setTimeout(() => {
+      if (captured) this.ondataavailable?.({data:new Blob(['synthetic recorded sample'])});
+      this.onstop?.();
+    }, 0); } static isTypeSupported() { return false; } };
   const tick = ms => new Promise(r => setTimeout(r, ms)), c = card('книга'), c2 = card('машина');
   session.startSession('speak', [c, c2]); dr.recToggle(); dr.recToggle(); release(); await tick(10); ok(streams.length === 1, 'a second tap while the microphone starts opens no second stream');
   dr.recToggle(); await tick(10); ok(!streams[0].t.live, 'the tap that stops the take turns the microphone off'); dr.speakGrade(3); close();
   streams = []; session.startSession('speak', [c, c2]); dr.recToggle(); close(); release(); await tick(10); ok(streams.length === 1 && !streams[0].t.live, 'closing the trainer while the microphone starts turns it off when it arrives');
   streams = []; session.startSession('speak', [c, c2, card('стол')]); ok(!cur().blob, 'no take yet'); dr.speakGrade(3); ok(!cur().done && session.SES.right === 0, '«Sounds right» does nothing before a take'); dr.speakGrade(0); ok(session.SES.right + session.SES.wrong === 0 && cur().base === c2, 'Skip moves on and counts nothing');
-  dr.recToggle(); release(); await tick(10); dr.recToggle(); await tick(20); ok(cur().blob, 'a take to compare'); dr.speakGrade(3); ok(session.SES.right === 1, 'then it can be graded');
+  dr.recToggle(); release(); await tick(10); dr.recToggle(); await tick(20);
+  dr.speakGrade(3); ok(!cur().blob && !cur().done && session.SES.right===0,'empty recorder output cannot be graded');
+  captured=true;
+  dr.recToggle(); release(); await tick(10); dr.recToggle(); await tick(20); ok(cur().blob?.size>0, 'a take to compare'); dr.speakGrade(3); ok(session.SES.right === 1, 'then it can be graded');
   dr.recToggle(); release(); await tick(10); ok(streams.at(-1).t.live, 'recording the next word'); session.quitSession(); ok(session.SES.fin, 'the summary shows'); await tick(400); ok(!streams.at(-1).t.live, 'the summary stops a take in progress'); close(); }
 
 console.log(`trainers: all ${n} checks passed`);

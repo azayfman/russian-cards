@@ -1,3 +1,4 @@
+import { form } from './numbers.js';
 import { META, save, S } from './store.js';
 import { esc, plain, ruH } from './util.js';
 
@@ -29,11 +30,27 @@ export const sentenceKey = t => plain(t).toLowerCase().replace(/[^а-яёa-z0-9]
 export const hintKind = h => !h ? '' : / \/ /.test(h) ? 'pair' : /[A-Za-z0-9→≈]/.test(h) ? 'mean' : 'lemma';
 
 // Two sentences that show a grammar point. Each point names its pair explicitly: a prefix match gave 'gender' the genitive and 'dates' the dative.
+// Use the same noun forms as the Numbers trainer. The last two digits matter
+// even when the last digit by itself would suggest another case.
+const countRule='When counting, check the last two digits first. Endings 11–14 take the genitive plural. Otherwise use nominative singular after 1, genitive singular after 2–4 and genitive plural after 0 or 5–9.';
+const countNouns={
+  chas:['час','часа́','часо́в'], money:['рубль','рубля́','рубле́й'], 'age.let':['год','го́да','лет'],
+  raz:['раз','ра́за','раз'], num109:['проце́нт','проце́нта','проце́нтов'], num24:['кни́га','кни́ги','книг'], num5:['дом','до́ма','домо́в']
+};
+const countNotes={
+  money:' The same pattern gives {копе́йка}, {копе́йки}, {копе́ек}.',
+  raz:' Also {мно́го раз}, {ско́лько раз}.',
+  num5:' Compare {пять челове́к} with {мно́го люде́й}.',
+  num109:' Compare {полтора́ проце́нта}, {в два ра́за}, {в пять раз}.'
+};
 const EX = {
   place:['Где? With в or на, location takes the prepositional. Куда? A destination takes the accusative with в or на, or the dative with к.','Мы живём в большо́м го́роде.','Мы е́дем в большо́й го́род.'],
   net:['Есть introduces what is present. Нет requires the genitive of what is absent.','У меня́ есть су́мка.','У меня́ нет су́мки.'],
   amount:['After много, мало, несколько and сколько a noun takes the genitive: plural if you can count it, singular if you cannot.','У нас мно́го книг.','У нас ма́ло вре́мени.'],
-  num:['When counting, use nominative singular after a final 1, genitive singular after 2–4, and genitive plural after 0 or 5–9. Endings 11–14 always take genitive plural.','Сейча́с два часа́.','Сейча́с пять часо́в.'],
+  num:[countRule,'Сейча́с два часа́.','Сейча́с пять часо́в.'],
+  half:['Полтора with masculine and neuter nouns and полторы with feminine nouns take the genitive singular when counting.','Я ждал полтора́ часа́.','Она́ ждала́ полторы́ неде́ли.'],
+  locative:['For location, some masculine nouns take a stressed -у or -ю after в or на. A destination still takes the accusative.','Мы гуля́ем в лесу́.','Мы идём в лес.'],
+  move:['Где? For location behind or under something, use за or под with the instrumental. Куда? For movement to that position, use the accusative.','Ко́шка спит под столо́м.','Ко́шка пры́гнула под стол.'],
   part:['After a container or a measure (стакан, бутылка, пачка) the contents take the genitive.','Я пью молоко́.','Я хочу́ стака́н молока́.'],
   of:['Of what, or whose: the second noun takes the genitive.','Э́то ро́та.','Э́то команди́р ро́ты.'],
   genprep:['After до, после, из, от, у, около, без and для the noun takes the genitive.','Э́то рабо́та.','По́сле рабо́ты я иду́ домо́й.'],
@@ -77,10 +94,11 @@ const EX = {
 };
 const TAGS = {};
 const put = (pair, keys) => keys.split(' ').forEach(k => TAGS[k] = pair);
-put('place','prep prep6 prep14 prep.mil prep.food kuda.gde gde kuda gde.kuda kuda3 vna adj.prep place13 loc.u rooms put.acc storony otpusk gosti');
+put('place','prep prep6 prep14 prep.mil prep.food kuda.gde gde kuda gde.kuda kuda3 vna adj.prep place13 rooms put.acc storony otpusk gosti');
 put('net','net netpron netpast upron u.est est8');
 put('amount','skolko amount gp.ov gp.ej gp.zero gp.adj gp37 gp.mil gp101 gp102 gp103 gp104 gp105 gp106 gp107 gp108 gp109 coll.gen');
-put('num','num24 num5 chas age.let raz money poltora.n num109');
+put('num',Object.keys(countNouns).join(' '));
+put('half','poltora.n'); put('locative','loc.u'); put('move','24:kuda.gde');
 put('part','part'); put('of','gen.of');
 put('genprep','gen.do gen.posle gen.iz gen.prep iz s ot u u.okolo bez.dlya vmesto near vokrug');      // u: у + genitive, who has it
 put('asp','asp.past asp16 asp.dur asp.za asp.once asp21 asp22 asp23 asp26 asp27 asp29 asp30 asp32 asp33 asp34 asp35 asp37 asp38 asp101 asp102 asp103 asp104 asp105 asp106 asp107 asp108 asp109 when.asp came.asp bring.asp pref.asp');
@@ -100,6 +118,20 @@ TAGS['24:put'] = 'putv'; TAGS['35:put'] = '';      // the same key: положи
 TAGS['22:zhen'] = '';      // lesson 22's zhen is женат / замужем, the short forms, not the verbs
 TAGS['30:ot'] = '';      // lesson 30's ot mixes лекарство от (genitive), болеть чем (instrumental) and жаловаться на (accusative): no one pair fits
 export const examplePair = (tag, n) => EX[(n != null && (n + ':' + tag) in TAGS) ? TAGS[n + ':' + tag] : TAGS[tag]] || null;
+
+// The exercise and translation views share this explanation, including the
+// lesson-specific distinction between в/на (L9) and за/под (L24).
+export function studyRule(tag,n,lessonRule) {
+  if (Object.hasOwn(countNouns,tag)) {
+    const examples=[21,22,25,112].map(i=>`{${i} ${form(i,...countNouns[tag])}}`);
+    return countRule+' '+examples.join(', ')+'.'+(countNotes[tag]||'');
+  }
+  if (['gde.kuda','kuda.gde'].includes(tag)) {
+    const [rule,a,b]=examplePair(tag,n);
+    return `${rule} {${a}} {${b}}`;
+  }
+  return lessonRule;
+}
 
 const common = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return i; };
 function changes(a,b) {

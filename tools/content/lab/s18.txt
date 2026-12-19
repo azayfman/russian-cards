@@ -1,4 +1,4 @@
-# num24 | Two, three, four | After 2, 3 and 4 (and 22, 33, 54…) the noun stands in the genitive singular, not the plural: {два рубля}, {три куртки}, {четыре часа}. From five on it takes the genitive plural: {пять рублей}, {пять часов}.
+# num24 | Two, three, four | After 2, 3 and 4 (and 22, 33, 54…) the noun stands in the genitive singular, not the plural: {два рубля}, {три куртки}, {четыре часа}. Endings 11–14, 0 and 5–9 take the genitive plural: {пять рублей}, {пять часов}.
 В этой куртке три {кармана|карман|карманы, карманов, карман}. = This jacket has three pockets.
 Вчера сестра купила две {сумки|сумка}. = Yesterday my sister bought two bags.
 У Антона два {брата|брат|братья, братьев, брат}. = Anton has two brothers.

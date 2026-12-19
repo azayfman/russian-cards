@@ -9,20 +9,39 @@ export function pace(kind) {
   if (!a || a.n<3 || !(a.avg>0)) return d;
   return Math.min(d*2.5, Math.max(d*.55,a.avg));
 }
-let clock;
+let clock, layer;
+const now=()=>globalThis.performance?.now?.() ?? Date.now();
+function paused() {
+  return clock.hold || document.hidden || layer==='#modal' ||
+    (layer==='#sheet' && clock.step.k!=='reply');
+}
+function update() {
+  if (!clock) return;
+  const at=now();
+  if (clock.from!=null) clock.ms+=Math.max(0,at-clock.from);
+  clock.from=paused() ? null : at;
+}
 export function timeStep(step) {
-  if (step && typeof step==='object') clock={ step, from:Date.now() };
+  if (!step || typeof step!=='object') return;
+  if (clock?.step===step) return update();
+  clock={step,ms:0};
+  update();
+}
+export function holdStep(step,hold) {
+  if (!clock || clock.step!==step) return;
+  clock.hold=hold;
+  update();
 }
 if (typeof document!=='undefined') {
-  document.addEventListener('visibilitychange',()=>{ if (clock) clock.from=document.hidden ? null : Date.now(); });
+  document.addEventListener('visibilitychange',update);
+  window.addEventListener('rc-layer',e=>{ layer=e.detail; update(); });
   window.addEventListener('rc-closed',()=>{ clock=null; });
 }
 export function sample(step) {
   if (!clock || clock.step!==step || !META.td) return;
-  const start=clock.from;
-  clock.from=Date.now();
-  if (start==null || document.hidden) return;
-  const seconds=(clock.from-start)/1000;
+  update();
+  const seconds=clock.ms/1000;
+  clock.ms=0;
   if (seconds<.4 || seconds>Math.max(90,DEFAULT[step.k]*2.5)) return;
   const t=META.td, rates=(META.pace??={}), prior=rates[step.k], n=prior?.n||0;
   rates[step.k]={ n:Math.min(1000,n+1), avg:n ? prior.avg+(seconds-prior.avg)/Math.min(n+1,10) : seconds, at:Date.now() };

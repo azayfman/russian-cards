@@ -1,3 +1,4 @@
+import { mergeTrials } from './trial-model.js';
 import { ownsWriter, staleWriter } from './writer.js';
 // Settings, progress and persistence. Everything lives on the device:
 // localStorage holds settings and card schedules (read synchronously at start; schedules a record at a time, see keyed()),
@@ -154,6 +155,8 @@ export function saneMeta(m, own) {
   delete o.frozen; if (isObj(m.frozen)) { o.frozen = {}; for (const d of keysOf(m.frozen)) if (DAY.test(d)) o.frozen[d] = 1; }
   delete o.lastFreezeDay; if (typeof m.lastFreezeDay === 'string' && DAY.test(m.lastFreezeDay)) o.lastFreezeDay = m.lastFreezeDay;
   delete o.tot; if (isObj(m.tot)) { o.tot = {}; for (const k of keysOf(m.tot)) { const v = m.tot[k]; if (num(v)) o.tot[k] = v; else if (isObj(v)) o.tot[k] = nums(v); } }
+  delete o.trials;
+  if (Array.isArray(m.trials)) o.trials=mergeTrials(m.trials);
   delete o.replies;
   if (Array.isArray(m.replies)) o.replies=m.replies.slice(0,200)
     .filter(r=>r && num(r.at) && Number.isInteger(r.n) && r.n>0 && r.n<=109 && typeof r.speaker==='string'

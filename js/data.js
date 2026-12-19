@@ -32,10 +32,16 @@ export const OR_N = 900;                // the lesson number every Dictionary wo
 export const SRC = { or: null };        // set by js/orus.js while Dictionary mode is on: its deck, queue and wrong choices stand in for the course's
 export const live = id => SRC.or ? SRC.or.has(id) : !!CARDS[id];      // a card of the deck being studied: in Dictionary mode its words only
 
-const getJSON = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
+export const getJSON = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
 
-export async function loadData() {
-  const [course, audio] = await Promise.all([getJSON('data/course.json'), getJSON('data/audio.json').catch(() => ({ w: {}, credits: [] }))]);
+// Read the public files in parallel with device recovery. Only index them
+// after recovery, since indexing also includes the learner’s saved cards.
+export const courseFiles = () => Promise.all([
+  getJSON('data/course.json'),
+  getJSON('data/audio.json').catch(() => ({ w: {}, credits: [] }))
+]);
+export async function loadData(files = courseFiles()) {
+  const [course, audio] = await files;
   if (!course || !course.vocab || !course.verbs) throw new Error('bad course data');
   D = course; AUDIO = audio; indexData();
   return D;

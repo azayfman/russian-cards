@@ -1,12 +1,14 @@
+import { KEYBOARD_ACT } from './keyboard.js';
+import { TRIAL_ACT } from './trial.js';
 import { REPLY_ACT } from './production.js';
 import { soundCheck, playPrompt, omitAudio, warmAnswers } from './session.js';
 // Start-up and every tap handler.
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, DAYMS, dstart, plain, fmtN, plural, norm, headword } from './util.js';
 import { ST, S, META, setExamDate, DEF, save, flush, setS, logDay, resetSettings, restoreNewer, storageFailing, storageUse, persist, persisted, MIRROR } from './store.js';
 import { parseBackup, mergeInto, checkRestore, describe, describeHere, hasProgress, fullState, keepUndo, readUndo, undoLast, resetAllProgress } from './backup.js';
-import { D, CARDS, byL, loadData, deckCards, LESSONS, ALL_LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom, loadDict, DICT } from './data.js';
+import { D, CARDS, byL, loadData, courseFiles, deckCards, LESSONS, ALL_LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom, loadDict, DICT } from './data.js';
 import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue, weakFirst, lessonQueue } from './srs.js';
-import { sfx, hap, speak, stopSpeak, actx, ambience, noRuVoice, recUrls } from './audio.js';
+import { sfx, hap, speak, playbackSerial, stopSpeak, actx, ambience, noRuVoice, recUrls } from './audio.js';
 import { useFreezes, streak, celebQ, checkAch } from './game.js';
 import { SES, MODES, hooks, startSession, closeSession, quitSession, finish, flipCard, gradeCard, undo, pick, checkWrite, hint, kbPress, matchTap, blitzAns, testTF, sesMenu, showCeleb, showCur, updStressBtn, afterAnswer, announce, sbody, typeCheck, introNext, undoCore } from './session.js';
 import { DRILLS, prepDrill, prepSentences, stressTap, tileTap, tileBack, genderPick, buildTap, buildBack, recToggle, recPlay, speakGrade } from './drills.js';
@@ -182,7 +184,16 @@ const ACT = {
   dmod(el) { const ls = D.mods[+el.dataset.i][1].filter(n => hasVocab(n)), all = ls.every(n => S.lessons.includes(n)), set = new Set(S.lessons); ls.forEach(n => all ? set.delete(n) : set.add(n)); S.lessons = [...set]; save(); sfx('seg'); hap(); deckUpd(); },
   dtype(el) { S.types[el.dataset.k] = !S.types[el.dataset.k]; save(); sfx(S.types[el.dataset.k] ? 'on' : 'off'); hap(); deckUpd(); }, dstat(el) { S.status = el.dataset.v; save(); sfx('seg'); hap(); deckUpd(); },
   wod() { const W = wodState(), c = CARDS[W.id]; if (!c) return; W.open = !W.open; speak(c.ru, { force: true }); hap(); $('.wod .m').textContent = W.open ? c.en : 'Tap to see what it means'; },
-  say(el) { const b = el.closest('.lbig') || (el.classList.contains('lbig') ? el : null); b && b.classList.add('playing'); speak(el.dataset.say, { force: true, rate: +el.dataset.rate || 1, tts: !!el.dataset.tts }).then(() => b && b.classList.remove('playing')); hap(); },
+  async say(el) {
+    const b=el.closest('.lbig');
+    b?.classList.add('playing'); hap();
+    const job=speak(el.dataset.say,{force:true,rate:+el.dataset.rate||1,tts:!!el.dataset.tts});
+    const token=playbackSerial(); if (b) b._playing=token;
+    const ok=await job;
+    if (b && b._playing===token) b.classList.remove('playing');
+    if (!ok && token===playbackSerial() && el.isConnected && !document.hidden)
+      toast('No audio played',noRuVoice()?'Choose a Russian voice under Settings or download the available recordings.':'Check your sound or connection and try again.','info');
+  },
   // course
   lessonHub(el) { lessonHub(+el.dataset.n); }, grammar(el) { grammarSheet(+el.dataset.n).then(ok => { if (ok === false) toast('No grammar notes for this lesson yet', '', 'info'); }); }, grammarIndex() { grammarIndex(); }, gref(el) { refSheet(el.dataset.id); },
   lStudy(el) { const n = +el.dataset.n, ls = lessonSel(n), q = lessonQueue(ls); closeSheets(); if (q.length) startSession('review', q, { lesson: n, src: () => lessonQueue(ls) }); else { toast('Nothing due in this lesson', 'Here are its cards to look through', 'info'); startSession('cards', deckCards({ lessons: ls, types: { v: true, c: false, f: false } }).filter(awake), { lesson: n }); } },
@@ -200,8 +211,8 @@ const ACT = {
   cstudy(el) { const k = el.dataset.q; let cs; if (k === 'cram') cs = shuffle(deckCards({ lessons: lessonSel(S.cur), types: { v: true, c: false, f: false } }).filter(awake)); else if (k === 'preview') cs = reviewQueue().nw.concat(deckCards().filter(c => stat(c.id) === 'new' && awake(c))).filter((c, i, a) => a.indexOf(c) === i).slice(0, 30); else cs = customQueue(k); if (!cs.length) { toast('Nothing to study there', '', 'info'); sfx('err'); return; } closeSheets(); startSession(k === 'ahead' ? 'review' : 'cards', cs.slice(0, 100), k === 'preview' ? { noSrs: true } : k === 'ahead' ? { src: () => customQueue('ahead').slice(0, 100) } : {}); },
   // session
   quit() { quitSession(); sfx('close'); }, flip() { flipCard(); }, typeCheck() { typeCheck(); }, introGo() { introNext(false); }, introKnow() { introNext(true); }, grade(el) { gradeCard(+el.dataset.g); }, undo() { undo(); },
-  star() { const s = SES, c = s && s.q[s.pos]; if (!c || !CARDS[c.id]) return; const on = !ST.cards[c.id]?.st; patchCard(c.id, { st: on ? 1 : null }); $$('.star', sbody).forEach(b => b.classList.toggle('on', on)); sfx(on ? 'star' : 'tap'); hap(); },
-  qStress() { setS('stress', !S.stress); applySettings(); updStressBtn(); sfx(S.stress ? 'on' : 'off'); hap(); toast(S.stress ? 'Stress marks on' : 'Stress marks off', S.stress ? 'The stressed vowel is marked' : ''); },
+  star() { const s = SES, c = s && s.q[s.pos]; if (!c || !CARDS[c.id]) return; const on = !ST.cards[c.id]?.st; patchCard(c.id, { st: on ? 1 : null }); $$('.star', sbody).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); sfx(on ? 'star' : 'tap'); hap(); },
+  qStress() { setS('stress', !S.stress); updStressBtn(); sfx(S.stress ? 'on' : 'off'); hap(); toast(S.stress ? 'Stress marks on' : 'Stress marks off', S.stress ? 'The stressed vowel is marked' : ''); },
   sesMenu() { sesMenu(); }, restart() { closeSheets(); hooks.restart(); }, endNow() { closeSheets(); quitSession(); },
   again() { const s = SES; if (!s) return; if (s.mode === 'match' && !s.fin) return MODES.match.show(); rerun(s); },
   redo() { const sent = ['cloze', 'build', 'dictation'].includes(SES.mode), cs = [...SES.missed.values()].filter(c => sent ? c && c.t === 's' && c.s : CARDS[c.id]), m = sent ? SES.mode : ['review', 'test', 'blitz', 'match', 'auto'].includes(SES.mode) || MODES[SES.mode].noCards ? 'cards' : SES.mode, { today, src, n, ...o } = SES.opts || {}; closeSession(); if (cs.length) startMode(m, shuffle(cs), o); },      // a preview stays out of the schedule
@@ -212,6 +223,7 @@ const ACT = {
   sy(el) { stressTap(+el.dataset.i); }, tl(el) { tileTap(+el.dataset.i); }, untl(el) { tileBack(+el.dataset.k); }, btl(el) { buildTap(+el.dataset.i); }, unbtl(el) { buildBack(+el.dataset.k); }, gpick(el) { genderPick(el.dataset.g); },
   rec() { recToggle(); }, recPlay() { recPlay(); }, spk(el) { speakGrade(+el.dataset.g); },
   // cards
+  retryExample(el) { return openCard(el.dataset.id,true); },
   card(el) { if (CARDS[el.dataset.id]) openCard(el.dataset.id, false, { dock: !!el.closest('#v-cards') }); },
   cstar(el) { const id = el.dataset.id; patchCard(id, { st: ST.cards[id]?.st ? null : 1 }); sfx('star'); hap(); openCard(id, true); }, csusp(el) { const id = el.dataset.id; patchCard(id, { su: ST.cards[id]?.su ? null : 1 }); sfx('seg'); hap(); openCard(id, true); },
   cflag(el) { const id = el.dataset.id, f = ((ST.cards[id]?.fl || 0) + 1) % FLAGS.length; patchCard(id, { fl: f || null }); sfx('seg'); hap(); openCard(id, true); },
@@ -248,7 +260,11 @@ const ACT = {
   soundCheck(el) { return soundCheck(el.dataset.mode); },
   promptPlay(el) { return playPrompt(SES,SES?.cur,+el.dataset.rate || 1); },
   omitAudio() { omitAudio(); },
-  testVoice() { speak('Здра́вствуйте! Как дела́?', { force: true, tts: true }); if (noRuVoice()) toast('No Russian voice found', 'Add one in Settings → Accessibility → Spoken Content → Voices', 'info'); },
+  async testVoice() {
+    const job=speak('Здра́вствуйте! Как дела́?',{force:true,tts:true}), token=playbackSerial();
+    if (!await job && token===playbackSerial() && !document.hidden)
+      toast('No audio played',noRuVoice()?'Add a Russian voice on this device.':'Check the selected voice and try again.','info');
+  },
   testSounds() { if (S.focusMode) { toast('Focus mode is on', 'It mutes the interface sounds', 'info'); return; } if (!S.sfx) { toast('Sound is off', 'Turn on Sound above', 'info'); return; } if (Date.now() < (ACT.testSounds.until || 0)) return; ACT.testSounds.until = Date.now() + 13 * 520; const seq = ['tap', 'on', 'off', 'flip', 'good', 'easy', 'hard', 'again', 'wrong', 'pop', 'combo', 'ach', 'done']; seq.forEach((n, i) => setTimeout(() => sfx(n, i), i * 520)); },
   audioCredits() { creditsSheet(); },
   markBefore(el) { confirmTap(el, async () => { await keepUndo('Before marking earlier lessons as known'); const ids = earlier(); markKnown(ids, true); toast(plural(ids.length, 'word') + ' marked as known', 'Lessons before ' + lessonLabel(S.cur), 'check'); sfx('done'); }); },
@@ -290,7 +306,7 @@ const ACT = {
   },
 };
 Object.assign(ACT, CONTRAST_ACT, COACH_ACT, LAB_ACT, ICON_ACT, TODAY_ACT);
-Object.assign(ACT, OR_ACT, TR_ACT, REPLY_ACT);
+Object.assign(ACT, OR_ACT, TR_ACT, REPLY_ACT, TRIAL_ACT, KEYBOARD_ACT);
 // Refresh once when a learning step becomes due, even if Study stays open.
 let dueTimer;
 window.addEventListener('rc-next-due', e => {
@@ -349,12 +365,18 @@ document.addEventListener('change', e => {
   else if (t.tagName === 'INPUT' && t.type !== 'range' && t.dataset.k && (t.dataset.k === 'steps' || t.dataset.k === 'relearnSteps')) { const U = { s: 1 / 60, m: 1, h: 60, d: 1440 }, v = t.value.trim().split(/[\s,;]+/).map(x => { const m = /^(\d+(?:\.\d+)?)\s*(s|sec|m|min|h|hr|d|day)?s?$/i.exec(x); return m ? Math.round(+m[1] * U[(m[2] || 'm')[0].toLowerCase()] * 100) / 100 : NaN; }).filter(x => x > 0 && x < 10000).join(' '); if (v) setS(t.dataset.k, v); else toast('Use minutes between spaces', 'For example 1 10, or 1m 10m 1d', 'info'); t.value = S[t.dataset.k]; }
   else if (t.type === 'range' && t.dataset.k === 'rate') ACT.testVoice(); else if (t.type === 'range' && t.dataset.k === 'vol') sfx('good');
 });
-document.addEventListener('focusin', e => { if (SES && e.target.classList && e.target.classList.contains('tin')) SES.kin = e.target; });
+document.addEventListener('focusin', e => {
+  if (SES && e.target.classList?.contains('tin')) {
+    if (SES.kin) delete SES.kin.dataset.activeKey;
+    SES.kin=e.target; SES.kin.dataset.activeKey='1';
+  }
+});
 document.addEventListener('keydown', e => {
   const s = SES, k = e.key, inField = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+  if (e.isComposing) return;
   if (k === 'Escape') { if (!$('#modal').hidden) return ACT.closeModal(); if (sheetOpen()) return closeSheet(); if (s) return quitSession(); return; }
-  if (!s || sheetOpen() || !$('#modal').hidden || e.isComposing) return;
-  if ((k === ' ' || k === 'Enter') && e.target.closest?.('button,a,select,[role=button],[role=switch]')) {
+  if (!s || sheetOpen() || !$('#modal').hidden || e.defaultPrevented) return;
+  if ((k === ' ' || k === 'Enter') && e.target.closest?.('button,a,select,summary,[role=button],[role=switch]')) {
     if (e.repeat) e.preventDefault();
     return;
   }
@@ -411,6 +433,8 @@ function bootFailed(e) {
   $('#v-home').innerHTML = `<div class="empty"><h2>The app could not start</h2><p>${navigator.onLine === false ? 'This phone is offline, and part of the app is not saved on it yet. Connect once to finish setting it up.' : 'Reload to try again. Your progress is still on this phone.'}</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Reload</button><button class="btn s" style="margin-top:8px;flex:none" data-act="export">Save a backup</button><p class="note">${esc(String(e && e.message || e || '').slice(0, 200))}</p></div>`;
 }
 async function boot() {
+  const files=courseFiles();
+  files.catch(()=>{}); // loadData reports this rejection once recovery completes.
   try { initFx($('#bg')); } catch (e) { }
   mediaContext.current=()=>{
     const lessons=D ? lessonSel(S.cur) : [], audio=lessons.flatMap(n=>(byL[n]||[]).flatMap(c=>recUrls(sayOf(c)) || []));
@@ -420,19 +444,21 @@ async function boot() {
   // The paintings this device has. The service worker answers from its cache at once; without it (a first visit) start anyway after
   // a moment, and use the list when it comes.
   const assets = fetch('data/assets.json').then(r => r.ok ? r.json() : null).catch(() => null).then(a => { if (a && a.themes) setAvail(a.themes); if (a && a.ver) window.__VER = a.ver; return a; });
-  const late = await Promise.race([assets.then(() => false), new Promise(r => setTimeout(r, 700, true))]);
+  const [rs,late] = await Promise.all([
+    restoreNewer(),
+    Promise.race([assets.then(() => false), new Promise(r => setTimeout(r, 700, true))])
+  ]);
   if (navigator.serviceWorker && navigator.serviceWorker.controller) fetch('__ver').then(r => r.ok ? r.text() : '').then(v => { if (/^\d{4}\.\d/.test(v)) window.__VER = v; }).catch(() => { });
-  const rs = await restoreNewer();
   try { if (rs.how === 'empty' && rs.parts && rs.parts.tr) trImport(rs.parts.tr, false); } catch (e) { }
   rotate(); applyTheme(true); applySettings(); iconApply(); iconRestore();
   if (late) assets.then(a => { if (a && a.themes && !a.themes.includes(currentTheme().id)) { applyTheme(true); applySettings(); } });
-  try { await loadData(); } catch (e) { window.__rcBoot = 2; $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
+  try { await loadData(files); } catch (e) { window.__rcBoot = 2; $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
   try { registerSW(toast); } catch (e) { }
   try { await orBoot(); } catch (e) { }
   if (!ALL_LESSONS().includes(S.cur)) S.cur = 18; S.lessons = (Array.isArray(S.lessons) ? S.lessons : lessonSel(S.cur)).filter(n => byL[n] || isCustom(n));
   const used = useFreezes(); if (used) celebQ.push({ froze: used, st: streak() });
   let tab = 'home'; try { const t = sessionStorage.getItem('rc-tab'); sessionStorage.removeItem('rc-tab'); if (TABS.includes(t)) tab = t; } catch (e) { }
-  showTab(tab); window.__rcBoot = 2; offlineRow(); warmAnswers(); prepSentences().catch(() => { });
+  showTab(tab); $('#tabs').hidden=false; window.__rcBoot = 2; offlineRow(); warmAnswers(); prepSentences().catch(() => { });
   if (!S.seen && !Object.keys(ST.cards).length) welcome(); else { if (!S.seen) setS('seen', 1); if (celebQ.length) setTimeout(showCeleb, 600); }
   if (S.fxTilt) enableTilt(true).then(ok => { if (ok) return; let tries = 0; const again = () => { if (!$('#ses').hidden || !$('#lab').hidden) return; if (!S.fxTilt || ++tries > 3) return document.removeEventListener('click', again); /* never over an answer: the system prompt waits for a tap outside a session */ enableTilt(true).then(ok2 => { if (ok2) document.removeEventListener('click', again); }); }; document.addEventListener('click', again); });
   // What start-up found in storage: progress brought back from the second copy, or saved data it could not use.

@@ -181,7 +181,7 @@ Each kind of movement has a pair of imperfective verbs. The *one-way* verb is a 
 | 2, 3, 4, 22… | genitive singular | {два рубля'}, {три кни'ги}, {четы'ре часа'} |
 | 5–20, 25–30… | genitive plural | {пять рубле'й}, {де'сять книг}, {шесть часо'в} |
 | {мно'го}, {ма'ло}, {ско'лько}, {не'сколько} | genitive | {мно'го люде'й}, {ма'ло вре'мени} |
-! Only the last word of the number matters: {сто два'дцать оди'н рубль}, but {сто два'дцать два рубля'}.
+! Check for 11–14 first. For example, {112 рубле'й} takes the genitive plural. Otherwise use the final digit, as in {сто два'дцать оди'н рубль}, but {сто два'дцать два рубля'}.
 - {оди'н}, {одна'}, {одно'} and {два} (m., n.), {две} (f.) agree in gender.
 - {полтора'} (m., n.) and {полторы'} (f.) take the genitive singular: {полтора' часа'}.
 - After 2–4 an adjective goes into the genitive plural: {два но'вых стола'}; with feminine nouns the nominative plural is common too: {две но'вые кни'ги}.

@@ -164,7 +164,7 @@
 Я пригласил {всех друзей|все друзья}. = I invited all my friends.
 Мы встретили {наших соседей|наши соседи}. = We met our neighbors.
 
-# num5 | After five and more: genitive plural | After 5–20 and the tens and hundreds, nouns stand in the genitive plural: {пять домов}, {десять дней}, {двадцать градусов}. After numbers {человек} stays: {пять человек}; after {много} it is {людей}.
+# num5 | Genitive plural with numbers | After 5–20 and the tens and hundreds, nouns stand in the genitive plural: {пять домов}, {десять дней}, {двадцать градусов}. After numbers {человек} stays: {пять человек}; after {много} it is {людей}.
 В посёлке пять {магазинов|магазин}. = There are five stores in the settlement.
 Мы шли десять {дней|день}. = We walked for ten days.
 Сегодня тридцать {градусов|градус} жары. = It is thirty degrees today.

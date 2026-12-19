@@ -1,3 +1,4 @@
+import { keypad, enterKey } from './keyboard.js';
 import { audioPaper, testOutcome } from './assessment.js';
 import { voiceInfo } from './audio.js';
 import { knownEnglish } from './lexicon.js';
@@ -7,11 +8,11 @@ import { ST, S, META, save, flush, logDay, logReview, popLog, setS } from './sto
 import { D, CARDS, byL, deckCards, LESSONS, PRON, PSAY, ruOf, sayOf, tense, lessonShort, lessonName, isCustom, verbHome, posName, genderName, hasVocab } from './data.js';
 import { SRC, cardVersion } from './data.js';
 import { evidence, pairKey, track, undoTrack, skillFor, lemmaCard } from './learning.js';
-import { answerStep, sample } from './checkpoint.js';
+import { answerStep, sample, holdStep } from './checkpoint.js';
 import { matchStatus, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown, restoreCard, newLeft, bringBack, reschedule } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice, hasNative } from './audio.js';
 import { addXP, celebQ, streak, checkAch, questEvent, RANKS, insignia, grantFreeze, rankOf, studiedToday } from './game.js';
-import { toast, sheet, closeSheet, modal, closeModal, flash, noMotion, confetti, pulse, burst, sparkAt, tog, seg, sheetHead, dropSheetHandler, lightning } from './ui.js';
+import { stressPressed, toast, sheet, closeSheet, modal, closeModal, flash, noMotion, confetti, pulse, burst, sparkAt, tog, seg, sheetHead, dropSheetHandler, lightning } from './ui.js';
 
 export let SES = null;
 export const MODES = {};
@@ -60,8 +61,14 @@ export function startSession(mode, cards, opts = {}) {
   { const e = $('#ses'); e.style.height = e.style.top = e.style.bottom = ''; }
   $('#ses').hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#combo').hidden = true; updStressBtn(); actx();
   sfx('start'); if (mode !== 'test' && S.timebox > 0) SES.boxEnd = Date.now() + S.timebox * 60000;
-  const tip = { review: [S.tapFlip ? 'Tap the card to turn it, swipe it to answer' : 'Show answer turns the card, a swipe answers it', 'Right if you knew it, left if you did not. Back returns to the card before'], match: ['Tap a Russian tile, then its meaning', 'Each mismatch adds a second'], stress: ['Tap the stressed vowel', 'Listen afterwards to hear it'] }[mode];
-  if (tip && !META.seenTips[mode]) { META.seenTips[mode] = 1; setTimeout(() => toast(tip[0], tip[1], 'bulb'), 900); }
+  const tip = { match: ['Tap a Russian tile, then its meaning', 'Each mismatch adds a second'], stress: ['Tap the stressed vowel', 'Listen afterwards to hear it'] }[mode];
+  if (tip && !META.seenTips[mode]) {
+    const entered=SES;
+    setTimeout(()=>{
+      if (SES!==entered || entered.fin || entered.cleared) return;
+      META.seenTips[mode]=1; toast(tip[0],tip[1],'bulb');
+    },650);
+  }
   MODES[mode].start && MODES[mode].start();
   if (!SES.q.length && !MODES[mode].endless) { const need = MODES[mode].need || 'Nothing to practice here yet'; closeSession(); toast(need, 'Try other lessons in your deck', 'info'); sfx('err'); return false; }
   if (SES.preflight) showSoundCheck(SES); else showCur(); return true;
@@ -232,7 +239,7 @@ function twins() {
 export function faces(c) {
   const st = ST.cards[c.id] || {}, kind = c.k === 2 ? (c.news ? 'news word' : 'come across') : c.t === 'v' ? posName(c.pos) : 'verb';
   const tag = S.tag ? `<span class="tag">${lessonShort(c.n)} · ${kind}</span>` : '';
-  const btns = say => `<div class="cbtns"><button class="star${st.st ? ' on' : ''}" data-act="star" aria-label="Star this card">${ic('star')}</button>${say ? `<button data-act="say" data-say="${esc(say)}" aria-label="Listen">${ic('speaker')}</button>` : ''}</div>`;
+  const btns = say => `<div class="cbtns"><button class="star${st.st ? ' on' : ''}" data-act="star" aria-label="Star this card" aria-pressed="${!!st.st}">${ic('star')}</button>${say ? `<button data-act="say" data-say="${esc(say)}" aria-label="Listen">${ic('speaker')}</button>` : ''}</div>`;
   const note = st.no ? `<div class="cnote">${esc(st.no)}</div>` : '';
   if (c.t === 'v') {
     const X = S.cardExtras, word = X || twins().has(c.id) ? c.ru : plainRu(c.ru), labels = !X && word !== c.ru;      // labels: the entry carried English grammar labels, now shown with the answer
@@ -261,7 +268,7 @@ export function faces(c) {
 function cardHtml(c, stamps) {
   const [f, b] = faces(c), s = SES, tb = c.t === 'c' ? ' tb' : '';
   const sc = S.showState && s.mode === 'review' ? { new: 'new', learning: 'learning', young: 'review', mature: 'review', prior: 'prior knowledge', susp: '' }[stat(c.id)] : '';
-  return `<div class="stackw"><div class="fcw">${S.stackFx && s.q.length - s.pos > 1 ? '<div class="under u2"></div><div class="under"></div>' : ''}<div class="fc in fx-${S.flipAnim}" id="fc" tabindex="0" role="group" aria-roledescription="flashcard">${stamps ? `<span class="stamp y" aria-hidden="true">${S.fourBtn ? 'Good' : 'Got it'}</span><span class="stamp n" aria-hidden="true">${S.fourBtn ? 'Again' : 'Not yet'}</span>${S.fourBtn && S.swipeVert ? '<span class="stamp e" aria-hidden="true">Easy</span><span class="stamp h" aria-hidden="true">Hard</span>' : ''}` : ''}<div class="inner"><div class="face front">${f}${S.cardExtras || c.t !== 'v' ? `<span class="hint">${sc ? sc + (S.tapFlip ? ' · ' : '') : ''}${S.tapFlip ? 'tap to flip' : ''}</span>` : ''}</div><div class="face back${tb}" aria-hidden="true">${b}</div></div></div></div><button data-act="flip" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Turn the card</button></div>`;      // a screen reader hears the front, then the back once it is turned
+  return `<div class="stackw"><div class="fcw">${S.stackFx && s.q.length - s.pos > 1 ? '<div class="under u2"></div><div class="under"></div>' : ''}<div class="fc in fx-${S.flipAnim}" id="fc" tabindex="0" role="group" aria-roledescription="flashcard">${stamps ? `<span class="stamp y" aria-hidden="true">${S.fourBtn ? 'Good' : 'Got it'}</span><span class="stamp n" aria-hidden="true">${S.fourBtn ? 'Again' : 'Not yet'}</span>${S.fourBtn && S.swipeVert ? '<span class="stamp e" aria-hidden="true">Easy</span><span class="stamp h" aria-hidden="true">Hard</span>' : ''}` : ''}<div class="inner"><div class="face front">${f}${S.cardExtras || c.t !== 'v' ? `<span class="hint">${sc ? sc + (S.tapFlip ? ' · ' : '') : ''}${S.tapFlip ? 'tap to flip' : ''}</span>` : ''}</div><div class="face back${tb}" aria-hidden="true" inert>${b}</div></div></div></div>${stamps && S.tapFlip ? '<button class="btn s flip-access" data-act="flip">Turn the card</button>' : ''}</div>`;      // a screen reader hears the front, then the back once it is turned
 }
 const holdBack = c => S.revealFirst || (S.typeInReview && c.t === 'v');
 function fcFoot() {
@@ -269,7 +276,7 @@ function fcFoot() {
   const u = !S.undo ? '' : S.fourBtn ? `<button class="ibtn" data-act="undo" aria-label="Back to the previous card"${can ? '' : ' disabled style="opacity:.35"'}>${ic('undo')}</button>`
     : `<button class="btn s fcback" data-act="undo" aria-label="Back to the previous card"${can ? '' : ' disabled'}>${ic('undo')}<span>Back</span></button>`;
   const tips = (META.seenTips.fcHint | 0) < 15 && (S.tapFlip || S.swipe) ? `<div class="fchint">${[S.tapFlip ? 'tap the card to turn it' : '', S.swipe && (s.flipped || !holdBack(c)) ? 'swipe right if you knew it, left if not' : ''].filter(Boolean).join(' · ')}</div>` : '';
-  if (S.typeInReview && !s.flipped && c.t === 'v') { const ruAns = s.ruSide === 'back'; sfoot.innerHTML = `<div class="frow">${u}<input class="tin${ruAns ? ' ru' : ''}" id="tin" ${tinAttr} enterkeyhint="done" lang="${ruAns ? 'ru' : 'en'}" placeholder="${ruAns ? 'по-русски' : 'in English'}" style="margin:0;flex:1;min-width:0;font-size:18px;padding:12px"><button class="btn p" data-act="typeCheck" style="flex:none">Check</button></div>`; return; }
+  if (S.typeInReview && !s.flipped && c.t === 'v') { const ruAns = s.ruSide === 'back', pad=ruAns && S.kbd; sfoot.innerHTML = `<div class="frow">${u}<input class="tin${ruAns ? ' ru' : ''}" id="tin" ${tinAttr} ${pad?'readonly inputmode="none"':''} enterkeyhint="done" lang="${ruAns ? 'ru' : 'en'}" placeholder="${ruAns ? 'по-русски' : 'in English'}" style="margin:0;flex:1;min-width:0;font-size:18px;padding:12px"><button class="btn p" data-act="typeCheck" style="flex:none">Check</button></div>${pad?kbdHtml():''}`; return; }
   if ((S.revealFirst || !S.tapFlip) && !s.flipped) { sfoot.innerHTML = `${tips}<div class="frow">${u}<button class="btn p" data-act="flip">Show answer</button></div>`; return; }      // with tap-to-turn off, this button is the way to turn the card
   const prev = ST.cards[c.id], lb = g => S.showIvl && S.srs && s.mode === 'review' ? `<small>${ivlLabel(prev, g)}</small>` : '';
   const B = S.fourBtn ? [[1, 'a', 'Again'], [2, 'h', 'Hard'], [3, 'g', 'Good'], [4, 'e', 'Easy']] : [[1, 'a', 'Not yet'], [3, 'g', 'Got it']];
@@ -284,7 +291,10 @@ export function typeCheck() {
 }
 export function flipCard() {
   const s = SES, el = $('#fc'); if (s && s.introShown) return introNext(false); if (!el || s.busy) return; s.flipped = !s.flipped; el.classList.toggle('flip', s.flipped);
-  { const fr = el.querySelector('.face.front'), bk = el.querySelector('.face.back'); if (fr && bk && fr.setAttribute) { fr.setAttribute('aria-hidden', String(s.flipped)); bk.setAttribute('aria-hidden', String(!s.flipped)); if (s.flipped && s.mode !== 'auto') srSay(bk.textContent || ''); } } if (s.mode !== 'auto') { sfx('flip'); hap(); } const c = s.q[s.pos]; clearTimeout(s.limT);      // hands-free turns quietly, under its own speech
+  { const fr = el.querySelector('.face.front'), bk = el.querySelector('.face.back'); if (fr && bk && fr.setAttribute) {
+    if ((s.flipped?fr:bk).contains?.(document.activeElement)) el.focus({preventScroll:true});
+    fr.inert=s.flipped; bk.inert=!s.flipped;
+    fr.setAttribute('aria-hidden', String(s.flipped)); bk.setAttribute('aria-hidden', String(!s.flipped)); if (s.flipped && s.mode !== 'auto') srSay(bk.textContent || ''); } } if (s.mode !== 'auto') { sfx('flip'); hap(); } const c = s.q[s.pos]; clearTimeout(s.limT);      // hands-free turns quietly, under its own speech
   if (S.autoSpeak && s.mode !== 'auto' && s.flipped && s.ruSide === 'back') speak(sayOf(c)); if ((S.revealFirst || S.typeInReview || !S.tapFlip) && s.mode !== 'auto') fcFoot();
 }
 export function gradeCard(g) {
@@ -474,7 +484,7 @@ const EN_BR_RE = new RegExp('\\b(' + Object.keys(EN_BR).join('|') + ')(s?)\\b', 
 const enNorm = (s, nums = true) => { for (const [re, to] of EN_CONTR) s = s.replace(re, to); s = s.replace(EN_BR_RE, (m, w, p) => EN_BR[w.toLowerCase()] + p); if (!nums) return s; return s.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-](one|two|three|four|five|six|seven|eight|nine|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth)\b/gi, (m, t, u) => { const a = EN_T[t.toLowerCase()], b = enNum(u); return /\D/.test(b) ? ordS(a + parseInt(b)) : String(a + +b); }).replace(/\b[a-z]+\b/gi, w => enNum(w) ?? w); };
 // keepYo: compare ё as written (a class test asks for the spelling). words: English number words are not turned into digits.
 export function normA(s, isRu, keepPar, keepYo, words) {
-  const osk = isRu && S.kbd;      // the on-screen keyboard has no capitals and no punctuation: they cannot count against an answer typed there
+  const osk = isRu && S.kbd;      // the first layout uses lowercase letters: they cannot count against an answer typed there
   s = plain(s); if (S.ignoreCase || osk) s = s.toLowerCase(); s = keepPar ? s.replace(/[()\[\]]/g, ' ') : s.replace(/\([^)]*\)|\[[^\]]*\]/g, ' '); if (isRu) s = s.replace(NOTE, ' ');
   s = s.replace(/(^|[^\p{L}])((?:\p{L}\.){2,})/gu, (m, a, b) => a + b.replace(/\./g, '')); if (!isRu) s = enNorm(s, !words);      // U.S.A., Ф.И.О.
   if (S.ignorePunct || osk) s = s.replace(/[.,!?…:;«»"“”'’—–]/g, ' ').replace(/\s-\s/g, ' '); if (isRu && S.yoEqual && !keepYo) s = s.replace(/ё/g, 'е').replace(/Ё/g, 'Е');
@@ -689,12 +699,11 @@ export function diffHtml(you, ans) {
   let i = 0, j = 0, out = ''; while (i < m && j < n) { if (a[i].toLowerCase() === b[j].toLowerCase()) { out += esc(a[i]); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) out += `<del>${esc(a[i++])}</del>`; else { out += `<ins>${esc(b[j++])}</ins>`; } }
   while (i < m) out += `<del>${esc(a[i++])}</del>`; while (j < n) out += `<ins>${esc(b[j++])}</ins>`; return `<span class="diff">${out}</span>`;
 }
-const KB = ['йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбюё'];
-export const kbdHtml = () => `<div class="kbd">${KB.map(r => `<div>${[...r].map(k => `<button data-act="kb" data-k="${k}">${k}</button>`).join('')}</div>`).join('')}<div><button data-act="kb" data-k="-">-</button><button class="wide" data-act="kb" data-k=" ">пробел</button><button class="wide" data-act="kb" data-k="bs" aria-label="Delete">${ic('back')}</button></div></div>`;
+export const kbdHtml = () => keypad('kb');
 export const tinAttr = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
 export function showType(q, head) {
   const s = SES, osk = S.kbd && q.ruAns;
-  if (!$('#tin', sbody) || $('#tin').dataset.osk !== String(!!osk)) sbody.innerHTML = `<div id="wq"></div><input class="tin" id="tin" ${tinAttr} enterkeyhint="done" data-osk="${!!osk}" ${osk ? 'readonly inputmode="none"' : ''}><div id="res"></div>${osk ? kbdHtml() : ''}`;
+  if (osk || !$('#tin', sbody) || $('#tin').dataset.osk !== String(!!osk)) sbody.innerHTML = `<div id="wq"></div><input class="tin" id="tin" ${tinAttr} enterkeyhint="done" data-osk="${!!osk}" ${osk ? 'readonly inputmode="none"' : ''}><div id="res"></div>${osk ? kbdHtml() : ''}`;
   $('#wq').innerHTML = head; const inp = $('#tin'); inp.value = ''; inp.className = 'tin' + (q.ruAns ? ' ru' : ''); inp.lang = q.ruAns ? 'ru' : 'en'; inp.placeholder = q.ruAns ? 'по-русски' : 'in English'; inp.readOnly = !!osk; $('#res').innerHTML = ''; s.kin = inp;
   const test = s.mode === 'test';
   sfoot.innerHTML = `<div class="frow">${S.hints && !test ? `<button class="ibtn" data-act="hint" aria-label="Show a letter">${ic('bulb')}</button>` : ''}<button class="btn s" data-act="skip">${test ? 'Skip' : 'Don’t know'}</button><button class="btn p" data-act="check">${test ? 'Next' : 'Check'}</button></div>`;
@@ -712,6 +721,7 @@ export function checkWrite(giveUp) {
   const shown = r.ok && q.hints > 0 && q.hints * 3 > (q.hintLen || 1); if (shown) r = { ok: false, shown: true };
   q.you = giveUp ? '' : val; q.almost = r.almost;
   if (test) { s.ans[s.pos] = { q, ok: r.ok, you: giveUp ? '' : val }; afterAnswer(q, r.ok, { silent: true, typed: true }); s.ans[s.pos].h = s.hist.at(-1); return; }
+  $('.kbd',sbody)?.remove?.();
   inp.classList.add(r.ok ? (r.almost ? 'al' : 'ok') : 'no'); inp.readOnly = true; const corr = q.ruAns ? ruH(q.ans) : esc(q.ans), wrote = `<small>You wrote: ${diffHtml(val.trim(), diffTo(val, q.ans, q.ruAns))}</small>`;
   $('#res').innerHTML = r.ok ? (r.almost ? `<div class="res al"><b>Almost. Check the spelling</b><span class="ans${q.ruAns ? ' ru' : ''}">${r.syn ? ruH(ruOf(r.syn)) : corr}</span>${r.syn ? '' : wrote}</div>` : `<div class="res ok"><b class="ru">${q.hints ? 'Right, with a hint' : S.praise === false ? 'Right' : ruH(PRAISE[rnd(PRAISE.length)])}</b>${normA(val, q.ruAns) !== normA(q.ans, q.ruAns) || q.ruAns ? `<span class="ans${q.ruAns ? ' ru' : ''}">${corr}</span>` : ''}${r.syn ? '<small>Your word means the same. The card has this one.</small>' : ''}${r.hom ? `<small>That is right for the same word in ${r.hom.n >= 100 ? 'Unit ' + (r.hom.n - 100) : 'Lesson ' + r.hom.n} (“${esc(r.hom.en)}”). This card asks for this meaning.</small>` : ''}</div>`)
     : `<div class="res no"><b>${giveUp ? 'Here it is' : shown ? 'Revealed by the hints' : 'Not quite'}</b><span class="ans${q.ruAns ? ' ru' : ''}">${corr}</span>${giveUp || shown ? '' : wrote}</div>`;
@@ -729,6 +739,7 @@ function checkTable(giveUp) {
   const s = SES, q = s.cur, vb = q.base.vb; let bad = 0; const cells = $$('.cji', sbody);
   if (!giveUp && cells.every(inp => !inp.value.trim())) { try { cells[0] && cells[0].focus(); } catch (e) { } return; }      // Check on an empty table is a stray tap, not an answer
   q.done = true;
+  $('.kbd',sbody)?.remove?.();
   cells.forEach(inp => { const f = vb.np[+inp.dataset.i], ok = !giveUp && normA(inp.value, true) === normA(f, true); inp.classList.add(ok ? 'ok' : 'no'); inp.readOnly = true; if (!ok) { bad++; inp.parentNode.insertAdjacentHTML('beforeend', `<div class="fix ru">${ruH(f)}</div>`); } });
   if (s.mode === 'test') s.ans[s.pos] = { q, ok: !bad, you: '' };
   afterAnswer(q, !bad && !giveUp, { typed: true, xp: 20, stay: bad > 0 });      // one wrong form is a wrong table: the red cell and a green seal would say two things
@@ -741,7 +752,11 @@ export function hint() {
   const t = inp.value; let k = 0; while (k < t.length && k < p.length && norm(t[k]) === norm(p[k])) k++;
   if (k >= p.length) { sfx('err'); return; } q.hints = (q.hints || 0) + 1; q.hintLen = [...p].length; inp.value = p.slice(0, k + 1); sfx('tap'); try { S.kbd && q.ruAns || inp.focus(); } catch (e) { }
 }
-export function kbPress(k) { const s = SES, inp = s.kin && s.kin.isConnected ? s.kin : $('#tin'); if (!inp || (s.cur && s.cur.done)) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else { inp.value += k; sfx('key'); } hap(); }
+export function kbPress(k) {
+  const s=SES;
+  if (!s || s.cur?.done) return;
+  enterKey(s.kin?.isConnected ? s.kin : $('#tin'),k);
+}
 
 // ----- listen
 MODES.listen = {
@@ -841,8 +856,7 @@ function blitzEnd() {
   streakCheer(s); const redoN = [...s.missed.values()].filter(c => CARDS[c.id]).length;
   sbody.innerHTML = `<div class="sum"><h2>${rec && b.score > 3 ? 'New high score' : 'Time’s up'}</h2><div class="score">${b.score}</div><p style="margin-top:8px">${tot ? Math.round(s.right / tot * 100) : 0}% accurate · best ${META.best[key] || 0}${!fair && tot ? ' · a record needs 80% right' : ''}</p>${missedHtml()}</div>`;
   // the buttons wait a moment: a tap meant for Yes or No at the buzzer would land on them
-  sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${redoN ? `<button class="btn s" data-act="redo" disabled>Redo ${redoN} missed</button>` : ''}<button class="btn s" data-act="quit" disabled>Done</button><button class="btn p" data-act="again" disabled>Play again</button></div>`;
-  setTimeout(() => { if (SES === s) $$('button', sfoot).forEach(x => { x.disabled = false; }); }, 700);
+  sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${redoN ? `<button class="btn s" data-act="redo">Redo ${redoN} missed</button>` : ''}<button class="btn s" data-act="quit">Done</button><button class="btn p" data-act="again">Play again</button></div>`;
   if (celebQ.length) setTimeout(showCeleb, 900);
 }
 
@@ -852,7 +866,7 @@ const soundPaper = (s,mode) => audioPaper(s.q,s.tk,recorded,mode);
 function showSoundCheck(s,message='') {
   const recordedCount = soundPaper(s,'recorded').filter(p=>p.kind==='listen').length;
   const writtenCount = soundPaper(s,'written').length;
-  s.cur = null;
+  s.cur = null; holdStep(s.opts.today,true);
   const option = (mode,label,off=false) => `<button class="btn s full" data-act="soundCheck" data-mode="${mode}" ${off?'disabled':''}>${label}</button>`;
   $('#scount').textContent = 'Ready?';
   sbody.innerHTML = `<div class="qcard"><div class="qlabel">Class test · audio</div><h2>Check your sound</h2>
@@ -877,7 +891,7 @@ export async function soundCheck(mode) {
     if (!paper.length) return;
     s.preflight=false; s.recordingsOnly=selected==='recorded';
     s.q=paper.map(p=>p.card); s.tk=paper.map(p=>p.kind); s.total=paper.length;
-    startTestClock(s); showCur(); return;
+    holdStep(s.opts.today,false); startTestClock(s); showCur(); return;
   }
   if (s.checking) return;
   s.checking=true; s.verified=null;
@@ -893,7 +907,7 @@ export async function soundCheck(mode) {
 function releaseAudio(s) {
   if (!s.audioHold) return;
   if (s.boxEnd) s.boxEnd+=Date.now()-s.audioHold;
-  s.audioHold=0;
+  s.audioHold=0; holdStep(s.opts.today,false);
 }
 export async function playPrompt(s=SES,q=s?.cur,rate=1) {
   if (!q || s.fin || s.cur!==q) return;
@@ -901,7 +915,7 @@ export async function playPrompt(s=SES,q=s?.cur,rate=1) {
   const attempt=q.audioAttempt=(q.audioAttempt||0)+1;
   if (!q.heard) {
     q.unheard=true;
-    if (s.mode==='test' && !s.audioHold) s.audioHold=Date.now();
+    if (s.mode==='test' && !s.audioHold) { s.audioHold=Date.now(); holdStep(s.opts.today,true); }
     for (const b of $$('#sfoot button, #sbody .opt')) b.disabled=true;
   }
   const status=$('#soundStatus');
@@ -1087,7 +1101,7 @@ export function quitSession(sure) {
 // Session buttons that main.js does not know: data-sact.
 const SACT = { paperOk: el => paperOk(+el.dataset.i), quitNow: () => { closeModal(); quitSession(true); }, dunno: () => dunno(), nextStep: () => { if (!SES) return; SES.toNext = true; quitSession(); } };
 document.addEventListener('click', e => { const el = e.target && e.target.closest && e.target.closest('[data-sact]'); if (!el || el.disabled) return; const f = SACT[el.dataset.sact]; if (f) { sfx('tap'); f(el); } });
-export function updStressBtn() { $('#qStress').classList.toggle('on', !!S.stress); }
+export function updStressBtn() { stressPressed(); }
 export function sesMenu() {
   // 'This card' is the card on screen (Blitz: its statement; Match: the selected tile), never in a class test, where it would show the answer.
   // A lesson test has a set number of questions, so its Questions option, which would do nothing, is left out. Blitz and Match clocks stop while this is open.

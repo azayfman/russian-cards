@@ -1,0 +1,463 @@
+"""Interaction, accessibility and offline-safe practice with synthetic profiles.
+Run python tools/test/journeys.py --chrome /path/to/chromium or --webkit.
+"""
+from argparse import ArgumentParser
+from pathlib import Path
+import os
+import sys
+import traceback
+
+from flows import locally, profile, act, inspect, wait_for_session, sync_playwright
+from offline_browser import until
+
+
+def tab(pg, name):
+    pg.locator(f'[data-act=tab][data-v={name}]:visible').first.click()
+
+
+def key(pg, name):
+    """Activate using the keyboard and native button handling."""
+    target=pg.locator(f'button[data-act="{name}"]:visible').first
+    target.focus()
+    target.press('Enter')
+
+
+def comparison(browser, url):
+    with profile(browser,url,18) as pg:
+        tab(pg,'stats')
+        key(pg,'trialOpen')
+        assert pg.locator('#trialLesson').input_value()=='18'
+        pg.locator('#trialRule').fill('Use the right case and meaning.')
+        act(pg,'trialStart')
+        pg.locator('#trialClock').wait_for()
+        act(pg,'trialReveal')
+        pg.locator('#trialModel').wait_for()
+        act(pg,'trialPause')
+        assert inspect(pg,'return META.trials[0].index===0')
+        key(pg,'trialResume')
+        pg.locator('#trialClock').wait_for()
+        pg.keyboard.press('Escape')
+        until(pg,"document.activeElement?.dataset.act==='trialOpen'")
+        # Advance the per-word timer until just before the final transition.
+        # The browser exercises the actual timer, completion and return logic.
+        inspect(pg,"""const {progress}=await import('./js/trial-model.js');
+          const t=META.trials[0]; while(t.index<23) progress(t,20000);
+          progress(t,19000);store.save();store.flush();""")
+        pg.reload(wait_until='domcontentloaded')
+        tab(pg,'stats')
+        act(pg,'trialOpen')
+        act(pg,'trialResume')
+        pg.locator('#trialClock').wait_for()
+        pg.locator('#practiceTrial').get_by_text('End comparison early',exact=False).first.wait_for()
+        assert inspect(pg,'return META.trials[0].studied>0 && !META.trials[0].ended')
+        assert not pg.locator('[data-act=trialResume]').count()
+        for day, size in [(1,12),(7,24)]:
+            pg.keyboard.press('Escape')
+            pg.evaluate("""(days)=>{
+              window.realTime ||= Date.now;
+              Date.now=()=>window.realTime()+days*86400000;
+            }""",day)
+            act(pg,'trialOpen')
+            key(pg,'trialResume')
+            for i in range(size):
+                pg.locator('[data-act=trialCheck]').wait_for()
+                if i==size-1:
+                    key(pg,'trialSkip')
+                    continue
+                if pg.locator('#trialAnswer').count():
+                    key(pg,'trialCheck')
+                    assert pg.locator('#trialHelp').inner_text()
+                    pg.locator('#trialAnswer').fill('Synthetic answer not retained')
+                key(pg,'trialCheck')
+                if i==2:
+                    key(pg,'trialPause')
+                    key(pg,'trialResume')
+                    assert not pg.locator('[data-act=trialCheck]').count()
+                key(pg,'trialScore')
+            pg.locator('.trialTable').first.wait_for()
+            assert inspect(pg,"""return Object.keys(META.trials[0].responses).length""")==size+(12 if day==7 else 0)
+        data=inspect(pg,"""const t=META.trials[0], j=await backup.fullState();
+            return [!!t.ended,Object.keys(ST.cards).length,Object.values(t.responses).filter(x=>x.interrupted).length,
+                JSON.stringify(j).includes('Synthetic answer not retained')];""")
+        assert data==[True,0,2,False], data
+        key(pg,'trialHome')
+        key(pg,'trialPast')
+        assert pg.locator('.trialTable').count()==2
+        return '24 words, 12 + 24 checks, resume, hidden answers and course grades preserved'
+
+
+def open_reply(pg):
+    tab(pg,'course')
+    pg.locator('[data-act=lessonHub][data-n="18"]:visible').first.click()
+    key(pg,'replyOpen')
+    pg.locator('#replyRead').wait_for()
+
+
+def speech(browser,url):
+    with profile(browser,url) as pg:
+        open_reply(pg)
+        # No access to a real microphone. Feed a synthetic oscillator to
+        # the engine's MediaRecorder, including its native format/decoder.
+        pg.evaluate("""()=>{
+          Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:{
+            getUserMedia:async()=>{
+              const a=window.qaCtx=new AudioContext();
+              const osc=a.createOscillator(), stream=a.createMediaStreamDestination();
+              osc.connect(stream);osc.start();await a.resume();
+              return window.qaStream=stream.stream;
+            }
+          }});
+        }""")
+        key(pg,'replyListen')
+        pg.locator('#replyOpts').wait_for()
+        pg.locator('[data-act=replyPick][data-v="0"]').click()
+        assert inspect(pg,'return META.replies[0].plays===1 && META.replies[0].detail===1')
+        pg.locator('#replyDraft').fill('Test only, never in the backup')
+        native=pg.evaluate("typeof MediaRecorder==='function'")
+        if not native:
+            # Some headless WebKit builds omit MediaRecorder. Check the
+            # unsupported UI first, then feed the real player a local MP3.
+            key(pg,'replyRecord')
+            assert 'unavailable' in pg.locator('#takeNote').inner_text()
+            pg.evaluate("""async()=>{
+              const clip=await (await fetch('audio/replies/18.mp3')).blob();
+              window.MediaRecorder=class {
+                mimeType='audio/mpeg'; state='inactive';
+                start(){this.state='recording'}
+                stop(){this.state='inactive';queueMicrotask(()=>{
+                  this.ondataavailable({data:clip});this.onstop();
+                })}
+              };
+            }""")
+        key(pg,'replyRecord')
+        until(pg,"document.querySelector('#replyRec')?.textContent==='Stop'",6000)
+        pg.wait_for_timeout(800)
+        key(pg,'replyRecord')
+        until(pg,"document.querySelector('#replyPlay')?.disabled===false",6500)
+        assert pg.evaluate("qaStream.getTracks().every(t=>t.readyState==='ended')")
+        key(pg,'replyPlay')
+        until(pg,"document.querySelector('#takeNote')?.textContent.includes('Replay finished')",8500)
+        key(pg,'replyDrop')
+        assert pg.locator('#replyPlay').is_disabled()
+        key(pg,'replyReveal')
+        pg.locator('[data-act=replyRate][data-v="1"]').click()
+        until(pg,"document.activeElement?.dataset.act==='replyOpen'")
+        assert inspect(pg,"""return META.replies[0].fresh && META.replies[0].rated===1 &&
+          !JSON.stringify(await backup.fullState()).includes('Test only, never in the backup');""")
+        key(pg,'replyOpen')
+        pg.locator('[data-act=replyListen][data-slow]').click()
+        pg.locator('#replyOpts').wait_for()
+        assert not inspect(pg,'return META.replies[0].fresh')
+        pg.evaluate('qaCtx.close()')
+        source='native recorder with synthetic signal' if native else 'unsupported recording fallback and simulated capture'
+        return 'Cue at two speeds, '+source+', replay, discard, privacy and focus'
+
+
+def voice_fallback(browser,url):
+    with profile(browser,url,no_voice=True) as pg:
+        open_reply(pg)
+        pg.locator('[data-act=replyCue][data-k=scenario]').click()
+        until(pg,"document.querySelector('[data-k=scenario]')?.getAttribute('aria-pressed')==='true'")
+        key(pg,'replyListen')
+        until(pg,"document.querySelector('#replyStatus')?.textContent.includes('No audio played')")
+        key(pg,'replyRead')
+        pg.evaluate("""()=>{window.MediaRecorder ||= class {};Object.defineProperty(navigator,'mediaDevices',{value:{
+          getUserMedia:async()=>{throw new DOMException('Denied','NotAllowedError')}
+        }})}""")
+        key(pg,'replyRecord')
+        until(pg,"document.querySelector('#takeNote')?.textContent.includes('unavailable')")
+        key(pg,'replyReveal')
+        key(pg,'replyRate')
+        assert inspect(pg,'return META.replies[0].plays===0 && META.replies[0].detail===-1 && META.replies[0].rated===0')
+        pg.keyboard.press('Escape')
+        return 'Missing audio and microphone permission denied. Reading is unassessed for listening.'
+
+
+def review(browser,url):
+    with profile(browser,url) as pg:
+        key(pg,'todayGo')
+        card=pg.locator('#fc')
+        card.wait_for()
+        ids=inspect(pg,'return ses.opts.today.ids')
+        assert len(ids)==len(set(ids))==20
+        before=pg.locator('#qStress').get_attribute('aria-pressed')
+        key(pg,'qStress')
+        assert before!=pg.locator('#qStress').get_attribute('aria-pressed')
+        assert not inspect(pg,'return ses.flipped')
+        key(pg,'sesMenu')
+        pg.locator('#sheet').wait_for()
+        pg.keyboard.press('Escape')
+        until(pg,"document.activeElement?.dataset.act==='sesMenu'")
+        key(pg,'flip')
+        assert inspect(pg,'return ses.flipped')
+        assert pg.locator('.face.front').evaluate('(el)=>el.inert')
+        assert not pg.locator('.face.back').evaluate('(el)=>el.inert')
+        assert pg.locator('.flip-access').bounding_box()['width']>40
+        right=pg.locator('[data-act=grade][data-g="3"]')
+        right.press('Enter')
+        wait_for_session(pg,'ses.pos===1 && !ses.busy')
+        key(pg,'undo')
+        wait_for_session(pg,'ses.pos===0 && !ses.busy')
+        pg.wait_for_timeout(350)
+        right.click()
+        wait_for_session(pg,'ses.pos===1 && !ses.busy')
+        first=inspect(pg,'store.flush();return Object.keys(ses.opts.today.answers)')
+        assert len(first)==1 and first[0] in ids
+        pg.reload(wait_until='domcontentloaded')
+        act(pg,'todayGo')
+        wait_for_session(pg,'ses.mode==="review"')
+        resumed=inspect(pg,'return ses.q.map(c=>c.id)')
+        assert resumed==[x for x in ids if x!=first[0]], (ids,resumed)
+        return '20 cards, stress, menu focus, keyboard reveal, grade, undo, reboot and 19 preserved IDs'
+
+
+def recorded_test(browser,url):
+    with profile(browser,url,no_voice=True) as pg:
+        inspect(pg,"""const a=await import('./js/audio.js');
+          const words=d.byL[18].filter(c=>a.hasNative(c.ru)).slice(0,2);
+          Object.assign(S,{testN:2,testListen:true,testEnRu:false,testRuEn:false,testLimit:1});
+          se.startSession('test',words,{lesson:18});""")
+        pg.locator('[data-mode=recorded]').click()
+        pg.locator('[data-mode=begin]').wait_for()
+        assert inspect(pg,'return ses.preflight && !ses.boxEnd')
+        pg.locator('[data-mode=begin]').click()
+        wait_for_session(pg,'ses.cur?.heard && !ses.audioHold')
+        assert inspect(pg,'return ses.recordingsOnly && ses.boxEnd>Date.now()')
+        pg.locator('#tin').fill(inspect(pg,'return ses.cur.ans'))
+        key(pg,'check')
+        wait_for_session(pg,'ses.pos===1 && ses.cur?.heard && !ses.cur.done')
+        key(pg,'skip')
+        wait_for_session(pg,'ses.fin')
+        assert inspect(pg,'return ses.right===1 && ses.wrong===1')
+        key(pg,'quit')
+        pg.locator('#ses').wait_for(state='hidden')
+        return 'Verified sound before clock, 1 correct, 1 intentional skip on a playable item'
+
+def failed_recording(browser,url):
+    with profile(browser,url,no_voice=True) as pg:
+        inspect(pg,"""const a=await import('./js/audio.js');
+          const words=d.byL[18].filter(c=>a.hasNative(c.ru)).slice(0,3);
+          Object.assign(S,{testN:2,testListen:true,testEnRu:false,testRuEn:false,testLimit:1});
+          se.startSession('test',words,{lesson:18});""")
+        pg.locator('[data-mode=recorded]').click()
+        pg.locator('[data-mode=begin]').click()
+        wait_for_session(pg,'ses.cur?.heard && !ses.audioHold')
+        missing=inspect(pg,"""const a=await import('./js/audio.js');
+          const missing=ses.q[1], url=a.recUrls(missing.ru)[0];
+          const real=window.fetch;window.fetch=(u,o)=>u===url?
+             Promise.reject(new Error('Simulated missing file')):real(u,o);
+          return missing.id;""")
+        pg.locator('#tin').fill(inspect(pg,'return ses.cur.ans'))
+        key(pg,'check')
+        pg.locator('[data-act=omitAudio]').wait_for()
+        assert inspect(pg,'return ses.pos===1 && ses.right===1 && ses.wrong===0 && ses.audioHold>0')
+        assert pg.locator('#sfoot [data-act=skip]').is_disabled()
+        key(pg,'omitAudio')
+        wait_for_session(pg,'ses.cur?.heard && !ses.audioHold')
+        assert inspect(pg,'return ses.cur.base.id')!=missing
+        pg.locator('#tin').fill(inspect(pg,'return ses.cur.ans'))
+        key(pg,'check')
+        wait_for_session(pg,'ses.fin')
+        assert inspect(pg,'return ses.right===2 && ses.wrong===0')
+        assert not inspect(pg,'return !!skills.evidence().cards['+repr(missing)+']')
+        return 'Mid-test failure pauses timer, blocks skip, replaces word and leaves no skill miss'
+
+def translation(browser,url):
+    with profile(browser,url) as pg:
+        inspect(pg,"""Object.assign(S,{trDir:'en',trN:5,kbd:true,autoAdv:false});""")
+        tab(pg,'lab')
+        key(pg,'trGo')
+        pg.locator('#trin').wait_for()
+        assert pg.locator('#tabs').evaluate('el=>el.inert')
+        orig=pg.locator('#trStress').get_attribute('aria-pressed')
+        key(pg,'trStress')
+        assert pg.locator('#trStress').get_attribute('aria-pressed')!=orig
+        pg.locator('[data-act=trKb][data-k="а"]').first.click()
+        assert pg.locator('#trin').input_value()=='а'
+        key(pg,'trMenu')
+        pg.locator('#trmenu').wait_for()
+        pg.keyboard.press('Escape')
+        until(pg,"document.activeElement?.dataset.act==='trMenu'")
+        assert pg.locator('#trin').input_value()=='а'
+        key(pg,'padLayout')
+        pg.locator('[data-act=trKb][data-k="1"]').click()
+        key(pg,'padLayout')
+        assert pg.locator('#trin').input_value()=='а1'
+        pg.locator('[data-act=trKb][data-k=bs]').click()
+        pg.locator('#trin').evaluate("el=>el.setSelectionRange(0,1)")
+        pg.locator('[data-act=trKb][data-k="ё"]').click()
+        assert pg.locator('#trin').input_value()=='ё'
+        key(pg,'padDevice')
+        state="const tr=(await import('./js/translate.js')).trTest.state();"
+        pg.locator('#trin').fill(inspect(pg,state+'return tr.cur.x.it[2]'))
+        pg.locator('#trin').press('Enter')
+        assert inspect(pg,state+'return tr.right===1 && tr.wrong===0')
+        key(pg,'trCont')
+        pg.locator('#trin').wait_for()
+        key(pg,'trQuit')
+        key(pg,'trQuit')
+        until(pg,"document.querySelector('#trs').hidden && !document.querySelector('#tabs').inert")
+        return 'Russian keys, retained draft, options, stress state, Enter, feedback, next and close'
+
+
+def forward_mock(browser,url):
+    with profile(browser,url) as pg:
+        tab(pg,'lab')
+        key(pg,'labExam')
+        pg.locator('[data-k=labExForward]').click()
+        assert inspect(pg,'return S.labExForward')
+        key(pg,'labExGo')
+        pg.locator('#lsub').wait_for()
+        assert pg.locator('#lsub').is_disabled()
+        state='const s=lab.labTest.ls();'
+        n=inspect(pg,state+'return s.ex.parts.length')
+        assert n>1
+        for page_index in range(n):
+            length=inspect(pg,state+'return s.pick.length')
+            assert not pg.locator('[data-act=labExPrev]:visible,[data-act=labExMap]:visible').count()
+            assert inspect(pg,state+'return s.ex.pi')==page_index
+            for question in range(length):
+                pg.locator(f'[data-act=labPick][data-q="{question}"][data-i="0"]').first.press('Enter')
+            assert pg.locator('#lsub').is_enabled()
+            if page_index==0:
+                key(pg,'labExNext')
+                key(pg,'labQuit')
+                key(pg,'labQuit')
+                pg.locator('#lab').wait_for(state='hidden')
+                key(pg,'labExam')
+                pg.locator('[data-act=labExGo][data-resume="1"]').click()
+                pg.locator('#lsub').wait_for()
+                assert inspect(pg,state+'return s.ex.forward && s.ex.pi===1')
+            elif page_index<n-1:
+                key(pg,'labExNext')
+            else:
+                key(pg,'labExEnd')
+        key(pg,'labExStay')
+        key(pg,'labExEnd')
+        key(pg,'labExDone')
+        pg.locator('[data-act=labExOpen]').first.wait_for()
+        result=inspect(pg,state+'return [s.fin,s.ex.res.forward,s.ex.res.parts.length,s.total]')
+        assert result[:3]==[True,True,n],result
+        key(pg,'labExOpen')
+        key(pg,'labExRes')
+        return f'{n} pages and {result[3]} answers, locked navigation, resume, submission and review'
+
+def setup(browser,url):
+    choices=[(1,320,568),(20,768,684),(109,568,320)]
+    zoomed=False
+    for lesson,w,h in choices:
+        ctx=browser.new_context(viewport={'width':w,'height':h},is_mobile=True,
+            has_touch=True,reduced_motion='reduce')
+        errors=[]
+        ctx.on('weberror',lambda exc:errors.append(str(exc.error)))
+        try:
+            pg=ctx.new_page()
+            pg.set_default_timeout(15000)
+            pg.goto(url,wait_until='domcontentloaded')
+            pg.locator('#wcur').wait_for()
+            viewport=pg.locator('meta[name=viewport]').get_attribute('content')
+            assert 'user-scalable=no' not in viewport and 'maximum-scale=1' not in viewport
+            pg.evaluate("document.documentElement.style.fontSize='200%'")
+            pg.locator('#wcur').select_option(str(lesson))
+            pg.locator('#wmin').select_option('10')
+            if lesson==20:
+                tomorrow=inspect(pg,'return util.dkey(util.dayAdd(Date.now(),1))')
+                pg.locator('#wdate').fill(tomorrow)
+            start=pg.locator('[data-act=wgo]')
+            box=start.bounding_box()
+            assert box['y']>=-1 and box['y']+box['height']<=h+1 and box['x']+box['width']<=w+1, box
+            start.tap()
+            pg.locator('[data-act=todayGo]').first.wait_for()
+            got=inspect(pg,'return [S.cur,S.todayMin,S.lessons, d.REV(S.cur)||[S.cur],S.exams[S.cur]||null]')
+            assert got[:2]==[lesson,10] and got[2]==got[3],got
+            if lesson==20:
+                assert got[4]==tomorrow
+            if browser.browser_type.name=='chromium' and lesson==1:
+                client=ctx.new_cdp_session(pg)
+                client.send('Emulation.setPageScaleFactor',{'pageScaleFactor':2})
+                until(pg,'visualViewport.scale>1.95')
+                zoomed=True
+                client.send('Emulation.setPageScaleFactor',{'pageScaleFactor':1})
+            assert not errors,errors
+        finally:
+            ctx.close()
+    return 'L1, review L20, T9, date and 200% root text'+(', 2x viewport zoom' if zoomed else '')
+
+
+def reply_recovery(browser,url):
+    with profile(browser,url) as pg:
+        inspect(pg,"""S.kbd=true;
+          const real=window.fetch; let fail=true;
+          window.fetch=(u,o)=>{if (u==='data/prompts.json' && fail) {
+            fail=false;return Promise.reject(new Error('Offline'));
+          } return real(u,o);};""")
+        tab(pg,'course')
+        pg.locator('[data-act=lessonHub][data-n="18"]:visible').first.click()
+        key(pg,'replyOpen')
+        key(pg,'replyRetry')
+        key(pg,'replyRead')
+        pg.locator('#replyBox [data-act=padText][data-k="я"]').click()
+        assert pg.locator('#replyDraft').input_value()=='я'
+        key(pg,'padDevice')
+        pg.locator('#replyDraft').fill('Только в памяти')
+        key(pg,'closeSheet')
+        assert not pg.locator('#replyBox').count()
+        assert not inspect(pg,"return JSON.stringify(await backup.fullState()).includes('Только в памяти')")
+        return 'Unavailable prompt, retry, Cyrillic keyboard and draft disposal'
+
+def examples(browser,url):
+    with profile(browser,url,28) as pg:
+        pg.add_init_script("""const real=window.fetch;
+        window.fetch=(u,o)=>u==='data/card-examples.json' && !window.restoreExamples
+          ? Promise.reject(new Error('Offline')) : real(u,o);""")
+        pg.reload(wait_until='domcontentloaded')
+        tab(pg,'cards')
+        card_id='v:28:за + Instr.'
+        pg.locator('#brq').fill('за + Instr.')
+        pg.locator(f'[data-act="card"][data-id="{card_id}"]:visible').first.click()
+        pg.locator('[data-act=retryExample]').wait_for()
+        pg.locator('#cnote').fill('My edition')
+        pg.evaluate('window.restoreExamples=true')
+        key(pg,'retryExample')
+        btn=pg.get_by_role('button',name='Fill in the blank')
+        btn.wait_for()
+        assert pg.locator('#cnote').input_value()=='My edition'
+        assert 'за детьми' in pg.locator('#spc').inner_text().replace('́','')
+        btn.press('Enter')
+        wait_for_session(pg,"ses.mode==='context'")
+        assert inspect(pg,"return ses.cur.ans")=='за детьми́'
+        assert '_____' in pg.locator('#ses .q-main').inner_text()
+        assert 'детьми' not in pg.locator('#ses .q-main').inner_text()
+        return 'Card retry, preserved note and context-specific exercise'
+
+
+def main():
+    ap=ArgumentParser(description=__doc__)
+    ap.add_argument('--chrome',default=os.getenv('CHROME'))
+    ap.add_argument('--webkit',action='store_true')
+    ap.add_argument('--only',nargs='*')
+    args=ap.parse_args()
+    root=Path(__file__).resolve().parents[2]
+    cases=(examples,setup,reply_recovery,translation,forward_mock,failed_recording,speech,voice_fallback,review,recorded_test,comparison,)
+    if args.only and set(args.only)-{x.__name__ for x in cases}:
+        ap.error('Unknown case')
+    failed=0
+    with locally(root) as url, sync_playwright() as pw:
+        browser=pw.webkit.launch() if args.webkit else pw.chromium.launch(executable_path=args.chrome,args=['--mute-audio'])
+        print(browser.browser_type.name,browser.version,flush=True)
+        try:
+            for case in cases:
+                if args.only and case.__name__ not in args.only: continue
+                try:
+                    print('PASS',case.__name__,case(browser,url),flush=True)
+                except Exception:
+                    traceback.print_exc()
+                    print('FAIL',case.__name__,flush=True)
+                    failed+=1
+        finally:
+            browser.close()
+    return bool(failed)
+
+
+if __name__=='__main__':
+    sys.exit(main())

@@ -119,6 +119,7 @@ function layers() {
   for (const id of LAYERS) { const e = $(id); if (e) e.inert = !pane && LAYERS.indexOf(id) < ti && (id === '#app' || id === '#tabs' || shown(id)); }
   document.documentElement.classList.toggle('held', !pane && (top === '#sheet' || top === '#modal'));      // the page under a drawer stays put (app.css)
   if (top === topWas) return; const up = LAYERS.indexOf(top) > LAYERS.indexOf(topWas), was = topWas; topWas = top;
+  window.dispatchEvent(new CustomEvent('rc-layer',{detail:top}));
   if (up && (top === '#ses' || top === '#lab' || top === '#trs' || top === '#modal')) {
     const box = top === '#modal' ? $('#mbox') : $(top), a = document.activeElement; if (a && box && !box.contains(a)) backTo[top] = a;
     if (box && !box.contains(a)) { if (!box.hasAttribute('tabindex')) box.tabIndex = -1; try { box.focus({ preventScroll: true }); } catch (e) { } }
@@ -198,16 +199,21 @@ export function applySettings() {
   const b = document.body.classList, cs = S.cardStyle === 'theme' ? (currentTheme().card || 'parchment') : S.cardStyle;
   for (const c of [...b]) if (/^(card-|glass|font-)/.test(c)) b.remove(c);
   b.add('card-' + cs, 'glass' + S.glass); if (S.ruFont !== 'serif') b.add('font-' + S.ruFont);
-  b.toggle('stress-on', !!S.stress); b.toggle('stress-tint', !!S.stressTint); b.toggle('no-notes', !S.notes); b.toggle('no-tts', !S.tts); b.toggle('quiet-study',!!S.focusMode); b.toggle('rm', S.focusMode || !!S.reduceMotion); b.toggle('fx-btn', !!S.fxButtons && !S.reduceMotion);
+  b.toggle('stress-tint', !!S.stressTint); b.toggle('no-notes', !S.notes); b.toggle('no-tts', !S.tts); b.toggle('quiet-study',!!S.focusMode); b.toggle('rm', S.focusMode || !!S.reduceMotion); b.toggle('fx-btn', !!S.fxButtons && !S.reduceMotion);
   b.toggle('swv', !!(S.swipe && S.swipeVert && S.fourBtn)); b.toggle('no-trans', !S.fxTransitions); b.toggle('no-shake', !S.fxShake); b.toggle('no-tablabels', !S.tabLabels); b.toggle('hc', !!S.highContrast); b.toggle('dense', S.uiDensity === 'compact'); b.toggle('focus', S.focusMode || !S.fxSessionBg);
   ROOT.style.setProperty('--fs', [.85, 1, 1.18, 1.36][S.textSize] || 1); ROOT.style.setProperty('--scrim', S.scrim);
   stressPressed();
   applySession(); applyParams(); fxResize(); fxKick(); ambience();
 }
 onFx('bolt', () => thunder(1));
-// The сло́во toggles say whether they are on (the Texts one flips the setting without coming through here).
-function stressPressed() { for (const q of $$('#qStress,#lStress,#trStress')) q.setAttribute('aria-pressed', String(!!S.stress)); }
-document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#qStress,#lStress')) setTimeout(stressPressed, 0); });
+// The same switch is available in all three session headers.
+export function stressPressed() {
+  document.body.classList.toggle('stress-on', !!S.stress);
+  for (const q of $$('#qStress,#lStress,#trStress')) {
+    q.setAttribute('aria-pressed', String(!!S.stress));
+    q.classList.toggle('on', !!S.stress);
+  }
+}
 export async function setTilt(on) { const ok = await enableTilt(on); if (on && !ok) { setS('fxTilt', false); $$('[data-k="fxTilt"]').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-checked', 'false'); }); toast('Tilt is not available', 'The device did not allow motion access', 'info'); } return ok; }
 
 // ----- controls

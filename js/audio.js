@@ -203,12 +203,48 @@ export function voiceInfo() {
   if (!v) return noRuVoice() ? 'No usable Russian voice' : 'Device default · locality unknown';
   return v.name + (v.localService ? ' · on device' : ' · may use the network');
 }
-const bufCache = new Map(); let curSrc = null, curEl = null, speakTok = 0;
+const bufCache = new Map();
+let curSrc=null, cancelElement=null, cancelVoice=null, speakTok=0;
+export const playbackSerial=()=>speakTok;
 async function getBuf(url) {
   if (bufCache.has(url)) return bufCache.get(url);
-  const p = fetch(url).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((res, rej) => AC.decodeAudioData(b, res, rej)));
-  bufCache.set(url, p); if (bufCache.size > 120) bufCache.delete(bufCache.keys().next().value);
-  try { return await p; } catch (e) { bufCache.delete(url); throw e; }
+  // A network request may stall indefinitely without rejecting. Leave the
+  // learner a retry path, including if a platform decoder never calls back.
+  let timer;
+  const controller=typeof AbortController!=='undefined'?new AbortController():null;
+  const decoded=fetch(url, {signal:controller?.signal})
+    .then(r=>{ if (!r.ok) throw Error('Unavailable recording'); return r.arrayBuffer(); })
+    .then(b=>new Promise((resolve,reject)=>AC.decodeAudioData(b,resolve,reject)));
+  const p=Promise.race([decoded,new Promise((_,reject)=>{
+    timer=setTimeout(()=>{controller?.abort(); reject(Error('Recording timed out'));},6000);
+  })]);
+  bufCache.set(url,p);
+  if (bufCache.size>120) bufCache.delete(bufCache.keys().next().value);
+  try { return await p; }
+  catch (e) { if (bufCache.get(url)===p) bufCache.delete(url); throw e; }
+  finally { clearTimeout(timer); }
+}
+// Pausing an HTML audio element does not emit "ended". Always settle its
+// promise, so a rapid replay or cancellation releases any pending Blob URL.
+function playElement(url, rate, onstart, timeout) {
+  return new Promise((resolve,reject)=>{
+    const el=new Audio(url);
+    let timer, done=false;
+    const finish=ok=>{
+      if (done) return;
+      done=true; clearTimeout(timer);
+      if (cancelElement===cancel) cancelElement=null;
+      el.onplaying=el.onended=el.onerror=null;
+      try { el.pause(); el.removeAttribute('src'); el.load(); } catch {}
+      if (ok) resolve(); else reject(Error('Playback interrupted'));
+    };
+    const cancel=cancelElement=()=>finish(false);
+    el.playbackRate=rate;
+    try { el.preservesPitch=true; el.webkitPreservesPitch=true; } catch {}
+    el.onended=()=>finish(true); el.onerror=cancel; el.onplaying=onstart;
+    timer=setTimeout(cancel,timeout);
+    try { el.play()?.catch(cancel); } catch { cancel(); }
+  });
 }
 // The recordings that say a text: the whole entry, or each form of a pair in turn. null: the device voice says it.
 export const recUrls = text => { const w = DATA.AUDIO.w, ks = recKeys(text, k => !!w[k]); return ks && ks.map(k => 'audio/w/' + w[k][0] + '.mp3'); };
@@ -263,7 +299,7 @@ async function playRec(url, o, tok) {
     if (ok || tok !== speakTok) return;
   }
   if (tok !== speakTok) return;
-  await new Promise((res, rej) => { const el = new Audio(url); curEl = el; el.playbackRate = rate; try { el.preservesPitch = true; el.webkitPreservesPitch = true; } catch (e) { } el.onended = res; el.onerror = rej; el.onplaying = o.onstart; el.play().catch(rej); setTimeout(rej, 9000 / Math.min(1, rate)); });
+  await playElement(url,rate,o.onstart,9000/Math.min(1,rate));
 }
 let curUtt = null;      // Safari drops the end event of an utterance nothing refers to
 function tts(t, lang, o) {
@@ -284,24 +320,59 @@ function tts(t, lang, o) {
         if (ended) return;
         ended = true; clearTimeout(startTimer); clearTimeout(endTimer);
         const current = curUtt === u;
-        if (current) curUtt = null;
+        if (current) {
+          curUtt = cancelVoice = null;
+          if (!ok) { try { s.cancel(); } catch {} }
+        }
         res(current && ok && began);
       };
       u.onstart = () => { if (!ended && curUtt === u) { began = true; o.onstart?.(); } };
       u.onend = () => finish(true);
       u.onerror = () => finish(false);
-      curUtt = u;
+      curUtt = u; cancelVoice=()=>finish(false);
       startTimer = setTimeout(() => { if (!began) finish(false); }, Math.min(4500,1500+120*t.length));
       endTimer = setTimeout(()=>finish(false),o.max || 12000);
-      s.speak(u);
+      try { s.speak(u); } catch { finish(false); }
     } catch (e) { res(false); }
   });
 }
-export function stopSpeak(keepTok) { if (!keepTok) speakTok++; try { speechSynthesis.cancel(); } catch (e) { } try { curSrc && curSrc.stop(); } catch (e) { } curSrc = null; try { curEl && curEl.pause(); } catch (e) { } curEl = null; }
+export function stopSpeak(keepTok) {
+  if (!keepTok) speakTok++;
+  cancelVoice?.(); cancelElement?.();
+  try { curSrc?.stop(); } catch {}
+  curSrc=null;
+}
 export async function playBlob(blob) {
-  // through the audio graph first: it is already unlocked, so this plays even when no tap is in progress
-  try { const a = actx(); if (a) { const buf = await a.decodeAudioData(await blob.arrayBuffer()); return await new Promise(res => { const s = a.createBufferSource(); s.buffer = buf; s.connect(speechBus || a.destination); curSrc = s; s.onended = res; s.start(); setTimeout(res, (buf.duration + .5) * 1000); }); } } catch (e) { }
-  const el = new Audio(URL.createObjectURL(blob)); curEl = el; return new Promise(res => { el.onended = el.onerror = () => { URL.revokeObjectURL(el.src); res(); }; el.play().catch(() => res()); }); }
+  const tok=++speakTok;
+  stopSpeak(true);
+  // Prefer the audio graph, which can play after the original tap. A
+  // recorder format unsupported by decodeAudioData may still play in HTML.
+  try {
+    if (await running()) {
+      const a=AC, buf=await a.decodeAudioData(await blob.arrayBuffer());
+      if (tok!==speakTok) return false;
+      return await new Promise(resolve=>{
+        const s=curSrc=a.createBufferSource();
+        s.buffer=buf; s.connect(speechBus||a.destination);
+        const timer=setTimeout(()=>{
+          s.onended=null; try { s.stop(); } catch {}
+          if (curSrc===s) curSrc=null;
+          resolve(false);
+        },(buf.duration+2)*1000);
+        s.onended=()=>{clearTimeout(timer); if (curSrc===s) curSrc=null; resolve(tok===speakTok);};
+        s.start();
+      });
+    }
+  } catch {}
+  if (tok!==speakTok) return false;
+  let url;
+  try {
+    url=URL.createObjectURL(blob);
+    await playElement(url,1,null,52000);
+    return tok===speakTok;
+  } catch { return false; }
+  finally { if (url) URL.revokeObjectURL(url); }
+}
 
 // ----- haptics. Safari has no vibration API, but toggling a native switch control gives a system tick.
 export function hap(k = 'light') {

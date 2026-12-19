@@ -28,6 +28,8 @@ for (const m of src.matchAll(/data-s?act="\$\{([^}]*)\}"/g)) for (const q of m[1
 // the action tables, read from the source (most modules cannot run without a page): an object written as
 // `NAME_ACT = {` (or `const ACT = {`, or `Object.assign(NAME_ACT, {`) up to the next line that starts with "}", whose
 // names are the ones indented by two spaces, several to a line after "}, "
+// Shared layouts also take handler names as arguments.
+for (const m of src.matchAll(/\bkeypad\('([A-Za-z_$][\w$]*)'\)/g)) used.add(m[1]);
 const maps = {};
 for (const f of files) {
   const lines = readFileSync(join(root, 'js', f), 'utf8').split('\n'); let cur = null;

@@ -1,5 +1,7 @@
+import { studyRule } from './adaptive.js';
+import { keypad, enterKey } from './keyboard.js';
 import { beginStep, answerStep, remaining } from './checkpoint.js';
-import { watchLayer } from './ui.js';
+import { watchLayer, stressPressed } from './ui.js';
 import { ownsWriter } from './writer.js';
 // Translation mode: a sentence in one language, typed in the other, in both directions. An answer is right when it matches
 // one of the accepted wordings (js/trmatch.js). The sentences are built into data/tr by tools/build_tr.py: an index that
@@ -148,7 +150,7 @@ async function ruleFor(n, key) {
   LIX ??= fetch('data/lab/index.json').then(r => r.ok ? r.json() : null).catch(() => null); const ix = await LIX; if (!ix) { LIX = null; return null; }
   if (!obj(ix.s) || !Array.isArray(ix.s[n]) || !ix.s[n].some(t => Array.isArray(t) && t[0] === key)) return null;
   RULES[n] ??= fetch(`data/lab/s${n}.json`).then(r => r.ok ? r.json() : null).catch(() => null); const j = await RULES[n]; if (!j) { delete RULES[n]; return null; }
-  const t = (Array.isArray(j.tags) ? j.tags : []).find(t => Array.isArray(t) && t[0] === key); return t && typeof t[2] === 'string' && t[2] ? [String(t[1] || ''), t[2]] : null;
+  const t = (Array.isArray(j.tags) ? j.tags : []).find(t => Array.isArray(t) && t[0] === key); return t && typeof t[2] === 'string' && t[2] ? [String(t[1] || ''), studyRule(key,n,t[2])] : null;
 }
 const mixH = t => String(t).split(/\{([^}]*)\}/).map((p, i) => i % 2 ? `<span class="ru">${ruH(p)}</span>` : esc(p)).join('');
 // The cards of the lesson words a sentence practises. A card id is made as in indexData of js/data.js.
@@ -302,7 +304,7 @@ function fit() { const vv = window.visualViewport; if (!vv || !root) return; if 
 if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
 function openSes(extra) {
   ui(); stopSpeak(); TS = Object.assign({ pos: 0, cleared: 0, total: 0, right: 0, wrong: 0, combo: 0, best: 0, xp: 0, t0: Date.now(), last: Date.now(), missed: new Map(), wrongIds: new Set(), fin: false, opts: {} }, extra);
-  root.style.height = root.style.top = root.style.bottom = ''; root.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#trStress').classList.toggle('on', !!S.stress); $('#trStress').setAttribute('aria-pressed', String(!!S.stress)); actx(); sfx('start'); fit();
+  root.style.height = root.style.top = root.style.bottom = ''; root.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; stressPressed(); actx(); sfx('start'); fit();
 }
 // next: another round follows at once ("Again", "Missed only"). A streak earned in this one is then shown when that one ends:
 // shown now, it would cover the new round and take the keys meant for its first answer.
@@ -320,7 +322,7 @@ function tally(ok, xp) {
   if (S.labCount !== false) { const L = logDay(); if (L.n === 0) s.firstToday = true; L.n++; if (ok) L.c++; L.t += Math.min(60, secs); META.tot.n = (META.tot.n || 0) + 1; s.xp += addXP(xp); save(); }
 }
 function react(ok, el) { sfx(ok ? 'good' : 'wrong', TS ? TS.combo : 0); hap(ok ? 'light' : 'bad'); pulse(ok ? .6 : -.9); flash(ok ? 'good' : 'bad'); if (ok && el) sparkAt(el, 12); }
-const kbd = () => `<div class="kbd">${['йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбюё'].map(r => `<div>${[...r].map(k => `<button data-act="trKb" data-k="${k}">${k}</button>`).join('')}</div>`).join('')}<div><button data-act="trKb" data-k="-">-</button><button class="wide" data-act="trKb" data-k=" ">пробел</button><button class="wide" data-act="trKb" data-k="bs" aria-label="Delete">${ic('back')}</button></div></div>`;
+const kbd = () => keypad('trKb');
 function show() {
   const s = TS; s.go = null; head(); if (s.pos >= s.q.length) return finish();
   const x = s.q[s.pos], it = x.it, ru = x.dir === 'r', pad = !ru && S.kbd; s.cur = { x, done: false, at: Date.now() };
@@ -495,8 +497,8 @@ Object.assign(TR_ACT, {
   trCont(el,e) { const s = TS; if (s && s.go && (e || Date.now() - s.cur.t1 >= 240)) { const g = s.go; s.go = null; sfx('tap'); g(); } },      // the second tap of a double tap on Check or I don’t know must not skip the answer
   trOver() { override(); },
   trSay(el) { const t = (el && el.dataset.say) || (TS && TS.cur && TS.cur.x.it[2]); if (t) speak(t, { force: true, tts: true }); hap(); },
-  trKb(el) { const inp = $('#trin'), k = el.dataset.k; if (!inp || !TS || !TS.cur || TS.cur.done) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else if (inp.value.length < 400) { inp.value += k; sfx('key'); } grow(inp); hap(); },      // a value set by code fires no input event, so the field is grown here
-  trStress() { setS('stress', !S.stress); document.body.classList.toggle('stress-on', !!S.stress); for (const id of ['#trStress', '#lStress', '#qStress']) { const b = $(id); if (b) { b.classList.toggle('on', !!S.stress); b.setAttribute('aria-pressed', String(!!S.stress)); } } sfx(S.stress ? 'on' : 'off'); hap(); },
+  trKb(el) { const inp=$('#trin'); if (!inp || !TS || TS.cur?.done) return; enterKey(inp,el.dataset.k); grow(inp); },
+  trStress() { setS('stress', !S.stress); stressPressed(); sfx(S.stress ? 'on' : 'off'); hap(); },
   trMenu() { menu(); },
   trQuit() { const s = TS; if (!s) return; sfx('close'); if (!s.fin && s.right + s.wrong > 0) finish(); else closeSes(); },
   trEnd() { closeSheets(); TR_ACT.trQuit(); },

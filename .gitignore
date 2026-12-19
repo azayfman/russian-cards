@@ -5,3 +5,5 @@ Thumbs.db
 tools/test/edgeprof-*/
 
 *.private.json
+
+/tools/node_modules/

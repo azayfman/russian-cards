@@ -1,3 +1,4 @@
+import { keypad, enterKey } from './keyboard.js';
 import { cardVersion } from './data.js';
 import { ownsWriter } from './writer.js';
 // The Texts section: sentence drills, quick reads and reading analysis. Its progress is kept apart from the cards.
@@ -6,13 +7,13 @@ import { gradeSentence, tokens as toks, equivalent } from './grading.js';
 import { trLabRow } from './translate.js';
 import { S, ST, META, save, setS, logDay, idbGet, idbSet } from './store.js';
 import { REV, THEM0, CUSTOM0, lessonName, CARDS, D, loadDict } from './data.js';
-import { levels, stage, moveStage, creditTyped, explain, hintKind } from './adaptive.js';
+import { levels, stage, moveStage, creditTyped, explain, hintKind, studyRule } from './adaptive.js';
 import { track, undoTrack, lemmaCard, evidence } from './learning.js';
 import { beginStep, answerStep, remaining, sample } from './checkpoint.js';
 import { newCustom, newDeckId } from './browse.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice, ruVoices } from './audio.js';
 import { addXP, celebQ, streak, grantFreeze, questEvent, checkAch } from './game.js';
-import { sheet, sheetUpdate, closeSheets, sheetOpen, modal, closeModal, toast, flash, confetti, pulse, sparkAt, tog, seg, sheetHead, confirmTap, leadCols } from './ui.js';
+import { stressPressed, sheet, sheetUpdate, closeSheets, sheetOpen, modal, closeModal, toast, flash, confetti, pulse, sparkAt, tog, seg, sheetHead, confirmTap, leadCols } from './ui.js';
 import { showCeleb, PRAISE, announce, normA } from './session.js';
 
 export const labHooks = { refresh() { }, tab() { return ''; } };
@@ -646,10 +647,10 @@ function renSheet(upd) {
   upd ? sheetUpdate(html) : sheet(html, () => { REN = null; }, { push: sheetOpen() });
 }
 const wordsH = (s, gl) => { const toks = String(s).match(WRE) || []; let i = 0; return esc(s).replace(WRE, w => { const g = gl ? glossAt(gl, toks, i) : null; i++; return `<span class="w"${g ? ` role="button" tabindex="0" data-g="${esc(g)}"` : ''}>${w.replace(/([а-яёА-ЯЁ])́/g, '<span class="st">$1</span>').replace(/́/g, '')}</span>`; }); };
-const kbd = () => `<div class="kbd">${['йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбюё'].map(r => `<div>${[...r].map(k => `<button data-act="labKb" data-k="${k}">${k}</button>`).join('')}</div>`).join('')}<div><button data-act="labKb" data-k="-">-</button><button class="wide" data-act="labKb" data-k=" ">пробел</button><button class="wide" data-act="labKb" data-k="bs" aria-label="Delete">${ic('back')}</button></div></div>`;
+const kbd = () => keypad('labKb');
 function openSes(mode, extra) {
   stopSpeak(); LS = Object.assign({ mode, pos: 0, cleared: 0, total: 0, right: 0, wrong: 0, score: 0, combo: 0, best: 0, xp: 0, t0: Date.now(), last: Date.now(), missed: new Map(), wrongIds: new Set(), byTag: {}, ans: [], fin: false }, extra);
-  const e = $('#lab'); e.style.height = e.style.top = e.style.bottom = ''; e.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#lStress').classList.toggle('on', !!S.stress); actx(); sfx('start');
+  const e = $('#lab'); e.style.height = e.style.top = e.style.bottom = ''; e.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; stressPressed(); actx(); sfx('start');
 }
 // A streak or goal celebration waits while 'More' or 'Redo' opens the next round, and shows when that one closes.
 function celebLater() { if (LS) return; if (STARTING) return setTimeout(celebLater, 300); if (celebQ.length) showCeleb(); }
@@ -782,7 +783,7 @@ function fillDone(val, giveUp) {
   const model = q.whole ? ruH(q.model || fullText(it)) : isDash(it[3]) ? 'no word goes here' : ruH(it[3]), mine = q.whole ? wordDiff(val, q.model) : esc(String(val).trim());
   const note = how === 'order' ? `<small>Another accepted order · <span class="ru">${model}</span></small>` : '';
   const hint = !ok && !giveUp && q.assessment ? `<small>${esc(q.assessment.hint)}</small>` : '';
-  $('#lfb').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}" id="lres"><b${ok ? ' class="ru"' : ''}>${ok ? ruH(PRAISE[rnd(PRAISE.length)]) : giveUp ? 'Here it is' : form ? 'Target form found · retry the sentence' : 'Not quite'}</b>${hint}${ok ? note : `<span class="ans ru">${model}</span>`}${!ok && !giveUp && !q.choose ? `<small>You wrote: <span class="ru">${mine}</span></small>` : ''}</div>${rule ? `<div class="lrule"><b>${esc(x.tag[1])}</b>${mixH(x.tag[2])}${explain(it[4],it[3],x.tag[0],x.n)}</div>` : ''}<button class="chip lsay" data-act="say" data-say="${esc(fullText(it))}" data-tts="1">${ic('speaker')}Hear the sentence</button>`;
+  $('#lfb').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}" id="lres"><b${ok ? ' class="ru"' : ''}>${ok ? ruH(PRAISE[rnd(PRAISE.length)]) : giveUp ? 'Here it is' : form ? 'Target form found · retry the sentence' : 'Not quite'}</b>${hint}${ok ? note : `<span class="ans ru">${model}</span>`}${!ok && !giveUp && !q.choose ? `<small>You wrote: <span class="ru">${mine}</span></small>` : ''}</div>${rule ? `<div class="lrule"><b>${esc(x.tag[1])}</b>${mixH(studyRule(x.tag[0],x.n,x.tag[2]))}${explain(it[4],it[3],x.tag[0],x.n)}</div>` : ''}<button class="chip lsay" data-act="say" data-say="${esc(fullText(it))}" data-tts="1">${ic('speaker')}Hear the sentence</button>`;
   react(ok, $('.lcard', lbody)); if (S.labSay) setTimeout(() => { if (LS === s && s.cur === q) speak(fullText(it), { force: true, tts: true }); }, S.sfx && S.sfxAnswer !== false ? 380 : 0);      // the sentence waits for the answer sound to ring out
   // A missed sentence comes back later in the round, but only with at least three others in between; near the end it waits in the summary.
   const go = () => { if (LS !== s || s.cur !== q) return; s.go = null; x.tries = (x.tries || 0) + 1; if (!q.gram && S.labRetry && x.tries < 2 && s.q.length - s.pos - 1 >= 3) s.q.splice(Math.min(s.q.length, s.pos + 4 + rnd(3)), 0, Object.assign({}, x, { again: true })); else s.cleared++; s.pos++; showFill(); };
@@ -880,7 +881,14 @@ function quickPick(i) {
   react(role === 0, $('.rcard', lbody)); if (role === 1) toastOnce('weaker', 'So close', 'That answer is true. Another one answers the question more fully.');
   s.go = go; lfoot.innerHTML = `<div class="frow"><button class="btn p" data-act="labCont">Continue</button></div>`; if (!document.activeElement || document.activeElement.id !== 'ltin') try { $('[data-act=labCont]', lfoot).focus({ preventScroll: true }); } catch (e) { } requestAnimationFrame(() => { const r = $('#lfb'); r && r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
 }
-function toastOnce(k, a, b) { if (META.seenTips['lab' + k]) return; META.seenTips['lab' + k] = 1; save(); setTimeout(() => toast(a, b, 'bulb'), 500); }
+function toastOnce(k, a, b) {
+  const s=LS, key='lab'+k;
+  if (META.seenTips[key]) return;
+  setTimeout(()=>{
+    if (LS!==s || !s || s.fin || META.seenTips[key]) return;
+    META.seenTips[key]=1; save(); toast(a,b,'bulb');
+  },500);
+}
 
 // ----- analysis: a passage and its questions
 async function startDeep0(f, id, hear, today) { fixSet(); dictSoon();
@@ -1196,7 +1204,7 @@ export const LAB_ACT = {
     sfx('close'); if (!s.fin && s.mode !== 'deep' && s.right + s.wrong > 0) finish(); else closeSes();
   },
   labEnd() { closeSheets(); if (LS) LS.quitArmed = true; LAB_ACT.labQuit(); }, labMenu() { menu(); },
-  labStress() { setS('stress', !S.stress); document.body.classList.toggle('stress-on', !!S.stress); $('#lStress').classList.toggle('on', !!S.stress); $('#qStress').classList.toggle('on', !!S.stress); sfx(S.stress ? 'on' : 'off'); hap(); },
+  labStress() { setS('stress', !S.stress); stressPressed(); sfx(S.stress ? 'on' : 'off'); hap(); },
   labPick(el) {
     const s = LS; if (!s || s.fin) return; const i = +el.dataset.i;
     if (s.mode === 'fill') return fillDone(s.cur.opts[i], false); if (s.mode === 'quick') return quickSel(i);
@@ -1210,7 +1218,7 @@ export const LAB_ACT = {
   labCheck() { const i = $('#ltin'); i && fillDone(i.value, false); }, labSkip() { fillDone('', true); },
   labOver() { fillOverride(); },
   labCont() { const s = LS; if (s && s.go) { const g = s.go; s.go = null; sfx('tap'); g(); } },
-  labKb(el) { const inp = $('#ltin'), k = el.dataset.k; if (!inp || (LS.cur && LS.cur.done)) return; if (k === 'bs') { inp.value = inp.value.slice(0, -1); sfx('del'); } else { inp.value += k; sfx('key'); } hap(); },
+  labKb(el) { if (LS && !LS.cur?.done) enterKey($('#ltin'),el.dataset.k); },
   labEn() { const e = $('#len'); if (e) { e.hidden = !e.hidden; sfx('flip'); } },
   labJump(el) {
     const s=LS;

@@ -32,7 +32,18 @@ export function wordAt(text, word) {
   for (let i = text.indexOf(word); i >= 0; i = text.indexOf(word,i+1)) if (!LET.test(text[i-1] || ' ') && !LET.test(text[i+word.length] || ' ')) return i;
   return -1;
 }
-const gapOf = c => { const ex=hooks.exampleFor(c), at=wordAt(ex?.[0],ex?.[2]); return at<0 ? null : {ex,at}; };
+// Mask every repetition, including the two halves of «ни … ни …».
+export function contextGap(ex) {
+  const target=ex?.[2];
+  let rest=ex?.[0], text='', count=0, at;
+  while ((at=wordAt(rest,target))>=0) {
+    text+=rest.slice(0,at)+'_____';
+    rest=rest.slice(at+target.length);
+    count++;
+  }
+  return count ? {ex,text:text+rest,count} : null;
+}
+const gapOf = c => contextGap(hooks.exampleFor(c));
 function topicButton(key,r) {
   const [m,kind] = key.split('|');
   const sub=r[0]+' of '+r[1]+' right · Practice this weakness';
@@ -88,9 +99,9 @@ MODES.context = {
   show(c) {
     const g=gapOf(c);
     if (!g) return MODES.write.show(c);
-    const {ex,at}=g, target=ex[2];
-    const q=SES.cur={kind:'case',base:c,ruAns:true,ans:target,label:'Complete the sentence',say:ex[0],
-      promptHtml:`<div class="q-main ru sm">${ruH(ex[0].slice(0,at)+'_____'+ex[0].slice(at+target.length))}</div><div class="q-sub">${esc(ex[1])}</div>`};
+    const {ex,text,count}=g, target=ex[2];
+    const q=SES.cur={kind:'case',base:c,ruAns:true,ans:target,label:count>1?'Type the repeated word once':'Complete the sentence',say:ex[0],
+      promptHtml:`<div class="q-main ru sm">${ruH(text)}</div><div class="q-sub">${esc(ex[1])}</div>`};
     showType(q,qCard(q));
   }
 };

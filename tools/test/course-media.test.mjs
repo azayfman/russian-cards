@@ -13,15 +13,28 @@ const { prepSentences, headAcc } = await import('../../js/drills.js'); await pre
 const { hooks } = await import('../../js/session.js');
 const { norm, plain } = await import('../../js/util.js');
 const A = '\u0301', LET = /[а-яёА-ЯЁ\u0301a-zA-Z-]/;
-const examples = JSON.parse(read('data/examples.json'));
+const examples = JSON.parse(read('data/examples.json')), senses = JSON.parse(read('data/card-examples.json'));
+const {wordAt, contextGap}=await import('../../js/coach.js');
+const matched=new Set();
 
-// ----- examples: each entry is shown on a card, its target form stands in its sentence, and most cards have one
+// ----- examples: each entry is shown on a card, its target form stands in its sentence, and all course entries have a usable gap
 const cards = [...new Set([...Object.values(DM.byL).flat(), ...Object.values(DM.byLx).flat(), ...Object.values(DM.byLn || {}).flat()])];
 const shown = new Set(); let official = 0, withEx = 0;
 const exOf = w => cards.filter(c => norm(c.ru) === w).map(c => hooks.exampleFor(c));
 for (const c of cards) {
   const e = hooks.exampleFor(c), k = c.n + ':' + norm(plain(headAcc(c.ru)) || c.key);
-  if (c.k !== 2) { official++; if (e) withEx++; }
+  if (DM.byL[c.n]?.includes(c)) {
+    official++;
+    const gap=contextGap(e);
+    assert.ok(gap, `${c.id} needs an example with a whole word or phrase to complete`);
+    assert.equal(wordAt(gap.text,e[2]),-1,`${c.id} gives away the target`);
+    if (/^(и|ни)…/.test(c.ru)) assert.equal(gap.count,2);
+    if (senses[c.id]) {
+      assert.deepEqual(e,senses[c.id],`${c.id} has lost its specific example`);
+      matched.add(c.id);
+    }
+    withEx++;
+  }
   if (e && examples[k] && examples[k][0] === e[0]) shown.add(k);
 }
 // The news words (course.json "news") are cards once js/data.js builds them (byLn); until then their examples wait for them.
@@ -35,7 +48,9 @@ for (const [k, e] of Object.entries(examples)) {
   assert.ok(at >= 0, `${k}: target «${e[2]}» is not a word of «${e[0]}»`);
   assert.ok(plain(e[0]).replace(/[^а-яё ]/gi, '').trim().split(/\s+/).length > e[2].split(/\s+/).length, `${k}: the sentence is only the card's own words`);
 }
-assert.ok(withEx >= 1950, `official cards with an example: ${withEx} of ${official}`);
+assert.equal(official,DM.LESSONS().flatMap(n=>DM.byL[n]).length);
+assert.equal(withEx,official);
+assert.deepEqual(matched,new Set(Object.keys(senses)));
 const one = (w, re, why) => { const es = exOf(w); assert.ok(es.length && es.every(e => e && re.test(e[0])), why + ': ' + JSON.stringify(es.map(e => e && e[0]))); };
 one('по-испански', /по-испа́нски/, 'по-испански shows по-испански, not «испанский язык»');
 one('англичанин', /англича́нин/, 'англичанин shows англичанин, not англичанка');

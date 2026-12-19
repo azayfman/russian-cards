@@ -2,12 +2,12 @@
 import { $, $$, esc, ic, ruH, plain, norm, fmtDays, DAYMS, dstart, uid, ACU, daysBetween, plural } from './util.js';
 import { ST, S, META, save, readLog } from './store.js';
 import { D, CARDS, byL, byLx, deckCards, LESSONS, lessonName, lessonShort, lessonLabel, customDecks, isCustom, CUSTOM0, PRON, ruOf, sayOf, loadDict, DICT, addCustom, removeCustom, searchCards, posName, genderName, audioFor, THEM0 } from './data.js';
-import { skillPanel } from './coach.js';
+import { skillPanel, contextGap } from './coach.js';
 import { stat, matchStatus, STATUS, patchCard, markKnown, resetCards, reschedule, recallNow, isDue } from './srs.js';
 import { sheet, sheetUpdate, closeSheet, sheetOpen, toast, sheetHead, confirmTap, SACT, isDocked } from './ui.js';
 import { SES, hooks, tinAttr } from './session.js';
 import { sfx, hap } from './audio.js';
-import { prepSentences } from './drills.js';
+import { prepSentences, sentencesReady } from './drills.js';
 import { OR_N } from './data.js';
 import { orOn, orCards, orCardInfo } from './orus.js';
 
@@ -134,7 +134,7 @@ function sourceNote(c,ex,st) {
   if (c.news) return '<p class="note">Supplement · app-authored news vocabulary</p>';
   const index=byL[c.n]?.indexOf(c) ?? -1;
   const group=c.k===2?'Additional list':c.k===1?'Sub-entry':'Course list';
-  const example=ex ? ex.length>=4 ? (ex[3]?'Lesson translation · '+esc(ex[3]):'App-authored example') : 'Practice example' : '';
+  const example=ex ? ex.length>=4 ? (ex[3]?'Matched to this meaning · Lesson translation · '+esc(ex[3]):'App-authored for this meaning') : 'Matched by word form' : '';
   return `<details class="more"><summary>${group}${index>=0?' · row '+(index+1):''} · Source</summary>
     <p class="note">${example}${example?' · ':''}Course build ${esc(D.built)}. List numbers refer to the app.</p>
     ${c.n===101 && c.id.includes('вид на жительство')?'<p class="note">This entry occurs twice in the list. Both rows are retained for comparison with the book.</p>':''}
@@ -145,6 +145,8 @@ function sourceNote(c,ex,st) {
 export async function openCard(id, keepScroll, o = {}) {      // o.dock: tapped in the Cards list, so on a wide screen it opens beside it
   const c = CARDS[id]; if (!c) return; flushNote(); const s = ST.cards[id] || {}, k = stat(id), y = keepScroll ? $('#sp').scrollTop : 0;
   const say = sayOf(c), native = !!audioFor(say);
+  const needsExamples = c.t==='v' && !c.o && !c.custom && !sentencesReady();
+  let waiting = needsExamples;
   const html = () => {
     const { nd, ad } = tableFor(c, DICT);
     const ex = hooks.exampleFor(c), verbs = c.t === 'v' ? (c.vs || []).filter(v => D.verbs[v]) : [];
@@ -156,7 +158,9 @@ export async function openCard(id, keepScroll, o = {}) {      // o.dock: tapped 
     ${c.t !== 'v' ? `<div class="mod">Forms</div><div class="panel">${verbTable(c.vb)}</div>` : ''}
     ${verbs.map(v => `<div class="mod"><span><span class="ru" style="text-transform:none;letter-spacing:0;font-size:15px">${ruH(D.verbs[v].i)}</span><span style="text-transform:none;letter-spacing:0;font-weight:500"> · ${aspName(D.verbs[v].a)}</span></span><button data-act="card" data-id="c:${esc(v)}">Open</button></div><div class="panel">${verbTable(D.verbs[v])}</div>`).join('')}
     ${nd ? `<div class="mod">Declension</div><div class="panel">${nounTable(nd)}</div>` : ''}${ad ? `<div class="mod">Forms</div><div class="panel" style="overflow-x:auto">${adjTable(ad)}</div>` : ''}
-    ${ex || c.ex ? `<div class="mod">Example</div><div class="panel"><div class="ru" style="font:600 19px/1.35 var(--fr)">${ruH(ex ? ex[0] : c.ex)}</div><div style="color:var(--mute);margin-top:4px">${esc(ex ? ex[1] : c.exEn || '')}</div><button class="chip" style="margin-top:10px" data-act="say" data-say="${esc(ex ? ex[0] : c.ex)}" data-force="1">${ic('speaker')}Listen</button></div>` : ''}
+    ${ex || c.ex ? `<div class="mod">Example</div><div class="panel"><div class="ru" style="font:600 19px/1.35 var(--fr)">${ruH(ex ? ex[0] : c.ex)}</div><div style="color:var(--mute);margin-top:4px">${esc(ex ? ex[1] : c.exEn || '')}</div><button class="chip" style="margin-top:10px" data-act="say" data-say="${esc(ex ? ex[0] : c.ex)}" data-force="1">${ic('speaker')}Listen</button>
+     ${!SES && !document.body.classList.contains('in-session') && contextGap(ex) ? `<button class="chip" style="margin-top:10px" data-act="practiceSkill" data-k="use" data-id="${esc(id)}">Fill in the blank</button>` : ''}</div>`
+     : needsExamples ? `<p class="note" role="status">${waiting?'Loading examples…':`Example unavailable. <button class="chip" data-act="retryExample" data-id="${esc(id)}">Try again</button>`}</p>` : ''}
     ${c.custom ? `<div class="quick" style="margin-top:14px"><button class="chip" data-act="cedit" data-id="${esc(id)}">${ic('pencil')}Edit</button><button class="chip" data-act="cdel" data-id="${esc(id)}">${ic('trash')}Delete</button></div>` : ''}
     ${sourceNote(c,ex,s)}
     <div class="mod">My note</div><textarea class="inp" id="cnote" data-id="${esc(id)}" placeholder="A mnemonic, an example, anything that helps. It shows on the back of the card.">${esc(s.no || '')}</textarea>
@@ -169,7 +173,26 @@ export async function openCard(id, keepScroll, o = {}) {      // o.dock: tapped 
   if (keepScroll) $('#sp').scrollTop = y;
   if (isDocked()) { if (keepScroll && !SES) hooks.refresh(); markOpen(id); }      // beside the list: its dot follows a star or a reset, and the open card is marked in it
   history(id);
-  if (!DICT && c.lem) { await loadDict(); const n = $('#cnote'); if (n && n.dataset.id === id && document.activeElement?.id!=='courseRef') { const yy = $('#sp').scrollTop, typing = document.activeElement === n, at = n.selectionStart; flushNote(); sheetUpdate(html()); $('#sp').scrollTop = yy; history(id); if (typing) { const m = $('#cnote'); m.focus(); try { m.setSelectionRange(at, at); } catch (e) { } } } }
+  if (needsExamples || (!DICT && c.lem)) {
+    await Promise.all([needsExamples && prepSentences(), !DICT && c.lem && loadDict()]);
+    waiting=false;
+    const note=$('#cnote');
+    if (note?.dataset.id!==id) return;
+    const active=document.activeElement;
+    const editing=active===note || active?.id==='courseRef';
+    const pos=editing ? [active.selectionStart,active.selectionEnd] : null;
+    const yy=$('#sp').scrollTop;
+    flushNote();
+    sheetUpdate(html());
+    history(id);
+    if (editing) {
+      const field=$('#'+active.id);
+      field.value=active.value;
+      field.focus({preventScroll:true});
+      field.setSelectionRange(...pos);
+    }
+    $('#sp').scrollTop=yy;
+  }
 }
 
 // ----- your own cards

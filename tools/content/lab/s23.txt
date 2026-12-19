@@ -248,7 +248,7 @@
 Эта игра {заинтересовала|интересовать / заинтересовать|заинтересовал, заинтересовали, заинтересуют} всех болельщиков. = This game caught the interest of all the fans.
 Его всегда {интересовал|интересовать / заинтересовать} только футбол. = Only soccer ever interested him.
 
-# raz | Раз, раза | After 1: {раз}. After 2, 3, 4: {раза}. After 5 and more, and after {много}, {сколько}: {раз}. | раз, раза, разы
+# raz | Раз, раза | After 1: {раз}. After 2, 3, 4: {раза}. With endings 11–14, 0 and 5–9, or after {много}, {сколько}: {раз}. | раз, раза, разы
 Сестра ходит в бассейн три {раза} в неделю. = My sister goes to the pool three times a week.
 Он бегает один {раз} в день. = He runs once a day.
 Мы играем в футбол два {раза} в месяц. = We play soccer twice a month.

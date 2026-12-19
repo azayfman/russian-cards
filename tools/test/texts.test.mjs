@@ -14,7 +14,7 @@ await import('../../js/session.js');
 await loadData();
 Object.assign(S, { sfx: false, haptics: false, xp: false, confetti: false, celeb: false, fx: false, reduceMotion: true });
 const lab = await import('../../js/lab.js'), { labTest: T, judgeWhole, exLevel, exNeed, hyGloss, phraseHere, glossAt, labImport, labExport, labReset, courseCard } = lab;
-const { examplePair, explain, mergeStages, stage, hintKind } = await import('../../js/adaptive.js');
+const { examplePair, studyRule, explain, mergeStages, stage, hintKind } = await import('../../js/adaptive.js');
 const { contrasts, pairQueue, PAIRS } = await import('../../js/contrast.js');
 const { evidence } = await import('../../js/learning.js');
 const json = async f => (await fetch(f)).json();
@@ -70,6 +70,17 @@ eq([exNeed(6), exNeed(7), exNeed(5)], [4, 5, 4], 'what each level needs');
 const L2 = exLevel({ x1: [6, 6], x1p: [6, 6], x2: [4, 6], x2p: [3, 6], x3: [0, 6] }); eq([L2.lo, L2.hi], ['x1p', 'x2p'], 'a bare hold with half the next level gives a range');
 
 // 6. Grammar examples are matched to the exact point.
+const {form:countForm}=await import('../../js/numbers.js');
+for (const [n,noun] of [[12,'лет'],[21,'год'],[22,'го́да'],[25,'лет'],[112,'лет']])
+  eq(countForm(n,'год','го́да','лет'),noun,'age after '+n);
+for (const noun of ['21 год','22 го́да','25 лет','112 лет']) ok(studyRule('age.let',21,'').includes(noun),noun);
+ok(studyRule('num24',18,'').includes('11–14'),'two does not include twelve');
+ok(studyRule('num5',27,'').includes('22 до́ма'),'twenty-two does not take genitive plural');
+ok(studyRule('kuda.gde',9,'').includes('в or на'),'location with в / на');
+ok(studyRule('kuda.gde',24,'').includes('под столо́м'),'location under');
+ok(studyRule('kuda.gde',24,'').includes('под стол.'),'movement under');
+ok(examplePair('loc.u',12)[1].includes('в лесу́'),'the special locative');
+ok(examplePair('poltora.n',19)[2].includes('полторы́'),'feminine one and a half');
 const ex = (t, l) => (examplePair(t, l) || [])[1] || null;
 ok(!/нет/.test(ex('gender', 2) || ''), 'gender does not get нет + genitive');
 ok(/Он здесь/.test(ex('gender', 2)), 'gender gets он / она');

@@ -630,11 +630,11 @@ svg.chart .ar{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
 .hc .top h1,.hc .sec,.hc .legend,.hc .note,.hc .modhead,.hc .view .empty{background:color-mix(in srgb,var(--bg) 90%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--bg) 90%,transparent);border-radius:8px}
 .hc #scrim{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) calc(var(--scrim)*40% + 40%),transparent) 0,color-mix(in srgb,var(--bg) calc(var(--scrim)*60% + 30%),transparent) 34%,color-mix(in srgb,var(--bg) calc(var(--scrim)*150% + 10%),transparent) 100%)}
 .dense .row{min-height:46px;padding:9px 13px}.dense .panel{padding:13px}.dense .sec{margin-top:18px}
-.rm *,.rm *::before,.rm *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+.rm *,.rm *::before,.rm *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}
 /* the phone's Reduce Motion does what the app's own switch does (.rm above); the painting reads it in fx.js */
-@media (prefers-reduced-motion:reduce){.view,.fc.in,.opt,.qcard,.sp,#sheet{animation:none}*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+@media (prefers-reduced-motion:reduce){.view,.fc.in,.opt,.qcard,.sp,#sheet{animation:none}*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}}
 /* while a session, sheet or dialog covers the screens, nothing under it keeps animating or is composited */
-.in-session #app{visibility:hidden;transition:opacity .6s ease,transform .35s var(--ease),visibility 0s .32s}
+.in-session #app{visibility:hidden;transition:none}
 .in-session #app .btn::after,body:has(#sheet:not([hidden]),#modal:not([hidden])) #app .btn::after{animation-play-state:paused}
 @media (min-width:700px){#app{padding-left:24px;padding-right:24px}.modes{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
 @media (max-height:620px){.stackw{min-height:250px}.fcw{min-height:240px}.big{font-size:calc(32px*var(--fs))}}
@@ -719,3 +719,79 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
 .reply-box .btn{min-width:85px;flex:1 1 auto}
 .reply-box .lnk{padding:10px;font-size:15px}
 .reply-box h3{scroll-margin-top:95px}
+
+/* Optional, locally scored practice comparison */
+#practiceTrial { overflow-wrap:anywhere; }
+#practiceTrial :is(p,h3) { margin-block:.8em; }
+#practiceTrial .btn.full { margin-block:.35rem; white-space:normal; }
+#practiceTrial :is(textarea,select) { min-width:0; max-width:100%; }
+#practiceTrial .row.col { padding-inline:.65rem; }
+#practiceTrial .trialBar { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; }
+.trialBar b { margin-right:auto; }
+#trialClock { display:block; width:100%; height:.6rem; accent-color:var(--acc); margin:1rem 0; }
+#trialSeconds { font-variant-numeric:tabular-nums; }
+#practiceTrial .trialCue { text-align:center; font-size:1.24em; line-height:1.4; }
+#practiceTrial .trialAnswer { color:var(--ink); font-size:1.15em; white-space:pre-wrap; }
+#practiceTrial summary { cursor:pointer; padding:.8rem .1rem; }
+.trialTable { width:100%; font-size:.92em; font-variant-numeric:tabular-nums; border-collapse:collapse; }
+.trialTable caption { padding:.25em; font-weight:600; }
+.trialTable :is(th,td) { padding:.55em .35em; text-align:center; border-block-end:1px solid var(--line); }
+.trialTable :is(td,th):first-child { text-align:left; }
+
+
+/* The card itself is the tap target. Show the equivalent keyboard action
+   whenever it has focus, without repeating it in the grading controls. */
+.stackw { position:relative; }
+.stackw .flip-access { position:absolute; z-index:4; inset-block-end:.9rem; }
+.flip-access:not(:focus) {
+  width:1px; height:1px; min-height:0; padding:0; border:0; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap;
+}
+.fc:focus-visible { outline:3px solid var(--acc); outline-offset:3px; border-radius:26px; }
+
+/* Keep each row within a split-screen phone or a narrow sheet. */
+.kbd { min-width:0; }
+.kbd button { min-width:0; padding-inline:0; touch-action:manipulation; }
+.kbd .pad-bottom button.wide { min-width:3.4em; }
+.kbd .pad-bottom button:last-child { min-width:36px; }
+.kbd .pad-bottom .ic { width:18px; }
+.kbd[data-device="1"] { margin-block:.25rem; }
+.kbd[data-device="1"] button.wide { display:flex; gap:.5rem; align-items:center; justify-content:center; }
+.kbd[data-device="1"] button.wide .ic { width:1.25em; }
+@media(max-height:620px) {
+  .kbd { gap:3px; margin-top:5px; }
+  .kbd button { height:36px; }
+}
+@media(max-height:450px) {
+  .kbd button { height:32px; }
+  #sfoot:has(.kbd),#trfoot:has(.kbd) { max-height:65dvh; overflow-y:auto; }
+}
+
+.ach>div { min-width:0; overflow-wrap:anywhere; }
+.ach { grid-template-columns:repeat(3,minmax(0,1fr)); }
+:is(.mod button[data-act=examPrep],.lcard .lnk,.reply-box summary) { min-height:44px; padding-block:9px; }
+.reply-box summary { cursor:pointer; }
+@media(max-width:359px) {
+  .top { gap:6px; flex-wrap:wrap; }
+  .top h1 { font-size:27px; overflow-wrap:anywhere; }
+  .ach { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .kbd>div { gap:2px; }
+  .kbd .pad-bottom button.wide { min-width:2.95em; }
+  .kbd button { font-size:17px; }
+}
+@media(max-height:450px) and (min-width:530px) {
+  #trs:has(.kbd),#ses:has(#sfoot .kbd) {
+    display:grid;
+    grid-template-columns:minmax(0,4fr) minmax(0,6fr);
+    grid-template-rows:auto minmax(0,1fr);
+    align-content:start;
+  }
+  #trs:has(.kbd) .sh,#ses:has(#sfoot .kbd) .sh { grid-column:1/-1; }
+  #trfoot:has(.kbd),#sfoot:has(.kbd) { max-height:100%; padding-top:0; }
+  #trs:has(.kbd) #trbody { padding:0 3px 10px 12px; }
+  #trs:has(.kbd) .trcard { padding:15px 10px; }
+  #trs:has(.kbd) .trcard .qlabel { padding-inline:0; }
+  #trs:has(.kbd) .trq { font-size:calc(20px * var(--fs)); }
+  #trfoot:has(.kbd) .btn { min-height:44px; padding:9px; }
+  #ses:has(#sfoot .kbd) #combo { position:absolute; top:48px; }
+}

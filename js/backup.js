@@ -1,3 +1,4 @@
+import { mergeTrials } from './trial-model.js';
 import { dictionaryId } from './dictionary-ids.js';
 // Backups and sync: checking a file before anything in it is used, merging it record by record, and the copy kept before a
 // step that replaces or erases progress (so it can be undone). No screen code here: main.js and sync.js ask and report.
@@ -50,7 +51,7 @@ export function describe(j) {
   return { cards, custom: (j.custom || []).length, days, reviews: Array.isArray(j.revlog) ? j.revlog.length : null, xp: j.meta?.xp || 0, exported: j.exported ? new Date(j.exported) : null };
 }
 export const describeHere = () => describe({ cards: ST.cards, custom: ST.custom, meta: META });
-export const hasProgress = () => Object.values(ST.cards).some(r => r.s > 0 || r.no || r.ref || r.st) || ST.custom.length > 0 || META.xp > 0;
+export const hasProgress = () => Object.values(ST.cards).some(r => r.s > 0 || r.no || r.ref || r.st) || ST.custom.length > 0 || !!META.trials?.length || !!META.replies?.length || META.xp > 0;
 
 // ----- one card from two devices
 const SCHED = ['s', 'd', 'i', 'e', 'r', 'l', 'p', 'S', 'D', 't', 'lg', 'le', 'rs'], NOTES = ['no', 'ref', 'st', 'fl', 'su'];
@@ -151,6 +152,7 @@ export async function mergeInto(j, { replace = false, settings = false } = {}) {
 function mergeCounters(m, replace) {
   for (const k of ['ach', 'log', 'best', 'tot', 'quests', 'frozen', 'seenTips', 'lessonTests']) if (!obj(META[k])) META[k] = {};
   if (replace) return;
+  if (m.trials) META.trials=mergeTrials(META.trials,m.trials);
   if (m.replies) {
     const all=new Map();
     for (const r of [...META.replies||[],...m.replies]) {

@@ -1,7 +1,7 @@
 // Trainers: focused drills on one skill each (stress, spelling, gender, cases, aspect pairs, numbers, sentences, speaking, alphabet).
 import { $, $$, esc, ic, ruH, rnd, shuffle, plain, norm, pick as pickOne, VOWELS, vowelCount, ACU, clamp, wait, sayClean, headword } from './util.js';
 import { S, META, save } from './store.js';
-import { D, CARDS, DICT, loadDict, loadSentences, deckCards, LESSONS, ruOf, PRON, PSAY, REV } from './data.js';
+import { D, CARDS, DICT, getJSON, loadDict, loadSentences, deckCards, LESSONS, ruOf, PRON, PSAY, REV } from './data.js';
 import { sfx, hap, speak, stopSpeak, playBlob, applySession, noRuVoice } from './audio.js';
 import { SES, MODES, sbody, sfoot, record, afterAnswer, advance, qCard, optsHtml, showType, makeQ, mcOptions, react, sealFx, normA, hooks, updHead, PRAISE, tinAttr, checkTyped, diffHtml, checkWrite, playPrompt } from './session.js';
 import { toast, sparkAt, pulse } from './ui.js';
@@ -358,11 +358,20 @@ export function tilesOf(ru) {
 const sentId = x => x.n + ':' + norm(x.ru).replace(/[^а-я]/g, '').slice(0, 24);
 // When each sentence was last shown, so a round starts with the ones not seen for longest (META.sseen, at most 900 kept).
 function markSeen(x) { const m = META.sseen ??= {}; m[sentId(x)] = Date.now(); const k = Object.keys(m); if (k.length > 900) k.sort((a, b) => m[a] - m[b]).slice(0, k.length - 800).forEach(id => delete m[id]); }
-export async function prepSentences() {
-  if (SENT) return SENT; const [raw, extra, senses] = await Promise.all([loadSentences(), fetch('data/examples.json').then(r => r.json()).catch(() => ({})),
-    fetch('data/card-examples.json').then(r=>r.json()).catch(()=>({}))]);
-  if (SENT) return SENT;
-  SENT = []; SIDX = {}; SENSE = {}; EXTRA = extra || {};
+let sentenceLoad=null, complete=false;
+export const sentencesReady = () => complete;
+export function prepSentences() {
+  if (complete) return Promise.resolve(SENT);
+  // The background warm-up, a just-opened card and a drill can start together.
+  return sentenceLoad ??= indexSentences().finally(()=>{ sentenceLoad=null; });
+}
+async function indexSentences() {
+  const [raw, extra, senses]=await Promise.all([loadSentences(),
+    getJSON('data/examples.json').catch(()=>null),
+    getJSON('data/card-examples.json').catch(()=>null)]);
+  const valid=[raw,extra,senses].every(x=>x && Object.keys(x).length);
+  if (!valid && SENT?.length) return SENT;
+  SENT = []; SIDX = {}; SENSE = {}; EXTRA = extra || {}; PAIRS=null;
   const posOf = {}; for (const c of Object.values(CARDS)) if (c.t === 'v' && c.pos) posOf[norm(headAcc(c.ru))] ??= c.pos;
   const shape = (t, lem) => { t = plain(t).toLowerCase(); const l = norm(lem || ''); if (D.verbs[l] || (!posOf[l] && /(ть|ться|ти|чь)$/.test(l))) return /(ть|ться|ти|тись|чь|чься)$/.test(t) ? 'inf' : /(л|ла|ло|ли|лся|лась|лось|лись)$/.test(t) ? 'vpast' : 'vfin'; const p = posOf[l]; return p === 'a' ? 'adj' : p === 'n' ? 'noun' : 'other'; };
   for (const n in raw) for (const r of raw[n]) {
@@ -388,6 +397,8 @@ export async function prepSentences() {
   // data/examples.json, then a Phrases sentence of the nearest earlier lesson; never one from a later lesson.
   hooks.exampleFor = c => {
     if (c.t !== 'v' || !SIDX) return null;
+    // A failed download must not substitute a homonym or cache an incomplete index.
+    if (!complete) return c.ex ? customEx(c) : null;
     if (Object.hasOwn(senses,c.id)) return senses[c.id];
     if (c.ex) return customEx(c);
     if (SENSE[c.key]) return asEx(pickFor(c, SENSE[c.key]));
@@ -396,6 +407,7 @@ export async function prepSentences() {
     const ex = EXTRA[c.n + ':' + key] || EXTRA[c.n + ':' + c.key], twin = ex && owner.get(norm(ex[0])); if (ex && (!twin || twin === c.key)) return ex;      // not the sentence written for its twin
     if (!cand.length) return null; const near = Math.max(...cand.map(s => s.n)); return asEx(pickFor(c, cand.filter(s => s.n === near)));
   };
+  complete=valid;
   return SENT;
 }
 // The sentences of a round: the chosen lessons' Phrases and, for Word order and Dictation, their example sentences too; the ones not
@@ -502,23 +514,41 @@ MODES.speak = {
 const recHint = t => { const h = $('#rechint'); if (h) h.textContent = t; };
 const recBtn = on => { const b = $('#recbtn'); if (!b) return; b.classList.toggle('on', on); b.classList.remove('wait'); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Stop recording' : 'Record'); };
 function stopRec() { const r = REC; REC = null; if (!r) return; try { r.rec && r.rec.state !== 'inactive' && r.rec.stop(); } catch (e) { } try { r.stream && r.stream.getTracks().forEach(t => t.stop()); } catch (e) { } }
+function cancelTake() {
+  if (!REC) return;
+  stopRec(); applySession(); recBtn(false); recHint('Recording cancelled. Try again or skip.');
+}
+document.addEventListener('visibilitychange',()=>{ if (document.hidden) cancelTake(); });
+window.addEventListener('pagehide',cancelTake);
+window.addEventListener('rc-closed',cancelTake);
 export async function recToggle() {
   const s = SES, q = s && s.cur; if (!q || !q.speak || q.done || s.fin) return;
   if (REC) { if (REC.q === q) { if (!REC.pending) try { REC.rec.stop(); } catch (e) { } return; } stopRec(); }      // a second tap while the microphone starts does nothing
-  stopSpeak(); q.cmp++; REC = { s, q, pending: true }; const b = $('#recbtn'); if (b) b.classList.add('wait');      // q.cmp: a comparison still waiting for the model voice must not play the old take
+  if (typeof MediaRecorder!=='function' || !navigator.mediaDevices?.getUserMedia) {
+    recHint('Recording unavailable. Practice aloud and choose Skip to continue without a grade.'); return;
+  }
+  stopSpeak(); q.cmp++; const request=REC={ s, q, pending: true }; const b = $('#recbtn'); if (b) b.classList.add('wait');      // q.cmp: a comparison still waiting for the model voice must not play the old take
   const alive = () => SES === s && s.cur === q && !s.fin && !q.done;
   try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) { }      // iOS records only in a session that allows it
   let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch (e) { if (REC && REC.q === q) REC = null; applySession(); if (alive()) { recBtn(false); toast('The microphone is not available', 'Allow the microphone when the app asks, or in Settings → Apps → Safari → Microphone', 'info'); sfx('err'); } return; }
-  if (!alive() || !REC || REC.q !== q) { stream.getTracks().forEach(t => t.stop()); if (REC && REC.q === q) REC = null; applySession(); return; }      // the card or the session moved on while the microphone started
+  catch (e) { if (REC!==request) return; REC = null; applySession(); if (alive()) { recBtn(false); toast('The microphone is not available', 'Allow the microphone when the app asks, or in Settings → Apps → Safari → Microphone', 'info'); sfx('err'); } return; }
+  if (!alive() || REC!==request || document.hidden) { stream.getTracks().forEach(t => t.stop()); if (REC===request) { REC=null; applySession(); recBtn(false); } return; }      // the card or the session moved on while the microphone started
   let rec; try { const type = window.MediaRecorder && MediaRecorder.isTypeSupported ? ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported(t)) : null; rec = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream); }
   catch (e) { stream.getTracks().forEach(t => t.stop()); REC = null; applySession(); recBtn(false); toast('Recording does not work here', 'This browser cannot record sound', 'info'); sfx('err'); return; }
   const chunks = []; REC = { s, q, rec, stream };
   const cap = setTimeout(() => { try { rec.state !== 'inactive' && rec.stop(); } catch (e) { } }, SES && SES.cur && SES.cur.base && SES.cur.base.t === 's' ? 15000 : 8000), watch = setInterval(() => { if (!alive()) try { rec.state !== 'inactive' && rec.stop(); } catch (e) { } }, 300);      // never past 8 s (15 for a sentence), and never past the card or the session
   rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
+  rec.onerror=()=>{
+    clearTimeout(cap); clearInterval(watch);
+    if (REC?.rec!==rec) return;
+    stopRec(); applySession();
+    if (alive()) { recBtn(false); recHint('Recording failed. Try again or skip without a grade.'); }
+  };
   rec.onstop = async () => {
-    clearTimeout(cap); clearInterval(watch); stream.getTracks().forEach(t => t.stop()); if (REC && REC.rec === rec) REC = null; applySession(); if (!alive()) return;
-    recBtn(false); q.blob = new Blob(chunks, { type: rec.mimeType || 'audio/mp4' }); const p = $('#recplay'); if (p) { p.disabled = false; p.style.opacity = 1; }
+    clearTimeout(cap); clearInterval(watch); stream.getTracks().forEach(t => t.stop()); if (REC?.rec!==rec) return; REC = null; applySession(); if (!alive()) return;
+    recBtn(false);
+    if (!chunks.length) { recHint('No sound recorded. Try again or skip without a grade.'); return; }
+    q.blob = new Blob(chunks, { type: rec.mimeType || 'audio/mp4' }); const p = $('#recplay'); if (p) { p.disabled = false; p.style.opacity = 1; }
     META.tot.spoken = (META.tot.spoken || 0) + 1; save(); recHint('Now compare: the model first, then you.');
     const t = q.cmp; await speak(q.say, { force: true }); if (alive() && q.cmp === t && !REC) await playBlob(q.blob);
     if (alive()) { $$('.spkg', sfoot).forEach(x => { x.disabled = false; }); if (q.cmp === t) recHint('How did it sound? Record again, or grade it.'); }      // a grade means something only once you have heard yourself
