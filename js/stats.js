@@ -6,7 +6,7 @@ import { counts, stat, forecast, recallNow } from './srs.js';
 import { streak, rankOf, RANKS, insignia, ACH } from './game.js';
 import { SRC, live } from './data.js';
 import { orBandRows } from './orus.js';
-import { SACT, toast } from './ui.js';
+import { SACT, toast, secCols } from './ui.js';
 import { startSession } from './session.js';
 
 // Words marked as known before (never reviewed here) get a pale segment of their own: they count as known until their first checkup.
@@ -67,6 +67,7 @@ export function renderStats() {
   ${hard.length ? `<h2 class="sec"><span>Cards you forget most</span><button data-sact="stHard">Study them</button></h2><div class="grp">${hard.map(id => { const c = CARDS[id]; return `<button class="crow" data-act="card" data-id="${esc(id)}"><i class="dot ${stat(id)}"></i><span><b class="ru">${ruH(c.ru)}</b><small>${esc(c.en)}</small></span><span class="tg">${ST.cards[id].l}× forgotten</span></button>`; }).join('')}</div>` : ''}
   <h2 class="sec"><span>Records</span></h2><div class="grp">${recs.map(r => `<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
   <h2 class="sec"><span>Achievements</span><span style="flex:none;text-transform:none;letter-spacing:0;font-weight:600">${Object.keys(META.ach).length} of ${ACH.length}</span></h2><div class="ach">${ACH.map(a => `<div class="${META.ach[a[0]] ? 'got' : ''}"><i>${ic(META.ach[a[0]] ? a[3] : 'lock')}</i><b>${a[1]}</b>${a[2]}</div>`).join('')}</div>`;
+  secCols(el);      // a wide screen: the sections in two columns
   fillLog();
 }
 async function fillLog() {

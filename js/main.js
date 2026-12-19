@@ -30,7 +30,7 @@ import { mergeStages } from './adaptive.js';
 import { mergeEvidence, evidence } from './learning.js';
 import { TODAY_ACT, todayHooks } from './today.js';
 import { remaining } from './checkpoint.js';
-import { stepTxt } from './ui.js';
+import { stepTxt, isDocked } from './ui.js';
 import { examCards } from './views.js';
 import { OR_ACT, orBoot, orExport, orImport, orReset } from './orus.js';
 import { TR_ACT, trHooks, trBusy, trExport, trImport, trReset } from './translate.js';
@@ -60,7 +60,8 @@ const TABS = ['home', 'course', 'lab', 'cards', 'stats', 'set'];
 const TABY = {};
 function showTab(v) {
   if (TAB && TAB !== v) TABY[TAB] = window.scrollY;
-  setTab(v); for (const k of TABS) $('#v-' + k).hidden = k !== v; $$('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); $('.tabbar').style.setProperty('--ti', TABS.indexOf(v));
+  if (TAB !== v && isDocked()) closeSheets();      // the card pane belongs to the Cards screen (wide.css)
+  if (document.documentElement.dataset) document.documentElement.dataset.tab = v; setTab(v); for (const k of TABS) $('#v-' + k).hidden = k !== v; $$('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); $('.tabbar').style.setProperty('--ti', TABS.indexOf(v));
   window.scrollTo(0, 0); const el = $('#v-' + v); el.style.animation = 'none'; refreshView(); void el.offsetWidth; el.style.animation = ''; if (v === 'set') offlineRow();      // drawn first: the restart lays out the new view, not the old one
   if (TABY[v]) window.scrollTo(0, TABY[v]);
 }
@@ -203,7 +204,7 @@ const ACT = {
   sy(el) { stressTap(+el.dataset.i); }, tl(el) { tileTap(+el.dataset.i); }, untl(el) { tileBack(+el.dataset.k); }, btl(el) { buildTap(+el.dataset.i); }, unbtl(el) { buildBack(+el.dataset.k); }, gpick(el) { genderPick(el.dataset.g); },
   rec() { recToggle(); }, recPlay() { recPlay(); }, spk(el) { speakGrade(+el.dataset.g); },
   // cards
-  card(el) { if (CARDS[el.dataset.id]) openCard(el.dataset.id); },
+  card(el) { if (CARDS[el.dataset.id]) openCard(el.dataset.id, false, { dock: !!el.closest('#v-cards') }); },
   cstar(el) { const id = el.dataset.id; patchCard(id, { st: ST.cards[id]?.st ? null : 1 }); sfx('star'); hap(); openCard(id, true); }, csusp(el) { const id = el.dataset.id; patchCard(id, { su: ST.cards[id]?.su ? null : 1 }); sfx('seg'); hap(); openCard(id, true); },
   cflag(el) { const id = el.dataset.id, f = ((ST.cards[id]?.fl || 0) + 1) % FLAGS.length; patchCard(id, { fl: f || null }); sfx('seg'); hap(); openCard(id, true); },
   cknown(el) { markKnown([el.dataset.id]); toast('Marked as known', '', 'check'); sfx('good'); openCard(el.dataset.id, true); }, creset(el) { confirmTap(el, () => { resetCards([el.dataset.id]); toast('Progress reset for this card'); sfx('seg'); openCard(el.dataset.id, true); }); },

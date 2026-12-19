@@ -113,6 +113,25 @@ try {
     return { n, more: $('#lbody').innerText.length - before };`);
   check(q.n === 4 && q.more > 0, 'a quick read can be answered', q.err || `${q.n} choices, ${q.more} characters of feedback`);
   await page(HOME);
+  // the iPad (css/wide.css): a rail instead of the tab bar; held sideways, two columns and the card beside the list
+  const vp = (width, height) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: true });
+  await vp(1180, 820); await sleep(700);
+  const pad = await page(`${HOME} await w(400);
+    const t = $('#tabs').getBoundingClientRect(), cols = !!$('#v-home .hcols');
+    $('button[data-act="tab"][data-v="cards"]').click(); await w(900);
+    const rows = document.querySelectorAll('#v-cards .crow'); if (rows.length < 2) return { err: 'fewer than two cards in the list' };
+    rows[0].click(); await w(700); const first = ($('#spc .big') || {}).innerText, dock = document.documentElement.classList.contains('dock'), live = !$('#app').inert;
+    document.querySelectorAll('#v-cards .crow')[1].click(); await w(700); const second = ($('#spc .big') || {}).innerText, sel = document.querySelectorAll('#v-cards .crow.sel').length;
+    return { rail: t.width < 140 && t.height > 400, cols, dock, live, swapped: !!first && !!second && first !== second, sel };`);
+  check(pad.rail && pad.cols, 'an iPad held sideways: a rail and two columns', pad.err || JSON.stringify({ rail: pad.rail, cols: pad.cols }));
+  check(pad.dock && pad.live && pad.swapped && pad.sel === 1, 'an iPad held sideways: a tapped card opens beside the list, and the next one replaces it', pad.err || JSON.stringify(pad));
+  await vp(820, 1180); await sleep(700);
+  const up = await page(`await w(300); return { dock: document.documentElement.classList.contains('dock'), modal: $('#app').inert, rail: $('#tabs').getBoundingClientRect().width < 140 };`);
+  check(!up.dock && up.modal && up.rail, 'turned upright: the card becomes a drawer over the list, and the rail stays', JSON.stringify(up));
+  await vp(430, 932); await sleep(700);
+  const phone = await page(`${HOME} await w(300); const t = $('#tabs').getBoundingClientRect(); return { bar: t.width > 380 && t.height < 140, cols: !!$('#v-home .hcols') };`);
+  check(phone.bar && !phone.cols, 'back at phone size: the tab bar and one column', JSON.stringify(phone));
+  await send('Emulation.clearDeviceMetricsOverride');
   check(!errors.length, 'no script errors on the page', errors.length ? errors.slice(0, 5).join(' | ') : '');
 } catch (e) { fail++; console.log('FAIL', e.message.split('\n')[0]); }
 finally {
@@ -124,5 +143,5 @@ finally {
   server.close();
   for (let i = 0; i < 10; i++) { try { rmSync(prof, { recursive: true, force: true, maxRetries: 3, retryDelay: 300 }); } catch (e) { } if (!existsSync(prof)) break; await sleep(500); }
 }
-console.log(fail ? fail + ' smoke check(s) failed' : 'the app starts, draws every tab, opens every mode, keeps a graded card and answers a quick read');
+console.log(fail ? fail + ' smoke check(s) failed' : 'the app starts, draws every tab, opens every mode, keeps a graded card, answers a quick read, and lays out for the iPad');
 process.exit(fail ? 1 : 0);

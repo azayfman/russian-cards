@@ -9,7 +9,7 @@ import { beginStep, answerStep, remaining } from './checkpoint.js';
 import { newCustom, newDeckId } from './browse.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice, ruVoices } from './audio.js';
 import { addXP, celebQ, streak, grantFreeze, questEvent, checkAch } from './game.js';
-import { sheet, sheetUpdate, closeSheets, sheetOpen, modal, closeModal, toast, flash, confetti, pulse, sparkAt, tog, seg, sheetHead, confirmTap } from './ui.js';
+import { sheet, sheetUpdate, closeSheets, sheetOpen, modal, closeModal, toast, flash, confetti, pulse, sparkAt, tog, seg, sheetHead, confirmTap, leadCols } from './ui.js';
 import { showCeleb, PRAISE, announce, normA } from './session.js';
 
 export const labHooks = { refresh() { }, tab() { return ''; } };
@@ -344,6 +344,7 @@ export function renderLab() {
   ${d ? `<h2 class="sec"><span>Today in this section</span></h2><div class="sgrid" style="margin:0"><div><b>${d[0]}</b><small>${nn(d[0], 'sentence')}${d[0] ? ' · ' + pct(d[1], d[0]) + '%' : ''}</small></div><div><b>${d[2] + d[4]}</b><small>${nn(d[2] + d[4], 'question')}${d[2] + d[4] ? ' · ' + pct(d[3] + d[5], d[2] + d[4]) + '% best' : ''}</small></div><div><b>${Math.round(d[6] / 60)}</b><small>minute${Math.round(d[6] / 60) === 1 ? '' : 's'}</small></div></div>` : ''}
   ${weak.length ? `<h2 class="sec"><span>Weak spots so far</span><button data-act="labTopics">All points</button></h2><div class="grp">${weak.map(t => tagRow(t)).join('')}</div>` : ''}
   <h2 class="sec"><span>Know the questions</span></h2><div class="grp"><button class="row" data-act="labGuide"><i class="lead">${ic('compass')}</i><span>Reading for the best answer<small>What the four choices are doing, and how to tell them apart</small></span>${ic('next')}</button><button class="row" data-act="labStats"><i class="lead">${ic('chart')}</i><span>Your reading profile<small>${profileLine()}</small></span>${ic('next')}</button></div>`;
+  leadCols(el, 2);      // a wide screen: the drills and Translation on the left, reading, listening and the exams on the right
 }
 function tagStats(ls) {      // every grammar point of these lessons with what has been done
   const out = []; for (const n of ls) for (const t of IX.s[n] || []) { const r = LB.tag[tk(n, t[0])] || [0, 0]; out.push({ n, key: t[0], title: t[1], total: t[2], right: r[0], wrong: r[1] }); } return out;

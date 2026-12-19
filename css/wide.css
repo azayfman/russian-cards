@@ -1,0 +1,82 @@
+/* The iPad (and any screen at least 740 px wide and 600 px tall: a phone turned sideways keeps the phone layout).
+   Tablet: the tabs become a rail down the left side, screens widen, sessions and drawers grow.
+   Wide (1000 px and up: an iPad held sideways, or the 13-inch one upright): drawers slide in from the right, the Study
+   screen splits into two columns, and on the Cards screen the open card stands beside the list (html.dock, ui.js). */
+@media (min-width:740px) and (min-height:600px){
+ :root{--rail:96px;--sl:env(safe-area-inset-left,0px)}
+ /* the rail */
+ #tabs{top:0;right:auto;width:calc(var(--rail) + var(--sl));padding:calc(var(--st) + 14px) 0 calc(var(--sb) + 14px) calc(var(--sl) + 12px);display:flex;align-items:center}
+ .tabbar{width:72px;max-width:none;margin:0;grid-template-columns:1fr;grid-auto-rows:minmax(64px,auto);gap:2px;padding:8px 6px;border-radius:24px}
+ .tabbar button{padding:10px 2px 8px;font-size:11.5px;gap:4px}
+ .tabbar button .ic{width:24px;height:24px}
+ .tabbar button.on .ic{transform:scale(1.14)}
+ .tabglow{top:8px;bottom:auto;left:6px;right:6px;width:auto;height:calc((100% - 16px - 10px)/6);transform:translateY(calc(var(--ti,0)*(100% + 2px)))}
+ .no-tablabels .tabbar button{padding:14px 2px}
+ .in-session #tabs{transform:translateX(-140%)}
+ /* the screens: wider, beside the rail */
+ #app{max-width:none;margin:0 0 0 calc(var(--rail) + var(--sl));padding:calc(var(--st) + 18px) 28px calc(var(--sb) + 36px)}
+ #app>.view{max-width:720px;margin-left:auto;margin-right:auto}
+ .top h1{font-size:34px}
+ .path{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .path>:not(.lnode){grid-column:1/-1}
+ .modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .modes.three{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #toasts{left:calc(var(--rail) + var(--sl))}
+ .in-session #toasts{left:0}
+ /* sessions: the card and the question area grow with the screen */
+ .sh,.sbody,.sfoot{max-width:760px}
+ .fcw{max-width:540px;height:min(100%,680px)}
+ /* the bigger card carries bigger words (the Settings text size still scales them) */
+ .fc .big{font-size:calc(48px*var(--fs))}.face .en{font-size:calc(31px*var(--fs))}.face .en.long{font-size:calc(23px*var(--fs))}
+ .q-main{font-size:calc(36px*var(--fs))}
+ /* a typed answer: Check sits under the field instead of a screen's height below it, and both stay clear of the keyboard */
+ #ses:has(#sbody>.tin) #sbody,#ses:has(#sbody textarea) #sbody,#trbody{flex:0 1 auto}
+ /* drawers: wider, and taller before they scroll */
+ .sp{max-width:680px}
+ #modal .mbox{max-width:440px}
+}
+
+@media (min-width:1000px) and (min-height:600px){
+ :root{--pane:clamp(420px,40vw,540px)}
+ #app>.view{max-width:1040px}
+ /* the Study screen in two columns (views.js moves the side panels into .hc2) */
+ .hcols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 26px;align-items:start}
+ .hc1>:first-child,.hc2>:first-child{margin-top:0}
+ .hc2>.panel.xp:first-child{margin-top:0!important}
+ .path{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .modes{grid-template-columns:repeat(4,minmax(0,1fr))}
+ /* a drawer slides in from the right, full height, instead of rising from the bottom */
+ #sheet{justify-content:flex-end;align-items:stretch}
+ .sp{width:var(--pane);max-width:none;max-height:none;height:100%;border:0;border-left:1px solid var(--line2);border-radius:26px 0 0 26px;padding:calc(var(--st) + 10px) 20px calc(var(--sb) + 22px);box-shadow:-18px 0 60px rgba(0,0,0,.6);animation-name:drawerIn}
+ #sheet.out .sp{animation-name:drawerOut}
+ .sp .grab{display:none}
+ .sph{margin:0 -20px 14px;padding:10px 20px}
+ /* Cards: the list on the left, the open card in a pane on the right; the screen behind stays live */
+ html[data-tab=cards] #app{margin-right:var(--pane);padding-right:22px}
+ html[data-tab=cards] #app>.view{max-width:760px}
+ html.dock #sheet{left:auto;width:var(--pane);background:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none}
+ html.dock .sp{width:100%;border-radius:0;box-shadow:-10px 0 40px rgba(0,0,0,.45);animation:none}
+ html.dock #sheet.out .sp{animation:fadeOut .16s ease-in both}
+ html[data-tab=cards]:not(.dock) #dockph{display:grid}
+}
+#dockph{display:none;position:fixed;top:0;right:0;bottom:0;z-index:3;width:var(--pane);place-items:center;padding:40px 48px;text-align:center;font:500 15.5px/1.5 var(--fb);color:var(--mute);background:color-mix(in srgb,var(--bg) 62%,transparent);border-left:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none}
+#dockph b{display:block;font:700 21px var(--fd);color:var(--ink);margin-bottom:6px}
+body.in-session #dockph{display:none!important}
+@keyframes drawerIn{from{transform:translateX(100%)}to{transform:none}}@keyframes drawerOut{to{transform:translateX(100%)}}
+@media (min-width:1000px) and (min-height:600px){
+ #v-cards .crow.sel{background:color-mix(in srgb,var(--acc) 15%,transparent);box-shadow:inset 3px 0 0 var(--acc)}
+}
+@media (min-width:1000px) and (min-height:600px){
+ /* Progress and Texts in two columns (ui.js secCols, leadCols) */
+ .wcols{column-count:2;column-gap:26px}
+ .wblk{break-inside:avoid;display:flow-root}
+ .wcols>.wblk:first-child>.sec{margin-top:4px}
+ .lcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 26px;align-items:start}
+ .lcols>div>:first-child{margin-top:12px!important}
+ .lcols .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ach{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media (min-width:1000px) and (min-height:600px){
+ #app>#v-set{max-width:780px}      /* a list of settings reads better narrow */
+}

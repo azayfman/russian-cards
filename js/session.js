@@ -376,7 +376,7 @@ const meets = (a, b) => { for (const x of a) if (b.has(x)) return true; return f
 const shapeOf = c => /[.!?…]$/.test(String(c.en || '').trim()) || /[.!?…]$/.test(plain(ruOf(c)).trim()) ? 's' : /^to\s/i.test(c.en || '') ? 'v' : 'w';
 const sound = c => norm(sayClean(sayOf(c))).replace(/[^\p{L}\d ]/gu, '').trim();
 export function distract(card, n, f) {
-  const key = x => f === 'en' ? x.en : plain(ruOf(x)), en0 = (card.en || '').trim().toLowerCase(), ru0 = plain(ruOf(card)), pool = SES.pool.filter(x => x.t !== 'f' && x.id !== card.id && (x.en || '').trim().toLowerCase() !== en0 && plain(ruOf(x)) !== ru0), cl = clsOf(card), sh = shapeOf(card), seen = new Set([key(card)]), out = [];
+  const key = x => f === 'en' ? x.en : norm(plain(ruOf(x))), en0 = (card.en || '').trim().toLowerCase(), ru0 = norm(plain(ruOf(card))), pool = SES.pool.filter(x => x.t !== 'f' && x.id !== card.id && (x.en || '').trim().toLowerCase() !== en0 && norm(plain(ruOf(x))) !== ru0), cl = clsOf(card), sh = shapeOf(card), seen = new Set([key(card)]), out = [];
   // Not a wrong option: a card that shares a meaning or a Russian form with the answer, or in Listen one that sounds the same.
   const E0 = senses(card.en, false), R0 = senses(ruOf(card), true), heard = SES.mode === 'listen' || SES.cur?.sec === 'listen' ? sound(card) : null;
   const fair = x => !meets(senses(x.en, false), E0) && !meets(senses(ruOf(x), true), R0) && (heard == null || sound(x) !== heard);
@@ -390,7 +390,7 @@ export function distract(card, n, f) {
   // Now and then one look-alike (стол beside стул): a word that starts the same or differs by a letter or two. Not always, so the look-alike is no clue.
   const r0 = norm(plain(ruOf(card))), alike = card.t === 'v' && Math.random() < .5 ? shuffle(near.filter(x => { const r = norm(plain(ruOf(x))); return r.length > 2 && (r.slice(0, 3) === r0.slice(0, 3) || lev(r, r0) <= 2); })).slice(0, 1) : [];
   const tiers = [frequent, alike, shuffle(near.filter(x => shapeOf(x) === sh)), shuffle(near), shuffle(same.filter(x => shapeOf(x) === sh)), shuffle(same), shuffle(pool), shuffle((byL[card.n] || []).concat(byL[S.cur] || [], byL[1] || []))];
-  for (const t of tiers) for (const x of t) { const k = key(x); if (x.id === card.id || seen.has(k) || (x.en || '').trim().toLowerCase() === en0 || plain(ruOf(x)) === ru0 || !fair(x)) continue; seen.add(k); out.push(x); if (out.length >= n) return out; } return out;
+  for (const t of tiers) for (const x of t) { const k = key(x); if (x.id === card.id || seen.has(k) || (x.en || '').trim().toLowerCase() === en0 || norm(plain(ruOf(x))) === ru0 || !fair(x)) continue; seen.add(k); out.push(x); if (out.length >= n) return out; } return out;
 }
 const lcsub = (a, b) => { let best = 0; for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) { let k = 0; while (a[i + k] && a[i + k] === b[j + k]) k++; if (k > best) best = k; } return best; };      // longest run of letters two words share
 const formOf = (c, i) => { const vb = c.vb; if (i == null) { const a = vb.np.map((f, k) => f ? k : -1).filter(k => k >= 0); i = a[rnd(a.length)]; } return { t: 'f', id: c.id, inf: c.inf, vb, i, f: vb.np[i], en: c.en, n: c.n }; };

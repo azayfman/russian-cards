@@ -21,9 +21,37 @@ export function keepValues(r) {
     else if (e.type === 'checkbox' || e.type === 'radio') e.toggleAttribute('checked', e.checked); else if (e.type !== 'file' && e.type !== 'password') e.setAttribute('value', e.value);
   }
 }
+// On a wide screen (an iPad held sideways) a card opened from the Cards list stands in a pane beside the list (opts.dock):
+// the list stays live, and the next card tapped replaces it. html.dock is the class wide.css lays it out by.
+const wideMQ = typeof matchMedia === 'function' ? matchMedia('(min-width:1000px) and (min-height:600px)') : { matches: false, addEventListener() { } };
+const dockable = () => wideMQ.matches && (document.documentElement.dataset || {}).tab === 'cards';
+let docked = false;
+export const isDocked = () => docked;
+const setDock = on => { docked = on; const c = document.documentElement.classList; c && c.toggle('dock', on); };
+export const WIDE = wideMQ;
+// A wide screen lays a long screen out in two columns. secCols: from the first section heading on, each heading with what
+// follows it is a block, and the blocks flow down two columns; a block holding achievements stays full width below them.
+export function secCols(el) {
+  if (!wideMQ.matches) return;
+  const kids = [...el.children], i = kids.findIndex(k => k.matches('h2.sec')); if (i < 0) return;
+  const cols = document.createElement('div'), tail = []; cols.className = 'wcols'; let b = null;
+  for (const k of kids.slice(i)) {
+    if (k.matches('h2.sec') || !b) { b = document.createElement('div'); b.className = 'wblk'; const n = k.nextElementSibling; if (n && n.matches('.ach')) tail.push(b); else cols.append(b); }
+    b.append(k);
+  }
+  el.append(cols, ...tail);
+}
+// leadCols: the panels before the first section heading (after the first `skip`) on the left, the sections on the right.
+export function leadCols(el, skip = 1) {
+  if (!wideMQ.matches) return;
+  const kids = [...el.children], i = kids.findIndex(k => k.matches('h2.sec')); if (i <= skip) return;
+  const w = document.createElement('div'), c1 = document.createElement('div'), c2 = document.createElement('div'); w.className = 'lcols';
+  c1.append(...kids.slice(skip, i)); c2.append(...kids.slice(i)); w.append(c1, c2); el.append(w);
+}
 // opts.push keeps the open drawer to come back to; opts.back runs when this drawer is shown again that way (to rebind what markup cannot carry).
 export function sheet(html, onClose, opts = {}) {
   const el = $('#sheet'), wasOpen = !el.hidden && !el.classList.contains('out'); clearTimeout(sheetT);      // a drawer that is still sliding shut must not take the new one with it
+  if (!wasOpen) setDock(!!opts.dock && dockable());      // what opens inside a pane stays in it
   if (wasOpen && opts.push) { keepValues($('#spc')); sheetStack.push({ html: $('#spc').innerHTML, close: sheetClose, back: sheetBack, y: $('#sp').scrollTop }); }
   else if (!opts.keep) sheetStack = [];
   if (!wasOpen) lastFocus = document.activeElement;
@@ -38,8 +66,8 @@ export function closeSheet(silent) {
   if (sheetStack.length) { const p = sheetStack.pop(); $('#spc').innerHTML = p.html; sheetClose = p.close; sheetBack = p.back; $('#sp').scrollTop = p.y; f && f(); p.back && p.back(); named(); sfx('close'); window.dispatchEvent(new Event('rc-sheet-back')); return; }
   if (!silent) sfx('close');
   refocus();
-  if (noMotion()) { el.hidden = true; $('#spc').innerHTML = ''; f && f(); return; }
-  el.classList.add('out'); clearTimeout(sheetT); sheetT = setTimeout(() => { el.hidden = true; el.classList.remove('out'); $('#spc').innerHTML = ''; }, 190); f && f();
+  if (noMotion()) { el.hidden = true; $('#spc').innerHTML = ''; setDock(false); f && f(); return; }
+  el.classList.add('out'); clearTimeout(sheetT); sheetT = setTimeout(() => { el.hidden = true; el.classList.remove('out'); $('#spc').innerHTML = ''; setDock(false); }, 190); f && f();
 }
 export const sheetOpen = () => !$('#sheet').hidden;
 export const dropSheetHandler = () => { sheetClose = null; };
@@ -51,7 +79,8 @@ function closeAll() { const hs = sheetStack.map(p => p.close).reverse(); sheetSt
 (function dragSheet() {
   const sp = $('#sp'); sp.tabIndex = -1; let x0 = 0, y0 = 0, dy = 0, drag = false, pid = null, t0 = 0, head = false;
   const grab = $('.grab', sp); if (grab) grab.style.touchAction = 'none';
-  sp.addEventListener('pointerdown', e => { head = !!e.target.closest('.grab,.sph'); if (sp.scrollTop > 0 && !head) return; if (e.target.closest('input,textarea,select,.artview,.scroll,.icv')) return; x0 = e.clientX; y0 = e.clientY; dy = 0; drag = false; pid = e.pointerId; t0 = Date.now(); });
+  sp.addEventListener('pointerdown', e => { if (wideMQ.matches) return;      // a drawer at the side is not pulled down
+    head = !!e.target.closest('.grab,.sph'); if (sp.scrollTop > 0 && !head) return; if (e.target.closest('input,textarea,select,.artview,.scroll,.icv')) return; x0 = e.clientX; y0 = e.clientY; dy = 0; drag = false; pid = e.pointerId; t0 = Date.now(); });
   sp.addEventListener('pointermove', e => { if (pid !== e.pointerId) return; dy = e.clientY - y0; if (!drag && dy > 12 && (head || sp.scrollTop <= 0)) { drag = true; sp.style.transition = 'none'; try { sp.setPointerCapture(e.pointerId); } catch (x) { } } if (drag) sp.style.transform = `translateY(${Math.max(0, dy)}px)`; });
   // A finger pulling a drawer down from its top would otherwise become a scroll, and the browser would cancel the pointer before the drag starts.
   // A sideways move (a wide table, say) still scrolls.
@@ -72,8 +101,9 @@ const shown = id => { const e = $(id); return !!e && !e.hidden && !(id === '#she
 let topWas = null; const backTo = {};
 function layers() {
   const top = [...LAYERS].reverse().find(id => id !== '#app' && id !== '#tabs' && shown(id)) || null, ti = top ? LAYERS.indexOf(top) : -1;
-  for (const id of LAYERS) { const e = $(id); if (e) e.inert = LAYERS.indexOf(id) < ti && (id === '#app' || id === '#tabs' || shown(id)); }
-  document.documentElement.classList.toggle('held', top === '#sheet' || top === '#modal');      // the page under a drawer stays put (app.css)
+  const pane = top === '#sheet' && docked;      // a docked card leaves the list beside it live
+  for (const id of LAYERS) { const e = $(id); if (e) e.inert = !pane && LAYERS.indexOf(id) < ti && (id === '#app' || id === '#tabs' || shown(id)); }
+  document.documentElement.classList.toggle('held', !pane && (top === '#sheet' || top === '#modal'));      // the page under a drawer stays put (app.css)
   if (top === topWas) return; const up = LAYERS.indexOf(top) > LAYERS.indexOf(topWas), was = topWas; topWas = top;
   if (up && (top === '#ses' || top === '#lab' || top === '#modal')) {
     const box = top === '#modal' ? $('#mbox') : $(top), a = document.activeElement; if (a && box && !box.contains(a)) backTo[top] = a;
@@ -84,6 +114,8 @@ function layers() {
     try { if (f && f.isConnected && !f.closest('[inert]')) f.focus({ preventScroll: true }); else if (into) into.focus({ preventScroll: true }); else { const t = $('#tabs button.on'); t && t.focus({ preventScroll: true }); } } catch (e) { }
   }
 }
+// Turned upright, the pane would cover the list: it becomes an ordinary drawer over it.
+try { wideMQ.addEventListener('change', () => { if (docked && !dockable()) { setDock(false); layers(); } }); } catch (e) { }
 try { if (typeof MutationObserver === 'function') { const mo = new MutationObserver(layers); for (const id of ['#ses', '#lab', '#sheet', '#modal']) { const e = document.getElementById(id.slice(1)); if (e) mo.observe(e, { attributes: true, attributeFilter: ['hidden', 'class'] }); } } } catch (e) { }
 // A div or span that acts as a button answers Enter and Space like one (phrase rows, say); real buttons and labels do it themselves.
 document.addEventListener('keydown', e => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.matches && t.matches('[role=button][tabindex]:not(button,a,label,input,.w)')) { e.preventDefault(); t.click(); } });

@@ -4,7 +4,7 @@ import { ST, S, META, save, readLog } from './store.js';
 import { D, CARDS, byL, byLx, deckCards, LESSONS, lessonName, lessonShort, lessonLabel, customDecks, isCustom, CUSTOM0, PRON, ruOf, sayOf, loadDict, DICT, addCustom, removeCustom, searchCards, posName, genderName, audioFor, THEM0 } from './data.js';
 import { skillPanel } from './coach.js';
 import { stat, matchStatus, STATUS, patchCard, markKnown, resetCards, reschedule, recallNow, isDue } from './srs.js';
-import { sheet, sheetUpdate, closeSheet, sheetOpen, toast, sheetHead, confirmTap, SACT } from './ui.js';
+import { sheet, sheetUpdate, closeSheet, sheetOpen, toast, sheetHead, confirmTap, SACT, isDocked } from './ui.js';
 import { SES, hooks, tinAttr } from './session.js';
 import { sfx, hap } from './audio.js';
 import { prepSentences } from './drills.js';
@@ -48,7 +48,8 @@ function sortTag(c) {
   if (BR.sort === 'recall') { const r = recallNow(c.id); return r != null ? Math.round(r * 100) + '% · ' : ''; }
   return '';
 }
-export const crow = c => { const s = ST.cards[c.id], k = stat(c.id); return `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot ${k}"></i><span><b class="ru">${ruH(c.ru)}</b><small>${esc(c.en)}</small><span ${SR}>${SN[k]}${s && s.st ? ', starred' : ''}${s && s.fl ? ', flagged ' + FLAGS[s.fl][0].toLowerCase() : ''}</span></span><span class="tg">${s && s.st ? ic('star') : ''}${s && s.fl ? `<i style="width:8px;height:8px;border-radius:50%;background:${FLAGS[s.fl][1]}"></i>` : ''}${sortTag(c)}${c.t === 'c' ? 'table ' : c.t === 'f' ? 'form ' : ''}${c.news ? 'news ' : c.k === 2 ? 'seen ' : ''}${lessonShort(c.n)}</span></button>`; };
+let OPEN = null;      // the card open in the pane beside the list (a wide screen), marked in the list
+export const crow = c => { const s = ST.cards[c.id], k = stat(c.id); return `<button class="crow${c.id === OPEN ? ' sel' : ''}" data-act="card" data-id="${esc(c.id)}"><i class="dot ${k}"></i><span><b class="ru">${ruH(c.ru)}</b><small>${esc(c.en)}</small><span ${SR}>${SN[k]}${s && s.st ? ', starred' : ''}${s && s.fl ? ', flagged ' + FLAGS[s.fl][0].toLowerCase() : ''}</span></span><span class="tg">${s && s.st ? ic('star') : ''}${s && s.fl ? `<i style="width:8px;height:8px;border-radius:50%;background:${FLAGS[s.fl][1]}"></i>` : ''}${sortTag(c)}${c.t === 'c' ? 'table ' : c.t === 'f' ? 'form ' : ''}${c.news ? 'news ' : c.k === 2 ? 'seen ' : ''}${lessonShort(c.n)}</span></button>`; };
 export function brRows() {
   const cs = brList(), wide = !!cs.wide, el = $('#clist'); if (!el) return; keepBR();
   $('#ccount').textContent = plural(cs.length, 'card') + (wide ? ' · from all lessons' : '');
@@ -113,7 +114,8 @@ export function tableFor(c, dict) {
   const n = dict.n[c.lem] || null, a = dict.a[c.lem] || null;
   return c.pos === 'a' ? (a ? { ad: a } : { nd: n }) : n ? { nd: n } : { ad: a };
 }
-export async function openCard(id, keepScroll) {
+export function markOpen(id) { OPEN = id || null; for (const r of document.querySelectorAll('#v-cards .crow')) r.classList.toggle('sel', !!id && r.dataset.id === id); }
+export async function openCard(id, keepScroll, o = {}) {      // o.dock: tapped in the Cards list, so on a wide screen it opens beside it
   const c = CARDS[id]; if (!c) return; flushNote(); const s = ST.cards[id] || {}, k = stat(id), y = keepScroll ? $('#sp').scrollTop : 0;
   const say = sayOf(c), native = !!audioFor(say);
   const html = () => {
@@ -133,8 +135,9 @@ export async function openCard(id, keepScroll) {
     <div class="mod">My note</div><textarea class="inp" id="cnote" data-id="${esc(id)}" placeholder="A mnemonic, an example, anything that helps. It shows on the back of the card.">${esc(s.no || '')}</textarea>`;
   };
   // A card opened from another drawer (the search, a lesson, another card) goes on top of it; coming back draws this card afresh.
-  if (keepScroll) sheetUpdate(html()); else sheet(html(), () => { if (!SES) hooks.refresh(); }, { push: !$('#sheet').hidden, back: () => openCard(id, true) });
+  if (keepScroll) sheetUpdate(html()); else sheet(html(), () => { OPEN = null; if (!SES) hooks.refresh(); }, { push: !o.dock && !$('#sheet').hidden, dock: o.dock, back: () => openCard(id, true) });
   if (keepScroll) $('#sp').scrollTop = y;
+  if (isDocked()) { if (keepScroll && !SES) hooks.refresh(); markOpen(id); }      // beside the list: its dot follows a star or a reset, and the open card is marked in it
   history(id);
   if (!DICT && c.lem) { await loadDict(); const n = $('#cnote'); if (n && n.dataset.id === id) { const yy = $('#sp').scrollTop, typing = document.activeElement === n, at = n.selectionStart; flushNote(); sheetUpdate(html()); $('#sp').scrollTop = yy; history(id); if (typing) { const m = $('#cnote'); m.focus(); try { m.setSelectionRange(at, at); } catch (e) { } } } }
 }

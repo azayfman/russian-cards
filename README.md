@@ -1,12 +1,14 @@
 # Русский
 
-A personal study app for the DLI Russian Basic Course: an independent study aid, not produced, endorsed or reviewed by the Defense Language Institute. It runs entirely in the browser, installs to the iPhone Home Screen, and works with no connection once it has been opened.
+A personal study app for the DLI Russian Basic Course: an independent study aid, not produced, endorsed or reviewed by the Defense Language Institute. It runs entirely in the browser, installs to the iPhone or iPad Home Screen, and works with no connection once it has been opened.
 
 **Open the app: https://azayfman.github.io/russian-cards/**
 
 This page is the repository, where the code is kept. The app itself is at the address above.
 
-**To install on an iPhone:** open that address in Safari (not this repository page), open the Share menu, then choose *Add to Home Screen* and leave *Open as Web App* switched on. Adding this repository page instead only puts a link to GitHub on the Home Screen. With *Open as Web App* off, the icon opens Safari and the progress is kept with Safari's, apart from the installed app.
+**To install on an iPhone or iPad:** open that address in Safari (not this repository page), open the Share menu, then choose *Add to Home Screen* and leave *Open as Web App* switched on. Adding this repository page instead only puts a link to GitHub on the Home Screen. With *Open as Web App* off, the icon opens Safari and the progress is kept with Safari's, apart from the installed app.
+
+**On an iPad** the tabs become a rail down the left and the screens widen. Held sideways (or on a 13-inch iPad either way up), the Study screen, Texts and Progress go to two columns, drawers slide in from the right, and on the Cards screen the card you tap opens beside the list. In a session, Check stays under the answer field. Each device keeps its own progress: carry it across with *Settings → Sync devices* or a backup file.
 
 **First steps.** The first time it opens, the app asks for your current lesson, whether you already know the earlier ones, and whether you want verb cards and a soundscape; all of it can be changed later in Settings. Then tap the *Today* card on the Study screen and follow its steps. Export a backup now and then (see below); the app reminds you every seven days once you have studied more than 30 cards.
 
@@ -126,7 +128,7 @@ The other scripts in `tools/` rebuild the data from its sources and are only nee
 | `tr_words.py` | Lists the numbered words of a lesson that no translation sentence names on a `W:` line yet (`python tools/tr_words.py <lesson>`) |
 | `fetch_audio.py`, `polite_get.py` | Finds, downloads and encodes the recordings → `audio/`, `data/audio.json` |
 | `build_themes.py` | Turns a painting into a theme: image, depth map, thumbnail |
-| `build_splash.py` | Draws the iPhone launch images in `splash/`, then prints the `<link rel="apple-touch-startup-image">` tags to paste into `index.html` |
+| `build_splash.py` | Draws the iPhone and iPad launch images in `splash/` (an iPad has one for each way up), then prints the `<link rel="apple-touch-startup-image">` tags to paste into `index.html` |
 | `orlib.py` | The OpenRussian helpers the builders share: reads the CSV tables, repairs Latin letters in them, looks up stressed forms (cached in `or2.pickle` beside the CSV files, rebuilt by itself when a CSV file or `orlib.py` changes) |
 | `serve.py` | The local server: `python tools/serve.py <port> <folder>`, with caching off |
 | `check.mjs` | Runs every test and checks the build: `data/assets.json`, `sw.js` and `data/examples.json` (`node tools/check.mjs [--ui] [--no-build]`) |
@@ -145,7 +147,7 @@ The other scripts in `tools/` rebuild the data from its sources and are only nee
 | `tools/test/offline.test.mjs` | Checks the generated service worker against the local files with simulated network failure (`node tools/test/offline.test.mjs`) |
 | `tools/test/trmatch.test.mjs`, `tools/test/translate.test.mjs` | Check the translation matcher, then every built sentence (each side accepts its own sentence, ids, word numbers, the index) and the mode: picking, the days a missed sentence returns, answers marked as right, damaged progress (`node tools/test/translate.test.mjs`) |
 | `tools/test/gallery.test.mjs` | Checks the gallery catalog, offline artwork files, search, filters and rotation (`node tools/test/gallery.test.mjs`) |
-| `tools/test/smoke-live.mjs` | Serves this folder and opens the app in a headless Edge or Chrome: it starts, every tab draws, every study mode opens, a graded card survives a reload, a quick read can be answered, and no script error is thrown (`node tools/test/smoke-live.mjs`; set `CHROME` to the browser's path if it is not found) |
+| `tools/test/smoke-live.mjs` | Serves this folder and opens the app in a headless Edge or Chrome: it starts, every tab draws, every study mode opens, a graded card survives a reload, a quick read can be answered, the iPad layout holds (a rail, two columns, the card beside the list, and back to the tab bar at phone size), and no script error is thrown (`node tools/test/smoke-live.mjs`; set `CHROME` to the browser's path if it is not found) |
 | `tools/test/live.mjs` | Opens the published site in a headless browser, waits for the offline copy, then reloads it with the network off and prints what it finds (`node tools/test/live.mjs [url]`). It looks for Edge or Chrome where Windows installs them, or at `CHROME`, and exits with an error if a step fails |
 
 ## Rebuilding content
