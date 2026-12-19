@@ -6,6 +6,27 @@ const lease = 'rc-writer', request = 'rc-handoff', paused = 'rc-wait';
 const token = Date.now() + '-' + Math.random();
 const lifetime = 15000;
 let active = false, guarded = false, fallback = false, heartbeat, release;
+// The receiving tab asks us to reload to release the writer. Do that
+// between data operations, never halfway through replacing a schedule
+// or updating the accompanying review history.
+let holds = 0, requested = 0;
+function handoff() {
+  if (!active || holds || !requested) return;
+  const age = Date.now() - requested;
+  requested = 0;
+  if (age > 2800) return; // The other tab already offered a retry.
+  try { sessionStorage.setItem(paused,'1'); } catch { return; }
+  location.reload();
+}
+export function deferHandoff() {
+  holds++;
+  let held = true;
+  return () => {
+    if (!held) return;
+    held = false;
+    if (!--holds && requested) setTimeout(handoff,0);
+  };
+}
 function readLease() {
   try { return JSON.parse(localStorage.getItem(lease) || 'null'); } catch { return null; }
 }
@@ -57,7 +78,7 @@ function waiting(message = 'Your progress is open in another tab.') {
         } catch { break; }
       }
     }
-    note.textContent = 'Close the other window and try again. A sleeping window may take a few seconds to release its copy.';
+    note.textContent = 'If the other window is saving, wait for it to finish. Then try again or close that window.';
     btn.disabled = false;
   };
   btn.focus();
@@ -67,8 +88,8 @@ async function start() {
   window.addEventListener('storage', e => {
     if (!active) return;
     if (e.key === request && e.newValue) {
-      try { sessionStorage.setItem(paused,'1'); } catch { return; }
-      location.reload();
+      requested = Date.now();
+      handoff();
     } else if ((e.key === lease && fallback && readLease()?.token !== token) || e.key === 'rc3at') staleWriter();
   });
   // Recheck before acting on an event if a background tab was frozen.

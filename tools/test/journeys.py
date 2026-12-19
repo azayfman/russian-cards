@@ -496,6 +496,176 @@ def data_screen(pg):
     pg.locator('[data-act=setSec]').filter(has_text='Offline and data').first.click()
 
 
+def delay_save(pg, prefix='undo'):
+    """Pause the notification after a real IndexedDB commit."""
+    pg.evaluate("""prefix=>{
+        window.releaseSave = null;
+        const proto=IDBTransaction.prototype,
+          desc=Object.getOwnPropertyDescriptor(proto,'oncomplete'),
+          put=IDBObjectStore.prototype.put;
+        IDBObjectStore.prototype.put=function(value,key) {
+          if (String(key).startsWith(prefix)) {
+            this.transaction.hold=true;
+            IDBObjectStore.prototype.put=put;
+          }
+          return put.apply(this,arguments);
+        };
+        Object.defineProperty(proto,'oncomplete',{...desc,set(cb){
+          if (!this.hold) return desc.set.call(this,cb);
+          Object.defineProperty(proto,'oncomplete',desc);
+          return desc.set.call(this,(...args)=>window.releaseSave=()=>cb(...args));
+        }});
+    }""",prefix)
+
+
+def cancel_recovery(browser,url):
+    with profile(browser,url) as pg:
+        baseline=inspect(pg,"""srs.applySrs(d.byL[18][0].id,3);
+            store.flush();
+            if (!await backup.keepUndo('Earlier copy')) throw Error('Initial Undo');
+            return JSON.stringify(ST.cards);""")
+        def unchanged():
+            state=inspect(pg,"""const old=await backup.readUndo();
+                return [JSON.stringify(ST.cards),old?.label,META.resetAt||0]""")
+            assert state==[baseline,'Earlier copy',0],state
+        data_screen(pg)
+        key(pg,'resetAll')
+        pg.locator('#dgo:enabled').wait_for()
+        delay_save(pg)
+        key(pg,'dangerGo')
+        until(pg,'!!window.releaseSave')
+        assert pg.locator('#dgo').is_disabled()
+        pg.locator('#spc [data-act=closeSheet]').filter(has_text='Cancel').click()
+        pg.evaluate('window.releaseSave()')
+        unchanged()
+        key(pg,'import')
+        # A delayed file read must never open a second confirmation,
+        # consume a stale form, or merge data after Escape.
+        file=pg.locator('#impf')
+        other=inspect(pg,"""return JSON.stringify({v:3,cards:{[d.byL[18][1].id]:
+            {...ST.cards[d.byL[18][0].id],no:'from another device'}}})""")
+        file.set_input_files({'name':'copy.json','mimeType':'application/json','buffer':other.encode()})
+        pg.evaluate("""()=>{
+          const read=File.prototype.text;
+          File.prototype.text=function(){
+            File.prototype.text=read;
+            return new Promise(resolve=>window.releaseFile=()=>resolve(read.call(this)));
+          };
+        }""")
+        pg.locator('#spc [data-act=impGo][data-r]').click()
+        until(pg,'!!window.releaseFile')
+        assert pg.locator('[data-act=impGo]:disabled').count()==2
+        pg.keyboard.press('Escape')
+        pg.evaluate("window.releaseFile()")
+        pg.wait_for_timeout(120)
+        assert pg.locator('#dgo,#impt').count()==0
+        unchanged()
+        key(pg,'import')
+        pg.locator('#impt').fill(other)
+        delay_save(pg)
+        pg.locator('#spc [data-act=impGo]:not([data-r])').click()
+        until(pg,'!!window.releaseSave')
+        assert pg.locator('#impt').is_disabled()
+        assert pg.locator('[data-act=undoGo]').is_disabled()
+        pg.keyboard.press('Escape')
+        pg.evaluate('window.releaseSave()')
+        unchanged()
+        reopen_title=pg.locator('#spc h2')
+        assert 'Offline and data' in reopen_title.inner_text()
+        pg.reload()
+        pg.locator('[data-act=todayGo]').first.wait_for()
+        unchanged()
+        return 'Cancel during Undo save, Escape during file read or merge, previous copy, grades and reload'
+
+
+def reset_recovery(browser,url):
+    with profile(browser,url) as pg:
+        inspect(pg,"""const c=d.byL[18][0];
+            srs.applySrs(c.id,3);srs.patchCard(c.id,{no:'Keep this note'});
+            skills.track(c,'listen',false,{test:true,expected:c.en});
+            store.flush();""")
+        def intact():
+            return inspect(pg,"""const c=d.byL[18][0],v=ST.cards[c.id];
+                return [v.s>0,v.no,!!skills.evidence().cards[c.id]]""")
+        assert intact()==[True,'Keep this note',True]
+        data_screen(pg)
+        key(pg,'resetAll')
+        pg.locator('#dgo:enabled').wait_for()
+        pg.evaluate("""()=>{
+            const put=IDBObjectStore.prototype.put;
+            window.restorePut=()=>{IDBObjectStore.prototype.put=put};
+            IDBObjectStore.prototype.put=function(value,key) {
+              if (key==='undo') throw Error('Simulated unavailable Undo store');
+              return put.apply(this,arguments);
+            };
+        }""")
+        key(pg,'dangerGo')
+        pg.locator('#dgo:enabled').filter(has_text='without a copy').wait_for()
+        assert intact()==[True,'Keep this note',True]
+        pg.evaluate("window.restorePut()")
+        pg.keyboard.press('Escape')
+        key(pg,'resetDeck')
+        pg.wait_for_timeout(660)
+        key(pg,'resetDeck')
+        pg.locator('[data-act=resetDeck]:enabled').first.wait_for()
+        assert intact()==[False,'Keep this note',False]
+        key(pg,'import')
+        pg.locator('#spc [data-act=undoGo]').wait_for()
+        key(pg,'undoGo')
+        pg.locator('#sheet').wait_for(state='hidden')
+        assert intact()==[True,'Keep this note',True]
+        data_screen(pg)
+        key(pg,'resetAll')
+        pg.locator('#dgo:enabled').wait_for()
+        key(pg,'dangerGo')
+        pg.locator('#spc [data-act=undoGo]').wait_for()
+        assert intact()==[False,'Keep this note',False]
+        key(pg,'undoGo')
+        pg.locator('#sheet').wait_for(state='hidden')
+        assert intact()==[True,'Keep this note',True]
+        return 'Undo unavailable, safe retry, deck and full reset, Undo, skill and note retention'
+
+
+def handoff_recovery(browser,url):
+    with profile(browser,url) as pg:
+        # Pause a real review-log write, after the app has started
+        # replacing schedules. Keep the second tab waiting until done.
+        raw=inspect(pg,"""const id=d.byL[18][1].id;
+          srs.applySrs(d.byL[18][2].id,3);
+          store.flush();
+          return JSON.stringify({v:3,cards:{[id]:{s:2,no:'restored'}},
+            revlog:[[Date.now(),id,3]],set:{cur:18,seen:true}});""")
+        other=pg.context.new_page()
+        other.goto(url)
+        switch=other.locator('.writer-wait button')
+        switch.wait_for()
+        pg.bring_to_front()
+        data_screen(pg)
+        key(pg,'import')
+        pg.locator('#impt').fill(raw)
+        pg.locator('#spc [data-act=impGo][data-r]').click()
+        pg.locator('#dgo:enabled').wait_for()
+        delay_save(pg,'log:')
+        key(pg,'dangerGo')
+        until(pg,'!!window.releaseSave')
+        pg.keyboard.press('Escape')
+        assert pg.locator('#dataApplying').is_visible()
+        pg.evaluate("""()=>window.addEventListener('storage',e=>{
+          if(e.key==='rc-handoff')window.requested=true;
+        })""")
+        switch.click()
+        until(pg,'!!window.requested',timeout=2500)
+        assert pg.locator('#dataApplying').is_visible()
+        pg.evaluate("window.releaseSave()")
+        other.locator('#tabs').wait_for()
+        pg.locator('.writer-wait button').wait_for()
+        result=inspect(other,"""const id=d.byL[18][1].id;
+          return [ST.cards[id]?.no, Object.keys(ST.cards).length, (await store.readLog())[0]?.[1]===id,
+            backup.lastRestore()?.cards, (await backup.readUndo())?.data.cards[d.byL[18][2].id]?.s>0]""")
+        assert result==['restored',1,True,1,True],result
+        return 'Tab takeover waits for scheduled cards, review history and Undo to finish saving'
+
+
 def recovery_buttons(browser,url):
     with profile(browser,url) as pg:
         inspect(pg,"""const card=d.byL[18][1];
@@ -654,6 +824,8 @@ def sync_devices(browser,url):
         assert expected[-1]==1
         connect(a,remote)
         key(a,'closeSheet')
+        key(a,'resetAll')
+        assert not a.locator('#dgo').count()
         key(a,'syncDevices')
         assert a.locator('#runSync').is_disabled()
         finish(a)
@@ -741,7 +913,7 @@ def main():
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[2]
     cases=(
-        history_recovery,
+        handoff_recovery, cancel_recovery, reset_recovery, history_recovery,
         quota_recovery, practice_recovery, writer_lease,
         delayed_reference,
         spelling_retry,

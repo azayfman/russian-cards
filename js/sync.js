@@ -90,6 +90,7 @@ async function snapshot() {
   return {v:3,cards,custom,meta,decks,del,lab:labExport(),tr:trExport(),or:orExport(),revlog:(await readLog()).filter(r=>r[0]>=from),exams:ST.set.exams};      // or: which Dictionary files hold the words studied, so the other device loads them
 }
 let busy=false;
+export const syncing = () => busy;
 export function syncSheet(merge) {
   const id=localStorage.getItem('rc-sync-id')||'', last=localStorage.getItem('rc-sync-date');
   sheet(sheetHead('Sync devices')+`<p class="note">Optional · Your study progress, history, notes and personal cards are encrypted on this device and sent to a secret GitHub Gist. Your painting, sound settings and icon stay local.</p>

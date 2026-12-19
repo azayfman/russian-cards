@@ -1,9 +1,10 @@
+import { deferHandoff, ownsWriter } from './writer.js';
 import { mergeTrials } from './trial-model.js';
 import { dictionaryId } from './dictionary-ids.js';
 // Backups and sync: checking a file before anything in it is used, merging it record by record, and the copy kept before a
 // step that replaces or erases progress (so it can be undone). No screen code here: main.js and sync.js ask and report.
 import { dkey, clone } from './util.js';
-import { ST, S, META, DEF, save, flush, verifyProgress, saneToday, saneSet, saneMeta, saneCard, saneCustom, saneDeck, keysOf, clearLog, importLog, trimLog, readLog, resetMeta, plainCards, mergeExamDates, idbGet, idbSet } from './store.js';
+import { ST, S, META, DEF, save, flush, verifyProgress, saneToday, saneSet, saneMeta, saneCard, saneCustom, saneDeck, keysOf, clearLog, importLog, trimLog, readLog, resetMeta, plainCards, mergeExamDates, idbGet, idbSet, idbDel } from './store.js';
 import { D, addCustom, unindexCustoms, dropCustoms, migrateIds } from './data.js';
 import { resetCards } from './srs.js';
 import { mergeEvidence } from './learning.js';
@@ -231,10 +232,45 @@ export async function fullState() {
   let revlog = null; try { revlog = await readLog(); } catch (e) { }      // null: it could not be read (main.js says so)
   return { ...ST, set:saneSet(ST.set), revlog, lab: labExport(), tr: trExport(), or: orExport(), icon: iconExport(), exported: new Date().toISOString() };
 }
-// Kept in IndexedDB under 'undo': what to call it, when, and the whole state as a backup would hold it.
-export async function keepUndo(label, data) { try { data ??= await fullState(); if (data.revlog === null) return false; return await idbSet('undo', JSON.stringify({ label, at: Date.now(), data })); } catch (e) { return false; } }
-export async function readUndo() { try { const u = JSON.parse(await idbGet('undo') || 'null'); return obj(u) && obj(u.data) && num(u.at) ? u : null; } catch (e) { return null; } }
-export async function undoLast() { const u = await readUndo(); if (!u) return null; const p = parseBackup(u.data); if (!p.j) return null; u.result = await mergeInto(p.j, { replace: true }); return u; }
+// Serialize writes to the one Undo slot. A dismissed confirmation must
+// leave both the learner's progress and the previous recovery copy intact.
+// A second import may open before a canceled IndexedDB write finishes.
+let undoQueue = Promise.resolve();
+export function keepUndo(label, data, current = () => true) {
+  const release = deferHandoff();
+  const write = async () => {
+    if (!current() || !ownsWriter()) return false;
+    data ??= await fullState();
+    if (!current() || data.revlog === null) return false;
+    const unavailable = {};
+    const previous = await idbGet('undo', unavailable);
+    if (!current() || !ownsWriter() || previous === unavailable) return false;
+    const saved = await idbSet('undo', JSON.stringify({ label, at: Date.now(), data }));
+    if (saved && !current() && ownsWriter()) {
+      const restored = previous == null ? await idbDel('undo') : await idbSet('undo', previous);
+      if (!restored) window.dispatchEvent(new Event('rc-storage-full'));
+      return false;
+    }
+    return saved;
+  };
+  undoQueue = undoQueue.then(write).catch(() => false).finally(release);
+  return undoQueue;
+}
+export async function readUndo() {
+  try {
+    await undoQueue;
+    const u = JSON.parse(await idbGet('undo') || 'null');
+    return obj(u) && obj(u.data) && num(u.at) ? u : null;
+  } catch { return null; }
+}
+export async function undoLast(begin = () => true) {
+  const u = await readUndo();
+  if (!u) return null;
+  const p = parseBackup(u.data);
+  if (!p.j || !begin()) return null;
+  u.result = await mergeInto(p.j, { replace: true });
+  return u;
+}
 // "Reset all progress": schedules, counters, the review log and Texts progress go; notes, stars, flags and suspensions stay.
 // The time is kept (META.resetAt) so that a sync does not bring the old progress back from another device.
 export async function resetAllProgress() {

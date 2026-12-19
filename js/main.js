@@ -26,7 +26,8 @@ import { offlineStatus, downloadAll, registerSW, wantMedia, mediaContext, mediaC
 import { offlineRow, ROOM } from './offline-ui.js';
 import { LAB_ACT, renderLab, labHooks, labOnSet, labBusy, textsReady } from './lab.js';
 import { ICON_ACT, iconApply, iconExport, iconImport, iconClear, iconRestore } from './appicon.js';
-import { syncSheet } from './sync.js';
+import { syncSheet, syncing } from './sync.js';
+import { ownsWriter, deferHandoff } from './writer.js';
 import { openSearch } from './search.js';
 import { CONTRAST_ACT } from './contrast.js';
 import { COACH_ACT } from './coach.js';
@@ -86,19 +87,83 @@ async function doExport(text, filename, title) {
 // Import: the file is checked before anything in it is used (backup.js). Merge brings records in one by one; Replace all first shows
 // what goes and what comes, and keeps a copy of this device so the step can be undone.
 const BAD = { json: ['That is not a valid backup', ''], kind: ['That is not a backup from this app', ''], newer: ['That backup is from a newer version of the app', 'Update the app, then import it again'] };
-async function importData(txt, replace) {
-  if (!String(txt || '').trim()) { toast('Choose a file or paste the backup text first', '', 'info'); sfx('err'); return; }
-  const p = parseBackup(txt);
-  if (!p.j) { toast(...BAD[p.error], 'info'); sfx('err'); return; }
-  if (replace) return replaceSheet(p.j);
-  const kept = await keepUndo('Before merging a backup');
-  let out; try { out = await mergeInto(p.j, { settings: !hasProgress() }); } catch (e) { return failed(e, kept); }
-  applyTheme(true); applySettings(); closeSheets(); refreshView();
-  if (!checkRestore(false, out)) return toast('Merge could not be verified', 'Keep the backup and check available storage.', 'info');
-  toast('Backup merged', out.cards || out.custom ? out.cards + ' card record' + (out.cards === 1 ? '' : 's') + ' brought in' + (out.custom ? ' · ' + out.custom + ' own cards' : '') : 'This phone already had everything in it', 'check'); sfx('done');
+// Keep the current drawer dismissible while reading a file or writing
+// the safety copy. Once changes start, show a short, non-dismissible
+// status until all the writes settle. Never close a newer storage warning.
+function canChangeData() {
+  if (syncing()) {
+    toast('Sync in progress', 'Wait for it to finish, then try again.', 'info');
+    return false;
+  }
+  return ownsWriter();
+}
+function currentControl(el) {
+  const current = currentAction();
+  return () => current() && el.isConnected && !el.closest('[hidden], #sheet.out, [inert]') && ownsWriter();
+}
+function pendingControls(el, message) {
+  const root = el.closest('#spc') || el;
+  const group = [el, ...$$('[data-act=impGo], [data-act=undoGo], #impt, #impf',root)];
+  const controls = [...new Set(group)].filter(x => !x.disabled);
+  for (const c of controls) c.disabled = true;
+  const prior = el.innerHTML;
+  el.textContent = message;
+  el.setAttribute('aria-busy','true');
+  return () => {
+    el.innerHTML = prior;
+    el.removeAttribute('aria-busy');
+    for (const c of controls) c.disabled = false;
+  };
+}
+function applying(message) {
+  modal(`<h2 id="dataApplying" role="status">${esc(message)}</h2><p>Keep the app open while your progress is saved.</p>`);
+  const status = $('#dataApplying'), release = deferHandoff();
+  return () => {
+    release();
+    if (status.isConnected) { status.remove(); closeModal(); }
+  };
+}
+async function importData(el) {
+  if (!canChangeData()) return;
+  const file = $('#impf').files[0], replace = !!el.dataset.r, current = currentControl(el);
+  const ready = pendingControls(el, file ? 'Reading file…' : 'Checking…');
+  let done;
+  try {
+    let txt;
+    try { txt = file ? await file.text() : $('#impt').value; }
+    catch {
+      if (current()) { toast('That file could not be read', '', 'info'); sfx('err'); }
+      return;
+    }
+    if (!current()) return;
+    if (!String(txt || '').trim()) { toast('Choose a file or paste the backup text first', '', 'info'); sfx('err'); return; }
+    let p;
+    try { p = parseBackup(txt); } catch { p = { error: 'kind' }; }
+    if (!p.j) { toast(...BAD[p.error], 'info'); sfx('err'); return; }
+    if (replace) return replaceSheet(p.j);
+    el.textContent = 'Saving a copy…';
+    const kept = await keepUndo('Before merging a backup', null, current);
+    if (!current()) return;
+    if (!kept) {
+      return dangerSheet('Merge without a copy?', '<p class="note">A copy could not be saved. Export your progress before merging if you may need it back.</p>',
+        'Merge backup', 'Before merging a backup', async () => (await mergeBackup(p.j))[0]);
+    }
+    done = applying('Merging backup…');
+    let msg;
+    try { msg = await mergeBackup(p.j); } catch { return failed(kept); }
+    closeSheets();
+    toast(...msg); sfx(msg[2] === 'check' ? 'done' : 'err');
+  } finally { done?.(); ready(); }
+}
+async function mergeBackup(j) {
+  const out = await mergeInto(j, { settings: !hasProgress() });
+  applyTheme(true); applySettings(); refreshView();
+  if (!checkRestore(false, out)) return ['Merge could not be verified', 'Keep the backup and check available storage.', 'info'];
+  const total = out.cards + ' card record' + (out.cards === 1 ? '' : 's') + ' brought in';
+  return ['Backup merged', out.cards || out.custom ? total + (out.custom ? ' · ' + out.custom + ' own cards' : '') : 'This phone already had everything in it', 'check'];
 }
 // A step that stopped half-way leaves a mix of both: say so, and offer the copy kept before it.
-function failed(e, kept) { flush(); sheet(`${sheetHead('The import stopped')}<p class="note">Part of it may have been brought in.${kept ? ' The copy kept just before it can put this phone back as it was.' : ''}</p>${kept ? '<button class="btn p full" data-act="undoGo">Put back the copy from before</button>' : ''}`); sfx('err'); }
+function failed(kept) { flush(); sheet(`${sheetHead('Changes stopped')}<p class="note">Some changes may have been saved.${kept ? ' Check the saved copy in Import a backup to recover your progress.' : ''}</p>${kept ? '<button class="btn p full" data-act="undoGo">Restore the saved copy</button>' : ''}`); sfx('err'); }
 const what = x => `${fmtN(x.cards)} card${x.cards === 1 ? '' : 's'} studied · ${fmtN(x.days)} study day${x.days === 1 ? '' : 's'}${x.reviews != null ? ' · ' + fmtN(x.reviews) + ' reviews' : ''}${x.custom ? ' · ' + fmtN(x.custom) + ' own cards' : ''}`;
 function replaceSheet(j) {
   const a = describeHere(), b = describe(j);
@@ -110,27 +175,70 @@ function replaceSheet(j) {
 // it; a copy of the whole state is kept just before the step runs, and the sheet after it offers to put that copy back.
 let DANGER = null;
 function dangerSheet(title, body, button, label, run) {
-  const snap = fullState(); DANGER = { label, run, snap };
-  sheet(`${sheetHead(title)}${body}<p class="note">A copy of what is on this phone now is kept first, so this can be undone.</p><div class="frow" style="margin-top:10px"><button class="btn s" data-act="closeSheet">Cancel</button><button class="btn s danger" id="dgo" data-act="dangerGo" disabled>${esc(button)}</button></div>`, () => { DANGER = null; }, { push: sheetOpen() });
-  setTimeout(() => { const b = $('#dgo'); if (b) b.disabled = false; }, 900);
+  if (!canChangeData()) return;
+  DANGER = { label, run };
+  sheet(`${sheetHead(title)}${body}<p class="note">The app will try to save a copy on this device for Undo before continuing.</p><div class="frow" style="margin-top:10px"><button class="btn s" data-act="closeSheet">Cancel</button><button class="btn s danger" id="dgo" data-act="dangerGo" disabled>${esc(button)}</button></div>`, () => { DANGER = null; }, { push: sheetOpen() });
+  const buttonHere = $('#dgo');
+  setTimeout(() => { buttonHere.disabled = false; }, 900);
 }
 async function dangerGo(el) {
-  const d = DANGER; if (!d || el.disabled) return; el.disabled = true; DANGER = null;
-  const kept = await keepSnap(d.snap, d.label), name = (d.label || '').replace(/^Before /, '');
-  if (!kept && !el.dataset.anyway) { DANGER = d; el.dataset.anyway = 1; el.disabled = false; el.textContent = 'Go ahead without a copy'; toast('No copy could be kept on this phone', 'Export a backup first if you may want this back', 'info'); sfx('err'); return; }
-  let msg; try { msg = await d.run(); } catch (e) { return failed(e, kept); }
+  const d = DANGER;
+  if (!d || el.disabled || !canChangeData()) return;
+  const current = currentControl(el);
+  const here = () => DANGER === d && current();
+  const ready = pendingControls(el,'Saving a copy…');
+  const kept = await keepUndo(d.label, null, here);
+  ready();
+  if (!here()) return;
+  if (!kept && !el.dataset.anyway) {
+    el.dataset.anyway = 1; el.textContent = 'Go ahead without a copy';
+    toast('No copy could be kept on this phone', 'Export a backup first if you may want this back', 'info');
+    sfx('err');
+    return;
+  }
+  const done = applying('Applying changes…');
+  DANGER = null;
+  let msg;
+  try { msg = await d.run(kept); } catch { return failed(kept); }
+  finally { done(); }
   dropSheetHandler(); closeSheets(); flush();
   sheet(`${sheetHead(msg, 'Done')}<p class="note">${kept ? 'The copy from just before can put everything back: Undo here, or later under Settings, Offline and data, Import a backup.' : 'No copy was kept, so this cannot be undone here.'}</p>${kept ? '<button class="btn s full" data-act="undoGo">Undo</button>' : ''}`);
-  sfx('done'); if (name) hap('ok');
+  sfx('done'); hap('ok');
 }
-// The copy for Undo: what fullState() saw when the confirmation opened (nothing can change while it is open).
-async function keepSnap(snap, label) { try { const data = await snap; return await keepUndo(label, data); } catch (e) { return false; } }
 async function undoGo(el) {
-  if (el) el.disabled = true; const u = await undoLast();
-  if (!u) { toast('Nothing to undo', '', 'info'); sfx('err'); if (el) el.disabled = false; return; }
-  applyTheme(true); applySettings(); closeSheets(); refreshView();
-  if (!checkRestore(true, u.result)) return toast('Undo could not be verified', 'Check available storage and retry from Import a backup.', 'info');
-  toast('Put back as it was', new Date(u.at).toLocaleString(), 'check'); sfx('done');
+  if (!canChangeData()) return;
+  const current = currentControl(el);
+  const ready = pendingControls(el,'Reading copy…');
+  let done;
+  try {
+    const u = await undoLast(() => {
+      if (!current()) return false;
+      done = applying('Restoring the previous copy…');
+      return true;
+    });
+    if (!u) {
+      if (current()) { toast('Nothing to undo', '', 'info'); sfx('err'); }
+      return;
+    }
+    applyTheme(true); applySettings(); closeSheets(); refreshView();
+    if (!checkRestore(true, u.result)) return toast('Undo could not be verified', 'Check available storage and retry from Import a backup.', 'info');
+    toast('Put back as it was', new Date(u.at).toLocaleString(), 'check'); sfx('done');
+  } catch { failed(true); }
+  finally { done?.(); ready(); }
+}
+function withUndo(el, label, run) {
+  confirmTap(el, async () => {
+    if (!canChangeData()) return;
+    const current = currentControl(el);
+    el.disabled = true;
+    const kept = await keepUndo(label, null, current);
+    el.disabled = false;
+    if (!current()) return;
+    if (kept) return run(kept);
+    const title = el.querySelector('span')?.firstChild?.textContent || 'Apply changes';
+    dangerSheet(title + '?', '<p class="note">Your copy could not be saved. Export a backup first if you may want your progress back.</p>',
+      'Continue', label, run);
+  });
 }
 function reminderFile() {
   const t = S.remindAt || '19:00', [h, m] = t.split(':').map(Number), d = new Date(); d.setHours(h, m, 0, 0); const p = n => String(n).padStart(2, '0'), stamp = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + 'T' + p(h) + p(m) + '00', utc = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
@@ -200,10 +308,19 @@ const ACT = {
   errCopy() { try { navigator.clipboard.writeText(errText()).then(() => toast('Copied', '', 'check'), () => toast('It could not be copied', '', 'info')); } catch (e) { } },
   errClear() { try { localStorage.removeItem(ERRK); } catch (e) { } closeSheet(); if (TAB === 'set') renderSettings(); },
   dataRecovery() { recoverySheet(); },
-  syncDevices() { syncSheet(async state => { const p = parseBackup(state); if (!p.j) throw Error(p.error === 'newer' ? 'The other device runs a newer version of the app. Update this one first.' : 'The other device sent data this app cannot read.'); const out = await mergeInto(p.j);
-    const ok = savedProgress(out); refreshView();
-    if (!ok) throw Error('This device could not save all changes. Check storage and retry.');
-    return out; }); },
+  syncDevices() {
+    syncSheet(async state => {
+      const p = parseBackup(state);
+      if (!p.j) throw Error(p.error === 'newer' ? 'The other device runs a newer version of the app. Update this one first.' : 'The other device sent data this app cannot read.');
+      const release = deferHandoff();
+      try {
+        const out = await mergeInto(p.j);
+        const ok = savedProgress(out); refreshView();
+        if (!ok) throw Error('This device could not save all changes. Check storage and retry.');
+        return out;
+      } finally { release(); }
+    });
+  },
   globalSearch: openSearch,
   focusMode(){setS('focusMode',!S.focusMode);applyTheme();applySettings();refreshView();toast(S.focusMode?'Focus on':'Focus off',S.focusMode?'No painting motion, interface sounds or pop-ups while you study':'Painting, sounds and celebrations are back');},
   tab(el) { if (TAB === el.dataset.v) { window.scrollTo({ top: 0, behavior: noMotion() ? 'auto' : 'smooth' }); return; } showTab(el.dataset.v); sfx('tab'); hap(); },
@@ -339,19 +456,39 @@ const ACT = {
   markBefore(el) {
     const ids = earlier();
     if (!ids.length) return toast('No earlier words to mark', 'There are no unstarted words in earlier lessons.', 'info');
-    confirmTap(el, async () => {
-      await keepUndo('Before marking earlier lessons as known');
+    withUndo(el, 'Before marking earlier lessons as known', () => {
       markKnown(ids, true);
       toast(plural(ids.length, 'word') + ' marked as known', 'Lessons before ' + lessonLabel(firstCurrent()), 'check');
       sfx('done');
+      return 'Earlier lessons marked as known';
     });
   },
   async export() { const d = await fullState(); if (d.revlog === null) toast('The review history could not be read', 'The backup holds everything else', 'info'); doExport(JSON.stringify(d), 'russian-cards-backup-' + dkey() + '.json', 'Backup'); },
   exportDeck() { doExport(asText(deckCards({ types: { v: true, c: false, f: false } })), 'russian-deck.txt', 'Deck as text'); },
   copyEx(el) { const t = $('#exta'), bk = !!el.dataset.bk, no = () => { if (t) { t.select(); toast('Select all and copy', '', 'info'); } else toast('It could not be copied', 'Use Save it as a file', 'info'); }; try { navigator.clipboard.writeText(t ? t.value : EXT).then(() => { if (bk) backedUp(); toast('Copied', bk ? 'Paste it somewhere outside this phone' : '', 'check'); }, no); } catch (e) { no(); } },
-  async import() { const u = await readUndo(); sheet(`${sheetHead('Import a backup')}<input type="file" id="impf" accept=".json,application/json,text/plain" class="inp" style="padding:10px"><div class="mod">Or paste the backup text</div><textarea class="inp" id="impt" style="min-height:140px"></textarea><div class="frow" style="margin-top:10px"><button class="btn s" data-act="impGo" data-r="1">Replace all…</button><button class="btn p" data-act="impGo">Merge</button></div><p class="note">Merge adds the backup to what is here: each card keeps the schedule with the most real reviews behind it, and the latest note, star and flag from either side. On a phone with no progress yet it also takes the backup’s settings. Replace all makes this phone hold the backup and nothing else; it asks first.</p>${u ? `<div class="grp"><button class="row" data-act="undoGo"><i class="lead">${ic('undo')}</i><span>Undo: put back the copy from ${esc(new Date(u.at).toLocaleString())}<small>${esc(u.label || 'Kept before the last replace or reset')}</small></span></button></div>` : ''}`, null, { push: sheetOpen() }); },
-  impGo(el) { const f = $('#impf').files[0], r = !!el.dataset.r; if (f) f.text().then(t => importData(t, r), () => { toast('That file could not be read', '', 'info'); sfx('err'); }); else importData($('#impt').value, r); },
-  resetDeck(el) { confirmTap(el, async () => { await keepUndo('Before resetting the deck'); const d = S.dedupe; S.dedupe = false; let ids; try { ids = deckCards().map(c => c.id); } finally { S.dedupe = d; } resetCards(ids); const ev = evidence(); for (const id of ids) for (const k of ['cards','attempts','delayed']) { if (ev[k]) delete ev[k][id]; } save('both'); toast('Deck progress reset', 'Undo it under Import a backup'); refreshView(); }); },
+  async import(el) {
+    const current = currentControl(el), u = await readUndo();
+    if (!current()) return;
+    sheet(`${sheetHead('Import a backup')}<input type="file" aria-label="Backup file" id="impf" accept=".json,application/json,text/plain" class="inp" style="padding:10px"><label class="mod" for="impt">Or paste the backup text</label><textarea class="inp" id="impt" style="min-height:140px"></textarea><div class="frow" style="margin-top:10px"><button class="btn s" data-act="impGo" data-r="1">Replace all…</button><button class="btn p" data-act="impGo">Merge</button></div><p class="note">Merge adds the backup to what is here: each card keeps the schedule with the most real reviews behind it, and the latest note, star and flag from either side. On a phone with no progress yet it also takes the backup’s settings. Replace all makes this phone hold the backup and nothing else; it asks first.</p>${u ? `<div class="grp"><button class="row" data-act="undoGo"><i class="lead">${ic('undo')}</i><span>Undo: put back the copy from ${esc(new Date(u.at).toLocaleString())}<small>${esc(u.label || 'Kept before the last replace or reset')}</small></span></button></div>` : ''}`, null, { push: sheetOpen() });
+  },
+  impGo: importData,
+  resetDeck(el) {
+    const old = S.dedupe;
+    S.dedupe = false;
+    let ids;
+    try { ids = deckCards().map(c => c.id); } finally { S.dedupe = old; }
+    withUndo(el, 'Before resetting the deck', kept => {
+      resetCards(ids);
+      const ev = evidence();
+      for (const id of ids) for (const k of ['cards','attempts','delayed']) {
+        if (ev[k]) delete ev[k][id];
+      }
+      save('both'); refreshView();
+      const ok = savedProgress(), message = ok ? 'Deck progress reset' : 'Reset incomplete · check storage and retry';
+      toast(message, kept ? 'Undo it under Import a backup' : '', ok ? 'check' : 'info');
+      return message;
+    });
+  },
   resetAll() { const a = describeHere(); dangerSheet('Reset all progress?', `<p class="note">This erases every card schedule (${esc(what(a))}), the review history, XP, streak, achievements, the Dictionary and Translation progress and Texts progress. Notes, stars, flags, suspensions, your own cards and your settings stay. Other devices that sync with this one reset too.</p>`, 'Reset everything', 'Before Reset all progress', async () => { const ok = await resetAllProgress(); refreshView(); return ok ? 'All progress reset' : 'Reset incomplete · check storage and retry'; }); },
   dangerGo, undoGo, exportNow() { closeModal(); ACT.export(); },
   resetSet(el) { confirmTap(el, () => { resetSettings(['lessons', 'types', 'cur', 'seen', 'lastBackup', 'exams', 'status', 'revAll', 'extras', 'news', 'subs', 'dedupe', 'labL', 'labCur', 'labScope', 'trL', 'trScope', 'theme', 'themeFavorites', 'voice', 'remindAt', 'todayMin', 'backupNag']); applyTheme(true); applySettings(); refreshView(); refreshSection(); toast('Settings restored'); }); },
@@ -474,6 +611,7 @@ document.addEventListener('focusin', e => {
 document.addEventListener('keydown', e => {
   const s = SES, k = e.key, inField = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
   if (e.isComposing) return;
+  if (k === 'Escape' && $('#dataApplying')) { e.preventDefault(); return; }
   if (k === 'Escape') { startTok++; if (!$('#modal').hidden) return ACT.closeModal(); if (sheetOpen()) return closeSheet(); if (s) return quitSession(); return; }
   if (!s || sheetOpen() || !$('#modal').hidden || e.defaultPrevented) return;
   if ((k === ' ' || k === 'Enter') && e.target.closest?.('button,a,select,summary,[role=button],[role=switch]')) {
