@@ -34,12 +34,23 @@ const m2 = srs.nextState(m, 3, m.d + 1000); ok(m2.i > m.i, 'sm2 grows'); const m
 S.srs = false; const p = srs.nextState(null, 3, now); ok(p.s === 2, 'without scheduling a right answer marks the card known'); S.srs = true;
 // ----- days are counted on the calendar, so a clock change neither skips nor repeats one
 {
-  const { dayAdd, dkey, dk, daysBetween, uid, sayClean, NOTE } = await import('../../js/util.js');
+  const { dayAdd, dkey, dk, daysBetween, uid, sayClean, NOTE, calendarKey, daysTo, studyDayNumber } = await import('../../js/util.js');
   // walk a year back from a fixed evening; every step must land on the previous calendar day (holds in any time zone, with or without clock changes)
   let d = dstart(new Date(2026, 11, 16, 20).getTime()), prev = dk(d), bad = 0;
   for (let i = 0; i < 370; i++) { d = dayAdd(d, -1); const k = dk(d), want = new Date(prev + 'T12:00:00'); want.setDate(want.getDate() - 1); const w = want.getFullYear() + '-' + String(want.getMonth() + 1).padStart(2, '0') + '-' + String(want.getDate()).padStart(2, '0'); if (k !== w) bad++; prev = k; }
   ok(bad === 0, 'walking back a year day by day never skips or repeats a date: ' + bad + ' slips');
   const t0 = new Date(2026, 9, 28, 20).getTime(); for (const n of [1, 3, 5, 10, 40, 200]) ok(daysBetween(t0, dayAdd(t0, n)) === n && dstart(dayAdd(t0, n)) === dayAdd(t0, n), 'a card due in ' + n + ' days falls due on that day');
+  // Exercise every local 04:00 boundary, including spring and fall
+  // transitions and half-hour shifts in the Lord Howe test environment.
+  for (let i=0;i<366;i++) {
+    const at=new Date(2026,0,1+i,4).getTime(), prev=at-1;
+    const today=calendarKey(at), tomorrow=calendarKey(at,1);
+    ok(dkey(prev)===calendarKey(at,-1) && dkey(at)===today, '04:00 study cutoff on '+today);
+    ok(dstart(at)===at && dayAdd(prev,1)===at && dstart(prev)===dayAdd(at,-1),'local due time on '+today);
+    ok(studyDayNumber(at)===studyDayNumber(prev)+1 && daysBetween(prev,at)===1,'day count on '+today);
+    ok(daysTo(today,prev)===0 && daysTo(tomorrow,prev)===1 && daysTo(today,dayAdd(at,1))===-1,
+       'exam dates use the local calendar on '+today);
+  }
   // a review interval lands on the right study day across the autumn and spring changes
   S.algo = 'sm2'; let r = srs.nextState({ s: 2, d: t0, i: 5, e: 250, r: 3, l: 0, p: 0, t: t0 - 5 * DAYMS }, 3, t0); ok(daysBetween(t0, r.d) === r.i, 'due date matches the interval: ' + r.i + ' vs ' + daysBetween(t0, r.d)); S.algo = 'fsrs';
   // ids made in a burst are all different

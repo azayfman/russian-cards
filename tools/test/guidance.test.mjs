@@ -14,7 +14,7 @@ const realNow=Date.now; let T=realNow(); Date.now=()=>T;
 const MIN=6e4, DAY=864e5;
 const {S, ST, META, setExamDate, logDay} = await import('../../js/store.js');
 const {loadData, CARDS, byL} = await import('../../js/data.js');
-const {norm, dkey, dayAdd, dstart} = await import('../../js/util.js');
+const {norm, dkey, dayAdd, calendarKey} = await import('../../js/util.js');
 const session = await import('../../js/session.js');
 await loadData();
 Object.assign(S,{sfx:false,haptics:false,xp:true,confetti:false,celeb:false,fx:false,reduceMotion:true});
@@ -65,7 +65,7 @@ track(x,'read',false,{other:y}); T+=31*DAY; track(byL[18][20],'read',false,{othe
 ok(!evidence().pairs[key] && Object.keys(evidence().pairs).length===1,'a single slip older than 30 days is pruned');
 
 // ----- Today: reviews before new words, a production step, a test near (pedagogy#6, do-first 15, examprep#4)
-T=realNow(); fresh(); for (const k of Object.keys(ST.cards)) delete ST.cards[k];      // the exam countdown reads the real date
+T=new Date(2026,11,20,0,15).getTime(); fresh(); for (const k of Object.keys(ST.cards)) delete ST.cards[k];
 S.lessons=[18]; S.homeToday=true; S.exams={}; META.log={}; META.td=null;
 const due=byL[18].slice(0,30);
 for (const c of due) ST.cards[c.id]={s:2,d:T-DAY,i:3,S:3,D:5,r:2,t:T-4*DAY,l:0};
@@ -79,12 +79,17 @@ const p20=today.plan(20,{sent:true,due:0,weak:[],quick:true,pass:{words:100,nq:4
 const c20=p20.find(s=>s.k==='cards'), q20=today.todayCards(c20.n);
 ok(c20.n===50 && q20.filter(c=>ST.cards[c.id]?.s===2).length===30 && q20.length===50,'a longer sitting covers every review and some new words: '+c20.sub);
 ok(p20.some(s=>s.k==='fill') && today.planMinutes(p20)>5,'the estimate adds up the steps: '+today.planMinutes(p20));
-const tom=dkey(T+DAY); setExamDate(19,tom);
+ok(dkey()==='2026-12-19' && calendarKey()==='2026-12-20','after midnight the study log still belongs to yesterday');
+const tom=calendarKey(T,1); setExamDate(19,tom);
 const pe=today.plan(20,null), ex=pe.find(s=>s.k==='exam'), te=pe.find(s=>s.k==='test');
 ok(ex && ex.ids.every(id=>CARDS[id].n===19) && /the test is tomorrow/.test(ex.sub),'a test tomorrow on a lesson outside the deck brings its words in: '+(ex&&ex.sub));
 ok(te && te.lesson===19,'and the timed practice test');
 ok(pe.find(s=>s.k==='write')?.sub.includes('Lesson 19 test') || !pe.some(s=>s.k==='write'),'typing narrows to the test words');
+META.td={d:dkey(),min:20,updated:T,steps:[te]};
+setExamDate(19,calendarKey());
+ok(coach.soonExam()?.days===0 && today.todayCard().includes('the test is today'),'a saved plan uses the current countdown');
 setExamDate(19,'');
+ok(!today.todayCard().includes('the test is tomorrow'),'clearing an exam date removes the countdown from a saved plan');
 
 // ----- Today: the card notices work done elsewhere, and a done plan points at the second look (today#2, today#4)
 META.td={d:dkey(),updated:T,min:10,steps:[{k:'cards',n:2,sub:'2 cards'},{k:'fill',n:10,sub:'10 sentences'}]};

@@ -535,7 +535,7 @@ def exam_plans(browser,url):
         field.wait_for()
         assert pg.locator('#prepScore').inner_text()=='10%'
         assert 'Skill estimate 33%' in pg.locator('#prepParts').inner_text()
-        future=inspect(pg,'return util.dkey(util.dayAdd(Date.now(),4))')
+        future=inspect(pg,'return util.calendarKey(Date.now(),4)')
         field.fill(future)
         field.dispatch_event('change')
         assert 'Memory on test day' in pg.locator('#prepParts').inner_text()

@@ -180,7 +180,7 @@ def silent_quiz(browser,url):
 
 def interrupted_test(browser,url):
     with profile(browser,url) as pg:
-        inspect(pg,"S.exams={18:util.dkey(util.dayAdd(Date.now(),1))};today.todayHooks.refresh()")
+        inspect(pg,"S.exams={18:util.calendarKey(Date.now(),1)};today.todayHooks.refresh()")
         pg.locator('[data-act=todayPick][aria-label*="class test" i]').click()
         pg.wait_for_timeout(400)
         act(pg,'todayGo')

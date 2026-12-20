@@ -450,3 +450,28 @@ def edit_pending_text(browser,url):
         assert 'парк' in pg.locator('#lab').inner_text()
         assert not pg.evaluate("localStorage.getItem('rc3o')")
         return 'Keep new text edits and revoked storage and voice permissions during a slow lookup'
+
+
+def midnight_exam(browser,url):
+    with profile(browser,url) as pg:
+        pg.evaluate("""()=>{
+            const now = new Date();
+            now.setHours(0,15,0,0);
+            Date.now=()=>now.getTime();
+        }""")
+        date=inspect(pg,"return util.calendarKey()")
+        assert date!=inspect(pg,"return util.dkey()")
+        view(pg,'course')
+        tap(pg,'lessonHub','[data-n="18"]')
+        assert pg.locator('#examdate').get_attribute('min')==date
+        pg.locator('#examdate').fill(date)
+        pg.locator('#examdate').dispatch_event('change')
+        tap(pg,'examPrep')
+        assert pg.locator('#prepDate').input_value()==date
+        assert pg.locator('#prepDate').get_attribute('min')==date
+        assert pg.locator('#prepWhen').inner_text()=='Test today'
+        tap(pg,'closeSheet')
+        view(pg,'home')
+        assert 'Lesson 18 test today' in pg.locator('#v-home').inner_text()
+        assert inspect(pg,'return coach.soonExam().days===0')
+        return 'Class dates agree after midnight while study days and reviews continue until 4 a.m.'

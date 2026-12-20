@@ -1,4 +1,4 @@
-import { $, esc, ruH, ic, shuffle, plain, dkey, plural } from './util.js';
+import { $, esc, ruH, ic, shuffle, plain, dkey, calendarKey, daysTo, plural } from './util.js';
 import { S, ST, META, setExamDate, logDay, setS } from './store.js';
 import { CARDS, byL, ALL_LESSONS, REV, deckCards, lessonLabel, lessonName, loadGrammar, examCards as lessonCards } from './data.js';
 import { skills, evidence, score, skillSummary, skillCoverage, weaknesses } from './learning.js';
@@ -119,7 +119,6 @@ export function duePractice(limit, cards=deckCards({types:{v:true}})) {
   return items.length ? {skill,items:items.slice(0,limit)} : null;
 }
 
-const daysTo = date => date ? Math.round((new Date(date+'T00:00:00')-new Date().setHours(0,0,0,0))/86400000) : null;
 // The nearest test date still ahead, within `within` days: {n, days}.
 export function soonExam(within=7, lesson=null) {
   const out=Object.keys(S.exams||{}).map(Number).filter(n=>REV(n)||byL[n]).map(n=>({n,days:daysTo(S.exams[n])})).filter(x=>(lesson==null || lesson===x.n) && x.days>=0 && x.days<=within).sort((a,b)=>a.days-b.days);
@@ -153,7 +152,7 @@ export function prepPlan(n, days=null) {
   const size=Math.min(cs.length, S.testN);
   return {cs,newTest,spell,writingCount,listen:listen.slice(0,per),size,untested:untested.length,fresh,studied,quota,left,per};
 }
-const nextExam=()=>Object.keys(S.exams||{}).map(Number).filter(n=>new Date(S.exams[n]+'T23:59:59')>=new Date() && (REV(n)||byL[n])).sort((a,b)=>S.exams[a].localeCompare(S.exams[b]))[0]||S.cur;
+const nextExam=()=>Object.keys(S.exams||{}).map(Number).filter(n=>daysTo(S.exams[n])>=0 && (REV(n)||byL[n])).sort((a,b)=>S.exams[a].localeCompare(S.exams[b]))[0]||S.cur;
 // The three displayed components use the same denominators as the estimate.
 function parts(p, at) {
   const pct = n => Math.round(n*100)+'%';
@@ -215,7 +214,7 @@ export async function examSheet(n=nextExam(), update=false) {
   const [G,grammar]=await whileLoading(Promise.all([loadGrammar(),grammarStats(REV(n)||[n])]),'Loading exam prep…');
   const tags=grammar.filter(t=>t.wrong>0).sort((a,b)=>(b.right+b.wrong>=3)-(a.right+a.wrong>=3) || weakScore(b)-weakScore(a));      // ranked as Texts ranks them: three answers before a point counts as weak
   if (!current() || request!==prepRequest || (update && (!form || form!==$('#prepLesson') || form.closest?.('.out')))) return;
-  const prep=preparation(cs,examAt(date)), last=META.lessonTests[n], today=new Date(), min=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  const prep=preparation(cs,examAt(date)), last=META.lessonTests[n], min=calendarKey();
   const quota=p=>p.quota && p.left ? `<p class="note">About ${p.quota} word${p.quota===1?'':'s'} a day to cover the ${p.left} not yet ready before the test.</p>` : '';
   const html=sheetHead('Exam prep')+`<div class="grp"><label class="row"><span>Lesson</span><select class="inp" id="prepLesson">${ALL_LESSONS().filter(k=>byL[k]||REV(k)).map(k=>`<option value="${k}"${n===k?' selected':''}>${lessonLabel(k)} · ${esc(lessonName(k))}</option>`).join('')}</select></label>
     <label class="row"><span id="prepWhen">${whenText(days)}</span><input class="inp" type="date" id="prepDate" aria-label="Test date" min="${min}" value="${esc(date)}"></label>

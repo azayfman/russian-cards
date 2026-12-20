@@ -3,7 +3,7 @@ import { TRIAL_ACT } from './trial.js';
 import { REPLY_ACT } from './production.js';
 import { soundCheck, playPrompt, omitAudio, warmAnswers } from './session.js';
 // Start-up and every tap handler.
-import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, DAYMS, dstart, plain, fmtN, plural, norm, headword } from './util.js';
+import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, calendarKey, DAYMS, dstart, plain, fmtN, plural, norm, headword } from './util.js';
 import { ST, S, META, setExamDate, DEF, save, flush, setS, logDay, resetSettings, restoreNewer, storageFailing, storageUse, persist, persisted, MIRROR } from './store.js';
 import { parseBackup, mergeInto, checkRestore, savedProgress, describe, describeHere, hasProgress, fullState, keepUndo, readUndo, undoLast, resetAllProgress } from './backup.js';
 import { D, CARDS, byL, loadData, courseFiles, deckCards, LESSONS, ALL_LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom, loadDict, DICT } from './data.js';
@@ -252,7 +252,7 @@ function welcome() {
     <label for="wmin">Time to study today</label>
     <select class="inp" id="wmin">${[10,20,30,45].map(m => `<option value="${m}"${m === S.todayMin ? ' selected' : ''}>${m} minutes</option>`).join('')}</select>
     <label for="wdate">Test on this lesson <small>Optional</small></label>
-    <input type="date" class="inp" id="wdate" min="${dkey()}">
+    <input type="date" class="inp" id="wdate" min="${calendarKey()}">
     <button class="btn s full" data-act="testVoice">${ic('speaker')}Test Russian voice</button>
     <small id="wvoice" role="status"></small>
     <p class="note">Progress is saved on this device. Use Settings to back it up, add verb cards or mark earlier lessons as known.</p>
@@ -707,10 +707,13 @@ async function boot() {
   setTimeout(() => { backupNag(); storageNag(); }, 2500);
   // A home-screen app is rarely restarted: it comes back from the background, often on a new day. Bring the screen up to date then.
   // A new day seen while the learner is busy waits until nothing is open; the app also looks once a minute while it stays open.
-  let day = dkey(), away = 0;
+  let day = dkey(), calendar = calendarKey(), away = 0;
   const busy = () => !$('#ses').hidden || labBusy() || trBusy() || sheetOpen() || !$('#modal').hidden || document.body.classList.contains('gaze');
   const newDay = () => {
-    if (dkey() === day || busy()) return false;
+    if (busy()) return false;
+    const now = calendarKey(), midnight = calendar !== now;
+    calendar = now;
+    if (dkey() === day) return midnight && !!Object.keys(S.exams||{}).length;
     day = dkey(); const used = useFreezes(); if (used) celebQ.push({ froze: used, st: streak() });
     if (S.themeRotate === 'daily') { const was = S.theme; rotate(); if (S.theme !== was) { applyTheme(); applySettings(); } }
     if (celebQ.length) setTimeout(showCeleb, 600); else setTimeout(backupNag, 1500);

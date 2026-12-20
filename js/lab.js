@@ -3,7 +3,7 @@ import { cardVersion, reference } from './data.js';
 import { checkSlot, progressSlot } from './progress-cache.js';
 import { ownsWriter } from './writer.js';
 // The Texts section: sentence drills, quick reads and reading analysis. Its progress is kept apart from the cards.
-import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, norm, headword, dkey, dayAdd, fmtSec, fmtN, pct, CUT, plural } from './util.js';
+import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, norm, headword, dkey, dayAdd, fmtSec, fmtN, pct, studyDayNumber as dn, plural } from './util.js';
 import { gradeSentence, tokens as toks, equivalent } from './grading.js';
 import { trLabRow } from './translate.js';
 import { S, ST, META, save, setS, logDay, idbGet, idbSet } from './store.js';
@@ -43,7 +43,6 @@ const fresh = () => ({ v: 1, seen: {}, miss: {}, tag: {}, typ: {}, lis: [0, 0, 0
 const FKEY = /^(?:[sqplh]x?\d+p?|e\d+)$/;      // sentences, quick reads, passages, listening passages, exam forms; h: the quick reads missed by ear (h18 holds q18 ids)
 // A missed sentence comes back by itself: one day after the miss, then three, then seven. Right each time, and it is learned.
 const IVL = [1, 3, 7];
-const dn = (t = Date.now()) => { const d = new Date(t - CUT); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };      // the calendar day as a number
 const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
 const nums = (a, n) => Array.isArray(a) && a.length >= n && a.every(x => typeof x === 'number' && isFinite(x));
 function sane(j) {

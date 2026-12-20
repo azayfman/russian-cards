@@ -8,7 +8,7 @@ import { ownsWriter } from './writer.js';
 // Translation mode: a sentence in one language, typed in the other, in both directions. An answer is right when it matches
 // one of the accepted wordings (js/trmatch.js). The sentences are built into data/tr by tools/build_tr.py: an index that
 // holds every sentence's id by lesson, section and difficulty, and one file per lesson. Progress has its own storage key.
-import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, dkey, fmtSec, fmtN, pct, CUT } from './util.js';
+import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, dkey, fmtSec, fmtN, pct, studyDayNumber as dn } from './util.js';
 import { S, META, save, setS, logDay, idbGet, idbSet } from './store.js';
 import { D, CARDS, REV, THEM0, lessonName, lessonLabel, reference } from './data.js';
 import { sfx, hap, speak, stopSpeak, actx } from './audio.js';
@@ -42,7 +42,6 @@ const KEY = 'rc3t', OKMAX = 500, DUEMAX = 40;
 const IVL = [1, 3, 7];      // a missed sentence comes back one day after the miss, then three, then seven. Right each time, and it is learned
 const fresh = () => ({ v: 1, seen: {}, due: {}, n: {}, ok: [], day: {} });
 const FK = /^\d{1,3}[re]$/, DK = /^\d{1,3}[re]:[\w-]{4}$/;
-const dn = (t = Date.now()) => { const d = new Date(t - CUT); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };      // the calendar day as a number
 const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
 const nums = (a, n) => Array.isArray(a) && a.length >= n && a.slice(0, n).every(x => typeof x === 'number' && isFinite(x));
 const ids = s => { const o = []; for (let i = 0; i + 4 <= (s || '').length; i += 4) o.push(s.slice(i, i + 4)); return o; };

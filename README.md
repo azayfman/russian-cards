@@ -12,6 +12,8 @@ This page is the repository, where the code is kept. The app itself is at the ad
 
 **Get started.** Choose your current lesson or review group, a study time and an optional test date. Start with *Study → Today’s plan*. Tap the time to focus on your current lesson, prepare for a test or mix material from your deck. Use *Your deck* to align the lesson choices in Study, Texts, Translation and future daily plans. This leaves your current plan, saved lesson picks, filters and review dates intact.
 
+**Studying late?** Class tests follow your local calendar and the countdown changes at midnight. Study days run from 4 a.m. to 4 a.m. local time, including when the clocks change. Your late-night review still counts toward the same streak.
+
 **Coming back to Russian?** Search Settings for *Check earlier lessons*. Try up to five unstarted words before deciding which lessons to review. The sample counts as recognition practice. Only the separate *I already know earlier lessons* action marks words as previously known.
 
 **Moving to a new device?** Export a backup before clearing website data or removing the app. See [Backups and optional device sync](#backups-and-optional-device-sync).

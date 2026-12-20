@@ -31,7 +31,7 @@ const srs=await moduleFor('srs');
   Object.assign(S,{maxIvl,matureIvl});
   for (const x of [a,b,c]) delete ST.cards[x.id];
 }
-const {dkey,dayAdd,plain}=await moduleFor('util');
+const {calendarKey,dayAdd,plain}=await moduleFor('util');
 const {prepSentences}=await moduleFor('drills');await prepSentences();
 const {hooks}=await moduleFor('session');
 const today=await moduleFor('today'), coach=await moduleFor('coach');
@@ -89,7 +89,7 @@ const minutes=[10,20,30,45];
 for (const [i,estimate] of plans().entries()) {
   assert.ok(estimate>=.9*minutes[i] && estimate<=minutes[i],`${estimate} min of ${minutes[i]} with all resources`);
 }
-S.exams={18:dkey(dayAdd(Date.now(),1))};
+S.exams={18:calendarKey(Date.now(),1)};
 for (const avg of [2,19,33,75,180]) {
   META.pace=Object.fromEntries(['cards','exam','test','quick','hearq','hear','deep','fill','translate','write','skill','reply'].map(k=>[k,{n:8,avg}]));
   for (const mode of ['lesson','exam','mixed']) for (const m of minutes) {

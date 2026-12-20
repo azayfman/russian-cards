@@ -1,6 +1,6 @@
 import { openReply } from './production.js';
 // Today: one sitting that takes in what is due. Cards first, then the Russian typed from English, then sentences, then something to read or to hear, sized to the minutes you have.
-import { $, esc, ic, dkey, plural } from './util.js';
+import { $, esc, ic, dkey, daysTo, plural } from './util.js';
 import { duePractice, targeted, productionWords, soonExam, prepPlan } from './coach.js';
 import { skills } from './learning.js';
 import { CARDS, lessonLabel, deckCards, REV, examCards } from './data.js';
@@ -28,10 +28,17 @@ function focusOf() {
 }
 const selection = f => f.mode==='exam' ? examCards(f.n) : f.lessons
   ? deckCards({ lessons:f.lessons, types:S.types, extras:S.extras }).filter(c=>!ST.cards[c.id]?.su) : null;
-const testWhen = d => d === 0 ? 'the test is today' : d === 1 ? 'the test is tomorrow' : `the test is in ${d} days`;
+const testWhen = d => d < 0 ? 'the test date has passed' : d === 0 ? 'the test is today' : d === 1 ? 'the test is tomorrow' : `the test is in ${d} days`;
 let INFO = null, INFOK = '', LIVE = null;
 const mins = () => MINS.includes(S.todayMin) ? S.todayMin : 20;
 const low = s => s[0].toLowerCase() + s.slice(1);      // “Go on with type the Russian”, keeping the capital of Russian
+// A saved plan can cross midnight or outlive a change to the test date.
+function stepLabel(s) {
+  if (!['exam','test'].includes(s.k) || !s.lesson) return s.sub;
+  const base = s.sub.split(' · the test is ')[0];
+  const days = daysTo(S.exams?.[s.lesson]);
+  return Number.isFinite(days) && !base.startsWith('Practice ·') ? base+' · '+testWhen(days) : base;
+}
 // Today's plan, once it has been started. Kept with the rest of the progress, so it survives closing the app.
 function saved() {
   const t = META.td; if (!t || typeof t !== 'object' || t.d !== dkey() || !Array.isArray(t.steps) || !t.steps.length) return null;
@@ -79,7 +86,7 @@ export function plan(min, lab, f=focusOf()) {
   room-=testN*pace('test');
   const fit=(k,n)=>Math.max(0,Math.min(n,Math.floor(room/pace(k))));
   const extra=pick.filter(c=>due<=budget || ST.cards[c.id]?.s).slice(0,fit('exam',pick.length));
-  if (extra.length) add('exam',extra.length,`${plural(extra.length,'card')} from Lesson ${lessonLabel(ex.n)} · ${testWhen(ex.days)}`,{ids:extra.map(c=>c.id)});
+  if (extra.length) add('exam',extra.length,`${plural(extra.length,'card')} from Lesson ${lessonLabel(ex.n)} · ${testWhen(ex.days)}`,{lesson:ex.n,ids:extra.map(c=>c.id)});
   const focus=duePractice(fit('skill',min<=10?3:6),vocab);
   if (focus?.items.length) add('skill',focus.items.length,skills[focus.skill]+' · '+focus.items.length+' to revisit',{skill:focus.skill,ids:focus.items.map(c=>c.id)});
   const pw=productionWords(fit('write',min<=10?5:min<=20?8:min<=30?10:12),new Set(focus?.items.map(c=>c.id)),vocab,ex);
@@ -173,7 +180,7 @@ function recheck(t) {
 function awayNote(t) {
   if (t || logDay().n) return '';
   const r = lastRun(); if (!r || r.gap < 3) return '';
-  const q = queue(), due = q.learn.length + q.rev.length, past = Object.keys(S.exams || {}).filter(n => S.exams[n] >= r.day && new Date(S.exams[n] + 'T23:59:59') < new Date());
+  const q = queue(), due = q.learn.length + q.rev.length, past = Object.keys(S.exams || {}).filter(n => S.exams[n] >= r.day && daysTo(S.exams[n]) < 0);
   return `<p class="note">Welcome back. ${r.streak >= 3 ? `Your ${r.streak}-day streak ended after ${plural(r.gap - 1, 'missed day')}. ` : ''}${due ? `${due} card${due > 1 ? 's are' : ' is'} waiting; a 10-minute plan is a good start.` : 'A 10-minute plan is a good start.'}${past.length ? ` The Lesson ${past.map(n => esc(lessonLabel(+n))).join(', ')} test date has passed: set the next one in Exam prep.` : ''}</p>`;
 }
 // A skipped step closes the sitting but can still be resumed today. Older
@@ -208,7 +215,7 @@ export function todayCard(head = '') {
   <p class="plan-focus">${esc(t?.focus?.label || f.label)}${S.exams?.[t?.focus?.n || f.n] ? ' · Test '+esc(S.exams[t?.focus?.n || f.n]) : ''}${t?' · '+Math.round((+t.elapsed||0)/60)+' min active'+(all?'':' · about '+planMinutes(steps)+' min left'):''}</p>
   ${!t && L.n && L.n >= S.goal ? `<p class="note">${L.n} answers today, past your goal. This plan is extra.</p>` : ''}
   ${!all?tail:''}
-  ${!steps ? '<p class="note">Putting today together…</p>' : !steps.length ? '<p class="note">Nothing is waiting today. Choose lessons for your deck, or open Texts.</p>' : `<div class="tsteps" role="list">${steps.map((s, i) => { const txt = (s.done && s.res ? s.res : s.count ? `${s.count} of ${s.total} answered` : s.sub)+stepTime(s), pick = !s.done && s !== (next || steps[0]) && !all; return `<div class="tstep${skipped(s) ? ' skipped' : s.done ? ' done' : s === next ? ' now' : ''}${pick ? ' pick' : ''}" role="listitem"${s === next ? ' aria-current="step"' : ''} aria-label="Step ${i + 1}, ${NAME[s.k]}, ${state(s)}: ${esc(txt)}"><i>${skipped(s) ? ic('minus') : s.done ? ic('check') : i + 1}</i><div><b>${NAME[s.k]}</b><small>${esc(txt)}</small></div>${pick ? `<button class="tsgo" data-act="todayPick" data-i="${i}" aria-label="Move ${esc(low(NAME[s.k]))} to the next step" title="Move up to do next">${ic('next')}</button>` : ''}</div>`; }).join('')}</div>`}
+  ${!steps ? '<p class="note">Putting today together…</p>' : !steps.length ? '<p class="note">Nothing is waiting today. Choose lessons for your deck, or open Texts.</p>' : `<div class="tsteps" role="list">${steps.map((s, i) => { const txt = (s.done && s.res ? s.res : s.count ? `${s.count} of ${s.total} answered` : stepLabel(s))+stepTime(s), pick = !s.done && s !== (next || steps[0]) && !all; return `<div class="tstep${skipped(s) ? ' skipped' : s.done ? ' done' : s === next ? ' now' : ''}${pick ? ' pick' : ''}" role="listitem"${s === next ? ' aria-current="step"' : ''} aria-label="Step ${i + 1}, ${NAME[s.k]}, ${state(s)}: ${esc(txt)}"><i>${skipped(s) ? ic('minus') : s.done ? ic('check') : i + 1}</i><div><b>${NAME[s.k]}</b><small>${esc(txt)}</small></div>${pick ? `<button class="tsgo" data-act="todayPick" data-i="${i}" aria-label="Move ${esc(low(NAME[s.k]))} to the next step" title="Move up to do next">${ic('next')}</button>` : ''}</div>`; }).join('')}</div>`}
   ${all?tail:''}</section>`;
 }
 // The plan's length, from a short list (a chip on the card, not four buttons on the screen).
@@ -290,7 +297,7 @@ window.addEventListener('rc-closed', e => {
     if (!$('#modal').hidden || celebQ.length) return setTimeout(tick, 400);      // a promotion or a streak comes first
     todayHooks.refresh(); if (!nx) { if (!t.fin) { t.fin = 1; save(); done(t); } return; }
     if (d.next && !t.notified) return run();      // 'Next step' on the summary already said where it goes: no second screen in between
-    const what = nx.k === 'deep' || nx.k === 'hear' ? low(NAME[nx.k]) + '. ' + nx.sub : nx.sub;
+    const what = nx.k === 'deep' || nx.k === 'hear' ? low(NAME[nx.k]) + '. ' + nx.sub : stepLabel(nx);
     modal(`<div class="insig">${ic('check')}</div><h2>${DONE[s.k]}</h2><p>${esc(s.res)}.</p><p>${Math.round((+t.elapsed||0)/60)} min active · about ${planMinutes(t.steps)} min left</p><p style="margin-top:10px"><b>Next:</b> ${esc(what)}.</p><button class="btn p full" data-act="todayGo">${ic('play', 'fill')}Go on</button><button class="btn s full" style="margin-top:10px" data-act="todayStop">Stop here for now</button>`);
   };
   setTimeout(tick, 420);

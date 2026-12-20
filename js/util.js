@@ -13,14 +13,38 @@ export const uid = () => Date.now().toString(36) + (uidN++ % 46656).toString(36)
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 export const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
 
-// ----- study days roll over at 4 am, so a late-night session still counts for "today"
-export const DAYMS = 864e5, CUT = 4 * 36e5, ACU = '́';
-export const dkey = (ts = Date.now()) => { const d = new Date(ts - CUT); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-export const dstart = (ts = Date.now()) => { const d = new Date(ts - CUT); d.setHours(0, 0, 0, 0); return d.getTime() + CUT; };
+// Class tests follow the local calendar. Reviews, streaks and the study log
+// roll over at 04:00 local time, even on a day the clocks change.
+export const DAYMS = 864e5, ACU = '́';
+const START_HOUR = 4;
+const dateKey = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+export function calendarKey(ts=Date.now(), offset=0) {
+  const d = new Date(ts);
+  if (offset) d.setDate(d.getDate()+offset);
+  return dateKey(d);
+}
+// UTC here is only a numbering system for local dates. A day can have 23 or
+// 25 hours, and some regions change their clocks by half an hour.
+const ordinal = d => Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()) / DAYMS;
+export const daysTo = (date, ts=Date.now()) => date ? Date.parse(date+'T00:00:00Z')/DAYMS - ordinal(new Date(ts)) : null;
+function studyDate(ts) {
+  const d = new Date(ts);
+  if (d.getHours()<START_HOUR) d.setDate(d.getDate()-1);
+  return d;
+}
+export const dkey = (ts=Date.now()) => dateKey(studyDate(ts));
 export const dk = d => dkey(d + 1e3);
-// The start of the study day n calendar days away from the one holding ts. Calendar arithmetic, so a clock change never skips or repeats a day.
-export const dayAdd = (ts, n) => { const d = new Date(ts - CUT); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.getTime() + CUT; };
-export const daysBetween = (a, b) => Math.round((dstart(b) - dstart(a)) / DAYMS);
+export function dayAdd(ts, n) {
+  const d = new Date(ts);
+  const offset = n - Number(d.getHours()<START_HOUR);
+  return new Date(d.getFullYear(),d.getMonth(),d.getDate()+offset,START_HOUR).getTime();
+}
+export const dstart = (ts=Date.now()) => dayAdd(ts,0);
+export const studyDayNumber = (ts=Date.now()) => {
+  const d = new Date(ts);
+  return ordinal(d) - Number(d.getHours()<START_HOUR);
+};
+export const daysBetween = (a,b) => studyDayNumber(b)-studyDayNumber(a);
 
 // ----- text
 // Text pasted from a PDF may carry й and ё as two characters, or a grave or spacing acute as the stress mark: those are folded
