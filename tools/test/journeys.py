@@ -2,6 +2,7 @@
 Run python tools/test/journeys.py --chrome /path/to/chromium, --webkit or --firefox.
 """
 from argparse import ArgumentParser
+from base64 import b64encode
 from pathlib import Path
 import sys
 import traceback
@@ -881,24 +882,34 @@ def music(browser, url):
         })()""")
         # A separate document plays a real looping stream. This checks
         # browser playback and our API calls, not native OS audio focus.
+        # Give the other player a self-contained track. WebKit seeks on
+        # each loop and the local test HTTP server can't serve byte ranges.
+        fixture=Path(__file__).resolve().parents[2]/'audio/replies/18.mp3'
         other=pg.context.new_page()
-        other.set_content(f"""<audio loop src="{url}audio/replies/18.mp3"></audio>
+        other.set_content("""<audio loop></audio>
           <button onclick="document.querySelector('audio').play()">Play</button>""")
-        other.evaluate("""()=>{
+        other.evaluate("""data=>{
           const a=window.song=document.querySelector('audio');
           window.pauses=window.progress=0;
           a.onpause=()=>pauses++;
           a.ontimeupdate=()=>progress++;
-        }""")
+          const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+          a.src=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+        }""",b64encode(fixture.read_bytes()).decode('ascii'))
+        def playing(since=0):
+            until(other,'song.error || pauses || progress>'+str(since),5000)
+            assert other.evaluate('!song.error && !song.paused && !pauses'), (
+              since,other.evaluate('[song.paused,pauses,progress,song.currentTime,song.duration,song.readyState,song.error?.message]'))
+            return other.evaluate('progress')
         other.locator('button').click()
-        until(other,"!song.paused && progress>0")
+        playing()
         pg.bring_to_front()
         pg.reload(wait_until='domcontentloaded')
         pg.locator('#tabs [data-act=tab]').first.wait_for()
         assert inspect(pg,"return !('playSilent' in S) && !S.musicMode && S.sfx && S.tts")
         pg.locator('#modal h2',has_text='Streak saved').wait_for()
         assert pg.evaluate("soundLog.types.join()==='ambient' && !soundLog.contexts.length"),pg.evaluate('soundLog')
-        assert other.evaluate("!song.paused && !pauses")
+        playing()
         inspect(pg,"S.sfx=false")
         key(pg,'closeModal')
         inspect(pg,"S.sfx=true;S.celeb=false")
@@ -911,7 +922,7 @@ def music(browser, url):
         assert pg.evaluate("soundLog.contexts.join()==='ambient' && !soundLog.utterances.length")
         # Keep Music mode off. The native word, a word without a recording,
         # a verb form, and hands-free English must all use the same graph.
-        before=other.evaluate('progress')
+        before=playing()
         assert inspect(pg,'''const a=await import('./js/audio.js');
           if (S.musicMode || !S.sfx || !S.native || S.hfControls) return false;
           const tones=soundLog.tones;
@@ -924,9 +935,7 @@ def music(browser, url):
           !soundLog.elements && !soundLog.keys.length'''),pg.evaluate('soundLog')
         # A background tab can batch its timeupdate events. Any actual pause
         # remains a failure, even if a browser automatically resumes later.
-        until(other, 'progress>'+str(before), 5000)
-        assert other.evaluate('!song.paused && !pauses'), (before,
-          other.evaluate('[song.paused,pauses,progress,song.currentTime,song.duration,song.readyState,song.error?.message]'))
+        after=playing(before)
         count=pg.evaluate("""async()=>{
           await lastAudio.suspend();
           const before=soundLog.resumes;
@@ -976,13 +985,13 @@ def music(browser, url):
         assert not log.get('elements'),log
         assert not log['keys'] and all(t.strip() for t in log['utterances']),log
         assert log['types']==['ambient'] and set(log['contexts'])=={'ambient'},log
-        assert other.evaluate("!song.paused && !pauses && progress>3")
+        after=playing(after)
         pg.reload(wait_until='domcontentloaded')
         pg.locator('#tabs [data-act=tab]').first.wait_for()
         assert inspect(pg,"return S.musicMode")
         tab(pg,'set')
         assert pg.evaluate("!soundLog.contexts.length && !soundLog.utterances.length")
-        assert other.evaluate("!song.paused && !pauses")
+        playing()
         # Hands-free leaves the other app's headset controls alone by
         # default, even with Music mode off and automatic speech enabled.
         inspect(pg,'''Object.assign(S,{musicMode:false,native:true,sfx:true,hfFront:10,dir:'ru'});
@@ -990,7 +999,7 @@ def music(browser, url):
         wait_for_session(pg,'!ses.ownsMedia && ses.playing')
         until(pg,"soundLog.played>0")
         assert pg.evaluate("!soundLog.keys.length && !soundLog.elements && !soundLog.utterances.length")
-        assert other.evaluate("!song.paused && !pauses")
+        playing()
         # A missing download should pause on the unheard word. The Play
         # button retries it without using the device voice or media player.
         played=pg.evaluate("soundLog.played")
@@ -1009,7 +1018,7 @@ def music(browser, url):
         key(pg,'hfPlay')
         wait_for_session(pg,"ses.playing && ses.pos===0")
         until(pg,"soundLog.played>"+str(played))
-        assert other.evaluate("!song.paused && !pauses")
+        playing()
         # When explicitly enabled, controls are released on every hide.
         inspect(pg,'''se.closeSession();Object.assign(S,{hfControls:true,native:false,sfx:false});
           se.startSession('auto',d.byL[18].slice(0,2))''')
@@ -1044,7 +1053,7 @@ def music(browser, url):
           return await a.speak('дублёнка',{force:true})''')
         assert pg.evaluate('''soundLog.tones && soundLog.played && !soundLog.utterances.length &&
           !soundLog.elements && !soundLog.keys.length && soundLog.types.every(t=>['ambient','transient'].includes(t))''')
-        assert other.evaluate("!song.paused && !pauses")
+        playing(after)
         other.close()
         return 'Default speech and effects alongside a playing stream, optional quiet mode, headset opt-in and interruptions'
 
