@@ -2,6 +2,7 @@
 // then simulate a failed start, a failed stop and a missing stop event.
 import './shim.mjs';
 import assert from 'node:assert/strict';
+import { playBlob, stopSpeak } from '../../js/audio.js';
 import { cancelCapture, capturing, toggleCapture } from '../../js/recorder.js';
 
 const events=[];
@@ -74,4 +75,60 @@ for (const failure of ['start','stop','cancel','timeout','error']) {
   assert.equal(events.filter(x=>x.size).length,1,'late data after '+failure);
   delete faults[failure];
 }
-console.log('Microphone handoff, track shutdown, stale grants, capture failures and timeouts passed.');
+// A hung decoder must not leave the learner waiting forever. Replaying
+// after cancellation cannot play a stale clip when the decoder wakes up.
+{
+  const sample = new Blob(['audio'],{type:'audio/mp4'});
+  const real = globalThis.setTimeout;
+  let decoded, alarm, fallback=0, started=0, stopped=0;
+  const soundNode = () => ({
+    connect(next){ return next; }, gain:{}, threshold:{}, knee:{}, ratio:{}, attack:{}, release:{},
+    start(){ started++; }, stop(){ stopped++; }
+  });
+  globalThis.AudioContext = class {
+    state='running';
+    createDynamicsCompressor=soundNode;
+    createGain=soundNode;
+    createBufferSource=soundNode;
+    decodeAudioData(){ return new Promise(r=>{ decoded=r; }); }
+  };
+  globalThis.Audio = class {
+    play(){ fallback++; queueMicrotask(()=>this.onended?.()); return Promise.resolve(); }
+    pause(){}
+  };
+  const tick = () => new Promise(r=>setImmediate(r));
+  try {
+    globalThis.setTimeout=(fn,d,...args)=>{
+      if (d===4000) { alarm=fn; return; }
+      const id=real(fn,d,...args);
+      id.unref();
+      return id;
+    };
+    const first=playBlob(sample);
+    await tick();
+    const stale=decoded;
+    stopSpeak();
+    assert.equal(await first,false);
+    const second=playBlob(sample);
+    await tick();
+    stale({duration:1});
+    await tick();
+    assert.equal(started,0);
+    alarm();
+    assert.equal(await second,true);
+    assert.equal(fallback,1);
+    decoded({duration:1});
+    await tick();
+    assert.equal(started,0);
+    const third=playBlob(sample);
+    await tick();
+    decoded({duration:1});
+    await tick();
+    assert.equal(started,1);
+    stopSpeak();
+    assert.equal(await third,false);
+    assert.equal(stopped,1);
+    assert.equal(fallback,1);
+  } finally { globalThis.setTimeout=real; }
+}
+console.log('Microphone handoff, track shutdown, late grants, capture, cancellation and decoder timeouts passed.');

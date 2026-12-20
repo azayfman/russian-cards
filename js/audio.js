@@ -233,7 +233,7 @@ export function voiceInfo(localOnly=false) {
   return v.name + (v.localService ? ' · on device' : ' · may use the network');
 }
 const bufCache = new Map();
-let curSrc=null, cancelElement=null, cancelVoice=null, speakTok=0;
+let curSrc=null, cancelElement=null, cancelVoice=null, cancelTake=null, speakTok=0;
 export const playbackSerial=()=>speakTok;
 async function getBuf(url) {
   if (bufCache.has(url)) return bufCache.get(url);
@@ -367,40 +367,58 @@ function tts(t, lang, o) {
 }
 export function stopSpeak(keepTok) {
   if (!keepTok) speakTok++;
-  cancelVoice?.(); cancelElement?.();
+  cancelVoice?.(); cancelElement?.(); cancelTake?.();
   try { curSrc?.stop(); } catch {}
   curSrc=null;
+}
+// Decoding a local take can stall without a rejection. A canceled take
+// must release its waiter and never fall back to playback on another card.
+function playTake(a, blob) {
+  return new Promise(resolve=>{
+    let source, timer;
+    const finish = heard => {
+      if (cancelTake !== cancel) return;
+      cancelTake = null;
+      clearTimeout(timer);
+      if (source) {
+        source.onended = null;
+        try { source.stop(); } catch {}
+        try { source.disconnect(); } catch {}
+      }
+      resolve(heard);
+    };
+    const cancel = cancelTake = () => finish(false);
+    timer = setTimeout(cancel, 4000);
+    blob.arrayBuffer().then(bytes=>cancelTake===cancel ? a.decodeAudioData(bytes) : null).then(buf=>{
+      if (cancelTake!==cancel) return;
+      if (!buf?.duration || !Number.isFinite(buf.duration)) return cancel();
+      clearTimeout(timer);
+      source = a.createBufferSource();
+      source.buffer = buf;
+      source.connect(speechBus || a.destination);
+      source.onended = () => finish(true);
+      timer = setTimeout(cancel,(buf.duration+2)*1000);
+      source.start();
+    }).catch(cancel);
+  });
 }
 export async function playBlob(blob) {
   const tok=++speakTok;
   stopSpeak(true);
-  // Prefer the audio graph, which can play after the original tap. A
-  // recorder format unsupported by decodeAudioData may still play in HTML.
-  try {
-    if (await running()) {
-      const a=AC, buf=await a.decodeAudioData(await blob.arrayBuffer());
-      if (tok!==speakTok) return false;
-      return await new Promise(resolve=>{
-        const s=curSrc=a.createBufferSource();
-        s.buffer=buf; s.connect(speechBus||a.destination);
-        const timer=setTimeout(()=>{
-          s.onended=null; try { s.stop(); } catch {}
-          if (curSrc===s) curSrc=null;
-          resolve(false);
-        },(buf.duration+2)*1000);
-        s.onended=()=>{clearTimeout(timer); if (curSrc===s) curSrc=null; resolve(tok===speakTok);};
-        s.start();
-      });
-    }
-  } catch {}
-  if (tok!==speakTok) return false;
+  // Try the audio graph first. If the format is unsupported or the
+  // decoder stalls, the browser's audio element may still play it.
   let url;
   try {
+    if (await running() && tok===speakTok && await playTake(AC,blob)) return tok===speakTok;
+    if (tok!==speakTok) return false;
     url=URL.createObjectURL(blob);
     await playElement(url,1,null,52000);
     return tok===speakTok;
   } catch { return false; }
-  finally { if (url) URL.revokeObjectURL(url); }
+  finally {
+    if (url) URL.revokeObjectURL(url);
+    if (AC && !wantsCtx()) idle();
+  }
 }
 
 // ----- haptics. Safari has no vibration API, but toggling a native switch control gives a system tick.
