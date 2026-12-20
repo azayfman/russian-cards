@@ -10,7 +10,7 @@ import { D, CARDS, byL, loadData, courseFiles, deckCards, LESSONS, ALL_LESSONS, 
 import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue, weakFirst, lessonQueue } from './srs.js';
 import { sfx, hap, speak, playbackSerial, stopSpeak, actx, ambience, noRuVoice, recUrls } from './audio.js';
 import { useFreezes, streak, celebQ, checkAch } from './game.js';
-import { SES, MODES, hooks, startSession, closeSession, quitSession, finish, flipCard, gradeCard, undo, pick, checkWrite, hint, kbPress, matchTap, blitzAns, testTF, sesMenu, showCeleb, showCur, updStressBtn, afterAnswer, announce, sbody, typeCheck, introNext, undoCore } from './session.js';
+import { SES, MODES, hooks, startSession, closeSession, quitSession, finish, flipCard, scrollCard, gradeCard, undo, pick, checkWrite, hint, kbPress, matchTap, blitzAns, testTF, sesMenu, showCeleb, showCur, updStressBtn, afterAnswer, announce, sbody, typeCheck, introNext, undoCore } from './session.js';
 import { DRILLS, prepDrill, prepSentences, stressTap, tileTap, tileBack, genderPick, buildTap, buildBack, recToggle, recPlay, speakGrade } from './drills.js';
 import { ROOT, sheet, sheetUpdate, closeSheet, closeSheets, sheetOpen, dropSheetHandler, modal, closeModal, toast, confirmTap, applyTheme, applySettings, currentTheme, setTilt, noMotion, sheetHead, confetti, tog, seg } from './ui.js';
 import { TAB, setTab, VIEWS, refreshView, renderHome, renderCourse, lessonHub, openDeck, deckUpd, customSheet, wodState, phraseSheet, ordersSheet, trainersSheet } from './views.js';
@@ -616,6 +616,7 @@ document.addEventListener('keydown', e => {
     if (e.repeat) e.preventDefault();
     return;
   }
+  if (!inField && !e.metaKey && !e.altKey && !e.ctrlKey && scrollCard(k)) { e.preventDefault(); return; }
   if (e.repeat && (!inField || k==='Enter')) return;
   if (k === 'Enter') { if (s.go) { e.preventDefault(); return ACT.cont(); } if (inField && e.target.classList.contains('cji')) { e.preventDefault(); const a = $$('.cji', sbody), i = a.indexOf(e.target); if (i < a.length - 1) a[i + 1].focus(); else checkWrite(false); return; } if (inField && e.target.id === 'tin') { e.preventDefault(); return (s.mode === 'review' || s.mode === 'cards') ? typeCheck() : checkWrite(false); } }
   if (inField || !S.keys || e.metaKey || e.ctrlKey || e.altKey) return; if (s.fin) return; const m = s.mode;

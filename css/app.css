@@ -374,8 +374,9 @@ html.held,html.held body{overflow:hidden}#sheet,#modal{overscroll-behavior:conta
 .fcw{position:relative;width:100%;max-width:440px;height:min(100%,560px);min-height:320px}
 .under{position:absolute;inset:0;border-radius:26px;background:var(--card2);border:1px solid var(--card-line);transform:translateY(9px) scale(.955);opacity:.7;box-shadow:var(--shadow2)}
 .under.u2{transform:translateY(18px) scale(.91);opacity:.4}
-.fc{position:absolute;inset:0;outline:none;transform-style:preserve-3d;will-change:transform;touch-action:pan-y}
-body.swv .fc.flip{touch-action:none}
+.fc{position:absolute;inset:0;outline:none;transform-style:preserve-3d;will-change:transform;touch-action:pan-y;touch-action:pan-y pinch-zoom}
+/* Only a short answer can use vertical swipes for grading. */
+body.swv .fc.flip .back.can-grade-vertically{touch-action:none;touch-action:pinch-zoom}
 .fc.in{animation:cardIn .36s var(--spring) backwards}
 .rm .fc.in{animation:none}
 @keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.93) rotateX(8deg)}to{opacity:1;transform:none}}
@@ -389,10 +390,12 @@ body.swv .fc.flip{touch-action:none}
 .fx-flip .back{visibility:hidden;transition:visibility 0s .19s}.fx-flip.flip .back{visibility:visible}.fx-flip.flip .front{visibility:hidden;transition:visibility 0s .19s}
 .fx-fade .inner,.fx-none .inner,.fx-slide .inner{transition:none;transform:none!important}
 .face{position:absolute;inset:0;border-radius:26px;background:var(--card);color:var(--card-ink);border:1px solid var(--card-line);box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);-webkit-backface-visibility:hidden;backface-visibility:hidden;
- display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:52px 20px 44px;overflow:hidden}
-.face::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;justify-content:safe center;text-align:center;
+ padding:52px 20px 36px;overflow-x:hidden;overflow-y:auto;overflow-wrap:anywhere;scrollbar-width:thin;touch-action:pan-y;touch-action:pan-y pinch-zoom}
+.face>*{max-width:100%;flex-shrink:0}
+.face.front:has(.hint){padding-bottom:16px}
 .card-parchment .face{background-image:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.34),transparent 62%),url(../art/paper.webp);background-size:auto,340px;background-blend-mode:normal,multiply}
-.card-parchment .face::before{box-shadow:inset 0 0 0 7px color-mix(in srgb,var(--card) 60%,transparent),inset 0 0 0 8px var(--card-line),inset 0 0 60px rgba(96,60,20,.22)}
+.card-parchment .face{box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 7px color-mix(in srgb,var(--card) 60%,transparent),inset 0 0 0 8px var(--card-line),inset 0 0 60px rgba(96,60,20,.22)}
 .card-glass .face{background:color-mix(in srgb,var(--panel2) 76%,transparent);color:var(--ink);border-color:var(--line2);-webkit-backdrop-filter:blur(26px) saturate(1.35);backdrop-filter:blur(26px) saturate(1.35);--card-ink:var(--ink);--card-mute:color-mix(in srgb,var(--ink) 80%,var(--bg));--card-line:var(--line)}
 /* a glass card lets the stacked cards behind it show through as a frame inside it */
 .card-glass .under{opacity:0}
@@ -404,17 +407,15 @@ body.swv .fc.flip{touch-action:none}
 .fx-fade.flip .back,.fx-none.flip .back,.fx-slide.flip .back{opacity:1;pointer-events:auto;visibility:visible}
 .fx-fade.flip .back,.fx-fade:not(.flip) .front{transition:opacity .22s,visibility 0s}
 .fx-slide .face{transition:opacity .2s,transform .32s var(--ease),visibility 0s .2s}.fx-slide.flip .back,.fx-slide:not(.flip) .front{transition:opacity .2s,transform .32s var(--ease),visibility 0s}.fx-slide .back{transform:translateY(22px)}.fx-slide.flip .back{transform:none}.fx-slide.flip .front{transform:translateY(-22px)}
-/* Keep long answers and examples reachable on short cards. */
-.face:has(.noun-picture){overflow-y:auto;justify-content:flex-start;justify-content:safe center}
 .noun-picture{flex:none;height:clamp(56px,28%,124px);aspect-ratio:1;margin-bottom:12px;background-repeat:no-repeat;pointer-events:none}
-.face.tb{justify-content:flex-start;padding-top:50px;overflow-y:auto}
+.face.tb{justify-content:flex-start}
 .big{font:700 calc(40px*var(--fs))/1.14 var(--fr);overflow-wrap:anywhere;max-width:100%}
 .big.long{font-size:calc(27px*var(--fs))}.big.vlong{font-size:calc(21px*var(--fs))}
 .face .en{font:600 calc(27px*var(--fs))/1.2 var(--fd);overflow-wrap:anywhere}
 .face .en.long{font-size:calc(20px*var(--fs))}
 .face .sub{font:500 calc(17px*var(--fs))/1.35 var(--fb);color:var(--card-mute);margin-top:12px;max-width:100%;overflow-wrap:anywhere}
-.tag{position:absolute;top:16px;left:18px;font:700 11.5px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--card-mute)}
-.hint{position:absolute;bottom:15px;left:0;right:0;font:500 13px var(--fb);color:var(--card-mute);opacity:.8}
+.tag{position:absolute;top:16px;left:18px;max-width:calc(100% - 118px);text-align:left;font:700 11.5px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--card-mute)}
+.hint{margin-top:14px;font:500 13px var(--fb);color:var(--card-mute);opacity:.8}
 .cbtns{position:absolute;top:9px;right:9px;display:flex;gap:2px}
 .cbtns button{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--card-mute);transition:transform var(--tap) var(--ease),color .15s,background .15s}
 .cbtns button:active{transform:scale(.82);background:rgba(0,0,0,.08)}
@@ -643,7 +644,7 @@ svg.chart .ar{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
 @media (min-width:700px){#app{padding-left:24px;padding-right:24px}.modes{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
 @media (max-height:620px){.stackw{min-height:250px}.fcw{min-height:240px}.big{font-size:calc(32px*var(--fs))}}
 /* phone turned sideways: the card takes the height there is instead of running under the buttons */
-@media (max-height:450px){.stackw{min-height:0}.fcw{min-height:170px}.big{font-size:calc(28px*var(--fs))}.face{padding:40px 18px 30px}}
+@media (max-height:450px){.stackw{min-height:0}.fcw{min-height:170px}.big{font-size:calc(28px*var(--fs))}.face{padding:52px 18px 20px}}
 @media (max-height:760px){.mt{min-height:52px;padding:8px}}
 /* reading text can be selected for Look Up, Translate, Copy and Speak; cards that react to swipes and taps stay unselectable */
 .gr,.sp .ru,.sp .cex,.phr .ru{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}

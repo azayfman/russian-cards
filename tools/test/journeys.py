@@ -11,7 +11,7 @@ from flows import locally, profile, act, inspect, wait_for_session, sync_playwri
 from offline_browser import until
 from recovery import history_recovery, practice_recovery, quota_recovery, writer_lease
 from study_paths import (
-    coaching_buttons, deck_tools, delayed_reference, early_trial, lesson_buttons, lesson_scopes, offline_fail,
+    card_scroll, coaching_buttons, deck_tools, delayed_reference, early_trial, lesson_buttons, lesson_scopes, offline_fail,
     edit_pending_text, late_study, leave_plan, midnight_exam, search_dictionary, search_pages,
     section_retry, spelling_retry, today_buttons,
 )
@@ -914,7 +914,7 @@ def main():
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[2]
     cases=(
-        search_pages, search_dictionary,
+        card_scroll, search_pages, search_dictionary,
         midnight_exam, leave_plan, edit_pending_text,
         late_study, section_retry,
         handoff_recovery, cancel_recovery, reset_recovery, history_recovery,

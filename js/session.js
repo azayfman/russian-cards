@@ -67,6 +67,7 @@ export function startSession(mode, cards, opts = {}) {
     toast(mode === 'review' ? 'Nothing due right now' : filt ? 'No cards match “Only include”' : 'No cards for this mode', mode === 'review' ? 'Try a practice mode or add lessons' : filt ? 'It is set to ' + statusName(S.status) + '. Change it in the deck.' : MODES[mode].need || 'Choose lessons and card types first', 'info'); sfx('err');
     if (mode !== 'review' && !cards) hooks.openDeck(); return false;
   }
+  SES?.cardObserver?.disconnect();
   SES = { mode, q, pos: 0, total: q.length, cleared: 0, right: 0, wrong: 0, xp: 0, combo: 0, best: 0, t0: Date.now(), last: Date.now(), missed: new Map(), hist: [], tries: {}, tok: 0, opts, src: cards ? cards.slice() : null, q0: q.slice(), shown: Date.now(),
     pool: deckCards({ lessons: S.lessons.length ? S.lessons : LESSONS(), types: S.types }) };
   // wrong choices should come from the words being studied: a lesson opened on its own brings its own pool
@@ -104,6 +105,8 @@ export function updHead() {
 }
 export function showCur() {
   const s = SES; if (!s) return;
+  s.cardObserver?.disconnect();
+  s.cardObserver = null;
   if (s.preflight) return showSoundCheck(s); clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.clock); s.go = null; s.busy = false; pullDue(s); updHead();
   if (s.boxEnd && Date.now() > s.boxEnd && !s.fin) { if (s.mode === 'test') { s.expired = true; toast('Time is up', 'Unanswered questions count as wrong', 'clock'); } else toast('Time box finished', S.timebox + ' minutes are up', 'clock'); return finish(); }
   if (s.pos >= s.q.length && !MODES[s.mode].endless) return finish();
@@ -288,7 +291,8 @@ export function faces(c) {
   T + btns(PSAY[c.i] + ' ' + c.f) + `<div class="big ru">${PRON[c.i]} ${ruH(c.f)}</div><div class="sub ru">${ruH(vb.i)} · ${tense(c)}</div>${X ? '' : `<div class="sub">${esc(c.en)}</div>`}` + note, 'back'];
 }
 function cardHtml(c, stamps) {
-  const [f, b] = faces(c), s = SES, tb = c.t === 'c' ? ' tb' : '';
+  const [f, b, ruSide] = faces(c), s = SES, tb = c.t === 'c' ? ' tb' : '';
+  s.ruSide = ruSide;
   const sc = S.showState && s.mode === 'review' ? { new: 'new', learning: 'learning', young: 'review', mature: 'review', prior: 'prior knowledge', susp: '' }[stat(c.id)] : '';
   return `<div class="stackw"><div class="fcw">${S.stackFx && s.q.length - s.pos > 1 ? '<div class="under u2"></div><div class="under"></div>' : ''}<div class="fc in fx-${S.flipAnim}" id="fc" tabindex="0" role="group" aria-roledescription="flashcard">${stamps ? `<span class="stamp y" aria-hidden="true">${S.fourBtn ? 'Good' : 'Got it'}</span><span class="stamp n" aria-hidden="true">${S.fourBtn ? 'Again' : 'Not yet'}</span>${S.fourBtn && S.swipeVert ? '<span class="stamp e" aria-hidden="true">Easy</span><span class="stamp h" aria-hidden="true">Hard</span>' : ''}` : ''}<div class="inner"><div class="face front">${f}${S.cardExtras || c.t !== 'v' ? `<span class="hint">${sc ? sc + (S.tapFlip ? ' · ' : '') : ''}${S.tapFlip ? 'tap to flip' : ''}</span>` : ''}</div><div class="face back${tb}" aria-hidden="true" inert>${b}</div></div></div></div>${stamps && S.tapFlip ? '<button class="btn s flip-access" data-act="flip">Turn the card</button>' : ''}</div>`;      // a screen reader hears the front, then the back once it is turned
 }
@@ -322,7 +326,7 @@ export function typeCheck(expired = false) {
   flipCard(); fcFoot(); if (r.ok) { META.tot.typed = (META.tot.typed || 0) + 1; }
 }
 export function flipCard() {
-  const s = SES, el = $('#fc'); if (s && s.introShown) return introNext(false); if (!el || s.busy) return; s.flipped = !s.flipped; el.classList.toggle('flip', s.flipped);
+  const s = SES, el = $('#fc'); if (s && s.introShown) return introNext(false); if (!el || !s || s.fin || s.busy) return; s.flipped = !s.flipped; el.classList.toggle('flip', s.flipped);
   { const fr = el.querySelector('.face.front'), bk = el.querySelector('.face.back'); if (fr && bk && fr.setAttribute) {
     if ((s.flipped?fr:bk).contains?.(document.activeElement)) el.focus({preventScroll:true});
     fr.inert=s.flipped; bk.inert=!s.flipped;
@@ -331,7 +335,10 @@ export function flipCard() {
 }
 export function gradeCard(g) {
   if (SES && SES.introShown) return introNext(false);
-  const s = SES, c = s.q[s.pos], el = $('#fc'); if (!c || s.busy || s.mode === 'auto' || (s.mode !== 'review' && s.mode !== 'cards')) return;
+  const s = SES;
+  if (!s || s.fin || s.busy || (s.mode !== 'review' && s.mode !== 'cards')) return;
+  const c = s.q[s.pos], el = $('#fc');
+  if (!c) return;
   if (!s.flipped && holdBack(c)) return S.typeInReview && c.t === 'v' && $('#tin') ? typeCheck() : flipCard();      // 'Turn the card first' and 'Type the answer' hold a grade back until the card is turned
   s.busy = true; s.lastIn = Date.now(); const wasLeech = !!ST.cards[c.id]?.le; META.seenTips.fcHint = (META.seenTips.fcHint | 0) + 1;
   record(c, g, { srs: s.opts.noSrs ? false : s.mode === 'review' ? true : 'practice', form: c.t !== 'v', self: !s.typedRes, xp: s.typedRes ? undefined : 8 });      // a self-graded flip pays the same for any grade
@@ -344,19 +351,66 @@ export function gradeCard(g) {
   if (el) { const sm = el.querySelector(g === 1 ? '.stamp.n' : g === 2 ? '.stamp.h' : g === 4 ? '.stamp.e' : '.stamp.y'); sm && sm.classList.add('hit'); el.style.transition = ''; el.classList.remove('in'); el.classList.add(g === 1 ? 'outL' : g === 2 ? 'outD' : g === 4 ? 'outU' : 'outR'); }
   s.timer = setTimeout(() => { if (SES === s) advance(c, rq, far); }, noMotion() ? 0 : 200);
 }
+// Overlong answers, tables and notes use native scrolling, including
+// when all four grades are enabled. Keep the vertical keys for reading
+// even at either end of a long answer. A scroll must never record a grade.
+function hasScroll(face) {
+  return face && face.scrollHeight > face.clientHeight + 1;
+}
+export function scrollCard(key) {
+  if (!SES || !['review','cards','auto'].includes(SES.mode) || SES.fin ||
+      !['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(key)) return false;
+  const face = $(SES.flipped ? '#fc .back' : '#fc .front');
+  if (!hasScroll(face)) return false;
+  const by = Math.max(40, face.clientHeight - 32);
+  face.scrollTop = key === 'Home' ? 0 : key === 'End' ? face.scrollHeight :
+    face.scrollTop + ({ArrowUp:-40,ArrowDown:40,PageUp:-by,PageDown:by})[key];
+  return true;
+}
 function bindDrag(el) {
   if (!S.swipe || !el) return; let x0 = 0, y0 = 0, dx = 0, dy = 0, drag = 0, t0 = 0, pid = null; const st = k => el.querySelector('.stamp.' + k), SY = st('y'), SN = st('n'), SE = st('e'), SH = st('h');
-  el.addEventListener('pointerdown', e => { if (e.target.closest('button,details')) return; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; drag = 0; t0 = Date.now(); pid = e.pointerId; });
+  const s = SES, back = el.querySelector('.back');
+  if (back && S.swipeVert && S.fourBtn && typeof ResizeObserver !== 'undefined') {
+    // A larger font, an expanded example, a resized viewport or the
+    // keyboard can change what fits after the card was first drawn.
+    const sync = () => back.classList.toggle('can-grade-vertically', !hasScroll(back));
+    s.cardObserver = new ResizeObserver(sync);
+    s.cardObserver.observe(back);
+    for (const node of back.children) s.cardObserver.observe(node);
+  }
+  let vertical = false, scrolling = false;
+  el.addEventListener('pointerdown', e => {
+    if (e.isPrimary === false || e.button !== 0 || e.target.closest('button,details')) return;
+    if (s !== SES || s.busy || s.fin) return;
+    scrolling = false;
+    vertical = S.swipeVert && S.fourBtn && s.flipped && !hasScroll(back);
+    x0 = e.clientX; y0 = e.clientY; dx = dy = 0; drag = 0; t0 = Date.now(); pid = e.pointerId;
+  });
   el.addEventListener('pointermove', e => {
-    if (pid !== e.pointerId) return; dx = e.clientX - x0; dy = e.clientY - y0;
-    if (!drag) { if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) drag = 1; else if (S.swipeVert && S.fourBtn && SES.flipped && Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx) * 1.4) drag = 2; if (drag) { try { el.setPointerCapture(pid); } catch (_) { } el.classList.remove('in'); } }
+    if (pid !== e.pointerId || scrolling) return;
+    dx = e.clientX - x0; dy = e.clientY - y0;
+    if (!vertical && !drag && Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+      // A vertical drag can end with a synthesized click, especially
+      // on a mouse or at a scroll boundary. It should not turn the card.
+      scrolling = true;
+      return;
+    }
+    if (!drag) { if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) drag = 1; else if (vertical && Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx) * 1.4) drag = 2; if (drag) { try { el.setPointerCapture(pid); } catch (_) { } el.classList.remove('in'); } }
     if (drag === 1) { el.style.transition = 'none'; el.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)` + (S.fxCardTilt ? ` rotateY(${clamp(dx / 14, -14, 14)}deg)` : ''); const k = clamp(Math.abs(dx) / 90, 0, 1); if (SY) SY.style.opacity = dx > 0 ? k : 0; if (SN) SN.style.opacity = dx < 0 ? k : 0; }
     else if (drag === 2) { el.style.transition = 'none'; el.style.transform = `translateY(${dy}px) scale(${1 - Math.min(.1, Math.abs(dy) / 1500)})` + (S.fxCardTilt ? ` rotateX(${clamp(-dy / 16, -12, 12)}deg)` : ''); const k = clamp(Math.abs(dy) / 90, 0, 1); if (SE) SE.style.opacity = dy < 0 ? k : 0; if (SH) SH.style.opacity = dy > 0 ? k : 0; }
   });
   const end = e => {
-    if (pid !== e.pointerId) return; pid = null; if (!drag) return; SES.dragged = Date.now(); const d = drag === 1 ? dx : dy, v = Math.abs(d) / Math.max(1, Date.now() - t0), c = SES.q[SES.pos];
+    if (pid !== e.pointerId) return;
+    pid = null;
+    if (SES !== s || s.fin || s.busy) return;
+    if (scrolling && e.type !== 'pointercancel') s.dragged = Date.now();
+    if (!drag) return;
+    s.dragged = Date.now(); const d = drag === 1 ? dx : dy, v = Math.abs(d) / Math.max(1, Date.now() - t0), c = SES.q[SES.pos];
     // A drag the system cancelled, a flick shorter than 60 px, or one nearly as steep as it is wide is not an answer; nor is a swipe on a card that must be turned first.
-    const go = e.type !== 'pointercancel' && (Math.abs(d) > 90 || (v > .6 && Math.abs(d) > 60)) && (drag !== 1 || Math.abs(dx) > Math.abs(dy) * 1.3);
+    const deliberate = drag === 1 ? Math.abs(dx) > Math.abs(dy) * 1.3 :
+      s.flipped && !hasScroll(back) && Math.abs(dy) > Math.abs(dx) * 1.3;
+    const go = e.type !== 'pointercancel' && deliberate &&
+      (Math.abs(d) > 90 || (v > .6 && Math.abs(d) > 60));
     if (go && !(c && !SES.flipped && holdBack(c))) gradeCard(drag === 1 ? (dx > 0 ? 3 : 1) : (dy < 0 ? 4 : 2));
     else { el.style.transition = 'transform .28s cubic-bezier(.2,1.5,.4,1)'; el.style.transform = ''; for (const x of [SY, SN, SE, SH]) if (x) x.style.opacity = 0; if (go) gradeCard(3); } drag = 0;      // gradeCard turns a held card instead
   };
@@ -376,7 +430,7 @@ export function introNext(known) {
 MODES.review = MODES.cards = {
   show(c) {
     const s = SES; if (S.introNew && s.mode === 'review' && S.srs && c.t !== 'f' && stat(c.id) === 'new' && !(s.intro && s.intro.has(c.id))) { s.introShown = true; return introCard(c); }
-    s.introShown = false; s.flipped = false; s.typedRes = null; s.ruSide = faces(c)[2]; sbody.innerHTML = cardHtml(c, true); fcFoot(); if (S.typeInReview && c.t === 'v' && !S.kbd) try { $('#tin') && $('#tin').focus({ preventScroll: true }); } catch (e) { } bindDrag($('#fc')); if (S.autoSpeak && s.ruSide === 'front') speak(sayOf(c));
+    s.introShown = false; s.flipped = false; s.typedRes = null; s.dragged = 0; sbody.innerHTML = cardHtml(c, true); fcFoot(); if (S.typeInReview && c.t === 'v' && !S.kbd) try { $('#tin') && $('#tin').focus({ preventScroll: true }); } catch (e) { } bindDrag($('#fc')); if (S.autoSpeak && s.ruSide === 'front') speak(sayOf(c));
     // 'Reveal the answer after' (the hidden old autoFlip value no longer counts: Settings shows the limit as off). What was typed by then is checked, not thrown away.
     const lim = S.answerLimit > 0 ? S.answerLimit : 0; if (lim) s.limT = setTimeout(() => { if (SES === s && !s.flipped && !s.busy) { if (S.typeInReview && c.t === 'v' && $('#tin')) typeCheck(true); else flipCard(); } }, lim * 1000);
   }
@@ -399,7 +453,7 @@ MODES.auto = {
   // iOS plays speech only after one speak() inside a tap: the Play tap that starts hands-free makes that call, silently, once.
   start() { SES.playing = true; hfMedia(SES, true); if (!PRIMED && !S.localVoiceOnly) try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); PRIMED = true; } catch (e) { } },
   show(c) {
-    const s = SES, tk = ++s.tok; s.flipped = false; const rs = s.ruSide = faces(c)[2]; sbody.innerHTML = cardHtml(c, false);
+    const s = SES, tk = ++s.tok; s.flipped = false; sbody.innerHTML = cardHtml(c, false); const rs = s.ruSide;
     sfoot.innerHTML = `<div class="frow"><button class="ibtn" data-act="hfPrev" aria-label="Previous">${ic('prev')}</button><button class="btn p" data-act="hfPlay">${s.playing ? ic('pause') + 'Pause' : ic('play', 'fill') + 'Play'}</button><button class="ibtn" data-act="hfNext" aria-label="Next">${ic('next')}</button></div>`;
     try { navigator.mediaSession.playbackState = s.playing ? 'playing' : 'paused'; if (typeof MediaMetadata === 'function') navigator.mediaSession.metadata = new MediaMetadata({ title: plain(ruOf(c)), artist: c.en }); } catch (e) { }
     if (!s.playing) { wakeOff(s); return; } wakeOn(s); s.last = Date.now(); const live = () => SES === s && s.tok === tk && s.playing;      // the screen stays lit only while it plays
@@ -1041,7 +1095,7 @@ const gradeOf = acc => acc >= 90 ? 'A' : acc >= 80 ? 'B' : acc >= 70 ? 'C' : acc
 // A missed sentence or number has no card to open: its row reads it aloud instead.
 export function missedHtml() { const s = SES; if (!s.missed.size) return ''; return `<div class="missed"><h2 class="sec"><span>To go over again</span></h2><div class="grp">${[...s.missed.values()].slice(0, 40).map(c => `<button class="crow" ${CARDS[c.id] ? `data-act="card" data-id="${esc(c.id)}"` : `data-act="say" data-say="${esc(plain(c.ru || ''))}" data-force="1" aria-label="Listen: ${esc(plain(c.ru || ''))}"`}><i class="dot ${CARDS[c.id] ? stat(c.id) : ''}"></i><span><b class="ru">${ruH(c.t === 'f' ? PRON[c.i] + ' ' + c.f : ruOf(c))}</b><small>${esc(c.en)}</small></span></button>`).join('')}</div></div>`; }
 export function finish() {
-  const s = SES; if (!s || s.fin) return; s.fin = true; s.onFinish?.(); s.go = null; clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); wakeOff(s); if (s.mode === 'auto') hfMedia(s, false); $('#combo').hidden = true;
+  const s = SES; if (!s || s.fin) return; s.fin = true; s.cardObserver?.disconnect(); s.onFinish?.(); s.go = null; clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); wakeOff(s); if (s.mode === 'auto') hfMedia(s, false); $('#combo').hidden = true;
   const tot = s.right + s.wrong, unans = s.mode === 'test' ? Math.max(0, s.total - tot) : 0, acc = tot + unans ? Math.round(s.right / (tot + unans) * 100) : 100; if (tot >= 10 && !s.wrong && !unans) META.tot.perfect = 1;
   const fin = []; if (tot >= 10 && acc >= 90) fin.push(...questEvent('accuracy')); if (MODES[s.mode].drill && tot >= 5) fin.push(...questEvent('drill'));
   streakCheer(s);
@@ -1124,7 +1178,7 @@ function paintSum(s) {
   sfoot.innerHTML = `<div class="frow" style="flex-wrap:wrap">${back}${redoN && !plan ? `<button class="btn s" data-act="redo">Redo ${redoN} missed</button>` : ''}<button class="btn ${plan ? 'p' : 's'}" ${plan ? 'data-sact="nextStep"' : 'data-act="quit"'}>${plan ? test && !testOutcome(s).scored ? 'Back to Today' : 'Next step' : 'Done'}</button>${again}</div>`;
 }
 export function closeSession() {
-  const s = SES; if (!s) return; streakCheer(s); cursorDone(s);
+  const s = SES; if (!s) return; s.cardObserver?.disconnect(); streakCheer(s); cursorDone(s);
   clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); wakeOff(s); if (s.mode === 'auto') hfMedia(s, false); s.onClose && s.onClose();
   SES = null; $('#ses').hidden = true; document.body.classList.remove('in-session'); document.body.style.overflow = ''; { const e = $('#ses'); e.style.height = e.style.top = e.style.bottom = ''; } sbody.innerHTML = ''; sfoot.innerHTML = ''; flush(); hooks.refresh(); if (celebQ.length) setTimeout(showCeleb, 300);
   window.dispatchEvent(new CustomEvent('rc-closed', { detail: { kind: 'cards', today: !!(s.opts && s.opts.today), n: s.right + s.wrong, right: s.right, next: !!s.toNext, assessment:s.mode==='test' ? testOutcome(s) : null } }));      // next: 'Next step' was tapped, so Today goes straight on

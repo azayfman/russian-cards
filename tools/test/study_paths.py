@@ -567,3 +567,69 @@ def search_dictionary(browser,url):
         control(pg,'closeSheet').press('Enter')
         assert field.input_value()=='а' and group.locator('[data-act=card]').count()>0
         return 'All matching loaded Dictionary words can be opened from search, including results beyond 60'
+
+
+def card_scroll(browser,url):
+    """Read an overflowing answer without triggering a grade or a flip."""
+    with profile(browser,url,1) as pg:
+        view(pg,'set')
+        pg.locator('[data-act=setSec]').filter(has_text='Studying').first.click()
+        for mode in ['off','back','both']:
+            b=control(pg,'set',f'[data-k=nounPictures][data-v={mode}]')
+            b.tap()
+            assert b.get_attribute('aria-pressed')=='true'
+        pg.keyboard.press('Escape')
+        pg.reload(wait_until='domcontentloaded')
+        pg.locator('[data-act=todayGo]').first.wait_for()
+        assert inspect(pg,"return S.nounPictures==='both'")
+        pg.set_viewport_size({'width':667,'height':375})
+        inspect(pg,"""Object.assign(S,{swipe:true,swipeVert:true,fourBtn:true,cardExtras:true,autoSpeak:false,
+                    flipAnim:'none',textSize:3,dir:'ru',showExample:true,celeb:false,sfx:false});
+          (await import('./js/ui.js')).applySettings();
+          const verb=d.CARDS['v:23:заниматься / заняться (+ Instr.)'];
+          se.startSession('cards',[verb,d.CARDS['v:1:дом'],d.CARDS['v:1:стул']],{noSrs:true})""")
+        card=pg.locator('#fc')
+        back=card.locator('.back')
+        card.press('Enter')
+        wait_for_session(pg,'ses.flipped')
+        back.locator('.en').wait_for()
+        assert back.evaluate("""b=>getComputedStyle(b).overflowY==='auto' && b.scrollHeight>b.clientHeight &&
+            b.querySelector('.en').getBoundingClientRect().top>=b.getBoundingClientRect().top""")
+        for k in ('ArrowDown','End','ArrowDown'):
+            card.press(k)
+        assert back.evaluate('b=>b.scrollTop>0 && Math.abs(b.scrollHeight-b.clientHeight-b.scrollTop)<2')
+        assert inspect(pg,'return ses.flipped && !ses.right && !ses.wrong && !ses.busy')
+        link=back.locator('.vlink').first
+        link.wait_for()
+        assert link.evaluate('''b=>{
+            const rect=b.getBoundingClientRect(), face=b.closest('.back').getBoundingClientRect();
+            return rect.top>=face.top && rect.bottom<=face.bottom;
+        }''')
+        card.press('Home')
+        assert back.evaluate('b=>b.scrollTop===0')
+        # A pointer gesture used for scrolling should also leave the answer alone.
+        box=card.bounding_box()
+        x,y=box['x']+box['width']/2,box['y']+box['height']-20
+        pg.mouse.move(x,y)
+        pg.mouse.down()
+        pg.mouse.move(x,y-116,steps=7)
+        pg.mouse.up()
+        assert inspect(pg,'return ses.flipped && !ses.right && !ses.wrong && !ses.busy')
+        tap(pg,'grade','[data-g="3"]')
+        wait_for_session(pg,'ses.pos===1 && !ses.busy')
+        assert pg.locator('#fc .front .noun-picture').count()==1
+        card.press('Enter')
+        wait_for_session(pg,'ses.flipped')
+        assert back.locator('.noun-picture').count()==1
+        assert back.evaluate('b=>b.scrollHeight>b.clientHeight')
+        pg.set_viewport_size({'width':390,'height':844})
+        until(pg,"document.querySelector('#fc .back.can-grade-vertically')!==null")
+        # The same answer now fits. Vertical swipes can grade it again.
+        box=card.bounding_box()
+        x,y=box['x']+box['width']/2,box['y']+box['height']*.54
+        pg.mouse.move(x,y)
+        pg.mouse.down()
+        pg.mouse.move(x,y-128,steps=7)
+        pg.mouse.up()
+        wait_for_session(pg,'ses.pos===2 && ses.right===2 && !ses.busy')
+        return 'Landscape scroll, expanded answers, keyboard, picture settings, rotation and four-button swipes'
