@@ -73,6 +73,9 @@ export function mediaChanged(kind) {
     window.dispatchEvent(new Event('rc-media-change'));
 }
 
+// A rejected first installation may leave a registration with no live
+// worker. Settings must be able to start it again without closing the app.
+let resumeInstall, coursePaused = false;
 export let reloading = false;
 export function registerSW(toast) {
   if (!supported()) return;
@@ -91,42 +94,77 @@ export function registerSW(toast) {
     };
     downloadAll(mediaChoice()).then(result => { if (result.failed || result.courseFailed) later(); }, later);
   }
+  // Retry the first installation once while this app is visible. Then
+  // wait for a reconnect, return to the app or an explicit Save or resume.
+  let installer, installTimer, retried = false;
+  const course = detail => window.dispatchEvent(new CustomEvent('rc-course-progress', {detail}));
+  function failedInstall() {
+    registration = null;
+    if (!sw.controller) {
+      if (retried || navigator.onLine === false) coursePaused = true;
+      else {
+        retried = true;
+        installTimer = setTimeout(() => {
+          if (!document.hidden && !sw.controller) check();
+        }, 3000);
+      }
+    }
+    course(null);
+  }
   function check() {
     if (navigator.onLine === false) return;
     sync();
-    if (checking) return;
+    if (checking || installer?.state === 'installing') return;
+    clearTimeout(installTimer);
+    coursePaused = false;
     checking = (async () => {
-      if (!registration) { registration = await sw.register('sw.js', {updateViaCache:'none'}); watch(registration); }
-      if (registration.active && !registration.installing) await registration.update();
-    })().catch(() => { registration = null; }).finally(() => { checking = null; });
+      if (!registration || !(registration.active || registration.waiting || registration.installing)) {
+        registration = await sw.register('sw.js', {updateViaCache:'none'});
+        watch(registration);
+      }
+      if (registration?.active && !registration.installing) await registration.update();
+    })().catch(failedInstall).finally(() => { checking = null; });
   }
-  // A new worker stages the course before it can control this page.
-  let installer;
-  const course = detail => window.dispatchEvent(new CustomEvent('rc-course-progress', {detail}));
+  resumeInstall = check;
+  // Watch from registration, including failures before the first progress
+  // message. An update can also be discovered by another page.
+  function track(worker) {
+    if (!worker || worker === installer) return;
+    installer = worker;
+    function changed() {
+      if (installer !== worker) return;
+      if (worker.state === 'installed' && sw.controller) ready();
+      if (worker.state === 'redundant' || worker.state === 'activated') {
+        installer = null;
+        if (worker.state === 'redundant') failedInstall();
+        else course(null);
+      }
+    }
+    worker.addEventListener('statechange', changed);
+    changed();
+  }
   sw.addEventListener('message', e => {
     if (e.data?.type !== 'rc-course' || e.source?.state !== 'installing') return;
-    if (installer !== e.source) {
-      installer = e.source;
-      installer.addEventListener('statechange', () => {
-        if (installer === e.source && ['redundant','activated'].includes(installer.state)) {
-          installer = null;
-          course(null);
-        }
-      });
-    }
+    track(e.source);
     course({phase:'course',done:e.data.done,total:e.data.total});
   });
   // A new build waits (sw.js) until this page asks for it, at a moment it can reload: never under a session, an exam or a dialog.
   let asked = false;
   const ready = () => { if (pending) return; pending = true; toast?.('Update ready', 'It loads the next time you come back to the app', 'download'); };
+  const watched = new WeakSet();
   function watch(reg) {
     if (reg.waiting && sw.controller) ready();
-    reg.addEventListener && reg.addEventListener('updatefound', () => { const w = reg.installing; w && w.addEventListener('statechange', () => { if (w.state === 'installed' && sw.controller) ready(); }); });
+    track(reg.installing);
+    if (watched.has(reg)) return;
+    watched.add(reg);
+    reg.addEventListener?.('updatefound', () => track(reg.installing));
   }
   const idle = () => ['ses','lab','trs','sheet','modal','gaze'].every(id => document.getElementById(id)?.hidden !== false);
   let hiddenAt = 0;      // a glance at another app (a dictionary, a message) is not 'coming back': the update waits for a real absence
   const reload = () => { window.dispatchEvent(new Event('rc-reload')); location.reload(); };
   sw.addEventListener('controllerchange', () => {
+    clearTimeout(installTimer);
+    coursePaused = false;
     installer = null;
     course(null);
     notify();
@@ -192,7 +230,7 @@ const running_ = () => fetch('__ver').then(r => r.ok ? r.text() : '').then(v => 
 export async function offlineStatus() {
   const snapshot = supported() && await workerInventory();
   const m = snapshot?.manifest || supported() && await manifest().catch(() => null);
-  if (!m) return {total:0, done:0, bytes:0, ready:false};
+  if (!m) return {total:0, done:0, bytes:0, ready:false, coursePaused};
   const run = snapshot ? m.ver : navigator.serviceWorker.controller ? await running_() : '', newer = !!run && run !== m.ver;
   const name = 'rc-core-' + (newer ? run : m.ver);
   const files = [...m.core, 'data/assets.json'];
@@ -206,7 +244,7 @@ export async function offlineStatus() {
   const part={core:stats(m.core.slice(1),coreReady?[]:m.core.slice(1).filter(f=>!core.has(path(f))))};
   for (const [k,fs] of Object.entries(groups)) part[k]=stats(fs,fs.filter(f=>missing.has(f)));
   const required=selected(groups,mediaChoice());
-  return {part,choiceReady:coreReady && !required.some(f=>missing.has(f)),total:files.length + m.lazy.length, done:coreDone + m.lazy.length - todo.length,
+  return {part,coursePaused,choiceReady:coreReady && !required.some(f=>missing.has(f)),total:files.length + m.lazy.length, done:coreDone + m.lazy.length - todo.length,
     bytes:m.bytes, coreReady, ready:coreReady && !todo.length, newer};
 }
 
@@ -292,6 +330,7 @@ async function downloadPass(choice) {
 // Settings and all automatic triggers share one set of downloads.
 let running = null, queued = false, requested;
 export function downloadAll(choice='audio:gallery') {
+  if (!navigator.serviceWorker?.controller) resumeInstall?.();
   if (running) {
     if (choice!==requested) { requested=choice; queued=true; }
     return running;

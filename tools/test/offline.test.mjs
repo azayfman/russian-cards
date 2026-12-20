@@ -39,6 +39,13 @@ const caches = {
   keys: async () => [...store.keys(),'other-app']
 };
 const coreDownloads = [], installProgress = [];
+let manifestAttempts = 0;
+const failures = new Map([
+  ['js/main.js', () => new Response('busy', {status:503})],
+  ['js/session.js', () => new Response('incomplete')],
+  ['js/lab.js', () => { throw Error('connection reset'); }],
+  ['js/audio.js', signal => new Promise((resolve,reject) => signal.addEventListener('abort', () => reject(Error('stalled'))))]
+]);
 let active = false, installed = false, incomplete = true, removed = [];
 runInNewContext(read('sw.js').toString(), {
   self: { addEventListener: (k, handler) => listeners[k] = handler,
@@ -46,13 +53,19 @@ runInNewContext(read('sw.js').toString(), {
       async matchAll() { return [{url:url.href, postMessage:m => installProgress.push(m)}]; },
       claim() { active = true; }
     } },
-  location: url, URL, Request: LocalRequest, Response, crypto, caches,
+  location: url, URL, Request: LocalRequest, Response, crypto, caches, AbortController, clearTimeout,
+  setTimeout: (fn,ms) => setTimeout(fn,ms===45000 ? 60 : 1),
   fetch: async request => {
     if (active) throw Error('offline');
     assert.equal(request.cache,'reload');
     assert.ok(key(request).startsWith(url.pathname));
     const path = key(request).slice(url.pathname.length);
-    if (incomplete) return new Response('old release');
+    if (incomplete) { manifestAttempts++; return new Response('old release'); }
+    const fail = failures.get(path);
+    if (fail) {
+      failures.delete(path);
+      return fail(request.signal);
+    }
     coreDownloads.push(path);
     return new Response(read(path));
   }
@@ -60,6 +73,7 @@ runInNewContext(read('sw.js').toString(), {
 const send = name => new Promise(resolve => listeners[name]({waitUntil:resolve}));
 await assert.rejects(send('install'), /Incomplete release/);
 assert.equal(installed,false);
+assert.equal(manifestAttempts,2,'limit retries of a persistent failure');
 assert.ok(store.has('rc-core-stale'));
 assert.equal(previous.get(key('js/main.js')).toString(), 'old build');
 incomplete = false;
@@ -72,6 +86,7 @@ assert.equal(installProgress.at(-1).done,installProgress.at(-1).total);
 assert.ok(coreDownloads.includes('js/main.js'));
 assert.ok(!coreDownloads.includes('css/gallery.css'), 'reuse unchanged course files');
 assert.equal(coreDownloads.length, manifest.core.length - 1);
+assert.equal(failures.size,0,'recover from a failed transfer, bad body, HTTP 503 and stalled request');
 await send('activate');
 assert.ok(active);
 assert.deepEqual(removed,['rc-core-stale']);
@@ -278,5 +293,6 @@ assert.equal(indicator(partialCopy, {done:2, total:2}, true).percent, 99);
 assert.equal(indicator(complete, download, false).text, 'Download paused');
 assert.equal(indicator(partialCopy, null, false).text, 'Download paused');
 assert.equal(indicator(partialCopy, null, true).text, 'Offline copy pending');
+assert.equal(indicator({...partialCopy,coursePaused:true}, null, true).text, 'Download paused');
 assert.equal(indicator({total:0}, null, true).text, 'Offline unavailable');
 console.log('Home offline indicator states and progress passed.');

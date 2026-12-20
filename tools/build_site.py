@@ -344,9 +344,20 @@ async function matches(res, hash) {
   return Array.from(new Uint8Array(digest, 0, 8), b => b.toString(16).padStart(2,'0')).join('') === hash;
 }
 async function fresh(path, hash) {
-  const res = await fetch(new Request(path + '?build=' + VER, {cache:'reload'}));
-  if (!await matches(res, hash)) throw Error('Incomplete release: ' + path);
-  return res;
+  // One interrupted transfer mustn't strand the whole offline copy.
+  // Bound both the request and the body read. Only verified bytes are staged.
+  for (let attempt = 0; ; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 45000);
+    try {
+      const res = await fetch(new Request(path + '?build=' + VER, {cache:'reload', signal:controller.signal}));
+      if (!await matches(res, hash)) throw Error('Incomplete release: ' + path);
+      return res;
+    } catch (error) {
+      if (attempt || self.navigator?.onLine === false) throw error;
+    } finally { clearTimeout(timer); }
+    await new Promise(resolve => setTimeout(resolve, 500));
+  }
 }
 // Stage a complete course before switching versions. A failed install leaves
 // the active worker and its course intact. Reuse verified files across builds.

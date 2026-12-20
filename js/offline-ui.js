@@ -31,6 +31,7 @@ export function indicator(status, activity, online) {
   if (!status && !activity) return {state:'checking', icon:'cloud', text:'Checking offline copy'};
   if (status?.ready && !activity) return {state:'ready', icon:'check', text:'Ready offline'};
   if (!activity && status?.choiceReady) return {state:'ready',icon:'check',text:'Course saved'};
+  if (!activity && status?.coursePaused) return {state:'waiting', icon:'cloud', text:'Download paused'};
   if (!activity && !status.total) return {state:'waiting', icon:'cloud', text:'Offline unavailable'};
   return {state:'waiting', icon:'cloud', text:online ? 'Offline copy pending' : 'Download paused'};
 }
@@ -59,13 +60,18 @@ export function paintOffline() {
       ` · ${progress.saved ?? progress.done} of ${progress.files ?? progress.total}`;
   } else if (saved) {
     a.firstChild.textContent = saved.ready ? 'Everything is saved for offline use'
+      : saved.coursePaused ? 'Course download paused'
       : !saved.total ? 'Offline copy is not active in this browser'
       : !saved.coreReady ? 'Waiting for the offline course'
       : `${saved.done} of ${saved.total} files saved for offline use`;
   }
   if (saved) {
     if (!progress && saved.choiceReady && !saved.ready) a.firstChild.textContent='Course and selected files saved';
-    b.textContent=(media ? bytes(media.left)+' remaining. ' : saved.coreReady?'Lesson recordings are saved first. Use on-device voices for offline speech.':'Keep the app open online. Interrupted downloads resume on reconnect.')+room;
+    const detail = media ? bytes(media.left)+' remaining.'
+      : saved.coreReady ? 'Lesson recordings are saved first. Use on-device voices for offline speech.'
+      : saved.coursePaused ? 'Check your connection and storage, then tap Save or resume.'
+      : 'Keep the app open online. Interrupted downloads resume on reconnect.';
+    b.textContent=detail+room;
     const parts=$('#offParts');
     if (parts && saved.part && !progress) {
       const titles={core:'Course and app',lesson:'Current lesson audio',audio:'All recordings',painting:'Current painting',favorites:'Current and favorites',gallery:'Full gallery'};

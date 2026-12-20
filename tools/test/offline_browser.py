@@ -48,9 +48,26 @@ def verify_media(pg, manifest):
     assert result == [len(expected),sum(manifest['sizes'][f] for f in expected),0,[]],result
 
 
+class Interrupted(Handler):
+    def do_GET(self):
+        # Only the worker's versioned download fails. The study page, its
+        # modules and this origin's connection stay up throughout.
+        if '?build=' in self.path:
+            path = self.path.split('?', 1)[0]
+            counts = self.server.downloads
+            counts[path] = counts.get(path, 0) + 1
+            if (path == '/js/session.js' and counts[path] == 1) or (
+                path == '/data/tr/t9.json' and self.server.blocked
+            ):
+                return self.send_error(503)
+        super().do_GET()
+
+
 def run(engine, options, all_media=False):
     base = Path(__file__).resolve().parents[2]
-    server = Server(('127.0.0.1', 0), partial(Handler, directory=str(base)))
+    server = Server(('127.0.0.1', 0), partial(Interrupted, directory=str(base)))
+    server.blocked = True
+    server.downloads = {}
     url = 'http://127.0.0.1:%d/?sw=1' % server.server_port
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -74,14 +91,24 @@ def run(engine, options, all_media=False):
             with reopen() as pg:
                 pg.locator('#wcur').select_option('18')
                 act(pg,'wgo')
-                until(pg, '!!navigator.serviceWorker.controller', timeout=120000)
-                status = "async()=>await (await import('./js/offline.js')).offlineStatus()"
-                before = pg.evaluate(status)
-                assert before['coreReady'], before
-                assert before['part']['lesson']['total']>1, before
-                assert pg.evaluate("async()=> (await import('./js/offline.js')).mediaChoice()") == 'none:none'
                 pg.locator('[data-act=tab][data-v=set]').click()
                 pg.locator('[data-act=setSec]').filter(has_text='Offline and data').click()
+                until(pg, "document.querySelector('#offl').textContent.includes('Course download paused')",timeout=90000)
+                assert not pg.evaluate('!!navigator.serviceWorker.controller')
+                assert server.downloads['/js/session.js'] == 2, server.downloads.get('/js/session.js')
+                assert server.downloads['/data/tr/t9.json'] == 4, server.downloads.get('/data/tr/t9.json')
+                server.blocked = False
+                act(pg,'offline')
+                until(pg, '!!navigator.serviceWorker.controller', timeout=120000)
+                until(pg, "!document.querySelector('[data-act=offline]').disabled",timeout=120000)
+                assert server.downloads['/data/tr/t9.json'] == 5
+                assert server.downloads['/index.html'] == 1
+                print('Retried a 503 and resumed an interrupted course with Save or resume',flush=True)
+                status = "async()=>await (await import('./js/offline.js')).offlineStatus()"
+                before = pg.evaluate(status)
+                assert before['coreReady'] and not before['coursePaused'], before
+                assert before['part']['lesson']['total']>1, before
+                assert pg.evaluate("async()=> (await import('./js/offline.js')).mediaChoice()") == 'none:none'
                 pg.locator('#offAudio').select_option('lesson')
                 inspect(pg,"S.themeFavorites=['abbey',S.theme,'abbey'];store.save()")
                 pg.locator('#offArt').select_option('favorites')
