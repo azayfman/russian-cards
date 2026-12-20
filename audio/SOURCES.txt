@@ -154,6 +154,7 @@ c8ab4dd.mp3	власть	File:LL-Q7737 (rus)-Tatiana Kerbush-власть.wav	Ta
 d2fb94d.mp3	влюбляться	File:Ru-влюбляться.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 7ffa89c.mp3	вместе	File:LL-Q7737 (rus)-Tatiana Kerbush-вместе.wav	Tatiana Kerbush	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 152539d.mp3	вместо	File:LL-Q7737 (rus)-Tatiana Kerbush-вместо.wav	Tatiana Kerbush	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
+f49838b.mp3	вмешательство	File:Ru-вмешательство.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 2a32a93.mp3	вмешаться	File:Ru-вмешаться.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 f389116.mp3	вмешиваться	File:Ru-вмешиваться.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 1b1695e.mp3	внезапно	File:Ru-внезапно.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -593,6 +594,7 @@ a8e3405.mp3	институт	File:Ru-институ́т.ogg	Aleksey Pogrebnoj-Al
 e14b372.mp3	интересовать	File:Ru-интересовать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 498de23.mp3	интересоваться	File:Ru-интересоваться.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us	https://creativecommons.org/licenses/by/3.0/us/deed.en
 11a2913.mp3	искать	File:Ru-искать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+b22f444.mp3	искусственный	File:Ru-искусственный.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 c6f53f5.mp3	искусство	File:Ru-искусство.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 e20dbe6.mp3	испанец	File:Ru-испанец.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 0a9aff6.mp3	испанка	File:LL-Q7737 (rus)-Rominf-испанка.wav	Rominf	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
@@ -831,6 +833,7 @@ bd1fc57.mp3	направление	File:Ru-направление.ogg	Shtooka Pr
 7abea90.mp3	направо	File:Ru-направо.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 57685ab.mp3	например	File:Ru-например.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 978c488.mp3	напротив	File:Ru-напротив.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+153e6a5.mp3	напряжённость	File:Ru-напряжённость.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 4a972e4.mp3	наращивать	File:LL-Q7737 (rus)-Baidax-наращивать.wav	Baidax	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 dd7c6dc.mp3	народ	File:LL-Q7737 (rus)-Tatiana Kerbush-народ.wav	Tatiana Kerbush	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 c1b150e.mp3	нарушать	File:Ru-нарушать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -863,6 +866,7 @@ d14f321.mp3	недалеко	File:Ru-недалеко.ogg	Shtooka Project	CC BY 
 64df2dc.mp3	недвижимость	File:Ru-недви́жимость.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0
 b16f222.mp3	неделя	File:LL-Q7737 (rus)-DoctorandusManhattan-неделя.wav	DoctorandusManhattan	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 458d0d7.mp3	недра	File:Ru-недра.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
+8c803fd.mp3	независимость	File:Ru-независимость.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 69869ce.mp3	независимый	File:Ru-независимый.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 d02f833.mp3	неизвестный	File:Ru-неизвестный.ogg	520Rob82	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 cdd62de.mp3	некоторый	File:Ru-некоторый.ogg	Сергей Сахно, Vion Nicolas	CC BY 3.0 us	https://creativecommons.org/licenses/by/3.0/us/deed.en
@@ -1012,6 +1016,7 @@ f2a7e12.mp3	Осторожно	File:Ru-осторожно.ogg	Shtooka Project	CC
 fedb2cd.mp3	остров	File:LL-Q7737 (rus)-Tatiana Kerbush-остров.wav	Tatiana Kerbush	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 8cfdb6a.mp3	острый	File:Ru-острый.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 e0845b5.mp3	осуществить	File:Ru-осуществить.ogg	Wanjuscha	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
+d2e5a92.mp3	осуществлять	File:Ru-осуществлять.ogg	Wanjuscha	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 dba126a.mp3	от	File:LL-Q7737 (rus)-Cinemantique-от.wav	Cinemantique	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 1b42de3.mp3	отбор	File:Ru-отбор.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 796f48a.mp3	ответ	File:Ru-ответ.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -1056,6 +1061,7 @@ c01184c.mp3	отопление	File:Ru-отопление.ogg	Shtooka Project	CC
 e0af248.mp3	отражать	File:Ru-отражать.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 c5006b0.mp3	отразить	File:Ru-отразить.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 c64a5ed.mp3	отремонтировать	File:Ru-отремонтировать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+47dad95.mp3	отрицательно	File:Ru-отрицательно.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 b33ad00.mp3	отсрочка	File:LL-Q7737 (rus)-Rominf-отсрочка.wav	Rominf	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 034155a.mp3	отставка	File:Ru-отставка.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 3bb3ff3.mp3	отступление	File:Ru-отступление.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -1203,6 +1209,7 @@ aa68995.mp3	поздравить	File:Ru-поздравить.ogg	Shtooka Projec
 46464b0.mp3	поздравлять	File:Ru-поздравлять.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 3bede5b.mp3	позиция	File:Ru-позиция.ogg	Aleksey Pogrebnoj-Alexandroff	CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0
 4b2b8fa.mp3	познакомить	File:Ru-познакомить.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
+1b78604.mp3	познакомиться	File:Ru-познакомиться.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 12cadca.mp3	поиск	File:Ru-поиск.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 4884fee.mp3	поисковик	File:Ru-поисковик.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 8efed90.mp3	поймать	File:Ru-поймать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -1233,6 +1240,7 @@ f154be9.mp3	полк	File:LL-Q7737 (rus)-Tatiana Kerbush-полк.wav	Tatiana Ke
 3c97197.mp3	полный	File:LL-Q7737 (rus)-Vikodist-полный.wav	Vikodist	CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en
 614263e.mp3	половина	File:Ru-половина.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 240162a.mp3	положение	File:Ru-положение.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+e3e6f4d.mp3	положительно	File:Ru-положительно.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 2ba533c.mp3	положить	File:Ru-положить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 08e265d.mp3	полоса	File:Ru-полоса.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 bf2e638.mp3	полтора	File:Ru-полтора.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -1342,6 +1350,7 @@ f0ab612.mp3	предупредить	File:Ru-предупредить.ogg	Shtook
 3343450.mp3	предупреждать	File:Ru-предупреждать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 b0cdc22.mp3	предупреждение	File:Ru-предупреждение.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 31ff7f5.mp3	предъявлять	File:Ru-предъявлять.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+9fc5967.mp3	преимущество	File:Ru-преимущество.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 f212c4a.mp3	прекрасный	File:Ru-прекрасный.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 11a9e37.mp3	препарат	File:Ru-препарат.ogg	1640max	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0
 584dfe1.mp3	преподаватель	File:Ru-преподаватель.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
@@ -1403,6 +1412,7 @@ d543277.mp3	продолжаться	File:Ru-продолжаться.ogg	Shtook
 4cab40f.mp3	продолжить	File:Ru-продолжить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 e859ddb.mp3	проиграть	File:Ru-проиграть.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 593d420.mp3	проигрывать	File:Ru-проигрывать.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
+f276e19.mp3	произведение	File:Ru-произведение.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 9b93bf6.mp3	произвести	File:Ru-произвести.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 ae88bee.mp3	производить	File:Ru-производить.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en
 f190053.mp3	произойти	File:Ru-произойти.ogg	Shtooka Project	CC BY 2.0 fr	https://creativecommons.org/licenses/by/2.0/fr/deed.en

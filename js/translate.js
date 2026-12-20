@@ -3,6 +3,7 @@ import { studyRule } from './adaptive.js';
 import { keypad, enterKey } from './keyboard.js';
 import { beginStep, answerStep, remaining } from './checkpoint.js';
 import { watchLayer, stressPressed, confirmTap } from './ui.js';
+import { checkSlot, progressSlot } from './progress-cache.js';
 import { ownsWriter } from './writer.js';
 // Translation mode: a sentence in one language, typed in the other, in both directions. An answer is right when it matches
 // one of the accepted wordings (js/trmatch.js). The sentences are built into data/tr by tools/build_tr.py: an index that
@@ -55,27 +56,53 @@ function sane(j) {
   if (obj(j.day)) for (const k of Object.keys(j.day).sort().slice(-120)) if (/^\d{4}-\d\d-\d\d$/.test(k) && nums(j.day[k], 3)) o.day[k] = j.day[k].slice(0, 3);
   return o;
 }
+const history = progressSlot(KEY);
 let TP = fresh();
-try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.v === 1) TP = sane(j); } catch (e) { }
-// SAVED is what storage holds: an unchanged store is never written, so an idle second tab, or a store this version cannot read,
-// is not overwritten when the page is hidden.
+try { const j = JSON.parse(history.read()); if (j?.v === 1) TP = sane(j); } catch {}
+// A store this version cannot read stays untouched until the first change.
 let saveT = 0, mirT = 0, SETS = {}, OKS = null, SAVED = JSON.stringify(TP);
-// A second copy in IndexedDB, as the cards and Texts keep one: if the browser clears localStorage alone, the progress comes back.
-// It follows a change by a few seconds, and is written at once when the page is left.
-function mirror(now) { clearTimeout(mirT); mirT = 0; if (now) idbSet('tr', SAVED); else mirT = setTimeout(() => { mirT = 0; idbSet('tr', SAVED); }, 4000); }
+function mirror(now) {
+  clearTimeout(mirT);
+  const write = () => {
+    mirT = 0;
+    if (ownsWriter()) idbSet('tr', SAVED);
+  };
+  if (now) write();
+  else mirT = setTimeout(write, 4000);
+}
 function flush(now) {
   if (!ownsWriter()) return;
-  clearTimeout(saveT); const j = JSON.stringify(TP);
-  if (j !== SAVED) { try { localStorage.setItem(KEY, j); SAVED = j; mirror(now === true); } catch (e) { window.dispatchEvent(new CustomEvent('rc-storage-full')); } }
-  else if (now === true && mirT) mirror(true);
+  clearTimeout(saveT);
+  const j = JSON.stringify(TP);
+  if (j !== SAVED || history.failed()) {
+    if (!history.store(j)) return;
+    SAVED = j;
+    mirror(now === true);
+  } else if (now === true && mirT) mirror(true);
 }
 const persist = () => { clearTimeout(saveT); saveT = setTimeout(flush, 400); };
-window.addEventListener('pagehide', () => flush(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) flush(true); });
-let lsGone = false; try { lsGone = localStorage.getItem(KEY) == null; } catch (e) { }
-if (lsGone) idbGet('tr').then(v => {      // localStorage was cleared: bring back the copy
-  let j = null; try { j = JSON.parse(v || 'null'); } catch (e) { } if (!obj(j) || j.v !== 1) return;
-  trImport(j, !Object.keys(TP.seen).length && !TP.ok.length); if (!trBusy() && ['home', 'lab'].includes(trHooks.tab())) trHooks.refresh();
-}).catch(() => { });
+window.addEventListener('pagehide', () => flush(true));
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(true); });
+export function verifyTranslation() {
+  flush();
+  return checkSlot(history, TP, fresh, sane);
+}
+export const translationReady = history.ready.then(async repaired => {
+  let raw = history.read();
+  if (!repaired && raw != null) return true;
+  if (raw == null) {
+    raw = await idbGet('tr');
+    if (history.read() != null) return true;
+  }
+  if (!ownsWriter()) return false;
+  const j = JSON.parse(raw || 'null');
+  if (!obj(j) || j.v !== 1) return false;
+  if (repaired) SAVED = raw;
+  trImport(j, !Object.keys(TP.seen).length && !TP.ok.length);
+  if (repaired && !history.failed()) mirror(true);
+  if (!trBusy() && ['home', 'lab'].includes(trHooks.tab())) trHooks.refresh();
+  return true;
+}).catch(() => false);
 const seenOf = f => SETS[f] ??= new Set(ids(TP.seen[f]));
 // A sentence answered again moves to the end of its list, so a second lap starts with the ones seen longest ago.
 function markSeen(f, id) { const a = ids(TP.seen[f]).filter(x => x !== id); a.push(id); TP.seen[f] = a.join(''); seenOf(f).add(id); }

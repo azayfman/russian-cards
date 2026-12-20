@@ -8,8 +8,8 @@ import { D, addCustom, unindexCustoms, dropCustoms, migrateIds } from './data.js
 import { resetCards } from './srs.js';
 import { mergeEvidence } from './learning.js';
 import { mergeStages } from './adaptive.js';
-import { labImport, labReset, labExport } from './lab.js';
-import { trImport, trReset, trExport } from './translate.js';
+import { labImport, labReset, labExport, verifyTexts } from './lab.js';
+import { trImport, trReset, trExport, verifyTranslation } from './translate.js';
 import { orImport, orReset, orExport } from './orus.js';
 import { iconImport, iconClear, iconExport } from './appicon.js';
 import { THEMES } from './themes.js';
@@ -102,12 +102,12 @@ const when = c => weight(c)[1];
 // Returns what changed, for the message.
 // settings: also take the backup's settings (a merge onto a phone with no progress of its own yet).
 export async function mergeInto(j, { replace = false, settings = false } = {}) {
-  const out = { cards: 0, custom: 0, decks: 0, removed: 0, reset: false };
+  const out = { cards: 0, custom: 0, decks: 0, removed: 0, reset: false, history:true };
   const m = j.meta || {}, localReset = replace ? 0 : META.resetAt || 0, remoteReset = m.resetAt || 0;
   if (replace) {
     ST.cards = {}; unindexCustoms(new Set(ST.custom.map(u=>u.id))); ST.custom.length = 0; ST.decks.length = 0; ST.del = [];
-    resetMeta(); Object.assign(META, clone(m)); await clearLog();
-  } else if (remoteReset > localReset) { await resetHere(remoteReset); out.reset = true; }
+    resetMeta(); Object.assign(META, clone(m)); out.history = await clearLog();
+  } else if (remoteReset > localReset) { out.history = await resetHere(remoteReset); out.reset = true; }
   const R = Math.max(localReset, remoteReset), stale = !replace && remoteReset < R;      // stale: the other side has not seen the latest reset
   for (const id in j.cards) {
     let r = j.cards[id]; const l = ST.cards[id];
@@ -157,7 +157,7 @@ export async function mergeInto(j, { replace = false, settings = false } = {}) {
     unindexCustoms(changed);
     for (const id of changed) addCustom(existing.get(id));
   }
-  if (j.revlog) await importLog(j.revlog, stale ? R : 0);
+  if (j.revlog && !await importLog(j.revlog, stale ? R : 0)) out.history = false;
   if (replace) delete META.evidence;
   if (!stale) { mergeEvidence(j.evidence); mergeStages(j.stages); }
   if (!stale) {
@@ -199,7 +199,8 @@ async function resetHere(at) {
   resetCards(ids); for (const id of ids) ST.cards[id].rs = at;      // the time of that reset, not now: reviews made there since must still win
   const keep = {}; for (const k in META.log) if (k >= dkey(at)) keep[k] = META.log[k];
   const exams = META.examUpdates; resetMeta(); META.log = keep; if (exams) META.examUpdates = exams; META.resetAt = at;
-  await trimLog(at); labReset(); trReset(); orReset();
+  const history = await trimLog(at); labReset(); trReset(); orReset();
+  return history;
 }
 
 // ----- the copy kept before a destructive step
@@ -212,9 +213,15 @@ export function lastRestore() {
     return r && num(r.at) && r.at>0 && r.at<=Date.now() && Number.isInteger(r.cards) && r.cards>=0 ? r : null;
   } catch { return null; }
 }
-export function checkRestore(replace=false) {
+export function savedProgress(result) {
+  return result?.history !== false && verifyProgress() && verifyTexts() && verifyTranslation();
+}
+export function checkRestore(replace=false, result) {
   try {
-    if (!verifyProgress()) return false;
+    // Rendering the restored day can initialize an empty activity log or
+    // new daily goals. Include those changes before the independent read.
+    save('both');
+    if (!savedProgress(result)) return false;
     const detail={ at:Date.now(), cards:Object.keys(ST.cards).length, replace };
     localStorage.setItem(RESTORE_KEY,JSON.stringify(detail));
     return lastRestore()?.at===detail.at;
@@ -225,12 +232,15 @@ export async function fullState() {
   return { ...ST, set:saneSet(ST.set), revlog, lab: labExport(), tr: trExport(), or: orExport(), icon: iconExport(), exported: new Date().toISOString() };
 }
 // Kept in IndexedDB under 'undo': what to call it, when, and the whole state as a backup would hold it.
-export async function keepUndo(label, data) { try { data ??= await fullState(); return await idbSet('undo', JSON.stringify({ label, at: Date.now(), data })); } catch (e) { return false; } }
+export async function keepUndo(label, data) { try { data ??= await fullState(); if (data.revlog === null) return false; return await idbSet('undo', JSON.stringify({ label, at: Date.now(), data })); } catch (e) { return false; } }
 export async function readUndo() { try { const u = JSON.parse(await idbGet('undo') || 'null'); return obj(u) && obj(u.data) && num(u.at) ? u : null; } catch (e) { return null; } }
-export async function undoLast() { const u = await readUndo(); if (!u) return null; const p = parseBackup(u.data); if (!p.j) return null; await mergeInto(p.j, { replace: true }); return u; }
+export async function undoLast() { const u = await readUndo(); if (!u) return null; const p = parseBackup(u.data); if (!p.j) return null; u.result = await mergeInto(p.j, { replace: true }); return u; }
 // "Reset all progress": schedules, counters, the review log and Texts progress go; notes, stars, flags and suspensions stay.
 // The time is kept (META.resetAt) so that a sync does not bring the old progress back from another device.
 export async function resetAllProgress() {
   const now = Date.now(); resetCards(Object.keys(ST.cards));
-  resetMeta(); META.resetAt = now; await clearLog(); labReset(); trReset(); orReset(); save('both'); flush();
+  resetMeta(); META.resetAt = now;
+  const cleared = await clearLog();
+  labReset(); trReset(); orReset(); save('both'); flush();
+  return cleared && savedProgress();
 }

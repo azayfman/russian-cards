@@ -221,7 +221,7 @@ def restore(browser,url):
     for replace in [False,True]:
         with profile(browser,url) as pg:
             pg.evaluate('raw=>window.testBackup=raw',raw)
-            inspect(pg,"const j=backup.parseBackup(window.testBackup).j; await backup.mergeInto(j,{replace:"+str(replace).lower()+"});await orr.orSettled();store.flush();if(!backup.checkRestore("+str(replace).lower()+"))throw Error('could not verify restore');")
+            inspect(pg,"const j=backup.parseBackup(window.testBackup).j;const result=await backup.mergeInto(j,{replace:"+str(replace).lower()+"});await orr.orSettled();store.flush();if(!backup.checkRestore("+str(replace).lower()+",result))throw Error('could not verify restore');")
             pg.reload()
             until=time.monotonic()+15
             # Replace can restore Dictionary mode. Either deck is valid on reboot.

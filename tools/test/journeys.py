@@ -9,6 +9,7 @@ import traceback
 
 from flows import locally, profile, act, inspect, wait_for_session, sync_playwright, watch_actions
 from offline_browser import until
+from recovery import history_recovery, practice_recovery, quota_recovery, writer_lease
 from study_paths import (
     coaching_buttons, deck_tools, delayed_reference, early_trial, lesson_buttons, lesson_scopes, offline_fail,
     spelling_retry, today_buttons,
@@ -740,6 +741,8 @@ def main():
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[2]
     cases=(
+        history_recovery,
+        quota_recovery, practice_recovery, writer_lease,
         delayed_reference,
         spelling_retry,
         prior_sample,

@@ -5,7 +5,7 @@ import { soundCheck, playPrompt, omitAudio, warmAnswers } from './session.js';
 // Start-up and every tap handler.
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, DAYMS, dstart, plain, fmtN, plural, norm, headword } from './util.js';
 import { ST, S, META, setExamDate, DEF, save, flush, setS, logDay, resetSettings, restoreNewer, storageFailing, storageUse, persist, persisted, MIRROR } from './store.js';
-import { parseBackup, mergeInto, checkRestore, describe, describeHere, hasProgress, fullState, keepUndo, readUndo, undoLast, resetAllProgress } from './backup.js';
+import { parseBackup, mergeInto, checkRestore, savedProgress, describe, describeHere, hasProgress, fullState, keepUndo, readUndo, undoLast, resetAllProgress } from './backup.js';
 import { D, CARDS, byL, loadData, courseFiles, deckCards, LESSONS, ALL_LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom, loadDict, DICT } from './data.js';
 import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue, weakFirst, lessonQueue } from './srs.js';
 import { sfx, hap, speak, playbackSerial, stopSpeak, actx, ambience, noRuVoice, recUrls } from './audio.js';
@@ -24,7 +24,7 @@ import { themeSheet, artSheet, markActiveTheme, GALLERY_ACT } from './gallery.js
 import { initFx, startEffects, enableTilt } from './fx.js';
 import { offlineStatus, downloadAll, registerSW, wantMedia, mediaContext, mediaChanged } from './offline.js';
 import { offlineRow, ROOM } from './offline-ui.js';
-import { LAB_ACT, renderLab, labHooks, labOnSet, labBusy, labExport, labImport, labReset } from './lab.js';
+import { LAB_ACT, renderLab, labHooks, labOnSet, labBusy, textsReady } from './lab.js';
 import { ICON_ACT, iconApply, iconExport, iconImport, iconClear, iconRestore } from './appicon.js';
 import { syncSheet } from './sync.js';
 import { openSearch } from './search.js';
@@ -37,7 +37,7 @@ import { remaining } from './checkpoint.js';
 import { stepTxt, isDocked } from './ui.js';
 import { examCards } from './views.js';
 import { OR_ACT, orBoot, orExport, orImport, orReset } from './orus.js';
-import { TR_ACT, trHooks, trBusy, trExport, trImport, trReset } from './translate.js';
+import { TR_ACT, trHooks, trBusy, trExport, trImport, translationReady } from './translate.js';
 
 // What went wrong, kept on this phone (the installed app has no console): the last 20 errors, under Settings, About, to copy.
 const ERRK = 'rc-errors';
@@ -94,7 +94,7 @@ async function importData(txt, replace) {
   const kept = await keepUndo('Before merging a backup');
   let out; try { out = await mergeInto(p.j, { settings: !hasProgress() }); } catch (e) { return failed(e, kept); }
   applyTheme(true); applySettings(); closeSheets(); refreshView();
-  if (!checkRestore()) return toast('Merge could not be verified', 'Keep the backup and check available storage.', 'info');
+  if (!checkRestore(false, out)) return toast('Merge could not be verified', 'Keep the backup and check available storage.', 'info');
   toast('Backup merged', out.cards || out.custom ? out.cards + ' card record' + (out.cards === 1 ? '' : 's') + ' brought in' + (out.custom ? ' · ' + out.custom + ' own cards' : '') : 'This phone already had everything in it', 'check'); sfx('done');
 }
 // A step that stopped half-way leaves a mix of both: say so, and offer the copy kept before it.
@@ -104,7 +104,7 @@ function replaceSheet(j) {
   const a = describeHere(), b = describe(j);
   dangerSheet('Replace everything?', `<div class="grp"><div class="row"><span>On this phone now<small>${esc(what(a))}</small></span></div><div class="row"><span>In the backup${b.exported ? ' of ' + esc(b.exported.toLocaleDateString()) : ''}<small>${esc(what(b))}</small></span></div></div>
     <p class="note">${b.cards ? '' : '<b>This backup holds no studied cards.</b> '}Everything on this phone is replaced by the backup: progress, review history, settings, own cards and Texts progress. Anything studied since the backup was made is lost.</p>`,
-    'Replace everything', 'Before replacing with a backup', async () => { await mergeInto(j, { replace: true }); applyTheme(true); applySettings(); refreshView(); return checkRestore(true) ? 'Backup restored' : 'Restore unverified · keep the backup and check storage'; });
+    'Replace everything', 'Before replacing with a backup', async () => { const out = await mergeInto(j, { replace: true }); applyTheme(true); applySettings(); refreshView(); return checkRestore(true,out) ? 'Backup restored' : 'Restore unverified · keep the backup and check storage'; });
 }
 // The one confirmation for a step that erases progress. Its button waits a moment, so the second tap of a double tap cannot reach
 // it; a copy of the whole state is kept just before the step runs, and the sheet after it offers to put that copy back.
@@ -128,7 +128,9 @@ async function keepSnap(snap, label) { try { const data = await snap; return awa
 async function undoGo(el) {
   if (el) el.disabled = true; const u = await undoLast();
   if (!u) { toast('Nothing to undo', '', 'info'); sfx('err'); if (el) el.disabled = false; return; }
-  applyTheme(true); applySettings(); closeSheets(); refreshView(); toast('Put back as it was', new Date(u.at).toLocaleString(), 'check'); sfx('done');
+  applyTheme(true); applySettings(); closeSheets(); refreshView();
+  if (!checkRestore(true, u.result)) return toast('Undo could not be verified', 'Check available storage and retry from Import a backup.', 'info');
+  toast('Put back as it was', new Date(u.at).toLocaleString(), 'check'); sfx('done');
 }
 function reminderFile() {
   const t = S.remindAt || '19:00', [h, m] = t.split(':').map(Number), d = new Date(); d.setHours(h, m, 0, 0); const p = n => String(n).padStart(2, '0'), stamp = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + 'T' + p(h) + p(m) + '00', utc = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
@@ -198,7 +200,10 @@ const ACT = {
   errCopy() { try { navigator.clipboard.writeText(errText()).then(() => toast('Copied', '', 'check'), () => toast('It could not be copied', '', 'info')); } catch (e) { } },
   errClear() { try { localStorage.removeItem(ERRK); } catch (e) { } closeSheet(); if (TAB === 'set') renderSettings(); },
   dataRecovery() { recoverySheet(); },
-  syncDevices() { syncSheet(async state => { const p = parseBackup(state); if (!p.j) throw Error(p.error === 'newer' ? 'The other device runs a newer version of the app. Update this one first.' : 'The other device sent data this app cannot read.'); const out = await mergeInto(p.j); refreshView(); return out; }); },
+  syncDevices() { syncSheet(async state => { const p = parseBackup(state); if (!p.j) throw Error(p.error === 'newer' ? 'The other device runs a newer version of the app. Update this one first.' : 'The other device sent data this app cannot read.'); const out = await mergeInto(p.j);
+    const ok = savedProgress(out); refreshView();
+    if (!ok) throw Error('This device could not save all changes. Check storage and retry.');
+    return out; }); },
   globalSearch: openSearch,
   focusMode(){setS('focusMode',!S.focusMode);applyTheme();applySettings();refreshView();toast(S.focusMode?'Focus on':'Focus off',S.focusMode?'No painting motion, interface sounds or pop-ups while you study':'Painting, sounds and celebrations are back');},
   tab(el) { if (TAB === el.dataset.v) { window.scrollTo({ top: 0, behavior: noMotion() ? 'auto' : 'smooth' }); return; } showTab(el.dataset.v); sfx('tab'); hap(); },
@@ -347,7 +352,7 @@ const ACT = {
   async import() { const u = await readUndo(); sheet(`${sheetHead('Import a backup')}<input type="file" id="impf" accept=".json,application/json,text/plain" class="inp" style="padding:10px"><div class="mod">Or paste the backup text</div><textarea class="inp" id="impt" style="min-height:140px"></textarea><div class="frow" style="margin-top:10px"><button class="btn s" data-act="impGo" data-r="1">Replace all…</button><button class="btn p" data-act="impGo">Merge</button></div><p class="note">Merge adds the backup to what is here: each card keeps the schedule with the most real reviews behind it, and the latest note, star and flag from either side. On a phone with no progress yet it also takes the backup’s settings. Replace all makes this phone hold the backup and nothing else; it asks first.</p>${u ? `<div class="grp"><button class="row" data-act="undoGo"><i class="lead">${ic('undo')}</i><span>Undo: put back the copy from ${esc(new Date(u.at).toLocaleString())}<small>${esc(u.label || 'Kept before the last replace or reset')}</small></span></button></div>` : ''}`, null, { push: sheetOpen() }); },
   impGo(el) { const f = $('#impf').files[0], r = !!el.dataset.r; if (f) f.text().then(t => importData(t, r), () => { toast('That file could not be read', '', 'info'); sfx('err'); }); else importData($('#impt').value, r); },
   resetDeck(el) { confirmTap(el, async () => { await keepUndo('Before resetting the deck'); const d = S.dedupe; S.dedupe = false; let ids; try { ids = deckCards().map(c => c.id); } finally { S.dedupe = d; } resetCards(ids); const ev = evidence(); for (const id of ids) for (const k of ['cards','attempts','delayed']) { if (ev[k]) delete ev[k][id]; } save('both'); toast('Deck progress reset', 'Undo it under Import a backup'); refreshView(); }); },
-  resetAll() { const a = describeHere(); dangerSheet('Reset all progress?', `<p class="note">This erases every card schedule (${esc(what(a))}), the review history, XP, streak, achievements, the Dictionary and Translation progress and Texts progress. Notes, stars, flags, suspensions, your own cards and your settings stay. Other devices that sync with this one reset too.</p>`, 'Reset everything', 'Before Reset all progress', async () => { await resetAllProgress(); refreshView(); return 'All progress reset'; }); },
+  resetAll() { const a = describeHere(); dangerSheet('Reset all progress?', `<p class="note">This erases every card schedule (${esc(what(a))}), the review history, XP, streak, achievements, the Dictionary and Translation progress and Texts progress. Notes, stars, flags, suspensions, your own cards and your settings stay. Other devices that sync with this one reset too.</p>`, 'Reset everything', 'Before Reset all progress', async () => { const ok = await resetAllProgress(); refreshView(); return ok ? 'All progress reset' : 'Reset incomplete · check storage and retry'; }); },
   dangerGo, undoGo, exportNow() { closeModal(); ACT.export(); },
   resetSet(el) { confirmTap(el, () => { resetSettings(['lessons', 'types', 'cur', 'seen', 'lastBackup', 'exams', 'status', 'revAll', 'extras', 'news', 'subs', 'dedupe', 'labL', 'labCur', 'labScope', 'trL', 'trScope', 'theme', 'themeFavorites', 'voice', 'remindAt', 'todayMin', 'backupNag']); applyTheme(true); applySettings(); refreshView(); refreshSection(); toast('Settings restored'); }); },
   async offline(el) {
@@ -496,10 +501,10 @@ window.addEventListener('rc-icon', () => { if (!refreshSection() && TAB === 'set
 let fullAt = 0;
 window.addEventListener('rc-storage-full', () => {
   if (Date.now() - fullAt < 6e5) return; fullAt = Date.now();
-  modal(`<div class="insig">${ic('shield')}</div><h2>The app’s storage on this phone is full</h2><p>New answers go to a second copy on this phone for now. Export a backup so nothing can be lost. A photo as the app icon takes room that can be freed (Settings, App icon).</p><button class="btn p full" data-act="exportNow">Export a backup</button><button class="btn s full" style="margin-top:8px" data-act="closeModal">Later</button>`); sfx('err');
+  modal(`<div class="insig">${ic('shield')}</div><h2>The browser couldn’t save all changes</h2><p>Some changes may be saved only in this tab. Export a backup before closing it. Free space on this device, then retry. A custom app icon also takes up space.</p><button class="btn p full" data-act="exportNow">Export a backup</button><button class="btn s full" style="margin-top:8px" data-act="closeModal">Later</button>`); sfx('err');
 });
 window.addEventListener('rc-storage-ok', () => toast('Saving works again', '', 'check'));
-let otherTab = false; window.addEventListener('rc-other-tab', () => { if (otherTab) return; otherTab = true; toast('The app is open in another tab too', 'Study in one of them: each saves over the other', 'info'); });
+let otherTab = false; window.addEventListener('rc-other-tab', () => { if (otherTab) return; otherTab = true; toast('The app is open in another tab too', 'Switch to the active tab to continue studying.', 'info'); });
 MIRROR.tr = trExport;      // Translation progress travels in the second copy too (Texts keeps its own, lab.js)
 ROOM.info = async () => ({ used: Object.values(storageUse()).reduce((a, b) => a + b, 0), kept: await persisted() });
 // Safari keeps a site's storage more readily when asked from a tap; asked once per run, the answer shows under Offline and data.
@@ -539,12 +544,13 @@ async function boot() {
   // The paintings this device has. The service worker answers from its cache at once; without it (a first visit) start anyway after
   // a moment, and use the list when it comes.
   const assets = fetch('data/assets.json').then(r => r.ok ? r.json() : null).catch(() => null).then(a => { if (a && a.themes) setAvail(a.themes); if (a && a.ver) window.__VER = a.ver; return a; });
-  const [rs,late] = await Promise.all([
+  const [rs,late,hasTranslation] = await Promise.all([
     restoreNewer(),
-    Promise.race([assets.then(() => false), new Promise(r => setTimeout(r, 700, true))])
+    Promise.race([assets.then(() => false), new Promise(r => setTimeout(r, 700, true))]),
+    translationReady, textsReady
   ]);
   if (navigator.serviceWorker && navigator.serviceWorker.controller) fetch('__ver').then(r => r.ok ? r.text() : '').then(v => { if (/^\d{4}\.\d/.test(v)) window.__VER = v; }).catch(() => { });
-  try { if (rs.how === 'empty' && rs.parts && rs.parts.tr) trImport(rs.parts.tr, false); } catch (e) { }
+  try { if (!hasTranslation && rs.how === 'empty' && rs.parts?.tr) trImport(rs.parts.tr, false); } catch (e) { }
   rotate(); applyTheme(true); applySettings(); iconApply(); iconRestore();
   if (late) assets.then(a => { if (a && a.themes && !a.themes.includes(currentTheme().id)) { applyTheme(true); applySettings(); } });
   try { await loadData(files); } catch (e) { window.__rcBoot = 2; $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
