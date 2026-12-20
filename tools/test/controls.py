@@ -158,6 +158,48 @@ def drill_controls(browser,url):
         return 'Stress and letter tiles, undo, gender, matching, timed choices, hands-free navigation and restart'
 
 
+def model_controls(browser,url):
+    """The two model buttons are wired directly in the trainer."""
+    with profile(browser,url,1) as pg:
+        inspect(pg,"""Object.assign(S,{autoAdv:false,autoSpeak:false,celeb:false,sfx:false});
+            se.startSession('scriptw',[d.CARDS['v:1:дом']],{noSrs:true})""")
+        pg.locator('#swshow').tap()
+        assert 'дом' in pg.locator('#swmodel').inner_text().lower()
+        pg.locator('#swopts [data-act=pick]').filter(has_text='Matched').tap()
+        wait_for_session(pg,'ses.right===1 && ses.selfCount===1')
+        assert inspect(pg,"return !skills.evidence().cards['v:1:дом'] && !ST.cards['v:1:дом']")
+        tap(pg,'cont')
+        pg.locator('#sbody .sum').wait_for()
+        assert 'Self-rated practice' in pg.locator('#sbody').inner_text()
+        inspect(pg,'se.closeSession()')
+
+        # Use a local voice stub for both plays of the same prompt.
+        pg.add_init_script("""window.calls=[];
+            Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}}});
+            Object.defineProperty(window,'speechSynthesis',{value:{
+              cancel(){},addEventListener(){},getVoices(){return [{lang:'ru-RU',name:'Local',localService:true}]},
+              speak(u){calls.push(u.text);u.onstart?.();setTimeout(()=>u.onend?.(),40)}
+            }});""")
+        pg.reload(wait_until='domcontentloaded')
+        control(pg,'todayGo').wait_for()
+        inspect(pg,"""Object.assign(S,{tts:true,localVoiceOnly:true,autoAdv:false,sfx:false,celeb:false});
+            await(await import('./js/drills.js')).prepDrill('dictation');se.startSession('dictation')""")
+        wait_for_session(pg,'ses.cur.heard')
+        prompt=inspect(pg,'return ses.cur.say')
+        pg.locator('#dtiles').tap()
+        wait_for_session(pg,'ses.cur.build && ses.cur.heard')
+        assert inspect(pg,'return ses.cur.say')==prompt
+        order=inspect(pg,"""const {w,tiles}=ses.cur,used=[];
+            return w.map(x=>{const i=tiles.findIndex((y,j)=>y===x&&!used.includes(j));used.push(i);return i})""")
+        for i in order:
+            pg.locator(f'#bank [data-act=btl][data-i="{i}"]').tap()
+        tap(pg,'check')
+        wait_for_session(pg,'ses.right===1')
+        spoken=pg.evaluate("calls.filter(text=>text.trim())")
+        assert len(spoken)==2 and spoken[0]==spoken[1],spoken
+        return 'Cursive model and self-rating, dictation replay, Show the words and checked word order'
+
+
 def answers(browser,url):
     with profile(browser,url) as pg:
         inspect(pg,"""Object.assign(S,{introNew:true,typeInReview:true,dir:'en',kbd:true,

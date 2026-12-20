@@ -8,7 +8,7 @@ import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmt
 import { ST, S, META, save, flush, logDay, logReview, popLog, setS } from './store.js';
 import { D, CARDS, byL, deckCards, LESSONS, PRON, PSAY, ruOf, sayOf, tense, lessonShort, lessonName, isCustom, verbHome, posName, genderName, hasVocab } from './data.js';
 import { SRC, cardVersion } from './data.js';
-import { evidence, pairKey, track, undoTrack, skillFor, lemmaCard } from './learning.js';
+import { evidence, pairKey, track, undoTrack, skillFor, selfRatedDrill, lemmaCard } from './learning.js';
 import { answerStep, sample, holdStep } from './checkpoint.js';
 import { matchStatus, longInterval, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown, restoreCard, newLeft, bringBack, reschedule } from './srs.js';
 import { sfx, hap, speak, stopSpeak, actx, noRuVoice, hasNative } from './audio.js';
@@ -142,7 +142,7 @@ export function react(ok, strong) {
 function snap(id, prev, now) {
   const s = SES, d = dkey(now), step = s.opts.today;
   return { id, prev, at: now, day: d, log: clone(logDay()), xp: META.xp, tot: clone(META.tot), best: clone(META.best), quests: clone(META.quests[d]), ach: clone(META.ach), celeb: celebQ.slice(), q: s.q.slice(),
-    ses: { pos: s.pos, cleared: s.cleared, total: s.total, right: s.right, wrong: s.wrong, combo: s.combo, xp: s.xp, best: s.best, act: s.act, learned: s.learned, mastered: s.mastered, firstToday: s.firstToday, tries: { ...s.tries } },
+    ses: { pos: s.pos, cleared: s.cleared, total: s.total, right: s.right, wrong: s.wrong, combo: s.combo, xp: s.xp, best: s.best, selfCount:s.selfCount, checkedRun:s.checkedRun, act: s.act, learned: s.learned, mastered: s.mastered, firstToday: s.firstToday, tries: { ...s.tries } },
     missed: [...s.missed.keys()], step: step?.ids?.includes(id) ? Object.hasOwn(step.answers || {}, id) : null };
 }
 // Record one answer. g: 1 again, 2 hard, 3 good, 4 easy. o.srs: true (schedule), 'practice' (schedule if it helps), false. o.light: a pick among options.
@@ -150,6 +150,7 @@ export function record(card, g, o = {}) {
   const s = SES, now = Date.now(), prev = clone(ST.cards[card.id]) || null, wasNew = !prev || !prev.s, L = logDay(), ms = Math.min(60000, now - s.shown), active0 = studiedToday();
   s.hist.push(snap(card.id, prev, now));
   if (s.hist.length > 60) s.hist.shift();
+  const self = !!o.self || selfRatedDrill(s.mode);
   let applied = false; const real = !!CARDS[card.id], q = s.cur || {}, skill = skillFor(s,card);
   if (real && o.srs === true) { applySrs(card.id, g, now); applied = true; }
   else if (real && o.srs === 'practice' && S.practiceSrs) {
@@ -174,7 +175,7 @@ export function record(card, g, o = {}) {
   const topic = ['cases','agree'].includes(s.mode) ? s.mode+'|'+q.label : MODES[s.mode].drill ? (q.written && s.mode==='dictation' ? 'build' : s.mode) : null;
   // Unaided: no hint, and no Russian spelling slip. An English slip still shows the word was recognized. A hinted answer is filed 'with a hint'.
   const trk = [target, skill, { topic, test: false, aided: !!(q.hints || q.spelling || s.typedRes?.spelling || q.overridden || (s.typedRes && !s.typedRes.ok && g>1)),
-    retry: !!s.tries[card.id], self: !!o.self, other: q.other || other || partner, you: attempt, expected: q.ans || (card.s ? card.ru || card.en : MODES[s.mode].drill ? ruOf(card) : ru ? card.ru : card.en), context: (q.label || MODE_NAME[s.mode] || s.mode) + (q.hints && g > 1 ? ' · with a hint' : '') }];
+    retry: !!s.tries[card.id], self, other: q.other || other || partner, you: attempt, expected: q.ans || (card.s ? card.ru || card.en : MODES[s.mode].drill ? ruOf(card) : ru ? card.ru : card.en), context: (q.label || MODE_NAME[s.mode] || s.mode) + (q.hints && g > 1 ? ' · with a hint' : '') }];
   const hh = s.hist.at(-1); hh.trk = trk; hh.tracking = track(trk[0], trk[1], g > 1 && !q.hints && !(q.almost && ru), trk[2]);
   if (s.mode==='test') sample(s.opts.today); else answerStep(s.opts.today, card.id, g > 1);
   L.n++; if (g > 1) L.c++; if (applied) { if (wasNew) L.nw++; else if (prev.s === 2) L.rv++; }
@@ -183,12 +184,26 @@ export function record(card, g, o = {}) {
   if (real) logReview([now, card.id, g, prev ? prev.s || 0 : 0, applied && ST.cards[card.id].s === 2 ? ST.cards[card.id].i : 0, ms, s.mode, prev ? prev.i || 0 : 0, prev ? prev.r || 0 : 0]);
   META.tot.n = (META.tot.n || 0) + 1; const h = new Date().getHours(); if (h >= 22 || h < 4) META.tot.night = 1; if (h >= 4 && h < 7) META.tot.early = 1;
   const ok = g > 1; const fin = [];
-  // Runs, 'in a row' quests and the run bonus are for answers the app checked, not for self-graded flips
-  if (ok) { s.right++; s.combo++; s.best = Math.max(s.best, s.combo); if (!o.self && s.combo > (META.best.combo || 0)) META.best.combo = s.combo; if (o.typed) { META.tot.typed = (META.tot.typed || 0) + 1; fin.push(...questEvent('typed')); } if (o.form) { META.tot.forms = (META.tot.forms || 0) + 1; fin.push(...questEvent('forms')); } if (o.stat) META.tot[o.stat] = (META.tot[o.stat] || 0) + 1; if (!o.self) fin.push(...questEvent('row', s.combo, true)); if (skill === 'listen' || s.mode === 'dictation' || (s.mode === 'numbers' && S.numKind === 'hear')) fin.push(...questEvent('listen')); }      // every listening question: Listen, a test's listening section, Dictation, numbers by ear
-  else { s.wrong++; s.combo = 0; s.missed.set(card.id, card); }
+  // Keep the round's own streak. Only checked answers can earn a record,
+  // and a written fallback cannot count towards a listening quest.
+  if (self) s.selfCount = (s.selfCount || 0) + 1;
+  s.checkedRun = ok && !self ? (s.checkedRun || 0) + 1 : 0;
+  if (ok) {
+    s.right++; s.combo++; s.best = Math.max(s.best, s.combo);
+    if (!self) {
+      if (s.checkedRun > (META.best.combo || 0)) META.best.combo = s.checkedRun;
+      fin.push(...questEvent('row', s.checkedRun, true));
+      if (o.typed) { META.tot.typed = (META.tot.typed || 0) + 1; fin.push(...questEvent('typed')); }
+      if (o.form) { META.tot.forms = (META.tot.forms || 0) + 1; fin.push(...questEvent('forms')); }
+      if (o.stat) META.tot[o.stat] = (META.tot[o.stat] || 0) + 1;
+      if (q.heard && !q.written && (skill === 'listen' || s.mode === 'dictation' || s.mode === 'numbers')) {
+        fin.push(...questEvent('listen'));
+      }
+    }
+  } else { s.wrong++; s.combo = 0; s.missed.set(card.id, card); }
   fin.push(...questEvent('answers')); fin.push(...questEvent('minutes', Math.floor(L.t / 60), true));
   if (applied && wasNew) fin.push(...questEvent('new'));
-  const got = addXP((o.xp ?? [0, 2, 6, 10, 12][g]) + (ok && !o.self ? Math.min(5, Math.floor(s.combo / 5)) : 0)); s.xp += got; save();      // the run bonus no longer depends on whether the counter is shown
+  const got = addXP((o.xp ?? [0, 2, 6, 10, 12][g]) + Math.min(5, Math.floor(s.checkedRun / 5))); s.xp += got; save();      // the run bonus no longer depends on whether the counter is shown
   if (!o.silent) { if (got && !S.focusMode) xpFloat(got); comboUI(ok); }
   if (!active0 && studiedToday()) s.firstToday = true; if (applied && wasNew) s.learned = (s.learned || 0) + 1;      // this answer made today a streak day (with 'Streak needs the full goal', the goal)
   if (applied && (!prev || !(prev.s === 2 && prev.r && prev.i >= longInterval())) && stat(card.id) === 'mature') { s.mastered = (s.mastered || 0) + 1; fin.push(...questEvent('mature')); }
@@ -203,7 +218,7 @@ function cheer(L, fin) {
 }
 // Study time: the gap since the last answer, at most a minute, so a pause is not counted as study. s.act is the session's own.
 function tick(now = Date.now()) { const s = SES, gap = Math.min(60, Math.max(0, Math.round((now - s.last) / 1000))); logDay().t += gap; s.act = (s.act || 0) + gap; s.last = now; }
-const MODE_NAME = { review: 'Review', cards: 'Flashcard', learn: 'Multiple choice', write: 'Write', listen: 'Listen', match: 'Match', blitz: 'Blitz', test: 'Class test', auto: 'Hands-free', stress: 'Stress', spell: 'Spell', gender: 'Gender', cases: 'Cases', agree: 'Agreement', past: 'Past tense', pairs: 'Aspect', numbers: 'Numbers', cloze: 'Sentences', build: 'Word order', dictation: 'Dictation', speak: 'Speak', alphabet: 'Alphabet', script: 'Handwriting', contrast: 'Word pairs' };
+const MODE_NAME = { review: 'Review', cards: 'Flashcard', learn: 'Multiple choice', write: 'Write', listen: 'Listen', match: 'Match', blitz: 'Blitz', test: 'Class test', auto: 'Hands-free', stress: 'Stress', spell: 'Spell', gender: 'Gender', cases: 'Cases', agree: 'Agreement', past: 'Past tense', pairs: 'Aspect', numbers: 'Numbers', cloze: 'Sentences', build: 'Word order', dictation: 'Dictation', speak: 'Speak', alphabet: 'Alphabet', script: 'Handwriting', scriptw: 'Write cursive', contrast: 'Word pairs' };
 export function announce(got) {
   if (S.focusMode || !got || !got.length) return;
   setTimeout(() => { if (got.length > 2) toast(got.length + ' achievements unlocked', got.map(a => a[1]).join(' · '), 'trophy'); else got.forEach((a, i) => setTimeout(() => toast(a[1], 'Achievement unlocked · ' + a[2], 'trophy'), i * 700)); sfx('ach'); hap('ok'); confetti(50); }, 500);
@@ -1096,8 +1111,13 @@ const gradeOf = acc => acc >= 90 ? 'A' : acc >= 80 ? 'B' : acc >= 70 ? 'C' : acc
 export function missedHtml() { const s = SES; if (!s.missed.size) return ''; return `<div class="missed"><h2 class="sec"><span>To go over again</span></h2><div class="grp">${[...s.missed.values()].slice(0, 40).map(c => `<button class="crow" ${CARDS[c.id] ? `data-act="card" data-id="${esc(c.id)}"` : `data-act="say" data-say="${esc(plain(c.ru || ''))}" data-force="1" aria-label="Listen: ${esc(plain(c.ru || ''))}"`}><i class="dot ${CARDS[c.id] ? stat(c.id) : ''}"></i><span><b class="ru">${ruH(c.t === 'f' ? PRON[c.i] + ' ' + c.f : ruOf(c))}</b><small>${esc(c.en)}</small></span></button>`).join('')}</div></div>`; }
 export function finish() {
   const s = SES; if (!s || s.fin) return; s.fin = true; s.cardObserver?.disconnect(); s.onFinish?.(); s.go = null; clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); wakeOff(s); if (s.mode === 'auto') hfMedia(s, false); $('#combo').hidden = true;
-  const tot = s.right + s.wrong, unans = s.mode === 'test' ? Math.max(0, s.total - tot) : 0, acc = tot + unans ? Math.round(s.right / (tot + unans) * 100) : 100; if (tot >= 10 && !s.wrong && !unans) META.tot.perfect = 1;
-  const fin = []; if (tot >= 10 && acc >= 90) fin.push(...questEvent('accuracy')); if (MODES[s.mode].drill && tot >= 5) fin.push(...questEvent('drill'));
+  const tot = s.right + s.wrong, unans = s.mode === 'test' ? Math.max(0, s.total - tot) : 0, acc = tot + unans ? Math.round(s.right / (tot + unans) * 100) : 100;
+  const fin = [];
+  if (!s.selfCount && tot >= 10) {
+    if (!s.wrong && !unans) META.tot.perfect = 1;
+    if (acc >= 90) fin.push(...questEvent('accuracy'));
+  }
+  if (MODES[s.mode].drill && tot >= 5) fin.push(...questEvent('drill'));
   streakCheer(s);
   const rq = S.srs ? reviewQueue() : null, more = rq ? (s.opts.src ? s.opts.src().length : rq.learn.length + rq.rev.length + rq.nw.length) : 0; if (s.mode === 'review' && rq && !Number.isFinite(rq.nextDue) && !rq.learn.length && !rq.rev.length) fin.push(...questEvent('review'));      // Keep going restarts from the session's own source (a lesson, Review ahead) when it has one
   s.sum = { rq, more, st: streak() };
@@ -1164,10 +1184,11 @@ function paintSum(s) {
   const tot = s.right + s.wrong, test = s.mode === 'test', unans = test ? Math.max(0, s.total - tot) : 0, acc = tot + unans ? Math.round(s.right / (tot + unans) * 100) : 100, { rq, more, st } = s.sum, C = 2 * Math.PI * 62, auto = s.mode === 'auto';
   $('#sprog').style.width = '100%';
   const partial=test && !testOutcome(s).scored;
-  const title = s.opts.priorCheck ? 'Earlier lessons' : auto ? 'Playback finished' : test && s.quit && unans ? 'Test ended early' : !tot ? 'Session ended' : acc === 100 ? 'Flawless' : acc >= 85 ? 'Great work' : acc >= 60 ? 'Good effort' : 'Keep at it';
+  const title = s.opts.priorCheck ? 'Earlier lessons' : auto ? 'Playback finished' : test && s.quit && unans ? 'Test ended early' : !tot ? 'Session ended' : s.selfCount === tot ? 'Self-rated practice' : s.selfCount ? 'Practice results' : acc === 100 ? 'Flawless' : acc >= 85 ? 'Great work' : acc >= 60 ? 'Good effort' : 'Keep at it';
   const detail = test && s.ans ? paperHtml(s) : missedHtml(), mins = Math.round((s.act || 0) / 60);
   const tiles = auto ? [[s.cleared, 'Cards played'], [mins, mins === 1 ? 'Minute' : 'Minutes'], [st, 'Day streak']] : [['+' + s.xp, 'XP earned'], [s.best, 'Best run'], [st, 'Day streak']];
   sbody.innerHTML = `<div class="sum">${tot && !partial ? `<div class="sumring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="sring"/></svg><b>${test ? gradeOf(acc) : acc + '%'}</b></div>` : ''}<h2>${title}</h2><p>${auto ? s.cleared + ' card' + (s.cleared === 1 ? '' : 's') + ' played' : tot + ' answer' + (tot === 1 ? '' : 's')} · ${fmtSec(s.act || 0)}${partial ? s.testNote : test ? ' · ' + acc + '%' + (s.testNote || '') + (unans ? ' · ' + unans + ' not answered' : '') : ''}</p>
+  ${s.selfCount ? `<p>${s.selfCount} of ${tot} self-rated. Your ratings stay separate from independently checked answers.</p>` : ''}
   ${s.opts.priorCheck ? `<p>${s.right} of ${tot} recognized. This small sample only checks recognition. No words were marked as known or rescheduled.</p>` : ''}
   <div class="sgrid">${tiles.map(t => `<div><b>${t[0]}</b><small>${t[1]}</small></div>`).join('')}</div>${s.learned || s.mastered ? `<p>${[s.learned && s.learned + ' new card' + (s.learned > 1 ? 's' : '') + ' started', s.mastered && s.mastered + ' reached a long interval'].filter(Boolean).join(' · ')}</p>` : ''}${S.srs && more && s.mode === 'review' && !s.opts.today ? `<p>${more} more card${more > 1 ? 's' : ''} ready when you are.</p>` : ''}${s.mode === 'review' && Number.isFinite(rq?.nextDue) ? `<p>Next learning step at ${new Date(rq.nextDue).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})}. Try a sentence drill while you wait.</p>` : ''}${detail}</div>`;
   sbody.scrollTop = 0; requestAnimationFrame(() => requestAnimationFrame(() => { const r = $('#sring'); if (r) r.style.strokeDashoffset = C * (1 - acc / 100); }));

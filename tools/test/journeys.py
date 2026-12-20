@@ -18,7 +18,7 @@ from study_paths import (
 from preferences import phone_icon, prior_sample, settings_and_recovery
 from controls import (
     answers, card_list, dictionary, drill_controls,
-    exam_menu, exam_plans, find_course, read_passages,
+    exam_menu, exam_plans, find_course, model_controls, read_passages,
     text_tools, translate_tools, voice_guard,
 )
 
@@ -397,6 +397,26 @@ def forward_mock(browser,url):
         assert pg.locator('.exsum .genres small').all_text_contents()==genres
         return f'{n} pages and {result[3]} answers, locked navigation, resume, submission, genre breakdown and review'
 
+def slow_start(browser,url):
+    """The early watchdog must work even if no module code runs."""
+    ctx=browser.new_context(viewport={'width':320,'height':568},is_mobile=True,has_touch=True)
+    try:
+        errors=[]
+        ctx.on('weberror',lambda e:errors.append(str(e.error)))
+        pg=ctx.new_page()
+        pg.set_default_timeout(20000)
+        pg.route('**/js/launch.js',lambda route:route.abort(),times=1)
+        pg.goto(url,wait_until='domcontentloaded')
+        pg.get_by_role('button',name='Reload',exact=True).tap()
+        pg.locator('#wcur').select_option('18')
+        pg.locator('[data-act=wgo]').tap()
+        pg.locator('[data-act=todayGo]').first.wait_for()
+        assert not errors,errors
+        return 'Reload after a failed launch script, complete setup and reach Today'
+    finally:
+        ctx.close()
+
+
 def setup(browser,url):
     choices=[(1,320,568),(20,768,684),(109,568,320)]
     zoomed=False
@@ -409,7 +429,19 @@ def setup(browser,url):
         try:
             pg=ctx.new_page()
             pg.set_default_timeout(15000)
+            if lesson==1:
+                # A failed modulepreload can survive reload on WebKit. Keep
+                # the server unavailable until the retry button appears.
+                def unavailable(route):
+                    route.fulfill(status=503,body='Unavailable',content_type='text/plain',
+                                  headers={'Cache-Control':'no-store'})
+                pg.route('**/js/main.js',unavailable)
             pg.goto(url,wait_until='domcontentloaded')
+            if lesson==1:
+                retry=pg.get_by_role('button',name='Retry opening the app')
+                retry.wait_for()
+                pg.unroute('**/js/main.js',unavailable)
+                retry.tap()
             pg.locator('#wcur').wait_for()
             viewport=pg.locator('meta[name=viewport]').get_attribute('content')
             assert 'user-scalable=no' not in viewport and 'maximum-scale=1' not in viewport
@@ -440,7 +472,7 @@ def setup(browser,url):
             assert not errors,errors
         finally:
             ctx.close()
-    return 'L1, review L20, T9, date and 200% root text'+(', 2x viewport zoom' if zoomed else '')
+    return 'Retry after unavailable startup script, L1, review L20, T9, date and 200% root text'+(', 2x viewport zoom' if zoomed else '')
 
 
 def reply_recovery(browser,url):
@@ -928,9 +960,9 @@ def main():
         phone_icon, settings_and_recovery,
         exam_plans, exam_menu, voice_guard, text_tools,
         read_passages, translate_tools, dictionary, drill_controls,
-        answers, find_course, card_list, personal_cards,
+        model_controls, answers, find_course, card_list, personal_cards,
         sync_devices, recovery_buttons, paintings, examples,
-        setup, reply_recovery, translation, forward_mock,
+        setup, slow_start, reply_recovery, translation, forward_mock,
         failed_recording, speech, voice_fallback, review,
         recorded_test, comparison,
     )

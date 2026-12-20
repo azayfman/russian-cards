@@ -41,7 +41,8 @@ ok(evidence().cards[b.id].read[4]===0 && evidence().cards[b.id].read[0]===0 && e
 const sk=(mode,cur,extra={})=>skillFor({mode,cur,opts:{},...extra},a);
 ok(sk('review',null,{ruSide:'back'})==='read','a self-graded English-to-Russian flip is recall, not production');
 ok(sk('review',null,{ruSide:'back',typedRes:{ok:true}})==='write','a typed and checked Russian answer is production');
-for (const m of ['stress','gender','spell','speak','build','dictation','alphabet']) ok(sk(m,{})===null,m+' stays under its trainer topic, not in a word skill');
+for (const m of ['stress','gender','spell','speak','scriptw','build','dictation','alphabet']) ok(sk(m,{})===null,m+' stays under its trainer topic, not in a word skill');
+ok(sk('script',{ruAns:true,opts:['дом']})==='read','recognizing handwritten words is still graded');
 ok(sk('write',{ruAns:true})==='write' && sk('learn',{ruAns:true,opts:['x']})==='read' && sk('listen',{})==='listen' && sk('cases',{})==='use' && sk('test',{sec:'listen'})==='listen','the other modes keep their skills');
 fresh(); const p0=track(a,null,false,{topic:'stress',context:'stress'});
 ok(!evidence().cards[a.id] && evidence().topics.stress[1]===1 && evidence().tids.stress[0]===a.id,'a stress miss is kept under its topic with the word, not as a skill row');

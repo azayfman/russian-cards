@@ -31,13 +31,17 @@ const update = (old, good, at, test, weak) => {
 // A 50/50 Blitz tap and a Match pair that elimination can find. Their right answers leave the word's skill row as it was (a guess is no
 // evidence of recognition), and their slips are no word pair; a miss still counts.
 const WEAK = new Set(['Blitz','Match']);
-// Which skill an answer shows about the word. null: the answer is about its stress, gender or spelling tiles, a self-graded recording, or a sentence's word order.
+// A recording or cursive model is compared by the learner. Reading
+// handwriting (script) is a separate, automatically checked task.
+export const selfRatedDrill = mode => mode==='speak' || mode==='scriptw';
+// Which skill an answer shows about the word. null: the answer is about its trainer only.
 // Those stay under their trainer's topic (Weak spots) and in Recent misses, not in the word's skill rows.
 export function skillFor(s, c) {
+  if (selfRatedDrill(s.mode)) return null;
   const q = s.cur || {};
   if (s.opts?.skill && (s.opts.skill!=='use' || q.kind==='case')) return s.opts.skill;
   if (s.mode==='contrast') return 'use';
-  if (['stress','gender','spell','speak','build','dictation','alphabet'].includes(s.mode)) return null;
+  if (['stress','gender','spell','build','dictation','alphabet'].includes(s.mode)) return null;
   if (s.mode==='listen' || q.sec==='listen') return 'listen';
   if (c.t!=='v' || ['cases','agree','past','pairs','cloze','numbers'].includes(s.mode)) return 'use';
   // A flip the learner grades shows recognition, whichever side is in front; only a typed and checked Russian answer shows production.

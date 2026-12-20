@@ -12,7 +12,7 @@ globalThis.speechSynthesis={getVoices:()=>[{lang:'ru-RU',name:'Milena',localServ
 globalThis.SpeechSynthesisUtterance=class {};
 const {S, META} = await import('../../js/store.js');
 const {loadData, byL, loadDict} = await import('../../js/data.js');
-const {norm, plain} = await import('../../js/util.js');
+const {norm, plain, dkey} = await import('../../js/util.js');
 const session = await import('../../js/session.js'), {MODES, hooks} = session;
 const dr = await import('../../js/drills.js'), num = await import('../../js/numbers.js');
 await loadData(); await loadDict(); await dr.prepSentences(); dr.adjPairs();
@@ -114,16 +114,30 @@ const on = (m, x) => { session.startSession(m, null, { lesson: x.n }); session.M
 // an explicitly written task. A later successful rendition can be skipped.
 {
   const t=(await dr.prepSentences())[0], c={id:'s:1:1', t:'s', n:1, ru:t.ru,en:t.en,s:t};
+  const oldQuests=S.quests, day=dkey(), old=META.quests[day];
+  S.quests=true;
+  const quest=META.quests[day]={ids:[['listen',8]],prog:{},done:{}};
   const normal=speechSynthesis.speak;
   speechSynthesis.speak=u=>{u.onstart(); u.onerror();};
   on('dictation',c); cur().check(true);
   ok(session.SES.wrong===0 && !cur().done, 'cannot abandon a prompt while its voice is unchecked');
   await new Promise(r=>setTimeout(r,0));
   ok(cur().build && cur().written && session.SES.wrong===0,'interrupted dictation becomes word order without a listening grade');
+  const q=cur();
+  for (const w of q.w) dr.buildTap(q.tiles.findIndex((word,i)=>word===w && !q.used.includes(i)));
+  q.check(false);
+  ok(session.SES.right===1 && !quest.prog.listen,'written word order counts only as a written answer');
   close();
   S.numKind='hear'; session.startSession('numbers'); await new Promise(r=>setTimeout(r,0));
-  ok(cur().written && !cur().unheard && session.SES.wrong===0,'numbers switch to a visible prompt'); close();
+  ok(cur().written && !cur().unheard && session.SES.wrong===0,'numbers switch to a visible prompt');
+  node('#tin').value=String(cur().ans); cur().check(false);
+  ok(session.SES.right===1 && !quest.prog.listen,'reading digits cannot complete a listening goal'); close();
   speechSynthesis.speak=normal;
+  session.startSession('numbers'); await new Promise(r=>setTimeout(r,0));
+  node('#tin').value=String(cur().ans); cur().check(false);
+  ok(cur().heard && session.SES.right===1 && quest.prog.listen===1,'a heard number counts for listening'); close();
+  S.quests=oldQuests;
+  if (old) META.quests[day]=old; else delete META.quests[day];
   on('dictation',c); await new Promise(r=>setTimeout(r,0)); cur().check(true);
   ok(cur().heard && session.SES.wrong===1, 'a deliberate skip after playback is a miss'); close();
 }
@@ -226,10 +240,29 @@ const on = (m, x) => { session.startSession(m, null, { lesson: x.n }); session.M
   await until(()=>!!replay,'Replay starts the learner recording again');
   replay.onended(); await retry;
   dr.speakGrade(3); ok(session.SES.right === 1, 'then it can be graded');
+  ok(session.SES.selfCount===1 && !session.SES.checkedRun,'a recording remains self-rated');
   await begin();
   ok(streams.at(-1).t.live, 'recording the next word');
   session.quitSession(); ok(session.SES.fin, 'the summary shows');
   ok(!streams.at(-1).t.live, 'the summary stops a take in progress'); close();
+}
+
+// The handwriting comparison is self-rated, unlike reading a cursive prompt.
+{
+  const {evidence}=await import('../../js/learning.js');
+  const word=card('дом'), prior=JSON.stringify(evidence().cards[word.id]);
+  const day=dkey(), quests=META.quests[day]={ids:[['row',8],['accuracy',1]],prog:{},done:{}};
+  S.quests=true; META.best.combo=0; META.tot.perfect=0;
+  session.startSession('scriptw',Array(10).fill(word));
+  for (let i=0;i<10;i++) {
+    node('#swshow').onclick(); tap(1); session.SES.go();
+  }
+  const round=session.SES;
+  ok(round.fin && round.right===10 && round.selfCount===10,'ten matches stay on the cursive report');
+  ok(!quests.prog.row && !quests.prog.accuracy && !META.best.combo && !META.tot.perfect,'no checked-answer awards for self-ratings');
+  eq(JSON.stringify(evidence().cards[word.id]),prior,'writing on paper changes no recognition scores');
+  ok(/Self-rated practice/.test(node('#sbody').innerHTML),'self-rating is explicit in the report');
+  close();
 }
 
 console.log(`trainers: all ${n} checks passed`);
