@@ -464,11 +464,11 @@ function wakeOn(s) { if (s.wake || s.waking) return; try { if (!navigator.wakeLo
 function wakeOff(s) { try { s.wake && s.wake.release(); } catch (e) { } s.wake = null; }
 // Headset and lock-screen buttons, where the system offers them for a web app: play, pause, next and previous press the footer's own buttons.
 function hfMedia(s, on) {
-  if (on ? S.musicMode || s.ownsMedia : !s.ownsMedia) return;
+  if (on ? S.musicMode || document.hidden || s.ownsMedia : !s.ownsMedia) return;
   const ms = typeof navigator !== 'undefined' && navigator.mediaSession; if (!ms || !ms.setActionHandler) return;
   s.ownsMedia = on;
   if (!on) try { ms.metadata = null; } catch {}
-  const tap = (a, when) => () => { if (SES !== s || s.fin || (when != null && s.playing !== when)) return; const b = sfoot.querySelector && sfoot.querySelector('[data-act=' + a + ']'); b && b.click && b.click(); };
+  const tap = (a, when) => () => { if (SES !== s || s.fin || !s.ownsMedia || document.hidden || (when != null && s.playing !== when)) return; const b = sfoot.querySelector && sfoot.querySelector('[data-act=' + a + ']'); b && b.click && b.click(); };
   const H = { play: tap('hfPlay', false), pause: tap('hfPlay', true), nexttrack: tap('hfNext'), previoustrack: tap('hfPrev') };
   for (const k in H) try { ms.setActionHandler(k, on ? H[k] : null); } catch (e) { }
   try { ms.playbackState = on ? (s.playing ? 'playing' : 'paused') : 'none'; } catch (e) { }
@@ -1244,16 +1244,22 @@ export function sesMenu() {
 // Blitz and Match run on the clock: it stops while the session menu is open or the app is in the background, and the time away is given back.
 function clockStop(s) { if ((s.mode === 'blitz' || s.mode === 'match') && !s.fin && !s.held0) s.held0 = Date.now(); }
 function clockGo(s) { if (!s.held0) return; const away = Date.now() - s.held0; s.held0 = 0; if (s.b) s.b.end += away; if (s.m) s.m.t0 += away; }
-window.addEventListener('rc-audio-interrupted', () => {
+// A paused lesson can still own the headset's Play key. Give the keys
+// back on every interruption, even if Pause was tapped just beforehand.
+// The learner can opt back in by pressing Play in the visible app.
+function pauseHandsFree() {
   const s = SES;
-  if (s?.mode !== 'auto' || s.fin || !s.playing) return;
-  s.playing = false;
+  if (s?.mode !== 'auto' || s.fin) return;
   hfMedia(s, false);
+  if (!s.playing) return;
+  s.playing = false;
   showCur();
-});
+}
+window.addEventListener('rc-audio-interrupted', pauseHandsFree);
+window.addEventListener('pagehide', pauseHandsFree);
 document.addEventListener('visibilitychange', () => {
   const s = SES; if (!s || s.fin) return;
-  if (document.hidden) { clockStop(s); if (s.mode === 'auto' && s.playing) { s.playing = false; s.tok++; stopSpeak(); showCur(); } wakeOff(s); return; }      // hands-free pauses: on return it waits for Play
+  if (document.hidden) { clockStop(s); pauseHandsFree(); wakeOff(s); return; }
   if (!sheetUp()) clockGo(s);
 });
 const sheetUp = () => { const e = $('#sheet'); return !!(e && !e.hidden); };
@@ -1270,7 +1276,8 @@ export function showCeleb() {
     modal(`<div class="insig">${ic('flame', 'fill')}</div><h2>${c.streak}-day streak</h2><p>${c.streak > 1 ? 'You showed up again. That is how it sticks.' : (META.best.streak || 0) > 1 ? `Back at it: a new streak starts today. Your best so far is ${META.best.streak} days.` : 'Day one of your streak. Each day you study adds one.'}${hadGoal ? ' Daily goal reached, too.' : ''}${c.freeze ? ' You earned a streak freeze.' : ''}</p><div class="wk">${w}</div><button class="btn p full" data-act="closeModal">Continue</button>`); sfx('streak'); hap('ok'); confetti(80, .4); return;
   }
   if (c.goal) { modal(`<div class="insig">${ic('check')}</div><h2>Daily goal reached</h2><p>${c.goal} cards today. Anything more is a bonus.</p><button class="btn p full" data-act="closeModal">Continue</button>`); sfx('goal'); hap('ok'); confetti(90, .4); return; }
-  if (c.froze) { modal(`<div class="insig">${ic('snow')}</div><h2>Streak saved</h2><p>You missed ${c.froze} day${c.froze > 1 ? 's' : ''}, and a streak freeze covered it. Your ${c.st}-day streak is safe.</p><button class="btn p full" data-act="closeModal">Carry on</button>`); sfx('star'); return; }
+  // A freeze can be applied at startup or on return, before any gesture.
+  if (c.froze) { modal(`<div class="insig">${ic('snow')}</div><h2>Streak saved</h2><p>You missed ${c.froze} day${c.froze > 1 ? 's' : ''}, and a streak freeze covered it. Your ${c.st}-day streak is safe.</p><button class="btn p full" data-act="closeModal">Carry on</button>`); return; }
   const r = RANKS[c.rank]; modal(`<div class="insig">${insignia(c.rank)}</div><h2 class="ru">${ruH(r[0])}</h2><p>Promoted to ${esc(r[1])}. ${Number(META.xp).toLocaleString('en-US')} XP earned so far.</p><button class="btn p full" data-act="closeModal">Carry on</button>`);
   sfx('rank'); hap('ok'); confetti(140, .4); pulse(1);
 }

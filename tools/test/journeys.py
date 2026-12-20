@@ -812,7 +812,10 @@ def paintings(browser,url):
 def music(browser, url):
     with profile(browser,url) as pg:
         # An older install/backup enabled an exclusive category by default.
-        inspect(pg,"""Object.assign(S,{playSilent:true,sfx:true,sfxUi:true,tts:true,ambience:false});
+        inspect(pg,"""Object.assign(S,{playSilent:true,sfx:true,sfxUi:true,tts:true,ambience:false,freeze:true,celeb:true});
+          // An automatic streak protection notice can appear before the first gesture.
+          META.log[util.dk(util.dayAdd(Date.now(),-2))]={n:S.goal};
+          META.freezes=1;
           delete S.musicMode; store.save();store.flush()""")
         pg.add_init_script("""(()=>{
           const log=window.soundLog={types:[],contexts:[],resumes:0,utterances:[],keys:[]};
@@ -824,7 +827,8 @@ def music(browser, url):
             get type(){return type},set type(v){if(!ignored) type=v;log.types.push(v)}
           }});
           Object.defineProperty(navigator,'mediaSession',{value:{
-            setActionHandler(k){log.keys.push(k)}, set playbackState(v){log.keys.push(v)}
+            setActionHandler(k,f){log.keys.push(k); (window.remoteKeys??={})[k]=f},
+            set playbackState(v){log.keys.push(v);window.playState=v}
           }});
           const Native=window.AudioContext;
           const Media=window.Audio;
@@ -856,7 +860,12 @@ def music(browser, url):
         pg.reload(wait_until='domcontentloaded')
         pg.locator('#tabs [data-act=tab]').first.wait_for()
         assert inspect(pg,"return !('playSilent' in S) && !S.musicMode && S.sfx && S.tts")
+        pg.locator('#modal h2',has_text='Streak saved').wait_for()
         assert pg.evaluate("soundLog.types.join()==='ambient' && !soundLog.contexts.length"),pg.evaluate('soundLog')
+        assert other.evaluate("!song.paused && !pauses")
+        inspect(pg,"S.sfx=false")
+        key(pg,'closeModal')
+        inspect(pg,"S.sfx=true;S.celeb=false")
         pg.keyboard.press('Shift')
         pg.locator('h1').first.click()
         assert pg.evaluate("!soundLog.contexts.length && !soundLog.utterances.length")
@@ -920,6 +929,30 @@ def music(browser, url):
         tab(pg,'set')
         assert pg.evaluate("!soundLog.contexts.length && !soundLog.utterances.length")
         assert other.evaluate("!song.paused && !pauses")
+        # Outside Music mode, explicit hands-free practice can own the
+        # controls only while visible. A late Play callback must do nothing.
+        inspect(pg,'''Object.assign(S,{musicMode:false,native:false,sfx:false,hfFront:10});
+          se.startSession('auto',d.byL[18].slice(0,2))''')
+        wait_for_session(pg,'ses.ownsMedia && ses.playing')
+        for already_paused in [False,True]:
+            if already_paused:
+                key(pg,'hfPlay')
+                wait_for_session(pg,'!ses.playing')
+            assert pg.evaluate('''()=>{
+                const play=remoteKeys.play;
+                if (typeof play!=='function' || typeof remoteKeys.nexttrack!=='function') return false;
+                for (const hidden of [true,false]) {
+                    Object.defineProperty(document,'hidden',{configurable:true,value:hidden});
+                    document.dispatchEvent(new Event('visibilitychange'));
+                }
+                play();
+                return playState==='none' && Object.values(remoteKeys).every(f=>f===null);
+            }''')
+            assert inspect(pg,'return !ses.playing && !ses.ownsMedia && ses.pos===0')
+            key(pg,'hfPlay')
+            wait_for_session(pg,'ses.playing && ses.ownsMedia')
+        inspect(pg,'se.closeSession();S.sfx=true')
+        assert pg.evaluate("playState==='none' && Object.values(remoteKeys).every(f=>f===null)")
         # A mobile browser can expose Audio Session but silently ignore
         # its mixing category. Ordinary controls must stay quiet there.
         inspect(pg,"sessionStorage.setItem('ignoreAmbient','1');delete S.musicMode;store.save();store.flush()")
@@ -930,7 +963,7 @@ def music(browser, url):
         assert pg.evaluate("!soundLog.contexts.length && !soundLog.utterances.length")
         assert other.evaluate("!song.paused && !pauses")
         other.close()
-        return 'Existing install, ambient before sound, no silent speech or forced resume, Music mode, explicit speech and concurrent stream'
+        return 'Quiet startup and streak notice, ambient mixing, Music mode, explicit speech, competing audio and release of headset controls'
 
 
 def launch_rotation(browser, url):
