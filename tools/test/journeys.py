@@ -767,9 +767,39 @@ def paintings(browser,url):
         assert not pg.locator('#bg.on').count()
         pg.emulate_media(reduced_motion='no-preference')
         key(pg,'themes')
+        wall=pg.locator('#gallery-wall')
+        shown=wall.locator('[data-act=theme]')
+        batch=shown.count()
+        total=int(pg.locator('#gallery-all').inner_text().split()[-1])
+        assert 0<batch<total
+        key(pg,'galleryMore')
+        until(pg,f"document.activeElement===document.querySelectorAll('#gallery-wall .tcard')[{batch}]")
+        assert shown.count()==batch*2
+        # Scroll all the way to the last work. A fresh search must include
+        # it even before its row has been built in the new layout.
+        while shown.count()<total:
+            before=shown.count()
+            pg.locator('#sp').evaluate('el=>el.scrollTop=el.scrollHeight')
+            until(pg,f"document.querySelectorAll('#gallery-wall .tcard').length>{before}")
+        ids=shown.evaluate_all('els=>els.map(el=>el.dataset.id)')
+        assert len(set(ids))==len(ids)==total and pg.locator('#gallery-more').is_hidden()
+        last=ids[-1]
+        title=shown.last.locator('b').inner_text()
+        heart=wall.locator(f'[data-act=artFavorite][data-id={last}]')
+        heart.press('Enter')
+        assert heart.get_attribute('aria-pressed')=='true'
+        pg.locator('#gallery-liked').click()
+        assert shown.count()==1 and shown.first.get_attribute('data-id')==last
+        heart.press('Enter')
+        assert pg.evaluate("document.activeElement===document.querySelector('.art-empty button')")
+        key(pg,'galleryClear')
+        assert shown.count()==batch
+        pg.locator('#gallery-search').fill(title)
+        assert heart.get_attribute('aria-pressed')=='false'
         key(pg,'art')
         pg.locator('#spc .artcap').wait_for()
         key(pg,'closeSheet')
+        assert pg.locator('#gallery-search').input_value()==title and heart.count()==1
         pg.locator('#gallery-search').fill('no matching art')
         key(pg,'galleryClear')
         assert pg.locator('#gallery-search').input_value()==''
@@ -806,7 +836,7 @@ def paintings(browser,url):
         pg.reload(wait_until='domcontentloaded')
         key(pg,'themes')
         assert inspect(pg,"return S.theme==='abbey' && S.themeFavorites.includes('abbey')")
-        return 'Gallery search, favorite, layout, filters, full screen, reduced motion, reload, WebGL='+str(gl)
+        return 'Full gallery, scrolling, keyboard, last favorite, search, layout, filters, full screen, reduced motion, reload, WebGL='+str(gl)
 
 
 def music(browser, url):

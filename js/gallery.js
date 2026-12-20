@@ -71,16 +71,38 @@ function updateHeader() {
   $('#gallery-layout').innerHTML=ic(S.galleryView==='list'?'grid':'list');
   $('#gallery-layout').setAttribute('aria-label',S.galleryView==='list'?'Grid view':'List view');
 }
+// Keep search and rotation on the full catalog. Creating two buttons,
+// icons and an image for every painting stalls the first frame on phones.
+const batch = 30;
+let results = [];
+function appendWorks(count=batch) {
+  const wall=$('#gallery-wall'), more=$('#gallery-more');
+  const start=wall.childElementCount;
+  const saved=new Set(favorites().map(t=>t.id));
+  const chunk=results.slice(start,start+count);
+  wall.insertAdjacentHTML('beforeend',chunk.map(t=>card(t,saved)).join(''));
+  more.hidden=wall.childElementCount>=results.length;
+}
+function nearEnd({currentTarget:sp}) {
+  if (!sp.scrollTop) return;
+  const more=$('#gallery-more');
+  // Don't move a focused keyboard control. Enter advances to the next row.
+  if (more && !more.hidden && document.activeElement!==more &&
+      sp.scrollTop+sp.clientHeight*2>=sp.scrollHeight) appendWorks();
+}
 function renderResults(reset=true) {
   updateHeader();
-  const results=findWorks(pool,state), saved=new Set(favorites().map(t=>t.id));
-  const wall=$('#gallery-wall');
+  results=findWorks(pool,state);
+  const wall=$('#gallery-wall'), limit=reset?batch:Math.max(batch,wall.childElementCount);
+  const saved=favorites().length;
   wall.classList.toggle('art-list',S.galleryView==='list');
   const filtered=state.query || switches.some(k=>state[k]);
-  const empty=state.liked && !saved.size;
-  $('#art-result-count').textContent=filtered?results.length+' of '+(state.liked?saved.size:pool.length)+' works':'';
+  const empty=state.liked && !saved;
+  $('#art-result-count').textContent=filtered?results.length+' of '+(state.liked?saved:pool.length)+' works':'';
   $('#art-summary').hidden=!filtered;
-  wall.innerHTML=results.map(t=>card(t,saved)).join('') ||
+  wall.textContent='';
+  appendWorks(limit);
+  if (!results.length) wall.innerHTML=
     `<div class="art-empty">${ic(empty?'heart':'search')}<b>${empty?'No favorites yet':'No paintings found'}</b>
       <p>${empty?'Tap the heart on a painting to add it to your rotation.':'Try another title, artist, style or century.'}</p>
       <button class="chip" data-act="galleryClear">${empty?'Browse all':'Clear search and filters'}</button></div>`;
@@ -116,7 +138,9 @@ export function themeSheet(onClose) {
       <div id="art-summary" hidden><span id="art-result-count" role="status"></span><button data-act="galleryClear">Clear</button></div>
     </div>
     <div id="gallery-wall"></div>
+    <button class="btn s" id="gallery-more" data-act="galleryMore" aria-controls="gallery-wall" hidden>Show more paintings</button>
   </div>`,onClose,{push:!$('#sheet').hidden});
+  $('#sp').addEventListener('scroll',nearEnd,{passive:true});
   renderResults();
 }
 const credit = {
@@ -153,6 +177,15 @@ document.addEventListener('change',e=>{
   renderResults();
 });
 export const GALLERY_ACT={
+  galleryMore(){
+    const wall=$('#gallery-wall'), start=wall.childElementCount;
+    appendWorks();
+    const piece=wall.children[start];
+    if (piece) {
+      $('.tcard',piece).focus({preventScroll:true});
+      piece.scrollIntoView({block:'nearest'});
+    }
+  },
   galleryTab(el){
     state.liked=el.id==='gallery-liked';
     renderResults();
@@ -166,7 +199,7 @@ export const GALLERY_ACT={
     for (const el of $$('[data-art-filter]')) el.value='';
     renderResults();
   },
-  artFavorite(el){
+  artFavorite(el,event){
     const id=el.dataset.id;
     toggleFavorite(id); mediaChanged('favorites');
     const on=favorites().some(t=>t.id===id);
@@ -174,8 +207,14 @@ export const GALLERY_ACT={
     el.innerHTML=ic('heart',on?'fill':'');
     hap();sfx('star');
     if ($('#gallery')) {
-      if (state.liked) renderResults(false);
-      else updateHeader();
+      if (!state.liked) { updateHeader(); return; }
+      const pos=$$('#gallery-wall .art-heart').indexOf(el);
+      renderResults(false);
+      if (event?.detail===0) {
+        const hearts=$$('#gallery-wall .art-heart');
+        const next=hearts[Math.min(pos,hearts.length-1)] || $('.art-empty button');
+        next?.focus();
+      }
     }
   }
 };

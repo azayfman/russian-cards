@@ -62,6 +62,7 @@
 .art-list .art-style{display:block;color:var(--acc)}
 .art-list .art-piece .art-heart{top:50%;transform:translateY(-50%);background:none;color:var(--mute)}
 .art-list .art-heart .ic,.art-title .art-heart .ic{width:22px;height:22px;transform:none}
+#gallery-more{width:100%}
 .art-empty{grid-column:1/-1;text-align:center;max-width:295px;padding:34px 12px;margin:auto}
 .art-empty b{display:block;font:700 20px var(--fd);margin:8px 0}
 .art-empty p{font-size:15px;color:var(--mute);margin-bottom:16px}
