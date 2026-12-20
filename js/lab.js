@@ -1322,7 +1322,8 @@ function positionGloss() {
   if (!GLW) return;
   const w=GLW.source, g=$('#lgl'), r=w.getBoundingClientRect();
   const page=lbody.getBoundingClientRect(), bounds=$('#lab').getBoundingClientRect();
-  if (!w.isConnected || r.bottom<page.top || r.top>page.bottom) return hideGloss();
+  const pane=w.closest('.pl')?.getBoundingClientRect() || page;
+  if (!w.isConnected || r.bottom<Math.max(page.top,pane.top) || r.top>Math.min(page.bottom,pane.bottom)) return hideGloss();
   g.style.maxWidth=Math.min(bounds.width-24,300)+'px';
   g.style.maxHeight=Math.max(60,bounds.height-24)+'px';
   const b=g.getBoundingClientRect(), above=r.top-bounds.top-b.height-8;
@@ -1330,7 +1331,8 @@ function positionGloss() {
   g.style.left=clamp(r.left-bounds.left+(r.width-b.width)/2,12,bounds.width-b.width-12)+'px';
   g.style.top=clamp(y,12,bounds.height-b.height-12)+'px';
 }
-lbody.addEventListener('scroll',positionGloss,{passive:true});
+// The passage pane scrolls independently on wider screens. Scroll events do not bubble.
+lbody.addEventListener('scroll',positionGloss,{passive:true,capture:true});
 window.addEventListener('resize',positionGloss);
 lbody.addEventListener('click', e => {
   const w = e.target.closest('.w'), s = LS; hideGloss(); if (!s || s.mode !== 'deep') return;
@@ -1341,6 +1343,9 @@ lbody.addEventListener('click', e => {
   const ti = sn ? $$('.w', sn).indexOf(w) : -1, tok = (sent.match(WRE) || [])[ti] || w.textContent, surf = ti > 0 && /^[А-ЯЁ]/.test(tok) ? tok : tok.toLowerCase();
   const word = m ? lemmaStressed(m[1].trim()) : surf, mean = m ? m[2] : raw, cc = courseCard(m ? m[1] : surf), have = !cc && hasWord(word);
   g.innerHTML = `<b class="ru">${ruH(word)}</b>${esc(mean)}${cc ? `<span class="glsave in">In the course · ${esc(lname(cc.n))}</span>` : `<button class="glsave" data-act="labSave"${have ? ' disabled' : ''}>${have ? 'In my cards' : ic('plus') + 'My cards'}</button>`}`; g.hidden = false; w.classList.add('on');
+  // WebKit can dispatch a keyboard activation before it has scrolled the
+  // focused word into view, especially just after jumping to evidence.
+  if (!e.detail) w.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
   GLW = { ru: word, en: mean, ex: sent, source:w };
   w.setAttribute('aria-controls','lgl');
   g.scrollTop=0;

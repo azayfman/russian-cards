@@ -390,6 +390,19 @@ def read_passages(browser,url):
                 pg.keyboard.press('Escape')
                 assert not pg.locator('#lgl').is_visible()
                 assert word.evaluate('w=>w===document.activeElement')
+                # A keyboard user can scroll away from the focused word before
+                # activating it. Opening the glossary must bring it back.
+                word.evaluate('''w=>{
+                    const pane=document.querySelector('#lbody');
+                    pane.scrollTop=pane.scrollHeight;
+                }''')
+                visible='w=>w.getBoundingClientRect().bottom>document.querySelector("#lbody").getBoundingClientRect().top'
+                assert not word.evaluate(visible)
+                pg.keyboard.press('Space')
+                until(pg,"document.activeElement?.dataset.act==='labSave'")
+                assert word.evaluate(visible)
+                pg.keyboard.press('Escape')
+                assert word.evaluate('w=>w===document.activeElement')
                 word.click()
                 tap(pg,'labSave')
                 assert inspect(pg,'return ST.custom.length===1 && !!ST.custom[0].ex')

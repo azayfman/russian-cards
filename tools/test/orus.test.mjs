@@ -279,16 +279,28 @@ const t0 = performance.now(); deck = await choose(ALLB, ALLC, ALLL, false); cons
 eq(deck.length, IX.total, 'every word is in the deck'); eq(new Set(ids(deck)).size, IX.total, 'once');
 eq(Object.keys(CARDS).length, keys0, 'the course\'s own cards are still not added to');
 or.orRows(); const stats = await import('../../js/stats.js');
+let filtered, cached;
 const time = {
   'load and index every file': tLoad,
-  'deck after a change of choice': ms(() => { S.orSkip = true; deckCards(); }), 'deck again (cached)': ms(() => deckCards()),
+  'deck after a change of choice': ms(() => { S.orSkip = true; filtered = deckCards(); }),
+  'deck again (cached)': ms(() => { cached = deckCards(); }),
   'daily queue': ms(() => srs.reviewQueue()), 'Study screen': ms(() => or.orHome()), 'Cards tab': ms(() => or.orCards()), 'Progress tab': ms(() => stats.renderStats()),
   'start a review': ms(() => session.startSession('review')), 'start multiple choice': (session.closeSession(), ms(() => session.startSession('learn'))), 'start match': (session.closeSession(), ms(() => session.startSession('match'))),
   'start the stress trainer': (session.closeSession(), ms(() => session.startSession('stress'))),
 };
 session.closeSession();
 ok(/of 89863 cards studied|of 89,863 cards studied/.test(node('#v-stats').innerHTML) && /Whole dictionary/.test(node('#v-stats').innerHTML), 'the Progress tab counts the whole dictionary');
-ok(time['daily queue'] < 60 && time['Study screen'] < 120 && time['deck again (cached)'] < 5, 'the Study screen does not walk the deck: ' + JSON.stringify(time));
+// Test cache reuse directly, including the first read after a filter
+// change. Report the first timing as before, but budget the median of five
+// reads so an isolated scheduler or garbage collection pause cannot fail it.
+ok(filtered !== deck && filtered.length < deck.length && cached === filtered, 'changed filters rebuild the deck once');
+const reads = [time['deck again (cached)']];
+while (reads.length < 5) {
+  reads.push(ms(() => { cached = deckCards(); }));
+  ok(cached === filtered, 'unchanged filters reuse the same deck');
+}
+ok(time['daily queue'] < 60 && time['Study screen'] < 120 && reads.sort((a,b)=>a-b)[2] < 5,
+   'the Study screen does not walk the deck: ' + JSON.stringify({time,reads}));
 // a rare word scheduled from its card sheet: its file is noted when the app is put away, so it is read at the next start
 const rare = deck.find(c => c.o[1] > 45000 && c.o[1] < 50000); srs.reschedule(rare.id, 0); eq(S.orUsed, [0], 'not noted yet');
 document.hidden = true; fire('visibilitychange'); document.hidden = false; eq(S.orUsed, [0, rare.ch], 'noted when the app is hidden');
