@@ -58,7 +58,7 @@ function updateHeader() {
   const n=favorites().length;
   $('#favorite-total').textContent=n;
   $('#gallery-liked').setAttribute('aria-label','Favorites '+n);
-  $('#rotation-source').textContent=n?'From '+rotationLabel():'All paintings';
+  $('#rotation-source').textContent=n===1?'Add a second favorite to shuffle':n?'From '+rotationLabel():'All paintings';
   $('#gallery-all').setAttribute('aria-pressed',!state.liked);
   $('#gallery-liked').setAttribute('aria-pressed',state.liked);
   const count=switches.filter(key=>state[key]).length;

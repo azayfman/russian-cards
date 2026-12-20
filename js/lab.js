@@ -12,7 +12,7 @@ import { levels, stage, moveStage, creditTyped, explain, hintKind, studyRule } f
 import { track, undoTrack, lemmaCard, evidence } from './learning.js';
 import { beginStep, answerStep, remaining, sample } from './checkpoint.js';
 import { newCustom, newDeckId } from './browse.js';
-import { sfx, hap, speak, stopSpeak, actx, noRuVoice, voiceInfo, ruVoices } from './audio.js';
+import { sfx, hap, speak, stopSpeak, noRuVoice, voiceInfo, ruVoices } from './audio.js';
 import { addXP, celebQ, streak, grantFreeze, questEvent, checkAch } from './game.js';
 import { noMotion, stressPressed, pendingStart, currentAction, whileLoading, sheet, sheetUpdate, closeSheets, sheetOpen, modal, closeModal, toast, flash, confetti, pulse, sparkAt, tog, seg, sheetHead, confirmTap, leadCols } from './ui.js';
 import { showCeleb, PRAISE, announce, normA } from './session.js';
@@ -338,11 +338,11 @@ function spToggle(auto) {
   if (auto && (!SPOKE || spLimit())) return;      // the first play of a visit needs a tap, and a limited play is never spent for the reader
   if (noRuVoice()) { if (LS?.ex?.lis && !LS.fin) LS.ex.hold=true; spDraw(); if (!auto) { toast('No Russian voice on this device', 'On an iPhone: Settings, Accessibility, Spoken Content, Voices', 'info'); sfx('err'); } return; }
   if (!SP.part) { const lim = spLimit(); if (lim && SP.plays >= lim) { toast(lim === 1 ? 'It plays once only' : 'Both plays are used', 'Answer from what you heard', 'info'); sfx('err'); return; } SP.plays++; SP.paid = true; SP.i = 0; }
-  if (!auto) SPOKE = true; actx(); spRun(SP.i);
+  if (!auto) SPOKE = true; spRun(SP.i);
 }
 // After the answers: one sentence (or the few a question rests on) played on its own.
 async function spOnly(ix) {
-  if (spLimit() || !ix.length || blockedReading()) return; spHalt(); const tok = ++SP.tok; SP.on = true; SP.part = true; actx();
+  if (spLimit() || !ix.length || blockedReading()) return; spHalt(); const tok = ++SP.tok; SP.on = true; SP.part = true;
   SP.failed=false;
   for (const i of ix) {
     SP.i=i; spDraw();
@@ -565,7 +565,7 @@ function earSheet(upd) {
   const what = !plan ? 'There are no listening passages to build an exam from.' : `Put together from passages by ear ${plan.rep ? `you have not heard yet, with ${plan.rep} you heard longest ago where a level has run out` : 'you have not heard yet'}. Each one heard under Passages by ear is one fewer unheard here.`;
   const html = `${sheetHead('Mock listening exam', '')}<p class="note" style="margin:-6px 4px 12px">Passages by ear that climb from level 1 to level ${estName(top)}${nq ? `, ${plural(nq, 'question')}` : ''}. Read the questions, then listen: each passage plays ${twice ? 'twice' : 'once'} with no pausing, and its text stays hidden. No marking until the end. The timer begins after the first successful playback.</p>${formatNote(sv)}
   ${plan && top !== 'x3' ? `<p class="note" style="margin:-4px 4px 12px">No listening passages are written above level ${estName(top)} yet, so ${estName(top)} is the highest level this exam can show.</p>` : ''}
-  ${sv ? `<div class="panel exgo"><b>A listening exam is in progress</b><small>${sv.parts.reduce((a, x) => a + x[3].filter(v => v != null).length, 0)} of ${sv.parts.reduce((a, x) => a + x[3].length, 0)} answered · ${fmtSec(sv.used)} used${sv.limit ? ' of ' + fmtSec(sv.limit) : ''}</small><div class="frow"><button class="btn s" data-act="labExDrop" data-lis="1">Discard it</button><button class="btn p" data-act="labExGo" data-resume="1" data-lis="1"${deaf ? ' disabled' : ''}>${ic('play', 'fill')}Pick it up</button></div></div>` : `<div class="grp">${seg('labExPlays', 'Plays', 'The exam plays each passage twice', [[2, 'Two'], [1, 'One']])}${seg('labExamMin', 'Time limit', 'For thirty questions; it scales with the number of questions', [[45, '45 min'], [60, '60 min'], [90, '90 min'], [0, 'None']])}</div><p class="note" style="margin:10px 4px 0">${what}</p>
+  ${sv ? `<div class="panel exgo"><b>A listening exam is in progress</b><small>${sv.parts.reduce((a, x) => a + x[3].filter(v => v != null).length, 0)} of ${sv.parts.reduce((a, x) => a + x[3].length, 0)} answered · ${fmtSec(sv.used)} used${sv.limit ? ' of ' + fmtSec(sv.limit) : ''}</small><div class="frow"><button class="btn s" data-act="labExDrop" data-lis="1">Discard it</button><button class="btn p" data-act="labExGo" data-resume="1" data-lis="1"${deaf ? ' disabled' : ''}>${ic('play', 'fill')}Pick it up</button></div></div>` : `<div class="grp">${seg('labExPlays', 'Plays', 'Choose how often each passage plays.', [[2, 'Two'], [1, 'One']])}${seg('labExamMin', 'Time limit', 'For thirty questions; it scales with the number of questions', [[45, '45 min'], [60, '60 min'], [90, '90 min'], [0, 'None']])}</div><p class="note" style="margin:10px 4px 0">${what}</p>
   <div class="cta" style="margin:12px 0"><button class="btn p" data-act="labExGo" data-lis="1"${plan && !deaf ? '' : ' disabled'}>${ic('play', 'fill')}Start the exam</button></div>`}
   ${deaf ? '<p class="note" style="margin:12px 4px 0">This device reports no Russian voice, so nothing can be heard. On an iPhone it is added under Settings, Accessibility, Spoken Content, Voices.</p>' : ''}
   ${past.length ? `<div class="mod">Your listening exams</div><div class="grp">${past.slice().reverse().slice(0, 12).map(exRow).join('')}</div>` : ''}`;
@@ -593,7 +593,7 @@ export const labRows = () => [
   seg('labPlays', 'Listening: plays before you answer', 'The exam plays a passage twice', [[0, 'Any number'], [2, 'Two'], [1, 'One']]),
   tog('labSlow', 'Listening: slower speech', 'About four fifths of the usual speed'),
   seg('labExamMin', 'Mock exam: time limit', 'For thirty questions; it scales with the number of questions', [[45, '45 min'], [60, '60 min'], [90, '90 min'], [0, 'None']]),
-  seg('labExPlays', 'Listening exam: plays per passage', 'The exam plays each passage twice', [[2, 'Two'], [1, 'One']]),
+  seg('labExPlays', 'Listening exam: plays per passage', 'Choose how often each passage plays in a new mock exam.', [[2, 'Two'], [1, 'One']]),
   tog('labDict', 'Adaptive: dictation at level 5', 'Dictation tests listening and spelling as well as the grammar point. Off goes from the gap straight to translation'),
 ];
 const SETG = [['Sentence drills', [0, 22, 1, 2, 3, 4, 5, 6, 17, 7]], ['Reading', [8, 9, 10, 11, 12, 13, 14, 15]], ['Listening', [18, 19]], ['Mock exams', [20, 21]], ['This section', [16]]];
@@ -786,7 +786,7 @@ const wordsH = (s, gl) => { const toks = String(s).match(WRE) || []; let i = 0; 
 const kbd = () => keypad('labKb');
 function openSes(mode, extra) {
   stopSpeak(); LS = Object.assign({ mode, pos: 0, cleared: 0, total: 0, right: 0, wrong: 0, score: 0, combo: 0, best: 0, xp: 0, t0: Date.now(), last: Date.now(), missed: new Map(), wrongIds: new Set(), byTag: {}, ans: [], fin: false }, extra);
-  const e = $('#lab'); e.style.height = e.style.top = e.style.bottom = ''; e.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; stressPressed(); actx(); sfx('start');
+  const e = $('#lab'); e.style.height = e.style.top = e.style.bottom = ''; e.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; stressPressed(); sfx('start');
 }
 // A streak or goal celebration waits while 'More' or 'Redo' opens the next round, and shows when that one closes.
 function celebLater() { if (LS) return; if (labBusy()) return setTimeout(celebLater, 300); if (celebQ.length) showCeleb(); }
@@ -928,10 +928,10 @@ function fillDone(val, giveUp) {
   const note = how === 'order' ? `<small>Another accepted order · <span class="ru">${model}</span></small>` : '';
   const hint = !ok && !giveUp && q.assessment ? `<small>${esc(q.assessment.hint)}</small>` : '';
   $('#lfb').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}" id="lres"><b${ok ? ' class="ru"' : ''}>${ok ? ruH(PRAISE[rnd(PRAISE.length)]) : giveUp ? 'Here it is' : form ? 'Target form found · retry the sentence' : 'Not quite'}</b>${hint}${ok ? note : `<span class="ans ru">${model}</span>`}${!ok && !giveUp && !q.choose ? `<small>You wrote: <span class="ru">${mine}</span></small>` : ''}</div>${rule ? `<div class="lrule"><b>${esc(x.tag[1])}</b>${mixH(studyRule(x.tag[0],x.n,x.tag[2]))}${explain(it[4],it[3],x.tag[0],x.n)}</div>` : ''}<button class="chip lsay" data-act="say" data-say="${esc(fullText(it))}" data-tts="1">${ic('speaker')}Hear the sentence</button>`;
-  react(ok, $('.lcard', lbody)); if (S.labSay) setTimeout(() => { if (LS === s && s.cur === q) speak(fullText(it), { force: true, tts: true }); }, S.sfx && S.sfxAnswer !== false ? 380 : 0);      // the sentence waits for the answer sound to ring out
+  react(ok, $('.lcard', lbody)); if (S.labSay && !S.musicMode) setTimeout(() => { if (LS === s && s.cur === q) speak(fullText(it), { force: true, tts: true, automatic: true }); }, S.sfx && S.sfxAnswer !== false ? 380 : 0);      // the sentence waits for the answer sound to ring out
   // A missed sentence comes back later in the round, but only with at least three others in between; near the end it waits in the summary.
   const go = () => { if (LS !== s || s.cur !== q) return; s.go = null; x.tries = (x.tries || 0) + 1; if (!q.gram && S.labRetry && x.tries < 2 && s.q.length - s.pos - 1 >= 3) s.q.splice(Math.min(s.q.length, s.pos + 4 + rnd(3)), 0, Object.assign({}, x, { again: true })); else s.cleared++; s.pos++; showFill(); };
-  if (ok && S.autoAdv && !rule && !S.labSay && !note) { s.timer = setTimeout(go, Math.max(700, S.advMs)); lfoot.innerHTML = ''; }
+  if (ok && S.autoAdv && !rule && (!S.labSay || S.musicMode) && !note) { s.timer = setTimeout(go, Math.max(700, S.advMs)); lfoot.innerHTML = ''; }
   else { s.go = go; lfoot.innerHTML = `<div class="frow">${!ok && !giveUp && !q.choose ? '<button class="btn s" data-act="labOver">I was right</button>' : ''}<button class="btn p" data-act="labCont">Continue</button></div>`; if (!document.activeElement || document.activeElement.id !== 'ltin') try { $('[data-act=labCont]', lfoot).focus({ preventScroll: true }); } catch (e) { } requestAnimationFrame(() => { const r = $('#lfb'); r && r.scrollIntoView({ block: 'nearest', behavior: noMotion() ? 'instant' : 'smooth' }); }); }
 }
 // 'I was right': the answer is scored as a right typed one after all, with its XP, its place in the run and green marking.
@@ -1483,7 +1483,9 @@ export function labOnSet(k) {
   if (k === 'labScope' || k === 'labCur') { if ($('#spc [data-k=labCur]')) scopeSheet(true); }
   if ((k === 'labSrc' || k === 'labLevel') && $('#spc [data-k=labSrc]')) passSheet(true);
   if (k === 'labLLevel' && $('#spc [data-k=labLLevel]')) hearSheet(true);
-  if (k === 'labExPlays' && $('#spc [data-k=labExPlays]') && $('#spc [data-k=labExamMin]')) earSheet(true);
+  // Texts settings has the same two controls. Refresh the exam description
+  // only when the learner is actually on the mock listening exam screen.
+  if (k === 'labExPlays' && $('#spc [data-act=labExGo][data-lis="1"]')) earSheet(true);
   if (k === 'labSched' && S.labSched) { adopt(); persist(); }
   if (k === 'labSlow') { const b = $('#lpsp'); if (b) { b.textContent = S.labSlow ? '0.8×' : '1×'; b.setAttribute('aria-pressed', !!S.labSlow); b.setAttribute('aria-label', b.textContent+' · Slower speech'); } }
   if (k === 'labTimer' && LS && LS.mode === 'deep' && !LS.ex && !LS.fin) { clearInterval(LS.clock); if (S.labTimer) startClock(LS); head(); }

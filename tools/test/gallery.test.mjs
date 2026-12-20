@@ -83,6 +83,28 @@ assert.equal(state.theme, first);
 pickTheme(state, works, '2026-07-02');
 assert.notEqual(state.theme, first);
 assert.ok(liked.includes(state.theme));
+// A manual choice stays on today's wall only with the daily setting.
+state.themePickDay = '2026-07-02';
+state.theme = 'stanczyk';
+pickTheme(state, works, '2026-07-02');
+assert.equal(state.theme, 'stanczyk');
+pickTheme(state, works, '2026-07-03');
+assert.ok(liked.includes(state.theme));
+state.themeRotate = 'open';
+state.themePickDay = '2026-07-03';
+state.theme = 'great-wave';
+state.themeCycle = ['great-wave','starry-night','mona-lisa'];
+pickTheme(state, works, '2026-07-03');
+assert.equal(state.theme, 'starry-night');
+// Stay within the saved favorites, retaining unseen ones for a reconnect.
+const saved=new Set(['stanczyk','great-wave','starry-night']);
+pickTheme(state,works,state.themePickDay,saved);
+assert.equal(state.theme,'great-wave');
+assert.ok(state.themeCycle.includes('mona-lisa'));
+pickTheme(state,works,state.themePickDay,new Set(['stanczyk']));
+assert.equal(state.theme,'great-wave');
+pickTheme(state,works,state.themePickDay);
+assert.equal(state.theme,'mona-lisa');
 state.themeRotate = 'off';
 state.theme = 'stanczyk';
 pickTheme(state);
@@ -91,6 +113,9 @@ assert.equal(state.theme, 'stanczyk');
 // A partial installation must never select unavailable artwork, even from a saved queue.
 setAvail(['stanczyk', 'mona-lisa']);
 assert.equal(galleryWorks().length, 2);
+S.themeFavorites = ['great-wave','mona-lisa'];
+toggleFavorite('mona-lisa');
+assert.deepEqual(S.themeFavorites,['great-wave']);
 state = { theme: 'stanczyk', themeRotate: 'open', themeFavorites: liked, themeCycle: ['great-wave'] };
 pickTheme(state);
 assert.equal(state.theme, 'mona-lisa');

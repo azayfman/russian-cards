@@ -6,7 +6,10 @@ import * as DATA from './data.js';
 
 let AC = null, out = null, sfxBus = null, ambBus = null, revBus = null, speechBus = null, noiseBuf = null, brownBuf = null;
 export function actx() {
+  if (document.hidden || recording) return null;
   try {
+    clearTimeout(idleT);
+    mixSession();
     if (!AC) {
       AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
       const comp = AC.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .18;
@@ -14,28 +17,50 @@ export function actx() {
       sfxBus = AC.createGain(); sfxBus.connect(comp); ambBus = AC.createGain(); ambBus.gain.value = 0; ambBus.connect(comp); speechBus = AC.createGain(); speechBus.connect(comp);
       // Unlock on the gesture. Generate effects only if they will be heard.
       revBus=AC.createGain(); revBus.gain.value=.5;
-      // iOS stops the context for a call, Siri or another app's audio: take it back when the app is in front and wants sound
-      AC.onstatechange = () => { if (AC.state !== 'running' && AC.state !== 'closed' && !document.hidden && !parked && wantsCtx()) AC.resume().catch(() => { }); };
-      applySession();
     }
-    parked = false; if (AC.state !== 'running') AC.resume().catch(() => { });
+    // Only a requested sound can resume the context. Leave other apps
+    // alone when the OS interrupts us or the page comes back into view.
+    if (AC.state !== 'running') waking = AC.resume().catch(() => {});
     return AC;
   } catch (e) { return null; }
 }
-// Interface sounds and soundscapes keep the context open; speech opens it only while it plays.
-const wantsCtx = () => !S.focusMode && !!S.sfx;
-let parked = false, idleT = 0;
-function park() { clearTimeout(idleT); if (AC && AC.state === 'running') { parked = true; AC.suspend().catch(() => { }); } }
-// With every interface sound off, the context (and the 'playback' audio session that pauses other apps' music) is let go
-// a few seconds after the last word was spoken. Never during a session: a resume outside a tap may be refused there.
-function idle() { clearTimeout(idleT); idleT = setTimeout(() => { if (!wantsCtx() && !AMB.kind && !document.body.classList.contains('in-session')) park(); }, 5000); }
+const wantsCtx = () => !S.musicMode && !S.focusMode && S.sfx && !recording;
+let idleT = 0, recording = false, waking;
+function park() {
+  clearTimeout(idleT);
+  if (AC && AC.state !== 'closed' && AC.state !== 'suspended') AC.suspend().catch(() => {});
+}
+function idle() {
+  if (!AC) return;
+  clearTimeout(idleT);
+  idleT = setTimeout(() => {
+    if (!wantsCtx() && !AMB.kind && !curSrc && !cancelTake && !cancelElement) park();
+  }, 1000);
+}
+// Request mixing BEFORE opening an audio graph. Never take the playback
+// category, even when a backup was made with the old silent-switch option.
+function mixSession() {
+  try {
+    const session = navigator.audioSession;
+    if (session && !recording && session.type !== 'ambient') session.type = 'ambient';
+  } catch {} // Not all browsers implement the Audio Session API.
+}
 export function applySession() {
-  try { if (navigator.audioSession) navigator.audioSession.type = S.playSilent && (wantsCtx() || S.tts) ? 'playback' : 'ambient'; } catch (e) { }
+  mixSession();
   if (!wantsCtx()) idle();
+}
+export function recordingSession(on) {
+  recording = on;
+  if (!on) { applySession(); ambience(); return; }
+  stopSpeak();
+  if (AMB.kind) stopAmb(true);
+  try {
+    if (!S.musicMode && navigator.audioSession) navigator.audioSession.type = 'play-and-record';
+  } catch {}
 }
 export const audioReady = () => !!AC && AC.state === 'running';
 // The context is running, or it starts within a moment. A context iOS left interrupted may never answer resume().
-async function running() { const a = actx(); if (!a) return false; if (a.state !== 'running') await Promise.race([a.resume().catch(() => { }), wait(350)]); return a.state === 'running'; }
+async function running() { const a = actx(); if (!a) return false; if (a.state !== 'running') await Promise.race([waking, wait(350)]); return a.state === 'running'; }
 
 // ----- primitives. t is seconds from now.
 const V = () => S.vol * .9;
@@ -149,14 +174,15 @@ const EV = {
   rank: p => { [-5, 0, 4, 7, 12, 16].forEach((s, i) => p.note(semi(p.root, s), i * .095, .8, .6)); p.low(semi(p.root, -12), 0, 1, .8); p.low(semi(p.root, -12), .57, 1, .9); p.note(semi(p.root, 24), .62, .6, 1.4); },
 };
 export function sfx(n, ...a) {
-  if (!S.sfx || S.focusMode) return; if (UI.has(n) && !S.sfxUi) return; if (CELEB.has(n) && !S.sfxCeleb) return; if (KEYS.has(n) && !S.sfxKeys) return;
+  if (!wantsCtx() || document.hidden || !S.vol || !EV[n] || AC?.state === 'interrupted') return;
+  if (UI.has(n) && !S.sfxUi) return; if (CELEB.has(n) && !S.sfxCeleb) return; if (KEYS.has(n) && !S.sfxKeys) return;
   if (!UI.has(n) && !CELEB.has(n) && !KEYS.has(n) && !S.sfxAnswer) return;
-  if (!actx()) return; try { EV[n] && EV[n](pack(), ...a); } catch (e) { }
+  if (!actx()) return; try { EV[n](pack(), ...a); } catch (e) { }
 }
-export function thunder(vol = 1) { if (!S.sfx || !S.ambience || !actx()) return; try { const d = .15 + Math.random() * .5; noise(d, 2.6 + Math.random() * 1.5, { vol: vol * S.ambVol * 2.2, f: 180, sweep: 60, type: 'lowpass', brown: 1, rev: .7, att: .05 }); noise(d, .25, { vol: vol * S.ambVol * .9, f: 1400, sweep: 300, q: .5 }); } catch (e) { } }
+export function thunder(vol = 1) { if (!wantsCtx() || !S.ambience || !S.ambVol || !AMB.kind || document.hidden || !audioReady()) return; try { const d = .15 + Math.random() * .5; noise(d, 2.6 + Math.random() * 1.5, { vol: vol * S.ambVol * 2.2, f: 180, sweep: 60, type: 'lowpass', brown: 1, rev: .7, att: .05 }); noise(d, .25, { vol: vol * S.ambVol * .9, f: 1400, sweep: 300, q: .5 }); } catch (e) { } }
 
 // ----- ambience
-const AMB = { kind: null, nodes: [], timers: [], want: null };
+const AMB = { kind: null, nodes: [], timers: [] };
 function loopNoise(buf, type, f, q, gain) { const s = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = buf; s.loop = true; fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.value = gain; s.connect(fl).connect(g).connect(ambBus); s.start(0, Math.random()); AMB.nodes.push(s, fl, g); return { s, fl, g }; }
 function lfo(param, rate, depth) { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = rate; g.gain.value = depth; o.connect(g).connect(param); o.start(); AMB.nodes.push(o, g); }
 const every = (min, max, fn) => { const tick = () => { if (!AMB.kind) return; try { if (!document.hidden) fn(); } catch (e) { } AMB.timers.push(setTimeout(tick, (min + Math.random() * (max - min)) * 1000)); }; AMB.timers.push(setTimeout(tick, Math.random() * max * 600)); };
@@ -177,35 +203,42 @@ const AMBS = {
   winter: () => { wind(.55, 520); wind(.3, 1300); every(7, 22, () => { const n = 4 + rnd(6); for (let i = 0; i < n; i++) ambTone(3000 + Math.random() * 2400, i * (.11 + Math.random() * .03), .16, .014 + Math.random() * .012); }); },
 };
 export const AMBIENCES = [['theme', 'Follow the painting'], ['candle', 'Candlelit room'], ['fire', 'Fire'], ['wind', 'Wind'], ['storm', 'Storm'], ['sea', 'Sea'], ['night', 'Night crickets'], ['birds', 'Birdsong'], ['hall', 'Great hall'], ['choir', 'Choir'], ['drone', 'Dark drone'], ['winter', 'Winter wind and sleigh bells']];
-let themeAmb = 'wind';
+let themeAmb = 'wind', allowAmbience = false;
 export const setThemeAmb = k => { themeAmb = k; };
 export function ambience() {
-  const want = !S.focusMode && S.sfx && S.ambience && !document.hidden ? (S.ambKind && S.ambKind !== 'theme' ? S.ambKind : themeAmb) : null;
+  const want = allowAmbience && wantsCtx() && S.ambience && S.ambVol && !document.hidden ? (S.ambKind && S.ambKind !== 'theme' ? S.ambKind : themeAmb) : null;
   if (want === AMB.kind && (!AC || !want || Math.abs(ambBus.gain.value - S.ambVol) < .001)) return;
   if (want && !AMBS[want]) { stopAmb(); return; }
   if (!want) { stopAmb(); return; }
-  if (!actx() || AC.state !== 'running') { AMB.want = want; return; }
+  if (!audioReady()) return;
   if (want !== AMB.kind) { stopAmb(true); AMB.kind = want; try { ensureNoise(); AMBS[want](); } catch (e) { } }
   ambBus.gain.cancelScheduledValues(AC.currentTime); ambBus.gain.setTargetAtTime(S.ambVol, AC.currentTime, .6);
 }
 function stopAmb(fast) {
   AMB.kind = null; AMB.timers.forEach(clearTimeout); AMB.timers = []; const ns = AMB.nodes; AMB.nodes = [];
+  if (!ns.length) return;
   if (AC && ambBus) { ambBus.gain.cancelScheduledValues(AC.currentTime); ambBus.gain.setTargetAtTime(0, AC.currentTime, fast ? .05 : .3); }
   setTimeout(() => ns.forEach(n => { try { n.stop && n.stop(); } catch (e) { } try { n.disconnect(); } catch (e) { } }), fast ? 180 : 900);
 }
-// Hidden: the soundscape fades out, then the context is let go so the phone's audio is free. Back in front: resumed if sound is on.
-document.addEventListener('visibilitychange', () => {
-  ambience(); if (document.hidden) { stopSpeak(); clearTimeout(idleT); idleT = setTimeout(() => { if (document.hidden) park(); }, 400); }
-  else if (AC && AC.state !== 'running' && wantsCtx()) { parked = false; AC.resume().then(() => ambience()).catch(() => { }); }
-});
-// The first touch unlocks audio on iOS; start anything that was waiting for it. With every interface sound off, a touch opens nothing.
-function unlock() { if (!wantsCtx()) return; const a = actx(); if (a && a.state !== 'running') a.resume().then(() => ambience()).catch(() => { }); else ambience(); }
-['pointerdown', 'keydown', 'touchend'].forEach(ev => window.addEventListener(ev, unlock, { passive: true, capture: true }));
-// iOS speaks only after speech has once been started inside a tap: a silent utterance in the first tap (or key) opens it for later
-// speech that no tap starts (hands-free, a sentence after a pause).
-let primed = false;
-function primeSpeech() { if (primed || S.localVoiceOnly || !('speechSynthesis' in window)) return; primed = true; try { if (speechSynthesis.speaking || speechSynthesis.pending) return; const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { } }
-['touchend', 'click', 'keydown'].forEach(ev => window.addEventListener(ev, primeSpeech, { passive: true, capture: true }));
+// A saved soundscape starts only with a gesture, never on page load,
+// visibility alone or a statechange from a competing audio app.
+function startAmbience() {
+  if (document.hidden || !wantsCtx() || !S.ambience || !S.ambVol || AMB.kind || AC?.state === 'interrupted') return;
+  allowAmbience = true;
+  const a = actx();
+  if (a && a.state !== 'running') waking.then(ambience).catch(() => {});
+  else ambience();
+}
+window.addEventListener('click', startAmbience);
+window.addEventListener('keydown', startAmbience);
+function leaveAudio() {
+  allowAmbience = false;
+  stopSpeak();
+  if (AMB.kind) stopAmb(true);
+  park();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) leaveAudio(); });
+window.addEventListener('pagehide', leaveAudio);
 
 // ----- speech
 let VOICES = []; const loadVoices = () => { try { VOICES = speechSynthesis.getVoices() || []; } catch (e) { } };
@@ -233,7 +266,7 @@ export function voiceInfo(localOnly=false) {
   return v.name + (v.localService ? ' · on device' : ' · may use the network');
 }
 const bufCache = new Map();
-let curSrc=null, cancelElement=null, cancelVoice=null, cancelTake=null, speakTok=0;
+let curSrc=null, cancelSource=null, cancelElement=null, cancelVoice=null, cancelTake=null, speakTok=0;
 export const playbackSerial=()=>speakTok;
 async function getBuf(url) {
   if (bufCache.has(url)) return bufCache.get(url);
@@ -257,6 +290,7 @@ async function getBuf(url) {
 // promise, so a rapid replay or cancellation releases any pending Blob URL.
 function playElement(url, rate, onstart, timeout) {
   return new Promise((resolve,reject)=>{
+    mixSession();
     const el=new Audio(url);
     let timer, done=false;
     const finish=ok=>{
@@ -285,16 +319,16 @@ const sayEn = t => String(t ?? '').replace(/\u0301/g, '').replace(/\([^)]*\)|\[[
 const sayPassage = t => plain(t).replace(/[()\[\]]/g, ', ').replace(/\s+([,.!?;:])/g, '$1').replace(/,\s*([,.!?;:])/g, '$1').replace(/([!?.…])\s*,/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,]+/, '').trim();
 // Speak Russian (or English) text. Resolves when the audio ends. o: {force, lang, rate, pitch, tts (skip recordings), onstart, max (ms to wait for a long text)}
 export function speak(text, o = {}) {
-  if (!S.tts && !o.force) return Promise.resolve(false);
+  if (document.hidden || recording || (!S.tts && !o.force) || (S.musicMode && (!o.force || o.automatic))) return Promise.resolve(false);
   const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru'), t = isRu ? (o.passage ? sayPassage(text) : sayClean(text)) : sayEn(text); if (!t) return Promise.resolve(false);
   const tok = ++speakTok; stopSpeak(true);
   const urls = isRu && (S.native || o.recordingsOnly) && !o.tts ? recUrls(text) : null;
   if (o.recordingsOnly && !urls) return Promise.resolve(false);
-  if (urls && (actx() || typeof Audio !== 'undefined')) {
+  if (urls) {
     let started = false; const os = { ...o, onstart: () => { if (!started) { started = true; o.onstart && o.onstart(); } } };
     return (async () => {
       try { for (let i = 0; i < urls.length && tok === speakTok; i++) { if (i) await wait(280); if (tok === speakTok) await playRec(urls[i], os, tok); } }       // a pair: a breath between the forms
-      catch (e) { return !o.recordingsOnly && tok === speakTok && tts(t, lang, o); }
+      catch (e) { return !o.recordingsOnly && tok === speakTok && !document.hidden && !recording && tts(t, lang, o); }
       finally { if (AC && !wantsCtx()) idle(); }
       return tok === speakTok && started;
     })();
@@ -305,8 +339,8 @@ export function speak(text, o = {}) {
 // A course-owned URL only. A recording failure stays visible so a learner
 // can choose a device voice without confusing it with the credited speaker.
 export async function replyAudio(n, slow=false) {
-  if (!Number.isInteger(n) || n<1 || n>109) return false;
-  const tok=++speakTok; stopSpeak(true); actx();
+  if (document.hidden || recording || !Number.isInteger(n) || n<1 || n>109) return false;
+  const tok=++speakTok; stopSpeak(true);
   let started=false;
   try {
     await playRec('audio/replies/'+n+'.mp3',{rate:slow ? .75 : 1,onstart(){ started=true; }},tok);
@@ -314,28 +348,86 @@ export async function replyAudio(n, slow=false) {
   } catch { return false; }
   finally { if (AC && !wantsCtx()) idle(); }
 }
-// One recording. Through the audio graph when the context runs; through an <audio> element when it is slowed (that keeps the
-// pitch) or when the context is stuck (iOS leaves it interrupted after a call or Siri, and then a recording would play silently).
+// Slow and fast practice should use the same mixing audio graph as normal
+// speech. Changing a buffer's playbackRate shifts the speaker's pitch.
+// For our short clips use waveform-similarity overlap-add (WSOLA). Find
+// nearby matching cycles on the first channel and align all channels alike.
+export function stretchVoice(ctx, buf, rate) {
+  if (rate === 1) return buf;
+  const sr = buf.sampleRate, hop = Math.round(sr * .018), reach = Math.round(sr * .012);
+  const length = Math.round(buf.length / rate);
+  if (!(rate >= .5 && rate <= 1.5) || !(hop > 0) || Math.min(buf.length,length) < 4*hop) return buf;
+  const result = ctx.createBuffer(buf.numberOfChannels,length,sr);
+  const channels = Array.from({length:buf.numberOfChannels},(_,i)=>
+    [buf.getChannelData(i), result.getChannelData(i)]);
+  const [input,output] = channels[0];
+  for (const [src,dst] of channels) dst.set(src.subarray(0,hop*2));
+  // Search at about 8 kHz, then refine the best offset at full resolution.
+  const stride = Math.max(1,Math.round(sr/8000));
+  for (let at=hop; at+hop<length; at+=hop) {
+    const count = Math.min(2*hop,length-at);
+    const target = Math.min(Math.round(at*rate),buf.length-count);
+    const lo = Math.max(0,target-reach), hi = Math.min(buf.length-count,target+reach);
+    let best=target, score=-Infinity;
+    const search = (from,to,step) => {
+      for (let i=from; i<=to; i+=step) {
+        let dot=0, energy=0;
+        for (let k=0; k<hop; k+=stride) {
+          const a=output[at+k], b=input[i+k];
+          dot+=a*b; energy+=a*a+b*b;
+        }
+        const quality=2*dot/(energy+1e-7) - .08*Math.abs(i-target)/reach;
+        if (quality>score) { score=quality; best=i; }
+      }
+    };
+    search(lo,hi,stride);
+    search(Math.max(lo,best-stride),Math.min(hi,best+stride),1);
+    for (const [src,dst] of channels) {
+      for (let k=0; k<hop; k++) dst[at+k]+=(src[best+k]-dst[at+k])*(k/hop);
+      dst.set(src.subarray(best+hop,best+count),at+hop);
+    }
+  }
+  return result;
+}
 async function playRec(url, o, tok) {
   const rate = o.rate || 1;
-  if (rate === 1 && await running()) {
-    const buf = await getBuf(url); if (tok !== speakTok) return;
+  if (await running()) {
+    const decoded = await getBuf(url);
+    if (tok !== speakTok || recording || document.hidden) return;
+    const buf = stretchVoice(AC, decoded, rate);
     const ok = await new Promise(res => {
-      const s = AC.createBufferSource(), g = AC.createGain(), t0 = AC.currentTime; s.buffer = buf; g.gain.value = 1.15; s.connect(g).connect(speechBus); curSrc = s; s.onended = () => res(true); o.onstart(); s.start();
-      setTimeout(() => { if (curSrc === s && AC.currentTime === t0) { s.onended = null; try { s.stop(); } catch (e) { } res(false); } }, 450);     // the clock never moved: nothing was heard
-      setTimeout(() => res(AC.currentTime - t0 >= buf.duration - .05), (buf.duration + .5) * 1000);
+      const s = AC.createBufferSource(), g = AC.createGain(), t0 = AC.currentTime;
+      let check, timeout;
+      const finish = heard => {
+        if (curSrc !== s) return;
+        curSrc = cancelSource = null;
+        clearTimeout(check); clearTimeout(timeout);
+        s.onended = null;
+        try { s.stop(); s.disconnect(); g.disconnect(); } catch {}
+        res(heard);
+      };
+      s.buffer = buf;
+      g.gain.value = 1.15;
+      s.connect(g).connect(speechBus);
+      curSrc = s; cancelSource = () => finish(false);
+      s.onended = () => finish(true);
+      check = setTimeout(() => { if (AC.currentTime === t0) finish(false); }, 450);
+      timeout = setTimeout(() => finish(AC.currentTime - t0 >= buf.duration - .05), (buf.duration + .5) * 1000);
+      try { s.start(); o.onstart(); } catch { finish(false); }
     });
     if (ok || tok !== speakTok) return;
   }
-  if (tok !== speakTok) return;
-  await playElement(url,rate,o.onstart,9000/Math.min(1,rate));
+  // Some systems leave Web Audio suspended after a phone call. Use the
+  // built-in player only for an actual requested clip when the graph fails.
+  if (tok === speakTok && !document.hidden && !recording) await playElement(url,rate,o.onstart,9000/Math.min(1,rate));
 }
 let curUtt = null;      // Safari drops the end event of an utterance nothing refers to
 function tts(t, lang, o) {
   if (!hasSynth) return Promise.resolve(false);
   return new Promise(res => {
     try {
-      const s = speechSynthesis; if (s.speaking || s.pending) s.cancel(); if (!VOICES.length) loadVoices();
+      mixSession();
+      const s = speechSynthesis; if (!VOICES.length) loadVoices();
       const u = new SpeechSynthesisUtterance(t); u.lang = lang; const isRu = lang.startsWith('ru');
       const en = isRu ? [] : usableVoices(VOICES.filter(v=>/^en/i.test(v.lang)),o.localOnly);
       let v = isRu ? ruVoice(o.localOnly) : en.find(v=>v.default) || en.find(v=>/^en[-_]US/i.test(v.lang)) || en[0], pitch = o.pitch;
@@ -368,8 +460,7 @@ function tts(t, lang, o) {
 export function stopSpeak(keepTok) {
   if (!keepTok) speakTok++;
   cancelVoice?.(); cancelElement?.(); cancelTake?.();
-  try { curSrc?.stop(); } catch {}
-  curSrc=null;
+  cancelSource?.();
 }
 // Decoding a local take can stall without a rejection. A canceled take
 // must release its waiter and never fall back to playback on another card.
@@ -403,6 +494,7 @@ function playTake(a, blob) {
   });
 }
 export async function playBlob(blob) {
+  if (document.hidden || recording) return false;
   const tok=++speakTok;
   stopSpeak(true);
   // Try the audio graph first. If the format is unsupported or the

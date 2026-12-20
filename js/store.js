@@ -5,6 +5,14 @@ import { ownsWriter, staleWriter } from './writer.js';
 // IndexedDB holds the review log, a second copy of the whole state, and the copy kept for Undo (backup.js).
 import { clone, dkey, DAYMS } from './util.js';
 
+// Mobile browsers without ambient audio can take focus for a single
+// button sound. Default to quiet taps there. Older backups' playSilent
+// preference intentionally has no equivalent in the new settings.
+function quietByDefault() {
+  const touch = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)')?.matches;
+  if (!touch) return false;
+  try { return !navigator.audioSession; } catch { return true; }
+}
 export const DEF = {
   // deck
   lessons: [18], types: { v: true, c: false, f: false }, status: 'all', cur: 18, revAll: true, extras: false, news: false, examNews:false, todayScope:'mixed', subs: true, dedupe: true,
@@ -27,7 +35,7 @@ export const DEF = {
   caseMode: 'choose', caseSet: 'auto', numMax: 1000, numKind: 'hear', drillN: 15,
   // sound and feel
   sfx: true, vol: .7, soundPack: 'theme', sfxUi: true, sfxAnswer: true, sfxCeleb: true, sfxKeys: true, reverb: true, ambience: false, ambKind: 'theme', ambVol: .35,
-  tts: true, native: true, autoSpeak: false, rate: .9, voice: '', playSilent: true, haptics: true,
+  tts: true, native: true, autoSpeak: false, rate: .9, voice: '', musicMode: quietByDefault(), haptics: true,
   // motivation
   goal: 30, xp: true, confetti: true, combo: true, celeb: true, quests: true, freeze: true, streakGoalOnly: false, praise: true,
   // hands-free

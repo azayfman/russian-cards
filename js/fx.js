@@ -207,7 +207,7 @@ function dropTex() { const gl = st.gl; try { if (gl && st.tex) gl.deleteTexture(
 function showStill() {
   const s = document.getElementById('bgimg'); if (!interactive || !s || !st.theme) return; s.classList.add('on');
   const id = st.theme.id, src = `themes/${id}/bg.webp`; if (st.stillFor === id) return;
-  loadImg(src).then(() => { if (st.theme && st.theme.id === id) { s.style.backgroundImage = `url(${src})`; st.stillFor = id; } }).catch(() => { });
+  loadImg(src).then(() => { if (st.theme && st.theme.id === id) { s.style.backgroundImage = `url(${src})`; st.stillFor = id; } }).catch(() => { if (st.theme?.id === id) st.failed = true; });
 }
 let stillT = 0;
 export function applyParams() {

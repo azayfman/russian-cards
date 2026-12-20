@@ -79,7 +79,7 @@ export function favorites(settings=S, pool=available()) {
   return pool.filter(t=>saved.has(t.id));
 }
 export function toggleFavorite(id) {
-  const ids=new Set(favorites().map(t=>t.id));
+  const ids=new Set(favorites(S,THEMES).map(t=>t.id));
   if (ids.has(id)) ids.delete(id); else if (available().some(t=>t.id===id)) ids.add(id);
   S.themeFavorites=[...ids];
   S.themeCycle=[];
@@ -91,21 +91,31 @@ export function rotationLabel() {
 }
 // Deal a shuffled set before repeating. The last painting in one pass cannot
 // also open the next pass when there's another choice.
-export function pickTheme(settings=S,pool=available(),day=dkey()) {
+export function pickTheme(settings=S,pool=available(),day=dkey(),saved=null) {
   if (!pool.length) return;
-  const liked=favorites(settings,pool), ids=(liked.length?liked:pool).map(t=>t.id);
   const before=settings.theme;
+  const liked=favorites(settings,pool);
+  // Filter AFTER checking favorites. Going offline must never replace a
+  // favorite with an unrelated painting or consume an unavailable choice.
+  const all=(liked.length?liked:pool).map(t=>t.id);
+  const ids=saved ? all.filter(id=>saved.has(id)) : all;
   if (settings.themeRotate==='daily') {
+    if (!ids.length || (settings.themePickDay===day && pool.some(t=>t.id===before) && (!saved || saved.has(before)))) return;
     const n=Math.floor(Date.parse(day+'T00:00:00Z')/86400000);
     settings.theme=ids[((n%ids.length)+ids.length)%ids.length];
   } else if (settings.themeRotate==='open') {
+    // A manual selection holds for the rest of this visit only.
+    if (!ids.length) return;
     const remaining=Array.isArray(settings.themeCycle)?settings.themeCycle:[];
-    let queue=[...new Set(remaining.filter(id=>ids.includes(id) && id!==before))];
-    if (!queue.length) {
-      queue=shuffle(ids);
-      if (queue.length>1 && queue[0]===before) queue.push(queue.shift());
+    const queue=[...new Set(remaining.filter(id=>all.includes(id) && id!==before))];
+    const next=queue.findIndex(id=>!saved || saved.has(id));
+    if (next>=0) settings.theme=queue.splice(next,1)[0];
+    else {
+      const pass=shuffle(ids);
+      if (pass.length>1 && pass[0]===before) pass.push(pass.shift());
+      settings.theme=pass.shift();
+      queue.push(...pass);
     }
-    settings.theme=queue.shift();
     settings.themeCycle=queue;
   } else if (!pool.some(t=>t.id===before)) settings.theme=pool[0].id;
   if (settings===S && (before!==S.theme || S.themeRotate==='open')) save();

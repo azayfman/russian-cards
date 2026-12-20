@@ -555,7 +555,7 @@ export const OR_ACT = {
   },
   orSkip() { S.orSkip = !S.orSkip; sfx(S.orSkip ? 'on' : 'off'); hap(); deckUpd(); },
   orRetry() { FAILED.clear(); sfx('tap'); const t = $('#orTotal'); if (t && sheetOpen()) t.textContent = fmtN(orCount()) + ' words · Loading…'; ensure(); },
-  orWod() { const c = ORC[WOD.id]; if (!c) return; WOD.open = !WOD.open; speak(c.ru, { force: true }); hap(); const m = $('.wod .m'); if (m) m.textContent = WOD.open ? c.en : 'Tap to see what it means'; },
+  orWod() { const c = ORC[WOD.id]; if (!c) return; WOD.open = !WOD.open; speak(c.ru, { force: true, automatic: true }); hap(); const m = $('.wod .m'); if (m) m.textContent = WOD.open ? c.en : 'Tap to see what it means'; },
   orPreview() { const cs = []; for (const c of deck()) { const s = ST.cards[c.id]; if (!s || (!s.s && !s.su)) { cs.push(c); if (cs.length === 30) break; } } if (!cs.length) { toast('Nothing to study there', '', 'info'); sfx('err'); return; } closeSheets(); startSession('cards', cs, { noSrs: true }); },
   orSort(el) { OB.sort = el.dataset.v; OB.limit = 60; for (const b of document.querySelectorAll('[data-act=orSort]')) b.classList.toggle('on', b === el); sfx('seg'); hap(); orRows(); },
   orMore() { OB.limit += 100; orRows(); },

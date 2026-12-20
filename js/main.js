@@ -8,7 +8,7 @@ import { ST, S, META, setExamDate, DEF, save, flush, setS, logDay, resetSettings
 import { parseBackup, mergeInto, checkRestore, savedProgress, describe, describeHere, hasProgress, fullState, keepUndo, readUndo, undoLast, resetAllProgress } from './backup.js';
 import { D, CARDS, byL, loadData, courseFiles, deckCards, LESSONS, ALL_LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom, loadDict, DICT } from './data.js';
 import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue, weakFirst, lessonQueue } from './srs.js';
-import { sfx, hap, speak, playbackSerial, stopSpeak, actx, ambience, noRuVoice, recUrls } from './audio.js';
+import { sfx, hap, speak, playbackSerial, stopSpeak, ambience, noRuVoice, recUrls } from './audio.js';
 import { useFreezes, streak, celebQ, checkAch } from './game.js';
 import { SES, MODES, hooks, startSession, closeSession, quitSession, finish, flipCard, scrollCard, gradeCard, undo, pick, checkWrite, hint, kbPress, matchTap, blitzAns, testTF, sesMenu, showCeleb, showCur, updStressBtn, afterAnswer, announce, sbody, typeCheck, introNext, undoCore } from './session.js';
 import { DRILLS, prepDrill, prepSentences, stressTap, tileTap, tileBack, genderPick, buildTap, buildBack, recToggle, recPlay, speakGrade } from './drills.js';
@@ -22,7 +22,7 @@ import { THEMES, setAvail } from './themes.js';
 import { pickTheme } from './paintings.js';
 import { themeSheet, artSheet, markActiveTheme, GALLERY_ACT } from './gallery.js';
 import { initFx, startEffects, enableTilt } from './fx.js';
-import { offlineStatus, downloadAll, registerSW, wantMedia, mediaContext, mediaChanged } from './offline.js';
+import { offlineStatus, downloadAll, registerSW, standalone, savedPaintings, reloading, wantMedia, mediaContext, mediaChanged } from './offline.js';
 import { offlineRow, ROOM } from './offline-ui.js';
 import { LAB_ACT, renderLab, labHooks, labOnSet, labBusy, textsReady } from './lab.js';
 import { ICON_ACT, iconApply, iconExport, iconImport, iconClear, iconRestore } from './appicon.js';
@@ -89,8 +89,7 @@ let EXT = '';      // the text the copy fallback holds
 async function doExport(text, filename, title) {
   const bk = /backup/.test(filename);
   try { const f = new File([text], filename, { type: bk ? 'application/json' : /\.ics$/.test(filename) ? 'text/calendar' : 'text/plain' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title }); if (bk) backedUp(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-  const standalone = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-  if (!standalone) try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/octet-stream' })); a.download = filename; document.body.append(a); a.click(); a.remove(); if (bk) backedUp(); toast('Saved', filename, 'check'); return; } catch (e) { }
+  if (!standalone()) try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/octet-stream' })); a.download = filename; document.body.append(a); a.click(); a.remove(); if (bk) backedUp(); toast('Saved', filename, 'check'); return; } catch (e) { }
   const how = /\.ics$/.test(filename) ? 'This browser cannot hand the event to Calendar. Copy the text into a file named reminder.ics and open it, or add a daily event in Calendar yourself.' : 'Copy this text and keep it somewhere safe, such as a note or an email to yourself.';
   EXT = text; const big = text.length > 150000;      // a text box with megabytes in it freezes the page while it is laid out: a big one is only copied or saved
   sheet(`${sheetHead(title)}<p class="note" style="margin:0 0 10px">${how}</p>${big ? `<p class="note" style="margin:0 0 10px">It is large (${(text.length / 1e6).toFixed(1)} million characters), so it is not shown here.</p><a class="btn s full" id="exdl" download="${esc(filename)}">Save it as a file</a>` : '<textarea class="inp" id="exta" style="min-height:220px;font-size:16px;line-height:1.2" readonly></textarea>'}<button class="btn p full" style="margin-top:10px" data-act="copyEx"${bk ? ' data-bk="1"' : ''}>Copy to clipboard</button>`);
@@ -309,6 +308,15 @@ async function startMode(mode, cards, opts) {
 }
 
 // ----- actions
+let preview;
+function stopPreview() {
+  if (!preview) return;
+  clearTimeout(preview.timer);
+  preview.el.querySelector('span').replaceChildren(...preview.old);
+  preview = null;
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopPreview(); });
+window.addEventListener('rc-layer', stopPreview);
 const ACT = {
   errLog() { const t = errText(); sheet(`${sheetHead('Error log')}<p class="note" style="margin:0 0 10px">What went wrong on this phone, newest last. Copy it into a bug report.</p><pre class="panel" style="white-space:pre-wrap;font:12.5px/1.4 var(--fn);-webkit-user-select:text;user-select:text;max-height:50vh;overflow:auto">${esc(t || 'Nothing noted.')}</pre><div class="frow" style="margin-top:10px"><button class="btn s" data-act="errClear">Clear</button><button class="btn p" data-act="errCopy">Copy</button></div>`); },
   errCopy() { try { navigator.clipboard.writeText(errText()).then(() => toast('Copied', '', 'check'), () => toast('It could not be copied', '', 'info')); } catch (e) { } },
@@ -352,7 +360,7 @@ const ACT = {
   },
   dmod(el) { const ls = D.mods[+el.dataset.i][1].filter(n => hasVocab(n)), all = ls.every(n => S.lessons.includes(n)), set = new Set(S.lessons); ls.forEach(n => all ? set.delete(n) : set.add(n)); S.lessons = [...set]; save(); sfx('seg'); hap(); deckUpd(); },
   dtype(el) { S.types[el.dataset.k] = !S.types[el.dataset.k]; save(); sfx(S.types[el.dataset.k] ? 'on' : 'off'); hap(); deckUpd(); }, dstat(el) { S.status = el.dataset.v; save(); sfx('seg'); hap(); deckUpd(); },
-  wod() { const W = wodState(), c = CARDS[W.id]; if (!c) return; W.open = !W.open; speak(c.ru, { force: true }); hap(); $('.wod .m').textContent = W.open ? c.en : 'Tap to see what it means'; },
+  wod() { const W = wodState(), c = CARDS[W.id]; if (!c) return; W.open = !W.open; speak(c.ru, { force: true, automatic: true }); hap(); $('.wod .m').textContent = W.open ? c.en : 'Tap to see what it means'; },
   async say(el) {
     const b=el.closest('.lbig');
     b?.classList.add('playing'); hap();
@@ -452,7 +460,30 @@ const ACT = {
     if (status?.isConnected) status.textContent = played ? 'Voice played. You can adjust it in Settings.' : 'No voice played. ' + hint + ' You can still study.';
     else if (!played && !status) toast('No audio played', hint, 'info');
   },
-  testSounds() { if (S.focusMode) { toast('Focus mode is on', 'It mutes the interface sounds', 'info'); return; } if (!S.sfx) { toast('Sound is off', 'Turn on Sound above', 'info'); return; } if (Date.now() < (ACT.testSounds.until || 0)) return; ACT.testSounds.until = Date.now() + 13 * 520; const seq = ['tap', 'on', 'off', 'flip', 'good', 'easy', 'hard', 'again', 'wrong', 'pop', 'combo', 'ach', 'done']; seq.forEach((n, i) => setTimeout(() => sfx(n, i), i * 520)); },
+  testSounds(el) {
+    if (preview) { stopPreview(); return; }
+    if (S.musicMode || S.focusMode || !S.sfx || !S.vol) {
+      toast('Effects are muted', 'Check Music mode, Focus mode and effects volume in Sound', 'info'); return;
+    }
+    const seq = [
+      ...(S.sfxUi ? ['tap','on','off'] : []),
+      ...(S.sfxKeys ? ['key','del'] : []),
+      ...(S.sfxAnswer ? ['flip','good','easy','hard','again','wrong','pop'] : []),
+      ...(S.sfxCeleb ? ['combo','ach','done'] : [])
+    ];
+    if (!seq.length) { toast('No effects selected', 'Switch on a sound to preview it', 'info'); return; }
+    const old = [...el.querySelector('span').childNodes];
+    preview = {el,old};
+    el.querySelector('span').textContent = 'Stop preview';
+    function next() {
+      if (!preview || preview.el !== el) return;
+      if (!el.isConnected || el.closest('[hidden],[inert],.out') || document.hidden || !seq.length) return stopPreview();
+      const n = seq.shift();
+      sfx(n,3);
+      preview.timer = setTimeout(next,520);
+    }
+    next();
+  },
   audioCredits() { creditsSheet(); },
   priorCheck() {
     const words = priorSample();
@@ -543,13 +574,15 @@ todayHooks.refresh = () => { if (TAB === 'home' && !SES && !labBusy() && !trBusy
 function onSet(k) {
   if (k === 'cur') mediaChanged('lesson');
   if (k === 'theme') mediaChanged('painting');
+  if (k === 'musicMode' && S.musicMode) stopSpeak();
+  if (preview) stopPreview();
   if (k.startsWith('lab')) labOnSet(k);
   if (['ignoreCase','ignorePunct','yoEqual','kbd'].includes(k)) warmAnswers();
   if (SES && !SES.fin && RESTART_KEYS.has(k)) SES.restartOnClose = true;
   if (k === 'focusMode' || k === 'theme' || k === 'accent' || k === 'highContrast') applyTheme(k === 'theme'); applySettings();      // only a new painting reloads its textures
   if (k === 'stress' || k === 'stressTint') updStressBtn(); if (k === 'haptics') hap('ok'); if (k === 'confetti' && S.confetti) confetti(60);
   if (k === 'fxTilt') setTilt(S.fxTilt); if (k === 'ambience' || k === 'sfx') ambience();
-  if (['algo', 'srs', 'fx', 'accent', 'cardStyle', 'theme', 'themeRotate', 'sfx', 'ambience', 'tts', 'localVoiceOnly', 'autoAdv', 'fourBtn', 'focusMode'].includes(k)) { if (refreshSection()) offlineRow(); else if (TAB === 'set' && !sheetOpen()) settingsSearch($('#setq') ? $('#setq').value : ''); }
+  if (['algo', 'srs', 'fx', 'accent', 'cardStyle', 'theme', 'themeRotate', 'musicMode', 'sfx', 'ambience', 'tts', 'localVoiceOnly', 'autoAdv', 'fourBtn', 'focusMode'].includes(k)) { if (refreshSection()) offlineRow(); else if (TAB === 'set' && !sheetOpen()) settingsSearch($('#setq') ? $('#setq').value : ''); }
   if (sheetOpen() && $('#spc [data-act=dq]')) deckUpd();
   if (k === 'dir' && SES && !SES.fin && (SES.mode === 'review' || SES.mode === 'cards')) {
     SES.q.forEach(c => delete c._d);
@@ -562,7 +595,7 @@ function onSet(k) {
 // A repeat on the same setting remains intentional even if changing it
 // replaced the settings group. Compare its identity, not the pressed state.
 const repeatable = new Set(['step','set','prepScope','lesson','dmod','dtype','orTog',
-  'orAllOf','orSkip','trSet','trSec','trSecL','trLes','trDiff','labPickL','labPickAll',
+  'orAllOf','orSkip','testSounds','trSet','trSec','trSecL','trLes','trDiff','labPickL','labPickAll',
   'csusp','cflag','cstar','galleryLayout','artFavorite','padLayout','padDevice']);
 function sameSetting(a,b) {
   const key=b.dataset?.act;
@@ -620,9 +653,9 @@ document.addEventListener('change', e => {
   if (t.id === 'brL') { BR.lesson = t.value; BR.limit = 60; brRows(); } else if (t.id === 'brT') { BR.type = t.value; BR.limit = 60; brRows(); } else if (t.id === 'brS') { BR.status = t.value; BR.limit = 60; brRows(); }
   if (t.id === 'brL' || t.id === 'brT' || t.id === 'brS') filterUpd();
   else if (t.id === 'examdate') { const n = t.dataset.n; setExamDate(n,t.value); sfx('on'); toast(t.value ? 'Test date saved' : 'Test date cleared', t.value ? 'The Study screen counts down to it in the last 30 days' : '', 'calendar'); }
-  else if (t.tagName === 'SELECT' && t.dataset.k) { setS(t.dataset.k, t.dataset.num ? +t.value : t.value); sfx('seg'); onSet(t.dataset.k); if (t.dataset.k === 'voice') ACT.testVoice(); if (t.dataset.k === 'soundPack') sfx('done'); }
+  else if (t.tagName === 'SELECT' && t.dataset.k) { setS(t.dataset.k, t.dataset.num ? +t.value : t.value); sfx('seg'); onSet(t.dataset.k); if (t.dataset.k === 'voice' && !S.musicMode) ACT.testVoice(); if (t.dataset.k === 'soundPack') sfx('done'); }
   else if (t.tagName === 'INPUT' && t.type !== 'range' && t.dataset.k && (t.dataset.k === 'steps' || t.dataset.k === 'relearnSteps')) { const U = { s: 1 / 60, m: 1, h: 60, d: 1440 }, v = t.value.trim().split(/[\s,;]+/).map(x => { const m = /^(\d+(?:\.\d+)?)\s*(s|sec|m|min|h|hr|d|day)?s?$/i.exec(x); return m ? Math.round(+m[1] * U[(m[2] || 'm')[0].toLowerCase()] * 100) / 100 : NaN; }).filter(x => x > 0 && x < 10000).join(' '); if (v) setS(t.dataset.k, v); else toast('Use minutes between spaces', 'For example 1 10, or 1m 10m 1d', 'info'); t.value = S[t.dataset.k]; }
-  else if (t.type === 'range' && t.dataset.k === 'rate') ACT.testVoice(); else if (t.type === 'range' && t.dataset.k === 'vol') sfx('good');
+  else if (t.type === 'range' && t.dataset.k === 'rate' && !S.musicMode) ACT.testVoice(); else if (t.type === 'range' && t.dataset.k === 'vol') sfx('good');
 });
 document.addEventListener('focusin', e => {
   if (SES && e.target.classList?.contains('tin')) {
@@ -685,9 +718,6 @@ function storageNag() {
 }
 
 // ----- boot
-// The painting rotation, saved, so "each launch" does not repeat itself; a painting the learner picked today (ACT.theme sets
-// themePickDay) is left alone until the next day.
-function rotate() { if (S.themePickDay === dkey()) return; const was = S.theme; pickTheme(); if (S.theme !== was) save(); }
 // What went wrong at start, with a way out: a reload, and a backup of what this phone holds.
 function bootFailed(e) {
   window.__rcBoot = 2;
@@ -705,15 +735,15 @@ async function boot() {
   // The paintings this device has. The service worker answers from its cache at once; without it (a first visit) start anyway after
   // a moment, and use the list when it comes.
   const assets = fetch('data/assets.json').then(r => r.ok ? r.json() : null).catch(() => null).then(a => { if (a && a.themes) setAvail(a.themes); if (a && a.ver) window.__VER = a.ver; return a; });
-  const [rs,late,hasTranslation] = await Promise.all([
+  const [rs,late,hasTranslation,saved] = await Promise.all([
     restoreNewer(),
     Promise.race([assets.then(() => false), new Promise(r => setTimeout(r, 700, true))]),
-    translationReady, textsReady
+    translationReady, savedPaintings(), textsReady
   ]);
   if (navigator.serviceWorker && navigator.serviceWorker.controller) fetch('__ver').then(r => r.ok ? r.text() : '').then(v => { if (/^\d{4}\.\d/.test(v)) window.__VER = v; }).catch(() => { });
   try { if (!hasTranslation && rs.how === 'empty' && rs.parts?.tr) trImport(rs.parts.tr, false); } catch (e) { }
-  rotate(); applyTheme(true); applySettings(); iconApply(); iconRestore();
-  if (late) assets.then(a => { if (a && a.themes && !a.themes.includes(currentTheme().id)) { applyTheme(true); applySettings(); } });
+  pickTheme(S,undefined,dkey(),saved); applyTheme(true); applySettings(); iconApply(); iconRestore();
+  if (late) assets.then(a => { if (a && a.themes && !a.themes.includes(currentTheme().id)) { pickTheme(S,undefined,dkey(),saved); applyTheme(true); applySettings(); } });
   try { await loadData(files); } catch (e) { window.__rcBoot = 2; $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
   try { registerSW(toast); } catch (e) { }
   try { await orBoot(); } catch (e) { }
@@ -732,21 +762,36 @@ async function boot() {
   setTimeout(() => { backupNag(); storageNag(); }, 2500);
   // A home-screen app is rarely restarted: it comes back from the background, often on a new day. Bring the screen up to date then.
   // A new day seen while the learner is busy waits until nothing is open; the app also looks once a minute while it stays open.
-  let day = dkey(), calendar = calendarKey(), away = 0;
-  const busy = () => !$('#ses').hidden || labBusy() || trBusy() || sheetOpen() || !$('#modal').hidden || document.body.classList.contains('gaze');
+  let day = dkey(), calendar = calendarKey(), away = null;
+  const studying = () => !$('#ses').hidden || labBusy() || trBusy() || document.body.classList.contains('gaze');
+  const rotate = async () => {
+    const before = S.theme, mode = S.themeRotate;
+    const saved = navigator.onLine === false ? await savedPaintings() : null;
+    if (reloading || document.hidden || studying() || before !== S.theme || mode !== S.themeRotate) return;
+    pickTheme(S,undefined,dkey(),saved);
+    if (before === S.theme) return;
+    applyTheme(); applySettings(); markActiveTheme(); mediaChanged('painting');
+    if ($('#secbody [data-k=themeRotate]')) refreshSection();
+    else if (TAB === 'set' && !sheetOpen()) settingsSearch($('#setq')?.value || '');
+  };
+  const busy = () => studying() || sheetOpen() || !$('#modal').hidden;
   const newDay = () => {
     if (busy()) return false;
     const now = calendarKey(), midnight = calendar !== now;
     calendar = now;
     if (dkey() === day) return midnight && !!Object.keys(S.exams||{}).length;
     day = dkey(); const used = useFreezes(); if (used) celebQ.push({ froze: used, st: streak() });
-    if (S.themeRotate === 'daily') { const was = S.theme; rotate(); if (S.theme !== was) { applyTheme(); applySettings(); } }
+    if (S.themeRotate === 'daily') rotate();
     if (celebQ.length) setTimeout(showCeleb, 600); else setTimeout(backupNag, 1500);
     return true;
   };
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { away = Date.now(); return; }
-    if (newDay() || (!busy() && Date.now() - away > 30e3)) refreshView();
+    const hiddenAt = away; away = null;
+    // Home-screen apps often reuse the same document. A browser tab
+    // switch, a duplicate visible event or an update reload isn't a launch.
+    if (hiddenAt !== null && standalone() && S.themeRotate === 'open' && !studying() && !reloading) rotate();
+    if (newDay() || (hiddenAt !== null && !busy() && Date.now() - hiddenAt > 30e3)) refreshView();
   });
   setInterval(() => { if (!document.hidden && newDay()) refreshView(); }, 60e3);
 }

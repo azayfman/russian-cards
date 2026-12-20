@@ -33,7 +33,7 @@ const drillRec = (c, ok, o = {}) => record(c, ok ? 3 : 1, { srs: false, xp: ok ?
 const nextBtn = (s, c, ok, delay, o = {}) => { const go = () => { if (SES !== s || s.fin) return; s.go = null; advance(c, !ok && S.requeue && (s.tries[c.id] = (s.tries[c.id] || 0) + 1) < 3); }; if (ok && S.autoAdv) { s.timer = setTimeout(go, delay || S.advMs); sfoot.innerHTML = ''; } else { s.go = go; sfoot.innerHTML = `<div class="frow">${o.override ? '<button class="btn s" data-act="override">I was right</button>' : ''}<button class="btn p" data-act="cont">Continue</button></div>`; } };
 const fb = (ok) => { sfx(ok ? 'good' : 'wrong', SES.combo); hap(ok ? 'light' : 'bad'); react(ok); sealFx(ok); };
 // The spoken answer waits until the answer sound has rung out, so the chime or thud does not mask the start of the word.
-const sayAfter = (text, o = {}) => { const s = SES, q = s && s.cur; if (!S.sfx || !S.sfxAnswer) return speak(text, o); setTimeout(() => { if (SES === s && s.cur === q && !s.fin) speak(text, o); }, 380); };
+const sayAfter = (text, o = {}) => { if (S.musicMode) return; const s = SES, q = s && s.cur; if (!S.sfx || !S.sfxAnswer) return speak(text, o); setTimeout(() => { if (SES === s && s.cur === q && !s.fin) speak(text, o); }, 380); };
 // Require a complete play before grading a prompt by ear. A failed device
 // voice changes the exercise explicitly, so it cannot create a listening miss.
 const audioHead = (label, more='') => `<div class="qcard" id="byEar"><div class="qlabel">${label}</div><button class="lbig" data-act="promptPlay" aria-label="Play again">${ic('speaker')}</button><div><button class="chip" data-act="promptPlay" data-rate=".65">Slower</button> ${more}</div><div id="soundStatus" role="status"></div><div id="lrev"></div></div>`;

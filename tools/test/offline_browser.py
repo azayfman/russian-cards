@@ -127,6 +127,19 @@ def run(engine, options, all_media=False):
                 assert latest['ready'],latest
                 verify_media(pg,json.loads((base/'data/assets.json').read_text(encoding='utf-8')))
             assert pg.evaluate("async()=> (await fetch('themes/acrobats/bg.webp')).ok")
+            # The server is off. Emulate the OS offline signal, too, so a
+            # queued favorite missing its full image is deferred on launch.
+            pg.add_init_script("Object.defineProperty(navigator,'onLine',{configurable:true,value:false})")
+            inspect(pg,"""Object.assign(S,{themeRotate:'open',themePickDay:util.dkey(),
+                 themeFavorites:['great-wave','abbey','acrobats'],
+                 themeCycle:['great-wave','abbey','acrobats']});store.save();store.flush()""")
+            for theme in (['great-wave','abbey'] if all_media else ['abbey','acrobats']):
+                pg.reload(wait_until='domcontentloaded')
+                until(pg,f"""window.__rcBoot===2 && document.documentElement.dataset.theme==='{theme}' &&
+                  document.querySelector('#bgimg').style.backgroundImage.includes('{theme}/bg.webp')""")
+            if not all_media:
+                assert inspect(pg,"return S.themeCycle.includes('great-wave')")
+            print('Rotated offline through downloaded favorites',flush=True)
             # Decode a real picture from the offline course after shutting down the server.
             inspect(pg,"se.startSession('cards',[d.CARDS['v:1:дом']])")
             assert not pg.locator('#fc .front .noun-picture').count()

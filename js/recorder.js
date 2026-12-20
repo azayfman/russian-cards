@@ -1,7 +1,7 @@
 // In-memory microphone capture shared by Speak and Try in Russian.
 // A permission request can outlive its card or screen. A late grant only
 // stops its own tracks. It must never release or deliver a newer take.
-import { applySession, stopSpeak } from './audio.js';
+import { recordingSession, stopSpeak } from './audio.js';
 
 let active;
 
@@ -16,12 +16,11 @@ function update(r, state, note, blob=null) {
 
 function release(r) {
   clearTimeout(r.timer);
-  if (active===r) {
-    active=null;
-    applySession();
-  }
+  const current = active===r;
+  if (current) active=null;
   stopTracks(r.stream);
   try { if (r.rec && r.rec.state!=='inactive') r.rec.stop(); } catch {}
+  if (current && r.stream) recordingSession(false);
 }
 
 export function cancelCapture(owner, note) {
@@ -47,6 +46,7 @@ function finish(r) {
   try {
     if (r.rec.state!=='inactive') r.rec.stop();
     stopTracks(r.stream);
+    if (active===r) recordingSession(false);
   } catch {
     if (active===r) cancelCapture(r.owner,'Recording failed. Try again.');
   }
@@ -64,10 +64,10 @@ export async function toggleCapture(owner,seconds,change) {
   const r=active={owner,change};
   update(r,'waiting','Waiting for the microphone…');
   try {
-    try { if (navigator.audioSession) navigator.audioSession.type='play-and-record'; } catch {}
     r.stream=await navigator.mediaDevices.getUserMedia({audio:true});
     if (active!==r) { stopTracks(r.stream); return; }
     if (document.hidden) return leave();
+    recordingSession(true);
     const type=MediaRecorder.isTypeSupported &&
       ['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
     const rec=r.rec=type ? new MediaRecorder(r.stream,{mimeType:type}) : new MediaRecorder(r.stream);

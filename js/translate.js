@@ -11,7 +11,7 @@ import { ownsWriter } from './writer.js';
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, dkey, fmtSec, fmtN, pct, studyDayNumber as dn } from './util.js';
 import { S, META, save, setS, logDay, idbGet, idbSet } from './store.js';
 import { D, CARDS, REV, THEM0, lessonName, lessonLabel, reference } from './data.js';
-import { sfx, hap, speak, stopSpeak, actx } from './audio.js';
+import { sfx, hap, speak, stopSpeak } from './audio.js';
 import { addXP, celebQ, streak, grantFreeze } from './game.js';
 import { sheet, sheetUpdate, closeSheets, sheetOpen, toast, flash, confetti, pulse, sparkAt, tog, sheetHead } from './ui.js';
 import { showCeleb, PRAISE } from './session.js';
@@ -345,7 +345,7 @@ function fit() { const vv = window.visualViewport; if (!vv || !root) return; if 
 if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
 function openSes(extra) {
   ui(); stopSpeak(); TS = Object.assign({ pos: 0, cleared: 0, total: 0, right: 0, wrong: 0, combo: 0, best: 0, xp: 0, t0: Date.now(), last: Date.now(), missed: new Map(), wrongIds: new Set(), fin: false, opts: {} }, extra);
-  root.style.height = root.style.top = root.style.bottom = ''; root.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; stressPressed(); actx(); sfx('start'); fit();
+  root.style.height = root.style.top = root.style.bottom = ''; root.hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; stressPressed(); sfx('start'); fit();
 }
 // next: another round follows at once ("Again", "Missed only"). A streak earned in this one is then shown when that one ends:
 // shown now, it would cover the new round and take the keys meant for its first answer.
@@ -409,7 +409,7 @@ function mark(val, giveUp) {
   s.go = go; foot.innerHTML = `<div class="frow">${!ok && !giveUp ? '<button class="btn s" data-act="trOver">I was right</button>' : ''}<button class="btn p" data-act="trCont">Continue</button></div>`;
   try { $('[data-act=trCont]', foot).focus({ preventScroll: true }); } catch (e) { }
   requestAnimationFrame(() => { const r = $('#trres'); r && r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
-  react(ok, $('.trcard', body)); if (S.labSay) setTimeout(() => { if (TS === s && s.cur === q) speak(it[2], { force: true, tts: true }); }, S.sfx && S.sfxAnswer !== false ? 380 : 0);      // the sentence waits for the answer sound to ring out
+  react(ok, $('.trcard', body)); if (S.labSay && !S.musicMode) setTimeout(() => { if (TS === s && s.cur === q) speak(it[2], { force: true, tts: true, automatic: true }); }, S.sfx && S.sfxAnswer !== false ? 380 : 0);      // the sentence waits for the answer sound to ring out
   if (!ru && (S.trRule === 'always' || (S.trRule === 'wrong' && !ok))) ruleFor(x.n, x.sec[0]).then(r => { const e = $('#trrule'); if (r && e && TS === s && s.cur === q) e.innerHTML = `<div class="lrule"><b>${esc(r[0])}</b>${mixH(r[1])}</div>`; }).catch(() => { });
 }
 // "I was right": the answer counts as correct, and is kept so that the same answer is accepted for this sentence from now on.

@@ -522,8 +522,8 @@ def voice_guard(browser,url):
         tap(pg,'labOwnGo')
         tap(pg,'labPlay')
         assert 'No on-device' in pg.locator('#lplt').inner_text()
-        # iOS priming may speak one silent space after local-only turns off.
-        assert pg.evaluate("utterances.every(t=>!t.trim())")
+        # Turning off local-only must not submit any utterance, even a silent one.
+        assert pg.evaluate("utterances.length===0")
         pg.evaluate("calls=[];utterances=[]")
         tap(pg,'labOwn')
         assert pg.locator('#ownt').input_value()==draft

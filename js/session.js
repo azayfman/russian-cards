@@ -11,7 +11,7 @@ import { SRC, cardVersion } from './data.js';
 import { evidence, pairKey, track, undoTrack, skillFor, selfRatedDrill, lemmaCard } from './learning.js';
 import { answerStep, sample, holdStep } from './checkpoint.js';
 import { matchStatus, longInterval, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown, restoreCard, newLeft, bringBack, reschedule } from './srs.js';
-import { sfx, hap, speak, stopSpeak, actx, noRuVoice, hasNative } from './audio.js';
+import { sfx, hap, speak, stopSpeak, noRuVoice, hasNative } from './audio.js';
 import { addXP, celebQ, streak, checkAch, questEvent, RANKS, insignia, grantFreeze, rankOf, studiedToday } from './game.js';
 import { SACT, stressPressed, toast, sheet, closeSheet, modal, closeModal, flash, noMotion, confetti, pulse, burst, sparkAt, tog, seg, sheetHead, dropSheetHandler, lightning } from './ui.js';
 
@@ -77,7 +77,7 @@ export function startSession(mode, cards, opts = {}) {
   if (SRC.or) SES.pool = SRC.or.pool(SES.q, SES.pool);      // Dictionary words: wrong choices from words about as common (js/orus.js)
   META.tot.modes = Object.assign({}, META.tot.modes, { [mode === 'review' ? 'cards' : mode]: 1 });
   { const e = $('#ses'); e.style.height = e.style.top = e.style.bottom = ''; }
-  $('#ses').hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#combo').hidden = true; updStressBtn(); actx();
+  $('#ses').hidden = false; document.body.classList.add('in-session'); document.body.style.overflow = 'hidden'; $('#combo').hidden = true; updStressBtn();
   sfx('start'); if (mode !== 'test' && S.timebox > 0) SES.boxEnd = Date.now() + S.timebox * 60000;
   const tip = { match: ['Tap a Russian tile, then its meaning', 'Each mismatch adds a second'], stress: ['Tap the stressed vowel', 'Listen afterwards to hear it'] }[mode];
   if (tip && !META.seenTips[mode]) {
@@ -459,31 +459,32 @@ MODES.review = MODES.cards = {
 };
 
 // ----- hands-free
-let PRIMED = false;
 // The screen wake lock: taken while hands-free plays, given back on pause, at the end and in the background (the browser drops it there anyway).
 function wakeOn(s) { if (s.wake || s.waking) return; try { if (!navigator.wakeLock) return; s.waking = true; navigator.wakeLock.request('screen').then(w => { s.waking = false; if (SES === s && s.playing && !document.hidden) { s.wake = w; } else w.release(); }).catch(() => { s.waking = false; }); } catch (e) { s.waking = false; } }
 function wakeOff(s) { try { s.wake && s.wake.release(); } catch (e) { } s.wake = null; }
 // Headset and lock-screen buttons, where the system offers them for a web app: play, pause, next and previous press the footer's own buttons.
 function hfMedia(s, on) {
+  if (on ? S.musicMode : !s.ownsMedia) return;
   const ms = typeof navigator !== 'undefined' && navigator.mediaSession; if (!ms || !ms.setActionHandler) return;
+  s.ownsMedia = on;
+  if (!on) try { ms.metadata = null; } catch {}
   const tap = (a, when) => () => { if (SES !== s || s.fin || (when != null && s.playing !== when)) return; const b = sfoot.querySelector && sfoot.querySelector('[data-act=' + a + ']'); b && b.click && b.click(); };
   const H = { play: tap('hfPlay', false), pause: tap('hfPlay', true), nexttrack: tap('hfNext'), previoustrack: tap('hfPrev') };
   for (const k in H) try { ms.setActionHandler(k, on ? H[k] : null); } catch (e) { }
   try { ms.playbackState = on ? (s.playing ? 'playing' : 'paused') : 'none'; } catch (e) { }
 }
 MODES.auto = {
-  // iOS plays speech only after one speak() inside a tap: the Play tap that starts hands-free makes that call, silently, once.
-  start() { SES.playing = true; hfMedia(SES, true); if (!PRIMED && !S.localVoiceOnly) try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); PRIMED = true; } catch (e) { } },
+  start() { SES.playing = true; hfMedia(SES, true); },
   show(c) {
     const s = SES, tk = ++s.tok; s.flipped = false; sbody.innerHTML = cardHtml(c, false); const rs = s.ruSide;
     sfoot.innerHTML = `<div class="frow"><button class="ibtn" data-act="hfPrev" aria-label="Previous">${ic('prev')}</button><button class="btn p" data-act="hfPlay">${s.playing ? ic('pause') + 'Pause' : ic('play', 'fill') + 'Play'}</button><button class="ibtn" data-act="hfNext" aria-label="Next">${ic('next')}</button></div>`;
-    try { navigator.mediaSession.playbackState = s.playing ? 'playing' : 'paused'; if (typeof MediaMetadata === 'function') navigator.mediaSession.metadata = new MediaMetadata({ title: plain(ruOf(c)), artist: c.en }); } catch (e) { }
+    if (s.ownsMedia) try { navigator.mediaSession.playbackState = s.playing ? 'playing' : 'paused'; if (typeof MediaMetadata === 'function') navigator.mediaSession.metadata = new MediaMetadata({ title: plain(ruOf(c)), artist: c.en }); } catch (e) { }
     if (!s.playing) { wakeOff(s); return; } wakeOn(s); s.last = Date.now(); const live = () => SES === s && s.tok === tk && s.playing;      // the screen stays lit only while it plays
     const ru = async () => { for (let i = 0; i < Math.max(1, S.hfRepeat); i++) { if (!live()) return; await speak(sayOf(c), { force: true }); if (i < S.hfRepeat - 1) await wait(500); } };
     const en = () => S.hfEn && live() ? speak(c.en.replace(/\([^)]*\)/g, ''), { lang: 'en-US', rate: 1.1, force: true }) : null;
     // a verb table's back reads its forms («я чита́ю, ты чита́ешь…»), then the meaning
     const side = async k => { if (k === 'back' && c.t === 'c') { if (live()) await speak(c.vb.np.map((f, i) => f ? PSAY[i] + ' ' + f : '').filter(Boolean).join(', '), { force: true, tts: true }); await en(); return; } if ((rs === 'front') === (k === 'front')) await ru(); else await en(); };
-    (async () => { await wait(250); if (!live()) return; await side('front'); if (!live()) return; await wait(S.hfFront * 1000); if (!live()) return; flipCard(); await side('back'); if (!live()) return; await wait(S.hfBack * 1000); if (!live()) return; tick(); s.cleared++; s.pos++; if (S.hfLoop && s.pos >= s.q.length) { s.pos = 0; s.cleared = 0; if (S.order !== 'book') s.q = shuffle(s.q); } showCur(); })();      // listening time is study time; nothing is scheduled. A loop comes round in a new order
+    (async () => { if (!live()) return; await side('front'); if (!live()) return; await wait(S.hfFront * 1000); if (!live()) return; flipCard(); await side('back'); if (!live()) return; await wait(S.hfBack * 1000); if (!live()) return; tick(); s.cleared++; s.pos++; if (S.hfLoop && s.pos >= s.q.length) { s.pos = 0; s.cleared = 0; if (S.order !== 'book') s.q = shuffle(s.q); } showCur(); })();      // listening time is study time; nothing is scheduled. A loop comes round in a new order
   }
 };
 

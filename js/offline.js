@@ -11,14 +11,30 @@ async function manifest() {
 const notify = () => window.dispatchEvent(new CustomEvent('rc-offline-status'));
 // The browser stores download choices locally. They do not travel with a
 // backup to a phone with different storage or mobile data restrictions.
-const standalone = () => navigator.standalone === true || !window.matchMedia || matchMedia('(display-mode: standalone)').matches;
+export const standalone = () => navigator.standalone === true || !!window.matchMedia?.('(display-mode: standalone)')?.matches;
+// Only a full painting can replace the current background offline. A
+// thumbnail alone may have been cached just by browsing the gallery.
+export async function savedPaintings() {
+  if (navigator.onLine !== false || !supported() || !navigator.serviceWorker.controller) return null;
+  try {
+    const cache=await caches.open(ASSETS);
+    const base=new URL('themes/',document.baseURI).href;
+    const ids=new Set();
+    for (const {url} of await cache.keys()) {
+      if (!url.startsWith(base)) continue;
+      const match=/^([^/]+)\/bg\.webp$/.exec(url.slice(base.length));
+      if (match) ids.add(match[1]);
+    }
+    return ids;
+  } catch { return null; }
+}
 export const mediaContext = { current:()=>({}) };
 export function mediaChoice() {
   try {
     const old=localStorage.getItem('rc-media');
     if (old==='1') return 'audio:gallery';
     if (/^(none|lesson|audio):(none|painting|favorites|gallery)$/.test(old)) return old;
-    return standalone()?'audio:painting':'none:none';
+    return (!window.matchMedia || standalone())?'audio:painting':'none:none';
   } catch { return typeof localStorage==='undefined' && !window.matchMedia ? 'audio:gallery' : 'none:none'; }
 }
 export const autoMedia = () => mediaChoice()!=='none:none';
@@ -57,6 +73,7 @@ export function mediaChanged(kind) {
     window.dispatchEvent(new Event('rc-media-change'));
 }
 
+export let reloading = false;
 export function registerSW(toast) {
   if (!supported()) return;
   const sw = navigator.serviceWorker, had = !!sw.controller;
@@ -122,6 +139,7 @@ export function registerSW(toast) {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { hiddenAt = Date.now(); return; }
     if (pending && idle() && Date.now() - hiddenAt > 30000) {
+      reloading = true;
       const w = registration && registration.waiting;
       if (w) { asked = true; w.postMessage('rc-skip'); setTimeout(() => { if (asked) reload(); }, 4000); } else reload();
       return;

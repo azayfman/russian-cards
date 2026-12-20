@@ -800,6 +800,150 @@ def paintings(browser,url):
         return 'Gallery search, favorite, layout, filters, full screen, reduced motion, reload, WebGL='+str(gl)
 
 
+def music(browser, url):
+    with profile(browser,url) as pg:
+        # An older install/backup enabled an exclusive category by default.
+        inspect(pg,"""Object.assign(S,{playSilent:true,sfx:true,sfxUi:true,tts:true,ambience:false});
+          delete S.musicMode; store.save();store.flush()""")
+        pg.add_init_script("""(()=>{
+          const log=window.soundLog={types:[],contexts:[],resumes:0,utterances:[],keys:[]};
+          let type='auto';
+          Object.defineProperty(navigator,'audioSession',{value:{
+            get type(){return type},set type(v){type=v;log.types.push(v)}
+          }});
+          Object.defineProperty(navigator,'mediaSession',{value:{
+            setActionHandler(k){log.keys.push(k)}, set playbackState(v){log.keys.push(v)}
+          }});
+          const Native=window.AudioContext;
+          const Media=window.Audio;
+          window.Audio=class extends Media { constructor(url){super(url);log.elements=(log.elements||0)+1} };
+          window.AudioContext=class extends Native {
+            constructor(opts){super(opts);log.contexts.push(type);window.lastAudio=this}
+            resume(){log.resumes++;return super.resume()}
+          };
+          Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class {constructor(t){this.text=t}}});
+          Object.defineProperty(window,'speechSynthesis',{value:{
+            getVoices:()=>[{lang:'ru-RU',localService:true,name:'Offline'}],addEventListener(){},cancel(){},
+            speak(u){log.utterances.push(u.text);u.onstart?.();setTimeout(()=>u.onend?.(),10)}
+          }});
+        })()""")
+        # A separate document plays a real looping stream. This checks
+        # browser playback and our API calls, not native OS audio focus.
+        other=pg.context.new_page()
+        other.set_content(f"""<audio loop src="{url}audio/replies/18.mp3"></audio>
+          <button onclick="document.querySelector('audio').play()">Play</button>""")
+        other.evaluate("""()=>{
+          const a=window.song=document.querySelector('audio');
+          window.pauses=window.progress=0;
+          a.onpause=()=>pauses++;
+          a.ontimeupdate=()=>progress++;
+        }""")
+        other.locator('button').click()
+        until(other,"!song.paused && progress>0")
+        pg.bring_to_front()
+        pg.reload(wait_until='domcontentloaded')
+        pg.locator('#tabs [data-act=tab]').first.wait_for()
+        assert inspect(pg,"return !('playSilent' in S) && !S.musicMode && S.sfx && S.tts")
+        assert pg.evaluate("soundLog.types.join()==='ambient' && !soundLog.contexts.length"),pg.evaluate('soundLog')
+        pg.keyboard.press('Shift')
+        pg.locator('h1').first.click()
+        assert pg.evaluate("!soundLog.contexts.length && !soundLog.utterances.length")
+        tab(pg,'set')
+        pg.locator('[data-act=setSec][data-i="8"]').click()
+        until(pg,"lastAudio.state==='running'")
+        assert pg.evaluate("soundLog.contexts.join()==='ambient' && !soundLog.utterances.length")
+        count=pg.evaluate("""async()=>{
+          await lastAudio.suspend();
+          const before=soundLog.resumes;
+          for(const hidden of [true,false]){
+            Object.defineProperty(document,'hidden',{configurable:true,value:hidden});
+            document.dispatchEvent(new Event('visibilitychange'));
+          }
+          return before;
+        }""")
+        pg.wait_for_timeout(180)
+        assert pg.evaluate("lastAudio.state==='suspended'") and pg.evaluate('soundLog.resumes') == count
+        pg.locator('#secbody [data-k=musicMode]').click()
+        key(pg,'closeSheet')
+        tab(pg,'home')
+        key(pg,'wod')
+        inspect(pg,"""Object.assign(S,{autoSpeak:true,native:false});se.startSession('cards',d.byL[18].slice(0,2))""")
+        pg.locator('#fc').click()
+        assert inspect(pg,"return S.musicMode && S.sfx && S.autoSpeak")
+        assert pg.evaluate("lastAudio.state==='suspended' && !soundLog.utterances.length")
+        # Explicit pronunciation and listening still work in quiet mode.
+        key(pg,'say')
+        until(pg,"soundLog.utterances.some(t=>t.trim())")
+        assert inspect(pg,"""se.closeSession();
+            const a=await import('./js/audio.js');
+            for (const rate of [1,.65,1.25]) if (!await a.speak('а́вгуст',{force:true,rate,recordingsOnly:true})) return false;
+            return true""")
+        inspect(pg,"se.startSession('auto',d.byL[18].slice(0,2))")
+        until(pg,"soundLog.utterances.length>1")
+        inspect(pg,"se.closeSession();store.flush()")
+        log=pg.evaluate('soundLog')
+        assert not log.get('elements'),log
+        assert not log['keys'] and all(t.strip() for t in log['utterances']),log
+        assert log['types']==['ambient'] and set(log['contexts'])=={'ambient'},log
+        assert other.evaluate("!song.paused && !pauses && progress>3")
+        pg.reload(wait_until='domcontentloaded')
+        pg.locator('#tabs [data-act=tab]').first.wait_for()
+        assert inspect(pg,"return S.musicMode")
+        tab(pg,'set')
+        assert pg.evaluate("!soundLog.contexts.length && !soundLog.utterances.length")
+        assert other.evaluate("!song.paused && !pauses")
+        other.close()
+        return 'Existing install, ambient before sound, no silent speech or forced resume, Music mode, explicit speech and concurrent stream'
+
+
+def launch_rotation(browser, url):
+    with profile(browser,url) as pg:
+        def current(expected):
+            until(pg, f"""window.__rcBoot===2 && document.documentElement.dataset.theme==='{expected}' &&
+                  document.querySelector('#bgimg').style.backgroundImage.includes('{expected}/bg.webp')""")
+            assert inspect(pg,"return S.theme") == expected
+
+        def resume():
+            pg.evaluate("""() => {
+              for (const hidden of [true,false,false]) {
+                Object.defineProperty(document,'hidden',{configurable:true,value:hidden});
+                document.dispatchEvent(new Event('visibilitychange'));
+              }
+            }""")
+
+        key(pg,'themes')
+        for theme in ['great-wave','abbey']:
+            pg.locator('#gallery-search').fill('great wave' if theme=='great-wave' else theme)
+            pg.locator(f'#gallery-wall [data-act=artFavorite][data-id={theme}]').click()
+        pg.locator('select[data-k=themeRotate]').select_option('open')
+        pg.locator('#gallery-wall [data-act=theme][data-id=abbey]').click()
+        current('abbey')
+        assert inspect(pg,"return S.themeRotate==='open' && S.themePickDay===util.dkey() && S.themeFavorites.length===2")
+        for theme in ['great-wave','abbey','great-wave']:
+            pg.reload(wait_until='domcontentloaded')
+            current(theme)
+        resume() # An ordinary browser tab going in and out of the background.
+        current('great-wave')
+        pg.evaluate("Object.defineProperty(navigator,'standalone',{configurable:true,value:true})")
+        resume()
+        current('abbey')
+        key(pg,'themes')
+        resume()
+        current('great-wave')
+        assert pg.locator('#gallery-wall [data-act=theme][data-id=great-wave]').get_attribute('aria-pressed')=='true'
+        pg.locator('select[data-k=themeRotate]').select_option('daily')
+        pg.locator('#gallery-search').fill('abbey')
+        pg.locator('#gallery-wall [data-act=theme][data-id=abbey]').click()
+        pg.reload(wait_until='domcontentloaded')
+        current('abbey')
+        inspect(pg,"S.themeRotate='open'; se.startSession('review',d.byL[18].slice(0,3))")
+        pg.locator('#ses').wait_for()
+        pg.evaluate("Object.defineProperty(navigator,'standalone',{configurable:true,value:true})")
+        resume()
+        current('abbey')
+        return 'Manual favorite, repeated launches, ordinary tab, home-screen resume, gallery, daily hold and study session'
+
+
 def sync_devices(browser,url):
     # All device exchange is in memory. Also block the external endpoint in
     # the test profile so even a regression in the mock cannot send a request.
@@ -958,9 +1102,9 @@ def main():
         exam_plans, exam_menu, voice_guard, text_tools,
         read_passages, translate_tools, dictionary, drill_controls,
         model_controls, answers, find_course, card_list, personal_cards,
-        sync_devices, recovery_buttons, paintings, examples,
+        sync_devices, recovery_buttons, paintings, launch_rotation, examples,
         setup, slow_start, reply_recovery, translation, forward_mock,
-        failed_recording, speech, voice_fallback, review,
+        failed_recording, speech, music, voice_fallback, review,
         recorded_test, comparison,
     )
     if args.only and set(args.only)-{x.__name__ for x in cases}:
