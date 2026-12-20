@@ -93,7 +93,9 @@ globalThis.AudioContext=class extends EventTarget {
     return {...node(),stop(){},start(){
       starts.push(category);
       if (failure==='stuck') return;
-      queueMicrotask(()=>{ctx.currentTime+=this.buffer.duration;this.onended?.();});
+      const end=()=>{ctx.currentTime+=this.buffer.duration;this.onended?.();};
+      if (failure==='slow-start') setTimeout(end,980);
+      else queueMicrotask(end);
     }};
   }
   decodeAudioData(bytes,ok,bad) {
@@ -247,6 +249,9 @@ release();
 await delay(0);
 assert.equal(tones.length,beforeCall+1,'A pending resume must not play stale effects');
 const stuck=contexts.at(-1);
+failure='slow-start';
+assert.equal(await a.speak('дом'),true,'A cold output device can take longer than the word to start');
+assert.equal(stuck,contexts.at(-1));
 failure='stuck';
 assert.equal(await a.speak('дом'),false,'A stalled clock cannot count as heard');
 failure='';

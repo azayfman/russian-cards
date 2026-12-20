@@ -538,11 +538,11 @@ async function playRec(clip, rate, onstart, tok) {
     const buf = stretchVoice(ctx, decoded, rate);
     return await new Promise(res => {
       const s = ctx.createBufferSource(), g = ctx.createGain(), t0 = ctx.currentTime;
-      let check, timeout;
+      let check, lastTime = t0;
       const finish = heard => {
         if (curSrc !== s) return;
         curSrc = cancelSource = null;
-        clearTimeout(check); clearTimeout(timeout);
+        clearTimeout(check);
         s.onended = null;
         try { s.stop(); s.disconnect(); g.disconnect(); } catch {}
         res(heard);
@@ -552,18 +552,27 @@ async function playRec(clip, rate, onstart, tok) {
       s.connect(g).connect(speechBus);
       curSrc = s; cancelSource = () => finish(false);
       s.onended = () => finish(true);
-      // After a call a context can report "running" with a frozen clock.
-      // Retire it without retrying playback. The next tap can open a new one.
-      check = setTimeout(() => {
-        if (ctx.currentTime !== t0 || curSrc !== s || ctx !== AC) return;
+      // Hardware can take a moment to start even after the context says
+      // "running". Use the audio clock to confirm progress. A genuinely
+      // frozen graph after a call should be replaced on the next tap.
+      const watch = () => {
+        if (curSrc !== s || ctx !== AC) return;
+        if (!audioReady() || document.hidden || sessionInterrupted()) return finish(false);
+        const now = ctx.currentTime;
+        if (now - t0 >= buf.duration) return finish(true); // Missing ended event.
+        if (now > lastTime) {
+          lastTime = now;
+          check = setTimeout(watch, 2000);
+          return;
+        }
         finish(false);
         discardEffects();
         if (AMB.kind) stopAmb(true);
         ctx.removeEventListener?.('statechange', interrupted);
         AC = null;
         try { ctx.close().catch(() => {}); } catch {}
-      }, 450);
-      timeout = setTimeout(() => finish(ctx.currentTime - t0 >= buf.duration - .05), (buf.duration + .5) * 1000);
+      };
+      check = setTimeout(watch, 2000);
       try { s.start(); onstart?.(); } catch { finish(false); }
     });
   } finally {
