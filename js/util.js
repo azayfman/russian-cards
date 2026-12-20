@@ -13,6 +13,16 @@ export const uid = () => Date.now().toString(36) + (uidN++ % 46656).toString(36)
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 export const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
 
+// Setting the Audio Session category is a request. Some mobile browsers
+// expose the API but reject or silently ignore categories they don't support.
+export function mixAudioSession() {
+  try {
+    const session = navigator.audioSession;
+    if (session && session.type !== 'ambient') session.type = 'ambient';
+    return session?.type === 'ambient';
+  } catch { return false; }
+}
+
 // Class tests follow the local calendar. Reviews, streaks and the study log
 // roll over at 04:00 local time, even on a day the clocks change.
 export const DAYMS = 864e5, ACU = '́';

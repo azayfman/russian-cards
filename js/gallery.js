@@ -38,14 +38,14 @@ function choices(key,name,items) {
 }
 function current() {
   const t=currentTheme();
-  return `<button class="art-details" data-act="art" aria-label="About this painting, ${esc(t.name)}">${image(t)}
-    <span><b>${esc(t.name)}</b><small>${esc(label(t))}</small></span>${ic('info')}</button>
+  return `<button class="art-details" data-act="art" aria-description="About this painting" title="About this painting">${image(t)}
+    <span><b>${esc(t.name)}</b> <small>${esc(label(t))}</small></span>${ic('info')}</button>
     <button class="art-look" data-act="gaze" aria-label="View painting full screen">${ic('eye')}</button>`;
 }
 function card(t,saved) {
   const caption=esc(t.name), active=S.theme===t.id;
   return `<div class="art-piece">
-    <button class="tcard" data-act="theme" data-id="${t.id}" aria-pressed="${active}" aria-label="${caption} ${esc(label(t))}" title="${caption} · ${esc(label(t))}">
+    <button class="tcard" data-act="theme" data-id="${t.id}" aria-pressed="${active}" title="${caption} · ${esc(label(t))}">
       <span class="art-frame">${image(t)}<i>${ic('check')}</i></span>
       <span class="art-label"><b>${caption}</b><small>${esc(S.galleryView==='list'?label(t):compactLabel(t))}</small><small class="art-style">${esc(t.style)}</small></span>
     </button>${heart(t,saved.has(t.id))}</div>`;
@@ -64,6 +64,7 @@ function updateHeader() {
   const count=switches.filter(key=>state[key]).length;
   const f=$('#art-filters');
   f.setAttribute('aria-expanded',state.filters);
+  f.setAttribute('aria-label',count ? 'Filters and sorting, '+count+' active' : 'Filters and sorting');
   f.classList.toggle('active',!!count);
   $('#filter-count').textContent=count||'';
   $('#gallery-controls').hidden=!state.filters;
@@ -97,7 +98,7 @@ export function themeSheet(onClose) {
   sheet(`<div id="gallery">${sheetHead('Paintings','Done')}
     <div id="art-current">${current()}</div>
     <div class="art-rotation"><span>Change painting<small id="rotation-source"></small></span>
-      <select class="inp" aria-label="Change painting" data-k="themeRotate">
+      <select class="inp" aria-label="Change painting" aria-describedby="rotation-source" data-k="themeRotate">
         ${[['off','Never'],['daily','Every day'],['open','Each launch']].map(([k,v])=>`<option value="${k}"${S.themeRotate===k?' selected':''}>${v}</option>`).join('')}
       </select></div>
     <div id="gallery-bar">

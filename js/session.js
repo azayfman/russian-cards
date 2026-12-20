@@ -464,7 +464,7 @@ function wakeOn(s) { if (s.wake || s.waking) return; try { if (!navigator.wakeLo
 function wakeOff(s) { try { s.wake && s.wake.release(); } catch (e) { } s.wake = null; }
 // Headset and lock-screen buttons, where the system offers them for a web app: play, pause, next and previous press the footer's own buttons.
 function hfMedia(s, on) {
-  if (on ? S.musicMode : !s.ownsMedia) return;
+  if (on ? S.musicMode || s.ownsMedia : !s.ownsMedia) return;
   const ms = typeof navigator !== 'undefined' && navigator.mediaSession; if (!ms || !ms.setActionHandler) return;
   s.ownsMedia = on;
   if (!on) try { ms.metadata = null; } catch {}
@@ -474,10 +474,11 @@ function hfMedia(s, on) {
   try { ms.playbackState = on ? (s.playing ? 'playing' : 'paused') : 'none'; } catch (e) { }
 }
 MODES.auto = {
-  start() { SES.playing = true; hfMedia(SES, true); },
+  start() { SES.playing = true; },
   show(c) {
     const s = SES, tk = ++s.tok; s.flipped = false; sbody.innerHTML = cardHtml(c, false); const rs = s.ruSide;
     sfoot.innerHTML = `<div class="frow"><button class="ibtn" data-act="hfPrev" aria-label="Previous">${ic('prev')}</button><button class="btn p" data-act="hfPlay">${s.playing ? ic('pause') + 'Pause' : ic('play', 'fill') + 'Play'}</button><button class="ibtn" data-act="hfNext" aria-label="Next">${ic('next')}</button></div>`;
+    if (s.playing) hfMedia(s, true);
     if (s.ownsMedia) try { navigator.mediaSession.playbackState = s.playing ? 'playing' : 'paused'; if (typeof MediaMetadata === 'function') navigator.mediaSession.metadata = new MediaMetadata({ title: plain(ruOf(c)), artist: c.en }); } catch (e) { }
     if (!s.playing) { wakeOff(s); return; } wakeOn(s); s.last = Date.now(); const live = () => SES === s && s.tok === tk && s.playing;      // the screen stays lit only while it plays
     const ru = async () => { for (let i = 0; i < Math.max(1, S.hfRepeat); i++) { if (!live()) return; await speak(sayOf(c), { force: true }); if (i < S.hfRepeat - 1) await wait(500); } };
@@ -539,7 +540,7 @@ export function afterAnswer(q, ok, o = {}) {
   // A pick among options is lighter evidence than a typed answer; the aspect-partner question says nothing about the conjugation card's own schedule.
   const s = SES, c = q.base; record(c, ok ? (o.hard ? 2 : 3) : 1, { srs: s.opts.noSrs || q.kind === 'pair' ? false : o.srs ?? (MODES[s.mode].noSrs ? false : 'practice'), light: !!q.opts && !o.typed, typed: o.typed, form: q.kind === 'form' || q.kind === 'table', xp: ok ? (o.xp ?? 8) : 2, silent: o.silent, stat: o.stat });
   // The word is spoken after the answer sound, not under it.
-  if (!o.silent) { sealFx(ok); sfx(ok ? 'good' : 'wrong', s.combo); hap(ok ? 'light' : 'bad'); react(ok); const word = S.autoSpeak && q.ruAns && q.say ? {} : !ok && s.mode === 'listen' && q.say ? { force: true } : null; if (word) { if (S.sfx && S.sfxAnswer) { const q0 = q; setTimeout(() => { if (SES === s && s.cur === q0 && !s.fin) speak(q.say, word); }, 380); } else speak(q.say, word); } srSay(ok ? 'Right.' : 'Not quite. The answer: ' + plain(q.ans || '')); }
+  if (!o.silent) { sealFx(ok); sfx(ok ? 'good' : 'wrong', s.combo); hap(ok ? 'light' : 'bad'); react(ok); const word = S.musicMode ? null : S.autoSpeak && q.ruAns && q.say ? {} : !ok && s.mode === 'listen' && q.say ? { force: true } : null; if (word) { if (S.sfx && S.sfxAnswer) { const q0 = q; setTimeout(() => { if (SES === s && s.cur === q0 && !s.fin) speak(q.say, word); }, 380); } else speak(q.say, word); } srSay(ok ? 'Right.' : 'Not quite. The answer: ' + plain(q.ans || '')); }
   s.tries[c.id] = (s.tries[c.id] || 0) + 1; const rq = !ok && !s.opts.priorCheck && S.requeue && s.tries[c.id] < 4 && !MODES[s.mode].noRequeue;
   const go = () => { if (SES !== s || s.cur !== q || s.fin) return; s.go = null; advance(c, rq); };      // not after the summary is up
   if (o.silent) { s.timer = setTimeout(go, 220); return; }
@@ -1236,13 +1237,20 @@ export function sesMenu() {
   if (s && !s.fin) clockStop(s);
   sheet(`${sheetHead('Session options', 'Done')}
   ${mo ? `<div class="grp">${mo}</div><p class="note" style="margin:8px 4px 0">Changing these restarts the round.</p><div class="mod"></div>` : ''}${c && CARDS[c.id] ? `<div class="grp"><button class="row" data-act="card" data-id="${esc(c.id)}"><i class="lead">${ic('cards')}</i><span>This card<small>Star, flag, suspend, add a note, see its schedule</small></span>${ic('next')}</button></div><div class="mod"></div>` : ''}
-  <div class="grp">${tog('stress', 'Stress marks', 'Mark the stressed vowel')}${tog('autoSpeak', 'Speak Russian automatically')}${tog('notes', 'Grammar notes')}${tog('sfx', 'Sound effects')}${tog('haptics', 'Haptic taps')}${tog('showTimer', 'Timer on each card')}
+  <div class="grp">${tog('stress', 'Stress marks', 'Mark the stressed vowel')}${tog('autoSpeak', 'Speak Russian automatically', S.musicMode ? 'Paused by Music mode in Sound' : '')}${tog('notes', 'Grammar notes')}${tog('sfx', 'Sound effects', S.musicMode ? 'Muted by Music mode in Sound' : '')}${tog('haptics', 'Haptic taps')}${tog('showTimer', 'Timer on each card')}
   ${seg('dir', 'Show first', '', [['ru', 'Russian'], ['en', 'English'], ['mix', 'Mixed']])}${seg('textSize', 'Card text size', '', [[0, 'S'], [1, 'M'], [2, 'L'], [3, 'XL']])}</div>
   <div class="mod"></div><div class="frow"><button class="btn s" data-act="restart">Restart</button><button class="btn s danger" data-act="endNow">End session</button></div>`, () => { if (SES) clockGo(SES); if (SES && SES.restartOnClose && !SES.fin) hooks.restart(); });
 }
 // Blitz and Match run on the clock: it stops while the session menu is open or the app is in the background, and the time away is given back.
 function clockStop(s) { if ((s.mode === 'blitz' || s.mode === 'match') && !s.fin && !s.held0) s.held0 = Date.now(); }
 function clockGo(s) { if (!s.held0) return; const away = Date.now() - s.held0; s.held0 = 0; if (s.b) s.b.end += away; if (s.m) s.m.t0 += away; }
+window.addEventListener('rc-audio-interrupted', () => {
+  const s = SES;
+  if (s?.mode !== 'auto' || s.fin || !s.playing) return;
+  s.playing = false;
+  hfMedia(s, false);
+  showCur();
+});
 document.addEventListener('visibilitychange', () => {
   const s = SES; if (!s || s.fin) return;
   if (document.hidden) { clockStop(s); if (s.mode === 'auto' && s.playing) { s.playing = false; s.tok++; stopSpeak(); showCur(); } wakeOff(s); return; }      // hands-free pauses: on return it waits for Play

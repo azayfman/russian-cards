@@ -579,7 +579,7 @@ export const labRows = () => [
   seg('labRule', 'Explain the rule', '', [['wrong', 'When I miss'], ['always', 'Every time'], ['never', 'Never']]),
   tog('labTagFirst', 'Name the grammar point first', 'Shows what is being tested before you answer. Easier'),
   tog('labRetry', 'Repeat misses in this round', 'A missed sentence comes back a few sentences later'),
-  tog('labSay', 'Read each sentence aloud', 'After you answer'),
+  tog('labSay', 'Read each sentence aloud', S.musicMode ? 'Paused by Music mode in Sound' : 'After you answer'),
   seg('labQN', 'Quick reads per round', '', [[5, '5'], [10, '10'], [15, '15'], [20, '20']]),
   seg('labQFeed', 'Quick reads: show the answer', '', [['each', 'After each one'], ['end', 'At the end']]),
   tog('labStrike', 'Cross out choices', 'A small × beside each choice, to rule it out as you think'),
@@ -1372,7 +1372,7 @@ function finish() {
 }
 function menu() {
   const s = LS; if (!s) return; const keys = s.ex ? [15, 10] : s.listen ? [18, 19, 12, 13, 15, 10] : s.hear ? [9, 10, 11, 18, 19] : { fill: [0, 22, 2, 3, 4, 5, 6, 7, 17], quick: [9, 10, 11], deep: [12, 13, 14, 15, 10] }[s.mode], rows = labRows();
-  sheet(`${sheetHead('Options', 'Done')}<div class="grp">${keys.map(i => rows[i]).join('')}${s.ex && !s.fin ? '' : tog('stress', 'Stress marks', 'Mark the stressed vowel')}${tog('sfx', 'Sound effects')}${tog('haptics', 'Haptic taps')}</div>${s.mode === 'deep' && !s.own ? `<div class="grp" style="margin-top:10px"><button class="row" data-act="labGuide"><span>Reading for the best answer</span>${ic('next')}</button></div>` : ''}<div class="mod"></div><div class="frow"><button class="btn s danger" data-act="labEnd">${s.ex && !s.fin ? 'Leave the exam (answers are kept)' : 'End this round'}</button></div>`, () => { if (LS && LS.redraw && (!LS.fin || (LS.mode === 'deep' && !(LS.ex && LS.ex.view === 'res')))) LS.redraw(); });
+  sheet(`${sheetHead('Options', 'Done')}<div class="grp">${keys.map(i => rows[i]).join('')}${s.ex && !s.fin ? '' : tog('stress', 'Stress marks', 'Mark the stressed vowel')}${tog('sfx', 'Sound effects', S.musicMode ? 'Muted by Music mode in Sound' : '')}${tog('haptics', 'Haptic taps')}</div>${s.mode === 'deep' && !s.own ? `<div class="grp" style="margin-top:10px"><button class="row" data-act="labGuide"><span>Reading for the best answer</span>${ic('next')}</button></div>` : ''}<div class="mod"></div><div class="frow"><button class="btn s danger" data-act="labEnd">${s.ex && !s.fin ? 'Leave the exam (answers are kept)' : 'End this round'}</button></div>`, () => { if (LS && LS.redraw && (!LS.fin || (LS.mode === 'deep' && !(LS.ex && LS.ex.view === 'res')))) LS.redraw(); });
 }
 
 // ---------------------------------------------------------------- taps

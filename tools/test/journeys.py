@@ -776,11 +776,20 @@ def paintings(browser,url):
         pg.locator('#gallery-search').fill('abbey')
         art=pg.locator('[data-act=theme][data-id=abbey]')
         art.wait_for()
+        # A user should be able to activate a painting by its visible
+        # caption, including the short artist name used in the grid.
+        caption=' '.join(art.inner_text().split())
+        assert pg.get_by_role('button',name=caption,exact=True).count()==1
         pg.locator('[data-act=artFavorite][data-id=abbey]').click()
         pg.locator('#gallery-liked').click()
         art.click()
         assert inspect(pg,"return S.theme==='abbey' && S.themeFavorites.includes('abbey')")
         pg.locator('#gallery-layout').click()
+        caption=' '.join(art.inner_text().split())
+        assert pg.get_by_role('button',name=caption,exact=True).count()==1
+        details=pg.locator('#art-current [data-act=art]')
+        assert pg.get_by_role('button',name=' '.join(details.inner_text().split()),exact=True).count()==1
+        assert details.get_attribute('aria-description')=='About this painting'
         pg.locator('#art-filters').click()
         pg.locator('#art-filters').click()
         key(pg,'gaze')
@@ -808,8 +817,11 @@ def music(browser, url):
         pg.add_init_script("""(()=>{
           const log=window.soundLog={types:[],contexts:[],resumes:0,utterances:[],keys:[]};
           let type='auto';
+          const ignored=sessionStorage.getItem('ignoreAmbient');
+          const match=window.matchMedia.bind(window);
+          if(ignored) window.matchMedia=q=>q==='(pointer: coarse)' ? {matches:true} : match(q);
           Object.defineProperty(navigator,'audioSession',{value:{
-            get type(){return type},set type(v){type=v;log.types.push(v)}
+            get type(){return type},set type(v){if(!ignored) type=v;log.types.push(v)}
           }});
           Object.defineProperty(navigator,'mediaSession',{value:{
             setActionHandler(k){log.keys.push(k)}, set playbackState(v){log.keys.push(v)}
@@ -878,8 +890,24 @@ def music(browser, url):
             const a=await import('./js/audio.js');
             for (const rate of [1,.65,1.25]) if (!await a.speak('а́вгуст',{force:true,rate,recordingsOnly:true})) return false;
             return true""")
+        # Losing focus halfway through a real clip must not retry the
+        # same sound in a media element behind the foreground player.
+        assert inspect(pg,"""const a=await import('./js/audio.js');
+          let paused;
+          const heard=await a.speak('а́вгуст',{force:true,recordingsOnly:true,
+            onstart(){paused=window.lastAudio.suspend()}});
+          await paused;
+          return !heard && !!paused && window.lastAudio.state==='suspended'""")
         inspect(pg,"se.startSession('auto',d.byL[18].slice(0,2))")
         until(pg,"soundLog.utterances.length>1")
+        pg.evaluate("""()=>{
+          Object.defineProperty(lastAudio,'state',{value:'interrupted',configurable:true});
+          lastAudio.dispatchEvent(new Event('statechange'));
+          delete lastAudio.state;
+        }""")
+        wait_for_session(pg,"!ses.playing && ses.pos===0")
+        key(pg,'hfPlay')
+        wait_for_session(pg,"ses.playing")
         inspect(pg,"se.closeSession();store.flush()")
         log=pg.evaluate('soundLog')
         assert not log.get('elements'),log
@@ -890,6 +918,15 @@ def music(browser, url):
         pg.locator('#tabs [data-act=tab]').first.wait_for()
         assert inspect(pg,"return S.musicMode")
         tab(pg,'set')
+        assert pg.evaluate("!soundLog.contexts.length && !soundLog.utterances.length")
+        assert other.evaluate("!song.paused && !pauses")
+        # A mobile browser can expose Audio Session but silently ignore
+        # its mixing category. Ordinary controls must stay quiet there.
+        inspect(pg,"sessionStorage.setItem('ignoreAmbient','1');delete S.musicMode;store.save();store.flush()")
+        pg.reload(wait_until='domcontentloaded')
+        pg.locator('#tabs [data-act=tab]').first.wait_for()
+        tab(pg,'set')
+        assert inspect(pg,"return S.musicMode && S.sfx")
         assert pg.evaluate("!soundLog.contexts.length && !soundLog.utterances.length")
         assert other.evaluate("!song.paused && !pauses")
         other.close()

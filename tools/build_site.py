@@ -385,7 +385,25 @@ async function install() {
   if (!previous) await self.skipWaiting();
 }
 self.addEventListener('install', e => e.waitUntil(install()));
-self.addEventListener('message', e => { if (e.data === 'rc-skip') self.skipWaiting(); });
+// The app can close while WebKit is still enumerating thousands of files.
+// Do this in the worker. A closed page can abandon the reply safely.
+async function snapshot() {
+  const [course, assets] = await Promise.all([caches.open(CORE), caches.open(ASSETS)]);
+  const paths = async cache => (await cache.keys()).filter(r => r.url.startsWith(self.registration.scope))
+    .map(r => new URL(r.url).pathname);
+  const [manifest, core, media, hashes] = await Promise.all([
+    course.match(MANIFEST).then(r => r?.json()), paths(course), paths(assets),
+    assets.match('__hashes').then(r => r?.json()).catch(() => null)
+  ]);
+  if (manifest?.ver !== VER) return null;
+  return {manifest, core, media, hashes:hashes || {}};
+}
+self.addEventListener('message', e => {
+  if (e.data === 'rc-skip') self.skipWaiting();
+  if (e.data === 'rc-inventory' && e.ports[0] && e.source?.url?.startsWith(self.registration.scope)) {
+    e.waitUntil(snapshot().catch(() => null).then(data => e.ports[0].postMessage(data)));
+  }
+});
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('rc-core-') && k !== CORE)
     .map(k => caches.delete(k)))).then(() => self.clients.claim()));

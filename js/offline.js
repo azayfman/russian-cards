@@ -162,9 +162,27 @@ export function registerSW(toast) {
 
 const path = file => new URL(file, location.href).pathname;
 const paths = async cache => new Set((await cache.keys()).map(r => new URL(r.url).pathname));
-async function inventory(cache, m) {
-  const saved = await paths(cache);
-  const hashes = await cache.match('__hashes').then(r => r ? r.json() : {}).catch(() => ({}));
+// Avoid a chain of cache calls after showing Home. WebKit can tear down
+// the document mid-scan, even when the caller handles rejected promises.
+// A previous worker may not understand this message during an update.
+function workerInventory() {
+  const sw = navigator.serviceWorker.controller;
+  if (!sw?.postMessage || typeof MessageChannel === 'undefined') return null;
+  return new Promise(resolve => {
+    const {port1,port2} = new MessageChannel();
+    const finish = data => {
+      clearTimeout(timer);
+      port1.close();
+      resolve(sw === navigator.serviceWorker.controller ? data : null);
+    };
+    const timer = setTimeout(() => finish(null), 4000);
+    port1.onmessage = e => finish(e.data);
+    try { sw.postMessage('rc-inventory', [port2]); } catch { finish(null); }
+  });
+}
+async function inventory(cache, m, snapshot) {
+  const saved = snapshot ? new Set(snapshot.media) : await paths(cache);
+  const hashes = snapshot?.hashes || await cache.match('__hashes').then(r => r ? r.json() : {}).catch(() => ({}));
   const todo = m.lazy.filter(f => !saved.has(path(f)) || hashes[f] !== m.hashes[f]);
   return {saved, hashes, todo};
 }
@@ -172,15 +190,16 @@ async function inventory(cache, m) {
 // must not make the running copy look unsaved.
 const running_ = () => fetch('__ver').then(r => r.ok ? r.text() : '').then(v => /^\d{4}\.\d/.test(v) ? v.trim() : '').catch(() => '');
 export async function offlineStatus() {
-  const m = supported() && await manifest().catch(() => null);
+  const snapshot = supported() && await workerInventory();
+  const m = snapshot?.manifest || supported() && await manifest().catch(() => null);
   if (!m) return {total:0, done:0, bytes:0, ready:false};
-  const run = navigator.serviceWorker.controller ? await running_() : '', newer = !!run && run !== m.ver;
+  const run = snapshot ? m.ver : navigator.serviceWorker.controller ? await running_() : '', newer = !!run && run !== m.ver;
   const name = 'rc-core-' + (newer ? run : m.ver);
   const files = [...m.core, 'data/assets.json'];
-  const core = await caches.has(name) ? await paths(await caches.open(name)) : new Set();
+  const core = snapshot ? new Set(snapshot.core) : await caches.has(name) ? await paths(await caches.open(name)) : new Set();
   const coreDone = newer ? (core.size ? files.length : 0) : files.filter(f => core.has(path(f))).length;
   const coreReady = !!navigator.serviceWorker.controller && coreDone === files.length;
-  const {todo} = await inventory(await caches.open(ASSETS), m);
+  const {todo} = await inventory(snapshot ? null : await caches.open(ASSETS), m, snapshot);
   const missing=new Set(todo), groups=mediaGroups(m.lazy,mediaContext.current());
   const stats=(fs,need)=>({total:fs.length,done:fs.length-need.length,bytes:fs.reduce((a,k)=>a+(m.sizes?.[k]||0),0),
     left:need.reduce((a,k)=>a+(m.sizes?.[k]||0),0)});

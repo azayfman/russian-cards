@@ -1,7 +1,7 @@
 // Sound: synthesised interface sounds (one pack per family of themes), ambient soundscapes,
 // native-speaker recordings with the device voice as fallback, and haptic taps.
 import { S } from './store.js';
-import { clamp, rnd, sayClean, recKeys, wait, $, plain } from './util.js';
+import { clamp, rnd, sayClean, recKeys, wait, $, plain, mixAudioSession } from './util.js';
 import * as DATA from './data.js';
 
 let AC = null, out = null, sfxBus = null, ambBus = null, revBus = null, speechBus = null, noiseBuf = null, brownBuf = null;
@@ -12,6 +12,7 @@ export function actx() {
     mixSession();
     if (!AC) {
       AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+      AC.addEventListener?.('statechange', interrupted);
       const comp = AC.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .18;
       out = AC.createGain(); out.gain.value = 1; comp.connect(out).connect(AC.destination);
       sfxBus = AC.createGain(); sfxBus.connect(comp); ambBus = AC.createGain(); ambBus.gain.value = 0; ambBus.connect(comp); speechBus = AC.createGain(); speechBus.connect(comp);
@@ -40,10 +41,17 @@ function idle() {
 // Request mixing BEFORE opening an audio graph. Never take the playback
 // category, even when a backup was made with the old silent-switch option.
 function mixSession() {
-  try {
-    const session = navigator.audioSession;
-    if (session && !recording && session.type !== 'ambient') session.type = 'ambient';
-  } catch {} // Not all browsers implement the Audio Session API.
+  if (!recording) mixAudioSession();
+}
+// A competing app can interrupt a clip without hiding this document.
+// Cancel the pending clip instead of retrying through the media player.
+function interrupted() {
+  if (document.hidden || recording) return;
+  if (AC.state !== 'interrupted' && !(AC.state === 'suspended' && (curSrc || cancelTake))) return;
+  allowAmbience = false;
+  stopSpeak();
+  if (AMB.kind) stopAmb(true);
+  window.dispatchEvent(new Event('rc-audio-interrupted'));
 }
 export function applySession() {
   mixSession();
@@ -319,6 +327,7 @@ const sayEn = t => String(t ?? '').replace(/\u0301/g, '').replace(/\([^)]*\)|\[[
 const sayPassage = t => plain(t).replace(/[()\[\]]/g, ', ').replace(/\s+([,.!?;:])/g, '$1').replace(/,\s*([,.!?;:])/g, '$1').replace(/([!?.…])\s*,/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,]+/, '').trim();
 // Speak Russian (or English) text. Resolves when the audio ends. o: {force, lang, rate, pitch, tts (skip recordings), onstart, max (ms to wait for a long text)}
 export function speak(text, o = {}) {
+  if (AC?.state === 'interrupted' && (!o.force || o.automatic)) return Promise.resolve(false);
   if (document.hidden || recording || (!S.tts && !o.force) || (S.musicMode && (!o.force || o.automatic))) return Promise.resolve(false);
   const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru'), t = isRu ? (o.passage ? sayPassage(text) : sayClean(text)) : sayEn(text); if (!t) return Promise.resolve(false);
   const tok = ++speakTok; stopSpeak(true);

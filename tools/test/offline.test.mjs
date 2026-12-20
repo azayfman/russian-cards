@@ -121,6 +121,26 @@ assert.equal(art.gallery.length,3);
 assert.deepEqual(art.lesson, ['audio/a.mp3']);
 assert.equal((await offlineStatus()).coreReady,true);
 assert.equal((await offlineStatus()).ready,false);
+// A fresh worker can report the whole inventory without any cache or
+// network work in the closing page. An older worker uses the path above.
+let snapshots = 0;
+client.serviceWorker.controller.postMessage = (data, ports) => {
+  assert.equal(data, 'rc-inventory');
+  snapshots++;
+  listeners.message({data, ports, source:{url:url.href}, waitUntil:task=>task});
+};
+mediaFiles.set('/other-project/file.mp3', Buffer.from('unrelated'));
+let snapshot;
+await new Promise(resolve => listeners.message({data:'rc-inventory', source:{url:url.href},
+  ports:[{postMessage(data){snapshot=data;}}], waitUntil:resolve}));
+assert.ok(snapshot.core.includes(key('js/main.js')));
+assert.equal(snapshot.media.includes('/other-project/file.mp3'), false);
+mediaFiles.delete('/other-project/file.mp3');
+const savedFetch = globalThis.fetch;
+globalThis.fetch = () => { throw Error('No fetch needed for worker snapshot'); };
+assert.equal((await offlineStatus()).coreReady, true);
+assert.equal(snapshots, 1);
+globalThis.fetch = savedFetch;
 const running = downloadAll();
 assert.equal(downloadAll(),running);
 assert.equal((await running).failed,1);
