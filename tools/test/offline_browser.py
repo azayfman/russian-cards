@@ -129,6 +129,19 @@ def run(engine, chrome=None, all_media=False):
                 assert latest['ready'],latest
                 verify_media(pg,json.loads((base/'data/assets.json').read_text(encoding='utf-8')))
             assert pg.evaluate("async()=> (await fetch('themes/acrobats/bg.webp')).ok")
+            # Decode a real picture from the offline course after shutting down the server.
+            inspect(pg,"se.startSession('cards',[d.CARDS['v:1:дом']])")
+            assert not pg.locator('#fc .front .noun-picture').count()
+            pg.locator('#fc').click()
+            tile = pg.locator('#fc .back[aria-hidden=false] .noun-picture')
+            tile.wait_for()
+            assert tile.evaluate("""async el => {
+              const sheet = new Image();
+              sheet.src = getComputedStyle(el).backgroundImage.split('"')[1];
+              await sheet.decode();
+              return sheet.naturalWidth === sheet.naturalHeight && el.offsetWidth > 0;
+            }""")
+            inspect(pg,'se.closeSession()')
             act(pg,'todayGo')
             pg.locator('#fc').wait_for()
             first=inspect(pg,"return ses.q[ses.pos].id")

@@ -79,8 +79,10 @@ const p20=today.plan(20,{sent:true,due:0,weak:[],quick:true,pass:{words:100,nq:4
 const c20=p20.find(s=>s.k==='cards'), q20=today.todayCards(c20.n);
 ok(c20.n===50 && q20.filter(c=>ST.cards[c.id]?.s===2).length===30 && q20.length===50,'a longer sitting covers every review and some new words: '+c20.sub);
 ok(p20.some(s=>s.k==='fill') && today.planMinutes(p20)>5,'the estimate adds up the steps: '+today.planMinutes(p20));
+// Exam dates roll over at local midnight, unlike the 4 am study day.
 ok(dkey()==='2026-12-19' && calendarKey()==='2026-12-20','after midnight the study log still belongs to yesterday');
-const tom=calendarKey(T,1); setExamDate(19,tom);
+ok(calendarKey(T,1)==='2026-12-21','the next local calendar date is tomorrow');
+setExamDate(19,calendarKey(T,1));
 const pe=today.plan(20,null), ex=pe.find(s=>s.k==='exam'), te=pe.find(s=>s.k==='test');
 ok(ex && ex.ids.every(id=>CARDS[id].n===19) && /the test is tomorrow/.test(ex.sub),'a test tomorrow on a lesson outside the deck brings its words in: '+(ex&&ex.sub));
 ok(te && te.lesson===19,'and the timed practice test');

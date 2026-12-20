@@ -404,6 +404,9 @@ body.swv .fc.flip{touch-action:none}
 .fx-fade.flip .back,.fx-none.flip .back,.fx-slide.flip .back{opacity:1;pointer-events:auto;visibility:visible}
 .fx-fade.flip .back,.fx-fade:not(.flip) .front{transition:opacity .22s,visibility 0s}
 .fx-slide .face{transition:opacity .2s,transform .32s var(--ease),visibility 0s .2s}.fx-slide.flip .back,.fx-slide:not(.flip) .front{transition:opacity .2s,transform .32s var(--ease),visibility 0s}.fx-slide .back{transform:translateY(22px)}.fx-slide.flip .back{transform:none}.fx-slide.flip .front{transform:translateY(-22px)}
+/* Keep long answers and examples reachable on short cards. */
+.face:has(.noun-picture){overflow-y:auto;justify-content:flex-start;justify-content:safe center}
+.noun-picture{flex:none;height:clamp(56px,28%,124px);aspect-ratio:1;margin-bottom:12px;background-repeat:no-repeat;pointer-events:none}
 .face.tb{justify-content:flex-start;padding-top:50px;overflow-y:auto}
 .big{font:700 calc(40px*var(--fs))/1.14 var(--fr);overflow-wrap:anywhere;max-width:100%}
 .big.long{font-size:calc(27px*var(--fs))}.big.vlong{font-size:calc(21px*var(--fs))}
