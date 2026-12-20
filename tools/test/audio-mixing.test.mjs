@@ -80,6 +80,7 @@ globalThis.AudioContext=class extends EventTarget {
     contexts.push(this);
   }
   async resume(){
+    if (failure==='cold-resume') await delay(1450);
     if (failure==='blocked') await new Promise(resolve=>{release=resolve;});
     category='auto';this.state='running';
   }
@@ -249,6 +250,9 @@ release();
 await delay(0);
 assert.equal(tones.length,beforeCall+1,'A pending resume must not play stale effects');
 const stuck=contexts.at(-1);
+await stuck.suspend();
+failure='cold-resume';
+assert.equal(await a.speak('дом'),true,'The first word waits for a slow device resume');
 failure='slow-start';
 assert.equal(await a.speak('дом'),true,'A cold output device can take longer than the word to start');
 assert.equal(stuck,contexts.at(-1));

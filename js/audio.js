@@ -98,7 +98,10 @@ export const audioReady = () => !!AC && AC.state === 'running';
 async function running() {
   const a = actx();
   if (!a) return false;
-  if (a.state !== 'running') await Promise.race([waking, wait(1100)]);
+  // On a cold launch Firefox can leave resume() pending for over a second
+  // while the output device opens. This bounds the wait, never delays a ready
+  // device, and retains the original gesture and interrupt checks.
+  if (a.state !== 'running') await Promise.race([waking, wait(3500)]);
   return a === AC && a.state === 'running' && !sessionInterrupted();
 }
 

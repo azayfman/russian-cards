@@ -286,7 +286,9 @@ async function readAloud(single,word) {
   leaveNews();
   const run = playback = {};
   while (playback===run) {
-    const promise = speak(word || lines[position].text,{force:true,passage:!word,localOnly:true});
+    const text = word || lines[position].text;
+    // A full news sentence can take longer than the short word playback limit.
+    const promise = speak(text,{force:true,passage:!word,localOnly:true,max:Math.max(12000,5000+text.length*260)});
     run.serial = playbackSerial(); highlight(!word);
     const ok = await promise.catch(()=>false);
     if (playback!==run) return;
