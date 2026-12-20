@@ -156,7 +156,15 @@ def run(engine, options, all_media=False):
             assert pg.evaluate("async()=> (await fetch('themes/acrobats/bg.webp')).ok")
             # The server is off. Emulate the OS offline signal, too, so a
             # queued favorite missing its full image is deferred on launch.
-            pg.add_init_script("Object.defineProperty(navigator,'onLine',{configurable:true,value:false})")
+            pg.add_init_script("""(()=>{
+                Object.defineProperty(navigator,'onLine',{configurable:true,value:false});
+                window.artChecks=[];
+                const keys=Cache.prototype.keys;
+                Cache.prototype.keys=function(...args) {
+                    artChecks.push(args[0] || '*');
+                    return keys.apply(this,args);
+                };
+            })()""")
             inspect(pg,"""Object.assign(S,{themeRotate:'open',themePickDay:util.dkey(),
                  themeFavorites:['great-wave','abbey','acrobats'],
                  themeCycle:['great-wave','abbey','acrobats']});store.save();store.flush()""")
@@ -164,6 +172,11 @@ def run(engine, options, all_media=False):
                 pg.reload(wait_until='domcontentloaded')
                 until(pg,f"""window.__rcBoot===2 && document.documentElement.dataset.theme==='{theme}' &&
                   document.querySelector('#bgimg').style.backgroundImage.includes('{theme}/bg.webp')""")
+                # Only full backgrounds from this rotation pool belong on
+                # the startup path, even in a library with 2,885 media files.
+                checked = pg.evaluate('artChecks')
+                assert sorted(checked) == sorted('themes/'+name+'/bg.webp' for name in (
+                    'great-wave','abbey','acrobats')), checked
             if not all_media:
                 assert inspect(pg,"return S.themeCycle.includes('great-wave')")
             print('Rotated offline through downloaded favorites',flush=True)

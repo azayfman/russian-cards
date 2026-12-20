@@ -14,19 +14,21 @@ const notify = () => window.dispatchEvent(new CustomEvent('rc-offline-status'));
 export const standalone = () => navigator.standalone === true || !!window.matchMedia?.('(display-mode: standalone)')?.matches;
 // Only a full painting can replace the current background offline. A
 // thumbnail alone may have been cached just by browsing the gallery.
-export async function savedPaintings() {
+export async function savedPaintings(ids) {
   if (navigator.onLine !== false || !supported() || !navigator.serviceWorker.controller) return null;
+  const saved = new Set();
   try {
-    const cache=await caches.open(ASSETS);
-    const base=new URL('themes/',document.baseURI).href;
-    const ids=new Set();
-    for (const {url} of await cache.keys()) {
-      if (!url.startsWith(base)) continue;
-      const match=/^([^/]+)\/bg\.webp$/.exec(url.slice(base.length));
-      if (match) ids.add(match[1]);
+    const cache = await caches.open(ASSETS);
+    // An unfiltered keys() materializes thousands of recordings in the
+    // starting page. Exact lookups need no image bodies or network access.
+    // Limit work in flight even when all paintings are eligible.
+    for (let i=0; i<ids.length; i+=8) {
+      await Promise.all(ids.slice(i,i+8).map(async id => {
+        if ((await cache.keys('themes/'+id+'/bg.webp')).length) saved.add(id);
+      }));
     }
-    return ids;
-  } catch { return null; }
+  } catch { /* Leave unverified paintings in the queue for the next launch. */ }
+  return saved;
 }
 export const mediaContext = { current:()=>({}) };
 export function mediaChoice() {
@@ -203,10 +205,15 @@ const paths = async cache => new Set((await cache.keys()).map(r => new URL(r.url
 // Avoid a chain of cache calls after showing Home. WebKit can tear down
 // the document mid-scan, even when the caller handles rejected promises.
 // A previous worker may not understand this message during an update.
+// Home, Settings and automatic downloads can start together. Share the
+// current read until it settles. A different worker needs its own list.
+let reading;
 function workerInventory() {
   const sw = navigator.serviceWorker.controller;
   if (!sw?.postMessage || typeof MessageChannel === 'undefined') return null;
-  return new Promise(resolve => {
+  if (reading?.worker === sw) return reading.promise;
+  const current = {worker:sw};
+  current.promise = new Promise(resolve => {
     const {port1,port2} = new MessageChannel();
     const finish = data => {
       clearTimeout(timer);
@@ -216,11 +223,14 @@ function workerInventory() {
     const timer = setTimeout(() => finish(null), 4000);
     port1.onmessage = e => finish(e.data);
     try { sw.postMessage('rc-inventory', [port2]); } catch { finish(null); }
-  });
+  }).finally(() => { if (reading === current) reading = null; });
+  reading = current;
+  return current.promise;
 }
 async function inventory(cache, m, snapshot) {
   const saved = snapshot ? new Set(snapshot.media) : await paths(cache);
-  const hashes = snapshot?.hashes || await cache.match('__hashes').then(r => r ? r.json() : {}).catch(() => ({}));
+  const hashes = snapshot ? {...snapshot.hashes}
+    : await cache.match('__hashes').then(r => r ? r.json() : {}).catch(() => ({}));
   const todo = m.lazy.filter(f => !saved.has(path(f)) || hashes[f] !== m.hashes[f]);
   return {saved, hashes, todo};
 }
@@ -267,12 +277,12 @@ async function saveFile(cache, file, hash) {
 
 // A browser can evict an individual course file without changing the worker.
 // Check for gaps even on days when there is no new release.
-async function repairCourse(m, controller) {
-  if (!controller || !m.coreHashes || navigator.onLine === false) return;
+async function repairCourse(m, controller, snapshot) {
+  if (!controller || controller !== navigator.serviceWorker.controller || !m.coreHashes || navigator.onLine === false) return;
   const name = 'rc-core-' + m.ver;
   if (!await caches.has(name)) return;
   const cache = await caches.open(name);
-  const saved = await paths(cache);
+  const saved = snapshot ? new Set(snapshot.core) : await paths(cache);
   for (const [file, hash] of Object.entries(m.coreHashes)) {
     if (controller !== navigator.serviceWorker.controller || navigator.onLine === false) return;
     if (!saved.has(path(file))) await saveFile(cache, file, hash);
@@ -282,11 +292,12 @@ async function repairCourse(m, controller) {
 
 async function downloadPass(choice) {
   const controller = navigator.serviceWorker.controller;
-  const m = await manifest();
+  const snapshot = await workerInventory();
+  const m = snapshot?.manifest || await manifest();
   let courseFailed = false;
-  try { await repairCourse(m, controller); } catch { courseFailed = true; }
+  try { await repairCourse(m, controller, snapshot); } catch { courseFailed = true; }
   const cache = await caches.open(ASSETS);
-  const {saved, hashes, todo:missing} = await inventory(cache, m);
+  const {saved, hashes, todo:missing} = await inventory(cache, m, snapshot);
   const needs=new Set(missing), files=selected(mediaGroups(m.lazy,mediaContext.current()),choice);
   const todo=files.filter(f=>needs.has(f)), total=files.length, start=total-todo.length;
   let done=start, i=0, quota=false;
@@ -320,8 +331,14 @@ async function downloadPass(choice) {
   // list is the running build's own (a newer list may drop files the running build still shows).
   try {
     if (controller && controller === navigator.serviceWorker.controller && await running_() === m.ver) {
+      // Reuse the list from before this pass. Newly saved files are
+      // necessarily in the manifest. Never prune another app's cache rows.
       const keep = new Set(m.lazy.map(path));
-      for (const req of await cache.keys()) { const p = new URL(req.url).pathname; if (!keep.has(p) && !p.endsWith('/__hashes')) await cache.delete(req); }
+      const audio = path('audio/'), paintings = path('themes/');
+      for (const p of saved) {
+        if (controller !== navigator.serviceWorker.controller) break;
+        if (!keep.has(p) && (p.startsWith(audio) || p.startsWith(paintings))) await cache.delete(p);
+      }
     }
   } catch { }
   return {done, failed:total - done, total, left, quota, courseFailed};
@@ -344,6 +361,11 @@ export function downloadAll(choice='audio:gallery') {
       result = await downloadPass(requested);
     } while (queued && navigator.onLine !== false);
     return result;
-  })().finally(() => { running = null; notify(); });
+  })().finally(() => {
+    // The next status check must see files added during this pass.
+    reading = null;
+    running = null;
+    notify();
+  });
   return running;
 }

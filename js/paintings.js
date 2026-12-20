@@ -89,15 +89,19 @@ export function rotationLabel() {
   const n=favorites().length;
   return n ? n+(n===1?' favorite':' favorites') : 'All paintings';
 }
+// Use the same catalog for the offline lookup and the shuffle.
+export function rotationPool(settings=S, pool=available()) {
+  const liked = favorites(settings,pool);
+  return liked.length ? liked : pool;
+}
 // Deal a shuffled set before repeating. The last painting in one pass cannot
 // also open the next pass when there's another choice.
 export function pickTheme(settings=S,pool=available(),day=dkey(),saved=null) {
   if (!pool.length) return;
   const before=settings.theme;
-  const liked=favorites(settings,pool);
   // Filter AFTER checking favorites. Going offline must never replace a
   // favorite with an unrelated painting or consume an unavailable choice.
-  const all=(liked.length?liked:pool).map(t=>t.id);
+  const all=rotationPool(settings,pool).map(t=>t.id);
   const ids=saved ? all.filter(id=>saved.has(id)) : all;
   if (settings.themeRotate==='daily') {
     if (!ids.length || (settings.themePickDay===day && pool.some(t=>t.id===before) && (!saved || saved.has(before)))) return;

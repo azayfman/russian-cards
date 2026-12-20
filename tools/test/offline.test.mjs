@@ -14,6 +14,7 @@ const key = request => new URL(request.url || request, url).pathname;
 function fileCache(files) {
   return {
     async keys() { return [...files.keys()].map(path => new LocalRequest(path)); },
+    async delete(path) { return files.delete(key(path)); },
     async put(path, response) {
       files.set(key(path), Buffer.from(await response.arrayBuffer()));
     },
@@ -119,7 +120,7 @@ Object.assign(globalThis, {
   window:globalThis, location:url, caches,
   dispatchEvent: evt => { if (evt.type==='rc-offline-progress') progress.push(evt.detail.done); },
   fetch: async (path, opts) => {
-    if (path==='data/assets.json') return get(path);
+    if (path==='data/assets.json' || path==='__ver') return get(path);
     assert.equal(opts.cache,'no-store');
     downloads.push(path);
     if (truncated && path===recording) return new Response('incomplete');
@@ -127,7 +128,23 @@ Object.assign(globalThis, {
     return new Response(read(path));
   }
 });
-const { offlineStatus, downloadAll, registerSW, mediaGroups } = await import('../../js/offline.js');
+const { offlineStatus, downloadAll, registerSW, mediaGroups, savedPaintings } = await import('../../js/offline.js');
+// A saved thumbnail alone cannot rotate offline. Fetch only keys for the
+// eligible backgrounds, even when the audio library is already on disk.
+assert.equal(await savedPaintings(['abbey']),null);
+client.onLine=false;
+const allKeys=media.keys, lookedUp=[];
+media.keys=async path=>{
+  lookedUp.push(path);
+  return path==='themes/abbey/bg.webp' ? [new LocalRequest(path)] : [];
+};
+const offlineArt=await savedPaintings(['abbey','acrobats']);
+assert.deepEqual([...offlineArt],['abbey']);
+assert.deepEqual(lookedUp,['themes/abbey/bg.webp','themes/acrobats/bg.webp']);
+media.keys=async()=>{throw Error('interrupted');};
+assert.equal((await savedPaintings(['abbey'])).size,0);
+media.keys=allKeys;
+client.onLine=true;
 const art = mediaGroups(['themes/one/bg.webp', 'themes/two/bg.webp', 'themes/three/bg.webp', 'audio/a.mp3'],
   {theme:'one', favorites:['two', 'two', 'one', 'absent'], audio:['audio/a.mp3']});
 assert.deepEqual(art.painting, ['themes/one/bg.webp']);
@@ -150,15 +167,26 @@ await new Promise(resolve => listeners.message({data:'rc-inventory', source:{url
   ports:[{postMessage(data){snapshot=data;}}], waitUntil:resolve}));
 assert.ok(snapshot.core.includes(key('js/main.js')));
 assert.equal(snapshot.media.includes('/other-project/file.mp3'), false);
-mediaFiles.delete('/other-project/file.mp3');
+mediaFiles.set(key('themes/retired/bg.webp'), Buffer.from('obsolete'));
 const savedFetch = globalThis.fetch;
 globalThis.fetch = () => { throw Error('No fetch needed for worker snapshot'); };
-assert.equal((await offlineStatus()).coreReady, true);
+const [homeStatus, settingsStatus] = await Promise.all([offlineStatus(),offlineStatus()]);
+assert.equal(homeStatus.coreReady, true);
+assert.deepEqual(homeStatus,settingsStatus);
 assert.equal(snapshots, 1);
 globalThis.fetch = savedFetch;
+const originalKeys=media.keys;
+let mediaScans=0;
+media.keys = () => { mediaScans++; return originalKeys(); };
 const running = downloadAll();
 assert.equal(downloadAll(),running);
 assert.equal((await running).failed,1);
+assert.equal(snapshots,2,'download uses a current worker inventory');
+assert.equal(mediaScans,1,'no second scan for pruning at page close');
+assert.ok(!mediaFiles.has(key('themes/retired/bg.webp')));
+assert.ok(mediaFiles.has('/other-project/file.mp3'));
+mediaFiles.delete('/other-project/file.mp3');
+media.keys=originalKeys;
 assert.ok(progress.length>1 && progress.at(-1)>progress[0]);
 assert.equal((await offlineStatus()).ready,false);
 client.onLine=false;

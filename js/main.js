@@ -19,7 +19,7 @@ import { renderStats } from './stats.js';
 import { renderSettings, settingsSearch, SPEC, creditsSheet, sectionSheet, refreshSection, SECTIONS, recoverySheet } from './settings.js';
 import { grammarSheet, grammarIndex, refSheet } from './grammar.js';
 import { THEMES, setAvail } from './themes.js';
-import { pickTheme } from './paintings.js';
+import { pickTheme, rotationPool } from './paintings.js';
 import { themeSheet, artSheet, markActiveTheme, GALLERY_ACT } from './gallery.js';
 import { initFx, startEffects, enableTilt } from './fx.js';
 import { offlineStatus, downloadAll, registerSW, standalone, savedPaintings, reloading, wantMedia, mediaContext, mediaChanged } from './offline.js';
@@ -736,11 +736,21 @@ async function boot() {
   // The paintings this device has. The service worker answers from its cache at once; without it (a first visit) start anyway after
   // a moment, and use the list when it comes.
   const assets = fetch('data/assets.json').then(r => r.ok ? r.json() : null).catch(() => null).then(a => { if (a && a.themes) setAvail(a.themes); if (a && a.ver) window.__VER = a.ver; return a; });
-  const [rs,late,hasTranslation,saved] = await Promise.all([
+  // Restore preferences first. A newer local copy may change which
+  // paintings are eligible. Never wait for artwork with rotation off.
+  const offlinePaintings = () => {
+    if (navigator.onLine !== false || S.themeRotate === 'off') return null;
+    const ids = rotationPool().map(t => t.id);
+    if (S.themeRotate === 'daily' && S.themePickDay === dkey() &&
+        !ids.includes(S.theme) && THEMES.some(t => t.id === S.theme)) ids.push(S.theme);
+    return savedPaintings(ids);
+  };
+  const [rs,late,hasTranslation] = await Promise.all([
     restoreNewer(),
     Promise.race([assets.then(() => false), new Promise(r => setTimeout(r, 700, true))]),
-    translationReady, savedPaintings(), textsReady
+    translationReady, textsReady
   ]);
+  const saved = await offlinePaintings();
   if (navigator.serviceWorker && navigator.serviceWorker.controller) fetch('__ver').then(r => r.ok ? r.text() : '').then(v => { if (/^\d{4}\.\d/.test(v)) window.__VER = v; }).catch(() => { });
   try { if (!hasTranslation && rs.how === 'empty' && rs.parts?.tr) trImport(rs.parts.tr, false); } catch (e) { }
   pickTheme(S,undefined,dkey(),saved); applyTheme(true); applySettings(); iconApply(); iconRestore();
@@ -767,7 +777,7 @@ async function boot() {
   const studying = () => !$('#ses').hidden || labBusy() || trBusy() || document.body.classList.contains('gaze');
   const rotate = async () => {
     const before = S.theme, mode = S.themeRotate;
-    const saved = navigator.onLine === false ? await savedPaintings() : null;
+    const saved = navigator.onLine === false ? await offlinePaintings() : null;
     if (reloading || document.hidden || studying() || before !== S.theme || mode !== S.themeRotate) return;
     pickTheme(S,undefined,dkey(),saved);
     if (before === S.theme) return;
