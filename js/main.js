@@ -42,7 +42,6 @@ import { TR_ACT, trHooks, trBusy, trExport, trImport, translationReady } from '.
 
 // What went wrong, kept on this phone (the installed app has no console): the last 20 errors, under Settings, About, to copy.
 const ERRK = 'rc-errors';
-let brT = 0;      // the Cards list redraws once typing pauses
 function noteError(msg, where) { try { const a = JSON.parse(localStorage.getItem(ERRK) || '[]'); a.push([Date.now(), String(msg || '').slice(0, 400), String(where || '').slice(0, 120), window.__VER || '']); localStorage.setItem(ERRK, JSON.stringify(a.slice(-20))); } catch (e) { } }
 window.addEventListener('error', e => noteError((e.error && e.error.stack) || e.message, String(e.filename || '').split('/').pop() + ':' + (e.lineno || '')));
 window.addEventListener('unhandledrejection', e => { const r = e.reason; noteError(r && (r.stack || r.message) || r, 'promise'); });
@@ -640,6 +639,32 @@ document.addEventListener('click', e => {
   const fc = e.target.closest('#fc'), tin = $('#tin'); if (fc && SES && !SES.flipped && tin && !tin.readOnly && tin.value.trim() && (SES.mode === 'review' || SES.mode === 'cards')) return typeCheck();
   if (fc && SES && S.tapFlip && SES.mode !== 'auto' && !(SES.dragged && Date.now() - SES.dragged < 350)) flipCard();
 });
+// The delayed filter and dictionary lookup can finish while a learner
+// is tapping a result. Keep the original row under the pointer until the
+// browser delivers its click. A canceled gesture must also release it.
+let brT, cardPress, pendingRows = false;
+function updateResults() {
+  if (TAB !== 'cards' || !$('#brq')) return;
+  if (cardPress != null) { pendingRows = true; return; }
+  pendingRows = false;
+  brRows();
+}
+function releaseRow(e) {
+  if (cardPress == null || (e.pointerId != null && e.pointerId !== cardPress)) return;
+  cardPress = null;
+  if (pendingRows) {
+    pendingRows = false;
+    clearTimeout(brT);
+    brT = setTimeout(updateResults, 0);
+  }
+}
+document.addEventListener('pointerdown', e => {
+  if (e.isPrimary && e.target.closest('#clist [data-act=card]')) cardPress = e.pointerId;
+}, {passive:true});
+window.addEventListener('pointerup',releaseRow,true);
+window.addEventListener('pointercancel',releaseRow,true);
+window.addEventListener('blur',releaseRow);
+
 document.addEventListener('input', e => {
   // Editing a field between taps breaks a double tap, even if a search
   // button was recreated at exactly the same screen position.
@@ -647,7 +672,15 @@ document.addEventListener('input', e => {
   if (e.isTrusted && t.id !== 'hapi') lastTap=null;
   // A text or permission change supersedes any pending "Read it" request.
   if (t.id==='ownt' || t.id==='ownKeep' || t.id==='ownRemote') cancelPending();
-  if (t.id === 'brq') { BR.q = t.value; BR.limit = 60; clearTimeout(brT); brT = setTimeout(brRows, 110); if (!DICT && /[а-яё]/i.test(t.value)) loadDict().then(() => { if (TAB === 'cards' && BR.q.trim()) brRows(); }).catch(() => { }); }      // книги, детской: the noun and adjective forms come with the dictionary
+  if (t.id === 'brq') {
+    BR.q = t.value; BR.limit = 60;
+    clearTimeout(brT);
+    brT = setTimeout(updateResults, 110);
+    // Merge a late noun or adjective form lookup with the search in flight.
+    if (!DICT && /[а-яё]/i.test(t.value)) loadDict().then(() => {
+      if (t.isConnected && /[а-яё]/i.test(BR.q)) { clearTimeout(brT); updateResults(); }
+    }).catch(() => {});
+  }
   else if (t.id === 'setq') settingsSearch(t.value);
   else if (t.type === 'range' && t.dataset.k) { const k = t.dataset.k, v = +t.value; setS(k, v); const o = $('#o-' + k); if (o && SPEC[k]) { o.textContent = SPEC[k][3](v); t.setAttribute('aria-valuetext', o.textContent); } if (k === 'vol') sfx('slide'); if (['scrim', 'fxIntensity', 'fxDensity', 'ambVol'].includes(k)) { applySettings(); } }
   else if (t.id==='courseRef' && CARDS[t.dataset.id]) patchCard(t.dataset.id,{ref:t.value.trim().slice(0,180) || null});

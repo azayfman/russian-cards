@@ -4,7 +4,7 @@ import { S } from './store.js';
 import { clamp, rnd, sayClean, sayEn, markedSpeech, recKeys, wait, $, plain, mixAudioSession } from './util.js';
 import * as DATA from './data.js';
 
-let AC = null, out = null, sfxBus = null, ambBus = null, revBus = null, speechBus = null, noiseBuf = null, brownBuf = null;
+let AC = null, comp = null, sfxBus = null, ambBus = null, revBus = null, speechBus = null, noiseBuf = null, brownBuf = null;
 export function actx() {
   if (document.hidden || recording || sessionInterrupted()) return null;
   try {
@@ -12,21 +12,23 @@ export function actx() {
     mixSession();
     if (!AC || AC.state === 'closed') {
       AC?.removeEventListener?.('statechange', interrupted);
-      reverbStarted = false;
+      discardEffects();
       noiseBuf = brownBuf = null;
       AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
       AC.addEventListener?.('statechange', interrupted);
       // Some engines reset the category during context creation.
       mixSession();
-      const comp = AC.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .18;
-      out = AC.createGain(); out.gain.value = 1; comp.connect(out).connect(AC.destination);
-      sfxBus = AC.createGain(); sfxBus.connect(comp); ambBus = AC.createGain(); ambBus.gain.value = 0; ambBus.connect(comp); speechBus = AC.createGain(); speechBus.connect(comp);
-      // Unlock on the gesture. Generate effects only if they will be heard.
-      revBus=AC.createGain(); revBus.gain.value=.5;
+      comp = AC.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .18;
+      comp.connect(AC.destination);
+      ambBus = AC.createGain(); ambBus.gain.value = 0; ambBus.connect(comp);
+      speechBus = AC.createGain(); speechBus.connect(comp);
     }
     // Only a requested sound can resume the context. Leave other apps
     // alone when the OS interrupts us or the page comes back into view.
-    if (AC.state !== 'running') waking = AC.resume().then(mixSession, () => {});
+    if (AC.state !== 'running') {
+      const ctx = AC;
+      waking = ctx.resume().then(() => { if (ctx === AC) mixSession(); }, () => {});
+    }
     return AC;
   } catch (e) { return null; }
 }
@@ -51,14 +53,18 @@ function mixSession() {
 // A competing app can interrupt a clip without hiding this document.
 // Cancel the pending clip instead of retrying through the media player.
 function interrupted() {
-  if (document.hidden || recording) return;
+  if (!AC || document.hidden || recording) return;
   if (AC.state === 'running') { mixSession(); return; }
-  if (AC.state !== 'interrupted' && !(curSrc || cancelTake)) return;
+  if (AC.state !== 'interrupted' && !(curSrc || cancelTake)) {
+    discardEffects();
+    return;
+  }
   interruptStudy();
 }
 function interruptStudy() {
   allowAmbience = false;
   stopSpeak();
+  discardEffects();
   if (AMB.kind) stopAmb(true);
   window.dispatchEvent(new Event('rc-audio-interrupted'));
 }
@@ -72,6 +78,7 @@ try {
   });
 } catch {}
 export function applySession() {
+  if (!wantsCtx()) discardEffects();
   mixSession();
   idle();
 }
@@ -79,6 +86,7 @@ export function recordingSession(on) {
   recording = on;
   if (!on) { applySession(); ambience(); return; }
   stopSpeak();
+  discardEffects();
   if (AMB.kind) stopAmb(true);
   try {
     if (!S.musicMode && navigator.audioSession) navigator.audioSession.type = 'play-and-record';
@@ -103,18 +111,26 @@ function ensureNoise() {
   const a = noiseBuf.getChannelData(0), b = brownBuf.getChannelData(0); let last = 0;
   for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; a[i] = w; last = (last + .02 * w) / 1.02; b[i] = last * 3.5; }
 }
-let reverbStarted=false;
+// Suspended graphs retain scheduled notes and reverb. Disconnect their
+// entire branch so a later gesture cannot finish an old fanfare.
+let effectEpoch=0, reverbStarted=false;
+function discardEffects() {
+  effectEpoch++;
+  try { sfxBus?.disconnect(); } catch {}
+  sfxBus = revBus = null;
+  reverbStarted = false;
+}
 function prepareReverb() {
   if (reverbStarted) return;
   reverbStarted=true;
   // The direct bus plays immediately. Build the hall response in short
   // chunks so unlocking audio or playing a word never waits for it.
-  const ctx=AC;
+  const ctx=AC, bus=revBus;
   const len=Math.floor(ctx.sampleRate*1.9), ir=ctx.createBuffer(2,len,ctx.sampleRate);
   const left=ir.getChannelData(0), right=ir.getChannelData(1);
   let at=0;
   const fill=()=>{
-    if (ctx !== AC) return;
+    if (ctx !== AC || bus !== revBus) return;
     if (ctx.state==='closed' || !S.reverb) { reverbStarted=false; return; }
     const end=Math.min(len,at+8192);
     for (;at<end;at++) {
@@ -131,7 +147,18 @@ function prepareReverb() {
   };
   setTimeout(fill,0);
 }
-function dest(rev) { const g = AC.createGain(); g.connect(sfxBus); if (rev && S.reverb) { prepareReverb(); const s = AC.createGain(); s.gain.value = rev; g.connect(s).connect(revBus); } return g; }
+function dest(rev) {
+  if (!sfxBus) {
+    sfxBus = AC.createGain(); sfxBus.connect(comp);
+    revBus = AC.createGain(); revBus.gain.value = .5;
+  }
+  const g = AC.createGain(); g.connect(sfxBus);
+  if (rev && S.reverb) {
+    prepareReverb();
+    const s = AC.createGain(); s.gain.value = rev; g.connect(s).connect(revBus);
+  }
+  return g;
+}
 function tone(f, at, dur, o = {}) {
   if (!(f > 18) || f > 17000) return;
   const t = AC.currentTime + at, os = AC.createOscillator(), g = dest(o.rev); os.type = o.type || 'sine'; os.frequency.setValueAtTime(f, t);
@@ -210,8 +237,18 @@ export function sfx(n, ...a) {
   if (!wantsCtx() || document.hidden || !S.vol || !EV[n] || AC?.state === 'interrupted') return;
   if (UI.has(n) && !S.sfxUi) return; if (CELEB.has(n) && !S.sfxCeleb) return; if (KEYS.has(n) && !S.sfxKeys) return;
   if (!UI.has(n) && !CELEB.has(n) && !KEYS.has(n) && !S.sfxAnswer) return;
-  if (!actx()) return;
-  try { EV[n](pack(), ...a); } catch {}
+  const ctx = actx();
+  if (!ctx) return;
+  const play = () => { try { EV[n](pack(), ...a); } catch {} };
+  if (audioReady()) play();
+  else {
+    // Don't queue sounds behind a blocked resume or an interruption.
+    const epoch = effectEpoch, at = Date.now();
+    waking.then(() => {
+      if (epoch === effectEpoch && ctx === AC && audioReady() && Date.now() - at < 250 &&
+          wantsCtx() && !document.hidden && !sessionInterrupted()) play();
+    });
+  }
   idle();
 }
 export function thunder(vol = 1) { if (!wantsCtx() || !S.ambience || !S.ambVol || !AMB.kind || document.hidden || !audioReady()) return; try { const d = .15 + Math.random() * .5; noise(d, 2.6 + Math.random() * 1.5, { vol: vol * S.ambVol * 2.2, f: 180, sweep: 60, type: 'lowpass', brown: 1, rev: .7, att: .05 }); noise(d, .25, { vol: vol * S.ambVol * .9, f: 1400, sweep: 300, q: .5 }); } catch (e) { } }
@@ -254,7 +291,9 @@ function stopAmb(fast) {
   if (!ns.length) return;
   idle();
   if (AC && ambBus) { ambBus.gain.cancelScheduledValues(AC.currentTime); ambBus.gain.setTargetAtTime(0, AC.currentTime, fast ? .05 : .3); }
-  setTimeout(() => ns.forEach(n => { try { n.stop && n.stop(); } catch (e) { } try { n.disconnect(); } catch (e) { } }), fast ? 180 : 900);
+  const clean = () => ns.forEach(n => { try { n.stop?.(); } catch {} try { n.disconnect(); } catch {} });
+  if (document.hidden || recording || sessionInterrupted() || !audioReady()) clean();
+  else setTimeout(clean, fast ? 180 : 900);
 }
 // A saved soundscape starts only with a gesture, never on page load,
 // visibility alone or a statechange from a competing audio app.
@@ -270,6 +309,7 @@ window.addEventListener('keydown', startAmbience);
 function leaveAudio() {
   allowAmbience = false;
   stopSpeak();
+  discardEffects();
   if (AMB.kind) stopAmb(true);
   park();
 }
@@ -512,7 +552,17 @@ async function playRec(clip, rate, onstart, tok) {
       s.connect(g).connect(speechBus);
       curSrc = s; cancelSource = () => finish(false);
       s.onended = () => finish(true);
-      check = setTimeout(() => { if (ctx.currentTime === t0) finish(false); }, 450);
+      // After a call a context can report "running" with a frozen clock.
+      // Retire it without retrying playback. The next tap can open a new one.
+      check = setTimeout(() => {
+        if (ctx.currentTime !== t0 || curSrc !== s || ctx !== AC) return;
+        finish(false);
+        discardEffects();
+        if (AMB.kind) stopAmb(true);
+        ctx.removeEventListener?.('statechange', interrupted);
+        AC = null;
+        try { ctx.close().catch(() => {}); } catch {}
+      }, 450);
       timeout = setTimeout(() => finish(ctx.currentTime - t0 >= buf.duration - .05), (buf.duration + .5) * 1000);
       try { s.start(); onstart?.(); } catch { finish(false); }
     });

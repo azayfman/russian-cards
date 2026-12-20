@@ -84,7 +84,21 @@ def card_list(browser,url):
         assert 0<pg.locator('#clist [data-act=card]').count()<60
         tap(pg,'brClear')
         assert pg.locator('#clist [data-act=card]').count()==60
-        pg.locator('#brq').fill('snowmobilerare')
+        # Complete a pending search between pointerdown and pointerup.
+        # The tapped card must open before the filtered rows replace it.
+        row=pg.locator('#clist [data-act=card]').first
+        original=row.get_attribute('data-id')
+        row.hover()
+        pg.mouse.down()
+        pg.locator('#brq').evaluate("""el=>{
+            el.value='snowmobilerare';
+            el.dispatchEvent(new Event('input',{bubbles:true}));
+        }""")
+        pg.wait_for_timeout(220)
+        assert row.get_attribute('data-id')==original
+        pg.mouse.up()
+        assert control(pg,'cstar').get_attribute('data-id')==original
+        tap(pg,'closeSheet')
         pg.locator('#clist [data-act=card]').first.wait_for(state='detached')
         pg.locator('#brq').fill('карта')
         pg.locator('#clist [data-act=card]').first.wait_for()

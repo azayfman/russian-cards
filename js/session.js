@@ -4,14 +4,14 @@ import { audioPaper, testOutcome } from './assessment.js';
 import { voiceInfo } from './audio.js';
 import { lev, phraseSlip, spellingHint } from './spelling.js';
 // The study session: one engine, many modes. Each mode supplies show(card) and optional start().
-import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmtSec, wait, sayClean, DAYMS, dstart, dayAdd, NOTE } from './util.js';
+import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmtSec, wait, sayClean, sayEn, DAYMS, dstart, dayAdd, NOTE } from './util.js';
 import { ST, S, META, save, flush, logDay, logReview, popLog, setS } from './store.js';
 import { D, CARDS, byL, deckCards, LESSONS, PRON, PSAY, ruOf, sayOf, spokenForms, tense, lessonShort, lessonName, isCustom, verbHome, posName, genderName, hasVocab } from './data.js';
 import { SRC, cardVersion } from './data.js';
 import { evidence, pairKey, track, undoTrack, skillFor, selfRatedDrill, lemmaCard } from './learning.js';
 import { answerStep, sample, holdStep } from './checkpoint.js';
 import { matchStatus, longInterval, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown, restoreCard, newLeft, bringBack, reschedule } from './srs.js';
-import { sfx, hap, speak, stopSpeak, noRuVoice, hasNative, hasWordAudio } from './audio.js';
+import { sfx, hap, speak, stopSpeak, playbackSerial, noRuVoice, hasNative, hasWordAudio } from './audio.js';
 import { addXP, celebQ, streak, checkAch, questEvent, RANKS, insignia, grantFreeze, rankOf, studiedToday } from './game.js';
 import { SACT, stressPressed, toast, sheet, closeSheet, modal, closeModal, flash, noMotion, confetti, pulse, burst, sparkAt, tog, seg, sheetHead, dropSheetHandler, lightning } from './ui.js';
 
@@ -481,10 +481,29 @@ MODES.auto = {
     if (s.playing) hfMedia(s, true);
     if (s.ownsMedia) try { navigator.mediaSession.playbackState = s.playing ? 'playing' : 'paused'; if (typeof MediaMetadata === 'function') navigator.mediaSession.metadata = new MediaMetadata({ title: plain(ruOf(c)), artist: c.en }); } catch (e) { }
     if (!s.playing) { wakeOff(s); return; } wakeOn(s); s.last = Date.now(); const live = () => SES === s && s.tok === tk && s.playing;      // the screen stays lit only while it plays
-    const ru = async () => { for (let i = 0; i < Math.max(1, S.hfRepeat); i++) { if (!live()) return; await speak(sayOf(c), { force: true }); if (i < S.hfRepeat - 1) await wait(500); } };
-    const en = () => S.hfEn && live() ? speak(c.en, { lang: 'en-US', rate: 1.1, force: true }) : null;
-    // a verb table's back reads its forms («я чита́ю, ты чита́ешь…»), then the meaning
-    const side = async k => { if (k === 'back' && c.t === 'c') { if (live()) await speak(spokenForms(c.vb), { force: true }); await en(); return; } if ((rs === 'front') === (k === 'front')) await ru(); else await en(); };
+    // Stay on an unheard card when a course download or device voice fails.
+    // A tap on another speaker can legitimately replace this request.
+    const read = async (text, opts) => {
+      if (!live()) return;
+      const job = speak(text, { force: true, ...opts }), token = playbackSerial();
+      if (!await job && live() && token === playbackSerial()) {
+        pauseHandsFree();
+        toast('Audio unavailable', 'Tap Play to retry or Next to skip this card.', 'info');
+      }
+    };
+    const ru = async () => {
+      for (let i = 0; live() && i < Math.max(1, S.hfRepeat); i++) {
+        await read(sayOf(c));
+        if (live() && i < S.hfRepeat - 1) await wait(500);
+      }
+    };
+    const en = () => S.hfEn && sayEn(c.en) ? read(c.en, { lang: 'en-US', rate: 1.1 }) : null;
+    // A verb table reads its forms («я чита́ю, ты чита́ешь…»), then the meaning.
+    const side = async k => {
+      if (k === 'back' && c.t === 'c') { await read(spokenForms(c.vb)); await en(); }
+      else if ((rs === 'front') === (k === 'front')) await ru();
+      else await en();
+    };
     (async () => { if (!live()) return; await side('front'); if (!live()) return; await wait(S.hfFront * 1000); if (!live()) return; flipCard(); await side('back'); if (!live()) return; await wait(S.hfBack * 1000); if (!live()) return; tick(); s.cleared++; s.pos++; if (S.hfLoop && s.pos >= s.q.length) { s.pos = 0; s.cleared = 0; if (S.order !== 'book') s.q = shuffle(s.q); } showCur(); })();      // listening time is study time; nothing is scheduled. A loop comes round in a new order
   }
 };

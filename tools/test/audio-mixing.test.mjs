@@ -58,7 +58,17 @@ globalThis.speechSynthesis={
   speak(u) { voices.push(u.text);u.onstart();u.onend(); }
 };
 globalThis.SpeechSynthesisUtterance=class { constructor(text){this.text=text;} };
-const node=()=>({gain:{}, connect:n=>n, disconnect(){}});
+const tones=[];
+const param=()=>({setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}});
+const node=()=>({
+  gain:param(),
+  connect(n){this.next=n;return n;},
+  disconnect(){this.next=null;}
+});
+function audible(n) {
+  while (n && n!==contexts.at(-1).destination) n=n.next;
+  return !!n;
+}
 globalThis.AudioContext=class extends EventTarget {
   constructor() {
     super();
@@ -69,11 +79,15 @@ globalThis.AudioContext=class extends EventTarget {
     this.currentTime=0;
     contexts.push(this);
   }
-  async resume(){category='auto';this.state='running';}
+  async resume(){
+    if (failure==='blocked') await new Promise(resolve=>{release=resolve;});
+    category='auto';this.state='running';
+  }
   async suspend(){this.state='suspended';}
   async close(){this.state='closed';}
   createDynamicsCompressor(){return {...node(),threshold:{},knee:{},ratio:{},attack:{},release:{}};}
   createGain(){return node();}
+  createOscillator(){return {...node(),frequency:param(),start(){tones.push(this);},stop(){}};}
   createBufferSource(){
     const ctx=this;
     return {...node(),stop(){},start(){
@@ -211,15 +225,39 @@ function interrupt(state) {
   session.state=state;
   session.dispatchEvent(new Event('statechange'));
 }
+Object.assign(S,{soundPack:'court',reverb:false});
+a.sfx('good');
+const beforeCall=tones.length;
+assert.ok(beforeCall>1 && tones.every(audible));
 assert.equal(await a.speak('дублёнка',{onstart(){interrupt('interrupted');}}),false);
+assert.ok(!tones.some(audible),'A call must discard the whole scheduled fanfare');
 count=starts.length;
 assert.equal(await a.speak('дом',{force:true}),false);
 assert.equal(starts.length,count);
 interrupt('inactive');
+a.sfx('tap');
+assert.ok(tones.length===beforeCall+1 && audible(tones.at(-1)));
+assert.ok(!tones.slice(0,beforeCall).some(audible),'No old sounds after the next gesture');
+await contexts.at(-1).suspend();
+failure='blocked';
+a.sfx('good');
+interrupt('interrupted');
+interrupt('inactive');
+release();
+await delay(0);
+assert.equal(tones.length,beforeCall+1,'A pending resume must not play stale effects');
+const stuck=contexts.at(-1);
 failure='stuck';
 assert.equal(await a.speak('дом'),false,'A stalled clock cannot count as heard');
 failure='';
+assert.equal(stuck.state,'closed');
+assert.equal(await a.speak('дом'),true,'The next tap should recover without a page reload');
+assert.notEqual(stuck,contexts.at(-1));
+a.sfx('good');
+assert.ok(audible(tones.at(-1)));
 S.musicMode=true;
+a.applySession();
+assert.ok(!tones.some(audible),'Quiet mode also stops long effects');
 assert.equal(await a.speak('дом'),false);
 assert.equal(await a.speak('дом',{force:true,automatic:true}),false);
 assert.equal(await a.speak('дом',{force:true}),true);

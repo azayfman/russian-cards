@@ -11,7 +11,7 @@ const node = sel => {
 document.querySelector = node; document.body.style = {}; document.createElement = () => node('tmp');
 Object.assign(globalThis, { innerWidth: 390, innerHeight: 844, matchMedia: () => ({ matches: false }), requestAnimationFrame() { }, cancelAnimationFrame() { } });
 const spoken = []; let voices = [];
-globalThis.speechSynthesis = { getVoices: () => voices, cancel() { }, addEventListener() { }, speak(u) { spoken.push([u.text, u.lang]); setTimeout(() => u.onend && u.onend(), 1); } };
+globalThis.speechSynthesis = { getVoices: () => voices, cancel() { }, addEventListener() { }, speak(u) { u.onstart?.(); spoken.push([u.text, u.lang]); setTimeout(() => u.onend && u.onend(), 1); } };
 globalThis.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
 const media = {}; navigator.mediaSession = { setActionHandler(k, f) { media[k] = f; }, playbackState: '' };
 const { S, ST, META, logDay } = await import('../../js/store.js');

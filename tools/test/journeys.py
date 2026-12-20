@@ -991,6 +991,25 @@ def music(browser, url):
         until(pg,"soundLog.played>0")
         assert pg.evaluate("!soundLog.keys.length && !soundLog.elements && !soundLog.utterances.length")
         assert other.evaluate("!song.paused && !pauses")
+        # A missing download should pause on the unheard word. The Play
+        # button retries it without using the device voice or media player.
+        played=pg.evaluate("soundLog.played")
+        inspect(pg,'''se.closeSession();
+          const realFetch=window.fetch;
+          window.fetch=(input,...args)=>{
+            if (String(input).includes('audio/')) {
+              window.fetch=realFetch;
+              return Promise.resolve(new Response(null,{status:503}));
+            }
+            return realFetch(input,...args);
+          };
+          se.startSession('auto',d.byL[19].slice(0,2))''')
+        wait_for_session(pg,"!ses.playing && !ses.ownsMedia && ses.pos===0")
+        assert pg.evaluate("!soundLog.keys.length && !soundLog.elements && !soundLog.utterances.length")
+        key(pg,'hfPlay')
+        wait_for_session(pg,"ses.playing && ses.pos===0")
+        until(pg,"soundLog.played>"+str(played))
+        assert other.evaluate("!song.paused && !pauses")
         # When explicitly enabled, controls are released on every hide.
         inspect(pg,'''se.closeSession();Object.assign(S,{hfControls:true,native:false,sfx:false});
           se.startSession('auto',d.byL[18].slice(0,2))''')
