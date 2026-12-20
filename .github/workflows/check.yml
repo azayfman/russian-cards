@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [course, chromium, webkit]
+        suite: [course, chromium, webkit, firefox]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -50,16 +50,30 @@ jobs:
       - name: Install WebKit
         if: matrix.suite == 'webkit'
         run: python -m playwright install --with-deps webkit
+      - name: Install Firefox and a virtual speaker
+        if: matrix.suite == 'firefox'
+        run: |
+          python -m playwright install --with-deps firefox
+          sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
+          # The real Firefox decoder needs a running audio sink even on a
+          # headless runner. Keep the socket private to this ephemeral job.
+          mkdir -m 700 "$RUNNER_TEMP/pulse"
+          socket="$RUNNER_TEMP/pulse/native"
+          pulseaudio -n --daemonize=yes --exit-idle-time=-1 \
+            -L "module-native-protocol-unix socket=$socket" \
+            -L "module-null-sink sink_name=study rate=48000 channels=2"
+          PULSE_SERVER="unix:$socket" pactl list short sinks
+          echo "PULSE_SERVER=unix:$socket" >> "$GITHUB_ENV"
       - name: Check study, recovery, interaction and offline restart
         if: matrix.suite != 'course'
         env:
           ENGINE: ${{ matrix.suite }}
           RC_ACTION_LOG: ${{ runner.temp }}/actions.log
         run: |
-          if [[ "$ENGINE" == "webkit" ]]; then
-            engine=(--webkit)
-          else
+          if [[ "$ENGINE" == "chromium" ]]; then
             engine=(--chrome "$(command -v google-chrome)")
+          else
+            engine=("--$ENGINE")
           fi
           : > "$RC_ACTION_LOG"
           python tools/test/flows.py "${engine[@]}"

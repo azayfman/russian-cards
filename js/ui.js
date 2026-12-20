@@ -116,16 +116,26 @@ export function sheet(html, onClose, opts = {}) {
   }
   else if (!opts.keep) sheetStack = [];
   if (!wasOpen) lastFocus = bookmark(document.body);
-  $('#spc').innerHTML = html; el.hidden = false; el.classList.remove('out'); $('#sp').scrollTop = 0; $('#sp').style.transform = ''; sheetClose = onClose || null; sheetBack = opts.back || null;
+  $('#spc').innerHTML = html; el.hidden = false; el.classList.remove('out'); $('#sp').inert = false; $('#sp').scrollTop = 0; $('#sp').style.transform = ''; sheetClose = onClose || null; sheetBack = opts.back || null;
   named(); try { $('#sp').focus({ preventScroll: true }); } catch (e) { }
   if (!wasOpen && !opts.silent) sfx('open');
 }
+// Bind actions to the cards named when the panel opened. A delayed search or
+// dictionary download must never expand the scope of a confirmed change.
+const bulkTargets = new WeakMap();
+export function cardActions(cards, html, onClose) {
+  sheet(html, onClose);
+  const group = $('#spc [data-card-actions]');
+  if (group) bulkTargets.set(group, cards);
+}
+export const bulkCards = el => bulkTargets.get(el.closest('[data-card-actions]')) || [];
+
 export function sheetUpdate(html) {
   const sp = $('#sp'), root = $('#spc'), y = sp.scrollTop, focus = bookmark(root);
   root.innerHTML = html; sp.scrollTop = y; named(); focus?.();
 }
 export function closeSheet(silent) {
-  const el = $('#sheet'); if (el.hidden) return;
+  const el = $('#sheet'); if (!sheetOpen()) return;
   const f = sheetClose; sheetClose = null;
   if (sheetStack.length) {
     const p = sheetStack.pop(), root = $('#spc');
@@ -139,9 +149,20 @@ export function closeSheet(silent) {
   if (!silent) sfx('close');
   refocus(lastFocus); lastFocus = null;
   if (noMotion()) { el.hidden = true; $('#spc').innerHTML = ''; setDock(false); f && f(); return; }
-  el.classList.add('out'); clearTimeout(sheetT); sheetT = setTimeout(() => { el.hidden = true; el.classList.remove('out'); $('#spc').innerHTML = ''; setDock(false); }, 190); f && f();
+  // Keep the backdrop until the drawer is gone to catch accidental taps.
+  // Its controls and fields must stop accepting input straight away.
+  $('#sp').inert = true;
+  el.classList.add('out');
+  clearTimeout(sheetT);
+  sheetT = setTimeout(() => {
+    el.hidden = true;
+    el.classList.remove('out');
+    $('#spc').innerHTML = '';
+    setDock(false);
+  }, 150);
+  f && f();
 }
-export const sheetOpen = () => !$('#sheet').hidden;
+export const sheetOpen = () => shown('#sheet');
 export const dropSheetHandler = () => { sheetClose = null; };
 // Leave every open drawer at once (before a session starts, or to look at the painting).
 export function closeSheets() { sheetStack = []; sheetClose = null; sheetBack = null; closeSheet(true); }
@@ -200,6 +221,15 @@ export function watchLayer(el) {
   if (typeof MutationObserver === 'function') new MutationObserver(layers).observe(el, { attributes:true, attributeFilter:['hidden'] });
 }
 try { if (typeof MutationObserver === 'function') { const mo = new MutationObserver(layers); for (const id of ['#ses', '#lab', '#sheet', '#modal']) { const e = document.getElementById(id.slice(1)); if (e) mo.observe(e, { attributes: true, attributeFilter: ['hidden', 'class'] }); } } } catch (e) { }
+// Holding a key must never supply a second confirmation or dismiss
+// another layer. Preserve normal editing in multi-line text fields.
+document.addEventListener('keydown', e => {
+  if (!e.repeat || e.isComposing || e.target.isContentEditable) return;
+  if (e.key !== 'Escape' && !(e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') &&
+      !(e.key === ' ' && e.target.closest?.('button,[role=button],[role=switch]'))) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+}, true);
 // A div or span that acts as a button answers Enter and Space like one (phrase rows, say); real buttons and labels do it themselves.
 document.addEventListener('keydown', e => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.matches && t.matches('[role=button][tabindex]:not(button,a,label,input,.w)')) { e.preventDefault(); t.click(); } });
 

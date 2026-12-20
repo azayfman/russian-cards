@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 import time
 import json
-from flows import Handler, Server, act, inspect, sync_playwright, watch_actions
+from flows import Handler, Server, act, browser_args, engine_for, inspect, phone, sync_playwright, watch_actions
 
 
 def until(pg, predicate, timeout=18000):
@@ -48,7 +48,7 @@ def verify_media(pg, manifest):
     assert result == [len(expected),sum(manifest['sizes'][f] for f in expected),0,[]],result
 
 
-def run(engine, chrome=None, all_media=False):
+def run(engine, options, all_media=False):
     base = Path(__file__).resolve().parents[2]
     server = Server(('127.0.0.1', 0), partial(Handler, directory=str(base)))
     url = 'http://127.0.0.1:%d/?sw=1' % server.server_port
@@ -58,10 +58,8 @@ def run(engine, chrome=None, all_media=False):
     with TemporaryDirectory() as folder:
         @contextmanager
         def reopen():
-            extra = {'executable_path': chrome, 'args':['--mute-audio']} if chrome else {}
             ctx = engine.launch_persistent_context(user_data_dir=folder,
-                viewport={'width':375,'height':667}, is_mobile=True, has_touch=True,
-                reduced_motion='reduce', **extra)
+                **phone(engine,375,667), reduced_motion='reduce', **options)
             try:
                 watch_actions(ctx)
                 pg = ctx.pages[0] if ctx.pages else ctx.new_page()
@@ -168,11 +166,9 @@ def run(engine, chrome=None, all_media=False):
 
 if __name__ == '__main__':
     parser=ArgumentParser()
-    group=parser.add_mutually_exclusive_group(required=True)
-    group.add_argument('--chrome')
-    group.add_argument('--webkit',action='store_true')
+    browser_args(parser,required=True)
     parser.add_argument('--all-media',action='store_true',
                         help='Also save and check every recording and painting on a cold offline launch')
     args=parser.parse_args()
     with sync_playwright() as playwright:
-        run(playwright.webkit if args.webkit else playwright.chromium, args.chrome, args.all_media)
+        run(*engine_for(playwright,args), all_media=args.all_media)

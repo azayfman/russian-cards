@@ -1,19 +1,18 @@
 """Interaction, accessibility and offline-safe practice with synthetic profiles.
-Run python tools/test/journeys.py --chrome /path/to/chromium or --webkit.
+Run python tools/test/journeys.py --chrome /path/to/chromium, --webkit or --firefox.
 """
 from argparse import ArgumentParser
 from pathlib import Path
-import os
 import sys
 import traceback
 
-from flows import locally, profile, act, inspect, wait_for_session, sync_playwright, watch_actions
+from flows import browser_args, engine_for, phone, locally, profile, act, inspect, wait_for_session, sync_playwright, watch_actions
 from offline_browser import until
 from recovery import history_recovery, practice_recovery, quota_recovery, writer_lease
 from study_paths import (
     card_scroll, coaching_buttons, deck_tools, delayed_reference, early_trial, lesson_buttons, lesson_scopes, offline_fail,
     edit_pending_text, late_study, leave_plan, midnight_exam, search_dictionary, search_pages,
-    section_retry, spelling_retry, today_buttons,
+    section_retry, spelling_retry, today_buttons, quick_actions, bulk_actions,
 )
 from preferences import phone_icon, prior_sample, settings_and_recovery
 from controls import (
@@ -399,7 +398,7 @@ def forward_mock(browser,url):
 
 def slow_start(browser,url):
     """The early watchdog must work even if no module code runs."""
-    ctx=browser.new_context(viewport={'width':320,'height':568},is_mobile=True,has_touch=True)
+    ctx=browser.new_context(**phone(browser.browser_type,320,568))
     try:
         errors=[]
         ctx.on('weberror',lambda e:errors.append(str(e.error)))
@@ -421,8 +420,7 @@ def setup(browser,url):
     choices=[(1,320,568),(20,768,684),(109,568,320)]
     zoomed=False
     for lesson,w,h in choices:
-        ctx=browser.new_context(viewport={'width':w,'height':h},is_mobile=True,
-            has_touch=True,reduced_motion='reduce')
+        ctx=browser.new_context(**phone(browser.browser_type,w,h),reduced_motion='reduce')
         errors=[]
         watch_actions(ctx)
         ctx.on('weberror',lambda exc:errors.append(str(exc.error)))
@@ -940,13 +938,12 @@ def personal_cards(browser,url):
 
 def main():
     ap=ArgumentParser(description=__doc__)
-    ap.add_argument('--chrome',default=os.getenv('CHROME'))
-    ap.add_argument('--webkit',action='store_true')
+    browser_args(ap)
     ap.add_argument('--only',nargs='*')
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[2]
     cases=(
-        card_scroll, search_pages, search_dictionary,
+        quick_actions, bulk_actions, card_scroll, search_pages, search_dictionary,
         midnight_exam, leave_plan, edit_pending_text,
         late_study, section_retry,
         handoff_recovery, cancel_recovery, reset_recovery, history_recovery,
@@ -970,7 +967,8 @@ def main():
         ap.error('Unknown case')
     failed=0
     with locally(root) as url, sync_playwright() as pw:
-        browser=pw.webkit.launch() if args.webkit else pw.chromium.launch(executable_path=args.chrome,args=['--mute-audio'])
+        engine,options=engine_for(pw,args)
+        browser=engine.launch(**options)
         print(browser.browser_type.name,browser.version,flush=True)
         try:
             for case in cases:

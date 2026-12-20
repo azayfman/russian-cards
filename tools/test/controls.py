@@ -297,6 +297,10 @@ def dictionary(browser,url):
         until(pg,"document.querySelector('#orScope').value==='all'",30000)
         assert pg.locator('#orlist [data-act=card]').count()
         tap(pg,'orBulk')
+        # A background search can update the visible list while the menu
+        # is up. An already opened action still applies to the original list.
+        pg.locator('#orq').evaluate('''el=>{el.value="snowmobilerare";el.dispatchEvent(new Event('input',{bubbles:true}))}''')
+        until(pg,"document.querySelector('#orlist .empty') !== null")
         tap(pg,'orBulkDo','[data-b=star]')
         assert inspect(pg,"return Object.keys(ST.cards).some(k=>k.startsWith('o:') && ST.cards[k].st)")
         view(pg,'home')

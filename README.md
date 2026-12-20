@@ -104,7 +104,7 @@ A browser keeps a site's data by its address, here `azayfman.github.io`, not by 
 
 ## What's new
 
-- **December 2026 review.** Revised grading, separated written and listening evidence, protected progress across tabs and imports, filled course example gaps and revised reading choices. Added scoped plans, spoken replies, delayed personal comparisons, selective offline downloads, accessible Russian keyboards and automated release checks.
+- **December 2026 review.** Revised grading, separated written and listening evidence, protected progress across tabs and imports, filled course example gaps and revised reading choices. Added scoped plans, spoken replies, delayed personal comparisons, selective offline downloads, accessible Russian keyboards and automated release checks. Tab switches and cards have shorter transitions. **Back** can undo a grade immediately, including from the session summary.
 
 ## Flashcard picture credits
 
@@ -137,7 +137,7 @@ The app is static HTML, CSS and JavaScript with no runtime package install. The 
 
 1. Run `python tools/build_site.py` to link examples, fingerprint the course and media, and regenerate `data/assets.json` and `sw.js`. Commit the generated files along with their sources.
 2. Run `npm ci --prefix tools --ignore-scripts`, `npm --prefix tools run lint` and `node tools/check.mjs --ui`. Set `CHROME` to the Chromium or Chrome executable. The linter checks each button against its event dispatcher, including shared keyboards and menu helpers. Tests cover course data, answer keys, scheduling in several time zones, browser startup and study modes.
-3. For the browser journeys install `playwright==1.62.0` in Python and run `python -m playwright install --with-deps webkit`. Run each of `tools/test/flows.py`, `tools/test/journeys.py` and `tools/test/offline_browser.py` with `python` and either `--chrome /path/to/chrome` or `--webkit`. They use disposable profiles and simulated sync.
+3. For the browser journeys install `playwright==1.62.0` in Python and run `python -m playwright install --with-deps webkit firefox`. Run each of `tools/test/flows.py`, `tools/test/journeys.py` and `tools/test/offline_browser.py` with `python` and one of `--chrome /path/to/chrome`, `--webkit` or `--firefox`. They use disposable profiles and simulated sync. Firefox uses a narrow touch viewport and needs an audio output. On headless Linux the [workflow](.github/workflows/check.yml) sets up a virtual speaker.
    For the same button check as CI, set `export RC_ACTION_LOG="$(mktemp)"` before the three scripts and run `npm --prefix tools run lint` again in that shell afterwards. Use a fresh log for each engine. This compares trusted pointer and keyboard activations with every registered action name. Journeys also assert the resulting changes. No study answers, field values or recordings enter the log. Unset `RC_ACTION_LOG` after testing.
    For the complete offline check used in CI, add `--all-media` to `tools/test/offline_browser.py`. It downloads every recording and painting in a disposable browser profile, stops the server, restarts the browser and checks the bytes of every item against the release manifest.
 4. After pushing, GitHub Actions checks the published build on the main branch. `python tools/verify_release.py --core --wait 480` compares the live worker, manifest and course with the local build. Use `--all` for the full media library. `node tools/test/live.mjs` also exercises the live site offline.

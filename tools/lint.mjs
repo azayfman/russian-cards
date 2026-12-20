@@ -19,6 +19,9 @@ const lint = new ESLint({
       rules:{
         'course/actions':'error',
         'no-undef':'error',
+        // Catch reads before initialization in the same execution context.
+        // Deferred event handlers can refer to later module bindings.
+        'no-use-before-define':['error',{functions:false,variables:false,classes:false}],
         'no-redeclare':'error',
         'no-const-assign':'error',
         'no-import-assign':'error',

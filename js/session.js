@@ -103,11 +103,14 @@ export function updHead() {
   const left = s.mode === 'test' && s.boxEnd && !s.fin ? Math.max(0, Math.ceil((s.boxEnd - Date.now()) / 1000)) : -1, sc = $('#scount');      // a timed test shows its clock here, written in one place so it does not flicker
   sc.textContent = s.hideCount ? '' : s.cleared + '/' + s.total + (left >= 0 ? ' · ' + fmtSec(left) : ''); if (sc.style) sc.style.color = left >= 0 && left <= 60 ? 'var(--bad)' : '';
 }
-export function showCur() {
+export function showCur({ restoring = false } = {}) {
   const s = SES; if (!s) return;
   s.cardObserver?.disconnect();
   s.cardObserver = null;
-  if (s.preflight) return showSoundCheck(s); clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.clock); s.go = null; s.busy = false; pullDue(s); updHead();
+  if (s.preflight) return showSoundCheck(s); clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.clock); s.go = null; s.busy = false;
+  // Back restores this exact card. Check for due repeats after the next answer.
+  if (!restoring) pullDue(s);
+  updHead();
   if (s.boxEnd && Date.now() > s.boxEnd && !s.fin) { if (s.mode === 'test') { s.expired = true; toast('Time is up', 'Unanswered questions count as wrong', 'clock'); } else toast('Time box finished', S.timebox + ' minutes are up', 'clock'); return finish(); }
   if (s.pos >= s.q.length && !MODES[s.mode].endless) return finish();
   s.shown = Date.now(); MODES[s.mode].show(s.q[s.pos]);
@@ -142,7 +145,7 @@ export function react(ok, strong) {
 function snap(id, prev, now) {
   const s = SES, d = dkey(now), step = s.opts.today;
   return { id, prev, at: now, day: d, log: clone(logDay()), xp: META.xp, tot: clone(META.tot), best: clone(META.best), quests: clone(META.quests[d]), ach: clone(META.ach), celeb: celebQ.slice(), q: s.q.slice(),
-    ses: { pos: s.pos, cleared: s.cleared, total: s.total, right: s.right, wrong: s.wrong, combo: s.combo, xp: s.xp, best: s.best, selfCount:s.selfCount, checkedRun:s.checkedRun, act: s.act, learned: s.learned, mastered: s.mastered, firstToday: s.firstToday, tries: { ...s.tries } },
+    ses: { pos: s.pos, cleared: s.cleared, total: s.total, right: s.right, wrong: s.wrong, combo: s.combo, xp: s.xp, best: s.best, selfCount:s.selfCount, checkedRun:s.checkedRun, lrn:s.lrn && new Map(s.lrn), act: s.act, learned: s.learned, mastered: s.mastered, firstToday: s.firstToday, tries: { ...s.tries } },
     missed: [...s.missed.keys()], step: step?.ids?.includes(id) ? Object.hasOwn(step.answers || {}, id) : null };
 }
 // Record one answer. g: 1 again, 2 hard, 3 good, 4 easy. o.srs: true (schedule), 'practice' (schedule if it helps), false. o.light: a pick among options.
@@ -234,10 +237,12 @@ export function undoCore() {
   Object.assign(s, h.ses); s.q = h.q; s.missed = new Map(h.missed.map(id => [id, CARDS[id]]).filter(x => x[1])); save('both'); return true;
 }
 export function undo() {
-  const s = SES; if (!s || s.busy || s.mode === 'test') return;
+  // The answer is recorded before its exit animation. Back can cancel
+  // the pending advance as soon as there is a history entry to restore.
+  const s = SES; if (!s || s.mode === 'test') return;
   if (s.fin) { if (!(s.mode === 'review' || s.mode === 'cards') || !s.hist.length) return; s.fin = false; if (s.boxEnd && Date.now() > s.boxEnd) s.boxEnd = Date.now() + 60000; }      // back from the summary to the last card; an expired time box gives it a minute
   clearTimeout(s.timer); s.go = null;
-  if (undoCore()) { sfx('swipe'); hap(); $('#combo').hidden = true; showCur(); const el = $('#fc'); if (el && !noMotion()) { el.classList.remove('in'); el.classList.add('backin'); } } else { toast('This is the first card', 'There is nothing before it to go back to', 'info'); sfx('err'); }
+  if (undoCore()) { sfx('swipe'); hap(); $('#combo').hidden = true; showCur({restoring:true}); const el = $('#fc'); if (el && !noMotion()) { el.classList.remove('in'); el.classList.add('backin'); } } else { toast('This is the first card', 'There is nothing before it to go back to', 'info'); sfx('err'); }
 }
 
 // ----- flashcards
@@ -364,7 +369,9 @@ export function gradeCard(g) {
   if (s.tries[c.id] < 5 && !(s.mode === 'review' && S.srs)) rq = g === 1 && S.requeue;
   if (s.mode === 'review' && S.srs && S.requeue && st && (st.s === 1 || st.s === 3) && !s.opts.noSrs) (s.lrn ??= new Map()).set(c.id, c);
   if (el) { const sm = el.querySelector(g === 1 ? '.stamp.n' : g === 2 ? '.stamp.h' : g === 4 ? '.stamp.e' : '.stamp.y'); sm && sm.classList.add('hit'); el.style.transition = ''; el.classList.remove('in'); el.classList.add(g === 1 ? 'outL' : g === 2 ? 'outD' : g === 4 ? 'outU' : 'outR'); }
-  s.timer = setTimeout(() => { if (SES === s) advance(c, rq, far); }, noMotion() ? 0 : 200);
+  const back = sfoot.querySelector('[data-act="undo"]');
+  if (back?.disabled) { back.disabled = false; back.style.opacity = ''; }
+  s.timer = setTimeout(() => { if (SES === s && !s.fin) advance(c, rq, far); }, noMotion() ? 0 : 140);
 }
 // Overlong answers, tables and notes use native scrolling, including
 // when all four grades are enabled. Keep the vertical keys for reading
@@ -1110,7 +1117,7 @@ const gradeOf = acc => acc >= 90 ? 'A' : acc >= 80 ? 'B' : acc >= 70 ? 'C' : acc
 // A missed sentence or number has no card to open: its row reads it aloud instead.
 export function missedHtml() { const s = SES; if (!s.missed.size) return ''; return `<div class="missed"><h2 class="sec"><span>To go over again</span></h2><div class="grp">${[...s.missed.values()].slice(0, 40).map(c => `<button class="crow" ${CARDS[c.id] ? `data-act="card" data-id="${esc(c.id)}"` : `data-act="say" data-say="${esc(plain(c.ru || ''))}" data-force="1" aria-label="Listen: ${esc(plain(c.ru || ''))}"`}><i class="dot ${CARDS[c.id] ? stat(c.id) : ''}"></i><span><b class="ru">${ruH(c.t === 'f' ? PRON[c.i] + ' ' + c.f : ruOf(c))}</b><small>${esc(c.en)}</small></span></button>`).join('')}</div></div>`; }
 export function finish() {
-  const s = SES; if (!s || s.fin) return; s.fin = true; s.cardObserver?.disconnect(); s.onFinish?.(); s.go = null; clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); wakeOff(s); if (s.mode === 'auto') hfMedia(s, false); $('#combo').hidden = true;
+  const s = SES; if (!s || s.fin) return; s.fin = true; s.busy = false; s.cardObserver?.disconnect(); s.onFinish?.(); s.go = null; clearTimeout(s.timer); clearTimeout(s.limT); clearInterval(s.iv); clearInterval(s.clock); s.tok++; stopSpeak(); wakeOff(s); if (s.mode === 'auto') hfMedia(s, false); $('#combo').hidden = true;
   const tot = s.right + s.wrong, unans = s.mode === 'test' ? Math.max(0, s.total - tot) : 0, acc = tot + unans ? Math.round(s.right / (tot + unans) * 100) : 100;
   const fin = [];
   if (!s.selfCount && tot >= 10) {

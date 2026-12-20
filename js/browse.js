@@ -4,7 +4,7 @@ import { ST, S, META, save, readLog } from './store.js';
 import { D, CARDS, byL, byLx, deckCards, LESSONS, lessonName, lessonShort, lessonLabel, customDecks, isCustom, CUSTOM0, PRON, ruOf, sayOf, loadDict, DICT, addCustom, removeCustom, dropCustoms, searchCards, posName, genderName, audioFor, THEM0 } from './data.js';
 import { skillPanel, contextGap } from './coach.js';
 import { stat, matchStatus, STATUS, patchCard, markKnown, resetCards, reschedule, recallNow, isDue } from './srs.js';
-import { sheet, sheetUpdate, closeSheet, sheetOpen, toast, sheetHead, confirmTap, SACT, isDocked } from './ui.js';
+import { sheet, sheetUpdate, cardActions, bulkCards, closeSheet, sheetOpen, toast, sheetHead, confirmTap, SACT, isDocked } from './ui.js';
 import { SES, hooks, tinAttr } from './session.js';
 import { sfx, hap } from './audio.js';
 import { prepSentences, sentencesReady } from './drills.js';
@@ -348,13 +348,23 @@ export function importRows(text) {
   return true;
 }
 export function bulkSheet() {
-  const cs = brList(), N = plural(cs.length, 'card'), own = cs.length && cs.every(c => c.custom);
-  sheet(`${sheetHead(N + ' shown')}<div class="grp">
-  <button class="row" data-act="bulk" data-b="study"><i class="lead">${ic('play')}</i><span>Study these now<small>Opens them as flashcards</small></span>${ic('next')}</button><button class="row" data-act="bulk" data-b="test"><i class="lead">${ic('clip')}</i><span>Test me on these</span>${ic('next')}</button>
+  const cs = brList();
+  if (!cs.length) {
+    sheet(`${sheetHead('No matching cards')}<p class="note">Change the filters or edit your search to find cards.</p>
+      <button class="btn p full" data-act="brFilter">Edit filters</button>`, () => renderCards());
+    return;
+  }
+  const N = plural(cs.length, 'card'), own = cs.every(c => c.custom);
+  const vocab = cs.filter(c => c.t === 'v').length, testable = cs.filter(c => c.t !== 'f').length;
+  cardActions(cs, `${sheetHead(N + (cs.wide ? ' across all lessons' : ' shown'))}
+  ${!testable ? '<p class="note">Study verb forms as flashcards. Tests use vocabulary and verb tables.</p>' : ''}
+  <div class="grp" data-card-actions>
+  <button class="row" data-act="bulk" data-b="study"><i class="lead">${ic('play')}</i><span>Study these now<small>${cs.length > 200 ? 'Opens the first 200 as flashcards' : 'Opens them as flashcards'}</small></span>${ic('next')}</button>
+  ${testable ? `<button class="row" data-act="bulk" data-b="test"><i class="lead">${ic('clip')}</i><span>Test me on these<small>${plural(Math.min(testable, S.testN), 'question')}${testable < cs.length ? ' · excludes individual verb forms' : ''}</small></span>${ic('next')}</button>` : ''}
   <button class="row" data-act="bulk" data-b="known" data-confirm="${N} marked as known"><i class="lead">${ic('check')}</i><span>Mark all ${N} as known<small>Reviews are spread over the coming weeks</small></span>${ic('next')}</button>
   <button class="row" data-act="bulk" data-b="star"><i class="lead">${ic('star')}</i><span>Star all</span>${ic('next')}</button><button class="row" data-act="bulk" data-b="unstar"><i class="lead">${ic('star')}</i><span>Remove stars</span>${ic('next')}</button>
   <button class="row" data-act="bulk" data-b="susp"><i class="lead">${ic('noeye')}</i><span>Suspend all<small>Suspended cards never come up</small></span>${ic('next')}</button><button class="row" data-act="bulk" data-b="unsusp"><i class="lead">${ic('eye')}</i><span>Unsuspend all</span>${ic('next')}</button>
-  <button class="row" data-act="bulk" data-b="export"><i class="lead">${ic('download')}</i><span>Export as text<small>Tab-separated, ready for Anki or Quizlet</small></span>${ic('next')}</button>
+  ${vocab ? `<button class="row" data-act="bulk" data-b="export"><i class="lead">${ic('download')}</i><span>Export as text<small>${plural(vocab, 'vocabulary card')} · tab-separated for Anki or Quizlet</small></span>${ic('next')}</button>` : ''}
   <button class="row danger" data-act="bulk" data-b="reset" data-confirm="the schedules of ${N} are erased"><i class="lead">${ic('undo')}</i><span>Reset the progress of ${N}<small>They become new cards again, and their schedules are lost</small></span>${ic('next')}</button>
   ${own ? `<button class="row danger" data-sact="bulkDel" data-n="${cs.length}"><i class="lead">${ic('trash')}</i><span>Delete these ${N}<small>Your own cards only. They cannot be brought back</small></span>${ic('next')}</button>` : ''}</div>`, () => hooks.refresh());
 }
@@ -377,7 +387,14 @@ Object.assign(SACT, {
   cmore(el) { setTimeout(() => { CARDMORE = el.open; }, 0); },      // the schedule fold stays as it was left
   cunleech(el) { const id = el.dataset.id; patchCard(id, { le: 0 }); toast('No longer marked difficult', 'It comes back to the mark if it keeps slipping', 'check'); sfx('seg'); openCard(id, true); },      // 0, not null: the scheduler would copy an old mark back
   creset(el) { confirmTap(el, () => { const id = el.dataset.id; resetCards([id]); toast('Progress reset for this card', 'It is a new card again'); sfx('seg'); openCard(id, true); }); },
-  bulkDel(el) { confirmTap(el, () => { const ids = brList().filter(c => c.custom).map(c => c.id); deleteCustoms(ids); closeSheet(); toast(plural(ids.length, 'card') + ' deleted', '', 'check'); sfx('seg'); hooks.refresh(); }); },
+  bulkDel(el) {
+    const cs = bulkCards(el);
+    if (!cs.length || cs.length !== +el.dataset.n || !cs.every(c => c.custom)) return;
+    confirmTap(el, () => {
+      deleteCustoms(cs.map(c => c.id)); closeSheet();
+      toast(plural(cs.length, 'card') + ' deleted', '', 'check'); sfx('seg'); hooks.refresh();
+    });
+  },
   deckRen(el) {
     const n = +el.dataset.n, d = ST.decks.find(x => x.id === n); if (!d) return; const name = (prompt('New name of the deck', d.name) || '').trim(); if (!name || name === d.name) return;
     if (customDecks().some(x => x.id !== n && x.name.toLowerCase() === name.toLowerCase())) { toast('Another deck has that name', '', 'info'); sfx('err'); return; }

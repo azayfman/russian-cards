@@ -12,9 +12,9 @@ import { sfx, hap, speak, playbackSerial, stopSpeak, actx, ambience, noRuVoice, 
 import { useFreezes, streak, celebQ, checkAch } from './game.js';
 import { SES, MODES, hooks, startSession, closeSession, quitSession, finish, flipCard, scrollCard, gradeCard, undo, pick, checkWrite, hint, kbPress, matchTap, blitzAns, testTF, sesMenu, showCeleb, showCur, updStressBtn, afterAnswer, announce, sbody, typeCheck, introNext, undoCore } from './session.js';
 import { DRILLS, prepDrill, prepSentences, stressTap, tileTap, tileBack, genderPick, buildTap, buildBack, recToggle, recPlay, speakGrade } from './drills.js';
-import { ROOT, sheet, sheetUpdate, closeSheet, closeSheets, sheetOpen, dropSheetHandler, modal, closeModal, toast, confirmTap, applyTheme, applySettings, currentTheme, setTilt, noMotion, sheetHead, confetti, tog, seg } from './ui.js';
+import { ROOT, sheet, sheetUpdate, bulkCards, closeSheet, closeSheets, sheetOpen, dropSheetHandler, modal, closeModal, toast, confirmTap, applyTheme, applySettings, currentTheme, setTilt, noMotion, sheetHead, confetti, tog, seg } from './ui.js';
 import { TAB, setTab, VIEWS, refreshView, renderHome, renderCourse, lessonHub, openDeck, deckUpd, customSheet, wodState, phraseSheet, ordersSheet, trainersSheet } from './views.js';
-import { BR, renderCards, brRows, brList, openCard, addCardSheet, newCustom, editCustom, deleteCustom, importRows, bulkSheet, deckChoice, FLAGS, filterSheet, filterUpd } from './browse.js';
+import { BR, renderCards, brRows, openCard, addCardSheet, newCustom, editCustom, deleteCustom, importRows, bulkSheet, deckChoice, FLAGS, filterSheet, filterUpd } from './browse.js';
 import { renderStats } from './stats.js';
 import { renderSettings, settingsSearch, SPEC, creditsSheet, sectionSheet, refreshSection, SECTIONS, recoverySheet } from './settings.js';
 import { grammarSheet, grammarIndex, refSheet } from './grammar.js';
@@ -66,9 +66,21 @@ const TABY = {};
 function showTab(v) {
   if (TAB && TAB !== v) TABY[TAB] = window.scrollY;
   if (TAB !== v && isDocked()) closeSheets();      // the card pane belongs to the Cards screen (wide.css)
-  if (document.documentElement.dataset) document.documentElement.dataset.tab = v; setTab(v); for (const k of TABS) $('#v-' + k).hidden = k !== v; $$('#tabs button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); $('.tabbar').style.setProperty('--ti', TABS.indexOf(v));
-  window.scrollTo(0, 0); const el = $('#v-' + v); el.style.animation = 'none'; refreshView(); void el.offsetWidth; el.style.animation = ''; if (v === 'set') offlineRow();      // drawn first: the restart lays out the new view, not the old one
-  if (TABY[v]) window.scrollTo(0, TABY[v]);
+  if (document.documentElement.dataset) document.documentElement.dataset.tab = v;
+  setTab(v);
+  for (const k of TABS) $('#v-' + k).hidden = k !== v;
+  $$('#tabs button').forEach(b => {
+    const selected = b.dataset.v === v;
+    b.classList.toggle('on', selected);
+    if (selected) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  $('.tabbar').style.setProperty('--ti', TABS.indexOf(v));
+  // Unhiding starts the CSS entrance animation. Render first so restoring
+  // a scroll position only lays out the new content once.
+  refreshView();
+  window.scrollTo(0, TABY[v] || 0);
+  if (v === 'set') offlineRow();
 }
 // ----- data moves
 // A backup made: the date shows at once, in the Settings screen and in an open Offline and data section.
@@ -407,11 +419,12 @@ const ACT = {
   saveEdit(el) { if (!$('#acr').value.trim() || !$('#ace').value.trim()) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } const d = deckChoice(); if (d == null) return; if (!editCustom(el.dataset.id, $('#acr').value, $('#ace').value, d, $('#acx').value, $('#acxe').value)) { toast('Fill in both sides', '', 'info'); sfx('err'); return; } closeSheet(); toast('Card saved', '', 'check'); sfx('good'); },
   addBulk() { if (importRows($('#acb').value)) announce(checkAch(false)); },
   bulk(el) {
-    const b = el.dataset.b, cs = brList(), ids = cs.map(c => c.id), run = () => {
+    const cs = bulkCards(el); if (!cs.length) return;
+    const b = el.dataset.b, ids = cs.map(c => c.id), run = () => {
       if (b === 'study') { closeSheets(); return startSession('cards', cs.slice(0, 200)); } if (b === 'test') { closeSheets(); return startSession('test', cs.filter(c => c.t !== 'f')); }
-      if (b === 'export') { closeSheet(); return doExport(asText(cs.filter(c => c.t !== 'c' && c.t !== 'f')), 'russian-cards.txt', 'Cards as text'); }
+      if (b === 'export') { closeSheet(); return doExport(asText(cs.filter(c => c.t === 'v')), 'russian-cards.txt', 'Cards as text'); }
       if (b === 'known') markKnown(ids, true); else if (b === 'reset') resetCards(ids); else ids.forEach(id => { if (b === 'star') patchCard(id, { st: 1 }); else if (b === 'unstar') { if (ST.cards[id]?.st) patchCard(id, { st: null }); } else if (b === 'susp') patchCard(id, { su: 1 }); else if (ST.cards[id]?.su) patchCard(id, { su: null }); });
-      closeSheet(); toast('Done', ids.length + ' cards updated', 'check'); sfx('good');
+      closeSheet(); toast('Done', plural(ids.length, 'card') + ' updated', 'check'); sfx('good');
     }; el.dataset.confirm ? confirmTap(el, run) : run();
   },
   // settings
@@ -458,7 +471,11 @@ const ACT = {
     });
   },
   async export() { const d = await fullState(); if (d.revlog === null) toast('The review history could not be read', 'The backup holds everything else', 'info'); doExport(JSON.stringify(d), 'russian-cards-backup-' + dkey() + '.json', 'Backup'); },
-  exportDeck() { doExport(asText(deckCards({ types: { v: true, c: false, f: false } })), 'russian-deck.txt', 'Deck as text'); },
+  exportDeck() {
+    const cs = deckCards({ types: { v: true, c: false, f: false } });
+    if (!cs.length) return toast('No vocabulary to export', 'Choose a deck with vocabulary cards first.', 'info');
+    doExport(asText(cs), 'russian-deck.txt', 'Deck as text');
+  },
   copyEx(el) { const t = $('#exta'), bk = !!el.dataset.bk, no = () => { if (t) { t.select(); toast('Select all and copy', '', 'info'); } else toast('It could not be copied', 'Use Save it as a file', 'info'); }; try { navigator.clipboard.writeText(t ? t.value : EXT).then(() => { if (bk) backedUp(); toast('Copied', bk ? 'Paste it somewhere outside this phone' : '', 'check'); }, no); } catch (e) { no(); } },
   async import(el) {
     const current = currentControl(el), u = await readUndo();
@@ -534,7 +551,10 @@ function onSet(k) {
   if (k === 'fxTilt') setTilt(S.fxTilt); if (k === 'ambience' || k === 'sfx') ambience();
   if (['algo', 'srs', 'fx', 'accent', 'cardStyle', 'theme', 'themeRotate', 'sfx', 'ambience', 'tts', 'localVoiceOnly', 'autoAdv', 'fourBtn', 'focusMode'].includes(k)) { if (refreshSection()) offlineRow(); else if (TAB === 'set' && !sheetOpen()) settingsSearch($('#setq') ? $('#setq').value : ''); }
   if (sheetOpen() && $('#spc [data-act=dq]')) deckUpd();
-  if (SES && !SES.fin && ['dir', 'textSize', 'notes', 'stress', 'showTimer'].includes(k) && (SES.mode === 'review' || SES.mode === 'cards') && k === 'dir') { SES.q.forEach(c => delete c._d); showCur(); }
+  if (k === 'dir' && SES && !SES.fin && (SES.mode === 'review' || SES.mode === 'cards')) {
+    SES.q.forEach(c => delete c._d);
+    if (!SES.busy) showCur();
+  }
 }
 // A second tap can land on a freshly rendered answer or on the layer
 // below a closing sheet. Only suppress it at the same physical point.
@@ -557,6 +577,10 @@ function tapPosition(el) {
 let lastTap;
 document.addEventListener('click', e=>{
   const el=e.target.closest?.('button,[data-act],[data-sact],a');
+  // The hidden haptic switch emits synthetic clicks on iOS. They must
+  // leave the last physical tap and the current action intact.
+  if (e.target.id === 'hapl' || e.target.id === 'hapi') return;
+  if (e.target.id === 'sheet' && !sheetOpen()) { e.stopImmediatePropagation(); return; }
   // Dismissing a streak or promotion lets the paused Today step continue.
   if (el?.dataset.act==='closeModal' && el.closest('#modal')) { lastTap=null; return; }
   if (!e.detail || !el) { if (el || e.target.id==='sheet') cancelPending(); lastTap=null; return; }
@@ -580,8 +604,8 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   // Editing a field between taps breaks a double tap, even if a search
   // button was recreated at exactly the same screen position.
-  if (e.isTrusted) lastTap=null;
   const t = e.target;
+  if (e.isTrusted && t.id !== 'hapi') lastTap=null;
   // A text or permission change supersedes any pending "Read it" request.
   if (t.id==='ownt' || t.id==='ownKeep' || t.id==='ownRemote') cancelPending();
   if (t.id === 'brq') { BR.q = t.value; BR.limit = 60; clearTimeout(brT); brT = setTimeout(brRows, 110); if (!DICT && /[а-яё]/i.test(t.value)) loadDict().then(() => { if (TAB === 'cards' && BR.q.trim()) brRows(); }).catch(() => { }); }      // книги, детской: the noun and adjective forms come with the dictionary

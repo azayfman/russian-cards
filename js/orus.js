@@ -11,7 +11,7 @@ import { $, esc, ic, ruH, norm, plain, clamp, rnd, shuffle, dkey, dstart, fmtN, 
 import { ST, S, META, save, flush, logDay } from './store.js';
 import { CARDS, cardVersion, OR_N, SRC, getJSON } from './data.js';
 import { stat, matchStatus, STATUS, hardness, recallNow, reviewQueue, customQueue, patchCard, markKnown, resetCards } from './srs.js';
-import { sheet, sheetUpdate, closeSheet, closeSheets, sheetHead, sheetOpen, toast, confirmTap, tog, currentTheme } from './ui.js';
+import { sheet, sheetUpdate, cardActions, bulkCards, closeSheet, closeSheets, sheetHead, sheetOpen, toast, confirmTap, tog, currentTheme } from './ui.js';
 import { sfx, hap, speak } from './audio.js';
 import { SES, hooks, MODE_INFO, startSession, tinAttr } from './session.js';
 import { DRILLS } from './drills.js';
@@ -453,23 +453,29 @@ function sorted(cs,limit=cs.length) {
   if (OB.sort === 'new') return front(c => st(c)?.t > 0, (a, b) => st(b).t - st(a).t);
   return cs;
 }
-function obList() {
-  let cs = OB.scope === 'all' ? allLoaded() : deck();
+function obList(scope = OB.scope) {
+  let cs = scope === 'all' ? allLoaded() : deck();
   if (OB.cat !== 'all') { const ci = IX.cats.findIndex(c => c[0] === OB.cat); cs = cs.filter(c => c.o[4] === ci); }
   if (OB.status !== 'all') cs = cs.filter(c => matchStatus(c.id, OB.status));
   if (OB.q.trim()) cs = search(OB.q, cs);
   return cs;
 }
 const orow = c => { const s = ST.cards[c.id]; return `<button class="crow" data-act="card" data-id="${esc(c.id)}"><i class="dot ${stat(c.id)}"></i><span><b class="ru">${ruH(c.ru)}</b><small>${esc(c.en)}</small></span><span class="tg">${s && s.st ? ic('star') : ''}#${fmtN(c.o[1])}</span></button>`; };
-let WIDE = false, searchRequest=0, fullSearch=null;
+let searchRequest=0, fullSearch=null;
+function matches() {
+  let cs = obList();
+  const fallback = !cs.length && !!OB.q.trim() && OB.scope !== 'all';
+  if (fallback) cs = obList('all');
+  return {cs, wide: fallback && cs.length > 0};
+}
 export function orRows() {
-  const el = $('#orlist'); if (!el || !IX) return; let cs = obList(); WIDE = false;
-  if (!cs.length && OB.q.trim() && OB.scope !== 'all') { OB.scope = 'all'; cs = obList(); OB.scope = 'deck'; WIDE = cs.length > 0; }      // nothing in the deck: look through every loaded word
-  const cnt = $('#orcount'); if (cnt) cnt.textContent = fmtN(cs.length) + (cs.length === 1 ? ' word' : ' words') + (WIDE ? ' · from every loaded word' : '') + (BUSY ? ' · loading…' : '');
+  const el = $('#orlist'); if (!el || !IX) return;
+  const {cs, wide} = matches();
+  const cnt = $('#orcount'); if (cnt) cnt.textContent = fmtN(cs.length) + (cs.length === 1 ? ' word' : ' words') + (wide ? ' · from every loaded word' : '') + (BUSY ? ' · loading…' : '');
   // The whole dictionary is offered while a search looks through less than all of it: words not read yet, or only the deck.
   // With every word read, an empty list has already looked through all of them (above), so there is nothing wider to offer.
   const loading=fullSearch && fullSearch.field===$('#orq') && fullSearch.id===searchRequest;
-  const rest = IX.total - NL, wider = !!OB.q.trim() && (rest > 0 || (OB.scope !== 'all' && !WIDE && cs.length > 0 && deck().length < NL));
+  const rest = IX.total - NL, wider = !!OB.q.trim() && (rest > 0 || (OB.scope !== 'all' && !wide && cs.length > 0 && deck().length < NL));
   el.innerHTML = (cs.length ? `<div class="grp">${sorted(cs,OB.limit).slice(0, OB.limit).map(orow).join('')}</div>${cs.length > OB.limit ? `<button class="btn s full" style="margin-top:10px" data-act="orMore">Show more (${fmtN(cs.length - OB.limit)} left)</button>` : ''}`
     : `<div class="empty"><h2>No words match</h2><p>${OB.q.trim() ? (wider ? 'Try another spelling, or search the whole dictionary.' : 'Try another spelling.') : 'Try a different filter, or switch more words on in the deck.'}</p></div>`)
     + (wider ? `<button class="btn s full" style="margin-top:10px" data-act="orAll" id="orAllBtn"${loading?' disabled':''}>${loading?'Loading…':'Search the whole dictionary'}</button><p class="note">${rest > 0 ? `Reads the other ${fmtN(rest)} words from this device and looks through them too.` : 'Looks through every word of the dictionary, not only your deck.'}</p>` : '');
@@ -492,17 +498,23 @@ try {
 // Writing a record for every word of a long list would fill the phone's storage: bulk changes stop at this many words.
 const BULK_MAX = 5000;
 function bulkSheet() {
-  const n = shown().length;
-  sheet(`${sheetHead(fmtN(n) + (n === 1 ? ' word shown' : ' words shown'))}<div class="grp">
-  <button class="row" data-act="orBulkDo" data-b="study"><i class="lead">${ic('play')}</i><span>Study these now<small>Opens the first 200 as flashcards</small></span>${ic('next')}</button><button class="row" data-act="orBulkDo" data-b="test"><i class="lead">${ic('clip')}</i><span>Test me on these</span>${ic('next')}</button>
-  <button class="row" data-act="orBulkDo" data-b="known" data-confirm="1"><i class="lead">${ic('check')}</i><span>Mark all as known<small>Reviews are spread over the coming weeks</small></span>${ic('next')}</button>
-  <button class="row" data-act="orBulkDo" data-b="star"><i class="lead">${ic('star')}</i><span>Star all</span>${ic('next')}</button><button class="row" data-act="orBulkDo" data-b="unstar"><i class="lead">${ic('star')}</i><span>Remove stars</span>${ic('next')}</button>
-  <button class="row" data-act="orBulkDo" data-b="susp"><i class="lead">${ic('noeye')}</i><span>Suspend all<small>Suspended cards never come up</small></span>${ic('next')}</button><button class="row" data-act="orBulkDo" data-b="unsusp"><i class="lead">${ic('eye')}</i><span>Unsuspend all</span>${ic('next')}</button>
+  const {cs, wide} = matches(), n = cs.length;
+  if (!n) return toast('No matching words', 'Change the filters or edit your search first.', 'info');
+  const canAdd = n <= BULK_MAX;
+  cardActions(cs, `${sheetHead(fmtN(n) + (n === 1 ? ' word shown' : ' words shown'))}
+  ${wide ? '<p class="note">Matches include words outside your deck.</p>' : ''}
+  ${canAdd ? '' : `<p class="note">Narrow the list to ${fmtN(BULK_MAX)} words or fewer to mark, star or suspend them.</p>`}
+  <div class="grp" data-card-actions>
+  <button class="row" data-act="orBulkDo" data-b="study"><i class="lead">${ic('play')}</i><span>Study these now<small>${n > 200 ? 'Opens the first 200 as flashcards' : 'Opens them as flashcards'}</small></span>${ic('next')}</button>
+  <button class="row" data-act="orBulkDo" data-b="test"><i class="lead">${ic('clip')}</i><span>Test me on these<small>${plural(Math.min(n, S.testN), 'question')}</small></span>${ic('next')}</button>
+  ${canAdd ? `<button class="row" data-act="orBulkDo" data-b="known" data-confirm="1"><i class="lead">${ic('check')}</i><span>Mark all as known<small>Reviews are spread over the coming weeks</small></span>${ic('next')}</button>
+  <button class="row" data-act="orBulkDo" data-b="star"><i class="lead">${ic('star')}</i><span>Star all</span>${ic('next')}</button>
+  <button class="row" data-act="orBulkDo" data-b="susp"><i class="lead">${ic('noeye')}</i><span>Suspend all<small>Suspended cards never come up</small></span>${ic('next')}</button>` : ''}
+  <button class="row" data-act="orBulkDo" data-b="unstar"><i class="lead">${ic('star')}</i><span>Remove stars</span>${ic('next')}</button>
+  <button class="row" data-act="orBulkDo" data-b="unsusp"><i class="lead">${ic('eye')}</i><span>Unsuspend all</span>${ic('next')}</button>
   <button class="row danger" data-act="orBulkDo" data-b="reset" data-confirm="1"><i class="lead">${ic('undo')}</i><span>Reset their progress<small>They become new cards again</small></span>${ic('next')}</button></div>
-  <p class="note">Marking, starring and suspending work on lists of up to ${fmtN(BULK_MAX)} words. To save the deck as text, use Settings → Offline and data → Export the current deck as text.</p>`, () => hooks.refresh());
+  <p class="note">To save the deck as text, use Settings → Offline and data → Export the current deck as text.</p>`, () => hooks.refresh());
 }
-// The list on screen, the widened search included.
-function shown() { let cs = obList(); if (!cs.length && OB.q.trim() && OB.scope !== 'all') { OB.scope = 'all'; cs = obList(); OB.scope = 'deck'; } return sorted(cs); }
 
 // ---------------------------------------------------------------- one word (called from the card sheet in browse.js)
 let KEYS = null;
@@ -572,8 +584,9 @@ export const OR_ACT = {
   },
   orBulk() { bulkSheet(); },
   orBulkDo(el) {
-    const b = el.dataset.b, cs = shown(), run = () => {
-      if (b === 'study') { closeSheets(); return startSession('cards', cs.slice(0, 200)); } if (b === 'test') { closeSheets(); return startSession('test', cs); }
+    const cs = bulkCards(el); if (!cs.length) return;
+    const b = el.dataset.b, run = () => {
+      if (b === 'study') { closeSheets(); return startSession('cards', sorted(cs, 200).slice(0, 200)); } if (b === 'test') { closeSheets(); return startSession('test', cs); }
       const writes = b === 'known' || b === 'star' || b === 'susp'; if (writes && cs.length > BULK_MAX) { toast('That is ' + fmtN(cs.length) + ' words', 'Narrow the list to ' + fmtN(BULK_MAX) + ' or fewer first', 'info'); sfx('err'); return; }
       const ids = cs.map(c => c.id); let n = ids.length;
       if (b === 'known') markKnown(ids, true); else if (b === 'reset') { n = ids.filter(id => ST.cards[id]).length; resetCards(ids); }

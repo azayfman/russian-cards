@@ -1,5 +1,5 @@
-"""Real button and storage regression tests with isolated Chromium or WebKit profiles.
-Run python tools/test/flows.py --chrome /path/to/chromium or --webkit.
+"""Real button and storage regression tests with isolated browser profiles.
+Run python tools/test/flows.py --chrome /path/to/chromium, --webkit or --firefox.
 Requires Python Playwright. Does not connect to anyone's account.
 """
 from argparse import ArgumentParser
@@ -12,6 +12,27 @@ import os
 import sys
 import time
 from playwright.sync_api import sync_playwright
+
+
+def browser_args(parser,required=False):
+    group=parser.add_mutually_exclusive_group(required=required)
+    group.add_argument('--chrome',help='System Chrome or Chromium executable')
+    group.add_argument('--webkit',action='store_true')
+    group.add_argument('--firefox',action='store_true')
+
+
+def engine_for(pw,args):
+    if args.webkit:
+        return pw.webkit,{}
+    if args.firefox:
+        return pw.firefox,{}
+    return pw.chromium,{'executable_path':args.chrome or os.getenv('CHROME'),'args':['--mute-audio']}
+
+
+def phone(engine,w,h):
+    # Firefox supports touch and narrow viewports, but Playwright does
+    # not provide its mobile viewport emulation flag for this engine.
+    return {'viewport':{'width':w,'height':h},'has_touch':True,'is_mobile':engine.name!='firefox'}
 
 
 def watch_actions(context):
@@ -104,8 +125,7 @@ def wait_for_session(pg, test):
 
 @contextmanager
 def profile(browser, url, n=18, no_voice=False):
-    context = browser.new_context(viewport={'width':390,'height':844},
-                                  is_mobile=True,has_touch=True,reduced_motion='reduce')
+    context = browser.new_context(**phone(browser.browser_type,390,844),reduced_motion='reduce')
     context.set_default_timeout(15000)
     try:
         errors=[]
@@ -277,8 +297,7 @@ def legacy_tabs(browser,url):
 def main():
     ap=ArgumentParser(description=__doc__)
     ap.add_argument('root',nargs='?',default='.')
-    ap.add_argument('--chrome',help='System Chrome or Chromium executable')
-    ap.add_argument('--webkit',action='store_true')
+    browser_args(ap)
     ap.add_argument('--only',nargs='*')
     args=ap.parse_args()
     root=Path(args.root).resolve()
@@ -286,7 +305,8 @@ def main():
         ap.error('Specify the russian-cards repository directory.')
     failed=errors=0
     with locally(root) as url, sync_playwright() as pw:
-        browser=pw.webkit.launch() if args.webkit else pw.chromium.launch(executable_path=args.chrome, args=['--mute-audio'])
+        engine,options=engine_for(pw,args)
+        browser=engine.launch(**options)
         print(browser.browser_type.name,browser.version,flush=True)
         try:
             for case in (lesson_one,changed_number,strict_meaning,silent_quiz,interrupted_test,restore,tabs,legacy_tabs):

@@ -120,7 +120,12 @@ export function renderCourse() {
   const own = customDecks().filter(d => (byL[d.id] || []).length);
   if (own.length) html += `<div class="modhead"><h2>Your own decks</h2></div><div class="path">${own.map(d => { const cs = byL[d.id], c = counts(cs); return `<button class="lnode" data-act="lessonHub" data-n="${d.id}">${orb(d.id, c, cs.length)}<div><h3>${esc(d.name)}</h3><p>${plural(cs.length, 'card')}</p></div>${ic('next')}</button>`; }).join('')}</div>`;
   el.innerHTML = html;
-  if (!renderCourse.scrolled) { renderCourse.scrolled = true; requestAnimationFrame(() => { const n = $('.lnode.now', el); if (n) window.scrollTo({ top: n.getBoundingClientRect().top + scrollY - innerHeight * .3 }); }); }
+  if (!renderCourse.scrolled) requestAnimationFrame(() => {
+    if (el.hidden || renderCourse.scrolled) return;
+    renderCourse.scrolled = true;
+    const n = $('.lnode.now', el);
+    if (n) window.scrollTo({ top: n.getBoundingClientRect().top + scrollY - innerHeight * .3 });
+  });
 }
 export function lessonHub(n, opts = {}) {
   const rv = REV(n), ls = rv || [n], cs = deckCards({ lessons: ls, types: { v: true }, extras: false, news: false }), o = counts(cs), ex = examCards(n), xs = ls.flatMap(k => byLx[k] || []), ns = ls.flatMap(k => byLn[k] || []), verbs = ls.flatMap(k => D.vl[k] || []), T = META.lessonTests[n], inDeck = ls.every(k => S.lessons.includes(k));

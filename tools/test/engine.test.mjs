@@ -79,9 +79,36 @@ const now = Date.now(), cs = byL[19].filter(c => c.t === 'v');
   const st = ST.cards[c.id]; ok(st && st.st === 1 && st.no === 'a note' && !st.r, 'Back keeps a star and a note added since, and restores the schedule'); ok(!s.learned && s.pos === 0 && s.right === 0, 'Back restores the session counters'); ok(!celebQ.some(x => x.rank), 'a promotion goes with the answer'); session.closeSession(); celebQ.length = 0; }
 { S.timebox = 5; const c = cs[6]; session.startSession('cards', [c]); const s = session.SES; s.lastIn = 0; session.gradeCard(3); await new Promise(r => setTimeout(r, 30)); ok(s.fin, 'summary'); s.boxEnd = Date.now() - 1000; session.undo(); ok(!s.fin && s.pos === 0 && s.hist.length === 0, 'Back from an expired time box shows the card'); session.closeSession(); S.timebox = 0; }
 
+// Back works from the recorded answer, before a CSS transition or the next task.
+{
+  const [a,b]=cs.slice(14,16);
+  fresh(a.id); fresh(b.id);
+  const intro=S.introNew; S.introNew=false;
+  session.startSession('review',[a,b]);
+  const s=session.SES;
+  session.gradeCard(1);
+  session.gradeCard(3);
+  ok(s.busy && s.hist.length===1 && s.lrn.has(a.id),'one answer during the exit transition');
+  session.undo();
+  await new Promise(resolve=>setTimeout(resolve,30));
+  ok(!s.busy && !s.fin && s.pos===0 && !s.hist.length && !s.lrn?.size && !ST.cards[a.id]?.s,
+    'Back cancels the advance and restores the repeat queue');
+  session.gradeCard(3);
+  session.quitSession(true);
+  ok(s.fin && !s.busy && s.hist.length===1,'early finish leaves summary actions enabled');
+  session.undo();
+  ok(!s.fin && !s.busy && !s.hist.length && !s.pos && !s.right && s.q[0]===a && !ST.cards[a.id]?.s,
+    'Back from the early summary reverses the grade');
+  session.closeSession(); S.introNew=intro;
+}
+
 // ----- a missed card comes back in the same Review
 { const [a, b] = [cs[7], cs[8]]; fresh(a.id); fresh(b.id); S.introNew = false; session.startSession('review', [a, b]); const s = session.SES; s.lastIn = 0; session.gradeCard(1); await new Promise(r => setTimeout(r, 30)); s.lastIn = 0; s.busy = false; session.gradeCard(3); await new Promise(r => setTimeout(r, 30));
-  ok(!s.fin && s.q[s.pos] && s.q[s.pos].id === a.id, 'the missed card is shown again before the summary'); session.closeSession(); }
+  ok(!s.fin && s.q[s.pos] && s.q[s.pos].id === a.id, 'the missed card is shown again before the summary');
+  session.undo();
+  ok(s.q[s.pos]===b && s.lrn.has(a.id),'Back restores the card before the repeat and keeps the repeat pending');
+  session.gradeCard(3); await new Promise(r=>setTimeout(r,30));
+  ok(s.q[s.pos]===a,'the repeat is still offered after regrading'); session.closeSession(); }
 
 // ----- class test
 { const c = card('там'); session.startSession('test', [c], { lesson: 99 }); const s = session.SES; s.tk = ['ruen']; s.cur = null; session.showCur(); node('#tin').value = 'here'; session.checkWrite(false); clearTimeout(s.timer);

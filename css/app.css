@@ -84,9 +84,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #gazecap small{display:block;font:500 13.5px var(--fb);opacity:.8;margin-top:3px}
 /* ---------- shell */
 #app{position:relative;z-index:2;max-width:600px;margin:0 auto;padding:calc(var(--st) + 12px) 16px calc(var(--sb) + 104px)}
-.view{animation:viewIn .34s var(--ease) both}
+.view{animation:viewIn .16s var(--ease) backwards}
 .rm .view,.no-trans .view{animation:none}
-@keyframes viewIn{from{opacity:0;transform:translateY(10px) scale(.992)}to{opacity:1;transform:none}}
+@keyframes viewIn{from{opacity:.7;transform:translateY(4px)}to{opacity:1;transform:none}}
 .boot{min-height:70vh;display:grid;place-content:center;gap:18px;text-align:center}
 .bootmark{font:700 44px var(--fd);letter-spacing:.01em;text-shadow:0 2px 24px var(--glow)}
 .bootbar{width:170px;height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin:0 auto}
@@ -187,11 +187,11 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.4}
 .tabbar{pointer-events:auto;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);position:relative;background:var(--bar);border:1px solid var(--line);border-radius:26px;padding:6px;
  -webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:0 12px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07)}
 .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;font:600 11px var(--fb);letter-spacing:.02em;color:var(--mute);border-radius:20px;position:relative;z-index:1;transition:color .2s,transform var(--tap) var(--ease)}
-.tabbar button .ic{transition:transform .32s var(--spring)}
+.tabbar button .ic{transition:transform .2s var(--spring)}
 .tabbar button.on{color:var(--acc)}
 .tabbar button.on .ic{transform:translateY(-2px) scale(1.14)}
 .tabbar button:active{transform:scale(.9)}
-.tabglow{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/6);border-radius:20px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--acc) 34%,transparent),color-mix(in srgb,var(--acc) 10%,transparent) 70%);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);transform:translateX(calc(var(--ti,0)*100%));transition:transform .42s var(--spring);pointer-events:none}
+.tabglow{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/6);border-radius:20px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--acc) 34%,transparent),color-mix(in srgb,var(--acc) 10%,transparent) 70%);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);transform:translateX(calc(var(--ti,0)*100%));transition:transform .22s var(--ease);pointer-events:none}
 .no-tablabels .tabbar button span{display:none}.no-tablabels .tabbar button{padding:12px 2px}
 .in-session #tabs{transform:translateY(140%)}
 #tabs{transition:transform .35s var(--ease)}
@@ -310,11 +310,11 @@ html.held,html.held body{overflow:hidden}#sheet,#modal{overscroll-behavior:conta
 [data-tone=light] body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(var(--st) * 1.4);background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,0));z-index:19;pointer-events:none}
 
 /* ---------- sheets, modals, toasts */
-#sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .22s ease-out both;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-#sheet.out{animation:fadeOut .2s ease-in both}
+#sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .15s ease-out both;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#sheet.out{animation:fadeOut .14s ease-in both}
 .sp{width:100%;max-width:600px;max-height:calc(100dvh - var(--st) - 22px);background:color-mix(in srgb,var(--bg) 82%,var(--panel2));border:1px solid var(--line2);border-bottom:0;border-radius:26px 26px 0 0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
- padding:6px 16px calc(var(--sb) + 22px);box-shadow:0 -18px 60px rgba(0,0,0,.6);animation:sheetIn .36s var(--ease) backwards;will-change:transform}
-#sheet.out .sp{animation:sheetOut .2s ease-in both}
+ padding:6px 16px calc(var(--sb) + 22px);box-shadow:0 -18px 60px rgba(0,0,0,.6);animation:sheetIn .22s var(--ease) backwards;will-change:transform}
+#sheet.out .sp{pointer-events:none;animation:sheetOut .14s ease-in both}
 .rm .sp,.rm #sheet{animation:none}
 .grab{width:42px;height:5px;border-radius:5px;background:color-mix(in srgb,var(--ink) 30%,transparent);margin:4px auto 6px}
 /* the sticky sheet title is solid across the sheet's width, so rows scrolling under it never show above or through it; a short fade below */
@@ -345,7 +345,7 @@ html.held,html.held body{overflow:hidden}#sheet,#modal{overscroll-behavior:conta
 @keyframes toastIn{from{opacity:0;transform:translateY(-24px) scale(.9)}to{opacity:1;transform:none}}@keyframes toastOut{to{opacity:0;transform:translateY(-14px) scale(.96)}}
 
 /* ---------- session */
-#ses{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--ses);-webkit-backdrop-filter:blur(9px) saturate(1.1);backdrop-filter:blur(9px) saturate(1.1);animation:fadeIn .3s both;padding:calc(var(--st) + 8px) 0 0}
+#ses{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--ses);-webkit-backdrop-filter:blur(9px) saturate(1.1);backdrop-filter:blur(9px) saturate(1.1);animation:fadeIn .16s ease-out both;padding:calc(var(--st) + 8px) 0 0}
 .focus #ses{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
 .sh{display:flex;align-items:center;gap:8px;padding:0 12px 8px;max-width:600px;width:100%;margin:0 auto}
 .sbar{flex:1;height:10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden;position:relative}
@@ -377,13 +377,14 @@ html.held,html.held body{overflow:hidden}#sheet,#modal{overscroll-behavior:conta
 .fc{position:absolute;inset:0;outline:none;transform-style:preserve-3d;will-change:transform;touch-action:pan-y;touch-action:pan-y pinch-zoom}
 /* Only a short answer can use vertical swipes for grading. */
 body.swv .fc.flip .back.can-grade-vertically{touch-action:none;touch-action:pinch-zoom}
-.fc.in{animation:cardIn .36s var(--spring) backwards}
+.fc.in{animation:cardIn .22s var(--spring) backwards}
 .rm .fc.in{animation:none}
-@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.93) rotateX(8deg)}to{opacity:1;transform:none}}
-.fc.outL{transition:transform .22s ease-in,opacity .22s;transform:translateX(-135%) rotate(-16deg)!important;opacity:0}
-.fc.outR{transition:transform .22s ease-in,opacity .22s;transform:translateX(135%) rotate(16deg)!important;opacity:0}
-.fc.outU{transition:transform .22s ease-in,opacity .22s;transform:translateY(-120%) scale(.9)!important;opacity:0}
-.fc.outD{transition:transform .22s ease-in,opacity .22s;transform:translateY(120%) scale(.9)!important;opacity:0}
+@keyframes cardIn{from{opacity:.35;transform:translateY(13px) scale(.97) rotateX(4deg)}to{opacity:1;transform:none}}
+.fc.outL,.fc.outR,.fc.outU,.fc.outD{transition:transform .14s ease-in,opacity .14s;opacity:0}
+.fc.outL{transform:translateX(-135%) rotate(-16deg)!important}
+.fc.outR{transform:translateX(135%) rotate(16deg)!important}
+.fc.outU{transform:translateY(-120%) scale(.9)!important}
+.fc.outD{transform:translateY(120%) scale(.9)!important}
 .fc .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .52s cubic-bezier(.3,1.25,.4,1)}
 .fc.flip .inner{transform:rotateY(180deg)}
 /* This easing turns edge-on at 70ms in either direction. Hide the far face
@@ -457,7 +458,7 @@ body.swv .fc.flip .back.can-grade-vertically{touch-action:none;touch-action:pinc
 .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tf .gb{flex-direction:row;gap:8px;min-height:62px;font-size:18px}
 
 /* questions */
-.qcard{position:relative;background:var(--card);color:var(--card-ink);border:1px solid var(--card-line);border-radius:24px;padding:26px 18px 24px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.5);animation:cardIn .32s var(--spring) backwards;overflow:hidden;flex-shrink:0}
+.qcard{position:relative;background:var(--card);color:var(--card-ink);border:1px solid var(--card-line);border-radius:24px;padding:26px 18px 24px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.5);animation:cardIn .22s var(--spring) backwards;overflow:hidden;flex-shrink:0}
 .card-parchment .qcard{background-image:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.34),transparent 62%),url(../art/paper.webp);background-size:auto,340px;background-blend-mode:normal,multiply}
 .card-glass .qcard{background:color-mix(in srgb,var(--panel2) 76%,transparent);color:var(--ink);border-color:var(--line2);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);--card-ink:var(--ink);--card-mute:color-mix(in srgb,var(--ink) 80%,var(--bg));--card-line:var(--line)}
 .card-ink .qcard{background:linear-gradient(160deg,#17130f,#060504);color:#f3ead8;--card-ink:#f3ead8;--card-mute:#a79a84;--card-line:rgba(255,255,255,.14)}
@@ -469,7 +470,7 @@ body.swv .fc.flip .back.can-grade-vertically{touch-action:none;touch-action:pinc
 .qseal.ok{background:#2f8a48}.qseal.no{background:#b8372a}
 .opts{display:grid;gap:9px;margin-top:14px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:16px;background:var(--panel);border:1.5px solid var(--line);text-align:left;font:600 17px/1.25 var(--fb);min-height:58px;box-shadow:var(--shadow2);
- transition:transform var(--tap) var(--ease),border-color .15s,background .15s;animation:optIn .3s var(--ease) backwards}
+ transition:transform var(--tap) var(--ease),border-color .15s,background .15s;animation:optIn .2s var(--ease) backwards}
 .opt:nth-child(2){animation-delay:.04s}.opt:nth-child(3){animation-delay:.08s}.opt:nth-child(4){animation-delay:.12s}.opt:nth-child(5){animation-delay:.16s}.opt:nth-child(6){animation-delay:.2s}
 /* Entrance animations (optIn, cardIn, pop, sheetIn, fcback) fill backwards only: a fill kept after the end would override
    .dim, .ok, .sel, :active and the inline transforms of a drag. .mt.no keeps optIn in its list so taking .no off does not replay it. */

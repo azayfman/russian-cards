@@ -4,6 +4,71 @@ from flows import inspect, profile, wait_for_session
 from offline_browser import until
 
 
+def quick_actions(browser,url):
+    """Keep the enabled controls usable while entrance and exit animations run."""
+    with profile(browser,url) as pg:
+        pg.emulate_media(reduced_motion='no-preference')
+        inspect(pg,"""Object.assign(S,{celeb:false,focusMode:false,reduceMotion:false,fxTransitions:true,
+          autoSpeak:false,srs:true,undo:true,confirmQuit:false,typeInReview:false,introNew:false,revealFirst:false});
+          (await import('./js/ui.js')).applySettings()""")
+        # A delayed Course scroll must not move another tab. Remember both
+        # positions when quickly changing between populated and hidden views.
+        view(pg,'cards')
+        cards=pg.locator('#v-cards')
+        cards.wait_for()
+        pg.evaluate('window.scrollTo(0,450)')
+        y=pg.evaluate('window.scrollY')
+        assert y>100
+        pg.evaluate("""()=>{for(const k of ['course','cards']){
+            document.querySelector('#tabs [data-v='+k+']').click();
+        }}""")
+        pg.wait_for_timeout(300)
+        assert abs(pg.evaluate('window.scrollY')-y)<=2
+        view(pg,'course')
+        until(pg,"window.scrollY>100")
+        view(pg,'home')
+        tap(pg,'todayLen')
+        # A closing drawer keeps its backdrop but cannot consume a second
+        # action. Reopening right away must cancel the outgoing timer.
+        assert pg.evaluate("""async()=>{
+          const ui=await import('./js/ui.js');
+          const drawer=document.querySelector('#sp');
+          ui.closeSheet();
+          await Promise.resolve();
+          if(ui.sheetOpen() || !drawer.inert || getComputedStyle(drawer).pointerEvents!=='none')return false;
+          document.querySelector('[data-act=todayLen]').click();
+          return ui.sheetOpen() && !drawer.inert;
+        }""")
+        pg.wait_for_timeout(300)
+        control(pg,'todayScope','[data-k=lesson]').wait_for()
+        pg.keyboard.press('Escape')
+        pg.locator('#sheet').wait_for(state='hidden')
+        inspect(pg,"se.startSession('review',d.byL[18].slice(0,3))")
+        grade=pg.locator('#sfoot [data-g="3"]')
+        back=pg.locator('#sfoot [data-act=undo]')
+        # Dispatch in one task to get inside the exit delay on a busy CI worker.
+        assert pg.evaluate("""()=>{
+          const good=document.querySelector('#sfoot [data-g="3"]');
+          good.click();good.click();
+          const back=document.querySelector('#sfoot [data-act=undo]');
+          if(back.disabled)return false;
+          back.click();
+          return true;
+        }""")
+        pg.wait_for_timeout(300)
+        assert inspect(pg,"return !ses.busy && !ses.pos && !ses.right && !ses.hist.length && !ST.cards[ses.q[0].id]?.s")
+        grade.tap()
+        wait_for_session(pg,'ses.pos===1 && ses.right===1 && !ses.busy')
+        assert back.is_enabled()
+        assert inspect(pg,"""document.querySelector('#sfoot [data-g="3"]').click();
+           document.querySelector('#ses [data-act=quit]').click();
+           return ses.fin && !ses.busy && ses.right===2""")
+        back.press('Enter')
+        wait_for_session(pg,'!ses.busy && !ses.fin && ses.pos===1 && ses.right===1 && ses.hist.length===1')
+        assert inspect(pg,"return !!ST.cards[ses.q[0].id]?.s && !ST.cards[ses.q[1].id]?.s")
+        return 'Fast tab changes, immediate panel reopen, double grade, instant Undo and Back from early summary'
+
+
 def today_buttons(browser,url):
     with profile(browser,url) as pg:
         inspect(pg,"S.newPerDay=1;S.autoSpeak=false")
@@ -119,6 +184,56 @@ def lesson_buttons(browser,url):
         return 'Study, lesson practice, class test, preview, true or false and manual correction'
 
 
+def bulk_actions(browser,url):
+    with profile(browser,url) as pg:
+        view(pg,'cards')
+        query=pg.locator('#brq')
+        query.fill('snowmobilerare')
+        tap(pg,'brFilter')
+        tap(pg,'brBulk')
+        assert 'No matching cards' in pg.locator('#spc').inner_text()
+        assert not pg.locator('#spc [data-act=bulk]').count()
+        tap(pg,'brFilter')
+        tap(pg,'closeSheet')
+        query.fill('')
+        tap(pg,'brFilter')
+        pg.locator('#brL').select_option('all')
+        pg.locator('#brT').select_option('f')
+        tap(pg,'brBulk')
+        assert 'first 200' in control(pg,'bulk','[data-b=study]').inner_text()
+        assert not pg.locator('#spc [data-b=test],#spc [data-b=export]').count()
+        tap(pg,'bulk','[data-b=study]')
+        wait_for_session(pg,"ses.mode==='cards' && ses.total===200 && ses.q.every(c=>c.t==='f')")
+        inspect(pg,'se.closeSession()')
+
+        def menu(kind):
+            tap(pg,'brFilter')
+            pg.locator('#brL').select_option('18')
+            pg.locator('#brT').select_option(kind)
+            tap(pg,'brBulk')
+
+        menu('c')
+        assert not pg.locator('#spc [data-b=export]').count()
+        tap(pg,'bulk','[data-b=test]')
+        wait_for_session(pg,"ses.mode==='test' && ses.total>0 && ses.q.every(c=>c.t==='c')")
+        inspect(pg,'se.closeSession()')
+        menu('v')
+        ids=inspect(pg,"return (await import('./js/browse.js')).brList().map(c=>c.id)")
+        assert len(ids)>1
+        with pg.expect_download() as event:
+            tap(pg,'bulk','[data-b=export]')
+        lines=event.value.path().read_text('utf-8').splitlines()
+        assert len(lines)==len(ids) and all(x.count('\t')==1 for x in lines)
+        menu('v')
+        # Simulate list growth after the count was shown to the user.
+        assert inspect(pg,"""const br=await import('./js/browse.js');
+          br.BR.lesson='all';return br.brList().length""")>len(ids)
+        tap(pg,'bulk','[data-b=star]')
+        starred=inspect(pg,'return Object.keys(ST.cards).filter(k=>ST.cards[k].st)')
+        assert set(starred)==set(ids)
+        return 'Empty actions, forms and table limits, text export and exact scope after list growth'
+
+
 def deck_tools(browser,url):
     with profile(browser,url,1) as pg:
         view(pg,'cards')
@@ -140,16 +255,31 @@ def deck_tools(browser,url):
         tap(pg,'brFilter')
         pg.locator('#brL').select_option(str(deck))
         tap(pg,'brBulk')
-        control(pg,'~bulkDel','[data-n="2"]').dblclick(delay=25)
+        # The previous sheet's trigger can lie within 9 px of Delete.
+        # Wait out the tap-through guard before testing the double tap.
+        pg.wait_for_timeout(260)
+        remove=control(pg,'~bulkDel','[data-n="2"]')
+        remove.dblclick(delay=25)
+        assert remove.get_attribute('data-armed')
         assert inspect(pg,'return ST.custom.length')==3
+        # Changing the query while confirmation is armed must not delete
+        # the additional card that has just become visible.
+        assert inspect(pg,"""const br=await import('./js/browse.js');
+          br.BR.q='';return br.brList().length""")==3
         pg.wait_for_timeout(670)
         tap(pg,'~bulkDel')
         assert inspect(pg,"return ST.custom.map(x=>x.en)")==['iceberg']
         view(pg,'course')
         tap(pg,'lessonHub',attr)
-        tap(pg,'~deckDel')
+        # Held Enter must not confirm a deletion after the 600 ms delay.
+        delete=control(pg,'~deckDel')
+        delete.focus()
+        pg.keyboard.down('Enter')
         pg.wait_for_timeout(680)
-        tap(pg,'~deckDel')
+        pg.keyboard.down('Enter')
+        pg.keyboard.up('Enter')
+        assert inspect(pg,'return ST.custom.length===1 && ST.decks.length===1')
+        delete.press('Enter')
         assert inspect(pg,f"""return !ST.decks.length && !ST.custom.length && ST.del.length===3 &&
            !S.lessons.includes({deck}) && S.lessons.includes(1) && d.byL[1].length>0""")
         pg.reload()
