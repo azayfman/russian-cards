@@ -24,6 +24,7 @@ export function progressId(id) {
   return null;
 }
 export let AUDIO = { w: {}, credits: [] };
+let speechIndex, loadingAudio, haveRecordings = false;
 export let DICT = null;
 export const PRON = ['я', 'ты', 'он / она', 'мы', 'вы', 'они'], PSAY = ['я', 'ты', 'он', 'мы', 'вы', 'они'];
 export const CUSTOM0 = 1000;            // lesson numbers from here up are the user's own decks
@@ -32,24 +33,44 @@ export const OR_N = 900;                // the lesson number every Dictionary wo
 export const SRC = { or: null };        // set by js/orus.js while Dictionary mode is on: its deck, queue and wrong choices stand in for the course's
 export const live = id => SRC.or ? SRC.or.has(id) : !!CARDS[id];      // a card of the deck being studied: in Dictionary mode its words only
 
-export async function getJSON(u) {
+export async function getJSON(u, timeout=30000) {
   // Release shared requests if the network stalls without reporting failure.
-  const signal = globalThis.AbortSignal?.timeout?.(30000);
+  const signal = globalThis.AbortSignal?.timeout?.(timeout);
   const r = await fetch(u, { signal });
   if (!r.ok) throw new Error(u + ' ' + r.status);
   return r.json();
 }
 
-// Read the public files in parallel with device recovery. Only index them
-// after recovery, since indexing also includes the learner’s saved cards.
-export const courseFiles = () => Promise.all([
-  getJSON('data/course.json'),
-  getJSON('data/audio.json').catch(() => ({ w: {}, credits: [] }))
-]);
-export async function loadData(files = courseFiles()) {
-  const [course, audio] = await files;
+// A slow or missing sound index must neither block the study screen nor
+// cause an unexpected switch to the system voice. Retry just the failed
+// index on the next play or download. Keep known native recordings usable.
+export const audioIndexed = () => haveRecordings && !!speechIndex;
+export function loadAudioIndex() {
+  if (audioIndexed()) return Promise.resolve(true);
+  if (!loadingAudio) {
+    loadingAudio = Promise.all([
+      haveRecordings || getJSON('data/audio.json',6000).then(a => {
+        if (a?.w && Array.isArray(a.credits)) { AUDIO = a; haveRecordings = true; }
+      }).catch(()=>{}),
+      speechIndex || getJSON('data/speech.json',6000).then(a => {
+        if (a?.ru && a.en && a.lessons && Array.isArray(a.packs)) speechIndex = a;
+      }).catch(()=>{})
+    ]).then(audioIndexed).finally(() => { loadingAudio = null; });
+  }
+  return loadingAudio;
+}
+
+// Start both downloads alongside device recovery. Only index cards after
+// recovery, since indexing also includes the learner’s saved cards.
+export function courseFiles() {
+  loadAudioIndex();
+  return getJSON('data/course.json');
+}
+export async function loadData(files = courseFiles(), {deferAudio=false} = {}) {
+  const course = await files;
   if (!course || !course.vocab || !course.verbs) throw new Error('bad course data');
-  D = course; AUDIO = audio; indexData();
+  D = course; indexData();
+  if (!deferAudio) await loadAudioIndex();
   return D;
 }
 // Deduplicate a cold download across search, drills and lesson menus.
@@ -227,6 +248,7 @@ export const lessonAll = n => deckCards({ lessons: [n], types: { v: true, c: fal
 // ----- text of a card
 export const ruOf = c => c.t === 'c' ? c.vb.i : c.t === 'f' ? PRON[c.i] + ' ' + c.f : c.ru;
 export const sayOf = c => c.t === 'v' ? c.ru : c.t === 'c' ? c.vb.i : PSAY[c.i] + ' ' + c.f;
+export const spokenForms = vb => vb.np.map((f, i) => f && PSAY[i] + ' ' + f).filter(Boolean).join(', ');
 export const tense = c => c.inf === 'быть' || c.vb.a === 'pf' ? 'future' : 'present';
 export const posName = p => ({ n: 'noun', v: 'verb', a: 'adjective', p: 'phrase', '#': 'number', o: 'word', d: 'adverb' }[p] || 'word');
 export const genderName = g => ({ m: 'masculine', f: 'feminine', n: 'neuter' }[g] || '');
@@ -238,6 +260,41 @@ export function audioFor(text) {
 }
 export const audioCount = () => Object.keys(AUDIO.w).length;
 export const audioFiles = () => Object.values(AUDIO.w).map(a => 'audio/w/' + a[0] + '.mp3');
+
+// Synthetic speech is separate from credited recordings. Each pack
+// contains independent MP3 streams. Decode just the requested byte range.
+// Dictionary and search results sometimes omit stress. Only reuse a
+// single unambiguous pronunciation. Never discard ё or a marked stress.
+let unmarked;
+function unstressedEntry(line) {
+  if (!speechIndex || line.includes('́')) return null;
+  if (!unmarked) {
+    unmarked = new Map();
+    for (const [text,entry] of Object.entries(speechIndex.ru)) {
+      const key = plain(text).toLowerCase();
+      unmarked.set(key,unmarked.has(key) ? null : entry);
+    }
+  }
+  return unmarked.get(line.toLowerCase());
+}
+const speechPath = i => 'audio/speech/' + speechIndex.packs[i] + '.mp3';
+export function lessonAudio(lessons) {
+  const files = new Set();
+  // The alphabet is available in every lesson.
+  for (const n of [0, ...lessons]) {
+    const index = speechIndex?.lessons?.[n];
+    if (!index) continue;
+    for (const id of index.native) files.add('audio/w/' + id + '.mp3');
+    for (const i of index.packs) files.add(speechPath(i));
+  }
+  return [...files];
+}
+export function speechClip(line, lang = 'ru') {
+  const entry = speechIndex?.[lang]?.[line] ?? (lang === 'ru' ? unstressedEntry(line) : null);
+  if (!Array.isArray(entry)) return null;
+  const [i, start, end] = entry;
+  return {url:speechPath(i), start, end};
+}
 
 // ----- search
 // Best matches first: the headword itself or a form of it (a verb's, or a noun's or adjective's once dict.json is loaded: «книги»),

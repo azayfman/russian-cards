@@ -13,14 +13,16 @@ export const uid = () => Date.now().toString(36) + (uidN++ % 46656).toString(36)
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 export const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
 
-// Setting the Audio Session category is a request. Some mobile browsers
-// expose the API but reject or silently ignore categories they don't support.
+// Ambient mixes with other players. If a browser only implements the
+// transient category it can lower the other player's volume briefly.
+// Some engines ignore an unsupported type without throwing.
 export function mixAudioSession() {
   try {
     const session = navigator.audioSession;
-    if (session && session.type !== 'ambient') session.type = 'ambient';
-    return session?.type === 'ambient';
-  } catch { return false; }
+    if (!session || session.type === 'ambient') return;
+    try { session.type = 'ambient'; } catch {}
+    if (session.type !== 'ambient' && session.type !== 'transient') session.type = 'transient';
+  } catch { /* Plain Web Audio works without the Audio Session API. */ }
 }
 
 // Class tests follow the local calendar. Reviews, streaks and the study log
@@ -89,6 +91,12 @@ const unNote = t => String(t ?? '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replac
   .replace(/…|\.\.\./g, ', ').replace(/\s*[\/–]\s*/g, ', ').replace(/\s+-\s+/g, ', ')
   .replace(/\s+/g, ' ').replace(/\s+([,.!?;:])/g, '$1').replace(/([,;:])(?:\s*[,;:])+/g, '$1').replace(/[,;:]+([.!?])/g, '$1').replace(/^[\s,;:]+|[\s,;:]+$/g, '').trim();
 export const sayClean = t => unNote(plain(t));
+// The clip index distinguishes both stress and ё. Keep them until the
+// device voice is actually needed.
+export const markedSpeech = t => unNote(String(t ?? '').normalize('NFC'));
+// English is read as written: only the brackets go. The Russian cleaner would cut 'only', 'case' and 'sing' as grammar labels.
+export const sayEn = t => String(t ?? '').replace(/\u0301/g, '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/…|\.\.\./g, ', ').replace(/\s*\/\s*/g, ', ')
+  .replace(/\s+/g, ' ').replace(/\s+([,.!?;:])/g, '$1').replace(/([,;:])(?:\s*[,;:])+/g, '$1').replace(/^[\s,;:]+|[\s,;:]+$/g, '').trim();
 // The first clean word of a card's Russian side (used to find its recording and dictionary entry).
 export const headword = ru => plain(ru).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/\+\s*[A-Za-z.]+/g, ' ').split(/\s*(?:\/|,|;|–| - )\s*/)[0].replace(/[A-Za-z.]+/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,!?…:;«»"+-]+|[\s.,!?…:;«»"+-]+$/g, '');
 
@@ -96,7 +104,7 @@ export const headword = ru => plain(ru).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').re
 const edge = s => String(s).toLowerCase().replace(/[«»"„“”!?.…:;,]+/g, ' ').replace(/^[\s—–-]+|[\s—–-]+$/g, '').replace(/\s+/g, ' ').trim();
 export const sayKey = s => norm(edge(s));
 // Recordings of a word the course also has with another stress or with ё, as the speaker says it. A card marked otherwise
-// («всё», «берёг», «се́ло», the case form «дома́») goes to the device voice instead of a recording of the other word.
+// («всё», «берёг», «се́ло», the case form «дома́») must skip the recording of the other word.
 const REC_SAYS = new Map(('все бе́рег село́ нача́ло до́ма дорого́й по́лка бы́ла вина́ по́ра до́лжно сча́стливо вре́заться ва́нна во-пе́рвых войска́ движе́ние де́йствие ' +
   'до́ктор е́хать зазноби́ть знако́мый институ́т ка́ша коне́чно ку́рица ло́жка ме́жду морко́вь не́сколько носи́ть обе́д о́коло опя́ть о́чередь пиро́г писа́ть по́здно ' +
   'по́мощь по́чта привле́чь пу́ля рабо́та ру́чка ско́рость со́лнечный сре́дний столи́ца у́тро хозя́ин').split(' ').map(w => [norm(w), w]));
@@ -108,9 +116,9 @@ export function recClash(said, key) {
   const a = stressAt(m), b = stressAt(rec); return a >= 0 && b >= 0 && a !== b;
 }
 // The recordings that say a card's text: the whole of it, or else each of its forms in turn («де́лать / сде́лать», «мой, моя́, моё»)
-// when every form has one. null means the device voice says it. has(key) tells whether a recording exists.
+// when every form has one. has(key) checks the native-speaker index.
 export function recKeys(text, has) {
-  const s = unNote(String(text ?? '').normalize('NFC')); if (!s) return null;
+  const s = markedSpeech(text); if (!s) return null;
   const one = w => { const k = sayKey(w); return k && has(k) && !recClash(w, k) ? k : null; };
   const whole = one(s); if (whole) return [whole];
   const parts = s.split(/\s*[,;]\s*/).filter(p => sayKey(p)); if (parts.length < 2) return null;

@@ -3,15 +3,8 @@ import { ownsWriter, staleWriter } from './writer.js';
 // Settings, progress and persistence. Everything lives on the device:
 // localStorage holds settings and card schedules (read synchronously at start; schedules a record at a time, see keyed()),
 // IndexedDB holds the review log, a second copy of the whole state, and the copy kept for Undo (backup.js).
-import { clone, dkey, DAYMS, mixAudioSession } from './util.js';
+import { clone, dkey, DAYMS } from './util.js';
 
-// Mobile browsers without ambient audio can take focus for a single
-// button sound. Default to quiet taps there. Older backups' playSilent
-// preference intentionally has no equivalent in the new settings.
-function quietByDefault() {
-  const touch = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)')?.matches;
-  return !!touch && !mixAudioSession();
-}
 export const DEF = {
   // deck
   lessons: [18], types: { v: true, c: false, f: false }, status: 'all', cur: 18, revAll: true, extras: false, news: false, examNews:false, todayScope:'mixed', subs: true, dedupe: true,
@@ -34,11 +27,11 @@ export const DEF = {
   caseMode: 'choose', caseSet: 'auto', numMax: 1000, numKind: 'hear', drillN: 15,
   // sound and feel
   sfx: true, vol: .7, soundPack: 'theme', sfxUi: true, sfxAnswer: true, sfxCeleb: true, sfxKeys: true, reverb: true, ambience: false, ambKind: 'theme', ambVol: .35,
-  tts: true, native: true, autoSpeak: false, rate: .9, voice: '', musicMode: quietByDefault(), haptics: true,
+  tts: true, native: true, autoSpeak: false, rate: .9, voice: '', musicMode: false, haptics: true,
   // motivation
   goal: 30, xp: true, confetti: true, combo: true, celeb: true, quests: true, freeze: true, streakGoalOnly: false, praise: true,
   // hands-free
-  hfFront: 3, hfBack: 3, hfEn: true, hfRepeat: 1, hfLoop: false,
+  hfFront: 3, hfBack: 3, hfEn: true, hfRepeat: 1, hfLoop: false, hfControls: false,
   // texts: sentence drills, quick reads, analysis
   labScope: 'cur', labCur: 0, labL: [], labN: 20, labInput: 'adaptive', labEn: 'always', labHint: true, labRule: 'wrong', labTagFirst: false, labRetry: true, labSay: false, labCount: true,
   labQN: 10, labQFeed: 'each', labStrike: true, labHalf: false, labGloss: 'after', labAskEn: 'ask', labTimer: false, labFont: 1, labSrc: 'lesson', labLevel: 'x1', labLLevel: 'x1', labPlays: 0, labSlow: false, labHear: false, labSched: true, labExamMin: 60, labExForward:false, labExStress:false, labExPlays:2, labDict:true,

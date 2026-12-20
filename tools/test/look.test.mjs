@@ -47,13 +47,12 @@ ok(U.sayClean('— Очень… интересный.') === '— Очень, и
 // English is read as written, without the Russian grammar-label filter
 S.tts = true; S.native = true; S.sfx = false;
 for (const [en, want] of [['to sing', 'to sing'], ['only', 'only'], ['then, at that time; in that case', 'then, at that time; in that case'], ['(criminal) case', 'case']]) {
-  spoken.length = 0; await A.speak(en, { lang: 'en-US', force: true }); ok(spoken[0] && spoken[0].text === want, `English "${en}" is said as "${spoken[0] && spoken[0].text}"`);
+  spoken.length = 0; await A.speak(en, { lang: 'en-US', force: true, tts:true }); ok(spoken[0] && spoken[0].text === want, `English "${en}" is said as "${spoken[0] && spoken[0].text}"`);
 }
-// ----- a recording still plays when the audio context is stuck (it goes through an <audio> element), and never silently
+// A stalled context can't take audio focus through a separate player.
 ctxState = 'suspended'; played.length = 0; spoken.length = 0; A.actx();
-await A.speak('а́вгуст');
-ok(played.length === 1 && played[0] === 'audio/w/' + W['август'][0] + '.mp3', 'stuck context: the recording plays through <audio> ' + JSON.stringify(played));
-ok(spoken.length === 0, 'and the device voice is not also used');
+ok(!await A.speak('а́вгуст'), 'stuck context: the word was not heard');
+ok(!played.length && !spoken.length, 'no media element or system speech fallback');
 ctxState = 'running';
 
 // ----- Russian markup

@@ -184,7 +184,7 @@ def run(engine, options, all_media=False):
                 until(pg,f"""window.__rcBoot===2 && document.documentElement.dataset.theme==='{theme}' &&
                   document.querySelector('#bgimg').style.backgroundImage.includes('{theme}/bg.webp')""")
                 # Only full backgrounds from this rotation pool belong on
-                # the startup path, even in a library with 2,885 media files.
+                # the startup path, even with the complete media library.
                 expected = 'Ready offline' if all_media else 'Download paused'
                 until(pg,f"document.querySelector('#home-offline [role=status]')?.textContent==='{expected}'",timeout=35000)
                 assert pg.evaluate("sessionStorage.delayedInventory==='1'")
@@ -223,11 +223,14 @@ def run(engine, options, all_media=False):
             sound=inspect(pg,"""const a=await import('./js/audio.js');
               const card=d.byL[18].find(c=>a.hasNative(d.sayOf(c)));
               const word=await a.speak(d.sayOf(card),{force:true,recordingsOnly:true});
+              const extra=d.byL[18].find(c=>!a.hasNative(d.sayOf(c)));
+              const synthetic=await a.speak(d.sayOf(extra),{force:true});
+              const meaning=await a.speak(extra.en,{lang:'en-US',force:true});
               const reply=await a.replyAudio(18);
               const res=await fetch('audio/replies/18.mp3?v=1',{headers:{Range:'bytes=0-63'}});
-              return [word,reply,res.status,(await res.arrayBuffer()).byteLength]""")
-            print('Offline grade, reload, word, reply and byte range',sound,flush=True)
-            assert sound==[True,True,206,64],sound
+              return [word,synthetic,meaning,reply,res.status,(await res.arrayBuffer()).byteLength]""")
+            print('Offline grade, reload, native word, synthetic word, English, reply and byte range',sound,flush=True)
+            assert sound==[True,True,True,True,206,64],sound
         assert not errors, errors
 
 

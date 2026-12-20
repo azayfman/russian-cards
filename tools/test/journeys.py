@@ -848,7 +848,7 @@ def music(browser, url):
           META.freezes=1;
           delete S.musicMode; store.save();store.flush()""")
         pg.add_init_script("""(()=>{
-          const log=window.soundLog={types:[],contexts:[],resumes:0,utterances:[],keys:[]};
+          const log=window.soundLog={types:[],contexts:[],resumes:0,utterances:[],keys:[],tones:0,played:0};
           let type='auto';
           const ignored=sessionStorage.getItem('ignoreAmbient');
           const match=window.matchMedia.bind(window);
@@ -866,6 +866,12 @@ def music(browser, url):
           window.AudioContext=class extends Native {
             constructor(opts){super(opts);log.contexts.push(type);window.lastAudio=this}
             resume(){log.resumes++;return super.resume()}
+            createOscillator(){log.tones++;return super.createOscillator()}
+            createBufferSource(){
+              const source=super.createBufferSource();
+              source.addEventListener('ended',()=>log.played++);
+              return source;
+            }
           };
           Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class {constructor(t){this.text=t}}});
           Object.defineProperty(window,'speechSynthesis',{value:{
@@ -903,6 +909,24 @@ def music(browser, url):
         pg.locator('[data-act=setSec][data-i="8"]').click()
         until(pg,"lastAudio.state==='running'")
         assert pg.evaluate("soundLog.contexts.join()==='ambient' && !soundLog.utterances.length")
+        # Keep Music mode off. The native word, a word without a recording,
+        # a verb form, and hands-free English must all use the same graph.
+        before=other.evaluate('progress')
+        assert inspect(pg,'''const a=await import('./js/audio.js');
+          if (S.musicMode || !S.sfx || !S.native || S.hfControls) return false;
+          const tones=soundLog.tones;
+          for (const [text,opts] of [['а́вгуст',{force:true}],['дублёнка',{}],
+              ['я живу́',{force:true,rate:.65}],['sheepskin coat',{force:true,lang:'en-US'}]]) {
+            if (!await a.speak(text,{...opts,onstart(){a.sfx('good')}})) return false;
+          }
+          return soundLog.tones>tones && soundLog.played>=4''')
+        assert pg.evaluate('''soundLog.contexts.length===1 && !soundLog.utterances.length &&
+          !soundLog.elements && !soundLog.keys.length'''),pg.evaluate('soundLog')
+        # A background tab can batch its timeupdate events. Any actual pause
+        # remains a failure, even if a browser automatically resumes later.
+        until(other, 'progress>'+str(before), 5000)
+        assert other.evaluate('!song.paused && !pauses'), (before,
+          other.evaluate('[song.paused,pauses,progress,song.currentTime,song.duration,song.readyState,song.error?.message]'))
         count=pg.evaluate("""async()=>{
           await lastAudio.suspend();
           const before=soundLog.resumes;
@@ -959,9 +983,16 @@ def music(browser, url):
         tab(pg,'set')
         assert pg.evaluate("!soundLog.contexts.length && !soundLog.utterances.length")
         assert other.evaluate("!song.paused && !pauses")
-        # Outside Music mode, explicit hands-free practice can own the
-        # controls only while visible. A late Play callback must do nothing.
-        inspect(pg,'''Object.assign(S,{musicMode:false,native:false,sfx:false,hfFront:10});
+        # Hands-free leaves the other app's headset controls alone by
+        # default, even with Music mode off and automatic speech enabled.
+        inspect(pg,'''Object.assign(S,{musicMode:false,native:true,sfx:true,hfFront:10,dir:'ru'});
+          se.startSession('auto',d.byL[18].slice(0,2))''')
+        wait_for_session(pg,'!ses.ownsMedia && ses.playing')
+        until(pg,"soundLog.played>0")
+        assert pg.evaluate("!soundLog.keys.length && !soundLog.elements && !soundLog.utterances.length")
+        assert other.evaluate("!song.paused && !pauses")
+        # When explicitly enabled, controls are released on every hide.
+        inspect(pg,'''se.closeSession();Object.assign(S,{hfControls:true,native:false,sfx:false});
           se.startSession('auto',d.byL[18].slice(0,2))''')
         wait_for_session(pg,'ses.ownsMedia && ses.playing')
         for already_paused in [False,True]:
@@ -983,17 +1014,20 @@ def music(browser, url):
             wait_for_session(pg,'ses.playing && ses.ownsMedia')
         inspect(pg,'se.closeSession();S.sfx=true')
         assert pg.evaluate("playState==='none' && Object.values(remoteKeys).every(f=>f===null)")
-        # A mobile browser can expose Audio Session but silently ignore
-        # its mixing category. Ordinary controls must stay quiet there.
+        # With no usable Audio Session API, use plain Web Audio. Do
+        # not turn on Music mode behind the learner's back.
         inspect(pg,"sessionStorage.setItem('ignoreAmbient','1');delete S.musicMode;store.save();store.flush()")
         pg.reload(wait_until='domcontentloaded')
         pg.locator('#tabs [data-act=tab]').first.wait_for()
         tab(pg,'set')
-        assert inspect(pg,"return S.musicMode && S.sfx")
-        assert pg.evaluate("!soundLog.contexts.length && !soundLog.utterances.length")
+        assert inspect(pg,"S.native=true;return !S.musicMode && S.sfx")
+        assert inspect(pg,'''const a=await import('./js/audio.js');a.sfx('good');
+          return await a.speak('дублёнка',{force:true})''')
+        assert pg.evaluate('''soundLog.tones && soundLog.played && !soundLog.utterances.length &&
+          !soundLog.elements && !soundLog.keys.length && soundLog.types.every(t=>['ambient','transient'].includes(t))''')
         assert other.evaluate("!song.paused && !pauses")
         other.close()
-        return 'Quiet startup and streak notice, ambient mixing, Music mode, explicit speech, competing audio and release of headset controls'
+        return 'Default speech and effects alongside a playing stream, optional quiet mode, headset opt-in and interruptions'
 
 
 def launch_rotation(browser, url):

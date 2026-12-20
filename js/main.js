@@ -6,9 +6,9 @@ import { soundCheck, playPrompt, omitAudio, warmAnswers } from './session.js';
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, calendarKey, DAYMS, dstart, plain, fmtN, plural, norm, headword } from './util.js';
 import { ST, S, META, setExamDate, DEF, save, flush, setS, logDay, resetSettings, restoreNewer, storageFailing, storageUse, persist, persisted, MIRROR } from './store.js';
 import { parseBackup, mergeInto, checkRestore, savedProgress, describe, describeHere, hasProgress, fullState, keepUndo, readUndo, undoLast, resetAllProgress } from './backup.js';
-import { D, CARDS, byL, loadData, courseFiles, deckCards, LESSONS, ALL_LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom, loadDict, DICT } from './data.js';
+import { D, CARDS, byL, loadData, courseFiles, lessonAudio, loadAudioIndex, deckCards, LESSONS, ALL_LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom, loadDict, DICT } from './data.js';
 import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue, weakFirst, lessonQueue } from './srs.js';
-import { sfx, hap, speak, playbackSerial, stopSpeak, ambience, noRuVoice, recUrls } from './audio.js';
+import { sfx, hap, speak, playbackSerial, stopSpeak, ambience, noRuVoice, hasWordAudio } from './audio.js';
 import { useFreezes, streak, celebQ, checkAch } from './game.js';
 import { SES, MODES, hooks, startSession, closeSession, quitSession, finish, flipCard, scrollCard, gradeCard, undo, pick, checkWrite, hint, kbPress, matchTap, blitzAns, testTF, sesMenu, showCeleb, showCur, updStressBtn, afterAnswer, announce, sbody, typeCheck, introNext, undoCore } from './session.js';
 import { DRILLS, prepDrill, prepSentences, stressTap, tileTap, tileBack, genderPick, buildTap, buildBack, recToggle, recPlay, speakGrade } from './drills.js';
@@ -368,8 +368,12 @@ const ACT = {
     const token=playbackSerial(); if (b) b._playing=token;
     const ok=await job;
     if (b && b._playing===token) b.classList.remove('playing');
-    if (!ok && token===playbackSerial() && el.isConnected && !document.hidden)
-      toast('No audio played',noRuVoice()?'Choose a Russian voice under Settings or download the available recordings.':'Check your sound or connection and try again.','info');
+    if (!ok && token===playbackSerial() && el.isConnected && !document.hidden) {
+      const hint = S.native && !el.dataset.tts && (hasWordAudio(el.dataset.say) || navigator.onLine===false)
+        ? 'Tap the speaker to retry. To listen offline, save lesson audio in Settings → Offline and data.'
+        : noRuVoice() ? 'Choose a Russian voice in Settings → Voice.' : 'Check your sound or connection and try again.';
+      toast('No audio played',hint,'info');
+    }
   },
   // course
   lessonHub(el) { lessonHub(+el.dataset.n); }, grammar(el) { whileLoading(grammarSheet(+el.dataset.n,currentAction()), 'Loading grammar…').then(ok => { if (ok === false) toast('No grammar notes for this lesson yet', '', 'info'); }); }, grammarIndex() { whileLoading(grammarIndex(currentAction()), 'Loading grammar…'); }, gref(el) { whileLoading(refSheet(el.dataset.id,currentAction()), 'Loading reference…'); },
@@ -729,8 +733,9 @@ async function boot() {
   const files=courseFiles();
   files.catch(()=>{}); // loadData reports this rejection once recovery completes.
   try { initFx($('#bg')); } catch (e) { }
-  mediaContext.current=()=>{
-    const lessons=D ? lessonSel(S.cur) : [], audio=lessons.flatMap(n=>(byL[n]||[]).flatMap(c=>recUrls(sayOf(c)) || []));
+  mediaContext.current=async ()=>{
+    if (!await loadAudioIndex()) throw Error('Lesson audio index unavailable');
+    const lessons=D ? lessonSel(S.cur) : [], audio=lessonAudio(lessons);
     for (const n of new Set([S.cur,...lessons])) audio.push('audio/replies/'+n+'.mp3');
     return {audio,theme:currentTheme().id,favorites:S.themeFavorites};
   };
@@ -756,7 +761,7 @@ async function boot() {
   try { if (!hasTranslation && rs.how === 'empty' && rs.parts?.tr) trImport(rs.parts.tr, false); } catch (e) { }
   pickTheme(S,undefined,dkey(),saved); applyTheme(true); applySettings(); iconApply(); iconRestore();
   if (late) assets.then(a => { if (a && a.themes && !a.themes.includes(currentTheme().id)) { pickTheme(S,undefined,dkey(),saved); applyTheme(true); applySettings(); } });
-  try { await loadData(files); } catch (e) { window.__rcBoot = 2; $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
+  try { await loadData(files,{deferAudio:true}); } catch (e) { window.__rcBoot = 2; $('#v-home').innerHTML = '<div class="empty"><h2>Couldn’t load the cards</h2><p>Check your connection, then try again.</p><button class="btn p" style="margin-top:14px;flex:none" data-act="reboot">Try again</button></div>'; return; }
   try { registerSW(toast); } catch (e) { }
   try { await orBoot(); } catch (e) { }
   if (!ALL_LESSONS().includes(S.cur)) S.cur = 18; S.lessons = (Array.isArray(S.lessons) ? S.lessons : lessonSel(S.cur)).filter(n => byL[n] || isCustom(n));

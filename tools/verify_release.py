@@ -76,9 +76,11 @@ def verify(base, scope):
         if problem := check(path):
             print(problem, file=sys.stderr)
             return False
-    paths = ['index.html','js/launch.js','js/main.js','js/grading.js','js/today.js',
-             'css/app.css','data/card-examples.json','data/prompts.json',
+    paths = ['index.html','js/launch.js','js/main.js','js/audio.js','js/grading.js','js/today.js',
+             'css/app.css','data/card-examples.json','data/prompts.json','data/speech.json',
              'audio/replies/18.mp3','data/lab/p18.json','themes/abbey/thumb.webp']
+    for lang in ('ru', 'en'):
+        paths.append(next(p for p in index['lazy'] if p.startswith('audio/speech/' + lang)))
     if scope == 'core':
         paths = list(index['coreHashes'])
     elif scope == 'all':

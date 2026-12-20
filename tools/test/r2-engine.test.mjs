@@ -66,7 +66,7 @@ const tiles = Array.from({ length: 24 }, () => ({ classList: { add() { }, remove
   const i2 = m.tiles.findIndex(t => t.side === 0 && !t.done), j2 = m.tiles.findIndex(t => t.side === 1 && t.k === m.tiles[i2].k); const before = JSON.stringify(evidence().cards[m.tiles[i2].c.id] || null); m.busy = null;
   session.matchTap(i2); session.matchTap(j2); ok(JSON.stringify(evidence().cards[m.tiles[i2].c.id] || null) === before, 'a right Match pair leaves the row as it was'); ok(logDay().t >= 0 && s.wrong === 1, 'mismatches are counted'); session.closeSession(); }
 // mode-match-blitz#14: 'Speak Russian automatically' reads a picked Russian tile
-{ S.autoSpeak = true; spoken.length = 0; session.startSession('match', cs.slice(0, 6)); const s = session.SES, i = s.m.tiles.findIndex(t => t.side === 0); session.matchTap(i); await wait(5); ok(spoken.length === 1 && spoken[0][1] === 'ru-RU', 'a picked Russian tile is read'); session.closeSession(); S.autoSpeak = false; }
+{ const native = S.native; S.native = false; S.autoSpeak = true; spoken.length = 0; session.startSession('match', cs.slice(0, 6)); const s = session.SES, i = s.m.tiles.findIndex(t => t.side === 0); session.matchTap(i); await wait(5); ok(spoken.length === 1 && spoken[0][1] === 'ru-RU', 'a picked Russian tile is read with the selected device voice'); session.closeSession(); S.autoSpeak = false; S.native = native; }
 
 // ----- c-vocab-d#8, c-vocab-f#10: cards that read or sound the same, or share a meaning, are never each other's wrong options
 { const za = V.filter(c => c.n === 28 && plain(session.plainRu ? session.plainRu(c.ru) : c.ru).replace(/\s*\(.*$/, '').trim() === 'за'); if (za.length > 1) {
@@ -134,15 +134,22 @@ const tiles = Array.from({ length: 24 }, () => ({ classList: { add() { }, remove
   S.exams = keep; S.lessons = kl; }
 
 // ----- mode-listen-handsfree#15, #1: hands-free plays Russian, then English, turns the card, moves on; media keys press its buttons
-{ Object.assign(S, { hfFront: 0, hfBack: 1, hfEn: true, hfRepeat: 1, hfLoop: false, tts: true, native: false }); spoken.length = 0; const c = cs.slice(13, 15);
+{ Object.assign(S, { hfFront: 0, hfBack: 1, hfEn: true, hfRepeat: 1, hfLoop: false, hfControls: true, tts: true, native: false }); spoken.length = 0; const c = cs.slice(13, 15);
   const clicked = []; node('#sfoot').querySelector = sel => ({ click() { clicked.push(sel); } });
   session.startSession('auto', c); const s = session.SES; ok(typeof media.pause === 'function' && typeof media.nexttrack === 'function', 'hands-free registers play, pause, next and previous');
   await wait(900); ok(spoken.some(x => x[1] === 'ru-RU') && spoken.some(x => x[1] === 'en-US'), 'Russian and English were spoken: ' + spoken.map(x => x[0]).join(' | '));
   const ruAt = spoken.findIndex(x => x[1] === 'ru-RU' && x[0].trim()), enAt = spoken.findIndex(x => x[1] === 'en-US'); ok(ruAt >= 0 && ruAt < enAt, 'Russian first (Show first: Russian)');
   media.pause(); ok(clicked.at(-1) === '[data-act=hfPlay]', 'pause presses Pause'); media.nexttrack(); ok(clicked.at(-1) === '[data-act=hfNext]', 'next presses Next');
-  session.closeSession(); ok(media.pause === null, 'closing gives the keys back'); node('#sfoot').querySelector = () => null; }
-// mode-listen-handsfree#6: with no Russian voice, Listen asks only words with a recording
-{ voices = [{ lang: 'en-US', name: 'English' }]; const { noRuVoice, ruVoices } = await import('../../js/audio.js'); ruVoices(); ok(noRuVoice(), 'no Russian voice'); { const { MODES } = session; const n0 = cs.filter(MODES.listen.filter).length; ok(n0 < cs.length, 'Listen leaves out words nobody can hear: ' + n0 + ' of ' + cs.length); } voices = []; }
+  session.closeSession(); ok(media.pause === null, 'closing gives the keys back'); S.hfControls=false; node('#sfoot').querySelector = () => null; }
+// Without an installed Russian voice, course clips are still playable.
+{ voices = [{ lang: 'en-US', name: 'English' }];
+  const { noRuVoice, ruVoices } = await import('../../js/audio.js');
+  ruVoices(); ok(noRuVoice(), 'no Russian voice');
+  ok(!cs.some(session.MODES.listen.filter), 'device-only mode needs a local or network voice');
+  S.native = true;
+  ok(cs.every(session.MODES.listen.filter), 'all lesson cards have audio even without a device voice');
+  ok(!session.MODES.listen.filter({t:'v',ru:'без записи и без голоса'}), 'exclude an unheard custom card');
+  voices = []; }
 
 // ----- today#6: a later step can be done now
 { const today = await import('../../js/today.js'); META.td = { d: dkey(), updated: now, min: 20, steps: [{ k: 'cards', n: 5, sub: '5 cards' }, { k: 'fill', n: 10, sub: '10 sentences' }, { k: 'quick', n: 3, sub: '3 texts' }] };

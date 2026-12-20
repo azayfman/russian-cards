@@ -1,8 +1,10 @@
 // Trainers: focused drills on one skill each (stress, spelling, gender, cases, aspect pairs, numbers, sentences, speaking, alphabet).
 import { $, $$, esc, ic, ruH, rnd, shuffle, plain, norm, pick as pickOne, VOWELS, vowelCount, ACU, clamp, wait, sayClean, headword } from './util.js';
 import { S, META, save } from './store.js';
-import { D, CARDS, DICT, getJSON, loadDict, loadSentences, deckCards, LESSONS, ruOf, PRON, PSAY, REV } from './data.js';
-import { sfx, hap, speak, stopSpeak, playBlob, noRuVoice } from './audio.js';
+import { D, CARDS, DICT, getJSON, loadDict, loadSentences, deckCards, LESSONS, ruOf, PRON, REV } from './data.js';
+import { soloWord, movedForms, CASES, ABC } from './drill-words.js';
+export { soloWord, ABC };
+import { sfx, hap, speak, stopSpeak, playBlob, noRuVoice, hasWordAudio } from './audio.js';
 import { cancelCapture, capturing, toggleCapture } from './recorder.js';
 import { SES, MODES, sbody, sfoot, record, afterAnswer, advance, qCard, optsHtml, showType, makeQ, mcOptions, react, sealFx, normA, hooks, updHead, PRAISE, tinAttr, checkTyped, diffHtml, checkWrite, playPrompt } from './session.js';
 import { toast, sparkAt, pulse } from './ui.js';
@@ -20,15 +22,6 @@ export const DRILLS = [
 Object.defineProperty(DRILLS.find(d => d[0] === 'numbers'), 2, { get: () => (NUM_KINDS.find(k => k[0] === S.numKind) || NUM_KINDS[0])[1], enumerable: true });
 // The headword of a card with its stress mark kept ("кни́га (f.)" -> "кни́га"); '' if it is not one plain word.
 export function headAcc(ru) { const s = ru.replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/\+\s*[A-Za-z.]+/g, ' ').split(/\s*(?:\/|,|;|–| - )\s*/)[0].replace(/[A-Za-z.!?…:«»"]+/g, ' ').replace(/\s+/g, ' ').trim(); return /^[а-яёА-ЯЁ́-]+$/.test(s) ? s : ''; }
-// The one word a spelling, stress or gender question asks: a one-word card or the first verb of an aspect pair, with a bracketed -ся kept
-// («устра́ивать(ся)» -> «устра́иваться»); '' for a phrase or a list, whose English means more than its first word («Спаси́бо, непло́хо», «ходи́ть – идти́ на рыба́лку»).
-export function soloWord(ru) {
-  const s = ru.replace(/([а-яё́])\((с[яь])\)/gi, '$1$2').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/\+\s*[A-Za-z.]+/g, ' ').replace(/[A-Za-z.!?…:«»"]+/g, ' ');
-  const parts = s.split(/\s*(?:\/|,|;|–| - )\s*/).map(p => p.trim()).filter(p => /[а-яё]/i.test(p) && !p.startsWith('-')), w = parts[0] || '';      // «-ая, -ое» are endings, not words
-  if (!/^[а-яёА-ЯЁ́-]+$/.test(w) || parts.some(p => /\s/.test(p))) return '';
-  if (parts.length > 1 && !s.includes('/') && parts.some(p => norm(p).slice(0, 2) !== norm(w).slice(0, 2))) return '';      // «мой, моя́, моё» are one word; «тут, там» are two
-  return w;
-}
 const drillRec = (c, ok, o = {}) => record(c, ok ? 3 : 1, { srs: false, xp: ok ? (o.xp || 6) : 1, stat: o.stat, typed: o.typed, form: o.form });
 const nextBtn = (s, c, ok, delay, o = {}) => { const go = () => { if (SES !== s || s.fin) return; s.go = null; advance(c, !ok && S.requeue && (s.tries[c.id] = (s.tries[c.id] || 0) + 1) < 3); }; if (ok && S.autoAdv) { s.timer = setTimeout(go, delay || S.advMs); sfoot.innerHTML = ''; } else { s.go = go; sfoot.innerHTML = `<div class="frow">${o.override ? '<button class="btn s" data-act="override">I was right</button>' : ''}<button class="btn p" data-act="cont">Continue</button></div>`; } };
 const fb = (ok) => { sfx(ok ? 'good' : 'wrong', SES.combo); hap(ok ? 'light' : 'bad'); react(ok); sealFx(ok); };
@@ -50,16 +43,6 @@ function toArea() {
 
 // ----- stress
 const ALT_STRESS = { 'одновременно': 'одновреме́нно' };      // words with two standard stresses: either is right
-const sylOf = w => { const i = w.indexOf(ACU); return i < 0 ? -1 : vowelCount(w.slice(0, i)); };
-// Stress that moves: forms whose stress falls on another syllable than the headword's (го́род -> города́, рука́ -> ру́ку, писа́ть -> пи́шет, поня́ть -> по́нял).
-function movedForms(c, w) {
-  const out = [], base = sylOf(w), add = (f, tag) => { f = String(f || '').split('//')[0].trim(); if (/^[а-яё́]+$/i.test(f) && f.split(ACU).length === 2 && vowelCount(f) >= 2 && sylOf(f) !== base && !out.some(x => x[0] === f)) out.push([f, tag]); };
-  const d = DICT && c.lem && DICT.n[c.lem];
-  if (d && c.pos === 'n') { d[3].forEach((f, i) => add(f, CASES[i][0].toLowerCase() + ' singular')); d[4].forEach((f, i) => add(f, CASES[i][0].toLowerCase() + ' plural')); }
-  const vb = c.pos === 'v' && (D.verbs[plain(w)] || D.verbs[norm(w)]);
-  if (vb) { vb.np.forEach((f, i) => add(f, PSAY[i] + ' · ' + (vb.a === 'pf' ? 'future' : vb.a === 'both' ? 'present or future' : 'present'))); vb.pa.forEach((f, i) => add(f, ['он', 'она́', 'оно́', 'они́'][i] + ' · past')); }
-  return out;
-}
 MODES.stress = {
   drill: true, need: 'Needs words of two or more syllables', filter: c => { const w = soloWord(c.ru); return c.t === 'v' && w && vowelCount(w) >= 2 && w.split(ACU).length === 2 && !w.includes('-'); },      // a word whose only mark is ё gives its stress away
   start() { const s = SES; s.again = {}; if (S.drillN > 0) { s.q = s.q.slice(0, S.drillN); s.total = s.q.length; } },
@@ -156,7 +139,6 @@ export function genderPick(g) {
 }
 
 // ----- cases
-const CASES = [['Nominative', 'кто? что?'], ['Genitive', 'кого́? чего́?'], ['Dative', 'кому́? чему́?'], ['Accusative', 'кого́? что?'], ['Instrumental', 'кем? чем?'], ['Prepositional', 'о ком? о чём?']];
 // The lesson that introduces each case form, for nouns and for adjectives (adjective genitives come in lesson 21, prepositionals in 13).
 const CASE_FROM = { sg: [0, 16, 22, 7, 23, 5], pl: [3, 27, 26, 27, 29, 30] }, ADJ_FROM = { sg: [0, 21, 22, 8, 23, 13], pl: [3, 27, 26, 27, 29, 30] };
 const ANIM_FROM = 16, ANIM_ADJ = 21, LOC_FROM = 12;      // the animate accusative is the genitive (lesson 16, for adjectives 21); «в лесу́» is lesson 12
@@ -599,9 +581,6 @@ export function speakGrade(g) {
 }
 
 // ----- alphabet and handwriting
-export const ABC = [['А', 'а', 'a', 'a in father'], ['Б', 'бэ', 'b', 'b in bed'], ['В', 'вэ', 'v', 'v in van'], ['Г', 'гэ', 'g', 'g in go'], ['Д', 'дэ', 'd', 'd in dog'], ['Е', 'е', 'ye', 'ye in yes; after a consonant it softens it (нет); unstressed, close to и'], ['Ё', 'ё', 'yo', 'yo in yonder; always stressed'], ['Ж', 'жэ', 'zh', 's in measure'], ['З', 'зэ', 'z', 'z in zoo'], ['И', 'и', 'ee', 'ee in meet'], ['Й', 'и кра́ткое', 'y', 'y in boy'],
-['К', 'ка', 'k', 'k in kit'], ['Л', 'эль', 'l', 'hard л like the l in full (tongue back); soft ль like the l in million'], ['М', 'эм', 'm', 'm in map'], ['Н', 'эн', 'n', 'n in no'], ['О', 'о', 'o', 'o in more; “a” when unstressed'], ['П', 'пэ', 'p', 'p in pot'], ['Р', 'эр', 'r', 'rolled r'], ['С', 'эс', 's', 's in sun'], ['Т', 'тэ', 't', 't in top'], ['У', 'у', 'oo', 'oo in boot'], ['Ф', 'эф', 'f', 'f in fun'],
-['Х', 'ха', 'kh', 'ch in Scottish loch'], ['Ц', 'цэ', 'ts', 'ts in cats'], ['Ч', 'че', 'ch', 'ch in chair'], ['Ш', 'ша', 'sh', 'sh in shut, tongue back'], ['Щ', 'ща', 'shch', 'long soft sh'], ['Ъ', 'твёрдый знак', '—', 'hard sign: no sound of its own; keeps the y-sound of е, ё, ю, я after it (съесть)'], ['Ы', 'ы', 'y', 'like i in bit, tongue pulled back'], ['Ь', 'мя́гкий знак', '—', 'soft sign: softens the consonant before it; before a vowel it adds a y-sound (семья́)'], ['Э', 'э', 'e', 'e in bet'], ['Ю', 'ю', 'yu', 'you; after a consonant it softens it (люблю́)'], ['Я', 'я', 'ya', 'ya in yard; after a consonant it softens it (мя́со); unstressed, close to и']];
 const ABC_LOOK = ['ШЩЦ', 'ЬЪЫБ', 'ИЙН', 'ЕЭЁЗ', 'ВРНСУХ', 'ЖХК', 'ГТП', 'ДЛ', 'ЮЯ', 'ОА'];      // letters a beginner mixes up, the Latin look-alikes among them
 const named = a => plain(a[1]).toLowerCase() !== a[0].toLowerCase();      // a vowel's name is the letter itself: nothing to ask
 MODES.alphabet = {
@@ -609,7 +588,7 @@ MODES.alphabet = {
   // The whole alphabet every round, the letters missed before first (META.abc counts each letter's recent misses).
   start() { const s = SES, miss = META.abc || {}; s.q = shuffle(ABC).sort((x, y) => (miss[y[0]] || 0) - (miss[x[0]] || 0)).map(a => ({ id: 'abc:' + a[0], t: 'a', ru: a[0], en: a[3], a, n: 0 })); s.total = s.q.length; },
   show(c) {
-    const s = SES, a = c.a, mode = pickOne([0, 1, ...(named(a) ? [2] : []), ...(noRuVoice() ? [] : [3])]), pool = ABC.filter(x => x !== a && (mode !== 2 || named(x)));
+    const s = SES, a = c.a, mode = pickOne([0, 1, ...(named(a) ? [2] : []), ...(!noRuVoice() || S.native && hasWordAudio(a[1]) ? [3] : [])]), pool = ABC.filter(x => x !== a && (mode !== 2 || named(x)));
     const near = shuffle([...new Set(ABC_LOOK.filter(g => g.includes(a[0])).join(''))]).map(L => pool.find(x => x[0] === L)).filter(Boolean), others = [...new Set([...near, ...shuffle(pool)])].slice(0, 3);      // look-alikes first
     const q = s.cur = { base: c, kind: 'abc', done: false, say: a[1], ruAns: mode !== 0 };
     if (mode === 1 || mode === 3) {
@@ -621,10 +600,9 @@ MODES.alphabet = {
       $$('.opt', sbody).forEach((b, k) => b.classList.add(q.opts[k] === q.ans ? 'ok' : k === i ? 'no' : 'dim'));
       const m = META.abc ??= {}; if (!ok) m[a[0]] = (m[a[0]] || 0) + 1; else if (m[a[0]] > 1) m[a[0]]--; else delete m[a[0]];
       const r = $('#res'); if (r) r.innerHTML = `<div class="res ${ok ? 'ok' : 'no'}"><span class="ans ru">${a[0]} ${a[0].toLowerCase()} · ${ruH(a[1])}</span><small>${esc(a[3])}</small></div>`;      // the letter, its name and its sound together
-      drillRec(c, ok, { xp: 4 }); fb(ok); sayAfter(a[1], { force: true, tts: true }); nextBtn(s, c, ok);
+      drillRec(c, ok, { xp: 4 }); fb(ok); sayAfter(a[1], { force: true }); nextBtn(s, c, ok);
     };
     sbody.innerHTML = qCard(q) + optsHtml(q) + '<div id="res"></div>'; sfoot.innerHTML = ''; if (mode === 3) {
-      q.tts=true;
       q.writtenFallback=()=>writtenHead('Which letter makes this sound?',`<div class="q-main en sm">${esc(a[3])}</div>`);
       return playPrompt(s,q);
     }

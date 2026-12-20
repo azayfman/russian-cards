@@ -1,18 +1,23 @@
 // Sound: synthesised interface sounds (one pack per family of themes), ambient soundscapes,
-// native-speaker recordings with the device voice as fallback, and haptic taps.
+// recordings, prepared speech, the device voice, and haptic taps.
 import { S } from './store.js';
-import { clamp, rnd, sayClean, recKeys, wait, $, plain, mixAudioSession } from './util.js';
+import { clamp, rnd, sayClean, sayEn, markedSpeech, recKeys, wait, $, plain, mixAudioSession } from './util.js';
 import * as DATA from './data.js';
 
 let AC = null, out = null, sfxBus = null, ambBus = null, revBus = null, speechBus = null, noiseBuf = null, brownBuf = null;
 export function actx() {
-  if (document.hidden || recording) return null;
+  if (document.hidden || recording || sessionInterrupted()) return null;
   try {
     clearTimeout(idleT);
     mixSession();
-    if (!AC) {
+    if (!AC || AC.state === 'closed') {
+      AC?.removeEventListener?.('statechange', interrupted);
+      reverbStarted = false;
+      noiseBuf = brownBuf = null;
       AC = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
       AC.addEventListener?.('statechange', interrupted);
+      // Some engines reset the category during context creation.
+      mixSession();
       const comp = AC.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 5; comp.attack.value = .003; comp.release.value = .18;
       out = AC.createGain(); out.gain.value = 1; comp.connect(out).connect(AC.destination);
       sfxBus = AC.createGain(); sfxBus.connect(comp); ambBus = AC.createGain(); ambBus.gain.value = 0; ambBus.connect(comp); speechBus = AC.createGain(); speechBus.connect(comp);
@@ -21,12 +26,12 @@ export function actx() {
     }
     // Only a requested sound can resume the context. Leave other apps
     // alone when the OS interrupts us or the page comes back into view.
-    if (AC.state !== 'running') waking = AC.resume().catch(() => {});
+    if (AC.state !== 'running') waking = AC.resume().then(mixSession, () => {});
     return AC;
   } catch (e) { return null; }
 }
 const wantsCtx = () => !S.musicMode && !S.focusMode && S.sfx && !recording;
-let idleT = 0, recording = false, waking;
+let idleT = 0, recording = false, waking, pendingClip = 0;
 function park() {
   clearTimeout(idleT);
   if (AC && AC.state !== 'closed' && AC.state !== 'suspended') AC.suspend().catch(() => {});
@@ -35,8 +40,8 @@ function idle() {
   if (!AC) return;
   clearTimeout(idleT);
   idleT = setTimeout(() => {
-    if (!wantsCtx() && !AMB.kind && !curSrc && !cancelTake && !cancelElement) park();
-  }, 1000);
+    if (!AMB.kind && !pendingClip && !curSrc && !cancelTake && !cancelElement) park();
+  }, wantsCtx() ? 4000 : 1000); // Leave time for a fanfare and its reverb.
 }
 // Request mixing BEFORE opening an audio graph. Never take the playback
 // category, even when a backup was made with the old silent-switch option.
@@ -47,15 +52,28 @@ function mixSession() {
 // Cancel the pending clip instead of retrying through the media player.
 function interrupted() {
   if (document.hidden || recording) return;
-  if (AC.state !== 'interrupted' && !(AC.state === 'suspended' && (curSrc || cancelTake))) return;
+  if (AC.state === 'running') { mixSession(); return; }
+  if (AC.state !== 'interrupted' && !(curSrc || cancelTake)) return;
+  interruptStudy();
+}
+function interruptStudy() {
   allowAmbience = false;
   stopSpeak();
   if (AMB.kind) stopAmb(true);
   window.dispatchEvent(new Event('rc-audio-interrupted'));
 }
+// iOS can report a call on the session before the graph changes state.
+function sessionInterrupted() {
+  try { return navigator.audioSession?.state === 'interrupted'; } catch { return false; }
+}
+try {
+  navigator.audioSession?.addEventListener?.('statechange', () => {
+    if (sessionInterrupted() && !document.hidden && !recording) interruptStudy();
+  });
+} catch {}
 export function applySession() {
   mixSession();
-  if (!wantsCtx()) idle();
+  idle();
 }
 export function recordingSession(on) {
   recording = on;
@@ -67,8 +85,14 @@ export function recordingSession(on) {
   } catch {}
 }
 export const audioReady = () => !!AC && AC.state === 'running';
-// The context is running, or it starts within a moment. A context iOS left interrupted may never answer resume().
-async function running() { const a = actx(); if (!a) return false; if (a.state !== 'running') await Promise.race([waking, wait(350)]); return a.state === 'running'; }
+// Keep the original gesture while a phone is starting its audio hardware.
+// A context interrupted by a call may never settle its resume promise.
+async function running() {
+  const a = actx();
+  if (!a) return false;
+  if (a.state !== 'running') await Promise.race([waking, wait(1100)]);
+  return a === AC && a.state === 'running' && !sessionInterrupted();
+}
 
 // ----- primitives. t is seconds from now.
 const V = () => S.vol * .9;
@@ -90,6 +114,7 @@ function prepareReverb() {
   const left=ir.getChannelData(0), right=ir.getChannelData(1);
   let at=0;
   const fill=()=>{
+    if (ctx !== AC) return;
     if (ctx.state==='closed' || !S.reverb) { reverbStarted=false; return; }
     const end=Math.min(len,at+8192);
     for (;at<end;at++) {
@@ -185,7 +210,9 @@ export function sfx(n, ...a) {
   if (!wantsCtx() || document.hidden || !S.vol || !EV[n] || AC?.state === 'interrupted') return;
   if (UI.has(n) && !S.sfxUi) return; if (CELEB.has(n) && !S.sfxCeleb) return; if (KEYS.has(n) && !S.sfxKeys) return;
   if (!UI.has(n) && !CELEB.has(n) && !KEYS.has(n) && !S.sfxAnswer) return;
-  if (!actx()) return; try { EV[n](pack(), ...a); } catch (e) { }
+  if (!actx()) return;
+  try { EV[n](pack(), ...a); } catch {}
+  idle();
 }
 export function thunder(vol = 1) { if (!wantsCtx() || !S.ambience || !S.ambVol || !AMB.kind || document.hidden || !audioReady()) return; try { const d = .15 + Math.random() * .5; noise(d, 2.6 + Math.random() * 1.5, { vol: vol * S.ambVol * 2.2, f: 180, sweep: 60, type: 'lowpass', brown: 1, rev: .7, att: .05 }); noise(d, .25, { vol: vol * S.ambVol * .9, f: 1400, sweep: 300, q: .5 }); } catch (e) { } }
 
@@ -225,6 +252,7 @@ export function ambience() {
 function stopAmb(fast) {
   AMB.kind = null; AMB.timers.forEach(clearTimeout); AMB.timers = []; const ns = AMB.nodes; AMB.nodes = [];
   if (!ns.length) return;
+  idle();
   if (AC && ambBus) { ambBus.gain.cancelScheduledValues(AC.currentTime); ambBus.gain.setTargetAtTime(0, AC.currentTime, fast ? .05 : .3); }
   setTimeout(() => ns.forEach(n => { try { n.stop && n.stop(); } catch (e) { } try { n.disconnect(); } catch (e) { } }), fast ? 180 : 900);
 }
@@ -245,7 +273,7 @@ function leaveAudio() {
   if (AMB.kind) stopAmb(true);
   park();
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) leaveAudio(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) leaveAudio(); else mixSession(); });
 window.addEventListener('pagehide', leaveAudio);
 
 // ----- speech
@@ -276,27 +304,60 @@ export function voiceInfo(localOnly=false) {
 const bufCache = new Map();
 let curSrc=null, cancelSource=null, cancelElement=null, cancelVoice=null, cancelTake=null, speakTok=0;
 export const playbackSerial=()=>speakTok;
-async function getBuf(url) {
-  if (bufCache.has(url)) return bufCache.get(url);
-  // A network request may stall indefinitely without rejecting. Leave the
-  // learner a retry path, including if a platform decoder never calls back.
+// Packed clips share a small download. decodeAudioData detaches its input,
+// so give it a fresh slice and keep only a few recent packs in memory.
+const packs = new Map();
+async function clipBytes({url,start,end}) {
+  const packed = start != null;
+  if (!packed || !packs.has(url)) {
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const file = fetch(url,{signal:controller?.signal}).then(r => {
+      if (!r.ok) throw Error('Unavailable recording');
+      return r.arrayBuffer();
+    });
+    const bytes = bounded(file, () => controller?.abort());
+    if (!packed) return bytes;
+    packs.set(url, bytes);
+    if (packs.size > 6) packs.delete(packs.keys().next().value);
+    bytes.catch(() => { if (packs.get(url) === bytes) packs.delete(url); });
+  }
+  const data = await packs.get(url);
+  if (end > data.byteLength) {
+    packs.delete(url);
+    throw Error('Incomplete speech download');
+  }
+  return data.slice(start,end);
+}
+// A network request or platform decoder may stall indefinitely.
+function bounded(job, ontimeout) {
   let timer;
-  const controller=typeof AbortController!=='undefined'?new AbortController():null;
-  const decoded=fetch(url, {signal:controller?.signal})
-    .then(r=>{ if (!r.ok) throw Error('Unavailable recording'); return r.arrayBuffer(); })
-    .then(b=>new Promise((resolve,reject)=>AC.decodeAudioData(b,resolve,reject)));
-  const p=Promise.race([decoded,new Promise((_,reject)=>{
-    timer=setTimeout(()=>{controller?.abort(); reject(Error('Recording timed out'));},6000);
-  })]);
-  bufCache.set(url,p);
+  const limit = new Promise((_,reject) => {
+    timer = setTimeout(() => { ontimeout?.(); reject(Error('Recording timed out')); }, 6000);
+  });
+  return Promise.race([job,limit]).finally(() => clearTimeout(timer));
+}
+async function getBuf(clip, ctx) {
+  const key = clip.url + '#' + (clip.start ?? 0);
+  if (bufCache.has(key)) return bufCache.get(key);
+  const decoded = clipBytes(clip).then(bytes =>
+    bounded(new Promise((resolve,reject) => {
+      // Some browsers implement both callbacks and a rejecting promise.
+      ctx.decodeAudioData(bytes,resolve,reject)?.then(resolve,reject);
+    })));
+  bufCache.set(key,decoded);
   if (bufCache.size>120) bufCache.delete(bufCache.keys().next().value);
-  try { return await p; }
-  catch (e) { if (bufCache.get(url)===p) bufCache.delete(url); throw e; }
-  finally { clearTimeout(timer); }
+  try { return await decoded; }
+  catch (e) {
+    if (bufCache.get(key) === decoded) bufCache.delete(key);
+    if (clip.start != null) packs.delete(clip.url);
+    throw e;
+  }
 }
 // Pausing an HTML audio element does not emit "ended". Always settle its
 // promise, so a rapid replay or cancellation releases any pending Blob URL.
-function playElement(url, rate, onstart, timeout) {
+// Only for a learner's own capture in a format Web Audio can't decode.
+// Word, cue and effect playback never creates an HTML media session.
+function playTakeElement(url) {
   return new Promise((resolve,reject)=>{
     mixSession();
     const el=new Audio(url);
@@ -305,57 +366,84 @@ function playElement(url, rate, onstart, timeout) {
       if (done) return;
       done=true; clearTimeout(timer);
       if (cancelElement===cancel) cancelElement=null;
-      el.onplaying=el.onended=el.onerror=null;
+      el.onended=el.onerror=null;
       try { el.pause(); el.removeAttribute('src'); el.load(); } catch {}
       if (ok) resolve(); else reject(Error('Playback interrupted'));
     };
     const cancel=cancelElement=()=>finish(false);
-    el.playbackRate=rate;
-    try { el.preservesPitch=true; el.webkitPreservesPitch=true; } catch {}
-    el.onended=()=>finish(true); el.onerror=cancel; el.onplaying=onstart;
-    timer=setTimeout(cancel,timeout);
+    el.onended=()=>finish(true); el.onerror=cancel;
+    timer=setTimeout(cancel,52000);
     try { el.play()?.catch(cancel); } catch { cancel(); }
   });
 }
-// The recordings that say a text: the whole entry, or each form of a pair in turn. null: the device voice says it.
+// Only credited volunteer recordings qualify for a recordings-only test.
 export const recUrls = text => { const w = DATA.AUDIO.w, ks = recKeys(text, k => !!w[k]); return ks && ks.map(k => 'audio/w/' + w[k][0] + '.mp3'); };
 export const hasNative = text => !!recUrls(text);
-// English is read as written: only the brackets go. The Russian cleaner would cut 'only', 'case' and 'sing' as grammar labels.
-const sayEn = t => String(t ?? '').replace(/\u0301/g, '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/…|\.\.\./g, ', ').replace(/\s*\/\s*/g, ', ')
-  .replace(/\s+/g, ' ').replace(/\s+([,.!?;:])/g, '$1').replace(/([,;:])(?:\s*[,;:])+/g, '$1').replace(/^[\s,;:]+|[\s,;:]+$/g, '').trim();
+function clipsFor(text, en=false, recordingsOnly=false) {
+  if (!en) {
+    const urls = recUrls(text);
+    if (urls) return urls.map(url => ({url}));
+  }
+  if (recordingsOnly) return null;
+  const line = en ? sayEn(text) : markedSpeech(text);
+  const clip = DATA.speechClip(line,en ? 'en' : 'ru');
+  if (clip) return [clip];
+  // A conjugation table reads the same forms as the individual cards.
+  if (en || !line.includes(', ')) return null;
+  const parts = line.split(', ').map(s => DATA.speechClip(s));
+  return parts.every(Boolean) ? parts : null;
+}
+export const hasWordAudio = text => !!clipsFor(text);
 // A passage is said as written: only stress marks go, and brackets become pauses («хлеб (не белый!)» keeps its words; «5–7 лет» stays a range).
 const sayPassage = t => plain(t).replace(/[()\[\]]/g, ', ').replace(/\s+([,.!?;:])/g, '$1').replace(/,\s*([,.!?;:])/g, '$1').replace(/([!?.…])\s*,/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,]+/, '').trim();
 // Speak Russian (or English) text. Resolves when the audio ends. o: {force, lang, rate, pitch, tts (skip recordings), onstart, max (ms to wait for a long text)}
-export function speak(text, o = {}) {
-  if (AC?.state === 'interrupted' && (!o.force || o.automatic)) return Promise.resolve(false);
-  if (document.hidden || recording || (!S.tts && !o.force) || (S.musicMode && (!o.force || o.automatic))) return Promise.resolve(false);
-  const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru'), t = isRu ? (o.passage ? sayPassage(text) : sayClean(text)) : sayEn(text); if (!t) return Promise.resolve(false);
+export async function speak(text, o = {}) {
+  const automatic = !o.force || o.automatic;
+  if (document.hidden || recording || sessionInterrupted() || (!S.tts && !o.force)) return false;
+  if (automatic && (AC?.state === 'interrupted' || S.musicMode)) return false;
+  const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru');
+  const t = isRu ? (o.passage ? sayPassage(text) : sayClean(text)) : sayEn(text);
+  if (!t) return false;
   const tok = ++speakTok; stopSpeak(true);
-  const urls = isRu && (S.native || o.recordingsOnly) && !o.tts ? recUrls(text) : null;
-  if (o.recordingsOnly && !urls) return Promise.resolve(false);
-  if (urls) {
-    let started = false; const os = { ...o, onstart: () => { if (!started) { started = true; o.onstart && o.onstart(); } } };
-    return (async () => {
-      try { for (let i = 0; i < urls.length && tok === speakTok; i++) { if (i) await wait(280); if (tok === speakTok) await playRec(urls[i], os, tok); } }       // a pair: a breath between the forms
-      catch (e) { return !o.recordingsOnly && tok === speakTok && !document.hidden && !recording && tts(t, lang, o); }
-      finally { if (AC && !wantsCtx()) idle(); }
-      return tok === speakTok && started;
-    })();
+  const useCourse = !o.tts && !o.passage && (S.native || o.recordingsOnly) && (isRu || lang.startsWith('en'));
+  let clips = useCourse ? clipsFor(text,!isRu,o.recordingsOnly) : null;
+  if (useCourse && !clips && !DATA.audioIndexed()) {
+    // Unlock on the original gesture, then wait for a slow index. If it
+    // fails, the next tap retries without handing focus to a system voice.
+    actx();
+    pendingClip = tok;
+    try {
+      const ready = await bounded(DATA.loadAudioIndex());
+      if (tok !== speakTok || document.hidden || recording || sessionInterrupted()) return false;
+      clips = clipsFor(text,!isRu,o.recordingsOnly);
+      if (!ready && !clips) return false;
+    } catch { return false; }
+    finally { if (pendingClip===tok) pendingClip=0; idle(); }
   }
-  if (o.recordingsOnly) return Promise.resolve(false);
-  return tts(t, lang, o).then(ok=>!!ok && tok === speakTok);
+  if (!clips) {
+    if (o.recordingsOnly) return false;
+    return await tts(t,lang,o) && tok === speakTok;
+  }
+  // Never switch to another player or system speech when a clip stalls.
+  // A half-heard prompt must stay ungraded, including the second of a pair.
+  try {
+    for (let i=0; i<clips.length; i++) {
+      if (i) await wait(280);
+      if (tok !== speakTok || !await playRec(clips[i], o.rate || 1, i ? null : o.onstart, tok)) return false;
+    }
+    return tok === speakTok;
+  } catch { return false; }
+  finally { idle(); }
 }
 // A course-owned URL only. A recording failure stays visible so a learner
 // can choose a device voice without confusing it with the credited speaker.
 export async function replyAudio(n, slow=false) {
-  if (document.hidden || recording || !Number.isInteger(n) || n<1 || n>109) return false;
+  if (document.hidden || recording || sessionInterrupted() || !Number.isInteger(n) || n<1 || n>109) return false;
   const tok=++speakTok; stopSpeak(true);
-  let started=false;
   try {
-    await playRec('audio/replies/'+n+'.mp3',{rate:slow ? .75 : 1,onstart(){ started=true; }},tok);
-    return tok===speakTok && started;
+    return await playRec({url:'audio/replies/'+n+'.mp3'},slow ? .75 : 1,null,tok) && tok===speakTok;
   } catch { return false; }
-  finally { if (AC && !wantsCtx()) idle(); }
+  finally { idle(); }
 }
 // Slow and fast practice should use the same mixing audio graph as normal
 // speech. Changing a buffer's playbackRate shifts the speaker's pitch.
@@ -398,14 +486,18 @@ export function stretchVoice(ctx, buf, rate) {
   }
   return result;
 }
-async function playRec(url, o, tok) {
-  const rate = o.rate || 1;
-  if (await running()) {
-    const decoded = await getBuf(url);
-    if (tok !== speakTok || recording || document.hidden) return;
-    const buf = stretchVoice(AC, decoded, rate);
-    const ok = await new Promise(res => {
-      const s = AC.createBufferSource(), g = AC.createGain(), t0 = AC.currentTime;
+async function playRec(clip, rate, onstart, tok) {
+  pendingClip = tok;
+  try {
+    if (!await running() || tok !== speakTok) return false;
+    const ctx = AC;
+    const decoded = await getBuf(clip,ctx);
+    if (tok !== speakTok || recording || document.hidden || sessionInterrupted() ||
+        ctx !== AC || !audioReady()) return false;
+    mixSession();
+    const buf = stretchVoice(ctx, decoded, rate);
+    return await new Promise(res => {
+      const s = ctx.createBufferSource(), g = ctx.createGain(), t0 = ctx.currentTime;
       let check, timeout;
       const finish = heard => {
         if (curSrc !== s) return;
@@ -420,15 +512,13 @@ async function playRec(url, o, tok) {
       s.connect(g).connect(speechBus);
       curSrc = s; cancelSource = () => finish(false);
       s.onended = () => finish(true);
-      check = setTimeout(() => { if (AC.currentTime === t0) finish(false); }, 450);
-      timeout = setTimeout(() => finish(AC.currentTime - t0 >= buf.duration - .05), (buf.duration + .5) * 1000);
-      try { s.start(); o.onstart(); } catch { finish(false); }
+      check = setTimeout(() => { if (ctx.currentTime === t0) finish(false); }, 450);
+      timeout = setTimeout(() => finish(ctx.currentTime - t0 >= buf.duration - .05), (buf.duration + .5) * 1000);
+      try { s.start(); onstart?.(); } catch { finish(false); }
     });
-    if (ok || tok !== speakTok) return;
+  } finally {
+    if (pendingClip === tok) pendingClip = 0;
   }
-  // Some systems leave Web Audio suspended after a phone call. Use the
-  // built-in player only for an actual requested clip when the graph fails.
-  if (tok === speakTok && !document.hidden && !recording) await playElement(url,rate,o.onstart,9000/Math.min(1,rate));
 }
 let curUtt = null;      // Safari drops the end event of an utterance nothing refers to
 function tts(t, lang, o) {
@@ -468,6 +558,7 @@ function tts(t, lang, o) {
 }
 export function stopSpeak(keepTok) {
   if (!keepTok) speakTok++;
+  pendingClip = 0;
   cancelVoice?.(); cancelElement?.(); cancelTake?.();
   cancelSource?.();
 }
@@ -510,15 +601,19 @@ export async function playBlob(blob) {
   // decoder stalls, the browser's audio element may still play it.
   let url;
   try {
-    if (await running() && tok===speakTok && await playTake(AC,blob)) return tok===speakTok;
-    if (tok!==speakTok) return false;
+    if (window.AudioContext || window.webkitAudioContext) {
+      if (!await running() || tok!==speakTok) return false;
+      if (await playTake(AC,blob)) return tok===speakTok;
+      if (!audioReady()) return false;
+    }
+    if (tok!==speakTok || sessionInterrupted() || recording || document.hidden) return false;
     url=URL.createObjectURL(blob);
-    await playElement(url,1,null,52000);
+    await playTakeElement(url);
     return tok===speakTok;
   } catch { return false; }
   finally {
     if (url) URL.revokeObjectURL(url);
-    if (AC && !wantsCtx()) idle();
+    idle();
   }
 }
 

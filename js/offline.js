@@ -250,7 +250,10 @@ export async function offlineStatus() {
   const coreDone = newer ? (core.size ? files.length : 0) : files.filter(f => core.has(path(f))).length;
   const coreReady = !!navigator.serviceWorker.controller && coreDone === files.length;
   const {todo} = await inventory(snapshot ? null : await caches.open(ASSETS), m, snapshot);
-  const missing=new Set(todo), groups=mediaGroups(m.lazy,mediaContext.current());
+  let context;
+  try { context = await mediaContext.current(); }
+  catch { return {total:0, done:0, bytes:0, ready:false, checkFailed:true}; }
+  const missing=new Set(todo), groups=mediaGroups(m.lazy,context);
   const stats=(fs,need)=>({total:fs.length,done:fs.length-need.length,bytes:fs.reduce((a,k)=>a+(m.sizes?.[k]||0),0),
     left:need.reduce((a,k)=>a+(m.sizes?.[k]||0),0)});
   const part={core:stats(m.core.slice(1),coreReady?[]:m.core.slice(1).filter(f=>!core.has(path(f))))};
@@ -300,7 +303,7 @@ async function downloadPass(choice) {
   try { await repairCourse(m, controller, snapshot); } catch { courseFailed = true; }
   const cache = await caches.open(ASSETS);
   const {saved, hashes, todo:missing} = await inventory(cache, m, snapshot);
-  const needs=new Set(missing), files=selected(mediaGroups(m.lazy,mediaContext.current()),choice);
+  const needs=new Set(missing), files=selected(mediaGroups(m.lazy,await mediaContext.current()),choice);
   const todo=files.filter(f=>needs.has(f)), total=files.length, start=total-todo.length;
   let done=start, i=0, quota=false;
   let left=todo.reduce((a,k)=>a+(m.sizes?.[k]||0),0);

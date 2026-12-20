@@ -6,12 +6,12 @@ import { lev, phraseSlip, spellingHint } from './spelling.js';
 // The study session: one engine, many modes. Each mode supplies show(card) and optional start().
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmtSec, wait, sayClean, DAYMS, dstart, dayAdd, NOTE } from './util.js';
 import { ST, S, META, save, flush, logDay, logReview, popLog, setS } from './store.js';
-import { D, CARDS, byL, deckCards, LESSONS, PRON, PSAY, ruOf, sayOf, tense, lessonShort, lessonName, isCustom, verbHome, posName, genderName, hasVocab } from './data.js';
+import { D, CARDS, byL, deckCards, LESSONS, PRON, PSAY, ruOf, sayOf, spokenForms, tense, lessonShort, lessonName, isCustom, verbHome, posName, genderName, hasVocab } from './data.js';
 import { SRC, cardVersion } from './data.js';
 import { evidence, pairKey, track, undoTrack, skillFor, selfRatedDrill, lemmaCard } from './learning.js';
 import { answerStep, sample, holdStep } from './checkpoint.js';
 import { matchStatus, longInterval, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown, restoreCard, newLeft, bringBack, reschedule } from './srs.js';
-import { sfx, hap, speak, stopSpeak, noRuVoice, hasNative } from './audio.js';
+import { sfx, hap, speak, stopSpeak, noRuVoice, hasNative, hasWordAudio } from './audio.js';
 import { addXP, celebQ, streak, checkAch, questEvent, RANKS, insignia, grantFreeze, rankOf, studiedToday } from './game.js';
 import { SACT, stressPressed, toast, sheet, closeSheet, modal, closeModal, flash, noMotion, confetti, pulse, burst, sparkAt, tog, seg, sheetHead, dropSheetHandler, lightning } from './ui.js';
 
@@ -305,7 +305,7 @@ export function faces(c) {
     const pair = vb.p && D.verbs[vb.p] ? `<div class="past ru"><span class="cjl">${vb.a === 'pf' ? 'Imperfective' : vb.a === 'both' ? 'Aspect' : 'Perfective'} partner</span>${ruH(D.verbs[vb.p].i)}</div>` : '';
     const asp = aspName(vb.a);
     return [T + btns(vb.i) + `<div class="big ru">${ruH(vb.i)}</div>` + (X ? `<div class="sub">${esc(vb.en)}</div><span class="asp">${asp}</span>` : ''),
-    T + btns(vb.np.filter(Boolean).join(', ')) + `<div class="ru" style="font-size:22px;font-weight:700">${ruH(vb.i)}</div>${X ? '' : `<div class="sub" style="margin-top:4px">${esc(vb.en)} · ${asp}</div>`}<div class="cjh">${vb.n ? esc(vb.n) : vb.a === 'both' ? 'Present / future' : tense(c) === 'future' ? 'Future (perfective)' : 'Present'}</div><table class="cj">${rows}</table>${past}${imp}${pair}${note}`, 'front'];
+    T + btns(spokenForms(vb)) + `<div class="ru" style="font-size:22px;font-weight:700">${ruH(vb.i)}</div>${X ? '' : `<div class="sub" style="margin-top:4px">${esc(vb.en)} · ${asp}</div>`}<div class="cjh">${vb.n ? esc(vb.n) : vb.a === 'both' ? 'Present / future' : tense(c) === 'future' ? 'Future (perfective)' : 'Present'}</div><table class="cj">${rows}</table>${past}${imp}${pair}${note}`, 'front'];
   }
   return [T + btns() + `<div class="big ru">${PRON[c.i]} …</div><div class="sub"><b class="ru" style="color:var(--card-ink)">${ruH(vb.i)}</b> · ${tense(c)}${X ? '<br>' + esc(c.en) : ''}</div>`,
   T + btns(PSAY[c.i] + ' ' + c.f) + `<div class="big ru">${PRON[c.i]} ${ruH(c.f)}</div><div class="sub ru">${ruH(vb.i)} · ${tense(c)}</div>${X ? '' : `<div class="sub">${esc(c.en)}</div>`}` + note, 'back'];
@@ -464,7 +464,7 @@ function wakeOn(s) { if (s.wake || s.waking) return; try { if (!navigator.wakeLo
 function wakeOff(s) { try { s.wake && s.wake.release(); } catch (e) { } s.wake = null; }
 // Headset and lock-screen buttons, where the system offers them for a web app: play, pause, next and previous press the footer's own buttons.
 function hfMedia(s, on) {
-  if (on ? S.musicMode || document.hidden || s.ownsMedia : !s.ownsMedia) return;
+  if (on ? !S.hfControls || S.musicMode || document.hidden || s.ownsMedia : !s.ownsMedia) return;
   const ms = typeof navigator !== 'undefined' && navigator.mediaSession; if (!ms || !ms.setActionHandler) return;
   s.ownsMedia = on;
   if (!on) try { ms.metadata = null; } catch {}
@@ -482,9 +482,9 @@ MODES.auto = {
     if (s.ownsMedia) try { navigator.mediaSession.playbackState = s.playing ? 'playing' : 'paused'; if (typeof MediaMetadata === 'function') navigator.mediaSession.metadata = new MediaMetadata({ title: plain(ruOf(c)), artist: c.en }); } catch (e) { }
     if (!s.playing) { wakeOff(s); return; } wakeOn(s); s.last = Date.now(); const live = () => SES === s && s.tok === tk && s.playing;      // the screen stays lit only while it plays
     const ru = async () => { for (let i = 0; i < Math.max(1, S.hfRepeat); i++) { if (!live()) return; await speak(sayOf(c), { force: true }); if (i < S.hfRepeat - 1) await wait(500); } };
-    const en = () => S.hfEn && live() ? speak(c.en.replace(/\([^)]*\)/g, ''), { lang: 'en-US', rate: 1.1, force: true }) : null;
+    const en = () => S.hfEn && live() ? speak(c.en, { lang: 'en-US', rate: 1.1, force: true }) : null;
     // a verb table's back reads its forms («я чита́ю, ты чита́ешь…»), then the meaning
-    const side = async k => { if (k === 'back' && c.t === 'c') { if (live()) await speak(c.vb.np.map((f, i) => f ? PSAY[i] + ' ' + f : '').filter(Boolean).join(', '), { force: true, tts: true }); await en(); return; } if ((rs === 'front') === (k === 'front')) await ru(); else await en(); };
+    const side = async k => { if (k === 'back' && c.t === 'c') { if (live()) await speak(spokenForms(c.vb), { force: true }); await en(); return; } if ((rs === 'front') === (k === 'front')) await ru(); else await en(); };
     (async () => { if (!live()) return; await side('front'); if (!live()) return; await wait(S.hfFront * 1000); if (!live()) return; flipCard(); await side('back'); if (!live()) return; await wait(S.hfBack * 1000); if (!live()) return; tick(); s.cleared++; s.pos++; if (S.hfLoop && s.pos >= s.q.length) { s.pos = 0; s.cleared = 0; if (S.order !== 'book') s.q = shuffle(s.q); } showCur(); })();      // listening time is study time; nothing is scheduled. A loop comes round in a new order
   }
 };
@@ -875,11 +875,12 @@ export function kbPress(k) {
 
 // ----- listen
 MODES.listen = {
-  // With no Russian voice on the device only recorded words can be heard: a word nobody can hear is not asked, and so not graded.
-  filter: c => !noRuVoice() || S.native && hasNative(ruOf(c)),
+  // Flashcard audio works without an installed voice. A missing download
+  // is handled by playPrompt before any answer can be graded.
+  filter: c => !noRuVoice() || S.native && hasWordAudio(sayOf(c)),
   get need() { return noRuVoice() ? 'No Russian voice on this device, and no recordings for these words' : undefined; },
   show(c) {
-    const s = SES, q = s.cur = makeQ(c, 'listen'), byType = !s.opts.skill && S.listenBy === 'type', nov = noRuVoice() && !hasNative(q.say);
+    const s = SES, q = s.cur = makeQ(c, 'listen'), byType = !s.opts.skill && S.listenBy === 'type', nov = noRuVoice() && !hasWordAudio(q.say);
     const head = `<div class="qcard"><div class="qlabel">${byType ? 'Type what you hear' : 'Listen and choose the meaning'}</div><button class="lbig" data-act="promptPlay" data-say="${esc(q.say)}" data-force="1" aria-label="Play again">${ic('speaker')}</button><div><button class="chip" data-act="promptPlay" data-say="${esc(q.say)}" data-rate=".6" data-force="1">Slower</button></div>${nov ? '<p class="note">No Russian voice was found on this device. Add one in Settings → Accessibility → Spoken Content → Voices.</p>' : ''}<p class="sound-status" role="status" id="soundStatus"></p><div id="lrev"></div></div>`;
     if (byType) { q.label = ''; q.show = 'audio'; showType(q, head); } else { q.ruAns = false; q.ans = c.en; q.opts = mcOptions(q, S.mcN); sbody.innerHTML = head + optsHtml(q); sfoot.innerHTML = DUNNO; }
     playPrompt(s,q);
@@ -985,11 +986,11 @@ function showSoundCheck(s,message='') {
   const option = (mode,label,off=false) => `<button class="btn s full" data-act="soundCheck" data-mode="${mode}" ${off?'disabled':''}>${label}</button>`;
   $('#scount').textContent = 'Ready?';
   sbody.innerHTML = `<div class="qcard"><div class="qlabel">Class test · audio</div><h2>Check your sound</h2>
-    <p class="sound-status" role="status">${esc(message || (noRuVoice() ? 'No Russian device voice. Use a recorded or written paper, or add a voice and retry.' : 'Play a sample. Confirm you heard it to start the timer.'))}</p>
-    <p class="sound-status">${esc(voiceInfo())} · ${s.requestedListening} listening</p></div>
+    <p class="sound-status" role="status">${esc(message || (!S.native && noRuVoice() ? 'No Russian device voice. Use a recorded or written paper, or add a voice and retry.' : 'Play a sample. Confirm you heard it to start the timer.'))}</p>
+    <p class="sound-status">${S.native?'Course audio first':esc(voiceInfo())} · ${s.requestedListening} listening</p></div>
     <div class="sound-actions">
     ${s.verified ? `<button class="btn p full" data-act="soundCheck" data-mode="begin">I heard it · Start ${soundPaper(s,s.verified).length} questions</button>` : ''}
-    ${option('full',ic('speaker')+'Check Russian voice',s.checking)}
+    ${option('full',ic('speaker')+(S.native?'Check course audio':'Check Russian voice'),s.checking)}
     ${recordedCount ? option('recorded','Check recordings only · '+recordedCount+' listening',s.checking) : ''}
     ${option('written','Written only · '+writtenCount+' questions')}
     <p class="note">Written only leaves listening unassessed. Unavailable audio never counts as a miss.</p></div>`;
@@ -1011,9 +1012,9 @@ export async function soundCheck(mode) {
   if (s.checking) return;
   s.checking=true; s.verified=null;
   const native=mode==='recorded';
-  const sample=native ? soundPaper(s,mode).find(p=>p.kind==='listen')?.card : null;
+  const sample=(native || S.native) ? soundPaper(s,mode).find(p=>p.kind==='listen')?.card : null;
   showSoundCheck(s,'Playing a sample…');
-  const ok=await speak(native && sample ? ruOf(sample) : 'Здравствуйте!',{force:true,tts:!native,recordingsOnly:native,max:6000});
+  const ok=await speak(sample ? sayOf(sample) : 'Здравствуйте!',{force:true,tts:!sample,recordingsOnly:native,max:6000});
   if (SES!==s || !s.preflight) return;
   s.checking=false; if (ok) s.verified=mode;
   showSoundCheck(s,ok ? 'Did you hear the sample? Check the volume before starting.' : 'Playback failed. Try again or use the written paper. The timer has not started.');
@@ -1054,7 +1055,7 @@ export function omitAudio() {
   stopSpeak(); releaseAudio(s);
   const skip=s.failedAudio??=new Set();
   skip.add(q.base.id);
-  const replacement=(s.src || s.q0).find(c=>c.t==='v' && !skip.has(c.id) && !s.q.includes(c) && (s.recordingsOnly || noRuVoice()?recorded(c):true));
+  const replacement=(s.src || s.q0).find(c=>c.t==='v' && !skip.has(c.id) && !s.q.includes(c) && (s.recordingsOnly ? recorded(c) : MODES.listen.filter(c)));
   if (s.mode==='test' && replacement) s.q[s.pos]=replacement;
   else {
     s.q.splice(s.pos,1); s.tk?.splice(s.pos,1); s.total--;
@@ -1090,7 +1091,7 @@ MODES.test = {
       showType(q, `<div class="qcard"><div class="qlabel">Listening · write the meaning</div><button class="lbig" data-act="promptPlay" aria-label="Play again">${ic('speaker')}</button><p class="sound-status" id="soundStatus" role="status"></p></div>`);
       return playPrompt(s,q);
     }
-    if (k === 'tf') { const truth = Math.random() < .5, d = truth ? null : distract(c, 1, 'en')[0], q = s.cur = { base: c, kind: 'v', tf: true, sec: k, truth: truth || !d, say: ruOf(c), ans: c.en, label: sec }; q.shown = q.truth ? c.en : d.en;
+    if (k === 'tf') { const truth = Math.random() < .5, d = truth ? null : distract(c, 1, 'en')[0], q = s.cur = { base: c, kind: 'v', tf: true, sec: k, truth: truth || !d, say: sayOf(c), ans: c.en, label: sec }; q.shown = q.truth ? c.en : d.en;
       sbody.innerHTML = `<div class="qcard"><div class="qlabel">${sec}</div><div class="q-main ru">${ruH(ruOf(c))}</div><div class="q-main en sm" style="margin-top:14px;color:var(--acc2)">${esc(q.shown)}</div></div>`;
       sfoot.innerHTML = `<div class="tf"><button class="gb a" data-act="ttf" data-v="0">False</button><button class="gb g" data-act="ttf" data-v="1">True</button></div>`; return; }
     const q = s.cur = makeQ(c, 'mc'); q.sec = k; q.opts = mcOptions(q, S.mcN); sbody.innerHTML = qCard(q) + optsHtml(q); sfoot.innerHTML = '';
