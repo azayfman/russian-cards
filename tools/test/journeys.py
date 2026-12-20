@@ -1242,6 +1242,118 @@ def personal_cards(browser,url):
         assert inspect(pg,'return ST.custom.length')==3
         return 'Personal cards, form keys, repeat file/paste, schedule after reboot, safe deletion'
 
+def news(browser,url):
+    with profile(browser,url) as pg:
+        def tap(action, text=None):
+            target=pg.locator(f'[data-do="{action}"]:visible')
+            if text:
+                target=target.filter(has_text=text)
+            target.first.click()
+        def count(n):
+            until(pg,f"document.querySelectorAll('#ns-list article').length==={n}")
+        until(pg,"window.newsChecks.length===1")
+        assert pg.evaluate("newsChecks[0]==='omit'")
+        tab(pg,'news')
+        count(4)
+        pg.locator('#ns-source').select_option('bbc')
+        count(3)
+        pg.locator('#ns-query').fill('парК')
+        count(1)
+        pg.locator('#ns-query').fill('лампа')
+        count(0)
+        tap('reset')
+        tap('topic','Science')
+        count(1)
+        tap('topic','All topics')
+        tap('compare')
+        assert 'телескоп' in pg.locator('.ns-pair').first.inner_text()
+        tap('other')
+        assert 'Headline only' in pg.locator('.ns-article').inner_text()
+        tap('back')
+        tap('mode','For you')
+        tap('mode','Articles')
+        count(1)
+        tap('open')
+        tap('save')
+        until(pg,"document.querySelector('[data-do=save]').getAttribute('aria-pressed')==='true'")
+        tap('language')
+        assert 'received' in pg.locator('.ns-en').inner_text()
+        tap('language')
+        tap('blind')
+        assert not pg.locator('.ns-text').count()
+        tap('next')
+        assert '2 / 3' in pg.locator('#ns-audio').inner_text()
+        tap('previous')
+        tap('blind')
+        tap('settings')
+        tap('stress')
+        tap('larger')
+        tap('tint','New words')
+        act(pg,'closeSheet')
+        assert pg.locator('.ns-text.tint-new').evaluate("e=>getComputedStyle(e).fontSize")== '22px'
+        pg.locator('[data-word="телескоп"]').first.click()
+        assert 'telescope' in pg.locator('#spc').inner_text()
+        tap('add')
+        assert pg.locator('#acr').input_value()=="телеско'п"
+        assert pg.locator('#ace').input_value()=='telescope'
+        assert 'школьников' in pg.locator('#acx').input_value()
+        act(pg,'addOne')
+        assert inspect(pg,"return ST.custom.some(c=>c.en==='telescope' && c.ex.includes('школьников'))")
+        key(pg,'closeSheet')
+        pg.locator('.ns-meaning').wait_for()
+        key(pg,'closeSheet')
+        tap('quiz')
+        for i in range(4):
+            tap('answer')
+            assert pg.locator('.ns-feedback').inner_text()
+            tap('advance')
+        assert 'of 4 correct' in pg.locator('.ns-article').inner_text()
+        tap('back')
+        tap('back')
+        # New edition no longer includes the saved article.
+        pg.evaluate("""edition.generated++; edition.stories.shift(); edition.words={};
+            window.dispatchEvent(new Event('online'));""")
+        until(pg,"newsChecks.length===2 && !document.querySelector('[data-do=refresh]').disabled")
+        tap('mode','Saved')
+        count(1)
+        pg.add_init_script("""(() => {
+          Object.defineProperty(navigator,'onLine',{configurable:true,value:false});
+          window.spoken=[];
+          Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class {constructor(t){this.text=t}}});
+          Object.defineProperty(window,'speechSynthesis',{value:{
+            getVoices:()=>[{lang:'ru-RU',localService:true,name:'Offline'}],addEventListener(){},cancel(){},
+            speak(u){spoken.push(u.text);u.onstart?.();setTimeout(()=>u.onend?.(),80)}
+          }});
+        })()""")
+        pg.reload(wait_until='domcontentloaded')
+        tab(pg,'news')
+        tap('mode','Saved')
+        count(1)
+        assert pg.evaluate('newsChecks.length===0')
+        tap('open')
+        tap('play')
+        until(pg,'spoken.length===3')
+        pg.locator('[data-word="телескоп"]').first.click()
+        assert 'telescope' in pg.locator('#spc').inner_text()
+        act(pg,'closeSheet')
+        tap('back')
+        tap('save')
+        count(0)
+        tap('mode','All')
+        count(3)
+        pg.evaluate("""Object.defineProperty(navigator,'onLine',{value:true});
+            edition.stories[0].url='javascript:alert(1)'""")
+        tap('refresh')
+        until(pg,"document.querySelector('#ns-status').textContent.includes('failed')")
+        count(3)
+        tap('settings')
+        tap('auto')
+        act(pg,'closeSheet')
+        pg.evaluate("window.dispatchEvent(new Event('online'))")
+        assert pg.evaluate("newsChecks.length===1")
+        return 'Launch, offline articles, word cards, speech, practice, compare, reconnect and rollback'
+
+
 def main():
     ap=ArgumentParser(description=__doc__)
     browser_args(ap)
@@ -1249,6 +1361,7 @@ def main():
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[2]
     cases=(
+        news,
         quick_actions, bulk_actions, card_scroll, search_pages, search_dictionary,
         midnight_exam, leave_plan, edit_pending_text,
         late_study, section_retry,

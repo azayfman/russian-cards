@@ -36,9 +36,11 @@ def phone(engine,w,h):
 
 
 def watch_actions(context):
-    """Collect trusted button activations only, for an optional full-run check.
+    """Use a local feed and collect trusted activations for an optional full-run check.
     The trace contains action names, never fields, answers, or page content.
     """
+    from news_fixture import local_news
+    local_news(context)
     path = os.getenv('RC_ACTION_LOG')
     if not path:
         return

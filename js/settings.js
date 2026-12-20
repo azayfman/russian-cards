@@ -42,6 +42,8 @@ export function recoverySheet() {
     <ol class="note"><li>Export a backup here and save it outside the app.</li><li>On the other device, open Settings → Offline and data → Import a backup. Choose the file and Merge.</li><li>Reopen the app. Check a lesson, a saved note and a due date. If needed, use Undo in Import a backup. Replace everything removes local progress first.</li></ol>
     <h3>Optional sync</h3>
     <p class="note">Progress, notes, personal cards, test dates and up to 366 days of review history are encrypted here before upload to a secret GitHub Gist. Appearance, sound preferences, icon and downloads stay here. Daily totals take the larger record per day. Sync before and after a session. Save the Gist ID and passphrase securely. A lost passphrase cannot be recovered.</p>
+    <h3>News</h3>
+    <p class="note">The app checks GitHub for a shared news edition at launch and periodically while online. You can disable automatic checks in News → Reading and updates. News history, preferences and bookmarks stay here and are excluded from sync and backups.</p>
     <h3>Audio and browser storage</h3>
     <p class="note">${esc(voiceInfo())}. A network voice may send the words you play to a speech provider. Enable On-device voices only under Settings → Voice to restrict synthesized speech. Microphone takes stay in memory for the current exercise. Sites on the same browser origin share storage. Use a separate browser profile on a shared device.</p>
     <div class="frow"><button class="btn s" data-act="import">Import</button><button class="btn p" data-act="export">Export backup</button></div>`,

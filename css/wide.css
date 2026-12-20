@@ -10,7 +10,7 @@
  .tabbar button{padding:10px 2px 8px;font-size:11.5px;gap:4px}
  .tabbar button .ic{width:24px;height:24px}
  .tabbar button.on .ic{transform:scale(1.14)}
- .tabglow{top:8px;bottom:auto;left:6px;right:6px;width:auto;height:calc((100% - 16px - 10px)/6);transform:translateY(calc(var(--ti,0)*(100% + 2px)))}
+ .tabglow{top:8px;bottom:auto;left:6px;right:6px;width:auto;height:calc((100% - 16px - 12px)/7);transform:translateY(calc(var(--ti,0)*(100% + 2px)))}
  .no-tablabels .tabbar button{padding:14px 2px}
  .in-session #tabs{transform:translateX(-140%)}
  /* the screens: wider, beside the rail */

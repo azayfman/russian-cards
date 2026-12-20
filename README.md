@@ -28,12 +28,21 @@ In *Settings → Offline and data*, choose on-demand, current-lesson or all reco
 
 Once you’ve saved the lesson audio, flashcards can play without an installed voice. For passages and words outside the saved course, install a Russian voice and test it in *Settings → Voice* while offline. Listening exercises can use a written alternative where offered. You need a connection to sync or download additional media.
 
+### Reading the news
+
+Open **News → Articles** for the full Russian texts saved automatically on this device. **All** includes linked headlines from the other outlets. Tap the star to keep an item and its vocabulary when the next edition replaces it. **Saved** works offline after the app has finished its initial download. News preferences, reading history and bookmarks stay on each device and are excluded from sync and backups. Clearing site storage removes them.
+
+News checks for a new edition when you launch the app online, reconnect, return after a minute away or keep it open for 30 minutes. The refresh button checks immediately. **News → Reading and updates** controls automatic checks, type size, stress and highlights. A failed update leaves the last good edition available. The date shows when the edition was built. The session-only warning means the browser could not store that download.
+
+**For you** uses your current lesson, recent mistakes and review history. The percentage is the share of Russian word occurrences matched to established review cards. Difficulty also considers dictionary frequency. Word forms, stress, topics and related headlines are estimated and can be ambiguous. Compare reports to see other outlets’ wording. Some Global Voices articles include an English original. Listen first hides the text. Playback needs a local Russian voice. Practice checks headline matching, details, vocabulary and wording using the downloaded text. These exercises are unofficial and do not change your study schedule.
+
 ## What is in it
 
 ### At a glance
 
 - **Today** builds a plan for 10, 20, 30 or 45 minutes and remembers your place during the study day.
 - **Course** connects vocabulary, grammar and example sentences with eight study modes and sixteen trainers.
+- **News** collects Russian-language headlines from 17 outlets and downloads full articles from participating sources. Tap words for English, grammar, lesson links and flashcards.
 - **Texts**: sentence drills, quick reads, passages, listening, and mock reading and listening exams. **Translation** both ways.
 - **Grammar notes** for lessons 1–38, a mistake notebook, word pairs, and exam prep for each lesson's test.
 - A **Dictionary** deck of OpenRussian's 89,863 words by frequency, beside the course.
@@ -89,6 +98,8 @@ If a sync is interrupted, retry it. Local progress already merged stays on the d
 
 ## Your data and privacy
 
+News requests a shared edition from GitHub’s raw content service by default. The request omits credentials and the referring page. Reading history, search queries and study progress are processed on the device. Opening a publisher link visits that site.
+
 There is no app account or analytics. The browser stores your data locally. GitHub Pages keeps normal server logs. Optional sync sends encrypted study data to GitHub. The Gist description and filenames are visible to anyone who has the secret link. Backups exclude the sync token, passphrase and Gist ID. Your password manager may offer to remember the passphrase separately.
 
 Microphone recordings and comparison drafts stay in memory. The app keeps results such as play counts and self-ratings. Browser speech synthesis can send spoken text to a voice provider. To restrict playback to recordings and voices identified by the browser as local, turn on *Settings → Voice → On-device voices only*.
@@ -133,6 +144,17 @@ The parts of this repository are under different licenses:
 ## Building
 
 The app is static HTML, CSS and JavaScript with no runtime package install. The release checks use Python 3.12, Node 24, a small set of development tools pinned in `tools/package-lock.json` and Playwright. See [the check workflow](.github/workflows/check.yml) for the exact commands.
+
+### Updating news
+
+The [news workflow](.github/workflows/news.yml) requests an update at 13 and 43 minutes past each hour. GitHub may delay scheduled runs. It also runs on publisher changes and can be started from Actions. The public [news-data branch](https://github.com/azayfman/russian-cards/tree/news-data) holds the current edition and credits. Only the publisher needs Python packages. To reproduce a build locally, use a Python 3.12 virtual environment and run
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes -r tools/news-requirements.txt
+python tools/publish_news.py /tmp/latest.json
+```
+
+The publisher extracts plain text, retains recent entries from temporarily unavailable sources with `--previous` and rejects incomplete editions. Links and credits accompany the text. [Global Voices](https://globalvoices.org/about/global-voices-attribution-policy/) articles are reformatted without media under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). [N + 1](https://nplus1.ru/about) permits unchanged text for noncommercial use with a link. [Bank of Russia](https://www.cbr.ru/about/) press releases link to the original. The other sources contribute linked headlines. The glossary adapts [OpenRussian](https://en.openrussian.org/) and [OpenCorpora](https://opencorpora.org/) data under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), using pymorphy3.
 
 **To run it locally**, serve the folder and open the address: `python tools/serve.py 8791 .` then `http://localhost:8791/`. On `localhost` and `127.0.0.1` the app skips its service worker, so every reload reads the files as they are; add `?sw=1` to the address to test the offline copy.
 

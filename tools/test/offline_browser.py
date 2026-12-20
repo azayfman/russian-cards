@@ -79,6 +79,8 @@ def run(engine, options, all_media=False):
                 **phone(engine,375,667), reduced_motion='reduce', **options)
             try:
                 watch_actions(ctx)
+                if not thread.is_alive():
+                    ctx.add_init_script("Object.defineProperty(navigator,'onLine',{configurable:true,value:false})")
                 pg = ctx.pages[0] if ctx.pages else ctx.new_page()
                 pg.on('pageerror', lambda err: errors.append(str(err)))
                 pg.set_default_timeout(18000)
@@ -194,6 +196,13 @@ def run(engine, options, all_media=False):
             if not all_media:
                 assert inspect(pg,"return S.themeCycle.includes('great-wave')")
             print('Rotated offline through downloaded favorites',flush=True)
+            pg.locator('[data-act=tab][data-v=news]').click()
+            pg.locator('[data-do=open]').first.click()
+            assert 'телескоп' in pg.locator('.ns-text').inner_text()
+            assert pg.evaluate('newsChecks.length===0')
+            pg.locator('[data-do=back]').click()
+            pg.locator('[data-act=tab][data-v=home]').click()
+            print('Opened a full Russian article after an offline restart',flush=True)
             # Decode a real picture from the offline course after shutting down the server.
             inspect(pg,"se.startSession('cards',[d.CARDS['v:1:дом']])")
             assert not pg.locator('#fc .front .noun-picture').count()

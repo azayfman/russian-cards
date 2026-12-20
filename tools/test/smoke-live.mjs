@@ -77,7 +77,7 @@ try {
   const welcomed = await page(`const b = $('[data-act=wgo]'); if (b) { b.click(); await w(800); } return !!b;`);
   check(true, 'the welcome sheet', welcomed ? 'answered with its defaults' : 'not shown');
   // every tab
-  for (const v of ['home', 'course', 'lab', 'cards', 'stats', 'set']) {
+  for (const v of ['home', 'course', 'lab', 'news', 'cards', 'stats', 'set']) {
     const r = await page(`$('button[data-act="tab"][data-v="${v}"]').click(); await w(900); const el = $('#v-${v}'); return el ? { shown: !el.hidden && el.offsetParent !== null, text: el.innerText.trim().length } : null;`);
     check(r && r.shown && r.text > 20, 'the ' + v + ' tab draws', r ? `${r.text} characters` : 'no view');
   }

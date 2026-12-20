@@ -1,3 +1,4 @@
+import { NEWS_ACT, bootNews, renderNews, leaveNews, newsBack } from './news.js';
 import { KEYBOARD_ACT } from './keyboard.js';
 import { TRIAL_ACT } from './trial.js';
 import { REPLY_ACT } from './production.js';
@@ -46,7 +47,7 @@ function noteError(msg, where) { try { const a = JSON.parse(localStorage.getItem
 window.addEventListener('error', e => noteError((e.error && e.error.stack) || e.message, String(e.filename || '').split('/').pop() + ':' + (e.lineno || '')));
 window.addEventListener('unhandledrejection', e => { const r = e.reason; noteError(r && (r.stack || r.message) || r, 'promise'); });
 const errText = () => { try { return JSON.parse(localStorage.getItem(ERRK) || '[]').map(x => new Date(x[0]).toLocaleString() + ' · ' + (x[3] || 'dev') + ' · ' + x[2] + '\n' + x[1]).join('\n\n'); } catch (e) { return ''; } };
-VIEWS.cards = renderCards; VIEWS.stats = renderStats; VIEWS.set = renderSettings; VIEWS.lab = renderLab;
+VIEWS.cards = renderCards; VIEWS.stats = renderStats; VIEWS.set = renderSettings; VIEWS.lab = renderLab; VIEWS.news = renderNews;
 labHooks.refresh = refreshView; labHooks.tab = () => TAB;
 trHooks.refresh = refreshView; trHooks.tab = () => TAB;
 hooks.refresh = refreshView; hooks.openCard = openCard; hooks.openDeck = openDeck;
@@ -59,10 +60,11 @@ hooks.restart = () => { const s = SES; if (s) rerun(s); };
 const MODE_KEYS = { numbers: ['numKind', 'numMax', 'drillN'], cases: ['caseMode', 'caseSet', 'drillN'], agree: ['caseMode', 'caseSet', 'drillN'], past: ['caseMode', 'drillN'], match: ['matchPairs'], blitz: ['blitzSec'], learn: ['mcN', 'mcSame'], listen: ['listenBy', 'mcN'], write: ['typeDir', 'kbd'], test: ['testN'], stress: ['drillN'], spell: ['drillN', 'kbd'], gender: ['drillN'], pairs: ['drillN'], cloze: ['drillN'], build: ['drillN'], dictation: ['drillN', 'rate'], speak: ['drillN'], alphabet: ['drillN'], script: ['mcN', 'drillN'], auto: ['hfFront', 'hfBack', 'hfRepeat', 'hfEn', 'hfLoop'], review: ['typeInReview', 'revealFirst', 'fourBtn'], cards: ['typeInReview', 'revealFirst', 'fourBtn'] };
 hooks.modeOptions = mode => { const keys = mode === 'numbers' && ['time', 'clock', 'date', 'age', 'year', 'phone'].includes(S.numKind) ? MODE_KEYS[mode].filter(k => k !== 'numMax') : MODE_KEYS[mode]; if (!keys) return ''; const all = SECTIONS().flatMap(g => g[2]().filter(Boolean)); return keys.map(k => all.find(r => r.includes(`data-k="${k}"`)) || '').join(''); };
 const RESTART_KEYS = new Set(['numKind', 'numMax', 'drillN', 'caseMode', 'caseSet', 'matchPairs', 'blitzSec', 'mcN', 'mcSame', 'listenBy', 'typeDir', 'kbd', 'testN', 'typeInReview', 'revealFirst', 'fourBtn']);
-const TABS = ['home', 'course', 'lab', 'cards', 'stats', 'set'];
+const TABS = ['home', 'course', 'lab', 'news', 'cards', 'stats', 'set'];
 // Each tab keeps its place: coming back to a long list (Cards, Course) lands where it was left. A tap on the open tab goes to the top.
 const TABY = {};
 function showTab(v) {
+  if (TAB === 'news' && v !== TAB) leaveNews();
   if (TAB && TAB !== v) TABY[TAB] = window.scrollY;
   if (TAB !== v && isDocked()) closeSheets();      // the card pane belongs to the Cards screen (wide.css)
   if (document.documentElement.dataset) document.documentElement.dataset.tab = v;
@@ -567,7 +569,7 @@ const ACT = {
     S.seen = 1; save('both'); mediaChanged('lesson'); closeSheet(); sfx('done'); confetti(70); ambience();
   },
 };
-Object.assign(ACT, CONTRAST_ACT, COACH_ACT, LAB_ACT, ICON_ACT, TODAY_ACT);
+Object.assign(ACT, NEWS_ACT, CONTRAST_ACT, COACH_ACT, LAB_ACT, ICON_ACT, TODAY_ACT);
 Object.assign(ACT, OR_ACT, TR_ACT, REPLY_ACT, TRIAL_ACT, KEYBOARD_ACT);
 // Refresh once when a learning step becomes due, even if Study stays open.
 let dueTimer;
@@ -604,6 +606,8 @@ const repeatable = new Set(['step','set','prepScope','lesson','dmod','dtype','or
   'csusp','cflag','cstar','galleryLayout','artFavorite','padLayout','padDevice']);
 function sameSetting(a,b) {
   const key=b.dataset?.act;
+  if (key==='newsAction' && a.dataset.act===key && a.dataset.do===b.dataset.do)
+    return ['back','next','previous','smaller','larger','more'].includes(b.dataset.do);
   return repeatable.has(key) && ['act','id','k','v','d','g','i','n','q'].every(k=>a.dataset?.[k]===b.dataset[k]);
 }
 // Scrolling and clicking a new row at the same viewport coordinates
@@ -706,7 +710,7 @@ document.addEventListener('keydown', e => {
   const s = SES, k = e.key, inField = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
   if (e.isComposing) return;
   if (k === 'Escape' && $('#dataApplying')) { e.preventDefault(); return; }
-  if (k === 'Escape') { cancelPending(); if (!$('#modal').hidden) return ACT.closeModal(); if (sheetOpen()) return closeSheet(); if (s) return quitSession(); return; }
+  if (k === 'Escape') { cancelPending(); if (!$('#modal').hidden) return ACT.closeModal(); if (sheetOpen()) return closeSheet(); if (s) return quitSession(); if (TAB === 'news') newsBack(); return; }
   if (!s || sheetOpen() || !$('#modal').hidden || e.defaultPrevented) return;
   if ((k === ' ' || k === 'Enter') && e.target.closest?.('button,a,select,summary,[role=button],[role=switch]')) {
     if (e.repeat) e.preventDefault();
@@ -800,7 +804,7 @@ async function boot() {
   if (!ALL_LESSONS().includes(S.cur)) S.cur = 18; S.lessons = (Array.isArray(S.lessons) ? S.lessons : lessonSel(S.cur)).filter(n => byL[n] || isCustom(n));
   const used = useFreezes(); if (used) celebQ.push({ froze: used, st: streak() });
   let tab = 'home'; try { const t = sessionStorage.getItem('rc-tab'); sessionStorage.removeItem('rc-tab'); if (TABS.includes(t)) tab = t; } catch (e) { }
-  showTab(tab); $('#tabs').hidden=false; window.__rcBoot = 2; offlineRow(); warmAnswers(); prepSentences().catch(() => { });
+  showTab(tab); $('#tabs').hidden=false; window.__rcBoot = 2; bootNews(); offlineRow(); warmAnswers(); prepSentences().catch(() => { });
   if (!S.seen && !Object.keys(ST.cards).length) welcome(); else { if (!S.seen) setS('seen', 1); if (celebQ.length) setTimeout(showCeleb, 600); }
   startEffects();
   if (S.fxTilt) enableTilt(true).then(ok => { if (ok) return; let tries = 0; const again = () => { if (!$('#ses').hidden || !$('#lab').hidden) return; if (!S.fxTilt || ++tries > 3) return document.removeEventListener('click', again); /* never over an answer: the system prompt waits for a tap outside a session */ enableTilt(true).then(ok2 => { if (ok2) document.removeEventListener('click', again); }); }; document.addEventListener('click', again); });
