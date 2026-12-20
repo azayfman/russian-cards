@@ -41,11 +41,18 @@ const caches = {
 };
 const coreDownloads = [], installProgress = [];
 let manifestAttempts = 0, restoreManifest = false;
+// Keep the mock fetch's pending request reachable until it aborts. Node
+// links the controller to Request.signal weakly. With no real network
+// operation to retain the request, collection can leave this promise pending.
+let stalledRequest;
 const failures = new Map([
   ['js/main.js', () => new Response('busy', {status:503})],
   ['js/session.js', () => new Response('incomplete')],
   ['js/lab.js', () => { throw Error('connection reset'); }],
-  ['js/audio.js', signal => new Promise((resolve,reject) => signal.addEventListener('abort', () => reject(Error('stalled'))))]
+  ['js/audio.js', request => new Promise((_,reject) => {
+    stalledRequest=request;
+    request.signal.addEventListener('abort', () => reject(Error('stalled')), {once:true});
+  })]
 ]);
 let active = false, installed = false, incomplete = true, removed = [];
 runInNewContext(read('sw.js').toString(), {
@@ -65,7 +72,7 @@ runInNewContext(read('sw.js').toString(), {
     const fail = failures.get(path);
     if (fail) {
       failures.delete(path);
-      return fail(request.signal);
+      return fail(request);
     }
     coreDownloads.push(path);
     return new Response(read(path));
@@ -87,6 +94,7 @@ assert.equal(installProgress.at(-1).done,installProgress.at(-1).total);
 assert.ok(coreDownloads.includes('js/main.js'));
 assert.ok(!coreDownloads.includes('css/gallery.css'), 'reuse unchanged course files');
 assert.equal(coreDownloads.length, manifest.core.length - 1);
+assert.ok(stalledRequest?.signal.aborted,'the worker timed out the stalled request before retrying');
 assert.equal(failures.size,0,'recover from a failed transfer, bad body, HTTP 503 and stalled request');
 await send('activate');
 assert.ok(active);
