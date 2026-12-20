@@ -386,8 +386,11 @@ body.swv .fc.flip .back.can-grade-vertically{touch-action:none;touch-action:pinc
 .fc.outD{transition:transform .22s ease-in,opacity .22s;transform:translateY(120%) scale(.9)!important;opacity:0}
 .fc .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .52s cubic-bezier(.3,1.25,.4,1)}
 .fc.flip .inner{transform:rotateY(180deg)}
-/* hide the far face outright half-way through the turn (some browsers ignore backface-visibility on blurred layers) */
-.fx-flip .back{visibility:hidden;transition:visibility 0s .19s}.fx-flip.flip .back{visibility:visible}.fx-flip.flip .front{visibility:hidden;transition:visibility 0s .19s}
+/* This easing turns edge-on at 70ms in either direction. Hide the far face
+   explicitly on engines that composite both faces through a blur. */
+.fx-flip .face{transition:visibility 0s 70ms}
+.fx-flip .back,.fx-flip.flip .front{visibility:hidden}
+.fx-flip.flip .back{visibility:visible}
 .fx-fade .inner,.fx-none .inner,.fx-slide .inner{transition:none;transform:none!important}
 .face{position:absolute;inset:0;border-radius:26px;background:var(--card);color:var(--card-ink);border:1px solid var(--card-line);box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);-webkit-backface-visibility:hidden;backface-visibility:hidden;
  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;justify-content:safe center;text-align:center;
@@ -635,9 +638,11 @@ svg.chart .ar{fill:color-mix(in srgb,var(--acc) 22%,transparent)}
 .hc .top h1,.hc .sec,.hc .legend,.hc .note,.hc .modhead,.hc .view .empty{background:color-mix(in srgb,var(--bg) 90%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--bg) 90%,transparent);border-radius:8px}
 .hc #scrim{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) calc(var(--scrim)*40% + 40%),transparent) 0,color-mix(in srgb,var(--bg) calc(var(--scrim)*60% + 30%),transparent) 34%,color-mix(in srgb,var(--bg) calc(var(--scrim)*150% + 10%),transparent) 100%)}
 .dense .row{min-height:46px;padding:9px 13px}.dense .panel{padding:13px}.dense .sec{margin-top:18px}
-.rm *,.rm *::before,.rm *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}
+/* Even a 1ms transition on every descendant can stagger inherited visibility
+   over many frames in WebKit. Keep animation end states and toast lifetimes. */
+.rm *,.rm *::before,.rm *::after{animation-duration:0s!important;animation-iteration-count:1!important;transition:none!important}
 /* the phone's Reduce Motion does what the app's own switch does (.rm above); the painting reads it in fx.js */
-@media (prefers-reduced-motion:reduce){.view,.fc.in,.opt,.qcard,.sp,#sheet{animation:none}*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.view,.fc.in,.opt,.qcard,.sp,#sheet{animation:none}*,*::before,*::after{animation-duration:0s!important;animation-iteration-count:1!important;transition:none!important}}
 /* while a session, sheet or dialog covers the screens, nothing under it keeps animating or is composited */
 .in-session #app{visibility:hidden;transition:none}
 .in-session #app .btn::after,body:has(#sheet:not([hidden]),#modal:not([hidden])) #app .btn::after{animation-play-state:paused}

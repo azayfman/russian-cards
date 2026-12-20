@@ -584,7 +584,7 @@ def card_scroll(browser,url):
         assert inspect(pg,"return S.nounPictures==='both'")
         pg.set_viewport_size({'width':667,'height':375})
         inspect(pg,"""Object.assign(S,{swipe:true,swipeVert:true,fourBtn:true,cardExtras:true,autoSpeak:false,
-                    flipAnim:'none',textSize:3,dir:'ru',showExample:true,celeb:false,sfx:false});
+                    flipAnim:'flip',textSize:3,dir:'ru',showExample:true,celeb:false,sfx:false});
           (await import('./js/ui.js')).applySettings();
           const verb=d.CARDS['v:23:заниматься / заняться (+ Instr.)'];
           se.startSession('cards',[verb,d.CARDS['v:1:дом'],d.CARDS['v:1:стул']],{noSrs:true})""")
@@ -592,7 +592,15 @@ def card_scroll(browser,url):
         back=card.locator('.back')
         card.press('Enter')
         wait_for_session(pg,'ses.flipped')
-        back.locator('.en').wait_for()
+        # The profile requests reduced motion. Every descendant of the newly
+        # visible face must be readable on the same turn, even in WebKit.
+        assert card.evaluate("""e=>{
+            const visible = side => getComputedStyle(e.querySelector('.'+side)).visibility==='visible';
+            const answer = e.querySelector('.back .en');
+            return visible('back') && !visible('front') && answer.innerText.trim().length>0 &&
+                [e.querySelector('.inner'),answer,answer.closest('.back')].every(
+                    node=>getComputedStyle(node).transitionProperty==='none');
+        }""")
         assert back.evaluate("""b=>getComputedStyle(b).overflowY==='auto' && b.scrollHeight>b.clientHeight &&
             b.querySelector('.en').getBoundingClientRect().top>=b.getBoundingClientRect().top""")
         for k in ('ArrowDown','End','ArrowDown'):
@@ -632,4 +640,21 @@ def card_scroll(browser,url):
         pg.mouse.move(x,y-128,steps=7)
         pg.mouse.up()
         wait_for_session(pg,'ses.pos===2 && ses.right===2 && !ses.busy')
-        return 'Landscape scroll, expanded answers, keyboard, picture settings, rotation and four-button swipes'
+        # With system motion enabled, try the app override, then each turn
+        # style in both directions. The visible side must also be interactive.
+        pg.emulate_media(reduced_motion='no-preference')
+        for turn in ('reduced','flip','fade','slide','none'):
+            inspect(pg,"""Object.assign(S,{reduceMotion:%s,flipAnim:'%s'});
+              (await import('./js/ui.js')).applySettings();se.showCur()""" % (
+                  str(turn=='reduced').lower(),'flip' if turn=='reduced' else turn))
+            expected='none' if turn=='reduced' else turn
+            assert 'fx-'+expected in card.get_attribute('class')
+            for side in ('back','front'):
+                card.press('Enter')
+                until(pg,"""(()=>{
+                    const f=document.querySelector('#fc .%s');
+                    return !f.inert && f.getAttribute('aria-hidden')==='false' &&
+                        getComputedStyle(f).opacity==='1' && f.innerText.trim().length>0 &&
+                        getComputedStyle(document.querySelector('#fc .face:not(.%s)')).visibility==='hidden';
+                })()""" % (side,side))
+        return 'Landscape scroll, keyboard, pictures, rotation, four-button swipes and all turn styles with reduced motion checks'
