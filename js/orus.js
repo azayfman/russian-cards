@@ -261,7 +261,7 @@ const HOOK = {
   deck(sel, opts) { if (sel && sel.types && !sel.types.v) return []; const d = deck(); return opts && opts.filter ? d.filter(opts.filter) : d; },      // the cached list itself: callers only read it
   queue, pool, syn, started, drawRound,
   has: id => isO(id) && !!ORC[id],
-  find: q => search(q, allLoaded()).slice(0, 60).map(c => ({ attr: 'data-act="card" data-id="' + esc(c.id) + '"', title: c.ru, body: c.alt })),      // rows for the search sheet (search.js)
+  find: q => search(q, allLoaded()),  // The search drawer formats only the visible page.
   all() { const out = []; for (const id in ST.cards) if (isO(id)) out.push({ id }); return out; },      // enough for counting by status
   total: () => IX.total,
 };

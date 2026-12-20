@@ -242,10 +242,13 @@ export const TRIAL_ACT = {
     v.duration=+$('#trialTime').value; v.rubric=$('#trialRule').value;
     if (v.extra===v.n) return setup('Choose a different second lesson or use just the first.');
     el.disabled=true; el.textContent='Pairing words…';
+    // Use one lesson and rubric snapshot. Navigating back or opening
+    // a different comparison while loading must not start a stale one.
+    for (const field of $('#practiceTrial').querySelectorAll('input,textarea,select,button[data-act=trialPast]')) field.disabled=true;
     let bank;
     try { bank=await trialBank(v.n,v.extra); }
     catch { if (active() && view===v) setup('Couldn’t load those lessons. Check the offline copy or your connection.'); return; }
-    if (!active() || view!==v) return;
+    if (!active() || view!==v || !el.isConnected) return;
     if (current()) return openTrial(current());
     const t=allocate(bank,{n:v.n,extra:v.extra,duration:v.duration,rubric:v.rubric,
       reverse:META.trials?.length?!META.trials[0].reverse:false});

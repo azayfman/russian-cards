@@ -475,3 +475,95 @@ def midnight_exam(browser,url):
         assert 'Lesson 18 test today' in pg.locator('#v-home').inner_text()
         assert inspect(pg,'return coach.soonExam().days===0')
         return 'Class dates agree after midnight while study days and reviews continue until 4 a.m.'
+
+
+def search_pages(browser,url):
+    with profile(browser,url) as pg:
+        pg.set_viewport_size({'width':320,'height':650})
+        pg.evaluate("""()=>{
+            const read=window.fetch;
+            window.reconnect=false; window.loads={};
+            window.fetch=async(path,opts)=>{
+              if (path==='data/grammar.json' || path.startsWith('data/lab/')){
+                loads[path]=(loads[path]||0)+1;
+                if (!reconnect && ['data/grammar.json','data/lab/s18.json'].includes(path))
+                  return new Response('offline',{status:503});
+              }
+              return read(path,opts);
+            };
+        }""")
+        tap(pg,'globalSearch')
+        field=pg.locator('#allSearch')
+        field.fill('в')
+        control(pg,'~sRetry').wait_for()
+        assert 'Partial results' in pg.locator('#searchStatus').inner_text()
+        assert not control(pg,'grammar').count()
+        pg.evaluate('window.reconnect=true')
+        control(pg,'~sRetry').press('Enter')
+        control(pg,'grammar').wait_for()
+        assert field.input_value()=='в'
+        assert not control(pg,'~sRetry').count()
+        assert pg.evaluate("""()=>{
+          return loads['data/grammar.json']===2 && loads['data/lab/s18.json']===2 &&
+            loads['data/lab/s17.json']===1;
+        }""")
+        group=pg.locator('[data-results=Examples]')
+        rows=group.locator('.grp button')
+        assert rows.count()==6
+        total=int(group.locator('.mod').inner_text().split('·')[-1])
+        assert total>1000
+        control(pg,'~sgrp','[data-g=Examples]').press('Enter')
+        assert rows.count()==36
+        assert rows.nth(6).evaluate('e=>e===document.activeElement')
+        assert pg.evaluate("document.querySelector('#sp').scrollWidth<=document.querySelector('#sp').clientWidth+1")
+        first=rows.first.inner_text()
+        tap(pg,'~sgrp','[data-g=Examples][data-page="2"]')
+        assert rows.first.inner_text()!=first
+        tap(pg,'~sgrp','[data-g=Examples][data-page="1"]')
+        assert rows.first.inner_text()==first
+        jump=group.locator('input')
+        last=jump.get_attribute('max')
+        jump.fill(str(int(last)+1))
+        group.locator('[data-sact=sJump]').click()
+        assert not jump.evaluate('e=>e.validity.valid')
+        jump.fill(last)
+        group.locator('[data-sact=sJump]').click()
+        assert int(rows.last.get_attribute('data-i'))==total-1
+        assert ' of '+str(total) in group.locator('.mod').text_content()
+        rows.last.press('Enter')
+        control(pg,'closeSheet').press('Enter')
+        assert int(rows.last.get_attribute('data-i'))==total-1
+        assert jump.input_value()==last
+        jump.fill('2')
+        jump.press('Enter')
+        assert rows.first.get_attribute('data-i')=='36'
+        tap(pg,'~sgrp','[data-g=Examples][data-page="0"]')
+        assert rows.count()==6
+        field.fill('врач')
+        field.press('Enter')
+        assert not group.locator('input').count()
+        assert rows.count()==6 and field.input_value()=='врач'
+        return 'Partial course search, retry only failed files, small batches, next, previous, last page, preview and new query'
+
+
+def search_dictionary(browser,url):
+    with profile(browser,url) as pg:
+        tap(pg,'deck')
+        tap(pg,'orSrc','[data-v=or]')
+        control(pg,'orDeck').wait_for()
+        tap(pg,'globalSearch')
+        field=pg.locator('#allSearch')
+        field.fill('а')
+        group=pg.locator('[data-results=Dictionary]')
+        group.wait_for()
+        until(pg,"document.querySelector('#searchStatus').innerText && !document.querySelector('#searchStatus').innerText.includes('Checking')",30000)
+        count=int(group.locator('.mod').inner_text().split('·')[-1])
+        assert count>60 and count==inspect(pg,"return d.SRC.or.find('а').length")
+        tap(pg,'~sgrp','[data-g=Dictionary]')
+        tap(pg,'~sgrp','[data-g=Dictionary][data-page="2"]')
+        card=group.locator('[data-act=card]').last
+        assert card.get_attribute('data-id')==inspect(pg,"return d.SRC.or.find('а')[Math.min(71,"+str(count-1)+")].id")
+        card.press('Enter')
+        control(pg,'closeSheet').press('Enter')
+        assert field.input_value()=='а' and group.locator('[data-act=card]').count()>0
+        return 'All matching loaded Dictionary words can be opened from search, including results beyond 60'

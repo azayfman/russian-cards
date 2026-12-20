@@ -63,7 +63,7 @@ const named = () => { const sp = $('#sp'), h = $('#spc h2'), hd = $('#spc .sph')
 function bookmark(root) {
   const f = document.activeElement;
   if (!f || !root?.contains?.(f) || f === document.body) return null;
-  const key = e => [e.id, e.tagName, e.dataset?.act, e.dataset?.sact, e.dataset?.k, e.dataset?.n, e.dataset?.id, e.dataset?.v, e.dataset?.i, e.dataset?.d, e.dataset?.b, e.dataset?.m, e.dataset?.q].join('|');
+  const key = e => [e.id, e.tagName, e.dataset?.act, e.dataset?.sact, e.dataset?.g, e.dataset?.page, e.dataset?.k, e.dataset?.n, e.dataset?.id, e.dataset?.v, e.dataset?.i, e.dataset?.d, e.dataset?.b, e.dataset?.m, e.dataset?.q].join('|');
   const k = key(f), matches = () => [...root.querySelectorAll('button,select,textarea,input,[tabindex],a[href]')].filter(e => key(e) === k);
   const index = matches().indexOf(f);
   return () => {

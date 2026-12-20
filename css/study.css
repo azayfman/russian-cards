@@ -19,6 +19,13 @@
 .prep-score{font:700 38px var(--fd);color:var(--acc)}
 #prepLesson,#prepDate{max-width:64%;min-width:0}
 #searchHits .row span{overflow-wrap:anywhere}
+#searchHits .mod{scroll-margin-top:68px}
+.search-pages{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.page-jump,.page-jump label{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.page-jump{width:100%;margin:0 0 10px}
+.page-jump .btn{min-height:44px}
+.page-jump .inp{width:6.5ch;min-width:74px;min-height:44px;padding:6px}
+.search-pages .btn,#searchHits [data-sact=sRetry]{max-width:100%;min-height:44px;white-space:normal}
 .example{margin-top:14px;max-width:100%;font:600 16px var(--fb);color:var(--card-ink)}
 .example summary{text-align:center;opacity:.8}
 .quiet-study .xpf,.quiet-study #combo,.quiet-study #fx,.quiet-study #flash,.quiet-study .qseal{display:none!important}

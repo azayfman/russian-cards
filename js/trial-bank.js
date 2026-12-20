@@ -1,5 +1,5 @@
 // Build comparisons from the same lesson links used by translation practice.
-import { byL, REV, CARDS, progressId } from './data.js';
+import { byL, REV, CARDS, progressId, reference } from './data.js';
 import { META, ST } from './store.js';
 import { hooks } from './session.js';
 import { prepSentences } from './drills.js';
@@ -9,10 +9,13 @@ import { design } from './trial-model.js';
 
 const files=new Map();
 async function material(n) {
-  if (!files.has(n)) files.set(n,fetch('data/tr/t'+n+'.json').then(r=>{
-    if (!r.ok) throw Error('Course prompt unavailable');
-    return r.json();
-  }).catch(e=>{files.delete(n); throw e;}));
+  if (!files.has(n)) files.set(n,reference('data/tr/t'+n+'.json').then(j=>{
+    if (!Array.isArray(j?.items)) {
+      files.delete(n);
+      throw Error('Course prompt unavailable');
+    }
+    return j;
+  }));
   return files.get(n);
 }
 export function seenPrompts() {

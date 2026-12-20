@@ -3,7 +3,7 @@ import { keypad } from './keyboard.js';
 // The signed-off result is a self-report. It never changes card scheduling.
 import { $, esc, ic, ruH, shuffle } from './util.js';
 import { S, META, save } from './store.js';
-import { lessonLabel } from './data.js';
+import { lessonLabel, reference } from './data.js';
 import { speak, stopSpeak, playBlob, replyVoices, replyAudio, noRuVoice } from './audio.js';
 import { cancelCapture, capturing, toggleCapture } from './recorder.js';
 import { sheet, sheetHead, sheetOpen, closeSheet, toast } from './ui.js';
@@ -48,8 +48,8 @@ export function openReply(n,step=null,kind=null) {
   sheet(`${sheetHead('Try in Russian','')}<section id="replyBox" class="reply-box"><p role="status">Loading Lesson ${esc(lessonLabel(n))}…</p></section>`, ()=>dispose(t), {push:!kind && sheetOpen(),keep:!!kind});
   const load=async()=>{
     try {
-      prompts??=await fetch('data/prompts.json').then(r=>{ if(!r.ok) throw new Error(); return r.json(); });
-      if (!Array.isArray(prompts[n])) throw Error('Missing prompt');
+      prompts??=await reference('data/prompts.json');
+      if (!Array.isArray(prompts?.[n])) throw Error('Missing prompt');
     } catch {
       if (current(t)) $('#replyBox').innerHTML='<p role="status">Couldn’t load this prompt. Check the connection and retry.</p><button class="btn p full" data-act="replyRetry">Try again</button><button class="btn s full" data-act="closeSheet">Back</button>';
       return;
