@@ -541,7 +541,8 @@ const ACT = {
     try {
       wantMedia(choice);
       const r=await downloadAll(choice), status=await offlineStatus();
-      if (status.coursePaused || (!status.coreReady && navigator.onLine === false)) toast('Course download paused','Check your connection and storage, then tap Save or resume','info');
+      if (status.checkFailed) toast('Offline check paused','Tap Save or resume to check the files again','info');
+      else if (status.coursePaused || (!status.coreReady && navigator.onLine === false)) toast('Course download paused','Check your connection and storage, then tap Save or resume','info');
       else if (!status.total) toast('Offline saving unavailable','Open the app in a browser with offline storage','info');
       else if (r.quota) toast('Storage is full','Free some space, then resume. Saved files stay available.','info');
       else if (!status.coreReady) toast('Saving the course','Keep the app open online to finish','info');

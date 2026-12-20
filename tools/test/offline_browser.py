@@ -159,6 +159,17 @@ def run(engine, options, all_media=False):
             pg.add_init_script("""(()=>{
                 Object.defineProperty(navigator,'onLine',{configurable:true,value:false});
                 window.artChecks=[];
+                // A slow worker must not trigger an extra page-side scan.
+                // Delay only this test's first status response past 4 s.
+                if (location.protocol==='http:' && !sessionStorage.delayedInventory) {
+                    const send=ServiceWorker.prototype.postMessage;
+                    ServiceWorker.prototype.postMessage=function(message, ...args) {
+                        if (message!=='rc-inventory') return send.call(this,message,...args);
+                        sessionStorage.delayedInventory='1';
+                        ServiceWorker.prototype.postMessage=send;
+                        setTimeout(()=>send.call(this,message,...args),4200);
+                    };
+                }
                 const keys=Cache.prototype.keys;
                 Cache.prototype.keys=function(...args) {
                     artChecks.push(args[0] || '*');
@@ -174,6 +185,9 @@ def run(engine, options, all_media=False):
                   document.querySelector('#bgimg').style.backgroundImage.includes('{theme}/bg.webp')""")
                 # Only full backgrounds from this rotation pool belong on
                 # the startup path, even in a library with 2,885 media files.
+                expected = 'Ready offline' if all_media else 'Download paused'
+                until(pg,f"document.querySelector('#home-offline [role=status]')?.textContent==='{expected}'",timeout=35000)
+                assert pg.evaluate("sessionStorage.delayedInventory==='1'")
                 checked = pg.evaluate('artChecks')
                 assert sorted(checked) == sorted('themes/'+name+'/bg.webp' for name in (
                     'great-wave','abbey','acrobats')), checked

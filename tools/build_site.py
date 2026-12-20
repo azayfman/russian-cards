@@ -398,15 +398,30 @@ async function install() {
 self.addEventListener('install', e => e.waitUntil(install()));
 // The app can close while WebKit is still enumerating thousands of files.
 // Do this in the worker. A closed page can abandon the reply safely.
+// Storage pressure can evict the manifest while leaving the controller
+// installed. Restore only the bytes that belong to this exact release.
+async function courseManifest(cache) {
+  const hit = await cache.match(MANIFEST);
+  if (hit) {
+    const manifest = await hit.json().catch(() => null);
+    if (manifest?.ver === VER) return manifest;
+  }
+  if (self.navigator?.onLine === false) return null;
+  const response = await fresh(MANIFEST, '__MANIFEST_HASH__');
+  await cache.put(MANIFEST, response.clone());
+  return response.json();
+}
 async function snapshot() {
   const [course, assets] = await Promise.all([caches.open(CORE), caches.open(ASSETS)]);
   const paths = async cache => (await cache.keys()).filter(r => r.url.startsWith(self.registration.scope))
     .map(r => new URL(r.url).pathname);
   const [manifest, core, media, hashes] = await Promise.all([
-    course.match(MANIFEST).then(r => r?.json()), paths(course), paths(assets),
+    courseManifest(course), paths(course), paths(assets),
     assets.match('__hashes').then(r => r?.json()).catch(() => null)
   ]);
   if (manifest?.ver !== VER) return null;
+  const saved = new URL(MANIFEST, self.registration.scope).pathname;
+  if (!core.includes(saved)) core.push(saved);
   return {manifest, core, media, hashes:hashes || {}};
 }
 self.addEventListener('message', e => {

@@ -202,26 +202,26 @@ export function registerSW(toast) {
 
 const path = file => new URL(file, location.href).pathname;
 const paths = async cache => new Set((await cache.keys()).map(r => new URL(r.url).pathname));
-// Avoid a chain of cache calls after showing Home. WebKit can tear down
-// the document mid-scan, even when the caller handles rejected promises.
-// A previous worker may not understand this message during an update.
-// Home, Settings and automatic downloads can start together. Share the
-// current read until it settles. A different worker needs its own list.
+// Home, Settings and automatic downloads can start together. Share one
+// scan in the service worker. A busy worker can take several seconds. If
+// it times out, don't launch another scan in a page that may be closing.
 let reading;
 function workerInventory() {
   const sw = navigator.serviceWorker.controller;
   if (!sw?.postMessage || typeof MessageChannel === 'undefined') return null;
   if (reading?.worker === sw) return reading.promise;
   const current = {worker:sw};
-  current.promise = new Promise(resolve => {
+  current.promise = new Promise((resolve,reject) => {
     const {port1,port2} = new MessageChannel();
-    const finish = data => {
+    function finish(data) {
       clearTimeout(timer);
       port1.close();
-      resolve(sw === navigator.serviceWorker.controller ? data : null);
-    };
-    const timer = setTimeout(() => finish(null), 4000);
+      if (data?.manifest && sw === navigator.serviceWorker.controller) resolve(data);
+      else reject(Error('Offline file check interrupted'));
+    }
+    const timer = setTimeout(() => finish(null), 20000);
     port1.onmessage = e => finish(e.data);
+    port1.onmessageerror = () => finish(null);
     try { sw.postMessage('rc-inventory', [port2]); } catch { finish(null); }
   }).finally(() => { if (reading === current) reading = null; });
   reading = current;
@@ -238,7 +238,9 @@ async function inventory(cache, m, snapshot) {
 // must not make the running copy look unsaved.
 const running_ = () => fetch('__ver').then(r => r.ok ? r.text() : '').then(v => /^\d{4}\.\d/.test(v) ? v.trim() : '').catch(() => '');
 export async function offlineStatus() {
-  const snapshot = supported() && await workerInventory();
+  let snapshot;
+  try { snapshot = supported() && await workerInventory(); }
+  catch { return {total:0, done:0, bytes:0, ready:false, checkFailed:true}; }
   const m = snapshot?.manifest || supported() && await manifest().catch(() => null);
   if (!m) return {total:0, done:0, bytes:0, ready:false, coursePaused};
   const run = snapshot ? m.ver : navigator.serviceWorker.controller ? await running_() : '', newer = !!run && run !== m.ver;

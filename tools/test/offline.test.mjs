@@ -40,7 +40,7 @@ const caches = {
   keys: async () => [...store.keys(),'other-app']
 };
 const coreDownloads = [], installProgress = [];
-let manifestAttempts = 0;
+let manifestAttempts = 0, restoreManifest = false;
 const failures = new Map([
   ['js/main.js', () => new Response('busy', {status:503})],
   ['js/session.js', () => new Response('incomplete')],
@@ -57,7 +57,7 @@ runInNewContext(read('sw.js').toString(), {
   location: url, URL, Request: LocalRequest, Response, crypto, caches, AbortController, clearTimeout,
   setTimeout: (fn,ms) => setTimeout(fn,ms===45000 ? 60 : 1),
   fetch: async request => {
-    if (active) throw Error('offline');
+    if (active && !restoreManifest) throw Error('offline');
     assert.equal(request.cache,'reload');
     assert.ok(key(request).startsWith(url.pathname));
     const path = key(request).slice(url.pathname.length);
@@ -174,14 +174,46 @@ const [homeStatus, settingsStatus] = await Promise.all([offlineStatus(),offlineS
 assert.equal(homeStatus.coreReady, true);
 assert.deepEqual(homeStatus,settingsStatus);
 assert.equal(snapshots, 1);
-globalThis.fetch = savedFetch;
+entries.delete(key('data/assets.json'));
+assert.equal((await offlineStatus()).checkFailed,true,'an evicted manifest cannot confirm readiness');
+restoreManifest=true;
+try { assert.equal((await offlineStatus()).coreReady,true); }
+finally { restoreManifest=false; }
+assert.deepEqual(entries.get(key('data/assets.json')),read('data/assets.json'));
+snapshots=0;
+// A delayed response or lost worker must not start a second page-side
+// scan. WebKit can report a fatal context error if the user reloads then.
+const realPost=client.serviceWorker.controller.postMessage, realTimer=globalThis.setTimeout;
+let expire, reply;
+client.serviceWorker.controller.postMessage = (data, [port]) => { reply=value=>port.postMessage(value); };
+globalThis.setTimeout=(fn,ms)=>{ expire=fn; return realTimer(fn,ms); };
+try {
+  const slow=offlineStatus();
+  reply(snapshot);
+  assert.ok((await slow).coreReady);
+  const missing=offlineStatus();
+  expire();
+  assert.equal((await missing).checkFailed,true);
+  const failed=downloadAll();
+  expire();
+  await assert.rejects(failed,/Offline file check interrupted/);
+  const changed=offlineStatus(), previousController=client.serviceWorker.controller;
+  client.serviceWorker.controller={};
+  reply(snapshot);
+  assert.equal((await changed).checkFailed,true);
+  client.serviceWorker.controller=previousController;
+} finally {
+  globalThis.setTimeout=realTimer;
+  client.serviceWorker.controller.postMessage=realPost;
+  globalThis.fetch=savedFetch;
+}
 const originalKeys=media.keys;
 let mediaScans=0;
 media.keys = () => { mediaScans++; return originalKeys(); };
 const running = downloadAll();
 assert.equal(downloadAll(),running);
 assert.equal((await running).failed,1);
-assert.equal(snapshots,2,'download uses a current worker inventory');
+assert.equal(snapshots,1,'download uses a current worker inventory');
 assert.equal(mediaScans,1,'no second scan for pruning at page close');
 assert.ok(!mediaFiles.has(key('themes/retired/bg.webp')));
 assert.ok(mediaFiles.has('/other-project/file.mp3'));
@@ -322,5 +354,6 @@ assert.equal(indicator(complete, download, false).text, 'Download paused');
 assert.equal(indicator(partialCopy, null, false).text, 'Download paused');
 assert.equal(indicator(partialCopy, null, true).text, 'Offline copy pending');
 assert.equal(indicator({...partialCopy,coursePaused:true}, null, true).text, 'Download paused');
+assert.equal(indicator({total:0,checkFailed:true}, null, true).text, 'Offline check paused');
 assert.equal(indicator({total:0}, null, true).text, 'Offline unavailable');
 console.log('Home offline indicator states and progress passed.');
