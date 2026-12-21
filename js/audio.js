@@ -1,7 +1,10 @@
 // Sound: synthesised interface sounds (one pack per family of themes), ambient soundscapes,
 // recordings, prepared speech, the device voice, and haptic taps.
 import { S } from './store.js';
-import { clamp, rnd, sayClean, sayEn, markedSpeech, recKeys, wait, $, plain, mixAudioSession } from './util.js';
+import { clamp, rnd, sayEn, markedSpeech, recKeys, wait, $, mixAudioSession } from './util.js';
+import { prepareRussian } from './pronunciation.js';
+import { voiceChunks } from './phonetics.js';
+import { useNeural, voiceReady, renderVoice, cancelSynthesis } from './neural.js';
 import * as DATA from './data.js';
 
 let AC = null, comp = null, sfxBus = null, ambBus = null, revBus = null, speechBus = null, noiseBuf = null, brownBuf = null;
@@ -329,7 +332,7 @@ const usableVoices = (voices,localOnly=false) => {
   return localOnly || S.localVoiceOnly || navigator.onLine===false ? local : voices;
 };
 // Automatic picks the best voice installed: Premium, then Enhanced, then on the device, then Russian from Russia.
-const voiceRank = v => { const id = v.name + ' ' + (v.voiceURI || ''); return (/premium/i.test(id) ? 0 : /enhanced|siri/i.test(id) ? 4 : 8) + (v.localService ? 0 : 2) + (/^ru[-_]RU/i.test(v.lang) ? 0 : 1); };
+const voiceRank = v => { const id = v.name + ' ' + (v.voiceURI || ''); return (/premium/i.test(id) ? 0 : /enhanced|siri/i.test(id) ? 4 : 8) + (v.localService ? 0 : 12) + (/^ru[-_]RU/i.test(v.lang) ? 0 : 1); };
 const ruVoice = (localOnly=false) => {
   const voices=usableVoices(ruVoices(),localOnly);
   return voices.find(v=>v.name===S.voice) || voices.find(v=>v.voiceURI===S.voice) || voices.slice().sort((a,b)=>voiceRank(a)-voiceRank(b))[0];
@@ -437,18 +440,37 @@ function clipsFor(text, en=false, recordingsOnly=false) {
   return parts.every(Boolean) ? parts : null;
 }
 export const hasWordAudio = text => !!clipsFor(text);
-// A passage is said as written: only stress marks go, and brackets become pauses («хлеб (не белый!)» keeps its words; «5–7 лет» stays a range).
-const sayPassage = t => plain(t).replace(/[()\[\]]/g, ', ').replace(/\s+([,.!?;:])/g, '$1').replace(/,\s*([,.!?;:])/g, '$1').replace(/([!?.…])\s*,/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,]+/, '').trim();
-// Speak Russian (or English) text. Resolves when the audio ends. o: {force, lang, rate, pitch, tts (skip recordings), onstart, max (ms to wait for a long text)}
+// Keep speech spellings and punctuation separate from the course lookup key.
+// tts skips word recordings, device explicitly tests a system voice.
+// An explicit practice mode. Keep automatic, graded and limited plays
+// continuous. Respect any stop, new play or navigation between words.
+async function savedClip(url) {
+  if (packs.has(url)) return true;
+  try { return !!await globalThis.caches?.match(url,{cacheName:'rc-assets-v1'}); }
+  catch { return false; }
+}
+async function practiceWords(text,o) {
+  const words=prepareRussian(text).match(/[а-яё́a-z]+(?:-[а-яё́a-z]+)*/giu) || [];
+  for (const [i,word] of words.entries()) {
+    const job=speak(word,{...o,wordByWord:false,passage:false,tts:false,dynamic:true,
+      rate:(o.rate||1)*.83,onstart:()=>{if (!i) o.onstart?.();o.onword?.(i);}});
+    const serial=playbackSerial();
+    if (!await job) return false;
+    if (i+1<words.length) await wait(320);
+    if (serial!==playbackSerial()) return false;
+  }
+  return !!words.length;
+}
 export async function speak(text, o = {}) {
+  if (o.wordByWord) return practiceWords(text,o);
   const automatic = !o.force || o.automatic;
   if (document.hidden || recording || sessionInterrupted() || (!S.tts && !o.force)) return false;
   if (automatic && (AC?.state === 'interrupted' || S.musicMode)) return false;
   const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru');
-  const t = isRu ? (o.passage ? sayPassage(text) : sayClean(text)) : sayEn(text);
+  const t = isRu ? (o.passage || o.tts ? String(text || '').trim() : markedSpeech(text)) : sayEn(text);
   if (!t) return false;
   const tok = ++speakTok; stopSpeak(true);
-  const useCourse = !o.tts && !o.passage && (S.native || o.recordingsOnly) && (isRu || lang.startsWith('en'));
+  const useCourse = !o.device && !o.neural && !o.tts && !o.passage && (S.native || o.recordingsOnly) && (isRu || lang.startsWith('en'));
   let clips = useCourse ? clipsFor(text,!isRu,o.recordingsOnly) : null;
   if (useCourse && !clips && !DATA.audioIndexed()) {
     // Unlock on the original gesture, then wait for a slow index. If it
@@ -463,16 +485,48 @@ export async function speak(text, o = {}) {
     } catch { return false; }
     finally { if (pendingClip===tok) pendingClip=0; idle(); }
   }
+  if (clips && isRu && !o.recordingsOnly && navigator.onLine===false && (useNeural() || o.dynamic)) {
+    actx();
+    const saved=await Promise.all(clips.map(c=>savedClip(c.url)));
+    if (tok!==speakTok || document.hidden || recording || sessionInterrupted()) return false;
+    if (!saved.every(Boolean)) clips=null;
+  }
+  if (!clips && o.recordingsOnly) return false;
+  const russian=isRu && !o.device && !o.speaker;
+  let reading=false;
+  if (!clips && russian && (S.native || o.neural)) {
+    actx();
+    pendingClip=tok;
+    try {
+      await voiceReady;
+      if (S.native && !o.neural && !o.dynamic) {
+        await DATA.loadReadings();
+        const found=DATA.readingClip(text);
+        if (found) {
+          // A saved course with just one lesson downloaded can still read
+          // other lessons offline. Only switch before a clip has started.
+          const saved=navigator.onLine!==false || await savedClip(found.url);
+          if (saved) { clips=[found]; reading=true; }
+        }
+      }
+      if (tok!==speakTok || document.hidden || recording || sessionInterrupted()) return false;
+      if (!clips && (o.neural || useNeural())) {
+        return await playGenerated(prepareRussian(t,true),o,tok);
+      }
+    } catch { return false; }
+    finally { if (pendingClip===tok) pendingClip=0; idle(); }
+  }
   if (!clips) {
-    if (o.recordingsOnly) return false;
-    return await tts(t,lang,o) && tok === speakTok;
+    const line=isRu ? prepareRussian(t) : t;
+    return !!line && await tts(line,lang,o) && tok === speakTok;
   }
   // Never switch to another player or system speech when a clip stalls.
   // A half-heard prompt must stay ungraded, including the second of a pair.
   try {
     for (let i=0; i<clips.length; i++) {
       if (i) await wait(280);
-      if (tok !== speakTok || !await playRec(clips[i], o.rate || 1, i ? null : o.onstart, tok)) return false;
+      const rate=reading ? clamp((o.rate || 1)*S.rate,.5,1.5) : o.rate || 1;
+      if (tok !== speakTok || !await playRec(clips[i], rate, i ? null : o.onstart, tok)) return false;
     }
     return tok === speakTok;
   } catch { return false; }
@@ -529,12 +583,34 @@ export function stretchVoice(ctx, buf, rate) {
   }
   return result;
 }
+async function playGenerated(text,o,tok) {
+  const phrases=voiceChunks(text);
+  if (!phrases.length) return false;
+  const rate=clamp((o.rate || 1)*S.rate,.55,1.5);
+  let job=renderVoice(phrases[0],rate);
+  for (let i=0;i<phrases.length;i++) {
+    pendingClip=tok;
+    const pcm=await job;
+    if (tok!==speakTok || !pcm || document.hidden || recording || sessionInterrupted()) return false;
+    // Generate at most one phrase ahead, including for a long pasted article.
+    if (i+1<phrases.length) job=renderVoice(phrases[i+1],rate);
+    if (!await playRec({pcm},1,i ? null : o.onstart,tok) || tok!==speakTok) {
+      if (tok===speakTok) cancelSynthesis();
+      return false;
+    }
+  }
+  return true;
+}
 async function playRec(clip, rate, onstart, tok) {
   pendingClip = tok;
   try {
     if (!await running() || tok !== speakTok) return false;
     const ctx = AC;
-    const decoded = await getBuf(clip,ctx);
+    let decoded;
+    if (clip.pcm) {
+      decoded=ctx.createBuffer(1,clip.pcm.length,22050);
+      decoded.getChannelData(0).set(clip.pcm);
+    } else decoded=await getBuf(clip,ctx);
     if (tok !== speakTok || recording || document.hidden || sessionInterrupted() ||
         ctx !== AC || !audioReady()) return false;
     mixSession();
@@ -621,6 +697,7 @@ function tts(t, lang, o) {
 export function stopSpeak(keepTok) {
   if (!keepTok) speakTok++;
   pendingClip = 0;
+  cancelSynthesis();
   cancelVoice?.(); cancelElement?.(); cancelTake?.();
   cancelSource?.();
 }

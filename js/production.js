@@ -71,14 +71,14 @@ export function openReply(n,step=null,kind=null) {
       <button data-act="replyCue" data-k="scenario" aria-pressed="${!native}" class="${native?'':'on'}">Scenario</button></div>
       <b>Listen for a detail</b>
       <p>${esc(cue[1])}</p>
-      ${native||voices.length?`<label>Voice<select id="replyVoice" class="inp">${native?`<option value="recording" selected>${esc(source.by)} · recording</option>`:''}${voices.map((v,i)=>`<option value="${esc(v.name)}"${!native && i===at?' selected':''}>${esc(v.name)} · ${v.localService?'on device':'network possible'}</option>`).join('')}</select></label>`:''}
+      ${native||S.native||voices.length?`<label>Voice<select id="replyVoice" class="inp">${native?`<option value="recording" selected>${esc(source.by)} · recording</option>`:S.native?'<option value="" selected>Course voice</option>':''}${voices.map((v,i)=>`<option value="${esc(v.name)}"${!native && !S.native && i===at?' selected':''}>${esc(v.name)} · ${v.localService?'on device':'network possible'}</option>`).join('')}</select></label>`:''}
       <div class="frow"><button class="btn s" data-act="replyListen">${ic('speaker')}Listen</button><button class="btn s" data-act="replyListen" data-slow="1">Slow</button></div>
       <div class="grp" id="replyOpts" hidden>${shuffle([0,1,2]).map(i=>`<button class="row" data-act="replyPick" data-v="${i}">${esc(cue[i+2])}</button>`).join('')}</div>
       <button class="lnk" id="replyRead" data-act="replyRead">Read instead</button>
       <div id="replyText" hidden>${ruH(cue[0])}</div>
       ${native?`<details class="note"><summary>Recording credits</summary>
       <a href="https://tatoeba.org/en/sentences/show/${source.id}" target="_blank" rel="noopener noreferrer">Tatoeba #${source.id}</a> · audio by ${esc(source.by)} · <a href="https://creativecommons.org/${source.license==='CC BY 4.0'?'licenses/by/4.0':'publicdomain/zero/1.0'}/" target="_blank" rel="noopener noreferrer">${esc(source.license)}</a> · text by ${esc(source.author)} · <a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener noreferrer">CC BY 2.0 FR</a></details>`:''}</div>
-      <p class="note" id="replyStatus" role="status">${!native && noRuVoice()?'No usable Russian voice. Read the cue to continue.':t.fresh?'New cue. Try answering after one play.':'Review cue. Try another speed or voice.'}</p>
+      <p class="note" id="replyStatus" role="status">${!native && !S.native && noRuVoice()?'No usable Russian voice. Read the cue to continue.':t.fresh?'New cue. Try answering after one play.':'Review cue. Try another speed or voice.'}</p>
       <section id="replyTry" hidden>
       <h3>Now make it your own</h3><p>${esc(prompt)}</p>
       <label for="replyDraft">Your answer <small>Optional</small></label>
@@ -146,7 +146,7 @@ export const REPLY_ACT = {
     if (!current(t) || token!==t.token) return;
     if (!ok) return tell('No audio played. Try again or read the cue.');
     if (t.revealed) return tell('Compare the cue with your own reply.');
-    if (!t.plays) t.speaker=speaker==='recording'?t.source.by:speaker||'Device default';
+    if (!t.plays) t.speaker=speaker==='recording'?t.source.by:speaker||(S.native?'Course voice':'Device default');
     t.plays++; log(t); $('#replyOpts').hidden=false;
     tell('Choose the detail you heard. Plays · '+t.plays);
   },

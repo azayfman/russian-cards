@@ -11,6 +11,7 @@ import { numKinds } from './drills.js';
 import { labRows } from './lab.js';
 import { iconRow } from './appicon.js';
 import { ALL_LESSONS, lessonLabel, lessonName, isCustom, audioCount, AUDIO, deckCards } from './data.js';
+import { voiceState, voiceSize } from './neural.js';
 import { offlineRow, mediaSettings } from './offline-ui.js';
 
 export const SPEC = {
@@ -49,6 +50,27 @@ export function recoverySheet() {
     <div class="frow"><button class="btn s" data-act="import">Import</button><button class="btn p" data-act="export">Export backup</button></div>`,
     null,{push:true});
 }
+function voicePackRow() {
+  const {available,message,installed,enabled,busy,progress}=voiceState();
+  const action=(id,label)=>`<button class="btn s sm" data-act="voicePack" data-do="${id}">${label}</button>`;
+  const status=!available ? 'This browser cannot run the voice.' : busy ? `Downloading and checking · ${progress}%` :
+    message || (installed ? enabled ? (S.native ? 'Ready offline' : 'Turn on Course audio first to use Denis') : 'Saved · off' :
+    'Download once on Wi-Fi. The first play takes longer. Generation can be slow in Firefox.');
+  return `<div class="row voice-pack"><span>Denis · offline Russian voice
+    <small>For News, pasted text and missing course audio. Speech stays on this device and mixes with music where supported.</small>
+    <small role="status">${esc(status)}</small>
+    <span class="voice-actions">${!available ? '' : busy ? action('cancel','Cancel') :
+      installed ? action('test','Play sample')+action(enabled?'off':'on',enabled?'Turn off':'Turn on')+action('remove','Remove') :
+      action('install','Download · '+voiceSize)}</span></span></div>`;
+}
+document.addEventListener('rc-voice',()=>{
+  for (const row of document.querySelectorAll('.voice-pack')) {
+    const status=row.querySelector('[role=status]');
+    const {busy,progress}=voiceState();
+    if (busy && row.querySelector('[data-do=cancel]')) status.textContent=`Downloading and checking · ${progress}%`;
+    else row.outerHTML=voicePackRow();
+  }
+});
 export const SECTIONS = () => [
   ['Painting and look', 'palette', () => { const t = currentTheme(); return [
     `<button class="row" data-act="themes"><i class="lead" style="background:url(themes/${t.id}/thumb.webp) center/cover;width:54px;height:40px;border-radius:9px"></i><span>${esc(t.name)}<small>${esc(t.artist)} · ${available().length} works · Browse gallery</small></span>${ic('next')}</button>`,
@@ -107,17 +129,18 @@ export const SECTIONS = () => [
     seg('testN', 'Questions', '', [[10, '10'], [20, '20'], [30, '30'], [50, '50'], [100, '100']]), st('testLimit', 'Time limit', 'For the whole test')]],
   ['Texts', 'text', () => [info('Sentences, reading, listening, a mock exam', 'The Texts tab drills whole sentences, reading and listening. It keeps its own progress, apart from the cards.', 'text'), ...labRows()]],
   ['Sound', 'music', () => [
-    info('Playing alongside Spotify', 'Course words and effects mix with music by default where supported. Silent mode may mute study sounds. Your device controls microphone access and system speech.', 'music'),
+    info('Playing alongside Spotify', 'Course words, sentences, Denis and effects mix with music where supported. Silent mode may mute study sounds. Your device controls microphone access and system speech.', 'music'),
     tog('musicMode', 'Music mode', 'Optional quiet setting. Mute effects, soundscapes and automatic speech. Speaker buttons and listening exercises still work.'),
     S.focusMode ? tog('focusMode', 'Focus mode is on', 'It mutes interface sounds. Speaker buttons still work.') : '', tog('sfx', 'Sound', S.musicMode ? 'Muted by Music mode' : 'Interface sounds below. Speech is under Voice'), ...dim(S.sfx && !S.musicMode, [rg('vol', 'Effects volume'), sel('soundPack', 'Sound pack', 'Each painting has its own; pick one to keep it everywhere', [['theme', 'Follow the painting'], ...SOUND_PACKS]), act('testSounds', 'Play the sounds', 'Runs through taps, answers and fanfares', { icon: 'play' }),
     tog('sfxUi', 'Buttons, switches and tabs'), tog('sfxAnswer', 'Answers and card turns'), tog('sfxKeys', 'Typing clicks'), tog('sfxCeleb', 'Fanfares', 'Combos, goals, promotions'), tog('reverb', 'Room echo'),
     tog('ambience', 'Ambient soundscape', 'Fire, wind, sea, birdsong or a storm under the painting')]), ...dim(S.sfx && !S.musicMode && S.ambience, [sel('ambKind', 'Soundscape', '', AMBIENCES), rg('ambVol', 'Soundscape volume')]),
     tog('haptics', 'Haptic taps', 'A small tick under your finger')]],
   ['Voice', 'speaker', () => { const vs = ruVoices(); return [
+    voicePackRow(),
     tog('localVoiceOnly', 'On-device voices only', esc(voiceInfo()) + '. Network voices may send spoken text to their provider. Recordings still work.'),
-    tog('tts', 'Pronunciation', S.musicMode ? 'Music mode pauses automatic speech. Tap a speaker to listen.' : 'Speaker buttons read Russian aloud. Trainers still say the answer after each question'), ...dim(S.tts, [tog('native', 'Course audio first', 'Play native recordings and use a synthetic voice for other flashcards. Both mix with music where supported. Turn off to use the device voice.'), tog('autoSpeak', 'Speak Russian automatically', S.musicMode ? 'Paused by Music mode' : 'Whenever the Russian side appears'),
-    rg('rate', 'Device voice speed'), `<div class="row"><span>Device voice<small>${vs.length ? vs.length + ' Russian voice' + (vs.length > 1 ? 's' : '') + ' available' : 'No Russian voice found. Add one in Settings → Accessibility → Spoken Content → Voices'}</small></span><select class="inp" id="s-voice" data-k="voice" aria-label="Voice"><option value="">Automatic</option>${vs.map(v => `<option value="${esc(v.name)}"${S.voice === v.name ? ' selected' : ''}>${esc(v.name)}${v.localService?' · on device':' · may use network'}</option>`).join('')}</select></div>`,
-    act('testVoice', 'Test the voice', 'Says «Здра́вствуйте! Как дела́?»', { icon: 'play' })]), act('audioCredits', 'Who recorded the words', 'Speakers and licenses', { icon: 'mic' })]; }],
+    tog('tts', 'Pronunciation', S.musicMode ? 'Music mode pauses automatic speech. Tap a speaker to listen.' : 'Speaker buttons read Russian aloud. Trainers still say the answer after each question'), ...dim(S.tts, [tog('native', 'Course audio first', 'Use recordings, full sentence clips and Denis when installed. Turn off for device speech, which may interrupt music.'), tog('autoSpeak', 'Speak Russian automatically', S.musicMode ? 'Paused by Music mode' : 'Whenever the Russian side appears'),
+    rg('rate', 'Sentence and voice speed'), `<div class="row"><span>Device voice<small>${vs.length ? vs.length + ' Russian voice' + (vs.length > 1 ? 's' : '') + ' available' : 'No Russian voice found. Add one in Settings → Accessibility → Spoken Content → Voices'}</small></span><select class="inp" id="s-voice" data-k="voice" aria-label="Voice"><option value="">Automatic</option>${vs.map(v => `<option value="${esc(v.name)}"${S.voice === v.name ? ' selected' : ''}>${esc(v.name)}${v.localService?' · on device':' · may use network'}</option>`).join('')}</select></div>`,
+    act('testVoice', 'Test device voice', 'Says «Здра́вствуйте! Как дела́?»', { icon: 'play' })]), act('audioCredits', 'Who recorded the words', 'Speakers and licenses', { icon: 'mic' })]; }],
   ['Motivation', 'trophy', () => [
     st('goal', 'Daily goal', 'Answers per day, Texts included. A study day ends at 4 am'), tog('streakGoalOnly', 'Streak needs the full goal', 'Off counts any day you study'), tog('freeze', 'Streak freezes', 'You start with one and earn one every 7 days, up to 2 held. Missed days are covered only when you hold a freeze for each of them; otherwise the streak starts again'), tog('quests', 'Daily orders', 'Three small missions a day for bonus XP'),
     tog('xp', 'XP and ranks', 'Earn promotions from рядовой to маршал'), tog('combo', 'Combo counter'), tog('celeb', 'Celebration screens', 'Streak, goal and promotion pop-ups'), act('reminder', 'Daily reminder', 'Adds a repeating event to your Calendar, which reminds you even when this app is closed', { icon: 'bell' })]],
@@ -194,5 +217,5 @@ export function credits() {
 const LNK = 'target="_blank" rel="noopener" style="color:var(--acc)"';
 export function creditsSheet() {
   const cs = credits(), sh = cs.filter(c => c.by === 'Shtooka Project').reduce((a, c) => a + c.n, 0), all = cs.reduce((a, c) => a + c.n, 0);
-  sheet(`${sheetHead('Recordings')}<p class="note" style="margin-bottom:16px">Flashcards use native recordings first. Additional flashcard pronunciations and English meanings use synthetic speech generated with Piper (Denis and Joe). These clips are separate from the speaker credits below. Try in Russian also has 47 recordings from Tatoeba. Each cue lists its speaker, contributor and license under Recording credits.</p><p class="note" style="margin:-6px 4px 12px">${fmtN(audioCount())} Russian words in this app have a recording from Wikimedia Commons. ${sh ? fmtN(sh) + ' of the ' + fmtN(all) + ' come from the Shtooka Project; the others were recorded by the volunteers below, many through Lingua Libre.' : 'They were recorded by the volunteers below, many through Lingua Libre.'} We trim, level and convert each word to MP3. Some clips also have noise reduction. Each recording keeps its original license.</p><div class="grp">${cs.map(c => `<div class="row"><span>${esc(c.by)}<small>${c.url && /^https?:/.test(c.url) ? `<a href="${esc(c.url)}" ${LNK}>${esc(c.lic)}</a>` : esc(c.lic)} · ${plural(c.n, 'recording')}</small></span></div>`).join('') || '<div class="row"><span>No recordings are bundled yet.</span></div>'}</div><p class="note">Every file, its Commons page, its speaker and its license: <a href="audio/SOURCES.txt" ${LNK}>audio/SOURCES.txt</a>. Source: <a href="https://commons.wikimedia.org" ${LNK}>commons.wikimedia.org</a>. Files were trimmed, levelled and converted to MP3.</p>`, null, { push: true });
+  sheet(`${sheetHead('Recordings')}<p class="note" style="margin-bottom:16px">Flashcards use native recordings first. Additional flashcard pronunciations, course sentences and English meanings use synthetic speech generated with Piper (Denis, Dmitri and Joe). These clips are separate from the speaker credits below. Try in Russian also has 47 recordings from Tatoeba. Each cue lists its speaker, contributor and license under Recording credits.</p><p class="note" style="margin:-6px 4px 12px">${fmtN(audioCount())} Russian words in this app have a recording from Wikimedia Commons. ${sh ? fmtN(sh) + ' of the ' + fmtN(all) + ' come from the Shtooka Project; the others were recorded by the volunteers below, many through Lingua Libre.' : 'They were recorded by the volunteers below, many through Lingua Libre.'} We trim, level and convert each word to MP3. Some clips also have noise reduction. Each recording keeps its original license.</p><div class="grp">${cs.map(c => `<div class="row"><span>${esc(c.by)}<small>${c.url && /^https?:/.test(c.url) ? `<a href="${esc(c.url)}" ${LNK}>${esc(c.lic)}</a>` : esc(c.lic)} · ${plural(c.n, 'recording')}</small></span></div>`).join('') || '<div class="row"><span>No recordings are bundled yet.</span></div>'}</div><p class="note">Every file, its Commons page, its speaker and its license: <a href="audio/SOURCES.txt" ${LNK}>audio/SOURCES.txt</a>. Source: <a href="https://commons.wikimedia.org" ${LNK}>commons.wikimedia.org</a>. Files were trimmed, levelled and converted to MP3.</p>`, null, { push: true });
 }

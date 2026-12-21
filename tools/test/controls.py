@@ -358,6 +358,9 @@ def text_tools(browser,url):
         tap(pg,'labOwn')
         pg.locator('#ownt').fill('Сегодня на улице солнечно. Мы идём в парк.')
         tap(pg,'labOwnGo')
+        tap(pg,'labPractice','[data-k=shadow]')
+        tap(pg,'labPractice','[data-k=words]')
+        tap(pg,'labPractice','[data-k=natural]')
         tap(pg,'labSpeed')
         tap(pg,'labPlay')
         assert 'солнечно' in pg.locator('#lbody').inner_text().replace('́','')
@@ -569,7 +572,7 @@ def voice_guard(browser,url):
         assert pg.locator('#ownt').input_value()==''
         tap(pg,'closeSheet')
         pg.evaluate("calls=[];voices.push({lang:'ru-RU',name:'Local',localService:true});updated()")
-        inspect(pg,"S.localVoiceOnly=true")
+        inspect(pg,"S.localVoiceOnly=true;S.native=false")
         inspect(pg,"""S.kbd=S.labDict=true;META.stages={'18:num24':[5,0,Date.now()]};
           return lab.LAB_ACT.labGo({dataset:{m:'fill',only:'yjYm',n:18,adaptive:1}})""")
         tap(pg,'labDictPlay')

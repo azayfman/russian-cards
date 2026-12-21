@@ -277,6 +277,9 @@ function twins() {
   }
   return TWIN;
 }
+function spokenExample(text,english,personal=false) {
+  return `<div class="cex ru"><button class="example-say" data-act="say" data-tts="1" data-say="${esc(text)}" ${personal?'data-personal="1"':''} aria-label="Listen to the example">${ic('speaker')}</button>${ruH(text)}${english?`<small>${esc(english)}</small>`:''}</div>`;
+}
 export function faces(c) {
   const st = ST.cards[c.id] || {}, kind = c.k === 2 ? (c.news ? 'news word' : 'come across') : c.t === 'v' ? posName(c.pos) : 'verb';
   const tag = S.tag ? `<span class="tag">${lessonShort(c.n)} · ${kind}</span>` : '';
@@ -286,7 +289,7 @@ export function faces(c) {
     const X = S.cardExtras, word = X || twins().has(c.id) ? c.ru : plainRu(c.ru), labels = !X && word !== c.ru;      // labels: the entry carried English grammar labels, now shown with the answer
     const R = `<div class="big ru${longCls(word)}">${ruH(word)}</div>`, RF = `<div class="big ru${longCls(c.ru)}">${ruH(c.ru)}</div>`, E = `<div class="en${c.en.length > 46 ? ' long' : ''}">${esc(c.en)}</div>`;
     const chips = c.g ? `<div class="chips2"><span>${genderName(c.g)}</span></div>` : '';
-    const ex = S.showExample ? hooks.exampleFor(c) : null, exH = ex ? `<div class="cex ru">${ruH(ex[0])}<small>${esc(ex[1])}</small></div>` : (c.ex ? `<div class="cex ru">${ruH(c.ex)}${c.exEn ? `<small>${esc(c.exEn)}</small>` : ''}</div>` : '');
+    const ex = S.showExample ? hooks.exampleFor(c) : null, exH = ex ? spokenExample(ex[0],ex[1]) : (c.ex ? spokenExample(c.ex,c.exEn,true) : '');
     const vl = vlinks(c);
     // Plain cards carry one language a side. With «More on the back» the answer side also repeats the word and adds gender, an example and verb links.
     // the back always names a noun's gender and opens its example: the context that makes a word stick
@@ -440,7 +443,7 @@ function bindDrag(el) {
 }
 function introCard(c) {
   const s = SES, ex = hooks.exampleFor(c), kind = c.t === 'v' ? posName(c.pos) : 'verb';
-  sbody.innerHTML = `<div class="stackw"><div class="qcard" style="width:100%;max-width:440px;padding:34px 20px 28px"><div class="qlabel">New ${c.k === 2 ? (c.news ? 'news word' : 'word you came across') : kind} · ${lessonShort(c.n)}</div><div class="q-main ru${longCls(ruOf(c), 20, 40) ? ' sm' : ''}">${ruH(ruOf(c))}</div><div class="q-sub" style="font-size:20px;color:var(--card-ink);margin-top:14px">${esc(c.en)}</div>${c.g ? `<div class="chips2"><span>${genderName(c.g)}</span></div>` : ''}${c.t === 'c' ? `<span class="asp">${aspName(c.vb.a)}</span>` : ''}${ex ? `<div class="cex ru">${ruH(ex[0])}<small>${esc(ex[1])}</small></div>` : ''}<div class="cbtns"><button data-act="say" data-say="${esc(sayOf(c))}" data-force="1" aria-label="Listen">${ic('speaker')}</button></div></div></div>`;
+  sbody.innerHTML = `<div class="stackw"><div class="qcard" style="width:100%;max-width:440px;padding:34px 20px 28px"><div class="qlabel">New ${c.k === 2 ? (c.news ? 'news word' : 'word you came across') : kind} · ${lessonShort(c.n)}</div><div class="q-main ru${longCls(ruOf(c), 20, 40) ? ' sm' : ''}">${ruH(ruOf(c))}</div><div class="q-sub" style="font-size:20px;color:var(--card-ink);margin-top:14px">${esc(c.en)}</div>${c.g ? `<div class="chips2"><span>${genderName(c.g)}</span></div>` : ''}${c.t === 'c' ? `<span class="asp">${aspName(c.vb.a)}</span>` : ''}${ex ? spokenExample(ex[0],ex[1]) : ''}<div class="cbtns"><button data-act="say" data-say="${esc(sayOf(c))}" data-force="1" aria-label="Listen">${ic('speaker')}</button></div></div></div>`;
   const back = S.undo && s.hist.length ? `<button class="ibtn" data-act="undo" aria-label="Back to the previous card">${ic('undo')}</button>` : '';
   sfoot.innerHTML = `<div class="frow">${back}<button class="btn s" data-act="introKnow">I know this</button><button class="btn p" data-act="introGo">Got it</button></div>`; speak(sayOf(c));
 }

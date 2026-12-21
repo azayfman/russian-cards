@@ -170,3 +170,6 @@
   .pass:has(>.pqs)>.pqs{grid-column:2}
   .pass:has(>.pqs)>.pqs>.sec:first-child{margin-top:4px}
 }
+
+.speech-practice{margin:0 0 12px}
+.speech-practice button{min-height:42px;white-space:normal;padding:5px 3px;font-size:14px}

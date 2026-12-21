@@ -12,6 +12,7 @@ const PERIOD = 30*60*1000;
 let retryOnReconnect=false;
 let edition, pins = new Map(), ready = false, busy = false, failed = false, temporary = false, lastCheck = 0;
 let rows = [], current, selection, listY = 0, mode = 'All', topic = '', source = '', query = '', limit = 24;
+let practice='natural';
 let lines = [], position = 0, language = 'ru', listening = false, playback, quiz;
 let prefs = {auto:true, size:20, tint:'study', stress:false, read:{}};
 const date = ms => new Date(ms).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -242,7 +243,7 @@ function controls() {
   return `${icon('previous','Previous sentence','prev',position?'':'disabled')}
     ${playback ? icon('stop','Stop reading','pause') : icon('play','Read from here','play')}
     ${icon('next','Next sentence','next',position===lines.length-1?'disabled':'')}
-    <span aria-live="polite">${position+1} / ${lines.length}</span>
+    <span aria-live="polite">${playback?.hint || `${position+1} / ${lines.length}`}</span>
     ${icon('repeat','Read one sentence','speaker')}`;
 }
 function renderReader() {
@@ -253,6 +254,9 @@ function renderReader() {
     <article class="grp ns-article" style="--ns-size:${prefs.size}px">
       ${credit(r)}
       <div class="ns-tools">
+        ${toggle('slow','0.8× speed',practice==='slow')}
+        ${toggle('words','Word by word',practice==='words')}
+        ${toggle('shadow','Repeat after',practice==='shadow')}
         ${toggle('blind',listening?'Show text':'Listen first',listening)}
         ${r.english ? toggle('language',language==='ru'?'English':'Русский',language==='en') : ''}
         ${button('quiz','Practice','ns-opt')}${compareButton(current)}
@@ -288,12 +292,22 @@ async function readAloud(single,word) {
   while (playback===run) {
     const text = word || lines[position].text;
     // A full news sentence can take longer than the short word playback limit.
-    const promise = speak(text,{force:true,passage:!word,localOnly:true,max:Math.max(12000,5000+text.length*260)});
+    let began;
+    run.hint='Preparing…';
+    const promise = speak(text,{force:true,passage:!word,dynamic:true,localOnly:true,
+      rate:practice==='slow' ? .8 : 1,wordByWord:!word && practice==='words',
+      onstart:()=>{ if (playback===run) { began=Date.now(); run.hint=''; highlight(); } },
+      max:Math.max(12000,5000+text.length*260)});
     run.serial = playbackSerial(); highlight(!word);
     const ok = await promise.catch(()=>false);
     if (playback!==run) return;
     if (run.serial!==playbackSerial() || document.hidden || TAB!=='news') break;
-    if (!ok) { toast('Russian speech unavailable', 'Install a Russian voice on this device to listen offline.'); break; }
+    if (!ok) { toast('Russian speech unavailable', 'Check Settings → Voice for the offline voice or a local Russian voice.'); break; }
+    if (!word && practice==='shadow' && began) {
+      run.hint='Your turn'; highlight();
+      await new Promise(r=>setTimeout(r,Math.min(30000,Math.max(1400,Date.now()-began+700))));
+      if (playback!==run || run.serial!==playbackSerial() || document.hidden || TAB!=='news') break;
+    }
     if (single || position+1>=lines.length) break;
     position++;
   }
@@ -390,6 +404,12 @@ export const NEWS_ACT = {
     }
     if (a==='sayWord' || a==='sayLine' || a==='play' || a==='repeat') { readAloud(a!=='play',el.dataset.word); return; }
     leaveNews();
+    if (['words','shadow','slow'].includes(a)) {
+      practice=practice===a?'natural':a;
+      for (const btn of el.parentNode.querySelectorAll('[data-do=words],[data-do=shadow],[data-do=slow]'))
+        btn.setAttribute('aria-pressed',String(btn.dataset.do===practice));
+      return;
+    }
     if (a==='previous' || a==='next') { position+=a==='next'?1:-1; highlight(true); return; }
     if (a==='blind') { listening=!listening; language='ru'; }
     if (a==='language') { language=language==='ru'?'en':'ru'; listening=false; }

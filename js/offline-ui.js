@@ -70,7 +70,7 @@ export function paintOffline() {
   if (saved) {
     if (!progress && saved.choiceReady && !saved.ready) a.firstChild.textContent='Course and selected files saved';
     const detail = media ? bytes(media.left)+' remaining.'
-      : saved.coreReady ? 'Lesson audio includes synthetic flashcard speech. Install a device voice for other texts.'
+      : saved.coreReady ? 'Lesson audio includes flashcards and course sentences. For other texts, download Denis in Settings → Voice.'
       : saved.checkFailed ? 'Tap Save or resume to check the files again.'
       : saved.coursePaused ? 'Check your connection and storage, then tap Save or resume.'
       : 'Keep the app open online. Interrupted downloads resume on reconnect.';

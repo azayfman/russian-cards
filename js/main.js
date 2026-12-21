@@ -7,7 +7,7 @@ import { soundCheck, playPrompt, omitAudio, warmAnswers } from './session.js';
 import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, dkey, calendarKey, DAYMS, dstart, plain, fmtN, plural, norm, headword } from './util.js';
 import { ST, S, META, setExamDate, DEF, save, flush, setS, logDay, resetSettings, restoreNewer, storageFailing, storageUse, persist, persisted, MIRROR } from './store.js';
 import { parseBackup, mergeInto, checkRestore, savedProgress, describe, describeHere, hasProgress, fullState, keepUndo, readUndo, undoLast, resetAllProgress } from './backup.js';
-import { D, CARDS, byL, loadData, courseFiles, lessonAudio, loadAudioIndex, deckCards, LESSONS, ALL_LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom, loadDict, DICT } from './data.js';
+import { D, CARDS, byL, loadData, courseFiles, lessonAudio, loadAudioIndex, loadReadings, deckCards, LESSONS, ALL_LESSONS, REV, lessonLabel, lessonName, customDecks, isCustom, CUSTOM0, hasVocab, sayOf, addCustom, removeCustom, loadDict, DICT } from './data.js';
 import { stat, markKnown, resetCards, patchCard, reschedule, customQueue, reviewQueue, weakFirst, lessonQueue } from './srs.js';
 import { sfx, hap, speak, playbackSerial, stopSpeak, ambience, noRuVoice, hasWordAudio } from './audio.js';
 import { useFreezes, streak, celebQ, checkAch } from './game.js';
@@ -17,6 +17,7 @@ import { ROOT, sheet, sheetUpdate, bulkCards, closeSheet, closeSheets, sheetOpen
 import { TAB, setTab, VIEWS, refreshView, renderHome, renderCourse, lessonHub, openDeck, deckUpd, customSheet, wodState, phraseSheet, ordersSheet, trainersSheet } from './views.js';
 import { BR, renderCards, brRows, openCard, addCardSheet, newCustom, editCustom, deleteCustom, importRows, bulkSheet, deckChoice, FLAGS, filterSheet, filterUpd } from './browse.js';
 import { renderStats } from './stats.js';
+import { installVoice, cancelVoiceDownload, setVoiceMode } from './neural.js';
 import { renderSettings, settingsSearch, SPEC, creditsSheet, sectionSheet, refreshSection, SECTIONS, recoverySheet } from './settings.js';
 import { grammarSheet, grammarIndex, refSheet } from './grammar.js';
 import { THEMES, setAvail } from './themes.js';
@@ -363,9 +364,9 @@ const ACT = {
   dtype(el) { S.types[el.dataset.k] = !S.types[el.dataset.k]; save(); sfx(S.types[el.dataset.k] ? 'on' : 'off'); hap(); deckUpd(); }, dstat(el) { S.status = el.dataset.v; save(); sfx('seg'); hap(); deckUpd(); },
   wod() { const W = wodState(), c = CARDS[W.id]; if (!c) return; W.open = !W.open; speak(c.ru, { force: true, automatic: true }); hap(); $('.wod .m').textContent = W.open ? c.en : 'Tap to see what it means'; },
   async say(el) {
-    const b=el.closest('.lbig');
+    const b=el.closest('.lbig,.example-say');
     b?.classList.add('playing'); hap();
-    const job=speak(el.dataset.say,{force:true,rate:+el.dataset.rate||1,tts:!!el.dataset.tts});
+    const job=speak(el.dataset.say,{force:true,rate:+el.dataset.rate||1,tts:!!el.dataset.tts,dynamic:!!el.dataset.personal,localOnly:!!el.dataset.personal});
     const token=playbackSerial(); if (b) b._playing=token;
     const ok=await job;
     if (b && b._playing===token) b.classList.remove('playing');
@@ -452,10 +453,28 @@ const ACT = {
   soundCheck(el) { return soundCheck(el.dataset.mode); },
   promptPlay(el) { return playPrompt(SES,SES?.cur,+el.dataset.rate || 1); },
   omitAudio() { omitAudio(); },
+  async voicePack(el) {
+    const mode=el.dataset.do;
+    if (mode==='install') return installVoice();
+    if (mode==='cancel') return cancelVoiceDownload();
+    if (mode!=='test') {
+      stopSpeak();
+      return setVoiceMode(mode);
+    }
+    const status=el.closest('.voice-pack').querySelector('[role=status]');
+    status.textContent='Preparing voice…';
+    const job=speak('Вчера́ мы посети́ли стари́нный за́мок. А где ключ от замка́?',{
+      force:true,neural:true,passage:true,localOnly:true,onstart:()=>{status.textContent='Playing sample…';}
+    });
+    const serial=playbackSerial();
+    const ok=await job;
+    status.textContent=serial!==playbackSerial() ? 'Sample stopped' : ok ? 'Sample played offline' :
+      'Could not play. Retry or remove and download again.';
+  },
   async testVoice() {
     const status = $('#wvoice');
     if (status) status.textContent = 'Trying the Russian voice…';
-    const job = speak('Здра́вствуйте! Как дела́?', {force:true, tts:true}), token = playbackSerial();
+    const job = speak('Здра́вствуйте! Как дела́?', {force:true, tts:true, device:true}), token = playbackSerial();
     const played = await job;
     if (token !== playbackSerial() || document.hidden) {
       if (status?.isConnected && token === playbackSerial()) status.textContent = '';
@@ -606,6 +625,8 @@ const repeatable = new Set(['step','set','prepScope','lesson','dmod','dtype','or
   'csusp','cflag','cstar','galleryLayout','artFavorite','padLayout','padDevice']);
 function sameSetting(a,b) {
   const key=b.dataset?.act;
+  if (key==='voicePack' && a.dataset.act===key && ['on','off'].includes(b.dataset.do))
+    return ['on','off'].includes(a.dataset.do);
   if (key==='newsAction' && a.dataset.act===key && a.dataset.do===b.dataset.do)
     return ['back','next','previous','smaller','larger','more'].includes(b.dataset.do);
   return repeatable.has(key) && ['act','id','k','v','d','g','i','n','q'].every(k=>a.dataset?.[k]===b.dataset[k]);
@@ -771,7 +792,7 @@ async function boot() {
   files.catch(()=>{}); // loadData reports this rejection once recovery completes.
   try { initFx($('#bg')); } catch (e) { }
   mediaContext.current=async ()=>{
-    if (!await loadAudioIndex()) throw Error('Lesson audio index unavailable');
+    if (!await loadAudioIndex() || !await loadReadings()) throw Error('Lesson audio index unavailable');
     const lessons=D ? lessonSel(S.cur) : [], audio=lessonAudio(lessons);
     for (const n of new Set([S.cur,...lessons])) audio.push('audio/replies/'+n+'.mp3');
     return {audio,theme:currentTheme().id,favorites:S.themeFavorites};

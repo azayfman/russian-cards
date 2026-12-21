@@ -78,13 +78,14 @@ def verify(base, scope):
             return False
     paths = ['index.html','js/launch.js','js/main.js','js/audio.js','js/grading.js','js/today.js',
              'css/app.css','data/card-examples.json','data/prompts.json','data/speech.json',
-             'audio/replies/18.mp3','data/lab/p18.json','themes/abbey/thumb.webp']
+             'audio/replies/18.mp3','data/lab/p18.json','themes/abbey/thumb.webp','data/readings.json',
+             next(p for p in index['lazy'] if p.startswith('audio/reading/'))]
     for lang in ('ru', 'en'):
         paths.append(next(p for p in index['lazy'] if p.startswith('audio/speech/' + lang)))
     if scope == 'core':
         paths = list(index['coreHashes'])
     elif scope == 'all':
-        paths = list(hashes)
+        paths = list(hashes) + ['voice/denis.onnx','voice/ru.bin','voice/ort-wasm-simd-threaded.wasm']
     with ThreadPoolExecutor(max_workers=4) as pool:
         errors = [e for e in pool.map(check, paths) if e]
     if errors:

@@ -19,7 +19,8 @@ const { S, META } = await import('../../js/store.js');
 const { loadData } = await import('../../js/data.js');
 await import('../../js/session.js');
 await loadData();
-Object.assign(S, { sfx: false, haptics: false, xp: false, confetti: false, celeb: false, fx: false, reduceMotion: true, labSlow: false });
+// Exercise the device speaker stub, including interrupted speech and refunds.
+Object.assign(S, { native: false, sfx: false, haptics: false, xp: false, confetti: false, celeb: false, fx: false, reduceMotion: true, labSlow: false });
 localStorage.setItem('rc3l', '{"v":2,"from":"a newer version"}');      // a store this version cannot read
 const LIS = {}; globalThis.addEventListener = (t, f) => (LIS[t] ??= []).push(f);
 const lab = await import('../../js/lab.js'), { labTest: T, LAB_ACT, labIndex, labExport, labImport, labReset, LEVELS } = lab;

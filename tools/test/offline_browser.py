@@ -143,6 +143,11 @@ def run(engine, options, all_media=False):
                     final=pg.evaluate(status)
                     assert final['ready'] and final['done']==final['total'],final
                     print('Saved entire library',final['part']['audio'],final['part']['gallery'],flush=True)
+                assert pg.evaluate("""async()=>{
+                  const v=await import('./js/neural.js');
+                  await v.installVoice();
+                  return v.useNeural();
+                }""")
                 # A real non-network launch cannot accidentally use a live local server.
         finally:
             server.shutdown()
@@ -155,6 +160,12 @@ def run(engine, options, all_media=False):
             if all_media:
                 assert latest['ready'],latest
                 verify_media(pg,json.loads((base/'data/assets.json').read_text(encoding='utf-8')))
+            assert pg.evaluate("""async()=>{
+              const v=await import('./js/neural.js'),a=await import('./js/audio.js');
+              await v.voiceReady;
+              return v.useNeural() && await a.speak('Сего́дня идёт дождь.',{force:true,dynamic:true,passage:true,localOnly:true});
+            }""")
+            print('Synthesized offline after a cold restart',flush=True)
             assert pg.evaluate("async()=> (await fetch('themes/acrobats/bg.webp')).ok")
             # The server is off. Emulate the OS offline signal, too, so a
             # queued favorite missing its full image is deferred on launch.
@@ -236,10 +247,15 @@ def run(engine, options, all_media=False):
               const synthetic=await a.speak(d.sayOf(extra),{force:true});
               const meaning=await a.speak(extra.en,{lang:'en-US',force:true});
               const reply=await a.replyAudio(18);
+              const index=await d.getJSON('data/readings.json');
+              const line=Object.keys(index.lines).find(x=>index.lessons[18].includes(index.lines[x][0]) && x.length>18 && x.length<28);
+              const clip=d.readingClip(line);
+              const saved=!!await caches.match(clip.url,{cacheName:'rc-assets-v1'});
+              const reading=saved && await a.speak(line,{passage:true,force:true});
               const res=await fetch('audio/replies/18.mp3?v=1',{headers:{Range:'bytes=0-63'}});
-              return [word,synthetic,meaning,reply,res.status,(await res.arrayBuffer()).byteLength]""")
-            print('Offline grade, reload, native word, synthetic word, English, reply and byte range',sound,flush=True)
-            assert sound==[True,True,True,True,206,64],sound
+              return [word,synthetic,meaning,reply,reading,res.status,(await res.arrayBuffer()).byteLength]""")
+            print('Offline grade, reload, native word, synthetic word, English, reply, sentence and byte range',sound,flush=True)
+            assert sound==[True,True,True,True,True,206,64],sound
         assert not errors, errors
 
 

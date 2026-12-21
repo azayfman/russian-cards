@@ -324,6 +324,7 @@ for lesson, row in prompts.items():
 
 core = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']
 core += files('splash', ('.jpg',))
+core += files('vendor/ort', ('.mjs',))
 core += files('css', ('.css',)) + files('js', ('.js',)) + files('fonts', ('.woff2',)) + files('art', ('.webp',))
 core += [f for f in files('data', ('.json',)) if not f.endswith('assets.json')]
 themes = sorted(d for d in os.listdir('themes') if os.path.exists(f'themes/{d}/bg.webp') and os.path.exists(f'themes/{d}/depth.webp'))

@@ -1,3 +1,5 @@
+import { splitReading as sents } from './pronunciation.js';
+import { useNeural } from './neural.js';
 import { keypad, enterKey } from './keyboard.js';
 import { cardVersion, reference } from './data.js';
 import { checkSlot, progressSlot } from './progress-cache.js';
@@ -275,10 +277,11 @@ function schedRight(f, id) { const k = f + ':' + id, r = S.labSched && LB.due[k]
 async function dueItems(max, ls) { const out = [], only = ls && new Set(ls.map(n => 's' + n)); for (const k of shuffle(dueKeys())) { if (out.length >= max) break; if (only && !only.has(k.split(':')[0])) continue; const [f, id] = k.split(':'), d = await file(f), it = d && d.items.find(i => i[0] === id); if (it) out.push({ f, n: d.n, it, tag: d.tags[it[1]], due: true }); } return out; }
 
 // ---------------------------------------------------------------- listening: the text is spoken a sentence at a time
+let practice='natural';
 const SP = { tok: 0, on: false, part: false, i: 0, list: [], keys: [], turn: [], plays: 0 };
 // A sentence ends at . ! ? or … only where the next word starts a new one: «…», she said and a mid-sentence ellipsis stay whole.
-const sents = t => { const out = [], ws = String(t).trim().split(/\s+/); let cur = ''; ws.forEach((w, i) => { cur += (cur ? ' ' : '') + w; const nx = ws[i + 1]; if (/[.!?…]["»”)]*$/.test(w) && (nx == null || /^["«“(—–-]*[А-ЯЁA-Z0-9]/.test(nx))) { out.push(cur); cur = ''; } }); if (cur) out.push(cur); return out; };
-// A conversation is read by one voice, so each change of speaker gets a longer pause and a different pitch. turn: whose line a sentence belongs to (-1 for plain narration).
+const courseDeaf=()=>!S.native && noRuVoice();
+// Dialogue uses alternating voices and a longer pause between speakers. turn: whose line a sentence belongs to (-1 for plain narration).
 function spLoad(list, keys, turn) {
   spHalt(); list = list.filter(Boolean); if (!turn) { let k = -1; turn = list.map(t => { if (/^[—–]/.test(plain(t).trim())) k++; return k; }); }
   Object.assign(SP, { part: false, i: 0, list, keys: keys || [], turn, plays: 0, paid: false, started: false, heard: false, failed:false });      // heard: the voice has really spoken in this passage
@@ -294,7 +297,7 @@ function spJump(i) { const was = SP.on || SP.pend; spHalt(); SP.part = true; SP.
 document.addEventListener('visibilitychange', () => { if (document.hidden && SP.on) { spHalt(); spDraw(); } });      // the phone was locked or the app left: the play is paused, not lost
 // Once the answers are in, the passage can be heard as often as wanted. A listening exam has its own rule: two plays (or one), no pausing.
 const spLimit = () => !LS || LS.fin || (LS.mode === 'quick' && LS.cur && LS.cur.done) ? 0 : LS.ex ? LS.ex.plays || 0 : S.labPlays;
-// A play counts only once the voice has really started: a refused voice, or one that stays silent for five seconds, gives the play back.
+// A play counts only once the voice has really started: a refused voice, or a stalled download, gives the play back.
 function spRefund() {
   if (SP.paid) SP.plays=Math.max(0,SP.plays-1);
   SP.paid=false; SP.failed=true; SP.part=false; SP.i=0;
@@ -305,7 +308,7 @@ const completedPlays=()=>Math.max(0,SP.plays-Number(!!SP.paid));
 // Permission is per reading and cannot override the global preference.
 const privateReading=()=>!!LS?.own && !LS.remote;
 function blockedReading() {
-  if (!privateReading() || !noRuVoice(true)) return false;
+  if (!privateReading() || (S.native && useNeural()) || !noRuVoice(true)) return false;
   const msg='No on-device Russian voice';
   if ($('#lplt')) $('#lplt').textContent=msg;
   toast(msg,'Install a Russian voice or continue reading without audio.','info');
@@ -313,12 +316,20 @@ function blockedReading() {
 }
 async function spRun(from) {
   const tok = ++SP.tok; SP.on = true; SP.part = true; SP.started = false; wakeOn();      // the screen must not lock in the middle of a passage
-  setTimeout(() => { if (tok === SP.tok && SP.on && !SP.started) { spHalt(); spRefund(); spDraw(); } }, 5000);
+  setTimeout(() => { if (tok === SP.tok && SP.on && !SP.started) { spHalt(); spRefund(); spDraw(); } }, S.native ? (useNeural() ? 65000 : 18000) : 5000);
   for (let i = from; i < SP.list.length; i++) {
     SP.i = i; spDraw(); const t = SP.list[i], who = SP.turn[i], next = SP.turn[i + 1]; if (S.labSlow && LS && LS.ex && !LS.fin) LS.ex.slow = 1;      // an exam heard at the slower speed says so in its result
-    const ok=await speak(t, { force: true, tts: true, passage: true, localOnly:privateReading(), rate: S.labSlow ? .8 : 1, pitch: who >= 0 && who % 2 ? .8 : 1, alt: who >= 0 && who % 2 === 1, max: 5000 + t.length * 260, onstart: () => { if (tok === SP.tok) { SP.started=true; } } });
+    const mode=spLimit() || LS?.ex ? 'natural' : practice;
+    let began;
+    const ok=await speak(t, { force: true, tts: true, passage: true, wordByWord:mode==='words', dynamic:!!LS?.own,localOnly:privateReading(), rate: S.labSlow ? .8 : 1, pitch: who >= 0 && who % 2 ? .8 : 1, alt: who >= 0 && who % 2 === 1, max: 5000 + t.length * 260, onstart: () => { if (tok === SP.tok) { SP.started=true; began=Date.now(); spDraw(); } } });
     if (tok !== SP.tok) return;
     if (!ok) { spHalt(); spRefund(); spDraw(); return; }
+    if (mode==='shadow' && began) {
+      const label=$('#lplt');
+      if (label) label.textContent='Your turn · repeat aloud';
+      await new Promise(r=>setTimeout(r,clamp(Date.now()-began+700,1400,30000)));
+      if (tok!==SP.tok) return;
+    }
     await new Promise(r => setTimeout(r, next != null && next !== who ? 700 : 240)); if (tok !== SP.tok) return;
   }
   SP.on = false; SP.part = false; SP.i = 0; wakeOff();
@@ -336,7 +347,7 @@ function spToggle(auto) {
   if (SP.on) { if (spLimit() && SP.started) { toast('No pausing when plays are limited', 'As in the exam', 'info'); return; } spHalt(); sfx('tap'); if (!SP.started && SP.paid) { SP.plays = Math.max(0, SP.plays - 1); SP.paid = false; } return spDraw(); }      // a voice that never started can always be stopped, and costs no play
   if (!SP.list.length || blockedReading()) return;
   if (auto && (!SPOKE || spLimit())) return;      // the first play of a visit needs a tap, and a limited play is never spent for the reader
-  if (noRuVoice()) { if (LS?.ex?.lis && !LS.fin) LS.ex.hold=true; spDraw(); if (!auto) { toast('No Russian voice on this device', 'On an iPhone: Settings, Accessibility, Spoken Content, Voices', 'info'); sfx('err'); } return; }
+  if ((LS?.own ? !(S.native && useNeural()) && noRuVoice() : courseDeaf())) { if (LS?.ex?.lis && !LS.fin) LS.ex.hold=true; spDraw(); if (!auto) { toast('No Russian voice on this device', 'On an iPhone: Settings, Accessibility, Spoken Content, Voices', 'info'); sfx('err'); } return; }
   if (!SP.part) { const lim = spLimit(); if (lim && SP.plays >= lim) { toast(lim === 1 ? 'It plays once only' : 'Both plays are used', 'Answer from what you heard', 'info'); sfx('err'); return; } SP.plays++; SP.paid = true; SP.i = 0; }
   if (!auto) SPOKE = true; spRun(SP.i);
 }
@@ -346,7 +357,7 @@ async function spOnly(ix) {
   SP.failed=false;
   for (const i of ix) {
     SP.i=i; spDraw();
-    const t=SP.list[i], ok=await speak(t,{force:true,tts:true,passage:true,localOnly:privateReading(),
+    const t=SP.list[i], ok=await speak(t,{force:true,tts:true,passage:true,dynamic:!!LS?.own,localOnly:privateReading(),
       rate:S.labSlow ? .8 : 1, max:5000+t.length*260});
     if (tok!==SP.tok) return;
     if (!ok) { SP.failed=true; toast('No audio played','Check the selected voice or continue reading.','info'); break; }
@@ -363,14 +374,15 @@ function keepPlace(draw) {
 function spDraw() {
   const b = $('#lplb'); if (!b) return; const n = SP.list.length, lim = spLimit(), left = lim ? Math.max(0, lim - SP.plays) : 0, spent = !!lim && !SP.part && !left;
   b.innerHTML = SP.on && !lim ? ic('pause') : ic(SP.on ? 'volume' : 'play', 'fill'); b.setAttribute('aria-label', SP.on ? (lim ? 'Playing' : 'Pause') : 'Play'); b.disabled = spent;      // the pause glyph is two strokes, which a filled icon would not draw
-  $('#lplt').textContent = SP.on ? `Sentence ${SP.i + 1} of ${n}` : SP.part ? `Paused at sentence ${SP.i + 1} of ${n}` : SP.failed ? 'Audio stopped · tap to retry' : spent ? 'No plays left' : SP.plays ? 'Play it again' : 'Tap to listen';
+  $('#lplt').textContent = SP.on && !SP.started && useNeural() && S.native && LS?.own ? 'Preparing voice…' : SP.on ? `Sentence ${SP.i + 1} of ${n}` : SP.part ? `Paused at sentence ${SP.i + 1} of ${n}` : SP.failed ? 'Audio stopped · tap to retry' : spent ? 'No plays left' : SP.plays ? 'Play it again' : 'Tap to listen';
   $('#lpls').textContent = LS?.ex?.hold && !SP.on ? 'Clock paused until playback succeeds' : lim ? (left ? `${left} play${left > 1 ? 's' : ''} left` : SP.part ? 'This is the last play' : 'Answer from what you heard') : SP.plays ? `Played ${SP.plays} time${SP.plays > 1 ? 's' : ''}` : `${n} sentence${n > 1 ? 's' : ''}`;
   $('#lplf').style.width = (SP.on || SP.part ? (SP.i + (SP.on ? .5 : 0)) / Math.max(1, n) * 100 : 0) + '%';
   const k = $('#lplk'); if (k) k.disabled = SP.on || SP.part ? SP.i === 0 : !(SP.plays && !lim);      // idle after a play, Back replays the last sentence
   $$('.sn.sp', lbody).forEach(x => x.classList.remove('sp'));
   if ((SP.on || SP.part) && SP.keys[SP.i]) { const e = $(`.sn[data-s="${SP.keys[SP.i]}"]`, lbody); if (e) { e.classList.add('sp'); const a = e.getBoundingClientRect(), v = lbody.getBoundingClientRect(), pt = $('#ptext').getBoundingClientRect(); if (SP.on && !GLW && pt.bottom > v.top + 60 && pt.top < v.bottom - 60 && (a.top < v.top || a.bottom > v.bottom)) e.scrollIntoView({ block: 'nearest', behavior: noMotion() ? 'instant' : 'smooth' }); } }      // follow the voice only while the text itself is on screen
 }
-const playerH = mini => `<div class="lplayer${mini ? ' mini' : ''}"><button class="lplay" id="lplb" data-act="labPlay" aria-label="Play">${ic('play', 'fill')}</button><div class="lpinfo"><b id="lplt"></b><small id="lpls"></small><div class="lpbar"><i id="lplf"></i></div></div>${spLimit() ? '' : `<button class="ibtn" id="lplk" data-act="labPlayBack" aria-label="Back one sentence" disabled>${ic('undo')}</button>`}<button class="lpsp" id="lpsp" data-act="labSpeed" aria-label="${S.labSlow ? '0.8×' : '1×'} · Slower speech" aria-pressed="${!!S.labSlow}">${S.labSlow ? '0.8×' : '1×'}</button></div>`;
+const practiceH=()=>spLimit() || LS?.ex ? '' : `<div class="seg speech-practice" role="group" aria-label="Listening practice">${[['natural','Natural'],['words','Word by word'],['shadow','Repeat after']].map(([mode,label])=>`<button data-act="labPractice" data-k="${mode}" class="${practice===mode?'on':''}" aria-pressed="${practice===mode}">${label}</button>`).join('')}</div>`;
+const playerH = mini => `<div class="lplayer${mini ? ' mini' : ''}"><button class="lplay" id="lplb" data-act="labPlay" aria-label="Play">${ic('play', 'fill')}</button><div class="lpinfo"><b id="lplt"></b><small id="lpls"></small><div class="lpbar"><i id="lplf"></i></div></div>${spLimit() ? '' : `<button class="ibtn" id="lplk" data-act="labPlayBack" aria-label="Back one sentence" disabled>${ic('undo')}</button>`}<button class="lpsp" id="lpsp" data-act="labSpeed" aria-label="${S.labSlow ? '0.8×' : '1×'} · Slower speech" aria-pressed="${!!S.labSlow}">${S.labSlow ? '0.8×' : '1×'}</button></div>${practiceH()}`;
 
 // ---------------------------------------------------------------- the mock exam: what it is built from, and where an unfinished one is kept
 const LVK = LEVELS.map(l => l[0]);
@@ -535,7 +547,7 @@ function hearSheet(upd) {
   <div class="grp">${lvs.length > 1 ? seg('labLLevel', 'Level', esc(EAR_LV[lv[0]] || lv[2]), lvs.map(l => [l[0], l[1]])) : ''}${seg('labPlays', 'Plays', 'The exam plays a passage twice', [[0, 'Any number'], [2, 'Two'], [1, 'One']])}${tog('labSlow', 'Slower speech', 'About four fifths of the usual speed')}</div>
   ${lvs.length === 1 ? `<p class="note" style="margin:10px 4px 0">${esc(lvName(lvs[0][0]))} · ${esc(EAR_LV[lvs[0][0]] || '')}</p>` : ''}${un ? '<p class="note" style="margin:10px 4px 0">The mock listening exam is built from these passages: each one heard here is one fewer unheard for it.</p>' : ''}
   ${list.length ? `<div class="cta" style="margin:12px 0"><button class="btn p" data-act="labRead" data-next="1" data-kind="l"${un ? '' : ' disabled'}>${ic('play', 'fill')}${un ? 'Next unheard passage' : 'All heard'}</button>${again.length ? `<button class="btn s" data-act="labRead" data-f="${f}" data-id="${esc(again[0][0])}">Hear a missed one again · ${again.length}</button>` : ''}</div><div class="grp">${rows}</div>` : `<div class="empty"><h2>No passages here yet</h2></div>`}
-  ${noRuVoice() ? '<p class="note" style="margin:12px 4px 0">This device reports no Russian voice. On an iPhone it is added under Settings, Accessibility, Spoken Content, Voices.</p>' : compactOnly() ? '<p class="note" style="margin:12px 4px 0">Only a compact Russian voice is installed. An enhanced one sounds far more natural, and a second voice lets dialogues change speaker: on an iPhone, Settings, Accessibility, Spoken Content, Voices, Russian.</p>' : ''}`;
+  ${courseDeaf() ? '<p class="note" style="margin:12px 4px 0">This device reports no Russian voice. On an iPhone it is added under Settings, Accessibility, Spoken Content, Voices.</p>' : !S.native && compactOnly() ? '<p class="note" style="margin:12px 4px 0">Only a compact Russian voice is installed. An enhanced one sounds far more natural, and a second voice lets dialogues change speaker: on an iPhone, Settings, Accessibility, Spoken Content, Voices, Russian.</p>' : ''}`;
   upd ? sheetUpdate(html) : sheet(html, () => labHooks.refresh());
 }
 // Every Russian voice on the device is a small 'compact' one: the passages sound flat, and the reader may not know a better one can be added.
@@ -561,7 +573,7 @@ function examSheet(upd, lis) {
 }
 // The listening exam: the passages by ear, each played twice (or once) with no pausing, the text hidden until it is marked.
 function earSheet(upd) {
-  const sv = exSaved(true), plan = exPlan(true), deaf = noRuVoice(), top = plan ? exTop(plan.list) : 'x1', nq = plan ? exQs(plan.list) : 0, past = LB.ex.filter(isEar), twice = S.labExPlays !== 1;
+  const sv = exSaved(true), plan = exPlan(true), deaf = courseDeaf(), top = plan ? exTop(plan.list) : 'x1', nq = plan ? exQs(plan.list) : 0, past = LB.ex.filter(isEar), twice = S.labExPlays !== 1;
   const what = !plan ? 'There are no listening passages to build an exam from.' : `Put together from passages by ear ${plan.rep ? `you have not heard yet, with ${plan.rep} you heard longest ago where a level has run out` : 'you have not heard yet'}. Each one heard under Passages by ear is one fewer unheard here.`;
   const html = `${sheetHead('Mock listening exam', '')}<p class="note" style="margin:-6px 4px 12px">Passages by ear that climb from level 1 to level ${estName(top)}${nq ? `, ${plural(nq, 'question')}` : ''}. Read the questions, then listen: each passage plays ${twice ? 'twice' : 'once'} with no pausing, and its text stays hidden. No marking until the end. The timer begins after the first successful playback.</p>${formatNote(sv)}
   ${plan && top !== 'x3' ? `<p class="note" style="margin:-4px 4px 12px">No listening passages are written above level ${estName(top)} yet, so ${estName(top)} is the highest level this exam can show.</p>` : ''}
@@ -739,7 +751,7 @@ function ownSheet() {
     <textarea class="ownt ru" id="ownt" lang="ru" rows="6" maxlength="6000" ${TIN} placeholder="Вставьте текст сюда" aria-label="Your text">${esc(t)}</textarea>
     <label class="own-choice"><input type="checkbox" id="ownKeep"><span>Remember this text on this device<small>${t?'Reading without this option removes the saved copy.':'Leave off to read without saving.'}</small></span></label>
     ${S.localVoiceOnly?'':`<label class="own-choice"><input type="checkbox" id="ownRemote"><span>Allow network speech for this reading<small>The voice provider may receive what you play. This resets with each text.</small></span></label>`}
-    <p class="note">On-device speech · ${esc(voiceInfo(true))}</p>
+    <p class="note">On-device speech · ${esc(S.native && useNeural() ? 'Denis' : voiceInfo(true))}</p>
     <div class="cta" style="margin:12px 0"><button class="btn p" data-act="labOwnGo">${ic('book')}Read it</button>
     ${t?'<button class="btn s" data-act="labOwnClear">Forget saved text</button>':''}</div>`,()=>labHooks.refresh());
 }
@@ -865,7 +877,7 @@ function showFill(same) {
   const s = LS, typed = same && $('#ltin') ? $('#ltin').value : ''; clearTimeout(s.timer); s.go = null; head(); if (s.pos >= s.q.length) return finish();
   const x = s.q[s.pos], it = x.it, old = same && s.cur;
   const key=tk(x.n,x.tag[0]), prior=stage(key), level=old?old.level:(s.opts.adaptive||S.labInput==='adaptive')?prior[0]:0;
-  const noDict = level===5 && S.labDict === false, deaf = level===5 && (noDict || noRuVoice() || old?.fallback), whole=level>=5 && !deaf;      // no Russian voice, or dictation switched off: level 5 is asked as a gap, and the level is not lost for it
+  const noDict = level===5 && S.labDict === false, deaf = level===5 && (noDict || courseDeaf() || old?.fallback), whole=level>=5 && !deaf;      // no Russian voice, or dictation switched off: level 5 is asked as a gap, and the level is not lost for it
   // What settles the answer must stay on screen. A meaning hint (English, a number, an arrow) is always shown; an aspect or motion pair
   // keeps its English, since both members often fit the grammar; levels 3 and 4 keep the English, 3 also the dictionary form.
   const hk = hintKind(it[4]), hint = !!it[4] && !whole && (hk==='mean' || (level ? level===3 : S.labHint)), en = !whole && (level ? level!==2 || hk==='pair' : S.labEn==='always' || hk==='pair');
@@ -976,7 +988,7 @@ async function startQuick0(current, o = {}) { fixSet(); LOADERR = false;
   if (!current()) return;
   if (q.length) beginStep(o.today, q.map(itemId));
   if (!q.length) return toast('Couldn’t resume this step', 'Reconnect or start a new plan', 'info');
-  const deaf = !!o.hear && noRuVoice(); if (deaf) setTimeout(() => toast('No Russian voice on this device', 'These texts are shown to read instead', 'info'), 700);      // nothing could be heard, so nothing is counted as listening
+  const deaf = !!o.hear && courseDeaf(); if (deaf) setTimeout(() => toast('No Russian voice on this device', 'These texts are shown to read instead', 'info'), 700);      // nothing could be heard, so nothing is counted as listening
   closeSheets(); openSes('quick', { q, total: q.length, opts: o, hear: !!o.hear && !deaf, redraw: () => { if (LS.cur && !LS.cur.done) showQuick(true); } }); if (LS_NOTE) setTimeout(() => toast('Second lap', LS_NOTE, 'repeat'), 700); showQuick();
 }
 const choicesH = (texts, qi, sel, struck) => `<div class="opts rdo">${texts.map((t, i) => `<div class="optw${struck && struck.has(i) ? ' struck' : ''}"><button class="opt${sel === i ? ' sel' : ''}" data-act="labPick" data-i="${i}"${qi != null ? ` data-q="${qi}"` : ''} aria-pressed="${sel === i}"><kbd>${'ABCD'[i]}</kbd><span>${esc(t)}</span></button>${S.labStrike ? `<button class="xbtn" data-act="labStrike" data-i="${i}"${qi != null ? ` data-q="${qi}"` : ''} aria-label="Cross out choice ${'ABCD'[i]}" aria-pressed="${!!(struck && struck.has(i))}">${ic('x')}</button>` : ''}</div>`).join('')}</div>`;
@@ -1094,7 +1106,7 @@ async function exBuild(saved, lis, current) {
 }
 async function startExam0(current, resume, lis) { fixSet(); LOADERR = false; lis = !!lis;
   const saved = exSaved(lis); if (resume && !saved) return; if (!resume && saved) return examSheet(true, lis);      // never start a second exam over one that is under way
-  if (lis && noRuVoice()) { toast('No Russian voice on this device', 'On an iPhone: Settings, Accessibility, Spoken Content, Voices', 'info'); sfx('err'); return; }      // nothing could be heard
+  if (lis && courseDeaf()) { toast('No Russian voice on this device', 'On an iPhone: Settings, Accessibility, Spoken Content, Voices', 'info'); sfx('err'); return; }      // nothing could be heard
   const ex = await exBuild(resume ? saved : null, lis, current);
   if (!current()) return;
   if (!ex) { if (resume && !LOADERR) exDrop(lis); toast(LOADERR ? 'Couldn’t load the exam' : resume ? 'That exam can no longer be picked up' : 'No exam could be put together', LOADERR ? 'Check the connection and try again' : resume ? 'Its passages have changed since' : '', 'info'); sfx('err'); if ($('#spc .exgo')) examSheet(true, lis); return; }
@@ -1269,7 +1281,7 @@ function showPass() {
   lbody.innerHTML = `<div class="pass f${S.labFont}">${readingNav(s)}<div class="pl"><div class="phead"><div><span class="pchip">${esc(P.g)}</span><span class="pchip">${passTag(s)}</span></div>${hid ? '<h2>Listen, then answer</h2>' : `<h2 class="ru${canGloss ? ' gl' : ''}">${wordsH(P.t, canGloss && P.gl)}</h2>`}${s.fin && s.en ? `<div class="pte">${esc(P.te)}</div>` : ''}</div>
   ${s.fin && !s.own ? `<div class="panel pscore"><b>${best} of ${n}</b><div><span>best answers${s.secs && !s.ex ? ' · ' + fmtSec(s.secs) : ''}</span><div class="lsplit"><i class="ok" style="flex:${cnt[0]}"></i><i class="mid" style="flex:${cnt[1]}"></i><i class="no" style="flex:${cnt[2]}"></i><i class="x" style="flex:${cnt[3]}"></i></div><small>${[cnt[1] && cnt[1] + ' partial', cnt[2] && cnt[2] + ' tempting', cnt[3] && cnt[3] + ' ruled out', blank && blank + ' not answered'].filter(Boolean).join(' · ') || 'Every choice was the best one'}</small></div></div>${P.en && P.en.length ? `<div class="lren"><button class="chip" data-act="labRen">${ic('text')}${s.listen ? 'Sum it up in English' : 'Put it into English'}</button></div>` : ''}` : ''}
   ${hid ? `${playerH()}<p class="note pnote">${s.ex ? 'The text appears once the exam is marked.' : 'The text appears once you submit your answers.'}</p>` : `${s.fin && (!s.ex || s.ex.lis) ? playerH(true) : ''}<div class="ptext ru${canGloss ? ' gl' : ''}" id="ptext">${P.ru.map((p, pi) => `<p>${p.map((t, si) => `<span class="sn" data-s="${pi}.${si}">${wordsH(t, canGloss && glAt(P, pi, si))}</span>`).join(' ')}</p>${s.fin && s.en ? `<p class="pen">${esc(P.en[pi])}</p>` : ''}`).join('')}</div>`}
-  ${s.own ? `<p class="note pnote">${s.remote?'Network voice allowed for this reading':'On-device speech only'} · ${esc(voiceInfo(!s.remote))}</p>` : ''}
+  ${s.own ? `<p class="note pnote">${s.remote?'Network voice allowed for this reading':'On-device speech only'} · ${esc(S.native && useNeural() ? 'Denis' : voiceInfo(!s.remote))}</p>` : ''}
   ${canGloss ? `<p class="note pnote">Tap any word to see what it means.</p>` : ''}</div>${s.own ? '' : `<div class="pqs"><h2 class="sec"><span>${s.fin ? 'Your answers' : 'Questions'}</span></h2>${P.q.map(qBlock).join('')}</div>`}</div>`;
   passFoot(); spDraw();
 }
@@ -1426,6 +1438,15 @@ export const LAB_ACT = {
   labExEnd() { closeSheets(); exAsk(); }, labExFirst() { closeModal(); closeSheets(); const s = LS; if (!s || !s.ex || s.fin) return; const i = s.ex.parts.findIndex(p => p.pick.some(x => x == null)); if (i >= 0) { sfx('tap'); exGo(i, s.ex.parts[i].pick.findIndex(x => x == null)); } }, labExDone() { exEnd(false); }, labExStay() { closeModal(); sfx('tap'); },
   labExRes() { if (LS && LS.ex && LS.fin) { sfx('tap'); showExRes(); } }, labExOpen(el) { const s = LS; if (s && s.ex && s.fin) { sfx('open'); s.ex.view = 'rev'; exGo(clamp(+el.dataset.i | 0, 0, s.ex.parts.length - 1)); } },
   labPlay() { spToggle(); }, labPlayBack() { if (SP.on || SP.part) { if (SP.i > 0) { sfx('tap'); spJump(SP.i - 1); } } else if (SP.plays && !spLimit() && SP.list.length) { sfx('tap'); spOnly([SP.list.length - 1]); } },
+  labPractice(el) {
+    if (spLimit() || LS?.ex) return;
+    practice=el.dataset.k;
+    for (const btn of el.parentNode.querySelectorAll('button')) {
+      btn.classList.toggle('on',btn===el);
+      btn.setAttribute('aria-pressed',String(btn===el));
+    }
+    if (SP.on) spJump(SP.i);
+  },
   labSpeed() { setS('labSlow', !S.labSlow); sfx(S.labSlow ? 'on' : 'off'); hap(); const b = $('#lpsp'); if (b) { b.textContent = S.labSlow ? '0.8×' : '1×'; b.setAttribute('aria-pressed', !!S.labSlow); b.setAttribute('aria-label', b.textContent+' · Slower speech'); } if (SP.on && !spLimit()) spJump(SP.i); },      // under a limit the new speed starts with the next sentence
   labWipe(el) { confirmTap(el, () => { labReset(); closeSheets(); toast('Texts progress reset', '', 'check'); labHooks.refresh(); }, 'erase it'); },      // ui.js's arm-then-confirm: a quick double tap does not erase
   labQuit() {
@@ -1503,7 +1524,7 @@ export async function labToday(lessons = null) {
   fixSet(); if (!(await labIndex()).ok) return null;
   const selected = k => lessons ? lessonKeys(k).filter(n=>lessons.includes(n)) : scopeLessons(k);
   const sl = selected('s'), ql = selected('q'), next = (kind, keys) => { for (const k of keys) { const u = (IX[kind][k] || []).find(p => !LB.pass[kind + k + ':' + p[0]]); if (u) return { f: kind + k, id: u[0], words: u[5], nq: u[4] }; } return null; };
-  return { sent: sl.reduce((a, n) => a + sTotal(n), 0), due: dueKeys().filter(k=>!lessons || sl.includes(parseInt(k.slice(1)))).length, weak: weakTags(sl).slice(0, 3).map(t => t.title), quick: ql.reduce((a, n) => a + (IX.q[n] || 0), 0), canHear: !noRuVoice(), pass: next('p', selected('p').map(String)), hear: noRuVoice() || lessons || S.todayScope!=='mixed' ? null : next('l', [S.labLLevel, ...LVK]) };      // no listening step on a device that cannot speak Russian
+  return { sent: sl.reduce((a, n) => a + sTotal(n), 0), due: dueKeys().filter(k=>!lessons || sl.includes(parseInt(k.slice(1)))).length, weak: weakTags(sl).slice(0, 3).map(t => t.title), quick: ql.reduce((a, n) => a + (IX.q[n] || 0), 0), canHear: !courseDeaf(), pass: next('p', selected('p').map(String)), hear: courseDeaf() || lessons || S.todayScope!=='mixed' ? null : next('l', [S.labLLevel, ...LVK]) };      // no listening step on a device that cannot speak Russian
 }
 export function labStart(kind, o = {}) {
   if (kind === 'fill') startFill({ count: o.n, lessons:o.lessons, today: o.step }); else if (kind === 'quick' || kind === 'hearq') startQuick({ count: o.n, lessons:o.lessons, hear: kind === 'hearq', today: o.step }); else if (kind === 'deep' || kind === 'hear') startDeep(o.f, o.id, kind === 'hear', o.step);

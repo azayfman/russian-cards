@@ -3,3 +3,10 @@
 *.png binary
 *.mp3 binary
 *.woff2 binary
+
+*.wasm binary
+*.onnx binary
+*.bin binary
+
+# Keep upstream ONNX Runtime modules byte-identical for pinned hashes.
+vendor/ort/*.mjs -text -whitespace linguist-vendored

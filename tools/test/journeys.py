@@ -198,8 +198,42 @@ def speech(browser,url):
         return 'Cue at two speeds, '+source+', replay, discard, privacy, Speak retake, skip and grading'
 
 
+def voice_pack(browser,url):
+    with profile(browser,url,no_voice=True) as pg:
+        tab(pg,'set')
+        pg.locator('#setq').fill('Denis')
+        def control(action):
+            pg.locator(f'[data-act=voicePack][data-do={action}]').click()
+        # Reject a partial response. No installation flag or leftover cache.
+        pg.route('**/voice/denis.onnx',lambda route:route.fulfill(body=b'partial'),times=1)
+        control('install')
+        until(pg,"document.querySelector('.voice-pack').innerText.includes('failed')")
+        assert not pg.evaluate("async()=> (await caches.keys()).some(k=>k.startsWith('rc-voice-'))")
+        pg.locator('[data-act=voicePack][data-do=install]').press('Enter')
+        until(pg,"document.querySelector('.voice-pack [data-do=test]')",timeout=60000)
+        control('off')
+        assert pg.locator('.voice-pack [data-do=on]').is_visible()
+        control('on')
+        # Abort cold synthesis and ensure a new play gets its own samples.
+        control('test')
+        control('off')
+        control('on')
+        control('test')
+        until(pg,"document.querySelector('.voice-pack').innerText.includes('played offline')",timeout=80000)
+        assert inspect(pg,'''const a=await import('./js/audio.js');
+          const opts={force:true,passage:true,localOnly:true,dynamic:true};
+          const interrupted=a.speak('Мы идём в школу.',opts);
+          const next=a.speak('До́брое у́тро.',opts);
+          return !await interrupted && await next''')
+        control('remove')
+        until(pg,"document.querySelector('.voice-pack [data-do=install]')")
+        assert not pg.evaluate("async()=> (await caches.keys()).some(k=>k.startsWith('rc-voice-'))")
+        return 'Verified voice install, Web Audio sample, cancellation, replacement and removal'
+
+
 def voice_fallback(browser,url):
     with profile(browser,url,no_voice=True) as pg:
+        inspect(pg,'S.native=false')  # Explicit device-only mode with no Russian voice.
         open_reply(pg)
         pg.locator('[data-act=replyCue][data-k=scenario]').click()
         until(pg,"document.querySelector('[data-k=scenario]')?.getAttribute('aria-pressed')==='true'")
@@ -926,11 +960,17 @@ def music(browser, url):
         assert inspect(pg,'''const a=await import('./js/audio.js');
           if (S.musicMode || !S.sfx || !S.native || S.hfControls) return false;
           const tones=soundLog.tones;
+          const v=await import('./js/neural.js');
+          await v.installVoice();
+          if (!v.useNeural() || !await a.speak('Вчера́ шёл снег.',{force:true,passage:true,dynamic:true,localOnly:true})) return false;
+          await v.setVoiceMode('remove');
           for (const [text,opts] of [['а́вгуст',{force:true}],['дублёнка',{}],
-              ['я живу́',{force:true,rate:.65}],['sheepskin coat',{force:true,lang:'en-US'}]]) {
+              ['я живу́',{force:true,rate:.65}],
+              [Object.keys((await d.getJSON('data/readings.json')).lines).find(line=>line.length>18 && line.length<32),{force:true,passage:true}],
+              ['sheepskin coat',{force:true,lang:'en-US'}]]) {
             if (!await a.speak(text,{...opts,onstart(){a.sfx('good')}})) return false;
           }
-          return soundLog.tones>tones && soundLog.played>=4''')
+          return soundLog.tones>tones && soundLog.played>=6''')
         assert pg.evaluate('''soundLog.contexts.length===1 && !soundLog.utterances.length &&
           !soundLog.elements && !soundLog.keys.length'''),pg.evaluate('soundLog')
         # A background tab can batch its timeupdate events. Any actual pause
@@ -1279,6 +1319,10 @@ def news(browser,url):
         tap('language')
         assert 'received' in pg.locator('.ns-en').inner_text()
         tap('language')
+        for mode in ('words','shadow','slow'):
+            tap(mode)
+            assert pg.locator(f'.ns-tools [data-do={mode}]').get_attribute('aria-pressed')=='true'
+        tap('slow')
         tap('blind')
         assert not pg.locator('.ns-text').count()
         tap('next')
@@ -1379,7 +1423,7 @@ def main():
         model_controls, answers, find_course, card_list, personal_cards,
         sync_devices, recovery_buttons, paintings, launch_rotation, examples,
         setup, slow_start, reply_recovery, translation, forward_mock,
-        failed_recording, speech, music, voice_fallback, review,
+        failed_recording, speech, music, voice_fallback, voice_pack, review,
         recorded_test, comparison,
     )
     if args.only and set(args.only)-{x.__name__ for x in cases}:

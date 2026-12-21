@@ -186,6 +186,14 @@ assert.ok(a.hasNative('все') && !a.hasNative('всё') && a.hasWordAudio('в�
 assert.deepEqual(d.speechClip('я живу'),d.speechClip('я живу́'));
 assert.equal(d.speechClip('я узнаю'),null,'An ambiguous stress must not select an arbitrary clip');
 assert.notDeepEqual(d.speechClip('я узнаю́'),d.speechClip('я узна́ю'));
+const sentence='У Ни́ны две сестры́.';
+await d.loadReadings();
+const course=d.readingClip(sentence);
+assert.ok(d.lessonAudio([18]).includes(course.url));
+assert.equal(await a.speak(sentence,{force:true,passage:true,tts:true}),true);
+assert.deepEqual(decodes.at(-1),disk(course.url).subarray(course.start,course.end));
+assert.equal(await a.speak(sentence,{force:true,recordingsOnly:true}),false);
+assert.deepEqual(voices,[]);
 assert.equal(await a.speak('всё',{recordingsOnly:true}),false);
 assert.equal(await a.speak('все',{recordingsOnly:true}),true);
 assert.equal(await a.speak('sheepskin coat',{lang:'en-US'}),true);

@@ -80,7 +80,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_error(404)
         if p.is_dir() and p != base:
             return self.send_error(404)
-        if p != base and p.suffix.lower() not in ('.html','.js','.json','.webmanifest','.css','.woff2','.mp3','.webp','.png','.svg','.jpg','.ico','.ttf'):
+        if p != base and p.suffix.lower() not in ('.html','.js','.json','.webmanifest','.css','.woff2','.mp3','.webp','.png','.svg','.jpg','.ico','.ttf','.wasm','.mjs','.onnx','.bin'):
             return self.send_error(404)
         return super().send_head()
 

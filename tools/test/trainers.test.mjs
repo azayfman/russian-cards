@@ -105,6 +105,10 @@ const on = (m, x) => { session.startSession(m, null, { lesson: x.n }); session.M
   eq(dr.tilesOf('Он из Москвы́, а я из Ки́ева.'), ['он', 'из', 'Москвы́', 'а', 'я', 'из', 'Ки́ева']); eq(dr.tilesOf('МЧС сообща́ет, что пострада́вших нет.')[0], 'МЧС'); eq(dr.tilesOf('Москва́ — столи́ца Росси́и.'), ['Москва́', 'столи́ца', 'Росси́и']);
   eq(dr.tilesOf('Он вошёл в ко́мнату и сказа́л: «С Но́вым го́дом!»').slice(-4), ['сказа́л', 'с', 'Но́вым', 'го́дом']); ok(!dr.tilesOf('Э́то моя́ семья́: ма́ма, па́па.').some(t => /:/.test(t)), 'no colon on a tile'); }
 
+// Grading and failure paths below use the synchronous speechSynthesis stub.
+// Real sentence audio is exercised in audio-mixing and the browser journeys.
+const savedNative=S.native;
+S.native=false;
 // ----- dictation, written (drills-sentences#3, #4, c-sentences#3, #v1)
 { const s = (await dr.prepSentences()).find(x => /Мой де́душка живёт в дере́вне/.test(x.ru)), c = { id: 's:6:1', t: 's', n: 6, ru: s.ru, en: s.en, s };
   on('dictation', c); await new Promise(r=>setTimeout(r,0)); ok(cur().kind === 'dict', 'dictation is typed'); node('#tin').value = 'мой дедушка живет в деревне'; cur().check(false); ok(session.SES.right === 1, 'stress, ё, capitals and the full stop do not count'); close();
@@ -142,6 +146,7 @@ const on = (m, x) => { session.startSession(m, null, { lesson: x.n }); session.M
   ok(cur().heard && session.SES.wrong===1, 'a deliberate skip after playback is a miss'); close();
 }
 
+S.native=savedNative;
 // ----- examples on cards (c-examples-a#6, #v1, c-examples-c#v1, c-examples-d#2, c-examples-e#v1, bh-drills-b#6, #v2, browse#9, custom-cards#11)
 { const has = vocab.filter(c => hooks.exampleFor(c)).length; ok(has >= 1252, 'cards with an example: ' + has);
   const exOf = c => hooks.exampleFor(c);

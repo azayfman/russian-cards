@@ -40,6 +40,7 @@ if (!arg.has('--no-build')) {
   const files = (d, exts) => { const out = []; const walk = p => { if (!existsSync(p)) return; for (const n of readdirSync(p).sort()) { const q = join(p, n); if (statSync(q).isDirectory()) walk(q); else if (exts.some(e => n.toLowerCase().endsWith(e))) out.push(relative(root, q).replace(/\\/g, '/')); } }; walk(join(root, d)); return out.sort(); };
   const sha = f => createHash('sha256').update(readFileSync(join(root, f))).digest('hex').slice(0, 16);
   let core = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', ...files('splash', ['.jpg']), ...files('css', ['.css']), ...files('js', ['.js']), ...files('fonts', ['.woff2']), ...files('art', ['.webp'])];
+  core = core.concat(files('vendor/ort', ['.mjs']));
   core = core.concat(files('data', ['.json']).filter(f => !f.endsWith('assets.json')));
   const themes = readdirSync(join(root, 'themes')).filter(d => existsSync(join(root, 'themes', d, 'bg.webp')) && existsSync(join(root, 'themes', d, 'depth.webp'))).sort();
   const lazy = themes.flatMap(d => ['thumb', 'bg', 'depth'].map(n => `themes/${d}/${n}.webp`)).concat(files('audio', ['.mp3']));

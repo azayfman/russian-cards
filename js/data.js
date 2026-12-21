@@ -62,7 +62,24 @@ export function loadAudioIndex() {
 
 // Start both downloads alongside device recovery. Only index cards after
 // recovery, since indexing also includes the learner’s saved cards.
+let readings, loadingReadings;
+export function loadReadings() {
+  if (readings) return Promise.resolve(true);
+  return loadingReadings ||= getJSON('data/readings.json',10000).then(index=>{
+    if (index?.lines && index.lessons && Array.isArray(index.packs)) readings=index;
+    return !!readings;
+  }).catch(()=>false).finally(()=>{ loadingReadings=null; });
+}
+const readingPath=i=>'audio/reading/'+readings.packs[i]+'.mp3';
+export function readingClip(line) {
+  const key=String(line).normalize('NFC').trim().replace(/\s+/g,' ');
+  const entry=readings?.lines[key];
+  if (!Array.isArray(entry)) return null;
+  const [i,start,end]=entry;
+  return {url:readingPath(i),start,end};
+}
 export function courseFiles() {
+  loadReadings();
   loadAudioIndex();
   return getJSON('data/course.json');
 }
@@ -282,6 +299,7 @@ export function lessonAudio(lessons) {
   const files = new Set();
   // The alphabet is available in every lesson.
   for (const n of [0, ...lessons]) {
+    for (const i of readings?.lessons[n] || []) files.add(readingPath(i));
     const index = speechIndex?.lessons?.[n];
     if (!index) continue;
     for (const id of index.native) files.add('audio/w/' + id + '.mp3');
