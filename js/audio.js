@@ -4,7 +4,8 @@ import { S } from './store.js';
 import { clamp, rnd, sayEn, markedSpeech, recKeys, wait, $, mixAudioSession } from './util.js';
 import { prepareRussian } from './pronunciation.js';
 import { voiceChunks } from './phonetics.js';
-import { useNeural, voiceReady, renderVoice, cancelSynthesis } from './neural.js';
+import { chooseVoice } from './voice-choice.js';
+import { enabledVoices, useNeural, voiceReady, renderVoice, cancelSynthesis } from './neural.js';
 import * as DATA from './data.js';
 
 let AC = null, comp = null, sfxBus = null, ambBus = null, revBus = null, speechBus = null, noiseBuf = null, brownBuf = null;
@@ -452,7 +453,7 @@ async function savedClip(url) {
 async function practiceWords(text,o) {
   const words=prepareRussian(text).match(/[а-яё́a-z]+(?:-[а-яё́a-z]+)*/giu) || [];
   for (const [i,word] of words.entries()) {
-    const job=speak(word,{...o,wordByWord:false,passage:false,tts:false,dynamic:true,
+    const job=speak(word,{...o,wordByWord:false,voiceText:text,passage:false,tts:false,dynamic:true,
       rate:(o.rate||1)*.83,onstart:()=>{if (!i) o.onstart?.();o.onword?.(i);}});
     const serial=playbackSerial();
     if (!await job) return false;
@@ -499,10 +500,11 @@ export async function speak(text, o = {}) {
     pendingClip=tok;
     try {
       await voiceReady;
+      const voice=typeof o.neural==='string' ? o.neural : chooseVoice(o.voiceText || t,enabledVoices());
       if (S.native && !o.neural && !o.dynamic) {
         await DATA.loadReadings();
         const found=DATA.readingClip(text);
-        if (found) {
+        if (found && (!voice || found.voice===voice)) {
           // A saved course with just one lesson downloaded can still read
           // other lessons offline. Only switch before a clip has started.
           const saved=navigator.onLine!==false || await savedClip(found.url);
@@ -510,8 +512,8 @@ export async function speak(text, o = {}) {
         }
       }
       if (tok!==speakTok || document.hidden || recording || sessionInterrupted()) return false;
-      if (!clips && (o.neural || useNeural())) {
-        return await playGenerated(prepareRussian(t,true),o,tok);
+      if (!clips && voice) {
+        return await playGenerated(prepareRussian(t,true),o,tok,voice);
       }
     } catch { return false; }
     finally { if (pendingClip===tok) pendingClip=0; idle(); }
@@ -583,17 +585,17 @@ export function stretchVoice(ctx, buf, rate) {
   }
   return result;
 }
-async function playGenerated(text,o,tok) {
+async function playGenerated(text,o,tok,voice) {
   const phrases=voiceChunks(text);
   if (!phrases.length) return false;
   const rate=clamp((o.rate || 1)*S.rate,.55,1.5);
-  let job=renderVoice(phrases[0],rate);
+  let job=renderVoice(phrases[0],rate,voice);
   for (let i=0;i<phrases.length;i++) {
     pendingClip=tok;
     const pcm=await job;
     if (tok!==speakTok || !pcm || document.hidden || recording || sessionInterrupted()) return false;
     // Generate at most one phrase ahead, including for a long pasted article.
-    if (i+1<phrases.length) job=renderVoice(phrases[i+1],rate);
+    if (i+1<phrases.length) job=renderVoice(phrases[i+1],rate,voice);
     if (!await playRec({pcm},1,i ? null : o.onstart,tok) || tok!==speakTok) {
       if (tok===speakTok) cancelSynthesis();
       return false;

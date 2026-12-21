@@ -75,8 +75,8 @@ export function readingClip(line) {
   const key=String(line).normalize('NFC').trim().replace(/\s+/g,' ');
   const entry=readings?.lines[key];
   if (!Array.isArray(entry)) return null;
-  const [i,start,end]=entry;
-  return {url:readingPath(i),start,end};
+  const [i,start,end,voice='denis']=entry;
+  return {url:readingPath(i),start,end,voice};
 }
 export function courseFiles() {
   loadReadings();

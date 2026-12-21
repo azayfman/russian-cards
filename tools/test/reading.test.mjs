@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { prepareRussian, splitReading } from '../../js/pronunciation.js';
 import { phoneIds, voiceChunks } from '../../js/phonetics.js';
+import { voiceIds, chooseVoice, speakerCue } from '../../js/voice-choice.js';
 import { voiceFiles } from '../../js/voice-files.js';
 import { loadReadings, readingClip, lessonAudio } from '../../js/data.js';
 
@@ -17,6 +18,18 @@ for (const [path,size,digest] of voiceFiles) {
   assert.equal(file.length,size);
   assert.equal(sha(file),digest);
 }
+assert.deepEqual(voiceFiles.filter(([path])=>path.endsWith('.onnx')).map(([path])=>path),voiceIds.map(id=>'voice/'+id+'.onnx'));
+for (const line of ['Она́ ушла.', '«ОНА!»', 'Я очень рада, что он дома.', 'Я не была дома.', 'Я пришла.']) assert.equal(speakerCue(line),'f',line);
+for (const line of ['Он здесь.', 'Я пошёл в парк.', 'Я учился, когда она пришла.']) assert.equal(speakerCue(line),'m',line);
+for (const line of ['Я дома.', 'Они и её кот.', 'Он и она.', 'Зона, окно и закон.', 'Оно было здесь.']) assert.equal(speakerCue(line),null,line);
+assert.equal(chooseVoice('Я дома.',[]),undefined);
+assert.equal(chooseVoice('Она дома.',['denis']), 'denis');
+assert.equal(chooseVoice('Она дома.',voiceIds,()=>0),'irina');
+assert.equal(chooseVoice('Она́ дома.',voiceIds,()=>.99),'irina');
+assert.equal(chooseVoice('Она читает.',voiceIds,()=>.99),'natasha');
+assert.equal(chooseVoice('Он читает.',voiceIds,()=>.99),'ruslan');
+assert.equal(chooseVoice('Она читает.',['dmitri','denis'],()=>0),'dmitri');
+for (const [i,id] of voiceIds.entries()) assert.equal(chooseVoice('Привет '+i,voiceIds,()=>i/voiceIds.length),id);
 const dict=JSON.parse(gunzipSync(disk('voice/ru.bin')));
 const ids=text=>phoneIds(prepareRussian(text,true),dict);
 assert.ok(Object.keys(dict.words).length>350000);
@@ -50,6 +63,7 @@ const lessons=new Map();
 for (const row of lines) {
   const clip=readingClip(row.text);
   assert.ok(clip,row.text);
+  assert.equal(clip.voice,row.alt?'dmitri':'denis');
   assert.ok(!/\d/.test(row.line),row.line);
   for (const n of row.lessons) {
     if (!lessons.has(n)) lessons.set(n,new Set(lessonAudio([n])));

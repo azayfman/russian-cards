@@ -127,6 +127,7 @@ export function recKeys(text, has) {
 
 // ----- icons (24×24 stroke paths)
 const IP = {
+  external: 'M13 4h7v7M20 4 9 15M10 5H4v15h15v-6',
   home: 'M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10', cards: 'M4 8h12v12H4zM8 8V4h12v12h-4', chart: 'M5 20V11M12 20V4M19 20v-7M2 20h20',
   flame: 'M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-9z', play: 'M7 4v16l13-8z', check: 'M5 12.5 10 17 19 7', x: 'M6 6l12 12M18 6 6 18',
   undo: 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3', star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',

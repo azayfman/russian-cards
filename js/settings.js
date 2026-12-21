@@ -11,6 +11,7 @@ import { numKinds } from './drills.js';
 import { labRows } from './lab.js';
 import { iconRow } from './appicon.js';
 import { ALL_LESSONS, lessonLabel, lessonName, isCustom, audioCount, AUDIO, deckCards } from './data.js';
+import { voiceIds, speakers } from './voice-choice.js';
 import { voiceState, voiceSize } from './neural.js';
 import { offlineRow, mediaSettings } from './offline-ui.js';
 
@@ -50,25 +51,25 @@ export function recoverySheet() {
     <div class="frow"><button class="btn s" data-act="import">Import</button><button class="btn p" data-act="export">Export backup</button></div>`,
     null,{push:true});
 }
-function voicePackRow() {
-  const {available,message,installed,enabled,busy,progress}=voiceState();
-  const action=(id,label)=>`<button class="btn s sm" data-act="voicePack" data-do="${id}">${label}</button>`;
+function voicePackRow(id) {
+  const {name,gender}=speakers[id];
+  const {available,message,installed,enabled,busy,progress,locked}=voiceState(id);
+  const action=(mode,label)=>`<button class="btn s sm" data-act="voicePack" data-voice="${id}" data-do="${mode}"${locked && !busy?' disabled':''}>${label}</button>`;
   const status=!available ? 'This browser cannot run the voice.' : busy ? `Downloading and checking · ${progress}%` :
-    message || (installed ? enabled ? (S.native ? 'Ready offline' : 'Turn on Course audio first to use Denis') : 'Saved · off' :
-    'Download once on Wi-Fi. The first play takes longer. Generation can be slow in Firefox.');
-  return `<div class="row voice-pack"><span>Denis · offline Russian voice
-    <small>For News, pasted text and missing course audio. Speech stays on this device and mixes with music where supported.</small>
+    message || (installed ? enabled ? (S.native ? 'Ready offline' : 'Enable Course audio first to use this voice') : 'Saved · off' : '');
+  return `<div class="row voice-pack" data-voice="${id}"><span>${name} · ${gender==='f'?'Female':'Male'}
     <small role="status">${esc(status)}</small>
     <span class="voice-actions">${!available ? '' : busy ? action('cancel','Cancel') :
       installed ? action('test','Play sample')+action(enabled?'off':'on',enabled?'Turn off':'Turn on')+action('remove','Remove') :
-      action('install','Download · '+voiceSize)}</span></span></div>`;
+      action('install','Download · '+voiceSize(id))}</span></span></div>`;
 }
-document.addEventListener('rc-voice',()=>{
+document.addEventListener('rc-voice',event=>{
   for (const row of document.querySelectorAll('.voice-pack')) {
-    const status=row.querySelector('[role=status]');
-    const {busy,progress}=voiceState();
-    if (busy && row.querySelector('[data-do=cancel]')) status.textContent=`Downloading and checking · ${progress}%`;
-    else row.outerHTML=voicePackRow();
+    const id=row.dataset.voice;
+    if (event.detail && event.detail!==id) continue;
+    const {busy,progress}=voiceState(id);
+    if (busy && row.querySelector('[data-do=cancel]')) row.querySelector('[role=status]').textContent=`Downloading and checking · ${progress}%`;
+    else row.outerHTML=voicePackRow(id);
   }
 });
 export const SECTIONS = () => [
@@ -136,9 +137,11 @@ export const SECTIONS = () => [
     tog('ambience', 'Ambient soundscape', 'Fire, wind, sea, birdsong or a storm under the painting')]), ...dim(S.sfx && !S.musicMode && S.ambience, [sel('ambKind', 'Soundscape', '', AMBIENCES), rg('ambVol', 'Soundscape volume')]),
     tog('haptics', 'Haptic taps', 'A small tick under your finger')]],
   ['Voice', 'speaker', () => { const vs = ruVoices(); return [
-    voicePackRow(),
+    `<div class="row"><span>Offline Russian voices<small>Download on Wi-Fi for listening, News and pasted text. Each sentence picks a random enabled voice, matching он or она when possible. Replays keep the same voice.</small>
+      <small>The first download includes a shared speech engine. Starting a new voice can take a few seconds.</small></span></div>`,
+    ...voiceIds.map(voicePackRow),
     tog('localVoiceOnly', 'On-device voices only', esc(voiceInfo()) + '. Network voices may send spoken text to their provider. Recordings still work.'),
-    tog('tts', 'Pronunciation', S.musicMode ? 'Music mode pauses automatic speech. Tap a speaker to listen.' : 'Speaker buttons read Russian aloud. Trainers still say the answer after each question'), ...dim(S.tts, [tog('native', 'Course audio first', 'Use recordings, full sentence clips and Denis when installed. Turn off for device speech, which may interrupt music.'), tog('autoSpeak', 'Speak Russian automatically', S.musicMode ? 'Paused by Music mode' : 'Whenever the Russian side appears'),
+    tog('tts', 'Pronunciation', S.musicMode ? 'Music mode pauses automatic speech. Tap a speaker to listen.' : 'Speaker buttons read Russian aloud. Trainers still say the answer after each question'), ...dim(S.tts, [tog('native', 'Course audio first', 'Use recordings, sentence clips and enabled offline voices. Turn off for device speech, which may interrupt music.'), tog('autoSpeak', 'Speak Russian automatically', S.musicMode ? 'Paused by Music mode' : 'Whenever the Russian side appears'),
     rg('rate', 'Sentence and voice speed'), `<div class="row"><span>Device voice<small>${vs.length ? vs.length + ' Russian voice' + (vs.length > 1 ? 's' : '') + ' available' : 'No Russian voice found. Add one in Settings → Accessibility → Spoken Content → Voices'}</small></span><select class="inp" id="s-voice" data-k="voice" aria-label="Voice"><option value="">Automatic</option>${vs.map(v => `<option value="${esc(v.name)}"${S.voice === v.name ? ' selected' : ''}>${esc(v.name)}${v.localService?' · on device':' · may use network'}</option>`).join('')}</select></div>`,
     act('testVoice', 'Test device voice', 'Says «Здра́вствуйте! Как дела́?»', { icon: 'play' })]), act('audioCredits', 'Who recorded the words', 'Speakers and licenses', { icon: 'mic' })]; }],
   ['Motivation', 'trophy', () => [

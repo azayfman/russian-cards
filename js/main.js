@@ -454,17 +454,17 @@ const ACT = {
   promptPlay(el) { return playPrompt(SES,SES?.cur,+el.dataset.rate || 1); },
   omitAudio() { omitAudio(); },
   async voicePack(el) {
-    const mode=el.dataset.do;
-    if (mode==='install') return installVoice();
-    if (mode==='cancel') return cancelVoiceDownload();
+    const mode=el.dataset.do, id=el.dataset.voice;
+    if (mode==='install') return installVoice(id);
+    if (mode==='cancel') return cancelVoiceDownload(id);
     if (mode!=='test') {
       stopSpeak();
-      return setVoiceMode(mode);
+      return setVoiceMode(mode,id);
     }
     const status=el.closest('.voice-pack').querySelector('[role=status]');
     status.textContent='Preparing voice…';
     const job=speak('Вчера́ мы посети́ли стари́нный за́мок. А где ключ от замка́?',{
-      force:true,neural:true,passage:true,localOnly:true,onstart:()=>{status.textContent='Playing sample…';}
+      force:true,neural:id,passage:true,localOnly:true,onstart:()=>{status.textContent='Playing sample…';}
     });
     const serial=playbackSerial();
     const ok=await job;
@@ -626,7 +626,7 @@ const repeatable = new Set(['step','set','prepScope','lesson','dmod','dtype','or
 function sameSetting(a,b) {
   const key=b.dataset?.act;
   if (key==='voicePack' && a.dataset.act===key && ['on','off'].includes(b.dataset.do))
-    return ['on','off'].includes(a.dataset.do);
+    return a.dataset.voice===b.dataset.voice && ['on','off'].includes(a.dataset.do);
   if (key==='newsAction' && a.dataset.act===key && a.dataset.do===b.dataset.do)
     return ['back','next','previous','smaller','larger','more'].includes(b.dataset.do);
   return repeatable.has(key) && ['act','id','k','v','d','g','i','n','q'].every(k=>a.dataset?.[k]===b.dataset[k]);

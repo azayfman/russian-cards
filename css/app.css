@@ -815,6 +815,7 @@ button:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:fo
 
 .voice-pack .voice-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
 .voice-pack .voice-actions .btn { width:auto; min-height:44px; flex:1 0 auto }
+.voice-pack [role=status]:empty { display:none }
 .voice-pack [role=status] { margin-top:6px; color:var(--acc) }
 
 .cex .example-say{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:-3px 7px 0 0;width:40px;height:40px;border-radius:50%;border:1px solid var(--card-line);color:var(--card-ink);background:transparent}

@@ -145,8 +145,9 @@ def run(engine, options, all_media=False):
                     print('Saved entire library',final['part']['audio'],final['part']['gallery'],flush=True)
                 assert pg.evaluate("""async()=>{
                   const v=await import('./js/neural.js');
-                  await v.installVoice();
-                  return v.useNeural();
+                  await v.installVoice('irina');
+                  await v.installVoice('dmitri');
+                  return v.enabledVoices().join()==='dmitri,irina';
                 }""")
                 # A real non-network launch cannot accidentally use a live local server.
         finally:
@@ -163,7 +164,17 @@ def run(engine, options, all_media=False):
             assert pg.evaluate("""async()=>{
               const v=await import('./js/neural.js'),a=await import('./js/audio.js');
               await v.voiceReady;
-              return v.useNeural() && await a.speak('Сего́дня идёт дождь.',{force:true,dynamic:true,passage:true,localOnly:true});
+              const opts={force:true,passage:true,localOnly:true};
+              const post=Worker.prototype.postMessage, used=[];
+              Worker.prototype.postMessage=function(msg,...rest) {
+                if (msg.voice) used.push(msg.voice);
+                return post.call(this,msg,...rest);
+              };
+              try {
+                return v.enabledVoices().join()==='dmitri,irina' &&
+                  await a.speak('Она́ до́ма.',opts) &&
+                  await a.speak('Он идёт.',{...opts,dynamic:true}) && used.join()==='irina,dmitri';
+              } finally { Worker.prototype.postMessage=post; }
             }""")
             print('Synthesized offline after a cold restart',flush=True)
             assert pg.evaluate("async()=> (await fetch('themes/acrobats/bg.webp')).ok")

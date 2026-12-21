@@ -1,26 +1,30 @@
 // Only imported by the module worker. One inference at a time, off the UI thread.
 import * as ort from '../vendor/ort/ort.wasm.min.mjs';
 import { phoneIds } from './phonetics.js';
-import { voiceFiles } from './voice-files.js';
+import { key, shared, models, cacheURL } from './voice-storage.js';
 
-let model,dict;
-async function load(cacheName) {
-  const cache=await caches.open(cacheName);
-  async function file(suffix) {
-    const entry=voiceFiles.find(([path])=>path.endsWith(suffix));
-    const res=await cache.match(new URL('../'+entry[0],import.meta.url));
+let model,dict,current;
+async function load(voice) {
+  const cache=await caches.open(key);
+  async function file(entry) {
+    const res=await cache.match(cacheURL(entry));
     if (!res) throw Error('Missing voice file');
     return res;
   }
-  const packed=await file('.bin');
-  dict=await new Response(packed.body.pipeThrough(new DecompressionStream('gzip'))).json();
-  ort.env.wasm.numThreads=1;
-  ort.env.wasm.proxy=false;
-  ort.env.wasm.wasmPaths=new URL('../vendor/ort/',import.meta.url).href;
-  ort.env.wasm.wasmBinary=await (await file('.wasm')).arrayBuffer();
-  const weights=new Uint8Array(await (await file('.onnx')).arrayBuffer());
+  if (!dict) {
+    const packed=await file(shared.find(([path])=>path.endsWith('.bin')));
+    dict=await new Response(packed.body.pipeThrough(new DecompressionStream('gzip'))).json();
+    ort.env.wasm.numThreads=1;
+    ort.env.wasm.proxy=false;
+    ort.env.wasm.wasmPaths=new URL('../vendor/ort/',import.meta.url).href;
+    ort.env.wasm.wasmBinary=await (await file(shared.find(([path])=>path.endsWith('.wasm')))).arrayBuffer();
+  }
+  // Reuse the runtime, but keep only one speaker in memory on phones.
+  if (model) { await model.release(); model=null; }
+  const weights=new Uint8Array(await (await file(models[voice])).arrayBuffer());
   model=await ort.InferenceSession.create(weights,{executionProviders:['wasm'],enableCpuMemArena:false,enableMemPattern:false});
   ort.env.wasm.wasmBinary=undefined;
+  current=voice;
 }
 async function generate(text,rate) {
   const ids=phoneIds(text,dict);
@@ -39,9 +43,9 @@ async function generate(text,rate) {
   out.output.dispose();
   return data;
 }
-if (typeof self!=='undefined' && !self.document) self.onmessage=async ({data:{id,text,rate,cache}})=>{
+if (typeof self!=='undefined' && !self.document) self.onmessage=async ({data:{id,text,rate,voice}})=>{
   try {
-    if (!model) await load(cache);
+    if (!model || current!==voice) await load(voice);
     const data=await generate(text,rate);
     self.postMessage({id,data},[data.buffer]);
   } catch (e) { self.postMessage({id,error:String(e.message).slice(0,250)}); }

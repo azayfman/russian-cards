@@ -1,5 +1,5 @@
 import { splitReading as sents } from './pronunciation.js';
-import { useNeural } from './neural.js';
+import { useNeural, voiceNames } from './neural.js';
 import { keypad, enterKey } from './keyboard.js';
 import { cardVersion, reference } from './data.js';
 import { checkSlot, progressSlot } from './progress-cache.js';
@@ -374,7 +374,7 @@ function keepPlace(draw) {
 function spDraw() {
   const b = $('#lplb'); if (!b) return; const n = SP.list.length, lim = spLimit(), left = lim ? Math.max(0, lim - SP.plays) : 0, spent = !!lim && !SP.part && !left;
   b.innerHTML = SP.on && !lim ? ic('pause') : ic(SP.on ? 'volume' : 'play', 'fill'); b.setAttribute('aria-label', SP.on ? (lim ? 'Playing' : 'Pause') : 'Play'); b.disabled = spent;      // the pause glyph is two strokes, which a filled icon would not draw
-  $('#lplt').textContent = SP.on && !SP.started && useNeural() && S.native && LS?.own ? 'Preparing voice…' : SP.on ? `Sentence ${SP.i + 1} of ${n}` : SP.part ? `Paused at sentence ${SP.i + 1} of ${n}` : SP.failed ? 'Audio stopped · tap to retry' : spent ? 'No plays left' : SP.plays ? 'Play it again' : 'Tap to listen';
+  $('#lplt').textContent = SP.on && !SP.started && useNeural() && S.native ? 'Preparing voice…' : SP.on ? `Sentence ${SP.i + 1} of ${n}` : SP.part ? `Paused at sentence ${SP.i + 1} of ${n}` : SP.failed ? 'Audio stopped · tap to retry' : spent ? 'No plays left' : SP.plays ? 'Play it again' : 'Tap to listen';
   $('#lpls').textContent = LS?.ex?.hold && !SP.on ? 'Clock paused until playback succeeds' : lim ? (left ? `${left} play${left > 1 ? 's' : ''} left` : SP.part ? 'This is the last play' : 'Answer from what you heard') : SP.plays ? `Played ${SP.plays} time${SP.plays > 1 ? 's' : ''}` : `${n} sentence${n > 1 ? 's' : ''}`;
   $('#lplf').style.width = (SP.on || SP.part ? (SP.i + (SP.on ? .5 : 0)) / Math.max(1, n) * 100 : 0) + '%';
   const k = $('#lplk'); if (k) k.disabled = SP.on || SP.part ? SP.i === 0 : !(SP.plays && !lim);      // idle after a play, Back replays the last sentence
@@ -751,7 +751,7 @@ function ownSheet() {
     <textarea class="ownt ru" id="ownt" lang="ru" rows="6" maxlength="6000" ${TIN} placeholder="Вставьте текст сюда" aria-label="Your text">${esc(t)}</textarea>
     <label class="own-choice"><input type="checkbox" id="ownKeep"><span>Remember this text on this device<small>${t?'Reading without this option removes the saved copy.':'Leave off to read without saving.'}</small></span></label>
     ${S.localVoiceOnly?'':`<label class="own-choice"><input type="checkbox" id="ownRemote"><span>Allow network speech for this reading<small>The voice provider may receive what you play. This resets with each text.</small></span></label>`}
-    <p class="note">On-device speech · ${esc(S.native && useNeural() ? 'Denis' : voiceInfo(true))}</p>
+    <p class="note">On-device speech · ${esc(S.native && useNeural() ? voiceNames() : voiceInfo(true))}</p>
     <div class="cta" style="margin:12px 0"><button class="btn p" data-act="labOwnGo">${ic('book')}Read it</button>
     ${t?'<button class="btn s" data-act="labOwnClear">Forget saved text</button>':''}</div>`,()=>labHooks.refresh());
 }
@@ -1281,7 +1281,7 @@ function showPass() {
   lbody.innerHTML = `<div class="pass f${S.labFont}">${readingNav(s)}<div class="pl"><div class="phead"><div><span class="pchip">${esc(P.g)}</span><span class="pchip">${passTag(s)}</span></div>${hid ? '<h2>Listen, then answer</h2>' : `<h2 class="ru${canGloss ? ' gl' : ''}">${wordsH(P.t, canGloss && P.gl)}</h2>`}${s.fin && s.en ? `<div class="pte">${esc(P.te)}</div>` : ''}</div>
   ${s.fin && !s.own ? `<div class="panel pscore"><b>${best} of ${n}</b><div><span>best answers${s.secs && !s.ex ? ' · ' + fmtSec(s.secs) : ''}</span><div class="lsplit"><i class="ok" style="flex:${cnt[0]}"></i><i class="mid" style="flex:${cnt[1]}"></i><i class="no" style="flex:${cnt[2]}"></i><i class="x" style="flex:${cnt[3]}"></i></div><small>${[cnt[1] && cnt[1] + ' partial', cnt[2] && cnt[2] + ' tempting', cnt[3] && cnt[3] + ' ruled out', blank && blank + ' not answered'].filter(Boolean).join(' · ') || 'Every choice was the best one'}</small></div></div>${P.en && P.en.length ? `<div class="lren"><button class="chip" data-act="labRen">${ic('text')}${s.listen ? 'Sum it up in English' : 'Put it into English'}</button></div>` : ''}` : ''}
   ${hid ? `${playerH()}<p class="note pnote">${s.ex ? 'The text appears once the exam is marked.' : 'The text appears once you submit your answers.'}</p>` : `${s.fin && (!s.ex || s.ex.lis) ? playerH(true) : ''}<div class="ptext ru${canGloss ? ' gl' : ''}" id="ptext">${P.ru.map((p, pi) => `<p>${p.map((t, si) => `<span class="sn" data-s="${pi}.${si}">${wordsH(t, canGloss && glAt(P, pi, si))}</span>`).join(' ')}</p>${s.fin && s.en ? `<p class="pen">${esc(P.en[pi])}</p>` : ''}`).join('')}</div>`}
-  ${s.own ? `<p class="note pnote">${s.remote?'Network voice allowed for this reading':'On-device speech only'} · ${esc(S.native && useNeural() ? 'Denis' : voiceInfo(!s.remote))}</p>` : ''}
+  ${s.own ? `<p class="note pnote">${s.remote?'Network voice allowed for this reading':'On-device speech only'} · ${esc(S.native && useNeural() ? voiceNames() : voiceInfo(!s.remote))}</p>` : ''}
   ${canGloss ? `<p class="note pnote">Tap any word to see what it means.</p>` : ''}</div>${s.own ? '' : `<div class="pqs"><h2 class="sec"><span>${s.fin ? 'Your answers' : 'Questions'}</span></h2>${P.q.map(qBlock).join('')}</div>`}</div>`;
   passFoot(); spDraw();
 }

@@ -85,7 +85,7 @@ def verify(base, scope):
     if scope == 'core':
         paths = list(index['coreHashes'])
     elif scope == 'all':
-        paths = list(hashes) + ['voice/denis.onnx','voice/ru.bin','voice/ort-wasm-simd-threaded.wasm']
+        paths = list(hashes) + [str(p.relative_to(ROOT)) for p in sorted((ROOT/'voice').iterdir()) if p.suffix in {'.onnx','.bin','.wasm'}]
     with ThreadPoolExecutor(max_workers=4) as pool:
         errors = [e for e in pool.map(check, paths) if e]
     if errors:

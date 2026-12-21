@@ -1,7 +1,7 @@
 import './shim.mjs';
 import assert from 'node:assert/strict';
 import { bookmark, checkEdition, downloadEdition, NEWS_URL } from '../../js/news-store.js';
-import { analyze, compareHeadlines, lookup, questions, sentences } from '../../js/news-study.js';
+import { analyze, newsList, compareHeadlines, lookup, questions, sentences } from '../../js/news-study.js';
 import { CARDS } from '../../js/data.js';
 import { S, ST, META } from '../../js/store.js';
 
@@ -27,6 +27,16 @@ const row = analyze(story,words);
 const others = ['Камеры отправят в школы','Школы получат награды','Праздник в городе','Местный аэропорт'].map((title,i)=>
   analyze({...story,id:String(i+2).repeat(20),title,source:'bbc'},words));
 const rows=[row,...others];
+const headline=analyze({...story,id:'b'.repeat(20),title:'Снег',source:'bbc',body:'',date:story.date+2},words);
+const list=(opts={})=>newsList([headline,row],{query:'',...opts},{[row.story.id]:1},new Map([[row.story.id,true]]));
+assert.deepEqual(list(),[headline,row]);
+for (const order of ['articles','oldest']) assert.deepEqual(list({order}),[row,headline]);
+assert.deepEqual(list({order:'short'}),[headline,row]);
+assert.deepEqual(list({format:'Headlines'}),[headline]);
+assert.deepEqual(list({format:'Articles',saved:true}),[row]);
+assert.deepEqual(list({format:'Articles',saved:true,unread:true}),[]);
+assert.deepEqual(list({format:'Headlines',source:'bank'}),[]);
+assert.deepEqual(list({unread:true,query:'СНЕГ'}),[headline]);
 compareHeadlines(rows);
 assert.equal(row.related.length,1);
 assert.equal(row.related[0].row,others[0]);

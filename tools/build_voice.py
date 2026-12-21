@@ -73,6 +73,32 @@ def prepare(work):
     content = {'phones':json.loads(meta.read_text())['phoneme_id_map'], 'words':lexicon()}
     body = json.dumps(content,ensure_ascii=False,separators=(',',':')).encode()
     (root/'ru.bin').write_bytes(gzip.compress(body, compresslevel=6, mtime=0))
+    add_models(work, root)
+
+
+EXTRA_MODELS = {
+    'dmitri': ('9ed9941bac7373f2ec1be36627e0e71a349a59ca5522d4363fd50701db05193a',
+               'c3741c9c1558fc38e902fd80d39155c32a7d019d7d17e3a43eac66b7bd3fbe09'),
+    'irina': ('4b728cb782e535c3042df35a7f29c08a720e72ceb3ad681d5bc786db4011fadd',
+               'f525573fbc96f2f8c07cb4a1299496bd1aee3b807c81a27f408a6a282310491f'),
+    'natasha': ('e8b6fda373e043e0e45d806c92eb782aec3b92e7c04633f44eecde6cd9538b7e',
+               'f3d579337ceba34873c7ef473c522eb83d00587e09863b7991afdc886846e64c'),
+    'ruslan': ('0e1ca670683224328d07a6b28d45295dd00de18f50d4b94b62882b8e39681ffa',
+               '430d08ebafe33b6d187a7d7918517b9ab410534230d426db94452b32ebb13de1'),
+}
+
+
+def add_models(work, root):
+    phones = json.loads(gzip.decompress((root/'ru.bin').read_bytes()))['phones']
+    for ident,(weights,config) in EXTRA_MODELS.items():
+        path = work/f'ru_RU-{ident}-medium.onnx'
+        meta = work/(path.name+'.json')
+        assert sha256(path.read_bytes()).hexdigest()==weights
+        assert sha256(meta.read_bytes()).hexdigest()==config
+        params = json.loads(meta.read_bytes())
+        assert params['phoneme_id_map']==phones and params['num_speakers']==1
+        assert params['audio']['sample_rate']==22050
+        shutil.copyfile(path,root/(ident+'.onnx'))
     files = []
     for file in sorted(root.iterdir()):
         if file.suffix in {'.wasm','.onnx','.bin'}:

@@ -225,6 +225,21 @@ def voice_pack(browser,url):
           const interrupted=a.speak('Мы идём в школу.',opts);
           const next=a.speak('До́брое у́тро.',opts);
           return !await interrupted && await next''')
+        # A bad extra model must not wipe the shared dictionary or Denis.
+        pg.locator('#setq').fill('Natasha')
+        pg.route('**/voice/natasha.onnx',lambda route:route.fulfill(body=b'partial'),times=1)
+        control('install')
+        until(pg,"document.querySelector('.voice-pack').innerText.includes('failed')")
+        assert inspect(pg,"return (await import('./js/neural.js')).voiceState().enabled")
+        control('install')
+        until(pg,"document.querySelector('.voice-pack [data-do=test]')",timeout=60000)
+        pg.locator('#setq').fill('Denis')
+        control('remove')
+        until(pg,"document.querySelector('.voice-pack [data-do=install]')")
+        assert inspect(pg,'''const v=await import('./js/neural.js');
+          const a=await import('./js/audio.js');
+          return v.enabledVoices().join()==='natasha' && await a.speak('Она́ до́ма.',{force:true,passage:true,localOnly:true})''')
+        pg.locator('#setq').fill('Natasha')
         control('remove')
         until(pg,"document.querySelector('.voice-pack [data-do=install]')")
         assert not pg.evaluate("async()=> (await caches.keys()).some(k=>k.startsWith('rc-voice-'))")
@@ -1295,6 +1310,19 @@ def news(browser,url):
         assert pg.evaluate("newsChecks[0]==='omit'")
         tab(pg,'news')
         count(4)
+        assert pg.locator('#ns-list .ns-full').count()==1
+        assert pg.locator('#ns-list .ns-link').count()==3
+        order=pg.locator('#ns-order')
+        order.select_option('oldest')
+        assert pg.locator('.ns-open').first.locator('.ns-link').count()==1
+        order.select_option('articles')
+        assert pg.locator('.ns-open').first.locator('.ns-full').count()==1
+        tap('mode','Headlines')
+        count(3)
+        tap('saved')
+        count(0)
+        tap('saved')
+        tap('mode','All')
         pg.locator('#ns-source').select_option('bbc')
         count(3)
         pg.locator('#ns-query').fill('парК')
@@ -1310,7 +1338,11 @@ def news(browser,url):
         tap('other')
         assert 'Headline only' in pg.locator('.ns-article').inner_text()
         tap('back')
-        tap('mode','For you')
+        tap('unread')
+        count(3)
+        tap('unread')
+        order.select_option('study')
+        assert pg.locator('#ns-ranking').is_visible()
         tap('mode','Articles')
         count(1)
         tap('open')
@@ -1358,7 +1390,7 @@ def news(browser,url):
         pg.evaluate("""edition.generated++; edition.stories.shift(); edition.words={};
             window.dispatchEvent(new Event('online'));""")
         until(pg,"newsChecks.length===2 && !document.querySelector('[data-do=refresh]').disabled")
-        tap('mode','Saved')
+        tap('saved')
         count(1)
         pg.add_init_script("""(() => {
           Object.defineProperty(navigator,'onLine',{configurable:true,value:false});
@@ -1371,7 +1403,9 @@ def news(browser,url):
         })()""")
         pg.reload(wait_until='domcontentloaded')
         tab(pg,'news')
-        tap('mode','Saved')
+        assert order.input_value()=='study'
+        assert pg.locator('.ns-modes .on').inner_text()=='Articles'
+        tap('saved')
         count(1)
         assert pg.evaluate('newsChecks.length===0')
         tap('open')
@@ -1383,7 +1417,7 @@ def news(browser,url):
         tap('back')
         tap('save')
         count(0)
-        tap('mode','All')
+        tap('reset')
         count(3)
         pg.evaluate("""Object.defineProperty(navigator,'onLine',{value:true});
             edition.stories[0].url='javascript:alert(1)'""")

@@ -6,15 +6,16 @@ import { sheet, sheetHead, closeSheet, toast } from './ui.js';
 import { addCardSheet, openCard } from './browse.js';
 import { speak, stopSpeak, playbackSerial } from './audio.js';
 import { SOURCES, TOPICS, downloadEdition, readNews, writeNews, bookmark } from './news-store.js';
-import { analyze, compareHeadlines, sentences, questions, lookup } from './news-study.js';
+import { analyze, compareHeadlines, sentences, questions, lookup, newsOrders, newsList } from './news-study.js';
 
 const PERIOD = 30*60*1000;
 let retryOnReconnect=false;
 let edition, pins = new Map(), ready = false, busy = false, failed = false, temporary = false, lastCheck = 0;
-let rows = [], current, selection, listY = 0, mode = 'All', topic = '', source = '', query = '', limit = 24;
+let rows = [], current, selection, listY = 0, savedOnly=false, unread=false, topic = '', source = '', query = '', limit = 24;
 let practice='natural';
 let lines = [], position = 0, language = 'ru', listening = false, playback, quiz;
-let prefs = {auto:true, size:20, tint:'study', stress:false, read:{}};
+const formats=['All','Articles','Headlines'];
+let prefs = {format:'All',order:'newest',auto:true, size:20, tint:'study', stress:false, read:{}};
 const date = ms => new Date(ms).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const name = r => SOURCES[r.source][0];
 const button = (action,label,cls='btn s sm',attrs='') =>
@@ -33,6 +34,8 @@ export async function bootNews() {
   try {
     const p = JSON.parse(localStorage.getItem('rc-news-prefs'));
     if (p) {
+      if (formats.includes(p.format)) prefs.format=p.format;
+      if (typeof p.order==='string' && Object.hasOwn(newsOrders,p.order)) prefs.order=p.order;
       prefs.auto = p.auto !== false;
       prefs.stress = !!p.stress;
       if (Number.isInteger(p.size) && p.size>=16 && p.size<=30) prefs.size = p.size;
@@ -45,6 +48,10 @@ export async function bootNews() {
     if (e.target.id==='ns-query') { query=e.target.value; limit=24; updateList(); }
   });
   root.addEventListener('change',e=>{
+    if (e.target.id==='ns-order') {
+      prefs.order=e.target.value;
+      savePrefs(); limit=24; updateList();
+    }
     if (e.target.id==='ns-source') { source=e.target.value; limit=24; updateList(); }
   });
   try { ({edition,pins} = await readNews()); } catch { temporary = true; }
@@ -121,39 +128,41 @@ function indexRows() {
 }
 function saveButton(r) {
   const saved = pins.has(r.id);
-  return icon('save',saved?'Remove bookmark':'Save article','star',storyId(r)+' '+pressed(saved));
+  return icon('save',saved?'Remove bookmark':r.body?'Save article':'Save headline','star',storyId(r)+' '+pressed(saved));
 }
 const compareButton = x => x.related.length ? button('compare',ic('layers')+' Compare '+(1+x.related.length)+' reports','ns-compare',storyId(x.story)) : '';
-const formats = x => x.story.body ? 'Article · '+Math.max(1,Math.ceil(x.size/120))+' min' : 'Headline';
+const minutes = x => Math.max(1,Math.ceil(x.size/120))+' min';
+const formatLabel = r => r.body ? 'Full article' : 'Headline only';
+const badge = r => `<span class="ns-format ${r.body?'ns-full':'ns-link'}">${r.body?ic('book'):ic('external')}${formatLabel(r)}</span>`;
 function preview(x) {
   const r = x.story;
   const reason = x.weak.size ? 'Review '+[...x.weak].slice(0,2).join(', ') :
     x.lesson.size ? 'Lesson '+S.cur+' · '+[...x.lesson].slice(0,2).join(', ') : x.coverage+'% in review · '+x.level;
-  return `<article class="ns-row">
-    <div class="ns-meta"><b>${name(r)}</b><span>${r.topic} · ${date(r.date)}</span></div>
+  const details=[r.topic,r.body && minutes(x),prefs.order==='study' ? esc(reason) : x.level,r.english && 'EN',prefs.read[r.id] && '✓ Read'];
+  return `<article class="ns-row ${r.body?'ns-article-row':'ns-headline-row'}">
+    ${button('open',`<span class="ns-meta">${badge(r)}<b>${name(r)}</b></span>
+      <span class="ru" lang="ru">${esc(r.title)}</span>
+      <small>${[date(r.date),...details].filter(Boolean).join(' · ')}</small>`,'ns-open',storyId(r))}
     ${saveButton(r)}
-    ${button('open',`<span class="ru" lang="ru">${esc(r.title)}</span>
-      <small>${prefs.read[r.id] ? '✓ ' : ''}${formats(x)} · ${mode==='For you' ? esc(reason) : x.level}${r.english ? ' · EN' : ''}</small>`,'ns-open',storyId(r))}
     ${compareButton(x)}</article>`;
 }
 function updateList() {
   const list = $('#ns-list');
   if (!list) return;
-  const q = norm(query.trim());
-  const shown = rows.filter(({story:r,search})=>(!source || source===r.source) && (!topic || topic===r.topic)
-    && (mode!=='Saved' || pins.has(r.id)) && (mode!=='Articles' || r.body)
-    && (!q || search.includes(q) || norm(name(r)).includes(q)));
-  if (mode==='For you') {
-    const priority = x => x.score - (prefs.read[x.story.id] ? 10 : 0);
-    shown.sort((a,b)=>priority(b)-priority(a));
-  }
-  const total = $('#ns-total');
-  total.textContent = shown.length+' '+(shown.length===1?'item':'items')+' · '+shown.filter(x=>x.story.body).length+' articles';
+  const shown=newsList(rows,{source,topic,query,unread,saved:savedOnly,format:prefs.format,order:prefs.order},prefs.read,pins);
+  const full=shown.filter(x=>x.story.body).length, links=shown.length-full;
+  const counts=[];
+  if (full) counts.push(full+(full===1?' article':' articles'));
+  if (links) counts.push(links+(links===1?' headline':' headlines'));
+  $('#ns-total').textContent=counts.join(' · ') || '0 results';
+  $('#ns-ranking').hidden=prefs.order!=='study';
+  const filtered=!!(query || topic || source || unread || savedOnly || prefs.format!=='All');
+  $('#ns-clear').hidden=!filtered || !shown.length;
   if (!shown.length) {
     const text = !rows.length ? (!ready || busy ? 'Loading the latest edition…' : 'Connect to download the first edition.') :
-      mode==='Saved' && !pins.size ? 'Tap a star to keep an item after the next update.' : 'No stories match your filters.';
-    list.innerHTML = `<div class="empty"><h2>${mode==='Saved'?'Saved stories':'News'}</h2><p>${text}</p>
-      ${query || topic || source ? button('reset','Clear filters') : !rows.length && ready && !busy ? button('refresh','Try update') : ''}</div>`;
+      savedOnly && !pins.size ? 'Tap a star to keep an item after the next update.' : 'No stories match your filters.';
+    list.innerHTML = `<div class="empty"><h2>${savedOnly?'Saved stories':'News'}</h2><p>${text}</p>
+      ${filtered && rows.length ? button('reset','Clear filters') : !rows.length && ready && !busy ? button('refresh','Try update') : ''}</div>`;
     return;
   }
   list.innerHTML = shown.slice(0,limit).map(preview).join('') +
@@ -165,13 +174,20 @@ export function renderNews() {
   const root = $('#v-news');
   root.innerHTML = `<div class="top"><h1><span lang="ru">Новости</span><small id="ns-status" role="status"></small></h1>
     ${icon('refresh','Refresh news','repeat')}${icon('settings','Reading and updates','sliders')}</div>
-    <div class="seg ns-modes">${['All','Articles','For you','Saved'].map(m=>button('mode',m,m===mode?'on':'',pressed(mode===m))).join('')}</div>
-    <div class="ns-search"><div class="search"><input id="ns-query" class="inp" type="search" placeholder="Search news" aria-label="Search news" value="${esc(query)}"></div>
+    <div class="seg ns-modes" role="group" aria-label="Story format">${formats.map(m=>button('mode',m,m===prefs.format?'on':'',pressed(prefs.format===m))).join('')}</div>
+    <div class="ns-search"><div class="search">${ic('search')}<input id="ns-query" class="inp" type="search" placeholder="Search news" aria-label="Search news" value="${esc(query)}"></div>
     <select class="inp" id="ns-source" aria-label="Source"><option value="">All sources</option>${Object.entries(SOURCES).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([k,v])=>
       `<option value="${k}"${k===source?' selected':''}>${v[0]}</option>`).join('')}</select></div>
+    <div class="ns-controls">
+      <label class="ns-sort">${ic('sort')}<select class="inp" id="ns-order" aria-label="Sort news">${Object.entries(newsOrders).map(([value,label])=>
+        `<option value="${value}"${value===prefs.order?' selected':''}>${label}</option>`).join('')}</select></label>
+      ${toggle('unread','Unread',unread)}${toggle('saved',ic('star')+' Saved',savedOnly)}
+    </div>
     <div class="ns-topics">${['',...TOPICS].map(t=>toggle('topic',t||'All topics',topic===t)).join('')}</div>
-    ${mode==='For you' ? '<p class="note">Ranked on this device using lesson '+S.cur+', missed words, review progress and reading difficulty.</p>' : ''}
-    <div class="ns-count"><span id="ns-total" role="status"></span>${button('settings',ic('info')+' Offline info','ns-compare')}</div>
+    <p class="note" id="ns-ranking" hidden>For you ranks stories using lesson ${S.cur}, missed words, review progress and reading difficulty.</p>
+    <div class="ns-count"><span id="ns-total" role="status"></span>
+      <span id="ns-clear" hidden>${button('reset','Clear filters','ns-compare')}</span>
+      ${button('settings',ic('info')+' Offline info','ns-compare ns-offline')}</div>
     <div id="ns-list" class="grp"></div>`;
   updateStatus(); updateList();
   const strip = $('.ns-topics',root), active = $('[aria-pressed=true]',strip);
@@ -182,7 +198,7 @@ function settings() {
   sheet(`${sheetHead('News & offline reading')}<div class="ns-info">
     <p class="note">${temporary ? 'Storage unavailable. This edition may disappear when you close the app.' :
       edition ? 'This device has '+saved+' full articles from the '+date(edition.generated)+' edition.' : 'Connect once to download articles.'}
-      Choose Articles to read full text offline. Other outlets provide headlines and links that open online. Star an item to keep it through future updates.</p>
+      Choose Articles for full text. Headline only means you can study the title here and open the full story online. Your format and sort order are remembered. Star an item to keep it through future updates.</p>
     <div class="ns-tools">${toggle('auto','Auto-update '+(prefs.auto?'on':'off'),prefs.auto)}${button('refresh','Update now')}</div>
     <p class="note">When enabled, News checks GitHub at launch, on return and every 30 minutes while open. No study data goes with the request. Bookmarks stay on this device and are excluded from backups. Clearing site data removes them.</p>
     <div class="mod">Reading aids</div>
@@ -249,7 +265,7 @@ function controls() {
 function renderReader() {
   const r = current.story;
   $('#v-news').innerHTML = `<div class="ns-head">${button('back',ic('prev')+(quiz?'Reader':'News'),'ns-back')}
-    <span>${quiz ? 'DLPT-style practice' : formats(current)}</span>${saveButton(r)}${icon('settings','Reading and updates','sliders')}</div>
+    <span>${quiz ? 'DLPT-style practice' : formatLabel(r)+(r.body?' · '+minutes(current):'')}</span>${saveButton(r)}${icon('settings','Reading and updates','sliders')}</div>
     ${quiz ? practiceView() : `<div class="ns-audio" id="ns-audio">${controls()}</div>
     <article class="grp ns-article" style="--ns-size:${prefs.size}px">
       ${credit(r)}
@@ -331,7 +347,7 @@ function wordSheet(el) {
 function compare(x) {
   const items = x.related.map(({row,shared})=>{
     const distinct = [...row.terms].filter(k=>!x.terms.has(k));
-    return `<div class="ns-pair"><b>${name(row.story)}</b>
+    return `<div class="ns-pair"><div class="ns-meta">${badge(row.story)}<b>${name(row.story)}</b></div>
       ${button('other',esc(row.story.title),'ns-open ru',storyId(row.story)+' lang="ru"')}
       <p class="note">Shared · ${esc(shared.join(', '))}</p>
       ${distinct.length ? '<p class="note">Only in this headline · '+esc(distinct.join(', '))+'</p>' : ''}</div>`;
@@ -360,8 +376,8 @@ async function toggleSave(x) {
     await writeNews(id,pin);
     if (pin) pins.set(id,pin); else pins.delete(id);
     for (const el of $$('#v-news [data-do="save"][data-id="'+id+'"]')) el.outerHTML=saveButton(x.story);
-    if (!current && (mode==='Saved' || !pin)) { indexRows(); updateList(); }
-    toast(pin ? 'Saved for offline reading' : 'Bookmark removed');
+    if (!current && (savedOnly || !pin)) { indexRows(); updateList(); }
+    toast(pin ? (x.story.body?'Saved for offline reading':'Headline saved · Full story online') : 'Bookmark removed');
   } catch { toast('Couldn’t change bookmark', 'Check free space and browser storage permissions.'); }
   finally { saving.delete(id); }
 }
@@ -373,8 +389,24 @@ export const NEWS_ACT = {
     if (a==='refresh') { if (el.closest('#sheet')) closeSheet(); refresh(true); return; }
     if (a==='settings') { leaveNews(); settings(); return; }
     if (a==='save') { if (x) toggleSave(x); return; }
-    if (a==='mode') { mode=el.textContent; limit=24; renderNews(); return; }
-    if (a==='reset') { topic=source=query=''; limit=24; renderNews(); return; }
+    if (a==='mode') {
+      prefs.format=el.textContent;
+      for (const b of $$('.ns-modes button')) {
+        b.classList.toggle('on',b===el);
+        b.setAttribute('aria-pressed',String(b===el));
+      }
+      savePrefs(); limit=24; updateList(); return;
+    }
+    if (a==='unread' || a==='saved') {
+      if (a==='unread') unread=!unread;
+      else savedOnly=!savedOnly;
+      el.setAttribute('aria-pressed',String(a==='unread'?unread:savedOnly));
+      limit=24; updateList(); return;
+    }
+    if (a==='reset') {
+      topic=source=query=''; unread=savedOnly=false; prefs.format='All'; savePrefs();
+      limit=24; renderNews(); return;
+    }
     if (a==='topic') {
       topic=el.textContent==='All topics'?'':el.textContent;
       for (const b of $$('.ns-topics button')) b.setAttribute('aria-pressed',String(b===el));

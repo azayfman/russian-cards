@@ -92,7 +92,7 @@ def pack(work, rows):
         start = len(data)
         data.extend(b)
         i = len(index['packs'])
-        index['lines'][row['text']] = [i, start, len(data)]
+        index['lines'][row['text']] = [i, start, len(data)] + (['dmitri'] if row['alt'] else [])
         for n in row['lessons']:
             index['lessons'].setdefault(n,set()).add(i)
     if data:

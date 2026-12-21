@@ -1,7 +1,7 @@
 import { CARDS, cardVersion } from './data.js';
 import { S, ST, META } from './store.js';
 import { headword, norm, plain, shuffle } from './util.js';
-import { tokens, storyText } from './news-store.js';
+import { tokens, storyText, SOURCES } from './news-store.js';
 
 let indexed, course;
 function index() {
@@ -58,7 +58,34 @@ export function analyze(story,words) {
   const level = ratio < .18 ? 'Lighter' : ratio < .35 ? 'Moderate' : 'Challenging';
   const coverage = Math.round(100*known/(all.length || 1));
   const score = 7*Math.min(3,weak.size) + 5*Math.min(3,lesson.size) + coverage/12 + (story.body ? 3 : 0) - ratio*5;
-  return {story,words,vocab,terms,nouns,weak,lesson,level,coverage,score,size:all.length,search:norm(text),related:[]};
+  return {story,words,vocab,terms,nouns,weak,lesson,level,coverage,score,ratio,size:all.length,search:norm(text),related:[]};
+}
+
+// Filter and sort the complete local edition before paging. Comparisons,
+// bookmarks and quizzes keep the original set and its publication order.
+export const newsOrders = {
+  newest:'Newest', oldest:'Oldest', articles:'Articles first', study:'For you',
+  easy:'Easiest', short:'Shortest', source:'Source A–Z'
+};
+export function newsList(rows,{format,source,topic,query,unread,saved,order},read,pins) {
+  const q=norm(query.trim());
+  const shown=rows.filter(({story:r,search})=>
+    (!source || source===r.source) && (!topic || topic===r.topic) &&
+    (!saved || pins.has(r.id)) && (!unread || !read[r.id]) &&
+    (format!=='Articles' || r.body) && (format!=='Headlines' || !r.body) &&
+    (!q || search.includes(q) || norm(SOURCES[r.source][0]).includes(q)));
+  const score=x=>x.score-(read[x.story.id]?10:0);
+  const newest=(a,b)=>b.story.date-a.story.date;
+  const byFormat=(a,b)=>Number(!!b.story.body)-Number(!!a.story.body);
+  const sort={
+    oldest:(a,b)=>a.story.date-b.story.date,
+    articles:byFormat,
+    study:(a,b)=>score(b)-score(a),
+    easy:(a,b)=>a.ratio-b.ratio,
+    short:(a,b)=>a.size-b.size,
+    source:(a,b)=>SOURCES[a.story.source][0].localeCompare(SOURCES[b.story.source][0],'ru')
+  }[order] || newest;
+  return shown.sort((a,b)=>sort(a,b) || newest(a,b));
 }
 
 // Matching is only a suggestion. Require two specific headline terms, increasing

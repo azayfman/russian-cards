@@ -11,19 +11,36 @@
 #v-news .ns-modes button{flex:1;font-size:15px;white-space:nowrap}
 .ns-search{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;margin:13px 0 10px}
 .ns-search select.inp{max-width:none}
-.ns-search .search .inp{padding-left:13px}
+.ns-controls{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ns-controls .ns-opt{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;min-height:42px}
+.ns-controls .ic{width:16px;height:16px}
+.ns-controls [data-do=saved][aria-pressed=true] .ic{fill:currentColor}
+.ns-sort{flex:1;min-width:0;position:relative}
+.ns-sort .ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.ns-sort select.inp{max-width:none;padding:8px 24px 8px 34px;min-height:42px;font-size:16px}
 .ns-topics,.ns-tools,.ns-head,.ns-meta,.ns-count,.ns-audio,.ns-compare,.ns-back{display:flex;align-items:center;gap:8px}
 .ns-topics{overflow:auto;scrollbar-width:none;position:relative;padding:2px 0;mask-image:linear-gradient(90deg,#000 96%,transparent)}
 .ns-topics::-webkit-scrollbar{display:none}
 .ns-opt{font:700 14px var(--fb);white-space:nowrap;border-radius:22px;min-height:38px;color:var(--ink);border:1px solid var(--line2);background:var(--panel);padding:8px 14px}
 .ns-opt[aria-pressed=true]{color:var(--acc);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--panel))}
 .ns-count,.ns-head,.ns-audio,.ns-meta,.ns-hint,.ns-credit{color:var(--mute);font:500 14px/1.35 var(--fb)}
-.ns-count{justify-content:space-between;padding:1px 4px}
+.ns-count{justify-content:space-between;flex-wrap:wrap;padding:1px 4px;gap:0 10px}
+.ns-count .ns-compare{white-space:nowrap}
+#ns-clear:not([hidden])+.ns-offline{display:none}
+.ns-format{display:inline-flex;align-items:center;gap:5px;border-radius:6px;font:700 13px/1.3 var(--fb);padding:4px 8px;color:color-mix(in srgb,var(--format) 70%,var(--ink));background:color-mix(in srgb,var(--format) 13%,transparent);white-space:nowrap}
+.ns-format .ic{width:14px;height:14px}
+.ns-format.ns-full{--format:var(--good)}
+.ns-format.ns-link{--format:var(--young)}
+.ns-article-row{box-shadow:inset 4px 0 var(--good);background:color-mix(in srgb,var(--good) 6%,transparent)}
+.ns-headline-row{box-shadow:inset 4px 0 var(--young);background:color-mix(in srgb,var(--young) 12%,transparent)}
+.ns-row .ns-open{padding:0 0 2px}
+.ns-row .ns-meta{margin-bottom:9px}
+.ns-row>.ns-open small{color:color-mix(in srgb,var(--mute) 75%,var(--ink))}
 .ns-row{position:relative;padding:17px 17px 15px}
 .ns-row+.ns-row{border-top:1px solid var(--line)}
 .ns-row>.ibtn{position:absolute;top:9px;right:8px;background:none;border:0;box-shadow:none;color:var(--mute)}
 .ns-row>.ibtn .ic{width:19px;height:19px}
-.ns-meta{padding-right:38px;flex-wrap:wrap;gap:2px 9px}
+.ns-meta{padding-right:38px;flex-wrap:wrap;gap:6px 9px}
 .ns-meta b,.ns-compare,.ns-back,.ns-pair b{color:var(--acc);font-weight:700}
 .ns-meta b{font-size:15px}
 .ns-open{display:block;text-align:left;width:100%;font:600 21px/1.21 var(--fr);color:var(--ink);padding:8px 0 2px}
@@ -64,9 +81,24 @@ h2.ns-active{background:none}
  #v-news .ns-modes button{font-size:14px;padding:5px 3px}
  .ns-article,.ns-row{padding:14px}
  .ns-audio{gap:1px}
+ .ns-controls{gap:6px}
+ .ns-controls .ns-opt{padding:6px 11px}
+ .ns-controls .ns-opt .ic{display:none}
+ .ns-sort select.inp{padding-left:29px;padding-right:20px}
+ .ns-sort .ic{left:8px}
+ .ns-search .search .inp{padding-left:31px}
+ .ns-search .search .ic{left:8px;width:16px}
  .ns-search .inp{font-size:16px;padding-right:6px}
  .ns-search select.inp{padding-right:22px;padding-left:7px}
  .ns-count,.ns-count .ns-compare{font-size:13px}
+}
+@media(min-width:600px){
+ .ns-search{display:inline-grid;width:53%;vertical-align:middle;margin-right:1%}
+ .ns-controls{display:inline-flex;width:45%;vertical-align:middle;margin:13px 0 10px}
+ .ns-controls .ns-opt{padding-inline:9px}
+ .ns-controls .ns-opt .ic{display:none}
+ .ns-sort select.inp{padding-left:10px}
+ .ns-sort .ic{display:none}
 }
 @media(min-width:740px) and (min-height:600px){
  .ns-article{padding:26px 32px}
