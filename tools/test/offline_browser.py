@@ -149,6 +149,16 @@ def run(engine, options, all_media=False):
                   await v.installVoice('dmitri');
                   return v.enabledVoices().join()==='dmitri,irina';
                 }""")
+                # Exercise the mixed-language News path after a cold restart,
+                # with two installed speakers and conflicting pronoun cues.
+                pg.evaluate(r"""async()=>{
+                  const {readNews,writeNews}=await import('./js/news-store.js');
+                  const {edition}=await readNews();
+                  Object.assign(edition.stories[0],{
+                    title:'Новый телескоп',body:'Она читает Science.\nОн читает Science Advances.'
+                  });
+                  await writeNews('latest',edition);
+                }""")
                 # A real non-network launch cannot accidentally use a live local server.
         finally:
             server.shutdown()
@@ -220,7 +230,22 @@ def run(engine, options, all_media=False):
             print('Rotated offline through downloaded favorites',flush=True)
             pg.locator('[data-act=tab][data-v=news]').click()
             pg.locator('[data-do=open]').first.click()
-            assert 'телескоп' in pg.locator('.ns-text').inner_text()
+            article=pg.locator('.ns-text').inner_text()
+            assert 'телескоп' in article and 'Science' in article and 'Advances' in article
+            pg.evaluate("""()=>{
+              window.narration=[];
+              const post=Worker.prototype.postMessage;
+              Worker.prototype.postMessage=function(msg,...rest){
+                if (msg.voice) narration.push([msg.voice,msg.text]);
+                return post.call(this,msg,...rest);
+              };
+            }""")
+            pg.locator('#ns-audio [data-do=play]').click()
+            until(pg,"document.querySelector('#ns-audio [data-do=play]') && narration.length>=3",timeout=145000)
+            spoken=pg.evaluate('narration')
+            assert len(set(voice for voice,_ in spoken))==1 and len(spoken)==3,spoken
+            assert 'са́йенс' in spoken[1][1] and 'эдвэ́нсиз' in spoken[2][1],spoken
+            assert pg.locator('.ns-text').inner_text()==article
             assert pg.evaluate('newsChecks.length===0')
             pg.locator('[data-do=back]').click()
             pg.locator('[data-act=tab][data-v=home]').click()

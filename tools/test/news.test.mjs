@@ -23,6 +23,9 @@ META.evidence = {cards:{[school.id]:{read:[1,2,1,1,0]}}};
 assert.equal(lookup('школы',words).status,'missed');
 assert.equal(lookup('школы',words).card,school);
 assert.equal(sentences(story).length,3);
+const stray=sentences({...story,body:'Первая часть.\n. За день до этого.'});
+assert.equal(stray.length,3);
+assert(stray[2].text.includes('За день до этого'));
 const row = analyze(story,words);
 const others = ['Камеры отправят в школы','Школы получат награды','Праздник в городе','Местный аэропорт'].map((title,i)=>
   analyze({...story,id:String(i+2).repeat(20),title,source:'bbc'},words));

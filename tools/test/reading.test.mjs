@@ -6,7 +6,8 @@ import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { prepareRussian, splitReading } from '../../js/pronunciation.js';
 import { phoneIds, voiceChunks } from '../../js/phonetics.js';
-import { voiceIds, chooseVoice, speakerCue } from '../../js/voice-choice.js';
+import { englishSpeech, mixedSpeech, hasLatin } from '../../js/english.js';
+import { voiceIds, chooseVoice, speakerCue, articleVoice } from '../../js/voice-choice.js';
 import { voiceFiles } from '../../js/voice-files.js';
 import { loadReadings, readingClip, lessonAudio } from '../../js/data.js';
 
@@ -30,8 +31,42 @@ assert.equal(chooseVoice('Она читает.',voiceIds,()=>.99),'natasha');
 assert.equal(chooseVoice('Он читает.',voiceIds,()=>.99),'ruslan');
 assert.equal(chooseVoice('Она читает.',['dmitri','denis'],()=>0),'dmitri');
 for (const [i,id] of voiceIds.entries()) assert.equal(chooseVoice('Привет '+i,voiceIds,()=>i/voiceIds.length),id);
+const storyId='ab'.repeat(10);
+assert.equal(articleVoice(storyId,[]),undefined);
+assert.equal(articleVoice(storyId,['irina']),'irina');
+assert.equal(articleVoice(storyId,['denis','irina']),'irina');
+assert.equal(articleVoice('00'.repeat(10),['denis','irina']),'denis');
+const indexEn=gunzipSync(disk('data/english.bin')).toString();
+const spoken=line=>englishSpeech(line,indexEn).replace(/́/g,'');
+assert.equal(spoken('Об этом пишет The New York Times.'),'Об этом пишет зэ нью йорк таймс.');
+assert.equal(spoken('Global Voices и Reuters'),'глоубал войсиз и ройтерс');
+assert.equal(spoken('Google, OpenAI, BBC и NASA.'),'гугл, оупен эй ай, би би си и наса.');
+assert.equal(spoken('В США, U.S. и ЕС.'),'В США, ю эс и ЕС.');
+assert.equal(spoken('Science Advances'), 'сайенс эдвэнсиз');
+assert.equal(spoken('Читаю книгу.'),'Читаю книгу.');
+assert.equal(spoken('They’re'),'зэр');
+assert.equal(spoken('Wunderflanix'),'вундерфланикс');
+assert(!hasLatin(spoken('Cúán de Búrca, Spotify, Fact-Watch, YouTube, Instagram.')));
+const fetchFile=globalThis.fetch;
+let loads=0;
+globalThis.fetch=async path=>{
+  assert.equal(path,'data/english.bin');
+  if (!loads++) throw Error('First request interrupted');
+  return new Response(disk(path));
+};
+try {
+  assert.equal(await mixedSpeech('Она читает.'),'Она читает.');
+  assert.equal(loads,0);
+  assert.equal(await mixedSpeech('Google'),'гу́гл');
+  assert.equal(await mixedSpeech('knowledge'),englishSpeech('knowledge',indexEn));
+  assert.equal(await mixedSpeech('Students'),englishSpeech('Students',indexEn));
+  assert.equal(loads,2);
+} finally { globalThis.fetch=fetchFile; }
 const dict=JSON.parse(gunzipSync(disk('voice/ru.bin')));
 const ids=text=>phoneIds(prepareRussian(text,true),dict);
+assert.deepEqual(ids('Google'),ids('гу́гл'));
+assert.deepEqual(ids('BBC'),ids('би би си'));
+assert.deepEqual(voiceChunks('. Снова новости.'),['Снова новости.']);
 assert.ok(Object.keys(dict.words).length>350000);
 for (const pair of ['за́мок замо́к','сто́ит стои́т','пла́чу плачу́','му́ка мука́']) {
   const [first,second]=pair.split(' ');

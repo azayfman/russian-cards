@@ -118,7 +118,20 @@ export function sentences(story) {
   const result = [{text:story.title,para:0}];
   (story.body || '').split('\n').forEach((paragraph,i)=>{
     const parts = segmenter ? [...segmenter.segment(paragraph)].map(p=>p.segment) : paragraph.split(/(?<=[.!?…])\s+(?=[А-ЯЁ«])/u);
-    for (const text of parts) if (text.trim()) result.push({text:text.trim(),para:i+1});
+    // Some feeds put stray punctuation at the start of a paragraph.
+    // Keep it on screen without giving the player a silent sentence.
+    let prefix='';
+    for (const part of parts) {
+      const text=part.trim();
+      if (!text) continue;
+      if (!/[а-яё0-9\p{Script=Latin}]/iu.test(text)) {
+        if (result.at(-1).para===i+1) result.at(-1).text+=text;
+        else prefix+=text+' ';
+        continue;
+      }
+      result.push({text:prefix+text,para:i+1});
+      prefix='';
+    }
   });
   return result;
 }

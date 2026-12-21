@@ -27,6 +27,13 @@ export function speakerCue(text) {
   return cues.size===1 ? [...cues][0] : null;
 }
 
+// News IDs are stable hexadecimal digests of the publisher URL. Use one
+// narrator for the whole story, even after a restart or a jump to a quote.
+export function articleVoice(id,enabled) {
+  if (!enabled.length) return;
+  return enabled[parseInt(id.slice(0,8),16)%enabled.length];
+}
+
 // Keep the same speaker for normal, slow and repeated plays. This small
 // session-only history never writes pasted text to storage.
 const recent=new Map();

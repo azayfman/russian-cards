@@ -1411,6 +1411,18 @@ def news(browser,url):
         tap('open')
         tap('play')
         until(pg,'spoken.length===3')
+        until(pg,"document.querySelector('#ns-audio [data-do=play]')")
+        tap('previous')
+        tap('previous')
+        tap('words')
+        tap('play')
+        # A multi-word heading must advance into the body, then stop cleanly.
+        until(pg,"spoken.includes('Школьники')")
+        tap('stop')
+        before=pg.evaluate("spoken.length")
+        pg.wait_for_timeout(550)
+        assert pg.evaluate("spoken.length")==before
+        tap('words')
         pg.locator('[data-word="телескоп"]').first.click()
         assert 'telescope' in pg.locator('#spc').inner_text()
         act(pg,'closeSheet')

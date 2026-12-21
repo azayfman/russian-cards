@@ -4,7 +4,8 @@ import { S } from './store.js';
 import { clamp, rnd, sayEn, markedSpeech, recKeys, wait, $, mixAudioSession } from './util.js';
 import { prepareRussian } from './pronunciation.js';
 import { voiceChunks } from './phonetics.js';
-import { chooseVoice } from './voice-choice.js';
+import { hasLatin, mixedSpeech } from './english.js';
+import { articleVoice, chooseVoice } from './voice-choice.js';
 import { enabledVoices, useNeural, voiceReady, renderVoice, cancelSynthesis } from './neural.js';
 import * as DATA from './data.js';
 
@@ -450,27 +451,38 @@ async function savedClip(url) {
   try { return !!await globalThis.caches?.match(url,{cacheName:'rc-assets-v1'}); }
   catch { return false; }
 }
-async function practiceWords(text,o) {
-  const words=prepareRussian(text).match(/[а-яё́a-z]+(?:-[а-яё́a-z]+)*/giu) || [];
-  for (const [i,word] of words.entries()) {
-    const job=speak(word,{...o,wordByWord:false,voiceText:text,passage:false,tts:false,dynamic:true,
-      rate:(o.rate||1)*.83,onstart:()=>{if (!i) o.onstart?.();o.onword?.(i);}});
-    const serial=playbackSerial();
-    if (!await job) return false;
-    if (i+1<words.length) await wait(320);
-    if (serial!==playbackSerial()) return false;
-  }
-  return !!words.length;
-}
-export async function speak(text, o = {}) {
-  if (o.wordByWord) return practiceWords(text,o);
+// One playback token covers the entire request, including every practice
+// word. Advancing a word must not look like a new tap to the News player.
+export async function speak(text,o={}) {
   const automatic = !o.force || o.automatic;
   if (document.hidden || recording || sessionInterrupted() || (!S.tts && !o.force)) return false;
   if (automatic && (AC?.state === 'interrupted' || S.musicMode)) return false;
+  if (!String(text || '').trim()) return false;
+  const tok=++speakTok;
+  stopSpeak(true);
+  if (!o.wordByWord) return speakPart(text,o,tok);
+  const line=hasLatin(text) ? await prepareMixed(text,tok) : text;
+  const words=prepareRussian(line).match(/[а-яё́]+(?:-[а-яё́]+)*/giu) || [];
+  for (const [i,word] of words.entries()) {
+    if (tok!==speakTok || document.hidden || recording || sessionInterrupted()) return false;
+    const ok=await speakPart(word,{...o,voiceText:text,passage:!!o.articleId,tts:false,dynamic:true,
+      rate:(o.rate||1)*.83,onstart:()=>{if (!i) o.onstart?.();o.onword?.(i);}},tok);
+    if (!ok) return false;
+    if (i+1<words.length) await wait(320);
+  }
+  return !!words.length;
+}
+async function prepareMixed(text,tok) {
+  // Unlock on the original tap, before reading the local dictionary.
+  actx();
+  pendingClip=tok;
+  try { return await mixedSpeech(text); }
+  finally { if (pendingClip===tok) pendingClip=0; idle(); }
+}
+async function speakPart(text,o,tok) {
   const lang = o.lang || 'ru-RU', isRu = lang.startsWith('ru');
-  const t = isRu ? (o.passage || o.tts ? String(text || '').trim() : markedSpeech(text)) : sayEn(text);
+  let t = isRu ? (o.passage || o.tts ? String(text || '').trim() : markedSpeech(text)) : sayEn(text);
   if (!t) return false;
-  const tok = ++speakTok; stopSpeak(true);
   const useCourse = !o.device && !o.neural && !o.tts && !o.passage && (S.native || o.recordingsOnly) && (isRu || lang.startsWith('en'));
   let clips = useCourse ? clipsFor(text,!isRu,o.recordingsOnly) : null;
   if (useCourse && !clips && !DATA.audioIndexed()) {
@@ -494,13 +506,18 @@ export async function speak(text, o = {}) {
   }
   if (!clips && o.recordingsOnly) return false;
   const russian=isRu && !o.device && !o.speaker;
+  if (!clips && russian && hasLatin(t)) {
+    t=await prepareMixed(t,tok);
+    if (tok!==speakTok || document.hidden || recording || sessionInterrupted()) return false;
+  }
   let reading=false;
   if (!clips && russian && (S.native || o.neural)) {
     actx();
     pendingClip=tok;
     try {
       await voiceReady;
-      const voice=typeof o.neural==='string' ? o.neural : chooseVoice(o.voiceText || t,enabledVoices());
+      const voice=typeof o.neural==='string' ? o.neural :
+        o.articleId ? articleVoice(o.articleId,enabledVoices()) : chooseVoice(o.voiceText || text,enabledVoices());
       if (S.native && !o.neural && !o.dynamic) {
         await DATA.loadReadings();
         const found=DATA.readingClip(text);

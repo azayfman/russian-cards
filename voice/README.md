@@ -33,6 +33,19 @@ python tools/build_site.py
 node tools/test/reading.test.mjs
 ```
 
+## English in Russian speech
+
+`data/english.bin` contains 124,101 English speech spellings adapted from the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) ([Carnegie Mellon University license](CMUDICT-LICENSE)). The build converts phonemes and primary stress to approximate Russian spellings. Known names and initials have specific readings in `js/english.js`. Unknown words use spelling rules. The dictionary is part of the offline app and loads into memory only for mixed-language speech. No voice packs need to be downloaded again.
+
+To regenerate, use the commands below with the same external work directory.
+
+```sh
+python -m pip download --no-deps cmudict==1.1.1 -d "$work"
+python tools/build_english.py "$work"/cmudict-1.1.1-py3-none-any.whl
+python tools/build_site.py
+node tools/test/reading.test.mjs
+```
+
 ## Testing
 
 The browser journeys exercise a truncated download, successful install, cancellation while starting, replacement, playback alongside a looping stream and removal. `tools/test/offline_browser.py` shuts the server down and launches a fresh browser process against the saved files. On a phone, download a lesson and the voice, play a saved News article in airplane mode and try a pasted sentence with music already playing.

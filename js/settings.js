@@ -137,7 +137,7 @@ export const SECTIONS = () => [
     tog('ambience', 'Ambient soundscape', 'Fire, wind, sea, birdsong or a storm under the painting')]), ...dim(S.sfx && !S.musicMode && S.ambience, [sel('ambKind', 'Soundscape', '', AMBIENCES), rg('ambVol', 'Soundscape volume')]),
     tog('haptics', 'Haptic taps', 'A small tick under your finger')]],
   ['Voice', 'speaker', () => { const vs = ruVoices(); return [
-    `<div class="row"><span>Offline Russian voices<small>Download on Wi-Fi for listening, News and pasted text. Each sentence picks a random enabled voice, matching он or она when possible. Replays keep the same voice.</small>
+    `<div class="row"><span>Offline Russian voices<small>Download on Wi-Fi for listening, News and pasted text. Each News story keeps one narrator. Other sentences pick a random enabled voice, matching он or она when possible. Replays keep the same voice.</small>
       <small>The first download includes a shared speech engine. Starting a new voice can take a few seconds.</small></span></div>`,
     ...voiceIds.map(voicePackRow),
     tog('localVoiceOnly', 'On-device voices only', esc(voiceInfo()) + '. Network voices may send spoken text to their provider. Recordings still work.'),

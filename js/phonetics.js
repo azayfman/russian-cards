@@ -1,3 +1,5 @@
+import { hasLatin, englishSpeech } from './english.js';
+
 // The dictionary holds real IPA sequences. Fall back to spelling rules for
 // unseen names, foreign terms and inflected words outside the dictionary.
 const vowels = 'аеиоуыэюяё';
@@ -6,7 +8,6 @@ const consonant = {б:'b',в:'v',г:'ɡ',д:'d',ж:'ʒ',з:'z',й:'j',к:'k',л:
 const devoiced = {б:'п',в:'ф',г:'к',д:'т',ж:'ш',з:'с'};
 const full = {а:'ɑ',я:'ɑ',о:'o',ё:'ɵ',и:'i',у:'u',ю:'u',э:'ɛ',е:'e',ы:'y'};
 const weak = {а:'a',я:'ʌ',о:'ʌ',ё:'ɵ',и:'ɪ',у:'u',ю:'u',э:'ɛ',е:'i',ы:'y'};
-const latin = 'эй би си ди и эф джи эйч ай джей кей эл эм эн о пи кью ар эс ти ю ви даблъю экс уай зэд'.split(' ');
 const number = ['ноль','один','два','три','четыре','пять','шесть','семь','восемь','девять'];
 
 function spell(marked) {
@@ -40,12 +41,12 @@ export function wordPhones(w,words) {
   return spell(w);
 }
 export function phoneIds(text,dict) {
-  const words = text.toLowerCase().match(/[а-яё́]+|[a-z]+|\d+|[.!?,:;…]/gu) || [];
+  if (hasLatin(text)) text=englishSpeech(text);
+  const words = text.toLowerCase().match(/[а-яё́]+|\d+|[.!?,:;…]/gu) || [];
   const ipa=[];
   const add=w=>ipa.push(wordPhones(w,dict.words));
   for (const word of words) {
     if (/^[а-яё]/.test(word)) add(word);
-    else if (/^[a-z]/.test(word)) for (const c of word) add(latin[c.charCodeAt(0)-97]);
     else if (/^\d/.test(word)) for (const c of word) add(number[c]);
     else if (ipa.length) ipa[ipa.length-1]+=word==='…' ? '.' : word;
   }
@@ -68,7 +69,7 @@ export function voiceChunks(text) {
       chunks.push(rest.slice(0,cut));
       rest=rest.slice(cut).trim();
     }
-    if (rest) chunks.push(rest);
+    if (/[а-яёa-z0-9]/iu.test(rest)) chunks.push(rest);
   }
   return chunks;
 }

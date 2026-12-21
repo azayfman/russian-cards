@@ -20,7 +20,7 @@ This page is the repository, where the code is kept. The app itself is at the ad
 
 ## Studying offline
 
-Open the app while connected. The course and study screens save automatically, including in a regular browser. The app, course and illustrations take about 24 MB. All recordings and paintings bring that to about 455 MB, including 232 MB for course sentences. The optional offline voice adds 76.8 MB. Browser overhead varies.
+Open the app while connected. The course and study screens save automatically, including in a regular browser. The app, course and illustrations take about 25 MB. All recordings and paintings bring that to about 455 MB, including 232 MB for course sentences. The optional offline voice adds 76.8 MB. Browser overhead varies.
 
 In *Settings → Offline and data*, choose on-demand, current-lesson or all recordings. Lesson audio includes both sides of your flashcards, spoken verb forms, alphabet practice, example sentences and lesson readings. For art, choose on-demand, the current painting, the current painting and favorites, or the full gallery. Tap **Save or resume** to download the selection. If the course download pauses, check the connection and available space, then tap the same button to continue. It reuses files that passed verification. The app shows how many bytes remain. Choosing a smaller set keeps files you already downloaded. New browser profiles start with the course. New Home Screen installs also request all recordings and the current painting. Use Wi-Fi if data is limited.
 
@@ -32,7 +32,9 @@ Leave **Settings → Voice → Course audio first** enabled. The app uses record
 
 In **Settings → Voice**, tap **Download** for any of Denis, Dmitri, Irina, Natasha or Ruslan. The first voice takes 76.8 MB including the shared dictionary and speech engine. Each extra voice takes 63.2 MB. Tap **Play sample** to try one offline, **Turn off** to exclude it from the rotation or **Remove** to free space. Downloads and voice switches stay on this device.
 
-Leave **Course audio first** on. Listening exercises, News and pasted text pick a random enabled speaker for each new sentence. The app matches **он** or **она** to an available voice and gives clear first-person forms such as **я была** priority. Conflicting cues or a missing match use the full enabled set. Recent sentences keep their speaker on replay and at slow speed during the session. Word recordings still play when available. Starting a new speaker can take several seconds, especially in Firefox.
+Leave **Course audio first** on. News uses one enabled narrator per article, including when you stop, skip or replay. Other listening exercises and pasted text pick a random enabled speaker for each new sentence. The app matches **он** or **она** to an available voice and gives clear first-person forms such as **я была** priority. Conflicting cues or a missing match use the full enabled set. Recent sentences keep their speaker on replay and at slow speed during the session. Word recordings still play when available. Starting a new speaker can take several seconds, especially in Firefox.
+
+The Russian narrator reads embedded English words using an [offline pronunciation dictionary](voice/README.md#english-in-russian-speech). This sounds like English with a Russian accent. Familiar initials such as BBC still use letter names. Uncommon names and foreign words can be approximate. The displayed text stays in its original language.
 
 Without a downloaded voice, the app can use prepared clips and device speech. News always requires local speech, and pasted texts require it unless you explicitly allow a network voice for that reading.
 

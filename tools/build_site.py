@@ -326,7 +326,7 @@ core = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'a
 core += files('splash', ('.jpg',))
 core += files('vendor/ort', ('.mjs',))
 core += files('css', ('.css',)) + files('js', ('.js',)) + files('fonts', ('.woff2',)) + files('art', ('.webp',))
-core += [f for f in files('data', ('.json',)) if not f.endswith('assets.json')]
+core += [f for f in files('data', ('.json','.bin')) if not f.endswith('assets.json')]
 themes = sorted(d for d in os.listdir('themes') if os.path.exists(f'themes/{d}/bg.webp') and os.path.exists(f'themes/{d}/depth.webp'))
 lazy = [f'themes/{t}/{n}.webp' for t in themes for n in ('thumb', 'bg', 'depth')] + files('audio', ('.mp3',))
 # Fingerprint recordings too, including replacements at the same URL.

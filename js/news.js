@@ -310,7 +310,7 @@ async function readAloud(single,word) {
     // A full news sentence can take longer than the short word playback limit.
     let began;
     run.hint='Preparing…';
-    const promise = speak(text,{force:true,passage:!word,dynamic:true,localOnly:true,
+    const promise = speak(text,{force:true,passage:true,dynamic:true,localOnly:true,articleId:current.story.id,
       rate:practice==='slow' ? .8 : 1,wordByWord:!word && practice==='words',
       onstart:()=>{ if (playback===run) { began=Date.now(); run.hint=''; highlight(); } },
       max:Math.max(12000,5000+text.length*260)});
