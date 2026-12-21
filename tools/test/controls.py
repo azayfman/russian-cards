@@ -187,13 +187,17 @@ def model_controls(browser,url):
         assert 'Self-rated practice' in pg.locator('#sbody').inner_text()
         inspect(pg,'se.closeSession()')
 
-        # Use a local voice stub for both plays of the same prompt.
-        pg.add_init_script("""window.calls=[];
-            Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}}});
-            Object.defineProperty(window,'speechSynthesis',{value:{
-              cancel(){},addEventListener(){},getVoices(){return [{lang:'ru-RU',name:'Local',localService:true}]},
-              speak(u){calls.push(u.text);u.onstart?.();setTimeout(()=>u.onend?.(),40)}
-            }});""")
+        # Both plays should use the actual course audio. Ignore the short
+        # sound effects and compare the decoded samples including the tail.
+        pg.add_init_script("""(() => {
+            window.dictationPlays=[];
+            const proto=AudioBufferSourceNode.prototype, start=proto.start;
+            proto.start=function(...args){
+              if (this.buffer?.duration>.35) dictationPlays.push(this.buffer.getChannelData(0).slice());
+              return start.apply(this,args);
+            };
+            Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[],cancel(){},addEventListener(){}}});
+        })()""")
         pg.reload(wait_until='domcontentloaded')
         control(pg,'todayGo').wait_for()
         inspect(pg,"""Object.assign(S,{tts:true,localVoiceOnly:true,autoAdv:false,sfx:false,celeb:false});
@@ -209,8 +213,11 @@ def model_controls(browser,url):
             pg.locator(f'#bank [data-act=btl][data-i="{i}"]').tap()
         tap(pg,'check')
         wait_for_session(pg,'ses.right===1')
-        spoken=pg.evaluate("calls.filter(text=>text.trim())")
-        assert len(spoken)==2 and spoken[0]==spoken[1],spoken
+        assert pg.evaluate("""()=>{
+          const [a,b]=dictationPlays;
+          return dictationPlays.length===2 && a.length===b.length && a.some(x=>Math.abs(x)>.01) &&
+            a.every((x,i)=>x===b[i]);
+        }"""),pg.evaluate("dictationPlays.map(a=>a.length)")
         return 'Cursive model and self-rating, dictation replay, Show the words and checked word order'
 
 
