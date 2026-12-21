@@ -5,7 +5,7 @@
 // Two things keep the course exactly as it was. The words hang off CARDS only while the mode is on, and as its prototype
 // (attach), so CARDS[id] finds them but nothing that lists the course's cards ever sees them. And the few places that work
 // on "the deck" without naming lessons ask SRC.or (data.js) for it: the deck, the daily queue, wrong choices, statistics.
-// Nothing here is loaded in Course mode. The index (2.6 KB) says how many words any choice holds; the words themselves come
+// In Course mode the word list loads only when the word vault is opened. The index (2.6 KB) says how many words any choice holds; the words themselves come
 // in twelve files by frequency, read only when a choice needs them. Data: OpenRussian.org, CC BY-SA 4.0.
 import { $, esc, ic, ruH, norm, plain, clamp, rnd, shuffle, dkey, dstart, fmtN, fmtSec, debounce, headword, plural } from './util.js';
 import { ST, S, META, save, flush, logDay } from './store.js';
@@ -234,9 +234,26 @@ function search(q, cs) {
   if (/[а-я]/.test(nq)) { for (const x of cs) { const i = x.key.indexOf(nq); if (i >= 0) (x.key === nq ? a : i === 0 ? b : c).push(x); } }
   else {
     const safe = nq.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), any = new RegExp(safe, 'i'), word = new RegExp('(?:^|[^a-z])' + safe + '(?:$|[^a-z])', 'i');
-    for (const x of cs) if (any.test(x.alt)) (word.test(x.en) ? a : word.test(x.alt) ? b : c).push(x);
+    // A translation in its own right (including a synonym or infinitive)
+    // outranks a mention in a longer gloss, e.g. "home" finds дом first.
+    const meaning = new RegExp('(?:^|[,;] )(?:to )?' + safe + '(?=[,;]|$)', 'i');
+    for (const x of cs) if (any.test(x.alt)) (meaning.test(x.alt) ? a : word.test(x.alt) ? b : c).push(x);
   }
   return a.concat(b, c);
+}
+// Share files and in-flight requests with Dictionary mode. Reading the vault
+// never attaches ORC to the course or changes the learner's word selection.
+export const vaultReady = () => !!IX && NL === IX.total;
+export const vaultMatches = q => search(q, allLoaded());
+export const vaultWord = id => ORC[id];
+export async function loadVault(current, progress) {
+  try { await loadIndex(); } catch { return false; }
+  for (let i = 0; i < IX.chunks.length && current(); i++) {
+    if (CH[i]) continue;
+    progress?.(NL, IX.total);
+    await loadChunk(i);
+  }
+  return vaultReady();
 }
 // A partial Fisher–Yates draw gives the same uniform order as a full
 // shuffle. Check only as many words as a short round needs. A miss stays
@@ -261,7 +278,7 @@ const HOOK = {
   deck(sel, opts) { if (sel && sel.types && !sel.types.v) return []; const d = deck(); return opts && opts.filter ? d.filter(opts.filter) : d; },      // the cached list itself: callers only read it
   queue, pool, syn, started, drawRound,
   has: id => isO(id) && !!ORC[id],
-  find: q => search(q, allLoaded()),  // The search drawer formats only the visible page.
+  find: vaultMatches,  // The search drawer formats only the visible page.
   all() { const out = []; for (const id in ST.cards) if (isO(id)) out.push({ id }); return out; },      // enough for counting by status
   total: () => IX.total,
 };
@@ -483,9 +500,10 @@ export function orRows() {
 const lazyRows = debounce(orRows, 140);
 const selH = (id, label, v, opts) => `<select class="inp" id="${id}" aria-label="${label}">${opts.map(o => `<option value="${esc(o[0])}"${String(v) === String(o[0]) ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
 // The Cards tab while the Dictionary is the deck: the chosen words a page at a time, most common first.
-export function orCards() {
+export function orCards(sections = '') {
   const el = $('#v-cards');
   el.innerHTML = `<div class="top"><h1 class="ru">Cards<small id="orcount"></small></h1><button class="ibtn" data-act="orBulk" aria-label="Actions for these words">${ic('more')}</button></div>
+  ${sections}
   <div class="search">${ic('search')}<input class="inp" id="orq" type="search" placeholder="Search Russian or English" value="${esc(OB.q)}" ${tinAttr}></div>
   <div class="filters">${selH('orScope', 'Which words', OB.scope, [['deck', 'My words'], ['all', 'Every loaded word']])}${selH('orCat', 'Kind of word', OB.cat, [['all', 'All kinds'], ...IX.cats.map(c => [c[0], c[0] === 'other' ? 'Other words' : c[1]])])}${selH('orStat', 'Status', OB.status, [...STATUS, ['susp', 'Suspended']].map(s => [s[0], s[0] === 'all' ? 'Any status' : s[1]]))}</div>
   <div class="scroll" style="margin-bottom:10px">${SORTS.map(s => `<button class="chip${OB.sort === s[0] ? ' on' : ''}" data-act="orSort" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>
@@ -519,14 +537,15 @@ function bulkSheet() {
 // ---------------------------------------------------------------- one word (called from the card sheet in browse.js)
 let KEYS = null;
 const byWord = w => { if (!KEYS) { KEYS = new Map(); for (const c of allLoaded()) if (!KEYS.has(c.key)) KEYS.set(c.key, c); } return KEYS.get(norm(w)); };
-export function orCardInfo(c) {
+export function orCardInfo(c, reference = false) {
   const r = c.o; if (!r || !IX) return ''; const cat = (IX.cats[r[4]] || [])[0], lv = (IX.levels[r[5]] || [])[0], x = r[6];
   const rows = [['Place by frequency', '#' + fmtN(r[1])], ['Level', !lv || lv === 'none' ? 'none given' : lv], ['Kind of word', KIND[cat] || 'Word']];
   if (cat === 'noun' && x) rows.push(['Gender', { m: 'masculine', f: 'feminine', n: 'neuter', c: 'common (he or she)' }[x] || x]);
   if (cat === 'verb' && x) rows.push(['Aspect', { i: 'imperfective', p: 'perfective', b: 'both' }[x] || x]);
-  const partners = r[7] ? r[7].split(', ').map(w => { const p = byWord(w); return p ? `<button class="vlink ru" data-act="card" data-id="${esc(p.id)}">${ruH(p.ru)}</button>` : `<span class="ru">${esc(w)}</span>`; }).join(' ') : '';
-  return `<div class="mod">Dictionary</div><div class="panel"><div class="kv">${rows.map(x => `<span>${x[0]}</span><b>${esc(x[1])}</b>`).join('')}</div>${partners ? `<div class="cjh">Aspect partner</div><div class="orpart">${partners}</div>` : ''}</div>
-  <div class="mod">Every meaning</div><div class="panel"><ol class="orsenses">${r[3].split('; ').map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="note" style="margin:10px 0 0">From OpenRussian.org, CC BY-SA 4.0.</p></div>`;
+  const partners = r[7] ? r[7].split(', ').map(w => { const p = byWord(w); return p ? `<button class="vlink ru" ${reference ? 'data-sact="vaultWord"' : 'data-act="card"'} data-id="${esc(p.id)}">${ruH(p.ru)}</button>` : `<span class="ru">${esc(w)}</span>`; }).join(' ') : '';
+  const details = `<div class="mod">Dictionary</div><div class="panel"><div class="kv">${rows.map(x => `<span>${x[0]}</span><b>${esc(x[1])}</b>`).join('')}</div>${partners ? `<div class="cjh">Aspect partner</div><div class="orpart">${partners}</div>` : ''}</div>`;
+  const meanings = `<div class="mod">Every meaning</div><div class="panel"><ol class="orsenses">${r[3].split('; ').map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="note" style="margin:10px 0 0">From OpenRussian.org, CC BY-SA 4.0.</p></div>`;
+  return reference ? meanings + details : details + meanings;
 }
 
 // ---------------------------------------------------------------- statistics (called from stats.js)
@@ -575,7 +594,7 @@ export const OR_ACT = {
     }, 200);
     FAILED.clear(); BUSY++;
     try {
-      for (let i=0; i<IX.chunks.length && current(); i++) await loadChunk(i);
+      await loadVault(current);
     } finally { BUSY--; clearInterval(tick); if (fullSearch===task) fullSearch=null; }
     // Typing again or leaving this page wins over an older search.
     if (!current()) { if (SRC.or && !BUSY) paint(); return; }

@@ -34,6 +34,114 @@ def key(pg, name):
     target.press('Enter')
 
 
+def word_vault(browser, url):
+    with profile(browser,url) as pg:
+        def section(name):
+            pg.locator(f'[data-sact=cardSection][data-v={name}]').click()
+        def result(q,cid):
+            pg.locator('#vaultQuery').fill(q)
+            pg.locator(f'#vaultList .crow:first-child[data-id="o:{cid}"]').wait_for()
+        def state():
+            return inspect(pg,"return [S.src,S.lessons,S.orBands,S.orSkip,ST.cards,!!d.SRC.or,d.deckCards().map(c=>c.id)]")
+        initial=state()
+        tab(pg,'cards')
+        pg.locator('#brq').fill('дом')
+        # Hold the first open, leave the view, then simulate a partial offline library.
+        pg.evaluate("""() => {
+          const real=window.fetch;
+          window.fetch=async (u,opts)=>{
+            if (String(u).endsWith('/or/index.json') && !window.allowIndex)
+              await new Promise(done=>window.allowIndex=done);
+            if (String(u).endsWith('/or/w11.json') && !window.allowLast)
+              throw Error('missing offline file');
+            return real(u,opts);
+          };
+        }""")
+        section('vault')
+        until(pg,"!!window.allowIndex")
+        section('cards')
+        pg.evaluate("window.allowIndex()")
+        assert pg.locator('#brq').input_value()=='дом'
+        section('vault')
+        pg.locator('#vaultNotice button').wait_for()
+        result('  ДОМ  ',100)
+        pg.locator('#vaultQuery').fill('kickback scheme')
+        pg.locator('#vaultList .crow[data-id="o:95328"]').wait_for(state='hidden')
+        pg.locator('#vaultList .crow mark',has_text='kickback scheme').first.wait_for()
+        pg.evaluate('window.allowLast=true')
+        pg.locator('#vaultNotice button').click()
+        pg.locator('#vaultList .crow[data-id="o:95328"]').wait_for()
+        assert pg.locator('#vaultNotice').inner_text()==''
+        result('GRAPNEL',1412)
+        assert pg.locator('#vaultList mark').first.inner_text()=='grapnel'
+        result('home',100)
+        assert 'home' in pg.locator('#vaultList .crow small').first.inner_text()
+        pg.locator('#vaultQuery').fill('елка')
+        until(pg,"document.querySelector('#vaultList .crow b')?.textContent==='ёлка'")
+        result('мо́чь',32)
+        pg.locator('#vaultList .crow').first.click()
+        assert pg.locator('#spc .orsenses').inner_text().startswith('to be able')
+        assert pg.locator('#spc [data-act=say]').count()==2
+        pg.locator('#spc .orpart button').first.click()
+        assert pg.locator('#spc .big').inner_text()=='смочь'
+        act(pg,'closeSheet')
+        assert pg.locator('#spc .big').inner_text()=='мочь'
+        pg.keyboard.press('Escape')
+        pg.locator('#sheet').wait_for(state='hidden')
+        pg.locator('#vaultQuery').fill('zzz-no-such-word[.')
+        pg.locator('#vaultList .empty').wait_for()
+        pg.locator('#vaultQuery').fill('')
+        until(pg,"document.querySelector('#vaultCount').textContent.startsWith('89,863 words')")
+        assert pg.locator('#vaultList .crow').count()==50
+        pg.locator('#vaultList [data-step="1"]').last.click()
+        assert pg.locator('#vaultPage').input_value()=='2'
+        pg.locator('#vaultList [data-step="-1"]').first.click()
+        assert pg.locator('#vaultPage').input_value()=='1'
+        pg.locator('#vaultPage').fill('1798')
+        pg.locator('#vaultPage').press('Enter')
+        pg.locator('#vaultList .crow[data-id="o:95483"]').wait_for()
+        assert pg.locator('#vaultList [data-step="1"]').first.is_disabled()
+        assert state()==initial and inspect(pg,"return !d.CARDS['o:100']")
+        section('cards')
+        assert pg.locator('#brq').input_value()=='дом'
+        tab(pg,'home')
+        act(pg,'deck')
+        pg.locator('[data-act=orSrc][data-v=or]:visible').first.click()
+        until(pg,"document.querySelector('[data-act=orWod]')!==null")
+        tab(pg,'cards')
+        pg.locator('#orq').fill('книга')
+        before=state()
+        section('vault')
+        result('пластическая хирургия',95483)
+        section('cards')
+        assert pg.locator('#orq').input_value()=='книга'
+        assert pg.locator('#orScope').input_value()=='deck'
+        assert state()==before
+
+        # A tablet keeps the definition open alongside search. It must not
+        # take focus from the field after the first character.
+        pg.set_viewport_size({'width':1180,'height':820})
+        section('vault')
+        pg.locator('#vaultQuery').fill('')
+        pg.locator('#vaultPage').wait_for()
+        pg.evaluate('scrollTo(0,800)')
+        until(pg,'scrollY>750')
+        tab(pg,'home')
+        tab(pg,'cards')
+        until(pg,'scrollY>750')
+        pg.locator('#vaultList .crow').first.click()
+        until(pg,"document.documentElement.classList.contains('dock')")
+        pg.locator('#vaultQuery').click()
+        pg.keyboard.type('house',delay=50)
+        pg.locator('#vaultList .crow:first-child[data-id="o:100"]').wait_for()
+        assert pg.locator('#vaultQuery').input_value()=='house'
+        pg.locator('#vaultList .crow').first.click()
+        assert pg.locator('#spc .big').inner_text()=='дом'
+        section('cards')
+        pg.locator('#sheet').wait_for(state='hidden')
+    return 'OpenRussian by headword and meaning, full list, partial retry and both study decks'
+
+
 def comparison(browser, url):
     with profile(browser,url,18) as pg:
         tab(pg,'stats')
@@ -1451,7 +1559,7 @@ def main():
     args=ap.parse_args()
     root=Path(__file__).resolve().parents[2]
     cases=(
-        news,
+        news, word_vault,
         quick_actions, bulk_actions, card_scroll, search_pages, search_dictionary,
         midnight_exam, leave_plan, edit_pending_text,
         late_study, section_retry,

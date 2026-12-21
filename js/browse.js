@@ -4,12 +4,13 @@ import { ST, S, META, save, readLog } from './store.js';
 import { D, CARDS, byL, byLx, deckCards, LESSONS, lessonName, lessonShort, lessonLabel, customDecks, isCustom, CUSTOM0, PRON, ruOf, sayOf, loadDict, DICT, addCustom, removeCustom, dropCustoms, searchCards, posName, genderName, audioFor, THEM0 } from './data.js';
 import { skillPanel, contextGap } from './coach.js';
 import { stat, matchStatus, STATUS, patchCard, markKnown, resetCards, reschedule, recallNow, isDue } from './srs.js';
-import { sheet, sheetUpdate, cardActions, bulkCards, closeSheet, sheetOpen, toast, sheetHead, confirmTap, SACT, isDocked } from './ui.js';
+import { sheet, sheetUpdate, cardActions, bulkCards, closeSheet, sheetOpen, toast, sheetHead, confirmTap, SACT, isDocked, closeSheets } from './ui.js';
 import { SES, hooks, tinAttr } from './session.js';
 import { sfx, hap, hasWordAudio } from './audio.js';
 import { prepSentences, sentencesReady } from './drills.js';
 import { OR_N } from './data.js';
 import { orOn, orCards, orCardInfo } from './orus.js';
+import { renderVault } from './vault.js';
 
 export const BR = { q: '', lesson: 'deck', status: 'all', type: 'all', sort: 'book', limit: 60 };
 // The filters and the sort come back after the app is closed; the search box starts empty.
@@ -62,13 +63,20 @@ export function brRows() {
     : `<div class="empty"><h2>No cards match</h2><p>Try a different lesson, filter or search.</p></div>`;
 }
 const selH = (id, v, opts, label) => `<select class="inp" id="${id}" aria-label="${label}">${opts.map(o => `<option value="${o[0]}"${String(v) === String(o[0]) ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
+let inVault = false;
 export function renderCards() {
-  if (orOn()) return orCards();      // Dictionary mode lists its own words (js/orus.js)
+  const sections = `<div class="seg orsrc" role="group" aria-label="Card collection">
+    <button class="${inVault ? '' : 'on'}" data-sact="cardSection" data-v="cards" aria-pressed="${!inVault}">My cards</button>
+    <button class="${inVault ? 'on' : ''}" data-sact="cardSection" data-v="vault" aria-pressed="${inVault}">OpenRussian</button>
+  </div>`;
+  if (inVault) return renderVault(sections);
+  if (orOn()) return orCards(sections);      // Dictionary mode lists its own words (js/orus.js)
   if (!['deck', 'all'].includes(String(BR.lesson)) && !byL[+BR.lesson]) BR.lesson = 'deck';      // a deck that is gone
   const el = $('#v-cards');
   // A search field and one button for everything that narrows or orders the list (filterSheet); adding a card stays in the title.
   const busy = BR.lesson !== 'deck' || BR.type !== 'all' || BR.status !== 'all' || BR.sort !== 'book';
   el.innerHTML = `<div class="top"><h1 class="ru">Cards<small id="ccount"></small></h1><button class="ibtn on" data-act="addCard" aria-label="Add a card">${ic('plus')}</button></div>
+  ${sections}
   <div class="srow"><div class="search">${ic('search')}<input class="inp" id="brq" type="search" placeholder="Russian, English or a word form" value="${esc(BR.q)}" aria-label="Search the cards" ${tinAttr}></div><button class="ibtn${busy ? ' on' : ''}" data-act="brFilter" aria-label="Filter, sort and act on these cards${busy ? ' (filters on)' : ''}">${ic('sliders')}</button></div>
   ${busy ? `<p class="fline">${esc(filterLine())} <button class="lnk" data-act="brClear">Clear</button></p>` : ''}<div id="clist"></div>`; brRows();
 }
@@ -370,6 +378,15 @@ export function bulkSheet() {
 }
 
 Object.assign(SACT, {
+  cardSection(el) {
+    const next = el.dataset.v === 'vault';
+    if (next === inVault) return;
+    if (isDocked()) closeSheets();
+    inVault = next;
+    renderCards();
+    window.scrollTo(0, 0);
+    $('#v-cards [data-sact=cardSection].on').focus({preventScroll:true});
+  },
   // A file is read in its own encoding, and a new deck is made only if the file held cards.
   async importFile(el) {
     const input = $('#acf'), f = input?.files[0];
